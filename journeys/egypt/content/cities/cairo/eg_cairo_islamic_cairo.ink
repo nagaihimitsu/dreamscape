@@ -400,3 +400,57 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 # emotion: smile
 おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた
 -> END
+
+// ───── 【差しこみ・訪問の後】ピラミッドの白い石（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// 問いの入口だけを置く。白い化粧石がどこへ行ったか（main I6・G5）は、ギザのフィナーレのサイードの問題の種明かしなので、ここでは答えない。
+// 1356年・スルタン・ハサンの名・「運ばれたと伝えられる」も、ここでは言わない。
+// 宝は、なくなったのではなく、形を変えて町のどこかにあるのかもしれない、という予告（推理クイズC の「金は窯になった」の種）。
+// 事実：ピラミッドは、もとは白くなめらかな化粧石に覆われていた。出典は scenes/catalog.json（Wikipedia「Great Pyramid of Giza」）。
+=== eg_cairo_islamic_casing ===
+# scene: talk
+# at: visit cairo_islamic_cairo
+# priority: +1
+# when: flag eg_letter_read_1
+# background: eg_bg_cairo_islamic_cairo
+# speaker: narrator
+帰り道、二人はもう一度、スルタン・ハサン・モスクの高い壁の下を通った。
+# speaker: narrator
+夕方の光で、石の壁が、少しだけ白っぽく見えた。
+# speaker: heroine
+これだけの石、どこから持ってきたんだろう。……全部、ひとつずつ運んだんだよね
+# speaker: narrator
+{heroine_name}は、上着のポケットの舟に手を当てたまま、壁を見上げた。
+# speaker: heroine
+# term: eg_term_casing_stone
+ねえ。ピラミッドって、昔は、白くてつるつるの石で、全部覆われてたんでしょ
+# speaker: heroine
+# emotion: serious
+今は、段々のでこぼこ。……じゃあ、あの白い石は、どこへ行っちゃったんだろう
+* [「どこだと思う？」 # option: her_guess]
+    # speaker: heroine
+    # emotion: teasing
+    わたしに聞く？　……うーん。誰かのおうちの、台所の床、とか
+    # speaker: heroine
+    毎朝、知らない人に踏まれてるピラミッド。……ちょっと、いいね
+* [「ギザで、聞いてみよう」 # option: ask_at_giza]
+    # speaker: heroine
+    # emotion: smile
+    うん。答えは、ギザに取っておく。……先に調べたら、ずるい気がするし
+* [「この壁だったりして」 # option: this_wall]
+    # speaker: heroine
+    # emotion: surprised
+    ……え。この壁？
+    # speaker: narrator
+    彼女は思わず、壁に一歩近づいた。それから、手を伸ばしかけて、引っこめた。
+    # speaker: heroine
+    分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる
+-
+# speaker: narrator
+彼女はポケットから舟を出して、手のひらにのせた。
+# speaker: heroine
+# emotion: serious
+なくなったんじゃなくて、どこかで、別の物になってるのかも。……金も、そうだったりして
+# speaker: heroine
+# emotion: teasing
+……なんてね。言ってみただけ
+-> END

@@ -1,87 +1,102 @@
 INCLUDE modules.ink
 -> DONE
 
-// 王家の谷の場所のファイル（2026-11-29、単位7b）。
-// 本筋の前の寄り道（作家エドマンドと、黙っている作業員ハサン）→ 観光案内（掲示に夢の王の墓がない・ツタンカーメン王墓の別の券）
-// → 観察 → 本筋（ハサン）。
+// 王家の谷の場所のファイル（2026-11-29、単位7b。2026-12-07、作り直し「上り舟と下り舟」の段2で手直し）。
+// 本筋の前の寄り道（歩いてきた収集家ラシードと、黙っている墓の番ハサン）→ 観光案内（その日の掲示・ツタンカーメン王墓の別の券）
+// → 本筋（ハサン）→ 観察。
 // 主題「言った言葉と書いた言葉」：カーターのその日の日誌は「Yes, it is wonderful」、有名な「wonderful things」は後の本の文（ルクソール A3-1）。
-// 職人の出勤簿には「サソリにひどく刺された」（A3-4）。エドマンドは出勤簿の話に目を輝かせて「それは使える」と書き留める
-// （タハリールの推理クイズBの伏線。彼が呪いを信じていないこと・職人の本を書きたいことは、ここでは明かさない。ほのめかすだけ）。
-// ツタンカーメンの「呪い」は、ここでは事実で崩さない（崩すのは推理クイズB）。トトメス4世の墓に入る場面は書かない。
+// 職人の出勤簿には「サソリにひどく刺された」（A3-4）。ラシードは、名前の残らない職人の手に敬意を払う人（設計 4章）。
+// 彼の「ナビーラの工房の舟を直していたのは、若い弟子だった。名は聞きもしなかった」は、サイード（元の弟子）の前触れ。名は出さない。
+// 終わりに、最初の一段を見つけたのは水運びの少年だった、という話（調査 02 M2。言い伝えとして、本当かは分からないと言う）。
+// ツタンカーメンの「呪い」は、ここでは事実で崩さない（崩すのはタハリールの推理クイズB）。
 
-// ───── 本筋の前の寄り道（設計 6章 eg_luxor_valley_edmund）。エドマンドに会った印（met eg_edmund）はここでも付く。
-// カイロの宿のバーで会っていれば「またお会いしましたな」。ハサンの名前は、エドマンドが先に呼ぶ（名乗る前の呼び名は使わない）。
-// 英語の3択に正誤はない。どれでも、ハサンは「谷の中で話す。作家じゃなく、あんたたちに」と言って歩きだす。
-=== eg_luxor_valley_edmund ===
+// ───── 本筋の前の寄り道（SCENE_PLAN 7章 eg_luxor_valley_rashid）。
+// タクシー代を惜しんだラシードが、渡し船と徒歩で汗だくで着く（調査 交通 B5：宿から谷まで渡しを含めて歩いて約94分、
+// タクシーは片道 EGP 200。どちらもゲーム用の推定。出典は scenes/catalog.json）。日よけの下のハサンの隣に座りこんでいる。
+// 3択に正誤はない。どれでも、ハサンは「話すなら、谷の中で」と言って歩きだし、ラシードもついてくる。
+=== eg_luxor_valley_rashid ===
 # scene: encounter
-# title: 呪いの話をしない人
+# title: 足は、ただだ
 # at: visit luxor_valley_of_kings
 # priority: -1
-# person: eg_edmund
+# person: eg_rashid
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-谷の入口の日よけの下で、ツイードの上着の男が、作業着の男に手帳を突きつけていた。この暑さに、上着だ。
-{ cond("met eg_edmund"):
-    # speaker: eg_edmund
-    おお、またお会いしましたな。カイロの宿のバー以来だ。絵はがきの夢の続きを、追ってきたのかね
-- else:
-    # speaker: eg_edmund
-    # cutin: name
-    失礼。エドマンド・ヘイル。イギリスで本を書いている。……呪いの本をね
-}
-# speaker: eg_edmund
-ちょうどいい。手を貸してくれたまえ。この人とわたしの間に、入ってほしい
+谷の入口の日よけの下に、白い口ひげの老人が座りこんでいた。ハンカチで額を押さえている。靴は、膝の高さまで白い埃をかぶっていた。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+ラシードさん！
+# speaker: eg_rashid
+……ああ。君たちか
 # speaker: narrator
-作業着の男は、膝の上の帳面に目を落としたまま、一言も返さない。
-# speaker: eg_edmund
-ハサン。村で聞いたら、谷の古い話なら彼だと言われた。ところが、呪いのこととなると、このとおり
-# speaker: eg_edmund
-# term: eg_term_howard_carter
-先週が、あの穴の日だった。カーターが、ろうそくで墓をのぞいた日だよ
-# speaker: eg_edmund
-# em: 呪い
-さて、ここからが呪いの話だ。……と、言いたいところなのだがね
+ラシードの隣では、作業着の男が、膝の上の帳面に何か書いていた。ラシードの汗にも、こちらの声にも、目を上げない。
 # speaker: heroine
 # emotion: worried
-あの……話したくないなら、無理に聞かなくても
-# speaker: eg_edmund
-黙っている人ほど、話を持っているものだ。君たちからも、一言
-* [職人のことを聞いてみましょう。 # option: workers]
-    # speaker: eg_edmund
-    職人？　墓を掘った人たちか。……あれは売れんよ。知っているさ
-    # speaker: narrator
-    ハサンが、初めて帳面から顔を上げた。エドマンドではなく、こちらを見ている。
-    # speaker: eg_hasan
-    今、職人と言ったな
-* [この人は、話したくないんです。 # option: no_talk]
-    # speaker: eg_edmund
-    話したくない人などいない。話す相手を選んでいるだけだ
+大丈夫ですか。汗、すごいです
+# speaker: eg_rashid
+宿から渡し船で西の岸へ渡って、そこから、歩いてきた
+# speaker: heroine
+歩いて……ここまで？
+# speaker: eg_rashid
+タクシーは、片道二百ポンドだそうだ。わたしの足は、ただだ
+# speaker: heroine
+# emotion: teasing
+汗も、ただですね
+# speaker: eg_rashid
+汗も、ただだ。……王の墓を見に来たのではない。墓を掘った手を、見に来た
+# speaker: heroine
+手？
+# speaker: eg_rashid
+王の名は、壁にいくらでも残っている。掘った者の名は、残らない。手仕事というのは、たいてい、そういうものだ
+# speaker: eg_rashid
+この人に、掘った者たちの話を聞こうとした。谷のことなら彼だ、と村で言われた。……ところが、さっきから、このとおりだ
+# speaker: narrator
+作業着の男は、帳面に数字を一つ書いて、鉛筆の先をなめた。
+* [「お仕事中に、ごめんなさい」 # option: sorry]
     # speaker: heroine
-    # emotion: serious
-    それなら、選ぶのはハサンさんだと思います
-    # speaker: narrator
-    帳面の上で、ハサンの鉛筆が止まった。
-* [どうして呪いなんですか？ # option: why_curses]
-    # speaker: eg_edmund
-    呪いは売れる。この谷に来る客の半分は、呪いの話を聞きに来るのだから
+    # emotion: worried
+    ごめんなさい。お仕事の途中ですよね
     # speaker: eg_hasan
-    半分じゃない。ほとんどだ
+    ……邪魔じゃない。数字を写してるだけだ。毎日、同じ墓の、同じ数字を
     # speaker: narrator
-    乾いた、短い声だった。ハサンはまた帳面に目を落とした。
+    男が、初めて帳面から顔を上げた。ラシードではなく、こちらを見ている。
+* [「墓を掘った人たちのこと、知りたいです」 # option: workers]
+    # speaker: narrator
+    作業着の男の鉛筆が止まった。
     # speaker: eg_hasan
-    だから、俺は言わない
+    今、掘った人たち、と言ったな
+    # speaker: eg_rashid
+    わたしも、同じことを言った
+    # speaker: eg_hasan
+    あんたは、汗をかきながら言った。聞こえなかった
+* [「呪いの話は、しないんですか」 # option: curses]
+    # speaker: eg_hasan
+    しない
+    # speaker: narrator
+    乾いた、短い声だった。
+    # speaker: eg_hasan
+    この谷に来る客は、ほとんどが呪いの話を聞きに来る。……だから、俺は言わない
+    # speaker: eg_rashid
+    わたしは、一度も呪いのことなど聞いていない
+    # speaker: eg_hasan
+    知ってる。だから、追い返さなかった
 -
 # speaker: narrator
-ハサンは立ち上がり、帳面を脇にはさんだ。
+作業着の男は立ち上がり、帳面を脇にはさんだ。
 # speaker: eg_hasan
-仕事に戻る。……話すなら、谷の中で。作家じゃなく、あんたたちに
+# cutin: name
+ハサン。墓の番だ。仕事に戻る。……話すなら、谷の中で
 # speaker: narrator
 それだけ言うと、ハサンは谷の奥へ歩いていった。
-# speaker: eg_edmund
-聞いたかね。作家じゃなく、だそうだ。では作家は、後ろからついて行くとしよう
+# speaker: eg_rashid
+聞いたかね。谷の中で、だそうだ
+# speaker: narrator
+ラシードは膝に手をついて、ゆっくり立ち上がった。
+# speaker: eg_rashid
+膝が、値上げを言いだしている。……聞かなかったことにする
 # speaker: heroine
-# reaction: heroine,exasperated,sweat
-……ついて来るんだ
+# emotion: smile
+ゆっくり行きましょう。お墓は、逃げないから
 -> END
 
 ::: landmark luxor_valley_of_kings
@@ -126,13 +141,13 @@ kind: episode
 landmark: luxor_valley_of_kings
 battle: eg_luxor_main_valley_of_kings_battle
 title: 言った言葉、書いた言葉
-description: ピラミッドのない谷。呪いの本を書く作家と、呪いの話をしない墓の番の男。
+description: ピラミッドのない谷。歩いてきた汗だくの収集家と、呪いの話をしない墓の番の男。
 clear_title: その日に書いた言葉
-clear_description: カーターのその日の日誌は、本の名文より短かった。墓を掘った職人は、サソリに刺されて休んだ。夢を見た王子の墓は、その日は開いていなかった。
+clear_description: カーターのその日の日誌は、本の名文より短かった。墓を掘った職人は、サソリに刺されて休んだ。最初の一段を見つけたのは、名前の残らない誰かだったかもしれない。
 :::
 
 // 観光案内。
-// 券売所の掲示に、その日は夢を見た王（トトメス4世）の墓の名がない（開いている墓は日ごとの掲示：ルクソール A3 観察3）。
+// 券売所の掲示（開いている墓は日ごとの掲示：ルクソール A3 観察3）。
 // ツタンカーメン王墓は別の券（2人で EGP 1,400：ルクソール入場料の表）。入るかは選択肢。入ったらフラグ eg_luxor_tut_tomb_entered。
 // 墓の中は小話 A3-3（小さな王の小さな墓・絵は玄室の壁だけ・約5,000点・歴史の皮肉）。
 // クイズ2（なぜピラミッドでなく谷か）の答え（盗掘）は言わない。峰の形だけを見せる。
@@ -141,26 +156,15 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
-{ cond("episode eg_cairo_main_great_sphinx"):
-    # speaker: heroine
-    スフィンクスのガイドのダリアさんが言ってた谷だ。夢を見た王さまのお墓も、ここにあるんだよね
-- else:
-    # speaker: heroine
-    ナビールさんが言ってた谷だ。絵はがきの王子さまのお墓も、ここにあるんだよね
-}
+# speaker: heroine
+王さまたちの谷。ピラミッドじゃなくて、岩の中のお墓なんだって
 # speaker: narrator
 券売所の横に、その日に開いている墓の名前を書いた掲示があった。
 # speaker: narrator
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
-# emotion: worried
-# term: eg_term_thutmose_iv
-……ない。トトメス4世のお墓。夢を見た、あの王子の
-# speaker: heroine
-# emotion: worried
-今日は、開いてないんだ
-# speaker: narrator
-鞄の中の絵はがきに、彼女はそっと手を当てた。
+# emotion: surprised
+開いてるお墓、毎日ちがうんだ。……お墓にも、お休みの日があるんだね
 # speaker: narrator
 # term: eg_term_tutankhamun
 掲示のいちばん下に、別の券の墓が書いてあった。ツタンカーメン王の墓。二人で千四百ポンド。
@@ -208,7 +212,7 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 
 ::: battle eg_luxor_main_valley_of_kings_battle
 title: 言った言葉、書いた言葉
-description: 呪いの本を書く作家に付きまとわれて、墓の番の男は黙っている。話すなら、作家ではなく二人に、と言う。
+description: 汗だくの収集家に、墓を掘った人たちの話を聞かれて、墓の番の男は黙っていた。話すなら、谷の中で、と言う。
 landmark: luxor_valley_of_kings
 enemy_name: ハサン
 enemy_title: 王家の谷の墓の番
@@ -221,9 +225,9 @@ portrait: abstract
 // ───── 本筋。
 // クイズ1：その日の日誌の言葉／2：なぜ谷か（盗掘と「誰にも見られず、誰にも聞かれず」）／3：職人の出勤簿の休みの理由。
 // 彼女はクイズ1の後に、日誌と本の違いを自分の言葉で受け取る（「言葉が追いつかなくて」）。
-// 頭の # on_done: で、会話の手がかり eg_clue_luxor_carter_diary（推理B・告白のデートで読む）を渡す。
-// 終わりに、掲示に名がなかった夢の王の墓の話。ハサン「墓は逃げない。逃げるのは、人の時間だ」。彼女「……じゃあ、どこにあるんだろう」
-// （割れた後半の続きは谷にはない。ルクソール神殿のフィナーレへ）。
+// 頭の # on_done: で、会話の手がかり eg_clue_luxor_carter_diary を渡す。
+// ラシードがそばで聞いている（古い稿のエドマンドの役）。出勤簿の後に、彼が工房の舟を直していた若い弟子の話をする（サイードの前触れ）。
+// 終わりに、最初の一段を見つけた水運びの少年の話（言い伝え）。彼女が、自分の舟を彫った人と直した人を思う。
 === eg_luxor_main_valley_of_kings_battle ===
 # scene: battle
 # on_done: clue eg_clue_luxor_carter_diary
@@ -232,19 +236,18 @@ portrait: abstract
 墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、帳面に写している。
 # speaker: narrator
 数字を一つ写すたびに、鉛筆の先をなめる。急ぐ様子は少しもない。
-# speaker: eg_edmund
-追いついたぞ。さあ、谷の中だ。約束どおり話してもらおう
+# speaker: eg_rashid
+……追いついた。谷の中だ。話してもらおう
 # speaker: enemy
 # cutin: name
 約束はしてない。毎日、同じ墓の、同じ数字を写す。それが俺の仕事だ
 # speaker: enemy
 ……あんたたちは、呪いの話をしに来たのか
 # speaker: heroine
-いいえ。お墓を見に来ました。それと、夢を見た王子さまのお墓を
+いいえ。お墓を見に来ました。……掘った人たちのお話も
 # speaker: enemy
-なら、話す。作家には話さない。作家が勝手に聞くのは、止めない
-# speaker: eg_edmund
-# reaction: heroine,exasperated,sweat
+なら、話す。そこの汗だくの人が勝手に聞くのは、止めない
+# speaker: eg_rashid
 寛大なことだ
 { cond("flag eg_luxor_tut_tomb_entered"):
     # speaker: enemy
@@ -257,8 +260,8 @@ portrait: abstract
 一九二二年の、十一月二十六日。カーターは、ろうそくで、扉の穴から中をのぞいた
 # speaker: enemy
 後ろで待っていたカーナーヴォン卿が聞いた。何か見えるか、と
-# speaker: eg_edmund
-それだ！　あの有名な一言だよ
+# speaker: eg_rashid
+よく知られた答えがあったな。素晴らしいものが、だったか
 
 ::: quiz eg_luxor_valley_of_kings_carter_diary
 difficulty: medium
@@ -284,10 +287,8 @@ wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でし�
 {heroine_name}は、少し考えてから言った。
 # speaker: heroine
 その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて
-# speaker: eg_edmund
-待ちたまえ、今のをもう一度。……追いつかなくて、か
-# speaker: narrator
-エドマンドが手帳をめくり、慌てて何か書きつける。ハサンは見もしない。
+# speaker: eg_rashid
+言葉が、追いつかない。……値段が追いつかない品なら、わたしも何度か見た。そういうときは、黙って財布をしまう
 # speaker: enemy
 本は、あとから書いた。言葉を足すのは、あとからでもできる
 # speaker: narrator
@@ -349,21 +350,23 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
     # speaker: enemy
     休んだ理由が書いてある。目の病。サソリにひどく刺された。……三千年前も、同じだ
 }
-# speaker: narrator
-エドマンドの手帳の上で、ペンが勢いよく走りだした。
-# speaker: eg_edmund
-# em: 使える
-ほう。それは使える
-# speaker: narrator
-ハサンが、初めてエドマンドの方を向いた。
+# speaker: eg_rashid
+サソリに刺されて、休んだ。……それでも、墓は仕上がった
+# speaker: eg_rashid
+その男の名は、残っているのか
 # speaker: enemy
-使える、で書くなよ
-# speaker: eg_edmund
-では、何で書けと？
-# speaker: enemy
-刺されて、痛かった、で書け
+名簿には、ある。墓の壁には、ない
+# speaker: eg_rashid
+そういうものだ
 # speaker: narrator
-エドマンドのペンが止まった。言い返す言葉を探して、見つからなかったらしい。
+ラシードは、杖がわりの傘の先で、足もとの砂を一度だけつついた。
+# speaker: eg_rashid
+ナビーラの工房の舟も、彫ったのは亭主だった。だが、傷んだのを直していたのは、若い弟子だ。……その弟子の名を、わたしは四十年、聞きもしなかった
+# speaker: heroine
+# emotion: surprised
+弟子さんが、いたんですか
+# speaker: eg_rashid
+いた。口数の少ない若いのが。亭主が死んでからは、見なくなった
 # speaker: enemy
 子どものころ、谷の入口で、呪いの話をして客を集める大人がいた
 # speaker: enemy
@@ -375,14 +378,12 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから
 # speaker: narrator
 ハサンは答えずに、帳面に次の数字を書いた。
-# speaker: eg_edmund
-……最終章が、まだ書けなくてね。今の話は、預かっておく
-# speaker: narrator
-エドマンドは手帳を閉じ、上着の内ポケットにしまった。いつもの芝居がかった調子は、そこになかった。
+# speaker: eg_rashid
+……今の話には、値段がつけられない。黙って、聞いておく
 {
 - battle_score == 3:
     # speaker: enemy
-    三つとも知ってたか。作家より、あんたたちの方が谷を知ってる
+    三つとも知ってたか。歩いてきた人より、あんたたちの方が谷を知ってる
 - battle_score >= 1:
     # speaker: enemy
     知らなかったことは、覚えて帰れ。それでいい
@@ -391,18 +392,19 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
     一つも知らなかったか。……それでいい。知ってると思って来る客より、ずっといい
 }
 # speaker: heroine
-ハサンさん。夢を見た王子さまのお墓、今日は掲示に名前がなかったんです
+ハサンさん。ツタンカーメンのお墓って、最初は、どうやって見つかったんですか
 # speaker: enemy
-なら、今日は開いてない。墓は逃げない。逃げるのは、人の時間だ
-# speaker: narrator
-{heroine_name}は谷の上の峰を見上げ、それから鞄の上から、絵はがきのあたりを押さえた。
-# speaker: heroine
-# emotion: worried
-割れた続きは、谷にはなかったね
-# speaker: narrator
-# pause: 800
-彼女は、少しのあいだ黙っていた。
+最初の一段は、砂の下から出た。カーターの記録では、作業員が見つけた、とある
+# speaker: enemy
+……水を運んでいた子どもが、決められた所の外で砂を掘っていて見つけた、という話もある。本当かは、分からない
 # speaker: heroine
 # emotion: serious
-……じゃあ、どこにあるんだろう
+名前の残らない誰かが、いちばん最初の一段を
+# speaker: eg_rashid
+そういう話は、たいてい、本当だ。値札がついていないからな
+# speaker: narrator
+{heroine_name}は谷の上の峰を見上げ、それから、上着の上から、内ポケットの舟を押さえた。
+# speaker: heroine
+# emotion: serious
+わたしの舟も、誰かが彫って、誰かが直したんだよね。……その人の名前、どこかに残ってるのかな
 -> END

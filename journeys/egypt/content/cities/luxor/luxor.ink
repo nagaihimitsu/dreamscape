@@ -1,8 +1,14 @@
 // luxor の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。
 
-::: item eg_luxor_boat_model
-name: 神さまの舟の模型
-description: ルクソール神殿の係のザイナブが、子どもたちへの説明のために鞄に入れていた、手のひらほどの木の舟。オペトの祭りで神さまを運んだ舟をまねている。説明を最後まで聞かなかった人がもらえる。
+::: item eg_luxor_down_boat
+name: 帆を下ろした舟
+description: ルクソールのマフムード船長のファルーカに、二艘並べて飾られていた木の舟の片方。帆を畳み、櫂を下ろして、流れに乗って北へ帰る形。舳先に目が描いてある。
+carry: journey
+:::
+
+::: item eg_luxor_keel_rubbing
+name: 竜骨の写し
+description: 白い帆の舟と、帆を下ろした舟の竜骨の彫りを、手帳の紙に鉛筆でこすって写したもの。二枚を重ねると、一つの字になる。
 carry: journey
 :::
 
@@ -12,29 +18,11 @@ description: ルクソールから北へ乗った夜の列車の、切符の控�
 carry: journey
 :::
 
-::: item eg_luxor_scarab_amulet
-name: 心臓のスカラベ
-description: カルナック神殿の出口の屋台で、彼女が選んだ小さな灰色の石のスカラベ。昔は、死後に心臓を量られるとき、心臓が持ち主に不利なことを言わないよう願うお守りだった。
-carry: journey
-:::
-
-::: person eg_yusuf
-name: ユースフ
-call: 御者
-title: 馬車の御者
-description: ルクソール駅前の馬車の御者。馬の名前はカーター。思いこんだら、聞き返さずに走りだす。姉はルクソール神殿で働いている。
-:::
-
-::: person eg_zaynab
-name: ザイナブ
-title: ルクソール神殿の係の人
-description: ユースフの姉。大学でこの神殿のことを習った。話しはじめると止まらないので、急ぐ日は、説明の代わりに問いを出す。
-:::
-
-::: person eg_abdu
-name: アブドゥ
-title: カルナック神殿の番人
-description: 聖なる池のスカラベの前で、客の七回を大声で数える番人。話を盛る。直されると、もっと盛る。
+::: person eg_captain_mahmoud
+name: マフムード
+call: 船長
+title: ファルーカの船長
+description: ルクソールの東岸のファルーカの船長。「北へ帰る舟は縁起がいい」と、帆を下ろした舟の模型を二艘、船に飾っている。話が長い。舟の扱いは確か。
 :::
 
 ::: person eg_hasan
@@ -47,24 +35,6 @@ description: 西岸の村の人。毎日、同じ墓の同じ数字を帳面に�
 name: マナール
 title: 熱気球の操縦士
 description: 確認を声に出して数える操縦士。娘に「空は大丈夫」と言えるように。
-:::
-
-::: person eg_luxor_scarab_seller
-name: 屋台の女
-title: スカラベのお守りの屋台
-description: カルナック神殿の出口の道ばたで、小さな石のスカラベを売っている。客の指がどれに戻るかを見ている。
-:::
-
-::: person eg_luxor_temple_guard
-name: 門の係
-title: ルクソール神殿の門の係
-description: ルクソール神殿の門に立つ年配の係。同僚のザイナブのところへ、弟が客を連れてくるのを、毎日見ている。
-:::
-
-::: person eg_luxor_yusuf_mother
-name: ユースフの母
-title: ユースフとザイナブの母
-description: 息子が呼んだ客のために、朝から鳩を詰めて待っていた。
 :::
 
 ::: person eg_luxor_beard_seller
@@ -118,30 +88,16 @@ title: 帳面を持つ茶売り
 description: メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかを帳面に書かせる。
 :::
 
-::: person eg_harrison
-name: ハリソン
-call: つば広の帽子の男
-title: 冒険家
-description: 調査隊の測量係。崖の谷あいの盗掘の穴に、夜に一人で下りて測った。蛇は大嫌いだが、それでも下りる。物は、出た穴の記録と一緒に帰すものだと言う。
-:::
-
-::: person eg_luxor_duke
-name: デューク
-call: カウボーイの帽子の男
-title: イリノイ州カルナックの農家
-description: アメリカのカルナック村（人口四百三十）から、名前の親の神殿に、手縫いの横断幕を届けに来た。村の二百五十周年の行進の、正装のまま。
-:::
-
-::: person eg_luxor_nagwa
-name: ナグワ
-call: 飲み物売りの女の人
-title: カルナックの入口の飲み物売り
-description: カルナック神殿の入口の日陰で、冷たい水と炭酸を売っている。うちのあたりも、カルナック。
-:::
-
 ::: word eg_luxor_word_aywa
 word: أيوه
 reading: アイワ
 meaning: はい
 note: くだけた「はい」の返事。
+:::
+
+::: word eg_luxor_word_furn
+word: فرن
+reading: フルン
+meaning: 窯
+note: パンを焼く窯も、焼き物の窯も同じ言葉。
 :::

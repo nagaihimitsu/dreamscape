@@ -52,7 +52,7 @@ INCLUDE modules.ink
     そう言う彼の手には、同じ番号の束が、もう一つ残っていた。
 - else:
     # speaker: narrator
-    宿の入口で、受付のナビールが手を振っていた。ターレクは、深く頭を下げて応える。
+    宿の入口で、支配人が手を振っていた。ターレクは、深く頭を下げて応える。
     # speaker: eg_tarek
     会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
     # speaker: heroine
@@ -176,7 +176,7 @@ INCLUDE modules.ink
     ギザの大きなスフィンクスの足もとに、夢の石を建てた王です。夢を見て、王になったと書かせた
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    あ、宿でもらった絵はがきの……
+    夢で、王さまに……？　夢って、そんなに頼りになるの
 }
 # speaker: heroine
 夢を見た王子が、王になってから、ここで彫らせたのかもしれないんだ

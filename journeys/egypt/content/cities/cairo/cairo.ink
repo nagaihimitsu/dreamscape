@@ -1,8 +1,15 @@
 // cairo の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。
 
-::: item eg_cairo_brass_dish
-name: 真鍮の小皿
-description: ハーン・ハリーリの真鍮の工房で、壁の小皿を一枚ずつのぞいて、自分で選んだ一枚。誰の注文でもなく、主人が勝手に打った模様で、線が一か所だけ少し曲がっている。
+::: item eg_cairo_up_boat
+name: 白い帆の舟
+description: 夜のハーン・ハリーリの露店で、彼女が生まれて初めて値切って買った、手のひらほどの木の舟。帆の綱だけが本物の細い縄で結んであり、舳先に目が描いてある。
+carry: journey
+:::
+
+::: item eg_cairo_letter
+name: ナビーラの手紙
+description: ハーゼムの祖母ナビーラが、孫にあてて書いた手紙。半分以上が、こぼしたお茶でにじんでいる。南へ発つ夜の駅のホームで、ハーゼムから預かった。
+carry: journey
 :::
 
 ::: item eg_cairo_fanous
@@ -13,12 +20,6 @@ description: ハーン・ハリーリの屋台で買った、電池で灯る小�
 ::: item eg_cairo_cartouche
 name: 名前のカルトゥーシュ
 description: 台地の下の町のパピルスの店で、シャイマーが二人の名前を一つずつ、輪の中に絵の字で描いてくれた。輪は、王の名を悪いものから守る印だったという。
-:::
-
-::: item eg_cairo_postcard_dream_stele
-name: 夢の碑文の絵はがき
-description: カイロの宿の忘れ物の引き出しにあった、古い絵はがき。表は、砂から顔を出したスフィンクス。
-carry: journey
 :::
 
 ::: item eg_cairo_ticket_stub
@@ -32,6 +33,60 @@ carry: journey
 ::: item eg_cairo_taameya
 name: アシュラフのターメイヤ
 description: サッカラへのタクシーで、運転手のアシュラフが紙に包んで持たせてくれたターメイヤのサンドイッチ。
+:::
+
+::: person eg_hazem
+name: ハーゼム
+call: 青年
+title: 「カイロ一」の案内人
+description: 名刺の「カイロ一の」は手書き。オールド・カイロの舟の模型の工房のおかみ、ナビーラの孫。祖父が彫った十二艘の舟を、先月、借金のかたに売ってしまった。
+:::
+
+::: person eg_rashid
+name: ラシード
+call: 白い口ひげの老人
+title: 手仕事の模型の収集家
+description: 引退した輸入商。四十年、ナビーラの工房の客で、なぞなぞの好敵手だった。値段には一ポンドも上乗せしない。タクシー代を惜しんで歩く。約束は、必ず守る。
+:::
+
+::: person eg_said_baker
+name: サイード
+call: パン売りの男
+title: ギザのふもとのパン屋
+description: 毎朝、ギザのふもとの町から自転車で、ダウンタウンの宿々へパンを届けに来る。口数は少ない。パンに押す焼き印は、舳先の目。
+:::
+
+::: person eg_salah
+name: サラーハ
+call: 帳面の男
+title: 取り立て屋
+description: ハーゼムに金を貸している。分厚い帳面を手放さない、几帳面な人。乱暴はしない。礼儀正しく、どこまでも追ってくる。
+:::
+
+::: person eg_musa
+name: ムーサ
+call: 足の速い若い男
+title: サラーハの甥
+description: 叔父の手伝いで、ハーゼムの居所を探して歩く。足が速い。叔父の帳面の字は、まだ読めない。
+:::
+
+::: person eg_adly
+name: アドリー
+title: ハーン・ハリーリの露店の主
+description: 「うちは、全部売れる店だ」が口癖。毎晩、棚を空っぽにするのが自慢。
+:::
+
+::: person eg_cairo_felucca_boy
+name: ヤーシーン
+call: 男の子
+title: 船頭アッバースの見習い
+description: 十歳。本物の舟はまだ早いと言われて、親方に買ってもらった木の舟を、紐につけて川に浮かべている。帆をたたんだ、下る舟。
+:::
+
+::: person eg_cairo_hotel_manager
+name: 支配人
+title: カイロの宿の支配人
+description: ダウンタウンの古い宿の支配人。ロビーの棚に、白い帆の木の舟を一艘飾っている。ロビーで騒がれると、泣きそうになる。
 :::
 
 ::: person eg_demiana
@@ -56,7 +111,7 @@ description: 大エジプト博物館で古い物の修理をしている。手�
 ::: person eg_edmund
 name: エドマンド
 title: イギリスの作家
-description: カイロの宿のバーで、『ツタンカーメンの呪い』の新しい本の、最後の章を書きあぐねていた作家。書いた行より、消した線のほうが多い。
+description: 『ツタンカーメンの呪い』を三十年書いてきた作家。新しい本の最後の章を、タハリールの博物館の前庭で書いている。書いた行より、消した線のほうが多い。
 call: 白髪まじりの男
 :::
 
@@ -64,13 +119,6 @@ call: 白髪まじりの男
 name: サミール
 title: 寝台車の乗務員
 description: カイロとルクソールを行き来する寝台車の乗務員。ノックは二回。三回のときは、急ぎの用。
-:::
-
-::: person eg_said
-name: サイード
-call: 老人
-title: 聞きこみをする時計屋
-description: シタデルの時計塔の下で、時刻を聞いては人の目を見ていた時計屋。あの塔の時計が動いたことがあるのかを、まだ確かめている。
 :::
 
 ::: person eg_cairo_citadel_guard
@@ -92,25 +140,11 @@ title: 電話の向こうの声
 description: アマルの電話の向こうの、ゆっくりした声。父が若いころ、アズハルで学んだという。
 :::
 
-::: person eg_mahmoud
-name: マフムード
-call: 工房の主人
-title: 半値より下げたことのない真鍮の職人
-description: ハーン・ハリーリで、ひげが黒かったころから真鍮の皿を打つ工房をしている。客が来ても槌を止めない。値切られても言い値の半分より下では売らないのが自慢。言った値段は引っこめない。
-:::
-
 ::: person eg_karim
 name: カリーム
 call: 給仕
 title: 路地のアフワの給仕
 description: ハーン・ハリーリの路地の、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて返す。
-:::
-
-::: person eg_hamza
-name: ハムザ
-call: 板をかついだ少年
-title: 真鍮の板の卸の息子
-description: ハーン・ハリーリの真鍮の板の卸の息子。板の束を肩にかついで路地を走り、先月の分の代金を取り立てる。板の値段を大声で言ってしまう。
 :::
 
 ::: person eg_cairo_ahwa_regular
@@ -142,20 +176,6 @@ name: カルカデ売り
 name: ランタン屋
 :::
 
-::: person eg_dalia
-name: ダリア
-call: ガイド
-title: ギザの台地のガイド
-description: 大スフィンクスの見物の台で、団体に三分の説明をしていたガイド。台本にない質問には三分では答えられず、今度は三分じゃない案内をしてみたい、と言った。
-:::
-
-::: person eg_fathi
-name: ファトヒ
-call: 無線の声
-title: ダリアの会社の上司
-description: ダリアの会社の上司。団体を時間どおりに回すことと、案内の長さを気にしている。
-:::
-
 ::: person eg_shaimaa
 name: シャイマー
 call: 店の女性
@@ -169,12 +189,6 @@ name: 団体の客
 
 ::: person eg_cairo_papyrus_owner
 name: 店主
-:::
-
-::: person eg_nabil
-name: ナビール
-title: カイロの宿の受付係
-description: カイロの宿の受付に四十年立つ人。紙の台帳と、忘れ物の引き出しを守っている。もうすぐ、この台を降りる。
 :::
 
 ::: person eg_mustafa
@@ -269,32 +283,6 @@ title: 王のミイラの部屋の番
 description: 国立エジプト文明博物館の、王のミイラの部屋の番。静かにしてもらうのが仕事で、パスポートの質問を毎日数えている。
 :::
 
-::: person eg_otto
-name: オットー
-call: 白いカーネーションの男
-title: 怪盗紳士
-description: 盗むのは、盗まれた物だけ。返す先は、持ち主の土地。ギザでは写真屋、ルクソールの宿では添乗員だった。「持ち主のもとへ。——O.B.」の名刺を残す。
-:::
-
-::: person eg_margaret
-name: マーガレット
-call: 鹿撃ち帽の女の人
-title: 保険の調査員
-description: 依頼ごとに雇われる保険の調査員。かばんの紐の穴一つから、何が起きたかを言い当てる。書類どおりの物を書類どおりの所へ戻せば、報酬が出る。
-:::
-
-::: person eg_cairo_caper_driver
-name: 運転手
-title: 大エジプト博物館へのタクシーの運転手
-description: 知らない人が後ろの席に乗りこんできても、黙って自分の道を走った。
-:::
-
-::: person eg_cairo_caper_officer
-name: 警察の人
-title: 宿に来た警察の人
-description: 夜のカイロの宿に呼ばれて、緑の石のスカラベを受け取った。裏の字を照明にかざしてから、名前の欄を指さした。
-:::
-
 ::: word eg_cairo_word_ahlan_wa_sahlan
 word: أهلا وسهلا
 reading: アハラン・ワ・サハラン
@@ -370,6 +358,13 @@ word: كركديه
 reading: カルカデ
 meaning: ハイビスカス（ローゼル）、その花のお茶
 note: 赤いハイビスカスのお茶。温かくも、氷で冷やしても飲む。
+:::
+
+::: word eg_cairo_word_aish
+word: عيش
+reading: アエーシ
+meaning: パン
+note: エジプトの平たく丸いパン。エジプトの言い方。
 :::
 
 ::: word eg_cairo_word_taameya

@@ -430,14 +430,14 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 稽古が、また始まった。真ん中で太い声が一度だけ谷間に高く響き、最後に、全員が地面に座りこんだ。誰も、頭を下げなかった。
 # speaker: narrator
 立ち上がった{heroine_name}の服の裾に、乾いた土がついていた。彼女はそれを払わずに、少しのあいだ眺めていた。
-{ cond("battle eg_cairo_special_b_egyptian_museum"):
+{ cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
     # emotion: smile
-    エドマンドさんの最後の章、職人さんの話になったよね。……この座り込みも、教えてあげたいな
+    ラシードさんに、教えてあげたいな。お墓を掘った手の人たち、座り込みまでしてたって
 - else:
     # speaker: heroine
     # emotion: smile
-    呪いの本を書いてるエドマンドさんに、教えたいな。呪いより、ずっとにぎやかな話だもん
+    王さまのお墓を掘った人たちの村、なんだよね。……呪いより、ずっとにぎやかな話
 }
 # speaker: heroine
 # emotion: teasing

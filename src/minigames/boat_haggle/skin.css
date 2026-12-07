@@ -1,0 +1,143 @@
+/* The carved boat's haggle (Skin.tsx): over the scene's picture (the stall at dusk), the boat stands on the counter in the
+   middle, the heroine on the left and Adly on the right, the tags hang over them in a row. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --boat-haggle-hull-ground: #8a8c91;
+  --boat-haggle-hull-edge: #45474c;
+  --boat-haggle-grain-line: rgba(40, 41, 45, 0.4);
+  --boat-haggle-mast-line: #5d5f64;
+  --boat-haggle-sail-ground: #f4f4f5;
+  --boat-haggle-sail-edge: #7c7e84;
+  --boat-haggle-rope-line: #3c3e43;
+  --boat-haggle-knot-line: #2a2b2f;
+  --boat-haggle-knot-ring: #ffffff;
+  --boat-haggle-gaze-line: #ffffff;
+  --boat-haggle-counter-ground: rgba(28, 29, 32, 0.55);
+  --boat-haggle-drawn-face: #b9bbc0;
+  --boat-haggle-drawn-hair: #6a6c72;
+  --boat-haggle-drawn-line: #4a4c52;
+  --boat-haggle-drawn-body: #8d8f95;
+  --boat-haggle-strike-line: #4a4c52;
+}
+.mg-boat-haggle { position: absolute; inset: 0; color: var(--ds-ink); container-type: size; }
+
+/* The tags: four in a row at the top, the one on show large and framed, the passed ones struck out, the coming faint; once
+   he is stubborn, the tag below 400 is struck and faint too. */
+.mg-boat-haggle-tags { position: absolute; z-index: 2; top: 2%; left: 4%; right: 4%; display: flex; gap: var(--ds-space-2); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.mg-boat-haggle-tags li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  max-width: 96px;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: var(--ds-edge) solid transparent;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-smoke);
+  color: var(--ds-on-dark);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+}
+.mg-boat-haggle-tags small { color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); }
+.mg-boat-haggle-price { font-size: var(--ds-text-large); font-variant-numeric: tabular-nums; }
+.mg-boat-haggle-tags li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
+.mg-boat-haggle-tags li[data-state="passed"] .mg-boat-haggle-price,
+.mg-boat-haggle-tags li[data-state="gone"] .mg-boat-haggle-price { text-decoration: line-through 2px var(--boat-haggle-strike-line); }
+.mg-boat-haggle-tags li[data-state="coming"], .mg-boat-haggle-tags li[data-state="gone"] { opacity: var(--ds-opacity-faint); }
+.mg-boat-haggle-tags li[data-state="now"] { border-color: var(--ds-on-dark); background: var(--ds-dark); }
+.mg-boat-haggle-tags li[data-state="now"] .mg-boat-haggle-price { font-size: var(--ds-text-heading); }
+.mg-boat-haggle-tags li[data-deal] { border-style: double; }
+
+/* The counter and the boat on it, in the middle behind the two. */
+.mg-boat-haggle-counter { position: absolute; left: 22%; right: 22%; bottom: 10%; height: 6%; border-radius: var(--ds-radius-control); background: var(--boat-haggle-counter-ground); }
+.mg-boat-haggle-boat { position: absolute; left: 50%; bottom: 14%; width: 44%; max-width: 220px; height: 46%; transform: translateX(-50%); overflow: visible; }
+.mg-boat-haggle-hull { fill: var(--boat-haggle-hull-ground); stroke: var(--boat-haggle-hull-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.mg-boat-haggle-grain { fill: none; stroke: var(--boat-haggle-grain-line); stroke-width: 1; }
+.mg-boat-haggle-mast { fill: none; stroke: var(--boat-haggle-mast-line); stroke-width: 2.4; stroke-linecap: round; }
+.mg-boat-haggle-sail { fill: var(--boat-haggle-sail-ground); stroke: var(--boat-haggle-sail-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-boat-haggle-rope { fill: none; stroke: var(--boat-haggle-rope-line); stroke-width: 1; }
+.mg-boat-haggle-knot-loop { fill: none; stroke: var(--boat-haggle-knot-line); stroke-width: 1.8; stroke-linecap: round; }
+.mg-boat-haggle-knot-ring { fill: none; stroke: var(--boat-haggle-knot-ring); stroke-width: 0; opacity: 0; transition: opacity var(--motion-fast) var(--ease-out); }
+/* His eyes on the knot: the knot gets a white ring and a glow (with less motion: the same, without the pulse). */
+.mg-boat-haggle-knot[data-on] .mg-boat-haggle-knot-ring { stroke-width: 2.2; opacity: 1; animation: mg-boat-haggle-glint 600ms ease-in-out infinite alternate; }
+@keyframes mg-boat-haggle-glint { from { stroke-width: 1.6; } to { stroke-width: 3; } }
+.mg-boat-haggle[data-still] .mg-boat-haggle-knot-ring { animation: none; transition: none; }
+
+/* The dotted line of his gaze, from his face to the bow (only while his eyes are on the knot). */
+.mg-boat-haggle-gaze { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; pointer-events: none; }
+.mg-boat-haggle-gaze path { fill: none; stroke: var(--boat-haggle-gaze-line); stroke-width: 0.8; stroke-dasharray: 1.4 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mg-boat-haggle-gaze[data-on] { opacity: 1; }
+.mg-boat-haggle-gaze[data-on] path { stroke-width: 3; }
+
+/* Her: on the left from the bottom; she leans in as she says her line. */
+.mg-boat-haggle-her { position: absolute; left: 0; bottom: 0; display: block; width: 40%; height: 60%; transform-origin: 50% 100%; transition: transform var(--motion-fast) var(--ease-out); }
+.mg-boat-haggle-her > * { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-boat-haggle-her[data-cue] { transform: translateX(4%) rotate(3deg); }
+
+/* Him: on the right from the bottom. Each look is its own pose, read from his body as well as his words and the gaze line:
+   boasting, he stands tall by the boat; calling to the street, he turns to the right; his eyes on the knot, he leans to
+   the boat; his bluff, his back turned; settled, a nod. */
+.mg-boat-haggle-owner { position: absolute; right: 0; bottom: 0; display: block; width: 46%; height: 64%; transform-origin: 50% 100%; transition: transform 220ms ease-out; }
+.mg-boat-haggle-sway { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.mg-boat-haggle-sway > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-boat-haggle-owner[data-figure="drawn"] .mg-boat-haggle-sway { display: flex; align-items: flex-end; justify-content: center; }
+.mg-boat-haggle-drawn { width: 80%; height: auto; }
+.mg-boat-haggle-drawn-face { fill: var(--boat-haggle-drawn-face); }
+.mg-boat-haggle-drawn-hair { fill: var(--boat-haggle-drawn-hair); }
+.mg-boat-haggle-drawn-line { fill: none; stroke: var(--boat-haggle-drawn-line); stroke-width: 2; stroke-linecap: round; }
+.mg-boat-haggle-drawn-body { fill: var(--boat-haggle-drawn-body); }
+.mg-boat-haggle[data-look="boast"] .mg-boat-haggle-owner { transform: scale(1.04) translateY(-2%); }
+.mg-boat-haggle[data-look="street"] .mg-boat-haggle-owner { transform: translateX(6%) rotate(5deg); }
+.mg-boat-haggle[data-look="knot"] .mg-boat-haggle-owner { transform: translateX(-4%) rotate(-4deg); }
+.mg-boat-haggle[data-look="turn"] .mg-boat-haggle-owner { transform: translateX(8%) scale(-0.96, 0.96); }
+.mg-boat-haggle[data-look="settle"] .mg-boat-haggle-owner { animation: mg-boat-haggle-nod 520ms ease-in-out 2 alternate; }
+.mg-boat-haggle[data-look="street"] .mg-boat-haggle-sway { animation: mg-boat-haggle-call 640ms ease-in-out infinite alternate; }
+.mg-boat-haggle[data-ended="out"] .mg-boat-haggle-owner, .mg-boat-haggle[data-ended="leave"] .mg-boat-haggle-owner,
+.mg-boat-haggle[data-ended="none"] .mg-boat-haggle-owner { transform: translateX(4%) rotate(-3deg); }
+@keyframes mg-boat-haggle-nod { from { transform: translateY(0); } to { transform: translateY(3%); } }
+@keyframes mg-boat-haggle-call { from { transform: translateY(0); } to { transform: translateY(-2%); } }
+/* A cue: he flinches (it landed or called his bluff) or stiffens (it bounced). */
+.mg-boat-haggle-sway[data-answer="landed"], .mg-boat-haggle-sway[data-answer="called"] { animation: mg-boat-haggle-flinch 240ms ease-out; }
+.mg-boat-haggle-sway[data-answer="bounced"] { animation: mg-boat-haggle-stiff 260ms ease-out; }
+@keyframes mg-boat-haggle-flinch { 35% { transform: translate(-4%, 2%) scale(0.96, 1.04); } }
+@keyframes mg-boat-haggle-stiff { 40% { transform: translateX(3%) scale(1.04); } }
+/* Less motion: the poses are still, at once. */
+.mg-boat-haggle[data-still] .mg-boat-haggle-owner, .mg-boat-haggle[data-still] .mg-boat-haggle-her { animation: none; transition: none; }
+.mg-boat-haggle[data-still] .mg-boat-haggle-sway { animation: none; }
+
+/* The words: his, a pane of glass under the tags on his side; hers, on her side above her. */
+.mg-boat-haggle-bubble, .mg-boat-haggle-line {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  overflow-wrap: anywhere;
+  animation: mg-boat-haggle-say 200ms var(--ease-out, ease-out) both;
+}
+.mg-boat-haggle-bubble { top: 25%; right: 4%; max-width: min(58%, 250px); }
+.mg-boat-haggle-line { top: 40%; left: 4%; max-width: min(50%, 210px); font-weight: var(--ds-weight-medium); }
+@keyframes mg-boat-haggle-say { from { opacity: 0; transform: translateY(4px); } }
+.mg-boat-haggle[data-still] .mg-boat-haggle-bubble, .mg-boat-haggle[data-still] .mg-boat-haggle-line { animation: none; }
+
+@media (max-height: 620px) {
+  .mg-boat-haggle-tags { top: 1%; }
+  .mg-boat-haggle-bubble { top: 23%; }
+}
+/* A short field: the tags and the words only, over the two. */
+@container (max-height: 300px) {
+  .mg-boat-haggle-boat { height: 40%; }
+  .mg-boat-haggle-her, .mg-boat-haggle-owner { height: 50%; }
+  .mg-boat-haggle-bubble { top: 22%; right: auto; left: 4%; max-width: calc(100% - var(--ds-space-6)); }
+  .mg-boat-haggle-line { display: none; }
+}
+@container (max-height: 180px) {
+  .mg-boat-haggle-her, .mg-boat-haggle-owner, .mg-boat-haggle-counter, .mg-boat-haggle-gaze { display: none; }
+  .mg-boat-haggle-bubble { top: auto; bottom: var(--ds-space-2); }
+}

@@ -20,7 +20,8 @@
       "cairo_ramses_station",
       "cairo_memphis",
       "cairo_dahshur",
-      "cairo_serapeum"
+      "cairo_serapeum",
+      "cairo_nazlet_el_samman"
     ],
     "productionStatus": "complete",
     "arrivalStoryId": "eg_cairo_arrival",
@@ -61,7 +62,7 @@
               "episodeCompleted": "eg_cairo_main_great_sphinx"
             }
           },
-          "絵はがきの顔に、本物で会えるんだ。前脚の間の石も、ちゃんと見たいな"
+          "写真でしか見たことない顔に、本物で会えるんだ。前脚の間の石も、ちゃんと見たいな"
         ],
         "latitude": 29.97526,
         "longitude": 31.13758,
@@ -388,7 +389,7 @@
         "descriptionJa": "マムルーク朝に商いの中心として生まれた市場の地区。路地に土産物や工芸の店が並び、1797年に開いたとされるエル・フィシャウィ・カフェもある。",
         "heroineLinesJa": [
           {
-            "textJa": "値切りって、下がりすぎても困るんだね。……次は、ほどほどにする",
+            "textJa": "値切るの、一回やったら、ちょっと楽しくなっちゃった。……舟は、もう一艘で十分だけど",
             "when": {
               "flag": "eg_cairo_haggled"
             }
@@ -508,7 +509,7 @@
         "descriptionJa": "ギザの台地に、クフ王・カフラー王・メンカウラー王の三つのピラミッドが並ぶ。大ピラミッドの外側は、かつてトゥーラの白い石灰岩で覆われていた。",
         "heroineLinesJa": [
           {
-            "textJa": "払う人がいるから見える、ってダリアさん言ってたね。あの台地の砂",
+            "textJa": "台地の端から、ふもとの町の屋根が見えたね。毎朝のパンは、あの屋根の下から来るんだ",
             "when": {
               "episodeCompleted": "eg_cairo_finale"
             }
@@ -13596,7 +13597,7 @@
         "cityId": "cairo",
         "placeId": "cairo_khan_el_khalili",
         "category": "main",
-        "titleJa": "値切らない客は、話をしない客だ",
+        "titleJa": "全部売れる店",
         "activityMinutes": 75
       },
       {
@@ -13620,7 +13621,7 @@
         "cityId": "cairo",
         "placeId": "cairo_giza_pyramids",
         "category": "main",
-        "titleJa": "案内書にないこと",
+        "titleJa": "窯が焼き上がるまで",
         "activityMinutes": 120,
         "admissionCost": 1400
       },
@@ -13689,15 +13690,15 @@
       {
         "id": "eg_cairo_date_confession",
         "cityId": "cairo",
-        "placeId": "cairo_great_sphinx",
+        "placeId": "cairo_nile_felucca",
         "category": "date",
-        "titleJa": "割れた石の続き",
-        "activityMinutes": 45,
-        "admissionCost": 1400,
+        "titleJa": "行きは風、帰りは",
+        "activityMinutes": 60,
+        "admissionCost": 500,
         "startWindows": [
           {
-            "start": 840,
-            "end": 960
+            "start": 900,
+            "end": 1080
           }
         ]
       },
@@ -13742,7 +13743,7 @@
     ],
     "nightLinesJa": [
       "クラクションの音、子守歌にはならないね。でも、少し慣れてきたかも",
-      "絵はがき、寝る前にもう一回見ちゃった。余白って、見るたびに広くなる気がする",
+      "舟、寝る前にもう一回、耳の横で振っちゃった。……やっぱり、音はしない",
       "窓から、ミナレットの灯りが見えるよ。町じゅうに、塔が立ってるんだね",
       "明日の行き先、わたしが一つ決めてもいい？　言う前に、ちょっとだけ考えさせて",
       "今日、何回ありがとうって言ったかな。途中から、ちゃんと相手の目を見て言えた"
@@ -21722,34 +21723,6 @@
         "claimJa": "「From the top of those pyramids, forty centuries are contemplating you.」を、記事は General Bonaparte の Order of the Day（日々の命令）として引く（Roberts 2015 を引用。原典は開いていない）。"
       }
     ],
-    "eg_cairo_finale_sphinx_nose": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Sphinx of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。1737年のノルデンの絵で鼻がない。顔に棒かのみの跡が2か所。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Sphinx of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "マクリーズィーは1378年のサーイム・アッ＝ダフルの偶像破壊とする。10世紀から壊れていたとする記述や、14世紀のマムルークのせいとする書き手もいる（原典は開いていない）。"
-      }
-    ],
-    "eg_cairo_finale_sand_punishment": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Sphinx of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "legend",
-        "claimJa": "マクリーズィーによれば、住民は台地を覆う砂を破壊への報いと信じた。アル＝ミヌーフィーは1365年のアレクサンドリア十字軍を「divine retribution for Muhammad Sa'im al-Dahr's breaking off the nose of a sphinx」と書いた。"
-      }
-    ],
     "eg_cairo_citadel_clock_exchange": [
       {
         "publisher": "Wikipedia",
@@ -21950,22 +21923,22 @@
         "claimJa": "クフ王の船の館は2021年8月に旧ギザの太陽の船博物館から移った。"
       }
     ],
-    "eg_cairo_great_sphinx_dream_request": [
+    "eg_cairo_great_sphinx_nose": [
       {
         "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
-        "claimJa": "トトメス4世が治世1年（前1401年ごろ）に前脚の間に立てた石板。真昼にスフィンクスの陰で眠った王子に、神が「The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.」と語り、王国を約束した（記事が引く英訳。訳本は開いていない）。"
+        "claimJa": "ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。1737年のノルデンの絵で鼻がない。顔に棒かのみの跡が2か所。"
       },
       {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Great Sphinx",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-great-sphinx",
+        "publisher": "Wikipedia",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
         "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "第18王朝にスフィンクスは太陽神ホルエムアケト（地平線のホルス）と見なされ、トトメス4世が前脚の間に「Dream Stela」を立てた。"
+        "claimType": "interpretation",
+        "claimJa": "マクリーズィーは1378年のサーイム・アッ＝ダフルの偶像破壊とする。10世紀から壊れていたとする記述や、14世紀のマムルークのせいとする書き手もいる（原典は開いていない）。"
       }
     ],
     "eg_cairo_great_sphinx_stele_reused": [
@@ -21978,22 +21951,22 @@
         "claimJa": "石板は高さ3.6m・重さ15トンの花崗岩。カフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。1818年にカヴィリアが砂を払ったときに再発見。"
       }
     ],
-    "eg_cairo_great_sphinx_true_heir": [
+    "eg_cairo_great_sphinx_aish": [
       {
-        "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "兄弟の名が削られた石板（今は失われた）から、セリム・ハッサンが簒奪の説を出した。ただし神による王の選びは第18王朝によくある主題（ハトシェプストも使った）で、碑文は王位の正統性の証拠には使えない。"
+        "publisher": "Wiktionary（英語版）",
+        "title": "عيش",
+        "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
       },
       {
         "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
+        "title": "Eish baladi",
+        "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+        "checkedAt": "2026-12-07",
         "claimType": "documented_fact",
-        "claimJa": "石板はカフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。トトメス4世が治世1年に前脚の間に立てた。"
+        "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
       }
     ],
     "eg_cairo_islamic_barbers_gate": [
@@ -22293,6 +22266,120 @@
         "claimType": "documented_fact",
         "claimJa": "1881年1月18日、カイロで亡くなった（マスペロの本は、その翌年）。"
       }
+    ],
+    "eg_cairo_finale_casing_stones": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-11-29",
+        "claimType": "legend",
+        "claimJa": "地震の後に化粧石が剥がされ、「said to have been carted away by Bahri Sultan An-Nasir Nasir-ad-Din al-Hasan in 1356 for use in nearby Cairo」（Petrie 1883 を引く。原典は開いていない）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "1356年から1363年に、スルタン・アン＝ナースィル・ハサンが建てた（このモスクにピラミッドの石が使われたとまで書く資料は見ていない）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Pyramid of Khafre",
+        "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "三つのうち、頂上に化粧石が残るのはカフラー王のピラミッドだけ。"
+      }
+    ],
+    "eg_cairo_finale_gold_tunnel": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-11-29",
+        "claimType": "legend",
+        "claimJa": "832年ごろカリフのマアムーンが掘らせたと「is said to」。マスウーディーの『Akbar al-zaman』に、千枚の金貨が開ける工事の費用にちょうど見合ったという話がある。カリフが働き手をなだめるために金貨を置かせたと推す説もある（Vyse 1840 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "断面図の説明に「Robbers' Tunnel (tourist entrance)」。今の観光客の入口は、盗掘者のトンネルの方。"
+      }
+    ],
+    "eg_cairo_bakery_sand_teeth": [
+      {
+        "publisher": "University of Memphis, Institute of Egyptian Art and Archaeology",
+        "title": "Triangular Loaf of Bread (Inv. no. 1981.1.14)",
+        "url": "https://www.memphis.edu/egypt/exhibit/loafofbread.php",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "第11王朝メンチュヘテプ2世の時代（約2008〜1957 BCE）の三角形のパン。粉に混ざる「the ever-present sand and even small stones」が歯のエナメルをすり減らし、膿瘍になった。虫歯は「were not the culprits in tooth loss in ancient Egypt」。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ancient Egyptian cuisine",
+        "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_cuisine",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "パンはほとんどエンマー小麦から作られ、石臼の砂が混ざって歯を傷める大きな原因になった（記事は「tooth decay」と書く。台本は博物館の説明に寄せ「すり減って膿んだ」とした）。"
+      }
+    ],
+    "eg_cairo_bakery_bread_riots": [
+      {
+        "publisher": "Wikipedia",
+        "title": "1977 Egyptian bread riots",
+        "url": "https://en.wikipedia.org/wiki/1977_Egyptian_bread_riots",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "1977年1月18日・19日の蜂起。「Around 80 people were killed, over 550 injured and approximately 1200 were arrested.」補助金の削減は取りやめになった（suspended）。パンは政府と人々の「social contract」の一部とされる。"
+      },
+      {
+        "publisher": "Egyptian Streets",
+        "title": "45 years on: remembering the Egyptian bread intifada",
+        "url": "https://egyptianstreets.com/2022/01/18/45-years-on-remembering-the-egyptian-bread-intifada/",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "サダトは「Intifadet Al-Harameya（泥棒どもの蜂起）」と呼び、人々は「Intifadet Al-Khobz（パンの蜂起）」と呼んだ。19日にテレビで、基本物資の補助金をなくす決定の取り消しを発表した。"
+      },
+      {
+        "publisher": "CBS News",
+        "title": "Egyptians riot in the streets in 1977",
+        "url": "https://www.cbsnews.com/news/egyptians-riot-in-the-streets-in-1977",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "「Sadat restored the food subsidies」。80人が亡くなり、1000人を超える人が捕らえられた。"
+      }
+    ],
+    "eg_cairo_bakery_boat_eyes": [
+      {
+        "publisher": "Rhode Island School of Design Museum",
+        "title": "Model of a Funerary Boat (14.491)",
+        "url": "https://risdmuseum.org/art-design/collection/model-funerary-boat-14491",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "第11王朝（2100〜1900 BCE）の葬送の舟の模型。「The wedjat-eyes painted on the hull were meant to guide the vessel safely through the perilous journey to the afterlife.」"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Eye of Horus",
+        "url": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+        "checkedAt": "2026-12-07",
+        "claimType": "interpretation",
+        "claimJa": "ホルスの目は舟の舳先に描かれることがあった、という記述と、地中海の舳先の目が「may descend from the use of the wedjat eye on boats」という推定（「かもしれない」の書き方。記事の脚注は確かめていない）。"
+      },
+      {
+        "publisher": "ancientimes（Mary Harrsch のブログ。Troy J. Nowak の修士論文 2006 の要約）",
+        "title": "A brief history of ships' eyes",
+        "url": "https://ancientimes.blogspot.com/2021/06/a-brief-history-of-ships-eyes.html",
+        "checkedAt": "2026-12-07",
+        "claimType": "interpretation",
+        "claimJa": "はっきり目のある舟の最も古い描写は、ミロス島フィラコピの後期ヘラディック期の粘土の舟。エジプトとの関係は筆者の疑問にとどまる。舟の目は魔よけ（apotropaic）。"
+      }
     ]
   },
   "catalogs": {
@@ -22353,6 +22440,21 @@
           }
         },
         {
+          "id": "eg_cairo_main_khan_el_khalili_battle",
+          "reasoning": {
+            "kind": "contradiction",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "eg_clue_cairo_adly_ledger",
+              "eg_clue_cairo_adly_price_tag",
+              "eg_clue_cairo_adly_shelf"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_adly_ledger"
+            ]
+          }
+        },
+        {
           "id": "eg_cairo_special_b_ramses_station",
           "reasoning": {
             "kind": "contradiction",
@@ -22367,27 +22469,30 @@
               "eg_clue_cairo_ramses_moved_to_protect"
             ]
           }
+        },
+        {
+          "id": "eg_cairo_special_c_bakery",
+          "reasoning": {
+            "kind": "connection",
+            "roundIndex": 2,
+            "caseClueIds": [
+              "eg_clue_cairo_bread_mark",
+              "eg_clue_cairo_workshop_mark",
+              "eg_clue_cairo_said_scar",
+              "eg_clue_cairo_bakery_sign",
+              "eg_clue_cairo_workshop_ledger"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_bakery_sign",
+              "eg_clue_cairo_workshop_ledger"
+            ]
+          }
         }
       ]
     },
     "encounters/catalog.json": {
       "schemaVersion": 1,
-      "items": [
-        {
-          "id": "eg_cairo_postcard_dream_stele",
-          "linesJa": [
-            "裏に、誰かの鉛筆の英語：The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.",
-            "（わたしのいる聖所の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け）",
-            "その下は、余白。",
-            {
-              "textJa": "余白に、彼女の字で、続きが書いてある。",
-              "when": {
-                "flag": "eg_cairo_wrote_stele"
-              }
-            }
-          ]
-        }
-      ],
+      "items": [],
       "encounters": []
     },
     "learning/local-words.json": {
@@ -22541,6 +22646,19 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "温かくも、氷で冷やしても飲む。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_aish",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "عيش",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
             }
           ]
         },
@@ -23019,28 +23137,41 @@
           ]
         },
         {
-          "id": "eg_cairo_hotel_bar",
+          "id": "eg_cairo_arrival_stall",
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "トトメス4世が大スフィンクスの前足の間に立てた碑。王子トトメスが真昼にスフィンクスの影で眠ると、神が父のように語りかけ、王国を与えると言い、聖所の砂が迫っているので望むことをしにこちらを向け、と頼んだ。碑の文は割れていて、およそ半分が失われている。"
+              "claimJa": "ハーン・ハリーリはカイロの歴史地区の市場で、土産物を売る店や露店が並ぶ（夜の露店・主人・舟は架空）。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+              "title": "Fanous Ramadan",
+              "url": "https://en.wikipedia.org/wiki/Fanous_Ramadan",
               "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "ツタンカーメンの墓を開けた人々に死が続いた、という「呪い」の話は、言い伝え・新聞が広めた話として語られる（作家の本の売り文句として言わせ、事実としては言わない）。"
+              "claimType": "documented_fact",
+              "claimJa": "ファヌースは色ガラスを金属の枠にはめたランタンで、カイロの市場で売られる（夜の路地の天井に下がるランタンの描写の元）。"
             }
           ]
         },
         {
-          "id": "eg_cairo_hotel_morning_greeting",
+          "id": "eg_cairo_hotel_first_night",
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_bread_1",
           "sources": [
             {
               "publisher": "Wiktionary",
@@ -23091,6 +23222,19 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_depart_first_night",
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
             }
           ]
         },
@@ -23258,15 +23402,54 @@
           ]
         },
         {
-          "id": "eg_cairo_caper_lobby",
+          "id": "eg_cairo_gem_hull",
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Heart scarab",
-              "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+              "title": "Khufu ship",
+              "url": "https://en.wikipedia.org/wiki/Khufu_ship",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "板と骨組みはハルファ草の縄で綴じ合わせてあった（the planks and frames lashed together with Halfah grass）。穴の中に、ばらした順に並べて置かれていた1,224の部品から、何年もかけて組み直された。（彼女の舟の腹の縫い目・結び目は架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_coptic_workshop",
+          "sources": [
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "The Hanging Church",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
+              "claimJa": "吊り下げ教会の木の天井は、ノアの方舟に似せて造られた（The church's ceiling was made to look like Noah's Ark）。（祖母の工房・看板の舳先の目の印・注文帳は架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_saqqara_serdab",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-11-29",
+              "claimType": "interpretation",
+              "claimJa": "北の面のセルダブのカーの像は、壁の二つののぞき穴から儀式を見たと考えられている。いまのぞき穴から見えるのは複製。（サイードが毎朝振り返るのは架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_islamic_casing",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ピラミッドは、もとは白くなめらかな化粧石に覆われていた。今は大部分が剥がされている（どこへ行ったかの伝えは、この場面では言わない。ギザのフィナーレの問題で扱う）。"
             }
           ]
         }
@@ -23322,6 +23505,10 @@
         {
           "id": "cairo_ramses_station",
           "nameEn": "Ramses Station and Ramses Square"
+        },
+        {
+          "id": "cairo_nazlet_el_samman",
+          "nameEn": "Nazlet el-Samman"
         }
       ],
       "clues": [
@@ -23637,6 +23824,54 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "マクリーズィーによれば、反乱の将たちはモスクの屋上に上がって城塞を砲撃した。1391年にスルタンが入口の階段を壊させ、扉をふさがせた。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_adly_ledger",
+          "factId": "eg_fact_cairo_adly_ledger",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（帳面・露店・売り先の人物は架空。帳面の「下りの舟」「北へ帰る舟」の言い方の元）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_adly_price_tag",
+          "factId": "eg_fact_cairo_adly_price_tag",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "市場の地区には、土産物を売る店や露店と、伝統工芸や土産物を作る職人と工房が多い（露店・札・棚と主人は架空）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_adly_shelf",
+          "factId": "eg_fact_cairo_adly_shelf",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "市場の地区には、土産物を売る店や露店と、伝統工芸や土産物を作る職人と工房が多い（露店・札・棚と主人は架空）。"
             }
           ]
         },
@@ -24000,18 +24235,26 @@
           ]
         },
         {
-          "id": "eg_clue_cairo_stele_broken",
-          "factId": "eg_fact_cairo_stele_broken",
+          "id": "eg_clue_cairo_aish",
+          "factId": "eg_fact_cairo_aish",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
-              "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wiktionary（英語版）",
+              "title": "عيش",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "checkedAt": "2026-12-07",
               "claimType": "documented_fact",
-              "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+              "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish baladi",
+              "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
             }
           ]
         },
@@ -24283,6 +24526,174 @@
               "checkedAt": "2026-11-30",
               "claimType": "documented_fact",
               "claimJa": "『カイロ駅』（The Iron Gate、アラビア語 باب الحديد Bāb al-Ḥadīd）は、ユーセフ・シャヒーン監督の1958年のエジプト映画。カイロの駅で新聞を売る青年キナーウィの話。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_bread_mark",
+          "factId": "eg_fact_cairo_bread_mark",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish baladi",
+              "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・バラディはエジプトの伝統の平たく丸いパン。古代エジプトの人々が焼いて食べた平たいパンの今の姿。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "パンの焼き印（舳先と目）・届けるパン屋・サイードは架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_workshop_mark",
+          "factId": "eg_fact_cairo_workshop_mark",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（工房・注文帳・弟子は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ナビーラの工房とその看板の印は架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_said_scar",
+          "factId": "eg_fact_cairo_said_scar",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish baladi",
+              "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・バラディはエジプトの伝統の平たく丸いパン。古代エジプトの人々が焼いて食べた平たいパンの今の姿。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "サイードと手の傷は架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_bakery_sign",
+          "factId": "eg_fact_cairo_bakery_sign",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Giza pyramid complex",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "ナズレット・エル＝サンマンは、ギザの台地のふもとの実在の村（クフ王の谷の神殿は「now buried beneath the village of Nazlet el-Samman」と書かれる）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "角のパン屋、看板の字「目の舟の、パン」と創業の年2011年は架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_workshop_ledger",
+          "factId": "eg_fact_cairo_workshop_ledger",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（工房・注文帳・弟子は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "工房の注文帳と「2011年。上り1、船体の修理。縫い直し。弟子」の行は架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_third_reading",
+          "factId": "eg_fact_cairo_third_reading",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish baladi",
+              "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・バラディはエジプトの伝統の平たく丸いパン。古代エジプトの人々が焼いて食べた平たいパンの今の姿。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ナビーラの手紙と三度目の読みは架空。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_receipt",
+          "factId": "eg_fact_cairo_receipt",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Giza pyramid complex",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "ナズレット・エル＝サンマンは、ギザの台地のふもとの実在の村（クフ王の谷の神殿は「now buried beneath the village of Nazlet el-Samman」と書かれる）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "ふもとの町のパン屋と舟の工房（物語の上の物）",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "上り1の腹の書き付けは架空。"
             }
           ]
         }

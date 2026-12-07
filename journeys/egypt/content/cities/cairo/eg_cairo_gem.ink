@@ -458,3 +458,62 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: heroine
 あの耳、落ちないといいね
 -> END
+
+// ───── 【差しこみ・訪問の後】クフ王の船の縫い目（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// 舟の腹は、ほどけば開く造りだと分かる。開けるかどうかは、ここでは決めない（ギザのフィナーレで、彼女が自分で決めて開ける。
+// パン5のサイードの「ほどくときは、自分で決めてからにしろ」）。縫い目の結び目が、帆の綱の結び目と同じ（ギザで読む種）。
+// 事実：クフ王の船の板は、草の縄で綴じ合わせてあった。1,224の部品から何年もかけて組み直した（クイズ3で言った組み直しの話はくり返さない）。
+// 出典は scenes/catalog.json（Wikipedia「Khufu ship」）。船の長さは「四十メートルを超える」とだけ書く。
+=== eg_cairo_gem_hull ===
+# scene: talk
+# at: visit cairo_gem
+# priority: +1
+# when: flag eg_letter_read_1
+# background: eg_bg_cairo_gem
+# speaker: narrator
+帰る前に、二人は、クフ王の船の展示室に寄った。
+# speaker: narrator
+薄暗い大きな部屋に、細長い木の船が、まるごと一艘、浮かぶように置いてあった。端から端まで、四十メートルを超える。
+# speaker: heroine
+# emotion: surprised
+これが、千二百の部品だった船……。ばらばらだったのに、ちゃんと、舟の顔してる
+# speaker: narrator
+船の板は、草をよった縄で、縫うように綴じ合わせてあったという。
+# speaker: heroine
+板を、縄で縫ってたんだ。……舟って、縫えるんだね
+# speaker: narrator
+{heroine_name}は、上着のポケットから白い帆の舟を出して、手のひらの上で、そっと裏返した。
+# speaker: narrator
+舟の腹の真ん中を、舳先から艫まで、細い線が一本走っている。目をこらすと、それは線ではなかった。髪の毛ほどの縄が、小さな縫い目を並べていた。
+# speaker: heroine
+# emotion: surprised
+……縫い目。この舟、おなかが縫ってある
+# speaker: heroine
+宿で振ったときは、何の音もしなかったのに。……じゃあ、この縫い目をほどけば、開くのかな
+* [「ほどいてみる？」 # option: untie_now]
+    # speaker: heroine
+    # emotion: serious
+    ……ううん。今は、ほどかない
+    # speaker: heroine
+    開けたら、もう、ただの舟には戻れない気がするの。中に何があっても、なくても
+* [「きれいな縫い目だね」 # option: neat_stitch]
+    # speaker: heroine
+    # emotion: smile
+    でしょ。……見て、端の結び目。帆の綱の結び目と、同じ結び方
+    # speaker: heroine
+    縫った人、ほどく人のことも考えて縫ってる。引っぱる向きが、ちゃんと分かるようになってる
+* [黙って、縫い目を数える # option: count_stitch]
+    # speaker: narrator
+    二人で、小さな縫い目を一つずつ数えた。三十を過ぎたあたりで、彼女が先に笑い出した。
+    # speaker: heroine
+    # emotion: teasing
+    数えても、何も分からないね。……でも、数えたくなる
+-
+# speaker: narrator
+彼女は舟を表に返し、帆の綱を、指先でそっと直した。
+# speaker: heroine
+四千五百年前の舟だって、ばらばらのまま穴の中で眠って、それから縫い直されて、ここまで来たんだもん
+# speaker: heroine
+# emotion: smile
+この子の縫い目も、急がなくていいよね
+-> END

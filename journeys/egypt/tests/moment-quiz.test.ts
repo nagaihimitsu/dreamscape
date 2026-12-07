@@ -11,7 +11,8 @@ import { journeyStorage } from "../../../src/persistence/journey-storage";
 
 // エジプト編's moment quiz 「駅を見捨てた王」 (eg_cairo_depart.ink, 2026-11-30): a reasoning quiz at Cairo's departure, which a round
 // trip (行き来できる都市) reaches before Cairo's finale (the finale waits for Luxor's clear). On the first departure south it runs
-// after the hotel's ticket scene and before the night on the train; it saves and resumes at every step, its result's 「先へ進む」
+// after the hotel's ticket scene and the letter's first reading at the station (when the player leaves before resting: the
+// remake's step 1, 2026-12-07), and before the night on the train; it saves and resumes at every step, its result's 「先へ進む」
 // goes on to the night, its ticket is given once, and later departures pass it.
 
 const QUIZ = "eg_cairo_special_b_ramses_station";
@@ -62,11 +63,11 @@ describe("エジプト編 the moment quiz at Cairo's first departure south (befo
     expect(cairo.completedCityIds).not.toContain("cairo");
     const departing = depart(cairo);
     const budget = departing.travelBudget;
-    // The hotel's ticket scene (-3) first: the night seats, then the quiz (-2) at the platform.
+    // The hotel's ticket scene (-4) first: the night seats; the letter's first reading at the station (-3); then the quiz (-2).
     const platform = playUntil(departing, (state) => !!state.activeBattle, ["night_seat"]);
     expect(platform.travelBudget).toBe(budget - 8080);
     expect(platform.currentCityId).toBe("cairo");
-    expect(platform.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: QUIZ, started: ["eg_cairo_depart_first_hotel", QUIZ] });
+    expect(platform.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: QUIZ, started: ["eg_cairo_depart_first_hotel", "eg_cairo_depart_first_night", QUIZ] });
     expect(platform.inventory[TICKET]).toBeUndefined();
     const result = playBattleToResult(reload(platform), { after: (next) => reload(next) });
     expect(result.inventory[TICKET]).toBe("held");
