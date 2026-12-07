@@ -41,6 +41,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # scene: date
 # title: 行きは風、帰りは川
 # when: episodes cairo >= 1
+# when: not date eg_cairo_date_confession
 # hint: カイロの観光を一つ終えてから
 # person: eg_abbas
 # person: eg_cairo_felucca_boy
@@ -307,10 +308,17 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # emotion: smile
 # local_word: eg_cairo_word_shukran
 シュクラン、アッバースさん。……さっきの話、陸では言いません。奥さんに笑われないように
-# speaker: eg_abbas
-ルクソールへ行くなら、向こうの風を見てきてくれ。北から来るか。どれくらい強いか
-# speaker: eg_abbas
-風の日に、また来な。……それを聞いてから、決める
+{ cond("city luxor"):
+    # speaker: eg_abbas
+    ルクソールから戻ったのか。……向こうの風の話は、今度、聞かせてくれ
+    # speaker: eg_abbas
+    風の日に、また来な。……それを聞いてから、決める
+- else:
+    # speaker: eg_abbas
+    ルクソールへ行くなら、向こうの風を見てきてくれ。北から来るか。どれくらい強いか
+    # speaker: eg_abbas
+    風の日に、また来な。……それを聞いてから、決める
+}
 # speaker: narrator
 いつ南へ行くのか、行かないのか、彼は言わなかった。畳んだ帆の下で、船は南を向いたまま、小さく揺れていた。
 -> END
@@ -365,7 +373,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 ::: date eg_cairo_date_confession
 kind: confession
 title: 行きは風、帰りは
-description: カイロに戻ってから、彼女のほうから誘われた。「もう一回、あの船に乗りたい」。夕方の川岸で、アッバースが帆の綱をほどいている。
+description: カイロに戻ってから、彼女のほうから誘われた。「川の上に、出てみたい」。夕方の川岸で、年配の船頭が帆の綱をほどいている。
 min_romance_stage: 1
 min_affection: 0
 reward_only_once: true
@@ -383,7 +391,8 @@ effect_count: 1
 // 芯：彼女は舟のたとえ話で言いかけて、たとえ話をやめる。「ううん、舟の話じゃなくて。あなたが好き」（成立の道）。
 //   成立：二艘（主人公が下り舟を持っていれば）か一艘で言いかけて、やめて、声で言う。保留：言いかけて、まだ言葉にならない、と待ってもらう
 //   （宿で一度眠った朝に書き置き → 宿の屋上の返事のデート）。断り：舟の話ならいくらでもできるのに、と、恋かどうか分からないまま言わない。
-// 前のファルーカのデートを遊んでいれば、アッバースに頼まれたルクソールの風の話を返す。ヤーシーンは出さない（二人と船頭だけの船）。
+// 前のファルーカのデートを遊んでいれば、アッバースに頼まれたルクソールの風の話を返す（遊んでいなければ、初めて乗る船として書く）。
+// ふつうのファルーカのデートは、告白の後には地図に出ない（頭の # when:）。ヤーシーンは出さない（二人と船頭だけの船）。
 // 選択は、どの道も2回（帆の綱の時に1回、返事の後に1回。choiceCount）。
 === eg_cairo_date_confession ===
 # scene: date
@@ -394,14 +403,22 @@ effect_count: 1
 # person: eg_abbas
 # background: eg_bg_cairo_nile_felucca
 # bgm: immersed
-# speaker: narrator
-夕方の川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
-# speaker: heroine
-# emotion: shy
-今日は、わたしが誘ったんだからね。……船、もう一回乗りたかったの
+{ cond("date eg_cairo_date_nile_felucca"):
+    # speaker: narrator
+    夕方の川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
+    # speaker: heroine
+    # emotion: shy
+    今日は、わたしが誘ったんだからね。……あの船に、もう一回乗りたかったの
+- else:
+    # speaker: narrator
+    夕方の川岸の石段に、木の帆船が一艘つながれていた。舳先に、年配の船頭が座っている。
+    # speaker: heroine
+    # emotion: shy
+    今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
+}
 { cond("date eg_cairo_date_nile_felucca"):
     # speaker: eg_abbas
-    来たな。……南の風は、見てきたか
+    来たな。……南の風の話を、聞かせてくれ
     # speaker: heroine
     # emotion: smile
     見てきました。ルクソールでも、風は北から来てました。船長さんが、行きは風に頼め、帰りは川に頼めって
@@ -423,8 +440,8 @@ effect_count: 1
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    あなたが綱で、わたしが舵。……前に乗ったときより、ずっとまっすぐ
-* [「舵、上手になったね」と言う # option: tease_tiller]
+    あなたが綱で、わたしが舵。……ほら、ちゃんとまっすぐ
+* [「舵、似合ってるね」と言う # option: tease_tiller]
     # rel: spark +1
     # speaker: heroine
     # reaction: heroine,teasing,music

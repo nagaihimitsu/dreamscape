@@ -112,6 +112,9 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     七百？　……八百五十
     # speaker: narrator
     彼女は白いのを胸に当てたまま、主人の顔を、横目でじっと見ている。
+    # speaker: heroine
+    # emotion: teasing
+    ……カイロの露店で舟を値切ったときより、こっちのおじさんのほうが、手ごわそう
     -> eg_luxor_cloth_shop_haggle_play ->
     # speaker: eg_luxor_cloth_seller
     七百。白は売れ残る色だからな

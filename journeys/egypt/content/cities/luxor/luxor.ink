@@ -28,7 +28,7 @@ description: ルクソールの東岸のファルーカの船長。「北へ帰�
 ::: person eg_hasan
 name: ハサン
 title: 王家の谷の墓の番
-description: 西岸の村の人。毎日、同じ墓の同じ数字を帳面に写す。呪いの話はしない。
+description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
 :::
 
 ::: person eg_manar
@@ -84,8 +84,8 @@ title: 村の素人劇団の役者たち
 ::: person eg_gamal
 name: ガマール
 call: 茶売りの老人
-title: 帳面を持つ茶売り
-description: メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかを帳面に書かせる。
+title: ノートを持つ茶売り
+description: メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかをノートに書かせる。
 :::
 
 ::: word eg_luxor_word_aywa

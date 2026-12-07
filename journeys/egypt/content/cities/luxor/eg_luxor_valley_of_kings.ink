@@ -29,7 +29,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ……ああ。君たちか
 # speaker: narrator
-ラシードの隣では、作業着の男が、膝の上の帳面に何か書いていた。ラシードの汗にも、こちらの声にも、目を上げない。
+ラシードの隣では、作業着の男が、膝の上の記録簿に何か書いていた。ラシードの汗にも、こちらの声にも、目を上げない。
 # speaker: heroine
 # emotion: worried
 大丈夫ですか。汗、すごいです
@@ -51,7 +51,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 この人に、掘った者たちの話を聞こうとした。谷のことなら彼だ、と村で言われた。……ところが、さっきから、このとおりだ
 # speaker: narrator
-作業着の男は、帳面に数字を一つ書いて、鉛筆の先をなめた。
+作業着の男は、記録簿に数字を一つ書いて、鉛筆の先をなめた。
 * [「お仕事中に、ごめんなさい」 # option: sorry]
     # speaker: heroine
     # emotion: worried
@@ -59,7 +59,7 @@ INCLUDE modules.ink
     # speaker: eg_hasan
     ……邪魔じゃない。数字を写してるだけだ。毎日、同じ墓の、同じ数字を
     # speaker: narrator
-    男が、初めて帳面から顔を上げた。ラシードではなく、こちらを見ている。
+    男が、初めて記録簿から顔を上げた。ラシードではなく、こちらを見ている。
 * [「墓を掘った人たちのこと、知りたいです」 # option: workers]
     # speaker: narrator
     作業着の男の鉛筆が止まった。
@@ -82,7 +82,7 @@ INCLUDE modules.ink
     知ってる。だから、追い返さなかった
 -
 # speaker: narrator
-作業着の男は立ち上がり、帳面を脇にはさんだ。
+作業着の男は立ち上がり、記録簿を脇にはさんだ。
 # speaker: eg_hasan
 # cutin: name
 ハサン。墓の番だ。仕事に戻る。……話すなら、谷の中で
@@ -216,7 +216,7 @@ description: 汗だくの収集家に、墓を掘った人たちの話を聞か�
 landmark: luxor_valley_of_kings
 enemy_name: ハサン
 enemy_title: 王家の谷の墓の番
-enemy_description: 西岸の村の人。毎日、同じ墓の同じ数字を帳面に写す。呪いの話はしない。
+enemy_description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
 quiz: eg_luxor_main_valley_of_kings_quiz
 background: eg_bg_luxor_valley_of_kings
 portrait: abstract
@@ -233,7 +233,7 @@ portrait: abstract
 # on_done: clue eg_clue_luxor_carter_diary
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、帳面に写している。
+墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、記録簿に写している。
 # speaker: narrator
 数字を一つ写すたびに、鉛筆の先をなめる。急ぐ様子は少しもない。
 # speaker: eg_rashid
@@ -377,7 +377,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # emotion: serious
 だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから
 # speaker: narrator
-ハサンは答えずに、帳面に次の数字を書いた。
+ハサンは答えずに、記録簿に次の数字を書いた。
 # speaker: eg_rashid
 ……今の話には、値段がつけられない。黙って、聞いておく
 {

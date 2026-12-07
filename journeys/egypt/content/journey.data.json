@@ -373,7 +373,7 @@
         },
         {
           "id": "eg_ritual",
-          "useJa": "大スフィンクスの本筋で、壁の陰でまどろんでから目が覚めるまで（像の声のなぞなぞ）",
+          "useJa": "（今は鳴らす所がない。大スフィンクスの書き直しで外れた。作り直しの段4で、使う場面を決めるか登録を外す）",
           "sources": [
             "incompetech_ritual"
           ],
@@ -389,7 +389,7 @@
         },
         {
           "id": "eg_unanswered_questions",
-          "useJa": "南行きの初めての出発で、上エジプト駅のホームの推理クイズ（元駅員ムスタファ）",
+          "useJa": "南行きの初めての出発で、上エジプト駅のホームの推理クイズ（新聞売りのムスタファ）",
           "sources": [
             "incompetech_unanswered_questions"
           ],
@@ -487,6 +487,18 @@
             },
             {
               "outfit": "eg_galabeya_loose"
+            }
+          ]
+        },
+        "eg_cairo_answer_waiting": {
+          "all": [
+            {
+              "flag": "eg_cairo_answer_ready"
+            },
+            {
+              "not": {
+                "datePlayed": "eg_cairo_date_answer"
+              }
             }
           ]
         }
@@ -674,12 +686,6 @@
           "captionJa": "ルクソール ／ 熱気球の発着場",
           "fallback": "neutral",
           "imageAssetId": "eg_img_luxor_balloon"
-        },
-        "eg_bg_cairo_hotel_bar": {
-          "nameJa": "カイロの宿のバー",
-          "captionJa": "カイロ・ギザ ／ カイロの宿のバー",
-          "fallback": "neutral",
-          "placeId": "cairo_hotel"
         },
         "eg_bg_cairo_hotel_rooftop": {
           "nameJa": "カイロの宿の屋上",

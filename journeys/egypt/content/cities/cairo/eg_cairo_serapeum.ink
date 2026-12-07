@@ -475,8 +475,13 @@ A。……イダさんじゃなくて、アイーダ
     # speaker: heroine
     # emotion: teasing
     ……まだ、内緒
-    # speaker: heroine
-    でも、手紙の読めない所も、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
+    { cond("flag eg_letter_read_1"):
+        # speaker: heroine
+        でも、手紙の読めない所も、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
+    - else:
+        # speaker: heroine
+        でも、この舟がどこから来たのかも、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
+    }
 * [「舟の目も、こっちを見てるね」 # option: front_sphinx]
     # rel: affection +1
     # speaker: heroine
