@@ -55,11 +55,11 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
-    前脚の間まで行った顔、ですよね。……暗いと、知らない人みたいです
+    明るいときに見上げた顔、ですよね。……暗いと、知らない人みたいです
 - else:
     # speaker: heroine
     # emotion: teasing
-    この前、目の前まで行った顔なのに。暗いと、ちょっと偉そう
+    明るいときに会いに行った顔なのに。暗いと、ちょっと偉そう
 }
 # speaker: narrator
 隣の席では、七つくらいの女の子が、膝をそろえて座っていた。その向こうで、おじいさんが腕を組み、もう舟をこいでいる。
