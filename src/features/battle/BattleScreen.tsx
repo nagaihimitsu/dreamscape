@@ -1,6 +1,6 @@
 import { t } from "../../i18n";
 import { systemMotionReduced } from "../../components/reduced-motion";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
 import { dialogueExpressions, dialogueReactions, episodes, landmarks, storyState, tourismAssets } from "../../content";
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";

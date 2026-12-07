@@ -52,7 +52,7 @@ import { validateLivedTimes, withLivedTimes } from "./lived-times";
 import { validateDebugMet, validateMetTimes } from "./met-people";
 import { validateSns } from "./sns";
 import { EMPTY_SNS } from "./sns-state";
-import { DEFAULT_DIFFICULTY, difficultyOf, difficultySchema, startingBudget, type Difficulty } from "./difficulty";
+import { DEFAULT_DIFFICULTY, difficultySchema, startingBudget, type Difficulty } from "./difficulty";
 
 export { GAME_STATE_VERSION, gameStateSchema } from "./game-state-schema";
 export type { GameState, ActiveDate } from "./game-state-schema";

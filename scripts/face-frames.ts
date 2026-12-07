@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { isObject } from "../src/content/json-object";
 import { servedFile } from "./public-assets";
 
 // The heroine's face in a small round frame (CharacterFace: her whispered hint, a place's or the recap's few words) is
@@ -55,9 +56,6 @@ export function faceFrameFromEyes(layers: unknown, canvas: { width: number; heig
     size: Math.round(SIDE_PER_EYES * distance),
   };
 }
-
-type Json = Record<string, unknown>;
-const isObject = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * The merged presentation/characters.json with a `face` on every pose that has a moving picture and no `face` of its

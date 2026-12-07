@@ -1,4 +1,5 @@
 import path from "node:path";
+import { isObject } from "../src/content/json-object";
 import {
   BGM_DEFAULT, BGM_STOP, journeyMusicPlaySchema, mergedMusicCatalogSchema, mergeMusicPlay, MUSIC_FOLDER, musicPath, RESERVED_TRACK_IDS,
   rootMusicPlaySchema, trackIdOf, type JourneyMusicPlay, type MusicData, type MusicPlay, type RootMusicPlay,
@@ -7,7 +8,7 @@ import { SOUND_ID, type SoundSource } from "../src/content/sounds";
 import { MINI_GAME_TRACKS } from "../src/minigames/host/music";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import type { ContentWarning } from "./content-report";
-import { audioTagsOf, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
+import { audioTagsOf, journeyPlaceIds, playIssuesText, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
 
 // content:build's background music (2026-11-12; src/content/music.ts): each layer's presentation/music.json against the
 // MP3 files of its public/assets/bgm/ (the same checks as the sound effects: sound-files.ts registerListedAudio), the
@@ -30,15 +31,6 @@ export type MusicRegistry = {
   /** A journey's own `play` (by journey ID; a journey without one is left out). */
   journeys: Map<string, JourneyMusicPlay>;
 };
-
-type Entry = Record<string, unknown>;
-const isObject = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value);
-const list = (value: unknown): Entry[] => (Array.isArray(value) ? value.filter(isObject) : []);
-
-/** The issues of a zod parse as one line: `play.freeTime.night: …; play.arrival: …`. */
-function issuesText(issues: readonly { path: readonly PropertyKey[]; message: string }[]): string {
-  return issues.map((issue) => `${["play", ...issue.path.map(String)].join(".")}: ${issue.message}`).join("; ");
-}
 
 /** Every track ID a `play` names (`places` included), with where it is written (`play.freeTime.night`, `play.places.<placeId>`). */
 export function playTrackIds(play: JourneyMusicPlay): { id: string; key: string }[] {
@@ -66,13 +58,6 @@ export function trackUseProblem(id: string, layerId: string, tracks: readonly Re
       `（Track of another journey: ${id} is a track of ${track.layer.id}）。`
     : `曲がありません：${where} は、共通の曲の一覧（content/${MUSIC_KIND}）にも、この旅行編の ${MUSIC_KIND} にもありません。` +
       `曲を public/${MUSIC_FOLDER}/<ID>.mp3 に置いて一覧に登録してください（Unknown track: ${id}）。`;
-}
-
-/** The place IDs of a journey's cities (`places[].id` of its cities' travel). */
-function journeyPlaceIds(sources: Pick<ContentSources, "cities">, journeyId: string): Set<string> {
-  return new Set(sources.cities.filter((city) => city.layer === journeyId)
-    .flatMap((city) => list(isObject(city.travel) ? city.travel.places : undefined).map((place) => place.id))
-    .filter((id): id is string => typeof id === "string"));
 }
 
 const EMPTY = { schemaVersion: 1 as const, sources: [], tracks: [], play: undefined };
@@ -122,7 +107,7 @@ export function musicRegistry(sources: Pick<ContentSources, "root" | "layers" | 
     else {
       const parsed = rootMusicPlaySchema.safeParse(value);
       if (!parsed.success)
-        errors.push(`共通の曲の一覧の play が正しくありません：${show(coreFile)}（${issuesText(parsed.error.issues)}）。画面ごとのいつもの曲を、すべて曲の ID で書いてください` +
+        errors.push(`共通の曲の一覧の play が正しくありません：${show(coreFile)}（${playIssuesText(parsed.error.issues)}）。画面ごとのいつもの曲を、すべて曲の ID で書いてください` +
           "（Invalid play in the shared music list）。");
       else {
         root = parsed.data;
@@ -137,7 +122,7 @@ export function musicRegistry(sources: Pick<ContentSources, "root" | "layers" | 
     const file = playFiles[layer.id] ?? path.join(layer.directory, MUSIC_KIND);
     const parsed = journeyMusicPlaySchema.safeParse(plays[layer.id]);
     if (!parsed.success) {
-      errors.push(`旅行編の曲の一覧の play が正しくありません：${show(file)}（${issuesText(parsed.error.issues)}）。変えたい画面の曲と、観光地ごとの曲（places）を曲の ID で書いてください` +
+      errors.push(`旅行編の曲の一覧の play が正しくありません：${show(file)}（${playIssuesText(parsed.error.issues)}）。変えたい画面の曲と、観光地ごとの曲（places）を曲の ID で書いてください` +
         "（Invalid play in a journey's music list）。");
       continue;
     }

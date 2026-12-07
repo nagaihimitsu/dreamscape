@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useMiniGameKit } from "../host/kit";
 import { seededRandom } from "../host/seed";
-import { shapePath, type ShapeDragFieldProps, type ShapeDragSkin, type ShapeDragView } from "../engines/shape_drag/EnginePlay";
+import { shapePath, softShape, type ShapeDragFieldProps, type ShapeDragSkin, type ShapeDragView } from "../engines/shape_drag/EnginePlay";
 import type { ShapePoint, ShapeRollMark } from "../engines/shape_drag/engine";
 import { ROTI_GAME, ROTI_WAYS, rotiNextWay, type RotiGame, type RotiOutcome, type RotiParams } from "./rules";
 import "./skin.css";
@@ -52,36 +52,7 @@ const OUTLINE = { rays: 96, reach: 3, passes: 3 } as const;
  * so a rolled roti's short flat sides (a pin rolls straight) read as the soft edge of dough, while a box keeps its
  * corners. The drawing only, never the rules (which measure the rolled shape itself). The shape is convex and centred.
  */
-export function softOutline(points: readonly ShapePoint[]): ShapePoint[] {
-  if (points.length < 3) return [...points];
-  const cross = (a: ShapePoint, b: ShapePoint) => a.x * b.y - a.y * b.x;
-  let radii = Array.from({ length: OUTLINE.rays }, (_, ray) => {
-    const angle = (ray / OUTLINE.rays) * Math.PI * 2;
-    const way = { x: Math.cos(angle), y: Math.sin(angle) };
-    let far = 0;
-    points.forEach((a, index) => {
-      const b = points[(index + 1) % points.length];
-      const side = { x: b.x - a.x, y: b.y - a.y };
-      const denominator = cross(way, side);
-      if (Math.abs(denominator) < 1e-12) return;
-      const along = cross(a, side) / denominator;
-      const at = cross(a, way) / denominator;
-      if (along > 0 && at >= -1e-9 && at <= 1 + 1e-9) far = Math.max(far, along);
-    });
-    return far;
-  });
-  for (let pass = 0; pass < OUTLINE.passes; pass++) {
-    radii = radii.map((_, ray) => {
-      let sum = 0;
-      for (let step = -OUTLINE.reach; step <= OUTLINE.reach; step++) sum += radii[(ray + step + OUTLINE.rays) % OUTLINE.rays];
-      return sum / (OUTLINE.reach * 2 + 1);
-    });
-  }
-  return radii.map((radius, ray) => {
-    const angle = (ray / OUTLINE.rays) * Math.PI * 2;
-    return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
-  });
-}
+export const softOutline = (points: readonly ShapePoint[]): ShapePoint[] => softShape(points, OUTLINE);
 
 /** The tear: a ragged hole in the dough's middle (the story's 「生地の真ん中に、ぽっかり穴」), as large as the dough allows. */
 function holePath(points: readonly ShapePoint[]): string {

@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { isObject } from "../src/content/json-object";
 import { inLanguage, type FieldLanguage } from "../src/content/text-language";
 import type { ContentWarning } from "./content-report";
 
@@ -14,7 +15,6 @@ const languageOf = (schema: Schema): FieldLanguage | undefined => {
   const meta = (schema as { meta?: () => unknown }).meta?.() as { language?: unknown } | undefined;
   return meta?.language === "ja" || meta?.language === "en" ? meta.language : undefined;
 };
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const join = (path: string, key: string | number) => (typeof key === "number" ? `${path}[${key}]` : path ? `${path}.${key}` : key);
 
 /** Every marked text field of `value` read by `schema` whose text is not in the field's language. */

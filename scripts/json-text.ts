@@ -1,10 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
+import { isObject } from "../src/content/json-object";
 
 // How the authoring tools write a JSON file an author also edits (journey:release),
 // so that a diff shows only what changed: an unchanged document keeps its exact text, and a changed one
 // keeps the file's own key order (a schema's parse returns its keys in the schema's order instead).
-
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** The fields that name an entry without an `id`: a route's or a transit decision's direction and mode. */
 const IDENTITY_FIELDS = ["fromPlaceId", "toPlaceId", "mode"] as const;

@@ -6,6 +6,7 @@ import { knotNamesOf } from "./place-files";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema, type JourneyCatalog } from "../src/content/journey-catalog";
+import { isObject } from "../src/content/json-object";
 import { localIssuePath, mergeCatalog, sourceFileOf, type CatalogSource, type MergedCatalog } from "./catalog-merge";
 import { schemaIssueLines, schemaIssues, type SchemaIssue } from "./content-validation-utils";
 import {
@@ -179,9 +180,6 @@ export function listFiles(directory: string, skipDirectory: (relative: string) =
     return skipDirectory(relative) ? [] : listFiles(directory, skipDirectory, relative);
   });
 }
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** The posix folder of a journey's content layer in `tree`, relative to its root (`journeys/<id>/content` or an extra folder). */
 export function journeyFolderPath(tree: Pick<ContentTree, "extraJourneyFolders">, journeyId: string): string {

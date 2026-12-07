@@ -1,9 +1,10 @@
 import path from "node:path";
-import { catalogPartOf, displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
+import { displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { CORE_LAYER_KINDS, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { servedFile } from "./public-assets";
 import { conditionLeaves, conditionSchema, leafKind, leafReference } from "../src/content/condition-schemas";
+import { isObject, objectList, type JsonObject } from "../src/content/json-object";
 
 // Ownership of content across layers. Every journey folder must stay
 // removable on its own: its entries describe only its own cities, and what
@@ -19,16 +20,13 @@ type Namespace =
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
 type Definition = { layer: string; file: string; cityId?: string };
-type Entry = Record<string, unknown>;
 
 /** Wardrobe scenes and travel events reuse the ID of a date, battle, landmark or episode. */
 const SCENE = ["date", "battle", "landmark", "episode"] as const;
 const EVENT = ["episode", "date", "battle"] as const;
 
-const isObject = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value);
-const list = (value: unknown): Entry[] => (Array.isArray(value) ? value.filter(isObject) : []);
 const ref = (namespace: Reference["namespace"], field: string, ids: unknown): Reference => ({ namespace, field, ids });
-const fields = (entry: Entry, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
+const fields = (entry: JsonObject, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
 /**
  * What a condition (src/content/condition-schemas.ts) names, field `when.episodeCompleted` and
  * so on. A malformed condition names nothing here: its schema error follows with its own message.
@@ -47,7 +45,7 @@ function conditionReferences(raw: unknown, field: string): Reference[] {
 }
 
 /** References of an array element (`key`) or a record entry (`key` with `recordKey`) of a catalog. */
-const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry, recordKey: string) => Reference[]>>> = {
+const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonObject, recordKey: string) => Reference[]>>> = {
   "battles/catalog.json": {
     battles: (entry) => [
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
@@ -57,11 +55,11 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
   },
   "encounters/catalog.json": {
     items: (entry) => [...fields(entry, "city", ["cityId"]),
-      ...list(entry.linesJa).flatMap((line) => conditionReferences(line.when, "linesJa[].when"))],
+      ...objectList(entry.linesJa).flatMap((line) => conditionReferences(line.when, "linesJa[].when"))],
     encounters: (entry) => [
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
       ...fields(entry, "item", ["completionItemId"]),
-      ...list(entry.options).flatMap((option) => fields(option, "item", ["requiresItemId", "consumeItemId", "giftItemId"])),
+      ...objectList(entry.options).flatMap((option) => fields(option, "item", ["requiresItemId", "consumeItemId", "giftItemId"])),
       ...(isObject(entry.quiz)
         ? [...fields(entry.quiz, "story", ["wonStoryId", "lostStoryId", "alreadyStoryId"]), ...fields(entry.quiz, "item", ["rewardItemId"])]
         : []),
@@ -98,7 +96,7 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
       ...fields(entry, "city", ["chapterId"]), ...conditionReferences(entry.when, "when"), ...conditionReferences(entry.until, "until"),
       ...fields(entry, "story", ["storyId"]), ...fields(entry, "background", ["backgroundId"]),
       ...fields(entry, "destination", ["destinationId"]),
-      ...list(entry.validationContexts).flatMap((context) => fields(context, "memory", ["memoryId", "memoryIds"])),
+      ...objectList(entry.validationContexts).flatMap((context) => fields(context, "memory", ["memoryId", "memoryIds"])),
     ],
   },
   "romance/date_destinations.json": {
@@ -150,13 +148,13 @@ function inkTagReferences(source: string): Reference[] {
 export type ImageReference = { file: string; label: string; field: string; path: string };
 
 /** Image fields of an array element (`key`) or a record entry of a catalog: [field, path] pairs. */
-const IMAGE_FIELDS: Partial<Record<MergedKind, Record<string, (entry: Entry) => [string, unknown][]>>> = {
+const IMAGE_FIELDS: Partial<Record<MergedKind, Record<string, (entry: JsonObject) => [string, unknown][]>>> = {
   "encounters/catalog.json": { items: (entry) => [["iconPath", entry.iconPath]] },
   "presentation/characters.json": {
     characters: (entry) => [
       ["imagePath", entry.imagePath],
-      ...list(entry.variants).map((variant, index): [string, unknown] => [`variants[${index}].imagePath`, variant.imagePath]),
-      ...list(entry.costumes).flatMap((costume) => list(costume.poses).flatMap((pose) =>
+      ...objectList(entry.variants).map((variant, index): [string, unknown] => [`variants[${index}].imagePath`, variant.imagePath]),
+      ...objectList(entry.costumes).flatMap((costume) => objectList(costume.poses).flatMap((pose) =>
         Object.entries(isObject(pose.expressions) ? pose.expressions : {}).map(([expression, imagePath]): [string, unknown] =>
           [`costumes["${String(costume.id)}"].poses["${String(pose.id)}"].expressions.${expression}`, imagePath]))),
     ],
@@ -175,11 +173,11 @@ export function imageReferences(sources: Pick<ContentSources, "catalogs" | "mani
   const add = (file: string, label: string, pairs: [string, unknown][]) => {
     for (const [field, value] of pairs) if (typeof value === "string") images.push({ file, label, field, path: value });
   };
-  for (const [kind, keys] of Object.entries(IMAGE_FIELDS) as [MergedKind, Record<string, (entry: Entry) => [string, unknown][]>][]) {
+  for (const [kind, keys] of Object.entries(IMAGE_FIELDS) as [MergedKind, Record<string, (entry: JsonObject) => [string, unknown][]>][]) {
     const merged = sources.catalogs[kind];
     if (!merged) continue;
     for (const [key, fieldsOf] of Object.entries(keys)) {
-      const value = (merged.value as Entry)[key];
+      const value = (merged.value as JsonObject)[key];
       if (Array.isArray(value))
         value.forEach((entry, index) => {
           if (isObject(entry))
@@ -242,7 +240,7 @@ export function checkContentOwnership(sources: ContentSources): void {
   const ownCities = new Map<string, Set<string>>(sources.layers.map((layer) => [layer.id, new Set()]));
   const cityOwner = new Map(sources.cities.map((city) => [city.id, show(city.file)]));
   for (const manifest of sources.manifests) {
-    const planned = list(manifest.data.cities).map((city) => city.id).filter((id): id is string => typeof id === "string");
+    const planned = objectList(manifest.data.cities).map((city) => city.id).filter((id): id is string => typeof id === "string");
     for (const id of planned) {
       ownCities.get(manifest.id)!.add(id);
       if (!cityOwner.has(id)) cityOwner.set(id, show(manifest.file));
@@ -264,14 +262,14 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const [kind, key, namespace] of DEFINITIONS) {
     const merged = catalog(kind);
     if (!merged) continue;
-    const items = (merged.value as Entry)[key];
+    const items = (merged.value as JsonObject)[key];
     if (!Array.isArray(items)) continue;
     items.forEach((item, index) => {
       if (isObject(item)) define(namespace, item.id, merged.provenance.items[key][index], item.cityId);
     });
   }
   const encounters = catalog("encounters/catalog.json");
-  list((encounters?.value as Entry | undefined)?.encounters).forEach((encounter, index) => {
+  objectList((encounters?.value as JsonObject | undefined)?.encounters).forEach((encounter, index) => {
     if (isObject(encounter.quiz) && isObject(encounter.quiz.question))
       define("question", encounter.quiz.question.id, encounters!.provenance.items.encounters[index]);
   });
@@ -281,12 +279,12 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const story of sources.storyFiles) define("story", story.id, story.file);
   // A city map's places (a background names where it is by one: placeId).
   for (const city of sources.cities)
-    if (isObject(city.travel)) for (const place of list(city.travel.places)) define("place", place.id, city.file);
+    if (isObject(city.travel)) for (const place of objectList(city.travel.places)) define("place", place.id, city.file);
   const quizzes = sources.quizFiles;
   for (const quiz of quizzes.filter((item) => isObject(item.data))) {
-    const data = quiz.data as Entry;
+    const data = quiz.data as JsonObject;
     define("quiz", data.id, quiz.file);
-    for (const question of list(data.questions)) define("question", question.id, quiz.file);
+    for (const question of objectList(data.questions)) define("question", question.id, quiz.file);
   }
 
   const checkCity = (layer: ContentLayer, where: string, field: string, id: string) => {
@@ -326,7 +324,7 @@ export function checkContentOwnership(sources: ContentSources): void {
   };
 
   // Catalog entries, with the layer file each one comes from.
-  for (const [kind, keys] of Object.entries(ENTRY_REFERENCES) as [MergedKind, Record<string, (entry: Entry, key: string) => Reference[]>][]) {
+  for (const [kind, keys] of Object.entries(ENTRY_REFERENCES) as [MergedKind, Record<string, (entry: JsonObject, key: string) => Reference[]>][]) {
     const merged = catalog(kind);
     if (!merged) continue;
     for (const [key, references] of Object.entries(keys)) {
@@ -355,14 +353,14 @@ export function checkContentOwnership(sources: ContentSources): void {
         ...fields(settings, "asset", ["waitPhotoAssetId", "tourPhotoAssetId"])]);
     if (!isObject(travel)) continue;
     checkReferences(city.file, "travel", fields(travel, "city", ["cityId"]));
-    for (const place of list(travel.places))
+    for (const place of objectList(travel.places))
       checkReferences(city.file, `travel.places["${String(place.id)}"]`, [
         ...fields(place, "city", ["cityId"]), ...fields(place, "background", ["backgroundId"]), ...fields(place, "asset", ["photoAssetId"]),
         ...fields(place, "landmark", ["landmarkIds"]), ...fields(place, "destination", ["destinationIds"]),
-        ...list(place.heroineLinesJa).flatMap((line) => conditionReferences(line.when, "heroineLinesJa[].when")),
-        ...list(place.recapLinesJa).flatMap((line) => conditionReferences(line.when, "recapLinesJa[].when")),
+        ...objectList(place.heroineLinesJa).flatMap((line) => conditionReferences(line.when, "heroineLinesJa[].when")),
+        ...objectList(place.recapLinesJa).flatMap((line) => conditionReferences(line.when, "recapLinesJa[].when")),
       ]);
-    for (const event of list(travel.events))
+    for (const event of objectList(travel.events))
       checkReferences(city.file, `travel.events["${String(event.id)}"]`, [...fields(event, "city", ["cityId"]), ref(EVENT, "id", event.id)]);
   }
   // Images are served from the data's own journey (its photos folders) or the root public/ (core data: the root one only).
@@ -385,8 +383,8 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const tour of sources.tourFiles)
     if (isObject(tour.data))
       checkReferences(tour.file, "", [...fields(tour.data, "city", ["cityId"]),
-        ...list(tour.data.steps).map((step) => ref(EVENT, "steps[].eventId", step.eventId)), ...conditionReferences(tour.data.when, "when"),
-        ...list(tour.data.offers).flatMap((offer) => conditionReferences(offer.when, "offers[].when"))]);
+        ...objectList(tour.data.steps).map((step) => ref(EVENT, "steps[].eventId", step.eventId)), ...conditionReferences(tour.data.when, "when"),
+        ...objectList(tour.data.offers).flatMap((offer) => conditionReferences(offer.when, "offers[].when"))]);
 
   if (errors.length) throw new Error([...new Set(errors)].join("\n"));
 }

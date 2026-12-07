@@ -5,7 +5,7 @@ import { fieldPoint } from "../host/seed";
 import { MEHNDI_HINT_JA } from "./definition";
 import { LINGER_JA, NEAR_KNOWS_JA, NEAR_WONDERS_JA, mehndiAnswer, mehndiSaidMs } from "./lines";
 import {
-  MEHNDI_HIT, MEHNDI_MARK_PAD, MEHNDI_PLACES, MEHNDI_WRITING_MARK, mehndiHintRing, mehndiMarkRing, mehndiMarks, mehndiNear, mehndiPointAt, mehndiPointing,
+  MEHNDI_HIT, MEHNDI_MARK_PAD, MEHNDI_PLACES, mehndiHintRing, mehndiMarkRing, mehndiMarks, mehndiNear, mehndiPointAt, mehndiPointing,
   mehndiWritingRing, mehndiWrongRings, type MehndiPointed, type MehndiPointedAt,
 } from "./marks";
 import { createPalm3d } from "./palm3d";

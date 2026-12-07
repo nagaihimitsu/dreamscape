@@ -1,5 +1,6 @@
 import { journeyReleaseSummary } from "./journey-cli";
 import { prepareJourneyRelease } from "./promote-journey";
+import { flagValues } from "./cli-args";
 import { errorText } from "./cli-error";
 
 try {
@@ -9,20 +10,7 @@ try {
   const modeIndex = args.findIndex((arg) => arg === "--check" || arg === "--apply");
   if (modeIndex < 0) throw new Error(usage);
   const [mode] = args.splice(modeIndex, 1);
-  let through: string | undefined;
-  let journeyId: string | undefined;
-  let narrative: string | undefined;
-  const seen = new Set<string>();
-  for (let index = 0; index < args.length; index += 2) {
-    const flag = args[index];
-    const value = args[index + 1];
-    if (!value || seen.has(flag)) throw new Error(usage);
-    seen.add(flag);
-    if (flag === "--journey") journeyId = value;
-    else if (flag === "--through") through = value;
-    else if (flag === "--narrative") narrative = value;
-    else throw new Error(usage);
-  }
+  const { "--journey": journeyId, "--through": through, "--narrative": narrative } = flagValues(args, ["--journey", "--through", "--narrative"], usage);
   if (!journeyId) throw new Error(usage);
   const apply = mode === "--apply";
   const result = await prepareJourneyRelease(process.cwd(), journeyId, apply, through, narrative);

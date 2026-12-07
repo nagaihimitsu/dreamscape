@@ -17,17 +17,17 @@ import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "./time-of-day";
 import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
-import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { CharacterFigure } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
-import { figureIsEnemy, oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
+import { figureIsEnemy, sceneStageOf, stageLine } from "../../components/scene-stage";
+import { StageCast } from "../../components/StageCast";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { useNameCutIn } from "../../components/NameCutIn";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import "./encounter.css";
-import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { useDialogueScrollReset } from "../../components/useDialogueScrollReset";
 import { useAutoAdvance } from "../../components/useAutoAdvance";
@@ -95,7 +95,6 @@ export function EpilogueScreen({
   const stageLayer = useRef<HTMLDivElement>(null);
   useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
   const opposite = stage.opposite?.figure;
-  const cast = stageCast(stage);
   // The scene's person's expression and mark, on their figure wherever it stands (the other people have one picture each).
   const personEmotion = personReaction?.expression ?? (frame.speaker === "enemy" ? frame.emotion : "neutral");
   const finaleOpponent = battles.find((battle) => battle.id === episode?.battleId);
@@ -153,33 +152,10 @@ export function EpilogueScreen({
           {/* Not under an arrival's title card, which holds the first line. */}
           <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={showLogo ? undefined : frame.itemShow}
             aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={showLogo ? undefined : itemOutCard(game, frame.itemOut)} />
-          {/* With the scene's person on stage the two stand side by side (the encounter's slots), the person alone in the
-              middle while she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they
-              come in. Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as
-              another goes). */}
-          <div ref={stageLayer} className={`vn-character-layer${opposite ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-            data-together={cast.together}>
-            {stage.heroine && <div className={opposite ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-              <CharacterPortrait
-                characterId="heroine"
-                emotion={heroineEmotion}
-                focus={focus.heroine}
-                stand={frame.stand}
-                leaving={leaving.includes("heroine")}
-              >
-                {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-              </CharacterPortrait>
-            </div>}
-            {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
-              const personLooks = figureIsEnemy(figure, stageScene);
-              return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-                <CharacterPortrait characterId={figure.figure} emotion={personLooks ? personEmotion : "neutral"} focus={at}
-                  leaving={leaving.includes(figure.figure)}>
-                  {personLooks && personReaction?.mark && <ComicEffect effect={personReaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-                </CharacterPortrait>
-              </div>;
-            })}
-          </div>
+          <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite={!!opposite}
+            heroine={{ emotion: heroineEmotion, stand: frame.stand, mark: reaction?.mark }}
+            lookOf={(figure) => (figureIsEnemy(figure, stageScene) ? { emotion: personEmotion, mark: personReaction?.mark } : { emotion: "neutral" })}
+            reduceMotion={reduceMotion} cueKey={active.storyState} />
           <section
             className="paper story-paper vn-dialogue"
             {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}

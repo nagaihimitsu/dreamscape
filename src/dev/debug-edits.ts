@@ -3,7 +3,7 @@ import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { getEpisodeAvailability } from "../domain/chapter";
 import { formatMoneyForCity } from "../content/currency";
-import { getJourneyForCity, sceneFirstCity, sceneRunsIn } from "../content/journeys";
+import { getJourneyForCity, sceneFirstCity } from "../content/journeys";
 import { validateGameState, type GameState } from "../domain/game";
 import { hasActiveScene } from "../domain/game-state-schema";
 import { journeyCityIds, meetableEntries, metPersonIds, recordMetTimes } from "../domain/met-people";

@@ -1,5 +1,5 @@
 import { DOUBLE_TAP_WINDOW_MS } from "../../src/components/double-tap";
-import { allStorage, expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
+import { expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
 
 // Lane 1 (docs/10): the real flow from the title screen, no Debug, no state shortcut.
 // docs/07 acceptance 1–4 (names, a date starting once and finishing).

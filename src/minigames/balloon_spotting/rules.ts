@@ -1,5 +1,6 @@
-import type { MiniGameRating, MiniGameRules } from "../contract";
-import { searchAutoRecord, searchEnding, type SearchEnding, type SearchGame, type SearchRecord, type SearchSetup } from "../engines/search/engine";
+import type { MiniGameRules } from "../contract";
+import type { SearchGame, SearchRecord, SearchSetup } from "../engines/search/engine";
+import { searchRaceGame, searchRaceRules, searchRaceSetup, type SearchRaceOutcome } from "../engines/search/race";
 
 // The balloon's spotting game (docs/13 2.4): a search skin of three rounds. Over Luxor's west bank at dawn, the heroine
 // starts a game of spotting from the basket: she names a place below, and whoever points at it first has found it. Round
@@ -16,7 +17,7 @@ import { searchAutoRecord, searchEnding, type SearchEnding, type SearchGame, typ
 // four other balloons seen from above, the striped one to find, gone by BALLOON_WARMUP_MS (she points it out then); none
 // of the real rounds' places, pairs or people.
 
-export type BalloonOutcome = "all_you" | "together" | "all_her";
+export type BalloonOutcome = SearchRaceOutcome;
 export interface BalloonParams {
   /** The practice's own look (the definition's practice sets it; never in a story). */
   warmup?: "yes";
@@ -123,82 +124,16 @@ export function balloonFairness(tuning: BalloonTuning): string[] {
   return problems;
 }
 
-const ASK = "ask";
+export const balloonSetupFor = (tuning: BalloonTuning) => (params: BalloonParams): SearchSetup => searchRaceSetup(balloonWarmup(params)
+  ? [{ spots: BALLOON_WARMUP_SPOTS.length, target: BALLOON_WARMUP_TARGET, limitMs: BALLOON_WARMUP_MS }]
+  : [
+    { spots: BALLOON_ROUND_1.length, target: BALLOON_TARGETS[0], limitMs: tuning.herMs1 },
+    { spots: BALLOON_ROUND_2.length, target: BALLOON_TARGETS[1], limitMs: tuning.herMs2 },
+    { spots: BALLOON_ROUND_3.length, target: BALLOON_TARGETS[2], limitMs: tuning.herMs3 },
+  ]);
 
-export const balloonSetupFor = (tuning: BalloonTuning) => (params: BalloonParams): SearchSetup => ({
-  rounds: balloonWarmup(params) ? [{ spots: BALLOON_WARMUP_SPOTS.length, targets: [BALLOON_WARMUP_TARGET], limitMs: BALLOON_WARMUP_MS }] : [
-    { spots: BALLOON_ROUND_1.length, targets: [BALLOON_TARGETS[0]], limitMs: Math.max(1, Math.round(tuning.herMs1)) },
-    { spots: BALLOON_ROUND_2.length, targets: [BALLOON_TARGETS[1]], limitMs: Math.max(1, Math.round(tuning.herMs2)) },
-    { spots: BALLOON_ROUND_3.length, targets: [BALLOON_TARGETS[2]], limitMs: Math.max(1, Math.round(tuning.herMs3)) },
-  ],
-  // A wrong one is only a look: the player looks at the next.
-  wrongLimit: null,
-  buttons: [{ id: ASK, presses: 1, ends: "round" }],
-  timeLimitMs: null,
-  // Her own time runs every round: doing nothing is waiting for her.
-  idleMs: null,
-  idleEnds: "round",
-});
+export const balloonGameFor = (tuning: BalloonTuning): SearchGame<BalloonParams, BalloonOutcome> => searchRaceGame(balloonSetupFor(tuning));
 
-/** How many rounds the player found first, from how the game ended. */
-const foundByPlayer = (ending: SearchEnding, rounds: number) => Math.max(0, rounds - ending.helped);
-
-export const balloonGameFor = (tuning: BalloonTuning): SearchGame<BalloonParams, BalloonOutcome> => {
-  const setup = balloonSetupFor(tuning);
-  return {
-    setup,
-    outcome: (ending, params) => {
-      const rounds = setup(params).rounds.length;
-      // Endings other than the last round found or helped are never sent by the play (no wrong limit, no play button, no
-      // time limit); were they, the rounds left would be hers.
-      const helped = ending.kind === "found" || ending.kind === "helped" ? ending.helped : rounds;
-      if (helped <= 0) return "all_you";
-      return helped >= rounds ? "all_her" : "together";
-    },
-    auto: (outcome) => {
-      switch (outcome) {
-        case "all_you": return { kind: "found", misses: 0 };
-        // together: the first found, the rest pointed out (balloonRulesFor writes that record itself).
-        case "together":
-        case "all_her": return { kind: "button", button: ASK };
-      }
-    },
-  };
-};
-
-/**
- * How the game went (the result card's ★ only; never saved, never Ink), in step with the outcome: every round found with
- * no wrong look within the time ★3, every round found ★2, some found ★1, none not rated. The score is the time and the
- * wrong looks, or how many she let you have.
- */
-export function balloonRating(record: SearchRecord, params: BalloonParams, tuning: BalloonTuning): MiniGameRating | null {
-  const setup = balloonSetupFor(tuning)(params);
-  const ending = searchEnding(record, setup);
-  const rounds = setup.rounds.length;
-  const found = ending.kind === "found" || ending.kind === "helped" ? foundByPlayer(ending, rounds) : 0;
-  if (found === 0) return null;
-  if (found < rounds) return { stars: 1, scoreJa: `${rounds}つのうち${found}つ、先に見つけた` };
-  const endMs = typeof record?.endMs === "number" && Number.isFinite(record.endMs) ? record.endMs : null;
-  const seconds = endMs === null ? null : `${(Math.ceil(endMs / 100) / 10).toFixed(1)}秒`;
-  const inTime = endMs !== null && endMs <= tuning.starMs;
-  if (ending.misses === 0 && inTime) return { stars: 3, ...(seconds ? { scoreJa: `${seconds}で全部` } : {}) };
-  const looked = ending.misses > 0 ? `・見間違い ${ending.misses}` : "";
-  const bar = `（★3は見間違いなしで${(tuning.starMs / 1000).toFixed(1)}秒まで）`;
-  return { stars: 2, ...(seconds ? { scoreJa: `${seconds}${looked}${bar}` } : {}) };
-}
-
-export function balloonRulesFor(tuning: BalloonTuning): MiniGameRules<BalloonParams, BalloonOutcome, SearchRecord> {
-  const game = balloonGameFor(tuning);
-  return {
-    outcomeOf: (record, params) => game.outcome(searchEnding(record, game.setup(params)), params),
-    autoRecord: (outcome, params) => {
-      const setup = game.setup(params);
-      // Together: the first round found by the player, the rest pointed out by her (a practice of one round: hers).
-      if (outcome === "together" && setup.rounds.length > 1)
-        return { actions: [{ spot: setup.rounds[0].targets[0] }, ...setup.rounds.slice(1).map(() => ({ button: ASK }))], lapse: null };
-      return searchAutoRecord(game.auto(outcome, params), setup);
-    },
-    rate: (record, params) => balloonRating(record, params, tuning),
-  };
-}
+export const balloonRulesFor = (tuning: BalloonTuning): MiniGameRules<BalloonParams, BalloonOutcome, SearchRecord> =>
+  searchRaceRules(balloonGameFor(tuning), tuning.starMs);
 export const balloonRules = balloonRulesFor(BALLOON_TUNING);
