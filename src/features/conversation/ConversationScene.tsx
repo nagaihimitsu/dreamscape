@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import type { ReactionMark } from "../../content/dialogue-reactions";
 import type { StoryFrame } from "../../story/frame-reader";
 import type { MiniGameTag } from "../../minigames/tag";
@@ -24,10 +24,10 @@ import "./conversation.css";
 import "./conversation-choices.css";
 
 // The parts of a conversation screen (useConversation runs its hooks): the scene with its picture, figures, window and
-// tools (ConversationScene), the line in the window (ConversationLine), the choices above it (ConversationChoices), the
-// talk's tools (ConversationTools) and the window's 「→」 (NextButton). A date, a guide, an arrival, an epilogue or a tour
-// leg and an encounter are the whole scene; a quiz's talk, whose window also holds its questions and its reasoning, uses
-// the parts in its own layout (battle.css).
+// tools (ConversationScene), the line in the window (ConversationLine), the choices above it (ConversationChoices) and
+// the window's 「→」 (NextButton). A date, a guide, an arrival, an epilogue or a tour
+// leg, an encounter and a quiz's talk (with its questions and their explanations) are the whole scene; a quiz's
+// reasoning and its result keep a layout of their own (BattleScreen, battle.css).
 
 /** The 「→」 that goes on at a part's end: its words for screen readers alone (2026-11-27 user decision: no words). */
 export function NextButton({ testId, label, disabled, onPress }: { testId: string; label: string; disabled?: boolean; onPress: () => void }) {
@@ -83,10 +83,10 @@ export function ConversationChoices({ talk, minigame, heroineEmotion, children }
   </div>;
 }
 
-/** The talk's tools at the scene's lower left corner (DialogueControls; with the window while it is hidden or `covered`), and 隠す's way back. */
-export function ConversationTools({ talk, covered = false }: { talk: Conversation; covered?: boolean }) {
+/** The talk's tools at the scene's lower left corner (DialogueControls; with the window while it is hidden), and 隠す's way back. */
+function ConversationTools({ talk }: { talk: Conversation }) {
   return <>
-    <DialogueControls close={<DialogueWindowHide state={talk.window} />} entries={talk.entries} auto={talk.auto} hidden={talk.window.hidden || covered} />
+    <DialogueControls close={<DialogueWindowHide state={talk.window} />} entries={talk.entries} auto={talk.auto} hidden={talk.window.hidden} />
     <DialogueWindowRestore state={talk.window} />
   </>;
 }
@@ -94,19 +94,23 @@ export function ConversationTools({ talk, covered = false }: { talk: Conversatio
 /** The scene tags of a line that the scene shows around its window. */
 export type SceneStaging = Pick<StoryFrame, "weather" | "tint" | "recall" | "photo" | "itemShow" | "speaker" | "quiet" | "stand" | "phone" | "letter">;
 
+/** What a screen sets on its scene's root beside its own: its state for its stylesheet (`data-*`) and a tap's first look. */
+export type SceneRoot = { [attribute: `data-${string}`]: string | boolean | undefined; onClickCapture?: MouseEventHandler<HTMLDivElement> };
+
 /**
- * A conversation's scene (a date, a guide, an arrival, an epilogue or a tour leg, an encounter): its picture under the
- * time of day's colour, what the line brings over it (SceneOverlays), its heading, who stands there (StageCast), the
- * window with the speaker's name band over it, the window's body (`children`) and the choices above it, the talk's tools
- * and the place of a mini-game's play (MiniGameSlot).
+ * A conversation's scene (a date, a guide, an arrival, an epilogue or a tour leg, an encounter, a quiz's talk): its
+ * picture under the time of day's colour, what the line brings over it (SceneOverlays), its heading, who stands there
+ * (StageCast), the window with the speaker's name band over it, the window's body (`children`) and the choices above it,
+ * the talk's tools, the place of a mini-game's play (MiniGameSlot) and what lies over the whole scene (`over`).
  */
-export function ConversationScene({ talk, dress, className, testId, tapsHere = true, hasChoices, picture, minute, staging, atmosphere, itemOut,
-  itemsHeld = false, heading, pictureAlt, cast, plate, window: dialogue, choices, children }: {
+export function ConversationScene({ talk, dress, className, testId, root, tapsHere = true, hasChoices, picture, minute, staging, atmosphere, itemOut,
+  itemsHeld = false, heading, pictureAlt, cast, plate, window: dialogue, choices, tools = true, over, children }: {
   talk: Conversation;
   /** The scene and the city whose outfits dress its figures (SceneDress). */
   dress: { sceneId?: string; cityId?: string };
   className?: string;
   testId?: string;
+  root?: SceneRoot;
   /** The scene takes its own taps (useSceneTap); a guide's are its screen's, its heading and the margins beside it with it. */
   tapsHere?: boolean;
   hasChoices: boolean;
@@ -130,20 +134,24 @@ export function ConversationScene({ talk, dress, className, testId, tapsHere = t
    */
   cast: { shown?: boolean; opposite?: boolean; heroine: { emotion: string; mark?: ReactionMark }; lookOf?: (figure: StageFigure) => StageLook | undefined };
   /** The line's plate (speakerPlate): the name on its band, the narration's (no band), remembered (`# remembered`). */
-  plate: { name: string; narration: boolean; remembered?: boolean };
+  plate: { name: ReactNode; narration: boolean; remembered?: boolean };
   /**
    * The window: its classes beside `vn-dialogue`, its name and test ID, `covered` while a title card lies over it,
    * and `chosen`: a date's reply just chosen, leaving it.
    */
   window: { className?: string; label?: string; testId?: string; covered?: boolean; chosen?: ReactNode };
   choices?: ReactNode;
+  /** The talk's tools under the window (none over a quiz's question and its explanation). */
+  tools?: boolean;
+  /** What lies over the whole scene (a quiz's stamp and its cut-in). */
+  over?: ReactNode;
   children: ReactNode;
 }) {
   const hidden = talk.window.hidden;
   const air = atmosphere ?? staging;
   return (
     <SceneDress sceneId={dress.sceneId} cityId={dress.cityId}>
-      <div className={className ? `vn-scene ${className}` : "vn-scene"} data-testid={testId} data-dialogue-hidden={hidden || undefined}
+      <div {...root} className={className ? `vn-scene ${className}` : "vn-scene"} data-testid={testId} data-dialogue-hidden={hidden || undefined}
         data-has-choices={hasChoices} data-quiet={staging?.quiet} data-establishing={talk.establishing || undefined} {...(tapsHere ? talk.sceneTap.props : {})}>
         <div className="vn-background" data-testid="scene-picture">
           {picture}
@@ -167,8 +175,9 @@ export function ConversationScene({ talk, dress, className, testId, tapsHere = t
           </div>
           {choices}
         </section>
-        <ConversationTools talk={talk} />
+        {tools && <ConversationTools talk={talk} />}
         <MiniGameSlot />
+        {over}
       </div>
     </SceneDress>
   );

@@ -284,3 +284,18 @@ export function oppositeFigures(stage: Stage, focus: StageFocus): { figure: Stag
     return figure ? [{ figure, place, ...(at ? { focus: at } : {}) }] : [];
   });
 }
+
+/**
+ * The stage with only the figures opposite her that `keep` keeps (a quiz's question: the opponent alone, who asks it),
+ * closed up nearest her first, each with its focus; she stays as she is.
+ */
+export function stageKeeping(stage: Stage, focus: StageFocus, keep: (figure: StageFigure) => boolean): { stage: Stage; focus: StageFocus } {
+  const kept = oppositeFigures(stage, focus).filter(({ figure }) => keep(figure));
+  const shown: Stage = { heroine: stage.heroine, ...(kept.length > 1 && stage.together ? { together: stage.together } : {}) };
+  const shownFocus: StageFocus = focus.heroine ? { heroine: focus.heroine } : {};
+  kept.forEach(({ figure, focus: at }, index) => {
+    shown[OPPOSITE_PLACES[index]] = figure;
+    if (at) shownFocus[OPPOSITE_PLACES[index]] = at;
+  });
+  return { stage: shown, focus: shownFocus };
+}

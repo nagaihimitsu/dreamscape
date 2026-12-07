@@ -53,7 +53,7 @@ export function PhotoShowLayer({ photo }: { photo?: StoryPhoto }) {
   return <PhotoPrint key={image.id} imageId={image.id} path={image.path} caption={photo.caption} />;
 }
 
-/** How far the talk goes down for the print (set on the scene; conversation.css and battle.css take it from the room under the window). */
+/** How far the talk goes down for the print (set on the scene; conversation.css takes it from the room under the window). */
 const TALK_DROP = "--photo-drop";
 
 /**
@@ -92,7 +92,7 @@ function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: Re
       const talkBox = talk?.getBoundingClientRect();
       const shown = talk && talkBox && talkBox.height > 0 ? { talk, box: talkBox } : undefined;
       const talkTop = shown ? shown.box.top : box.bottom;
-      const pane = shown?.talk.querySelector(":scope > .vn-window, :scope > .battle-window")?.getBoundingClientRect();
+      const pane = shown?.talk.querySelector(":scope > .vn-window")?.getBoundingClientRect();
       const card = shown?.talk.querySelector(".line-cards")?.getBoundingClientRect();
       const lowest = Math.max(pane?.bottom ?? talkTop, card && card.height > 0 ? card.bottom : 0);
       const roomBelow = shown && pane ? shown.box.bottom - lowest : 0;
