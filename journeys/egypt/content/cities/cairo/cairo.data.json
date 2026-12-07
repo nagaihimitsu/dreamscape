@@ -13552,7 +13552,7 @@
         "cityId": "cairo",
         "placeId": "cairo_great_sphinx",
         "category": "main",
-        "titleJa": "砂を払え",
+        "titleJa": "スフィンクスに代わって",
         "activityMinutes": 90,
         "admissionCost": 1400
       },
@@ -13579,7 +13579,7 @@
         "cityId": "cairo",
         "placeId": "cairo_citadel",
         "category": "main",
-        "titleJa": "三百十二人目",
+        "titleJa": "値段を間違えた取引",
         "activityMinutes": 90,
         "admissionCost": 1100
       },
@@ -13639,7 +13639,7 @@
         "cityId": "cairo",
         "placeId": "cairo_azhar_park",
         "category": "date",
-        "titleJa": "がれきの丘の代役",
+        "titleJa": "がれきに一本",
         "activityMinutes": 60,
         "admissionCost": 200
       },
@@ -21583,8 +21583,8 @@
         {
           "id": "hotel_desk",
           "channel": "desk",
-          "sellerJa": "宿の受付",
-          "summaryJa": "受付の紹介。運転手兼ガイドのターレクが、行く先々で案内します。車は二人だけです。",
+          "sellerJa": "宿の支配人",
+          "summaryJa": "支配人の紹介。運転手兼ガイドのターレクが、行く先々で案内します。車は二人だけです。",
           "placeIds": [
             "cairo_hotel"
           ],
