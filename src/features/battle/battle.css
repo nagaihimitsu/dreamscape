@@ -194,7 +194,7 @@
   bottom: clamp(65px, 22%, 140px);
   min-height: 0;
 }
-/* The scene's camera (romance-scene.css, figure-zoom.ts): the two (or more) seen nearer, the top of their picture where
+/* The scene's camera (stage-cast.css, figure-zoom.ts): the two (or more) seen nearer, the top of their picture where
    it was as they stood whole and their feet behind the window; each part of the talk opens on them whole (its establishing shot). */
 .battle-screen[data-talk] .battle-characters { --vn-zoom: 1.3; }
 .battle-screen[data-talk] .battle-characters[data-together="three"] { --vn-zoom: 1.22; }
@@ -202,7 +202,7 @@
 .battle-screen[data-talk][data-establishing] .battle-characters { --vn-zoom: 1; }
 .battle-paper-shell,
 .battle-window { display: contents; }
-/* The battle's talk uses the story scenes' window (romance-scene.css, §3.3): the
+/* The battle's talk uses the story scenes' window (conversation.css, §3.3): the
    shell holds the window (.battle-window), painted from its head's overhang down
    in the same glass, its head (band and controls, DialogueWindowHead) straddling
    the top edge and the paper below scrolling, and, while the talk waits for one,
@@ -258,7 +258,7 @@
   max-height: none;
   min-height: 0;
   margin: 0;
-  /* The story scenes' room round the words (romance-scene.css .vn-window-body; 2026-11-27 user request: as much room under
+  /* The story scenes' room round the words (conversation.css .vn-window-body; 2026-11-27 user request: as much room under
      the words as over them, as in the other talks): under them, the head's height less its overhang. */
   padding: 0 var(--vn-window-padding) calc(var(--vn-head-height) - var(--vn-head-overhang));
   overflow-y: auto;
@@ -296,11 +296,11 @@
     width: calc(100% - var(--ds-space-4));
     max-height: max(calc(100% - 140px - var(--vn-controls-row) + var(--vn-head-overhang, var(--ds-space-6))),
       min(calc(100% - var(--ds-space-2) - var(--vn-controls-row)), 9em));
-    /* Just above its controls' row: its window's top at the story scenes' height (--vn-window-top, romance-scene.css). */
+    /* Just above its controls' row: its window's top at the story scenes' height (--vn-window-top, conversation.css). */
     margin: auto var(--ds-space-2) var(--vn-controls-row);
   }
   .battle-screen[data-talk] .battle-paper-shell:has(> .vn-choices) { max-height: calc(100% - var(--ds-space-2) - var(--vn-controls-row)); }
-  /* The story scenes' grid (romance-scene.css): the choices, the window's room with the window at its top. */
+  /* The story scenes' grid (conversation.css): the choices, the window's room with the window at its top. */
   .battle-screen[data-talk] .battle-paper-shell {
     display: grid;
     grid-template-rows: minmax(0, auto) minmax(max(0px, calc(var(--vn-window-room) - var(--photo-drop, 0px))), auto);
@@ -426,11 +426,10 @@
 }
 /* A question and its explanation (2026-11-28 user decision: the quiz's three options are choices of the talk, not a card
    over it; BattleScreen, QuizChoices). The opponent asks in the talk's window, under their name band and its small
-   「Quiz」 (dialogue-controls.css .speaker-tag), at the talk's size in the window's ink, the question's own translation
-   tools under it; the explanation then comes in its place, as the narration, its 「英文を確認する」 and 「→」 at its foot.
-   The window grows for them from its least size, as a wayside quiz's question does (romance-scene.css), and its body
-   scrolls when they are longer still. */
-.battle-screen .question-en {
+   「Quiz」 (dialogue-controls.css .speaker-tag), at the talk's size in the window's ink; the explanation then comes in
+   its place, as the narration, its 「→」 at its foot. The window grows for them from its least size, as a wayside quiz's
+   question does (conversation.css), and its body scrolls when they are longer still. */
+.battle-screen .quiz-question {
   margin: var(--ds-space-2) 0 var(--ds-space-1);
   color: var(--vn-text);
   font-family: var(--ds-font-sans);
@@ -439,23 +438,6 @@
   line-height: var(--ds-leading-reading);
   letter-spacing: 0;
   overflow-wrap: anywhere;
-}
-.question-translation-tools {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  column-gap: var(--ds-space-3);
-}
-.question-translation-tools > .translation {
-  flex: 1 1 135px;
-  margin: 0;
-}
-.question-translation-tools > .translation-all { margin: 0; }
-.question-translation-tools .translation-toggle { padding: var(--ds-space-1) var(--ds-space-1); }
-.question-translation-tools .translation > p {
-  margin: 0 0 var(--ds-space-2);
-  color: var(--vn-text);
-  font-size: var(--ds-text-note);
 }
 .battle-screen .quiz-explanation {
   margin: var(--ds-space-2) 0;
@@ -470,13 +452,12 @@
   align-items: center;
   gap: var(--ds-space-3);
 }
-.quiz-feedback-actions > .text-button { min-height: var(--ds-press-small); padding: var(--ds-space-1) var(--ds-space-1); }
 .quiz-feedback-actions > .next { margin-left: auto; }
 /* The explanation comes in, a moment after the answer's own beat. */
 .battle-screen.answer-animating .quiz-feedback { animation: ds-rise-in var(--motion-short) var(--motion-instant) var(--ease-out) both; }
 
-/* The options and her whisper over them float above the window, as the talk's choices do (romance-scene.css
-   .vn-choices): the rows of a wayside quiz's replies (encounter.css), 10 px apart, which cannot be undone (AGENTS
+/* The options and her whisper over them float above the window, as the talk's choices do (conversation-choices.css
+   .vn-choices): the rows of a wayside quiz's replies (.encounter-choice), 10 px apart, which cannot be undone (AGENTS
    選択肢の誤タップ防止). Her whisper (the hint, and her line after a right answer) is a bubble of the window's glass at
    their top left, by her small face. */
 .battle-quiz-choices { display: grid; gap: var(--ds-space-2); }
@@ -494,12 +475,6 @@
 }
 .battle-quiz-choices .heroine-note-bubble--unlabeled { padding-top: var(--ds-space-2); }
 .battle-quiz-choices .heroine-note-name { color: var(--vn-muted); }
-/* An option's speaker (ReadAloud.tsx, with 「英語を読み上げるボタンを出す」): at the right of its text, before its
-   「訳を見る」. The text runs beside it and on below it, so a short option keeps its row's height. */
-.quiz-choice-row .encounter-choice-content > .read-aloud {
-  float: right;
-  margin: 0 0 var(--ds-space-1) var(--ds-space-2);
-}
 /* Once the answer shows, only the right option stays, and the one chosen when it was wrong (QuizChoices), with their
    marks: the one chosen when right on a right answer's ground with 「○ 正解！」, the one chosen when wrong with
    「× 不正解」 in a missed answer's ink, and the right one after it on the right answer's ground with 「○ 正解」. The other
@@ -689,7 +664,7 @@
     margin-bottom: var(--ds-space-2);
   }
   .battle-screen:is([data-phase="question"], [data-phase="feedback"]) .battle-paper.battle-dialogue { padding-bottom: var(--ds-space-2); }
-  .battle-screen .question-en { margin: var(--ds-space-1) 0 0; }
+  .battle-screen .quiz-question { margin: var(--ds-space-1) 0 0; }
   .battle-quiz-choices { gap: var(--ds-space-2); }
   .vn-choices .quiz-choices { gap: var(--ds-space-2); }
   .vn-choices .quiz-choice-row { min-height: var(--ds-press-small); padding-block: var(--ds-space-1); }

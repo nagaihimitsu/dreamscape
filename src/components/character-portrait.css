@@ -115,8 +115,8 @@
 .vn-character[data-stand="close"] { --stand-x: 0%; --stand-y: 2%; --stand-scale: 1.1; }
 /* Beside the opponent (a battle, an encounter with two portraits or three: # together:) she steps away from the middle, to the left. */
 .battle-heroine .vn-character[data-stand="apart"],
-.encounter-character-layer[data-two-characters="true"] .encounter-character-heroine .vn-character[data-stand="apart"],
-.encounter-character-layer[data-together] .encounter-character-heroine .vn-character[data-stand="apart"] {
+.vn-cast-layer[data-two-characters="true"] .vn-cast-heroine .vn-character[data-stand="apart"],
+.vn-cast-layer[data-together] .vn-cast-heroine .vn-character[data-stand="apart"] {
   --stand-x: -8%;
 }
 .vn-character[data-stand].is-speaking { scale: calc(var(--stand-scale) * 1.04); }

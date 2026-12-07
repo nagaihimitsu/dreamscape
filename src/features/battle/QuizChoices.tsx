@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
 import type { BattleQuestion } from "../../content/schemas";
 import { quizChoiceMark, quizChoiceStays, type QuizChoiceMark } from "./quiz-choice-mark";
-import "../journey/encounter.css";
+import "../conversation/conversation-choices.css";
 
 /** How long a leaving option takes (MOTION, docs/14): it fades out, then the rows close up over its place. */
 export const QUIZ_CHOICE_LEAVE_MS = MOTION.scene;

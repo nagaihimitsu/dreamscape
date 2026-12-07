@@ -38,7 +38,7 @@
   color: var(--ds-ink);
 }
 .minigame-card-text { display: grid; gap: var(--ds-space-1); min-width: 0; }
-/* Its words lie on the card's glass, not on pills of their own (romance-scene.css gives a talk's loose words one). */
+/* Its words lie on the card's glass, not on pills of their own (conversation-choices.css gives a talk's loose words one). */
 .choices.minigame-ready .minigame-card p {
   margin: 0;
   padding: 0;

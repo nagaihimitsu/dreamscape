@@ -1156,7 +1156,7 @@ character: smp_mihon_lili
   - 到着の場面も、ほかの場面と同じく、その旅行編のどの背景でも書けます（地図の地点の背景でなくてもかまいません）。
   - どの地図にもない地点・ほかの旅行編の地点の `placeId`、`placeId` と `placeJa` の両方を書いた背景は、`content:build` が止めます。
 - タイトル画面の絵は、旅行編ごとに `manifest.json` の任意の `titleArt`（画像・説明・切り抜く位置）で指定します。ない旅行編は既定背景の色だけの場面を出します。勧める大きさ（1760×560px）と安全域は[技術設計の「既定背景とタイトルの絵」](../docs/02_TECH_ARCHITECTURE.md#既定背景とタイトルの絵)にあります。
-- 会話の窓の色・透明度・角丸・余白・文字の大きさなどは、[`romance-scene.css`](../src/features/romance/romance-scene.css) の最初にある `--vn-*` でまとめて調整できます。
+- 会話の窓の色・透明度・角丸・余白・文字の大きさなどは、[`conversation.css`](../src/features/conversation/conversation.css) の最初にある `--vn-*` でまとめて調整できます。
 - 背景・人物・テーマ・窓の表示は、進行中の Ink やクイズの指紋を変えません。
 
 ## 確認と公開前レビュー

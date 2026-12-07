@@ -18,8 +18,8 @@ import { withNames } from "../romance/names";
 import { collectionGames, lookSceneId } from "./minigame-collection";
 import { sceneGroup } from "./music-room";
 import { SCENE_NAMES } from "./scene-names";
-import "../romance/romance-scene.css";
-import "./encounter.css";
+import "../../components/stage-cast.css";
+import "../conversation/conversation.css";
 import "./minigame-collection.css";
 import { t } from "../../i18n";
 
@@ -142,11 +142,11 @@ function MiniGameStage({ entry, game, play, onClose }: { entry: Entry; game: Gam
           <div className="vn-background">{use.bg ? <CanalScene backgroundId={use.bg} /> : null}</div>
           {/* She stands on the stage, and the person opposite her beside her, as in the story before the game (the encounter's
               two slots). */}
-          <div className={`vn-character-layer${use.person ? " encounter-character-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
-            <div className={use.person ? "encounter-character-slot encounter-character-heroine" : undefined}>
+          <div className={`vn-character-layer${use.person ? " vn-cast-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
+            <div className={use.person ? "vn-cast-slot vn-cast-heroine" : undefined}>
               <CharacterPortrait characterId="heroine" />
             </div>
-            {use.person && <div className="encounter-character-slot encounter-character-enemy"><CharacterPortrait characterId={use.person} /></div>}
+            {use.person && <div className="vn-cast-slot vn-cast-opposite"><CharacterPortrait characterId={use.person} /></div>}
           </div>
           <ModalTitle id={titleId} onClose={onClose} className="minigame-collection-band">{definition.titleJa}</ModalTitle>
           <div className="minigame-collection-window">

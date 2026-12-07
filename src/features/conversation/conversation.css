@@ -1,3 +1,7 @@
+/* A conversation's scene and its window (ConversationScene, and the quiz's talk, battle.css): the scene with its picture,
+   the window of light frosted glass over it and the line in it. Who stands there: stage-cast.css; the choices above the
+   window: conversation-choices.css. */
+
 /* Change these values to retheme every VN dialogue window (UI redesign §2.1, §3.3). The window is a light frosted glass
    over the scene (2026-11-25 user decision, after comparing the talk with a romance game on an iPhone: the dark slate
    panel ended the scene where it began): the people and the place show on, softened, behind its words. Its ink keeps
@@ -25,14 +29,9 @@
   /* The scene's camera (figure-zoom.ts): how much nearer than whole the people on stage are seen, and how fast it comes in. */
   --vn-camera: var(--motion-slow);
 }
-/* The glass, on the window and on what lies on the scene with it (the choices, smoked, and the words beside them). */
+/* The glass of the window (the choices' own: conversation-choices.css). */
 .vn-window::before,
-.battle-screen[data-talk] .battle-window::before,
-.vn-choices .choice,
-.vn-choice-exit,
-.vn-choices .choice-hint,
-.vn-choices :is(.text-button, p),
-.vn-choices .encounter-choice {
+.battle-screen[data-talk] .battle-window::before {
   -webkit-backdrop-filter: var(--vn-window-blur);
   backdrop-filter: var(--vn-window-blur);
 }
@@ -56,30 +55,6 @@
 .vn-background { position: absolute; inset: 0; z-index: -1; }
 .vn-background .canal-scene { width: 100%; height: 100%; }
 .vn-background .scene-stamp { display: none; }
-/* The portrait and the window are independent layers over the same backdrop.
-   The layer is sized and placed on the area below the header (the whole scene
-   where none lies over it) and clipped at that area's top edge only: the top 10.714 %
-   of the layer (its 12 % over 112 %) plus its raise lie above it. */
-.vn-character-layer {
-  position: absolute;
-  inset: calc(var(--scene-top, 0px) * 1.12 - 12%) 0 0;
-  height: calc(112% - var(--scene-top, 0px) * 1.12);
-  transform: translateY(-20%);
-  clip-path: polygon(-50% 30.714%, 150% 30.714%, 150% 200%, -50% 200%);
-  pointer-events: none;
-}
-/* The scene's camera (2026-11-25 user decision; figure-zoom.ts): in a talk the people on stage are seen from about the
-   thighs up, the top of their picture where it was as they stood whole (so a head is never cut under the header) and
-   their feet below the window. Nearer for one, less near as more stand
-   side by side (encounter.css), so each face stays whole on the screen. The scene's first line shows them whole (its
-   establishing shot: their clothes, where they stand; useEstablishingShot), and the camera comes in with the next one.
-   Each figure's box grows in the layout (figure-zoom.ts, encounter.css), never by a transform: the pictures stay sharp. */
-.vn-character-layer { --vn-zoom: 1.45; }
-/* Her place when she stands alone (a date, a guide, an arrival or epilogue with no one opposite): the whole layer, as if
-   the portrait stood in it; its own box so she can walk from it and into it as someone comes or goes (useStageGlide). */
-.vn-character-slot { position: absolute; inset: 0; pointer-events: none; }
-.vn-scene[data-establishing] .vn-character-layer { --vn-zoom: 1; }
-.reduce-motion .vn-character { transition: none; }
 /* The talk (D1): its window (.vn-window) and, while the scene waits for one, its choices floating above it (.vn-choices).
    The window is a box whose painted part starts --vn-head-overhang below its top, where its head straddles the edge
    (DialogueWindowHead), and whose body scrolls under the head when the text is long. The talk may grow up to 8 px
@@ -145,29 +120,6 @@
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
-
-.vn-choice-exit {
-  position: absolute;
-  z-index: 3;
-  right: var(--ds-space-3);
-  top: calc(var(--scene-top, 0px) + var(--ds-space-2));
-  max-width: min(65%, 260px);
-  max-height: var(--ds-press);
-  overflow: hidden;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  border-radius: var(--ds-radius-pane);
-  background: var(--vn-choice-bg);
-  color: var(--ds-action-ink);
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-  pointer-events: none;
-  animation: vn-choice-away var(--motion-fast) var(--ease-in) forwards;
-}
-@keyframes vn-choice-away {
-  from { opacity: 1; transform: translateX(0); }
-  to { opacity: 0; transform: translateX(20px); }
-}
-@media (prefers-reduced-motion: reduce) { .vn-choice-exit { display: none; } }
 .vn-dialogue .dialogue-text {
   /* The same above and below: the room over the words and under them match. */
   margin: var(--ds-space-2) 0;
@@ -198,97 +150,6 @@
 .vn-dialogue .paused { color: var(--vn-text); }
 .vn-dialogue h1 { font-size: var(--ds-text-heading); margin: var(--ds-space-1) 0 var(--ds-space-2); color: var(--vn-text); }
 
-/* The choices (2026-11-25 user decision): above the window, which stays as it was and keeps the line they answer, they
-   float over the scene as panes of smoked glass with a white hairline (--ds-action; no longer terracotta, 2026-11-25; white, not gold, 2026-11-27),
-   set apart from the light glass of the words. They come before the window
-   on the screen and after it in the reading order (the line, then what to answer). Many or long ones scroll in their own
-   place, the window keeping its head and two lines. 10 px between two choices, which cannot be undone (AGENTS
-   選択肢の誤タップ防止). Their help (the hint, a translation and its button, why one cannot be chosen) sits on the glass. */
-.vn-choices {
-  order: -1;
-  flex: 0 1 auto;
-  align-self: center;
-  /* On a wide screen they keep to a readable width in the middle, as the words of a reply do. */
-  width: min(100% - var(--ds-space-1), var(--ds-width));
-  min-height: 0;
-  /* Right on the window's head, with only their shadows' room between (2026-11-29 user request: 8 px lower, so a line's
-     photo above them, which keeps to the room over them, PhotoShow.tsx, comes larger). */
-  margin: 0;
-  /* Room for the presses' shadows inside the scrolling place. */
-  padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-2);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  color: var(--vn-text);
-}
-.vn-choices .choices {
-  display: grid;
-  gap: var(--ds-space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.vn-choices .choices > div { display: grid; justify-items: end; gap: var(--ds-space-1); }
-.vn-choices .choice-hint {
-  justify-self: start;
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-pill);
-  background: var(--vn-window-bg);
-  color: var(--vn-text);
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-}
-.vn-choices .choice {
-  justify-self: stretch;
-  min-height: var(--ds-press);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--vn-choice-bg);
-  box-shadow: var(--vn-choice-shadow);
-  color: var(--ds-action-ink);
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
-  text-shadow: var(--ds-action-text-shadow);
-}
-/* The trailing chevron of a pressable row (§2.3). */
-.vn-choices .choice::after {
-  content: "›" / "";
-  flex: none;
-  margin-left: auto;
-  color: var(--ds-glass-mark);
-  font-size: var(--ds-text-heading);
-  line-height: 1;
-}
-.vn-choices .choice-number { color: var(--ds-glass-mark); }
-.vn-choices .choice:hover:enabled, .vn-choices .choice:focus-visible { filter: var(--ds-hover-filter); }
-.vn-choices .choice:active:enabled { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
-.vn-choices .choice:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
-/* One that cannot be chosen yet or at all: the glass, its words muted (its reason under it). */
-.vn-choices .choice:disabled {
-  opacity: 1;
-  background: var(--vn-window-bg);
-  box-shadow: none;
-  color: var(--vn-muted);
-  text-shadow: none;
-}
-.vn-choices .choice:disabled .choice-number,
-.vn-choices .choice:disabled::after { color: var(--vn-muted); }
-.vn-choices .text-button,
-.vn-choices :is(.choices, .encounter-choices) p {
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--vn-window-bg);
-  color: var(--vn-text);
-  font-size: var(--ds-text-note);
-  line-height: var(--ds-leading-body);
-}
-.vn-choices .text-button { min-height: var(--ds-press-small); }
-
 /* The app supplies the visible play area; exceptionally long text remains
    reachable inside the window instead of being clipped. */
 .conversation-active #city-epilogue-screen { height: 100%; }
@@ -308,8 +169,6 @@
   }
   .vn-scene .vn-window-body { padding: 0 var(--ds-glass-padding) calc(var(--vn-head-height) - var(--vn-head-overhang)); }
   .vn-scene .vn-window-body > .next { right: var(--ds-space-4); }
-  .vn-character-layer { transform: translateY(-27%); clip-path: polygon(-50% 37.714%, 150% 37.714%, 150% 200%, -50% 200%); }
-  .vn-choices .choice { padding: var(--ds-space-2) var(--ds-space-4); }
 }
 /* On a phone held upright (2026-11-27 user requests, after comparing the talk with a romance game on an iPhone) the
    talk's window floats over the speaker's waist, its top always at the same height, a quarter of the screen and its head

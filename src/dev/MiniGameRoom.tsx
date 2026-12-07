@@ -12,7 +12,7 @@ import { miniGameParamKeys, type MiniGameTag } from "../minigames/tag";
 import type { MiniGameModule } from "../minigames/contract";
 import type { MiniGameUse } from "../minigames/uses";
 import { miniGameUses, miniGameUseUrl } from "./minigame-room";
-import "../features/romance/romance-scene.css";
+import "../features/conversation/conversation.css";
 import "./minigame-room.css";
 
 // Debug's 「ミニゲームの見本」 (docs/13 6.6): every registered game, its outcomes, keys, art slots and uses, and a stage to

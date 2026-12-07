@@ -265,7 +265,7 @@ export const figureIsEnemy = (figure: StageFigure | undefined, scene: StageScene
   !!figure && (!!figure.standIn || figure.figure === scene.enemyFigure);
 
 /**
- * How a screen lays out who stands (encounter.css, battle.css): `two` for her and one person side by side (as without
+ * How a screen lays out who stands (stage-cast.css, battle.css): `two` for her and one person side by side (as without
  * `# together:`); `together` while two or three stand opposite her (2026-11-15, 2026-11-20), all in a row (her first,
  * then `opposite`, `beside`, `far`): `three` her and two, `four` her and three; without her, `pair` two side by side,
  * `trio` three.

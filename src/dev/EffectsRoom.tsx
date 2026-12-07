@@ -42,7 +42,8 @@ import {
   ambiencePlaces, audioGroups, backgroundChoices, budgetStep, filterVoiceGroups, itemToGain, itemToGive, layerLabelJa,
   missingSystemSounds, ROOM_TINTS, roomSound, voiceGroups, type RoomAudioEntry, type RoomAudioGroup, type RoomTintId,
 } from "./effects-room";
-import "../features/romance/romance-scene.css";
+import "../components/stage-cast.css";
+import "../features/conversation/conversation.css";
 import "./effects-room.css";
 
 // Debug's 「音と演出の見本」 (2026-11-13 user request): every registered sound, track, ambience track and voice to hear, and

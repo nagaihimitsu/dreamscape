@@ -537,7 +537,7 @@ export function BattleScreen({
             <div className="question-area" data-testid="battle-question">
               {/* The battle's progress, for screen readers only (no question count on the screen). */}
               <p className="sr-only">{t("第{number}問 / 全{total}問", { number: active.roundIndex + 1, total: quiz.questions.length })}</p>
-              <h2 className="question-en question-ja">{question.questionJa}</h2>
+              <h2 className="quiz-question">{question.questionJa}</h2>
             </div>
             )
           )}
@@ -593,7 +593,7 @@ export function BattleScreen({
             }}
           />
         </div>}
-        {/* The talk's choices float above its window, which keeps the line they answer (romance-scene.css .vn-choices). */}
+        {/* The talk's choices float above its window, which keeps the line they answer (conversation-choices.css .vn-choices). */}
         {isDialogue && frame && choosing && onChoose && <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
           <SceneChoices choices={choices} disabled={!talk.ready} onChoose={onChoose} testId="battle-choice" />
         </ConversationChoices>}

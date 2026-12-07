@@ -128,7 +128,7 @@
 2026-11-25 は、同じ時間に別の会話も画面を直していました（#222・#227〜#229）。同じファイルを触るので、次のことを守ります。
 
 - **始める前と push の前に、main を見る。** `git fetch origin main` の後、`git log HEAD..origin/main` で入った PR を読みます。別の会話が、同じ決まりや部品を変えていることがあります（例：#229 は、こちらが作った `--ds-action` の値を変えた）。前提が変わったら、それに合わせます。
-- **競合しやすいファイル**：`docs/02_TECH_ARCHITECTURE.md` の「会話の窓」（長い1行の段落）、`src/app/styles.css` の `:root`、`src/features/romance/romance-scene.css`、`src/features/battle/battle.css`。
+- **競合しやすいファイル**：`docs/02_TECH_ARCHITECTURE.md` の「会話の窓」（長い1行の段落）、`src/app/styles.css` の `:root`、`src/features/conversation/conversation.css`、`src/features/battle/battle.css`。
 - **競合したら、main を作業用の枝に merge する。** rebase も force-push もしません。docs の競合は、両方の文を残します（こちらの段落と、相手が足した段落）。解いた後に `npm run content:build`、型の確認、変えた所のテストを流し、画面を1枚撮ります。
 - **PR が「競合あり」の間は、自動の確認が走りません。** 取り込む前に PR の状態を見て、競合を解いてから確認を待ちます。
 - **取り込んだら、作業用の枝を main にそろえます。** `npm run branch:after-squash -- <取り込んだ PR の最後のコミットの SHA>` が、枝を main に合わせ、前の履歴もつなぎます。次の push は上書きなしで通ります（[開発の手引きのコマンド](../docs/12_DEVELOPMENT.md#コマンド)）。2026-11-25 は `git checkout -B <枝> origin/main` と `git push --force-with-lease` でそろえましたが、このコマンドのほうが、消える物がないかを先に確かめます。

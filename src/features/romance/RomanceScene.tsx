@@ -19,8 +19,6 @@ import { useConversation } from "../../components/useConversation";
 import { resolveRomancePresentation } from "./romance-presentation";
 import { SceneHeading } from "../../components/SceneHeading";
 import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
-import "./romance-scene.css";
-import "../journey/encounter.css";
 
 /** A date's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const DATE_STAGE = sceneStageOf("date");
@@ -140,7 +138,7 @@ export function RomanceScene({
       // The date's heading (D4): its destination, or 「デート」 when it has none.
       heading={<SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />}
       cast={{ heroine: { emotion, mark: reaction?.mark } }} plate={plate}
-      window={{ className: "story-paper", label: t("デートの会話"), chosen: exitingChoice && (
+      window={{ label: t("デートの会話"), chosen: exitingChoice && (
         <div className="vn-choice-exit" aria-hidden="true" onAnimationEnd={() => setExitingChoice(null)}>
           {exitingChoice}
         </div>

@@ -53,7 +53,7 @@ export function PhotoShowLayer({ photo }: { photo?: StoryPhoto }) {
   return <PhotoPrint key={image.id} imageId={image.id} path={image.path} caption={photo.caption} />;
 }
 
-/** How far the talk goes down for the print (set on the scene; romance-scene.css and battle.css take it from the room under the window). */
+/** How far the talk goes down for the print (set on the scene; conversation.css and battle.css take it from the room under the window). */
 const TALK_DROP = "--photo-drop";
 
 /**
