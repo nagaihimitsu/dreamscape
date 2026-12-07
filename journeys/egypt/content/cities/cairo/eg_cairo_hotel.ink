@@ -421,7 +421,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 友だち。……たぶん、カイロでいちばん熱心な
 # speaker: eg_hazem
-……十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
+……それより。十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
 # speaker: narrator
 ハーゼムが帰った後、ロビーには扇風機の音だけが戻った。
 # speaker: narrator
