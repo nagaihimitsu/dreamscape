@@ -33,8 +33,8 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  *   played, an epilogue read;
  * - the partner of each quiz played, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision):
  *   the declared person of the same city with that name, else the one whose portrait the quiz shows
- *   (presentation/characters.json `battleCharacters`; declared under another name), else the quiz's own partner (its name
- *   and role).
+ *   (presentation/characters.json `battleCharacters`; declared under another name), else the one person of that name in
+ *   the journey's cities (who followed the story there; 2026-12-07), else the quiz's own partner (its name and role).
  * In a city's order: the arrival's people, then those of the talks and encounters in the order seen, the quiz partners in
  * the order played and the other scenes' (the epilogue's last). One entry a person (the same name in the same city is the
  * same person). Each has the writer's few words: the person's description, else their role, else the quiz's role for its
@@ -85,8 +85,9 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
 /**
  * The entry of a quiz's partner, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision): the
  * declared person of the quiz's city with that name, else the one whose portrait the quiz shows (presentation/characters.json
- * `battleCharacters`; declared under another name: the entry takes their ID and words, not their name), else the quiz's own
- * partner (its name and role). Undefined for a quiz this build does not know or that belongs to no city.
+ * `battleCharacters`; declared under another name: the entry takes their ID and words, not their name), else the one person
+ * of that name in the journey's cities (one who followed the story into this city, 2026-12-07; listed under their own city),
+ * else the quiz's own partner (its name and role). Undefined for a quiz this build does not know or that belongs to no city.
  */
 function quizPartnerEntry(battleId: string): MetEntry | undefined {
   const battle = battles.find((item) => item.id === battleId);
@@ -95,8 +96,13 @@ function quizPartnerEntry(battleId: string): MetEntry | undefined {
   // The quizzes whose partner a journey's portraits name (presentation/characters.json `battleCharacters`: quiz → character).
   const characterId = gameCatalog<z.output<typeof characterCatalogSchema>>("presentation/characters.json").battleCharacters?.[battle.id];
   const inCity = storyState.people.filter((item) => item.cityId === cityId);
+  // A person who follows the story into another city (2026-12-07): the one alone of that name in the journey's cities.
+  const journeyCities = getJourneyForCity(cityId)?.cities.map((city) => city.id) ?? [cityId];
+  const inJourney = storyState.people.filter((item) => item.cityId !== undefined && journeyCities.includes(item.cityId)
+    && item.nameJa === battle.enemyNameJa);
   const named = inCity.find((item) => item.nameJa === battle.enemyNameJa);
-  const person = named ?? (characterId === undefined ? undefined : inCity.find((item) => item.characterId === characterId));
+  const person = named ?? (characterId === undefined ? undefined : inCity.find((item) => item.characterId === characterId))
+    ?? (inJourney.length === 1 ? inJourney[0] : undefined);
   const words = (...texts: (string | undefined)[]) => {
     const text = texts.find((item) => item);
     return text ? { descriptionJa: text } : {};

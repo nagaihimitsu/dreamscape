@@ -569,8 +569,9 @@ const manifestSchema = z.object({ nameJa: z.string(), cities: z.array(z.object({
 /**
  * Who voices a quiz's partner: the character its portrait assignment names (presentation/characters.json
  * battleCharacters), else the one declared person of the quiz's city (its `cityId`, else its story file's city) with the
- * partner's name, as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one voice);
- * undefined when neither says (the battle's own ID voices them).
+ * partner's name, else (none of that name there) the one of that name in the journey's cities, who followed the story into
+ * the quiz's city (2026-12-07), as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one
+ * voice); undefined when none says (the battle's own ID voices them).
  */
 export function battlePartner(battle: { id: string; storyFile: string; enemyNameJa?: string; cityId?: string },
   battleCharacters: Readonly<Record<string, string>>,
@@ -578,7 +579,10 @@ export function battlePartner(battle: { id: string; storyFile: string; enemyName
   if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
   if (battle.enemyNameJa === undefined) return undefined;
   const cityId = battle.cityId ?? cityOfFile(battle.storyFile, cityIds);
-  const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
+  const sameName = people.filter((person) => person.nameJa === battle.enemyNameJa);
+  const inCity = sameName.filter((person) => person.cityId === cityId);
+  // None of that name in the quiz's city: the one of that name in the journey's cities (who followed the story there; met-people.ts).
+  const named = inCity.length > 0 ? inCity : sameName.filter((person) => person.cityId !== undefined && cityIds.includes(person.cityId));
   return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
 }
 
