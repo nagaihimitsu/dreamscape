@@ -1,4 +1,5 @@
 import { fnvHash } from "../src/content/fingerprint";
+import { isObject } from "../src/content/json-object";
 import { hasJapanese } from "../src/content/text-language";
 import { tagStart, tagsOf } from "./line-tag-text";
 import { withoutComments } from "./place-files";
@@ -272,7 +273,6 @@ export function pairInk(japanese: string, english: string): InkPairing {
 export function pairJson(japanese: unknown, english: unknown, skipped: ReadonlySet<string> = SKIPPED_KEYS): { pairs: [string, string][]; differing: string[] } {
   const pairs: [string, string][] = [];
   const differing: string[] = [];
-  const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
   const idOf = (value: unknown) => (isObject(value) && typeof value.id === "string" ? value.id : undefined);
   const walk = (ja: unknown, en: unknown, place: string) => {
     if (en === undefined) return;

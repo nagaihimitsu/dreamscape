@@ -1,5 +1,6 @@
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { isObject, objectList } from "../src/content/json-object";
 import {
   SOUND_FOLDER, SOUND_ID, SYSTEM_SOUND_IDS, soundCatalogSchema, soundIdOf, soundPath, type SoundCatalog, type SoundEntry, type SoundSource,
 } from "../src/content/sounds";
@@ -188,13 +189,21 @@ export function checkSoundTags(source: string, storyLayer: string, sounds: reado
   }
 }
 
-type Entry = Record<string, unknown>;
-const isObject = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value);
-const list = (value: unknown): Entry[] => (Array.isArray(value) ? value.filter(isObject) : []);
+/** The issues of a zod parse of a list's `play` as one line: `play.places.x: …; play.other: …`. */
+export function playIssuesText(issues: readonly { path: readonly PropertyKey[]; message: string }[]): string {
+  return issues.map((issue) => `${["play", ...issue.path.map(String)].join(".")}: ${issue.message}`).join("; ");
+}
+
+/** The place IDs of a journey's cities (`places[].id` of its cities' travel): what a list's `play.places` may name. */
+export function journeyPlaceIds(sources: Pick<ContentSources, "cities">, journeyId: string): Set<string> {
+  return new Set(sources.cities.filter((city) => city.layer === journeyId)
+    .flatMap((city) => objectList(isObject(city.travel) ? city.travel.places : undefined).map((place) => place.id))
+    .filter((id): id is string => typeof id === "string"));
+}
 
 /** The `se` of every journey's transport modes (manifest `transportModes`), with the journey and its manifest file. */
 export function transportModeSounds(sources: Pick<ContentSources, "manifests">): { id: string; journeyId: string; modeId: string; file: string }[] {
-  return sources.manifests.flatMap((manifest) => list(manifest.data.transportModes).flatMap((mode) =>
+  return sources.manifests.flatMap((manifest) => objectList(manifest.data.transportModes).flatMap((mode) =>
     typeof mode.se === "string" ? [{ id: mode.se, journeyId: manifest.id, modeId: String(mode.id), file: manifest.file }] : []));
 }
 

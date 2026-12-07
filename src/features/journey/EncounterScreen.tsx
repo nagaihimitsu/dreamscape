@@ -19,17 +19,17 @@ import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { useSceneTap } from "../../components/useSceneTap";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
-import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { CharacterFigure } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import type { MiniGameTag } from "../../minigames/tag";
-import { figureIsEnemy, oppositeFigures, stageCast, type StageLine, type StageScene } from "../../components/scene-stage";
+import { figureIsEnemy, type StageLine, type StageScene } from "../../components/scene-stage";
+import { StageCast } from "../../components/StageCast";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import { useNameCutIn } from "../../components/NameCutIn";
 import { loggedSpeaker, type NameCutIn } from "../../components/speaker-plate";
-import { ComicEffect } from "../../components/ComicEffect";
 import type { ReactionMark } from "../../content/dialogue-reactions";
 import type { LineDelivery } from "../../content/tags";
 import type { FrameStaging, Speaker, StoryFrame } from "../../story/frame-reader";
@@ -149,7 +149,6 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
   // Those who stay walk to their new places as someone comes or goes (useStageGlide).
   const stageLayer = useRef<HTMLDivElement>(null);
   useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
-  const cast = stageCast(stage);
   // The quiz (its question, its feedback) shows no line: the line's staging waits for the next one.
   const staging = quiz ? undefined : view.staging;
   const autoAdvance = useAutoAdvance({ ready, canAdvance: !view.ended && !quiz && view.choices.length === 0 && !windowVisibility.hidden,
@@ -176,26 +175,14 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
         <SceneOverlays weather={view.staging?.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
           aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={quiz ? undefined : view.itemOut} />
         <SceneHeading label={view.placeJa} badge={view.badgeJa} />
-        {/* Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-        {!quiz && (stage.heroine || stage.opposite) && <div ref={stageLayer} className="vn-character-layer encounter-character-layer" data-two-characters={cast.two}
-          data-together={cast.together}>
-          {stage.heroine && <div className="encounter-character-slot encounter-character-heroine">
-            <CharacterPortrait characterId="heroine" emotion={view.stage.heroine.emotion} focus={focus.heroine}
-              stand={view.staging?.stand} leaving={leaving.includes("heroine")}>
-              {view.stage.heroine.mark && <ComicEffect effect={view.stage.heroine.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
-            </CharacterPortrait>
-          </div>}
-          {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
+        {!quiz && (stage.heroine || stage.opposite) && <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite
+          heroine={{ emotion: view.stage.heroine.emotion, stand: view.staging?.stand, mark: view.stage.heroine.mark }}
+          lookOf={(figure) => {
             // The enemy's expression and mark on their figure (or the stranger's) wherever it stands.
             const enemyLook = figureIsEnemy(figure, view.stage.scene) ? view.stage.enemy : undefined;
-            return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-              <CharacterPortrait characterId={figure.figure} emotion={enemyLook?.emotion ?? "neutral"} focus={at}
-                leaving={leaving.includes(figure.figure)}>
-                {enemyLook?.mark && <ComicEffect effect={enemyLook.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
-              </CharacterPortrait>
-            </div>;
-          })}
-        </div>}
+            return { emotion: enemyLook?.emotion ?? "neutral", mark: enemyLook?.mark };
+          }}
+          reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
         <section className="vn-dialogue paper story-paper encounter-dialogue" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={t("寄り道の会話")} data-has-choices={!!quiz || view.choices.length > 0} data-remembered={remembered || undefined} inert={windowVisibility.hidden} aria-hidden={windowVisibility.hidden || undefined}>
           <div className="vn-window">
             <DialogueWindowHead

@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type C
 import { SE_VOLUME } from "../../audio/se-rules";
 import type { MiniGamePlayProps } from "../contract";
 import { searchFieldMs } from "../engines/search/engine";
-import { searchPlay, type SearchFieldProps, type SearchSkin, type SearchView } from "../engines/search/EnginePlay";
+import { searchPlayWithWarmup, type SearchFieldProps, type SearchSkin, type SearchView } from "../engines/search/EnginePlay";
 import { useMiniGameKit } from "../host/kit";
 import { seededRandom } from "../host/seed";
 import {
@@ -1017,7 +1017,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
 };
 
 /** The parasol as a search skin for a tuning (Debug's room retunes it): its game, rules, words and field. */
-export const parasolSkinFor = (tuning: ParasolTuning): SearchSkin<ParasolParams, ParasolOutcome> => ({
+const parasolSkinFor = (tuning: ParasolTuning): SearchSkin<ParasolParams, ParasolOutcome> => ({
   game: parasolGameFor(tuning),
   rules: parasolRulesFor(tuning),
   hintJa: (view) => ROUND_WORDS[Math.min(view.round, ROUND_WORDS.length - 1)].hintJa,
@@ -1029,22 +1029,7 @@ export const parasolSkinFor = (tuning: ParasolTuning): SearchSkin<ParasolParams,
   Field: parasolFieldFor(tuning),
 });
 
-/**
- * The practice's look as a search skin: the same game, rules, field and band (they read `warmup` in the params), its own
- * hint, and a shorter hold before the host's 「次は本番！」.
- */
-export const parasolWarmupSkinFor = (tuning: ParasolTuning, skin = parasolSkinFor(tuning)): SearchSkin<ParasolParams, ParasolOutcome> => ({
-  ...skin,
-  hintJa: WARMUP_HINT_JA,
-  endDelayMs: (_, still) => (still ? 500 : 800),
-});
-
 /** The parasol's play for a tuning: the street's rounds, or the practice's look when the params say `warmup`. */
 export function parasolPlayFor(tuning: ParasolTuning): ComponentType<MiniGamePlayProps<ParasolParams, ParasolOutcome>> {
-  const skin = parasolSkinFor(tuning);
-  const Look = searchPlay(skin);
-  const Warmup = searchPlay(parasolWarmupSkinFor(tuning, skin));
-  return function ParasolPlay(props: MiniGamePlayProps<ParasolParams, ParasolOutcome>) {
-    return parasolWarmup(props.params) ? <Warmup {...props} /> : <Look {...props} />;
-  };
+  return searchPlayWithWarmup(parasolSkinFor(tuning), WARMUP_HINT_JA, parasolWarmup);
 }

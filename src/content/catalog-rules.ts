@@ -1,3 +1,4 @@
+import { isObject } from "./json-object";
 // How the catalogs of the content layers come together (the core layer `content/` and each journey's
 // `journeys/<journeyId>/content/`): content:build merges every layer's copy of a catalog key by key by these rules
 // (scripts/catalog-merge.ts), and the game adds each journey's part of a catalog to the shared part by the same rules
@@ -138,10 +139,10 @@ export function addCatalogPart(target: unknown, part: unknown, rule: FieldRule):
     if (!Array.isArray(target) || !Array.isArray(part)) throw new Error("A journey's part of a list is not a list");
     for (const item of part) target.push(item);
   } else if (rule.mode === "record" || rule.mode === "layers") {
-    if (!isRecord(target) || !isRecord(part)) throw new Error("A journey's part of a record is not a record");
+    if (!isObject(target) || !isObject(part)) throw new Error("A journey's part of a record is not a record");
     Object.assign(target, part);
   } else if (rule.mode === "nested") {
-    if (!isRecord(target) || !isRecord(part)) throw new Error("A journey's part of an object is not an object");
+    if (!isObject(target) || !isObject(part)) throw new Error("A journey's part of an object is not an object");
     for (const [key, value] of Object.entries(part)) {
       const field = rule.fields[key];
       if (!field) throw new Error(`Unknown key in a journey's part: ${key}`);
@@ -152,4 +153,3 @@ export function addCatalogPart(target: unknown, part: unknown, rule: FieldRule):
   }
 }
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);

@@ -13,6 +13,7 @@ import { trackIdOf } from "../src/content/music";
 import { ambienceIdOf } from "../src/content/ambience";
 import { imageReferences } from "./content-ownership";
 import { CODE_IMAGE_FILES } from "../src/content/code-images";
+import { isObject, objectList, type JsonObject } from "../src/content/json-object";
 import { displayPath, journeyFileOf, type ContentSources } from "./content-sources";
 import { isObservationOnlyClue } from "../src/content/tourism-schemas";
 
@@ -79,10 +80,6 @@ export const UNPREFIXED_ID_EXCEPTIONS: Readonly<Record<string, readonly string[]
   luang_prabang: ["luang_prabang_hotel_bg"],
 };
 
-type Entry = Record<string, unknown>;
-const isObject = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value);
-const list = (value: unknown): Entry[] => (Array.isArray(value) ? value.filter(isObject) : []);
-
 /** Warnings of the loaded content: unknown files, unused public files, IDs without the journey prefix, transport modes without routes. */
 export function contentWarnings(sources: ContentSources): ContentWarning[] {
   return [...unknownJourneyFiles(sources), ...unusedPublicFiles(sources), ...unprefixedIds(sources), ...unusedTransportModes(sources)];
@@ -95,10 +92,10 @@ export function contentWarnings(sources: ContentSources): ContentWarning[] {
  */
 export function unusedTransportModes(sources: ContentSources): ContentWarning[] {
   return sources.manifests.flatMap((manifest): ContentWarning[] => {
-    const cityIds = new Set(list(manifest.data.cities).map((city) => city.id));
+    const cityIds = new Set(objectList(manifest.data.cities).map((city) => city.id));
     const routed = new Set(sources.cities.filter((city) => cityIds.has(city.id))
-      .flatMap((city) => list(isObject(city.travel) ? city.travel.routes : undefined).map((route) => route.mode)));
-    return list(manifest.data.transportModes).map((mode) => mode.id).filter((id): id is string => typeof id === "string" && !routed.has(id))
+      .flatMap((city) => objectList(isObject(city.travel) ? city.travel.routes : undefined).map((route) => route.mode)));
+    return objectList(manifest.data.transportModes).map((mode) => mode.id).filter((id): id is string => typeof id === "string" && !routed.has(id))
       .map((id) => ({ kind: "unused-transport-mode", message: `Transport mode without routes: ${displayPath(sources.root, manifest.file)} ` +
         `declares "${id}" in transportModes, but no route of ${manifest.id}'s cities uses it (add its routes or remove the declaration)` }));
   });
@@ -143,22 +140,22 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const namedVoiceIds = new Set(sources.storyFiles.flatMap((story) => voiceTagsOf(story.source).map((tag) => tag.id)).filter(Boolean));
   // A registered sound is played by a line, a transport mode or the game itself (sound-files.ts checks the list and the files).
   const soundCatalog = sources.catalogs["presentation/sounds.json"]?.value;
-  const registeredSoundIds = new Set(list(isObject(soundCatalog) ? soundCatalog.sounds : undefined).map((sound) => sound.id)
+  const registeredSoundIds = new Set(objectList(isObject(soundCatalog) ? soundCatalog.sounds : undefined).map((sound) => sound.id)
     .filter((id): id is string => typeof id === "string"));
   // A registered track is played by a play value or a line (music-files.ts checks the list and the files).
   const musicCatalog = sources.catalogs["presentation/music.json"]?.value;
-  const registeredTrackIds = new Set(list(isObject(musicCatalog) ? musicCatalog.tracks : undefined).map((track) => track.id)
+  const registeredTrackIds = new Set(objectList(isObject(musicCatalog) ? musicCatalog.tracks : undefined).map((track) => track.id)
     .filter((id): id is string => typeof id === "string"));
   // A registered ambience track is played by a place or a line (ambience-files.ts checks the list and the files).
   const ambienceCatalog = sources.catalogs["presentation/ambience.json"]?.value;
-  const registeredAmbienceIds = new Set(list(isObject(ambienceCatalog) ? ambienceCatalog.tracks : undefined).map((track) => track.id)
+  const registeredAmbienceIds = new Set(objectList(isObject(ambienceCatalog) ? ambienceCatalog.tracks : undefined).map((track) => track.id)
     .filter((id): id is string => typeof id === "string"));
   // A pose's moving standing picture (`avatar`, a folder ending in "/", and `avatarFace`, the face's folder all costumes
   // share, 2026-11-20): the game reads their files by the folder (avatar.json, rig.json, built/; the face's drawings and
   // sprites.json), so every file inside them counts as used (character-assets.ts checks the fields' form).
   const characterCatalog = sources.catalogs["presentation/characters.json"]?.value;
-  const avatarFolders = list(isObject(characterCatalog) ? characterCatalog.characters : undefined)
-    .flatMap((character) => list(character.costumes)).flatMap((costume) => list(costume.poses)).flatMap((pose) => [pose.avatar, pose.avatarFace])
+  const avatarFolders = objectList(isObject(characterCatalog) ? characterCatalog.characters : undefined)
+    .flatMap((character) => objectList(character.costumes)).flatMap((costume) => objectList(costume.poses)).flatMap((pose) => [pose.avatar, pose.avatarFace])
     .filter((folder): folder is string => typeof folder === "string" && folder.endsWith("/"));
   // An album image or SNS picture a post's # images: names (sns-posts.ts).
   const namedSnsIds = new Set((sources.postFiles ?? []).flatMap((posts) => [...posts.source.matchAll(/#\s*images\s*:\s*([^#\n]*)/gu)]
@@ -200,7 +197,7 @@ function definitions(sources: ContentSources): Definition[] {
     if (typeof id === "string") found.push({ id, file, where: `${show(file)} ${where}`, rule });
   };
   // Entries of a concatenated catalog key, each with its file and its position inside that file.
-  const entriesOf = (kind: MergedKind, key: string, each: (entry: Entry, file: string, position: string) => void) => {
+  const entriesOf = (kind: MergedKind, key: string, each: (entry: JsonObject, file: string, position: string) => void) => {
     const merged = sources.catalogs[kind];
     const entries = isObject(merged?.value) ? merged.value[key] : undefined;
     if (Array.isArray(entries)) entries.forEach((entry, index) => {
@@ -218,15 +215,15 @@ function definitions(sources: ContentSources): Definition[] {
   for (const story of sources.storyFiles.filter((item) => item.cityId || path.basename(item.file) !== JOURNEY_SCENARIO_FILE))
     found.push({ id: story.id, file: story.file, where: show(story.file), rule: "story" });
   for (const quiz of sources.quizFiles.filter((item) => isObject(item.data))) {
-    const data = quiz.data as Entry;
+    const data = quiz.data as JsonObject;
     add(data.id, quiz.file, "id");
-    list(data.questions).forEach((question, index) => add(question.id, quiz.file, `questions[${index}]`));
+    objectList(data.questions).forEach((question, index) => add(question.id, quiz.file, `questions[${index}]`));
   }
   for (const tour of sources.tourFiles) if (isObject(tour.data)) add(tour.data.id, tour.file, "id");
   for (const city of sources.cities) {
     if (!isObject(city.travel)) continue;
-    list(city.travel.places).forEach((place, index) => add(place.id, city.file, `travel.places[${index}]`, "place"));
-    list(city.travel.events).forEach((event, index) => add(event.id, city.file, `travel.events[${index}]`));
+    objectList(city.travel.places).forEach((place, index) => add(place.id, city.file, `travel.places[${index}]`, "place"));
+    objectList(city.travel.events).forEach((event, index) => add(event.id, city.file, `travel.events[${index}]`));
   }
   return found;
 }
@@ -255,7 +252,7 @@ export function unprefixedIds(sources: ContentSources, journeyId?: string): Cont
   const rules = new Map(sources.manifests.flatMap((manifest) => {
     const prefix = isObject(manifest.data.authoring) ? manifest.data.authoring.eventPrefix : undefined;
     if (typeof prefix !== "string" || (journeyId !== undefined && manifest.id !== journeyId)) return [];
-    const cities = list(manifest.data.cities).map((city) => city.id).filter((id): id is string => typeof id === "string");
+    const cities = objectList(manifest.data.cities).map((city) => city.id).filter((id): id is string => typeof id === "string");
     return [[manifest.directory + path.sep, { journey: manifest.id, prefix, cities }]];
   }));
   const seen = new Set<string>();

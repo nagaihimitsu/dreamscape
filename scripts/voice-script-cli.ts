@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { flagValues } from "./cli-args";
 import { errorText } from "./cli-error";
 import { loadContentSources } from "./content-sources";
 import { castEntries, checkVoiceCast, ENGINES, formatCastRequest, requestLines, uncastVoices, VOICE_ENGINES } from "./voice-cast";
@@ -24,13 +25,7 @@ function today(): string {
 }
 
 try {
-  const args = process.argv.slice(2);
-  const options: Record<string, string> = {};
-  for (let index = 0; index < args.length; index += 2) {
-    const [flag, value] = [args[index], args[index + 1]];
-    if ((flag !== "--journey" && flag !== "--out") || !value || value.startsWith("--") || options[flag]) throw new Error(usage);
-    options[flag] = value;
-  }
+  const options = flagValues(process.argv.slice(2), ["--journey", "--out"], usage);
   const journeyId = options["--journey"];
   if (!journeyId) throw new Error(usage);
   const root = process.cwd();

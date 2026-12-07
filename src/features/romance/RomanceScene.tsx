@@ -8,12 +8,12 @@ import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
 import { CanalScene } from "../../components/CanalScene";
-import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { CharacterFigure } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
-import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
+import { sceneStageOf, stageLine } from "../../components/scene-stage";
+import { StageCast } from "../../components/StageCast";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { useNameCutIn } from "../../components/NameCutIn";
-import { ComicEffect } from "../../components/ComicEffect";
 import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
 import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
@@ -93,7 +93,6 @@ export function RomanceScene({
   const stageLayer = useRef<HTMLDivElement>(null);
   useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
   const personId = stage.opposite?.figure;
-  const cast = stageCast(stage);
   const plate = speakerPlate(frame, { heroine: game.heroineName, player: game.playerName }, storyState.people);
   const { name: speaker, narration, remembered } = plate;
   // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a date has no one opposite).
@@ -205,28 +204,8 @@ export function RomanceScene({
           aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
         {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
         <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />
-        {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
-            she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
-            three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-        <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-          data-together={cast.together}>
-          {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-            <CharacterPortrait
-              characterId="heroine"
-              emotion={emotion}
-              focus={focus.heroine}
-              stand={frame.stand}
-              leaving={leaving.includes("heroine")}
-            >
-              {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-            </CharacterPortrait>
-          </div>}
-          {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
-            <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-              <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
-            </div>
-          ))}
-        </div>
+        <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite={!!personId}
+          heroine={{ emotion, stand: frame.stand, mark: reaction?.mark }} reduceMotion={reduceMotion} cueKey={active.storyState} />
         <section
           className="vn-dialogue paper story-paper"
           {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}

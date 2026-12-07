@@ -1,4 +1,5 @@
 import type { FieldRule } from "../src/content/catalog-rules";
+import { isObject } from "../src/content/json-object";
 import type { MergedCatalog } from "./catalog-merge";
 
 // Splitting a value the game reads (a merged catalog as the generated mirror holds it, or a file content:build made from
@@ -23,8 +24,6 @@ export type Owners = {
 /** A value split by layer: the shared part (with every list and record of the value, empty when the core layer gives none of it) and each journey's. */
 export type SplitValue = { shared: unknown; journeys: Map<string, unknown> };
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
-
 /**
  * `value` split by `rule` and `owners`. A journey's part holds only what the journey gives (nothing: no part). Adding
  * each journey's part to the shared part in layer order (addCatalogPart) gives `value` again, its lists' items grouped
@@ -46,7 +45,7 @@ export function splitValue(value: unknown, rule: FieldRule, owners: Owners, name
     return { shared, journeys };
   }
   if (rule.mode === "record" || rule.mode === "layers") {
-    if (!isRecord(value)) throw new Error(`Expected a record at ${name || "the top"}`);
+    if (!isObject(value)) throw new Error(`Expected a record at ${name || "the top"}`);
     const shared: Record<string, unknown> = {};
     for (const [key, entry] of Object.entries(value))
       for (const layer of rule.mode === "layers" ? [key] : owners.key(name, key, entry)) {
@@ -57,7 +56,7 @@ export function splitValue(value: unknown, rule: FieldRule, owners: Owners, name
     return { shared, journeys };
   }
   if (rule.mode === "nested") {
-    if (!isRecord(value)) throw new Error(`Expected an object at ${name || "the top"}`);
+    if (!isObject(value)) throw new Error(`Expected an object at ${name || "the top"}`);
     const shared: Record<string, unknown> = {};
     for (const [key, entry] of Object.entries(value)) {
       const field = rule.fields[key];
@@ -84,13 +83,13 @@ export function splitValue(value: unknown, rule: FieldRule, owners: Owners, name
 export function provenanceOwners(kind: string, merged: MergedCatalog, layerOfFile: (file: string) => string,
   extra: Partial<Owners> = {}): Owners {
   const { provenance } = merged;
-  const mergedAt = (name: string): unknown => name.split(".").reduce<unknown>((node, key) => (isRecord(node) ? node[key] : undefined), merged.value);
+  const mergedAt = (name: string): unknown => name.split(".").reduce<unknown>((node, key) => (isObject(node) ? node[key] : undefined), merged.value);
   return {
     item(name, index, item) {
       const files = provenance.items[name] ?? [];
       if (index < files.length) {
         const before = (mergedAt(name) as unknown[] | undefined)?.[index];
-        const id = (node: unknown) => (isRecord(node) ? [node.id, node.encounterId].find((key) => typeof key === "string") : undefined);
+        const id = (node: unknown) => (isObject(node) ? [node.id, node.encounterId].find((key) => typeof key === "string") : undefined);
         if (id(item) !== undefined && id(before) !== undefined && id(item) !== id(before))
           throw new Error(`${kind}: ${name}[${index}] is ${id(item)} in the written catalog but ${id(before)} in the merged sources`);
         return layerOfFile(files[index]);

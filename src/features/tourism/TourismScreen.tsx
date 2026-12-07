@@ -23,16 +23,16 @@ import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
 import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
-import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { CharacterFigure } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
-import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
+import { sceneStageOf, stageLine } from "../../components/scene-stage";
+import { StageCast } from "../../components/StageCast";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { useNameCutIn } from "../../components/NameCutIn";
-import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { useDialogueScrollReset } from "../../components/useDialogueScrollReset";
 import { useAutoAdvance } from "../../components/useAutoAdvance";
@@ -136,7 +136,6 @@ export function TourismScreen({
   const stageLayer = useRef<HTMLDivElement>(null);
   useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
   const personId = stage.opposite?.figure;
-  const cast = stageCast(stage);
   const plate = speakerPlate(frame ?? { speaker: "narrator" }, { heroine: game.heroineName, player: game.playerName }, storyState.people);
   const speaker = plate.name;
   // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a guide has no one opposite).
@@ -235,28 +234,9 @@ export function TourismScreen({
             <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
               aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
             <span className="sr-only">{asset.altJa}</span>
-            {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
-                she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
-                three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-            <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-              data-together={cast.together}>
-              {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-                <CharacterPortrait
-                  characterId="heroine"
-                  emotion={reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame)}
-                  focus={focus.heroine}
-                  stand={frame.stand}
-                  leaving={leaving.includes("heroine")}
-                >
-                  {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState ?? undefined} />}
-                </CharacterPortrait>
-              </div>}
-              {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
-                <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-                  <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
-                </div>
-              ))}
-            </div>
+            <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite={!!personId}
+              heroine={{ emotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame), stand: frame.stand, mark: reaction?.mark }}
+              reduceMotion={reduceMotion} cueKey={active.storyState ?? undefined} />
             <div
               className="tourism-guide paper vn-dialogue"
               {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}

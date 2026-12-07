@@ -96,14 +96,12 @@ import { validateQuizEntries } from "./quiz-validation";
 import { validateCityLinks } from "./city-links";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { glossaryCatalogSchema } from "../src/content/glossary";
+import { isObject } from "../src/content/json-object";
 
 // Validation of the loaded content (validateContent): pure checks of the
 // sources that content-sources.ts read, with the Ink compiled here. Nothing
 // is read from or written to disk; image contents are decoded afterwards
 // (content-images.ts) and the outputs written by content-outputs.ts.
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * Checks of the journeys' cities on the loaded data, before the schemas (so

@@ -1,6 +1,7 @@
 import { tourSchema, type Tour, type TourLeg } from "../src/content/tour-schemas";
 import { isTourOnlyPlace, type TravelCatalog, type TravelEvent } from "../src/content/travel-schemas";
 import { conditionLeaves, type Condition } from "../src/content/condition-schemas";
+import { isObject } from "../src/content/json-object";
 import type { SceneEntry } from "../src/content/scene-schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 import { displayPath, type ContentSources } from "./content-sources";
@@ -13,8 +14,6 @@ import type { ContentWarning } from "./content-report";
 // would break a run or a save stops the build (an unknown place or event, a broken chain of steps, a
 // time the save cannot hold, an end with no way home, a published placeholder); the rest are
 // warnings (windows, the 21:00 return, desk places, the source mix, the `# then:` cases).
-
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** The latest saved minute (game-state-schema.ts travel.minute) and the latest end of a map event's window (activeEvent.endMinute). */
 const LAST_MINUTE = 1980;

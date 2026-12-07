@@ -1,5 +1,6 @@
-import type { MiniGameRating, MiniGameRules } from "../contract";
-import { searchEnding, searchRules, type SearchEnding, type SearchGame, type SearchRecord, type SearchSetup } from "../engines/search/engine";
+import type { MiniGameRules } from "../contract";
+import type { SearchGame, SearchRecord, SearchSetup } from "../engines/search/engine";
+import { searchRaceGame, searchRaceRules, searchRaceSetup, type SearchRaceOutcome } from "../engines/search/race";
 
 // The tower's night game (docs/13 2.4): a search skin of three rounds. From the Cairo Tower's deck at night, the heroine
 // starts a game of spotting lights (her idea): she says what to look for, and whoever points at it first has found it.
@@ -17,7 +18,7 @@ import { searchEnding, searchRules, type SearchEnding, type SearchGame, type Sea
 // The practice (`warmup`, shorter and simpler than the real game, never its preview) is one round of four boats on the
 // river, the one blinking to find (four seconds, then she points it out).
 
-export type TowerOutcome = "all_you" | "together" | "all_her";
+export type TowerOutcome = SearchRaceOutcome;
 export interface TowerParams {
   /** The practice's own look (the definition's practice sets it; never in a story). */
   warmup?: "yes";
@@ -128,76 +129,16 @@ export function towerFairness(tuning: TowerTuning): string[] {
   return problems;
 }
 
-const ASK = "ask";
+export const towerSetupFor = (tuning: TowerTuning) => (params: TowerParams): SearchSetup => searchRaceSetup(towerWarmup(params)
+  ? [{ spots: TOWER_WARMUP_SPOTS.length, target: TOWER_WARMUP_TARGET, limitMs: TOWER_WARMUP_MS }]
+  : [
+    { spots: TOWER_ROUND_1.length, target: TOWER_TARGETS[0], limitMs: tuning.herMs1 },
+    { spots: TOWER_ROUND_2.length, target: TOWER_TARGETS[1], limitMs: tuning.herMs2 },
+    { spots: TOWER_ROUND_3.length, target: TOWER_TARGETS[2], limitMs: tuning.herMs3 },
+  ]);
 
-export const towerSetupFor = (tuning: TowerTuning) => (params: TowerParams): SearchSetup => ({
-  rounds: towerWarmup(params) ? [{ spots: TOWER_WARMUP_SPOTS.length, targets: [TOWER_WARMUP_TARGET], limitMs: TOWER_WARMUP_MS }] : [
-    { spots: TOWER_ROUND_1.length, targets: [TOWER_TARGETS[0]], limitMs: Math.max(1, Math.round(tuning.herMs1)) },
-    { spots: TOWER_ROUND_2.length, targets: [TOWER_TARGETS[1]], limitMs: Math.max(1, Math.round(tuning.herMs2)) },
-    { spots: TOWER_ROUND_3.length, targets: [TOWER_TARGETS[2]], limitMs: Math.max(1, Math.round(tuning.herMs3)) },
-  ],
-  // A wrong one is only a look: the player looks at the next.
-  wrongLimit: null,
-  buttons: [{ id: ASK, presses: 1, ends: "round" }],
-  timeLimitMs: null,
-  // Her own time runs every round: doing nothing is waiting for her.
-  idleMs: null,
-  idleEnds: "round",
-});
+export const towerGameFor = (tuning: TowerTuning): SearchGame<TowerParams, TowerOutcome> => searchRaceGame(towerSetupFor(tuning));
 
-export const towerGameFor = (tuning: TowerTuning): SearchGame<TowerParams, TowerOutcome> => {
-  const setup = towerSetupFor(tuning);
-  return {
-    setup,
-    outcome: (ending: SearchEnding, params) => {
-      const rounds = setup(params).rounds.length;
-      // Endings other than the last round found or helped are never sent by the play; were they, the rounds left would be hers.
-      const helped = ending.kind === "found" || ending.kind === "helped" ? ending.helped : rounds;
-      if (helped <= 0) return "all_you";
-      return helped >= rounds ? "all_her" : "together";
-    },
-    auto: (outcome) => {
-      switch (outcome) {
-        case "all_you": return { kind: "found", misses: 0 };
-        // together: the first found, the rest pointed out (towerRulesFor writes that record itself).
-        case "together":
-        case "all_her": return { kind: "button", button: ASK };
-      }
-    },
-  };
-};
-
-/**
- * How the game went (the result card's ★ only; never saved, never Ink), in step with the outcome: every round found with
- * no wrong look within the time ★3, every round found ★2, some found ★1, none not rated.
- */
-export function towerRating(record: SearchRecord, params: TowerParams, tuning: TowerTuning): MiniGameRating | null {
-  const setup = towerSetupFor(tuning)(params);
-  const ending = searchEnding(record, setup);
-  const rounds = setup.rounds.length;
-  const helped = ending.kind === "found" || ending.kind === "helped" ? ending.helped : rounds;
-  const found = Math.max(0, rounds - helped);
-  if (found === 0) return null;
-  if (found < rounds) return { stars: 1, scoreJa: `${rounds}つのうち${found}つ、先に見つけた` };
-  const endMs = typeof record?.endMs === "number" && Number.isFinite(record.endMs) ? record.endMs : null;
-  const seconds = endMs === null ? null : `${(Math.ceil(endMs / 100) / 10).toFixed(1)}秒`;
-  if (ending.misses === 0 && endMs !== null && endMs <= tuning.starMs) return { stars: 3, ...(seconds ? { scoreJa: `${seconds}で全部` } : {}) };
-  const looked = ending.misses > 0 ? `・見間違い ${ending.misses}` : "";
-  return { stars: 2, ...(seconds ? { scoreJa: `${seconds}${looked}（★3は見間違いなしで${(tuning.starMs / 1000).toFixed(1)}秒まで）` } : {}) };
-}
-
-export function towerRulesFor(tuning: TowerTuning): MiniGameRules<TowerParams, TowerOutcome, SearchRecord> {
-  const game = towerGameFor(tuning);
-  return {
-    ...searchRules(game),
-    autoRecord: (outcome, params) => {
-      const setup = game.setup(params);
-      // Together: the first round found by the player, the rest pointed out by her (a practice of one round: hers).
-      if (outcome === "together" && setup.rounds.length > 1)
-        return { actions: [{ spot: setup.rounds[0].targets[0] }, ...setup.rounds.slice(1).map(() => ({ button: ASK }))], lapse: null };
-      return searchRules(game).autoRecord(outcome, params);
-    },
-    rate: (record, params) => towerRating(record, params, tuning),
-  };
-}
+export const towerRulesFor = (tuning: TowerTuning): MiniGameRules<TowerParams, TowerOutcome, SearchRecord> =>
+  searchRaceRules(towerGameFor(tuning), tuning.starMs);
 export const towerRules = towerRulesFor(TOWER_TUNING);

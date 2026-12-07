@@ -110,6 +110,43 @@ export interface ShapeDragSkin<Params, Outcome extends string> {
   Board: ComponentType<ShapeDragFieldProps<Params, Outcome>>;
 }
 
+/**
+ * A convex, centred shape as drawn softly: its radius at `rays` angles round the middle, each averaged with its `reach`
+ * neighbours either side, `passes` times, so short straight sides read as a round curve (a brush stroke, the edge of
+ * dough). The drawing only, never the rules (which read the shape's own corners). Every ray from the middle meets the
+ * shape once.
+ */
+export function softShape(points: readonly ShapePoint[], { rays, reach, passes }: { rays: number; reach: number; passes: number }): ShapePoint[] {
+  if (points.length < 3) return [...points];
+  const cross = (a: ShapePoint, b: ShapePoint) => a.x * b.y - a.y * b.x;
+  let radii = Array.from({ length: rays }, (_, ray) => {
+    const angle = (ray / rays) * Math.PI * 2;
+    const way = { x: Math.cos(angle), y: Math.sin(angle) };
+    let far = 0;
+    points.forEach((a, index) => {
+      const b = points[(index + 1) % points.length];
+      const side = { x: b.x - a.x, y: b.y - a.y };
+      const denominator = cross(way, side);
+      if (Math.abs(denominator) < 1e-12) return;
+      const along = cross(a, side) / denominator;
+      const at = cross(a, way) / denominator;
+      if (along > 0 && at >= -1e-9 && at <= 1 + 1e-9) far = Math.max(far, along);
+    });
+    return far;
+  });
+  for (let pass = 0; pass < passes; pass++) {
+    radii = radii.map((_, ray) => {
+      let sum = 0;
+      for (let step = -reach; step <= reach; step++) sum += radii[(ray + step + rays) % rays];
+      return sum / (reach * 2 + 1);
+    });
+  }
+  return radii.map((radius, ray) => {
+    const angle = (ray / rays) * Math.PI * 2;
+    return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+  });
+}
+
 /** A smooth SVG path around the shape's corners (curves through the middles of its sides), in board offsets. */
 export function shapePath(points: readonly ShapePoint[]): string {
   if (points.length < 3) return "";

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
+import { isObject } from "./json-object";
 
 /**
  * Conditions (the common condition system): JSON written by authors in date catalogs
@@ -172,8 +173,6 @@ const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
 const LATER_PARTS: Record<string, number> = {};
 
 type Issue = { message: string; path: (string | number)[] };
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 function checkList(value: unknown, path: (string | number)[], issues: Issue[]): void {
   if (!Array.isArray(value) || value.length === 0) {

@@ -224,3 +224,24 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
     );
   };
 }
+
+/**
+ * The practice's look of a skin: the same game, rules, field and band (they read `warmup` in the params), its own hint,
+ * and a shorter hold before the host's 「次は本番！」.
+ */
+export const searchWarmupSkin = <Params, Outcome extends string>(skin: SearchSkin<Params, Outcome>, hintJa: string): SearchSkin<Params, Outcome> => ({
+  ...skin,
+  hintJa,
+  endDelayMs: (_, still) => (still ? 500 : 800),
+});
+
+/** The play of a skin with its practice: the practice's look (searchWarmupSkin) when the params say `warmup`. */
+export function searchPlayWithWarmup<Params, Outcome extends string>(
+  skin: SearchSkin<Params, Outcome>, warmupHintJa: string, warmup: (params: Params) => boolean,
+): ComponentType<MiniGamePlayProps<Params, Outcome>> {
+  const Look = searchPlay(skin);
+  const Warmup = searchPlay(searchWarmupSkin(skin, warmupHintJa));
+  return function SearchPlayWithWarmup(props: MiniGamePlayProps<Params, Outcome>) {
+    return warmup(props.params) ? <Warmup {...props} /> : <Look {...props} />;
+  };
+}

@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { isObject } from "../src/content/json-object";
 import type { CatalogRule, FieldTable } from "./content-layout";
 
 /** One layer's copy of a catalog file (`layer`: its layer's ID, for a key each layer keeps apart; `core` when left out). */
@@ -24,9 +25,6 @@ export type CatalogProvenance = {
 export type MergedCatalog = { value: unknown; provenance: CatalogProvenance };
 
 type ObjectSource = { file: string; core: boolean; layer?: string; data: Record<string, unknown> };
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const show = (value: unknown) => JSON.stringify(value);
 
