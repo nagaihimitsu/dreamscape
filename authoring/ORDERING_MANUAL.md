@@ -71,7 +71,7 @@ journeys/<旅行編ID>/authoring/
 
 1. `npm run voice:script -- --journey <旅行編ID>` が、今の Ink から台詞を全部抜き出し、`artifacts/voice/<旅行編ID>/` に `heroine_lines.txt`（ヒロインの台詞だけの台本）と `entries.json`（全員の台詞のデータ）を書きます。`content:build` は要りません。メッセージと手紙・メモの行（`# phone:`・`# letter:`）は、誰の行でも入りません。
    - `entries.json` の行には、`speaker`（`# speaker:` の値）・`voice`（誰の声か。ヒロインは `heroine`、ほかの人は人物の欄 `::: person` の `character`）・`speakerJa`（名札の名前）が付きます（2026-11-17）。同じ人の別の人物 ID（例：名前が分かる前の「男」）も、同じ `voice` になります。
-   - `# speaker: enemy` の声は、ゲームと同じ決め方です。バトルでは相手（`presentation/characters.json` の `battleCharacters`。ないときはバトルの ID）、ほかの場面では頭の `# person:` の人物です。どちらもない場面の `enemy` の行は、`voice:script` が止まって、ファイルと行を出します。
+   - `# speaker: enemy` の声は、ゲームと同じ決め方です。バトルでは相手（`presentation/characters.json` の `battleCharacters`。ないときは、クイズの都市に同じ名前で宣言した人、それもいなければ同じ旅行編のほかの都市に同じ名前で宣言した1人。どれもないときはバトルの ID）、ほかの場面では頭の `# person:` の人物です。どちらもない場面の `enemy` の行は、`voice:script` が止まって、ファイルと行を出します。
 2. 最初の発注は全部の行です（インド編 2026-11-12：877行）。
 3. 2回目からは、`npm run voice:changes -- --journey <旅行編ID>` が出す行だけを頼みます。
    - 台本にない新しい台詞。

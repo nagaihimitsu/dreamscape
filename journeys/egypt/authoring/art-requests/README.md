@@ -112,3 +112,253 @@
 
 - WebP にして `journeys/egypt/content/cities/<都市>/photos/items/<品物ID>.webp` に置き、`presentation/own-artwork.json` にパスを足し、`encounters/catalog.json` のその品物に `iconPath` を書く（インド編の品物と同じ）。
 - 9品物：`eg_luxor_boat_model`・`eg_luxor_ticket_stub`・`eg_cairo_perfume_vial`・`eg_cairo_fanous`・`eg_cairo_cartouche`・`eg_luxor_scarab_amulet`・`eg_cairo_postcard_dream_stele`・`eg_cairo_ticket_stub`・`eg_cairo_taameya`。
+
+## 2026-12-07.md（作り直し「上り舟と下り舟」の追加：立ち絵・アルバム・SNS・品物・会話の背景）
+
+2026-12-07 の作り直し「上り舟と下り舟」（[設計](../drafts/remake_20261207/DESIGN.md)・[場面の計画](../drafts/remake_20261207/SCENE_PLAN.md)・[アルバムの写真の表](../drafts/remake_20261207/PHOTOS.md)・SNS の下書き [cairo.ink](../drafts/posts/cairo.ink)・[luxor.ink](../drafts/posts/luxor.ink)）の今の台本に要る絵のうち、2026-11-29.md の絵では足りない所だけを頼んだ。2026-11-29.md は渡したまま変えない。前の依頼の項目を今も使うか・やめるか・この依頼で替えたかは、下の「[2026-11-29.md の扱い](#2026-11-29md-の扱い)」の表。この節を書いた日、前の依頼の絵はまだ1枚も届いていない。
+
+この節では、前の依頼の項目を「11-29 の A-16」、この依頼の項目を「12-07 の A-13」のように書く。記号は前の依頼と同じ種類の絵に同じ文字を使い、会話の背景を新しく G にした。B（ヒロインの服）と E（街歩きの背景）は前の依頼のまま使えるので、この依頼にない。
+
+| まとまり | 枚数 | ファイル名 | 使う所 | つなぐのにコードの変更 |
+| --- | --- | --- | --- | --- |
+| A 立ち絵 | 15 | `<人物ID>.png` | 会話の舞台・クイズの相手・SNS の顔 | 要らない |
+| C アルバムの絵 | 20（カイロ16・ルクソール4） | `eg_album_c33`〜`c48`・`eg_album_l13`〜`l16` | 行の `# photo:`、ヒロインの SNS の投稿 | 要らない |
+| D SNS の写真 | 10（カイロ7・ルクソール3） | `eg_sns_<名前>_<物>.png` | 出会った人の SNS の投稿 | 要らない |
+| F 品物のアイコン | 5 | `<品物ID>.png` | 持ち物の一覧、品物を受け取る・渡す場面 | 要らない |
+| G 会話の背景 | 1。余裕があれば +1（G-2） | `eg_bg_cairo_bakery.png`・`eg_bg_cairo_hotel_lobby.png` | パン屋の推理クイズCとエピローグ／宿の中の場面 | 要らない（背景の登録と、場面の背景の札を替えるだけ） |
+
+全部で51枚（余裕があれば52枚）。依頼書の C の番号は ID の順：C-1〜C-16 が `eg_album_c33`〜`c48`、C-17〜C-20 が `eg_album_l13`〜`l16`。D は D-1 `eg_sns_rana_night_sky`、D-2 `hazem_fake_boat`、D-3 `rashid_shelf`、D-4 `manager_shelf`、D-5 `samir_corridor`、D-6 `adly_shelf`、D-7 `salah_first_bread`（ここまでカイロ）、D-8 `hazem_seat`、D-9 `rashid_berth`、D-10 `captain_dawn`（ルクソール）。描く順は F を先にした（舟の形を品物の絵で決め、C・D・G の舟の参考の絵にする）。
+
+### 添える参考の絵
+
+依頼書には何の絵かで書き、ファイルは別に渡す（写しはリポジトリに入れない）。
+
+| 依頼書の書き方 | 渡すファイル |
+| --- | --- |
+| インド編の立ち絵（香油屋の老人の全身の絵） | `journeys/golden_triangle/authoring/characters/gt_hamid/neutral.png` |
+| インド編のアルバムの絵（夜の室内の1枚） | 2026-11-29.md と同じ（`journeys/golden_triangle/content/cities/delhi/photos/album/gt_album_d054.webp`・`cities/jaipur/photos/album/gt_album_j056.webp` を JPEG にしたもの） |
+| インド編の品物の絵（結婚式の案内のカードの絵） | `journeys/golden_triangle/content/cities/delhi/photos/items/gt_delhi_aman_wedding_invitation.webp` を PNG にしたもの |
+| インド編の街歩きの背景 | `journeys/golden_triangle/authoring/backdrops/delhi-free-time.jpg` |
+| 品物のアイコンの白い帆の舟（F-1）・帆を下ろした舟（F-3） | 届いた 12-07 の F-1・F-3（C・D・G を描く前に渡す） |
+| 「〜の写真（添える）」と書いた実在の場所 | 観光写真（出典は `journeys/egypt/content/tourism/catalog.json`）：ハーン・ハリーリ（C-1・D-6）→ `cairo_khan_el_khalili.webp`、大スフィンクス（C-5）→ `cairo_great_sphinx.webp`、ギザの三大ピラミッド（C-13・G-1）→ `cairo_giza_pyramids.webp`、ファルーカ（C-12・F-1・F-3）→ `cairo_nile_felucca.webp`、ルクソールの川岸と西岸の山（C-17・C-18・D-10）→ `luxor_corniche.webp`、ルクソール神殿（C-19）→ `luxor_temple.webp`、イブン・トゥールーン（D-1）→ `cairo_ibn_tulun.webp`（どれも `journeys/egypt/content/cities/<都市>/photos/tourism/egypt/` か `journeys/egypt/content/photos/tourism/egypt/`）。足りないもの（ナズレット・エル＝サンマンの路地とそこから見たピラミッド＝C-6・G-1、町のパン屋のれんがの窯＝C-15・D-7・G-1、上エジプト駅のホームと夜行列車＝C-7、カイロタワーから見た夜景＝C-9、ダウンタウンの古いホテルのロビー＝G-2）は Commons で探して URL を渡す |
+| 「〜の写真」とだけ書いたもの（添えなくてもよい） | アエーシ（C-3）、寝台列車の通路と個室（D-5・D-9）、夜行列車の座席と窓の畑（D-8）、アラビア語の新聞（F-5）。渡すなら Commons で探す |
+
+### 決めたことと、元の資料との違い
+
+- **頼んだ範囲**：今の台本の本筋の人（ハーゼム・ラシード・パン屋のサイード・サラーハ・ムーサ・アドリー・宿の支配人・ヤーシーン・船長マフムード）、前の依頼に有効な絵のないクイズの相手（ペトラ・ワーエル・ラシャ）、見た目が変わった人（ラナ・ムスタファ・エドマンド）。SNS に出る人は、この15人と、前の依頼で使える立ち絵でそろう（下の A）。ハサン（11-29 の A-25）は、台本の呼び方が「帳面」から「記録簿」に変わっただけで、黒い表紙の厚い本と鉛筆の絵はそのまま合うので、頼み直していない。
+- **彼女の上着（2026-12-07 に、この依頼を頼んだ作業の中で決めた）**：彼女は上着を着ない（今の立ち絵と [写真を作るやり方の 5.2](../../../../authoring/KREA2_PHOTO_GUIDE.md) のとおり、白い長いワンピース・薄い灰色の野球帽・胸の高い所に斜めにかけた細い黒いボディバッグ・黒い平らなサンダル）。舟と手紙は、どの絵でも、この胸の小さな黒いバッグから出し入れする（舟の帆の先がのぞいてよい）。PHOTOS.md の「決まり」の上着の行、「ユーザーが決めること」の上着、c40 の札の行は、この判断に合わせて直した。依頼書では、どの絵にも上着を描かせず、袖は白いワンピースのひじまでの袖にし、C-12（`eg_album_c44`）には口の開いたバッグの端を描かせた。台本の地の文の「上着の内ポケット」「上着の上から」「ポケットから舟を出し」は、声の作業の後に「胸のバッグ」に直した（地の文だけで、声の付く台詞は変えていない。夜行列車の「上着を膝にかけて」は「帽子を脱いで膝にのせ」にした）。モスクの布の絵（11-29 の B-4・B-5）の薄い灰色のカーディガンは、モスクに入るための別の決め事なので、そのまま。
+- **舟の見た目**：PHOTOS.md の「決まり」のとおり（手のひらほどの木の模型、上りは白い帆を高く上げ、帆柱から舳先へ細い本物の縄と小さな結び目、下りは帆をたたんで小さな櫂を下ろす、どちらも舳先に細い線の目）。帆の形は、ナイルの帆かけ舟（ファルーカ）の、斜めの長い帆げたに張った三角の帆にした。横腹の縄の縫い目は、彼女の舟（上り1。2011年に弟子が縫い直した）だけに描かせ、帆を下ろした舟（F-3）には描かせない。偽の舟（D-2）は、同じ形で、綱が帆に描いてあるだけの安い作りにした。
+- **台本で決まっていなかった見た目は、依頼書で決めた**（年齢・服の色・髪・持ち物の形）。台本の文に出る物はそのまま描かせた：
+  - ハーゼム（28）：アイロンのきいたシャツ（`eg_cairo_hotel.ink` 28行）、上着とポケット（座席の切符：`eg_luxor_karnak.ink` 119行。入れ替えの朝に「上着の内側から」舟を出す）、肩の布の鞄、名刺。上着は安くて少し大きい砂色にし、C・D の袖口もそろえた。
+  - ラシード（74）：白い口ひげ・仕立てのいい背広・白く埃をかぶった靴・帽子・ハンカチ（`eg_cairo_hotel.ink` 313・401行、`eg_cairo_depart.ink` 206・736・742行など）。眼鏡はかけない（[場面の計画](../drafts/remake_20261207/SCENE_PLAN.md)の16章で、ムニールを厚い眼鏡にして見分けたのに合わせた）。背広は薄い灰色の麻、帽子は薄い灰色のフェルトにした。
+  - サイード（63）：日焼け、パンの籠、親指の付け根から手首への白い傷（`eg_cairo_hotel.ink` 549行。どちらの手かは書いていないので右手にした）、粉、窯の木のへら。立ち絵に自転車は入れない。
+  - サラーハ（45）：きちんと分けた髪、上着のボタンを一番上まで、胸に抱えた分厚い帳面、細い鉛筆（`eg_cairo_depart.ink` 273行、`eg_luxor_hotel.ink` 259・268行、`eg_luxor_depart.ink` 338・348行）。帳面は黒い布張りにした。11-29 の A-25 のハサンの「黒い表紙の厚い記録簿」と色が同じだが、二人は同じ場面に出ない。
+  - ムーサ（20）：ひょろりとした若い男、靴を見る（`eg_cairo_depart.ink` 959・980行）。
+  - アドリー（52）：太った男、膝の薄い本（娘の練習帳。`eg_cairo_khan_el_khalili.ink` 149行）。立ち絵は、ほかの人と同じく立ち姿にした（台本では店の奥の椅子に座っている）。
+  - 支配人（55）：黒い上着、胸の札（`eg_cairo_hotel.ink` 47行。字は描かせない）。
+  - ヤーシーン（10）：紐の先の、帆をたたんだ小さな舟、シャツの裾で拭く（`eg_cairo_nile_felucca.ink` 72・306行）。
+  - 船長マフムード（57）：帽子（`eg_luxor_temple.ink` 51行）。白い船長の帽子と生成りのガラベーヤにして、11-29 の A-20 のアッバース（灰青のガラベーヤ・頭の白い布）と見分ける。
+  - ペトラ（64、ドイツ。[拡張の設計](../drafts/EXPANSION_DESIGN.md) 175行と `eg_cairo_serapeum.ink` 141行）：白い髪、手帳を顔に近づけて目を細める、紐を十字に掛けた靴の箱ほどの平たい紙の箱、白い札とペン（130・185・223行）。眼鏡はかけない（目を細める台本に合わせた）。
+  - ワーエル（44。拡張の設計 209行）：ポロシャツ、案内書を両手で持つ（`eg_luxor_hatshepsut.ink` 136・158行）。
+  - ラシャ（34、小学校の先生。拡張の設計 244行）：手を叩いて拍子を取る座長（`eg_luxor_deir_el_medina.ink` 110行）。台本に頭の布の決まりはなく、からし色のヒジャブにした。
+  - ラナ（26）：携帯の空港の出発の案内を開いては閉じる（`eg_cairo_ibn_tulun.ink` 149・151行）。11-29 の A-16 の珊瑚色のヒジャブと服はそのまま使い、婚約の指輪をなくし、姿勢を携帯を見下ろす形にした。
+  - ムスタファ（69）：紐でくくった新聞の束、いちばん上が旗のように半分開く、髪をなでつける（`eg_cairo_depart.ink` 395・427行）。同じホームにいるラシード（白い口ひげ・帽子）と見分けるため、口ひげと帽子はなしにした。
+  - エドマンド（56）：11-29 の A-4 の顔・服・帽子はそのまま使い、顔と姿勢を、跳ねるように振り向いてボールペンを短い剣のように構える、ツイードの上着がひと回り大きく見える、に替えた（`eg_cairo_egyptian_museum.ink` 164・174行）。
+- **ラシードの杖**：ルクソールの王家の谷では「杖がわりの傘」（`eg_luxor_valley_of_kings.ink` 362行）、ルクソールで右の足首をくじいてからは「杖」と白い布（`eg_luxor_depart.ink` 183行、ギザのフィナーレ・パン屋・エピローグ）。立ち絵は、どの場面でも大きく外れないよう、杖がわりに突いた長い傘にし、足首の布は描かせない。足首の後の姿を別の絵にするかは、下の「ユーザーが決めること」。C-13（`eg_album_c45`）と D-9（`eg_sns_rashid_berth`）は足首の後なので「細い焦げ茶の杖」にした。
+- **台本の食い違い（絵には関わらない。直した）**：ハーゼムのシャツが、着いた日は「アイロンのきいたシャツ」（`eg_cairo_hotel.ink` 28行）なのに、入れ替えの朝に「シャツに、アイロンがかかっている。初めて見た」だった。立ち絵は 28行に合わせ、入れ替えの朝の文を「アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた」に直した。
+- **宗教の服装**：ヒジャブはラナ（前の依頼のまま）とラシャ（この依頼で決めた）。ペトラは外国の旅行者で髪を覆わない。
+- **アルバムの絵の中身**は PHOTOS.md の各 ID の「絵」から作り、次の所だけ変えた。
+  - C-1（`eg_album_c33`）：左手の携帯は背の端だけにした（PHOTOS.md のとおり）。舟の縫い目を足した（彼女の舟なので）。
+  - C-2（`eg_album_c34`）：ハーゼムの袖口を、立ち絵と同じ砂色の上着と白いシャツにした。彼女は隣に座る形（膝だけ）。
+  - C-4（`eg_album_c36`）：下の端のコップは、持ち上げたまま止まった手にした（天井を見上げる視点で、卓の上のコップは入らないため）。
+  - C-6（`eg_album_c38`）：看板の形・色・目の位置（右の端）を G-1 のパン屋の看板とそろえた（同じ店）。
+  - C-7（`eg_album_c39`）：柱のそばの老人の服を、12-07 の A-14 のムスタファにそろえた。
+  - C-13（`eg_album_c45`）：光は左から差す夕日にした（夕日の方を向くとピラミッドも舟も逆光になるため）。
+  - C-17（`eg_album_l13`）：PHOTOS.md の「日に焼けた手が一本入ってもよい」は、人を描かない方に決めた（描く人に選ばせない）。
+  - C-19（`eg_album_l15`）：写しの線は、台本の「白い紙に、彫りの線が灰色に浮かび上がった」（`eg_luxor_temple.ink` 411行）に合わせ、灰色の線にした。F-4 の写しも同じ。
+- **SNS の写真**は、下書きの各投稿の上の「// 絵」のコメントから作った。D-5 のサミールの袖口は、11-29 の A-18 の服（白い長袖のシャツと濃い灰色のチョッキ）に合わせて白いシャツの袖口にした。D-8 は「手」を写さない（膝と上着だけ）。D-2・D-8 のハーゼムの袖と上着は、立ち絵の砂色にそろえた。
+- **品物のアイコン**：画面の決まり（[デザインの決まり](../../../../docs/14_DESIGN_RULES.md)。物語の中の書き物を紙の質感で描かない、羊皮紙・セピアの色を使わない）に合わせ、手紙は白い紙と茶色のお茶のしみ、新聞は薄い灰色の紙、写しは白い紙と灰色の鉛筆にした。F-5 は、ファイル名 `eg_cairo_ticket_stub.png` が前の依頼の F-8（厚紙の古い切符）と同じなので、依頼書に「前の切符の絵はもう要らない」と書いた。
+- **会話の背景 G-1**：推理クイズC（夜明け前、「まだ青かった」）とエピローグ（「東の空が、白くなりはじめた。ピラミッドの肌に、最初の光が当たる」）の両方に使えるよう、夜明けのいちばん初め（空はまだ青く、こちらを向いたピラミッドの面にだけ最初の光）にした。町はピラミッドの東のふもとにあるので、町から見たピラミッドの面に朝の光が当たる。看板の店の名は描かせず、舳先の目だけを残させた（台本の看板「目の舟の、パン」・創業2011年は絵に出さない）。
+- **会話の背景 G-2**（余裕があれば）：ロビーと、アーチの向こうの食堂を1枚に入れ、宿の中の夜と朝のどちらにも使えるよう、時刻のはっきりしない灯りにした。ファイル名は、今の背景 ID `eg_bg_cairo_hotel`（宿の外の場面にも使っている）と分けて、新しい ID の `eg_bg_cairo_hotel_lobby` にした（下の G）。
+
+### A 立ち絵：届いたら（2026-12-07.md）
+
+2026-12-04 の作り替え（旅行編を1つのフォルダに。[台本の形](../../../../docs/16_SCENARIO_FORMAT.md)の段階4c）で、2026-11-29.md の A の「届いたら」の手順のうち、`presentation/` のフォルダと `progression/story.json` の `people` の所は古くなった。今は次のとおり（[発注マニュアルの7章](../../../../authoring/ORDERING_MANUAL.md#7-絵を受け取る)・インド編と同じ）。前の依頼の立ち絵も同じ手順。
+
+1. 元の PNG を `journeys/egypt/authoring/characters/<人物ID>/neutral.png` に置き、`npm run images:optimize -- --journey egypt --write` で `journeys/egypt/content/photos/characters/<人物ID>/neutral.webp` を作る。
+2. `journeys/egypt/content/journey.data.json` の `catalogs` に、まだない `presentation/characters.json`（`characters` と `battleCharacters`）と `presentation/own-artwork.json` を足す（インド編の `journey.data.json` と同じ形。`placement` は `{ "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 }`）。
+3. 台本の人物の欄（`::: person <人物ID>`。`cities/cairo/cairo.ink`・`cities/luxor/luxor.ink`）に `character: <人物ID>`（インド編の `delhi.ink` と同じ）。
+4. SNS に出る人の自己紹介 `sns.introJa` は、都市のデータファイル（`cities/<都市>/<都市>.data.json`）の `catalogs` の `progression/story.json` の `people` に、同じ ID で書く（インド編の `delhi.data.json` と同じ）。案は [people-sns.json](../drafts/posts/people-sns.json)（中の説明の「progression/story.json の people」は、この置き場のこと）。
+5. `npm run content:build`、`npm run dev` の `?character-preview` で大きさと透過の縁を見る。
+
+頼んだ人（15人）と、使う所（話す行は `# speaker:` の数。クイズの相手としての `# speaker: enemy` の行は数えていない）：
+
+| 12-07 | 人物ID | 話す行 | クイズの相手（`battleCharacters` のキー） | SNS |
+| --- | --- | --- | --- | --- |
+| A-1 ハーゼム | `eg_hazem` | 151 | `eg_luxor_main_karnak_battle`・`eg_luxor_special_b_train` | 書く・コメント |
+| A-2 ラシード | `eg_rashid` | 95 | `eg_cairo_main_citadel_battle`・`eg_cairo_main_great_sphinx_battle` | 書く・コメント |
+| A-3 サイード | `eg_said_baker` | 30 | `eg_cairo_finale_battle` | 出さない案（ユーザーが決める） |
+| A-4 サラーハ | `eg_salah` | 31 | `eg_cairo_special_c_bakery` | 書く・コメント・いいね |
+| A-5 ムーサ | `eg_musa` | 9 | — | いいね |
+| A-6 アドリー | `eg_adly` | 10 | `eg_cairo_main_khan_el_khalili_battle` | 書く・コメント・いいね |
+| A-7 支配人 | `eg_cairo_hotel_manager` | 21 | — | 書く・コメント |
+| A-8 ヤーシーン | `eg_cairo_felucca_boy` | 5 | — | — |
+| A-9 船長マフムード | `eg_captain_mahmoud` | 34 | `eg_luxor_finale_battle` | 書く・コメント |
+| A-10 ペトラ | `eg_petra` | 0 | `eg_cairo_special_c_serapeum` | — |
+| A-11 ワーエル | `eg_wael` | 0 | `eg_luxor_special_c_hatshepsut` | — |
+| A-12 ラシャ | `eg_rasha` | 2 | `eg_luxor_special_b_deir_el_medina` | — |
+| A-13 ラナ | `eg_rana` | 0 | `eg_cairo_special_c_ibn_tulun` | 書く・コメント |
+| A-14 ムスタファ | `eg_mustafa` | 10 | `eg_cairo_special_b_ramses_station` | — |
+| A-15 エドマンド | `eg_edmund` | 0 | `eg_cairo_special_b_egyptian_museum` | 書く |
+
+- `battleCharacters` の残り（前の依頼の、今も使う絵）：`eg_cairo_main_coptic_cairo_battle` → `eg_demiana`、`eg_cairo_main_gem_battle` → `eg_yahya`、`eg_cairo_main_dahshur_battle` → `eg_tarek`、`eg_cairo_main_islamic_cairo_battle` → `eg_amal`、`eg_cairo_main_saqqara_battle` → `eg_hatem`、`eg_luxor_main_valley_of_kings_battle` → `eg_hasan`。これで今の20のクイズがそろう。2026-11-29.md の A の `battleCharacters` の表は前の筋のもので、使わない。今はどのクイズの欄にも `portrait: abstract` がある（絵のない間の印。インド編も絵があって同じ札を残している）。
+- SNS に出る人は、この15人のうち「SNS」の欄の人と、前の依頼の絵のシャイマー（A-5）・ハーテム（A-7）・アマル（A-12）・カリーム（A-14）・サミール（A-18）・アッバース（A-20）・ハナーン（A-21。いいねだけ）・ハサン（A-25）・マナール（A-26）で全員そろう。いちばん少なく置くなら、下書きの頭のとおり、ハーゼム・ラシード・支配人・サミールと、いいねのサラーハ・ムーサ・アドリー。
+- `figureScale` の案（見てから決める）：ヤーシーン 0.75 前後（10歳。キャンバスでは大人と同じ大きさで頼んだ）、ムーサ 1.06、ムスタファ 1.04、ラシャ・ペトラ 0.97、ラシード 0.98。
+- 表情の絵：`# reaction: enemy,surprised` は今、サッカラ（ハーテム）・コプト地区（デミアナ）・ハーン・ハリーリ（アドリー）・デイル・エル＝メディーナ（ラシャ）にある。表情の絵があるのは 11-29 の A-8（ハーテムの驚いた顔）だけで、ほかの人はインド編と同じく1枚の絵のまま出る。`# reaction: enemy,smile` は今の台本にないので、11-29 の A-9（ハーテムの笑った顔）は使う所がない。
+- **頼まなかった人**（話す人で、絵のない人。今の台本では、絵がなければ名前の札と声だけで出る）：ハディール `eg_hadeel`（33行）、庭師 `eg_cairo_azhar_gardener`（25行）、ムニール `eg_munir`（21行）、ガマール `eg_gamal`（20行）、ハーリド `eg_khaled`（20行）、ヌール `eg_nour`（19行）、ラアファト `eg_raafat`（18行）、仕立て屋 `eg_cairo_tailor`（14行）、アマルの祖母 `eg_amal_grandmother`（14行。電話の声）、土産物屋 `eg_luxor_beard_seller`（13行）、イドリース `eg_cairo_museum_gardener`（12行）、サルマ `eg_salma`（9行）、役者たち `eg_deir_children`（7行。大勢の声）、Tシャツの男 `eg_cairo_saqqara_shirt_man`（6行）、警備の老人 `eg_cairo_citadel_guard`（6行）、女の子 `eg_cairo_saqqara_girl`（4行）、サルマのおじいさん `eg_salma_grandfather`（2行）、隣の卓の客 `eg_cairo_ahwa_regular`（2行）、パピルスの店主 `eg_cairo_papyrus_owner`（1行）。カルカデ売り（7行）とランタン屋（13行）は、前の依頼の「余裕があれば」（11-29 の A-29・A-30）のまま。行数は、声の作業が台本を直している途中の数え。
+- **絵を付けると困る所**：アマルの祖母は、前の節の A のとおり（今の SNS の下書きでは、祖母のコメントをやめ、SNS に出さない案にした）。
+
+### C アルバムの絵：届いたら（2026-12-07.md）
+
+- WebP（品質80）にして `journeys/egypt/content/cities/<都市>/photos/album/<ID>.webp` に置く。登録も出典も要らない（`own-artwork.json` にも載せない）。
+- 札：[PHOTOS.md](../drafts/remake_20261207/PHOTOS.md) の各 ID の「札を付ける行」に `# photo: <ID>` と `# photo_caption:`（「説明の案」）。前の依頼から使う28枚も、PHOTOS.md の「前の ID のまま」の表の行に付ける。2026-11-29.md の C の「届いたら」と [札の一覧](../drafts/periphery-tags.md)の3章は前の筋のもので、使わない。行の文は声の作業で直っている途中なので、付けるときに文と場所を確かめる。絵を置いてから書く（ない絵を指すと `content:build` が止まる）。
+- `eg_album_c40`（C-8）の札の行は、上の「彼女の上着」の判断で「胸のバッグから封筒を出し、…」に直った（PHOTOS.md も直した）。
+- 画像を作る AI で作るときは、2026-11-29.md の C の「届いたら」の最後の項のとおり（彼女の外見の英文に、上着を着ない・胸の細い黒いボディバッグを足す）。
+
+### D SNS の写真：届いたら（2026-12-07.md）
+
+- WebP（品質80）にして `journeys/egypt/content/cities/<都市>/photos/sns/<ID>.webp` に置く（自作の絵なので、登録も出典も要らない）。
+- 投稿の下書き [cairo.ink](../drafts/posts/cairo.ink)・[luxor.ink](../drafts/posts/luxor.ink) は、2026-12-07 に今の台本に合わせて書き直してある。置き場所は `journeys/egypt/content/cities/<都市>/posts.ink`（2026-11-29.md の D の「届いたら」の `content/stories/posts/` は古い）。置く前にそろえるもの（下書きの頭のとおり）：ヒロインの投稿の `# images:` のアルバムの絵と `# photo:` の札、出会った人の SNS の写真（前の依頼の8枚とこの依頼の10枚）、書く人・コメントする人・いいねする人の立ち絵と自己紹介。
+- 11-29 の D-9（`eg_sns_karim_radio`）の参考の絵は、11-29 の C-12 から、同じ喫茶の 12-07 の C-4（`eg_album_c36`）に替える（描く人に伝える）。11-29 の D-11（`eg_sns_hasan_peak`）は、台本の呼び方が「記録簿」になっただけで、絵はそのまま。
+
+### F 品物のアイコン：届いたら（2026-12-07.md）
+
+- WebP にして `journeys/egypt/content/cities/<都市>/photos/items/<品物ID>.webp` に置き、品物の欄（`::: item <品物ID>`。`cities/cairo/cairo.ink`・`cities/luxor/luxor.ink`）に `icon_path: assets/items/<品物ID>.webp`、`presentation/own-artwork.json` にパス（インド編の `delhi.ink` と同じ）。2026-11-29.md の F の「届いたら」の `encounters/catalog.json` の `iconPath` は古い。前の依頼の F の絵も同じ手順。
+- 5品物：`eg_cairo_up_boat`（白い帆の舟）・`eg_cairo_letter`（ナビーラの手紙）・`eg_cairo_ticket_stub`（窓に飛びこんだ夕刊。ID は前の切符のまま）はカイロ、`eg_luxor_down_boat`（帆を下ろした舟）・`eg_luxor_keel_rubbing`（竜骨の写し）はルクソール。
+
+### G 会話の背景：届いたら
+
+- 置く所：会話の背景には決まったフォルダがまだない（[発注マニュアルの7章](../../../../authoring/ORDERING_MANUAL.md#7-絵を受け取る)）。カイロの台本だけが使うので、例 `journeys/egypt/content/cities/cairo/photos/backgrounds/<ID>.webp`（配信は `assets/backgrounds/<ID>.webp`）。`presentation/own-artwork.json` にパス。
+- G-1 `eg_bg_cairo_bakery`：`journey.data.json` の `catalogs` の `romance/presentation.json` の `backgrounds` に足す（`nameJa` 例「ギザのふもとのパン屋」、`captionJa` 例「カイロ・ギザ ／ ナズレット・エル＝サンマンのパン屋（イメージ）」、`imagePath`）。場面の背景を替える：推理クイズC（`eg_cairo_nazlet_el_samman.ink` の `::: battle eg_cairo_special_c_bakery` の `background:` と、本文の `# background: eg_bg_cairo_giza_pyramids` のすべて）と、エピローグ（`eg_cairo_hotel.ink` の `eg_cairo_epilogue` の `# background:`）。今はどちらも、ギザの三大ピラミッドの写真の背景を借りている（`eg_cairo_nazlet_el_samman.ink` の頭のコメント「パン屋の背景の絵は、段4の依頼書で頼む」はこの絵）。ナズレット・エル＝サンマンの観光地の記録の写真（ピラミッドの写真）は、出典の要る観光写真なので替えない。
+- G-2 `eg_bg_cairo_hotel_lobby`（届いたら）：新しい背景として足す（`placeId: cairo_hotel`、`imagePath`）。宿の中の場面の `# background: eg_bg_cairo_hotel` をこれに替える：`eg_cairo_hotel.ink` の `eg_cairo_hotel_first_night`・`eg_cairo_bread_1`〜`5`・`eg_cairo_hotel_riddle_hint`・`eg_cairo_third_reading`・`eg_cairo_hazem_swap`・`eg_cairo_hotel_morning_after_deferral`、`eg_cairo_depart.ink` の `eg_cairo_depart_first_hotel`・`eg_cairo_depart_again`・`eg_cairo_return_morning`。宿の外の場面（`eg_cairo_hotel.ink` の `eg_cairo_arrival`＝宿の入口の段、`eg_cairo_tour_dahshur.ink` の `eg_cairo_tour_dahshur_morning`＝宿の前の車）は、今の `eg_bg_cairo_hotel`（カイロタワーの写真を借りている）のまま。G-2 が届かなければ、宿の中も今のまま。
+
+### 2026-11-29.md の扱い
+
+前の依頼の102項目（必ず90・余裕があれば3・F の9）を、2026-12-07 の今の台本に合わせて分けた。「使う」は、描いてもらえばそのまま使える（違う所は「メモ」）。「やめる」は、今の台本に使う所がない。「替える」は、同じ場面の絵をこの依頼で頼み直した（前の絵は使わない）。描く人には、「やめる」「替える」の項目を描かなくてよいと伝える（依頼書には書いていない）。
+
+| 11-29 | ファイル名 | 扱い | メモ |
+| --- | --- | --- | --- |
+| A-1 | `eg_nabil` | やめる | 宿の受付係ナビールは今の台本にいない。宿の人は支配人（12-07 の A-7） |
+| A-2 | `eg_dalia` | やめる | ダリアは今の台本にいない |
+| A-3 | `eg_fathi` | やめる | ファトヒは今の台本にいない |
+| A-4 | `eg_edmund` | 替える | 12-07 の A-15（同じファイル名）。服は同じで、おびえた顔とボールペンを構える姿に |
+| A-5 | `eg_shaimaa` | 使う | |
+| A-6 | `eg_yahya` | 使う | 場面は 2026-11-30 に書き直したが、迷う顔と手のひらを見る姿は合う |
+| A-7 | `eg_hatem` | 使う | |
+| A-8 | `eg_hatem_surprised` | 使う | `eg_cairo_saqqara.ink` の `# reaction: enemy,surprised` |
+| A-9 | `eg_hatem_smile` | やめる | `# reaction: enemy,smile` が今の台本にない |
+| A-10 | `eg_ashraf` | 使う | |
+| A-11 | `eg_said` | やめる | 時計屋のサイードはいない（パン屋のサイード `eg_said_baker` は別の人。12-07 の A-3） |
+| A-12 | `eg_amal` | 使う | |
+| A-13 | `eg_mahmoud` | やめる | 香油の店のマフムードはいない（ルクソールの船長 `eg_captain_mahmoud` は別の人。12-07 の A-9） |
+| A-14 | `eg_karim` | 使う | |
+| A-15 | `eg_demiana` | 使う | |
+| A-16 | `eg_rana` | 替える | 12-07 の A-13（同じファイル名）。婚約した人ではなくなった。指輪なし、携帯を見下ろす姿に |
+| A-17 | `eg_mustafa` | 替える | 12-07 の A-14（同じファイル名）。元駅員から、駅前の新聞売りに |
+| A-18 | `eg_samir` | 使う | |
+| A-19 | `eg_tarek` | 使う | カードは42枚から37枚になったが、絵では数えられない |
+| A-20 | `eg_abbas` | 使う | |
+| A-21 | `eg_hanan` | 使う | |
+| A-22 | `eg_yusuf` | やめる | 御者のユースフはいない |
+| A-23 | `eg_zaynab` | やめる | ザイナブはいない |
+| A-24 | `eg_abdu` | やめる | カルナックの番人アブドゥはいない |
+| A-25 | `eg_hasan` | 使う | 台本の呼び方が「帳面」から「記録簿」に（帳面はサラーハの目印）。絵はそのまま |
+| A-26 | `eg_manar` | 使う | |
+| A-27 | `eg_luxor_cloth_seller` | 使う | |
+| A-28 | `eg_luxor_scarab_seller` | やめる | スカラベのお守りの屋台はない（余裕があれば、だった） |
+| A-29 | `eg_cairo_karkade_seller` | 使う | 余裕があれば（前のまま） |
+| A-30 | `eg_cairo_fanous_seller` | 使う | 余裕があれば（前のまま） |
+| B-1 | `galabeya_embroidered_01` | 使う | カイロの布の店の服は今の台本にもある |
+| B-2 | `galabeya_loose_01` | 使う | |
+| B-3 | `galabeya_white_01` | 使う | ルクソールの布屋の服 |
+| B-4 | `scarf_borrowed_01` | 使う | モスクの布（借りる道）。カーディガンはモスクのための決め事で、上着を着ない判断とは別 |
+| B-5 | `scarf_own_01` | 使う | モスクの布（自分で巻く道） |
+| C-1 | `eg_album_c01` | 替える | 到着の写真は 12-07 の C-1（`c33`） |
+| C-2 | `eg_album_c02` | 替える | 12-07 の C-5（`c37`）。絵はがきの筋がない |
+| C-3 | `eg_album_c03` | やめる | 輪を描く行が名前を書く行になり、品物の札が付いた |
+| C-4 | `eg_album_c04` | 使う | |
+| C-5 | `eg_album_c05` | 使う | |
+| C-6 | `eg_album_c06` | 使う | |
+| C-7 | `eg_album_c07` | 使う | |
+| C-8 | `eg_album_c08` | 使う | |
+| C-9 | `eg_album_c09` | 使う | |
+| C-10 | `eg_album_c10` | 使う | 棚の瓶は首の細い瓶に（PHOTOS.md） |
+| C-11 | `eg_album_c11` | 使う | |
+| C-12 | `eg_album_c12` | 替える | 12-07 の C-4（`c36`。同じ喫茶の梁の舟）。ラジオの絵に戻すかはユーザーが決める |
+| C-13 | `eg_album_c13` | 使う | 年配の女性の手に、細いろうそくを足してよい |
+| C-14 | `eg_album_c14` | やめる | 金箔の行がない |
+| C-15 | `eg_album_c15` | 使う | |
+| C-16 | `eg_album_c16` | 使う | |
+| C-17 | `eg_album_c17` | 使う | |
+| C-18 | `eg_album_c18` | 使う | |
+| C-19 | `eg_album_c19` | 使う | |
+| C-20 | `eg_album_c20` | 替える | 12-07 の C-9（`c41`）。タワーのデートに展望台の夜景の行がない |
+| C-21 | `eg_album_c21` | 使う | |
+| C-22 | `eg_album_c22` | 使う | |
+| C-23 | `eg_album_c23` | 替える | 12-07 の C-7（`c39`）。ホームの老人が駅員から新聞売りに |
+| C-24 | `eg_album_c24` | 使う | |
+| C-25 | `eg_album_c25` | 使う | |
+| C-26 | `eg_album_c26` | 使う | |
+| C-27 | `eg_album_c27` | 替える | ギザのフィナーレの写真は 12-07 の C-13・C-14（`c45`・`c46`） |
+| C-28 | `eg_album_c28` | 替える | 前の告白のデートの台地はない。告白のデートの写真は 12-07 の C-12（`c44`） |
+| C-29 | `eg_album_c29` | 替える | 同じく 12-07 の C-12（`c44`） |
+| C-30 | `eg_album_c30` | やめる | 仲直りのお茶の場面がない |
+| C-31 | `eg_album_c31` | 使う | 手の先にパンの縁が見えてもよい（PHOTOS.md） |
+| C-32 | `eg_album_c32` | 替える | エピローグの写真は 12-07 の C-15・C-16（`c47`・`c48`） |
+| C-33 | `eg_album_l01` | 替える | ルクソール到着の写真は 12-07 の C-17（`l13`） |
+| C-34 | `eg_album_l02` | 使う | |
+| C-35 | `eg_album_l03` | 使う | |
+| C-36 | `eg_album_l04` | やめる | スカラベのお守りの台がない |
+| C-37 | `eg_album_l05` | 使う | |
+| C-38 | `eg_album_l06` | 使う | 視点は岸の階段のあたりでもよい（PHOTOS.md） |
+| C-39 | `eg_album_l07` | 使う | 塔門の外から見上げる視点でもよい（PHOTOS.md） |
+| C-40 | `eg_album_l08` | 替える | 祭りの船がない。ルクソール神殿の写真は 12-07 の C-19（`l15`） |
+| C-41 | `eg_album_l09` | 使う | |
+| C-42 | `eg_album_l10` | 使う | |
+| C-43 | `eg_album_l11` | 使う | |
+| C-44 | `eg_album_l12` | 替える | 西岸に残る二人がいない。北行きの列車の写真は 12-07 の C-20（`l16`） |
+| D-1 | `eg_sns_dalia_plateau` | やめる | ダリアがいない |
+| D-2 | `eg_sns_shaimaa_bench` | 使う | |
+| D-3 | `eg_sns_hatem_sketch` | 使う | |
+| D-4 | `eg_sns_mahmoud_shelf` | やめる | 香油の店のマフムードがいない |
+| D-5 | `eg_sns_amal_window` | 使う | |
+| D-6 | `eg_sns_rana_ring` | 替える | 12-07 の D-1（`eg_sns_rana_night_sky`） |
+| D-7 | `eg_sns_abbas_sail` | 使う | |
+| D-8 | `eg_sns_edmund_manuscript` | 使う | |
+| D-9 | `eg_sns_karim_radio` | 使う | 参考の絵を 12-07 の C-4（`c36`）に替える |
+| D-10 | `eg_sns_yusuf_horse` | やめる | ユースフがいない |
+| D-11 | `eg_sns_hasan_peak` | 使う | 呼び方だけ「記録簿」 |
+| D-12 | `eg_sns_manar_sky` | 使う | |
+| E-1 | `cairo-free-time` | 使う | |
+| E-2 | `luxor-free-time` | 使う | 馬車は御者のユースフと関係のない、川沿いの景色として合う |
+| F-1 | `eg_luxor_boat_model` | やめる | 祭りの船の模型の品物がない（帆を下ろした舟 `eg_luxor_down_boat` は別の品物。12-07 の F-3） |
+| F-2 | `eg_luxor_ticket_stub` | 使う | |
+| F-3 | `eg_cairo_perfume_vial` | やめる | 香油の小瓶の品物がない |
+| F-4 | `eg_cairo_fanous` | 使う | |
+| F-5 | `eg_cairo_cartouche` | 使う | |
+| F-6 | `eg_luxor_scarab_amulet` | やめる | スカラベのお守りの品物がない |
+| F-7 | `eg_cairo_postcard_dream_stele` | やめる | 絵はがきの品物がない |
+| F-8 | `eg_cairo_ticket_stub` | 替える | 12-07 の F-5（同じファイル名）。品物の中身が厚紙の切符から夕刊に |
+| F-9 | `eg_cairo_taameya` | 使う | |
+
+数：使う64（A17・B5・C28・D8・E2・F4）、やめる21（A10・C4・D3・F4）、替える17（A3・C12・D1・F1）。
+
+### ユーザーが決めること（2026-12-07.md）
+
+- **描く人へ、前の依頼で描かなくてよい物を伝える**：上の表の「やめる」21と「替える」17。依頼書には書いていない。
+- **アルバムの写真の数**（PHOTOS.md の「ユーザーが決めること」）：48枚は前の計画の44枚より4枚多い。減らすなら、12-07 の C-2（`c34`）・C-8（`c40`）・C-9（`c41`）・C-12（`c44`）が候補（どれも投稿に載らない）。減らしたら、その絵は頼まなくてよい。
+- **喫茶の写真**：11-29 の C-12（ラジオ）を 12-07 の C-4（梁の舟）に替えた。ラジオに戻すなら C-4 は要らない。
+- **頼まなかった人に立ち絵を頼むか**：行の多い人はハディール（33行）・庭師（25行）・ムニール（21行）・ガマール（20行）・ハーリド（20行）・ヌール（19行）・ラアファト（18行）。
+- **ラシードの足首の後の姿**：ルクソールで足首をくじいた後（ルクソールの出発・ギザのフィナーレ・パン屋・エピローグ）は、台本では杖と足首の白い布。立ち絵は杖がわりの傘の1枚にした。別の絵（杖と布）を足すかは、届いた絵を見てから決める（足すなら、場面ごとに絵を替える仕組みが要るかを先に確かめる）。
+- **サイードとアマルの祖母を SNS に出さないか**（下書きの案のまま）。
+- **G-2（宿のロビー）を頼むか**：余裕があれば、にした。

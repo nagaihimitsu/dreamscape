@@ -252,7 +252,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
         # speaker: narrator
         彼女は自分の行を書きおえると、ペンをこちらに渡して、下の行を指でとんとんと叩いた。
         # speaker: heroine
-        {player_address}の行。……何て書くか、ちゃんと見てるからね
+        あなたの行。……何て書くか、ちゃんと見てるからね
     }
 * [ペンを、彼女の前に置き直す # option: second_her_pen]
     # profile: attentive
@@ -290,7 +290,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     # emotion: teasing
     次に来たとき、あのページ、探そうね。ガマールさんのノート、何冊目になってるかな
     # speaker: heroine
-    探すのは、わたし。{player_address}は、お茶を二つ頼んでおいて
+    探すのは、わたし。あなたは、お茶を二つ頼んでおいて
 - else:
     # speaker: narrator
     帰りの車を待つあいだ、巨像は、トラックをまた一台見送った。

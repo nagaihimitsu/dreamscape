@@ -59,7 +59,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 案内の代金は、今夜はただ。明日から、お気持ちで
 # speaker: eg_hazem
-それから、ルクソールも案内できるよ。夜の寝台列車で、ひと晩。行って、また戻ってこられる。カイロとルクソールは、行ったり来たりが正しい旅だ
+それから、ルクソールも案内できるよ。夜の寝台列車で、ひと晩
+# speaker: eg_hazem
+行って、また戻ってこられる。カイロとルクソールは、行ったり来たりが正しい旅だ
 # speaker: narrator
 {heroine_name}が、名刺とハーゼムの顔を見比べて、それから、こちらを見た。
 * [「……怪しくない？」と小声で聞く # option: suspicious]
@@ -278,7 +280,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘彫った。上りの舟と下りの舟、二つで一組の、六組
 # speaker: eg_hazem
-昔の墓には、そういう舟を二つ一組で入れたんだって。帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
+昔の墓には、そういう舟を二つ一組で入れたんだって
+# speaker: eg_hazem
+帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
 { cond("date eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: surprised
@@ -524,9 +528,9 @@ INCLUDE modules.ink
 サイードだ
 # speaker: heroine
 # emotion: happy
-サイードさん。……わたしは、{heroine_name}です
+サイードさん
 # speaker: narrator
-サイードはうなずいただけだった。それでも、昨日より一枚多く、彼女の皿にパンを置いていった。
+{heroine_name}も、名乗った。サイードはうなずいただけだった。それでも、昨日より一枚多く、彼女の皿にパンを置いていった。
 -> END
 
 === eg_cairo_bread_3 ===
@@ -782,7 +786,7 @@ INCLUDE modules.ink
 # speaker: narrator
 朝の食堂の、窓際の席。{heroine_name}は、パンの皿の横に、白い帆の舟を置いていた。
 # speaker: narrator
-そこへ、ハーゼムが来た。シャツに、アイロンがかかっている。初めて見た。
+そこへ、ハーゼムが来た。シャツに、アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた。
 # speaker: eg_hazem
 おはよう！　朝ごはん、おごらせて。……宿代に入ってるのは知ってる。気持ちの上で
 # speaker: heroine
@@ -851,7 +855,9 @@ INCLUDE modules.ink
 # emotion: serious
 どうして
 # speaker: eg_hazem
-今月の末なんだ。サラーハとの約束の日。……上り1だけは、ぼくは開けてない。開けて、金があれば助かる。なかったら、それでおしまいにできる
+今月の末なんだ。サラーハとの約束の日。……上り1だけは、ぼくは開けてない
+# speaker: eg_hazem
+開けて、金があれば助かる。なかったら、それでおしまいにできる
 # speaker: eg_hazem
 きみに頼めばよかった。頼んで、断られるのが、こわかった
 # speaker: narrator
@@ -952,7 +958,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……ばあちゃん、全部わかってて売らせたんだ
 # speaker: eg_hazem
-金がもう舟にないって、知ってた。手紙を読めば、ぼくがカイロじゅうを、ルクソールまで走り回るって。走り回って、最後に、ここへ来るって
+金がもう舟にないって、知ってた。手紙を読めば、ぼくがカイロじゅうを、ルクソールまで走り回るって
+# speaker: eg_hazem
+走り回って、最後に、ここへ来るって
 # speaker: narrator
 笑っているのか、泣いているのか、分からない声だった。たぶん、両方だった。
 # speaker: eg_hazem

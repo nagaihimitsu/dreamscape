@@ -22,9 +22,19 @@ describe("battlePartner", () => {
     expect(battlePartner(battle("b4", "ザイナブ", "places_misc", "luxor"), {}, people, cityIds)).toBe("eg_zaynab");
   });
 
-  it("is undefined for a name of another city, no such person, or two of them", () => {
-    expect(battlePartner(battle("b1", "ダリア", "eg_luxor_temple"), {}, people, cityIds)).toBeUndefined();
+  it("else the one of that name in the journey's other cities, who followed the story there", () => {
+    expect(battlePartner(battle("b1", "ダリア", "eg_luxor_temple"), {}, people, cityIds)).toBe("eg_dalia");
+    const both = [...people, { id: "eg_zaynab_cairo", nameJa: "ザイナブ", cityId: "cairo" }];
+    expect(battlePartner(battle("b3", "ザイナブ", "eg_luxor_temple"), {}, both, cityIds)).toBe("eg_zaynab");
+  });
+
+  it("is undefined for no such person, two of them, or one of another journey's city", () => {
     expect(battlePartner(battle("b1", "ラナ", "eg_cairo_ibn_tulun"), {}, people, cityIds)).toBeUndefined();
+    const elsewhere = [...people, { id: "gt_rana", nameJa: "ラナ", cityId: "delhi" }];
+    expect(battlePartner(battle("b1", "ラナ", "eg_cairo_ibn_tulun"), {}, elsewhere, cityIds)).toBeUndefined();
+    const threeCities = [...cityIds, "aswan"];
+    const twoElsewhere = [...people, { id: "eg_dalia_aswan", nameJa: "ダリア", cityId: "aswan" }];
+    expect(battlePartner(battle("b1", "ダリア", "eg_luxor_temple"), {}, twoElsewhere, threeCities)).toBeUndefined();
     const twice = [...people, { id: "eg_dalia2", nameJa: "ダリア", cityId: "cairo" }];
     expect(battlePartner(battle("b1", "ダリア", "eg_cairo_great_sphinx"), {}, twice, cityIds)).toBeUndefined();
   });

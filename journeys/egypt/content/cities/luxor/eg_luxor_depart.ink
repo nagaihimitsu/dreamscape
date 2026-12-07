@@ -339,7 +339,9 @@ portrait: abstract
 # speaker: eg_salah
 北へ戻る夜に、わたしも乗ると申しました。……窯のお話の続きを、伺えますか
 # speaker: enemy
-そ、その前に！　案内人は、駅でも案内するんだ。お客さんに、ルクソールのとっておきの話を。……話を遮るのは、失礼だよ、サラーハさん
+そ、その前に！　案内人は、駅でも案内するんだ
+# speaker: enemy
+お客さんに、ルクソールのとっておきの話を。……話を遮るのは、失礼だよ、サラーハさん
 # speaker: eg_salah
 では、待ちます。待つのは、わたしの仕事の半分です
 # speaker: narrator
@@ -387,7 +389,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 ハーゼムは大きく息を吸った。ホームじゅうに聞こえる声だった。
 -> eg_luxor_special_b_train_claim ->
 # speaker: narrator
-{heroine_name}が、上着の上から、内ポケットの舟に手を当てた。
+{heroine_name}が、胸のバッグの上から、舟に手を当てた。
 # speaker: heroine
 # emotion: serious
 ……十二艘とも？
@@ -453,7 +455,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: enemy
 ……知ってる。だから、困るんだ
 # speaker: narrator
-{heroine_name}は、上着の内ポケットから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
+{heroine_name}は、胸のバッグから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
 # speaker: heroine
 上りの舟は、みんな帆を上げてるね
 # speaker: enemy
