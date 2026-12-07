@@ -430,7 +430,7 @@
 
 残っていること：
 
-- **描く人に渡す**：依頼書 2026-11-29.md と 2026-12-07.md の2つと、上の「添える参考の絵」の2つの表のファイルと URL。画像を作る AI（Krea 2・ChatGPT など）で作るなら、インド編のように、AI に貼る形のプロンプトを別に作る（アルバム・SNS は [Krea 2 で写真を作るやり方](../../../../authoring/KREA2_PHOTO_GUIDE.md)、エジプト編の人物の外見の英文 `album-photos/00_characters.txt` はまだない）。立ち絵の分は作った（下の「[立ち絵の AI 用のプロンプト](#2026-12-07-characters-krea2txt2026-12-07-characters-chatgptmd立ち絵の-ai-用のプロンプト)」）。ヒロインの服（11-29 の B）・アルバム・SNS・品物・会話の背景は、まだ。
+- **描く人に渡す**：依頼書 2026-11-29.md と 2026-12-07.md の2つと、上の「添える参考の絵」の2つの表のファイルと URL。画像を作る AI（Krea 2・ChatGPT など）で作るなら、インド編のように、AI に貼る形のプロンプトを別に作る（アルバム・SNS は [Krea 2 で写真を作るやり方](../../../../authoring/KREA2_PHOTO_GUIDE.md)、エジプト編の人物の外見の英文 `album-photos/00_characters.txt` はまだない）。立ち絵の分は作った（下の「[立ち絵の AI 用のプロンプト](#2026-12-07-characters-krea2txt2026-12-07-characters-chatgptmd立ち絵の-ai-用のプロンプト)」）。アルバムの写真48枚も作った（[album-photos/01_album_krea2.txt](../album-photos/01_album_krea2.txt)。記録は [album-photos/README.md](../album-photos/README.md)）。ヒロインの服（11-29 の B）・SNS・品物・会話の背景は、まだ。
 - **ヌールの最初の声**（上の A の「絵を付けると困る所」）を、声だけの別の人物にするか。
 
 ## 2026-12-07-characters-krea2.txt・2026-12-07-characters-chatgpt.md（立ち絵の AI 用のプロンプト）
