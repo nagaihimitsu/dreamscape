@@ -14,44 +14,20 @@ import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import { activeGuideStoryId, observationHotspots } from "../../domain/tourism";
 import { clueImageAssetId, observationPhotoIds } from "../../content/tourism-schemas";
 import type { GameState } from "../../domain/game";
-import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
-import { LineStage} from "../../components/LineStage";
-import { LineCards } from "../../components/LineCards";
-import { SceneTint} from "../../components/SceneAtmosphere";
-import { keepsAboveHeads } from "../../components/figures-top";
 import { itemOutCard } from "../../components/ItemOut";
-import { sceneTimeTint } from "../journey/time-of-day";
-import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
-import { CharacterFigure } from "../../components/CharacterPortrait";
-import { SceneDress } from "../../components/scene-dress";
-import { ChoicePoint } from "../../minigames/host/ChoicePoint";
-import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { sceneStageOf, stageLine } from "../../components/scene-stage";
-import { StageCast } from "../../components/StageCast";
-import { stageLayout, useSceneStage } from "../../components/useSceneStage";
-import { useStageGlide } from "../../components/useStageGlide";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { useNameCutIn } from "../../components/NameCutIn";
-import { useDialogueLog } from "../../components/DialogueLog";
-import { useDialogueScrollReset } from "../../components/useDialogueScrollReset";
-import { useAutoAdvance } from "../../components/useAutoAdvance";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
-import { DialogueControls, DialogueWindowHead } from "../../components/DialogueControls";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
-import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { nameBandAt, speakerSpot } from "../../components/name-band";
-import { dialogueObstructed } from "../../components/dialogueObstructed";
-import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
 import { SceneHeading } from "../../components/SceneHeading";
-import { useSceneTap } from "../../components/useSceneTap";
+import { useConversation } from "../../components/useConversation";
+import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
 import { ObservationViewer } from "./ObservationViewer";
 import { ClueDetails } from "./ClueDetails";
 import { guideEndLabel } from "./guide-end";
 import "./tourism.css";
 import "../journey/encounter.css";
-import { SceneOverlays } from "../../components/SceneOverlays";
-import { SceneLine } from "../../components/SceneLine";
 
 /** A guide's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const GUIDE_STAGE = sceneStageOf("guide");
@@ -91,8 +67,6 @@ export function TourismScreen({
   onChooseGuide,
 }: Props) {
   const active = game.activeTourism!;
-  const windowVisibility = useDialogueWindow();
-  const dialogueRef = useDialogueScrollReset<HTMLDivElement>(active.storyState);
   const landmark = landmarks.find((item) => item.id === active.landmarkId)!;
   const asset = tourismAssets.find(
     (item) => item.id === landmark.imageAssetId,
@@ -124,45 +98,32 @@ export function TourismScreen({
   const frame = active.frame;
   const guideStoryId = activeGuideStoryId(active) ?? landmark.guideStoryId ?? "";
   const endLabel = guideEndLabel(landmark, !!active.replay);
-  const reaction = frame && active.phase === "guide"
+  const guiding = active.phase === "guide";
+  const reaction = frame && guiding
     ? resolveDialogueReaction(dialogueReactions, guideStoryId, frame, "heroine")
     : undefined;
-  // She stands from the guide's start; a person with a figure who speaks in their own name stands opposite her from that line
-  // (scene-stage.ts). A guide read again starts with her alone. A line's `# leave:` takes her or them off until they
-  // come again (her next line or reaction, their next line). Only who stands there is drawn.
-  const { stage, focus, leaving } = useSceneStage(active.phase === "guide" ? stageLine(frame, storyState.people, { heroine: !!reaction }) : {},
-    GUIDE_STAGE, active.phase, reduceMotion);
-  // Those who stay walk to their new places as someone comes or goes (useStageGlide).
-  const stageLayer = useRef<HTMLDivElement>(null);
-  useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
-  const personId = stage.opposite?.figure;
+  const heroineEmotion = frame && guiding ? reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame) : "neutral";
   const plate = speakerPlate(frame ?? { speaker: "narrator" }, { heroine: game.heroineName, player: game.playerName }, storyState.people);
-  const speaker = plate.name;
-  // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a guide has no one opposite).
-  const nameCut = useNameCutIn(frame ? nameCutIn(frame, undefined, storyState.people) : undefined, active.storyState ?? "");
-  const { ready, onReady, entries } = useDialogueLog(
-    `${active.landmarkId}:${active.phase}`,
-    game.revision,
-    loggedSpeaker(plate),
-    frame?.text ?? "",
-    frame?.delivery,
-    frame?.letter?.translationJa,
-  );
-  const advanceSafely = () => {
-    if (ready && !windowVisibility.hidden && !dialogueObstructed()) onAdvance();
-  };
-  const autoAdvance = useAutoAdvance({
-    ready,
-    canAdvance: active.phase === "guide" && !!frame && !frame.ended && !frame.choices.length && !windowVisibility.hidden,
-    text: frame?.text ?? "",
-    onAdvance: advanceSafely,
-    defaultEnabled: autoAdvanceEnabled,
-    readSkip,
-    lineId: active.phase === "guide" && frame?.text ? readLineId(guideStoryId || active.landmarkId, frame.text) : null,
+  const choosing = !!frame?.choices.length;
+  const talk = useConversation({
+    scene: `${active.landmarkId}:${active.phase}`,
+    shot: active.landmarkId,
+    revision: game.revision,
+    // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a guide has no one opposite).
+    line: { key: active.storyState ?? "", speaker: loggedSpeaker(plate), text: frame?.text ?? "", delivery: frame?.delivery,
+      letterJa: frame?.letter?.translationJa, cutIn: frame ? nameCutIn(frame, undefined, storyState.people) : undefined },
+    // She stands from the guide's start; a person with a figure who speaks in their own name stands opposite her from that line
+    // (scene-stage.ts). A guide read again starts with her alone. A line's `# leave:` takes her or them off until they
+    // come again (her next line or reaction, their next line). Only who stands there is drawn.
+    stage: { line: guiding ? stageLine(frame, storyState.people, { heroine: !!reaction }) : {}, scene: GUIDE_STAGE, key: active.phase },
+    reduceMotion,
+    advance: { go: onAdvance },
+    auto: { can: guiding && !!frame && !frame.ended && !choosing, enabled: autoAdvanceEnabled, readSkip,
+      lineId: guiding && frame?.text ? readLineId(guideStoryId || active.landmarkId, frame.text) : null },
+    tap: { active: guiding && !!frame, choicesShown: choosing },
+    scrollKey: active.storyState,
+    band: { shown: !!frame },
   });
-  const sceneTap = useSceneTap({ active: active.phase === "guide" && !!frame, lineShown: ready, choicesShown: !!frame?.choices.length, windowHidden: windowVisibility.hidden });
-  const establishing = useEstablishingShot(active.landmarkId, game.revision);
-  const band = nameBandAt(frame ? speakerSpot(stage, focus) : undefined);
   useEffect(() => {
     const media = window.matchMedia(COMPACT_OBSERVATION);
     const update = () => setCompactObservation(media.matches);
@@ -212,80 +173,31 @@ export function TourismScreen({
 
   return (
     <section
-      className={`tourism-screen${active.phase === "guide" ? " guide-active" : ""}`}
+      className={`tourism-screen${guiding ? " guide-active" : ""}`}
       id="tourism-screen"
       data-testid="tourism-screen"
-      {...sceneTap.props}
+      {...talk.sceneTap.props}
     >
-      {active.phase === "guide" && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
-      {(active.phase === "guide" ? asset : photo).isPlaceholder && (
+      {guiding && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
+      {(guiding ? asset : photo).isPlaceholder && (
         <p className="image-placeholder-note">
           {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
       )}
-      {active.phase === "guide" && frame ? (
-        <SceneDress sceneId={landmark.id} cityId={landmark.cityId}>
-          <div className="vn-scene tourism-guide-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0}
-            data-quiet={frame.quiet} data-establishing={establishing || undefined}>
-            <div className="vn-background" data-testid="scene-picture">
-              <CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />
-              <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
-            </div>
-            <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
-              aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
-            <span className="sr-only">{asset.altJa}</span>
-            <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite={!!personId}
-              heroine={{ emotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame), stand: frame.stand, mark: reaction?.mark }}
-              reduceMotion={reduceMotion} cueKey={active.storyState ?? undefined} />
-            <div
-              className="tourism-guide paper vn-dialogue"
-              {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-              data-testid="tourism-guide"
-              data-has-choices={frame.choices.length > 0}
-              data-remembered={plate.remembered}
-              inert={windowVisibility.hidden}
-              aria-hidden={windowVisibility.hidden || undefined}
-            >
-              <div className="vn-window">
-                <DialogueWindowHead
-                  speaker={showsSpeakerPlate(frame) && speaker}
-                  narration={plate.narration}
-                  remembered={plate.remembered}
-                  band={band}
-                />
-                <div ref={dialogueRef} className="vn-window-body">
-                  <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
-                    <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
-                      onReady={onReady} onAdvance={advanceSafely} />
-                  </LineStage>
-                  {frame.ended && <button
-                    className="next"
-                    data-testid="tourism-advance"
-                    disabled={!ready}
-                    aria-label={endLabel}
-                    onClick={advanceSafely}
-                  >
-                    <span aria-hidden="true">→</span>
-                  </button>}
-                </div>
-                <LineCards />
-              </div>
-              {/* The choices float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-              {frame.choices.length > 0 && onChooseGuide && <div className="vn-choices">
-                <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-                  heroineEmotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame),
-                  ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
-                }}>
-                  <SceneChoices choices={guideChoices} disabled={!ready} onChoose={onChooseGuide} testId="guide-choice" />
-                </ChoicePoint>
-              </div>}
-            </div>
-            {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-            <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-            <DialogueWindowRestore state={windowVisibility} />
-            <MiniGameSlot />
-          </div>
-        </SceneDress>
+      {guiding && frame ? (
+        <ConversationScene talk={talk} dress={{ sceneId: landmark.id, cityId: landmark.cityId }} className="tourism-guide-scene" tapsHere={false}
+          hasChoices={choosing} picture={<CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />}
+          minute={game.travel.minute} staging={frame} itemOut={itemOutCard(game, frame.itemOut)} pictureAlt={asset.altJa}
+          cast={{ heroine: { emotion: heroineEmotion, mark: reaction?.mark } }} plate={plate}
+          window={{ className: "tourism-guide", testId: "tourism-guide" }}
+          choices={choosing && onChooseGuide && (
+            <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
+              <SceneChoices choices={guideChoices} disabled={!talk.ready} onChoose={onChooseGuide} testId="guide-choice" />
+            </ConversationChoices>
+          )}>
+          <ConversationLine talk={talk} frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={choosing} speed={speed}
+            next={frame.ended && { testId: "tourism-advance", label: endLabel }} />
+        </ConversationScene>
       ) : (
         <div className="tourism-observation">
           <ObservationViewer

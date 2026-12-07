@@ -8,35 +8,25 @@ import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
 import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutcome } from "../../domain/battle";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
-import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
-import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
 import { SceneTint} from "../../components/SceneAtmosphere";
 import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
 import { showsSpeakerPlate } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
-import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
-import { useAutoAdvance } from "../../components/useAutoAdvance";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
-import { DialogueControls, DialogueWindowHead } from "../../components/DialogueControls";
-import { useSceneTap } from "../../components/useSceneTap";
-import { dialogueObstructed } from "../../components/dialogueObstructed";
+import { DialogueWindowHead } from "../../components/DialogueControls";
 import { CanalScene } from "../../components/CanalScene";
 import { SceneHeading } from "../../components/SceneHeading";
-import { CharacterFigure, CharacterPortrait, characterForBattle } from "../../components/CharacterPortrait";
+import { CharacterPortrait, characterForBattle } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
-import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { figureIsEnemy, oppositeFigures, sceneStageOf, stageLine, type PortraitFocus, type StageFigure, type StageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { stageLayout, useSceneStage } from "../../components/useSceneStage";
-import { useStageGlide } from "../../components/useStageGlide";
-import { useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
-import { useDialogueLog } from "../../components/DialogueLog";
+import { useConversation } from "../../components/useConversation";
+import { ConversationChoices, ConversationLine, ConversationTools, NextButton } from "../conversation/ConversationScene";
 import { EnemyPortrait } from "./EnemyPortrait";
 import { clearedEpisodeOf } from "../journey/EpisodeClear";
 import { ReasoningPanel } from "./ReasoningPanel";
@@ -53,7 +43,6 @@ import { showIgnoredTap } from "../../components/ignored-tap";
 import { focusSceneHeading } from "../../components/scene-focus";
 import "./battle.css";
 import { SceneOverlays } from "../../components/SceneOverlays";
-import { SceneLine } from "../../components/SceneLine";
 
 interface Props {
   game: GameState;
@@ -134,7 +123,6 @@ export function BattleScreen({
   }, [active.runId, active.phase, active.roundIndex, active.answers.length, active.reasoning, battle]);
   // The battle under a cut-in: hidden from screen readers and taking no focus or press while it shows.
   const coveredByCutIn = !!cutIn || quizCutIn;
-  const windowVisibility = useDialogueWindow();
   const readingArea = useRef<HTMLElement>(null);
   const displayedStoryState = active.phase === "dialogue" ? active.storyState : null;
   // Start each new scene at the top of its own reading area, without moving
@@ -260,7 +248,7 @@ export function BattleScreen({
   // the talk's window, the options float above it as the talk's choices do, and the explanation comes in the window in
   // the question's place (QuizChoices, battle.css). The talk and the quiz share the scene's layout (data-talk).
   const quizCard = active.phase === "question" || active.phase === "feedback";
-  const talk = isDialogue || quizCard;
+  const inTalk = isDialogue || quizCard;
   // The line's scene tags (LineStage), only while the talk shows its line.
   const staging = isDialogue ? frame : null;
   // The scene's weather and tint (# weather:, # tint:) in every phase: its frame's, or what the battle keeps over a call.
@@ -305,10 +293,38 @@ export function BattleScreen({
   // narration, no one does.
   const line: StageLine = isDialogue && frame ? stageLine(frame, storyState.people, { heroine: !!heroineReaction, enemy: !!enemyReaction })
     : active.phase === "question" || holding ? { speaker: "enemy", enemyCue: true } : { enemyCue: true };
-  const { stage, focus, leaving } = useSceneStage(line, stageScene, "", reduceMotion);
-  // In the talk, those who stay walk to their new places as someone comes or goes (useStageGlide); the quiz's stage changes at once.
-  const stageLayer = useRef<HTMLDivElement>(null);
-  useStageGlide(stageLayer, stageLayout(stage), { enabled: isDialogue, reduceMotion });
+  const plate = speakerPlate(frame ?? { speaker: "narrator" }, { heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa },
+    storyState.people);
+  const speaker = plate.name;
+  // A remembered line's plate and window (`# remembered`): in the talk only (a quiz shows no line).
+  const remembered = isDialogue && plate.remembered;
+  // The explanation stands where the line would: a tap on the scene goes on to the opponent's reaction, as its 「→」 does
+  // (the wayside quiz's way, 2026-11-16 user decision). While a right answer is held still nothing reads on.
+  const feedbackShown = active.phase === "feedback" && !!answer && !holding;
+  const talk = useConversation({
+    scene: `${battle.id}:${record?.attempts ?? 0}`,
+    // Each part of the battle's talk opens on its establishing shot (the camera comes in with its next line; battle.css).
+    shot: `${battle.id}:${active.phase}`,
+    revision: game.revision,
+    // A line's `# cutin: name` shows its speaker's name plate over the scene for a moment (NameCutIn): the opponent's
+    // heading (role, name, the quote when written), or a person's. An episode's title card over the opening holds it.
+    line: { key: displayedStoryState ?? "", speaker: loggedSpeaker(plate), text: frame?.text ?? "", delivery: frame?.delivery,
+      letterJa: frame?.letter?.translationJa, cutInHeld: introHeld,
+      cutIn: isDialogue && frame
+        ? nameCutIn(frame, { titleJa: battle.enemyTitleJa, nameJa: battle.enemyNameJa, ...(battle.enemyQuoteJa ? { quoteJa: battle.enemyQuoteJa } : {}) },
+          storyState.people)
+        : undefined },
+    // In the talk, those who stay walk to their new places as someone comes or goes (useStageGlide); the quiz's stage changes at once.
+    stage: { line, scene: stageScene, glide: isDialogue },
+    reduceMotion,
+    // Outside the talk (an answer's explanation) there is no line to wait for.
+    advance: { go: onAdvance, blocked: coveredByCutIn || choosing, needsReady: isDialogue },
+    auto: { can: isDialogue && !!frame && !partEnd && !choosing, enabled: autoAdvanceEnabled, readSkip,
+      lineId: isDialogue && frame?.text ? readLineId(battle.id, frame.text) : null },
+    tap: { active: isDialogue || feedbackShown, choicesShown: isDialogue && choosing, result: { shown: feedbackShown } },
+    band: { shown: inTalk, layout: "battle" },
+  });
+  const { stage, focus, leaving } = talk;
   // Who stands opposite her (two or three in a stretch of `# together:`: the first in the opponent's place, the second
   // beside it, the third beyond). In the quiz (no line) the opponent asks, alone in their place, as without the tag.
   const opposite = oppositeFigures(stage, focus).filter(({ figure }) => isDialogue || figureIsEnemy(figure, stageScene));
@@ -335,50 +351,10 @@ export function BattleScreen({
     >
       {enemyReaction?.mark && <ComicEffect effect={enemyReaction.mark} reduceMotion={reduceMotion} cueKey={displayedStoryState ?? ""} />}
     </CharacterPortrait>;
-  const plate = speakerPlate(frame ?? { speaker: "narrator" }, { heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa },
-    storyState.people);
-  const speaker = plate.name;
-  // A remembered line's plate and window (`# remembered`): in the talk only (a quiz shows no line).
-  const remembered = isDialogue && plate.remembered;
-  const { ready, onReady, entries } = useDialogueLog(
-    `${battle.id}:${record?.attempts ?? 0}`,
-    game.revision,
-    loggedSpeaker(plate),
-    frame?.text ?? "",
-    frame?.delivery,
-    frame?.letter?.translationJa,
-  );
-  const advanceSafely = () => {
-    if (coveredByCutIn || (isDialogue && !ready) || windowVisibility.hidden || dialogueObstructed() || choosing) return;
-    onAdvance();
-  };
-  const { show } = windowVisibility;
+  const { show } = talk.window;
   useEffect(() => {
     if (!isDialogue) show();
   }, [isDialogue, show]);
-  const auto = useAutoAdvance({
-    ready,
-    canAdvance: isDialogue && !windowVisibility.hidden && !!frame && !partEnd && !choosing,
-    text: frame?.text ?? "",
-    onAdvance: advanceSafely,
-    defaultEnabled: autoAdvanceEnabled,
-    readSkip,
-    lineId: isDialogue && frame?.text ? readLineId(battle.id, frame.text) : null,
-  });
-  // The explanation stands where the line would: a tap on the scene goes on to the opponent's reaction, as its 「→」 does
-  // (the wayside quiz's way, 2026-11-16 user decision). While a right answer is held still nothing reads on.
-  const feedbackShown = active.phase === "feedback" && !!answer && !holding;
-  const sceneTap = useSceneTap({ active: isDialogue || feedbackShown, lineShown: ready, choicesShown: isDialogue && choosing,
-    resultShown: feedbackShown, windowHidden: windowVisibility.hidden, onResult: advanceSafely });
-  // Each part of the battle's talk opens on its establishing shot (the camera comes in with its next line; battle.css).
-  const establishing = useEstablishingShot(`${battle.id}:${active.phase}`, game.revision);
-  const band = nameBandAt(talk ? speakerSpot(stage, focus, "battle") : undefined);
-  // A line's `# cutin: name` shows its speaker's name plate over the scene for a moment (NameCutIn): the opponent's
-  // heading (role, name, the quote when written), or a person's. An episode's title card over the opening holds it.
-  const nameCut = useNameCutIn(isDialogue && frame
-    ? nameCutIn(frame, { titleJa: battle.enemyTitleJa, nameJa: battle.enemyNameJa, ...(battle.enemyQuoteJa ? { quoteJa: battle.enemyQuoteJa } : {}) },
-      storyState.people)
-    : undefined, displayedStoryState ?? "", introHeld);
   const isResult = active.phase === "result";
   // What the options show of the answer: nothing yet while a right answer is held (they stay as they were tapped).
   const shownAnswer = holding ? undefined : answer;
@@ -406,7 +382,7 @@ export function BattleScreen({
           }
         }}
         data-phase={isDialogue ? "dialogue" : active.phase}
-        data-talk={talk || undefined}
+        data-talk={inTalk || undefined}
         data-answer-settling={answerSettling || undefined}
         // ためと決め: the right answer held still (battle.css keeps the options as they were tapped, the chosen one pressed).
         data-answer-held={holding || undefined}
@@ -414,10 +390,10 @@ export function BattleScreen({
         // An ordinary quiz's wrong answer, saved in this screen, plays no stamp: the option chosen gives a small shake (battle.css).
         data-answer-missed={active.phase === "feedback" && !!answer && !answer.correct && !isSpecial && animatedAnswer === answerKey || undefined}
         data-reduce-motion={reduceMotion || undefined}
-        data-dialogue-hidden={isDialogue && windowVisibility.hidden || undefined}
-        data-establishing={isDialogue && establishing || undefined}
+        data-dialogue-hidden={isDialogue && talk.window.hidden || undefined}
+        data-establishing={isDialogue && talk.establishing || undefined}
         data-quiet={staging?.quiet}
-        {...sceneTap.props}
+        {...talk.sceneTap.props}
       >
         {/* The stamp over the scene: a special battle's answer and the last answer of a full score. An ordinary quiz's
             right answer has its 「○ 正解！」 on the option itself (QuizChoices; 2026-11-28 user decision). */}
@@ -444,15 +420,15 @@ export function BattleScreen({
           <CanalScene backgroundId={backgroundId} imageAssetId={landmarkAsset?.id} />
           <SceneTint color={sceneTimeTint(game.travel.minute, atmosphere.tint === "off")} />
         </div>
-        <SceneOverlays weather={atmosphere.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
+        <SceneOverlays weather={atmosphere.weather} recall={staging?.recall} photo={staging?.photo} nameCut={talk.nameCut} itemShow={staging?.itemShow}
           quiet={!!staging?.quiet} itemOut={itemOutCard(game, staging?.itemOut)} />
         {/* The battle's heading in every phase (S5): its landmark, or the battle's title for a city
             finale; 手がかり帳 is in the header, shown at a choice: the talk's choices, a question, the
             reasoning stop (whose panel also has its own 「手がかり帳を開く」). */}
         <SceneHeading label={landmark?.nameJa ?? battle.titleJa} badge={tourSceneBadge(game)} />
         <div
-          className={`battle-stage ${talk ? "" : "battle-stage-compact"} ${battle.scope === "city_finale" ? "finale-stage" : ""}`}
-          data-testid={talk ? "scene-picture" : undefined}
+          className={`battle-stage ${inTalk ? "" : "battle-stage-compact"} ${battle.scope === "city_finale" ? "finale-stage" : ""}`}
+          data-testid={inTalk ? "scene-picture" : undefined}
         >
           {/* The opponent's heading above the reasoning's panel (its name plate in the talk: `# cutin: name`, NameCutIn;
               over a question, the name band over the window). */}
@@ -462,8 +438,8 @@ export function BattleScreen({
             <h2>{battle.enemyNameJa}</h2>
             <p className="enemy-detail">{battle.enemyDescriptionJa}</p>
           </div>
-          <div ref={stageLayer} className="battle-characters" data-together={far ? "four" : beside ? "three" : undefined}>
-            {talk && stage.heroine && (
+          <div ref={talk.stageLayer} className="battle-characters" data-together={far ? "four" : beside ? "three" : undefined}>
+            {inTalk && stage.heroine && (
               <div className="battle-character-slot battle-heroine">
                 <CharacterPortrait
                   characterId="heroine"
@@ -481,7 +457,7 @@ export function BattleScreen({
             {far && <div className="battle-character-slot battle-far">{oppositePortrait(far.figure, far.focus)}</div>}
           </div>
         </div>
-        <div className="battle-paper-shell" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} data-remembered={remembered || undefined} aria-hidden={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined} inert={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined}>
+        <div className="battle-paper-shell" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} data-remembered={remembered || undefined} aria-hidden={(isDialogue && talk.window.hidden) || coveredByCutIn || undefined} inert={(isDialogue && talk.window.hidden) || coveredByCutIn || undefined}>
         {/* The talk's window (battle.css): its head and the reading area; a box of its own only in the talk. */}
         <div className="battle-window">
         {isDialogue && <DialogueWindowHead
@@ -489,7 +465,7 @@ export function BattleScreen({
           narration={!!frame && plate.narration}
           remembered={remembered}
           speaker={frame && showsSpeakerPlate(frame) && speaker}
-          band={band}
+          band={talk.band}
         />}
         {/* Over a question the opponent asks, a small 「Quiz」 by their name (the options above are scored, a talk's
             choices never are; 2026-11-28 user decision); the explanation is no one's words, with no name over it. */}
@@ -499,11 +475,11 @@ export function BattleScreen({
           speaker={<>{battle.enemyNameJa}<span className="speaker-tag" data-testid="quiz-mark">
             <span className="sr-only">（</span><span lang="en">Quiz</span><span className="sr-only">）</span>
           </span></>}
-          band={band}
+          band={talk.band}
         />}
         <section
           ref={readingArea}
-          className={`paper battle-paper${talk ? " battle-dialogue" : ""}`}
+          className={`paper battle-paper${inTalk ? " battle-dialogue" : ""}`}
           id="battle-content"
           aria-label={t("クイズ")}
           data-testid={chrome.rebuttal ? "reasoning-rebuttal" : undefined}
@@ -513,19 +489,8 @@ export function BattleScreen({
               reduceMotion={reduceMotion} ways={resultWays} />
           ) : isDialogue && frame ? (
             <>
-              <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>
-                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={auto} speed={speed}
-                  onReady={onReady} onAdvance={advanceSafely} />
-              </LineStage>
-              {chrome.advance && <button
-                className="next"
-                data-testid={chrome.advance.testId}
-                disabled={!ready}
-                aria-label={chrome.advance.label}
-                onClick={advanceSafely}
-              >
-                <span aria-hidden="true">→</span>
-              </button>}
+              <ConversationLine talk={talk} frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }}
+                compact={choosing} speed={speed} next={chrome.advance ?? false} />
             </>
           ) : active.phase === "reasoning" ? (
             <ReasoningPanel
@@ -565,15 +530,7 @@ export function BattleScreen({
                 )}
                 {/* Its sources, with the answer chosen, are in ≡メニュー's 「画面の出典」 while it shows (2026-11-20 user decision). */}
                 <div className="quiz-feedback-actions">
-                  <button
-                    type="button"
-                    className="next"
-                    data-testid="battle-advance"
-                    aria-label={t("相手の反応を見る")}
-                    onClick={advanceSafely}
-                  >
-                    <span aria-hidden="true">→</span>
-                  </button>
+                  <NextButton testId="battle-advance" label={t("相手の反応を見る")} onPress={talk.advance} />
                 </div>
               </div>
             ) : (
@@ -637,18 +594,12 @@ export function BattleScreen({
           />
         </div>}
         {/* The talk's choices float above its window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-        {isDialogue && frame && choosing && onChoose && <div className="vn-choices">
-          <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-            heroineEmotion,
-            ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} /> } : {}),
-          }}>
-            <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="battle-choice" />
-          </ChoicePoint>
-        </div>}
+        {isDialogue && frame && choosing && onChoose && <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
+          <SceneChoices choices={choices} disabled={!talk.ready} onChoose={onChoose} testId="battle-choice" />
+        </ConversationChoices>}
         </div>
         {/* The talk's tools, at the screen's lower left corner (DialogueControls). */}
-        {isDialogue && <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={auto} hidden={windowVisibility.hidden || coveredByCutIn} />}
-        {isDialogue && <DialogueWindowRestore state={windowVisibility} />}
+        {isDialogue && <ConversationTools talk={talk} covered={coveredByCutIn} />}
         <MiniGameSlot />
         {cutIn && <ReasoningCutIn kind={cutIn} reduceMotion={reduceMotion} onComplete={() => {
           setCutIn(null);
