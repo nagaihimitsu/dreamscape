@@ -463,25 +463,25 @@ A。……イダさんじゃなくて、アイーダ
 # emotion: smile
 新婚旅行の仮説、外れて、ちょっと残念。……でも、アイーダのほうが、いい話かも
 # speaker: narrator
-# item_out: eg_cairo_postcard_dream_stele 3
-{heroine_name}が鞄から、宿でもらった絵はがきを出した。表は、砂から顔を出したスフィンクス。
+# item_out: eg_cairo_up_boat
+{heroine_name}が鞄から、白い帆の舟を出した。灯りの下で、舳先の目がこちらを見ている。
 # speaker: narrator
-# item_out: eg_cairo_postcard_dream_stele 3
-裏を返して、鉛筆の英語の下の余白を、しばらく見ている。
+# item_out: eg_cairo_up_boat
+帆の結び目を、指でしばらくなぞっている。
 # speaker: narrator
-何も言わずに、彼女は絵はがきを鞄に戻した。
-* [「何か、書きたくなった？」 # option: ask_write]
+何も言わずに、彼女は舟を鞄に戻した。
+* [「何か、考えてる？」 # option: ask_write]
     # rel: spark +1
     # speaker: heroine
     # emotion: teasing
     ……まだ、内緒
     # speaker: heroine
-    でも、書くときは、理由も書く。推定でも
-* [「表の顔も、砂から出てきたところだね」 # option: front_sphinx]
+    でも、手紙の読めない所も、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
+* [「舟の目も、こっちを見てるね」 # option: front_sphinx]
     # rel: affection +1
     # speaker: heroine
     # emotion: smile
-    ほんとだ。……マリエットさんが見つけた頭も、こんなふうだったのかな
+    ほんとだ。……マリエットさんの日誌も、どこかで、誰かをこんなふうに見てるのかな
 * [彼女が鞄を閉じるまで、待つ # option: wait]
     # rel: trust +1
     # speaker: narrator

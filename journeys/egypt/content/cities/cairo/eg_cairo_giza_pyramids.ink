@@ -467,13 +467,6 @@ effect_count: 1
 初めて来た日、見物の台の陰でまどろんだとき、なぞを出す声を聞いた気がした。
 # speaker: heroine
 今日は、何も聞こえないね
-{ cond("item eg_cairo_brass_dish held"):
-    # speaker: narrator
-    彼女の鞄の中で、何かが、かちりと鳴った。ハーン・ハリーリで、彼女が自分で選んだ真鍮の小皿だ。
-    # speaker: heroine
-    # emotion: shy
-    今日は、あれを持ってきたの。……自分で選んだものを、一つ、持っていたくて
-}
 // スカラベのお守り（単位7の eg_luxor_scarab_amulet、旅の間持ち歩く品物）を持っていれば、彼女が主人公に預ける。
 // 心臓のスカラベは、心臓が本人に不利な証言をしないように黙らせるお守り（文化 S56）。
 { cond("item eg_luxor_scarab_amulet held"):
@@ -488,7 +481,6 @@ effect_count: 1
     ……今日は、黙らせたくないから。持ってて
 }
 # speaker: narrator
-# item_out: eg_cairo_postcard_dream_stele
 {heroine_name}は鞄から、あの絵はがきとペンを出した。
 # speaker: heroine
 # emotion: serious

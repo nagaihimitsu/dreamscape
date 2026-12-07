@@ -610,3 +610,36 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: enemy
 ……降るかもしれない
 -> END
+
+// ───── 【差しこみ・訪問の後】のぞき穴の王（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// 「見えない所から、ずっと見てる人もいるんだね」は、サイード（ナビーラとの約束で、孫を遠くから見守る人）の予告。言い切らない。
+// のぞき穴の事実は案内で言った（main Q2）。ここでは繰り返さず、供える側と見る側の向きだけを彼女が言う。
+// パン2を見ていれば、サイードの名で一言（毎朝、帰る前に一度だけ振り返る）。出典は scenes/catalog.json（Wikipedia「Pyramid of Djoser」）。
+=== eg_cairo_saqqara_serdab ===
+# scene: talk
+# at: visit cairo_saqqara
+# priority: +1
+# when: flag eg_letter_read_1
+# background: eg_bg_cairo_saqqara
+# speaker: narrator
+帰りぎわ、{heroine_name}は、もう一度ピラミッドの北の側へ回った。
+# speaker: narrator
+# term: eg_term_serdab
+斜めの石の箱の、二つの穴。背伸びをして、片方に目を当てる。王の像は、さっきと同じ顔で、外を見ていた。
+# speaker: heroine
+毎日、誰かが来て、香をたいて、お供えをして。王さまは、この穴から、それを見てたんだよね
+# speaker: heroine
+# emotion: serious
+でも、お供えに来る人のほうからは、王さまの顔は見えなかった。……見られてるって、知ってたのかな
+# speaker: heroine
+見えない所から、ずっと見てる人もいるんだね
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: heroine
+    そういえば、サイードさん。毎朝、帰る前に、一度だけ振り返るの。……誰を見てるんだろう
+}
+# speaker: narrator
+彼女は穴から目を離し、腕の中の舟を見た。舳先の目が、こちらを向いていた。
+# speaker: heroine
+# emotion: teasing
+……この子も、見てる。今日は、見られてばっかり
+-> END

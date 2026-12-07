@@ -489,33 +489,6 @@
               "outfit": "eg_galabeya_loose"
             }
           ]
-        },
-        "eg_caper_two_seen": {
-          "all": [
-            {
-              "encounterSeen": "eg_cairo_caper_sphinx"
-            },
-            {
-              "any": [
-                {
-                  "encounterSeen": "eg_cairo_caper_taxi"
-                },
-                {
-                  "encounterSeen": "eg_luxor_caper_terrace"
-                }
-              ]
-            }
-          ]
-        },
-        "eg_caper_knows_belly": {
-          "any": [
-            {
-              "encounterSeen": "eg_luxor_caper_terrace"
-            },
-            {
-              "encounterSeen": "eg_luxor_karnak_scarab_stall"
-            }
-          ]
         }
       }
     },

@@ -226,7 +226,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine
     # emotion: worried
-    ……マフムードさんが言ってた。カリフたちの骨は、町の東のごみの丘に捨てられた、って
+    ……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って
     # speaker: heroine
     もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
     # speaker: eg_cairo_azhar_gardener

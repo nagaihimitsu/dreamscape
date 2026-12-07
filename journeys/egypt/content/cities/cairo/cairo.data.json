@@ -13596,7 +13596,7 @@
         "cityId": "cairo",
         "placeId": "cairo_khan_el_khalili",
         "category": "main",
-        "titleJa": "値切らない客は、話をしない客だ",
+        "titleJa": "全部売れる店",
         "activityMinutes": 75
       },
       {
@@ -21950,22 +21950,22 @@
         "claimJa": "クフ王の船の館は2021年8月に旧ギザの太陽の船博物館から移った。"
       }
     ],
-    "eg_cairo_great_sphinx_dream_request": [
+    "eg_cairo_great_sphinx_nose": [
       {
         "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
-        "claimJa": "トトメス4世が治世1年（前1401年ごろ）に前脚の間に立てた石板。真昼にスフィンクスの陰で眠った王子に、神が「The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.」と語り、王国を約束した（記事が引く英訳。訳本は開いていない）。"
+        "claimJa": "ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。1737年のノルデンの絵で鼻がない。顔に棒かのみの跡が2か所。"
       },
       {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Great Sphinx",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-great-sphinx",
+        "publisher": "Wikipedia",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
         "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "第18王朝にスフィンクスは太陽神ホルエムアケト（地平線のホルス）と見なされ、トトメス4世が前脚の間に「Dream Stela」を立てた。"
+        "claimType": "interpretation",
+        "claimJa": "マクリーズィーは1378年のサーイム・アッ＝ダフルの偶像破壊とする。10世紀から壊れていたとする記述や、14世紀のマムルークのせいとする書き手もいる（原典は開いていない）。"
       }
     ],
     "eg_cairo_great_sphinx_stele_reused": [
@@ -21978,22 +21978,22 @@
         "claimJa": "石板は高さ3.6m・重さ15トンの花崗岩。カフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。1818年にカヴィリアが砂を払ったときに再発見。"
       }
     ],
-    "eg_cairo_great_sphinx_true_heir": [
+    "eg_cairo_great_sphinx_aish": [
       {
-        "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "兄弟の名が削られた石板（今は失われた）から、セリム・ハッサンが簒奪の説を出した。ただし神による王の選びは第18王朝によくある主題（ハトシェプストも使った）で、碑文は王位の正統性の証拠には使えない。"
+        "publisher": "Wiktionary（英語版）",
+        "title": "عيش",
+        "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
       },
       {
         "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
+        "title": "Eish baladi",
+        "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+        "checkedAt": "2026-12-07",
         "claimType": "documented_fact",
-        "claimJa": "石板はカフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。トトメス4世が治世1年に前脚の間に立てた。"
+        "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
       }
     ],
     "eg_cairo_islamic_barbers_gate": [
@@ -22353,6 +22353,21 @@
           }
         },
         {
+          "id": "eg_cairo_main_khan_el_khalili_battle",
+          "reasoning": {
+            "kind": "contradiction",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "eg_clue_cairo_adly_ledger",
+              "eg_clue_cairo_adly_price_tag",
+              "eg_clue_cairo_adly_shelf"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_adly_ledger"
+            ]
+          }
+        },
+        {
           "id": "eg_cairo_special_b_ramses_station",
           "reasoning": {
             "kind": "contradiction",
@@ -22372,22 +22387,7 @@
     },
     "encounters/catalog.json": {
       "schemaVersion": 1,
-      "items": [
-        {
-          "id": "eg_cairo_postcard_dream_stele",
-          "linesJa": [
-            "裏に、誰かの鉛筆の英語：The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.",
-            "（わたしのいる聖所の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け）",
-            "その下は、余白。",
-            {
-              "textJa": "余白に、彼女の字で、続きが書いてある。",
-              "when": {
-                "flag": "eg_cairo_wrote_stele"
-              }
-            }
-          ]
-        }
-      ],
+      "items": [],
       "encounters": []
     },
     "learning/local-words.json": {
@@ -22541,6 +22541,19 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "温かくも、氷で冷やしても飲む。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_aish",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "عيش",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
             }
           ]
         },
@@ -23019,28 +23032,41 @@
           ]
         },
         {
-          "id": "eg_cairo_hotel_bar",
+          "id": "eg_cairo_arrival_stall",
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "トトメス4世が大スフィンクスの前足の間に立てた碑。王子トトメスが真昼にスフィンクスの影で眠ると、神が父のように語りかけ、王国を与えると言い、聖所の砂が迫っているので望むことをしにこちらを向け、と頼んだ。碑の文は割れていて、およそ半分が失われている。"
+              "claimJa": "ハーン・ハリーリはカイロの歴史地区の市場で、土産物を売る店や露店が並ぶ（夜の露店・主人・舟は架空）。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+              "title": "Fanous Ramadan",
+              "url": "https://en.wikipedia.org/wiki/Fanous_Ramadan",
               "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "ツタンカーメンの墓を開けた人々に死が続いた、という「呪い」の話は、言い伝え・新聞が広めた話として語られる（作家の本の売り文句として言わせ、事実としては言わない）。"
+              "claimType": "documented_fact",
+              "claimJa": "ファヌースは色ガラスを金属の枠にはめたランタンで、カイロの市場で売られる（夜の路地の天井に下がるランタンの描写の元）。"
             }
           ]
         },
         {
-          "id": "eg_cairo_hotel_morning_greeting",
+          "id": "eg_cairo_hotel_first_night",
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_bread_1",
           "sources": [
             {
               "publisher": "Wiktionary",
@@ -23091,6 +23117,19 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_depart_first_night",
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
             }
           ]
         },
@@ -23258,15 +23297,54 @@
           ]
         },
         {
-          "id": "eg_cairo_caper_lobby",
+          "id": "eg_cairo_gem_hull",
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Heart scarab",
-              "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+              "title": "Khufu ship",
+              "url": "https://en.wikipedia.org/wiki/Khufu_ship",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "板と骨組みはハルファ草の縄で綴じ合わせてあった（the planks and frames lashed together with Halfah grass）。穴の中に、ばらした順に並べて置かれていた1,224の部品から、何年もかけて組み直された。（彼女の舟の腹の縫い目・結び目は架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_coptic_workshop",
+          "sources": [
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "The Hanging Church",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
+              "claimJa": "吊り下げ教会の木の天井は、ノアの方舟に似せて造られた（The church's ceiling was made to look like Noah's Ark）。（祖母の工房・看板の舳先の目の印・注文帳は架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_saqqara_serdab",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-11-29",
+              "claimType": "interpretation",
+              "claimJa": "北の面のセルダブのカーの像は、壁の二つののぞき穴から儀式を見たと考えられている。いまのぞき穴から見えるのは複製。（サイードが毎朝振り返るのは架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_islamic_casing",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ピラミッドは、もとは白くなめらかな化粧石に覆われていた。今は大部分が剥がされている（どこへ行ったかの伝えは、この場面では言わない。ギザのフィナーレの問題で扱う）。"
             }
           ]
         }
@@ -23641,6 +23719,54 @@
           ]
         },
         {
+          "id": "eg_clue_cairo_adly_ledger",
+          "factId": "eg_fact_cairo_adly_ledger",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "The Fitzwilliam Museum, Education Department",
+              "title": "Fact Sheet: The Ancient Egyptians (Boats)",
+              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（帳面・露店・売り先の人物は架空。帳面の「下りの舟」「北へ帰る舟」の言い方の元）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_adly_price_tag",
+          "factId": "eg_fact_cairo_adly_price_tag",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "市場の地区には、土産物を売る店や露店と、伝統工芸や土産物を作る職人と工房が多い（露店・札・棚と主人は架空）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_adly_shelf",
+          "factId": "eg_fact_cairo_adly_shelf",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "市場の地区には、土産物を売る店や露店と、伝統工芸や土産物を作る職人と工房が多い（露店・札・棚と主人は架空）。"
+            }
+          ]
+        },
+        {
           "id": "eg_obs_cairo_khan_el_khalili_shops",
           "factId": "eg_fact_cairo_khan_el_khalili_crafts",
           "relatedQuestionIds": [],
@@ -24000,18 +24126,26 @@
           ]
         },
         {
-          "id": "eg_clue_cairo_stele_broken",
-          "factId": "eg_fact_cairo_stele_broken",
+          "id": "eg_clue_cairo_aish",
+          "factId": "eg_fact_cairo_aish",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
-              "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wiktionary（英語版）",
+              "title": "عيش",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "checkedAt": "2026-12-07",
               "claimType": "documented_fact",
-              "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+              "claimJa": "エジプト方言の عيش（ʕēš）は「パン」。アラビア語の عَيْش（ʕayš、「暮らし・命」）から受け継いだ語で、意味が移ったのは「most likely」パンに頼って生きてきたから、と説明する（推定の書き方）。エジプト方言の動詞 عاش（ʕāš）は「生きる」。2026-12-07 に開いて確かめた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish baladi",
+              "url": "https://en.wikipedia.org/wiki/Eish_baladi",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
             }
           ]
         },

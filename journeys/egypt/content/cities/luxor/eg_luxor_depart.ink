@@ -193,14 +193,8 @@ INCLUDE modules.ink
     # speaker: eg_edmund
     谷には、まだ行っておらんのかね。行くといい。わたしの本には、呪いしか出てこんがね
 }
-{ cond("seen eg_cairo_hotel_bar"):
-    # speaker: eg_edmund
-    # term: eg_term_dream_stele
-    ところで、君たちの絵はがき。夢の碑文の、割れた後半の話
-- else:
-    # speaker: eg_edmund
-    ところで、谷で君たちが話していた、夢を見た王子の話。夢の碑文だね。後半が割れて読めない、あの
-}
+# speaker: eg_edmund
+ところで、谷で君たちが話していた、夢を見た王子の話。夢の碑文だね。後半が割れて読めない、あの
 # speaker: eg_edmund
 あれを、わたしの本に書かせてくれんか。題は……そう、『割れた碑文の続き』
 # speaker: eg_edmund

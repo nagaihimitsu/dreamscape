@@ -9,6 +9,10 @@ INCLUDE modules.ink
 // 体験：帆を上げて風で上流（南）へ、帆を下ろして流れで下流（北）へ戻る。小話は行き先の facts（romance/date_destinations.json の cairo_nile_felucca）。
 // 噛み合いは2回。1回目：風が止み、彼女が自分から「舵を持ってみたい」と言う。2回目：流れに任せて戻る間の「任せるのって、楽で、ちょっと怖い」。
 // 昼でも夜でも遊べる（岸の景色だけ cond("time night") で書き分ける）。
+// 見習いの少年ヤーシーン（2026-12-07。SCENE_PLAN 7章）：アッバースが露店で買った「下り6」を、紐につけて川に浮かべている。
+// アドリーの帳面の「船頭アッバース（一艘。見習いの子に）」の一艘。読み1の後なら、彼女は十二艘の一艘だと気づき、軽く浮いているのを見る
+// （中に金はなさそう。北行きの寝台の推理クイズBの、ハーゼムの「全部確かめた」と食い違わない）。読み1の前なら、自分の舟と似ている、とだけ。
+// 墓の二つ一組の舟の話は、読み1でハーゼムもしたので、読み1の後は彼女が「同じことを言ってた」と返す。
 
 ::: destination cairo_nile_felucca
 name: ナイルのファルーカ
@@ -39,6 +43,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # when: episodes cairo >= 1
 # hint: カイロの観光を一つ終えてから
 # person: eg_abbas
+# person: eg_cairo_felucca_boy
 # background: eg_bg_cairo_nile_felucca
 # speaker: narrator
 # term: eg_term_felucca
@@ -61,6 +66,48 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # cutin: name
 アッバース。この船は、父の船だった。……陸では、話すことがない。川の上なら、ある
 # speaker: narrator
+艫のほうで、ぱしゃん、と水の音がした。
+# speaker: narrator
+十歳くらいの男の子が、船べりから身を乗り出している。手に持った紐の先で、小さな木の舟が、波に揺れていた。帆をたたんだ舟だった。
+# speaker: eg_cairo_felucca_boy
+# unnamed
+見て。帆がなくても、ちゃんと北へ流れてく
+# speaker: eg_abbas
+見習いのヤーシーンだ。口より手が早い。……手より口が早い日もある
+{ cond("flag eg_letter_read_1"):
+    # speaker: narrator
+    {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。
+    # speaker: heroine
+    # emotion: surprised
+    ……その舟。もしかして、ハーン・ハリーリの露店の
+    # speaker: eg_cairo_felucca_boy
+    # cutin: name
+    親方が買ってくれた。見習いには舟がいる、本物はまだ早いって
+    # speaker: heroine
+    十二艘のうちの、一艘……。こんな所で、泳いでた
+    # speaker: narrator
+    小さな舟は、波のたびに軽く跳ねた。水を吸って沈む気配は、少しもない。
+    # speaker: heroine
+    # emotion: teasing
+    ……ぷかぷか。おなかに金が入ってたら、こんなに軽く浮かないよね
+    # speaker: eg_cairo_felucca_boy
+    金？　入ってないよ。入ってたら、親方が売ってる
+    # speaker: eg_abbas
+    売らん。……たぶん
+- else:
+    # speaker: heroine
+    # emotion: surprised
+    あ、わたしの舟と、そっくり。舳先に、目があって
+    # speaker: eg_cairo_felucca_boy
+    # cutin: name
+    そっちは帆を上げてる。上る舟だ。こっちは下る舟。帆はたたむ
+    # speaker: heroine
+    # emotion: smile
+    くわしいんだね
+    # speaker: eg_cairo_felucca_boy
+    見習いだから
+}
+# speaker: narrator
 # se: cloth_flap
 帆が上がった。風を受けた布が、ばん、と鳴る。
 # speaker: eg_abbas
@@ -79,6 +126,12 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: heroine
 # emotion: surprised
 あの世でも、行って、帰ってくるんだ
+{ cond("flag eg_letter_read_1"):
+    # speaker: heroine
+    ……ハーゼムさんも、同じことを言ってた
+    # speaker: eg_abbas
+    川の上の者は、みんな知ってる。舟の話だからな
+}
 # speaker: narrator
 川の真ん中あたりで、風が止んだ。帆がしぼみ、船はゆっくりと回りはじめる。
 # speaker: eg_abbas
@@ -187,6 +240,8 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 しばらく上ったところで、アッバースは帆を下ろした。船の向きが変わり、今度は流れに乗って、北へ下りはじめる。
 # speaker: narrator
 帆の音も、風の音もしない。水が船の腹をなでる音だけが残った。
+# speaker: narrator
+艫の紐の先で、ヤーシーンの小さな舟も、同じ向きに流れていた。
 { cond("time night"):
     # speaker: narrator
     岸の灯りが、ゆっくり後ろへ流れていく。
@@ -246,6 +301,8 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 -
 # speaker: narrator
 船が岸の石段に寄ると、アッバースはまた黙った。綱を杭に掛け、二人が降りるのを、手を差し出して待っている。
+# speaker: narrator
+ヤーシーンが紐をたぐり、濡れた小さな舟を、シャツの裾で拭いていた。
 # speaker: heroine
 # emotion: smile
 # local_word: eg_cairo_word_shukran

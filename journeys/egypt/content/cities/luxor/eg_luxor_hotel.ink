@@ -28,7 +28,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,happy,music
 ふふっ……カーターって。その名前だから、掘るようになっちゃったんじゃない？
-{ cond("seen eg_cairo_hotel_morning_greeting"):
+{ cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: smile
     あ、それ、カイロで教わった。……サバーフ・インヌール
@@ -57,7 +57,6 @@ INCLUDE modules.ink
 # speaker: eg_yusuf
 町の真ん中の神殿には、姉さんがいる。神殿の係。……会ったら気をつけて。説明が、長いから
 # speaker: narrator
-# item_out: eg_cairo_postcard_dream_stele
 {heroine_name}が鞄から、カイロの宿でもらった絵はがきを出して、ユースフに見せた。
 # speaker: narrator
 # term: eg_term_dream_stele

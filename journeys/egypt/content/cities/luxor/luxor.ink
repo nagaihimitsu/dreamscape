@@ -118,27 +118,6 @@ title: 帳面を持つ茶売り
 description: メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかを帳面に書かせる。
 :::
 
-::: person eg_harrison
-name: ハリソン
-call: つば広の帽子の男
-title: 冒険家
-description: 調査隊の測量係。崖の谷あいの盗掘の穴に、夜に一人で下りて測った。蛇は大嫌いだが、それでも下りる。物は、出た穴の記録と一緒に帰すものだと言う。
-:::
-
-::: person eg_luxor_duke
-name: デューク
-call: カウボーイの帽子の男
-title: イリノイ州カルナックの農家
-description: アメリカのカルナック村（人口四百三十）から、名前の親の神殿に、手縫いの横断幕を届けに来た。村の二百五十周年の行進の、正装のまま。
-:::
-
-::: person eg_luxor_nagwa
-name: ナグワ
-call: 飲み物売りの女の人
-title: カルナックの入口の飲み物売り
-description: カルナック神殿の入口の日陰で、冷たい水と炭酸を売っている。うちのあたりも、カルナック。
-:::
-
 ::: word eg_luxor_word_aywa
 word: أيوه
 reading: アイワ
