@@ -15,7 +15,7 @@ import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { condWalk } from "./scene-conditions";
-import type { DialogueObserver } from "./dialogue-expression-validation";
+import type { DialogueObserver } from "./dialogue-line-validation";
 
 // The full-branch walk of one scene (the unified event design, stage 3a, 3.3 check 6), for the
 // scenes of the place files (each a knot; a story of one scene in its own file was removed in docs/16 stage 4c-5).

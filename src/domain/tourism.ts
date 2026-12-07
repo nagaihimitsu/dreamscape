@@ -6,7 +6,6 @@ import {
   battles,
   episodes,
   landmarks,
-  progression,
   tourismClues,
   getCityStoryBackground,
   sceneGivenClueIds,
@@ -25,7 +24,7 @@ import { startBattleFromTourism, startVisitBattle } from "./battle";
 import type { Availability, GameState } from "./game";
 import { applyChoiceEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { sceneOfAddress } from "./reservations";
-import { evaluateProgression } from "./date-rules";
+import { evaluateProgression, getPlayerAddress } from "./date-rules";
 import { advanceRunningOccasion as advanceOccasion } from "./occasion-hooks";
 
 export const activeTourismSchema = z
@@ -42,13 +41,6 @@ export const activeTourismSchema = z
   })
   .strict();
 export type ActiveTourism = z.infer<typeof activeTourismSchema>;
-
-function playerAddress(state: GameState): string {
-  const suffix = progression.stages.find(
-    (item) => item.stage === state.romanceStage,
-  )!.playerSuffix;
-  return `${state.playerName}${suffix}`;
-}
 
 /** Only the running guide needs a fingerprint. Replacing the image does not invalidate a visit. */
 export function tourismFingerprint(landmarkId: string): string {
@@ -154,7 +146,7 @@ export function chooseTourismGuide(state: GameState, index: number, expectedRevi
   // guide (which keeps the address it was given, as a reload checks it), read the new stage (2026-11-30: a stage reached
   // by a guide's choice kept the old address, and the saves until the guide's end read as unreadable).
   const next = option?.rel || option?.profile ? evaluateProgression(applied.state) : applied.state;
-  const result: Record<string, string> = { player_address: playerAddress(next),
+  const result: Record<string, string> = { player_address: getPlayerAddress(next),
     ...("profile" in applied && applied.profile ? { romance_result: applied.profile.result } : {}) };
   const step = selectStoryChoice(storyId, active.storyState, active.frame, index, next.memories, {}, result, next.inventory, sceneConditionReader(next));
   return { ...next, revision, activeTourism: fromGuide({ ...active, chosenCount: (active.chosenCount ?? 0) + 1 }, step) };
@@ -193,7 +185,7 @@ export function openTourism(state: GameState, landmarkId: string, mapChecked = f
           beginStory(
             guide,
             state,
-            { player_address: playerAddress(state) },
+            { player_address: getPlayerAddress(state) },
             [], {}, getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state),
           ),
         ),
@@ -209,7 +201,7 @@ export function beginLandmarkGuide(state: GameState, landmarkId: string): GameSt
   if (!landmark?.guideStoryId || state.activeTourism) return state;
   return { ...state, revision: state.revision + 1, activeTourism: fromGuide(
     { landmarkId, phase: "guide", contentHash: tourismFingerprint(landmarkId), storyState: null, frame: null },
-    beginStory(landmark.guideStoryId, state, { player_address: playerAddress(state) },
+    beginStory(landmark.guideStoryId, state, { player_address: getPlayerAddress(state) },
       [], {}, getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state))) };
 }
 
@@ -331,7 +323,7 @@ export function replayTourismGuide(
     activeTourism: fromGuide(
       next,
       beginStory(landmark.guideStoryId, state, {
-        player_address: playerAddress(state),
+        player_address: getPlayerAddress(state),
       }, [], {}, getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state)),
     ),
   };
@@ -470,7 +462,7 @@ export function validateTourismState(state: GameState): void {
         playerName: state.playerName,
         heroineName: state.heroineName,
         choiceCount: active.chosenCount ?? 0,
-        variables: { player_address: playerAddress(state) },
+        variables: { player_address: getPlayerAddress(state) },
       },
     );
   } else if (

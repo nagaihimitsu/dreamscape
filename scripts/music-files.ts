@@ -1,10 +1,10 @@
 import path from "node:path";
 import { isObject } from "../src/content/json-object";
 import {
-  BGM_DEFAULT, BGM_STOP, journeyMusicPlaySchema, mergedMusicCatalogSchema, mergeMusicPlay, MUSIC_FOLDER, musicPath, RESERVED_TRACK_IDS,
+  BGM_DEFAULT, BGM_STOP, journeyMusicPlaySchema, mergeMusicPlay, MUSIC_FOLDER, musicPath, RESERVED_TRACK_IDS,
   rootMusicPlaySchema, trackIdOf, type JourneyMusicPlay, type MusicData, type MusicPlay, type RootMusicPlay,
 } from "../src/content/music";
-import { SOUND_ID, type SoundSource } from "../src/content/sounds";
+import { mergedTrackCatalogSchema, SOUND_ID, type SoundSource } from "../src/content/sounds";
 import { MINI_GAME_TRACKS } from "../src/minigames/host/music";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import type { ContentWarning } from "./content-report";
@@ -74,7 +74,7 @@ const EMPTY = { schemaVersion: 1 as const, sources: [], tracks: [], play: undefi
  */
 export function musicRegistry(sources: Pick<ContentSources, "root" | "layers" | "catalogs" | "publicFiles" | "cities">): MusicRegistry {
   const merged = sources.catalogs[MUSIC_KIND];
-  const catalog = merged ? parseCatalog(sources, mergedMusicCatalogSchema, MUSIC_KIND) : EMPTY;
+  const catalog = merged ? parseCatalog(sources, mergedTrackCatalogSchema, MUSIC_KIND) : EMPTY;
   const show = (file: string) => displayPath(sources.root, file);
   const errors: string[] = [];
   const tracks = registerListedAudio(sources, MUSIC_FILES, { sources: catalog.sources, entries: catalog.tracks },

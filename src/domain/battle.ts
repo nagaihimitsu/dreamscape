@@ -9,7 +9,7 @@ import { momentQuizBattle } from "../content/scene-schemas";
 import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { mainScene, sceneOfAddress } from "./reservations";
 import { advanceRunningOccasion } from "./occasion-hooks";
-import { evaluateProgression } from "./date-rules";
+import { evaluateProgression, getPlayerAddress } from "./date-rules";
 import { battleCityId, finalizeBattleProgress, isEpisodeBlockedByStoryBattle, isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
 import { stableContentId } from "./stable-id";
 import {
@@ -17,7 +17,6 @@ import {
   episodes,
   landmarks,
   battleQuizzes,
-  progression,
   stories,
   tourismClues,
   tagContext,
@@ -218,12 +217,6 @@ function battleAvailability(state: GameState, battleId: string, mapChecked: bool
     return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
-function playerAddress(state: GameState): string {
-  const suffix = progression.stages.find(
-    (item) => item.stage === state.romanceStage,
-  )!.playerSuffix;
-  return `${state.playerName}${suffix}`;
-}
 
 // ── The battle's flow: its Ink runs from its start (the place file's knot or the file's top) and calls
 // `-> quiz(n) ->` and `-> reasoning ->` (modules.ink), which the game answers ───────────────────────────
@@ -345,7 +338,7 @@ function returnFromFlowCall(state: GameState, active: ActiveBattle, variables: R
 
 function startFlowBattle(state: GameState, active: ActiveBattle, battle: BattleDefinition): GameState {
   const step = beginStory(battle.storyId, state,
-    { ...flowVariables(active), player_address: playerAddress(state), call_arg: 0, reasoning_action: "", evidence_result: "" },
+    { ...flowVariables(active), player_address: getPlayerAddress(state), call_arg: 0, reasoning_action: "", evidence_result: "" },
     state.memories, state.inventory, getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state),
     claimToTrack(active, battle));
   return settleFlow(state, active, step);
@@ -500,7 +493,7 @@ export function getReasoningContext(
   // The flow's helper knots, read on their own with the variables as the flow had them at its stop point,
   // and with the names, memories and items as the flow reads them.
   const variables = { ...flowVariables({ answers: priorAnswers, phase: "dialogue" }), ...nameVariables(state),
-    player_address: playerAddress(state) };
+    player_address: getPlayerAddress(state) };
   const read = (knot: string, enemyOnly: boolean) => {
     const lines: string[] = [];
     let found: { text: string; speaker: string }[] = [];

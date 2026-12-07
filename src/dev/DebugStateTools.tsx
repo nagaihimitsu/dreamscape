@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Modal, ModalTitle } from "../components/Modal";
 import type { DebugGameAccess } from "../app/app-storage";
 import { weekdayLabel } from "../app/journey-hud-text";
@@ -135,6 +135,29 @@ export function DebugClockFields({ scene, time, day, onChange }: {
   </fieldset>;
 }
 
+/** `chosen` with `id` put in (`on`) or taken out. */
+const toggled = (chosen: readonly string[], id: string, on: boolean) => (on ? [...chosen, id] : chosen.filter((item) => item !== id));
+
+/**
+ * One of 場面の確認's folded choices (the flags, clues, people met, episodes): folded until opened (open while some are
+ * chosen as it first shows), the count chosen in its summary, its note under it.
+ */
+function DebugFold({ testId, title, chosen, unit = "件", note, children }: {
+  testId: string;
+  title: string;
+  chosen: number;
+  unit?: string;
+  note: ReactNode;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(chosen > 0);
+  return <details className="debug-flags" data-testid={testId} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary>{title}（{chosen ? `${chosen}${unit}を選択中` : "なし"}）</summary>
+    <p className="debug-note">{note}</p>
+    {children}
+  </details>;
+}
+
 /** 場面の確認's flags: folded until opened (open while some are chosen), the count in its summary. */
 export function DebugFlagChooser({ groups, cityId, chosen, onChange }: {
   groups: readonly DebugFlagGroup[];
@@ -142,14 +165,11 @@ export function DebugFlagChooser({ groups, cityId, chosen, onChange }: {
   chosen: readonly string[];
   onChange: (flags: string[]) => void;
 }) {
-  const [open, setOpen] = useState(chosen.length > 0);
   if (!groups.length) return null;
-  return <details className="debug-flags" data-testid="debug-flags" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>フラグを得たことにする（{chosen.length ? `${chosen.length}件を選択中` : "なし"}）</summary>
-    <p className="debug-note">チェックしたフラグを得た状態で場面を開きます。旅の進行ですでに得ているフラグは残ります。開いた後は上の帯の「{debugEditTitle}」で付け外しできます。</p>
-    <DebugFlagList groups={groups} cityId={cityId} checked={chosen}
-      onChange={(id, obtained) => onChange(obtained ? [...chosen, id] : chosen.filter((flag) => flag !== id))} />
-  </details>;
+  return <DebugFold testId="debug-flags" title="フラグを得たことにする" chosen={chosen.length}
+    note={<>チェックしたフラグを得た状態で場面を開きます。旅の進行ですでに得ているフラグは残ります。開いた後は上の帯の「{debugEditTitle}」で付け外しできます。</>}>
+    <DebugFlagList groups={groups} cityId={cityId} checked={chosen} onChange={(id, obtained) => onChange(toggled(chosen, id, obtained))} />
+  </DebugFold>;
 }
 
 /**
@@ -162,15 +182,13 @@ export function DebugClueChooser({ groups, cityId, chosen, onChange }: {
   chosen: readonly string[];
   onChange: (clues: string[]) => void;
 }) {
-  const [open, setOpen] = useState(chosen.length > 0);
   if (!groups.length) return null;
-  return <details className="debug-flags" data-testid="debug-clues" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>手がかりを得たことにする（{chosen.length ? `${chosen.length}件を選択中` : "なし"}）</summary>
-    <p className="debug-note">チェックした手がかりを手がかり帳に記録した状態で場面を開きます（会話で聞いたことにします）。選べるのは、場面が # clue:・# on_done: clue で渡す手がかりだけです。観察で見つける手がかりは、観察を開いて見つけてください。</p>
+  return <DebugFold testId="debug-clues" title="手がかりを得たことにする" chosen={chosen.length}
+    note="チェックした手がかりを手がかり帳に記録した状態で場面を開きます（会話で聞いたことにします）。選べるのは、場面が # clue:・# on_done: clue で渡す手がかりだけです。観察で見つける手がかりは、観察を開いて見つけてください。">
     <DebugCheckList testId="debug-clue" cityId={cityId} checked={chosen}
       groups={groups.map((group) => ({ ...group, rows: group.clues.map((clue) => ({ id: clue.id, text: clue.titleJa })) }))}
-      onChange={(id, obtained) => onChange(obtained ? [...chosen, id] : chosen.filter((clue) => clue !== id))} />
-  </details>;
+      onChange={(id, obtained) => onChange(toggled(chosen, id, obtained))} />
+  </DebugFold>;
 }
 
 /** The journey's people as checkboxes, by city (debugPersonGroups); those in `fixed` (met in play) checked and not changeable. */
@@ -194,14 +212,11 @@ export function DebugMetChooser({ groups, cityId, chosen, onChange }: {
   chosen: readonly string[];
   onChange: (met: string[]) => void;
 }) {
-  const [open, setOpen] = useState(chosen.length > 0);
   if (!groups.length) return null;
-  return <details className="debug-flags" data-testid="debug-met" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>出会ったことにする（{chosen.length ? `${chosen.length}人を選択中` : "なし"}）</summary>
-    <p className="debug-note">チェックした人に出会った状態で場面を開きます。{metNote}旅の進行ですでに出会っている人はそのままです。開いた後は上の帯の「{debugEditTitle}」で付け外しできます。</p>
-    <DebugPersonList groups={groups} cityId={cityId} checked={chosen}
-      onChange={(id, met) => onChange(met ? [...chosen, id] : chosen.filter((person) => person !== id))} />
-  </details>;
+  return <DebugFold testId="debug-met" title="出会ったことにする" chosen={chosen.length} unit="人"
+    note={<>チェックした人に出会った状態で場面を開きます。{metNote}旅の進行ですでに出会っている人はそのままです。開いた後は上の帯の「{debugEditTitle}」で付け外しできます。</>}>
+    <DebugPersonList groups={groups} cityId={cityId} checked={chosen} onChange={(id, met) => onChange(toggled(chosen, id, met))} />
+  </DebugFold>;
 }
 
 /**
@@ -214,15 +229,13 @@ export function DebugEpisodeChooser({ episodes, cityNameJa, chosen, onChange }: 
   chosen: readonly string[];
   onChange: (episodes: string[]) => void;
 }) {
-  const [open, setOpen] = useState(chosen.length > 0);
   if (!episodes.length) return null;
-  return <details className="debug-flags" data-testid="debug-episodes" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>エピソードを終えたことにする（{chosen.length ? `${chosen.length}件を選択中` : "なし"}）</summary>
-    <p className="debug-note">旅の開始時から、チェックしたエピソードを遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。エピソードで得るフラグ・品物・時刻の進みもそのまま残り、その後に上で選んだ値・下で選んだフラグと手がかりが入ります。フィナーレを終えた状態は「都市クリア後」で開きます。</p>
+  return <DebugFold testId="debug-episodes" title="エピソードを終えたことにする" chosen={chosen.length}
+    note="旅の開始時から、チェックしたエピソードを遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。エピソードで得るフラグ・品物・時刻の進みもそのまま残り、その後に上で選んだ値・下で選んだフラグと手がかりが入ります。フィナーレを終えた状態は「都市クリア後」で開きます。">
     <DebugCheckList testId="debug-episode" cityId="" checked={chosen}
       groups={[{ cityId: null, nameJa: cityNameJa, rows: episodes.map((episode) => ({ id: episode.id, text: episode.nameJa })) }]}
-      onChange={(id, finished) => onChange(finished ? [...chosen, id] : chosen.filter((episode) => episode !== id))} />
-  </details>;
+      onChange={(id, finished) => onChange(toggled(chosen, id, finished))} />
+  </DebugFold>;
 }
 
 /** 「今：2日目（月） 19:00・夜」 */

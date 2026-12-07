@@ -1,6 +1,7 @@
 import { t } from "../../i18n";
 import { cityContents, localWords as catalogWords, type LocalWord } from "../../content";
 import { LOCAL_WORDS_KEY, type StorageLike } from "../../persistence";
+import { openIdList, writeIdList } from "../../persistence/id-list";
 import { getJourneyForCity } from "../../content/journeys";
 
 /**
@@ -14,26 +15,6 @@ import { getJourneyForCity } from "../../content/journeys";
  */
 
 const WORD_ID = /^[a-z][a-z0-9_]*$/u;
-
-/** The words of a stored record, in the order learned; null for a text this build does not read (kept as it is). */
-export function parseLearnedWords(raw: string | null): string[] | null {
-  if (raw === null) return [];
-  try {
-    const data: unknown = JSON.parse(raw);
-    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-    const { schemaVersion, ids, ...other } = data as Record<string, unknown>;
-    if (schemaVersion !== 1 || Object.keys(other).length || !Array.isArray(ids) ||
-        !ids.every((id): id is string => typeof id === "string" && WORD_ID.test(id)) || new Set(ids).size !== ids.length) return null;
-    return ids;
-  } catch {
-    return null;
-  }
-}
-
-/** The stored text of a record. */
-export function serializeLearnedWords(ids: readonly string[]): string {
-  return JSON.stringify({ schemaVersion: 1, ids });
-}
 
 /** The record after learning `ids`: the new ones added last, in their order; the same array when every one was known. */
 export function learnWords(learned: readonly string[], ids: readonly string[]): readonly string[] {
@@ -56,14 +37,7 @@ export type LearnedWords = { ids: readonly string[]; writable: boolean };
  * only (never written over the stored one).
  */
 export function openLearnedWords(storage: StorageLike): LearnedWords {
-  let raw: string | null;
-  try {
-    raw = storage.getItem(LOCAL_WORDS_KEY);
-  } catch {
-    return { ids: [], writable: false };
-  }
-  const ids = parseLearnedWords(raw);
-  return ids ? { ids, writable: true } : { ids: [], writable: false };
+  return openIdList(storage, LOCAL_WORDS_KEY, WORD_ID, true);
 }
 
 /**
@@ -76,13 +50,7 @@ export function rememberWords(storage: StorageLike, record: LearnedWords, ids: r
   if (next === record.ids) return [];
   const added = next.slice(record.ids.length);
   record.ids = next;
-  if (record.writable) {
-    try {
-      storage.setItem(LOCAL_WORDS_KEY, serializeLearnedWords(next));
-    } catch {
-      // Full or blocked storage: the words stay in this tab's memory.
-    }
-  }
+  writeIdList(storage, LOCAL_WORDS_KEY, next, record.writable);
   return added;
 }
 

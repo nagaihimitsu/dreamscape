@@ -4,13 +4,29 @@
 // not an audio element (iOS Safari ignores an audio element's volume). Each part keeps its own gain and settings.
 
 /** A touch starts the page's audio only on its release (pointerup); a mouse and keys on their press. */
-export const AUDIO_GESTURES = ["pointerdown", "pointerup", "keydown"] as const;
+const AUDIO_GESTURES = ["pointerdown", "pointerup", "keydown"] as const;
+
+/**
+ * A switch for listening to the reader's gestures that may start audio (AUDIO_GESTURES, on the document, before the page
+ * sees them): on, `onGesture` runs on each; off, it stops. Switching it to where it already is does nothing.
+ */
+export function gestureListener(onGesture: () => void): (on: boolean) => void {
+  let listening = false;
+  return (on) => {
+    if (on === listening || typeof document === "undefined") return;
+    listening = on;
+    for (const type of AUDIO_GESTURES) {
+      if (on) document.addEventListener(type, onGesture, true);
+      else document.removeEventListener(type, onGesture, true);
+    }
+  };
+}
 
 let context: AudioContext | undefined;
 const stateListeners = new Set<(state: AudioContextState) => void>();
 /** The parts that want the page's audio now (their setting is on): until it runs, the reader's next gesture wakes it. */
 const wanting = new Set<string>();
-let gestureListening = false;
+const listenForGesture = gestureListener(unlock);
 const hiddenListeners = new Set<() => void>();
 let hiddenListening = false;
 
@@ -68,15 +84,6 @@ function unlock() {
   const audio = audioContext();
   if (!audio || audio.state === "running") listenForGesture(false);
   else void audio.resume().catch(() => undefined);
-}
-
-function listenForGesture(on: boolean) {
-  if (on === gestureListening) return;
-  gestureListening = on;
-  for (const type of AUDIO_GESTURES) {
-    if (on) document.addEventListener(type, unlock, true);
-    else document.removeEventListener(type, unlock, true);
-  }
 }
 
 /** Calls `listener` whenever the page is hidden (another tab, the phone locked); once per listener. */

@@ -1,4 +1,3 @@
-import { useId, useRef, useState } from "react";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
@@ -6,7 +5,6 @@ import { CloseButton } from "./Modal";
 import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
 import "./hud-outfits.css";
-import { focusQuietly } from "./scene-focus";
 import { served } from "./served";
 
 import { t } from "../i18n";
@@ -34,43 +32,21 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
   fresh?: boolean;
   onSeen?: () => void;
 }) {
-  const [open, setOpen] = useState(false);
   const gainedPlaying = useCuePlaying(gained, SPARKLE_MS);
-  const groupRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const detailRef = useRef<HTMLDivElement>(null);
-  const id = useId();
-  const shown = open && options.length > 1;
-
-  useHeaderPopover({ shown, close: () => setOpen(false), group: groupRef, button: buttonRef, panel: detailRef });
+  const popover = useHeaderPopover(options.length > 1, () => {
+    if (fresh) onSeen?.();
+  });
+  const { shown } = popover;
 
   if (options.length < 2) return null;
   const wornName = options.find((option) => option.id === worn)?.name ?? options[0].name;
   return (
-    <div
-      className="hud-outfits"
-      ref={groupRef}
-      role="group"
-      aria-label={t("ヒロインの服")}
-      onBlur={(event) => {
-        const next = event.relatedTarget;
-        if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
-      }}
-    >
+    <div className="hud-outfits" {...popover.groupProps} aria-label={t("ヒロインの服")}>
       <button
-        ref={buttonRef}
-        type="button"
+        {...popover.buttonProps}
         className="hud-outfits-button fx-host"
         data-testid="hud-outfits"
         aria-label={`${t("服（今は{name}）", { name: wornName })}${fresh ? t("、新しい服あり") : ""}`}
-        aria-expanded={shown}
-        aria-controls={shown ? `${id}-detail` : undefined}
-        onClick={() => {
-          if (!shown) {
-            if (fresh) onSeen?.();
-          }
-          setOpen(!shown);
-        }}
       >
         <span className="held-item-picture">
           <span className="held-items-bag-icon"><Icon name="hanger" /></span>
@@ -80,18 +56,11 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
         {fresh && <NewDot />}
       </button>
       {shown && <>
-        <DismissLayer owner={groupRef.current} onClose={(focusWasInside) => {
-          setOpen(false);
-          if (focusWasInside) buttonRef.current && focusQuietly(buttonRef.current);
-        }} />
-        <div ref={detailRef} id={`${id}-detail`} className="held-item-detail hud-outfits-detail" role="dialog" aria-labelledby={`${id}-name`}
-          data-testid="hud-outfits-panel">
+        <DismissLayer owner={popover.group.current} onClose={popover.close} />
+        <div {...popover.panelProps} className="held-item-detail hud-outfits-detail" data-testid="hud-outfits-panel">
           <div className="held-item-detail-heading">
-            <strong id={`${id}-name`}>{t("服を選ぶ")}</strong>
-            <CloseButton className="held-item-close" label={t("服を閉じる")} onClose={() => {
-              setOpen(false);
-              buttonRef.current && focusQuietly(buttonRef.current);
-            }} />
+            <strong id={popover.nameId}>{t("服を選ぶ")}</strong>
+            <CloseButton className="held-item-close" label={t("服を閉じる")} onClose={() => popover.close(true)} />
           </div>
           <ul className="hud-outfits-list">
             {options.map((option) => {

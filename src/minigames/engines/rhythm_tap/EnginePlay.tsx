@@ -1,6 +1,7 @@
 import { isPressKey } from "../../../components/press-keys";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
+import { useFrameDraws } from "../frame-draws";
 import { rhythmTapJudge, rhythmTapOpens, rhythmTapPerfect, type RhythmTapRecord, type RhythmTapSummary, type RhythmTapTuning } from "./engine";
 import "./engine.css";
 
@@ -121,7 +122,7 @@ export function rhythmTapPlay<Params, Outcome extends string>(skin: RhythmTapSki
     const ring = useRef<HTMLSpanElement>(null);
     const stopButton = useRef<HTMLButtonElement>(null);
     const actionButton = useRef<HTMLButtonElement>(null);
-    const draws = useRef(new Set<(view: RhythmTapView<Outcome>) => void>());
+    const { frames, drawAll } = useFrameDraws<RhythmTapView<Outcome>>();
     const latest = useRef(props);
     latest.current = props;
     const hintId = useId();
@@ -207,14 +208,10 @@ export function rhythmTapPlay<Params, Outcome extends string>(skin: RhythmTapSki
         }
         const done = decided.current;
         const view: RhythmTapView<Outcome> = { ms, record, summary, outcome: done?.outcome ?? null, endAt: done?.endAt ?? null };
-        for (const draw of draws.current) draw(view);
+        drawAll(view);
       });
     }, [clock, autoPlay]);
 
-    const frames = useCallback((draw: (view: RhythmTapView<Outcome>) => void) => {
-      draws.current.add(draw);
-      return () => { draws.current.delete(draw); };
-    }, []);
     const onPointer = (event: PointerEvent) => {
       if (event.button === 0) tap(clock.at(event.timeStamp));
     };

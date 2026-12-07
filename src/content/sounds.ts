@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
 // The sound effects (2026-11-12): one MP3 each at a layer's `public/assets/se/<ID>.mp3` (the root public/ for the
@@ -14,17 +15,14 @@ import { japaneseText } from "./text-language";
 export const SOUND_ID = /^[a-z0-9_]+$/u;
 /** The folder below a layer's `public/` that holds its sounds (served at the same path). */
 export const SOUND_FOLDER = "assets/se";
-const SOUND_EXTENSION = ".mp3";
+const SOUND_EXTENSION = "mp3";
 
 /** The served path of a sound (`assets/se/<ID>.mp3`). */
-export const soundPath = (soundId: string): string => `${SOUND_FOLDER}/${soundId}${SOUND_EXTENSION}`;
+export const soundPath = (soundId: string): string => `${SOUND_FOLDER}/${soundId}.${SOUND_EXTENSION}`;
 
 /** The ID of a served path that names a sound (`assets/se/<ID>.mp3`, directly in the folder), or undefined for any other path. */
 export function soundIdOf(assetPath: string): string | undefined {
-  const prefix = `${SOUND_FOLDER}/`;
-  if (!assetPath.startsWith(prefix) || !assetPath.endsWith(SOUND_EXTENSION)) return undefined;
-  const id = assetPath.slice(prefix.length, -SOUND_EXTENSION.length);
-  return SOUND_ID.test(id) ? id : undefined;
+  return servedFileId(assetPath, SOUND_FOLDER, [SOUND_EXTENSION], SOUND_ID);
 }
 
 /**
@@ -81,6 +79,18 @@ export const soundCatalogSchema = z.object({
   schemaVersion: z.literal(1),
   sources: z.array(soundSourceSchema),
   sounds: z.array(soundEntrySchema),
+}).strict();
+
+/**
+ * Every layer's list of tracks merged (presentation/music.json, presentation/ambience.json; scripts/content-layout.ts): the
+ * sources and tracks of every list (the shared one first), and each list's `play` by its layer (`core` for the shared list,
+ * else the journey's ID), checked one by one by content:build.
+ */
+export const mergedTrackCatalogSchema = z.object({
+  schemaVersion: z.literal(1),
+  sources: z.array(soundSourceSchema),
+  tracks: z.array(soundEntrySchema),
+  play: z.record(z.string().min(1), z.unknown()).optional(),
 }).strict();
 
 export type SoundSource = z.infer<typeof soundSourceSchema>;
