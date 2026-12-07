@@ -460,14 +460,15 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 
 // ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
 // 教会の帰りに路地を一つ曲がりそこね、ナビーラの工房の前で、注文帳の束を抱えたハーゼムに会う。
-// 看板の、舳先の目の印（推理クイズCの資料 eg_clue_cairo_workshop_mark）。手がかりは、Cの場所の記録 cairo_nazlet_el_samman を作る
-// SCENE_PLAN 11章の3で # on_done: clue を付ける（パン1・3と同じ）。注文帳は、北行きの寝台でハーゼムが開く物の前触れ。
+// 看板の、舳先の目の印（推理クイズCの資料 eg_clue_cairo_workshop_mark。Cの場所の記録 cairo_nazlet_el_samman の資料）を # on_done: clue で渡す。
+// 注文帳は、北行きの夜のホームでハーゼムが開く物の前触れ。
 // 方舟の天井の事実は、クイズ2（eg_cairo_coptic_ark_ceiling）の出典と同じ（scenes/catalog.json）。工房・看板・注文帳は架空。
 === eg_cairo_coptic_workshop ===
 # scene: talk
 # at: visit cairo_coptic_cairo
 # priority: +1
 # when: flag eg_letter_read_1
+# on_done: clue eg_clue_cairo_workshop_mark
 # person: eg_hazem
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator

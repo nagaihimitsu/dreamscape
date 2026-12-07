@@ -176,13 +176,6 @@ name: カルカデ売り
 name: ランタン屋
 :::
 
-::: person eg_fathi
-name: ファトヒ
-call: 無線の声
-title: ダリアの会社の上司
-description: ダリアの会社の上司。団体を時間どおりに回すことと、案内の長さを気にしている。
-:::
-
 ::: person eg_shaimaa
 name: シャイマー
 call: 店の女性
@@ -196,12 +189,6 @@ name: 団体の客
 
 ::: person eg_cairo_papyrus_owner
 name: 店主
-:::
-
-::: person eg_nabil
-name: ナビール
-title: カイロの宿の受付係
-description: カイロの宿の受付に四十年立つ人。紙の台帳と、忘れ物の引き出しを守っている。もうすぐ、この台を降りる。
 :::
 
 ::: person eg_mustafa

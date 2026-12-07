@@ -1198,45 +1198,65 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど
 -> END
 
-// 【カイロへ戻った朝】ルクソールから初めて戻った朝。一度だけ（段3で書き直す）。
-// 「谷に続きはあったか」を、ルクソールで何を終えたかで書き分ける（どれも偽でも成り立つ）。
-// 王家の谷の場面（ルクソールの担当）では、谷に続きはなかった、と彼女が気づく。ルクソール神殿のフィナーレでは、続きは自分が書くものかもしれない、と考えはじめる。
-// その気づきを先回りして言わないよう、言い方をぼかした。
+// 【カイロへ戻った朝】ルクソールをクリアして、初めてカイロへ戻った朝。一度だけ（DESIGN 6章「帰りの最初の朝」）。
+// 北行きの夜行を降りて宿に戻ると、支配人が迎え、ちょうどサイードのパンが届く。ヒロイン「おかえり、って言われた気がする」。
+// ルクソールの宿のパンに印がなかったことを、彼女が自分から言う（ルクソールの宿の最初の朝の場面を見ていれば）。
+// パン1（サイードの最初の朝）を見ていなければ、サイードは出さない（パン1が次の朝に初めての顔で流れるので）。パン2の前なら呼び名（# unnamed）。
 === eg_cairo_return_morning ===
 # scene: talk
-# person: eg_nabil
 # at: arrive cairo
 # priority: -1
-# when: seen eg_cairo_depart_first
+# when: city luxor
+# person: eg_cairo_hotel_manager
+# person: eg_said_baker
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-北行きの列車を降りて宿に戻ると、受付の台の明かりは、もうついていた。
-# speaker: eg_nabil
-お帰りなさいませ。お部屋は、そのままにしてございます
+北行きの夜行を降りて宿に戻ると、ロビーの扇風機が、出たときと同じ速さで回っていた。
+# speaker: eg_cairo_hotel_manager
+お帰りなさいませ。お部屋は、そのままにしてございます。……ロビーは、静かでございます。今のところ
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ただいま、って言いそうになっちゃった
-# speaker: eg_nabil
-どうぞ、おっしゃってください。台帳にも、そう書きますので
-{
-- cond("episode eg_luxor_finale"):
-    # speaker: eg_nabil
-    王家の谷に、あの絵はがきの続きはございましたか
-    # speaker: heroine
-    # emotion: serious
-    なかった。……でも、どこにあるのかは、分かった気がする
-- cond("episode eg_luxor_main_valley_of_kings"):
-    # speaker: eg_nabil
-    王家の谷に、あの絵はがきの続きはございましたか
-    # speaker: heroine
-    # emotion: worried
-    なかった。少なくとも、谷には
+{ cond("seen eg_cairo_bread_1"):
+    -> bread
 - else:
-    # speaker: eg_nabil
-    王家の谷へは、行かれましたか。夢を見た王子さまのお墓に
+    # speaker: narrator
+    食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
     # speaker: heroine
     # emotion: smile
-    まだなんです。次は、ちゃんと行く。続きを探しに
+    いい匂い。……カイロの朝の匂いって、これなんだ
+    -> END
 }
+= bread
+# speaker: narrator
+そのとき、表で自転車のベルが鳴った。戸口に、籠を下ろす背中。
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: heroine
+    # emotion: happy
+    サイードさん！
+- else:
+    # speaker: heroine
+    # emotion: happy
+    あ、パン屋さん！
+}
+# speaker: narrator
+男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
+{ cond("seen eg_luxor_hotel_first_morning"):
+    # speaker: heroine
+    ルクソールのパンには、目の印がなかったんです。……毎朝、探しちゃった
+}
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: eg_said_baker
+    ……そうか
+- else:
+    # speaker: eg_said_baker
+    # unnamed
+    ……そうか
+}
+# speaker: narrator
+彼はそれだけ言って、自転車にまたがった。角を曲がる前に、一度だけ、ベルを鳴らした。
+# speaker: heroine
+# emotion: smile
+……おかえり、って言われた気がする
 -> END

@@ -196,6 +196,7 @@ export function finishEpisode(state: GameState, episodeId: string, options: Epis
 export function playCityToFinaleResult(initial: GameState, options: CityPlayOptions = {}): GameState {
   const cityId = initial.currentCityId;
   let state = initial;
+  let nights = 0;
   for (let count = 0; ; count++) {
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
     const special = getNextStoryBattle(state);
@@ -210,7 +211,15 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
       if (state.currentCityId !== cityId) throw new Error(`${away} から ${cityId} へ戻れませんでした。`);
       continue;
     }
+    // A quiz that waits on the hotel's night or morning scenes (Egypt's Cairo after Luxor: the letter's third reading before
+    // the night, the swap the next morning): rest as a player does, a few nights at most.
+    if (!special && !episode && nights < 3) {
+      state = settleScenes(restAtHotel(state, options), 0);
+      nights++;
+      continue;
+    }
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
+    nights = 0;
     if (options.beforeFinale && episode?.kind === "city_finale") return state;
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special?.battleId ?? episode!.id);

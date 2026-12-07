@@ -361,3 +361,196 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: narrator
 船はまた南へ傾いて走りだす。
 ->->
+
+::: date eg_cairo_date_confession
+kind: confession
+title: 行きは風、帰りは
+description: カイロに戻ってから、彼女のほうから誘われた。「もう一回、あの船に乗りたい」。夕方の川岸で、アッバースが帆の綱をほどいている。
+min_romance_stage: 1
+min_affection: 0
+reward_only_once: true
+background: eg_bg_cairo_nile_felucca
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 1
+:::
+
+// ───── 告白のデート（kind: confession。彼女から。DESIGN 6章「告白のデート」・11章、SCENE_PLAN 7章）。romance/date_catalog.json の eg_cairo_date_confession。
+// 地図に出るのは、ルクソールのクリアの後、すり替えの朝を見た後、まだ恋人でないとき（頭の # when:）。一度だけ（repeatable: false）。
+// 場所は、帰りのカイロのナイルのファルーカ。北風で帆が南へふくらむ（行き）、帆を下ろして流れで北へ戻る（帰り）。
+// 返事（confession_result）は、デートを始めたときの関係の状態で決まる（乱数なし）。告白のデートなので # profile: とミニゲームを書かない。決まった増減 # rel: は書ける。
+// 芯：彼女は舟のたとえ話で言いかけて、たとえ話をやめる。「ううん、舟の話じゃなくて。あなたが好き」（成立の道）。
+//   成立：二艘（主人公が下り舟を持っていれば）か一艘で言いかけて、やめて、声で言う。保留：言いかけて、まだ言葉にならない、と待ってもらう
+//   （宿で一度眠った朝に書き置き → 宿の屋上の返事のデート）。断り：舟の話ならいくらでもできるのに、と、恋かどうか分からないまま言わない。
+// 前のファルーカのデートを遊んでいれば、アッバースに頼まれたルクソールの風の話を返す。ヤーシーンは出さない（二人と船頭だけの船）。
+// 選択は、どの道も2回（帆の綱の時に1回、返事の後に1回。choiceCount）。
+=== eg_cairo_date_confession ===
+# scene: date
+# title: 行きは風、帰りは
+# when: city luxor
+# when: seen eg_cairo_hazem_swap
+# when: not couple
+# person: eg_abbas
+# background: eg_bg_cairo_nile_felucca
+# bgm: immersed
+# speaker: narrator
+夕方の川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
+# speaker: heroine
+# emotion: shy
+今日は、わたしが誘ったんだからね。……船、もう一回乗りたかったの
+{ cond("date eg_cairo_date_nile_felucca"):
+    # speaker: eg_abbas
+    来たな。……南の風は、見てきたか
+    # speaker: heroine
+    # emotion: smile
+    見てきました。ルクソールでも、風は北から来てました。船長さんが、行きは風に頼め、帰りは川に頼めって
+    # speaker: eg_abbas
+    そうか。……川の上の者は、どこでも同じことを言う
+    # speaker: narrator
+    アッバースは、それ以上は聞かなかった。ただ、帆の綱をほどく手が、いつもより少し丁寧だった。
+- else:
+    # speaker: eg_abbas
+    # cutin: name
+    アッバースだ。この船は、父の船だった。……乗りな
+}
+# speaker: narrator
+# se: cloth_flap
+帆が上がった。北から来た風が布をふくらませ、船は流れに逆らって、南へ走りだした。
+# speaker: narrator
+アッバースが、帆の綱をこちらへ差し出した。舵は、何も言わずに、彼女に渡す。
+* [綱を、ゆるめずに持っている # option: hold_rope]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    あなたが綱で、わたしが舵。……前に乗ったときより、ずっとまっすぐ
+* [「舵、上手になったね」と言う # option: tease_tiller]
+    # rel: spark +1
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    でしょ。……でも、今日は、舵のことで褒められに来たんじゃないんだけどな
+* [綱を持ったまま、彼女の隣に座る # option: sit_close]
+    # rel: affection +1
+    # speaker: narrator
+    肩が、触れそうで触れない所に座った。彼女は前を見たまま、舵の柄を握り直した。
+-
+# speaker: narrator
+しばらく上ったところで、アッバースが帆を下ろした。船の向きが変わり、今度は流れに乗って、北へ戻りはじめる。
+# speaker: narrator
+風の音が消えて、水が船の腹をなでる音だけが残った。
+# speaker: narrator
+{heroine_name}が、鞄から白い帆の舟を出して、膝の上にのせた。
+{ cond("item eg_luxor_down_boat held"):
+    # speaker: heroine
+    ねえ。あなたの舟も、出して
+    # speaker: narrator
+    # item_show: eg_luxor_down_boat
+    船べりの板の上に、二艘を並べた。帆を上げた舟と、帆を下ろした舟。
+    # speaker: heroine
+    # emotion: serious
+    わたしのは、南へ行く舟。あなたのは、北へ帰る舟。……二つそろうと、行って、帰ってこられるんだって
+- else:
+    # speaker: heroine
+    # emotion: serious
+    わたしのは、南へ行く舟。帰りの舟は、持ってないの。……でも、帰り道に、誰かがいてくれたらいいなって
+}
+{
+- confession_result == "accepted":
+    -> said_it
+- confession_result == "deferred":
+    -> not_yet
+- else:
+    -> not_love
+}
+
+// 成立：たとえ話をやめて、彼女から言う。交際開始の画面はゲームが出す。
+= said_it
+# speaker: heroine
+# quiet: line
+……ううん。舟の話じゃなくて
+# speaker: heroine
+# pause: 600
+あなたが好き。たとえ話でごまかさないで、ちゃんと、わたしから言いたかった
+* [「僕も、好きだ」と言う # option: me_too]
+    # speaker: heroine
+    # emotion: shy_deep
+    ……うん。知ってた、って言いたいけど。聞けて、よかった
+    # speaker: heroine
+    # emotion: smile
+    怖かったの、本当だから
+* [黙って、舵の柄の上の彼女の手に、手を重ねる # option: reach_hand]
+    # speaker: narrator
+    舵の柄の上で、手が重なった。彼女は手を引かずに、柄ごと、少しだけ握り返した。
+    # speaker: heroine
+    # emotion: shy
+    ……今、どっちが舵を持ってるのか、分からないね。分からなくていいか
+* [「帰りの舟は、僕が持つ」と言う # option: carry_return]
+    # speaker: heroine
+    # emotion: teasing
+    また舟の話。……ずるい。わたしが、やめたのに
+    # speaker: heroine
+    # emotion: shy_deep
+    ……でも、うれしい。ちゃんと、帰ってきてね。わたしのところに
+-
+# speaker: narrator
+アッバースは、何も聞いていないという顔で、ずっと岸のほうを見ていた。
+# speaker: eg_abbas
+ヤッラ
+# speaker: narrator
+帆に言ったのでも、風に言ったのでもない、いちばんやわらかい言い方だった。
+-> END
+
+// 保留：言いかけて、まだ言葉にならない。逃げているのではなく、自分で決めてから言いたい。宿で一度眠った朝に書き置き、屋上で返事（eg_cairo_date_answer）。
+= not_yet
+# speaker: heroine
+# quiet: line
+……ううん。舟の話で、ごまかしたくない
+# speaker: heroine
+# emotion: serious
+でも、まだ、ちゃんとした言葉にならないの。言いたいことは、ここまで来てるのに
+# speaker: heroine
+# emotion: shy
+逃げてるんじゃないよ。決めたら、自分で言うから。……だから、少しだけ、待ってて
+* [「待ってる」と言う # option: will_wait]
+    # speaker: heroine
+    # emotion: smile
+    うん。……ありがとう。待たせるのに、ありがとうって、変だね
+* [「舟の話でも、少し分かった気がする」と言う # option: kind_of_know]
+    # speaker: heroine
+    # emotion: teasing
+    分かった気になってるでしょ。……当たってるかどうかは、教えない
+* [「決めるのは、君だから」と言う # option: your_call]
+    # speaker: heroine
+    # emotion: serious
+    うん。……そう言ってくれるから、ちゃんと決めたくなる
+-
+# speaker: narrator
+船が岸の石段に寄った。彼女は舟を鞄にしまい、降りる前に一度だけ、川上の南のほうを見た。
+-> END
+
+// 断り：恋かどうか分からないまま、好きとは言わない。言葉の重さを大事にする彼女の答え（バイブル 03）。主人公の返しは、どれも受け止める言葉。
+= not_love
+# speaker: heroine
+# quiet: line
+……舟の話なら、いくらでもできるのにね
+# speaker: heroine
+# emotion: serious
+あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない
+# speaker: heroine
+分からないまま、好きって言いたくないの。その言葉は、軽くしたくないから
+* [「言ってくれて、うれしい」と言う # option: glad_you_said]
+    # speaker: heroine
+    # emotion: smile
+    うん。言うの、ちょっと勇気がいった。聞いてくれて、ありがとう
+* [「旅の続きも、一緒に行こう」と言う # option: keep_traveling]
+    # speaker: heroine
+    # emotion: smile
+    うん。それは、迷わないで言える。……行きたい所、もう一個あるんだ
+* [「舟は、二艘じゃなくても浮く」と言う # option: one_boat]
+    # speaker: heroine
+    # emotion: teasing
+    なにそれ。……でも、ちょっと元気出た。一艘でも、ちゃんと浮くもんね
+-
+# speaker: narrator
+船が岸の石段に寄った。アッバースは綱を杭に掛け、二人が降りるのを、手を差し出して待っていた。
+-> END

@@ -558,7 +558,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 
 // ───── 入口の向かいの町のパン屋の看板（本筋の後、+2。SCENE_PLAN.md 7章、DESIGN 6章「大スフィンクス」）。
 // 台地の入口の向かいの町（ナズレット・エル＝サンマン）で、閉まりかけたパン屋の看板に、舳先の目の印と創業の年（2011）。
-// 推理クイズCの資料 eg_clue_cairo_bakery_sign を # on_done: clue で渡す（Cの場所の記録 cairo_nazlet_el_samman ができる SCENE_PLAN.md 11章の3で付ける）。
+// 推理クイズCの資料 eg_clue_cairo_bakery_sign を # on_done: clue で渡す（Cの場所の記録 cairo_nazlet_el_samman の資料。eg_cairo_nazlet_el_samman.ink）。
 // 創業の年は、北行きの寝台で見る工房の注文帳の「上り1の船体を弟子が修理」の年と同じにする（Cで二つを並べる）。
 // 毎朝のパンを見ていれば、彼女は宿のパンの印と気づく。見ていなければ、自分の舟の舳先の目と気づく（どちらでも、言い切らない）。
 // 町とパン屋は実在の町の中の架空の店。看板の字は、彼女が携帯の訳で読む。
@@ -567,6 +567,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # at: visit cairo_great_sphinx
 # priority: +2
 # when: flag eg_letter_read_1
+# on_done: clue eg_clue_cairo_bakery_sign
 # sources: none
 # background: eg_bg_cairo_great_sphinx
 # speaker: narrator

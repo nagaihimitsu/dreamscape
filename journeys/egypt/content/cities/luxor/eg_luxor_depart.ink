@@ -307,7 +307,7 @@ portrait: abstract
 //   サラーハは帳面に書くが、取り立てには含めない（「借りた物だけ」）。責めるための推理にしない：彼女は「本当のことが聞きたかっただけ」。
 // ⑤第2問（帆の字）の後、ハーゼムが祖母の工房の注文帳を出す。「2011年（十五年前）、上り1、船体の修理。縫い直し。弟子」。弟子の名は書いていない。
 //   王家の谷でラシードの「弟子の名を、四十年、聞きもしなかった」を聞いていれば、彼女がつなぐ。
-//   手がかり（工房の注文帳）は、Cの場所の記録 cairo_nazlet_el_samman を作る段3で、ここの頭の # on_done: clue として足す（SCENE_PLAN 13章と同じ扱い）。
+//   手がかり（工房の注文帳 eg_clue_cairo_workshop_ledger。カイロのCの場所の記録 cairo_nazlet_el_samman の資料）を、頭の # on_done: clue で渡す。
 // ⑥第3問（クック社の船団）。結末：サラーハがハーゼムの寝台も取ってある（代金は帳面に。いちばん安い寝台）。列車に乗り、窓の外の灯りの短い夜。
 // 事実（区分は【事実】：出典は luxor.data.json の sources の問題IDと、tourism/catalog.json）：
 //   上下エジプトは川の上流・下流から（Wikipedia「Upper and Lower Egypt」）。上エジプトのアラビア語の名 Ṣaʿīd（صعيد）は「高地」、のぼる意味の語根から。
@@ -320,6 +320,7 @@ portrait: abstract
 # at: depart luxor
 # priority: -1
 # when: city luxor
+# on_done: clue eg_clue_cairo_workshop_ledger
 # person: eg_hazem
 # person: eg_salah
 # background: eg_bg_luxor_station
