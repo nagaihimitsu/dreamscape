@@ -80,7 +80,7 @@ function LinePart({ span, chars, count, still }: { span: EmphasisSpan; chars: re
 }
 
 /**
- * When a line was advanced from the keyboard (Enter or Space on it): the next line, a new element (SceneLine keys it by the
+ * When a line was advanced from the keyboard (Enter or Space on it): the next line, a new element (ConversationLine keys it by the
  * game's revision), takes the focus as it comes, so the keys go on reading (2026-11-30: the focus fell to the page, and
  * each line needed a Tab first). Only a line that comes within a moment takes it.
  */

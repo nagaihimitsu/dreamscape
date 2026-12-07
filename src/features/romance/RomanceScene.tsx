@@ -8,41 +8,19 @@ import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
 import { CanalScene } from "../../components/CanalScene";
-import { CharacterFigure } from "../../components/CharacterPortrait";
-import { SceneDress } from "../../components/scene-dress";
 import { sceneStageOf, stageLine } from "../../components/scene-stage";
-import { StageCast } from "../../components/StageCast";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { useNameCutIn } from "../../components/NameCutIn";
-import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
-import { LineStage} from "../../components/LineStage";
-import { LineCards } from "../../components/LineCards";
-import { SceneTint} from "../../components/SceneAtmosphere";
-import { keepsAboveHeads } from "../../components/figures-top";
 import { itemOutCard } from "../../components/ItemOut";
-import { sceneTimeTint } from "../journey/time-of-day";
-import { showsSpeakerPlate } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
-import { useDialogueLog } from "../../components/DialogueLog";
-import { useDialogueScrollReset } from "../../components/useDialogueScrollReset";
-import { useAutoAdvance } from "../../components/useAutoAdvance";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
-import { DialogueControls, DialogueWindowHead } from "../../components/DialogueControls";
 import { dialogueObstructed } from "../../components/dialogueObstructed";
-import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
-import { useSceneTap } from "../../components/useSceneTap";
-import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { nameBandAt, speakerSpot } from "../../components/name-band";
+import { useChoiceGuard } from "../../components/useChoiceGuard";
+import { useConversation } from "../../components/useConversation";
 import { resolveRomancePresentation } from "./romance-presentation";
 import { SceneHeading } from "../../components/SceneHeading";
-import { ChoicePoint } from "../../minigames/host/ChoicePoint";
-import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
-import { stageLayout, useSceneStage } from "../../components/useSceneStage";
-import { useStageGlide } from "../../components/useStageGlide";
+import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
 import "./romance-scene.css";
 import "../journey/encounter.css";
-import { SceneOverlays } from "../../components/SceneOverlays";
-import { SceneLine } from "../../components/SceneLine";
 
 /** A date's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const DATE_STAGE = sceneStageOf("date");
@@ -83,30 +61,26 @@ export function RomanceScene({
     : undefined;
   const reaction = resolveDialogueReaction(dialogueReactions, storyId, frame, "heroine");
   const emotion = reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, storyId, frame);
-  // She stands from the start; a person with a figure who speaks in their own name stands opposite her from that line
-  // (scene-stage.ts); `# speaker: enemy` or its reaction (no one with a figure in a date) sends them off. A line's
-  // `# leave:` takes her or them off until they come again (her next line or reaction, their next line). Only who
-  // stands there is drawn.
-  const { stage, focus, leaving } = useSceneStage(stageLine(frame, storyState.people,
-    { heroine: !!reaction, enemy: !!resolveDialogueReaction(dialogueReactions, storyId, frame, "enemy") }), DATE_STAGE, "", reduceMotion);
-  // Those who stay walk to their new places as someone comes or goes (useStageGlide).
-  const stageLayer = useRef<HTMLDivElement>(null);
-  useStageGlide(stageLayer, stageLayout(stage), { reduceMotion });
-  const personId = stage.opposite?.figure;
   const plate = speakerPlate(frame, { heroine: game.heroineName, player: game.playerName }, storyState.people);
-  const { name: speaker, narration, remembered } = plate;
-  // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a date has no one opposite).
-  const nameCut = useNameCutIn(nameCutIn(frame, undefined, storyState.people), active.storyState);
-  const { ready, onReady, entries } = useDialogueLog(
-    active.dateId,
-    game.revision,
-    loggedSpeaker(plate),
-    frame.text,
-    frame.delivery,
-    frame.letter?.translationJa,
-  );
-  const windowVisibility = useDialogueWindow();
-  const dialogueRef = useDialogueScrollReset<HTMLDivElement>(active.storyState);
+  const choosing = frame.choices.length > 0;
+  const talk = useConversation({
+    scene: active.dateId,
+    revision: game.revision,
+    // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn; a person's: a date has no one opposite).
+    line: { key: active.storyState, speaker: loggedSpeaker(plate), text: frame.text, delivery: frame.delivery, letterJa: frame.letter?.translationJa,
+      cutIn: nameCutIn(frame, undefined, storyState.people) },
+    // She stands from the start; a person with a figure who speaks in their own name stands opposite her from that line
+    // (scene-stage.ts); `# speaker: enemy` or its reaction (no one with a figure in a date) sends them off. A line's
+    // `# leave:` takes her or them off until they come again (her next line or reaction, their next line). Only who
+    // stands there is drawn.
+    stage: { line: stageLine(frame, storyState.people,
+      { heroine: !!reaction, enemy: !!resolveDialogueReaction(dialogueReactions, storyId, frame, "enemy") }), scene: DATE_STAGE },
+    reduceMotion,
+    advance: { go: () => (frame.ended ? onFinish() : onAdvance()), blocked: choosing },
+    auto: { can: !frame.ended && !choosing, enabled: autoAdvanceEnabled, readSkip, lineId: frame.text ? readLineId(active.dateId, frame.text) : null },
+    tap: { choicesShown: choosing },
+    scrollKey: active.storyState,
+  });
   const pendingChoice = useRef<{
     revision: number;
     dateId: string;
@@ -146,142 +120,56 @@ export function RomanceScene({
     return () =>
       document.removeEventListener("visibilitychange", clearWhenHidden);
   }, []);
-  const [choiceReadyRevision, setChoiceReadyRevision] = useState<number | null>(
-    null,
-  );
-  // A reveal tap or the previous advance tap must not leak into a new choice.
-  // Native disabled buttons also protect keyboard and assistive input.
-  useEffect(() => {
-    if (!ready || !frame.choices.length) return;
-    const timer = window.setTimeout(
-      () => setChoiceReadyRevision(game.revision),
-      300,
-    );
-    return () => window.clearTimeout(timer);
-  }, [ready, frame.choices.length, game.revision]);
-  const choiceLock = useRef(false);
-  useEffect(() => {
-    choiceLock.current = false;
-  }, [game.revision]);
+  // A reveal tap or the previous advance tap must not leak into a new choice (useChoiceGuard).
+  const choiceGuard = useChoiceGuard(String(game.revision), talk.ready && choosing);
   /** Take a pressed choice; `text`: the pressed choice's, shown leaving. */
-  function select(index: number, text?: string): boolean {
-    if (choiceLock.current || windowVisibility.hidden || dialogueObstructed()) return false;
-    choiceLock.current = true;
-    pendingChoice.current = text === undefined ? null : { revision: game.revision, dateId: active.dateId, choiceCount: active.choiceCount, text };
+  const select = (index: number, text: string) => choiceGuard.take(() => {
+    if (talk.window.hidden || dialogueObstructed()) return false;
+    pendingChoice.current = { revision: game.revision, dateId: active.dateId, choiceCount: active.choiceCount, text };
     if (!onSelect(index, game.revision)) {
-      choiceLock.current = false;
       pendingChoice.current = null;
       return false;
     }
-    if (text !== undefined) playSe("ui_confirm");
+    playSe("ui_confirm");
     return true;
-  }
-  function advance() {
-    if (!ready || frame.choices.length || windowVisibility.hidden || dialogueObstructed()) return;
-    if (frame.ended) onFinish();
-    else onAdvance();
-  }
-  const autoAdvance = useAutoAdvance({
-    ready,
-    canAdvance: !windowVisibility.hidden && !frame.ended && frame.choices.length === 0,
-    text: frame.text,
-    onAdvance: advance,
-    defaultEnabled: autoAdvanceEnabled,
-    readSkip,
-    lineId: frame.text ? readLineId(active.dateId, frame.text) : null,
   });
-  const sceneTap = useSceneTap({ active: true, lineShown: ready, choicesShown: frame.choices.length > 0, windowHidden: windowVisibility.hidden });
-  const establishing = useEstablishingShot(active.dateId, game.revision);
-  const band = nameBandAt(speakerSpot(stage, focus));
   return (
-    <SceneDress sceneId={active.dateId} cityId={game.currentCityId}>
-      <div className="vn-scene romance-scene" data-testid="romance-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet} data-establishing={establishing || undefined} {...sceneTap.props}>
-        <div className="vn-background" data-testid="scene-picture">
-          <CanalScene backgroundId={frame.background} />
-          <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
+    <ConversationScene talk={talk} dress={{ sceneId: active.dateId, cityId: game.currentCityId }} className="romance-scene" testId="romance-scene"
+      hasChoices={choosing} picture={<CanalScene backgroundId={frame.background} />} minute={game.travel.minute} staging={frame}
+      itemOut={itemOutCard(game, frame.itemOut)}
+      // The date's heading (D4): its destination, or 「デート」 when it has none.
+      heading={<SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />}
+      cast={{ heroine: { emotion, mark: reaction?.mark } }} plate={plate}
+      window={{ className: "story-paper", label: t("デートの会話"), chosen: exitingChoice && (
+        <div className="vn-choice-exit" aria-hidden="true" onAnimationEnd={() => setExitingChoice(null)}>
+          {exitingChoice}
         </div>
-        <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
-          aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
-        {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
-        <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />
-        <StageCast layerRef={stageLayer} stage={stage} focus={focus} leaving={leaving} opposite={!!personId}
-          heroine={{ emotion, stand: frame.stand, mark: reaction?.mark }} reduceMotion={reduceMotion} cueKey={active.storyState} />
-        <section
-          className="vn-dialogue paper story-paper"
-          {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-          aria-label={t("デートの会話")}
-          data-has-choices={frame.choices.length > 0}
-          data-remembered={remembered}
-          inert={windowVisibility.hidden}
-          aria-hidden={windowVisibility.hidden || undefined}
-        >
-          {exitingChoice && (
-            <div
-              className="vn-choice-exit"
-              aria-hidden="true"
-              onAnimationEnd={() => setExitingChoice(null)}
-            >
-              {exitingChoice}
-            </div>
-          )}
-          <div className="vn-window">
-            <DialogueWindowHead
-              narration={narration}
-              remembered={remembered}
-              speaker={showsSpeakerPlate(frame) && speaker}
-              band={band}
-            />
-            <div ref={dialogueRef} className="vn-window-body">
-              <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
-                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
-                  onReady={onReady} onAdvance={advance} />
-              </LineStage>
-              {!frame.choices.length && frame.ended ? (
-                // The scene's last step: only the right-aligned 「→」, its name for screen readers alone (2026-11-27 user decision: no words).
-                <button disabled={!ready} className="next" data-testid="date-finish" onClick={advance}
-                  aria-label={date?.kind === "normal" ? t("デートを終える") : t("この時間を終える")}>
-                  <span aria-hidden="true">→</span>
-                </button>
-              ) : null}
-            </div>
-            <LineCards />
+      ) }}
+      choices={choosing && (
+        <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={emotion}>
+          <div className="choices">
+            {/* No heading over them (2026-11-25 user decision: 「あなたは、どう返す？」 went, as 「返答を選んでください」 did on
+                2026-11-11): the replies coming in one after another say it. */}
+            {frame.choices.filter((choice) => choiceDisplay?.(choice.index).show !== "hidden").map((choice, index) => (
+              <button
+                disabled={!choiceGuard.armed || choiceDisplay?.(choice.index).show === "grey"}
+                key={`${game.revision}-${choice.index}`}
+                className="choice"
+                data-testid="date-choice"
+                onClick={() => select(choice.index, choice.text)}
+              >
+                <span className="choice-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{choice.text}</span>
+              </button>
+            ))}
           </div>
-          {/* The replies float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-          {frame.choices.length ? (
-            <div className="vn-choices">
-              {/* A line's # minigame: plays instead of the choices; its outcome takes its choice (ChoicePoint). */}
-              <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-                // Her face on the line (it follows her reactions while the game plays), never a fixed one.
-                heroineEmotion: emotion,
-                ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
-              }}>
-                <div className="choices">
-                  {/* No heading over them (2026-11-25 user decision: 「あなたは、どう返す？」 went, as 「返答を選んでください」 did on
-                      2026-11-11): the replies coming in one after another say it. */}
-                  {frame.choices.filter((choice) => choiceDisplay?.(choice.index).show !== "hidden").map((choice, index) => (
-                    <button
-                      disabled={!ready || choiceReadyRevision !== game.revision || choiceDisplay?.(choice.index).show === "grey"}
-                      key={`${game.revision}-${choice.index}`}
-                      className="choice"
-                      data-testid="date-choice"
-                      onClick={() => select(choice.index, choice.text)}
-                    >
-                      <span className="choice-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span>{choice.text}</span>
-                    </button>
-                  ))}
-                </div>
-              </ChoicePoint>
-            </div>
-          ) : null}
-        </section>
-        {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-        <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-        <DialogueWindowRestore state={windowVisibility} />
-        <MiniGameSlot />
-      </div>
-    </SceneDress>
+        </ConversationChoices>
+      )}>
+      <ConversationLine talk={talk} frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={choosing} speed={speed}
+        // The scene's last step: only the right-aligned 「→」, its name for screen readers alone (2026-11-27 user decision: no words).
+        next={!choosing && frame.ended && { testId: "date-finish", label: date?.kind === "normal" ? t("デートを終える") : t("この時間を終える") }} />
+    </ConversationScene>
   );
 }
