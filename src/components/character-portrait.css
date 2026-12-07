@@ -114,7 +114,6 @@
 .vn-character[data-stand="apart"] { --stand-x: 14%; --stand-y: 4%; --stand-scale: 0.88; }
 .vn-character[data-stand="close"] { --stand-x: 0%; --stand-y: 2%; --stand-scale: 1.1; }
 /* Beside the opponent (a battle, an encounter with two portraits or three: # together:) she steps away from the middle, to the left. */
-.battle-heroine .vn-character[data-stand="apart"],
 .vn-cast-layer[data-two-characters="true"] .vn-cast-heroine .vn-character[data-stand="apart"],
 .vn-cast-layer[data-together] .vn-cast-heroine .vn-character[data-stand="apart"] {
   --stand-x: -8%;
@@ -132,14 +131,12 @@
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -1.5px; }
 }
-.reduce-motion .vn-character > :is(img, svg),
-.battle-screen[data-reduce-motion="true"] .vn-character > :is(img, svg) { animation: none; }
+.reduce-motion .vn-character > :is(img, svg) { animation: none; }
 /* Under reduced motion no one moves forward; the listeners' dimming stays. A `# stand:` place comes at once. */
 .reduce-motion .vn-character { animation: none; transition: none; }
 .reduce-motion .vn-character.is-speaking { scale: none; }
 .reduce-motion .vn-character[data-stand],
-.reduce-motion .vn-character[data-stand][data-stepping],
-.battle-screen[data-reduce-motion="true"] .vn-character[data-stand] { transition: none; }
+.reduce-motion .vn-character[data-stand][data-stepping] { transition: none; }
 .reduce-motion .vn-character[data-stand].is-speaking { scale: var(--stand-scale); }
 @media (prefers-reduced-motion: reduce) {
   .vn-character { transition: none; animation: none; }

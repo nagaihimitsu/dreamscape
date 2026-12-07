@@ -468,7 +468,7 @@
    gives it to a use's bg and to the scene's own picture under a play; a skin's backdrop slot image takes `mg-photo`), and
    what the player presses or watches is the play layer, with a dark edge and a shadow under it (`mg-play-object`). */
 .minigame-layer .mg-photo > :first-child, .minigame-layer img.mg-photo,
-:is(.vn-scene, .battle-screen):has(> .minigame-slot > .minigame-layer) > :is(.vn-background, .battle-backdrop) {
+.vn-scene:has(> .minigame-slot > .minigame-layer) > .vn-background {
   filter: saturate(0.78) contrast(0.9) brightness(0.82) blur(var(--ds-blur-faint));
   scale: 1.03;
 }
@@ -502,6 +502,6 @@
 .minigame-slot { display: contents; }
 /* While a play lies over the scene, only the scene's picture and its weather stay under it: the people, the window and its
    tools come back when the play ends (the story then goes on from the outcome's choice). */
-:is(.vn-scene, .battle-screen):has(> .minigame-slot > .minigame-layer) > :not(.vn-background, .battle-backdrop, .weather-layer, .minigame-slot) {
+.vn-scene:has(> .minigame-slot > .minigame-layer) > :not(.vn-background, .weather-layer, .minigame-slot) {
   visibility: hidden;
 }

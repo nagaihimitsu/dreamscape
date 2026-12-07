@@ -111,7 +111,7 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);
   await expect(cutIn).toBeVisible();
   expect(await answerCovered(), "the cut-in lies over the answers").toBe(true);
-  await expect(page.locator(".battle-paper-shell"), "the battle under it is out of reach").toHaveAttribute("inert", "");
+  await expect(page.locator("[data-dialogue-window]"), "the battle under it is out of reach").toHaveAttribute("inert", "");
   const question = await readSave(page);
   expect(question.revision).toBe(talk.revision + 1);
   expect(question.activeBattle).toMatchObject({ phase: "question", roundIndex: 0, answers: [] });
@@ -125,7 +125,7 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   // The answers take presses again, and the focus goes to the battle's heading with the next frame.
   await page.clock.resume();
   expect(await answerCovered(), "the first answer is reachable").toBe(false);
-  await expect(page.locator(".battle-paper-shell")).not.toHaveAttribute("inert", "");
+  await expect(page.locator("[data-dialogue-window]")).not.toHaveAttribute("inert", "");
   await expect(ops.sceneHeading(page), "the focus is on the battle's heading, not the page body").toBeFocused();
   expect(await readSave(page)).toEqual(question);
 

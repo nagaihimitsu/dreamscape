@@ -6,7 +6,7 @@ import { useDialogueWindow } from "./DialogueWindowVisibility";
 import { nameBandAt, speakerSpot } from "./name-band";
 import { useNameCutIn } from "./NameCutIn";
 import type { ReadSkip } from "./read-skip";
-import type { StageLine, StageScene } from "./scene-stage";
+import { stageKeeping, type StageFigure, type StageLine, type StageScene } from "./scene-stage";
 import type { NameCutIn } from "./speaker-plate";
 import { useAutoAdvance } from "./useAutoAdvance";
 import { useDialogueScrollReset } from "./useDialogueScrollReset";
@@ -22,8 +22,11 @@ import { useStageGlide } from "./useStageGlide";
 export interface ConversationOptions {
   /** The scene: a new one starts a new log (useDialogueLog) and opens on its establishing shot (useEstablishingShot). */
   scene: string;
-  /** Its establishing shot's scene, when it is not `scene` (a guide's landmark, each part of a quiz's talk). */
-  shot?: string;
+  /**
+   * Its establishing shot's scene, when it is not `scene` (a guide's landmark, each part of a quiz's talk); `false`: no
+   * establishing shot now (a quiz's question and its explanation, seen as near as its talk).
+   */
+  shot?: string | false;
   /** The saved revision of the line shown (the line's element is keyed by it). */
   revision: number;
   /**
@@ -32,8 +35,11 @@ export interface ConversationOptions {
    * translation for the log.
    */
   line: { key: string; speaker: string; text: string; delivery?: LineDelivery; letterJa?: string; cutIn?: NameCutIn; cutInHeld?: boolean };
-  /** Who may stand (useSceneStage; `key`: a new part of the scene starts its stage again) and whether they glide (useStageGlide). */
-  stage: { line: StageLine; scene: StageScene; key?: string; glide?: boolean };
+  /**
+   * Who may stand (useSceneStage; `key`: a new part of the scene starts its stage again), whether they glide
+   * (useStageGlide), and `only`: who of those opposite her is shown now (stageKeeping; a quiz's question: its opponent).
+   */
+  stage: { line: StageLine; scene: StageScene; key?: string; glide?: boolean; only?: (figure: StageFigure) => boolean };
   reduceMotion: boolean;
   /**
    * Reading on (a tap on the line or the scene, the 「→」, auto mode): `go` runs unless `blocked`, the window is hidden,
@@ -49,8 +55,8 @@ export interface ConversationOptions {
   tap: { active?: boolean; choicesShown: boolean; result?: { shown: boolean; go?: () => void } };
   /** The Ink position: a new one starts the window's reading area at its top (useDialogueScrollReset); none keeps it. */
   scrollKey?: string | null;
-  /** The name band over the speaker (name-band.ts): `shown` while a line names someone (the default), in the `battle` layout. */
-  band?: { shown?: boolean; layout?: "scene" | "battle" };
+  /** The name band over the speaker (name-band.ts): `shown` while a line names someone (the default). */
+  band?: { shown?: boolean };
 }
 
 /**
@@ -60,7 +66,9 @@ export interface ConversationOptions {
 export function useConversation({ scene, shot, revision, line, stage: staged, reduceMotion, advance: reading, auto: automatic, tap, scrollKey = null, band: banded = {} }: ConversationOptions) {
   const dialogueWindow = useDialogueWindow();
   const bodyRef = useDialogueScrollReset<HTMLDivElement>(scrollKey);
-  const { stage, focus, leaving } = useSceneStage(staged.line, staged.scene, staged.key ?? "", reduceMotion);
+  const standing = useSceneStage(staged.line, staged.scene, staged.key ?? "", reduceMotion);
+  const { stage, focus } = staged.only ? stageKeeping(standing.stage, standing.focus, staged.only) : standing;
+  const leaving = standing.leaving;
   // Those who stay walk to their new places as someone comes or goes (useStageGlide).
   const stageLayer = useRef<HTMLDivElement>(null);
   useStageGlide(stageLayer, stageLayout(stage), { enabled: staged.glide ?? true, reduceMotion });
@@ -87,8 +95,8 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
   });
   const sceneTap = useSceneTap({ active: tap.active ?? true, lineShown: ready, choicesShown: tap.choicesShown, resultShown: result?.shown,
     windowHidden: dialogueWindow.hidden, onResult: result ? (result.go ? continueResult : advance) : undefined });
-  const establishing = useEstablishingShot(shot ?? scene, revision);
-  const band = nameBandAt((banded.shown ?? true) ? speakerSpot(stage, focus, banded.layout) : undefined);
+  const establishing = useEstablishingShot(shot === false ? "" : shot ?? scene, revision) && shot !== false;
+  const band = nameBandAt((banded.shown ?? true) ? speakerSpot(stage, focus) : undefined);
   return {
     revision,
     reduceMotion,

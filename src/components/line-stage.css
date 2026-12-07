@@ -25,7 +25,7 @@
    header too, so no edge shows. The photo lies below the header, over the grey and under the portraits and the window
    (both come later in the scene, on layers above it), and rises after the picture has begun to fade. Lines that keep
    the same photo keep the layer (RecallLayer's key), so it rises once; it goes at once when the memory ends. */
-:is(.vn-scene, .battle-screen)::before {
+.vn-scene::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -36,19 +36,19 @@
   transition: opacity var(--motion-slow) var(--ease-in-out);
 }
 /* Back to the scene (the transition of the state it goes to): a gentle 1 s. Into the memory: 0.9 s, quick at first. */
-:is(.vn-scene, .battle-screen) > :is(.vn-background, .battle-backdrop),
-:is(.vn-scene, .battle-screen) > .weather-layer {
+.vn-scene > .vn-background,
+.vn-scene > .weather-layer {
   transition: opacity var(--motion-slow) var(--ease-in-out);
 }
-:is(.vn-scene, .battle-screen):has(> .recall-layer)::before {
+.vn-scene:has(> .recall-layer)::before {
   opacity: 1;
   transition: opacity var(--motion-slow) var(--ease-out);
 }
-:is(.vn-scene, .battle-screen):has(> .recall-layer) > :is(.vn-background, .battle-backdrop) {
+.vn-scene:has(> .recall-layer) > .vn-background {
   opacity: 0;
   transition: opacity var(--motion-slow) var(--ease-out);
 }
-:is(.vn-scene, .battle-screen):has(> .recall-layer) > .weather-layer {
+.vn-scene:has(> .recall-layer) > .weather-layer {
   opacity: 0;
   transition: opacity var(--motion-slow) var(--ease-out);
 }
@@ -82,8 +82,7 @@
 /* # quiet: a soft veil over the scene's picture, darker towards its edges, and the visited place's reference (a
    date's) steps aside with the header (hud-view.ts "quiet"); the window, its controls and the line stay as they are.
    The veil comes in over --motion-scene and goes at once. */
-[data-quiet] > .vn-background::after,
-[data-quiet] > .battle-backdrop::after {
+[data-quiet] > .vn-background::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -93,7 +92,7 @@
 }
 
 /* # remembered (2026-11-16 user decision): words said before, heard again in someone's head. The window (the element
-   of data-dialogue-window: a story scene's .vn-dialogue, the battle's talk shell) takes a memory's tone through its
+   of data-dialogue-window: a talk's .vn-dialogue) takes a memory's tone through its
    own colours: a darker grey glass instead of the clear one, a dim rim inside, and its band a lighter grey (the
    「回想」 label beside the name: dialogue-controls.css; 2026-11-28: white and greys only). Only colours change: no filter, no size, nothing
    moves. The text stays at 8:1 or more on the glass, and 5.7:1 on the band, over any picture behind (its 16 %
@@ -104,8 +103,7 @@
   --vn-muted: var(--ds-gray-3);
   --vn-name-bg: var(--ds-gray-3);
 }
-.vn-dialogue[data-remembered] .vn-window::before,
-.battle-screen[data-phase="dialogue"] .battle-paper-shell[data-remembered] .battle-window::before {
+.vn-dialogue[data-remembered] .vn-window::before {
   box-shadow: var(--stage-remembered-rim);
 }
 
@@ -198,7 +196,7 @@
 .phone-bubble-current {
   padding: 0;
 }
-:is(.vn-dialogue, .battle-dialogue) .phone-screen .phone-bubble > p.dialogue-text {
+.vn-dialogue .phone-screen .phone-bubble > p.dialogue-text {
   min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -206,7 +204,7 @@
   font: inherit;
   letter-spacing: 0;
 }
-:is(.vn-dialogue, .battle-dialogue) .phone-bubble .dialogue-next-mark {
+.vn-dialogue .phone-bubble .dialogue-next-mark {
   color: inherit;
   opacity: var(--ds-opacity-soft);
 }
@@ -238,7 +236,7 @@
 }
 /* The lines keep the paper's rhythm; the line on screen is at least a 44 px tap row (its room below a one-line text). */
 .letter-line,
-:is(.vn-dialogue, .battle-dialogue) .letter-sheet p.dialogue-text {
+.vn-dialogue .letter-sheet p.dialogue-text {
   min-height: 0;
   margin: 0;
   color: inherit;
@@ -250,10 +248,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-:is(.vn-dialogue, .battle-dialogue) .letter-sheet p.dialogue-text {
+.vn-dialogue .letter-sheet p.dialogue-text {
   min-height: var(--ds-press-small);
 }
-:is(.vn-dialogue, .battle-dialogue) .letter-sheet .dialogue-next-mark {
+.vn-dialogue .letter-sheet .dialogue-next-mark {
   color: var(--ds-ink-muted);
 }
 /* A line with its # translation: (2026-11-15 user decision; LineStage.tsx TranslatedLetterLine): the English as
@@ -263,11 +261,11 @@
    pitch instead. On a card the lines of each are balanced. The Japanese is there from the line's start, so nothing
    moves when the English has been typed. */
 .letter-entry > .letter-line,
-:is(.vn-dialogue, .battle-dialogue) .letter-entry > p.dialogue-text {
+.vn-dialogue .letter-entry > p.dialogue-text {
   letter-spacing: var(--ds-tracking-1);
 }
 .letter-sheet:not([data-kind="note"]) .letter-entry > .letter-line,
-:is(.vn-dialogue, .battle-dialogue) .letter-sheet:not([data-kind="note"]) .letter-entry > p.dialogue-text {
+.vn-dialogue .letter-sheet:not([data-kind="note"]) .letter-entry > p.dialogue-text {
   line-height: var(--ds-leading-body);
 }
 .letter-sheet[data-kind="card"] .letter-entry > * {
@@ -299,17 +297,15 @@
 
 /* Reduced motion: the photo and the veil come at once, and the scene's picture fades and returns at once (a `# stand:`
    place: character-portrait.css). */
-.reduce-motion :is(.vn-scene, .battle-screen)::before,
-.reduce-motion :is(.vn-scene, .battle-screen) > :is(.vn-background, .battle-backdrop),
-.reduce-motion :is(.vn-scene, .battle-screen) > .weather-layer { transition: none; }
+.reduce-motion .vn-scene::before,
+.reduce-motion .vn-scene > .vn-background,
+.reduce-motion .vn-scene > .weather-layer { transition: none; }
 .reduce-motion .recall-layer img,
-.reduce-motion [data-quiet] > .vn-background::after,
-.reduce-motion [data-quiet] > .battle-backdrop::after { animation: none; }
+.reduce-motion [data-quiet] > .vn-background::after { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.vn-scene, .battle-screen)::before,
-  :is(.vn-scene, .battle-screen) > :is(.vn-background, .battle-backdrop),
-  :is(.vn-scene, .battle-screen) > .weather-layer { transition: none; }
+  .vn-scene::before,
+  .vn-scene > .vn-background,
+  .vn-scene > .weather-layer { transition: none; }
   .recall-layer img,
-  [data-quiet] > .vn-background::after,
-  [data-quiet] > .battle-backdrop::after { animation: none; }
+  [data-quiet] > .vn-background::after { animation: none; }
 }

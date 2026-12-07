@@ -40,9 +40,9 @@ export function shakeWindow(line: HTMLElement) {
  * The layers of a story scene that a line's `# shake` moves (2026-11-13): its picture, its weather and its people,
  * never its window, its heading or the header. The picture grows a little meanwhile, so its edges never show.
  */
-const SCENE_ROOT = ".vn-scene, .battle-screen";
-const SHAKEN_PICTURE = ":scope > .vn-background, :scope > .battle-backdrop, :scope > .weather-layer";
-const SHAKEN_PEOPLE = ":scope > .vn-character-layer, :scope > .battle-stage";
+const SCENE_ROOT = ".vn-scene";
+const SHAKEN_PICTURE = ":scope > .vn-background, :scope > .weather-layer";
+const SHAKEN_PEOPLE = ":scope > .vn-character-layer";
 
 /**
  * The one shake of a line's `# shake` (`size`): the scene's picture and people, briefly. None under reduced motion.

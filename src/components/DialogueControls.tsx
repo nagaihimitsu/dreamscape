@@ -15,7 +15,7 @@ import { t } from "../i18n";
  * down into the window, never upward. The band is part of the window (a tap on it reads on, as on the window). The
  * window's controls are under the window (DialogueControls), not here.
  */
-export function DialogueWindowHead({ speaker, band, narration = false, remembered = false, plateClassName }: {
+export function DialogueWindowHead({ speaker, band, narration = false, remembered = false }: {
   speaker: ReactNode;
   /** Where the band stands and its colours (name-band.ts); without it, at the window's left in the window's blue. */
   band?: NameBand;
@@ -29,13 +29,12 @@ export function DialogueWindowHead({ speaker, band, narration = false, remembere
    * readers read 「<name>（回想）」).
    */
   remembered?: boolean;
-  plateClassName?: string;
 }) {
   // Over no one: -1 holds the band at the left (dialogue-controls.css).
   const at = { "--band-x": band?.x === undefined ? -1 : Math.round(band.x * 1000) / 1000 } as CSSProperties;
   const colours = band?.fill ? { "--band-fill": band.fill, "--band-edge": band.edge, "--band-ink": band.ink } as CSSProperties : undefined;
   return <div className="vn-window-head" style={at}>
-    {speaker && !narration && <div className={["speaker", plateClassName].filter(Boolean).join(" ")} style={colours}>
+    {speaker && !narration && <div className="speaker" style={colours}>
       {speaker}
       {remembered && <span className="speaker-remembered" data-testid="speaker-remembered">
         <span className="sr-only">（</span>{REMEMBERED_MARK}<span className="sr-only">）</span>

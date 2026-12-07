@@ -1,6 +1,6 @@
-/* A conversation's scene and its window (ConversationScene, and the quiz's talk, battle.css): the scene with its picture,
-   the window of light frosted glass over it and the line in it. Who stands there: stage-cast.css; the choices above the
-   window: conversation-choices.css. */
+/* A conversation's scene and its window (ConversationScene; a quiz's own: battle.css .battle-talk): the scene with its
+   picture, the window of light frosted glass over it and the line in it. Who stands there: stage-cast.css; the choices
+   above the window: conversation-choices.css. */
 
 /* Change these values to retheme every VN dialogue window (UI redesign §2.1, §3.3). The window is a light frosted glass
    over the scene (2026-11-25 user decision, after comparing the talk with a romance game on an iPhone: the dark slate
@@ -30,8 +30,7 @@
   --vn-camera: var(--motion-slow);
 }
 /* The glass of the window (the choices' own: conversation-choices.css). */
-.vn-window::before,
-.battle-screen[data-talk] .battle-window::before {
+.vn-window::before {
   -webkit-backdrop-filter: var(--vn-window-blur);
   backdrop-filter: var(--vn-window-blur);
 }
@@ -80,23 +79,24 @@
   border-radius: 0;
   box-shadow: none;
 }
+/* The window's one size (2026-11-27 user decision): its head, three lines of the talk and the room under them, however
+   long the line. A longer line scrolls inside it; the choices above give way to it (they scroll). A phone's messages, a
+   letter's sheet, a wayside quiz's question and a quiz's question and its explanation are no line of talk: the window
+   grows for them from that size. Set on the talk, so the choices beside the window can keep it its room (battle.css). */
+.vn-dialogue {
+  --vn-window-height: calc(var(--vn-head-height) + var(--ds-space-3) + 3 * var(--vn-body-size) * var(--ds-leading-reading)
+    + var(--vn-head-height) - var(--vn-head-overhang));
+}
 .vn-window {
   position: relative;
   display: flex;
   flex-direction: column;
   flex: 0 1 auto;
-  /* Its one size (2026-11-27 user decision): its head, three lines of the talk and the room under them, however long
-     the line. A longer line scrolls inside it; the choices above give way to it (they scroll). A phone's messages, a
-     letter's sheet and a wayside quiz's question are no line of talk: the window grows for them from that size. */
-  --vn-window-height: calc(var(--vn-head-height) + var(--ds-space-3) + 3 * var(--vn-body-size) * var(--ds-leading-reading)
-    + var(--vn-head-height) - var(--vn-head-overhang));
   min-height: min(var(--vn-window-height), 100%);
 }
-.vn-window:not(:has(.phone-screen, .letter-sheet, .encounter-quiz-prompt)) { height: var(--vn-window-height); }
-/* The glass: no edge line and no shadow; its edges melt into the scene (--ds-glass-mask), as a soft light over it. The
-   battle's talk has the same window (battle.css). */
-.vn-window::before,
-.battle-screen[data-talk] .battle-window::before {
+.vn-window:not(:has(.phone-screen, .letter-sheet, .encounter-quiz-prompt, .quiz-question, .quiz-feedback)) { height: var(--vn-window-height); }
+/* The glass: no edge line and no shadow; its edges melt into the scene (--ds-glass-mask), as a soft light over it. */
+.vn-window::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -176,8 +176,7 @@
    it, not upwards; only a line too long for that room (or enlarged text) scrolls, or grows it upwards. Its controls
    keep to the scene's lower left corner (dialogue-controls.css), under it, and the choices float above the window, never
    moving it. The talk is a grid of two rows: the choices (shrinking, they scroll) and the window's room (at least
-   --vn-window-room, styles.css; the window at its top). The battle's talk is laid out the same (battle.css). A short screen keeps the talk at the
-   foot, as on a wide one. */
+   --vn-window-room, styles.css; the window at its top). A short screen keeps the talk at the foot, as on a wide one. */
 @media (max-width: 700px) and (min-height: 501px) and (orientation: portrait) {
   .vn-scene .vn-dialogue {
     display: grid;
