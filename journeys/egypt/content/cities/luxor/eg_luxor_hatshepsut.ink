@@ -70,7 +70,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 { cond("date eg_luxor_date_hatshepsut"):
     # speaker: heroine
     # emotion: smile
-    二回目なのに、また「わ」って言っちゃった
+    二回目なのに、「わ」って言っちゃった
 }
 # speaker: narrator
 ハトシェプスト女王葬祭殿。女王でありながら、ファラオになった人の神殿だ。
@@ -250,8 +250,6 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 二枚の資料を柱の台に並べると、ヌールが背伸びをして、のぞきこんだ。
 # speaker: eg_nour
 首と、腰と、ひざ。……折れやすい所？
-# speaker: enemy
-像を、働かなくする扱い。ほかの王さまの像にも
 # speaker: narrator
 ヌールの組んでいた腕が、少しほどけた。
 # speaker: enemy
@@ -370,7 +368,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 
 ::: destination luxor_hatshepsut
 name: ハトシェプスト女王葬祭殿
-description: 西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、香りの国プントへの船旅が描かれる。
+description: 西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、遠い国への船旅が描かれる。
 background: eg_bg_luxor_hatshepsut
 :::
 
@@ -542,6 +540,8 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 # speaker: narrator
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
 { cond("battle eg_luxor_special_c_hatshepsut"):
+    # speaker: narrator
+    {heroine_name}が、腕を組んだまま、一つ下の段を見下ろした。
     # speaker: narrator
     中段のテラスで、一緒に問題を解いた親子。娘のヌールは、女王を消した「悪い王さま」に、本気で怒っていた。
     # speaker: heroine

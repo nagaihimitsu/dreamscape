@@ -373,7 +373,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 ::: date eg_cairo_date_confession
 kind: confession
 title: 行きは風、帰りは
-description: カイロに戻ってから、彼女のほうから誘われた。「川の上に、出てみたい」。夕方の川岸で、年配の船頭が帆の綱をほどいている。
+description: カイロに戻ってから、彼女のほうから誘われた。「川の上に、出てみたい」。川岸で、年配の船頭が帆の綱をほどいている。
 min_romance_stage: 1
 min_affection: 0
 reward_only_once: true
@@ -405,13 +405,13 @@ effect_count: 1
 # bgm: immersed
 { cond("date eg_cairo_date_nile_felucca"):
     # speaker: narrator
-    夕方の川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
+    川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
     # speaker: heroine
     # emotion: shy
     今日は、わたしが誘ったんだからね。……あの船に、もう一回乗りたかったの
 - else:
     # speaker: narrator
-    夕方の川岸の石段に、木の帆船が一艘つながれていた。舳先に、年配の船頭が座っている。
+    川岸の石段に、木の帆船が一艘つながれていた。舳先に、年配の船頭が座っている。
     # speaker: heroine
     # emotion: shy
     今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
@@ -456,7 +456,7 @@ effect_count: 1
 # speaker: narrator
 風の音が消えて、水が船の腹をなでる音だけが残った。
 # speaker: narrator
-{heroine_name}が、鞄から白い帆の舟を出して、膝の上にのせた。
+{heroine_name}が、胸のバッグから白い帆の舟を出して、膝の上にのせた。
 { cond("item eg_luxor_down_boat held"):
     # speaker: heroine
     ねえ。あなたの舟も、出して
@@ -542,7 +542,7 @@ effect_count: 1
     うん。……そう言ってくれるから、ちゃんと決めたくなる
 -
 # speaker: narrator
-船が岸の石段に寄った。彼女は舟を鞄にしまい、降りる前に一度だけ、川上の南のほうを見た。
+船が岸の石段に寄った。彼女は舟を胸のバッグにしまい、降りる前に一度だけ、川上の南のほうを見た。
 -> END
 
 // 断り：恋かどうか分からないまま、好きとは言わない。言葉の重さを大事にする彼女の答え（バイブル 03）。主人公の返しは、どれも受け止める言葉。

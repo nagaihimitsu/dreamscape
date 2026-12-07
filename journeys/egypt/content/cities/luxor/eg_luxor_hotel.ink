@@ -33,7 +33,9 @@ INCLUDE modules.ink
 # emotion: surprised
 ……ねえ。あれ
 # speaker: narrator
-船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
+船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
+# speaker: narrator
+どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
 # speaker: heroine
 帆を下ろした舟。……二艘
 # speaker: narrator
@@ -46,10 +48,10 @@ INCLUDE modules.ink
     # speaker: heroine
     # local_word: eg_cairo_word_sabah_el_nour
     # emotion: smile
-    サバーフ・インヌール。……カイロの、パン屋さんに教わったんです
+    サバーフ・インヌール。……カイロで、パン屋さんに返したら、通じたんです
     # speaker: eg_captain_mahmoud
     # unnamed
-    いい先生だ。朝の言葉は、朝の仕事の人に習うのがいちばんだ
+    通じたなら、もう使える。朝の言葉は、朝の仕事の人に返すのがいちばんだ
 - else:
     # speaker: heroine
     # emotion: smile
@@ -100,14 +102,14 @@ INCLUDE modules.ink
 # emotion: serious
 分かる客に、なれたら。……もう一度、来てもいいですか
 # speaker: eg_captain_mahmoud
-夕方は、たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
+たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
 # speaker: eg_captain_mahmoud
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
 # speaker: narrator
 宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
 # speaker: heroine
 # emotion: smile
-上りと下り、二つそろえて。……片割れ、ほんとに、ここにいた
+上りと下り、二つそろえて。……片割れ、こんな所にいた
 # speaker: heroine
 # emotion: teasing
 ハーゼムさんたち、今ごろ、あとの夜行に揺られてるころかな。……先に、見つけちゃった
@@ -146,7 +148,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
-    ただいま、です。夕方、また神殿の前の岸に行きますね
+    ただいま、です。また、神殿の前の岸に行きますね
     # speaker: eg_captain_mahmoud
     来な。屋根の二艘も、待ってる
 }
@@ -173,10 +175,10 @@ INCLUDE modules.ink
     # emotion: surprised
     ……印が、ない
     # speaker: heroine
-    カイロのパンには、毎朝、目の印があったよね。舳先の目
+    カイロの宿のパンには、目の印があったよね。舳先の目
     # speaker: heroine
     # emotion: serious
-    パンって、どれにも何か押してあるものだと思ってた。……あれは、サイードさんのパンだけなんだ
+    パンって、どれにも何か押してあるものだと思ってた。……あれは、宿に届く、あのパン屋さんのパンだけなんだ
     # speaker: narrator
     彼女は印のないパンを半分にちぎって、片方をこちらの皿に置いた。
     # speaker: heroine
@@ -213,7 +215,7 @@ INCLUDE modules.ink
 # person: eg_salah
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-夜の宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
+その夜の、宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
 # speaker: narrator
 # item_show: eg_luxor_keel_rubbing
 {heroine_name}は手帳を開いて、鉛筆でこすった二枚の紙を、重ねたまま、そっと挟んだ。
@@ -252,11 +254,14 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 本人いわく、タクシー代を払うよりは大丈夫だって
 # speaker: eg_salah
+# unnamed
 こんばんは。ハーゼム様
 # speaker: narrator
 ハーゼムが、動かなくなった。
 # speaker: narrator
 屋上の入口に、背広の男が立っていた。この暑さに、上着のボタンを一番上まで留めている。胸に、分厚い帳面を抱えていた。
+# speaker: narrator
+カイロで、ハーゼムを探して丁寧に頭を下げていった、あの帳面の男だった。
 # speaker: eg_salah
 # cutin: name
 サラーハです。カイロからまいりました
@@ -296,7 +301,7 @@ INCLUDE modules.ink
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
-    ねえ。カイロに戻ったら、もう一回、川に出たいな。今度は、わたしから誘うから
+    ねえ。カイロに戻ったら、川に出たいな。今度は、わたしから誘うから
     # speaker: heroine
     # emotion: teasing
     どこの川かは、着くまで内緒。……ナイルしかないけど

@@ -137,7 +137,7 @@ INCLUDE modules.ink
 # person: eg_rashid
 # background: eg_bg_cairo_station
 # speaker: narrator
-夜の上エジプト駅。ホームへ下りる階段の上で、切符を確かめていたときだった。
+上エジプト駅。ホームへ下りる階段の上で、切符を確かめていたときだった。
 # speaker: eg_hazem
 # se: footsteps_run
 待って！　……待って、乗る前に！
@@ -190,7 +190,9 @@ INCLUDE modules.ink
     ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
 }
 # speaker: eg_hazem
-ばあちゃんは、その十二艘を四十年、工房に飾ってた。一艘も売らなかった。……先月、ぼくが売った。十二艘とも。借金があって
+ばあちゃん——ナビーラは、その十二艘を四十年、工房に飾ってた。一艘も売らなかった
+# speaker: eg_hazem
+……先月、ぼくが売った。十二艘とも。借金があって
 # speaker: heroine
 # emotion: surprised
 アドリーさんのお店に……？
@@ -222,7 +224,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 君には聞いていない
 # speaker: narrator
-発車を告げる放送が、頭の上を流れていった。{heroine_name}が、こちらを見た。
+乗り場の番線を告げる放送が、頭の上を流れていった。{heroine_name}が、こちらを見た。
 * [「売ってもいいんじゃない？」 # option: suggest_sale]
     # set: eg_cairo_suggested_sale
     # speaker: heroine
@@ -278,6 +280,7 @@ INCLUDE modules.ink
 # emotion: worried
 ……いえ
 # speaker: eg_salah
+# unnamed
 そうですか。……ご旅行、お気をつけて
 # speaker: narrator
 帳面の男は、丁寧に頭を下げて、階段を下りていった。スーツケースの陰から、ハーゼムが、ゆっくり立ち上がった。
@@ -286,6 +289,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: teasing
 ……スーツケースの陰に隠れる友だち？
+# speaker: eg_hazem
+……アドリーなら、十二艘の行き先を帳面につけてる。行き先さえ分かれば
 # speaker: narrator
 {heroine_name}は、バッグから舟を出して、そっと耳の横で振った。
 # speaker: heroine
@@ -332,7 +337,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 
 ::: battle eg_cairo_special_b_ramses_station
 title: 駅を見捨てた王
-description: 南へ発つ夜、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
+description: 夜行で南へ発つ前、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
 landmark: cairo_ramses_station
 enemy_name: ムスタファ
 enemy_title: 王の足もとの新聞売り
@@ -386,13 +391,15 @@ portrait: abstract
 # background: eg_bg_cairo_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
-夜の上エジプト駅。真新しいホームに、南へ向かう長い列車が入ってくる。
+上エジプト駅。真新しいホームに、南へ向かう長い夜行が入ってくる。
 { cond("seen eg_cairo_depart_first_night"):
     # speaker: narrator
-    ハーゼムとラシードは、少し先の柱のそばで、まだ寝台の値段のことを言い合っていた。
+    ハーゼムとラシードは、少し先の柱のそばで、何か言い合っていた。寝台の値段がどうとか、聞こえてくる。
 }
 # speaker: narrator
-柱のそばに、新聞の束を小脇に抱えた老人が立っていた。束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
+柱のそばに、新聞の束を小脇に抱えた老人が立っていた。
+# speaker: narrator
+束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
 # speaker: eg_mustafa
 # unnamed
 夕刊、夕刊……
@@ -489,7 +496,7 @@ answer: 人が王の周りをぐるりと歩けるよう、車が入れなくな
 correct: 2
 hint: 像は、ただ広場に立っただけではなかった。地図の上でも、広場の何かが変わった。
 right: 1955年、ナセル首相は、メンフィスの近くで割れて見つかっていた像を、カイロの中央駅（ラムセス駅）の前の広場へ移しました。像は元の高さに組み直されて台の上に立ち、広場は「ラムセス広場」と名を変えました。それまでの名は、バーブ・アル＝ハディード広場です。
-wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。車も通り続けていて、像は後に、その車の揺れに悩まされることになります。
+wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。車は、それまでどおり通り続けました。
 :::
 
 # background: eg_bg_cairo_station
@@ -529,7 +536,9 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 }
 # background: eg_bg_cairo_station
 # speaker: narrator
-ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。2006年。2018年。指が、その間で止まった。
+ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。
+# speaker: narrator
+2006年。2018年。指が、その間で止まった。
 # speaker: enemy
 十二年……
 # speaker: enemy
@@ -678,7 +687,9 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_mustafa
 夕刊、夕刊！　南へお発ちのみなさま、夕刊！
 # speaker: narrator
-売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。ムスタファは束を抱え直して、窓から窓へ歩いていった。
+売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。
+# speaker: narrator
+ムスタファは束を抱え直して、窓から窓へ歩いていった。
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……言いそびれた。記者のまま、乗ることになりそう
@@ -726,20 +737,24 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_station
 { cond("not battle eg_cairo_special_b_ramses_station"):
     # speaker: narrator
-    夜の上エジプト駅。ホームの柱のそばで、新聞の束を抱えた老人が、窓から窓へ売り歩いていた。
+    上エジプト駅。ホームの柱のそばで、新聞の束を抱えた老人が、窓から窓へ売り歩いていた。
     # speaker: eg_mustafa
     # unnamed
     夕刊、夕刊……。南へお発ちのみなさま、夕刊
 }
 { cond("seen eg_cairo_depart_first_night"):
     # speaker: narrator
-    列車の扉の前で、ハーゼムが、まだ封筒を握ったまま立っていた。ラシードは少し離れた柱のそばで、額の汗をハンカチで押さえている。
+    列車の扉の前で、ハーゼムが、まだ封筒を握ったまま立っていた。
+    # speaker: narrator
+    ラシードは少し離れた柱のそばで、額の汗をハンカチで押さえている。
 - else:
     # speaker: eg_hazem
     # se: footsteps_run
     いた！　……間に合った
     # speaker: narrator
-    ハーゼムがホームを走ってきた。少し遅れて、白い口ひげのラシードが、急がない足取りで続く。靴は、今夜も白く埃をかぶっていた。
+    ハーゼムがホームを走ってきた。少し遅れて、白い口ひげのラシードが、急がない足取りで続く。
+    # speaker: narrator
+    靴は、やっぱり白く埃をかぶっていた。
     # speaker: eg_hazem
     宿の前で、ラシードさんに見つかった。……それから、ずっと、ついてくる
     # speaker: eg_rashid
@@ -748,17 +763,31 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: heroine
 # emotion: surprised
 二人とも、この列車に乗るんですか？
-# speaker: eg_hazem
-乗らない。この列車は、ぼくの一週間の稼ぎより高い
-# speaker: eg_hazem
-このあとの夜行で追いかける。いちばん安い座席のやつ。それなら、まだ払える。……たぶん
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: eg_hazem
+    乗らない。座席でも、この列車は、ぼくの一週間の稼ぎより高い
+    # speaker: eg_hazem
+    このあとの、もっと安い夜行で追いかける。それなら、まだ払える。……たぶん
+- else:
+    # speaker: eg_hazem
+    乗らない。この列車は、ぼくの一週間の稼ぎより高い
+    # speaker: eg_hazem
+    このあとの夜行で追いかける。いちばん安い座席のやつ。それなら、まだ払える。……たぶん
+}
 # speaker: eg_rashid
-わたしも、あとの夜行だ
+わたしも、あとの夜行だ。……舟の行く所へは、わたしも行く
 # speaker: heroine
 # emotion: teasing
 ラシードさんは……払えますよね？
-# speaker: eg_rashid
-払えるかどうかではない。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: eg_rashid
+    払えるかどうかではない。同じ南へ行くのに、高いほうに乗る理由がない
+    # speaker: eg_rashid
+    寝台なら、なおさらだ。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
+- else:
+    # speaker: eg_rashid
+    払えるかどうかではない。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
+}
 # speaker: eg_hazem
 四十年、この調子なんだって。ばあちゃんが言ってた
 # speaker: narrator
@@ -946,7 +975,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     読書灯を消して、しばらくしたころだった。通路の足音が、二人の席の横で止まった。それきり、動かない。
 - else:
     # speaker: narrator
-    灯りを消して、しばらくしたころだった。通路の足音が、個室の扉の前で止まった。それきり、動かない。
+    手紙をしまって、しばらくしたころだった。通路の足音が、個室の扉の前で止まった。それきり、動かない。
 }
 # speaker: narrator
 先に気づいたのは、{heroine_name}だった。胸のバッグを、手で押さえている。
@@ -1154,12 +1183,12 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_manager_seats
     # speaker: heroine
     # reaction: heroine,shy,sweat
-    返す相手、どんどん増えていく気がする
+    返す相手、また増えちゃった
     -> seat_night
 = twin_night
 # background: eg_bg_cairo_station
 # speaker: narrator
-夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+上エジプト駅。南へ向かう夜行が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
     ホームの端から、夕刊、と呼ぶ声が聞こえた気がした。振り返ったときには、新聞の束を抱えた背中は、もう柱の陰だった。
@@ -1179,22 +1208,21 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     ……お客さまに言われると、少し恥ずかしいものですね
 - else:
     # speaker: eg_samir
-    # cutin: name
-    乗務員のサミールです。ノックは二回。三回のときは、急ぎの用です
+    おや、ルクソールのホームでお会いした。……今夜は、寝台のお客さまですね
     # speaker: heroine
     # emotion: smile
-    二回なら、ふつうの用。……覚えました
+    ノックは二回。三回は、急ぎの用。……覚えてます
     # speaker: eg_samir
-    着くのが少し遅れても、ご心配なく。遅れるのも予定のうちです
+    着くのが少し遅れても、ご心配なく
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    今の、安心していいところですか
+    ……遅れるのも、予定のうち、ですよね
 }
 -> END
 = single_night
 # background: eg_bg_cairo_station
 # speaker: narrator
-夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+上エジプト駅。南へ向かう夜行が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
     ホームの端から、夕刊、と呼ぶ声が聞こえた気がした。振り返ったときには、新聞の束を抱えた背中は、もう柱の陰だった。
@@ -1210,7 +1238,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 = seat_night
 # background: eg_bg_cairo_station
 # speaker: narrator
-夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+上エジプト駅。南へ向かう夜行が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
     ホームの端から、夕刊、と呼ぶ声が聞こえた気がした。振り返ったときには、新聞の束を抱えた背中は、もう柱の陰だった。
@@ -1269,7 +1297,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine
-    ルクソールのパンには、目の印がなかったんです。……毎朝、探しちゃった
+    ルクソールのパンには、目の印がなかったんです。……つい、探しちゃった
 }
 { cond("seen eg_cairo_bread_2"):
     # speaker: eg_said_baker

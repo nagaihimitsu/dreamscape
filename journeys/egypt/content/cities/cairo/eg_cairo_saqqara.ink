@@ -487,12 +487,20 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: enemy
 ……軽い
 { cond("flag eg_letter_read_1"):
-    # speaker: heroine
-    # emotion: smile
-    わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ。それで、知らないおばあさんの手紙の続きを追いかけてる
-    { cond("city luxor"):
+    { cond("episode eg_cairo_finale"):
         # speaker: heroine
-        ……それで、ルクソールまで行っちゃったし
+        # emotion: smile
+        わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ
+        # speaker: heroine
+        それで、知らないおばあさんの手紙を追いかけて、ルクソールまで行って。……とうとう、舟のおなかまで開けちゃった
+    - else:
+        # speaker: heroine
+        # emotion: smile
+        わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ。それで、知らないおばあさんの手紙の続きを追いかけてる
+        { cond("city luxor"):
+            # speaker: heroine
+            ……それで、ルクソールまで行っちゃったし
+        }
     }
 - else:
     # speaker: heroine
@@ -619,7 +627,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 ……降るかもしれない
 -> END
 
-// ───── 【差しこみ・訪問の後】のぞき穴の王（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// ───── 【差しこみ・訪問の後】のぞき穴の王（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
 // 「見えない所から、ずっと見てる人もいるんだね」は、サイード（ナビーラとの約束で、孫を遠くから見守る人）の予告。言い切らない。
 // のぞき穴の事実は案内で言った（main Q2）。ここでは繰り返さず、供える側と見る側の向きだけを彼女が言う。
 // パン2を見ていれば、サイードの名で一言（毎朝、帰る前に一度だけ振り返る）。出典は scenes/catalog.json（Wikipedia「Pyramid of Djoser」）。
@@ -628,6 +636,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # at: visit cairo_saqqara
 # priority: +1
 # when: flag eg_letter_read_1
+# until: episode eg_cairo_finale
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
 帰りぎわ、{heroine_name}は、もう一度ピラミッドの北の側へ回った。

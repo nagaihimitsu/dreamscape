@@ -19,7 +19,7 @@ INCLUDE modules.ink
 // 小話：sub A2（公園のお金を出した人は、カイロを造ったファーティマ朝のカリフの子孫）は、苗木を植える庭師の小言から出す。
 //   「カリフの骨を捨てた東のごみの丘が、この丘かもしれない」は、ハーン・ハリーリを終えたときだけの、彼女の「もしかして」（sub A2【仮定】。言い切らない）。
 // 謝る拍は置かない（2026-11-30 の編全体の決まり）。人前の触れ合いは控えめ（設計 0章の5）：土の付いた手を見せ合うだけ。
-// 時間帯は決めていない（夜は、閉まる前の灯りの下で掘る）。
+// 昼だけのデート（cairo.data.json の出来事の endWindows で18:00までに終わる。種明かしが日の向き・苗木の影・昼のパンなので。2026-12-07 の点検 G3-07）。
 
 ::: destination cairo_azhar_park
 name: アズハル公園
@@ -48,19 +48,14 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # scene: date
 # title: がれきに一本
 # when: episodes cairo >= 1
-# hint: カイロの観光を一つ終えてから
+# hint: 昼、カイロの観光を一つ終えてから
 # person: eg_cairo_azhar_gardener
 # background: eg_bg_cairo_azhar_park
 # speaker: narrator
 # term: eg_term_minaret
 丘の上の公園は、町の音が一段遠かった。芝生の向こうに、城塞の丸屋根と、ミナレットがいくつも並んで見える。
-{ cond("time night"):
-    # speaker: narrator
-    丘の下には、町の灯りが、どこまでも広がっていた。
-- else:
-    # speaker: narrator
-    ミナレットの先が、傾いた日を受けて白く光っている。
-}
+# speaker: narrator
+ミナレットの先が、日を受けて白く光っている。
 # speaker: heroine
 # emotion: happy
 きれい……。いつも、あの下を歩いてるんだね

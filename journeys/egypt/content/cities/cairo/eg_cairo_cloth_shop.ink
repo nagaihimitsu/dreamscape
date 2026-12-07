@@ -42,17 +42,32 @@ terms: eg_term_galabeya
 # background: eg_bg_cairo_muizz_street
 # speaker: narrator
 ムイッズ通りから一本入った脇道に、布の店がある。間口いっぱいに、色とりどりの長い服が吊るしてあった。
-# speaker: eg_hanan
-# unnamed
-いらっしゃい。……あなた、肩に力が入ってるわね。旅の人の肩
+{ cond("date eg_cairo_date_muizz_street"):
+    # speaker: eg_hanan
+    いらっしゃい。……あら、ズワイラ門まで布を運んでくれた人たち
+    # speaker: eg_hanan
+    今度は、何も運ばなくていいのよ。……あなた、まだ肩に力が入ってる
+- else:
+    # speaker: eg_hanan
+    # unnamed
+    いらっしゃい。……あなた、肩に力が入ってるわね。旅の人の肩
+}
 # speaker: heroine
 # emotion: surprised
 え、そうですか？
-# speaker: eg_hanan
-# cutin: name
-# term: eg_term_galabeya
-# local_word: eg_cairo_word_galabeya
-ハナーンよ。ここで、ガラベーヤを売ってるの
+{ cond("date eg_cairo_date_muizz_street"):
+    # speaker: eg_hanan
+    # cutin: name
+    # term: eg_term_galabeya
+    # local_word: eg_cairo_word_galabeya
+    改めて、ハナーンよ。ここで、ガラベーヤを売ってるの
+- else:
+    # speaker: eg_hanan
+    # cutin: name
+    # term: eg_term_galabeya
+    # local_word: eg_cairo_word_galabeya
+    ハナーンよ。ここで、ガラベーヤを売ってるの
+}
 # speaker: heroine
 ガラベーヤ？
 # speaker: eg_hanan

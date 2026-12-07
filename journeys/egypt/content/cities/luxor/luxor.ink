@@ -27,6 +27,7 @@ description: ルクソールの東岸のファルーカの船長。「北へ帰�
 
 ::: person eg_hasan
 name: ハサン
+call: 作業着の男
 title: 王家の谷の墓の番
 description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
 :::

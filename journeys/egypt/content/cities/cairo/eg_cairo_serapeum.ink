@@ -466,12 +466,12 @@ A。……イダさんじゃなくて、アイーダ
 新婚旅行の仮説、外れて、ちょっと残念。……でも、アイーダのほうが、いい話かも
 # speaker: narrator
 # item_out: eg_cairo_up_boat
-{heroine_name}が鞄から、白い帆の舟を出した。灯りの下で、舳先の目がこちらを見ている。
+{heroine_name}が胸のバッグから、白い帆の舟を出した。灯りの下で、舳先の目がこちらを見ている。
 # speaker: narrator
 # item_out: eg_cairo_up_boat
 帆の結び目を、指でしばらくなぞっている。
 # speaker: narrator
-何も言わずに、彼女は舟を鞄に戻した。
+何も言わずに、彼女は舟をバッグに戻した。
 * [「何か、考えてる？」 # option: ask_write]
     # rel: spark +1
     # speaker: heroine
@@ -489,10 +489,10 @@ A。……イダさんじゃなくて、アイーダ
     # speaker: heroine
     # emotion: smile
     ほんとだ。……マリエットさんの日誌も、どこかで、誰かをこんなふうに見てるのかな
-* [彼女が鞄を閉じるまで、待つ # option: wait]
+* [彼女がバッグを閉じるまで、待つ # option: wait]
     # rel: trust +1
     # speaker: narrator
-    鞄の留め金が、小さく鳴った。{heroine_name}は顔を上げて、こちらを見た。
+    バッグの留め金が、小さく鳴った。{heroine_name}は顔を上げて、こちらを見た。
     # speaker: heroine
     待っててくれて、ありがと
 -

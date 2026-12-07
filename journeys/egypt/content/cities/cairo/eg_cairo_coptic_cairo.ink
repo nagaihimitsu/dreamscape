@@ -460,23 +460,29 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 明日の朝、あの人、どのくらい早く来るんだろう
 -> END
 
-// ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
 // 教会の帰りに路地を一つ曲がりそこね、ナビーラの工房の前で、注文帳の束を抱えたハーゼムに会う。
 // 看板の、舳先の目の印（推理クイズCの資料 eg_clue_cairo_workshop_mark。Cの場所の記録 cairo_nazlet_el_samman の資料）を # on_done: clue で渡す。
-// 注文帳は、北行きの夜のホームでハーゼムが開く物の前触れ。
+// 注文帳は、北行きの夜のホームでハーゼムが開く物の前触れ。ルクソールから戻って初めて来た道（北行きのBの後）では、
+// もう頁を繰った注文帳として受ける（cond。2026-12-07の点検 G2-03）。
 // 方舟の天井の事実は、クイズ2（eg_cairo_coptic_ark_ceiling）の出典と同じ（scenes/catalog.json）。工房・看板・注文帳は架空。
 === eg_cairo_coptic_workshop ===
 # scene: talk
 # at: visit cairo_coptic_cairo
 # priority: +1
 # when: flag eg_letter_read_1
+# until: episode eg_cairo_finale
 # on_done: clue eg_clue_cairo_workshop_mark
 # person: eg_hazem
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
 教会の通りを出て、路地を二つ曲がった。{heroine_name}は、さっきから人さし指の先の金ばかり見ている。三つ目で、たぶん曲がる方を間違えた。
 # speaker: narrator
-シャッターの下りた小さな店の前の段に、見覚えのある背中が座っていた。膝の上に、紐でくくった古い帳面の束。
+シャッターの下りた小さな店の前の段に、見覚えのある背中が座っていた。膝の上に、紐でくくった古い冊子の束。
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: narrator
+    北行きのホームで、頁を繰った注文帳だ。
+}
 # speaker: eg_hazem
 あれ。……なんで、ここが分かったの
 # speaker: heroine
@@ -511,9 +517,14 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: eg_hazem
 縁があるのは、ばあちゃんだけだよ。……工房は、今月の終わりに大家に返す
 # speaker: narrator
-ハーゼムは、膝の帳面の束を、指で一度だけ叩いた。
-# speaker: eg_hazem
-これは、ばあちゃんの注文帳。四十年ぶん。紙くず屋に持っていけば、三ポンドになる
+ハーゼムは、膝の冊子の束を、指で一度だけ叩いた。
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    ばあちゃんの注文帳。サラーハさんには、売れる物に入らないって言われた。紙くず屋なら、三ポンド
+- else:
+    # speaker: eg_hazem
+    これは、ばあちゃんの注文帳。四十年ぶん。紙くず屋に持っていけば、三ポンドになる
+}
 * [「売るの？」 # option: sell_ledger]
     # speaker: eg_hazem
     ……売らないよ。さすがに。重いから、抱えて歩いてるだけ
@@ -542,9 +553,15 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 -
 # speaker: narrator
 路地の先で、誰かの足音がした。きちんとした、急がない足音。
-# speaker: eg_hazem
-# se: footsteps_run
-……帳面の人だ。ぼくは、ルクソールへ行ったって言っておいて
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    # se: footsteps_run
+    ……帳面の人だ。ぼくは、まだルクソールにいるって言っておいて
+- else:
+    # speaker: eg_hazem
+    # se: footsteps_run
+    ……帳面の人だ。ぼくは、ルクソールへ行ったって言っておいて
+}
 # speaker: narrator
 ハーゼムは注文帳の束を抱え、反対側の路地へ消えた。足音の主は、角を曲がらずに、そのまま遠ざかっていった。
 # speaker: heroine
