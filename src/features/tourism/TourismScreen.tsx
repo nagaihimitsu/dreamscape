@@ -19,7 +19,7 @@ import { CanalScene } from "../../components/CanalScene";
 import { sceneStageOf, stageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
-import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
+import { Choices, type ChoiceView } from "../conversation/Choices";
 import { SceneHeading } from "../../components/SceneHeading";
 import { useConversation } from "../../components/useConversation";
 import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
@@ -47,8 +47,8 @@ interface Props {
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
   readSkip?: ReadSkip;
   /** The guide's shown choices (stage 3a; hidden ones are left out by the caller) and choosing one. */
-  guideChoices?: SceneChoiceView[];
-  onChooseGuide?: (index: number) => void;
+  guideChoices?: ChoiceView[];
+  onChooseGuide?: (index: number) => boolean;
 }
 
 export function TourismScreen({
@@ -191,7 +191,7 @@ export function TourismScreen({
           window={{ testId: "tourism-guide" }}
           choices={choosing && onChooseGuide && (
             <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
-              <SceneChoices choices={guideChoices} disabled={!talk.ready} onChoose={onChooseGuide} testId="guide-choice" />
+              <Choices point={String(game.revision)} open={talk.ready} choices={guideChoices} onChoose={onChooseGuide} onTaken={talk.choice.leave} testId="guide-choice" />
             </ConversationChoices>
           )}>
           <ConversationLine talk={talk} frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={choosing} speed={speed}

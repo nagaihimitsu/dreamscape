@@ -874,54 +874,22 @@ footer span {
 .next span {
   font-size: var(--ds-text-heading);
 }
-.choice-hint {
-  font-size: var(--ds-text-small);
-  color: var(--ds-ink-muted);
-  margin-bottom: var(--ds-space-3);
-}
 .choices {
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   padding-top: var(--ds-space-6);
   margin-top: var(--ds-space-2);
 }
-/* A scene's choices (and an encounter's English replies) come in one after another as they
-   appear with their line: a fade only, nothing moves, since a choice may take a press as it
+/* A conversation's choices (Choices.tsx) come in one after another as they appear with their line: a fade only, nothing moves, since a choice may take a press as it
    shows. The last starts within 120 ms and all are whole within 280 ms. */
-:is(.choices, .encounter-choices) > * {
+.choices > * {
   animation: ds-fade-in var(--motion-fast) var(--ease-out) backwards;
 }
-:is(.choices, .encounter-choices) > :nth-child(2) { animation-delay: var(--motion-stagger); }
-:is(.choices, .encounter-choices) > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
-:is(.choices, .encounter-choices) > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
-.reduce-motion :is(.choices, .encounter-choices) > * { animation: none; }
+.choices > :nth-child(2) { animation-delay: var(--motion-stagger); }
+.choices > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
+.choices > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
+.reduce-motion .choices > * { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.choices, .encounter-choices) > * { animation: none; }
-}
-.choice {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-4);
-  text-align: left;
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  background: var(--ds-surface);
-  border-radius: var(--ds-radius-pane);
-  color: var(--ds-ink);
-  padding: var(--ds-space-4) var(--ds-space-4);
-  margin: var(--ds-space-2) 0;
-  width: 100%;
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-body);
-  overflow-wrap: anywhere;
-  transition: background var(--motion-fast) var(--ease-out);
-}
-.choice:hover:enabled {
-  background: var(--ds-surface-chosen);
-}
-.choice-number {
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-note);
-  color: var(--ds-ink-muted);
-  flex-shrink: 0;
+  .choices > * { animation: none; }
 }
 .paused {
   padding-top: var(--ds-space-4);
@@ -1304,10 +1272,6 @@ dialog.modal .offline-summary {
   }
   .dialogue-text {
     min-height: 114px;
-  }
-  .choice {
-    padding: var(--ds-space-4) var(--ds-space-3);
-    gap: var(--ds-space-2);
   }
 
   .modal {

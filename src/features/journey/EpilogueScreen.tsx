@@ -15,7 +15,7 @@ import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker
 import { readLineId, type ReadSkip } from "../../components/read-skip";
 import { useConversation } from "../../components/useConversation";
 import { CityArrivalLogo } from "./CityArrivalLogo";
-import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
+import { Choices, type ChoiceView } from "../conversation/Choices";
 import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
 import { t } from "../../i18n";
 
@@ -40,8 +40,8 @@ export function EpilogueScreen({
   onAdvance: () => void;
   onLogoComplete?: () => void;
   /** The shown choices of the open choice point (stage 3a; hidden ones are left out by the caller). */
-  choices?: SceneChoiceView[];
-  onChoose?: (index: number) => void;
+  choices?: ChoiceView[];
+  onChoose?: (index: number) => boolean;
 }) {
   const active = game.activeEpilogue!;
   const arrival = active.kind === "arrival";
@@ -108,7 +108,7 @@ export function EpilogueScreen({
         plate={plate} window={{ label: label.region, covered: showLogo }}
         choices={choosing && onChoose && (
           <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
-            <SceneChoices choices={choices} disabled={!talk.ready} onChoose={onChoose} testId="epilogue-choice" />
+            <Choices point={String(game.revision)} open={talk.ready} choices={choices} onChoose={onChoose} onTaken={talk.choice.leave} testId="epilogue-choice" />
           </ConversationChoices>
         )}>
         {/* The scene label names the scene (an arrival's city also has its title card): the heading stays for

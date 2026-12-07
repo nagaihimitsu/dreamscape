@@ -1,18 +1,16 @@
-/* The choices of a conversation (ConversationScene's `choices`, ConversationChoices; the quiz's options too, battle.css):
-   floating above the window (.vn-choices), as panes of smoked glass (.choice: a date's, SceneChoices) or as rows of the
-   window's glass (.encounter-choice: EncounterChoices, QuizChoices). */
+/* The choices of a conversation (ConversationScene's `choices`, ConversationChoices; Choices.tsx): floating above the
+   window (.vn-choices), one pane of smoked glass each (.choice in its .choice-row) in every conversation, a quiz's
+   options too (2026-12-07 user decision 「可能な限り統一したい」; their marks: battle.css). */
 
 /* The glass of what lies on the scene with the window: the choices, smoked, and the words beside them. */
 .vn-choices .choice,
 .vn-choice-exit,
-.vn-choices .choice-hint,
-.vn-choices :is(.text-button, p),
-.vn-choices .encounter-choice {
+.vn-choices :is(.text-button, p) {
   -webkit-backdrop-filter: var(--vn-window-blur);
   backdrop-filter: var(--vn-window-blur);
 }
 
-/* A date's reply just chosen, leaving the scene (RomanceScene). */
+/* A reply just chosen, leaving the scene (useLeavingChoice; every conversation's but a quiz's answers). */
 .vn-choice-exit {
   position: absolute;
   z-index: 3;
@@ -41,7 +39,7 @@
    set apart from the light glass of the words. They come before the window
    on the screen and after it in the reading order (the line, then what to answer). Many or long ones scroll in their own
    place, the window keeping its head and two lines. 10 px between two choices, which cannot be undone (AGENTS
-   選択肢の誤タップ防止). Their help (the hint, a translation and its button, why one cannot be chosen) sits on the glass. */
+   選択肢の誤タップ防止). Why one cannot be chosen sits on the window's glass under it. */
 .vn-choices {
   order: -1;
   flex: 0 1 auto;
@@ -66,19 +64,17 @@
   padding: 0;
   border: 0;
 }
-.vn-choices .choices > div { display: grid; justify-items: end; gap: var(--ds-space-1); }
-.vn-choices .choice-hint {
-  justify-self: start;
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-pill);
-  background: var(--vn-window-bg);
-  color: var(--vn-text);
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-}
-.vn-choices .choice {
+/* A choice's pane, and why it cannot be chosen under it, at its right. */
+.choice-row { display: grid; justify-items: end; gap: var(--ds-space-1); }
+/* A choice: its words, its price on a line under them (an encounter's that costs money), the trailing chevron of a
+   pressable row (§2.3) at its right. The whole pane is its press. */
+.choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--ds-space-2);
   justify-self: stretch;
+  width: 100%;
   min-height: var(--ds-press);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
@@ -90,33 +86,34 @@
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
+  text-align: left;
   text-shadow: var(--ds-action-text-shadow);
+  overflow-wrap: anywhere;
 }
-/* The trailing chevron of a pressable row (§2.3). */
-.vn-choices .choice::after {
+.choice-words, .choice-price { grid-column: 1; min-width: 0; }
+.choice-price { font-size: var(--ds-text-note); font-weight: var(--ds-weight-regular); }
+.choice::after {
   content: "›" / "";
-  flex: none;
-  margin-left: auto;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   color: var(--ds-glass-mark);
   font-size: var(--ds-text-heading);
   line-height: 1;
 }
-.vn-choices .choice-number { color: var(--ds-glass-mark); }
-.vn-choices .choice:hover:enabled, .vn-choices .choice:focus-visible { filter: var(--ds-hover-filter); }
-.vn-choices .choice:active:enabled { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
-.vn-choices .choice:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
-/* One that cannot be chosen yet or at all: the glass, its words muted (its reason under it). */
-.vn-choices .choice:disabled {
+.choice:hover:enabled, .choice:focus-visible { filter: var(--ds-hover-filter); }
+.choice:active:enabled { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
+.choice:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
+/* One that cannot be chosen yet or at all: the window's glass, its words muted (its reason under it). */
+.choice:disabled {
   opacity: 1;
   background: var(--vn-window-bg);
   box-shadow: none;
   color: var(--vn-muted);
   text-shadow: none;
 }
-.vn-choices .choice:disabled .choice-number,
-.vn-choices .choice:disabled::after { color: var(--vn-muted); }
+.choice:disabled::after { color: var(--vn-muted); }
 .vn-choices .text-button,
-.vn-choices :is(.choices, .encounter-choices) p {
+.vn-choices .choices p {
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-3);
   border-radius: var(--ds-radius-control);
@@ -126,97 +123,4 @@
   line-height: var(--ds-leading-body);
 }
 .vn-choices .text-button { min-height: var(--ds-press-small); }
-@media (max-width: 700px) and (orientation: portrait) {
-  .vn-choices .choice { padding: var(--ds-space-2) var(--ds-space-4); }
-}
-
-/* An encounter's replies and a quiz's options, laid out as rows (2026-11-14, the phone UI audit; battle.css): the same
-   rows 5 px apart, 44 px high. */
-.encounter-choices {
-  display: grid;
-  gap: var(--ds-space-1);
-  margin-top: var(--ds-space-2);
-}
-
-/* A reply of an encounter (UI redesign stage 2.4): a row in the window, the whole row its press (2026-11-26
-   user decision: no A·B·C letter). The select button lies under the row's words (stretched over it); the words let a
-   press through to it. */
-.encounter-choice {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: var(--ds-space-1) var(--ds-space-2);
-  min-height: var(--ds-press);
-  padding: var(--ds-space-1) var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-glass-bg);
-}
-.encounter-choice > .encounter-choice-content { grid-column: 1; grid-row: 1; }
-/* A reason it cannot be chosen: under the words, across to the row's right edge. */
-.encounter-choice > p { grid-column: 1 / -1; }
-.encounter-choice > :not(.encounter-choice-select) { position: relative; }
-.encounter-choice > :is(.encounter-choice-content, p) { pointer-events: none; }
-
-.encounter-choice-select {
-  position: absolute;
-  inset: 0;
-  grid-area: auto; /* not a cell's: an absolute child placed in a cell would cover that cell only */
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-.encounter-choice:has(> .encounter-choice-select:active:enabled) { translate: 0 1px; }
-/* One that cannot be chosen at all: its words muted (its reason under them). */
-.encounter-choice[data-unavailable] { color: var(--ds-disabled-ink); }
-
-.encounter-choice-content {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-body);
-}
-
-/* Its price under its words. */
-.encounter-choice-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  font-size: var(--ds-text-note);
-}
-
-.encounter-choice > p {
-  margin: var(--ds-space-1) 0 var(--ds-space-2);
-  font-size: var(--ds-text-note);
-  line-height: var(--ds-leading-body);
-}
-
-.encounter-choice-reason { font-weight: var(--ds-weight-bold); }
-
-/* An encounter's replies floating above the window (.vn-choices, 2026-11-25): each row one pane of the window's glass,
-   its words in the window's ink (a reply that cannot be chosen: muted, its reason under its words). Nothing inside a
-   row has a glass of its own. */
-.vn-choices .encounter-choices { gap: var(--ds-space-2); margin: 0; }
-.vn-choices .encounter-choice {
-  min-height: var(--ds-press-large);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--vn-window-bg);
-  box-shadow: var(--ds-shadow);
-  color: var(--vn-text);
-}
-.vn-choices .encounter-choice :is(.text-button, p) {
-  padding: var(--ds-space-1) var(--ds-space-1);
-  border-radius: 0;
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.vn-choices .encounter-choice[data-unavailable] { color: var(--vn-muted); }
-.encounter-choice-select:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
+.choice-reason { font-weight: var(--ds-weight-bold); }

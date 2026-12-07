@@ -253,8 +253,7 @@
 }
 
 /* The options and her whisper over them float above the window, as the talk's choices do (conversation-choices.css
-   .vn-choices): the rows of a wayside quiz's replies (.encounter-choice), 10 px apart, which cannot be undone (AGENTS
-   選択肢の誤タップ防止). Her whisper (the hint, and her line after a right answer) is a bubble of the window's glass at
+   .vn-choices): the talk's choices (.choice), 10 px apart, which cannot be undone (AGENTS 選択肢の誤タップ防止). Her whisper (the hint, and her line after a right answer) is a bubble of the window's glass at
    their top left, by her small face. */
 .battle-quiz-choices { display: grid; gap: var(--ds-space-2); }
 .battle-quiz-choices .heroine-note {
@@ -271,20 +270,30 @@
 }
 .battle-quiz-choices .heroine-note-bubble--unlabeled { padding-top: var(--ds-space-2); }
 .battle-quiz-choices .heroine-note-name { color: var(--vn-muted); }
-/* Once the answer shows, only the right option stays, and the one chosen when it was wrong (QuizChoices), with their
-   marks: the one chosen when right on a right answer's ground with 「○ 正解！」, the one chosen when wrong with
-   「× 不正解」 in a missed answer's ink, and the right one after it on the right answer's ground with 「○ 正解」. The other
-   wrong ones fade and the rows close up over them (QuizChoices, QUIZ_CHOICE_LEAVE_MS). */
-.vn-choices .quiz-choice-row[data-mark="right"],
-.vn-choices .quiz-choice-row[data-mark="answer"] {
+/* Answered, the options take no press, and stay smoked glass with no chevron (no muted glass). Only the right option
+   stays, and the one chosen when it was wrong (QuizChoices), with their marks: the one chosen when right on a right
+   answer's ground with 「○ 正解！」, the one chosen when wrong with 「× 不正解」 and a missed answer's edge, and the right one
+   after it on the right answer's ground with 「○ 正解」. The other wrong ones fade and the rows close up over them
+   (QuizChoices, QUIZ_CHOICE_LEAVE_MS). */
+.quiz-choice-row > .choice:disabled {
+  background: var(--vn-choice-bg);
+  box-shadow: var(--vn-choice-shadow);
+  color: var(--ds-action-ink);
+  text-shadow: var(--ds-action-text-shadow);
+}
+.quiz-choice-row > .choice:disabled::after { content: none; }
+.quiz-choice-row:is([data-mark="right"], [data-mark="answer"]) > .choice {
   background: var(--ds-right-ground);
   box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-right-edge), var(--ds-shadow);
   color: var(--ds-right-ink);
+  text-shadow: none;
 }
-.vn-choices .quiz-choice-row[data-mark="missed"] { box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-wrong-ground), var(--ds-shadow); }
+.quiz-choice-row[data-mark="missed"] > .choice { box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-wrong-ground), var(--vn-choice-shadow); }
 /* The wrong options that do not stay (QuizChoices) leave in a column, so the gap after one closes with it. */
 .vn-choices .quiz-choices { display: flex; flex-direction: column; }
-.vn-choices .quiz-choice-row[data-leaving] { overflow: hidden; pointer-events: none; }
+/* The row is its pane's shape (the chosen one's glow round it). */
+.quiz-choice-row { border-radius: var(--ds-radius-pane); }
+.quiz-choice-row[data-leaving] { overflow: hidden; pointer-events: none; }
 .quiz-choice-mark {
   display: inline-flex;
   align-items: center;
@@ -462,7 +471,7 @@
   .battle-talk .quiz-question { margin: var(--ds-space-1) 0 0; }
   .battle-quiz-choices { gap: var(--ds-space-2); }
   .vn-choices .quiz-choices { gap: var(--ds-space-2); }
-  .vn-choices .quiz-choice-row { min-height: var(--ds-press-small); padding-block: var(--ds-space-1); }
+  .quiz-choice-row > .choice { min-height: var(--ds-press-small); padding-block: var(--ds-space-1); }
   .battle-quiz-choices .heroine-note-bubble { padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1); line-height: var(--ds-leading-body); }
   .battle-quiz-choices .heroine-note .character-face { width: var(--ds-size-4); height: var(--ds-size-4); }
 }
