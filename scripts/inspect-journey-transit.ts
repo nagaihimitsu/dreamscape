@@ -1,4 +1,4 @@
-import { transportLabel } from "../src/content/transport";
+import { WALK_MODE } from "../src/content/transport-schemas";
 import { journeyCatalogOf, loadContentSources } from "./content-sources";
 import { namedJa } from "./journey-cli";
 import { inspectJourneyTransit } from "./journey-transit";
@@ -21,11 +21,13 @@ try {
   else if (!report.cities.length) {
     console.log(`${namedJa(journey)}: 徒歩だけの旅行編です（transportModes が空なので、交通判断台帳は要りません）`);
   } else {
-    const firstCity = journey.cities[0].id;
+    // The labels from the journey's own declaration: src/content/transport reads the game's journey list, which
+    // a production build fetches and a command cannot (src/content/journey-index.ts).
+    const label = (mode: string) => [WALK_MODE, ...journey.transportModes].find((entry) => entry.id === mode)?.nameJa ?? mode;
     for (const city of report.cities) {
       const name = namedJa(journey.cities.find((entry) => entry.id === city.cityId) ?? { id: city.cityId });
       console.log(`${name}: ${city.directions}方向、判断 ${city.decisions}件${city.ready ? "" : "、特定できずの判断が残っています"}（${city.file}）`);
-      for (const line of formatTransitCounts(city.counts, (mode) => transportLabel(firstCity, mode))) console.log(`  ${line}`);
+      for (const line of formatTransitCounts(city.counts, label)) console.log(`  ${line}`);
       if (city.missingWalks.length)
         console.log(`  徒歩の経路がない方向 ${city.missingWalks.length}: ${city.missingWalks.slice(0, 3).join("、")}${city.missingWalks.length > 3 ? " ほか" : ""}`);
       if (city.walkGaps.length)
