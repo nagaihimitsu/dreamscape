@@ -3530,7 +3530,7 @@
         "cityId": "luxor",
         "placeId": "luxor_karnak",
         "category": "main",
-        "titleJa": "歩かない賭け",
+        "titleJa": "ルクソール一の案内人",
         "activityMinutes": 120,
         "admissionCost": 1200
       },
@@ -3557,7 +3557,7 @@
         "cityId": "luxor",
         "placeId": "luxor_temple",
         "category": "main",
-        "titleJa": "おうちまで",
+        "titleJa": "分かる客",
         "activityMinutes": 105,
         "admissionCost": 1000
       },

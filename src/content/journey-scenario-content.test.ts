@@ -50,13 +50,13 @@ describe("a scene of the journey's scenario that names no city", () => {
     await scenario("# at: hotel\n# priority: -1\n# on_done: item eg_cairo_taameya");
     await expect(buildContent(fixture, false)).rejects.toThrow("旅行編の場面は品物を渡せません");
     // A Cairo item left behind at the departure: not one to give away in Luxor.
-    await scenario("# at: hotel\n# priority: -1", "* [包みを渡す # option: give]\n    # give: eg_cairo_taameya eg_nabil\n    x\n* [やめる # option: keep]\n    y\n- ");
+    await scenario("# at: hotel\n# priority: -1", "* [包みを渡す # option: give]\n    # give: eg_cairo_taameya eg_cairo_hotel_manager\n    x\n* [やめる # option: keep]\n    y\n- ");
     await expect(buildContent(fixture, false)).rejects.toThrow("旅行編の場面で贈る・使う品物は、その旅行編の、旅の間持ち歩く品物");
   }, 300000);
 
   it("gives away the journey's carried item", async () => {
     await scenario("# at: hotel\n# priority: -1",
-      "* [絵はがきを渡す # option: give]\n    # give: eg_cairo_postcard_dream_stele eg_nabil\n    x\n* [やめる # option: keep]\n    y\n- ");
+      "* [舟を渡す # option: give]\n    # give: eg_cairo_up_boat eg_cairo_hotel_manager\n    x\n* [やめる # option: keep]\n    y\n- ");
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
   }, 180000);
 });
