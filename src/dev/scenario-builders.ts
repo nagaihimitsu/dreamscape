@@ -81,6 +81,8 @@ export type EpisodePlayOptions = PlayOptions;
 export interface CityPlayOptions extends EpisodePlayOptions {
   /** Called at each battle's result, before it is left. */
   onResult?: (state: GameState) => void;
+  /** Stop in free time just before the finale would start (every earlier battle played), instead of at its result. */
+  beforeFinale?: boolean;
 }
 /** Names of the player and the heroine for a new game. */
 export type Names = readonly [player: string, heroine: string];
@@ -209,6 +211,7 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
       continue;
     }
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
+    if (options.beforeFinale && episode?.kind === "city_finale") return state;
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special?.battleId ?? episode!.id);
     if (tour) {
@@ -885,6 +888,41 @@ export function startDepartInsertScene(state: GameState, sceneId: string, ticket
   for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
     if (!isSceneOpen(current) || step > MAX_STEPS)
       throw new Error(`出発の時点の場面 ${sceneId} は出発の時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
+    current = playOccasionStep(current, ticket);
+  }
+  return validateGameState(current);
+}
+
+/** A scene of a city's finale moment (`# at: finale <city>`), before or after the finale's battle. */
+export function isFinaleInsert(sceneId: string): boolean {
+  return !!sceneById(sceneId)?.at.some((at) => "finale" in at);
+}
+
+/**
+ * A scene of a city's finale moment (`# at: finale <city>`; Egypt's Luxor, where the keels are rubbed after the captain's
+ * questions, 2026-12-07), from `state` in its city: the records its own `when:` reads are set (withCondition); every earlier
+ * battle of the city is played (playCityToFinaleResult, stopped before the finale); then the finale's map event is begun as
+ * on the map, and its moment (its scenes with their first choices, the finale's battle with correct answers, its result
+ * left) is played until the scene starts.
+ */
+export function startFinaleInsertScene(state: GameState, sceneId: string, ticket: number): GameState {
+  const scene = sceneById(sceneId);
+  if (!scene || !isFinaleInsert(sceneId)) throw new Error(`${sceneId} はフィナーレの時点（# at: finale）の場面ではありません。`);
+  const needed = scene.when ? [scene.when] : [];
+  let current = needed.reduce(withCondition, state);
+  const unmet = needed.flatMap((condition) => unmetConditionLabels(current, condition));
+  if (unmet.length) throw new Error(`フィナーレの時点の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
+  current = playCityToFinaleResult(validateGameState(current), { beforeFinale: true });
+  const finale = getNextEpisode(current);
+  if (finale?.kind !== "city_finale") throw new Error(`${current.currentCityId} のフィナーレを始められませんでした。`);
+  const from = current;
+  const mode = [WALK_MODE_ID, ...getTransportModes(from.currentCityId).map((item) => item.id)]
+    .find((item) => getTravelEventAvailability(from, finale.id, item).available);
+  if (!mode) throw new Error(`フィナーレ ${finale.id} へ地図から出発できませんでした。`);
+  current = act(current, (now) => beginTravelEvent(now, finale.id, mode, now.revision, () => ticket), `フィナーレ ${finale.id} へ出発`);
+  for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
+    if (step > MAX_STEPS || !isSceneOpen(current))
+      throw new Error(`フィナーレの時点の場面 ${sceneId} はフィナーレの時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
     current = playOccasionStep(current, ticket);
   }
   return validateGameState(current);

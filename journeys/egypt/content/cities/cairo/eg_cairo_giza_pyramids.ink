@@ -467,19 +467,6 @@ effect_count: 1
 初めて来た日、見物の台の陰でまどろんだとき、なぞを出す声を聞いた気がした。
 # speaker: heroine
 今日は、何も聞こえないね
-// スカラベのお守り（単位7の eg_luxor_scarab_amulet、旅の間持ち歩く品物）を持っていれば、彼女が主人公に預ける。
-// 心臓のスカラベは、心臓が本人に不利な証言をしないように黙らせるお守り（文化 S56）。
-{ cond("item eg_luxor_scarab_amulet held"):
-    # speaker: narrator
-    彼女は首から小さなスカラベのお守りを外して、こちらの手のひらにのせた。
-    # speaker: narrator
-    ルクソールのカルナックで、彼女が自分で選んだお守りだ。
-    # speaker: heroine
-    心臓が、本人に都合の悪いことを言わないように黙らせるお守り、だったよね
-    # speaker: heroine
-    # emotion: serious
-    ……今日は、黙らせたくないから。持ってて
-}
 # speaker: narrator
 {heroine_name}は鞄から、あの絵はがきとペンを出した。
 # speaker: heroine
@@ -542,11 +529,6 @@ effect_count: 1
 あなたのことが好き。迷ったけど、ちゃんと、わたしから言いたかった
 # speaker: heroine
 書いた言葉と、言う言葉。……今日は、同じにしたかったの
-{ cond("flag eg_luxor_scarab_walked"):
-    # speaker: heroine
-    # emotion: teasing
-    カルナックで七回まわったときの願いは、まだ言わない。……叶ったかどうかは、自分で分かるから
-}
 * [「僕も、好きだ」と言う # option: me_too]
     # speaker: heroine
     # emotion: shy_deep

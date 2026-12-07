@@ -10,7 +10,8 @@
       "luxor_karnak",
       "luxor_valley_of_kings",
       "luxor_hatshepsut",
-      "luxor_deir_el_medina"
+      "luxor_deir_el_medina",
+      "luxor_station"
     ],
     "productionStatus": "complete",
     "arrivalStoryId": "eg_luxor_arrival",
@@ -94,12 +95,12 @@
         "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが地下の墓に葬られ、1922年にツタンカーメン王の墓が見つかった。",
         "heroineLinesJa": [
           {
-            "textJa": "夢の王子のお墓、次に行ったら開いてるかな。墓は逃げない、だっけ",
+            "textJa": "お墓にも、お休みの日があったね。……掘った人たちにも、休みの日はあったのかな",
             "when": {
               "episodeCompleted": "eg_luxor_main_valley_of_kings"
             }
           },
-          "夢の王子のお墓が、あの山の向こうの谷のどこかにあるんだよね"
+          "あの山の向こうの谷に、王さまたちのお墓があるんだよね。掘った人たちの村も、その近く"
         ],
         "latitude": 25.74049,
         "longitude": 32.60176,
@@ -3600,7 +3601,7 @@
       "ルクソールの夜、カイロより静かだね。馬の鈴の音だけ、遠くで鳴ってる",
       "川の向こうは、王さまたちの岸。今夜は、あっちのほうが暗いね",
       "明日、どっちの岸に行く？　決めていいなら、わたしが言うね",
-      "絵はがきの余白、まだ白いまま。でも、何か書けそうな気がしてきた"
+      "舟、今夜も枕もとに置いて寝るね。……ラシードさんが、夜中に値段を言いに来そうだから"
     ]
   },
   "travelSettings": {
@@ -5256,6 +5257,76 @@
         "claimType": "interpretation",
         "claimJa": "トロント大学のジュン・イー・ウォンは、1922〜28年の発掘の未刊の記録を見直した。トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られ、エジプト学で「deactivation」と呼ばれる扱いで、歴代の多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない。多くの像は顔がほぼ無傷。後の建材・道具としての再利用が壊れを増やした。女王が迫害を受けたことは否定せず、少なくとも一部の破壊は女王の遺したものを傷つけるためだったとする。（ニュースの要約で読んだ。論文 https://doi.org/10.15184/aqy.2025.64 は開いていない）"
       }
+    ],
+    "eg_luxor_train_upper_egypt": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Upper and Lower Egypt",
+        "url": "https://en.wikipedia.org/wiki/Upper_and_Lower_Egypt",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "上・下エジプトの呼び名は、東アフリカの高地から北の地中海へ流れるナイルの向きから来る。南が上流、北が下流。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Upper Egypt",
+        "url": "https://en.wikipedia.org/wiki/Upper_Egypt",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "アラビア語の名 Ṣaʿīd（صعيد）は「uplands（高地）」の意味で、のぼる意味の語根 صعد から来る。人の名 Saʿīd（سعيد、幸せ）とは別の語（頁の注と、Wikipedia「Saʽid」で 2026-12-07 に確かめた）。"
+      }
+    ],
+    "eg_luxor_train_sail_signs": [
+      {
+        "publisher": "Wikipedia",
+        "title": "List of Egyptian hieroglyphs",
+        "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "記号 P2（ship under sail、帆を張った船）は ḫntj「sail upstream（上流へ行く）」に、P1（帆のない舟）は ḫdj「go downstream（下流へ行く）」に使う（頁の要約で読んだ）。"
+      },
+      {
+        "publisher": "The Past（Ancient Egypt magazine）",
+        "title": "The development and construction of watercraft",
+        "url": "https://the-past.com/?p=76103",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "一年の多くの間、風は北から南へ吹く。帆を張った船の記号は南へ行くこと、帆のない舟の記号は北へ行くことを表す（要約で読んだ）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Upper and Lower Egypt",
+        "url": "https://en.wikipedia.org/wiki/Upper_and_Lower_Egypt",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "ナイルは南から北の地中海へ流れる。南が上流、北が下流。"
+      }
+    ],
+    "eg_luxor_train_cook_steamers": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Thomas Cook & Son",
+        "url": "https://en.wikipedia.org/wiki/Thomas_Cook_%26_Son",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "1884年のゴードン救援で、イギリス軍はトマス・クック社の手でナイルをさかのぼった（The British army was transported up the Nile by Thomas Cook & Son）。"
+      },
+      {
+        "publisher": "Steam Ship Sudan（Steamship Sudan Association）",
+        "title": "The day of the steamers",
+        "url": "https://www.steam-ship-sudan.com/en/journal/the-day-of-the-steamers/",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "1880年、太守がトマス・クック社に川の交通の権利をまとめて与えた。船団は1884年に軍に徴用され、傷んで戻った。"
+      },
+      {
+        "publisher": "Smithsonian Magazine",
+        "title": "How an Alcohol-Hating English Preacher Founded Global Tourism",
+        "url": "https://www.smithsonianmag.com/history/how-alcohol-hating-english-preacher-founded-global-tourism-180963016/",
+        "checkedAt": "2026-12-07",
+        "claimType": "documented_fact",
+        "claimJa": "1869年、クック社は太守から借りた蒸気船でナイルの旅を始めた。会社は英軍を上流のスーダンへ運んだ。"
+      }
     ]
   },
   "catalogs": {
@@ -5295,6 +5366,22 @@
               "eg_clue_luxor_deir_strike_papyrus"
             ]
           }
+        },
+        {
+          "id": "eg_luxor_special_b_train",
+          "reasoning": {
+            "kind": "contradiction",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "eg_clue_luxor_hazem_photos",
+              "eg_clue_luxor_day_train_ticket",
+              "eg_clue_luxor_salah_ledger",
+              "eg_clue_luxor_platform_board"
+            ],
+            "correctClueIds": [
+              "eg_clue_luxor_hazem_photos"
+            ]
+          }
         }
       ]
     },
@@ -5311,6 +5398,19 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "エジプト方言 ʔaywa。はい。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_furn",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "فرن",
+              "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D9%86",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト方言 furn。窯、炉（oven, kiln）。アラビア語では、パン屋の意味でも使う。"
             }
           ]
         }
@@ -5523,19 +5623,6 @@
           ]
         },
         {
-          "id": "eg_luxor_depart_edmund",
-          "sources": [
-            {
-              "publisher": "Griffith Institute, University of Oxford",
-              "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1922年11月26日、カーターは扉に穴を開けてろうそくで中をのぞき、カーナヴォン卿の「Can you see anything」に「Yes, it is wonderful」と答えた（元の文で確かめた。調査 ルクソール A3-1）。"
-            }
-          ]
-        },
-        {
           "id": "eg_luxor_cloth_shop_intro",
           "sources": [
             {
@@ -5549,36 +5636,15 @@
           ]
         },
         {
-          "id": "eg_luxor_valley_edmund",
+          "id": "eg_luxor_valley_rashid",
           "sources": [
             {
-              "publisher": "Wikipedia",
-              "title": "Howard Carter",
-              "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+              "publisher": "Wikivoyage",
+              "title": "Luxor",
+              "url": "https://en.wikivoyage.org/wiki/Luxor",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "1922年11月26日、カーターは墓の扉の左上に小さな穴を開け、ろうそくの明かりで中をのぞいた。"
-            },
-            {
-              "publisher": "Griffith Institute, University of Oxford",
-              "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "11月26日の日誌：カーナーヴォン卿が「Can you see anything」と聞き、カーターは「Yes, it is wonderful」と答えた。"
-            }
-          ]
-        },
-        {
-          "id": "eg_luxor_karnak_scarab_stall",
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Heart scarab",
-              "url": "https://en.wikipedia.org/wiki/Heart_scarab",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "心臓のスカラベは死者のためのお守りで、死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった。"
+              "claimJa": "東岸と西岸のあいだを、青い国営の渡し船が結ぶ（外国人 LE20、2025年10月の時点）。タクシーにメーターはなく、西岸への往復はおよそ LE200（要約で読んだ）。ラシードの「片道二百ポンドだそうだ」は人から聞いた値で、ゲームのタクシー代（transit の推定）に合わせた。"
             }
           ]
         }
@@ -5602,6 +5668,10 @@
         {
           "id": "luxor_deir_el_medina",
           "nameEn": "Deir el-Medina"
+        },
+        {
+          "id": "luxor_station",
+          "nameEn": "Luxor Station"
         }
       ],
       "clues": [
@@ -5920,6 +5990,102 @@
               "checkedAt": "2026-11-30",
               "claimType": "interpretation",
               "claimJa": "仕事場の書記が、職人の休みを毎日、小さなかけらに書き留めていたらしい（原文「A scribe at the worksite most likely jotted down the worker’s absence on smaller fragments on a daily basis」）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_hazem_photos",
+          "factId": "eg_fact_luxor_hazem_photos",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Seat61",
+              "title": "Train travel in Egypt",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソールとカイロのあいだを、夜行の寝台列車と座席の列車が走る（写真・切符・帳面・案内板と人物は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "北行きの夜のホームの資料（物語の上の物）",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ハーゼムの写真・昼の列車の切符・サラーハの帳面・案内板の遅れの札は、物語の上の架空の資料。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_day_train_ticket",
+          "factId": "eg_fact_luxor_day_train_ticket",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Seat61",
+              "title": "Train travel in Egypt",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソールとカイロのあいだを、夜行の寝台列車と座席の列車が走る（写真・切符・帳面・案内板と人物は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "北行きの夜のホームの資料（物語の上の物）",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ハーゼムの写真・昼の列車の切符・サラーハの帳面・案内板の遅れの札は、物語の上の架空の資料。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_salah_ledger",
+          "factId": "eg_fact_luxor_salah_ledger",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Seat61",
+              "title": "Train travel in Egypt",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソールとカイロのあいだを、夜行の寝台列車と座席の列車が走る（写真・切符・帳面・案内板と人物は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "北行きの夜のホームの資料（物語の上の物）",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ハーゼムの写真・昼の列車の切符・サラーハの帳面・案内板の遅れの札は、物語の上の架空の資料。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_platform_board",
+          "factId": "eg_fact_luxor_platform_board",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Seat61",
+              "title": "Train travel in Egypt",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソールとカイロのあいだを、夜行の寝台列車と座席の列車が走る（写真・切符・帳面・案内板と人物は架空）。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "北行きの夜のホームの資料（物語の上の物）",
+              "url": "https://www.seat61.com/Egypt.htm",
+              "checkedAt": "2026-12-07",
+              "claimType": "hypothesis",
+              "claimJa": "ハーゼムの写真・昼の列車の切符・サラーハの帳面・案内板の遅れの札は、物語の上の架空の資料。"
             }
           ]
         }

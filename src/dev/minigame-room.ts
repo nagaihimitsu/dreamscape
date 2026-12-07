@@ -7,7 +7,7 @@ import { applyPlayerAction, listPlayerActions, playerActionChange } from "../dom
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { debugEpisodes, withDebugEpisodes } from "./debug-edits";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isArrivalInsert, isDepartInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
+import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import type { Condition } from "../content/condition-schemas";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
@@ -43,6 +43,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
   if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   if (isDepartInsert(entry.id)) return `${use.sceneId}：都市を発つ時点の場面です。地図の「出発」で流れます`;
+  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの時点の場面です。フィナーレを遊ぶと流れます`;
   const main = entry.main;
   const target = !main ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
@@ -147,9 +148,10 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
  * 場面の確認's defaults for the relationship); for a scene of a city's arrival (`# at: arrive …`), through that arrival as a
  * new game reaches it (startArrivalInsertScene); for a scene of a city's departure (`# at: depart …`), through 「出発」 from
- * the city's start (startDepartInsertScene); or why it cannot (a message).
+ * the city's start (startDepartInsertScene); for a scene of a city's finale (`# at: finale …`), through the finale played
+ * from the city's start (startFinaleInsertScene); or why it cannot (a message).
  */
-export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop" | "arrive" | "depart"; settings: DebugSettings; sceneId: string };
+export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop" | "arrive" | "depart" | "finale"; settings: DebugSettings; sceneId: string };
 
 export function miniGameUseOpening(use: MiniGameUse): MiniGameUseOpening | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
@@ -157,6 +159,7 @@ export function miniGameUseOpening(use: MiniGameUse): MiniGameUseOpening | strin
   if (entry && isHotelInsert(entry.id)) return { kind: "hotel", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   if (entry && isArrivalInsert(entry.id)) return { kind: "arrive", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   if (entry && isDepartInsert(entry.id)) return { kind: "depart", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
+  if (entry && isFinaleInsert(entry.id)) return { kind: "finale", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   const launch = miniGameUseLaunch(use);
   return typeof launch === "string" ? launch : { kind: "debug", settings: launch };
 }
@@ -249,6 +252,9 @@ export function miniGameUseStates(opening: MiniGameUseOpening, roll: DebugSettin
   // A scene of the departure moment: 「出発」 from the city's start (a city left only once cleared is cleared first).
   if (opening.kind === "depart")
     return [startDepartInsertScene(withRelationship(debugCityState(settings.cityId ?? "", "initial"), settings), opening.sceneId, rollTickets[roll])];
+  // A scene of the finale moment: the city's earlier battles played from its start, then the finale until the scene starts.
+  if (opening.kind === "finale")
+    return [startFinaleInsertScene(withRelationship(debugCityState(settings.cityId ?? "", "initial"), settings), opening.sceneId, rollTickets[roll])];
   const base = withRelationship(debugCityState(settings.cityId ?? "", "completed"), settings);
   if (opening.kind === "shop") return [startShopScene(base, opening.sceneId, rollTickets[roll])];
   return hotelInsertBranches(opening.sceneId).flatMap((conds, index) => {

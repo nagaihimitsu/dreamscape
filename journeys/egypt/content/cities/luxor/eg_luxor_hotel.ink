@@ -1,119 +1,159 @@
 INCLUDE modules.ink
 -> DONE
 
-// ルクソールの宿の場所のファイル：到着・2回目からの到着・宿の朝・エピローグ（2026-11-29、単位7a）。
+// ルクソールの宿の場所のファイル：到着・2回目からの到着・宿の朝・エピローグ（2026-12-07、作り直し「上り舟と下り舟」の段2）。
 // 出発（北行きの寝台列車）は eg_luxor_depart.ink、フィナーレは eg_luxor_temple.ink。
-// 筋の決まり（設計 1章）：ルクソールの場面は、カイロで何を見たかに頼らない。絵はがき（夢の碑文）は
-// カイロ到着で必ず手に入るので、ここでは地の文で見せるだけにする（品物の札は単位1の登録の後で足せる）。
+// 筋の決まり（SCENE_PLAN.md 2章）：ルクソールに着くのは、いつも手紙の読み2（「上りと下り／二つそろえて」）の後。
+// 舟は彼女の上着の内ポケットにある（手紙と一緒。南行きの寝台で、そこにしまった）。
 
 // 到着。cities/luxor/luxor.data.json の city の arrivalStoryId がこの knot を指す。初めて着いたときだけ流れる（行き来の2回目からは流れない）。
-// 意図：夜行列車を降りた朝。御者ユースフの「馬の名前はカーター」で彼女が笑い、乗せたがる彼に「歩きたい」と自分で言う。
-// ルクソールの軸（東は生きる人の岸、西は死者の岸）と、「谷へは渡し船で西へ」「入れる墓はその日の掲示しだい」をここで渡す。
-// フィナーレ（ルクソール神殿「おうちまで」）の前振りを二つ置く：ユースフの姉は神殿で働いていて説明が長いこと、
-// 「そのうち、うちで母さんの鳩を」という誘い（彼女の「そのうちね」を、ユースフは約束として覚えている）。
-// 「今日だけ、ただ」は、彼が思いこみで先に走る癖の前振り。
+// 意図（設計 6章）：朝の河岸。マフムード船長のファルーカの日よけの縁に、帆を下ろした舟が二艘（下り4・下り5）。
+// 「北へ帰る舟は縁起がいい」。売る気はない。舟の話は、町の話が分かる客にだけする（フィナーレの5問の前振り）。
+// 夕方は神殿の前の岸にいる、と言わせて、フィナーレの場所を渡す。東の岸は生きる人の岸、西の岸は墓の岸、谷へは渡し船で西へ、もここで渡す。
+// 彼女は自分の舟を見せない（出しかけて、やめる）。ハーンの帳面を手がかり帳に持っていれば、船長がその「ルクソールの船長」だと気づく。
 === eg_luxor_arrival ===
 # scene: arrival
-# person: eg_yusuf
+# person: eg_captain_mahmoud
 # background: eg_bg_luxor_station
 # speaker: narrator
-朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。駅前に、馬車が何台も並んでいる。
-# speaker: eg_yusuf
+朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。一晩じゅう揺れていた足もとが、まだ少し揺れている。
+# speaker: heroine
+# emotion: smile
+着いた。……ルクソール
+# speaker: narrator
+{heroine_name}は上着の胸もとに手を当てた。内ポケットに、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
+# speaker: heroine
+宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
+# background: eg_bg_luxor_hotel
+# speaker: narrator
+川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かに見えた。岸に、帆を畳んだ小舟が何艘もつないである。
+# speaker: narrator
+{heroine_name}の足が、一艘の前で止まった。
+# speaker: heroine
+# emotion: surprised
+……ねえ。あれ
+# speaker: narrator
+船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
+# speaker: heroine
+帆を下ろした舟。……二艘
+# speaker: narrator
+彼女は上着の内ポケットに手を入れかけて、やめた。代わりに、上着の上から、そっと押さえた。
+# speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
-サバーフ・イル＝ヘール！　宿まで？　乗って乗って
-# speaker: eg_yusuf
-# unnamed
-馬の名前はカーター。ツタンカーメンの墓を掘り当てた、あのカーター。よく掘ります、砂を
-# speaker: heroine
-# reaction: heroine,happy,music
-ふふっ……カーターって。その名前だから、掘るようになっちゃったんじゃない？
+サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
+    # local_word: eg_cairo_word_sabah_el_nour
     # emotion: smile
-    あ、それ、カイロで教わった。……サバーフ・インヌール
-    # speaker: eg_yusuf
+    サバーフ・インヌール。……カイロの、パン屋さんに教わったんです
+    # speaker: eg_captain_mahmoud
     # unnamed
-    おっ、知ってる人だ。笑って、返事もできる人は、乗る決まり
+    いい先生だ。朝の言葉は、朝の仕事の人に習うのがいちばんだ
 - else:
-    # speaker: eg_yusuf
+    # speaker: heroine
+    # emotion: smile
+    お、おはようございます
+    # speaker: eg_captain_mahmoud
     # unnamed
     # local_word: eg_cairo_word_sabah_el_nour
-    笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
-    # speaker: heroine
-    サバーフ・インヌール
+    返事は「サバーフ・インヌール」。光の朝を、だ。覚えておきな。この町じゃ、朝がいちばん長い
 }
 # speaker: heroine
-……でも、地図だと、宿はすぐそこですよね
-# speaker: heroine
-わたし、歩きたいな。一晩、列車に揺られてたから
-# speaker: eg_yusuf
+あの……屋根の舟、かわいいですね
+# speaker: eg_captain_mahmoud
 # cutin: name
-ユースフ。歩く客からは、お金を取らない主義なんだ。……今日だけね
+マフムード。この船の船長だ。……かわいいだけじゃない。縁起がいいんだ
+# speaker: eg_captain_mahmoud
+帆を下ろした舟は、北へ帰る舟だ。この川は、南から北へ流れてる。帆を畳んでも、川が北へ運んでくれる
+# speaker: eg_captain_mahmoud
+行きは風に頼め。帰りは川に頼め。人間に頼るのは、そのあとだ
+# speaker: heroine
+# emotion: teasing
+人間は、いちばん最後なんですね
+# speaker: eg_captain_mahmoud
+いちばん当てにならないからね。船頭は、毎日、北から帰ってこなきゃならない。だから、北へ帰る舟を二艘だ
+# speaker: heroine
+どこで、見つけたんですか
+# speaker: eg_captain_mahmoud
+先月、カイロのハーン・ハリーリの露店で。……主が、十二艘で一式だから一式で買え、と、うるさかった。二艘でいい、と言って、二艘だけ
+{ cond("clue eg_clue_cairo_adly_ledger"):
+    # speaker: narrator
+    {heroine_name}が、こちらにだけ聞こえる声で言った。
+    # speaker: heroine
+    # emotion: surprised
+    ……帳面の、ルクソールの船長さんだ
+}
+# speaker: heroine
+その舟……譲ってもらえたりは、しませんか
+# speaker: eg_captain_mahmoud
+売らない
 # speaker: narrator
-ユースフは馬の手綱を引いたまま、二人と並んで、川沿いの道を歩きだした。
-# speaker: eg_yusuf
-こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓ばかり。死んだ人の岸だよ
-# speaker: eg_yusuf
-町の真ん中の神殿には、姉さんがいる。神殿の係。……会ったら気をつけて。説明が、長いから
+答えは、早かった。
+# speaker: eg_captain_mahmoud
+帰り道を売る船頭が、どこにいる。……それに、舟の話は、誰にでもはしない
+# speaker: eg_captain_mahmoud
+この町の話が分かる客にだけ、ゆっくりする。神殿の話でも、川の話でも。客を退屈させないのが、船長の仕事だからね
+# speaker: heroine
+# emotion: serious
+分かる客に、なれたら。……もう一度、来てもいいですか
+# speaker: eg_captain_mahmoud
+夕方は、たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
+# speaker: eg_captain_mahmoud
+こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
 # speaker: narrator
-{heroine_name}が鞄から、カイロの宿でもらった絵はがきを出して、ユースフに見せた。
-# speaker: narrator
-# term: eg_term_dream_stele
-表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。
-# speaker: narrator
-夢を見た王子のお墓を探している、と{heroine_name}が言った。
-# speaker: eg_yusuf
-夢の王さまの墓？　なら谷だ。渡し船で西へ渡って、そのまた奥。……中に入れるかは、その日の掲示しだい
+宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
 # speaker: heroine
 # emotion: smile
-その日しだい、か。……入れるといいな。続きの手がかり、谷にあるかもしれないし
-# speaker: eg_yusuf
-宿はそこの角。次は乗ってよ。カーターが泣くから
-# speaker: eg_yusuf
-それと、そのうち、うちで食べてってよ。母さんの鳩の詰め物。……本気だよ。僕はいつも本気
+上りと下り、二つそろえて。……片割れ、ほんとに、ここにいた
 # speaker: heroine
-# emotion: smile
-ふふ。そのうちね
+# emotion: teasing
+ハーゼムさんたち、今ごろ、昼の列車の切符を買ってるころかな。……先に、見つけちゃった
 -> END
 
-// 【到着】行き来で、2回目にルクソールへ着いた朝（到着の会話は初めてのときだけなので、ここで迎える）。
+// 【到着】行き来で、2回目からルクソールに着いた朝（到着の会話は初めてのときだけなので、ここで迎える）。短く。
 // 一度ルクソールを発った後（eg_luxor_depart_first を見た後）の、次の到着で一度だけ流れる。
-// 彼女が先に立って歩く（道を覚えている）のが、初めの朝との違い。
-// ルクソールのフィナーレの後なら、ユースフが「おうち」の取り違えを笑い話にする。
+// ルクソールのフィナーレ（竜骨の字）の後なら、船長が「窯」の続きを聞く。カイロで読み3を見ていれば、彼女は答えを言い切らずに笑う。
 === eg_luxor_arrive_again ===
 # scene: talk
 # at: arrive luxor
 # priority: -1
 # when: seen eg_luxor_depart_first
-# person: eg_yusuf
+# person: eg_captain_mahmoud
 # sources: none
-# background: eg_bg_luxor_station
+# background: eg_bg_luxor_hotel
 # speaker: narrator
-朝のルクソール駅。馬車の列のいちばん手前で、御者が帽子を持ち上げた。見覚えのある顔だ。
-# speaker: eg_yusuf
-おかえり！　カーターが覚えてたよ。……うそ。覚えてたのは僕
-{ cond("city luxor"):
-    # speaker: eg_yusuf
-    母さんが、また鳩を詰めたいって。……今度は、「おうち」がどっちのおうちか、ちゃんと聞いてから呼ぶよ
+朝の川沿いの道。見覚えのある日よけの屋根の船が、岸につないであった。
+# speaker: eg_captain_mahmoud
+帰ってきたな。北へ帰った舟は、また南へ来る。縁起がいいのは、行ったり来たりするからだ
+{
+- cond("flag eg_letter_read_3"):
+    # speaker: eg_captain_mahmoud
+    竜骨の字の窯。何を焼く窯か、分かったかい
     # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    ……あれは、わたしの言い方も悪かったから
-    # speaker: eg_yusuf
-    で、今日も歩く？　だと思った
+    # emotion: teasing
+    分かりました。……毎朝、焼いてる窯です
+    # speaker: eg_captain_mahmoud
+    毎朝？　……なら、うまい窯だ
+- cond("city luxor"):
+    # speaker: eg_captain_mahmoud
+    竜骨の字の窯。何を焼く窯か、分かったかい
+    # speaker: heroine
+    # emotion: serious
+    まだです。……でも、答えは、カイロのほうにある気がするんです
 - else:
-    # speaker: eg_yusuf
-    今度こそ乗る？　……歩く？　だと思った
+    # speaker: heroine
+    # emotion: smile
+    ただいま、です。夕方、また神殿の前の岸に行きますね
+    # speaker: eg_captain_mahmoud
+    来な。屋根の二艘も、待ってる
 }
-# speaker: heroine
-# emotion: teasing
-うん、歩く。今日は、わたしが先を歩くね。宿までの道、もう覚えてるから
-# speaker: narrator
-{heroine_name}は振り返らずに角を曲がった。ユースフが、手綱を持ったまま笑っていた。
 -> END
 
 // 【宿・起きた後】ルクソールの宿で初めて眠った翌朝（一度だけ）。
-// 屋上から西岸の山を見る。夢の碑文の続きが気になっている彼女。王家の谷の後なら、谷の上の峰を探す
+// 屋上の朝食。ルクソールのパンには、焼き印がない（物語の上の設定。実在の店の話にしない：設計 15章）。
+// カイロの宿でサイードのパン（eg_cairo_bread_1）を見ていなければ、印の一言を出さない（SCENE_PLAN 7章）。
+// 西の岸が墓の岸なのは、日の沈む方だから（出典は scenes/catalog.json）。王家の谷の後なら、谷の上の峰を探す
 // （宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
 === eg_luxor_hotel_first_morning ===
 # scene: talk
@@ -121,19 +161,32 @@ INCLUDE modules.ink
 # priority: +1
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-宿の屋上に上がると、川の向こうに、草木のない茶色の山並みが続いていた。西の岸だ。
+宿の屋上で、朝ごはんになった。川の向こうに、草木のない茶色の山並みが続いている。西の岸だ。
 # speaker: heroine
-# emotion: smile
-サバーフ・イル＝ヘール。……覚えたら、使いたくなっちゃって。返事は？
-* [「サバーフ・インヌール」 # option: answer_light]
+日が沈むほうに、お墓。……昔の人は、毎晩、お日さまが向こうの岸へ帰っていくのを見てたんだね
+# speaker: narrator
+籠に、平たく丸いパンが積んであった。{heroine_name}は一枚取って、表を見て、裏を見て、また表に返した。
+{ cond("seen eg_cairo_bread_1"):
     # speaker: heroine
-    # reaction: heroine,happy,music
-    光の朝を。……ふふ、ちゃんと覚えてた。えらい
-* [「おはよう」と日本語で返す # option: answer_plain]
+    # emotion: surprised
+    ……印が、ない
     # speaker: heroine
-    # emotion: teasing
-    もう。せっかく練習したのに。……光の朝を、って返すんだよ
--
+    カイロのパンには、毎朝、目の印があったよね。舳先の目
+    # speaker: heroine
+    # emotion: serious
+    パンって、どれにも何か押してあるものだと思ってた。……あれは、サイードさんのパンだけなんだ
+    # speaker: narrator
+    彼女は印のないパンを半分にちぎって、片方をこちらの皿に置いた。
+    # speaker: heroine
+    # emotion: smile
+    おいしいよ。……おいしいけど、ちょっとだけ、さみしい
+- else:
+    # speaker: heroine
+    # emotion: happy
+    いただきます。……ふくらんでる。中、空っぽだ
+    # speaker: narrator
+    彼女はパンを半分にちぎって、片方をこちらの皿に置いた。
+}
 # speaker: heroine
 向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに
 { cond("episode eg_luxor_main_valley_of_kings"):
@@ -141,132 +194,118 @@ INCLUDE modules.ink
     谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも
 - else:
     # speaker: heroine
-    あの山の奥に、谷があるんだよね。夢の王子の、お墓がある谷
+    あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ
 }
-# speaker: narrator
-{heroine_name}は手すりにもたれて、しばらく西の岸を見ていた。
 -> END
 
-// エピローグ。progression/journey.json のルクソールのフィナーレの epilogueStoryId がこの knot を指す。
-// 題「おうちの鳩」。フィナーレ（ルクソール神殿「おうちまで」）の続き。ユースフの家の戸口から、夕食の後の馬車の帰り道まで。
-// ルクソールを閉じるだけで、旅は続く（カイロのエピローグで旅が終わる）。北行きの列車はこの後の出発の時点。
-// 2026-11-30 の4回目の書き直しで、祖母ザイナブの見送りと渡し船の夕日を捨て、新しい神殿の結末に合わせて書き直した。
-// - 戸口で靴を脱ぎ、手みやげの焼き菓子を渡す（家に招かれたときの作法：文化 S59）。鳩の詰め物は客をもてなす日の料理（文化 S41）。
-// - 神殿で彼女がザイナブを遅らせた道（フラグ eg_luxor_temple_stayed）：彼女は戸口で、ユースフの母に自分から謝る。代償の続き。
-//   ザイナブが待つ間に説明した道（eg_luxor_temple_lectured）では、ザイナブも一緒に謝る。
-//   遅らせなかった道：母は娘が時間どおりに帰ったことに驚く。代わりに、帰りの馬車で、彼女が主人公にだけ「言えばよかった」と言う。
-// - ザイナブは見張りと言って、帰りの馬車に乗ってくる（弟がまた別の「おうち」へ連れていかないように）。説明は、弟に止められる。
-// - 主題は台詞で言い切らない。絵はがきの続きは「うちの神殿の壁にはない」とザイナブが言うだけ。
-// - 終わりは、カーターが言われる前に宿の前で止まる所（人が仕事に戻る背中で終えない）。
+// エピローグ。ルクソールのフィナーレ（eg_luxor_temple.ink の ::: episode eg_luxor_finale）の epilogue_story がこの knot を指す。
+// 題「窯、と聞こえましたが」。フィナーレの後の竜骨の場面（eg_luxor_finale_keel）の続き。夜の宿の屋上。
+// - 竜骨の写しを手帳に挟む。字は「フルン」（窯）。何を焼く窯かは、まだ分からない（読み3はカイロの宿）。
+// - ハーゼムが「金は窯にある！」と騒ぐ。そこへ、サラーハが礼儀正しく現れる。カイロから追ってきていた。「切符は、わたしは寝台で来ました」。
+//   帳面に書く。彼女の舟には手を出さない（借りたのはハーゼム。決まりは守る）。明日の夜の北行きに、同じく寝台で乗る。
+// - ラシードは神殿から宿まで歩いて帰ると言い張り、足を痛めた（北行きの寝台の前振り）。
+// - 下り舟を持っていれば、二艘を並べる。終わりは関係の段階で一言変える。旅は続く（カイロのエピローグで旅が終わる）。
 === eg_luxor_epilogue ===
 # scene: epilogue
-# person: eg_yusuf
-# background: eg_bg_luxor_temple
-# speaker: narrator
-神殿の裏の路地を少し入った家の戸口で、ユースフの母が待っていた。前かけの端で、手を拭いている。
-# speaker: narrator
-戸口の内側に、靴が何足も並んでいた。{heroine_name}は、角の店で選んだ焼き菓子の箱を両手で持ったまま、片足ずつ、急いで靴を脱いだ。
-{ cond("flag eg_luxor_temple_stayed"):
-    # speaker: heroine
-    # emotion: serious
-    遅くなって、ごめんなさい。ザイナブさんが遅れたのは、わたしが神殿で、あと少しって頼んだからです
-    # speaker: narrator
-    母は、娘の顔を見て、息子の顔を見て、最後に彼女の顔を見た。
-    { cond("flag eg_luxor_temple_lectured"):
-        # speaker: eg_zaynab
-        わたしも。神の誕生の壁を、端から端まで説明した
-        # speaker: eg_luxor_yusuf_mother
-        ……端から端まで。おかげで、鳩も端から端まで詰め終わったよ
-    }
-    # speaker: eg_luxor_yusuf_mother
-    ……鳩は、待てる。待てないのは、ユースフだけだよ
-    # speaker: eg_yusuf
-    なんで僕？
-    # speaker: eg_zaynab
-    今日、二回目
-- else:
-    # speaker: eg_luxor_yusuf_mother
-    ザイナブが、ちゃんとした時間に帰ってきた。……あんたたち、神殿で何をしたの
-    # speaker: heroine
-    # emotion: teasing
-    説明を、させなかっただけです
-    # speaker: eg_zaynab
-    こらえたの。何回も
-}
-# speaker: narrator
-{heroine_name}が箱を差し出すと、母はその場でふたを開けて、一つ口に入れた。
-# speaker: eg_luxor_yusuf_mother
-手みやげ、持ってきたね
-# speaker: eg_zaynab
-……賭けなくて、よかった
-# speaker: narrator
-鳩の中には、米がぎっしり詰まっていた。シナモンの匂いがする。お客さんをもてなす日の料理だと、ザイナブが言った。説明は、それだけで止まった。
-# speaker: narrator
-ユースフがいちばん早く食べ終わり、母がいちばん多く皿に足し、{heroine_name}は三回、もう入りません、と言った。三回とも、聞いてもらえなかった。
+# person: eg_hazem
+# person: eg_salah
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-帰りは、約束どおり馬車だった。夜の川沿いの道を、カーターがゆっくり歩く。後ろの座席に、二人と、ザイナブ。
-# speaker: eg_zaynab
-見張り。弟が、また別の「おうち」に連れていかないように
-# speaker: eg_yusuf
-信用ないなあ
-{ cond("item eg_luxor_boat_model held"):
-    # speaker: narrator
-    # item_out: eg_luxor_boat_model
-    {heroine_name}は、膝の上の木の舟を、落とさないように両手で包んでいた。
-}
-# speaker: eg_zaynab
-神殿で、絵はがきを見てたでしょ。あの続き、うちの神殿の壁にはないよ。毎日見てるから、確か
+夜の宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
+# speaker: narrator
+# item_show: eg_luxor_keel_rubbing
+{heroine_name}は手帳を開いて、鉛筆でこすった二枚の紙を、重ねたまま、そっと挟んだ。
 # speaker: heroine
 # emotion: serious
-……うん。壁じゃない所に、あるのかも
+フルン。……窯
+# speaker: heroine
+何を焼く窯なんだろう。お皿？　れんが？　それとも……
 # speaker: narrator
-川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
-# speaker: heroine
-向こうの岸、真っ暗だね。……王さまたちの、お墓の岸だから？
-# speaker: eg_yusuf
-電気が少ないだけ
-# speaker: heroine
-# reaction: heroine,happy,music
-ふふっ。……そっか。それだけか
-# speaker: eg_zaynab
-それだけじゃない。あっちの岸はね、古い時代の人たちが、日の沈むほうを——
-# speaker: eg_yusuf
-姉さん
-# speaker: eg_zaynab
-……しない
-{ cond("flag eg_luxor_temple_stayed"):
+言いかけて、彼女は口を閉じた。考えていることを、まだ言葉にしたくない顔だった。
+{ cond("item eg_luxor_down_boat held"):
+    # speaker: narrator
+    # item_show: eg_luxor_down_boat
+    テーブルの上に、白い帆の舟と、帆を下ろした舟が、並んでいる。舳先の目が、同じ向きを見ていた。
     # speaker: heroine
-    # quiet: line
-    謝るの、こわかった。……でも、あの部屋に残ったのは、後悔してないよ
-- else:
-    # speaker: heroine
-    # quiet: line
-    ……あの部屋、もう少しいたかったな。言えばよかった
-    # speaker: heroine
-    # emotion: worried
-    ザイナブさんの顔を見たら、言えなかったの。……いつもの、わたしだった
+    # emotion: smile
+    並べると、ほんとに一組だね。……行く舟と、帰る舟
 }
+# speaker: eg_hazem
+# se: footsteps_run
+窯だよ！
+# speaker: narrator
+階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
+# speaker: eg_hazem
+金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。……で、どこの窯？
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+それを、今、考えてたんです
+# speaker: eg_hazem
+ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた。今、下で、足を水につけて怒ってる
+# speaker: heroine
+# emotion: worried
+……大丈夫なのかな
+# speaker: eg_hazem
+本人いわく、タクシー代を払うよりは大丈夫だって
+# speaker: eg_salah
+こんばんは。ハーゼム様
+# speaker: narrator
+ハーゼムが、動かなくなった。
+# speaker: narrator
+屋上の入口に、背広の男が立っていた。この暑さに、上着のボタンを一番上まで留めている。胸に、分厚い帳面を抱えていた。
+# speaker: eg_salah
+# cutin: name
+サラーハです。カイロからまいりました
+# speaker: eg_hazem
+……どうやって。昼の列車には、いなかった
+# speaker: eg_salah
+切符は、わたしは寝台で来ました。眠らずに追いかける方とは、着く顔が違います
+# speaker: narrator
+サラーハは帳面を開き、細い鉛筆で何か書きつけた。
+# speaker: eg_salah
+窯、と聞こえましたが
+# speaker: eg_hazem
+聞こえてない！
+# speaker: eg_salah
+では、聞こえなかったことにいたします。帳面には、書いておきますが
+# speaker: narrator
+サラーハの目が、テーブルの上へ行った。{heroine_name}が、舟の上に手をかぶせた。
+# speaker: heroine
+# emotion: serious
+これは、わたしの舟です
+# speaker: eg_salah
+承知しております。お金を借りたのは、ハーゼム様です。お嬢様の舟には、手を出しません。……決まりですから
+# speaker: eg_salah
+借りたものは返す。それだけのことです。ハーゼム様が北へ戻る夜に、わたしも乗ります。寝台で
+# speaker: narrator
+サラーハは小さく頭を下げて、階段を下りていった。足音まで、規則正しかった。
+# speaker: eg_hazem
+……ぼくは、もう寝る。窯の夢を見る
+# speaker: narrator
+ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
+# speaker: heroine
+追いかけてくる人まで、ちゃんとしてるんだね。この旅
+# speaker: heroine
+# emotion: smile
+怖い人のはずなのに、ちょっとだけ、感心しちゃった
 {
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
-    ねえ。カイロに戻ったら、行きたい所があるの。ギザの……ううん、まだ内緒
+    ねえ。カイロに戻ったら、もう一回、川に出たいな。今度は、わたしから誘うから
     # speaker: heroine
     # emotion: teasing
-    着くまで、言わない。今度は、わたしが案内する番だから
+    どこの川かは、着くまで内緒。……ナイルしかないけど
 - romance_stage == 2:
     # speaker: heroine
-    最初の朝、馬車に乗らなかったでしょ。……最後に乗るほうが、ずっとよかった
+    船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
     # speaker: heroine
-    # emotion: smile
-    歩きたいって言ったのも、乗りたいって言ったのも、どっちも、言ってみてよかった
+    # emotion: shy
+    ……舟の話だよ？
 - else:
     # speaker: heroine
-    カイロに戻ったら、あの余白のこと、ちゃんと考える。……時間、ちょっとちょうだいね
+    カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね
 }
 # speaker: narrator
-宿の前で、カーターが、言われる前に止まった。
-# speaker: eg_yusuf
-ほら。ここも、もう覚えた
+手帳を閉じると、二枚の紙が、中で小さく鳴った。
 -> END

@@ -1198,74 +1198,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど
 -> END
 
-// 【カイロへ戻った朝・仲直り】北行きの列車で言い合いになったとき（ルクソールの担当の eg_luxor_depart.ink が eg_luxor_train_quarrel を立てる）。
-// 設計では eg_luxor_depart.ink に書く場面だが、カイロの単位で書くことになった（2026-11-29）ので、カイロの差し込みのこのファイルに置いた。
-// 時点：到着（arrive cairo）の負の数。行き来で戻ったときも流れる（初めての到着の会話は流れない）。一度だけ。
-// 仲直りは彼女から（バイブル 10「仲直り」：何が起きたかを互いに理解し、次の行動を変える。謝る側にも許す側にも、彼女の意思がある）。
-// 言い合いの中身は2通り：主人公が「いい話になるなら」と作家に書かせようとした（eg_luxor_let_edmund_write）か、
-// 主人公が彼女の代わりに断った（フラグなし。バイブル 06「本人に確認せず善意で進められること」）。どちらも「言ったことは取り消さない」。
-// 北行きの寝台はギザ駅か上エジプト駅に朝早く着く（Seat61 の時刻表。台詞では時刻を言わない）。シャイは駅の売店の物（架空の描写）。
-=== eg_cairo_return_makeup ===
-# scene: talk
-# at: arrive cairo
-# priority: -2
-# when: flag eg_luxor_train_quarrel
-# sources: none
-# background: eg_bg_cairo_station
-# speaker: narrator
-北行きの列車が、朝のカイロに着いた。
-# speaker: narrator
-改札を出たところで、{heroine_name}が先に立ち止まった。
-# speaker: narrator
-昨日、ルクソールのホームで、作家のエドマンドに返事をしてから、ほとんど口をきいていない。
-# speaker: narrator
-彼女は駅の売店へ歩いていって、湯気の立つグラスを二つ持って戻ってきた。
-# speaker: heroine
-# local_word: eg_cairo_word_shai
-シャイ。……一つ、あげる
-# speaker: heroine
-# emotion: serious
-昨日は、黙りこんじゃって、ごめん
-# speaker: heroine
-でも、言ったことは取り消さない
-{ cond("flag eg_luxor_let_edmund_write"):
-    # speaker: heroine
-    絵はがきの続きを、わたしより先に、誰かに渡されるのは嫌だった
-    # speaker: heroine
-    いい話になるかどうかは、わたしが書いてから、わたしが決めたい
-- else:
-    # speaker: heroine
-    断ってくれたのは、うれしかった。それは、本当
-    # speaker: heroine
-    わたしの話なんだから。わたしの口で、断りたかった
-}
-* [「先に、聞けばよかった」 # option: should_have_asked]
-    # rel: trust +1
-    # speaker: heroine
-    # emotion: smile
-    うん。次は、聞いて。わたしも、聞かれる前に言うようにするから
-* [「言ってくれて、よかった」 # option: glad_you_said]
-    # rel: affection +1
-    # speaker: heroine
-    # reaction: heroine,surprised,question
-    ……怒られると思ってた
-    # speaker: heroine
-    # emotion: smile
-    そっか。言って、よかったんだ
-* [黙って、シャイを受け取る # option: take_the_shai]
-    # rel: spark +1
-    # speaker: narrator
-    グラスは熱くて、持つ指の先が少し痛かった。
-    # speaker: heroine
-    # reaction: heroine,teasing,music
-    熱いでしょ。仲直りのお茶なんだから、冷めるまで、ちゃんと待ってて
--
-# speaker: heroine
-# emotion: smile
-ねえ。今日行きたい所、昨日の夜のうちに決めておいたの。……聞いてくれる？
--> END
-
-// 【カイロへ戻った朝・ふつう】ルクソールから初めて戻った朝（言い合いがなかったとき）。一度だけ。
+// 【カイロへ戻った朝】ルクソールから初めて戻った朝。一度だけ（段3で書き直す）。
 // 「谷に続きはあったか」を、ルクソールで何を終えたかで書き分ける（どれも偽でも成り立つ）。
 // 王家の谷の場面（ルクソールの担当）では、谷に続きはなかった、と彼女が気づく。ルクソール神殿のフィナーレでは、続きは自分が書くものかもしれない、と考えはじめる。
 // その気づきを先回りして言わないよう、言い方をぼかした。
@@ -1275,7 +1208,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # at: arrive cairo
 # priority: -1
 # when: seen eg_cairo_depart_first
-# when: not flag eg_luxor_train_quarrel
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator

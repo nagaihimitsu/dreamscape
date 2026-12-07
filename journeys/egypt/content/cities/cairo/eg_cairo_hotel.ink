@@ -720,33 +720,11 @@ INCLUDE modules.ink
 # speaker: eg_nabil
 それがよろしい。はがきは、ふさわしい方の所へ行きました
 {
-- cond("item eg_luxor_boat_model held"):
-    -> leave_boat
 - cond("item eg_luxor_ticket_stub held"):
     -> leave_stub
 - else:
     -> leave_nothing
 }
-= leave_boat
-# speaker: narrator
-# item_show: eg_luxor_boat_model
-彼女は鞄から、小さな木の舟を出した。ルクソールで、ザイナブにもらった神さまの舟だ。
-# speaker: heroine
-代わりに、これを置いていってもいいですか。次の、誰かのために
-* [「いいと思う」 # option: leave_boat_yes]
-    # use: eg_luxor_boat_model
-    # speaker: heroine
-    # emotion: smile
-    うん。……持って帰りたい気持ちも、ちょっとあるけどね
-* [「持って帰らなくていいの？」 # option: leave_boat_ask]
-    # use: eg_luxor_boat_model
-    # speaker: heroine
-    # emotion: serious
-    いいの。神さまだって、年に一度は出かけたんだって。ずっと同じ鞄の中にいるより、次の誰かのところへ行くほうがいい
--
-# speaker: narrator
-空の引き出しの真ん中に、舟がひとつ置かれた。
--> ledger
 = leave_stub
 # speaker: narrator
 # item_show: eg_luxor_ticket_stub
