@@ -12,7 +12,6 @@ import { itemOutCard } from "../../components/ItemOut";
 import { CanalScene } from "../../components/CanalScene";
 import { figureIsEnemy, sceneStageOf, stageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import "./encounter.css";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
 import { useConversation } from "../../components/useConversation";
 import { CityArrivalLogo } from "./CityArrivalLogo";
@@ -106,7 +105,7 @@ export function EpilogueScreen({
         itemOut={itemOutCard(game, frame.itemOut)} itemsHeld={showLogo}
         cast={{ heroine: { emotion: heroineEmotion, mark: reaction?.mark },
           lookOf: (figure) => (figureIsEnemy(figure, stageScene) ? { emotion: personEmotion, mark: personReaction?.mark } : { emotion: "neutral" }) }}
-        plate={plate} window={{ className: "story-paper", label: label.region, covered: showLogo }}
+        plate={plate} window={{ label: label.region, covered: showLogo }}
         choices={choosing && onChoose && (
           <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
             <SceneChoices choices={choices} disabled={!talk.ready} onChoose={onChoose} testId="epilogue-choice" />

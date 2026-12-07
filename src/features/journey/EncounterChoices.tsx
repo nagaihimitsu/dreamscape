@@ -1,4 +1,4 @@
-import "./encounter.css";
+import "../conversation/conversation-choices.css";
 import { t } from "../../i18n";
 
 /** The mark of the choice at `ordinal` (0-based): A, B, C, D, … Z, then 27, 28, … (encounter choices continue after C, decision 41). */

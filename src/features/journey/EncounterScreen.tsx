@@ -17,7 +17,6 @@ import type { TourismAsset } from "../../content/tourism-schemas";
 import { formatMoneyForCity } from "../../content/currency";
 import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
 import { ConversationChoices, ConversationLine, ConversationScene, NextButton } from "../conversation/ConversationScene";
-import "../romance/romance-scene.css";
 import "./encounter.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
@@ -143,8 +142,8 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
           return { emotion: enemyLook?.emotion ?? "neutral", mark: enemyLook?.mark };
         } }}
       plate={{ name: view.speaker, narration: view.narration, remembered }}
-      window={{ className: "story-paper encounter-dialogue", label: t("寄り道の会話") }}
-      // The replies float above the window, which keeps the line or the question they answer (romance-scene.css .vn-choices).
+      window={{ className: "encounter-dialogue", label: t("寄り道の会話") }}
+      // The replies float above the window, which keeps the line or the question they answer (conversation-choices.css .vn-choices).
       choices={quiz ? !quiz.result && <div className="vn-choices">
         <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} onChoose={select(onAnswer)} disabled={!choiceGuard.armed} />
       </div> : choosing && <ConversationChoices talk={talk} minigame={view.minigame} heroineEmotion={view.stage.heroine.emotion}>

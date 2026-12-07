@@ -4,7 +4,8 @@ import { CanalScene } from "../components/CanalScene";
 import { presentation } from "../content";
 import { characterImage, resolveCharacterCostume } from "../content/character-assets";
 import { characterCatalog } from "../components/character-catalog";
-import "../features/romance/romance-scene.css";
+import "../components/stage-cast.css";
+import "../features/conversation/conversation.css";
 import "./character-preview.css";
 
 // The game's catalog, once every journey is loaded (src/main.tsx): the heroine is the shared part's.

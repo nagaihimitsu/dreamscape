@@ -20,6 +20,8 @@ import { SceneOverlays } from "../../components/SceneOverlays";
 import { StageCast, type StageLook } from "../../components/StageCast";
 import type { Conversation } from "../../components/useConversation";
 import { sceneTimeTint } from "../journey/time-of-day";
+import "./conversation.css";
+import "./conversation-choices.css";
 
 // The parts of a conversation screen (useConversation runs its hooks): the scene with its picture, figures, window and
 // tools (ConversationScene), the line in the window (ConversationLine), the choices above it (ConversationChoices), the
@@ -61,7 +63,7 @@ export function ConversationLine({ talk, frame, names, compact, speed, next }: {
 }
 
 /**
- * The choices, floating above the window, which keeps the line they answer (romance-scene.css .vn-choices). A line's
+ * The choices, floating above the window, which keeps the line they answer (conversation-choices.css .vn-choices). A line's
  * `# minigame:` plays instead of them (ChoicePoint), with her face on the line and the person opposite her.
  */
 export function ConversationChoices({ talk, minigame, heroineEmotion, children }: {
@@ -130,10 +132,10 @@ export function ConversationScene({ talk, dress, className, testId, tapsHere = t
   /** The line's plate (speakerPlate): the name on its band, the narration's (no band), remembered (`# remembered`). */
   plate: { name: string; narration: boolean; remembered?: boolean };
   /**
-   * The window: its classes beside `vn-dialogue paper`, its name and test ID, `covered` while a title card lies over it,
+   * The window: its classes beside `vn-dialogue`, its name and test ID, `covered` while a title card lies over it,
    * and `chosen`: a date's reply just chosen, leaving it.
    */
-  window: { className: string; label?: string; testId?: string; covered?: boolean; chosen?: ReactNode };
+  window: { className?: string; label?: string; testId?: string; covered?: boolean; chosen?: ReactNode };
   choices?: ReactNode;
   children: ReactNode;
 }) {
@@ -154,7 +156,7 @@ export function ConversationScene({ talk, dress, className, testId, tapsHere = t
         {cast.shown !== false && <StageCast layerRef={talk.stageLayer} stage={talk.stage} focus={talk.focus} leaving={talk.leaving}
           opposite={cast.opposite ?? !!talk.stage.opposite} heroine={{ ...cast.heroine, stand: staging?.stand }} lookOf={cast.lookOf}
           reduceMotion={talk.reduceMotion} cueKey={talk.lineKey} />}
-        <section className={`vn-dialogue paper ${dialogue.className}`} {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={dialogue.label}
+        <section className={dialogue.className ? `vn-dialogue ${dialogue.className}` : "vn-dialogue"} {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={dialogue.label}
           data-testid={dialogue.testId} data-has-choices={hasChoices} data-remembered={plate.remembered || undefined}
           inert={hidden || dialogue.covered} aria-hidden={hidden || dialogue.covered || undefined}>
           {dialogue.chosen}

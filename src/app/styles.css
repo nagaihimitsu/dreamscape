@@ -313,7 +313,7 @@ body {
   from { opacity: 0; transform: scale(0.94); }
 }
 
-/* The talk's place (romance-scene.css, battle.css; 2026-11-27): the row of its controls at the scene's foot (a 44-px
+/* The talk's place (conversation.css, battle.css; 2026-11-27): the row of its controls at the scene's foot (a 44-px
    press and 4 px under it), which the window keeps above; on a phone held upright, its window's top this far above the
    scene's foot, and the room between for the window to grow down into. */
 :root {
@@ -334,7 +334,7 @@ body {
   }
 }
 /* Tall enough for a card under the window (2026-11-28 user decision, G1): the window's top stands, on every line, at
-   least as high as its controls' row, its own height (its head, three lines and the room under them: romance-scene.css
+   least as high as its controls' row, its own height (its head, three lines and the room under them: conversation.css
    --vn-window-height) and the card's room take, so the room under it holds the card (about 30 px higher on a phone
    664 px high, none from about 800 px). */
 @media (max-width: 700px) and (min-height: 621px) and (orientation: portrait) {
@@ -402,7 +402,7 @@ body {
   background: var(--ds-glass-bg);
   -webkit-backdrop-filter: var(--ds-glass-blur);
   backdrop-filter: var(--ds-glass-blur);
-  /* The talk's window's edge (romance-scene.css): the same bleed, corner and eased fade. */
+  /* The talk's window's edge (conversation.css): the same bleed, corner and eased fade. */
   -webkit-mask-image: var(--ds-glass-mask);
   -webkit-mask-composite: source-in;
   mask-image: var(--ds-glass-mask);
@@ -804,10 +804,6 @@ footer {
 }
 footer span {
   padding: 0 var(--ds-space-2);
-}
-.story-paper {
-  padding-top: var(--ds-space-6);
-  min-height: 355px;
 }
 .speaker {
   display: flex;
@@ -1312,9 +1308,6 @@ dialog.modal .offline-summary {
   .choice {
     padding: var(--ds-space-4) var(--ds-space-3);
     gap: var(--ds-space-2);
-  }
-  .story-paper {
-    padding-top: var(--ds-space-6);
   }
 
   .modal {

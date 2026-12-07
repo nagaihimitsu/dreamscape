@@ -27,7 +27,6 @@ import { ObservationViewer } from "./ObservationViewer";
 import { ClueDetails } from "./ClueDetails";
 import { guideEndLabel } from "./guide-end";
 import "./tourism.css";
-import "../journey/encounter.css";
 
 /** A guide's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const GUIDE_STAGE = sceneStageOf("guide");
@@ -189,7 +188,7 @@ export function TourismScreen({
           hasChoices={choosing} picture={<CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />}
           minute={game.travel.minute} staging={frame} itemOut={itemOutCard(game, frame.itemOut)} pictureAlt={asset.altJa}
           cast={{ heroine: { emotion: heroineEmotion, mark: reaction?.mark } }} plate={plate}
-          window={{ className: "tourism-guide", testId: "tourism-guide" }}
+          window={{ testId: "tourism-guide" }}
           choices={choosing && onChooseGuide && (
             <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
               <SceneChoices choices={guideChoices} disabled={!talk.ready} onChoose={onChooseGuide} testId="guide-choice" />
