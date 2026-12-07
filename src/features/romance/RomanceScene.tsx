@@ -34,7 +34,6 @@ export function RomanceScene({
   game: GameState;
   date: DateDefinition | undefined;
   speed: number;
-  onSpeed: (speed: number) => void;
   autoAdvanceEnabled?: boolean;
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
   readSkip?: ReadSkip;
@@ -70,10 +69,9 @@ export function RomanceScene({
     stage: { line: stageLine(frame, storyState.people,
       { heroine: !!reaction, enemy: !!resolveDialogueReaction(dialogueReactions, storyId, frame, "enemy") }), scene: DATE_STAGE },
     reduceMotion,
-    advance: { go: () => (frame.ended ? onFinish() : onAdvance()), blocked: choosing },
+    advance: { go: () => (frame.ended ? onFinish() : onAdvance()) },
     auto: { can: !frame.ended && !choosing, enabled: autoAdvanceEnabled, readSkip, lineId: frame.text ? readLineId(active.dateId, frame.text) : null },
     tap: { choicesShown: choosing },
-    scrollKey: active.storyState,
   });
   return (
     <ConversationScene talk={talk} dress={{ sceneId: active.dateId, cityId: game.currentCityId }} className="romance-scene" testId="romance-scene"

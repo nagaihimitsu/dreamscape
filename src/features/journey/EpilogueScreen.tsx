@@ -33,7 +33,6 @@ export function EpilogueScreen({
   game: GameState;
   speed: number;
   reduceMotion: boolean;
-  onSpeed: (value: number) => void;
   autoAdvanceEnabled?: boolean;
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
   readSkip?: ReadSkip;
@@ -84,7 +83,6 @@ export function EpilogueScreen({
     auto: { can: !frame.ended && !choosing && !showLogo, enabled: autoAdvanceEnabled, readSkip,
       lineId: frame.text ? readLineId(storyId || active.episodeId, frame.text) : null },
     tap: { choicesShown: choosing },
-    scrollKey: active.storyState,
   });
   const label = active.kind === "tour_leg"
     ? { eyebrow: t("ツアー"), heading: leg?.labelJa ?? t("ツアーの移動"), region: t("ツアーの移動の語り"), next: t("ツアーを続ける"), testId: "tour-leg-screen" }

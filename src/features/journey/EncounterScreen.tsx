@@ -81,7 +81,6 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
   view: EncounterScreenView;
   speed: number;
   reduceMotion: boolean;
-  onSpeed: (value: number) => void;
   autoAdvanceEnabled?: boolean;
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
   readSkip?: ReadSkip;
@@ -107,7 +106,7 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
     // The heroine from her first line (or reaction) and the one opposite her, each to the scene's end or until another comes in.
     stage: { line: view.stage.line, scene: view.stage.scene },
     reduceMotion,
-    advance: { go: () => (view.ended ? onFinish() : onAdvance()), blocked: choosing || !!quiz },
+    advance: { go: () => (view.ended ? onFinish() : onAdvance()), blocked: !!quiz },
     auto: { can: !view.ended && !quiz && !choosing, enabled: autoAdvanceEnabled, readSkip,
       lineId: !quiz && view.text ? readLineId(view.sceneId ?? view.id, view.text) : null },
     tap: { choicesShown: (!!quiz && !resultShown) || choosing, result: { shown: resultShown, go: onAdvance } },
