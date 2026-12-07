@@ -13641,7 +13641,13 @@
         "category": "date",
         "titleJa": "がれきに一本",
         "activityMinutes": 60,
-        "admissionCost": 200
+        "admissionCost": 200,
+        "endWindows": [
+          {
+            "start": 0,
+            "end": 1080
+          }
+        ]
       },
       {
         "id": "eg_cairo_date_tower",
