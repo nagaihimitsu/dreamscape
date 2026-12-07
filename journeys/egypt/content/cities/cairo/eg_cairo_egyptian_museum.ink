@@ -129,8 +129,8 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # speaker: narrator
 掃除係の男は小さく舌を鳴らし、ほうきを担いで、庭の奥へ歩いていった。
 # speaker: heroine
-# emotion: surprised
-あれ、あの人……
+# emotion: worried
+あの人、大丈夫かな……
 -> END
 
 ::: story_battle eg_cairo_special_b_egyptian_museum
