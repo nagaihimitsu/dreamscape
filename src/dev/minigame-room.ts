@@ -5,10 +5,11 @@ import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
-import { debugEpisodes } from "./debug-edits";
+import { debugEpisodes, withDebugEpisodes } from "./debug-edits";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isHotelInsert, isShopScene, rollTickets, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
+import { isArrivalInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
+import type { Condition } from "../content/condition-schemas";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
 import { miniGameUseKey, miniGameUseTag, type MiniGameUse } from "../minigames/uses";
 
@@ -40,6 +41,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;
   if (isHotelInsert(entry.id))
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
+  if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   const main = entry.main;
   const target = !main ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
@@ -53,8 +55,9 @@ const reaching = new Map<string, DebugSettings>();
 /**
  * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
  * already: the Egyptian museum's and Ibn Tulun's), opened from the city's start with the city's episodes finished one by
- * one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). The launch as it is when
- * it starts as it is, or when no number of episodes lets it.
+ * one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). An episode not on the map
+ * from the city's start (its `when`: Egypt's Khan el-Khalili after the letter's first reading, 2026-12-07) is passed over.
+ * The launch as it is when it starts as it is, or when no number of episodes lets it.
  */
 function withEpisodesToReach(launch: DebugSettings): DebugSettings {
   const key = `${launch.cityId}|${launch.id}`;
@@ -63,12 +66,16 @@ function withEpisodesToReach(launch: DebugSettings): DebugSettings {
   const starts = (settings: DebugSettings) => {
     try { createDebugState(settings); return true; } catch { return false; }
   };
+  const finishes = (ids: readonly string[]) => {
+    try { withDebugEpisodes(debugCityState(launch.cityId ?? "", "initial"), ids); return true; } catch { return false; }
+  };
   let found = launch;
   if (!starts(launch)) {
-    const ids = debugEpisodes(launch.cityId ?? "").map((episode) => episode.id);
-    for (let count = 0; count <= ids.length; count++) {
-      const attempt: DebugSettings = { ...launch, progress: "initial", episodes: ids.slice(0, count) };
+    let chosen: string[] = [];
+    for (const id of [...debugEpisodes(launch.cityId ?? "").map((episode) => episode.id), null]) {
+      const attempt: DebugSettings = { ...launch, progress: "initial", episodes: chosen };
       if (starts(attempt)) { found = attempt; break; }
+      if (id !== null && finishes([...chosen, id])) chosen = [...chosen, id];
     }
   }
   reaching.set(key, found);
@@ -137,14 +144,16 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
 /**
  * How the content test opens a use's scene: through 場面の確認 (Debug's settings), or, for a scene of the hotel's moment
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
- * 場面の確認's defaults for the relationship); or why it cannot (a message).
+ * 場面の確認's defaults for the relationship); for a scene of a city's arrival (`# at: arrive …`), through that arrival as a
+ * new game reaches it (startArrivalInsertScene); or why it cannot (a message).
  */
-export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop"; settings: DebugSettings; sceneId: string };
+export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop" | "arrive"; settings: DebugSettings; sceneId: string };
 
 export function miniGameUseOpening(use: MiniGameUse): MiniGameUseOpening | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
   if (entry && isShopScene(entry.id)) return { kind: "shop", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   if (entry && isHotelInsert(entry.id)) return { kind: "hotel", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
+  if (entry && isArrivalInsert(entry.id)) return { kind: "arrive", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   const launch = miniGameUseLaunch(use);
   return typeof launch === "string" ? launch : { kind: "debug", settings: launch };
 }
@@ -196,15 +205,29 @@ function dateBranches(settings: DebugSettings): { settings: DebugSettings; state
 }
 
 /**
+ * The money to spend a scene's own `# when:` guarantees when it opens (its `money` at least, alone or inside `all`; docs/13
+ * 4.2: a payment the head's condition guarantees is always choosable, Egypt's boat at the stall, 2026-12-07); 0 when it
+ * guarantees none.
+ */
+export function sceneGuaranteedMoney(sceneId: string): number {
+  const least = (condition: Condition | undefined): number => !condition ? 0
+    : "all" in condition ? Math.max(0, ...condition.all.map(least))
+    : "money" in condition ? condition.money.atLeast ?? 0 : 0;
+  return least(scenes.find((scene) => scene.id === sceneId)?.when);
+}
+
+/**
  * A scene whose mini-game outcomes pay money (docs/13 4.2: an outcome the player may not afford falls back, a haggle's
  * prices), opened again with the money to spend just short of each payment: the outcomes it cannot pay are greyed there,
- * and a play that ends on one takes its fallback. None for a scene whose outcomes pay nothing.
+ * and a play that ends on one takes its fallback. None for a scene whose outcomes pay nothing, nor for a payment its
+ * `# when:` guarantees (the scene never opens with less: sceneGuaranteedMoney).
  */
 export function miniGameShortPurseStates(state: GameState, sceneId: string): GameState[] {
   const optionIds = new Set(miniGameUses.filter((use) => use.sceneId === sceneId)
     .flatMap((use) => miniGameOutcomeIds(use.game).map((outcome) => miniGameOptionId(use, outcome))));
+  const guaranteed = sceneGuaranteedMoney(sceneId);
   const payments = (scenes.find((scene) => scene.id === sceneId)?.options ?? [])
-    .flatMap((option) => (optionIds.has(option.id) && (option.money ?? 0) < 0 ? [-option.money!] : []));
+    .flatMap((option) => (optionIds.has(option.id) && (option.money ?? 0) < 0 && -option.money! > guaranteed ? [-option.money!] : []));
   return [...new Set(payments)].sort((a, b) => b - a)
     .map((amount) => ({ ...state, travelBudget: Math.max(0, state.travelBudget - usableMoney(state) + amount - 1) }));
 }
@@ -218,6 +241,8 @@ export function miniGameShortPurseStates(state: GameState, sceneId: string): Gam
 export function miniGameUseStates(opening: MiniGameUseOpening, roll: DebugSettings["roll"]): GameState[] {
   const settings = { ...opening.settings, roll };
   if (opening.kind === "debug") return [createDebugState(settings), ...dateBranches(settings).map((branch) => branch.state)];
+  // A scene of the arrival moment: the city reached as a player reaches it, the arrival read until the scene starts.
+  if (opening.kind === "arrive") return [startArrivalInsertScene(settings.cityId ?? "", opening.sceneId, rollTickets[roll])];
   const base = withRelationship(debugCityState(settings.cityId ?? "", "completed"), settings);
   if (opening.kind === "shop") return [startShopScene(base, opening.sceneId, rollTickets[roll])];
   return hotelInsertBranches(opening.sceneId).flatMap((conds, index) => {

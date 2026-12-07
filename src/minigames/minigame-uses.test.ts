@@ -3,7 +3,7 @@ import usesJson from "../content/generated/minigame-uses.json";
 import { scenes, tagContext } from "../content";
 import { parseDebugQuery } from "../dev/debug-query";
 import { createDebugState, resolveDebugLaunch } from "../dev/debug-state";
-import { miniGameShortPurseStates, miniGameUseLaunch, miniGameUseOpening, miniGameUseStates, miniGameUseUrl } from "../dev/minigame-room";
+import { miniGameShortPurseStates, miniGameUseLaunch, miniGameUseOpening, miniGameUseStates, miniGameUseUrl, sceneGuaranteedMoney } from "../dev/minigame-room";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, miniGameAvailableOutcomes, playerActionChange, type PlayerAction } from "../domain/player-action";
 import { screenFor } from "../domain/screen";
@@ -156,10 +156,12 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
         }
       }
     }
-    // Each outcome that pays was met greyed, and its fallback taken (the short purses reach every payment).
+    // Each outcome that pays was met greyed, and its fallback taken (the short purses reach every payment), but for a
+    // payment the scene's own `# when: money` guarantees (it is never greyed: docs/13 4.2).
     const options = scenes.find((scene) => scene.id === sceneId)?.options ?? [];
+    const guaranteed = sceneGuaranteedMoney(sceneId);
     const paying = sceneUses.flatMap((use) => MINI_GAMES[use.game].outcomes
-      .filter((outcome) => (options.find((option) => option.id === miniGameOptionId(use, outcome.id))?.money ?? 0) < 0)
+      .filter((outcome) => -(options.find((option) => option.id === miniGameOptionId(use, outcome.id))?.money ?? 0) > guaranteed)
       .map((outcome) => `${miniGameTagText(tagOf(use))}: ${outcome.id}`));
     expect(paying.filter((outcome) => !greyed.has(outcome)), "outcomes that pay, never met greyed").toEqual([]);
     // A use not met is hidden behind a condition Debug's start lacks (see above).

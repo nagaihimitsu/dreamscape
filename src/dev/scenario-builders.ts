@@ -319,21 +319,24 @@ export function withEpilogueRead(state: GameState): GameState {
   return state.viewedEpilogueCityIds.includes(state.currentCityId) ? state : readEpilogue(openEpilogueScene(state));
 }
 
+/** How a city's arrival moment is played on the way to a state: settled (settleArrival), or until one of its scenes starts (arrivalUntil). */
+type Arrive = (state: GameState) => GameState;
+
 /** A new game as the title screen starts it: the journey's first city with its arrival read. */
-export function newJourney(journeyId: string, names?: Names): GameState {
+export function newJourney(journeyId: string, names?: Names, arrive: Arrive = settleArrival): GameState {
   const created = names ? createGame(names[0], names[1], { journeyId }) : createGame(undefined, undefined, { journeyId });
-  return settleArrival(openOccasion(created, { kind: "arrive" }, created.revision, () => 0));
+  return arrive(openOccasion(created, { kind: "arrive" }, created.revision, () => 0));
 }
 
 /**
  * Leave a cleared city the way the game does: its epilogue read first (a city is left only after it, in either way of moving on),
  * then the departure.
  */
-export function departFromClearedCity(state: GameState): GameState {
+export function departFromClearedCity(state: GameState, arrive: Arrive = settleArrival): GameState {
   const read = withEpilogueRead(state);
   const departed = advanceOccasion(departToNextCity(read, read.revision), () => 0);
   if (departed === read) throw new Error(`${state.currentCityId} から次の都市へ出発できませんでした。`);
-  return settleArrival(settleScenes(departed, 0));
+  return arrive(settleScenes(departed, 0));
 }
 
 /**
@@ -345,12 +348,12 @@ export function cityStart(cityId: string, names?: Names): GameState {
   return startOfCity(cityId, new Set(), names);
 }
 
-function startOfCity(cityId: string, visited: Set<string>, names?: Names): GameState {
+function startOfCity(cityId: string, visited: Set<string>, names?: Names, arrive: Arrive = settleArrival): GameState {
   if (visited.has(cityId)) throw new Error("都市の出発先が循環しています。");
   const chain = new Set(visited).add(cityId);
   const previous = getCities().find((item) => item.nextCityId === cityId && item.productionStatus === "complete");
   if (previous) {
-    const arrived = departFromClearedCity(clearCity(startOfCity(previous.id, chain, names)));
+    const arrived = departFromClearedCity(clearCity(startOfCity(previous.id, chain, names)), arrive);
     if (arrived.currentCityId !== cityId) throw new Error("前の街から出発できませんでした。");
     return arrived;
   }
@@ -359,12 +362,12 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names): GameS
   if (hub) {
     const start = startOfCity(hub.id, chain, names);
     const departed = advanceOccasion(departToNextCity(start, start.revision), () => 0);
-    const arrived = settleArrival(settleScenes(departed, 0));
+    const arrived = arrive(settleScenes(departed, 0));
     if (arrived.currentCityId !== cityId) throw new Error("行き来の都市へ出発できませんでした。");
     return arrived;
   }
   const journey = getJourneyForCity(cityId);
-  if (journey?.status === "available" && journey.cities[0]?.id === cityId) return newJourney(journey.id, names);
+  if (journey?.status === "available" && journey.cities[0]?.id === cityId) return newJourney(journey.id, names, arrive);
   const base = names ? createGame(names[0], names[1]) : createGame();
   const { travelSettings } = getCityContent(cityId);
   const initial = journey?.initialState;
@@ -824,6 +827,38 @@ export function startShopScene(state: GameState, sceneId: string, ticket: number
 /** A scene of the hotel's moment (`# at: hotel …`: an insert before or after the night, not a landmark visit's scene). */
 export function isHotelInsert(sceneId: string): boolean {
   return !!sceneById(sceneId)?.at.some((at) => "hotel" in at);
+}
+
+/** A scene of a city's arrival moment (`# at: arrive <city>`), after or before the arrival is read. */
+export function isArrivalInsert(sceneId: string): boolean {
+  return !!sceneById(sceneId)?.at.some((at) => "arrive" in at);
+}
+
+/**
+ * The arrival moment played as settleArrival plays it (the arrival read, its other scenes with their first choices), but
+ * stopped where the scene starts; throws when the moment ends without it (its condition unmet, or it ran already).
+ */
+function arrivalUntil(initial: GameState, sceneId: string, ticket: number): GameState {
+  let state = initial;
+  for (let line = 0; state.activeEncounter?.encounterId !== sceneId; line++) {
+    const arriving = state.activeEpilogue?.kind === "arrival" || (state.occasion?.kind === "arrive" && state.activeEncounter);
+    if (!arriving || line > MAX_STEPS)
+      throw new Error(`到着の時点の場面 ${sceneId} は、到着の時点で始まりませんでした（条件が合わないか、もう流れました）。`);
+    state = state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete
+      ? advanceOccasion(completeArrivalLogo(state, state.revision), () => 0)
+      : state.activeEncounter ? sceneStep(state, ticket) : act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "到着の会話");
+  }
+  return validateGameState(state);
+}
+
+/**
+ * A scene of a city's arrival moment (`# at: arrive <city>`; Egypt's stall in Khan el-Khalili, where the boat is haggled
+ * for, 2026-12-07): the city reached as cityStart reaches it (earlier cities cleared and left, a round trip's way there, the
+ * journey's new game), its arrival played until the scene starts.
+ */
+export function startArrivalInsertScene(cityId: string, sceneId: string, ticket: number): GameState {
+  if (!isArrivalInsert(sceneId)) throw new Error(`${sceneId} は到着の時点（# at: arrive）の場面ではありません。`);
+  return startOfCity(cityId, new Set(), undefined, (state) => arrivalUntil(state, sceneId, ticket));
 }
 
 /**
