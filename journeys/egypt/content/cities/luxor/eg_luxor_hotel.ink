@@ -4,7 +4,7 @@ INCLUDE modules.ink
 // ルクソールの宿の場所のファイル：到着・2回目からの到着・宿の朝・エピローグ（2026-12-07、作り直し「上り舟と下り舟」の段2）。
 // 出発（北行きの寝台列車）は eg_luxor_depart.ink、フィナーレは eg_luxor_temple.ink。
 // 筋の決まり（SCENE_PLAN.md 2章）：ルクソールに着くのは、いつも手紙の読み2（「上りと下り／二つそろえて」）の後。
-// 舟は彼女の上着の内ポケットにある（手紙と一緒。南行きの寝台で、そこにしまった）。
+// 舟は彼女の胸のバッグにある（手紙と一緒。南行きの寝台で、そこにしまった）。
 
 // 到着。cities/luxor/luxor.data.json の city の arrivalStoryId がこの knot を指す。初めて着いたときだけ流れる（行き来の2回目からは流れない）。
 // 意図（設計 6章）：朝の河岸。マフムード船長のファルーカの日よけの縁に、帆を下ろした舟が二艘（下り4・下り5）。
@@ -21,7 +21,7 @@ INCLUDE modules.ink
 # emotion: smile
 着いた。……ルクソール
 # speaker: narrator
-{heroine_name}は上着の胸もとに手を当てた。内ポケットに、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
+{heroine_name}は胸のバッグに手を当てた。中に、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
 # speaker: heroine
 宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
 # background: eg_bg_luxor_hotel
@@ -37,7 +37,7 @@ INCLUDE modules.ink
 # speaker: heroine
 帆を下ろした舟。……二艘
 # speaker: narrator
-彼女は上着の内ポケットに手を入れかけて、やめた。代わりに、上着の上から、そっと押さえた。
+彼女はバッグの口に手をかけて、やめた。代わりに、バッグの上から、そっと押さえた。
 # speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
@@ -76,7 +76,9 @@ INCLUDE modules.ink
 # speaker: heroine
 どこで、見つけたんですか
 # speaker: eg_captain_mahmoud
-先月、カイロのハーン・ハリーリの露店で。……主が、十二艘で一式だから一式で買え、と、うるさかった。二艘でいい、と言って、二艘だけ
+先月、カイロのハーン・ハリーリの露店で
+# speaker: eg_captain_mahmoud
+……主が、十二艘で一式だから一式で買え、と、うるさかった。二艘でいい、と言って、二艘だけ
 { cond("clue eg_clue_cairo_adly_ledger"):
     # speaker: narrator
     {heroine_name}が、こちらにだけ聞こえる声で言った。
@@ -241,7 +243,9 @@ INCLUDE modules.ink
 # reaction: heroine,exasperated,sweat
 それを、今、考えてたんです
 # speaker: eg_hazem
-ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた。今、下で、足を水につけて怒ってる
+ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた
+# speaker: eg_hazem
+今、下で、足を水につけて怒ってる
 # speaker: heroine
 # emotion: worried
 ……大丈夫なのかな

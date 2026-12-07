@@ -222,7 +222,9 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: narrator
 庭師はそう言って、苗木の根もとに土をかけはじめた。がれきをよけて、少しずつ。
 # speaker: eg_cairo_azhar_gardener
-この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ。……だから、がれきの上でも丁寧に植えろと、うるさく言われる
+この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ
+# speaker: eg_cairo_azhar_gardener
+……だから、がれきの上でも丁寧に植えろと、うるさく言われる
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine
     # emotion: worried

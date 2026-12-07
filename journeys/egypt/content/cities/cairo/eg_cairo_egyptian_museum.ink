@@ -203,7 +203,9 @@ portrait: abstract
 # reaction: heroine,exasperated,sweat
 サソリと同じ欄は、ちょっと……
 # speaker: enemy
-それで、だ。確かめてほしい。扉に呪いの言葉が本当にあったなら、わたしは呪われている。なかったなら……ただの、ついていない男だ
+それで、だ。確かめてほしい。扉に呪いの言葉が本当にあったなら、わたしは呪われている
+# speaker: enemy
+なかったなら……ただの、ついていない男だ
 # speaker: heroine
 どっちだったら、いいんですか
 # speaker: enemy
@@ -483,7 +485,9 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: enemy
 泣くだろうな。だが、謝辞に載る人が、呪いの本は嫌だと言うのだから、仕方がない
 # speaker: enemy
-最後の章は、墓の番をする人の話にする。サソリに刺されて休んだ三千年前の職人と、それを教えてくれた谷の墓の番と、この庭のイドリースだ
+最後の章は、墓の番をする人の話にする
+# speaker: enemy
+サソリに刺されて休んだ三千年前の職人と、それを教えてくれた谷の墓の番と、この庭のイドリースだ
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
     # reaction: heroine,surprised,question
