@@ -183,10 +183,6 @@ title: パピルスの店の職人
 description: 台地の下の町のパピルスの店で、茎を切って紙を作っていた職人。店主には「古代と同じ紙」と言えと言われている。
 :::
 
-::: person eg_cairo_tour_guest
-name: 団体の客
-:::
-
 ::: person eg_cairo_papyrus_owner
 name: 店主
 :::

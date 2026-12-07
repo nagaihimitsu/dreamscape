@@ -238,16 +238,6 @@
           "creditJa": "\"Temple of the Mystics\" by jdagenet (Jason Dagenet), OpenGameArt.org https://opengameart.org/content/temple-of-the-mystics, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/. Dreamscape では前後の無音を切り、MP3にして音の大きさを整えて使用。この加工版も CC BY-SA 3.0 で提供します。"
         },
         {
-          "id": "incompetech_ritual",
-          "titleJa": "Ritual",
-          "author": "Kevin MacLeod",
-          "license": "CC BY 4.0",
-          "checkedAt": "2026-11-30",
-          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100466",
-          "site": "incompetech.com",
-          "creditJa": "\"Ritual\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
-        },
-        {
           "id": "incompetech_ossuary_5_rest",
           "titleJa": "Ossuary 5 - Rest",
           "author": "Kevin MacLeod",
@@ -370,14 +360,6 @@
             "oga_temple_of_the_mystics"
           ],
           "fromJa": "Temple of the Mystics.wav の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
-        },
-        {
-          "id": "eg_ritual",
-          "useJa": "（今は鳴らす所がない。大スフィンクスの書き直しで外れた。作り直しの段4で、使う場面を決めるか登録を外す）",
-          "sources": [
-            "incompetech_ritual"
-          ],
-          "fromJa": "Ritual.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
         },
         {
           "id": "eg_ossuary_rest",
@@ -644,12 +626,6 @@
           "captionJa": "ルクソール ／ ルクソール駅",
           "fallback": "neutral",
           "placeJa": "ルクソール駅"
-        },
-        "eg_bg_luxor_ferry": {
-          "nameJa": "ナイルの渡し船",
-          "captionJa": "ルクソール ／ ナイルの渡し船",
-          "fallback": "neutral",
-          "placeJa": "ナイルの渡し船"
         },
         "eg_bg_luxor_karnak": {
           "nameJa": "カルナック神殿",

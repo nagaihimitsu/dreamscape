@@ -41,7 +41,7 @@ clear_description: 庭師の代わりに、{heroine_name}がシャベルを持�
 
 ::: memory eg_cairo_date_azhar_park_memory
 title: がれきに一本
-description: 何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から出た器のかけらと一緒に、苗木を一本植えた。
+description: 何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から器のかけらが一つ出て、その穴に苗木を一本植えた。
 :::
 
 === eg_cairo_date_azhar_park ===
