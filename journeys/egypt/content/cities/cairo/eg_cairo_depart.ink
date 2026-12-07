@@ -8,7 +8,7 @@ INCLUDE modules.ink
 //   -5 eg_cairo_depart_again（2回目から） → -4 eg_cairo_depart_first_hotel（宿の支配人と切符）
 //   → -3 eg_cairo_depart_first_night（宿で一度も休まずに発ったときだけ。駅で、手紙の一度目の読み）
 //   → -2 eg_cairo_special_b_ramses_station（ホームのムスタファ。時点の推理クイズB） → -1 eg_cairo_depart_first（列車の夜）。
-// 【書き直し中（2026-12-07）】列車の夜（eg_cairo_depart_first）・戻った朝は、2026-11-30 の稿のまま（SCENE_PLAN.md 11章の2・3で書き直す）。
+// 【書き直し中（2026-12-07）】戻った朝（eg_cairo_return_*）は、2026-11-30 の稿のまま（SCENE_PLAN.md 11章の3で書き直す）。
 //
 // 運賃（2人分、EGP）：調査 research/egypt-luxor-transport-20261129/README.md の B3（Seat61 の外国人の片道運賃を、2026-11-15 の
 // 銀行の売りの値 53.84 で換えた値）。寝台 Elite 2人で1室 $250 ≈ 13,460／standard 2人で1室 $220 ≈ 11,845／
@@ -698,12 +698,16 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 夜行のことと、王さまのことは……同じ理由、なんでしょうか
 ->->
 
-// 【出発・初めて（3）列車の夜】初めての出発で、ホームの推理クイズの後に流れる（knot の名前は元のまま：上の頭のコメント）。
-// 列車の夜：寝台なら、乗務員サミール（架空）のノックと夕食（寝台は夕食・朝食つき：Seat61）。2人で1室なら、上の段を彼女が自分で決める。
-// 境界は彼女が示す（バイブル 08「誘ってくれてうれしい。でも、今日はここまで」の型）。触れ合いを急がせる選択肢は置かない。
-// ファヌースを持っていれば、個室（座席なら膝の上）で灯す（ハーン・ハリーリの担当の品物。見せるだけで、使う札は付けていない）。
-// ホームの推理クイズが流れなかったとき（始められなかったとき。cond("not battle …")）だけ、ムスタファの見送りの数行を冒頭に置く（名乗らない）。
-// 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-4）は「1回目を見た」が条件なので、初めての出発では先に番が来ても流れない。
+// 【出発・初めて（3）列車の夜】南行きの寝台と、手紙の二度目の読み（設計 6章・SCENE_PLAN 2章の読み2。2026-12-07 に書き直した）。
+// 拍：①ホーム。ハーゼムとラシードは寝台代を惜しみ、明日の昼の列車で追うと言う（ラシード「寝台の値段は、眠る値段だ」。北行きで初めて払う譲歩の前振り）。
+//   ハーゼムが「なくしそうだから」と手紙を彼女に預ける（品物 eg_cairo_letter は頭の # on_done:）。駅の版の読み1を見ていれば、二人はもうホームにいる。
+// ②列車の夜（寝台なら乗務員サミールと夕食、座席なら暗い車両）。③読み2：手紙を灯りに透かす（letter_light）。「上りと下り」「二つそろえて」。
+//   アドリーの帳面を手がかり帳に持っていれば、彼女は「下りの舟は、ルクソールの船長さん」と結ぶ。
+// ④夜中、通路の気配。先に気づくのは彼女。サラーハの甥のムーサが、ハーゼムを探して乗っていた。舟を取りに来たのではない（舟は守れる）。
+// ⑤寝る前（寝台の二人部屋・一人ずつ・座席。一人ずつで段階3以上なら壁ごしのノック）。境界は彼女が示す（バイブル 08「誘ってくれてうれしい。でも、今日はここまで」の型）。
+// ファヌースを持っていれば灯す（見せるだけ）。ホームの推理クイズが流れなかったとき（cond("not battle …")）だけ、ムスタファの数行を置く（名乗らない）。
+// ミニゲームの結果の選択肢に関係値は付けない（docs/13 4.4）。読みの後の3択は、どれも正解にしない。
+// 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-5）は「1回目を見た」が条件なので、初めての出発では流れない。
 === eg_cairo_depart_first ===
 # scene: talk
 # at: depart cairo
@@ -711,27 +715,81 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # when: flag eg_letter_read_1
 # on_done: set eg_letter_read_2
 # on_done: item eg_cairo_letter
+# person: eg_hazem
+# person: eg_rashid
+# person: eg_musa
+# background: eg_bg_cairo_station
 { cond("not battle eg_cairo_special_b_ramses_station"):
-    # background: eg_bg_cairo_station
     # speaker: narrator
     夜の上エジプト駅。ホームの柱のそばで、新聞の束を抱えた老人が、窓から窓へ売り歩いていた。
     # speaker: eg_mustafa
     # unnamed
     夕刊、夕刊……。南へお発ちのみなさま、夕刊
-    # speaker: narrator
-    二人は列車に乗りこんだ。
-    # speaker: narrator
-    # se: whistle
-    笛が鳴り、列車が動きだした。
-    # speaker: narrator
-    窓の向こうで、老人は、見えなくなるまでそこに立っていた。
 }
+{ cond("seen eg_cairo_depart_first_night"):
+    # speaker: narrator
+    列車の扉の前で、ハーゼムが、まだ封筒を握ったまま立っていた。ラシードは少し離れた柱のそばで、額の汗をハンカチで押さえている。
+- else:
+    # speaker: eg_hazem
+    # se: footsteps_run
+    いた！　……間に合った
+    # speaker: narrator
+    ハーゼムがホームを走ってきた。少し遅れて、白い口ひげのラシードが、急がない足取りで続く。靴は、今夜も白く埃をかぶっていた。
+    # speaker: eg_hazem
+    宿の前で、ラシードさんに見つかった。……それから、ずっと、ついてくる
+    # speaker: eg_rashid
+    ついてきたのではない。同じ駅へ、歩いて来ただけだ
+}
+# speaker: heroine
+# emotion: surprised
+二人とも、この列車に乗るんですか？
+# speaker: eg_hazem
+乗らない。寝台は一人分で、ぼくの一週間の稼ぎより高い
+# speaker: eg_hazem
+明日の昼の列車で追いかける。座席なら、まだ払える。……たぶん
+# speaker: eg_rashid
+わたしも、昼の列車だ
+# speaker: heroine
+# emotion: teasing
+ラシードさんは……払えますよね？
+# speaker: eg_rashid
+払えるかどうかではない。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
+# speaker: eg_hazem
+四十年、この調子なんだって。ばあちゃんが言ってた
+# speaker: narrator
+ハーゼムは、握っていた封筒を、{heroine_name}の前に差し出した。
+# speaker: eg_hazem
+これ、預かって。ぼく、なくしそうだから
+# speaker: heroine
+# emotion: surprised
+……わたしに？　大事な手紙でしょう
+# speaker: eg_hazem
+大事だから。ぼくが持ってると、またお茶をこぼすか、帳面の人に見つかるか、どっちかなんだ
+# speaker: eg_hazem
+それに、君は売らない人だ。ラシードさんの前で、そう言った
+# speaker: eg_rashid
+預ける相手としては、正しい。わたしなら、その手紙にも値段をつける
+# speaker: narrator
+{heroine_name}は封筒を受け取り、舟と同じ、上着の内ポケットにしまった。
+# speaker: narrator
+# se: whistle
+笛が鳴った。
+# speaker: eg_hazem
+ルクソールで会おう！　カイロ一の案内人は、ルクソールでも一番だから！
+# speaker: eg_rashid
+それは、ルクソールの案内人が決めることだ
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator
+列車が動きだした。ホームの二人は、すぐに灯りの向こうで小さくなった。
+{ cond("not battle eg_cairo_special_b_ramses_station"):
+    # speaker: narrator
+    新聞の束を抱えた老人だけが、見えなくなるまで、そこに立っていた。
+}
+# speaker: narrator
 窓の外を、カイロの灯りが流れていく。
 { cond("flag eg_cairo_train_class_seat"):
-    -> seat_night
+    -> seat_board
 - else:
     -> sleeper_dinner
 }
@@ -763,7 +821,156 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # reaction: heroine,happy,sparkle
     ほら。部屋が、ちょっとだけ市場になった
 }
-{ cond("flag eg_cairo_train_class_single"):
+-> reading
+= seat_board
+# speaker: narrator
+座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
+# speaker: heroine
+# emotion: smile
+座ったまま一晩。……夜行バスの修学旅行、思い出しちゃう
+{ cond("item eg_cairo_fanous held"):
+    # speaker: narrator
+    彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    膝の上だけ、市場。……まわりの人、寝てるもんね
+}
+-> reading
+// 読み2。灯りの輪が揺れて、消えたインクのペンの跡が光る（letter_light。docs/13・authoring/drafts/minigames/nobori_kudari.md）。
+= reading
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: narrator
+    {heroine_name}は、座席の上の小さな読書灯をつけた。
+- else:
+    # speaker: narrator
+    {heroine_name}は、寝台の枕もとの灯りをつけた。
+}
+# speaker: narrator
+内ポケットから封筒を出し、にじんだ便せんを、灯りにかざす。
+# speaker: heroine
+# emotion: serious
+……ねえ、見て。茶色くにじんだ所。インクは消えてるのに、ペンで押した跡が、うっすら残ってる
+# speaker: heroine
+灯りに透かすと、へこんだ所だけ、光るの。……一緒に探して
+# speaker: narrator
+# minigame: letter_light auto both_read
+列車が揺れるたびに、灯りの輪が、便せんの上を行ったり来たりした。
+* [灯り：二つとも、先に見つけた # option: both_read]
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    すごい、二つとも……！　わたし、まだ一つ目を探してたのに
+* [灯り：一つは、彼女が先に見つけた # option: one_read]
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    一つずつ、だね。……ちょっとだけ、わたしのほうが早かったけど
+* [灯り：二つとも、彼女が先に見つけた # option: her_read]
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    二つとも、わたしの勝ち。……灯りを持ってるほうが、ずるいか
+-
+# speaker: narrator
+# letter: letter
+上りと下り
+# speaker: narrator
+# letter: letter
+二つそろえて
+# speaker: heroine
+# emotion: serious
+上りと下り。……二つそろえて
+# speaker: heroine
+十二艘は、上りと下りで、二つ一組。わたしの舟は、上りの一艘
+# speaker: heroine
+じゃあ、二つそろえてって……対になる下りの舟と、並べろってこと？
+{ cond("clue eg_clue_cairo_adly_ledger"):
+    # speaker: heroine
+    # emotion: surprised
+    アドリーさんの帳面。ルクソールの船長さんが、下りの舟を二艘、買ってた
+    # speaker: heroine
+    この列車、ルクソール行きだよ。……偶然？
+- else:
+    # speaker: heroine
+    下りの舟は、どこにあるんだろう。十二艘とも、もう売れちゃったんだよね
+}
+* [「ルクソールで、下りの舟を探そう」 # option: find_down_boat]
+    # rel: spark +1
+    # speaker: heroine
+    # emotion: happy
+    うん。……観光のついでに、舟探し。ついでのほうが、大きくなりそうだけど
+* [「ハーゼムに、先に知らせる？」 # option: tell_hazem]
+    # speaker: heroine
+    # emotion: serious
+    ……明日、会ったら言う。ハーゼムさんの手紙だもん
+    # speaker: heroine
+    # emotion: teasing
+    でも、今夜だけは、わたしが預かってる。先に読んだの、内緒ね
+* [「君は、どう読む？」 # option: her_reading]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    わたし？　……そうだなあ
+    # speaker: heroine
+    「金は」って書いてあるのに、「取り出せ」とは、どこにも書いてないの。……そろえて、どうするんだろうね
+-
+# speaker: narrator
+彼女は便せんを封筒に戻し、舟と並べて、内ポケットにしまった。
+-> corridor
+// 通路の気配。先に気づくのは彼女（設計 6章）。ムーサは舟ではなくハーゼムを探している。ハーン・ハリーリの屋根で会っていれば、顔を覚えている。
+= corridor
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: narrator
+    読書灯を消して、しばらくしたころだった。通路の足音が、二人の席の横で止まった。それきり、動かない。
+- else:
+    # speaker: narrator
+    灯りを消して、しばらくしたころだった。通路の足音が、個室の扉の前で止まった。それきり、動かない。
+}
+# speaker: narrator
+先に気づいたのは、{heroine_name}だった。上着の胸もとを、手で押さえている。
+# speaker: heroine
+# emotion: serious
+……誰か、いる
+# speaker: narrator
+彼女は自分で立ち上がり、通路をのぞいた。
+# speaker: narrator
+ひょろりとした若い男が立っていた。目が合うと、一歩、後ろへ跳んだ。
+{ cond("seen eg_cairo_khan_ahwa"):
+    # speaker: eg_musa
+    # unnamed
+    屋根の……！　あ、いや、その節は
+    # speaker: heroine
+    # emotion: teasing
+    屋根の、足の速い人
+- else:
+    # speaker: eg_musa
+    # unnamed
+    あっ、いや……あやしい者じゃ、ないです
+}
+# speaker: eg_musa
+# cutin: name
+ムーサです。叔父の、サラーハの手伝いで。……ハーゼムさんが、この列車に乗ったって聞いて
+# speaker: heroine
+ハーゼムさんは、乗ってません
+# speaker: eg_musa
+……ですよね。前から一両ずつ見てきて、最後が、ここで
+# speaker: narrator
+ムーサの目が、彼女の押さえている胸もとへ行った。それから、困ったように、自分の靴を見た。
+# speaker: eg_musa
+舟を取りに来たんじゃ、ないです。叔父は、乱暴なことはしない。帳面に書くだけです
+# speaker: eg_musa
+ぼくは、その帳面の字が、まだ読めないんですけど
+# speaker: heroine
+# emotion: smile
+……じゃあ、今夜は、おやすみなさい。ムーサさん
+# speaker: eg_musa
+はい。……あの、ルクソールは暑いです。お気をつけて
+# speaker: narrator
+ムーサが頭を下げて離れると、足音は、さっきより少し軽くなって、遠ざかっていった。
+# speaker: heroine
+# emotion: teasing
+追いかけてくる人まで、礼儀正しいんだね。この旅
+{
+- cond("flag eg_cairo_train_class_seat"):
+    -> seat_night
+- cond("flag eg_cairo_train_class_single"):
     -> single_rooms
 - else:
     -> twin_room
@@ -795,7 +1002,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 -> END
 = single_rooms
 # speaker: narrator
-二つの個室は、壁一枚で隣り合っていた。食事の後、彼女は自分の扉の前で立ち止まった。
+二つの個室は、壁一枚で隣り合っていた。自分の個室へ戻ろうとすると、彼女が扉の前で立ち止まった。
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
@@ -837,18 +1044,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 サミールの足音が、廊下の向こうへ遠ざかっていった。
 ->->
 = seat_night
-# speaker: narrator
-座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
-# speaker: heroine
-# emotion: smile
-座ったまま一晩。……夜行バスの修学旅行、思い出しちゃう
-{ cond("item eg_cairo_fanous held"):
-    # speaker: narrator
-    彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
-    # speaker: heroine
-    # reaction: heroine,teasing,music
-    膝の上だけ、市場。……まわりの人、寝てるもんね
-}
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush

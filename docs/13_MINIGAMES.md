@@ -570,6 +570,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - `minigame-uses.json` の使い所ごとに、その場面を Debug の場面の組み立て（`createDebugState` と同じ部品）で開く。場面の種類ごとの開き方は Debug と同じ表（`src/dev/minigame-room.ts` の `miniGameUseLaunch`）を使い、ミニゲームのために足さない。その表で開けない所は、同じファイルの `miniGameUseOpening`・`miniGameUseStates` が、遊びと同じ関数で開く（実装で足した。10章）：
   - 宿の時点の場面（`# at: hotel …`。場面の確認の「宿の場面（休む）」（`scene=hotel`）は初めて出るときの形だけを開くので、部屋からはつながない）：都市クリアの後の「休む」で開く（`startHotelInsertScene`）。その物語が読む `cond("…")` ごとに、それだけが真の状態でも開く（その場面自身の `seen` は除く）。
   - 都市に着いた時点の場面（`# at: arrive …`。2026-12-07、エジプト編のハーン・ハリーリの露店）：新しい旅（前の都市を終えて着く・行き来の都市へ行く道も、場面の確認の都市の始めと同じ）で、その都市に着き、到着を読んで、その場面が始まる所で止める（`startArrivalInsertScene`）。部屋からはつながない。
+  - 都市を発つ時点の場面（`# at: depart …`。2026-12-07、エジプト編の南行きの寝台の手紙の灯り）：都市の始めから、場面の頭の `when` が読む記録を Debug が直接置き、地図の「出発」で発って、その場面が始まる所で止める（`startDepartInsertScene`。クリアしないと発てない都市は、クリアしてエピローグを読んでから発つ）。部屋からはつながない。
   - 観光地の訪問の場面で、地図の出来事をもう遊んだ都市では出発できないもの（イブン・トゥールーン）：都市の始めから、エピソードを1つずつ終えて開く。始めの状態から地図に出ないエピソード（頭の `when`。エジプト編の読み1の後のハーン・ハリーリ）は飛ばす（`withEpisodesToReach`）。
   - 品物を持っているかを読むデート（`cond("item <ID> held")`）：Debug の状態で持っている品物を、持たない状態でも開く（`dateWithoutHeldItems`。起動 URL の `without=<品物>`。アクバル廟のサングラス）。
   - エピソードを終えたかを読むデート（`cond("episode <ID>")`）：そのエピソードの前でも開く。都市の始めから、ほかのエピソードを順に1つずつ終え、デートが始められる所で始める（`dateBeforeEpisodes`。起動 URL の `before=<エピソード>`。ローディー・ガーデンの「一緒に言おう」）。

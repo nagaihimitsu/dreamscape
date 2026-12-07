@@ -19,7 +19,7 @@ import { encounters } from "../content/encounters";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
 import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, startBattle, submitBattleEvidence } from "../domain/battle";
 import { getNextEpisode, getNextStoryBattle, leaveBattleResult, startEpisode, storyBattlesForCity } from "../domain/chapter";
-import { departToNextCity } from "../domain/city-travel";
+import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
   advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish, encounterEntryRule, encounterVisitSlot, finishEncounter,
@@ -859,6 +859,35 @@ function arrivalUntil(initial: GameState, sceneId: string, ticket: number): Game
 export function startArrivalInsertScene(cityId: string, sceneId: string, ticket: number): GameState {
   if (!isArrivalInsert(sceneId)) throw new Error(`${sceneId} は到着の時点（# at: arrive）の場面ではありません。`);
   return startOfCity(cityId, new Set(), undefined, (state) => arrivalUntil(state, sceneId, ticket));
+}
+
+/** A scene of a city's departure moment (`# at: depart <city>`), before or after the leaving itself. */
+export function isDepartInsert(sceneId: string): boolean {
+  return !!sceneById(sceneId)?.at.some((at) => "depart" in at);
+}
+
+/**
+ * A scene of a city's departure moment (`# at: depart <city>`; Egypt's sleeper south, where the letter is read by its
+ * light, 2026-12-07), from `state` in its city: the records its own `when:` reads are set (withCondition); a city that is
+ * left only once cleared is cleared and its epilogue read first (a round trip's city is left from where it is); then the
+ * departure opens as on the map, and the moment's scenes before it are played with their first choices until it starts.
+ */
+export function startDepartInsertScene(state: GameState, sceneId: string, ticket: number): GameState {
+  const scene = sceneById(sceneId);
+  if (!scene || !isDepartInsert(sceneId)) throw new Error(`${sceneId} は出発の時点（# at: depart）の場面ではありません。`);
+  const needed = scene.when ? [scene.when] : [];
+  let current = needed.reduce(withCondition, state);
+  const unmet = needed.flatMap((condition) => unmetConditionLabels(current, condition));
+  if (unmet.length) throw new Error(`出発の時点の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
+  current = validateGameState(current);
+  if (!canDepart(current)) current = withEpilogueRead(clearCity(current));
+  current = advanceOccasion(departToNextCity(current, current.revision), () => ticket);
+  for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
+    if (!isSceneOpen(current) || step > MAX_STEPS)
+      throw new Error(`出発の時点の場面 ${sceneId} は出発の時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
+    current = playOccasionStep(current, ticket);
+  }
+  return validateGameState(current);
 }
 
 /**
