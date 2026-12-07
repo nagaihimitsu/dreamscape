@@ -137,7 +137,7 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 # person: eg_hazem
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-あの晩の露店は、昼の光の中で見ると、ずいぶん小さかった。
+あの晩の露店は、あらためて見ると、ずいぶん小さかった。
 # speaker: narrator
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 { cond("battle eg_luxor_special_b_train"):
