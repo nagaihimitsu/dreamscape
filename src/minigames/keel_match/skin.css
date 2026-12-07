@@ -1,0 +1,72 @@
+/* The keel rubbings' field (Skin.tsx): the felucca's deck at Luxor at sunset. Around the board, the sky pale low over the
+   west bank's hills, the sun a white disc on them, the river, the sail's edge and the heroine; on the board, the deck's
+   planks and the two rubbings (panes of frosted glass: the deck's one milky, the loose one clearer, so the deck's half shows
+   through it). Matched, the sign's strokes stand out with a glow. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --keel-match-sky-high: #4a4c51;
+  --keel-match-sky-low: #c9cbcf;
+  --keel-match-sun-ground: #f6f6f7;
+  --keel-match-sun-glow: rgba(255, 255, 255, 0.6);
+  --keel-match-bank-ground: #2c2e32;
+  --keel-match-river-ground: #3d4045;
+  --keel-match-river-glint: rgba(255, 255, 255, 0.3);
+  --keel-match-sail-ground: rgba(232, 233, 236, 0.82);
+  --keel-match-deck-ground: rgba(72, 74, 79, 0.82);
+  --keel-match-deck-edge: rgba(255, 255, 255, 0.35);
+  --keel-match-plank-line: rgba(24, 25, 28, 0.45);
+  --keel-match-sheet-ground: rgba(238, 239, 241, 0.92);
+  --keel-match-loose-ground: rgba(250, 250, 251, 0.5);
+  --keel-match-sheet-edge: rgba(255, 255, 255, 0.9);
+  --keel-match-keel-line: rgba(40, 42, 46, 0.7);
+  --keel-match-nail-ground: rgba(40, 42, 46, 0.5);
+  --keel-match-sign-line: #1e1f22;
+  --keel-match-match-glow: rgba(255, 255, 255, 0.95);
+}
+.mg-keel-match-backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* The sky at sunset: dark above, pale low over the hills. */
+.mg-keel-match-sky { position: absolute; inset: 0 0 38%; background: linear-gradient(to bottom, var(--keel-match-sky-high), var(--keel-match-sky-low)); }
+.mg-keel-match-sun {
+  position: absolute;
+  left: 30%;
+  top: 52%;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--keel-match-sun-ground);
+  box-shadow: 0 0 32px var(--keel-match-sun-glow);
+  transform: translate(-50%, -50%);
+}
+.mg-keel-match-bank { position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 14%; }
+.mg-keel-match-bank path { fill: var(--keel-match-bank-ground); }
+.mg-keel-match-river {
+  position: absolute;
+  inset: 62% 0 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 14px, var(--keel-match-river-glint) 14px 15px), var(--keel-match-river-ground);
+}
+/* The lateen sail's edge at the right. */
+.mg-keel-match-sail { position: absolute; right: 0; top: 0; width: 22%; height: 70%; }
+.mg-keel-match-sail path { fill: var(--keel-match-sail-ground); }
+.mg-keel-match-her { position: absolute; top: var(--ds-space-2); left: var(--ds-space-2); display: block; width: 26%; height: 30%; opacity: var(--ds-opacity-strong); }
+.mg-keel-match-her > * { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+
+/* The board: the deck's planks. */
+.mg-keel-match { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-keel-match-deck { fill: var(--keel-match-deck-ground); stroke: var(--keel-match-deck-edge); stroke-width: 0.004; }
+.mg-keel-match-plank { stroke: var(--keel-match-plank-line); stroke-width: 0.004; }
+/* The rubbings: panes of glass, the keel's outline and nails, the sign's half. */
+.mg-keel-match-sheet { stroke: var(--keel-match-sheet-edge); stroke-width: 0.004; }
+.mg-keel-match-deck-rubbing .mg-keel-match-sheet { fill: var(--keel-match-sheet-ground); }
+.mg-keel-match-loose-rubbing .mg-keel-match-sheet { fill: var(--keel-match-loose-ground); }
+.mg-keel-match-keel { fill: none; stroke: var(--keel-match-keel-line); stroke-width: 0.006; stroke-linejoin: round; }
+.mg-keel-match-nail { fill: var(--keel-match-nail-ground); }
+.mg-keel-match-sign { fill: none; stroke: var(--keel-match-sign-line); stroke-width: 0.009; stroke-linecap: round; stroke-linejoin: round; }
+/* The loose one glides to where a pull lays it (not while the finger drags it; her slide is slower). */
+.mg-keel-match-loose { transform-box: view-box; transform-origin: 0 0; transition: transform var(--motion-short) var(--ease-out); }
+.mg-keel-match[data-dragging] .mg-keel-match-loose { transition: none; }
+.mg-keel-match[data-hers] .mg-keel-match-loose { transition-duration: var(--motion-slow); }
+.mg-keel-match[data-still] .mg-keel-match-loose { transition: none; }
+/* Matched: one sign, its strokes bolder, the loose pane's edge bright. */
+.mg-keel-match[data-matched] .mg-keel-match-sign, .mg-keel-match[data-hers] .mg-keel-match-sign { stroke-width: 0.012; }
+.mg-keel-match[data-matched] .mg-keel-match-loose-rubbing .mg-keel-match-sheet,
+.mg-keel-match[data-hers] .mg-keel-match-loose-rubbing .mg-keel-match-sheet { stroke: var(--keel-match-match-glow); stroke-width: 0.008; }
