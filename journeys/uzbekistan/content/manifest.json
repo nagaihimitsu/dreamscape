@@ -44,7 +44,9 @@
   },
   "cityTransition": "after_epilogue",
   "farePartySize": 2,
-  "intercityModes": [],
+  "intercityModes": [
+    "train"
+  ],
   "transportModes": [
     {
       "id": "metro",
