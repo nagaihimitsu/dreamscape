@@ -37,7 +37,6 @@ interface Props {
   game: GameState;
   speed: number;
   reduceMotion: boolean;
-  onSpeed: (speed: number) => void;
   onAdvance: () => void;
   onDiscover: (id: string) => boolean;
   onNotebook: () => void;
@@ -120,7 +119,6 @@ export function TourismScreen({
     auto: { can: guiding && !!frame && !frame.ended && !choosing, enabled: autoAdvanceEnabled, readSkip,
       lineId: guiding && frame?.text ? readLineId(guideStoryId || active.landmarkId, frame.text) : null },
     tap: { active: guiding && !!frame, choicesShown: choosing },
-    scrollKey: active.storyState,
     band: { shown: !!frame },
   });
   useEffect(() => {
@@ -175,16 +173,16 @@ export function TourismScreen({
       className={`tourism-screen${guiding ? " guide-active" : ""}`}
       id="tourism-screen"
       data-testid="tourism-screen"
-      {...talk.sceneTap.props}
     >
-      {guiding && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
       {(guiding ? asset : photo).isPlaceholder && (
         <p className="image-placeholder-note">
           {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
       )}
       {guiding && frame ? (
-        <ConversationScene talk={talk} dress={{ sceneId: landmark.id, cityId: landmark.cityId }} className="tourism-guide-scene" tapsHere={false}
+        <ConversationScene talk={talk} dress={{ sceneId: landmark.id, cityId: landmark.cityId }} className="tourism-guide-scene"
+          // The guide's heading (S5): its landmark, in the scene as every conversation's (the scene alone takes its taps).
+          heading={<SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
           hasChoices={choosing} picture={<CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />}
           minute={game.travel.minute} staging={frame} itemOut={itemOutCard(game, frame.itemOut)} pictureAlt={asset.altJa}
           cast={{ heroine: { emotion: heroineEmotion, mark: reaction?.mark } }} plate={plate}

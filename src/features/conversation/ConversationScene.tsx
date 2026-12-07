@@ -103,7 +103,7 @@ export type SceneRoot = { [attribute: `data-${string}`]: string | boolean | unde
  * (StageCast), the window with the speaker's name band over it, the window's body (`children`) and the choices above it,
  * the talk's tools, the place of a mini-game's play (MiniGameSlot) and what lies over the whole scene (`over`).
  */
-export function ConversationScene({ talk, dress, className, testId, root, tapsHere = true, hasChoices, picture, minute, staging, atmosphere, itemOut,
+export function ConversationScene({ talk, dress, className, testId, root, hasChoices, picture, minute, staging, atmosphere, itemOut,
   itemsHeld = false, heading, pictureAlt, cast, plate, window: dialogue, choices, tools = true, over, children }: {
   talk: Conversation;
   /** The scene and the city whose outfits dress its figures (SceneDress). */
@@ -111,8 +111,6 @@ export function ConversationScene({ talk, dress, className, testId, root, tapsHe
   className?: string;
   testId?: string;
   root?: SceneRoot;
-  /** The scene takes its own taps (useSceneTap); a guide's are its screen's, its heading and the margins beside it with it. */
-  tapsHere?: boolean;
   hasChoices: boolean;
   /** The scene's picture (CanalScene, a place's photo), under the colour of the time of day (`minute`, the game clock). */
   picture: ReactNode;
@@ -149,7 +147,7 @@ export function ConversationScene({ talk, dress, className, testId, root, tapsHe
   return (
     <SceneDress sceneId={dress.sceneId} cityId={dress.cityId}>
       <div {...root} className={className ? `vn-scene ${className}` : "vn-scene"} data-testid={testId} data-dialogue-hidden={hidden || undefined}
-        data-has-choices={hasChoices} data-quiet={staging?.quiet} data-establishing={talk.establishing || undefined} {...(tapsHere ? talk.sceneTap.props : {})}>
+        data-has-choices={hasChoices} data-quiet={staging?.quiet} data-establishing={talk.establishing || undefined} {...talk.sceneTap.props}>
         <div className="vn-background" data-testid="scene-picture">
           {picture}
           <SceneTint color={sceneTimeTint(minute, air?.tint === "off")} />

@@ -330,7 +330,6 @@ export function GameApp({
   const [screenCreditsOpen, setScreenCreditsOpen] = useState(false);
   const [sceneEpoch, setSceneEpoch] = useState(0);
   const speed = displaySettings.value.dialogueSpeed;
-  const setSpeed = (next: number) => displaySettings.update({ dialogueSpeed: next });
   // The title starts with empty fields (the default names are their placeholders); 設定 fills in the current names.
   const [player, setPlayer] = useState(initialTitle?.player ?? game?.playerName ?? "");
   const [heroine, setHeroine] = useState(initialTitle?.heroine ?? game?.heroineName ?? "");
@@ -693,7 +692,6 @@ export function GameApp({
             key={`${encounter.active.runId}-${sceneEpoch}`}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
             view={encounterScreenView(game, encounter)}
             onChoose={(index) => commit((state) => chooseEncounter(state, index, game.revision, nextRomanceRoll))}
             onAnswer={(index) => commit((state) => answerEncounterQuiz(state, encounter.definition.quiz!.question.options[index].id, game.revision))}
@@ -712,7 +710,6 @@ export function GameApp({
             game={game}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
             onLogoComplete={() => commit((state) => completeArrivalLogo(state, game.revision))}
             onAdvance={() =>
               commit((state) => advanceCityEpilogue(state, game.revision))
@@ -728,7 +725,6 @@ export function GameApp({
             game={game}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
             onAdvance={() =>
               commit((state) => advanceTourismGuide(state, game.revision))
             }
@@ -755,7 +751,6 @@ export function GameApp({
             introHeld={moments.titleHolding}
             game={game}
             speed={speed}
-            onSpeed={setSpeed}
             onNotebook={
               cluesOffered ? note.openClues : undefined
             }
@@ -797,7 +792,6 @@ export function GameApp({
             game={game}
             date={currentDate}
             speed={speed}
-            onSpeed={setSpeed}
             reduceMotion={displaySettings.value.reduceMotion}
             onSelect={(index, revision) =>
               commit((state) => chooseDate(state, index, revision))

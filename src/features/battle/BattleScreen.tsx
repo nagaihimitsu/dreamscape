@@ -46,7 +46,6 @@ interface Props {
   reduceMotion: boolean;
   /** An episode's title card waits or shows over the opening (GameApp's useJourneyMoments): a name plate comes after it. */
   introHeld?: boolean;
-  onSpeed: (speed: number) => void;
   onAdvance: () => void;
   /** The shown choices of a battle's conversation, and choosing one. */
   choices?: ChoiceView[];
@@ -310,7 +309,7 @@ export function BattleScreen({
     stage: { line, scene: stageScene, glide: isDialogue, only: isDialogue ? undefined : (figure) => figureIsEnemy(figure, stageScene) },
     reduceMotion,
     // Outside the talk (an answer's explanation) there is no line to wait for.
-    advance: { go: onAdvance, blocked: coveredByCutIn || choosing, needsReady: isDialogue },
+    advance: { go: onAdvance, blocked: coveredByCutIn, needsReady: isDialogue },
     auto: { can: isDialogue && !!frame && !partEnd && !choosing, enabled: autoAdvanceEnabled, readSkip,
       lineId: isDialogue && frame?.text ? readLineId(battle.id, frame.text) : null },
     tap: { active: isDialogue || feedbackShown, choicesShown: isDialogue && choosing, result: { shown: feedbackShown } },

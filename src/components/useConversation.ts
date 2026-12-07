@@ -43,8 +43,9 @@ export interface ConversationOptions {
   stage: { line: StageLine; scene: StageScene; key?: string; glide?: boolean; only?: (figure: StageFigure) => boolean };
   reduceMotion: boolean;
   /**
-   * Reading on (a tap on the line or the scene, the 「→」, auto mode): `go` runs unless `blocked`, the window is hidden,
-   * something lies over the talk (dialogueObstructed) or, with `needsReady` (the default), the line is still coming.
+   * Reading on (a tap on the line or the scene, the 「→」, auto mode): `go` runs unless `blocked`, choices are shown
+   * (`tap.choicesShown`: they take the press), the window is hidden, something lies over the talk (dialogueObstructed)
+   * or, with `needsReady` (the default), the line is still coming.
    */
   advance: { go: () => void; blocked?: boolean; needsReady?: boolean };
   /** Auto mode and 高速送り (useAutoAdvance): `can` read on by itself now (and the window is shown); the line's read-skip ID. */
@@ -54,8 +55,6 @@ export interface ConversationOptions {
    * the press; `result`: an answer's result standing in the line's place, where a tap calls `go` (else reads on).
    */
   tap: { active?: boolean; choicesShown: boolean; result?: { shown: boolean; go?: () => void } };
-  /** The Ink position: a new one starts the window's reading area at its top (useDialogueScrollReset); none keeps it. */
-  scrollKey?: string | null;
   /** The name band over the speaker (name-band.ts): `shown` while a line names someone (the default). */
   band?: { shown?: boolean };
 }
@@ -65,9 +64,10 @@ export interface ConversationOptions {
  * log, the window (隠す), reading on, auto mode, the scene's taps, the establishing shot, the name band and the choice
  * just taken, leaving the scene.
  */
-export function useConversation({ scene, shot, revision, line, stage: staged, reduceMotion, advance: reading, auto: automatic, tap, scrollKey = null, band: banded = {} }: ConversationOptions) {
+export function useConversation({ scene, shot, revision, line, stage: staged, reduceMotion, advance: reading, auto: automatic, tap, band: banded = {} }: ConversationOptions) {
   const dialogueWindow = useDialogueWindow();
-  const bodyRef = useDialogueScrollReset<HTMLDivElement>(scrollKey);
+  // Each new line starts the window's reading area at its top (useDialogueScrollReset).
+  const bodyRef = useDialogueScrollReset<HTMLDivElement>(line.key);
   const standing = useSceneStage(staged.line, staged.scene, staged.key ?? "", reduceMotion);
   const { stage, focus } = staged.only ? stageKeeping(standing.stage, standing.focus, staged.only) : standing;
   const leaving = standing.leaving;
@@ -77,7 +77,7 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
   const nameCut = useNameCutIn(line.cutIn, line.key, line.cutInHeld);
   const { ready, onReady, entries } = useDialogueLog(scene, revision, line.speaker, line.text, line.delivery, line.letterJa);
   const advance = () => {
-    if (((reading.needsReady ?? true) && !ready) || reading.blocked || dialogueWindow.hidden || dialogueObstructed()) return;
+    if (((reading.needsReady ?? true) && !ready) || reading.blocked || tap.choicesShown || dialogueWindow.hidden || dialogueObstructed()) return;
     reading.go();
   };
   const result = tap.result;
