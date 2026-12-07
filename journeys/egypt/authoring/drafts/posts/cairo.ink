@@ -1,4 +1,5 @@
 // 【下書き】エジプト編・カイロの SNS の投稿（2026-11-29、周りの仕上げの担当）。
+// ★ 2026-12-07 の作り直し（上り舟と下り舟）より前の下書き。ナビール・ダリアなど、今の台本にない人物とフラグを使っている。置く前に、今の筋に合わせて書き直す（作り直しの段4。remake_20261207/SCENE_PLAN.md）。
 // 書き方は authoring/SNS_PLAN.md の「札（書き方）」と、インド編 journeys/golden_triangle/content/stories/posts/delhi.ink。
 // ★ まだ journeys/egypt/content/stories/posts/ に置けない（置くと content:build が止まる）。置く前にそろえるもの：
 //   1. ヒロインの投稿の # images: のアルバムの絵（public/assets/album/eg_album_*.webp）。ID と絵の中身は periphery-tags.md の「アルバムの写真」。

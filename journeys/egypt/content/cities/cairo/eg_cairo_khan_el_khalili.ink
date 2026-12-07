@@ -9,7 +9,7 @@ INCLUDE modules.ink
 
 ::: landmark cairo_khan_el_khalili
 name: ハーン・ハリーリ
-description: 屋根のある路地に店が続く古い市場。ゆうべ舟を値切った露店で、売れた舟の行き先を聞く。
+description: 屋根のある路地に店が続く古い市場。着いた晩に舟を値切った露店で、売れた舟の行き先を聞く。
 image_asset: eg_img_cairo_khan_el_khalili
 battle: eg_cairo_main_khan_el_khalili_battle
 clues: eg_clue_cairo_adly_ledger eg_clue_cairo_adly_price_tag eg_clue_cairo_adly_shelf eg_obs_cairo_khan_el_khalili_shops eg_obs_cairo_khan_el_khalili_roof eg_obs_cairo_khan_el_khalili_alley
@@ -22,7 +22,7 @@ order: guide battle observe
 landmark: cairo_khan_el_khalili
 kind: document
 title: 露店の帳面
-description: 「ナビーラの工房の舟」の頁。売り先が一行ずつ書いてある。ラシード（四艘）。ダウンタウンの宿の支配人（一艘）。路地のアフワ（一艘）。ルクソールの船長（下りの舟を二艘。「北へ帰る舟は縁起がいい」）。船頭アッバース（一艘。見習いの子に）。ゆうべの娘さん（一艘）。
+description: 「ナビーラの工房の舟」の頁。売り先が一行ずつ書いてある。ラシード（四艘）。ダウンタウンの宿の支配人（一艘）。路地のアフワ（一艘）。ルクソールの船長（下りの舟を二艘。「北へ帰る舟は縁起がいい」）。船頭アッバース（一艘。見習いの子に）。値切りの娘さん（一艘）。
 :::
 
 ::: clue eg_clue_cairo_adly_price_tag
@@ -36,7 +36,7 @@ description: 露店の裏の棚に、古い新聞でくるんだ細長い包み�
 landmark: cairo_khan_el_khalili
 kind: document
 title: 店先の棚
-description: ゆうべ舟が置いてあった店先の真ん中に、今朝は樹脂のピラミッドが三つ並んでいる。舟は、一艘も見えない。
+description: 着いた晩には舟が置いてあった店先の真ん中に、今は樹脂のピラミッドが三つ並んでいる。舟は、一艘も見えない。
 :::
 
 ::: clue eg_obs_cairo_khan_el_khalili_shops
@@ -66,19 +66,19 @@ landmark: cairo_khan_el_khalili
 battle: eg_cairo_main_khan_el_khalili_battle
 when: flag eg_letter_read_1
 title: 全部売れる店
-description: ゆうべ舟を買った露店で、ほかの十一艘の行き先を聞く。
+description: 着いた晩に舟を買った露店で、ほかの十一艘の行き先を聞く。
 clear_title: 十艘の行き先
 clear_description: 「十二艘とも売った」はずの帳面に、売り先は十。一艘は娘の誕生日の贈り物に。もう一艘は、はじめから露店に来ていなかった。
 :::
 
 // 観光案内。
 // 市場の下の墓（クイズ1）・宮殿の町（クイズ2）・カフェの客（クイズ3）は言わない。
-// 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（ゆうべ自分も値切ったので、比べて笑う）。
+// 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（着いた晩に自分も値切ったので、比べて笑う）。
 === eg_cairo_khan_el_khalili_guide ===
 # scene: guide
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-昼の石の門をくぐると、路地に屋根がかかっていた。ゆうべのランタンは、灯りを消して、ただの色ガラスの籠になっている。
+昼の石の門をくぐると、路地に屋根がかかっていた。着いた晩のランタンは、灯りを消して、ただの色ガラスの籠になっている。
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
@@ -100,7 +100,7 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 今の、見た？　歩いただけで、値段が下がった
 # speaker: heroine
 # emotion: teasing
-ゆうべのわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ
+あの晩のわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ
 # speaker: narrator
 # term: eg_term_ahwa
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
@@ -108,7 +108,7 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 
 ::: battle eg_cairo_main_khan_el_khalili_battle
 title: 全部売れる店
-description: ゆうべ舟を買った露店で、ほかの十一艘の行き先を聞く。帳面を見せる代わりに、露店の主は娘の宿題を手伝えと言う。
+description: 着いた晩に舟を買った露店で、ほかの十一艘の行き先を聞く。帳面を見せる代わりに、露店の主は娘の宿題を手伝えと言う。
 landmark: cairo_khan_el_khalili
 enemy_name: アドリー
 enemy_title: 全部売れる店の主
@@ -135,7 +135,7 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 # person: eg_hazem
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-ゆうべの露店は、昼の光の中で見ると、ずいぶん小さかった。
+あの晩の露店は、昼の光の中で見ると、ずいぶん小さかった。
 # speaker: narrator
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: eg_hazem
@@ -148,7 +148,7 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 # speaker: narrator
 奥の椅子で、アドリーが顔を上げた。膝の上に、表紙のよれた薄い本を広げている。
 # speaker: eg_adly
-おう、ゆうべの値切り上手か。あの舟、もう割ってないだろうな
+おう、あの晩の値切り上手か。あの舟、もう割ってないだろうな
 # speaker: heroine
 # emotion: smile
 割ってません。……あの、あの工房の舟、ほかに誰が買ったか、教えてもらえませんか
@@ -214,7 +214,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: narrator
 {heroine_name}は帳面の頁に、人さし指を置いた。一行ずつ、声に出して数えていく。
 # speaker: heroine
-ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘。ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……ゆうべの娘さん、一艘
+ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘。ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘
 # speaker: heroine
 # emotion: serious
 十。……十二艘じゃなくて、十艘です
@@ -252,7 +252,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: eg_hazem
 ……数え間違いだよ、アドリー
 # speaker: narrator
-ハーゼムは、ランタンの屋台の方を見ていた。ゆうべと同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
+ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
 # speaker: enemy
 で、なんでそんなに、あの舟の行き先を知りたい
 # speaker: eg_hazem
@@ -375,7 +375,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 アドリーは、しばらく{heroine_name}の顔を見ていた。それから、包みを新聞で巻き直し、紐を、前よりきつく結んだ。
 # speaker: enemy
-……ゆうべ、あんたに負けたのが、少し分かった
+……あの晩、あんたに負けたのが、少し分かった
 # speaker: enemy
 帳面の頁は、写していけ。行き先が分かれば、あんたらの足で回れる。おれの店は、全部売れる店だ。……売り先まで、売り物にはしないがな
 # speaker: narrator
@@ -390,7 +390,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 === eg_cairo_main_khan_el_khalili_battle_claim ===
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: enemy
-あの工房の舟は、十二艘。全部、売った。ゆうべのあんたので、最後の一艘だ
+あの工房の舟は、十二艘。全部、売った。あの晩のあんたので、最後の一艘だ
 # speaker: enemy
 うちの棚は、毎晩空っぽになる。売れ残りは、一艘もない。帳面を見たって、同じことさ
 ->->
