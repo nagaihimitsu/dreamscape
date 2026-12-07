@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { servedFileId } from "./served-file";
 import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
 
 // The background music (2026-11-12): one MP3 a track at a layer's `public/assets/bgm/<ID>.mp3` (the root public/ for the
@@ -13,7 +14,7 @@ import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
 
 /** The folder below a layer's `public/` that holds its tracks (served at the same path). */
 export const MUSIC_FOLDER = "assets/bgm";
-const MUSIC_EXTENSION = ".mp3";
+const MUSIC_EXTENSION = "mp3";
 /**
  * The values `# bgm:` gives besides a track: `stop` (silence from that line on) and `default` (the scene's usual track
  * again). No track may take these IDs.
@@ -23,14 +24,11 @@ export const BGM_DEFAULT = "default";
 export const RESERVED_TRACK_IDS: readonly string[] = [BGM_STOP, BGM_DEFAULT];
 
 /** The served path of a track (`assets/bgm/<ID>.mp3`). */
-export const musicPath = (trackId: string): string => `${MUSIC_FOLDER}/${trackId}${MUSIC_EXTENSION}`;
+export const musicPath = (trackId: string): string => `${MUSIC_FOLDER}/${trackId}.${MUSIC_EXTENSION}`;
 
 /** The ID of a served path that names a track (`assets/bgm/<ID>.mp3`, directly in the folder), or undefined for any other path. */
 export function trackIdOf(assetPath: string): string | undefined {
-  const prefix = `${MUSIC_FOLDER}/`;
-  if (!assetPath.startsWith(prefix) || !assetPath.endsWith(MUSIC_EXTENSION)) return undefined;
-  const id = assetPath.slice(prefix.length, -MUSIC_EXTENSION.length);
-  return SOUND_ID.test(id) ? id : undefined;
+  return servedFileId(assetPath, MUSIC_FOLDER, [MUSIC_EXTENSION], SOUND_ID);
 }
 
 /** A track's ID as a play value or a tag names it (content:build checks that the track exists and may play there). */
@@ -71,18 +69,6 @@ export const musicCatalogSchema = z.object({
   sources: z.array(soundSourceSchema),
   tracks: z.array(soundEntrySchema),
   play: journeyMusicPlaySchema.optional(),
-}).strict();
-
-/**
- * Every layer's presentation/music.json merged (scripts/content-layout.ts): the sources and tracks of every list (the
- * shared one first), and each list's `play` by its layer (`core` for the shared list, else the journey's ID), checked
- * one by one by content:build.
- */
-export const mergedMusicCatalogSchema = z.object({
-  schemaVersion: z.literal(1),
-  sources: z.array(soundSourceSchema),
-  tracks: z.array(soundEntrySchema),
-  play: z.record(z.string().min(1), z.unknown()).optional(),
 }).strict();
 
 export type RootMusicPlay = z.infer<typeof rootMusicPlaySchema>;

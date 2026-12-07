@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
-import { episodes, getCityContent, getCityStoryBackground, progression, scenes } from "../content";
+import { episodes, getCityContent, getCityStoryBackground, scenes } from "../content";
 import {
   beginStory,
   continueStory,
@@ -14,7 +14,7 @@ import {
 import type { GameState } from "./game";
 import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { sceneOfAddress } from "./reservations";
-import { evaluateProgression } from "./date-rules";
+import { evaluateProgression, getPlayerAddress } from "./date-rules";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { narrationAt, tourMoment } from "./moments";
 import { leftCityIds } from "./round-trip";
@@ -46,11 +46,8 @@ export function activeEpilogueStoryId(active: z.infer<typeof activeEpilogueSchem
   return null;
 }
 function variables(state: GameState) {
-  const suffix = progression.stages.find(
-    (item) => item.stage === state.romanceStage,
-  )!.playerSuffix;
   return {
-    player_address: `${state.playerName}${suffix}`,
+    player_address: getPlayerAddress(state),
     romance_stage: state.romanceStage,
     ending_reached: state.endingReached,
   };

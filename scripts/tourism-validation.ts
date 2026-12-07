@@ -4,7 +4,7 @@ import { hasObservation, observationPhotoIds, type LandmarkDefinition, type Tour
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { forEachCondAssignment } from "./scene-conditions";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
-import type { DialogueObserver } from "./dialogue-expression-validation";
+import type { DialogueObserver } from "./dialogue-line-validation";
 import { unique } from "./content-validation-utils";
 
 /**

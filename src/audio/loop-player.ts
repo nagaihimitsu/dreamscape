@@ -1,4 +1,4 @@
-import { AUDIO_GESTURES, audioContext, onAudioStateChange, onPageHidden, runningAudioContext, wantAudio } from "./audio-context";
+import { audioContext, gestureListener, onAudioStateChange, onPageHidden, runningAudioContext, wantAudio } from "./audio-context";
 import type { MusicDuck, SceneMusic } from "./scene-music";
 import { served } from "../components/served";
 
@@ -125,7 +125,7 @@ export function createLoopPlayer({ part, pathOf, volumeOf, duckLevels, labelJa }
   let active: Deck | null = null;
   /** Where each recently stopped track was (seconds), the most recent last. */
   const positions = new Map<string, number>();
-  let gestureListening = false;
+  const listenForGesture = gestureListener(onGesture);
   let warned = false;
 
   /** The two decks, made once (none where the page has no audio element). */
@@ -332,15 +332,6 @@ export function createLoopPlayer({ part, pathOf, volumeOf, duckLevels, labelJa }
     if (!active || active.element.paused) apply();
     for (const deck of pair) if (!deck.unlocked && deck !== active) unlock(deck);
     listenForGesture(pair.some((deck) => !deck.unlocked));
-  }
-
-  function listenForGesture(on: boolean) {
-    if (on === gestureListening || typeof document === "undefined") return;
-    gestureListening = on;
-    for (const type of AUDIO_GESTURES) {
-      if (on) document.addEventListener(type, onGesture, true);
-      else document.removeEventListener(type, onGesture, true);
-    }
   }
 
   /** Ramps the lowering (and the quiz's muffle) to the current level in `seconds`. */

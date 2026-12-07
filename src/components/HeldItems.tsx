@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useState } from "react";
 import { DEFAULT_ITEM_ICON } from "../content/code-images";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
@@ -7,7 +7,6 @@ import { CloseButton } from "./Modal";
 import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
 import { MOTION } from "./motion";
-import { focusQuietly } from "./scene-focus";
 import { served } from "./served";
 
 import { t } from "../i18n";
@@ -50,20 +49,17 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
   items: HeldItem[]; gained?: number; spent?: { count: number; iconPath?: string }; newIds?: readonly string[];
   onSeen?: () => void;
 }) {
-  const [open, setOpen] = useState(false);
   // The items new as the detail opened: their 「NEW」 stays while it is open (the next opening has none).
   const [openedNew, setOpenedNew] = useState<readonly string[]>([]);
   const gainedPlaying = useCuePlaying(gained, SPARKLE_MS);
   const spentPlaying = useCuePlaying(spent?.count, SPENT_MS);
-  const groupRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const detailRef = useRef<HTMLDivElement>(null);
-  const id = useId();
   const single = items.length === 1 ? items[0] : undefined;
-  const shown = open && items.length > 0;
   const fresh = newIds.length > 0;
-
-  useHeaderPopover({ shown, close: () => setOpen(false), group: groupRef, button: buttonRef, panel: detailRef });
+  const popover = useHeaderPopover(items.length > 0, () => {
+    setOpenedNew(newIds);
+    if (fresh) onSeen?.();
+  });
+  const { shown } = popover;
 
   const ghost = spentPlaying && spent
     ? <span key={spent.count} className="held-item-ghost" aria-hidden="true"><img src={iconPath(spent.iconPath)} alt="" /></span>
@@ -71,35 +67,12 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
   // The last item given away: its icon still floats up from where the button was.
   if (!items.length) return ghost && <span className="held-items-gone" aria-hidden="true">{ghost}</span>;
   const isNew = (item: HeldItem) => openedNew.includes(item.id);
-  const close = (focusWasInside: boolean) => {
-    setOpen(false);
-    if (focusWasInside) buttonRef.current && focusQuietly(buttonRef.current);
-  };
   return (
-    <div
-      className="held-items"
-      ref={groupRef}
-      role="group"
-      aria-label={t("所持品")}
-      onBlur={(event) => {
-        const next = event.relatedTarget;
-        if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
-      }}
-    >
+    <div className="held-items" {...popover.groupProps} aria-label={t("所持品")}>
       <button
-        ref={buttonRef}
-        type="button"
+        {...popover.buttonProps}
         className={`held-item-button fx-host${single ? "" : " held-items-bag"}`}
         aria-label={`${single ? t("{name}の詳細", { name: single.name }) : t("所持品（{count}個）", { count: items.length })}${fresh ? t("、新しい品物あり") : ""}`}
-        aria-expanded={shown}
-        aria-controls={shown ? `${id}-detail` : undefined}
-        onClick={() => {
-          if (!shown) {
-            setOpenedNew(newIds);
-            if (fresh) onSeen?.();
-          }
-          setOpen(!shown);
-        }}
       >
         {/* A new key per new or spent item plays its cue once; one item to more (or back) keeps it. */}
         <span key={`picture-${gained ?? 0}-${spent?.count ?? 0}`} className="held-item-picture"
@@ -113,15 +86,12 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
         {fresh && <NewDot />}
       </button>
       {shown && <>
-        <DismissLayer owner={groupRef.current} onClose={close} />
-        <div ref={detailRef} id={`${id}-detail`} className="held-item-detail" role="dialog" aria-labelledby={`${id}-name`}>
+        <DismissLayer owner={popover.group.current} onClose={popover.close} />
+        <div {...popover.panelProps} className="held-item-detail">
           <div className="held-item-detail-heading">
-            <strong id={`${id}-name`}>{single ? single.name : t("所持品（{count}個）", { count: items.length })}</strong>
+            <strong id={popover.nameId}>{single ? single.name : t("所持品（{count}個）", { count: items.length })}</strong>
             {single && isNew(single) && <NewTag />}
-            <CloseButton className="held-item-close" label={single ? t("品物の詳細を閉じる") : t("所持品を閉じる")} onClose={() => {
-              setOpen(false);
-              buttonRef.current && focusQuietly(buttonRef.current);
-            }} />
+            <CloseButton className="held-item-close" label={single ? t("品物の詳細を閉じる") : t("所持品を閉じる")} onClose={() => popover.close(true)} />
           </div>
           {single
             ? <><p>{single.description}</p><ItemLines item={single} /></>

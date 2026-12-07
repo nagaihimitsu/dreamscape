@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType } from "react";
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
+import { useFrameDraws } from "../frame-draws";
 import { searchAutoActionAt, searchEnding, searchIdleMs, searchProgress, searchRoundAt, type SearchAction, type SearchEnding, type SearchGame, type SearchProgress, type SearchRecord, type SearchSetup } from "./engine";
 import "./engine.css";
 
@@ -101,7 +102,7 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
     const searchedByLooking = useRef(false);
     /** When the round on show came on show (its own time, limitMs, counts from it). */
     const roundAt = useRef(0);
-    const draws = useRef(new Set<(ms: number) => void>());
+    const { frames, drawAll } = useFrameDraws<number>();
     const latest = useRef(props);
     latest.current = props;
     const latestView = useRef(view);
@@ -179,7 +180,7 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
             latest.current.status(text);
           }
         }
-        for (const draw of draws.current) draw(ms);
+        drawAll(ms);
       });
     }, [clock, autoRecord, setup, act, finish]);
     const live = auto === null && view.ending === null;
@@ -191,10 +192,6 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
       lastActive.current = clock.now();
       if (searching === true) searchedByLooking.current = true;
     }, [clock]);
-    const frames = useCallback((draw: (ms: number) => void) => {
-      draws.current.add(draw);
-      return () => { draws.current.delete(draw); };
-    }, []);
     const Field = skin.Field;
     const hint = typeof skin.hintJa === "function" ? skin.hintJa(view) : skin.hintJa;
     return (

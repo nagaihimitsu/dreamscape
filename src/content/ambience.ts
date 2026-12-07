@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
 import { BGM_DEFAULT, BGM_STOP, musicDataSchema } from "./music";
+import { servedFileId } from "./served-file";
 
 // The ambience (環境音, 2026-11-13 user decision): a quiet looping sound of the place under the background music, one MP3 a
 // track at a layer's `public/assets/ambience/<ID>.mp3` (the root public/ for the shared tracks, a journey's public/ for
@@ -14,20 +15,17 @@ import { BGM_DEFAULT, BGM_STOP, musicDataSchema } from "./music";
 
 /** The folder below a layer's `public/` that holds its tracks (served at the same path). */
 export const AMBIENCE_FOLDER = "assets/ambience";
-const AMBIENCE_EXTENSION = ".mp3";
+const AMBIENCE_EXTENSION = "mp3";
 /** The values `# ambience:` gives besides a track (as `# bgm:`): silence from that line on, the place's own again. */
 export const AMBIENCE_STOP = BGM_STOP;
 export const AMBIENCE_DEFAULT = BGM_DEFAULT;
 
 /** The served path of a track (`assets/ambience/<ID>.mp3`). */
-export const ambiencePath = (trackId: string): string => `${AMBIENCE_FOLDER}/${trackId}${AMBIENCE_EXTENSION}`;
+export const ambiencePath = (trackId: string): string => `${AMBIENCE_FOLDER}/${trackId}.${AMBIENCE_EXTENSION}`;
 
 /** The ID of a served path that names a track (`assets/ambience/<ID>.mp3`, directly in the folder), or undefined for any other path. */
 export function ambienceIdOf(assetPath: string): string | undefined {
-  const prefix = `${AMBIENCE_FOLDER}/`;
-  if (!assetPath.startsWith(prefix) || !assetPath.endsWith(AMBIENCE_EXTENSION)) return undefined;
-  const id = assetPath.slice(prefix.length, -AMBIENCE_EXTENSION.length);
-  return SOUND_ID.test(id) ? id : undefined;
+  return servedFileId(assetPath, AMBIENCE_FOLDER, [AMBIENCE_EXTENSION], SOUND_ID);
 }
 
 const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
@@ -47,18 +45,6 @@ export const ambienceCatalogSchema = z.object({
   sources: z.array(soundSourceSchema),
   tracks: z.array(soundEntrySchema),
   play: ambiencePlaySchema.optional(),
-}).strict();
-
-/**
- * Every layer's presentation/ambience.json merged (scripts/content-layout.ts): the sources and tracks of every list (the
- * shared one first), and each list's `play` by its layer (`core` for the shared list, else the journey's ID), checked
- * one by one by content:build.
- */
-export const mergedAmbienceCatalogSchema = z.object({
-  schemaVersion: z.literal(1),
-  sources: z.array(soundSourceSchema),
-  tracks: z.array(soundEntrySchema),
-  play: z.record(z.string().min(1), z.unknown()).optional(),
 }).strict();
 
 /** Where a journey's tracks play, as the game reads them: every place given a track of its own. */

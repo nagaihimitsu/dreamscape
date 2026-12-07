@@ -1,11 +1,10 @@
 import path from "node:path";
 import {
-  AMBIENCE_DEFAULT, AMBIENCE_FOLDER, AMBIENCE_STOP, ambienceIdOf, ambiencePath, ambiencePlaySchema, mergeAmbiencePlay,
-  mergedAmbienceCatalogSchema, type AmbienceData, type AmbiencePlay,
+  AMBIENCE_DEFAULT, AMBIENCE_FOLDER, AMBIENCE_STOP, ambienceIdOf, ambiencePath, ambiencePlaySchema, mergeAmbiencePlay, type AmbienceData, type AmbiencePlay,
 } from "../src/content/ambience";
 import { isObject } from "../src/content/json-object";
 import { RESERVED_TRACK_IDS } from "../src/content/music";
-import { SOUND_ID, type SoundSource } from "../src/content/sounds";
+import { mergedTrackCatalogSchema, SOUND_ID, type SoundSource } from "../src/content/sounds";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import type { ContentWarning } from "./content-report";
 import { audioTagsOf, journeyPlaceIds, playIssuesText, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
@@ -63,7 +62,7 @@ const EMPTY = { schemaVersion: 1 as const, sources: [], tracks: [], play: undefi
  */
 export function ambienceRegistry(sources: Pick<ContentSources, "root" | "layers" | "catalogs" | "publicFiles" | "cities">): AmbienceRegistry {
   const merged = sources.catalogs[AMBIENCE_KIND];
-  const catalog = merged ? parseCatalog(sources, mergedAmbienceCatalogSchema, AMBIENCE_KIND) : EMPTY;
+  const catalog = merged ? parseCatalog(sources, mergedTrackCatalogSchema, AMBIENCE_KIND) : EMPTY;
   const show = (file: string) => displayPath(sources.root, file);
   const errors: string[] = [];
   const tracks = registerListedAudio(sources, AMBIENCE_FILES, { sources: catalog.sources, entries: catalog.tracks },

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { servedFileId } from "../content/served-file";
 
 // The pictures a use gives a skin from its journey (`art.<slot> <imageId>`; 2026-11-13 user decision: 「クリケットとか、背景は
 // あった方が盛り上がると思う」): one file each at a journey's `photos/minigames/<ID>.<webp|png|jpg|jpeg>` (or its city's, or the root's `public/assets/minigames/`),
@@ -16,13 +17,7 @@ export const MINI_GAME_ART_SPRITE_EXTENSIONS: readonly string[] = ["webp", "png"
 
 /** The ID of a served path that names a mini-game picture (directly in the folder), or undefined for any other path. */
 export function miniGameArtIdOf(assetPath: string): string | undefined {
-  const prefix = `${MINI_GAME_ART_FOLDER}/`;
-  if (!assetPath.startsWith(prefix)) return undefined;
-  const name = assetPath.slice(prefix.length);
-  const dot = name.lastIndexOf(".");
-  const id = name.slice(0, dot);
-  const extension = name.slice(dot + 1);
-  return dot > 0 && MINI_GAME_ART_ID.test(id) && (MINI_GAME_ART_EXTENSIONS as readonly string[]).includes(extension) ? id : undefined;
+  return servedFileId(assetPath, MINI_GAME_ART_FOLDER, MINI_GAME_ART_EXTENSIONS, MINI_GAME_ART_ID);
 }
 
 /** One mini-game picture: its ID, its served path and the journey whose public/ serves it (null: the root public/). */

@@ -31,13 +31,12 @@ import type { Condition } from "../src/content/condition-schemas";
 import { validateBackgroundAssets, validateBackgroundPlaces, validateCharacters } from "./presentation-validation";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { createDialogueReactionValidator } from "./dialogue-reaction-validation";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { validateMemoryReferences } from "../src/story/memory";
 import { validateItemReferences } from "../src/story/items";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
 import { NIGHT_START } from "../src/domain/travel";
-import { createDialogueExpressionValidator, type DialogueObserver } from "./dialogue-expression-validation";
+import { createDialogueExpressionValidator, createDialogueReactionValidator, type DialogueObserver } from "./dialogue-line-validation";
 import {
   battleCatalogSchema,
   quizSchema,
@@ -732,8 +731,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     characters.characters.map((character) => character.id),
   );
   const observeForStory = (storyId: string): DialogueObserver =>
-    (text, speaker, explicitEmotion) => {
-      expressionValidator.observe(storyId, text, speaker, explicitEmotion);
+    (text, speaker) => {
+      expressionValidator.observe(storyId, text, speaker);
       reactionValidator.observe(storyId, text, speaker);
     };
   // Tours (tour design stage 2a): their shape here (the scene table reads their steps: `# at: tour <tour> <step>`); their rules
