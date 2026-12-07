@@ -122,6 +122,10 @@ enemy_quote: 「値段とは、約束だ」
 中庭の泉の向こうに、足場に囲まれた時計塔が立っている。
 # speaker: narrator
 塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+{ cond("city luxor"):
+    # speaker: narrator
+    ベンチの端に、杖が一本、立てかけてある。右の足首には、まだ白い布が巻いてあった。
+}
 # speaker: heroine
 # emotion: surprised
 ……ラシードさん？
@@ -137,18 +141,32 @@ enemy_quote: 「値段とは、約束だ」
 ラシードは、パンを持った手で、足場の中の止まった文字盤を指した。
 # speaker: enemy
 坂の下から歩いてきた。タクシーは、六十ポンドと言った。あの坂は、四十が正しい値段だ
-# speaker: heroine
-# emotion: teasing
-……それで、歩いて
+{ cond("city luxor"):
+    # speaker: heroine
+    # emotion: teasing
+    ……その足で、歩いて
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    ……それで、歩いて
+}
 # speaker: enemy
 約束より一ポンドでも高いなら、歩く。わたしの足は、ただだ
 # speaker: narrator
 {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
-# speaker: heroine
-# emotion: serious
-あの、ラシードさん。手紙の最後の行の、なぞなぞのこと……それと、ラシードさんの四艘の舟のこと、聞いてもいいですか
-# speaker: enemy
-スフィンクスの前で、と言った。約束は、場所ごと守る
+{ cond("episode eg_cairo_main_great_sphinx"):
+    # speaker: heroine
+    # emotion: serious
+    あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか
+    # speaker: enemy
+    なぞは、もう出した。……舟の話は、また別の取引だ
+- else:
+    # speaker: heroine
+    # emotion: serious
+    あの、ラシードさん。手紙の最後の行の、なぞなぞのこと……それと、ラシードさんの四艘の舟のこと、聞いてもいいですか
+    # speaker: enemy
+    スフィンクスの前で、と言った。約束は、場所ごと守る
+}
 # speaker: enemy
 それに、わたしは、ものを知らぬ者とは取引をしない。舟の話がしたいなら、まず、この場所の話だ
 # speaker: enemy
@@ -201,7 +219,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 # speaker: enemy
 ……あのハーゼムなら、やりかねんがね
 # speaker: narrator
-二人は、城壁の上の見晴らしの台へ回った。眼下に、カイロの屋根が、霞の果てまで続いていた。
+ラシードについて、城壁の上の見晴らしの台へ回った。眼下に、カイロの屋根が、霞の果てまで続いていた。
 # speaker: narrator
 城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
 # speaker: narrator
@@ -243,7 +261,7 @@ wrong: 長たちは、称号や贈り物を受け取って帰ったのでも、�
 # se: pigeon_flutter
 城壁の上から、鳩が一羽、飛び立った。
 # speaker: narrator
-二人はしばらく、細い坂を見下ろしていた。
+しばらく、誰も、細い坂から目を離さなかった。
 # speaker: narrator
 見晴らしの台の端に、紺の制服の老人が、折りたたみの椅子を出して座っていた。足もとに、湯気の立つお茶のコップと、小さなラジオ。
 # speaker: narrator
@@ -328,8 +346,13 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 だから、四十年、続いた
 # speaker: narrator
 口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
-# speaker: enemy
-なぞは、スフィンクスの前で出す。……来るときは、歩いてきなさい。歩けば、道の値段が分かる
+{ cond("episode eg_cairo_main_great_sphinx"):
+    # speaker: enemy
+    どこへ行くにも、歩きなさい。歩けば、道の値段が分かる
+- else:
+    # speaker: enemy
+    なぞは、スフィンクスの前で出す。……来るときは、歩いてきなさい。歩けば、道の値段が分かる
+}
 # speaker: narrator
 # leave: enemy
 ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。

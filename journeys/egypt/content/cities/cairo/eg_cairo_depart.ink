@@ -137,7 +137,7 @@ INCLUDE modules.ink
 # person: eg_rashid
 # background: eg_bg_cairo_station
 # speaker: narrator
-夜の上エジプト駅。ホームへ下りる階段の上で、切符を確かめていたときだった。
+上エジプト駅。ホームへ下りる階段の上で、切符を確かめていたときだった。
 # speaker: eg_hazem
 # se: footsteps_run
 待って！　……待って、乗る前に！
@@ -190,7 +190,7 @@ INCLUDE modules.ink
     ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
 }
 # speaker: eg_hazem
-ばあちゃんは、その十二艘を四十年、工房に飾ってた。一艘も売らなかった。……先月、ぼくが売った。十二艘とも。借金があって
+ばあちゃん——ナビーラは、その十二艘を四十年、工房に飾ってた。一艘も売らなかった。……先月、ぼくが売った。十二艘とも。借金があって
 # speaker: heroine
 # emotion: surprised
 アドリーさんのお店に……？
@@ -222,7 +222,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 君には聞いていない
 # speaker: narrator
-発車を告げる放送が、頭の上を流れていった。{heroine_name}が、こちらを見た。
+乗り場の番線を告げる放送が、頭の上を流れていった。{heroine_name}が、こちらを見た。
 * [「売ってもいいんじゃない？」 # option: suggest_sale]
     # set: eg_cairo_suggested_sale
     # speaker: heroine
@@ -278,6 +278,7 @@ INCLUDE modules.ink
 # emotion: worried
 ……いえ
 # speaker: eg_salah
+# unnamed
 そうですか。……ご旅行、お気をつけて
 # speaker: narrator
 帳面の男は、丁寧に頭を下げて、階段を下りていった。スーツケースの陰から、ハーゼムが、ゆっくり立ち上がった。
@@ -286,6 +287,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: teasing
 ……スーツケースの陰に隠れる友だち？
+# speaker: eg_hazem
+……アドリーなら、十二艘の行き先を帳面につけてる。行き先さえ分かれば
 # speaker: narrator
 {heroine_name}は、バッグから舟を出して、そっと耳の横で振った。
 # speaker: heroine
@@ -332,7 +335,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 
 ::: battle eg_cairo_special_b_ramses_station
 title: 駅を見捨てた王
-description: 南へ発つ夜、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
+description: 夜行で南へ発つ前、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
 landmark: cairo_ramses_station
 enemy_name: ムスタファ
 enemy_title: 王の足もとの新聞売り
@@ -386,13 +389,15 @@ portrait: abstract
 # background: eg_bg_cairo_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
-夜の上エジプト駅。真新しいホームに、南へ向かう長い列車が入ってくる。
+上エジプト駅。真新しいホームに、南へ向かう長い夜行が入ってくる。
 { cond("seen eg_cairo_depart_first_night"):
     # speaker: narrator
-    ハーゼムとラシードは、少し先の柱のそばで、まだ寝台の値段のことを言い合っていた。
+    ハーゼムとラシードは、少し先の柱のそばで、何か言い合っていた。寝台の値段がどうとか、聞こえてくる。
 }
 # speaker: narrator
-柱のそばに、新聞の束を小脇に抱えた老人が立っていた。束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
+柱のそばに、新聞の束を小脇に抱えた老人が立っていた。
+# speaker: narrator
+束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
 # speaker: eg_mustafa
 # unnamed
 夕刊、夕刊……
@@ -489,7 +494,7 @@ answer: 人が王の周りをぐるりと歩けるよう、車が入れなくな
 correct: 2
 hint: 像は、ただ広場に立っただけではなかった。地図の上でも、広場の何かが変わった。
 right: 1955年、ナセル首相は、メンフィスの近くで割れて見つかっていた像を、カイロの中央駅（ラムセス駅）の前の広場へ移しました。像は元の高さに組み直されて台の上に立ち、広場は「ラムセス広場」と名を変えました。それまでの名は、バーブ・アル＝ハディード広場です。
-wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。車も通り続けていて、像は後に、その車の揺れに悩まされることになります。
+wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。
 :::
 
 # background: eg_bg_cairo_station
@@ -529,7 +534,9 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 }
 # background: eg_bg_cairo_station
 # speaker: narrator
-ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。2006年。2018年。指が、その間で止まった。
+ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。
+# speaker: narrator
+2006年。2018年。指が、その間で止まった。
 # speaker: enemy
 十二年……
 # speaker: enemy
@@ -678,7 +685,9 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_mustafa
 夕刊、夕刊！　南へお発ちのみなさま、夕刊！
 # speaker: narrator
-売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。ムスタファは束を抱え直して、窓から窓へ歩いていった。
+売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。
+# speaker: narrator
+ムスタファは束を抱え直して、窓から窓へ歩いていった。
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……言いそびれた。記者のまま、乗ることになりそう
@@ -1269,7 +1278,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine
-    ルクソールのパンには、目の印がなかったんです。……毎朝、探しちゃった
+    ルクソールのパンには、目の印がなかったんです。……つい、探しちゃった
 }
 { cond("seen eg_cairo_bread_2"):
     # speaker: eg_said_baker

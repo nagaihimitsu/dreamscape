@@ -129,6 +129,8 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 // 主人公の3択はどれも正解にしない。どれでも、包みを開けないと決めるのは彼女。
 // 帳面の行き先（ラシード・支配人・アフワ・ルクソールの船長・船頭アッバース・彼女）は、ほかの場面で見つかる舟の場所と同じ（DESIGN 5章の表）。
 // 頭の # on_done: clue で、帳面を手がかり帳に残す（北行きの寝台の推理クイズBで、売り先の数を読む）。
+// ルクソールの後、北行きの推理クイズBでハーゼムが白状した後（フィナーレの後も）に遊ぶ道は、ハーゼムの台詞だけを
+// cond("battle eg_luxor_special_b_train") で分ける（腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene: battle
 # on_done: clue eg_clue_cairo_adly_ledger
@@ -138,13 +140,23 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 あの晩の露店は、昼の光の中で見ると、ずいぶん小さかった。
 # speaker: narrator
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
-# speaker: eg_hazem
-アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ。……十二艘の行き先が分かれば、腹を確かめられる
-# speaker: heroine
-# emotion: serious
-確かめるって……買った人の舟だよ
-# speaker: eg_hazem
-見るだけだよ。見るだけ
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ。……ばあちゃんの舟の行き先、一度、ちゃんと書き写しておきたい
+    # speaker: heroine
+    # emotion: smile
+    ……うん。今度は、確かめるためじゃなくて、だね
+    # speaker: eg_hazem
+    見るだけだよ。……ほんとに、見るだけ
+- else:
+    # speaker: eg_hazem
+    アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ。……十二艘の行き先が分かれば、腹を確かめられる
+    # speaker: heroine
+    # emotion: serious
+    確かめるって……買った人の舟だよ
+    # speaker: eg_hazem
+    見るだけだよ。見るだけ
+}
 # speaker: narrator
 奥の椅子で、アドリーが顔を上げた。膝の上に、表紙のよれた薄い本を広げている。
 # speaker: eg_adly
@@ -245,8 +257,13 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: heroine
 # reaction: heroine,happy,heart
 ……それは、いちばん高い値段ですね
-# speaker: eg_hazem
-じゃあ、残りの一艘は？　十と、娘さんので、十一。十二艘目は
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    十と、娘さんので、十一。……十二艘目のことは、ぼくが言うよ
+- else:
+    # speaker: eg_hazem
+    じゃあ、残りの一艘は？　十と、娘さんので、十一。十二艘目は
+}
 # speaker: enemy
 おまえが持ってきたのは、十一艘だ
 # speaker: narrator
@@ -255,15 +272,26 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える
 # speaker: enemy
 ……あの工房の舟は十二艘で一式だから、十二艘と言っただけだ
-# speaker: eg_hazem
-……数え間違いだよ、アドリー
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    ……うん。その一艘は、ぼくの鞄の中だ。はじめから
+- else:
+    # speaker: eg_hazem
+    ……数え間違いだよ、アドリー
+}
 # speaker: narrator
 ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
 # speaker: enemy
 で、なんでそんなに、あの舟の行き先を知りたい
-# speaker: eg_hazem
-# reaction: heroine,surprised_big,sweat
-ばあちゃんの金が、舟の腹に入ってるかもしれないんだよ！
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    # reaction: heroine,surprised_big,sweat
+    ばあちゃんの舟だからだよ！　金の舟だろうと、なかろうと！
+- else:
+    # speaker: eg_hazem
+    # reaction: heroine,surprised_big,sweat
+    ばあちゃんの金が、舟の腹に入ってるかもしれないんだよ！
+}
 # speaker: narrator
 声が、大きすぎた。
 # speaker: narrator
@@ -348,8 +376,13 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: heroine
 # emotion: smile
 ……これも、同じ工房の舟だ。目が、同じ
-# speaker: eg_hazem
-腹を開けて確かめれば、すぐ分かる。継ぎ目をほどいて、また閉じれば——
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: eg_hazem
+    ……それも、ばあちゃんの舟だ
+- else:
+    # speaker: eg_hazem
+    腹を開けて確かめれば、すぐ分かる。継ぎ目をほどいて、また閉じれば——
+}
 # speaker: enemy
 娘の舟だ
 # speaker: narrator
@@ -547,12 +580,15 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 // カリームの欲しいもの：ラジオの曲の歌い出しを、客より早く当てること。客の話を短くまとめて返す癖も、そのまま。
 // 本筋の後（# priority: +1）。本筋がまだなら噂の行を出さない（cond。本筋は手紙の一度目の読みの後なので、この場面も同じ条件にした）。
 // 結果の選択肢に関係値は付けない（docs/13 4.4）。おまかせは clean_escape。
+// フィナーレの後（エピローグの前の街歩き）は出さない（# until: episode eg_cairo_finale。サラーハは台地で舟の中を見ているので、
+// ムーサが「金の舟」を追ってくる理由がない。彼女も舟を開けた後。2026-12-07 の点検 G1-01）。
 === eg_cairo_khan_ahwa ===
 # scene: encounter
 # title: 先に着いていた話
 # at: visit cairo_khan_el_khalili
 # priority: +1
 # when: flag eg_letter_read_1
+# until: episode eg_cairo_finale
 # person: eg_karim
 # background: eg_bg_cairo_khan_el_khalili
 { cond("episode eg_cairo_main_khan_el_khalili"):
