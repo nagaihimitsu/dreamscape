@@ -3,8 +3,8 @@ import { motionReduced } from "../../components/reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
 import type { BattleQuestion } from "../../content/schemas";
+import { ChoiceList, ChoiceRow } from "../conversation/Choices";
 import { quizChoiceMark, quizChoiceStays, type QuizChoiceMark } from "./quiz-choice-mark";
-import "../conversation/conversation-choices.css";
 
 /** How long a leaving option takes (MOTION, docs/14): it fades out, then the rows close up over its place. */
 export const QUIZ_CHOICE_LEAVE_MS = MOTION.scene;
@@ -19,8 +19,8 @@ const MARK_WORDS: Record<QuizChoiceMark, { symbol: string; word: string }> = {
 
 /**
  * A battle question's three options, floating above the talk's window as the talk's choices do (2026-11-28 user decision;
- * battle.css): a row per option in the window's glass, the whole row its press (no A·B·C letter, 2026-11-26), in the
- * game's language (Japanese; the English version's English: docs/16 stage 4b). Once the answer shows, only the right one
+ * battle.css): the talk's choices (ChoiceRow, smoked glass, the whole pane its press, no A·B·C letter), in the game's
+ * language (Japanese; the English version's English: docs/16 stage 4b). Once the answer shows, only the right one
  * stays, and the one chosen when it was wrong (quizChoiceStays; 2026-11-28 user decision), with their marks: 「○ 正解！」 on
  * a right answer (it pops as the answer is given in this screen), 「× 不正解」 on a wrong one and 「○ 正解」 on the right
  * one. The other wrong ones leave: given in this screen with motion allowed (`animateLeaving`), they fade
@@ -79,44 +79,39 @@ export function QuizChoices({ question, answer, disabled, chosenId, glowing, pop
     };
   }, [answerKey, animateLeaving]);
   return (
-    <div className="encounter-choices quiz-choices" aria-label={t("3択")}>
+    <ChoiceList label={t("3択")} className="quiz-choices">
       {question.options.map((option) => {
         const leaving = leavingIds.includes(option.id);
         if (leaving && !moving) return null;
         const mark = quizChoiceMark(option.id, question.correctOptionId, answer);
         return (
-          <div
+          <ChoiceRow
             key={`${question.id}:${option.id}`}
-            ref={(element) => {
+            rowRef={(element) => {
               if (element) rows.current.set(option.id, element);
               else rows.current.delete(option.id);
             }}
-            className={`encounter-choice quiz-choice-row${glowing && option.id === chosenId ? " answer-glow" : ""}`}
-            data-testid={`option-text-${option.id}`}
-            data-choice={option.id}
-            data-chosen={option.id === chosenId || undefined}
-            data-mark={mark}
-            data-leaving={leaving || undefined}
-            aria-hidden={leaving || undefined}
-            inert={leaving || undefined}
+            rowClassName={glowing && option.id === chosenId ? "quiz-choice-row answer-glow" : "quiz-choice-row"}
+            row={{
+              "data-testid": `option-text-${option.id}`,
+              "data-chosen": option.id === chosenId || undefined,
+              "data-mark": mark,
+              "data-leaving": leaving || undefined,
+              "aria-hidden": leaving || undefined,
+              inert: leaving || undefined,
+            }}
+            text={option.textJa}
+            testId={`answer-${option.id}`}
+            mark={option.id}
+            disabled={disabled}
+            onPress={() => onAnswer(option.id)}
           >
-            <button
-              type="button"
-              className="encounter-choice-select"
-              data-testid={`answer-${option.id}`}
-              aria-label={t("「{text}」を答える", { text: option.textJa })}
-              disabled={disabled}
-              onClick={() => onAnswer(option.id)}
-            />
-            <div className="encounter-choice-content">
-              <span>{option.textJa}</span>
-              {mark && <span className="quiz-choice-mark" data-mark={mark} data-pop={mark === "right" && popping || undefined}>
-                <b aria-hidden="true">{MARK_WORDS[mark].symbol}</b>{MARK_WORDS[mark].word}
-              </span>}
-            </div>
-          </div>
+            {mark && <span className="quiz-choice-mark" data-mark={mark} data-pop={mark === "right" && popping || undefined}>
+              <b aria-hidden="true">{MARK_WORDS[mark].symbol}</b>{MARK_WORDS[mark].word}
+            </span>}
+          </ChoiceRow>
         );
       })}
-    </div>
+    </ChoiceList>
   );
 }

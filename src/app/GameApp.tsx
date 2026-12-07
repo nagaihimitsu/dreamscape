@@ -802,7 +802,7 @@ export function GameApp({
             onSelect={(index, revision) =>
               commit((state) => chooseDate(state, index, revision))
             }
-            choiceDisplay={(index) => dateChoiceDisplay(game, index)}
+            choices={shownSceneChoices(frame.choices, (index) => dateChoiceDisplay(game, index))}
             onAdvance={() => {
               commit((state) => advanceDate(state, game.revision));
             }}

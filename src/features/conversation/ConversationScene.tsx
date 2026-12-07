@@ -135,11 +135,8 @@ export function ConversationScene({ talk, dress, className, testId, root, tapsHe
   cast: { shown?: boolean; opposite?: boolean; heroine: { emotion: string; mark?: ReactionMark }; lookOf?: (figure: StageFigure) => StageLook | undefined };
   /** The line's plate (speakerPlate): the name on its band, the narration's (no band), remembered (`# remembered`). */
   plate: { name: ReactNode; narration: boolean; remembered?: boolean };
-  /**
-   * The window: its classes beside `vn-dialogue`, its name and test ID, `covered` while a title card lies over it,
-   * and `chosen`: a date's reply just chosen, leaving it.
-   */
-  window: { className?: string; label?: string; testId?: string; covered?: boolean; chosen?: ReactNode };
+  /** The window: its classes beside `vn-dialogue`, its name and test ID, `covered` while a title card lies over it. */
+  window: { className?: string; label?: string; testId?: string; covered?: boolean };
   choices?: ReactNode;
   /** The talk's tools under the window (none over a quiz's question and its explanation). */
   tools?: boolean;
@@ -167,7 +164,10 @@ export function ConversationScene({ talk, dress, className, testId, root, tapsHe
         <section className={dialogue.className ? `vn-dialogue ${dialogue.className}` : "vn-dialogue"} {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={dialogue.label}
           data-testid={dialogue.testId} data-has-choices={hasChoices} data-remembered={plate.remembered || undefined}
           inert={hidden || dialogue.covered} aria-hidden={hidden || dialogue.covered || undefined}>
-          {dialogue.chosen}
+          {/* The choice just taken, leaving the scene (useLeavingChoice). */}
+          {talk.choice.leaving && <div key={talk.choice.leaving.key} className="vn-choice-exit" aria-hidden="true" onAnimationEnd={talk.choice.gone}>
+            {talk.choice.leaving.text}
+          </div>}
           <div className="vn-window">
             <DialogueWindowHead speaker={showsSpeakerPlate(staging) && plate.name} narration={plate.narration} remembered={plate.remembered} band={talk.band} />
             <div ref={talk.bodyRef} className="vn-window-body">{children}</div>

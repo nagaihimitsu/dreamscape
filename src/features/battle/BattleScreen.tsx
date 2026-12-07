@@ -7,7 +7,7 @@ import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
 import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutcome } from "../../domain/battle";
-import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
+import { Choices, type ChoiceView } from "../conversation/Choices";
 import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
 import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
@@ -49,8 +49,8 @@ interface Props {
   onSpeed: (speed: number) => void;
   onAdvance: () => void;
   /** The shown choices of a battle's conversation, and choosing one. */
-  choices?: SceneChoiceView[];
-  onChoose?: (index: number) => void;
+  choices?: ChoiceView[];
+  onChoose?: (index: number) => boolean;
   onAnswer: (id: string) => boolean;
   onLeave?: () => void;
   /** The leave button's words when it leads somewhere else than free time (a battle whose head says then: epilogue: 「エピローグへ進む」). */
@@ -498,7 +498,7 @@ export function BattleScreen({
       } : { name: plate.name, narration: !!frame && plate.narration, remembered }}
       window={{ label: t("クイズ"), testId: chrome.rebuttal ? "reasoning-rebuttal" : undefined, covered: coveredByCutIn }}
       choices={quizCard ? quizChoices : frame && choosing && onChoose && <ConversationChoices talk={talk} minigame={frame.minigame} heroineEmotion={heroineEmotion}>
-        <SceneChoices choices={choices} disabled={!talk.ready} onChoose={onChoose} testId="battle-choice" />
+        <Choices point={String(game.revision)} open={talk.ready} choices={choices} onChoose={onChoose} onTaken={talk.choice.leave} testId="battle-choice" />
       </ConversationChoices>}
       // No talk's tools (隠す・ログ・高速送り) over a question and its explanation (2026-11-28 user decision).
       tools={isDialogue}

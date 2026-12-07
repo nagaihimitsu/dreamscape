@@ -3,9 +3,7 @@ import { CanalScene } from "../../components/CanalScene";
 import { SceneHeading } from "../../components/SceneHeading";
 import { type ItemOutCard } from "../../components/ItemOut";
 import { type PhoneNames } from "../../components/line-staging";
-import { playSe } from "../../audio/sound-effects";
 import { readLineId, type ReadSkip } from "../../components/read-skip";
-import { useChoiceGuard } from "../../components/useChoiceGuard";
 import { useConversation } from "../../components/useConversation";
 import type { MiniGameTag } from "../../minigames/tag";
 import { figureIsEnemy, type StageLine, type StageScene } from "../../components/scene-stage";
@@ -14,8 +12,7 @@ import type { ReactionMark } from "../../content/dialogue-reactions";
 import type { LineDelivery } from "../../content/tags";
 import type { FrameStaging, Speaker, StoryFrame } from "../../story/frame-reader";
 import type { TourismAsset } from "../../content/tourism-schemas";
-import { formatMoneyForCity } from "../../content/currency";
-import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
+import { Choices, type ChoiceView } from "../conversation/Choices";
 import { ConversationChoices, ConversationLine, ConversationScene, NextButton } from "../conversation/ConversationScene";
 import "./encounter.css";
 import { served } from "../../components/served";
@@ -54,7 +51,8 @@ export type EncounterScreenView = {
   minute: number;
   /** The names a phone's messages show (LineStage). */
   phoneNames?: PhoneNames;
-  choices: EncounterChoiceView[];
+  /** The line's choices, with their prices where one costs money (encounterScreenView). */
+  choices: ChoiceView[];
   /** The line's `# minigame:`: played in place of the choices (ChoicePoint, docs/13 1.5). */
   minigame?: MiniGameTag;
   ended: boolean;
@@ -73,7 +71,7 @@ export type EncounterScreenView = {
   quiz?: {
     id: string;
     questionJa: string;
-    options: EncounterChoiceView[];
+    options: ChoiceView[];
     result?: string;
   };
 };
@@ -118,15 +116,6 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
   useEffect(() => {
     if (quiz) onReady(true);
   }, [quiz, onReady]);
-  // The replies and the quiz's options take a press a moment after the line or the question shows (useChoiceGuard).
-  const choiceGuard = useChoiceGuard(String(view.revision), talk.ready);
-  const select = (action: (index: number) => boolean) => (index: number) => {
-    choiceGuard.take(() => {
-      if (!action(index)) return false;
-      playSe("ui_confirm");
-      return true;
-    });
-  };
   return (
     <ConversationScene talk={talk} dress={{ sceneId: view.sceneId, cityId: view.cityId }} className="encounter-scene" testId="encounter-screen"
       hasChoices={!!quiz || choosing} minute={view.minute} staging={staging} itemOut={quiz ? undefined : view.itemOut}
@@ -144,10 +133,11 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
       plate={{ name: view.speaker, narration: view.narration, remembered }}
       window={{ className: "encounter-dialogue", label: t("寄り道の会話") }}
       // The replies float above the window, which keeps the line or the question they answer (conversation-choices.css .vn-choices).
+      // The quiz's options are its answers: they do not leave the scene.
       choices={quiz ? !quiz.result && <div className="vn-choices">
-        <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} onChoose={select(onAnswer)} disabled={!choiceGuard.armed} />
+        <Choices point={String(view.revision)} open={talk.ready} choices={quiz.options} label={t("3択")} onChoose={onAnswer} />
       </div> : choosing && <ConversationChoices talk={talk} minigame={view.minigame} heroineEmotion={view.stage.heroine.emotion}>
-        <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={view.id} choices={view.choices} onChoose={select(onChoose)} disabled={!choiceGuard.armed} />
+        <Choices point={String(view.revision)} open={talk.ready} choices={view.choices} label={t("返答を選ぶ")} onChoose={onChoose} onTaken={talk.choice.leave} />
       </ConversationChoices>}>
       {quiz ? (
         <>

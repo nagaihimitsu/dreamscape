@@ -13,8 +13,26 @@ import { sceneStageOf, stageLine } from "../components/scene-stage";
 import { nameCutIn, speakerPlate } from "../components/speaker-plate";
 import type { EncounterScreenView } from "../features/journey/EncounterScreen";
 import type { EncounterOnScreen } from "./scene-on-screen";
+import { formatMoneyForCity } from "../content/currency";
+import type { ChoiceView } from "../features/conversation/Choices";
 
 import { t } from "../i18n";
+
+/**
+ * The encounter's choices as shown (decision 43: hidden ones are left out). Where one costs money, each shows its price
+ * (「無料」 on the free ones).
+ */
+function encounterChoices(game: GameState, choices: readonly { index: number; text: string }[], cityId: string): ChoiceView[] {
+  const shown = choices.flatMap((choice) => {
+    const display = encounterChoiceDisplay(game, choice.index);
+    return display.show === "hidden" ? [] : [{ choice, display }];
+  });
+  const priced = shown.some(({ display }) => (display.cost ?? 0) > 0);
+  return shown.map(({ choice, display }) => ({ index: choice.index, text: choice.text,
+    ...(priced ? { price: display.cost ? formatMoneyForCity(cityId, display.cost) : t("無料") } : {}),
+    ...(display.show === "grey" ? { reason: display.reason } : {}) }));
+}
+
 /** What EncounterScreen shows of the encounter on screen (pure: GameApp reads it from the game at each render). */
 export function encounterScreenView(game: GameState, encounter: EncounterOnScreen): EncounterScreenView {
   const { active: activeEncounter, definition: currentEncounter, person: encounterPerson, landmark: encounterLandmark,
@@ -68,13 +86,7 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     itemOut: itemOutCard(game, activeEncounter.frame.itemOut),
     minute: game.travel.minute,
     phoneNames: { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa },
-    // Hidden choices (decision 43) are left out; the letters follow the shown ones.
-    choices: activeEncounter.frame.choices.flatMap((choice) => {
-      const shown = encounterChoiceDisplay(game, choice.index);
-      if (shown.show === "hidden") return [];
-      return [{ index: choice.index, text: choice.text, cost: shown.cost,
-        unavailableReason: shown.show === "grey" ? shown.reason : undefined }];
-    }),
+    choices: encounterChoices(game, activeEncounter.frame.choices, encounterCityId(currentEncounter, game)),
     ...(activeEncounter.frame.minigame ? { minigame: activeEncounter.frame.minigame } : {}),
     ended: encounterCanFinish(game),
     // On a running tour (stage 2a) the visit's last scene leads on to the tour's next step; a leg's scenes (stage 3) lead on with

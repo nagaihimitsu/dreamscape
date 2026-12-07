@@ -11,6 +11,7 @@ import type { NameCutIn } from "./speaker-plate";
 import { useAutoAdvance } from "./useAutoAdvance";
 import { useDialogueScrollReset } from "./useDialogueScrollReset";
 import { useEstablishingShot } from "./useEstablishingShot";
+import { useLeavingChoice } from "./useLeavingChoice";
 import { stageLayout, useSceneStage } from "./useSceneStage";
 import { useSceneTap } from "./useSceneTap";
 import { useStageGlide } from "./useStageGlide";
@@ -61,7 +62,8 @@ export interface ConversationOptions {
 
 /**
  * The hooks every conversation screen runs, in one: its stage and how its figures glide, the name plate of a line, the
- * log, the window (隠す), reading on, auto mode, the scene's taps, the establishing shot and the name band.
+ * log, the window (隠す), reading on, auto mode, the scene's taps, the establishing shot, the name band and the choice
+ * just taken, leaving the scene.
  */
 export function useConversation({ scene, shot, revision, line, stage: staged, reduceMotion, advance: reading, auto: automatic, tap, scrollKey = null, band: banded = {} }: ConversationOptions) {
   const dialogueWindow = useDialogueWindow();
@@ -97,6 +99,7 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
     windowHidden: dialogueWindow.hidden, onResult: result ? (result.go ? continueResult : advance) : undefined });
   const establishing = useEstablishingShot(shot === false ? "" : shot ?? scene, revision) && shot !== false;
   const band = nameBandAt((banded.shown ?? true) ? speakerSpot(stage, focus) : undefined);
+  const choice = useLeavingChoice(reduceMotion);
   return {
     revision,
     reduceMotion,
@@ -119,6 +122,8 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
     sceneTap,
     establishing,
     band,
+    /** The choice just taken, leaving the scene (useLeavingChoice: `leave` it with its words). */
+    choice,
   };
 }
 
