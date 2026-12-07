@@ -1,0 +1,152 @@
+エジプト編 登場人物の外見表（Krea 2 プロンプト用）
+作成: 2026-12-07。エジプト編の立ち絵はまだないので、立ち絵のプロンプト（art-requests/2026-12-07-characters-krea2.txt）の外見の文をそのまま写した。立ち絵が届いたら、絵を見て直す。en はプロンプトにそのまま入れる外見文（名前は入れない）。呼び名は、立ち絵のプロンプトと同じ役の語。
+主人公: a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes
+ヒロイン（いつもの服）: The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+
+ヒロインのエジプトの服（手引きの5.2「服を替えるとき」の <服の文>。髪と目の所までを残し、and wears の後ろをこれにする。服は 2026-11-29.md の B のとおり）
+galabeya_embroidered_01（カイロの布の店の刺繍のガラベーヤ。帽子なし）: a deep pomegranate-red ankle-length galabeya with long sleeves to the wrists, gathered at the waist with pleats and tucks of the same cloth and flaring softly down to the hem, small hand-embroidered flowers in white, light green and yellow thread around the round neckline with its short front slit and along both cuffs, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+galabeya_loose_01（カイロの布の店のゆったりしたガラベーヤ。帽子あり）: a light grey baseball cap, a loose pale mint-green cotton galabeya falling straight from her shoulders to her ankles, with loose long sleeves to the wrists, a round neckline with a short slit, and a single thin line of white embroidery at each cuff, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+galabeya_white_01（ルクソールの布屋の白い綿のガラベーヤ。帽子あり）: a light grey baseball cap, a loose white galabeya of thick, softly creased cotton falling straight from her shoulders to her ankles, with long sleeves to the wrists, a round neckline with a short slit and fine white geometric embroidery around it, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+scarf_borrowed_01（モスクで借りた灰色の布。帽子なし。髪の所は「The young woman has warm amber-brown eyes, and wears」にする）: a faded grey cotton cloth draped over her head, covering her hair, ears and neck and framing her face from hairline to chin, its two ends hanging loosely from her shoulders down over her chest, a thin light grey long-sleeved cardigan worn open over a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+scarf_own_01（自分で巻いた水色のスカーフ。帽子なし。髪の所は scarf_borrowed_01 と同じ）: a soft light blue cotton scarf wrapped over her head, covering her hair, ears and neck and framing her face from hairline to chin, slightly tilted at the forehead and wound twice around her neck with the loose end tossed back over her left shoulder, a thin light grey long-sleeved cardigan worn open over a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals
+
+eg_hazem ｜ 「カイロ一」の案内人ハーゼム ｜ 呼び名: the street guide
+  en: a slim Egyptian man of medium height in his late twenties, with short black hair slicked back with gel and a single lock falling across his forehead, a cleanly shaved jaw, warm brown skin and big friendly dark eyes, wearing a crisp ironed white shirt with the top button open, a slightly oversized cheap sand-coloured cotton jacket worn open, dark grey trousers and worn but polished dark brown leather shoes
+
+eg_rashid ｜ 模型の収集家ラシード ｜ 呼び名: the elderly collector
+  en: a lean Egyptian man of medium height in his mid-seventies, with a full white moustache drooping slightly at both ends, short white hair showing under his hat, deep wrinkles, sun-browned skin and a faint sheen of sweat on his forehead, wearing an old but well-tailored light grey linen suit, a white shirt with a narrow muted dark brown tie, the corner of a white pocket square peeking from the breast pocket, a light grey felt fedora with a thin black band, and dark brown leather shoes lightly dusted with pale sand
+
+eg_said_baker ｜ パン屋のサイード ｜ 呼び名: the baker
+  en: a sturdy Egyptian man of medium height in his early sixties, with short cropped grey hair, short grey stubble, deep sun-tanned brown skin, thick arms and big-knuckled fingers, wearing a dull dark brown working galabeya, a loose Egyptian robe reaching below the knee, with the sleeves rolled to the elbows, a thick cloth apron whitened with flour tied at the waist, and old black leather sandals, with a light dusting of white flour on his forearms
+
+eg_salah ｜ 取り立て屋サラーハ ｜ 呼び名: the debt collector
+  en: an Egyptian man of average height and build in his mid-forties, with black hair neatly side-parted so the comb lines show, a cleanly shaved face, warm brown skin and straight eyebrows, wearing a dark charcoal three-button suit with every button of the jacket fastened up to the top, a white shirt, a solid very dark grey tie and well-polished black leather shoes
+
+eg_musa ｜ サラーハの甥ムーサ ｜ 呼び名: the young runner
+  en: a tall, lanky, long-limbed Egyptian man of twenty, with short wavy black hair a little messy from running, the first wisps of a thin moustache, warm brown skin and a light sweat on his forehead, wearing an untucked faded green checked short-sleeved shirt, faded jeans and worn white sneakers with one lace coming undone
+
+eg_adly ｜ 露店の主アドリー ｜ 呼び名: the stall owner
+  en: a heavy-set Egyptian man of medium height in his early fifties, bald on top with short black hair streaked with white at the sides and back, a thick black moustache, a round face with a double chin, warm brown skin and thick fingers, wearing a loose dull pale green galabeya, a long Egyptian robe, with a single oil stain on the belly, black leather sandals and a cheap silver wristwatch on his left wrist
+
+eg_cairo_hotel_manager ｜ 古い宿の支配人 ｜ 呼び名: the hotel manager
+  en: a thin Egyptian man of medium height in his mid-fifties, with neatly combed-back grey hair and a receding hairline, a clean-shaven face, warm brown skin and downturned eyebrows, wearing a black jacket with one button fastened, black trousers, a white shirt with a narrow black tie, a small square brass badge on his left breast and well-polished black shoes
+
+eg_cairo_felucca_boy ｜ 船頭の見習いヤーシーン ｜ 呼び名: the boy
+  en: a skinny ten-year-old Egyptian boy with short black curly hair and sun-tanned brown skin, wearing an oversized faded orange short-sleeved T-shirt with a damp hem, knee-length grey shorts and black rubber sandals
+
+eg_captain_mahmoud ｜ ルクソールの船長マフムード ｜ 呼び名: the boat captain
+  en: a stocky, pot-bellied Egyptian man in his late fifties, with a round face, a thick black moustache streaked with grey, deep sun-tanned brown skin and deep crow's feet, wearing a dull off-white peaked captain's cap slightly yellowed with sweat, an ankle-length loose unbleached white galabeya, a long Egyptian robe, a white cotton cloth draped around his neck, and worn brown leather sandals on bare feet
+
+eg_petra ｜ 元図書館の司書ペトラ ｜ 呼び名: the retired librarian
+  en: a slim white European woman of medium height in her mid-sixties, with straight white hair cut at chin length, fair skin with sun freckles and a narrow nose, wearing a light grey linen long-sleeved shirt buttoned at the wrists, loose long beige trousers and comfortable brown leather walking shoes, with a single pen hanging from a thin cord around her neck
+
+eg_wael ｜ 娘と旅する銀行員ワーエル ｜ 呼び名: the bank clerk
+  en: an Egyptian man of average height and build in his mid-forties with a slight paunch, with short neat black hair greying at the temples, a short neatly trimmed black beard and warm brown skin, wearing a white short-sleeved polo shirt tucked into beige chino trousers with a brown leather belt, and white sneakers
+
+eg_rasha ｜ 村の素人劇団の座長ラシャ ｜ 呼び名: the schoolteacher
+  en: an Egyptian woman of medium height in her mid-thirties, with warm brown skin, striking dark eyes and lively eyebrows, wearing a mustard-yellow hijab wrapped to cover her hair, ears and neck and frame her face, an ankle-length loose dark green dress with long sleeves to the wrists, and flat black shoes
+
+eg_rana ｜ 見送りに行けないラナ ｜ 呼び名: the restless woman
+  en: an Egyptian woman of medium height in her mid-twenties, with warm brown skin, sharply defined eyebrows, large dark eyes and light makeup, wearing a bright coral hijab neatly shaped and pinned to cover her hair, ears and neck and frame her face, a loose thigh-length unbleached cream blouse with long sleeves to the wrists, loose ankle-length sand-coloured trousers, flat white shoes and a small brown leather bag hanging from her shoulder
+
+eg_mustafa ｜ 駅の新聞売りムスタファ ｜ 呼び名: the newspaper seller
+  en: a thin, tall Egyptian man in his late sixties, with short white hair neatly combed back, a clean-shaven face with a little short white stubble on his chin, deep wrinkles and warm brown skin, wearing an ankle-length pale beige galabeya, a long Egyptian robe, with thin vertical stripes, an old dark brown wool jacket over it with slightly short sleeves worn at the elbows, and old but polished black leather shoes
+
+eg_edmund ｜ 呪いにおびえる作家エドマンド ｜ 呼び名: the English writer
+  en: a tall, slender white man in his mid-fifties, with ear-length brown hair streaked with grey and slightly dishevelled, a clean-shaven chin, thin silver-rimmed glasses pushed up onto his forehead, a high nose, a pale face with dark circles under his eyes and sweat on his brow, wearing a brown tweed jacket with elbow patches that looks a size too large on his thin frame, a pale light blue shirt with an open collar, beige chino trousers, dark brown leather shoes and a worn unbleached straw Panama hat with a black band
+
+eg_hadeel ｜ 古い糊を外したい修復家ハディール ｜ 呼び名: the young conservator
+  en: a slim Egyptian woman of medium height in her late twenties, with warm brown skin, straight dark eyebrows, large dark eyes and a bare, natural face, wearing a muted olive hijab pinned snugly around her neck to cover her hair, ears and neck and frame her face, a knee-length white lab coat worn open with a slim penlight and a small long-handled mirror poking out of its breast pocket, a dark green long-sleeved shirt and straight black trousers underneath, flat black sneakers and thin white cotton gloves
+
+eg_cairo_azhar_gardener ｜ 公園の庭師 ｜ 呼び名: the gardener
+  en: a sturdy Egyptian man of medium height in his mid-sixties, with short cropped grey hair, a thick grey moustache, short white stubble, deep sun-tanned brown skin, thick fingers and soil under his nails, wearing a faded grey-green long-sleeved work jacket with the sleeves rolled to the elbows and a single flapped pocket on the left breast, matching work trousers with dried soil on the knees, a white cotton cloth wrapped around his neck, and old soil-stained brown work boots
+
+eg_munir ｜ 勘定を払いたがる老紳士ムニール ｜ 呼び名: the elderly gentleman
+  en: a short, slightly round Egyptian man in his mid-seventies, bald on top with short white hair at the sides and back, a clean-shaven face, warm brown skin and round cheeks, wearing thick round black-framed glasses with heavy lenses that make his eyes look a little larger, an old but well-kept dark brown wool three-piece suit with jacket, waistcoat and trousers, a white shirt with a burgundy bow tie, the breast pocket of his jacket slightly bulging with coins, and well-polished black leather shoes
+
+eg_raafat ｜ 王のミイラの部屋の番ラアファト ｜ 呼び名: the museum guard
+  en: a tall, thin Egyptian man in his early fifties, with short cropped black hair streaked with grey, a short neat moustache streaked with grey, warm brown skin and a narrow long face, wearing a dark grey uniform jacket with every button fastened and a small round silver badge on the chest, matching dark grey trousers, a white shirt with a narrow black tie and polished black leather shoes
+
+eg_cairo_museum_gardener ｜ 博物館の前庭の掃除係イドリース ｜ 呼び名: the groundskeeper
+  en: a slim Egyptian man of medium height in his late fifties, with lean but sinewy strong arms, short cropped grey hair, a short neat grey beard and deep sun-tanned brown skin, wearing a dull blue-green long-sleeved work jacket reaching the waist with two large side pockets and its cuffs folded back above the wrists, matching work trousers and old black leather sandals
+
+eg_cairo_tailor ｜ 門の下の仕立て屋 ｜ 呼び名: the tailor
+  en: a thin, small Egyptian man in his early seventies, bald on top with short white hair at the sides and back, thick white eyebrows, short white stubble, warm brown skin and knobbly, nimble fingers, wearing a light grey long-sleeved shirt with the sleeves rolled to the elbows, a black waistcoat with many pins stuck in its front, a yellow cloth tape measure hanging around his neck down over both shoulders, dark brown trousers and old black leather sandals, with a small piece of white tailor's chalk tucked over his right ear
+
+eg_salma ｜ スフィンクスに質問がある女の子サルマ ｜ 呼び名: the little girl
+  en: a small seven-year-old Egyptian girl, with black hair in two braids tied at the ends with red elastic bands, a few strands of fringe over her forehead, warm brown skin, a round face and big dark eyes, wearing a thick yellow cardigan buttoned up against the cold desert night, a below-the-knee deep green dress with small white polka dots underneath, white socks and red sneakers
+
+eg_salma_grandfather ｜ ショーの間ずっと寝ていた、サルマのおじいさん ｜ 呼び名: the grandfather
+  en: a sturdy Egyptian man of medium height in his late sixties, with a short neat beard and moustache of mixed white and grey, warm brown skin and sleepy drooping eyes, wearing an ankle-length loose brown wool galabeya, a thick winter Egyptian robe, a grey wool scarf wrapped once around his neck, a small brown knitted wool cap and black leather sandals
+
+eg_cairo_citadel_guard ｜ 城壁の見晴らしの台の、警備の老人 ｜ 呼び名: the old guard
+  en: an Egyptian man of medium height in his late sixties with a slight paunch, with short white hair showing under his cap, a thick grey moustache, deep sun-tanned brown skin and crow's feet, wearing a worn navy blue uniform with a small round silver badge on the chest and narrow navy epaulettes on the shoulders, a matching navy peaked cap with a round silver badge at the front, a white shirt collar and scuffed black leather shoes
+
+eg_cairo_saqqara_shirt_man ｜ ミイラのTシャツの男 ｜ 呼び名: the tourist
+  en: a tall, big, pot-bellied white man around forty, with short reddish-brown hair and a short beard of the same colour, a sunburnt red nose and cheeks and bright blue eyes, wearing a loose white short-sleeved T-shirt with a big, cute cartoon mummy printed across the chest in grey lines, wrapped in bandages with both arms stretched forward, knee-length sand-coloured cargo shorts, white socks and grey sneakers
+
+eg_cairo_saqqara_girl ｜ ミイラのTシャツの男の娘 ｜ 呼び名: the little girl
+  en: a small eight-year-old white girl, with reddish-brown hair tied in two bunches above her ears, sun-tanned cheeks dotted with freckles and bright blue eyes, wearing a bright yellow-green short-sleeved T-shirt, knee-length sand-coloured shorts, white sneakers and a wide-brimmed white cloth hat with a chin strap
+
+eg_cairo_ahwa_regular ｜ 喫茶の隣の卓の客 ｜ 呼び名: the café regular
+  en: a sturdy Egyptian man of medium height in his early sixties, with short black hair streaked with white, a thick grey moustache and warm brown skin, wearing an ankle-length loose grey galabeya, a long Egyptian robe, with a brown wool jacket worn open over it, a burgundy checked scarf around his neck and black leather sandals
+
+eg_gamal ｜ メムノンの巨像の前の茶売りガマール ｜ 呼び名: the tea seller
+  en: a thin Egyptian man of medium height around seventy, with short white stubble and a short white moustache, very dark sun-tanned brown skin and deep wrinkles, wearing a white cotton turban wound loosely around his head in the style of older men of Upper Egypt, an ankle-length loose dark greyish-brown galabeya, a long Egyptian robe, a thin white-and-grey checked cloth over his shoulders and worn brown leather sandals
+
+eg_khaled ｜ 劇団の小道具係ハーリド ｜ 呼び名: the boy
+  en: a skinny ten-year-old Egyptian boy, with short black curly hair, warm brown skin, striking dark eyes and lively eyebrows, wearing an ankle-length loose unbleached cream galabeya, a long Egyptian robe, with the sleeves rolled to the elbows and the hem a little soiled with earth, and brown rubber sandals
+
+eg_nour ｜ 女王のために怒っている女の子ヌール ｜ 呼び名: the little girl
+  en: a small nine-year-old Egyptian girl, with black hair tied in a high ponytail at the back of her head, warm brown skin, straight thick eyebrows and big dark eyes, wearing a short-sleeved T-shirt with thin red-and-white horizontal stripes, a knee-length denim skirt, white socks, white sneakers and a small red backpack on her back
+
+eg_luxor_beard_seller ｜ 付けひげ売りの土産物屋 ｜ 呼び名: the souvenir seller
+  en: a slim Egyptian man of medium height in his late twenties, with short black curly hair, a short neat black moustache, warm brown skin and big lively dark eyes, wearing an ankle-length loose light blue galabeya, a long Egyptian robe, a white cotton cloth draped around his neck and worn brown leather sandals
+
+eg_shaimaa ｜ パピルスの店の職人シャイマー ｜ 呼び名: the papyrus maker
+  en: an Egyptian woman of medium height in her mid-thirties, with warm brown skin and clear dark eyes, wearing a dull green hijab neatly pinned to cover her hair, ears and neck completely and frame her face, a loose long-sleeved unbleached cream tunic reaching to the wrists with the cuffs slightly pushed back, an ankle-length dark brown skirt, a thick grey cloth apron with water stains and flat black shoes, her fingertips glistening slightly wet
+
+eg_yahya ｜ 修復家ヤヒヤ ｜ 呼び名: the senior conservator
+  en: an Egyptian man of average height and build in his mid-fifties, with short cropped hair and a short neat beard both streaked with grey, warm brown skin and thick fingers with hard, rough fingertips, wearing a knee-length white work coat buttoned up the front, a pale grey shirt and dark grey trousers underneath, black leather shoes, a small brown notebook in the coat's breast pocket, a folded pair of white cotton gloves peeking out of the hip pocket, and reading glasses hanging from a thin cord around his neck
+
+eg_hatem ｜ 碑文を写す大学院生ハーテム ｜ 呼び名: the graduate student
+  en: a slim Egyptian man in his late twenties, with short black curly hair showing under his hat, light stubble, thin black-rimmed glasses and warm brown skin, wearing a worn unbleached wide-brimmed cloth hat, a pale sand-coloured long-sleeved shirt with the sleeves rolled to the elbows, olive cargo trousers with many pockets, dusty brown leather ankle boots and a small cloth bag slung across his body, with a spare pencil tucked behind his right ear
+
+eg_ashraf ｜ タクシーの運転手アシュラフ ｜ 呼び名: the taxi driver
+  en: a sturdy, slightly chubby Egyptian man in his mid-forties, with a round face, short black hair, a thick black moustache and warm brown skin, wearing a short-sleeved shirt in a fine white-and-brown check with the top button undone, grey trousers and brown leather sandals
+
+eg_amal ｜ アズハル大学の学生アマル ｜ 呼び名: the university student
+  en: a small, slender Egyptian woman in her early twenties, with warm brown skin, round cheeks, big dark eyes and a bare, natural face, wearing a solid dusty rose hijab covering her hair, ears and neck completely and falling over her upper chest, framing her face, a loose long-sleeved grey tunic reaching below the knee with sleeves to the wrists, an ankle-length loose black skirt and white sneakers
+
+eg_karim ｜ 路地のアフワの給仕カリーム ｜ 呼び名: the café waiter
+  en: a slim Egyptian man of nineteen, with black hair cropped short at the sides and a little longer on top, the first wisps of a thin moustache and warm brown skin, wearing a white long-sleeved shirt with the sleeves rolled to the elbows, a black waistcoat, black trousers and black slip-on sandals
+
+eg_demiana ｜ 聖画の店の娘デミアナ ｜ 呼び名: the icon gilder
+  en: a slim Egyptian woman in her mid-twenties, with warm brown skin, long black hair gathered into a single braid down her back with her head uncovered, thick eyebrows and calm dark eyes, a small blue cross tattooed on the inside of her right wrist in the Coptic tradition and a thin silver chain with a small silver cross around her neck, wearing a white blouse with long sleeves to the wrists, an ankle-length deep reddish-brown skirt, a grey apron from the waist down flecked here and there with tiny bits of gold leaf, and flat black shoes
+
+eg_samir ｜ 寝台車の乗務員サミール ｜ 呼び名: the sleeper-train attendant
+  en: an Egyptian man of average height and build in his mid-thirties, with short neat black hair, a neatly trimmed black moustache and warm brown skin, wearing a white long-sleeved shirt, a dark grey waistcoat with every button fastened, a narrow dark grey bow tie, black trousers, black leather shoes and a small silver name badge on his left breast
+
+eg_tarek ｜ 運転手兼ガイドのターレク ｜ 呼び名: the driver-guide
+  en: a tall, slim Egyptian man in his early thirties, with short neatly cropped black hair, a clean-shaven face and warm brown skin, wearing a crisply ironed white short-sleeved shirt tucked into beige chino trousers with a brown belt, brown leather shoes and a pair of sunglasses hooked on the front of his shirt
+
+eg_abbas ｜ ファルーカの船頭アッバース ｜ 呼び名: the boatman
+  en: a sun-weathered, sinewy Egyptian man in his early sixties, with grey stubble, deep wrinkles, deep brown skin and big knobbly hands, wearing a faded grey-blue galabeya, a loose ankle-length Egyptian robe, its hem a little wet and darker, a white cotton cloth wound loosely around his head and well-worn brown leather sandals
+
+eg_hanan ｜ 布の店の主人ハナーン ｜ 呼び名: the cloth shop owner
+  en: a plump Egyptian woman in her fifties, with warm brown skin, lively thick eyebrows and big eyes, wearing a deep plum hijab covering her hair, ears and neck and framing her face, an ankle-length loose black long-sleeved dress with fine black embroidery at the cuffs and neckline, a yellow cloth tape measure around her neck, reading glasses hanging on a chain, flat black shoes and several thin rings on the fingers of both hands
+
+eg_hasan ｜ 墓の保存の作業員ハサン ｜ 呼び名: the conservation worker
+  en: a lean, wiry Egyptian man in his mid-forties, with short black hair touched with a little white, a short black moustache and deep brown skin, wearing a sand-coloured work shirt and trousers with the long-sleeved shirt tucked in, a grey sweat cloth wrapped around his neck and brown work boots whitened with sand dust
+
+eg_manar ｜ 熱気球の操縦士マナール ｜ 呼び名: the balloon pilot
+  en: a fit Egyptian woman in her early forties, with warm brown skin, straight dark eyebrows and calm eyes, wearing a snug dark grey sports hijab covering her hair, ears and neck and framing her face, a waist-length thick olive work jacket zipped up to the chest with a small walkie-talkie in its breast pocket, a grey long-sleeved top underneath, dark grey work trousers and black lace-up boots
+
+eg_luxor_cloth_seller ｜ 市場の布屋の主人 ｜ 呼び名: the cloth merchant
+  en: an Egyptian man of average height and build in his sixties, with a short neat white beard, short white hair and warm brown skin, wearing a dark brown galabeya, a loose ankle-length Egyptian robe, a small round white crocheted skullcap and brown leather slip-on sandals
+
+eg_cairo_karkade_seller ｜ カルカデ売り ｜ 呼び名: the drinks seller
+  en: an Egyptian man of average height and build in his forties, with short black hair, a black moustache and warm brown skin, wearing a white long-sleeved shirt with the sleeves rolled to the elbows, grey trousers, a white apron with red stains tied at his waist and brown sandals
+
+eg_cairo_fanous_seller ｜ ランタン屋 ｜ 呼び名: the lantern seller
+  en: a thin Egyptian man in his sixties, with short grey hair, a grey moustache, narrow eyes and warm brown skin, wearing a grey-and-white striped galabeya, a loose ankle-length Egyptian robe, with a dark grey jacket over it and brown slip-on sandals
