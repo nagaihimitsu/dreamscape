@@ -1,0 +1,263 @@
+# エジプト編の作り直し：場面とデータの決め事（2026-12-07）
+
+[設計](DESIGN.md) の「16. 作る順」の2。台本を書く前に、今の台本（2026-11-30 の書き直し。`content/` の Ink 約16,000行）のどこを消し、どこを残し、どこを書き直すかと、人物・品物・フラグ・手がかり・場面の頭の札を決める。ID は案で、書くときに変えてよい（古い開発版のセーブは守らない：AGENTS.md）。
+
+## 1. 方針
+
+- 台本を二つの層に分けて扱う。
+  - **観光の層**（観光案内・観察・クイズの問題と出典・寄り道のデート・筋の外の推理クイズ）：残す。古い筋（夢の碑文の絵はがき・心臓のスカラベの通し線・作家エドマンドの通し線・受付のナビール・ルクソールのユースフ）に触れる行だけ直す。
+  - **筋の層**（到着・宿・出発・エピローグ・フィナーレ・告白・筋の人物が出す対決）：設計のとおり書き直す。
+- 寄り道は、今の話を残して手直しだけにする。何度も推敲してあり、新しい筋と重ならない。全部書き直すと、書く量がおよそ倍になる。ユーザーが全部の書き直しを望めば、そうする。
+- 遊ぶ順は自由なので、筋の場面はフラグと条件で順を守る（「2. 順の守り」）。
+- **途中の版は公開しない**。エジプト編は公開中なので、途中で main に取り込むと、古い筋と新しい筋が混ざった形で遊ばれてしまう。台本は作業用の枝で書いて push で残し、カイロの帰りと結末まで書き終えてから取り込む（「11. 書く順」）。
+
+## 2. 順の守り
+
+| 段 | 起きる所 | 立つもの | 開くもの |
+| --- | --- | --- | --- |
+| 読み1 | カイロの宿の最初の夜。眠らずに先にルクソールへ発ったときは、カイロの出発の時点の最初の駅の場面（短い別の版） | `eg_letter_read_1` | カイロの筋の対決（ハーン・ハリーリ・シタデル・大スフィンクス）、観光地の筋の差しこみ |
+| 読み2 | 読み1の後の、初めての南行きの寝台（`depart cairo`） | `eg_letter_read_2`、品物 `eg_cairo_letter` | ルクソールの筋。駅の版があるので、ルクソールに着くときは、いつも読み2の後 |
+| ルクソールのクリア | ルクソール神殿のフィナーレ | 条件 `city luxor` | 北行きの寝台の推理クイズB、カイロの帰りの朝 |
+| 読み3 | カイロの宿の夜（`city luxor` と手がかり `eg_clue_cairo_aish` の両方の後） | `eg_letter_read_3`、手がかり `eg_clue_cairo_third_reading` | 次の朝のすり替え |
+| すり替え | 読み3の次の朝の宿 | 場面を見た記録（`seen eg_cairo_hazem_swap`） | 告白のデート、ギザのフィナーレ |
+| ギザのフィナーレ | 地図（都市フィナーレ） | 手がかり `eg_clue_cairo_receipt` | エピローグの前の推理クイズC → エピローグ |
+
+- ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていなければ、宿の夜に、彼女が最後の一行の話をして、スフィンクスの前のラシードを思い出させる短い場面（一度だけ）。
+- すり替えは「帰りの最初の観光地の訪問の前」（設計 6章）から「読み3の次の朝の宿」に移した。カイロの観光地を全部回ってからルクソールへ行くと、帰りに訪ねる観光地が残らず、訪問の前の差しこみは来ないことがあるため。眠れば必ず朝が来る。
+- 到着の会話は、今と同じく1日目の前の晩（空港からの道と宿の近くの路地）に書く。設計の「夕方の路地の露店」はこのまま使える。
+
+## 3. 人物
+
+### 新しく作る（`::: person`）
+
+| ID | 名 | 登録する都市 | 出る所 |
+| --- | --- | --- | --- |
+| `eg_hazem` | ハーゼム | カイロ | 到着、読み1、大スフィンクスの案内、コプト地区、カルナック神殿（クイズの相手）、北行きの寝台（推理クイズB の相手）、すり替え、フィナーレ、エピローグ |
+| `eg_rashid` | ラシード | カイロ | 読み1、シタデル（相手）、大スフィンクス（相手）、王家の谷、ルクソールのフィナーレ、北行きの寝台、フィナーレ、エピローグ |
+| `eg_said_baker` | サイード | カイロ | 宿の朝のパン、ギザのフィナーレ（相手）、エピローグ。今の時計屋のサイード（`eg_said`）は消すので名はぶつからない。声と絵の割り当てが古いまま残らないよう、ID は新しくする |
+| `eg_salah` | サラーハ | カイロ | 読み1（のぞくだけ）、ルクソールのエピローグ、フィナーレ、推理クイズC の相手、エピローグ |
+| `eg_musa` | ムーサ | カイロ | ハーン・ハリーリの屋根の追いかけっこ、南行きの寝台の通路 |
+| `eg_adly` | アドリー | カイロ | ハーン・ハリーリ（推理クイズB の相手） |
+| `eg_cairo_hotel_manager` | 支配人 | カイロ | 読み1、上り4、出発の見送り（払えないときの夜行の座席の取り置き。今のナビールの役目） |
+| `eg_cairo_felucca_boy` | 見習いの少年（名は台本で決める） | カイロ | ナイルのファルーカのデート（下り6） |
+| `eg_captain_mahmoud` | マフムード船長 | ルクソール | 到着、ルクソール神殿の案内とフィナーレ（相手）、竜骨の写し |
+
+- 人物の登録は旅全体で読める（今のエドマンドもカイロで登録し、ルクソールで話している）。カイロとルクソールの両方に出る人はカイロで登録する。
+- ナビーラ（故人）は話さないので、人物の欄は作らない。
+
+### 消す
+
+- カイロ：`eg_said`（時計屋）・`eg_mahmoud`（真鍮の職人）・`eg_hamza`（同じ工房の人。書くときに使い道を見る）・`eg_nabil`・`eg_dalia`・`eg_fathi`・`eg_otto`・`eg_margaret`・`eg_cairo_caper_driver`・`eg_cairo_caper_officer`
+- ルクソール：`eg_yusuf`・`eg_zaynab`・`eg_luxor_yusuf_mother`・`eg_luxor_temple_guard`（ユースフの場面の人。書くときに使い道を見る）・`eg_abdu`（カルナックの相手。ハーゼムに替える）・`eg_luxor_scarab_seller`・`eg_harrison`・`eg_luxor_duke`・`eg_luxor_nagwa`
+
+### 残す
+
+寄り道と観光の層の人はそのまま：デミアナ・ヤヒヤ・ハディール・アマル（と祖母）・ハーテムとサッカラの人々・ターレク・ムスタファ・サミール・エドマンド（タハリールの博物館の推理クイズBだけ）・イドリース・ラナ・ペトラ・アッバース・ムニール・ラアファト・サルマ（と祖父）・ハナーン・仕立て屋・庭師・カリーム・アフワの客・ランタン屋・シャイマー・パピルスの店主・城の警備の老人・カルカデ売り／ハサン・マナール・ワーエル・ヌール・ラシャ・ハーリド・村の役者たち・ガマール・土産物屋・布屋の主人。
+
+## 4. 品物
+
+| ID | 名 | 都市・持ち越し | 入手 | 使い道 |
+| --- | --- | --- | --- | --- |
+| `eg_cairo_up_boat` | 上り舟 | カイロ・旅の間 | 到着（値切って買う選択肢の `# item:` と `# money:`） | ギザで開ける。所持品の行（`linesJa`）に「帆の綱が本物の縄」 |
+| `eg_cairo_letter` | 祖母の手紙 | カイロ・旅の間 | 南行きの寝台（読み2）。昼の列車で追うハーゼムが「なくしそうだから」と彼女に預ける。読み1の間は、ハーゼムが持っている | 所持品の行が、読みのフラグで増える（`when: {flag}`。今の絵はがきと同じ書き方） |
+| `eg_luxor_down_boat` | 下り舟 | ルクソール・旅の間 | ルクソールのフィナーレの後（買うか、譲られるか。任意） | 告白のデートの一行。ルクソールをクリアした後なので、カイロでも使える |
+| `eg_luxor_keel_rubbing` | 竜骨の写し | ルクソール・旅の間 | ルクソールのフィナーレの後 | 読み3 |
+
+- 値段：上り舟は、店の言い値 EGP 600 から、値切りの結果で 250〜400（ゲーム用の仮定。いちばん安く回っても払える額）。下り舟は EGP 300（買わずに譲られる道もある）。
+- 工房の注文帳は、設計では品物（写真）にしたが、**手がかり**にする（手がかり帳に載り、推理クイズC の資料になる。所持品に写真を増やさない）。
+- 消す：`eg_cairo_postcard_dream_stele`（と encounters の行）・`eg_cairo_brass_dish`・`eg_luxor_boat_model`・`eg_luxor_scarab_amulet`。
+- 残す：`eg_cairo_fanous`・`eg_cairo_cartouche`・`eg_cairo_ticket_stub`・`eg_luxor_ticket_stub`・`eg_cairo_taameya`（使う場面の古い行だけ直す）。
+
+## 5. フラグ（`journey.ink` の `::: flag`）
+
+- 足す：`eg_letter_read_1`・`eg_letter_read_2`・`eg_letter_read_3`（読みの段）、`eg_cairo_suggested_sale`（読み1で主人公が「売ってもいいのでは」を選んだ。後で彼女が一言返す）、`eg_cairo_swap_her_call`・`eg_cairo_swap_together`・`eg_cairo_swap_angry`（すり替えでの主人公の受け方。フィナーレとエピローグのハーゼムの一言で読む）、`eg_cairo_answer_ready`（告白で答えを待つことになった後に一度眠った。今の `eg_cairo_slept_after_deferral` の役目）。
+- 名を替える：`eg_cairo_nabil_seats` → `eg_cairo_manager_seats`。
+- 消す：`eg_luxor_let_edmund_write`・`eg_luxor_yusuf_returned`・`eg_luxor_temple_stayed`・`eg_luxor_temple_lectured`・`eg_luxor_train_quarrel`・`eg_cairo_haggled`・`eg_cairo_declined_perfume`・`eg_cairo_haggled_up`・`eg_cairo_her_invitation`・`eg_cairo_wrote_stele`・`eg_cairo_wrote_at_desk`・`eg_cairo_slept_after_deferral`・`eg_luxor_scarab_walked`・`eg_caper_*`（6つ）。`eg_luxor_scarab_eight`（八回目を歩く客が生まれる笑い）は、カルナックの書き直しで使えば残す。
+- 残す：`eg_cairo_rana_called`・`eg_luxor_tut_tomb_entered`・`eg_cairo_scarf_self`・`eg_cairo_train_class_*`・`eg_cairo_met_samir`・`eg_cairo_tarek_told_*`・`eg_cairo_tower_*`・`eg_luxor_beard_dare`。
+- 言葉（`::: term`）：`eg_term_heart_scarab` は、使う場面がなくなれば消す。`eg_term_dream_stele` はスフィンクスの2問目で使うので残す。
+
+## 6. 手がかりと推理クイズ
+
+推理クイズは、筋の3つ（設計 9章）と、残す寄り道の6つで、合わせて9つになる（今は6つ）。寄り道の6つは遊ばなくてもクリアできる。多いと感じたら、寄り道のどれかを外す。
+
+| クイズ | 形 | 時点・地図 | 観光地の記録 | 相手 |
+| --- | --- | --- | --- | --- |
+| `eg_cairo_main_khan_el_khalili_battle` | B | ハーン・ハリーリの本筋（地図） | `cairo_khan_el_khalili` | アドリー |
+| `eg_luxor_special_b_train` | B | `depart luxor`（`city luxor` の後） | 新しい `luxor_station`（ルクソール駅。地図の出来事を持たない記録。`cairo_ramses_station` と同じ形） | ハーゼム |
+| `eg_cairo_special_c_bakery` | C | `epilogue cairo` の前 | 新しい `cairo_nazlet_el_samman`（ギザのふもとの町ナズレット・エル＝サマン。実在の町。パン屋は架空） | サラーハ（「金はどこかにある。返済に充てていただく」と言い張る。最後に帳面に「毎朝のパンの売り上げから」と書く人なので、相手にすると結末へまっすぐつながる） |
+| 寄り道の6つ | B・C | 今のまま | 今のまま | ムスタファ（ラムセス駅）・エドマンド（タハリール）・ラナ・ペトラ・ラシャ・ワーエル |
+
+手がかり（会話で渡すもの。ID は案）：
+
+| ID | 中身 | 渡す場面 | 使う推理クイズ |
+| --- | --- | --- | --- |
+| `eg_clue_cairo_adly_ledger` | 露店の帳面の売り先は十一 | ハーン・ハリーリの案内か観察 | ハーンのB（正しい資料の案） |
+| `eg_clue_cairo_adly_price_tag` | 裏の棚の「売約済み」の札 | ハーンの観察 | ハーンのB |
+| `eg_clue_luxor_hazem_photos` | ハーゼムの写真で、舟の腹が写っているのは十艘だけ | 北行きの寝台の会話 | 寝台のB（正しい資料の案） |
+| `eg_clue_cairo_bread_mark` | 毎朝のパンの、舳先の目の印 | 宿の朝のパン1 | C |
+| `eg_clue_cairo_workshop_mark` | 閉じた工房の看板の、同じ舳先の目 | コプト地区の差しこみ | C |
+| `eg_clue_cairo_said_scar` | サイードの手の、彫刻刀の古い傷 | 宿の朝のパン3 | C |
+| `eg_clue_cairo_bakery_sign` | パン屋の看板の、舳先の目と創業の年（十五年前） | 大スフィンクスの後の差しこみ | C（正しい資料の案） |
+| `eg_clue_cairo_aish` | なぞなぞの答え「アエーシ」（パン＝暮らし・命） | 大スフィンクスの対決の `# on_done:` | 読み3の条件、C |
+| `eg_clue_luxor_workshop_ledger` | 工房の注文帳「十五年前、上り1の船体を弟子が修理」 | 寝台のBの `# on_done:` | C（正しい資料の案） |
+| `eg_clue_cairo_third_reading` | 「舟の腹から出た金は／毎朝／窯の腹から」 | 読み3 | C |
+| `eg_clue_cairo_receipt` | 上り1の腹の、サイードの受け取りの書き付け | ギザのフィナーレの `# on_done:` | C |
+
+- C の正しい組み合わせは「注文帳の年」と「看板の創業の年」の案（十五年前の修理と、同じ年のパン窯）。書き付けの文で答えが言えてしまわないよう、書き付けは短く、謎めいた文にする（例「確かに預かりました。毎朝、お返しします」）。
+- 推理クイズの資料は、見つけていなくても推理の間すぐ読める（AGENTS.md）。
+- 今の会話の手がかり `eg_clue_cairo_stele_broken` は消す（夢の碑文の後半の続きの筋）。
+
+## 7. 場面ごとの決め事
+
+印：**残す**＝そのまま／**手直し**＝古い筋に触れる行だけ直す／**書き直し**＝ID や頭の札は使い回してよいが、中身は新しく書く／**新**／**消す**。
+
+### カイロ
+
+| ファイル | 場面（knot） | 決め事 | 頭の札（案） |
+| --- | --- | --- | --- |
+| `cairo.ink` | 人物・品物の欄 | 3章・4章のとおり | — |
+| `eg_cairo_hotel.ink` | `eg_cairo_arrival` | 書き直し：前の晩。ハーゼムが宿の前で「カイロ一の案内人」を名乗る。夕方の路地の露店でヒロインが上り1に目を止め、値切って（`boat_haggle`）買う。写真を載せる | 到着（`arrivalStoryId`）。買うのは選択肢の `# item:`・`# money:` |
+| | `eg_cairo_hotel_bar` | 消す | — |
+| | `eg_cairo_hotel_first_night`（新） | 読み1。ハーゼム・手紙・ラシードの十倍の値・ロビーの上り4と支配人・のぞくサラーハ | `# at: hotel cairo_hotel`、`# priority: -1`、`# when: not flag eg_letter_read_1`、`# on_done: set eg_letter_read_1` |
+| | `eg_cairo_bread_1`〜`_5`（新。今の `eg_cairo_hotel_morning_*` の5つと置き換え） | 宿の朝のパン。短い答えが一つずつ積もる | `# at: hotel cairo_hotel`、`# priority: +6`〜`+2`、前の一つを見た後（`# when: seen …`）。1と3に `# on_done: clue …` |
+| | `eg_cairo_hotel_riddle_hint`（新） | 読み3の前で、スフィンクスがまだのときの一言 | `# priority: -2`、`# when: city luxor`・`not clue eg_clue_cairo_aish` |
+| | `eg_cairo_third_reading`（新） | 読み3 | `# priority: -1`、`# when: city luxor`・`clue eg_clue_cairo_aish`・`not flag eg_letter_read_3`、`# on_done: set eg_letter_read_3`・`clue eg_clue_cairo_third_reading` |
+| | `eg_cairo_hazem_swap`（新） | すり替え。選択でフラグ3つのどれか | `# priority: +7`、`# when: flag eg_letter_read_3` |
+| | `eg_cairo_hotel_morning_after_deferral` | 書き直し：告白で答えを待つことになった後の朝 | 条件は告白の記録（`not couple`・`not rejected`・告白のデートを見た）で書き、`# on_done: set eg_cairo_answer_ready` |
+| | `eg_cairo_date_answer` | 書き直し：彼女の返事（`kind: answer`）。場所は書くときに決める（ギザのふもとのパン屋の朝の案） | `# when: flag eg_cairo_answer_ready`・`time day` |
+| | `eg_cairo_epilogue` | 書き直し：パン窯の前の結末（設計 6章のエピローグ） | 都市フィナーレの `epilogue_story` |
+| `eg_cairo_depart.ink` | `eg_cairo_depart_first_night`（新） | 読み1の駅の版。ハーゼムが駅に駆けこみ、昼の列車の切符を買うラシードもいる。上り4と支配人は出さない | `# at: depart cairo`、`# priority: -5`、`# when: not flag eg_letter_read_1`、同じ `# on_done:` |
+| | `eg_cairo_depart_first_hotel` | 書き直し：支配人の見送り。払えないときの夜行の座席の取り置き（`eg_cairo_manager_seats`） | 今のまま |
+| | `eg_cairo_special_b_ramses_station` | 残す（ムスタファ） | 今のまま |
+| | `eg_cairo_depart_first` | 書き直し：南行きの寝台。ハーゼムとラシードは昼の列車で追うと言い残す。読み2（`letter_light`）。通路のムーサの気配。関係が深まっていれば壁ごしのノック（`train_knock`） | `# priority: -1`、`# when: flag eg_letter_read_1`、`# on_done: set eg_letter_read_2`・`item eg_cairo_letter` |
+| | `eg_cairo_depart_again` | 手直し：ナビールを支配人に。筋の段で一言を変える | 今のまま |
+| | `eg_cairo_return_makeup` | 消す | — |
+| | `eg_cairo_return_morning` | 書き直し：ルクソールのクリア後に戻った朝。サイードのパン（「おかえり、って言われた気がする」） | `# at: arrive cairo`、`# when: city luxor` |
+| `eg_cairo_khan_el_khalili.ink` | 案内・観察 | 手直し：観察に帳面と値札の手がかりを足す | — |
+| | `eg_cairo_khan_fanous`・`_glow` | 残す（`fanous_glow`） | — |
+| | `eg_cairo_main_khan_el_khalili_battle` | 書き直し：アドリーの推理クイズB。問題3つはそのまま | `::: episode` の `when: flag eg_letter_read_1` |
+| | `eg_cairo_khan_ahwa`ほか | 書き直し：カリームのアフワの天井の下り3。ムーサに見られて屋根の追いかけっこ（`rooftop_chase`）。`ahwa_intro` は場面に合えば使う | 今のまま（`+1`）、`# when: flag eg_letter_read_1` |
+| `eg_cairo_citadel.ink` | 案内・カルカデ | 残す | — |
+| | `eg_cairo_main_citadel_battle` | 書き直し：ラシード（時計とオベリスク）。問題3つはそのまま | `when: flag eg_letter_read_1` |
+| `eg_cairo_great_sphinx.ink` | 案内 | 書き直し：ダリアをやめ、ハーゼムの盛りすぎる案内を彼女が見抜く | — |
+| | `eg_cairo_main_great_sphinx_battle` | 書き直し：ラシードのなぞなぞ対決（設計 7章） | `when: flag eg_letter_read_1`、`# on_done: clue eg_clue_cairo_aish` |
+| | `eg_cairo_sphinx_papyrus`・`_ring` | 手直し（`cartouche_ring`） | 今のまま |
+| | `eg_cairo_sphinx_bakery_sign`（新） | 入口の向かいのパン屋の看板 | `# at: visit cairo_great_sphinx`、`# priority: +2`、`# when: flag eg_letter_read_1`、`# on_done: clue eg_clue_cairo_bakery_sign` |
+| `eg_cairo_gem.ink` | 全部 | 残す | — |
+| | `eg_cairo_gem_hull`（新） | クフ王の船の縫い目から「あの舟も開く」 | `# at: visit cairo_gem`、`# priority: +1`、`# when: flag eg_letter_read_1` |
+| `eg_cairo_coptic_cairo.ink` | 全部 | 残す | — |
+| | `eg_cairo_coptic_workshop`（新） | 方舟の天井の後、閉じた祖母の工房の前をハーゼムと通る | `+1`、`# when: flag eg_letter_read_1`、`# on_done: clue eg_clue_cairo_workshop_mark` |
+| `eg_cairo_islamic_cairo.ink` | 全部 | 残す | — |
+| | `eg_cairo_islamic_casing`（新） | 化粧石の伝え（`02 I6`）。問いの入口だけで、答えは言わない（ギザの問題の種明かしを先に言わない） | `+1`、`# when: flag eg_letter_read_1` |
+| `eg_cairo_saqqara.ink` | 全部 | 残す | — |
+| | `eg_cairo_saqqara_serdab`（新） | のぞき穴の王（`02 Q2`）。「見えない所から、ずっと見てる人」 | `+1`、`# when: flag eg_letter_read_1` |
+| `eg_cairo_dahshur.ink`・`eg_cairo_tour_dahshur.ink` | 全部 | 手直し：ナビールの一行 | — |
+| `eg_cairo_egyptian_museum.ink` | 案内・推理クイズB | 手直し：エドマンドを、この場面で初めて会う人にする（宿のバー・王家の谷・北行きの列車の回収を外す） | 今のまま（`when: city luxor`） |
+| `eg_cairo_ibn_tulun.ink` | 全部 | 残す（`minaret_climb`） | — |
+| `eg_cairo_serapeum.ink` | 全部 | 手直し：絵はがきの2か所 | — |
+| `eg_cairo_giza_pyramids.ink` | `eg_cairo_finale_battle` | 書き直し：サイードの5問。答え終えたら、ヒロインが上り1を開ける（予備の `hull_open` を置ける）。中は書き付け | `::: episode eg_cairo_finale` の `when:`：`city luxor`・`episode eg_cairo_main_great_sphinx`・`episodes cairo >= 4`・`flag eg_letter_read_3`・`seen eg_cairo_hazem_swap`。`# on_done: clue eg_clue_cairo_receipt` |
+| | `eg_cairo_finale_invitation` | 消す | — |
+| | `eg_cairo_date_confession` | 消す（ファルーカへ移す） | — |
+| `eg_cairo_nazlet_el_samman.ink`（新しい場所のファイル） | `eg_cairo_special_c_bakery` | 推理クイズC「金は、どこへ行ったのか」 | `# scene: battle`、`# at: epilogue cairo`、`# priority: -1` |
+| `eg_cairo_nile_felucca.ink` | `eg_cairo_date_nile_felucca` | 手直し：アッバースの見習いの少年と、おもちゃの下り6を足す（`felucca_wind` は残す） | 今のまま |
+| | `eg_cairo_date_confession`（ここへ移す） | 書き直し：帰りのファルーカで、彼女から告白する（設計 6章）。下り舟を持っていれば一行変わる | `kind: confession`、`# when: city luxor`・`seen eg_cairo_hazem_swap`・`not couple` |
+| `eg_cairo_tower.ink` | 全部 | 残す（`tower_lights`。小銭の塔の伝え `03 T1` はもう入っている） | — |
+| `eg_cairo_sound_and_light.ink` | 全部 | 手直し：大スフィンクスの本筋の後に出るデートで、彼女がスフィンクスの代わりに答える。ラシードがスフィンクスの代わりに問うた対決と鏡のように重なるので、重なりを呼応にする一行を足す（「今度は、わたしが答える番」） | — |
+| `eg_cairo_azhar_park.ink`・`eg_cairo_muizz_street.ink` | 全部 | 手直し：マフムード・ザイナブの一行 | — |
+| `eg_cairo_nmec.ink`・`eg_cairo_cloth_shop.ink` | 全部 | 残す | — |
+| `eg_cairo_inserts_caper.ink` | 全部 | 消す（ファイルごと） | — |
+
+### ルクソール
+
+| ファイル | 場面（knot） | 決め事 | 頭の札（案） |
+| --- | --- | --- | --- |
+| `luxor.ink` | 人物・品物の欄 | 3章・4章のとおり | — |
+| `eg_luxor_hotel.ink` | `eg_luxor_arrival` | 書き直し：朝の河岸。マフムード船長の船の下り4・下り5。「北へ帰る舟は縁起がいい」。売る気はない（ルクソールに着くときは、いつも読み2の後） | 到着 |
+| | `eg_luxor_arrive_again` | 書き直し：短く | 今のまま |
+| | `eg_luxor_hotel_first_morning` | 書き直し：ルクソールのパンには印がない。カイロでパンの朝を見ていなければ、その一言を出さない（`cond`） | 今のまま |
+| | `eg_luxor_epilogue` | 書き直し：竜骨の写しを手帳に。サラーハがルクソールまで追ってきていた | 都市フィナーレの `epilogue_story` |
+| `eg_luxor_karnak.ink` | 案内・観察 | 残す | — |
+| | `eg_luxor_main_karnak_battle`・`eg_luxor_karnak_seven` | 書き直し：昼の列車で着いたハーゼムが相手。「カイロ一の案内人」の勝負で問題を出し合い、負けるとその日の名刺をくれる。スカラベのまわりの七回（`karnak_seven`）。問題3つはそのまま | 今のまま |
+| | `eg_luxor_karnak_scarab_stall` | 消す（心臓のスカラベの屋台） | — |
+| `eg_luxor_valley_of_kings.ink` | `eg_luxor_valley_edmund` | 書き直し：`eg_luxor_valley_rashid`。タクシー代を惜しんだラシードが、渡し船と徒歩で汗だくで着く（`04 B5`） | 今のまま（`-1`） |
+| | 案内 | 手直し：ナビール・絵はがき・夢の王の墓の行 | — |
+| | `eg_luxor_main_valley_of_kings_battle` | 手直し：相手はハサンのまま。そばで書きつけていたエドマンドの役を、名前の残らない職人の手に敬意を払うラシードに替える。割れた後半の続きへの結びを外し、水運びの少年の話（`02 M2`）を一言 | 今のまま |
+| `eg_luxor_temple.ink` | `eg_luxor_temple_walk` | 書き直し：船長のファルーカで神殿の前へ（ユースフの馬車をやめる） | 今のまま |
+| | `eg_luxor_finale_battle` | 書き直し：船長の5問（問題はそのまま）。ラシードもハーゼムも来ている | `::: episode` の `when:` は今のまま |
+| | `eg_luxor_finale_keel`（新） | 竜骨の彫りを並べる（`keel_match`）→「窯」。下り4を買うか、譲られるか | `# at: finale luxor`、`# priority: +1`、`# on_done: item eg_luxor_keel_rubbing`。下り舟は選択肢の `# item:` |
+| `eg_luxor_depart.ink` | `eg_luxor_depart_rashid`（新） | 足を痛めたラシードが、はじめて寝台代を払って乗ってくる | `# at: depart luxor`、`# priority: -3`、`# when: city luxor` |
+| | `eg_luxor_special_b_train`（新） | 推理クイズB。ハーゼムの「全部確かめた。どれも空だった」 | `# priority: -2`、`# when: city luxor`、`# on_done: clue eg_clue_luxor_workshop_ledger` |
+| | `eg_luxor_depart_first` | 書き直し：北行きの寝台の夜（今の半券の品物は残す） | 今のまま（`-1`） |
+| | `eg_luxor_depart_again` | 手直し | 今のまま |
+| | `eg_luxor_depart_edmund` | 消す | — |
+| `eg_luxor_deir_el_medina.ink` | 全部 | 手直し：「エドマンドさんの最後の章」の一行 | — |
+| `eg_luxor_hatshepsut.ink` | 全部 | 手直し：アブドゥの3か所 | — |
+| `eg_luxor_balloon.ink` | 全部 | 手直し：アブドゥの一行（`balloon_spotting` は残す） | — |
+| `eg_luxor_memnon.ink`・`eg_luxor_cloth_shop.ink` | 全部 | 残す（`galabeya_haggle`） | — |
+| `eg_luxor_inserts_caper.ink`・`eg_luxor_inserts_cast.ink` | 全部 | 消す（ファイルごと） | — |
+
+## 8. クイズの付け替え
+
+| 対決 | 問題 | 決め事 |
+| --- | --- | --- |
+| 大スフィンクス（ラシード） | 1 鼻 | `eg_cairo_finale_sphinx_nose` を移し、`eg_cairo_great_sphinx_nose` に名を替える（出典の欄も移す） |
+| | 2 碑文の石 | `eg_cairo_great_sphinx_stele_reused` を残す |
+| | 3 なぞなぞ | 新 `eg_cairo_great_sphinx_aish`（`01 A1`。出典 W20 を確かめる） |
+| | 消す | `eg_cairo_great_sphinx_dream_request`・`eg_cairo_great_sphinx_true_heir`（出典も） |
+| ギザのフィナーレ（サイード） | 5問 | `eg_cairo_finale_builders_tombs`（パンとビール。パン屋が最初に問う）・`eg_cairo_finale_merer_diary`（石を運んだ舟）・新 `eg_cairo_finale_casing_stones`（`02 G5`）・`eg_cairo_finale_battle_place`・新 `eg_cairo_finale_gold_tunnel`（`02 G6`。千枚の金貨が、ちょうど工事代だった。最後の問いにして、C の前触れにする） |
+| | 消す | `eg_cairo_finale_sand_punishment`（出典も） |
+| ハーン・ハリーリ（アドリー） | 3問 | 今の3問のまま。1問目の後に推理の一段（`reasoning.roundIndex: 1`） |
+| 寝台の B（ハーゼム） | 3問 | 新3問。題材は調査 `04` から選ぶ（寝台列車・ルクソール駅・ナイルの南北の旅）。足りなければ調べ足す |
+| C（サラーハ） | 3問 | 新3問。題材の案：エジプトのパン（アエーシ・バラディ）、ピラミッドの町のパン焼き場（`02 G2` の AERA）、ギザのふもとの町。調べ足す |
+| ほかの対決 | — | 問題はそのまま。相手が替わる対決は、問題の前置きの言葉だけ直す |
+
+- 設計はギザの5問に `02 M6`（クフ王の船）を入れていたが、大エジプト博物館の問題 `eg_cairo_gem_boat_rebuilt` と重なるので、残す問題 `battle_place` に替えた。
+- イスラーム地区の差しこみの化粧石は、ギザの `casing_stones` の入口になる。差しこみで答え（運ばれたと伝えられるが、モスクに使われたかは分からない）を言い切らない。
+
+## 9. ミニゲームの置き場所
+
+| ゲーム | 場面 |
+| --- | --- |
+| `boat_haggle`（新） | `eg_cairo_arrival` |
+| `rooftop_chase`（新） | ハーン・ハリーリのアフワの差しこみ |
+| `letter_light`（新） | `eg_cairo_depart_first` |
+| `keel_match`（新） | `eg_luxor_finale_keel` |
+| `felucca_wind` | ファルーカのデート |
+| `tower_lights` | カイロタワーのデート |
+| `train_knock` | `eg_cairo_depart_first`（関係が深まっていれば） |
+| `karnak_seven` | カルナック神殿の対決 |
+| `balloon_spotting` | 熱気球のデート |
+| `fanous_glow` | ハーン・ハリーリのランタンの差しこみ |
+
+- 寄り道を残すので、`minaret_climb`（イブン・トゥールーン）・`galabeya_haggle`（ルクソールの布屋）・`cartouche_ring`（スフィンクスのパピルスの店）も残る。`ahwa_intro` はアフワの書き直しで使えば残る。合わせて13〜14本になる。
+- 予備：`hull_open`（ギザのフィナーレの、舟を開ける所）・`bread_mark`（宿の朝のパン）。作るかは、書いた台本を読んで決める。
+- 置かない所：告白のデート、推理クイズの knot（今の決まりのとおり）。
+
+## 10. データの欄の変わる所
+
+- `cairo.data.json`：
+  - `battles/catalog.json` にハーンの B と C の `reasoning`。
+  - `sources` から、消した問題の出典を除き、新しい問題の出典を足す。
+  - `encounters/catalog.json` の絵はがきの行を、手紙・上り舟の行に替える。
+  - `tourism/catalog.json` に `cairo_nazlet_el_samman`。
+  - `scenes/catalog.json` に、事実を言う新しい場面の出典。
+  - `romance/date_catalog.json` の告白のデートは、ID が同じなので残す（場所がファルーカに変わる）。
+- `luxor.data.json`：`battles/catalog.json` に寝台の B の `reasoning`、`tourism/catalog.json` に `luxor_station`、出典。
+- `journey.ink`：5章のフラグと言葉。
+
+## 11. 書く順
+
+1. **カイロ（行き）**：人物・品物・フラグの欄、消すファイルと場面、手直しの行（ルクソールの手直しも含め、ビルドが通るように）、到着・読み1（宿と駅の版）・パンの朝・ハーン・シタデル・大スフィンクス・観光地の差しこみ・ファルーカの少年。新しいミニゲーム `boat_haggle`・`rooftop_chase`。
+2. **寝台とルクソール**：南行きの寝台（読み2）、ルクソールの全部、北行きの寝台（B）。`letter_light`・`keel_match`。
+3. **カイロ（帰り）と結末**：帰りの朝・読み3・すり替え・告白・ギザのフィナーレ・C・エピローグ・彼女の返事。
+4. 声・絵・SNS の投稿の依頼書（新しい人物の絵と声：ハーゼム・ラシード・サイード・サラーハ・ムーサ・アドリー・支配人・見習いの少年・船長）。
+
+- 1〜3は作業用の枝に push して残し、3まで書き終えてから1つの PR で取り込む（1章の「途中の版は公開しない」）。それぞれの段の終わりに `content:build` と型の確認を通す。
+- この決め事（と設計）は、書きながら変えてよい。変えたときは、ここに書き足す。
+
+## 12. 仕組みの確かめ（2026-12-07）
+
+- 1つの品物を渡す場面は1つだけ（`content:build` の A25。場面の `# on_done: item`）。読み1は宿と駅の2つの版があるので、手紙は読み1では渡さず、南行きの寝台（1つの場面）で渡す（4章）。
+- 到着の会話にミニゲームは置ける（docs/13「遊べる所」）。到着の `# on_done:` でお金は払えない（A21。断れないため）。上り舟は、到着の選択肢の `# money:`・`# item:` で買う。
+- 本筋の観光地の対決を推理クイズにすることを止める検査は見当たらない（都市フィナーレの推理クイズは、インド編アーグラにある）。ハーンの本筋で書いてみて、止まったら、アドリーのふつうのクイズにし、B を同じ観光地の特殊戦（`::: story_battle`）に置く。
+- まだ確かめていない：`depart cairo` の時点で、駅の版の読み1（`-5`）→ 駅の推理クイズB（`-2`）→ 寝台（`-1`）が、同じ出発の中で順に流れるか（書いたら Debug で通す）。
