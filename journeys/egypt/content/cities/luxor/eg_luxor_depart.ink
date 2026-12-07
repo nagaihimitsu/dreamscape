@@ -265,8 +265,8 @@ description: 舟を露店へ持っていく前の晩に、ハーゼムが祖母�
 ::: clue eg_clue_luxor_day_train_ticket
 landmark: luxor_station
 kind: document
-title: 昼の列車の切符
-description: ハーゼムがカイロからルクソールまで乗った、昼の列車の座席の切符。日付は、二人が南行きの夜行で発った夜の、次の日。
+title: 座席の夜行の切符
+description: ハーゼムがカイロからルクソールまで乗った、座席の夜行の切符。発車は、二人が南行きの列車で発った夜の、少しあと。
 :::
 
 ::: clue eg_clue_luxor_salah_ledger
@@ -595,7 +595,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 - else:
     # speaker: heroine
     # emotion: smile
-    おやすみ。カイロに着いたら、なぞなぞの続きだね
+    おやすみ。カイロに着いたら、手紙の続きだね
 }
 -> END
 

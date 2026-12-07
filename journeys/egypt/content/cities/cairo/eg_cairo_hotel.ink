@@ -279,6 +279,11 @@ INCLUDE modules.ink
 じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘彫った。上りの舟と下りの舟、二つで一組の、六組
 # speaker: eg_hazem
 昔の墓には、そういう舟を二つ一組で入れたんだって。帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
+{ cond("date eg_cairo_date_nile_felucca"):
+    # speaker: heroine
+    # emotion: surprised
+    ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
+}
 # speaker: eg_hazem
 ばあちゃんは、その十二艘を工房に飾ってた。四十年。一艘も売らなかった
 # speaker: heroine
@@ -431,10 +436,13 @@ INCLUDE modules.ink
 // パン1・3は、会話の手がかり（推理クイズCの資料 eg_clue_cairo_bread_mark・eg_clue_cairo_said_scar。Cの場所の記録 cairo_nazlet_el_samman の資料）を
 // # on_done: clue で渡す。パン5の「ほどくのは、自分で決めてから」は、ギザで彼女が舟を開ける時の言葉の種。
 // 並びは小さい優先度から調べるので、+2（パン5）から+6（パン1）の順に「前の一つを見たか」を見て、一朝に一つだけ流れる。
+// 告白の返事を待つ朝（+1 の書き置き。サイードが届ける）から、屋上の返事のデートまでは、パンを出さない（名前付きの条件 eg_cairo_answer_waiting。
+// 彼女は屋上で待っていて、食堂にいないため。2026-12-07）。
 === eg_cairo_bread_1 ===
 # scene: talk
 # at: hotel cairo_hotel
 # priority: +6
+# when: not condition eg_cairo_answer_waiting
 # on_done: clue eg_clue_cairo_bread_mark
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -463,7 +471,7 @@ INCLUDE modules.ink
 # speaker: narrator
 細い線で描いた、舟の舳先。その先に、目が一つ。
 # speaker: heroine
-目がある。……昨日の舟にも、舳先に目が描いてあったよね
+目がある。……わたしの舟にも、舳先に目が描いてあるよね
 # speaker: narrator
 振り返ると、男はもう自転車にまたがっていた。籠はまだ、半分以上残っている。次の宿へ行くのだろう。
 # speaker: heroine
@@ -479,6 +487,7 @@ INCLUDE modules.ink
 # sources: none
 # at: hotel cairo_hotel
 # priority: +5
+# when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_1
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -525,6 +534,7 @@ INCLUDE modules.ink
 # sources: none
 # at: hotel cairo_hotel
 # priority: +4
+# when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_2
 # on_done: clue eg_clue_cairo_said_scar
 # person: eg_said_baker
@@ -556,6 +566,7 @@ INCLUDE modules.ink
 # sources: none
 # at: hotel cairo_hotel
 # priority: +3
+# when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_3
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -588,6 +599,7 @@ INCLUDE modules.ink
 # sources: none
 # at: hotel cairo_hotel
 # priority: +2
+# when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_4
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel

@@ -108,7 +108,7 @@ INCLUDE modules.ink
 上りと下り、二つそろえて。……片割れ、ほんとに、ここにいた
 # speaker: heroine
 # emotion: teasing
-ハーゼムさんたち、今ごろ、昼の列車の切符を買ってるころかな。……先に、見つけちゃった
+ハーゼムさんたち、今ごろ、あとの夜行に揺られてるころかな。……先に、見つけちゃった
 -> END
 
 // 【到着】行き来で、2回目からルクソールに着いた朝（到着の会話は初めてのときだけなので、ここで迎える）。短く。
@@ -257,7 +257,7 @@ INCLUDE modules.ink
 # cutin: name
 サラーハです。カイロからまいりました
 # speaker: eg_hazem
-……どうやって。昼の列車には、いなかった
+……どうやって。あとの夜行には、いなかった
 # speaker: eg_salah
 切符は、わたしは寝台で来ました。眠らずに追いかける方とは、着く顔が違います
 # speaker: narrator
@@ -297,8 +297,13 @@ INCLUDE modules.ink
     # emotion: teasing
     どこの川かは、着くまで内緒。……ナイルしかないけど
 - romance_stage == 2:
-    # speaker: heroine
-    船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
+    { cond("item eg_luxor_down_boat held"):
+        # speaker: heroine
+        船長さんの二艘、片方はわたしの舟の隣に来ちゃったね。……片割れって、いいね。離れても、片割れのままでいられるの
+    - else:
+        # speaker: heroine
+        船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
+    }
     # speaker: heroine
     # emotion: shy
     ……舟の話だよ？

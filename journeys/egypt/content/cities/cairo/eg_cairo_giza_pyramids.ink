@@ -421,6 +421,10 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 預かった？　……何を。毎朝、何を返すって
 # speaker: narrator
 誰も答えなかった。崖の下の町で、どこかの煙突から、細い煙が上っていた。
+{ cond("episode eg_cairo_main_gem"):
+    # speaker: heroine
+    ……大エジプト博物館の像の耳の裏にも、職人さんの書き置きがあったね。開ける人に、ちゃんと話しかけてる
+}
 # speaker: eg_salah
 預かった、と書いてあるのなら。預けたものが、どこかにあります
 # speaker: eg_salah

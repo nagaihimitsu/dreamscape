@@ -90,11 +90,19 @@ INCLUDE modules.ink
 次の赤信号で、また一枚。
 # speaker: eg_tarek
 カード四番。メンフィスは、上エジプトと下エジプトの、境目の町でした
-# speaker: heroine
-# reaction: heroine,surprised,question
-上と下？　地図だと、どっちが上なんですか
-# speaker: eg_tarek
-南が上です。川上だから。ナイルは、南から北へ流れます
+{ cond("flag eg_letter_read_1"):
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？
+    # speaker: eg_tarek
+    そうです。川上だから。ナイルは、南から北へ流れます
+- else:
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    上と下？　地図だと、どっちが上なんですか
+    # speaker: eg_tarek
+    南が上です。川上だから。ナイルは、南から北へ流れます
+}
 # speaker: eg_tarek
 ……今のは、カードに書いていません
 # speaker: heroine
