@@ -455,7 +455,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 // 電池式の小さな物（安全。設計 6章）。カリフを迎えたランタンの話は「言われている」伝説（S47）、語はギリシア語から（W17）。
 // 売り子は、アドリーの露店の向かいの屋台の人。本筋で「金の舟」の噂を路地に転がした人（本筋を見ていれば、最初にひと言）。
 === eg_cairo_khan_fanous ===
-# scene: encounter
+# scene
 # title: 一年中のランタン
 # at: visit cairo_khan_el_khalili
 # priority: after observe
@@ -587,7 +587,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 // フィナーレの後（エピローグの前の街歩き）は出さない（# until: episode eg_cairo_finale。サラーハは台地で舟の中を見ているので、
 // ムーサが「金の舟」を追ってくる理由がない。彼女も舟を開けた後。2026-12-07 の点検 G1-01）。
 === eg_cairo_khan_ahwa ===
-# scene: encounter
+# scene
 # title: 先に着いていた話
 # at: visit cairo_khan_el_khalili
 # priority: +1

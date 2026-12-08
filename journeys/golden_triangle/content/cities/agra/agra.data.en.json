@@ -10124,7 +10124,7 @@
           "sellerJa": "Driver Vinod (direct)",
           "summaryJa": "A car for just the two of you, booked directly with the driver Vinod. There is no guide.",
           "when": {
-            "encounterSeen": "gt_agra_hotel_vinod"
+            "sceneSeen": "gt_agra_hotel_vinod"
           },
           "price": 3000,
           "sources": [

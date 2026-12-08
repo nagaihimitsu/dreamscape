@@ -7,7 +7,7 @@ import { getPlacePhoto } from "../content/place-photo";
 import { characterForBattle, characterPicture } from "../components/character-catalog";
 import { getActiveBattleContent } from "../domain/battle";
 import { activeDateStoryId } from "../domain/date-rules";
-import { activeEncounterScene, encounterCityId, sceneLandmarkId } from "../domain/encounter";
+import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
 import { activeEpilogueStoryId, epilogueScene } from "../domain/epilogue";
 import { createGame, type GameState } from "../domain/game";
 import { openOccasion } from "../domain/occasion";
@@ -70,12 +70,12 @@ export function sceneStoryOnScreen(state: GameState): SceneStory | null {
 }
 function sceneStoryOf(state: GameState): SceneStory | null {
   try {
-    const encounter = state.activeEncounter;
+    const encounter = state.activeScene;
     if (encounter) {
-      const definition = activeEncounterScene(encounter);
+      const definition = activeSceneEntry(encounter);
       const person = scenePerson(storyState.people, definition.people);
       return { storyId: encounter.storyId, storyState: encounter.storyState, frame: encounter.frame,
-        look: { sceneId: definition.id, cityId: encounterCityId(definition, state), enemyFigure: person?.characterId ?? "enemy",
+        look: { sceneId: definition.id, cityId: cityOfScene(definition, state), enemyFigure: person?.characterId ?? "enemy",
           ...landmarkPhoto(sceneLandmarkId(definition)) } };
     }
     const epilogue = state.activeEpilogue;

@@ -16,7 +16,7 @@ INCLUDE modules.ink
 // 3択に正誤はない。どれでも、ハサンは「話すなら、谷の中で」と言って歩きだす。ラシードは「先に行きなさい」と日よけに残り、
 // 案内（二人だけ）の後、本筋の頭で「……追いついた」と来る。ハサンは名のるまで `# unnamed`（呼び名は luxor.ink の call）。
 === eg_luxor_valley_rashid ===
-# scene: encounter
+# scene
 # title: 足は、ただだ
 # at: visit luxor_valley_of_kings
 # priority: -1

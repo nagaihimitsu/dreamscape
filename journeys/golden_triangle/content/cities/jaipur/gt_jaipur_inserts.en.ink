@@ -16,7 +16,7 @@ INCLUDE modules.ink
 // 2026-11-14）。その後で自分で見つける）・later（「明日にする」のボタン。時間の制限は無い（2026-11-13）。# later なので、
 // また次の夜に出る）。場面の中のゲームなので、関係値の札は付けない。
 === gt_jaipur_hotel_mehndi_night ===
-# scene: talk
+# scene
 # at: hotel jaipur_hotel_hub
 # priority: -1
 # when: date gt_jaipur_date_jal_mahal
@@ -173,7 +173,7 @@ INCLUDE modules.ink
 
 // 【4】宿・起きた後：色が濃くなる。フロントの女性が、隠した名前を読み上げてしまう
 === gt_jaipur_hotel_mehndi_morning ===
-# scene: talk
+# scene
 # at: hotel jaipur_hotel_hub
 # priority: +1
 # when: date gt_jaipur_date_jal_mahal
@@ -242,7 +242,7 @@ I told you I wouldn't tell you. ...Honestly. Can you pretend you didn't hear it?
 // ガウラの「宿の台所に渡しなさい。明日の朝、あんたの皿に戻ってくるから」を受ける。選択肢はなく、休めば自動で流れる。
 // 昼に休んでも流れる（背景は時刻の色に任せる）。priority -2 なので、メヘンディの夜（-1）より先。
 === gt_jaipur_hotel_radish_night ===
-# scene: talk
+# scene
 # at: hotel jaipur_hotel_hub
 # priority: -2
 # when: item gt_jaipur_gaura_radish held
@@ -284,7 +284,7 @@ I was wondering what to do with a radish at a hotel. Gaura knew everything, didn
 // 土地の事実（大根はヒンディー語でムーリー、北インドでは大根をパラーターに詰める、ダヒーと漬物を添える）は scenes/catalog.json に出典。
 // ライムの漬物（シティ・パレスの審判の報酬）を持っていれば、取り出して添える（品物は使わない）。priority +2 なので、メヘンディの朝（+1）の後。
 === gt_jaipur_hotel_radish_morning ===
-# scene: talk
+# scene
 # at: hotel jaipur_hotel_hub
 # priority: +2
 # when: item gt_jaipur_gaura_radish used
@@ -351,7 +351,7 @@ Next time we pass the Hawa Mahal, I have to tell Gaura. It was delicious. ...Pro
 // 本筋のフィナーレは「昼のうちに、行列の道を確かめておいた」から始まるので、その前の朝にする。
 // 【4】
 === gt_jaipur_finale_before_envelope ===
-# scene: talk
+# scene
 # at: finale jaipur
 # priority: -1
 # on_done: item gt_jaipur_wedding_envelope
@@ -440,7 +440,7 @@ Dancing was “to be discussed,” right? Though I guess there's no room to disc
 
 // 【4】フィナーレの後（+1）：踊りの輪がひと息ついたころ、カムラに祝儀袋を渡す
 === gt_jaipur_finale_after_envelope ===
-# scene: talk
+# scene
 # person: gt_kamla
 # at: finale jaipur
 # priority: +1
@@ -483,7 +483,7 @@ Kamla tucked the envelope into the front of her sari and went back toward the da
 
 // 【4】フィナーレの後（+2）：花嫁のいとこに、デリーの動画がばれる
 === gt_jaipur_finale_after_reel ===
-# scene: talk
+# scene
 # at: finale jaipur
 # priority: +2
 # when: date gt_delhi_date_agrasen_baoli

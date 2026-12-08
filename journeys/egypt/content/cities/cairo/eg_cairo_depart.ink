@@ -25,7 +25,7 @@ INCLUDE modules.ink
 // 手紙の一度目の読みを宿で見たか（flag eg_letter_read_1）で、支配人の一言だけ変える（見ていなければ、駅の版 eg_cairo_depart_first_night が続く）。
 // 支配人の取り置きの座席は、困った客への宿の昔からの決まり（返す相手は支配人ではない）。
 === eg_cairo_depart_first_hotel ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -4
 # when: not seen eg_cairo_depart_first
@@ -128,7 +128,7 @@ INCLUDE modules.ink
 // ラシードは写真を見て宿へ行き、支配人から「駅へ」と聞いて、タクシーに乗らずに歩いて来た（頑固者の癖の最初の見せ場）。
 // 主人公の3択はどれも正解にしない（宿の版と同じ選択肢の ID とフラグ）。
 === eg_cairo_depart_first_night ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -3
 # when: not flag eg_letter_read_1
@@ -725,7 +725,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // ミニゲームの結果の選択肢に関係値は付けない（docs/13 4.4）。読みの後の3択は、どれも正解にしない。
 // 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-5）は「1回目を見た」が条件なので、初めての出発では流れない。
 === eg_cairo_depart_first ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -1
 # when: flag eg_letter_read_1
@@ -1117,7 +1117,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // 列車の夜は、選んだ選択肢の行き先で分ける（フラグは前の回の席も残っているので読まない）。
 // 番は -5（初めての出発の4つの場面より先。初めての出発では「1回目を見た」が偽なので流れない）。
 === eg_cairo_depart_again ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -5
 # when: seen eg_cairo_depart_first
@@ -1256,7 +1256,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // ルクソールの宿のパンに印がなかったことを、彼女が自分から言う（ルクソールの宿の最初の朝の場面を見ていれば）。
 // パン1（サイードの最初の朝）を見ていなければ、サイードは出さない（パン1が次の朝に初めての顔で流れるので）。パン2の前なら呼び名（# unnamed）。
 === eg_cairo_return_morning ===
-# scene: talk
+# scene
 # at: arrive cairo
 # priority: -1
 # when: city luxor

@@ -7,7 +7,7 @@ import { checkSceneReferences, type SceneReferences } from "./scene-table";
 // check, the clue book).
 
 const scene = (change: Partial<SceneEntry> = {}): SceneEntry => ({
-  id: "smp_x_talk", kind: "talk", cityId: "x_town", story: { storyId: "places/smp_x_town", knot: "smp_x_talk" }, at: [{ visit: "x_tower" }],
+  id: "smp_x_talk", kind: "scene", cityId: "x_town", story: { storyId: "places/smp_x_town", knot: "smp_x_talk" }, at: [{ visit: "x_tower" }],
   priority: -1, order: 0, repeat: "once", people: [], options: [], done: {}, conds: [], knots: ["smp_x_talk"], fingerprint: "f", ...change,
 });
 const refs: SceneReferences = {

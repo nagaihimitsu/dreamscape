@@ -3,8 +3,8 @@ import { createGame, validateGameState, type GameState } from "./game";
 import { scenes } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { finishEpisode } from "../dev/scenario-builders";
-import { advanceEncounter, chooseEncounter, finishEncounter, validateEncounterState } from "./encounter";
-import { encounterOffered, meetEncounter } from "../../tests/fixtures/encounter-moment";
+import { advanceScene, chooseScene, finishScene, validateSceneState } from "./scene";
+import { sceneOffered, meetScene } from "../../tests/fixtures/scene-moment";
 
 // An inserted scene of a place file (the Galleria's wish, met in its first observation after the Duomo and the Galleria). The
 // catalog form with a quiz, a lottery and catalog options was removed (docs/17 stage 1); a scene's tags are tested with the
@@ -23,13 +23,13 @@ function galleriaReady(): GameState {
 }
 const restored = (s: GameState): GameState => {
   const copy = JSON.parse(JSON.stringify(s)) as GameState;
-  validateEncounterState(copy);
+  validateSceneState(copy);
   return copy;
 };
 function untilChoice(initial: GameState): GameState {
   let state = initial;
-  for (let i = 0; i < 100 && !state.activeEncounter?.frame.choices.length; i++) {
-    const next = advanceEncounter(state, state.revision);
+  for (let i = 0; i < 100 && !state.activeScene?.frame.choices.length; i++) {
+    const next = advanceScene(state, state.revision);
     if (next === state) throw new Error("choice not reached");
     state = restored(next);
   }
@@ -37,8 +37,8 @@ function untilChoice(initial: GameState): GameState {
 }
 function untilEnd(initial: GameState): GameState {
   let state = initial;
-  for (let i = 0; i < 100 && !state.activeEncounter?.frame.ended; i++) {
-    const next = advanceEncounter(state, state.revision);
+  for (let i = 0; i < 100 && !state.activeScene?.frame.ended; i++) {
+    const next = advanceScene(state, state.revision);
     if (next === state) throw new Error("end not reached");
     state = restored(next);
   }
@@ -47,40 +47,40 @@ function untilEnd(initial: GameState): GameState {
 
 describe("travel encounters (a place file's scene)", () => {
   it("records a choice once, refuses a second tap, and closes the scene once", () => {
-    const offered = untilChoice(meetEncounter(galleriaReady(), WISH));
-    const chosen = chooseEncounter(offered, 0, offered.revision);
+    const offered = untilChoice(meetScene(galleriaReady(), WISH));
+    const chosen = chooseScene(offered, 0, offered.revision);
     expect(chosen).not.toBe(offered);
-    expect(chosen.activeEncounter!.chosen).toHaveLength(1);
-    expect(chooseEncounter(chosen, 0, offered.revision)).toBe(chosen);
+    expect(chosen.activeScene!.chosen).toHaveLength(1);
+    expect(chooseScene(chosen, 0, offered.revision)).toBe(chosen);
     const ended = untilEnd(restored(chosen));
-    const done = restored(finishEncounter(ended, ended.revision));
-    expect(done.activeEncounter).toBeNull();
-    expect(done.seenEncounterIds).toContain(WISH);
-    expect(done.completedEncounterIds).toContain(WISH);
-    expect(finishEncounter(done, ended.revision)).toBe(done);
+    const done = restored(finishScene(ended, ended.revision));
+    expect(done.activeScene).toBeNull();
+    expect(done.seenSceneIds).toContain(WISH);
+    expect(done.doneSceneIds).toContain(WISH);
+    expect(finishScene(done, ended.revision)).toBe(done);
     // The wish is written to repeat (# repeat: always): a later observation offers it again, recorded once.
-    expect(encounterOffered(done, WISH).available).toBe(true);
-    expect(done.completedEncounterIds.filter((id) => id === WISH)).toHaveLength(1);
+    expect(sceneOffered(done, WISH).available).toBe(true);
+    expect(done.doneSceneIds.filter((id) => id === WISH)).toHaveLength(1);
   });
 
   it("rejects an altered fingerprint or a choice the scene does not have instead of resuming it", () => {
     const chosen = (() => {
-      const offered = untilChoice(meetEncounter(galleriaReady(), WISH));
-      return restored(chooseEncounter(offered, 0, offered.revision));
+      const offered = untilChoice(meetScene(galleriaReady(), WISH));
+      return restored(chooseScene(offered, 0, offered.revision));
     })();
-    const active = chosen.activeEncounter!;
-    expect(() => restored({ ...chosen, activeEncounter: { ...active, contentHash: "outdated" } })).toThrow("道中交流の保存状態が一致しません");
-    expect(() => restored({ ...chosen, activeEncounter: { ...active, chosen: [{ optionId: "unknown_option" }] } }))
-      .toThrow("道中交流の保存状態が一致しません");
+    const active = chosen.activeScene!;
+    expect(() => restored({ ...chosen, activeScene: { ...active, contentHash: "outdated" } })).toThrow("場面の保存状態が一致しません");
+    expect(() => restored({ ...chosen, activeScene: { ...active, chosen: [{ optionId: "unknown_option" }] } }))
+      .toThrow("場面の保存状態が一致しません");
   });
 
   it("resumes a current Milan encounter, and rejects a changed city", () => {
     const initial = galleriaReady();
-    const started = meetEncounter(initial, WISH);
+    const started = meetScene(initial, WISH);
     const reloaded = validateGameState(JSON.parse(JSON.stringify(started)));
-    expect(reloaded.activeEncounter).toEqual(started.activeEncounter);
+    expect(reloaded.activeScene).toEqual(started.activeScene);
     expect(reloaded.travelBudget).toBe(initial.travelBudget);
-    expect(advanceEncounter(reloaded, reloaded.revision)).not.toBe(reloaded);
+    expect(advanceScene(reloaded, reloaded.revision)).not.toBe(reloaded);
 
     const list = scenes as SceneEntry[];
     const index = list.findIndex((item) => item.id === WISH);
@@ -88,12 +88,12 @@ describe("travel encounters (a place file's scene)", () => {
     try {
       list[index] = { ...original, cityId: "roma" };
       // A changed scene is not applied to the saved run.
-      expect(advanceEncounter(reloaded, reloaded.revision)).toBe(reloaded);
-      expect(() => validateEncounterState(reloaded)).toThrow("道中交流の保存状態が一致しません。");
+      expect(advanceScene(reloaded, reloaded.revision)).toBe(reloaded);
+      expect(() => validateSceneState(reloaded)).toThrow("場面の保存状態が一致しません。");
       // Nor one whose knots or data changed (its fingerprint).
       list[index] = { ...original, fingerprint: "changed" };
-      expect(advanceEncounter(reloaded, reloaded.revision)).toBe(reloaded);
-      expect(() => validateEncounterState(reloaded)).toThrow("道中交流の保存状態が一致しません。");
+      expect(advanceScene(reloaded, reloaded.revision)).toBe(reloaded);
+      expect(() => validateSceneState(reloaded)).toThrow("場面の保存状態が一致しません。");
     } finally { list[index] = original; }
   });
 });

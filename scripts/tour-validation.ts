@@ -72,7 +72,7 @@ function placeholders(value: unknown, at = ""): string[] {
 
 /** Whether a condition names a seen (or finished) encounter or scene: an introduction comes from meeting someone (decision 9). */
 const namesSeenScene = (condition: Condition | undefined) => !!condition &&
-  conditionLeaves(condition).some((leaf) => "encounterSeen" in leaf || "encounterCompleted" in leaf);
+  conditionLeaves(condition).some((leaf) => "sceneSeen" in leaf || "sceneDone" in leaf);
 
 const sourceMix = (sources: readonly { claimType: string }[]) =>
   sources.some((source) => source.claimType === "documented_fact") && sources.some((source) => source.claimType === "hypothesis");
@@ -173,7 +173,7 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       }
       if (offer.channel === "introduced" && !namesSeenScene(offer.when))
         warn(`Introduced tour offer without its introduction: ${shown} offer ${offer.id} is "introduced" but its when names no seen scene ` +
-          "(encounterSeen or encounterCompleted; decision 9; not stopped)");
+          "(sceneSeen or sceneDone; decision 9; not stopped)");
       if (!sourceMix(offer.sources))
         warn(`Tour offer sources: ${shown} offer ${offer.id} has no documented_fact or no hypothesis source (a price is a game value ` +
           "built from documented prices; not stopped)");

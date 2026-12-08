@@ -73,7 +73,7 @@ export function getTourismAvailability(
 ): Availability {
   if (!landmarks.some((item) => item.id === landmarkId && item.cityId === state.currentCityId))
     return { available: false, reason: t("観光地が見つかりません。") };
-  if (state.activeEncounter)
+  if (state.activeScene)
     return { available: false, reason: t("途中の交流を終えてから訪ねられます。") };
   if (state.activeDate || state.activeEpilogue)
     return {

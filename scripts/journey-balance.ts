@@ -200,7 +200,7 @@ function cityBalance(input: BalanceInput, city: BalanceInput["cities"][number]):
   });
   const groupOf = (scene: SceneEntry): SceneGroup => scene.kind === "date"
     ? (dateOf(scene.main && "date" in scene.main ? scene.main.date : "")?.kind ?? "normal") === "normal" ? "date" : "special_date"
-    : scene.kind === "talk" || scene.kind === "encounter" || scene.kind === "tour_leg" ? "inserted" : "main";
+    : scene.kind === "scene" || scene.kind === "tour_leg" ? "inserted" : "main";
   const scenes = input.scenes.filter((scene) => scene.cityId === city.cityId).map((scene) => sceneBalance(scene, groupOf(scene), input));
   const scenesOf = (...groups: SceneGroup[]) => scenes.filter((scene) => groups.includes(scene.group));
   const spendOf = (items: readonly SceneBalance[]) => sum(items.map((item) => paid(item.money)));

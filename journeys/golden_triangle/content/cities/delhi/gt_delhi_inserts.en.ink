@@ -12,7 +12,7 @@ INCLUDE modules.ink
 // 主人公の答え（英語の3択）に正解はない。どれも彼女が後ろで聞いていて、ひとこと返す。
 // 「くじゃく」の手は、後の場面では回収していない（拾うなら、旅のどこで手の形を見せてもよい）。
 === gt_delhi_arrive_hands ===
-# scene: talk
+# scene
 # at: arrive delhi
 # priority: -1
 # background: gt_bg_delhi_airport_mudras
@@ -131,7 +131,7 @@ I can read the signs. I learned one hand. The head... I can't read that yet.
 
 // 【4】デートの後：写真屋に頼んだときだけ、刷った写真をもらう
 === gt_delhi_date_india_gate_print ===
-# scene: talk
+# scene
 # at: date gt_delhi_date_india_gate
 # priority: +1
 # when: flag gt_delhi_photo_both_in
@@ -150,7 +150,7 @@ Fourteen people. Now there are relatives in our trip album we don't even know.
 
 // 【4】宿・眠る前：宿の娘ルーヒーの作文（腹を壊した夜の場面より先に流すため -2）
 === gt_delhi_hotel_homework ===
-# scene: talk
+# scene
 # person: gt_roohi
 # at: hotel delhi_hotel_hub
 # priority: -2
@@ -252,7 +252,7 @@ Yeah. We think the same about each other
 
 // 【4】宿・眠る前：腹を壊したのが主人公のとき（夜中の場面なので夜だけ）
 === gt_delhi_hotel_sick_night_player ===
-# scene: talk
+# scene
 # at: hotel delhi_hotel_hub
 # priority: -1
 # when: flag gt_delhi_player_sick
@@ -319,7 +319,7 @@ The one who came to take care of you had fallen asleep first. Only the ceiling f
 
 // 【4】宿・眠る前：腹を壊したのがヒロインのとき（夜だけ）
 === gt_delhi_hotel_sick_night_heroine ===
-# scene: talk
+# scene
 # at: hotel delhi_hotel_hub
 # priority: -1
 # when: flag gt_delhi_heroine_sick
@@ -392,7 +392,7 @@ I should have said I was full. I should have said "bus." ...Next time, I will. A
 
 // 【4】宿・起きた後：宿の家族が来る
 === gt_delhi_hotel_sick_morning ===
-# scene: talk
+# scene
 # person: gt_roohi
 # at: hotel delhi_hotel_hub
 # priority: +1
@@ -514,7 +514,7 @@ Next time, say "bus." Before the first one
 // 最初の3択の後は、道1（ドゥベイの話を聞いた人）は推理クイズ gt_delhi_depart_scam_quiz、道2・道3は案内所の場面 gt_delhi_depart_scam_office（どちらも −2）。
 // 【4】
 === gt_delhi_depart_scam ===
-# scene: talk
+# scene
 # at: depart delhi
 # priority: -3
 # background: gt_bg_delhi_station_front
@@ -855,7 +855,7 @@ The young man pinched the name tag around his neck and showed it to you.
 // 道2（rel spark が仮のしきい値以上）：彼女がノートの筆跡を見抜き、手付金は払わない。
 // 道3（それ以外）：見抜けない。彼女の「考えたい」を背広の男が売り文句に使う。使えるお金が 500 以上なら、主人公が手付金 ₹500 を払い（額は案）、彼女の「掲示板を自分の目で見たい」で事務所を出て、駅で本当のことを知る。足りなければ払えないまま追い出される（お金は動かない）。
 === gt_delhi_depart_scam_office ===
-# scene: talk
+# scene
 # at: depart delhi
 # priority: -2
 # when: not clue gt_delhi_clue_dubey_announcement
@@ -1164,7 +1164,7 @@ Half and half, good. I don't like doubting everything, or believing everything
 
 // 【4】都市の出発：ホーム（荷運び・ルーヒーの作文の結果・スレーシュからの知らせ）
 === gt_delhi_depart_station ===
-# scene: talk
+# scene
 # at: depart delhi
 # priority: -1
 # background: gt_bg_delhi_station

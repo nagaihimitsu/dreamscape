@@ -17,7 +17,7 @@ INCLUDE modules.ink
 // 彼女が先に気づく二つ（一本だけのオベリスク・神殿の上のモスク）が、フィナーレの第2問と第1問の入口になる。
 // 一本だけのオベリスクの片割れが遠くにある（パリ）のは、二つ一組の舟が離ればなれなのと重ねる（言い切らない）。
 === eg_luxor_temple_walk ===
-# scene: talk
+# scene
 # at: finale luxor
 # priority: -1
 # person: eg_captain_mahmoud
@@ -362,7 +362,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 // 下りの舟（下り4）は、船長が「一艘なら帰れる。片割れは片割れのところへ」と差し出す。買う（EGP 300）・譲られる・二艘そろえて残す。
 // どれも正解にしない（持っていれば、告白の場面の一行が変わる）。竜骨の写しは、どの道でも on_done で手に入る。
 === eg_luxor_finale_keel ===
-# scene: talk
+# scene
 # at: finale luxor
 # priority: +1
 # sources: none

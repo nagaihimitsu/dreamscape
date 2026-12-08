@@ -181,7 +181,7 @@ export const devModules = {
   content: "/src/content/index.ts",
   journeys: "/src/content/journeys.ts",
   encounters: "/src/content/encounters.ts",
-  encounter: "/src/domain/encounter.ts",
+  scene: "/src/domain/scene.ts",
   debugState: "/src/dev/debug-state.ts",
   game: "/src/domain/game.ts",
   cityTravel: "/src/domain/city-travel.ts",
@@ -718,7 +718,7 @@ export const ops = {
    */
   async toFreeTimeThroughScenes(page: Page): Promise<GameState> {
     await ops.leaveResult(page, "街歩きへ進む");
-    const state = await playUntil(page, (current) => !current.activeEncounter && !current.occasion);
+    const state = await playUntil(page, (current) => !current.activeScene && !current.occasion);
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     return state;
   },
@@ -991,7 +991,7 @@ async function act(page: Page, state: GameState, pick: Pick) {
   // Right after an answer, a reply or a scene's end, taps are ignored for a moment (the second tap of a double tap).
   await ops.settled(page);
   const date = state.activeDate;
-  const encounter = state.activeEncounter;
+  const encounter = state.activeScene;
   if (state.activeBattle?.phase === "question") return ops.pressChoice(page.getByTestId(`answer-${pick(state)}`));
   // A line's # minigame: in any scene (docs/13 6.4) shows its start in place of the choices. Started, a tap on the play
   // after the start's double-tap guard ends it: with ≡メニュー's おまかせ on (a play-through test writes it in the presentation
@@ -1013,7 +1013,7 @@ async function act(page: Page, state: GameState, pick: Pick) {
     return page.getByTestId("battle-choice").first().click();
   if (encounter && !(await page.locator(nextButtons).filter({ visible: true }).count())) {
     const choose = page.locator(`[data-choice="${pick(state)}"]`);
-    // The replies take a press only a moment after the line is whole (EncounterScreen's choiceReady): a press before
+    // The replies take a press only a moment after the line is whole (SceneScreen's choiceReady): a press before
     // that is lost, and nothing is saved.
     if (await choose.count()) {
       await expect(choose).toBeEnabled();
@@ -1059,6 +1059,6 @@ export async function playUntil(page: Page, done: (state: GameState) => boolean,
 /** No scene is open: the player is back on the travel menu. */
 export function expectNoActiveScene(state: GameState) {
   expect(state).toMatchObject({
-    activeTourism: null, activeBattle: null, activeDate: null, activeEncounter: null, activeEpilogue: null, occasion: null,
+    activeTourism: null, activeBattle: null, activeDate: null, activeScene: null, activeEpilogue: null, occasion: null,
   });
 }

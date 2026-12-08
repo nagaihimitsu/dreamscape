@@ -225,7 +225,7 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 // ピックの行き先：城でピックのないティノにもう会っていれば（flag milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
 // 尖塔の上に人物像が立つことは scenes/catalog.json の出典。リヴィオの話には頼らない（デートの後にも読める）。
 === duomo_string ===
-# scene: encounter
+# scene
 # title: 切れた三本目
 # at: place p_duomo
 # priority: +1

@@ -836,13 +836,13 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     if (scene.options.some((option) => option.effect))
       throw new Error(`A place file's date writes its choices with # profile: (and # memory:, # rel:) instead of # effect: (A14): ${label}`);
     // B4: a production journey's conversation, encounter or tour leg's narration says where its facts come from, or that it states none.
-    if ((scene.kind === "talk" || scene.kind === "encounter" || scene.kind === "tour_leg") && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
+    if ((scene.kind === "scene" || scene.kind === "tour_leg") && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
         scene.sources !== "none" && !sceneData.scenes.some((item) => item.id === scene.id))
       throw new Error(`A scene of a journey needs its sources: ${label} has neither # sources: none nor sources in scenes/catalog.json (B4)`);
     if (sceneData.scenes.some((item) => item.id === scene.id) && scene.sources === "none")
       throw new Error(`The sources of ${scene.id} are written twice: # sources: none in ${label} and sources in scenes/catalog.json (keep one; A4)`);
     if (scene.title !== undefined && !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(scene.title))
-      languageNotes.push({ kind: "data-language", message: `\`# title:\` に日本語がありません：${scene.id}「${scene.title}」。道中交流の題名として、そのまま出ます（止めません）。` });
+      languageNotes.push({ kind: "data-language", message: `\`# title:\` に日本語がありません：${scene.id}「${scene.title}」。場面の題名として、そのまま出ます（止めません）。` });
     for (const option of scene.options) if (option.profile && scene.kind === "date" && decidesConfession(dateOf(scene) ?? { kind: "normal" }))
       throw new Error(`A ${dateOf(scene)!.kind === "answer" ? "date of her answer" : "confession date"} takes no # profile: (its outcome is never random; B2): ${label}`);
     // # withhold (告白を見送る; 2026-11-20): only a direct choice of a confession date (its own knot) does not confess.
@@ -881,7 +881,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // A25: one source per item (the place scenes' # on_done: item).
   unique(taggedScenes.flatMap((scene) => scene.done.items ?? []), "item source (an item is obtained from one scene, A25)");
   // The inserted scenes as the conditions' and the progression's checks read them (scene-table.ts insertedSceneSummary).
-  const insertedEncounters = placeEntries.filter((scene) => scene.kind === "talk" || scene.kind === "encounter")
+  const insertedEncounters = placeEntries.filter((scene) => scene.kind === "scene")
     .map((scene) => withContext(scene.id, () => insertedSceneSummary(scene, momentLandmarks)));
   // A2: a landmark, place, date, city, mode the moment names exists, and `after <part>` names a part the moment has
   // (3.3 check 2; visit any and place: at least one). Stage 4: the other moments of 2.3.

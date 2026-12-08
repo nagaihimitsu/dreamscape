@@ -106,7 +106,7 @@ export function canBeginArrival(state: GameState): boolean {
   const finale = episodes.find((episode) => episode.cityId === state.currentCityId && episode.kind === "city_finale");
   return !!storyId && !!finale && !state.completedCityIds.includes(state.currentCityId) && !leftCityIds(state).includes(state.currentCityId) &&
     !state.activeDate && !state.activeBattle &&
-    !state.activeTourism && !state.activeEncounter && !state.activeEpilogue && !state.travel.activeEvent;
+    !state.activeTourism && !state.activeScene && !state.activeEpilogue && !state.travel.activeEvent;
 }
 
 /**
@@ -187,7 +187,7 @@ export function epilogueOpening(input: GameState, cityId: string, authored = fal
     state = { ...state, occasion: null, travel: trip ? { ...state.travel, minute: trip.endMinute, activeEvent: null } : state.travel };
   }
   const finale = episodes.find((episode) => episode.kind === "city_finale" && episode.cityId === cityId);
-  if (cityId !== state.currentCityId || state.activeDate || state.activeTourism || state.activeEpilogue || state.activeEncounter ||
+  if (cityId !== state.currentCityId || state.activeDate || state.activeTourism || state.activeEpilogue || state.activeScene ||
       (state.activeBattle && state.activeBattle.phase !== "result") || !finale?.epilogueStoryId || state.occasion ||
       (authored ? !canStartAuthoredEpilogue(state, cityId) : !state.completedCityIds.includes(cityId) || isAuthoredEpilogueCity(cityId)))
     return null;

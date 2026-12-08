@@ -22,7 +22,7 @@ INCLUDE modules.ink
 // 行の札の例：しおりを手のひらにのせる行の # item_show:（その行のあいだ、品物の絵と名前を画面の真ん中に見せる。
 // 見せるだけで、品物はこの場面の終わりの # on_done: で手に入る）。
 === smp_mihon_bookmark_stall ===
-# scene: encounter
+# scene
 # title: 三時のしおりの露店
 # at: place mihon_clock_tower
 # priority: -1
@@ -133,7 +133,7 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 
 // ───── after observe：観察で「進む」を押すと始まり、終わると観察に戻る（会話）。トーマが近道を教えてくれる。
 === smp_mihon_clock_gears ===
-# scene: talk
+# scene
 # at: visit mihon_clock_tower
 # priority: after observe
 # person: smp_mihon_toma
@@ -454,7 +454,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 // 品物に書かれた行（linesJa。このしおりにはないので説明）を紙の札で見せる。見せるだけで、品物は渡しも使いもしない。
 // # item_out: <品物のID> 2 のように行の番号を足すと、その行に印が付く）。
 === smp_mihon_bookmark_gift ===
-# scene: encounter
+# scene
 # title: しおりを渡す
 # at: visit mihon_clock_tower
 # priority: +1
@@ -489,7 +489,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 // 行の札の例：鐘が鳴る行の # shake: window（会話の窓が1回揺れる）と # shake: small（場面の絵と人物が1回小さく揺れる）、
 // 鐘の銘の行の # size: large（その行の字が大きく出る）。
 === smp_mihon_clock_bell ===
-# scene: talk
+# scene
 # at: visit mihon_clock_tower
 # priority: +2
 # person: smp_mihon_toma
@@ -525,7 +525,7 @@ Come back at three. Any three will do.
 // ───── デートの時点の -1（段階4）：デートの前、昼だけ。行き先の小話（ベンチの向き）を先に言わず、デートに渡す。
 // 3つ目の選択肢は、お金を得る例（# money: +20）。
 === smp_mihon_date_bench_painter ===
-# scene: encounter
+# scene
 # title: ベンチを塗る人
 # at: date smp_mihon_date_tower_square
 # priority: -1
@@ -709,7 +709,7 @@ effect_count: 2
 // ───── エピローグの時点の -2（段階4）：デートで「もう少し持っていたい」と答え、まだしおりを持っているときだけ。
 // 都市のエピローグの前なので、品物はまだ渡せる（統一イベント設計 3.5 の「街を出る前の砂時計」を、見本のしおりで書いたもの）。
 === smp_mihon_bookmark_before_leaving ===
-# scene: talk
+# scene
 # title: 街を出る前のしおり
 # at: epilogue mihon
 # priority: -2
@@ -736,7 +736,7 @@ effect_count: 2
 
 // ───── エピローグの時点の -1（段階4）：露店でしおりをもらった人に、リリが見送りに来る（あなたの「+2 エピローグ」の、もう1つの読み方）。
 === smp_mihon_lili_seeoff ===
-# scene: talk
+# scene
 # title: リリの見送り
 # at: epilogue mihon
 # priority: -1
@@ -773,7 +773,7 @@ effect_count: 2
 // from で宿から出る移動だけにした（「休む」で宿へ帰る道では出ない）。借りた後に歩いてほかの場所へ行き、そこから初めて乗ると、
 // 乗った回数が1になるので、この場面はもう出ない（一度だけの例。どこから乗っても最初の1回に出したいときは from を書かない）。
 === smp_mihon_first_bicycle ===
-# scene: talk
+# scene
 # title: 貸し自転車のサドル
 # at: trip rental_bicycle from mihon_hotel
 # priority: -1
@@ -796,7 +796,7 @@ effect_count: 2
 // 行の札 # quiet: scene を頭に書くと、場面の最初の行から終わりまで静かな場面になる（上の帯が隠れ、字が少しゆっくり、背景が落ち着く）。
 // 行の札 # ambience: amb_night_insects は、その行から場面の終わりまで、BGMの下に共通の環境音（夜の虫の声）を小さく流す。
 === smp_mihon_hotel_bell_night ===
-# scene: talk
+# scene
 # at: hotel mihon_hotel
 # priority: -1
 # when: done smp_mihon_clock_bell
@@ -812,7 +812,7 @@ effect_count: 2
 // 行の札 # phone: は、スマホのメッセージ（received は左に話し手の名前つき、sent は右で主人公）。続けて書いた行は同じ画面に積み重なり、
 // # phone: のない行で終わる。
 === smp_mihon_hotel_morning ===
-# scene: talk
+# scene
 # at: hotel mihon_hotel
 # priority: +1
 # when: not visited mihon_clock_tower

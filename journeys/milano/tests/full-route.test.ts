@@ -2,7 +2,7 @@
 // (formerly qa/full-route.ts), each scene started the way a player starts it: from the title
 // (newJourney), every sightseeing stop, special battle and the finale from the map
 // (getTravelDestinations → beginTravelEvent, as TravelMenu → travelToEvent), the guide, observation,
-// place encounters and battle like TourismScreen, EncounterScreen and BattleScreen, every action applied
+// place encounters and battle like TourismScreen, SceneScreen and BattleScreen, every action applied
 // with applyPlayerAction as GameApp's commit applies it. Waiting or resting at the hotel (TravelActions)
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
 // Two routes: skipped guides and wrong answers; read guides and correct answers, then the epilogue,
@@ -14,9 +14,9 @@ import { newJourney, relationshipAt, withRelationship } from "../../../src/dev/s
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
 import { leaveBattleResult } from "../../../src/domain/chapter";
 import {
-  advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish,
-  finishEncounter, activeEncounterScene, getEncounterOptionAvailability, proceedFromTourism,
-} from "../../../src/domain/encounter";
+  advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
+  finishScene, activeSceneEntry, getSceneOptionAvailability, proceedFromTourism,
+} from "../../../src/domain/scene";
 import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
 import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { advanceTourismGuide } from "../../../src/domain/tourism";
@@ -58,15 +58,15 @@ function nextFromMap(s: GameState): GameState {
 
 /** One step of the active place encounter: the first usable choice, or go on. */
 function encounterStep(s: GameState): GameState {
-  const active = s.activeEncounter!;
-  const event = activeEncounterScene(active);
+  const active = s.activeScene!;
+  const event = activeSceneEntry(active);
   if (active.frame.choices.length) {
-    const choice = active.frame.choices.find((item) => getEncounterOptionAvailability(s, item.index).available);
+    const choice = active.frame.choices.find((item) => getSceneOptionAvailability(s, item.index).available);
     expect(choice, `${event.id}: no usable choice`).toBeDefined();
-    return act(s, (current) => chooseEncounter(current, choice!.index, current.revision));
+    return act(s, (current) => chooseScene(current, choice!.index, current.revision));
   }
-  const finish = encounterCanFinish(s);
-  return act(s, (current) => continueTourismEncounters(current, finish ? finishEncounter(current, current.revision) : advanceEncounter(current, current.revision), roll));
+  const finish = sceneCanFinish(s);
+  return act(s, (current) => continueAfterScene(current, finish ? finishScene(current, current.revision) : advanceScene(current, current.revision), roll));
 }
 
 /** One step of the active battle: the evidence, an answer, or go on. */
@@ -98,7 +98,7 @@ function playMilano(allCorrect: boolean): GameState {
       const { landmarkId } = s.activeTourism;
       if (!guidesOpened.includes(landmarkId)) guidesOpened.push(landmarkId);
       s = act(s, (current) => advanceTourismGuide(current, current.revision));
-    } else if (s.activeEncounter) s = encounterStep(s);
+    } else if (s.activeScene) s = encounterStep(s);
     else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
     else if (s.activeBattle?.phase === "result") {
       // The result screen's 戻る: a special battle returns to its place, the others to free time.
@@ -118,7 +118,7 @@ function playMilano(allCorrect: boolean): GameState {
     expect(s.completedGuideIds).toContain(landmarkId);
   }
   // The Galleria's observation runs its fortune-teller encounter before the battle, even after wrong answers.
-  expect(s.completedEncounterIds).toContain("galleria_fortune");
+  expect(s.doneSceneIds).toContain("galleria_fortune");
   s = act(s, (current) => startCityEpilogue(current, CITY, current.revision));
   while (s.activeEpilogue) s = act(s, (current) => advanceCityEpilogue(current, current.revision));
   expect(s.viewedEpilogueCityIds).toContain(CITY);

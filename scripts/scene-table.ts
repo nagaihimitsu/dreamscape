@@ -83,13 +83,12 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       for (const key of ["priority", "repeat", "when", "until", "on_done", "then", "person"] as const) if (knot.head.some((tag) => tag.key === key))
         throw new Error(`A tour leg's narration takes no # ${key}: (${label}): it is read as its leg starts, with nothing to choose and nothing it does`);
       if (reached.some((item) => item.choices.length))
-        throw new Error(`A tour leg's narration has no choices (${label}): write the in-car conversation as the leg's encounter (# scene: encounter, # priority: after leg)`);
+        throw new Error(`A tour leg's narration has no choices (${label}): write the in-car conversation as the leg's encounter (# scene, # priority: after leg)`);
       if (main) throw new Error(`The narration ${label} is also the main part ${JSON.stringify(main.main)} of a catalog`);
     } else if (inserted) {
       if (!head.at.length) throw new Error(`The scene ${label} needs # at: (visit <landmark>, visit any or place <place>; an inserted ${head.kind})`);
       if (head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
       if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide, battle or date knot`);
-      if (head.kind === "encounter" && head.title === undefined) throw new Error(`An encounter needs # title: (${label})`);
     } else if (momentQuiz) {
       if (!main) throw new Error(`No catalog points at the battle ${label}: write its address ${address} as a battle's storyId in battles/catalog.json ` +
         "(a moment quiz is a battle of the catalog that no map event opens)");
@@ -221,7 +220,7 @@ export type InsertedSceneSummary = {
   options: { id: string; deferCompletion?: boolean; requiresItemId?: string; giftItemId?: string; consumeItemId?: string }[];
 };
 /** An inserted scene's head tags as the checks read them: its `# priority:` and `# when:`/`# until:`. */
-export type InsertedSceneRule = { encounterId: string; priority?: SceneEntry["priority"]; when?: Condition };
+export type InsertedSceneRule = { sceneId: string; priority?: SceneEntry["priority"]; when?: Condition };
 
 /** An inserted place scene as the build's checks read it (InsertedSceneSummary) and its head tags (InsertedSceneRule). */
 export function insertedSceneSummary(entry: SceneEntry,
@@ -242,7 +241,7 @@ export function insertedSceneSummary(entry: SceneEntry,
       ...(entry.done.items?.length === 1 ? { completionItemId: entry.done.items[0] } : {}),
       ...(entry.repeat === "always" ? { repeatable: true } : {}),
     },
-    rule: { encounterId: entry.id, priority: entry.priority, ...(entry.when ? { when: entry.when } : {}) },
+    rule: { sceneId: entry.id, priority: entry.priority, ...(entry.when ? { when: entry.when } : {}) },
   };
 }
 

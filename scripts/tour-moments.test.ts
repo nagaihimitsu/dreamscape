@@ -24,8 +24,8 @@ function scenesOf(...knots: [name: string, head: string, body?: string][]): Scen
   const compiled = compileInk(file.source, "places/smp_x_tour_fort.ink", { [MODULES_FILE]: MODULES_INK });
   return placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", tourStep }).map((item) => item.entry);
 }
-const talk = (step: string, priority: string) => `# scene: talk\n${at(step)}# priority: ${priority}\n`;
-const encounter = (step: string, extra = "") => `# scene: encounter\n# title: 車の中\n${at(step)}# priority: after leg\n${extra}`;
+const talk = (step: string, priority: string) => `# scene\n${at(step)}# priority: ${priority}\n`;
+const encounter = (step: string, extra = "") => `# scene\n# title: 車の中\n${at(step)}# priority: after leg\n${extra}`;
 const narration = (step: string, extra = "") => `# scene: tour_leg\n${at(step)}${extra}`;
 
 describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
@@ -34,11 +34,11 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
       ["smp_x_out_car", encounter("out"), choice("yes", "    # rel: trust +1\n    # set: smp_x_flag\n")],
       ["smp_x_after_visit", talk("visit", "+1")], ["smp_x_home", talk("back", "+1")]);
     expect(scenes.map(({ id, kind, cityId, at: moments, priority }) => ({ id, kind, cityId, at: moments, priority }))).toEqual([
-      { id: "smp_x_morning", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "out" }], priority: -1 },
+      { id: "smp_x_morning", kind: "scene", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "out" }], priority: -1 },
       { id: "smp_x_out_leg", kind: "tour_leg", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "out" }] },
-      { id: "smp_x_out_car", kind: "encounter", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "out" }], priority: "after leg" },
-      { id: "smp_x_after_visit", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "visit" }], priority: 1 },
-      { id: "smp_x_home", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "back" }], priority: 1 },
+      { id: "smp_x_out_car", kind: "scene", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "out" }], priority: "after leg" },
+      { id: "smp_x_after_visit", kind: "scene", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "visit" }], priority: 1 },
+      { id: "smp_x_home", kind: "scene", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "back" }], priority: 1 },
     ]);
     expect(scenes[2].options).toEqual([{ id: "yes", knot: "smp_x_out_car", rel: { trust: 1 }, set: ["smp_x_flag"] }]);
     // A narration may read cond("…") (the walk sets each both ways) and spend nothing.
@@ -47,10 +47,10 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
   });
 
   const refusals: [what: string, knots: [string, string, string?][], message: string][] = [
-    ["an unknown tour", [["smp_x_a", "# scene: talk\n# at: tour smp_x_tour_nowhere out\n# priority: -1\n"]], "Unknown tour or tour step in # at: tour smp_x_tour_nowhere step out"],
+    ["an unknown tour", [["smp_x_a", "# scene\n# at: tour smp_x_tour_nowhere out\n# priority: -1\n"]], "Unknown tour or tour step in # at: tour smp_x_tour_nowhere step out"],
     ["an unknown step", [["smp_x_a", talk("lunch", "-1")]], "Unknown tour or tour step in # at: tour smp_x_tour_fort step lunch"],
     ["after leg at an event step", [["smp_x_a", encounter("visit")]], "# priority: after leg needs a leg of the tour"],
-    ["after leg at a visit", [["smp_x_a", "# scene: talk\n# at: visit x_fort\n# priority: after leg\n"]], "has no after leg"],
+    ["after leg at a visit", [["smp_x_a", "# scene\n# at: visit x_fort\n# priority: after leg\n"]], "has no after leg"],
     ["a narration at an event step", [["smp_x_a", narration("visit")]], "A tour leg's narration names its leg once"],
     ["a narration at two legs", [["smp_x_a", `${narration("out")}${at("back")}`]], "A tour leg's narration names its leg once"],
     ["a narration with a priority", [["smp_x_a", narration("out", "# priority: -1\n")]], "takes no # priority:"],

@@ -32,7 +32,7 @@ terms: gt_term_saree
 
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_delhi_cloth_shop_haggle）が続く。
 === gt_delhi_cloth_shop_intro ===
-# scene: talk
+# scene
 # at: shop gt_delhi_cloth_shop
 # priority: -2
 # person: gt_govind
@@ -133,7 +133,7 @@ In my shop, I only call Iqbal's cloth that.
 // 交渉の場面。何度でも入れる（# repeat: always）。サリーを買うと、もう流れない（# when:）。
 // 選択肢の関係値と名刺は、サリーを手に入れる選択肢にだけ付ける（買うと選択肢が隠れるので、一度しか当たらない）。
 === gt_delhi_cloth_shop_haggle ===
-# scene: encounter
+# scene
 # title: The price of the blue sari
 # at: shop gt_delhi_cloth_shop
 # priority: -1

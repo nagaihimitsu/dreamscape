@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { battles, cityContents, dates, episodes, journeyConfig, landmarks, scenes, tours } from "../src/content";
 import { encounters } from "../src/content/encounters";
-import { insertedScenes } from "../src/domain/encounter";
+import { insertedScenes } from "../src/domain/scene";
 import { journeys } from "../src/content/journeys";
 import { isTourOnlyPlace } from "../src/content/travel-schemas";
 import { ECONOMY_LEVELS, startingBudget } from "../src/domain/difficulty";

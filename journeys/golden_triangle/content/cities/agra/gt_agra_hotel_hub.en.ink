@@ -87,7 +87,7 @@ I'll clear up the misunderstanding properly. But first, where should we go?
 // この場面を見ると、ファテープル・シークリー日帰りツアー（tours/gt_agra_tour_fatehpur_sikri.json）の紹介の販売 vinod_direct が出る（when: encounterSeen）。
 // ツアーの朝は、cond("seen gt_agra_hotel_vinod") で顔見知りとして迎える（places/gt_agra_tour_fatehpur_sikri.ink）。ここで母のことは言わない（ツアーの車の中で初めて聞く）。金額と時刻は書かない。
 === gt_agra_hotel_vinod ===
-# scene: talk
+# scene
 # at: hotel agra_hotel_hub
 # priority: -1
 # when: time night

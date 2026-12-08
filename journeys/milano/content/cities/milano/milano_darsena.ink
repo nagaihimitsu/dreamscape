@@ -10,7 +10,7 @@ INCLUDE modules.ink
 // 城を先に回ったときの小さな回収。渡す・持っておくのどちらでも完了する。
 // リヴィオは出さない。フィナーレのクイズの題材（港・大理石・洗い場・椅子・人数の制限）には触れない。土地の事実は言わない（# sources: none）。
 === milano_darsena_tino ===
-# scene: encounter
+# scene
 # title: ダルセナの一音
 # at: finale milano
 # priority: -1

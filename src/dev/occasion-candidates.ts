@@ -5,7 +5,7 @@
 // conditions' parts. It reads the game's own functions (the order and the entry rules the game uses).
 import { battles, dates, episodes, landmarks } from "../content";
 import type { Condition } from "../content/condition-schemas";
-import { encounterChoiceDisplay, encounterRunsAt, encounterVisitSlot, insertedScenes, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/encounter";
+import { sceneChoiceDisplay, sceneRunsAt, sceneVisitSlot, insertedScenes, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
 import { canStartAuthoredEpilogue, isAuthoredEpilogueCity } from "../domain/epilogue";
 import type { GameState } from "../domain/game";
 import { momentStepAvailability, occasionSteps, planThen } from "../domain/occasion";
@@ -49,17 +49,17 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
       const ran = occasion.ran.includes(step.part);
       rows.push({ position: "0（本筋）", name: partNames[step.part], status: ran ? (index === atIndex ? "実行中" : "済み") : index < atIndex ? "とばす" : "未到達",
         reason: ran ? "" : index < atIndex ? "この時点では始まらなかった" : "", parts: [] });
-      if (step.part === "observe" && landmark) for (const id of insertedScenes().filter((event) => encounterVisitSlot(event.id) === "observe" && encounterRunsAt(event.id, landmark.id)).map((event) => event.id)) {
+      if (step.part === "observe" && landmark) for (const id of insertedScenes().filter((event) => sceneVisitSlot(event.id) === "observe" && sceneRunsAt(event.id, landmark.id)).map((event) => event.id)) {
         const started = occasion.started.includes(id);
         rows.push({ position: positionOf(id), name: sceneName(id), status: started ? "済み" : nextObservationScene(state) === id ? "次の候補" : "未到達",
-          reason: started ? "" : momentSceneAvailability({ ...state, activeTourism: null, activeEncounter: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
+          reason: started ? "" : momentSceneAvailability({ ...state, activeTourism: null, activeScene: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
       }
       return;
     }
     const id = step.scene;
     const started = occasion.started.includes(id);
     // (A moment quiz's row reads its # when:, its repetition and whether its battle can start: momentStepAvailability.)
-    const availability = momentStepAvailability({ ...state, activeTourism: null, activeEncounter: null, activeBattle: null }, id);
+    const availability = momentStepAvailability({ ...state, activeTourism: null, activeScene: null, activeBattle: null }, id);
     const thenPlan = sceneById(id)?.then && planThen(state, sceneById(id)!.then!, id, insertedDoneReserve(id));
     const reason = started ? "" : occasion.then ? "前の場面の then: で時点が終わる" :
       step.after && !occasion.ran.includes(step.after) ? `${partNames[step.after]}がこの時点で流れていない` :
@@ -68,9 +68,9 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     if (status === "次の候補") nextFound = true;
     rows.push({ position: positionOf(id), name: sceneName(id), status, reason, parts: partsOf(state, sceneById(id)?.when) });
   });
-  const active = state.activeEncounter;
-  const scene = active && sceneById(active.encounterId);
-  const hiddenChoices = active && scene ? active.frame.choices.filter((choice) => encounterChoiceDisplay(state, choice.index).show === "hidden").map((choice) => {
+  const active = state.activeScene;
+  const scene = active && sceneById(active.sceneId);
+  const hiddenChoices = active && scene ? active.frame.choices.filter((choice) => sceneChoiceDisplay(state, choice.index).show === "hidden").map((choice) => {
     const option = sceneOption(scene, choice.optionId);
     return { text: choice.text, parts: (option?.requires ?? []).flatMap((condition) => partsOf(state, condition)).filter((part) => !part.value) };
   }) : [];

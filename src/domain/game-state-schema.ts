@@ -4,7 +4,7 @@ import { balance } from "../content";
 import { responseProfileSchema } from "../content/schemas";
 import { storyFrameSchema } from "../story/runtime";
 import { DAY_END, TODAY_PLACES_MAX } from "./travel";
-import { activeEncounterSchema } from "./encounter-state";
+import { activeSceneSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
 import { activeEpilogueSchema } from "./epilogue";
 import { activeTourismSchema } from "./tourism";
@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 28;
+export const GAME_STATE_VERSION = 29;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -197,16 +197,16 @@ export const gameStateSchema = z.object({
   outfits: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ服が2つあります。").optional(),
   outfit: stableContentId.optional(),
   inventory: z.record(stableContentId, z.enum(["held", "gifted", "used", "left_behind"])),
-  completedEncounterIds: uniqueStrings,
-  // Every encounter finished, with any choice (「また今度」 included); completedEncounterIds is a subset.
-  seenEncounterIds: uniqueStrings,
+  doneSceneIds: uniqueStrings,
+  // Every encounter finished, with any choice (「また今度」 included); doneSceneIds is a subset.
+  seenSceneIds: uniqueStrings,
   // The encounter and option that gave away or used each gifted/used item, written with its inventory status.
   // A scene's `# on_done: use` records the scene without an option (stage 3a); the field keeps its name.
-  itemUses: z.record(stableContentId, z.object({ encounterId: stableContentId, optionId: stableContentId.optional() }).strict()),
+  itemUses: z.record(stableContentId, z.object({ sceneId: stableContentId, optionId: stableContentId.optional() }).strict()),
   // The authored story state of the common condition system: the flags (stage 3a) that progression/story.json declares
   // and a scene's `# set:` writes, each once. `lines` (lines → reached step) belongs to a dropped design and stays empty.
   storyProgress: z.object({ lines: z.record(stableContentId, stableContentId), flags: uniqueStrings }).strict(),
-  activeEncounter: activeEncounterSchema.nullable(),
+  activeScene: activeSceneSchema.nullable(),
   // The moment record (stage 3b): the visit, finale or date running now, with its main group and position.
   occasion: occasionSchema.nullable(),
   // The tour system's records (tour stage 2a, save v18; src/domain/tour.ts): the tour booked or running (its offer and the price
@@ -230,6 +230,6 @@ export function hasActiveScene(state: GameState): boolean {
  * starts something by itself (the city's automatic epilogue and departure, the entries of 4.2)
  * does nothing while this holds.
  */
-export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeBattle" | "activeTourism" | "activeEncounter" | "activeEpilogue" | "occasion">): boolean {
-  return !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeEncounter || state.activeEpilogue || state.occasion);
+export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeBattle" | "activeTourism" | "activeScene" | "activeEpilogue" | "occasion">): boolean {
+  return !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.activeEpilogue || state.occasion);
 }

@@ -7,7 +7,7 @@ import type { SceneEntry } from "../../src/content/scene-schemas";
  * Galleria wish copied, as content:build would list it in the scene table, to a landmark of the test city and met while observing
  * it. `gives`: an item of the test city its `# on_done: item` gives (registered here too). Returns its removal.
  */
-export function addTestCityEncounter({ gives, ...extra }: Partial<SceneEntry> & { gives?: string } = {}): () => void {
+export function addTestCityScene({ gives, ...extra }: Partial<SceneEntry> & { gives?: string } = {}): () => void {
   const source = scenes.find((scene) => scene.id === "galleria_fortune");
   if (!source) throw new Error("Milan's galleria_fortune is not loaded");
   const entry: SceneEntry = { ...structuredClone(source), id: "test_encounter", cityId: "test_city", at: [{ visit: "test_landmark" }],

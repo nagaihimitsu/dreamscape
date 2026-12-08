@@ -49,7 +49,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   await ops.settled(page);
   // The night's overlay takes every tap while it shows: the morning is played after it.
   await expect(page.getByTestId("time-passage")).toHaveCount(0, { timeout: 10_000 });
-  await expect.poll(async () => (await readSave(page, journeyId)).activeEncounter?.encounterId).toBe("gt_agra_tour_morning");
+  await expect.poll(async () => (await readSave(page, journeyId)).activeScene?.sceneId).toBe("gt_agra_tour_morning");
   await expect(ops.sceneHeading(page)).toContainText("ツアー");
   const morning = await readSave(page, journeyId);
   expect(morning.tour).toMatchObject({ status: "running", step: 0 });
@@ -77,8 +77,8 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   await ops.settled(page);
   await playUntil(page, (state) => state.activeBattle?.phase === "result", { source });
   await ops.leaveResult(page, /ツアーを続ける/);
-  await expect.poll(async () => (await readSave(page, journeyId)).activeEncounter?.encounterId).toBe("gt_agra_tour_guide_palace");
-  await playUntil(page, (state) => state.activeEncounter?.encounterId === "gt_agra_tour_home", { source });
+  await expect.poll(async () => (await readSave(page, journeyId)).activeScene?.sceneId).toBe("gt_agra_tour_guide_palace");
+  await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_home", { source });
   const home = await readSave(page, journeyId);
   expect(home.travel).toMatchObject({ currentPlaceId: "agra_hotel_hub", minute: 840 });
   expect(home.tour).toMatchObject({ status: "running", step: 2 });

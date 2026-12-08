@@ -7,7 +7,7 @@ import { miniGameChoice, type MiniGameTag } from "../minigames/tag";
 // the scene's kind to its choice). Light module (the state's types and the tag reader only): the E2E helper reads it.
 
 /** The scene a choice point is in, as the player's actions name its choice (player-action.ts). */
-export type MiniGameScene = "encounter" | "epilogue" | "guide" | "battle" | "date";
+export type MiniGameScene = "scene" | "epilogue" | "guide" | "battle" | "date";
 
 export interface OpenMiniGame {
   scene: MiniGameScene;
@@ -24,7 +24,7 @@ export function openMiniGame(state: GameState): OpenMiniGame | null {
   const open = (scene: MiniGameScene, frame: { minigame?: MiniGameTag; choices: OpenMiniGame["choices"] } | null | undefined): OpenMiniGame | null =>
     frame?.minigame && frame.choices.length ? { scene, tag: frame.minigame, choices: frame.choices } : null;
   switch (screenFor(state)) {
-    case "encounter": return open("encounter", state.activeEncounter!.frame);
+    case "scene": return open("scene", state.activeScene!.frame);
     case "epilogue": {
       const epilogue = state.activeEpilogue!;
       return epilogue.kind === "arrival" && !epilogue.logoComplete ? null : open("epilogue", epilogue.frame);

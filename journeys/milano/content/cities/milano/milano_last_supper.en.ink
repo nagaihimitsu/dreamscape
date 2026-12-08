@@ -211,7 +211,7 @@ The brother and sister turned the far corner. Just as they went around it, the b
 // バトルの最後に角を曲がった兄妹に、その先でまた会う。声を休める兄が、身振りで夕食を頼む。
 // 絵の人物が手と顔の向きで反応を伝えることは scenes/catalog.json の出典（館の解説）。
 === supper_pantomime ===
-# scene: encounter
+# scene
 # title: A Silent Movie in the Square
 # at: visit last_supper
 # priority: +1

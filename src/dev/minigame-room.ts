@@ -25,7 +25,7 @@ export const miniGameUses: readonly MiniGameUse[] = gameCatalog<readonly MiniGam
 
 /** The Debug scene each scene kind opens through (an arrival and a tour leg open with their city's start). */
 const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
-  date: "date", guide: "tourism", battle: "battle", talk: "encounter", encounter: "encounter", epilogue: "epilogue",
+  date: "date", guide: "tourism", battle: "battle", scene: "encounter", epilogue: "epilogue",
 };
 
 /**
@@ -117,9 +117,9 @@ const REACH_LIMIT = 3000;
  */
 function firstReaching(starts: readonly GameState[], tagText: string): number {
   const roll = () => 0;
-  const active = (state: GameState) => state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
+  const active = (state: GameState) => state.activeScene ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
   // The scene a state shows: the walk stays in the one it opened.
-  const sceneOf = (state: GameState) => JSON.stringify([state.activeEncounter?.encounterId, state.activeEpilogue?.episodeId,
+  const sceneOf = (state: GameState) => JSON.stringify([state.activeScene?.sceneId, state.activeEpilogue?.episodeId,
     state.activeTourism?.landmarkId, state.activeBattle?.battleId, state.activeDate?.dateId]);
   const walks = starts.map((start) => ({ scene: sceneOf(start), waiting: [start], seen: new Set<string>() }));
   for (let step = 0; step < REACH_LIMIT && walks.some((walk) => walk.waiting.length); step++) {

@@ -35,14 +35,14 @@ const offer = () => getCityContent("mihon").travelSettings.rentals!.find((item) 
  * not ridden yet; keeping the saddle as it is (nothing to pay) finishes it, and the move follows.
  */
 function rideOn(state: GameState): GameState {
-  expect(state.activeEncounter?.encounterId).toBe("smp_mihon_first_bicycle");
+  expect(state.activeScene?.sceneId).toBe("smp_mihon_first_bicycle");
   expect(state.travel).toMatchObject({ currentPlaceId: HOTEL, rideCounts: {} });
   expect(validateGameState(JSON.parse(JSON.stringify(state)))).toEqual(state);
   let next = state;
-  for (let step = 0; next.activeEncounter?.encounterId === "smp_mihon_first_bicycle"; step++) {
+  for (let step = 0; next.activeScene?.sceneId === "smp_mihon_first_bicycle"; step++) {
     expect(step).toBeLessThan(20);
-    const keep = next.activeEncounter.frame.choices.find((choice) => choice.optionId === "as_is");
-    next = applyPlayerAction(next, playerActionChange(keep ? { kind: "encounter_choose", index: keep.index } : listPlayerActions(next)[0], () => 0), () => 0);
+    const keep = next.activeScene.frame.choices.find((choice) => choice.optionId === "as_is");
+    next = applyPlayerAction(next, playerActionChange(keep ? { kind: "scene_choose", index: keep.index } : listPlayerActions(next)[0], () => 0), () => 0);
   }
   return next;
 }

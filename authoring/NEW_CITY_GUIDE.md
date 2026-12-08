@@ -209,7 +209,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 観察ポイント | 都市のデータファイルの `tourism/catalog.json` の `clues` の、手がかりのIDの項目の `sources`（欄 `::: clue` には書けない） |
 | クイズの問い | 都市のデータファイルの `sources`（問題IDごと） |
 | デートの行き先の小話 | 都市のデータファイルの `romance/date_destinations.json` の、行き先のIDの項目の `facts` |
-| 会話・道中交流・ツアーの語り（`# scene: talk`・`encounter`・`tour_leg`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
+| 会話・道中交流・ツアーの語り（`# scene`・`# scene: tour_leg`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
 | 地点・経路 | 都市のデータファイルの `travel` の `sources` |
 | その国の言葉 | 都市のデータファイルの `learning/local-words.json` の、語のIDの項目の `sources` |
 | 旅の図鑑の言葉の写真 | `journey.data.json` の `tourism/catalog.json` の `assets`（言葉の欄の `image` が指す写真の出典） |
@@ -318,7 +318,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
 | 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
 | 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。デートの欄に `needs_deferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
-| 道中交流・会話 | その場所 | `# scene: encounter`・`talk`。`# at:`・`# priority:`（どちらも必須）、任意の `# when:`・`# until:`・`# repeat:`。`encounter` は `# title:` も必須。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
+| 道中交流・会話 | その場所 | `# scene`。`# at:`・`# priority:`（どちらも必須）、任意の `# title:`・`# when:`・`# until:`・`# repeat:`。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
 | ほかの時点の場面 | その場所 | `# at:` に `date`・`finale`・`epilogue`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
 | エピローグ | 宿（`<頭>_epilogue`） | `# scene: epilogue`。フィナーレのエピソードの欄の `epilogue_story` に knot の名前を書く |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |

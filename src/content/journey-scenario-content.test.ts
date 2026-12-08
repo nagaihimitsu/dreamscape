@@ -25,7 +25,7 @@ afterEach(async () => {
 async function scenario(head: string, body = "") {
   await writeFile(scenarioFile(), [
     "INCLUDE modules.ink", "-> DONE", "",
-    "=== eg_journey_night ===", "# scene: talk", "# sources: none", head,
+    "=== eg_journey_night ===", "# scene", "# sources: none", head,
     "# speaker: narrator",
     `{ cond("rel affection >= 3"): 窓の外で、川の明かりが揺れていた。| 窓の外は暗い。}`,
     body, "-> END", "",

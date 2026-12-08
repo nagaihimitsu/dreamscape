@@ -15,7 +15,7 @@
 
 /** The parts of the game state that say which story scene is on screen. */
 export interface SceneState {
-  activeEncounter: { runId: string } | null;
+  activeScene: { runId: string } | null;
   activeEpilogue: { episodeId: string; kind?: "arrival" | "tour_leg" } | null;
   activeTourism: { landmarkId: string; phase: "guide" | "exploring" } | null;
   activeBattle: { runId: string; phase: string } | null;
@@ -29,7 +29,7 @@ export interface SceneState {
  */
 export function storySceneOnScreen(state: SceneState | null): string | null {
   if (!state) return null;
-  if (state.activeEncounter) return `encounter:${state.activeEncounter.runId}`;
+  if (state.activeScene) return `encounter:${state.activeScene.runId}`;
   if (state.activeEpilogue) return `epilogue:${state.activeEpilogue.episodeId}:${state.activeEpilogue.kind ?? "ending"}`;
   if (state.activeTourism) return state.activeTourism.phase === "guide" ? `guide:${state.activeTourism.landmarkId}` : null;
   if (state.activeBattle) return state.activeBattle.phase === "dialogue" ? `battle:${state.activeBattle.runId}` : null;
@@ -61,7 +61,7 @@ export interface ScreenState extends SceneState {
 export function screenOnShow(state: ScreenState | null, view: { sceneEpoch: number; showRomanceEnding: boolean }): string {
   if (!state) return "title";
   const epoch = view.sceneEpoch;
-  if (state.activeEncounter) return `encounter:${state.activeEncounter.runId}:${epoch}`;
+  if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}`;
   const epilogue = state.activeEpilogue;
   if (epilogue) return `epilogue:${epilogue.episodeId}:${epilogue.kind ?? "ending"}${epilogue.kind === "arrival" && !epilogue.logoComplete ? ":card" : ""}`;
   if (state.activeTourism) return `tourism:${state.activeTourism.landmarkId}:${state.activeTourism.phase}`;

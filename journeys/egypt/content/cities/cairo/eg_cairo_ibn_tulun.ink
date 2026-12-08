@@ -411,7 +411,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 // らせんの塔に上り、帰りに隣の家の井戸を二人でのぞく。何が見えたかは書かない。恋の段階で距離の書き方だけ変える。
 // 土地の事実を言わないので # sources: none。効果はない。
 === eg_cairo_ibn_tulun_minaret ===
-# scene: talk
+# scene
 # title: らせんの塔と、井戸
 # at: visit cairo_ibn_tulun
 # priority: +1

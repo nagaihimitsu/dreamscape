@@ -7,7 +7,7 @@ import { episodes } from "../../src/content";
 import { scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { meets, spendableMoney } from "../../src/domain/conditions";
-import { advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter } from "../../src/domain/encounter";
+import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene } from "../../src/domain/scene";
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
 
@@ -23,13 +23,13 @@ const act = (state: GameState, next: (current: GameState) => GameState) => {
 /** Play the open encounter with `optionId`, then on (its moment's main part opens in the same action). */
 function playStall(state: GameState, optionId: string): GameState {
   let s = state;
-  for (let step = 0; s.activeEncounter; step++) {
+  for (let step = 0; s.activeScene; step++) {
     expect(step, "encounter stuck").toBeLessThan(60);
-    const choice = s.activeEncounter.frame.choices.find((item) => item.optionId === optionId);
-    s = s.activeEncounter.frame.choices.length
-      ? act(s, (current) => chooseEncounter(current, choice!.index, current.revision))
-      : act(s, (current) => continueTourismEncounters(current, encounterCanFinish(current)
-        ? finishEncounter(current, current.revision) : advanceEncounter(current, current.revision), () => 0));
+    const choice = s.activeScene.frame.choices.find((item) => item.optionId === optionId);
+    s = s.activeScene.frame.choices.length
+      ? act(s, (current) => chooseScene(current, choice!.index, current.revision))
+      : act(s, (current) => continueAfterScene(current, sceneCanFinish(current)
+        ? finishScene(current, current.revision) : advanceScene(current, current.revision), () => 0));
   }
   return s;
 }
@@ -53,7 +53,7 @@ describe("the sample clock tower's map condition is read once, on departing", ()
     const start = restore(createGame("ユウ", "ミオ", { journeyId: "sample_trip" }));
     expect(getTravelEventAvailability(start, EPISODE, "walk").available).toBe(true);
     const trip = act(start, (current) => beginTravelEvent(current, EPISODE, "walk", current.revision, () => 0));
-    expect(trip.activeEncounter).toMatchObject({ encounterId: STALL });
+    expect(trip.activeScene).toMatchObject({ sceneId: STALL });
     const visit = playStall(trip, "ask");
     expect(visit.inventory[BOOKMARK]).toBe("held");
     expect(meets(visit, episode().when)).toBe(false);

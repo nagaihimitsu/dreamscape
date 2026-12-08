@@ -31,8 +31,8 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   battlePlayed: [{ battlePlayed: "b1" }, { ...base, battleRecords: [record("b1")] }, { ...base, battleRecords: [record("b2")] }],
   landmarkVisited: [{ landmarkVisited: "l1" }, { ...base, visitedLandmarkIds: ["l1"] }, base],
   guideRead: [{ guideRead: "l1" }, { ...base, completedGuideIds: ["l1"] }, { ...base, visitedLandmarkIds: ["l1"] }],
-  encounterCompleted: [{ encounterCompleted: "x1" }, { ...base, completedEncounterIds: ["x1"], seenEncounterIds: ["x1"] }, { ...base, seenEncounterIds: ["x1"] }],
-  encounterSeen: [{ encounterSeen: "x1" }, { ...base, seenEncounterIds: ["x1"] }, { ...base, seenEncounterIds: ["x2"] }],
+  sceneDone: [{ sceneDone: "x1" }, { ...base, doneSceneIds: ["x1"], seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x1"] }],
+  sceneSeen: [{ sceneSeen: "x1" }, { ...base, seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x2"] }],
   datePlayed: [{ datePlayed: "d1" }, { ...base, playedDateIds: ["d1"] }, base],
   epilogueViewed: [{ epilogueViewed: "c1" }, { ...base, viewedEpilogueCityIds: ["c1"] }, { ...base, completedCityIds: ["c1"] }],
   // The city's epilogue on screen counts (only what the leaf reads of it is set); an arrival of the same city does not.
@@ -82,10 +82,10 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   normalDateAvailable: [{ normalDateAvailable: true }, datesOpen, { ...datesOpen, playedDateIds: ordinaryHere }],
   // Stage 3a: a flag, a person met (a seen scene naming them), a named condition.
   flag: [{ flag: "smp_mihon_lili_told_why" }, { ...base, storyProgress: { lines: {}, flags: ["smp_mihon_lili_told_why"] } }, base],
-  met: [{ met: "smp_mihon_lili" }, { ...base, seenEncounterIds: ["smp_mihon_bookmark_stall"] }, { ...base, seenEncounterIds: ["smp_mihon_bookmark_gift"] }],
+  met: [{ met: "smp_mihon_lili" }, { ...base, seenSceneIds: ["smp_mihon_bookmark_stall"] }, { ...base, seenSceneIds: ["smp_mihon_bookmark_gift"] }],
   condition: [{ condition: "smp_mihon_lili_heard" },
-    { ...base, seenEncounterIds: ["smp_mihon_bookmark_stall"], storyProgress: { lines: {}, flags: ["smp_mihon_lili_told_why"] } },
-    { ...base, seenEncounterIds: ["smp_mihon_bookmark_stall"] }],
+    { ...base, seenSceneIds: ["smp_mihon_bookmark_stall"], storyProgress: { lines: {}, flags: ["smp_mihon_lili_told_why"] } },
+    { ...base, seenSceneIds: ["smp_mihon_bookmark_stall"] }],
   // 2026-11-18: a clue in 手がかり帳, however it was recorded (an observation, a scene's # clue: or # on_done: clue).
   clue: [{ clue: "k1" }, { ...base, discoveredClueIds: ["k1"] }, { ...base, discoveredClueIds: ["k2"] }],
   // 2026-11-26: the tour booked (or running) through that offer; another offer of it is not.
@@ -180,7 +180,7 @@ describe("meets", () => {
     expect(meets(base, part)).toBe(available(base));
     // All played, or a scene running (the availability's own rule): none can be started.
     expect(meets({ ...datesOpen, playedDateIds: ordinaryHere }, part)).toBe(false);
-    expect(meets({ ...datesOpen, activeEncounter: {} as GameState["activeEncounter"] }, part)).toBe(false);
+    expect(meets({ ...datesOpen, activeScene: {} as GameState["activeScene"] }, part)).toBe(false);
     expect(meets({ ...datesOpen, playedDateIds: ordinaryHere }, { not: part })).toBe(true);
     for (const state of [base, datesOpen, { ...datesOpen, playedDateIds: ordinaryHere.slice(1) }])
       expect(meets(state, part)).toBe(available(state));

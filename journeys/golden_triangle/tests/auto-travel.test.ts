@@ -15,6 +15,7 @@ function advanceCityEpilogue(state: EpilogueState, revision: number): EpilogueSt
 import { createGame, validateGameState, type GameState } from "../../../src/domain/game";
 import { applyPlayerAction } from "../../../src/domain/player-action";
 import { installTestGoldenTriangle } from "./test-journey";
+import { addTestCityScene } from "../../../tests/fixtures/test-city-scene";
 
 class MemoryStorage implements StorageLike {
   private readonly values = new Map<string, string>();
@@ -38,12 +39,16 @@ describe("automatic city transition after the epilogue on the three-city chain, 
   afterEach(() => cleanup());
 
   it("reads the epilogue before changing maps, preserving the journey and saving only once", () => {
+    // A done scene of Delhi that gave an item, left behind at the departure (the test cities have no scene of their own).
+    const removeScene = addTestCityScene({ id: "test_delhi_encounter", cityId: "test_delhi", gives: "test_delhi_item" });
+    const removeJourney = cleanup;
+    cleanup = () => { removeScene(); removeJourney(); };
     let test_delhi = clearCity(fixtureStart("test_delhi"));
     const memory = effects.find((effect) => effect.memoryId)?.memoryId ?? scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
     if (!memory) throw new Error("Expected a memory fixture");
     test_delhi = validateGameState({ ...test_delhi, playerName: "主人公", heroineName: "ヒロイン", affection: 3, trust: 2, spark: 1,
-      memories: [memory], completedEncounterIds: [...test_delhi.completedEncounterIds, "test_delhi_encounter"],
-      seenEncounterIds: [...test_delhi.seenEncounterIds, "test_delhi_encounter"], inventory: { test_delhi_item: "held" },
+      memories: [memory], doneSceneIds: [...test_delhi.doneSceneIds, "test_delhi_encounter"],
+      seenSceneIds: [...test_delhi.seenSceneIds, "test_delhi_encounter"], inventory: { test_delhi_item: "held" },
       travel: { ...test_delhi.travel, day: 4, calendar: { journeyDay: 4, cityStartJourneyDay: 1, startWeekday: 0 } } });
     const started = advanceCompletedJourneyCity(test_delhi, test_delhi.revision);
     expect(started.currentCityId).toBe("test_delhi");
@@ -70,7 +75,7 @@ describe("automatic city transition after the epilogue on the three-city chain, 
     expect(test_agra.inventory.test_delhi_item).toBe("left_behind");
     // The departure keeps the journey as the epilogue left it: the epilogue's own choice may change it (the sample's
     // first choice, which advanceCityEpilogue takes, gives affection +1).
-    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "completedEncounterIds", "seenEncounterIds", "itemUses"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "doneSceneIds", "seenSceneIds", "itemUses"] as const)
       expect(test_agra[field], field).toEqual(epilogue[field]);
     expect(validateGameState(test_agra)).toEqual(test_agra);
     expect(advanceCompletedJourneyCity(test_agra, lastStep.revision)).toBe(test_agra);

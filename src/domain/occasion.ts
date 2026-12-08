@@ -6,7 +6,7 @@ import { secureRomanceRoll } from "../random/romance-source";
 import { momentBattleAvailability, startVisitBattle } from "./battle";
 import { battlePlayed, meets } from "./conditions";
 import { deliverSns } from "./sns";
-import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./encounter";
+import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
 import { beginArrival, beginCityEpilogue, beginTourLegNarration, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening} from "./epilogue";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
@@ -49,7 +49,7 @@ import { registerOccasionHooks } from "./occasion-hooks";
 
 /** Whether one of the scene fields is open (the occasion itself waits for them). */
 const sceneRunning = (state: Readonly<GameState>) =>
-  !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeEncounter || state.activeEpilogue);
+  !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.activeEpilogue);
 
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 

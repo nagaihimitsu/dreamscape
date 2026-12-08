@@ -29,7 +29,7 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
 /**
  * The people met so far, in the order 旅の記録 meets them (not yet grouped by city):
  * - the people of progression/story.json named in the `# person:` of a scene the player has completed (sceneCompleted):
- *   a city's arrival once past it, a talk or an encounter seen (the `met` rule of conditions.ts), a guide read, a date
+ *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts), a guide read, a date
  *   played, an epilogue read;
  * - the partner of each quiz played, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision):
  *   the declared person of the same city with that name, else the one whose portrait the quiz shows
@@ -64,7 +64,7 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
   };
   const isArrival = (scene: (typeof scenes)[number]) => !!scene.main && "arrival" in scene.main;
   addPeopleOf(cityIds.flatMap((cityId) => scenes.filter((scene) => isArrival(scene) && scene.cityId === cityId && sceneCompleted(scene, game, reached))));
-  addPeopleOf(game.seenEncounterIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId && INSERTED_KINDS.includes(scene.kind))));
+  addPeopleOf(game.seenSceneIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId && INSERTED_KINDS.includes(scene.kind))));
   for (const record of game.battleRecords) {
     const entry = quizPartnerEntry(record.battleId);
     if (entry) add(entry);

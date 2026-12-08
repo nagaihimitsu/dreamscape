@@ -48,7 +48,7 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
       "until: city cairo",
       ":::",
       "=== eg_cairo_date_x ===",
-      "# scene: talk",
+      "# scene",
     ].join("\n");
     expect(entryOf(text)).toEqual({ chapterId: "cairo", titleJa: "川の上", minAffection: 2,
       when: { all: [{ episodeCompleted: "eg_cairo_main_a" }, { not: { flag: "eg_x" } }] }, until: { cityCompleted: "cairo" } });

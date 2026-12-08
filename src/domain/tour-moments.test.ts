@@ -44,13 +44,13 @@ describe("a tour step's moment (tour stages 2b, 3)", () => {
     const offerScenes = ["gt_agra_tour_out_mother", "gt_agra_tour_out_shared", "gt_agra_tour_guide_gate", "gt_agra_tour_guide_palace",
       "gt_agra_tour_shared_sandals", "gt_agra_tour_mother_door", "gt_agra_tour_back_awake", "gt_agra_tour_back_shared"];
     const start = cityStart("agra");
-    const met = offerId === "vinod_direct" ? { ...start, seenEncounterIds: [...start.seenEncounterIds, "gt_agra_hotel_vinod"] } : start;
+    const met = offerId === "vinod_direct" ? { ...start, seenSceneIds: [...start.seenSceneIds, "gt_agra_hotel_vinod"] } : start;
     const booked = bookTour(met, tourId, offerId);
     expect(meets(booked, { tourOffer: { tour: tourId, offer: offerId } })).toBe(true);
     const done = playTour(booked, tourId);
-    expect(offerScenes.filter((id) => done.seenEncounterIds.includes(id))).toEqual(own);
+    expect(offerScenes.filter((id) => done.seenSceneIds.includes(id))).toEqual(own);
     // Every offer shares the rest of the day: the morning, the narrations' legs, the snack, the way home.
-    for (const id of ["gt_agra_tour_morning", "gt_agra_tour_arrive", "gt_agra_tour_mathri", "gt_agra_tour_home"]) expect(done.seenEncounterIds).toContain(id);
+    for (const id of ["gt_agra_tour_morning", "gt_agra_tour_arrive", "gt_agra_tour_mathri", "gt_agra_tour_home"]) expect(done.seenSceneIds).toContain(id);
     // The record of the offer ends with the tour (a later scene reads a flag the tour's scenes set).
     expect(meets(done, { tourOffer: { tour: tourId, offer: offerId } })).toBe(false);
   }, 60_000);
