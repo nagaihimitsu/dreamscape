@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 32;
+export const GAME_STATE_VERSION = 33;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -144,10 +144,10 @@ export const gameStateSchema = z.object({
   affection: z.number().int(),
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   playedDateIds: uniqueStrings,
-  // 前回までのあらすじ's place (2026-11-19, an optional field of save v23): the normal date with a destination finished
-  // after the last episode completed (game.ts finishDate sets it, chapter.ts recordEpisodes drops it). The recap's heroine
-  // line is that date's place's then, else the last episode's place's. Absent: no date since the last episode.
-  recapDateId: stableContentId.optional(),
+  // 前回までのあらすじ's subject (2026-11-19; save v33, docs/17 stage 2b): the normal date with a destination or the 話 (a titled
+  // scene the map starts, moments.ts storyScene) finished last after the last episode completed (game.ts finishDate and
+  // scene.ts finishPlaceScene set it, chapter.ts recordEpisodes drops it). Absent: the last episode is the recap's subject.
+  recapId: stableContentId.optional(),
   memories: uniqueStrings,
   // The album (save v22; src/domain/album.ts): the photos the lines' # photo: took, each image once, in the order taken.
   album: albumSchema,

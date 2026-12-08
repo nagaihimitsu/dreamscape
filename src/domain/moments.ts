@@ -86,6 +86,16 @@ export function momentSchedule(moment: Moment): MomentSchedule {
 export const eventPlace = (cityId: string, eventId: string | null) =>
   eventId === null ? undefined : getCityContent(cityId).travel.events.find((event) => event.id === eventId)?.placeId;
 
+/**
+ * A 話 (docs/17 stage 2b): a scene the map starts (a scene without `# at:` and its city's map event of its ID) that has a title. It has
+ * the title card as it begins and 「完」 when first done, and 前回までのあらすじ looks back on it (src/features/journey/journey-moments.ts).
+ */
+export function storyScene(id: string | null | undefined): SceneEntry | undefined {
+  const scene = id ? scenes.find((item) => item.id === id) : undefined;
+  return scene?.kind === "scene" && !scene.at.length && scene.title && scene.cityId && eventPlace(scene.cityId, scene.id) !== undefined
+    ? scene : undefined;
+}
+
 /** The city of a date or a finale (a battle without a landmark), if it is one. */
 export function eventCity(eventId: string | null): string | undefined {
   if (eventId === null) return undefined;

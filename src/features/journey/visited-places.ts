@@ -51,7 +51,9 @@ export function eventPlaceIdsIn(game: Readonly<GameState>, cityId: string): stri
   const landmarkIds = new Set([...game.visitedLandmarkIds, ...game.completedGuideIds,
     ...insertedScenes().filter((scene) => game.seenSceneIds.includes(scene.id)).flatMap((scene) => sceneLandmarkId(scene) ?? [])]);
   const destinationIds = new Set(dates.filter((date) => date.destinationId && game.playedDateIds.includes(date.id)).map((date) => date.destinationId!));
-  const eventDone = (eventId: string) => game.completedEpisodeIds.includes(eventId) || game.playedDateIds.includes(eventId) || battlePlayed(game, eventId);
+  // A scene the map starts (docs/17 stage 2b) is played once seen.
+  const eventDone = (eventId: string) => game.completedEpisodeIds.includes(eventId) || game.playedDateIds.includes(eventId) || battlePlayed(game, eventId) ||
+    game.seenSceneIds.includes(eventId);
   const placeIds = new Set(travel.events.filter((event) => eventDone(event.id)).map((event) => event.placeId));
   return travel.places.filter((place) => placeIds.has(place.id) ||
     place.landmarkIds?.some((id) => landmarkIds.has(id)) || place.destinationIds?.some((id) => destinationIds.has(id))).map((place) => place.id);

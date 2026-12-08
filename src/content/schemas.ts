@@ -25,7 +25,7 @@ export const dateSchema = z
     descriptionJa: text.default("ふたりで旅先を訪ねます。"),
     /**
      * After the date (2026-11-19 user decision), like an episode's clear title and record: 前回までのあらすじ shows them
-     * when this date was the thing finished last (save `recapDateId`). `{player_name}`・`{heroine_name}` take the names
+     * when this date was the thing finished last (save `recapId`). `{player_name}`・`{heroine_name}` take the names
      * set. Optional: without them the recap shows `titleJa` and `descriptionJa`.
      */
     clearTitleJa: text.optional(),

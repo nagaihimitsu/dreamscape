@@ -72,7 +72,7 @@
 
 ### 地図から行く場面
 
-時計塔の地点に、地図から何度でも行ける場面「広場のひと回り」があります（統一の場面 段階2b）。`# at:` を書かない場面（`# scene` だけ）は、データファイルの `travel` の `events` に同じIDの出来事を書くと、地図から始まります（地点・時間・入場料は出来事に書きます）。行くたびに `# on_done: count smp_mihon_square_walks` で数が1つ増え、3度目からは台詞が変わります（`cond("count smp_mihon_square_walks >= 2")`）。「鐘が鳴るまで、待ってみよう」を選ぶと、`# then: smp_mihon_square_bell` で、地図に出ない場面「ベンチで待つ鐘」へ続き、その後に `# at: scene smp_mihon_square_bell`（`# priority: +1`）の場面が流れます。
+時計塔の地点に、地図から何度でも行ける場面「広場のひと回り」があります（統一の場面 段階2b）。`# at:` を書かない場面（`# scene` だけ）は、データファイルの `travel` の `events` に同じIDの出来事を書くと、地図から始まります（地点・時間・入場料は出来事に書きます）。行くたびに `# on_done: count smp_mihon_square_walks` で数が1つ増え、3度目からは台詞が変わります（`cond("count smp_mihon_square_walks >= 2")`）。「鐘が鳴るまで、待ってみよう」を選ぶと、`# then: smp_mihon_square_bell` で、地図に出ない場面「ベンチで待つ鐘」へ続き、その後に `# at: scene smp_mihon_square_bell`（`# priority: +1`）の場面が流れます。題（`# title:`）があるので「話」になり、初めて行くときは題名の札、初めて終えたときは「完」の判が出ます。
 
 - ファイル：`cities/mihon/smp_mihon_square.ink`
 - 項目のID：`smp_mihon_square_walk`

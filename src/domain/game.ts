@@ -504,7 +504,7 @@ export function finishDate(
       ? state.playedDateIds
       : [...state.playedDateIds, active.dateId],
     // The latest place finished, for 前回までのあらすじ's heroine line: a normal date at a destination, not a replay.
-    ...(date.destinationId && !active.replay ? { recapDateId: date.id } : {}),
+    ...(date.destinationId && !active.replay ? { recapId: date.id } : {}),
   }, [active.dateId])));
 }
 

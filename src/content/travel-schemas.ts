@@ -29,7 +29,7 @@ export const travelPlaceSchema = z.object({
   heroineLinesJa: z.array(z.union([japaneseText, z.object({ textJa: japaneseText, when: conditionSchema }).strict()])).min(1).optional(),
   /**
    * The heroine's few words looking back on the place (2026-11-19 user decision): in 前回までのあらすじ, when the latest thing
-   * finished was here (the last episode's place, or a normal date's destination finished after it; save `recapDateId`),
+   * finished was here (the last episode's place, or a normal date's destination finished after it, or a 話 (a titled scene the map starts); save `recapId`),
    * her small face and the first entry that holds now. The same shape as heroineLinesJa. Optional: without one, or with
    * none holding, the recap shows no line.
    */

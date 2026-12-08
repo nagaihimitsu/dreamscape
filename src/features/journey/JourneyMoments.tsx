@@ -6,7 +6,7 @@ import { HeroineNote } from "../battle/HeroineNote";
 import { Modal } from "../../components/Modal";
 import { playSe } from "../../audio/sound-effects";
 import { NIGHT_TAP_HINT_JA, NightBackdrop, reducedMotionNow, useNightCard, useTapToEnd } from "./NightRest";
-import type { ChapterStampCard, EndRoll, EpisodeTitleCard, PackedItem, Packing, RecapPicture, ResumeRecap } from "./journey-moments";
+import type { ChapterStampCard, EndRoll, StoryTitleCard, PackedItem, Packing, RecapPicture, ResumeRecap } from "./journey-moments";
 import type { JourneyNumbers } from "./journey-numbers";
 import { JourneyNumbersCard } from "./JourneyNumbers";
 import "./journey-moments.css";
@@ -43,7 +43,7 @@ const ROLL_HOLD_MS = 350;
  * press nothing). Reduced motion: nothing moves or fades, it shows still for 1.8 s (the title is the information; there
  * is no fade to wait for). Screen readers hear the place and the title from a live region; the focus stays where it is.
  */
-export function EpisodeTitle({ card, reduceMotion, onEnd }: { card: EpisodeTitleCard; reduceMotion: boolean; onEnd: () => void }) {
+export function EpisodeTitle({ card, reduceMotion, onEnd }: { card: StoryTitleCard; reduceMotion: boolean; onEnd: () => void }) {
   const { reduced, announced, end } = useNightCard({ reduceMotion, ms: TITLE_MS, reducedMs: TITLE_REDUCED_MS, onEnd });
   useEffect(() => playSe("episode_title"), []);
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -155,7 +155,7 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
       <div className="resume-recap-chapter">
         {recap.chapter.cityJa && <p className="resume-recap-city">{t("{city}で", { city: recap.chapter.cityJa })}</p>}
         <h3><FitText text={recap.chapter.titleJa} /></h3>
-        <p>{recap.chapter.descriptionJa}</p>
+        {recap.chapter.descriptionJa !== undefined && <p>{recap.chapter.descriptionJa}</p>}
       </div>
       {recap.heroine && <HeroineNote className="resume-recap-heroine" label={heroineName} hideLabel text={recap.heroine.textJa} cityId={recap.heroine.cityId} testId="recap-heroine-line" />}
       <p className="sr-only">{NIGHT_TAP_HINT_JA}</p>

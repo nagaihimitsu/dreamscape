@@ -1066,7 +1066,11 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   }
   // Warnings (not stopped): a then: ends its moment (the steps after it do not run), and an order that puts the
   // observation after the battle leaves the battle's clues findable only afterwards (3.3).
+  // A scene without # at: (docs/17 stage 2b) has steps after it only when a scene is placed after it (# at: scene, a positive priority).
+  const hasStepsAfter = (scene: (typeof taggedScenes)[number]) => scene.kind !== "scene" || scene.at.length > 0 ||
+    taggedScenes.some((other) => other.at.some((at) => "scene" in at && at.scene === scene.id) && typeof other.priority === "number" && other.priority > 0);
   for (const scene of taggedScenes) {
+    if (!hasStepsAfter(scene)) continue;
     const where = `${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
     if (scene.then) sceneWarn(`${where}: its head's then: ends the moment right after it; the steps after it in that moment do not run (the fare and admission paid are not returned)`);
     for (const option of scene.options) if (option.then)
@@ -1590,7 +1594,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     photoContent: {
       cities: travels.map(({ city, travel, settings }) => ({
         city, places: travel.places, hotelPlaceId: settings.hotelPlaceId, settings, shop: shopCatalog.shops.find((shop) => shop.cityId === city.id),
-        episodePlaceIds: travel.events.filter((event) => journey.episodes.some((episode) => episode.id === event.id)).map((event) => event.placeId),
+        // And the places of the 話 (titled scenes the map starts, docs/17 stage 2b), which the recap looks back on too.
+        episodePlaceIds: travel.events.filter((event) => journey.episodes.some((episode) => episode.id === event.id) ||
+          taggedScenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.title)).map((event) => event.placeId),
       })),
       backgrounds: presentation.backgrounds,
     },
