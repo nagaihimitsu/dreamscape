@@ -1,13 +1,11 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { episodes, landmarks, sceneConditions, scenes } from "../content";
+import { landmarks, sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
-import { landmarkOfScene } from "../domain/scene";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
-import { debugEpisodes, debugFlagIds, withDebugEpisodes } from "./debug-edits";
-import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
+import { createDebugState, debugCityState, debugSettingsToReach, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
 import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import type { Condition } from "../content/condition-schemas";
@@ -52,53 +50,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
   const launch: DebugSettings = { ...defaultDebugSettings(sceneFirstCity(entry)), scene, id: target };
-  return scene === "encounter" ? withEpisodesToReach(launch) : launch;
-}
-
-const reaching = new Map<string, DebugSettings>();
-/** The story flags a condition needs set (its own, or each of an `all`'s), which Debug can give a scene's start. */
-function neededFlags(condition: Condition | undefined): string[] {
-  return !condition ? [] : "all" in condition ? condition.all.flatMap(neededFlags) : "flag" in condition ? [condition.flag] : [];
-}
-
-/**
- * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
- * already: the Egyptian museum's and Ibn Tulun's), that a cleared city no longer reaches (its `# until:` the city's
- * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), or that Debug's cleared city has played already (a scene after a
- * landmark's quiz scene, which the city's walk plays as the map does since docs/17 stage 2c-2: the Sphinx's papyrus shop),
- * opened from the city's start with the city's episodes finished one by one, as few as let it start (the same way a date
- * opens before an episode: dateBeforeEpisode). The flags its own `# when:` and its landmark's episode's `when:` need are
- * given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night sets, also puts Khan
- * el-Khalili's and the Sphinx's episodes on the map); an episode not on the map then is passed over.
- * The launch as it is when it starts as it is, or when no number of episodes lets it.
- */
-function withEpisodesToReach(launch: DebugSettings): DebugSettings {
-  const key = `${launch.cityId}|${launch.id}`;
-  const known = reaching.get(key);
-  if (known) return known;
-  const starts = (settings: DebugSettings) => {
-    try { createDebugState(settings); return true; } catch { return false; }
-  };
-  const offered = debugFlagIds(launch.cityId ?? "");
-  const landmarkId = landmarkOfScene(launch.id);
-  const visit = landmarkId ? episodes.find((episode) => episode.landmarkId === landmarkId) : undefined;
-  const flags = [...new Set([...neededFlags(scenes.find((scene) => scene.id === launch.id)?.when), ...neededFlags(visit?.when)])]
-    .filter((id) => offered.includes(id));
-  const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, progress: "initial", episodes: [...ids], ...(flags.length ? { flags } : {}) });
-  const finishes = (ids: readonly string[]) => {
-    try { withDebugEpisodes(debugCityState(launch.cityId ?? "", "initial"), ids); return true; } catch { return false; }
-  };
-  let found = launch;
-  if (!starts(launch)) {
-    let chosen: string[] = [];
-    for (const id of [...debugEpisodes(launch.cityId ?? "").map((episode) => episode.id), null]) {
-      const attempt = initial(chosen);
-      if (starts(attempt)) { found = attempt; break; }
-      if (id !== null && finishes([...chosen, id])) chosen = [...chosen, id];
-    }
-  }
-  reaching.set(key, found);
-  return found;
+  return scene === "encounter" ? debugSettingsToReach(launch) : launch;
 }
 
 /**

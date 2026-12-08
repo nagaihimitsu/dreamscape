@@ -12,7 +12,7 @@ import {
   type DebugDataMode, type DebugQuery,
 } from "./debug-query";
 import {
-  createDebugState, debugSceneLocation, debugTargets, defaultDebugCityId, defaultDebugSettings, firstDebugTarget, resolveDebugLaunch,
+  debugSceneLocation, debugTargets, defaultDebugCityId, defaultDebugSettings, firstDebugTarget, openDebugScene, resolveDebugLaunch,
   type DebugScene, type DebugSettings,
 } from "./debug-state";
 import { rollTickets } from "./scenario-builders";
@@ -124,9 +124,12 @@ export default function DebugMode() {
       ...(offeredPeople ? { met: next.met!.filter((person) => offeredPeople.includes(person)) } : {}) });
     setCopyMessage("");
   }
-  /** Open `next` (a prototype city's map, else its scene in fresh memory storage); throws a message. */
-  function openScene(mode: DebugDataMode, next: DebugSettings) {
-    const target = next.cityId ?? defaultDebugCityId;
+  /**
+   * Open `chosen` (a prototype city's map, else its scene in fresh memory storage; an encounter the cleared city will not
+   * start, with the settings that start it, shown in the panel: openDebugScene); throws a message.
+   */
+  function openScene(mode: DebugDataMode, chosen: DebugSettings) {
+    const target = chosen.cityId ?? defaultDebugCityId;
     const city = getCityContent(target).city;
     if (city.productionStatus === "prototype") {
       const search = debugQueryString(mapQuery(mode, target));
@@ -134,7 +137,8 @@ export default function DebugMode() {
       showInAddressBar(search);
       return;
     }
-    const state = createDebugState(next);
+    const { settings: next, state } = openDebugScene(chosen);
+    if (next !== chosen) setSettings(next);
     const storage = newStorage();
     const result = saveGame(storage, state);
     if (!result.ok) throw new Error(result.message);
