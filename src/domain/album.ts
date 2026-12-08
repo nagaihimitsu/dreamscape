@@ -1,4 +1,4 @@
-import { battles, cityContents, dates, landmarks, tagContext } from "../content";
+import { cityContents, dates, landmarks, tagContext } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import type { StoryPhoto } from "../content/tags";
 import type { AlbumPhoto } from "./album-state";
@@ -15,8 +15,8 @@ export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[] };
 
 /**
  * The line on screen and the story it is read from, in the order of the screens (screen.ts): a scene's (an arrival's once its
- * title card has gone, an epilogue's, a tour leg's narration), a sightseeing guide's, a
- * battle's talk, a date's. Null when no story line shows (free time, the observation, a battle's question, 交際開始).
+ * title card has gone, an epilogue's, a tour leg's narration), a sightseeing guide's, a date's. Null when no story line
+ * shows (free time, the observation, 交際開始).
  * The album and 旅の図鑑 (glossary.ts) record from it.
  */
 export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: string } | null {
@@ -27,11 +27,6 @@ export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: 
     const active = state.activeTourism!;
     const storyId = landmarks.find((landmark) => landmark.id === active.landmarkId)?.guideStoryId;
     return active.phase === "guide" && active.frame && storyId ? { frame: active.frame, storyId } : null;
-  }
-  if (screen === "battle") {
-    const active = state.activeBattle!;
-    const storyId = battles.find((battle) => battle.id === active.battleId)?.storyId;
-    return active.phase === "dialogue" && active.frame && storyId ? { frame: active.frame, storyId } : null;
   }
   if (screen === "date") {
     const active = state.activeDate!;

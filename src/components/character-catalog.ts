@@ -1,7 +1,7 @@
 import type { z } from "zod";
 import { gameCatalog } from "../content/game-catalogs";
 import {
-  battleCharacterId, characterImage, resolveCharacterCostume, type characterCatalogSchema, type CharacterAsset, type CostumeContext,
+  characterImage, resolveCharacterCostume, type characterCatalogSchema, type CharacterAsset, type CostumeContext,
 } from "../content/character-assets";
 
 // The standing pictures of the characters (presentation/characters.json) of the journeys loaded (src/content/game-catalogs.ts;
@@ -12,11 +12,6 @@ export const characterCatalog = gameCatalog<z.output<typeof characterCatalogSche
 
 export function findCharacter(characterId: string): CharacterAsset | undefined {
   return characterCatalog.characters.find((item) => item.id === characterId);
-}
-
-/** Artwork assignment lives outside the battle data and does not affect saves. */
-export function characterForBattle(battleId: string): string {
-  return battleCharacterId(characterCatalog.battleCharacters, battleId);
 }
 
 /**

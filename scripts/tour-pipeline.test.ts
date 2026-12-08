@@ -7,7 +7,7 @@ import { contentSourcesFromTree, contentTreeFromFiles } from "./content-sources"
 import { parseTourFiles } from "./tour-validation";
 
 // Tours in the content pipeline (tour design stage 2a): the `tours` of a city's data file (cities/<city>/<city>.data.json)
-// are read with the quizzes, parsed by their schema and written to src/content/generated/tours.json, which the game
+// are read with the stories, parsed by their schema and written to src/content/generated/tours.json, which the game
 // imports, so the file is written even when no journey has a tour.
 
 const root = path.join(path.sep, "virtual", "dreamscape");
@@ -51,10 +51,10 @@ describe("tours in the content pipeline", () => {
     const output = mkdtempSync(path.join(tmpdir(), "dreamscape-tours-"));
     try {
       const sources = tree();
-      writeContentOutputs(output, sources, { stories: {}, quizzes: {} });
+      writeContentOutputs(output, sources, { stories: {} });
       expect(JSON.parse(readFileSync(path.join(output, "src/content/generated/tours.json"), "utf8"))).toEqual([]);
       writeContentOutputs(output, tree(cityData(tour("trip_a_tour_fort"))),
-        { stories: {}, quizzes: {}, tours: [tour("trip_a_tour_fort")] });
+        { stories: {}, tours: [tour("trip_a_tour_fort")] });
       expect(JSON.parse(readFileSync(path.join(output, "src/content/generated/tours.json"), "utf8"))).toEqual([tour("trip_a_tour_fort")]);
     } finally {
       rmSync(output, { recursive: true, force: true });

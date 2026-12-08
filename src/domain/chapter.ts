@@ -2,7 +2,6 @@ import { t } from "../i18n";
 import { applyDoneEffects, sceneWithoutMoment } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
-  battles,
   cityContents,
   landmarks,
   episodes,
@@ -11,7 +10,6 @@ import {
 } from "../content";
 import { openLandmarkVisit } from "./tourism";
 import { advanceRunningOccasion } from "./occasion-hooks";
-import { getActiveBattleContent, leaveBattle } from "./battle";
 import { meets } from "./conditions";
 import type { GameState, Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
@@ -39,14 +37,6 @@ export const episodeScene = (episode: EpisodeDefinition): string | undefined => 
 export function episodePlayed(state: GameState, episode: EpisodeDefinition): boolean {
   const sceneId = episodeScene(episode);
   return !!sceneId && state.doneSceneIds.includes(sceneId);
-}
-
-/** The city finale's battle is explicitly owned (a battle at a landmark inherits its landmark's city). */
-export function battleCityId(battleId: string): string | undefined {
-  const battle = battles.find((item) => item.id === battleId);
-  return battle?.landmarkId
-    ? landmarks.find((item) => item.id === battle.landmarkId)?.cityId
-    : battle?.cityId;
 }
 
 export function getNextEpisode(state: GameState): EpisodeDefinition | null {
@@ -88,8 +78,7 @@ export function getEpisodeAvailability(
 }
 /** A scene is open that an episode cannot start over. */
 function sceneOpen(state: GameState): boolean {
-  return !!(state.activeScene || state.activeDate || state.activeTourism ||
-    (state.activeBattle && state.activeBattle.phase !== "result"));
+  return !!(state.activeScene || state.activeDate || state.activeTourism);
 }
 export function canAccessFreeTime(_state: GameState): boolean {
   // The initial destination is a choice too; no sightseeing stop is mandatory first.
@@ -110,11 +99,9 @@ export function startEpisode(
   const episode = episodes.find((item) => item.id === episodeId);
   if (!episode || (mapChecked ? sceneOpen(state) || episode.cityId !== state.currentCityId : !getEpisodeAvailability(state, episodeId).available))
     return state;
-  const next = state.activeBattle ? { ...state, activeBattle: null } : state;
-  const started = episode.kind === "city_finale"
-    ? openFinaleScene(next, episode.sceneId)
-    : openLandmarkVisit(next, episode.landmarkId!, mapChecked);
-  return started === next ? state : started;
+  return episode.kind === "city_finale"
+    ? openFinaleScene(state, episode.sceneId)
+    : openLandmarkVisit(state, episode.landmarkId!, mapChecked);
 }
 
 /**
@@ -122,53 +109,10 @@ export function startEpisode(
  * scenes at it (`# at: scene <the finale's scene>`) run around it and its `# then:` goes on as the map's would.
  */
 function openFinaleScene(state: GameState, sceneId: string | undefined): GameState {
-  if (!sceneId || !sceneWithoutMoment(sceneId) || state.activeScene || state.activeBattle || state.occasion) return state;
+  if (!sceneId || !sceneWithoutMoment(sceneId) || state.activeScene || state.occasion) return state;
   return advanceRunningOccasion({ ...state, occasion: { kind: "scene", cityId: state.currentCityId, sceneId, eventId: null, landmarkId: null,
     parts: ["scene"], ran: [], at: null, started: [] } });
 }
-export function enterFreeTime(
-  state: GameState,
-  expectedRevision: number,
-): GameState {
-  if (
-    state.revision !== expectedRevision ||
-    state.activeScene ||
-    state.activeTourism ||
-    state.activeDate ||
-    state.activeBattle?.phase !== "result" ||
-    !canAccessFreeTime(state)
-  )
-    return state;
-  return {
-    ...state,
-    revision: state.revision + 1,
-    activeBattle: null,
-  };
-}
-/**
- * The ways out of a battle's result screen: leaving to free time. (The city finale's 「エピローグへ進む」 is gone: the finale and
- * the epilogue are scenes, docs/17 stages 2c-3a and 2c-3b; the result screen goes in 2c-4.)
- */
-export function getBattleResultExits(state: GameState): { leave: boolean } {
-  const active = state.activeBattle;
-  return { leave: !!active && active.phase === "result" && !state.activeTourism };
-}
-
-/**
- * Leaving a battle's result screen: a special battle returns to its place, the others to free time.
- * The screen's 「街歩きへ戻る／進む」 is leaveBattleToFreeTime (encounter.ts), which then meets the
- * encounters after a landmark's main part.
- */
-export function leaveBattleResult(state: GameState, expectedRevision: number, nextRoll?: () => number): GameState {
-  const active = state.activeBattle;
-  if (!active || active.phase !== "result" || state.activeTourism) return state;
-  const left = getActiveBattleContent(active).battle.reasoning
-    ? leaveBattle(state, expectedRevision)
-    : enterFreeTime(state, expectedRevision);
-  // The battle (its result screen included) is one part of its occasion: what follows runs now (stage 3b).
-  return left === state ? state : advanceRunningOccasion(left, nextRoll);
-}
-
 /**
  * Records the episodes whose quiz is played (episodePlayed); only a finale marks the whole city. completedEpisodeIds only grows
  * at its end, so it is the order the episodes were completed in.
@@ -225,7 +169,7 @@ function clearedByScene(state: GameState, cityId: string): boolean {
 export function validateJourneyState(state: GameState): void {
   for (const id of state.completedEpisodeIds) {
     const episode = episodes.find((item) => item.id === id);
-    // An episode with `when` is checked only for its played battle (4.2): money or items may have changed since.
+    // An episode with `when` is checked only for its played scene (4.2): money or items may have changed since.
     if (
       !episode ||
       !episodePlayed(state, episode) ||

@@ -20,8 +20,6 @@ import { served } from "./served";
 
 const characters = catalog.characters;
 
-export { characterForBattle } from "./character-catalog";
-
 /** How long she takes to walk to a new `# stand:` place (character-portrait.css, --motion-long). */
 const STAND_STEP_MS = MOTION.long;
 

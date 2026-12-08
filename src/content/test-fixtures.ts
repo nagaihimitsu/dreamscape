@@ -5,7 +5,6 @@ import { CONTENT_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, type MergedKind
 import { journeyFolderIds, loadContentSources, servedFolders, storyFile } from "../../scripts/content-sources";
 import { OWN_ARTWORK_KIND } from "../../scripts/image-rights";
 import { copyVoiceRecords } from "../../scripts/voice-records";
-import { quizBlockLines, type BlockQuestion } from "../../scripts/quiz-blocks";
 import { knotOf, storyFileOf } from "./story-address";
 
 /**
@@ -108,7 +107,7 @@ export async function replaceFixtureFile(file: string, data: string | Uint8Array
  * the layer file that defines it (found through the merged view's
  * provenance), so a test keeps addressing the same entry wherever its
  * content layer keeps it. `key` is the catalog's array or record key (e.g.
- * "battles", "backgrounds") and `id` the entry's ID or record key. Each call
+ * "dates", "backgrounds") and `id` the entry's ID or record key. Each call
  * starts again from the repository's copy of that file; `fragment` is that
  * whole file, for changes that involve neighbouring entries.
  *
@@ -128,7 +127,7 @@ export async function changeCatalogEntry<Entry = any>(
   const merged = sources.catalogs[kind];
   if (!merged) throw new Error(`No ${kind} entry ${key}/${id}`);
   const value = merged.value as Record<string, unknown>;
-  const idOf = (entry: Record<string, unknown>) => entry.id ?? entry.battleId;
+  const idOf = (entry: Record<string, unknown>) => entry.id;
   const placeOf = (list: string, entryId: string) => {
     const items = merged.provenance.items[list];
     const index = items ? (value[list] as Record<string, unknown>[]).findIndex((entry) => idOf(entry) === entryId) : -1;
@@ -347,49 +346,4 @@ export async function changeMilanEffects(fixture: string, change: (catalog: { sc
   catalog.effects ??= [];
   change(catalog);
   await writeCatalogPart(file, EFFECTS_KIND, catalog);
-}
-
-/**
- * Where the quiz with this `id` is written (docs/16 stage 4b-2): the Ink file whose quiz blocks are its questions and the
- * data file that holds their sources (both relative to the repository root), and a copy of the quiz as content:build makes it.
- */
-export function quizSource(id: string): { file: string; sourcesFile: string; quiz: any } {
-  const root = path.resolve(".");
-  const sources = loadContentSources(root);
-  const quiz = sources.quizFiles.find((item) => (item.data as { id?: unknown }).id === id);
-  if (!quiz) throw new Error(`No quiz ${id}`);
-  const data = structuredClone(quiz.data) as { questions: { id: string }[] };
-  const holder = sources.dataFiles.find((item) => Object.hasOwn((item.data.sources ?? {}) as object, data.questions[0].id));
-  if (!holder) throw new Error(`No sources of ${data.questions[0].id}`);
-  return { file: path.relative(root, quiz.file), sourcesFile: path.relative(root, holder.file), quiz: data };
-}
-
-/**
- * Change the quiz with this `id` in a fixture made by prepareContentFixture: its questions are written back as quiz blocks,
- * each where the block of the same place stood (more questions after the last block, fewer: the last blocks gone), and their
- * sources into the data file's `sources`. Each call starts again from the repository's copy of those files.
- */
-export async function changeQuiz(fixture: string, id: string, change: (quiz: any) => void): Promise<void> {
-  const { file, sourcesFile, quiz } = quizSource(id);
-  const before: string[] = quiz.questions.map((question: { id: string }) => question.id);
-  change(quiz);
-  const lines = (await readFile(path.resolve(file), "utf8")).split("\n");
-  const out: string[] = [];
-  let index = 0;
-  for (let line = 0; line < lines.length; line += 1) {
-    const open = /^(\s*):::\s*quiz\s+(\S+)\s*$/u.exec(lines[line]);
-    if (!open || !before.includes(open[2])) {
-      out.push(lines[line]);
-      continue;
-    }
-    while (!/^\s*:::\s*$/u.test(lines[line])) line += 1;
-    index += 1;
-    const written = index < before.length ? quiz.questions.slice(index - 1, index) : quiz.questions.slice(index - 1);
-    out.push(...written.flatMap((question: BlockQuestion) => quizBlockLines(question, open[1])));
-  }
-  await writeFile(path.join(fixture, file), out.join("\n"));
-  const data = JSON.parse(await readFile(path.resolve(sourcesFile), "utf8"));
-  for (const question of before) delete data.sources[question];
-  for (const question of quiz.questions) if (question.sources !== undefined) data.sources[question.id] = question.sources;
-  await writeFile(path.join(fixture, sourcesFile), JSON.stringify(data));
 }

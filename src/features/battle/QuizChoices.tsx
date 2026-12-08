@@ -2,7 +2,7 @@ import { t } from "../../i18n";
 import { motionReduced } from "../../components/reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
-import type { BattleQuestion } from "../../content/schemas";
+import type { SceneQuestion } from "../../content/schemas";
 import { ChoiceList, ChoiceRow } from "../conversation/Choices";
 import { quizChoiceMark, quizChoiceStays, type QuizChoiceMark } from "./quiz-choice-mark";
 
@@ -28,7 +28,7 @@ const MARK_WORDS: Record<QuizChoiceMark, { symbol: string; word: string }> = {
  * simply gone. Leaving, they are hidden from screen readers and take no press. Display only: the answer is scored by the caller.
  */
 export function QuizChoices({ question, answer, disabled, chosenId, glowing, popping, animateLeaving, onAnswer }: {
-  question: Pick<BattleQuestion, "id" | "options" | "correctOptionId">;
+  question: Pick<SceneQuestion, "id" | "options" | "correctOptionId">;
   /** The answer whose marks show (none while a right one is held still). */
   answer?: { optionId: string; correct: boolean };
   disabled: boolean;

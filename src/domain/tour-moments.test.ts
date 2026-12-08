@@ -27,12 +27,12 @@ describe("a tour step's moment (tour stages 2b, 3)", () => {
 
   it("runs an event step's scenes around its visit's main group", () => {
     const visit: Occasion = { kind: "visit", tour: { id: tourId, step: "visit" }, eventId: "gt_agra_main_fatehpur_sikri", landmarkId: "agra_fatehpur_sikri",
-      parts: ["guide", "battle"], ran: [], at: null, started: [] };
-    expect(occasionSteps(visit)).toEqual([{ part: "guide" }, { part: "battle" }, { scene: "gt_agra_tour_guide_palace" },
+      parts: ["guide", "scene"], ran: [], at: null, started: [] };
+    expect(occasionSteps(visit)).toEqual([{ part: "guide" }, { part: "scene" }, { scene: "gt_agra_tour_guide_palace" },
       { scene: "gt_agra_tour_shared_sandals" }, { scene: "gt_agra_tour_mathri" }, { scene: "gt_agra_tour_mother_door" }]);
     // The same visit outside a tour has none of them.
     const { tour: _tour, ...alone } = visit;
-    expect(occasionSteps(alone)).toEqual([{ part: "guide" }, { part: "battle" }]);
+    expect(occasionSteps(alone)).toEqual([{ part: "guide" }, { part: "scene" }]);
   });
 
   // 2026-11-26: how the tour was bought decides who comes along: a guide (the inn's desk), other guests (the website), or Vinod

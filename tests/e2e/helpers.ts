@@ -707,35 +707,19 @@ export const ops = {
       await ops.settled(page);
     }
   },
-  /** Read a sightseeing guide to its end (ops.readGuide) and go on from its observation to the landmark's battle. */
-  async readGuideToBattle(page: Page) {
+  /** Read a sightseeing guide to its end (ops.readGuide) and go on from its observation to the landmark's quiz scene. */
+  async readGuideToQuiz(page: Page) {
     await ops.readGuide(page);
     await page.getByRole("button", { name: "進む", exact: true }).click();
   },
   /**
-   * The result's 「街歩きへ進む」, then the scenes that follow the battle (Milan's 「切れた三本目」 after the Duomo's),
-   * played with their first choices, back to the travel menu. Returns the saved state there.
+   * The scene on screen and the scenes that follow it (Milan's 「切れた三本目」 after the Duomo's quiz scene), played with
+   * their first choices, back to the travel menu. Returns the saved state there.
    */
   async toFreeTimeThroughScenes(page: Page): Promise<GameState> {
-    await ops.leaveResult(page, "街歩きへ進む");
     const state = await playUntil(page, (current) => !current.activeScene && !current.occasion);
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     return state;
-  },
-  /**
-   * A quiz's result's way on (BattleResult, 2026-11-29): its button when the result offers several, else a tap on the
-   * result (its one way, named for screen readers in the result's words).
-   */
-  async leaveResult(page: Page, way: string | RegExp) {
-    const result = page.getByTestId("battle-result");
-    await expect(result).toBeVisible();
-    const button = result.getByRole("button", { name: way, exact: typeof way === "string" });
-    if (await button.count()) await button.click();
-    else {
-      await expect(result).toContainText(way);
-      await ops.settled(page);
-      await result.click();
-    }
   },
   /**
    * A story scene: a point on its picture above the dialogue window, where no control is
@@ -990,7 +974,6 @@ async function act(page: Page, state: GameState, pick: Pick) {
   const encounter = state.activeScene;
   // An arrival's city-name logo over its scene finishes by itself and saves its completion.
   if (state.occasion?.logo) return;
-  if (state.activeBattle?.phase === "question") return ops.pressChoice(page.getByTestId(`answer-${pick(state)}`));
   // A line's # minigame: in any scene (docs/13 6.4) shows its start in place of the choices. Started, a tap on the play
   // after the start's double-tap guard ends it: with ≡メニュー's おまかせ on (a play-through test writes it in the presentation
   // settings' key) it skips to the tag's auto outcome; otherwise the game's field takes the tap (the cricket swings) and
@@ -1005,9 +988,6 @@ async function act(page: Page, state: GameState, pick: Pick) {
   if (date?.frame.choices.length) return page.getByTestId("date-choice").first().click();
   // A guide's Japanese choices (stage 3a): the first shown one.
   if (state.activeTourism?.phase === "guide" && state.activeTourism.frame?.choices.length) return page.getByTestId("guide-choice").first().click();
-  // A battle's conversation choices (stage 5; its quiz and reasoning calls are not shown as choices).
-  if (state.activeBattle?.phase === "dialogue" && state.activeBattle.frame?.choices.some((choice) => !choice.call))
-    return page.getByTestId("battle-choice").first().click();
   if (encounter && !(await page.locator(nextButtons).filter({ visible: true }).count())) {
     const choose = page.locator(`[data-choice="${pick(state)}"]`);
     // The replies take a press only a moment after the line is whole (SceneScreen's choiceReady): a press before
@@ -1054,6 +1034,6 @@ export async function playUntil(page: Page, done: (state: GameState) => boolean,
 /** No scene is open: the player is back on the travel menu. */
 export function expectNoActiveScene(state: GameState) {
   expect(state).toMatchObject({
-    activeTourism: null, activeBattle: null, activeDate: null, activeScene: null, activeEpilogue: null, occasion: null,
+    activeTourism: null, activeDate: null, activeScene: null, activeEpilogue: null, occasion: null,
   });
 }

@@ -1,7 +1,6 @@
 import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
 import { dates, episodes, getCityContent } from "../content";
-import { getBattleAvailability } from "./battle";
 import { episodePlayed, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
 import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
@@ -11,7 +10,7 @@ import type { TravelEvent, TravelRoute } from "../content/travel-schemas";
 import { getTransportMode, WALK_MODE_ID } from "../content/transport";
 import { getUsableRoutes, isTransportModeUsable, rentalReason } from "./transport";
 import { hasActiveScene } from "./game-state-schema";
-import { battlePlayed, meets } from "./conditions";
+import { meets } from "./conditions";
 import { sceneWithoutMoment } from "./scene-effects";
 import { momentSceneAvailability } from "./scene";
 import { deliverSns } from "./sns";
@@ -46,9 +45,7 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   const event = travel.events.find((item) => item.id === eventId);
   if (!event) return undefined;
   const episode = episodes.find((item) => item.id === event.id);
-  const isRetry = episode
-    ? episodePlayed(state, episode)
-    : event.category === "main" && battlePlayed(state, event.id);
+  const isRetry = !!episode && episodePlayed(state, episode);
   return {
     ...event,
     activityMinutes: isRetry ? travelSettings.retryMinutes : event.activityMinutes,
@@ -59,7 +56,7 @@ function normalAvailability(state: GameState, eventId: string) {
   if (sceneWithoutMoment(eventId)) return momentSceneAvailability(state, eventId);
   if (episodes.some((episode) => episode.id === eventId)) return getEpisodeAvailability(state, eventId);
   if (dates.some((date) => date.id === eventId)) return getDateAvailability(state, eventId);
-  return getBattleAvailability(state, eventId);
+  return { available: false, reason: t("行き先が見つかりません。") };
 }
 
 /** Only permanent progression gates determine whether a destination is revealed. */
@@ -74,7 +71,7 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
   return dates.some((date) => date.id === eventId) && isDateUnlockedForTravel(state, eventId);
 }
 
-/** Match the existing progression rules for episodes, finale and special battles. */
+/** Match the existing progression rules for episodes, the finale and the scenes the map starts (a main event of neither: not played yet). */
 export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.category !== "main") return false;
@@ -82,7 +79,7 @@ export function isUnclearedMainTravelEvent(state: GameState, eventId: string): b
   if (sceneWithoutMoment(eventId)) return !state.doneSceneIds.includes(eventId);
   if (episodes.some((episode) => episode.id === eventId))
     return !state.completedEpisodeIds.includes(eventId);
-  return !battlePlayed(state, eventId);
+  return true;
 }
 
 /** Played dates and completed main events are not offered for replay, but a date its writer made repeatable
@@ -205,10 +202,9 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   const reserved = { ...moved, travel: { ...moved.travel,
     activeEvent: { eventId, placeId: event.placeId, endMinute: availability.plan.endMinute } } };
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
-  // the main part, the guide, the observation, the battle or the date).
-  const cleared = reserved.activeBattle?.phase === "result" ? { ...reserved, activeBattle: null } : reserved;
-  const opened = openEventOccasion(cleared, eventId, nextRoll, prefix);
-  return opened === cleared ? state : opened;
+  // the main part, the guide, the observation, the scene or the date).
+  const opened = openEventOccasion(reserved, eventId, nextRoll, prefix);
+  return opened === reserved ? state : opened;
 }
 
 /**
@@ -226,7 +222,7 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   const active = previous.travel.activeEvent;
   if (!active || next.travel.activeEvent?.eventId !== active.eventId) return next;
   const isDate = dates.some((entry) => entry.id === active.eventId);
-  const finished = isDate ? !next.activeDate : !next.activeBattle && !next.activeTourism && !next.activeScene;
+  const finished = isDate ? !next.activeDate : !next.activeTourism && !next.activeScene;
   if (!finished) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }

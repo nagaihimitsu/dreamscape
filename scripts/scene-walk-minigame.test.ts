@@ -124,7 +124,7 @@ describe("a line's # minigame: in the scene walk", () => {
     const compiled = compileInk(source, "places/smp_x_arena.ink", { [MODULES_FILE]: MODULES_INK });
     expect(() => walkScene({ compiled, start: "smp_x_battle", label: "smp_x_battle", context, conds: [], options: [], itemIds: [], memoryIds: [],
       variables: { call_arg: 0, quiz_correct: false, answer_correct: false, battle_score: 0, reasoning_action: "", evidence_result: "" },
-      battle: { quizzes: 1 } })).toThrow("comes right before a quiz's or reasoning's call");
+      calls: { quizzes: 1 } })).toThrow("comes right before a quiz's or reasoning's call");
   });
 
   it("reports each use it meets once per path, with its scene, knot and tag", () => {

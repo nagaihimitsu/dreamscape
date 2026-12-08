@@ -4,8 +4,7 @@ import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
 import { getPlacePhoto } from "../content/place-photo";
-import { characterForBattle, characterPicture } from "../components/character-catalog";
-import { getActiveBattleContent } from "../domain/battle";
+import { characterPicture } from "../components/character-catalog";
 import { activeDateStoryId } from "../domain/date-rules";
 import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
 import { createGame, type GameState } from "../domain/game";
@@ -50,7 +49,7 @@ export const contentMediaCatalog: MediaCatalog = {
 /** The story scene on screen: its story, where it is (its saved state and the line on screen) and how it dresses its stage. */
 export type SceneStory = { storyId: string; storyState: string; frame: StoryFrame; look: SceneLook };
 
-/** The landmark's photo, if it has one: a guide, an encounter or a battle there shows it throughout (SceneLook photo). */
+/** The landmark's photo, if it has one: a guide or an encounter there shows it throughout (SceneLook photo). */
 function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "photo"> {
   const assetId = landmarks.find((landmark) => landmark.id === landmarkId)?.imageAssetId;
   const path = assetId ? tourismAssets.find((asset) => asset.id === assetId)?.path : undefined;
@@ -58,8 +57,7 @@ function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "
 }
 
 /**
- * The story scene on screen, in GameApp's order of screens (a scene, a guide, a battle's talk,
- * a date), or null: none, or one whose story cannot be read (changed content keeps its own screen's message).
+ * The story scene on screen, in GameApp's order of screens (a scene, a guide, a date), or null: none, or one whose story cannot be read (changed content keeps its own screen's message).
  */
 export function sceneStoryOnScreen(state: GameState): SceneStory | null {
   const scene = sceneStoryOf(state);
@@ -83,14 +81,6 @@ function sceneStoryOf(state: GameState): SceneStory | null {
       const cityId = landmarks.find((landmark) => landmark.id === tourism.landmarkId)?.cityId;
       return storyId && tourism.frame && tourism.storyState ? { storyId, storyState: tourism.storyState, frame: tourism.frame,
         look: { sceneId: tourism.landmarkId, cityId, ...landmarkPhoto(tourism.landmarkId) } } : null;
-    }
-    const battle = state.activeBattle;
-    if (battle) {
-      if (battle.phase !== "dialogue" || !battle.frame || !battle.storyState) return null;
-      const content = getActiveBattleContent(battle).battle;
-      return { storyId: content.storyId, storyState: battle.storyState, frame: battle.frame,
-        look: { sceneId: content.id, cityId: content.cityId ?? landmarks.find((landmark) => landmark.id === content.landmarkId)?.cityId,
-          enemyFigure: characterForBattle(content.id), ...landmarkPhoto(content.landmarkId) } };
     }
     const date = state.activeDate;
     const definition = date && dates.find((item) => item.id === date.dateId);
@@ -132,8 +122,7 @@ export function freeTimeRequests(cityId: string, priority: PreloadPriority): Pre
 
 /**
  * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): while its
- * visit is open, "soon" as it is observed and "idle" while its guide reads; and in a battle, the photos of its questions'
- * reveals (revealImageAssetId) other than its landmark's, "idle".
+ * visit is open, "soon" as it is observed and "idle" while its guide reads.
  */
 export function observationRequests(state: GameState): PreloadRequest[] {
   const paths = (ids: readonly (string | undefined)[], priority: PreloadPriority): PreloadRequest[] => ids.flatMap((id) => {
@@ -142,21 +131,13 @@ export function observationRequests(state: GameState): PreloadRequest[] {
   });
   const tourism = state.activeTourism;
   const landmark = tourism && landmarks.find((item) => item.id === tourism.landmarkId);
-  if (tourism && landmark) return paths(observationPhotoIds(landmark).slice(1), tourism.phase === "exploring" ? "soon" : "idle");
-  if (!state.activeBattle) return [];
-  try {
-    const { battle, quiz } = getActiveBattleContent(state.activeBattle);
-    const own = landmarks.find((item) => item.id === battle.landmarkId)?.imageAssetId;
-    return paths([...new Set(quiz.questions.map((question) => question.revealImageAssetId).filter((id) => id !== own))], "idle");
-  } catch {
-    return [];
-  }
+  return tourism && landmark ? paths(observationPhotoIds(landmark).slice(1), tourism.phase === "exploring" ? "soon" : "idle") : [];
 }
 
 /**
  * What the game state on screen is about to need: a story scene's lines ahead (and, quietly, the free time it ends in);
- * free time's photo cards and the heroine as she stands in this city; a visit's further observation photos and a battle's
- * reveal photos (observationRequests).
+ * free time's photo cards and the heroine as she stands in this city; a visit's further observation photos
+ * (observationRequests).
  */
 export function gameRequests(state: GameState): PreloadRequest[] {
   const scene = sceneRequests(state);

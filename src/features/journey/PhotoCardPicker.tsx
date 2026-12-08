@@ -7,7 +7,6 @@ import { getCardPhotos, getPlacePhoto } from "../../content/place-photo";
 import type { TourismAsset } from "../../content/tourism-schemas";
 import { FitText } from "../../components/FitText";
 import { Icon } from "../../components/icons";
-import { battlePlayed } from "../../domain/conditions";
 import type { GameState } from "../../domain/game";
 import {
   cardKinds, cardScales, lockedCardJa, nearestIndex, photoCardLabel, stepIndex, takesSwipe, type CardArrangement, type CardKinds,
@@ -36,7 +35,7 @@ function centreItem(scroller: HTMLElement, item: HTMLElement, behavior: ScrollBe
 /** Whether one of the place's events has been played (a card names it; the maps' 「行った場所」 reads more: visited-places.ts). */
 function placeVisited(game: GameState, placeId: string): boolean {
   return getCityContent(game.currentCityId).travel.events.some((event) => event.placeId === placeId &&
-    (game.completedEpisodeIds.includes(event.id) || game.playedDateIds.includes(event.id) || battlePlayed(game, event.id) ||
+    (game.completedEpisodeIds.includes(event.id) || game.playedDateIds.includes(event.id) ||
       game.seenSceneIds.includes(event.id)));
 }
 

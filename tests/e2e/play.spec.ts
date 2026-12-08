@@ -161,7 +161,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   // The place shows in the header over the battle (the scene has no label of its own since 2026-11-11), a
   // near miss outside the scene: a tap on it does not read the battle's talk on. The battle's first line is
   // written whole here (reduced motion).
-  const talking = await playUntil(page, (state) => state.activeBattle?.phase === "dialogue");
+  const talking = await playUntil(page, (state) => !!state.activeScene && !state.activeScene.call);
   const battleLine = await line.textContent();
   await ops.tapAt(page, await ops.centerOf(page.getByTestId("journey-context")));
   await expect(line).toHaveText(battleLine!);
@@ -173,7 +173,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   // which would skip the feedback; elsewhere 「英文を確認する」 or 「訳を見る」): it must
   // not act. The page's clock is held, so the two taps count as one double tap
   // however slow the machine.
-  const question = await playUntil(page, (state) => state.activeBattle?.phase === "question" && state.activeBattle.roundIndex === 2);
+  const question = await playUntil(page, (state) => state.activeScene?.call === "question" && state.activeScene.answers?.length === 2);
   const answer = page.getByTestId("answer-C");
   await answer.scrollIntoViewIfNeeded();
   const box = (await answer.boundingBox())!;
@@ -182,24 +182,16 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await expect(page.getByTestId("battle-feedback")).toBeVisible();
   const answered = await readSave(page);
   expect(answered.revision).toBe(question.revision + 1);
-  expect(answered.activeBattle).toMatchObject({ phase: "feedback", roundIndex: question.activeBattle!.roundIndex });
-  expect(answered.activeBattle!.answers).toHaveLength(question.activeBattle!.answers.length + 1);
+  expect(answered.activeScene).toMatchObject({ call: "feedback" });
+  expect(answered.activeScene!.answers).toHaveLength((question.activeScene!.answers?.length ?? 0) + 1);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator("[aria-expanded=true], details[open]")).toHaveCount(0);
   // Taps after the double-tap window act again.
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await page.clock.resume();
-  const result = await playUntil(page, (state) => state.activeBattle?.phase === "result");
-  await expect(page.getByTestId("battle-result")).toBeVisible();
-  // The result heading shows English but is named in Japanese (OutcomeHeading; its unit test pins each word).
-  await expect(page.getByTestId("battle-result").getByRole("heading", { level: 2, name: /^(全問正解|クリア|ナイストライ)$/u })).toBeVisible();
-  // One way on: no button, a tap anywhere on the result takes it (2026-11-29 user decision, as 「ホテルで休みました。」).
-  await expect(page.getByTestId("battle-result").getByRole("button")).toHaveCount(0);
-  expect(result.activeBattle!.answers.length).toBeGreaterThan(0);
-  expect(result.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
-
-  // Nora's scene after the Duomo's battle (「切れた三本目」) comes before free time: its first choice gives her blue pick.
+  // Nora's scene after the Duomo's quiz scene (「切れた三本目」) comes before free time: its first choice gives her blue pick.
   const free = await ops.toFreeTimeThroughScenes(page);
+  expect(free.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
   expect(free.doneSceneIds).toEqual(["duomo_string"]);
   expect(free.inventory.blue_pick).toBe("held");
   const cleared = await ops.openRecords(page);

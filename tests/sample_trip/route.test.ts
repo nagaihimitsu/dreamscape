@@ -1,17 +1,16 @@
 // The sample journey (authoring/templates/sample_trip, development and tests
 // only) played from the title to the city epilogue with the game's real Ink
 // and domain functions, the way the map screen starts each scene: tourism
-// guide → normal battle → date → (optional) encounters and special battles
+// guide → the landmark's quiz scene → date → (optional) encounters and the special quiz scenes
 // B/C → city finale → the epilogue's moment (its reasoning quiz placed there, 2026-11-18) → epilogue (a scene that clears the city). Every step is restored from JSON and checked
-// with validateGameState; the normal battle is repeated the ways a reload or a re-clear repeats it.
+// with validateGameState; the landmark's quiz scene is played again from a reload.
 import { chooseTourismGuide } from "../../src/domain/tourism";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getJourney } from "../../src/content/journeys";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
-import { advanceBattle, answerBattle, battleDialogueStop, chooseBattle, getActiveBattleContent, leaveBattle, selectReasoningClue, startBattle, submitBattleEvidence } from "../../src/domain/battle";
 import {
-  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime, proceedFromTourism,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromTourism,
 } from "../../src/domain/scene";
 import { answerSceneQuiz, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "../../src/domain/scene-quiz";
 import { frameCall } from "../../src/story/runtime";
@@ -23,7 +22,7 @@ const JOURNEY = "sample_trip";
 const CITY = "mihon";
 const TOWER = "mihon_clock_tower";
 const EPISODE = "smp_mihon_main_clock_tower";
-const BATTLE = "smp_mihon_main_clock_tower_battle";
+const QUIZ = "smp_mihon_main_clock_tower_battle";
 const DATE = "smp_mihon_date_tower_square";
 const FINALE = "smp_mihon_finale";
 
@@ -43,7 +42,7 @@ function act(state: GameState, next: (current: GameState) => GameState): GameSta
   return restore(result);
 }
 
-/** Read the guide and open the observation point; then go on (the place's encounters first, then the battle). */
+/** Read the guide and open the observation point; then go on (the place's encounters first, then its quiz scene). */
 function sightsee(state: GameState, clueId?: string): GameState {
   let s = state;
   for (let step = 0; s.activeTourism?.phase === "guide"; step++) {
@@ -55,35 +54,6 @@ function sightsee(state: GameState, clueId?: string): GameState {
   expect(s.activeTourism?.phase).toBe("exploring");
   if (clueId) s = act(s, (current) => discoverClue(current, clueId, current.revision));
   return act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
-}
-
-/** One player step of the active battle: the correct answer or evidence, the first choice of its conversation, else go on. */
-function battleStep(state: GameState): GameState {
-  const active = state.activeBattle!;
-  const { battle, quiz } = getActiveBattleContent(active);
-  if (active.phase === "dialogue" && battleDialogueStop(active) === "choices")
-    return act(state, (current) => chooseBattle(current, active.frame!.choices[0].index, current.revision));
-  if (active.phase === "reasoning") {
-    let s = state;
-    for (const id of battle.reasoning!.correctClueIds)
-      if (!s.activeBattle!.reasoning!.selectedClueIds.includes(id)) s = act(s, (current) => selectReasoningClue(current, id, current.revision));
-    return act(s, (current) => submitBattleEvidence(current, current.revision));
-  }
-  if (active.phase === "question")
-    return act(state, (current) => answerBattle(current, quiz.questions[active.roundIndex].correctOptionId, current.revision));
-  return act(state, (current) => advanceBattle(current, current.revision));
-}
-
-/** Play the active battle to its result, or with `untilLastSave` to the last saved state before the result. */
-function playBattle(state: GameState, untilLastSave = false): GameState {
-  let s = state;
-  for (let step = 0; s.activeBattle?.phase !== "result"; step++) {
-    expect(step, "battle stuck").toBeLessThan(200);
-    const next = battleStep(s);
-    if (untilLastSave && next.activeBattle?.phase === "result") return s;
-    s = next;
-  }
-  return s;
 }
 
 /** Play the active encounter and the ones that follow in the same moment, choosing `optionIds` in turn. */
@@ -180,34 +150,25 @@ describe("sample journey route", () => {
     s = playScene(s);
     expect(s.activeTourism?.phase).toBe("exploring");
     s = act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
-    // Then no encounter waits there now: the battle.
-    expect(s.activeScene).toBeNull();
-    expect(s.activeBattle?.battleId).toBe(BATTLE);
-    const lastSave = playBattle(s, true);
-    s = playBattle(lastSave);
-    expect(s.completedEpisodeIds).toEqual([EPISODE]);
-    // What a reload can repeat changes nothing twice: the final answer again from the save made before the result ...
-    expect(playBattle(restore(lastSave))).toEqual(s);
-    // ... leaving the restored result, also with a second (stale) tap: 「街歩きへ」 meets the gift encounter
-    // (priority +1, after the main part; its when: the bookmark is held), the time settled at the result ...
-    const meeting = act(restore(s), (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(leaveBattleToFreeTime(meeting, s.revision, () => 0)).toBe(meeting);
+    // Then no encounter waits there now: the landmark's quiz scene.
+    expect(s.activeScene).toMatchObject({ sceneId: QUIZ });
+    const quizStart = s;
+    // Its questions, then in the same moment the gift encounter (priority +1, after the main part; its when: the bookmark is held).
+    const meeting = playSceneUntil(s, "smp_mihon_bookmark_gift");
+    expect(meeting.completedEpisodeIds).toEqual([EPISODE]);
+    // What a reload can repeat changes nothing twice: played again from the restored start of the quiz scene.
+    expect(playSceneUntil(restore(quizStart), "smp_mihon_bookmark_gift")).toEqual(meeting);
     expect(meeting.activeScene).toMatchObject({ sceneId: "smp_mihon_bookmark_gift" });
     // The time window settles when the visit's occasion closes, after its +N scenes (stage 3b).
     expect(meeting.travel.activeEvent?.eventId).toBe(EPISODE);
     // The gift, then the bell (looking up from below needs nothing).
     const left = playScene(meeting, "give", "stay_below");
     expect(left.inventory.smp_mihon_three_bookmark).toBe("gifted");
-    const all = ["smp_mihon_bookmark_stall", "smp_mihon_clock_gears", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"];
+    const all = ["smp_mihon_bookmark_stall", "smp_mihon_clock_gears", QUIZ, "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"];
     expect(left.doneSceneIds).toEqual(all);
     expect(left.seenSceneIds).toEqual(all);
     expect(left.itemUses).toEqual({ smp_mihon_three_bookmark: { sceneId: "smp_mihon_bookmark_gift", optionId: "give" } });
-    expect(left).toMatchObject({ activeScene: null, activeBattle: null, activeTourism: null });
-    // ... and clearing the battle again from the map (re-clear), whose result meets no encounter now.
-    const again = playBattle(act(left, (current) => startBattle(current, BATTLE)));
-    const replayed = act(again, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(replayed.activeScene).toBeNull();
-    expect(replayed.battleRecords.find((record) => record.battleId === BATTLE)?.attempts).toBe(2);
+    expect(left).toMatchObject({ activeScene: null, activeTourism: null });
     s = left;
 
     // 2. Date at the tower square.
@@ -223,18 +184,16 @@ describe("sample journey route", () => {
     s = playDate(s);
     expect(s.playedDateIds).toEqual([DATE]);
 
-    // (Optional part) Special battles B and C: first visit opens the place's guide, then the battle.
+    // (Optional part) The special quiz scenes B and C: first visit opens the place's guide, then the quiz scene.
     s = begin(s, "smp_mihon_special_b_market");
     s = sightsee(s);
-    expect(s.activeBattle?.battleId).toBe("smp_mihon_special_b_market");
-    s = playBattle(s);
-    s = act(s, (current) => leaveBattle(current, current.revision));
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_special_b_market");
+    s = playScene(s);
     s = begin(s, "smp_mihon_special_c_library");
     s = sightsee(s);
-    expect(s.activeBattle?.battleId).toBe("smp_mihon_special_c_library");
-    s = playBattle(s);
-    s = act(s, (current) => leaveBattle(current, current.revision));
-    // (Optional part) After the library's battle, a scene's quiz and reasoning quiz (docs/17 stage 2): two questions, the claim
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_special_c_library");
+    s = playSceneUntil(s, "smp_mihon_library_records");
+    // (Optional part) After the library's quiz scene, another scene's quiz and reasoning quiz (docs/17 stage 2): two questions, the claim
     // pressed and the evidence shown between them; the scene ends with its last line (no result screen).
     expect(s.activeScene?.sceneId).toBe("smp_mihon_library_records");
     s = playScene(s);
@@ -248,7 +207,7 @@ describe("sample journey route", () => {
     // The sweets, the finale's own scene (its quiz and reasoning-free questions) and on to the square after it.
     s = playSceneUntil(s, "smp_mihon_after_finale");
     expect(s.travelBudget).toBe(beforeFinale - 20);
-    expect(s.battleRecords.some((record) => record.battleId === "smp_mihon_finale_battle")).toBe(true);
+    expect(s.doneSceneIds).toContain("smp_mihon_finale_battle");
     // The square after the finale: the city is cleared only when its epilogue ends (its # on_done: clear).
     expect(s.completedCityIds).toEqual([]);
     expect(s.activeScene?.sceneId).toBe("smp_mihon_after_finale");

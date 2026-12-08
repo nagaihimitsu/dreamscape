@@ -1,7 +1,7 @@
 // 【任意：特殊戦C】【場所のファイル】見本の図書室（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。見本の図書室と人物は架空。
 // - この1本に、図書室の観光案内と特殊戦C・証拠連結の会話を書く。書き方は朝市の場所のファイル（places/smp_mihon_market.ink）と同じ。
 //   knot の名前＝場面のID。本筋の knot の頭の札は # scene: だけ。1行目は INCLUDE modules.ink、次の行は -> DONE（VAR は書かない）。
-// - 本筋は、カタログ（tourism/catalog.json の guideStoryId、battles/catalog.json の storyId）が「places/smp_mihon_library.<knot>」の住所で指す。
+// - 本筋は、カタログ（tourism/catalog.json の guideStoryId と、観光地の欄の scene:）が「places/smp_mihon_library.<knot>」の住所で指す。
 // - 特殊戦Cを外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE

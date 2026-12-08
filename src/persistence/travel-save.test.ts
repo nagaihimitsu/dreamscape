@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getCityContent } from "../content";
 import { createGame, type GameState } from "../domain/game";
-import { leaveBattleResult } from "../domain/chapter";
-import { leaveBattleResultAndScenes, playBattleToResult } from "../dev/scenario-builders";
+import { isSceneOpen } from "../domain/game-state-schema";
+import { playMomentUntil } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
-import { closeTourism, openTourism, startTourismBattle } from "../domain/tourism";
+import { closeTourism, startTourismScene } from "../domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, getTravelHomeRoutes, sleepAtHotel, waitForTravel } from "../domain/travel-game";
 import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "./index";
 
@@ -17,12 +17,13 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key); }
 }
 
-/** Skip the guide and play the battle; GameApp settles the map event at the result (so does the builder). */
+/**
+ * Skip the guide and play the landmark's quiz scene. The visit's time window settles when its occasion closes: after the
+ * quiz scene and the scenes after it (Nora's after the Duomo; stage 3b).
+ */
 function completeMainEvent(initial: GameState): GameState {
   const explored = readGuide(initial);
-  const result = playBattleToResult(startTourismBattle(explored, explored.revision));
-  // The visit's time window settles when its occasion closes: leaving the result and the scenes after it (Nora's after the Duomo; stage 3b).
-  return leaveBattleResultAndScenes(result);
+  return playMomentUntil(startTourismScene(explored, explored.revision), (current) => !isSceneOpen(current));
 }
 
 describe("travel save and concurrency", () => {
@@ -98,8 +99,7 @@ describe("travel save and concurrency", () => {
     const storage = new MemoryStorage();
     const initial = createGame();
     const tourist = beginTravelEvent(initial, "milano_duomo_episode", "walk", initial.revision);
-    const result = completeMainEvent(tourist);
-    const menu = leaveBattleResult(result, result.revision);
+    const menu = completeMainEvent(tourist);
     expect(getTravelEventAvailability(menu, "milano_san_satiro_date_01", "walk").available).toBe(true);
     const date = beginTravelEvent(menu, "milano_san_satiro_date_01", "walk", menu.revision, () => 1);
     expect(date.activeDate?.dateId).toBe("milano_san_satiro_date_01");
@@ -205,25 +205,8 @@ describe("travel save and concurrency", () => {
     expect(second.travel.minute).toBe(firstEnd);
     expect(second.travel.activeEvent!.endMinute).toBeGreaterThan(firstEnd);
     const guided = readGuide(second);
-    const battle = startTourismBattle(guided, guided.revision);
-    expect(battle.activeBattle?.battleId).toBe("milano_duomo_01");
-    expect(battle.travel.activeEvent?.eventId).toBe("milano_duomo_episode");
-  });
-
-  it("returns from observation to the same battle without consuming time or restarting the fight", () => {
-    const initial = createGame();
-    let state = beginTravelEvent(initial, "milano_duomo_episode", "walk", initial.revision);
-    state = readGuide(state);
-    state = startTourismBattle(state, state.revision);
-    const before = state;
-    const observing = finishTravelEventIfComplete(before, openTourism(before, "duomo_milano"));
-    expect(observing.activeTourism?.landmarkId).toBe("duomo_milano");
-    expect(observing.activeBattle?.runId).toBe(before.activeBattle?.runId);
-    expect(observing.travel).toEqual(before.travel);
-    const resumed = finishTravelEventIfComplete(observing, startTourismBattle(observing, observing.revision));
-    expect(resumed.activeTourism).toBeNull();
-    expect(resumed.activeBattle?.runId).toBe(before.activeBattle?.runId);
-    expect(resumed.travel).toEqual(before.travel);
-    expect(resumed.travelBudget).toBe(before.travelBudget);
+    const quiz = startTourismScene(guided, guided.revision);
+    expect(quiz.activeScene?.sceneId).toBe("milano_duomo_01");
+    expect(quiz.travel.activeEvent?.eventId).toBe("milano_duomo_episode");
   });
 });

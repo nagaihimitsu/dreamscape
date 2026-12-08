@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { playBattleToResult } from "../dev/scenario-builders";
+import { finishEpisode } from "../dev/scenario-builders";
 import { createGame, type GameState } from "../domain/game";
-import { startEpisode } from "../domain/chapter";
-import { startTourismBattle } from "../domain/tourism";
+import { getCurrentEpisode } from "../domain/chapter";
 import { loadGame, saveGame, SAVE_KEY, type StorageLike } from "./index";
 
 class MemoryStorage implements StorageLike {
@@ -11,10 +10,11 @@ class MemoryStorage implements StorageLike {
   setItem(key: string, value: string) { this.values.set(key, value); }
 }
 
+/** The first episode played through (its landmark's quiz scene included). */
 function currentResult(): GameState {
-  let state = startEpisode(createGame());
-  state = playBattleToResult(startTourismBattle(state, state.revision));
-  expect(state.activeBattle?.phase).toBe("result");
+  const start = createGame();
+  const state = finishEpisode(start, getCurrentEpisode(start).id);
+  expect(state.completedEpisodeIds.length).toBeGreaterThan(0);
   return state;
 }
 

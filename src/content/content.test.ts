@@ -9,7 +9,7 @@ import { MIRROR_DIRECTORY } from "../../scripts/content-layout";
 import { listFiles } from "../../scripts/content-sources";
 import dateData from "./generated/content/romance/date_catalog.json";
 import { INSERTED_KINDS } from "./scene-schemas";
-import { battleCatalogSchema, citySchema, dateCatalogSchema } from "./schemas";
+import { citySchema, dateCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
@@ -191,13 +191,6 @@ describe("content build acceptance", () => {
     await writeFile(file, JSON.stringify(data));
     await expect(buildContent(fixture, false)).rejects.toThrow("Missing character image: heroine/assets/missing.png");
   });
-  it("rejects an unknown battle in the artwork assignment", async () => {
-    const file = path.join(fixture, "content/presentation/characters.json");
-    const data = JSON.parse(await readFile(file, "utf8"));
-    data.battleCharacters = { missing_battle: "enemy" };
-    await writeFile(file, JSON.stringify(data));
-    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown battle ID in character assignment: missing_battle");
-  });
   it("rejects registered missing costume art without requiring unregistered expressions", async () => {
     const file = path.join(fixture, "content/presentation/characters.json");
     const data = JSON.parse(await readFile(file, "utf8"));
@@ -319,7 +312,6 @@ describe("content build acceptance", () => {
     expect(Object.keys(generated).sort()).toEqual(
       [...new Set([
         ...dates.map((date) => date.storyId),
-        ...battleCatalogSchema.parse(await mirror("battles/catalog.json")).battles.map((battle) => battle.storyId),
         ...result.scenes.scenes.filter((scene) => INSERTED_KINDS.includes(scene.kind)).map((scene) => scene.story.knot!),
         ...tourismCatalogSchema.parse(await mirror("tourism/catalog.json")).landmarks.flatMap((landmark) => landmark.guideStoryId ? [landmark.guideStoryId] : []),
       ].map((address) => sceneFile(result, address)))].sort(),

@@ -156,7 +156,6 @@ export function getDateAvailability(
     };
   if (
     state.activeDate ||
-    state.activeBattle ||
     state.activeTourism ||
     state.activeScene
   )

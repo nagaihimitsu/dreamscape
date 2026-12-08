@@ -23,7 +23,7 @@ export const noteName = (pages: readonly NoteTab[]): string => (pages.length ===
  * 「ノート」 (≡メニュー; 2026-11-20 user decisions): what the journey taught, on the pages the journey has (`pages`), chosen
  * at its top: 「旅のことば」 (the words of the country learned on this device, LocalWords) and 「旅の図鑑」 (GlossaryPage);
  * (英語ノート went with the Japanese-only quizzes: docs/16 stage 4b); 「手がかり帳」 (ClueBookPage, `clueBook`) while a sightseeing
- * guide or a battle offers it (2026-11-29 user decision: the clue book is one with the note), in its own taller frame,
+ * guide or a scene's reasoning quiz offers it (2026-11-29 user decision: the clue book is one with the note), in its own taller frame,
  * the place over the title. A page with something the player has not opened it on has
  * a dot (`newPages`). A note of one page has no buttons and that page's name. The page shown is GameApp's (`tab`).
  * Opened under the finger from the menu's panel, it takes no press for a moment (settlePresses); a dialog for viewing, a

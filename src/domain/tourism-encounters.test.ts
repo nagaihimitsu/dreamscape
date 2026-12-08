@@ -3,15 +3,14 @@ import { createGame, type GameState } from "./game";
 import { openTourism } from "./tourism";
 import { advanceScene, chooseScene, landmarkOfScene, sceneVisitSlot, insertedScenes, continueAfterScene, sceneCanFinish, finishScene, getObservationSceneAvailability, proceedFromTourism, startObservationScene } from "./scene";
 
-const battleRecord = (battleId: string) => ({ battleId, attempts: 1, firstScore: 0, bestScore: 0, lastScore: 0 });
+const quizScenes = ["milano_galleria_01", "milano_la_scala_b01", "milano_brera_c01"];
 
 function visit(landmarkId: string): GameState {
   const state = { ...createGame(), visitedLandmarkIds: [landmarkId],
     completedEpisodeIds: ["milano_duomo_episode", "milano_galleria_episode", "milano_last_supper_episode", "milano_castello_episode"],
-    battleRecords: ["milano_galleria_01", "milano_la_scala_b01", "milano_brera_c01"].map(battleRecord),
     inventory: { blue_pick: "held" as const, galleria_ticket: "held" as const },
-    // The wish done: its ticket talk follows it.
-    doneSceneIds: ["galleria_fortune"], seenSceneIds: ["galleria_fortune"],
+    // The quiz scenes played (the Galleria's, the specials B and C) and the wish done: its ticket talk follows it.
+    doneSceneIds: [...quizScenes, "galleria_fortune"], seenSceneIds: [...quizScenes, "galleria_fortune"],
   };
   const result = openTourism(state, landmarkId);
   expect(result.activeTourism?.phase).toBe("exploring");

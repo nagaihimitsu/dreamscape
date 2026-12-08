@@ -14,9 +14,9 @@
 //   :::
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
-// (`enemyNameJa` → `enemy_name`, `requiredEpisodeIds` → `required_episodes`). What the place tells is not written:
-// the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the scene of a landmark (its guide), a
-// battle or a date: the knot right below the block (only blank lines, comments and other blocks between) with the
+// (`nameJa` → `name`, `requiredEpisodeIds` → `required_episodes`). What the place tells is not written:
+// the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the scene of a landmark (its guide) or a
+// date: the knot right below the block (only blank lines, comments and other blocks between) with the
 // matching `# scene:`.
 
 import { isDeepStrictEqual } from "node:util";
@@ -72,12 +72,6 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     name: "clue", catalog: "tourism/catalog.json", list: "clues",
     fields: [t("landmarkId"), t("kind"), t("imageAssetId"), t("titleJa"), t("descriptionJa")],
     dataKeys: ["factId", "relatedQuestionIds", "region", "sources"],
-  },
-  {
-    name: "battle", catalog: "battles/catalog.json", list: "battles", scene: { key: "storyId", kind: "battle" },
-    fields: [t("titleJa"), t("descriptionJa"), f("landmarkId", "text", null), t("scope"), t("cityId"), t("enemyNameJa"), t("enemyTitleJa"),
-      t("enemyDescriptionJa"), t("enemyQuoteJa"), t("storyId"), t("quizId"), t("format"), t("backgroundId"), t("portrait")],
-    dataKeys: ["reasoning"],
   },
   {
     name: "episode", catalog: "progression/journey.json", list: "episodes", cityKey: "cityId",

@@ -16,7 +16,7 @@ import { WornCostumeContext } from "../components/worn-costume";
 import { JapaneseTapContext } from "../components/japanese-tap";
 import { getPlayerDeparture, isJourneyComplete } from "../domain/city-travel";
 import { closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
-import { resultExitLabel, screenFor } from "../domain/screen";
+import { screenFor } from "../domain/screen";
 import {
   advanceDate,
   chooseDate,
@@ -67,28 +67,16 @@ import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { advanceScene, chooseScene, finishScene, proceedFromTourism, continueAfterScene, leaveBattleToFreeTime } from "../domain/scene";
+import { advanceScene, chooseScene, finishScene, proceedFromTourism, continueAfterScene } from "../domain/scene";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
-import {
-  getBattleResultExits,
-  getNextEpisode,
-} from "../domain/chapter";
 import "../features/journey/journey.css";
 import {
   advanceTourismGuide,
   discoverClue,
   replayTourismGuide,
 } from "../domain/tourism";
-import {
-  advanceBattle,
-  answerBattle,
-  pressBattleClaim,
-  submitBattleEvidence,
-  battleChoiceDisplay,
-  chooseBattle,
-} from "../domain/battle";
 
 import { browserStorage, type AppProps, type SaveSlots } from "./app-storage";
 import { SaveSlotList } from "../features/journey/SaveSlots";
@@ -195,7 +183,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, SceneScreen } = screenViews();
+  const { RomanceScene, TourismScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -435,7 +423,7 @@ export function GameApp({
     setShownChange(null);
     photos.clear();
     // A load replaces the screen under the finger like a scene start, also when the same scene
-    // comes back (a date, battle or encounter is a new instance: sceneEpoch): the second tap of a
+    // comes back (a date or encounter is a new instance: sceneEpoch): the second tap of a
     // double tap on 「ロード」 or 「ロードする」 must not read the restored line on.
     holdTaps();
     setSceneEpoch((epoch) => epoch + 1);
@@ -485,8 +473,7 @@ export function GameApp({
   const conversationActive = !!(
     active ||
     game?.activeScene ||
-    game?.activeTourism?.phase === "guide" ||
-    (!game?.activeTourism && game?.activeBattle?.phase === "dialogue")
+    game?.activeTourism?.phase === "guide"
   );
   // 「写真の札」 and the print of a photo shown large (usePhotoNotice.ts).
   const photos = usePhotoNotice({ game, lineFrame, covered: momentCovers, conversation: conversationActive, replaced: replacedGame });
@@ -498,19 +485,15 @@ export function GameApp({
   // item on the next line keeps its card); the notices wait for it too.
   const lineItemOutId = lineFrameOnScreen(game)?.itemOut?.itemId;
   const itemOutLeave = useItemShowLeave(lineItemOutId, game?.inventory, replacedGame);
-  const mobilePlayActive = !!(
-    conversationActive || (!game?.activeTourism && game?.activeBattle)
-  );
+  const mobilePlayActive = conversationActive;
   const mobileObservationActive = game?.activeTourism?.phase === "exploring";
   const idle =
     game &&
     !game.activeDate &&
     !game.activeScene &&
-    !game.activeBattle &&
     !game.activeTourism;
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
-  const nextEpisode = game ? getNextEpisode(game) : null;
   const frame = active?.frame;
   // What the mini-games are given, in the story and in ミニゲーム集 (useMiniGameEnvironment.tsx).
   const miniGames = useMiniGameEnvironment({ game, auto: displaySettings.value.miniGameAuto, reduceMotion: displaySettings.value.reduceMotion,
@@ -562,7 +545,7 @@ export function GameApp({
   const currentDate = dates.find((date) => date.id === active?.dateId);
   // What the story scene on screen is, its photo and background (scene-on-screen.ts).
   const scene = sceneOnScreen(game, !!moments.packingScene);
-  const { encounter, reasoningRule, currentLandmarkId } = scene;
+  const { encounter } = scene;
   const currentCity = game ? getCityContent(game.currentCityId) : undefined;
   // Before the trip starts, the heading names the selected journey's first city.
   const editionCityName = currentCity?.city.nameJa ?? getJourney(journeyId)?.cities[0].nameJa;
@@ -570,7 +553,6 @@ export function GameApp({
     ? currentCity!.travel.places.find((place) => place.id === game.travel.currentPlaceId)
     : undefined;
   const departure = game ? getPlayerDeparture(game) : undefined;
-  const resultExits = game ? getBattleResultExits(game) : { leave: false };
   /** 「服」's or the shop's change of clothes (outfits.ts wearOutfit): in free time only, with a short sound once she has changed. */
   function wear(outfitId: string | null): boolean {
     const changed = commit((state) => wearOutfit(state, outfitId, state.revision));
@@ -633,7 +615,7 @@ export function GameApp({
         onReturnToFreeTime={debugMarks && canReturnToFreeTime(freeTimeReturn.current, game, journeyId, debugOn) ? () => setConfirmReturn(true) : undefined}
         onDebugBudget={debugMarks && !isDebug ? () => setDebugBudget(true) : undefined}
       />}
-      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} reasoning={!!reasoningRule} landmarkId={currentLandmarkId} />}
+      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} />}
       {/* A tap on main's own margin beside a narrow story scene reads on (scene-tap.ts). The screens' 手がかり帳 buttons
           read their marks from NotebookCueContext. */}
       <NotebookCueContext.Provider value={notebookCue}>
@@ -720,43 +702,9 @@ export function GameApp({
               commit((state) => discoverClue(state, id, game.revision))
             }
             onNotebook={note.openClues}
-            onBattle={() =>
+            onProceed={() =>
               commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))
             }
-          />
-        ) : game.activeBattle ? (
-          <BattleScreen
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={`${game.activeBattle.runId}-${sceneEpoch}`}
-            reduceMotion={displaySettings.value.reduceMotion}
-            introHeld={moments.titleHolding}
-            game={game}
-            speed={speed}
-            onNotebook={
-              cluesOffered ? note.openClues : undefined
-            }
-            onAdvance={() =>
-              commit((state) => advanceBattle(state, game.revision))
-            }
-            choices={shownSceneChoices(game.activeBattle.phase === "dialogue" ? game.activeBattle.frame?.choices.filter((choice) => !choice.call) ?? [] : [],
-              (index) => battleChoiceDisplay(game, index))}
-            onChoose={(index) => commit((state) => chooseBattle(state, index, game.revision, nextRomanceRoll))}
-            onAnswer={(id) =>
-              commit((state) => answerBattle(state, id, game.revision))
-            }
-            onPress={() =>
-              commit((state) => pressBattleClaim(state, game.revision))
-            }
-            onSubmitEvidence={() =>
-              commit((state) => submitBattleEvidence(state, game.revision))
-            }
-            onNextEpisode={undefined}
-            nextIsFinale={nextEpisode?.kind === "city_finale"}
-            leaveLabel={resultExitLabel(game)}
-            onLeave={resultExits.leave ? () => {
-              commit((state) => leaveBattleToFreeTime(state, game.revision, nextRomanceRoll));
-            } : undefined}
           />
         ) : active && frame ? (
           <RomanceScene
@@ -855,7 +803,7 @@ export function GameApp({
       {note.tab && game && note.pages.length > 0 && <NoteDialog pages={note.pages} tab={note.tab} onTab={note.openPage}
         learnedWords={learnedWords.learned}
         glossary={note.glossary && { ...note.glossary, revealAll: debugMarks }}
-        clueBook={cluesOffered ? sceneClueBook(game, scene, commit, note.close) : undefined}
+        clueBook={cluesOffered ? sceneClueBook(game, scene, commit) : undefined}
         newPages={note.newPages} onClose={note.close} />}
       <SaveLoadDialogs saveLoad={saveLoad} session={session} saves={saves} storage={storage} journeyId={journeyId} isDebug={isDebug}
         onSwitchJourney={onSwitchJourney} displaySettings={displaySettings} offline={offline} oldDataStorage={oldDataStorage} loadSavedGame={loadSavedGame} />
@@ -868,7 +816,7 @@ export function GameApp({
         <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
       </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeScene || game.activeBattle || game.activeTourism ? null : {
+        names={active || game.activeScene || game.activeTourism ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());

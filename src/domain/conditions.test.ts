@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { dates, episodes, progression } from "../content";
 import { LEAF_KINDS, type Condition, type Leaf } from "../content/condition-schemas";
-import { battlePlayed, canConfessSuccessfully, completedDateCount, meets } from "./conditions";
+import { canConfessSuccessfully, completedDateCount, meets } from "./conditions";
 import { createGame, getDateAvailability, type GameState } from "./game";
 import { sleepAtHotel } from "./travel-game";
 
 const base = createGame();
 const at = (minute: number): GameState => ({ ...base, travel: { ...base.travel, minute } });
-const record = (battleId: string, attempts = 1): GameState["battleRecords"][number] =>
-  ({ battleId, attempts, firstScore: 0, bestScore: 0, lastScore: 0 });
 /** The new game's city: its ordinary dates, and a state where its episodes are done (an ordinary date opens). */
 const ordinaryHere = dates.filter((date) => date.kind === "normal" && date.chapterId === base.currentCityId).map((date) => date.id);
 const datesOpen: GameState = { ...base,
@@ -26,8 +24,6 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
       { ...base, completedEpisodeIds: episodes.filter((episode) => episode.cityId !== city).map((episode) => episode.id) }];
   })(),
   cityCompleted: [{ cityCompleted: "c1" }, { ...base, completedCityIds: ["c1"] }, base],
-  // A saved record always has an attempt; a record of another battle does not count.
-  battlePlayed: [{ battlePlayed: "b1" }, { ...base, battleRecords: [record("b1")] }, { ...base, battleRecords: [record("b2")] }],
   landmarkVisited: [{ landmarkVisited: "l1" }, { ...base, visitedLandmarkIds: ["l1"] }, base],
   guideRead: [{ guideRead: "l1" }, { ...base, completedGuideIds: ["l1"] }, { ...base, visitedLandmarkIds: ["l1"] }],
   sceneDone: [{ sceneDone: "x1" }, { ...base, doneSceneIds: ["x1"], seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x1"] }],
@@ -191,10 +187,7 @@ describe("meets", () => {
     expect(meets({ ...base, completedEpisodeIds: own.slice(1) }, { episodesCompleted: { city, atLeast: own.length } })).toBe(false);
   });
 
-  it("counts a lost battle as played and an item ever obtained whatever its status", () => {
-    expect(battlePlayed({ ...base, battleRecords: [record("b1", 2)] }, "b1")).toBe(true);
-    expect(battlePlayed({ ...base, battleRecords: [record("b1", 2)] }, "b2")).toBe(false);
-    expect(battlePlayed({ ...base, battleRecords: [record("b1", 0)] }, "b1")).toBe(false);
+  it("counts an item ever obtained whatever its status", () => {
     for (const status of ["held", "gifted", "used", "left_behind"] as const)
       expect(meets({ ...base, inventory: { i1: status } }, { item: { id: "i1", is: "obtained" } })).toBe(true);
     expect(meets(base, { item: { id: "i1", is: "obtained" } })).toBe(false);

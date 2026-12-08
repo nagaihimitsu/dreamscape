@@ -27,7 +27,7 @@ import "./conversation-choices.css";
 // tools (ConversationScene), the line in the window (ConversationLine), the choices above it (ConversationChoices) and
 // the window's 「→」 (NextButton). A date, a guide, an arrival, an epilogue or a tour
 // leg, an encounter and a quiz's talk (with its questions and their explanations) are the whole scene; a quiz's
-// reasoning and its result keep a layout of their own (BattleScreen, battle.css).
+// reasoning keeps a layout of its own (SceneScreen, battle.css).
 
 /** The 「→」 that goes on at a part's end: its words for screen readers alone (2026-11-27 user decision: no words). */
 export function NextButton({ testId, label, disabled, onPress }: { testId: string; label: string; disabled?: boolean; onPress: () => void }) {

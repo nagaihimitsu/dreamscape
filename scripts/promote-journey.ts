@@ -37,7 +37,7 @@ const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string
   ...prefix(cityIds, through).map((id) => `${layer}/${cityDataPath(id)}`)];
 /** Catalogs that receive generated definitions, addressed by kind (not by position). */
 const fragmentKinds = {
-  journey: "progression/journey.json", battles: "battles/catalog.json", dates: "romance/date_catalog.json",
+  journey: "progression/journey.json", dates: "romance/date_catalog.json",
   tourism: "tourism/catalog.json", effects: "romance/effect_catalog.json", presentation: "romance/presentation.json",
 } as const satisfies Record<string, MergedKind>;
 type FragmentName = keyof typeof fragmentKinds;

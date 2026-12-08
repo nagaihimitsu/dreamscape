@@ -54,7 +54,7 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
     const finalePlaceId = finalePlaceIds[travel.cityId] ?? travel.events.find((event) => event.id === finale.eventId)?.placeId;
     return { cityId: travel.cityId,
       // IDs come from the registered main-event namespace, excluding a later
-      // finale or special battle even when it shares an attraction.
+      // finale or special quiz scene (B, C) even when it shares an attraction.
       main: travel.events.filter((event) => event.category === "main" && event.id.startsWith(`${head}_main_`) &&
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
         eventId: event.id, landmarkId: event.placeId, sceneId: `${event.id}_battle`,

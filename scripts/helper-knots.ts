@@ -1,0 +1,49 @@
+import { storyFrom } from "./ink-story";
+import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
+import { condWalk } from "./scene-conditions";
+import { bindItemReader } from "../src/story/items";
+import { bindMemoryReader } from "../src/story/memory";
+
+/**
+ * A reasoning quiz's helper knot (<scene>_claim, <scene>_press; docs/17 stage 2) read on its own, as the clue book reads it
+ * (src/story/runtime.ts readStoryKnotLines): from the knot to its `->->`, for each cond assignment of condWalk, a wrong and a right quiz result,
+ * each value of the name in Latin letters the story reads (latinNameValues), and no memory and every memory held (has_memory;
+ * has_item_status reads no item held, as the scene walk reads them).
+ * Stops the build when the read reaches a choice (its own or one in a knot it calls, a quiz's or the reasoning's call included)
+ * or an error, which would leave the clue book without its text.
+ */
+export function checkHelperKnot(compiled: string, knot: string, conds: readonly string[],
+  known: { memoryIds: readonly string[]; itemIds: readonly string[] }): void {
+  const memorySets = known.memoryIds.length ? [[], known.memoryIds] : [[]];
+  const { assignments } = condWalk(conds);
+  for (const memories of memorySets) {
+    // One story per memory set (its reader is bound once); reset for each read.
+    const story = storyFrom(compiled);
+    let assignment: Record<string, boolean> = {};
+    let ended = false;
+    story.onError = (message) => {
+      if (!/tunnel onwards/u.test(message)) throw new Error(`The helper knot ${knot}, read on its own as the clue book reads it, stops with an error: ${message}`);
+      ended = true;
+    };
+    bindMemoryReader(story, memories, known.memoryIds);
+    bindItemReader(story, {}, known.itemIds);
+    story.BindExternalFunction("cond", (text: unknown) => assignment[String(text)] ?? false, true);
+    // Representative quiz results only: a wrong answer with no score, a right one with every point.
+    for (const current of assignments) for (const [correct, score] of [[false, 0], [true, 3]] as const) for (const latin of latinNameValues(compiled)) {
+      story.ResetState();
+      assignment = current;
+      ended = false;
+      for (const [name, value] of Object.entries({ player_name: "検証主人公", player_name_latin: latin, heroine_name: "検証ヒロイン",
+        player_address: "検証主人公さん", quiz_correct: correct, answer_correct: correct, quiz_score: score, battle_score: score }))
+        if (story.variablesState.GlobalVariableExistsWithName(name)) story.variablesState.$(name, value);
+      story.ChoosePathString(knot);
+      for (let lines = 0; story.canContinue && !ended; lines++) {
+        checkLinesWithoutChoice(lines);
+        story.Continue();
+      }
+      if (story.currentChoices.length)
+        throw new Error(`The helper knot ${knot} reaches a choice ("${story.currentChoices[0].text.trim()}"), read on its own as the clue book reads it: ` +
+          `write the choices in the scene's flow, not in its claim or press (nor in a knot they call)`);
+    }
+  }
+}

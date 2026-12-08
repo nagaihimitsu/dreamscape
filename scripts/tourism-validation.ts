@@ -1,5 +1,4 @@
 import { storyFrom } from "./ink-story";
-import type { QuizDefinition } from "../src/content/schemas";
 import { hasObservation, observationPhotoIds, type LandmarkDefinition, type TourismCatalog } from "../src/content/tourism-schemas";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { forEachCondAssignment } from "./scene-conditions";
@@ -35,7 +34,6 @@ export function validateTourism(
   catalog: TourismCatalog,
   cityId: string,
   plannedLandmarkIds: string[],
-  quizzes: Record<string, QuizDefinition>,
   stories: Record<string, string>,
   context: TagContext,
   observeForStory?: (storyId: string) => DialogueObserver,
@@ -143,21 +141,9 @@ export function validateTourism(
         `（imageAssetId と observationImageAssetIds）のどれかにしてください` +
         `（A clue's photo is one of its landmark's observation photos: ${clue.id}/${clue.imageAssetId}）`);
     // An empty list is an observation-only clue and needs no check. A listed
-    // question must belong to a quiz of the clue's own landmark, to the
-    // city finale of the landmark's city (it has no landmark; its clue book
-    // reads the whole city's clues, and a reasoning finale uses them as case evidence),
-    // or to the quiz of a scene of the city (docs/17 stage 2c-1).
+    // question must belong to the quiz of a scene of the city (docs/17 stage 2c-1).
     for (const questionId of clue.relatedQuestionIds) {
-      if (
-        !sceneQuestionIds.has(questionId) &&
-        !Object.values(quizzes).some(
-          (quiz) =>
-            (quiz.landmarkId === clue.landmarkId ||
-              (quiz.scope === "city_finale" && quiz.cityId === landmark.cityId)) &&
-            quiz.questions.some((question) => question.id === questionId),
-        )
-      )
-        throw new Error(`Unknown related tourism question: ${questionId}`);
+      if (!sceneQuestionIds.has(questionId)) throw new Error(`Unknown related tourism question: ${questionId}`);
     }
   }
   return guideCount;

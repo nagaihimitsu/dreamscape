@@ -13,7 +13,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
  * | `started <scene>` (the scene on screen or seen; docs/17 stage 2c-3b, for the epilogue's `epilogue_started`) | `sceneStarted` |
  * | `visited <landmark>` / `guide <landmark>` | `landmarkVisited` / `guideRead` |
- * | `battle <battle>` / `episode <episode>` / `city <city>` | `battlePlayed` / `episodeCompleted` / `cityCompleted` |
+ * | `episode <episode>` / `city <city>` | `episodeCompleted` / `cityCompleted` |
  * | `episodes <city> >= 1` | `episodesCompleted` |
  * | `date <date>` | `datePlayed` |
  * | `time day` / `time night` | `time` |
@@ -68,7 +68,6 @@ function leafOf(words: string[]): Condition {
     case "started": return { sceneStarted: one("started <scene>") };
     case "visited": return { landmarkVisited: one("visited <landmark>") };
     case "guide": return { guideRead: one("guide <landmark>") };
-    case "battle": return { battlePlayed: one("battle <battle>") };
     case "episode": return { episodeCompleted: one("episode <episode>") };
     case "city": return { cityCompleted: one("city <city>") };
     case "date": return { datePlayed: one("date <date>") };
@@ -145,7 +144,7 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 }
 
 const NAMED: Record<string, string> = {
-  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
+  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited", guideRead: "guide",
   episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",

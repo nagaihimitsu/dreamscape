@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { effects, scenes } from "../content";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
-import { getBattleAvailability, startBattle } from "./battle";
-import { clearCity, playBattleToResult, withEpilogueRead } from "../dev/scenario-builders";
+import { clearCity, playMomentUntil, withEpilogueRead } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
 import { departToNextCity, getNextCity } from "./city-travel";
-import { getEpisodeAvailability, leaveBattleResult, startEpisode } from "./chapter";
+import { getEpisodeAvailability, startEpisode } from "./chapter";
 import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromTourism } from "./scene";
 import { meetScene } from "../../tests/fixtures/scene-moment";
 import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
 import { createGame, getDateAvailability, startDate, validateGameState, type GameState } from "./game";
+import { isSceneOpen } from "./game-state-schema";
 import { installTestCity } from "../dev/test-cities";
 import { encounters } from "../content/encounters";
 import { itemUsableIn } from "./item-cities";
 import { choiceDisplay } from "./scene-effects";
-import { closeTourism, openTourism, startTourismBattle } from "./tourism";
+import { closeTourism, openTourism, startTourismScene } from "./tourism";
 import { beginTravelEvent, waitForTravel } from "./travel-game";
 
 class MemoryStorage implements StorageLike {
@@ -23,11 +23,8 @@ class MemoryStorage implements StorageLike {
   setItem(key: string, value: string) { this.values.set(key, value); }
 }
 
-/** Complete real Ink/quiz/reasoning logic, including the saved travel reservation, and leave the result as its screen does. */
-function finishBattle(initial: GameState): GameState {
-  const state = playBattleToResult(initial);
-  return leaveBattleResult(state, state.revision);
-}
+/** Play the open moment through (real Ink, quiz and reasoning logic, the saved travel reservation included), back to free time. */
+const finishMoment = (initial: GameState): GameState => playMomentUntil(initial, (current) => !isSceneOpen(current));
 
 /** Milan cleared and its epilogue read: a city is left only after its epilogue. */
 const finishMilan = () => withEpilogueRead(clearCity(createGame()));
@@ -42,7 +39,7 @@ function playScene(initial: GameState, sceneId: string, optionId: string): GameS
     state = choice ? chooseScene(state, choice.index, state.revision)
       : sceneCanFinish(state) ? continueAfterScene(state, finishScene(state, state.revision), () => 0) : advanceScene(state, state.revision);
   }
-  // Met while observing, it returns to the observation (closed here); after a battle (Nora, Tino), its moment went on.
+  // Met while observing, it returns to the observation (closed here); after a quiz scene (Nora, Tino), its moment went on.
   return state.activeTourism ? closeTourism(state, state.revision) : state;
 }
 
@@ -92,9 +89,6 @@ describe("two registered cities through the real game runtime", () => {
     const activeMilanDate = startDate(before, "milano_cafe_01", () => 0);
     expect(activeMilanDate.activeDate).not.toBeNull();
     expect(departToNextCity(activeMilanDate, activeMilanDate.revision)).toBe(activeMilanDate);
-    const activeMilanBattle = startBattle(before, "milano_duomo_01");
-    expect(activeMilanBattle.activeBattle).not.toBeNull();
-    expect(departToNextCity(activeMilanBattle, activeMilanBattle.revision)).toBe(activeMilanBattle);
     const activeMilanTourism = openTourism(before, "duomo_milano");
     expect(activeMilanTourism.activeTourism).not.toBeNull();
     expect(departToNextCity(activeMilanTourism, activeMilanTourism.revision)).toBe(activeMilanTourism);
@@ -112,7 +106,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(after.inventory.blue_pick).toBe("left_behind");
     expect(after.doneSceneIds).toContain("duomo_string");
     expect(after.seenSceneIds).toEqual(before.seenSceneIds);
-    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "tour", "completedTourIds"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "playedDateIds", "tour", "completedTourIds"] as const)
       expect(after[field], field).toEqual(before[field]);
     expect(departToNextCity(after, before.revision)).toBe(after);
     expect(getNextCity(after)).toBeUndefined();
@@ -128,10 +122,8 @@ describe("two registered cities through the real game runtime", () => {
     expect(loaded).toEqual({ status: "loaded", state: after });
 
     expect(getEpisodeAvailability(after, "milano_duomo_episode").available).toBe(false);
-    expect(getBattleAvailability(after, "milano_duomo_01").available).toBe(false);
     expect(getDateAvailability(after, "milano_cafe_01").available).toBe(false);
     expect(startEpisode(after, "milano_duomo_episode")).toBe(after);
-    expect(startBattle(after, "milano_duomo_01")).toBe(after);
     expect(startDate(after, "milano_cafe_01", () => 0)).toBe(after);
     expect(getEpisodeAvailability(after, "test_finale").available).toBe(false);
     const date = beginTravelEvent(after, "test_date", "walk", after.revision, () => 0);
@@ -166,23 +158,23 @@ describe("two registered cities through the real game runtime", () => {
     expect(cityState.inventory.blue_pick).toBe("left_behind");
     expect(cityState.activeTourism?.landmarkId).toBe("test_landmark");
     expect(validateGameState(cityState)).toEqual(cityState);
-    cityState = finishBattle(startTourismBattle(cityState, cityState.revision));
+    cityState = finishMoment(startTourismScene(cityState, cityState.revision));
     expect(cityState.completedEpisodeIds).toContain("test_episode");
     expect(getEpisodeAvailability(cityState, "test_finale").available).toBe(false);
-    // Both special battles (B and C, copied from Milan) open the finale, each at its own landmark.
-    for (const [index, battleId] of ["test_special_b", "test_special_c"].entries()) {
-      cityState = beginTravelEvent(cityState, battleId, "walk", cityState.revision);
-      expect(cityState.activeTourism?.landmarkId).toBe(`${battleId}_landmark`);
+    // Both specials (the reasoning quizzes B and C, copied from Milan) open the finale, each its landmark's quiz scene.
+    for (const [index, sceneId] of ["test_special_b", "test_special_c"].entries()) {
+      cityState = beginTravelEvent(cityState, sceneId, "walk", cityState.revision);
+      expect(cityState.activeTourism?.landmarkId).toBe(`${sceneId}_landmark`);
       cityState = readGuide(cityState);
-      cityState = startTourismBattle(cityState, cityState.revision);
-      expect(cityState.activeBattle?.battleId).toBe(battleId);
-      cityState = finishBattle(cityState);
-      expect(cityState.battleRecords.some((record) => record.battleId === battleId)).toBe(true);
+      cityState = startTourismScene(cityState, cityState.revision);
+      expect(cityState.activeScene?.sceneId).toBe(sceneId);
+      cityState = finishMoment(cityState);
+      expect(cityState.doneSceneIds).toContain(sceneId);
       expect(getEpisodeAvailability(cityState, "test_finale").available).toBe(index === 1);
     }
     cityState = beginTravelEvent(cityState, "test_finale", "walk", cityState.revision);
-    expect(cityState.activeBattle?.battleId).toBe("test_final_battle");
-    cityState = finishBattle(cityState);
+    expect(cityState.activeScene?.sceneId).toBe("test_final_battle");
+    cityState = finishMoment(cityState);
     expect(cityState.completedCityIds).toEqual(["milano", "test_city"]);
     expect(cityState.inventory.blue_pick).toBe("left_behind");
     expect(validateGameState(cityState)).toEqual(cityState);

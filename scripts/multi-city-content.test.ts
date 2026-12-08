@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "./content-pipeline";
 import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
-import { blocksToDataFiles, cityDataFile, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
+import { blocksToDataFiles, cityDataFile, prepareContentFixture, readCatalogPart, readCitySection, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
 const prefix = (id: string) => `test_${id}`;
@@ -55,38 +55,13 @@ async function addSecondCity() {
   const chosenEpisodes = journey.episodes.filter((episode: any) => ["milano_duomo_episode", "milano_finale"].includes(episode.id));
   journey.episodes.push(...chosenEpisodes.map((episode: any) => ({ ...episode, id: prefix(episode.id),
     cityId: second.id, landmarkId: episode.landmarkId && prefix(episode.landmarkId),
-    battleId: prefix(episode.battleId), requiredEpisodeIds: episode.kind === "city_finale" ? [prefix("milano_duomo_episode")] : [] })));
+    requiredEpisodeIds: episode.kind === "city_finale" ? [prefix("milano_duomo_episode")] : [] })));
   await setCatalog("progression/journey.json", journey);
-
-  const battles = await catalog("battles/catalog.json");
-  const copied = battles.battles.filter((battle: any) => chosenEpisodes.some((episode: any) => episode.battleId === battle.id));
-  // Each copy's scene is its knot copied, renamed, into the copied city's own place file.
-  const battleFile = `${second.id}_battles`;
-  const knotOf = (battle: any) => battle.storyId as string;
-  battles.battles.push(...copied.map((battle: any) => ({ ...battle, id: prefix(battle.id), quizId: prefix(battle.quizId),
-    storyId: prefix(knotOf(battle)),
-    ...(battle.cityId ? { cityId: second.id } : {}), landmarkId: battle.landmarkId && prefix(battle.landmarkId) })));
-  await setCatalog("battles/catalog.json", battles);
-  // The knots keep their lines, their quiz blocks' questions renamed; their sources go to the copied city's data file under the new IDs.
-  const milanSources = await citySection("milano", "sources");
-  const sources: Record<string, unknown> = {};
-  const knots: string[] = [];
-  for (const battle of copied) {
-    const source = await readFile(path.join(root, storySourceFile(knotOf(battle))), "utf8");
-    knots.push(placeKnot(source, knotOf(battle)).text.replace(`=== ${knotOf(battle)} ===`, `=== ${prefix(knotOf(battle))} ===`)
-      .replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
-        sources[prefix(id)] = milanSources[id];
-        return `${open}${prefix(id)}`;
-      }));
-  }
-  await mkdir(path.join(root, mi, "cities", second.id), { recursive: true });
-  await writeFile(path.join(root, mi, "cities", second.id, `${battleFile}.ink`), `INCLUDE modules.ink\n-> DONE\n\n${knots.join("\n")}`);
-  await setCitySection(second.id, "sources", sources);
 
   const tourism = await catalog("tourism/catalog.json");
   const landmark = tourism.landmarks.find((item: any) => item.id === "duomo_milano");
   tourism.landmarks.push({ ...landmark, id: prefix(landmark.id), cityId: second.id,
-    battleId: prefix(landmark.battleId), clueIds: landmark.clueIds.map(prefix) });
+    clueIds: landmark.clueIds.map(prefix) });
   tourism.clues.push(...tourism.clues.filter((clue: any) => clue.landmarkId === landmark.id)
     .map((clue: any) => ({ ...clue, id: prefix(clue.id), landmarkId: prefix(clue.landmarkId),
       factId: prefix(clue.factId), relatedQuestionIds: clue.relatedQuestionIds.map(prefix) })));

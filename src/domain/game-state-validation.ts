@@ -47,14 +47,14 @@ export function validateTravelState(state: GameState): void {
   if (travel.activeEvent) {
     const id = travel.activeEvent.eventId;
     const episode = episodes.find((item) => item.id === id);
-    // An occasion (stage 3b) keeps the trip it opened for until it closes; a replayed battle keeps its own.
+    // An occasion (stage 3b) keeps the trip it opened for until it closes.
     const sceneMatches = state.occasion ? state.occasion.eventId === id : (dates.some((item) => item.id === id)
       ? state.activeDate?.dateId === id
       : episode
         ? state.activeTourism?.landmarkId === episode.landmarkId ||
           (!!state.activeScene && state.activeScene.sceneId === (episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId))
         // A special's map event is its landmark's quiz scene (docs/17 stage 2c-2).
-        : state.activeBattle?.battleId === id || state.activeScene?.sceneId === id ||
+        : state.activeScene?.sceneId === id ||
           landmarks.some((landmark) => landmark.sceneId === id && state.activeTourism?.landmarkId === landmark.id));
     if (!sceneMatches) throw new Error("旅行の時間枠と進行中の場面が一致しません。");
   }

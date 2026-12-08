@@ -1,12 +1,11 @@
-/* A quiz's reasoning and its result (BattleScreen's .battle-screen): the opponent over the place's picture and the panel
-   under them. Its talk, its questions and their explanations are a conversation's scene (ConversationScene:
-   conversation.css, stage-cast.css); what is the quiz's own there is keyed by .battle-talk, below. */
+/* A scene's reasoning quiz (SceneScreen's .battle-screen): the panel over the place's picture. Its talk, its questions
+   and their explanations are a conversation's scene (ConversationScene: conversation.css, stage-cast.css); what is the
+   quiz's own there is keyed by .battle-talk, below. */
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
   --battle-screen-ground: var(--ds-gray-3);
   --battle-screen-ground-2: var(--ds-gray-2);
   --battle-paper-ground: var(--ds-light);
-  --battle-outcome-ink: var(--ds-light);
   --battle-answer-effect-ground: #1f3a2b40;
   --battle-answer-effect-incorrect-ground: #4f29362b;
   --battle-answer-effect-stamp-ink: var(--ds-light);
@@ -27,8 +26,6 @@
 /* The sizes of this stylesheet's effect words, named once (larger than the design's steps or following the screen:
    docs/14 「デザインの決まり」). */
 :root {
-  --result-outcome-size: clamp(40px, 12vw, 64px);
-  --result-score-size: 36px;
   --answer-symbol-size: clamp(58px, 17vw, 82px);
   --answer-stamp-size: clamp(25px, 7vw, 34px);
   --answer-perfect-title-size: clamp(26px, 8vw, 36px);
@@ -48,11 +45,6 @@
   padding-bottom: var(--ds-space-6);
   overflow: clip;
 }
-.battle-screen .battle-stage {
-  background: transparent;
-  min-height: clamp(230px, 35dvh, 340px);
-  align-items: flex-end;
-}
 .battle-backdrop {
   position: absolute;
   inset: 0;
@@ -65,26 +57,6 @@
 }
 .battle-backdrop .scene-stamp {
   display: none;
-}
-.battle-characters,
-.battle-character-slot {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* The portrait (z-index 1) stacks in its own layer. */
-.battle-characters { isolation: isolate; }
-.battle-screen .battle-stage-compact {
-  min-height: 116px;
-  padding-top: var(--ds-space-2);
-}
-.battle-screen .battle-enemy-info {
-  flex: 0 1 43%;
-  z-index: 2;
-}
-.battle-screen .vn-character .enemy-portrait {
-  width: 100%;
-  height: 100%;
 }
 /* The reasoning and result panels (UI redesign stage 2.1): one
    opaque light ground card over the battle's picture, ink text, dark actions. */
@@ -115,58 +87,9 @@
   -webkit-backdrop-filter: var(--ds-glass-blur);
   backdrop-filter: var(--ds-glass-blur);
 }
-.battle-screen .battle-stage:before {
-  display: none;
-}
 
-/* A result (BattleResult, 2026-11-29 user decision: a night card as 「ホテルで休みました。」, night-rest.css .night-card): the
-   place's picture stays on, dimmed under the card's veil; the stage and the paper give way (the card is in document.body). */
-.battle-screen[data-phase="result"] .battle-stage { display: none; }
-.battle-screen[data-phase="result"] .battle-paper { display: none; }
-/* The outcome, the score and the milestone in white words on the night (--ds-on-dark about 16:1 on its veil). */
-.battle-result .outcome {
-  margin: 0;
-  color: var(--battle-outcome-ink);
-  font-size: var(--result-outcome-size);
-  font-weight: var(--ds-weight-regular);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-2);
-  animation: battle-result-word var(--motion-slow) var(--ease-out) backwards;
-}
-/* Every question answered right: the word in a soft white light. */
-.battle-result[data-outcome="perfect"] .outcome { text-shadow: 0 0 22px color-mix(in srgb, var(--ds-light) 70%, transparent); }
-.battle-result .battle-score { justify-content: center; margin: var(--ds-space-2) 0 0; color: var(--ds-on-dark); }
-.battle-result .battle-score strong { font-size: var(--result-score-size); }
-.battle-result .battle-score > span { color: var(--ds-on-dark-muted); font-size: var(--ds-text-body); font-weight: var(--ds-weight-medium); letter-spacing: var(--ds-tracking-2); }
-.battle-result .next-story-battle-note { margin: var(--ds-space-4) 0 0; color: var(--ds-on-dark); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-/* Several ways on: the night screen's panes of glass (night-rest.css .night-screen-actions). */
-.battle-result .battle-result-actions { margin-top: var(--ds-space-6); }
-/* The word opens out from close letters, as a title card does. */
-@keyframes battle-result-word {
-  from { opacity: 0; letter-spacing: -0.02em; }
-}
-.battle-result.is-reduced .outcome { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .battle-result .outcome { animation: none; }
-}
-
-/* Wide, short screens: the opponent's heading over the reasoning draws in, and its panel takes the width (it scrolls). */
+/* Wide, short screens: the reasoning's panel takes the width (it scrolls). */
 @media (orientation: landscape) and (max-height: 700px) {
-  .battle-screen[data-phase] .battle-stage-compact {
-    flex: 0 0 64px;
-    min-height: var(--ds-press-large);
-    height: 64px;
-    padding: var(--ds-space-1) var(--ds-space-6) 0;
-  }
-  .battle-screen[data-phase] .battle-stage-compact h2 {
-    margin: 0;
-    font-size: var(--ds-text-large);
-    line-height: var(--ds-leading-tight);
-  }
-  .battle-screen[data-phase] .battle-stage-compact .battle-enemy-info { padding-bottom: var(--ds-space-2); }
-  .battle-screen[data-phase] .battle-stage-compact .eyebrow,
-  .battle-screen[data-phase] .battle-stage-compact .enemy-title,
-  .battle-screen[data-phase] .battle-stage-compact .enemy-detail { display: none; }
   .battle-screen[data-phase] .battle-paper {
     width: min(94%, 920px);
     max-width: none;
@@ -191,7 +114,7 @@
 }
 
 /* A question and its explanation (2026-11-28 user decision: the quiz's three options are choices of the talk, not a card
-   over it; BattleScreen, QuizChoices). The opponent asks in the talk's window, under their name band and its small
+   over it; SceneScreen, QuizChoices). The opponent asks in the talk's window, under their name band and its small
    「Quiz」 (dialogue-controls.css .speaker-tag), at the talk's size in the window's ink; the explanation then comes in
    its place, as the narration, its 「→」 at the window's corner. The window grows for them from its one size, as a
    wayside quiz's question does (conversation.css), and its body scrolls when they are longer still. */
@@ -211,7 +134,7 @@
   line-height: var(--ds-leading-reading);
   overflow-wrap: anywhere;
 }
-/* The explanation takes the focus only so screen readers read on from it (BattleScreen); it is not a control to outline. */
+/* The explanation takes the focus only so screen readers read on from it (SceneScreen); it is not a control to outline. */
 .quiz-feedback:focus { outline: none; }
 /* The explanation comes in, a moment after the answer's own beat. */
 .battle-talk.answer-animating .quiz-feedback { animation: ds-rise-in var(--motion-short) var(--motion-instant) var(--ease-out) both; }
@@ -464,7 +387,7 @@
   .battle-quiz-choices .heroine-note-bubble { padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1); line-height: var(--ds-leading-body); }
   .battle-quiz-choices .heroine-note .character-face { width: var(--ds-size-4); height: var(--ds-size-4); }
 }
-/* ためと決め (2026-11-13; BattleScreen CORRECT_HOLD_MS): while a right answer is held still, the options stay as they were
+/* ためと決め (2026-11-13; answer-beat.ts CORRECT_HOLD_MS): while a right answer is held still, the options stay as they were
    tapped (nothing else comes yet) and the chosen one sits pressed in a little; then its white pulse (a ring of light, no
    movement of its own) comes with quiz_correct, its mark and the explanation. Reduced motion: no hold, a shorter glow.
    Purely presentational: the saved answer is already locked before these play. */
@@ -488,12 +411,6 @@
   .battle-talk :is(.quiz-choice-row[data-chosen], .quiz-feedback, .quiz-choice-mark) { animation: none; }
 }
 @media (max-width: 600px) {
-  .battle-screen .battle-stage {
-    min-height: clamp(195px, 30dvh, 250px);
-  }
-  .battle-screen .battle-stage-compact {
-    min-height: 96px;
-  }
   .battle-screen .battle-paper {
     margin-left: var(--ds-space-2);
     margin-right: var(--ds-space-2);
@@ -511,26 +428,6 @@
     display: flex;
     flex-direction: column;
   }
-  .battle-screen .battle-stage {
-    flex: 0 0 auto;
-  }
-  .battle-screen .battle-stage-compact {
-    min-height: var(--ds-press-large);
-    height: 64px;
-    padding: var(--ds-space-1) var(--ds-space-4) 0;
-  }
-  .battle-screen .battle-stage-compact .battle-enemy-info {
-    flex-basis: 65%;
-    padding-bottom: var(--ds-space-2);
-  }
-  .battle-screen .battle-stage-compact h2 {
-    font-size: var(--ds-text-body);
-    line-height: var(--ds-leading-tight);
-  }
-  .battle-screen .battle-stage-compact .enemy-title,
-  .battle-screen .battle-stage-compact .eyebrow {
-    display: none;
-  }
   .battle-screen .battle-paper {
     flex: 1 1 auto;
     min-height: 0;
@@ -544,27 +441,6 @@
   }
 }
 
-/* Short phones (320×568 and the like): the enemy header over the reasoning shrinks (UI stage 0, item F). */
-@media (max-width: 700px) and (min-height: 501px) and (max-height: 620px) and (orientation: portrait) {
-  .battle-screen .battle-stage-compact {
-    min-height: 28px;
-    height: 28px;
-    padding-top: var(--ds-space-1);
-  }
-  .battle-screen .battle-stage-compact .battle-enemy-info { padding-bottom: var(--ds-space-1); }
-}
-
-/* The opponent's name over the battle's picture during the reasoning (§2.4: no text directly on a
-   photo): a display-only pill with its own backing; its line height is unchanged. */
-.battle-screen .battle-stage-compact h2 {
-  display: inline-block;
-  max-width: 100%;
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-smoke);
-  color: var(--ds-on-dark);
-  box-shadow: var(--ds-shadow-small);
-}
 /* Links and translations on the light ground read in ink. */
 .battle-screen .battle-paper .text-button {
   color: var(--ds-ink);
@@ -677,21 +553,10 @@
 }
 
 /* The reasoning on a phone held upright (2026-11-25 user decision, after seeing a question on an iPhone: its glass ran
-   empty to the screen's foot over the place, and the person asking stood small in a strip above it). The panel is as tall as what it holds, at the foot (a long explanation still scrolls inside it); the stage
-   above takes the rest of the screen, the opponent's name at its top and the opponent standing in it nearer, from about
-   the thighs up (the scene's camera, figure-zoom.ts), the lower part seen softened through the glass. A long panel gives
-   the stage back down to its least height. */
+   empty to the screen's foot over the place). The panel is as tall as what it holds (a long explanation still scrolls
+   inside it). */
 @media (max-width: 700px) and (min-height: 501px) and (orientation: portrait) {
-  .battle-screen[data-phase="reasoning"] .battle-stage-compact {
-    flex: 1 1 auto;
-    align-items: flex-start;
-    height: auto;
-    min-height: 96px;
-  }
   .battle-screen[data-phase="reasoning"] .battle-paper {
     flex: 0 1 auto;
-  }
-  .battle-screen[data-phase="reasoning"] .battle-characters {
-    --vn-zoom: 1.3;
   }
 }

@@ -1,10 +1,6 @@
-import type { z } from "zod";
-import { battles, cityContents, scenes, storyState } from "../content";
-import type { characterCatalogSchema } from "../content/character-assets";
-import { gameCatalog } from "../content/game-catalogs";
+import { cityContents, scenes, storyState } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import { INSERTED_KINDS } from "../content/scene-schemas";
-import { battleCityId } from "./chapter";
 import type { GameState } from "./game-state-schema";
 import type { MetTime } from "./met-times";
 import { sceneCompleted } from "./scene-completed";
@@ -13,12 +9,8 @@ import { sceneCompleted } from "./scene-completed";
 // relationship value; 旅の記録's 「出会った人」 (src/features/journey/met-people.ts) lists them. And the record of when and
 // where each was first met (met-times.ts): the action that first lists a person records it (applyPlayerAction).
 
-/** One person met: the entry's ID (a person of progression/story.json, or `quiz:<battle ID>` for a quiz's own partner). */
+/** One person met: the entry's ID (a person of progression/story.json). */
 export type MetEntry = { id: string; cityId: string; nameJa: string; descriptionJa?: string; characterId?: string };
-
-
-/** The ID of a quiz's own partner, when no declared person stands for them. */
-const quizPartnerId = (battleId: string) => `quiz:${battleId}`;
 
 /** The current journey's cities in travel order (the current city alone when it is in no journey). */
 export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[] {
@@ -28,16 +20,11 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
 /**
  * The people met so far, in the order 旅の記録 meets them (not yet grouped by city):
  * - the people of progression/story.json named in the `# person:` of a scene the player has completed (sceneCompleted):
- *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts), a guide read, a date
- *   played;
- * - the partner of each quiz played, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision):
- *   the declared person of the same city with that name, else the one whose portrait the quiz shows
- *   (presentation/characters.json `battleCharacters`; declared under another name), else the one person of that name in
- *   the journey's cities (who followed the story there; 2026-12-07), else the quiz's own partner (its name and role).
- * In a city's order: the arrival's people, then those of the talks and encounters in the order seen, the quiz partners in
- * the order played and the other scenes'. One entry a person (the same name in the same city is the
- * same person). Each has the writer's few words: the person's description, else their role, else the quiz's role for its
- * partner (the names set not yet filled in).
+ *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts; a quiz's partner is its scene's
+ *   `# person:`), a guide read, a date played.
+ * In a city's order: the arrival's people, then those of the talks and encounters in the order seen and the other scenes'. One
+ * entry a person (the same name in the same city is the same person). Each has the writer's few words: the person's
+ * description, else their role (the names set not yet filled in).
  */
 export function metPeople(game: Readonly<GameState>): MetEntry[] {
   const cityIds = journeyCityIds(game);
@@ -61,10 +48,6 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
         add({ id: person.id, cityId: person.cityId, nameJa: person.nameJa, ...words(person.descriptionJa, person.titleJa), ...portrait(person.characterId) });
   };
   addPeopleOf(game.seenSceneIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId && INSERTED_KINDS.includes(scene.kind))));
-  for (const record of game.battleRecords) {
-    const entry = quizPartnerEntry(record.battleId);
-    if (entry) add(entry);
-  }
   const other = scenes.filter((scene) => !INSERTED_KINDS.includes(scene.kind) && sceneCompleted(scene, game));
   addPeopleOf(other);
   // Debug's (GameState.debugMetIds), last, in the order Debug recorded them.
@@ -79,43 +62,9 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
 }
 
 /**
- * The entry of a quiz's partner, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision): the
- * declared person of the quiz's city with that name, else the one whose portrait the quiz shows (presentation/characters.json
- * `battleCharacters`; declared under another name: the entry takes their ID and words, not their name), else the one person
- * of that name in the journey's cities (one who followed the story into this city, 2026-12-07; listed under their own city),
- * else the quiz's own partner (its name and role). Undefined for a quiz this build does not know or that belongs to no city.
- */
-function quizPartnerEntry(battleId: string): MetEntry | undefined {
-  const battle = battles.find((item) => item.id === battleId);
-  const cityId = battle && battleCityId(battle.id);
-  if (!battle || !cityId) return undefined;
-  // The quizzes whose partner a journey's portraits name (presentation/characters.json `battleCharacters`: quiz → character).
-  const characterId = gameCatalog<z.output<typeof characterCatalogSchema>>("presentation/characters.json").battleCharacters?.[battle.id];
-  const inCity = storyState.people.filter((item) => item.cityId === cityId);
-  // A person who follows the story into another city (2026-12-07): the one alone of that name in the journey's cities.
-  const journeyCities = getJourneyForCity(cityId)?.cities.map((city) => city.id) ?? [cityId];
-  const inJourney = storyState.people.filter((item) => item.cityId !== undefined && journeyCities.includes(item.cityId)
-    && item.nameJa === battle.enemyNameJa);
-  const named = inCity.find((item) => item.nameJa === battle.enemyNameJa);
-  const person = named ?? (characterId === undefined ? undefined : inCity.find((item) => item.characterId === characterId))
-    ?? (inJourney.length === 1 ? inJourney[0] : undefined);
-  const words = (...texts: (string | undefined)[]) => {
-    const text = texts.find((item) => item);
-    return text ? { descriptionJa: text } : {};
-  };
-  const portraitId = person?.characterId ?? characterId;
-  const portrait = portraitId ? { characterId: portraitId } : {};
-  return person
-    ? { id: person.id, cityId: person.cityId, nameJa: named ? person.nameJa : battle.enemyNameJa,
-      ...words(person.descriptionJa, person.titleJa, battle.enemyTitleJa), ...portrait }
-    : { id: quizPartnerId(battle.id), cityId, nameJa: battle.enemyNameJa, ...words(battle.enemyTitleJa), ...portrait };
-}
-
-/**
  * Everyone a journey declares to meet, as the people met's entries: in each city of `cityIds` (in that order), the people of
  * progression/story.json of the city (in the order declared; also those no scene's `# person:` names yet, whom play does not
- * meet), then the quizzes' partners (in the quiz table's order) not listed yet. One entry a person (the same ID, or the same
- * name in the same city). What Debug offers to record as met (src/dev/debug-edits.ts) and what GameState.debugMetIds may name.
+ * meet). One entry a person (the same ID, or the same name in the same city). What Debug offers to record as met (src/dev/debug-edits.ts) and what GameState.debugMetIds may name.
  */
 export function meetableEntries(cityIds: readonly string[]): MetEntry[] {
   const entries: MetEntry[] = [];
@@ -129,11 +78,6 @@ export function meetableEntries(cityIds: readonly string[]): MetEntry[] {
         add({ id: person.id, cityId, nameJa: person.nameJa, ...(text ? { descriptionJa: text } : {}),
           ...(person.characterId ? { characterId: person.characterId } : {}) });
       }
-    for (const battle of battles) {
-      if (battleCityId(battle.id) !== cityId) continue;
-      const entry = quizPartnerEntry(battle.id);
-      if (entry) add(entry);
-    }
   }
   return entries;
 }
@@ -155,15 +99,14 @@ export function recordMetTimes(state: GameState, before: ReadonlySet<string>): G
 }
 
 /**
- * A record names only what this build knows, as the save's other references do: a declared person or a quiz, a city of the
+ * A record names only what this build knows, as the save's other references do: a declared person, a city of the
  * save's journey and a place of that city. Otherwise the save is not loaded and its data is kept (persistence loadGame).
  */
 export function validateMetTimes(state: GameState): void {
   const journeyId = getJourneyForCity(state.currentCityId)?.id;
   for (const item of state.metTimes ?? []) {
     const city = cityContents[item.cityId];
-    const known = storyState.people.some((person) => person.id === item.id) ||
-      battles.some((battle) => quizPartnerId(battle.id) === item.id);
+    const known = storyState.people.some((person) => person.id === item.id);
     if (!known || !city || getJourneyForCity(item.cityId)?.id !== journeyId || !city.travel.places.some((place) => place.id === item.placeId))
       throw new Error("出会った人の記録の参照先が見つかりません。");
   }

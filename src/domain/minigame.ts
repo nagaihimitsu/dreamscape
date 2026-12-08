@@ -7,7 +7,7 @@ import { miniGameChoice, type MiniGameTag } from "../minigames/tag";
 // the scene's kind to its choice). Light module (the state's types and the tag reader only): the E2E helper reads it.
 
 /** The scene a choice point is in, as the player's actions name its choice (player-action.ts). */
-export type MiniGameScene = "scene" | "guide" | "battle" | "date";
+export type MiniGameScene = "scene" | "guide" | "date";
 
 export interface OpenMiniGame {
   scene: MiniGameScene;
@@ -18,7 +18,7 @@ export interface OpenMiniGame {
 /**
  * The `# minigame:` of the choice point on screen (the screen order of screenFor; listPlayerActions offers the game's
  * outcomes there): a scene's line (an arrival's after its title card; an epilogue's), a
- * guide's, a battle's conversation stopped at its choices (not a quiz's or reasoning's call), a date's. Null elsewhere.
+ * guide's, a date's. Null elsewhere.
  */
 export function openMiniGame(state: GameState): OpenMiniGame | null {
   const open = (scene: MiniGameScene, frame: { minigame?: MiniGameTag; choices: OpenMiniGame["choices"] } | null | undefined): OpenMiniGame | null =>
@@ -27,10 +27,6 @@ export function openMiniGame(state: GameState): OpenMiniGame | null {
     case "scene": return state.occasion?.logo ? null : open("scene", state.activeScene!.frame);
     case "tourism":
       return state.activeTourism!.phase === "guide" ? open("guide", state.activeTourism!.frame) : null;
-    case "battle": {
-      const battle = state.activeBattle!;
-      return battle.phase === "dialogue" && battle.frame && !battle.frame.choices.some((choice) => choice.call) ? open("battle", battle.frame) : null;
-    }
     case "date":
       return open("date", state.activeDate!.frame);
     default:

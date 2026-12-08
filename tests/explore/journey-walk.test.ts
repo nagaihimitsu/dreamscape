@@ -34,7 +34,7 @@ import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { battles, cityContents, dates, episodes, getCityContent, getTour, landmarks, scenes, tourismClues, tours } from "../../src/content";
+import { cityContents, dates, episodes, getCityContent, getTour, landmarks, scenes, tourismClues, tours } from "../../src/content";
 import { isTourOnlyPlace } from "../../src/content/travel-schemas";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
@@ -46,7 +46,6 @@ import { activeSceneEntry, insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
-import { getActiveBattleContent } from "../../src/domain/battle";
 import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
 import { openOccasion } from "../../src/domain/occasion";
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
@@ -110,17 +109,7 @@ const startState = (start: Start) => {
 /** A player's habits: mostly moving the story on, answering right more often than not, sometimes idling. */
 function weight(state: GameState, action: PlayerAction): number {
   switch (action.kind) {
-    case "battle_answer": {
-      const active = state.activeBattle!;
-      return getActiveBattleContent(active).quiz.questions[active.roundIndex].correctOptionId === action.optionId ? 3 : 1;
-    }
-    case "evidence_toggle": {
-      const active = state.activeBattle!;
-      const correct = getActiveBattleContent(active).battle.reasoning!.correctClueIds.includes(action.clueId);
-      const selected = active.reasoning!.selectedClueIds.includes(action.clueId);
-      return correct !== selected ? 4 : 1;
-    }
-    // A scene's quiz and reasoning quiz (docs/17 stage 2): as a battle's.
+    // A scene's quiz and reasoning quiz (docs/17 stage 2).
     case "scene_answer": {
       const active = state.activeScene!;
       return activeSceneEntry(active).quiz![active.answers?.length ?? 0].correctOptionId === action.optionId ? 3 : 1;
@@ -130,10 +119,9 @@ function weight(state: GameState, action: PlayerAction): number {
       const correct = activeSceneEntry(active).reasoning!.correctClueIds.includes(action.clueId);
       return correct !== active.reasoning!.selectedClueIds.includes(action.clueId) ? 4 : 1;
     }
-    case "evidence_submit": case "scene_evidence_submit": return 6;
+    case "scene_evidence_submit": return 6;
     case "guide_again": return 0.2;
-    case "battle_press": case "scene_press": case "discover": return 0.4;
-    case "battle_observe": return 0.1;
+    case "scene_press": case "discover": return 0.4;
     case "guide_next": case "observation_next": return 3;
     // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the
     // other city, or back to the city the journey ends in), now and then before (rarely back to a city already done); the departure to a next city stays as it was.
@@ -174,7 +162,7 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
 const progressionContent: ProgressionContent = {
-  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
   sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   // Registered cities only (a journey may list cities not built yet).
@@ -188,8 +176,7 @@ const progressionContent: ProgressionContent = {
 };
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
-  exact: true, battles: new Set(state.battleRecords.filter((item) => item.attempts > 0).map((item) => item.battleId)),
-  episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
+  exact: true, episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
   guides: new Set(state.completedGuideIds), encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
   dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
@@ -206,11 +193,11 @@ const hasFinale = (cityId: string) => episodes.some((episode) => episode.cityId 
 const describeAction = (action: PlayerAction) => JSON.stringify(action);
 
 /** What the walks reached, per journey (printed at the end, never asserted). */
-type Reached = Record<"cities" | "episodes" | "battles" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared", Set<string>> & { ends: number; steps: number };
+type Reached = Record<"cities" | "episodes" | "quizzes" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared", Set<string>> & { ends: number; steps: number };
 const reached = new Map<string, Reached>();
 function reachedFor(journeyId: string): Reached {
   if (!reached.has(journeyId)) reached.set(journeyId, {
-    cities: new Set(), episodes: new Set(), battles: new Set(), dates: new Set(), encounters: new Set(), rentals: new Set(), rides: new Set(),
+    cities: new Set(), episodes: new Set(), quizzes: new Set(), dates: new Set(), encounters: new Set(), rentals: new Set(), rides: new Set(),
     tours: new Set(), cleared: new Set(), ends: 0, steps: 0,
   });
   return reached.get(journeyId)!;
@@ -223,9 +210,10 @@ function record(start: Start, previous: GameState, state: GameState) {
   seen.steps++;
   seen.cities.add(state.currentCityId);
   added(previous.completedEpisodeIds, state.completedEpisodeIds).forEach((id) => seen.episodes.add(id));
-  if (state.activeBattle) seen.battles.add(state.activeBattle.battleId);
-  // A landmark's quiz is its scene (docs/17 stage 2c-2).
-  if (state.activeScene && landmarks.some((landmark) => landmark.sceneId === state.activeScene!.sceneId)) seen.battles.add(state.activeScene.sceneId);
+  // A quiz is a scene: a landmark's (docs/17 stage 2c-2) or a finale's (2c-3a).
+  const sceneId = state.activeScene?.sceneId;
+  if (sceneId && (landmarks.some((landmark) => landmark.sceneId === sceneId) || episodes.some((episode) => episode.sceneId === sceneId)))
+    seen.quizzes.add(sceneId);
   if (state.activeDate) seen.dates.add(state.activeDate.dateId);
   if (state.activeScene) seen.encounters.add(state.activeScene.sceneId);
   // A rental (rent action) of this step, by city: mode IDs are journey-local.
@@ -359,14 +347,14 @@ function summary(): string {
     const events = cityIds.flatMap((cityId) => getCityContent(cityId).travel.events);
     const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
     // The quizzes: the finales' scenes (docs/17 stage 2c-3a) and the landmarks' quiz scenes.
-    const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId!),
+    const quizIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId!),
       ...landmarks.filter((landmark) => cityIds.includes(landmark.cityId) && landmark.sceneId).map((landmark) => landmark.sceneId!)];
     const cityEncounters = insertedScenes().filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,
       count("cities reached", cityIds, seen.cities),
       count("cities cleared", cityIds, seen.cleared),
       count("stops completed", episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.id), seen.episodes),
-      count("quizzes started", battleIds, seen.battles),
+      count("quizzes started", quizIds, seen.quizzes),
       count("dates started", dateIds, seen.dates),
       count("place encounters met", cityEncounters.map((event) => event.id), seen.encounters),
       count("rentals made", cityIds.flatMap((cityId) => (getCityContent(cityId).travelSettings.rentals ?? []).map((offer) => `${cityId}/${offer.modeId}`)), seen.rentals),

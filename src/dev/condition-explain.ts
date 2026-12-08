@@ -1,6 +1,6 @@
 // Debug only (the development server, or a production build with Debug mode on): what a condition (src/content/condition-schemas.ts) reads and why
 // it is false. The game itself gives no reason text for a condition (hidden values stay hidden).
-import { battles, dates, episodes, getCities, getOutfit, getTour, landmarks, tourismClues } from "../content";
+import { dates, episodes, getCities, getOutfit, getTour, landmarks, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
 import { insertedSceneTitle } from "../domain/scene";
 import { transportLabel } from "../content/transport";
@@ -28,7 +28,6 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("episodeCompleted" in leaf) return `エピソード「${episodes.find((item) => item.id === leaf.episodeCompleted)?.titleJa ?? leaf.episodeCompleted}」を終えた`;
   if ("episodesCompleted" in leaf) return `${cityName(leaf.episodesCompleted.city)}のエピソードを${leaf.episodesCompleted.atLeast}つ以上終えた`;
   if ("cityCompleted" in leaf) return `${cityName(leaf.cityCompleted)}の旅を終えた`;
-  if ("battlePlayed" in leaf) return `クイズ「${battles.find((item) => item.id === leaf.battlePlayed)?.titleJa ?? leaf.battlePlayed}」を遊んだ`;
   if ("landmarkVisited" in leaf) return `${landmarkName(leaf.landmarkVisited)}を訪れた`;
   if ("guideRead" in leaf) return `${landmarkName(leaf.guideRead)}の案内を最後まで読んだ`;
   if ("sceneDone" in leaf) return `交流「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
@@ -82,7 +81,7 @@ function line(node: ExplainedNode): string {
 /**
  * The items of other cities whose parts keep the condition false now (outside `not`), with the status the part asks for,
  * e.g. a scene of Agra that needs Delhi's family photo held. Debug starts a later city after playing the earlier ones
- * along their main path (arrival, battles, finale, and the epilogue when the journey moves on after it; guides skipped:
+ * along their main path (arrival, quizzes, finale, and the epilogue when the journey moves on after it; guides skipped:
  * cityStart), so it holds what those scenes give but may lack an item only an optional date, inserted scene, guide or
  * encounter gives, or a record of a choice that gave or used one;
  * and 「場面から始める」 plays only the city's own scenes (the item design §2.7).

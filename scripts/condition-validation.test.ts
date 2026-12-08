@@ -17,7 +17,6 @@ const content: ConditionContent = {
     { id: "alpha_episode", cityId: "alpha", landmarkId: "alpha_tower" },
     { id: "beta_episode", cityId: "beta", landmarkId: "beta_gate" },
   ],
-  battles: [{ id: "alpha_battle", landmarkId: "alpha_tower" }, { id: "beta_finale", cityId: "beta", landmarkId: null }],
   landmarks: [{ id: "alpha_tower", cityId: "alpha" }, { id: "beta_gate", cityId: "beta" }],
   encounters: [{ id: "alpha_meeting", cityId: "alpha", landmarkId: "alpha_tower" }],
   items: [{ id: "alpha_key", cityId: "alpha" }, { id: "beta_coin", cityId: "beta" }, { id: "gamma_shell", cityId: "gamma" },
@@ -32,7 +31,7 @@ describe("condition build checks", () => {
   it("accepts conditions that name existing content readable where they are checked", () => {
     const when: Condition = { all: [
       { episodesCompleted: { city: "beta", atLeast: 1 } }, { episodeCompleted: "alpha_episode" }, { cityCompleted: "alpha" },
-      { battlePlayed: "alpha_battle" }, { landmarkVisited: "alpha_tower" }, { guideRead: "beta_gate" },
+      { landmarkVisited: "alpha_tower" }, { guideRead: "beta_gate" },
       { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
       { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
@@ -52,7 +51,6 @@ describe("condition build checks", () => {
     [{ episodesCompleted: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
     [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
     [{ epilogueViewed: "missing" }, "Unknown city in a condition of date probe (when): missing"],
-    [{ battlePlayed: "missing" }, "Unknown battle in a condition of date probe (when): missing"],
     [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ guideRead: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
@@ -85,7 +83,7 @@ describe("condition build checks", () => {
 
   it("checks an entry rule's when in its encounter's city", () => {
     const owners = entryRuleConditionOwners(content, [
-      { sceneId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { item: { id: "alpha_key", is: "held" } }] } },
+      { sceneId: "alpha_meeting", when: { all: [{ landmarkVisited: "alpha_tower" }, { item: { id: "alpha_key", is: "held" } }] } },
       { sceneId: "alpha_meeting" },
       { sceneId: "missing_meeting", when: { episodeCompleted: "missing" } },
     ]);
@@ -171,12 +169,10 @@ describe("condition build warnings", () => {
   const warn = (extra: Partial<ConditionContent>, rules: Parameters<typeof conditionWarnings>[1] = []) =>
     conditionWarnings({ ...content, ...extra }, rules);
 
-  it("warns about an observation-only encounter that needs its own landmark's episode or battle (the Milan case)", () => {
+  it("warns about an observation-only encounter that needs its own landmark's episode (the Milan case)", () => {
     const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: "after observe", when: { episodeCompleted: "alpha_episode" } }]);
     expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
     expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only while observing alpha_tower, but its entry rule's when needs episode alpha_episode/);
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { time: "day" }] } }])[0].message)
-      .toMatch(/needs battle alpha_battle of that same landmark/);
     // After the visit's main part (a positive priority) it can be met.
     expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.

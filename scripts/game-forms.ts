@@ -3,8 +3,8 @@ import type { CatalogKind } from "./content-layout";
 import type { ContentSources } from "./content-sources";
 import { storyStateCatalogSchema } from "../src/content/scene-schemas";
 import {
-  balanceSchema, battleCatalogSchema, citySchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
-  quizSchema, responseProfileCatalogSchema,
+  balanceSchema, citySchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
+  responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { albumImageSchema } from "../src/content/album-images";
@@ -24,7 +24,6 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
  */
 export const GAME_CHECKED_CATALOGS = {
   "learning/local-words.json": localWordsCatalogSchema,
-  "battles/catalog.json": battleCatalogSchema,
   "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
   "tourism/catalog.json": tourismCatalogSchema,
@@ -81,15 +80,14 @@ export type CityForm = { city: unknown; travel: unknown; settings: unknown };
 
 /**
  * What the journeys' parts and the cities' files hold, as their schemas give them (gameForm), so the game reads a journey's
- * part without checking it again when it arrives (src/content/index.ts addJourneyPart, registerCity): the quizzes, the
+ * part without checking it again when it arrives (src/content/index.ts addJourneyPart, registerCity): the
  * album images, the SNS and each city's three files.
  */
 export function journeyPartForms(input: {
-  quizzes: Readonly<Record<string, unknown>>; albumImages: readonly unknown[]; sns: unknown;
+  albumImages: readonly unknown[]; sns: unknown;
   cities: readonly { city: { id: string }; travel: unknown; settings: unknown }[];
 }) {
   return {
-    quizzes: Object.fromEntries(Object.entries(input.quizzes).map(([id, quiz]) => [id, gameForm(quizSchema, quiz, `quiz ${id}`)])),
     albumImages: gameForm(albumImageSchema.array(), input.albumImages, "album images"),
     sns: gameForm(snsDataSchema, input.sns, "sns"),
     cities: Object.fromEntries(input.cities.map(({ city, travel, settings }): [string, CityForm] => [city.id, {

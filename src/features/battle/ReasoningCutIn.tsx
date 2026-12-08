@@ -27,7 +27,7 @@ export function ReasoningCutIn({
     callback.current();
   }, []);
 
-  // Its sound as it comes (BattleScreen shows it only as the flow first reaches the stop in its mounted screen).
+  // Its sound as it comes (SceneScreen shows it only as the flow first reaches the stop in its mounted screen).
   useEffect(() => playSe("quiz_reasoning"), []);
   useEffect(() => {
     const previouslyFocused = document.activeElement;

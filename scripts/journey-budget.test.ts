@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battles, cityContents, dates, episodes, landmarks, scenes, tours } from "../src/content";
+import { cityContents, dates, episodes, landmarks, scenes, tours } from "../src/content";
 import { encounters } from "../src/content/encounters";
 import { insertedScenes } from "../src/domain/scene";
 import { journeys } from "../src/content/journeys";
@@ -16,7 +16,7 @@ import { onlyJourneys } from "./journey-pack";
 // DREAMSCAPE_JOURNEYS (journey IDs, comma-separated) checks only those (`npm run journey:pack`: scripts/journey-pack.ts).
 
 const content: ProgressionContent = {
-  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   travel: Object.values(cityContents).map(({ city, travel, travelSettings }) => ({ cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId,
     initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,

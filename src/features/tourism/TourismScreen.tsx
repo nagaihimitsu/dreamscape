@@ -40,7 +40,7 @@ interface Props {
   onAdvance: () => void;
   onDiscover: (id: string) => boolean;
   onNotebook: () => void;
-  onBattle: () => void;
+  onProceed: () => void;
   onReplayGuide: () => void;
   autoAdvanceEnabled?: boolean;
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
@@ -59,7 +59,7 @@ export function TourismScreen({
   onAdvance,
   onDiscover,
   onNotebook,
-  onBattle,
+  onProceed,
   onReplayGuide,
   guideChoices = [],
   onChooseGuide,
@@ -215,7 +215,7 @@ export function TourismScreen({
             focusRequest={focusRequest}
             landmarkName={landmark.nameJa}
             onNotebook={onNotebook}
-            onProceed={onBattle}
+            onProceed={onProceed}
             onReplayGuide={landmark.guideStoryId ? onReplayGuide : undefined}
             onSelect={(id) => selectClue(id, false)}
           />

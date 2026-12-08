@@ -16,7 +16,6 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
       { id: "ep_a", kind: "episode", cityId: "town", landmarkId: "lm_a", requiredEpisodeIds: [] },
       { id: "fin", kind: "city_finale", cityId: "town", landmarkId: null, sceneId: "bt_fin", requiredEpisodeIds: finale.requiredEpisodeIds ?? [], when: finale.when },
     ],
-    battles: [{ id: "bt_fin", cityId: "town", landmarkId: null, scope: "city_finale" }],
     landmarks: [
       { id: "lm_a", cityId: "town", guideStoryId: "tourism/a", sceneId: "sc_a" }, { id: "lm_b", cityId: "town", sceneId: "sp_b" },
       { id: "lm_c", cityId: "town", observation: false, sceneId: "sp_c" },
@@ -154,10 +153,10 @@ describe("from the current state (the exploration walk)", () => {
 describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_done: clear; 3.9 (d))", () => {
   // "town" is the journey's last city: its epilogue must be able to start.
   it("stops a city whose clear scenes can never come, and passes one that can", () => {
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", quizSceneId: "bt_fin" }] }))).toEqual([]);
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"] }] }))).toEqual([]);
-    // Its condition can never be met (a battle of no city), or its visit is never reached.
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { battlePlayed: "bt_none" } }] }))[0])
+    // Its condition can never be met (an episode of no city), or its visit is never reached.
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { episodeCompleted: "ep_none" } }] }))[0])
       .toMatch(/^No way to clear city town: .*talk_a/);
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] }] }))).toHaveLength(1);
   });
@@ -182,7 +181,7 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
     const fragile = town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { item: { id: "key", is: "held" } } }] });
     expect(progressionErrors(fragile)).toEqual([]);
     expect(kinds(fragile)).toContain("clear-unreachable");
-    expect(kinds(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).not.toContain("clear-unreachable");
+    expect(kinds(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", quizSceneId: "bt_fin" }] }))).not.toContain("clear-unreachable");
   });
 });
 
@@ -274,7 +273,6 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition }],
       sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })],
       episodes: [...base.episodes, { id: "fin_old", kind: "city_finale", cityId: "old", landmarkId: null, sceneId: "bt_fin_old", requiredEpisodeIds: [] }],
-      battles: [...base.battles, { id: "bt_fin_old", cityId: "old", landmarkId: null, scope: "city_finale" }],
     });
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(progressionErrors(oldEpilogue(cityTransition)), cityTransition).toEqual([]);
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(kinds(oldEpilogue(cityTransition)), cityTransition).not.toContain("earlier-item-start");
@@ -325,7 +323,7 @@ describe("check 10: an event at a tour-only place (tour stage 2a)", () => {
   });
 
   it("reads the tour's and its offers' conditions: one offer that can come is enough", () => {
-    const never: Condition = { battlePlayed: "bt_none" };
+    const never: Condition = { episodeCompleted: "ep_none" };
     expect(progressionErrors(toured([tour([{ price: 50, when: never }])]))).toHaveLength(1);
     expect(progressionErrors(toured([tour([{ price: 50, when: never }, { price: 80, when: { sceneDone: "sp_b" } }])]))).toEqual([]);
     expect(progressionErrors(toured([tour([{ price: 50 }], never)]))).toHaveLength(1);

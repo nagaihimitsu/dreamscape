@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { episodes, landmarks, scenes } from "../content";
 import { installTestCity } from "../dev/test-cities";
-import { playBattleToResult, playMomentUntil, readGuide } from "../dev/scenario-builders";
+import { playMomentUntil, readGuide } from "../dev/scenario-builders";
 import type { Condition } from "../content/condition-schemas";
 import { isEpisodeUnlocked } from "./chapter";
 import { isSceneOpen } from "./game-state-schema";
@@ -68,8 +68,6 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     expect(quiz.activeScene?.sceneId).toBe(QUIZ);
     expect(quiz.completedGuideIds).toEqual([LANDMARK]);
     expect(meets(quiz, { landmarkVisited: LANDMARK })).toBe(true);
-    // No observation to return to from the quiz.
-    expect(listPlayerActions(quiz).map((action) => action.kind)).not.toContain("battle_observe");
   });
 
   it("starts the quiz scene on arrival at a landmark with neither, and records the visit", () => {
@@ -124,7 +122,7 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     finale.when = { money: { atLeast: 50 } };
     const rich = atTestCity();
     expect(isTravelEventVisible(rich, event(FINALE))).toBe(true);
-    const result = playBattleToResult(depart(rich, FINALE));
+    const result = playVisit(depart(rich, FINALE));
     expect(result.completedCityIds).toContain("test_city");
     // Spending afterwards makes the condition false; the records stay and the save still loads.
     const spent = restore({ ...result, travelBudget: 10 });

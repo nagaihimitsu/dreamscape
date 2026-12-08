@@ -2,7 +2,7 @@ import type { Condition } from "../src/content/condition-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import { INSERTED_KINDS, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption,
   type SceneReasoningData } from "../src/content/scene-schemas";
-import type { BattleQuestion } from "../src/content/schemas";
+import type { SceneQuestion } from "../src/content/schemas";
 import { choiceOption, moduleCalls, readHead, reachableKnots, withoutComments, type PlaceFile, type PlaceHead, type PlaceKnot } from "./place-files";
 import type { ContentWarning } from "./content-report";
 
@@ -10,7 +10,7 @@ import type { ContentWarning } from "./content-report";
 // place files with their option tables.
 // Pure: the caller passes the read place files and the parsed catalogs.
 
-/** Where the catalogs point at a main part: the address (a place file's knot) of each guide, battle, date, arrival and epilogue. */
+/** Where the catalogs point at a main part: the address (a place file's knot) of each guide, date, arrival and epilogue. */
 export type MainAddresses = { address: string; main: SceneMain; cityId: string; title: string; kind: SceneKind }[];
 
 /** The fingerprint of a place-file scene: the file's declarations, the scene's knots and the scene's data (not its head). */
@@ -48,7 +48,7 @@ export type PlaceTableInput = {
    */
   journeyId?: string;
   /** A scene's quiz (its knot's quiz blocks, with their sources) and its reasoning quiz (the data file's), by its knot (docs/17 stage 2). */
-  sceneQuiz?: (knot: string) => { quiz?: BattleQuestion[]; reasoning?: SceneReasoningData };
+  sceneQuiz?: (knot: string) => { quiz?: SceneQuestion[]; reasoning?: SceneReasoningData };
 };
 
 /** A call of the reasoning quiz (modules.ink) and of a quiz (a quiz block, as the build writes it: scripts/quiz-blocks.ts). */
@@ -106,28 +106,27 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
         throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
           `（# priority: needs # at:）。`);
       if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
-      if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide, battle or date knot`);
+      if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide or date knot`);
     } else {
       for (const key of ["at", "priority", "repeat"] as const) if (knot.head.some((tag) => tag.key === key))
-        throw new Error(`A main part's knot takes no # ${key}: (${label}): the catalog points at it, its order (the landmark's order) and repetition are the game's (A5)` +
-          (head.kind === "battle" ? "; a quiz placed at a moment is a # scene with its # person: and a quiz block (docs/17 stage 2c-1)" : ""));
-      if (!main) throw new Error(`No catalog points at the ${head.kind} ${label}: write its address ${address} in the catalog (a landmark's guideStoryId, a battle's or a date's storyId)`);
+        throw new Error(`A main part's knot takes no # ${key}: (${label}): the catalog points at it, its order (the landmark's order) and repetition are the game's (A5)`);
+      if (!main) throw new Error(`No catalog points at the ${head.kind} ${label}: write its address ${address} in the catalog (a landmark's guideStoryId or a date's storyId)`);
       if (main.kind !== head.kind) throw new Error(`The catalog points at ${label} as a ${main.kind}, its head says # scene: ${head.kind}`);
-      if ((head.whenTexts.length && head.kind !== "battle" && head.kind !== "date") || (head.untilTexts.length && head.kind !== "date"))
-        throw new Error(`Only a battle's knot takes # when: and only a date's # until: as its map condition (${label}); ` +
+      if ((head.whenTexts.length || head.untilTexts.length) && head.kind !== "date")
+        throw new Error(`Only a date's knot takes # when: and # until: as its map condition (${label}); ` +
           "a # scene with # at: reads its # when: and # until: when its turn comes instead");
     }
     // An inserted scene's city: its moments' (visit any, bare hotel and a trip without places: the city of the file's other scenes, settled below).
     const cities = inserted ? [...new Set(head.at.map((moment) => momentCity(input, moment, label)).filter((city): city is string => !!city))] : [main!.cityId];
     if (cities.length > 1) throw new Error(`The moments of ${label} are in different cities (${cities.join(", ")}); one scene belongs to one city`);
     const cityId: string | undefined = cities[0];
-    // The helper knots, then the calls of modules.ink (a battle's -> quiz(n) -> and -> reasoning ->, stage 5).
+    // The helper knots, then the calls of modules.ink (a scene's -> quiz(n) -> and -> reasoning ->, stage 5).
     const knots = [...reached.map((item) => item.name), ...moduleCalls(file, reached)];
     const conds = [...new Set(reached.flatMap((item) => item.conds))];
-    // A scene's quiz and reasoning quiz (docs/17 stage 2): only a `# scene` (a battle's are its catalog's).
-    const extra = head.kind === "battle" ? {} : input.sceneQuiz?.(knot.name) ?? {};
+    // A scene's quiz and reasoning quiz (docs/17 stage 2): only a `# scene`.
+    const extra = input.sceneQuiz?.(knot.name) ?? {};
     if ((extra.quiz || extra.reasoning) && head.kind !== "scene")
-      throw new Error(`クイズの欄と推理クイズは、場面（# scene）かクイズの相手の knot に書きます：${label} は # scene: ${head.kind} です` +
+      throw new Error(`クイズの欄と推理クイズは、場面（# scene）に書きます：${label} は # scene: ${head.kind} です` +
         `（a quiz block or a reasoning quiz in a ${head.kind}）。`);
     const reasoning = head.kind === "scene" ? sceneReasoning(file, knot, reached, extra.reasoning, label) : undefined;
     const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}) };

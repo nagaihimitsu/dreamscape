@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { CONTENT_ID_PATTERN } from "../content/content-id";
 import type { GameState } from "./game-state-schema";
 import { stableContentId } from "./stable-id";
 
@@ -11,8 +10,8 @@ import { stableContentId } from "./stable-id";
 // normal save.
 
 export const metTimeSchema = z.object({
-  /** The met entry's ID: a person's, or `quiz:<battle ID>` for a quiz's own partner. */
-  id: z.string().regex(new RegExp(`^(?:quiz:)?${CONTENT_ID_PATTERN.source.slice(1, -1)}$`, "u")),
+  /** The met entry's ID: a person's (progression/story.json). */
+  id: stableContentId,
   /** Where the party was: the city, its day and the minute of the game clock (as the header showed them), the place. */
   cityId: stableContentId,
   day: z.number().int().positive().safe(),

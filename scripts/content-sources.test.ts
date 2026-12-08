@@ -25,7 +25,7 @@ const city = (layer: string, id: string, extra: Record<string, unknown> = {}) =>
 const journeyData = (layer: string, catalogs: Record<string, unknown>) => write(`${layer}/journey.data.json`, { schemaVersion: 1, catalogs });
 const MILANO = "journeys/milano/content";
 const GT = "journeys/golden_triangle/content";
-/** A battle's knot with one quiz block (question `questionId`), and that question as the build reads it (its sources: `[source]`). */
+/** A scene's knot with one quiz block (question `questionId`), and that question as the build reads it (its sources: `[source]`). */
 const quizKnot = (knot: string, questionId: string) =>
   `=== ${knot} ===\n::: quiz ${questionId}\ndifficulty: easy\nquestion: 問い\nanswer: 一\nanswer: 二\nanswer: 三\ncorrect: 2\n` +
   "hint: ヒント\nright: 正しい\nwrong: 違う\n:::\n-> END\n";
@@ -35,7 +35,7 @@ const question = (id: string) => ({ id, questionJa: "問い", options: [{ id: "A
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), "dreamscape-sources-"));
-  write("content/battles/catalog.json", { schemaVersion: 1, battles: [{ id: "core_battle" }] });
+  write("content/encounters/catalog.json", { schemaVersion: 1, items: [{ id: "core_item" }] });
   write("journeys/README.md", "notes");
   write("content/research/ROUTES.csv", "a,b");
 });
@@ -99,13 +99,13 @@ describe("content layers", () => {
   it("reads the core layer's catalogs only", () => {
     const sources = loadContentSources(root);
     expect(sources.layers.map((layer) => layer.id)).toEqual(["core"]);
-    // Provided by a file: battles; generated: journeys; every other journey kind is empty, core-layer kinds are absent.
+    // Provided by a file: encounters; generated: journeys; every other journey kind is empty, core-layer kinds are absent.
     const provided = Object.entries(sources.catalogs).filter(([, merged]) => merged.provenance.files.length).map(([kind]) => kind);
-    expect(provided.sort()).toEqual(["battles/catalog.json"]);
+    expect(provided.sort()).toEqual(["encounters/catalog.json"]);
     expect(Object.keys(sources.catalogs)).toContain("journeys/catalog.json");
     expect(Object.keys(sources.catalogs)).not.toContain("romance/balance.json");
-    expect(sources.catalogs["battles/catalog.json"]!.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }] });
-    expect([sources.cities, sources.storyFiles, sources.quizFiles, sources.dataFiles]).toEqual([[], [], [], []]);
+    expect(sources.catalogs["encounters/catalog.json"]!.value).toEqual({ schemaVersion: 1, items: [{ id: "core_item" }] });
+    expect([sources.cities, sources.storyFiles, sources.sceneQuizzes, sources.dataFiles]).toEqual([[], [], [], []]);
     // The core layer has no cities or scenarios.
     write("content/cities/milano/milano.data.json", {});
     expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*content\/cities\/milano\/milano\.data\.json/);
@@ -117,11 +117,11 @@ describe("loadContentSources with journey layers", () => {
     // Manifest order (not folder name) decides the layer order.
     manifest("golden_triangle", 20, { cities: [{ id: "jaipur" }, { id: "delhi" }] });
     manifest("milano", 30, { cities: [{ id: "milano" }] });
-    journeyData(GT, { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "gt_battle" }] } });
+    journeyData(GT, { "encounters/catalog.json": { schemaVersion: 1, items: [{ id: "gt_item" }] } });
     // The cities' data files join after the journey's, in the manifest's city order (jaipur before delhi).
-    city(GT, "delhi", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [DELHI_BATTLE] } },
+    city(GT, "delhi", { catalogs: { "encounters/catalog.json": { schemaVersion: 1, items: [DELHI_ITEM] } },
       sources: { gt_q_b_1: [source] }, tours: [{ id: "gt_tour" }] });
-    city(GT, "jaipur", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [JAIPUR_BATTLE] } }, sources: { gt_q_j_1: [source] } });
+    city(GT, "jaipur", { catalogs: { "encounters/catalog.json": { schemaVersion: 1, items: [JAIPUR_ITEM] } }, sources: { gt_q_j_1: [source] } });
     write(`${GT}/cities/jaipur/gt_jaipur_palace.ink`, quizKnot("gt_jaipur_finale", "gt_q_j_1"));
     write(`${GT}/cities/delhi/gt_delhi_fort.ink`, `fort\n${quizKnot("gt_delhi_fort_battle", "gt_q_b_1")}`);
     write(`${GT}/cities/delhi/posts.ink`, "posts");
@@ -135,30 +135,29 @@ describe("loadContentSources with journey layers", () => {
     city(MILANO, "milano");
     write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
   });
-  const JAIPUR_BATTLE = { id: "jaipur_battle", quizId: "gt_q_j", storyId: "gt_jaipur_finale", landmarkId: null,
-    scope: "city_finale", cityId: "jaipur" };
-  const DELHI_BATTLE = { id: "delhi_battle", quizId: "gt_q_b", storyId: "gt_delhi_fort_battle", landmarkId: "red_fort" };
+  const JAIPUR_ITEM = { id: "jaipur_item", cityId: "jaipur" };
+  const DELHI_ITEM = { id: "delhi_item", cityId: "delhi" };
 
   it("merges catalogs in layer order, a journey's data file before its cities' in the manifest's order, with the file of every entry", () => {
     const sources = loadContentSources(root);
     expect(sources.layers.map((layer) => layer.id)).toEqual(["core", "golden_triangle", "milano"]);
-    const battles = sources.catalogs["battles/catalog.json"]!;
-    expect(battles.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "gt_battle" }, JAIPUR_BATTLE, DELHI_BATTLE] });
-    expect(battles.provenance.items.battles.map((file) => displayPath(root, file))).toEqual([
-      "content/battles/catalog.json", `${GT}/journey.data.json`, `${GT}/cities/jaipur/jaipur.data.json`, `${GT}/cities/delhi/delhi.data.json`,
+    const items = sources.catalogs["encounters/catalog.json"]!;
+    expect(items.value).toEqual({ schemaVersion: 1, items: [{ id: "core_item" }, { id: "gt_item" }, JAIPUR_ITEM, DELHI_ITEM] });
+    expect(items.provenance.items.items.map((file) => displayPath(root, file))).toEqual([
+      "content/encounters/catalog.json", `${GT}/journey.data.json`, `${GT}/cities/jaipur/jaipur.data.json`, `${GT}/cities/delhi/delhi.data.json`,
     ]);
     expect(sources.catalogs["journeys/catalog.json"]!.value).toEqual({ schemaVersion: 1, journeys: [
       { id: "golden_triangle", cities: [{ id: "jaipur" }, { id: "delhi" }] }, { id: "milano", cities: [{ id: "milano" }] },
     ] });
     // A file's own part of a catalog: a core file's JSON, a data file's catalogs[kind].
-    expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, `${GT}/cities/jaipur/jaipur.data.json`)))
-      .toEqual({ schemaVersion: 1, battles: [JAIPUR_BATTLE] });
-    expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, "content/battles/catalog.json")))
-      .toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }] });
-    expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, `${MILANO}/cities/milano/milano.data.json`))).toBeUndefined();
+    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, `${GT}/cities/jaipur/jaipur.data.json`)))
+      .toEqual({ schemaVersion: 1, items: [JAIPUR_ITEM] });
+    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, "content/encounters/catalog.json")))
+      .toEqual({ schemaVersion: 1, items: [{ id: "core_item" }] });
+    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, `${MILANO}/cities/milano/milano.data.json`))).toBeUndefined();
   });
 
-  it("reads the cities and tours of the data files, the scenarios with their city folder and the battles' quizzes of their quiz blocks", () => {
+  it("reads the cities and tours of the data files, the scenarios with their city folder and the scenes' quizzes of their quiz blocks", () => {
     const sources = loadContentSources(root);
     expect(sources.cities.map((item) => [item.id, item.layer, displayPath(root, item.file)])).toEqual([
       ["delhi", "golden_triangle", `${GT}/cities/delhi/delhi.data.json`],
@@ -168,11 +167,11 @@ describe("loadContentSources with journey layers", () => {
     const delhi = requireCity(sources, "delhi");
     expect([delhi.data, delhi.travel, delhi.settings, delhi.transit]).toEqual([{ id: "delhi" }, { cityId: "delhi" }, { hotelPlaceId: "hotel" }, undefined]);
     expect(() => requireCity(sources, "rome")).toThrow("都市 rome のデータファイル cities/rome/rome.data.json がありません");
-    // A battle's quiz: the quiz blocks of its knot with their sources, its landmark, scope and city the battle's; listed by ID then layer.
-    expect(sources.quizFiles.map((quiz) => [quiz.data, displayPath(root, quiz.file)])).toEqual([
-      [{ schemaVersion: 1, id: "gt_q_b", landmarkId: "red_fort", questions: [question("gt_q_b_1")] }, `${GT}/cities/delhi/gt_delhi_fort.ink`],
-      [{ schemaVersion: 1, id: "gt_q_j", landmarkId: null, scope: "city_finale", cityId: "jaipur", questions: [question("gt_q_j_1")] },
-        `${GT}/cities/jaipur/gt_jaipur_palace.ink`],
+    // A scene's quiz: the quiz blocks of its knot with their sources.
+    expect(sources.sceneQuizzes.map((quiz) => [quiz.knot, quiz.questions, displayPath(root, quiz.file)])
+      .sort(([a], [b]) => String(a).localeCompare(String(b)))).toEqual([
+      ["gt_delhi_fort_battle", [question("gt_q_b_1")], `${GT}/cities/delhi/gt_delhi_fort.ink`],
+      ["gt_jaipur_finale", [question("gt_q_j_1")], `${GT}/cities/jaipur/gt_jaipur_palace.ink`],
     ]);
     // The Ink of a story calls the quiz where its block stood; its lines keep their numbers.
     const fort = sources.storyFiles.find((story) => story.id === "places/gt_delhi_fort")!;
@@ -214,12 +213,12 @@ describe("loadContentSources with journey layers", () => {
 
   it("parses a merged catalog naming the data file of a bad entry", () => {
     const sources = loadContentSources(root);
-    const schema = z.object({ schemaVersion: z.literal(1), battles: z.array(z.object({ id: z.string().regex(/^[a-z_]+$/) })) });
-    expect(parseCatalog(sources, schema, "battles/catalog.json").battles).toHaveLength(4);
+    const schema = z.object({ schemaVersion: z.literal(1), items: z.array(z.object({ id: z.string().regex(/^[a-z_]+$/) })) });
+    expect(parseCatalog(sources, schema, "encounters/catalog.json").items).toHaveLength(4);
     // The last (Delhi's) entry becomes invalid.
-    sources.catalogs["battles/catalog.json"]!.value = { schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "gt_battle" }, { id: "jaipur_battle" }, { id: "Bad ID" }] };
-    expect(() => parseCatalog(sources, schema, "battles/catalog.json"))
-      .toThrow(`Invalid content in ${GT}/cities/delhi/delhi.data.json:\n  - battles[0].id: `);
+    sources.catalogs["encounters/catalog.json"]!.value = { schemaVersion: 1, items: [{ id: "core_item" }, { id: "gt_item" }, { id: "jaipur_item" }, { id: "Bad ID" }] };
+    expect(() => parseCatalog(sources, schema, "encounters/catalog.json"))
+      .toThrow(`Invalid content in ${GT}/cities/delhi/delhi.data.json:\n  - items[0].id: `);
     // A core-layer kind no layer provides is missing; a journey kind is empty (see absentCatalog).
     expect(() => parseCatalog(sources, schema, "romance/balance.json")).toThrow("Missing content file: romance/balance.json (no content layer provides it)");
     expect(sources.catalogs["tourism/catalog.json"]).toEqual({
@@ -288,7 +287,7 @@ describe("loadContentSources with journey layers", () => {
 
   it("rejects files outside the layout and images outside public/assets", () => {
     for (const relative of ["stories/places/milano_cafe_2.ink", "stories/posts/milano.ink", "cities/milano.json", "travel/milano.json",
-      "quizzes/milano_q.json", "battles/catalog.json", "cities/milano/extra/scene.ink", "cities/milano/rome.data.json", "public/logo.svg"]) {
+      "quizzes/milano_q.json", "encounters/catalog.json", "cities/milano/extra/scene.ink", "cities/milano/rome.data.json", "public/logo.svg"]) {
       write(`${MILANO}/${relative}`, relative.endsWith(".ink") ? "text" : {});
       expect(() => loadContentSources(root), relative).toThrow(`Unknown content file: ${path.join(root, MILANO, relative)}`);
       rmSync(path.join(root, MILANO, relative));
@@ -303,8 +302,8 @@ describe("loadContentSources with journey layers", () => {
   });
 
   it("reports merge conflicts and unreadable JSON with the file", () => {
-    journeyData(MILANO, { "battles/catalog.json": { schemaVersion: 2, battles: [] } });
-    expect(() => loadContentSources(root)).toThrow(/Mismatched "schemaVersion" in battles\/catalog\.json/);
+    journeyData(MILANO, { "encounters/catalog.json": { schemaVersion: 2, items: [] } });
+    expect(() => loadContentSources(root)).toThrow(/Mismatched "schemaVersion" in encounters\/catalog\.json/);
     write(`${MILANO}/journey.data.json`, '{"catalogs":');
     expect(() => loadContentSources(root)).toThrow(`Cannot read JSON ${path.join(root, `${MILANO}/journey.data.json`)}`);
     journeyData(MILANO, { "romance/balance.json": {} });
@@ -320,8 +319,8 @@ describe("writeContentMirror", () => {
     write("src/content/generated/content/old/stale.json", {});
     write("src/content/generated/content/cities/rome.json", {});
     writeContentMirror(loadContentSources(root), mirror);
-    expect(readFileSync(path.join(mirror, "battles/catalog.json"), "utf8"))
-      .toBe(`${JSON.stringify({ schemaVersion: 1, battles: [{ id: "core_battle" }] }, null, 2)}\n`);
+    expect(readFileSync(path.join(mirror, "encounters/catalog.json"), "utf8"))
+      .toBe(`${JSON.stringify({ schemaVersion: 1, items: [{ id: "core_item" }] }, null, 2)}\n`);
     // The game's former city files, from the data file's sections.
     expect(JSON.parse(readFileSync(path.join(mirror, "cities/milano.json"), "utf8"))).toEqual({ id: "milano" });
     expect(JSON.parse(readFileSync(path.join(mirror, "travel/milano.json"), "utf8"))).toEqual({ cityId: "milano" });
@@ -334,10 +333,10 @@ describe("writeContentMirror", () => {
     // Unchanged files are not rewritten (no needless reloads of a running dev server).
     const unchanged = path.join(mirror, "cities/milano.json");
     utimesSync(unchanged, new Date(2000, 0, 1), new Date(2000, 0, 1));
-    write("content/battles/catalog.json", { schemaVersion: 1, battles: [] });
+    write("content/encounters/catalog.json", { schemaVersion: 1, items: [] });
     writeContentMirror(loadContentSources(root), mirror);
     expect(statSync(unchanged).mtime.getFullYear()).toBe(2000);
-    expect(JSON.parse(readFileSync(path.join(mirror, "battles/catalog.json"), "utf8"))).toEqual({ schemaVersion: 1, battles: [] });
+    expect(JSON.parse(readFileSync(path.join(mirror, "encounters/catalog.json"), "utf8"))).toEqual({ schemaVersion: 1, items: [] });
   });
 });
 
@@ -345,7 +344,7 @@ describe("extra journey folders", () => {
   /** A journey folder outside journeys/, like the sample journey. */
   const extra = (id: string, order: number) => {
     write(`authoring/templates/${id}/manifest.json`, { schemaVersion: 1, order, id });
-    journeyData(`authoring/templates/${id}`, { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: `${id}_battle` }] } });
+    journeyData(`authoring/templates/${id}`, { "encounters/catalog.json": { schemaVersion: 1, items: [{ id: `${id}_item` }] } });
     write(`authoring/templates/${id}/${id}_opening.ink`, "story");
     write(`authoring/templates/${id}/photos/tourism/${id}/spot.png`, "png");
     write(`authoring/templates/${id}/README.md`, "notes");
@@ -362,8 +361,8 @@ describe("extra journey folders", () => {
     expect(sources.layers.map(({ id, directory }) => [id, displayPath(root, directory)])).toEqual([
       ["core", "content"], ["milan", "journeys/milan/content"], ["sample", "authoring/templates/sample"],
     ]);
-    expect(sources.catalogs["battles/catalog.json"]!.provenance.items.battles.map((file) => displayPath(root, file)))
-      .toEqual(["content/battles/catalog.json", "authoring/templates/sample/journey.data.json"]);
+    expect(sources.catalogs["encounters/catalog.json"]!.provenance.items.items.map((file) => displayPath(root, file)))
+      .toEqual(["content/encounters/catalog.json", "authoring/templates/sample/journey.data.json"]);
     expect(storyFile(sources, "places/sample_opening")).toBe(path.join(root, "authoring/templates/sample/sample_opening.ink"));
     expect(sources.publicFiles.get("assets/tourism/sample/spot.png"))
       .toBe(path.join(root, "authoring/templates/sample/photos/tourism/sample/spot.png"));

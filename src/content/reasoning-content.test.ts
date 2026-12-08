@@ -4,23 +4,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
 import { prepareContentFixture, sceneStory } from "./test-fixtures";
-import { validateBattleEvidence } from "../../scripts/battle-validation";
-import { tourismCatalogSchema } from "./tourism-schemas";
-import { battleCatalogSchema, battleSchema, type BattleDefinition } from "./schemas";
-// Read-only runtime data comes from the generated mirror.
-import battleData from "./generated/content/battles/catalog.json";
-import tourismData from "./generated/content/tourism/catalog.json";
 
-// The reasoning quizzes (推理クイズ B, C). Milan's two specials are their landmarks' quiz scenes (docs/17 stage 2c-2); Agra's
-// finale is the one battle with a reasoning round left (C), on which the battle schema's checks run.
+// The reasoning quizzes (推理クイズ B, C). Milan's two specials are their landmarks' quiz scenes (docs/17 stage 2c-2).
 let fixture: string;
-const agra = (): BattleDefinition =>
-  battleCatalogSchema.parse(battleData).battles.find((battle) => battle.id === "gt_agra_finale_battle")!;
-/** Agra's finale as a B (one contradiction proof), for the schema's B checks. */
-const asB = (battle: BattleDefinition): BattleDefinition => ({
-  ...battle, format: "B",
-  reasoning: { ...battle.reasoning!, kind: "contradiction", correctClueIds: [battle.reasoning!.correctClueIds[0]] },
-});
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-reasoning-content-"));
@@ -56,44 +42,6 @@ describe("reasoning quiz content contract", () => {
       expect(quizScene.reasoning).toBeUndefined();
       expect(quizScene.quiz).toHaveLength(3);
     }
-    expect(result.reasoningBattles).toBe(result.battles.filter((battle) => battle.reasoning).length);
-  });
-
-  it("requires one B proof or exactly two distinct C proofs, all available in the case", () => {
-    for (const battle of [asB(agra()), agra()]) {
-      const reasoning = battle.reasoning!;
-      expect(() => battleSchema.parse({ ...battle, reasoning: { ...reasoning, correctClueIds: [] } }))
-        .toThrow(/correctClueIds[\s\S]*Too small: expected array to have exactly/);
-      expect(() => battleSchema.parse({ ...battle, reasoning: { ...reasoning, correctClueIds: ["missing"] } }))
-        .toThrow("Correct evidence must be available in the case materials");
-      expect(() => battleSchema.parse({ ...battle, reasoning: { ...reasoning, caseClueIds: [...reasoning.caseClueIds, reasoning.caseClueIds[0]] } }))
-        .toThrow("must be unique");
-    }
-    const battle = agra();
-    const first = battle.reasoning!.correctClueIds[0];
-    expect(() => battleSchema.parse({ ...battle, reasoning: { ...battle.reasoning, correctClueIds: [first, first] } })).toThrow("must be unique");
-  });
-
-  it.each([["B", asB(agra())], ["C", agra()]] as const)("requires %s format and reasoning kind to match", (format, battle) => {
-    expect(() => battleSchema.parse({ ...battle, reasoning: undefined })).toThrow("must agree");
-    expect(() => battleSchema.parse({ ...battle, format: "A" })).toThrow("must agree");
-    expect(() => battleSchema.parse({ ...battle, format: format === "B" ? "C" : "B" })).toThrow("must agree");
-  });
-
-  it("limits the gimmick to an existing quiz round", () => {
-    const battle = agra();
-    expect(() => battleSchema.parse({ ...battle, reasoning: { ...battle.reasoning, roundIndex: 5 } }))
-      .toThrow(/roundIndex[\s\S]*Too big: expected number to be <=4/);
-  });
-
-  it("takes a city finale's case evidence from any landmark of its city, and no other city's", () => {
-    const tourism = tourismCatalogSchema.parse(structuredClone(tourismData));
-    const finale = agra();
-    expect(() => validateBattleEvidence(finale, tourism.clues, tourism.landmarks)).not.toThrow();
-    tourism.clues.find((clue) => clue.id === finale.reasoning!.caseClueIds[0])!.landmarkId = "duomo_milano";
-    expect(() => validateBattleEvidence(finale, tourism.clues, tourism.landmarks)).toThrow("Unknown or mismatched battle evidence");
-    expect(() => validateBattleEvidence({ ...finale, reasoning: { ...finale.reasoning!, caseClueIds: [...finale.reasoning!.caseClueIds, "missing_clue"] } },
-      tourismCatalogSchema.parse(structuredClone(tourismData)).clues, tourism.landmarks)).toThrow("Unknown or mismatched battle evidence");
   });
 
   it("keeps C's combined conclusion an interpretation, and no line of the scene gives the choice away", async () => {

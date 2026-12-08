@@ -14,21 +14,17 @@ test("autosaved progress, a battle question and the text speed are restored afte
   const balance = generated<{ defaultPlayerName: string; defaultHeroineName: string }>("romance/balance.json");
   expect(await readSave(page)).toMatchObject({ playerName: balance.defaultPlayerName, heroineName: balance.defaultHeroineName });
   await ops.goTo(page, "p_duomo");
-  await ops.readGuideToBattle(page);
+  await ops.readGuideToQuiz(page);
 
   // docs/07 acceptance 5 and 「将来のテスト」 (battle save): reloading on a question
   // resumes that same question, and a reload on its result keeps the result.
-  const question = await playUntil(page, (state) => state.activeBattle?.phase === "question" && state.activeBattle.roundIndex === 1);
+  const question = await playUntil(page, (state) => state.activeScene?.call === "question" && state.activeScene.answers?.length === 1);
   const questionText = await page.getByTestId("battle-question").getByRole("heading", { level: 2 }).textContent();
   await page.reload();
   await expect(page.getByTestId("battle-question")).toBeVisible();
   expect(await readSave(page)).toEqual(question);
   await expect(page.getByTestId("battle-question").getByRole("heading", { level: 2 })).toHaveText(questionText!);
-  const result = await playUntil(page, (state) => state.activeBattle?.phase === "result");
-  await page.reload();
-  await expect(page.getByTestId("battle-result")).toBeVisible();
-  expect(await readSave(page)).toEqual(result);
-  // Through Nora's scene after the Duomo's battle, to free time.
+  // Through Nora's scene after the Duomo's quiz scene, to free time.
   await ops.toFreeTimeThroughScenes(page);
   const progress = await readSave(page);
   expect(progress.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
@@ -90,10 +86,10 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   await page.clock.install();
   await ops.startJourney(page, "milano");
   await ops.goTo(page, "p_duomo");
-  await ops.readGuideToBattle(page);
+  await ops.readGuideToQuiz(page);
   // The talk's line before the first quiz call, with its 「問題へ進む」.
-  const talk = await playUntil(page, (state) => state.activeBattle?.phase === "dialogue" && state.activeBattle.answers.length === 0 &&
-    !!state.activeBattle.frame?.choices.some((choice) => choice.call === "quiz"));
+  const talk = await playUntil(page, (state) => !!state.activeScene && !state.activeScene.call && !state.activeScene.answers?.length &&
+    state.activeScene.frame.choices.some((choice) => choice.call === "quiz"));
   const cutIn = page.getByTestId("quiz-cutin");
   const answer = page.getByTestId("answer-A");
   const answerPoint = () => ops.centerOf(answer);
@@ -114,7 +110,8 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   await expect(page.locator("[data-dialogue-window]"), "the battle under it is out of reach").toHaveAttribute("inert", "");
   const question = await readSave(page);
   expect(question.revision).toBe(talk.revision + 1);
-  expect(question.activeBattle).toMatchObject({ phase: "question", roundIndex: 0, answers: [] });
+  expect(question.activeScene).toMatchObject({ call: "question" });
+  expect(question.activeScene?.answers ?? []).toEqual([]);
   // A finger's tap where the first answer is, the clock still held (so the cut-in cannot have ended by itself): it
   // ends the cut-in, and the answer under it is not chosen.
   const point = await answerPoint();

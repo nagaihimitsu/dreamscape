@@ -15,11 +15,6 @@ import { normalDateAvailable } from "./date-rules";
  * src/dev/condition-explain.ts).
  */
 
-/** A battle was played (any attempt, won or lost): the one place that reads battleRecords' attempts. */
-export function battlePlayed(state: Readonly<GameState>, battleId: string): boolean {
-  return state.battleRecords.some((record) => record.battleId === battleId && record.attempts > 0);
-}
-
 /** Completed ordinary dates and up to three real recovery conversations (the count the romance stages and the confession read). */
 export function completedDateCount(state: Readonly<GameState>): number {
   const ordinary = state.playedDateIds.filter((id) => dates.some((date) => date.id === id && date.kind === "normal")).length;
@@ -64,7 +59,6 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   episodesCompleted: (state, { city, atLeast }) => state.completedEpisodeIds
     .filter((id) => episodes.some((episode) => episode.id === id && episode.cityId === city)).length >= atLeast,
   cityCompleted: (state, id) => state.completedCityIds.includes(id),
-  battlePlayed,
   landmarkVisited: (state, id) => state.visitedLandmarkIds.includes(id),
   guideRead: (state, id) => state.completedGuideIds.includes(id),
   sceneDone: (state, id) => state.doneSceneIds.includes(id),

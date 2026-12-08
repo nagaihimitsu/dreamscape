@@ -1,8 +1,8 @@
 // Integration route through the whole Milan journey with the game's real Ink and domain functions
 // (formerly qa/full-route.ts), each scene started the way a player starts it: from the title
-// (newJourney), every sightseeing stop, special battle and the finale from the map
+// (newJourney), every sightseeing stop, special and the finale from the map
 // (getTravelDestinations → beginTravelEvent, as TravelMenu → travelToEvent), the guide, observation,
-// place encounters, the landmarks' quiz scenes and the finale's battle like TourismScreen, SceneScreen and BattleScreen, every action applied
+// place encounters, the landmarks' quiz scenes and the finale's scene like TourismScreen and SceneScreen, every action applied
 // with applyPlayerAction as GameApp's commit applies it. Waiting or resting at the hotel (TravelActions)
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
 // Two routes: skipped guides and wrong answers; read guides and correct answers, then the epilogue,
@@ -11,8 +11,6 @@
 import { describe, expect, it } from "vitest";
 import { dates, episodes, getCityContent, landmarks } from "../../../src/content";
 import { newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
-import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
-import { leaveBattleResult } from "../../../src/domain/chapter";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
   finishScene, activeSceneEntry, getSceneOptionAvailability, proceedFromTourism,
@@ -32,8 +30,9 @@ const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.ca
 const specials = mainEvents.filter((id) => landmarks.some((landmark) => landmark.sceneId === id));
 // The specials B and C first (they are open from the start), then the stops and the finale.
 const route = [...specials, ...episodes.filter((episode) => episode.cityId === CITY).map((episode) => episode.id)];
-/** Whether a scene is a landmark's quiz. */
-const isQuizScene = (sceneId: string) => landmarks.some((landmark) => landmark.sceneId === sceneId);
+/** Whether a scene is a quiz: a landmark's (docs/17 stage 2c-2) or the finale's (2c-3a). */
+const isQuizScene = (sceneId: string) =>
+  landmarks.some((landmark) => landmark.sceneId === sceneId) || episodes.some((episode) => episode.sceneId === sceneId);
 
 /** Apply one player action as GameApp's commit does (applyPlayerAction), then save and restore. */
 function act(state: GameState, change: (current: GameState) => GameState): GameState {
@@ -73,25 +72,6 @@ function encounterStep(s: GameState, options: PlayOptions): GameState {
   return act(s, (current) => continueAfterScene(current, finish ? finishScene(current, current.revision) : advanceScene(current, current.revision), roll));
 }
 
-/** One step of the active battle: the evidence, an answer, or go on. */
-function battleStep(s: GameState, allCorrect: boolean): GameState {
-  const active = s.activeBattle!;
-  const { battle, quiz } = getActiveBattleContent(active);
-  if (active.phase === "reasoning") {
-    // Evidence works without observing anything first.
-    expect(getReasoningContext(s)!.claimText.length).toBeGreaterThan(0);
-    let next = s;
-    for (const id of [...battle.reasoning!.correctClueIds].reverse()) next = act(next, (current) => selectReasoningClue(current, id, current.revision));
-    return act(next, (current) => submitBattleEvidence(current, current.revision));
-  }
-  if (active.phase === "question") {
-    const question = quiz.questions[active.roundIndex];
-    const answer = allCorrect ? question.correctOptionId : question.options.find((option) => option.id !== question.correctOptionId)!.id;
-    return act(s, (current) => answerBattle(current, answer, current.revision));
-  }
-  return act(s, (current) => advanceBattle(current, current.revision));
-}
-
 function playMilano(allCorrect: boolean): GameState {
   let s = newJourney("milano", ["ユウ", "ミオ"]);
   const options: PlayOptions = allCorrect ? {} : { answer: (question) => question.options.find((option) => option.id !== question.correctOptionId)!.id };
@@ -108,13 +88,7 @@ function playMilano(allCorrect: boolean): GameState {
       s = encounterStep(s, options);
     }
     else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
-    else if (s.activeBattle?.phase === "result") {
-      // The finale's result screen: 戻る.
-      s = act(s, (current) => leaveBattleResult(current, current.revision));
-    } else if (s.activeBattle) {
-      if (!quizzesSeen.includes(s.activeBattle.battleId)) quizzesSeen.push(s.activeBattle.battleId);
-      s = battleStep(s, allCorrect);
-    } else s = nextFromMap(s);
+    else s = nextFromMap(s);
   }
   // Every quiz of the city, the specials B and C among them, started from the map.
   expect(quizzesSeen).toHaveLength(7);
@@ -125,7 +99,7 @@ function playMilano(allCorrect: boolean): GameState {
     expect(guidesOpened).toContain(landmarkId);
     expect(s.completedGuideIds).toContain(landmarkId);
   }
-  // The Galleria's observation runs its fortune-teller encounter before the battle, even after wrong answers.
+  // The Galleria's observation runs its fortune-teller encounter before its quiz scene, even after wrong answers.
   expect(s.doneSceneIds).toContain("galleria_fortune");
   // (The epilogue is an ordinary scene the route above played to its end: its `# on_done: clear` cleared the city.)
   expect(s.completedCityIds).toContain(CITY);

@@ -3,7 +3,7 @@
 //   # scene: で種類を決める。本筋の knot には # at:・# priority:・# repeat: を書かない（順番は観光地の順）。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
-// - 本筋は、カタログ（tourism/catalog.json の guideStoryId、battles/catalog.json の storyId）が「places/smp_mihon_market.<knot>」の住所で指す。
+// - 本筋は、カタログ（tourism/catalog.json の guideStoryId と、観光地の欄の scene:）が「places/smp_mihon_market.<knot>」の住所で指す。
 // - 特殊戦Bを外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE

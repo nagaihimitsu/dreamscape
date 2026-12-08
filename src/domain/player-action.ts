@@ -1,5 +1,3 @@
-import { getActiveBattleContent, getBattleObservationLandmarkId, advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, canSubmitBattleEvidence, canToggleReasoningClue, chooseBattle, pressBattleClaim, selectReasoningClue, submitBattleEvidence } from "./battle";
-import { getBattleResultExits } from "./chapter";
 import { advanceCompletedJourneyCity, getPlayerDeparture, isJourneyComplete } from "./city-travel";
 import { deliverSns } from "./sns";
 import { recordAlbumPhoto } from "./album";
@@ -9,14 +7,14 @@ import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, op
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
-  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene,
   getSceneOptionAvailability, proceedFromTourism,
 } from "./scene";
 import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
 import { frameCall } from "../story/runtime";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
-import { openTourism, advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
+import { advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "./travel-destinations";
 import { miniGameOutcomeChoice, openMiniGame, type MiniGameScene } from "./minigame";
 import { miniGameDefinition } from "../minigames/registry";
@@ -89,15 +87,6 @@ export type PlayerAction =
   | { kind: "scene_press" }
   | { kind: "scene_evidence_toggle"; clueId: string }
   | { kind: "scene_evidence_submit" }
-  // Battles: BattleScreen, ReasoningPanel, the clue book (evidence, 「観光に戻って調べる」).
-  | { kind: "battle_next" }
-  | { kind: "battle_choose"; index: number }
-  | { kind: "battle_answer"; optionId: string }
-  | { kind: "battle_press" }
-  | { kind: "evidence_toggle"; clueId: string }
-  | { kind: "evidence_submit" }
-  | { kind: "battle_observe"; landmarkId: string }
-  | { kind: "battle_leave" }
   // A line's # minigame: in any of those scenes (ChoicePoint, docs/13 1.5): played, its outcome takes its choice.
   | { kind: "minigame"; outcome: string }
   // Dates: RomanceScene.
@@ -110,7 +99,7 @@ export type PlayerAction =
 /**
  * What the player can do now: every enabled control of the screen this state shows, built from
  * the same availability rules the screens use (GameApp picks the screen by the same order:
- * scene, sightseeing, battle, date, free time). Used by the exploration tests;
+ * scene, sightseeing, date, free time). Used by the exploration tests;
  * when a screen gains or changes a control, change this list with it. Free time at the day's end
  * (21:00 or later, getDayEnd) offers what its night screen does: the night actions open now and
  * the rest by its one way home (alone when there is none: the game then rests by itself).
@@ -139,36 +128,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
     return [
       { kind: "observation_next" }, ...(landmarkHasGuide(tourism.landmarkId) ? [{ kind: "guide_again" as const }] : []),
       ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId })),
-    ];
-  }
-  const battle = state.activeBattle;
-  if (battle) {
-    const observe = getBattleObservationLandmarkId(state);
-    const back: PlayerAction[] = observe ? [{ kind: "battle_observe", landmarkId: observe }] : [];
-    // A flow battle's conversation may stop at its choices (stage 5).
-    if (battle.phase === "dialogue" && battleDialogueStop(battle) === "choices")
-      return [...played ?? battle.frame!.choices.filter((choice) => battleChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "battle_choose" as const, index: choice.index })), ...back];
-    if (battle.phase === "dialogue" || battle.phase === "feedback") return [{ kind: "battle_next" }, ...back];
-    if (battle.phase === "question") {
-      const { quiz } = getActiveBattleContent(battle);
-      return [
-        ...quiz.questions[battle.roundIndex].options.map((option) => ({ kind: "battle_answer" as const, optionId: option.id })),
-        ...back,
-      ];
-    }
-    if (battle.phase === "reasoning") {
-      const rule = getActiveBattleContent(battle).battle.reasoning!;
-      return [
-        ...rule.caseClueIds.filter((clueId) => canToggleReasoningClue(state, clueId)).map((clueId) => ({ kind: "evidence_toggle" as const, clueId })),
-        ...(rule.kind === "contradiction" ? [{ kind: "battle_press" as const }] : []),
-        ...(canSubmitBattleEvidence(state) ? [{ kind: "evidence_submit" as const }] : []),
-      ];
-    }
-    const exits = getBattleResultExits(state);
-    return [
-      ...(exits.leave ? [{ kind: "battle_leave" as const }] : []),
-      ...back,
     ];
   }
   const date = state.activeDate;
@@ -205,13 +164,12 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  scene: "scene_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
+  scene: "scene_choose", guide: "guide_choose", date: "date_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
   scene: (state, index) => getSceneOptionAvailability(state, index).available,
   guide: (state, index) => guideChoiceDisplay(state, index).show === "open",
-  battle: (state, index) => battleChoiceDisplay(state, index).show === "open",
   date: (state, index) => dateChoiceDisplay(state, index).show === "open",
 } as const satisfies Record<MiniGameScene, (state: GameState, index: number) => boolean>;
 
@@ -295,14 +253,6 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "scene_press": return pressSceneClaim(state, revision);
       case "scene_evidence_toggle": return selectSceneClue(state, action.clueId, revision);
       case "scene_evidence_submit": return submitSceneEvidence(state, revision);
-      case "battle_next": return advanceBattle(state, revision);
-      case "battle_choose": return chooseBattle(state, action.index, revision, nextRoll);
-      case "battle_answer": return answerBattle(state, action.optionId, revision);
-      case "battle_press": return pressBattleClaim(state, revision);
-      case "evidence_toggle": return selectReasoningClue(state, action.clueId, revision);
-      case "evidence_submit": return submitBattleEvidence(state, revision);
-      case "battle_observe": return openTourism(state, action.landmarkId);
-      case "battle_leave": return leaveBattleToFreeTime(state, revision, nextRoll);
       case "minigame": {
         const choice = miniGameOutcomeChoice(state, action.outcome);
         return choice ? playerActionChange({ kind: CHOOSE_ACTION[choice.scene], index: choice.index }, nextRoll)(state) : state;
