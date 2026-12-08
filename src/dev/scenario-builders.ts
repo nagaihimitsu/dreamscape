@@ -711,8 +711,14 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
     if (slot === "after" && next.activeScene?.sceneId !== sceneId) {
       if (next.activeScene) throw new Error(unmetRule(next));
       const arrived = next;
-      const afterBattle = (atBattle: GameState) => untilScene(act(playBattleToResult(atBattle, {}),
-        (current) => leaveBattleToFreeTime(current, current.revision, () => ticket), "クイズの結果を閉じる"), sceneId, ticket);
+      const afterBattle = (atBattle: GameState) => {
+        let current = untilScene(act(playBattleToResult(atBattle, {}),
+          (state) => leaveBattleToFreeTime(state, state.revision, () => ticket), "クイズの結果を閉じる"), sceneId, ticket);
+        // The visit's parts its `order` puts after the battle (Cairo's Khan el-Khalili observes after it), as play meets them.
+        for (let step = 0; current.activeScene?.sceneId !== sceneId && (current.activeScene || current.activeTourism || current.activeBattle) &&
+          step < MAX_STEPS; step++) current = playOccasionStep(current, ticket);
+        return current;
+      };
       next = afterBattle(tourismToBattle(arrived, {}));
       // A scene whose condition a scene of the observation meets (Rina's crest room after the Galleria's wish): the visit
       // again, through its observation's scenes with their first choices, as play meets them.
