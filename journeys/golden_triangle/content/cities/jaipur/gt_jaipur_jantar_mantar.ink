@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ジャンタル・マンタル
 description: 石の巨大な観測器が並ぶ天文台。大日時計の日陰で、天文学者が占星術師に詰め寄っている。
 image_asset: gt_img_jaipur_jantar_mantar
-battle: gt_jaipur_main_jantar_mantar_battle
+scene: gt_jaipur_main_jantar_mantar_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_jantar_mantar
 kind: episode
 landmark: jaipur_jantar_mantar
-battle: gt_jaipur_main_jantar_mantar_battle
 title: 吉時の計算
 description: 大日時計の陰で、天文学者が占星術師に抗議していた。
 clear_title: 時刻は母に、中身は自分に
@@ -63,21 +62,11 @@ clear_description: 時刻を読み違えていたのは天文学者の方だっ�
 ……あの人、すごい勢い。何かに怒ってるみたい
 -> END
 
-::: battle gt_jaipur_main_jantar_mantar_battle
-title: 吉時の計算
-description: ジャンタル・マンタルの大日時計の陰で、天文学者が占星術師に抗議していた。博士論文の提出時刻を、母親が占いで決めたのだという。
-landmark: jaipur_jantar_mantar
-enemy_name: ディヴィヤ
-enemy_title: 時刻に厳しい天文学者
-enemy_description: ベンガルールの研究所で星を研究する博士課程の学生。秒単位の世界に生きている。占いで決めた時刻には、根拠がないと言い切る。
-quiz: gt_jaipur_main_jantar_mantar_quiz
-background: gt_bg_jaipur_jantar_mantar
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_jaipur_main_jantar_mantar_battle ===
-# scene: battle
+# scene
+# title: 吉時の計算
+# person: gt_jaipur_jantar_woman
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 巨大な三角の斜面が、空に向かって伸びていた。
@@ -101,7 +90,7 @@ portrait: abstract
 # term: gt_term_muhurat
 シャーストリー。毎朝ここで、影を眺めている。町の占星術師だよ
 # speaker: enemy
-# cutin: name
+# introduce: gt_jaipur_jantar_woman
 # voice: gt_jaipur_main_jantar_mantar_battle_divya_021
 ディヴィヤです。ベンガルールの研究所で、星の研究をしています
 # speaker: enemy
@@ -279,11 +268,11 @@ wrong: 日時計は壊れていません。地方時から標準時を求める�
 # voice: gt_jaipur_main_jantar_mantar_battle_divya_016
 だったら時刻くらい、母にあげてもいい。母が安心して眠れるなら、それも計算のうちです
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_jantar_mantar_battle_divya_017
     証人さん、全部正解でしたね。……わたしより、先に気づいてた
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_jantar_mantar_battle_divya_018
     二問正解。証人としては十分です。一問くらい外してくれないと、わたしの立場がなかった

@@ -42,7 +42,7 @@ INCLUDE modules.ink
 === gt_post_jaipur_hawa_mahal ===
 # post: heroine
 # images: gt_album_j025 gt_album_j026 gt_album_j027 gt_album_j028 gt_album_j029 gt_album_j030
-# when: battle gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
 # likes: gt_jaipur_hawa_woman
 宮殿の帰りに、大根をもらいました
 
@@ -173,7 +173,7 @@ INCLUDE modules.ink
 # post: gt_saleem
 # images: gt_sns_saleem_empty_board
 # where: jaipur_amber_fort
-# when: battle gt_jaipur_main_amber_fort_battle
+# when: done gt_jaipur_main_amber_fort_battle
 今日は、板が早く空いた。
 
 = heroine
@@ -191,7 +191,7 @@ INCLUDE modules.ink
 # post: gt_jaipur_hawa_woman
 # images: gt_sns_gaura_ticket_tin
 # where: jaipur_hawa_mahal
-# when: battle gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
 入場券の分、トマトで貯金中
 
 = heroine
@@ -205,7 +205,7 @@ INCLUDE modules.ink
 # post: gt_jaipur_city_palace_woman
 # images: gt_sns_sushma_two_kilos
 # where: 家の台所
-# when: battle gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_city_palace_battle
 二キロ、きっちり詰めたわよ
 
 = vishal
@@ -225,7 +225,7 @@ INCLUDE modules.ink
 # post: gt_jaipur_jantar_woman
 # images: gt_sns_divya_shadow_notes
 # where: jaipur_jantar_mantar
-# when: battle gt_jaipur_main_jantar_mantar_battle
+# when: done gt_jaipur_main_jantar_mantar_battle
 影を読む練習。誤差は、まだ五分
 
 = shastri
@@ -295,7 +295,7 @@ INCLUDE modules.ink
 # post: gt_vishal
 # images: gt_sns_vishal_scale
 # where: 空港のカウンター
-# when: battle gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_city_palace_battle
 # when: epilogue jaipur
 預け荷物、二十三キロちょうど
 

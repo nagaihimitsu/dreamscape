@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ブレラ絵画館
 description: ブレラで衣装係と演出家が、同じ布の端を持っている。
 image_asset: brera_courtyard_case_photo
-battle: milano_brera_c01
+scene: milano_brera_c01
 clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
 :::
 
@@ -75,6 +75,12 @@ title: 収蔵のきっかけ
 description: 《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。
 :::
 
+::: person milano_mina
+name: ミーナ
+title: 衣装を一色にしたい演出家
+description: 弟と小劇場を切り盛りする。遠くの客にも別れが伝わる衣装を選びたい。
+:::
+
 // 観光案内。
 === brera_case_guide ===
 # scene: guide
@@ -91,31 +97,16 @@ description: 《接吻》は発注者の遺贈で1886年に絵画館の所蔵に
 二人はこちらを見ず、そのまま絵画館へ入った。
 -> END
 
-::: story_battle milano_brera_c01
-title: 青い布をほどくまで
-description: ブレラで衣装係と演出家が、同じ布の端を持っている。
-action_label: ブレラ絵画館へ行く
-:::
-
-::: battle milano_brera_c01
-title: 青い布をほどくまで
-description: ブレラで衣装係と演出家が、同じ布の端を持っている。
-enemy_name: ミーナ
-enemy_title: 衣装を一色にしたい演出家
-enemy_description: 弟と小劇場を切り盛りする。遠くの客にも別れが伝わる衣装を選びたい。
-quiz: milano_special_c_brera_quiz
-format: C
-landmark: brera_case
-background: milano_brera_date
-:::
-
 // ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
-# scene: battle
+# scene
+# title: 青い布をほどくまで
+# person: milano_mina
 # background: milano_brera_date
 # speaker: narrator
 《接吻》の前に、赤と青の布を肩にかけた二人がいた。中庭で歩幅を測っていた男女だ。
-# speaker: enemy
+# speaker: milano_mina
+# introduce: milano_mina
 舞台が暗いの。青い布は沈む。別れの場面は真っ赤一色。客席の後ろまで見える
 # speaker: narrator
 話しているのは姉のほうだ。隣の弟は、借り物の青い布を畳もうとしなかった。
@@ -125,7 +116,7 @@ background: milano_brera_date
 弟さんは、どういう色にしたいんです？
 # speaker: milano_brera_brother
 俺、衣装係なのに聞かれたの、今日それが初めてです
-# speaker: enemy
+# speaker: milano_mina
 # reaction: heroine,serious
 時間がない。最後列の客が何を拾うか、絵に聞きに来たの
 # speaker: narrator
@@ -145,15 +136,15 @@ wrong: 奥へ続く行列でも、鑑賞者を画中に描き込む手法でも�
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 見る位置で、布の色より強く人を引き寄せられるのね
 - else:
-# speaker: enemy
+# speaker: milano_mina
 ずらっと奥に続く感じとは逆ね。身体を足もとから見通すから、むしろこちらへ迫る
 }
 # speaker: narrator
 マンテーニャの絵の前で、姉弟は少し立ち止まった。近づいて見えるのは、赤く目立つからではなかった。
-# speaker: enemy
+# speaker: milano_mina
 そうか、客の立つ位置まで絵に決められるのか
 # speaker: player
 舞台なら、見る向きは選べますね
@@ -174,13 +165,13 @@ wrong: 中世風の衣装は王家の結婚の証拠ではなく、この展覧�
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 お客さんも、自分の時代と一緒に絵を見てたんだ
 - else:
-# speaker: enemy
+# speaker: milano_mina
 中世の二人に見えても、それを見たのは統一の闘いの進展を祝う人々。そこを取り違えてた
 }
-# speaker: enemy
+# speaker: milano_mina
 昔のお客さんが、この二人を見て恋の話をした。そこまでは私にも見える。その先は？
 # speaker: heroine
 絵の中にあるものと、その外で起きてたこと。両方持ってきます
@@ -192,7 +183,7 @@ wrong: 中世風の衣装は王家の結婚の証拠ではなく、この展覧�
 -> reasoning ->
 { evidence_result == "failure":
     # background: milano_brera_date
-    # speaker: enemy
+    # speaker: milano_mina
     片方だけでは、色選びを政治の話につなげられない。何が見えるかと、誰がいつ見たか。それぞれ知りたい
     -> stop
 }
@@ -216,19 +207,19 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 二枚を重ねると、この青から聞こえる話が増える
 - else:
-# speaker: enemy
+# speaker: milano_mina
 国旗を思わせる色を、当時のお客は見た。恋の場面で、国のことまで思えたのね
 }
 # speaker: narrator
 弟は布を肩から外し、向かい合う姉の腕にその端をかぶせた。片足だけ先に出口へ向けている。
-# speaker: enemy
+# speaker: milano_mina
 ……そっちへ行くんだ
 # speaker: milano_brera_brother
 うん。今、最後列の人にも分かった？
-# speaker: enemy
+# speaker: milano_mina
 色は残す。別れを見せるのは、あんたのその足に任せる
 # speaker: narrator
 弟が歩き出し、姉だけが布を持ったまま残った。稽古の続きだと分かるまで、{heroine_name}も少し息を止めた。
@@ -236,7 +227,7 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
 
 === milano_brera_c01_claim ===
 # background: milano_brera_date
-# speaker: enemy
+# speaker: milano_mina
 この衣装の色が、どうして二人だけの事情より大きな話になる？　画面の中と外から一枚ずつ、根拠を借りたい
 ->->
 

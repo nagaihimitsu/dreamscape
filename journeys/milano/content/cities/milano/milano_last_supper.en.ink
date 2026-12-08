@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: The Last Supper
 description: In the old refectory, a brother won't speak, and his sister stands up when she sees his hand.
 image_asset: last_supper_photo
-battle: milano_last_supper_01
+scene: milano_last_supper_01
 clues: last_supper_perspective last_supper_apostle_groups last_supper_light last_supper_doorway last_supper_technique_card last_supper_real_windows last_supper_matthew
 :::
 
@@ -64,7 +64,6 @@ description: In the museum's guide, Matthew reaches his arms toward Christ, but 
 ::: episode milano_last_supper_episode
 kind: episode
 landmark: last_supper
-battle: milano_last_supper_01
 title: Talking with Five Fingers
 description: In the old refectory, a brother won't speak, and his sister stands up when she sees his hand.
 clear_title: The Last Supper: Clear
@@ -89,34 +88,25 @@ No. But if he needs something...
 Before she could speak to him, the woman shook her head.
 -> END
 
-::: battle milano_last_supper_01
-title: Talking with Five Fingers
-description: In the old refectory, a brother won't speak, and his sister stands up when she sees his hand.
-landmark: last_supper
-enemy_name: Ida
-enemy_title: Keeper of Her Brother's Voice
-enemy_description: Just for today, she offered to be her brother's helper. She uses their brother-and-sister signs as if everyone knows them.
-quiz: milano_main_last_supper_quiz
-background: milano_refectory
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_last_supper_01 ===
-# scene: battle
+# scene
+# title: Talking with Five Fingers
+# person: milano_ida
 # background: milano_refectory
 # speaker: heroine
 Would you like some water?
 # speaker: narrator
 The man raised one hand. When she stepped a little closer, the woman with him stepped between them.
-# speaker: enemy
-# cutin: name
+# speaker: milano_ida
+# introduce: milano_ida
 # reaction: heroine,surprised
 My brother promised to rest his voice. He has a small show this evening. If you ask him something, he'll talk for sure.
 # speaker: narrator
 Her brother nodded, his lips pressed together.
 # speaker: heroine
 I thought that hand meant “help me”...
-# speaker: enemy
+# speaker: milano_ida
 # reaction: heroine,shy
 That's his “five more minutes” hand, for me. When we were kids, he made the same hand when he wouldn't get out of the bath.
 
@@ -171,7 +161,7 @@ I only looked at the hands, so I got it wrong. Matthew wanted the people next to
 }
 # speaker: heroine
 Even the same hand means something different, depending on who it's for.
-# speaker: enemy
+# speaker: milano_ida
 Our five minutes are usually seven. You can't tell that from the painting.
 # speaker: narrator
 Her brother's shoulders went up once. He laughed without a sound and gave the watch back to his sister.

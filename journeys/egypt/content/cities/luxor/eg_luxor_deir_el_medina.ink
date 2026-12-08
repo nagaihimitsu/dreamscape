@@ -33,7 +33,7 @@ INCLUDE modules.ink
 name: デイル・エル＝メディーナ
 description: 西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、村の素人劇団が劇の稽古をしている。
 image_asset: eg_img_luxor_valley_of_kings
-battle: eg_luxor_special_b_deir_el_medina
+scene: eg_luxor_special_b_deir_el_medina
 observation: false
 clues: eg_clue_luxor_deir_strike_papyrus eg_clue_luxor_deir_absence_list eg_clue_luxor_deir_village eg_clue_luxor_deir_scribe
 :::
@@ -121,32 +121,14 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 座り込んだ……？
 -> END
 
-::: story_battle eg_luxor_special_b_deir_el_medina
-title: 一礼で終わる劇
-description: 王の墓を造った職人の村の跡で、村の素人劇団が劇の稽古をしている。最後は、みんなで王に頭を下げる場面だ。
-action_label: デイル・エル＝メディーナへ行く
-:::
-
-::: battle eg_luxor_special_b_deir_el_medina
-title: 一礼で終わる劇
-description: 王の墓を造った職人の村の跡で、村の素人劇団が劇の稽古をしている。最後は、みんなで王に頭を下げる場面だ。
-landmark: luxor_deir_el_medina
-enemy_name: ラシャ
-enemy_title: 村の劇団の座長
-enemy_description: 西岸の村の素人劇団の座長。客には明るい声で、役者には疲れた声で話す。長老の書いた台本の劇を、きれいに一礼で終わらせたい。
-enemy_quote: 「はい、そこで一礼！」
-quiz: eg_luxor_special_b_deir_el_medina_quiz
-format: B
-background: eg_bg_luxor_deir_el_medina
-portrait: abstract
-:::
-
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 第1問（給料は穀物の配給）→ 主張と資料 → 第2問（見張りの所で叫んだ言葉。資料の「求めた物」から一段で届く）→ ミニゲーム → 第3問（払われた後）。
 // 第2問・第3問を外したときに答えを言うのは、図書室の本を読んだハーリド（大人より子どもが先に知っている）。
 === eg_luxor_special_b_deir_el_medina ===
-# scene: battle
+# scene
+# title: 一礼で終わる劇
 # when: episode eg_luxor_main_valley_of_kings
+# person: eg_rasha
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 稽古が止まった。役者たちが、こちらを一斉に見ている。小道具の籠を抱えた男の子が、駆け寄ってきた。
@@ -156,21 +138,21 @@ portrait: abstract
 # speaker: heroine
 # emotion: surprised
 えっ、わたしたち？
-# speaker: enemy
-# cutin: name
+# speaker: eg_rasha
+# introduce: eg_rasha
 ハーリド。お客さんを困らせないの
 # speaker: narrator
 女の人は役者たちに手を上げて休みの合図をし、こちらには小さく頭を下げた。
-# speaker: enemy
+# speaker: eg_rasha
 すみません。村の劇団で、座長をしています。今度、村の集会所でやる劇の稽古なんです。題は「王の墓を造った人たち」
-# speaker: enemy
+# speaker: eg_rasha
 台本は、前の座長だった長老が、若いころに書いたものです。本物の村で一度やると、役者の顔が変わるので
 # speaker: narrator
 役者の一人、白いひげのおじいさんが、日陰に腰を下ろして水を飲んだ。職人の役らしい。
 # speaker: heroine
 # emotion: smile
 すてきですね。ここで稽古できるなんて
-# speaker: enemy
+# speaker: eg_rasha
 さあ、お客さんにも聞いてもらいましょう。王さまの家来が、職人たちに、働いた分を届けに来る場面。……届いたのは、何だった？
 
 ::: quiz eg_luxor_deir_el_medina_grain_pay
@@ -189,17 +171,17 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 { quiz_correct:
     # speaker: eg_khaled
     麦だ！　パンの元！
-    # speaker: enemy
+    # speaker: eg_rasha
     そう。……台本にも、そう書いてある
 - else:
     # speaker: eg_khaled
     麦だよ！　お金じゃないんだ
-    # speaker: enemy
+    # speaker: eg_rasha
     そう、穀物の配給。……お客さんより、ハーリドのほうが覚えてたわね
 }
 # speaker: eg_khaled
 だから、麦が来なかったら、座り込むんだよ。本に書いてあった
-# speaker: enemy
+# speaker: eg_rasha
 来なかった、なんて、台本にはありません
 # speaker: narrator
 ラシャはハーリドの頭に手を置き、それから、こちらに向き直った。笑顔のまま、声だけが少し低くなった。
@@ -215,7 +197,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 }
 { evidence_result == "failure":
     # background: eg_bg_luxor_deir_el_medina
-    # speaker: enemy
+    # speaker: eg_rasha
     それは、職人たちの暮らしの話でしょう。不平を言ったかどうかとは、別です
     # speaker: heroine
     # emotion: worried
@@ -225,20 +207,20 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 ラシャは、渡された紙を、役者たちにも聞こえる張った声で読みはじめた。
-# speaker: enemy
+# speaker: eg_rasha
 ラムセス3世の、二十九年。配給の止まった月。作業班は、見張りの所を、叫びながら通り——
 # speaker: narrator
 声が、途中で止まった。
-# speaker: enemy
+# speaker: eg_rasha
 ……トトメス3世の神殿の裏に、座り込んだ。払われていない穀物を求めて
 # speaker: eg_khaled
 ほら！
-# speaker: enemy
+# speaker: eg_rasha
 # reaction: enemy,surprised
 本当に……？　王さまの墓を造る人たちが？
 # speaker: narrator
 ラシャは紙を裏返し、また表に戻した。裏には、何も書いていない。
-# speaker: enemy
+# speaker: eg_rasha
 ……でも、叫んだといっても、きっと礼儀正しく。王さま万歳、とか
 
 ::: quiz eg_luxor_deir_el_medina_we_are_hungry
@@ -259,7 +241,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     答えを聞いて、役者たちがざわめいた。
     # speaker: eg_khaled
     そう！　本と同じ！　私たちは、飢えている！
-    # speaker: enemy
+    # speaker: eg_rasha
     ……王さま万歳じゃ、なかった
 - else:
     # speaker: eg_khaled
@@ -273,11 +255,11 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
 その台詞、言ってみたい
 # speaker: eg_deir_children
 言いたい！　言いたい！
-# speaker: enemy
+# speaker: eg_rasha
 だめよ。台本に、そんな台詞は——
 # speaker: narrator
 言いかけて、ラシャは役者たちの顔を見回した。白いひげのおじいさんまで、子どものような目で座長を見ている。
-# speaker: enemy
+# speaker: eg_rasha
 ……一回だけ。稽古の外で、一回だけよ
 # speaker: narrator
 役者たちが、誰が合図をするかで、もめはじめた。三人が同時に手を挙げ、三人とも「わたしが言う」と言う。
@@ -326,7 +308,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
 -
 # speaker: narrator
 ラシャは、叫ばなかった。役者たちの口もとを、一人ずつ確かめるように見ていた。
-# speaker: enemy
+# speaker: eg_rasha
 はい、おしまい！　……でも、劇の終わりは同じです。役人が穀物を払って、みんな仕事に戻って、一礼。そこで幕
 
 ::: quiz eg_luxor_deir_el_medina_to_pharaoh
@@ -355,11 +337,11 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 ラシャが何か言う前に、白いひげのおじいさんが、道の真ん中に、どっかりと座った。
 # speaker: narrator
 隣の役者も座った。一人、また一人。十人ほどの大人たちが、村の跡の道に、並んで座り込んだ。ハーリドが、いちばん端に座った。
-# speaker: enemy
+# speaker: eg_rasha
 ……何してるの
 # speaker: eg_deir_children
 座り込み。一礼の場面を、やめてくれるまで
-# speaker: enemy
+# speaker: eg_rasha
 # reaction: enemy,exclamation
 職人のまねを、座長にしないの！
 # speaker: eg_khaled
@@ -370,12 +352,12 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 {heroine_name}が、こちらの袖を引いた。それから、何も言わずに、ハーリドの隣に腰を下ろした。
 # speaker: narrator
 引かれるまま、こちらも、その隣に座った。
-# speaker: enemy
+# speaker: eg_rasha
 あなたまで！
 # speaker: heroine
 # emotion: teasing
 合図した人だけ立ってるのは、変な気がして
-# speaker: enemy
+# speaker: eg_rasha
 ……何がほしいの。一礼をやめればいいの？　叫ぶ場面を足せばいいの？
 # speaker: eg_khaled
 ほしいんじゃないよ。記録のとおりにやってるだけ
@@ -385,7 +367,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 ラシャは長いため息をつくと、台本の束から最後の頁を何枚も抜いて、座り込んだ一人ずつの手に載せていった。
 # speaker: narrator
 一礼で幕、と書いてある頁だ。こちらの手にも、一枚。
-# speaker: enemy
+# speaker: eg_rasha
 ……配給です。払いました。はい、立って
 # speaker: narrator
 座り込んだ全員が、黙って頁を受け取って、立ち上がった。ハーリドも立った。それから、一呼吸おいて、言った。
@@ -393,7 +375,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 払われた。……じゃあ、数日後。はい、数日たった
 # speaker: narrator
 全員が、また、どっかりと座った。{heroine_name}も、頁を膝にのせたまま、もう一度座った。
-# speaker: enemy
+# speaker: eg_rasha
 # reaction: enemy,sigh
 それは、記録の話でしょう！
 # speaker: eg_khaled
@@ -401,36 +383,36 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # speaker: narrator
 # pause: 800
 ラシャは、何か言い返そうとして、やめた。それから、声を上げて笑いだした。客に向ける声でも、役者に向ける声でもなかった。
-# speaker: enemy
+# speaker: eg_rasha
 ……この村の話を演じるつもりで、わたし、何も知らなかったのね
 # speaker: narrator
 ラシャは、自分の手に残った最後の頁を、ていねいに二つに折った。
-# speaker: enemy
+# speaker: eg_rasha
 座り込みを書き残した書記は、叫ぶ列にいたのかしらね。……叫ぶ勇気はなくても、書き残す勇気だけは、あったのかもしれない
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_rasha
     三つとも、あなたたちのほうが先でした。記録のとおりに。……わたしは、台本のとおりにしか覚えていなかった
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_rasha
     二つはあなたたち、一つはハーリド。……座長の番は、一つもなかったわね
 - else:
-    # speaker: enemy
+    # speaker: eg_rasha
     答えたのは、ほとんどハーリドでしたね。……次の台本は、あの子に書かせようかしら
 }
-# speaker: enemy
+# speaker: eg_rasha
 劇の終わりは、みんなで決めなさい。そのかわり、台詞は記録のとおり。勝手に足さないこと
 # speaker: eg_deir_children
 はーい！
 # speaker: eg_khaled
 終わりは、座ったまま。幕が下りても、立たない
-# speaker: enemy
+# speaker: eg_rasha
 長老には、何て言うの。台本を書いた人よ
 # speaker: eg_deir_children
 言わない。座ったまま、見せる。幕が下りても立たなかったら、長老にも分かる
 # speaker: narrator
 ラシャは、息子の頭に手を置いた。今度は、なだめるためではなかった。
-# speaker: enemy
+# speaker: eg_rasha
 ……分かりました。はい、みんな立って！　最初から。終わりは、座ったままよ
 # speaker: narrator
 # leave: enemy
@@ -453,17 +435,17 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 
 === eg_luxor_special_b_deir_el_medina_claim ===
 # background: eg_bg_luxor_deir_el_medina
-# speaker: enemy
+# speaker: eg_rasha
 王さまの墓を造った職人たちは、王に仕えることを誇りにしていました。一度も、不平を言わなかった
-# speaker: enemy
+# speaker: eg_rasha
 だから劇の終わりは、みんなで頭を下げるんです
 ->->
 
 === eg_luxor_special_b_deir_el_medina_press ===
 # background: eg_bg_luxor_deir_el_medina
-# speaker: enemy
+# speaker: eg_rasha
 職人の暮らしは、記録がたくさん残っているんです。仕事場には書記がいて、毎日のことを書き留めていた
-# speaker: enemy
+# speaker: eg_rasha
 誰が休んだか、なぜ休んだかまで。でも、不平を言ったなんて、台本には一行もありませんでした
 # speaker: heroine
 その書記さんが書いたのは、休んだ日のことだけですか？

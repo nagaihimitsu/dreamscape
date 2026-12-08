@@ -15,10 +15,11 @@ export function validateJourney(
     "episode ID",
   );
   unique(
-    journey.episodes.map((episode) => episode.battleId),
+    journey.episodes.flatMap((episode) => (episode.battleId ? [episode.battleId] : [])),
     "episode battle",
   );
-  unique(journey.storyBattles.map((encounter) => encounter.battleId), "story battle");
+  // A landmark's visit is one episode's (its quiz scene is the landmark's; docs/17 stage 2c-2).
+  unique(journey.episodes.flatMap((episode) => (episode.landmarkId ? [episode.landmarkId] : [])), "episode landmark");
   // A new arrival begins at an episode without prerequisites (any of them: the list is in the order the entries are
   // written, docs/16 stage 4c-2).
   if (journey.episodes.every((episode) => episode.requiredEpisodeIds.length))
@@ -30,19 +31,6 @@ export function validateJourney(
     finales.map((episode) => episode.cityId),
     "city finale",
   );
-  for (const encounter of journey.storyBattles) {
-    const battle = battles.find((item) => item.id === encounter.battleId);
-    // One place for a map condition (check 7): `when` or the prerequisites, not both.
-    if (encounter.when && encounter.requiredEpisodeIds.length)
-      throw new Error(`Map condition written twice: story battle ${encounter.battleId} has both when and requiredEpisodeIds (keep one; ` +
-        `with when, leave requiredEpisodeIds empty)`);
-    unique(encounter.requiredEpisodeIds, "story battle prerequisite");
-    if (encounter.requiredEpisodeIds.some((id) => !journey.episodes.some((episode) => episode.id === id && episode.kind !== "city_finale")))
-      throw new Error(`Unknown story battle prerequisite: ${encounter.battleId}`);
-    if (!battle?.reasoning || journey.episodes.some((episode) => episode.battleId === encounter.battleId) ||
-      !landmarks.some((landmark) => landmark.id === battle.landmarkId && landmark.cityId === city.id))
-      throw new Error(`Invalid story battle: ${encounter.battleId}`);
-  }
   for (const episode of journey.episodes) {
     unique(episode.requiredEpisodeIds, "episode prerequisite");
     // One place for a map condition (check 7): `when` or the prerequisites, not both.
@@ -84,15 +72,9 @@ export function validateJourney(
           `City finale must require every sightseeing episode: ${episode.id}`,
         );
     } else {
-      if (
-        !landmark ||
-        landmark.cityId !== episode.cityId ||
-        !battle ||
-        battle.scope ||
-        landmark.battleId !== battle.id ||
-        battle.landmarkId !== landmark.id
-      )
-        throw new Error(`Episode tourism/battle mismatch: ${episode.id}`);
+      // A landmark's episode is its landmark's visit, whose quiz is the landmark's scene (`scene:`; docs/17 stage 2c-2).
+      if (!landmark || landmark.cityId !== episode.cityId || !landmark.sceneId)
+        throw new Error(`An episode's landmark needs its quiz scene (the landmark's scene:): ${episode.id}`);
     }
   }
 }

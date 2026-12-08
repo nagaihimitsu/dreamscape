@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: スカラ座
 description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
 image_asset: la_scala_date_photo
-battle: milano_la_scala_b01
+scene: milano_la_scala_b01
 clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
 :::
 
@@ -54,6 +54,12 @@ title: 客席を照らす灯り
 description: 電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。
 :::
 
+::: person milano_ada
+name: アダ
+title: 捨てる日の椅子職人
+description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。
+:::
+
 // 観光案内。
 === la_scala_case_guide ===
 # scene: guide
@@ -66,35 +72,20 @@ description: 電灯の導入によって客席は明るく照らされた。資�
 座らせてもらえない椅子。劇場の外にもあるんですね
 -> END
 
-::: story_battle milano_la_scala_b01
-title: 椅子にも身元がある
-description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
-action_label: スカラ座へ行く
-:::
-
-::: battle milano_la_scala_b01
-title: 椅子にも身元がある
-description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
-enemy_name: アダ
-enemy_title: 捨てる日の椅子職人
-enemy_description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。
-quiz: milano_special_b_la_scala_quiz
-format: B
-landmark: la_scala_case
-background: milano_la_scala_date
-:::
-
 // ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
-# scene: battle
+# scene
+# title: 椅子にも身元がある
+# person: milano_ada
 # background: milano_la_scala_date
-# speaker: enemy
+# speaker: milano_ada
+# introduce: milano_ada
 祖母の椅子を片づけに来た。家族の話じゃ「スカラ座の平土間にあった」。買い手は鼻で笑った
 # speaker: narrator
 椅子を裏返すと、薄緑の塗料が桟に垂れている。祖母が台所を塗った年と同じ色だという。
 # speaker: heroine
 劇場の椅子だと分かったら、売れるんですか？
-# speaker: enemy
+# speaker: milano_ada
 # reaction: heroine,worried
 高くなる。……そしたら、捨てない口実ができる。持って帰るのに、口実ひとつ要る家なの
 
@@ -112,15 +103,15 @@ wrong: 内装の自由から公演の指揮者や楽屋の管理権は導けな�
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 客席の壁紙にまで持ち主の好みがあったのね
 - else:
-# speaker: enemy
+# speaker: milano_ada
 桟敷は借りるだけだと思ってた。持ち主が好きなふうに飾れたのね
 }
 # speaker: narrator
 アダは椅子の足を手のひらで払った。縁には、何度も持ち上げられた跡がある。
-# speaker: enemy
+# speaker: milano_ada
 祖母はここにあったと言う。買い手は、そんなことは絶対にないと言う。どっちかが嘘をついたのかな
 # speaker: player
 「絶対」のほうから調べてみよう
@@ -136,7 +127,7 @@ wrong: 内装の自由から公演の指揮者や楽屋の管理権は導けな�
 }
 { evidence_result == "failure":
     # background: milano_la_scala_date
-    # speaker: enemy
+    # speaker: milano_ada
     面白い。でも私が知りたいのは、平土間の床から椅子を動かせたかどうか。別の場所の話じゃ、買い手には通じない
     -> stop
 }
@@ -160,13 +151,13 @@ wrong: 桟敷の所有と客席の照明はどちらも史実だが、平土間�
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 違う時代の座り方が一つ見えた
 - else:
-# speaker: enemy
+# speaker: milano_ada
 買い手は平土間の椅子を知らなかった。動かして、客に貸してたのよ
 }
-# speaker: enemy
+# speaker: milano_ada
 動かせた椅子が、うちまで動いてきた。そこをつないでくれる人がいればね
 # speaker: heroine
 # emotion: serious
@@ -188,31 +179,31 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 席を持ち寄ってでも、演奏を聴きたかったのね
 - else:
-# speaker: enemy
+# speaker: milano_ada
 正式な再開を待てない人がいたのね。瓦礫の中、普通の椅子で演奏を聴いた
 }
 # speaker: narrator
 アダは買い手に電話をかけた。
-# speaker: enemy
+# speaker: milano_ada
 劇場の椅子だとは保証しません。はい。……じゃあ取りやめで
 # speaker: narrator
 切って、ようやく腰掛けた。背もたれの値札が揺れた。
 # speaker: narrator
 椅子は、アダの膝の高さにぴったりだった。
-# speaker: enemy
+# speaker: milano_ada
 子どもの頃ね、足が床につかないから、ばあちゃんがあの桟に板を渡した。いま見たら、傷が両方にある
 # speaker: heroine
 値札、どうします？
-# speaker: enemy
+# speaker: milano_ada
 取る。家で文句が出たら、今度は私が座ってるところをどかしてもらう
 -> END
 
 === milano_la_scala_b01_claim ===
 # background: milano_la_scala_date
-# speaker: enemy
+# speaker: milano_ada
 買い手の言い分はこう。「スカラ座の平土間の席は昔から全部固定。家に持って帰れた椅子なんてあるはずない」
 ->->
 
@@ -232,7 +223,7 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
 # title: 喉飴を噛む人
 # at: place p_scala
 # priority: +1
-# when: battle milano_la_scala_b01
+# when: done milano_la_scala_b01
 # person: milano_la_scala_candy_seller
 # background: milano_la_scala_date
 # speaker: narrator

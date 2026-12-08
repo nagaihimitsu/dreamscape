@@ -14,12 +14,13 @@ import { requireServedFile } from "./public-assets";
 // Narrative metadata belongs to the not-yet-written scenario. No empty string
 // or fictional opponent is promoted to a production catalog.
 const words = z.string().trim().min(1);
-const scene = z.object({ titleJa: words, descriptionJa: words, clearTitleJa: words, clearDescriptionJa: words,
-  enemyNameJa: words, enemyTitleJa: words, enemyDescriptionJa: words }).strict();
+// A landmark's episode: its quiz is the landmark's scene (docs/17 stage 2c-2), whose opponent is a person its Ink registers.
+const episodeText = z.object({ titleJa: words, descriptionJa: words, clearTitleJa: words, clearDescriptionJa: words }).strict();
+const finaleText = episodeText.extend({ enemyNameJa: words, enemyTitleJa: words, enemyDescriptionJa: words }).strict();
 const date = z.object({ titleJa: words, descriptionJa: words, memoryTitleJa: words, memoryDescriptionJa: words }).strict();
 export const journeyNarrativeSchema = z.object({
-  main: z.record(z.string(), scene), dates: z.record(z.string(), date),
-  finales: z.record(z.string(), scene.extend({ placeId: words, activityMinutes: z.number().int().positive() }).strict()),
+  main: z.record(z.string(), episodeText), dates: z.record(z.string(), date),
+  finales: z.record(z.string(), finaleText.extend({ placeId: words, activityMinutes: z.number().int().positive() }).strict()),
 }).strict();
 
 type CityTravel = z.infer<typeof travelCatalogSchema>;
@@ -38,7 +39,7 @@ export const narrativeFinalePlaces = (narrative: z.infer<typeof journeyNarrative
 
 /**
  * Derive every stable ID from the existing authored travel event and place. A scene's address is its knot's name
- * (docs/16 stage 4c-3), written in a place file: a landmark's guide and battle in the landmark's, a date in its place's,
+ * (docs/16 stage 4c-3), written in a place file: a landmark's guide and quiz scene in the landmark's, a date in its place's,
  * the finale in its venue's and the epilogue in the hotel's. The finale's venue is `finalePlaceIds` (the narrative's placeId), else the
  * finale's registered map event; before either is known its battleStoryId is null.
  */
@@ -57,8 +58,8 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
       // finale or special battle even when it shares an attraction.
       main: travel.events.filter((event) => event.category === "main" && event.id.startsWith(`${head}_main_`) &&
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
-        eventId: event.id, landmarkId: event.placeId, battleId: `${event.id}_battle`, quizId: `${event.id}_quiz`,
-        guideStoryId: `${input.eventPrefix}_${event.placeId}_guide`, battleStoryId: `${event.id}_battle`,
+        eventId: event.id, landmarkId: event.placeId, sceneId: `${event.id}_battle`,
+        guideStoryId: `${input.eventPrefix}_${event.placeId}_guide`,
       })),
       // The dates at a destination (normal dates); a special date at another place (India's hotel roof) is no scaffold date.
       dates: travel.events.filter((event) => event.category === "date" && event.id.startsWith(`${head}_date_`) &&
@@ -114,17 +115,13 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       const ownClues = input.observations.filter((clue) => clue.landmarkId === place.id).map((clue) => tourismClueSchema.parse(clue));
       if (!ownClues.length) throw new Error(`journey:scaffold: 観光地 ${place.id} の観察ポイントが観察資料にありません。`);
       clues.push(...ownClues);
+      // Its quiz is the landmark's scene (`scene:`), a # scene the author writes in the landmark's place file (docs/17 stage 2c-2).
       landmarks.push(landmarkSchema.parse({ id: place.id, cityId: plan.cityId, nameJa: place.nameJa, nameEn: place.nameEn,
         descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id], guideStoryId: item.guideStoryId,
-        battleId: item.battleId, clueIds: ownClues.map((clue) => clue.id) }));
+        sceneId: item.sceneId, clueIds: ownClues.map((clue) => clue.id) }));
       episodes.push(episodeSchema.parse({ id: event.id, kind: "episode", cityId: plan.cityId, landmarkId: place.id,
-        battleId: item.battleId, requiredEpisodeIds: [], titleJa: script.titleJa,
+        requiredEpisodeIds: [], titleJa: script.titleJa,
         descriptionJa: script.descriptionJa, clearTitleJa: script.clearTitleJa, clearDescriptionJa: script.clearDescriptionJa }));
-      battles.push(battleSchema.parse({ id: item.battleId, titleJa: script.titleJa, descriptionJa: script.descriptionJa,
-        landmarkId: place.id, enemyNameJa: script.enemyNameJa, enemyTitleJa: script.enemyTitleJa,
-        enemyDescriptionJa: script.enemyDescriptionJa, storyId: item.battleStoryId, quizId: item.quizId,
-        // The battle's Ink asks its quiz in its quiz blocks (`::: quiz <question ID>`; docs/16 stage 4b-2).
-        backgroundId: place.backgroundId, portrait: "abstract" }));
     }
     for (const item of plan.dates) {
       const event = travel.events.find((entry) => entry.id === item.eventId)!;

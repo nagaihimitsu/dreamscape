@@ -76,7 +76,6 @@ import { advanceCityEpilogue } from "../domain/epilogue";
 import {
   getBattleResultExits,
   getNextEpisode,
-  getNextStoryBattle,
 } from "../domain/chapter";
 import "../features/journey/journey.css";
 import {
@@ -516,7 +515,6 @@ export function GameApp({
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
   const nextEpisode = game ? getNextEpisode(game) : null;
-  const nextStoryBattle = game ? getNextStoryBattle(game) : null;
   const frame = active?.frame;
   // What the mini-games are given, in the story and in ミニゲーム集 (useMiniGameEnvironment.tsx).
   const miniGames = useMiniGameEnvironment({ game, auto: displaySettings.value.miniGameAuto, reduceMotion: displaySettings.value.reduceMotion,
@@ -639,8 +637,7 @@ export function GameApp({
         onReturnToFreeTime={debugMarks && canReturnToFreeTime(freeTimeReturn.current, game, journeyId, debugOn) ? () => setConfirmReturn(true) : undefined}
         onDebugBudget={debugMarks && !isDebug ? () => setDebugBudget(true) : undefined}
       />}
-      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} reasoning={!!reasoningRule} landmarkId={currentLandmarkId}
-        idle={!!idle} nextStoryBattle={nextStoryBattle} />}
+      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} reasoning={!!reasoningRule} landmarkId={currentLandmarkId} />}
       {/* A tap on main's own margin beside a narrow story scene reads on (scene-tap.ts). The screens' 手がかり帳 buttons
           read their marks from NotebookCueContext. */}
       <NotebookCueContext.Provider value={notebookCue}>
@@ -774,8 +771,6 @@ export function GameApp({
             }
             onNextEpisode={undefined}
             nextIsFinale={nextEpisode?.kind === "city_finale"}
-            nextStoryBattle={nextStoryBattle ?? undefined}
-            onNextStoryBattle={undefined}
             onEpilogue={
               resultExits.epilogue
                 ? () => commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))

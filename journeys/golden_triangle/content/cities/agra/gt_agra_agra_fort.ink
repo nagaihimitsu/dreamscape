@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: アーグラ城
 description: 赤い城壁の奥に、遠くタージを望む八角形の塔。ツアーの一行から、一人だけ動かない老人がいる。
 image_asset: gt_img_agra_agra_fort
-battle: gt_agra_main_agra_fort_battle
+scene: gt_agra_main_agra_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_agra_fort
 kind: episode
 landmark: agra_agra_fort
-battle: gt_agra_main_agra_fort_battle
 title: 大佐の座り込み
 description: アーグラ城の塔で、座り込む退役大佐の国際監視団に任命される。
 clear_title: 最前列の解説係
@@ -76,21 +75,11 @@ clear_description: 座り込みの本当の理由は、言えない車酔い。�
 ……あの人、動かないね
 -> END
 
-::: battle gt_agra_main_agra_fort_battle
-title: 大佐の座り込み
-description: アーグラ城の八角形の塔で、ツアーを拒んで座り込む退役大佐の「国際監視団」に任命される。
-landmark: agra_agra_fort
-enemy_name: ドゥッガル大佐
-enemy_title: 塔から動かない元陸軍大佐
-enemy_description: 退役した陸軍大佐。命令される側を四十年やってきた、と言う。抗議の理由は立派に語るが、本当の理由だけは口にしない。
-quiz: gt_agra_main_agra_fort_quiz
-background: gt_bg_agra_agra_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
-# scene: battle
+# scene
+# title: 大佐の座り込み
+# person: gt_agra_fort_old_man
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 出口へ流れていくツアーの一行の先頭で、添乗員が旗を振っている。
@@ -129,7 +118,7 @@ portrait: abstract
 # voice: gt_agra_main_agra_fort_001
 こ、国際……？　わたしたち、ただの観光客です
 # speaker: enemy
-# cutin: name
+# introduce: gt_agra_fort_old_man
 # voice: gt_agra_main_agra_fort_battle_duggal_004
 ドゥッガル。退役した陸軍大佐だ。観光客でも、目は二つある。十分だ
 # speaker: narrator
@@ -285,11 +274,11 @@ wrong: 大佐の言うとおりです。城の一部はインド陸軍が使っ�
 # speaker: narrator
 大佐は立ち上がり、帽子をかぶり直した。座り込みは終わった。抗議の成果として、最前列の席と、解説係の肩書きが残った。
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_agra_fort_battle_duggal_019
     監視団の報告は完璧だった。君は軍でも通用する。……車酔いの件は、報告書から削除するように
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_agra_fort_battle_duggal_020
     二問正解。監視団としては合格だ。……車酔いの件は、報告書から削除するように

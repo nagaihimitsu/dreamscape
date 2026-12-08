@@ -100,10 +100,9 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       seenPlaceIds.add(place.id);
       if (place.id === settings.hotelPlaceId) checkImage(place.backgroundId, cityIssues, true);
     }
-    const specialIds = new Set(input.journey.storyBattles.filter((entry) => {
-      const battle = input.battles.find((item) => item.id === entry.battleId);
-      return !!battle?.landmarkId && input.tourism.landmarks.some((landmark) => landmark.id === battle.landmarkId && landmark.cityId === cityId);
-    }).map((entry) => entry.battleId));
+    // A special (docs/17 stage 2c-2): a landmark of no episode whose quiz scene is its own map event.
+    const specialIds = new Set(input.tourism.landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId &&
+      !input.journey.episodes.some((episode) => episode.landmarkId === landmark.id)).map((landmark) => landmark.sceneId!));
     const finales = input.journey.episodes.filter((episode) => episode.cityId === cityId && episode.kind === "city_finale");
     const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) && !finales.some((finale) => finale.id === event.id) &&
       !input.mapSceneIds?.includes(event.id));
@@ -136,10 +135,10 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       if (event.category === "main" && finales.some((item) => item.id === event.id)) {
         // Finale references, reward and quiz are checked once at city level.
       } else if (event.category === "main" && specialIds.has(event.id)) {
-        const special = input.battles.find((item) => item.id === event.id);
-        if (!special?.landmarkId || !place?.landmarkIds?.includes(special.landmarkId))
+        const special = input.tourism.landmarks.find((item) => item.sceneId === event.id);
+        if (!special || !place?.landmarkIds?.includes(special.id))
           problem(eventIssues, "special_place_mismatch", `特殊戦の観光地・地点が不一致: ${event.id}`);
-        if (special?.landmarkId) checkBattle(special.id, special.landmarkId, cityId, eventIssues);
+        if (!input.storyExists(event.id)) problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${event.id}`);
       } else if (event.category === "main") {
         const episode = input.journey.episodes.find((item) => item.id === event.id);
         if (!episode) problem(eventIssues, "episode_missing", `観光エピソードが未登録: ${event.id}`);
@@ -147,13 +146,15 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
           if (episode.cityId !== cityId || episode.landmarkId !== event.placeId || episode.kind === "city_finale")
             problem(eventIssues, "episode_owner_mismatch", `エピソードの都市・観光地が不一致: ${event.id}`);
           if (episode.requiredEpisodeIds.length) problem(eventIssues, "tourism_order_restricted", `観光順序に前提があります: ${event.id}`);
-          checkBattle(episode.battleId, event.placeId, cityId, eventIssues);
         }
         const landmark = input.tourism.landmarks.find((item) => item.id === event.placeId);
         if (!landmark) problem(eventIssues, "landmark_missing", `観光地・観察定義が未登録: ${event.placeId}`);
         else {
-          if (landmark.cityId !== cityId || (episode && landmark.battleId !== episode.battleId) || !place?.landmarkIds?.includes(landmark.id))
-            problem(eventIssues, "landmark_owner_mismatch", `観光地・バトル・地点の参照が不一致: ${event.placeId}`);
+          if (landmark.cityId !== cityId || !place?.landmarkIds?.includes(landmark.id))
+            problem(eventIssues, "landmark_owner_mismatch", `観光地・地点の参照が不一致: ${event.placeId}`);
+          // Its quiz is the landmark's scene (`scene:`; docs/17 stage 2c-2).
+          if (!landmark.sceneId || !input.storyExists(landmark.sceneId))
+            problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${landmark.sceneId ?? event.placeId}`);
           if (landmark.guideStoryId && !input.storyExists(landmark.guideStoryId)) problem(eventIssues, "guide_story_missing", `観光案内の脚本が未登録: ${landmark.guideStoryId}`);
           const asset = input.tourism.assets.find((item) => item.id === landmark.imageAssetId);
           if (!asset || asset.isPlaceholder || !input.assetExists(asset.path)) problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}`);
@@ -197,7 +198,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       if (!travel.events.some((event) => event.id === final.id && event.category === "main"))
         problem(cityIssues, "finale_event_missing", `フィナーレの地点が未登録: ${cityId}`);
       if (!final.epilogueStoryId || !input.storyExists(final.epilogueStoryId)) problem(cityIssues, "epilogue_missing", `エピローグが未登録: ${cityId}`);
-      checkBattle(final.battleId, null, cityId, cityIssues);
+      checkBattle(final.battleId ?? "", null, cityId, cityIssues);
     }
     return { cityId, issues: cityIssues, events };
   });

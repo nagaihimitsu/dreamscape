@@ -1,7 +1,7 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
-import { startBattle } from "./battle";
-import { playBattleToResult } from "../dev/scenario-builders";
+import { playLandmarkScene } from "../dev/scenario-builders";
+import { landmarkScene } from "./chapter";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
 import { balance, dates, episodes } from "../content";
 import { defaultJourneyId } from "../content/journeys";
@@ -100,9 +100,9 @@ describe("date rules", () => {
       .toThrow("観光エピソードのクリア記録が一致しません。");
     const state = seedCurrentFreeTime(initial);
     expect(state.completedEpisodeIds).toEqual([episode.id]);
-    // Loading changes nothing, and playing the finished battle again records nothing new.
+    // Loading changes nothing, and playing the landmark's quiz scene again records nothing new.
     expect(validateGameState(JSON.parse(JSON.stringify(state)))).toEqual(state);
-    const replay = playBattleToResult(startBattle(state, episode.battleId));
+    const replay = playLandmarkScene(state, landmarkScene(episode.landmarkId)!);
     expect(replay.completedEpisodeIds).toEqual(state.completedEpisodeIds);
   });
   it("blocks locked, unknown and repeated starts without mutations", () => {

@@ -6,29 +6,27 @@ import {
 } from "./progression-check";
 
 // The progression check (unified event design stage 2b, 3.3 check 9 and its warnings) on small
-// fictional content: one city, "town", with three landmark battles (a, b, c), a finale and one date.
+// fictional content: one city, "town", with three landmark quiz scenes (a: ep_a's, and the specials sp_b and sp_c), a finale and one
+// date (docs/17 stage 2c-2: a landmark's quiz is its scene).
 
 function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, extra: Partial<ProgressionContent> = {}): ProgressionContent {
   return {
     journeys: [{ id: "trip", cities: [{ id: "town" }], initialBudget: 120 }],
     episodes: [
-      { id: "ep_a", kind: "episode", cityId: "town", landmarkId: "lm_a", battleId: "bt_a", requiredEpisodeIds: [] },
+      { id: "ep_a", kind: "episode", cityId: "town", landmarkId: "lm_a", requiredEpisodeIds: [] },
       { id: "fin", kind: "city_finale", cityId: "town", landmarkId: null, battleId: "bt_fin", requiredEpisodeIds: finale.requiredEpisodeIds ?? [], when: finale.when },
     ],
-    storyBattles: [{ battleId: "bt_b", requiredEpisodeIds: [] }, { battleId: "bt_c", requiredEpisodeIds: [] }],
-    battles: [
-      { id: "bt_a", landmarkId: "lm_a" }, { id: "bt_b", landmarkId: "lm_b" }, { id: "bt_c", landmarkId: "lm_c" },
-      { id: "bt_fin", cityId: "town", landmarkId: null, scope: "city_finale" },
-    ],
+    battles: [{ id: "bt_fin", cityId: "town", landmarkId: null, scope: "city_finale" }],
     landmarks: [
-      { id: "lm_a", cityId: "town", guideStoryId: "tourism/a" }, { id: "lm_b", cityId: "town" }, { id: "lm_c", cityId: "town", observation: false },
+      { id: "lm_a", cityId: "town", guideStoryId: "tourism/a", sceneId: "sc_a" }, { id: "lm_b", cityId: "town", sceneId: "sp_b" },
+      { id: "lm_c", cityId: "town", observation: false, sceneId: "sp_c" },
     ],
     encounters: [{ id: "en_gift", cityId: "town" }],
     sceneItems: [{ sceneId: "en_gift", cityId: "town", gives: ["key"], spends: ["key"], at: [{ visit: "lm_a" }] }],
     items: [{ id: "key", cityId: "town" }],
     dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
     travel: [{ cityId: "town", hotelPlaceId: "hotel", initialBudget: 120,
-      events: [{ id: "ep_a", placeId: "pa", admissionCost: 10 }, { id: "bt_b", placeId: "pb" }, { id: "bt_c", placeId: "pc" },
+      events: [{ id: "ep_a", placeId: "pa", admissionCost: 10 }, { id: "sp_b", placeId: "pb" }, { id: "sp_c", placeId: "pc" },
         { id: "fin", placeId: "pf" }, { id: "dt", placeId: "pd" }],
       routes: [{ fromPlaceId: "hotel", toPlaceId: "pa", cost: 20 }, { fromPlaceId: "pa", toPlaceId: "hotel", cost: 20 },
         { fromPlaceId: "hotel", toPlaceId: "pd", cost: 30 }, { fromPlaceId: "pd", toPlaceId: "hotel", cost: 30 }] }],
@@ -40,17 +38,18 @@ const kinds = (content: ProgressionContent) => progressionWarnings(content).map(
 describe("check 9: a way to clear every city", () => {
   it("passes the current rule (no when) and an equivalent when", () => {
     expect(progressionErrors(town({ requiredEpisodeIds: ["ep_a"] }))).toEqual([]);
-    expect(progressionErrors(town({ when: { all: [{ battlePlayed: "bt_a" }, { battlePlayed: "bt_b" }, { battlePlayed: "bt_c" }] } }))).toEqual([]);
+    expect(progressionErrors(town({ when: { all: [{ sceneDone: "sc_a" }, { sceneDone: "sp_b" }, { sceneDone: "sp_c" }] } }))).toEqual([]);
     expect(kinds(town({ requiredEpisodeIds: ["ep_a"] }))).toEqual([]);
   });
 
   it("stops a finale that can never show on the map, naming the city", () => {
-    expect(progressionErrors(town({ when: { battlesPlayed: { city: "town", atLeast: 4 } } }))[0]).toMatch(/^No way to clear city town: .*fin/);
+    expect(progressionErrors(town({ when: { episodesCompleted: { city: "town", atLeast: 3 } } }))[0]).toMatch(/^No way to clear city town: .*fin/);
     // The budget is 120: money >= 3000 is never met (3.9 (a)).
     expect(progressionErrors(town({ when: { money: { atLeast: 3000 } } }))).toHaveLength(1);
-    // A special battle that waits for the finale, read by the finale: never.
-    const cycle = town({ when: { battlePlayed: "bt_b" } });
-    expect(progressionErrors({ ...cycle, storyBattles: [{ battleId: "bt_b", requiredEpisodeIds: [], when: { cityCompleted: "town" } }] })).toHaveLength(1);
+    // A special that waits for the finale, read by the finale: never.
+    const cycle = town({ when: { sceneDone: "sp_b" } });
+    expect(progressionErrors(cycle)).toEqual([]);
+    expect(progressionErrors({ ...cycle, sceneWhen: { sp_b: { cityCompleted: "town" } } })).toHaveLength(1);
     // An item no scene gives is never held; one a scene gives is.
     expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }))).toEqual([]);
     expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }, { encounters: [], sceneItems: [] }))).toHaveLength(1);
@@ -73,9 +72,9 @@ describe("check 9: a way to clear every city", () => {
 });
 
 describe("check 9's warnings", () => {
-  it("warns of a city cleared only through the romance, not when a battle way is left", () => {
+  it("warns of a city cleared only through the romance, not when a quiz way is left", () => {
     expect(kinds(town({ when: { couple: true } }))).toContain("romance-only-city");
-    expect(kinds(town({ when: { any: [{ battlesPlayed: { city: "town", atLeast: 3 } }, { couple: true }] } }))).not.toContain("romance-only-city");
+    expect(kinds(town({ when: { any: [{ sceneDone: "sp_c" }, { couple: true }] } }))).not.toContain("romance-only-city");
     // 2026-11-15: the completed dates and a confession that would succeed are romance parts too; an ordinary date to start is not.
     for (const when of [{ datesCompleted: { atLeast: 1 } }, { confessionReady: true }] as Condition[]) {
       expect(kinds(town({ when })), JSON.stringify(when)).toContain("romance-only-city");
@@ -86,12 +85,12 @@ describe("check 9's warnings", () => {
   });
 
   it("warns of a condition that may never be met again, not when another way is left", () => {
-    for (const when of [{ money: { atLeast: 50 } }, { item: { id: "key", is: "held" } }, { not: { couple: true } }, { not: { battlePlayed: "bt_a" } },
+    for (const when of [{ money: { atLeast: 50 } }, { item: { id: "key", is: "held" } }, { not: { couple: true } }, { not: { sceneDone: "sc_a" } },
       // 2026-11-15: an ordinary date to start is gone once they are played; dates done only rise.
       { normalDateAvailable: true }, { datesCompleted: { atMost: 1 } }, { not: { datesCompleted: { atLeast: 2 } } }] as Condition[])
       expect(kinds(town({ when })), JSON.stringify(when)).toContain("never-met-again");
-    expect(kinds(town({ when: { all: [{ battlesPlayed: { city: "town", atLeast: 2 } }, { datesCompleted: { atLeast: 1 } }] } }))).not.toContain("never-met-again");
-    expect(kinds(town({ when: { any: [{ money: { atLeast: 50 } }, { battlesPlayed: { city: "town", atLeast: 2 } }] } }))).not.toContain("never-met-again");
+    expect(kinds(town({ when: { all: [{ sceneDone: "sp_b" }, { datesCompleted: { atLeast: 1 } }] } }))).not.toContain("never-met-again");
+    expect(kinds(town({ when: { any: [{ money: { atLeast: 50 } }, { sceneDone: "sp_b" }] } }))).not.toContain("never-met-again");
   });
 
   it("warns of clues at a landmark without an observation, naming what uses them", () => {
@@ -104,16 +103,19 @@ describe("check 9's warnings", () => {
       .map((warning) => warning.message)).toEqual([expect.stringMatching(/lists clue_d, which/)]);
   });
 
-  it("warns of a battle left after the epilogue in a journey that moves on after it", () => {
-    const content = town({ when: { battlesPlayed: { city: "town", atLeast: 2 } } });
+  it("warns of a quiz left after the epilogue in a journey that moves on after it", () => {
+    const content = town({ when: { atLeast: { count: 2, of: [{ sceneDone: "sc_a" }, { sceneDone: "sp_b" }, { sceneDone: "sp_c" }] } } });
     expect(kinds(content)).not.toContain("battle-after-epilogue");
     const moving = { ...content, journeys: [{ ...content.journeys[0], cityTransition: "after_epilogue" as const }] };
     expect(kinds(moving).filter((kind) => kind === "battle-after-epilogue")).toHaveLength(3);
-    expect(kinds({ ...moving, episodes: town({ requiredEpisodeIds: ["ep_a"] }).episodes })).not.toContain("battle-after-epilogue");
+    const all = { all: [{ sceneDone: "sc_a" }, { sceneDone: "sp_b" }, { sceneDone: "sp_c" }] };
+    expect(kinds({ ...moving, episodes: town({ when: all }).episodes })).not.toContain("battle-after-epilogue");
+    // A finale that needs only ep_a (a finale without when is not gated on the specials; docs/17 stage 2c-2) leaves them.
+    expect(kinds({ ...moving, episodes: town({ requiredEpisodeIds: ["ep_a"] }).episodes }).filter((kind) => kind === "battle-after-epilogue")).toHaveLength(2);
   });
 
   it("warns of a date that never opens", () => {
-    const content = town({}, { dates: [{ id: "dt", chapterId: "town", kind: "normal", when: { battlesPlayed: { city: "town", atLeast: 9 } } }] });
+    const content = town({}, { dates: [{ id: "dt", chapterId: "town", kind: "normal", when: { episodesCompleted: { city: "town", atLeast: 9 } } }] });
     expect(kinds(content)).toContain("never-offered");
   });
 
@@ -130,20 +132,20 @@ describe("from the current state (the exploration walk)", () => {
   const now = (change: Partial<ProgressionSnapshot>): ProgressionSnapshot => ({ ...startSnapshot(), exact: true, ...change });
 
   it("tells when a finale can no longer show on the map", () => {
-    const content = town({ when: { not: { battlePlayed: "bt_a" } } });
+    const content = town({ when: { not: { sceneDone: "sc_a" } } });
     expect(canStillClearCity(content, "town", now({}))).toBe(true);
-    expect(canStillClearCity(content, "town", now({ battles: new Set(["bt_a"]) }))).toBe(false);
+    expect(canStillClearCity(content, "town", now({ encounters: new Set(["sc_a"]) }))).toBe(false);
     const couple = town({ when: { not: { couple: true } } });
     expect(canStillClearCity(couple, "town", now({ couple: true }))).toBe(false);
     // A cleared city stays cleared.
-    expect(canStillClearCity(content, "town", now({ battles: new Set(["bt_a"]), cities: new Set(["town"]) }))).toBe(true);
+    expect(canStillClearCity(content, "town", now({ encounters: new Set(["sc_a"]), cities: new Set(["town"]) }))).toBe(true);
   });
 
   it("tells how much money the remaining required main parts lack", () => {
     const content = town({ requiredEpisodeIds: ["ep_a"] });
     expect(moneyShortNow(content, "town", now({ money: 60 }))).toBeUndefined();
     expect(moneyShortNow(content, "town", now({ money: 40 }))).toBe(10);
-    expect(moneyShortNow(content, "town", now({ money: 0, battles: new Set(["bt_a"]) }))).toBeUndefined();
+    expect(moneyShortNow(content, "town", now({ money: 0, encounters: new Set(["sc_a"]) }))).toBeUndefined();
   });
 });
 
@@ -160,10 +162,10 @@ describe("check 9: the author-started epilogue (then: epilogue; 3.9 (d))", () =>
 
   it("reads a stage-4 starter by its moment: an arrival's scene by its condition at the city's start, a date's", () => {
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true }] }))).toEqual([]);
-    // The arrival comes once, before anything of the city is played: a battle of the city is never played by then.
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { battlePlayed: "bt_a" } }] })))
+    // The arrival comes once, before anything of the city is played: a quiz of the city is never played by then.
+    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { sceneDone: "sc_a" } }] })))
       .toHaveLength(1);
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_any", cityId: "town", anytime: true, when: { battlePlayed: "bt_a" } }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_any", cityId: "town", anytime: true, when: { sceneDone: "sc_a" } }] }))).toEqual([]);
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_dt", cityId: "town", dateIds: ["dt"] }] }))).toEqual([]);
     // A starter with no moment that opens (a ticket counter without admission, a departure): never.
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
@@ -200,14 +202,17 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(carried(held))).toEqual([]);
     // No scene of old gives it: never held.
     expect(progressionErrors(carried(held, { sceneItems: [] }))[0]).toMatch(/^No way to clear city town: /);
-    // Given only by old's epilogue, which old (no finale) never reaches; by a battle of old that is never played.
+    // Given only by old's epilogue, which old (no finale) never reaches; by a battle of old that is never played; by a quiz scene of no landmark's.
     expect(progressionErrors(carried(held, { sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })] }))).toHaveLength(1);
     expect(progressionErrors(carried(held, { sceneItems: [scene("bt_never", "old", ["memo"], { main: { battle: "bt_never" } })] }))).toHaveLength(1);
   });
 
   it("7: holds a scene's item back until its main part or its moment comes", () => {
-    const keyFrom = (where: Pick<Scene, "main" | "at">) => progressionErrors(town({ when: keyHeld }, { encounters: [], sceneItems: [scene("giver", "town", ["key"], where)] }));
-    expect(keyFrom({ main: { battle: "bt_b" } })).toEqual([]);
+    const keyFrom = (where: Pick<Scene, "main" | "at">, sceneId = "giver") =>
+      progressionErrors(town({ when: keyHeld }, { encounters: [], sceneItems: [scene(sceneId, "town", ["key"], where)] }));
+    // A landmark's quiz scene gives once it is played.
+    expect(keyFrom({}, "sp_b")).toEqual([]);
+    expect(keyFrom({ main: { battle: "bt_fin" } })).toHaveLength(1);
     expect(keyFrom({ main: { epilogue: "town" } })).toHaveLength(1);
     // An inserted scene: at a visit whose landmark the city reaches, at the hotel; at the city's own finale, epilogue or departure: never in time.
     expect(keyFrom({ at: [{ visit: "lm_a" }] })).toEqual([]);
@@ -243,7 +248,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(spent)).toEqual([]);
     expect(progressionWarnings(spent).find((warning) => warning.kind === "never-met-again")?.message)
       .toMatch(/^Finale condition may never be met again: city town's finale fin .*an item carried through the journey also by a choice in an earlier city/);
-    expect(kinds({ ...spent, episodes: spent.episodes.map((episode) => episode.id === "fin" ? { ...episode, when: { any: [held, { battlesPlayed: { city: "town", atLeast: 2 } }] } } : episode) }))
+    expect(kinds({ ...spent, episodes: spent.episodes.map((episode) => episode.id === "fin" ? { ...episode, when: { any: [held, { sceneDone: "sp_b" }] } } : episode) }))
       .not.toContain("never-met-again");
   });
 
@@ -256,12 +261,12 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     // A guide's item: a start at town skips the guides (cityStart reads no guide), so it counts as outside the main path.
     const base = town({ when: held });
     const oldGuide = (sceneItems: Scene[]) => carried(held, {
-      sceneItems, episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", battleId: "bt_old", requiredEpisodeIds: [] }],
-      battles: [...base.battles, { id: "bt_old", landmarkId: "lm_old" }], landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", guideStoryId: "tourism/old" }],
+      sceneItems, episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", requiredEpisodeIds: [] }],
+      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", guideStoryId: "tourism/old", sceneId: "sc_old" }],
     });
     expect(progressionErrors(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toEqual([]);
     expect(kinds(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toContain("earlier-item-start");
-    expect(kinds(oldGuide([scene("old_battle", "old", ["memo"], { main: { battle: "bt_old" } })]))).not.toContain("earlier-item-start");
+    expect(kinds(oldGuide([scene("sc_old", "old", ["memo"], {})]))).not.toContain("earlier-item-start");
     // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity).
     const oldEpilogue = (cityTransition: "manual" | "after_epilogue") => carried(held, {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition }],
@@ -273,7 +278,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(kinds(oldEpilogue(cityTransition)), cityTransition).not.toContain("earlier-item-start");
     // The history of an earlier city's ordinary item that no main scene gives.
     expect(kinds(carried({ item: { id: "letter", is: "gifted" } }))).toContain("earlier-item-start");
-    expect(kinds(carried({ any: [held, { battlesPlayed: { city: "town", atLeast: 2 } }] }, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] })))
+    expect(kinds(carried({ any: [held, { sceneDone: "sp_b" }] }, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] })))
       .not.toContain("earlier-item-start");
     expect(kinds(carried(keyHeld))).not.toContain("earlier-item-start");
   });
@@ -320,20 +325,20 @@ describe("check 10: an event at a tour-only place (tour stage 2a)", () => {
   it("reads the tour's and its offers' conditions: one offer that can come is enough", () => {
     const never: Condition = { battlePlayed: "bt_none" };
     expect(progressionErrors(toured([tour([{ price: 50, when: never }])]))).toHaveLength(1);
-    expect(progressionErrors(toured([tour([{ price: 50, when: never }, { price: 80, when: { battlePlayed: "bt_b" } }])]))).toEqual([]);
+    expect(progressionErrors(toured([tour([{ price: 50, when: never }, { price: 80, when: { sceneDone: "sp_b" } }])]))).toEqual([]);
     expect(progressionErrors(toured([tour([{ price: 50 }], never)]))).toHaveLength(1);
     // A tour whose other event step can never show does not reach this one either.
-    const both = { ...tour([{ price: 50 }]), eventIds: ["ep_a", "bt_b"] };
+    const both = { ...tour([{ price: 50 }]), eventIds: ["ep_a", "sp_b"] };
     expect(progressionErrors(toured([both]))).toEqual([]);
-    expect(progressionErrors(toured([both], { storyBattles: [{ battleId: "bt_b", requiredEpisodeIds: [], when: never }, { battleId: "bt_c", requiredEpisodeIds: [] }] })))
+    expect(progressionErrors(toured([both], { sceneWhen: { sp_b: never } })))
       .toHaveLength(1);
   });
 
   it("counts a tour-only event at its tour's cheapest offer without a condition, and the main parts' payments", () => {
-    // ep_a by the map: 20 + 20 + 10 (fares and admission); the finale and the special battles have no fare or admission here.
-    expect(requiredCitySpend(town({ requiredEpisodeIds: ["ep_a"] }), "town")).toEqual({ eventIds: ["fin", "ep_a", "bt_b", "bt_c"], money: 50 });
-    expect(requiredCitySpend(toured([tour([{ price: 300 }, { price: 200, when: { battlePlayed: "bt_b" } }, { price: 250 }])]), "town").money).toBe(250);
-    expect(requiredCitySpend(toured([tour([{ price: 200, when: { battlePlayed: "bt_b" } }])]), "town").money).toBe(200);
+    // ep_a by the map: 20 + 20 + 10 (fares and admission); the finale has no fare or admission here.
+    expect(requiredCitySpend(town({ requiredEpisodeIds: ["ep_a"] }), "town")).toEqual({ eventIds: ["fin", "ep_a"], money: 50 });
+    expect(requiredCitySpend(toured([tour([{ price: 300 }, { price: 200, when: { sceneDone: "sp_b" } }, { price: 250 }])]), "town").money).toBe(250);
+    expect(requiredCitySpend(toured([tour([{ price: 200, when: { sceneDone: "sp_b" } }])]), "town").money).toBe(200);
     expect(requiredCitySpend(toured([tour([{ price: 250 }])], { mainPayments: { ep_a: 30, fin: 5 } }), "town").money).toBe(285);
     // The money warning reads the same: a budget of 120 does not cover a 250 tour.
     expect(kinds(toured([tour([{ price: 250 }])]))).toContain("money-shortfall");
@@ -341,15 +346,15 @@ describe("check 10: an event at a tour-only place (tour stage 2a)", () => {
   });
 
   it("reads a tour file's shape: its event steps' events in order", () => {
-    expect(tourProgression({ id: "tr", cityId: "town", offers: [{ price: 1, when: { battlePlayed: "bt_b" } }],
-      steps: [{ kind: "leg" }, { kind: "event", eventId: "ep_a" }, { kind: "leg" }, { kind: "event", eventId: "bt_c" }] }))
-      .toEqual({ id: "tr", cityId: "town", offers: [{ price: 1, when: { battlePlayed: "bt_b" } }], eventIds: ["ep_a", "bt_c"] });
+    expect(tourProgression({ id: "tr", cityId: "town", offers: [{ price: 1, when: { sceneDone: "sp_b" } }],
+      steps: [{ kind: "leg" }, { kind: "event", eventId: "ep_a" }, { kind: "leg" }, { kind: "event", eventId: "sp_c" }] }))
+      .toEqual({ id: "tr", cityId: "town", offers: [{ price: 1, when: { sceneDone: "sp_b" } }], eventIds: ["ep_a", "sp_c"] });
   });
 });
 
 describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an observation finds", () => {
   const now = (change: Partial<ProgressionSnapshot>): ProgressionSnapshot => ({ ...startSnapshot(), exact: true, ...change });
-  // lm_b has an observation (bt_b is held there), lm_c has none (observation: false).
+  // lm_b has an observation (sp_b is its quiz), lm_c has none (observation: false).
   const clues = [{ id: "clue_b", landmarkId: "lm_b" }, { id: "clue_c", landmarkId: "lm_c" }];
   type Scene = Parameters<typeof sceneItemsOf>[0][number];
   const scene = (change: Partial<Scene>): Scene => ({ id: "tk", cityId: "town", at: [{ visit: "lm_a" }], done: {}, options: [], ...change });
@@ -362,8 +367,8 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(progressionErrors(reading("clue_b"))).toEqual([]);
     expect(progressionErrors(reading("clue_c", heardBy(scene({ options: [{ clues: ["clue_c"] }] }))))).toEqual([]);
     expect(progressionErrors(reading("clue_c", heardBy(scene({ done: { clues: ["clue_c"] } }))))).toEqual([]);
-    // A battle's conversation gives it once the battle can be played; a departure's scene only after the finale.
-    expect(progressionErrors(reading("clue_c", heardBy(scene({ id: "bt_b", main: { battle: "bt_b" }, at: [], options: [{ clues: ["clue_c"] }] }))))).toEqual([]);
+    // A landmark's quiz scene gives it once it can be played; a departure's scene only after the finale.
+    expect(progressionErrors(reading("clue_c", heardBy(scene({ id: "sp_b", at: [], options: [{ clues: ["clue_c"] }] }))))).toEqual([]);
     expect(progressionErrors(reading("clue_c", heardBy(scene({ at: [{ depart: "town" }], done: { clues: ["clue_c"] } }))))).toHaveLength(1);
     // A clue never turns back: it counts as met for good (no "may never be met again" warning).
     expect(kinds(reading("clue_b"))).not.toContain("never-met-again");
@@ -384,12 +389,12 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(canStillClearCity(once, "town", now({ seenEncounters: new Set(["tk"]) }))).toBe(true);
     const always = reading("clue_c", heardBy(scene({ repeat: "always", options: [{ clues: ["clue_c"] }] })));
     expect(canStillClearCity(always, "town", now({ encounters: new Set(["tk"]) }))).toBe(true);
-    // A battle's conversation gives it on the battle's first play only.
-    const battle = reading("clue_c", heardBy(scene({ id: "bt_b", main: { battle: "bt_b" }, at: [], options: [{ clues: ["clue_c"] }] })));
-    expect(canStillClearCity(battle, "town", now({}))).toBe(true);
-    expect(canStillClearCity(battle, "town", now({ battles: new Set(["bt_b"]) }))).toBe(false);
+    // A landmark's quiz scene gives it on its first play only.
+    const quiz = reading("clue_c", heardBy(scene({ id: "sp_b", at: [], options: [{ clues: ["clue_c"] }] })));
+    expect(canStillClearCity(quiz, "town", now({}))).toBe(true);
+    expect(canStillClearCity(quiz, "town", now({ encounters: new Set(["sp_b"]) }))).toBe(false);
     // An observation is never counted as over.
-    expect(canStillClearCity(reading("clue_b"), "town", now({ landmarks: new Set(["lm_b"]), battles: new Set(["bt_b"]) }))).toBe(true);
+    expect(canStillClearCity(reading("clue_b"), "town", now({ landmarks: new Set(["lm_b"]), encounters: new Set(["sp_b"]) }))).toBe(true);
   });
 
   it("from the real records: a date played once gives no more, unless it is played again with its choices' tags (repeatable, not reward-only-once)", () => {
@@ -425,12 +430,12 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(progressionErrors(later)).toHaveLength(1);
   });
 
-  it("reads an earlier city's clue as its source comes there: only an optional date's warns (romance only, a later-city start), a battle's does not", () => {
+  it("reads an earlier city's clue as its source comes there: only an optional date's warns (romance only, a later-city start), a quiz's does not", () => {
     const base = town({ when: { clue: "clue_c" } });
     const earlier = (given: Scene) => reading("clue_c", {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120 }],
-      episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", battleId: "bt_old", requiredEpisodeIds: [] }],
-      battles: [...base.battles, { id: "bt_old", landmarkId: "lm_old" }], landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
+      episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", requiredEpisodeIds: [] }],
+      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", sceneId: "sc_old" }],
       dates: [...base.dates, { id: "old_dt", chapterId: "old", kind: "normal" }],
       ...heardBy(given),
     });
@@ -439,8 +444,8 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(kinds(fromDate)).toEqual(expect.arrayContaining(["romance-only-city", "earlier-item-start"]));
     expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
       .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene, guide or encounter there gives: .*only with clue_c; .*may lack the clue/);
-    // The earlier city's battle gives it: on every way, and on a later-city start's main path.
-    const fromBattle = earlier(scene({ id: "bt_old", cityId: "old", main: { battle: "bt_old" }, at: [], options: [{ clues: ["clue_c"] }] }));
+    // The earlier city's landmark quiz scene gives it: on every way, and on a later-city start's main path.
+    const fromBattle = earlier(scene({ id: "sc_old", cityId: "old", at: [], options: [{ clues: ["clue_c"] }] }));
     expect(progressionErrors(fromBattle)).toEqual([]);
     expect(kinds(fromBattle)).not.toContain("romance-only-city");
     expect(kinds(fromBattle)).not.toContain("earlier-item-start");

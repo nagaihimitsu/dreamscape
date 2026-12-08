@@ -12,10 +12,10 @@ try {
     console.log(JSON.stringify(buildJourneyFragments(input, JSON.parse(readFileSync(narrativePath!, "utf8")), selectedCities), null, 2));
   } else {
     const requirements = journeyRequirements(input, selectedCities);
-    const scene = { titleJa: null, descriptionJa: null, clearTitleJa: null, clearDescriptionJa: null,
-      enemyNameJa: null, enemyTitleJa: null, enemyDescriptionJa: null };
+    const episode = { titleJa: null, descriptionJa: null, clearTitleJa: null, clearDescriptionJa: null };
+    const scene = { ...episode, enemyNameJa: null, enemyTitleJa: null, enemyDescriptionJa: null };
     const narrativeTemplate = {
-      main: Object.fromEntries(requirements.flatMap((city) => city.main.map((item) => [item.eventId, scene]))),
+      main: Object.fromEntries(requirements.flatMap((city) => city.main.map((item) => [item.eventId, episode]))),
       dates: Object.fromEntries(requirements.flatMap((city) => city.dates.map((item) => [item.eventId,
         { titleJa: null, descriptionJa: null, memoryTitleJa: null, memoryDescriptionJa: null }]))),
       finales: Object.fromEntries(requirements.map((city) => [city.cityId, { ...scene, placeId: null, activityMinutes: null }])),

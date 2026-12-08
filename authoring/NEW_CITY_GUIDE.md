@@ -76,16 +76,17 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
 | 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
-| 観光地 | 案内の knot（案内のない観光地は対決の knot）のすぐ上の `::: landmark` の欄。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
+| 観光地 | 案内の knot（案内のない観光地はクイズの場面の knot）のすぐ上の `::: landmark` の欄。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
 | 観察ポイント | 観光地の欄の隣の `::: clue` の欄。`factId`・`relatedQuestionIds`・写真の上の範囲 `region`・出典 `sources` は都市のデータファイルの `tourism/catalog.json` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
 | 本筋・フィナーレ | 観光地の欄（フィナーレは対決の欄）の隣の `::: episode` の欄 | 最小 |
-| クイズの相手（対決） | 対決の knot のすぐ上の `::: battle` の欄 | 最小 |
-| クイズ（通常3問・フィナーレ5問） | 対決の knot のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
+| 観光地のクイズの場面 | 観光地の欄の `scene:` が指す場面（`# scene`。相手は `# person:`。2026-12-08） | 最小 |
+| フィナーレの相手（対決） | フィナーレの knot のすぐ上の `::: battle` の欄 | 最小 |
+| クイズ（観光地3問・フィナーレ5問） | クイズの場面かフィナーレの knot のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
 | 名前で話す人 | 都市の台本 `<旅行編>/cities/<都市ID>/<都市ID>.ink` の `::: person` の欄（SNS の `sns` は都市のデータファイルの `progression/story.json`） | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink`（同じフォルダの中なら、いくつに分けてもよい） | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
 | デート・行き先・思い出 | デートの knot のすぐ上の `::: date`・`::: destination` の欄、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。行き先の `nameEn`・`facts` とデートの `validationContexts` は都市のデータファイル | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
-| 推理クイズB・C | `::: battle`・`::: story_battle` の欄、推理の資料 `reasoning` は都市のデータファイルの `battles/catalog.json` | 仕上げ（物語に合うときだけ） |
+| 推理クイズB・C | 話のない観光地の欄の `scene:` が指す場面と、同じIDの地図の出来事。推理の資料 `reasoning` は都市のデータファイルの `scenes/catalog.json` | 仕上げ（物語に合うときだけ） |
 | 道中交流・差し込みの場面の出典 | 場所のファイルの knot、データファイルの `scenes/catalog.json` | 仕上げ |
 | 品物 | 都市の台本 `<都市ID>.ink` の `::: item` の欄（条件つきの行のある `linesJa` は都市のデータファイルの `encounters/catalog.json`） | 仕上げ |
 | ツアー | 同じデータファイルの `tours` | 仕上げ |
@@ -285,10 +286,10 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：レイトン式の3択を中心に、見え方が変わる問いを作る。
 - 前に要るもの：手順4（出典）、手順8（どの回でどんな問いか）。推理クイズの証拠は手順6の観察ポイント。
 - 作るもの：
-  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の欄の `quiz`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
+  - 観光地のクイズ：観光地の欄の `scene:` が指すクイズの場面（`# scene`。手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
   - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決の欄は `scope: city_finale`・`city: <都市ID>` で、`landmark` は書かない。`quiz` は `<頭>_finale_quiz`）。エピソードの欄は `kind: city_finale` と `battle`・`epilogue_story`。
-  - 推理クイズB・C：対決の欄の `format`（`B`・`C`）と、都市のデータファイルの `battles/catalog.json` の、対決のIDの項目の `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。対決の欄の隣に `::: story_battle <対決ID>` の欄（前提 `required_episodes` か `when`・案内文 `title`・`description`・ボタン名 `action_label`）。
+  - 推理クイズB・C（特殊戦）：話のない観光地の欄の `scene:` が指す場面に、クイズの欄と `-> reasoning ->` を書き、都市のデータファイルの `scenes/catalog.json` の、場面のIDの項目に `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。場面と同じIDの地図の出来事を置き、地図に出る条件は場面の頭の `# when:`（2026-12-08。前の `::: story_battle` の欄はなくした）。
   - 時点に置くクイズの場面（駅前など、地図に出ない所。2026-11-18。2026-12-08 の docs/17 段階2c-1 から場面に書く）：手がかりだけを持つ観光地を `::: landmark` の欄で足し（案内の knot を置かず `observation: false`、`battle:` を書かない。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。相手は `::: person` の欄で足し（任意で紹介のひとこと `quote`）、場面（`# scene`）の頭の `# person:` で指し、その knot にクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。推理の資料は、データファイルの `scenes/catalog.json` に場面のIDで書く。脚本は手順10の表の「時点に置くクイズの場面」。
 - 守る決まり：
   - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
@@ -311,8 +312,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | --- | --- | --- |
 | 到着 | 宿のファイル（`<頭>_<宿>.ink`。knot は `<頭>_arrival`） | `# scene`・`# at: arrive <都市>`・`# priority: +1`（都市の名前の絵の後に出る。2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3） |
 | 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。すぐ上の観光地の欄 `::: landmark` の案内になる（`guide_story` は書かなくてよい）。要らない場所は書かない |
-| 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。すぐ上にクイズの相手の欄 `::: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
-| 推理クイズB・C | その観光地 | 主張は `<バトル>_claim`、追及は `<バトル>_press`。`- (stop)` の次に `-> reasoning ->`。戻ると `reasoning_action`・`evidence_result` |
+| 観光地のクイズ | その観光地（knot は観光地の欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、任意で `# introduce:`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。正解の枝に余韻の1行（2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-2） |
+| 推理クイズB・C | その観光地（話のない観光地） | 観光地のクイズと同じ場面に `-> reasoning ->`。主張は `<場面>_claim`、追及は `<場面>_press`。地図に出る条件は `# when:` |
 | 時点に置くクイズの場面 | 時点の場所（駅前など） | 場面（`# scene`）の頭に相手の `# person:` と `# at:`・`# priority:`、任意の `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:`。knot の中にクイズの欄と `-> reasoning ->`。`# when:` は番が来たときの条件。場面が終わると時点の次の手番へ続く（[CONTENT_GUIDE の「クイズの場面を時点に置く」](CONTENT_GUIDE.md#クイズの場面を時点に置く)） |
 | フィナーレ | 会場の地点 | クイズの欄を5つ |
 | デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
@@ -594,7 +595,7 @@ flowchart TD
 | 4 調査 | 9 クイズの問題・解説 | 確かめた出典のない事実で問題を作らない（AGENTS.md） |
 | 5 写真 | 6 都市データ | 画像を先に置く。観察の `region`・クイズの欄の `reveal`・SHA-256 は決まった写真に合わせる |
 | 6 都市データ | 10 シナリオの検査 | `# background:`・地点・出来事のIDがないと、Ink が検査を通らない |
-| 9 クイズ | 10 対決の会話の完成、12 取り込み | クイズの欄は対決の knot に書く。取り込みにはクイズと出典が要る |
+| 9 クイズ | 10 対決の会話の完成、12 取り込み | クイズの欄はクイズの場面かフィナーレの knot に書く。取り込みにはクイズと出典が要る |
 | 10 シナリオ | 16 演出の札・15 アルバム・17後半 | 札を付ける行がまだない |
 | 10 シナリオ | 10b 編集者の改稿 | 編集者は書き上がった稿を読む。書く人に書きながら直させると、面白さを考える力が削られる |
 | 10〜12 | 21 バランス | 出入りの表は、書いた場面と札から作る |

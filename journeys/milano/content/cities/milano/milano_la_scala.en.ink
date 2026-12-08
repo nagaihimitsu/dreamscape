@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: La Scala
 description: In front of La Scala, there is a chair. It's not for sale, and it's not for sitting.
 image_asset: la_scala_date_photo
-battle: milano_la_scala_b01
+scene: milano_la_scala_b01
 clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
 :::
 
@@ -54,6 +54,12 @@ title: Lights for the seats
 description: With electric lights, the seating area became brightly lit. The source does not say how the chairs were fixed.
 :::
 
+::: person milano_ada
+name: Ada
+title: Chair Maker on Clearing-Out Day
+description: On the morning she closes her repair workshop, she wants to keep just one chair, her grandmother's. More than its history, she wants a reason to decide.
+:::
+
 // 観光案内。
 === la_scala_case_guide ===
 # scene: guide
@@ -66,35 +72,20 @@ She said “Sorry” once, thought for a moment, and then said, “It's mine.”
 A chair you're not allowed to sit on. So there are some outside the theatre too.
 -> END
 
-::: story_battle milano_la_scala_b01
-title: Even a Chair Has a Story
-description: In front of La Scala, there is a chair. It's not for sale, and it's not for sitting.
-action_label: Go to La Scala
-:::
-
-::: battle milano_la_scala_b01
-title: Even a Chair Has a Story
-description: In front of La Scala, there is a chair. It's not for sale, and it's not for sitting.
-enemy_name: Ada
-enemy_title: Chair Maker on Clearing-Out Day
-enemy_description: On the morning she closes her repair workshop, she wants to keep just one chair, her grandmother's. More than its history, she wants a reason to decide.
-quiz: milano_special_b_la_scala_quiz
-format: B
-landmark: la_scala_case
-background: milano_la_scala_date
-:::
-
 // ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
-# scene: battle
+# scene
+# title: Even a Chair Has a Story
+# person: milano_ada
 # background: milano_la_scala_date
-# speaker: enemy
+# speaker: milano_ada
+# introduce: milano_ada
 I came to get rid of my grandmother's chair. My family says it “was on the main floor of La Scala.” The buyer just laughed.
 # speaker: narrator
 When she turned the chair over, pale green paint had dripped onto the bar under the seat. She said it was the same color her grandmother used on the kitchen that year.
 # speaker: heroine
 If it turns out to be a theatre chair, can you sell it?
-# speaker: enemy
+# speaker: milano_ada
 # reaction: heroine,worried
 It'll be worth more. ...Then I'll have an excuse not to throw it away. In my family, you need an excuse to bring something home.
 
@@ -112,15 +103,15 @@ wrong: Being free to decorate does not mean they chose the conductor or controll
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 So even the wallpaper in the boxes showed the owners' taste.
 - else:
-# speaker: enemy
+# speaker: milano_ada
 I thought people only rented the boxes. So the owners could decorate them however they liked.
 }
 # speaker: narrator
 Ada brushed the chair legs with her hand. The edges had marks from being lifted many times.
-# speaker: enemy
+# speaker: milano_ada
 My grandmother says it was here. The buyer says that could never be true. Did one of them lie?
 # speaker: player
 Let's check the “never” part first.
@@ -136,7 +127,7 @@ Touching it only tells us about this chair. To learn about all the other chairs,
 }
 { evidence_result == "failure":
     # background: milano_la_scala_date
-    # speaker: enemy
+    # speaker: milano_ada
     Interesting. But I want to know if chairs on the main floor could be moved. A story about some other place won't work on the buyer.
     -> stop
 }
@@ -160,13 +151,13 @@ wrong: Owning boxes and lighting the theatre are both true history, but they don
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 Now I can see one way people sat, in a different time.
 - else:
-# speaker: enemy
+# speaker: milano_ada
 The buyer didn't know about the main floor chairs. They moved them and rented them to visitors.
 }
-# speaker: enemy
+# speaker: milano_ada
 A chair that could move, moved all the way to our house. If only someone could connect those two.
 # speaker: heroine
 # emotion: serious
@@ -188,31 +179,31 @@ wrong: Selling boxes at auction or building another practice room is not about t
 
 # background: milano_la_scala_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_ada
 They wanted to hear the music so much, they even brought their own seats.
 - else:
-# speaker: enemy
+# speaker: milano_ada
 Some people couldn't wait for the official reopening. In the ruins, they listened to music on ordinary chairs.
 }
 # speaker: narrator
 Ada called the buyer.
-# speaker: enemy
+# speaker: milano_ada
 I can't promise it's a theatre chair. Yes. ...Then let's call it off.
 # speaker: narrator
 She hung up and finally sat down. The price tag on the back swung.
 # speaker: narrator
 The chair was just right for Ada's knees.
-# speaker: enemy
+# speaker: milano_ada
 When I was little, my feet didn't reach the floor, so Grandma put a board across that bar. Look, there are marks on both sides.
 # speaker: heroine
 What will you do with the price tag?
-# speaker: enemy
+# speaker: milano_ada
 Take it off. If anyone at home complains, this time they'll have to move me off it first.
 -> END
 
 === milano_la_scala_b01_claim ===
 # background: milano_la_scala_date
-# speaker: enemy
+# speaker: milano_ada
 Here's what the buyer says: “The seats on La Scala's main floor were always fixed. No chair from there could ever go home with anyone.”
 ->->
 
@@ -232,7 +223,7 @@ Not this chair's history, but the “always” part. What record, for which seat
 # title: Crunching a Throat Sweet
 # at: place p_scala
 # priority: +1
-# when: battle milano_la_scala_b01
+# when: done milano_la_scala_b01
 # person: milano_la_scala_candy_seller
 # background: milano_la_scala_date
 # speaker: narrator

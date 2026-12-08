@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: City Palace
 description: A royal palace with connected courtyards. In front of a silver jar as tall as a person, a mother and son are arguing.
 image_asset: gt_img_jaipur_city_palace
-battle: gt_jaipur_main_city_palace_battle
+scene: gt_jaipur_main_city_palace_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_city_palace
 kind: episode
 landmark: jaipur_city_palace
-battle: gt_jaipur_main_city_palace_battle
 title: Five Kilos of Pickles
 description: At the City Palace, you are made the referee in an argument between a son leaving for Germany and a mother who wants to send him with pickles.
 clear_title: Two Kilos and a Weekly Call
@@ -64,23 +63,13 @@ The young man held a small scale. A glass jar peeked out of the woman's bag.
 ...Those two are fighting about something. A scale and a jar...?
 -> END
 
-::: battle gt_jaipur_main_city_palace_battle
-title: Five Kilos of Pickles
-description: In front of the silver jars at the City Palace, you are made the judge of an argument between a mother who wants her son to take pickle to Germany and the son who refuses.
-landmark: jaipur_city_palace
-enemy_name: Sushma
-enemy_title: Mother who tries to keep her son with pickles
-enemy_description: A mother in Jaipur. She wants to pack her son's travel bag with jars she made in each season. Her trump card is that even a king took his own water.
-quiz: gt_jaipur_main_city_palace_quiz
-background: gt_bg_jaipur_city_palace
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：審判の報酬のライムの漬物を受け取る
 === gt_jaipur_main_city_palace_battle ===
-# scene: battle
+# scene
+# title: Five Kilos of Pickles
 # on_done: item gt_jaipur_sushma_lime_pickle
+# person: gt_jaipur_city_palace_woman
 # background: gt_bg_jaipur_city_palace
 # speaker: narrator
 Behind the person-sized silver jars, the argument got louder as you came closer.
@@ -107,7 +96,7 @@ Sorry for the noise. I'm Vishal. Next week I leave for Germany for work.
 # voice: gt_jaipur_main_city_palace_battle_vishal_003
 It's the last weekend, so we came to see the palace as a family.
 # speaker: enemy
-# cutin: name
+# introduce: gt_jaipur_city_palace_woman
 # voice: gt_jaipur_main_city_palace_battle_sushma_002
 Excuse me, traveler. You're from another country, right?
 # speaker: heroine
@@ -280,11 +269,11 @@ Sushma and Vishal fell silent at the same time. The mother spoke first.
 # voice: gt_jaipur_main_city_palace_battle_vishal_007
 Two kilos and a weekly call. ...All right.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_city_palace_battle_sushma_015
     Judge, every answer right! You know this palace better than my son.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_city_palace_battle_sushma_016
     Two answers right. As a judge, you pass. Though laughing costs you points.

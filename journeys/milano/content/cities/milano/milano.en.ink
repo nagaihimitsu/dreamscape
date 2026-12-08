@@ -80,6 +80,7 @@ name: Regular (woman)
 ::: person milano_ida
 name: Ida
 description: A younger sister staying with her brother while he rests his voice. She reads his gestures for him.
+title: Keeper of Her Brother's Voice
 :::
 
 ::: person milano_last_supper_brother

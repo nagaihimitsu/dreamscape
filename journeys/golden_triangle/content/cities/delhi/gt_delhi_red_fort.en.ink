@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Red Fort
 description: In the old shopping street inside the gate, you are bombarded with English questions by junior high school students on a field trip.
 image_asset: gt_img_delhi_red_fort
-battle: gt_delhi_main_red_fort_battle
+scene: gt_delhi_main_red_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_red_fort
 kind: episode
 landmark: delhi_red_fort
-battle: gt_delhi_main_red_fort_battle
 title: Questions in English
 description: At the Red Fort, a school trip class fires English questions at you.
 clear_title: The Thirty-Ninth Listener
@@ -81,21 +80,11 @@ In front of the bangle shelves, her steps slowed all by themselves. From far awa
 ...Just looking. I'm just looking. I haven't bought anything yet.
 -> END
 
-::: battle gt_delhi_main_red_fort_battle
-title: Questions in English
-description: At the shopping street by the Red Fort, thirty-eight middle school students on a field trip fire English questions at you. One boy does not open his notebook.
-landmark: delhi_red_fort
-enemy_name: Ms. Nidhi
-enemy_title: Teacher guarding the bus an hour from now
-enemy_description: The teacher in charge of a school trip. She carries thirty-eight students, English homework and the time of the bus home. She is used to saying sorry, but she also counts the student who has not spoken for a year.
-quiz: gt_delhi_main_red_fort_quiz
-background: gt_bg_delhi_red_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
-# scene: battle
+# scene
+# title: Questions in English
+# person: gt_nidhi
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 Chhatta Chowk, an old covered market just inside the gate.
@@ -113,7 +102,7 @@ Interview, please!
 What, what, me? Wait, forty of you?
 # speaker: enemy
 # reaction: enemy,sigh
-# cutin: name
+# introduce: gt_nidhi
 # voice: gt_delhi_main_red_fort_battle_nidhi_001
 Thirty-eight. Two are in the toilet. ...Sorry, I'm Nidhi, their teacher
 # speaker: narrator
@@ -324,13 +313,13 @@ Thirty-eight children listened, and no one made fun.
 # voice: gt_delhi_main_red_fort_007
 That was amazing. I think I'll remember that story all my life
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: narrator
     Anjali shouted from the line.
     # speaker: gt_anjali
     # voice: gt_delhi_main_red_fort_battle_anjali_004
     Foreigner, all answers right! No fair, come back next year! I'll ask harder ones!
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: narrator
     Anjali held up two fingers.
     # speaker: gt_anjali

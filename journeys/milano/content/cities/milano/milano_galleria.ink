@@ -9,7 +9,7 @@ INCLUDE modules.ink
 name: ヴィットーリオ・エマヌエーレ2世のガッレリア
 description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
 image_asset: galleria_milano_photo
-battle: milano_galleria_01
+scene: milano_galleria_01
 clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
 :::
 
@@ -44,11 +44,16 @@ description: 中央の通路は店舗の入口だけで終わらない。ガッ�
 ::: episode milano_galleria_episode
 kind: episode
 landmark: galleria_vittorio_emanuele_ii
-battle: milano_galleria_01
 title: そこ、映っています
 description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
 clear_title: ガッレリア編 クリア
 clear_description: 録音を消した広場に、今度は自分の足で戻れる。
+:::
+
+::: person milano_sandro
+name: サンドロ
+title: 笑顔を借りる広告屋
+description: ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。
 :::
 
 // 観光案内。
@@ -68,23 +73,14 @@ clear_description: 録音を消した広場に、今度は自分の足で戻れ�
 今の、巻き戻したのわたしじゃないよね
 -> END
 
-::: battle milano_galleria_01
-title: そこ、映っています
-description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
-landmark: galleria_vittorio_emanuele_ii
-enemy_name: サンドロ
-enemy_title: 笑顔を借りる広告屋
-enemy_description: ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。
-quiz: milano_main_galleria_quiz
-background: milano_galleria
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
-# scene: battle
+# scene
+# title: そこ、映っています
+# person: milano_sandro
 # background: milano_galleria
-# speaker: enemy
-# cutin: name
+# speaker: milano_sandro
+# introduce: milano_sandro
 # reaction: heroine,serious
 そのまま、そのまま。今度は初めて会った感じで、こっちに笑って
 # speaker: heroine
@@ -93,11 +89,11 @@ background: milano_galleria
 男は足もとのケースから香水瓶を取り、二人の顔に重ねて画面を確認した。
 # speaker: narrator
 赤い鞄の女は、さっきから三度目の往復に入っている。
-# speaker: enemy
+# speaker: milano_sandro
 瓶だけじゃ客は買わない。後ろに恋人がいれば、続きが気になる
 # speaker: player
 誰が撮っていいって？
-# speaker: enemy
+# speaker: milano_sandro
 ガッレリアを歩いてて、背景になるなって方が難しいよ
 
 ::: quiz milano_galleria_q1
@@ -122,7 +118,7 @@ wrong: 城と港、ブレラと旧食堂はこの通路の両端ではない。 
 }
 # speaker: heroine
 通り抜ける道で待っていれば、人はそりゃ映ります。でも、この人の顔はあなたの商品じゃないです
-# speaker: enemy
+# speaker: milano_sandro
 # reaction: heroine,worried
 君の手にも録音機があるけどね
 # speaker: narrator
@@ -153,13 +149,13 @@ wrong: drawing の一語から画室を連想する読みや、家具販売に�
 }
 # speaker: narrator
 彼女は削除を押し、今度はレンズの前に立った。
-# speaker: enemy
+# speaker: milano_sandro
 いい顔。そのまま香水持って
 # speaker: heroine
 持ちません。今撮ってるぶんを見せてください
 # speaker: narrator
 サンドロは画面を胸に伏せ、床のモザイクへ顎をしゃくった。雄牛の上で、また誰かがかかとで回っている。
-# speaker: enemy
+# speaker: milano_sandro
 次はあれだ。「ミラノの幸運の香り」。回る人と、この街の牛。説明いらずだろ
 # speaker: milano_galleria_bag_woman
 その牛、ほんとにミラノの牛？
@@ -186,7 +182,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 # speaker: heroine
 ミラノの床でも、雄牛はトリノの印。「この街の牛」じゃなかったんですね
 }
-# speaker: enemy
+# speaker: milano_sandro
 ……コピーは書き直しだ。「よその街の幸運」じゃ、香水は売れない
 # speaker: narrator
 伏せた画面の端に、鞄の女が手を差し入れた。
@@ -194,7 +190,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 私にも
 # speaker: narrator
 三人に画面を囲まれて、男は二人の映ったテイクを消した。鞄の女は、自分の分の出演料を受け取るまで引かなかった。
-# speaker: enemy
+# speaker: milano_sandro
 次は人形でやるよ。あれは時間単価が安い
 # speaker: narrator
 ケースにしまった瓶をもう一度出して、男は自分の顔の前に置いた。

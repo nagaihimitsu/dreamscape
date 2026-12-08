@@ -83,55 +83,10 @@
           "cityId",
           "landmarkId",
           "requiredEpisodeIds",
-          "battleId",
           "titleJa",
           "descriptionJa",
           "clearTitleJa",
           "clearDescriptionJa"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "storyBattles": {
-      "default": [],
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "battleId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "requiredEpisodeIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9_]*$"
-            }
-          },
-          "when": {},
-          "titleJa": {
-            "type": "string",
-            "minLength": 1,
-            "language": "ja"
-          },
-          "descriptionJa": {
-            "type": "string",
-            "minLength": 1,
-            "language": "ja"
-          },
-          "actionLabelJa": {
-            "type": "string",
-            "minLength": 1,
-            "language": "ja"
-          }
-        },
-        "required": [
-          "battleId",
-          "requiredEpisodeIds",
-          "titleJa",
-          "descriptionJa",
-          "actionLabelJa"
         ],
         "additionalProperties": false
       }

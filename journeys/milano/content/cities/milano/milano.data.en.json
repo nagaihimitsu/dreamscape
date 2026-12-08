@@ -9841,43 +9841,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "milano_la_scala_b01",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "scala_mobile",
-              "scala_box",
-              "scala_light"
-            ],
-            "correctClueIds": [
-              "scala_mobile"
-            ]
-          }
-        },
-        {
-          "id": "milano_brera_c01",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "brera_colours",
-              "brera_show",
-              "brera_view",
-              "brera_legacy"
-            ],
-            "correctClueIds": [
-              "brera_colours",
-              "brera_show"
-            ]
-          }
-        }
-      ]
-    },
     "romance/date_catalog.json": {
       "schemaVersion": 1,
       "dates": [
@@ -10867,6 +10830,36 @@
               "claimJa": "The altarpiece of the church of San Domenico in Camerino arrived at Brera in 1811, together with works taken from churches and monasteries in the Marche region. The officials wanted a collection where art school students could study many different schools of painting. The three main panels stayed at Brera, and the three upper pieces went to different places."
             }
           ]
+        },
+        {
+          "id": "milano_la_scala_b01",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "scala_mobile",
+              "scala_box",
+              "scala_light"
+            ],
+            "correctClueIds": [
+              "scala_mobile"
+            ]
+          }
+        },
+        {
+          "id": "milano_brera_c01",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "brera_colours",
+              "brera_show",
+              "brera_view",
+              "brera_legacy"
+            ],
+            "correctClueIds": [
+              "brera_colours",
+              "brera_show"
+            ]
+          }
         }
       ]
     },

@@ -2,7 +2,7 @@
 // - knot が1つの投稿、その中の stitch（= 名前）が1件のコメント。コメントの最初の行がコメント、次の行からが返事。
 // - アーグラの常連（彼女の投稿にコメントする人）は4人：サミール・ドゥッガル・ヴィムラー（どれもアーグラで誰もが会う）と、
 //   デリーのカムラ（フィナーレで「アーグラでも、言いたいことは言いなさい」を思い出す。エピローグの「カムラさんに、報告できる」の相手）。
-//   ヴィムラーは、会う前に届くかもしれない投稿では # when: battle gt_agra_main_itimad_tomb_battle を付ける。
+//   ヴィムラーは、会う前に届くかもしれない投稿では # when: done gt_agra_main_itimad_tomb_battle を付ける。
 // - ヒロインの投稿は5つ：到着（白鳥）・アーグラ城（監視団）・フィナーレ（五十人の前で）は誰でも通る。ラーム・バーグ・アクバル廟はデートの後。
 // - 二人がしたことへの反応：ラーム・バーグの「今のところは」（flag gt_agra_said_for_now）、アクバル廟で猿に取られた物
 //   （雨の匂いの小瓶が芝生で割れた・取り返した・サングラス）。どれも # one_of: で書き分ける。
@@ -43,7 +43,7 @@ We're not newlyweds. That's the only part
 === gt_post_agra_agra_fort ===
 # post: heroine
 # images: gt_album_a025 gt_album_a026 gt_album_a030 gt_album_a031
-# when: battle gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_agra_fort_battle
 # likes: gt_riya
 I've been appointed to the international watch team
 
@@ -102,7 +102,7 @@ Is the swan on your complaint list?
 ...Not yet
 
 = vimla
-# when: battle gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_itimad_tomb_battle
 # speaker: gt_vimla
 Check a complaint before you write it down.
 # speaker: heroine
@@ -165,7 +165,7 @@ I'll count them
 # post: gt_nikhil
 # images: gt_sns_nikhil_map
 # where: A restaurant near the Taj
-# when: battle gt_agra_main_taj_mahal_battle
+# when: done gt_agra_main_taj_mahal_battle
 One map. Zero slides
 
 = tanvi
@@ -206,7 +206,7 @@ That's enough
 # post: gt_agra_fort_old_man
 # images: gt_sns_duggal_front_seat
 # where: The road to Jaipur
-# when: battle gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_agra_fort_battle
 Report from the front row. All clear.
 
 = riya
@@ -224,7 +224,7 @@ Watch team, request accepted
 # post: gt_vimla
 # images: gt_sns_vimla_neem
 # where: agra_itimad_tomb
-# when: battle gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_itimad_tomb_battle
 Number forty-three: in your own words
 
 = heroine
@@ -238,7 +238,7 @@ Still wrong
 # post: gt_agra_fatehpur_man
 # images: gt_sns_mukesh_roof
 # where: A building site outside the city
-# when: battle gt_agra_main_fatehpur_sikri_battle
+# when: done gt_agra_main_fatehpur_sikri_battle
 The roof went on at four, on schedule
 
 = heroine

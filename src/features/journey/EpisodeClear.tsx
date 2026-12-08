@@ -4,7 +4,8 @@ import { FitText } from "../../components/FitText";
 
 /** The episode the open quiz's result has just completed, if any (its clear title and record show on the result card). */
 export function clearedEpisodeOf(game: GameState) {
-  const episode = episodes.find((item) => item.battleId === game.activeBattle?.battleId);
+  const battleId = game.activeBattle?.battleId;
+  const episode = battleId === undefined ? undefined : episodes.find((item) => item.battleId === battleId);
   return episode && game.completedEpisodeIds.includes(episode.id) ? episode : undefined;
 }
 

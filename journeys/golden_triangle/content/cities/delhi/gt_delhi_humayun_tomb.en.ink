@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Humayun's Tomb
 description: A garden divided into four by water channels. On the benches in the shade, many pairs sit a little apart.
 image_asset: gt_img_delhi_humayun_tomb
-battle: gt_delhi_main_humayun_tomb_battle
+scene: gt_delhi_main_humayun_tomb_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_humayun_tomb
 kind: episode
 landmark: delhi_humayun_tomb
-battle: gt_delhi_main_humayun_tomb_battle
 title: The Third Friend
 description: At Humayun's Tomb, two college students who meet in secret ask you to act as a "friend."
 clear_title: The Day Nobody Met Anybody
@@ -67,21 +66,11 @@ Saying that, she looked back at the third tree once more.
 ...But I imagined it a little. Let's go see inside the tomb. If we walk along the water channel, we should see it from the front.
 -> END
 
-::: battle gt_delhi_main_humayun_tomb_battle
-title: The Third Friend
-description: At Humayun's Tomb, two university students who have been meeting in secret ask you to pretend to be their friend. The uncle who appears is a former tax inspector.
-landmark: delhi_humayun_tomb
-enemy_name: Suresh
-enemy_title: The uncle who can smell a false tax return
-enemy_description: He was an income tax inspector for thirty-five years. He questions his niece's companions like an account book. For some reason, a red rose is pinned in his chest pocket.
-quiz: gt_delhi_main_humayun_tomb_quiz
-background: gt_bg_delhi_humayun_tomb
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
-# scene: battle
+# scene
+# title: The Third Friend
+# person: gt_suresh
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # leave: enemy
@@ -131,7 +120,7 @@ What are you doing in a place like this? ...Who is that young man?
 # speaker: narrator
 Mehr explained that you were foreign friends, and that her classmate was your guide. {heroine_name} didn't deny it. It was closer to saying she missed the chance to deny it.
 # speaker: enemy
-# cutin: name
+# introduce: gt_suresh
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_003
 I'm Suresh. This girl's uncle. I was an income tax inspector for thirty-five years. I can smell a report that doesn't add up.
 # speaker: narrator
@@ -327,11 +316,11 @@ The reports that never add up are the family books.
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_025
 When I was young, all the young people met here too.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_humayun_tomb_battle_suresh_020
     Your report was perfect. As an inspector, I'll say this. ...It was so perfect that it was suspicious.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_humayun_tomb_battle_suresh_021
     Your report had just one mistake. Today, I'll forgive it with a correction.

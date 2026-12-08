@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Jantar Mantar
 description: An observatory with huge stone instruments lined up. In the shade of the Great Sundial, an astronomer is pressing an astrologer.
 image_asset: gt_img_jaipur_jantar_mantar
-battle: gt_jaipur_main_jantar_mantar_battle
+scene: gt_jaipur_main_jantar_mantar_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_jantar_mantar
 kind: episode
 landmark: jaipur_jantar_mantar
-battle: gt_jaipur_main_jantar_mantar_battle
 title: Calculating the Lucky Hour
 description: In the shadow of the great sundial, an astronomer is protesting to an astrologer.
 clear_title: The Time to Mother, the Content to Herself
@@ -63,21 +62,11 @@ A young woman in glasses was walking straight toward him.
 ...She's so fast. She looks angry about something.
 -> END
 
-::: battle gt_jaipur_main_jantar_mantar_battle
-title: Calculating the Lucky Hour
-description: In the shadow of the great sundial at Jantar Mantar, an astronomer is protesting to an astrologer. His mother chose the time to hand in his doctoral thesis by astrology.
-landmark: jaipur_jantar_mantar
-enemy_name: Divya
-enemy_title: Astronomer who is strict about time
-enemy_description: A doctoral student who studies the stars at a research institute in Bengaluru. He lives in a world of seconds. He says plainly that a time picked by astrology has no basis.
-quiz: gt_jaipur_main_jantar_mantar_quiz
-background: gt_bg_jaipur_jantar_mantar
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_jaipur_main_jantar_mantar_battle ===
-# scene: battle
+# scene
+# title: Calculating the Lucky Hour
+# person: gt_jaipur_jantar_woman
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 The slope of the huge triangle stretched toward the sky.
@@ -101,7 +90,7 @@ The old man gave you a light nod.
 # term: gt_term_muhurat
 I'm Shastri. Every morning I watch the shadows here. I'm the town's astrologer.
 # speaker: enemy
-# cutin: name
+# introduce: gt_jaipur_jantar_woman
 # voice: gt_jaipur_main_jantar_mantar_battle_divya_021
 I'm Divya. I study stars at a research institute in Bengaluru.
 # speaker: enemy
@@ -279,11 +268,11 @@ Divya, what time will you hand in your thesis?
 # voice: gt_jaipur_main_jantar_mantar_battle_divya_016
 Then I can give the time to my mother. If she can sleep in peace, that's part of the calculation too.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_jantar_mantar_battle_divya_017
     Witness, you got everything right. ...You noticed before I did.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_jantar_mantar_battle_divya_018
     Two right. That's enough for a witness. If you had missed at least one, I would have had no standing.

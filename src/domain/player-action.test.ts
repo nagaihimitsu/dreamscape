@@ -2,17 +2,18 @@
 // from: the list is built from the same rule functions the screens call, and each offered action
 // changes the game.
 import { describe, expect, it } from "vitest";
-import { battles, episodes, getCityContent, journeyConfig } from "../content";
+import { episodes, landmarks, scenes } from "../content";
 import { defaultJourneyId, journeys } from "../content/journeys";
 import {
-  cityStart, clearCity, completedCity, correctAnswer, departFromClearedCity, newJourney, openBattleScene, openEpilogueScene, readEpilogue, wrongAnswer,
+  cityStart, clearCity, completedCity, correctAnswer, departFromClearedCity, newJourney, openEpilogueScene, openLandmarkScene, readEpilogue, wrongAnswer,
   type AnswerPicker,
 } from "../dev/scenario-builders";
 import { getActiveBattleContent, getBattleOutcome } from "./battle";
-import { battleCityId, storyBattlesForCity } from "./chapter";
+import { battleCityId, landmarkScene } from "./chapter";
 import { isJourneyComplete } from "./city-travel";
 import { isAuthoredEpilogueCity } from "./epilogue";
 import { openOccasion } from "./occasion";
+import { activeSceneEntry } from "./scene";
 import { isRoundTripDestination } from "./round-trip";
 import { createGame, type GameState } from "./game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "./player-action";
@@ -23,15 +24,15 @@ import { DAY_END, NIGHT_START } from "./travel";
 const roll = () => 0;
 const kinds = (actions: PlayerAction[]) => actions.map((action) => action.kind);
 const apply = (state: GameState, action: PlayerAction) => applyPlayerAction(state, playerActionChange(action, roll));
-/** Play the open battle on (next, or the right answer) until `done` holds. */
+/** Play the open scene on (next, or the right answer) until `done` holds. */
 function until(initial: GameState, done: (state: GameState) => boolean): GameState {
   let state = initial;
   for (let step = 0; !done(state); step++) {
-    expect(step, "the battle did not get there").toBeLessThan(200);
-    const active = state.activeBattle!;
-    const right = active.phase === "question" ? getActiveBattleContent(active).quiz.questions[active.roundIndex].correctOptionId : null;
-    const action = listPlayerActions(state).find((item) => item.kind === "battle_next" || (item.kind === "battle_answer" && item.optionId === right));
-    expect(action, `nothing moves the battle on in phase ${active.phase}`).toBeDefined();
+    expect(step, "the scene did not get there").toBeLessThan(200);
+    const active = state.activeScene!;
+    const right = active.call === "question" ? activeSceneEntry(active).quiz![active.answers?.length ?? 0].correctOptionId : null;
+    const action = listPlayerActions(state).find((item) => item.kind === "scene_next" || (item.kind === "scene_answer" && item.optionId === right));
+    expect(action, `nothing moves the scene ${active.sceneId} on`).toBeDefined();
     state = apply(state, action!);
   }
   return state;
@@ -60,36 +61,34 @@ describe("the actions a player can take now", () => {
     for (const action of actions) expect(apply(state, action), JSON.stringify(action)).not.toBe(state);
   });
 
-  it("a battle question offers its three answers, and a landmark's battle the way back to its observation", () => {
+  it("a landmark's quiz scene offers its question's three answers", () => {
     const cityId = startCity(defaultJourneyId);
     const episode = episodes.find((item) => item.cityId === cityId && item.kind !== "city_finale")!;
-    const question = until(openBattleScene(newJourney(defaultJourneyId), episode.battleId), (state) => state.activeBattle!.phase === "question");
-    const landmarkId = battles.find((battle) => battle.id === episode.battleId)!.landmarkId!;
+    const question = until(openLandmarkScene(newJourney(defaultJourneyId), landmarkScene(episode.landmarkId)!), (state) => state.activeScene?.call === "question");
     expect(listPlayerActions(question)).toEqual([
-      { kind: "battle_answer", optionId: "A" }, { kind: "battle_answer", optionId: "B" }, { kind: "battle_answer", optionId: "C" },
-      { kind: "battle_observe", landmarkId },
+      { kind: "scene_answer", optionId: "A" }, { kind: "scene_answer", optionId: "B" }, { kind: "scene_answer", optionId: "C" },
     ]);
   });
 
-  const storyBattle = (kind: "contradiction" | "connection") => journeyConfig.storyBattles
-    .map((entry) => battles.find((battle) => battle.id === entry.battleId)!)
-    .find((battle) => battle.reasoning?.kind === kind && battleCityId(battle.id) === startCity(defaultJourneyId));
-  it.each(["contradiction", "connection"] as const)("special battle (%s): the clue book offers the clues the screen lets the player choose, and the evidence once enough are chosen", (kind) => {
-    const battle = storyBattle(kind);
-    expect(battle, `the default journey's first city has a ${kind} battle`).toBeDefined();
-    const rule = battle!.reasoning!;
-    let state = until(openBattleScene(newJourney(defaultJourneyId), battle!.id), (current) => current.activeBattle!.phase === "reasoning");
-    const toggles = (current: GameState) => listPlayerActions(current).flatMap((action) => action.kind === "evidence_toggle" ? [action.clueId] : []);
+  /** The default journey's first city's special of a reasoning kind (a landmark's quiz scene with a reasoning quiz). */
+  const special = (kind: "contradiction" | "connection") => scenes.find((scene) => scene.reasoning?.kind === kind &&
+    landmarks.some((landmark) => landmark.sceneId === scene.id && landmark.cityId === startCity(defaultJourneyId)));
+  it.each(["contradiction", "connection"] as const)("special (%s): the clue book offers the clues the screen lets the player choose, and the evidence once enough are chosen", (kind) => {
+    const scene = special(kind);
+    expect(scene, `the default journey's first city has a ${kind} special`).toBeDefined();
+    const rule = scene!.reasoning!;
+    let state = until(openLandmarkScene(newJourney(defaultJourneyId), scene!.id), (current) => current.activeScene?.call === "reasoning");
+    const toggles = (current: GameState) => listPlayerActions(current).flatMap((action) => action.kind === "scene_evidence_toggle" ? [action.clueId] : []);
     expect(toggles(state)).toEqual(rule.caseClueIds);
-    expect(kinds(listPlayerActions(state))).not.toContain("evidence_submit");
-    expect(kinds(listPlayerActions(state)).includes("battle_press")).toBe(kind === "contradiction");
-    for (const clueId of rule.correctClueIds) state = apply(state, { kind: "evidence_toggle", clueId });
+    expect(kinds(listPlayerActions(state))).not.toContain("scene_evidence_submit");
+    expect(kinds(listPlayerActions(state)).includes("scene_press")).toBe(kind === "contradiction");
+    for (const clueId of rule.correctClueIds) state = apply(state, { kind: "scene_evidence_toggle", clueId });
     // B replaces its one clue (every clue stays choosable); C takes no third clue, only puts one back.
     expect(toggles(state)).toEqual(kind === "contradiction" ? rule.caseClueIds : rule.correctClueIds.filter((id) => rule.caseClueIds.includes(id)).sort((a, b) => rule.caseClueIds.indexOf(a) - rule.caseClueIds.indexOf(b)));
-    expect(kinds(listPlayerActions(state))).toContain("evidence_submit");
+    expect(kinds(listPlayerActions(state))).toContain("scene_evidence_submit");
   });
 
-  /** Each battle's result screen on the way through the journey, every city in turn (answers by `answer`). */
+  /** Each finale's result screen on the way through the journey, every city in turn (answers by `answer`). */
   function everyBattleResult(journeyId: string, answer: AnswerPicker): GameState[] {
     const results: GameState[] = [];
     const cities = playable.find((journey) => journey.id === journeyId)!.cities;
@@ -104,12 +103,11 @@ describe("the actions a player can take now", () => {
     }
     return results;
   }
-  /** Every episode, special battle and finale of the journey has a result, and each result a way out. */
+  /** Every finale of the journey has a result (a landmark's quiz is a scene: docs/17 stage 2c-2), and each result a way out. */
   function expectWaysOut(journeyId: string, transition: string, results: GameState[]) {
     const cityIds = playable.find((journey) => journey.id === journeyId)!.cities.map((city) => city.id);
-    const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.battleId),
-      ...cityIds.flatMap((cityId) => storyBattlesForCity(cityId).map((battle) => battle.battleId))];
-    expect(new Set(results.map((result) => result.activeBattle!.battleId)), "every episode, special battle and finale").toEqual(new Set(battleIds));
+    const battleIds = episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.battleId).map((episode) => episode.battleId);
+    expect(new Set(results.map((result) => result.activeBattle!.battleId)), "every finale").toEqual(new Set(battleIds));
     for (const result of results) {
       const { battle } = getActiveBattleContent(result.activeBattle!);
       const actions = kinds(listPlayerActions(result));
@@ -171,7 +169,7 @@ describe("the actions a player can take now", () => {
       for (const action of bookings) expect(apply(state, action)).not.toBe(state);
       const booked = apply(state, bookings[0]);
       expect(kinds(listPlayerActions(booked)).filter((kind) => kind === "book_tour" || kind === "cancel_tour")).toEqual(["cancel_tour"]);
-      expect(kinds(listPlayerActions(openBattleScene(booked, "smp_mihon_special_b_market")))).not.toContain("cancel_tour");
+      expect(kinds(listPlayerActions(openLandmarkScene(booked, "smp_mihon_special_b_market")))).not.toContain("cancel_tour");
       // Tight on money: the offers it does not cover are not listed.
       expect(listPlayerActions({ ...state, travelBudget: 11 }).filter((action) => action.kind === "book_tour")).toEqual([bookings[0]]);
     } finally { cleanup(); }

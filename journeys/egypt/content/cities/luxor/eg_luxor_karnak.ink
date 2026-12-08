@@ -21,7 +21,7 @@ INCLUDE modules.ink
 name: カルナック神殿
 description: ナイルの東岸の、アメン神の大神殿。古代の名はイペト・スウト（いちばん選ばれた場所）。奥に聖なる池がある。
 image_asset: eg_img_luxor_karnak
-battle: eg_luxor_main_karnak_battle
+scene: eg_luxor_main_karnak_battle
 clues: eg_obs_luxor_karnak_rams eg_obs_luxor_karnak_pylon eg_obs_luxor_karnak_axis
 :::
 
@@ -49,7 +49,6 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 ::: episode eg_luxor_main_karnak
 kind: episode
 landmark: luxor_karnak
-battle: eg_luxor_main_karnak_battle
 title: ルクソール一の案内人
 description: 「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のスカラベのまわりを、人が黙って歩いている。一人だけ、声に出して数えている人がいる。
 clear_title: 線を引いた名刺
@@ -89,31 +88,21 @@ clear_description: あとの夜行で追いついたハーゼムは、ルクソ�
 ……みんな、同じ向きに回ってる。何かの、おまじない？
 -> END
 
-::: battle eg_luxor_main_karnak_battle
-title: ルクソール一の案内人
-description: 聖なる池のスカラベのまわりを、声に出して数えながら歩く男がいる。あとの夜行で追いかけてきたハーゼムが、ルクソールでも一番の案内人だと言い張って、問題を三つ出すと言いだす。
-landmark: luxor_karnak
-enemy_name: ハーゼム
-enemy_title: 「カイロ一」の案内人
-enemy_description: ナビーラの孫。寝台代を惜しんで、あとの夜行の座席で九時間半。ルクソールでも一番だと言い張る。三つとも答えられたら、その日の名刺を一枚くれる。
-quiz: eg_luxor_main_karnak_quiz
-background: eg_bg_luxor_karnak
-portrait: abstract
-:::
-
 // ───── 本筋。
 // クイズ1：習わしは新しい／2：女王のオベリスクは倒されず包まれた／3：中庭の下の七百の像（ルグランの日誌は見つかっていない）。
 // ハーゼムは二つ目の前で一度だけ声をひそめる。女王自身が囲った説（Digital Karnak の仮説）は、彼女が遠慮がちに一行で言う。
 // 名刺は場面の中の物（品物の札は付けない）。
 === eg_luxor_main_karnak_battle ===
-# scene: battle
+# scene
+# title: ルクソール一の案内人
+# person: eg_hazem
 # background: eg_bg_luxor_karnak
 # speaker: narrator
 # term: eg_term_scarab
 スカラベのまわりの列は、まだ黙って回りつづけていた。
 # speaker: narrator
 その列の中に、一人だけ、声に出して数えている男がいた。
-# speaker: enemy
+# speaker: eg_hazem
 ……よん。ご。……あれ、今のは五？　四？
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -122,47 +111,47 @@ portrait: abstract
 ハーゼムは列から外れて、額の汗を手の甲でぬぐいながら手を振った。上着のポケットから、夜行の座席の切符がはみ出している。
 // ルクソールの宿で初めて眠る前（初めて着いた日）だけ「着いたばかり」。day はカイロとの行き来で数え続けるので、ルクソールでは 1 にならない。
 { cond("not seen eg_luxor_hotel_first_morning"):
-    # speaker: enemy
+    # speaker: eg_hazem
     着いたばかり！　九時間半、座りっぱなし。……座席は、思ってたより、ずっと座席だった
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     着いてから、まだ腰が痛い。九時間半、座りっぱなし。……座席は、思ってたより、ずっと座席だった
 }
 # speaker: heroine
 # emotion: teasing
 何を、まわってたんですか
-# speaker: enemy
+# speaker: eg_hazem
 スカラベのまわりを七回。願いごとは、口に出さずに。ルクソールの習わしだよ
 # speaker: heroine
 口に出さずに？　……数は、口に出してましたけど
-# speaker: enemy
+# speaker: eg_hazem
 数は、願いごとじゃないから
 # speaker: heroine
 じゃあ、願いごとは？
-# speaker: enemy
+# speaker: eg_hazem
 借金が消えますように、だよ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ……口に、出しちゃった
-# speaker: enemy
+# speaker: eg_hazem
 あ
 # speaker: narrator
 ハーゼムはスカラベのほうを見て、ばつが悪そうに笑った。
-# speaker: enemy
+# speaker: eg_hazem
 いいんだ。どうせ、ここのスカラベは、カイロ一の案内人の願いなら、口に出さなくても聞いてくれる
-# speaker: enemy
-# cutin: name
+# speaker: eg_hazem
+# introduce: eg_hazem
 ……というわけで、ここからは、ルクソールでも一番の案内人の時間だ。問題を出そう
 # speaker: heroine
 問題？
-# speaker: enemy
+# speaker: eg_hazem
 この神殿の話を、三つ出す。三つとも知ってたら、今日の名刺をあげる
 # speaker: heroine
 # emotion: teasing
 名刺って……毎日、変わるんですよね
-# speaker: enemy
+# speaker: eg_hazem
 だから、値打ちがあるんだ。今日のは、今日しかない
-# speaker: enemy
+# speaker: eg_hazem
 一つ目。この、七回まわって願う習わし。……このスカラベと同じくらい、古いと思う？
 
 ::: quiz eg_luxor_karnak_scarab_walk
@@ -181,35 +170,35 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
 { quiz_correct:
     # speaker: heroine
     歩く習わしのほうは、新しいんですよね。像は本物で、王さまの時代のものだけど
-    # speaker: enemy
+    # speaker: eg_hazem
     # reaction: enemy,exclamation
     ……知ってたか。ぼくも、去年まで知らなかった
     # speaker: heroine
     去年？
-    # speaker: enemy
+    # speaker: eg_hazem
     去年、案内したお客さんに教わった。……案内人は、客から習うんだ
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     新しいんだって！　石は三千年、ここにいる。まわって願うのは、つい近ごろ始まったことなんだ
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
     えっ、そうなんですか
-    # speaker: enemy
+    # speaker: eg_hazem
     でも、新しい習わしだからって、借金が消えないとは限らないだろ
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     ……その理屈、ちょっと強引です
 }
-# speaker: enemy
+# speaker: eg_hazem
 古い石に、新しい願いを載せたって、石は怒らない。……次だ
 # speaker: narrator
 # term: eg_term_obelisk
 柱のあいだを抜けると、空を刺すような石の柱が立っていた。オベリスクだ。
-# speaker: enemy
+# speaker: eg_hazem
 ハトシェプスト女王のオベリスク。この神殿で、いちばん高い
 # speaker: narrator
 ハーゼムは、あたりを見回した。それから、声を落とした。
-# speaker: enemy
+# speaker: eg_hazem
 次の王さまはね、女王さまを消そうとした、って言われてる
 # speaker: heroine
 消そうとしたのに、まだ立ってる……
@@ -231,13 +220,13 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
     # speaker: heroine
     倒されてないんです。足もとを、新しい門の石で包まれて……上に、次の王さまの文字が足されて
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     倒してないんだ。足もとを、新しい門の石の柱で包んだ。上には、自分の字を足した。……なぜかは、誰にも分からない
 }
 # speaker: heroine
 # emotion: worried
 ……囲ったのは、女王さま自身だったかもしれない、っていう説もあるそうです
-# speaker: enemy
+# speaker: eg_hazem
 消したい人が囲ったのか、消されたくない人が囲ったのか。……どっちにしても、まだ立ってる
 # speaker: narrator
 {heroine_name}は、オベリスクの根もとを包む石の前まで歩いていって、手を後ろに組んだまま、見上げた。
@@ -246,13 +235,13 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 隠したものって、残っちゃうんだね。……隠した人より、長く
 # speaker: narrator
 ハーゼムが、肩の鞄の紐を、ぎゅっと握り直した。
-# speaker: enemy
+# speaker: eg_hazem
 ……そういうもん、かな
 # speaker: narrator
 それきり、彼は次の場所へ歩きだした。いつもより、少し早足だった。
 # speaker: narrator
 連れていかれたのは、がらんとした中庭だった。乾いた土と、石のかけら。日差しだけが、たっぷりある。
-# speaker: enemy
+# speaker: eg_hazem
 最後の問題だ。ここ。……何もないだろ
 # speaker: heroine
 正直に言うと……はい
@@ -274,27 +263,27 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # speaker: heroine
     像です。石の像が七百あまり。青銅のものが、一万七千くらい。……何もない所に、いちばんたくさん
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     像だよ。石の像が七百あまり。青銅の物が一万七千。何もない所に、いちばんたくさんあった
 }
-# speaker: enemy
+# speaker: eg_hazem
 掘った人の日誌は、どこかへ消えた。何が出たか、全部は、もう分からない
 # speaker: heroine
 # emotion: teasing
 何もない、って言われると、かえって何か入ってそうに見えちゃいますね
 # speaker: narrator
 ハーゼムは、すぐには答えなかった。乾いた地面を、靴の先で一度だけ蹴った。
-# speaker: enemy
+# speaker: eg_hazem
 ……空っぽは、空っぽだよ。たいていは
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_hazem
     で、三つとも知ってた、と。……カイロ一の案内人が、ルクソールで名刺を取られた
-- battle_score >= 1:
-    # speaker: enemy
+- quiz_score >= 1:
+    # speaker: eg_hazem
     知らないのが、あった。案内人の面目は、保った。……でも、名刺はあげる。宣伝だから
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     三つとも、知らなかった！　……知らなかったらあげない約束だったけど、あげる。宣伝だから
 }
 # speaker: narrator
@@ -304,15 +293,15 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # speaker: heroine
 # reaction: heroine,happy,music
 ふふっ。……書き直してある
-# speaker: enemy
+# speaker: eg_hazem
 列車の中で書いた。明日の分は、まだ考えてない
 # speaker: narrator
 名刺を受け取りながら、{heroine_name}は、船長の船の二艘のことを、小さな声で話した。
-# speaker: enemy
+# speaker: eg_hazem
 下りの舟が、ルクソールに……。あとで、見に行く。今は、スカラベが先だ
 # speaker: narrator
 池のほとりへ戻ると、スカラベのまわりを、知らない人が三人、黙って歩いていた。
-# speaker: enemy
+# speaker: eg_hazem
 さて、数え直しだ。さっきの五か四か、分からなくなったから、最初から
 # speaker: narrator
 ハーゼムが列に入っていく。{heroine_name}は、スカラベと、歩く人たちと、それから、こちらを見た。

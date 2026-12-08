@@ -12,9 +12,9 @@ INCLUDE modules.ink
 name: オールド・カイロのコプト地区
 description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
 image_asset: eg_img_cairo_coptic_cairo
-battle: eg_cairo_main_coptic_cairo_battle
+scene: eg_cairo_main_coptic_cairo_battle
 clues: eg_obs_cairo_coptic_cairo_bell_towers eg_obs_cairo_coptic_cairo_stairs eg_obs_cairo_coptic_cairo_raised_church
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_coptic_cairo_bell_towers
@@ -41,7 +41,6 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 ::: episode eg_cairo_main_coptic_cairo
 kind: episode
 landmark: cairo_coptic_cairo
-battle: eg_cairo_main_coptic_cairo_battle
 title: 消した一枚
 description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
 clear_title: 今日は、しない
@@ -81,19 +80,6 @@ clear_description: 祈る人を撮ってしまい、写真を消して謝った�
 数えながら上ってもいい？　名前の謎、上に答えがある気がする
 -> END
 
-::: battle eg_cairo_main_coptic_cairo_battle
-title: 消した一枚
-description: 吊り下げ教会の階段の上で、聖画に金を貼るデミアナに会う。中の天井を見上げた彼女は、そのまま、祈る人に携帯を向けてしまう。
-landmark: cairo_coptic_cairo
-enemy_name: デミアナ
-enemy_title: 聖画の店の娘
-enemy_description: 父の描いた聖画に、金を貼っている。父の口まねで、この教会の言い伝えを語る。祈りに来る人の朝を、軽く扱われるのが許せない。
-quiz: eg_cairo_main_coptic_cairo_quiz
-background: eg_bg_cairo_coptic_cairo
-portrait: abstract
-enemy_quote: 「息は、横に向けてください。金は、ため息でも飛ぶので」
-:::
-
 // ───── 本筋。
 // 場面の意図：
 // - 出会い：彼女の感嘆の息で、デミアナの金箔が一枚飛ぶ。彼女は階段を三段駆け下りて追いかけ、人さし指で受け止めてしまう
@@ -116,7 +102,9 @@ enemy_quote: 「息は、横に向けてください。金は、ため息でも�
 //   話す・話さない・ごまかす。どれでも、彼女はデミアナの声では聞けなかった（代償は消えない）。
 // - 謎として残すもの：ウンム・ミーナは毎朝、誰のために来るのか（息子さん、とだけ）。
 === eg_cairo_main_coptic_cairo_battle ===
-# scene: battle
+# scene
+# title: 消した一枚
+# person: eg_demiana
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
 二十九段。最後の段で、{heroine_name}は振り返って、肩で一つ息をした。
@@ -150,14 +138,14 @@ enemy_quote: 「息は、横に向けてください。金は、ため息でも�
 # speaker: heroine
 # reaction: heroine,worried,sweat
 ご、ごめんなさい。弁償します、あの……
-# speaker: enemy
-# cutin: name
+# speaker: eg_demiana
+# introduce: eg_demiana
 いいの。息は、横に向けてください。金は、ため息でも飛ぶので
-# speaker: enemy
+# speaker: eg_demiana
 デミアナです。下の路地の、聖画の店の娘。父が描いて、金はわたしが貼る。父が戻るまでに
 # speaker: narrator
 デミアナが、ようやく顔を上げた。{heroine_name}の金色の指先を見て、口の端を少しだけ上げる。
-# speaker: enemy
+# speaker: eg_demiana
 上ってきた人は、みんな最後の段で振り返るの。それから首をかしげる。吊り下がってないじゃない、って
 # speaker: heroine
 # emotion: shy
@@ -177,23 +165,23 @@ wrong: 教会が乗っているのは杭や古い教会ではなく、ローマ�
 
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_demiana
     # reaction: enemy,surprised
     そう。答えは、上じゃなくて、足の下。……当てた人、今週は二人目
 - else:
-    # speaker: enemy
+    # speaker: eg_demiana
     答えは、上じゃなくて、足の下。ローマの時代の、要塞の門の塔
 }
-# speaker: enemy
+# speaker: eg_demiana
 まわりの地面のほうが、ずっと高くなってしまったの。だから、今は吊り下がって見えない
 # speaker: heroine
 # emotion: surprised
 足の下……。わたし、上に答えがあると思って、一生懸命上ってきちゃった
 # speaker: narrator
 デミアナは金の箱のふたを閉めて、板を胸に抱えて立ち上がった。
-# speaker: enemy
+# speaker: eg_demiana
 中を見るなら、一緒に。父に言われてるの。金の色を、中の古い聖画と見比べてこいって
-# speaker: enemy
+# speaker: eg_demiana
 それと、入ったら、上を見て
 # speaker: narrator
 扉をくぐると、外の光が、すっと遠のいた。
@@ -203,7 +191,7 @@ wrong: 教会が乗っているのは杭や古い教会ではなく、ローマ�
 {heroine_name}は言われたとおり、上を見た。見上げたまま、口が開いた。
 # speaker: narrator
 木の天井が、ゆるい弧を描いて、両側へ下りていく。板と板の継ぎ目が、肋骨のように並んでいた。
-# speaker: enemy
+# speaker: eg_demiana
 ……この天井、何に似せて造ったと思う？
 
 ::: quiz eg_cairo_coptic_ark_ceiling
@@ -220,13 +208,13 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_demiana
     そう。ノアの方舟。洪水を渡る舟の、おなかの中
     # speaker: heroine
     # emotion: happy
     やっぱり……。外は町なのに、ここだけ、水の上みたい
 - else:
-    # speaker: enemy
+    # speaker: eg_demiana
     ノアの方舟よ。洪水を渡る舟の、おなかの中に、わたしたちはいるの
     # speaker: heroine
     # emotion: happy
@@ -236,15 +224,15 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 {heroine_name}は携帯を出して、天井を一枚撮った。もう一枚。少し向きを変えて、もう一枚。
 # speaker: narrator
 デミアナは古い聖画の前に立ち、自分の板を、その横にかざした。金と金を見比べる目は、真剣だった。
-# speaker: enemy
+# speaker: eg_demiana
 父はね、筆を洗いながら、この教会の話をするの。いつも同じ節で
 # speaker: narrator
 デミアナの声が、ひとつ低くなった。ゆっくりで、節のついた話し方。父親の口まねらしい。
-# speaker: enemy
+# speaker: eg_demiana
 むかし、カリフが総主教さまに言いました。信仰があれば山も動くと書いてあるなら、動かしてみせよ、と
-# speaker: enemy
+# speaker: eg_demiana
 総主教さまは、三日のあいだ祈りました。三日目の朝、この教会で、聖母さまが現れて、言いました
-# speaker: enemy
+# speaker: eg_demiana
 市場へお行き。水がめを担いだ、片目の男をお探し
 # speaker: heroine
 # emotion: smile
@@ -259,9 +247,9 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 ほんとうかどうかより、ずっと話し続けられてきたことのほうが、すごいと思う。お父さんも、そのまたお父さんも
 # speaker: narrator
 デミアナは、しばらく{heroine_name}の顔を見ていた。
-# speaker: enemy
+# speaker: eg_demiana
 ……言い直した人は、はじめて
-# speaker: enemy
+# speaker: eg_demiana
 それでね、総主教さまは、市場で——
 # speaker: narrator
 そのとき、{heroine_name}の目が、別の所で止まった。
@@ -283,12 +271,12 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 女性は黒い布で顔の横を覆い、祈りの途中のまま立ち上がった。燭台に、火のついたろうそくを一本残して。
 # speaker: narrator
 こちらを見ないまま、扉の外へ出ていった。
-# speaker: enemy
+# speaker: eg_demiana
 ……消して
 # speaker: heroine
 # emotion: worried
 あ……顔は、写ってないです。後ろ姿で、ろうそくが、きれいで——
-# speaker: enemy
+# speaker: eg_demiana
 後ろ姿なら、いいの？
 # speaker: narrator
 デミアナの声は、大きくなかった。けれど、天井の舟の腹に、はっきり響いた。
@@ -304,17 +292,17 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 何も残っていない画面を、デミアナに見せた。
 # speaker: heroine
 ごめんなさい。わたし、きれいだと思ったら、あの人が祈ってる人だってことを、忘れてました
-# speaker: enemy
+# speaker: eg_demiana
 ウンム・ミーナ。毎朝、来るの。息子さんのために
 # speaker: narrator
 デミアナは、それ以上は言わなかった。燭台に残ったろうそくを、しばらく見ていた。
 # speaker: heroine
 追いかけて、謝ってきます
-# speaker: enemy
+# speaker: eg_demiana
 やめて
-# speaker: enemy
+# speaker: eg_demiana
 あの人は、日本語も英語も分からない。あなたが頭を下げたら、あの人は笑って、いいのよ、って言うしかなくなる
-# speaker: enemy
+# speaker: eg_demiana
 それは、あの人の朝の仕事じゃない
 # speaker: narrator
 {heroine_name}は、扉のほうへ向けかけた足を止めた。こちらを見た。
@@ -337,12 +325,12 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
     # emotion: serious
     ……分かりました。今は、追いかけません。でも、いつか、謝りたいです
 -
-# speaker: enemy
+# speaker: eg_demiana
 明日の朝も、あの人は来る。あなたは、来られる？
 # speaker: narrator
 # pause: 800
 答えは出なかった。明日の朝、自分がどこにいるか、{heroine_name}には約束できなかった。
-# speaker: enemy
+# speaker: eg_demiana
 ……外で、待っていて。ここは、今は、あの人の場所だから
 # speaker: narrator
 {heroine_name}は、一度だけこちらを見た。それから、うなずいて、一人で扉の外へ出ていった。
@@ -353,7 +341,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 しばらく、誰も話さなかった。ろうそくの火が、舟の腹の天井に、小さな影を揺らしていた。
 # speaker: narrator
 先に口を開いたのは、デミアナだった。火から目を上げずに。
-# speaker: enemy
+# speaker: eg_demiana
 この先の、シナゴーグにね。何百年も、紙を一枚も捨てなかった物置があったの
 
 ::: quiz eg_cairo_coptic_geniza
@@ -370,44 +358,44 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_demiana
     そう。神さまの名前が書いてあるかもしれない紙は、捨てられなかった。祈りの本も、帳簿も、子どもの書き取りも、全部
 - else:
-    # speaker: enemy
+    # speaker: eg_demiana
     神さまの名前が書いてあるかもしれない紙は、捨てられなかったの。だから、祈りの本も、帳簿も、子どもの書き取りも、全部残った
 }
-# speaker: enemy
+# speaker: eg_demiana
 今は、イギリスの大学や、世界の図書館に散らばってる
-# speaker: enemy
+# speaker: eg_demiana
 誰かの手紙も、商人の帳簿も、外国の人が読んで、たくさんのことが分かった
 # speaker: narrator
 デミアナは、燭台の下にこぼれたろうの粒を、指で一つずつ拾った。捨てずに、手のひらに集めていく。
-# speaker: enemy
+# speaker: eg_demiana
 書いた物を、捨てないでいるのも、信じることなのかもね
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_demiana
     三つとも、当たり。父が帰ったら、天井を当てた人がいたって言っておく
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_demiana
     二つ、当たり。天井を見上げてたときのあの子の顔は、いい顔だった
 - else:
-    # speaker: enemy
+    # speaker: eg_demiana
     外れのほうが、多かった。父の話は、問題より長いの。いつも
 }
 # speaker: narrator
 デミアナは、手のひらのろうの粒を燭台の脇に置いた。それから、さっきの低い節で話しだした。
-# speaker: enemy
+# speaker: eg_demiana
 片目の男は、皮をなめす職人で、シモンといいました
-# speaker: enemy
+# speaker: eg_demiana
 シモンの言うとおり、みんなで三度、主よあわれみたまえ、と唱えた。すると、東のモカッタムの山が持ち上がった
-# speaker: enemy
+# speaker: eg_demiana
 そして、シモンはいなくなった。……父の話は、ここで終わり
 # speaker: narrator
 デミアナの声が、もとの高さに戻った。
-# speaker: enemy
+# speaker: eg_demiana
 わたしは、こう思うの。山を動かしたのは、市場で誰も気にとめない人だった。そこが好き
-# speaker: enemy
+# speaker: eg_demiana
 あの子に話すかどうかは、あなたが決めて。わたしからは、今日は話さない
 # speaker: narrator
 外の踊り場に出ると、{heroine_name}の姿はなかった。後から出てきたデミアナは、黙って腰掛けに戻り、板を膝にのせた。
@@ -424,7 +412,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 デミアナさん。これ、手が写ってます。消したほうが、いいですか
 # speaker: narrator
 踊り場の上で、デミアナが画面を見下ろした。長いあいだ見てから、言った。
-# speaker: enemy
+# speaker: eg_demiana
 ……手だけなら、いい。顔は、だめ
 # speaker: heroine
 はい。顔は、撮りません

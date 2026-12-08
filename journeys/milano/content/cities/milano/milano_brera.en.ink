@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Pinacoteca di Brera
 description: At Brera, a costume person and a director are holding the two ends of the same cloth.
 image_asset: brera_courtyard_case_photo
-battle: milano_brera_c01
+scene: milano_brera_c01
 clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
 :::
 
@@ -75,6 +75,12 @@ title: How it joined the collection
 description: The Kiss became part of the Pinacoteca's collection in 1886, left in the will of the person who ordered it. This is a different event from when it was first shown.
 :::
 
+::: person milano_mina
+name: Mina
+title: A Director Who Wants One-Color Costumes
+description: She runs a small theatre with her younger brother. She wants costumes that show a goodbye even to people far away in the audience.
+:::
+
 // 観光案内。
 === brera_case_guide ===
 # scene: guide
@@ -91,31 +97,16 @@ In those three steps, the audience forgets all about you.
 Without looking at you, the two of them walked straight into the gallery.
 -> END
 
-::: story_battle milano_brera_c01
-title: Untying the Blue Cloth
-description: At Brera, a costume person and a director are holding the two ends of the same cloth.
-action_label: Go to the Pinacoteca di Brera
-:::
-
-::: battle milano_brera_c01
-title: Untying the Blue Cloth
-description: At Brera, a costume person and a director are holding the two ends of the same cloth.
-enemy_name: Mina
-enemy_title: A Director Who Wants One-Color Costumes
-enemy_description: She runs a small theatre with her younger brother. She wants costumes that show a goodbye even to people far away in the audience.
-quiz: milano_special_c_brera_quiz
-format: C
-landmark: brera_case
-background: milano_brera_date
-:::
-
 // ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
-# scene: battle
+# scene
+# title: Untying the Blue Cloth
+# person: milano_mina
 # background: milano_brera_date
 # speaker: narrator
 In front of The Kiss stood two people with red and blue cloth on their shoulders. They were the man and woman who were counting steps in the courtyard.
-# speaker: enemy
+# speaker: milano_mina
+# introduce: milano_mina
 The stage is dark. Blue cloth just disappears. For the goodbye scene, all red. Then even the back row can see it.
 # speaker: narrator
 The one talking was the older sister. Her younger brother, next to her, would not fold up the borrowed blue cloth.
@@ -125,7 +116,7 @@ In front of them hung Hayez's The Kiss.
 And you? What color do you want?
 # speaker: milano_brera_brother
 I'm the costume guy, but today is the first time anyone's asked me that.
-# speaker: enemy
+# speaker: milano_mina
 # reaction: heroine,serious
 There's no time. We came to ask the paintings what the people in the last row will notice.
 # speaker: narrator
@@ -145,15 +136,15 @@ wrong: It is not a long line going far into the picture, and not a way of painti
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 So the place you look from can pull people in, even more than the color of a cloth.
 - else:
-# speaker: enemy
+# speaker: milano_mina
 It's the opposite of a long line going far into the picture. You look along the body from the feet, so it comes toward you.
 }
 # speaker: narrator
 In front of Mantegna's painting, the brother and sister stopped for a moment. The picture felt close, but not because of any bright red.
-# speaker: enemy
+# speaker: milano_mina
 I see. A painting can even decide where the audience stands.
 # speaker: player
 On a stage, you can choose the angle they see it from.
@@ -174,13 +165,13 @@ wrong: The medieval-style clothes don't prove a royal wedding, and this exhibiti
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 So people back then looked at the painting together with their own times.
 - else:
-# speaker: enemy
+# speaker: milano_mina
 The two look like people from the Middle Ages, but the people looking at them were celebrating steps toward one Italy. I had that part wrong.
 }
-# speaker: enemy
+# speaker: milano_mina
 Long ago, people saw these two and talked about love. I can see that much. What comes after that?
 # speaker: heroine
 What's inside the painting, and what was happening outside it. I'll bring you both.
@@ -192,7 +183,7 @@ What we can tell just from the cloth, and what people knew because of their time
 -> reasoning ->
 { evidence_result == "failure":
     # background: milano_brera_date
-    # speaker: enemy
+    # speaker: milano_mina
     With only one, I can't connect the choice of color to politics. What you can see, and who saw it and when. I want to know both.
     -> stop
 }
@@ -216,19 +207,19 @@ wrong: Neither source shows that the clothes are an actor's costume or the unifo
 
 # background: milano_brera_date
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_mina
 Put the two pieces together, and this blue has more to say.
 - else:
-# speaker: enemy
+# speaker: milano_mina
 People back then saw colors like their flags. Even in a love scene, they could think about their country.
 }
 # speaker: narrator
 The brother took the cloth off his shoulders and laid the end over the arm of his sister, who faced him. One of his feet already pointed toward the exit.
-# speaker: enemy
+# speaker: milano_mina
 ...So you're going that way.
 # speaker: milano_brera_brother
 Yeah. Did the people in the last row get it just now?
-# speaker: enemy
+# speaker: milano_mina
 We keep the colors. Showing the goodbye, I'll leave that to your foot.
 # speaker: narrator
 The brother walked off, and only the sister stayed, holding the cloth. {heroine_name} held her breath a little too, until she understood it was still the rehearsal.
@@ -236,7 +227,7 @@ The brother walked off, and only the sister stayed, holding the cloth. {heroine_
 
 === milano_brera_c01_claim ===
 # background: milano_brera_date
-# speaker: enemy
+# speaker: milano_mina
 Why do the colors of these clothes tell a bigger story than just these two people's? I want one piece of proof from inside the picture and one from outside.
 ->->
 

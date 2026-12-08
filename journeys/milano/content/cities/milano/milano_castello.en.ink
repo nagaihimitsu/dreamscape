@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Sforza Castle
 description: In the castle courtyard, a father is protecting his own nose.
 image_asset: castello_courtyard_photo
-battle: milano_castello_01
+scene: milano_castello_01
 clues: castello_bona_tower castello_public_courtyard castello_sala_asse castello_court_reception castello_pieta_hospital castello_pieta_rework
 :::
 
@@ -57,11 +57,16 @@ description: According to the castle museum, Michelangelo reworked this statue a
 ::: episode milano_castello_episode
 kind: episode
 landmark: castello_sforzesco
-battle: milano_castello_01
 title: Before the Nose Is Gone
 description: In the castle courtyard, a father is protecting his own nose.
 clear_title: Sforza Castle: Clear
 clear_description: Still smiling, you walk on and leave the people in the courtyard.
+:::
+
+::: person milano_davide
+name: Davide
+title: A Father Who Wants His Face Back
+description: He really likes the clay version of himself that his daughter made. His daughter is bored and wants to make the next face.
 :::
 
 // 観光案内。
@@ -83,23 +88,14 @@ So who says sorry for that one?
 If it were me, I'd want the sneezing face.
 -> END
 
-::: battle milano_castello_01
-title: Before the Nose Is Gone
-description: In the castle courtyard, a father is protecting his own nose.
-landmark: castello_sforzesco
-enemy_name: Davide
-enemy_title: A Father Who Wants His Face Back
-enemy_description: He really likes the clay version of himself that his daughter made. His daughter is bored and wants to make the next face.
-quiz: milano_main_castello_quiz
-background: milano_castello
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_castello_01 ===
-# scene: battle
+# scene
+# title: Before the Nose Is Gone
+# person: milano_davide
 # background: milano_castello
-# speaker: enemy
-# cutin: name
+# speaker: milano_davide
+# introduce: milano_davide
 # reaction: heroine,smile
 Can we fix just the nose? Just the nose. That one looked exactly like my dad.
 # speaker: narrator
@@ -113,7 +109,7 @@ How much can it save?
 The girl looked at the tips of her fingers.
 # speaker: milano_castello_daughter
 Sand, maybe.
-# speaker: enemy
+# speaker: milano_davide
 One photo would have been enough. Please wait before you make a new face.
 # speaker: narrator
 To go into the castle museum, the clay went into a small box. Only the father kept looking at the closed lid.
@@ -132,21 +128,21 @@ wrong: The people who used this room in the past were not musicians or sculpture
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 Who used to lie here before? It changes how the room looks.
 - else:
-# speaker: enemy
+# speaker: milano_davide
 When I hear “castle,” I think of important people. But the people lying here were sick soldiers.
 }
 # speaker: narrator
 The girl looked up at the ceiling of the room that used to be a hospital, then at the stone statue in the middle of the room.
 # speaker: milano_castello_daughter
 If you're lying down, you see the ceiling best.
-# speaker: enemy
+# speaker: milano_davide
 When my dad was in the hospital, he only talked about the spots on the ceiling. Every time, I told him the weather outside.
 # speaker: heroine
 Did you ever ask him what shapes the spots were?
-# speaker: enemy
+# speaker: milano_davide
 ...I should have asked.
 
 ::: quiz milano_castello_q2
@@ -163,17 +159,17 @@ wrong: It is not an exact copy of a finished model, and not a set of figures, on
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 So the time spent remaking it is in its shape now, too.
 - else:
-# speaker: enemy
+# speaker: milano_davide
 That shape didn't come from one cut. Even Michelangelo kept changing it until late in his life.
 }
 # speaker: narrator
 The girl walked around the statue one step at a time. Her father didn't move. He seemed to like the shape from where he stood.
 # speaker: heroine
 I like the side of the face from here. How does it look from there?
-# speaker: enemy
+# speaker: milano_davide
 If I move from here, I feel like I'll forget the shape I liked.
 
 ::: quiz milano_castello_q3
@@ -190,21 +186,21 @@ wrong: Nothing says you can touch the original stone, or that it turns above hos
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 One step to the side, and the same statue looks different again.
 - else:
-# speaker: enemy
+# speaker: milano_davide
 If I walk around, I can see the back of that statue too, huh. I thought it only faced one way.
 }
 # speaker: narrator
 Back in the courtyard, the girl took the clay out of the small box. Davide put down the phone he was looking at, screen down.
-# speaker: enemy
+# speaker: milano_davide
 I'll sit for you again. If my dad shows up in the next face, tell me.
 # speaker: narrator
 The girl pushed his eyebrows up with her finger.
 # speaker: milano_castello_daughter
 Don't smile. It makes you look cute.
-# speaker: enemy
+# speaker: milano_davide
 You can make that part look like me, you know.
 # speaker: narrator
 Each time her father smiled, the girl made the clay eyebrows look sterner. {heroine_name} quietly walked past the two of them.

@@ -1,12 +1,13 @@
 import {
-  landmarkOfScene, sceneVisitSlot, getObservationSceneAvailability, leaveBattleToFreeTime, startObservationScene,
+  landmarkOfScene, sceneVisitSlot, getObservationSceneAvailability, startObservationScene,
 } from "../../src/domain/scene";
 import { landmarks } from "../../src/content";
 import { advanceOccasion } from "../../src/domain/occasion";
 import type { Availability, GameState } from "../../src/domain/game";
 import { closeTourism, openTourism } from "../../src/domain/tourism";
 import { finishTravelEventIfComplete } from "../../src/domain/travel-game";
-import { playBattleToResult, startInsertedScene } from "../../src/dev/scenario-builders";
+import { playMomentUntil, startInsertedScene } from "../../src/dev/scenario-builders";
+import { isSceneOpen } from "../../src/domain/game-state-schema";
 import { readGuide } from "./read-guide";
 
 // An encounter never starts from free time (that start was removed with the save
@@ -57,13 +58,13 @@ export function meetScene(state: GameState, sceneId: string, nextRoll: () => num
     const free = inFreeTime(state);
     try { return startInsertedScene(free, sceneId, nextRoll()); }
     catch {
-      // After the battle of a landmark the map no longer leads to: the battle played again in a visit of its own.
+      // After the quiz scene of a landmark the map no longer leads to: the scene played again in a visit of its own (docs/17
+      // stage 2c-2), until this scene starts or the visit ends.
       if (slot !== "after" && slot !== "afterBattle") return free;
-      const battleId = landmarks.find((item) => item.id === landmarkId)!.battleId;
-      const replay = advanceOccasion({ ...free, occasion: { kind: "visit", eventId: null, landmarkId, parts: ["battle"], ran: [], at: null, started: [] } }, nextRoll);
-      if (replay.activeBattle?.battleId !== battleId) return free;
-      const result = playBattleToResult(replay);
-      return leaveBattleToFreeTime(result, result.revision, nextRoll);
+      const quizSceneId = landmarks.find((item) => item.id === landmarkId)!.sceneId;
+      const replay = advanceOccasion({ ...free, occasion: { kind: "visit", eventId: null, landmarkId, parts: ["scene"], ran: [], at: null, started: [] } }, nextRoll);
+      if (!quizSceneId || replay.activeScene?.sceneId !== quizSceneId) return free;
+      return playMomentUntil(replay, (current) => current.activeScene?.sceneId === sceneId || !isSceneOpen(current));
     }
   }
   const observing = observeLandmark(state, landmarkId);

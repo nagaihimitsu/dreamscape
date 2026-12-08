@@ -1,4 +1,4 @@
-import { battles, dates, effects, episodes, getCityContent, scenes, storyState } from "../content";
+import { dates, effects, episodes, getCityContent, landmarks, scenes, storyState } from "../content";
 import { taggedDateScene } from "./reservations";
 import { storyScene } from "./moments";
 import { validateStorySnapshot } from "../story/runtime";
@@ -51,9 +51,11 @@ export function validateTravelState(state: GameState): void {
     const sceneMatches = state.occasion ? state.occasion.eventId === id : (dates.some((item) => item.id === id)
       ? state.activeDate?.dateId === id
       : episode
-        ? state.activeTourism?.landmarkId === episode.landmarkId || state.activeBattle?.battleId === episode.battleId
-        : state.activeBattle?.battleId === id ||
-          battles.some((battle) => battle.id === id && !!battle.landmarkId && state.activeTourism?.landmarkId === battle.landmarkId));
+        ? state.activeTourism?.landmarkId === episode.landmarkId || (!!episode.battleId && state.activeBattle?.battleId === episode.battleId) ||
+          (!!state.activeScene && state.activeScene.sceneId === landmarks.find((item) => item.id === episode.landmarkId)?.sceneId)
+        // A special's map event is its landmark's quiz scene (docs/17 stage 2c-2).
+        : state.activeBattle?.battleId === id || state.activeScene?.sceneId === id ||
+          landmarks.some((landmark) => landmark.sceneId === id && state.activeTourism?.landmarkId === landmark.id));
     if (!sceneMatches) throw new Error("旅行の時間枠と進行中の場面が一致しません。");
   }
 }

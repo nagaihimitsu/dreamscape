@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: フマユーン廟
 description: 水路で四つに区切られた庭。木陰のベンチには、少し離れて座る二人組が多い。
 image_asset: gt_img_delhi_humayun_tomb
-battle: gt_delhi_main_humayun_tomb_battle
+scene: gt_delhi_main_humayun_tomb_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_humayun_tomb
 kind: episode
 landmark: delhi_humayun_tomb
-battle: gt_delhi_main_humayun_tomb_battle
 title: 三人目の友達
 description: フマユーン廟で、隠れて会う大学生の二人に「友達のふり」を頼まれる。
 clear_title: 誰も誰にも会わなかった日
@@ -67,21 +66,11 @@ clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔�
 ……でも、ちょっとだけ想像しちゃった。廟の中も見に行こう。水路沿いに歩いたら、正面から見えるはず
 -> END
 
-::: battle gt_delhi_main_humayun_tomb_battle
-title: 三人目の友達
-description: フマユーン廟で、隠れて会っていた大学生の二人に「友達のふり」を頼まれる。現れた叔父は、元税務調査官だった。
-landmark: delhi_humayun_tomb
-enemy_name: スレーシュ
-enemy_title: 申告の嘘を嗅ぎ分ける叔父
-enemy_description: 所得税の調査官を三十五年務めた。姪の連れを帳簿のように問いただす。なぜか胸ポケットに、赤い薔薇を一輪さしている。
-quiz: gt_delhi_main_humayun_tomb_quiz
-background: gt_bg_delhi_humayun_tomb
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
-# scene: battle
+# scene
+# title: 三人目の友達
+# person: gt_suresh
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # leave: enemy
@@ -131,7 +120,7 @@ portrait: abstract
 # speaker: narrator
 メヘルが、外国の友達とガイド役の同級生だと説明する。{heroine_name}は否定しなかった。否定しそびれた、の方が近い。
 # speaker: enemy
-# cutin: name
+# introduce: gt_suresh
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_003
 スレーシュだ。この子の叔父。所得税の調査官を三十五年やった。話の合わない申告は、匂いで分かる
 # speaker: narrator
@@ -327,11 +316,11 @@ wrong: 1857年9月、最後のムガル皇帝バハードゥル・シャー・�
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_025
 わしの頃も、若いのはみんなここで会っていたよ
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_humayun_tomb_battle_suresh_020
     君の申告は完璧だった。調査官として言う。……完璧すぎて、むしろ怪しかった
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_humayun_tomb_battle_suresh_021
     君の申告には一か所だけ誤りがあった。今日は修正申告で許す

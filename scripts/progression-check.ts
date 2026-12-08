@@ -28,11 +28,17 @@ export type ProgressionContent = {
    * any time, so each counts as a city before the other (its records may be either, its clues and carried items may come).
    */
   roundTrips?: readonly { cityId: string; roundTripCityId: string }[];
-  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId: string;
+  /** The episodes: a finale has its battle (`battleId`), a landmark's episode its landmark's quiz scene (docs/17 stage 2c-2). */
+  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId?: string;
     requiredEpisodeIds: readonly string[]; when?: Condition }[];
-  storyBattles: readonly { battleId: string; requiredEpisodeIds: readonly string[]; when?: Condition }[];
   battles: readonly { id: string; cityId?: string; landmarkId: string | null; scope?: string }[];
-  landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean }[];
+  /**
+   * The landmarks, each with its quiz scene (`sceneId`, the landmark's `scene:`). A landmark of no episode whose scene is a map
+   * event of its city is a special (a reasoning quiz B/C): the scene's `# when:` (`sceneWhen`) is its map condition.
+   */
+  landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean; sceneId?: string }[];
+  /** The `# when:` of the landmarks' quiz scenes, by scene ID (a special's map condition). */
+  sceneWhen?: Readonly<Record<string, Condition>>;
   /**
    * The inserted scenes (the city whose `encounter`/`seen` conditions read them; their items are the scenes' sceneItems). A
    * journey's scene (journey.ink; docs/16 stage 4a-2) has no city: no city's check counts on it.
@@ -128,8 +134,11 @@ export type ProgressionSnapshot = {
   couple: boolean; romanceStage: number; cityDay: number; journeyDay?: number; money: number;
 };
 
-/** A city's map events with a condition each: an episode's or special battle's `when`, or the current rule written as a condition. */
-type MainEvent = { id: string; kind: "episode" | "finale" | "special"; battleId: string; landmarkId: string | null; guide: boolean; condition?: Condition };
+/**
+ * A city's map events with a condition each: an episode's `when` or a special's scene's `# when:`, or the current rule written as a
+ * condition. `quizId`: the finale's battle, or the landmark's quiz scene (docs/17 stage 2c-2), played once the event is.
+ */
+type MainEvent = { id: string; kind: "episode" | "finale" | "special"; quizId: string; landmarkId: string | null; guide: boolean; condition?: Condition };
 
 type City = {
   id: string; journeyId?: string; order: number;
@@ -146,7 +155,7 @@ type City = {
 const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected"];
 /** Leaves whose record never turns back once true. */
 const MONOTONE: readonly LeafKind[] = ["battlePlayed", "episodeCompleted", "episodesCompleted", "cityCompleted", "landmarkVisited", "guideRead",
-  "sceneDone", "sceneSeen", "datePlayed", "epilogueViewed", "epilogueStarted", "battlesPlayed", "couple", "rented", "clue"];
+  "sceneDone", "sceneSeen", "datePlayed", "epilogueViewed", "epilogueStarted", "couple", "rented", "clue"];
 
 /** How a run of the check reads some leaves (the warnings' "what if" runs). */
 type Mode = {
@@ -161,7 +170,7 @@ type Mode = {
 };
 
 /**
- * A source of an item and what it waits for: a battle played, a guide read, a landmark visited, the finale (the epilogue,
+ * A source of an item and what it waits for: a battle or a landmark's quiz scene played (`battleId`), a guide read, a landmark visited, the finale (the epilogue,
  * a finale's or a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog
  * encounter). `mainPath`: a scene a Debug or walk start at a later city plays (the arrival's, a battle, the epilogue: a city is
  * left only after it). Guides are skipped there, so a guide's item counts as outside the main path.
@@ -197,11 +206,13 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
   // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
   if (main) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
     : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
-  // A scene without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
-  if (!main && !scene.at?.length) return [{}];
+  // A landmark's quiz scene (docs/17 stage 2c-2) comes once it is played, as a battle's did; another scene without # at:
+  // (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
+  if (!main && !scene.at?.length)
+    return [content.landmarks.some((landmark) => landmark.sceneId === scene.sceneId) ? { battleId: scene.sceneId, mainPath: true } : {}];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
-    content.battles.find((battle) => battle.id === eventId)?.landmarkId ?? null;
+    content.landmarks.find((landmark) => landmark.sceneId === eventId)?.id ?? null;
   return (scene.at ?? []).flatMap((moment): ItemSource[] => {
     if ("visit" in moment) return [moment.visit === "any" ? {} : { landmarkId: moment.visit }];
     if ("date" in moment) return [{ dateId: moment.date }];
@@ -236,11 +247,9 @@ const battleCityOf = (content: ProgressionContent, battleId: string) => {
   return battle?.cityId ?? content.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId;
 };
 
-/** The current rule of an episode or special battle without `when`, as a condition (undefined: always shown). */
-function currentRule(content: ProgressionContent, cityId: string, kind: MainEvent["kind"], requiredEpisodeIds: readonly string[]): Condition | undefined {
+/** The current rule of an episode without `when`, as a condition (undefined: always shown). */
+function currentRule(requiredEpisodeIds: readonly string[]): Condition | undefined {
   const parts: Condition[] = requiredEpisodeIds.map((id) => ({ episodeCompleted: id }));
-  if (kind === "finale")
-    parts.push(...content.storyBattles.filter((battle) => battleCityOf(content, battle.battleId) === cityId).map((battle) => ({ battlePlayed: battle.battleId })));
   return parts.length ? { all: parts } : undefined;
 }
 
@@ -253,19 +262,31 @@ export function tourProgression(tour: { id: string; cityId: string; when?: Condi
 }
 
 /**
- * What each main event's parts pay when first finished (ProgressionContent.mainPayments): the `# on_done: money -X` of its battle's
- * head and of its landmark's guide, from the scene list content:build makes (by event ID; events that pay nothing are left out).
+ * What each main event's parts pay when first finished (ProgressionContent.mainPayments): the `# on_done: money -X` of the finale's
+ * battle's head or of the landmark's quiz scene (docs/17 stage 2c-2), and of its landmark's guide, from the scene list content:build
+ * makes (by event ID: an episode's, or a special's, its scene's; events that pay nothing are left out).
  */
-export function mainPaymentsOf(scenes: readonly { main?: Record<string, string>; done: { money?: number } }[],
-  events: { episodes: readonly { id: string; battleId: string; landmarkId: string | null }[]; storyBattles: readonly { battleId: string }[];
-    battles: readonly { id: string; landmarkId: string | null }[] }): Record<string, number> {
+export function mainPaymentsOf(scenes: readonly { id: string; main?: Record<string, string>; done: { money?: number } }[],
+  events: { episodes: readonly { id: string; battleId?: string; landmarkId: string | null }[];
+    landmarks: readonly { id: string; sceneId?: string }[] }): Record<string, number> {
+  const spend = (scene: { done: { money?: number } }) => Math.max(0, -(scene.done.money ?? 0));
   const spendOf = (main: Record<string, string>) => scenes.filter((scene) => scene.main && JSON.stringify(scene.main) === JSON.stringify(main))
-    .reduce((sum, scene) => sum + Math.max(0, -(scene.done.money ?? 0)), 0);
+    .reduce((sum, scene) => sum + spend(scene), 0);
+  const sceneSpend = (sceneId: string | undefined) => scenes.filter((scene) => scene.id === sceneId).reduce((sum, scene) => sum + spend(scene), 0);
+  const landmarkScene = (landmarkId: string | null) => events.landmarks.find((landmark) => landmark.id === landmarkId)?.sceneId;
   return Object.fromEntries([
-    ...events.episodes.map((episode) => [episode.id, episode.battleId, episode.landmarkId] as const),
-    ...events.storyBattles.map((battle) => [battle.battleId, battle.battleId, events.battles.find((item) => item.id === battle.battleId)?.landmarkId ?? null] as const),
-  ].map(([eventId, battleId, landmarkId]): [string, number] => [eventId, spendOf({ battle: battleId }) + (landmarkId ? spendOf({ guide: landmarkId }) : 0)])
+    ...events.episodes.map((episode) => [episode.id, episode.battleId ? spendOf({ battle: episode.battleId }) : sceneSpend(landmarkScene(episode.landmarkId)),
+      episode.landmarkId] as const),
+    ...events.landmarks.filter((landmark) => landmark.sceneId && !events.episodes.some((episode) => episode.landmarkId === landmark.id))
+      .map((landmark) => [landmark.sceneId!, sceneSpend(landmark.sceneId), landmark.id] as const),
+  ].map(([eventId, quiz, landmarkId]): [string, number] => [eventId, quiz + (landmarkId ? spendOf({ guide: landmarkId }) : 0)])
     .filter(([, money]) => money > 0));
+}
+
+/** The `# when:` of the landmarks' quiz scenes, by scene ID (ProgressionContent.sceneWhen: a special's map condition). */
+export function landmarkSceneWhen(scenes: readonly { id: string; when?: Condition }[], landmarks: readonly { sceneId?: string }[]): Record<string, Condition> {
+  return Object.fromEntries(scenes.flatMap((scene) => scene.when && landmarks.some((landmark) => landmark.sceneId === scene.id)
+    ? [[scene.id, scene.when]] : []));
 }
 
 /** Always true / never true, as conditions (judge reads an empty `all` as true and an empty `any` as false). */
@@ -286,17 +307,19 @@ function tourGate(content: ProgressionContent, cityId: string, eventId: string, 
 
 function cityModel(content: ProgressionContent, cityId: string): City {
   const guided = (landmarkId: string | null) => !!content.landmarks.find((item) => item.id === landmarkId)?.guideStoryId;
+  const mapEventIds = new Set(content.travel.find((item) => item.cityId === cityId)?.events.map((event) => event.id) ?? []);
   const events: MainEvent[] = [
     ...content.episodes.filter((episode) => episode.cityId === cityId).map((episode): MainEvent => {
       const kind = episode.kind === "city_finale" ? "finale" : "episode";
-      return { id: episode.id, kind, battleId: episode.battleId, landmarkId: episode.landmarkId, guide: guided(episode.landmarkId),
-        condition: episode.when ?? currentRule(content, cityId, kind, episode.requiredEpisodeIds) };
+      const quizId = episode.battleId ?? content.landmarks.find((item) => item.id === episode.landmarkId)?.sceneId ?? episode.id;
+      return { id: episode.id, kind, quizId, landmarkId: episode.landmarkId, guide: guided(episode.landmarkId),
+        condition: episode.when ?? currentRule(episode.requiredEpisodeIds) };
     }),
-    ...content.storyBattles.filter((battle) => battleCityOf(content, battle.battleId) === cityId).map((battle): MainEvent => {
-      const landmarkId = content.battles.find((item) => item.id === battle.battleId)?.landmarkId ?? null;
-      return { id: battle.battleId, kind: "special", battleId: battle.battleId, landmarkId, guide: guided(landmarkId),
-        condition: battle.when ?? currentRule(content, cityId, "special", battle.requiredEpisodeIds) };
-    }),
+    // A special (docs/17 stage 2c-2): a landmark of no episode whose quiz scene is its own map event.
+    ...content.landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId && mapEventIds.has(landmark.sceneId) &&
+      !content.episodes.some((episode) => episode.landmarkId === landmark.id)).map((landmark): MainEvent =>
+      ({ id: landmark.sceneId!, kind: "special", quizId: landmark.sceneId!, landmarkId: landmark.id, guide: guided(landmark.id),
+        condition: content.sceneWhen?.[landmark.sceneId!] })),
   ];
   // Check 10 (tour stage 2a): an event at a tour-only place shows only through a tour holding it, while the tour's and one of its
   // offers' conditions can hold and its other event steps can show.
@@ -442,9 +465,6 @@ function earlierSourceReachable(content: ProgressionContent, cityId: string, ite
 function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, leaf: Leaf, mode: Mode = {}): Truth {
   const both = { canTrue: true, canFalse: true };
   const landmarkCity = (id: string) => content.landmarks.find((item) => item.id === id)?.cityId;
-  // The city's map quizzes: not its finale.
-  const cityBattles = (cityId: string) => content.battles.filter((battle) => battle.scope !== "city_finale" &&
-    battleCityOf(content, battle.id) === cityId).map((battle) => battle.id);
   if ("battlePlayed" in leaf) return fact(content, city, now, battleCityOf(content, leaf.battlePlayed), now.battles.has(leaf.battlePlayed), reach.battles.has(leaf.battlePlayed));
   if ("episodeCompleted" in leaf)
     return fact(content, city, now, content.episodes.find((item) => item.id === leaf.episodeCompleted)?.cityId, now.episodes.has(leaf.episodeCompleted), reach.episodes.has(leaf.episodeCompleted));
@@ -452,11 +472,6 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     const ids = content.episodes.filter((item) => item.cityId === leaf.episodesCompleted.city).map((item) => item.id);
     const count = (set: ReadonlySet<string>) => ids.filter((id) => set.has(id) || now.episodes.has(id)).length;
     return fact(content, city, now, leaf.episodesCompleted.city, count(now.episodes) >= leaf.episodesCompleted.atLeast, count(reach.episodes) >= leaf.episodesCompleted.atLeast);
-  }
-  if ("battlesPlayed" in leaf) {
-    const ids = cityBattles(leaf.battlesPlayed.city);
-    const count = (set: ReadonlySet<string>) => ids.filter((id) => set.has(id) || now.battles.has(id)).length;
-    return fact(content, city, now, leaf.battlesPlayed.city, count(now.battles) >= leaf.battlesPlayed.atLeast, count(reach.battles) >= leaf.battlesPlayed.atLeast);
   }
   if ("cityCompleted" in leaf) return fact(content, city, now, leaf.cityCompleted, now.cities.has(leaf.cityCompleted), reach.finale);
   if ("epilogueViewed" in leaf) return fact(content, city, now, leaf.epilogueViewed, now.epilogues.has(leaf.epilogueViewed), reach.finale);
@@ -466,6 +481,9 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
   if ("sceneDone" in leaf || "sceneSeen" in leaf) {
     const id = "sceneDone" in leaf ? leaf.sceneDone : leaf.sceneSeen;
     const done = ("sceneDone" in leaf ? now.encounters : now.seenEncounters).has(id);
+    // A landmark's quiz scene (docs/17 stage 2c-2) is done once its visit's quiz is reached.
+    const landmark = content.landmarks.find((item) => item.sceneId === id);
+    if (landmark) return fact(content, city, now, landmark.cityId, done, reach.battles.has(id));
     return fact(content, city, now, content.encounters.find((item) => item.id === id)?.cityId, done, true);
   }
   if ("datePlayed" in leaf)
@@ -515,11 +533,14 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
   return both;
 }
 
+/** Whether the snapshot has the event's quiz played: the finale's battle, or the landmark's quiz scene done. */
+const playedNow = (now: ProgressionSnapshot, event: MainEvent) => now.battles.has(event.quizId) || now.encounters.has(event.quizId);
+
 /** Reach every main part of the city that can show on the map, until nothing new shows. */
 function reachCity(content: ProgressionContent, city: City, now: ProgressionSnapshot, mode: Mode): Reach {
   const reach: Reach = { battles: new Set(), episodes: new Set(), landmarks: new Set(), guides: new Set(), finale: now.cities.has(city.id) };
   const add = (event: MainEvent) => {
-    reach.battles.add(event.battleId);
+    reach.battles.add(event.quizId);
     if (event.kind !== "special") reach.episodes.add(event.id);
     if (event.landmarkId) reach.landmarks.add(event.landmarkId);
     if (event.landmarkId && event.guide) reach.guides.add(event.landmarkId);
@@ -529,8 +550,8 @@ function reachCity(content: ProgressionContent, city: City, now: ProgressionSnap
   for (let changed = true; changed;) {
     changed = false;
     for (const event of city.events) {
-      if (done.has(event.id) || mode.without?.has(event.battleId)) continue;
-      const played = now.battles.has(event.battleId);
+      if (done.has(event.id) || mode.without?.has(event.quizId)) continue;
+      const played = playedNow(now, event);
       if (played || !event.condition || judge(content, city, now, reach, mode, event.condition).canTrue) {
         add(event);
         done.add(event.id);
@@ -594,9 +615,9 @@ export function progressionErrors(content: ProgressionContent): string[] {
     const reach = reachCity(content, city, startSnapshot(), {});
     if (reach.finale) return [];
     const finale = finaleOf(city)!;
-    const unreached = city.events.filter((event) => event.kind !== "finale" && !reach.battles.has(event.battleId)).map((event) => event.id);
+    const unreached = city.events.filter((event) => event.kind !== "finale" && !reach.battles.has(event.quizId)).map((event) => event.id);
     return [`No way to clear city ${cityId}: the map condition of the finale ${finale.id} can never be met, however the city is played ` +
-      `(battles that can be played: ${reach.battles.size}${unreached.length ? `; never shown on the map: ${unreached.join(", ")}` : ""}). ` +
+      `(quizzes that can be played: ${reach.battles.size}${unreached.length ? `; never shown on the map: ${unreached.join(", ")}` : ""}). ` +
       `Change its when in progression/journey.json (a part without not that names a romance value counts as met some day)`];
   })];
 }
@@ -617,11 +638,10 @@ function requiredEvents(content: ProgressionContent, city: City, cost: (event: M
     const event = queue.pop()!;
     for (const leaf of event.condition ? requiredLeaves(event.condition) : []) {
       const named = city.events.filter((item) =>
-        ("battlePlayed" in leaf && item.battleId === leaf.battlePlayed) || ("episodeCompleted" in leaf && item.id === leaf.episodeCompleted) ||
+        ("battlePlayed" in leaf && item.quizId === leaf.battlePlayed) || ("sceneDone" in leaf && item.quizId === leaf.sceneDone) ||
+        ("episodeCompleted" in leaf && item.id === leaf.episodeCompleted) ||
         ("landmarkVisited" in leaf && item.landmarkId === leaf.landmarkVisited) || ("guideRead" in leaf && item.landmarkId === leaf.guideRead));
-      const counted = "battlesPlayed" in leaf && leaf.battlesPlayed.city === city.id
-        ? city.events.filter((item) => item.kind !== "finale").sort((a, b) => cost(a) - cost(b)).slice(0, leaf.battlesPlayed.atLeast) : [];
-      for (const item of [...named.slice(0, 1), ...counted])
+      for (const item of named.slice(0, 1))
         if (!needed.has(item.id)) {
           needed.set(item.id, item);
           queue.push(item);
@@ -743,9 +763,9 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
         `(the couple, dates, the stage, the relationship values) its finale ${finale.id} never shows on the map, so a player who plays no dates cannot clear it` });
     if (journeyOf(content, cityId)?.cityTransition === "after_epilogue")
       for (const event of city.events.filter((item) => item.kind !== "finale"))
-        if (reachCity(content, city, start, { without: new Set([event.battleId]) }).finale)
-          warnings.push({ kind: "battle-after-epilogue", message: `Battle left after the epilogue: in city ${cityId}, the finale can show on the map before ` +
-            `${event.battleId} is played; the journey moves on after the epilogue, so that battle may never be played (keep the finale's condition, ` +
+        if (reachCity(content, city, start, { without: new Set([event.quizId]) }).finale)
+          warnings.push({ kind: "battle-after-epilogue", message: `Quiz left after the epilogue: in city ${cityId}, the finale can show on the map before ` +
+            `${event.quizId} is played; the journey moves on after the epilogue, so that quiz may never be played (keep the finale's condition, ` +
             `or let a scene's # then: epilogue choose when the epilogue starts)` });
     const laterCities = new Set(journeyOf(content, cityId)?.cities.slice(city.order + 1).map((item) => item.id) ?? []);
     for (const date of content.dates.filter((item) => item.chapterId === cityId && item.when)) {
@@ -790,6 +810,6 @@ export function moneyShortNow(content: ProgressionContent, cityId: string, now: 
   const city = cityModel(content, cityId);
   const costOf = eventCost(content, cityId);
   const cost = (event: MainEvent) => costOf(event.id);
-  const needed = requiredEvents(content, city, cost).filter((event) => !now.battles.has(event.battleId)).reduce((sum, event) => sum + cost(event), 0);
+  const needed = requiredEvents(content, city, cost).filter((event) => !playedNow(now, event)).reduce((sum, event) => sum + cost(event), 0);
   return now.money < needed ? needed - now.money : undefined;
 }

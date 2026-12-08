@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Itimad-ud-Daulah's Tomb
 description: A white tomb with colored stones set into it, standing on the quiet bank across the river. In the shade of a tree is a former teacher holding a petition.
 image_asset: gt_img_agra_itimad_tomb
-battle: gt_agra_main_itimad_tomb_battle
+scene: gt_agra_main_itimad_tomb_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_itimad_tomb
 kind: episode
 landmark: agra_itimad_tomb
-battle: gt_agra_main_itimad_tomb_battle
 title: Please Sign
 description: Because you said "Baby Taj," a retired teacher presses you to sign her petition.
 clear_title: Signing With Your Own Sentence
@@ -69,21 +68,11 @@ The nickname is “Baby Taj.” What a cute name. ...It does look like a small T
 Under a neem tree in the corner of the garden, a white-haired woman sat with a cloth bag on her knees. You felt her eyes turn toward you.
 -> END
 
-::: battle gt_agra_main_itimad_tomb_battle
-title: Please Sign
-description: At Itimad-ud-Daulah's Tomb, you said "Baby Taj," and a former teacher pushes you to sign her petition. Of its three claims, only one is exaggerated.
-landmark: agra_itimad_tomb
-enemy_name: Ms. Vimla
-enemy_title: The former teacher who wants to restore the tomb's honour
-enemy_description: She taught Hindi for thirty-eight years. She is angry that this tomb is called "the Taj's baby." She has collected forty-two signatures over three years.
-quiz: gt_agra_main_itimad_tomb_quiz
-background: gt_bg_agra_itimad_tomb
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
-# scene: battle
+# scene
+# title: Please Sign
+# person: gt_vimla
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # leave: enemy
@@ -105,7 +94,7 @@ Her white hair was tied neatly, and a cloth bag hung from her shoulder.
 # speaker: narrator
 A bundle of papers stuck out of the bag.
 # speaker: enemy
-# cutin: name
+# introduce: gt_vimla
 # voice: gt_agra_main_itimad_tomb_battle_vimla_002
 I'm Vimla. I was a Hindi teacher for thirty-eight years. Now I work to restore the honor of this tomb.
 # speaker: heroine
@@ -271,11 +260,11 @@ A daughter built this tomb for her parents. Before the Taj Mahal.
 # voice: gt_agra_main_itimad_tomb_battle_vimla_016
 ...Your sentence is shorter and stronger. As a former Hindi teacher, it annoys me.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_itimad_tomb_battle_vimla_017
     Full marks. If you were in my class, I'd make you class president. ...The kind who argues with me all the time.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_itimad_tomb_battle_vimla_018
     Two out of three. Not bad. You noticed the part you got wrong because you read before you signed.

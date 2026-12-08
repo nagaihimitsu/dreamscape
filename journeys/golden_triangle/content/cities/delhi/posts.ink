@@ -39,7 +39,7 @@ INCLUDE modules.ink
 === gt_post_delhi_qutb_minar ===
 # post: heroine
 # images: gt_album_d016 gt_album_d017 gt_album_d022
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 止めたのに、先生に叱られました
 
 = kamla
@@ -284,7 +284,7 @@ INCLUDE modules.ink
 # post: gt_nidhi
 # images: gt_sns_nidhi_bus
 # where: 帰りのバス
-# when: battle gt_delhi_main_red_fort_battle
+# when: done gt_delhi_main_red_fort_battle
 # likes: gt_anjali gt_faiz
 帰りのバス、歌った子はゼロ
 
@@ -305,7 +305,7 @@ INCLUDE modules.ink
 # post: gt_delhi_qutb_man
 # images: gt_sns_ramkishan_pillar
 # where: 帰りの夜行バス
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 抱けないので、小さいのを買った
 
 = heroine
@@ -319,7 +319,7 @@ INCLUDE modules.ink
 === gt_post_delhi_suresh_desk ===
 # post: gt_suresh
 # images: gt_sns_suresh_desk
-# when: battle gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_humayun_tomb_battle
 # likes: gt_meena if date gt_delhi_date_lodhi_garden
 本日、特記事項なし
 
@@ -332,7 +332,7 @@ INCLUDE modules.ink
 === gt_post_delhi_meena_book ===
 # post: gt_meena
 # images: gt_sns_meena_book
-# when: battle gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_humayun_tomb_battle
 # when: date gt_delhi_date_lodhi_garden
 押し花、二本目になりました
 
@@ -355,7 +355,7 @@ INCLUDE modules.ink
 # post: gt_delhi_jama_old_man
 # images: gt_sns_hamid_shelf
 # where: delhi_jama_masjid
-# when: battle gt_delhi_main_jama_masjid_battle
+# when: done gt_delhi_main_jama_masjid_battle
 雨が一本、売れた
 
 = zoheb
@@ -449,7 +449,7 @@ INCLUDE modules.ink
 # post: gt_delhi_qutb_man
 # images: gt_sns_ramkishan_application
 # where: 家の机
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 # when: episodes agra >= 1
 娘と二人で、大学の願書を書いた
 

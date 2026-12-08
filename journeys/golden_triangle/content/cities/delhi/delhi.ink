@@ -57,6 +57,8 @@ character: gt_harbans
 name: スレーシュ
 call: 男
 character: gt_suresh
+title: 申告の嘘を嗅ぎ分ける叔父
+description: 所得税の調査官を三十五年務めた。姪の連れを帳簿のように問いただす。なぜか胸ポケットに、赤い薔薇を一輪さしている。
 :::
 
 ::: person gt_mehr
@@ -84,6 +86,7 @@ name: ハミード
 call: 老人
 title: 六十年、路地で香りを売る老人
 character: gt_hamid
+description: モスクの足もとでアタル（香油）を売り続けてきた。値引きは同情だと言って、一ルピーもまけない。隣の若者が、なぜ店を買いたがるのかは知らない。
 :::
 
 ::: person gt_delhi_qutb_man
@@ -91,6 +94,7 @@ name: ラームキシャン
 call: 男
 title: 柵を越えたい理科の教師
 character: gt_ramkishan
+description: ウッタル・プラデーシュ州の町から、夜行バスで来た理科の教師。娘には、柱は魔法じゃないと教えた。それでも、泣いて頼まれた約束だけは、科学では片付けられない。
 :::
 
 ::: person gt_anjali
@@ -241,6 +245,7 @@ name: 電話の声
 name: ニディ
 title: 一時間後のバスを守る引率教師
 character: gt_nidhi
+description: 遠足の引率の先生。三十八人の生徒と、英語の宿題と、帰りのバスの時刻を背負っている。謝り慣れているが、一年話さない生徒のことも、ちゃんと数に入れている。
 :::
 
 ::: person gt_govind

@@ -4,7 +4,7 @@ import { sceneConditionReader } from "./scene-conditions";
 import { getCityStoryBackground, landmarks, scenes } from "../content";
 import { beginStory, continueStory, frameCall, selectStoryChoice, storyFingerprint, validateStorySnapshot } from "../story/runtime";
 import { secureRomanceRoll } from "../random/romance-source";
-import { canAccessFreeTime, leaveBattleResult } from "./chapter";
+import { canAccessFreeTime, leaveBattleResult, recordSceneEpisodes } from "./chapter";
 import { evaluateProgression, type Availability, type GameState } from "./game";
 import type { ActiveScene } from "./scene-state";
 import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls } from "./scene-quiz";
@@ -12,7 +12,7 @@ import { beginLandmarkObservation, startTourismBattle } from "./tourism";
 import { meets } from "./conditions";
 import { advanceOccasion, commitThen, leaveObservation, occasionSteps, planThen } from "./occasion";
 import { visitOrder, visitSlot, type MomentEntry, type VisitSlot } from "./scene-moments";
-import { battles, cityContents, episodes } from "../content";
+import { cityContents, episodes } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { itemHeldIn } from "./item-cities";
 import { sceneRunsIn } from "../content/journeys";
@@ -87,10 +87,13 @@ export function sceneVisitSlot(sceneId: string): VisitSlot | undefined {
   const scene = findScene(sceneId);
   return scene && visitSlot(scene.priority);
 }
-/** The inserted scenes of a landmark's visit by place in its order (the occasion's sequence, occasion.ts): `after observe` runs from the observation. */
+/**
+ * The inserted scenes of a landmark's visit by place in its order (the occasion's sequence, occasion.ts): `after observe` runs from
+ * the observation; `after battle` follows the landmark's scene (its quiz; docs/17 stage 2c-2).
+ */
 export function sceneSchedule(landmarkId: string): { before: string[]; after: string[]; afterPart: Record<string, string[]> } {
   return { before: landmarkVisitOrder(landmarkId, "before"), after: landmarkVisitOrder(landmarkId, "after"),
-    afterPart: { guide: landmarkVisitOrder(landmarkId, "afterGuide"), battle: landmarkVisitOrder(landmarkId, "afterBattle") } };
+    afterPart: { guide: landmarkVisitOrder(landmarkId, "afterGuide"), scene: landmarkVisitOrder(landmarkId, "afterBattle") } };
 }
 const unavailable = (reason: string): Availability => ({ available: false, reason });
 const available: Availability = { available: true, reason: "" };
@@ -209,7 +212,7 @@ export function nextObservationScene(state: GameState): string | undefined {
 export function startObservationScene(state: GameState, id: string, expectedRevision: number): GameState {
   if (state.revision !== expectedRevision || !getObservationSceneAvailability(state, id).available) return state;
   const occasion = state.occasion ?? { kind: "visit" as const, eventId: null, landmarkId: state.activeTourism!.landmarkId,
-    parts: ["observe" as const, "battle" as const], ran: ["observe" as const], at: "main:observe", started: [] };
+    parts: ["observe" as const, "scene" as const], ran: ["observe" as const], at: "main:observe", started: [] };
   return beginMomentScene({ ...state, activeTourism: null, occasion: { ...occasion, started: [...occasion.started, id] } }, id);
 }
 
@@ -234,13 +237,13 @@ export function beginMomentScene(state: GameState, id: string): GameState {
 }
 
 /**
- * The landmark a map event visits: a sightseeing episode's or a special battle's landmark
- * (a finale and a date are other moments, not visits).
+ * The landmark a map event visits: a sightseeing episode's, or the one whose scene the event starts (a special quiz; docs/17
+ * stage 2c-2). A finale and a date are other moments, not visits.
  */
 export function visitedLandmarkOfEvent(eventId: string): string | undefined {
   const episode = episodes.find((item) => item.id === eventId);
   if (episode) return episode.kind === "city_finale" ? undefined : episode.landmarkId ?? undefined;
-  return battles.find((battle) => battle.id === eventId)?.landmarkId ?? undefined;
+  return landmarks.find((landmark) => landmark.sceneId === eventId)?.id;
 }
 
 /** The battle result screen's 「街歩きへ戻る／進む」: leave the result, then the occasion goes on (after battle, +N, its end). */
@@ -317,6 +320,8 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
     next = applyDoneEffects({ ...next, doneSceneIds: first ? [...next.doneSceneIds, scene.id] : next.doneSceneIds }, scene.id, scene.done);
     // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
     if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
+    // A landmark's scene done for the first time completes its episode (stage 2c-2).
+    if (first) next = recordSceneEpisodes(next, scene.id);
   }
   return changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
 }
@@ -374,8 +379,10 @@ function validateItemUses(state: GameState): void {
 function validateSceneMoment(state: GameState, scene: SceneEntry): void {
   const occasion = state.occasion;
   const fail = () => { throw new Error("場面の時点の記録が一致しません。"); };
-  // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>.
+  // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>; or a
+  // visit's landmark scene (stage 2c-2).
   if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
+  if (occasion?.kind === "visit" && occasion.at === "main:scene" && landmarks.some((item) => item.id === occasion.landmarkId && item.sceneId === scene.id)) return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
   // Met from a visit's observation (it returns there).
   if (occasion.at === "main:observe" && visitSlot(scene.priority) === "observe")

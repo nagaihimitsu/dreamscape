@@ -17,6 +17,7 @@ character: smp_mihon_lili
 name: トーマ
 title: 見本の時計塔の時計番
 description: 見本の時計塔の時計番の青年。止まった歯車にも、油を差し続けている。
+quote: 「動かない歯車にも、毎朝、油は差します」
 :::
 
 ::: person smp_mihon_clock_keeper

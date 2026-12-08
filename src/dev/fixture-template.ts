@@ -3,17 +3,18 @@
  * copy. Development and tests only; pure over the content passed in.
  *
  * A city qualifies when it has every required role: a normal episode whose
- * landmark (with its guide) holds the episode's battle, the place hosting that
+ * landmark (with its guide) holds its quiz scene (the landmark's `scene:`), the place hosting that
  * episode's map event plus a walk route, and a city finale with an epilogue.
- * The optional roles (special battles B and C, a normal date) are copied when the city has them and are listed as missing
+ * The optional roles (reasoning quizzes B and C: a landmark of no episode whose scene has its reasoning quiz, a normal
+ * date) are copied when the city has them and are listed as missing
  * otherwise. Candidates: the sample journey when it is loaded (npm run
  * dev:sample, unit tests), then the available city missing the fewest optional
  * roles (the first in manifest order on a tie).
  */
 import type {
-  BattleDefinition, CityContent, DateDefinition, DateDestination, EpisodeDefinition, LandmarkDefinition,
-  StoryBattle, TourismClue,
+  BattleDefinition, CityContent, DateDefinition, DateDestination, EpisodeDefinition, LandmarkDefinition, TourismClue,
 } from "../content";
+import type { SceneEntry } from "../content/scene-schemas";
 import type { Journey } from "../content/journey-catalog";
 import { isTourOnlyPlace, type TravelEvent, type TravelPlace, type TravelRoute } from "../content/travel-schemas";
 
@@ -28,7 +29,7 @@ export type DebugTemplateContent = {
   battles: readonly BattleDefinition[];
   landmarks: readonly LandmarkDefinition[];
   tourismClues: readonly TourismClue[];
-  storyBattles: readonly StoryBattle[];
+  scenes: readonly SceneEntry[];
   dates: readonly DateDefinition[];
   dateDestinations: readonly DateDestination[];
 };
@@ -39,12 +40,12 @@ export const optionalTemplateRoleLabels: Record<OptionalTemplateRole, string> = 
   special_b: "推理クイズB（矛盾追及）", special_c: "推理クイズC（証拠連結）", date: "デート",
 };
 
-export type TemplateSpecial = { storyBattle: StoryBattle; battle: BattleDefinition; landmark: LandmarkDefinition };
+export type TemplateSpecial = { scene: SceneEntry; landmark: LandmarkDefinition };
 
 export type DebugTemplate = {
   journey: Journey;
   city: CityContent;
-  normal: { episode: EpisodeDefinition; battle: BattleDefinition; landmark: LandmarkDefinition; place: TravelPlace; event: TravelEvent };
+  normal: { episode: EpisodeDefinition; scene: SceneEntry; landmark: LandmarkDefinition; place: TravelPlace; event: TravelEvent };
   walkRoute: TravelRoute;
   finale: { episode: EpisodeDefinition; battle: BattleDefinition };
   special_b?: TemplateSpecial;
@@ -97,19 +98,20 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
   const city = content.cityContents[cityId];
   if (!city || city.city.productionStatus !== "complete") return undefined;
   const { travel } = city;
-  const landmarkOf = (battle: BattleDefinition) =>
-    content.landmarks.find((item) => item.id === battle.landmarkId && item.cityId === cityId && item.battleId === battle.id);
-  const battleOf = (id: string) => content.battles.find((item) => item.id === id);
+  // A landmark's quiz scene: a map scene (no `# at:`) of the city.
+  const sceneOf = (landmark: LandmarkDefinition | undefined) => landmark?.sceneId === undefined ? undefined
+    : content.scenes.find((item) => item.id === landmark.sceneId && item.cityId === cityId && item.at.length === 0);
+  const battleOf = (id: string | undefined) => content.battles.find((item) => item.id === id);
   const walkRoute = travel.routes.find((item) => item.mode === "walk" && item.fromPlaceId !== item.toPlaceId) ??
     travel.routes.find((item) => item.mode === "walk");
   // The first in the order of the city's map events (the episodes' catalog lists them in the order they are written: docs/16 stage 4c-2).
   const normal = travel.events.flatMap((event) => {
     const episode = content.episodes.find((item) => item.id === event.id && item.kind === "episode" && item.cityId === cityId);
-    const battle = episode && battleOf(episode.battleId);
-    const landmark = battle && landmarkOf(battle);
-    const place = landmark && episode.landmarkId === landmark.id ? travel.places.find((item) => item.id === event.placeId) : undefined;
+    const landmark = episode && content.landmarks.find((item) => item.id === episode.landmarkId && item.cityId === cityId);
+    const scene = sceneOf(landmark);
+    const place = scene ? travel.places.find((item) => item.id === event.placeId) : undefined;
     // A tour-only place (tour stage 2a) is reached only on a tour: the copies need a place the map reaches.
-    return episode && battle && landmark && place && !isTourOnlyPlace(place) ? [{ episode, battle, landmark, place, event }] : [];
+    return episode && scene && landmark && place && !isTourOnlyPlace(place) ? [{ episode, scene, landmark, place, event }] : [];
   })[0];
   const finale = content.episodes.flatMap((episode) => {
     const battle = episode.kind === "city_finale" && episode.cityId === cityId && episode.epilogueStoryId ? battleOf(episode.battleId) : undefined;
@@ -117,13 +119,15 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
   })[0];
   if (!normal || !finale || !walkRoute) return undefined;
 
-  const special = (format: "B" | "C"): TemplateSpecial | undefined => content.storyBattles.flatMap((storyBattle) => {
-    const battle = battleOf(storyBattle.battleId);
-    const landmark = battle?.format === format ? landmarkOf(battle) : undefined;
+  // A landmark of no episode whose scene has the reasoning quiz (its map event is the scene: docs/17 stage 2c-2).
+  const special = (format: "B" | "C"): TemplateSpecial | undefined => content.landmarks.flatMap((landmark) => {
+    if (landmark.cityId !== cityId || content.episodes.some((episode) => episode.landmarkId === landmark.id)) return [];
+    const scene = sceneOf(landmark);
     // The reasoning round points at the clues of its own landmark, which the copy renames.
-    const ownClues = (ids: readonly string[]) => !!landmark && ids.every((id) => landmark.clueIds.includes(id) &&
+    const ownClues = (ids: readonly string[]) => ids.every((id) => landmark.clueIds.includes(id) &&
       content.tourismClues.some((clue) => clue.id === id && clue.landmarkId === landmark.id));
-    return battle && landmark && battle.reasoning && ownClues(battle.reasoning.caseClueIds) ? [{ storyBattle, battle, landmark }] : [];
+    const kind = format === "B" ? "contradiction" : "connection";
+    return scene?.reasoning?.kind === kind && ownClues(scene.reasoning.caseClueIds) ? [{ scene, landmark }] : [];
   })[0];
   const date = content.dates.flatMap((entry) => {
     const destination = entry.kind === "normal" && travel.events.some((event) => event.id === entry.id && event.category === "date")

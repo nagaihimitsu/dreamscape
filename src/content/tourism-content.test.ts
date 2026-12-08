@@ -162,11 +162,11 @@ describe("tourism content contract", () => {
     },
   );
 
-  it("rejects unknown city, image, guide and battle references", async () => {
+  it("rejects unknown city, image, guide and quiz scene references", async () => {
     for (const [field, message] of [
       ["cityId", "Unknown tourism city/landmark"],
       ["imageAssetId", "Unknown tourism imageAssetId: last_supper"],
-      ["battleId", "Tourism battle landmark mismatch: last_supper"],
+      ["sceneId", "A landmark's scene: names a # scene without # at: of its city: last_supper names missing"],
       ["guideStoryId", "Unknown scene knot: missing_guide"],
     ] as const) {
       await changeEntry("landmarks", landmarkId, (landmark) => {

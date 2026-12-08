@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Agra Fort
 description: Behind the red walls is an octagonal tower with a view of the Taj in the distance. In a tour group, there is one old man who does not move.
 image_asset: gt_img_agra_agra_fort
-battle: gt_agra_main_agra_fort_battle
+scene: gt_agra_main_agra_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_agra_fort
 kind: episode
 landmark: agra_agra_fort
-battle: gt_agra_main_agra_fort_battle
 title: The Sit-In Colonel
 description: In a tower of Agra Fort, you are named the international observer of a retired colonel's sit-in.
 clear_title: Front-Row Guide
@@ -76,21 +75,11 @@ The tour group began to flow toward the exit. Only one old man in a flat cap sat
 ...That man isn't moving.
 -> END
 
-::: battle gt_agra_main_agra_fort_battle
-title: The Sit-In Colonel
-description: On the octagonal tower of Agra Fort, you are made a member of the "international observers" for a retired colonel who refuses to leave and sits in protest of the tour.
-landmark: agra_agra_fort
-enemy_name: Colonel Duggal
-enemy_title: Retired army colonel who won't leave the tower
-enemy_description: A retired army colonel. He says he spent forty years being the one who takes orders. He explains his reasons for protest grandly, but he does not say the real one.
-quiz: gt_agra_main_agra_fort_quiz
-background: gt_bg_agra_agra_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
-# scene: battle
+# scene
+# title: The Sit-In Colonel
+# person: gt_agra_fort_old_man
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 At the front of the tour group moving toward the exit, the guide was waving a flag.
@@ -129,7 +118,7 @@ Just in time. I appoint you the international watch team. Make sure this protest
 # voice: gt_agra_main_agra_fort_001
 I-international...? We're just tourists.
 # speaker: enemy
-# cutin: name
+# introduce: gt_agra_fort_old_man
 # voice: gt_agra_main_agra_fort_battle_duggal_004
 I am Duggal. A retired army colonel. Even tourists have two eyes. That is enough.
 # speaker: narrator
@@ -285,11 +274,11 @@ Everyone wants to hear the colonel's stories.
 # speaker: narrator
 The colonel stood up and fixed his cap. The sit-in was over. As the result of his protest, he kept a front seat and the title of guide.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_agra_fort_battle_duggal_019
     The watch team's report was perfect. You'd do well in the army too. ...Delete the car sickness from the report.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_agra_fort_battle_duggal_020
     Two right answers. You pass as the watch team. ...Delete the car sickness from the report.

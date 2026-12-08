@@ -16,6 +16,8 @@ character: gt_tanvi
 name: Nikhil
 call: Young man
 character: gt_nikhil
+title: The bank worker who proposes with thirty slides
+description: A bank worker from Lucknow. He turned the steps of the proposal he decided on three months ago into thirty slides. He showed them to his mother, but not one to his girlfriend.
 :::
 
 ::: person gt_riya
@@ -29,6 +31,7 @@ name: Duggal
 call: Old man
 title: Retired army colonel who won't leave the tower
 character: gt_duggal
+description: A retired army colonel. He says he spent forty years being the one who takes orders. He explains his reasons for protest grandly, but he does not say the real one.
 :::
 
 ::: person gt_agra_finale_student
@@ -69,6 +72,8 @@ character: gt_samir
 name: Vimla
 call: Woman
 character: gt_vimla
+title: The former teacher who wants to restore the tomb's honour
+description: She taught Hindi for thirty-eight years. She is angry that this tomb is called "the Taj's baby." She has collected forty-two signatures over three years.
 :::
 
 ::: person gt_agra_fatehpur_man
@@ -76,6 +81,7 @@ name: Mukesh
 call: Man
 title: Builder who can't build only his own house
 character: gt_mukesh
+description: He has built other people's houses for thirty years. For three years, he has been building his own house, to live with his son and his wife. He wants to leave decisions to others only at his own site.
 :::
 
 ::: person gt_agra_mariam_father

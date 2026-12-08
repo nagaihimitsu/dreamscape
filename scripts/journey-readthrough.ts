@@ -17,7 +17,7 @@ import { latinNameValues } from "./ink-validation";
 export type ReadthroughInput = {
   scenes: GeneratedScenes["scenes"];
   stories: Readonly<Record<string, string>>;
-  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string; observation?: boolean; order?: readonly VisitPart[] }[];
+  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; sceneId?: string; observation?: boolean; order?: readonly VisitPart[] }[];
   cityIds: readonly string[];
   /** The map events by place (stage 4: `place <place>` runs at the visits, the dates and the finale there). */
   events?: readonly MapEvent[];
@@ -113,7 +113,7 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
         out.push("              0  〔観察〕「進む」まで止まる");
         for (const scene of order.filter((item) => item.priority === "after observe")) show(scene);
       }
-      if (part === "battle") out.push(`              0  〔バトル〕${landmark.battleId}`);
+      if (part === "scene") out.push(`              0  〔クイズの場面〕${landmark.sceneId}`);
     }
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
     out.push(`  本筋の前に流れうる差し込みの場面：${order.filter((item) => typeof item.priority === "number" && item.priority < 0).length}`, "");

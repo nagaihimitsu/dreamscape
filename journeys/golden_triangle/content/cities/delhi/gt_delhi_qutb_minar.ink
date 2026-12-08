@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: クトゥブ・ミナール
 description: 空へ伸びる塔の足もと、柵に囲まれた鉄の柱の前で、一人の父親が柵の高さを測っている。
 image_asset: gt_img_delhi_qutb_minar
-battle: gt_delhi_main_qutb_minar_battle
+scene: gt_delhi_main_qutb_minar_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_qutb_minar
 kind: episode
 landmark: delhi_qutb_minar
-battle: gt_delhi_main_qutb_minar_battle
 title: 抱けない柱
 description: クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。
 clear_title: 抱く代わりの話
@@ -71,21 +70,11 @@ clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を�
 ……あの人、柵の高さ、測ってない？
 -> END
 
-::: battle gt_delhi_main_qutb_minar_battle
-title: 抱けない柱
-description: クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。娘の試験のための、祖父の代からの願掛けだった。
-landmark: delhi_qutb_minar
-enemy_name: ラームキシャン
-enemy_title: 柵を越えたい理科の教師
-enemy_description: ウッタル・プラデーシュ州の町から、夜行バスで来た理科の教師。娘には、柱は魔法じゃないと教えた。それでも、泣いて頼まれた約束だけは、科学では片付けられない。
-quiz: gt_delhi_main_qutb_minar_quiz
-background: gt_bg_delhi_qutb_minar
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
-# scene: battle
+# scene
+# title: 抱けない柱
+# person: gt_delhi_qutb_man
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 塔の足元、低い柵に囲まれた黒い鉄の柱の前で、男が一人、柵の高さを手のひらで測っていた。
@@ -110,7 +99,7 @@ portrait: abstract
 # speaker: narrator
 男は柵の上で片足立ちのまま、名乗った。
 # speaker: enemy
-# cutin: name
+# introduce: gt_delhi_qutb_man
 # voice: gt_delhi_main_qutb_minar_battle_ramkishan_002
 ラームキシャンです。ウッタル・プラデーシュ州の町から、夜行バスで来ました
 # speaker: enemy
@@ -262,11 +251,11 @@ wrong: 最初からここにあったわけではありません。研究では�
 # voice: gt_delhi_main_qutb_minar_battle_ramkishan_016
 ひどいことを言いますね。……当たってるのが、なおひどい
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_qutb_minar_battle_ramkishan_017
     三問とも答えられた旅行者は初めてです。来年の授業で、あなたの話をしてもいいですか。名前は伏せます
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_qutb_minar_battle_ramkishan_018
     二問正解。うちの生徒の平均よりは上です。平均は低いですけど

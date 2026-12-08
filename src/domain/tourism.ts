@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
-import { isEpisodeBlockedByStoryBattle, recordGuideRead, isEpisodeUnlocked } from "./chapter";
+import { recordGuideRead, isEpisodeUnlocked } from "./chapter";
 import {
   battles,
   episodes,
@@ -20,7 +20,6 @@ import {
   validateStorySnapshot,
   type StoryStep,
 } from "../story/runtime";
-import { startBattleFromTourism, startVisitBattle } from "./battle";
 import type { Availability, GameState } from "./game";
 import { applyChoiceEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { sceneOfAddress } from "./reservations";
@@ -95,17 +94,13 @@ export function getTourismAvailability(
   if (
     episode &&
     !isEpisodeUnlocked(state, episode) &&
-    state.activeBattle?.battleId !== episode.battleId &&
+    !(episode.battleId && state.activeBattle?.battleId === episode.battleId) &&
     state.activeTourism?.landmarkId !== landmarkId
   )
     return {
       available: false,
       reason: t("先の観光エピソードを終えると訪ねられます。"),
     };
-  if (
-    episode && !state.activeTourism && !state.activeBattle &&
-    isEpisodeBlockedByStoryBattle(state, episode)
-  ) return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 
@@ -214,8 +209,8 @@ export function beginLandmarkObservation(state: GameState, landmarkId: string): 
 }
 
 /**
- * Open a visit of the landmark from the map (its main part, stage 2b): the guide (first visit)
- * or the observation as openTourism opens them; with neither, its battle starts at once and the
+ * Open a visit of the landmark outside the map (Debug, tests; stage 2b): the guide (first visit)
+ * or the observation as openTourism opens them; with neither, its scene starts at once and the
  * visit is recorded. The map condition is not checked again (`mapChecked`, decision 21).
  */
 export function openLandmarkVisit(state: GameState, landmarkId: string, mapChecked: boolean): GameState {
@@ -225,9 +220,19 @@ export function openLandmarkVisit(state: GameState, landmarkId: string, mapCheck
   if (!landmark || state.activeTourism || hasObservation(landmark) ||
       (landmark.guideStoryId && !state.visitedLandmarkIds.includes(landmarkId)) ||
       !getTourismAvailability(state, landmarkId, mapChecked).available) return state;
-  const visited = { ...state, visitedLandmarkIds: recordVisit(state, landmarkId) };
-  const started = startVisitBattle(visited, landmark.battleId, mapChecked);
-  return started === visited ? state : started;
+  const started = startLandmarkScene({ ...state, visitedLandmarkIds: recordVisit(state, landmarkId) }, landmarkId, null);
+  return started.activeScene ? started : state;
+}
+
+/**
+ * The landmark's scene (its quiz; docs/17 stage 2c-2) after the part of a visit opened outside the map (Debug, tests): in a visit
+ * of its own (no map event), positioned after that part, so the scene runs as its occasion's main part.
+ */
+function startLandmarkScene(state: GameState, landmarkId: string, after: "guide" | "observe" | null): GameState {
+  const landmark = landmarks.find((item) => item.id === landmarkId);
+  if (!landmark?.sceneId || state.activeScene || state.activeBattle || state.occasion) return state;
+  return advanceOccasion({ ...state, occasion: { kind: "visit", eventId: null, landmarkId, parts: after ? [after, "scene"] : ["scene"],
+    ran: after ? [after] : [], at: after === "guide" ? "main:guide" : after === "observe" ? "left:observe" : null, started: [] } });
 }
 
 function recordVisit(state: GameState, landmarkId: string): string[] {
@@ -236,17 +241,15 @@ function recordVisit(state: GameState, landmarkId: string): string[] {
     : [...state.visitedLandmarkIds, landmarkId];
 }
 
-/** Close the guide: to the observation, or (a landmark without one) to its battle. Not counted as read here (the caller records it). */
+/** Close the guide: to the observation, or (a landmark without one) to its scene. Not counted as read here (the caller records it). */
 function closeGuide(state: GameState, active: ActiveTourism): GameState {
   // In a visit's occasion (stage 3b) the guide is one main part: it closes, the occasion starts what follows (its order).
   if (state.occasion && !active.replay) return { ...state, revision: state.revision + 1, activeTourism: null };
   const landmark = landmarks.find((item) => item.id === active.landmarkId);
-  // A landmark without an observation goes from its guide straight to its battle (stage 2b).
+  // A landmark without an observation goes from its guide straight to its scene (stage 2b).
   if (landmark && !hasObservation(landmark)) {
-    const visited = { ...state, activeTourism: null, visitedLandmarkIds: recordVisit(state, active.landmarkId) };
-    if (state.activeBattle) return { ...visited, revision: state.revision + 1 };
-    const started = startVisitBattle(visited, landmark.battleId, true);
-    return started === visited ? state : started;
+    const visited = { ...state, revision: state.revision + 1, activeTourism: null, visitedLandmarkIds: recordVisit(state, active.landmarkId) };
+    return startLandmarkScene(visited, active.landmarkId, "guide");
   }
   const { replay: _replay, chosenCount: _count, ...rest } = active;
   return {
@@ -388,7 +391,10 @@ export function discoverClue(
   };
 }
 
-/** Exploration is optional. Returning from tourism resumes the exact existing battle, never starts it again. */
+/**
+ * The observation's 「進む」 outside its occasion's flow: back to a running battle, the visit's next part in its occasion, or
+ * (an observation opened outside the map: Debug, tests) the landmark's scene. Exploration is optional.
+ */
 export function startTourismBattle(
   state: GameState,
   expectedRevision: number,
@@ -405,7 +411,7 @@ export function startTourismBattle(
   // In a visit's occasion the observation is left for its next part (its order; stage 3b).
   if (state.occasion?.at === "main:observe" && active.phase === "exploring")
     return advanceOccasion({ ...next, revision: state.revision + 1, occasion: { ...state.occasion, at: "left:observe" } });
-  return startBattleFromTourism(state, landmark.battleId);
+  return startLandmarkScene({ ...next, revision: state.revision + 1 }, landmark.id, "observe");
 }
 
 /**

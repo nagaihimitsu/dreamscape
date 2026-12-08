@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: イティマード・ウッダウラ廟
 description: 川向こうの静かな岸に建つ、色の石をはめ込んだ白い墓廟。木陰に、請願書を抱えた元教師がいる。
 image_asset: gt_img_agra_itimad_tomb
-battle: gt_agra_main_itimad_tomb_battle
+scene: gt_agra_main_itimad_tomb_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_itimad_tomb
 kind: episode
 landmark: agra_itimad_tomb
-battle: gt_agra_main_itimad_tomb_battle
 title: 署名をください
 description: 「ベビー・タージ」と言ったせいで、元教師に請願書への署名を迫られる。
 clear_title: 自分の一文で署名する
@@ -69,21 +68,11 @@ clear_description: 盛られた一行には署名しなかった。代わりに�
 庭の隅のニームの木の下で、白髪の女性が一人、布の手提げを膝に置いて座っていた。その目が、こちらを向いた気がした。
 -> END
 
-::: battle gt_agra_main_itimad_tomb_battle
-title: 署名をください
-description: イティマード・ウッダウラ廟で「ベビー・タージ」と口にしたら、元教師に請願書への署名を迫られた。三つの主張のうち、一つだけ盛ってある。
-landmark: agra_itimad_tomb
-enemy_name: ヴィムラー先生
-enemy_title: 墓の名誉を回復したい元教師
-enemy_description: ヒンディー語の教師を三十八年。この墓が「タージの赤ちゃん」と呼ばれることに怒っている。三年かけて集めた署名は、四十二人分。
-quiz: gt_agra_main_itimad_tomb_quiz
-background: gt_bg_agra_itimad_tomb
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
-# scene: battle
+# scene
+# title: 署名をください
+# person: gt_vimla
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # leave: enemy
@@ -105,7 +94,7 @@ portrait: abstract
 # speaker: narrator
 手提げから、紙の束がのぞいていた。
 # speaker: enemy
-# cutin: name
+# introduce: gt_vimla
 # voice: gt_agra_main_itimad_tomb_battle_vimla_002
 ヴィムラーです。ヒンディー語の教師を三十八年。今は、この墓の名誉回復をしています
 # speaker: heroine
@@ -271,11 +260,11 @@ wrong: 裏付けがないのは「ヌール・ジャハーンがタージ・マ�
 # voice: gt_agra_main_itimad_tomb_battle_vimla_016
 ……あなたの文の方が、短くて強いわね。元ヒンディー語教師として、悔しい
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_itimad_tomb_battle_vimla_017
     満点。うちのクラスにいたら、学級委員にしてたわ。……反論ばかりしてくる学級委員にね
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_itimad_tomb_battle_vimla_018
     三問中二問。悪くない。間違えたところは、署名する前に読んだから気づけたのよ

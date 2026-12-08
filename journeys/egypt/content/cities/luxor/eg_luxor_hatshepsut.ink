@@ -13,7 +13,7 @@ INCLUDE modules.ink
 name: ハトシェプスト女王葬祭殿
 description: 崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が、女王の像を壊した昔の王さまに怒っている。父親は、本当にそうかな、と言う。
 image_asset: eg_img_luxor_hatshepsut
-battle: eg_luxor_special_c_hatshepsut
+scene: eg_luxor_special_c_hatshepsut
 observation: false
 clues: eg_clue_luxor_hatshepsut_break_points eg_clue_luxor_hatshepsut_ritual eg_clue_luxor_hatshepsut_reuse eg_clue_luxor_hatshepsut_found_1920s eg_clue_luxor_hatshepsut_father_amun
 :::
@@ -85,28 +85,8 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 悪いのは、その王さまでしょ！
 -> END
 
-::: story_battle eg_luxor_special_c_hatshepsut
-title: 四十二問目
-description: ハトシェプスト女王葬祭殿で、父と娘が英語のクイズを出し合っている。娘は、壊された女王の像の話で、悪い王さまに怒っている。
-action_label: ハトシェプスト女王葬祭殿へ行く
-:::
-
-::: battle eg_luxor_special_c_hatshepsut
-title: 四十二問目
-description: ハトシェプスト女王葬祭殿の中段のテラスで、親子が英語のクイズを出し合っている。娘は、女王の像をばらばらにしたのは女王を憎んだ王だと言い切る。父は、本当にそうかな、とだけ言う。
-landmark: luxor_hatshepsut
-enemy_name: ワーエル
-enemy_title: 娘と旅する銀行員
-enemy_description: アレクサンドリアの銀行員。娘と英語のクイズを出し合い、数をよく覚えている。問題文は、二回読んでから答える。
-enemy_quote: 「さて、問題」
-quiz: eg_luxor_special_c_hatshepsut_quiz
-format: C
-background: eg_bg_luxor_hatshepsut
-portrait: abstract
-:::
-
 // ───── 推理クイズC（証拠連結）。
-// 地図に出る条件は頭の # when:（デートと同じ）。progression/journey.json の storyBattles に登録。
+// 地図に出る条件は頭の # when:（デートと同じ）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問の順で始まる）。
 // 反転の型（2026-11-30 の4回目）：1「相手の方が正しかった」。正しかったのは、地味で慎重な父ワーエル。
 //   間違っていたのは、分かりやすい悪者の話を持っていた娘ヌールと、彼女（ヒロイン）。
 //   （インド編のマリアム廟「自信満々の父が間違え、娘が正しい」、メヘターブ・バーグの仕切り屋の女の子、
@@ -122,8 +102,10 @@ portrait: abstract
 //   彼女は「なれるよ」と言いそうになって、言わない（「あの子の答えを、わたしが先に書いちゃう気がして」）。
 // - 使わないこと：「……知ってた」（相手が最初から知っていた型）、先生からの電話の白状（隠していた本音の型）、審判・助手などの役を振られる入り方。
 === eg_luxor_special_c_hatshepsut ===
-# scene: battle
+# scene
+# title: 四十二問目
 # when: episodes luxor >= 1
+# person: eg_wael
 # person: eg_nour
 # background: eg_bg_luxor_hatshepsut
 # bgm: eg_expeditionary
@@ -132,32 +114,32 @@ portrait: abstract
 # speaker: eg_nour
 # unnamed
 だから、悪いのは次の王さま。女王さまの像を、ばらばらにしたんだから
-# speaker: enemy
-# cutin: name
+# speaker: eg_wael
+# introduce: eg_wael
 ……ばらばら、だったね。でも、それで憎んでたことになるかは、パパには、まだ分からない
 # speaker: eg_nour
 # unnamed
 なるよ！
 # speaker: narrator
 女の子の声が、柱廊に跳ね返った。男の人はこちらに気づいて、困ったように笑った。
-# speaker: enemy
+# speaker: eg_wael
 すみません、にぎやかで。ワーエルです。アレクサンドリアから。こっちは娘のヌール、九歳
-# speaker: enemy
+# speaker: eg_wael
 旅の間、二人で英語のクイズを出し合ってるんです。今日までで四十一問。娘が二十一、わたしが二十
 # speaker: eg_nour
 パパは、問題を二回読むから遅いの
-# speaker: enemy
+# speaker: eg_wael
 ヌールは、一回目の途中で答えるから、よく外す。……よかったら、一緒にどうぞ。この案内書の後ろの三問です
 # speaker: heroine
 # emotion: smile
 いいんですか？　じゃあ、少しだけ
 # speaker: narrator
 ワーエルは案内書を裏返し、最後の頁を指でたどった。一文目を読み、もう一度、頭から読み直す。
-# speaker: enemy
+# speaker: eg_wael
 さて、問題。この神殿を、設計したのは——
 # speaker: eg_nour
 女王！
-# speaker: enemy
+# speaker: eg_wael
 ……まだ、半分なんだけどね
 
 ::: quiz eg_luxor_hatshepsut_senenmut
@@ -176,15 +158,15 @@ wrong: 女王の父トトメス1世でも、女王ひとりでもありません
 # speaker: narrator
 ワーエルが、答えの頁を指でたどった。
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_wael
     正解。センエンムト。……女王さまじゃなく、女王さまに仕えた人だ
 - else:
-    # speaker: enemy
+    # speaker: eg_wael
     答えは、センエンムト。アメンの家令。……女王さまに仕えた人だ
 }
 # speaker: eg_nour
 ……今のは、なし
-# speaker: enemy
+# speaker: eg_wael
 今のは、ありだよ。二十一対二十一
 # speaker: eg_nour
 次は、わたしが読む。パパより速く読む
@@ -230,13 +212,13 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 }
 # speaker: narrator
 ワーエルは、娘を見て、それから{heroine_name}を見た。反対はしなかった。ただ、案内書を閉じて、こちらに差し出した。
-# speaker: enemy
+# speaker: eg_wael
 割れ方の話なら、この神殿の近くで見つかった像の記録があるはずです。……確かめてから、決めませんか
 - (stop)
 -> reasoning ->
 { evidence_result == "failure":
     # background: eg_bg_luxor_hatshepsut
-    # speaker: enemy
+    # speaker: eg_wael
     それも面白い。でも、ヌールが言ったのは三か所です。首、腰、ひざ。その三か所の話を
     # speaker: heroine
     どこで割ったかと、なんでそこで割ったか。……二つ、そろえないと
@@ -249,7 +231,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 首と、腰と、ひざ。……折れやすい所？
 # speaker: narrator
 ヌールの組んでいた腕が、少しほどけた。
-# speaker: enemy
+# speaker: eg_wael
 じゃあ、ヌール。……どうして、そんな割り方をしたんだと思う
 
 ::: quiz eg_luxor_hatshepsut_broken_statues
@@ -266,49 +248,49 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 
 # background: eg_bg_luxor_hatshepsut
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_wael
     ……像の力を止めるため。ほかの王さまの像にも、同じことをした。憎かったから、とは限らない
 - else:
-    # speaker: enemy
+    # speaker: eg_wael
     像の力を止める割り方。ほかの王さまの像にも、同じことをしたそうだ。……憎かったから、とは限らない
 }
 # speaker: heroine
 # emotion: serious
 ……ワーエルさんの方が、合ってました
-# speaker: enemy
+# speaker: eg_wael
 合ってた、というほどじゃないです。研究も、女王さまがひどい扱いを受けたことは、否定していないそうだから
-# speaker: enemy
+# speaker: eg_wael
 割れ方だけでは、決められない、というだけで
 # speaker: eg_nour
 じゃあ、悪い人は、いないの
-# speaker: enemy
+# speaker: eg_wael
 いたかもしれない。いなかったかもしれない
 # speaker: narrator
 ヌールは口をとがらせた。答えが、半分しか手に入らなかった顔だった。
-# speaker: enemy
+# speaker: eg_wael
 ……悪いやつがいたせい、なら、話に終わりがあるからね。パパも、子どものころは、そういう話が好きだった
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine
     カルナックでも、女王さまのオベリスクは、倒されないで、囲まれて残ってました
-    # speaker: enemy
+    # speaker: eg_wael
     消したいなら、倒せばいいのに。……割り切れないな
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_wael
     三問とも。……二十一対二十一のまま、お客さんがいちばん、という日ですね
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_wael
     二問。……わたしの二回読みより、速くて正確だ
 - else:
-    # speaker: enemy
+    # speaker: eg_wael
     答えの頁がなかったら、わたしも同じでした
 }
 # speaker: narrator
 ヌールが、案内書を父の手から取った。開かずに、表紙を胸に当てる。
 # speaker: eg_nour
 四十二問目。……答えの頁、ない問題
-# speaker: enemy
+# speaker: eg_wael
 いいよ。最後まで、聞く
 # speaker: eg_nour
 女の子は、王さまに、なれる？
@@ -320,13 +302,13 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 ワーエルは、すぐには答えなかった。二回読むときの顔で、娘の問題を、頭の中でもう一度読んでいるようだった。
 # speaker: narrator
 {heroine_name}の口が、一度だけ動いた。けれど、声にはしなかった。
-# speaker: enemy
+# speaker: eg_wael
 ……その答えは、パパにも、まだ分からない。ヌールは、どう思う？
 # speaker: narrator
 ヌールは、上の段を見上げた。柱の前に、女王の像が並んでいる。
 # speaker: eg_nour
 ……考えとく
-# speaker: enemy
+# speaker: eg_wael
 じゃあ、四十二問目は、まだ途中。答えは、急がない
 # speaker: narrator
 # leave: enemy
@@ -536,7 +518,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 }
 # speaker: narrator
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
-{ cond("battle eg_luxor_special_c_hatshepsut"):
+{ cond("done eg_luxor_special_c_hatshepsut"):
     # speaker: narrator
     {heroine_name}が、腕を組んだまま、一つ下の段を見下ろした。
     # speaker: narrator

@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Qutb Minar
 description: At the foot of the tower reaching to the sky, in front of the iron pillar inside a fence, a father is measuring the height of the fence.
 image_asset: gt_img_delhi_qutb_minar
-battle: gt_delhi_main_qutb_minar_battle
+scene: gt_delhi_main_qutb_minar_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_qutb_minar
 kind: episode
 landmark: delhi_qutb_minar
-battle: gt_delhi_main_qutb_minar_battle
 title: A Pillar You Can't Hug
 description: A father is about to step over the fence around the iron pillar at the Qutb Minar again.
 clear_title: A Story Instead of a Hug
@@ -71,21 +70,11 @@ Then she noticed a man in front of the fence, moving his hands as if measuring s
 ...Isn't that man measuring the height of the fence?
 -> END
 
-::: battle gt_delhi_main_qutb_minar_battle
-title: A Pillar You Can't Hug
-description: A father is about to step over the fence around the iron pillar at Qutb Minar. It is a wish his grandfather made, for his daughter's exam.
-landmark: delhi_qutb_minar
-enemy_name: Ramkishan
-enemy_title: Science teacher who wants to climb the fence
-enemy_description: A science teacher who came by night bus from a town in Uttar Pradesh. He taught his daughter that the pillar is not magic. But a promise she asked for in tears is something science cannot settle.
-quiz: gt_delhi_main_qutb_minar_quiz
-background: gt_bg_delhi_qutb_minar
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
-# scene: battle
+# scene
+# title: A Pillar You Can't Hug
+# person: gt_delhi_qutb_man
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 At the foot of the tower, in front of the black iron pillar inside the low fence, a man was measuring the height of the fence with his palm.
@@ -110,7 +99,7 @@ Please let go. It will take thirty seconds. I just put my back against it and wr
 # speaker: narrator
 Standing on one leg on the fence, the man said his name.
 # speaker: enemy
-# cutin: name
+# introduce: gt_delhi_qutb_man
 # voice: gt_delhi_main_qutb_minar_battle_ramkishan_002
 I'm Ramkishan. I came by night bus from a town in Uttar Pradesh.
 # speaker: enemy
@@ -262,11 +251,11 @@ So your daughter isn't the only one who's afraid of exams.
 # voice: gt_delhi_main_qutb_minar_battle_ramkishan_016
 You say terrible things. ...And the worst part is that you're right.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_qutb_minar_battle_ramkishan_017
     You're the first traveler to answer all three. Next year, may I tell your story in class? I'll keep your name secret.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_qutb_minar_battle_ramkishan_018
     Two right. That's above my students' average. Though the average is low.

@@ -73,24 +73,12 @@ export function dateConditionOwners(content: Pick<ConditionContent, "dates">): C
 }
 
 /**
- * The map conditions (`when`) of episodes and special battles (stage 2b, progression/journey.json),
- * checked in the city of each one (a special battle's: its landmark's).
+ * The map conditions (`when`) of episodes (stage 2b, progression/journey.json), checked in the city of each one. A special's
+ * (a landmark's quiz scene that is its own map event; docs/17 stage 2c-2) is its scene's `# when:`, checked as a scene's.
  */
-export function mapConditionOwners(content: Pick<ConditionContent, "episodes" | "battles" | "landmarks">,
-  journey: { episodes: readonly { id: string; cityId: string; when?: Condition }[]; storyBattles: readonly { battleId: string; when?: Condition }[] }): ConditionOwner[] {
-  const battleCity = (id: string) => {
-    const battle = content.battles.find((item) => item.id === id);
-    return battle?.cityId ?? content.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId;
-  };
-  return [
-    ...journey.episodes.flatMap((episode) => episode.when
-      ? [{ label: `the map condition of episode ${episode.id}`, cityId: episode.cityId, conditions: [{ field: "when", condition: episode.when }] }] : []),
-    ...journey.storyBattles.flatMap((battle) => {
-      const cityId = battleCity(battle.battleId);
-      return battle.when && cityId
-        ? [{ label: `the map condition of special battle ${battle.battleId}`, cityId, conditions: [{ field: "when", condition: battle.when }] }] : [];
-    }),
-  ];
+export function mapConditionOwners(journey: { episodes: readonly { id: string; cityId: string; when?: Condition }[] }): ConditionOwner[] {
+  return journey.episodes.flatMap((episode) => episode.when
+    ? [{ label: `the map condition of episode ${episode.id}`, cityId: episode.cityId, conditions: [{ field: "when", condition: episode.when }] }] : []);
 }
 
 /** The entry rules' `when`, checked in each encounter's city. Rules naming an unknown encounter are refused elsewhere. */

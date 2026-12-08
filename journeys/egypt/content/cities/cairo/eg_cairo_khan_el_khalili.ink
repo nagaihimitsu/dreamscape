@@ -11,9 +11,9 @@ INCLUDE modules.ink
 name: ハーン・ハリーリ
 description: 屋根のある路地に店が続く古い市場。着いた晩に舟を値切った露店で、売れた舟の行き先を聞く。
 image_asset: eg_img_cairo_khan_el_khalili
-battle: eg_cairo_main_khan_el_khalili_battle
+scene: eg_cairo_main_khan_el_khalili_battle
 clues: eg_clue_cairo_adly_ledger eg_clue_cairo_adly_price_tag eg_clue_cairo_adly_shelf eg_obs_cairo_khan_el_khalili_shops eg_obs_cairo_khan_el_khalili_roof eg_obs_cairo_khan_el_khalili_alley
-order: guide battle observe
+order: guide scene observe
 :::
 
 // ───── 推理クイズBのケース資料（3枚）。正しい資料は帳面（売り先の行は十。十二艘とも売った、とは言えない）。
@@ -63,7 +63,6 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 ::: episode eg_cairo_main_khan_el_khalili
 kind: episode
 landmark: cairo_khan_el_khalili
-battle: eg_cairo_main_khan_el_khalili_battle
 when: flag eg_letter_read_1
 title: 全部売れる店
 description: 着いた晩に舟を買った露店で、ほかの十一艘の行き先を聞く。
@@ -106,20 +105,6 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
 -> END
 
-::: battle eg_cairo_main_khan_el_khalili_battle
-title: 全部売れる店
-description: 着いた晩に舟を買った露店で、ほかの十一艘の行き先を聞く。帳面を見せる代わりに、露店の主は娘の宿題を手伝えと言う。
-landmark: cairo_khan_el_khalili
-enemy_name: アドリー
-enemy_title: 全部売れる店の主
-enemy_description: ハーン・ハリーリの土産物の露店の主。毎晩、棚を空っぽにするのが自慢。娘の宿題の問題集には、手も足も出ない。
-quiz: eg_cairo_main_khan_el_khalili_quiz
-format: B
-background: eg_bg_cairo_khan_el_khalili
-portrait: abstract
-enemy_quote: 「うちの棚は、毎晩空っぽになる」
-:::
-
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 設計 8章「露店の主アドリー：娘の宿題（観光の問題集）を手伝ってくれたら、帳面を見せる」。3問は娘の問題集の問い（前の稿の3問の中身のまま）。
 // 第1問（市場の下の墓）→ 礼に帳面を開く → 主張「十二艘、全部売った」と資料 → 崩れる（売り先の行は十）
@@ -132,8 +117,10 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 // ルクソールの後、北行きの推理クイズBでハーゼムが白状した後（フィナーレの後も）に遊ぶ道は、ハーゼムの台詞だけを
 // cond("done eg_luxor_special_b_train") で分ける（腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
 === eg_cairo_main_khan_el_khalili_battle ===
-# scene: battle
+# scene
+# title: 全部売れる店
 # on_done: clue eg_clue_cairo_adly_ledger
+# person: eg_adly
 # person: eg_hazem
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
@@ -172,14 +159,14 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 客の名前は、売り物じゃない
 # speaker: narrator
 アドリーは、膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。
-# speaker: enemy
-# cutin: name
+# speaker: eg_adly
+# introduce: eg_adly
 ……と言いたいところだが、取引だ。アドリー。全部売れる店の、主だ
-# speaker: enemy
+# speaker: eg_adly
 娘の宿題だ。「わたしたちの町カイロ」。問題が三つ。おれには、一つも分からない
-# speaker: enemy
+# speaker: eg_adly
 今夜までに埋めておかないと、娘が、おれを見る目が変わる
-# speaker: enemy
+# speaker: eg_adly
 手伝ってくれたら、帳面を見せてやる。……一問目からだ。この市場が建つ前、ここには何があったか
 
 ::: quiz eg_cairo_khan_tombs_below
@@ -196,18 +183,18 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_adly
     # reaction: enemy,surprised
     カリフの墓。……おれの店の下が、王さまの墓か。毎晩、王さまの上で値切ってたわけだ
 - else:
-    # speaker: enemy
+    # speaker: eg_adly
     カリフの墓、だそうだ。……おれの店の下が、王さまの墓か。毎晩、王さまの上で値切ってたわけだ
 }
-# speaker: enemy
+# speaker: eg_adly
 骨は、町の東の、ごみの丘へ。……王さまでも、売れ残りは出るんだな
 # speaker: narrator
 アドリーは問題集に、太い字で答えを書きこんだ。それから、椅子の下から、油じみた帳面を引っぱり出した。
-# speaker: enemy
+# speaker: eg_adly
 一問の礼だ。見ていい。……ただし、先に言っとく
 -> eg_cairo_main_khan_el_khalili_battle_claim ->
 # speaker: heroine
@@ -221,7 +208,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 }
 { evidence_result == "failure":
     # background: eg_bg_cairo_khan_el_khalili
-    # speaker: enemy
+    # speaker: eg_adly
     それが、売れ残りの証拠かい？　うちの棚が空っぽなのは、見りゃ分かるだろ
     # speaker: heroine
     # emotion: worried
@@ -238,7 +225,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: heroine
 # emotion: serious
 十。……十二艘じゃなくて、十艘です
-# speaker: enemy
+# speaker: eg_adly
 # reaction: enemy,sweat
 ……十？
 # speaker: narrator
@@ -248,15 +235,15 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: heroine
 # emotion: surprised
 ……売約済み
-# speaker: enemy
+# speaker: eg_adly
 売れたんだよ。売約済みだ。売れた舟は、売れた舟だ
 # speaker: heroine
 誰に、ですか
 # speaker: narrator
 アドリーは、しばらく黙っていた。それから、問題集の表紙を、指でとんとんと叩いた。
-# speaker: enemy
+# speaker: eg_adly
 ……娘だ。来週、十になる。あの子は、店先のあの白い帆の舟ばかり見てた
-# speaker: enemy
+# speaker: eg_adly
 代金は、誕生日の朝に払ってもらう。ほっぺたに一回だ。……うちは、全部売れる店だ。売れ残りじゃない。売約済みだ
 # speaker: heroine
 # reaction: heroine,happy,heart
@@ -268,13 +255,13 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     # speaker: eg_hazem
     じゃあ、残りの一艘は？　十と、娘さんので、十一。十二艘目は
 }
-# speaker: enemy
+# speaker: eg_adly
 おまえが持ってきたのは、十一艘だ
 # speaker: narrator
 アドリーは、ハーゼムを見もしないで言った。
-# speaker: enemy
+# speaker: eg_adly
 「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える
-# speaker: enemy
+# speaker: eg_adly
 ……あの工房の舟は十二艘で一式だから、十二艘と言っただけだ
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
@@ -285,7 +272,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 }
 # speaker: narrator
 ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
-# speaker: enemy
+# speaker: eg_adly
 で、なんでそんなに、あの舟の行き先を知りたい
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
@@ -309,10 +296,10 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 ……金の舟、だってさ
 # speaker: narrator
 その声が、隣の店へ、そのまた隣の店へ、路地の奥へ転がっていった。
-# speaker: enemy
+# speaker: eg_adly
 # reaction: enemy,sigh
 ……おまえは昔から、売り声だけは一流だな、ハーゼム
-# speaker: enemy
+# speaker: eg_adly
 宿題は、まだ二問ある。取引は取引だ。最後まで頼む。……問二。千年前、この路地を、ふつうの人は歩けたか
 
 ::: quiz eg_cairo_khan_closed_city
@@ -329,17 +316,17 @@ wrong: ファーティマ朝のころのカイロは、庶民には閉じた「�
 
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_adly
     歩けなかった。宮殿の町だ。……じゃあ、千年前なら、おれの店もなかったわけだ
 - else:
-    # speaker: enemy
+    # speaker: eg_adly
     歩けなかったんだとさ。宮殿の町だ。町が皆に開かれたのは、サラディンの後。……千年前なら、おれの店もなかったわけだ
 }
-# speaker: enemy
+# speaker: eg_adly
 今は誰でも入れて、誰でも値切って、誰でも噂する。……金の舟、だとよ
 # speaker: narrator
 路地の奥から、まだ「金の舟」という言葉が、ときどき聞こえてくる。ハーゼムは、問題集の陰に顔を隠していた。
-# speaker: enemy
+# speaker: eg_adly
 問三。あの角の古いカフェだ。1797年から開いてる。あの椅子に、どんな客が座ってきたか
 
 ::: quiz eg_cairo_khan_fishawy_guests
@@ -356,21 +343,21 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_adly
     作家に、学者。ノーベル賞の作家も、あそこで考えた。……おれは、あの前を毎朝通って、一度も座ったことがない
 - else:
-    # speaker: enemy
+    # speaker: eg_adly
     作家に、学者だとさ。ノーベル賞の作家も、あそこで考えた。……おれは、あの前を毎朝通って、一度も座ったことがない
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_adly
     三問とも。……娘に満点を取らせちまう。おれが解いたと思われたら、どうする
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_adly
     二問。娘には、ちょうどいい。満点だと、おれが解いてないのがばれる
 - else:
-    # speaker: enemy
+    # speaker: eg_adly
     一問か。……まあ、埋まってりゃいい。宿題ってのは、埋まってることが大事なんだ
 }
 # speaker: narrator
@@ -387,7 +374,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # speaker: eg_hazem
     腹を開けて確かめれば、すぐ分かる。継ぎ目をほどいて、また閉じれば——
 }
-# speaker: enemy
+# speaker: eg_adly
 娘の舟だ
 # speaker: narrator
 アドリーの声は、低かった。ハーゼムは口を閉じた。{heroine_name}が、こちらを見た。
@@ -417,11 +404,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 中に何が入ってても、入ってなくても、それは娘さんへの贈り物だから
 # speaker: narrator
 アドリーは、しばらく{heroine_name}の顔を見ていた。それから、包みを新聞で巻き直し、紐を、前よりきつく結んだ。
-# speaker: enemy
+# speaker: eg_adly
 ……あの晩、あんたに負けたのが、少し分かった
-# speaker: enemy
+# speaker: eg_adly
 帳面の頁は、写していけ。行き先が分かれば、あんたらの足で回れる
-# speaker: enemy
+# speaker: eg_adly
 おれの店は、全部売れる店だ。……売り先まで、売り物にはしないがな
 # speaker: narrator
 {heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
@@ -434,17 +421,17 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 
 === eg_cairo_main_khan_el_khalili_battle_claim ===
 # background: eg_bg_cairo_khan_el_khalili
-# speaker: enemy
+# speaker: eg_adly
 あの工房の舟は、十二艘。全部、売った。あの晩のあんたので、最後の一艘だ
-# speaker: enemy
+# speaker: eg_adly
 うちの棚は、毎晩空っぽになる。売れ残りは、一艘もない。帳面を見たって、同じことさ
 ->->
 
 === eg_cairo_main_khan_el_khalili_battle_press ===
 # background: eg_bg_cairo_khan_el_khalili
-# speaker: enemy
+# speaker: eg_adly
 店先を見な。舟を置いてた所に、もうピラミッドが並んでる。売れたから、並べ替えたんだ
-# speaker: enemy
+# speaker: eg_adly
 売れ残りを店先から下げる店は、二流だ。うちは、売れ残りを出さない店だ
 # speaker: heroine
 # emotion: serious

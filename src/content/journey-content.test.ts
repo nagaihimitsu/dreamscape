@@ -37,11 +37,6 @@ function changeEpisode(change: (episode: Episode) => void) {
 function checkJourney(change: (data: JourneyTestData) => void): void {
   const data = copyJourney();
   data.episodes = data.episodes.filter((episode) => episode.cityId === cityData.id);
-  const landmarkIds = new Set(cityData.landmarkIdsPlanned);
-  data.storyBattles = data.storyBattles.filter((entry) => {
-    const battle = battleData.battles.find((battle) => battle.id === entry.battleId);
-    return !!battle?.landmarkId && landmarkIds.has(battle.landmarkId);
-  });
   change(data);
   validateJourney(
     journeySchema.parse(data),
@@ -61,18 +56,16 @@ describe("integrated journey content contract", () => {
     expect(stops.map((episode) => episode.landmarkId).sort()).toEqual([
       "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    // Milan's entries only: other journeys add their own story battles.
-    const milanLandmarks = new Set(result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id).map((landmark) => landmark.id));
-    const milanBattles = new Set(result.battles.filter((battle) => battle.landmarkId ? milanLandmarks.has(battle.landmarkId) : battle.cityId === cityData.id)
-      .map((battle) => battle.id));
-    expect(result.journey.storyBattles.map((entry) => entry.battleId).filter((id) => milanBattles.has(id)).sort()).toEqual([
-      "milano_brera_c01", "milano_la_scala_b01",
-    ]);
+    // Milan's specials: its landmarks of no episode, whose quiz scenes are map events (docs/17 stage 2c-2).
+    expect(result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && !stops.some((episode) => episode.landmarkId === landmark.id))
+      .map((landmark) => landmark.sceneId).sort()).toEqual(["milano_brera_c01", "milano_la_scala_b01"]);
     const finale = result.journey.episodes.find(
       (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
     )!;
     expect(finale.landmarkId).toBeNull();
-    expect([...finale.requiredEpisodeIds].sort()).toEqual(stops.map((episode) => episode.id).sort());
+    // Its when names the four stops and the two specials.
+    expect(finale.requiredEpisodeIds).toEqual([]);
+    expect(JSON.stringify(finale.when)).toContain("milano_brera_c01");
     expect(finale.epilogueStoryId).toBe("milano_epilogue");
     expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
     const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length;
@@ -88,7 +81,7 @@ describe("integrated journey content contract", () => {
     })).toThrow("Entry episode must begin the route without prerequisites");
   });
 
-  it("rejects duplicate episodes and ambiguous shared battles", () => {
+  it("rejects duplicate episodes and two episodes of one landmark", () => {
     expect(() => checkJourney((data) => {
       data.episodes.push({ ...data.episodes[0] });
     })).toThrow(
@@ -97,14 +90,14 @@ describe("integrated journey content contract", () => {
     expect(() => checkJourney((data) => {
       data.episodes.push({ ...data.episodes[0], id: "another_episode" });
     })).toThrow(
-      "Duplicate episode battle",
+      "Duplicate episode landmark",
     );
   });
 
   it.each([
     ["cityId", "Unknown journey city"],
-    ["landmarkId", "Episode tourism/battle mismatch: milano_duomo_episode"],
-    ["battleId", "Episode tourism/battle mismatch: milano_duomo_episode"],
+    ["landmarkId", "An episode's landmark needs its quiz scene (the landmark's scene:): milano_duomo_episode"],
+    ["battleId", "a landmark's episode has its landmark's scene"],
   ] as const)(
     "rejects an unknown episode %s",
     async (field, message) => {
@@ -147,7 +140,7 @@ describe("the main parts' shape and the progression check in the build (unified 
   it("stops a city whose finale's when can never be met (check 9), and warns of one cleared only through the romance", async () => {
     await changeFinale((episode) => {
       episode.requiredEpisodeIds = [];
-      Object.assign(episode, { when: { battlesPlayed: { city: "milano", atLeast: 9 } } });
+      Object.assign(episode, { when: { episodesCompleted: { city: "milano", atLeast: 9 } } });
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city milano: the map condition of the finale milano_finale can never be met/);
     // Each change starts from the repository's file (changeCatalogEntry), so it writes both fields again.
@@ -177,7 +170,7 @@ describe("the main parts' shape and the progression check in the build (unified 
     await changeGtFinales({ agra: (required) => allOf(required, { item: { id: "gt_agra_anwar_petha", is: "held" } }) });
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
     await changeGtFinales({ agra: (required) => allOf(required, { item: { id: "gt_delhi_aman_wedding_invitation", is: "held" } }),
-      delhi: () => ({ battlesPlayed: { city: "delhi", atLeast: 99 } }) });
+      delhi: () => ({ episodesCompleted: { city: "delhi", atLeast: 99 } }) });
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
   });
 

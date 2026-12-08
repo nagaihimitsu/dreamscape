@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: レッド・フォート
 description: 城門の奥の古い商店街で、遠足の中学生たちに英語の質問攻めにされる。
 image_asset: gt_img_delhi_red_fort
-battle: gt_delhi_main_red_fort_battle
+scene: gt_delhi_main_red_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_red_fort
 kind: episode
 landmark: delhi_red_fort
-battle: gt_delhi_main_red_fort_battle
 title: 質問は英語で
 description: レッド・フォートで、遠足の中学生たちに英語の質問攻めにされる。
 clear_title: 三十九人目の聞き手
@@ -81,21 +80,11 @@ character: gt_delhi_red_fort_guide
 ……見るだけ。見るだけです。まだ何も買ってません
 -> END
 
-::: battle gt_delhi_main_red_fort_battle
-title: 質問は英語で
-description: レッド・フォートの商店街で、遠足の中学生三十八人に英語の質問攻めにされる。一人だけ、ノートを開かない少年がいる。
-landmark: delhi_red_fort
-enemy_name: ニディ先生
-enemy_title: 一時間後のバスを守る引率教師
-enemy_description: 遠足の引率の先生。三十八人の生徒と、英語の宿題と、帰りのバスの時刻を背負っている。謝り慣れているが、一年話さない生徒のことも、ちゃんと数に入れている。
-quiz: gt_delhi_main_red_fort_quiz
-background: gt_bg_delhi_red_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
-# scene: battle
+# scene
+# title: 質問は英語で
+# person: gt_nidhi
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 城門の奥、天井のある古い商店街チャッタ・チョーク。
@@ -113,7 +102,7 @@ portrait: abstract
 えっ、えっ、わたし？　待って、四十人？
 # speaker: enemy
 # reaction: enemy,sigh
-# cutin: name
+# introduce: gt_nidhi
 # voice: gt_delhi_main_red_fort_battle_nidhi_001
 三十八人です。二人はトイレ。……すみません、引率のニディです
 # speaker: narrator
@@ -324,13 +313,13 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 # voice: gt_delhi_main_red_fort_007
 すごい。わたし、今の話、一生忘れないと思う
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: narrator
     アンジャリが列から叫ぶ。
     # speaker: gt_anjali
     # voice: gt_delhi_main_red_fort_battle_anjali_004
     外国の人、全問正解！　ずるい、来年また来て！　もっと難しいの出すから！
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: narrator
     アンジャリが指を二本立てる。
     # speaker: gt_anjali

@@ -15,13 +15,16 @@ export const episodeSchema = z
     /**
      * When the episode (a landmark's or the city finale) shows on the map (unified event design
      * stage 2b, 3.9 (a)): checked once, on departing from the map. Without it the current rule
-     * holds: every requiredEpisodeIds episode completed (a finale: also every special battle of
-     * its city played). content:build stops when both are written (check 7).
+     * holds: every requiredEpisodeIds episode completed. content:build stops when both are written (check 7).
      */
     when: conditionSchema.optional(),
     /** A place file's epilogue knot (`places/<file>.<knot>`; stage 3). */
     epilogueStoryId: storyAddressSchema.optional(),
-    battleId: id,
+    /**
+     * The city finale's battle. A landmark's episode has none: its quiz is its landmark's scene (`sceneId`; docs/17 stage 2c-2),
+     * and the episode is completed when that scene is done.
+     */
+    battleId: id.optional(),
     titleJa: japanese,
     descriptionJa: japanese,
     clearTitleJa: japanese,
@@ -31,30 +34,17 @@ export const episodeSchema = z
   .refine(
     (episode) =>
       episode.kind === "city_finale"
-        ? episode.landmarkId === null && !!episode.epilogueStoryId
-        : episode.landmarkId !== null && episode.epilogueStoryId === undefined,
-    "Only a city finale has an epilogue instead of a landmark",
+        ? episode.landmarkId === null && !!episode.epilogueStoryId && !!episode.battleId
+        : episode.landmarkId !== null && episode.epilogueStoryId === undefined && episode.battleId === undefined,
+    "A city finale has a battle and an epilogue instead of a landmark; a landmark's episode has its landmark's scene",
   );
-
-// Special battles have their own independent prerequisites and records.
-export const storyBattleSchema = z.object({
-  battleId: id,
-  requiredEpisodeIds: z.array(id),
-  /** When the special battle shows on the map (stage 2b): read like an episode's `when`, instead of requiredEpisodeIds. */
-  when: conditionSchema.optional(),
-  titleJa: japanese,
-  descriptionJa: japanese,
-  actionLabelJa: japanese,
-}).strict();
 
 export const journeySchema = z
   .object({
     schemaVersion: z.literal(1),
     episodes: z.array(episodeSchema).min(1),
-    storyBattles: z.array(storyBattleSchema).default([]),
   })
   .strict();
 
 export type EpisodeDefinition = z.infer<typeof episodeSchema>;
-export type StoryBattle = z.infer<typeof storyBattleSchema>;
 export type JourneyConfig = z.infer<typeof journeySchema>;

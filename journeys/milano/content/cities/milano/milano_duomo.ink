@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ミラノ大聖堂（ドゥオモ）
 description: 広場で録音中の男が、小さな布を頭からかぶった。
 image_asset: duomo_milano_photo
-battle: milano_duomo_01
+scene: milano_duomo_01
 clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
 :::
 
@@ -57,11 +57,16 @@ description: 大聖堂管理財団によると、寄付をした人は、希望�
 ::: episode milano_duomo_episode
 kind: episode
 landmark: duomo_milano
-battle: milano_duomo_01
 title: 無人の広場、一名追加
 description: 広場で録音中の男が、小さな布を頭からかぶった。
 clear_title: ドゥオモ編 クリア
 clear_description: 袖の音を持って、広場を歩き出す。
+:::
+
+::: person milano_livio
+name: リヴィオ
+title: 十秒を売る録音屋
+description: 広場の音を録って売りたい。失敗した音まで消す癖がある。
 :::
 
 // 観光案内。
@@ -85,36 +90,27 @@ clear_description: 袖の音を持って、広場を歩き出す。
 すぐそばで、もっと大きな布を頭からかぶっている人がいた。
 -> END
 
-::: battle milano_duomo_01
-title: 無人の広場、一名追加
-description: 広場で録音中の男が、小さな布を頭からかぶった。
-landmark: duomo_milano
-enemy_name: リヴィオ
-enemy_title: 十秒を売る録音屋
-enemy_description: 広場の音を録って売りたい。失敗した音まで消す癖がある。
-quiz: milano_main_duomo_quiz
-background: milano_duomo
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
-# scene: battle
+# scene
+# title: 無人の広場、一名追加
+# person: milano_livio
 # background: milano_duomo
 # speaker: narrator
 布の下から棒つきのマイクだけが出ている。先端が彼女の袖を追った。
-# speaker: enemy
-# cutin: name
+# speaker: milano_livio
+# introduce: milano_livio
 # reaction: heroine,surprised,question
 悪いが、あと十秒だけここを無人にしてくれ
 # speaker: heroine
 じゃあ、まずあなたが出ないと
 # speaker: narrator
 布が持ち上がった。中から出てきた男の鼻に、布目がついていた。
-# speaker: enemy
+# speaker: milano_livio
 リヴィオ。録音の注文がね、「ミラノの広場、人の気配なし」。注文した奴は、ここに来たことがない
 # speaker: player
 何時から待ってるんです？
-# speaker: enemy
+# speaker: milano_livio
 鳩しかいない朝から。あいつらの羽音を消したら、今度は俺の腹が鳴った
 # speaker: narrator
 彼女は、地下へ下りる見学の入口を指さした。
@@ -143,7 +139,7 @@ wrong: 治水も定期市も、施設が挙げる解体の目的とは異なる�
 }
 # speaker: heroine
 空っぽの場所が先にあったと思ってた。ここを空けるために、誰かの建物を片づけたんですね
-# speaker: enemy
+# speaker: milano_livio
 わざわざ下まで行くのか。足音、録ってもいいか？
 # speaker: heroine
 わたしの分だけなら。後ろの人の分は、その人に聞いて
@@ -174,7 +170,7 @@ wrong: 洗濯場でも石材の試験設備でもなく、中央に洗礼用の�
 二人が戻ると、リヴィオはマイクを地面に近づけていた。自分の靴が鳴るので、片足を上げている。
 # speaker: player
 片方は、まだ地面にありますよ
-# speaker: enemy
+# speaker: milano_livio
 両方上げる値段は、もらってない
 # speaker: heroine
 誰の足音か分からなくなっても、誰かがここに来たことは残りますね
@@ -205,15 +201,15 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 探されている母親は、こちらのすぐ後ろにいた。彼女が先に気づいた。
 # speaker: heroine
 あ、こっちだよ！
-# speaker: enemy
+# speaker: milano_livio
 ……九秒半
 # speaker: narrator
 男は停止ボタンを押した。子が母親に追いつくまで、もう一度は押さなかった。
-# speaker: enemy
+# speaker: milano_livio
 注文主には人のいない夜を売る。いまのは俺の放送に取っておく。今の声、使っても？
 # speaker: heroine
 いまのは、あの子に言ったので
-# speaker: enemy
+# speaker: milano_livio
 了解。なら俺の腹から録り直しだ
 # speaker: narrator
 彼女のスマホには、赤い録音ボタンが残った。押すのは、次の場所でも間に合う。

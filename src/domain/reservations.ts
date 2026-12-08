@@ -1,4 +1,4 @@
-import { battles, dates, episodes, getTour, landmarks, scenes } from "../content";
+import { dates, episodes, getTour, landmarks, scenes } from "../content";
 import type { SceneEntry, SceneMain } from "../content/scene-schemas";
 import type { GameState } from "./game-state-schema";
 import { keptByThen } from "./occasion-hooks";
@@ -33,20 +33,27 @@ export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.fin
 
 const played = (state: Readonly<GameState>, battleId: string) => state.battleRecords.some((record) => record.battleId === battleId && record.attempts > 0);
 
-/** The main parts a map event opens that are not finished yet (guide on a first visit, battle, date). */
-function pendingMainParts(state: Readonly<GameState>, eventId: string): SceneMain[] {
+/** A main part of a map event, with the scene whose `# on_done:` it pays. */
+type PendingPart = { part: "guide" | "scene" | "battle" | "date"; scene: SceneEntry | undefined };
+
+/**
+ * The main parts a map event opens that are not finished yet: the guide on a first visit, the landmark's quiz scene (docs/17 stage
+ * 2c-2: an episode's landmark's, or a special's, whose map event is the scene; again each time when it repeats), the finale's battle,
+ * a date.
+ */
+function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
   const episode = episodes.find((item) => item.id === eventId);
-  const battle = !episode ? battles.find((item) => item.id === eventId) : undefined;
   const date = dates.find((item) => item.id === eventId);
-  const parts: SceneMain[] = [];
-  const landmarkId = episode?.landmarkId ?? battle?.landmarkId ?? undefined;
-  const landmark = landmarkId ? landmarks.find((item) => item.id === landmarkId) : undefined;
-  if (landmark?.guideStoryId && !state.completedGuideIds.includes(landmark.id)) parts.push({ guide: landmark.id });
-  const battleId = episode?.battleId ?? battle?.id;
-  if (battleId && !played(state, battleId)) parts.push({ battle: battleId });
-  if (date && !state.playedDateIds.includes(date.id)) parts.push({ date: date.id });
+  const parts: PendingPart[] = [];
+  const landmark = landmarks.find((item) => (episode ? item.id === episode.landmarkId : item.sceneId === eventId));
+  if (landmark?.guideStoryId && !state.completedGuideIds.includes(landmark.id)) parts.push({ part: "guide", scene: mainScene({ guide: landmark.id }) });
+  const quiz = landmark?.sceneId ? scenes.find((item) => item.id === landmark.sceneId) : undefined;
+  if (quiz && (quiz.repeat === "always" || !state.doneSceneIds.includes(quiz.id))) parts.push({ part: "scene", scene: quiz });
+  if (episode?.battleId && !played(state, episode.battleId)) parts.push({ part: "battle", scene: mainScene({ battle: episode.battleId }) });
+  if (date && !state.playedDateIds.includes(date.id)) parts.push({ part: "date", scene: mainScene({ date: date.id }) });
   return parts;
 }
+const landmarkSceneIds = () => new Set(landmarks.flatMap((landmark) => (landmark.sceneId ? [landmark.sceneId] : [])));
 
 /** A payment of money. */
 export type Payment = { money: number };
@@ -65,8 +72,9 @@ const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefin
  */
 export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
   const scene = sceneWithoutMoment(eventId);
-  if (scene) return spendOf(scene);
-  return { money: pendingMainParts(state, eventId).map(mainScene).reduce((sum, scene) => sum + spendOf(scene).money, 0) };
+  // A special's map event is its landmark's quiz scene: its visit's parts (the guide too) pay.
+  if (scene && !landmarkSceneIds().has(eventId)) return spendOf(scene);
+  return { money: pendingMainParts(state, eventId).reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
 /**
  * The city's epilogue while it is still to be read, in its own moment or open by itself (only an authored city's spends on its
@@ -108,23 +116,26 @@ function occasionPayments(state: Readonly<GameState>): Payment {
   // A scene's occasion (docs/17 stage 2b) keeps its scene's payment back until it starts; then the scene keeps it back itself.
   if (occasion?.kind === "scene") return occasion.ran.includes("scene") ? NONE : spendOf(sceneWithoutMoment(occasion.sceneId));
   if (!occasion?.eventId) return NONE;
-  const pending = new Set(pendingMainParts(state, occasion.eventId).map((main) => Object.keys(main)[0]));
-  const parts = occasion.parts.filter((part) => (part === "guide" || part === "battle" || part === "date") && pending.has(part));
-  return { money: pendingMainParts(state, occasion.eventId).filter((main) => parts.includes(Object.keys(main)[0] as never)).map(mainScene)
-    .reduce((sum, scene) => sum + spendOf(scene).money, 0) };
+  // A landmark's quiz scene keeps its payment back itself once it has started (as a scene's occasion's).
+  return { money: pendingMainParts(state, occasion.eventId)
+    .filter((item) => occasion.parts.includes(item.part) && (item.part !== "scene" || !occasion.ran.includes("scene")))
+    .reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a guide, a battle, a date; an authored epilogue not read yet).
+ * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a battle, a date; an authored epilogue not
+ * read yet).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
   const part = occasion?.at?.startsWith("main:") ? occasion.at.slice("main:".length) : undefined;
   if (!occasion || !part) return NONE;
-  const main = part === "epilogue" ? unreadEpilogue(state)
-    : occasion.eventId ? pendingMainParts(state, occasion.eventId).find((item) => Object.keys(item)[0] === part) : undefined;
-  return main ? spendOf(mainScene(main)) : NONE;
+  if (part === "epilogue") {
+    const epilogue = unreadEpilogue(state);
+    return epilogue ? spendOf(mainScene(epilogue)) : NONE;
+  }
+  return spendOf(occasion.eventId ? pendingMainParts(state, occasion.eventId).find((item) => item.part === part)?.scene : undefined);
 }
 
 /**

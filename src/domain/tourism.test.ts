@@ -12,13 +12,6 @@ import {
   type GameState,
 } from "./game";
 import {
-  advanceBattle,
-  answerBattle,
-  getActiveBattleContent,
-  leaveBattle,
-  startBattle,
-} from "./battle";
-import {
   advanceTourismGuide,
   closeTourism,
   discoverClue,
@@ -65,24 +58,6 @@ function explore(initial = createGame()) {
     : state;
 }
 
-/** Build current battle checkpoints through the public game operations. */
-function battleCheckpoint(key: "intro" | "question" | "feedback" | "reaction" | "result"): GameState {
-  let state = startBattle(createGame(), firstLandmark().battleId!);
-  expect(state.activeBattle).not.toBeNull();
-  if (key === "intro") return state;
-  for (let step = 0; step < 250; step++) {
-    const active = state.activeBattle!;
-    if (key === "question" && active.phase === "question" && active.roundIndex === 0) return state;
-    if (key === "feedback" && active.phase === "feedback" && active.roundIndex === 0) return state;
-    if (key === "reaction" && active.phase === "dialogue" && active.answers.length === 1) return state;
-    if (key === "result" && active.phase === "result") return state;
-    state = active.phase === "question"
-      ? answerBattle(state, getActiveBattleContent(active).quiz.questions[active.roundIndex].correctOptionId, state.revision)
-      : advanceBattle(state, state.revision);
-  }
-  throw new Error(`Could not reach current battle checkpoint: ${key}`);
-}
-
 describe("optional tourism and discoveries", () => {
   it("reads the short Ink guide and resumes every line without altering romance", () => {
     const before = createGame("航", "澪");
@@ -107,12 +82,13 @@ describe("optional tourism and discoveries", () => {
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
   });
 
-  it("allows skipping the guide, but never forces observations before battle", () => {
+  it("allows skipping the guide, but never forces observations before the quiz", () => {
     let state = openTourism(createGame(), landmarkId());
     const before = state;
     state = startTourismBattle(state, state.revision);
     expect(state.activeTourism).toBeNull();
-    expect(state.activeBattle!.battleId).toBe(firstLandmark().battleId);
+    // The landmark's quiz is its scene (docs/17 stage 2c-2).
+    expect(state.activeScene?.sceneId).toBe(firstLandmark().sceneId);
     expect(state.discoveredClueIds).toEqual([]);
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
     expect(romance(state)).toEqual(romance(before));
@@ -155,14 +131,13 @@ describe("optional tourism and discoveries", () => {
     expect(closeTourism(state, state.revision - 1)).toBe(state);
   });
 
-  it("blocks overlapping romance, names and battle results while allowing visits after the romance ending", () => {
+  it("blocks overlapping romance, names and quiz results while allowing visits after the romance ending", () => {
     const fresh = explore();
     // A tourism scene holds no battle, so no battle result can be recorded from it.
     expect(fresh.activeTourism).not.toBeNull();
     expect(fresh.activeBattle).toBeNull();
     expect(finalizeBattleProgress(fresh)).toBe(fresh);
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
-    expect(startBattle(fresh, firstLandmark().battleId!)).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     const dating = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01", () => 0);
@@ -172,50 +147,5 @@ describe("optional tourism and discoveries", () => {
     const ended = currentEnding();
     expect(getTourismAvailability(ended, landmarkId()).available).toBe(true);
     expect(explore(ended).endingReached).toBe(true);
-  });
-});
-
-describe("tourism temporarily suspends the current battle", () => {
-  it.each(["intro", "question", "feedback", "reaction", "result"] as const)(
-    "preserves the current %s checkpoint through visit, discovery and return",
-    (key) => {
-      const before = battleCheckpoint(key);
-      const battle = structuredClone(before.activeBattle);
-      let state = explore(before);
-      expect(advanceBattle(state, state.revision)).toBe(state);
-      expect(answerBattle(state, "A", state.revision)).toBe(state);
-      expect(leaveBattle(state, state.revision)).toBe(state);
-      state = discoverClue(state, clues()[0].id, state.revision);
-      state = reload(state);
-      expect(state.activeBattle).toEqual(battle);
-      expect(state.battleRecords).toEqual(before.battleRecords);
-      state = startTourismBattle(state, state.revision);
-      expect(state.activeTourism).toBeNull();
-      expect(state.activeBattle).toEqual(battle);
-      expect(state.battleRecords).toEqual(before.battleRecords);
-      expect(romance(state)).toEqual(romance(before));
-      expect(reload(state)).toEqual(state);
-    },
-  );
-
-  it("returning via close keeps the locked answer and a later round scores normally", () => {
-    const before = battleCheckpoint("feedback");
-    let state = explore(before);
-    state = closeTourism(state, state.revision);
-    expect(state.activeBattle).toEqual(before.activeBattle);
-    expect(answerBattle(state, "A", state.revision)).toBe(state);
-    while (state.activeBattle!.phase !== "question")
-      state = advanceBattle(state, state.revision);
-    expect(state.activeBattle!.roundIndex).toBe(1);
-    // A current in-progress battle continues against its matching quiz.
-    const { quiz } = getActiveBattleContent(state.activeBattle!);
-    state = answerBattle(
-      state,
-      quiz.questions[1].correctOptionId,
-      state.revision,
-    );
-    expect(state.activeBattle!.score).toBe(2);
-    expect(state.activeBattle!.answers).toHaveLength(2);
-    expect(reload(state)).toEqual(state);
   });
 });

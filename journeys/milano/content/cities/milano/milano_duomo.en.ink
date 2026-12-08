@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Milan Cathedral (the Duomo)
 description: In the square, a man making a recording puts a small cloth over his head.
 image_asset: duomo_milano_photo
-battle: milano_duomo_01
+scene: milano_duomo_01
 clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
 :::
 
@@ -57,11 +57,16 @@ description: According to the foundation that runs the cathedral, people who giv
 ::: episode milano_duomo_episode
 kind: episode
 landmark: duomo_milano
-battle: milano_duomo_01
 title: An Empty Square, Plus One
 description: In the square, a man making a recording puts a small cloth over his head.
 clear_title: The Duomo: Clear
 clear_description: With the sound of a sleeve, you set off across the square.
+:::
+
+::: person milano_livio
+name: Livio
+title: Seller of Ten-Second Sounds
+description: He wants to record the sounds of the square and sell them. He has a habit of deleting even the sounds that went wrong.
 :::
 
 // 観光案内。
@@ -85,36 +90,27 @@ When she played it, there was a rustle, rustle, of cloth rubbing. She glared at 
 Right next to you, someone had an even bigger cloth over their head.
 -> END
 
-::: battle milano_duomo_01
-title: An Empty Square, Plus One
-description: In the square, a man making a recording puts a small cloth over his head.
-landmark: duomo_milano
-enemy_name: Livio
-enemy_title: Seller of Ten-Second Sounds
-enemy_description: He wants to record the sounds of the square and sell them. He has a habit of deleting even the sounds that went wrong.
-quiz: milano_main_duomo_quiz
-background: milano_duomo
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
-# scene: battle
+# scene
+# title: An Empty Square, Plus One
+# person: milano_livio
 # background: milano_duomo
 # speaker: narrator
 Only a microphone on a pole stuck out from under the cloth. Its tip followed her sleeve.
-# speaker: enemy
-# cutin: name
+# speaker: milano_livio
+# introduce: milano_livio
 # reaction: heroine,surprised,question
 Sorry, but please leave this place empty for ten more seconds.
 # speaker: heroine
 Then you have to leave first.
 # speaker: narrator
 The cloth lifted. The man who came out had the pattern of the cloth pressed into his nose.
-# speaker: enemy
+# speaker: milano_livio
 I'm Livio. My order for a recording says, “A square in Milan, no sign of people.” The guy who ordered it has never been here.
 # speaker: player
 How long have you been waiting?
-# speaker: enemy
+# speaker: milano_livio
 Since the morning, when there were only pigeons. I took out the sound of their wings, and then my stomach started growling.
 # speaker: narrator
 She pointed at the entrance where visitors go underground.
@@ -143,7 +139,7 @@ So under this church too, there's a history of a place being cleared for it.
 }
 # speaker: heroine
 I thought the empty space was here first. They cleared away someone's building to make room here.
-# speaker: enemy
+# speaker: milano_livio
 You're going all the way down? Can I record your footsteps?
 # speaker: heroine
 Only mine. For the person behind me, ask them.
@@ -174,7 +170,7 @@ I thought it was a place for washing, but it was a basin for baptism. For someon
 When you two came back, Livio was holding the mic close to the ground. His own shoes made noise, so he was lifting one foot.
 # speaker: player
 Your other foot is still on the ground.
-# speaker: enemy
+# speaker: milano_livio
 Nobody paid me to lift both.
 # speaker: heroine
 Even if we can't tell whose footsteps they are, the fact that someone came here stays.
@@ -205,15 +201,15 @@ When the ten seconds were almost done, a small child at the edge of the square w
 The mother the child was looking for was right behind you. She noticed first.
 # speaker: heroine
 Oh, over here!
-# speaker: enemy
+# speaker: milano_livio
 ...Nine and a half seconds.
 # speaker: narrator
 The man pressed stop. He didn't press record again until the child reached the mother.
-# speaker: enemy
+# speaker: milano_livio
 I'll sell my client a night with no people. That one I'll keep for my own show. Can I use your voice from just now?
 # speaker: heroine
 I said that to the child, so...
-# speaker: enemy
+# speaker: milano_livio
 Got it. Then I'll record again, starting with my stomach.
 # speaker: narrator
 The red record button stayed on her phone. She could still press it at the next place.

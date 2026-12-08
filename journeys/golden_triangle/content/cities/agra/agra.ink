@@ -16,6 +16,8 @@ character: gt_tanvi
 name: ニキル
 call: 青年
 character: gt_nikhil
+title: 三十枚のスライドで求婚する銀行員
+description: ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。
 :::
 
 ::: person gt_riya
@@ -29,6 +31,7 @@ name: ドゥッガル
 call: 老人
 title: 塔から動かない元陸軍大佐
 character: gt_duggal
+description: 退役した陸軍大佐。命令される側を四十年やってきた、と言う。抗議の理由は立派に語るが、本当の理由だけは口にしない。
 :::
 
 ::: person gt_agra_finale_student
@@ -69,6 +72,8 @@ character: gt_samir
 name: ヴィムラー
 call: 女性
 character: gt_vimla
+title: 墓の名誉を回復したい元教師
+description: ヒンディー語の教師を三十八年。この墓が「タージの赤ちゃん」と呼ばれることに怒っている。三年かけて集めた署名は、四十二人分。
 :::
 
 ::: person gt_agra_fatehpur_man
@@ -76,6 +81,7 @@ name: ムケーシュ
 call: 男
 title: 自分の家だけ建てられない建設業者
 character: gt_mukesh
+description: 人の家を三十年建ててきた。三年前から、息子夫婦と暮らすための自分の家を建てている。決断を他人に任せたがるのは、自分の現場だけだ。
 :::
 
 ::: person gt_agra_mariam_father
