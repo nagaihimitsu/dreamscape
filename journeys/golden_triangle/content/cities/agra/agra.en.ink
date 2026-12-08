@@ -60,6 +60,8 @@ character: gt_gurmeet
 ::: person gt_anwar
 name: Anwar
 character: gt_anwar
+title: The guide who makes people cry the most in Agra
+description: He has told the story of the Taj for forty years. He believes the truth does not make people cry. He is the uncle of the hotel manager and knows guides all over town.
 :::
 
 ::: person gt_samir

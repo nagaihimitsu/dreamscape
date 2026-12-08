@@ -12,7 +12,7 @@ INCLUDE modules.ink
 === milano_darsena_tino ===
 # scene
 # title: One Note at the Darsena
-# at: finale milano
+# at: scene milano_city_boss_01
 # priority: -1
 # when: flag milano_tino_needs_pick
 # when: item blue_pick held
@@ -50,7 +50,7 @@ Hey, look at this. It's the same shape as the mark in that case.
 
 ::: episode milano_finale
 kind: city_finale
-battle: milano_city_boss_01
+scene: milano_city_boss_01
 when: episode milano_duomo_episode
 when: episode milano_galleria_episode
 when: episode milano_last_supper_episode
@@ -64,37 +64,28 @@ clear_title: Milan: City Clear
 clear_description: The show is over. The two of you can still decide when to leave the water.
 :::
 
-::: battle milano_city_boss_01
-scope: city_finale
-city: milano
-title: Who Gets These Ten Seconds?
-description: A little radio show starts at the Darsena. He asks you to choose just one sound from your trip.
-enemy_name: Livio
-enemy_title: A Broadcaster with Only Ten Seconds
-enemy_description: He is editing the last part of his traveling radio show. He's afraid silence will sound like a broadcasting mistake.
-quiz: milano_finale_quiz
-background: milano_darsena_finale
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
-# scene: battle
+# scene
+# title: Who Gets These Ten Seconds?
+# then: epilogue
+# person: milano_livio
 # background: milano_darsena_finale
 # speaker: narrator
 On the bank of the Darsena stood a folding chair and a small transmitter. Livio sat in the chair with bread crumbs on his lap and raised one hand.
 # speaker: narrator
 It was the man who recorded sounds under a cloth in Piazza del Duomo.
-# speaker: enemy
-# cutin: name
+# speaker: milano_livio
+# introduce: milano_livio
 # reaction: heroine,surprised
 One slot just opened up. Ten seconds. What would you play for people who don't know Milan?
 # speaker: heroine
 Can I ask something first? Who is listening, and where?
-# speaker: enemy
+# speaker: milano_livio
 A small internet radio show. One person on the way home from work, one person making dinner. The rest, I don't know. We drop in on strangers' dinners.
 # speaker: player
 Then maybe no growling stomach sounds.
-# speaker: enemy
+# speaker: milano_livio
 I saved that one for the morning show.
 
 ::: quiz milano_finale_q1
@@ -119,7 +110,7 @@ That walking path used to be a port. The people waiting on the bank had another 
 }
 # speaker: narrator
 Bicycle bells mixed with footsteps along the bank. Livio pointed his mic at the water.
-# speaker: enemy
+# speaker: milano_livio
 With just the water, I can't record what this place was used for.
 # speaker: heroine
 Even the square had people underground. Your first ten seconds only looked up, didn't they?
@@ -146,7 +137,7 @@ The boats carried stone for the cathedral. The water here took the weight of tha
 }
 # speaker: heroine
 I'd love to hear the voices of the people unloading, if you had them on tape.
-# speaker: enemy
+# speaker: milano_livio
 I can't say a sound is there when it isn't. But if you say it, the listeners can imagine it.
 # speaker: narrator
 He held out the mic, but she didn't take it yet.
@@ -175,7 +166,7 @@ They take people in for a short time each to protect the painting. Those three s
 She listened, alone, to the three seconds she recorded after leaving the old refectory. She didn't delete them or give them to anyone. She put her phone back in her bag.
 # speaker: heroine
 Keeping a sound and letting people hear it are different things, aren't they?
-# speaker: enemy
+# speaker: milano_livio
 Too bad for a radio guy. But it belongs to you.
 
 ::: quiz milano_finale_q4
@@ -205,7 +196,7 @@ She sat down and lightly tapped the leg of the folding chair with her finger.
 # speaker: heroine
 # emotion: smile
 Can I talk about this on the live show?
-# speaker: enemy
+# speaker: milano_livio
 # reaction: heroine,teasing
 Chair talk is fine. Bread talk, and you pay me a sponsor fee.
 # speaker: narrator
@@ -237,19 +228,19 @@ Livio's fingers went down: three, two, one. She turned to the water and held the
 I'm at the Darsena in Milan. Next to me is someone who walked all the way here with me. ...Please listen, just for a little while.
 # speaker: narrator
 The rest of the ten seconds was the sound of water hitting the bank. Livio put his hand down. No one spoke right away.
-# speaker: enemy
+# speaker: milano_livio
 If it were me, I'd have put a song in that gap.
 # speaker: heroine
 I know. That's why today, I was the one holding it.
 # speaker: narrator
 When she gave the mic back, there was a net pattern on her palm from holding it.
-{ battle_score >= 3:
-# speaker: enemy
+{ quiz_score >= 3:
+# speaker: milano_livio
 You name the show.
 # speaker: heroine
 “Ten Seconds of Milan.” Next time, can I just be a listener?
 - else:
-# speaker: enemy
+# speaker: milano_livio
 Will you listen to my show again? Sometimes I get the place wrong.
 # speaker: heroine
 Then I'll write in to the show. Without my name.

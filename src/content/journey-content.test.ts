@@ -6,12 +6,10 @@ import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, placeKnot, prepareContentFixture, storySourceFile } from "./test-fixtures";
 import { validateJourney } from "../../scripts/journey-validation";
 import { journeySchema } from "./journey-schemas";
-import { battleCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import cityData from "./generated/content/cities/milano.json";
-import battleData from "./generated/content/battles/catalog.json";
 import tourismData from "./generated/content/tourism/catalog.json";
 
 let fixture: string;
@@ -42,7 +40,6 @@ function checkJourney(change: (data: JourneyTestData) => void): void {
     journeySchema.parse(data),
     cityData,
     tourismCatalogSchema.parse(tourismData).landmarks,
-    battleCatalogSchema.parse(battleData).battles,
   );
 }
 
@@ -97,7 +94,7 @@ describe("integrated journey content contract", () => {
   it.each([
     ["cityId", "Unknown journey city"],
     ["landmarkId", "An episode's landmark needs its quiz scene (the landmark's scene:): milano_duomo_episode"],
-    ["battleId", "a landmark's episode has its landmark's scene"],
+    ["sceneId", "a landmark's episode has its landmark's scene"],
   ] as const)(
     "rejects an unknown episode %s",
     async (field, message) => {

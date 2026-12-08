@@ -15,7 +15,6 @@ import { WALK_MODE_ID } from "../content/transport";
  */
 export type Moment =
   | { kind: "date"; dateId: string; placeId?: string }
-  | { kind: "finale"; cityId: string; placeId?: string }
   | { kind: "epilogue"; cityId: string }
   | { kind: "depart"; cityId: string }
   | { kind: "arrive"; cityId: string }
@@ -34,7 +33,6 @@ export type Moment =
 export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "cityId" | "journeyId">): boolean {
   switch (moment.kind) {
     case "date": return ("date" in at && at.date === moment.dateId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
-    case "finale": return ("finale" in at && at.finale === moment.cityId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
     case "epilogue": return "epilogue" in at && at.epilogue === moment.cityId;
     case "depart": return "depart" in at && at.depart === moment.cityId;
     case "arrive": return "arrive" in at && at.arrive === moment.cityId;

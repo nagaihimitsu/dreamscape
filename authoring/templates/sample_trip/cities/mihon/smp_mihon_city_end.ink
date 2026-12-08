@@ -13,7 +13,7 @@ INCLUDE modules.ink
 === smp_mihon_finale_sweets ===
 # scene
 # title: 三時の砂糖菓子
-# at: finale mihon
+# at: scene smp_mihon_finale_battle
 # priority: -1
 # on_done: money -20
 # sources: none
@@ -28,7 +28,7 @@ INCLUDE modules.ink
 === smp_mihon_after_finale ===
 # scene
 # title: 結果の後の広場
-# at: finale mihon
+# at: scene smp_mihon_finale_battle
 # priority: +1
 # sources: none
 # background: smp_bg_mihon_clock_tower

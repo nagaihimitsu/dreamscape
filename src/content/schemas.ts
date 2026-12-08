@@ -357,7 +357,8 @@ export const battleSchema = z
 export const battleCatalogSchema = z
   .object({
     schemaVersion: version,
-    battles: z.array(battleSchema).min(1),
+    // Empty since the city finales are scenes (docs/17 stage 2c-3a); the catalog goes in 2c-4.
+    battles: z.array(battleSchema),
   })
   .strict();
 

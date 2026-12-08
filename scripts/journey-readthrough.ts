@@ -138,7 +138,7 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
         : [Object.entries(at).map(([name, value]) => `${name} ${value}`).join(" ")];
       for (const key of keys) if (!moments.get(key)?.includes(scene)) moments.set(key, [...(moments.get(key) ?? []), scene]);
     }
-    const main: Record<string, string> = { date: "〔デート〕（告白なら「交際開始」の画面）", finale: "〔フィナーレのバトル〕", epilogue: "〔エピローグ〕", depart: "〔出発：品物を置いていく → 次の都市〕",
+    const main: Record<string, string> = { date: "〔デート〕（告白なら「交際開始」の画面）", finale: "〔フィナーレの場面〕", scene: "〔その場面〕", epilogue: "〔エピローグ〕", depart: "〔出発：品物を置いていく → 次の都市〕",
       arrive: "〔ロゴ〕→〔到着の会話〕", hotel: "〔眠る〕", trip: "〔移動〕", ticket: "〔入場〕",
       tour: "〔ツアーの行程：区間は移動の前の場面（番号の順）→ 移動、見学は訪問〕" };
     for (const [key, own] of moments) {

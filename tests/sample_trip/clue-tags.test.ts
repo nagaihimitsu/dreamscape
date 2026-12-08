@@ -11,7 +11,7 @@ import { applyChoiceEffects, applyDoneEffects, sceneById } from "../../src/domai
 import { screenFor } from "../../src/domain/screen";
 import { clueRecordAllowed } from "../../src/domain/tourism";
 import { beginTravelEvent } from "../../src/domain/travel-game";
-import { cityStart, openBattleScene, playBattleToResult } from "../../src/dev/scenario-builders";
+import { cityStart, openQuizScene, playBattleToResult } from "../../src/dev/scenario-builders";
 import { ClueBookPage } from "../../src/features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../../src/features/tourism/clue-source";
 
@@ -119,7 +119,7 @@ describe("a clue heard in conversation", () => {
   });
 
   it("says nothing for a clue found in the observation a quiz was left for (「観光に戻って調べる」: the quiz stays underneath)", () => {
-    const battle = openBattleScene(cityStart("mihon"), "smp_mihon_main_clock_tower_battle");
+    const battle = openQuizScene(cityStart("mihon"), "smp_mihon_main_clock_tower_battle", 0);
     const observe = listPlayerActions(battle).find((action) => action.kind === "battle_observe");
     expect(observe, "the clock tower's quiz offers 「観光に戻って調べる」").toBeDefined();
     let state = restore(applyPlayerAction(battle, playerActionChange(observe!, () => 0), () => 0));

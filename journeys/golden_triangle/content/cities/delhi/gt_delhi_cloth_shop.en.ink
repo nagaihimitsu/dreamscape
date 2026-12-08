@@ -265,7 +265,7 @@ I told you the price. If you want to bargain, it's your turn next.
     I'm glad I said it. ...Thank you for letting me say it.
 // デリーのフィナーレで、揚げ菓子屋から「ジャレビー百グラムで三回値切った」と聞いた後だけ。
 * [Your best price? ... Your real best? ... One more time? # option: kamla_way]
-    # requires: battle gt_delhi_finale_battle
+    # requires: done gt_delhi_finale_battle
     # outfit: gt_saree_blue
     # money: -1900
     # speaker: gt_govind

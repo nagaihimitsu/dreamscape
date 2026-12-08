@@ -54,7 +54,7 @@ beforeAll(() => {
 describe("matching a scene's # at: to a moment (moments.ts)", () => {
   it("reads place at a date and a finale, a bare hotel in the scene's city, and a trip narrowed by its mode, from and to", () => {
     expect(atMatches({ place: "p" }, { kind: "date", dateId: "d", placeId: "p" }, { cityId: "c" })).toBe(true);
-    expect(atMatches({ place: "p" }, { kind: "finale", cityId: "c", placeId: "q" }, { cityId: "c" })).toBe(false);
+    expect(atMatches({ place: "p" }, { kind: "scene", sceneId: "s", placeId: "q" }, { cityId: "c" })).toBe(false);
     expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "c", placeId: "h" }, { cityId: "c" })).toBe(true);
     expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "other", placeId: "h" }, { cityId: "c" })).toBe(false);
     const trip = { kind: "trip" as const, cityId: "c", modeId: "walk", from: "a", to: "b" };

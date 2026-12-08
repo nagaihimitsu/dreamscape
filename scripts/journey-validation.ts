@@ -1,5 +1,4 @@
 import type { JourneyConfig } from "../src/content/journey-schemas";
-import type { BattleDefinition } from "../src/content/schemas";
 import type { LandmarkDefinition } from "../src/content/tourism-schemas";
 import { unique } from "./content-validation-utils";
 
@@ -8,16 +7,12 @@ export function validateJourney(
   journey: JourneyConfig,
   city: { id: string },
   landmarks: LandmarkDefinition[],
-  battles: BattleDefinition[],
 ): void {
   unique(
     journey.episodes.map((episode) => episode.id),
     "episode ID",
   );
-  unique(
-    journey.episodes.flatMap((episode) => (episode.battleId ? [episode.battleId] : [])),
-    "episode battle",
-  );
+  unique(journey.episodes.flatMap((episode) => (episode.sceneId ? [episode.sceneId] : [])), "episode scene");
   // A landmark's visit is one episode's (its quiz scene is the landmark's; docs/17 stage 2c-2).
   unique(journey.episodes.flatMap((episode) => (episode.landmarkId ? [episode.landmarkId] : [])), "episode landmark");
   // A new arrival begins at an episode without prerequisites (any of them: the list is in the order the entries are
@@ -51,7 +46,6 @@ export function validateJourney(
           `Unknown or circular episode prerequisite: ${episode.id}`,
         );
     const landmark = landmarks.find((item) => item.id === episode.landmarkId);
-    const battle = battles.find((item) => item.id === episode.battleId);
     if (episode.cityId !== city.id) {
       throw new Error(`Unknown episode city: ${episode.id}`);
     }
@@ -59,10 +53,9 @@ export function validateJourney(
       const stops = journey.episodes.filter(
         (item) => item.cityId === episode.cityId && item.kind !== "city_finale",
       );
+      // Its scene (`scene:`; docs/17 stage 2c-3a) is checked with the scenes (a # scene without # at: of its city).
       if (
-        !battle ||
-        battle.scope !== "city_finale" ||
-        battle.cityId !== episode.cityId ||
+        !episode.sceneId ||
         episode.landmarkId !== null ||
         // A finale with `when` (stage 2b) names its condition there instead.
         (!episode.when && (episode.requiredEpisodeIds.length !== stops.length ||

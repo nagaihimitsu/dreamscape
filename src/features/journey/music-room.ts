@@ -54,7 +54,6 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
   if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
-  if ("finale" in at) return t("{city}のフィナーレで", { city: names.city(at.finale) });
   if ("epilogue" in at) return t("{city}のエピローグで", { city: names.city(at.epilogue) });
   if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
   if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });

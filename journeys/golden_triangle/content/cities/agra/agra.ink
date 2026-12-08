@@ -60,6 +60,8 @@ character: gt_gurmeet
 ::: person gt_anwar
 name: アンワル
 character: gt_anwar
+title: アーグラで一番泣かせるガイド
+description: 四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。
 :::
 
 ::: person gt_samir

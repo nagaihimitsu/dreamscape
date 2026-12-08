@@ -56,7 +56,7 @@ INCLUDE modules.ink
 
 = pooja
 # timing: later
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 # speaker: gt_pooja
 これ、うちの向かい！
 # speaker: heroine
@@ -118,7 +118,7 @@ INCLUDE modules.ink
 === gt_post_jaipur_finale ===
 # post: heroine
 # images: gt_album_j118 gt_album_j123 gt_album_j124 gt_album_j125 gt_album_j129
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 # likes: gt_jaipur_bride_grandmother gt_aman
 踊るとは、言ってませんでした
 
@@ -245,7 +245,7 @@ INCLUDE modules.ink
 # post: gt_kamla
 # images: gt_sns_kamla_two_sandals
 # where: 花嫁の家
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 二人とも、足が痛い。
 
 = grandmother
@@ -266,7 +266,7 @@ INCLUDE modules.ink
 # post: gt_pooja
 # images: gt_sns_pooja_toll_split
 # where: 花嫁の家
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 通行料、いとこで山分け会議中
 
 = heroine_reel

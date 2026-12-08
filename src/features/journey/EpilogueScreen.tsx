@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { battles, dialogueExpressions, dialogueReactions, episodes, storyState } from "../../content";
+import { dialogueExpressions, dialogueReactions, episodes, storyState } from "../../content";
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import { activeEpilogueStoryId, epilogueScene } from "../../domain/epilogue";
 import { scenePerson } from "../../domain/scene-person";
+import { sceneById } from "../../domain/scene-effects";
 import { getNextCity } from "../../domain/city-travel";
 import { getJourneyForCity } from "../../content/journeys";
 import type { GameState } from "../../domain/game";
@@ -51,13 +52,14 @@ export function EpilogueScreen({
   const stageScene = sceneStageOf("epilogue", person?.characterId);
   // The scene's person's expression and mark, on their figure wherever it stands (the other people have one picture each).
   const personEmotion = personReaction?.expression ?? (frame.speaker === "enemy" ? frame.emotion : "neutral");
-  const finaleOpponent = battles.find((battle) => battle.id === episode?.battleId);
-  const enemyName = person?.nameJa ?? finaleOpponent?.enemyNameJa;
+  // The city finale's opponent: the first person of its scene (docs/17 stage 2c-3a).
+  const finaleOpponent = storyState.people.find((item) => !!episode?.sceneId && item.id === sceneById(episode.sceneId)?.people[0]);
+  const enemyName = person?.nameJa ?? finaleOpponent?.nameJa;
   const plate = speakerPlate(frame, { heroine: game.heroineName, player: game.playerName, enemy: enemyName }, storyState.people);
   // A line's `# cutin: name` shows its speaker's name plate for a moment (NameCutIn): for `# speaker: enemy`, the scene's
   // person, else the city finale's opponent (as its plate names them).
   const enemyCut = person ? { nameJa: person.nameJa, ...(person.titleJa ? { titleJa: person.titleJa } : {}) }
-    : finaleOpponent && { nameJa: finaleOpponent.enemyNameJa, titleJa: finaleOpponent.enemyTitleJa };
+    : finaleOpponent && { nameJa: finaleOpponent.nameJa, ...(finaleOpponent.titleJa ? { titleJa: finaleOpponent.titleJa } : {}) };
   const choosing = frame.choices.length > 0;
   const talk = useConversation({
     scene: active.episodeId,

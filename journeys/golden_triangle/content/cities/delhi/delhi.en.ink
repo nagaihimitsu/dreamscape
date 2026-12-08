@@ -38,12 +38,15 @@ carry: journey
 ::: person gt_aman
 name: Aman
 character: gt_aman
+title: The grandson who wants to take his grandmother home
+description: Kamla's grandson. Between his grandmother's move and the preparations for his own wedding in a few days, he has taken on everyone's requests in the family. Only his grandmother, who asks for nothing, is a mystery to him.
 :::
 
 ::: person gt_kamla
 name: Kamla
 title: Leaving the house next to the hotel
 character: gt_kamla
+description: Sixty years in Delhi, only a few days in Jaipur. She finally said the words she never said, in a fort in Delhi. This time she will not forgive those who only watch in silence.
 :::
 
 ::: person gt_harbans

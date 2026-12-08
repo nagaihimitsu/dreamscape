@@ -29,8 +29,8 @@ import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "../persistence";
 
 // The first episode of the reference journey (Milan; catalogs follow the title's order, which puts India first).
 const episode = episodes.find((item) => item.cityId === "milano")!;
-// Milan's finale battle (a landmark's quiz is its scene, docs/17 stage 2c-2; the finale keeps its battle until stage 2c-3).
-const finaleBattleId = episodes.find((item) => item.cityId === "milano" && item.kind === "city_finale")!.battleId!;
+// Milan's finale's scene (docs/17 stage 2c-3a).
+const finaleBattleId = episodes.find((item) => item.cityId === "milano" && item.kind === "city_finale")!.sceneId!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);

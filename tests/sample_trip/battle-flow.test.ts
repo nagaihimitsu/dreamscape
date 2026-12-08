@@ -11,7 +11,10 @@ import {
   selectReasoningClue, startBattle, submitBattleEvidence,
 } from "../../src/domain/battle";
 import { validateGameState, type GameState } from "../../src/domain/game";
-import { cityStart, openBattleScene } from "../../src/dev/scenario-builders";
+import { cityStart, openQuizScene } from "../../src/dev/scenario-builders";
+
+/** A quiz scene opened as Debug's クイズ opens it (docs/17 stages 2c-2, 2c-3a). */
+const openBattleScene = (state: GameState, sceneId: string) => openQuizScene(state, sceneId, 0);
 import { SAMPLE_JOURNEY_DIRECTORY } from "../../scripts/content-layout";
 import { compileInk } from "../../scripts/ink-validation";
 import { MODULES_FILE, MODULES_INK } from "../../scripts/modules-ink";

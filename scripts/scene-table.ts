@@ -31,7 +31,7 @@ export type PlaceTableInput = {
   placeCity?: (placeId: string) => string | undefined;
   /** The city of a date (`# at: date <date>`). */
   dateCity?: (dateId: string) => string | undefined;
-  /** Whether a city exists (`# at: finale|epilogue|depart|arrive <city>`). */
+  /** Whether a city exists (`# at: epilogue|depart|arrive <city>`). */
   cityExists?: (cityId: string) => boolean;
   /** A tour's step (`# at: tour <tour> <step>`; tour stages 2b, 3): its tour's city and whether it is a leg or an event step. */
   tourStep?: (tourId: string, stepId: string) => { cityId: string; kind: "leg" | "event" } | undefined;
@@ -212,7 +212,7 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
   if ("shop" in moment) return known(input.shopCity?.(moment.shop), "shop (shop/catalog.json)");
   // Around another scene (docs/17 stage 2b): of the city of the folder (scene-links.ts checks it is that scene's city).
   if ("scene" in moment) return null;
-  const city = "finale" in moment ? moment.finale : "epilogue" in moment ? moment.epilogue : "depart" in moment ? moment.depart : moment.arrive;
+  const city = "epilogue" in moment ? moment.epilogue : "depart" in moment ? moment.depart : moment.arrive;
   return known(input.cityExists?.(city) ? city : undefined, "city");
 }
 
@@ -488,9 +488,11 @@ function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { m
     if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
     if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];
     if ("epilogue" in moment) return before ? [{ text: `the epilogue of ${moment.epilogue}`, sure: true }] : [];
-    const finale = "finale" in moment ? (before ? moment.finale : undefined) : "place" in moment ? (before ? context.finaleAt?.(moment.place)?.cityId : undefined)
+    const finale = "place" in moment ? (before ? context.finaleAt?.(moment.place)?.cityId : undefined)
       : "ticket" in moment && context.finaleAt?.(moment.ticket)?.admission ? context.finaleAt(moment.ticket)!.cityId : undefined;
     if (finale) return [{ text: `the finale of ${finale}`, sure: true }];
+    // Before a scene (docs/17 stage 2b; a city finale's, 2c-3a): the occasion ends at the move, so that scene never comes.
+    if ("scene" in moment) return before ? [{ text: `the scene ${moment.scene}`, sure: true }] : [];
     // The trip home of 「休む」 (to the hotel, or anywhere); a move to the hotel itself gets there (the night comes next time).
     if ("trip" in moment && then.move !== hotel && (!moment.to || moment.to === hotel)) {
       const rest = restChain(scenes, context, scene, then);
@@ -535,6 +537,8 @@ export type MomentPlaces = {
   landmarksAt: (placeId: string) => readonly string[];
   datesAt: (placeId: string) => readonly string[];
   finaleAt: (placeId: string) => string | undefined;
+  /** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a): it comes once. */
+  finaleScene?: (sceneId: string) => boolean;
 };
 export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "later-never-again"; message: string };
 
@@ -542,7 +546,7 @@ export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "
  * The warnings of 2.5 and 2.6 at the moments other than a landmark's visit (stage 4; a visit's are condition-validation.ts's,
  * read through the scene's landmark): inserted scenes of different files that share a priority at one moment (they run in file
  * name order), a scene repeated always without `# until:` (it runs every time its moment comes), and 「また今度」 at moments that
- * come only once (the epilogue, an arrival, a departure, after the finale's battle). Warnings only.
+ * come only once (the epilogue, an arrival, a departure, after the finale's scene). Warnings only.
  */
 export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlaces): MomentWarning[] {
   const shown = (priority: SceneEntry["priority"]) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
@@ -582,7 +586,8 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
       `so it runs every time ${stageFour(scene).map(momentText).join(", ")} comes` }));
   const afterFinale = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority > 0 : scene.priority === "after battle");
   const once = (scene: SceneEntry, moment: SceneAt) => "epilogue" in moment || "arrive" in moment || "depart" in moment || "tour" in moment ||
-    (("finale" in moment || ("place" in moment && !places.landmarksAt(moment.place).length && !places.datesAt(moment.place).length && !!places.finaleAt(moment.place))) &&
+    ((("scene" in moment && !!places.finaleScene?.(moment.scene)) ||
+      ("place" in moment && !places.landmarksAt(moment.place).length && !places.datesAt(moment.place).length && !!places.finaleAt(moment.place))) &&
       afterFinale(scene));
   const later = inserted.flatMap((scene): MomentWarning[] => {
     const option = scene.options.find((item) => item.later);

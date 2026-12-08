@@ -41,7 +41,7 @@ const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}
   episodes: [
     { id: "tst_fort_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_fort_lm" },
     { id: "tst_square_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_square_lm" },
-    { id: "tst_finale", kind: "city_finale", cityId: "tst_city", landmarkId: null, battleId: "tst_final_battle" },
+    { id: "tst_finale", kind: "city_finale", cityId: "tst_city", landmarkId: null },
   ],
   landmarks: [{ id: "tst_fort_lm", sceneId: "tst_fort_quiz" }, { id: "tst_square_lm", sceneId: "tst_square_quiz" }],
   battles: [], publishedJourneyIds: new Set(["trip"]), scenes: [],

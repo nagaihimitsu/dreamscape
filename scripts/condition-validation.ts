@@ -16,7 +16,7 @@ export type ConditionContent = {
   journeys: readonly { id: string; cities: readonly { id: string }[]; transportModes: readonly { id: string }[]; startWeekday?: number }[];
   /** `roundTripCityId`: the city of its round trip (行き来できる都市; 2026-11-29), whose records it may read as an earlier city's. */
   cities: readonly { id: string; roundTripCityId?: string }[];
-  episodes: readonly { id: string; cityId: string; landmarkId: string | null; battleId?: string }[];
+  episodes: readonly { id: string; cityId: string; landmarkId: string | null }[];
   battles: readonly { id: string; cityId?: string; landmarkId: string | null }[];
   /** `observation: false`: the landmark has no observation (its clues are found only where a scene gives them). */
   landmarks: readonly { id: string; cityId: string; observation?: boolean }[];
@@ -409,7 +409,7 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
   });
   // Map events that visit the landmark: its sightseeing episodes and the special battles held there.
   const visitsOf = (landmarkId: string) => content.episodes.filter((episode) => episode.landmarkId === landmarkId).length +
-    content.battles.filter((battle) => battle.landmarkId === landmarkId && !content.episodes.some((episode) => episode.battleId === battle.id)).length;
+    content.battles.filter((battle) => battle.landmarkId === landmarkId).length;
   const later = placed.flatMap(({ encounter, priority }): ConditionWarning[] => {
     const deferred = encounter.options?.find((option) => option.deferCompletion);
     return deferred && visitsOf(encounter.landmarkId) <= 1 && !content.returningScenes?.has(encounter.id)

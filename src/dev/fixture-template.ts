@@ -12,7 +12,7 @@
  * roles (the first in manifest order on a tie).
  */
 import type {
-  BattleDefinition, CityContent, DateDefinition, DateDestination, EpisodeDefinition, LandmarkDefinition, TourismClue,
+  CityContent, DateDefinition, DateDestination, EpisodeDefinition, LandmarkDefinition, TourismClue,
 } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import type { Journey } from "../content/journey-catalog";
@@ -26,7 +26,6 @@ export type DebugTemplateContent = {
   journeys: readonly Journey[];
   cityContents: Readonly<Record<string, CityContent>>;
   episodes: readonly EpisodeDefinition[];
-  battles: readonly BattleDefinition[];
   landmarks: readonly LandmarkDefinition[];
   tourismClues: readonly TourismClue[];
   scenes: readonly SceneEntry[];
@@ -47,7 +46,8 @@ export type DebugTemplate = {
   city: CityContent;
   normal: { episode: EpisodeDefinition; scene: SceneEntry; landmark: LandmarkDefinition; place: TravelPlace; event: TravelEvent };
   walkRoute: TravelRoute;
-  finale: { episode: EpisodeDefinition; battle: BattleDefinition };
+  /** The city finale and its scene (`scene:`; docs/17 stage 2c-3a). */
+  finale: { episode: EpisodeDefinition; scene: SceneEntry };
   special_b?: TemplateSpecial;
   special_c?: TemplateSpecial;
   date?: { date: DateDefinition; destination: DateDestination };
@@ -101,7 +101,6 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
   // A landmark's quiz scene: a map scene (no `# at:`) of the city.
   const sceneOf = (landmark: LandmarkDefinition | undefined) => landmark?.sceneId === undefined ? undefined
     : content.scenes.find((item) => item.id === landmark.sceneId && item.cityId === cityId && item.at.length === 0);
-  const battleOf = (id: string | undefined) => content.battles.find((item) => item.id === id);
   const walkRoute = travel.routes.find((item) => item.mode === "walk" && item.fromPlaceId !== item.toPlaceId) ??
     travel.routes.find((item) => item.mode === "walk");
   // The first in the order of the city's map events (the episodes' catalog lists them in the order they are written: docs/16 stage 4c-2).
@@ -114,8 +113,9 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
     return episode && scene && landmark && place && !isTourOnlyPlace(place) ? [{ episode, scene, landmark, place, event }] : [];
   })[0];
   const finale = content.episodes.flatMap((episode) => {
-    const battle = episode.kind === "city_finale" && episode.cityId === cityId && episode.epilogueStoryId ? battleOf(episode.battleId) : undefined;
-    return battle ? [{ episode, battle }] : [];
+    const scene = episode.kind === "city_finale" && episode.cityId === cityId && episode.epilogueStoryId
+      ? content.scenes.find((item) => item.id === episode.sceneId && item.cityId === cityId && item.at.length === 0) : undefined;
+    return scene ? [{ episode, scene }] : [];
   })[0];
   if (!normal || !finale || !walkRoute) return undefined;
 

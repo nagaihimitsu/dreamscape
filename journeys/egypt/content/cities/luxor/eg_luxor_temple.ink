@@ -18,7 +18,7 @@ INCLUDE modules.ink
 // 一本だけのオベリスクの片割れが遠くにある（パリ）のは、二つ一組の舟が離ればなれなのと重ねる（言い切らない）。
 === eg_luxor_temple_walk ===
 # scene
-# at: finale luxor
+# at: scene eg_luxor_finale_battle
 # priority: -1
 # person: eg_captain_mahmoud
 # person: eg_rashid
@@ -93,24 +93,11 @@ kind: city_finale
 when: episode eg_luxor_main_karnak
 when: episode eg_luxor_main_valley_of_kings
 epilogue_story: eg_luxor_epilogue
-battle: eg_luxor_finale_battle
+scene: eg_luxor_finale_battle
 title: 分かる客
 description: 町の真ん中のルクソール神殿の前の岸。マフムード船長は、神殿の話が分かる客にだけ、舟の話をする。ラシードもハーゼムも、下りの舟を目当てに来ている。
 clear_title: 二つそろえて
 clear_description: 神さまも、年に一度、舟に乗ってこの神殿へ来た。分かる客になった二人に、船長は、舟の話をすると言った。
-:::
-
-::: battle eg_luxor_finale_battle
-title: 分かる客
-description: 神殿の前の岸に船をつないだ船長が、帽子をかぶり直して、先に立って塔門をくぐる。舟の話は、神殿の話が分かる客にだけする。
-scope: city_finale
-city: luxor
-enemy_name: マフムード
-enemy_title: ファルーカの船長
-enemy_description: ルクソールのファルーカの船長。帆を下ろした舟を二艘、船に飾っている。舟の話は、町の話が分かる客にだけする。客を退屈させないのが、船長の仕事。
-quiz: eg_luxor_finale_quiz
-background: eg_bg_luxor_temple
-portrait: abstract
 :::
 
 // ───── ルクソールのフィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
@@ -120,7 +107,10 @@ portrait: abstract
 // 時計に頼らない：神殿の営業時間（7:00〜20:00）の中ならいつでも遊べるので、閉門を急ぐ理由にしない。
 // オペトの祭りで神像が舟の形の輿に乗って運ばれたことは、船長が言う（調査 ルクソール A2。答えの「南北の軸」は言わない）。
 === eg_luxor_finale_battle ===
-# scene: battle
+# scene
+# title: 分かる客
+# then: epilogue
+# person: eg_captain_mahmoud
 # background: eg_bg_luxor_temple
 # speaker: narrator
 船長は先に立って塔門をくぐった。入場券は、ラシードが自分の分だけ、ちょうどの小銭で払った。
@@ -128,8 +118,8 @@ portrait: abstract
 正しい値段だった
 # speaker: eg_hazem
 船長、ぼくも答えていい？　カイロ一の……いや、ルクソール一の案内人として
-# speaker: enemy
-# cutin: name
+# speaker: eg_captain_mahmoud
+# introduce: eg_captain_mahmoud
 マフムード。船長だ。……案内人は、答えを知ってる。知ってる人に聞いても、退屈だ。黙ってな
 # speaker: eg_hazem
 ……書き直したのに
@@ -137,9 +127,9 @@ portrait: abstract
 大きな中庭に入ると、柱の並ぶ壁の、ずっと上に、古い木の扉が見えた。宙に浮いたような高さにある。
 # speaker: heroine
 あの扉、どうしてあんな高い所に——
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 それを、あんたたちに聞く
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 見上げてごらん。あのモスクの扉。なんで、あんな高さにある
 
 ::: quiz eg_luxor_temple_mosque_door
@@ -160,23 +150,23 @@ wrong: 扉が高いのは、モスクが神殿を埋めていた土と瓦礫の�
     扉が上がったんじゃなくて、下が掘られたんですよね
     # speaker: heroine
     モスクは、土に埋まってた神殿の上に建って……あとから、神殿だけ掘り出された
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     そうだ。……川と同じだ。水が引くと、岸の家の戸口が、高い所に残る。ここは、土が引いたんだ
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     洪水よけでも、見張り台でもない。モスクが建ったとき、神殿は土と瓦礫の下だった
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     百何十年か前に、掘り出す人が来て、まわりの土だけ掘った
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     モスクは残った。……川と同じだ。水が引くと、岸の家の戸口が、高い所に残る
 }
 # speaker: narrator
 船長は、もう歩きだしている。{heroine_name}が小走りで追いつき、振り返って、塔門のほうを指さした。
 # speaker: heroine
 さっきの、門の前のオベリスク。片割れがパリなら、ここに残ったほうは——
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 いい所に気がつく。……二本あった。片方は、千八百三十六年からパリに立ってる
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 じゃあ、残ったほうは、千九百八十一年まで、誰の物だった
 
 ::: quiz eg_luxor_temple_obelisk_owner
@@ -195,10 +185,10 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
 { quiz_correct:
     # speaker: heroine
     フランス、ですよね。ここに立ってたのに、ずっとフランスの物で……千九百八十一年に、フランスの大統領が手放した
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     そうだ。ここに立ってるのに、よその国の物だった。百五十年近く
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     フランスだ。ここに立ってたのに、百五十年近く、フランスの物だった。千九百八十一年に、フランスの大統領が手放すまで
 }
 { cond("episode eg_cairo_main_citadel"):
@@ -218,7 +208,7 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
 列柱の間を抜けて、さらに奥へ。小さな部屋の壁に、うすい色の人影が並んでいた。古い浮彫とは、着ている物が違う。
 # speaker: narrator
 {heroine_name}が足を止めた。船長は止まらずに、二歩先で振り返った。
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 止まると思った。……誰だ、この人たち。なんで、エジプトの神さまの部屋にいる
 
 ::: quiz eg_luxor_temple_roman_emperors
@@ -239,21 +229,21 @@ wrong: ローマの皇帝の絵は、3世紀の終わりにローマ人自身が
     ローマの人たち。神殿のまわりに砦を作って、この部屋を自分たちの祈りの部屋にしたんですよね
     # speaker: heroine
     古い浮彫を漆喰で塗りこめて、その上に皇帝を
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     三世紀の終わりだ。……分かる客だな
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     ローマだ。三世紀の終わりに、神殿のまわりに砦を作って、この部屋を自分たちの聖所にした
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     古い浮彫を漆喰で塗りこめて、皇帝を四人、描いた
 }
 # speaker: narrator
 塗りこめられた壁の、はがれかけた所から、下の古い彫り物の線がのぞいている。
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 上にはモスク。奥にはローマ。……川も同じだ。いろんな舟が、同じ水の上を通っていく。誰の水でもない
 # speaker: narrator
 奥の部屋の壁いっぱいに、小さな場面がいくつも続いていた。女の人と、神さまらしい姿。生まれたばかりの子ども。
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 # term: eg_term_amenhotep_iii
 王さまの生まれの話だ。アメンヘテプ3世。……この王さまは、自分の父親を誰だと言ってる
 
@@ -273,10 +263,10 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 { quiz_correct:
     # speaker: heroine
     神さまです。アメン・ラーが、お父さんのトトメス4世の姿に化けて……それが本当の父親だって
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     そうだ。神の子だから、王でいていい。そういう話だ
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     神さまだ。アメン・ラーが、父親のトトメス4世の姿に化けた。それが本当の父親。神の子だから、王でいていい、という話だ
 }
 # speaker: heroine
@@ -303,9 +293,9 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 ……そうだった
 # speaker: narrator
 みんなで塔門を出た。神殿の前から北へ、まっすぐな石の道が延びていた。両側に、スフィンクスの像が並んでいる。
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 あの道は、北の大きな神殿につながってた。カルナックだ
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 あっちの神殿は、ふつうは東と西を向いてる。なのに、南北の線も持ってる。……最後だ。なんで
 
 ::: quiz eg_luxor_temple_opet_axis
@@ -325,32 +315,32 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     # speaker: heroine
     # term: eg_term_amun
     お祭りのため。年に一度、神さまの像がカルナックから運ばれて、こっちのアメンに会いに来たんです。だから、こっちを向いてる
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     オペトの祭りだ。……神さまの像は、舟の形の輿に乗せられて、担がれて来た
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     # term: eg_term_amun
     オペトの祭りだ。年に一度、神さまの像がカルナックから運ばれて、ここのアメンを訪ねた。三キロくらい。この道を
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     神さまの像は、舟の形の輿に乗せられて、担がれて来た
 }
 # speaker: heroine
 # emotion: smile
 神さまも、舟で来て、舟で帰ったんだ。……行きと、帰り
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 行きは風に頼め、帰りは川に頼め。……神さまが何に頼ったかは、知らない。船頭は、神さまの船頭をしたことがないからね
 {
-- battle_score == 5:
-    # speaker: enemy
+- quiz_score == 5:
+    # speaker: eg_captain_mahmoud
     五つとも。……分かる客だ。こういう客には、話が長くなる。覚悟しな
-- battle_score >= 3:
-    # speaker: enemy
+- quiz_score >= 3:
+    # speaker: eg_captain_mahmoud
     半分より多く、分かってた。残りは、今日分かった。分かる客っていうのは、そういう客のことだ
 - else:
-    # speaker: enemy
+    # speaker: eg_captain_mahmoud
     ほとんど、わたしがしゃべった。……それでいい。聞きながら、ずっと顔が動いてた。退屈してない客は、分かる客だ
 }
-# speaker: enemy
+# speaker: eg_captain_mahmoud
 さて。舟の話をしよう。……川の上で
 -> END
 
@@ -363,8 +353,8 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 // どれも正解にしない（持っていれば、告白の場面の一行が変わる）。竜骨の写しは、どの道でも on_done で手に入る。
 === eg_luxor_finale_keel ===
 # scene
-# at: finale luxor
-# priority: +1
+# at: epilogue luxor
+# priority: -1
 # sources: none
 # on_done: item eg_luxor_keel_rubbing
 # person: eg_captain_mahmoud

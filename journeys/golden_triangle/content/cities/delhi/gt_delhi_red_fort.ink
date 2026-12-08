@@ -360,29 +360,19 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 kind: city_finale
 required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
 epilogue_story: gt_delhi_epilogue
-battle: gt_delhi_finale_battle
+scene: gt_delhi_finale_battle
 title: 月が落ちた通り
 description: デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。
 clear_title: 六十年目の返事
 clear_description: 暗い城の中で、カムラは亡き夫に返事をした。連れてきたことを怒られたけれど、孫は隣に座り、話の続きを聞いた。
 :::
 
-::: battle gt_delhi_finale_battle
-title: 月が落ちた通り
-description: デリー最後の日、カムラが姿を消した。疑いの目を向ける孫と、彼女の残した暗号の地図を読み解き、夜の旧市街を捜す。
-scope: city_finale
-city: delhi
-enemy_name: アマン
-enemy_title: 祖母を連れ帰りたい孫
-enemy_description: カムラの孫。祖母の引っ越しと、数日後に迫った自分の結婚式の準備で、家族中の頼みごとを引き受けている。何も頼まない祖母の考えだけが、分からない。
-quiz: gt_delhi_finale_quiz
-background: gt_bg_delhi_red_fort
-portrait: abstract
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
-# scene: battle
+# scene
+# title: 月が落ちた通り
+# then: epilogue
+# person: gt_aman
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic
 # speaker: narrator
@@ -419,7 +409,7 @@ portrait: abstract
 # speaker: narrator
 宿の主人が、こちらを指さした。青年が電話を切り、まっすぐ歩いてくる。
 # speaker: enemy
-# cutin: name
+# introduce: gt_aman
 # voice: gt_delhi_finale_battle_aman_001
 アマンです。カムラの孫です。この前、路地で祖母と話していたのは、あなたたちですね
 # speaker: heroine
@@ -790,11 +780,11 @@ wrong: 最初のショーは1965年に始まりました。アジアでも最初
 # voice: gt_delhi_finale_battle_kamla_007
 千九百六十六年の、冬。……ここ、もっと暗かったのよ
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: enemy
     # voice: gt_delhi_finale_battle_aman_023
     あなたの読み、全部合ってました。孫の僕より、祖母のことを分かってたみたいだ
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: enemy
     # voice: gt_delhi_finale_battle_aman_024
     いくつか外したけど、たどり着いた。祖母の地図の読み方は、僕には一行もできなかった

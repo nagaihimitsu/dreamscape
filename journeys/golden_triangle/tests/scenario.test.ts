@@ -171,7 +171,7 @@ describe("authored Golden Triangle journey", () => {
       // The finale's result opens the city's epilogue (the player goes on to it); the journey stays in the city.
       state = playBattle(startEpisode(state, finale.id), false);
       expect(state.completedCityIds).toContain(cityId);
-      expect(state.battleRecords.find((record) => record.battleId === finale.battleId)?.bestScore).toBe(0);
+      expect(state.battleRecords.find((record) => record.battleId === finale.sceneId)?.bestScore).toBe(0);
       const completed = state;
       expect(state.currentCityId).toBe(cityId);
       expect(state.activeEpilogue?.episodeId).toBe(finale.id);

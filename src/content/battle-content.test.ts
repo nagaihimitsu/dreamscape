@@ -14,7 +14,7 @@ import { parseStoryTags } from "./tags";
 let fixture: string;
 /** The Last Supper battle; its quiz and Ink (a knot of its place file), edited below, are found by their IDs. */
 const battleId = "milano_last_supper_01";
-const battle = battleData.battles.find((entry) => entry.id === battleId)!;
+const battle = (battleData.battles as BattleDefinition[]).find((entry) => entry.id === battleId)!;
 const inkPath = storySourceFile(battle.storyId);
 // The quiz as content:build makes it from the battle's quiz blocks and their sources; the tests below write invalid values into it on purpose.
 const quizData: Record<string, any> = quizSource(battle.quizId).quiz;

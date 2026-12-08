@@ -52,7 +52,7 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)?$"
           },
-          "battleId": {
+          "sceneId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },

@@ -84,7 +84,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
     let ended = 0;
     const frame = window.requestAnimationFrame(() => {
       onStartRef.current();
-      landed = window.setTimeout(() => playSe("stamp"), STAMP_LAND_MS);
+      landed = window.setTimeout(() => playSe(stamp.finale ? "city_clear" : "stamp"), STAMP_LAND_MS);
       ended = window.setTimeout(() => onEndRef.current(), STAMP_MS);
     });
     return () => {

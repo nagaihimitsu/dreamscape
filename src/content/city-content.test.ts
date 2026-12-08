@@ -6,12 +6,11 @@ import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 import { validateJourney } from "../../scripts/journey-validation";
-import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
+import { battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
-import battleData from "./generated/content/battles/catalog.json";
 import cityData from "./generated/content/cities/milano.json";
 import tourismData from "./generated/content/tourism/catalog.json";
 
@@ -113,7 +112,6 @@ describe("Milan city content", () => {
       journey,
       cityData,
       tourismCatalogSchema.parse(tourismData).landmarks,
-      battleCatalogSchema.parse(battleData).battles,
     );
     const journey = milanJourney();
     const stops = journey.episodes.filter((episode) => episode.kind !== "city_finale");
@@ -137,8 +135,8 @@ describe("Milan city content", () => {
     const [first, second] = journey.episodes.filter((episode) => episode.kind !== "city_finale");
     first.requiredEpisodeIds = [second.id];
     second.requiredEpisodeIds = [first.id];
-    expect(() => validateJourney(journey, cityData, tourismCatalogSchema.parse(tourismData).landmarks,
-      battleCatalogSchema.parse(battleData).battles)).toThrow("Unknown or circular episode prerequisite");
+    expect(() => validateJourney(journey, cityData, tourismCatalogSchema.parse(tourismData).landmarks))
+      .toThrow("Unknown or circular episode prerequisite");
   });
 
   it("validates different relationship-aware epilogues without making anyone a couple", async () => {

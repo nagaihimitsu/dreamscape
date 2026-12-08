@@ -38,12 +38,15 @@ carry: journey
 ::: person gt_aman
 name: アマン
 character: gt_aman
+title: 祖母を連れ帰りたい孫
+description: カムラの孫。祖母の引っ越しと、数日後に迫った自分の結婚式の準備で、家族中の頼みごとを引き受けている。何も頼まない祖母の考えだけが、分からない。
 :::
 
 ::: person gt_kamla
 name: カムラ
 title: 宿の隣の家を引き払う人
 character: gt_kamla
+description: デリーに六十年、ジャイプールにはまだ数日。言わなかった言葉を、デリーの城でやっと口にした。今度は、黙って見ている側を許さない。
 :::
 
 ::: person gt_harbans

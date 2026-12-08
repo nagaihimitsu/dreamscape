@@ -59,7 +59,7 @@ I ate the medal
 === gt_post_agra_finale ===
 # post: heroine
 # images: gt_album_a131 gt_album_a134 gt_album_a136 gt_album_a138 gt_album_a140
-# when: battle gt_agra_finale_battle
+# when: done gt_agra_finale_battle
 # likes: gt_anwar
 I told fifty people we're not newlyweds
 
@@ -259,7 +259,7 @@ I'll build one floor
 # post: gt_anwar
 # images: gt_sns_anwar_window
 # where: Taj Ganj
-# when: battle gt_agra_finale_battle
+# when: done gt_agra_finale_battle
 Two of my stories got ruined today
 
 = heroine

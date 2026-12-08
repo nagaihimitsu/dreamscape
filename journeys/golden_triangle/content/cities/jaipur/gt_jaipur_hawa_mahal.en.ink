@@ -332,30 +332,20 @@ Give it to the hotel kitchen. Tomorrow morning it'll come back on your plate.
 kind: city_finale
 required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
 epilogue_story: gt_jaipur_epilogue
-battle: gt_jaipur_finale_battle
+scene: gt_jaipur_finale_battle
 title: Out the Window
 description: On the last night of the trip, a groom's procession. At the gate of the bride's house, you answer questions as the groom's representative.
 clear_title: The Night We Danced in the Street
 clear_description: You answered in front of a crowd and danced in the middle of the street. The bride's grandmother, who had watched processions from her window for sixty years, came out into the street with her cane.
 :::
 
-::: battle gt_jaipur_finale_battle
-title: Out the Window
-description: On the last night of the trip, a groom's procession moves in front of Hawa Mahal. At the bride's gate, Kamla pushes you forward, and you have to answer questions as the groom's side's representative.
-scope: city_finale
-city: jaipur
-enemy_name: Kamla
-enemy_title: The grandmother who stayed silent for sixty years
-enemy_description: Sixty years in Delhi, only a few days in Jaipur. She finally said the words she never said, in a fort in Delhi. This time she will not forgive those who only watch in silence.
-quiz: gt_jaipur_finale_quiz
-background: gt_bg_jaipur_hawa_mahal
-portrait: abstract
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 最後の踊りはミニゲーム「花婿の行列で踊る」（# minigame: baraat_dance）。結果で変わるのは結びの前の数行だけ。
 === gt_jaipur_finale_battle ===
-# scene: battle
+# scene
+# title: Out the Window
+# then: epilogue
+# person: gt_kamla
 # background: gt_bg_jaipur_hawa_mahal
 # ambience: gt_amb_street_traffic
 # speaker: narrator
@@ -381,6 +371,7 @@ The two of you, as invited guests, walked at the edge of the procession. Half a 
 # recall: gt_album_d113
 In the middle of the ring, a bright pink sari bounced. You couldn't believe she was the same small old lady with a shawl you'd seen in Delhi.
 # speaker: enemy
+# introduce: gt_kamla
 # voice: gt_jaipur_finale_battle_kamla_001
 You two there! Don't just stand like window customers!
 # speaker: heroine
@@ -668,13 +659,13 @@ The window closed. After a while, an old woman with a cane appeared from inside 
 # voice: gt_jaipur_finale_battle_jaipur_bride_grandmother_005
 To see, you had to be unseen. ...But tonight, it's all right to be seen.
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: narrator
     Pooja held up the ribbon and shouted.
     # speaker: gt_pooja
     # voice: gt_jaipur_finale_battle_pooja_013
     All correct! We'll cut the toll to a hundred and one rupees!
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: narrator
     Pooja held up the ribbon and shouted.
     # speaker: gt_pooja

@@ -31,15 +31,13 @@ export const sceneOfAddress = (address: string | undefined): SceneEntry | undefi
 /** The scene entry of a main part (a place file's knot), when it has tags. */
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
 
-const played = (state: Readonly<GameState>, battleId: string) => state.battleRecords.some((record) => record.battleId === battleId && record.attempts > 0);
-
 /** A main part of a map event, with the scene whose `# on_done:` it pays. */
 type PendingPart = { part: "guide" | "scene" | "battle" | "date"; scene: SceneEntry | undefined };
 
 /**
  * The main parts a map event opens that are not finished yet: the guide on a first visit, the landmark's quiz scene (docs/17 stage
- * 2c-2: an episode's landmark's, or a special's, whose map event is the scene; again each time when it repeats), the finale's battle,
- * a date.
+ * 2c-2: an episode's landmark's, or a special's, whose map event is the scene; again each time when it repeats), the finale's scene
+ * (stage 2c-3a), a date.
  */
 function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
   const episode = episodes.find((item) => item.id === eventId);
@@ -47,9 +45,9 @@ function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingP
   const parts: PendingPart[] = [];
   const landmark = landmarks.find((item) => (episode ? item.id === episode.landmarkId : item.sceneId === eventId));
   if (landmark?.guideStoryId && !state.completedGuideIds.includes(landmark.id)) parts.push({ part: "guide", scene: mainScene({ guide: landmark.id }) });
-  const quiz = landmark?.sceneId ? scenes.find((item) => item.id === landmark.sceneId) : undefined;
+  const sceneId = episode?.sceneId ?? landmark?.sceneId;
+  const quiz = sceneId ? scenes.find((item) => item.id === sceneId) : undefined;
   if (quiz && (quiz.repeat === "always" || !state.doneSceneIds.includes(quiz.id))) parts.push({ part: "scene", scene: quiz });
-  if (episode?.battleId && !played(state, episode.battleId)) parts.push({ part: "battle", scene: mainScene({ battle: episode.battleId }) });
   if (date && !state.playedDateIds.includes(date.id)) parts.push({ part: "date", scene: mainScene({ date: date.id }) });
   return parts;
 }

@@ -352,7 +352,7 @@ INCLUDE modules.ink
 // 【4】
 === gt_jaipur_finale_before_envelope ===
 # scene
-# at: finale jaipur
+# at: scene gt_jaipur_finale_battle
 # priority: -1
 # on_done: item gt_jaipur_wedding_envelope
 # background: gt_bg_jaipur_hotel_courtyard
@@ -442,8 +442,8 @@ INCLUDE modules.ink
 === gt_jaipur_finale_after_envelope ===
 # scene
 # person: gt_kamla
-# at: finale jaipur
-# priority: +1
+# at: epilogue jaipur
+# priority: -2
 # when: item gt_jaipur_wedding_envelope held
 # on_done: use gt_jaipur_wedding_envelope
 # background: gt_bg_jaipur_hawa_mahal_night
@@ -484,8 +484,8 @@ INCLUDE modules.ink
 // 【4】フィナーレの後（+2）：花嫁のいとこに、デリーの動画がばれる
 === gt_jaipur_finale_after_reel ===
 # scene
-# at: finale jaipur
-# priority: +2
+# at: epilogue jaipur
+# priority: -1
 # when: date gt_delhi_date_agrasen_baoli
 # sources: none
 # background: gt_bg_jaipur_hawa_mahal_night

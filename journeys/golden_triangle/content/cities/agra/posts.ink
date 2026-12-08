@@ -59,7 +59,7 @@ INCLUDE modules.ink
 === gt_post_agra_finale ===
 # post: heroine
 # images: gt_album_a131 gt_album_a134 gt_album_a136 gt_album_a138 gt_album_a140
-# when: battle gt_agra_finale_battle
+# when: done gt_agra_finale_battle
 # likes: gt_anwar
 新婚じゃないって、五十人に言えた
 
@@ -259,7 +259,7 @@ INCLUDE modules.ink
 # post: gt_anwar
 # images: gt_sns_anwar_window
 # where: タージ・ガンジ
-# when: battle gt_agra_finale_battle
+# when: done gt_agra_finale_battle
 今日は、話を二つ壊された
 
 = heroine

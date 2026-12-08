@@ -345,32 +345,21 @@ A little closer than before.
 kind: city_finale
 required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
 epilogue_story: gt_agra_epilogue
-battle: gt_agra_finale_battle
+scene: gt_agra_finale_battle
 title: The Best Story
 description: A famous guide introduces you to the crowd as "newlyweds." A reasoning quiz to check where the tearful legend came from, using old records and the soil of this riverbank.
 clear_title: The Story of Who Inherited the Hand
 clear_description: You could say in public that you are not newlyweds. The guide will tell the old legend again tomorrow. But at the end, he says he will add the calligrapher's name and the story of the town outside the south gate.
 :::
 
-::: battle gt_agra_finale_battle
-title: The Best Story
-description: At the Taj Mahal, a famous guide introduces you to the audience as a "newlywed couple from Japan." Each time you break a tearful legend, he challenges you to make people cry with the true story.
-scope: city_finale
-city: agra
-enemy_name: Anwar
-enemy_title: The guide who makes people cry the most in Agra
-enemy_description: He has told the story of the Taj for forty years. He believes the truth does not make people cry. He is the uncle of the hotel manager and knows guides all over town.
-quiz: gt_agra_finale_quiz
-background: gt_bg_agra_taj_mahal
-portrait: abstract
-format: C
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
-# scene: battle
+# scene
+# title: The Best Story
+# then: epilogue
 # on_done: item gt_agra_anwar_petha
+# person: gt_anwar
 # background: gt_bg_agra_taj_mahal
 # ambience: amb_crowd_outdoor
 # speaker: narrator
@@ -382,7 +371,7 @@ It's Anwar, a man who seemed to be a tour guest whispered to his companion. The 
 # speaker: narrator
 It was the name on the business card. The uncle that Samir, the hotel manager, had recommended.
 # speaker: enemy
-# cutin: name
+# introduce: gt_anwar
 # voice: gt_agra_finale_battle_anwar_001
 And on the day the last stone was laid, the emperor gave an order. So that nothing so great would ever be built again, cut off the hands of twenty thousand craftsmen.
 # speaker: narrator
@@ -727,11 +716,11 @@ Yes. ...I thought you'd say that.
 # voice: gt_agra_finale_battle_anwar_017
 But at the end, I will add one thing. The story of the calligrapher who left his name on the wall, and the story of the town outside the south gate.
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: enemy
     # voice: gt_agra_finale_battle_anwar_018
     All five were as you said. For the first time in forty years, my whole story was taken. ...It's annoying, but it was a good evening.
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: enemy
     # voice: gt_agra_finale_battle_anwar_019
     I defended a few. But all the important parts, you took.

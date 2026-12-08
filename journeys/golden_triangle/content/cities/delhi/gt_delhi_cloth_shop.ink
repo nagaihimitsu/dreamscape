@@ -265,7 +265,7 @@ terms: gt_term_saree
     言ってよかった。……言わせてくれて、ありがとう
 // デリーのフィナーレで、揚げ菓子屋から「ジャレビー百グラムで三回値切った」と聞いた後だけ。
 * [いちばん安くて、いくら？　……本当のいちばんは？　……もう一回だけ。 # option: kamla_way]
-    # requires: battle gt_delhi_finale_battle
+    # requires: done gt_delhi_finale_battle
     # outfit: gt_saree_blue
     # money: -1900
     # speaker: gt_govind
