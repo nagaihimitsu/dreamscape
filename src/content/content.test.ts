@@ -322,7 +322,6 @@ describe("content build acceptance", () => {
         ...battleCatalogSchema.parse(await mirror("battles/catalog.json")).battles.map((battle) => battle.storyId),
         ...result.scenes.scenes.filter((scene) => INSERTED_KINDS.includes(scene.kind)).map((scene) => scene.story.knot!),
         ...tourismCatalogSchema.parse(await mirror("tourism/catalog.json")).landmarks.flatMap((landmark) => landmark.guideStoryId ? [landmark.guideStoryId] : []),
-        ...cities.flatMap((city) => city.arrivalStoryId ? [city.arrivalStoryId] : []),
         ...result.journey.episodes.flatMap((episode) =>
           episode.epilogueStoryId ? [episode.epilogueStoryId] : [],
         ),

@@ -108,7 +108,11 @@ describe("place files", () => {
     expect(head("# at: trip walk from x_a to x_b\n# priority: -1\n")).toMatchObject({ at: [{ trip: "walk", from: "x_a", to: "x_b" }] });
     expect(head("# at: arrive x\n# at: finale x\n# at: epilogue x\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
       .toEqual([{ arrive: "x" }, { finale: "x" }, { epilogue: "x" }, { depart: "x" }, { ticket: "x_gate" }]);
-    expect(head("# at: arrive x\n# priority: after logo\n")).toMatchObject({ priority: "after logo" });
+    // An arrival's scenes come before its city-name logo by a negative number, after it by a positive one (docs/17 stage 1-3).
+    expect(head("# at: arrive x\n# priority: +1\n")).toMatchObject({ at: [{ arrive: "x" }], priority: 1 });
+    expect(() => head("# at: arrive x\n# priority: after logo\n")).toThrow("# priority: takes a whole number or after <part>");
+    const oldArrival = `${top}\n=== smp_x_arrival ===\n# scene: arrival\n「着いたね」\n-> END\n`;
+    expect(() => readHead(readPlaceFile("places/smp_x_hotel", oldArrival).knots[0])).toThrow("# scene: arrival is now a bare # scene with # at: arrive <city>");
     expect(() => head("# at: visit x\n# priority: after date\n")).toThrow("has no after date");
     expect(() => head("# at: hotel\n# priority: after battle\n")).toThrow("has no after battle");
     expect(() => head("# at: trip walk\n# priority: +1\n")).toThrow("has no positive priority");

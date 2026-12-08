@@ -3,9 +3,11 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（2026-11-10 に新しい書き方へ形を移した）
 
-// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
+// 到着。都市に着いた時点の場面（# at: arrive jaipur・# priority: +1。都市の名前の絵の後に出る）。
 === gt_jaipur_arrival ===
-# scene: arrival
+# scene
+# at: arrive jaipur
+# priority: +1
 # background: gt_bg_jaipur_hotel_window
 # speaker: narrator
 ジャイプールの宿は、旧市街の城壁の近くにあった。

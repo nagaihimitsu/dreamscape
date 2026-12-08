@@ -282,7 +282,7 @@ export function continueAfterScene(previous: GameState, next: GameState, nextRol
 /** A choice's tags apply first (one save), then Ink goes on with the new state (4.4). */
 export function chooseScene(state: GameState, index: number, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   const active = state.activeScene;
-  if (state.revision !== expectedRevision || !active || !getSceneOptionAvailability(state, index).available) return state;
+  if (state.revision !== expectedRevision || !active || state.occasion?.logo || !getSceneOptionAvailability(state, index).available) return state;
   const scene = activeSceneEntry(active);
   const choice = active.frame.choices.find((item) => item.index === index)!;
   const option = sceneOption(scene, choice.optionId);
@@ -295,10 +295,10 @@ export function chooseScene(state: GameState, index: number, expectedRevision: n
   return { ...next, revision: state.revision + 1, activeScene: withStep({ ...active, chosen }, step) };
 }
 
-/** Read on to the next line (a choice or the last line waits). */
+/** Read on to the next line (a choice or the last line waits; an arrival's city-name logo over it holds it: completeArrivalLogo). */
 export function advanceScene(state: GameState, expectedRevision: number): GameState {
   const active = state.activeScene;
-  if (state.revision !== expectedRevision || !active) return state;
+  if (state.revision !== expectedRevision || !active || state.occasion?.logo) return state;
   let scene: SceneEntry;
   try { scene = activeSceneEntry(active); }
   catch { return state; }
@@ -332,7 +332,7 @@ function backToObservation(state: GameState): GameState {
 
 function finishInsertedScene(state: GameState, expectedRevision: number): GameState {
   const active = state.activeScene;
-  if (state.revision !== expectedRevision || !active || !active.frame.ended) return state;
+  if (state.revision !== expectedRevision || !active || !active.frame.ended || state.occasion?.logo) return state;
   const scene = activeSceneEntry(active);
   return sceneRunsIn(scene, state.currentCityId) ? finishPlaceScene(state, active, scene) : state;
 }
@@ -357,7 +357,7 @@ function validateItemUses(state: GameState): void {
       (state.activeBattle?.battleId === battleId && !!option && state.activeBattle.appliedOptionIds.includes(option.id)));
     // A city epilogue's choice (2026-11-29: エジプト編 leaves the boat model at the inn): while it is read, or once it was read.
     const byEpilogue = tagged.kind === "epilogue" && !!tagged.cityId && (state.viewedEpilogueCityIds.includes(tagged.cityId) ||
-      (tagged.cityId === state.currentCityId && !!state.activeEpilogue && state.activeEpilogue.kind === undefined));
+      (tagged.cityId === state.currentCityId && !!state.activeEpilogue));
     return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (battleId ? byBattle :
       tagged.kind === "date" || tagged.kind === "guide" || byEpilogue || state.doneSceneIds.includes(tagged.id) ||
         state.seenSceneIds.includes(tagged.id) || running);

@@ -13,7 +13,6 @@
       "jaipur_city_palace"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_jaipur_arrival",
     "backdropImagePath": "assets/backdrops/jaipur-free-time.webp",
     "backdropVideoPath": "assets/backdrops/jaipur-free-time.mp4"
   },
@@ -10816,6 +10815,35 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "ザルドージーは、金や銀の糸で布に図柄を縫い付ける刺繍（同じ行の「アーグラは縫って」）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_jaipur_arrival",
+          "sources": [
+            {
+              "publisher": "Mental Floss",
+              "title": "Why Jaipur's King Painted His City Pink to Impress the Prince of Wales",
+              "url": "https://mentalfloss.com/article/542269/why-jaipurs-king-painted-his-city-pink-impress-prince-wales",
+              "checkedAt": "2026-11-07",
+              "claimType": "interpretation",
+              "claimJa": "1876年の英国皇太子の訪問に際し、ラーム・シング2世がもてなしを象徴するピンクに町を塗らせたと広く信じられている（宿・窓の景色は架空）。"
+            },
+            {
+              "publisher": "Jaipur Municipal Corporation",
+              "title": "History of Jaipur",
+              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+              "checkedAt": "2026-11-07",
+              "claimType": "documented_fact",
+              "claimJa": "町はもてなしの色とされるピンクに塗られ、今も旧市街の住民は法によってその色を保つことを求められている。"
+            },
+            {
+              "publisher": "The Quint",
+              "title": "Curious Case of The One Rupee: Why It's in Your 'Shagun' Envelope",
+              "url": "https://www.thequint.com/news/india/curious-case-of-the-one-rupee-why-its-in-your-shagun-envelope",
+              "checkedAt": "2026-11-09",
+              "claimType": "interpretation",
+              "claimJa": "祝儀の金額の最後に一ルピーを足すのは、割り切れない数が縁起がよく、終わりではなく続いていくことを表すから（フロントの女性・封筒の話し方は架空）。"
             }
           ]
         }

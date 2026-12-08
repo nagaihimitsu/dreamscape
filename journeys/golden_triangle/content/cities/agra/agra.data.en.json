@@ -14,7 +14,6 @@
       "agra_itimad_tomb"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_agra_arrival",
     "backdropImagePath": "assets/backdrops/agra-free-time.webp",
     "backdropVideoPath": "assets/backdrops/agra-free-time.mp4"
   },
@@ -11238,6 +11237,19 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "Zardozi is embroidery in which the craftsman sews patterns onto cloth with gold or silver thread (the flowers on the clothes in Agra are sewn on top). The number of days, the price and the story of the first flower sewn are settings made for the story."
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_arrival",
+          "sources": [
+            {
+              "publisher": "Taj Mahal official website (tajmahal.gov.in)",
+              "title": "Outlying Buildings",
+              "url": "https://tajmahal.gov.in/outlying-building.aspx",
+              "checkedAt": "2026-11-07",
+              "claimType": "documented_fact",
+              "claimJa": "Taj Ganj, a bazaar and caravanserai area, stands on slightly higher ground outside the south gate. (The hotel, the manager Sameer and the honeymoon decorations are fictional.)"
             }
           ]
         }

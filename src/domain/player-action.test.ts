@@ -11,7 +11,8 @@ import {
 import { getActiveBattleContent, getBattleOutcome } from "./battle";
 import { battleCityId, storyBattlesForCity } from "./chapter";
 import { isJourneyComplete } from "./city-travel";
-import { isAuthoredEpilogueCity, startCityArrival } from "./epilogue";
+import { isAuthoredEpilogueCity } from "./epilogue";
+import { openOccasion } from "./occasion";
 import { isRoundTripDestination } from "./round-trip";
 import { createGame, type GameState } from "./game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "./player-action";
@@ -39,12 +40,16 @@ const playable = journeys.filter((journey) => journey.status === "available");
 const startCity = (journeyId: string) => playable.find((journey) => journey.id === journeyId)!.cities[0].id;
 
 describe("the actions a player can take now", () => {
-  const withArrival = playable.find((journey) => getCityContent(journey.cities[0].id).city.arrivalStoryId);
-  it.runIf(withArrival)("a new journey offers only its arrival: the logo first, then the lines", () => {
-    const created = createGame("ユウ", "ミオ", { journeyId: withArrival!.id });
-    const arrival = startCityArrival(created, created.revision);
+  /** A new journey as the title opens it: the first city's arrival moment. */
+  const opened = (journeyId: string) => {
+    const created = createGame("ユウ", "ミオ", { journeyId });
+    return openOccasion(created, { kind: "arrive" }, created.revision, () => 0);
+  };
+  const withLogo = playable.find((journey) => !!opened(journey.id).occasion?.logo);
+  it.runIf(withLogo)("a new journey that opens on its arrival's conversation offers only its logo first, then the lines", () => {
+    const arrival = opened(withLogo!.id);
     expect(listPlayerActions(arrival)).toEqual([{ kind: "arrival_logo" }]);
-    expect(listPlayerActions(apply(arrival, { kind: "arrival_logo" }))).toEqual([{ kind: "epilogue_next" }]);
+    expect(listPlayerActions(apply(arrival, { kind: "arrival_logo" }))).toEqual([{ kind: "scene_next" }]);
   });
 
   it("free time offers the map's destinations by their available modes and waiting, and each offered action changes the game", () => {

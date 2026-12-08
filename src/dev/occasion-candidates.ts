@@ -23,7 +23,7 @@ const positionOf = (id: string) => {
   return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "after observe";
 };
 const partNames = { guide: "案内", observe: "観察", battle: "クイズ", date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
-  sleep: "眠る", epilogue: "エピローグ", depart: "出発", logo: "ロゴ", arrival: "到着の会話", leg: "区間の語り", leg_move: "区間の移動" } as const;
+  sleep: "眠る", epilogue: "エピローグ", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動" } as const;
 const sceneName = (id: string) => sceneById(id)?.title ?? insertedSceneTitle(id);
 
 /** The candidate table of the running occasion (null when none runs), and the map conditions in free time. */

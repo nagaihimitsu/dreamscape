@@ -15,7 +15,6 @@
       "delhi_new_delhi_station"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_delhi_arrival",
     "backdropImagePath": "assets/backdrops/delhi-free-time.webp",
     "backdropVideoPath": "assets/backdrops/delhi-free-time.mp4"
   },
@@ -13389,6 +13388,43 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "「バナーラスの錦織とサリー」（Banaras Brocades and Sarees）は、ウッタル・プラデーシュ州の地理的表示として登録されている（出願2007年7月4日、登録証2009年9月4日、状態は Registered）。よそで織った布を「バナーラス」と呼ぶのは嘘だ、という言い方はゴーヴィンドの考え。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_arrival",
+          "sources": [
+            {
+              "publisher": "India TV News",
+              "title": "DMRC extends first coach 'Women Only' regulation to all routes from today; Red line exempted",
+              "url": "https://www.indiatvnews.com/news/india-dmrc-extends-first-coach-woman-only-regulation-to-all-routes-red-line-exempted-496528",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "デリー・メトロでは、進行方向の先頭の車両が女性専用（2019年1月から、レッドライン以外の全線）（カムラの言葉は架空）。"
+            },
+            {
+              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+              "title": "Red Fort",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/red-fort",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "1639年、シャー・ジャハーンは宮廷をアーグラからデリーへ移すと決め、新しい住まいとしてレッド・フォートの建設を命じた（カムラの地図の「赤い城」の元。地図の五行と書き方は架空）。"
+            },
+            {
+              "publisher": "Delhi Tourism (Government of NCT of Delhi)",
+              "title": "Qutab Minar",
+              "url": "https://delhitourism.gov.in/tourist_place/qutab_minar.html",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "赤と淡黄色の砂岩でできたクトゥブ・ミナールはインドで最も高い塔で、高さ72.5m（カムラの地図の書き込みは架空）。"
+            },
+            {
+              "publisher": "Delhi Tourism (Government of NCT of Delhi)",
+              "title": "Humayun's Tomb",
+              "url": "https://delhitourism.gov.in/tourist_place/humayun_tomb.html",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "フマユーン廟は、デリー観光局がインドにおけるムガル建築の最初の本格的な例と説明する（建設年は資料により異なる。カムラの地図の「東の門から三本目の木陰」は架空）。"
             }
           ]
         }

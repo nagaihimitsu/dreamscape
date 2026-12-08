@@ -983,7 +983,7 @@ async function chooseInCard(card: Locator, placeId: string, { eventId, mode = "w
 export type Pick = (state: GameState) => string;
 const firstOption: Pick = () => "A";
 
-const nextButtons = ["tourism-advance", "battle-advance", "epilogue-advance", "arrival-advance", "encounter-advance", "date-finish"]
+const nextButtons = ["tourism-advance", "battle-advance", "epilogue-advance", "encounter-advance", "date-finish"]
   .map((id) => `[data-testid="${id}"]`).join(", ");
 
 /** One player action in the current scene: answer, choose, or tap the line or its next button. */
@@ -992,6 +992,8 @@ async function act(page: Page, state: GameState, pick: Pick) {
   await ops.settled(page);
   const date = state.activeDate;
   const encounter = state.activeScene;
+  // An arrival's city-name logo over its scene finishes by itself and saves its completion.
+  if (state.occasion?.logo) return;
   if (state.activeBattle?.phase === "question") return ops.pressChoice(page.getByTestId(`answer-${pick(state)}`));
   // A line's # minigame: in any scene (docs/13 6.4) shows its start in place of the choices. Started, a tap on the play
   // after the start's double-tap guard ends it: with ≡メニュー's おまかせ on (a play-through test writes it in the presentation
@@ -1005,7 +1007,7 @@ async function act(page: Page, state: GameState, pick: Pick) {
     return play.click();
   }
   if (date?.frame.choices.length) return page.getByTestId("date-choice").first().click();
-  // A guide's, an arrival's or an epilogue's Japanese choices (stage 3a): the first shown one.
+  // A guide's or an epilogue's Japanese choices (stage 3a): the first shown one.
   if (state.activeTourism?.phase === "guide" && state.activeTourism.frame?.choices.length) return page.getByTestId("guide-choice").first().click();
   if (state.activeEpilogue?.frame.choices.length) return page.getByTestId("epilogue-choice").first().click();
   // A battle's conversation choices (stage 5; its quiz and reasoning calls are not shown as choices).
@@ -1020,8 +1022,6 @@ async function act(page: Page, state: GameState, pick: Pick) {
       return ops.pressChoice(choose);
     }
   }
-  // The arrival logo finishes by itself and saves its completion.
-  if (state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete) return;
   const next = page.locator(nextButtons).filter({ visible: true });
   if (await next.count()) return next.first().click();
   // During a line's pause (# pause:) or its typing, a tap only shows the whole line and saves nothing: the line is let

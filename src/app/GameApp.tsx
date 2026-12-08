@@ -15,7 +15,7 @@ import { buyOutfit, wearOutfit, wornCostume } from "../domain/outfits";
 import { WornCostumeContext } from "../components/worn-costume";
 import { JapaneseTapContext } from "../components/japanese-tap";
 import { getPlayerDeparture, isJourneyComplete } from "../domain/city-travel";
-import { closeRomanceEnding, enterShop, openOccasion } from "../domain/occasion";
+import { closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
 import { resultExitLabel, screenFor } from "../domain/screen";
 import {
   advanceDate,
@@ -72,7 +72,7 @@ import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
-import { advanceCityEpilogue, completeArrivalLogo } from "../domain/epilogue";
+import { advanceCityEpilogue } from "../domain/epilogue";
 import {
   getBattleResultExits,
   getNextEpisode,
@@ -700,16 +700,16 @@ export function GameApp({
             onFinish={() => {
               commit((state) => continueAfterScene(state, finishScene(state, game.revision), nextRomanceRoll));
             }}
+            onLogoComplete={() => commit((state) => completeArrivalLogo(state, game.revision))}
           />
         ) : game.activeEpilogue ? (
           <EpilogueScreen
-            key={`${game.currentCityId}:${game.activeEpilogue.kind ?? "ending"}:${game.activeEpilogue.episodeId}`}
+            key={`${game.currentCityId}:${game.activeEpilogue.episodeId}`}
             autoAdvanceEnabled={displaySettings.value.autoAdvance}
             readSkip={readLines}
             game={game}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            onLogoComplete={() => commit((state) => completeArrivalLogo(state, game.revision))}
             onAdvance={() =>
               commit((state) => advanceCityEpilogue(state, game.revision))
             }

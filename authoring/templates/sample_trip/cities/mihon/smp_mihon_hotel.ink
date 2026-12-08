@@ -1,5 +1,5 @@
-// 【場所のファイル】見本の宿（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。宿の場所のファイルには、その都市の到着とエピローグの knot を書く
-// （見本の街には到着の会話がない）。見本の街と人物は架空。
+// 【場所のファイル】見本の宿（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。宿の場所のファイルには、その都市のエピローグの knot を書く
+// （到着の会話は、都市に着いた時点の場面 # at: arrive <都市> に書く。見本の街には到着の会話がない）。見本の街と人物は架空。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。knot の名前＝場面のID。
 // - エピローグは、progression/journey.json のフィナーレの epilogueStoryId が「places/smp_mihon_hotel.<knot>」の住所で指す。
 INCLUDE modules.ink

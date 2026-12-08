@@ -65,8 +65,8 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 
 /**
  * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a guide, a battle's or a date's title, a city's epilogue or arrival); another scene with a title on its own under
- * it; an untitled scene (a talk at the hotel, before a departure, a tour leg …) together with the untitled scenes of the
+ * is (a guide, a battle's or a date's title, a city's epilogue); another scene with a title on its own under
+ * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
  * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
  */
@@ -76,8 +76,7 @@ export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId
     const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
       : "battle" in main ? names.battle(main.battle)
       : "date" in main ? names.date(main.date)
-      : "epilogue" in main ? t("{city}のエピローグ", { city: names.city(main.epilogue) })
-      : t("{city}に到着", { city: names.city(main.arrival) });
+      : t("{city}のエピローグ", { city: names.city(main.epilogue) });
     return { key: scene.id, labelJa };
   }
   if (scene.title) return { key: scene.id, labelJa: scene.title };

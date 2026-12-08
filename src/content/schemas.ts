@@ -152,8 +152,6 @@ export const citySchema = z
     countryCode: z.string().length(2),
     nameJa: text,
     themeJa: text,
-    /** A place file's arrival knot (`places/<file>.<knot>`; stage 3). */
-    arrivalStoryId: storyAddressSchema.optional(),
     landmarkIdsPlanned: z.array(id),
     productionStatus: z.enum(["prototype", "complete"]),
     /**

@@ -181,7 +181,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   return stageAfter(previous, stageLine({ ...frame, leave: staging.leave }, stage.people, cues), scene);
 }
 
-const KIND_JA: Record<SceneKind, string> = { scene: "場面", battle: "バトル", arrival: "到着", epilogue: "エピローグ",
+const KIND_JA: Record<SceneKind, string> = { scene: "場面", battle: "バトル", epilogue: "エピローグ",
   date: "デート", guide: "観光案内" };
 
 /**

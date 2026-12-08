@@ -24,11 +24,11 @@ import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene,
   getSceneOptionAvailability, insertedScenes, leaveBattleToFreeTime, nextObservationScene, proceedFromTourism, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
 } from "../domain/scene";
-import { advanceOccasion, closeRomanceEnding, enterShop, openEpilogue, openOccasion } from "../domain/occasion";
+import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openEpilogue, openOccasion } from "../domain/occasion";
 import { sceneById, sceneOption } from "../domain/scene-effects";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { hasObservation, landmarkParts } from "../content/tourism-schemas";
-import { advanceCityEpilogue, chooseCityEpilogue, completeArrivalLogo, epilogueChoiceDisplay, isAuthoredEpilogueCity } from "../domain/epilogue";
+import { advanceCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay, isAuthoredEpilogueCity } from "../domain/epilogue";
 import { completedDateCount, createGame, startDate, validateGameState, type GameState } from "../domain/game";
 import {
   advanceTourismGuide, beginLandmarkGuide, chooseTourismGuide, clueRecordAllowed, getTourismAvailability, guideChoiceDisplay, openTourism, replayTourismGuide,
@@ -38,7 +38,7 @@ import {
 /** The first shown, choosable choice of the open guide (stage 3a: a guide may have choices), if any. */
 const firstGuideChoice = (state: GameState) =>
   state.activeTourism?.frame?.choices.find((choice) => guideChoiceDisplay(state, choice.index).show === "open");
-/** The first choosable choice of the open arrival or epilogue, if any. */
+/** The first choosable choice of the open epilogue, if any. */
 const firstEpilogueChoice = (state: GameState) =>
   state.activeEpilogue?.frame.choices.find((choice) => epilogueChoiceDisplay(state, choice.index).show === "open");
 /** Go on in the open guide: its first choice when it shows choices, else its next line. */
@@ -46,7 +46,7 @@ const guideStep = (current: GameState) => {
   const choice = firstGuideChoice(current);
   return choice ? chooseTourismGuide(current, choice.index, current.revision) : advanceTourismGuide(current, current.revision);
 };
-/** Go on in the open arrival or epilogue: its first choice when it shows choices, else its next line. */
+/** Go on in the open epilogue: its first choice when it shows choices, else its next line. */
 const epilogueStep = (current: GameState) => {
   const choice = firstEpilogueChoice(current);
   return choice ? chooseCityEpilogue(current, choice.index, current.revision) : advanceCityEpilogue(current, current.revision);
@@ -253,6 +253,7 @@ const momentQuizOpen = (state: GameState) => !!state.activeBattle && isMomentQui
  * line; a moment quiz's next action (correct answers and evidence, the first open choice), its result left with 「先へ進む」.
  */
 function sceneStep(state: GameState, ticket: number): GameState {
+  if (state.occasion?.logo) return logoStep(state);
   const active = state.activeScene;
   if (active) {
     const scene = sceneById(active.sceneId);
@@ -296,29 +297,26 @@ export function playMomentUntil(initial: GameState, stop: (state: GameState) => 
     if (!state.occasion && !epilogue && !state.activeScene && !state.activeBattle)
       throw new Error("時点が終わりました（止める所に届きませんでした）。");
     state = state.activeScene || state.activeBattle ? sceneStep(state, 0)
-      : epilogue?.kind === "arrival" && !epilogue.logoComplete ? act(state, (current) => advanceOccasion(completeArrivalLogo(current, current.revision), () => 0), "到着のロゴ")
-        : epilogue ? act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "エピローグ・到着の会話")
-          : playOccasionStep(state, 0);
+      : epilogue ? act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "エピローグ")
+        : playOccasionStep(state, 0);
   }
   return validateGameState(state);
 }
 
-/** Finish the arrival logo and conversation through their real, effect-free transitions. */
+/** Finish the arrival's moment (its city-name logo, its scenes with the arrival's conversation) through their real transitions. */
 export function settleArrival(initial: GameState): GameState {
-  let state = settleScenes(initial, 0);
-  for (let line = 0; state.activeEpilogue?.kind === "arrival" || (state.occasion?.kind === "arrive" && state.activeScene); line++) {
-    if (line > MAX_STEPS) throw new Error("到着の会話を完了できませんでした。");
-    state = state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete
-      ? advanceOccasion(completeArrivalLogo(state, state.revision), () => 0)
-      : state.activeScene ? settleScenes(state, 0) : act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "到着の会話");
-  }
-  return validateGameState(state);
+  return validateGameState(settleScenes(initial, 0));
+}
+
+/** The arrival's city-name logo ends (as it does by itself on screen), and the scene under it goes on. */
+function logoStep(state: GameState): GameState {
+  return act(state, (current) => completeArrivalLogo(current, current.revision), "到着のロゴ");
 }
 
 /** Read the open city epilogue to its end (and the scenes after it). */
 export function readEpilogue(initial: GameState): GameState {
   let state = initial;
-  for (let line = 0; state.activeEpilogue && state.activeEpilogue.kind !== "arrival"; line++) {
+  for (let line = 0; state.activeEpilogue; line++) {
     if (line > MAX_STEPS) throw new Error("エピローグを読み終えられませんでした。");
     state = act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "エピローグ");
   }
@@ -793,6 +791,7 @@ export function startOccasionScene(state: GameState, landmarkId: string, from: s
 
 /** One step of an occasion as a player would take it (Debug's 「場面から始める」). */
 function playOccasionStep(state: GameState, ticket: number): GameState {
+  if (state.occasion?.logo) return logoStep(state);
   if (state.activeScene) {
     const active = state.activeScene;
     const choice = active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
@@ -845,18 +844,15 @@ export function isArrivalInsert(sceneId: string): boolean {
 }
 
 /**
- * The arrival moment played as settleArrival plays it (the arrival read, its other scenes with their first choices), but
+ * The arrival moment played as settleArrival plays it (its logo, its scenes with their first choices), but
  * stopped where the scene starts; throws when the moment ends without it (its condition unmet, or it ran already).
  */
 function arrivalUntil(initial: GameState, sceneId: string, ticket: number): GameState {
   let state = initial;
   for (let line = 0; state.activeScene?.sceneId !== sceneId; line++) {
-    const arriving = state.activeEpilogue?.kind === "arrival" || (state.occasion?.kind === "arrive" && state.activeScene);
-    if (!arriving || line > MAX_STEPS)
+    if (!(state.occasion?.kind === "arrive" && state.activeScene) || line > MAX_STEPS)
       throw new Error(`到着の時点の場面 ${sceneId} は、到着の時点で始まりませんでした（条件が合わないか、もう流れました）。`);
-    state = state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete
-      ? advanceOccasion(completeArrivalLogo(state, state.revision), () => 0)
-      : state.activeScene ? sceneStep(state, ticket) : act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "到着の会話");
+    state = sceneStep(state, ticket);
   }
   return validateGameState(state);
 }

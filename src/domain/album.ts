@@ -22,10 +22,11 @@ export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[] };
  */
 export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: string } | null {
   const screen = screenFor(state);
-  if (screen === "scene") return { frame: state.activeScene!.frame, storyId: state.activeScene!.storyId };
+  // (Under an arrival's city-name logo, its scene's first line is covered: none shows yet.)
+  if (screen === "scene") return state.occasion?.logo ? null : { frame: state.activeScene!.frame, storyId: state.activeScene!.storyId };
   if (screen === "epilogue") {
     const active = state.activeEpilogue!;
-    const storyId = active.kind === "arrival" && !active.logoComplete ? null : activeEpilogueStoryId(active);
+    const storyId = activeEpilogueStoryId(active);
     return storyId ? { frame: active.frame, storyId } : null;
   }
   if (screen === "tourism") {

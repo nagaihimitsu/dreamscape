@@ -47,7 +47,7 @@ export const rootMusicPlaySchema = z.object({
   night: trackRef,
   /** A scene at a place (sightseeing, a quiz, a date, an encounter) whose place has no track of its own (`places`). */
   place: trackRef,
-  /** A city's arrival scene. */
+  /** The scenes at a city's arrival (`# at: arrive <city>`). */
   arrival: trackRef,
   /** A city's epilogue (the departure). */
   epilogue: trackRef,

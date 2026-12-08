@@ -166,8 +166,7 @@ describe("check 9: the author-started epilogue (then: epilogue; 3.9 (d))", () =>
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] }] }))).toHaveLength(1);
   });
 
-  it("reads a stage-4 starter by its moment: an arrival's own then: always, an arrival's scene by its condition at the city's start, a date's", () => {
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "town_arrival", cityId: "town", always: true }] }))).toEqual([]);
+  it("reads a stage-4 starter by its moment: an arrival's scene by its condition at the city's start, a date's", () => {
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true }] }))).toEqual([]);
     // The arrival comes once, before anything of the city is played: a battle of the city is never played by then.
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { battlePlayed: "bt_a" } }] })))
@@ -196,7 +195,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
   type Scene = NonNullable<ProgressionContent["sceneItems"]>[number];
   const scene = (sceneId: string, cityId: string, gives: string[], where: Pick<Scene, "main" | "at">, spends: string[] = []): Scene =>
     ({ sceneId, cityId, gives, spends, ...where });
-  const arrival = scene("old_arrival", "old", ["memo"], { main: { arrival: "old" } });
+  const arrival = scene("old_arrival", "old", ["memo"], { at: [{ arrive: "old" }] });
   const carried = (when: Condition, items: Partial<ProgressionContent> = {}) => town({ when }, {
     journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition: "after_epilogue" }],
     items: [{ id: "key", cityId: "town" }, { id: "memo", cityId: "old", carry: "journey" }, { id: "letter", cityId: "old" }],
@@ -299,12 +298,12 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
 
   it("reads the scene list content:build makes (sceneItemsOf): main parts and moments", () => {
     const listed = sceneItemsOf([
-      { id: "a_arrival", cityId: "old", main: { arrival: "old" }, at: [], done: { items: ["memo"] }, options: [] },
+      { id: "a_arrival", cityId: "old", at: [{ arrive: "old" }], done: { items: ["memo"] }, options: [] },
       { id: "talk", cityId: "old", at: [{ finale: "old" }], done: {}, options: [{ give: { item: "memo" } }, { use: "letter" }, {}] },
       { id: "plain", cityId: "old", at: [{ hotel: "h" }], done: {}, options: [{}] },
     ]);
     expect(listed).toEqual([
-      { sceneId: "a_arrival", cityId: "old", gives: ["memo"], spends: [], main: { arrival: "old" } },
+      { sceneId: "a_arrival", cityId: "old", gives: ["memo"], spends: [], at: [{ arrive: "old" }] },
       { sceneId: "talk", cityId: "old", gives: [], spends: ["memo", "letter"], at: [{ finale: "old" }] },
     ]);
   });

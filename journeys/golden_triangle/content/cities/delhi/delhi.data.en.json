@@ -15,7 +15,6 @@
       "delhi_new_delhi_station"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_delhi_arrival",
     "backdropImagePath": "assets/backdrops/delhi-free-time.webp",
     "backdropVideoPath": "assets/backdrops/delhi-free-time.mp4"
   },
@@ -13389,6 +13388,43 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "\"Banaras Brocades and Sarees\" is registered as a geographical indication of Uttar Pradesh (applied for on 4 July 2007, certificate on 4 September 2009, status Registered). The idea that calling cloth woven elsewhere \"Banaras\" is a lie is Govind's opinion."
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_arrival",
+          "sources": [
+            {
+              "publisher": "India TV News",
+              "title": "DMRC extends first coach 'Women Only' regulation to all routes from today; Red line exempted",
+              "url": "https://www.indiatvnews.com/news/india-dmrc-extends-first-coach-woman-only-regulation-to-all-routes-red-line-exempted-496528",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "On the Delhi Metro, the first coach in the direction of travel is for women only (since January 2019, on all lines except the Red Line). (Kamla's words are fictional.)"
+            },
+            {
+              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+              "title": "Red Fort",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/red-fort",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "In 1639, Shah Jahan decided to move his court from Agra to Delhi and ordered the Red Fort to be built as his new home. (This is the base of the \"red fort\" on Kamla's map. The five lines of the map and how it is written are fictional.)"
+            },
+            {
+              "publisher": "Delhi Tourism (Government of NCT of Delhi)",
+              "title": "Qutab Minar",
+              "url": "https://delhitourism.gov.in/tourist_place/qutab_minar.html",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "Qutb Minar, made of red and pale yellow sandstone, is the tallest tower in India, 72.5 m high. (The notes on Kamla's map are fictional.)"
+            },
+            {
+              "publisher": "Delhi Tourism (Government of NCT of Delhi)",
+              "title": "Humayun's Tomb",
+              "url": "https://delhitourism.gov.in/tourist_place/humayun_tomb.html",
+              "checkedAt": "2026-11-11",
+              "claimType": "documented_fact",
+              "claimJa": "The Delhi Tourism office calls Humayun's Tomb the first major example of Mughal architecture in India. (Sources give different building years. \"The shade of the third tree from the east gate\" on Kamla's map is fictional.)"
             }
           ]
         }

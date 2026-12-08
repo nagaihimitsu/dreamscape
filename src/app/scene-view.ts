@@ -95,5 +95,6 @@ export function sceneScreenView(game: GameState, encounter: ActiveSceneOnScreen)
       (game.tour?.status === "running" ? t("ツアーを続ける")
         : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? t("ツアーに出発する") : undefined),
     badgeJa: tourSceneBadge(game),
+    ...(game.occasion?.logo ? { logo: { nameJa: getCityContent(game.currentCityId).city.nameJa } } : {}),
   };
 }

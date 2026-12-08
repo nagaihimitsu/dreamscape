@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
-import { episodes, getCityContent, getCityStoryBackground, scenes } from "../content";
+import { episodes, getCityStoryBackground, scenes } from "../content";
 import {
   beginStory,
   continueStory,
@@ -16,16 +16,12 @@ import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type 
 import { sceneOfAddress } from "./reservations";
 import { evaluateProgression, getPlayerAddress } from "./date-rules";
 import { advanceRunningOccasion } from "./occasion-hooks";
-
 import { leftCityIds } from "./round-trip";
 
 export const activeEpilogueSchema = z
   .object({
-    /** The city finale's episode (an epilogue's; an arrival's city). */
+    /** The city finale's episode (its epilogue). */
     episodeId: z.string().min(1),
-    // An arrival shares the saved, effect-free city conversation contract.
-    kind: z.enum(["arrival"]).optional(),
-    logoComplete: z.boolean().optional(),
     contentHash: z.string().min(1),
     storyState: z.string().min(1),
     frame: storyFrameSchema,
@@ -36,7 +32,7 @@ export const activeEpilogueSchema = z
 
 export function activeEpilogueStoryId(active: z.infer<typeof activeEpilogueSchema>): string | null {
   const episode = episodes.find((episode) => episode.id === active.episodeId);
-  const current = active.kind === "arrival" && episode ? getCityContent(episode.cityId).city.arrivalStoryId : episode?.epilogueStoryId;
+  const current = episode?.epilogueStoryId;
   try { if (current && storyFingerprint(current) === active.contentHash) return current; }
   catch { /* Missing or changed content must not be resumed. */ }
   return null;
@@ -48,20 +44,20 @@ function variables(state: GameState) {
     ending_reached: state.endingReached,
   };
 }
-/** Arrivals and epilogues may have Japanese choices with tags (stage 3a, decision 36), never Ink's # effect:; any speaker may talk. */
+/** Epilogues may have Japanese choices with tags (stage 3a, decision 36), never Ink's # effect:; any speaker may talk. */
 function checkedStep(step: StoryStep) {
   if (step.effects.length)
     throw new Error("都市エピローグに恋愛効果は含められません。");
   return { storyState: step.storyState, frame: step.frame };
 }
 
-/** The scene of the open arrival or epilogue (its file's choices and head # on_done:), when it has tags. */
+/** The scene of the open epilogue (its file's choices and head # on_done:), when it has tags. */
 export function epilogueScene(active: z.infer<typeof activeEpilogueSchema>) {
   const finale = episodes.find((episode) => episode.id === active.episodeId);
-  return finale && sceneOfAddress(active.kind === "arrival" ? getCityContent(finale.cityId).city.arrivalStoryId : finale.epilogueStoryId);
+  return finale && sceneOfAddress(finale.epilogueStoryId);
 }
 
-/** How a choice of the open arrival or epilogue shows (decision 43). */
+/** How a choice of the open epilogue shows (decision 43). */
 export function epilogueChoiceDisplay(state: GameState, index: number): ChoiceDisplay {
   const active = state.activeEpilogue;
   const choice = active?.frame.choices.find((item) => item.index === index);
@@ -72,11 +68,10 @@ export function epilogueChoiceDisplay(state: GameState, index: number): ChoiceDi
   return choiceDisplay(state, option);
 }
 
-/** Choose in the arrival or the epilogue (each is read once): the choice's tags apply first, then Ink goes on. */
+/** Choose in the epilogue (read once): the choice's tags apply first, then Ink goes on. */
 export function chooseCityEpilogue(state: GameState, index: number, expectedRevision: number, nextRoll?: () => number): GameState {
   const active = state.activeEpilogue;
-  if (state.revision !== expectedRevision || !active || (active.kind === "arrival" && !active.logoComplete) ||
-      epilogueChoiceDisplay(state, index).show !== "open") return state;
+  if (state.revision !== expectedRevision || !active || epilogueChoiceDisplay(state, index).show !== "open") return state;
   const storyId = activeEpilogueStoryId(active);
   if (!storyId) return state;
   const scene = epilogueScene(active);
@@ -92,48 +87,6 @@ export function chooseCityEpilogue(state: GameState, index: number, expectedRevi
   return { ...next, revision, activeEpilogue: { ...active, chosenCount: (active.chosenCount ?? 0) + 1, ...checkedStep(step) } };
 }
 
-/**
- * Whether the current city's arrival can begin (a new journey or a city just reached for the first time: not one a round trip
- * has left before; no scene of another kind open).
- */
-export function canBeginArrival(state: GameState): boolean {
-  const storyId = getCityContent(state.currentCityId).city.arrivalStoryId;
-  const finale = episodes.find((episode) => episode.cityId === state.currentCityId && episode.kind === "city_finale");
-  return !!storyId && !!finale && !state.completedCityIds.includes(state.currentCityId) && !leftCityIds(state).includes(state.currentCityId) &&
-    !state.activeDate && !state.activeBattle &&
-    !state.activeTourism && !state.activeScene && !state.activeEpilogue && !state.travel.activeEvent;
-}
-
-/**
- * Begin the arrival conversation: with its logo first, or (an arrival's moment, stage 4: after the logo's
- * `after logo` scenes) the conversation itself, from its start.
- */
-export function beginArrival(state: GameState, logoComplete = false): GameState {
-  if (!canBeginArrival(state)) return state;
-  const storyId = getCityContent(state.currentCityId).city.arrivalStoryId!;
-  const finale = episodes.find((episode) => episode.cityId === state.currentCityId && episode.kind === "city_finale")!;
-  return { ...state, revision: state.revision + 1, activeEpilogue: {
-    episodeId: finale.id, kind: "arrival", logoComplete, contentHash: storyFingerprint(storyId),
-    ...checkedStep(beginStory(storyId, state, variables(state), [], {},
-      getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state))),
-  } };
-}
-
-/** Called only at a new journey or a successful city departure, never on load. */
-export function startCityArrival(state: GameState, expectedRevision: number): GameState {
-  return state.revision === expectedRevision ? beginArrival(state) : state;
-}
-
-/**
- * Persist the decorative logo boundary so reload continues with the conversation. In an arrival's moment (stage 4),
- * the logo is its own main part: it ends here, and the conversation begins after the `after logo` scenes.
- */
-export function completeArrivalLogo(state: GameState, expectedRevision: number): GameState {
-  const active = state.activeEpilogue;
-  if (state.revision !== expectedRevision || active?.kind !== "arrival" || active.logoComplete) return state;
-  if (state.occasion?.kind === "arrive" && state.occasion.at === "main:logo") return advanceRunningOccasion({ ...state, revision: state.revision + 1, activeEpilogue: null });
-  return { ...state, revision: state.revision + 1, activeEpilogue: { ...active, logoComplete: true } };
-}
 /**
  * A city whose epilogue its author starts (`# then: epilogue` in any of its scenes; 3.9 (d)): the game
  * never starts it by itself and shows no 「エピローグへ」; the then: may start it before the city is cleared.
@@ -213,21 +166,17 @@ export function advanceCityEpilogue(
 ): GameState {
   const active = state.activeEpilogue;
   if (state.revision !== expectedRevision || !active) return state;
-  const arrival = active.kind === "arrival";
-  if (arrival && !active.logoComplete) return state;
   const finale = episodes.find((episode) => episode.id === active.episodeId)!;
   if (active.frame.choices.length) return state;
   if (active.frame.ended) {
-    const first = arrival || !state.viewedEpilogueCityIds.includes(finale.cityId);
+    const first = !state.viewedEpilogueCityIds.includes(finale.cityId);
     const closed: GameState = {
       ...state,
       revision: state.revision + 1,
       activeEpilogue: null,
-      viewedEpilogueCityIds: arrival || state.viewedEpilogueCityIds.includes(finale.cityId)
-        ? state.viewedEpilogueCityIds
-        : [...state.viewedEpilogueCityIds, finale.cityId],
+      viewedEpilogueCityIds: first ? [...state.viewedEpilogueCityIds, finale.cityId] : state.viewedEpilogueCityIds,
     };
-    // Its knot's head # on_done: (the arrival: once per city; the epilogue: the first time it is read).
+    // Its knot's head # on_done: (the first time it is read).
     const scene = first ? epilogueScene(active) : undefined;
     // Its moment (stage 4) goes on: the scenes after it, a then: of it.
     if (!scene) return advanceRunningOccasion(closed);
@@ -260,13 +209,10 @@ export function validateEpilogueState(state: GameState): void {
       episode.id === active.episodeId && episode.kind === "city_finale",
   );
   const storyId = activeEpilogueStoryId(active);
-  const arrival = active.kind === "arrival";
   if (
-    !finale || (!arrival && !finale.epilogueStoryId) ||
+    !finale || !finale.epilogueStoryId ||
     finale.cityId !== state.currentCityId ||
-    (!arrival && !state.completedCityIds.includes(finale.cityId) && !isAuthoredEpilogueCity(finale.cityId)) ||
-    (arrival && (typeof active.logoComplete !== "boolean" || state.completedCityIds.includes(finale.cityId))) ||
-    (!arrival && active.logoComplete !== undefined) ||
+    (!state.completedCityIds.includes(finale.cityId) && !isAuthoredEpilogueCity(finale.cityId)) ||
     state.activeDate ||
     state.activeTourism ||
     state.activeBattle ||

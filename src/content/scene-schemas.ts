@@ -14,7 +14,7 @@ import { japaneseText } from "./text-language";
  */
 
 const signed = z.number().int().safe();
-export const SCENE_KINDS = ["scene", "guide", "battle", "date", "arrival", "epilogue"] as const;
+export const SCENE_KINDS = ["scene", "guide", "battle", "date", "epilogue"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
@@ -66,10 +66,10 @@ export const sceneAtSchema = z.union([
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide, observation and battle, a finale's battle,
- * a date and an arrival's logo.
+ * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide, observation and battle, a finale's battle
+ * and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive after; docs/17 1-3.)
  */
-export const AFTER_PARTS = ["guide", "observe", "battle", "date", "logo"] as const;
+export const AFTER_PARTS = ["guide", "observe", "battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /** `# then: move <place> [by <mode>]` / `# then: epilogue`: where the game goes right after the scene ends (stage 3b). */
@@ -132,7 +132,6 @@ export const sceneMainSchema = z.union([
   z.object({ guide: id }).strict(),
   z.object({ battle: id }).strict(),
   z.object({ date: id }).strict(),
-  z.object({ arrival: id }).strict(),
   z.object({ epilogue: id }).strict(),
 ]);
 export type SceneMain = z.infer<typeof sceneMainSchema>;
@@ -159,7 +158,7 @@ export const sceneEntrySchema = z.object({
    */
   at: z.array(sceneAtSchema),
   /** `# priority:` (an inserted scene, a moment quiz): a whole number, or after one main part of its moment. */
-  priority: z.union([signed, z.literal("after guide"), z.literal("after observe"), z.literal("after battle"), z.literal("after date"), z.literal("after logo")]).optional(),
+  priority: z.union([signed, z.literal("after guide"), z.literal("after observe"), z.literal("after battle"), z.literal("after date")]).optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),

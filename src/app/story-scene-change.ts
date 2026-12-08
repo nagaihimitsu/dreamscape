@@ -16,7 +16,7 @@
 /** The parts of the game state that say which story scene is on screen. */
 export interface SceneState {
   activeScene: { runId: string } | null;
-  activeEpilogue: { episodeId: string; kind?: "arrival" } | null;
+  activeEpilogue: { episodeId: string } | null;
   activeTourism: { landmarkId: string; phase: "guide" | "exploring" } | null;
   activeBattle: { runId: string; phase: string } | null;
   activeDate: { runId: string } | null;
@@ -30,7 +30,7 @@ export interface SceneState {
 export function storySceneOnScreen(state: SceneState | null): string | null {
   if (!state) return null;
   if (state.activeScene) return `encounter:${state.activeScene.runId}`;
-  if (state.activeEpilogue) return `epilogue:${state.activeEpilogue.episodeId}:${state.activeEpilogue.kind ?? "ending"}`;
+  if (state.activeEpilogue) return `epilogue:${state.activeEpilogue.episodeId}`;
   if (state.activeTourism) return state.activeTourism.phase === "guide" ? `guide:${state.activeTourism.landmarkId}` : null;
   if (state.activeBattle) return state.activeBattle.phase === "dialogue" ? `battle:${state.activeBattle.runId}` : null;
   return state.activeDate ? `date:${state.activeDate.runId}` : null;
@@ -48,7 +48,9 @@ export function storySceneChanged(before: string | null, after: string | null): 
 export interface ScreenState extends SceneState {
   currentCityId: string;
   endingReached?: boolean;
-  activeEpilogue: { episodeId: string; kind?: "arrival"; logoComplete?: boolean } | null;
+  activeEpilogue: { episodeId: string } | null;
+  /** An arrival's city-name logo over the scene (occasion.logo). */
+  occasion?: { logo?: true } | null;
 }
 
 /**
@@ -61,9 +63,9 @@ export interface ScreenState extends SceneState {
 export function screenOnShow(state: ScreenState | null, view: { sceneEpoch: number; showRomanceEnding: boolean }): string {
   if (!state) return "title";
   const epoch = view.sceneEpoch;
-  if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}`;
+  if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}${state.occasion?.logo ? ":card" : ""}`;
   const epilogue = state.activeEpilogue;
-  if (epilogue) return `epilogue:${epilogue.episodeId}:${epilogue.kind ?? "ending"}${epilogue.kind === "arrival" && !epilogue.logoComplete ? ":card" : ""}`;
+  if (epilogue) return `epilogue:${epilogue.episodeId}`;
   if (state.activeTourism) return `tourism:${state.activeTourism.landmarkId}:${state.activeTourism.phase}`;
   if (state.activeBattle) return `battle:${state.activeBattle.runId}:${epoch}`;
   if (state.activeDate) return `date:${state.activeDate.runId}:${epoch}`;

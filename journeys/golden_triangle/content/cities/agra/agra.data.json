@@ -14,7 +14,6 @@
       "agra_itimad_tomb"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_agra_arrival",
     "backdropImagePath": "assets/backdrops/agra-free-time.webp",
     "backdropVideoPath": "assets/backdrops/agra-free-time.mp4"
   },
@@ -11238,6 +11237,19 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "ザルドージーは、職人が金や銀の糸で布に図柄を縫い付ける刺繍（アーグラの服の花は、上から縫ったもの）。日数や値段、最初に縫った花の話は、物語のための設定。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_arrival",
+          "sources": [
+            {
+              "publisher": "Taj Mahal official website (tajmahal.gov.in)",
+              "title": "Outlying Buildings",
+              "url": "https://tajmahal.gov.in/outlying-building.aspx",
+              "checkedAt": "2026-11-07",
+              "claimType": "documented_fact",
+              "claimJa": "南門の外の一段高い場所に、市場と隊商宿の区画であるタージ・ガンジがある（宿・支配人サミール・ハネムーンの飾りつけは架空）。"
             }
           ]
         }

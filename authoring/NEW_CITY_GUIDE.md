@@ -209,7 +209,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 観察ポイント | 都市のデータファイルの `tourism/catalog.json` の `clues` の、手がかりのIDの項目の `sources`（欄 `::: clue` には書けない） |
 | クイズの問い | 都市のデータファイルの `sources`（問題IDごと） |
 | デートの行き先の小話 | 都市のデータファイルの `romance/date_destinations.json` の、行き先のIDの項目の `facts` |
-| 会話・道中交流・ツアーの語り（`# scene`・`# scene: tour_leg`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
+| 会話・道中交流・到着の会話・ツアーの語り（`# scene`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
 | 地点・経路 | 都市のデータファイルの `travel` の `sources` |
 | その国の言葉 | 都市のデータファイルの `learning/local-words.json` の、語のIDの項目の `sources` |
 | 旅の図鑑の言葉の写真 | `journey.data.json` の `tourism/catalog.json` の `assets`（言葉の欄の `image` が指す写真の出典） |
@@ -241,7 +241,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 場合A：`manifest.json` の `cities` に都市を足し、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json`（欄 `city`・`travel`・`travelSettings`、乗り物を宣言した旅行編では `transit` も）を作る。既にある都市（例：`cities/milano/milano.data.json`）を参考にし、`npm run content:inspect -- <データファイル>` で1ファイルを確かめ、`npm run content:build` で全体を検査する。
   - 場合B：`journey:new` が作った都市のデータファイルを、実在のデータに直接置き換える。
   - 観光地・観察ポイント・デートの行き先などの登録は、台本の `::: <種類> <ID>` の欄に書き、欄に書けない項目（英語の名前・出典・観察の範囲など）を都市のデータファイルの `catalogs` の同じIDの項目に、どの都市にも属さない項目（背景・画像など）を `journey.data.json` の `catalogs` に書く。経路の出典は `routeSources` と `sourceRef`。
-  - 都市の欄（`city`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`arrivalStoryId`・`backdropImagePath` か `backdropAssetId`。
+  - 都市の欄（`city`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`backdropImagePath` か `backdropAssetId`。
   - 場合A：前の都市の `nextCityId`。
 - 守る決まり：作業用JSONは編集用の写しで、正本は `content/` です。書き出しは `content/`・`public/` の外へ。`baseFingerprint` は手で変えない。地点・出来事のIDは都市をまたいで重ねない。
 - 確かめ方と終わりの目安：
@@ -309,7 +309,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 場面 | 置く場所のファイル | 頭の札と要点 |
 | --- | --- | --- |
-| 到着 | 宿のファイル（`<頭>_<宿>.ink`。knot は `<頭>_arrival`） | `# scene: arrival`。都市のデータファイルの `city` の `arrivalStoryId` に knot の名前を書く |
+| 到着 | 宿のファイル（`<頭>_<宿>.ink`。knot は `<頭>_arrival`） | `# scene`・`# at: arrive <都市>`・`# priority: +1`（都市の名前の絵の後に出る。2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3） |
 | 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。すぐ上の観光地の欄 `::: landmark` の案内になる（`guide_story` は書かなくてよい）。要らない場所は書かない |
 | 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。すぐ上にクイズの相手の欄 `::: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
 | 推理クイズB・C | その観光地 | 主張は `<バトル>_claim`、追及は `<バトル>_press`。`- (stop)` の次に `-> reasoning ->`。戻ると `reasoning_action`・`evidence_result` |

@@ -7,7 +7,7 @@ import { momentBattleAvailability, startVisitBattle } from "./battle";
 import { battlePlayed, meets } from "./conditions";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
-import { beginArrival, beginCityEpilogue, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening} from "./epilogue";
+import { beginCityEpilogue, canStartAuthoredEpilogue, epilogueOpening } from "./epilogue";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
 import { eventCity, eventPlace, momentHasScenes, momentSchedule, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
@@ -41,9 +41,9 @@ import { registerOccasionHooks } from "./occasion-hooks";
  * "move" part applies the move afterwards) and the ticket counter's before the entry, the hotel's
  * before and after the night (the "sleep" part; the party is at the hotel at its arrival time first,
  * decision 44), the city's epilogue, its departure (then the next city's arrival) and an arrival
- * (its logo, `after logo`, its conversation).
- * Tour stages 2b and 3 add a running tour's steps: a leg's own moment (its scenes before it, its narration, `after leg` — the
- * in-car encounter —, its move, its scenes after it), and an event step's scenes around its visit.
+ * (its scenes before the city-name logo, the logo, then its scenes after it in number order: docs/17 1-3).
+ * Tour stages 2b and 3 add a running tour's steps: a leg's own moment (its scenes before the move in number order — its
+ * narration, the in-car talk —, its move, its scenes after it), and an event step's scenes around its visit.
  * Pure: the random source is passed in.
  */
 
@@ -207,8 +207,7 @@ function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefin
   const main: SceneMain | undefined = part === "guide" && landmark ? { guide: landmark.id }
     : part === "battle" ? { battle: landmark?.battleId ?? episodes.find((item) => item.id === occasion.eventId)?.battleId ?? occasion.eventId ?? "" }
       : part === "date" && occasion.eventId ? { date: occasion.eventId }
-        : part === "arrival" && occasion.cityId ? { arrival: occasion.cityId }
-          : part === "epilogue" && occasion.cityId ? { epilogue: occasion.cityId } : undefined;
+        : part === "epilogue" && occasion.cityId ? { epilogue: occasion.cityId } : undefined;
   return main && mainScene(main);
 }
 
@@ -260,8 +259,8 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
   else if (part === "sleep") return sleep(state);
   else if (part === "depart") return openArrival(leaveForNextCity({ ...state, occasion: null }));
   else if (part === "epilogue" && occasion.cityId) started = beginCityEpilogue(state, occasion.cityId);
-  else if (part === "logo") started = beginArrival(state, false);
-  else if (part === "arrival") started = beginArrival(state, true);
+  // An arrival's city-name logo (docs/17 1-3): shown over the scene that follows, in a city reached for the first time.
+  else if (part === "logo") return firstArrival(state) ? withOccasion(state, { ...occasion, logo: true }) : state;
   if (!started || started === state) return undefined;
   const scene = partScene(occasion, part);
   return scene?.then ? commitThen(started, scene.then, scene.id) : started;
@@ -306,7 +305,9 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
       // A moment quiz (時点のクイズ, 2026-11-18) runs as the turn's battle: its result screen's exit goes on with the next step.
       const quiz = momentQuizOf(step.scene);
       if (!quiz) return beginMomentScene(moved, step.scene);
-      const started = startVisitBattle(moved, quiz, true);
+      // An arrival's city-name logo shows over a scene only (docs/17 1-3): a quiz that follows it passes it over.
+      const { logo: _logo, ...unmarked } = moved.occasion!;
+      const started = startVisitBattle(withOccasion(moved, unmarked), quiz, true);
       // Not started (it cannot start now): the next step is tried, and the scene is not recorded as started.
       if (!started.activeBattle) continue;
       return started;
@@ -556,7 +557,7 @@ export function validateOccasionState(state: GameState): void {
         occasion.ticket || occasion.then) fail();
   } else if (occasion.kind === "hotel" || occasion.kind === "epilogue" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
     // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event nor landmark.
-    const parts = { hotel: ["move", "sleep"], epilogue: ["epilogue"], depart: ["depart"], arrive: ["logo", "arrival"], tour: ["leg_move"] }[occasion.kind];
+    const parts = { hotel: ["move", "sleep"], epilogue: ["epilogue"], depart: ["depart"], arrive: ["logo"], tour: ["leg_move"] }[occasion.kind];
     if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || occasion.landmarkId !== null || state.travel.activeEvent ||
         occasion.parts.join() !== parts.join() || occasion.ticket || (occasion.kind === "hotel") !== !!occasion.trip ||
         (occasion.kind === "hotel" && occasion.trip!.to !== state.travel.hotelPlaceId)) fail();
@@ -574,7 +575,9 @@ export function validateOccasionState(state: GameState): void {
   }
   if (occasion.ran.some((part) => !occasion.parts.includes(part)) || new Set(occasion.started).size !== occasion.started.length ||
       (occasion.onClose && (occasion.kind !== "battle" || !occasion.ran.includes("battle"))) ||
-      (occasion.romanceEnding && !occasion.ran.includes("ending"))) fail();
+      (occasion.romanceEnding && !occasion.ran.includes("ending")) ||
+      // The city-name logo: over a scene of a first arrival's moment, after its logo part.
+      (occasion.logo && (occasion.kind !== "arrive" || !occasion.ran.includes("logo") || !state.activeScene || !firstArrival(state)))) fail();
   const steps = sequence(occasion);
   if (occasion.at !== null && occasion.at !== "left:observe" && occasion.at !== "main:observe" && !steps.some((step) => keyOf(step) === occasion.at) &&
       !occasion.started.includes(occasion.at)) fail();
@@ -625,19 +628,26 @@ export function openEpilogue(state: GameState, authored: boolean, nextRoll: () =
 }
 
 /**
- * The next city's arrival (a new journey's first city: its opening): through its moment when scenes run there or the arrival has a then:.
- * Back in a city a round trip left before (行き来できる都市), no arrival conversation begins: its moment opens only for its scenes
- * (their # when: say which arrival they belong to), its logo and conversation passed over.
+ * The next city's arrival (a new journey's first city: its opening): its moment, when scenes run there (the arrival's conversation is
+ * one of them: `# at: arrive <city>`; docs/17 1-3). Its negative scenes, the city-name logo (a city reached for the first time: not
+ * one a round trip has left before, 行き来できる都市), its positive scenes; the logo shows over the first of them.
  */
 export function openArrival(state: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   const cityId = state.currentCityId;
-  if (state.occasion) return state;
-  if (leftCityIds(state).includes(cityId) && !isSceneOpen(state) && !state.travel.activeEvent)
-    return momentHasScenes({ kind: "arrive", cityId })
-      ? advanceOccasion({ ...state, revision: state.revision + 1, occasion: momentOccasion("arrive", cityId, ["logo", "arrival"]) }, nextRoll) : state;
-  if (!canBeginArrival(state)) return state;
-  if (!momentHasScenes({ kind: "arrive", cityId }) && !hasThen(mainScene({ arrival: cityId }))) return beginArrival(state);
-  return advanceOccasion({ ...state, revision: state.revision + 1, occasion: momentOccasion("arrive", cityId, ["logo", "arrival"]) }, nextRoll);
+  if (state.occasion || isSceneOpen(state) || state.travel.activeEvent || !momentHasScenes({ kind: "arrive", cityId })) return state;
+  return advanceOccasion({ ...state, revision: state.revision + 1, occasion: momentOccasion("arrive", cityId, ["logo"]) }, nextRoll);
+}
+
+/** The city is reached for the first time (not one a round trip has left before, nor a cleared one): its arrival shows its logo. */
+function firstArrival(state: GameState): boolean {
+  return !leftCityIds(state).includes(state.currentCityId) && !state.completedCityIds.includes(state.currentCityId);
+}
+
+/** The city-name logo has ended (by itself or a tap): the scene under it goes on (saved, so a reload goes on with the scene). */
+export function completeArrivalLogo(state: GameState, expectedRevision: number): GameState {
+  if (state.revision !== expectedRevision || !state.occasion?.logo) return state;
+  const { logo: _logo, ...occasion } = state.occasion;
+  return { ...state, revision: state.revision + 1, occasion };
 }
 
 /** The departure to the next city: through its moment when scenes run there (they come before the items are left behind). */

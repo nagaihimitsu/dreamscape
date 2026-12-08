@@ -3,7 +3,7 @@
 // until the first explicit save (manual saving) or under a backup key (automatic saving).
 import { describe, expect, it } from "vitest";
 import { createGame, type GameState } from "../domain/game";
-import { startCityArrival } from "../domain/epilogue";
+import { openOccasion } from "../domain/occasion";
 import { loadGame, saveGame, SAVE_KEY } from "../persistence";
 import { journeyStorage } from "../persistence/journey-storage";
 import { titleSaveActions, writeExplicitSave, writeNewGame } from "./save-recovery";
@@ -28,7 +28,7 @@ const backups = (data: Map<string, string>) =>
 /** The new game the title's start button creates. */
 function newGame(): GameState {
   const initial = createGame("航", "澪", { journeyId: "milano" });
-  return startCityArrival(initial, initial.revision);
+  return openOccasion(initial, { kind: "arrive" }, initial.revision);
 }
 
 const damaged = "{damaged-save";
