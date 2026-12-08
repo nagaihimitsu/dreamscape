@@ -1,5 +1,5 @@
 import { DOUBLE_TAP_WINDOW_MS } from "../../src/components/double-tap";
-import { expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
+import { expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil, presentationKey, readSave, savedGame, test, tier, type Locator } from "./helpers";
 
 // Lane 1 (docs/10): the real flow from the title screen, no Debug, no state shortcut.
 // docs/07 acceptance 1–4 (names, a date starting once and finishing).
@@ -190,9 +190,10 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await page.clock.resume();
   // Nora's scene after the Duomo's quiz scene (「切れた三本目」) comes before free time: its first choice gives her blue pick.
+  // Both are done scenes (the quiz is a scene since docs/17 stage 2c-2).
   const free = await ops.toFreeTimeThroughScenes(page);
   expect(free.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
-  expect(free.doneSceneIds).toEqual(["duomo_string"]);
+  expect(free.doneSceneIds).toEqual(["milano_duomo_01", "duomo_string"]);
   expect(free.inventory.blue_pick).toBe("held");
   const cleared = await ops.openRecords(page);
   // 旅の記録 of a journey without posts is its 「写真」 alone (2026-11-27: 「体験」 made the SNS).
@@ -405,11 +406,18 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
 });
 
 // Every available journey (from the generated catalog, Golden Triangle with its auto-rickshaw
-// and metro included): at the start, the first sightseeing card that is reached on foot and by one
+// and metro included): at the start, the first sightseeing card that is reached on foot (else by another vehicle) and by one
 // of its vehicles (the city's travel data) and that the party can ride to now shows the modes
 // in its introduction card when chosen, with the vehicle named as its manifest declares it (nameJa),
 // and the transition shows its caption (movingJa), ID and art kind.
 test("in each available journey a new trip's first vehicle route is named and shown as its manifest declares", { tag: tier.gate }, async ({ page }) => {
+  // Each journey's arrival is played through (Cairo's opens with the stall's haggle, 2026-12-07): its mini-games play
+  // themselves to their auto outcomes (≡メニュー's 「ミニゲームをおまかせにする」, the presentation settings' key).
+  test.setTimeout(120_000);
+  await page.addInitScript(([key]) => {
+    if (!localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify({ schemaVersion: 1, confirmChoices: false, reduceMotion: false, miniGameAuto: true }));
+  }, [presentationKey]);
   await page.clock.install();
   const journeys = journeyCatalog().journeys.filter((item) => item.status === "available" && item.transportModes.length);
   expect(journeys.map((journey) => journey.id)).toEqual(expect.arrayContaining(["milano", "golden_triangle"]));
@@ -427,10 +435,13 @@ test("in each available journey a new trip's first vehicle route is named and sh
     const modes = new Map(journey.transportModes.map((mode) => [mode.id, mode]));
     const from = before.travel.currentPlaceId;
     const routesTo = (to: string) => travel.routes.filter((route) => route.fromPlaceId === from && route.toPlaceId === to);
-    // One event at the place, so choosing it shows the modes (walk and a vehicle) at once.
+    // One event at the place, so choosing it shows its ways at once, as chips (two ways or more): walk and a vehicle first;
+    // else two vehicles (Cairo's sights on the map at the start are a ride away, 2026-12-08).
+    const walkable = (to: string) => routesTo(to).some((route) => route.mode === "walk");
     const targets = [...new Set(travel.events.map((event) => event.placeId))].filter((to) => to !== from &&
-      travel.events.filter((event) => event.placeId === to).length === 1 &&
-      routesTo(to).some((route) => route.mode === "walk") && routesTo(to).some((route) => modes.has(route.mode)));
+      travel.events.filter((event) => event.placeId === to).length === 1 && routesTo(to).length >= 2 &&
+      routesTo(to).some((route) => modes.has(route.mode)))
+      .sort((a, b) => Number(walkable(b)) - Number(walkable(a)));
     let ride: { route: Route; card: Locator; chip: Locator } | undefined;
     for (const to of targets) {
       if (!(await page.getByTestId("travel-menu").getByTestId(`travel-place-${to}`).count())) continue;
@@ -443,7 +454,7 @@ test("in each available journey a new trip's first vehicle route is named and sh
       }
       if (ride) break;
     }
-    expect(ride, `${journey.id}: a sightseeing card reached on foot and by a vehicle the party can take at the start`).toBeDefined();
+    expect(ride, `${journey.id}: a sightseeing card reached by a vehicle the party can take at the start`).toBeDefined();
     const { route, card, chip } = ride!;
     const mode = modes.get(route.mode)!;
     // Choosing the mode only chooses it; the card's 「行く」 then takes it.

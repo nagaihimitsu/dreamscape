@@ -67,7 +67,7 @@ describe("place files", () => {
     expect(() => parseDone(["clue"])).toThrow("# on_done: clue takes one ID");
     expect(() => parseDone(["clue a b"])).toThrow("# on_done: clue takes one ID");
     expect(() => parseDone(["clue Bad-Id"])).toThrow("# on_done: clue takes an ID");
-    expect(() => parseDone(["hint x"])).toThrow("(item, use, set, clue, rel or money)");
+    expect(() => parseDone(["hint x"])).toThrow("(item, use, set, clue, rel, money, count or clear)");
     // An effect tag on an ordinary line stops (A7); a clue on a choice needs its # option: (A6); the value is one ID.
     expect(() => readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "「駅の話」\n# clue: smp_x_clue_heard\n-> END\n")))
       .toThrow("An effect tag follows a choice");
@@ -106,8 +106,11 @@ describe("place files", () => {
     expect(head("# at: date smp_x_date\n# priority: after date\n")).toMatchObject({ at: [{ date: "smp_x_date" }], priority: "after date" });
     expect(head("# at: hotel\n# at: hotel x_hotel\n# priority: -1\n")).toMatchObject({ at: [{ hotel: "any" }, { hotel: "x_hotel" }] });
     expect(head("# at: trip walk from x_a to x_b\n# priority: -1\n")).toMatchObject({ at: [{ trip: "walk", from: "x_a", to: "x_b" }] });
-    expect(head("# at: arrive x\n# at: finale x\n# at: epilogue x\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
-      .toEqual([{ arrive: "x" }, { finale: "x" }, { epilogue: "x" }, { depart: "x" }, { ticket: "x_gate" }]);
+    expect(head("# at: arrive x\n# at: scene smp_x_finale\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
+      .toEqual([{ arrive: "x" }, { scene: "smp_x_finale" }, { depart: "x" }, { ticket: "x_gate" }]);
+    // docs/17 stages 2c-3a, 2c-3b: the finale and the epilogue are scenes, and the scenes around them are at those scenes.
+    expect(() => head("# at: finale x\n# priority: -1\n")).toThrow("write # at: scene <the finale's scene>");
+    expect(() => head("# at: epilogue x\n# priority: -1\n")).toThrow("write # at: scene <the epilogue's scene>");
     // An arrival's scenes come before its city-name logo by a negative number, after it by a positive one (docs/17 stage 1-3).
     expect(head("# at: arrive x\n# priority: +1\n")).toMatchObject({ at: [{ arrive: "x" }], priority: 1 });
     expect(() => head("# at: arrive x\n# priority: after logo\n")).toThrow("# priority: takes a whole number or after <part>");

@@ -527,10 +527,14 @@ export function thenLoopWarnings(scenes: readonly SceneEntry[], placeLandmarks: 
   });
 }
 
-/** What the warnings of the stage-4 moments read of the journey: the landmarks, dates and finale (its city) at a place. */
+/** What the warnings of the stage-4 moments read of the journey: the landmarks, dates and finale (its scene) at a place. */
 export type MomentPlaces = {
   landmarksAt: (placeId: string) => readonly string[];
   datesAt: (placeId: string) => readonly string[];
+  /**
+   * The scene of the city finale whose map event is at the place (its episode's `scene:`; docs/17 stage 2c-3a): a place's scene
+   * runs at its moment, as a scene `# at: scene <it>` does.
+   */
   finaleAt: (placeId: string) => string | undefined;
   /** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a): it comes once. */
   finaleScene?: (sceneId: string) => boolean;
@@ -548,12 +552,12 @@ export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "
 export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlaces): MomentWarning[] {
   const shown = (priority: SceneEntry["priority"]) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
   const hasVisit = (scene: SceneEntry) => scene.at.some((moment) => "visit" in moment || ("place" in moment && places.landmarksAt(moment.place).length > 0));
-  /** The moments an `at` names here (a visit's are read elsewhere; `place` names the dates and the finale there). */
+  /** The moments an `at` names here (a visit's are read elsewhere; `place` names the dates and the finale's scene there). */
   const keysOf = (scene: SceneEntry, moment: SceneAt): { key: string; from?: string; to?: string }[] => {
     if ("visit" in moment) return [];
     if ("place" in moment) {
       const finale = places.finaleAt(moment.place);
-      return [...places.datesAt(moment.place).map((id) => ({ key: `date ${id}` })), ...(finale ? [{ key: `finale ${finale}` }] : [])];
+      return [...places.datesAt(moment.place).map((id) => ({ key: `date ${id}` })), ...(finale ? [{ key: momentText({ scene: finale }) }] : [])];
     }
     if ("hotel" in moment) return [{ key: `hotel ${scene.cityId}` }];
     if ("trip" in moment) return [{ key: `trip ${moment.trip} in ${scene.cityId}`, from: moment.from, to: moment.to }];

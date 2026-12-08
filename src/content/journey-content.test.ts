@@ -187,6 +187,6 @@ describe("the main parts' shape and the progression check in the build (unified 
       landmark.observation = false;
     });
     // The Brera student is a knot of Brera's place file, met after the observation (# priority: after observe).
-    await expect(buildContent(fixture, false)).rejects.toThrow("# priority: after observe needs a landmark with a observation: brera_sitter at brera_case (A2)");
+    await expect(buildContent(fixture, false)).rejects.toThrow("# priority: after observe needs a landmark with an observation: brera_sitter at brera_case (A2)");
   });
 });

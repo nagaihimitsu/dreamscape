@@ -17,7 +17,7 @@ const STOP = "cities/mihon/smp_mihon_coach_stop.ink";
 const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const QUIZ = "smp_mihon_special_b_coach";
 const BELL = "smp_obs_mihon_coach_bell";
-const HEAD = `=== ${QUIZ} ===\n# scene\n# title: 三時に出た馬車\n# at: epilogue mihon\n# priority: -3\n`;
+const HEAD = `=== ${QUIZ} ===\n# scene\n# title: 三時に出た馬車\n# at: scene smp_mihon_epilogue\n# priority: -3\n`;
 let sample: ContentSources;
 
 beforeAll(() => {
@@ -43,7 +43,7 @@ describe("a quiz scene at a moment, as content:build reads it", () => {
   it("lists it as a scene of its moment, with its person, quiz and reasoning quiz", () => {
     const content = validateContent(sample);
     const quiz = content.scenes.scenes.find((scene) => scene.id === QUIZ)!;
-    expect(quiz).toMatchObject({ kind: "scene", at: [{ epilogue: "mihon" }], priority: -3, repeat: "once", when: { clue: BELL },
+    expect(quiz).toMatchObject({ kind: "scene", at: [{ scene: "smp_mihon_epilogue" }], priority: -3, repeat: "once", when: { clue: BELL },
       people: ["smp_mihon_yona"], reasoning: { kind: "contradiction", correctClueIds: [BELL] } });
     expect(quiz.quiz?.length).toBeGreaterThan(0);
     // Its # when: is not a map condition.

@@ -6,12 +6,14 @@ import { validateContent } from "../../scripts/content-validation";
 import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's checks of the stage-4 moments on the sample journey (fictional), with its files changed in memory:
-// check 9's author-started epilogue (3.3, 3.9 (d)) reaches a then: epilogue at a moment only by that moment's real
-// opening rule (2.3, 4.2), and the warnings of 2.5/2.6 read every moment, not only a landmark's visit.
+// check 9's city clear (docs/17 stage 2c-3b: the epilogue's # on_done: clear, opened by a # then: <the epilogue>) reaches a
+// then: at a moment only by that moment's real opening rule (2.3, 4.2), and the warnings of 2.5/2.6 read every moment, not
+// only a landmark's visit.
 
 const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
 const CITY_END = "cities/mihon/smp_mihon_city_end.ink";
+const HOTEL = "cities/mihon/smp_mihon_hotel.ink";
 let sample: ContentSources;
 
 beforeAll(() => {
@@ -27,25 +29,31 @@ function sampleWith(changes: Record<string, (text: string) => string>): ContentS
   }
   return contentSourcesFromTree({ ...sample.tree, files });
 }
-/** The city end without its own then: epilogue lines, and with the given knots: their then: epilogue is the only way to the epilogue. */
-const onlyStarter = (knots: string) => (text: string) => `${text.split("\n").filter((line) => line.trim() !== "# then: epilogue").join("\n")}\n${knots}`;
-const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene\n# at: ${at}\n# priority: -1\n${extra}# then: epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
-const NO_WAY = /No way to start the epilogue of city mihon/u;
+/**
+ * The sample without its own `# then: smp_mihon_epilogue` lines (the city end's square, the hotel's next morning), and with the
+ * given knots in the city end: their then: is the only way to the epilogue, whose # on_done: clear clears the city.
+ */
+const onlyStarter = (knots: string) => {
+  const strip = (text: string) => text.split("\n").filter((line) => line.trim() !== "# then: smp_mihon_epilogue").join("\n");
+  return { [HOTEL]: strip, [CITY_END]: (text: string) => `${strip(text)}\n${knots}` };
+};
+const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene\n# at: ${at}\n# priority: -1\n${extra}# then: smp_mihon_epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
+const NO_WAY = /No way to clear city mihon/u;
 
-describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
-  it("stops a then: epilogue only at a moment that never opens: a counter without admission, a trip that goes nowhere", () => {
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("ticket mihon_clock_tower")) }))).toThrow(NO_WAY);
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("trip walk from mihon_library to mihon_library")) }))).toThrow(NO_WAY);
+describe("check 9: a then: <the epilogue> at a stage-4 moment (3.3, 3.9 (d); docs/17 stage 2c-3b)", () => {
+  it("stops a then: <the epilogue> only at a moment that never opens: a counter without admission, a trip that goes nowhere", () => {
+    expect(() => validateContent(sampleWith(onlyStarter(talk("ticket mihon_clock_tower"))))).toThrow(NO_WAY);
+    expect(() => validateContent(sampleWith(onlyStarter(talk("trip walk from mihon_library to mihon_library"))))).toThrow(NO_WAY);
     // The hotel's moment and a trip on a route of its mode come again whenever the player rests or travels.
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("hotel")) }))).not.toThrow();
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("trip walk from mihon_library")) }))).not.toThrow();
+    expect(() => validateContent(sampleWith(onlyStarter(talk("hotel"))))).not.toThrow();
+    expect(() => validateContent(sampleWith(onlyStarter(talk("trip walk from mihon_library"))))).not.toThrow();
   });
 
   it("reaches an arrival's scene whose condition holds as the city starts (the arrival's moment opens as the city is reached; docs/17 1-3)", () => {
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("arrive mihon")) }))).not.toThrow();
+    expect(() => validateContent(sampleWith(onlyStarter(talk("arrive mihon"))))).not.toThrow();
     // The arrival comes once, as the city starts: a condition that only later play makes true never holds there.
-    expect(() => validateContent(sampleWith({
-      [CITY_END]: onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n")) }))).toThrow(NO_WAY);
+    expect(() => validateContent(sampleWith(
+      onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n"))))).toThrow(NO_WAY);
   });
 });
 
@@ -70,7 +78,7 @@ describe("a date's # hint: (2026-11-13)", () => {
 });
 
 describe("the warnings of every moment (2.5, 2.6)", () => {
-  it("names a moment that never opens, and the sample's -1 of two files at the finale (they run in file name order)", () => {
+  it("names a moment that never opens, and the sample's -1 of two files at the finale's scene (they run in file name order)", () => {
     const knot = (name: string, at: string) => `\n=== ${name} ===\n# scene\n# at: ${at}\n# priority: -1\n# sources: none\n# speaker: heroine\n「うん」\n-> END\n`;
     const result = validateContent(sampleWith({ [CITY_END]: (text) => `${text}${knot("smp_mihon_zz_arrive", "arrive mihon")}` +
       `${knot("smp_mihon_zz_trip", "trip walk from mihon_library to mihon_library")}` }));
@@ -79,7 +87,7 @@ describe("the warnings of every moment (2.5, 2.6)", () => {
     expect(notes.some((note) => note.startsWith("smp_mihon_zz_arrive:"))).toBe(false);
     expect(notes).toContainEqual(expect.stringMatching(/^smp_mihon_zz_trip: # at: trip walk from mihon_library to mihon_library never runs/u));
     expect(result.warnings).toContainEqual({ kind: "same-priority",
-      message: expect.stringContaining("smp_mihon_finale_sweets, smp_mihon_bookmark_stall have priority -1 at finale mihon") });
+      message: expect.stringContaining("smp_mihon_finale_sweets, smp_mihon_bookmark_stall have priority -1 at scene smp_mihon_finale_battle") });
   });
 });
 
@@ -89,10 +97,11 @@ describe("check 10: a scene that always moves elsewhere before a step the game n
   const LOOP = /An endless then: loop: smp_mihon_zz_detour/u;
   const loopNotes = (sources: ContentSources) => validateContent(sources).warnings.filter((warning) => warning.kind === "then-loop").map((warning) => warning.message);
 
-  it("stops one before the finale (the city could never be cleared), and with a condition warns", () => {
-    expect(() => validateContent(sampleWith({ [CITY_END]: (text) => `${text}${detour("finale mihon")}` }))).toThrow(/before the finale of mihon/u);
-    expect(() => validateContent(sampleWith({ [CITY_END]: (text) => `${text}${detour("finale mihon")}` }))).toThrow(LOOP);
-    expect(loopNotes(sampleWith({ [CITY_END]: (text) => `${text}${detour("finale mihon", "# when: time day\n")}` })))
+  it("stops one before the finale's scene (the city could never be cleared), and with a condition warns", () => {
+    const FINALE = "scene smp_mihon_finale_battle";
+    expect(() => validateContent(sampleWith({ [CITY_END]: (text) => `${text}${detour(FINALE)}` }))).toThrow(/before the scene smp_mihon_finale_battle/u);
+    expect(() => validateContent(sampleWith({ [CITY_END]: (text) => `${text}${detour(FINALE)}` }))).toThrow(LOOP);
+    expect(loopNotes(sampleWith({ [CITY_END]: (text) => `${text}${detour(FINALE, "# when: time day\n")}` })))
       .toContainEqual(expect.stringMatching(/^A then: loop left only conditionally: smp_mihon_zz_detour/u));
   });
 
@@ -123,18 +132,6 @@ describe("A10 after a then: (3.3 check 6, 2.3)", () => {
   });
 });
 
-describe("an epilogue's spending # on_done: (A21)", () => {
-  const EPILOGUE = "cities/mihon/smp_mihon_hotel.ink";
-  const spends = (text: string) => text.replace("# background: smp_bg_mihon_hotel\n", "# on_done: money -5\n# background: smp_bg_mihon_hotel\n");
-  const STOP = /An epilogue the game starts by itself takes no # on_done: that spends money/u;
-
-  it("lets an epilogue its city starts by a then: epilogue spend, and stops one the game starts by itself", () => {
-    expect(() => validateContent(sampleWith({ [EPILOGUE]: spends }))).not.toThrow();
-    // Without the city's then: epilogue lines, the game starts the epilogue by itself.
-    expect(() => validateContent(sampleWith({ [EPILOGUE]: spends, [CITY_END]: onlyStarter("") }))).toThrow(STOP);
-  });
-});
-
 describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
   it("stops a choice point whose only free choice is a then: move (it greys when no way home gets back in time)", () => {
     const TOWER_FILE = "cities/mihon/smp_mihon_clock_tower.ink";
@@ -149,8 +146,8 @@ describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
   });
 });
 
-describe("a question's reveal on its battle's landmark photo (reveal:, 2026-11-11)", () => {
-  /** The clock tower's place file, with the main battle's and the finale's quiz blocks. */
+describe("a question's reveal on its quiz scene's landmark photo (reveal:, 2026-11-11; docs/17 stage 2c-2)", () => {
+  /** The clock tower's place file, with the landmark's quiz scene's and the finale's scene's quiz blocks. */
   const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
   /** The question's quiz block with this `reveal:` line first (an existing one replaced). */
   const withReveal = (questionId: string, reveal: string) => (text: string) => {
@@ -161,10 +158,10 @@ describe("a question's reveal on its battle's landmark photo (reveal:, 2026-11-1
     return `${text.slice(0, start)}reveal: ${reveal}\n${body}${text.slice(end)}`;
   };
 
-  it("stops one on a city finale's question (no landmark photo) and one outside the photo, naming the file", () => {
+  it("stops one on a city finale's question without its photo (the finale's scene is no landmark's) and one outside the photo, naming the file", () => {
     expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_finale_q1", "0.1 0.1 0.2 0.2") })))
-      .toThrow(/写真の種明かし（reveal:）は、対決の観光地の写真に重ねて出します：.*smp_mihon_clock_tower\.ink のクイズの欄（クイズ smp_mihon_finale_quiz） の問い smp_mihon_finale_q1 は都市フィナーレの問い/u);
+      .toThrow(/場面のクイズの写真の種明かしは、範囲（reveal:）と写真（reveal_photo:）を一緒に書きます：.*smp_mihon_clock_tower\.ink のクイズの欄（場面 smp_mihon_finale_battle） の問い smp_mihon_finale_q1/u);
     expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_clock_tower_q3", "0.5 0.5 0.6 0.2") })))
-      .toThrow(/smp_mihon_clock_tower\.ink のクイズの欄（クイズ smp_mihon_main_clock_tower_quiz）[\s\S]*写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています/u);
+      .toThrow(/smp_mihon_clock_tower\.ink のクイズの欄（場面 smp_mihon_main_clock_tower_battle）[\s\S]*写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています/u);
   });
 });

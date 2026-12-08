@@ -52,7 +52,9 @@ describe("response profile cross-file validation", () => {
     expect(source).toMatch(/# background:[^\n]*\n/);
     await writeFile(file, source.replace(/(# background:[^\n]*\n)/, "$1~ temp forbidden_roll = RANDOM(1, 2)\n"));
     await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*RANDOM/);
-  }, 30_000);
+    // The dates' check comes after the walk of every scene; since docs/17 stage 2 the quiz scenes (the old battles, walked after
+    // it) are walked there too, so the build reaches it later (about 20 s alone, more beside other builds).
+  }, 60_000);
 
   // AGENTS.md 「恋愛」: a confession's result never comes by chance; its file is checked as every date's (2026-11-30).
   it("rejects a shuffle in a confession's Ink script", async () => {
@@ -62,7 +64,7 @@ describe("response profile cross-file validation", () => {
     expect(source).toMatch(/# background:[^\n]*\n/);
     await writeFile(file, source.replace(/(# background:[^\n]*\n)/, "$1{~今日は|今夜は}\n"));
     await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*shuffle/);
-  }, 30_000);
+  }, 60_000);
 
   // 2026-11-15: a relationship repair's kind, repetition, choices and effects are its writer's; a repair that cannot
   // repeat is a warning, and only an ordinary date marked as one stops (counted twice).

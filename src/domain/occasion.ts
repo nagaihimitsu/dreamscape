@@ -361,6 +361,19 @@ function landmarkAt(state: Readonly<GameState>, placeId: string): string | undef
 }
 
 /**
+ * The fare home a then: <scene> keeps back (2.3, 4.1; the then: epilogue's before docs/17 stage 2c-3b): a trip whose move has not
+ * run is dropped, so the party stays where it is; the cheapest way home from there that arrives in time, at the minute the occasion
+ * settles ("none": no way home from there; "late": none arrives in time). Else today's fare home.
+ */
+function stayReturnFare(state: Readonly<GameState>): number | "none" | "late" {
+  const occasion = state.occasion;
+  if (!occasion?.trip || occasion.ran.includes("move")) return state.travel.returnReserve;
+  const homes = getTravelHomeRoutes(state as GameState, state.travel.currentPlaceId);
+  if (!homes.length) return "none";
+  return cheapestOnTimeFare(homes, state.travel.activeEvent?.endMinute ?? state.travel.minute) ?? "late";
+}
+
+/**
  * The time of a `# then: move` (4.2: the same commitment as a map departure): it leaves as this occasion settles. A main part there
  * opens when it passes the map's check (planTravelEvent: arrival before the day's end, the place's and the event's windows, closed
  * weekdays, the way home within the day; the event's time as the map reads it, a retry's included); when it cannot open now, the
@@ -394,8 +407,11 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
 export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
   const then = state.occasion?.then;
   if (!then) return undefined;
-  // A then: <scene> (docs/17 stage 2b) plays here: today's fare home, and what that scene pays when it is done.
-  if ("scene" in then) return { money: state.travel.returnReserve + Math.max(0, -(sceneById(then.scene)?.done.money ?? 0)) };
+  // A then: <scene> (docs/17 stage 2b) plays where the party is: the fare home from there, and what that scene pays when it is done.
+  if ("scene" in then) {
+    const fare = stayReturnFare(state);
+    return { money: (typeof fare === "number" ? fare : state.travel.returnReserve) + Math.max(0, -(sceneById(then.scene)?.done.money ?? 0)) };
+  }
   const timing = moveTiming(state, then.move, { mode: then.modeId, cost: 0, minutes: then.minutes }, then.eventId);
   const payments = then.eventId ? mainPartPayments(state, then.eventId) : { money: 0 };
   return { money: ("fare" in timing ? timing.fare : state.travel.returnReserve) + payments.money };
@@ -416,13 +432,18 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   const kept = tourKeepBack(state);
   const running = runningMainPayment(state);
   const paying = spend.money + running.money + kept.money;
-  // A then: <scene> (docs/17 stage 2b): no move; that scene's own # on_done: that spends must be payable after this one's, the fare
-  // home kept back. (The build checks it is a scene of this city without # at:.)
+  // A then: <scene> (docs/17 stage 2b): no move (a trip's move not made yet is dropped: stayReturnFare); that scene's own # on_done:
+  // that spends must be payable after this one's, the fare home from where the party stays kept back, and today's until it runs.
+  // (The build checks it is a scene of this city without # at:.)
   if ("scene" in then) {
     const next = sceneWithoutMoment(then.scene);
     if (!next) return { ok: "still" };
     const money = Math.max(0, -(next.done.money ?? 0));
-    if (state.travelBudget - paying < state.travel.returnReserve + money) return { ok: false, reason: t("この先の場面での支払いや帰りのための旅行予算が足りません。") };
+    const reserve = stayReturnFare(state);
+    if (reserve === "none") return { ok: false, reason: t("ここからホテルへ帰る経路がありません。") };
+    if (reserve === "late") return { ok: false, reason: reasonJa.time };
+    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money))
+      return { ok: false, reason: t("この先の場面での支払いや帰りのための旅行予算が足りません。") };
     return { ok: true, plan: { scene: next.id, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;
@@ -455,9 +476,14 @@ export function commitThen(state: GameState, then: SceneThen, sceneId: string, s
 function runThen(state: GameState, nextRoll: () => number): GameState {
   const then = state.occasion!.then!;
   const closed = closeOccasion(state);
-  // A then: <scene> (docs/17 stage 2b): that scene's occasion opens here (its # at: scene scenes around it).
-  if ("scene" in then) return advanceOccasion(withOccasion(closed, { kind: "scene", cityId: closed.currentCityId, sceneId: then.scene, eventId: null,
-    landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
+  // A then: <scene> (docs/17 stage 2b): that scene's occasion opens here (its # at: scene scenes around it). A trip's move still to
+  // make is dropped (4.1): the fare home is kept back from where the party is.
+  if ("scene" in then) {
+    const reserve = stayReturnFare(state);
+    const stayed = typeof reserve === "number" ? { ...closed, travel: { ...closed.travel, returnReserve: reserve } } : closed;
+    return advanceOccasion(withOccasion(stayed, { kind: "scene", cityId: closed.currentCityId, sceneId: then.scene, eventId: null,
+      landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
+  }
   const cityId = closed.currentCityId;
   const arrival = closed.travel.minute + then.minutes;
   // The fare home kept back as planThen planned it (the cheapest way home in time after the main part there, or on arriving).

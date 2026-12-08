@@ -69,8 +69,9 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
     expect(Object.keys(joinEntry(kind, "x", { nameJa: "名", cityId: "cairo" }, { id: "x", nameEn: "Name" }, "here")))
       .toEqual(["id", "cityId", "nameJa", "nameEn"]);
     expect(() => joinEntry(kind, "x", { nameJa: "名" }, { id: "x", nameJa: "別" }, "here")).toThrow("両方に書いてあります");
-    // A battle's landmark is null when the block leaves it out (a city finale).
-    expect(joinEntry(registrationKind("battle")!, "f", { titleJa: "終" }, undefined, "here")).toMatchObject({ id: "f", landmarkId: null });
+    // An episode's landmark is null when the block leaves it out (a city finale, which names its scene; docs/17 stage 2c-3a).
+    expect(joinEntry(registrationKind("episode")!, "f", { kind: "city_finale", sceneId: "f_scene" }, undefined, "here"))
+      .toMatchObject({ id: "f", landmarkId: null, requiredEpisodeIds: [], sceneId: "f_scene" });
   });
 
   it("writes an entry as a block that reads back into it, the rest for the data file", () => {

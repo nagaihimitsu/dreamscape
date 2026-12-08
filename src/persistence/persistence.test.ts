@@ -220,16 +220,16 @@ describe("local save persistence", () => {
   });
 });
 
-describe("save format v32 (docs/07: one format per version, no migration)", () => {
+describe("save format v38 (docs/07: one format per version, no migration)", () => {
   // A save as v13 wrote it: the same shape plus the completedChapters record v14 removed.
   const v13Save = () => JSON.stringify({ ...createGame(), schemaVersion: 13, completedChapters: ["milano"] });
 
   it("is the version every new game is written in", () => {
-    expect(SUPPORTED_SAVE_VERSION).toBe(32);
-    expect(createGame().schemaVersion).toBe(32);
+    expect(SUPPORTED_SAVE_VERSION).toBe(38);
+    expect(createGame().schemaVersion).toBe(38);
   });
 
-  it("round-trips a v32 save with a date in progress", () => {
+  it("round-trips a v38 save with a date in progress", () => {
     const storage = new MemoryStorage();
     const state = startDate(seedCurrentFreeTime(createGame("旅人", "小春")), "milano_cafe_01");
     expect(state.activeDate).not.toBeNull();
@@ -277,11 +277,12 @@ describe("save format v32 (docs/07: one format per version, no migration)", () =
       }
       return state;
     };
-    // Milan cleared; the Duomo's string put off, then taken (seen once, completed), the pick given at the Castello
-    // (its use names the encounter and option), and tram rides counted.
-    let state = play(play(play(completedCity("milano"), "duomo_string", "leave"), "duomo_string", "case"), "castello_pick", "give");
-    expect(state.seenSceneIds).toEqual(["duomo_string", "castello_pick"]);
-    expect(state.doneSceneIds).toEqual(["duomo_string", "castello_pick"]);
+    // Milan from its start (each landmark's quiz is a scene, seen and done before the scenes after it: docs/17 stage 2c-2); the
+    // Duomo's string put off, then taken (seen once, completed), the pick given at the Castello (its use names the encounter and
+    // option), and tram rides counted.
+    let state = play(play(play(cityStart("milano"), "duomo_string", "leave"), "duomo_string", "case"), "castello_pick", "give");
+    expect(state.seenSceneIds).toEqual(["milano_duomo_01", "duomo_string", "milano_castello_01", "castello_pick"]);
+    expect(state.doneSceneIds).toEqual(["milano_duomo_01", "duomo_string", "milano_castello_01", "castello_pick"]);
     expect(state.itemUses).toEqual({ blue_pick: { sceneId: "castello_pick", optionId: "give" } });
     state = { ...state, travel: { ...state.travel, rideCounts: { tram: 2 } } };
     const storage = new MemoryStorage();
@@ -337,7 +338,7 @@ describe("save format v32 (docs/07: one format per version, no migration)", () =
       .toThrow(zodIssues({ code: "unrecognized_keys", path: ["occasion"], keys: ["detour"] }));
   });
 
-  it("saves and resumes the sample tower's encounters before and after its main part when the event, battle and encounter match", () => {
+  it("saves and resumes the sample tower's encounters before and after its main part when the event, quiz scene and encounter match", () => {
     const resumed = (state: GameState) => {
       const storage = new MemoryStorage();
       expect(saveGame(storage, state).ok).toBe(true);
@@ -350,12 +351,12 @@ describe("save format v32 (docs/07: one format per version, no migration)", () =
     const with_ = (state: GameState, fields: object) => ({ ...state, occasion: { ...state.occasion!, ...fields } });
     // Another event than the running one (the travel record refuses it first), a step not of this visit, another landmark.
     expect(() => validateGameState(with_(stall, { eventId: "smp_mihon_special_b_market" }))).toThrow("旅行の時間枠と進行中の場面が一致しません。");
-    expect(() => validateGameState(with_(stall, { at: "main:battle" }))).toThrow("場面の時点の記録が一致しません。");
+    expect(() => validateGameState(with_(stall, { at: "main:scene" }))).toThrow("場面の時点の記録が一致しません。");
     expect(() => validateGameState(with_(stall, { ran: ["date"] }))).toThrow(/一致しません。/u);
-    // After the main part (priority +1): the tower battle played, this encounter the occasion's step.
+    // After the main part (priority +1): the tower's quiz scene played, this encounter the occasion's step.
     const gift = meetScene(finishStall(stall), "smp_mihon_bookmark_gift");
     expect(gift.occasion).toMatchObject({ at: "smp_mihon_bookmark_gift" });
-    expect(gift.occasion?.ran).toContain("battle");
+    expect(gift.occasion?.ran).toContain("scene");
     resumed(gift);
     expect(() => validateGameState(with_(gift, { started: ["smp_mihon_bookmark_stall"] }))).toThrow("場面の時点の記録が一致しません。");
     expect(() => validateGameState(with_(gift, { at: "smp_mihon_bookmark_stall" }))).toThrow("場面の時点の記録が一致しません。");
@@ -477,7 +478,7 @@ describe("save format v32 (docs/07: one format per version, no migration)", () =
     expect(backups.map(([, value]) => value)).toEqual([raw]);
   });
 
-  it("reports a v14 to v29 save of any journey as an identified old version and keeps it byte-identical", () => {
+  it("reports a v14 to v37 save of any journey as an identified old version and keeps it byte-identical", () => {
     // v15 switched the Golden Triangle's in-city transport (modes, routes, the Agra inn); v16 is the unified events' stage 3
     // (place files, tag effects, the dates' Ink turn); v17 is stage 5 (a battle as one flow: its Ink turns and the choices it
     // applied); v18 is the tour (its records filled, Fatehpur Sikri reached only on a tour); v19 is one battle form only (the
@@ -487,14 +488,19 @@ describe("save format v32 (docs/07: one format per version, no migration)", () =
     // v26 has no English level and no English note's records (docs/16 stage 4b); v27 names a scene by its knot's name (docs/16
     // stage 4c-3: the album's and a running encounter's address); v28 has no catalog encounter (its quiz, lottery and rewards;
     // docs/17 stage 1); v29 names a scene's records as scenes (activeScene, seenSceneIds, doneSceneIds; docs/17 stage 1-2b);
-    // v30 has no arrival or tour leg of their own (the city-name logo is the arrival's moment's mark; docs/17 stage 1-3):
-    // a v14 to v29 save of every journey is old now (not migrated).
+    // v30 has no arrival or tour leg of their own (the city-name logo is the arrival's moment's mark; docs/17 stage 1-3); v31 to
+    // v38 are docs/17 stage 2 (a scene's quizzes, counts and then: <scene>, the 話, the moment quizzes as scenes, the landmarks'
+    // quizzes and the finale as scenes, the epilogue as a scene, no battle kind or quiz records):
+    // a v14 to v37 save of every journey is old now (not migrated).
     for (const [journeyId, version] of [["milano", 14], ["golden_triangle", 14], ["milano", 15], ["golden_triangle", 15],
       ["milano", 16], ["golden_triangle", 16], ["milano", 17], ["golden_triangle", 17], ["milano", 18], ["golden_triangle", 18],
       ["milano", 19], ["golden_triangle", 19], ["milano", 20], ["golden_triangle", 20], ["milano", 21], ["golden_triangle", 21],
       ["milano", 22], ["golden_triangle", 22], ["milano", 23], ["golden_triangle", 23], ["milano", 24], ["golden_triangle", 24],
       ["milano", 25], ["golden_triangle", 25], ["milano", 26], ["golden_triangle", 26], ["milano", 27], ["golden_triangle", 27],
-      ["milano", 28], ["golden_triangle", 28], ["milano", 29], ["golden_triangle", 29]] as const) {
+      ["milano", 28], ["golden_triangle", 28], ["milano", 29], ["golden_triangle", 29], ["milano", 30], ["golden_triangle", 30],
+      ["milano", 31], ["golden_triangle", 31], ["milano", 32], ["golden_triangle", 32], ["milano", 33], ["golden_triangle", 33],
+      ["milano", 34], ["golden_triangle", 34], ["milano", 35], ["golden_triangle", 35], ["milano", 36], ["golden_triangle", 36],
+      ["milano", 37], ["golden_triangle", 37]] as const) {
       const storage = new MemoryStorage();
       const raw = JSON.stringify({ ...createGame(undefined, undefined, { journeyId }), schemaVersion: version });
       storage.setItem(SAVE_KEY, raw);

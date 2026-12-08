@@ -157,8 +157,9 @@ describe("authored Golden Triangle journey", () => {
         expect(startDate(state, date.id)).toBe(state);
       }
       const finale = episodes.find((episode) => episode.cityId === cityId && episode.kind === "city_finale")!;
-      // A spent budget must not be reset to the initial grant at the next city.
-      state = validateGameState({ ...state, travelBudget: state.travelBudget - 111 });
+      // A spent budget must not be reset to the initial grant at the next city. (Set in memory as a new revision, as Debug
+      // replaces a state: the save below refuses a changed state of the saved revision as another tab's.)
+      state = validateGameState({ ...state, revision: state.revision + 1, travelBudget: state.travelBudget - 111 });
       // The finale (a scene) leads on to the city's epilogue; the journey stays in the city, which the epilogue's end clears.
       state = checkpoint(playFinale(checkpoint(state), finale.id, { answer: wrongAnswer, after: (next) => checkpoint(next) }));
       expect(state.doneSceneIds).toContain(finale.sceneId);

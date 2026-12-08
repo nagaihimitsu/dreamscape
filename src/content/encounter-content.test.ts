@@ -20,12 +20,13 @@ describe("encounter build integration", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow("encounter item blue_pick: Missing public file: assets/items/missing.svg（journeys/milano/content/photos/items/missing.svg、その都市だけの写真なら journeys/milano/content/cities/<都市>/photos/items/missing.svg に置いてください）");
   }, 120000);
 
-  it("rejects item queries in existing stories which do not receive inventory", async () => {
-    // The cafe date's place file (the query lands in its last knot, the Starbucks date); a place file's scenes read items
-    // with cond("item …").
+  it("rejects the item reader in a place file: its scenes read items with cond(\"item …\")", async () => {
+    // The cafe date's place file (the query lands in its last knot, the Starbucks date). Since docs/17 stage 1-1 every scene is a
+    // knot of a place file, and none receives the inventory through the item reader.
     const file = path.join(fixture, storySourceFile("places/milano_roastery"));
     const source = await readFile(file, "utf8");
     await writeFile(file, `${source}\n{has_item_status("blue_pick", "gifted"): 持っています}\n`);
-    await expect(buildContent(fixture, false)).rejects.toThrow("Item references are only supported in encounters: places/milano_roastery");
+    await expect(buildContent(fixture, false)).rejects.toThrow(
+      'A place file reads an item with cond("item <ID> held") (its condition), not with the item reader: places/milano_roastery');
   }, 120000);
 });

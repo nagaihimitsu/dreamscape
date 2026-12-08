@@ -35,8 +35,8 @@
 | `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・観光地のクイズの場面・都市フィナーレのクイズの場面（フィナーレのエピソードの `scene:`。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
-| `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
-| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい） | `Unknown scene knot: smp_mihon_epilogue` |
+| `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower_battle …: smp_mihon_clock_keeper` |
+| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア）と、それを開くフィナーレの次の朝の場面（宿の `+2`、`# then: smp_mihon_epilogue`。見本の街のフィナーレの場面は頭に `then:` を書かないので、エピローグを始める必須の道）。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい | `No way to clear city mihon: no scene clears it` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
 | `cities/mihon/photos/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
@@ -92,7 +92,7 @@
 - 移動（`at: trip rental_bicycle from mihon_hotel`）：宿から初めて貸し自転車で出るとき、宿を出る前に（借りた後、先にほかの場所から乗ったときは、もう出ない）。
 - 宿（`at: hotel mihon_hotel`）：鐘を聞いた日の眠る前（`-1`）と、時計塔へまだ行っていない朝（`+1`）。
 - エピローグの前（`at: scene smp_mihon_epilogue`）：デートで「もう少し持っていたい」と答えたしおりを、街を出る前に渡すか（`-2`。設計の「街を出る前の砂時計」を見本のしおりで書いたもの）と、露店のリリの見送り（`-1`）。
-- 都市の終わり（`cities/mihon/smp_mihon_city_end.ink`。設計 3.9 の (d)）：フィナーレの前の砂糖菓子（`# on_done: money -20`）、フィナーレの後の広場（「今日は、ここまでにしよう」の `then: smp_mihon_epilogue`）、「もう少し、歩こう」を選んだ人の受け皿の翌朝（宿の `+2`、`then: smp_mihon_epilogue`）。見本の街のフィナーレの場面は頭に `then:` を書かないので、フィナーレの後は街歩きに戻り、エピローグはこの2つの `then:` から開きます（ほかの旅行編は、フィナーレの場面の頭の `# then:` ですぐに開きます。2026-12-09）。
+- 都市の終わり（`cities/mihon/smp_mihon_city_end.ink`。設計 3.9 の (d)）：フィナーレの前の砂糖菓子（`# on_done: money -20`）と、フィナーレの後の広場（「今日は、ここまでにしよう」の `then: smp_mihon_epilogue`）。見本の街のフィナーレの場面は頭に `then:` を書かないので、フィナーレの後は街歩きに戻り、エピローグはこの広場の `then:` と、必須の宿の場所のファイルの翌朝の場面（宿の `+2`、`then: smp_mihon_epilogue`。「もう少し、歩こう」を選んだ人の受け皿）から開きます。この部分を外すと、翌朝の場面だけから開きます（ほかの旅行編は、フィナーレの場面の頭の `# then:` ですぐに開きます。2026-12-09）。
 
 - ファイル：`cities/mihon/smp_mihon_city_end.ink`
 - 項目のID：`smp_mihon_date_bench_painter`、`smp_mihon_hotel_bell_night`、`smp_mihon_hotel_morning`（場所のファイルからは、その knot と、その ID を書いた行を消す。エピローグの前の2つの場面は「道中交流・会話と品物」の、移動の場面は「乗り物（貸し自転車）」の項目のIDにあり、それぞれの部分と一緒に外れる）

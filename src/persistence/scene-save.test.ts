@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDebugState, type DebugSettings } from "../dev/debug-state";
+import { createDebugState, openDebugScene, type DebugSettings } from "../dev/debug-state";
 import { advanceScene, chooseScene } from "../domain/scene";
 import { setNames, startDate } from "../domain/game";
 import { getTourismAvailability } from "../domain/tourism";
@@ -38,5 +38,24 @@ describe("encounter save protection", () => {
     expect(getTourismAvailability(state, "galleria_vittorio_emanuele_ii").available).toBe(false);
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     expect(setNames(state, "name", "name")).toBe(state);
+  });
+});
+
+describe("Debug's 場面の確認 of a scene the cleared city has played (openDebugScene)", () => {
+  it("opens it from the city's start with episodes finished, and shows those settings", () => {
+    // The castle's pick talk comes after its landmark's quiz scene, which Debug's cleared city plays (docs/17 stage 2c-2).
+    const chosen: DebugSettings = { ...initial, id: "castello_pick" };
+    expect(() => createDebugState(chosen)).toThrow();
+    const opened = openDebugScene(chosen);
+    expect(opened.state.activeScene?.sceneId).toBe("castello_pick");
+    expect(opened.settings).toMatchObject({ id: "castello_pick", progress: "initial" });
+    const storage = new MemoryStorage();
+    expect(saveGame(storage, opened.state).ok).toBe(true);
+  });
+
+  it("opens a scene that starts as chosen with the chosen settings", () => {
+    const opened = openDebugScene(initial);
+    expect(opened.settings).toBe(initial);
+    expect(opened.state.activeScene?.sceneId).toBe("galleria_fortune");
   });
 });

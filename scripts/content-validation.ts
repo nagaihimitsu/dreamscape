@@ -891,7 +891,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // A journey's scene shares each city's moments (scenesByCity); its own warnings come once.
   sceneNotes.push(...uniqueNotes(momentWarnings(scenesByCity(placeEntries, journeyCityIds), { landmarksAt: (placeId) => [...new Set(landmarksAtPlace(placeId))],
     datesAt: (placeId) => datesAtPlace(placeId).map((event) => event.id),
-    finaleAt: (placeId) => journey.episodes.find((episode) => episode.kind === "city_finale" && finalesAtPlace(placeId).some((event) => event.id === episode.id))?.cityId,
+    finaleAt: (placeId) => journey.episodes.find((episode) => episode.kind === "city_finale" && finalesAtPlace(placeId).some((event) => event.id === episode.id))?.sceneId,
     finaleScene: (sceneId) => journey.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === sceneId),
     clearScene: (sceneId) => placeEntries.some((scene) => scene.id === sceneId && scene.done.clear) })));
   // The order of each landmark's main parts (3.9 (b)): each part it has, once.

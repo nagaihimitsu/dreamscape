@@ -203,32 +203,36 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(carried(held))).toEqual([]);
     // No scene of old gives it: never held.
     expect(progressionErrors(carried(held, { sceneItems: [] }))[0]).toMatch(/^No way to clear city town: /);
-    // Given only by old's epilogue, which old (no finale) never reaches; by a battle of old that is never played; by a quiz scene of no landmark's.
-    expect(progressionErrors(carried(held, { sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })] }))).toHaveLength(1);
-    expect(progressionErrors(carried(held, { sceneItems: [scene("bt_never", "old", ["memo"], { main: { battle: "bt_never" } })] }))).toHaveLength(1);
+    // Given only by old's epilogue (a scene that clears old; docs/17 stage 2c-3b), which old (no finale) never reaches; by the quiz scene of
+    // an old landmark that is never played (no map event shows it; docs/17 stage 2c-2).
+    expect(progressionErrors(carried(held, { sceneItems: [scene("old_epilogue", "old", ["memo"], {})], clearSceneIds: ["old_epilogue"] }))).toHaveLength(1);
+    const neverPlayed = town().landmarks.concat({ id: "lm_never", cityId: "old", sceneId: "bt_never" });
+    expect(progressionErrors(carried(held, { sceneItems: [scene("bt_never", "old", ["memo"], {})], landmarks: neverPlayed }))).toHaveLength(1);
   });
 
   it("7: holds a scene's item back until its main part or its moment comes", () => {
+    // The city's epilogue is the scene "epilogue" (it clears town; docs/17 stage 2c-3b).
     const keyFrom = (where: Pick<Scene, "main" | "at">, sceneId = "giver") =>
-      progressionErrors(town({ when: keyHeld }, { encounters: [], sceneItems: [scene(sceneId, "town", ["key"], where)] }));
-    // A landmark's quiz scene gives once it is played.
+      progressionErrors(town({ when: keyHeld }, { encounters: [], sceneItems: [scene(sceneId, "town", ["key"], where)], clearSceneIds: ["epilogue"] }));
+    // A landmark's quiz scene gives once it is played; the finale's quiz scene (docs/17 stage 2c-3a) and the epilogue: never in time.
     expect(keyFrom({}, "sp_b")).toEqual([]);
-    expect(keyFrom({ main: { battle: "bt_fin" } })).toHaveLength(1);
-    expect(keyFrom({ main: { epilogue: "town" } })).toHaveLength(1);
-    // An inserted scene: at a visit whose landmark the city reaches, at the hotel; at the city's own finale, epilogue or departure: never in time.
+    expect(keyFrom({}, "bt_fin")).toHaveLength(1);
+    expect(keyFrom({}, "epilogue")).toHaveLength(1);
+    // An inserted scene: at a visit whose landmark the city reaches, at the hotel; around the city's own finale or epilogue scene
+    // (# at: scene; docs/17 stages 2c-3a, 2c-3b), or at its departure: never in time.
     expect(keyFrom({ at: [{ visit: "lm_a" }] })).toEqual([]);
     expect(keyFrom({ at: [{ visit: "lm_without_event" }] })).toHaveLength(1);
     expect(keyFrom({ at: [{ hotel: "hotel" }] })).toEqual([]);
-    for (const moment of [{ finale: "town" }, { epilogue: "town" }, { depart: "town" }] as Record<string, string>[])
+    for (const moment of [{ scene: "bt_fin" }, { scene: "epilogue" }, { depart: "town" }] as Record<string, string>[])
       expect(keyFrom({ at: [moment] })[0], JSON.stringify(moment)).toMatch(/^No way to clear city town: /);
     // A place's scene runs at its events: the finale's place waits for the finale; the date's place, for the date.
     expect(keyFrom({ at: [{ place: "pf" }] })).toHaveLength(1);
     expect(keyFrom({ at: [{ place: "pd" }] })).toEqual([]);
     // Any of its moments gives it.
-    expect(keyFrom({ at: [{ finale: "town" }, { visit: "lm_a" }] })).toEqual([]);
+    expect(keyFrom({ at: [{ scene: "bt_fin" }, { visit: "lm_a" }] })).toEqual([]);
     // The inserted scene's encounter (same ID) does not give it at any time.
     const insertedEncounter = town({ when: keyHeld }, { encounters: [{ id: "giver", cityId: "town" }],
-      sceneItems: [scene("giver", "town", ["key"], { at: [{ finale: "town" }] })] });
+      sceneItems: [scene("giver", "town", ["key"], { at: [{ scene: "bt_fin" }] })] });
     expect(progressionErrors(insertedEncounter)).toHaveLength(1);
   });
 
@@ -268,10 +272,12 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toEqual([]);
     expect(kinds(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toContain("earlier-item-start");
     expect(kinds(oldGuide([scene("sc_old", "old", ["memo"], {})]))).not.toContain("earlier-item-start");
-    // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity).
+    // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity). The epilogue is a
+    // scene that clears old, opened by the # then: of old's finale scene (docs/17 stage 2c-3b).
     const oldEpilogue = (cityTransition: "manual" | "after_epilogue") => carried(held, {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition }],
-      sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })],
+      sceneItems: [scene("old_epilogue", "old", ["memo"], {})], clearSceneIds: ["old_epilogue"],
+      clearStarters: [...base.clearStarters!, { sceneId: "bt_fin_old", cityId: "old", quizSceneId: "bt_fin_old" }],
       episodes: [...base.episodes, { id: "fin_old", kind: "city_finale", cityId: "old", landmarkId: null, sceneId: "bt_fin_old", requiredEpisodeIds: [] }],
     });
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(progressionErrors(oldEpilogue(cityTransition)), cityTransition).toEqual([]);
@@ -296,12 +302,12 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
   it("reads the scene list content:build makes (sceneItemsOf): main parts and moments", () => {
     const listed = sceneItemsOf([
       { id: "a_arrival", cityId: "old", at: [{ arrive: "old" }], done: { items: ["memo"] }, options: [] },
-      { id: "talk", cityId: "old", at: [{ finale: "old" }], done: {}, options: [{ give: { item: "memo" } }, { use: "letter" }, {}] },
+      { id: "talk", cityId: "old", at: [{ scene: "old_finale" }], done: {}, options: [{ give: { item: "memo" } }, { use: "letter" }, {}] },
       { id: "plain", cityId: "old", at: [{ hotel: "h" }], done: {}, options: [{}] },
     ]);
     expect(listed).toEqual([
       { sceneId: "a_arrival", cityId: "old", gives: ["memo"], spends: [], at: [{ arrive: "old" }] },
-      { sceneId: "talk", cityId: "old", gives: [], spends: ["memo", "letter"], at: [{ finale: "old" }] },
+      { sceneId: "talk", cityId: "old", gives: [], spends: ["memo", "letter"], at: [{ scene: "old_finale" }] },
     ]);
   });
 });

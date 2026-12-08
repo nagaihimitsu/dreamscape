@@ -13,9 +13,10 @@ import {
   cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
-  checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
-  withDebugStage,
+  checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, debugEpisodes, debugFlagIds, withDebugClock, withDebugClues, withDebugEpisodes,
+  withDebugFlags, withDebugMet, withDebugStage,
 } from "./debug-edits";
+import type { Condition } from "../content/condition-schemas";
 
 export type { DebugScene, DebugSettings } from "./debug-query";
 
@@ -257,6 +258,72 @@ export function createDebugState(settings: DebugSettings): GameState {
         throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のツアーではありません。`);
       return tourScene(state, settings.id, settings.step);
     }
+  }
+}
+
+const reaching = new Map<string, DebugSettings>();
+/** The story flags a condition needs set (its own, or each of an `all`'s), which Debug can give a scene's start. */
+function neededFlags(condition: Condition | undefined): string[] {
+  return !condition ? [] : "all" in condition ? condition.all.flatMap(neededFlags) : "flag" in condition ? [condition.flag] : [];
+}
+
+/**
+ * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
+ * already: the Egyptian museum's and Ibn Tulun's), that a cleared city no longer reaches (its `# until:` the city's
+ * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), or that Debug's cleared city has played already (a scene after a
+ * landmark's quiz scene, which the city's walk plays as the map does since docs/17 stage 2c-2: the Sphinx's papyrus shop),
+ * opened from the city's start with the city's episodes finished one by one, as few as let it start (the same way a date
+ * opens before an episode: dateBeforeEpisode). The flags its own `# when:` and its landmark's episode's `when:` need are
+ * given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night sets, also puts Khan
+ * el-Khalili's and the Sphinx's episodes on the map); an episode not on the map then is passed over.
+ * The launch as it is when it starts as it is, or when no number of episodes lets it. 場面の確認 opens a scene that will not
+ * start as chosen with these settings (DebugMode's openScene), and the mini-game room links its uses with them.
+ */
+export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
+  // Keyed by every setting: a scene's own `# when:` may read the relationship, the roll or the flags chosen.
+  const key = JSON.stringify(launch);
+  const known = reaching.get(key);
+  if (known) return known;
+  const starts = (settings: DebugSettings) => {
+    try { createDebugState(settings); return true; } catch { return false; }
+  };
+  const cityId = launch.cityId ?? defaultDebugCityId;
+  const offered = debugFlagIds(cityId);
+  const landmarkId = landmarkOfScene(launch.id);
+  const visit = landmarkId ? episodes.find((episode) => episode.landmarkId === landmarkId) : undefined;
+  const flags = [...new Set([...launch.flags ?? [], ...neededFlags(scenes.find((scene) => scene.id === launch.id)?.when), ...neededFlags(visit?.when)])]
+    .filter((id) => offered.includes(id));
+  const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, cityId, progress: "initial", episodes: [...ids], ...(flags.length ? { flags } : {}) });
+  const finishes = (ids: readonly string[]) => {
+    try { withDebugEpisodes(debugCityState(cityId, "initial"), ids); return true; } catch { return false; }
+  };
+  let found = launch;
+  if (!starts(launch)) {
+    let chosen: string[] = [];
+    for (const id of [...debugEpisodes(cityId).map((episode) => episode.id), null]) {
+      const attempt = initial(chosen);
+      if (starts(attempt)) { found = attempt; break; }
+      if (id !== null && finishes([...chosen, id])) chosen = [...chosen, id];
+    }
+  }
+  reaching.set(key, found);
+  return found;
+}
+
+/**
+ * 場面の確認's scene for `settings` and the settings it opened with: an encounter (scene=encounter) that the city cleared
+ * (progress=completed) will not start, because Debug's cleared city has played it already or no longer reaches it, opens as
+ * debugSettingsToReach finds it (from the city's start, with its episodes finished one by one; 2026-12-08, the scenes after
+ * a landmark's quiz scene since docs/17 stage 2c-2: Cairo's papyrus shop). Any other refusal is thrown as it is.
+ */
+export function openDebugScene(settings: DebugSettings): { settings: DebugSettings; state: GameState } {
+  try {
+    return { settings, state: createDebugState(settings) };
+  } catch (error) {
+    if (settings.scene !== "encounter" || settings.progress !== "completed") throw error;
+    const reached = debugSettingsToReach(settings);
+    if (reached === settings) throw error;
+    return { settings: reached, state: createDebugState(reached) };
   }
 }
 

@@ -16,6 +16,8 @@ import { zodIssues } from "../fixtures/zod-issues";
 
 const STALL = "smp_mihon_bookmark_stall";
 const GIFT = "smp_mihon_bookmark_gift";
+/** The clock tower's quiz scene (docs/17 stage 2c-2: a scene, recorded as seen and done like the others): the gift follows it in the visit. */
+const TOWER_QUIZ = "smp_mihon_main_clock_tower_battle";
 const BOOKMARK = "smp_mihon_three_bookmark";
 
 function saved(state: GameState): GameState {
@@ -77,9 +79,9 @@ describe("condition records of the sample journey's encounters (seenSceneIds, it
     // Completed later: still seen once; the bookmark is received (receiving writes no use).
     state = saved(finish(choose(state, STALL, "drawn")));
     expect(records(state)).toEqual({ seenSceneIds: [STALL], doneSceneIds: [STALL], inventory: { [BOOKMARK]: "held" }, itemUses: {} });
-    // The gift put off: seen, the bookmark kept.
+    // The gift put off: seen, the bookmark kept. (Its visit played the tower's quiz scene before it: seen and done once.)
     state = saved(finish(choose(state, GIFT, "later")));
-    expect(records(state)).toEqual({ seenSceneIds: [STALL, GIFT], doneSceneIds: [STALL], inventory: { [BOOKMARK]: "held" }, itemUses: {} });
+    expect(records(state)).toEqual({ seenSceneIds: [STALL, TOWER_QUIZ, GIFT], doneSceneIds: [STALL, TOWER_QUIZ], inventory: { [BOOKMARK]: "held" }, itemUses: {} });
 
     // Choosing to tuck it into her guidebook gives it away: the status and the option are written at the same moment,
     // before the scene ends (a save in between keeps both).
@@ -87,9 +89,9 @@ describe("condition records of the sample journey's encounters (seenSceneIds, it
     expect(chosen.activeScene).toMatchObject({ sceneId: GIFT, chosen: [{ optionId: "guidebook" }] });
     expect(chosen.inventory).toEqual({ [BOOKMARK]: "gifted" });
     expect(chosen.itemUses).toEqual({ [BOOKMARK]: { sceneId: GIFT, optionId: "guidebook" } });
-    expect(chosen.seenSceneIds).toEqual([STALL, GIFT]);
+    expect(chosen.seenSceneIds).toEqual([STALL, TOWER_QUIZ, GIFT]);
     const done = saved(finish(chosen));
-    expect(records(done)).toEqual({ seenSceneIds: [STALL, GIFT], doneSceneIds: [STALL, GIFT],
+    expect(records(done)).toEqual({ seenSceneIds: [STALL, TOWER_QUIZ, GIFT], doneSceneIds: [STALL, TOWER_QUIZ, GIFT],
       inventory: { [BOOKMARK]: "gifted" }, itemUses: { [BOOKMARK]: { sceneId: GIFT, optionId: "guidebook" } } });
   });
 
@@ -98,15 +100,16 @@ describe("condition records of the sample journey's encounters (seenSceneIds, it
     const chosen = choose(state, GIFT, "give");
     state = finish(chosen);
     expect(state.itemUses).toEqual({ [BOOKMARK]: { sceneId: GIFT, optionId: "give" } });
+    expect(state.seenSceneIds).toEqual([STALL, TOWER_QUIZ, GIFT]);
     const seen = (seenSceneIds: string[]) => ({ ...state, seenSceneIds });
     const uses = (itemUses: GameState["itemUses"]) => ({ ...state, itemUses });
     const seenMessage = "場面を見た記録が一致しません。";
     const usesMessage = "品物を渡した・使った記録が一致しません。";
     // Seen: a completed encounter missing, an unknown one, one of a city the journey has not completed.
-    expect(() => validateGameState(seen([STALL]))).toThrow(seenMessage);
-    expect(() => validateGameState(seen([STALL, GIFT, "smp_mihon_no_such_encounter"]))).toThrow(seenMessage);
-    expect(() => validateGameState(seen([STALL, GIFT, "duomo_string"]))).toThrow(seenMessage);
-    expect(() => validateGameState(seen([STALL, GIFT, GIFT]))).toThrow(zodIssues({ code: "custom", path: ["seenSceneIds"] }));
+    expect(() => validateGameState(seen([STALL, TOWER_QUIZ]))).toThrow(seenMessage);
+    expect(() => validateGameState(seen([STALL, TOWER_QUIZ, GIFT, "smp_mihon_no_such_encounter"]))).toThrow(seenMessage);
+    expect(() => validateGameState(seen([STALL, TOWER_QUIZ, GIFT, "duomo_string"]))).toThrow(seenMessage);
+    expect(() => validateGameState(seen([STALL, TOWER_QUIZ, GIFT, GIFT]))).toThrow(zodIssues({ code: "custom", path: ["seenSceneIds"] }));
     // Item uses: missing, naming an option that does not give the item, another encounter, an unknown option or encounter,
     // or a use of an item that was not given away.
     expect(() => validateGameState(uses({}))).toThrow(usesMessage);
@@ -123,7 +126,7 @@ describe("condition records of the sample journey's encounters (seenSceneIds, it
     // another choice; stage 3a) or be running with that option: the gift's records removed, the gifted bookmark with its
     // use kept, nothing running.
     expect(state.activeScene).toBeNull();
-    expect(() => validateGameState({ ...state, doneSceneIds: [STALL], seenSceneIds: [STALL] })).toThrow(usesMessage);
+    expect(() => validateGameState({ ...state, doneSceneIds: [STALL, TOWER_QUIZ], seenSceneIds: [STALL, TOWER_QUIZ] })).toThrow(usesMessage);
     // While the gift is running, its record must name the option actually chosen (both options give the bookmark).
     expect(() => validateGameState({ ...chosen, itemUses: { [BOOKMARK]: { sceneId: GIFT, optionId: "guidebook" } } })).toThrow(usesMessage);
     // The gift running with 「また今度」 chosen: a gifted bookmark recorded as given by `give` is not that choice.

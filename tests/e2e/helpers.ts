@@ -1034,6 +1034,6 @@ export async function playUntil(page: Page, done: (state: GameState) => boolean,
 /** No scene is open: the player is back on the travel menu. */
 export function expectNoActiveScene(state: GameState) {
   expect(state).toMatchObject({
-    activeTourism: null, activeDate: null, activeScene: null, activeEpilogue: null, occasion: null,
+    activeTourism: null, activeDate: null, activeScene: null, occasion: null,
   });
 }

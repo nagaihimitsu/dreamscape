@@ -19,8 +19,9 @@ function visit(landmarkId: string): GameState {
 
 describe("automatic place encounters", () => {
   // Milan's encounters met while observing, in a Milan game (other journeys' encounters belong to their own cities; the scenes
-  // before or after a landmark's main part start at those moments).
-  it.each(insertedScenes().filter((event) => event.cityId === "milano" && sceneVisitSlot(event.id) === "observe").map((event) => [event.id, landmarkOfScene(event.id)!]))
+  // before or after a landmark's main part start at those moments; a scene without a moment at a landmark, such as a quiz scene
+  // the visit order or the map starts, the finale or the epilogue, is met at none: docs/17 stage 2).
+  it.each(insertedScenes().filter((event) => event.cityId === "milano" && landmarkOfScene(event.id) && sceneVisitSlot(event.id) === "observe").map((event) => [event.id, landmarkOfScene(event.id)!]))
     ("introduces %s when its location and existing conditions are met", (id, landmarkId) => {
       const state = visit(landmarkId);
       expect(getObservationSceneAvailability(state, id).available).toBe(true);

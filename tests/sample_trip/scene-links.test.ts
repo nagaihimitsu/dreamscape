@@ -43,9 +43,17 @@ const choose = (state: GameState, optionId: string) => {
   const choice = state.activeScene!.frame.choices.find((item) => item.optionId === optionId)!;
   return saved(chooseScene(state, choice.index, state.revision, () => 0));
 };
+/** The clock tower's place scene (`# at: place mihon_clock_tower`, -1): it runs before any scene there, the walk's included. */
+const STALL = "smp_mihon_bookmark_stall";
+/** Depart for the walk from the map; on the first visit to its place, the stall runs first (its 「一枚もらえますか。」), then the walk. */
 const go = (state: GameState) => {
   expect(getTravelEventAvailability(state, WALK, "walk").available).toBe(true);
-  return saved(beginTravelEvent(state, WALK, "walk", state.revision, () => 0));
+  const opened = saved(beginTravelEvent(state, WALK, "walk", state.revision, () => 0));
+  if (opened.activeScene?.sceneId !== STALL) return opened;
+  expect(opened.occasion).toMatchObject({ kind: "scene", sceneId: WALK, at: STALL });
+  const walk = finishRunning(choose(toChoices(opened), "ask"));
+  expect(walk.doneSceneIds).toContain(STALL);
+  return walk;
 };
 
 let start: GameState;

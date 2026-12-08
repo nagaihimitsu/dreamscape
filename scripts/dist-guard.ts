@@ -64,8 +64,8 @@ export const lazyDebugMarkers: readonly DevOnlyMarker[] = [
   { text: "仮の場面の都市なら data=fixture を付けます", source: "src/dev/debug-state.ts" },
   // Debug launch URLs and the shared scene builders.
   { text: "?debug だけで場面の確認を開いてください", source: "src/dev/debug-query.ts" },
-  { text: "到着の会話を完了できませんでした", source: "src/dev/scenario-builders.ts" },
-  { text: "を結果まで進められませんでした", source: "src/dev/scenario-builders.ts" },
+  { text: "観光地の訪問を終えられませんでした", source: "src/dev/scenario-builders.ts" },
+  { text: "時点を止める所まで進められませんでした", source: "src/dev/scenario-builders.ts" },
   // Debug's explanation of an unmet condition.
   { text: "夜（18:00から眠るまで）", source: "src/dev/condition-explain.ts" },
   { text: "制作中の都市ではありません", source: "src/dev/prototype-preview-state.ts" },
