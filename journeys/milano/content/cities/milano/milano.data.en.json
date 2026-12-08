@@ -9878,10 +9878,6 @@
         }
       ]
     },
-    "encounters/catalog.json": {
-      "schemaVersion": 1,
-      "encounters": []
-    },
     "romance/date_catalog.json": {
       "schemaVersion": 1,
       "dates": [

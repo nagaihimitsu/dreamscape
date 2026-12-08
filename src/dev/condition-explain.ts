@@ -2,6 +2,7 @@
 // it is false. The game itself gives no reason text for a condition (hidden values stay hidden).
 import { battles, dates, episodes, getCities, getOutfit, getTour, landmarks, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
+import { insertedSceneTitle } from "../domain/encounter";
 import { transportLabel } from "../content/transport";
 import { isLeaf, leafKind, type Condition, type Leaf } from "../content/condition-schemas";
 import { completedDateCount, meets } from "../domain/conditions";
@@ -30,8 +31,8 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("battlePlayed" in leaf) return `クイズ「${battles.find((item) => item.id === leaf.battlePlayed)?.titleJa ?? leaf.battlePlayed}」を遊んだ`;
   if ("landmarkVisited" in leaf) return `${landmarkName(leaf.landmarkVisited)}を訪れた`;
   if ("guideRead" in leaf) return `${landmarkName(leaf.guideRead)}の案内を最後まで読んだ`;
-  if ("encounterCompleted" in leaf) return `交流「${encounters.encounters.find((item) => item.id === leaf.encounterCompleted)?.titleJa ?? leaf.encounterCompleted}」を終えた`;
-  if ("encounterSeen" in leaf) return `交流「${encounters.encounters.find((item) => item.id === leaf.encounterSeen)?.titleJa ?? leaf.encounterSeen}」を見た`;
+  if ("encounterCompleted" in leaf) return `交流「${insertedSceneTitle(leaf.encounterCompleted)}」を終えた`;
+  if ("encounterSeen" in leaf) return `交流「${insertedSceneTitle(leaf.encounterSeen)}」を見た`;
   if ("datePlayed" in leaf) return `デート「${dates.find((item) => item.id === leaf.datePlayed)?.titleJa ?? leaf.datePlayed}」を遊んだ`;
   if ("epilogueViewed" in leaf) return `${cityName(leaf.epilogueViewed)}のエピローグを読んだ`;
   if ("epilogueStarted" in leaf) return `${cityName(leaf.epilogueStarted)}のエピローグが始まった（読んでいる間も）`;

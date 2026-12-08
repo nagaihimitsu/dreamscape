@@ -56,14 +56,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   "encounters/catalog.json": {
     items: (entry) => [...fields(entry, "city", ["cityId"]),
       ...objectList(entry.linesJa).flatMap((line) => conditionReferences(line.when, "linesJa[].when"))],
-    encounters: (entry) => [
-      ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
-      ...fields(entry, "item", ["completionItemId"]),
-      ...objectList(entry.options).flatMap((option) => fields(option, "item", ["requiresItemId", "consumeItemId", "giftItemId"])),
-    ],
-  },
-  "encounters/entry-rules.json": {
-    entries: (entry) => [...fields(entry, "encounter", ["encounterId"]), ...conditionReferences(entry.when, "when")],
   },
   "learning/local-words.json": { words: (entry) => fields(entry, "city", ["cityId"]) },
   // A 旅の図鑑 term's picture is a tourism photo of its own journey.
@@ -122,7 +114,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["romance/date_catalog.json", "dates", "date"],
   ["romance/date_destinations.json", "destinations", "destination"],
   ["romance/effect_catalog.json", "effects", "effect"],
-  ["encounters/catalog.json", "encounters", "encounter"],
   ["encounters/catalog.json", "items", "item"],
   ["learning/local-words.json", "words", "localWord"],
   ["glossary/terms.json", "terms", "term"],

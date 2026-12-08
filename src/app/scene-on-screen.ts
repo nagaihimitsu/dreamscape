@@ -1,7 +1,7 @@
-import { landmarks, presentation, scenes, storyState, tourismAssets, getCityContent } from "../content";
+import { landmarks, presentation, storyState, tourismAssets, getCityContent } from "../content";
 import { scenePerson } from "../domain/scene-person";
 import { isMomentQuiz } from "../domain/moments";
-import { encounterCityId, getActiveEncounterDefinition } from "../domain/encounter";
+import { activeEncounterScene, encounterCityId, sceneLandmarkId } from "../domain/encounter";
 import { getReadableDocumentIds } from "../domain/tourism";
 import {
   getReasoningContext,
@@ -34,11 +34,12 @@ export type EncounterOnScreen = NonNullable<ReturnType<typeof encounterOnScreen>
 
 function encounterOnScreen(game: GameState | null) {
   const activeEncounter = game?.activeEncounter;
-  const currentEncounter = activeEncounter ? getActiveEncounterDefinition(activeEncounter) : undefined;
+  const currentEncounter = activeEncounter ? activeEncounterScene(activeEncounter) : undefined;
   if (!game || !activeEncounter || !currentEncounter) return undefined;
   // The scene's person with a portrait (# person:): stands opposite the heroine and names the enemy lines.
-  const person = scenePerson(storyState.people, scenes.find((scene) => scene.id === currentEncounter.id)?.people);
-  const landmark = landmarks.find((item) => item.id === currentEncounter.landmarkId);
+  const person = scenePerson(storyState.people, currentEncounter.people);
+  const landmarkId = sceneLandmarkId(currentEncounter);
+  const landmark = landmarks.find((item) => item.id === landmarkId);
   // The place the party is at, as the screens name it (the hotel is 「ホテル」, never its data name).
   const here = getCityContent(encounterCityId(currentEncounter, game)).travel.places.find((place) => place.id === game.travel.currentPlaceId);
   const hereJa = here ? placeDisplayName(game, here) : undefined;

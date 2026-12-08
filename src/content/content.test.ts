@@ -8,7 +8,7 @@ import { buildContent } from "../../scripts/content-pipeline";
 import { MIRROR_DIRECTORY } from "../../scripts/content-layout";
 import { listFiles } from "../../scripts/content-sources";
 import dateData from "./generated/content/romance/date_catalog.json";
-import { normalizeEncounterCatalog } from "./encounter-schemas";
+import { INSERTED_KINDS } from "./scene-schemas";
 import { battleCatalogSchema, citySchema, dateCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
@@ -307,7 +307,6 @@ describe("content build acceptance", () => {
     // output may hold other journeys (the unit tests build it with the sample journey).
     const mirror = async (relative: string) => JSON.parse(await readFile(path.join(fixture, MIRROR_DIRECTORY, relative), "utf8"));
     const dates = dateCatalogSchema.parse(await mirror("romance/date_catalog.json")).dates;
-    const encounterCatalog = normalizeEncounterCatalog(await mirror("encounters/catalog.json"), result.tourism.landmarks);
     const cities = await Promise.all(listFiles(path.join(fixture, MIRROR_DIRECTORY, "cities"))
       .map(async (file) => citySchema.parse(await mirror(`cities/${file}`))));
     const generated = JSON.parse(
@@ -321,7 +320,7 @@ describe("content build acceptance", () => {
       [...new Set([
         ...dates.map((date) => date.storyId),
         ...battleCatalogSchema.parse(await mirror("battles/catalog.json")).battles.map((battle) => battle.storyId),
-        ...encounterCatalog.encounters.map((event) => event.storyId),
+        ...result.scenes.scenes.filter((scene) => INSERTED_KINDS.includes(scene.kind)).map((scene) => scene.story.knot!),
         ...tourismCatalogSchema.parse(await mirror("tourism/catalog.json")).landmarks.flatMap((landmark) => landmark.guideStoryId ? [landmark.guideStoryId] : []),
         ...cities.flatMap((city) => city.arrivalStoryId ? [city.arrivalStoryId] : []),
         ...result.journey.episodes.flatMap((episode) =>

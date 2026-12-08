@@ -43,6 +43,7 @@ import {
   canStillClearCity, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
 } from "../../scripts/progression-check";
 import { encounters } from "../../src/content/encounters";
+import { insertedScenes } from "../../src/domain/encounter";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
@@ -165,7 +166,7 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
 const progressionContent: ProgressionContent = {
-  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
+  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
   roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
   sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   momentQuizIds: scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
@@ -303,7 +304,7 @@ function walk(seed: number, total: number) {
     }
     const met = changed.activeEncounter;
     if (met && met.runId !== previous.activeEncounter?.runId && previous.completedEncounterIds.includes(met.encounterId) &&
-        !encounters.encounters.find((item) => item.id === met.encounterId)?.repeatable)
+        scenes.find((item) => item.id === met.encounterId)?.repeat !== "always")
       fail(step, `a scene run once started again: ${met.encounterId}`);
     // A held item is this city's or carried through the journey from a city it has done (the item design §2.8).
     for (const [itemId, status] of Object.entries(changed.inventory))
@@ -351,7 +352,7 @@ function summary(): string {
     const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
     const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.battleId),
       ...cityIds.flatMap((cityId) => storyBattlesForCity(cityId).map((battle) => battle.battleId))].filter((id) => battles.some((battle) => battle.id === id));
-    const cityEncounters = encounters.encounters.filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
+    const cityEncounters = insertedScenes().filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
     // Moment quizzes (時点のクイズ, # at: depart|epilogue; 2026-11-18): reached or not, counted only (a run may never meet their condition).
     const momentQuizIds = scenes.filter((scene) => scene.cityId !== undefined && cityIds.includes(scene.cityId)).flatMap((scene) => momentQuizBattle(scene) ?? []);
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,

@@ -46,9 +46,6 @@
         "encounters/catalog.json": {
           "$ref": "./encounters-catalog.schema.json"
         },
-        "encounters/entry-rules.json": {
-          "$ref": "./encounters-entry-rules.schema.json"
-        },
         "glossary/terms.json": {
           "$ref": "./glossary-terms.schema.json"
         },

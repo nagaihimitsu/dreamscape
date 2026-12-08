@@ -543,7 +543,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     const merged = absent ? { value: absent, provenance: { files: [], items: {}, keys: {}, values: {} } } : mergeCatalog(rule, sources);
     if (merged && kinds.length && isObject(merged.value) && merged.value.schemaVersion === undefined)
       merged.value = { schemaVersion: defaultSchemaVersion(rule.kind), ...merged.value };
-    // A catalog made of blocks only has its other lists empty (a journey's items without encounters).
+    // A catalog made of blocks only has its other lists empty.
     if (merged && kinds.length && isObject(merged.value))
       for (const [key, value] of Object.entries(absentCatalog(rule.kind) ?? {})) if (!(key in merged.value)) merged.value[key] = value;
     if (merged) catalogs[rule.kind] = merged;

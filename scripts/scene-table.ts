@@ -1,6 +1,4 @@
 import type { Condition } from "../src/content/condition-schemas";
-import type { EncounterDefinition } from "../src/content/encounter-schemas";
-import type { EncounterEntryRule } from "../src/content/encounter-entry-rules";
 import { fnvHash } from "../src/content/fingerprint";
 import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
 import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
@@ -213,21 +211,29 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
 /** The words of a moment, for messages (`visit mihon_clock_tower`, `trip walk to mihon_market`). */
 export const momentText = (moment: SceneAt) => Object.entries(moment).map(([key, value]) => `${key} ${value}`).join(" ");
 
-/** The encounter definition and entry rule the game runs an inserted place scene with (generated catalogs; the runtime's encounter path). */
-export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmarkId: string) => string,
-  landmarksOf: (moment: SceneEntry["at"][number], cityId: string) => readonly string[] = (moment) => ("visit" in moment ? [moment.visit] : [])): { encounter: EncounterDefinition; rule: EncounterEntryRule } {
-  // The definition keeps one landmark (its title's place; the checks of today's catalog read it); the scene table's `at` says where it runs.
-  // A scene at no visit (a date, a finale, the hotel, … stage 4) has none: its title is its own or its city's.
-  // A journey's scene (no city; docs/16 stage 4a-2) runs at the landmarks of every city of its journey: it keeps none.
+/**
+ * What the build's checks read of an inserted scene (the conditions' and the progression's: scripts/condition-validation.ts,
+ * progression-check.ts): its city or journey, the landmark it is drawn at, its story, its choices' items and 「また今度」, the item
+ * its `# on_done: item` gives and whether it repeats. The game reads the scene table itself (src/domain/encounter.ts).
+ */
+export type InsertedSceneSummary = {
+  id: string; cityId?: string; journeyId?: string; landmarkId?: string; storyId: string; repeatable?: boolean; completionItemId?: string;
+  options: { id: string; deferCompletion?: boolean; requiresItemId?: string; giftItemId?: string; consumeItemId?: string }[];
+};
+/** An inserted scene's head tags as the checks read them: its `# priority:` and `# when:`/`# until:`. */
+export type InsertedSceneRule = { encounterId: string; priority?: SceneEntry["priority"]; when?: Condition };
+
+/** An inserted place scene as the build's checks read it (InsertedSceneSummary) and its head tags (InsertedSceneRule). */
+export function insertedSceneSummary(entry: SceneEntry,
+  landmarksOf: (moment: SceneEntry["at"][number], cityId: string) => readonly string[] = (moment) => ("visit" in moment ? [moment.visit] : [])): { encounter: InsertedSceneSummary; rule: InsertedSceneRule } {
+  // The landmark it is drawn at: the first its moments visit (the game's sceneLandmarkId). A scene at no visit (a date, a finale,
+  // the hotel, … stage 4) has none; a journey's scene (no city; docs/16 stage 4a-2) runs at the landmarks of every city of its journey: none.
   const cityId = entry.cityId;
   const landmarkId = cityId === undefined ? undefined : entry.at.flatMap((moment) => landmarksOf(moment, cityId))[0];
-  const title = entry.title ?? (landmarkId ? landmarkName(landmarkId) : entry.id);
   return {
     encounter: {
-      id: entry.id, ...(cityId !== undefined ? { cityId } : { journeyId: entry.journeyId }), ...(landmarkId ? { landmarkId } : {}), titleJa: title, descriptionJa: title,
+      id: entry.id, ...(cityId !== undefined ? { cityId } : { journeyId: entry.journeyId }), ...(landmarkId ? { landmarkId } : {}),
       storyId: entry.story.knot!,
-      // The catalog's item fields mirror the tags for the checks that read today's catalog shape (the progression check's
-      // item sources and spends, the save's item records); the game applies a place scene's effects from the scene table.
       options: entry.options.map((option) => {
         const spent = option.give?.item ?? option.use;
         return { id: option.id, ...(option.later ? { deferCompletion: true } : {}), ...(spent ? { requiresItemId: spent } : {}),
@@ -235,7 +241,7 @@ export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmar
       }),
       ...(entry.done.items?.length === 1 ? { completionItemId: entry.done.items[0] } : {}),
       ...(entry.repeat === "always" ? { repeatable: true } : {}),
-    } as EncounterDefinition,
+    },
     rule: { encounterId: entry.id, priority: entry.priority, ...(entry.when ? { when: entry.when } : {}) },
   };
 }

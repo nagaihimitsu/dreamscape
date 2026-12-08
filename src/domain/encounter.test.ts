@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createGame, validateGameState, type GameState } from "./game";
-import { encounters } from "../content/encounters";
+import { scenes } from "../content";
+import type { SceneEntry } from "../content/scene-schemas";
 import { finishEpisode } from "../dev/scenario-builders";
 import { advanceEncounter, chooseEncounter, finishEncounter, validateEncounterState } from "./encounter";
 import { encounterOffered, meetEncounter } from "../../tests/fixtures/encounter-moment";
@@ -81,13 +82,18 @@ describe("travel encounters (a place file's scene)", () => {
     expect(reloaded.travelBudget).toBe(initial.travelBudget);
     expect(advanceEncounter(reloaded, reloaded.revision)).not.toBe(reloaded);
 
-    const event = encounters.encounters.find((item) => item.id === WISH)!;
-    const original = event.cityId;
+    const list = scenes as SceneEntry[];
+    const index = list.findIndex((item) => item.id === WISH);
+    const original = list[index];
     try {
-      event.cityId = "roma";
-      // A changed definition is not applied to the saved scene.
+      list[index] = { ...original, cityId: "roma" };
+      // A changed scene is not applied to the saved run.
       expect(advanceEncounter(reloaded, reloaded.revision)).toBe(reloaded);
       expect(() => validateEncounterState(reloaded)).toThrow("道中交流の保存状態が一致しません。");
-    } finally { event.cityId = original; }
+      // Nor one whose knots or data changed (its fingerprint).
+      list[index] = { ...original, fingerprint: "changed" };
+      expect(advanceEncounter(reloaded, reloaded.revision)).toBe(reloaded);
+      expect(() => validateEncounterState(reloaded)).toThrow("道中交流の保存状態が一致しません。");
+    } finally { list[index] = original; }
   });
 });

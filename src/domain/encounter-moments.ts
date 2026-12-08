@@ -1,5 +1,8 @@
-import type { VisitPriority } from "../content/encounter-entry-rules";
+import type { SceneEntry } from "../content/scene-schemas";
 import { storyFileOf } from "../content/story-address";
+
+/** An inserted scene's `# priority:` (the scene table's): a whole number, or after one main part of its moment. */
+export type VisitPriority = NonNullable<SceneEntry["priority"]>;
 
 /**
  * Where the encounters of a landmark's visit run (the unified event design, stage 1). Pure: it

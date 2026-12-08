@@ -1,6 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { getCityContent, scenes } from "../content";
-import { encounters } from "../content/encounters";
 import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
@@ -8,7 +7,6 @@ import { cityStart, completedCity, relationshipAt, withEpilogueRead } from "../d
 import { advanceDate, chooseDate, finishDate, startDate } from "./game";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
-import { encounterEntryRuleList } from "./encounter";
 import { validateGameState, type GameState } from "./game";
 import { atMatches, momentSchedule } from "./moments";
 import { occasionSteps, openOccasion } from "./occasion";
@@ -28,19 +26,13 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 const undo: (() => void)[] = [];
 afterEach(() => { while (undo.length) undo.pop()!(); });
 
-/** A fictional talk at a moment, as content:build would list it (scenes.json, the runtime's encounter and its rule). */
+/** A fictional talk at a moment, as content:build would list it (scenes.json). */
 function addTalk(id: string, cityId: string, at: SceneAt[], priority: SceneEntry["priority"], order = 0, extra: Partial<SceneEntry> = {}) {
   const entry: SceneEntry = { id, kind: "talk", title: id, cityId, story: STORY, at, priority, order, repeat: "once", people: [], options: [], done: {},
     conds: [], knots: [STORY.knot], fingerprint: "test", ...extra };
   const list = scenes as SceneEntry[];
   list.push(entry);
-  encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: STORY.knot, options: [], sources: [] });
-  encounterEntryRuleList.push({ encounterId: id, priority, ...(extra.when ? { when: extra.when } : {}) });
-  undo.push(() => {
-    list.splice(list.indexOf(entry), 1);
-    encounters.encounters.splice(encounters.encounters.findIndex((item) => item.id === id), 1);
-    encounterEntryRuleList.splice(encounterEntryRuleList.findIndex((item) => item.encounterId === id), 1);
-  });
+  undo.push(() => list.splice(list.indexOf(entry), 1));
 }
 
 /** Take the first action the screen offers (never the map's), saving and restoring each step, until `done`. */

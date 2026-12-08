@@ -23,7 +23,7 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
     landmarks: [
       { id: "lm_a", cityId: "town", guideStoryId: "tourism/a" }, { id: "lm_b", cityId: "town" }, { id: "lm_c", cityId: "town", observation: false },
     ],
-    encounters: [{ id: "en_gift", cityId: "town", completionItemId: "key", options: [{ giftItemId: "key" }, {}] }],
+    encounters: [{ id: "en_gift", cityId: "town" }],
     sceneItems: [{ sceneId: "en_gift", cityId: "town", gives: ["key"], spends: ["key"], at: [{ visit: "lm_a" }] }],
     items: [{ id: "key", cityId: "town" }],
     dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
@@ -230,7 +230,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     // Any of its moments gives it.
     expect(keyFrom({ at: [{ finale: "town" }, { visit: "lm_a" }] })).toEqual([]);
     // The inserted scene's encounter (same ID) does not give it at any time.
-    const insertedEncounter = town({ when: keyHeld }, { encounters: [{ id: "giver", cityId: "town", completionItemId: "key", options: [{}] }],
+    const insertedEncounter = town({ when: keyHeld }, { encounters: [{ id: "giver", cityId: "town" }],
       sceneItems: [scene("giver", "town", ["key"], { at: [{ finale: "town" }] })] });
     expect(progressionErrors(insertedEncounter)).toHaveLength(1);
   });

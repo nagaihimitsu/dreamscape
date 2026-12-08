@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { encounters } from "../content/encounters";
 import { createGame, type GameState } from "./game";
 import { openTourism } from "./tourism";
-import { advanceEncounter, chooseEncounter, encounterVisitSlot, continueTourismEncounters, encounterCanFinish, finishEncounter, getTourismEncounterAvailability, proceedFromTourism, startTourismEncounter } from "./encounter";
+import { advanceEncounter, chooseEncounter, encounterLandmarkId, encounterVisitSlot, insertedScenes, continueTourismEncounters, encounterCanFinish, finishEncounter, getTourismEncounterAvailability, proceedFromTourism, startTourismEncounter } from "./encounter";
 
 const battleRecord = (battleId: string) => ({ battleId, attempts: 1, firstScore: 0, bestScore: 0, lastScore: 0 });
 
@@ -22,7 +21,7 @@ function visit(landmarkId: string): GameState {
 describe("automatic place encounters", () => {
   // Milan's encounters met while observing, in a Milan game (other journeys' encounters belong to their own cities; the scenes
   // before or after a landmark's main part start at those moments).
-  it.each(encounters.encounters.filter((event) => event.cityId === "milano" && encounterVisitSlot(event.id) === "observe").map((event) => [event.id, event.landmarkId!]))
+  it.each(insertedScenes().filter((event) => event.cityId === "milano" && encounterVisitSlot(event.id) === "observe").map((event) => [event.id, encounterLandmarkId(event.id)!]))
     ("introduces %s when its location and existing conditions are met", (id, landmarkId) => {
       const state = visit(landmarkId);
       expect(getTourismEncounterAvailability(state, id).available).toBe(true);

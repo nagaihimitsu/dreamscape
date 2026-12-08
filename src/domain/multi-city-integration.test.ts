@@ -8,6 +8,7 @@ import { departToNextCity, getNextCity } from "./city-travel";
 import { getEpisodeAvailability, leaveBattleResult, startEpisode } from "./chapter";
 import { advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, proceedFromTourism } from "./encounter";
 import { meetEncounter } from "../../tests/fixtures/encounter-moment";
+import { addTestCityEncounter } from "../../tests/fixtures/test-city-encounter";
 import { startCityEpilogue } from "./epilogue";
 import { createGame, getDateAvailability, startDate, validateGameState, type GameState } from "./game";
 import { installTestCity } from "../dev/test-cities";
@@ -48,8 +49,12 @@ function playEncounter(initial: GameState, encounterId: string, optionId: string
 
 describe("two registered cities through the real game runtime", () => {
   let cleanup: () => void;
-  // Milan's IDs below (dates, encounters, items) are part of the test.
-  beforeEach(() => { cleanup = installTestCity({ templateCityId: "milano" }); });
+  // Milan's IDs below (dates, encounters, items) are part of the test. The test city's encounter gives its own item.
+  beforeEach(() => {
+    const city = installTestCity({ templateCityId: "milano" });
+    const encounter = addTestCityEncounter({ gives: "test_item" });
+    cleanup = () => { encounter(); city(); };
+  });
   afterEach(() => cleanup());
 
   it("keeps an item carried through the journey held in the next city, where it may be held, given and used (the item design §2)", () => {
