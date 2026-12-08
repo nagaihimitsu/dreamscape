@@ -1,4 +1,4 @@
-import { battles, cityContents, dates, getTour, landmarks } from "../../content";
+import { battles, cityContents, dates, getTour, landmarks, scenes } from "../../content";
 import type { SceneNames } from "./music-room";
 
 /**
@@ -12,4 +12,5 @@ export const SCENE_NAMES: SceneNames = {
   battle: (battleId) => battles.find((battle) => battle.id === battleId)?.titleJa ?? battleId,
   date: (dateId) => dates.find((date) => date.id === dateId)?.titleJa ?? dateId,
   tour: (tourId) => getTour(tourId)?.titleJa ?? tourId,
+  scene: (sceneId) => scenes.find((scene) => scene.id === sceneId)?.title ?? sceneId,
 };

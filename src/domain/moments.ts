@@ -23,7 +23,9 @@ export type Moment =
   | { kind: "trip"; cityId: string; modeId: string; from: string; to: string }
   | { kind: "ticket"; cityId: string; placeId: string }
   | { kind: "tour"; tourId: string; stepId: string }
-  | { kind: "shop"; shopId: string };
+  | { kind: "shop"; shopId: string }
+  /** A scene without `# at:` the map or a `# then: <scene>` starts (docs/17 stage 2b); `placeId`: its map event's place. */
+  | { kind: "scene"; sceneId: string; placeId?: string };
 
 /**
  * Whether one `# at:` of a scene names the moment. `hotel any` and a trip are of the scene's city: its own, or (a scene of the
@@ -42,6 +44,7 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
     case "ticket": return "ticket" in at && at.ticket === moment.placeId;
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
     case "shop": return "shop" in at && at.shop === moment.shopId;
+    case "scene": return ("scene" in at && at.scene === moment.sceneId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
   }
 }
 

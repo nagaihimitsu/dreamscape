@@ -112,6 +112,8 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   // The SNS (2026-11-26; src/domain/sns.ts): a comment arrived (it stays), a post the player likes now.
   snsComment: (state, id) => !!state.sns?.comments.some((comment) => comment.id === id),
   snsLiked: (state, id) => !!state.sns?.liked.includes(id),
+  // A count the scenes add to (# on_done: count; docs/17 stage 2b): 0 before any did.
+  count: (state, { name, ...range }) => inRange(state.counts?.[name] ?? 0, range),
 };
 
 function meetsLeaf(state: Readonly<GameState>, leaf: Leaf): boolean {

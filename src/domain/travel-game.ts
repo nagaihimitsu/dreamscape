@@ -11,7 +11,9 @@ import type { TravelEvent, TravelRoute } from "../content/travel-schemas";
 import { getTransportMode, WALK_MODE_ID } from "../content/transport";
 import { getUsableRoutes, isTransportModeUsable, rentalReason } from "./transport";
 import { hasActiveScene } from "./game-state-schema";
-import { battlePlayed } from "./conditions";
+import { battlePlayed, meets } from "./conditions";
+import { sceneWithoutMoment } from "./scene-effects";
+import { momentSceneAvailability } from "./scene";
 import { deliverSns } from "./sns";
 
 /** `walk` or a transport mode ID declared by the journey (src/content/transport.ts). */
@@ -53,6 +55,8 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   };
 }
 function normalAvailability(state: GameState, eventId: string) {
+  // A scene (docs/17 stage 2b): its own rules (no other scene running, its # then: and # on_done: payable).
+  if (sceneWithoutMoment(eventId)) return momentSceneAvailability(state, eventId);
   if (episodes.some((episode) => episode.id === eventId)) return getEpisodeAvailability(state, eventId);
   if (dates.some((date) => date.id === eventId)) return getDateAvailability(state, eventId);
   return getBattleAvailability(state, eventId);
@@ -62,6 +66,9 @@ function normalAvailability(state: GameState, eventId: string) {
 export function isTravelEventUnlocked(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.contentStatus === "pending_content") return false;
+  // A scene (docs/17 stage 2b): its # when: and # until:.
+  const scene = sceneWithoutMoment(eventId);
+  if (scene) return meets(state, scene.when);
   const episode = episodes.find((item) => item.id === eventId);
   if (episode) return isEpisodeUnlocked(state, episode);
   if (dates.some((date) => date.id === eventId)) return isDateUnlockedForTravel(state, eventId);
@@ -72,6 +79,8 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
 export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.category !== "main") return false;
+  // A scene (docs/17 stage 2b) is done once it was played to its end without 「また今度」.
+  if (sceneWithoutMoment(eventId)) return !state.doneSceneIds.includes(eventId);
   if (episodes.some((episode) => episode.id === eventId))
     return !state.completedEpisodeIds.includes(eventId);
   return !battlePlayed(state, eventId);
@@ -82,6 +91,9 @@ export function isUnclearedMainTravelEvent(state: GameState, eventId: string): b
 export function isCompletedTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event) return false;
+  // A scene (docs/17 stage 2b): done, unless it repeats (# repeat: always).
+  const scene = sceneWithoutMoment(eventId);
+  if (scene) return scene.repeat !== "always" && state.doneSceneIds.includes(eventId);
   if (event.category === "main") return !isUnclearedMainTravelEvent(state, eventId);
   const date = dates.find((item) => item.id === eventId);
   return !!date && (date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(eventId);

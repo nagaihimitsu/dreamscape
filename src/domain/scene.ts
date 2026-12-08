@@ -370,6 +370,8 @@ function validateItemUses(state: GameState): void {
 function validateSceneMoment(state: GameState, scene: SceneEntry): void {
   const occasion = state.occasion;
   const fail = () => { throw new Error("場面の時点の記録が一致しません。"); };
+  // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>.
+  if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
   // Met from a visit's observation (it returns there).
   if (occasion.at === "main:observe" && visitSlot(scene.priority) === "observe")

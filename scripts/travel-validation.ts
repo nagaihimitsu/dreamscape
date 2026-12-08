@@ -14,7 +14,9 @@ export function validateTravelContent(
   landmarkIds: readonly string[],
   destinationIds: readonly string[],
   backgrounds: Record<string, unknown>,
-  options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[] } = {},
+  options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[];
+    /** The city's scenes without `# at:` (docs/17 stage 2b): a map event of one's ID starts it. */
+    sceneIds?: readonly string[] } = {},
 ): void {
   if (travel.cityId !== cityId) throw new Error(`Unknown travel city: ${travel.cityId}`);
   if (!travel.places.some((place) => place.id === settings.hotelPlaceId))
@@ -80,6 +82,8 @@ export function validateTravelContent(
       } else throw new Error(`Invalid pending travel event: ${event.id}`);
       continue;
     }
+    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5).
+    if (options.sceneIds?.includes(event.id)) continue;
     if (date) {
       if (event.category !== "date")
         throw new Error(`Travel date category mismatch: ${event.id}`);

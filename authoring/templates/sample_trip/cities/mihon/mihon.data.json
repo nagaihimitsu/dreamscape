@@ -665,6 +665,14 @@
         "category": "main",
         "titleJa": "時計を動かす日",
         "activityMinutes": 45
+      },
+      {
+        "id": "smp_mihon_square_walk",
+        "cityId": "mihon",
+        "placeId": "mihon_clock_tower",
+        "category": "main",
+        "titleJa": "広場のひと回り",
+        "activityMinutes": 30
       }
     ],
     "nightLinesJa": [

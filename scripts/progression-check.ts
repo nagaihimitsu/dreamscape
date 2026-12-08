@@ -204,6 +204,8 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
   // (A moment quiz, a main battle with # at:, gives at its moment below: its departure or epilogue, after the finale.)
   if (main && !scene.at?.length) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
     : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
+  // A scene without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
+  if (!main && !scene.at?.length) return [{}];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
     content.battles.find((battle) => battle.id === eventId)?.landmarkId ?? null;

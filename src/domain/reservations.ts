@@ -53,8 +53,19 @@ export type Payment = { money: number };
 const NONE: Payment = { money: 0 };
 const spendOf = (scene: SceneEntry | undefined): Payment => ({ money: Math.max(0, -(scene?.done.money ?? 0)) });
 
-/** The money a map event's main parts will pay when first finished (each part's `# on_done:` that spends). */
+/** A scene without `# at:` (docs/17 stage 2b): the map event of its ID, or a `# then: <scene>`, starts it. */
+const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefined => {
+  const scene = id ? scenes.find((item) => item.id === id) : undefined;
+  return scene?.kind === "scene" && !scene.at.length ? scene : undefined;
+};
+
+/**
+ * The money a map event's main parts will pay when first finished (each part's `# on_done:` that spends); a scene's (docs/17 stage
+ * 2b) each time it is done.
+ */
 export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
+  const scene = sceneWithoutMoment(eventId);
+  if (scene) return spendOf(scene);
   return { money: pendingMainParts(state, eventId).map(mainScene).reduce((sum, scene) => sum + spendOf(scene).money, 0) };
 }
 /**
@@ -94,6 +105,8 @@ function occasionPayments(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
   const epilogue = unreadEpilogue(state);
   if (epilogue) return spendOf(mainScene(epilogue));
+  // A scene's occasion (docs/17 stage 2b) keeps its scene's payment back until it starts; then the scene keeps it back itself.
+  if (occasion?.kind === "scene") return occasion.ran.includes("scene") ? NONE : spendOf(sceneWithoutMoment(occasion.sceneId));
   if (!occasion?.eventId) return NONE;
   const pending = new Set(pendingMainParts(state, occasion.eventId).map((main) => Object.keys(main)[0]));
   const parts = occasion.parts.filter((part) => (part === "guide" || part === "battle" || part === "date") && pending.has(part));

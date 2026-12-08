@@ -3,9 +3,11 @@ import { applyDoneEffects } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
   battles,
+  cityContents,
   landmarks,
   episodes,
   journeyConfig,
+  scenes,
   type EpisodeDefinition,
   type StoryBattle,
 } from "../content";
@@ -255,6 +257,17 @@ export function recordGuideRead(
   if (doneScene) next = applyDoneEffects(next, doneScene.id, doneScene.done);
   return next;
 }
+/**
+ * Whether a scene's clear tag (`# on_done: clear`, a choice's `# clear`; docs/17 stage 2b) may have cleared the city: such a scene
+ * of the city (or of the journey's scenario) was seen, or is running with a `# clear` choice made (applied with the choice).
+ */
+function clearedByScene(state: GameState, cityId: string): boolean {
+  return scenes.some((scene) => (scene.cityId === cityId || scene.cityId === undefined) && (
+    ((scene.done.clear || scene.options.some((option) => option.clear)) && state.seenSceneIds.includes(scene.id)) ||
+    (state.activeScene?.sceneId === scene.id && state.activeScene.chosen.some((item) =>
+      scene.options.some((option) => option.id === item.optionId && option.clear)))));
+}
+
 export function validateJourneyState(state: GameState): void {
   for (const id of state.completedEpisodeIds) {
     const episode = episodes.find((item) => item.id === id);
@@ -275,22 +288,20 @@ export function validateJourneyState(state: GameState): void {
       state.completedEpisodeIds.includes(episode.id)
     )
       throw new Error("完了したクイズと観光エピソードの記録が一致しません。");
+    // A finale completed clears its city; a city cleared otherwise was cleared by a scene's clear tag (docs/17 stage 2b).
     if (
       episode.kind === "city_finale" &&
-      state.completedCityIds.includes(episode.cityId) !==
-        state.completedEpisodeIds.includes(episode.id)
+      state.completedEpisodeIds.includes(episode.id) &&
+      !state.completedCityIds.includes(episode.cityId)
     )
       throw new Error("都市クリアの記録が一致しません。");
   }
-  if (
-    state.completedCityIds.some(
-      (id) =>
-        !episodes.some(
-          (episode) => episode.kind === "city_finale" && episode.cityId === id,
-        ),
-    )
-  )
-    throw new Error("都市の記録が見つかりません。");
+  for (const id of state.completedCityIds) {
+    if (!cityContents[id]) throw new Error("都市の記録が見つかりません。");
+    if (!episodes.some((episode) => episode.kind === "city_finale" && episode.cityId === id && state.completedEpisodeIds.includes(episode.id)) &&
+        !clearedByScene(state, id))
+      throw new Error("都市クリアの記録が一致しません。");
+  }
   for (const id of state.completedGuideIds)
     if (
       (!episodes.some((episode) => episode.landmarkId === id) &&

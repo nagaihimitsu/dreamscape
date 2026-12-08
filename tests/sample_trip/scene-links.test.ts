@@ -1,0 +1,101 @@
+// Scenes the map and a # then: <scene> start (docs/17 stage 2b): the sample's 「広場のひと回り」 (smp_mihon_square_walk), a map
+// event of its ID; its # on_done: count read by cond("count … >= 2"); its choice's # then: smp_mihon_square_bell and the scene
+// after it (# at: scene). And the city-clear tag's effect and the save's check of it. Every step goes through the save's checks.
+import { beforeAll, describe, expect, it } from "vitest";
+import { getJourney } from "../../src/content/journeys";
+import { parseConditionText } from "../../src/content/condition-text";
+import { cityStart } from "../../src/dev/scenario-builders";
+import { advanceScene, chooseScene, finishScene, continueAfterScene, sceneCanFinish } from "../../src/domain/scene";
+import { applyDoneEffects } from "../../src/domain/scene-effects";
+import { meets } from "../../src/domain/conditions";
+import { validateGameState, type GameState } from "../../src/domain/game";
+import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent } from "../../src/domain/travel-game";
+
+const WALK = "smp_mihon_square_walk";
+const BELL = "smp_mihon_square_bell";
+const AFTER = "smp_mihon_square_bell_after";
+const COUNT = "smp_mihon_square_walks";
+
+const saved = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
+/** Read the running scene to its end, then finish it (its occasion goes on). */
+function finishRunning(state: GameState): GameState {
+  let s = state;
+  for (let step = 0; !sceneCanFinish(s); step++) {
+    expect(step, "the scene did not end").toBeLessThan(40);
+    expect(s.activeScene?.frame.choices.length ?? 0, "a choice waits").toBe(0);
+    s = saved(advanceScene(s, s.revision));
+  }
+  return saved(continueAfterScene(s, finishScene(s, s.revision), () => 0));
+}
+/** Read up to the scene's choices. */
+function toChoices(state: GameState): GameState {
+  let s = state;
+  for (let step = 0; !s.activeScene?.frame.choices.length; step++) {
+    expect(step, "no choice came").toBeLessThan(40);
+    s = saved(advanceScene(s, s.revision));
+  }
+  return s;
+}
+const choose = (state: GameState, optionId: string) => {
+  const choice = state.activeScene!.frame.choices.find((item) => item.optionId === optionId)!;
+  return saved(chooseScene(state, choice.index, state.revision, () => 0));
+};
+const go = (state: GameState) => {
+  expect(getTravelEventAvailability(state, WALK, "walk").available).toBe(true);
+  return saved(beginTravelEvent(state, WALK, "walk", state.revision, () => 0));
+};
+
+let start: GameState;
+beforeAll(() => {
+  if (!getJourney("sample_trip")) throw new Error("見本の旅（sample_trip）が生成物にありません。npm run content:build -- --with-sample を実行してください。");
+  start = cityStart("mihon");
+});
+
+describe("a scene the map starts (docs/17 stage 2b)", () => {
+  it("starts from its map event, counts each time it is done, and stays on the map (# repeat: always)", () => {
+    const opened = go(start);
+    expect(opened.occasion).toMatchObject({ kind: "scene", sceneId: WALK, eventId: WALK, parts: ["scene"] });
+    expect(opened.activeScene?.sceneId).toBe(WALK);
+    const home = finishRunning(choose(toChoices(opened), "walk_home"));
+    expect(home.occasion).toBeNull();
+    expect(home.activeScene).toBeNull();
+    expect(home.counts).toEqual({ [COUNT]: 1 });
+    expect(home.doneSceneIds).toContain(WALK);
+    expect(isCompletedTravelEvent(home, WALK)).toBe(false);
+    // The third walk reads the count of two (this walk's is added as it ends).
+    const twice = finishRunning(choose(toChoices(go(home)), "walk_home"));
+    expect(twice.counts?.[COUNT]).toBe(2);
+    const third = toChoices(go(twice));
+    expect(third.activeScene?.frame.text).toContain("これで三度目");
+  });
+
+  it("goes on by its choice's # then: <scene> to that scene, then the scene after it (# at: scene), then free time", () => {
+    const waiting = choose(toChoices(go(start)), "wait_bell");
+    expect(waiting.occasion?.then).toEqual({ scene: BELL, sceneId: WALK });
+    const bell = finishRunning(waiting);
+    expect(bell.occasion).toMatchObject({ kind: "scene", sceneId: BELL, eventId: null });
+    expect(bell.activeScene?.sceneId).toBe(BELL);
+    expect(bell.counts?.[COUNT]).toBe(1);
+    const after = finishRunning(bell);
+    expect(after.activeScene?.sceneId).toBe(AFTER);
+    const free = finishRunning(after);
+    expect(free.occasion).toBeNull();
+    expect(free.doneSceneIds).toEqual(expect.arrayContaining([WALK, BELL, AFTER]));
+  });
+});
+
+describe("the count condition and the city-clear tag (docs/17 stage 2b)", () => {
+  it("reads count <name> >= N and <= N, a count never added being 0", () => {
+    expect(parseConditionText("count walks >= 2")).toEqual({ count: { name: "walks", atLeast: 2 } });
+    expect(meets({ ...start, counts: { walks: 1 } }, parseConditionText("count walks <= 1"))).toBe(true);
+    expect(meets(start, parseConditionText("count walks <= 0"))).toBe(true);
+    expect(() => parseConditionText("count walks 2")).toThrow();
+  });
+
+  it("clears the scene's city; the save refuses a city cleared by no finale and no scene that clears it", () => {
+    const cleared = applyDoneEffects(start, "", { clear: true, counts: ["walks", "walks"] });
+    expect(cleared.completedCityIds).toContain("mihon");
+    expect(cleared.counts).toEqual({ walks: 2 });
+    expect(() => validateGameState(JSON.parse(JSON.stringify(cleared)))).toThrow();
+  });
+});
