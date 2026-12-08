@@ -124,9 +124,15 @@ describe("the actions a player can take now", () => {
         expect(actions, battle.id).toContain("battle_leave");
         expect(actions, battle.id).not.toContain("battle_epilogue");
       }
-      // Each way out closes the result screen (to free time, the battle's place, or the epilogue).
-      for (const kind of ["battle_leave", "battle_epilogue"] as const)
-        if (actions.includes(kind)) expect(apply(result, { kind }).activeBattle, `${battle.id}: ${kind}`).toBeNull();
+      // Each way out closes the result screen (to free time, the battle's place, or the epilogue's moment, whose first turn
+      // may be a reasoning quiz its author placed before the epilogue: Egypt's bakery, # at: epilogue cairo).
+      for (const kind of ["battle_leave", "battle_epilogue"] as const) {
+        if (!actions.includes(kind)) continue;
+        const after = apply(result, { kind });
+        expect(after.activeBattle?.runId, `${battle.id}: ${kind}`).not.toBe(result.activeBattle!.runId);
+        if (kind === "battle_epilogue") expect(!!after.activeEpilogue || after.occasion?.kind === "epilogue", `${battle.id}: ${kind}`).toBe(true);
+        else expect(after.activeBattle, `${battle.id}: ${kind}`).toBeNull();
+      }
     }
   }
   const transitions = playable.map((journey) => [journey.id, journey.cityTransition ?? "manual"]);

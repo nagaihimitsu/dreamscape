@@ -5,7 +5,7 @@ import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
-import { debugEpisodes, withDebugEpisodes } from "./debug-edits";
+import { debugEpisodes, debugFlagIds, withDebugEpisodes } from "./debug-edits";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
 import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
@@ -54,11 +54,18 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
 }
 
 const reaching = new Map<string, DebugSettings>();
+/** The story flags a condition needs set (its own, or each of an `all`'s), which Debug can give a scene's start. */
+function neededFlags(condition: Condition | undefined): string[] {
+  return !condition ? [] : "all" in condition ? condition.all.flatMap(neededFlags) : "flag" in condition ? [condition.flag] : [];
+}
+
 /**
  * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
- * already: the Egyptian museum's and Ibn Tulun's), opened from the city's start with the city's episodes finished one by
- * one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). An episode not on the map
- * from the city's start (its `when`: Egypt's Khan el-Khalili after the letter's first reading, 2026-12-07) is passed over.
+ * already: the Egyptian museum's and Ibn Tulun's), or that a cleared city no longer reaches (its `# until:` the city's
+ * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), opened from the city's start with the city's episodes finished
+ * one by one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). The flags its own
+ * `# when:` needs are given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night
+ * sets, also puts Khan el-Khalili's episode on the map); an episode not on the map then is passed over.
  * The launch as it is when it starts as it is, or when no number of episodes lets it.
  */
 function withEpisodesToReach(launch: DebugSettings): DebugSettings {
@@ -68,6 +75,9 @@ function withEpisodesToReach(launch: DebugSettings): DebugSettings {
   const starts = (settings: DebugSettings) => {
     try { createDebugState(settings); return true; } catch { return false; }
   };
+  const offered = debugFlagIds(launch.cityId ?? "");
+  const flags = [...new Set(neededFlags(scenes.find((scene) => scene.id === launch.id)?.when))].filter((id) => offered.includes(id));
+  const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, progress: "initial", episodes: [...ids], ...(flags.length ? { flags } : {}) });
   const finishes = (ids: readonly string[]) => {
     try { withDebugEpisodes(debugCityState(launch.cityId ?? "", "initial"), ids); return true; } catch { return false; }
   };
@@ -75,7 +85,7 @@ function withEpisodesToReach(launch: DebugSettings): DebugSettings {
   if (!starts(launch)) {
     let chosen: string[] = [];
     for (const id of [...debugEpisodes(launch.cityId ?? "").map((episode) => episode.id), null]) {
-      const attempt: DebugSettings = { ...launch, progress: "initial", episodes: chosen };
+      const attempt = initial(chosen);
       if (starts(attempt)) { found = attempt; break; }
       if (id !== null && finishes([...chosen, id])) chosen = [...chosen, id];
     }
