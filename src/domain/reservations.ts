@@ -75,17 +75,6 @@ export function mainPartPayments(state: Readonly<GameState>, eventId: string): P
   return { money: pendingMainParts(state, eventId).reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
 /**
- * The city's epilogue while it is still to be read, in its own moment or open by itself (only an authored city's spends on its
- * first reading: its # on_done:, A21).
- */
-const unreadEpilogue = (state: Readonly<GameState>): SceneMain | undefined => {
-  const occasion = state.occasion;
-  const cityId = occasion ? (occasion.kind === "epilogue" ? occasion.cityId : undefined)
-    : state.activeEpilogue ? state.currentCityId : undefined;
-  return cityId && !state.viewedEpilogueCityIds.includes(cityId) ? { epilogue: cityId } : undefined;
-};
-
-/**
  * What a booked or running tour keeps back (tour stage 2a): the payments of its event steps still to come (a running tour's own
  * visit is kept back by its occasion), from the booking until each step runs, so the morning's visit can always pay them.
  */
@@ -100,17 +89,14 @@ export function tourKeepBack(state: Readonly<GameState>): Payment {
 }
 
 /**
- * What the running occasion keeps back for its main parts still to come; the epilogue's moment
- * keeps back its epilogue's first payment (a then: epilogue's, kept from its choice until the epilogue is read; 2.3). A booked or
- * running tour's later event steps are kept back too (tourKeepBack).
+ * What the running occasion keeps back for its main parts still to come (a scene's occasion: its scene's payment, until it starts;
+ * 2.3). A booked or running tour's later event steps are kept back too (tourKeepBack).
  */
 export function reservedPayments(state: Readonly<GameState>): Payment {
   return { money: occasionPayments(state).money + tourKeepBack(state).money };
 }
 function occasionPayments(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
-  const epilogue = unreadEpilogue(state);
-  if (epilogue) return spendOf(mainScene(epilogue));
   // A scene's occasion (docs/17 stage 2b) keeps its scene's payment back until it starts; then the scene keeps it back itself.
   if (occasion?.kind === "scene") return occasion.ran.includes("scene") ? NONE : spendOf(sceneWithoutMoment(occasion.sceneId));
   if (!occasion?.eventId) return NONE;
@@ -122,17 +108,12 @@ function occasionPayments(state: Readonly<GameState>): Payment {
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a battle, a date; an authored epilogue not
- * read yet).
+ * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a battle, a date).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
   const part = occasion?.at?.startsWith("main:") ? occasion.at.slice("main:".length) : undefined;
   if (!occasion || !part) return NONE;
-  if (part === "epilogue") {
-    const epilogue = unreadEpilogue(state);
-    return epilogue ? spendOf(mainScene(epilogue)) : NONE;
-  }
   return spendOf(occasion.eventId ? pendingMainParts(state, occasion.eventId).find((item) => item.part === part)?.scene : undefined);
 }
 

@@ -63,10 +63,11 @@ describe("integrated journey content contract", () => {
     // Its when names the four stops and the two specials.
     expect(finale.requiredEpisodeIds).toEqual([]);
     expect(JSON.stringify(finale.when)).toContain("milano_brera_c01");
-    expect(finale.epilogueStoryId).toBe("milano_epilogue");
+    // The finale's scene opens the city's epilogue (the scene that clears the city) by its head's then:.
+    expect(result.scenes.scenes.find((scene) => scene.id === finale.sceneId)?.then).toEqual({ scene: "milano_epilogue" });
     expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
-    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length;
-    expect(result.epilogueScenarios).toBe(8 * cityConversations);
+    const epilogues = result.scenes.scenes.filter((scene) => scene.done.clear);
+    expect(result.epilogueScenarios).toBe(8 * epilogues.length);
   });
 
   it("requires an episode of the city to start without prerequisites", () => {

@@ -18,7 +18,6 @@ function storyAmbience(play: AmbienceJourneyPlay, game: MusicGame): string | nul
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : null;
   if (game.activeScene) return written(game.activeScene.frame?.ambience, place);
-  if (game.activeEpilogue) return written(game.activeEpilogue.frame?.ambience, place);
   if (game.activeTourism) {
     // The guide is the tourism's scene; an observation opened from a battle keeps the battle's ambience.
     const ambience = game.activeTourism.phase === "guide" ? game.activeTourism.frame?.ambience : game.activeBattle ? battleAmbience(game.activeBattle) : undefined;
@@ -30,7 +29,7 @@ function storyAmbience(play: AmbienceJourneyPlay, game: MusicGame): string | nul
 }
 
 /**
- * The ambience of what GameApp shows: in a story scene (an encounter, an arrival, an epilogue or a tour leg,
+ * The ambience of what GameApp shows: in a story scene (a scene: an arrival's or a tour leg's among them,
  * sightseeing and its observation, a battle in every phase, a date) the scene's `# ambience:` (`stop`: silence), else
  * its place's own track (`play.places` by the place the party is at), else none. None on the title screen, under an
  * opening movie, the end roll, a night's visual, the packing and a ride's visual, on the 「交際開始」 screen, the night

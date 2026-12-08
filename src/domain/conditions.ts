@@ -70,10 +70,8 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   sceneDone: (state, id) => state.doneSceneIds.includes(id),
   sceneSeen: (state, id) => state.seenSceneIds.includes(id),
   datePlayed: (state, id) => state.playedDateIds.includes(id),
-  epilogueViewed: (state, id) => state.viewedEpilogueCityIds.includes(id),
-  // Read, or the city's epilogue on screen now.
-  epilogueStarted: (state, id) => state.viewedEpilogueCityIds.includes(id) || (!!state.activeEpilogue &&
-    episodes.some((episode) => episode.id === state.activeEpilogue?.episodeId && episode.cityId === id)),
+  // Seen, or on screen now (docs/17 stage 2c-3b; the epilogue's former epilogue_started).
+  sceneStarted: (state, id) => state.seenSceneIds.includes(id) || state.activeScene?.sceneId === id,
   item: (state, { id, is }) => (is === "obtained" ? id in state.inventory : state.inventory[id] === is),
   // Night lasts from 18:00 until sleeping sets the next morning (9:00): a rest at
   // 21:00 or a late return after it is still night, though getTimePeriod calls it closed.

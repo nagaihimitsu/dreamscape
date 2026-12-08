@@ -144,8 +144,9 @@ describe("Milan city content", () => {
     const finale = result.journey.episodes.find(
       (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
     )!;
-    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length;
-    expect(result.epilogueScenarios).toBe(8 * cityConversations);
+    // The epilogue is a scene of the city: the one with `# on_done: clear`, which the finale's scene opens by its head's then:.
+    const epilogues = result.scenes.scenes.filter((scene) => scene.done.clear);
+    expect(result.epilogueScenarios).toBe(8 * epilogues.length);
     const versions: string[] = [];
     for (const [stage, dating] of [
       [1, false],
@@ -153,7 +154,7 @@ describe("Milan city content", () => {
       [4, true],
     ] as const) {
       // The epilogue is a knot of the finale's place file: its file's story, started at the knot as the game starts it.
-      const knot = finale.epilogueStoryId!;
+      const knot = epilogues.find((scene) => scene.cityId === cityData.id)!.story.knot!;
       const story = new Story(sceneStory(result, knot));
       // The Darsena's file calls cond("…") in the confession (the game binds it for every scene); the epilogue's
       // versions depend on the relationship only, so the epilogue itself never asks it.

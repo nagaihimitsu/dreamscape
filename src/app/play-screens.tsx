@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 // The game (GameApp, the shared content and the rules) and the play's screens (a date, a quiz, a guide, free time, an
-// encounter, an epilogue) are files of their own, so the title page's first files stay small (2026-11-29: the title read
+// encounter) are files of their own, so the title page's first files stay small (2026-11-29: the title read
 // about 2.4 MB before it showed). A save's game shows once the game, its screens and the journey's part are all in
 // (JourneyContentGate); a title without a save needs the game only, and fetches the screens and the part once it is on
 // screen (2026-11-30: on a slow line they shared it with the files the title needs). No screen ever waits on screen for
@@ -16,7 +16,6 @@ type ScreenFiles = {
   TourismScreen: typeof import("../features/tourism/TourismScreen").TourismScreen;
   FreeTimeHub: typeof import("../features/journey/FreeTimeHub").FreeTimeHub;
   SceneScreen: typeof import("../features/journey/SceneScreen").SceneScreen;
-  EpilogueScreen: typeof import("../features/journey/EpilogueScreen").EpilogueScreen;
 };
 export type PlayScreens = GameFiles & ScreenFiles;
 
@@ -38,10 +37,10 @@ const game = once(() => Promise.all([import("./GameApp"), import("../content")])
 })));
 const screens = once(() => Promise.all([
   import("../features/romance/RomanceScene"), import("../features/battle/BattleScreen"), import("../features/tourism/TourismScreen"),
-  import("../features/journey/FreeTimeHub"), import("../features/journey/SceneScreen"), import("../features/journey/EpilogueScreen"),
-]).then(([romance, battle, tourism, freeTime, encounter, epilogue]): ScreenFiles => ({
+  import("../features/journey/FreeTimeHub"), import("../features/journey/SceneScreen"),
+]).then(([romance, battle, tourism, freeTime, encounter]): ScreenFiles => ({
   RomanceScene: romance.RomanceScene, BattleScreen: battle.BattleScreen, TourismScreen: tourism.TourismScreen,
-  FreeTimeHub: freeTime.FreeTimeHub, SceneScreen: encounter.SceneScreen, EpilogueScreen: epilogue.EpilogueScreen,
+  FreeTimeHub: freeTime.FreeTimeHub, SceneScreen: encounter.SceneScreen,
 })));
 
 /** Loads the game's files (a title without a save shows with them). */
@@ -70,7 +69,7 @@ const notYet = () => null;
  */
 export function screenViews(): ScreenFiles {
   return screens.get() ?? {
-    RomanceScene: notYet, BattleScreen: notYet, TourismScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet, EpilogueScreen: notYet,
+    RomanceScene: notYet, BattleScreen: notYet, TourismScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet,
   } as unknown as ScreenFiles;
 }
 

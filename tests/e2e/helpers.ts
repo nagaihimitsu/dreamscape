@@ -737,10 +737,6 @@ export const ops = {
       await result.click();
     }
   },
-  async toEpilogue(page: Page) {
-    await ops.leaveResult(page, "エピローグへ進む");
-    await expect(page.getByTestId("city-epilogue-screen")).toBeVisible();
-  },
   /**
    * A story scene: a point on its picture above the dialogue window, where no control is
    * (a tap anywhere but on a control reads on, docs/02 「UX/スマホ」). Taken while the window is
@@ -983,7 +979,7 @@ async function chooseInCard(card: Locator, placeId: string, { eventId, mode = "w
 export type Pick = (state: GameState) => string;
 const firstOption: Pick = () => "A";
 
-const nextButtons = ["tourism-advance", "battle-advance", "epilogue-advance", "encounter-advance", "date-finish"]
+const nextButtons = ["tourism-advance", "battle-advance", "encounter-advance", "date-finish"]
   .map((id) => `[data-testid="${id}"]`).join(", ");
 
 /** One player action in the current scene: answer, choose, or tap the line or its next button. */
@@ -1007,9 +1003,8 @@ async function act(page: Page, state: GameState, pick: Pick) {
     return play.click();
   }
   if (date?.frame.choices.length) return page.getByTestId("date-choice").first().click();
-  // A guide's or an epilogue's Japanese choices (stage 3a): the first shown one.
+  // A guide's Japanese choices (stage 3a): the first shown one.
   if (state.activeTourism?.phase === "guide" && state.activeTourism.frame?.choices.length) return page.getByTestId("guide-choice").first().click();
-  if (state.activeEpilogue?.frame.choices.length) return page.getByTestId("epilogue-choice").first().click();
   // A battle's conversation choices (stage 5; its quiz and reasoning calls are not shown as choices).
   if (state.activeBattle?.phase === "dialogue" && state.activeBattle.frame?.choices.some((choice) => !choice.call))
     return page.getByTestId("battle-choice").first().click();

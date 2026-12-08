@@ -2,7 +2,6 @@ import { getCityContent, scenes } from "../content";
 import { sceneRunsIn } from "../content/journeys";
 import type { TravelEvent } from "../content/travel-schemas";
 import { getPlayerDeparture } from "./city-travel";
-import { canReadCityEpilogue } from "./epilogue";
 import { hasActiveScene, type GameState } from "./game-state-schema";
 import { mainPartPayments } from "./reservations";
 import { getTourOffers } from "./tour";
@@ -18,12 +17,12 @@ import { findTravelHomeRoutes } from "./travel-routes";
  *   money pays for none of it at its cheapest: from here, or from the inn after resting by the cheapest way home (the night's
  *   lodging paid): the cheapest fare there, its admission, the cheapest way back and its main parts' payments (rental routes
  *   counted as if rented); a tour at its price, the lodging and its steps' payments;
- * - nothing else is left to do: no scene open, no tour booked or running, no departure to the next city, no epilogue to read;
+ * - nothing else is left to do: no scene open, no tour booked or running, no departure to the next city;
  * - no scene or encounter of the city that can still run would pay the party money.
  * Time and opening hours are left out: they change by waiting or resting, money does not. Pure.
  */
 export function isBudgetDeadEnd(state: GameState): boolean {
-  if (hasActiveScene(state) || state.tour !== null || getPlayerDeparture(state) || canReadCityEpilogue(state) || moneyMayCome(state)) return false;
+  if (hasActiveScene(state) || state.tour !== null || getPlayerDeparture(state) || moneyMayCome(state)) return false;
   const { travel } = getCityContent(state.currentCityId);
   const later = laterStates(state);
   const spots = [{ state, money: state.travelBudget }, ...afterRest(state, later.at(-1)!)];

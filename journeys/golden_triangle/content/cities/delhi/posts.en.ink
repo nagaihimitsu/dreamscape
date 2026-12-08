@@ -29,7 +29,7 @@ The photos are too pretty.
 
 = kamla_after
 # timing: later
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 # speaker: gt_kamla
 Did you visit all five lines?
 # speaker: heroine
@@ -243,7 +243,7 @@ I haven't invited you yet
 # images: gt_sns_kamla_last_boxes
 # where: A house in the alley
 # when: day >= 2
-# until: epilogue delhi
+# until: done gt_delhi_epilogue
 # likes: gt_roohi if met gt_roohi
 Three more boxes.
 
@@ -384,7 +384,7 @@ There are still so many countries
 # post: gt_aman
 # images: gt_sns_aman_invitations
 # where: Grandmother's house
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 Two hundred invitations left
 
 = kamla

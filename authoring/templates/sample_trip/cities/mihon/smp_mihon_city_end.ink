@@ -1,9 +1,9 @@
 // 【場所のファイル】見本の街・都市の終わり（架空の街・人物）。統一イベント設計 3.9 の (d) の例（段階4）。
-// - エピローグを始める時を、作者が「# then: epilogue」で決める。この都市のどこかに then: epilogue を書くと、
-//   ゲームは自分ではエピローグを始めず、「エピローグへ」のボタンも出さない（書かない都市は今と同じ）。
+// - エピローグ（smp_mihon_hotel.ink の smp_mihon_epilogue。# at: のない場面）を始める時を、作者が
+//   「# then: smp_mihon_epilogue」で決める。ほかの旅行編は、フィナーレの場面の頭に書いて、すぐ続ける。
 // - then: は、その場面を終えるとすぐ進む。同じ時点の残りの場面は流れない。
-// - 「もう少し、歩こう」を選んだ人も、翌朝の宿の場面（受け皿）でエピローグへ進む。受け皿がないと、エピローグを
-//   始められなくなり、ビルドと探索テストが止める（見本の編は都市が1つ＝旅の最後の都市のため）。
+// - 「もう少し、歩こう」を選んだ人も、翌朝の宿の場面（受け皿）でエピローグへ進む。受け皿がないと、都市を
+//   クリアできなくなり（クリアはエピローグの # on_done: clear）、ビルドと探索テストが止める（見本の編は都市が1つ＝旅の最後の都市のため）。
 // - 選択のない支払い（# on_done: money -20）の例も入れた。
 INCLUDE modules.ink
 -> DONE
@@ -35,7 +35,7 @@ INCLUDE modules.ink
 # speaker: heroine
 終わったね。……このまま、この街の最後の話にしちゃう？　それとも、もう少しだけ歩く？
 * [「今日は、ここまでにしよう」 # option: to_epilogue]
-    # then: epilogue
+    # then: smp_mihon_epilogue
     # speaker: heroine
     うん。じゃあ、最後に鐘の音を聞いていこう
 * [「もう少し、歩こう」 # option: stay]
@@ -50,9 +50,9 @@ INCLUDE modules.ink
 # title: この街の最後の朝
 # at: hotel mihon_hotel
 # priority: +2
-# when: city mihon
-# when: not epilogue mihon
-# then: epilogue
+# when: episode smp_mihon_finale
+# when: not done smp_mihon_epilogue
+# then: smp_mihon_epilogue
 # sources: none
 # background: smp_bg_mihon_hotel
 # speaker: heroine

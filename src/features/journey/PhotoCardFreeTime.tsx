@@ -7,7 +7,6 @@ import { isBudgetDeadEnd } from "../../domain/budget-dead-end";
 import type { GameState } from "../../domain/game";
 import { getTourOffers } from "../../domain/tour";
 import { getTravelWaitOptions } from "../../domain/travel-destinations";
-import { CityProgress } from "./CityProgress";
 import type { FreeTimeHubProps } from "./FreeTimeHub";
 import { FreeTimeBackdrop } from "./FreeTimeBackdrop";
 import { FreeTimeExtras } from "./FreeTimeExtras";
@@ -52,7 +51,7 @@ import { t } from "../../i18n";
  * shared selection (useTravelSelection) travels and rests through the same handlers.
  */
 export function PhotoCardFreeTime({
-  game, onEpilogue, onTravelEvent, onRent, onBookTour, onCancelTour, onTravelWait, onTravelSleep, onBuyOutfit, onWearOutfit,
+  game, onTravelEvent, onRent, onBookTour, onCancelTour, onTravelWait, onTravelSleep, onBuyOutfit, onWearOutfit,
   onEnterShop, nextCityName, onDepart, seenCards, debug = false,
 }: FreeTimeHubProps) {
   const { city } = getCityContent(game.currentCityId);
@@ -253,7 +252,6 @@ export function PhotoCardFreeTime({
         <Icon name="map" /><span className="hud-tool-word">{t("地図")}</span>
       </button>
     </HudScreenTool>
-    <CityProgress game={game} onEpilogue={onEpilogue} />
 
     <section className="photo-menu" aria-label={t("{city}の行き先", { city: city.nameJa })} data-testid="travel-menu">
       {/* 「待機」 is named only while one of its waits can be made (late in the evening none can). Out of money for good in this

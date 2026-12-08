@@ -174,14 +174,16 @@ export type RecapPicture = { path: string; altJa: string; captionJa: string; cre
 
 /**
  * The stories an episode's own parts are read from, as the album records a photo's story (album.ts lineOnScreen): its
- * landmark's guide (the observation has no line), its landmark's quiz scene (docs/17 stage 2c-2), a city finale's scene (2c-3a) and its epilogue. A date's, an
+ * landmark's guide (the observation has no line), its landmark's quiz scene (docs/17 stage 2c-2), a city finale's scene (2c-3a) and the epilogue its `# then:` opens (2c-3b). A date's, an
  * encounter's or an inserted scene's story is never one, even at the same place or in the same place file (the Red Fort's
  * file holds both its own battle and Delhi's finale).
  */
 function episodeStoryIds(episode: EpisodeDefinition): string[] {
   const landmark = landmarks.find((item) => item.id === episode.landmarkId);
   const quiz = scenes.find((scene) => scene.id === (episode.sceneId ?? landmark?.sceneId));
-  return [landmark?.guideStoryId, quiz && (quiz.story.knot ?? quiz.story.storyId), episode.epilogueStoryId].filter((id) => id !== undefined);
+  const then = quiz?.then && "scene" in quiz.then ? quiz.then.scene : undefined;
+  const epilogue = episode.kind === "city_finale" ? scenes.find((scene) => scene.id === then) : undefined;
+  return [landmark?.guideStoryId, ...[quiz, epilogue].map((scene) => scene && (scene.story.knot ?? scene.story.storyId))].filter((id) => id !== undefined);
 }
 
 /**
@@ -341,7 +343,7 @@ export function packingOf(previous: GameState, next: GameState): Packing | null 
 
 // ── 旅の終わりのエンドロール ─────────────────────────────────────────────────────────
 
-/** This change ended the journey: its last city cleared and that city's epilogue read (isJourneyComplete turned true). */
+/** This change ended the journey: its last city cleared (its epilogue's `# on_done: clear`; isJourneyComplete turned true). */
 export const journeyEnded = (previous: GameState, next: GameState) => !isJourneyComplete(previous) && isJourneyComplete(next);
 
 /** A city of the credit roll: its name and the album's photos taken there (2026-11-20 user decision: no clear titles or people met). */

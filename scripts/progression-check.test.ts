@@ -30,6 +30,8 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
         { id: "fin", placeId: "pf" }, { id: "dt", placeId: "pd" }],
       routes: [{ fromPlaceId: "hotel", toPlaceId: "pa", cost: 20 }, { fromPlaceId: "pa", toPlaceId: "hotel", cost: 20 },
         { fromPlaceId: "hotel", toPlaceId: "pd", cost: 30 }, { fromPlaceId: "pd", toPlaceId: "hotel", cost: 30 }] }],
+    // The city's clear (its epilogue's `# on_done: clear`) comes at any moment, so it never hides the finale's own errors.
+    clearStarters: [{ sceneId: "epilogue", cityId: "town", anytime: true }],
     ...extra,
   };
 }
@@ -149,38 +151,38 @@ describe("from the current state (the exploration walk)", () => {
   });
 });
 
-describe("check 9: the author-started epilogue (then: epilogue; 3.9 (d))", () => {
+describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_done: clear; 3.9 (d))", () => {
   // "town" is the journey's last city: its epilogue must be able to start.
-  it("stops a city whose then: epilogue scenes can never come, and passes one that can", () => {
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).toEqual([]);
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"] }] }))).toEqual([]);
+  it("stops a city whose clear scenes can never come, and passes one that can", () => {
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"] }] }))).toEqual([]);
     // Its condition can never be met (a battle of no city), or its visit is never reached.
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { battlePlayed: "bt_none" } }] }))[0])
-      .toMatch(/^No way to start the epilogue of city town: .*talk_a/);
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] }] }))).toHaveLength(1);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { battlePlayed: "bt_none" } }] }))[0])
+      .toMatch(/^No way to clear city town: .*talk_a/);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] }] }))).toHaveLength(1);
   });
 
   it("reads a stage-4 starter by its moment: an arrival's scene by its condition at the city's start, a date's", () => {
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true }] }))).toEqual([]);
     // The arrival comes once, before anything of the city is played: a quiz of the city is never played by then.
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { sceneDone: "sc_a" } }] })))
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { sceneDone: "sc_a" } }] })))
       .toHaveLength(1);
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_any", cityId: "town", anytime: true, when: { sceneDone: "sc_a" } }] }))).toEqual([]);
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_dt", cityId: "town", dateIds: ["dt"] }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_any", cityId: "town", anytime: true, when: { sceneDone: "sc_a" } }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", dateIds: ["dt"] }] }))).toEqual([]);
     // A starter with no moment that opens (a ticket counter without admission, a departure): never.
-    expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
   });
 
-  it("stops a city the player leaves by choice too (a city is left only after its epilogue), and warns where some plays lose it", () => {
-    const twoCities = (starter: NonNullable<ProgressionContent["epilogueStarters"]>[number]) => town({}, {
-      journeys: [{ id: "trip", cities: [{ id: "town" }, { id: "later" }], initialBudget: 120, cityTransition: "manual" }], epilogueStarters: [starter] });
+  it("stops a city the player leaves by choice too (a city is left only after its clear), and warns where some plays lose it", () => {
+    const twoCities = (starter: NonNullable<ProgressionContent["clearStarters"]>[number]) => town({}, {
+      journeys: [{ id: "trip", cities: [{ id: "town" }, { id: "later" }], initialBudget: 120, cityTransition: "manual" }], clearStarters: [starter] });
     const never = twoCities({ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] });
-    expect(progressionErrors(never)[0]).toMatch(/^No way to start the epilogue of city town: .*the city is left only after its epilogue \(A19\)$/);
+    expect(progressionErrors(never)[0]).toMatch(/^No way to clear city town: .*the city is left only after its clear \(A19\)$/);
     // Reached only while an item is still held (it can be given away for good).
-    const fragile = town({}, { epilogueStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { item: { id: "key", is: "held" } } }] });
+    const fragile = town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { item: { id: "key", is: "held" } } }] });
     expect(progressionErrors(fragile)).toEqual([]);
-    expect(kinds(fragile)).toContain("epilogue-unreachable");
-    expect(kinds(town({}, { epilogueStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).not.toContain("epilogue-unreachable");
+    expect(kinds(fragile)).toContain("clear-unreachable");
+    expect(kinds(town({}, { clearStarters: [{ sceneId: "fin_head", cityId: "town", battleId: "bt_fin" }] }))).not.toContain("clear-unreachable");
   });
 });
 

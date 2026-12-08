@@ -189,7 +189,7 @@ function battleAvailability(state: GameState, battleId: string, mapChecked: bool
     return { available: false, reason: t("途中の交流を終えてから進めます。") };
   if (state.activeTourism)
     return { available: false, reason: t("観光画面からクイズへ進んでください。") };
-  if (state.activeDate || state.activeEpilogue)
+  if (state.activeDate)
     return { available: false, reason: t("途中の恋愛会話を終えてから試せます。") };
   if (state.activeBattle && state.activeBattle.phase !== "result")
     return {
@@ -747,7 +747,7 @@ export function validateBattleState(state: GameState): void {
   }
   const active = state.activeBattle;
   if (!active) return;
-  if (state.activeDate || state.activeEpilogue)
+  if (state.activeDate)
     throw new Error("恋愛会話とクイズが重複しています。");
   const { battle, quiz } = getActiveBattleContent(active);
   if (battleCityId(battle.id) !== state.currentCityId)

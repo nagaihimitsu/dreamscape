@@ -1,7 +1,6 @@
 import { getCities, getCityContent } from "../content";
 import { deliverSns } from "./sns";
 import { getJourneyForCity } from "../content/journeys";
-import { isAuthoredEpilogueCity, startCityEpilogue } from "./epilogue";
 import { isSceneOpen } from "./game-state-schema";
 import { isCarriedItem, itemUsableIn } from "./item-cities";
 import { isRoundTripDestination, leftCityIds, roundTripPartnerId } from "./round-trip";
@@ -17,45 +16,42 @@ export function getNextCity(state: GameState): ReturnType<typeof getCityContent>
   return getCityContent(next.id);
 }
 
-/** Whether the current city's epilogue has been read: a city is left only after it, in either way of moving on (2026-11-29 user decision). */
-const epilogueRead = (state: GameState) => state.viewedEpilogueCityIds.includes(state.currentCityId);
-
 /**
  * The city of the current city's round trip (行き来できる都市, 2026-11-29 user decision) the party may go to now, at any time:
- * none to a city still being made, none while the city's epilogue waits to be read (cleared: it is read before leaving, as
- * before the next city), and none from the city the journey ends in once it is cleared (its epilogue read, the journey is over).
+ * none to a city still being made, and none from the city the journey ends in once it is cleared (the journey is over). A city
+ * is cleared as its epilogue ends (its `# on_done: clear`; docs/17 stage 2c-3b), so it is left only after its epilogue.
  */
 export function getRoundTripCity(state: GameState): ReturnType<typeof getCityContent> | undefined {
   const partnerId = roundTripPartnerId(state.currentCityId);
   const partner = partnerId && getCities().find((entry) => entry.id === partnerId);
   if (!partner || partner.productionStatus !== "complete") return undefined;
-  if (state.completedCityIds.includes(state.currentCityId) && (!epilogueRead(state) || !isRoundTripDestination(state.currentCityId))) return undefined;
+  if (state.completedCityIds.includes(state.currentCityId) && !isRoundTripDestination(state.currentCityId)) return undefined;
   return getCityContent(partner.id);
 }
 
-/** Where the party may leave for now: the round trip's other city, or (the city cleared and its epilogue read) the next city. */
+/** Where the party may leave for now: the round trip's other city, or (the city cleared) the next city. */
 export function getDepartureCity(state: GameState): ReturnType<typeof getCityContent> | undefined {
-  return getRoundTripCity(state) ?? (epilogueRead(state) ? getNextCity(state) : undefined);
+  return getRoundTripCity(state) ?? getNextCity(state);
 }
 
 /**
- * The city free time offers to leave for (「…へ出発」): the round trip's other city at any time; else the next city, none
- * before the city's epilogue is read and none for a journey that moves on by itself after the epilogue. None while a tour is
- * booked or running (the departure waits for its end or its cancel).
+ * The city free time offers to leave for (「…へ出発」): the round trip's other city at any time; else the next city once the
+ * city is cleared, none for a journey that moves on by itself after its clear. None while a tour is booked or running (the
+ * departure waits for its end or its cancel).
  */
 export function getPlayerDeparture(state: GameState): ReturnType<typeof getCityContent> | undefined {
   if (state.tour !== null) return undefined;
   return getRoundTripCity(state) ??
-    (getJourneyForCity(state.currentCityId)?.cityTransition === "after_epilogue" || !epilogueRead(state) ? undefined : getNextCity(state));
+    (getJourneyForCity(state.currentCityId)?.cityTransition === "after_epilogue" ? undefined : getNextCity(state));
 }
 
 /**
- * The end of a journey: its last city cleared and that city's epilogue read, with no next city to go to (never in the city a
- * round trip goes to: the party comes back from it to the city the journey ends in).
+ * The end of a journey: its last city cleared (its epilogue read), with no next city to go to (never in the city a round trip
+ * goes to: the party comes back from it to the city the journey ends in), once the scenes around the clear have ended.
  */
 export function isJourneyComplete(state: GameState): boolean {
-  return state.completedCityIds.includes(state.currentCityId) && state.viewedEpilogueCityIds.includes(state.currentCityId) &&
-    !getNextCity(state) && !isRoundTripDestination(state.currentCityId) && !state.activeEpilogue && !state.occasion;
+  return state.completedCityIds.includes(state.currentCityId) && !getNextCity(state) && !isRoundTripDestination(state.currentCityId) &&
+    !state.activeScene && !state.occasion;
 }
 
 /**
@@ -116,7 +112,7 @@ export function leaveForNextCity(city: GameState): GameState {
 }
 
 /** The moments' entries (occasion.ts registers them: a stage-4 moment opens when scenes run there; else as before). */
-type MomentOpeners = { depart: (state: GameState) => GameState; epilogue: (state: GameState) => GameState };
+type MomentOpeners = { depart: (state: GameState) => GameState };
 let openers: MomentOpeners | undefined;
 export function registerMomentOpeners(next: MomentOpeners): void { openers = next; }
 const openDepartureMoment = (state: GameState): GameState => {
@@ -124,16 +120,13 @@ const openDepartureMoment = (state: GameState): GameState => {
   return openers ? openers.depart(state) : leaveForNextCity(state);
 };
 
-/** Advance a configured journey only after the current city's result and epilogue.
- * Read the ending even in the last city; only depart to a completed successor.
+/** Advance a configured journey only after the current city's clear (its epilogue's `# on_done: clear`; docs/17 stage 2c-3b),
+ * once the scenes around it have ended; only depart to a completed successor.
  * Callers persist the returned snapshot together with the action that produced it.
  */
 export function advanceCompletedJourneyCity(state: GameState, expectedRevision: number): GameState {
   if (state.revision !== expectedRevision || getJourneyForCity(state.currentCityId)?.cityTransition !== "after_epilogue" ||
       !state.completedCityIds.includes(state.currentCityId) || isSceneOpen(state) || state.travel.activeEvent) return state;
-  // A city whose epilogue its author starts (3.9 (d)): never started here; it departs once cleared and read.
-  if (!state.viewedEpilogueCityIds.includes(state.currentCityId))
-    return isAuthoredEpilogueCity(state.currentCityId) ? state : openers ? openers.epilogue(state) : startCityEpilogue(state, state.currentCityId, expectedRevision);
   // Only to the next city: a round trip is the player's to start (getPlayerDeparture).
   return getNextCity(state) ? departToNextCity(state, expectedRevision) : state;
 }

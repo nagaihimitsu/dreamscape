@@ -5,7 +5,7 @@ import { WALK_MODE_ID } from "../content/transport";
 
 /**
  * The moments of the unified event design that are not a landmark's visit (stage 4, 2.3): the
- * place a date or a finale opens at, the city's epilogue, its departure and an arrival, the
+ * place a date or a finale opens at, the city's departure and an arrival, the
  * hotel's night, a trip by a mode (at the place it leaves) and the ticket counter of an
  * admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
  * priorities before the main part, `after <part>` right after it, the positive ones after the
@@ -15,7 +15,6 @@ import { WALK_MODE_ID } from "../content/transport";
  */
 export type Moment =
   | { kind: "date"; dateId: string; placeId?: string }
-  | { kind: "epilogue"; cityId: string }
   | { kind: "depart"; cityId: string }
   | { kind: "arrive"; cityId: string }
   | { kind: "hotel"; cityId: string; placeId: string }
@@ -33,7 +32,6 @@ export type Moment =
 export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "cityId" | "journeyId">): boolean {
   switch (moment.kind) {
     case "date": return ("date" in at && at.date === moment.dateId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
-    case "epilogue": return "epilogue" in at && at.epilogue === moment.cityId;
     case "depart": return "depart" in at && at.depart === moment.cityId;
     case "arrive": return "arrive" in at && at.arrive === moment.cityId;
     case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneRunsIn(scene, moment.cityId) : at.hotel === moment.placeId);

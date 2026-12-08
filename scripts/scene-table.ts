@@ -212,7 +212,7 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
   if ("shop" in moment) return known(input.shopCity?.(moment.shop), "shop (shop/catalog.json)");
   // Around another scene (docs/17 stage 2b): of the city of the folder (scene-links.ts checks it is that scene's city).
   if ("scene" in moment) return null;
-  const city = "epilogue" in moment ? moment.epilogue : "depart" in moment ? moment.depart : moment.arrive;
+  const city = "depart" in moment ? moment.depart : moment.arrive;
   return known(input.cityExists?.(city) ? city : undefined, "city");
 }
 
@@ -459,16 +459,13 @@ function runsAtMoveTarget(scene: SceneEntry, moment: SceneAt, then: { move: stri
 /**
  * The then: loop a scene repeated always makes with its head (A12, 3.3 check 10), if any: a `then: move` to a place whose visit,
  * ticket counter or trip runs it again; a `then: move` from before a moment's main step the game needs (stage 4: the hotel's night,
- * also on the trip home of 「休む」, the city's finale, also at its place and its ticket counter, the departure, the epilogue), which
- * drops that step each time the moment comes; a `then: epilogue` at the epilogue.
+ * also on the trip home of 「休む」, the city's finale, also at its place and its ticket counter, the departure), which
+ * drops that step each time the moment comes.
  */
 function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, placeLandmarks: (placeId: string) => readonly string[], context: ThenLoopContext): Loop | undefined {
   const then = scene.then;
   if (!then || scene.repeat !== "always") return undefined;
   const before = typeof scene.priority === "number" && scene.priority < 0;
-  if ("epilogue" in then)
-    return scene.at.some((moment) => "epilogue" in moment && moment.epilogue === scene.cityId)
-      ? { sure: true, stops: true, text: `${scene.id} runs at the epilogue of ${scene.cityId} and reopens it by its head's then: epilogue` } : undefined;
   // A then: <scene> (docs/17 stage 2b) plays that scene next: each waits for the player's lines, so a chain of them never stalls the game.
   if ("scene" in then) return undefined;
   const visits = placeLandmarks(then.move);
@@ -487,7 +484,6 @@ function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { m
   const blocked = scene.at.flatMap((moment): { text: string; sure: boolean }[] => {
     if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
     if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];
-    if ("epilogue" in moment) return before ? [{ text: `the epilogue of ${moment.epilogue}`, sure: true }] : [];
     const finale = "place" in moment ? (before ? context.finaleAt?.(moment.place)?.cityId : undefined)
       : "ticket" in moment && context.finaleAt?.(moment.ticket)?.admission ? context.finaleAt(moment.ticket)!.cityId : undefined;
     if (finale) return [{ text: `the finale of ${finale}`, sure: true }];
@@ -539,6 +535,8 @@ export type MomentPlaces = {
   finaleAt: (placeId: string) => string | undefined;
   /** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a): it comes once. */
   finaleScene?: (sceneId: string) => boolean;
+  /** Whether a scene clears its city (a city's epilogue, `# on_done: clear`; docs/17 stage 2c-3b): it comes once. */
+  clearScene?: (sceneId: string) => boolean;
 };
 export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "later-never-again"; message: string };
 
@@ -585,7 +583,8 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
     .map((scene): MomentWarning => ({ kind: "repeat-without-until", message: `Repeated scene without until: ${scene.id} (# repeat: always) has no # until:, ` +
       `so it runs every time ${stageFour(scene).map(momentText).join(", ")} comes` }));
   const afterFinale = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority > 0 : scene.priority === "after battle");
-  const once = (scene: SceneEntry, moment: SceneAt) => "epilogue" in moment || "arrive" in moment || "depart" in moment || "tour" in moment ||
+  const once = (scene: SceneEntry, moment: SceneAt) => "arrive" in moment || "depart" in moment || "tour" in moment ||
+    ("scene" in moment && !!places.clearScene?.(moment.scene)) ||
     ((("scene" in moment && !!places.finaleScene?.(moment.scene)) ||
       ("place" in moment && !places.landmarksAt(moment.place).length && !places.datesAt(moment.place).length && !!places.finaleAt(moment.place))) &&
       afterFinale(scene));

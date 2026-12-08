@@ -2,7 +2,6 @@ import { battles, cityContents, dates, landmarks, tagContext } from "../content"
 import { getJourneyForCity } from "../content/journeys";
 import type { StoryPhoto } from "../content/tags";
 import type { AlbumPhoto } from "./album-state";
-import { activeEpilogueStoryId } from "./epilogue";
 import type { GameState } from "./game-state-schema";
 import { screenFor } from "./screen";
 
@@ -15,8 +14,8 @@ import { screenFor } from "./screen";
 export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[] };
 
 /**
- * The line on screen and the story it is read from, in the order of the screens (screen.ts): an encounter's, an
- * arrival's (once its title card has gone) or an epilogue's or a tour leg's narration, a sightseeing guide's, a
+ * The line on screen and the story it is read from, in the order of the screens (screen.ts): a scene's (an arrival's once its
+ * title card has gone, an epilogue's, a tour leg's narration), a sightseeing guide's, a
  * battle's talk, a date's. Null when no story line shows (free time, the observation, a battle's question, 交際開始).
  * The album and 旅の図鑑 (glossary.ts) record from it.
  */
@@ -24,11 +23,6 @@ export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: 
   const screen = screenFor(state);
   // (Under an arrival's city-name logo, its scene's first line is covered: none shows yet.)
   if (screen === "scene") return state.occasion?.logo ? null : { frame: state.activeScene!.frame, storyId: state.activeScene!.storyId };
-  if (screen === "epilogue") {
-    const active = state.activeEpilogue!;
-    const storyId = activeEpilogueStoryId(active);
-    return storyId ? { frame: active.frame, storyId } : null;
-  }
   if (screen === "tourism") {
     const active = state.activeTourism!;
     const storyId = landmarks.find((landmark) => landmark.id === active.landmarkId)?.guideStoryId;

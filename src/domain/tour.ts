@@ -265,11 +265,11 @@ export function validateTourState(state: GameState): void {
     const from = record.step > 0 ? schedule[record.step - 1].placeId : travel.hotelPlaceId;
     if (travel.day !== record.bookedDay + 1 || occasion?.kind !== "tour" || occasion.tour?.step !== item.step.id ||
         travel.currentPlaceId !== (moved ? item.placeId : from) || travel.minute !== (moved ? item.end : item.start) ||
-        travel.activeEvent || travel.returnReserve !== 0 || state.activeEpilogue) fail();
+        travel.activeEvent || travel.returnReserve !== 0) fail();
     return;
   }
   if (travel.day !== record.bookedDay + 1 || !item || item.step.kind !== "event" || travel.currentPlaceId !== item.placeId ||
       state.occasion?.eventId !== item.step.eventId || state.occasion.trip || state.occasion.ticket ||
       travel.activeEvent?.eventId !== item.step.eventId || travel.activeEvent.placeId !== item.placeId || travel.activeEvent.endMinute !== item.end ||
-      travel.minute < item.start || travel.minute > item.end || travel.returnReserve !== 0 || state.activeEpilogue) fail();
+      travel.minute < item.start || travel.minute > item.end || travel.returnReserve !== 0) fail();
 }

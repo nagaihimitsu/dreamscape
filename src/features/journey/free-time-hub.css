@@ -71,23 +71,6 @@
   .free-time-banner .free-time-banner-plane { display: none; }
 }
 
-/* F2 「エピローグを読む」: the screen's primary action when the city is finished. */
-.free-time-hub .city-progress { max-width: none; margin: 0; padding: 0; border: 0; }
-.free-time-hub .city-complete .secondary {
-  margin: 0;
-  min-height: var(--ds-press-small);
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-action-fill);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  box-shadow: var(--ds-action-shadow);
-  color: var(--ds-action-ink);
-  text-shadow: var(--ds-action-text-shadow);
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-}
-
 /* F20–F22: the remaining actions of the city, one card without a heading. */
 .free-time-extras {
   display: grid;

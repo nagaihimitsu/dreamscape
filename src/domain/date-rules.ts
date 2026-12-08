@@ -158,7 +158,6 @@ export function getDateAvailability(
     state.activeDate ||
     state.activeBattle ||
     state.activeTourism ||
-    state.activeEpilogue ||
     state.activeScene
   )
     return {

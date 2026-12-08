@@ -1,4 +1,4 @@
-import { battles, dates, episodes, landmarks, sceneConditions, scenes } from "../content";
+import { battles, dates, landmarks, sceneConditions, scenes } from "../content";
 import { knotOf, storyFileOf } from "../content/story-address";
 import { meets } from "./conditions";
 import type { GameState } from "./game-state-schema";
@@ -22,17 +22,11 @@ export function sceneConditionReader(state: Readonly<GameState>): ConditionReade
 }
 
 /**
- * The story of the scene on screen, or null: the order of GameApp's screens (an encounter over the
- * epilogue, the guide and the battle's talk, the date last; story-scene-change.ts). For Debug mode only:
+ * The story of the scene on screen, or null: the order of GameApp's screens (a scene, the guide and the battle's talk, the date last; story-scene-change.ts). For Debug mode only:
  * it reads the content by ID, without the fingerprint checks of the scenes' own functions.
  */
 export function activeSceneStoryId(state: Readonly<GameState>): string | null {
   if (state.activeScene) return state.activeScene.storyId;
-  const epilogue = state.activeEpilogue;
-  if (epilogue) {
-    const episode = episodes.find((item) => item.id === epilogue.episodeId);
-    return episode?.epilogueStoryId ?? null;
-  }
   const tourism = state.activeTourism;
   if (tourism) return tourism.phase === "guide" ? landmarks.find((item) => item.id === tourism.landmarkId)?.guideStoryId ?? null : null;
   const battle = state.activeBattle;

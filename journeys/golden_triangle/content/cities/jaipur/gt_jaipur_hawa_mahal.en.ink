@@ -331,7 +331,6 @@ Give it to the hotel kitchen. Tomorrow morning it'll come back on your plate.
 ::: episode gt_jaipur_finale
 kind: city_finale
 required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
-epilogue_story: gt_jaipur_epilogue
 scene: gt_jaipur_finale_battle
 title: Out the Window
 description: On the last night of the trip, a groom's procession. At the gate of the bride's house, you answer questions as the groom's representative.
@@ -344,7 +343,7 @@ clear_description: You answered in front of a crowd and danced in the middle of 
 === gt_jaipur_finale_battle ===
 # scene
 # title: Out the Window
-# then: epilogue
+# then: gt_jaipur_epilogue
 # person: gt_kamla
 # background: gt_bg_jaipur_hawa_mahal
 # ambience: gt_amb_street_traffic

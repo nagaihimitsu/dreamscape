@@ -57,7 +57,7 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean, pref
 const depart = (state: GameState) => restore(openOccasion(state, { kind: "depart" }, state.revision, () => 0));
 /** In the city's free time: its arrival and moments over. */
 const settledIn = (cityId: string) => (state: GameState) =>
-  state.currentCityId === cityId && !state.occasion && !state.activeScene && !state.activeEpilogue && !state.activeBattle;
+  state.currentCityId === cityId && !state.occasion && !state.activeScene && !state.activeBattle;
 const played = (state: GameState) => state.doneSceneIds.includes(QUIZ);
 
 describe("エジプト編 the quiz scene at Cairo's first departure south (before Cairo's finale)", () => {

@@ -23,14 +23,12 @@ export function JourneyStage({ game, cityJa, reasoning, landmarkId }: {
           ? t("{place} · 推理クイズ", { place: landmarks.find((item) => item.id === landmarkId)?.nameJa ?? "" })
           : game.completedCityIds.includes(game.currentCityId) &&
               !game.activeBattle &&
-              !game.activeTourism &&
-              !game.activeEpilogue
+              !game.activeTourism
             ? t("{city} · 都市クリア", { city: cityJa })
             : getCurrentEpisode(game).titleJa}
       </span>
       <span>
-        {game.activeEpilogue ? t("都市エピローグ")
-          : game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
+        {game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
           : game.occasion?.kind === "tour" && game.activeScene ? t("ツアーの移動")
           : game.activeTourism
             ? game.activeTourism.phase === "guide"

@@ -78,7 +78,7 @@ describe("city arrival conversations (a scene at the arrival's moment, under the
     expect(current.inventory.gt_delhi_kamla_memo).toBe(cityId === "delhi" ? "held" : undefined);
     // Reload and the normal automatic-progress pass cannot reintroduce the arrival.
     expect(advanceCompletedJourneyCity(current, current.revision)).toBe(current);
-    expect(current.viewedEpilogueCityIds).toEqual([]);
+    expect(current.completedCityIds).toEqual([]);
   });
 
   it("blocks travel, sightseeing and departure while the arrival is playing", () => {

@@ -5,12 +5,12 @@ import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { landmarkParts } from "../content/tourism-schemas";
 import { encounters } from "../content/encounters";
-import { validateGameState, type GameState } from "../domain/game";
+import type { GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
   atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openEpilogueScene, openQuizScene, openTourismScene, playCityToFinaleResult,
-  playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
+  cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
   checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
@@ -96,7 +96,7 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     date: dates.filter((item) => (item.kind === "normal" || item.kind === "answer" || item.kind === "confession") &&
       travel.events.some((event) => event.id === item.id))
       .map((item) => mark({ id: item.id, name: item.kind === "confession" ? `${item.titleJa}（告白）` : item.titleJa }, atTourOnly(undefined, item.id))),
-    epilogue: episodes.filter((item) => item.cityId === cityId && item.kind === "city_finale" && item.epilogueStoryId)
+    epilogue: episodes.filter((item) => item.cityId === cityId && item.kind === "city_finale" && cityEpilogueId(cityId))
       .map((item) => ({ id: item.id, name: `${city.nameJa}のエピローグ` })),
     occasion: visited.map((item) => mark({ id: item.id, name: `${item.nameJa}の時点` }, atTourOnly(item.id))),
     tour: getCityTours(cityId).map((item) => ({ id: item.id, name: item.titleJa })),
@@ -239,8 +239,6 @@ function openFreeTime(state: GameState, placeId: string, settings: DebugSettings
 /** Build only states the real game functions can start; never alter player data. */
 export function createDebugState(settings: DebugSettings): GameState {
   const cityId = settings.cityId ?? defaultDebugCityId;
-  if (settings.scene === "epilogue" && settings.progress === "initial")
-    throw new Error("エピローグは都市クリア後に開けます。旅の進行を「都市クリア後」にしてください。");
   if (settings.scene === "epilogue") return epilogueDebugState(cityId, settings);
   if (settings.scene === "tour" && settings.progress === "completed")
     throw new Error("ツアーは都市クリアの前に予約します。旅の進行を「旅の開始時」にしてください。");
@@ -263,15 +261,15 @@ export function createDebugState(settings: DebugSettings): GameState {
 }
 
 /**
- * The city's epilogue (scene=epilogue): the finale's `# then: epilogue` opens it (docs/17 stage 2c-3a), so the city is played to
- * its finale, Debug's settings are applied there, and the finale is played until the epilogue opens; a city whose epilogue
- * another scene opens (the sample's) has it opened on its cleared state.
+ * The city's epilogue (scene=epilogue; the scene whose `# on_done: clear` clears the city, docs/17 stage 2c-3b), whatever the
+ * progress setting: the city is played from its start to its finale, Debug's settings are applied there, and the finale is
+ * played until the epilogue opens (its `# then:`; a city whose epilogue another scene opens later, the sample's, as play
+ * reaches it: openEpilogueScene).
  */
 function epilogueDebugState(cityId: string, settings: DebugSettings): GameState {
   if (!episodes.some((item) => item.id === settings.id && item.cityId === cityId && item.kind === "city_finale"))
     throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のフィナーレではありません。`);
-  const played = playFinale(prepared(playCityToFinaleResult(cityStart(cityId), { beforeFinale: true }), settings), settings.id);
-  return validateGameState(played.activeEpilogue ? played : openEpilogueScene(played));
+  return openEpilogueScene(playFinale(prepared(playCityToFinaleResult(cityStart(cityId), { beforeFinale: true }), settings), settings.id));
 }
 
 /** Where the scene starts, for the Debug bar: the landmark, the date's destination or the city; a tour with its step (「予約中」 before it starts). */

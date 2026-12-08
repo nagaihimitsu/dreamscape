@@ -42,10 +42,12 @@ export type LeafValues = {
   sceneDone: string;
   /** The encounter was finished with any option, 「また今度」 included. */
   sceneSeen: string;
+  /**
+   * The scene is running now or was seen (docs/17 stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it
+   * shows from its start; 2026-11-15).
+   */
+  sceneStarted: string;
   datePlayed: string;
-  epilogueViewed: string;
-  /** The city's epilogue is being read now or was read (2026-11-15: a line written in the epilogue shows from its start). */
-  epilogueStarted: string;
   /** `obtained`: the item was ever obtained; the other statuses: its current status. */
   item: { id: string; is: (typeof ITEM_STATUSES)[number] };
   /** `day` 9:00–17:59; `night` from 18:00 until the party sleeps (a rest at 21:00 or a late return counts as night). */
@@ -139,9 +141,8 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   guideRead: id,
   sceneDone: id,
   sceneSeen: id,
+  sceneStarted: id,
   datePlayed: id,
-  epilogueViewed: id,
-  epilogueStarted: id,
   item: z.object({ id, is: z.enum(ITEM_STATUSES) }).strict(),
   time: z.enum(["day", "night"]),
   cityDay: range,
@@ -293,9 +294,8 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("guideRead" in leaf) return { kind: "landmark", id: leaf.guideRead };
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
   if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
+  if ("sceneStarted" in leaf) return { kind: "scene", id: leaf.sceneStarted };
   if ("datePlayed" in leaf) return { kind: "date", id: leaf.datePlayed };
-  if ("epilogueViewed" in leaf) return { kind: "city", id: leaf.epilogueViewed };
-  if ("epilogueStarted" in leaf) return { kind: "city", id: leaf.epilogueStarted };
   if ("item" in leaf) return { kind: "item", id: leaf.item.id };
   if ("rides" in leaf) return { kind: "mode", id: leaf.rides.mode };
   if ("rented" in leaf) return { kind: "mode", id: leaf.rented };

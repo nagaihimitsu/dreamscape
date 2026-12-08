@@ -1346,8 +1346,7 @@ dialog.modal .offline-summary {
   }
   .mobile-play-active > main > .vn-scene,
   .mobile-play-active > main > .battle-screen,
-  .mobile-play-active > main > .tourism-screen,
-  .mobile-play-active > main > #city-epilogue-screen {
+  .mobile-play-active > main > .tourism-screen {
     flex: 1 1 0;
     min-height: 0;
   }
@@ -1356,7 +1355,6 @@ dialog.modal .offline-summary {
     max-height: 30%;
     overflow-y: auto;
   }
-  .mobile-play-active #city-epilogue-screen,
   .mobile-play-active .tourism-screen.guide-active {
     height: 100%;
   }

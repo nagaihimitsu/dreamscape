@@ -3,11 +3,10 @@ import { scenes, tourismClues } from "../../src/content";
 import { getJourney, getJourneyForCity } from "../../src/content/journeys";
 import type { SceneEntry } from "../../src/content/scene-schemas";
 import { validateGameState, type GameState } from "../../src/domain/game";
-import { momentStepAvailability, openEpilogue, openOccasion } from "../../src/domain/occasion";
-import { leaveBattleToFreeTime } from "../../src/domain/scene";
+import { momentStepAvailability, openEventOccasion, openOccasion } from "../../src/domain/occasion";
 import { screenFor } from "../../src/domain/screen";
 import {
-  cityFinaleResult, cityStart, completedCity, departFromClearedCity, openEpilogueScene, playMomentUntil, readEpilogue, withClues,
+  cityEpilogueId, cityFinaleResult, cityStart, completedCity, departFromClearedCity, openEpilogueScene, playMomentUntil, readEpilogue, withClues,
 } from "../../src/dev/scenario-builders";
 import { createDebugState, debugTargets, resolveDebugLaunch } from "../../src/dev/debug-state";
 import { checkDebugClues, debugClueGroups, debugClueIds, withDebugClues } from "../../src/dev/debug-edits";
@@ -23,6 +22,8 @@ import { journeyStorage } from "../../src/persistence/journey-storage";
 // scene added there in memory) runs before the departure's own scenes and goes on to the next city.
 
 const QUIZ = "smp_mihon_special_b_coach";
+/** The city's epilogue: the scene whose `# on_done: clear` clears it (the coach stop's `# at: scene` names it). */
+const EPILOGUE = cityEpilogueId("mihon")!;
 const BELL = "smp_obs_mihon_coach_bell";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 
@@ -57,25 +58,24 @@ beforeAll(() => {
 });
 
 let finale: GameState;
-/** The sample's city cleared (its finale played, back in free time), with the coach stop's clue or without. */
+/** The sample's city after its finale (back in free time, its epilogue still to come), with the coach stop's clue or without. */
 function cleared(clue: boolean): GameState {
   finale ??= cityFinaleResult("mihon");
   const clues = finale.discoveredClueIds.filter((id) => id !== BELL);
-  const result = restore({ ...finale, discoveredClueIds: clue ? [...clues, BELL] : clues });
-  const free = restore(leaveBattleToFreeTime(result, result.revision, () => 0));
+  const free = restore({ ...finale, discoveredClueIds: clue ? [...clues, BELL] : clues });
   expect(screenFor(free)).toBe("free_time");
-  expect(free.completedCityIds).toEqual(["mihon"]);
+  expect(free.completedCityIds).toEqual([]);
   return free;
 }
-/** The city's epilogue as its then: epilogue opens it (the sample writes one, e.g. at the square after the finale): its moment's first stop. */
-const toEpilogue = (state: GameState) => restore(openEpilogue(state, true, () => 0));
+/** The city's epilogue opened as the map opens a scene of no moment (the sample's last morning opens it by then:): its moment's first stop. */
+const toEpilogue = (state: GameState) => restore(openEventOccasion(state, EPILOGUE, () => 0));
 /** The moment played on until the quiz scene has ended and the epilogue itself is open. */
-const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => !current.activeScene && !!current.activeEpilogue);
+const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => current.activeScene?.sceneId === EPILOGUE);
 
 describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => {
   it("is a # scene with its person, its quiz and its reasoning quiz, at its moment", () => {
     const quiz = scenes.find((scene) => scene.id === QUIZ)!;
-    expect(quiz).toMatchObject({ kind: "scene", title: "三時に出た馬車", at: [{ epilogue: "mihon" }], priority: -3, repeat: "once",
+    expect(quiz).toMatchObject({ kind: "scene", title: "三時に出た馬車", at: [{ scene: EPILOGUE }], priority: -3, repeat: "once",
       people: ["smp_mihon_yona"], when: { clue: BELL } });
     expect(quiz.main).toBeUndefined();
     expect(quiz.quiz?.length).toBeGreaterThan(0);
@@ -84,7 +84,7 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
 
   it("starts as the moment's turn when its # when: holds (the clue heard at the bell), and is passed when it does not", () => {
     const heard = toEpilogue(cleared(true));
-    expect(heard.occasion).toMatchObject({ kind: "epilogue", cityId: "mihon", at: QUIZ, started: [QUIZ] });
+    expect(heard.occasion).toMatchObject({ kind: "scene", cityId: "mihon", sceneId: EPILOGUE, at: QUIZ, started: [QUIZ] });
     expect(heard.activeScene?.sceneId).toBe(QUIZ);
     expect(screenFor(heard)).toBe("scene");
     // Without the clue, its # when: is false as its turn comes: the moment goes on without it (to the epilogue itself here; the
@@ -92,9 +92,8 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     const unheard = cleared(false);
     expect(momentStepAvailability(unheard, QUIZ).available).toBe(false);
     const passed = toEpilogue(unheard);
-    expect(passed.activeScene).toBeNull();
-    expect(passed.activeEpilogue).not.toBeNull();
-    expect(passed.occasion).toMatchObject({ kind: "epilogue", at: "main:epilogue", started: [] });
+    expect(passed.activeScene?.sceneId).toBe(EPILOGUE);
+    expect(passed.occasion).toMatchObject({ kind: "scene", at: "main:scene", started: [] });
     expect(passed.doneSceneIds).not.toContain(QUIZ);
   });
 
@@ -106,12 +105,12 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     for (const call of ["question", "feedback", "reasoning"] as const) {
       const at = playMomentUntil(started, (state) => state.activeScene?.call === call);
       expect(at.activeScene).toMatchObject({ sceneId: QUIZ, call });
-      expect(at.occasion).toMatchObject({ kind: "epilogue", at: QUIZ, started: [QUIZ] });
+      expect(at.occasion).toMatchObject({ kind: "scene", at: QUIZ, started: [QUIZ] });
       reload(at);
     }
     // After it: the moment's next step (the epilogue itself here), as saved.
     const after = pastQuiz(started);
-    expect(after.occasion).toMatchObject({ kind: "epilogue", at: "main:epilogue", started: [QUIZ] });
+    expect(after.occasion).toMatchObject({ kind: "scene", at: "main:scene", started: [QUIZ] });
     expect(after.doneSceneIds).toContain(QUIZ);
     reload(after);
   });
@@ -130,8 +129,8 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     const played = restore({ ...before, doneSceneIds: after.doneSceneIds, travelBudget: after.travelBudget });
     expect(momentStepAvailability(played, QUIZ).available).toBe(false);
     const passed = toEpilogue(played);
-    expect(passed.activeScene).toBeNull();
-    expect(passed.occasion).toMatchObject({ at: "main:epilogue", started: [] });
+    expect(passed.activeScene?.sceneId).toBe(EPILOGUE);
+    expect(passed.occasion).toMatchObject({ at: "main:scene", started: [] });
   });
 });
 
@@ -148,8 +147,8 @@ function addDepartureQuiz() {
 describe("a quiz scene placed at a departure (Delhi → Agra, the sample's scene added there in memory)", () => {
   it("runs before the departure's own scenes, resumes from a save, and goes on to them and to the next city", () => {
     const id = addDepartureQuiz();
-    // The epilogue read (a city is left only after it), then 「…へ出発」 opens the departure's moment.
-    const read = readEpilogue(openEpilogueScene(completedCity("delhi")));
+    // The epilogue read (a city is left only after its clear), then 「…へ出発」 opens the departure's moment.
+    const read = completedCity("delhi");
     const departing = restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0));
     const leaving = playMomentUntil(departing, (state) => state.activeScene?.sceneId === id);
     expect(leaving.currentCityId).toBe("delhi");
@@ -165,11 +164,11 @@ describe("a quiz scene placed at a departure (Delhi → Agra, the sample's scene
 
 describe("the scenario builders with a quiz scene at a moment (3.12)", () => {
   it("do not pick up the bell's clue on their default way (its choice is not the first), so the quiz is not played there", () => {
-    const done = completedCity("mihon");
+    const done = cityFinaleResult("mihon");
     expect(done.discoveredClueIds).not.toContain(BELL);
     const ended = readEpilogue(openEpilogueScene(done));
     expect(ended.doneSceneIds).not.toContain(QUIZ);
-    expect(ended.viewedEpilogueCityIds).toContain("mihon");
+    expect(ended.completedCityIds).toContain("mihon");
   });
 
   it("withClues records a clue a scene gives (once), and refuses one that only an observation finds before its visit", () => {
@@ -188,13 +187,13 @@ describe("the scenario builders with a quiz scene at a moment (3.12)", () => {
   });
 
   it("readEpilogue plays the epilogue's quiz scene with the clue, and ends the journey's epilogue", () => {
-    const heard = withClues(completedCity("mihon"), [BELL]);
+    const heard = withClues(cityFinaleResult("mihon"), [BELL]);
     const opened = openEpilogueScene(heard);
-    expect(opened.activeEpilogue).not.toBeNull();
+    expect(opened.activeScene?.sceneId).toBe(EPILOGUE);
     expect(opened.doneSceneIds).toContain(QUIZ);
     const ended = readEpilogue(opened);
-    expect(ended.viewedEpilogueCityIds).toContain("mihon");
-    expect(ended).toMatchObject({ activeScene: null, activeEpilogue: null, occasion: null });
+    expect(ended.completedCityIds).toContain("mihon");
+    expect(ended).toMatchObject({ activeScene: null, occasion: null });
   });
 
   it("departFromClearedCity and cityStart play a departure's quiz scene and arrive in the next city", () => {
@@ -233,7 +232,7 @@ describe("Debug (3.10)", () => {
     // The epilogue opens after the quiz scene its clue lets run (the scenes before an epilogue are played as Debug opens it).
     const opened = createDebugState((launch as { settings: DebugSettings }).settings);
     expect(opened.discoveredClueIds).toContain(BELL);
-    expect(opened.activeEpilogue).not.toBeNull();
+    expect(opened.activeScene?.sceneId).toBe(EPILOGUE);
     expect(opened.doneSceneIds).toContain(QUIZ);
     const refusal = (search: string) => () => resolveDebugLaunch((parseDebugQuery(search) as { query: DebugQuery }).query);
     expect(refusal("?debug&city=mihon&scene=epilogue&clues=smp_obs_mihon_clock_tower_hands"))

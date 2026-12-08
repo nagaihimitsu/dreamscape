@@ -4,7 +4,6 @@ import { getJourney } from "../../src/content/journeys";
 import { insertedScenes } from "../../src/domain/scene";
 import type { SceneEntry } from "../../src/content/scene-schemas";
 import { advanceCompletedJourneyCity } from "../../src/domain/city-travel";
-import { canReadCityEpilogue, isAuthoredEpilogueCity } from "../../src/domain/epilogue";
 import { validateGameState, type GameState } from "../../src/domain/game";
 import { isSceneOpen } from "../../src/domain/game-state-schema";
 import { closeRomanceEnding, occasionSteps, openOccasion } from "../../src/domain/occasion";
@@ -14,10 +13,10 @@ import { screenFor } from "../../src/domain/screen";
 import { beginTravelEvent, sleepAtHotel, waitForTravel } from "../../src/domain/travel-game";
 import { createDebugState } from "../../src/dev/debug-state";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
-import { cityStart } from "../../src/dev/scenario-builders";
+import { cityEpilogueId, cityStart } from "../../src/dev/scenario-builders";
 
 // The moment record (the unified event design, stage 3b; 4.8): the order of a visit's steps, the visit recorded as it
-// opens in any order, # then: move / epilogue, the author-started epilogue, the 「交際開始」 screen as a step, the entries
+// opens in any order, # then: move / <scene>, the author-started epilogue, the 「交際開始」 screen as a step, the entries
 // refusing while a scene is open, and Debug's candidate table and 「場面から始める」. On the sample journey (fictional),
 // with its data changed in memory for a test and restored after it.
 
@@ -25,6 +24,8 @@ const TOWER = "mihon_clock_tower";
 const EPISODE = "smp_mihon_main_clock_tower";
 const STALL = "smp_mihon_bookmark_stall";
 const DATE = "smp_mihon_date_tower_square";
+/** The city's epilogue: its scene that clears the city. */
+const EPILOGUE = cityEpilogueId("mihon")!;
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 const tower = () => landmarks.find((item) => item.id === TOWER)!;
 const scene = (id: string) => scenes.find((item) => item.id === id)!;
@@ -107,24 +108,19 @@ describe("# then:", () => {
     expect(restore(moved)).toEqual(moved);
   });
 
-  it("starts the epilogue of a city that writes then: epilogue, even before it is cleared; the game never starts it nor offers the button", () => {
-    patch(scene(STALL), { then: { epilogue: true } });
-    expect(isAuthoredEpilogueCity("mihon")).toBe(true);
+  it("starts the epilogue scene a scene names by then:, even before the city is cleared; the game never starts it by itself", () => {
+    patch(scene(STALL), { then: { scene: EPILOGUE } });
     const start = cityStart("mihon");
-    expect(canReadCityEpilogue(start)).toBe(false);
-    expect(listPlayerActions(start).some((action) => action.kind === "read_epilogue")).toBe(false);
+    expect(start.completedCityIds).not.toContain("mihon");
     const trip = depart(start, EPISODE);
-    const epilogue = playUntil(trip, (state) => !!state.activeEpilogue);
+    const epilogue = playUntil(trip, (state) => state.activeScene?.sceneId === EPILOGUE);
     expect(epilogue.completedCityIds).not.toContain("mihon");
     // The epilogue's moment (stage 4): Lili's farewell (the stall done) ran before it.
-    expect(epilogue.occasion).toMatchObject({ kind: "epilogue", cityId: "mihon", started: ["smp_mihon_lili_seeoff"], at: "main:epilogue" });
-    const read = playUntil(epilogue, (state) => !state.activeEpilogue);
-    expect(read.viewedEpilogueCityIds).toEqual(["mihon"]);
-    // The save check reads an epilogue read before the city is cleared (4.5).
+    expect(epilogue.occasion).toMatchObject({ kind: "scene", cityId: "mihon", started: ["smp_mihon_lili_seeoff"], at: "main:scene" });
+    const read = playUntil(epilogue, (state) => state.activeScene?.sceneId !== EPILOGUE);
+    // Its # on_done: clear clears the city as it ends; the save check reads the state.
+    expect(read.completedCityIds).toEqual(["mihon"]);
     expect(restore(read)).toEqual(read);
-    // Read already: a then: epilogue does nothing and the visit goes on.
-    const again = depart(read, EPISODE);
-    expect(again.occasion?.then).toBeUndefined();
   });
 });
 
@@ -141,7 +137,6 @@ describe("the 「交際開始」 screen and the entries", () => {
     expect(isSceneOpen(shown)).toBe(true);
     // Every entry refuses while a scene (here the screen's occasion) is open.
     expect(beginTravelEvent(shown, EPISODE, "walk", shown.revision)).toBe(shown);
-    expect(openOccasion(shown, { kind: "epilogue" }, shown.revision)).toBe(shown);
     expect(openOccasion(shown, { kind: "depart" }, shown.revision)).toBe(shown);
     expect(sleepAtHotel(shown, "walk", shown.revision)).toBe(shown);
     expect(waitForTravel(shown, 30, shown.revision)).toBe(shown);

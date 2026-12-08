@@ -5,7 +5,6 @@ import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
-import { beginCityEpilogue, canStartAuthoredEpilogue, epilogueOpening } from "./epilogue";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
 import { eventCity, eventPlace, momentHasScenes, momentSchedule, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
@@ -16,7 +15,7 @@ import type { Occasion, OccasionPart, OccasionThen, OccasionTour, OccasionTrip }
 import { mainPartPayments, mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
 import { beginLandmarkGuide, beginLandmarkObservation } from "./tourism";
 import { sceneById, sceneWithoutMoment } from "./scene-effects";
-import { cheapestOnTimeFare, compareRouteCost, findTravelHomeRoutes } from "./travel-routes";
+import { cheapestOnTimeFare, compareRouteCost } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
 import { getTravelEventDefinition, getTravelHomeRoutes, isCompletedTravelEvent, isTravelEventVisible, reasonJa } from "./travel-game";
 import { type AfterPart, type SceneEntry, type SceneMain, type SceneThen } from "../content/scene-schemas";
@@ -32,14 +31,14 @@ import { registerOccasionHooks } from "./occasion-hooks";
  * scenes before the main group (negative priorities), each main part with its `after <part>`
  * scenes, the observation as the place `after observe` scenes return to, the positive
  * priorities — and closes the occasion (the time window settles) when nothing is left. A scene's
- * `# then:` ends the occasion right after the scene: the move (or the epilogue) opens next.
+ * `# then:` ends the occasion right after the scene: the move (or the next scene) opens next.
  *
  * Stage 4 adds the other moments of 2.3, each opened only when a scene runs there (otherwise the
  * game goes on as before): the date's and the finale's scenes around their main part (`after date`,
  * `after battle`; `place <place>` matches them too), a trip's scenes at the place it leaves (the
  * "move" part applies the move afterwards) and the ticket counter's before the entry, the hotel's
  * before and after the night (the "sleep" part; the party is at the hotel at its arrival time first,
- * decision 44), the city's epilogue, its departure (then the next city's arrival) and an arrival
+ * decision 44), the city's departure (then the next city's arrival) and an arrival
  * (its scenes before the city-name logo, the logo, then its scenes after it in number order: docs/17 1-3).
  * Tour stages 2b and 3 add a running tour's steps: a leg's own moment (its scenes before the move in number order — its
  * narration, the in-car talk —, its move, its scenes after it), and an event step's scenes around its visit.
@@ -48,7 +47,7 @@ import { registerOccasionHooks } from "./occasion-hooks";
 
 /** Whether one of the scene fields is open (the occasion itself waits for them). */
 const sceneRunning = (state: Readonly<GameState>) =>
-  !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.activeEpilogue);
+  !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene);
 
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 
@@ -174,7 +173,7 @@ export function occasionMoment(occasion: Occasion): Moment | undefined {
     case "visit": return undefined;
     case "date": return occasion.eventId ? { kind: "date", dateId: occasion.eventId, placeId: eventPlace(city, occasion.eventId) } : undefined;
     case "hotel": return { kind: "hotel", cityId: city, placeId: getCityContent(city).travelSettings.hotelPlaceId };
-    case "epilogue": case "depart": case "arrive": return { kind: occasion.kind, cityId: city };
+    case "depart": case "arrive": return { kind: occasion.kind, cityId: city };
     case "tour": return occasion.tour ? tourMoment(occasion.tour) : undefined;
     case "shop": return occasion.shop ? { kind: "shop", shopId: occasion.shop } : undefined;
     case "scene": return occasion.sceneId ? { kind: "scene", sceneId: occasion.sceneId, ...(occasion.eventId ? { placeId: eventPlace(city, occasion.eventId) } : {}) } : undefined;
@@ -208,8 +207,7 @@ function nextIndex(steps: readonly Step[], at: string | null, ran: readonly Occa
 function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefined {
   const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   const main: SceneMain | undefined = part === "guide" && landmark ? { guide: landmark.id }
-    : part === "date" && occasion.eventId ? { date: occasion.eventId }
-        : part === "epilogue" && occasion.cityId ? { epilogue: occasion.cityId } : undefined;
+    : part === "date" && occasion.eventId ? { date: occasion.eventId } : undefined;
   return main && mainScene(main);
 }
 
@@ -243,7 +241,6 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
   else if (part === "leg_move") return moveTourLeg(state);
   else if (part === "sleep") return sleep(state);
   else if (part === "depart") return openArrival(leaveForNextCity({ ...state, occasion: null }));
-  else if (part === "epilogue" && occasion.cityId) started = beginCityEpilogue(state, occasion.cityId);
   // An arrival's city-name logo (docs/17 1-3): shown over the scene that follows, in a city reached for the first time.
   else if (part === "logo") return firstArrival(state) ? withOccasion(state, { ...occasion, logo: true }) : state;
   if (!started || started === state) return undefined;
@@ -365,19 +362,6 @@ function landmarkAt(state: Readonly<GameState>, placeId: string): string | undef
 }
 
 /**
- * The fare home a then: epilogue keeps back: a trip whose move has not run is dropped (4.1), so the party stays where it
- * is; the cheapest way home from there that arrives in time, at the minute the occasion settles ("none": no way home from
- * there; "late": none arrives in time).
- */
-function epilogueReturnFare(state: Readonly<GameState>): number | "none" | "late" {
-  const occasion = state.occasion;
-  if (!occasion?.trip || occasion.ran.includes("move")) return state.travel.returnReserve;
-  const homes = findTravelHomeRoutes(getUsableRoutes(state as GameState), state.travel.currentPlaceId, state.travel.hotelPlaceId);
-  if (!homes.length) return "none";
-  return cheapestOnTimeFare(homes, state.travel.activeEvent?.endMinute ?? state.travel.minute) ?? "late";
-}
-
-/**
  * The time of a `# then: move` (4.2: the same commitment as a map departure): it leaves as this occasion settles. A main part there
  * opens when it passes the map's check (planTravelEvent: arrival before the day's end, the place's and the event's windows, closed
  * weekdays, the way home within the day; the event's time as the map reads it, a retry's included); when it cannot open now, the
@@ -406,18 +390,13 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
 /**
  * What a decided `# then:` keeps back until it runs (2.3, 4.4): the fare home from where it leaves the party (as runThen keeps it
  * back), and what it pays there: the main parts of the visit a then: move opens (its fare and admission were paid as it was
- * decided), or the epilogue's first payment. The scene's later choices spend only what is left (reservations.ts).
+ * decided), or what the next scene pays. The scene's later choices spend only what is left (reservations.ts).
  */
 export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
   const then = state.occasion?.then;
   if (!then) return undefined;
   // A then: <scene> (docs/17 stage 2b) plays here: today's fare home, and what that scene pays when it is done.
   if ("scene" in then) return { money: state.travel.returnReserve + Math.max(0, -(sceneById(then.scene)?.done.money ?? 0)) };
-  if ("epilogue" in then) {
-    const fare = epilogueReturnFare(state);
-    const epilogue = mainScene({ epilogue: state.currentCityId })?.done;
-    return { money: (typeof fare === "number" ? fare : state.travel.returnReserve) + Math.max(0, -(epilogue?.money ?? 0)) };
-  }
   const timing = moveTiming(state, then.move, { mode: then.modeId, cost: 0, minutes: then.minutes }, then.eventId);
   const payments = then.eventId ? mainPartPayments(state, then.eventId) : { money: 0 };
   return { money: ("fare" in timing ? timing.fare : state.travel.returnReserve) + payments.money };
@@ -432,8 +411,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   // A running tour (tour stage 2a) goes on from its visit: no then: leaves it. A booked tour starts the morning after its night:
   // a then: of the hotel's scenes after waking does not run, so the start is never skipped (A20).
   const tour = state.tour;
-  if (tour?.status === "running") return { ok: false, reason: "epilogue" in then ? t("ツアーの途中ではエピローグに進めません。")
-    : "scene" in then ? t("ツアーの途中では、ほかの場面へ続けられません。") : t("ツアーの途中では移動できません。") };
+  if (tour?.status === "running") return { ok: false, reason: "scene" in then ? t("ツアーの途中では、ほかの場面へ続けられません。") : t("ツアーの途中では移動できません。") };
   if (tour?.status === "booked" && state.travel.day === tour.bookedDay + 1) return { ok: "still" };
   // What a booked tour keeps back for its event steps (tourKeepBack) is not spent by the then: either.
   const kept = tourKeepBack(state);
@@ -447,17 +425,6 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
     const money = Math.max(0, -(next.done.money ?? 0));
     if (state.travelBudget - paying < state.travel.returnReserve + money) return { ok: false, reason: t("この先の場面での支払いや帰りのための旅行予算が足りません。") };
     return { ok: true, plan: { scene: next.id, sceneId }, cost: 0 };
-  }
-  if ("epilogue" in then) {
-    if (!canStartAuthoredEpilogue(state as GameState, state.currentCityId)) return { ok: "still" };
-    const epilogue = mainScene({ epilogue: state.currentCityId });
-    const money = Math.max(0, -(epilogue?.done.money ?? 0));
-    const reserve = epilogueReturnFare(state);
-    if (reserve === "none") return { ok: false, reason: t("ここからホテルへ帰る経路がありません。") };
-    if (reserve === "late") return { ok: false, reason: t("今日はホテルへの帰路を含めると時間が足りません。") };
-    // (Until it runs, the fare home of today stays kept back too: every save in between keeps it.)
-    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: t("エピローグでの支払いや帰りのための旅行予算が足りません。") };
-    return { ok: true, plan: { epilogue: true, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;
   const routes = getUsableRoutes(state as GameState).filter((route) => route.fromPlaceId === from && route.toPlaceId === then.move &&
@@ -492,11 +459,6 @@ function runThen(state: GameState, nextRoll: () => number): GameState {
   // A then: <scene> (docs/17 stage 2b): that scene's occasion opens here (its # at: scene scenes around it).
   if ("scene" in then) return advanceOccasion(withOccasion(closed, { kind: "scene", cityId: closed.currentCityId, sceneId: then.scene, eventId: null,
     landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
-  // The move still to make is dropped (4.1): the fare home is kept back from where the party is.
-  if ("epilogue" in then) {
-    const reserve = epilogueReturnFare(state);
-    return openEpilogue(typeof reserve !== "number" ? closed : { ...closed, travel: { ...closed.travel, returnReserve: reserve } }, true, nextRoll);
-  }
   const cityId = closed.currentCityId;
   const arrival = closed.travel.minute + then.minutes;
   // The fare home kept back as planThen planned it (the cheapest way home in time after the main part there, or on arriving).
@@ -553,9 +515,9 @@ export function validateOccasionState(state: GameState): void {
     if (occasion.cityId !== state.currentCityId || getCityShop(state.currentCityId)?.id !== occasion.shop || occasion.eventId !== null ||
         occasion.landmarkId !== null || state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
         occasion.ticket || occasion.then) fail();
-  } else if (occasion.kind === "hotel" || occasion.kind === "epilogue" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
+  } else if (occasion.kind === "hotel" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
     // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event nor landmark.
-    const parts = { hotel: ["move", "sleep"], epilogue: ["epilogue"], depart: ["depart"], arrive: ["logo"], tour: ["leg_move"] }[occasion.kind];
+    const parts = { hotel: ["move", "sleep"], depart: ["depart"], arrive: ["logo"], tour: ["leg_move"] }[occasion.kind];
     if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || occasion.landmarkId !== null || state.travel.activeEvent ||
         occasion.parts.join() !== parts.join() || occasion.ticket || (occasion.kind === "hotel") !== !!occasion.trip ||
         (occasion.kind === "hotel" && occasion.trip!.to !== state.travel.hotelPlaceId)) fail();
@@ -583,40 +545,22 @@ export function validateOccasionState(state: GameState): void {
 
 /**
  * The entries that open something besides the map's departure (4.2): every one goes through here,
- * then the occasion advances in the same action. The new journey's arrival, the city's epilogue
- * (free time's or the finale result's 「エピローグへ」), and the departure to the next city. (The
- * map's departure opens its occasion in beginTravelEvent; a then: in runThen.)
+ * then the occasion advances in the same action. The new journey's arrival and the departure to the next city. (The
+ * map's departure opens its occasion in beginTravelEvent; a then: in runThen. The city's epilogue is a scene a then: opens:
+ * docs/17 stage 2c-3b.)
  */
-export type OccasionEntry = { kind: "arrive" } | { kind: "epilogue" } | { kind: "depart" };
+export type OccasionEntry = { kind: "arrive" } | { kind: "depart" };
 export function openOccasion(state: GameState, entry: OccasionEntry, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   if (state.revision !== expectedRevision) return state;
   if (entry.kind === "arrive") return advanceOccasion(openArrival(state, nextRoll), nextRoll);
-  if (entry.kind === "depart") return advanceOccasion(departToNextCity(state, expectedRevision), nextRoll);
-  // (The finale result's 「エピローグへ」 leaves the result and closes its occasion first: epilogueOpening.)
-  const opened = openEpilogue(state, false, nextRoll);
-  return opened === state ? state : advanceOccasion(opened, nextRoll);
+  return advanceOccasion(departToNextCity(state, expectedRevision), nextRoll);
 }
 
-// ── Stage 4's moments that open by themselves (2.3): the epilogue, the departure, the arrival, the hotel ───────────
+// ── Stage 4's moments that open by themselves (2.3): the departure, the arrival, the hotel ───────────
 
-/** A moment's occasion with no map event (the hotel's, the epilogue's, the departure's, an arrival's, a tour leg's). */
-const momentOccasion = (kind: "hotel" | "epilogue" | "depart" | "arrive" | "tour" | "shop", cityId: string, parts: OccasionPart[], trip?: OccasionTrip): Occasion =>
+/** A moment's occasion with no map event (the hotel's, the departure's, an arrival's, a tour leg's). */
+const momentOccasion = (kind: "hotel" | "depart" | "arrive" | "tour" | "shop", cityId: string, parts: OccasionPart[], trip?: OccasionTrip): Occasion =>
   ({ kind, cityId, eventId: null, landmarkId: null, parts, ran: [], at: null, started: [], ...(trip ? { trip } : {}) });
-
-/** Whether a main part's scene has a `# then:` (its head or a choice; an arrival's or an epilogue's runs only inside its moment). */
-const hasThen = (scene: SceneEntry | undefined) => !!scene && (!!scene.then || scene.options.some((option) => !!option.then));
-
-/**
- * The city's epilogue (free time's or the finale result's 「エピローグへ」, the automatic one, or a `then: epilogue`):
- * through its moment when scenes run there or the epilogue has a then: (stage 4), else at once as before.
- */
-export function openEpilogue(state: GameState, authored: boolean, nextRoll: () => number = secureRomanceRoll): GameState {
-  const cityId = state.currentCityId;
-  const opening = epilogueOpening(state, cityId, authored);
-  if (!opening) return state;
-  if (!momentHasScenes({ kind: "epilogue", cityId }) && !hasThen(mainScene({ epilogue: cityId }))) return beginCityEpilogue(opening, cityId);
-  return advanceOccasion({ ...opening, revision: opening.revision + 1, occasion: momentOccasion("epilogue", cityId, ["epilogue"]) }, nextRoll);
-}
 
 /**
  * The next city's arrival (a new journey's first city: its opening): its moment, when scenes run there (the arrival's conversation is
@@ -697,7 +641,7 @@ export function enterShop(state: GameState, expectedRevision: number, nextRoll: 
   return sceneRunning(opened) ? opened : state;
 }
 
-registerMomentOpeners({ depart: (state) => openDeparture(state), epilogue: (state) => openEpilogue(state, false) });
+registerMomentOpeners({ depart: (state) => openDeparture(state) });
 
 registerOccasionHooks({
   advance: (state, nextRoll) => advanceOccasion(state, nextRoll),

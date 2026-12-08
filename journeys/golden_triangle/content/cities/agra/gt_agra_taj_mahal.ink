@@ -344,7 +344,6 @@ wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを�
 ::: episode gt_agra_finale
 kind: city_finale
 required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
-epilogue_story: gt_agra_epilogue
 scene: gt_agra_finale_battle
 title: 一番いい話
 description: 名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。
@@ -357,7 +356,7 @@ clear_description: 新婚ではないと、人前で言えた。ガイドは明�
 === gt_agra_finale_battle ===
 # scene
 # title: 一番いい話
-# then: epilogue
+# then: gt_agra_epilogue
 # on_done: item gt_agra_anwar_petha
 # person: gt_anwar
 # background: gt_bg_agra_taj_mahal

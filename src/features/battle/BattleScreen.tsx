@@ -48,14 +48,13 @@ interface Props {
   onChoose?: (index: number) => boolean;
   onAnswer: (id: string) => boolean;
   onLeave?: () => void;
-  /** The leave button's words when it leads somewhere else than free time (a battle whose head says then: epilogue: 「エピローグへ進む」). */
+  /** The leave button's words when it leads somewhere else than free time (a running tour's 「ツアーを続ける」). */
   leaveLabel?: string;
   onNotebook?: () => void;
   onPress: () => void;
   onSubmitEvidence: () => void;
   onNextEpisode?: () => void;
   nextIsFinale?: boolean;
-  onEpilogue?: () => void;
 }
 
 export function BattleScreen({
@@ -76,7 +75,6 @@ export function BattleScreen({
   onSubmitEvidence,
   onNextEpisode,
   nextIsFinale,
-  onEpilogue,
 }: Props) {
   const active = game.activeBattle!;
   const { battle, quiz } = getActiveBattleContent(active);
@@ -227,7 +225,6 @@ export function BattleScreen({
   const shownAnswer = holding ? undefined : answer;
   // The result's ways on (BattleResult): one is taken by a tap anywhere, several are buttons.
   const resultWays: ResultWay[] = isResult ? [
-    ...(onEpilogue ? [{ labelJa: t("エピローグへ進む"), onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
     ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? t("街歩きへ戻る") : t("街歩きへ進む")), onPress: onLeave }] : []),
     ...(onNextEpisode ? [{ labelJa: nextIsFinale ? t("都市ボスに挑む") : t("次の観光地へ進む"), onPress: onNextEpisode, testId: "next-tourism" }] : []),
   ] : [];

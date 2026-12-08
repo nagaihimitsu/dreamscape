@@ -70,14 +70,14 @@ export function installTestCity(options: {
   // The scene table is read-only for the game; only these fixtures add to it (and take their copies back).
   const sceneTable = scenes as SceneEntry[];
   const clone = <T>(value: T): T => structuredClone(value);
-  /** A quiz scene (a landmark's, the finale's): the template's knot under its own ID, of this city, open from the start (its
-   * `# when:` and a `then:` other than the epilogue name the template's IDs); its reasoning reads the landmark's copied clues. */
-  const copyScene = (source: SceneEntry, sceneId: string, clueIds: ReadonlyMap<string, string>) => {
-    const { when: _when, then, ...copied } = clone(source);
+  /** A scene (a landmark's quiz, the finale's, the epilogue): the template's knot under its own ID, of this city, open from the
+   * start (its `# when:` and `then:` name the template's IDs: `then` replaces it); its reasoning reads the landmark's copied clues. */
+  const copyScene = (source: SceneEntry, sceneId: string, clueIds: ReadonlyMap<string, string>, then?: SceneEntry["then"]) => {
+    const { when: _when, then: _then, ...copied } = clone(source);
     const reasoning = copied.reasoning && { ...copied.reasoning,
       caseClueIds: copied.reasoning.caseClueIds.map((clueId) => clueIds.get(clueId)!),
       correctClueIds: copied.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!) };
-    sceneTable.push({ ...copied, id: sceneId, cityId, ...(then && "epilogue" in then ? { then } : {}), ...(reasoning ? { reasoning } : {}) });
+    sceneTable.push({ ...copied, id: sceneId, cityId, ...(then ? { then } : {}), ...(reasoning ? { reasoning } : {}) });
   };
   /** A landmark with its guide (a scene shares its knot: its fingerprint belongs to its address), its quiz scene and its
    * own copies of its clues. */
@@ -104,7 +104,7 @@ export function installTestCity(options: {
   const normal = { ...withoutWhen(clone(template.normal.episode)), id: id("episode"), cityId, landmarkId: id("landmark"),
     requiredEpisodeIds: [] };
   const finale = { ...withoutWhen(clone(template.finale.episode)), id: id("finale"), cityId, sceneId: id("final_battle"),
-    epilogueStoryId: template.finale.episode.epilogueStoryId!, requiredEpisodeIds: [normal.id] };
+    requiredEpisodeIds: [normal.id] };
   episodes.push(normal, finale);
   const normalLandmark = copyLandmark(template.normal.landmark, normal.landmarkId, template.normal.scene, id("battle"));
 
@@ -116,8 +116,9 @@ export function installTestCity(options: {
     const landmark = copyLandmark(role.landmark, id(`special_${kind}_landmark`), role.scene, sceneId);
     return [{ sceneId, landmark }];
   });
-  // The finale's scene (docs/17 stage 2c-3a), its then: epilogue kept.
-  copyScene(template.finale.scene, finale.sceneId, new Map());
+  // The finale's scene (docs/17 stage 2c-3a), and the epilogue its then: opens (2c-3b), which clears this city.
+  copyScene(template.finale.epilogue, id("epilogue"), new Map());
+  copyScene(template.finale.scene, finale.sceneId, new Map(), { scene: id("epilogue") });
 
   // Optional: a normal date at the city's place, open from the start (its conditions are not copied).
   const date = template.date && (() => {

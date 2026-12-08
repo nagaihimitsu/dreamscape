@@ -18,7 +18,6 @@ when: episode eg_cairo_main_great_sphinx
 when: episodes cairo >= 4
 when: flag eg_letter_read_3
 when: seen eg_cairo_hazem_swap
-epilogue_story: eg_cairo_epilogue
 scene: eg_cairo_finale_battle
 title: 窯が焼き上がるまで
 description: ラシードから伝言が届いた。ギザの台地の端で、集めた舟をすべて並べるという。
@@ -39,7 +38,7 @@ clear_description: 台地の端に並んだ舟は、どれも空だった。窯�
 === eg_cairo_finale_battle ===
 # scene
 # title: 窯が焼き上がるまで
-# then: epilogue
+# then: eg_cairo_epilogue
 # person: eg_said_baker
 # person: eg_rashid
 # person: eg_hazem
@@ -336,7 +335,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 // サラーハが「明日の朝、舳先の目の印のパン屋へ」と言うので、エピローグの前の推理クイズCが夜明け前のパン屋になる。
 === eg_cairo_finale_hull ===
 # scene
-# at: epilogue cairo
+# at: scene eg_cairo_epilogue
 # priority: -2
 # on_done: clue eg_clue_cairo_receipt
 # person: eg_rashid

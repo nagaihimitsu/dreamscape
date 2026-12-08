@@ -29,13 +29,13 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  * The people met so far, in the order 旅の記録 meets them (not yet grouped by city):
  * - the people of progression/story.json named in the `# person:` of a scene the player has completed (sceneCompleted):
  *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts), a guide read, a date
- *   played, an epilogue read;
+ *   played;
  * - the partner of each quiz played, always under the name the quiz gives them (`enemyNameJa`; 2026-11-25 user decision):
  *   the declared person of the same city with that name, else the one whose portrait the quiz shows
  *   (presentation/characters.json `battleCharacters`; declared under another name), else the one person of that name in
  *   the journey's cities (who followed the story there; 2026-12-07), else the quiz's own partner (its name and role).
  * In a city's order: the arrival's people, then those of the talks and encounters in the order seen, the quiz partners in
- * the order played and the other scenes' (the epilogue's last). One entry a person (the same name in the same city is the
+ * the order played and the other scenes'. One entry a person (the same name in the same city is the
  * same person). Each has the writer's few words: the person's description, else their role, else the quiz's role for its
  * partner (the names set not yet filled in).
  */
@@ -66,7 +66,7 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
     if (entry) add(entry);
   }
   const other = scenes.filter((scene) => !INSERTED_KINDS.includes(scene.kind) && sceneCompleted(scene, game));
-  addPeopleOf([...other.filter((scene) => !(scene.main && "epilogue" in scene.main)), ...other.filter((scene) => !!scene.main && "epilogue" in scene.main)]);
+  addPeopleOf(other);
   // Debug's (GameState.debugMetIds), last, in the order Debug recorded them.
   if (game.debugMetIds?.length) {
     const meetable = meetableEntries(cityIds);

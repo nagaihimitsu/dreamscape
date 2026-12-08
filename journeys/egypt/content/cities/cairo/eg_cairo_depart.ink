@@ -1110,7 +1110,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # priority: -5
 # when: seen eg_cairo_depart_first
 # repeat: always
-# until: epilogue_started cairo
+# until: started eg_cairo_epilogue
 # background: eg_bg_cairo_hotel
 # speaker: narrator
 帳場の台で、支配人が宿帳に、また「ルクソール」と書いた。

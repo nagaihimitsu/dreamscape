@@ -11,11 +11,11 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * |---|---|
  * | `item <item> held` (`obtained`・`gifted`・`used`・`left_behind`) | `item` |
  * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
+ * | `started <scene>` (the scene on screen or seen; docs/17 stage 2c-3b, for the epilogue's `epilogue_started`) | `sceneStarted` |
  * | `visited <landmark>` / `guide <landmark>` | `landmarkVisited` / `guideRead` |
  * | `battle <battle>` / `episode <episode>` / `city <city>` | `battlePlayed` / `episodeCompleted` / `cityCompleted` |
  * | `episodes <city> >= 1` | `episodesCompleted` |
- * | `date <date>` / `epilogue <city>` | `datePlayed` / `epilogueViewed` |
- * | `epilogue_started <city>` (the epilogue on screen or read) | `epilogueStarted` |
+ * | `date <date>` | `datePlayed` |
  * | `time day` / `time night` | `time` |
  * | `day >= 2` / `day <= 3` | `cityDay` |
  * | `journey_day >= 5` / `journey_day <= 7` | `journeyDay` |
@@ -65,14 +65,13 @@ function leafOf(words: string[]): Condition {
     }
     case "seen": return { sceneSeen: one("seen <scene>") };
     case "done": return { sceneDone: one("done <scene>") };
+    case "started": return { sceneStarted: one("started <scene>") };
     case "visited": return { landmarkVisited: one("visited <landmark>") };
     case "guide": return { guideRead: one("guide <landmark>") };
     case "battle": return { battlePlayed: one("battle <battle>") };
     case "episode": return { episodeCompleted: one("episode <episode>") };
     case "city": return { cityCompleted: one("city <city>") };
     case "date": return { datePlayed: one("date <date>") };
-    case "epilogue": return { epilogueViewed: one("epilogue <city>") };
-    case "epilogue_started": return { epilogueStarted: one("epilogue_started <city>") };
     case "rented": return { rented: one("rented <mode>") };
     case "time": {
       const period = one("time day|night");
@@ -146,8 +145,8 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 }
 
 const NAMED: Record<string, string> = {
-  sceneSeen: "seen", sceneDone: "done", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
-  episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date", epilogueViewed: "epilogue", epilogueStarted: "epilogue_started",
+  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
+  episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",
 };

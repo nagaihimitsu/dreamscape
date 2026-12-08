@@ -66,10 +66,12 @@ The wedding is on the last night. Before that, I want to see this city properly.
 ...This time, I'll say where I want to go too.
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
 === gt_jaipur_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
 # person: gt_kamla
+# bgm: touching_moments_four
 # background: gt_bg_jaipur_hotel_courtyard
 # tint: off
 # speaker: narrator

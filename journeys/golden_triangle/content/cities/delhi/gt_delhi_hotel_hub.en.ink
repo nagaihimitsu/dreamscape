@@ -129,12 +129,14 @@ Delhi is a pushy city. If you want something, say you want it. If you stay quiet
 Since we're here, I want to visit them all and solve it. ...Hey, will you solve it with me?
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
 // 【3】足した札：アマンの結婚式の案内を受け取る
 === gt_delhi_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
 # person: gt_aman
 # on_done: item gt_delhi_aman_wedding_invitation
+# bgm: touching_moments_four
 # background: gt_bg_delhi_hotel_room
 # tint: off
 # speaker: narrator

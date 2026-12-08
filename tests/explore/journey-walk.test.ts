@@ -134,7 +134,7 @@ function weight(state: GameState, action: PlayerAction): number {
     case "guide_again": return 0.2;
     case "battle_press": case "scene_press": case "discover": return 0.4;
     case "battle_observe": return 0.1;
-    case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": return 3;
+    case "guide_next": case "observation_next": return 3;
     // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the
     // other city, or back to the city the journey ends in), now and then before (rarely back to a city already done); the departure to a next city stays as it was.
     case "depart": {
@@ -191,7 +191,7 @@ const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   exact: true, battles: new Set(state.battleRecords.filter((item) => item.attempts > 0).map((item) => item.battleId)),
   episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
   guides: new Set(state.completedGuideIds), encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
-  dates: new Set(state.playedDateIds), epilogues: new Set(state.viewedEpilogueCityIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
+  dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),
 });
@@ -206,12 +206,12 @@ const hasFinale = (cityId: string) => episodes.some((episode) => episode.cityId 
 const describeAction = (action: PlayerAction) => JSON.stringify(action);
 
 /** What the walks reached, per journey (printed at the end, never asserted). */
-type Reached = Record<"cities" | "episodes" | "battles" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared" | "epilogues", Set<string>> & { ends: number; steps: number };
+type Reached = Record<"cities" | "episodes" | "battles" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared", Set<string>> & { ends: number; steps: number };
 const reached = new Map<string, Reached>();
 function reachedFor(journeyId: string): Reached {
   if (!reached.has(journeyId)) reached.set(journeyId, {
     cities: new Set(), episodes: new Set(), battles: new Set(), dates: new Set(), encounters: new Set(), rentals: new Set(), rides: new Set(),
-    tours: new Set(), cleared: new Set(), epilogues: new Set(), ends: 0, steps: 0,
+    tours: new Set(), cleared: new Set(), ends: 0, steps: 0,
   });
   return reached.get(journeyId)!;
 }
@@ -236,7 +236,6 @@ function record(start: Start, previous: GameState, state: GameState) {
       if (count > (previous.travel.rideCounts[modeId] ?? 0)) seen.rides.add(`${state.currentCityId}/${modeId}`);
   added(previous.completedTourIds, state.completedTourIds).forEach((id) => seen.tours.add(id));
   added(previous.completedCityIds, state.completedCityIds).forEach((id) => seen.cleared.add(id));
-  added(previous.viewedEpilogueCityIds, state.viewedEpilogueCityIds).forEach((id) => seen.epilogues.add(id));
   if (isJourneyComplete(state) && !isJourneyComplete(previous)) seen.ends++;
 }
 
@@ -366,7 +365,6 @@ function summary(): string {
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,
       count("cities reached", cityIds, seen.cities),
       count("cities cleared", cityIds, seen.cleared),
-      count("epilogues read", cityIds, seen.epilogues),
       count("stops completed", episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.id), seen.episodes),
       count("quizzes started", battleIds, seen.battles),
       count("dates started", dateIds, seen.dates),
@@ -403,9 +401,8 @@ describe("random walk through the game functions", () => {
       "no run from these starts left the start's city (no departure, or no end of the journey from its last city; the summary shows",
       `how far the walks got): a way forward is missing, e.g. a screen whose only controls lead back to it. ${fix}`,
     ].join(" ")).toEqual([]);
-    const missing = (kind: "cleared" | "epilogues") => playable.flatMap((journey) =>
+    const missing = (kind: "cleared") => playable.flatMap((journey) =>
       journey.cities.filter((city) => !reachedFor(journey.id)[kind].has(city.id)).map((city) => `${journey.id}: ${city.id}`));
-    expect(missing("cleared"), `no walk cleared these cities. ${fix}`).toEqual([]);
-    expect(missing("epilogues"), `no walk read the epilogue of these cities. ${fix}`).toEqual([]);
+    expect(missing("cleared"), `no walk cleared these cities (a clear is the end of the epilogue). ${fix}`).toEqual([]);
   });
 });

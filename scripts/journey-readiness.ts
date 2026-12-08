@@ -184,7 +184,6 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
         problem(cityIssues, "finale_prerequisites_mismatch", `フィナーレに全観光の条件がありません: ${cityId}`);
       if (!travel.events.some((event) => event.id === final.id && event.category === "main"))
         problem(cityIssues, "finale_event_missing", `フィナーレの地点が未登録: ${cityId}`);
-      if (!final.epilogueStoryId || !input.storyExists(final.epilogueStoryId)) problem(cityIssues, "epilogue_missing", `エピローグが未登録: ${cityId}`);
       // Its quiz is its scene (`scene:`; docs/17 stage 2c-3a).
       if (!final.sceneId || !input.storyExists(final.sceneId))
         problem(cityIssues, "finale_scene_missing", `フィナーレのクイズの場面が未登録: ${final.sceneId ?? cityId}`);

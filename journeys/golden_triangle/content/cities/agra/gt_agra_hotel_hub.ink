@@ -198,12 +198,14 @@ INCLUDE modules.ink
 ヴィノードの携帯が鳴った。列車が着いたらしい。彼は読めない名前の紙を助手席に置き、駅の方へ車を出した。
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
 // 【3】足した札：ペーターを食べ切る
 === gt_agra_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
 # person: gt_anwar
 # on_done: use gt_agra_anwar_petha
+# bgm: touching_moments_four
 # background: gt_bg_agra_hotel_hub
 # speaker: narrator
 宿に戻ると、ロビーの長椅子で、アンワルが甥のサミールとチャイを飲んでいた。銀の杖が、壁に立てかけてある。

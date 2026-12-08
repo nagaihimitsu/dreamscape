@@ -33,13 +33,9 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   sceneDone: [{ sceneDone: "x1" }, { ...base, doneSceneIds: ["x1"], seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x1"] }],
   sceneSeen: [{ sceneSeen: "x1" }, { ...base, seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x2"] }],
   datePlayed: [{ datePlayed: "d1" }, { ...base, playedDateIds: ["d1"] }, base],
-  epilogueViewed: [{ epilogueViewed: "c1" }, { ...base, viewedEpilogueCityIds: ["c1"] }, { ...base, completedCityIds: ["c1"] }],
-  // The city's epilogue on screen counts (only what the leaf reads of it is set); none on screen does not.
-  epilogueStarted: (() => {
-    const episode = episodes[0];
-    const on = { episodeId: episode.id } as unknown as GameState["activeEpilogue"];
-    return [{ epilogueStarted: episode.cityId }, { ...base, activeEpilogue: on }, base];
-  })(),
+  // Seen, or on screen now (only what the leaf reads of the scene is set); another scene does not count.
+  sceneStarted: [{ sceneStarted: "x1" }, { ...base, seenSceneIds: ["x1"] },
+    { ...base, activeScene: { sceneId: "x2" } as unknown as GameState["activeScene"] }],
   item: [{ item: { id: "i1", is: "held" } }, { ...base, inventory: { i1: "held" } }, { ...base, inventory: { i1: "gifted" } }],
   time: [{ time: "night" }, at(18 * 60), at(17 * 60 + 59)],
   cityDay: [{ cityDay: { atLeast: 2, atMost: 3 } }, { ...base, travel: { ...base.travel, day: 3 } }, { ...base, travel: { ...base.travel, day: 4 } }],
@@ -175,10 +171,10 @@ describe("meets", () => {
       expect(meets(state, part)).toBe(available(state));
   });
 
-  it("counts a read epilogue as started, and another city's epilogue as not", () => {
-    expect(meets({ ...base, viewedEpilogueCityIds: ["c1"] }, { epilogueStarted: "c1" })).toBe(true);
-    const other = episodes.find((episode) => episode.cityId !== episodes[0].cityId);
-    if (other) expect(meets({ ...base, activeEpilogue: { episodeId: other.id } as unknown as GameState["activeEpilogue"] }, { epilogueStarted: episodes[0].cityId })).toBe(false);
+  it("counts a scene on screen or seen as started, and another scene as not", () => {
+    expect(meets({ ...base, activeScene: { sceneId: "x1" } as unknown as GameState["activeScene"] }, { sceneStarted: "x1" })).toBe(true);
+    expect(meets({ ...base, seenSceneIds: ["x1"] }, { sceneStarted: "x1" })).toBe(true);
+    expect(meets({ ...base, activeScene: { sceneId: "x2" } as unknown as GameState["activeScene"] }, { sceneStarted: "x1" })).toBe(false);
   });
 
   it("counts a city's episodes as the old chapter rule did, for every city", () => {
