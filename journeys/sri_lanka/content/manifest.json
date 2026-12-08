@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "order": 60,
+  "id": "sri_lanka",
+  "nameJa": "スリランカ編",
+  "status": "preparing",
+  "cities": [
+    {
+      "id": "anuradhapura",
+      "nameJa": "アヌラーダプラ"
+    },
+    {
+      "id": "sigiriya",
+      "nameJa": "シーギリヤ"
+    },
+    {
+      "id": "kandy",
+      "nameJa": "キャンディ"
+    },
+    {
+      "id": "ella",
+      "nameJa": "エラ"
+    },
+    {
+      "id": "tissamaharama",
+      "nameJa": "ティッサマハーラーマ"
+    },
+    {
+      "id": "galle",
+      "nameJa": "ゴール"
+    }
+  ],
+  "currency": {
+    "code": "LKR",
+    "symbol": "Rs ",
+    "unitJa": "スリランカ・ルピー",
+    "unit": "whole"
+  },
+  "initialBudget": 600000,
+  "startWeekday": 0,
+  "initialState": {
+    "affection": 0,
+    "trust": 0,
+    "spark": 0,
+    "romanceStage": 1,
+    "confessionStatus": "none"
+  },
+  "cityPlan": {
+    "lodgingCost": 0,
+    "mainTourismCount": 4,
+    "dateCount": 6
+  },
+  "cityTransition": "manual",
+  "farePartySize": 2,
+  "intercityModes": [
+    "train",
+    "car"
+  ],
+  "transportModes": [
+    {
+      "id": "tuk_tuk",
+      "nameJa": "トゥクトゥク",
+      "movingJa": "トゥクトゥクで移動中",
+      "kind": "three_wheeler"
+    },
+    {
+      "id": "bicycle",
+      "nameJa": "自転車",
+      "movingJa": "自転車で移動中",
+      "kind": "bicycle",
+      "rental": true
+    }
+  ],
+  "authoring": {
+    "eventPrefix": "lk",
+    "observationFile": "journeys/sri_lanka/authoring/drafts/observation-cards.json",
+    "imageDirectory": "assets/tourism/sri_lanka"
+  }
+}

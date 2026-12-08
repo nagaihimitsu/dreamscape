@@ -1,0 +1,1485 @@
+{
+  "schemaVersion": 1,
+  "cityId": "sigiriya",
+  "nameJa": "シーギリヤ",
+  "nameEn": "Sigiriya",
+  "themeJa": "岩の上の王宮と石窟寺院",
+  "countryCode": "LK",
+  "checkedAt": "2026-12-08",
+  "transitSources": {
+    "tuk_tuk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Sigiriya",
+        "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、シーギリヤではトゥクトゥク（三輪タクシー）を頼んで回ることもできるが、体力があればたいていの所は歩いて行ける。"
+      },
+      {
+        "publisher": "Travel Cost Calculator（旅行費用の案内サイト）",
+        "title": "Ancient City of Sigiriya UNESCO Guide (2026) — Entrance Ticket, Hours & Travel Budget",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "村の中の短い移動はトゥクトゥクで 500〜1,000 LKR（1.5〜3ドル）。乗る前に値段を決める。"
+      },
+      {
+        "publisher": "Wikivoyage",
+        "title": "Dambulla",
+        "url": "https://en.wikivoyage.org/wiki/Dambulla",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "シーギリヤからダンブッラ（18km）へはトゥクトゥクで約 Rs 1,000。"
+      }
+    ],
+    "walk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Sigiriya",
+        "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "体力があれば、シーギリヤのたいていの所は歩いて行ける。"
+      }
+    ],
+    "bicycle": [
+      {
+        "publisher": "Travel Cost Calculator（旅行費用の案内サイト）",
+        "title": "Ancient City of Sigiriya UNESCO Guide (2026) — Entrance Ticket, Hours & Travel Budget",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "シーギリヤでは、ほとんどどのゲストハウスでも自転車を借りられ、1日3〜5ドル（1,000〜1,600 LKR）。村のまわりの道を回るのによい。"
+      }
+    ]
+  },
+  "hotel": {
+    "id": "sigiriya_hotel",
+    "nameJa": "シーギリヤの宿",
+    "nameEn": "Sigiriya Hotel",
+    "latitude": 7.9498094,
+    "longitude": 80.7463471,
+    "noteJa": "架空の宿。点はシーギリヤ村の点（シーギリヤ通りの上）で、宿の多い所。シーギリヤ・ロックの西の入口まで直線で約1.1km",
+    "sources": [
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "シーギリヤの宿の点（ゲーム用の値）",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "宿は架空。点（7.9498094, 80.7463471）は OpenStreetMap のシーギリヤ村の点（node 2051197997）で、シーギリヤ通り（way 337927388）の上。特定の宿を指さない。"
+      },
+      {
+        "publisher": "Travel Cost Calculator（旅行費用の案内サイト）",
+        "title": "Ancient City of Sigiriya UNESCO Guide (2026) — Entrance Ticket, Hours & Travel Budget",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "安い宿（1泊15〜35ドル）は、シーギリヤ〜イナマルワ通り沿いの家族で営むゲストハウス。"
+      }
+    ]
+  },
+  "rental": {
+    "placeIds": [
+      "sigiriya_hotel"
+    ],
+    "cost": 9600,
+    "sources": [
+      {
+        "publisher": "Travel Cost Calculator（旅行費用の案内サイト）",
+        "title": "Ancient City of Sigiriya UNESCO Guide (2026) — Entrance Ticket, Hours & Travel Budget",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "シーギリヤでは、ほとんどどのゲストハウスでも自転車を借りられ、1日3〜5ドル（1,000〜1,600 LKR）。"
+      },
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "貸し自転車の料金（ゲーム用の値）",
+        "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "宿で2台を借りて、シーギリヤにいる間（3日と仮定）で Rs 9,600（高いほうの1日 Rs 1,600×2台×3日）。滞在の日数はシナリオで変わるので、仮の値。"
+      }
+    ]
+  },
+  "places": [
+    {
+      "id": "sigiriya_rock",
+      "role": "main",
+      "access": "map",
+      "nameJa": "シーギリヤ・ロック",
+      "nameEn": "Sigiriya Rock",
+      "latitude": 7.9576235,
+      "longitude": 80.7535068,
+      "coordinateNoteJa": "OSM の way 670010691（西の入口の券を確かめる所）の中心。岩の頂上（node 4366143463）ではない。",
+      "descriptionJa": "平原から約200mそびえる岩の上に、5世紀にカッサパ1世が王宮を築いた古代都市の跡。中腹のライオンの門、壁画、鏡の壁、ふもとの庭園が残る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 870
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "シーギリヤ・ロックに登る",
+        "activityMinutes": 180,
+        "admissionCost": 23400
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シーギリヤ（ライオンの岩）は、マータレー県北部のダンブッラの近くにある古代の岩の要塞。年代記『チューラワンサ』によると、カッサパ1世（477〜495年）が新しい都に選び、岩の上に王宮を建て、中腹にライオンの形の門を造った。岩の上の平らな所に上の王宮、中ほどにライオンの門と壁画のある鏡の壁、ふもとに堀・壁・庭園がある。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "岩の頂上は、まわりの地面より200m高い（海抜363m）。岩と金属の階段で登る。開いている時間は 7:00〜17:30。外国人（南アジアの国以外）の券は35ドル（2026年10月で Rs 11,500）。券は外の券売り場ではなく、博物館の中で買う。"
+        },
+        {
+          "publisher": "MySL Travel（スリランカの旅行会社）",
+          "title": "Sigiriya Ticket Price 2026（2026-06-04 更新）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/sigiriya-entrance-fee-for-locals-foreigners/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "外国人（SAARC の国以外）の大人のシーギリヤの券は35ドルで、シーギリヤ博物館にも入れる。券売り場は 6:30〜16:59。"
+        },
+        {
+          "publisher": "MySL Travel（スリランカの旅行会社）",
+          "title": "Sri Lanka Tourist Attraction Ticket Price（2026-03-23 更新）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "料金表では、シーギリヤ・ロックの外国人（SAARC の国以外）の大人は35ドル。"
+        },
+        {
+          "publisher": "Travel Cost Calculator（旅行費用の案内サイト）",
+          "title": "Ancient City of Sigiriya UNESCO Guide (2026) — Entrance Ticket, Hours & Travel Budget",
+          "url": "https://travelcostcalculator.org/unesco/ancient-city-of-sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "遺跡と券売り場は毎日 6:30〜17:30（券売り場は17:00まで）。見て回るには3〜4時間かかる（下の水の庭園、約1,200段の階段、ライオンの足のテラス、博物館）。外国人の大人の券を36ドル（約11,800 LKR）と見積もっている。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "シーギリヤ・ロックの時間と料金（ゲーム用の値）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/sigiriya-entrance-fee-for-locals-foreigners/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームでは 9:00〜14:30 に登りはじめられ、180分（17:30に閉まるまでに下りる）。入場料は外国人の大人35ドルを、1ドル＝Rs 333で2人分 Rs 23,310 とし、Rs 100 単位で切り上げて Rs 23,400。この券で博物館にも入れる。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "緑の庭園の中をまっすぐ延びる道の先に、上が平らな大きな赤茶色の岩がそびえる。岩のすその近くに、横に長いだいだい色の帯がある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Bernard Gagnon／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ シーギリヤ・ロック（2006年の写真）"
+      },
+      "observations": [
+        {
+          "titleJa": "岩のすその、だいだい色の帯",
+          "descriptionJa": "岩のすその近くに、横に長いだいだい色の帯が見える。まわりの岩肌の色とははっきり違う。Wikipedia によると、岩の中ほどには、もとはよく磨いた白いしっくいを塗ったれんがの壁「鏡の壁」がある。",
+          "region": {
+            "x": 0.24,
+            "y": 0.415,
+            "width": 0.34,
+            "height": 0.075
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sigiriya",
+              "url": "https://en.wikipedia.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "鏡の壁は、れんがを積んでよく磨いた白いしっくいを塗った壁で、もとは王が横を歩くと自分の姿が映るほど光っていた。8〜10世紀に訪れた人が書いた詩でおおわれ、考古学者パラナウィターナが685の詩を読み解いた。写真の帯が鏡の壁かどうかは、写真からは決めない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "岩の左下から中ほどへ続く、だいだい色の横の帯。"
+        },
+        {
+          "titleJa": "平らな岩の上の木々",
+          "descriptionJa": "岩の上は平らで、木が並んで生えている。横から見ると、岩はテーブルのような形をしている。",
+          "region": {
+            "x": 0.21,
+            "y": 0.16,
+            "width": 0.38,
+            "height": 0.07
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sigiriya",
+              "url": "https://en.wikipedia.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "岩の平らな頂上に上の王宮の跡があり、岩を掘った貯水槽がある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "岩のいちばん上の、木が並ぶ平らな縁。"
+        },
+        {
+          "titleJa": "岩へまっすぐ向かう道と、れんがの区画",
+          "descriptionJa": "手前から岩へまっすぐ延びる道の両側に、低いれんがの壁で囲まれた区画が並んでいる。道の上に人が小さく見える。",
+          "region": {
+            "x": 0.3,
+            "y": 0.7,
+            "width": 0.42,
+            "height": 0.18
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sigiriya",
+              "url": "https://en.wikipedia.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "岩の西側には、左右がそろった形に造られた王家の庭園があり、水をためる仕組みや、地面の上と下の水の通り道がある。その一部は今も働いている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の下半分の、まっすぐな道と、その両側の低いれんがの壁。写真の説明に向きは書かれていないが、庭園の中から岩を見たものと考えた。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_pidurangala",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ピドゥランガラ",
+      "nameEn": "Pidurangala Rock",
+      "latitude": 7.9658517,
+      "longitude": 80.7623997,
+      "coordinateNoteJa": "OSM の node 2019733819（ふもとのピドゥランガラ寺）。登り口はこの寺の中を通る。岩の頂上ではない。",
+      "descriptionJa": "シーギリヤ・ロックの北約1kmの岩山。古い僧院の跡で、中腹にれんがの大きな寝仏がある。頂上からシーギリヤ・ロックがよく見える。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ピドゥランガラに登る",
+        "activityMinutes": 120,
+        "admissionCost": 2000
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pidurangala Rock",
+          "url": "https://en.wikipedia.org/wiki/Pidurangala_Rock",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ピドゥランガラはシーギリヤ・ロックの約1km北の岩山。昔の仏教の僧院の跡で、考古学の保護地。洞窟に寺があり、5世紀にカッサパ王が建てたと信じられている。れんがの大きな寝仏がある。"
+        },
+        {
+          "publisher": "Salt in our Hair（旅行ブログ）",
+          "title": "Pidurangala Rock: Sigiriya's Most Incredible Viewpoint（2026-11-08 更新）",
+          "url": "https://www.saltinourhair.com/sri-lanka/pidurangala-rock-sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "入場料は1人 LKR 1,000（3ドル）で、通り抜けるピドゥランガラ寺への寄付になる。券は 5:00〜18:00 に売っている。頂上までは30〜40分の少しきつい山歩きで、最後は岩をよじ登る。途中に寝仏と壁画がある。"
+        },
+        {
+          "publisher": "The Common Wanderer（旅行ブログ）",
+          "title": "A Complete Guide to Pidurangala: The Best Views of Sigiriya",
+          "url": "https://thecommonwanderer.com/blog/a-guide-to-pidurangala-rock",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "入場料は1人 LKR 1,000。券売り場は5時に開き18時に閉まるが、厳しくは守られていない。山歩きは45分〜1時間。"
+        },
+        {
+          "publisher": "MySL Travel（スリランカの旅行会社）",
+          "title": "Sri Lanka Tourist Attraction Ticket Price（2026-03-23 更新）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "料金表では、ピドゥランガラ・ロックの外国人（SAARC の国以外）の大人は LKR 1,000。券は現地で買う。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ピドゥランガラの時間と料金（ゲーム用の値）",
+          "url": "https://www.saltinourhair.com/sri-lanka/pidurangala-rock-sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームでは 9:00〜17:00 に登りはじめられ、120分（上り下りと頂上）。入場料は2人分 Rs 2,000（LKR 1,000×2）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "ピドゥランガラの上から見たシーギリヤ・ロック。深い森の上に、上が平らな赤茶色の岩がそびえ、遠くに青い山並みが見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Gayomiw／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の元の画像（6000×4000px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ ピドゥランガラから見たシーギリヤ・ロック"
+      },
+      "observations": [
+        {
+          "titleJa": "岩の上の平らな頂上",
+          "descriptionJa": "向かいのシーギリヤ・ロックは上が平らで、木がこんもり茂っている。",
+          "region": {
+            "x": 0.15,
+            "y": 0.355,
+            "width": 0.235,
+            "height": 0.08
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sigiriya",
+              "url": "https://en.wikipedia.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "シーギリヤの岩の平らな頂上に、上の王宮の跡がある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "岩のいちばん上の、木の茂った平らな部分。"
+        },
+        {
+          "titleJa": "岩肌の階段の線",
+          "descriptionJa": "岩の左の面に、細い線がジグザグに走っている。岩をよじ登る階段の通り道に見える。",
+          "region": {
+            "x": 0.2,
+            "y": 0.43,
+            "width": 0.1,
+            "height": 0.09
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikivoyage",
+              "title": "Sigiriya",
+              "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "シーギリヤの頂上へは、岩と金属の階段で登る。高い所では、岩の横に取りつけただけの階段もある。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "岩の左上の面の、明るい細い線。線が階段かどうかは、写真の大きさでは確かめきれない。"
+        },
+        {
+          "titleJa": "森の向こうの水面と畑",
+          "descriptionJa": "シーギリヤ・ロックの右のすその向こうに、水面がのぞき、その先に開けた緑の平地が広がる。",
+          "region": {
+            "x": 0.4,
+            "y": 0.6,
+            "width": 0.36,
+            "height": 0.08
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sigiriya",
+              "url": "https://en.wikipedia.org/wiki/Sigiriya",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "シーギリヤの南には、人が造った貯水池がある。写真の水面がどの池かは、写真からは決めない。"
+            }
+          ],
+          "reliability": "low",
+          "visualEvidenceJa": "岩の右下の、白っぽく光る水面と、その右の明るい緑の平地。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_dambulla",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ダンブッラ石窟寺院",
+      "nameEn": "Dambulla Cave Temple",
+      "latitude": 7.8566286,
+      "longitude": 80.6484958,
+      "coordinateNoteJa": "OSM の way 431489913（石窟寺院の区画）の中心。ふもとの黄金寺院（way 431488935）ではない。シーギリヤの宿から約20km。",
+      "descriptionJa": "大きな岩の下の5つの洞窟に、153体の仏像と約2,100㎡の壁画がある寺院。紀元前1世紀から続き、スリランカで最も大きく、よく残る石窟寺院。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1050
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ダンブッラ石窟寺院を訪ねる",
+        "activityMinutes": 90,
+        "admissionCost": 6000
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ダンブッラはスリランカで最も大きく、よく残る石窟寺院群。岩はまわりの平原から160mそびえる。主な見どころは5つの洞窟で、仏像153体、スリランカの王の像3体、神々の像4体がある。壁画は2,100㎡。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dambulla",
+          "url": "https://en.wikivoyage.org/wiki/Dambulla",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ダンブッラ石窟寺院（黄金寺院）は 07:00〜19:00、外国人は Rs 3000（現金のみ）（この欄の更新は2025-09-26）。洞窟へは石段を10分上る。黄金の大仏の側から来ると、券を買うために丘の反対側へ回らなければならない。"
+        },
+        {
+          "publisher": "MySL Travel（スリランカの旅行会社）",
+          "title": "Sri Lanka Tourist Attraction Ticket Price（2026-03-23 更新）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "料金表では、ダンブッラ石窟寺院の外国人（SAARC の国以外）の大人は LKR 3,000。博物館の券は別（2ドル）。"
+        },
+        {
+          "publisher": "Salt in our Hair（旅行ブログ）",
+          "title": "Dambulla Cave Temple, Sri Lanka: Our Visiting Guide（2026-11-18 公開）",
+          "url": "https://www.saltinourhair.com/sri-lanka/dambulla-cave-temple/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "2026年2月に、横の入口で約 LKR 3,000（10ドル）を現金で払った。洞窟に入る前に靴を預ける。晴れた日には、上からシーギリヤ・ロックが見える。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ダンブッラ石窟寺院の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Dambulla",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームでは 9:00〜17:30 に訪ねはじめられ、90分（石段の上り下りと5つの洞窟）。入場料は2人分 Rs 6,000（LKR 3,000×2）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1128,
+        "altJa": "大きな岩が屋根のように張り出した下に、白い建物と、上に飾りのある白い門が並ぶ。門の両側の柱にライオンの浮き彫りがある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+        "licenseName": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creditJa": "写真：Dudva／Wikimedia Commons／CC0",
+        "modificationJa": "Wikimedia Commons の元の画像（4005×2823px）の幅1920pxの縮小版を保存し、1600×1128px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC0（著作権を放棄した画像）。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ ダンブッラ石窟寺院"
+      },
+      "observations": [
+        {
+          "titleJa": "白い門の上の飾り",
+          "descriptionJa": "入口の上に、山の形をした白い飾りの壁（破風）がそびえ、まん中に花の模様がある。白い建物は、弓の形のアーチが横に並ぶ。",
+          "region": {
+            "x": 0.3,
+            "y": 0.18,
+            "width": 0.4,
+            "height": 0.24
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Exterior of Dambulla cave temple 3.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Dambulla cave temple",
+              "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "1938年に、アーチの並ぶ柱の列と、破風のある入口が建物に加えられた。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "中央の、白い門の上の山形の壁と、その上の小さな塔。"
+        },
+        {
+          "titleJa": "屋根のように張り出した岩",
+          "descriptionJa": "白い建物の上に、大きな岩が屋根のように張り出している。岩の下の縁は黒っぽく、雨水の跡のような筋がある。",
+          "region": {
+            "x": 0.62,
+            "y": 0.15,
+            "width": 0.38,
+            "height": 0.28
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Exterior of Dambulla cave temple 3.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Dambulla cave temple",
+              "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "5つの洞窟は大きく張り出した岩の下にあり、中が乾くように、岩に水切りの線が刻まれている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "右上の、建物の上に張り出した岩の下の面。水切りの線そのものは、写真からは見分けない。"
+        },
+        {
+          "titleJa": "門の両側のライオン",
+          "descriptionJa": "入口の両側の柱に、前足を上げたライオンの浮き彫りがある。",
+          "region": {
+            "x": 0.32,
+            "y": 0.64,
+            "width": 0.36,
+            "height": 0.11
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Exterior of Dambulla cave temple 3.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "入口の左右の白い柱の、四角い枠の中の動物の浮き彫り。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_polonnaruwa",
+      "role": "main",
+      "access": "tour",
+      "nameJa": "ポロンナルワ",
+      "nameEn": "Polonnaruwa",
+      "latitude": 7.9473418,
+      "longitude": 81.0014847,
+      "coordinateNoteJa": "OSM の way 275333336（聖なる四角形の中のワタダーゲ）の中心。券を買う考古学博物館（way 275336776）ではない。シーギリヤの宿から車で約55km。",
+      "descriptionJa": "11〜13世紀のスリランカの都の跡。王宮、円形の仏塔堂ワタダーゲ、岩に彫った仏像のガル・ヴィハーラなどが広い森の中に残る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 780
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ポロンナルワを巡る",
+        "activityMinutes": 240,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Polonnaruwa Vatadage",
+          "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ポロンナルワのワタダーゲは、ポロンナルワ王国の時代の建物。パラークラマバーフ1世が仏歯を納めるために建てたとも、ニッサンカ・マッラが仏陀の鉢を納めるために建てたとも考えられている。古い都の中の聖なる四角形にある。"
+        },
+        {
+          "publisher": "MySL Travel（スリランカの旅行会社）",
+          "title": "Sri Lanka Tourist Attraction Ticket Price（2026-03-23 更新）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "料金表では、ポロンナルワの古代都市（11〜13世紀の都、ガル・ヴィハーラ、パラークラマ・サムドラ、王宮の跡）の外国人（SAARC の国以外）の大人は30ドル。門の近くで自転車を借りられる。"
+        },
+        {
+          "publisher": "Airial（旅行案内サイト）",
+          "title": "Polonnaruwa Ancient City (2026)",
+          "url": "https://airial.travel/attractions/sri-lanka/polonnaruwa/polonnaruwa-ancient-city-y8ZLEeXR",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "古代都市の開いている時間は 7:00〜17:00。口コミのまとめでは、入場料は1人30ドル。"
+        },
+        {
+          "publisher": "The Common Wanderer（旅行ブログ）",
+          "title": "A Guide To The Sacred City of Polonnaruwa, Sri Lanka",
+          "url": "https://thecommonwanderer.com/blog/polonnaruwa-sri-lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "自転車で回ると、のんびりで4〜5時間。入場料は25ドルと書き、大きな博物館にも入れる。値段は MySL Travel の表（30ドル）と違う。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ポロンナルワの時間と料金（ゲーム用の値）",
+          "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームではツアーで 10:20 ごろに着き、240分見て回る（9:00〜13:00 に始められる）。入場料はツアーの値段に入れるので、この出来事は0。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "青空の下の、れんがの円い壁と石の柱の古い建物。下の段に彫刻の帯と石の柵があり、手前に低い石の基壇が続く。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creditJa": "写真：Josep Renalias／Wikimedia Commons／CC BY 4.0",
+        "modificationJa": "Wikimedia Commons の元の画像（4032×3024px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC BY 4.0。変換した画像も同じ条件で使う。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ ポロンナルワ（ワタダーゲ）"
+      },
+      "observations": [
+        {
+          "titleJa": "壁の外に立つ石の柱",
+          "descriptionJa": "れんがの円い壁の外側に、上に飾りのついた石の柱が並んで立っている。柱の上には何ものっていない。",
+          "region": {
+            "x": 0.68,
+            "y": 0.38,
+            "width": 0.17,
+            "height": 0.17
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Polonnaruwa Vatadage",
+              "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "考古学者パラナウィターナは、石の柱が木の屋根を支えていたと考え、この説が広く受け入れられている（発掘で見つかった釘と瓦もこの説に合う）。屋根はなく、柱にランプや布や仏教の印をつるしたという別の説もある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "右側の、上に丸い飾りのある細い石の柱の並び。"
+        },
+        {
+          "titleJa": "れんがの円い壁",
+          "descriptionJa": "建物のまん中に、れんがを積んだ円い壁がある。壁の内側は写真からは見えない。",
+          "region": {
+            "x": 0.25,
+            "y": 0.29,
+            "width": 0.48,
+            "height": 0.2
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Polonnaruwa Vatadage",
+              "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "上の段はれんがの壁に囲まれ、中に仏塔があり、そのまわりに4体の仏像が4つの入口の方を向いて座っている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "中央上の、赤茶色のれんがの円い壁。"
+        },
+        {
+          "titleJa": "彫刻の帯と石の柵",
+          "descriptionJa": "下の段のまわりに、細かい彫刻の帯が2段に巻いている。その上に、格子の模様の石の柵が並ぶ。",
+          "region": {
+            "x": 0.17,
+            "y": 0.55,
+            "width": 0.65,
+            "height": 0.08
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Polonnaruwa Vatadage",
+              "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "建物全体が石の彫刻で飾られている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "中ほどの、横に長い彫刻の帯と、その上の格子の石の柵。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_kandalama",
+      "role": "date",
+      "access": "map",
+      "nameJa": "カンダラマ・ウェワ",
+      "nameEn": "Kandalama Reservoir",
+      "latitude": 7.8779297,
+      "longitude": 80.6918704,
+      "coordinateNoteJa": "OSM のカンダラマ通り（way 732089376）の上の点。ため池（relation 3067507）の北西の端に近い。シーギリヤの宿から南西へ直線で約10km。",
+      "descriptionJa": "ダンブッラの東にある、かんがい用のため池。高さ21m・長さ1,600mの堤で川をせき止めて造られ、森の山に囲まれた景色で知られる。",
+      "openingWindows": [],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "カンダラマ・ウェワのほとりを歩く",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandalama Reservoir",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "カンダラマ貯水池（カンダラマ湖と呼ぶのは誤り）は、高さ21m・長さ1,600mのカンダラマのダムで造られた貯水池。水はケキラーワの辺りまでのかんがいに使われる。景色がよく、一年中水があるので、人気の観光地。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "カンダラマ・ウェワの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ほとりの道は開いている時間の決まりがない所として、時間の枠を置かない。入場料は0。ほとりを歩いて景色を見る60分。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 900,
+        "altJa": "くもり空の下の広い湖。水の中から枯れた木の幹が何本も立ち、向こう岸の森の後ろに大きな山が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandalama_Lake.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Manoj Samarakoon／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の元の画像（4608×2592px）の幅1920pxの縮小版を保存し、1600×900px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ カンダラマ・ウェワ"
+      },
+      "destination": {
+        "nameJa": "カンダラマ・ウェワ",
+        "descriptionJa": "ダンブッラの東の、森の山に囲まれた大きなため池。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandalama Reservoir",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "英語で「カンダラマ湖」と呼ばれることがあるが、自然の湖ではなく、人が川をせき止めて造った貯水池。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandalama Reservoir",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "カラー・ウェワに流れこむミリスゴニヤ川をせき止めて造られた。1952〜1957年にかんがい局が直した。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandalama Reservoir",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "長さ4.8km、幅2.3km。近くにカルディヤ・ポクナの森の遺跡がある。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_popham",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ポファム植物園",
+      "nameEn": "Popham's Arboretum",
+      "latitude": 7.8608104,
+      "longitude": 80.6758588,
+      "coordinateNoteJa": "OSM の node 2714398529（Popham's Arboretum）。ダンブッラからカンダラマへ向かう道の近く。シーギリヤの宿から南西へ直線で約12km。",
+      "descriptionJa": "ダンブッラの東の、乾燥地帯の森を育て直した植物園。英国人サム・ポファムが1963年に買った土地から始まり、今は国の研究所が守る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ポファム植物園の森の小道を歩く",
+        "activityMinutes": 60,
+        "admissionCost": 3000
+      },
+      "sources": [
+        {
+          "publisher": "スリランカ環境省",
+          "title": "Opening of Renovated Popham Arboretum as an Eco Tourism Destination for the Nature Lovers（2023-07-20 の発表）",
+          "url": "https://env.gov.lk/web/images/pdf/News/The_Arboretum_-_Media_Note_E.pdf",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "植物園はダンブッラからカンダラマ通りを約2.5km行った所。英国人F・H（サム）・ポファムが1963年に7.5エーカーの低い林を買い、まわりの雑草のような低木を取りのぞいて在来の木の苗を育て、背の高い森にした。1989年に国の基礎研究所（NIFS）に贈られ、研究所が27エーカーを足した。昼は色分けされた4つの小道を案内なしで歩ける。夜はガイドと歩くナイト・サファリ（19:00〜22:00）。"
+        },
+        {
+          "publisher": "AmazingLanka（スリランカの旅行案内サイト）",
+          "title": "Dambulla Popham's Arboretum",
+          "url": "https://amazinglanka.com/wp/pophams-arboretum/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "昼の間は、案内つきでもなしでも、4つの小道（緑・青・ピンク・黄）を自分のペースで歩ける。"
+        },
+        {
+          "publisher": "Holidify（旅行案内サイト）",
+          "title": "Popham's Arboretum, Dambulla - Flora, Fauna, Entry Fees",
+          "url": "https://www.holidify.com/places/dambulla/pophams-arboretum-sightseeing-1256014.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "入場料は1人 LKR 1,500。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ポファム植物園の時間と料金（ゲーム用の値）",
+          "url": "https://www.holidify.com/places/dambulla/pophams-arboretum-sightseeing-1256014.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "昼の小道は「昼の間」としか書かれていないので、9:00〜17:00 に歩きはじめられ、60分とした。入場料は旅行案内サイトの1人 LKR 1,500 の2人分 Rs 3,000（公式の値段は見つからなかった）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "ごつごつした灰色の木の幹が手前に大きく写り、その奥に赤土の小道と森の木々が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falconeria_insignis_at_Pophum's_Arboretum,_Dambulla.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Gihan Jayaweera／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の元の画像（3264×2448px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ ポファム植物園の木"
+      },
+      "destination": {
+        "nameJa": "ポファム植物園",
+        "descriptionJa": "ダンブッラとカンダラマの間の、ひとりの英国人が育てた乾燥地帯の森。"
+      },
+      "facts": [
+        {
+          "publisher": "スリランカ環境省",
+          "title": "Opening of Renovated Popham Arboretum as an Eco Tourism Destination for the Nature Lovers（2023-07-20 の発表）",
+          "url": "https://env.gov.lk/web/images/pdf/News/The_Arboretum_-_Media_Note_E.pdf",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ポファムは、在来の木の苗のまわりの低木を取りのぞくだけで森を育て直した。この「人の手で助ける自然の再生」のやり方は、今も植物園で使われている。"
+        },
+        {
+          "publisher": "スリランカ環境省",
+          "title": "Opening of Renovated Popham Arboretum as an Eco Tourism Destination for the Nature Lovers（2023-07-20 の発表）",
+          "url": "https://env.gov.lk/web/images/pdf/News/The_Arboretum_-_Media_Note_E.pdf",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "夜のサファリでは、ほっそりした体のスレンダーロリス（サルの仲間）とセンザンコウを探す。"
+        },
+        {
+          "publisher": "Jetwing（スリランカのホテル会社）",
+          "title": "Popham's Arboretum: A Perfect Escape into Sri Lanka's Natural Beauty",
+          "url": "https://www.jetwinghotels.com/islandinsider/pophams-arboretum-a-perfect-escape-into-sri-lankas-natural-beauty/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "スリランカでただ一つの乾燥地帯の植物園。ポファムは紅茶の農園で働いていた人で、ダンブッラを旅した時に、マンゴーを育てるつもりで小さな土地を買った。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_ibbankatuwa",
+      "role": "date",
+      "access": "map",
+      "nameJa": "イッバンカトゥワの巨石の墓",
+      "nameEn": "Ibbankatuwa Megalithic Tombs",
+      "latitude": 7.8372255,
+      "longitude": 80.6298651,
+      "coordinateNoteJa": "OSM の node 5589539521（Ibbankatuwa Megalithic Burial Site）。クルネーガラ〜ダンブッラ通りの近く。シーギリヤの宿から南西へ直線で約18km。",
+      "descriptionJa": "ダンブッラの町の南西約5kmにある、先史〜原史時代の墓地の跡。石の板を組んだ墓が並び、考古学の保護地になっている。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "イッバンカトゥワの石の墓を見て歩く",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ibbankatuwa Megalithic Tombs",
+          "url": "https://en.wikipedia.org/wiki/Ibbankatuwa_Megalithic_Tombs",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "イッバンカトゥワの巨石の墓は、イッバンカトゥワ・ウェワの近くの古い墓地。スリランカの巨石の先史時代から原史時代のものと考えられている。クルネーガラ〜ダンブッラ通りの上、ダンブッラの町の南西約5kmにあり、考古学の保護地に指定されている。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ダンブッラの石窟寺院の近くのイッバンカトゥワには、約2,700年前の人の骨のある墓地があり、仏教が来る前からこの辺りに人が住んでいたと考えられる。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "イッバンカトゥワの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Ibbankatuwa_Megalithic_Tombs",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "開いている時間と入場料は見つからなかった。ゲームでは 9:00〜17:00 に訪ねはじめられ、45分。入場料は0（現地で払う場合があるかもしれない）。"
+        }
+      ],
+      "photo": {
+        "width": 1360,
+        "height": 1000,
+        "altJa": "草地に、平らな石の板を箱の形に組んだ古い墓が並ぶ。ふたの石がのったままのものもある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibban_Katuwa,_Sri_Lanka_0021.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、手前に立つ人が写らないように、左の約3割と上下を切り抜いた（1920px版の左から560px・上から180pxの所から 1360×1000px）。WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ イッバンカトゥワの巨石の墓"
+      },
+      "destination": {
+        "nameJa": "イッバンカトゥワの巨石の墓",
+        "descriptionJa": "ダンブッラの近くにある、2,000年以上前の石の墓が並ぶ遺跡。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "イッバンカトゥワの墓地からは約2,700年前の人の骨が見つかっている。ダンブッラの洞窟には、仏教が来る前から人が住んでいたと考えられる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ibbankatuwa Megalithic Tombs",
+          "url": "https://en.wikipedia.org/wiki/Ibbankatuwa_Megalithic_Tombs",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "スリランカの巨石の先史時代から原史時代の墓地と考えられ、国の中で見つかっているいくつかの古い墓地の1つ。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_kaludiya_pokuna",
+      "role": "date",
+      "access": "map",
+      "nameJa": "カルディヤ・ポクナ",
+      "nameEn": "Kaludiya Pokuna Forest Monastery",
+      "latitude": 7.8750828,
+      "longitude": 80.7349719,
+      "coordinateNoteJa": "OSM の node 6127982022（Kaludiya Pokuna、遺跡）。カンダラマ・ウェワの東の森の中。シーギリヤの宿から南へ直線で約8km。ミヒンタレーにある同じ名前の池とは別の所。",
+      "descriptionJa": "カンダラマ・ウェワの近くの森の中にある、古い仏教の僧院の跡。名前のもとになった黒い池のまわりに、仏塔や石の柱、洞窟が残る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "カルディヤ・ポクナの池と僧院の跡を歩く",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandalama Reservoir",
+          "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "カンダラマ貯水池と、そのそばのホテルは、カルディヤ・ポクナの森の遺跡と同じ所にある。"
+        },
+        {
+          "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
+          "title": "Kaludiya Pokuna Forest Monastery (2026)",
+          "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ダンブッラの近くの、人の少ない古い仏教の僧院。名前のもとになった黒い水の池のまわりに遺跡があり、森の僧が使った洞窟（古いシンハラ文字の刻まれたものもある）や、仏塔と石の柱が残る。いつでも入れる。道が悪く、最後は歩くことがある。野生のゾウがいる所なので、朝早くと夕方おそくは避ける。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "カルディヤ・ポクナの時間と料金（ゲーム用の値）",
+          "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "いつでも入れるが、ゾウを避けて 9:00〜17:00 に訪ねはじめられるとした。入場料は0（資料に値段がない）。池と遺跡を歩く60分。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "森に囲まれた静かな池。水面に小さな水草が浮かび、手前にハート形の葉の枝が垂れている。奥の岸に赤茶色の岩がある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_pond_as_it_is_called_gave_name_kaludiya_pokuna.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Gihan Jayaweera／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の元の画像（3522×2348px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ カルディヤ・ポクナ"
+      },
+      "destination": {
+        "nameJa": "カルディヤ・ポクナ",
+        "descriptionJa": "カンダラマ・ウェワの近くの森の中の、黒い池と古い僧院の跡。"
+      },
+      "facts": [
+        {
+          "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
+          "title": "Kaludiya Pokuna Forest Monastery (2026)",
+          "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "名前は、遺跡に囲まれた黒い水の池から来ている。"
+        },
+        {
+          "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
+          "title": "Kaludiya Pokuna Forest Monastery (2026)",
+          "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "森の僧が使った洞窟があり、古いシンハラ文字が刻まれたものもある。"
+        },
+        {
+          "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
+          "title": "Kaludiya Pokuna Forest Monastery (2026)",
+          "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "野生のゾウがすむ所にあるので、朝早くと夕方おそくは避けるようにすすめられている。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_water_garden",
+      "role": "date",
+      "access": "map",
+      "nameJa": "シーギリヤの水の庭園",
+      "nameEn": "Sigiriya Water Gardens",
+      "latitude": 7.956819,
+      "longitude": 80.755592,
+      "coordinateNoteJa": "Wikivoyage「Sigiriya」の Water Gardens の点。西の入口（シーギリヤ・ロックの点）から岩へ向かう道の途中で、シーギリヤ・ロックの券で入る所の中。シーギリヤの宿から東へ直線で約1.3km。",
+      "descriptionJa": "シーギリヤ・ロックの西に広がる、5世紀の王の庭園の跡。池・水路・噴水が左右対称に並び、水の仕組みの一部は今も働いている。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 990
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "シーギリヤの水の庭園を歩く",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "水の庭園は、遺跡に入って最初に出会う所。水の上の東屋、池、中庭、水路が組み合わさる。5世紀の終わりの四半世紀に造られ、のちに捨てられ、10〜13世紀ごろに一部が上に建て直された。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "噴水の庭園には、道の両側に2つずつ、左右対称に4つの噴水がある。となりの2つの堀から地下の水路で水を引き、重さと圧力だけで動く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "岩の西側には王家の庭園が左右対称の形に造られ、水をためる仕組みや、地面の上と下の水の通り道がある。その一部は今も働いている。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "シーギリヤの水の庭園の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "水の庭園はシーギリヤ・ロックの券（35ドル）で入る所の中にある。ゲームでは、券はシーギリヤ・ロックの出来事で払うものとして、この出来事は0。遺跡の開いている 7:00〜17:30 に合わせて、9:00〜16:30 に訪ねはじめられ、60分。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "まっすぐな土の道の両側に、れんがで囲んだ四角い池の跡と芝生が、左右そろった形で奥へ並ぶ。奥は森。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_0206.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ 水の庭園"
+      },
+      "destination": {
+        "nameJa": "シーギリヤの水の庭園",
+        "descriptionJa": "シーギリヤ・ロックのふもとの、池と噴水の並ぶ王の庭園の跡。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "水の庭園の池の底には小石やみがいた大理石が敷かれ、浅い水がゆっくり流れていた。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "噴水は、地下の水路で堀から水を引き、重さと圧力のかんたんな仕組みで動く。水の流れを整えるための、浅く曲がりくねった小川もある。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "西の区域の庭園と堀は、南北と東西の軸の両側に同じ形をくり返す「こだまの設計」で造られている。"
+        }
+      ]
+    },
+    {
+      "id": "sigiriya_golden_temple",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ダンブッラの黄金寺院",
+      "nameEn": "Golden Temple of Dambulla",
+      "latitude": 7.8555161,
+      "longitude": 80.6517909,
+      "coordinateNoteJa": "OSM の way 431488935（The Golden Temple）の中心。石窟寺院の岩のふもとの正面の入口。本筋のダンブッラ石窟寺院の点（洞窟の区画）から約400m。シーギリヤの宿から南西へ直線で約15km。",
+      "descriptionJa": "ダンブッラ石窟寺院の岩のふもとにある、新しく色あざやかな寺。建物の上に大きな金色の仏像が座り、石窟寺院から下りる道の遠くからも見える。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1080
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "黄金寺院の大仏を見上げる",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "金色の仏像のあるダンブッラの黄金寺院は、石窟寺院のすぐ下の坂のふもとにある（記事の写真の説明）。寺の整備で、博物館などの旅行者のための建物が、昔からの寺の区域から離れた所に建てられた。"
+        },
+        {
+          "publisher": "Salt in our Hair（旅行ブログ）",
+          "title": "Dambulla Cave Temple, Sri Lanka: Our Visiting Guide（2026-11-18 公開）",
+          "url": "https://www.saltinourhair.com/sri-lanka/dambulla-cave-temple/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "石窟寺院の正面の入口は、新しく色あざやかな黄金寺院のとなり。大きな金色の仏像がふもとに立ち、下りてくる時に遠くから見える。洞窟の古い寺より、きちんとした宗教の場所という感じがする。洞窟から歩いて下りると約10分。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dambulla",
+          "url": "https://en.wikivoyage.org/wiki/Dambulla",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "大きな金色の仏像の側から来ると、石窟寺院の券を買うために、丘の反対側へ回らなければならない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "黄金寺院の時間と料金（ゲーム用の値）",
+          "url": "https://www.saltinourhair.com/sri-lanka/dambulla-cave-temple/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "黄金寺院の前で大仏を見上げるだけなら入場料は0とした（中の博物館は別の券）。石窟寺院の開いている 7:00〜19:00 に合わせて、9:00〜18:00 に訪ねはじめられ、45分。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "青空の下、建物の上に座る大きな金色の仏像。建物の正面は、大きく口をあけた顔の形の入口で、赤い階段が上がっている。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dambulla_01.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Bernard Gagnon／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シーギリヤ ／ ダンブッラの黄金寺院"
+      },
+      "destination": {
+        "nameJa": "ダンブッラの黄金寺院",
+        "descriptionJa": "ダンブッラ石窟寺院の岩のふもとの、金色の大仏のある寺。"
+      },
+      "facts": [
+        {
+          "publisher": "Salt in our Hair（旅行ブログ）",
+          "title": "Dambulla Cave Temple, Sri Lanka: Our Visiting Guide（2026-11-18 公開）",
+          "url": "https://www.saltinourhair.com/sri-lanka/dambulla-cave-temple/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "黄金寺院は洞窟の寺より新しく、色があざやか。大きな金色の仏像は、石窟寺院から下りる道の遠くからも見える。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dambulla",
+          "url": "https://en.wikivoyage.org/wiki/Dambulla",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "黄金の大仏の側から石窟寺院に登りはじめると、券を買うために丘の反対側へ回らなければならない。"
+        }
+      ]
+    }
+  ],
+  "tour": {
+    "id": "lk_sigiriya_tour_polonnaruwa",
+    "titleJa": "ポロンナルワの日帰りツアー",
+    "summaryJa": "宿から車でポロンナルワの古代都市へ行き、遺跡を4時間ほど見て回って宿へ戻る。運転手つきの車と、2人分の入場券が入る。",
+    "steps": [
+      {
+        "id": "out",
+        "kind": "leg",
+        "labelJa": "車でポロンナルワへ",
+        "toPlaceId": "sigiriya_polonnaruwa",
+        "minutes": 80,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "FOSSGIS（OpenStreetMap の経路計算）",
+            "title": "routed-car: シーギリヤの宿の点 → ワタダーゲ",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.7463471,7.9498094;81.0014847,7.9473418?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "車の経路計算では、シーギリヤの宿の点からポロンナルワのワタダーゲまで 54.8km、約66分。"
+          },
+          {
+            "publisher": "The Common Wanderer（旅行ブログ）",
+            "title": "A Guide To The Sacred City of Polonnaruwa, Sri Lanka",
+            "url": "https://thecommonwanderer.com/blog/polonnaruwa-sri-lanka",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "シーギリヤからポロンナルワへは、イナマルワでバスに乗りかえて約1.5時間。トゥクトゥクで行くと 5,000 LKR。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ツアーの車の時間（ゲーム用の値）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.7463471,7.9498094;81.0014847,7.9473418?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "経路計算の約66分に、宿での迎えと遺跡の駐車場までの時間を足して、片道80分にした。9:00 に出て 10:20 ごろ着き、240分見て、15:40 ごろ宿に戻る。"
+          }
+        ]
+      },
+      {
+        "id": "visit",
+        "kind": "event",
+        "eventId": "lk_sigiriya_main_polonnaruwa"
+      },
+      {
+        "id": "back",
+        "kind": "leg",
+        "labelJa": "車で宿へ",
+        "toPlaceId": "sigiriya_hotel",
+        "minutes": 80,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "FOSSGIS（OpenStreetMap の経路計算）",
+            "title": "routed-car: シーギリヤの宿の点 → ワタダーゲ",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.7463471,7.9498094;81.0014847,7.9473418?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "車の経路計算では、シーギリヤの宿の点からポロンナルワのワタダーゲまで 54.8km、約66分。"
+          },
+          {
+            "publisher": "The Common Wanderer（旅行ブログ）",
+            "title": "A Guide To The Sacred City of Polonnaruwa, Sri Lanka",
+            "url": "https://thecommonwanderer.com/blog/polonnaruwa-sri-lanka",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "シーギリヤからポロンナルワへは、イナマルワでバスに乗りかえて約1.5時間。トゥクトゥクで行くと 5,000 LKR。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ツアーの車の時間（ゲーム用の値）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.7463471,7.9498094;81.0014847,7.9473418?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "経路計算の約66分に、宿での迎えと遺跡の駐車場までの時間を足して、片道80分にした。9:00 に出て 10:20 ごろ着き、240分見て、15:40 ごろ宿に戻る。"
+          }
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "id": "web",
+        "channel": "web",
+        "sellerJa": "ツアー予約サイト",
+        "summaryJa": "運転手つきの車（3人まで）、水、遺跡の案内の紙。2人分の入場券もこの値段に入れた。",
+        "price": 46300,
+        "sources": [
+          {
+            "publisher": "Booking.com（ツアーの予約サイト。催行は Sinhagiri Tours）",
+            "title": "Private Polonnaruwa Sightseeing Day Tour from Sigiriya",
+            "url": "https://www.booking.com/attractions/lk/prro7tyskcdp-polonnaruwa-city-tour-day-tour-from-sigiriya-private.html",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "シーギリヤ・ダンブッラ・ハバラナから迎える、運転手つきの車のポロンナルワの日帰りツアー。1組（3人まで）79ドル。所要3〜6時間。車での送り迎え、水、遺跡の案内を書いた紙が入る。入場料、昼食、遺跡のガイド（8,000LKR）は入らない。ダンブッラとカンダラマからの迎えは 3,000LKR 足す。"
+          },
+          {
+            "publisher": "MySL Travel（スリランカの旅行会社）",
+            "title": "Sri Lanka Tourist Attraction Ticket Price（2026-03-23 更新）",
+            "url": "https://mysltravel.com/sri-lanka-tourist-attraction-ticket-price/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "ポロンナルワの古代都市の外国人（SAARC の国以外）の大人の入場料は30ドル。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "予約サイトのツアーの値段（ゲーム用の値）",
+            "url": "https://www.booking.com/attractions/lk/prro7tyskcdp-polonnaruwa-city-tour-day-tour-from-sigiriya-private.html",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "車1台79ドル＋入場券30ドル×2人＝139ドル。1ドル Rs 333 で Rs 46,287 になり、Rs 100 単位で切り上げて Rs 46,300。"
+          }
+        ]
+      },
+      {
+        "id": "hotel_desk",
+        "channel": "desk",
+        "sellerJa": "ホテルのフロント",
+        "summaryJa": "宿で頼む、運転手つきの車の日帰り。遺跡のガイドがつく。2人分の入場券もこの値段に入れた。",
+        "placeIds": [
+          "sigiriya_hotel"
+        ],
+        "price": 54300,
+        "sources": [
+          {
+            "publisher": "Booking.com（ツアーの予約サイト。催行は Sinhagiri Tours）",
+            "title": "Private Polonnaruwa Sightseeing Day Tour from Sigiriya",
+            "url": "https://www.booking.com/attractions/lk/prro7tyskcdp-polonnaruwa-city-tour-day-tour-from-sigiriya-private.html",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "遺跡のことをくわしく知りたい人には、別料金でガイドをつけられる（遺跡のガイドは 8,000LKR）。"
+          },
+          {
+            "publisher": "The Common Wanderer（旅行ブログ）",
+            "title": "A Guide To The Sacred City of Polonnaruwa, Sri Lanka",
+            "url": "https://thecommonwanderer.com/blog/polonnaruwa-sri-lanka",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "トゥクトゥクの手配は、泊まっている宿でもできる。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ホテルのフロントのツアーの値段（ゲーム用の値）",
+            "url": "https://www.booking.com/attractions/lk/prro7tyskcdp-polonnaruwa-city-tour-day-tour-from-sigiriya-private.html",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "フロントの値段の資料は見つからなかった。予約サイトと同じ車の値段（79ドル）と入場券（30ドル×2人）に、遺跡のガイド 8,000LKR を足した。139ドル×333＋8,000＝Rs 54,287 を切り上げて Rs 54,300。"
+          }
+        ]
+      }
+    ]
+  }
+}

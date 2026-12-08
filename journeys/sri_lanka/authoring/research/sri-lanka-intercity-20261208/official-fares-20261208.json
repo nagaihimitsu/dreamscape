@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "noteJa": "スリランカ鉄道の時刻表と運賃の写し。出どころは Seat61「Train travel in Sri Lanka」（ページの更新 2026-06-10、2026-12-08 に取り出した）の表。表は「ふつうの時刻」で、2025年の台風（Ditwah）の被害の後の今の運行ではない。Sri Lanka Railways の公式の時刻表は取り出せなかった。ゲームのデータではない。「-」はその列車がその駅に止まらない、「|」は表に時刻が書いていない、の意味。",
+  "checkedAt": "2026-12-08",
+  "source": {
+    "publisher": "Seat61",
+    "title": "Train travel in Sri Lanka | Timetables, fares & ticket booking",
+    "url": "https://www.seat61.com/SriLanka.htm",
+    "pageUpdated": "2026-06-10"
+  },
+  "seat61Notes": {
+    "1005": "Podi Menike（青い新型車）",
+    "1015": "Udarata Menike（青い新型車）",
+    "1001": "Dunhinda Odyssey（青い新型車）。1006 も同じ名前",
+    "6": "青い新型車（Mon, Wed, Fri）"
+  },
+  "classCodesJa": {
+    "O": "1等の展望車（指定席）",
+    "1": "1等のエアコン席（指定席）",
+    "2": "2等",
+    "3": "3等",
+    "Sleeper": "寝台・リクライニング席（夜行）"
+  },
+  "colomboToBadulla": [
+    {
+      "trainNumber": "1126",
+      "days": "daily",
+      "reservedClasses": "O",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "-",
+      "peradeniyaJunction": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "04:00",
+      "hatton": "07:04",
+      "nanuOya": "09:03",
+      "haputale": "11:17",
+      "ella": "12:34",
+      "badullaArrive": "13:30"
+    },
+    {
+      "trainNumber": "1001",
+      "days": "Tue, Fri, Sun",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "***",
+      "colomboFortDepart": "05:30",
+      "peradeniyaJunction": "|",
+      "kandyArrive": "08:11",
+      "kandyDepart": "08:25",
+      "hatton": "10:40",
+      "nanuOya": "12:06",
+      "haputale": "13:52",
+      "ella": "14:41",
+      "badullaArrive": "15:43"
+    },
+    {
+      "trainNumber": "1005",
+      "days": "daily",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "*",
+      "colomboFortDepart": "05:55",
+      "peradeniyaJunction": "|",
+      "kandyArrive": "08:48",
+      "kandyDepart": "08:55",
+      "hatton": "11:19",
+      "nanuOya": "12:50",
+      "haputale": "14:36",
+      "ella": "16:18",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1031",
+      "days": "Sat, Sun",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "06:30",
+      "peradeniyaJunction": "09:03",
+      "kandyArrive": "09:18",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1009",
+      "days": "daily",
+      "reservedClasses": "O,2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "07:00",
+      "peradeniyaJunction": "09:22",
+      "kandyArrive": "09:33",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1015",
+      "days": "daily",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "**",
+      "colomboFortDepart": "08:30",
+      "peradeniyaJunction": "|",
+      "kandyArrive": "11:08",
+      "kandyDepart": "11:15",
+      "hatton": "13:30",
+      "nanuOya": "14:54",
+      "haputale": "16:25",
+      "ella": "17:23",
+      "badullaArrive": "18:12"
+    },
+    {
+      "trainNumber": "1007",
+      "days": "daily",
+      "reservedClasses": "O",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "09:45",
+      "peradeniyaJunction": "12:25",
+      "kandyArrive": "|",
+      "kandyDepart": "|",
+      "hatton": "14:35",
+      "nanuOya": "15:57",
+      "haputale": "17:42",
+      "ella": "18:41",
+      "badullaArrive": "19:45"
+    },
+    {
+      "trainNumber": "1019",
+      "days": "daily",
+      "reservedClasses": "1",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "10:35",
+      "peradeniyaJunction": "13:27",
+      "kandyArrive": "13:43",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1023",
+      "days": "daily",
+      "reservedClasses": "1",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "12:50",
+      "peradeniyaJunction": "|",
+      "kandyArrive": "16:09",
+      "kandyDepart": "17:20",
+      "hatton": "20:08",
+      "nanuOya": "21:27",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1029",
+      "days": "daily",
+      "reservedClasses": "1,2",
+      "unreservedClasses": "-",
+      "note": null,
+      "colomboFortDepart": "15:35",
+      "peradeniyaJunction": "17:56",
+      "kandyArrive": "18:09",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1035",
+      "days": "daily",
+      "reservedClasses": "-",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "16:35",
+      "peradeniyaJunction": "19:28",
+      "kandyArrive": "20:22",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1037",
+      "days": "daily",
+      "reservedClasses": "2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "17:15",
+      "peradeniyaJunction": "19:53",
+      "kandyArrive": "20:05",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1039",
+      "days": "daily",
+      "reservedClasses": "-",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "17:55",
+      "peradeniyaJunction": "21:03",
+      "kandyArrive": "21:15",
+      "kandyDepart": "-",
+      "hatton": "-",
+      "nanuOya": "-",
+      "haputale": "-",
+      "ella": "-",
+      "badullaArrive": "-"
+    },
+    {
+      "trainNumber": "1045",
+      "days": "daily",
+      "reservedClasses": "Sleeper",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "colomboFortDepart": "20:30",
+      "peradeniyaJunction": "23:38",
+      "kandyArrive": "|",
+      "kandyDepart": "|",
+      "hatton": "02:28",
+      "nanuOya": "03:49",
+      "haputale": "05:42",
+      "ella": "06:46",
+      "badullaArrive": "07:40"
+    }
+  ],
+  "badullaToColombo": [
+    {
+      "trainNumber": "1038",
+      "days": "daily",
+      "reservedClasses": "2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "04:30",
+      "peradeniyaJunction": "04:41",
+      "colomboFortArrive": "07:12"
+    },
+    {
+      "trainNumber": "1040",
+      "days": "Mon-Fri",
+      "reservedClasses": "-",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "05:00",
+      "peradeniyaJunction": "05:11",
+      "colomboFortArrive": "08:07"
+    },
+    {
+      "trainNumber": "1030",
+      "days": "daily",
+      "reservedClasses": "1,2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "06:15",
+      "peradeniyaJunction": "06:25",
+      "colomboFortArrive": "08:47"
+    },
+    {
+      "trainNumber": "1036",
+      "days": "daily",
+      "reservedClasses": "-",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "06:20",
+      "peradeniyaJunction": "06:34",
+      "colomboFortArrive": "09:42"
+    },
+    {
+      "trainNumber": "1520",
+      "days": "daily",
+      "reservedClasses": "-",
+      "unreservedClasses": "3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "03:05",
+      "hatton": "05:00",
+      "kandyArrive": "07:51",
+      "kandyDepart": "-",
+      "peradeniyaJunction": "-",
+      "colomboFortArrive": "-"
+    },
+    {
+      "trainNumber": "1024",
+      "days": "daily",
+      "reservedClasses": "1",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "06:00",
+      "hatton": "07:25",
+      "kandyArrive": "10:14",
+      "kandyDepart": "10:40",
+      "peradeniyaJunction": "11:02",
+      "colomboFortArrive": "14:04"
+    },
+    {
+      "trainNumber": "1016",
+      "days": "daily",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "**",
+      "badullaDepart": "05:50",
+      "ella": "06:51",
+      "haputale": "07:50",
+      "nanuOya": "09:23",
+      "hatton": "10:44",
+      "kandyArrive": "13:12",
+      "kandyDepart": "13:20",
+      "peradeniyaJunction": "13:32",
+      "colomboFortArrive": "16:00"
+    },
+    {
+      "trainNumber": "1010",
+      "days": "daily",
+      "reservedClasses": "O,2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "15:00",
+      "peradeniyaJunction": "15:10",
+      "colomboFortArrive": "17:36"
+    },
+    {
+      "trainNumber": "1020",
+      "days": "daily",
+      "reservedClasses": "1",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "15:25",
+      "peradeniyaJunction": "15:36",
+      "colomboFortArrive": "18:25"
+    },
+    {
+      "trainNumber": "1006",
+      "days": "daily",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "*",
+      "badullaDepart": "08:50",
+      "ella": "09:42",
+      "haputale": "10:39",
+      "nanuOya": "12:14",
+      "hatton": "13:35",
+      "kandyArrive": "16:19",
+      "kandyDepart": "16:35",
+      "peradeniyaJunction": "16:46",
+      "colomboFortArrive": "19:24"
+    },
+    {
+      "trainNumber": "6",
+      "days": "Mon, Wed, Fri",
+      "reservedClasses": "1,2,3",
+      "unreservedClasses": "2,3",
+      "note": "****",
+      "badullaDepart": "10:45",
+      "ella": "10:25",
+      "haputale": "12:42",
+      "nanuOya": "14:35",
+      "hatton": "15:48",
+      "kandyArrive": "18:05",
+      "kandyDepart": "-",
+      "peradeniyaJunction": "-",
+      "colomboFortArrive": "-"
+    },
+    {
+      "trainNumber": "1032",
+      "days": "Sat,Sun",
+      "reservedClasses": "O,2",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "-",
+      "ella": "-",
+      "haputale": "-",
+      "nanuOya": "-",
+      "hatton": "-",
+      "kandyArrive": "-",
+      "kandyDepart": "16:50",
+      "peradeniyaJunction": "17:00",
+      "colomboFortArrive": "19:40"
+    },
+    {
+      "trainNumber": "1008",
+      "days": "daily",
+      "reservedClasses": "O",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "09:45",
+      "ella": "11:14",
+      "haputale": "12:30",
+      "nanuOya": "14:15",
+      "hatton": "15:50",
+      "kandyArrive": "|",
+      "kandyDepart": "|",
+      "peradeniyaJunction": "18:08",
+      "colomboFortArrive": "21:17"
+    },
+    {
+      "trainNumber": "1596",
+      "days": "daily",
+      "reservedClasses": "O",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "11:30",
+      "ella": "12:37",
+      "haputale": "13:55",
+      "nanuOya": "16:20",
+      "hatton": "18:03",
+      "kandyArrive": "21:23",
+      "kandyDepart": "-",
+      "peradeniyaJunction": "-",
+      "colomboFortArrive": "-"
+    },
+    {
+      "trainNumber": "1046",
+      "days": "daily",
+      "reservedClasses": "Sleeper",
+      "unreservedClasses": "2,3",
+      "note": null,
+      "badullaDepart": "18:30",
+      "ella": "19:24",
+      "haputale": "20:35",
+      "nanuOya": "22:50",
+      "hatton": "00:13",
+      "kandyArrive": "|",
+      "kandyDepart": "|",
+      "peradeniyaJunction": "02:40",
+      "colomboFortArrive": "05:59"
+    }
+  ],
+  "colomboToAnuradhapura": [
+    {
+      "trainNumber": "4077",
+      "name": "Yal Devi（Wikipedia の名前の一覧）",
+      "days": "daily",
+      "reservedClasses": "1,2",
+      "unreservedClasses": "2,3",
+      "colomboFortDepart": "05:45",
+      "anuradhapura": "09:51"
+    },
+    {
+      "trainNumber": "4085",
+      "days": "daily",
+      "reservedClasses": "-",
+      "unreservedClasses": "2,3",
+      "colomboFortDepart": "13:45",
+      "anuradhapura": "18:36"
+    },
+    {
+      "trainNumber": "5003",
+      "days": "daily",
+      "reservedClasses": "1,3",
+      "unreservedClasses": "3",
+      "colomboFortDepart": "15:45",
+      "anuradhapura": "19:57"
+    }
+  ],
+  "anuradhapuraToColombo": "表の写しは省略（Seat61 の同じ節にある）。Colombo Fort 着は 10:09・10:37・18:58 など。",
+  "colomboToAnuradhapuraFaresLKR": {
+    "unit": "1人・片道",
+    "3rdReserved": 1200,
+    "2ndReserved": 1200,
+    "1stReserved": 2000,
+    "source": "Seat61（表「One-way adult fares」）"
+  },
+  "kandyHillCountryFaresLKR": {
+    "unit": "1人・片道・予約席",
+    "colomboKandy": {
+      "3rd": 900,
+      "2nd": 1200,
+      "1stObservation": 1500,
+      "1stAirCon": 2000
+    },
+    "colomboNanuOyaElaBadulla": {
+      "3rd": 1500,
+      "2nd": 2000,
+      "1stObservation": 3000,
+      "1stAirCon": 3000,
+      "1stSleeper": 3000
+    },
+    "noteJa": "Seat61 は「いちばんよい青い新型車の値。遅い列車は安いことがある」と書いている。カンディ〜エラだけの運賃の表はない。",
+    "source": "Seat61"
+  },
+  "otherFareFiguresLKR": [
+    {
+      "source": "Wikivoyage Nuwara Eliya",
+      "claimJa": "カンディ→ヌワラエリヤ（ナヌ・オヤ駅）：1日4本、4〜5時間半、2等 Rs 1200、1等・展望車 Rs 2000。年は書いていない。"
+    },
+    {
+      "source": "Wikivoyage Ella",
+      "claimJa": "コロンボ→エラ：2等 Rs 900、3等 Rs 440（2026年と書いてある）。予約と指定のない席の値かどうかは書いていない。"
+    },
+    {
+      "source": "Wikivoyage Kandy",
+      "claimJa": "エラ→カンディ：2等 Rs 270、3等 Rs 150（年は書いていない）。コロンボ→カンディは1等 Rs 7,000、2等 Rs 500、3等 Rs 240（2023年）。Seat61 の値と大きく食い違う。"
+    }
+  ],
+  "colomboGalleMataraFaresLKR": {
+    "unit": "1人・片道",
+    "galle": {
+      "3rdUnreserved": 240,
+      "2ndUnreserved": 500,
+      "1stReserved": 1100
+    },
+    "matara": {
+      "3rdUnreserved": 300,
+      "2ndUnreserved": 600,
+      "1stReserved": 1400
+    },
+    "source": "Seat61"
+  },
+  "coastTrainsMataraGalle": [
+    {
+      "trainNumber": "8097",
+      "days": "Mon-Fri",
+      "beliattaDepart": "04:15",
+      "mataraDepart": "04:51",
+      "galleDepart": "05:57"
+    },
+    {
+      "trainNumber": "8059",
+      "days": "daily",
+      "reserved": "1",
+      "mataraDepart": "06:05",
+      "galleDepart": "07:03"
+    },
+    {
+      "trainNumber": "8057",
+      "days": "daily",
+      "reserved": "1（青い新型車）",
+      "beliattaDepart": "05:25",
+      "mataraDepart": "06:13",
+      "galleDepart": "07:25"
+    },
+    {
+      "trainNumber": "8085",
+      "days": "daily",
+      "beliattaDepart": "08:45",
+      "mataraDepart": "09:19",
+      "galleDepart": "10:35"
+    },
+    {
+      "trainNumber": "8039",
+      "days": "daily",
+      "mataraDepart": "13:40",
+      "galleDepart": "14:50"
+    },
+    {
+      "trainNumber": "8051",
+      "days": "daily",
+      "beliattaDepart": "12:50",
+      "mataraDepart": "14:05",
+      "galleDepart": "15:35"
+    },
+    {
+      "trainNumber": "8061",
+      "days": "Sat, Sun",
+      "beliattaDepart": "15:15",
+      "mataraDepart": "15:47",
+      "galleDepart": "16:42"
+    }
+  ],
+  "coastTrainsGalleToColomboFortArrive": {
+    "8057": "09:31",
+    "8059": "09:14",
+    "8085": "12:59",
+    "8097": "08:19",
+    "8051": "18:10",
+    "8039": "17:20",
+    "8061": "19:12"
+  },
+  "ceylonTaxiFixedPricesLKR": {
+    "noteJa": "Ceylon Taxi（ceylontaxi.lk、コロンボ空港の近くの会社）の「片道の決まった値」。運転手と燃料入り。空港の値の説明には「高速道路の料金入り」とある。セダンは3人・荷物3つまで。2026-12-08 に各ページを取り出した。",
+    "sedan": {
+      "katunayake_sigiriya": 19000,
+      "katunayake_kandy": 15500,
+      "katunayake_galle": 19500,
+      "katunayake_ella": 39000,
+      "sigiriya_anuradhapura": 11000,
+      "sigiriya_dambulla": 5000,
+      "sigiriya_kandy": 14500,
+      "sigiriya_ella": 21500,
+      "dambulla_anuradhapura": 10000,
+      "dambulla_kandy": 11000,
+      "dambulla_ella": 20500,
+      "kandy_ella": 21500,
+      "kandy_galle": 25500,
+      "kandy_airport": 14000,
+      "ella_tissamaharama": 12500,
+      "ella_galle": 24500,
+      "ella_airport": 33500,
+      "galle_tissamaharama": 18500,
+      "galle_airport": 18000,
+      "hambantota_tissamaharama": 6000,
+      "hambantota_galle": 17000
+    },
+    "smallVan": {
+      "sigiriya_anuradhapura": 16500,
+      "sigiriya_kandy": 21500,
+      "kandy_ella": 31000,
+      "ella_tissamaharama": 19000,
+      "galle_tissamaharama": 27000,
+      "galle_airport": 27000
+    },
+    "distanceAndTimeStatedBySeller": {
+      "katunayake_sigiriya": "146 km ~3.5 h",
+      "sigiriya_anuradhapura": "74 km ~1.5 h",
+      "sigiriya_kandy": "90 km ~3 h",
+      "kandy_ella": "135 km ~4 h",
+      "ella_tissamaharama": "89 km ~2 h",
+      "galle_tissamaharama": "142 km ~2.5 h",
+      "galle_airport": "152 km ~2.5 h"
+    },
+    "urls": [
+      "https://ceylontaxi.lk/katunayake-taxi-cab-service/",
+      "https://ceylontaxi.lk/sigiriya-taxi-cab-service/",
+      "https://ceylontaxi.lk/dambulla-taxi-cab-service/",
+      "https://ceylontaxi.lk/kandy-taxi-cab-service/",
+      "https://ceylontaxi.lk/ella-taxi-cab-service/",
+      "https://ceylontaxi.lk/galle-taxi-cab-service/",
+      "https://ceylontaxi.lk/hambantota-taxi-cab-service/",
+      "https://ceylontaxi.lk/sri-lanka-airport-taxi-and-transfers/"
+    ]
+  },
+  "osmCarRoutes": {
+    "noteJa": "FOSSGIS の車の経路計算（routing.openstreetmap.de）の答え。道のりは使える。時間は渋滞を含まない見積もりで、実際より短い。",
+    "checkedAt": "2026-12-08",
+    "routes": {
+      "airport_anuradhapura_station": {
+        "km": 179.7,
+        "min": 202
+      },
+      "airport_colombo_fort": {
+        "km": 40.1,
+        "min": 45
+      },
+      "anuradhapura_sigiriya": {
+        "km": 71.7,
+        "min": 94
+      },
+      "anuradhapura_dambulla": {
+        "km": 67.4,
+        "min": 84
+      },
+      "sigiriya_dambulla": {
+        "km": 19.7,
+        "min": 27
+      },
+      "sigiriya_kandy": {
+        "km": 89.7,
+        "min": 108
+      },
+      "dambulla_kandy": {
+        "km": 70.9,
+        "min": 84
+      },
+      "kandy_ella": {
+        "km": 128.4,
+        "min": 161
+      },
+      "ella_wellawaya": {
+        "km": 28.2,
+        "min": 36
+      },
+      "ella_tissamaharama": {
+        "km": 90.3,
+        "min": 103
+      },
+      "tissamaharama_galle": {
+        "km": 143.2,
+        "min": 123,
+        "viaJa": "Tissa → Hambantota・Wellawaya 道（A2）→ Andarawewa → 南部高速道路（E001）→ Galle"
+      },
+      "tissamaharama_beliatta": {
+        "km": 82.2,
+        "min": 76
+      },
+      "tissamaharama_matara": {
+        "km": 113.8,
+        "min": 100
+      },
+      "galle_airport": {
+        "km": 158.7,
+        "min": 136,
+        "viaJa": "E001 → 外環道路（E002）→ コロンボ〜カトゥナーヤカ高速道路（E003）"
+      },
+      "habarana_sigiriya": {
+        "km": 14.8,
+        "min": 23
+      }
+    }
+  }
+}

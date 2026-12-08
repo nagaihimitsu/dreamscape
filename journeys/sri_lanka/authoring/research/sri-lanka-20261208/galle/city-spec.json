@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": 1,
+  "cityId": "galle",
+  "nameJa": "ゴール",
+  "nameEn": "Galle",
+  "themeJa": "海に囲まれた城壁の街",
+  "countryCode": "LK",
+  "checkedAt": "2026-12-08",
+  "transitSources": {
+    "tuk_tuk": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Galle",
+        "url": "https://en.wikivoyage.org/wiki/Galle",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、ゴールの町とその近くを回るには、トゥクトゥク（三輪タクシー）か歩きがいちばん。南東5kmのウナワトゥナへは、トゥクトゥクは Rs 400〜500 と言うが、たいてい Rs 250〜300 まで値切れる。"
+      },
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Unawatuna",
+        "url": "https://en.wikivoyage.org/wiki/Unawatuna",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、ウナワトゥナで動くにはトゥクトゥクがいちばん楽で、ゴールの砦までは片道 Rs 200。メーターがなければ1kmあたり Rs 60〜75 を目安に、先に値段を決める。"
+      }
+    ],
+    "walk": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Galle",
+        "url": "https://en.wikivoyage.org/wiki/Galle",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、旧市街と砦は中央バス乗り場から歩いて行ける距離で、トゥクトゥクより歩くほうがよい。砦の城壁を歩いて回るのは誰でも無料。砦に泊まるなら、地元の人と同じく朝に城壁を歩くのもよい。"
+      },
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Unawatuna",
+        "url": "https://en.wikivoyage.org/wiki/Unawatuna",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、ウナワトゥナの町から平和塔へは歩いて20分（トゥクトゥクでも行ける）。"
+      }
+    ],
+    "bicycle": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Galle",
+        "url": "https://en.wikivoyage.org/wiki/Galle",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）のゴールの項には、貸し自転車の記載はなかった（2026-12-08に読んだ版）。町の回り方はトゥクトゥクか歩きを勧めていて、砦の中は歩いて回れる。"
+      }
+    ]
+  },
+  "hotel": {
+    "id": "galle_hotel",
+    "nameJa": "ゴールの宿",
+    "nameEn": "Galle Hotel",
+    "latitude": 6.0257467,
+    "longitude": 80.2188997,
+    "noteJa": "架空の宿。点は砦の中のレイン・バーン通り（小さなゲストハウスの多い所）。",
+    "sources": [
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "ゴールの宿（架空）",
+        "url": "https://www.openstreetmap.org/way/16465950",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "ゲームの架空の宿。点は OpenStreetMap の way 16465950（砦の中のレイン・バーン通り）の Nominatim の中心点。"
+      },
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Galle",
+        "url": "https://en.wikivoyage.org/wiki/Galle",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、砦の中のペドラー通りやレイン・バーン通りに、部屋の少ない家族の宿やゲストハウスが紹介されている。"
+      }
+    ]
+  },
+  "rental": null,
+  "places": [
+    {
+      "id": "galle_ramparts",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ゴール砦の城壁",
+      "nameEn": "Galle Fort Ramparts",
+      "latitude": 6.0301375,
+      "longitude": 80.2150659,
+      "coordinateNoteJa": "OSM の node 3377394539（The Moon Bastion＝月の稜堡）。時計塔の前で、1873年の正門の西の稜堡。城壁は砦の全体を囲む。",
+      "descriptionJa": "ポルトガル人が1588年に築き、オランダ人が17世紀に大きく固めた砦の城壁。14の稜堡が旧市街を囲み、1988年に世界遺産になった。",
+      "event": {
+        "titleJa": "ゴール砦の城壁を巡る",
+        "activityMinutes": 90,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 3377394539（The Moon Bastion）",
+          "url": "https://www.openstreetmap.org/node/3377394539",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 3377394539 は、ゴール砦のランパート通りにある史跡「The Moon Bastion」。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ゴール砦は1588年にポルトガル人が最初に築き、1649年からオランダ人が大きく固めた。稜堡は全部で14（太陽・月・星の稜堡など）。2004年の津波にも耐えた。1988年に世界遺産に登録された。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Galle",
+          "url": "https://en.wikivoyage.org/wiki/Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、砦の城壁を歩いて回るのは誰でも無料で、お金を取る案内人には気をつける。夕方の散歩が気持ちよい。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "城壁の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "城壁は外にあり、いつでも歩ける。ゲームでは時間の決まりも料金もなく、90分歩くとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "石を積んだ厚い城壁の角に、四角い石の時計塔が立つ。城壁の外に芝生と海が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4896×3672px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ 月の稜堡と時計塔"
+      },
+      "observations": [
+        {
+          "titleJa": "城壁の角の時計塔",
+          "descriptionJa": "城壁の角に、石を積んだ四角い時計塔が立ち、上の方に黒い文字盤の時計がある。塔は1883年、町の人々の寄付で、医者アントニス博士をたたえて建てられた。時計は博士に感謝した患者1人の贈り物。",
+          "region": {
+            "x": 0.565,
+            "y": 0.05,
+            "width": 0.135,
+            "height": 0.73
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Fort_galle_2017-10-28_(3).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Galle Clock Tower",
+              "url": "https://en.wikipedia.org/wiki/Galle_Clock_Tower",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "時計塔は月の稜堡を見下ろす、昔の衛兵所の跡に建つ。1883年に、ゴールの人々の寄付で、医者 P. D. アントニス博士をたたえて建てられた。時計は、博士に感謝した患者ムダリヤール・サムソン・デ・アブリュー・ラージャパクセ1人の贈り物。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "右寄りの、石積みの四角い塔と黒い文字盤。"
+        },
+        {
+          "titleJa": "陸側の分厚い城壁",
+          "descriptionJa": "左に、石を積んだ分厚い城壁が続き、表面はでこぼこで黒ずんでいる。砦は、最初にポルトガル人が北の陸側だけに城壁と3つの稜堡を築いた。海側は攻められないと考えていた。",
+          "region": {
+            "x": 0.0,
+            "y": 0.47,
+            "width": 0.57,
+            "height": 0.42
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Fort_galle_2017-10-28_(3).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Galle Fort",
+              "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "ポルトガル人が16世紀に築いた最初の砦は、土の城壁と柵で北の陸側を守り、城壁と3つの稜堡があった。海側は攻められないと考え、ゾワルト稜堡のほかは海側に守りを築かなかった。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "左半分の、石積みの高い壁の面。"
+        },
+        {
+          "titleJa": "城壁の外の芝生と海",
+          "descriptionJa": "城壁の外に、壁にはさまれた細長い芝生のくぼみが続き、その先に港の海と対岸の陸が見える。イギリスの時代に、砦の堀は閉じられた。",
+          "region": {
+            "x": 0.7,
+            "y": 0.66,
+            "width": 0.19,
+            "height": 0.14
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Fort_galle_2017-10-28_(3).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Galle Fort",
+              "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "1796年に砦を手に入れたイギリス人は、堀を閉じ、ユトレヒト稜堡に灯台を建て、月の稜堡と太陽の稜堡の間に門を作るなど、多くの手を加えた。新しい正門は1873年に開いた。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "右の中ほどの、緑の細長いくぼみと、その先の青い海。くぼみが昔の堀かどうかは写真からは断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "galle_dutch_church",
+      "role": "main",
+      "access": "map",
+      "nameJa": "オランダ改革派教会",
+      "nameEn": "Dutch Reformed Church (Groote Kerk), Galle",
+      "latitude": 6.0281645,
+      "longitude": 80.2171268,
+      "coordinateNoteJa": "OSM の way 398146186（Dutch Reformed Church (1755)。教会の建物の輪郭）の中心。",
+      "descriptionJa": "砦の中のいちばん高い所に、1755年に建てられたオランダの教会。床には古い墓地から移した墓石が並ぶ。今も礼拝に使われている。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 980
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "オランダ改革派教会を訪ねる",
+        "activityMinutes": 40,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 398146186（Dutch Reformed Church (1755)）",
+          "url": "https://www.openstreetmap.org/way/398146186",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 398146186 は、チャーチ通りの礼拝所「Dutch Reformed Church (1755)」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Groote Kerk, Galle",
+          "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "グローテ・ケルク（オランダ改革派教会）は砦の入口の近くにあり、1755年にオランダ人が建てた。今も使われているスリランカで最も古いプロテスタントの教会の一つ。砦のいちばん高い所（海面から12m以上）にある。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "教会の床には、オランダ人の古い墓地の墓石が敷かれている。"
+        },
+        {
+          "publisher": "Holidify（旅行案内サイト）",
+          "title": "Dutch Reformed Church, Galle",
+          "url": "https://www.holidify.com/places/galle/dutch-reformed-church-sightseeing-10501.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内サイトでは、開いている時間は9:00〜17:00、入場は無料。日曜は9:30から礼拝がある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "教会の時間と料金（ゲーム用の値）",
+          "url": "https://www.holidify.com/places/galle/dutch-reformed-church-sightseeing-10501.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "旅行案内サイトの9:00〜17:00に合わせ、ゲームでは9:00〜16:20に始められ、40分いるとした。入場は無料。公式の時間の案内は見つからなかった（2026-12-08）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "うず巻きの飾りのある白い切妻と赤い瓦の屋根の教会。まわりを波形の白い塀が囲む。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（2592×1944px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ オランダ改革派教会"
+      },
+      "observations": [
+        {
+          "titleJa": "うず巻きの切妻",
+          "descriptionJa": "正面の上の大きな壁（切妻）は、うず巻きの曲線で縁取られ、真ん中に丸い飾りがある。うず巻きを二重にした飾りは、この教会にしかないとされる。",
+          "region": {
+            "x": 0.19,
+            "y": 0.1,
+            "width": 0.28,
+            "height": 0.4
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Groote Kerk, Galle",
+              "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "教会には、この教会にしかない珍しい二重のうず巻きの飾りがある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "左寄りの、正面の白い切妻とそのうず巻き。"
+        },
+        {
+          "titleJa": "てっぺんの炎の形の飾り",
+          "descriptionJa": "切妻のてっぺんと両肩に、先のとがった飾りが立つ。石の切妻は、炎のような形の飾り3つで仕上げてある。",
+          "region": {
+            "x": 0.295,
+            "y": 0.1,
+            "width": 0.045,
+            "height": 0.1
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Groote Kerk, Galle",
+              "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "石の切妻は、炎のような形の3つの頂の飾りで仕上げてある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "正面の切妻のいちばん上の飾り。両肩にも同じ形の飾りが見える。"
+        },
+        {
+          "titleJa": "奥のもう一つの切妻",
+          "descriptionJa": "赤い瓦の屋根の奥に、もう一つ白い切妻があり、写真を撮ったときは足場が組まれていた。教会の中には屋根を支える塔がなく、代わりに北と南に大きな切妻を2つつけた。",
+          "region": {
+            "x": 0.57,
+            "y": 0.31,
+            "width": 0.12,
+            "height": 0.15
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Groote Kerk, Galle",
+              "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "教会の中には屋根の重さを受ける中央の塔がなく、その代わりに北と南に大きなオランダ風の切妻を2つつけている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "屋根の奥の、足場に囲まれた白い切妻。どちらが北か南かは写真からは断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "galle_maritime_museum",
+      "role": "main",
+      "access": "map",
+      "nameJa": "国立海洋考古学博物館",
+      "nameEn": "National Maritime Archaeology Museum, Galle",
+      "latitude": 6.0281548,
+      "longitude": 80.2184438,
+      "coordinateNoteJa": "OSM の way 28239945（Dutch Warehouse (National Maritime Museum)。旧門の上の倉庫の輪郭）の中心。",
+      "descriptionJa": "旧門の上に建つ、17世紀のオランダの倉庫を使った博物館。ゴールの沖の沈没船から見つかった品を見せる。2010年に今の形で開いた。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 930
+        }
+      ],
+      "closedWeekdays": [
+        0,
+        6
+      ],
+      "event": {
+        "titleJa": "国立海洋考古学博物館を訪ねる",
+        "activityMinutes": 60,
+        "admissionCost": 3400
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 28239945（Dutch Warehouse (National Maritime Museum)）",
+          "url": "https://www.openstreetmap.org/way/28239945",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 28239945 は、クイーンズ通りの博物館「Dutch Warehouse (National Maritime Museum)」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "National Maritime Museum (Galle)",
+          "url": "https://en.wikipedia.org/wiki/National_Maritime_Museum_(Galle)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "国立海洋博物館（国立海洋考古学博物館）は、ゴール砦の旧門の上にある1671年のオランダの倉庫の中にある。2004年の津波で大きな被害を受け、オランダ政府の助けで直して、2010年3月4日に国で最初の国立海洋考古学博物館として開いた。"
+        },
+        {
+          "publisher": "スリランカ国立博物館局（Department of National Museums）",
+          "title": "Ticket Pricing",
+          "url": "https://www.museum.gov.lk/v1/services/ticket-pricing",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "国立博物館局の料金表では、ゴール海洋博物館（Galle Maritime Museum）の一般の入場券は、外国人の大人5ドル、外国人の子ども3ドル、地元の大人 Rs 100。"
+        },
+        {
+          "publisher": "Time Out（旅行案内サイト）",
+          "title": "Maritime Archaeological Museum",
+          "url": "https://www.timeout.com/sri-lanka/museums/maritime-archaeological-museum",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内サイトでは、開いている時間は8:30〜16:30（毎日）で、ポヤ（満月の祝日）と祝日は休み。"
+        },
+        {
+          "publisher": "Trawell.in（旅行案内サイト）",
+          "title": "National Maritime Museum, Galle",
+          "url": "https://www.trawell.in/sri-lanka/galle/national-maritime-museum",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内サイトでは、開いている時間は9:00〜17:00で、日曜・月曜・祝日は休み。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "博物館の時間と料金（ゲーム用の値）",
+          "url": "https://www.museum.gov.lk/v1/services/ticket-pricing",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "2つの旅行案内サイトの時間が違うので、両方で開いている火曜〜土曜の9:00〜16:30をとり、ゲームでは9:00〜15:30に始められ、60分いるとした（日曜・月曜は休み）。2人分は外国人の大人5ドル×2＝10ドル（Rs 333/ドルで Rs 3,330）を Rs 100 単位で切り上げて Rs 3,400。ポヤと祝日の休みはゲームでは扱わない。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1071,
+        "altJa": "黄土色のしっくい壁の長い2階建ての建物。瓦屋根の小さな玄関と、黒い木の扉や雨戸が並ぶ。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creditJa": "写真：Philip Nalangan／Wikimedia Commons／CC BY 4.0",
+        "modificationJa": "Wikimedia Commons の原本（3872×2592px）の縮小版をもとに、1600×1071px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ 国立海洋考古学博物館"
+      },
+      "observations": [
+        {
+          "titleJa": "瓦屋根の小さな玄関",
+          "descriptionJa": "長い建物の真ん中に、赤い瓦の屋根と丸い窓のついた小さな玄関が突き出している。博物館は、砦の旧門の上に建つ1671年のオランダの倉庫の中にある。",
+          "region": {
+            "x": 0.345,
+            "y": 0.42,
+            "width": 0.19,
+            "height": 0.38
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Maritime_Museum_Galle.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "National Maritime Museum (Galle)",
+              "url": "https://en.wikipedia.org/wiki/National_Maritime_Museum_(Galle)",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "博物館は1992年5月9日に初めて開き、ゴール砦の旧門の上にある1671年のオランダの倉庫の中にある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "建物の左寄りの、瓦屋根と丸窓の玄関とアーチの入口。"
+        },
+        {
+          "titleJa": "右へ長く続く壁と窓",
+          "descriptionJa": "黄土色の壁が右へ長く続き、黒い木の雨戸のついた窓が上下に並ぶ。2004年の津波で建物そのものは残ったが、展示は水につかり、品の多くが失われた。",
+          "region": {
+            "x": 0.55,
+            "y": 0.3,
+            "width": 0.45,
+            "height": 0.45
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Maritime_Museum_Galle.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "National Maritime Museum (Galle)",
+              "url": "https://en.wikipedia.org/wiki/National_Maritime_Museum_(Galle)",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "2004年12月26日の津波で、博物館の建物は残ったが、となりのユネスコの海洋考古学の部屋は全部こわれ、展示はすべて水につかり、海の考古学の品の多くが失われた。オランダ政府の助けで直し、2010年3月4日に国で最初の国立海洋考古学博物館として開き直した。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "右半分の、遠くへ続く壁と並んだ黒い雨戸。"
+        },
+        {
+          "titleJa": "3つの言葉の看板",
+          "descriptionJa": "左下の黒い看板に、シンハラ語・タミル語・英語で「海洋博物館 ゴール」と書かれ、下に国立博物館局の名がある。入場券も国立博物館局の料金表で決まっている。",
+          "region": {
+            "x": 0.02,
+            "y": 0.69,
+            "width": 0.18,
+            "height": 0.18
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Maritime_Museum_Galle.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "スリランカ国立博物館局（Department of National Museums）",
+              "title": "Ticket Pricing",
+              "url": "https://www.museum.gov.lk/v1/services/ticket-pricing",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "国立博物館局の料金表に、ゴール海洋博物館（Galle Maritime Museum）の入場券の値段がのっている（外国人の大人5ドル）。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "左下の黒い看板の、英語の「MARITIME MUSEUM GALLE」と「Department of National Museums」の文字。"
+        }
+      ]
+    },
+    {
+      "id": "galle_sinharaja",
+      "role": "main",
+      "access": "tour",
+      "nameJa": "シンハラージャ森林保護区",
+      "nameEn": "Sinharaja Forest Reserve",
+      "latitude": 6.3474118,
+      "longitude": 80.4990171,
+      "coordinateNoteJa": "OSM の node 7231920187（Mederipitiya Bus Stand）。デニヤヤ〜メデリピティヤ側の入口へ向かう道の終わりのバス停。保護区の入口や切符売り場そのものの点ではない。",
+      "descriptionJa": "スリランカに残る最後の手つかずの熱帯雨林。1988年に世界遺産になった。木の6割以上が固有種で、入るときは免許のあるガイドがつく。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 720
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "シンハラージャ森林保護区を巡る",
+        "activityMinutes": 270,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 7231920187（Mederipitiya Bus Stand）",
+          "url": "https://www.openstreetmap.org/node/7231920187",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 7231920187 は、マータラ県ポッダナの「Mederipitiya Bus Stand」（パッレゲマ〜メデリピティヤの道のバス停）。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Sinharaja Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シンハラージャ森林保護区はスリランカに残る最後の手つかずの熱帯雨林で、1988年に世界遺産になった。木の60%以上が固有種で、スリランカの固有の鳥20種のうち19種がすむ。入口は4つ（北西のウェッダガラ、北東のラクワナ、南西のネルワ、南東のデニヤヤ〜メデリピティヤ）。決まりにより、入る人はみな免許のあるガイドとともに入る。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Sinharaja Forest Reserve",
+          "url": "https://en.wikivoyage.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、入るには許可が要り、入口で入場券と一緒にもらえる（身分証かパスポートが要る）。森は車では回れず、歩く。ヒルが多いので長い服を着る。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "シンハラージャの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "森林局の公式の入場料と開門時間は確かめられなかった（森林局のサイトに2026-12-08につながらなかった）。入場料とガイドはツアーの代金に入れたので、ここでは0。ツアーは11:30ごろ着き、270分森を歩いて16:00に出るとした。始められる時間は9:00〜12:00とした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "高い木々とシダの茂る森の中を、落ち葉の積もった赤土の小道が奥へ続く。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Saqib Qayyum／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の原本（4000×3000px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "シンハラージャ森林保護区 ／ 森の小道"
+      },
+      "observations": [
+        {
+          "titleJa": "森の奥へ続く土の道",
+          "descriptionJa": "赤茶色の土の小道が、落ち葉の上を森の奥へ続く。森は車では回れず歩いて入り、ヒルが多いので長い服で歩く。",
+          "region": {
+            "x": 0.5,
+            "y": 0.54,
+            "width": 0.24,
+            "height": 0.46
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sinharaja_Forest_trail.JPG",
+              "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikivoyage（英語版）",
+              "title": "Sinharaja Forest Reserve",
+              "url": "https://en.wikivoyage.org/wiki/Sinharaja_Forest_Reserve",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "旅行案内（ウィキボヤージュ）では、森は車で回るのに向かず、歩く。ヒルが多いので、長い服とヒルよけの薬を勧める。丈夫な靴と長ズボンで、ヒルとヘビから身を守る。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "中央から下の、落ち葉の積もった赤土の道。"
+        },
+        {
+          "titleJa": "まっすぐに伸びる幹",
+          "descriptionJa": "中央に、枝のないまっすぐな幹が高く伸び、上の葉の間から空の光がもれる。保護区の木の6割以上は、スリランカにしかない種類。",
+          "region": {
+            "x": 0.495,
+            "y": 0.05,
+            "width": 0.04,
+            "height": 0.48
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sinharaja_Forest_trail.JPG",
+              "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Sinharaja Forest Reserve",
+              "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "保護区の木の60%以上は固有種（スリランカにしかない種類）で、多くはめずらしい。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中央の、明るい空に向かって伸びる細い幹。木の種類は写真からは分からない。"
+        },
+        {
+          "titleJa": "重なって茂るシダと草木",
+          "descriptionJa": "道の右の斜面には、シダや細い葉の草木が重なって茂り、地面がほとんど見えない。シンハラージャは、アジアでいちばん植物の密な雨林とされる。",
+          "region": {
+            "x": 0.78,
+            "y": 0.38,
+            "width": 0.21,
+            "height": 0.34
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Sinharaja_Forest_trail.JPG",
+              "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Sinharaja Forest Reserve",
+              "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "シンハラージャはアジアでいちばん植物の密な雨林とされ、植物の数は1ヘクタールに約24万本と見積もられている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "右の斜面の、シダの葉の茂り。"
+        }
+      ]
+    },
+    {
+      "id": "galle_lighthouse",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ゴール灯台",
+      "nameEn": "Galle Lighthouse",
+      "latitude": 6.0245483,
+      "longitude": 80.2193733,
+      "coordinateNoteJa": "OSM の way 278295989（Galle Fort Lighthouse。灯台の輪郭）の中心。砦の南東の端のポイント・ユトレヒト稜堡。",
+      "descriptionJa": "砦の南東の端の城壁に立つ白い灯台。スリランカで最も古い灯台の場所で、今の塔は、1936年に前の灯台が焼けた後に建てられた。港湾局が動かしている。",
+      "event": {
+        "titleJa": "灯台の下の城壁で海を見る",
+        "activityMinutes": 30,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 278295989（Galle Fort Lighthouse）",
+          "url": "https://www.openstreetmap.org/way/278295989",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 278295989 は、ゴール砦のランパート通りの灯台「Galle Fort Lighthouse」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Lighthouse",
+          "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ゴール灯台はスリランカ港湾局が動かす陸の灯台で、国で最も古い灯台の場所。今の高さ26.5mのコンクリートの塔は、1939年にイギリス人が元の場所から約100mの所に建てた。砦の南の端のポイント・ユトレヒト稜堡にある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "灯台の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "灯台の下の城壁は外にあり、いつでも行ける。ゲームでは時間の決まりも料金もなく、30分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 950,
+        "altJa": "青空の下、ヤシの木にはさまれて白っぽい円柱の灯台が立つ。左に石の城壁と黄色い小さな建物。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(16).jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4896×3672px）の縮小版をもとに、下の約2割（手前のバイク・三輪タクシー・人）を切り落とした。1600×950px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ ゴール灯台"
+      },
+      "destination": {
+        "nameJa": "ゴール灯台",
+        "descriptionJa": "砦の南東の端、ポイント・ユトレヒト稜堡に立つ白い灯台。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Lighthouse",
+          "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ゴールで最初の灯台は1848年にイギリス人が建てた高さ24.4mの鉄の灯台で、イギリスから運んだ鋳鉄の板で作った。1936年7月に火事で焼けた。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Lighthouse",
+          "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1650年代のオランダ人の牧師バルダエウスは、海に突き出した岩の上に、船乗りを導く明かりがあったと書いている。"
+        }
+      ]
+    },
+    {
+      "id": "galle_flag_rock",
+      "role": "date",
+      "access": "map",
+      "nameJa": "フラッグ・ロック",
+      "nameEn": "Flag Rock Bastion",
+      "latitude": 6.0237063,
+      "longitude": 80.217551,
+      "coordinateNoteJa": "OSM の way 449260368（Flag Rock Bastion。見晴らし台）の中心。砦の南の城壁。",
+      "descriptionJa": "砦の南の城壁の稜堡。昔は、湾の岩場に近づく船に危険を知らせる合図の場所だった。",
+      "event": {
+        "titleJa": "フラッグ・ロックで夕日を待つ",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 449260368（Flag Rock Bastion）",
+          "url": "https://www.openstreetmap.org/way/449260368",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 449260368 は、ゴール砦のランパート通りの見晴らし台（tourism=viewpoint）「Flag Rock Bastion」。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "フラッグ・ロック稜堡は、湾に入る船に岩場の危険を知らせる合図の場所として使われた。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "フラッグ・ロックの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "城壁の上の外の場所なので、ゲームでは時間の決まりも料金もなく、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "夕暮れの海に突き出した城壁の上に、人々の影が並ぶ。手前の浅い海に岩と細い棒が立つ。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_bastion.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（3936×2624px）の縮小版をもとに、1600×1067px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ フラッグ・ロック"
+      },
+      "destination": {
+        "nameJa": "フラッグ・ロック",
+        "descriptionJa": "砦の南の城壁の先にある稜堡。海に向いた見晴らし台になっている。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "船への警告は、フラッグ・ロックの近くのピジョン島からマスケット銃を撃って知らせた。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Galle",
+          "url": "https://en.wikivoyage.org/wiki/Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、砦の城壁を夕方に歩くのは気持ちがよい（テーブルクロスや古いオランダの硬貨のにせ物を売りに来る人もいる）。"
+        }
+      ]
+    },
+    {
+      "id": "galle_pedlar_street",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ペドラー通り",
+      "nameEn": "Pedlar Street",
+      "latitude": 6.0261898,
+      "longitude": 80.2181569,
+      "coordinateNoteJa": "OSM の way 8597107（Pedlar Street）の Nominatim の中心点。",
+      "descriptionJa": "砦の中の古い通り。オランダ時代の名は「ムーア人の行商人の通り」で、ここで物を売ったムスリムの商人に由来する。",
+      "event": {
+        "titleJa": "ペドラー通りをぶらぶら歩く",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 8597107（Pedlar Street）",
+          "url": "https://www.openstreetmap.org/way/8597107",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 8597107 は、ゴール砦の中の「Pedlar Street」。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "砦の通りの名の多くは植民地時代のなごり。ペドラー通り（ムーアセ・クラーメルストラート）は、チェッティの人々とともに小売をしたムスリムのムーア人の行商人にちなむ。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ペドラー通りの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "通りなので、ゲームでは時間の決まりも料金もなく、60分歩くとした。店の開く時間は確かめていない。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "砦の中の細い通りに、アーチの柱廊のある黄色い建物と、白い飾りのついた家が並ぶ。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_buildings_in_Galle_Fort_(7567626330).jpg",
+        "licenseName": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "creditJa": "写真：shankar s.／Wikimedia Commons／CC BY 2.0",
+        "modificationJa": "Wikimedia Commons の原本（3648×2736px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ ペドラー通り"
+      },
+      "destination": {
+        "nameJa": "ペドラー通り",
+        "descriptionJa": "砦の中の古い通り。店やゲストハウスが並ぶ。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Galle",
+          "url": "https://en.wikivoyage.org/wiki/Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、観光客向けのいちばんの買い物は砦の中。ペドラー通りにも家族でやる小さなゲストハウスがある。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "砦の通りの名には、灯台通り・病院通り・縄作りの通り（レイン・バーン通り）など、昔の使われ方が残る。"
+        }
+      ]
+    },
+    {
+      "id": "galle_old_dutch_hospital",
+      "role": "date",
+      "access": "map",
+      "nameJa": "旧オランダ病院",
+      "nameEn": "Old Dutch Hospital, Galle",
+      "latitude": 6.0265998,
+      "longitude": 80.2195254,
+      "coordinateNoteJa": "OSM の way 137294929（Old Dutch Hospital (Shopping Precint)。建物の輪郭）の中心。",
+      "descriptionJa": "オランダ時代に建てられた病院の建物。長い柱廊のベランダがあり、2014年から店と食堂が入っている。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1200
+        }
+      ],
+      "event": {
+        "titleJa": "旧オランダ病院のベランダでひと休みする",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 137294929（Old Dutch Hospital (Shopping Precint)）",
+          "url": "https://www.openstreetmap.org/way/137294929",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 137294929 は、病院通りの「Old Dutch Hospital (Shopping Precint)」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Old Dutch Hospital, Galle",
+          "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旧オランダ病院はゴール砦で最も古い建物の一つで、オランダ東インド会社の人のための病院だった。両側の階に柱の並ぶ長いベランダがある。2014年に店と食堂の集まる場所になり、2014年9月20日に開いた。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "旧オランダ病院の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "店と食堂の開く時間は確かめられなかった（2026-12-08）。ゲームでは9:00〜20:00に訪ねられ、入るのは無料、60分いるとした（飲み食いの代金は考えていない）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "白い2階建ての長い建物。1階はアーチの柱廊、2階は木の手すりのベランダが奥まで続く。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle-Old_Dutch_Hospital_Building.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Ji-Elle／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の原本（4320×3240px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ゴール ／ 旧オランダ病院（2013年、店になる前）"
+      },
+      "destination": {
+        "nameJa": "旧オランダ病院",
+        "descriptionJa": "砦の東側にある、オランダ時代の病院の建物。今は店と食堂が入っている。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Old Dutch Hospital, Galle",
+          "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "港に近いので、オランダの船乗りの手当てもした。ポルトガル時代の造幣所の跡に建てられた。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Old Dutch Hospital, Galle",
+          "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1850年にイギリス人が兵舎に変え、独立の後はゴールの町役場として使われた。2009年12月、修理の途中で建物の一部が崩れた。"
+        }
+      ]
+    },
+    {
+      "id": "galle_peace_pagoda",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ルマッサラの平和塔",
+      "nameEn": "Japanese Peace Pagoda, Rumassala",
+      "latitude": 6.01587,
+      "longitude": 80.2378075,
+      "coordinateNoteJa": "OSM の way 431413175（Peace Pagoda。礼拝所の輪郭）の中心。ルマッサラの丘の上。",
+      "descriptionJa": "ウナワトゥナの湾の西、ルマッサラの丘に日本の僧たちが建てた白い仏塔。夕日と海の眺めで知られる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1110
+        }
+      ],
+      "event": {
+        "titleJa": "平和塔から海を見下ろす",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 431413175（Peace Pagoda）",
+          "url": "https://www.openstreetmap.org/way/431413175",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 431413175 は、ルマッサラのジャングル・ビーチ通りの礼拝所「Peace Pagoda」の輪郭。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikivoyage.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、日本平和塔は日本からの贈り物で、行く価値がある。ウナワトゥナから歩いて20分か三輪タクシーで行ける。塔と、道の先の岩からは、夕日と野生の動物の写真がよく撮れる。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ルマッサラの丘の平和塔は、大乗仏教の日本の僧たちが建てた。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "平和塔の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "開門時間と入場料の記載は見つからなかった（2026-12-08）。寺なので、ゲームでは無料、9:00〜18:30に始められ（夕日に間に合う）、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 778,
+        "altJa": "夕方の曇り空を背に、白い丸い仏塔と細い尖塔が影のように浮かぶ。右に丸い枠につるした鐘。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_peace_pagoda_in_Rumassala,Unawatuna.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：MHFAfra／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（5664×2752px）の縮小版をもとに、1600×778px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ウナワトゥナ ／ ルマッサラの平和塔"
+      },
+      "destination": {
+        "nameJa": "ルマッサラの平和塔",
+        "descriptionJa": "ルマッサラの丘の上の白い仏塔。日本の仏教の僧たちが建てた。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "ラーマーヤナの言い伝えでは、猿の戦士ハヌマーンが薬草を探して山ごと運び、そのかけらが落ちたのがこの辺り。村の名は「落ちた」という意味の「ウナ・ワトゥナ」から来たという。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "平和塔の近く、ルマッサラの丘の港側の端に、同じ日本の僧たちがハヌマーンをたたえる建物を建てている（記事の書き方のまま。今の様子は確かめていない）。"
+        }
+      ]
+    },
+    {
+      "id": "galle_unawatuna",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ウナワトゥナの浜",
+      "nameEn": "Unawatuna Beach",
+      "latitude": 6.0081669,
+      "longitude": 80.2443683,
+      "coordinateNoteJa": "OSM の way 303723769（natural=beach の Unawatuna）の Nominatim の中心点。砂浜の中ほど。",
+      "descriptionJa": "ゴールの中心から南東へ約5kmの、湾になった砂浜。泳ぎやサンゴで知られる観光地。",
+      "event": {
+        "titleJa": "ウナワトゥナの浜を歩く",
+        "activityMinutes": 90,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 303723769（Unawatuna）",
+          "url": "https://www.openstreetmap.org/way/303723769",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 303723769 は、ルマッサラの砂浜（natural=beach）「Unawatuna」。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ウナワトゥナはゴール県の海辺の町で、浜とサンゴで知られる大きな観光地。ゴールの中心から南東へ約5km。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "浜の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "砂浜なので、ゲームでは時間の決まりも料金もなく、90分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1065,
+        "altJa": "白い波の寄せる弓なりの砂浜。浜沿いにヤシの木と店が並び、奥の岬に白い仏塔が小さく見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unawatuna_Beach.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Kondephy／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4261×2836px）の縮小版をもとに、1600×1065px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ウナワトゥナ ／ ウナワトゥナの浜"
+      },
+      "destination": {
+        "nameJa": "ウナワトゥナの浜",
+        "descriptionJa": "ゴールの南東の湾の砂浜。浜沿いに食堂が多い。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Unawatuna",
+          "url": "https://en.wikipedia.org/wiki/Unawatuna",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "開発が進んだ今も、スリランカの森にしかいない、人見知りの猿カオムラサキラングールがすむ。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Galle",
+          "url": "https://en.wikivoyage.org/wiki/Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、泳ぐのによい美しい浜で、食べる所が多い。ゴールからバスで10〜15分。混んで、大きな音で音楽が鳴ることもある。"
+        }
+      ]
+    }
+  ],
+  "tour": {
+    "id": "lk_galle_tour_sinharaja",
+    "titleJa": "シンハラージャ森林保護区 日帰りツアー",
+    "summaryJa": "宿から車でデニヤヤ側の入口へ行き、英語のガイドと森を歩いて、宿に戻る。入場料・ガイド・昼食・飲み水を含む。",
+    "steps": [
+      {
+        "id": "out",
+        "kind": "leg",
+        "labelJa": "車でシンハラージャ森林保護区へ",
+        "toPlaceId": "galle_sinharaja",
+        "minutes": 150,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "Civitatis（ツアー予約サイト）",
+            "title": "Sinharaja Forest Reserve Private Day Trip from Galle",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "ゴールの宿まで迎えに来て、シンハラージャ森林保護区まで車で2時間半。全部で10時間のツアー。"
+          },
+          {
+            "publisher": "Lanka Tour Experts（ツアー会社）",
+            "title": "Sinharaja Day Tour for Nature Lovers Starting from Galle",
+            "url": "https://lankatourexperts.com/tours/sinharaja-day-tour-starting-galle",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "朝6時にゴールで迎え、9時ごろ森の入口に着く。森の中を5〜6時間歩く。"
+          },
+          {
+            "publisher": "FOSSGIS e.V.（routing.openstreetmap.de）／地図 © OpenStreetMap contributors（ODbL）",
+            "title": "車の経路計算 routed-car（ゴールの宿の点〜メデリピティヤのバス停）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.2188997,6.0257467;80.4990171,6.3474118?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2026-12-08に計算した値。道のり91.8km、106分。山道の遅れや休みは入っていない。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "入口までの時間（ゲーム用の値）",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ツアー会社の案内の2時間半に合わせ150分とした。9:00に出て11:30ごろ着く。"
+          }
+        ]
+      },
+      {
+        "id": "visit",
+        "kind": "event",
+        "eventId": "lk_galle_main_sinharaja"
+      },
+      {
+        "id": "back",
+        "kind": "leg",
+        "labelJa": "車で宿へ",
+        "toPlaceId": "galle_hotel",
+        "minutes": 150,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "Civitatis（ツアー予約サイト）",
+            "title": "Sinharaja Forest Reserve Private Day Trip from Galle",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "ゴールの宿まで迎えに来て、シンハラージャ森林保護区まで車で2時間半。全部で10時間のツアー。"
+          },
+          {
+            "publisher": "Lanka Tour Experts（ツアー会社）",
+            "title": "Sinharaja Day Tour for Nature Lovers Starting from Galle",
+            "url": "https://lankatourexperts.com/tours/sinharaja-day-tour-starting-galle",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "朝6時にゴールで迎え、9時ごろ森の入口に着く。森の中を5〜6時間歩く。"
+          },
+          {
+            "publisher": "FOSSGIS e.V.（routing.openstreetmap.de）／地図 © OpenStreetMap contributors（ODbL）",
+            "title": "車の経路計算 routed-car（ゴールの宿の点〜メデリピティヤのバス停）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.2188997,6.0257467;80.4990171,6.3474118?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2026-12-08に計算した値。道のり91.8km、106分。山道の遅れや休みは入っていない。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "宿へ戻る時間（ゲーム用の値）",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "行きと同じ150分。16:00に森を出て18:30ごろ宿に着く。"
+          }
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "id": "web",
+        "channel": "web",
+        "sellerJa": "ツアー予約サイト",
+        "summaryJa": "貸し切りの日帰りツアー。宿への送り迎え、英語のガイド、入場料、昼食、飲み水、ヒルよけの靴下がつく。",
+        "price": 116600,
+        "sources": [
+          {
+            "publisher": "Civitatis（ツアー予約サイト）",
+            "title": "Sinharaja Forest Reserve Private Day Trip from Galle",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "貸し切りの日帰りツアーで、値段は「from US$175」。宿への送り迎え、バスかミニバスでの移動、英語のガイド、昼食、飲み水、保護区の入場料、ヒルよけの靴下を含む。所要10時間。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "予約サイトの日帰りツアーの料金（ゲーム用の値）",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ページの「from US$175」は1人分か1組分か書かれていない。予約サイトのふつうの書き方にならい1人分と読み、175ドル×2人＝350ドル。Rs 333/ドルで Rs 116,550、Rs 100 単位で切り上げて Rs 116,600。"
+          }
+        ]
+      }
+    ]
+  }
+}
