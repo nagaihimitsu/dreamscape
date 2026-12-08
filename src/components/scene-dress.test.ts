@@ -14,8 +14,9 @@ function picture(figure: ReactElement, sceneId?: string): string {
 
 describe("SceneDress", () => {
   it("dresses a person other than the heroine by the scene they are drawn in (characters.json sceneCostumes)", () => {
-    // Kamla in the Jaipur finale's quiz and in its epilogue: the pink saree, in every picture of her.
-    for (const sceneId of ["gt_jaipur_finale_battle", "gt_jaipur_finale"]) {
+    // Kamla in the Jaipur finale's scene and in its epilogue's scene (docs/17 stage 2c-3b; the scene screen dresses by the scene's ID,
+    // src/app/scene-view.ts): the pink saree, in every picture of her.
+    for (const sceneId of ["gt_jaipur_finale_battle", "gt_jaipur_epilogue"]) {
       for (const component of [CharacterPortrait, CharacterFigure, CharacterFace])
         expect(picture(createElement(component, { characterId: "gt_kamla" }), sceneId)).toContain("gt_kamla/jaipur.webp");
     }

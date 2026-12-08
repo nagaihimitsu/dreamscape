@@ -43,7 +43,7 @@ function files(): Tree {
     journeys[journeyFile(id)] = json({ schemaVersion: 1, catalogs: {
       "romance/presentation.json": { schemaVersion: 1, backgrounds: { [`${id}_bg`]: {} } },
       "progression/journey.json": { schemaVersion: 1,
-        episodes: [{ id: `${id}_episode`, kind: "episode", cityId, landmarkId: `${id}_landmark`, requiredEpisodeIds: [], battleId: `${id}_battle`,
+        episodes: [{ id: `${id}_episode`, kind: "episode", cityId, landmarkId: `${id}_landmark`, requiredEpisodeIds: [],
           titleJa: "見学", descriptionJa: "見学する。", clearTitleJa: "見学完了", clearDescriptionJa: "見学した。" }] },
     } });
   }
@@ -140,7 +140,8 @@ describe("validateContent on sources in memory", () => {
     // A finale of another city does not count; the city's own one does.
     const withFinale = (cityId: string) => {
       const progression = JSON.parse(complete[journeyFile("trip_a")]!).catalogs["progression/journey.json"];
-      progression.episodes.push({ ...progression.episodes[0], id: "trip_a_finale", kind: "city_finale", cityId, landmarkId: null });
+      // docs/17 stage 2c-3a: a city finale names its scene instead of a landmark.
+      progression.episodes.push({ ...progression.episodes[0], id: "trip_a_finale", kind: "city_finale", cityId, landmarkId: null, sceneId: "trip_a_finale_scene" });
       return withCatalog(complete, "trip_a", "progression/journey.json", progression);
     };
     expect(() => validateContent(load(withFinale("unknown_city")))).toThrow("Complete city has no city finale");

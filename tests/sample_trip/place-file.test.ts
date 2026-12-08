@@ -131,7 +131,7 @@ describe("the clock tower's place file at play", () => {
     expect(end.affection).toBe(affection + 1);
   });
 
-  it("saves an epilogue whose choice raises the romance stage: the lines after it read the new stage", () => {
+  it("saves an epilogue whose choice raises the romance stage: the stage rises as the epilogue ends, as any scene's", () => {
     let s = openEpilogueScene(cityFinaleResult("mihon"));
     const id = s.activeScene!.sceneId;
     for (let step = 0; !s.activeScene!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = readOn(s); }
@@ -139,9 +139,13 @@ describe("the clock tower's place file at play", () => {
     s = saved({ ...s, ...relationshipAt.stage2, affection: relationshipAt.stage2.affection - 1, romanceStage: 1, playedDateIds: ["smp_mihon_date_tower_square"] });
     const wave = s.activeScene!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
     const chosen = saved(chooseScene(s, wave.index, s.revision, () => 0));
-    expect(chosen.romanceStage).toBe(2);
+    expect(chosen.affection).toBe(relationshipAt.stage2.affection);
+    // The epilogue is a scene (docs/17 stage 2c-3b): its relationship changes raise the stage as it ends (finishPlaceScene),
+    // like any scene's; every save on the way is a valid one.
+    expect(chosen.romanceStage).toBe(1);
     let end = chosen;
     for (let step = 0; end.activeScene?.sceneId === id; step++) { expect(step).toBeLessThan(40); end = readOn(end); }
+    expect(end.romanceStage).toBe(2);
     expect(end.completedCityIds).toContain("mihon");
   });
 });

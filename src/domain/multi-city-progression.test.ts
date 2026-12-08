@@ -9,6 +9,7 @@ import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
 import { putKnotStory } from "../../tests/fixtures/knot-story";
 import { createGame } from "./game";
 import { installTestCity } from "../dev/test-cities";
+import { openLandmarkScene, playFinale } from "../dev/scenario-builders";
 import { getTourismAvailability, openTourism } from "./tourism";
 
 describe("city-specific progression", () => {
@@ -67,13 +68,13 @@ describe("city-specific progression", () => {
   it("uses the current city's location background when its story has no background tag", () => {
     const source = 'VAR player_name = ""\nVAR heroine_name = ""\n街の会話です。\n-> END\n';
     // Each a knot of its own file (the scene's address is the knot's name): the copies share the template's place-file
-    // knots, so point them at this test's stories (the landmark's quiz scene test_battle among them).
+    // knots, so point them at this test's stories (the landmark's quiz scene test_battle and the epilogue test_epilogue among them).
     const knots = ["test_city_guide", "test_city_battle", "test_city_encounter", "test_city_epilogue"];
     const storyIds = knots.map((knot) => putKnotStory(knot, source));
     landmarks.find((item) => item.id === "test_landmark")!.guideStoryId = "test_city_guide";
     Object.assign(scenes.find((item) => item.id === "test_battle")!, { story: { storyId: storyIds[1], knot: "test_city_battle" }, knots: ["test_city_battle"] });
     const removeEncounter = addTestCityScene({ story: { storyId: storyIds[2], knot: "test_city_encounter" }, knots: ["test_city_encounter"] });
-    Object.assign(scenes.find((item) => item.id === "test_city_epilogue")!, { story: { storyId: storyIds[3], knot: "test_city_epilogue" }, knots: ["test_city_epilogue"] });
+    Object.assign(scenes.find((item) => item.id === "test_epilogue")!, { story: { storyId: storyIds[3], knot: "test_city_epilogue" }, knots: ["test_city_epilogue"] });
     const backgroundId = "test_city_view";
     presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.milano_cafe, nameJa: "試験都市" };
     tagContext.backgroundIds.push(backgroundId);
@@ -82,9 +83,15 @@ describe("city-specific progression", () => {
       const initial = createGame();
       const state = { ...initial, currentCityId: "test_city", travel: { ...initial.travel, currentPlaceId: "test_place", hotelPlaceId: "test_hotel" } };
       expect(openTourism(state, "test_landmark").activeTourism?.frame?.background).toBe(backgroundId);
-      expect(meetScene(state, "test_battle").activeScene?.frame.background).toBe(backgroundId);
+      // The landmark's quiz scene, as its visit's order starts it after the guide (docs/17 stage 2c-2).
+      expect(openLandmarkScene(state, "test_battle").activeScene?.frame.background).toBe(backgroundId);
       expect(meetScene(state, "test_encounter").activeScene?.frame.background).toBe(backgroundId);
-      expect(meetScene(state, "test_city_epilogue").activeScene?.frame.background).toBe(backgroundId);
+      // The epilogue, as the finale's scene opens it by its # then: (docs/17 stage 2c-3b), the finale's quiz answered.
+      const beforeFinale = { ...state, completedEpisodeIds: ["test_episode"], visitedLandmarkIds: ["test_landmark"],
+        doneSceneIds: ["test_battle"], seenSceneIds: ["test_battle"] };
+      const epilogue = playFinale(beforeFinale, "test_finale");
+      expect(epilogue.activeScene?.sceneId).toBe("test_epilogue");
+      expect(epilogue.activeScene?.frame.background).toBe(backgroundId);
     } finally {
       removeEncounter();
       for (const id of storyIds) delete stories[id];

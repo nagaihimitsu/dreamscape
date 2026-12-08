@@ -85,7 +85,14 @@ describe("a tour through save and load (save v18)", () => {
 
   it("refuses a record that disagrees with the day, the step, the place, the time, the steps, the fare kept or a tour-only place", () => {
     cleanup = installTourTestCity();
-    const start = finishEpisode(newJourney(testTour.journeyId), "smp_mihon_main_clock_tower");
+    // The clock tower visited (its bell's scene after it) and that night spent: the bell's night scene runs before its sleep, so
+    // no hotel scene runs on the tour's night and the tour starts in the night's action.
+    let start = rest(finishEpisode(newJourney(testTour.journeyId), "smp_mihon_main_clock_tower"));
+    expect(start.activeScene?.sceneId).toBe("smp_mihon_hotel_bell_night");
+    for (let step = 0; start.activeScene || start.occasion; step++) {
+      expect(step).toBeLessThan(50);
+      start = act(start, first(start, "scene_choose", "scene_finish", "scene_next"));
+    }
     const booked = book(start);
     const running = rest(booked);
     expect(running.tour?.status).toBe("running");

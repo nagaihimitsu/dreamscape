@@ -34,6 +34,12 @@ class MemoryStorage implements StorageLike {
 }
 
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
+/** The state with the open scene's Ink random seed left out (inkjs seeds each new story from the clock). */
+function withoutInkSeed(state: GameState): GameState {
+  if (!state.activeScene) return state;
+  const { storySeed: _seed, ...ink } = JSON.parse(state.activeScene.storyState) as Record<string, unknown>;
+  return { ...state, activeScene: { ...state.activeScene, storyState: JSON.stringify(ink) } };
+}
 
 /** Apply one player action like GameApp: settle the map event, then save and restore. */
 function act(state: GameState, next: (current: GameState) => GameState): GameState {
@@ -156,8 +162,9 @@ describe("sample journey route", () => {
     // Its questions, then in the same moment the gift encounter (priority +1, after the main part; its when: the bookmark is held).
     const meeting = playSceneUntil(s, "smp_mihon_bookmark_gift");
     expect(meeting.completedEpisodeIds).toEqual([EPISODE]);
-    // What a reload can repeat changes nothing twice: played again from the restored start of the quiz scene.
-    expect(playSceneUntil(restore(quizStart), "smp_mihon_bookmark_gift")).toEqual(meeting);
+    // What a reload can repeat changes nothing twice: played again from the restored start of the quiz scene. (The gift's
+    // conversation begins again there: inkjs seeds a new story from the clock, a seed the game never reads.)
+    expect(withoutInkSeed(playSceneUntil(restore(quizStart), "smp_mihon_bookmark_gift"))).toEqual(withoutInkSeed(meeting));
     expect(meeting.activeScene).toMatchObject({ sceneId: "smp_mihon_bookmark_gift" });
     // The time window settles when the visit's occasion closes, after its +N scenes (stage 3b).
     expect(meeting.travel.activeEvent?.eventId).toBe(EPISODE);

@@ -49,14 +49,23 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
 }
 /** The start of the sample city: the arrival read, free time at the hotel at 09:00 on day 1. */
 const start = () => validateGameState(newJourney(testTour.journeyId));
-/** Visit the clock tower first (its episode played), so the hotel's morning scene (not visited the clock tower) does not run. */
-const afterClockTower = () => finishEpisode(start(), "smp_mihon_main_clock_tower");
+/**
+ * Visit the clock tower first (its episode played, with the bell's scene after it), so the hotel's morning scene (not visited the
+ * clock tower) does not run, and spend that night: the bell's night scene (the night after the bell, before the sleep) runs then,
+ * so no hotel scene runs on the tour's night. Free time at the hotel on day 2.
+ */
+const afterClockTower = () => {
+  const visited = finishEpisode(start(), "smp_mihon_main_clock_tower");
+  const night = rest(visited);
+  expect(night.activeScene?.sceneId).toBe("smp_mihon_hotel_bell_night");
+  return playUntil(night, (state) => !state.occasion && !state.activeScene);
+};
 /**
  * The sample city's finale played without the tour (the clock tower, special B, the finale from the map), up to the scene after its
  * result: `to_epilogue` reads the epilogue (its then:), `stay` stays in the city. `booking` books first, at the hotel desk.
  */
 function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): GameState {
-  let state = finishEpisode(start(), "smp_mihon_main_clock_tower");
+  let state = afterClockTower();
   if (booking) state = book(state);
   state = playLandmarkScene(state, "smp_mihon_special_b_market");
   state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale")!);

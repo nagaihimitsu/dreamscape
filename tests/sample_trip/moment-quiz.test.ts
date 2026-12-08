@@ -3,7 +3,7 @@ import { scenes, tourismClues } from "../../src/content";
 import { getJourney, getJourneyForCity } from "../../src/content/journeys";
 import type { SceneEntry } from "../../src/content/scene-schemas";
 import { validateGameState, type GameState } from "../../src/domain/game";
-import { momentStepAvailability, openEventOccasion, openOccasion } from "../../src/domain/occasion";
+import { advanceOccasion, momentStepAvailability, openOccasion } from "../../src/domain/occasion";
 import { screenFor } from "../../src/domain/screen";
 import {
   cityEpilogueId, cityFinaleResult, cityStart, completedCity, departFromClearedCity, openEpilogueScene, playMomentUntil, readEpilogue, withClues,
@@ -67,8 +67,13 @@ function cleared(clue: boolean): GameState {
   expect(free.completedCityIds).toEqual([]);
   return free;
 }
-/** The city's epilogue opened as the map opens a scene of no moment (the sample's last morning opens it by then:): its moment's first stop. */
-const toEpilogue = (state: GameState) => restore(openEventOccasion(state, EPILOGUE, () => 0));
+/**
+ * The city's epilogue opened as a then: <scene> opens it (the sample's last morning and the square after the finale write
+ * `# then: smp_mihon_epilogue`; occasion.ts runThen): the epilogue's own occasion, run to its moment's first stop. (It has no map
+ * event, so the map's opener does not open it.)
+ */
+const toEpilogue = (state: GameState) => restore(advanceOccasion({ ...state, revision: state.revision + 1, occasion: {
+  kind: "scene", cityId: state.currentCityId, sceneId: EPILOGUE, eventId: null, landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] } }, () => 0));
 /** The moment played on until the quiz scene has ended and the epilogue itself is open. */
 const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => current.activeScene?.sceneId === EPILOGUE);
 
@@ -126,7 +131,8 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     expect(after.travelBudget).toBe(budget + 3 + 7);
     expect(reload(after).travelBudget).toBe(budget + 10);
     // Once played, its turn is passed (repeat once): a later moment of the same kind goes on without it.
-    const played = restore({ ...before, doneSceneIds: after.doneSceneIds, travelBudget: after.travelBudget });
+    expect(after.doneSceneIds).toEqual([...before.doneSceneIds, QUIZ]);
+    const played = restore({ ...before, seenSceneIds: [...before.seenSceneIds, QUIZ], doneSceneIds: after.doneSceneIds, travelBudget: after.travelBudget });
     expect(momentStepAvailability(played, QUIZ).available).toBe(false);
     const passed = toEpilogue(played);
     expect(passed.activeScene?.sceneId).toBe(EPILOGUE);

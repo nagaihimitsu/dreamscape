@@ -113,7 +113,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
       state = restore(finishDate(state, state.revision));
     }
     const trip = restore(applyPlayerAction(state, (current) => beginTravelEvent(current, "milano_confession_01", "walk", current.revision, () => 0), () => 0));
-    expect(trip.occasion).toMatchObject({ kind: "date", parts: ["date", "ending"], then: then && "move" in then ? { move: then.move } : { epilogue: true } });
+    expect(trip.occasion).toMatchObject({ kind: "date", parts: ["date", "ending"], then: "move" in then ? { move: then.move } : { scene: then.scene } });
     return trip;
   }
 
@@ -276,7 +276,7 @@ describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden
       (state) => state.travel.day === 2 && !state.occasion);
     const visit = restore(applyPlayerAction(morning, (state) => beginTravelEvent(state, "gt_delhi_main_jama_masjid", "walk", state.revision, () => 0), () => 0));
     // The Golden Triangle's visits have no observation (2026-11-11, the user's decision).
-    expect(visit.occasion?.parts).toEqual(["guide", "battle"]);
+    expect(visit.occasion?.parts).toEqual(["guide", "scene"]);
     expect(visit.activeTourism?.phase).toBe("guide");
   });
 });

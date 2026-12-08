@@ -20,8 +20,9 @@ const settings = travelSettingsSchema.parse(settingsData);
 const allJourney = journeySchema.parse(journeyData);
 const episodes = allJourney.episodes.filter((episode) => episode.cityId === travel.cityId);
 const journey = { ...allJourney, episodes };
-// The city's scenes the map starts (docs/17 stage 2b; the specials' quiz scenes, docs/17 stage 2c-2).
-const sceneIds = scenes.filter((scene) => scene.cityId === travel.cityId && !scene.at?.length).map((scene) => scene.id);
+// The city's scenes the map starts (docs/17 stage 2b; the specials' quiz scenes, docs/17 stage 2c-2): plain scenes without # at:, as
+// content:build reads them (a date's knot has no # at: either, and its map event is still checked as a date's).
+const sceneIds = scenes.filter((scene) => scene.kind === "scene" && scene.cityId === travel.cityId && !scene.at?.length).map((scene) => scene.id);
 const dates = dateCatalogSchema.parse(dateData).dates.filter((date) => date.chapterId === travel.cityId);
 const backgrounds = presentationSchema.parse(presentationData).backgrounds;
 const landmarkIds = tourismCatalogSchema.parse(tourismData).landmarks.map((landmark) => landmark.id);
@@ -36,7 +37,7 @@ describe("Milan travel data references", () => {
 
   it("requires a city's story background to be a registered background", () => {
     const check = (storyBackgroundId: string) => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId, storyBackgroundId },
-      "milano", journey, dates, landmarkIds, destinationIds, backgrounds);
+      "milano", journey, dates, landmarkIds, destinationIds, backgrounds, { sceneIds });
     expect(() => check(settings.storyBackgroundId!)).not.toThrow();
     expect(() => check("missing_background")).toThrow("Unknown travel story background: milano/missing_background");
   });
