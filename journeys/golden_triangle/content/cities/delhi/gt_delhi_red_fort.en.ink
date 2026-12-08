@@ -359,7 +359,6 @@ At the end of the line heading to the bus, Faiz walked along hugging his noteboo
 ::: episode gt_delhi_finale
 kind: city_finale
 required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
-epilogue_story: gt_delhi_epilogue
 scene: gt_delhi_finale_battle
 title: The Street Where the Moon Fell
 description: On the last day in Delhi, Kamla disappears. With a coded map as a clue, you search Old Delhi at night with her grandson Aman.
@@ -371,7 +370,7 @@ clear_description: In the dark fort, Kamla answered her late husband. She scolde
 === gt_delhi_finale_battle ===
 # scene
 # title: The Street Where the Moon Fell
-# then: epilogue
+# then: gt_delhi_epilogue
 # person: gt_aman
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic

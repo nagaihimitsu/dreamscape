@@ -126,7 +126,7 @@ function getSceneEntryAvailability(state: GameState, scene: SceneEntry): Availab
   if (!sceneRunsIn(scene, state.currentCityId)) return unavailable(t("この街の場面ではありません。"));
   if (!meets(state, scene.when)) return unavailable(t("この場所を訪れたあとに出会えます。"));
   if (!canAccessFreeTime(state)) return unavailable(t("旅を進めると始められます。"));
-  if (state.activeScene || state.activeDate || state.activeTourism || state.activeEpilogue || state.activeBattle)
+  if (state.activeScene || state.activeDate || state.activeTourism || state.activeBattle)
     return unavailable(t("途中の場面を終えてから始められます。"));
   if (scene.repeat !== "always" && state.doneSceneIds.includes(scene.id)) return unavailable(t("この場面は終えています。"));
   // A head # then: (stage 3b) that cannot be paid keeps the scene from showing (2.3).
@@ -192,7 +192,7 @@ export function getObservationSceneAvailability(state: GameState, id: string): A
   if (!scene || !sceneRunsIn(scene, state.currentCityId) || visitSlot(scene.priority) !== "observe" || !landmarkId ||
       (occasion && occasion.at !== "main:observe") || !sceneRunsAt(id, landmarkId) || !state.visitedLandmarkIds.includes(landmarkId) ||
       (state.activeTourism && (state.activeTourism.phase !== "exploring" || state.activeTourism.landmarkId !== landmarkId)) ||
-      state.activeBattle || state.activeDate || state.activeScene || state.activeEpilogue ||
+      state.activeBattle || state.activeDate || state.activeScene ||
       occasion?.started.includes(id) || (scene.repeat !== "always" && state.doneSceneIds.includes(id)))
     return unavailable(t("今は話しかけられません。"));
   return getSceneEntryAvailability({ ...state, activeTourism: null }, scene);
@@ -256,7 +256,7 @@ export function sceneLeadsOnward(state: GameState): "observe" | "onward" | false
   if (!state.activeScene || !sceneCanFinish(state)) return false;
   const after = advanceOccasion(finishScene(state, state.revision), () => 0);
   if (after.activeTourism?.phase === "exploring") return "observe";
-  return after.activeScene || after.activeTourism || after.activeBattle || after.activeDate || after.activeEpilogue ? "onward" : false;
+  return after.activeScene || after.activeTourism || after.activeBattle || after.activeDate ? "onward" : false;
 }
 
 /** The observation's 「進む」: the next waiting `after observe` encounter, else the next main part (or, during a battle, back to it). */
@@ -362,11 +362,9 @@ function validateItemUses(state: GameState): void {
     const battleId = tagged.kind === "battle" && tagged.main && "battle" in tagged.main ? tagged.main.battle : undefined;
     const byBattle = !!battleId && (state.battleRecords.some((record) => record.battleId === battleId) ||
       (state.activeBattle?.battleId === battleId && !!option && state.activeBattle.appliedOptionIds.includes(option.id)));
-    // A city epilogue's choice (2026-11-29: エジプト編 leaves the boat model at the inn): while it is read, or once it was read.
-    const byEpilogue = tagged.kind === "epilogue" && !!tagged.cityId && (state.viewedEpilogueCityIds.includes(tagged.cityId) ||
-      (tagged.cityId === state.currentCityId && !!state.activeEpilogue));
+    // (A city epilogue's choice, 2026-11-29: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
     return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (battleId ? byBattle :
-      tagged.kind === "date" || tagged.kind === "guide" || byEpilogue || state.doneSceneIds.includes(tagged.id) ||
+      tagged.kind === "date" || tagged.kind === "guide" || state.doneSceneIds.includes(tagged.id) ||
         state.seenSceneIds.includes(tagged.id) || running);
   });
   if (!consistent) throw new Error("品物を渡した・使った記録が一致しません。");
@@ -423,7 +421,7 @@ export function validateSceneState(state: GameState): void {
   if (!active) return;
   const scene = activeSceneEntry(active);
   if (!sceneRunsIn(scene, state.currentCityId)) fail();
-  if (state.activeDate || state.activeTourism || state.activeEpilogue || state.activeBattle) fail();
+  if (state.activeDate || state.activeTourism || state.activeBattle) fail();
   validateSceneMoment(state, scene);
   if (active.storyId !== storyOf(scene) || active.storyHash !== storyFingerprint(activeStoryId(active))) fail();
   // Its choices so far are its own options (or free choices); Ink's turn is their count.

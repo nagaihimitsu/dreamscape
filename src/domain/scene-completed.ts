@@ -7,12 +7,11 @@ import type { GameState } from "./game-state-schema";
 /** A scene as the room and the people met read it (the scene table's entry). */
 export type RoomScene = Pick<SceneEntry, "id" | "kind" | "main" | "at" | "story" | "knots" | "cityId" | "title">;
 /** The parts of the game it reads. */
-export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "completedGuideIds" | "battleRecords" | "playedDateIds" |
-  "viewedEpilogueCityIds">;
+export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "completedGuideIds" | "battleRecords" | "playedDateIds">;
 
 /**
  * Whether the player has completed `scene`: an inserted scene seen to its end (any choice), a guide read, a battle
- * played to its result, a date played, an epilogue read (a city's arrival and a tour's leg are scenes: seen).
+ * played to its result, a date played (a city's arrival, a tour's leg and an epilogue are scenes: seen).
  */
 export function sceneCompleted(scene: RoomScene, game: RoomGame): boolean {
   if (scene.kind === "scene") return game.seenSceneIds.includes(scene.id);
@@ -20,7 +19,6 @@ export function sceneCompleted(scene: RoomScene, game: RoomGame): boolean {
   if (!main) return false;
   if ("guide" in main) return game.completedGuideIds.includes(main.guide);
   if ("battle" in main) return game.battleRecords.some((record) => record.battleId === main.battle);
-  if ("date" in main) return game.playedDateIds.includes(main.date);
-  return game.viewedEpilogueCityIds.includes(main.epilogue);
+  return game.playedDateIds.includes(main.date);
 }
 

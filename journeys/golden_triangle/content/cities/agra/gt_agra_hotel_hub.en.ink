@@ -198,12 +198,14 @@ So you really let us choose.
 Vinod's phone rang. The train had probably arrived. He put the paper with the unreadable name on the passenger seat and drove off toward the station.
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
 // 【3】足した札：ペーターを食べ切る
 === gt_agra_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
 # person: gt_anwar
 # on_done: use gt_agra_anwar_petha
+# bgm: touching_moments_four
 # background: gt_bg_agra_hotel_hub
 # speaker: narrator
 Back at the hotel, in the lobby, Anwar was drinking chai on a bench with his nephew Samir. His silver cane was leaning against the wall.

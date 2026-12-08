@@ -4,7 +4,8 @@
  *
  * A city qualifies when it has every required role: a normal episode whose
  * landmark (with its guide) holds its quiz scene (the landmark's `scene:`), the place hosting that
- * episode's map event plus a walk route, and a city finale with an epilogue.
+ * episode's map event plus a walk route, and a city finale and an epilogue (the scene that clears the city; the copies' finale
+ * opens it by its `# then:`).
  * The optional roles (reasoning quizzes B and C: a landmark of no episode whose scene has its reasoning quiz, a normal
  * date) are copied when the city has them and are listed as missing
  * otherwise. Candidates: the sample journey when it is loaded (npm run
@@ -46,8 +47,8 @@ export type DebugTemplate = {
   city: CityContent;
   normal: { episode: EpisodeDefinition; scene: SceneEntry; landmark: LandmarkDefinition; place: TravelPlace; event: TravelEvent };
   walkRoute: TravelRoute;
-  /** The city finale and its scene (`scene:`; docs/17 stage 2c-3a). */
-  finale: { episode: EpisodeDefinition; scene: SceneEntry };
+  /** The city finale, its scene (`scene:`; docs/17 stage 2c-3a) and the city's epilogue (its scene with `# on_done: clear`; 2c-3b). */
+  finale: { episode: EpisodeDefinition; scene: SceneEntry; epilogue: SceneEntry };
   special_b?: TemplateSpecial;
   special_c?: TemplateSpecial;
   date?: { date: DateDefinition; destination: DateDestination };
@@ -113,9 +114,11 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
     return episode && scene && landmark && place && !isTourOnlyPlace(place) ? [{ episode, scene, landmark, place, event }] : [];
   })[0];
   const finale = content.episodes.flatMap((episode) => {
-    const scene = episode.kind === "city_finale" && episode.cityId === cityId && episode.epilogueStoryId
+    const scene = episode.kind === "city_finale" && episode.cityId === cityId
       ? content.scenes.find((item) => item.id === episode.sceneId && item.cityId === cityId && item.at.length === 0) : undefined;
-    return scene ? [{ episode, scene }] : [];
+    // The city's epilogue: its scene that clears it (`# on_done: clear`), however the city reaches it (the copies' finale opens it).
+    const epilogue = content.scenes.find((item) => item.cityId === cityId && item.done.clear);
+    return scene && epilogue ? [{ episode, scene, epilogue }] : [];
   })[0];
   if (!normal || !finale || !walkRoute) return undefined;
 

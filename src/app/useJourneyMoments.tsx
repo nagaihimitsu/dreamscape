@@ -90,7 +90,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
   }
   function closeEndRoll() {
     setEndRoll(false);
-    // The dialog's opener (the epilogue's last line) is gone: a lost focus goes to the screen's heading.
+    // The dialog's opener (the last scene's last line) is gone: a lost focus goes to the screen's heading.
     window.requestAnimationFrame(() => focusSceneHeading(document.getElementById("main")));
   }
   const titleCard = titleId && game ? storyTitleCard(game, titleId) : null;

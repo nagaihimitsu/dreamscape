@@ -11,8 +11,7 @@ import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneCho
 import { advanceDate, chooseDate, finishDate, validateGameState, type GameState } from "../../src/domain/game";
 import { choiceDisplay } from "../../src/domain/scene-effects";
 import { beginTravelEvent, finishTravelEventIfComplete } from "../../src/domain/travel-game";
-import { advanceCityEpilogue, chooseCityEpilogue } from "../../src/domain/epilogue";
-import { openEpilogueScene, completedCity, relationshipAt } from "../../src/dev/scenario-builders";
+import { openEpilogueScene, cityFinaleResult, relationshipAt } from "../../src/dev/scenario-builders";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../../src/domain/player-action";
 
 const BOOKMARK = "smp_mihon_three_bookmark";
@@ -27,10 +26,14 @@ function play(state: GameState, ...optionIds: string[]): GameState {
     const choices = s.activeScene.frame.choices;
     const choice = choices.find((item) => item.optionId === optionIds[0]);
     if (choices.length) { optionIds.shift(); s = saved(chooseScene(s, choice!.index, s.revision, () => 0)); continue; }
-    const next = sceneCanFinish(s) ? finishScene(s, s.revision) : advanceScene(s, s.revision);
-    s = saved(finishTravelEventIfComplete(s, continueAfterScene(s, next, () => 0)));
+    s = readOn(s);
   }
   return s;
+}
+/** The open scene's next line, or its end (the moment goes on); saved. */
+function readOn(s: GameState): GameState {
+  const next = sceneCanFinish(s) ? finishScene(s, s.revision) : advanceScene(s, s.revision);
+  return saved(finishTravelEventIfComplete(s, continueAfterScene(s, next, () => 0)));
 }
 
 beforeAll(() => {
@@ -114,29 +117,31 @@ describe("the clock tower's place file at play", () => {
   });
 
   it("applies the epilogue's choice once, with a save in between (decision 36)", () => {
-    let s = openEpilogueScene(completedCity("mihon"));
+    let s = openEpilogueScene(cityFinaleResult("mihon"));
+    const id = s.activeScene!.sceneId;
     const affection = s.affection;
-    for (let step = 0; !s.activeEpilogue!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = saved(advanceCityEpilogue(s, s.revision)); }
-    const wave = s.activeEpilogue!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    const chosen = saved(chooseCityEpilogue(s, wave.index, s.revision));
+    for (let step = 0; !s.activeScene!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = readOn(s); }
+    const wave = s.activeScene!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
+    const chosen = saved(chooseScene(s, wave.index, s.revision, () => 0));
     expect(chosen.affection).toBe(affection + 1);
-    expect(chooseCityEpilogue(chosen, wave.index, s.revision)).toBe(chosen);
+    expect(chooseScene(chosen, wave.index, s.revision, () => 0)).toBe(chosen);
     let end = chosen;
-    for (let step = 0; end.activeEpilogue; step++) { expect(step).toBeLessThan(40); end = saved(advanceCityEpilogue(end, end.revision)); }
-    expect(end.viewedEpilogueCityIds).toContain("mihon");
+    for (let step = 0; end.activeScene?.sceneId === id; step++) { expect(step).toBeLessThan(40); end = readOn(end); }
+    expect(end.completedCityIds).toContain("mihon");
     expect(end.affection).toBe(affection + 1);
   });
 
   it("saves an epilogue whose choice raises the romance stage: the lines after it read the new stage", () => {
-    let s = openEpilogueScene(completedCity("mihon"));
-    for (let step = 0; !s.activeEpilogue!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = saved(advanceCityEpilogue(s, s.revision)); }
+    let s = openEpilogueScene(cityFinaleResult("mihon"));
+    const id = s.activeScene!.sceneId;
+    for (let step = 0; !s.activeScene!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = readOn(s); }
     // One affection short of stage 2 (a date played, its trust and spark): waving back (affection +1) reaches it.
     s = saved({ ...s, ...relationshipAt.stage2, affection: relationshipAt.stage2.affection - 1, romanceStage: 1, playedDateIds: ["smp_mihon_date_tower_square"] });
-    const wave = s.activeEpilogue!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    const chosen = saved(chooseCityEpilogue(s, wave.index, s.revision));
+    const wave = s.activeScene!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
+    const chosen = saved(chooseScene(s, wave.index, s.revision, () => 0));
     expect(chosen.romanceStage).toBe(2);
     let end = chosen;
-    for (let step = 0; end.activeEpilogue; step++) { expect(step).toBeLessThan(40); end = saved(advanceCityEpilogue(end, end.revision)); }
-    expect(end.viewedEpilogueCityIds).toContain("mihon");
+    for (let step = 0; end.activeScene?.sceneId === id; step++) { expect(step).toBeLessThan(40); end = readOn(end); }
+    expect(end.completedCityIds).toContain("mihon");
   });
 });

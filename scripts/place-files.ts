@@ -16,10 +16,10 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
 export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /**
- * Kinds a place file may hold (a hotel's place file holds its city's epilogue knot; the moments' scenes, a city's arrival among them, may
- * be in any place file; a tour's file, `places/<tourId>`, holds the scenes of its steps).
+ * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
+ * tour's file, `places/<tourId>`, holds the scenes of its steps).
  */
-export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date", "epilogue"];
+export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -249,14 +249,18 @@ export function parseRelationship(value: string, into: RelationshipDelta = {}): 
   return result;
 }
 
-/** `move <place> [by <mode>]`, `epilogue`, or a scene's ID (docs/17 stage 2b: on to that scene). */
+/**
+ * `move <place> [by <mode>]`, or a scene's ID (docs/17 stage 2b: on to that scene). `epilogue` is gone (docs/17 stage 2c-3b: the
+ * epilogue is a scene; write its ID).
+ */
 export function parseThen(value: string): SceneThen {
   const words = value.trim().split(/\s+/u);
-  if (words.length === 1 && words[0] === "epilogue") return { epilogue: true };
+  if (words.length === 1 && words[0] === "epilogue")
+    throw new Error(`# then: epilogue is gone: write # then: <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
   if (words[0] === "move" && /^[a-z][a-z0-9_]*$/u.test(words[1] ?? "") && (words.length === 2 || (words.length === 4 && words[2] === "by" && /^[a-z][a-z0-9_]*$/u.test(words[3]))))
     return { move: words[1], ...(words[3] ? { by: words[3] } : {}) };
   if (words.length === 1 && words[0] !== "move" && /^[a-z][a-z0-9_]*$/u.test(words[0])) return { scene: words[0] };
-  throw new Error(`# then: takes move <place>, move <place> by <mode>, epilogue or a scene's ID: ${value}`);
+  throw new Error(`# then: takes move <place>, move <place> by <mode> or a scene's ID: ${value}`);
 }
 
 const condition = (text: string, tag: string): Condition => {
@@ -346,7 +350,6 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^visit\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ visit: match[1] }) },
   { pattern: /^place\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ place: match[1] }) },
   { pattern: /^date\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ date: match[1] }) },
-  { pattern: /^epilogue\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ epilogue: match[1] }) },
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
   { pattern: /^arrive\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ arrive: match[1] }) },
   { pattern: /^hotel(?:\s+([a-z][a-z0-9_]*))?$/u, read: (match) => ({ hotel: match[1] ?? "any" }) },
@@ -370,11 +373,13 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
 export function parseAt(value: string): SceneAt {
   // docs/17 stage 2c-3a: the finale is a scene; the scenes around it are at that scene.
   if (/^finale\s/u.test(value.trim())) throw new Error(`# at: finale <city> is gone: write # at: scene <the finale's scene> (docs/17 stage 2c-3a): ${value}`);
+  // docs/17 stage 2c-3b: the epilogue is a scene; the scenes around it are at that scene.
+  if (/^epilogue\s/u.test(value.trim())) throw new Error(`# at: epilogue <city> is gone: write # at: scene <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
   for (const form of AT_FORMS) {
     const match = form.pattern.exec(value.trim());
     if (match) return form.read(match);
   }
-  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, epilogue <city>, depart <city>, ` +
+  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, depart <city>, ` +
     `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop> or scene <scene>: ${value}`);
 }
 
@@ -385,7 +390,7 @@ export function positionProblem(at: SceneAt, priority: number | `after ${AfterPa
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
     visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], arrive: [],
-    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [],
+    depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
   if (typeof priority === "string") {

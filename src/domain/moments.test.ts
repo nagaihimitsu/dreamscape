@@ -3,7 +3,7 @@ import { getCityContent, scenes } from "../content";
 import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
-import { cityStart, completedCity, relationshipAt, withEpilogueRead } from "../dev/scenario-builders";
+import { cityEpilogueId, cityStart, completedCity, relationshipAt, withEpilogueRead } from "../dev/scenario-builders";
 import { advanceDate, chooseDate, finishDate, startDate } from "./game";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
@@ -132,15 +132,16 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     expect(moved.travel.currentPlaceId).toBe("p_duomo");
   });
 
-  it("shows the screen before a then: epilogue of the accepted confession date; its 「街歩きへ」 then opens the epilogue", () => {
-    const trip = confessionDate({ epilogue: true });
+  it("shows the screen before a then: <epilogue scene> of the accepted confession date; its 「街歩きへ」 then opens the epilogue", () => {
+    const epilogueId = cityEpilogueId("milano")!;
+    const trip = confessionDate({ scene: epilogueId });
     const screen = playUntil(trip, (state) => state.occasion?.romanceEnding === true);
-    expect(screen.occasion).toMatchObject({ at: "main:ending", then: { epilogue: true } });
+    expect(screen.occasion).toMatchObject({ at: "main:ending", then: { scene: epilogueId } });
     expect(restore(screen)).toEqual(screen);
-    // Its exit names what comes next (2.7, 4.7), as a battle result's does.
-    expect(resultExitLabel(screen)).toBe("エピローグへ進む");
+    // The epilogue is an ordinary scene: the exit keeps its own label.
+    expect(resultExitLabel(screen)).toBeUndefined();
     const epilogue = restore(closeRomanceEnding(screen, screen.revision, () => 0));
-    expect(epilogue.activeEpilogue).not.toBeNull();
+    expect(epilogue.activeScene?.sceneId).toBe(epilogueId);
     expect(epilogue.endingReached).toBe(true);
   });
 });
@@ -157,7 +158,7 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     addTalk("zz_test_back", "delhi", [{ arrive: "delhi" }], 1, 0, { when: { cityDay: { atLeast: 2 } } });
     const start = cityStart("delhi");
     const there = playUntil(restore(openOccasion(start, { kind: "depart" }, start.revision, () => 0)),
-      (state) => state.currentCityId === "agra" && !state.occasion && !state.activeEpilogue);
+      (state) => state.currentCityId === "agra" && !state.occasion && !state.activeScene);
     expect(there.leftCityIds).toEqual(["delhi"]);
     const back = restore(openOccasion(there, { kind: "depart" }, there.revision, () => 0));
     const met = playUntil(back, (state) => state.activeScene?.sceneId === "zz_test_back");
@@ -165,7 +166,6 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     expect(met.occasion).toMatchObject({ kind: "arrive", cityId: "delhi", parts: ["logo"] });
     expect(met.occasion?.logo).toBeUndefined();
     const free = playUntil(met, (state) => !state.occasion && !state.activeScene);
-    expect(free.activeEpilogue).toBeNull();
     expect(screenFor(free)).toBe("free_time");
   });
 

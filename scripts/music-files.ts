@@ -99,7 +99,7 @@ export function musicRegistry(sources: Pick<ContentSources, "root" | "layers" | 
   if (merged) {
     const value = plays.core;
     if (value === undefined)
-      errors.push(`共通の曲の一覧に play がありません：${show(coreFile)} に、画面ごとのいつもの曲（title・freeTime・night・place・arrival・epilogue・endRoll）を書いてください` +
+      errors.push(`共通の曲の一覧に play がありません：${show(coreFile)} に、画面ごとのいつもの曲（title・freeTime・night・place・arrival・endRoll）を書いてください` +
         "（Missing play in the shared music list）。");
     else if (isObject(value) && Object.hasOwn(value, "places"))
       errors.push(`places は旅行編の一覧にだけ書けます：${show(coreFile)} の play.places。観光地ごとの曲は、その旅行編の ${MUSIC_KIND} に書いてください` +

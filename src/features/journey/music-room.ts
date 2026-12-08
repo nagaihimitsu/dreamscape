@@ -54,7 +54,6 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
   if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
-  if ("epilogue" in at) return t("{city}のエピローグで", { city: names.city(at.epilogue) });
   if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
   if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });
   if ("hotel" in at) return t("{city}のホテルで", { city: names.city(cityId) });
@@ -67,7 +66,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 
 /**
  * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a guide, a battle's or a date's title, a city's epilogue); another scene with a title on its own under
+ * is (a guide, a battle's or a date's title); another scene with a title on its own under
  * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
  * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
@@ -77,8 +76,7 @@ export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId
   if (main) {
     const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
       : "battle" in main ? names.battle(main.battle)
-      : "date" in main ? names.date(main.date)
-      : t("{city}のエピローグ", { city: names.city(main.epilogue) });
+      : names.date(main.date);
     return { key: scene.id, labelJa };
   }
   if (scene.title) return { key: scene.id, labelJa: scene.title };
@@ -141,8 +139,7 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
  * them, the lines of the knots it calls included. A date's ID (RomanceScene), a battle's ID (BattleScreen), an inserted
- * scene's ID (SceneScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId), an
- * epilogue, an arrival, a tour's leg (EpilogueScreen: activeEpilogueStoryId).
+ * scene's ID (SceneScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId).
  */
 export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "story">): string {
   if (scene.kind === "scene") return scene.id;

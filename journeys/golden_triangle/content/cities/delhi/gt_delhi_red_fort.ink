@@ -359,7 +359,6 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 ::: episode gt_delhi_finale
 kind: city_finale
 required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
-epilogue_story: gt_delhi_epilogue
 scene: gt_delhi_finale_battle
 title: 月が落ちた通り
 description: デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。
@@ -371,7 +370,7 @@ clear_description: 暗い城の中で、カムラは亡き夫に返事をした�
 === gt_delhi_finale_battle ===
 # scene
 # title: 月が落ちた通り
-# then: epilogue
+# then: gt_delhi_epilogue
 # person: gt_aman
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic

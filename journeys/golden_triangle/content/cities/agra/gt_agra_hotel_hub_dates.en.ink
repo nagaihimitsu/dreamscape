@@ -172,7 +172,7 @@ When I face the Taj, I feel like I'm inside someone's famous love story. This wa
     # speaker: narrator
     She thought for a moment, then pointed her thumb at the dome behind her.
     // エピローグでは白鳥が片付けられる（gt_agra_hotel_hub.ink の gt_agra_epilogue）。その後にこのデートを選んだときは、片付いた後の話にする（2026-11-30 のユーザー判断）。
-    { cond("epilogue_started agra"):
+    { cond("started gt_agra_epilogue"):
         # speaker: heroine
         # voice: gt_agra_date_confession_039
         Okay, then, the swan story. Samir's swans finally got cleaned away. When I went back to my room, it was just a plain white bed.

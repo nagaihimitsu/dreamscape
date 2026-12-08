@@ -34,7 +34,7 @@ describe("condition build checks", () => {
       { episodesCompleted: { city: "beta", atLeast: 1 } }, { episodeCompleted: "alpha_episode" }, { cityCompleted: "alpha" },
       { battlePlayed: "alpha_battle" }, { landmarkVisited: "alpha_tower" }, { guideRead: "beta_gate" },
       { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
-      { epilogueViewed: "alpha" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
+      { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
       { item: { id: "alpha_key", is: "left_behind" } }, { item: { id: "alpha_key", is: "gifted" } }, { item: { id: "beta_coin", is: "held" } },
       { time: "night" }, { cityDay: { atLeast: 2 } },

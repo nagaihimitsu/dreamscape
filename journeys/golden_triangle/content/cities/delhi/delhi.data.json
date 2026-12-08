@@ -12378,7 +12378,7 @@
             {
               "textJa": "ジャイプール。通りで踊った夜",
               "when": {
-                "epilogueStarted": "jaipur"
+                "sceneStarted": "gt_jaipur_epilogue"
               }
             }
           ]

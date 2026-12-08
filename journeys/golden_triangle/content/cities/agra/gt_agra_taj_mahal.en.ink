@@ -344,7 +344,6 @@ A little closer than before.
 ::: episode gt_agra_finale
 kind: city_finale
 required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
-epilogue_story: gt_agra_epilogue
 scene: gt_agra_finale_battle
 title: The Best Story
 description: A famous guide introduces you to the crowd as "newlyweds." A reasoning quiz to check where the tearful legend came from, using old records and the soil of this riverbank.
@@ -357,7 +356,7 @@ clear_description: You could say in public that you are not newlyweds. The guide
 === gt_agra_finale_battle ===
 # scene
 # title: The Best Story
-# then: epilogue
+# then: gt_agra_epilogue
 # on_done: item gt_agra_anwar_petha
 # person: gt_anwar
 # background: gt_bg_agra_taj_mahal

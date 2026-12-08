@@ -6,7 +6,6 @@ import { storyFrameSchema } from "../story/runtime";
 import { DAY_END, TODAY_PLACES_MAX } from "./travel";
 import { activeSceneSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
-import { activeEpilogueSchema } from "./epilogue";
 import { activeTourismSchema } from "./tourism";
 import { activeBattleSchema, battleRecordSchema } from "./battle";
 import { albumSchema } from "./album-state";
@@ -17,7 +16,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 36;
+export const GAME_STATE_VERSION = 37;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -183,8 +182,6 @@ export const gameStateSchema = z.object({
   // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).
   leftCityIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ都市が2つあります。").optional(),
   completedGuideIds: uniqueStrings,
-  activeEpilogue: activeEpilogueSchema.nullable(),
-  viewedEpilogueCityIds: uniqueStrings,
   trust: z.number().int(),
   spark: z.number().int(),
   lastRejectedDateCount: z.number().int().nonnegative().nullable(),
@@ -223,16 +220,16 @@ export const gameStateSchema = z.object({
 export type GameState = z.infer<typeof gameStateSchema>;
 export type ActiveDate = NonNullable<GameState["activeDate"]>;
 
-/** A scene is in progress: a map event, a date, a battle, a tourism scene, an encounter, an epilogue or a moment. */
+/** A scene is in progress: a map event, a date, a battle, a tourism scene, a scene or a moment. */
 export function hasActiveScene(state: GameState): boolean {
   return !!(state.travel.activeEvent || isSceneOpen(state));
 }
 
 /**
  * Whether a scene is open (4.1): any of the scene fields, or the moment record. Every watcher that
- * starts something by itself (the city's automatic epilogue and departure, the entries of 4.2)
+ * starts something by itself (the automatic departure after a cleared city, the entries of 4.2)
  * does nothing while this holds.
  */
-export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeBattle" | "activeTourism" | "activeScene" | "activeEpilogue" | "occasion">): boolean {
-  return !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.activeEpilogue || state.occasion);
+export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeBattle" | "activeTourism" | "activeScene" | "occasion">): boolean {
+  return !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.occasion);
 }

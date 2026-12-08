@@ -29,7 +29,7 @@ const tagOf = (use: MiniGameUse): MiniGameTag => miniGameUseTag(use);
 /** The scene on screen (its kind and ID): the walk stays in the scene it opened. */
 function sceneOn(state: GameState): string {
   const screen = screenFor(state);
-  const id = state.activeScene?.sceneId ?? state.activeEpilogue?.episodeId ?? state.activeTourism?.landmarkId ??
+  const id = state.activeScene?.sceneId ?? state.activeTourism?.landmarkId ??
     state.activeBattle?.battleId ?? state.activeDate?.dateId ?? "";
   return `${screen}:${id}`;
 }
@@ -39,7 +39,7 @@ function sceneOn(state: GameState): string {
  * branch on the score), to walk each place once.
  */
 function placeOf(state: GameState): string {
-  const active = state.activeScene ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
+  const active = state.activeScene ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
   const frame = active && "frame" in active ? active.frame : null;
   const phase = active && "phase" in active ? active.phase : "";
   const score = active && "score" in active ? active.score : "";
@@ -49,7 +49,7 @@ function placeOf(state: GameState): string {
     : active && "storyState" in active ? active.storyState : "";
   return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
-const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
+const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
 
 function memoryStorage(): StorageLike {
   const values = new Map<string, string>();

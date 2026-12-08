@@ -12378,7 +12378,7 @@
             {
               "textJa": "Jaipur. The night we danced in the street",
               "when": {
-                "epilogueStarted": "jaipur"
+                "sceneStarted": "gt_jaipur_epilogue"
               }
             }
           ]

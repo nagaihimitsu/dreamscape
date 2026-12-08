@@ -57,7 +57,6 @@ when: episode milano_last_supper_episode
 when: episode milano_castello_episode
 when: done milano_brera_c01
 when: done milano_la_scala_b01
-epilogue_story: milano_epilogue
 title: Who Gets These Ten Seconds?
 description: A little radio show starts at the Darsena. He asks you to choose just one sound from your trip.
 clear_title: Milan: City Clear
@@ -68,7 +67,7 @@ clear_description: The show is over. The two of you can still decide when to lea
 === milano_city_boss_01 ===
 # scene
 # title: Who Gets These Ten Seconds?
-# then: epilogue
+# then: milano_epilogue
 # person: milano_livio
 # background: milano_darsena_finale
 # speaker: narrator
@@ -452,9 +451,11 @@ Walking with you on this trip was really fun. That's separate from my answer. I 
 The sky in the water shook a little in the wind, then went still again.
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。放送の後のダルセナ。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。放送の後のダルセナ。
 === milano_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
+# bgm: touching_moments_four
 # background: milano_darsena_finale
 # speaker: narrator
 At the Darsena, after the show, she opened her left hand. The net pattern on her palm was gone now.

@@ -153,7 +153,7 @@ Your answering voice reached the end of the street!
 # post: gt_aman
 # images: gt_sns_aman_grandma_chair
 # where: Uncle's house
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 Grandmother came, and the map of the house changed
 
 = kamla
@@ -296,7 +296,7 @@ Answer at the next gate too.
 # images: gt_sns_vishal_scale
 # where: Airport counter
 # when: done gt_jaipur_main_city_palace_battle
-# when: epilogue jaipur
+# when: done gt_jaipur_epilogue
 Checked baggage: exactly 23 kilos
 
 = sushma
@@ -314,7 +314,7 @@ I hope the pickles fly safely.
 # post: gt_aman
 # images: gt_sns_aman_dawn
 # where: The bride's house
-# when: epilogue jaipur
+# when: done gt_jaipur_epilogue
 The one who danced to the very end was my grandmother
 
 = kamla

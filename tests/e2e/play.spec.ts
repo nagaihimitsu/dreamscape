@@ -427,7 +427,7 @@ test("in each available journey a new trip's first vehicle route is named and sh
     if (index > 0) await (await ops.openSaveLoad(page)).getByLabel("旅行編").selectOption(journey.id);
     await ops.beginJourney(page, journey.id);
     // Through the arrival, if the journey opens with one, and the scenes of its moment (India's airport before it: GT-4).
-    await playUntil(page, (state) => !state.activeEpilogue && !state.activeScene && !state.occasion, { source: savedGame(journey.id) });
+    await playUntil(page, (state) => !state.activeScene && !state.occasion, { source: savedGame(journey.id) });
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     const before = await readSave(page, journey.id);
     type Route = { fromPlaceId: string; toPlaceId: string; mode: string; minutes: number; cost: number };

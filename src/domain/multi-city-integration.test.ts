@@ -9,7 +9,6 @@ import { getEpisodeAvailability, leaveBattleResult, startEpisode } from "./chapt
 import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromTourism } from "./scene";
 import { meetScene } from "../../tests/fixtures/scene-moment";
 import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
-import { startCityEpilogue } from "./epilogue";
 import { createGame, getDateAvailability, startDate, validateGameState, type GameState } from "./game";
 import { installTestCity } from "../dev/test-cities";
 import { encounters } from "../content/encounters";
@@ -102,9 +101,6 @@ describe("two registered cities through the real game runtime", () => {
     const activeMilanScene = meetScene(before, "supper_pantomime");
     expect(activeMilanScene.activeScene).not.toBeNull();
     expect(departToNextCity(activeMilanScene, activeMilanScene.revision)).toBe(activeMilanScene);
-    const activeMilanEpilogue = startCityEpilogue(before, "milano", before.revision);
-    expect(activeMilanEpilogue.activeEpilogue).not.toBeNull();
-    expect(departToNextCity(activeMilanEpilogue, activeMilanEpilogue.revision)).toBe(activeMilanEpilogue);
 
     const storage = new MemoryStorage();
     expect(saveGame(storage, before).ok).toBe(true);

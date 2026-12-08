@@ -26,7 +26,7 @@ export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | 
   | "transit-walk-missing" | "transit-route-unsourced" | "never-offered" | "date-condition-trip"
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
   | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
-  | "scene-tag" | "recovery-date" | "epilogue-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
+  | "scene-tag" | "recovery-date" | "clear-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
   | "ambience" | "voice-changed" | "glossary" | "opening-movie"
   | "english" | "scene-placement";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
@@ -38,7 +38,7 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "scene-tag": "scene tag note(s) (place files and choice tags)",
   "scene-placement": "scene(s) written in another city's folder or in the journey's scenario (docs/16_SCENARIO_FORMAT.md)",
   "recovery-date": "relationship repair date(s) whose repeats cannot rebuild the relationship (not repeatable, or rewardOnlyOnce)",
-  "epilogue-unreachable": "city(ies) whose author-started epilogue may never start (then: epilogue out of reach in some or all plays)",
+  "clear-unreachable": "city(ies) whose clear may never come (the scenes that clear it, or lead to it, out of reach in some plays)",
   "then-loop": "then: loop(s) left only when a condition turns false",
   "unknown-file": "unknown file(s) in journey folders",
   "unused-public-file": "unused public file(s)",

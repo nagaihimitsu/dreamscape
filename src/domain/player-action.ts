@@ -14,7 +14,6 @@ import {
 } from "./scene";
 import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
 import { frameCall } from "../story/runtime";
-import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay } from "./epilogue";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
 import { openTourism, advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
@@ -61,7 +60,7 @@ export function applyPlayerAction(previous: GameState, change: (state: GameState
  */
 export type PlayerAction =
   // Free time (FreeTimeHub: PhotoCardFreeTime): PlaceCard's ways (TravelRentals: 借りる; TravelTours: 予約する・予約を取り消す),
-  // StayCard and the wait card (待機・休む), FreeTimeExtras (出発), CityProgress.
+  // StayCard and the wait card (待機・休む), FreeTimeExtras (出発).
   | { kind: "travel"; eventId: string; mode: TravelMode }
   | { kind: "rent"; modeId: string }
   | { kind: "book_tour"; tourId: string; offerId: string }
@@ -73,12 +72,8 @@ export type PlayerAction =
   | { kind: "wait"; minutes: number }
   | { kind: "rest"; mode: TravelMode; viaPlaceId: string | null }
   | { kind: "depart" }
-  | { kind: "read_epilogue" }
   // An arrival's city-name logo over its scene (SceneScreen; it ends by itself).
   | { kind: "arrival_logo" }
-  // The city epilogue: EpilogueScreen.
-  | { kind: "epilogue_next" }
-  | { kind: "epilogue_choose"; index: number }
   // Sightseeing: TourismScreen, ObservationViewer, the clue book's 「資料を読む」.
   | { kind: "guide_next" }
   | { kind: "guide_choose"; index: number }
@@ -102,7 +97,6 @@ export type PlayerAction =
   | { kind: "evidence_toggle"; clueId: string }
   | { kind: "evidence_submit" }
   | { kind: "battle_observe"; landmarkId: string }
-  | { kind: "battle_epilogue" }
   | { kind: "battle_leave" }
   // A line's # minigame: in any of those scenes (ChoicePoint, docs/13 1.5): played, its outcome takes its choice.
   | { kind: "minigame"; outcome: string }
@@ -116,7 +110,7 @@ export type PlayerAction =
 /**
  * What the player can do now: every enabled control of the screen this state shows, built from
  * the same availability rules the screens use (GameApp picks the screen by the same order:
- * encounter, epilogue, sightseeing, battle, date, free time). Used by the exploration tests;
+ * scene, sightseeing, battle, date, free time). Used by the exploration tests;
  * when a screen gains or changes a control, change this list with it. Free time at the day's end
  * (21:00 or later, getDayEnd) offers what its night screen does: the night actions open now and
  * the rest by its one way home (alone when there is none: the game then rests by itself).
@@ -135,13 +129,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
       return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "scene_choose", index: choice.index }));
     return [sceneCanFinish(state) ? { kind: "scene_finish" } : { kind: "scene_next" }];
-  }
-  const epilogue = state.activeEpilogue;
-  if (epilogue) {
-    if (epilogue.frame.choices.length)
-      return played ?? epilogue.frame.choices.filter((choice) => epilogueChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "epilogue_choose", index: choice.index }));
-    return [{ kind: "epilogue_next" }];
   }
   const tourism = state.activeTourism;
   if (tourism) {
@@ -180,7 +167,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
     }
     const exits = getBattleResultExits(state);
     return [
-      ...(exits.epilogue ? [{ kind: "battle_epilogue" as const }] : []),
       ...(exits.leave ? [{ kind: "battle_leave" as const }] : []),
       ...back,
     ];
@@ -198,7 +184,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
     ...getTravelDestinations(state).candidates.flatMap((event) => event.routes
       .filter((route) => getTravelEventAvailability(state, event.id, route.mode).available)
       .map((route) => ({ kind: "travel" as const, eventId: event.id, mode: route.mode }))),
-    ...(canReadCityEpilogue(state) ? [{ kind: "read_epilogue" as const }] : []),
     ...(getPlayerDeparture(state) ? [{ kind: "depart" as const }] : []),
     ...getTravelWaitOptions(state).filter((option) => option.available).map((option) => ({ kind: "wait" as const, minutes: option.minutes })),
     ...getRentalOffers(state).filter((choice) => choice.available).map((choice) => ({ kind: "rent" as const, modeId: choice.offer.modeId })),
@@ -220,12 +205,11 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  scene: "scene_choose", epilogue: "epilogue_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
+  scene: "scene_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
   scene: (state, index) => getSceneOptionAvailability(state, index).available,
-  epilogue: (state, index) => epilogueChoiceDisplay(state, index).show === "open",
   guide: (state, index) => guideChoiceDisplay(state, index).show === "open",
   battle: (state, index) => battleChoiceDisplay(state, index).show === "open",
   date: (state, index) => dateChoiceDisplay(state, index).show === "open",
@@ -298,10 +282,7 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "wear_outfit": return wearOutfit(state, action.outfitId, revision);
       case "rest": return sleepAtHotel(state, action.mode, revision, action.viaPlaceId, nextRoll);
       case "depart": return openOccasion(state, { kind: "depart" }, revision, nextRoll);
-      case "read_epilogue": case "battle_epilogue": return openOccasion(state, { kind: "epilogue" }, revision, nextRoll);
       case "arrival_logo": return completeArrivalLogo(state, revision);
-      case "epilogue_next": return advanceCityEpilogue(state, revision);
-      case "epilogue_choose": return chooseCityEpilogue(state, action.index, revision, nextRoll);
       case "guide_next": return advanceTourismGuide(state, revision);
       case "guide_choose": return chooseTourismGuide(state, action.index, revision, nextRoll);
       case "guide_again": return replayTourismGuide(state, revision);

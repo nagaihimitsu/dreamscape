@@ -39,7 +39,7 @@ export const narrativeFinalePlaces = (narrative: z.infer<typeof journeyNarrative
 /**
  * Derive every stable ID from the existing authored travel event and place. A scene's address is its knot's name
  * (docs/16 stage 4c-3), written in a place file: a landmark's guide and quiz scene in the landmark's, a date in its place's,
- * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue in the hotel's. The finale's venue is `finalePlaceIds` (the
+ * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue (a scene that clears the city; 2c-3b) in the hotel's. The finale's venue is `finalePlaceIds` (the
  * narrative's placeId), else the finale's registered map event; before either is known its sceneStoryId is null.
  */
 const profiles = ["attentive", "playful", "honest", "bold", "provocative"] as const;
@@ -68,7 +68,7 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
           Object.fromEntries(profiles.map((profile) => [profile, `${event.id}_${round}_${profile}`]))])),
       })),
       finale: { ...finale, sceneStoryId: finalePlaceId ? finale.sceneId : null,
-        epilogueStoryId: `${head}_epilogue` },
+        epilogueSceneId: `${head}_epilogue` },
     };
   });
 }
@@ -142,10 +142,11 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
     const place = travel.places.find((entry) => entry.id === script.placeId);
     if (!place || !travel.events.some((entry) => entry.placeId === place.id))
       throw new Error(`journey:scaffold: 都市 ${plan.cityId} のフィナーレの placeId には、地図の出来事がある地点を書きます。`);
-    // Its quiz is its scene (`scene:`), a # scene with # then: epilogue the author writes in the venue's place file (docs/17 stage 2c-3a).
+    // Its quiz is its scene (`scene:`), a # scene the author writes in the venue's place file (docs/17 stage 2c-3a), whose
+    // # then: opens the epilogue, a # scene with # on_done: clear in the hotel's (`epilogueSceneId`; 2c-3b).
     episodes.push(episodeSchema.parse({ id: plan.finale.eventId, kind: "city_finale", cityId: plan.cityId, landmarkId: null,
       sceneId: plan.finale.sceneId, requiredEpisodeIds: plan.main.map((item) => item.eventId),
-      epilogueStoryId: plan.finale.epilogueStoryId, titleJa: script.titleJa, descriptionJa: script.descriptionJa,
+      titleJa: script.titleJa, descriptionJa: script.descriptionJa,
       clearTitleJa: script.clearTitleJa, clearDescriptionJa: script.clearDescriptionJa }));
     const destinationEvents = travel.events.filter((event) => event.placeId === place.id);
     const costs = new Set(destinationEvents.map((event) => event.admissionCost ?? 0));

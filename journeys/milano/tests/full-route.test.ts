@@ -17,7 +17,6 @@ import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
   finishScene, activeSceneEntry, getSceneOptionAvailability, proceedFromTourism,
 } from "../../../src/domain/scene";
-import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
 import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { advanceTourismGuide } from "../../../src/domain/tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "../../../src/domain/travel-destinations";
@@ -128,9 +127,8 @@ function playMilano(allCorrect: boolean): GameState {
   }
   // The Galleria's observation runs its fortune-teller encounter before the battle, even after wrong answers.
   expect(s.doneSceneIds).toContain("galleria_fortune");
-  s = act(s, (current) => startCityEpilogue(current, CITY, current.revision));
-  while (s.activeEpilogue) s = act(s, (current) => advanceCityEpilogue(current, current.revision));
-  expect(s.viewedEpilogueCityIds).toContain(CITY);
+  // (The epilogue is an ordinary scene the route above played to its end: its `# on_done: clear` cleared the city.)
+  expect(s.completedCityIds).toContain(CITY);
   expect(s.playedDateIds).toHaveLength(0);
   return s;
 }

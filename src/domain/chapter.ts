@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { applyDoneEffects, sceneById, sceneWithoutMoment } from "./scene-effects";
+import { applyDoneEffects, sceneWithoutMoment } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
   battles,
@@ -9,11 +9,9 @@ import {
   scenes,
   type EpisodeDefinition,
 } from "../content";
-import { getJourneyForCity } from "../content/journeys";
 import { openLandmarkVisit } from "./tourism";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { getActiveBattleContent, leaveBattle } from "./battle";
-import { canReadCityEpilogue } from "./epilogue";
 import { meets } from "./conditions";
 import type { GameState, Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
@@ -63,12 +61,10 @@ export function getNextEpisode(state: GameState): EpisodeDefinition | null {
 export function getCurrentEpisode(state: GameState): EpisodeDefinition {
   return (
     episodes.find((episode) =>
-      state.activeEpilogue
-        ? episode.id === state.activeEpilogue.episodeId
-        : state.activeTourism
-          ? episode.landmarkId === state.activeTourism.landmarkId
-          // A landmark's quiz scene or a finale's (docs/17 stages 2c-2, 2c-3a).
-          : !!state.activeScene && state.activeScene.sceneId === episodeScene(episode),
+      state.activeTourism
+        ? episode.landmarkId === state.activeTourism.landmarkId
+        // A landmark's quiz scene or a finale's (docs/17 stages 2c-2, 2c-3a).
+        : !!state.activeScene && state.activeScene.sceneId === episodeScene(episode),
     ) ??
     getNextEpisode(state) ??
     episodes.find((episode) => episode.cityId === state.currentCityId)!
@@ -92,7 +88,7 @@ export function getEpisodeAvailability(
 }
 /** A scene is open that an episode cannot start over. */
 function sceneOpen(state: GameState): boolean {
-  return !!(state.activeScene || state.activeDate || state.activeEpilogue || state.activeTourism ||
+  return !!(state.activeScene || state.activeDate || state.activeTourism ||
     (state.activeBattle && state.activeBattle.phase !== "result"));
 }
 export function canAccessFreeTime(_state: GameState): boolean {
@@ -139,7 +135,6 @@ export function enterFreeTime(
     state.activeScene ||
     state.activeTourism ||
     state.activeDate ||
-    state.activeEpilogue ||
     state.activeBattle?.phase !== "result" ||
     !canAccessFreeTime(state)
   )
@@ -151,32 +146,12 @@ export function enterFreeTime(
   };
 }
 /**
- * The ways out of a battle's result screen: the city finale's 「エピローグへ進む」 while its
- * epilogue is unread (and no special battle is left), and leaving to free time, which a journey
- * that moves on after the epilogue (cityTransition after_epilogue) does not offer beside it.
- * The epilogue is the current city's, the one startCityEpilogue(state, state.currentCityId) opens.
+ * The ways out of a battle's result screen: leaving to free time. (The city finale's 「エピローグへ進む」 is gone: the finale and
+ * the epilogue are scenes, docs/17 stages 2c-3a and 2c-3b; the result screen goes in 2c-4.)
  */
-export function getBattleResultExits(state: GameState): { epilogue: boolean; leave: boolean } {
+export function getBattleResultExits(state: GameState): { leave: boolean } {
   const active = state.activeBattle;
-  if (!active || active.phase !== "result" || state.activeTourism) return { epilogue: false, leave: false };
-  const { battle } = getActiveBattleContent(active);
-  const epilogue = battle.scope === "city_finale" && battle.cityId === state.currentCityId && !specialSceneLeft(state) &&
-    canReadCityEpilogue(state);
-  const automatic = getJourneyForCity(state.currentCityId)?.cityTransition === "after_epilogue";
-  return { epilogue, leave: !(automatic && epilogue) };
-}
-
-/**
- * A special quiz of the city still to play (as the special battles were): a landmark's scene that is no episode's, the map
- * starts (a map event of its ID), shows on the map now (its `# when:`) and is not done (docs/17 stage 2c-2).
- */
-function specialSceneLeft(state: GameState): boolean {
-  const events = cityContents[state.currentCityId]?.travel.events ?? [];
-  return landmarks.some((landmark) => {
-    const scene = landmark.cityId === state.currentCityId && landmark.sceneId ? sceneById(landmark.sceneId) : undefined;
-    return !!scene && !episodes.some((episode) => episode.landmarkId === landmark.id) && events.some((event) => event.id === scene.id) &&
-      !state.doneSceneIds.includes(scene.id) && meets(state, scene.when);
-  });
+  return { leave: !!active && active.phase === "result" && !state.activeTourism };
 }
 
 /**
@@ -200,7 +175,6 @@ export function leaveBattleResult(state: GameState, expectedRevision: number, ne
  */
 function recordEpisodes(state: GameState): GameState {
   const completedEpisodeIds = [...state.completedEpisodeIds];
-  const completedCityIds = [...state.completedCityIds];
   for (const episode of episodes) {
     if (!episodePlayed(state, episode)) continue;
     // A finale with `when` is not checked again once played (4.2): its condition may have turned false.
@@ -211,22 +185,18 @@ function recordEpisodes(state: GameState): GameState {
       continue;
     if (!completedEpisodeIds.includes(episode.id))
       completedEpisodeIds.push(episode.id);
-    if (
-      episode.kind === "city_finale" &&
-      !completedCityIds.includes(episode.cityId)
-    )
-      completedCityIds.push(episode.cityId);
   }
-  if (completedEpisodeIds.length === state.completedEpisodeIds.length && completedCityIds.length === state.completedCityIds.length)
-    return state;
+  if (completedEpisodeIds.length === state.completedEpisodeIds.length) return state;
   // A new episode is the latest thing finished: 前回までのあらすじ no longer follows a date or a 話 before it (recapId).
   const { recapId: _recap, ...rest } = state;
   // Each episode completed now is timed for 旅の記録 (lived-times.ts).
-  return withLivedTimes({ ...(completedEpisodeIds.length > state.completedEpisodeIds.length ? rest : state), completedEpisodeIds, completedCityIds },
+  return withLivedTimes({ ...rest, completedEpisodeIds },
   completedEpisodeIds.slice(state.completedEpisodeIds.length));
 }
-/** A battle's result: the episodes (and the city) its play completes. */
-/** An episode's scene done for the first time (docs/17 stages 2c-2, 2c-3a): the episode (a finale: and its city) is completed. */
+/**
+ * An episode's scene done for the first time (docs/17 stages 2c-2, 2c-3a): the episode is completed. (A finale no longer clears its
+ * city: the epilogue's `# on_done: clear` does, stage 2c-3b.)
+ */
 export function recordSceneEpisodes(state: GameState, sceneId: string): GameState {
   return episodes.some((episode) => episodeScene(episode) === sceneId) ? recordEpisodes(state) : state;
 }
@@ -269,19 +239,11 @@ export function validateJourneyState(state: GameState): void {
       state.completedEpisodeIds.includes(episode.id)
     )
       throw new Error("完了したクイズと観光エピソードの記録が一致しません。");
-    // A finale completed clears its city; a city cleared otherwise was cleared by a scene's clear tag (docs/17 stage 2b).
-    if (
-      episode.kind === "city_finale" &&
-      state.completedEpisodeIds.includes(episode.id) &&
-      !state.completedCityIds.includes(episode.cityId)
-    )
-      throw new Error("都市クリアの記録が一致しません。");
   }
+  // A city is cleared by a scene's clear tag (docs/17 stage 2b; the epilogue's `# on_done: clear` from stage 2c-3b).
   for (const id of state.completedCityIds) {
     if (!cityContents[id]) throw new Error("都市の記録が見つかりません。");
-    if (!episodes.some((episode) => episode.kind === "city_finale" && episode.cityId === id && state.completedEpisodeIds.includes(episode.id)) &&
-        !clearedByScene(state, id))
-      throw new Error("都市クリアの記録が一致しません。");
+    if (!clearedByScene(state, id)) throw new Error("都市クリアの記録が一致しません。");
   }
   // A guide is read at a landmark of an episode, or at one with a scene (a special quiz's; docs/17 stage 2c-2).
   for (const id of state.completedGuideIds)

@@ -2,7 +2,6 @@ import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { japaneseText as japanese } from "./text-language";
 import { conditionSchema } from "./condition-schemas";
-import { storyAddressSchema } from "./story-address";
 
 
 export const episodeSchema = z
@@ -18,11 +17,10 @@ export const episodeSchema = z
      * holds: every requiredEpisodeIds episode completed. content:build stops when both are written (check 7).
      */
     when: conditionSchema.optional(),
-    /** A place file's epilogue knot (`places/<file>.<knot>`; stage 3). */
-    epilogueStoryId: storyAddressSchema.optional(),
     /**
      * The city finale's scene (a `# scene` without `# at:` of its city; docs/17 stage 2c-3a): its map event starts it, and the
-     * finale is completed when it is done. A landmark's episode has none: its quiz is its landmark's scene (stage 2c-2).
+     * finale is completed when it is done (its `# then:` goes on to the epilogue, a scene whose `# on_done: clear` clears the
+     * city: stage 2c-3b). A landmark's episode has none: its quiz is its landmark's scene (stage 2c-2).
      */
     sceneId: id.optional(),
     titleJa: japanese,
@@ -34,9 +32,9 @@ export const episodeSchema = z
   .refine(
     (episode) =>
       episode.kind === "city_finale"
-        ? episode.landmarkId === null && !!episode.epilogueStoryId && !!episode.sceneId
-        : episode.landmarkId !== null && episode.epilogueStoryId === undefined && episode.sceneId === undefined,
-    "A city finale has a scene and an epilogue instead of a landmark; a landmark's episode has its landmark's scene",
+        ? episode.landmarkId === null && !!episode.sceneId
+        : episode.landmarkId !== null && episode.sceneId === undefined,
+    "A city finale has a scene instead of a landmark; a landmark's episode has its landmark's scene",
   );
 
 export const journeySchema = z

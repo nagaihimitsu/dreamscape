@@ -152,12 +152,10 @@
 
 /* The app supplies the visible play area; exceptionally long text remains
    reachable inside the window instead of being clipped. */
-.conversation-active #city-epilogue-screen { height: 100%; }
 .conversation-active .vn-scene { height: 100%; min-height: 0; }
 /* Very short portrait windows use normal document scrolling, rather than
    collapsing the portrait behind the dialogue. */
 @media (max-width: 700px) and (max-height: 500px) and (orientation: portrait) {
-  .conversation-active #city-epilogue-screen { height: auto; }
   .conversation-active .vn-scene { height: auto; min-height: 480px; }
   .conversation-active .vn-scene[data-has-choices="true"] { min-height: 640px; }
 }

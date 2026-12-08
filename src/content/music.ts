@@ -49,8 +49,6 @@ export const rootMusicPlaySchema = z.object({
   place: trackRef,
   /** The scenes at a city's arrival (`# at: arrive <city>`). */
   arrival: trackRef,
-  /** A city's epilogue (the departure). */
-  epilogue: trackRef,
   /** The journey's end roll. */
   endRoll: trackRef,
 }).strict();

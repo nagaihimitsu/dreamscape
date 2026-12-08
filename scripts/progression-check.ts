@@ -48,7 +48,7 @@ export type ProgressionContent = {
   /**
    * What the scenes (stage 3 tags) do with items: the ones their `# on_done: item` gives, and the ones a choice's `# give:` /
    * `# use:` or the head's `# on_done: use` gives away or uses. A main part's scene gives only once its part comes: a battle's
-   * once the battle is played (`battleId`), a guide's once it is read (`guideLandmarkId`), an epilogue's after the finale.
+   * once the battle is played (`battleId`), a guide's once it is read (`guideLandmarkId`); a city's epilogue (a clear scene) after the finale.
    */
   sceneItems?: readonly SceneItems[];
   /**
@@ -76,11 +76,14 @@ export type ProgressionContent = {
   tours?: readonly { id: string; cityId: string; when?: Condition; offers: readonly { when?: Condition; price: number }[]; eventIds: readonly string[] }[];
   /** What each map event's main parts pay when first finished (their `# on_done: money -X`), by event ID (the money warning, 3.3). */
   mainPayments?: Readonly<Record<string, number>>;
+  /** The scenes that clear their city (`# on_done: clear`, a `# clear` choice; docs/17 stages 2b, 2c-3b: a city's epilogue). */
+  clearSceneIds?: readonly string[];
   /**
-   * The scenes whose `then: epilogue` (head or choice) starts their city's epilogue (stage 3b; 3.9 (d)): an inserted
-   * scene at the visits of `landmarkIds` with its `when`, or a quiz scene's head (`battleId`: a landmark's or the finale's, its ID).
+   * The scenes a city's clear comes from (docs/17 stage 2c-3b): one that clears it, or one whose `# then:` (head or choice) goes on
+   * to such a scene (the finale's scene to its epilogue): an inserted scene at the visits of `landmarkIds` with its `when`, or a
+   * quiz scene's head (`battleId`: a landmark's or the finale's, its ID).
    */
-  epilogueStarters?: readonly { sceneId: string; cityId: string; landmarkIds?: readonly string[]; battleId?: string; dateIds?: readonly string[]; when?: Condition;
+  clearStarters?: readonly { sceneId: string; cityId: string; landmarkIds?: readonly string[]; battleId?: string; dateIds?: readonly string[]; when?: Condition;
     /**
      * Stage 4: at the city's finale (once its finale shows), at its arrival (once, as the city starts: `when` read at the start),
      * or at a moment that comes again whenever the player rests, travels or enters (`anytime`).
@@ -128,7 +131,7 @@ export type ProgressionSnapshot = {
   exact: boolean;
   battles: ReadonlySet<string>; episodes: ReadonlySet<string>; cities: ReadonlySet<string>; landmarks: ReadonlySet<string>;
   guides: ReadonlySet<string>; encounters: ReadonlySet<string>; seenEncounters: ReadonlySet<string>; dates: ReadonlySet<string>;
-  epilogues: ReadonlySet<string>; items: Readonly<Record<string, string>>;
+  items: Readonly<Record<string, string>>;
   /** The clues in 手がかり帳 (discoveredClueIds; 2026-11-18). */
   clues: ReadonlySet<string>;
   couple: boolean; romanceStage: number; cityDay: number; journeyDay?: number; money: number;
@@ -155,7 +158,7 @@ type City = {
 const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected"];
 /** Leaves whose record never turns back once true. */
 const MONOTONE: readonly LeafKind[] = ["battlePlayed", "episodeCompleted", "episodesCompleted", "cityCompleted", "landmarkVisited", "guideRead",
-  "sceneDone", "sceneSeen", "datePlayed", "epilogueViewed", "epilogueStarted", "couple", "rented", "clue"];
+  "sceneDone", "sceneSeen", "sceneStarted", "datePlayed", "couple", "rented", "clue"];
 
 /** How a run of the check reads some leaves (the warnings' "what if" runs). */
 type Mode = {
@@ -173,7 +176,7 @@ type Mode = {
  * A source of an item and what it waits for: a battle or a landmark's quiz scene played (`battleId`), a guide read, a landmark visited, the finale (the epilogue,
  * a finale's or a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog
  * encounter). `mainPath`: a scene a Debug or walk start at a later city plays (the arrival's, a battle, the epilogue: a city is
- * left only after it). Guides are skipped there, so a guide's item counts as outside the main path.
+ * cleared by it, and left only after the clear). Guides are skipped there, so a guide's item counts as outside the main path.
  */
 type ItemSource = { battleId?: string; guideLandmarkId?: string; landmarkId?: string; afterFinale?: boolean; dateId?: string; mainPath?: boolean };
 /**
@@ -196,28 +199,30 @@ function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: strin
     const again = !!date && date.kind !== "normal" && !!date.repeatable && !date.rewardOnlyOnce && !!scene.choiceClues?.includes(clueId);
     return (now) => !again && now.dates.has(main.date);
   }
-  if (main?.epilogue) return (now) => now.epilogues.has(cityId);
   return (now) => (scene.repeat ?? "once") === "once" && now.encounters.has(scene.sceneId);
 }
 
 /** The sources of a scene's items: one per main part, or one per moment the inserted scene runs at (any of them gives it). */
 function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSource[] {
   const main = scene.main;
-  // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
-  if (main) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
-    : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
-  // A quiz scene (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a) comes once it is played, as a battle's did; another scene
-  // without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
-  if (!main && !scene.at?.length) return [quizScene(content, scene.sceneId) ? { battleId: scene.sceneId, mainPath: true } : {}];
+  // A later-city start skips the guides.
+  if (main) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide } : { dateId: main.date }];
+  // A quiz scene (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a) comes once it is played, as a battle's did; a city's
+  // epilogue (a clear scene, 2c-3b) after the finale, and a later-city start reads it (a city is left only after its clear);
+  // another scene without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
+  if (!main && !scene.at?.length) return [quizScene(content, scene.sceneId) ? { battleId: scene.sceneId, mainPath: true }
+    : clearScene(content, scene.sceneId) ? { afterFinale: true, mainPath: true } : {}];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
     content.landmarks.find((landmark) => landmark.sceneId === eventId)?.id ?? null;
   return (scene.at ?? []).flatMap((moment): ItemSource[] => {
     if ("visit" in moment) return [moment.visit === "any" ? {} : { landmarkId: moment.visit }];
     if ("date" in moment) return [{ dateId: moment.date }];
-    if ("epilogue" in moment || "depart" in moment) return [{ afterFinale: true }];
-    // Around another scene (docs/17 stage 2b): as it comes (the finale's: the finale; a landmark's quiz scene: once it is played).
-    if ("scene" in moment) return [finaleScene(content, moment.scene) ? { afterFinale: true } : quizScene(content, moment.scene) ? { battleId: moment.scene } : {}];
+    if ("depart" in moment) return [{ afterFinale: true }];
+    // Around another scene (docs/17 stage 2b): as it comes (the finale's or the epilogue's: the finale; a landmark's quiz scene:
+    // once it is played).
+    if ("scene" in moment) return [finaleScene(content, moment.scene) || clearScene(content, moment.scene) ? { afterFinale: true }
+      : quizScene(content, moment.scene) ? { battleId: moment.scene } : {}];
     if ("place" in moment) {
       // A place's scene runs at its landmarks' visits, its dates and its finale (stage 4).
       const events = travel?.events.filter((event) => event.placeId === moment.place) ?? [];
@@ -234,6 +239,9 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
     return [{}]; // hotel, trip, ticket: they come as the city is played.
   });
 }
+
+/** Whether a scene clears its city (a city's epilogue; docs/17 stage 2c-3b). */
+const clearScene = (content: ProgressionContent, sceneId: string) => !!content.clearSceneIds?.includes(sceneId);
 
 /** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a). */
 const finaleScene = (content: ProgressionContent, sceneId: string) =>
@@ -480,12 +488,10 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     return fact(content, city, now, leaf.episodesCompleted.city, count(now.episodes) >= leaf.episodesCompleted.atLeast, count(reach.episodes) >= leaf.episodesCompleted.atLeast);
   }
   if ("cityCompleted" in leaf) return fact(content, city, now, leaf.cityCompleted, now.cities.has(leaf.cityCompleted), reach.finale);
-  if ("epilogueViewed" in leaf) return fact(content, city, now, leaf.epilogueViewed, now.epilogues.has(leaf.epilogueViewed), reach.finale);
-  if ("epilogueStarted" in leaf) return fact(content, city, now, leaf.epilogueStarted, now.epilogues.has(leaf.epilogueStarted), reach.finale);
   if ("landmarkVisited" in leaf) return fact(content, city, now, landmarkCity(leaf.landmarkVisited), now.landmarks.has(leaf.landmarkVisited), reach.landmarks.has(leaf.landmarkVisited));
   if ("guideRead" in leaf) return fact(content, city, now, landmarkCity(leaf.guideRead), now.guides.has(leaf.guideRead), reach.guides.has(leaf.guideRead));
-  if ("sceneDone" in leaf || "sceneSeen" in leaf) {
-    const id = "sceneDone" in leaf ? leaf.sceneDone : leaf.sceneSeen;
+  if ("sceneDone" in leaf || "sceneSeen" in leaf || "sceneStarted" in leaf) {
+    const id = "sceneDone" in leaf ? leaf.sceneDone : "sceneSeen" in leaf ? leaf.sceneSeen : leaf.sceneStarted;
     const done = ("sceneDone" in leaf ? now.encounters : now.seenEncounters).has(id);
     // A landmark's quiz scene (docs/17 stage 2c-2) is done once its visit's quiz is reached.
     const landmark = content.landmarks.find((item) => item.sceneId === id);
@@ -499,7 +505,7 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     const status = now.items[id];
     const itemCity = content.items.find((item) => item.id === id)?.cityId;
     // Started here (a Debug or walk start), the earlier cities were played along their main path: an item only an optional
-    // date, inserted scene, guide or encounter (or, in a journey that does not move on after the epilogue, the epilogue) gives there has no records.
+    // date, inserted scene, guide or encounter gives there has no records.
     if (mode.noEarlierItems && itemCity !== undefined && itemCity !== city.id && journeyOf(content, itemCity)?.id === city.journeyId &&
         orderOf(content, itemCity) < city.order && !onMainPath(content, itemCity, id)) return { canTrue: false, canFalse: true };
     const carried = carriedFromEarlier(content, city, id);
@@ -572,7 +578,7 @@ function reachCity(content: ProgressionContent, city: City, now: ProgressionSnap
 export function startSnapshot(): ProgressionSnapshot {
   const none = new Set<string>();
   return { exact: false, battles: none, episodes: none, cities: none, landmarks: none, guides: none, encounters: none, seenEncounters: none,
-    dates: none, epilogues: none, items: {}, clues: none, couple: false, romanceStage: 1, cityDay: 1, money: 0 };
+    dates: none, items: {}, clues: none, couple: false, romanceStage: 1, cityDay: 1, money: 0 };
 }
 
 /** Whether the city's finale can still show on the map (or the city is cleared) from the snapshot. */
@@ -589,34 +595,35 @@ function finaleOf(city: City) {
 const finaleCities = (content: ProgressionContent) => [...new Set(content.episodes.filter((episode) => episode.kind === "city_finale").map((episode) => episode.cityId))];
 
 /**
- * Whether one of the city's then: epilogue scenes can come in the reach: its battle played, its visit reached, its date or a moment
- * that comes again, with its condition true some day; at the arrival, with its condition true as the city starts.
+ * Whether one of the scenes the city's clear comes from can come in the reach (docs/17 stage 2c-3b): its battle played, its visit
+ * reached, its date or a moment that comes again, with its condition true some day; at the arrival, with its condition true as
+ * the city starts.
  */
-function epilogueReachable(content: ProgressionContent, city: City, reach: Reach, mode: Mode): boolean {
+function clearReachable(content: ProgressionContent, city: City, reach: Reach, mode: Mode): boolean {
   const dateWhen = (dateId: string) => content.dates.find((date) => date.id === dateId)?.when;
   const when = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), reach, mode, condition).canTrue;
   const nothing: Reach = { battles: new Set(), episodes: new Set(), landmarks: new Set(), guides: new Set(), finale: false };
   const atStart = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), nothing, mode, condition).canTrue;
-  return (content.epilogueStarters ?? []).filter((starter) => starter.cityId === city.id).some((starter) =>
+  return (content.clearStarters ?? []).filter((starter) => starter.cityId === city.id).some((starter) =>
     (starter.battleId !== undefined && reach.battles.has(starter.battleId)) ||
     (!!starter.atArrival && atStart(starter.when)) ||
     ((!!starter.anytime || (!!starter.atFinale && reach.finale)) && when(starter.when)) ||
     ((starter.dateIds ?? []).some((id) => when(dateWhen(id))) && when(starter.when)) ||
     ((starter.landmarkIds ?? []).some((id) => reach.landmarks.has(id)) && when(starter.when)));
 }
-const authoredCities = (content: ProgressionContent) => [...new Set((content.epilogueStarters ?? []).map((starter) => starter.cityId))];
-
-/** Check 9's errors: a city whose finale can never show on the map, however well the player plays; a city whose author-started epilogue can never begin. */
+/** Check 9's errors: a city whose finale can never show on the map, however well the player plays; a city whose clear can never come. */
 export function progressionErrors(content: ProgressionContent): string[] {
-  // Every city's epilogue must be able to begin: a city is left only after it (2026-11-29), and the journey ends with its last city's.
-  const epilogues = authoredCities(content).flatMap((cityId) => {
+  // Every city's clear must be able to come (docs/17 stage 2c-3b: its epilogue's `# on_done: clear`): a city is left only after it
+  // (2026-11-29), and the journey ends with its last city's.
+  const clears = finaleCities(content).flatMap((cityId) => {
     const city = cityModel(content, cityId);
-    return epilogueReachable(content, city, reachCity(content, city, startSnapshot(), {}), {}) ? [] : [`No way to start the epilogue of city ${cityId}: ` +
-      `its epilogue begins only with a then: epilogue, and none of its scenes with one (${(content.epilogueStarters ?? []).filter((item) => item.cityId === cityId)
-        .map((item) => item.sceneId).join(", ")}) can ever come, however the city is played; ${journeyOf(content, cityId)?.cities.at(-1)?.id === cityId
-        ? "the journey ends only with its last city's epilogue" : "the city is left only after its epilogue"} (A19)`];
+    if (clearReachable(content, city, reachCity(content, city, startSnapshot(), {}), {})) return [];
+    const starters = (content.clearStarters ?? []).filter((item) => item.cityId === cityId).map((item) => item.sceneId);
+    return [`No way to clear city ${cityId}: ${starters.length ? `none of the scenes its clear comes from (${starters.join(", ")}) can ever come, ` +
+      "however the city is played" : "no scene clears it (write # on_done: clear in its epilogue, and # then: <the epilogue> in the finale's scene)"}; ` +
+      `${journeyOf(content, cityId)?.cities.at(-1)?.id === cityId ? "the journey ends only with its last city's clear" : "the city is left only after its clear"} (A19)`];
   });
-  return [...epilogues, ...finaleCities(content).flatMap((cityId) => {
+  return [...clears, ...finaleCities(content).flatMap((cityId) => {
     const city = cityModel(content, cityId);
     const reach = reachCity(content, city, startSnapshot(), {});
     if (reach.finale) return [];
@@ -630,7 +637,7 @@ export function progressionErrors(content: ProgressionContent): string[] {
 
 export type ProgressionWarning = {
   kind: "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "never-offered" | "money-shortfall"
-    | "epilogue-unreachable" | "earlier-item-start";
+    | "clear-unreachable" | "earlier-item-start";
   message: string;
 };
 
@@ -772,7 +779,7 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
         if (reachCity(content, city, start, { without: new Set([event.quizId]) }).finale)
           warnings.push({ kind: "battle-after-epilogue", message: `Quiz left after the epilogue: in city ${cityId}, the finale can show on the map before ` +
             `${event.quizId} is played; the journey moves on after the epilogue, so that quiz may never be played (keep the finale's condition, ` +
-            `or let a scene's # then: epilogue choose when the epilogue starts)` });
+            `or let a scene's # then: <the epilogue's scene> choose when the epilogue starts)` });
     const laterCities = new Set(journeyOf(content, cityId)?.cities.slice(city.order + 1).map((item) => item.id) ?? []);
     for (const date of content.dates.filter((item) => item.chapterId === cityId && item.when)) {
       const later = conditionLeaves(date.when!).some((leaf) => {
@@ -795,14 +802,14 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
       `${used.length ? `; used by ${used.map((use) => `${use.usedBy} (${use.clueId})`).join(", ")}` : ""} ` +
       `(not stopped: a question or the evidence can be answered without them)` });
   }
-  // The author-started epilogue (3.9 (d)): a city whose then: epilogue scenes can never come is stopped above (progressionErrors);
-  // any such city may lose them in some plays (fragile parts).
-  for (const cityId of authoredCities(content)) {
+  // The clear (docs/17 stage 2c-3b): a city whose clear can never come is stopped above (progressionErrors); a city may lose it in
+  // some plays (fragile parts).
+  for (const cityId of finaleCities(content)) {
     const city = cityModel(content, cityId);
     const start = startSnapshot();
-    if (epilogueReachable(content, city, reachCity(content, city, start, {}), {}) && !epilogueReachable(content, city, reachCity(content, city, start, { fragile: true }), { fragile: true }))
-      warnings.push({ kind: "epilogue-unreachable", message: `The epilogue of city ${cityId} may become impossible to start in some plays: its then: epilogue ` +
-        `scenes come only while a part holds that can turn false for good (money spent, an item given or used, a battle played, a day limit)` });
+    if (clearReachable(content, city, reachCity(content, city, start, {}), {}) && !clearReachable(content, city, reachCity(content, city, start, { fragile: true }), { fragile: true }))
+      warnings.push({ kind: "clear-unreachable", message: `The clear of city ${cityId} may become impossible in some plays: the scenes it comes from ` +
+        `come only while a part holds that can turn false for good (money spent, an item given or used, a battle played, a day limit)` });
   }
   return [...warnings, ...moneyWarnings(content)];
 }

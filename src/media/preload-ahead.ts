@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { dates, episodes, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
+import { dates, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
@@ -8,7 +8,6 @@ import { characterForBattle, characterPicture } from "../components/character-ca
 import { getActiveBattleContent } from "../domain/battle";
 import { activeDateStoryId } from "../domain/date-rules";
 import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
-import { activeEpilogueStoryId, epilogueScene } from "../domain/epilogue";
 import { createGame, type GameState } from "../domain/game";
 import { openOccasion } from "../domain/occasion";
 import { wornCostume } from "../domain/outfits";
@@ -59,7 +58,7 @@ function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "
 }
 
 /**
- * The story scene on screen, in GameApp's order of screens (an encounter, an arrival or epilogue, a guide, a battle's talk,
+ * The story scene on screen, in GameApp's order of screens (a scene, a guide, a battle's talk,
  * a date), or null: none, or one whose story cannot be read (changed content keeps its own screen's message).
  */
 export function sceneStoryOnScreen(state: GameState): SceneStory | null {
@@ -77,14 +76,6 @@ function sceneStoryOf(state: GameState): SceneStory | null {
       return { storyId: encounter.storyId, storyState: encounter.storyState, frame: encounter.frame,
         look: { sceneId: definition.id, cityId: cityOfScene(definition, state), enemyFigure: person?.characterId ?? "enemy",
           ...landmarkPhoto(sceneLandmarkId(definition)) } };
-    }
-    const epilogue = state.activeEpilogue;
-    if (epilogue) {
-      const storyId = activeEpilogueStoryId(epilogue);
-      const person = scenePerson(storyState.people, epilogueScene(epilogue)?.people);
-      const cityId = episodes.find((episode) => episode.id === epilogue.episodeId)?.cityId ?? state.currentCityId;
-      return storyId ? { storyId, storyState: epilogue.storyState, frame: epilogue.frame,
-        look: { sceneId: epilogue.episodeId, cityId, ...(person ? { enemyFigure: person.characterId } : {}) } } : null;
     }
     const tourism = state.activeTourism;
     if (tourism) {

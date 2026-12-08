@@ -44,7 +44,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 乗り物：`transportModes` は旅行編ごとに徒歩のほかに2つまでです。新しい都市はその中から使います。インド編ならオートリキシャ（`auto_rickshaw`）と地下鉄（`metro`）です。3つ目を足すと止まります。都市ごとに乗り物を変える仕組みはまだありません。
   - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数。フィナーレと観光地の推理クイズは数えない）と `dateCount`（行き先のある通常デートの数）は、都市ごとの数を書かない都市の数です。都市ごとに変えるときは、`manifest.json` の `cities` のその都市の行に `mainTourismCount`・`dateCount` を書きます（片方だけでもよい。2026-11-29のユーザー判断。例：`{ "id": "luxor", "nameJa": "ルクソール", "mainTourismCount": 2, "dateCount": 2 }`）。地図の出来事の数がその都市の数と違うと、`journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編はどの都市も本筋4件・デート6件です。`lodgingCost` は全都市で同じです（違うと止まる）。
   - 予算：`initialBudget` は旅全体の残高です。都市が増えると、いちばん安く回るのに要る額も増えます。インド編は `journeys/golden_triangle/tests/budget.test.ts` が全都市の合計を確かめるので、予算を見直します（手順21）。
-  - 都市の移り方：インド編は `cityTransition: "manual"` です（2026-11-29のユーザー判断）。都市をクリアしてエピローグを読み終えると、街歩きに「…へ出発」が出て、遊ぶ人が押したときに次の都市へ移ります。エピローグを読んだ後も、その都市で残りのデートや観光を続けられます。
+  - 都市の移り方：インド編は `cityTransition: "manual"` です（2026-11-29のユーザー判断）。エピローグを読み終えて都市をクリアすると、街歩きに「…へ出発」が出て、遊ぶ人が押したときに次の都市へ移ります。エピローグを読んだ後も、その都市で残りのデートや観光を続けられます。
   - オープニングムービーとタイトルの絵は旅行編に1つだけです。新しい都市には作りません。代わりに都市の到着（ロゴと到着の会話）を作ります。
 - 公開中の旅行編では、公開済みのIDを変えません。交通費を上げる・経路をなくすときは、セーブの版を上げます（[データ契約のセーブの版](../docs/07_DATA_AND_TESTS.md#セーブの版)）。
 - その旅行編の単体テスト（`journeys/<旅行編ID>/tests/`）と共通のテストが都市の数や都市名・予算を前提にしていれば直します（例：`src/content/journeys.test.ts` はインド編の都市の並び・予算・`cityPlan` を確かめる）。
@@ -81,7 +81,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
 | 本筋・フィナーレ | 観光地の欄（フィナーレはその場面）の隣の `::: episode` の欄 | 最小 |
 | 観光地のクイズの場面 | 観光地の欄の `scene:` が指す場面（`# scene`。相手は `# person:`。2026-12-08） | 最小 |
-| フィナーレの場面と相手 | フィナーレのエピソードの欄の `scene:` が指す場面（`# scene`。頭に `# person:`・`# then: epilogue`。2026-12-09） | 最小 |
+| フィナーレの場面と相手 | フィナーレのエピソードの欄の `scene:` が指す場面（`# scene`。頭に `# person:`・`# then: <エピローグの場面>`。2026-12-09） | 最小 |
 | クイズ（観光地3問・フィナーレ5問） | クイズの場面（観光地の場面かフィナーレの場面）のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
 | 名前で話す人 | 都市の台本 `<旅行編>/cities/<都市ID>/<都市ID>.ink` の `::: person` の欄（SNS の `sns` は都市のデータファイルの `progression/story.json`） | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink`（同じフォルダの中なら、いくつに分けてもよい） | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
@@ -276,7 +276,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 各回の題・紹介・クリアの題と文（後でエピソードの欄の `title`・`description`・`clear_title`・`clear_description` に書く）。これらは題名の札・前回までのあらすじにも出る。
   - フィナーレが地図に出る条件：書かなければ本筋（エピソードの欄の `required_episodes`）をすべて終えたとき（推理クイズは待たない。待たせるときは `when` に `done <場面>` を書く）。`when` で書くこともできる（`when` を書くときは `required_episodes` を書かない）。
   - 恋愛を都市のクリアの条件にするか（決めなければ恋愛と関係なく進む。恋愛でしかクリアできない都市は注意が出る）。
-  - エピローグを始める時を作者が決めるか（どこかに `then: epilogue` を書くと、ゲームは自分ではエピローグを始めない）。
+  - エピローグを始める時（ふつうはフィナーレの場面の頭の `# then: <エピローグの場面>` ですぐに。フィナーレの後に街歩きを挟むなら、ほかの場面の `then:` から開く）。
 - 守る決まり：告白の成否は関係の状態で決まり、乱数で変えない。関係の値は遊ぶ人に見せない。物語全体で正解を1つに決めない（[恋愛システム](../docs/03_ROMANCE_SYSTEM.md)）。到着の日とフィナーレの日は別の日になりうるので、「今朝」などで結び付けない。
 - 確かめ方と終わりの目安：コマンドはありません。各回について「なぜこの人がここにいるか」「何が変わって終わるか」が書けている。
 - インド編では：[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)に、旧稿の反省、面白さの条件、3都市の骨格、各回の設計、クイズの型、執筆上の制約をまとめた。
@@ -288,7 +288,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの：
   - 観光地のクイズ：観光地の欄の `scene:` が指すクイズの場面（`# scene`。手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
-  - フィナーレ：フィナーレの場面（`# scene`。`# at:` を書かない。相手は頭の `# person:`、終えたらエピローグへ続ける頭の `# then: epilogue`）に5つのクイズの欄。エピソードの欄は `kind: city_finale` と `scene`（その場面）・`epilogue_story`（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-3a。対決の欄はなくした）。
+  - フィナーレ：フィナーレの場面（`# scene`。`# at:` を書かない。相手は頭の `# person:`、終えたらエピローグへ続ける頭の `# then: <エピローグの場面>`）に5つのクイズの欄。エピソードの欄は `kind: city_finale` と `scene`（その場面。2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-3a・2c-3b。対決の欄と `epilogue_story` はなくした）。
   - 推理クイズB・C（特殊戦）：話のない観光地の欄の `scene:` が指す場面に、クイズの欄と `-> reasoning ->` を書き、都市のデータファイルの `scenes/catalog.json` の、場面のIDの項目に `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。場面と同じIDの地図の出来事を置き、地図に出る条件は場面の頭の `# when:`（2026-12-08。前の `::: story_battle` の欄はなくした）。
   - 時点に置くクイズの場面（駅前など、地図に出ない所。2026-11-18。2026-12-08 の docs/17 段階2c-1 から場面に書く）：手がかりだけを持つ観光地を `::: landmark` の欄で足し（案内の knot を置かず `observation: false`、`battle:` を書かない。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。相手は `::: person` の欄で足し（任意で紹介のひとこと `quote`）、場面（`# scene`）の頭の `# person:` で指し、その knot にクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。推理の資料は、データファイルの `scenes/catalog.json` に場面のIDで書く。脚本は手順10の表の「時点に置くクイズの場面」。
 - 守る決まり：
@@ -315,13 +315,13 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 観光地のクイズ | その観光地（knot は観光地の欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、任意で `# introduce:`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。正解の枝に余韻の1行（2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-2） |
 | 推理クイズB・C | その観光地（話のない観光地） | 観光地のクイズと同じ場面に `-> reasoning ->`。主張は `<場面>_claim`、追及は `<場面>_press`。地図に出る条件は `# when:` |
 | 時点に置くクイズの場面 | 時点の場所（駅前など） | 場面（`# scene`）の頭に相手の `# person:` と `# at:`・`# priority:`、任意の `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:`。knot の中にクイズの欄と `-> reasoning ->`。`# when:` は番が来たときの条件。場面が終わると時点の次の手番へ続く（[CONTENT_GUIDE の「クイズの場面を時点に置く」](CONTENT_GUIDE.md#クイズの場面を時点に置く)） |
-| フィナーレ | 会場の地点（knot はフィナーレのエピソードの欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、頭の `# then: epilogue`（終えたらエピローグが続けて開く）。クイズの欄を5つ。前に流す場面は `# at: scene <フィナーレの場面>` の負の数、後の場面は `# at: epilogue <都市>` の負の数に書く（2026-12-09） |
+| フィナーレ | 会場の地点（knot はフィナーレのエピソードの欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、頭の `# then: <エピローグの場面>`（終えたらエピローグが続けて開く）。クイズの欄を5つ。前に流す場面は `# at: scene <フィナーレの場面>` の負の数、後の場面は `# at: scene <エピローグの場面>` の負の数に書く（2026-12-09） |
 | デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
 | 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
 | 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。デートの欄に `needs_deferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
 | 道中交流・会話 | その場所 | `# scene`。`# at:`・`# priority:`（どちらも必須）、任意の `# title:`・`# when:`・`# until:`・`# repeat:`。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
-| ほかの時点の場面 | その場所 | `# at:` に `date`・`finale`・`epilogue`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
-| エピローグ | 宿（`<頭>_epilogue`） | `# scene: epilogue`。フィナーレのエピソードの欄の `epilogue_story` に knot の名前を書く |
+| ほかの時点の場面 | その場所 | `# at:` に `date`・`scene`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
+| エピローグ | 宿（`<頭>_epilogue`） | `# scene` と頭の `# on_done: clear`（終えると都市クリア）。フィナーレの場面の頭の `# then:` にこの knot の名前を書く（2026-12-09） |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |
 
 - 下書きから始めてもよい：`<制作資料>/drafts/scenario/<都市ID>/<接頭辞>_<地点>.ink` に置く。本番の `cities/<都市ID>/` へ移すと `content:build` が確かめる。
@@ -437,7 +437,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 前半：曲・環境音・効果音を、頼まずにフリー素材から選び（[発注マニュアルの1章](ORDERING_MANUAL.md#1-頼むもの頼まないもの)）、作品の題・作者・ライセンス・確認日・URL を確かめる。ライセンスは `CC0 1.0`・`CC BY 3.0`・`CC BY 4.0`・`CC BY-SA 3.0`・`CC BY-SA 4.0`・`own`（自作）のどれか（`src/content/sounds.ts`）。自作でなければ `url` も書く。
   - ファイル：`<旅行編>/public/assets/bgm/<ID>.mp3`・`ambience/<ID>.mp3`・`se/<ID>.mp3`（ID は旅行編の頭文字で始める。例 `gt_jalandhar`）。
   - 一覧：`presentation/music.json`（`sources`・`tracks`・`play`）、`presentation/ambience.json`、`presentation/sounds.json`。`tracks`・`sounds` には `useJa`・`sources`・`fromJa`・任意の `volume`。
-  - 後半：`music.json` の `play`（`place`・`arrival`・`epilogue` など変えたい鍵と、地点ごとの `places`）、`ambience.json` の `play.places`、行の `# bgm:`・`# ambience:`・`# se:`。乗り物の音は `transportModes` の `se`。
+  - 後半：`music.json` の `play`（`place`・`arrival` など変えたい鍵と、地点ごとの `places`）、`ambience.json` の `play.places`、行の `# bgm:`・`# ambience:`・`# se:`。乗り物の音は `transportModes` の `se`。
 - 探し方：どこを探し何を外すか、サイトの決まりの読み方、音量（LUFS）のそろえ方、聞き比べのページの作り方は [無料の素材の探し方](FREE_ASSETS_GUIDE.md)。探した跡（探した所・語・外した物）は調査の記録に残す。
 - 守る決まり：曲で関係の値を知らせない。告白の場面の曲は結果で変えない。環境音は継ぎ目なくくり返せるように切る。
 - 確かめ方と終わりの目安：`npm run content:build`（ファイルのない音、一覧にないファイル、出典のない音、ない地点、ほかの旅行編の音で止まる。使わない音は注意）。Debug の「音と演出の見本」で一つずつ鳴らす。「出典・権利の一覧」に出ることを見る。

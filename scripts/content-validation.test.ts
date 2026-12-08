@@ -140,8 +140,7 @@ describe("validateContent on sources in memory", () => {
     // A finale of another city does not count; the city's own one does.
     const withFinale = (cityId: string) => {
       const progression = JSON.parse(complete[journeyFile("trip_a")]!).catalogs["progression/journey.json"];
-      progression.episodes.push({ ...progression.episodes[0], id: "trip_a_finale", kind: "city_finale", cityId, landmarkId: null,
-        epilogueStoryId: "a_city_epilogue" });
+      progression.episodes.push({ ...progression.episodes[0], id: "trip_a_finale", kind: "city_finale", cityId, landmarkId: null });
       return withCatalog(complete, "trip_a", "progression/journey.json", progression);
     };
     expect(() => validateContent(load(withFinale("unknown_city")))).toThrow("Complete city has no city finale");

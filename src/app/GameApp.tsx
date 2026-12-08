@@ -68,11 +68,9 @@ import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
 import { advanceScene, chooseScene, finishScene, proceedFromTourism, continueAfterScene, leaveBattleToFreeTime } from "../domain/scene";
-import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
-import { advanceCityEpilogue } from "../domain/epilogue";
 import {
   getBattleResultExits,
   getNextEpisode,
@@ -197,7 +195,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, SceneScreen, EpilogueScreen } = screenViews();
+  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -487,7 +485,6 @@ export function GameApp({
   const conversationActive = !!(
     active ||
     game?.activeScene ||
-    game?.activeEpilogue ||
     game?.activeTourism?.phase === "guide" ||
     (!game?.activeTourism && game?.activeBattle?.phase === "dialogue")
   );
@@ -510,8 +507,7 @@ export function GameApp({
     !game.activeDate &&
     !game.activeScene &&
     !game.activeBattle &&
-    !game.activeTourism &&
-    !game.activeEpilogue;
+    !game.activeTourism;
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
   const nextEpisode = game ? getNextEpisode(game) : null;
@@ -574,7 +570,7 @@ export function GameApp({
     ? currentCity!.travel.places.find((place) => place.id === game.travel.currentPlaceId)
     : undefined;
   const departure = game ? getPlayerDeparture(game) : undefined;
-  const resultExits = game ? getBattleResultExits(game) : { epilogue: false, leave: false };
+  const resultExits = game ? getBattleResultExits(game) : { leave: false };
   /** 「服」's or the shop's change of clothes (outfits.ts wearOutfit): in free time only, with a short sound once she has changed. */
   function wear(outfitId: string | null): boolean {
     const changed = commit((state) => wearOutfit(state, outfitId, state.revision));
@@ -703,20 +699,6 @@ export function GameApp({
             onSubmitEvidence={() => commit((state) => submitSceneEvidence(state, game.revision))}
             onNotebook={cluesOffered ? note.openClues : undefined}
           />
-        ) : game.activeEpilogue ? (
-          <EpilogueScreen
-            key={`${game.currentCityId}:${game.activeEpilogue.episodeId}`}
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            game={game}
-            speed={speed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onAdvance={() =>
-              commit((state) => advanceCityEpilogue(state, game.revision))
-            }
-            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index))}
-            onChoose={(index) => commit((state) => chooseCityEpilogue(state, index, game.revision, nextRomanceRoll))}
-          />
         ) : game.activeTourism ? (
           <TourismScreen
             autoAdvanceEnabled={displaySettings.value.autoAdvance}
@@ -771,12 +753,6 @@ export function GameApp({
             }
             onNextEpisode={undefined}
             nextIsFinale={nextEpisode?.kind === "city_finale"}
-            onEpilogue={
-              resultExits.epilogue
-                ? () => commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))
-                : undefined
-            }
-            // The battle's head then: epilogue (stage 3b): leaving the result goes to the epilogue (4.7).
             leaveLabel={resultExitLabel(game)}
             onLeave={resultExits.leave ? () => {
               commit((state) => leaveBattleToFreeTime(state, game.revision, nextRomanceRoll));
@@ -825,10 +801,7 @@ export function GameApp({
             onOpenSns={(postId) => records.openRecords(postId)}
             reduceMotion={displaySettings.value.reduceMotion}
             onAction={(kind) => {
-              if (kind === "read_epilogue") {
-                if (commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))) playSe("ui_confirm");
-              }
-              else if (kind === "depart") setConfirmDeparture(true);
+              if (kind === "depart") setConfirmDeparture(true);
               else restAtDayEnd(dayEnd.way, game.revision, { by: "night_screen", buttons: nightButtons(game, dayEnd.actions, departure?.city.nameJa) });
             }}
             onBookTour={(tourId, offerId) => commit((state) => bookTour(state, tourId, offerId, game.revision))}
@@ -837,7 +810,6 @@ export function GameApp({
         ) : (
           <FreeTimeHub
             game={game}
-            onEpilogue={() => commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))}
             onTravelEvent={(id, mode) => travelToEvent(id, mode, game.revision)}
             onRent={(modeId) => commit((state) => rentTransport(state, modeId, game.revision))}
             onBookTour={(tourId, offerId) => commit((state) => bookTour(state, tourId, offerId, game.revision))}
@@ -896,7 +868,7 @@ export function GameApp({
         <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
       </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeScene || game.activeBattle || game.activeTourism || game.activeEpilogue ? null : {
+        names={active || game.activeScene || game.activeBattle || game.activeTourism ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());

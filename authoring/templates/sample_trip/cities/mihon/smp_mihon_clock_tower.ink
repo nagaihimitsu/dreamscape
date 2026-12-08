@@ -274,7 +274,6 @@ kind: city_finale
 when: done smp_mihon_main_clock_tower_battle
 when: done smp_mihon_special_b_market
 when: done smp_mihon_special_c_library
-epilogue_story: smp_mihon_epilogue
 scene: smp_mihon_finale_battle
 title: 時計を動かす日
 description: 町長のハンナが、時計を動かす図面を広げている。
@@ -695,7 +694,7 @@ effect_count: 2
 === smp_mihon_bookmark_before_leaving ===
 # scene
 # title: 街を出る前のしおり
-# at: epilogue mihon
+# at: scene smp_mihon_epilogue
 # priority: -2
 # when: flag smp_mihon_bookmark_kept
 # when: item smp_mihon_three_bookmark held
@@ -722,7 +721,7 @@ effect_count: 2
 === smp_mihon_lili_seeoff ===
 # scene
 # title: リリの見送り
-# at: epilogue mihon
+# at: scene smp_mihon_epilogue
 # priority: -1
 # when: done smp_mihon_bookmark_stall
 # person: smp_mihon_lili

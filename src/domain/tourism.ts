@@ -74,7 +74,7 @@ export function getTourismAvailability(
     return { available: false, reason: t("観光地が見つかりません。") };
   if (state.activeScene)
     return { available: false, reason: t("途中の交流を終えてから訪ねられます。") };
-  if (state.activeDate || state.activeEpilogue)
+  if (state.activeDate)
     return {
       available: false,
       reason: t("途中の恋愛会話を終えてから訪ねられます。"),
@@ -433,7 +433,7 @@ export function validateTourismState(state: GameState): void {
   const active = state.activeTourism;
   if (!active) return;
   const landmark = landmarks.find((item) => item.id === active.landmarkId);
-  if (!landmark || landmark.cityId !== state.currentCityId || state.activeDate || state.activeEpilogue)
+  if (!landmark || landmark.cityId !== state.currentCityId || state.activeDate)
     throw new Error("観光の進行状態を確認できません。");
   const episode = episodes.find(
     (item) => item.landmarkId === active.landmarkId,

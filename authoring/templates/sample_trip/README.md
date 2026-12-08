@@ -36,7 +36,7 @@
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・観光地のクイズの場面・都市フィナーレのクイズの場面（フィナーレのエピソードの `scene:`。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
-| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい） | `Unknown scene knot: smp_mihon_epilogue` |
+| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい） | `Unknown scene knot: smp_mihon_epilogue` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
 | `cities/mihon/photos/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
@@ -91,15 +91,15 @@
 - デートの前（`at: date`、昼だけ）：ベンチを塗る男の人（英語の3択。手伝うと少しお金を得る）。露店（`at: place`）は「また今度」の後、デートやフィナーレの前にもう一度出ます。
 - 移動（`at: trip rental_bicycle from mihon_hotel`）：宿から初めて貸し自転車で出るとき、宿を出る前に（借りた後、先にほかの場所から乗ったときは、もう出ない）。
 - 宿（`at: hotel mihon_hotel`）：鐘を聞いた日の眠る前（`-1`）と、時計塔へまだ行っていない朝（`+1`）。
-- エピローグの前（`at: epilogue mihon`）：デートで「もう少し持っていたい」と答えたしおりを、街を出る前に渡すか（`-2`。設計の「街を出る前の砂時計」を見本のしおりで書いたもの）と、露店のリリの見送り（`-1`）。
-- 都市の終わり（`cities/mihon/smp_mihon_city_end.ink`。設計 3.9 の (d)）：フィナーレの前の砂糖菓子（`# on_done: money -20`）、結果の後の広場（「今日は、ここまでにしよう」の `then: epilogue`）、「もう少し、歩こう」を選んだ人の受け皿の翌朝（宿の `+2`、`then: epilogue`）。この都市は `then: epilogue` を書いたので、ゲームは自分ではエピローグを始めず、「エピローグへ」も出しません。
+- エピローグの前（`at: scene smp_mihon_epilogue`）：デートで「もう少し持っていたい」と答えたしおりを、街を出る前に渡すか（`-2`。設計の「街を出る前の砂時計」を見本のしおりで書いたもの）と、露店のリリの見送り（`-1`）。
+- 都市の終わり（`cities/mihon/smp_mihon_city_end.ink`。設計 3.9 の (d)）：フィナーレの前の砂糖菓子（`# on_done: money -20`）、フィナーレの後の広場（「今日は、ここまでにしよう」の `then: smp_mihon_epilogue`）、「もう少し、歩こう」を選んだ人の受け皿の翌朝（宿の `+2`、`then: smp_mihon_epilogue`）。見本の街のフィナーレの場面は頭に `then:` を書かないので、フィナーレの後は街歩きに戻り、エピローグはこの2つの `then:` から開きます（ほかの旅行編は、フィナーレの場面の頭の `# then:` ですぐに開きます。2026-12-09）。
 
 - ファイル：`cities/mihon/smp_mihon_city_end.ink`
 - 項目のID：`smp_mihon_date_bench_painter`、`smp_mihon_hotel_bell_night`、`smp_mihon_hotel_morning`（場所のファイルからは、その knot と、その ID を書いた行を消す。エピローグの前の2つの場面は「道中交流・会話と品物」の、移動の場面は「乗り物（貸し自転車）」の項目のIDにあり、それぞれの部分と一緒に外れる）
 
 ### 会話の手がかりと時点のクイズの場面
 
-会話で聞いたことを手がかり帳に記録し、街を出る前の時点（エピローグの時点）に置いたクイズの場面の、推理の証拠にする例です（2026-11-18。2026-12-08 の docs/17 段階2c-1 から、クイズは場面（`# scene`）の中に書きます）。時計塔の鐘の会話で「下から見上げておく」を選ぶと、トーマが乗合馬車の合図を話し、選択肢の札 `# clue:` で手がかり「夕方の鐘の合図」が手がかり帳に入ります（画面の上に「手がかり帳に…を記録しました」と短く出ます）。その手がかりを持っていると、エピローグの前（`# at: epilogue mihon`、`# priority: -3`、`# when: clue …`）に、時計塔の下の架空の停留所で、切符売りのヨナ（`# person: smp_mihon_yona`、最初の台詞の `# introduce:` で名札が紹介になる）とのクイズの場面が始まります。場面の中で問題（`::: quiz`）に答え、推理クイズ（`-> reasoning ->`。資料は `scenes/catalog.json` の `reasoning`）で証拠を選び、場面が終わると、エピローグの時点の次の場面へ続きます。停留所（`tourism/catalog.json` の `mihon_coach_stop`）は推理の手がかりを持つだけの観光地で、地図の出来事も、案内・観察・クイズもありません（`observation: false`、`battle:` なし）。手がかりを拾わずに進む人には、この場面は流れません。
+会話で聞いたことを手がかり帳に記録し、街を出る前の時点（エピローグの時点）に置いたクイズの場面の、推理の証拠にする例です（2026-11-18。2026-12-08 の docs/17 段階2c-1 から、クイズは場面（`# scene`）の中に書きます）。時計塔の鐘の会話で「下から見上げておく」を選ぶと、トーマが乗合馬車の合図を話し、選択肢の札 `# clue:` で手がかり「夕方の鐘の合図」が手がかり帳に入ります（画面の上に「手がかり帳に…を記録しました」と短く出ます）。その手がかりを持っていると、エピローグの前（`# at: scene smp_mihon_epilogue`、`# priority: -3`、`# when: clue …`）に、時計塔の下の架空の停留所で、切符売りのヨナ（`# person: smp_mihon_yona`、最初の台詞の `# introduce:` で名札が紹介になる）とのクイズの場面が始まります。場面の中で問題（`::: quiz`）に答え、推理クイズ（`-> reasoning ->`。資料は `scenes/catalog.json` の `reasoning`）で証拠を選び、場面が終わると、エピローグの前の次の場面へ続きます。停留所（`tourism/catalog.json` の `mihon_coach_stop`）は推理の手がかりを持つだけの観光地で、地図の出来事も、案内・観察・クイズもありません（`observation: false`、`battle:` なし）。手がかりを拾わずに進む人には、この場面は流れません。
 
 - ファイル：`cities/mihon/smp_mihon_coach_stop.ink`
 - 項目のID：`smp_mihon_special_b_coach`、`mihon_coach_stop`、`smp_obs_mihon_coach_bell`、`smp_obs_mihon_coach_timetable`、`smp_obs_mihon_coach_trough`、`smp_mihon_coach_b_q1`、`smp_mihon_coach_b_q2`、`smp_mihon_coach_b_q3`（場所のファイルからは、その ID を書いた行（時計塔の鐘の会話の `# clue:` の札）を消す。鐘の会話は「道中交流・会話と品物」の部分にあり、それだけを外すと手がかりを渡す場面がなくなり、この場面は決して流れないと `content:build` の注意に出ます（止まりません））
@@ -145,7 +145,7 @@
 2. 都市の最初の観光を終えると、デート「三時までの席」を始められる。
 3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cは、初めて訪ねると観光案内のあとに始まる。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件（時計塔の場所のファイルの欄 `::: episode smp_mihon_finale` の `when:`）に、時計塔・朝市・図書室の3つの対決を全部書いている。先に終える観光 `required_episodes:` は書かない）。
 4. 時計塔で都市フィナーレ「時計を動かす日」（5問）。
-5. エピローグを読んで旅が終わる（2都市目はない）。
+5. エピローグを読んで都市をクリアし、旅が終わる（2都市目はない）。
 
 `tests/sample_trip/route.test.ts` が、この流れを実際のゲームの関数で進め、手順ごとに保存と復元を確かめます。
 

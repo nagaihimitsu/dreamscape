@@ -442,7 +442,7 @@ INCLUDE modules.ink
 === gt_jaipur_finale_after_envelope ===
 # scene
 # person: gt_kamla
-# at: epilogue jaipur
+# at: scene gt_jaipur_epilogue
 # priority: -2
 # when: item gt_jaipur_wedding_envelope held
 # on_done: use gt_jaipur_wedding_envelope
@@ -484,7 +484,7 @@ INCLUDE modules.ink
 // 【4】フィナーレの後（+2）：花嫁のいとこに、デリーの動画がばれる
 === gt_jaipur_finale_after_reel ===
 # scene
-# at: epilogue jaipur
+# at: scene gt_jaipur_epilogue
 # priority: -1
 # when: date gt_delhi_date_agrasen_baoli
 # sources: none

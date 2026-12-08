@@ -13,7 +13,7 @@ import { cityReached } from "./round-trip";
 /** The state reloaded as a save would be (the save's checks run). */
 const reloaded = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 /** Free time again: the arrival's moment (when one opened) set aside, as after playing it. */
-const freeTime = (state: GameState): GameState => ({ ...state, activeEpilogue: null, activeScene: null, occasion: null });
+const freeTime = (state: GameState): GameState => ({ ...state, activeScene: null, occasion: null });
 /** Leave for the round trip's other city now, and check the save. */
 function travel(state: GameState): GameState {
   const moved = departToNextCity(state, state.revision);

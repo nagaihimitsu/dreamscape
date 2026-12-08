@@ -153,7 +153,7 @@ INCLUDE modules.ink
 # post: gt_aman
 # images: gt_sns_aman_grandma_chair
 # where: 叔父の家
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 祖母が来て、家の地図が変わりました
 
 = kamla
@@ -296,7 +296,7 @@ INCLUDE modules.ink
 # images: gt_sns_vishal_scale
 # where: 空港のカウンター
 # when: done gt_jaipur_main_city_palace_battle
-# when: epilogue jaipur
+# when: done gt_jaipur_epilogue
 預け荷物、二十三キロちょうど
 
 = sushma
@@ -314,7 +314,7 @@ INCLUDE modules.ink
 # post: gt_aman
 # images: gt_sns_aman_dawn
 # where: 花嫁の家
-# when: epilogue jaipur
+# when: done gt_jaipur_epilogue
 最後まで踊ってたのは、祖母でした
 
 = kamla

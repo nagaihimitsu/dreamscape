@@ -204,7 +204,7 @@ INCLUDE modules.ink
 }
 -> END
 
-// エピローグ。ルクソールのフィナーレ（eg_luxor_temple.ink の ::: episode eg_luxor_finale）の epilogue_story がこの knot を指す。
+// エピローグ。ルクソールのフィナーレの場面（eg_luxor_temple.ink の eg_luxor_finale_battle）の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
 // 題「窯、と聞こえましたが」。フィナーレの後の竜骨の場面（eg_luxor_finale_keel）の続き。夜の宿の屋上。
 // - 竜骨の写しを手帳に挟む。字は「フルン」（窯）。何を焼く窯かは、まだ分からない（読み3はカイロの宿）。
 // - ハーゼムが「金は窯にある！」と騒ぐ。そこへ、サラーハが礼儀正しく現れる。カイロから追ってきていた。「切符は、わたしは寝台で来ました」。
@@ -212,9 +212,11 @@ INCLUDE modules.ink
 // - ラシードは神殿から宿まで歩いて帰ると言い張り、足を痛めた（北行きの寝台の前振り）。
 // - 下り舟を持っていれば、二艘を並べる。終わりは関係の段階で一言変える。旅は続く（カイロのエピローグで旅が終わる）。
 === eg_luxor_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
 # person: eg_hazem
 # person: eg_salah
+# bgm: touching_moments_four
 # background: eg_bg_luxor_hotel
 # speaker: narrator
 その夜の、宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。

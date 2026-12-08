@@ -59,7 +59,6 @@ type FrameWords = { text?: string; mentionOff?: true; localWordIds?: readonly st
 /** The parts of the game state that hold the story scenes' lines. */
 export type SceneFrames = {
   activeScene: { frame: FrameWords } | null;
-  activeEpilogue: { frame: FrameWords } | null;
   activeTourism: { phase: string; frame: FrameWords } | null;
   activeBattle: { phase: string; frame: FrameWords } | null;
   activeDate: { frame: FrameWords } | null;
@@ -68,8 +67,8 @@ export type SceneFrames = {
 };
 
 /**
- * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows (an encounter over the
- * epilogue, the sightseeing guide, the battle's talk, the date last); none outside a story scene, and none while an
+ * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows (a scene, the
+ * sightseeing guide, the battle's talk, the date last); none outside a story scene, and none while an
  * arrival's title card covers its first line.
  */
 export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] {
@@ -80,8 +79,7 @@ export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] 
 export function lineFrameOnScreen(state: SceneFrames | null): FrameWords {
   if (!state) return null;
   return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame)
-    : state.activeEpilogue ? state.activeEpilogue.frame
-      : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
+    : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
         : state.activeBattle ? (state.activeBattle.phase === "dialogue" ? state.activeBattle.frame : null)
           : state.activeDate?.frame ?? null;
 }

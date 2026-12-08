@@ -14,7 +14,7 @@ import { japaneseText } from "./text-language";
  */
 
 const signed = z.number().int().safe();
-export const SCENE_KINDS = ["scene", "guide", "battle", "date", "epilogue"] as const;
+export const SCENE_KINDS = ["scene", "guide", "battle", "date"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
@@ -26,7 +26,7 @@ export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
 /**
  * A moment of `# at:` (2.3). Stage 3: `visit <landmark>`, `visit any` (any landmark of the scene's city) and
  * `place <place>` (the visits of the landmarks at that transport place, and from stage 4 its dates and finale too: the finale's scene from docs/17 stage 2c-3a).
- * Stage 4: `date <date>`, `epilogue <city>`, `depart <city>` (opens only when the city has a next
+ * Stage 4: `date <date>`, `depart <city>` (opens only when the city has a next
  * city), `arrive <city>` (the first city's is the opening), `hotel` (`any`: the scene's city's hotel) or `hotel <place>`,
  * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it) and `ticket <place>` (the ticket counter
  * of an admission there). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
@@ -37,7 +37,6 @@ export const sceneAtSchema = z.union([
   z.object({ visit: id }).strict(),
   z.object({ place: id }).strict(),
   z.object({ date: id }).strict(),
-  z.object({ epilogue: id }).strict(),
   z.object({ depart: id }).strict(),
   z.object({ arrive: id }).strict(),
   z.object({ hotel: id }).strict(),
@@ -60,12 +59,11 @@ export const AFTER_PARTS = ["guide", "observe", "battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /**
- * `# then: move <place> [by <mode>]` / `# then: epilogue` / `# then: <scene>`: where the game goes right after the scene ends
+ * `# then: move <place> [by <mode>]` / `# then: <scene>` (`# then: epilogue` was removed in docs/17 stage 2c-3b: the epilogue is a scene): where the game goes right after the scene ends
  * (stage 3b; docs/17 stage 2b: on to another scene of the city, one without `# at:`, with its own `# at: scene` scenes around it).
  */
 export const sceneThenSchema = z.union([
   z.object({ move: id, by: id.optional() }).strict(),
-  z.object({ epilogue: z.literal(true) }).strict(),
   z.object({ scene: id }).strict(),
 ]);
 export type SceneThen = z.infer<typeof sceneThenSchema>;
@@ -129,7 +127,6 @@ export const sceneMainSchema = z.union([
   z.object({ guide: id }).strict(),
   z.object({ battle: id }).strict(),
   z.object({ date: id }).strict(),
-  z.object({ epilogue: id }).strict(),
 ]);
 export type SceneMain = z.infer<typeof sceneMainSchema>;
 

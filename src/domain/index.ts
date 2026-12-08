@@ -6,5 +6,4 @@ export * from "./tourism";
 
 export * from "./chapter";
 
-export * from "./epilogue";
 export * from "./city-travel";

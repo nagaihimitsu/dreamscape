@@ -389,7 +389,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     ...dates.map((date) => date.id),
     ...battles.map((battle) => battle.id),
     ...tourism.landmarks.map((landmark) => landmark.id),
-    ...journey.episodes.filter((episode) => episode.epilogueStoryId).map((episode) => episode.id),
   ]);
   const characterImages = validateCharacters(publicFiles, characters, {
     cities,
@@ -589,6 +588,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // The texts of each story's cond("…") (scene-conditions.ts), checked once the scenes' cities are known.
   const storyConditionTexts: Record<string, string[]> = {};
   let routes = 0;
+  /** The contexts the cities' epilogues were walked with (8 each: every romance stage, before and after 交際開始). */
+  let epilogueScenarios = 0;
   /** The routes walked for each date, by date ID (their sum is routes). */
   const dateRoutes: Record<string, number> = {};
   /** A place file's date: the distinct variable sets it was walked with (only the variables its file reads). */
@@ -603,9 +604,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       ? [{ address: landmark.guideStoryId, main: { guide: landmark.id }, cityId: landmark.cityId, title: landmark.nameJa, kind: "guide" as const }] : []),
     ...battles.map((battle) => ({ address: battle.storyId, main: { battle: battle.id }, cityId: earlyBattleCity(battle.id), title: battle.titleJa, kind: "battle" as const })),
     ...dates.map((date) => ({ address: date.storyId, main: { date: date.id }, cityId: date.chapterId, title: date.titleJa, kind: "date" as const })),
-    ...journey.episodes.flatMap((episode) => episode.epilogueStoryId
-      ? [{ address: episode.epilogueStoryId, main: { epilogue: episode.cityId }, cityId: episode.cityId,
-        title: cities.find((city) => city.id === episode.cityId)?.nameJa ?? episode.cityId, kind: "epilogue" as const }] : []),
   ];
   // A main part is a knot of a scenario, named by the knot's name (docs/16 stage 4c-3; a story of one scene in its own
   // file was removed in 4c-5): no stitch, and a knot some scenario of cities/<city>/ or journey.ink has.
@@ -831,8 +829,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`A place file's date writes its choices with # profile: (and # memory:, # rel:) instead of # effect: (A14): ${label}`);
     // B4: a production journey's scene (`# scene`) says where its facts come from, or that it states none. A scene with a quiz or a
     // reasoning quiz (docs/17 stage 2c-1) is not asked, as a battle was not: its questions' sources (the data file's sources, by
-    // question ID) and its clues' carry its facts.
-    if (scene.kind === "scene" && !scene.quiz?.length && !scene.reasoning && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
+    // question ID) and its clues' carry its facts. A city's epilogue (its scene with # on_done: clear; docs/17 stage 2c-3b) is not
+    // asked yet, as the epilogue was not before it became a scene (its sources are to be looked at: docs/17).
+    if (scene.kind === "scene" && !scene.quiz?.length && !scene.reasoning && !scene.done.clear && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
         scene.sources !== "none" && !sceneData.scenes.some((item) => item.id === scene.id && item.sources))
       throw new Error(`A scene of a journey needs its sources: ${label} has neither # sources: none nor sources in scenes/catalog.json (B4)`);
     if (sceneData.scenes.some((item) => item.id === scene.id && item.sources) && scene.sources === "none")
@@ -863,15 +862,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   }
   // The clues a scene gives (# clue:, # on_done: clue; 2026-11-18), heard in conversation rather than found in an observation.
   const heardClues = sceneGivenClues(taggedScenes);
-  // A21: an epilogue the game starts by itself takes no # on_done: that spends. An epilogue its city starts by a
-  // then: epilogue may (the then: keeps it back and greys when it cannot be paid): such a city is read from every scene, as the
-  // game reads them (isAuthoredEpilogueCity; 3.9 (d)).
-  const authoredEpilogueCities = new Set(taggedScenes.filter((scene) => (scene.then && "epilogue" in scene.then) ||
-    scene.options.some((option) => option.then && "epilogue" in option.then)).map((scene) => scene.cityId));
-  for (const scene of taggedScenes)
-    if (scene.kind === "epilogue" && !authoredEpilogueCities.has(scene.cityId) && (scene.done.money ?? 0) < 0)
-      throw new Error(`An epilogue the game starts by itself takes no # on_done: that spends money (it cannot be refused; A21; ` +
-        `an epilogue its city starts by a then: epilogue may): ${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`);
   for (const item of sceneData.scenes) if (!taggedScenes.some((scene) => scene.id === item.id))
     throw new Error(`scenes/catalog.json names no scene of a place file: ${item.id}`);
   // A25: one source per item (the place scenes' # on_done: item).
@@ -918,7 +908,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   sceneNotes.push(...uniqueNotes(momentWarnings(scenesByCity(placeEntries, journeyCityIds), { landmarksAt: (placeId) => [...new Set(landmarksAtPlace(placeId))],
     datesAt: (placeId) => datesAtPlace(placeId).map((event) => event.id),
     finaleAt: (placeId) => journey.episodes.find((episode) => episode.kind === "city_finale" && finalesAtPlace(placeId).some((event) => event.id === episode.id))?.cityId,
-    finaleScene: (sceneId) => journey.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === sceneId) })));
+    finaleScene: (sceneId) => journey.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === sceneId),
+    clearScene: (sceneId) => placeEntries.some((scene) => scene.id === sceneId && scene.done.clear) })));
   // The order of each landmark's main parts (3.9 (b)): each part it has, once.
   for (const landmark of tourism.landmarks) {
     const problem = landmarkOrderError(landmark);
@@ -966,9 +957,12 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       continue;
     }
     if (scene.kind === "guide") walkedGuides.add(scene.story.knot!);
-    const contexts = scene.kind === "epilogue"
+    // A city's epilogue (its scene that clears the city, `# on_done: clear`; docs/17 stage 2c-3b) is walked at every
+    // romance stage, before and after 交際開始 (it looks back on the relationship as it is).
+    const contexts = scene.done.clear
       ? [1, 2, 3, 4].flatMap((stage) => [false, true].map((ending) => ({ romance_stage: stage, ending_reached: ending })))
       : [{ romance_stage: 1, ending_reached: false }];
+    if (scene.done.clear) epilogueScenarios += contexts.length;
     // A scene's quiz and reasoning quiz (docs/17 stage 2): its calls are answered as the game answers them (every path asks its
     // quiz blocks 1..n once each, in order, and meets the reasoning stop after quiz(roundIndex); A16).
     const calls = scene.quiz || scene.reasoning ? { battle: { quizzes: scene.quiz?.length ?? 0,
@@ -1368,6 +1362,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // What each main event's parts pay when first finished (their # on_done: money -X), for the money warning (unified design 3.3).
   const mainPayments = mainPaymentsOf(generatedScenes.scenes, { episodes: journey.episodes, landmarks: tourism.landmarks });
   // Check 9 (stage 2b): every city has a way to clear it; its warnings name probable dead ends (progression-check.ts).
+  // The scenes that clear their city (`# on_done: clear`, a `# clear` choice; docs/17 stages 2b, 2c-3b).
+  const clearScenes = generatedScenes.scenes.filter((scene) => scene.done.clear || scene.options.some((option) => option.clear));
   const progressionContent: ProgressionContent = {
     // Money is checked at the tightest difficulty (2026-11-19): its budget still covers the main story at the cheapest.
     budgetPercent: Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent)),
@@ -1379,11 +1375,13 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     travel: travels.map(({ city: current, travel, settings }) => ({ cityId: current.id, hotelPlaceId: settings.hotelPlaceId, initialBudget: settings.initialBudget,
       events: travel.events, routes: travel.routes, tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
     tours: tourFiles.map(({ tour }) => tourProgression(tour)), mainPayments,
-    // The scenes whose then: epilogue starts their city's epilogue (3.9 (d)): at their visits, or a quiz scene's head (a landmark's or
-    // the finale's: docs/17 stages 2c-2, 2c-3a).
-    // (A journey's scene takes no then:, so each of these has its city.)
-    epilogueStarters: scenesByCity(generatedScenes.scenes, journeyCityIds).filter((scene) => (scene.then && "epilogue" in scene.then) ||
-      scene.options.some((option) => option.then && "epilogue" in option.then)).map((scene) => {
+    // The scenes that clear their city (docs/17 stage 2c-3b: the epilogue's `# on_done: clear`, a `# clear` choice), and the ones whose
+    // `# then:` (head or choice) goes on to such a scene (the finale's scene to its epilogue): at their visits, or a quiz scene's head
+    // (a landmark's or the finale's: docs/17 stages 2c-2, 2c-3a). (A journey's scene takes no then: or clear, so each has its city.)
+    clearSceneIds: clearScenes.map((scene) => scene.id),
+    clearStarters: scenesByCity(generatedScenes.scenes, journeyCityIds).filter((scene) => clearScenes.includes(scene) ||
+      [scene.then, ...scene.options.map((option) => option.then)].some((then) => !!then && "scene" in then && clearScenes.some((item) => item.id === then.scene)))
+      .map((scene) => {
       const cityTravel = travels.find(({ city: item }) => item.id === scene.cityId);
       // Stage 4: a moment that comes whenever the player rests, travels or enters, by its real opening rule (2.3, 4.2): the hotel's
       // on every rest; a trip's only on a route of its mode between two places it names; a ticket counter's only with an admission there.
@@ -1406,6 +1404,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
           ("place" in moment && finalesAtPlace(moment.place).length)) ? { atFinale: true } : {}),
         ...(scene.at.some((moment) => "arrive" in moment) ? { atArrival: true } : {}),
         ...(scene.at.some(comesAgain) ? { anytime: true } : {}),
+        // A scene the map starts (docs/17 stage 2b; no # at:, a map event of its ID): as the city is played.
+        ...(!scene.at.length && !tourism.landmarks.some((landmark) => landmark.sceneId === scene.id) &&
+          cityTravel?.travel.events.some((event) => event.id === scene.id) ? { anytime: true } : {}),
         ...(scene.when ? { when: scene.when } : {}) };
     }),
     // The scenes' items (stage 3 tags): what they give, give away or use (the item design §2.5 7–9); and the clues they record.
@@ -1480,17 +1481,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
         // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
         sceneIds: taggedScenes.filter((scene) => scene.kind === "scene" && !scene.at.length && scene.cityId === current.id).map((scene) => scene.id) });
-  }
-  let epilogueScenarios = 0;
-  for (const episode of journey.episodes) {
-    if (!episode.epilogueStoryId) continue;
-    const compiled = stories[fileOf(episode.epilogueStoryId)];
-    if (!compiled)
-      throw new Error(`Unknown epilogue story: ${episode.epilogueStoryId}`);
-    // A place file's epilogue knot was walked as a scene above (8 contexts).
-    if (!placeEntries.some((scene) => scene.kind === "epilogue" && scene.story.knot === episode.epilogueStoryId))
-      throw new Error(`Unknown epilogue knot: ${episode.epilogueStoryId} (give it the head tag # scene: epilogue)`);
-    epilogueScenarios += 8;
   }
   expressionValidator.finish();
   reactionValidator.finish();

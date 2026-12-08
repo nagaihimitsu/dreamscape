@@ -42,7 +42,7 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
     const actions = listPlayerActions(state);
     const first = (...kinds: PlayerAction["kind"][]) => kinds.map((kind) => actions.find((action) => action.kind === kind)).find(Boolean);
     const action = first("guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
-      "scene_next", "battle_leave", "epilogue_choose", "epilogue_next");
+      "scene_next", "battle_leave");
     expect(action, `no action to go on with: ${actions.map((item) => item.kind).join(", ")}`).toBeDefined();
     state = act(state, action!);
   }
@@ -64,7 +64,7 @@ function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): Game
   state = playUntil(state, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
   const choice = state.activeScene!.frame.choices.find((item) => item.optionId === option)!;
   return playUntil(act(state, { kind: "scene_choose", index: choice.index }),
-    (current) => !current.occasion && !current.activeEpilogue && !current.activeScene);
+    (current) => !current.occasion && !current.activeScene);
 }
 
 describe("tour offers and booking (tour stage 2a)", () => {
@@ -218,18 +218,18 @@ describe("the tour day (tour stage 2a)", () => {
     expect(started.occasion?.eventId).toBe(testTour.eventId);
   });
 
-  it("does not run a then: of the hotel's scenes on the booked morning (A20) and refuses both then: forms during the tour", () => {
+  it("does not run a then: of the hotel's scenes on the booked morning (A20) and refuses both then: forms (a move, a scene) during the tour", () => {
     install({ required: false });
-    // The city cleared without the tour, its epilogue still to come: the last morning's scene (+2, then: epilogue) waits for the night.
+    // The finale played without the tour, its epilogue still to come: the last morning's scene (+2, then: the epilogue) waits for the night.
     const state = clearWithoutTour("stay");
-    expect(state.completedCityIds).toContain(testTour.cityId);
+    expect(state.completedCityIds).not.toContain(testTour.cityId);
     // At the clock tower after the finale: the website sells it (the desk is at the hotel).
     const morning = rest(book(state, "web"));
     expect(morning.activeScene?.sceneId).toBe("smp_mihon_last_morning");
-    expect(planThen(morning, { epilogue: true }, "smp_mihon_last_morning")).toEqual({ ok: "still" });
+    expect(planThen(morning, { scene: "smp_mihon_epilogue" }, "smp_mihon_last_morning")).toEqual({ ok: "still" });
     const toured = playUntil(morning, (current) => current.tour?.status === "running");
-    expect(toured.activeEpilogue).toBeNull();
-    expect(planThen(toured, { epilogue: true }, "x")).toEqual({ ok: false, reason: "ツアーの途中ではエピローグに進めません。" });
+    expect(toured.activeScene?.sceneId).not.toBe("smp_mihon_epilogue");
+    expect(planThen(toured, { scene: "smp_mihon_epilogue" }, "x")).toEqual({ ok: false, reason: "ツアーの途中では、ほかの場面へ続けられません。" });
     expect(planThen(toured, { move: testTour.hotelPlaceId }, "x")).toEqual({ ok: false, reason: "ツアーの途中では移動できません。" });
   });
 
@@ -264,7 +264,7 @@ describe("the departure waits for a booked or running tour (tour stage 2a)", () 
   it("a journey that moves on after the epilogue waits in free time and departs in the action that ends the tour", () => {
     install({ required: false, nextCity: true, cityTransition: "after_epilogue" });
     const waiting = clearedWithBooking();
-    expect(waiting.viewedEpilogueCityIds).toContain(testTour.cityId);
+    expect(waiting.completedCityIds).toContain(testTour.cityId);
     expect(waiting.currentCityId).toBe(testTour.cityId);
     expect(canDepart(waiting)).toBe(false);
     const morning = rest(waiting);

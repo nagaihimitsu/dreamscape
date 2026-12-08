@@ -24,7 +24,7 @@ import { clueImageAssetId, observationPhotoIds } from "../content/tourism-schema
 export function clueBookOffered(game: GameState | null): boolean {
   // A scene's reasoning quiz (docs/17 stage 2): its case file, from its stop on.
   if (game?.activeScene) return !!game.activeScene.reasoning;
-  if (!game || game.activeEpilogue) return false;
+  if (!game) return false;
   const battle = game.activeBattle ? getActiveBattleContent(game.activeBattle).battle : undefined;
   const landmarkId = game.activeTourism?.landmarkId ?? battle?.landmarkId;
   if (!landmarks.some((landmark) => landmark.id === landmarkId) && battle?.scope !== "city_finale") return false;
@@ -86,7 +86,6 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
     ? activeBattleContent.quiz.questions[game.activeBattle.roundIndex]?.sources : undefined;
   const scenePhoto = !game ? undefined
     : encounter ? encounter.image ?? encounter.backdrop?.asset
-    : game.activeEpilogue ? undefined
     : game.activeTourism ? (game.activeTourism.phase === "guide" ? landmarkPhoto(game.activeTourism.landmarkId) : undefined)
     : game.activeBattle && currentBattle
       ? landmarkPhoto(currentBattle.landmarkId) ?? backdropPhoto(battleBackgroundId(game.activeBattle, currentBattle))
@@ -96,7 +95,6 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // A battle's quiz, reasoning and result keep its last line's (battleBackgroundId), so the plate stays where the story is.
   const sceneBackgroundId = !game || packing ? undefined
     : encounter ? (encounter.image ? undefined : encounter.active.frame.background)
-    : game.activeEpilogue ? game.activeEpilogue.frame.background
     : game.activeTourism ? (landmarkPhoto(game.activeTourism.landmarkId) ? undefined : game.activeTourism.frame?.background)
     : game.activeBattle && currentBattle
       ? (landmarkPhoto(currentBattle.landmarkId) ? undefined : battleBackgroundId(game.activeBattle, currentBattle))

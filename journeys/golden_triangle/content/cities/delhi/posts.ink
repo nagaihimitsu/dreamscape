@@ -29,7 +29,7 @@ INCLUDE modules.ink
 
 = kamla_after
 # timing: later
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 # speaker: gt_kamla
 五行、全部回ったかい。
 # speaker: heroine
@@ -243,7 +243,7 @@ INCLUDE modules.ink
 # images: gt_sns_kamla_last_boxes
 # where: 路地の家
 # when: day >= 2
-# until: epilogue delhi
+# until: done gt_delhi_epilogue
 # likes: gt_roohi if met gt_roohi
 段ボール、あと三つ。
 
@@ -384,7 +384,7 @@ INCLUDE modules.ink
 # post: gt_aman
 # images: gt_sns_aman_invitations
 # where: 祖母の家
-# when: epilogue delhi
+# when: done gt_delhi_epilogue
 招待状、残り二百枚
 
 = kamla

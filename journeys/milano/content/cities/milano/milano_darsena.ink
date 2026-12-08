@@ -57,7 +57,6 @@ when: episode milano_last_supper_episode
 when: episode milano_castello_episode
 when: done milano_brera_c01
 when: done milano_la_scala_b01
-epilogue_story: milano_epilogue
 title: この十秒を誰に渡す
 description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
 clear_title: ミラノ 都市クリア
@@ -68,7 +67,7 @@ clear_description: 放送は終わった。水辺を離れる時間は、まだ�
 === milano_city_boss_01 ===
 # scene
 # title: この十秒を誰に渡す
-# then: epilogue
+# then: milano_epilogue
 # person: milano_livio
 # background: milano_darsena_finale
 # speaker: narrator
@@ -452,9 +451,11 @@ description: ダルセナの通りの標識の前で、彼女が自分の言葉�
 水に映った空が、風で少しだけ揺れて、また元に戻った。
 -> END
 
-// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。放送の後のダルセナ。
+// エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。放送の後のダルセナ。
 === milano_epilogue ===
-# scene: epilogue
+# scene
+# on_done: clear
+# bgm: touching_moments_four
 # background: milano_darsena_finale
 # speaker: narrator
 放送が終わったダルセナで、彼女は左の掌を開いた。さっきの網目はもう消えている。

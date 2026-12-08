@@ -2,10 +2,9 @@
 // only) played from the title to the city epilogue with the game's real Ink
 // and domain functions, the way the map screen starts each scene: tourism
 // guide → normal battle → date → (optional) encounters and special battles
-// B/C → city finale → the epilogue's moment (its reasoning quiz placed there, 2026-11-18) → epilogue. Every step is restored from JSON and checked
+// B/C → city finale → the epilogue's moment (its reasoning quiz placed there, 2026-11-18) → epilogue (a scene that clears the city). Every step is restored from JSON and checked
 // with validateGameState; the normal battle is repeated the ways a reload or a re-clear repeats it.
 import { chooseTourismGuide } from "../../src/domain/tourism";
-import { chooseCityEpilogue } from "../../src/domain/epilogue";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getJourney } from "../../src/content/journeys";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
@@ -16,7 +15,6 @@ import {
 } from "../../src/domain/scene";
 import { answerSceneQuiz, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "../../src/domain/scene-quiz";
 import { frameCall } from "../../src/story/runtime";
-import { advanceCityEpilogue } from "../../src/domain/epilogue";
 import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
 import { advanceTourismGuide, discoverClue } from "../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
@@ -89,10 +87,12 @@ function playBattle(state: GameState, untilLastSave = false): GameState {
 }
 
 /** Play the active encounter and the ones that follow in the same moment, choosing `optionIds` in turn. */
-function playScene(state: GameState, ...optionIds: string[]): GameState {
+const playScene = (state: GameState, ...optionIds: string[]): GameState => playSceneUntil(state, undefined, ...optionIds);
+/** The same, stopping when the scene `stopAt` is on screen (at its first line). */
+function playSceneUntil(state: GameState, stopAt: string | undefined, ...optionIds: string[]): GameState {
   let s = state;
   const choices = [...optionIds];
-  for (let step = 0; s.activeScene; step++) {
+  for (let step = 0; s.activeScene && s.activeScene.sceneId !== stopAt; step++) {
     expect(step, "encounter stuck").toBeLessThan(60);
     const active = s.activeScene;
     // A scene's quiz and reasoning quiz (docs/17 stage 2): the right answers; the claim pressed once (B), then the right evidence.
@@ -245,16 +245,15 @@ describe("sample journey route", () => {
     const beforeFinale = s.travelBudget;
     s = begin(s, FINALE);
     expect(s.activeScene?.sceneId).toBe("smp_mihon_finale_sweets");
-    s = playScene(s);
+    // The sweets, the finale's own scene (its quiz and reasoning-free questions) and on to the square after it.
+    s = playSceneUntil(s, "smp_mihon_after_finale");
     expect(s.travelBudget).toBe(beforeFinale - 20);
-    expect(s.activeBattle?.battleId).toBe("smp_mihon_finale_battle");
-    s = playBattle(s);
-    // The city writes then: epilogue (3.9 (d)): the result offers no 「エピローグへ」; leaving it, the square after the finale.
-    s = act(s, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(s.completedCityIds).toEqual([CITY]);
+    expect(s.battleRecords.some((record) => record.battleId === "smp_mihon_finale_battle")).toBe(true);
+    // The square after the finale: the city is cleared only when its epilogue ends (its # on_done: clear).
+    expect(s.completedCityIds).toEqual([]);
     expect(s.activeScene?.sceneId).toBe("smp_mihon_after_finale");
 
-    // A normal save of the cleared city resumes as it was (same save version).
+    // A normal save of the city after its finale resumes as it was (same save version).
     const storage = journeyStorage(new MemoryStorage(), JOURNEY);
     expect(saveGame(storage, s).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: s });
@@ -263,19 +262,20 @@ describe("sample journey route", () => {
     // 「下から見上げておく」 recorded the coach stop's clue (# clue:), so the quiz scene placed at the moment runs (-3; its
     // # when: clue …; docs/17 stage 2c-1), then Lili's farewell (-1), then the epilogue.
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_coach_bell");
-    s = playScene(s, "to_epilogue", "ask_which_three");
-    expect(s.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"], at: "main:epilogue" });
+    s = playSceneUntil(s, "smp_mihon_epilogue", "to_epilogue", "ask_which_three");
+    expect(s.occasion).toMatchObject({ kind: "scene", started: ["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"], at: "main:scene" });
     expect(s.doneSceneIds).toEqual(expect.arrayContaining(["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"]));
-    expect(s.activeEpilogue).not.toBeNull();
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_epilogue");
     // The epilogue's choice (stage 3a): waving back is affection +1, applied once.
     const affection = s.affection;
-    for (let step = 0; s.activeEpilogue; step++) {
+    for (let step = 0; s.activeScene; step++) {
       expect(step, "epilogue stuck").toBeLessThan(60);
-      const choice = s.activeEpilogue.frame.choices[0];
-      s = act(s, (current) => choice ? chooseCityEpilogue(current, choice.index, current.revision) : advanceCityEpilogue(current, current.revision));
+      const choice = s.activeScene.frame.choices[0];
+      s = act(s, (current) => choice ? chooseScene(current, choice.index, current.revision)
+        : continueAfterScene(current, sceneCanFinish(current) ? finishScene(current, current.revision) : advanceScene(current, current.revision), () => 0));
     }
     expect(s.affection).toBe(affection + 1);
-    expect(s.viewedEpilogueCityIds).toEqual([CITY]);
+    expect(s.completedCityIds).toEqual([CITY]);
     expect(s.currentCityId).toBe(CITY);
   });
 });

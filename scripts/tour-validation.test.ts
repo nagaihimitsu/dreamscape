@@ -113,9 +113,9 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     ["a then: in a hotel scene after the night", (input) => ({ ...input, scenes: [{ id: "tst_morning", cityId: "tst_city", at: [{ hotel: "any" }], priority: 1,
       then: { move: "tst_square" }, options: [] }] }), "Then: on a booked tour's morning: the hotel scene tst_morning"],
     ["a then: at the visit of a tour's event step", (input) => ({ ...input, scenes: [{ id: "tst_fort_talk", cityId: "tst_city", at: [{ visit: "tst_fort_lm" }], priority: -1,
-      options: [{ id: "go", knot: "tst_fort_talk", then: { epilogue: true } }] }] }), "Then: during a tour: the scene tst_fort_talk"],
+      options: [{ id: "go", knot: "tst_fort_talk", then: { scene: "tst_epilogue" } }] }] }), "Then: during a tour: the scene tst_fort_talk"],
     ["a then: on a tour event's landmark quiz scene", (input) => ({ ...input, scenes: [{ id: "tst_fort_quiz", cityId: "tst_city", at: [],
-      then: { epilogue: true }, options: [] }] }), "Then: during a tour: the scene tst_fort_quiz"],
+      then: { scene: "tst_epilogue" }, options: [] }] }), "Then: during a tour: the scene tst_fort_quiz"],
   ])("warns about %s", (_label, change, message) => {
     const input = typeof change === "function" ? change(content()) : content(change);
     expect(notes(input).some((note) => note.includes(message)), notes(input).join("\n")).toBe(true);
@@ -131,7 +131,7 @@ describe("tour checks of content:build (tour stage 2a)", () => {
 
   it("does not warn about a hotel scene before the night or a then: of a city without a tour", () => {
     const scenes = [{ id: "tst_evening", cityId: "tst_city", at: [{ hotel: "any" }], priority: -1, then: { move: "tst_square" }, options: [] },
-      { id: "tst_other", cityId: "other_city", at: [{ hotel: "any" }], priority: 1, then: { epilogue: true as const }, options: [] }];
+      { id: "tst_other", cityId: "other_city", at: [{ hotel: "any" }], priority: 1, then: { scene: "tst_epilogue" }, options: [] }];
     expect(notes(content([tour()], { scenes }))).toEqual([]);
   });
 });

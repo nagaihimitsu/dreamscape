@@ -5,13 +5,11 @@ import { describe, expect, it } from "vitest";
 import { episodes, landmarks, scenes } from "../content";
 import { defaultJourneyId, journeys } from "../content/journeys";
 import {
-  cityStart, clearCity, completedCity, correctAnswer, departFromClearedCity, newJourney, openEpilogueScene, openLandmarkScene, readEpilogue, wrongAnswer,
+  cityFinaleResult, cityStart, clearCity, departFromClearedCity, newJourney, openEpilogueScene, openLandmarkScene, readEpilogue, wrongAnswer,
   type AnswerPicker,
 } from "../dev/scenario-builders";
-import { getActiveBattleContent, getBattleOutcome } from "./battle";
-import { battleCityId, landmarkScene } from "./chapter";
+import { landmarkScene } from "./chapter";
 import { isJourneyComplete } from "./city-travel";
-import { isAuthoredEpilogueCity } from "./epilogue";
 import { openOccasion } from "./occasion";
 import { activeSceneEntry } from "./scene";
 import { isRoundTripDestination } from "./round-trip";
@@ -88,76 +86,35 @@ describe("the actions a player can take now", () => {
     expect(kinds(listPlayerActions(state))).toContain("scene_evidence_submit");
   });
 
-  /** Each finale's result screen on the way through the journey, every city in turn (answers by `answer`). */
-  function everyBattleResult(journeyId: string, answer: AnswerPicker): GameState[] {
-    const results: GameState[] = [];
+  /** Every city of the journey cleared in turn (its finale's answers by `answer`; its epilogue read): the last city's state. */
+  function clearEveryCity(journeyId: string, answer: AnswerPicker): GameState {
     const cities = playable.find((journey) => journey.id === journeyId)!.cities;
     let state = cityStart(cities[0].id);
     for (const [index, city] of cities.entries()) {
       // A round trip's city (行き来できる都市) is cleared on the way through its hub (エジプト編's Luxor, in Cairo's clear).
       if (state.completedCityIds.includes(city.id)) continue;
       expect(state.currentCityId).toBe(city.id);
-      const cleared = clearCity(state, { answer, onResult: (result) => results.push(result) });
+      const cleared = clearCity(state, { answer });
       const next = cities[index + 1];
       state = next && !cleared.completedCityIds.includes(next.id) ? departFromClearedCity(cleared) : cleared;
     }
-    return results;
-  }
-  /** Every finale of the journey has a result (a landmark's quiz is a scene: docs/17 stage 2c-2), and each result a way out. */
-  function expectWaysOut(journeyId: string, transition: string, results: GameState[]) {
-    const cityIds = playable.find((journey) => journey.id === journeyId)!.cities.map((city) => city.id);
-    const battleIds = episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId);
-    expect(new Set(results.map((result) => result.activeBattle!.battleId)), "every finale").toEqual(new Set(battleIds));
-    for (const result of results) {
-      const { battle } = getActiveBattleContent(result.activeBattle!);
-      const actions = kinds(listPlayerActions(result));
-      if (battle.scope === "city_finale" && isAuthoredEpilogueCity(battleCityId(battle.id) ?? "")) {
-        // A city whose author starts its epilogue (then: epilogue; the sample's 3.9 (d)): free time, no 「エピローグへ」.
-        expect(actions, battle.id).toEqual(expect.arrayContaining(["battle_leave"]));
-        expect(actions, battle.id).not.toContain("battle_epilogue");
-      } else if (battle.scope === "city_finale") {
-        expect(actions, battle.id).toContain("battle_epilogue");
-        expect(actions.includes("battle_leave"), battle.id).toBe(transition !== "after_epilogue");
-      } else {
-        expect(actions, battle.id).toContain("battle_leave");
-        expect(actions, battle.id).not.toContain("battle_epilogue");
-      }
-      // Each way out closes the result screen (to free time, the battle's place, or the epilogue's moment, whose first turn
-      // may be a reasoning quiz its author placed before the epilogue: Egypt's bakery, # at: epilogue cairo).
-      for (const kind of ["battle_leave", "battle_epilogue"] as const) {
-        if (!actions.includes(kind)) continue;
-        const after = apply(result, { kind });
-        expect(after.activeBattle?.runId, `${battle.id}: ${kind}`).not.toBe(result.activeBattle!.runId);
-        if (kind === "battle_epilogue") expect(!!after.activeEpilogue || after.occasion?.kind === "epilogue", `${battle.id}: ${kind}`).toBe(true);
-        else expect(after.activeBattle, `${battle.id}: ${kind}`).toBeNull();
-      }
-    }
+    return state;
   }
   const transitions = playable.map((journey) => [journey.id, journey.cityTransition ?? "manual"]);
-  it.each(transitions)("%s: every battle's result has a way out: free time after each battle but a finale whatever the city transition (%s), and a finale its epilogue (free time too unless the journey moves on after it)", (journeyId, transition) => {
-    expectWaysOut(journeyId, transition, everyBattleResult(journeyId, correctAnswer));
-  });
 
-  // docs/04: 「失敗しても各対決の完了は記録され、旅を続けられる」 — a lost finale clears its city too.
-  it.each(transitions)("%s: a battle with every answer wrong (outcome defeat, shown as NICE TRY) still completes, and its result has the same ways out as a win (%s), so the journey goes on", (journeyId, transition) => {
-    const results = everyBattleResult(journeyId, wrongAnswer);
-    expectWaysOut(journeyId, transition, results);
-    const finales = results.filter((result) => getActiveBattleContent(result.activeBattle!).battle.scope === "city_finale");
-    expect(finales).toHaveLength(playable.find((journey) => journey.id === journeyId)!.cities.length);
-    for (const finale of finales) {
-      const active = finale.activeBattle!;
-      const { battle, quiz } = getActiveBattleContent(active);
-      expect(getBattleOutcome(active.score, quiz.questions.length), battle.id).toBe("defeat");
-      expect(finale.completedCityIds, battle.id).toContain(battle.cityId);
-    }
+  // docs/04: 「失敗しても各対決の完了は記録され、旅を続けられる」 — a lost finale (a scene now: it has no result screen) clears its city too.
+  it.each(transitions)("%s: a finale with every answer wrong still clears its city (%s), so the journey goes on", (journeyId) => {
+    const state = clearEveryCity(journeyId, wrongAnswer);
+    for (const city of playable.find((journey) => journey.id === journeyId)!.cities) expect(state.completedCityIds).toContain(city.id);
   });
 
   it.each(playable.map((journey) => journey.id))("%s: the journey ends once its last city is cleared and that city's epilogue is read", (journeyId) => {
     // The city the journey ends in: its last but a round trip's other city (the party comes back from it: エジプト編's Cairo).
     const last = playable.find((journey) => journey.id === journeyId)!.cities.filter((city) => !isRoundTripDestination(city.id)).at(-1)!.id;
-    const cleared = completedCity(last);
-    expect(isJourneyComplete(cleared)).toBe(false);
-    expect(isJourneyComplete(readEpilogue(openEpilogueScene(cleared)))).toBe(true);
+    // The finale played, its epilogue not yet read: the city is cleared at the epilogue's end.
+    const finaleDone = cityFinaleResult(last);
+    expect(isJourneyComplete(finaleDone)).toBe(false);
+    expect(isJourneyComplete(readEpilogue(openEpilogueScene(finaleDone)))).toBe(true);
   });
 
   it("free time offers each available tour offer and, once booked, its cancel instead; neither during a scene (tour stage 2a)", () => {

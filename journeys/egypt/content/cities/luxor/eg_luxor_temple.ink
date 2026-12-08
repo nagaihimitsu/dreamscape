@@ -92,7 +92,6 @@ INCLUDE modules.ink
 kind: city_finale
 when: episode eg_luxor_main_karnak
 when: episode eg_luxor_main_valley_of_kings
-epilogue_story: eg_luxor_epilogue
 scene: eg_luxor_finale_battle
 title: 分かる客
 description: 町の真ん中のルクソール神殿の前の岸。マフムード船長は、神殿の話が分かる客にだけ、舟の話をする。ラシードもハーゼムも、下りの舟を目当てに来ている。
@@ -109,7 +108,7 @@ clear_description: 神さまも、年に一度、舟に乗ってこの神殿へ�
 === eg_luxor_finale_battle ===
 # scene
 # title: 分かる客
-# then: epilogue
+# then: eg_luxor_epilogue
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_temple
 # speaker: narrator
@@ -353,7 +352,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 // どれも正解にしない（持っていれば、告白の場面の一行が変わる）。竜骨の写しは、どの道でも on_done で手に入る。
 === eg_luxor_finale_keel ===
 # scene
-# at: epilogue luxor
+# at: scene eg_luxor_epilogue
 # priority: -1
 # sources: none
 # on_done: item eg_luxor_keel_rubbing

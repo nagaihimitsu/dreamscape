@@ -3,7 +3,6 @@ import { cityContents, dates, getCityContent, scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { sceneChoiceDisplay } from "../../src/domain/scene";
 import { isJourneyComplete } from "../../src/domain/city-travel";
-import { isAuthoredEpilogueCity } from "../../src/domain/epilogue";
 import { dateChoiceDisplay, validateGameState, type GameState } from "../../src/domain/game";
 import { occasionSteps, planThen } from "../../src/domain/occasion";
 import type { Occasion } from "../../src/domain/occasion-state";
@@ -13,7 +12,7 @@ import { screenFor } from "../../src/domain/screen";
 import { DAY_END, DAY_START } from "../../src/domain/travel";
 import { beginTravelEvent, sleepAtHotel } from "../../src/domain/travel-game";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
-import { cityStart, playBattleToResult, sceneCallStep } from "../../src/dev/scenario-builders";
+import { cityEpilogueId, cityStart, playBattleToResult, sceneCallStep } from "../../src/dev/scenario-builders";
 import { rentTransport } from "../../src/domain/transport";
 import { mainScene, runningMainPayment, usableMoney } from "../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
@@ -29,6 +28,9 @@ const EPISODE = "smp_mihon_main_clock_tower";
 const DATE = "smp_mihon_date_tower_square";
 const FINALE = "smp_mihon_finale";
 const PAINTER = "smp_mihon_date_bench_painter";
+/** The city's epilogue: its scene that clears the city (the scenes of `# at: scene` around it are its moment's turns). */
+const EPILOGUE = cityEpilogueId("mihon")!;
+const onEpilogue = (state: GameState) => state.activeScene?.sceneId === EPILOGUE;
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 const undo: (() => void)[] = [];
 afterEach(() => { while (undo.length) undo.pop()!(); });
@@ -39,7 +41,7 @@ function patch<T extends object>(target: T, fields: Partial<T>) {
 }
 const scene = (id: string) => scenes.find((item) => item.id === id)!;
 
-const MAP = ["travel", "wait", "rest", "rent", "depart", "read_epilogue"];
+const MAP = ["travel", "wait", "rest", "rent", "depart"];
 /** Take an action the screen offers (a choice by its option ID when given, else the first that is not the map's), saving and restoring each step, until `done`. */
 function playUntil(initial: GameState, done: (state: GameState) => boolean, prefer: readonly string[] = [], limit = 400): GameState {
   let state = initial;
@@ -51,7 +53,7 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean, pref
     const called = sceneCallStep(state);
     if (called) { state = restore(called); continue; }
     const actions = listPlayerActions(state).filter((item: PlayerAction) => !MAP.includes(item.kind));
-    const frame = state.activeScene?.frame ?? state.activeDate?.frame ?? state.activeEpilogue?.frame;
+    const frame = state.activeScene?.frame ?? state.activeDate?.frame;
     const chosen = actions.find((item) => "index" in item && prefer.includes(frame?.choices.find((choice) => choice.index === item.index)?.optionId ?? ""));
     const action = chosen ?? actions[0];
     if (!action) throw new Error(`no action on the screen ${screenFor(state)}`);
@@ -88,8 +90,8 @@ describe("the order of a stage-4 moment (4.3)", () => {
     expect(keys({ ...base, kind: "hotel", cityId: "mihon", eventId: null, landmarkId: null, parts: ["move", "sleep"], trip: { ...trip, from: TOWER, to: "mihon_hotel" } }))
       .toEqual(["main:move", "smp_mihon_hotel_bell_night", "main:sleep", "smp_mihon_hotel_morning", "smp_mihon_last_morning"]);
     // The epilogue: the coach stop's quiz scene (-3), the bookmark (-2), Lili (-1).
-    expect(keys({ ...base, kind: "epilogue", cityId: "mihon", eventId: null, landmarkId: null, parts: ["epilogue"] }))
-      .toEqual(["smp_mihon_special_b_coach", "smp_mihon_bookmark_before_leaving", "smp_mihon_lili_seeoff", "main:epilogue"]);
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: EPILOGUE, eventId: EPILOGUE, landmarkId: null, parts: ["scene"] }))
+      .toEqual(["smp_mihon_special_b_coach", "smp_mihon_bookmark_before_leaving", "smp_mihon_lili_seeoff", "main:scene"]);
     // A trip before a visit: its scenes at the place it leaves (`from mihon_hotel`), the move, then the visit's own.
     expect(keys({ ...base, kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts: ["move", "guide", "observe", "battle"], trip }))
       .toEqual(["smp_mihon_first_bicycle", "main:move", "smp_mihon_bookmark_stall", "main:guide", "main:observe", "main:battle",
@@ -182,8 +184,8 @@ describe("the hotel's moment and the night (3.6, decision 44)", () => {
 });
 
 describe("the city's end (3.4 H and I, 3.9 (d))", () => {
-  /** The city played from the map to the finale's result screen (the tower, the market's and the library's battles). */
-  function toFinaleResult(prefer: readonly string[] = []): GameState {
+  /** The city played from the map to the scene after the finale (the tower, the market's and the library's quizzes, the finale's scene). */
+  function toAfterFinale(prefer: readonly string[] = []): GameState {
     let state = afterTower(prefer);
     for (const battle of ["smp_mihon_special_b_market", "smp_mihon_special_c_library"]) state = playUntil(depart(at(state, "mihon_hotel", DAY_START), battle), free, prefer);
     const sweetsBudget = state.travelBudget;
@@ -191,53 +193,33 @@ describe("the city's end (3.4 H and I, 3.9 (d))", () => {
     // The sweets (-1): their # on_done: money -20 is kept back while they run and paid once as they end.
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_finale_sweets");
     expect(trip.travelBudget).toBe(sweetsBudget);
-    const result = playUntil(trip, (current) => current.activeBattle?.phase === "result");
+    const result = playUntil(trip, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
     expect(result.travelBudget).toBe(sweetsBudget - 20);
     expect(restore(result).travelBudget).toBe(sweetsBudget - 20);
-    expect(listPlayerActions(result).some((action) => action.kind === "battle_epilogue")).toBe(isAuthoredEpilogueCity("mihon") ? false : true);
     return result;
   }
 
-  it("the finale result's 「エピローグへ」 of a city that does not write then: epilogue runs the rest of the finale's moment first, then the epilogue", () => {
-    // In memory, the city's then: epilogue is taken out: the game offers 「エピローグへ」 on the finale's result (as in Milan and the Golden Triangle).
-    const square = scene("smp_mihon_after_finale");
-    patch(square, { options: square.options.map(({ then: _then, ...option }) => option) });
-    patch(scene("smp_mihon_last_morning"), { then: undefined });
-    expect(isAuthoredEpilogueCity("mihon")).toBe(false);
-    const result = toFinaleResult();
-    const after = restore(applyPlayerAction(result, playerActionChange({ kind: "battle_epilogue" }, () => 0), () => 0));
-    expect(after.activeScene?.sceneId).toBe("smp_mihon_after_finale");
-    expect(after.occasion).toMatchObject({ kind: "battle", onClose: "epilogue" });
-    const epilogue = playUntil(after, (state) => !!state.activeEpilogue, ["stay"]);
-    expect(epilogue.occasion).toMatchObject({ kind: "epilogue" });
-    expect(epilogue.travel.activeEvent).toBeNull();
-  });
-
-  it("H: 「もう少し、歩こう」 back to free time without an epilogue button; after the night the last morning starts the epilogue", () => {
-    const result = toFinaleResult();
-    const square = playUntil(result, (state) => state.activeScene?.sceneId === "smp_mihon_after_finale");
+  it("H: 「もう少し、歩こう」 back to free time; after the night the last morning starts the epilogue, which clears the city", () => {
+    const square = toAfterFinale();
     const walking = playUntil(square, free, ["stay"]);
-    expect(walking.completedCityIds).toEqual(["mihon"]);
-    expect(walking.viewedEpilogueCityIds).toEqual([]);
-    expect(listPlayerActions(walking).some((action) => action.kind === "read_epilogue")).toBe(false);
+    expect(walking.completedCityIds).toEqual([]);
     const morning = rest(at(walking, "mihon_hotel", DAY_END));
-    const epilogue = playUntil(morning, (state) => !!state.activeEpilogue);
+    const epilogue = playUntil(morning, onEpilogue);
     expect(epilogue.travel.day).toBe(2);
     expect(epilogue.seenSceneIds).toContain("smp_mihon_last_morning");
-    expect(epilogue.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_lili_seeoff"] });
-    const end = playUntil(epilogue, (state) => !state.activeEpilogue && !state.occasion);
-    expect(end.viewedEpilogueCityIds).toEqual(["mihon"]);
+    expect(epilogue.occasion).toMatchObject({ kind: "scene", started: ["smp_mihon_lili_seeoff"] });
+    const end = playUntil(epilogue, (state) => !state.activeScene && !state.occasion);
+    expect(end.completedCityIds).toEqual(["mihon"]);
     expect(isJourneyComplete(end)).toBe(true);
   });
 
   it("I: 「今日は、ここまでにしよう」 starts the epilogue right after the scene; the next morning's scene does not show", () => {
-    const result = toFinaleResult();
-    const square = playUntil(result, (state) => state.activeScene?.sceneId === "smp_mihon_after_finale");
-    const epilogue = playUntil(square, (state) => !!state.activeEpilogue, ["to_epilogue"]);
-    expect(epilogue.occasion?.kind).toBe("epilogue");
+    const square = toAfterFinale();
+    const epilogue = playUntil(square, onEpilogue, ["to_epilogue"]);
+    expect(epilogue.occasion?.kind).toBe("scene");
     expect(epilogue.travel.day).toBe(1);
-    const read = playUntil(epilogue, (state) => !state.activeEpilogue && !state.occasion);
-    expect(read.viewedEpilogueCityIds).toEqual(["mihon"]);
+    const read = playUntil(epilogue, (state) => !state.activeScene && !state.occasion);
+    expect(read.completedCityIds).toEqual(["mihon"]);
     expect(isJourneyComplete(read)).toBe(true);
     const morning = rest(at(read, "mihon_hotel", DAY_END));
     expect(morning.occasion?.started ?? []).not.toContain("smp_mihon_last_morning");
@@ -281,44 +263,44 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
   }
   const storage = () => new MemoryStorage();
 
-  it("then: epilogue drops the move and keeps back the fare home from the place the party is at (a map departure)", () => {
+  it("then: <the epilogue scene> drops the move and keeps back the fare home from the place the party is at (a map departure)", () => {
     dearMarket();
-    firstRide([{ trip: BIKE, from: MARKET }], { epilogue: true });
+    firstRide([{ trip: BIKE, from: MARKET }], { scene: EPILOGUE });
     const bike = rented(cityStart("mihon"));
     // At the market (10 home), departing by bicycle to the tower (0 home): the trip's scene runs at the market.
     const trip = depart(at({ ...bike, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, DAY_START), EPISODE, BIKE);
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_first_bicycle");
     expect(trip.travel).toMatchObject({ currentPlaceId: MARKET, returnReserve: 0 });
-    const epilogue = playUntil(trip, (state) => !!state.activeEpilogue, ["as_is"]);
-    expect(epilogue.occasion).toMatchObject({ kind: "epilogue" });
+    const epilogue = playUntil(trip, onEpilogue, ["as_is"]);
+    expect(epilogue.occasion).toMatchObject({ kind: "scene" });
     expect(epilogue.travel).toMatchObject({ currentPlaceId: MARKET, returnReserve: 10, rideCounts: {} });
     expect(restore(epilogue)).toEqual(epilogue);
     expect(saveGame(storage(), epilogue).ok).toBe(true);
   });
 
-  it("then: epilogue on the way home of 「休む」 drops the night and keeps back the fare home again", () => {
+  it("then: <the epilogue scene> on the way home of 「休む」 drops the night and keeps back the fare home again", () => {
     dearMarket();
-    firstRide([{ trip: BIKE, from: MARKET }], { epilogue: true });
+    firstRide([{ trip: BIKE, from: MARKET }], { scene: EPILOGUE });
     const bike = rented(cityStart("mihon"));
     const trip = restore(applyPlayerAction(at({ ...bike, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, 15 * 60),
       (current) => sleepAtHotel(current, BIKE, current.revision, undefined, () => 0), () => 0));
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_first_bicycle");
     expect(trip.travel.returnReserve).toBe(0);
-    const epilogue = playUntil(trip, (state) => !!state.activeEpilogue, ["as_is"]);
+    const epilogue = playUntil(trip, onEpilogue, ["as_is"]);
     expect(epilogue.travel).toMatchObject({ currentPlaceId: MARKET, returnReserve: 10, day: 1 });
     expect(restore(epilogue)).toEqual(epilogue);
     expect(saveGame(storage(), epilogue).ok).toBe(true);
   });
 
-  it("greys the then: epilogue choice when the budget cannot keep back the fare home from where the party is", () => {
+  it("greys the then: <the epilogue scene> choice when the budget cannot keep back the fare home from where the party is", () => {
     dearMarket();
-    firstRide([{ trip: BIKE, from: MARKET }], { epilogue: true });
+    firstRide([{ trip: BIKE, from: MARKET }], { scene: EPILOGUE });
     const bike = rented(cityStart("mihon"));
     // 15 left: the ride costs 10, leaving 5, less than the fare home from the market.
     const trip = depart(at({ ...bike, travelBudget: 15, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, DAY_START), EPISODE, BIKE);
     const shown = playUntil(trip, (state) => !!state.activeScene?.frame.choices.length);
     const choice = shown.activeScene!.frame.choices.find((item) => item.optionId === "as_is")!;
-    expect(sceneChoiceDisplay(shown, choice.index)).toMatchObject({ show: "grey", reason: "エピローグでの支払いや帰りのための旅行予算が足りません。" });
+    expect(sceneChoiceDisplay(shown, choice.index)).toMatchObject({ show: "grey", reason: "この先の場面での支払いや帰りのための旅行予算が足りません。" });
   });
 
   it("plays the first ride's scene only on a ride from the hotel, as its comment and the README say; a first ride from elsewhere passes it for good", () => {
@@ -330,9 +312,9 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(elsewhere.occasion?.started).not.toContain("smp_mihon_first_bicycle");
   });
 
-  it("counts the money the scene still pays before its then: epilogue (its # on_done:, the choice's own) against the fare home", () => {
+  it("counts the money the scene still pays before its then: <the epilogue scene> (its # on_done:, the choice's own) against the fare home", () => {
     dearMarket();
-    firstRide([{ trip: BIKE, from: MARKET }], { epilogue: true });
+    firstRide([{ trip: BIKE, from: MARKET }], { scene: EPILOGUE });
     const ride = scene("smp_mihon_first_bicycle");
     const departed = (budget: number) => {
       const bike = rented(cityStart("mihon"));
@@ -343,16 +325,16 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     const display = (state: GameState) => sceneChoiceDisplay(state, state.activeScene!.frame.choices.find((item) => item.optionId === "as_is")!.index);
     // Its # on_done: money -8, paid as it ends: 15 left after the ride, 7 after the scene, less than the fare home (10).
     patch(ride, { done: { money: -8 } });
-    expect(display(departed(25))).toMatchObject({ show: "grey", reason: "エピローグでの支払いや帰りのための旅行予算が足りません。" });
-    const enough = playUntil(departed(35), (state) => !!state.activeEpilogue, ["as_is"]);
+    expect(display(departed(25))).toMatchObject({ show: "grey", reason: "この先の場面での支払いや帰りのための旅行予算が足りません。" });
+    const enough = playUntil(departed(35), onEpilogue, ["as_is"]);
     expect(enough.travel).toMatchObject({ currentPlaceId: MARKET, returnReserve: 10 });
     expect(enough.travelBudget).toBe(35 - 10 - 8);
     expect(restore(enough)).toEqual(enough);
     // The choice's own # money: -8 the same way.
     patch(ride, { done: {}, options: ride.options.map((option) => option.id === "as_is" ? { ...option, money: -8 } : option) });
-    expect(display(departed(25))).toMatchObject({ show: "grey", reason: "エピローグでの支払いや帰りのための旅行予算が足りません。" });
-    // A head then: epilogue with its # on_done: that the fare home leaves no room for: the scene does not show, the trip goes on.
-    patch(ride, { then: { epilogue: true }, done: { money: -8 }, options: ride.options.map(({ then: _then, ...option }) => option) });
+    expect(display(departed(25))).toMatchObject({ show: "grey", reason: "この先の場面での支払いや帰りのための旅行予算が足りません。" });
+    // A head then: <the epilogue scene> with its # on_done: that the fare home leaves no room for: the scene does not show, the trip goes on.
+    patch(ride, { then: { scene: EPILOGUE }, done: { money: -8 }, options: ride.options.map(({ then: _then, ...option }) => option) });
     const bike = rented(cityStart("mihon"));
     const trip = depart(at({ ...bike, travelBudget: 25, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, DAY_START), EPISODE, BIKE);
     expect(trip.occasion?.started).not.toContain("smp_mihon_first_bicycle");
@@ -413,18 +395,18 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(saveGame(new MemoryStorage(), moved).ok).toBe(true);
   });
 
-  it("keeps back what a decided then: epilogue needs from the scene's later choices (the fare home from the trip's start)", () => {
+  it("keeps back what a decided then: <the epilogue scene> needs from the scene's later choices (the fare home from the trip's start)", () => {
     dearMarket();
     firstRide([{ trip: BIKE, from: MARKET }]);
     const ride = scene("smp_mihon_first_bicycle");
-    patch(ride, { then: { epilogue: true }, options: ride.options.map((option) => option.id === "as_is" ? { ...option, money: -8 } : option) });
+    patch(ride, { then: { scene: EPILOGUE }, options: ride.options.map((option) => option.id === "as_is" ? { ...option, money: -8 } : option) });
     const started = (budget: number) => {
       const bike = rented(cityStart("mihon"));
       return untilChoice(depart(at({ ...bike, travelBudget: budget, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, DAY_START), EPISODE, BIKE));
     };
     // 15 left after the ride, 10 kept back for the way home from the market.
     expect(shownChoice(started(25), "as_is")).toMatchObject({ show: "grey" });
-    const epilogue = playUntil(started(35), (state) => !!state.activeEpilogue, ["as_is"]);
+    const epilogue = playUntil(started(35), onEpilogue, ["as_is"]);
     expect(epilogue.travel).toMatchObject({ currentPlaceId: MARKET, returnReserve: 10 });
     expect(epilogue.travelBudget).toBe(17);
     expect(restore(epilogue)).toEqual(epilogue);
@@ -446,12 +428,12 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
   });
 
   it("keeps back an authored epilogue's first payment while it is to be read, through its moment", () => {
-    const epilogue = mainScene({ epilogue: "mihon" })!;
+    const epilogue = scene(EPILOGUE);
     patch(epilogue, { done: { ...epilogue.done, money: -5 } });
-    patch(scene("smp_mihon_bookmark_stall"), { then: { epilogue: true } });
+    patch(scene("smp_mihon_bookmark_stall"), { then: { scene: EPILOGUE } });
     // Through its moment: Lili's farewell runs before it.
     const seeoff = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeScene?.sceneId === "smp_mihon_lili_seeoff");
-    expect(seeoff.occasion?.kind).toBe("epilogue");
+    expect(seeoff.occasion?.kind).toBe("scene");
     expect(usableMoney(seeoff)).toBe(seeoff.travelBudget - seeoff.travel.returnReserve - 5);
   });
 
@@ -565,8 +547,8 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(listPlayerActions(dead).filter((action) => action.kind === "scene_choose")).toEqual([]);
   });
 
-  it("names why a then: epilogue from the trip's start cannot keep a fare home: no way home, or none in time", () => {
-    firstRide([{ trip: "walk", from: "mihon_library" }], { epilogue: true });
+  it("names why a then: <the epilogue scene> from the trip's start cannot keep a fare home: no way home, or none in time", () => {
+    firstRide([{ trip: "walk", from: "mihon_library" }], { scene: EPILOGUE });
     const reason = (state: GameState) => {
       const shown = playUntil(depart(at(state, "mihon_library", 19 * 60 + 50), EPISODE), (current) => !!current.activeScene?.frame.choices.length);
       return sceneChoiceDisplay(shown, shown.activeScene!.frame.choices.find((item) => item.optionId === "as_is")!.index);

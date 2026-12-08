@@ -8,26 +8,20 @@ import { getBattleResultExits, leaveBattleResult, startEpisode } from "../../../
 import { advanceCompletedJourneyCity, getNextCity } from "../../../src/domain/city-travel";
 import { isDateUnlockedForTravel } from "../../../src/domain/date-rules";
 import { meets } from "../../../src/domain/conditions";
-import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
 import { completeArrivalLogo, openOccasion } from "../../../src/domain/occasion";
 import { advanceDate, chooseDate, createGame, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
 import { advanceTourismGuide, startTourismBattle } from "../../../src/domain/tourism";
-import { correctAnswer, playBattleToResult, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { cityEpilogueId, correctAnswer, playBattleToResult, playFinale, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 /**
- * The result screen's way out, as the screen offers it: a sightseeing result offers only 「街歩きへ」;
- * a city finale's result offers 「エピローグへ進む」 beside it (the Golden Triangle is left by choice, manifest
- * cityTransition manual), and the player here goes on to the epilogue.
+ * The result screen's way out, as the screen offers it: a sightseeing result offers 「街歩きへ」 (a city finale is a scene now:
+ * it has no result screen; playFinale plays it on to its epilogue).
  */
 function closeBattleResult(result: GameState): GameState {
-  const finale = getActiveBattleContent(result.activeBattle!).battle.scope === "city_finale";
-  expect(getBattleResultExits(result)).toEqual({ epilogue: finale, leave: true });
-  if (!finale) return leaveBattleResult(result, result.revision);
-  const epilogue = applyPlayerAction(result, playerActionChange({ kind: "battle_epilogue" }, () => 0));
-  expect(epilogue.activeBattle).toBeNull();
-  return epilogue;
+  expect(getBattleResultExits(result)).toEqual({ leave: true });
+  return leaveBattleResult(result, result.revision);
 }
 
 type Save = (state: GameState) => GameState;
@@ -168,22 +162,22 @@ describe("authored Golden Triangle journey", () => {
       const finale = episodes.find((episode) => episode.cityId === cityId && episode.kind === "city_finale")!;
       // A spent budget must not be reset to the initial grant at the next city.
       state = validateGameState({ ...state, travelBudget: state.travelBudget - 111 });
-      // The finale's result opens the city's epilogue (the player goes on to it); the journey stays in the city.
-      state = playBattle(startEpisode(state, finale.id), false);
-      expect(state.completedCityIds).toContain(cityId);
+      // The finale (a scene) leads on to the city's epilogue; the journey stays in the city, which the epilogue's end clears.
+      state = checkpoint(playFinale(checkpoint(state), finale.id, { answer: wrongAnswer, after: (next) => checkpoint(next) }));
       expect(state.battleRecords.find((record) => record.battleId === finale.sceneId)?.bestScore).toBe(0);
-      const completed = state;
       expect(state.currentCityId).toBe(cityId);
-      expect(state.activeEpilogue?.episodeId).toBe(finale.id);
+      expect(state.activeScene?.sceneId).toBe(cityEpilogueId(cityId));
+      expect(state.completedCityIds).not.toContain(cityId);
       expect(advanceCompletedJourneyCity(state, state.revision)).toBe(state);
-      for (let steps = 0; state.activeEpilogue; steps++) {
+      for (let steps = 0; state.activeScene; steps++) {
         expect(steps).toBeLessThan(60);
-        state = checkpoint(state);
-        state = advanceCityEpilogue(state, state.revision);
+        state = checkpoint(firstAction(checkpoint(state)));
       }
+      expect(state.completedCityIds).toContain(cityId);
+      const completed = state;
       const departed = leaveCity(state, checkpoint);
       state = departed.state;
-      expect(state.viewedEpilogueCityIds).toContain(cityId);
+      expect(state.completedCityIds).toContain(cityId);
       expect(state.currentCityId).toBe(journey.cities[cityIndex + 1]?.id ?? cityId);
       // Delhi's departure has scenes (GT-4: at the station; played in Delhi, they may spend and change the relationship),
       // Agra's its last night (narration only); Jaipur, the last city, has no departure.
@@ -204,7 +198,6 @@ describe("authored Golden Triangle journey", () => {
       expect(loadGame(milanSlot)).toEqual({ status: "loaded", state: milan });
     }
     expect(state.completedCityIds).toEqual(["delhi", "agra", "jaipur"]);
-    expect(state.viewedEpilogueCityIds).toEqual(["delhi", "agra", "jaipur"]);
     expect(state.playedDateIds).toHaveLength(18);
     expect(state.memories).toHaveLength(18);
       expect(getNextCity(state)).toBeUndefined();
@@ -237,6 +230,14 @@ it("finishes the three-city story without any date or optional memory, in altern
     const order = [[1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0]][cityIndex];
     const finale = episodes.find((episode) => episode.cityId === city.id && episode.kind === "city_finale")!;
     for (const [position, episode] of [...order.map((index) => main[index]), finale].entries()) {
+      if (episode.kind === "city_finale") {
+        // A scene: its quiz answered the way the others are (right on every other round), on to its epilogue (below).
+        const correctRound = (round: number) => round % 2 === 0;
+        state = roundtrip(playFinale(state, episode.id, { after: roundtrip,
+          answer: (question, round) => correctRound(round) ? question.correctOptionId
+            : question.options.find((answer) => answer.id !== question.correctOptionId)!.id }));
+        continue;
+      }
       state = startEpisode(state, episode.id);
       if (episode.kind === "episode") {
         for (let step = 0; state.activeTourism?.phase === "guide"; step++) {
@@ -276,23 +277,22 @@ it("finishes the three-city story without any date or optional memory, in altern
       const rewarded = state;
       state = closeBattleResult(state);
       expect(leaveBattleResult(state, rewarded.revision)).toBe(state);
-      expect(startCityEpilogue(state, state.currentCityId, rewarded.revision)).toBe(state);
       state = roundtrip(state);
       expect(state.playedDateIds).toEqual([]);
       expect(state.memories).toEqual([]);
       expect(state.endingReached).toBe(false);
     }
-    expect(state.activeEpilogue?.episodeId).toBe(finale.id);
-    for (let step = 0; state.activeEpilogue; step++) {
+    expect(state.activeScene?.sceneId).toBe(cityEpilogueId(city.id));
+    for (let step = 0; state.activeScene; step++) {
       expect(step).toBeLessThan(120);
-      expect(state.activeEpilogue.frame.speaker).not.toBe("player");
-      state = roundtrip(advanceCityEpilogue(state, state.revision));
+      state = roundtrip(firstAction(state));
     }
+    expect(state.completedCityIds).toContain(city.id);
     // Delhi's departure has its scenes at the station (GT-4); the next city's arrival then opens by itself.
     state = leaveCity(state, roundtrip).state;
     expect(state.currentCityId).toBe(journey.cities[cityIndex + 1]?.id ?? city.id);
   }
-  expect(state.viewedEpilogueCityIds).toEqual(["delhi", "agra", "jaipur"]);
+  expect(state.completedCityIds).toEqual(["delhi", "agra", "jaipur"]);
   expect(state.playedDateIds).toEqual([]);
   expect(state.memories).toEqual([]);
 }, 120_000);

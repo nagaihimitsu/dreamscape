@@ -14,8 +14,7 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   sceneDone: { sceneDone: "an_encounter" },
   sceneSeen: { sceneSeen: "an_encounter" },
   datePlayed: { datePlayed: "a_date" },
-  epilogueViewed: { epilogueViewed: "a_city" },
-  epilogueStarted: { epilogueStarted: "a_city" },
+  sceneStarted: { sceneStarted: "an_encounter" },
   item: { item: { id: "an_item", is: "held" } },
   time: { time: "night" },
   cityDay: { cityDay: { atLeast: 2, atMost: 3 } },
@@ -134,8 +133,7 @@ describe("leaves of a condition", () => {
     expect(leafReference(EXAMPLES.guideRead)).toEqual({ kind: "landmark", id: "a_landmark" });
     expect(leafReference(EXAMPLES.item)).toEqual({ kind: "item", id: "an_item" });
     expect(leafReference(EXAMPLES.rides)).toEqual({ kind: "mode", id: "tram" });
-    expect(leafReference(EXAMPLES.epilogueViewed)).toEqual({ kind: "city", id: "a_city" });
-    expect(leafReference(EXAMPLES.epilogueStarted)).toEqual({ kind: "city", id: "a_city" });
+    expect(leafReference(EXAMPLES.sceneStarted)).toEqual({ kind: "scene", id: "an_encounter" });
     expect(leafReference(EXAMPLES.clue)).toEqual({ kind: "clue", id: "a_clue" });
     for (const situational of [EXAMPLES.time, EXAMPLES.cityDay, EXAMPLES.journeyDay, EXAMPLES.weekday, EXAMPLES.dateSinceRejection, EXAMPLES.rejected,
       EXAMPLES.datesCompleted, EXAMPLES.confessionReady, EXAMPLES.normalDateAvailable])

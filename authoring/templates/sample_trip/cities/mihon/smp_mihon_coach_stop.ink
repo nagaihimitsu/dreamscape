@@ -4,7 +4,7 @@
 //   推理の資料（どの手がかりを出すか・正しい手がかり）は、データファイルの scenes/catalog.json の reasoning に書く。
 // - 観光地 mihon_coach_stop（tourism/catalog.json）は、推理の手がかりを持つだけで、地図の出来事も、案内・観察・クイズもない
 //   （observation: false、battle: を書かない）。
-// - 頭の # at: epilogue mihon と # priority: -3 で、都市のエピローグの時点の手番として、エピローグの前（-2・-1 の場面より先）に流れる。
+// - 頭の # at: scene smp_mihon_epilogue と # priority: -3 で、都市のエピローグの時点の手番として、エピローグの前（-2・-1 の場面より先）に流れる。
 //   ほかの場面と同じく、どの時点にも置け、# then: も書ける。
 // - # when: は、番が来たときに調べる条件。手がかり smp_obs_mihon_coach_bell は、時計塔の鐘の会話で「下から見上げておく」を選ぶと
 //   手がかり帳に入る（その選択肢の # clue:）。持っていなければ、この場面は流れない。
@@ -53,7 +53,7 @@ description: 停留所で馬車の札を出し入れして三十年。三時の�
 === smp_mihon_special_b_coach ===
 # scene
 # title: 三時に出た馬車
-# at: epilogue mihon
+# at: scene smp_mihon_epilogue
 # priority: -3
 # when: clue smp_obs_mihon_coach_bell
 # person: smp_mihon_yona

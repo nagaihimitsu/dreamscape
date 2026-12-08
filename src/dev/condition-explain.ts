@@ -34,8 +34,7 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("sceneDone" in leaf) return `交流「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
   if ("sceneSeen" in leaf) return `交流「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
   if ("datePlayed" in leaf) return `デート「${dates.find((item) => item.id === leaf.datePlayed)?.titleJa ?? leaf.datePlayed}」を遊んだ`;
-  if ("epilogueViewed" in leaf) return `${cityName(leaf.epilogueViewed)}のエピローグを読んだ`;
-  if ("epilogueStarted" in leaf) return `${cityName(leaf.epilogueStarted)}のエピローグが始まった（読んでいる間も）`;
+  if ("sceneStarted" in leaf) return `場面「${insertedSceneTitle(leaf.sceneStarted)}」が始まった（流れている間も）`;
   if ("item" in leaf) return `品物「${encounters.items.find((item) => item.id === leaf.item.id)?.nameJa ?? leaf.item.id}」${ITEM_STATUS_LABELS[leaf.item.is]}`;
   if ("time" in leaf) return leaf.time === "day" ? "昼（9:00〜18:00）" : "夜（18:00から眠るまで）";
   if ("cityDay" in leaf) return range("この都市の", leaf.cityDay);

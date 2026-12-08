@@ -7,7 +7,6 @@ import { getObservationSceneAvailability, nextObservationScene, proceedFromTouri
 import { meetScene } from "../../tests/fixtures/scene-moment";
 import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
 import { putKnotStory } from "../../tests/fixtures/knot-story";
-import { startCityEpilogue } from "./epilogue";
 import { createGame } from "./game";
 import { installTestCity } from "../dev/test-cities";
 import { getTourismAvailability, openTourism } from "./tourism";
@@ -74,7 +73,7 @@ describe("city-specific progression", () => {
     landmarks.find((item) => item.id === "test_landmark")!.guideStoryId = "test_city_guide";
     Object.assign(scenes.find((item) => item.id === "test_battle")!, { story: { storyId: storyIds[1], knot: "test_city_battle" }, knots: ["test_city_battle"] });
     const removeEncounter = addTestCityScene({ story: { storyId: storyIds[2], knot: "test_city_encounter" }, knots: ["test_city_encounter"] });
-    episodes.find((item) => item.id === "test_finale")!.epilogueStoryId = "test_city_epilogue";
+    Object.assign(scenes.find((item) => item.id === "test_city_epilogue")!, { story: { storyId: storyIds[3], knot: "test_city_epilogue" }, knots: ["test_city_epilogue"] });
     const backgroundId = "test_city_view";
     presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.milano_cafe, nameJa: "試験都市" };
     tagContext.backgroundIds.push(backgroundId);
@@ -85,7 +84,7 @@ describe("city-specific progression", () => {
       expect(openTourism(state, "test_landmark").activeTourism?.frame?.background).toBe(backgroundId);
       expect(meetScene(state, "test_battle").activeScene?.frame.background).toBe(backgroundId);
       expect(meetScene(state, "test_encounter").activeScene?.frame.background).toBe(backgroundId);
-      expect(startCityEpilogue({ ...state, completedCityIds: ["test_city"] }, "test_city", state.revision).activeEpilogue?.frame.background).toBe(backgroundId);
+      expect(meetScene(state, "test_city_epilogue").activeScene?.frame.background).toBe(backgroundId);
     } finally {
       removeEncounter();
       for (const id of storyIds) delete stories[id];

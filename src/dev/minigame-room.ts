@@ -1,5 +1,5 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { episodes, landmarks, sceneConditions, scenes } from "../content";
+import { landmarks, sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -25,12 +25,12 @@ export const miniGameUses: readonly MiniGameUse[] = gameCatalog<readonly MiniGam
 
 /** The Debug scene each scene kind opens through (an arrival and a tour leg open with their city's start). */
 const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
-  date: "date", guide: "tourism", battle: "battle", scene: "encounter", epilogue: "epilogue",
+  date: "date", guide: "tourism", battle: "battle", scene: "encounter",
 };
 
 /**
  * How Debug opens a use's scene: its city and the Debug target of its main part (the date, the landmark of a guide, the
- * battle, the encounter, the city's finale for its epilogue), with 場面の確認's defaults; or why it cannot (a message). A scene
+ * battle, the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
  * of the hotel's moment opens in 場面の確認 (scene=hotel, 2026-11-16) the first time only, while a use may be on a branch of a
  * later night (its own `seen`), so it is not linked.
  */
@@ -45,10 +45,9 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
   if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   if (isDepartInsert(entry.id)) return `${use.sceneId}：都市を発つ時点の場面です。地図の「出発」で流れます`;
-  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの場面か、その時点・その後のエピローグの前の場面です。フィナーレを遊ぶと流れます`;
+  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの場面かその後のエピローグ、またはその時点の場面です。フィナーレを遊ぶと流れます`;
   const main = entry.main;
-  const target = !main || quiz ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
-    : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
+  const target = !main || quiz ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : main.battle;
   const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
   const launch: DebugSettings = { ...defaultDebugSettings(sceneFirstCity(entry)), scene, id: target };
@@ -129,9 +128,9 @@ const REACH_LIMIT = 3000;
  */
 function firstReaching(starts: readonly GameState[], tagText: string): number {
   const roll = () => 0;
-  const active = (state: GameState) => state.activeScene ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
+  const active = (state: GameState) => state.activeScene ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
   // The scene a state shows: the walk stays in the one it opened.
-  const sceneOf = (state: GameState) => JSON.stringify([state.activeScene?.sceneId, state.activeEpilogue?.episodeId,
+  const sceneOf = (state: GameState) => JSON.stringify([state.activeScene?.sceneId,
     state.activeTourism?.landmarkId, state.activeBattle?.battleId, state.activeDate?.dateId]);
   const walks = starts.map((start) => ({ scene: sceneOf(start), waiting: [start], seen: new Set<string>() }));
   for (let step = 0; step < REACH_LIMIT && walks.some((walk) => walk.waiting.length); step++) {
