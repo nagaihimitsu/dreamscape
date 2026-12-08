@@ -202,7 +202,7 @@
 | `kandy_lake.webp` | [Kandy Lake - Temple of the Tooth.jpg](https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg)（2016年。アーサーズ・シートの辺りから） | Dan arndt | CC BY-SA 4.0 | 1600×1067 | 湖、工事中のウルパンゲ、雲の壁、奥の仏歯寺 | なし |
 | `kandy_udawattakele.webp` | [Udawattakele kandy 2017-10-20 (1).jpg](https://commons.wikimedia.org/wiki/File:Udawattakele_kandy_2017-10-20_(1).jpg)（2017年） | Z thomas | CC BY-SA 4.0 | 1600×1200 | 森の入口の門と看板 | なし |
 | `kandy_arthurs_seat.webp` | [Arthur's Seat, Kandy.jpg](https://commons.wikimedia.org/wiki/File:Arthur%27s_Seat,_Kandy.jpg)（2015年） | AntanO | CC BY-SA 4.0 | 1600×1067 | 「ARTHUR'S SEAT」の板を打ちつけた木と、その向こうの湖と町 | なし |
-| `kandy_dance.webp` | [Kandyan dance performance at Kandyan Cultural Centre, Sangaraja Mawatha, Kandy, Sri Lanka, 20260131 1715 7629.jpg](https://commons.wikimedia.org/wiki/File:Kandyan_dance_performance_at_Kandyan_Cultural_Centre,_Sangaraja_Mawatha,_Kandy,_Sri_Lanka,_20260131_1715_7629.jpg)（2026年1月31日、この会場で） | Jakub Hałun | CC BY 4.0 | 1600×902 | 舞台で踊る女の踊り手たちと、後ろで太鼓を打つ男たち | なし |
+| `kandy_dance.webp` | [Kandyan Cultural Centre-Minette de Silva 16.02.2022.jpg](https://commons.wikimedia.org/wiki/File:Kandyan_Cultural_Centre-Minette_de_Silva_16.02.2022.jpg)（2022年2月16日、この会館の中） | JanManu | CC BY-SA 4.0 | 1600×1200 | 会館の客席。木の椅子・白い柱・木組みの屋根。人は写っていない | なし |
 | `kandy_market.webp` | [Kandy-Marché couvert (1).jpg](https://commons.wikimedia.org/wiki/File:Kandy-March%C3%A9_couvert_(1).jpg)（2013年） | Ji-Elle | CC BY-SA 3.0 | 1600×1200 | 市場の中庭と、まわりの店（人は小さい） | なし |
 | `kandy_garrison_cemetery.webp` | [Garrison Cemetery, Kandy (2).jpg](https://commons.wikimedia.org/wiki/File:Garrison_Cemetery,_Kandy_(2).jpg)（2016年） | Dan arndt | CC BY-SA 4.0 | 1600×1067 | 古い墓、柱やとがった塔の形の墓碑 | なし |
 | `kandy_queens_hotel.webp` | [QUEENS HOTEL KANDY LAKE SRI LANKA JAN 2013 (8492713344).jpg](https://commons.wikimedia.org/wiki/File:QUEENS_HOTEL_KANDY_LAKE_SRI_LANKA_JAN_2013_(8492713344).jpg)（2013年） | calflier001（Flickr） | CC BY-SA 2.0 | 1600×1067 | ホテルの白い建物の角と丸い塔、前の三輪タクシー | なし |
@@ -213,7 +213,7 @@
 
 - 仏歯寺の A.Savin の写真（SL Kandy asv2020-01 img33）は、使う条件が FAL（フリーアート・ライセンス）だけで、この編で使える条件に入らないので使いません。
 - [Java Fig Tree at the Great Lawn.jpg](https://commons.wikimedia.org/wiki/File:Java_Fig_Tree_at_the_Great_Lawn.jpg)（作者名が「Royal Botanic Gardens, Peradeniya」の利用者、CC BY-SA 4.0）は、施設の名前の利用者が「自分の作品」として上げたもので、権利の確かめ（VRT）の印がなかったので、パブリックドメインの Wouter Hagens の写真にしました。
-- キャンディアン・ダンスの写真は、舞台の踊り手を少し離れて写した写真で、顔の大写しではありませんが、踊り手の顔は見分けられる大きさです。ファイルのページには「肖像権」の注意の印（personality rights）があります。同じ日の写真の中から、踊り手がいちばん小さく写る、舞台全体の写真を選びました（もっと近い写真 …1744 7671 は使っていません）。会館の外の写真（Kandyan Cultural Centre.jpg、Ji-Elle）は、取ろうとしたとき 429 が続いて取れませんでした（2026-12-08）。顔が気になるときは、まとめる人が決めてください。
+- キャンディアン・ダンスの写真は、はじめ舞台で踊る人たちの写真（Kandyan dance performance at Kandyan Cultural Centre … 20260131 1715 7629.jpg、Jakub Hałun、CC BY 4.0）を選びましたが、踊り手の顔が見分けられる大きさで写っていました。写真と画像の手引き（authoring/FREE_ASSETS_GUIDE.md 7.10。知らない人の顔は、見分けられるならぼかす）に合わないので、まとめる人が、同じ会館の中の人のいない写真（JanManu、2022年）に替えました（2026-12-08）。Commons の説明は「キャンディの、ミネット・デ・シルヴァの文化センター」で、Wikipedia の Minnette de Silva の記事は、彼女がキャンディ芸術協会と百年記念文化センターを設計し、踊りと音楽の場（ランガハラ）を持つと書いています。写真の下の左の、客席を回る曲がった床のふちは、踊り手の写真の舞台の前のふちと似た形に見えます（同じ場所だと確かめたわけではありません）。
 
 観察ポイント（本筋の4か所）の枠は、保存した WebP に10%ごとの線を引いて見て決めました。
 

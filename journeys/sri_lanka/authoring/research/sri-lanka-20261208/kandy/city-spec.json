@@ -920,19 +920,27 @@
           "checkedAt": "2026-12-08",
           "claimType": "hypothesis",
           "claimJa": "ゲームの値。舞台は 17:00 に始まるので、着くのは 16:30〜17:00 の間にした。いる時間 90 分（早めに着いて座る時間と約75分の舞台）。入場料は 2,000 ルピー×2人＝4,000 ルピー。会場と時刻は旅行会社のページの値で、会場の公式のページは見つからなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Minnette de Silva（版 oldid=1381285144）",
+          "url": "https://en.wikipedia.org/w/index.php?title=Minnette_de_Silva&oldid=1381285144",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "建築家ミネット・デ・シルヴァは、1982年から故郷キャンディで「キャンディ芸術協会と百年記念文化センター」の設計に取り組んだ。キャンディ風の平たい瓦の屋根を何段も重ね、門・中庭・あずまやのほか、踊りと音楽のための場（ランガハラ）を持つ。仏歯寺と、高僧の住むマルワッタ寺の近くにある。"
         }
       ],
       "photo": {
         "width": 1600,
-        "height": 902,
-        "altJa": "赤い幕の前の木の舞台で、白と赤の衣装に飾りの冠をつけた女の踊り手たちが両手を広げて踊る。後ろで白い頭巾の男たちが太鼓を打つ。",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandyan_dance_performance_at_Kandyan_Cultural_Centre,_Sangaraja_Mawatha,_Kandy,_Sri_Lanka,_20260131_1715_7629.jpg",
-        "licenseName": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creditJa": "写真：Jakub Hałun／Wikimedia Commons／CC BY 4.0",
-        "modificationJa": "Wikimedia Commons の 1920×1082px の縮小版を保存し、1600×902px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "height": 1200,
+        "altJa": "キャンディ芸術協会の会館の中。木の椅子が客席いっぱいに並び、白い柱が高い木組みの屋根を支える。奥の上に二階の席の手すりが回る。人は写っていない。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandyan_Cultural_Centre-Minette_de_Silva_16.02.2022.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：JanManu／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
         "checkedAt": "2026-12-08",
-        "captionJa": "キャンディ ／ キャンディアン・ダンスの舞台（2026年1月）"
+        "captionJa": "キャンディ ／ キャンディ芸術協会の会館（舞台の前の客席。2022年）"
       },
       "destination": {
         "nameJa": "キャンディ芸術協会の会館",
