@@ -182,7 +182,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
 }
 
 const KIND_JA: Record<SceneKind, string> = { scene: "場面", battle: "バトル", arrival: "到着", epilogue: "エピローグ",
-  tour_leg: "ツアーの移動", date: "デート", guide: "観光案内" };
+  date: "デート", guide: "観光案内" };
 
 /**
  * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (2026-11-15; the tag's form,

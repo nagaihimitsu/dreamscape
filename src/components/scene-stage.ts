@@ -90,7 +90,6 @@ export function sceneStageOf(kind: SceneKind, enemyFigure?: string): StageScene 
       return { heroineFromStart: true, ...figure, enemyFromStart: true };
     case "arrival":
     case "epilogue":
-    case "tour_leg":
       return { heroineFromStart: true, ...figure };
     case "date":
     case "guide":

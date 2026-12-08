@@ -15,7 +15,7 @@ import { stableContentId } from "./stable-id";
  * narration ("leg"; `after leg` follows it) and its move ("leg_move": the leg's place and minutes).
  */
 export const OCCASION_PARTS = ["guide", "observe", "battle", "date", "ending", "move", "ticket", "sleep", "epilogue", "depart", "logo", "arrival",
-  "leg", "leg_move"] as const;
+  "leg_move"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 

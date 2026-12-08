@@ -25,8 +25,8 @@ export type MomentEntry = { sceneId: string; landmarkId: string; storyId: string
 export function visitSlot(priority: VisitPriority | undefined): VisitSlot {
   if (priority === "after guide") return "afterGuide";
   if (priority === "after battle") return "afterBattle";
-  // After a date, an arrival's logo (stage 4) or a tour leg's narration (tour stage 3): never at a landmark's visit.
-  if (priority === "after date" || priority === "after logo" || priority === "after leg") return "notAtVisit";
+  // After a date or an arrival's logo (stage 4): never at a landmark's visit.
+  if (priority === "after date" || priority === "after logo") return "notAtVisit";
   return typeof priority !== "number" ? "observe" : priority < 0 ? "before" : "after";
 }
 

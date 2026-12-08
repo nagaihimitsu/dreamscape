@@ -7,10 +7,10 @@ import { momentBattleAvailability, startVisitBattle } from "./battle";
 import { battlePlayed, meets } from "./conditions";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
-import { beginArrival, beginCityEpilogue, beginTourLegNarration, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening} from "./epilogue";
+import { beginArrival, beginCityEpilogue, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening} from "./epilogue";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
-import { eventCity, eventPlace, momentHasScenes, momentSchedule, narrationAt, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
+import { eventCity, eventPlace, momentHasScenes, momentSchedule, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
 import { DAY_START, getGameWeekday, moveToPlace, planTravelEvent } from "./travel";
 import { isSceneOpen, type GameState } from "./game-state-schema";
 import { leftCityIds } from "./round-trip";
@@ -255,11 +255,7 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
   // (admission was paid on departing), the night, the departure (then the next city's arrival opens).
   else if (part === "move") return applyTrip(state);
   else if (part === "ticket") return state;
-  // Tour stages 2b, 3: a leg's narration (without one, its `after leg` scene follows at once) and its move.
-  else if (part === "leg") {
-    const narration = occasion.tour && narrationAt(tourMoment(occasion.tour));
-    return narration ? beginTourLegNarration(state, narration.id) : state;
-  }
+  // Tour stages 2b, 3: a leg's move (its scenes before it, the narration and the in-car talk among them, run first).
   else if (part === "leg_move") return moveTourLeg(state);
   else if (part === "sleep") return sleep(state);
   else if (part === "depart") return openArrival(leaveForNextCity({ ...state, occasion: null }));
@@ -560,7 +556,7 @@ export function validateOccasionState(state: GameState): void {
         occasion.ticket || occasion.then) fail();
   } else if (occasion.kind === "hotel" || occasion.kind === "epilogue" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
     // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event nor landmark.
-    const parts = { hotel: ["move", "sleep"], epilogue: ["epilogue"], depart: ["depart"], arrive: ["logo", "arrival"], tour: ["leg", "leg_move"] }[occasion.kind];
+    const parts = { hotel: ["move", "sleep"], epilogue: ["epilogue"], depart: ["depart"], arrive: ["logo", "arrival"], tour: ["leg_move"] }[occasion.kind];
     if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || occasion.landmarkId !== null || state.travel.activeEvent ||
         occasion.parts.join() !== parts.join() || occasion.ticket || (occasion.kind === "hotel") !== !!occasion.trip ||
         (occasion.kind === "hotel" && occasion.trip!.to !== state.travel.hotelPlaceId)) fail();
@@ -676,8 +672,8 @@ export function openHotel(state: GameState, trip: OccasionTrip, nextRoll: () => 
 export function openTourLeg(state: GameState, tourId: string, legId: string, nextRoll: () => number = secureRomanceRoll): GameState | undefined {
   const moment = tourMoment({ id: tourId, step: legId });
   const cityId = getTour(tourId)?.cityId;
-  if (!cityId || state.occasion || (!momentHasScenes(moment) && !narrationAt(moment))) return undefined;
-  return advanceOccasion({ ...state, occasion: { ...momentOccasion("tour", cityId, ["leg", "leg_move"]), tour: { id: tourId, step: legId } } }, nextRoll);
+  if (!cityId || state.occasion || !momentHasScenes(moment)) return undefined;
+  return advanceOccasion({ ...state, occasion: { ...momentOccasion("tour", cityId, ["leg_move"]), tour: { id: tourId, step: legId } } }, nextRoll);
 }
 
 /** The shop's scenes that can run now, in order (2026-11-26: free time's 「店に入る」 shows while one does). */

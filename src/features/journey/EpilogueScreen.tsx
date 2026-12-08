@@ -5,7 +5,6 @@ import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import { activeEpilogueStoryId, epilogueScene } from "../../domain/epilogue";
 import { scenePerson } from "../../domain/scene-person";
 import { getNextCity } from "../../domain/city-travel";
-import { tourLegUnderway } from "../../domain/tour";
 import { getJourneyForCity } from "../../content/journeys";
 import type { GameState } from "../../domain/game";
 import { itemOutCard } from "../../components/ItemOut";
@@ -44,8 +43,6 @@ export function EpilogueScreen({
 }) {
   const active = game.activeEpilogue!;
   const arrival = active.kind === "arrival";
-  // A tour leg's narration (tour stage 2b) is read here too: its leg names it, and its end goes on with the tour.
-  const leg = active.kind === "tour_leg" ? tourLegUnderway(game) : undefined;
   const showLogo = arrival && !active.logoComplete;
   const city = getCityContent(game.currentCityId).city;
   const nextCity = getJourneyForCity(game.currentCityId)?.cityTransition === "after_epilogue" ? getNextCity(game) : undefined;
@@ -84,9 +81,7 @@ export function EpilogueScreen({
       lineId: frame.text ? readLineId(storyId || active.episodeId, frame.text) : null },
     tap: { choicesShown: choosing },
   });
-  const label = active.kind === "tour_leg"
-    ? { eyebrow: t("ツアー"), heading: leg?.labelJa ?? t("ツアーの移動"), region: t("ツアーの移動の語り"), next: t("ツアーを続ける"), testId: "tour-leg-screen" }
-    : arrival ? { eyebrow: t("旅のはじまり"), heading: t("{city}に到着", { city: city.nameJa }), region: t("到着の会話"), next: t("街を見に行く"), testId: "city-arrival-screen" }
+  const label = arrival ? { eyebrow: t("旅のはじまり"), heading: t("{city}に到着", { city: city.nameJa }), region: t("到着の会話"), next: t("街を見に行く"), testId: "city-arrival-screen" }
       : { eyebrow: t("都市エピローグ"), heading: episode?.clearTitleJa ?? "", region: t("都市エピローグ"),
         next: nextCity ? t("{city}へ進む", { city: nextCity.city.nameJa }) : t("ふたりの街歩きへ"), testId: "city-epilogue-screen" };
   useEffect(() => {

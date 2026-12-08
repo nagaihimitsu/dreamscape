@@ -134,12 +134,13 @@ export const tourSceneBadge = (state: Pick<GameState, "tour" | "occasion">): str
   (state.tour?.status !== "running" ? undefined : state.occasion?.kind === "tour" ? t("ツアー") : t("ツアー・見学"));
 
 /**
- * The leg the party is riding (tour stages 2b, 3): its narration has begun and its move has not happened yet (the narration and the
- * in-car encounter); its label names the screen there.
+ * The leg whose moment runs (tour stages 2b, 3; docs/17 stage 1-3): its move has not happened yet. Its scenes before the move (the
+ * narration and the in-car talk) are read in the car: its label names the screen there, unless a scene's background says where it
+ * is (travel-labels.ts hudPlaceName; a morning at the hotel).
  */
 export function tourLegUnderway(state: Pick<GameState, "occasion">): TourLeg | undefined {
   const occasion = state.occasion;
-  if (occasion?.kind !== "tour" || !occasion.tour || !occasion.ran.includes("leg") || occasion.ran.includes("leg_move")) return undefined;
+  if (occasion?.kind !== "tour" || !occasion.tour || occasion.ran.includes("leg_move")) return undefined;
   const tour = occasion.tour;
   const step = getTour(tour.id)?.steps.find((item) => item.id === tour.step);
   return step?.kind === "leg" ? step : undefined;
@@ -264,7 +265,7 @@ export function validateTourState(state: GameState): void {
     const from = record.step > 0 ? schedule[record.step - 1].placeId : travel.hotelPlaceId;
     if (travel.day !== record.bookedDay + 1 || occasion?.kind !== "tour" || occasion.tour?.step !== item.step.id ||
         travel.currentPlaceId !== (moved ? item.placeId : from) || travel.minute !== (moved ? item.end : item.start) ||
-        travel.activeEvent || travel.returnReserve !== 0 || (state.activeEpilogue && state.activeEpilogue.kind !== "tour_leg")) fail();
+        travel.activeEvent || travel.returnReserve !== 0 || state.activeEpilogue) fail();
     return;
   }
   if (travel.day !== record.bookedDay + 1 || !item || item.step.kind !== "event" || travel.currentPlaceId !== item.placeId ||

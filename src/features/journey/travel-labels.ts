@@ -23,7 +23,7 @@ export type MapCity = { hotelPlaceId: string; places: readonly Pick<TravelPlace,
 export type BackdropPlace = { placeId?: string; placeJa?: string };
 
 /**
- * The header's place plate (2026-11-13 user decision): in a tour's car (its leg's narration begun, the move not yet)
+ * The header's place plate (2026-11-13 user decision): in a tour's car (its leg's scenes before the move; docs/17 stage 1-3)
  * the leg's label (`legJa`); else, while a story scene shows a background that says where it is, that place (its
  * `placeJa`, or the map place `placeId` as the screens name it: the hotel of any city is 「ホテル」); else the
  * place the scene itself is at when the party did not go there on the map (`sceneJa`: a moment quiz's landmark,
@@ -36,7 +36,8 @@ export function hudPlaceName(
   cities: readonly MapCity[],
 ): string {
   const { legJa, backdrop, sceneJa } = scene;
-  if (legJa !== undefined) return legJa;
+  // A map place the background names (the hotel before the car leaves) wins over the leg; a road's or the car's photo does not.
+  if (legJa !== undefined && backdrop?.placeId === undefined) return legJa;
   if (backdrop?.placeJa !== undefined) return backdrop.placeJa;
   if (backdrop?.placeId !== undefined) {
     const city = cities.find((item) => item.places.some((place) => place.id === backdrop.placeId));

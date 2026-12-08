@@ -54,8 +54,9 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   const morning = await readSave(page, journeyId);
   expect(morning.tour).toMatchObject({ status: "running", step: 0 });
   expect(morning.travel).toMatchObject({ currentPlaceId: "agra_hotel_hub", minute: 540, day: booked.travel.day + 1 });
-  await playUntil(page, (state) => state.activeEpilogue?.kind === "tour_leg", { source });
-  await expect(page.getByTestId("tour-leg-screen")).toBeVisible();
+  // The car's narration: a scene of the leg before its move (docs/17 stage 1-3), named by the leg.
+  await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_out_leg", { source });
+  await expect(ops.sceneHeading(page)).toContainText("ファテープル・シークリー");
   await playUntil(page, (state) => state.activeTourism?.phase === "guide", { source });
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
   await expect(ops.sceneHeading(page)).toContainText("ツアー・見学");

@@ -18,9 +18,9 @@ export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "unt
 export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold"] as const;
 /**
  * Kinds a place file may hold (a hotel's place file may hold its city's arrival and epilogue knots; their moments' talks may be in any place
- * file; a tour's file, `places/<tourId>`, holds its legs' narrations, `tour_leg`).
+ * file; a tour's file, `places/<tourId>`, holds the scenes of its steps).
  */
-export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"];
+export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date", "arrival", "epilogue"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -370,13 +370,12 @@ export function parseAt(value: string): SceneAt {
 
 /**
  * The positions each moment has (2.3): which `after <part>`, and whether it has a positive side. A2: a position the moment lacks stops.
- * A tour step's `after leg` is a leg's only (the scene table knows the step's kind).
  */
 export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
     visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], finale: ["battle"], arrive: ["logo"],
-    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: ["leg"], shop: [],
+    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
   if (typeof priority === "string") {
@@ -420,6 +419,8 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   if (written === undefined) throw new Error(`The head of ${knot.name} needs ${kinds}; a knot without a head is a helper knot`);
   if (written === "talk" || written === "encounter")
     throw new Error(`# scene: ${written} is now a bare # scene (${knot.name}; docs/17 stage 1-2b)`);
+  if (written === "tour_leg")
+    throw new Error(`# scene: tour_leg is now a bare # scene with a negative # priority: (${knot.name}; docs/17 stage 1-3: the scenes before a leg's move run in number order)`);
   // A bare `# scene`: a scene of no other kind (the game places it at its # at:).
   const kind = written || "scene";
   if (kind === "scene" ? written !== "" : !(PLACE_KINDS as readonly string[]).includes(kind))

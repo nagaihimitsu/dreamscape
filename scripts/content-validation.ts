@@ -86,7 +86,7 @@ import { readPlaceFile, type PlaceFile } from "./place-files";
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
-import { checkSceneReferences, insertedSceneSummary, scenesByCity, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
+import { checkSceneReferences, insertedSceneSummary, scenesByCity, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
 import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
 import { validateQuizEntries } from "./quiz-validation";
@@ -749,9 +749,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     placeEntries.push(...read.map((item) => item.entry));
     sceneNotes.push(...scenePlacementWarnings(read.map((item) => item.entry), storyLabel(file.storyId), folderCityId));
   }
-  // A tour's steps across the files (tour stages 2b, 3): one narration and one in-car encounter per leg, and what that encounter takes.
-  const tourProblems = tourMomentErrors(placeEntries);
-  if (tourProblems.length) throw new Error(tourProblems.join("\n"));
   // A shop's scenes and the outfits scenes give (2026-11-26; shop-scenes.ts).
   const shopProblems = shopSceneErrors(placeEntries, {
     shops: shopCatalog.shops, outfits: shopCatalog.outfits.map((outfit) => outfit.id),
@@ -835,8 +832,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`A main part takes no # later (「また今度」; its end is the game's record, A13): ${label}`);
     if (scene.options.some((option) => option.effect))
       throw new Error(`A place file's date writes its choices with # profile: (and # memory:, # rel:) instead of # effect: (A14): ${label}`);
-    // B4: a production journey's conversation, encounter or tour leg's narration says where its facts come from, or that it states none.
-    if ((scene.kind === "scene" || scene.kind === "tour_leg") && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
+    // B4: a production journey's scene (`# scene`) says where its facts come from, or that it states none.
+    if (scene.kind === "scene" && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
         scene.sources !== "none" && !sceneData.scenes.some((item) => item.id === scene.id))
       throw new Error(`A scene of a journey needs its sources: ${label} has neither # sources: none nor sources in scenes/catalog.json (B4)`);
     if (sceneData.scenes.some((item) => item.id === scene.id) && scene.sources === "none")

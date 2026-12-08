@@ -97,9 +97,7 @@ function screenTrack(play: MusicPlay, screen: MusicScreen, game: MusicGame): str
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : play.place;
   if (game.activeScene) return written(game.activeScene.frame?.bgm, place);
   if (game.activeEpilogue) {
-    const { kind } = game.activeEpilogue;
-    // A tour leg's narration is a ride between places, not a farewell: the place's track.
-    return written(game.activeEpilogue.frame?.bgm, kind === "arrival" ? play.arrival : kind === "tour_leg" ? place : play.epilogue);
+    return written(game.activeEpilogue.frame?.bgm, game.activeEpilogue.kind === "arrival" ? play.arrival : play.epilogue);
   }
   if (game.activeTourism) {
     // The guide is the tourism's scene; an observation opened from a battle keeps the battle's music.

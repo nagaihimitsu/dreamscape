@@ -113,8 +113,8 @@ describe("place files", () => {
     expect(() => head("# at: hotel\n# priority: after battle\n")).toThrow("has no after battle");
     expect(() => head("# at: trip walk\n# priority: +1\n")).toThrow("has no positive priority");
     expect(head("# at: tour x_tour first\n# priority: -1\n")).toMatchObject({ at: [{ tour: "x_tour", step: "first" }], priority: -1 });
-    expect(head("# at: tour x_tour first\n# priority: after leg\n")).toMatchObject({ priority: "after leg" });
-    expect(() => head("# at: visit x\n# priority: after leg\n")).toThrow("has no after leg");
+    // A leg's narration and in-car talk are numbered scenes before its move (docs/17 stage 1-3): no `after leg`.
+    expect(() => head("# at: tour x_tour first\n# priority: after leg\n")).toThrow("# priority: takes a whole number or after <part>");
     expect(() => head("# at: tour x_tour\n# priority: -1\n")).toThrow("# at: takes");
     expect(() => head("# at: somewhere x\n# priority: -1\n")).toThrow("# at: takes");
     expect(parseDone(["money -300", "rel affection +1", "use smp_x_card", "set smp_x_flag"]))

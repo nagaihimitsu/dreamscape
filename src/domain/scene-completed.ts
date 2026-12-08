@@ -17,7 +17,6 @@ export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "co
  */
 export function sceneCompleted(scene: RoomScene, game: RoomGame, reached: (cityId: string) => boolean): boolean {
   if (scene.kind === "scene") return game.seenSceneIds.includes(scene.id);
-  if (scene.kind === "tour_leg") return scene.at.some((at) => "tour" in at && game.completedTourIds.includes(at.tour));
   const main = scene.main;
   if (!main) return false;
   if ("guide" in main) return game.completedGuideIds.includes(main.guide);

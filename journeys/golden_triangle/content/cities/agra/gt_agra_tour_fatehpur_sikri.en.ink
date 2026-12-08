@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ファテープル・シークリー日帰りツアー（tours/gt_agra_tour_fatehpur_sikri.json）の場面。15場面。
-// 札：# scene: tour_leg（区間の語り）・# at: tour <ツアー> <行程>・# priority: after leg（車の中の交流）・-1・+1。書き方は authoring/CONTENT_GUIDE.md の「ツアー」。
+// 札：# scene・# at: tour <ツアー> <行程>・# priority:（負の数は移動の前で、小さい順。区間の語り → 車の中の交流。正の数は着いた後）。書き方は authoring/CONTENT_GUIDE.md の「ツアー」。
 // 販売ごとに「誰と行くか」が変わる（2026-11-26のユーザー判断）。販売で中を分ける所は cond("tour gt_agra_tour_fatehpur_sikri by <販売>")、頭の札は # when: に書く。
 //   宿のフロント（hotel_desk）：ガイドつき。ガイドのルクサーナ（アンワルの弟子。シークリーに住む）と着いた所で合流する。車の中はヴィノードと二人。
 //   予約サイト（web）：乗り合い。同じ車に、チェンナイから来た結婚四十年目の夫婦（スンダルとパドマ）。運転はヴィノード。
@@ -29,7 +29,7 @@ INCLUDE modules.ink
 === gt_agra_tour_morning ===
 # scene
 # at: tour gt_agra_tour_fatehpur_sikri out
-# priority: -1
+# priority: -3
 # background: gt_bg_agra_hotel_hub
 # bgm: morning
 # speaker: narrator
@@ -196,7 +196,8 @@ My daughter wrote it. She says my writing looks like a cow that lost its way.
 
 // 【ツアー】out の区間の語り（車の中）。観光案内の最初の眺め（尾根の上の町）は、ここでは書かない
 === gt_agra_tour_out_leg ===
-# scene: tour_leg
+# scene
+# priority: -2
 # at: tour gt_agra_tour_fatehpur_sikri out
 # background: gt_bg_agra_fatehabad_road
 # bgm: gt_india_rhythm
@@ -273,7 +274,7 @@ Fields flowed by the window. Beside a canal, a child was driving a herd of buffa
 # scene
 # title: A story to take home to his mother
 # at: tour gt_agra_tour_fatehpur_sikri out
-# priority: after leg
+# priority: -1
 # when: not tour gt_agra_tour_fatehpur_sikri by web
 # sources: none
 # background: gt_bg_car_interior
@@ -368,7 +369,7 @@ Vinod nodded slightly and pressed the accelerator a little more.
 # scene
 # title: Sandals from forty years ago
 # at: tour gt_agra_tour_fatehpur_sikri out
-# priority: after leg
+# priority: -1
 # when: tour gt_agra_tour_fatehpur_sikri by web
 # person: gt_padma
 # person: gt_sundar
@@ -1073,7 +1074,8 @@ Vinod shrugged. You understood even without translation.
 
 // 【ツアー】back の区間の語り（車の中）。本筋のバトルにふれる文は cond の中だけ。予約サイトの乗り合いでは、彼女は眠らず、後ろの夫婦が眠る
 === gt_agra_tour_back_leg ===
-# scene: tour_leg
+# scene
+# priority: -2
 # at: tour gt_agra_tour_fatehpur_sikri back
 # background: gt_bg_agra_fatehpur_sikri_distant
 # bgm: atlantean_twilight
@@ -1145,7 +1147,7 @@ Instead of answering, Vinod flicked the lemon under the mirror with his finger.
 # scene
 # title: Pretending to sleep
 # at: tour gt_agra_tour_fatehpur_sikri back
-# priority: after leg
+# priority: -1
 # when: not tour gt_agra_tour_fatehpur_sikri by web
 # sources: none
 # background: gt_bg_car_interior
@@ -1202,7 +1204,7 @@ My mother will be happy. This is the best story to bring home today.
 # scene
 # title: Sleeping faces, same direction
 # at: tour gt_agra_tour_fatehpur_sikri back
-# priority: after leg
+# priority: -1
 # when: tour gt_agra_tour_fatehpur_sikri by web
 # sources: none
 # background: gt_bg_car_interior

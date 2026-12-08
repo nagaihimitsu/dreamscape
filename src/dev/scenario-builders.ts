@@ -297,7 +297,7 @@ export function playMomentUntil(initial: GameState, stop: (state: GameState) => 
       throw new Error("時点が終わりました（止める所に届きませんでした）。");
     state = state.activeScene || state.activeBattle ? sceneStep(state, 0)
       : epilogue?.kind === "arrival" && !epilogue.logoComplete ? act(state, (current) => advanceOccasion(completeArrivalLogo(current, current.revision), () => 0), "到着のロゴ")
-        : epilogue && epilogue.kind !== "tour_leg" ? act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "エピローグ・到着の会話")
+        : epilogue ? act(state, (current) => advanceOccasion(epilogueStep(current), () => 0), "エピローグ・到着の会話")
           : playOccasionStep(state, 0);
   }
   return validateGameState(state);
@@ -800,8 +800,6 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
     return act(state, (current) => continueAfterScene(current, sceneCanFinish(current) ? finishScene(current, current.revision)
       : advanceScene(current, current.revision), () => ticket), "交流を進める");
   }
-  // A tour leg's narration (tour stage 2b): read to its end, then its leg's moment goes on.
-  if (state.activeEpilogue?.kind === "tour_leg") return act(state, epilogueStep, "ツアーの区間の語り");
   if (state.activeTourism?.phase === "guide") return act(state, guideStep, "観光案内");
   if (state.activeTourism) return act(state, (current) => proceedFromTourism(current, current.revision, () => ticket), "観察の「進む」");
   if (state.activeBattle?.phase === "result") return act(state, (current) => leaveBattleToFreeTime(current, current.revision, () => ticket), "クイズの結果を閉じる");
