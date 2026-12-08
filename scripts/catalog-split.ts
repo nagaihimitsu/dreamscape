@@ -77,7 +77,7 @@ export function splitValue(value: unknown, rule: FieldRule, owners: Owners, name
 /**
  * The owners of a merged catalog's value as its provenance gives them (`layerOfFile`: the layer of a source file). The
  * value may be the mirror's (an override, or the catalog in its schema's form): its lists keep the merged items in their
- * places (an item with an `id`, or an entry rule's `encounterId`, must keep its merged item's), and `extra` names the layer of what the override adds after
+ * places (an item with an `id` must keep its merged item's), and `extra` names the layer of what the override adds after
  * them or to a record. Throws for anything it cannot place.
  */
 export function provenanceOwners(kind: string, merged: MergedCatalog, layerOfFile: (file: string) => string,
@@ -89,7 +89,7 @@ export function provenanceOwners(kind: string, merged: MergedCatalog, layerOfFil
       const files = provenance.items[name] ?? [];
       if (index < files.length) {
         const before = (mergedAt(name) as unknown[] | undefined)?.[index];
-        const id = (node: unknown) => (isObject(node) ? [node.id, node.encounterId].find((key) => typeof key === "string") : undefined);
+        const id = (node: unknown) => (isObject(node) && typeof node.id === "string" ? node.id : undefined);
         if (id(item) !== undefined && id(before) !== undefined && id(item) !== id(before))
           throw new Error(`${kind}: ${name}[${index}] is ${id(item)} in the written catalog but ${id(before)} in the merged sources`);
         return layerOfFile(files[index]);

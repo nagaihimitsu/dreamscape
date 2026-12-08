@@ -16,7 +16,6 @@ import { createGame, validateGameState, type GameState } from "./game";
 import { listPlayerActions } from "./player-action";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventVisible, startTravelEventScene } from "./travel-game";
 import { cityContents } from "../content";
-import { encounters } from "../content/encounters";
 
 const EPISODE = "test_episode";
 const LANDMARK = "test_landmark";
@@ -41,9 +40,6 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   let cleanup: () => void;
   beforeEach(() => {
     cleanup = installTestCity();
-    // The copied encounter met while observing the test landmark is not part of these tests.
-    const copied = encounters.encounters.findIndex((item) => item.id === "test_encounter");
-    if (copied >= 0) encounters.encounters.splice(copied, 1);
   });
   afterEach(() => cleanup());
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { cityContents, dates, getCityContent, scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
-import { encounterChoiceDisplay, encounterEntryRuleList } from "../../src/domain/encounter";
+import { encounterChoiceDisplay } from "../../src/domain/encounter";
 import { isJourneyComplete } from "../../src/domain/city-travel";
 import { isAuthoredEpilogueCity } from "../../src/domain/epilogue";
 import { dateChoiceDisplay, validateGameState, type GameState } from "../../src/domain/game";
@@ -37,7 +37,6 @@ function patch<T extends object>(target: T, fields: Partial<T>) {
   Object.assign(target, fields);
   undo.push(() => { for (const [key, value] of Object.entries(before)) value === undefined ? delete (target as Record<string, unknown>)[key] : Object.assign(target, { [key]: value }); });
 }
-const rule = (id: string) => encounterEntryRuleList.find((item) => item.encounterId === id)!;
 const scene = (id: string) => scenes.find((item) => item.id === id)!;
 
 const MAP = ["travel", "wait", "rest", "rent", "depart", "read_epilogue"];
@@ -139,9 +138,9 @@ describe("the date's moment (3.5, 4.2)", () => {
 describe("the hotel's moment and the night (3.6, decision 44)", () => {
   it("reads the arrival time before the night and the time 「休む」 was pressed on the way; resting by day is not night", () => {
     // In memory: the scene before the night needs the night, and the trip home's scene too (walking).
-    patch(rule("smp_mihon_hotel_bell_night"), { when: { time: "night" } });
+    patch(scene("smp_mihon_hotel_bell_night"), { when: { time: "night" } });
     patch(scene("smp_mihon_first_bicycle"), { at: [{ trip: "walk" }] });
-    patch(rule("smp_mihon_first_bicycle"), { when: { time: "night" } });
+    patch(scene("smp_mihon_first_bicycle"), { when: { time: "night" } });
     const start = cityStart("mihon");
     // 21:00 (the day's end): night, the scene before the night runs at the hotel.
     const late = rest(at(start, "mihon_hotel", DAY_END));
@@ -162,7 +161,7 @@ describe("the hotel's moment and the night (3.6, decision 44)", () => {
   });
 
   it("saves and resumes inside the scene before the night after a late return past 21:00; the night makes the next day's 9:00", () => {
-    patch(rule("smp_mihon_hotel_bell_night"), { when: { time: "night" } });
+    patch(scene("smp_mihon_hotel_bell_night"), { when: { time: "night" } });
     const start = cityStart("mihon");
     // 20:58 at the library: the walk home ends at 21:05 (a late return).
     const late = rest(at(start, "mihon_library", 20 * 60 + 58));
@@ -275,7 +274,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
   function firstRide(at: SceneAt[], then?: SceneThen) {
     const ride = scene("smp_mihon_first_bicycle");
     patch(ride, { at, options: ride.options.map((option) => option.id === "as_is" ? { ...option, then } : option) });
-    patch(rule("smp_mihon_first_bicycle"), { when: undefined });
+    patch(scene("smp_mihon_first_bicycle"), { when: undefined });
   }
   const storage = () => new MemoryStorage();
 
@@ -551,7 +550,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     firstRide([{ trip: "walk", from: "mihon_hotel" }]);
     const ride = scene("smp_mihon_first_bicycle");
     patch(ride, { options: ride.options.map((option) => option.id === "as_is" ? { ...option, money: -8 } : option) });
-    patch(rule("smp_mihon_first_bicycle"), { when: { money: { atLeast: 8 } } });
+    patch(scene("smp_mihon_first_bicycle"), { when: { money: { atLeast: 8 } } });
     const started = () => untilChoice(depart({ ...rented(cityStart("mihon")), travelBudget: 12 }, EPISODE));
     // Without a then: the floor holds: 「このままで行こう」 can be chosen.
     expect(shownChoice(started(), "as_is")).toEqual({ show: "open", cost: 8 });
@@ -580,7 +579,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
 
   it("a scene placed at a trip and at the visit runs the move once when it runs at the visit (one ride)", () => {
     patch(scene("smp_mihon_first_bicycle"), { at: [{ trip: BIKE, from: "mihon_hotel" }, { visit: TOWER }] });
-    patch(rule("smp_mihon_first_bicycle"), { when: { landmarkVisited: TOWER } });
+    patch(scene("smp_mihon_first_bicycle"), { when: { landmarkVisited: TOWER } });
     const trip = depart(rented(cityStart("mihon")), EPISODE, BIKE);
     // Not yet visited at the trip: the stall first (same file, written first), then the ride's scene at the visit's -1.
     expect(trip.activeEncounter?.encounterId).toBe("smp_mihon_bookmark_stall");

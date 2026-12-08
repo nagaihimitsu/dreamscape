@@ -15,7 +15,7 @@ import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContex
 import { leaveBattleResult } from "../../../src/domain/chapter";
 import {
   advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish,
-  finishEncounter, getActiveEncounterDefinition, getEncounterOptionAvailability, proceedFromTourism,
+  finishEncounter, activeEncounterScene, getEncounterOptionAvailability, proceedFromTourism,
 } from "../../../src/domain/encounter";
 import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
 import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
@@ -59,7 +59,7 @@ function nextFromMap(s: GameState): GameState {
 /** One step of the active place encounter: the first usable choice, or go on. */
 function encounterStep(s: GameState): GameState {
   const active = s.activeEncounter!;
-  const event = getActiveEncounterDefinition(active);
+  const event = activeEncounterScene(active);
   if (active.frame.choices.length) {
     const choice = active.frame.choices.find((item) => getEncounterOptionAvailability(s, item.index).available);
     expect(choice, `${event.id}: no usable choice`).toBeDefined();

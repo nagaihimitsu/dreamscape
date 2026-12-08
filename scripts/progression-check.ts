@@ -38,9 +38,11 @@ export type ProgressionContent = {
    */
   momentQuizIds?: readonly string[];
   landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean }[];
-  /** A journey's scene's encounter (journey.ink; docs/16 stage 4a-2) has no city: no city's check counts on it. */
-  encounters: readonly { id: string; cityId?: string; repeatable?: boolean; completionItemId?: string;
-    options: readonly { giftItemId?: string; consumeItemId?: string }[] }[];
+  /**
+   * The inserted scenes (the city whose `encounter`/`seen` conditions read them; their items are the scenes' sceneItems). A
+   * journey's scene (journey.ink; docs/16 stage 4a-2) has no city: no city's check counts on it.
+   */
+  encounters: readonly { id: string; cityId?: string }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /**
    * What the scenes (stage 3 tags) do with items: the ones their `# on_done: item` gives, and the ones a choice's `# give:` /
@@ -306,7 +308,6 @@ function cityModel(content: ProgressionContent, cityId: string): City {
   const base = new Map(events.map((event) => [event.id, event.condition]));
   for (const event of events)
     if (isTourEvent(content, cityId, event.id)) event.condition = { all: [...(event.condition ? [event.condition] : []), tourGate(content, cityId, event.id, base)] };
-  const encounters = content.encounters.filter((item) => item.cityId === cityId);
   const journey = journeyOf(content, cityId);
   // The journey's budget (decision: 3.3 check 9; a scene's money is not counted).
   const start = startBudget(content, journey?.initialBudget ?? content.travel.find((item) => item.cityId === (journey?.cities[0]?.id ?? cityId))?.initialBudget ?? 0);
@@ -326,8 +327,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
   }
   return {
     id: cityId, journeyId: journey?.id, order: orderOf(content, cityId), events, itemSources, clueSources,
-    itemSpends: new Set([...encounters.flatMap((item) => item.options.flatMap((option) => [option.giftItemId, option.consumeItemId].filter((id): id is string => !!id))),
-      ...scenes.flatMap((scene) => scene.spends)]),
+    itemSpends: new Set(scenes.flatMap((scene) => scene.spends)),
     maxMoney: start,
   };
 }

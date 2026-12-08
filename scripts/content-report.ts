@@ -173,7 +173,6 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
 type Definition = { id: string; file: string; where: string; rule: "id" | "place" | "story" };
 const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["battles/catalog.json", "battles", "id"],
-  ["encounters/catalog.json", "encounters", "id"],
   ["encounters/catalog.json", "items", "id"],
   ["glossary/terms.json", "terms", "id"],
   ["presentation/characters.json", "characters", "id"],

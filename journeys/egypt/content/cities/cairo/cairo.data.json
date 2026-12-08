@@ -22496,11 +22496,6 @@
         }
       ]
     },
-    "encounters/catalog.json": {
-      "schemaVersion": 1,
-      "items": [],
-      "encounters": []
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [

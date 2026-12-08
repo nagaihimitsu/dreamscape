@@ -1,6 +1,5 @@
-import { encounters } from "../../src/content/encounters";
 import {
-  encounterVisitSlot, getTourismEncounterAvailability, leaveBattleToFreeTime, startTourismEncounter,
+  encounterLandmarkId, encounterVisitSlot, getTourismEncounterAvailability, leaveBattleToFreeTime, startTourismEncounter,
 } from "../../src/domain/encounter";
 import { landmarks } from "../../src/content";
 import { advanceOccasion } from "../../src/domain/occasion";
@@ -18,10 +17,9 @@ import { readGuide } from "./read-guide";
 // a trip…; stage 4) run through their moment instead (occasion.ts, moments.ts).
 
 const landmarkOf = (encounterId: string): string => {
-  const encounter = encounters.encounters.find((item) => item.id === encounterId);
-  if (!encounter) throw new Error(`no encounter ${encounterId}`);
-  if (!encounter.landmarkId) throw new Error(`${encounterId} is not met at a landmark's visit`);
-  return encounter.landmarkId;
+  const landmarkId = encounterLandmarkId(encounterId);
+  if (!landmarkId) throw new Error(`${encounterId} is not an inserted scene met at a landmark's visit`);
+  return landmarkId;
 };
 
 /** A new observation visit of the landmark: an open observation is closed first, a first visit skips its guide. */

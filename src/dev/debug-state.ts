@@ -1,4 +1,5 @@
-import { encounterVisitSlot, landmarkVisitOrder } from "../domain/encounter";
+import { encounterLandmarkId, encounterVisitSlot, insertedScenes, insertedSceneTitle, landmarkVisitOrder, sceneLandmarkId } from "../domain/encounter";
+import { sceneById } from "../domain/scene-effects";
 import { battles, dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
@@ -31,8 +32,6 @@ export type DebugTarget = { id: string; name: string; unavailable?: string; unav
 /** Debug opens a tour-only place's scenes (tour stage 2a) only through its tour. */
 const TOUR_ONLY = { unavailable: "ツアーの場面（scene=tour）から開けます", unavailableKind: "tour" as const };
 
-type Encounter = (typeof encounters.encounters)[number];
-
 /**
  * Debug's states hold no items: items come only from encounters. An encounter met while observing
  * starts after the observation's scenes before it, played with their first choices (startEncounterScene),
@@ -41,16 +40,19 @@ type Encounter = (typeof encounters.encounters)[number];
  * moment, playing the encounters before it with their first choices, which may give the item; when
  * not, its start explains the rule.
  */
-function encounterTarget(item: Encounter): DebugTarget {
-  if (encounterVisitSlot(item.id) !== "observe") return { id: item.id, name: item.titleJa };
-  const order = item.landmarkId ? landmarkVisitOrder(item.landmarkId, "observe") : [];
-  const givenBefore = new Set(order.slice(0, Math.max(0, order.indexOf(item.id)))
-    .map((id) => encounters.encounters.find((event) => event.id === id)?.completionItemId).filter((id): id is string => !!id));
-  const choices = item.options.filter((option) => !option.deferCompletion);
-  const needed = choices.length && choices.every((option) => option.requiresItemId && !givenBefore.has(option.requiresItemId))
-    ? [...new Set(choices.map((option) => option.requiresItemId!))] : [];
+function encounterTarget(item: SceneEntry): DebugTarget {
+  const name = insertedSceneTitle(item.id);
+  if (encounterVisitSlot(item.id) !== "observe") return { id: item.id, name };
+  const landmarkId = sceneLandmarkId(item);
+  const order = landmarkId ? landmarkVisitOrder(landmarkId, "observe") : [];
+  const givenBefore = new Set(order.slice(0, Math.max(0, order.indexOf(item.id))).flatMap((id) => sceneById(id)?.done.items ?? []));
+  // The item a choice gives away or uses (`# give:`, `# use:`): it needs it.
+  const spends = (option: SceneEntry["options"][number]) => option.give?.item ?? option.use;
+  const choices = item.options.filter((option) => !option.later);
+  const needed = choices.length && choices.every((option) => spends(option) && !givenBefore.has(spends(option)!))
+    ? [...new Set(choices.map((option) => spends(option)!))] : [];
   const names = needed.map((id) => `「${encounters.items.find((entry) => entry.id === id)?.nameJa ?? id}」`).join("・");
-  return { id: item.id, name: item.titleJa, ...(needed.length ? { unavailable: `品物${names}が必要なため開けません`, unavailableKind: "item" as const } : {}) };
+  return { id: item.id, name, ...(needed.length ? { unavailable: `品物${names}が必要なため開けません`, unavailableKind: "item" as const } : {}) };
 }
 
 /**
@@ -83,8 +85,8 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     battle: battles.filter((item) => battleCityId(item.id) === cityId && !isMomentQuiz(item.id)).map((item) => mark({ id: item.id, name: item.titleJa },
       atTourOnly(item.landmarkId, episodes.find((episode) => episode.battleId === item.id)?.id ?? item.id))),
     // A landmark's visit's scenes (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
-    encounter: encounters.encounters.filter((item) => item.cityId === cityId && item.landmarkId)
-      .map((item) => (atTourOnly(item.landmarkId) ? { id: item.id, name: item.titleJa, ...TOUR_ONLY } : encounterTarget(item))),
+    encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
+      .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
     // Ordinary dates, the confession (2026-11-16) and her answer to a deferral, each opened after Debug's records of what it
     // needs (startDateScene).
     date: dates.filter((item) => (item.kind === "normal" || item.kind === "answer" || item.kind === "confession") &&
@@ -276,7 +278,7 @@ export function debugSceneLocation(settings: DebugSettings, state: GameState): s
   }
   const landmarkId = settings.scene === "tourism" ? settings.id
     : settings.scene === "battle" ? battles.find((item) => item.id === settings.id)?.landmarkId
-      : settings.scene === "encounter" ? encounters.encounters.find((item) => item.id === settings.id)?.landmarkId
+      : settings.scene === "encounter" ? encounterLandmarkId(settings.id)
         : undefined;
   const destinationId = settings.scene === "date" ? dates.find((item) => item.id === settings.id)?.destinationId : undefined;
   return landmarks.find((item) => item.id === landmarkId)?.nameJa ??

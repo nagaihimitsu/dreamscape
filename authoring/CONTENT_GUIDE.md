@@ -29,7 +29,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | 同じデータファイルの `travel`・`travelSettings` | 地点・経路・地図の出来事（`events`）、宿・予算・借りる乗り物（下の「都市内の移動（乗り物）」） |
 | `<旅行編>/scenes/catalog.json` | 差し込みの場面（道中交流・会話・ツアーの語り）の出典。場面のIDごと |
 | `::: flag`・`::: person` の欄と、データファイルの `progression/story.json` | 物語のフラグ・名前で話す人（欄）、名前付きの条件 `conditions`・人物の SNS `sns`（データファイル） |
-| 都市の台本の `::: item` の欄（条件つきの行 `linesJa` はデータファイルの `encounters/catalog.json`） | 品物（`encounters/catalog.json` の `encounters` は書かない。クイズとくじのある道中交流のカタログの形は、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1でなくした） |
+| 都市の台本の `::: item` の欄（条件つきの行 `linesJa` はデータファイルの `encounters/catalog.json`） | 品物（`encounters/catalog.json` は品物だけ。道中交流は場所のファイルの knot に書く。クイズとくじのある道中交流のカタログの形は、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1でなくした） |
 | 都市の台本の `::: word` の欄（出典 `sources` はデータファイルの `learning/local-words.json`） | その国の言葉（下の「その国の言葉」） |
 | `journey.ink` の `::: term` の欄 | 旅の図鑑の言葉（任意。下の「旅の図鑑の言葉」） |
 | `<旅行編>/presentation/` | 人物の絵（`characters.json`）、BGM・環境音・効果音（`music.json`・`ambience.json`・`sounds.json`。共通の分は `<共通>/presentation/`）、自作の絵の一覧（`own-artwork.json`） |
@@ -349,7 +349,7 @@ order: guide battle observe
 - 返答の選択（ふつうは3択。数は自由）には正誤を付けません。選択肢は日本語で書きます（2026-12-04の台本の形の4b-3から。選択肢に `# translation:` は書けず、`content:build` が止めます）。英語版の英語は、ほかの台詞と同じく英語の台本（`<ファイル名>.en.ink`。上の「英語版の訳」）に書きます。
 - 効果は、選択肢のすぐ次の行の札（品物を渡す・使う `# give:`・`# use:`、品物をもらう `# item: <品物ID>`（2026-11-27）、お金の `# money: -300`、関係値の `# rel:`、フラグの `# set:`、手がかりの `# clue: <手がかりID>`、服の `# outfit: <服ID>`（2026-11-26。下の「お店と服」）、「また今度」の `# later`、告白のデートで告白しない `# withhold` など）と、頭の `# on_done:`（`# on_done: clue <手がかりID>` も）に書きます。`# item:` は、その選択肢を選んだときに品物を手に入れます（場面の `# on_done: item` と同じく、その場面の都市の品物だけ。もう手に入れたことのある品物は、そのままです。「…を手に入れました」が出ます。手渡される行に `# item_show:` を書くと、品物の札も見せられます。例：インド編のデリーの布の店で、言い値で払うとゴーヴィンドの名刺をもらう `gt_delhi_cloth_shop.ink`）。手がかりの札は、会話で聞いたことを手がかり帳に記録します（観察で見つけた手がかりと同じ記録。推理クイズの証拠になり、条件 `clue <手がかりID>` で読めます。手がかり帳では「会話で聞いた」と出て、記録したときは短い知らせが出ます。2026-11-18）。手がかりは `::: clue` の欄で登録します（出典などはデータファイルの `tourism/catalog.json` の同じIDの項目。知らないIDやほかの旅行編の手がかりは止まります）。効果のある選択肢には、角括弧の中に `# option: <ID>` が要ります（保存に入るので、公開した後は変えません）。
 - 品物は都市の台本 `cities/<都市>/<都市>.ink` の `::: item` の欄で登録し、くれる場面（`# on_done: item <品物>` など）を書きます。手本は見本の編のしおりの露店と、しおりを渡す場面（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall`・`smp_mihon_bookmark_gift`）です。
-- クイズとくじのある道中交流のカタログの形（`encounters/catalog.json` の `encounters` の項目）は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 で書けなくなり、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1で、読むコードごとなくしました（どの旅行編も使っていませんでした）。`encounters/catalog.json` の `encounters` や `encounters/entry-rules.json` に項目を書くと、`content:build` が止めます。
+- クイズとくじのある道中交流のカタログの形（`encounters/catalog.json` の `encounters` の項目）は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 で書けなくなり、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1で、読むコードごとなくしました（どの旅行編も使っていませんでした）。2026-12-08 の段階1-2a で、ゲームは場面の表を直接読むようになり、`encounters/catalog.json` の `encounters` の欄と `encounters/entry-rules.json` のファイルもなくなりました（書くと `content:build` が知らない欄・ファイルとして止めます）。
 
 ## 簡単な通常デートを追加する
 
@@ -818,7 +818,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 ## 条件の書き方
 
-デートの開く条件 `when`・閉じる条件 `until`（デートの欄）と、道中交流の入場ルールの `when`（`encounters/entry-rules.json`）は、共通条件管理システムの同じ部品で書きます。ゲームは条件を1つの関数（`src/domain/conditions.ts` の `meets`）で判定し、条件が真になっても何も記録しません。条件を書かなければ「条件なし」です。下の表の部品は、どれも使えます。地図に出る条件（エピソード・特殊戦の欄の `when`）と、場面のInkの頭の札 `# when:`・`# until:`・`# requires:` も同じ部品です。登録の欄と頭の札では、部品を文字で1行に1つ書きます（例：`when: episode milano_galleria_episode`。欄の `when` はすべて、`until` はどれか。書ける文字は下の「場面の中の分岐」）。JSON（データファイル・入場ルール）では下の表の形で書きます。場面のInkの中では、同じ部品を文字で書いた `cond("…")` で分岐できます（下の「場面の中の分岐」）。
+デートの開く条件 `when`・閉じる条件 `until`（デートの欄）と、道中交流の頭の札 `# when:`・`# until:` は、共通条件管理システムの同じ部品で書きます。ゲームは条件を1つの関数（`src/domain/conditions.ts` の `meets`）で判定し、条件が真になっても何も記録しません。条件を書かなければ「条件なし」です。下の表の部品は、どれも使えます。地図に出る条件（エピソード・特殊戦の欄の `when`）と、場面のInkの頭の札 `# when:`・`# until:`・`# requires:` も同じ部品です。登録の欄と頭の札では、部品を文字で1行に1つ書きます（例：`when: episode milano_galleria_episode`。欄の `when` はすべて、`until` はどれか。書ける文字は下の「場面の中の分岐」）。JSON（データファイル）では下の表の形で書きます。場面のInkの中では、同じ部品を文字で書いた `cond("…")` で分岐できます（下の「場面の中の分岐」）。
 
 条件は、キーが1つだけのオブジェクトです。組み合わせは入れ子にできます。
 
@@ -893,7 +893,7 @@ until: episode milano_last_supper_episode
 
 - デートは `when` が真で、`until` が偽で、恋愛の欄（`min_romance_stage`・`min_affection`・`needs_deferred`）を満たすときに開きます。一度地図に出た特別な出来事も、`until` が真になると閉じます（`needsDeferred` のデートは、保留が終わると閉じます）。始めた後のデートは、セーブを読み込み直しても条件を調べ直しません。
 - デートが開かない理由の文は今のままの順です（`when` のすぐ下の部品で、都市のクリア → エピソード → `until` → 断られた後の待ち（`dateSinceRejection`。「新しいひとときを過ごしてから、もう一度話せます。」） → 通常デートを選べる（`not normalDateAvailable`。「今は別のひとときを選べます。」） → そのほか）。ゲームは条件の中身や関係値を理由に出しません。Debugだけが、満たしていない部品を表示します。
-- 道中交流の入場ルール（`encounters/entry-rules.json`）の `at` は、観察の `["observe"]` だけです。ほかの時点に置く交流は、Inkの頭の札で書きます（[場面の時点と順番](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)）。
+- 道中交流を置く時点は、Inkの頭の札 `# at:`・`# priority:` で書きます（[場面の時点と順番](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)）。
 - `npm run content:build` が止めるのは、形の誤り、存在しないID、旅行編が宣言していない乗り物（徒歩も数えない）、読める場所でない品物の `held`・`left_behind`、入手元のない品物、通常デートの条件（名前付きの条件の中も）の `normalDateAvailable`、互いを読み合って輪になる名前付きの条件（判定が終わらなくなる）です。止めずに注意として知らせるのは、決して満たされない条件（`never-offered`：観察だけで調べる交流が自分の観光地のエピソードやバトルを条件にしている、同じ旅の後の都市の進行を前の都市で読む、暦のない旅の `journeyDay`・`weekday`、互いを待つデート）と、行き先へ向かう移動で崩れうるデートの条件（`date-condition-trip`：地図は出かける前の状態で読み、着いた後は読み直さずに始まるので、着く頃には条件が成り立っていないことがある。例：昼だけのデートに夕方に出ると、夜に始まる。移動は時計を進め、乗った回数を足し、お金を減らすだけなので、`when` の昼（`time: day`）・お金の下限（`money` の `atLeast`）と、`until` の夜・乗った回数・お金の上限だけを知らせる。夜は眠るまで続くので、`when` の夜は知らせない（2026-11-29）。出来事の `endWindows` がどれも18:00までに終わるデートの時間帯も知らせない。時間や曜日で限るデートは、出来事の時間窓 `startWindows`・`endWindows` と、行き先の `openingWindows`・`closedWeekdays` で書けます。例：ジャイプールの返事のデート `gt_jaipur_date_answer` の `endWindows`（18:00までに終わる））です。
 
 ### 場面の中の分岐

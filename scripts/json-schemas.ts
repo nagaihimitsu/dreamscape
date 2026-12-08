@@ -4,8 +4,7 @@ import { characterCatalogSchema } from "../src/content/character-assets";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules";
-import { encounterCatalogInputSchema } from "../src/content/encounter-schemas";
+import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { journeySchema } from "../src/content/journey-schemas";
 import { glossaryCatalogSchema } from "../src/content/glossary";
@@ -59,8 +58,7 @@ const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${laye
 /** The catalogs merged from layers, by file (CATALOG_RULES). A layer's file may leave out keys, so no top-level key is required. */
 export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.ZodType }> = {
   "battles/catalog.json": { titleJa: "対決のカタログ", schema: content.battleCatalogSchema },
-  "encounters/catalog.json": { titleJa: "道中交流と品物のカタログ", schema: encounterCatalogInputSchema },
-  "encounters/entry-rules.json": { titleJa: "道中交流が起きる決まり", schema: encounterEntryRulesSchema },
+  "encounters/catalog.json": { titleJa: "品物のカタログ", schema: encounterCatalogSchema },
   "glossary/terms.json": { titleJa: "旅の図鑑の言葉", schema: glossaryCatalogSchema },
   "learning/local-words.json": { titleJa: "その国の言葉", schema: localWordsCatalogSchema },
   "presentation/ambience.json": { titleJa: "環境音とその出典・流す地点", schema: ambienceCatalogSchema },

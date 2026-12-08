@@ -12404,8 +12404,7 @@
             }
           ]
         }
-      ],
-      "encounters": []
+      ]
     },
     "learning/local-words.json": {
       "schemaVersion": 1,

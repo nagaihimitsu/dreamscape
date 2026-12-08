@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { dates, episodes, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, scenes, storyState, tagContext, tourismAssets } from "../content";
+import { dates, episodes, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
@@ -7,7 +7,7 @@ import { getPlacePhoto } from "../content/place-photo";
 import { characterForBattle, characterPicture } from "../components/character-catalog";
 import { getActiveBattleContent } from "../domain/battle";
 import { activeDateStoryId } from "../domain/date-rules";
-import { encounterCityId, getActiveEncounterDefinition } from "../domain/encounter";
+import { activeEncounterScene, encounterCityId, sceneLandmarkId } from "../domain/encounter";
 import { activeEpilogueStoryId, epilogueScene } from "../domain/epilogue";
 import { createGame, type GameState } from "../domain/game";
 import { openOccasion } from "../domain/occasion";
@@ -72,11 +72,11 @@ function sceneStoryOf(state: GameState): SceneStory | null {
   try {
     const encounter = state.activeEncounter;
     if (encounter) {
-      const definition = getActiveEncounterDefinition(encounter);
-      const person = scenePerson(storyState.people, scenes.find((scene) => scene.id === definition.id)?.people);
+      const definition = activeEncounterScene(encounter);
+      const person = scenePerson(storyState.people, definition.people);
       return { storyId: encounter.storyId, storyState: encounter.storyState, frame: encounter.frame,
         look: { sceneId: definition.id, cityId: encounterCityId(definition, state), enemyFigure: person?.characterId ?? "enemy",
-          ...landmarkPhoto(definition.landmarkId) } };
+          ...landmarkPhoto(sceneLandmarkId(definition)) } };
     }
     const epilogue = state.activeEpilogue;
     if (epilogue) {

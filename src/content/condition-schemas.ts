@@ -4,7 +4,7 @@ import { isObject } from "./json-object";
 
 /**
  * Conditions (the common condition system): JSON written by authors in date catalogs
- * (`when`/`until`) and encounter entry rules (`when`), and made by content:build from the
+ * (`when`/`until`), and made by content:build from the
  * text of Ink's head tags and of a scene's `cond("…")` (condition-text.ts), judged only by
  * `meets` (src/domain/conditions.ts). Light module (zod only): the runtime parses
  * the generated catalogs with it.

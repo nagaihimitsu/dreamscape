@@ -18,8 +18,7 @@ import { gameForm, type CityForm } from "./game-forms";
 import { journeyFilesShip, type Journey } from "../src/content/journey-catalog";
 import { catalogFields, partRule, type MergedKind } from "../src/content/catalog-rules";
 import { CORE_LAYER, provenanceOwners, splitValue, type Owners } from "./catalog-split";
-import { normalizeEncounterCatalog, encounterCatalogSchema } from "../src/content/encounter-schemas";
-import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules";
+import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { characterCatalogSchema } from "../src/content/character-assets";
 import { soundCatalogSchema } from "../src/content/sounds";
 import { storyFileOf } from "../src/content/story-address";
@@ -300,30 +299,13 @@ export function journeyParts(
     if (layer !== CORE_LAYER && !journeys.has(layer)) throw new Error(`A catalog's part of an unknown layer: ${layer}`);
     return of(layer);
   };
-  const encounterLayers = new Map<string, string>();
   // A story ID (`places/<file>`) or a scene's address (its knot's name): the layer of the story that holds it.
   const storyLayerOf = (value: unknown) => storyLayer.get(storyLayer.has(String(value)) ? String(value) : storyFileOf(String(value), knotFiles) ?? "") ?? CORE_LAYER;
-  // What a check adds to a catalog after its merged items: the encounters a place file inserts (with their stories), and
-  // their entry rules and those of the encounters' head tags (with their encounters).
-  const added: Partial<Record<MergedKind, Partial<Owners>>> = {
-    "encounters/catalog.json": { item: (name, _index, item) => {
-      if (name !== "encounters") throw new Error(`encounters/catalog.json: cannot tell which layer gives ${name}`);
-      return storyLayerOf((item as { storyId?: unknown }).storyId);
-    } },
-    "encounters/entry-rules.json": { item: (_name, _index, item) => {
-      const encounterId = String((item as { encounterId?: unknown }).encounterId);
-      const layer = encounterLayers.get(encounterId);
-      if (layer === undefined) throw new Error(`encounters/entry-rules.json: an entry rule of an unknown encounter ${encounterId}`);
-      return layer;
-    } },
-  };
   for (const [kind, value] of Object.entries(extras.catalogs ?? {}) as [MergedKind, unknown][]) {
     const fields = catalogFields(kind);
     const merged = sources.catalogs?.[kind];
     if (!fields || !merged) throw new Error(`${kind}: no merged catalog to split for the journeys' parts`);
-    const owners = provenanceOwners(kind, merged, layerOfFile, added[kind]);
-    if (kind === "encounters/catalog.json")
-      ((value as { encounters?: { id: string }[] }).encounters ?? []).forEach((item, index) => encounterLayers.set(item.id, owners.item("encounters", index, item)));
+    const owners = provenanceOwners(kind, merged, layerOfFile);
     const split = splitValue(value, { mode: "nested", fields }, owners);
     shared.catalogs[kind] = split.shared;
     for (const [layer, fragment] of split.journeys) layerOf(layer).catalogs[kind] = fragment;
@@ -394,7 +376,6 @@ export type PartFile = keyof typeof GENERATED_FILE_RULES;
 export const PART_CATALOGS = [
   "battles/catalog.json",
   "encounters/catalog.json",
-  "encounters/entry-rules.json",
   "learning/local-words.json",
   "presentation/characters.json",
   "presentation/dialogue-expressions.json",
@@ -414,15 +395,12 @@ export const PART_CATALOGS = [
 /**
  * Each catalog of PART_CATALOGS as the game reads it, from the generated mirror's (the catalog overrides, else the merged
  * sources): the mirror holds most in their schemas' form already (game-forms.ts GAME_CHECKED_CATALOGS); the others are
- * put in it here, so that the game reads none of them checking it again: the encounters with their shorthands written
- * out (normalizeEncounterCatalog), their entry rules, the characters and the sounds.
+ * put in it here, so that the game reads none of them checking it again: the items, the characters and the sounds.
  */
 export function partCatalogValues(sources: Pick<ContentSources, "catalogs">, overrides: Partial<Record<CatalogKind, unknown>>): Partial<Record<MergedKind, unknown>> {
   const value = (kind: MergedKind) => overrides[kind] ?? sources.catalogs[kind]?.value;
-  const landmarks = (value("tourism/catalog.json") as { landmarks?: { id: string; cityId: string }[] } | undefined)?.landmarks ?? [];
   const forms: Partial<Record<MergedKind, (data: unknown) => unknown>> = {
-    "encounters/catalog.json": (data) => gameForm(encounterCatalogSchema, normalizeEncounterCatalog(data, landmarks), "encounters/catalog.json"),
-    "encounters/entry-rules.json": (data) => gameForm(encounterEntryRulesSchema, data, "encounters/entry-rules.json"),
+    "encounters/catalog.json": (data) => gameForm(encounterCatalogSchema, data, "encounters/catalog.json"),
     "presentation/characters.json": (data) => gameForm(characterCatalogSchema, data, "presentation/characters.json"),
     "presentation/sounds.json": (data) => gameForm(soundCatalogSchema, data, "presentation/sounds.json"),
   };
