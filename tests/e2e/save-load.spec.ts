@@ -87,7 +87,7 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   await ops.startJourney(page, "milano");
   await ops.goTo(page, "p_duomo");
   await ops.readGuideToQuiz(page);
-  // The talk's line before the first quiz call, with its 「問題へ進む」.
+  // The talk's line before the first quiz call: a tap on it reads on to the question (docs/17 stage 2c-4: the quiz is the scene's).
   const talk = await playUntil(page, (state) => !!state.activeScene && !state.activeScene.call && !state.activeScene.answers?.length &&
     state.activeScene.frame.choices.some((choice) => choice.call === "quiz"));
   const cutIn = page.getByTestId("quiz-cutin");
@@ -98,7 +98,7 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
     await answerPoint());
   // The page's clock is held, so the cut-in cannot end by itself before it is looked at.
   await ops.holdClock(page);
-  await page.getByTestId("battle-advance").click();
+  await page.getByTestId("dialogue-text").click();
   await expect(cutIn).toBeVisible();
   await expect(cutIn.getByRole("status")).toHaveText("Quiz");
   // The end of the talk holds every tap for a moment (story-scene-change.ts); after it the cut-in, still there
@@ -450,6 +450,8 @@ test("an unreadable save stays as it was until the player backs it up and starts
   // Starting again keeps the original bytes under a backup key of the same journey.
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを退避して新しく始める" }).click();
+  // Milan opens with its opening movie (manifest openingMovie), between the press and the start: skipped, as a player may.
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   const storage = await allStorage(page);
   const backups = Object.keys(storage).filter((key) => key.startsWith(`${saveKey()}.backup.`));
@@ -473,6 +475,8 @@ test("with manual saving, an unreadable save stays in place until the first セ�
 
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを残して新しく始める" }).click();
+  // Milan opens with its opening movie (manifest openingMovie), between the press and the start: skipped, as a player may.
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect((await allStorage(page))[saveKey()]).toBe(damaged);
   expect(await backups()).toEqual([]);
@@ -500,6 +504,8 @@ test("an unreadable save that another tab replaces before the start is kept, and
 
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを退避して新しく始める" }).click();
+  // Milan opens with its opening movie (manifest openingMovie), between the press and the start: skipped, as a player may.
+  await ops.skipOpeningMovie(page);
   await expect(page.getByText("別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
   await expect(page.getByLabel("主人公の名前")).toBeVisible();
   await expect(page.getByTestId("travel-menu")).toHaveCount(0);
