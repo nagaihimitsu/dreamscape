@@ -1,8 +1,9 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { landmarks, sceneConditions, scenes } from "../content";
+import { episodes, landmarks, sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
+import { landmarkOfScene } from "../domain/scene";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { debugEpisodes, debugFlagIds, withDebugEpisodes } from "./debug-edits";
@@ -62,11 +63,13 @@ function neededFlags(condition: Condition | undefined): string[] {
 
 /**
  * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
- * already: the Egyptian museum's and Ibn Tulun's), or that a cleared city no longer reaches (its `# until:` the city's
- * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), opened from the city's start with the city's episodes finished
- * one by one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). The flags its own
- * `# when:` needs are given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night
- * sets, also puts Khan el-Khalili's episode on the map); an episode not on the map then is passed over.
+ * already: the Egyptian museum's and Ibn Tulun's), that a cleared city no longer reaches (its `# until:` the city's
+ * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), or that Debug's cleared city has played already (a scene after a
+ * landmark's quiz scene, which the city's walk plays as the map does since docs/17 stage 2c-2: the Sphinx's papyrus shop),
+ * opened from the city's start with the city's episodes finished one by one, as few as let it start (the same way a date
+ * opens before an episode: dateBeforeEpisode). The flags its own `# when:` and its landmark's episode's `when:` need are
+ * given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night sets, also puts Khan
+ * el-Khalili's and the Sphinx's episodes on the map); an episode not on the map then is passed over.
  * The launch as it is when it starts as it is, or when no number of episodes lets it.
  */
 function withEpisodesToReach(launch: DebugSettings): DebugSettings {
@@ -77,7 +80,10 @@ function withEpisodesToReach(launch: DebugSettings): DebugSettings {
     try { createDebugState(settings); return true; } catch { return false; }
   };
   const offered = debugFlagIds(launch.cityId ?? "");
-  const flags = [...new Set(neededFlags(scenes.find((scene) => scene.id === launch.id)?.when))].filter((id) => offered.includes(id));
+  const landmarkId = landmarkOfScene(launch.id);
+  const visit = landmarkId ? episodes.find((episode) => episode.landmarkId === landmarkId) : undefined;
+  const flags = [...new Set([...neededFlags(scenes.find((scene) => scene.id === launch.id)?.when), ...neededFlags(visit?.when)])]
+    .filter((id) => offered.includes(id));
   const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, progress: "initial", episodes: [...ids], ...(flags.length ? { flags } : {}) });
   const finishes = (ids: readonly string[]) => {
     try { withDebugEpisodes(debugCityState(launch.cityId ?? "", "initial"), ids); return true; } catch { return false; }

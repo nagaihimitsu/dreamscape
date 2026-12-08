@@ -51,8 +51,9 @@ describe("cond in a scene's Ink", () => {
   }, 120000);
 
   it("stops a condition naming what does not exist (an undeclared flag too)", async () => {
-    await epilogueWith("battle no_such_battle");
-    await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown battle in a condition of the scene ${epilogueFile} (cond("battle no_such_battle")): no_such_battle`);
+    // docs/17 stage 2c-1: a quiz is a scene, read by done <scene> (the condition battle <ID> is gone).
+    await epilogueWith("done no_such_scene");
+    await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown scene in a condition of the scene ${epilogueFile} (cond("done no_such_scene")): no_such_scene`);
     await epilogueWith("flag milano_x");
     await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown flag (progression/story.json) in a condition of the scene ${epilogueFile} (cond("flag milano_x")): milano_x`);
   }, 120000);

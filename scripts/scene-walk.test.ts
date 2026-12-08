@@ -168,7 +168,7 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
 
   it("warns at every moment, not only a visit: the same priority in two files, a repetition without until, 「また今度」 that never comes back (2.5, 2.6)", () => {
     const places = { landmarksAt: (place: string) => (place === "x_tower" ? ["x_tower"] : []), datesAt: (place: string) => (place === "x_square" ? ["smp_x_date"] : []),
-      finaleAt: (place: string) => (place === "x_square" ? "x" : undefined), finaleScene: (scene: string) => scene === "smp_x_final",
+      finaleAt: (place: string) => (place === "x_square" ? "smp_x_final" : undefined), finaleScene: (scene: string) => scene === "smp_x_final",
       clearScene: (scene: string) => scene === "smp_x_end" };
     const at = (moment: string, priority = "-1", file = "places/smp_x_tower") => ({ ...scenesAt(moment, priority, { folderCityId: "x" })[0], story: { storyId: file, knot: "smp_x_moment" } });
     const kinds = (scenes: ReturnType<typeof at>[]) => momentWarnings(scenes, places).map((warning) => warning.kind);
@@ -176,6 +176,9 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     const hotel = momentWarnings([{ ...at("hotel x_hotel"), id: "a" }, { ...at("hotel x_hotel", "-1", "places/smp_x_end"), id: "b" }], places);
     expect(hotel).toEqual([{ kind: "same-priority", message: expect.stringMatching(/^Scenes share a priority: a, b have priority -1 at hotel x; .*places\/smp_x_tower, places\/smp_x_end/u) }]);
     expect(kinds([{ ...at("date smp_x_date"), id: "a" }, { ...at("place x_square", "-1", "places/smp_x_end"), id: "b" }])).toEqual(["same-priority"]);
+    // The finale's place and the finale's scene (# at: scene; docs/17 stage 2c-3a) are one moment.
+    expect(momentWarnings([{ ...at("scene smp_x_final"), id: "a" }, { ...at("place x_square", "-1", "places/smp_x_end"), id: "b" }], places)).toEqual([
+      { kind: "same-priority", message: expect.stringMatching(/^Scenes share a priority: a, b have priority -1 at scene smp_x_final; /u) }]);
     expect(kinds([{ ...at("hotel x_hotel"), id: "a" }, { ...at("hotel x_hotel", "+1", "places/smp_x_end"), id: "b" }, { ...at("hotel x_hotel"), id: "c" }])).toEqual([]);
     const trip = (from: string, file: string, id: string) => ({ ...at("hotel x_hotel", "-1", file), id, at: [{ trip: "walk", from }] });
     expect(kinds([trip("x_hotel", "places/smp_x_tower", "a"), trip("x_gate", "places/smp_x_end", "b")])).toEqual([]);

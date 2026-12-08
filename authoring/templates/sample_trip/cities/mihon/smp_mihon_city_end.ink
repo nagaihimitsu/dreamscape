@@ -2,8 +2,8 @@
 // - エピローグ（smp_mihon_hotel.ink の smp_mihon_epilogue。# at: のない場面）を始める時を、作者が
 //   「# then: smp_mihon_epilogue」で決める。ほかの旅行編は、フィナーレの場面の頭に書いて、すぐ続ける。
 // - then: は、その場面を終えるとすぐ進む。同じ時点の残りの場面は流れない。
-// - 「もう少し、歩こう」を選んだ人も、翌朝の宿の場面（受け皿）でエピローグへ進む。受け皿がないと、都市を
-//   クリアできなくなり（クリアはエピローグの # on_done: clear）、ビルドと探索テストが止める（見本の編は都市が1つ＝旅の最後の都市のため）。
+// - 「もう少し、歩こう」を選んだ人は、翌朝の宿の場面（受け皿。必須の宿の場所のファイル smp_mihon_hotel.ink の
+//   smp_mihon_last_morning）でエピローグへ進む。このファイルを外しても、エピローグはその朝の場面から開く。
 // - 選択のない支払い（# on_done: money -20）の例も入れた。
 INCLUDE modules.ink
 -> DONE
@@ -42,19 +42,4 @@ INCLUDE modules.ink
     # speaker: heroine
     やった。宿に戻るまで、まだ時間あるよね
 -
--> END
-
-// ───── 宿の時点の +2：起きた後。「もう少し歩く」を選んだ人も、次の朝にはエピローグへ（受け皿）。
-=== smp_mihon_last_morning ===
-# scene
-# title: この街の最後の朝
-# at: hotel mihon_hotel
-# priority: +2
-# when: episode smp_mihon_finale
-# when: not done smp_mihon_epilogue
-# then: smp_mihon_epilogue
-# sources: none
-# background: smp_bg_mihon_hotel
-# speaker: heroine
-おはよう。窓の外、今日も三時。……そろそろ、この街ともお別れだね
 -> END

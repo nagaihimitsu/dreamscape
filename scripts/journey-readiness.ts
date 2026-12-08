@@ -126,6 +126,9 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
         if (!special || !place?.landmarkIds?.includes(special.id))
           problem(eventIssues, "special_place_mismatch", `特殊戦の観光地・地点が不一致: ${event.id}`);
         if (!input.storyExists(event.id)) problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${event.id}`);
+      } else if (input.mapSceneIds?.includes(event.id)) {
+        // A scene the map starts (docs/17 stage 2b): no episode nor date; its knot is the event's own (mapSceneIds read it), and
+        // content:build checks the scene.
       } else if (event.category === "main") {
         const episode = input.journey.episodes.find((item) => item.id === event.id);
         if (!episode) problem(eventIssues, "episode_missing", `観光エピソードが未登録: ${event.id}`);

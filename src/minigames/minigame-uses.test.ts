@@ -34,19 +34,31 @@ function sceneOn(state: GameState): string {
 }
 /**
  * Where the scene's story is (its Ink state and line, and its phase: a quiz's question and its feedback hold the same line;
- * and its answers: the feedback after a right and a wrong answer hold the same line too, and the story after it may
- * branch on the score), to walk each place once.
+ * and its answers as Ink reads them, their count, the right ones and whether the last was right (quiz_score, quiz_correct;
+ * scene-quiz.ts quizVariables): the feedback after a right and a wrong answer hold the same line too, and the story after it
+ * may branch on them; which wrong option was taken is not read), to walk each place once.
  */
 function placeOf(state: GameState): string {
   const active = state.activeScene ?? state.activeTourism ?? state.activeDate;
   const frame = active && "frame" in active ? active.frame : null;
   const phase = state.activeScene?.call ?? (active && "phase" in active ? active.phase : "");
-  const score = JSON.stringify(state.activeScene?.answers ?? []);
+  const answers = state.activeScene?.answers ?? [];
+  const score = `${answers.length}/${answers.filter((answer) => answer.correct).length}/${answers.at(-1)?.correct ?? ""}`;
   // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
-  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's).
-  const story = state.activeScene?.call === "reasoning" ? JSON.stringify(state.activeScene.reasoning)
+  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's). The
+  // loop is the scene's own Ink since docs/17 stage 2 (its `(stop)` gather), so from its first stop on, the lines of the loop
+  // and after it are the same place whichever way the loop went: Ink's counts (visits and turns) are left out there.
+  const reasoning = state.activeScene?.reasoning;
+  const story = state.activeScene?.call === "reasoning" ? JSON.stringify(reasoning)
+    : reasoning && state.activeScene ? `${JSON.stringify(reasoning)}|${withoutInkCounts(state.activeScene.storyState)}`
     : active && "storyState" in active ? active.storyState : "";
   return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
+}
+/** An Ink state without its visit counts and turns (where the story is, its variables and choices stay). */
+function withoutInkCounts(storyState: string | null): string {
+  if (!storyState) return "";
+  const { visitCounts: _visits, turnIndices: _turns, turnIdx: _turn, ...rest } = JSON.parse(storyState) as Record<string, unknown>;
+  return JSON.stringify(rest);
 }
 const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeTourism ?? state.activeDate)?.frame ?? null);
 

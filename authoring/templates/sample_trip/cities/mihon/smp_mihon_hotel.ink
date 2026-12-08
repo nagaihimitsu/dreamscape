@@ -5,7 +5,8 @@ INCLUDE modules.ink
 -> DONE
 
 // ───── 都市エピローグ：都市フィナーレのあとに読む短い締めくくり。種類のない場面（# scene）で、# at: を書かず、
-//   街の終わりの場面（smp_mihon_city_end.ink）の # then: smp_mihon_epilogue が開く。終えると都市クリア（# on_done: clear）。
+//   ほかの場面の # then: smp_mihon_epilogue が開く（下の「この街の最後の朝」と、任意の部分の街の終わりの場面
+//   smp_mihon_city_end.ink のフィナーレの後の広場）。終えると都市クリア（# on_done: clear）。
 // - 日本語の選択肢と、選択肢のすぐ次の行の効果の札（# rel: など）を書ける（段階3a）。# effect は置かない。
 //   効果のある選択肢には # option: を付ける。
 // - romance_stage（1〜4）と ending_reached で少しだけ分岐してよい。全組合せで台詞が出るようにする。
@@ -55,4 +56,24 @@ INCLUDE modules.ink
     # emotion: smile
     来られるときに、また来よう。今度は、わたしが鐘を鳴らしてもらう番かも
 }
+-> END
+
+// ───── 宿の時点の +2：起きた後。フィナーレを終えた次の朝に、エピローグへ進む（# then: smp_mihon_epilogue）。
+// - 見本の街のフィナーレの場面は頭に # then: を書かないので、フィナーレの後は街歩きに戻る。この場面が、エピローグを
+//   始める必須の道（ほかの旅行編は、フィナーレの場面の頭の # then: ですぐに開く）。任意の部分の街の終わり
+//   （smp_mihon_city_end.ink）を入れると、フィナーレのすぐ後の広場でも始められ、この朝は「もう少し、歩こう」を選んだ人の受け皿になる。
+// - これがないと都市をクリアできなくなり（クリアはエピローグの # on_done: clear）、ビルドと探索テストが止める
+//   （見本の編は都市が1つ＝旅の最後の都市のため）。
+=== smp_mihon_last_morning ===
+# scene
+# title: この街の最後の朝
+# at: hotel mihon_hotel
+# priority: +2
+# when: episode smp_mihon_finale
+# when: not done smp_mihon_epilogue
+# then: smp_mihon_epilogue
+# sources: none
+# background: smp_bg_mihon_hotel
+# speaker: heroine
+おはよう。窓の外、今日も三時。……そろそろ、この街ともお別れだね
 -> END
