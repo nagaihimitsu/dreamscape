@@ -1,5 +1,8 @@
-import type { VisitPriority } from "../content/encounter-entry-rules";
+import type { SceneEntry } from "../content/scene-schemas";
 import { storyFileOf } from "../content/story-address";
+
+/** An inserted scene's `# priority:` (the scene table's): a whole number, or after one main part of its moment. */
+export type VisitPriority = NonNullable<SceneEntry["priority"]>;
 
 /**
  * Where the encounters of a landmark's visit run (the unified event design, stage 1). Pure: it
@@ -17,7 +20,7 @@ export type VisitSlot = "before" | "afterGuide" | "observe" | "afterBattle" | "a
  * What the order needs of an encounter: its landmark, its story (address; the same priority runs in
  * file-name order, and within one place file in written order: `order`) and its rule's priority.
  */
-export type MomentEntry = { encounterId: string; landmarkId: string; storyId: string; priority?: VisitPriority; order?: number };
+export type MomentEntry = { sceneId: string; landmarkId: string; storyId: string; priority?: VisitPriority; order?: number };
 
 export function visitSlot(priority: VisitPriority | undefined): VisitSlot {
   if (priority === "after guide") return "afterGuide";
@@ -44,12 +47,12 @@ const byStoryId = (left: MomentEntry, right: MomentEntry) => {
  */
 export function visitOrder(entries: readonly MomentEntry[], landmarkId: string, slot: VisitSlot): string[] {
   const own = entries.filter((entry) => entry.landmarkId === landmarkId && visitSlot(entry.priority) === slot);
-  if (slot === "afterGuide" || slot === "afterBattle") return own.sort(byStoryId).map((entry) => entry.encounterId);
+  if (slot === "afterGuide" || slot === "afterBattle") return own.sort(byStoryId).map((entry) => entry.sceneId);
   if (slot === "observe")
     return [...own.filter((entry) => entry.priority === undefined), ...own.filter((entry) => entry.priority !== undefined).sort(byStoryId)]
-      .map((entry) => entry.encounterId);
+      .map((entry) => entry.sceneId);
   return own.sort((left, right) => (left.priority as number) - (right.priority as number) || byStoryId(left, right))
-    .map((entry) => entry.encounterId);
+    .map((entry) => entry.sceneId);
 }
 
 /**

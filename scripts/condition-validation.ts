@@ -52,7 +52,7 @@ export type ConditionContent = {
 export type ConditionOwner = { label: string; cityId: string; conditions: { field: string; condition: Condition }[] };
 
 const KIND_LABELS: Record<LeafReference["kind"], string> = {
-  episode: "episode", city: "city", battle: "battle", landmark: "landmark", encounter: "encounter", date: "date", item: "item", mode: "transport mode",
+  episode: "episode", city: "city", battle: "battle", landmark: "landmark", scene: "scene", date: "date", item: "item", mode: "transport mode",
   flag: "flag (progression/story.json)", person: "person (progression/story.json)", condition: "named condition (progression/story.json)",
   clue: "clue (tourism/catalog.json)", tour: "tour or its offer (tours/)", outfit: "outfit (shop/catalog.json)",
   post: "SNS post (cities/<city>/posts.ink)", comment: "SNS comment (cities/<city>/posts.ink)",
@@ -92,12 +92,12 @@ export function mapConditionOwners(content: Pick<ConditionContent, "episodes" | 
 
 /** The entry rules' `when`, checked in each encounter's city. Rules naming an unknown encounter are refused elsewhere. */
 export function entryRuleConditionOwners(content: Pick<ConditionContent, "encounters">,
-  rules: readonly { encounterId: string; when?: Condition }[]): ConditionOwner[] {
+  rules: readonly { sceneId: string; when?: Condition }[]): ConditionOwner[] {
   return rules.flatMap((rule) => {
-    const encounter = content.encounters.find((item) => item.id === rule.encounterId);
+    const encounter = content.encounters.find((item) => item.id === rule.sceneId);
     return encounter && rule.when
       // A journey's scene's (no city): only the names it reads are checked, as a named condition's.
-      ? [{ label: `the entry rule of encounter ${rule.encounterId}`, cityId: encounter.cityId ?? "", conditions: [{ field: "when", condition: rule.when }] }]
+      ? [{ label: `the entry rule of encounter ${rule.sceneId}`, cityId: encounter.cityId ?? "", conditions: [{ field: "when", condition: rule.when }] }]
       : [];
   });
 }
@@ -112,7 +112,7 @@ export function referenceCity(content: ConditionContent, reference: LeafReferenc
       return battle?.cityId ?? content.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId;
     }
     case "landmark": return content.landmarks.find((item) => item.id === reference.id)?.cityId;
-    case "encounter": return content.encounters.find((item) => item.id === reference.id)?.cityId;
+    case "scene": return content.encounters.find((item) => item.id === reference.id)?.cityId;
     case "date": return content.dates.find((item) => item.id === reference.id)?.chapterId;
     case "item": return content.items.find((item) => item.id === reference.id)?.cityId;
     case "person": return content.people?.find((item) => item.id === reference.id)?.cityId;
@@ -137,7 +137,7 @@ function exists(content: ConditionContent, reference: LeafReference): boolean {
     case "city": return content.cities.some((item) => item.id === reference.id);
     case "battle": return content.battles.some((item) => item.id === reference.id);
     case "landmark": return content.landmarks.some((item) => item.id === reference.id);
-    case "encounter": return content.encounters.some((item) => item.id === reference.id);
+    case "scene": return content.encounters.some((item) => item.id === reference.id);
     case "date": return content.dates.some((item) => item.id === reference.id);
     case "item": return content.items.some((item) => item.id === reference.id);
     case "mode": return true;
@@ -283,7 +283,7 @@ export function unfindableClueConditionWarnings(content: Pick<ConditionContent, 
         "observation finds (its landmark has observation: false); give it in a scene, or the scene never runs or the choice never shows (not stopped)",
     }))));
 }
-type EntryRule = { encounterId: string; priority?: number | `after ${string}`; when?: Condition };
+type EntryRule = { sceneId: string; priority?: number | `after ${string}`; when?: Condition };
 
 /**
  * An entry rule looked up while observing or before the landmark's main part whose `when` needs
@@ -292,7 +292,7 @@ type EntryRule = { encounterId: string; priority?: number | `after ${string}`; w
  */
 function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
   return rules.flatMap((rule): ConditionWarning[] => {
-    const encounter = content.encounters.find((item) => item.id === rule.encounterId);
+    const encounter = content.encounters.find((item) => item.id === rule.sceneId);
     if (!encounter?.landmarkId || !rule.when || (typeof rule.priority === "number" && rule.priority > 0)) return [];
     const own = requiredLeaves(rule.when).flatMap((leaf) => {
       if ("episodeCompleted" in leaf && content.episodes.find((item) => item.id === leaf.episodeCompleted)?.landmarkId === encounter.landmarkId)
@@ -411,7 +411,7 @@ function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
 function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
   const shown = (priority: number | string) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
   const placed = rules.flatMap((rule) => {
-    const encounter = content.encounters.find((item) => item.id === rule.encounterId);
+    const encounter = content.encounters.find((item) => item.id === rule.sceneId);
     // A scene at a moment other than a visit (stage 4) has no landmark: the visit's warnings do not read it.
     return encounter?.landmarkId && rule.priority !== undefined ? [{ rule, encounter: { ...encounter, landmarkId: encounter.landmarkId }, priority: rule.priority }] : [];
   });

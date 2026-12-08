@@ -20,7 +20,7 @@ export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", 
  * Kinds a place file may hold (a hotel's place file may hold its city's arrival and epilogue knots; their moments' talks may be in any place
  * file; a tour's file, `places/<tourId>`, holds its legs' narrations, `tour_leg`).
  */
-export const PLACE_KINDS: readonly SceneKind[] = ["talk", "encounter", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"];
+export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -129,7 +129,8 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
         if (heads.length !== tags.length) throw new Error(`Write each head tag on its own line (${at(index)}): ${line.trim()}`);
         for (const tag of tags) {
           if (/[{}]/u.test(tag.value)) throw new Error(`A head tag is plain text, without {…} (${at(index)}): # ${tag.key}: ${tag.value}`);
-          if (!tag.value) throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
+          // A bare `# scene` heads a scene of no other kind (docs/17 stage 1-2b); every other head tag has a value.
+          if (!tag.value && tag.key !== "scene") throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
         }
         current.head.push(...heads);
         kept[index] = "";
@@ -414,10 +415,15 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     if (found.length > 1) throw new Error(`Write # ${key}: once in the head of ${knot.name}`);
     return found[0];
   };
-  const kind = single("scene");
-  if (!kind) throw new Error(`The head of ${knot.name} needs # scene: (${PLACE_KINDS.join(", ")}); a knot without a head is a helper knot`);
-  if (!(PLACE_KINDS as readonly string[]).includes(kind))
-    throw new Error(`# scene: ${kind} is not available in a place file (${PLACE_KINDS.join(", ")})`);
+  const written = single("scene");
+  const kinds = `# scene, or # scene: ${PLACE_KINDS.filter((item) => item !== "scene").join(", ")}`;
+  if (written === undefined) throw new Error(`The head of ${knot.name} needs ${kinds}; a knot without a head is a helper knot`);
+  if (written === "talk" || written === "encounter")
+    throw new Error(`# scene: ${written} is now a bare # scene (${knot.name}; docs/17 stage 1-2b)`);
+  // A bare `# scene`: a scene of no other kind (the game places it at its # at:).
+  const kind = written || "scene";
+  if (kind === "scene" ? written !== "" : !(PLACE_KINDS as readonly string[]).includes(kind))
+    throw new Error(`# scene: ${kind} is not available in a place file (${kinds})`);
   const at = values("at").map((value) => parseAt(value));
   const priorityText = single("priority");
   let priority: PlaceHead["priority"];
@@ -444,7 +450,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   const then = single("then");
   const hint = single("hint");
   if (hint !== undefined && kind !== "date")
-    throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene: ${kind} です。デートの knot に書いてください` +
+    throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene${kind === "scene" ? "" : `: ${kind}`} です。デートの knot に書いてください` +
       `（# hint: is a date's head tag; ${knot.name} is a ${kind}）。`);
   return {
     kind: kind as SceneKind,

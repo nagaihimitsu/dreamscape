@@ -15,7 +15,7 @@ type ScreenFiles = {
   BattleScreen: typeof import("../features/battle/BattleScreen").BattleScreen;
   TourismScreen: typeof import("../features/tourism/TourismScreen").TourismScreen;
   FreeTimeHub: typeof import("../features/journey/FreeTimeHub").FreeTimeHub;
-  EncounterScreen: typeof import("../features/journey/EncounterScreen").EncounterScreen;
+  SceneScreen: typeof import("../features/journey/SceneScreen").SceneScreen;
   EpilogueScreen: typeof import("../features/journey/EpilogueScreen").EpilogueScreen;
 };
 export type PlayScreens = GameFiles & ScreenFiles;
@@ -38,10 +38,10 @@ const game = once(() => Promise.all([import("./GameApp"), import("../content")])
 })));
 const screens = once(() => Promise.all([
   import("../features/romance/RomanceScene"), import("../features/battle/BattleScreen"), import("../features/tourism/TourismScreen"),
-  import("../features/journey/FreeTimeHub"), import("../features/journey/EncounterScreen"), import("../features/journey/EpilogueScreen"),
+  import("../features/journey/FreeTimeHub"), import("../features/journey/SceneScreen"), import("../features/journey/EpilogueScreen"),
 ]).then(([romance, battle, tourism, freeTime, encounter, epilogue]): ScreenFiles => ({
   RomanceScene: romance.RomanceScene, BattleScreen: battle.BattleScreen, TourismScreen: tourism.TourismScreen,
-  FreeTimeHub: freeTime.FreeTimeHub, EncounterScreen: encounter.EncounterScreen, EpilogueScreen: epilogue.EpilogueScreen,
+  FreeTimeHub: freeTime.FreeTimeHub, SceneScreen: encounter.SceneScreen, EpilogueScreen: epilogue.EpilogueScreen,
 })));
 
 /** Loads the game's files (a title without a save shows with them). */
@@ -70,7 +70,7 @@ const notYet = () => null;
  */
 export function screenViews(): ScreenFiles {
   return screens.get() ?? {
-    RomanceScene: notYet, BattleScreen: notYet, TourismScreen: notYet, FreeTimeHub: notYet, EncounterScreen: notYet, EpilogueScreen: notYet,
+    RomanceScene: notYet, BattleScreen: notYet, TourismScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet, EpilogueScreen: notYet,
   } as unknown as ScreenFiles;
 }
 

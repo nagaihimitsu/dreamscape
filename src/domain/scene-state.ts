@@ -2,11 +2,11 @@ import { z } from "zod";
 import { storyFrameSchema } from "../story/runtime";
 
 /**
- * An inserted scene of a place file in progress (`# scene: talk` / `encounter`; scene-effects.ts). Where it goes on from is
+ * An inserted scene of a place file in progress (a bare `# scene`; scene-effects.ts). Where it goes on from is
  * the moment record (state.occasion; stage 3b), not the scene.
  */
-export const activeEncounterSchema = z.object({
-  encounterId: z.string().min(1),
+export const activeSceneSchema = z.object({
+  sceneId: z.string().min(1),
   runId: z.string().min(1),
   contentHash: z.string().min(1),
   storyId: z.string().min(1),
@@ -18,4 +18,4 @@ export const activeEncounterSchema = z.object({
     roll: z.number().int().min(0).max(9999).optional() }).strict()),
 }).strict();
 
-export type ActiveEncounter = z.infer<typeof activeEncounterSchema>;
+export type ActiveScene = z.infer<typeof activeSceneSchema>;

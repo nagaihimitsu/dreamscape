@@ -17,7 +17,7 @@ import "./encounter.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
-export type EncounterScreenView = {
+export type SceneScreenView = {
   id: string;
   revision: number;
   /** The scene's heading: the name of the place where it happens (unified event design, decision 1). */
@@ -50,7 +50,7 @@ export type EncounterScreenView = {
   minute: number;
   /** The names a phone's messages show (LineStage). */
   phoneNames?: PhoneNames;
-  /** The line's choices, with their prices where one costs money (encounterScreenView). */
+  /** The line's choices, with their prices where one costs money (sceneScreenView). */
   choices: ChoiceView[];
   /** The line's `# minigame:`: played in place of the choices (ChoicePoint, docs/13 1.5). */
   minigame?: MiniGameTag;
@@ -70,8 +70,8 @@ export type EncounterScreenView = {
 };
 
 /** The view contains no game rules: all changes are committed by the caller. */
-export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onFinish }: {
-  view: EncounterScreenView;
+export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onFinish }: {
+  view: SceneScreenView;
   speed: number;
   reduceMotion: boolean;
   autoAdvanceEnabled?: boolean;

@@ -16,7 +16,7 @@ export type StageLine = {
   read?: boolean;
   /** A person who says the line in their own name (`# speaker: <person ID>`): their figure, when they have one (speakingPerson). */
   personFigure?: string;
-  /** The heroine shows herself on the line without saying it (her `# reaction:`; in a talk or an encounter also an emotion on a narrator's line). */
+  /** The heroine shows herself on the line without saying it (her `# reaction:`; in a bare `# scene` also an emotion on a narrator's line). */
   heroineCue?: boolean;
   /**
    * The scene's opposite shows itself on the line: `# reaction: enemy` (in an encounter also an emotion on the enemy's own
@@ -77,15 +77,14 @@ export type StageFocus = { heroine?: PortraitFocus } & { [place in OppositePlace
 
 /**
  * A scene's stage by its kind (the screens' and content:build's one rule; 2026-11-13): the heroine from the start but in
- * a talk or an encounter; opposite her, `enemyFigure` for `# speaker: enemy` (the scene's `# person:` with a figure, a
- * battle's opponent from the start), in a talk or an encounter without one the generic stranger at the enemy's cued
+ * a scene a bare `# scene` writes; opposite her, `enemyFigure` for `# speaker: enemy` (the scene's `# person:` with a figure, a
+ * battle's opponent from the start), in such a scene without one the generic stranger at the enemy's cued
  * lines. A date and a guide put no one there for `enemy` (their `# speaker: enemy` sends a person off).
  */
 export function sceneStageOf(kind: SceneKind, enemyFigure?: string): StageScene {
   const figure = enemyFigure ? { enemyFigure } : {};
   switch (kind) {
-    case "talk":
-    case "encounter":
+    case "scene":
       return enemyFigure ? { enemyFigure } : { enemyStandIn: "enemy" };
     case "battle":
       return { heroineFromStart: true, ...figure, enemyFromStart: true };

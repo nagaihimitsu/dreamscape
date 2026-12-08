@@ -1,5 +1,5 @@
 import { cityContents, dates, getCityContent } from "../../content";
-import { encounters } from "../../content/encounters";
+import { insertedScenes, sceneLandmarkId } from "../../domain/scene";
 import { battlePlayed } from "../../domain/conditions";
 import type { GameState } from "../../domain/game";
 
@@ -8,7 +8,7 @@ import type { GameState } from "../../domain/game";
  * only from records the game already keeps (nothing new is saved):
  * - the hotel, the place the party is at, and the places moved to today (`travel.todayPlaceIds`);
  * - the places of the landmarks visited (`visitedLandmarkIds`), whose guide was read (`completedGuideIds`) or where an
- *   encounter of a landmark's visit was seen (`seenEncounterIds`);
+ *   encounter of a landmark's visit was seen (`seenSceneIds`);
  * - the places of the dates played: their destination's place (`destinationIds`);
  * - the places of the map events finished there (an episode completed, a date played, a battle played).
  * In the city's place order.
@@ -49,7 +49,7 @@ export function eventPlaceIdsIn(game: Readonly<GameState>, cityId: string): stri
   if (!cityContents[cityId]) return [];
   const { travel } = getCityContent(cityId);
   const landmarkIds = new Set([...game.visitedLandmarkIds, ...game.completedGuideIds,
-    ...encounters.encounters.filter((encounter) => encounter.landmarkId && game.seenEncounterIds.includes(encounter.id)).map((encounter) => encounter.landmarkId!)]);
+    ...insertedScenes().filter((scene) => game.seenSceneIds.includes(scene.id)).flatMap((scene) => sceneLandmarkId(scene) ?? [])]);
   const destinationIds = new Set(dates.filter((date) => date.destinationId && game.playedDateIds.includes(date.id)).map((date) => date.destinationId!));
   const eventDone = (eventId: string) => game.completedEpisodeIds.includes(eventId) || game.playedDateIds.includes(eventId) || battlePlayed(game, eventId);
   const placeIds = new Set(travel.events.filter((event) => eventDone(event.id)).map((event) => event.placeId));

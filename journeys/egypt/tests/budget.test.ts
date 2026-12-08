@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { battles, dates, episodes, getCityContent, journeyConfig, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
+import { insertedScenes } from "../../../src/domain/scene";
 import { getJourney, journeys } from "../../../src/content/journeys";
 import { isTourOnlyPlace } from "../../../src/content/travel-schemas";
 import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
@@ -12,7 +13,7 @@ import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type 
 
 const journey = getJourney("egypt")!;
 const content: ProgressionContent = {
-  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
+  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   roundTrips: [{ cityId: "cairo", roundTripCityId: "luxor" }],
   travel: journey.cities.map((city) => {

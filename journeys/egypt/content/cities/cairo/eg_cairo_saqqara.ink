@@ -11,7 +11,7 @@ INCLUDE modules.ink
 // 【寄り道】サッカラへのタクシー（初めてタクシーでサッカラへ向かうとき。動く前）
 // 意図：アシュラフの「息子が運転手を継ぎたい」は台詞で白状させない。息子からの電話の道案内に、文句を言いながら従う姿で見せる。
 === eg_cairo_trip_saqqara_taxi ===
-# scene: encounter
+# scene
 # title: 運転手の昼ごはん
 # at: trip taxi to cairo_saqqara
 # priority: -1
@@ -607,7 +607,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 }
 # speaker: enemy
 # term: eg_term_horemheb
-ホルエムヘブ。行くなら、名前を覚えておいてください。ここに、空いた墓を残していった人です
+ホルエムヘブ。名前を、覚えておいてください。ここに、空いた墓を残していった人です
 # speaker: narrator
 ハーテムは画板を抱えて、壁の前に寝そべり直した。それから、首だけをこちらへ向けた。
 # speaker: enemy
@@ -632,7 +632,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 // のぞき穴の事実は案内で言った（main Q2）。ここでは繰り返さず、供える側と見る側の向きだけを彼女が言う。
 // パン2を見ていれば、サイードの名で一言（毎朝、帰る前に一度だけ振り返る）。出典は scenes/catalog.json（Wikipedia「Pyramid of Djoser」）。
 === eg_cairo_saqqara_serdab ===
-# scene: talk
+# scene
 # at: visit cairo_saqqara
 # priority: +1
 # when: flag eg_letter_read_1

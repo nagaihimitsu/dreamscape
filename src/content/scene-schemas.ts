@@ -15,10 +15,10 @@ import { japaneseText } from "./text-language";
 
 const signed = z.number().int().safe();
 /** `tour_leg`: a tour leg's narration (tour stage 2b), found by its `# at: tour <tour> <leg>` (no catalog points at it). */
-export const SCENE_KINDS = ["talk", "encounter", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"] as const;
+export const SCENE_KINDS = ["scene", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
-export const INSERTED_KINDS: readonly SceneKind[] = ["talk", "encounter"];
+export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
 /**
  * The moments a reasoning quiz can be placed at (時点のクイズ, 2026-11-18: a battle knot's `# at:`): its city's departure and its
  * epilogue, both after the finale. The others stay closed until a quiz open there is shown to save and resume (content:build stops them).
@@ -27,7 +27,7 @@ export const MOMENT_QUIZ_MOMENTS = ["depart", "epilogue"] as const;
 
 /**
  * Whether the scene runs as a turn of its moment: an inserted scene, or a battle whose knot says `# at:` (a moment quiz, 時点のクイズ;
- * 2026-11-18). INSERTED_KINDS keeps its meaning (the scenes run as encounters).
+ * 2026-11-18). INSERTED_KINDS keeps its meaning (the scenes a bare `# scene` writes).
  */
 export const runsAtMoment = (scene: Pick<SceneEntry, "kind" | "at">): boolean =>
   INSERTED_KINDS.includes(scene.kind) || (scene.kind === "battle" && scene.at.length > 0);

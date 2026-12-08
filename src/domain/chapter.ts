@@ -126,7 +126,7 @@ export function getEpisodeAvailability(
 }
 /** A scene is open that an episode cannot start over. */
 function sceneOpen(state: GameState): boolean {
-  return !!(state.activeEncounter || state.activeDate || state.activeEpilogue || state.activeTourism ||
+  return !!(state.activeScene || state.activeDate || state.activeEpilogue || state.activeTourism ||
     (state.activeBattle && state.activeBattle.phase !== "result"));
 }
 export function canAccessFreeTime(_state: GameState): boolean {
@@ -160,7 +160,7 @@ export function enterFreeTime(
 ): GameState {
   if (
     state.revision !== expectedRevision ||
-    state.activeEncounter ||
+    state.activeScene ||
     state.activeTourism ||
     state.activeDate ||
     state.activeEpilogue ||

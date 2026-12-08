@@ -10,7 +10,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | text | JSON leaf |
  * |---|---|
  * | `item <item> held` (`obtained`・`gifted`・`used`・`left_behind`) | `item` |
- * | `seen <scene>` / `done <scene>` (an encounter's or, from 3a, a talk's) | `encounterSeen` / `encounterCompleted` |
+ * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
  * | `visited <landmark>` / `guide <landmark>` | `landmarkVisited` / `guideRead` |
  * | `battle <battle>` / `episode <episode>` / `city <city>` | `battlePlayed` / `episodeCompleted` / `cityCompleted` |
  * | `episodes <city> >= 1` | `episodesCompleted` |
@@ -63,8 +63,8 @@ function leafOf(words: string[]): Condition {
         return fail(`item <item> ${ITEM_STATUSES.join("|")}`);
       return { item: { id, is: status as (typeof ITEM_STATUSES)[number] } };
     }
-    case "seen": return { encounterSeen: one("seen <encounter>") };
-    case "done": return { encounterCompleted: one("done <encounter>") };
+    case "seen": return { sceneSeen: one("seen <scene>") };
+    case "done": return { sceneDone: one("done <scene>") };
     case "visited": return { landmarkVisited: one("visited <landmark>") };
     case "guide": return { guideRead: one("guide <landmark>") };
     case "battle": return { battlePlayed: one("battle <battle>") };
@@ -146,7 +146,7 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 }
 
 const NAMED: Record<string, string> = {
-  encounterSeen: "seen", encounterCompleted: "done", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
+  sceneSeen: "seen", sceneDone: "done", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
   episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date", epilogueViewed: "epilogue", epilogueStarted: "epilogue_started",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",

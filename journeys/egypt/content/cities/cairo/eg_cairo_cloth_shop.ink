@@ -35,7 +35,7 @@ terms: eg_term_galabeya
 
 // 初めて店に入ったときだけ。この後に、選ぶ場面（eg_cairo_cloth_shop_mirror）が続く。
 === eg_cairo_cloth_shop_intro ===
-# scene: talk
+# scene
 # at: shop eg_cairo_cloth_shop
 # priority: -2
 # person: eg_hanan
@@ -103,7 +103,7 @@ terms: eg_term_galabeya
 
 // 選ぶ場面。何度でも入れる（# repeat: always）。二着とも買うと、もう流れない（# when:）。
 === eg_cairo_cloth_shop_mirror ===
-# scene: encounter
+# scene
 # title: 鏡の前の二着
 # at: shop eg_cairo_cloth_shop
 # priority: -1

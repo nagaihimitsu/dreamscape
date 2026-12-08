@@ -4,7 +4,7 @@ import { isObject } from "./json-object";
 
 /**
  * Conditions (the common condition system): JSON written by authors in date catalogs
- * (`when`/`until`) and encounter entry rules (`when`), and made by content:build from the
+ * (`when`/`until`), and made by content:build from the
  * text of Ink's head tags and of a scene's `cond("…")` (condition-text.ts), judged only by
  * `meets` (src/domain/conditions.ts). Light module (zod only): the runtime parses
  * the generated catalogs with it.
@@ -39,9 +39,9 @@ export type LeafValues = {
   /** The landmark's guide was read to its end (completedGuideIds). */
   guideRead: string;
   /** The encounter was finished with another option than 「また今度」. */
-  encounterCompleted: string;
+  sceneDone: string;
   /** The encounter was finished with any option, 「また今度」 included. */
-  encounterSeen: string;
+  sceneSeen: string;
   datePlayed: string;
   epilogueViewed: string;
   /** The city's epilogue is being read now or was read (2026-11-15: a line written in the epilogue shows from its start). */
@@ -134,8 +134,8 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   battlePlayed: id,
   landmarkVisited: id,
   guideRead: id,
-  encounterCompleted: id,
-  encounterSeen: id,
+  sceneDone: id,
+  sceneSeen: id,
   datePlayed: id,
   epilogueViewed: id,
   epilogueStarted: id,
@@ -274,7 +274,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "episode" | "city" | "battle" | "landmark" | "encounter" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+  kind: "episode" | "city" | "battle" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
     "tour" | "outfit" | "post" | "comment";
   id: string;
   /** A tour's offer (`tourOffer`). */
@@ -288,8 +288,8 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("battlePlayed" in leaf) return { kind: "battle", id: leaf.battlePlayed };
   if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
   if ("guideRead" in leaf) return { kind: "landmark", id: leaf.guideRead };
-  if ("encounterCompleted" in leaf) return { kind: "encounter", id: leaf.encounterCompleted };
-  if ("encounterSeen" in leaf) return { kind: "encounter", id: leaf.encounterSeen };
+  if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
+  if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
   if ("datePlayed" in leaf) return { kind: "date", id: leaf.datePlayed };
   if ("epilogueViewed" in leaf) return { kind: "city", id: leaf.epilogueViewed };
   if ("epilogueStarted" in leaf) return { kind: "city", id: leaf.epilogueStarted };

@@ -1,7 +1,7 @@
-import { landmarks, presentation, scenes, storyState, tourismAssets, getCityContent } from "../content";
+import { landmarks, presentation, storyState, tourismAssets, getCityContent } from "../content";
 import { scenePerson } from "../domain/scene-person";
 import { isMomentQuiz } from "../domain/moments";
-import { encounterCityId, getActiveEncounterDefinition } from "../domain/encounter";
+import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
 import { getReadableDocumentIds } from "../domain/tourism";
 import {
   getReasoningContext,
@@ -22,29 +22,30 @@ import { clueImageAssetId, observationPhotoIds } from "../content/tourism-schema
  * rebuttal's lines (battleChrome). Read from the game alone, before the screen's other parts (useNote).
  */
 export function clueBookOffered(game: GameState | null): boolean {
-  if (!game || game.activeEncounter || game.activeEpilogue) return false;
+  if (!game || game.activeScene || game.activeEpilogue) return false;
   const battle = game.activeBattle ? getActiveBattleContent(game.activeBattle).battle : undefined;
   const landmarkId = game.activeTourism?.landmarkId ?? battle?.landmarkId;
   if (!landmarks.some((landmark) => landmark.id === landmarkId) && battle?.scope !== "city_finale") return false;
   return !!game.activeTourism || (!!game.activeBattle && !!battle && battleChrome(game.activeBattle, battle).notebookTab);
 }
 
-/** The encounter on screen (GameApp shows EncounterScreen for it): its run, its definition and where it is drawn. */
-export type EncounterOnScreen = NonNullable<ReturnType<typeof encounterOnScreen>>;
+/** The encounter on screen (GameApp shows SceneScreen for it): its run, its definition and where it is drawn. */
+export type ActiveSceneOnScreen = NonNullable<ReturnType<typeof activeSceneOnScreen>>;
 
-function encounterOnScreen(game: GameState | null) {
-  const activeEncounter = game?.activeEncounter;
-  const currentEncounter = activeEncounter ? getActiveEncounterDefinition(activeEncounter) : undefined;
-  if (!game || !activeEncounter || !currentEncounter) return undefined;
+function activeSceneOnScreen(game: GameState | null) {
+  const activeScene = game?.activeScene;
+  const currentScene = activeScene ? activeSceneEntry(activeScene) : undefined;
+  if (!game || !activeScene || !currentScene) return undefined;
   // The scene's person with a portrait (# person:): stands opposite the heroine and names the enemy lines.
-  const person = scenePerson(storyState.people, scenes.find((scene) => scene.id === currentEncounter.id)?.people);
-  const landmark = landmarks.find((item) => item.id === currentEncounter.landmarkId);
+  const person = scenePerson(storyState.people, currentScene.people);
+  const landmarkId = sceneLandmarkId(currentScene);
+  const landmark = landmarks.find((item) => item.id === landmarkId);
   // The place the party is at, as the screens name it (the hotel is 「ホテル」, never its data name).
-  const here = getCityContent(encounterCityId(currentEncounter, game)).travel.places.find((place) => place.id === game.travel.currentPlaceId);
+  const here = getCityContent(cityOfScene(currentScene, game)).travel.places.find((place) => place.id === game.travel.currentPlaceId);
   const hereJa = here ? placeDisplayName(game, here) : undefined;
   const image = tourismAssets.find((asset) => asset.id === landmark?.imageAssetId);
-  const backdrop = !landmark ? sceneBackdropPhoto(activeEncounter.frame.background, presentation.backgrounds, tourismAssets) : undefined;
-  return { active: activeEncounter, definition: currentEncounter, person, landmark, hereJa, image, backdrop };
+  const backdrop = !landmark ? sceneBackdropPhoto(activeScene.frame.background, presentation.backgrounds, tourismAssets) : undefined;
+  return { active: activeScene, definition: currentScene, person, landmark, hereJa, image, backdrop };
 }
 
 /**
@@ -54,7 +55,7 @@ function encounterOnScreen(game: GameState | null) {
  */
 export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const active = game?.activeDate;
-  const encounter = encounterOnScreen(game);
+  const encounter = activeSceneOnScreen(game);
   const activeBattleContent = game?.activeBattle ? getActiveBattleContent(game.activeBattle) : undefined;
   const currentBattle = activeBattleContent?.battle;
   const reasoningRule = currentBattle?.reasoning;
@@ -88,7 +89,7 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // place plate names where it is, if it says (hudPlaceName). None where a landmark's photo shows: the party is there.
   // A battle's quiz, reasoning and result keep its last line's (battleBackgroundId), so the plate stays where the story is.
   // A moment quiz (2026-11-18) is not where the map took the party: its background, else its landmark, names the plate.
-  const momentQuiz = !!game?.activeBattle && !game.activeEncounter && !game.activeEpilogue && !game.activeTourism && isMomentQuiz(game.activeBattle.battleId);
+  const momentQuiz = !!game?.activeBattle && !game.activeScene && !game.activeEpilogue && !game.activeTourism && isMomentQuiz(game.activeBattle.battleId);
   const sceneBackgroundId = !game || packing ? undefined
     : encounter ? (encounter.image ? undefined : encounter.active.frame.background)
     : game.activeEpilogue ? game.activeEpilogue.frame.background
@@ -101,7 +102,7 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const caseClueIds = game?.activeBattle && reasoningRule && reasoningContext && !game.activeTourism ? reasoningRule.caseClueIds : undefined;
   // ≡メニュー's 「画面の出典」 (2026-11-20 user decision): the sources of what the screen's clue book shows, where it opens (a
   // visit, a reasoning quiz; 「根拠と解釈を確認する」 is off the clue book).
-  const screenClues = game && !game.activeEncounter && (canObserve || cityNotebook) && (game.activeTourism || caseClueIds)
+  const screenClues = game && !game.activeScene && (canObserve || cityNotebook) && (game.activeTourism || caseClueIds)
     ? shownNotebookClues({ landmarkId: currentLandmarkId ?? undefined, cityId: notebookCityId,
       discoveredIds: game.discoveredClueIds, readableDocumentIds: getReadableDocumentIds(game), caseClueIds,
       clues: caseClueIds ? activeBattleContent?.clues : undefined })

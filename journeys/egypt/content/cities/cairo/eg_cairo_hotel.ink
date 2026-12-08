@@ -104,7 +104,7 @@ INCLUDE modules.ink
 // 結果の選択肢はいつも払える：頭の # when: money >= 400（最初の都市の到着なので、旅の初めの予算がある）。
 // 写真を載せる（彼女の失敗が筋を動かす：この写真で、ラシードとサラーハに見つかる）。
 === eg_cairo_arrival_stall ===
-# scene: talk
+# scene
 # at: arrive cairo
 # priority: +1
 # when: money >= 400
@@ -227,7 +227,7 @@ INCLUDE modules.ink
 // 主人公の3択（ラシードの十倍の値）はどれも正解にしない。「売ってもいいのでは」には、彼女が自分で決めると返す（設計 10章）。
 // 時刻の札は付けない（休めば、その晩の場面として書く）。手紙の品物は、ここでは渡さない（ハーゼムが持っている。南行きの寝台で預かる）。
 === eg_cairo_hotel_first_night ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -1
 # when: not flag eg_letter_read_1
@@ -431,7 +431,7 @@ INCLUDE modules.ink
 ……音、しないね
 # speaker: heroine
 # emotion: smile
-十二艘のうちの、一艘。……ほかの十一艘は、今どこにいるんだろう
+十二艘のうちの、一艘。……ほかの舟たちは、今どこにいるんだろう
 # speaker: heroine
 わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
 # speaker: heroine
@@ -451,7 +451,7 @@ INCLUDE modules.ink
 // 師匠の口ぐせで弟子と分かり、彼女は舟の結び目をほどくので、名乗り直し・「木を削っていた」・「ほどくな」が食い違う。2026-12-07 の点検 G1-04）。
 // 名乗りはパン2（# cutin: name）。それまでのサイードの行は、どれも # unnamed（呼び名「パン売りの男」）。
 === eg_cairo_bread_1 ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +6
 # when: not condition eg_cairo_answer_waiting
@@ -497,7 +497,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_2 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +5
@@ -549,7 +549,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_3 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +4
@@ -582,7 +582,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_4 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +3
@@ -616,7 +616,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_5 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +2
@@ -655,7 +655,7 @@ INCLUDE modules.ink
 // ───── 【宿・眠る前】ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていない夜（一度だけ。SCENE_PLAN 2章）。
 // 三度目の読みには、竜骨の写しの「フルン（窯）」と、なぞなぞの答えの両方が要る。彼女が最後の一行の話をして、スフィンクスの前のラシードを思い出させる。
 === eg_cairo_hotel_riddle_hint ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -2
 # when: city luxor
@@ -685,7 +685,7 @@ INCLUDE modules.ink
 // ハーゼムは窯の種類を数え、三つ目に「パン」を言っても気づかない。彼女は灯りの消えた食堂を見る（推理クイズCの前に答えを言わない）。
 // ハーゼムの目が上り1へ行く（次の朝のすり替えの前触れ）。主人公の3択は、どれも彼女の判断を代わりに決めない。
 === eg_cairo_third_reading ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -1
 # when: city luxor
@@ -755,7 +755,7 @@ INCLUDE modules.ink
 # speaker: heroine
 ……毎朝、窯の腹から
 # speaker: eg_hazem
-待てよ。上り1だけは、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
+待てよ。上り1は、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
 # speaker: narrator
 ハーゼムの目が、彼女の膝の上の舟へ行った。それから、すぐにそれた。
 # speaker: eg_hazem
@@ -793,7 +793,7 @@ INCLUDE modules.ink
 // フラグ（eg_cairo_swap_her_call・_together・_angry）をエピローグのハーゼムの一言が読む。
 // 終わりに、支配人がラシードの伝言を渡す（ギザのフィナーレの入口。フィナーレの地図の条件はこの場面を見たこと）。
 === eg_cairo_hazem_swap ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +7
 # when: flag eg_letter_read_3
@@ -873,7 +873,7 @@ INCLUDE modules.ink
 # emotion: serious
 どうして
 # speaker: eg_hazem
-今月の末なんだ。サラーハとの約束の日。……上り1だけは、ぼくは開けてない
+今月の末なんだ。サラーハとの約束の日。……上り1の腹だけ、ぼくには、ほどけなかった
 # speaker: eg_hazem
 開けて、金があれば助かる。なかったら、それでおしまいにできる
 # speaker: eg_hazem
@@ -914,7 +914,7 @@ INCLUDE modules.ink
 // 彼女の三行の書き置きを、パンを届けるサイードが皿にのせていく（「預かった。……渡した」）。
 // パン2の前（名を聞く前）なら、サイードは呼び名で話す（# unnamed）。
 === eg_cairo_hotel_morning_after_deferral ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +1
 # when: date eg_cairo_date_confession
@@ -928,7 +928,7 @@ INCLUDE modules.ink
 # speaker: narrator
 朝の食堂に降りると、皿の上に、焼きたてのパンが一枚と、たたんだ紙が一枚のっていた。
 # speaker: narrator
-戸口で、パン売りの男が、籠を背負い直していた。
+戸口で、自転車の荷台に籠を戻す背中が見えた。
 { cond("seen eg_cairo_bread_2"):
     # speaker: eg_said_baker
     お連れさんから、預かった。……渡した
@@ -1050,7 +1050,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 道？　道なら、カイロ一だ
 # speaker: narrator
-ハーゼムは籠を一つ抱えて、サイードの自転車を追いかけていった。名刺は、持っていなかった。
+ハーゼムは籠を一つ抱えて、店の脇の古い自転車にまたがり、サイードの後を追っていった。名刺は、持っていなかった。
 # speaker: narrator
 ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。
 # speaker: narrator
@@ -1188,7 +1188,7 @@ description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持っ�
 -
 # speaker: heroine
 # emotion: smile
-……パン、冷めちゃった。冷めたら昨日のパンだって、サイードさんに怒られる
+……パン、冷めちゃった。冷めたら昨日のパンだって、パン屋さんに怒られちゃう
 -> END
 
 = not_now

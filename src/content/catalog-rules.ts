@@ -37,8 +37,8 @@ const entries = { schemaVersion: same, entries: concat };
 
 export const CATALOG_RULES = [
   { kind: "battles/catalog.json", fields: { schemaVersion: same, battles: concat } },
-  { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat, encounters: concat } },
-  { kind: "encounters/entry-rules.json", fields: entries, schemaVersion: 2 },
+  // The items (registered in Ink's `::: item` blocks; the encounters are the scene table's inserted scenes, docs/17 stage 1-2).
+  { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat } },
   // 旅の図鑑's terms (optional; src/content/glossary.ts).
   { kind: "glossary/terms.json", fields: { schemaVersion: same, terms: concat } },
   // The words of the countries visited (optional; src/content/local-words.ts).

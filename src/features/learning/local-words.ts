@@ -58,7 +58,7 @@ type FrameWords = { text?: string; mentionOff?: true; localWordIds?: readonly st
   itemOut?: { itemId: string; line?: number } } | null;
 /** The parts of the game state that hold the story scenes' lines. */
 export type SceneFrames = {
-  activeEncounter: { frame: FrameWords } | null;
+  activeScene: { frame: FrameWords } | null;
   activeEpilogue: { frame: FrameWords; kind?: string; logoComplete?: boolean } | null;
   activeTourism: { phase: string; frame: FrameWords } | null;
   activeBattle: { phase: string; frame: FrameWords } | null;
@@ -77,7 +77,7 @@ export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] 
 /** The frame of the line on screen whose words lineWordsOnScreen reads (null outside a story scene). */
 export function lineFrameOnScreen(state: SceneFrames | null): FrameWords {
   if (!state) return null;
-  return state.activeEncounter ? state.activeEncounter.frame
+  return state.activeScene ? state.activeScene.frame
     : state.activeEpilogue ? (state.activeEpilogue.kind === "arrival" && !state.activeEpilogue.logoComplete ? null : state.activeEpilogue.frame)
       : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
         : state.activeBattle ? (state.activeBattle.phase === "dialogue" ? state.activeBattle.frame : null)

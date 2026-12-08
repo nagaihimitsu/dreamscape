@@ -10124,7 +10124,7 @@
           "sellerJa": "運転手のヴィノード（直接）",
           "summaryJa": "運転手のヴィノードに直接頼む、二人だけの車。ガイドはつきません。",
           "when": {
-            "encounterSeen": "gt_agra_hotel_vinod"
+            "sceneSeen": "gt_agra_hotel_vinod"
           },
           "price": 3000,
           "sources": [

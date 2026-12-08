@@ -8,8 +8,7 @@ import { characterCatalogSchema } from "../src/content/character-assets";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules";
-import { normalizeEncounterCatalog } from "../src/content/encounter-schemas";
+import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { journeySchema } from "../src/content/journey-schemas";
 import { glossaryCatalogSchema } from "../src/content/glossary";
@@ -53,8 +52,7 @@ const journeyIds = () => (mirror("journeys/catalog.json").journeys as { id: stri
 /** The schemas the game parses each generated catalog with (src/content/*.ts). */
 const runtimeSchemas = {
   "battles/catalog.json": battleCatalogSchema,
-  "encounters/catalog.json": { parse: (value: unknown) => normalizeEncounterCatalog(value, mirror("tourism/catalog.json").landmarks) },
-  "encounters/entry-rules.json": encounterEntryRulesSchema,
+  "encounters/catalog.json": encounterCatalogSchema,
   // Read by content:build only (scripts/glossary-terms.ts writes what the game reads: generated/glossary.json).
   "glossary/terms.json": glossaryCatalogSchema,
   "journeys/catalog.json": journeyCatalogSchema,

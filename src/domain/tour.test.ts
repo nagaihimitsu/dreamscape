@@ -41,8 +41,8 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
     const actions = listPlayerActions(state);
     const first = (...kinds: PlayerAction["kind"][]) => kinds.map((kind) => actions.find((action) => action.kind === kind)).find(Boolean);
-    const action = first("guide_choose", "guide_next", "observation_next", "encounter_choose", "encounter_finish",
-      "encounter_next", "battle_leave", "epilogue_choose", "epilogue_next");
+    const action = first("guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
+      "scene_next", "battle_leave", "epilogue_choose", "epilogue_next");
     expect(action, `no action to go on with: ${actions.map((item) => item.kind).join(", ")}`).toBeDefined();
     state = act(state, action!);
   }
@@ -61,10 +61,10 @@ function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): Game
   if (booking) state = book(state);
   state = playUntil(playBattleToResult(validateGameState(startBattle(state, "smp_mihon_special_b_market"))), (current) => !current.activeBattle && !current.occasion);
   state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale")!);
-  state = playUntil(state, (current) => current.activeEncounter?.encounterId === "smp_mihon_after_finale");
-  const choice = state.activeEncounter!.frame.choices.find((item) => item.optionId === option)!;
-  return playUntil(act(state, { kind: "encounter_choose", index: choice.index }),
-    (current) => !current.occasion && !current.activeEpilogue && !current.activeEncounter);
+  state = playUntil(state, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
+  const choice = state.activeScene!.frame.choices.find((item) => item.optionId === option)!;
+  return playUntil(act(state, { kind: "scene_choose", index: choice.index }),
+    (current) => !current.occasion && !current.activeEpilogue && !current.activeScene);
 }
 
 describe("tour offers and booking (tour stage 2a)", () => {
@@ -78,7 +78,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
       { kind: "book_tour", tourId: testTour.tourId, offerId: "web" }]);
     // Away from the hotel only the website sells it.
     const away = act(state, { kind: "travel", eventId: "smp_mihon_special_b_market", mode: "walk" });
-    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeBattle && !current.activeEncounter && !current.occasion);
+    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeBattle && !current.activeScene && !current.occasion);
     expect(atMarket.travel.currentPlaceId).toBe("mihon_market");
     expect(getTourOffers(atMarket).map((choice) => choice.offer.id)).toEqual(["web"]);
   });
@@ -208,7 +208,7 @@ describe("the tour day (tour stage 2a)", () => {
     const booked = book(start());
     const morning = rest(booked);
     // 見本の街's morning scene (not visited the clock tower yet) runs first: the tour is still booked, the day is the next one.
-    expect(morning.activeEncounter?.encounterId).toBe("smp_mihon_hotel_morning");
+    expect(morning.activeScene?.sceneId).toBe("smp_mihon_hotel_morning");
     expect(morning.tour).toMatchObject({ status: "booked", bookedDay: booked.travel.day });
     expect(morning.travel.day).toBe(booked.travel.day + 1);
     expect(continueTour(morning, roll)).toBe(morning);
@@ -225,7 +225,7 @@ describe("the tour day (tour stage 2a)", () => {
     expect(state.completedCityIds).toContain(testTour.cityId);
     // At the clock tower after the finale: the website sells it (the desk is at the hotel).
     const morning = rest(book(state, "web"));
-    expect(morning.activeEncounter?.encounterId).toBe("smp_mihon_last_morning");
+    expect(morning.activeScene?.sceneId).toBe("smp_mihon_last_morning");
     expect(planThen(morning, { epilogue: true }, "smp_mihon_last_morning")).toEqual({ ok: "still" });
     const toured = playUntil(morning, (current) => current.tour?.status === "running");
     expect(toured.activeEpilogue).toBeNull();

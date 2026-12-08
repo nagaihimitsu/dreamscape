@@ -49,8 +49,8 @@ function visitTower(prefer: readonly string[], until: (state: GameState) => bool
     expect(step, `the visit did not reach the expected step (${screenFor(state)})`).toBeLessThan(400);
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = restore(playBattleToResult(state)); continue; }
     const actions = listPlayerActions(state).filter((action) => !MAP.includes(action.kind));
-    const choices = state.activeEncounter?.frame?.choices ?? [];
-    const action = actions.find((item) => item.kind === "encounter_choose" &&
+    const choices = state.activeScene?.frame?.choices ?? [];
+    const action = actions.find((item) => item.kind === "scene_choose" &&
       prefer.includes(choices.find((choice) => choice.index === item.index)?.optionId ?? "")) ?? actions[0];
     if (!action) throw new Error(`no action on the screen ${screenFor(state)}`);
     const next = restore(applyPlayerAction(state, playerActionChange(action, () => 0), () => 0));
@@ -65,14 +65,14 @@ const heardAt = (steps: { previous: GameState; next: GameState }[]) =>
 describe("a clue heard in conversation", () => {
   it("is recorded by a choice's # clue: once, before its landmark's visit, and the save keeps it", () => {
     patch("smp_mihon_clock_bell", onChoice("stay_below", [RAIN]));
-    const bellDone = (state: GameState) => state.completedEncounterIds.includes("smp_mihon_clock_bell") && !state.activeEncounter;
+    const bellDone = (state: GameState) => state.doneSceneIds.includes("smp_mihon_clock_bell") && !state.activeScene;
     const { state, steps } = visitTower(["stay_below"], bellDone);
     expect(state.discoveredClueIds.filter((id) => id === RAIN)).toHaveLength(1);
     expect(state.visitedLandmarkIds).not.toContain(MARKET);
     expect(meets(state, { clue: RAIN })).toBe(true);
     // Recorded with the choice itself (the action that chose it), and the game says so outside the observation.
     const [heard] = heardAt(steps);
-    expect(heard.previous.activeEncounter?.encounterId).toBe("smp_mihon_clock_bell");
+    expect(heard.previous.activeScene?.sceneId).toBe("smp_mihon_clock_bell");
     expect(clueRecordedNotice(heard.previous, heard.next)).toBe(`手がかり帳に「${tourismClues.find((clue) => clue.id === RAIN)!.titleJa}」を記録しました。`);
     // Applied again (a repeat, a second tap that got through), the clue is still recorded once.
     const option = sceneById("smp_mihon_clock_bell")!.options.find((item) => item.id === "stay_below")!;
@@ -85,12 +85,12 @@ describe("a clue heard in conversation", () => {
 
   it("is recorded by a scene's # on_done: clue as the scene ends, not before, once", () => {
     patch("smp_mihon_clock_gears", onDone([RAIN]));
-    const gearsRunning = (state: GameState) => state.activeEncounter?.encounterId === "smp_mihon_clock_gears";
+    const gearsRunning = (state: GameState) => state.activeScene?.sceneId === "smp_mihon_clock_gears";
     const running = visitTower([], gearsRunning).state;
     expect(running.discoveredClueIds).not.toContain(RAIN);
-    const { state, steps } = visitTower([], (current) => current.completedEncounterIds.includes("smp_mihon_clock_gears"));
+    const { state, steps } = visitTower([], (current) => current.doneSceneIds.includes("smp_mihon_clock_gears"));
     expect(state.discoveredClueIds.filter((id) => id === RAIN)).toHaveLength(1);
-    expect(heardAt(steps).map(({ previous }) => previous.activeEncounter?.encounterId)).toEqual(["smp_mihon_clock_gears"]);
+    expect(heardAt(steps).map(({ previous }) => previous.activeScene?.sceneId)).toEqual(["smp_mihon_clock_gears"]);
     // Its # on_done: clue applied again leaves the record as it is.
     expect(applyDoneEffects(state, "smp_mihon_clock_gears", { clues: sceneById("smp_mihon_clock_gears")!.done.clues })).toEqual(state);
   });

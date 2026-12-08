@@ -11,7 +11,7 @@ INCLUDE modules.ink
 // 本筋の前。スルタン・ハサン・モスクの入口で、スカーフを借りるか、自分のを巻くか。
 // 自分のを巻くと決めた道で eg_cairo_scarf_self（クイズの会話とギザで読む）。
 === eg_cairo_islamic_scarf ===
-# scene: talk
+# scene
 # at: visit cairo_islamic_cairo
 # priority: -1
 # background: eg_bg_cairo_islamic_cairo
@@ -61,7 +61,7 @@ INCLUDE modules.ink
 
 = inside
 # speaker: narrator
-二人は、見上げるほど高い門をくぐった。
+二人は、門の下に立った。
 -> END
 
 ::: landmark cairo_islamic_cairo
@@ -406,7 +406,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 // 宝は、なくなったのではなく、形を変えて町のどこかにあるのかもしれない、という予告（推理クイズC の「金は窯になった」の種）。
 // 事実：ピラミッドは、もとは白くなめらかな化粧石に覆われていた。出典は scenes/catalog.json（Wikipedia「Great Pyramid of Giza」）。
 === eg_cairo_islamic_casing ===
-# scene: talk
+# scene
 # at: visit cairo_islamic_cairo
 # priority: +1
 # when: flag eg_letter_read_1

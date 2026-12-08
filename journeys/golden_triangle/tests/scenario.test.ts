@@ -105,12 +105,12 @@ describe("authored Golden Triangle journey", () => {
         state = checkpoint(advanceCityEpilogue(state, state.revision));
       }
       // Agra's arrival goes on with its reel (GT-4: the Delhi stepwell date was played); then the arrival's moment closes.
-      state = playScenes(state, (current) => !!current.activeEncounter, checkpoint);
+      state = playScenes(state, (current) => !!current.activeScene, checkpoint);
       expect(state.occasion).toBeNull();
       const { revision: arrivalRevision, activeEpilogue: arrivalScene, inventory: arrivalInventory, occasion: arrivalMoment,
-        seenEncounterIds: arrivalSeen, completedEncounterIds: arrivalDone, album: arrivalAlbum, ...beforeWelcome } = arrival;
+        seenSceneIds: arrivalSeen, doneSceneIds: arrivalDone, album: arrivalAlbum, ...beforeWelcome } = arrival;
       const { revision: welcomedRevision, activeEpilogue: welcomedScene, inventory: welcomedInventory, occasion: welcomedMoment,
-        seenEncounterIds: welcomedSeen, completedEncounterIds: welcomedDone, album: welcomedAlbum, ...afterWelcome } = state;
+        seenSceneIds: welcomedSeen, doneSceneIds: welcomedDone, album: welcomedAlbum, ...afterWelcome } = state;
       void arrivalRevision; void arrivalScene; void welcomedRevision; void arrivalMoment; void welcomedMoment;
       expect(welcomedScene).toBeNull();
       expect(afterWelcome).toEqual(beforeWelcome);

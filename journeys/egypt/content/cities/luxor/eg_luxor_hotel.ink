@@ -119,7 +119,7 @@ INCLUDE modules.ink
 // 一度ルクソールを発った後（eg_luxor_depart_first を見た後）の、次の到着で一度だけ流れる。
 // ルクソールのフィナーレ（竜骨の字）の後なら、船長が「窯」の続きを聞く。カイロで読み3を見ていれば、彼女は答えを言い切らずに笑う。
 === eg_luxor_arrive_again ===
-# scene: talk
+# scene
 # at: arrive luxor
 # priority: -1
 # when: seen eg_luxor_depart_first
@@ -160,7 +160,7 @@ INCLUDE modules.ink
 // 西の岸が墓の岸なのは、日の沈む方だから（出典は scenes/catalog.json）。王家の谷の後なら、谷の上の峰を探す
 // （宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
 === eg_luxor_hotel_first_morning ===
-# scene: talk
+# scene
 # at: hotel luxor_hotel
 # priority: +1
 # background: eg_bg_luxor_hotel
@@ -218,7 +218,7 @@ INCLUDE modules.ink
 その夜の、宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
 # speaker: narrator
 # item_show: eg_luxor_keel_rubbing
-{heroine_name}は手帳を開いて、鉛筆でこすった二枚の紙を、重ねたまま、そっと挟んだ。
+{heroine_name}は手帳を開いた。重ねたまま挟んでおいた、鉛筆でこすった二枚の紙。
 # speaker: heroine
 # emotion: serious
 フルン。……窯
@@ -233,6 +233,9 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: smile
     並べると、ほんとに一組だね。……行く舟と、帰る舟
+- else:
+    # speaker: narrator
+    テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
 }
 # speaker: eg_hazem
 # se: footsteps_run
@@ -293,7 +296,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
 # speaker: heroine
-追いかけてくる人まで、ちゃんとしてるんだね。この旅
+ムーサさんの言ってたとおり。……叔父さんも、帳面に書くだけだった
 # speaker: heroine
 # emotion: smile
 怖い人のはずなのに、ちょっとだけ、感心しちゃった

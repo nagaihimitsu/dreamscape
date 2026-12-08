@@ -27,7 +27,7 @@ export function sceneConditionReader(state: Readonly<GameState>): ConditionReade
  * it reads the content by ID, without the fingerprint checks of the scenes' own functions.
  */
 export function activeSceneStoryId(state: Readonly<GameState>): string | null {
-  if (state.activeEncounter) return state.activeEncounter.storyId;
+  if (state.activeScene) return state.activeScene.storyId;
   const epilogue = state.activeEpilogue;
   if (epilogue?.kind === "tour_leg") {
     // A tour leg's narration (tour stage 2b): its scene's knot.

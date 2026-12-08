@@ -1,8 +1,5 @@
 import { gameCatalog } from "./game-catalogs";
 import type { EncounterCatalog } from "./encounter-schemas";
 
-/**
- * The encounter catalog of the journeys loaded (src/content/game-catalogs.ts), with the author's shorthands written out
- * (content:build wrote it so: scripts/content-outputs.ts partCatalogValues, normalizeEncounterCatalog).
- */
+/** The items of the journeys loaded (src/content/game-catalogs.ts; content:build checked them: scripts/content-outputs.ts partCatalogValues). */
 export const encounters = gameCatalog<EncounterCatalog>("encounters/catalog.json");

@@ -193,7 +193,7 @@ function battleAvailability(state: GameState, battleId: string, mapChecked: bool
     return { available: false, reason: t("クイズが見つかりません。") };
   if (battleCityId(battleId) !== state.currentCityId)
     return { available: false, reason: t("この街のクイズではありません。") };
-  if (state.activeEncounter)
+  if (state.activeScene)
     return { available: false, reason: t("途中の交流を終えてから進めます。") };
   if (state.activeTourism)
     return { available: false, reason: t("観光画面からクイズへ進んでください。") };
@@ -435,7 +435,7 @@ export function startBattle(state: GameState, battleId: string): GameState {
 export function startBattleFromTourism(state: GameState, battleId: string): GameState {
   const active = state.activeTourism;
   const landmark = landmarks.find((item) => item.id === active?.landmarkId);
-  if (!active || !landmark || landmark.battleId !== battleId || state.activeBattle || state.activeEncounter) return state;
+  if (!active || !landmark || landmark.battleId !== battleId || state.activeBattle || state.activeScene) return state;
   const next = {
     ...state,
     activeTourism: null,
@@ -787,7 +787,7 @@ export function validateBattleState(state: GameState): void {
   if (battleCityId(battle.id) !== state.currentCityId)
     throw new Error("クイズの都市と現在地が一致しません。");
   // A moment quiz (時点のクイズ, # at: depart|epilogue …; 2026-11-18) is open only as its moment's turn: an occasion of that moment, at
-  // its scene, started there (as an inserted scene's encounter, encounter.ts validateEncounterMoment).
+  // its scene, started there (as an inserted scene's encounter, encounter.ts validateSceneMoment).
   const moment = mainScene({ battle: battle.id });
   if (moment && momentQuizBattle(moment)) {
     const occasion = state.occasion;

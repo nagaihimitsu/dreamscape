@@ -5,7 +5,7 @@ INCLUDE modules.ink
 
 // 【4】到着の会話の後：デリーの階段井戸の動画が、もう届いている
 === gt_agra_arrive_reel ===
-# scene: talk
+# scene
 # at: arrive agra
 # priority: +1
 # when: date gt_delhi_date_agrasen_baoli
@@ -54,7 +54,7 @@ INCLUDE modules.ink
 // 「アーグラ最後の夜だった」を、出発を押したときに流れるここへ移した。窓辺のグラスの花びらは、エピローグの
 // 「着いた日の花びら」を受ける。
 === gt_agra_depart_last_night ===
-# scene: talk
+# scene
 # at: depart agra
 # priority: -1
 # sources: none

@@ -116,14 +116,13 @@ enemy_quote: 「値段とは、約束だ」
 // - 主人公には選択肢を置かない（問いを立てるのは彼女）。
 // - 順で分ける所（2026-12-07 の点検）：スフィンクスの本筋の後に来た道は、なぞなぞを頼まず、結びの「なぞは、スフィンクスの前で」を言わない
 //   （cond("episode eg_cairo_main_great_sphinx")。G1-02）。ルクソールの後は、ラシードが杖をついている（cond("city luxor")。G1-11）。
+//   ギザのフィナーレの後に来た道は、四艘の舟のことをたずねない（cond("episode eg_cairo_finale")。2026-12-08 の二度目の点検 R1-01）。
 === eg_cairo_main_citadel_battle ===
 # scene: battle
 # person: eg_rashid
 # background: eg_bg_cairo_citadel
 # speaker: narrator
-中庭の泉の向こうに、足場に囲まれた時計塔が立っている。
-# speaker: narrator
-塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
 { cond("city luxor"):
     # speaker: narrator
     ベンチの端に、杖が一本、立てかけてある。右の足首には、まだ白い布が巻いてあった。
@@ -156,7 +155,14 @@ enemy_quote: 「値段とは、約束だ」
 約束より一ポンドでも高いなら、歩く。わたしの足は、ただだ
 # speaker: narrator
 {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
-{ cond("episode eg_cairo_main_great_sphinx"):
+{
+- cond("episode eg_cairo_finale"):
+    # speaker: heroine
+    # emotion: serious
+    あの、ラシードさん。台地では、ありがとうございました
+    # speaker: enemy
+    礼を言われる取引は、していない。……舟の話は、もう済んだ
+- cond("episode eg_cairo_main_great_sphinx"):
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか
@@ -207,15 +213,23 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 二本で、一対……
 # speaker: narrator
 {heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
-# speaker: heroine
-# emotion: serious
-ラシードさんの四艘は……振ってみましたか
-# speaker: enemy
-振った。音はしない。四艘とも
-# speaker: heroine
-割って、確かめたりは
-# speaker: enemy
-馬鹿を言いなさい。あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
+{ cond("episode eg_cairo_finale"):
+    # speaker: heroine
+    # emotion: serious
+    ……ラシードさんの四艘、ずっと、割らずにいてくれたんですね
+    # speaker: enemy
+    あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
+- else:
+    # speaker: heroine
+    # emotion: serious
+    ラシードさんの四艘は……振ってみましたか
+    # speaker: enemy
+    振った。音はしない。四艘とも
+    # speaker: heroine
+    割って、確かめたりは
+    # speaker: enemy
+    馬鹿を言いなさい。あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
+}
 # speaker: narrator
 ラシードはパンの最後のひとかけを口に入れ、膝の紙をきちんと四つに畳んだ。
 # speaker: enemy
@@ -227,7 +241,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 # speaker: narrator
 ラシードは、そこで足を止めた。
 # speaker: enemy
-あの下の門へ下りる道で、昔、人が大勢死んだ
+あの下の門へ下りる道を、わたしは、一度も歩いたことがない
 # speaker: enemy
 千八百十一年。祝いの式に、マムルークの長たちが招かれた。コーヒーでもてなされて、列を作って、あの坂を下りていった
 # speaker: enemy
@@ -367,7 +381,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 // 結婚の祝いはカルカデで乾杯する（文化 S44）。どの道でも乾杯の話を聞く（告白のデートが seen で読む）。
 // 出典は scenes/catalog.json（この knot の ID）。
 === eg_cairo_citadel_karkade ===
-# scene: encounter
+# scene
 # title: 赤い冷たい飲み物
 # at: visit cairo_citadel
 # priority: +1

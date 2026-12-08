@@ -245,7 +245,7 @@ Why do the colors of these clothes tell a bigger story than just these two peopl
 // 絵画館の絵が、正式な設立の前から美術学校の学生が学べるように集められたことは scenes/catalog.json の出典。
 // 観察の後に流れるので、推理クイズの答え（《接吻》の衣装と1859年の展覧会、マンテーニャの視点）には触れない。
 === brera_sitter ===
-# scene: encounter
+# scene
 # title: A Five-Second Model
 # at: visit brera_case
 # priority: after observe

@@ -206,7 +206,7 @@
 | 段階 | 作ること | 移すもの | なくすもの | 進み |
 | --- | --- | --- | --- | --- |
 | 1-1 古い形を外す | なし | なし | ・道中交流のカタログの形（クイズと抽選・カタログの選択肢・完了のお金）<br>・くじの記録 `encounterRewards`（セーブ版 v28） | 済み（2026-12-07） |
-| 1-2 場面の土台 | ・1つの場面（`# scene`）<br>・場面を入れる所（`activeScene`）と会話の画面<br>・見た場面と終えた場面の記録（`seenSceneIds`・`doneSceneIds`）<br>・条件 `done`・`seen`<br>・ゲームが場面の表を直接読む | 道中交流と会話（`talk`・`encounter`） | ・`talk`・`encounter`<br>・`activeEncounter`<br>・ビルドが足す交流のカタログの項目と入場ルール | まだ |
+| 1-2 場面の土台 | ・1つの場面（`# scene`）<br>・場面を入れる所（`activeScene`）と会話の画面<br>・見た場面と終えた場面の記録（`seenSceneIds`・`doneSceneIds`）<br>・条件 `done`・`seen`<br>・ゲームが場面の表を直接読む | 道中交流と会話（`talk`・`encounter`） | ・`talk`・`encounter`<br>・`activeEncounter`<br>・ビルドが足す交流のカタログの項目と入場ルール | 済み（2026-12-08。1-2a：ゲームが場面の表を直接読み、ビルドが足す交流の項目と入場ルールをなくした。1-2b：`# scene`、記録・条件・コードの名前を場面の名前に付け替え、セーブ版 v29） |
 | 1-3 到着と道中 | ・到着とツアーの道中を、時点（`arrive`・`tour`）の場面に | 到着・ツアーの道中 | ・`arrival`・`tour_leg`<br>・`arrivalStoryId` | まだ |
 | 2 クイズ | ・どの場面にも置けるクイズ（点数を読む変数）<br>・推理クイズの欄<br>・相手の紹介<br>・都市クリアの札<br>・数（`# on_done: count`・条件 `count`）<br>・`# then: <場面>`<br>・地図から行く場面<br>・話の題名の札と「完」 | クイズ（特殊戦・都市フィナーレ・時点のクイズ）とエピローグ。観光地の話のクイズは、`order` から1つの場面として始める | ・`battle`・`epilogue`<br>・`activeBattle`・`activeEpilogue`<br>・結果の画面<br>・`battle`・`story_battle` の欄 | まだ |
 | 3 観察 | ・観察の部品（`# observe:`・`# at: observe`）<br>・`observation` の欄 | 観光地の話（案内・観察・クイズを1つの場面に） | ・`guide`<br>・`activeTourism` と観光の画面<br>・`landmark`・`episode` の欄と `order` | まだ |

@@ -245,7 +245,7 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
 // 絵画館の絵が、正式な設立の前から美術学校の学生が学べるように集められたことは scenes/catalog.json の出典。
 // 観察の後に流れるので、推理クイズの答え（《接吻》の衣装と1859年の展覧会、マンテーニャの視点）には触れない。
 === brera_sitter ===
-# scene: encounter
+# scene
 # title: モデルは五秒
 # at: visit brera_case
 # priority: after observe

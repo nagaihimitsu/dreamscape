@@ -211,7 +211,7 @@ wrong: 壁を移動したり、光なしで描いたりするための選択で�
 // バトルの最後に角を曲がった兄妹に、その先でまた会う。声を休める兄が、身振りで夕食を頼む。
 // 絵の人物が手と顔の向きで反応を伝えることは scenes/catalog.json の出典（館の解説）。
 === supper_pantomime ===
-# scene: encounter
+# scene
 # title: 広場の無声映画
 # at: visit last_supper
 # priority: +1

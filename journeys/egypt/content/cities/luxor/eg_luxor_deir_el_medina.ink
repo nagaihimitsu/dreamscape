@@ -151,6 +151,7 @@ portrait: abstract
 # speaker: narrator
 稽古が止まった。役者たちが、こちらを一斉に見ている。小道具の籠を抱えた男の子が、駆け寄ってきた。
 # speaker: eg_khaled
+# unnamed
 ねえ、外国の人。どっちが本当？　頭を下げたのと、座り込んだのと
 # speaker: heroine
 # emotion: surprised
@@ -367,6 +368,8 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 ラシャは口を開けて、閉じた。もう一度開けて、また閉じた。
 # speaker: narrator
 {heroine_name}が、こちらの袖を引いた。それから、何も言わずに、ハーリドの隣に腰を下ろした。
+# speaker: narrator
+引かれるまま、こちらも、その隣に座った。
 # speaker: enemy
 あなたまで！
 # speaker: heroine

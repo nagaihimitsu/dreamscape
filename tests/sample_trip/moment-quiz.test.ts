@@ -4,7 +4,7 @@ import { getJourney, getJourneyForCity } from "../../src/content/journeys";
 import type { SceneEntry } from "../../src/content/scene-schemas";
 import { getBattleResultExits } from "../../src/domain/chapter";
 import { meets } from "../../src/domain/conditions";
-import { leaveBattleToFreeTime } from "../../src/domain/encounter";
+import { leaveBattleToFreeTime } from "../../src/domain/scene";
 import { validateGameState, type GameState } from "../../src/domain/game";
 import { momentStepAvailability, openEpilogue, openOccasion } from "../../src/domain/occasion";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../../src/domain/player-action";
@@ -68,8 +68,8 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean, pref
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = restore(playBattleToResult(state)); continue; }
     if (state.activeBattle) { state = restore(leaveBattleToFreeTime(state, state.revision, () => 0)); continue; }
     const actions = listPlayerActions(state).filter((action) => !MAP.includes(action.kind));
-    const choices = state.activeEncounter?.frame?.choices ?? [];
-    const action = actions.find((item) => item.kind === "encounter_choose" &&
+    const choices = state.activeScene?.frame?.choices ?? [];
+    const action = actions.find((item) => item.kind === "scene_choose" &&
       prefer.includes(choices.find((choice) => choice.index === item.index)?.optionId ?? "")) ?? actions[0];
     if (!action) throw new Error(`no action on the screen ${screenFor(state)}`);
     state = restore(applyPlayerAction(state, playerActionChange(action, () => 0), () => 0));
@@ -222,7 +222,7 @@ describe("a reasoning quiz placed at a departure (Delhi → Agra, the sample's q
     expect(resultExitLabel(result)).toBe("先へ進む");
     const next = restore(leaveBattleToFreeTime(reload(result), result.revision, () => 0));
     // Golden Triangle's own departure scenes follow (the station at -2 and -1), still in Delhi; then Agra.
-    expect(next.activeEncounter?.encounterId).toBe("gt_delhi_depart_scam");
+    expect(next.activeScene?.sceneId).toBe("gt_delhi_depart_scam");
     expect(next.occasion).toMatchObject({ kind: "depart", at: "gt_delhi_depart_scam", started: [id, "gt_delhi_depart_scam"] });
     const agra = playUntil(next, (state) => state.currentCityId === "agra");
     expect(agra.battleRecords.find((record) => record.battleId === id)?.attempts).toBe(1);

@@ -3,8 +3,9 @@ import { battles, cityContents, episodes, landmarks, presentation, stories, tagC
 import { encounters } from "../content/encounters";
 import { getBattleAvailability, startBattle } from "./battle";
 import { getAvailableStoryBattles, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
-import { getTourismEncounterAvailability, nextObservationScene, proceedFromTourism } from "./encounter";
-import { meetEncounter } from "../../tests/fixtures/encounter-moment";
+import { getObservationSceneAvailability, nextObservationScene, proceedFromTourism } from "./scene";
+import { meetScene } from "../../tests/fixtures/scene-moment";
+import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
 import { putKnotStory } from "../../tests/fixtures/knot-story";
 import { startCityEpilogue } from "./epilogue";
 import { createGame } from "./game";
@@ -48,13 +49,8 @@ describe("city-specific progression", () => {
   });
 
   it("starts another city's tourism encounter through observation and respects its item and completion rules", () => {
-    const source = encounters.encounters.find((item) => item.id === "galleria_fortune")!;
-    const event = {
-      ...structuredClone(source), id: "test_tourism_encounter", cityId: "test_city", landmarkId: "test_special_b_landmark",
-      repeatable: false, quiz: undefined,
-      options: source.options.map((option) => ({ ...option, requiresItemId: "test_city_item" })),
-    };
-    encounters.encounters.push(event);
+    const event = { id: "test_tourism_encounter" };
+    const removeEncounter = addTestCityScene({ ...event, at: [{ visit: "test_special_b_landmark" }], when: { item: { id: "test_city_item", is: "held" } } });
     encounters.items.push({ id: "test_city_item", cityId: "test_city", nameJa: "試験の品", descriptionJa: "テスト用の品。" });
     try {
       const initial = createGame();
@@ -64,13 +60,13 @@ describe("city-specific progression", () => {
       const withItem = { ...city, inventory: { test_city_item: "held" as const } };
       expect(nextObservationScene(openTourism(withItem, "test_special_b_landmark"))).toBe(event.id);
       const observing = openTourism(withItem, "test_special_b_landmark");
-      expect(getTourismEncounterAvailability(observing, event.id).available).toBe(true);
+      expect(getObservationSceneAvailability(observing, event.id).available).toBe(true);
       const started = proceedFromTourism(observing, observing.revision, () => 0);
-      expect(started.activeEncounter?.encounterId).toBe(event.id);
+      expect(started.activeScene?.sceneId).toBe(event.id);
       expect(started.occasion?.landmarkId).toBe("test_special_b_landmark");
-      expect(getTourismEncounterAvailability({ ...observing, completedEncounterIds: [event.id] }, event.id).available).toBe(false);
+      expect(getObservationSceneAvailability({ ...observing, doneSceneIds: [event.id] }, event.id).available).toBe(false);
     } finally {
-      encounters.encounters.pop();
+      removeEncounter();
       encounters.items.pop();
     }
   });
@@ -83,7 +79,7 @@ describe("city-specific progression", () => {
     const storyIds = knots.map((knot) => putKnotStory(knot, source));
     landmarks.find((item) => item.id === "test_landmark")!.guideStoryId = "test_city_guide";
     battles.find((item) => item.id === "test_battle")!.storyId = "test_city_battle";
-    encounters.encounters.find((item) => item.id === "test_encounter")!.storyId = "test_city_encounter";
+    const removeEncounter = addTestCityScene({ story: { storyId: storyIds[2], knot: "test_city_encounter" }, knots: ["test_city_encounter"] });
     episodes.find((item) => item.id === "test_finale")!.epilogueStoryId = "test_city_epilogue";
     const backgroundId = "test_city_view";
     presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.milano_cafe, nameJa: "試験都市" };
@@ -94,9 +90,10 @@ describe("city-specific progression", () => {
       const state = { ...initial, currentCityId: "test_city", travel: { ...initial.travel, currentPlaceId: "test_place", hotelPlaceId: "test_hotel" } };
       expect(openTourism(state, "test_landmark").activeTourism?.frame?.background).toBe(backgroundId);
       expect(startBattle(state, "test_battle").activeBattle?.frame?.background).toBe(backgroundId);
-      expect(meetEncounter(state, "test_encounter").activeEncounter?.frame.background).toBe(backgroundId);
+      expect(meetScene(state, "test_encounter").activeScene?.frame.background).toBe(backgroundId);
       expect(startCityEpilogue({ ...state, completedCityIds: ["test_city"] }, "test_city", state.revision).activeEpilogue?.frame.background).toBe(backgroundId);
     } finally {
+      removeEncounter();
       for (const id of storyIds) delete stories[id];
       delete presentation.backgrounds[backgroundId];
       tagContext.backgroundIds.splice(tagContext.backgroundIds.indexOf(backgroundId), 1);

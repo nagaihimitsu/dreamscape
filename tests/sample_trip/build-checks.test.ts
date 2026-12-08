@@ -29,7 +29,7 @@ function sampleWith(changes: Record<string, (text: string) => string>): ContentS
 }
 /** The city end without its own then: epilogue lines, and with the given knots: their then: epilogue is the only way to the epilogue. */
 const onlyStarter = (knots: string) => (text: string) => `${text.split("\n").filter((line) => line.trim() !== "# then: epilogue").join("\n")}\n${knots}`;
-const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene: talk\n# at: ${at}\n# priority: -1\n${extra}# then: epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
+const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene\n# at: ${at}\n# priority: -1\n${extra}# then: epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
 const NO_WAY = /No way to start the epilogue of city mihon/u;
 /** A city arrival for mihon (the sample has none): a knot of the hotel's place file, its conversation's head given. */
 const arrival = (head: string) => ({
@@ -80,7 +80,7 @@ describe("a date's # hint: (2026-11-13)", () => {
 
 describe("the warnings of every moment (2.5, 2.6)", () => {
   it("names a moment that never opens, and the sample's -1 of two files at the finale (they run in file name order)", () => {
-    const knot = (name: string, at: string) => `\n=== ${name} ===\n# scene: talk\n# at: ${at}\n# priority: -1\n# sources: none\n# speaker: heroine\n「うん」\n-> END\n`;
+    const knot = (name: string, at: string) => `\n=== ${name} ===\n# scene\n# at: ${at}\n# priority: -1\n# sources: none\n# speaker: heroine\n「うん」\n-> END\n`;
     const result = validateContent(sampleWith({ [CITY_END]: (text) => `${text}${knot("smp_mihon_zz_arrive", "arrive mihon")}` +
       `${knot("smp_mihon_zz_trip", "trip walk from mihon_library to mihon_library")}` }));
     const notes = result.warnings.filter((warning) => warning.kind === "scene-tag").map((warning) => warning.message);
@@ -92,7 +92,7 @@ describe("the warnings of every moment (2.5, 2.6)", () => {
 });
 
 describe("check 10: a scene that always moves elsewhere before a step the game needs (3.3, A12)", () => {
-  const detour = (at: string, extra = "", to = "mihon_library") => `\n=== smp_mihon_zz_detour ===\n# scene: talk\n# at: ${at}\n# priority: -1\n# repeat: always\n${extra}` +
+  const detour = (at: string, extra = "", to = "mihon_library") => `\n=== smp_mihon_zz_detour ===\n# scene\n# at: ${at}\n# priority: -1\n# repeat: always\n${extra}` +
     `# then: move ${to}\n# sources: none\n# speaker: heroine\n「寄り道しよう」\n-> END\n`;
   const LOOP = /An endless then: loop: smp_mihon_zz_detour/u;
   const loopNotes = (sources: ContentSources) => validateContent(sources).warnings.filter((warning) => warning.kind === "then-loop").map((warning) => warning.message);

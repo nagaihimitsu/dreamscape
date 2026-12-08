@@ -25,7 +25,7 @@ INCLUDE modules.ink
 // 手紙の一度目の読みを宿で見たか（flag eg_letter_read_1）で、支配人の一言だけ変える（見ていなければ、駅の版 eg_cairo_depart_first_night が続く）。
 // 支配人の取り置きの座席は、困った客への宿の昔からの決まり（返す相手は支配人ではない）。
 === eg_cairo_depart_first_hotel ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -4
 # when: not seen eg_cairo_depart_first
@@ -128,7 +128,7 @@ INCLUDE modules.ink
 // ラシードは写真を見て宿へ行き、支配人から「駅へ」と聞いて、タクシーに乗らずに歩いて来た（頑固者の癖の最初の見せ場）。
 // 主人公の3択はどれも正解にしない（宿の版と同じ選択肢の ID とフラグ）。
 === eg_cairo_depart_first_night ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -3
 # when: not flag eg_letter_read_1
@@ -299,8 +299,8 @@ INCLUDE modules.ink
 -> END
 
 ::: landmark cairo_ramses_station
-name: ラムセス駅とラムセス広場
-description: カイロの中央駅と、駅前の広場。広場には1955年から2006年まで、ラムセス2世の巨像が立っていた。
+name: 上エジプト駅のホーム
+description: 南へ向かう夜行が出る、カイロの新しい駅。ラムセス駅前の広場には、1955年から2006年まで、ラムセス2世の巨像が立っていた。
 image_asset: eg_img_cairo_gem
 battle: eg_cairo_special_b_ramses_station
 observation: false
@@ -550,7 +550,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 
 ::: quiz eg_cairo_ramses_station_what_harmed
 difficulty: easy
-question: 「直した？　では、何かが王を傷めていたのだ」と、ムスタファは紙に指を当てたまま言います。2006年までの間、広場の像を傷つけていたものは何だったでしょう？
+question: 「では、王は、どこか悪かったのか」と、ムスタファは紙に指を当てたまま言います。2006年までの間、広場の像を傷つけていたものは何だったでしょう？
 answer: 足もとの噴水の水。少しずつ石にひびを入れた。
 answer: 駅の拡声器。大きな音で、昼も夜も石を揺らした。
 answer: 車の行き来で汚れた空気と、車や地下鉄の絶え間ない揺れ。
@@ -598,7 +598,7 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 
 ::: quiz eg_cairo_ramses_station_iron_gate
 difficulty: medium
-question: 「列車の前に、もう一つ」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』には、アラビア語の題もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前で呼ばれていたものは何でしょう？
+question: 「それから、もう一つ」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』には、アラビア語の題もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前で呼ばれていたものは何でしょう？
 answer: ラムセス広場になる前の、駅前の広場。
 answer: 体の中に鉄の棒が入っている、ラムセス2世の像。
 answer: 映画の話が終わる場所、シタデルの門。
@@ -725,7 +725,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // ミニゲームの結果の選択肢に関係値は付けない（docs/13 4.4）。読みの後の3択は、どれも正解にしない。
 // 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-5）は「1回目を見た」が条件なので、初めての出発では流れない。
 === eg_cairo_depart_first ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -1
 # when: flag eg_letter_read_1
@@ -881,7 +881,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
 # speaker: heroine
 # emotion: smile
-座ったまま一晩。……夜行バスの修学旅行、思い出しちゃう
+……夜行バスの修学旅行、思い出しちゃう
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
     彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
@@ -1117,7 +1117,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // 列車の夜は、選んだ選択肢の行き先で分ける（フラグは前の回の席も残っているので読まない）。
 // 番は -5（初めての出発の4つの場面より先。初めての出発では「1回目を見た」が偽なので流れない）。
 === eg_cairo_depart_again ===
-# scene: talk
+# scene
 # at: depart cairo
 # priority: -5
 # when: seen eg_cairo_depart_first
@@ -1183,7 +1183,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_manager_seats
     # speaker: heroine
     # reaction: heroine,shy,sweat
-    返す相手、また増えちゃった
+    返す相手、増えちゃった
     -> seat_night
 = twin_night
 # background: eg_bg_cairo_station
@@ -1208,7 +1208,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     ……お客さまに言われると、少し恥ずかしいものですね
 - else:
     # speaker: eg_samir
-    おや、ルクソールのホームでお会いした。……今夜は、寝台のお客さまですね
+    おや、ルクソールでお会いした。……ノックの決まりは、覚えておいでですか
     # speaker: heroine
     # emotion: smile
     ノックは二回。三回は、急ぎの用。……覚えてます
@@ -1256,7 +1256,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 // ルクソールの宿のパンに印がなかったことを、彼女が自分から言う（ルクソールの宿の最初の朝の場面を見ていれば）。
 // パン1（サイードの最初の朝）を見ていなければ、サイードは出さない（パン1が次の朝に初めての顔で流れるので）。パン2の前なら呼び名（# unnamed）。
 === eg_cairo_return_morning ===
-# scene: talk
+# scene
 # at: arrive cairo
 # priority: -1
 # when: city luxor

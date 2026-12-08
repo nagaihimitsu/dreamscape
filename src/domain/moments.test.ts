@@ -1,6 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { getCityContent, scenes } from "../content";
-import { encounters } from "../content/encounters";
 import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
@@ -8,7 +7,6 @@ import { cityStart, completedCity, relationshipAt, withEpilogueRead } from "../d
 import { advanceDate, chooseDate, finishDate, startDate } from "./game";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
-import { encounterEntryRuleList } from "./encounter";
 import { validateGameState, type GameState } from "./game";
 import { atMatches, momentSchedule } from "./moments";
 import { occasionSteps, openOccasion } from "./occasion";
@@ -28,19 +26,13 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 const undo: (() => void)[] = [];
 afterEach(() => { while (undo.length) undo.pop()!(); });
 
-/** A fictional talk at a moment, as content:build would list it (scenes.json, the runtime's encounter and its rule). */
+/** A fictional talk at a moment, as content:build would list it (scenes.json). */
 function addTalk(id: string, cityId: string, at: SceneAt[], priority: SceneEntry["priority"], order = 0, extra: Partial<SceneEntry> = {}) {
-  const entry: SceneEntry = { id, kind: "talk", title: id, cityId, story: STORY, at, priority, order, repeat: "once", people: [], options: [], done: {},
+  const entry: SceneEntry = { id, kind: "scene", title: id, cityId, story: STORY, at, priority, order, repeat: "once", people: [], options: [], done: {},
     conds: [], knots: [STORY.knot], fingerprint: "test", ...extra };
   const list = scenes as SceneEntry[];
   list.push(entry);
-  encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: STORY.knot, options: [], sources: [] });
-  encounterEntryRuleList.push({ encounterId: id, priority, ...(extra.when ? { when: extra.when } : {}) });
-  undo.push(() => {
-    list.splice(list.indexOf(entry), 1);
-    encounters.encounters.splice(encounters.encounters.findIndex((item) => item.id === id), 1);
-    encounterEntryRuleList.splice(encounterEntryRuleList.findIndex((item) => item.encounterId === id), 1);
-  });
+  undo.push(() => list.splice(list.indexOf(entry), 1));
 }
 
 /** Take the first action the screen offers (never the map's), saving and restoring each step, until `done`. */
@@ -169,10 +161,10 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
       (state) => state.currentCityId === "agra" && !state.occasion && !state.activeEpilogue);
     expect(there.leftCityIds).toEqual(["delhi"]);
     const back = restore(openOccasion(there, { kind: "depart" }, there.revision, () => 0));
-    const met = playUntil(back, (state) => state.activeEncounter?.encounterId === "zz_test_back");
+    const met = playUntil(back, (state) => state.activeScene?.sceneId === "zz_test_back");
     expect(met.currentCityId).toBe("delhi");
     expect(met.occasion).toMatchObject({ kind: "arrive", cityId: "delhi", parts: ["logo", "arrival"] });
-    const free = playUntil(met, (state) => !state.occasion && !state.activeEncounter);
+    const free = playUntil(met, (state) => !state.occasion && !state.activeScene);
     expect(free.activeEpilogue).toBeNull();
     expect(screenFor(free)).toBe("free_time");
   });
@@ -185,25 +177,25 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     // The epilogue read (a city is left only after it), then the departure 「…へ出発」 opens its moment, still in Delhi.
     const read = withEpilogueRead(completedCity("delhi"));
     const departing = restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0));
-    const leaving = playUntil(departing, (state) => state.activeEncounter?.encounterId === "zz_test_depart");
+    const leaving = playUntil(departing, (state) => state.activeScene?.sceneId === "zz_test_depart");
     expect(leaving.currentCityId).toBe("delhi");
     expect(leaving.occasion).toMatchObject({ kind: "depart", cityId: "delhi", parts: ["depart"] });
     // Then Agra: its scene before the logo (the opening of a city), the logo, the scene after it, the conversation, +1.
-    const opening = playUntil(leaving, (state) => state.activeEncounter?.encounterId === "zz_test_opening");
+    const opening = playUntil(leaving, (state) => state.activeScene?.sceneId === "zz_test_opening");
     expect(opening.currentCityId).toBe("agra");
     expect(opening.occasion).toMatchObject({ kind: "arrive", cityId: "agra", parts: ["logo", "arrival"] });
     expect(opening.activeEpilogue).toBeNull();
     const logo = playUntil(opening, (state) => state.activeEpilogue?.kind === "arrival");
     expect(logo.activeEpilogue?.logoComplete).toBe(false);
-    const afterLogo = playUntil(logo, (state) => !!state.activeEncounter);
-    expect(afterLogo.activeEncounter?.encounterId).toBe("zz_test_logo");
+    const afterLogo = playUntil(logo, (state) => !!state.activeScene);
+    expect(afterLogo.activeScene?.sceneId).toBe("zz_test_logo");
     expect(afterLogo.occasion?.ran).toEqual(["logo"]);
     const talk = playUntil(afterLogo, (state) => state.activeEpilogue?.kind === "arrival");
     expect(talk.activeEpilogue?.logoComplete).toBe(true);
-    const after = playUntil(talk, (state) => !!state.activeEncounter);
-    expect(after.activeEncounter?.encounterId).toBe("zz_test_arrived");
+    const after = playUntil(talk, (state) => !!state.activeScene);
+    expect(after.activeScene?.sceneId).toBe("zz_test_arrived");
     const free = playUntil(after, (state) => !state.occasion);
-    expect(free.seenEncounterIds).toEqual(expect.arrayContaining(["zz_test_depart", "zz_test_opening", "zz_test_logo", "zz_test_arrived"]));
+    expect(free.seenSceneIds).toEqual(expect.arrayContaining(["zz_test_depart", "zz_test_opening", "zz_test_logo", "zz_test_arrived"]));
     expect(screenFor(free)).toBe("free_time");
   });
 
@@ -232,15 +224,15 @@ describe("the ticket counter and a trip narrowed by its places (2.3)", () => {
     addTalk("zz_test_trip", "delhi", [{ trip: "walk", to: event.placeId }], -1);
     addTalk("zz_test_ticket", "delhi", [{ ticket: event.placeId }], -1);
     const trip = restore(applyPlayerAction(start, (state) => beginTravelEvent(state, event.id, "walk", state.revision, () => 0), () => 0));
-    expect(trip.activeEncounter?.encounterId).toBe("zz_test_trip");
+    expect(trip.activeScene?.sceneId).toBe("zz_test_trip");
     expect(trip.travel.currentPlaceId).toBe(start.travel.currentPlaceId);
     expect(trip.occasion?.parts.slice(0, 2)).toEqual(["move", "ticket"]);
     // Fare and admission were paid on departing (the counter's scene comes after the entry is paid).
     expect(trip.travelBudget).toBeLessThanOrEqual(start.travelBudget - event.admissionCost!);
-    const counter = playUntil(trip, (state) => state.activeEncounter?.encounterId === "zz_test_ticket");
+    const counter = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_ticket");
     expect(counter.travel.currentPlaceId).toBe(event.placeId);
     expect(counter.occasion?.ran).toEqual(["move"]);
-    const visit = playUntil(counter, (state) => !state.activeEncounter);
+    const visit = playUntil(counter, (state) => !state.activeScene);
     expect(visit.occasion?.ran).toContain("ticket");
     expect(visit.visitedLandmarkIds.length).toBeGreaterThan(start.visitedLandmarkIds.length);
   });
@@ -254,8 +246,8 @@ describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden
       const start = cityStart("delhi");
       const trip = restore(applyPlayerAction({ ...start, travel: { ...start.travel, minute } },
         (state) => beginTravelEvent(state, "gt_delhi_main_red_fort", "walk", state.revision, () => 0), () => 0));
-      expect(trip.activeEncounter?.encounterId).toBe("zz_test_onward");
-      return { trip, moved: playUntil(trip, (state) => state.travel.currentPlaceId === "delhi_jama_masjid" && !state.activeEncounter) };
+      expect(trip.activeScene?.sceneId).toBe("zz_test_onward");
+      return { trip, moved: playUntil(trip, (state) => state.travel.currentPlaceId === "delhi_jama_masjid" && !state.activeScene) };
     };
     // Leaving at 9:00: the Red Fort's time settles at 11:58, the Jama Masjid at 12:14 is open: its main part opens, its admission paid.
     const early = play(9 * 60);
@@ -277,11 +269,11 @@ describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden
     const trip = restore(applyPlayerAction({ ...start, travel: { ...start.travel, minute: 14 * 60 } },
       (state) => beginTravelEvent(state, "gt_delhi_main_red_fort", "walk", state.revision, () => 0), () => 0));
     // The empty visit at the Jama Masjid (closed at 17:14): its scene runs, the landmark not recorded; every step saves.
-    const empty = playUntil(trip, (state) => state.activeEncounter?.encounterId === "zz_test_at_jama");
+    const empty = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_at_jama");
     expect(empty.occasion).toMatchObject({ kind: "visit", eventId: null, landmarkId: "delhi_jama_masjid", parts: [] });
     expect(empty.visitedLandmarkIds).not.toContain("delhi_jama_masjid");
     expect(saveGame(new MemoryStorage(), empty).ok).toBe(true);
-    const free = playUntil(empty, (state) => !state.occasion && !state.activeEncounter);
+    const free = playUntil(empty, (state) => !state.occasion && !state.activeScene);
     expect(free.visitedLandmarkIds).not.toContain("delhi_jama_masjid");
     // The night, then the map's departure there next morning: the first real visit opens with its guide.
     const morning = playUntil(restore(applyPlayerAction(free, (state) => sleepAtHotel(state, "walk", state.revision, undefined, () => 0), () => 0)),

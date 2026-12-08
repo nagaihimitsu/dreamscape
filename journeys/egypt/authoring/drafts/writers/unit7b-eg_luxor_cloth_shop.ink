@@ -19,7 +19,7 @@ INCLUDE modules.ink
 
 // 初めて店に入ったときだけ。この後に、交渉の場面（eg_luxor_cloth_shop_haggle）が続く。
 === eg_luxor_cloth_shop_intro ===
-# scene: talk
+# scene
 # at: shop eg_luxor_cloth_shop
 # priority: -2
 # person: eg_luxor_cloth_seller
@@ -54,7 +54,7 @@ INCLUDE modules.ink
 
 // 交渉の場面。何度でも入れる（# repeat: always）。服を買うと、もう流れない（# when:）。
 === eg_luxor_cloth_shop_haggle ===
-# scene: encounter
+# scene
 # title: 白いガラベーヤの値段
 # at: shop eg_luxor_cloth_shop
 # priority: -1

@@ -16,7 +16,7 @@ const choices = (prefix = "", extra: Record<string, string> = {}) =>
   outcomes.map((outcome) => `* [Ball: ${outcome} # option: ${prefix}${outcome}]\n${extra[outcome] ?? ""}    ${outcome}\n`).join("");
 
 function walk(body: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}) {
-  const source = `${top}\n=== smp_x_date ===\n# scene: talk\n# at: visit x\n# priority: +1\n${body}`;
+  const source = `${top}\n=== smp_x_date ===\n# scene\n# at: visit x\n# priority: +1\n${body}`;
   const file = readPlaceFile("places/smp_x_tower", source);
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
   const scene = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x" })[0].entry;
@@ -130,8 +130,8 @@ describe("a line's # minigame: in the scene walk", () => {
   it("reports each use it meets once per path, with its scene, knot and tag", () => {
     const uses: MiniGameUse[] = [];
     walk(`# minigame: cricket_batting auto edge\nBowl.\n${choices()}- -> END\n`, {
-      scene: { id: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
-    expect(uses[0]).toEqual({ sceneId: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower", knot: "smp_x_date", game: "cricket_batting",
+      scene: { id: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
+    expect(uses[0]).toEqual({ sceneId: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower", knot: "smp_x_date", game: "cricket_batting",
       auto: "edge", line: "Bowl." });
   });
 
@@ -139,8 +139,8 @@ describe("a line's # minigame: in the scene walk", () => {
     const people = [{ id: "smp_x_toma", cityId: "x", nameJa: "トーマ", characterId: "smp_x_toma_art" }];
     const uses: MiniGameUse[] = [];
     walk(`# speaker: smp_x_toma\nBowl to me.\n# minigame: cricket_batting auto edge\n# speaker: narrator\nBowl.\n${choices()}- -> END\n`, {
-      context: { ...context, personIds: ["smp_x_toma"] }, stage: { kind: "talk", people },
-      scene: { id: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
+      context: { ...context, personIds: ["smp_x_toma"] }, stage: { kind: "scene", people },
+      scene: { id: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
     expect(uses[0]?.person).toBe("smp_x_toma_art");
   });
 });

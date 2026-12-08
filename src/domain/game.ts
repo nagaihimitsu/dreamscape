@@ -5,7 +5,7 @@ import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
 import { relationshipTone } from "./romance-tone-scale";
 import { secureRomanceRoll } from "../random/romance-source";
 import { DAY_END } from "./travel";
-import { validateEncounterState } from "./encounter";
+import { validateSceneState } from "./scene";
 import { decidesConfession, responseProfileSchema } from "../content/schemas";
 import { validateEpilogueState } from "./epilogue";
 import {
@@ -95,11 +95,11 @@ export function createGame(
     difficulty,
     ...(inEnglish ? { language: "en" as const } : {}),
     inventory: {},
-    completedEncounterIds: [],
-    seenEncounterIds: [],
+    doneSceneIds: [],
+    seenSceneIds: [],
     itemUses: {},
     storyProgress: { lines: {}, flags: [] },
-    activeEncounter: null,
+    activeScene: null,
     occasion: null,
     tour: null,
     completedTourIds: [],
@@ -153,7 +153,7 @@ export function setNames(
     state.activeBattle ||
     state.activeTourism ||
     state.activeEpilogue ||
-    state.activeEncounter
+    state.activeScene
   )
     return state;
   const player = nameSchema.safeParse(playerName),
@@ -237,7 +237,7 @@ function applyStep(
 export function startDate(state: GameState, dateId: string, nextRoll: () => number = secureRomanceRoll, decided = false): GameState {
   const date = dates.find((item) => item.id === dateId);
   if (!date) return state;
-  const impossible = !dateBelongsToCity(state, date) || !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeEpilogue || state.activeEncounter) ||
+  const impossible = !dateBelongsToCity(state, date) || !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeEpilogue || state.activeScene) ||
     ((date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(dateId));
   if (decided ? impossible : !getDateAvailability(state, dateId).available) return state;
   const placeId = getCityContent(state.currentCityId).travel.events.find((item) => item.id === dateId)?.placeId ?? state.travel.currentPlaceId;
@@ -511,11 +511,11 @@ export function finishDate(
 export function validateGameState(input: unknown): GameState {
   const state = gameStateSchema.parse(input);
   validateTravelState(state);
-  if (state.activeEncounter && (state.activeDate || state.activeBattle || state.activeTourism || state.activeEpilogue))
+  if (state.activeScene && (state.activeDate || state.activeBattle || state.activeTourism || state.activeEpilogue))
     throw new Error("道中の交流と他の進行が重複しています。");
   validateBattleState(state);
   validateOccasionState(state);
-  validateEncounterState(state);
+  validateSceneState(state);
   validateTourismState(state);
   validateJourneyState(state);
   validateEpilogueState(state);

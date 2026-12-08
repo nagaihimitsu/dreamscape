@@ -21,7 +21,7 @@ INCLUDE modules.ink
 
 // 【出発】初めてルクソールを発つ夕方。ルクソール駅のホーム。
 === eg_luxor_depart_first ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -3
 # person: eg_samir
@@ -115,7 +115,7 @@ INCLUDE modules.ink
 
 // 【出発】2回目からルクソールを発つ夕方（毎回）。短く、運賃だけ。
 === eg_luxor_depart_again ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -4
 # when: seen eg_luxor_depart_first
@@ -172,7 +172,7 @@ INCLUDE modules.ink
 // はじめて寝台を買う。頑固者の最初の譲歩（設計 6章）。値段に一ポンドも上乗せしない人が、窓口で値段を聞かずに払う。
 // カルナックで八回まわった（flag eg_luxor_scarab_eight）なら、その話を一言。選択肢の3つは、どれも正解にしない。
 === eg_luxor_depart_rashid ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -2
 # when: city luxor
@@ -241,7 +241,7 @@ INCLUDE modules.ink
     何を、こそこそ笑っておる。……若い者は、足が二本とも無事だから笑えるのだ
 -
 # speaker: narrator
-ラシードは切符を胸のポケットにしまい、杖の先で、ホームの床を二度叩いた。
+ラシードは切符を胸のポケットにしまい、杖の先で、床を二度叩いた。
 # speaker: eg_rashid
 ナビーラの奴は、わたしが寝台に金を払うところを見たら、四十年分、笑うだろう
 # speaker: narrator
@@ -291,7 +291,7 @@ description: 夜行で北へ発つ前、ルクソール駅のホームで、ハ�
 landmark: luxor_station
 enemy_name: ハーゼム
 enemy_title: 「カイロ一」の案内人
-enemy_description: ナビーラの孫。借金のかたに、祖父の彫った十二艘の舟を露店に売った。取り立て屋のサラーハに、ホームで追いつかれた。
+enemy_description: ナビーラの孫。借金のかたに、祖父の彫った舟を、露店に売った。取り立て屋のサラーハに、ホームで追いつかれた。
 enemy_quote: 「案内人の話を遮るのは、失礼だよ」
 quiz: eg_luxor_special_b_train_quiz
 format: B
@@ -352,13 +352,19 @@ portrait: abstract
 サラーハは帳面を開いて、細い鉛筆を構えた。待つ間も、何か書くらしい。
 # speaker: enemy
 ええと……そうだ。カイロへ帰るのに、ここの人は「下る」って言う。北へ行くのに、下る。地図だと、上に行くのに
-# speaker: heroine
-# emotion: surprised
-あ、それ、ずっと気になってた。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
+{ cond("flag eg_cairo_tarek_upper_egypt"):
+    # speaker: heroine
+    # emotion: smile
+    あ、それ、ダハシュールへ行く車で、ターレクさんにも教わった。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
+- else:
+    # speaker: heroine
+    # emotion: surprised
+    あ、それ、ずっと気になってた。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
+}
 
 ::: quiz eg_luxor_train_upper_egypt
 difficulty: easy
-question: 「北へ帰るのに、下る」とハーゼムが言います。地図では下にある南が、なぜ「上エジプト」と呼ばれるのでしょう？
+question: 「北へ行くのに、下る」とハーゼムが言います。地図では下にある南が、なぜ「上エジプト」と呼ばれるのでしょう？
 answer: 昔の王の都が、南の高い丘の上にあったから。
 answer: ナイルの上流にあるから。川は南の高地から、北の海へ流れている。
 answer: ピラミッドが多く、空に近い土地だと考えられたから。
@@ -429,7 +435,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: heroine
 これ、わたしの舟だ。……綱の結び目まで、同じだもの
 # speaker: enemy
-その舟だけ、腹の板が、糸で縫いつけてあったんだ。ほどき方が、分からなかった
+その舟だけ、腹の板が、細い縄で縫いつけてあったんだ。ほどき方が、分からなかった
 # speaker: enemy
 夜明けが来て、サラーハさんが戸を叩いた。……だから、開けたことにした。どうせ空だと思ったし
 # speaker: heroine
@@ -594,6 +600,8 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # speaker: narrator
 # ambience: eg_amb_night_train
 やがて、列車が動きだす。窓の外を、ルクソールの灯りが、うしろへ流れていく。
+# speaker: narrator
+{heroine_name}が、胸のバッグから舟を出して、腹の縫い目を灯りにかざした。
 # speaker: heroine
 十五年前に、わたしの舟を縫った人。……どんな手をしてたんだろう
 # speaker: heroine

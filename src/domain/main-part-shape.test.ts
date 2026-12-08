@@ -11,12 +11,11 @@ import type { Condition } from "../content/condition-schemas";
 import { getBattleObservationLandmarkId } from "./battle";
 import { isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
 import { meets } from "./conditions";
-import { proceedFromTourism } from "./encounter";
+import { proceedFromTourism } from "./scene";
 import { createGame, validateGameState, type GameState } from "./game";
 import { listPlayerActions } from "./player-action";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventVisible, startTravelEventScene } from "./travel-game";
 import { cityContents } from "../content";
-import { encounters } from "../content/encounters";
 
 const EPISODE = "test_episode";
 const LANDMARK = "test_landmark";
@@ -41,9 +40,6 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   let cleanup: () => void;
   beforeEach(() => {
     cleanup = installTestCity();
-    // The copied encounter met while observing the test landmark is not part of these tests.
-    const copied = encounters.encounters.findIndex((item) => item.id === "test_encounter");
-    if (copied >= 0) encounters.encounters.splice(copied, 1);
   });
   afterEach(() => cleanup());
 
@@ -138,7 +134,7 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     normal.when = { money: { atLeast: 50 } };
     const start = { ...atTestCity(), travelBudget: 60 };
     expect(getTravelEventAvailability(start, EPISODE, "walk").available).toBe(true);
-    // The state of a trip after an encounter before the main part spent 20 (activeEncounter.trip goes on here).
+    // The state of a trip after an encounter before the main part spent 20 (activeScene.trip goes on here).
     const departed = { ...start, revision: start.revision + 1, travelBudget: 40,
       travel: { ...start.travel, currentPlaceId: event(EPISODE).placeId, activeEvent: { eventId: EPISODE, placeId: event(EPISODE).placeId, endMinute: start.travel.minute + 30 } } };
     expect(meets(departed, normal.when)).toBe(false);

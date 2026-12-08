@@ -211,7 +211,7 @@ Yeah. Because it was a nice sound. That was the part I hated most.
 // 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
 === galleria_fortune ===
-# scene: encounter
+# scene
 # title: A Wish Without a Spin
 # at: visit galleria_vittorio_emanuele_ii
 # priority: after observe
@@ -259,7 +259,7 @@ I kind of want to try spinning... But isn't spinning in socks scary?
 // 少年の母親が、リナの紋章室の展示券をくれる（くじではなく、子どもの相手をしてくれた人へのお礼。どの選択肢の後でも同じ）。
 // 券はバトルの後の「リナの紋章室」（galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
 === milano_galleria_ticket_gift ===
-# scene: talk
+# scene
 # at: visit galleria_vittorio_emanuele_ii
 # priority: after observe
 # when: done galleria_fortune
@@ -287,7 +287,7 @@ The ticket you got had just one notch cut in its corner.
 // リナの出店はゲームの中の作り物（本文で実在の店と思わせない）。雄牛がトリノの紋章であること、屋根が鉄とガラスであることは scenes/catalog.json の出典。
 // バトルの直後でもデートの後でも読めるように、直前の出来事を前提にしない。
 === galleria_print ===
-# scene: encounter
+# scene
 # title: Lina's Crest Room
 # at: place p_galleria
 # priority: +1

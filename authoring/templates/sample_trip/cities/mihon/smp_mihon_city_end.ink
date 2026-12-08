@@ -11,7 +11,7 @@ INCLUDE modules.ink
 // ───── フィナーレの時点の -1：バトルの前。選択のない買い物。
 // 使えるお金（予算 − 帰りの取り置き − 支払いの取り置き）が20より少ないときは、この場面は出ない。出すときに20を取り置き、払うのは場面を終えたとき。
 === smp_mihon_finale_sweets ===
-# scene: talk
+# scene
 # title: 三時の砂糖菓子
 # at: finale mihon
 # priority: -1
@@ -26,7 +26,7 @@ INCLUDE modules.ink
 
 // ───── フィナーレの時点の +1：バトルの結果の後。エピローグへ進むか、もう少し街にいるかを選ぶ。
 === smp_mihon_after_finale ===
-# scene: talk
+# scene
 # title: 結果の後の広場
 # at: finale mihon
 # priority: +1
@@ -46,7 +46,7 @@ INCLUDE modules.ink
 
 // ───── 宿の時点の +2：起きた後。「もう少し歩く」を選んだ人も、次の朝にはエピローグへ（受け皿）。
 === smp_mihon_last_morning ===
-# scene: talk
+# scene
 # title: この街の最後の朝
 # at: hotel mihon_hotel
 # priority: +2

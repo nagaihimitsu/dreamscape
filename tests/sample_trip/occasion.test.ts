@@ -1,8 +1,8 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { landmarks, scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
-import { encounters } from "../../src/content/encounters";
-import { encounterEntryRuleList } from "../../src/domain/encounter";
+import { insertedScenes } from "../../src/domain/scene";
+import type { SceneEntry } from "../../src/content/scene-schemas";
 import { advanceCompletedJourneyCity } from "../../src/domain/city-travel";
 import { canReadCityEpilogue, isAuthoredEpilogueCity } from "../../src/domain/epilogue";
 import { validateGameState, type GameState } from "../../src/domain/game";
@@ -62,11 +62,10 @@ describe("the moment record of a visit", () => {
     expect(keys(["guide", "observe", "battle"])).toEqual([STALL, "main:guide", "main:observe", "main:battle", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
     // A talk after the guide and one after the battle (in memory): right after their part, whatever the order.
     for (const [id, priority] of [["smp_test_after_guide", "after guide"], ["smp_test_after_battle", "after battle"]] as const) {
-      const bell = encounters.encounters.find((item) => item.id === "smp_mihon_clock_bell")!;
-      encounters.encounters.push({ ...bell, id });
-      encounterEntryRuleList.push({ encounterId: id, priority });
-      undo.push(() => { encounters.encounters.splice(encounters.encounters.findIndex((item) => item.id === id), 1);
-        encounterEntryRuleList.splice(encounterEntryRuleList.findIndex((item) => item.encounterId === id), 1); });
+      const list = scenes as SceneEntry[];
+      const copy = { ...list.find((item) => item.id === "smp_mihon_clock_bell")!, id, priority };
+      list.push(copy);
+      undo.push(() => list.splice(list.indexOf(copy), 1));
     }
     expect(keys(["guide", "observe", "battle"])).toEqual([STALL, "main:guide", "smp_test_after_guide", "main:observe", "main:battle", "smp_test_after_battle",
       "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
@@ -77,7 +76,7 @@ describe("the moment record of a visit", () => {
   it("records the visit as it opens in any order, and runs the battle first when the landmark's order says so", () => {
     patch(tower(), { order: ["battle", "observe", "guide"] });
     const trip = depart(cityStart("mihon"), EPISODE);
-    expect(trip.activeEncounter?.encounterId).toBe(STALL);
+    expect(trip.activeScene?.sceneId).toBe(STALL);
     expect(trip.visitedLandmarkIds).toContain(TOWER);
     expect(trip.occasion).toMatchObject({ parts: ["battle", "observe", "guide"], at: STALL });
     const battle = playUntil(trip, (state) => !!state.activeBattle);
@@ -97,7 +96,7 @@ describe("# then:", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     const end = trip.travel.activeEvent!.endMinute;
     expect(trip.occasion?.then).toMatchObject({ move: "mihon_market", eventId: "smp_mihon_special_b_market" });
-    const moved = playUntil(trip, (state) => !state.activeEncounter);
+    const moved = playUntil(trip, (state) => !state.activeScene);
     // The tower's guide never ran; the market's visit (its special battle shows on the map) opened from the move.
     expect(moved.completedGuideIds).not.toContain(TOWER);
     expect(moved.travel.currentPlaceId).toBe("mihon_market");
@@ -166,8 +165,8 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   it("opens a visit and plays it with the real functions up to the scene named by from", () => {
     const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "smp_mihon_clock_gears" });
-    expect(state.activeEncounter?.encounterId).toBe("smp_mihon_clock_gears");
-    expect(state.seenEncounterIds).toContain(STALL);
+    expect(state.activeScene?.sceneId).toBe("smp_mihon_clock_gears");
+    expect(state.seenSceneIds).toContain(STALL);
     expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "duomo_string" })).toThrow("場面 duomo_string はこの時点で始まりませんでした。");
   });
@@ -176,7 +175,7 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   const debugAt = (change: { from?: string; prep?: string[] }) => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial",
     affection: 0, trust: 0, spark: 0, roll: "positive", ...change });
   it("stops prep= on another city's scene, naming both cities", () => {
-    const milan = encounters.encounters.find((item) => item.cityId === "milano")!;
+    const milan = insertedScenes().find((item) => item.cityId === "milano")!;
     expect(() => debugAt({ from: "smp_mihon_clock_gears", prep: [milan.id] }))
       .toThrow(`prep= の ${milan.id} はミラノの場面です。prep= は同じ都市（見本の街）の場面だけを流します。`);
   });
@@ -184,7 +183,7 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   it("names an item of another city that keeps the scene from, and suggests no other city's scene that gives it", () => {
     // A stand-in for a later city's scene that needs an earlier city's item: here the gears talk needs Milan's pick
     // (Milan's duomo_string gives it, but prep= plays only this city's scenes).
-    const rule = encounterEntryRuleList.find((item) => item.encounterId === "smp_mihon_clock_gears")! as { when?: unknown };
+    const rule = scenes.find((item) => item.id === "smp_mihon_clock_gears")! as { when?: unknown };
     const before = rule.when;
     rule.when = { item: { id: "blue_pick", is: "held" } };
     try {

@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { nextInOrder, visitOrder, visitSlot, type MomentEntry } from "./encounter-moments";
+import { nextInOrder, visitOrder, visitSlot, type MomentEntry } from "./scene-moments";
 
 // The order of a landmark visit's encounters (the unified event design, stage 1), on small
 // fictional content: two landmarks, encounters before, while observing and after the main part.
 const entries: MomentEntry[] = [
-  { encounterId: "late_after", landmarkId: "tower", storyId: "encounters/a_late", priority: 2 },
-  { encounterId: "json_second", landmarkId: "tower", storyId: "encounters/z_json" },
-  { encounterId: "first_before", landmarkId: "tower", storyId: "encounters/m_first", priority: -2 },
-  { encounterId: "b_before", landmarkId: "tower", storyId: "encounters/b_same", priority: -1 },
-  { encounterId: "a_before", landmarkId: "tower", storyId: "encounters/a_same", priority: -1 },
-  { encounterId: "json_first", landmarkId: "tower", storyId: "encounters/y_json" },
-  { encounterId: "observe_tagged", landmarkId: "tower", storyId: "encounters/c_tagged", priority: "after observe" },
-  { encounterId: "soon_after", landmarkId: "tower", storyId: "encounters/z_soon", priority: 1 },
-  { encounterId: "elsewhere", landmarkId: "market", storyId: "encounters/a_market", priority: -1 },
+  { sceneId: "late_after", landmarkId: "tower", storyId: "encounters/a_late", priority: 2 },
+  { sceneId: "json_second", landmarkId: "tower", storyId: "encounters/z_json" },
+  { sceneId: "first_before", landmarkId: "tower", storyId: "encounters/m_first", priority: -2 },
+  { sceneId: "b_before", landmarkId: "tower", storyId: "encounters/b_same", priority: -1 },
+  { sceneId: "a_before", landmarkId: "tower", storyId: "encounters/a_same", priority: -1 },
+  { sceneId: "json_first", landmarkId: "tower", storyId: "encounters/y_json" },
+  { sceneId: "observe_tagged", landmarkId: "tower", storyId: "encounters/c_tagged", priority: "after observe" },
+  { sceneId: "soon_after", landmarkId: "tower", storyId: "encounters/z_soon", priority: 1 },
+  { sceneId: "elsewhere", landmarkId: "market", storyId: "encounters/a_market", priority: -1 },
 ];
 
 describe("the order of a landmark visit's encounters", () => {

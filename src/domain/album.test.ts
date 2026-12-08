@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 // The line on screen is an encounter's line with a # photo: (screen.ts is mocked to say so).
-vi.mock("./screen", () => ({ screenFor: () => "encounter" }));
+vi.mock("./screen", () => ({ screenFor: () => "scene" }));
 
 const { recordAlbumPhoto } = await import("./album");
 const { cityStart } = await import("../dev/scenario-builders");
@@ -9,7 +9,7 @@ type GameState = import("./game").GameState;
 
 const PHOTO = "smp_album_market";
 const onScreen = (state: GameState, album: GameState["album"]) => ({
-  ...state, album, activeEncounter: { frame: { photo: { imageId: PHOTO } }, storyId: "smp_mihon_market_guide" },
+  ...state, album, activeScene: { frame: { photo: { imageId: PHOTO } }, storyId: "smp_mihon_market_guide" },
 } as unknown as GameState);
 const kept = { imageId: PHOTO, cityId: "mihon", day: 3, minute: 600, placeId: "mihon_market", storyId: "x", earlier: true as const };
 

@@ -225,9 +225,9 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   const isDate = dates.some((entry) => entry.id === active.eventId);
   const finished = isDate ? !next.activeDate
     : episode ? (next.activeBattle?.battleId === episode.battleId && next.activeBattle.phase === "result") ||
-      (!next.activeTourism && !next.activeBattle && !next.activeEncounter)
+      (!next.activeTourism && !next.activeBattle && !next.activeScene)
     : (next.activeBattle?.battleId === active.eventId && next.activeBattle.phase === "result") ||
-      (!next.activeBattle && !next.activeTourism && !next.activeEncounter);
+      (!next.activeBattle && !next.activeTourism && !next.activeScene);
   if (!finished) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }

@@ -216,7 +216,7 @@ Each time her father smiled, the girl made the clay eyebrows look sterner. {hero
 // 持っていなければ、聴く・尋ねる・通り過ぎる（どれも完了し、フラグ milano_tino_needs_pick を立てる。後でピックをもらったら、フィナーレの前のダルセナで渡せる）。
 // 城が砦から宮廷の住まいへ、今は博物館や図書館の入る場所になったことは scenes/catalog.json の出典。
 === castello_pick ===
-# scene: encounter
+# scene
 # title: One String to Spare
 # at: visit castello_sforzesco
 # priority: +1

@@ -7,7 +7,7 @@ import type { GameState } from "./game-state-schema";
 /** A scene as the room and the people met read it (the scene table's entry). */
 export type RoomScene = Pick<SceneEntry, "id" | "kind" | "main" | "at" | "story" | "knots" | "cityId" | "title">;
 /** The parts of the game it reads. */
-export type RoomGame = Pick<GameState, "seenEncounterIds" | "completedTourIds" | "completedGuideIds" | "battleRecords" | "playedDateIds" |
+export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "completedGuideIds" | "battleRecords" | "playedDateIds" |
   "viewedEpilogueCityIds" | "activeEpilogue" | "currentCityId" | "completedCityIds">;
 
 /**
@@ -16,7 +16,7 @@ export type RoomGame = Pick<GameState, "seenEncounterIds" | "completedTourIds" |
  * party has reached the city (`reached`) and is past it.
  */
 export function sceneCompleted(scene: RoomScene, game: RoomGame, reached: (cityId: string) => boolean): boolean {
-  if (scene.kind === "talk" || scene.kind === "encounter") return game.seenEncounterIds.includes(scene.id);
+  if (scene.kind === "scene") return game.seenSceneIds.includes(scene.id);
   if (scene.kind === "tour_leg") return scene.at.some((at) => "tour" in at && game.completedTourIds.includes(at.tour));
   const main = scene.main;
   if (!main) return false;
