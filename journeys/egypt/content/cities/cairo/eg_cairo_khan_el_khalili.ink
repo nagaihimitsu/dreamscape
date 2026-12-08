@@ -130,7 +130,7 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 // 帳面の行き先（ラシード・支配人・アフワ・ルクソールの船長・船頭アッバース・彼女）は、ほかの場面で見つかる舟の場所と同じ（DESIGN 5章の表）。
 // 頭の # on_done: clue で、帳面を手がかり帳に残す（北行きの寝台の推理クイズBで、売り先の数を読む）。
 // ルクソールの後、北行きの推理クイズBでハーゼムが白状した後（フィナーレの後も）に遊ぶ道は、ハーゼムの台詞だけを
-// cond("battle eg_luxor_special_b_train") で分ける（腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
+// cond("done eg_luxor_special_b_train") で分ける（腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene: battle
 # on_done: clue eg_clue_cairo_adly_ledger
@@ -142,7 +142,7 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: narrator
 露店の前で、ハーゼムが先に待っていた。
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ
     # speaker: eg_hazem
@@ -261,7 +261,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: heroine
 # reaction: heroine,happy,heart
 ……それは、いちばん高い値段ですね
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     十と、娘さんので、十一。……十二艘目のことは、ぼくが言うよ
 - else:
@@ -276,7 +276,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える
 # speaker: enemy
 ……あの工房の舟は十二艘で一式だから、十二艘と言っただけだ
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     ……うん。その一艘は、ぼくの鞄の中だ。はじめから
 - else:
@@ -287,7 +287,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
 # speaker: enemy
 で、なんでそんなに、あの舟の行き先を知りたい
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     # reaction: heroine,surprised_big,sweat
     ばあちゃんの舟だからだよ！　金の舟だろうと、なかろうと！
@@ -380,7 +380,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: heroine
 # emotion: smile
 ……これも、同じ工房の舟だ。目が、同じ
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     ……それも、ばあちゃんの舟だ
 - else:

@@ -3,9 +3,9 @@ import { sceneById } from "../domain/scene-effects";
 import { battles, dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
+import { landmarkParts } from "../content/tourism-schemas";
 import { encounters } from "../content/encounters";
 import { battleCityId } from "../domain/chapter";
-import { isMomentQuiz } from "../domain/moments";
 import { validateGameState, type GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
@@ -77,12 +77,11 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
   const atTourOnly = (landmarkId: string | null | undefined, eventId?: string) => (!!landmarkId && tourOnly.has(landmarkId)) ||
     (eventId !== undefined && tourOnly.has(travel.events.find((event) => event.id === eventId)?.placeId ?? ""));
   const mark = (target: DebugTarget, tour: boolean): DebugTarget => (tour ? { ...target, ...TOUR_ONLY } : target);
-  // A moment quiz (時点のクイズ, # at: depart|epilogue; 2026-11-18) runs only as its moment's turn: not a battle to open by itself,
-  // nor its landmark a visit (opened as one, the quiz would run as the visit's main part). Its moment opens it (scene=epilogue …).
-  const visited = landmarks.filter((item) => item.cityId === cityId && !isMomentQuiz(item.battleId));
+  // A landmark with no part of a visit (one that keeps the clues of a scene's reasoning quiz, docs/17 stage 2c-1) is no visit to open.
+  const visited = landmarks.filter((item) => item.cityId === cityId && landmarkParts(item).length > 0);
   return {
     tourism: visited.map((item) => mark({ id: item.id, name: item.nameJa }, atTourOnly(item.id))),
-    battle: battles.filter((item) => battleCityId(item.id) === cityId && !isMomentQuiz(item.id)).map((item) => mark({ id: item.id, name: item.titleJa },
+    battle: battles.filter((item) => battleCityId(item.id) === cityId).map((item) => mark({ id: item.id, name: item.titleJa },
       atTourOnly(item.landmarkId, episodes.find((episode) => episode.battleId === item.id)?.id ?? item.id))),
     // A landmark's visit's scenes (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))

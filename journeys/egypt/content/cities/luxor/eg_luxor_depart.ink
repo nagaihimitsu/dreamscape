@@ -252,7 +252,6 @@ INCLUDE modules.ink
 name: ルクソール駅
 description: ルクソールの東岸の町の、鉄道の駅。カイロへ向かう夜行の列車が、ここから北へ発つ。
 image_asset: eg_img_luxor_corniche
-battle: eg_luxor_special_b_train
 observation: false
 clues: eg_clue_luxor_hazem_photos eg_clue_luxor_day_train_ticket eg_clue_luxor_salah_ledger eg_clue_luxor_platform_board
 :::
@@ -285,20 +284,6 @@ title: ホームの案内板
 description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛かっている。どのくらい遅れるかは、書いていない。
 :::
 
-::: battle eg_luxor_special_b_train
-title: 全部、確かめた
-description: 夜行で北へ発つ前、ルクソール駅のホームで、ハーゼムがサラーハに言い張る。舟は十二艘とも、売る前に自分が開けて確かめた。どれも空だった、と。
-landmark: luxor_station
-enemy_name: ハーゼム
-enemy_title: 「カイロ一」の案内人
-enemy_description: ナビーラの孫。借金のかたに、祖父の彫った舟を、露店に売った。取り立て屋のサラーハに、ホームで追いつかれた。
-enemy_quote: 「案内人の話を遮るのは、失礼だよ」
-quiz: eg_luxor_special_b_train_quiz
-format: B
-background: eg_bg_luxor_station
-portrait: abstract
-:::
-
 // 【出発・クリアの後（2）ホーム】時点の推理クイズB「全部、確かめた」（設計 6章・9章、SCENE_PLAN 7章）。相手はハーゼム。サラーハがそばにいる。
 // 拍：①ホームでサラーハが追いつく（エピローグで「北へ戻る夜に、わたしも乗ります」）。ハーゼムは話をそらすため、案内人の問題を出す（第1問：なぜ南が「上」か）。
 //   答えの後の「サイード（上の土地）」と、パン屋のサイード（幸せ）が、綴りの違う別の言葉だという一言は、Cの前触れ（彼女はまだ結ばない）。
@@ -318,7 +303,8 @@ portrait: abstract
 //   風は一年の多くの間、北から南へ吹く（The Past）。1884年、イギリス軍はトマス・クック社の手でナイルをさかのぼった（Wikipedia「Thomas Cook & Son」）。
 // 言い切らないこと：クック社の船が自前か借りものか、夜行の時刻、遅れの長さ、上り6の中身。ハーゼム・サラーハ・注文帳・写真は【仮定】。
 === eg_luxor_special_b_train ===
-# scene: battle
+# scene
+# title: 全部、確かめた
 # at: depart luxor
 # priority: -1
 # when: city luxor
@@ -330,6 +316,7 @@ portrait: abstract
 # speaker: narrator
 ホームの灯りの下で、ハーゼムが、柱の陰から陰へ移っていた。肩に、ふくらんだ布の鞄をかけている。
 # speaker: eg_hazem
+# introduce: eg_hazem
 しっ。……ぼくは、ここにいない
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -342,15 +329,15 @@ portrait: abstract
 背広の男が、ホームの真ん中に、帳面を抱えて立っていた。今夜も、上着のボタンは一番上まで留めてある。
 # speaker: eg_salah
 北へ戻る夜に、わたしも乗ると申しました。……窯のお話の続きを、伺えますか
-# speaker: enemy
+# speaker: eg_hazem
 そ、その前に！　案内人は、駅でも案内するんだ
-# speaker: enemy
+# speaker: eg_hazem
 お客さんに、ルクソールのとっておきの話を。……話を遮るのは、失礼だよ、サラーハさん
 # speaker: eg_salah
 では、待ちます。待つのは、わたしの仕事の半分です
 # speaker: narrator
 サラーハは帳面を開いて、細い鉛筆を構えた。待つ間も、何か書くらしい。
-# speaker: enemy
+# speaker: eg_hazem
 ええと……そうだ。カイロへ帰るのに、ここの人は「下る」って言う。北へ行くのに、下る。地図だと、上に行くのに
 { cond("flag eg_cairo_tarek_upper_egypt"):
     # speaker: heroine
@@ -376,17 +363,17 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 
 # background: eg_bg_luxor_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hazem
     そう。川の上か下か。地図は、あとから来た人の都合だ
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     川だよ。上流が上で、下流が下。地図は、あとから来た人の都合だ
 }
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
     # emotion: surprised
     サイード……。宿のパン屋さんと、同じ名前だ
-    # speaker: enemy
+    # speaker: eg_hazem
     あっちは別の言葉。綴りが違うんだ。名前のサイードは「幸せ」。こっちは「上の土地」
     # speaker: heroine
     幸せと、上の土地。……どっちも、いい名前だね
@@ -411,7 +398,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 }
 { evidence_result == "failure":
     # background: eg_bg_luxor_station
-    # speaker: enemy
+    # speaker: eg_hazem
     それが、ぼくの「全部」と、どう食い違うのさ
     # speaker: heroine
     # emotion: worried
@@ -426,7 +413,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: heroine
 # emotion: serious
 写ってる舟は、十一艘。腹を開けて見せてるのは、十艘だけ
-# speaker: enemy
+# speaker: eg_hazem
 ……数え間違いだよ
 # speaker: eg_salah
 帳面に書くときは、わたしも三度数えます。……十一艘。うち、開けた物、十艘
@@ -434,16 +421,16 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 {heroine_name}が、写真の一枚で指を止めた。閉じたままの、白い帆の舟。帆の綱が、本物の縄で結んである。
 # speaker: heroine
 これ、わたしの舟だ。……綱の結び目まで、同じだもの
-# speaker: enemy
+# speaker: eg_hazem
 その舟だけ、腹の板が、細い縄で縫いつけてあったんだ。ほどき方が、分からなかった
-# speaker: enemy
+# speaker: eg_hazem
 夜明けが来て、サラーハさんが戸を叩いた。……だから、開けたことにした。どうせ空だと思ったし
 # speaker: heroine
 # emotion: serious
 待って。手紙が出てきたのは、お祖母さまが亡くなってからだよね。……なのに、どうして売る前の晩に、腹を開けたの
-# speaker: enemy
+# speaker: eg_hazem
 ……売るって言ったとき、ばあちゃんは止めなかった。でも、もう一言、言ったんだ
-# speaker: enemy
+# speaker: eg_hazem
 「売るなら、腹を見てからにしなさい。舟大工の孫でしょう」。……いつもの小言だと思った。だから、一応、開けただけ
 # speaker: heroine
 # emotion: serious
@@ -452,30 +439,30 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 ハーゼムは長いこと黙っていた。それから、肩の鞄をおろして、口の紐をほどいた。
 # speaker: narrator
 古い布にくるまれて、白い帆を上げた舟が一艘、出てきた。帆の端に、小さな繕いの跡がある。
-# speaker: enemy
+# speaker: eg_hazem
 上り6。……ばあちゃんが、いちばん好きだった舟
-# speaker: enemy
+# speaker: eg_hazem
 これだけは、アドリーのところへ持っていけなかった。「あとで持ってくる」って言って、持っていかなかった
-# speaker: enemy
+# speaker: eg_hazem
 開けてもいない。開けたら、ばあちゃんの舟じゃなくなる気がして
 # speaker: narrator
 サラーハの鉛筆が、帳面の上を短く走った。
 # speaker: eg_salah
 「上り6、ハーゼム様の鞄の中」。……取り立てには、含めません
-# speaker: enemy
+# speaker: eg_hazem
 ……え
 # speaker: eg_salah
 お祖母様のいちばんを、借金のかたに取る商売は、しておりません。わたしの帳面に載るのは、借りた物だけです
 # speaker: heroine
 # emotion: smile
 ……責めたかったんじゃないの。本当のことが、聞きたかっただけ
-# speaker: enemy
+# speaker: eg_hazem
 ……知ってる。だから、困るんだ
 # speaker: narrator
 {heroine_name}は、胸のバッグから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
 # speaker: heroine
 上りの舟は、みんな帆を上げてるね
-# speaker: enemy
+# speaker: eg_hazem
 ばあちゃんが言ってた。この川の舟には、上りの舟と下りの舟がある。……古い字にも、あるんだって
 
 ::: quiz eg_luxor_train_sail_signs
@@ -492,13 +479,13 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 
 # background: eg_bg_luxor_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hazem
     そう。帆を上げたら、南。……ばあちゃんの舟は、字の通りに作ってあったんだ
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     帆を上げた船が、南へ上る。帆のない舟が、北へ下る。……ばあちゃんの舟は、字の通りに作ってあったんだ
 }
-# speaker: enemy
+# speaker: eg_hazem
 それから、これ。サラーハさんに見せようと思って、工房から持ってきた。売れる物かと思って
 # speaker: narrator
 ハーゼムが鞄の底から出したのは、紐でくくった古い冊子の束だった。表紙に、舳先の目の印。工房の注文帳だ。
@@ -509,11 +496,11 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 # speaker: heroine
 # emotion: serious
 「2011年。上り1、船体の修理。縫い直し。弟子」
-# speaker: enemy
+# speaker: eg_hazem
 上り1。……君の舟だ
 # speaker: heroine
 十五年前。……わたしの舟を縫ったのは、お弟子さんだったんだ
-# speaker: enemy
+# speaker: eg_hazem
 弟子？　ばあちゃんに、弟子なんていたかな。ぼく、そのころ十くらいで、工房には寄りつかなかったから
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
@@ -525,9 +512,9 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 {heroine_name}は、携帯でその頁を写した。シャッターの音が、ホームの放送に紛れた。
 # speaker: eg_salah
 ……列車が、また遅れるそうです
-# speaker: enemy
+# speaker: eg_hazem
 遅れるのも、予定のうちだよ。……じゃあ、最後に、もう一つ。案内人の、とっておき
-# speaker: enemy
+# speaker: eg_hazem
 昔、この川を、軍隊が船で上ったって話。その船が、意外な所から来たんだ
 
 ::: quiz eg_luxor_train_cook_steamers
@@ -544,28 +531,28 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 
 # background: eg_bg_luxor_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hazem
     そう、旅行会社。観光の船が、軍隊の足になったんだ。……案内人ってのは、戦争まで案内する
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     旅行会社だよ。観光の船が、軍隊の足になったんだ。……案内人ってのは、戦争まで案内する
 }
 # speaker: eg_salah
 その代金の帳面を、一度、拝見したいものです
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_hazem
     三つとも。……ルクソール一の名刺、もう一枚、書かなきゃ
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_hazem
     二つ。悪くない。カイロ一の案内人の、お客さんだからね
 - else:
-    # speaker: enemy
+    # speaker: eg_hazem
     一つ。いいんだ。案内人が答えを全部知ってたら、お客さんが退屈する
 }
 # speaker: eg_salah
 ハーゼム様。今夜の寝台を、もう一つ取ってございます。お祖母様の舟を抱えて、座ったまま一晩は、舟が傷みます
-# speaker: enemy
+# speaker: eg_hazem
 ……代金は
 # speaker: eg_salah
 帳面に。いちばん安い寝台です。返していただく物は、少ないほうがよろしい
@@ -573,13 +560,13 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 ハーゼムは何か言い返しかけて、やめた。上り6を、古い布でくるみ直した。
 * [「その舟、開けるかどうかは、ハーゼムさんが決めて」 # option: his_choice]
     # rel: trust +1
-    # speaker: enemy
+    # speaker: eg_hazem
     ……うん。決めるのは、ぼくだ。ばあちゃんの舟だから
     # speaker: heroine
     # emotion: smile
     わたしも、自分の舟は、自分で決める。……まだ、決めてないけど
 * [「カイロに着いたら、全部の舟を並べてみよう」 # option: line_them_up]
-    # speaker: enemy
+    # speaker: eg_hazem
     全部？　ラシードさんの四艘も？　……あの人、並べるのに見物料を取るよ
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -624,17 +611,17 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 
 === eg_luxor_special_b_train_claim ===
 # background: eg_bg_luxor_station
-# speaker: enemy
+# speaker: eg_hazem
 舟を追っても無駄だよ、サラーハさん。売る前に、十二艘とも、ぼくが全部確かめた。腹を開けて、一艘ずつ
-# speaker: enemy
+# speaker: eg_hazem
 どれも空だった。写真だってある。……だから窯の話も、金の話も、ぜんぶ寝言だ
 ->->
 
 === eg_luxor_special_b_train_press ===
 # background: eg_bg_luxor_station
-# speaker: enemy
+# speaker: eg_hazem
 一晩で、全部やったんだ。サラーハさんが工房の戸を叩く前に。腹の板を外して、のぞいて、写真を撮って、戻す
-# speaker: enemy
+# speaker: eg_hazem
 証拠を残すのは、案内人の基本だよ。……ほら、写真
 # speaker: heroine
 # emotion: serious

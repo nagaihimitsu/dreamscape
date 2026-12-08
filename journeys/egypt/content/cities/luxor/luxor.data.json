@@ -5365,22 +5365,6 @@
               "eg_clue_luxor_deir_strike_papyrus"
             ]
           }
-        },
-        {
-          "id": "eg_luxor_special_b_train",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "eg_clue_luxor_hazem_photos",
-              "eg_clue_luxor_day_train_ticket",
-              "eg_clue_luxor_salah_ledger",
-              "eg_clue_luxor_platform_board"
-            ],
-            "correctClueIds": [
-              "eg_clue_luxor_hazem_photos"
-            ]
-          }
         }
       ]
     },
@@ -5675,6 +5659,21 @@
               "claimJa": "太陽は西の地平に沈んで東に生まれ直すので、西は葬送と結びつき、墓地はふつう西岸に置かれた（東岸が「生きてる人の岸」という船長の言い方は架空）。"
             }
           ]
+        },
+        {
+          "id": "eg_luxor_special_b_train",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "eg_clue_luxor_hazem_photos",
+              "eg_clue_luxor_day_train_ticket",
+              "eg_clue_luxor_salah_ledger",
+              "eg_clue_luxor_platform_board"
+            ],
+            "correctClueIds": [
+              "eg_clue_luxor_hazem_photos"
+            ]
+          }
         }
       ]
     },

@@ -603,7 +603,6 @@ export function GameApp({
         clock={nightLeavingClock}
         place={currentTravelPlace}
         sceneBackgroundId={scene.sceneBackgroundId}
-        scenePlaceJa={scene.scenePlaceJa}
         view={hudView(game)}
         onRecords={() => records.openRecords()}
         onNote={note.pages.length ? note.open : undefined}

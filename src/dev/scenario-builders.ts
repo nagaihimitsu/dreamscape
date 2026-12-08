@@ -60,7 +60,6 @@ import { getUsableRoutes } from "../domain/transport";
 import { otherCityItemsMissing, unmetConditionLabels } from "./condition-explain";
 import type { Condition } from "../content/condition-schemas";
 import { meets } from "../domain/conditions";
-import { isMomentQuiz } from "../domain/moments";
 import { DAY_START, getTimePeriod, NIGHT_START } from "../domain/travel";
 
 /** The option chosen for a quiz question (its round index counts from 0). */
@@ -271,12 +270,9 @@ export function clearCity(state: GameState, options: CityPlayOptions = {}): Game
   return validateGameState(leaveResult(result, options));
 }
 
-/** Whether a moment quiz (時点のクイズ: a battle knot's `# at: depart|epilogue`; 2026-11-18) is open: a turn of the running moment. */
-const momentQuizOpen = (state: GameState) => !!state.activeBattle && isMomentQuiz(state.activeBattle.battleId);
-
 /**
- * One action in the running moment's turn: an inserted scene's first open choice (one without a `# then:` first), else its next
- * line; a moment quiz's next action (correct answers and evidence, the first open choice), its result left with 「先へ進む」.
+ * One action in the running moment's turn: a scene's quiz answered correctly (sceneCallStep), else its first open choice (one
+ * without a `# then:` first), else its next line.
  */
 function sceneStep(state: GameState, ticket: number): GameState {
   if (state.occasion?.logo) return logoStep(state);
@@ -290,20 +286,18 @@ function sceneStep(state: GameState, ticket: number): GameState {
     if (choice)
       return act(state, (current) => advanceOccasion(chooseScene(current, choice.index, current.revision, () => ticket), () => ticket), "場面の選択");
   }
-  if (state.activeBattle && state.activeBattle.phase !== "result") return battleStep(state);
   return playOccasionStep(state, ticket);
 }
 
 /**
- * Play the inserted scenes the running occasion shows (stage 4: after the finale, around an arrival, an epilogue, a
- * night) with their first choices, a choice without a `# then:` first (so a scene that offers to move on or to start
- * the epilogue stays where it is), and its moment quizzes (時点のクイズ; 2026-11-18) to their result and on with 「先へ進む」,
- * until neither is open. Another scene that starts (a guide, a map battle, a date, an arrival or an epilogue) is left open
- * for its own player.
+ * Play the scenes the running occasion shows (stage 4: after the finale, around an arrival, an epilogue, a night) with their
+ * quizzes answered correctly and their first choices, a choice without a `# then:` first (so a scene that offers to move on or to
+ * start the epilogue stays where it is), until none is open. Another scene that starts (a guide, a map battle, a date, an arrival
+ * or an epilogue) is left open for its own player.
  */
 function settleScenes(initial: GameState, ticket: number): GameState {
   let state = initial;
-  for (let step = 0; state.activeScene || momentQuizOpen(state); step++) {
+  for (let step = 0; state.activeScene; step++) {
     if (step > MAX_STEPS) throw new Error("時点の場面を終えられませんでした。");
     state = sceneStep(state, ticket);
   }
@@ -312,7 +306,7 @@ function settleScenes(initial: GameState, ticket: number): GameState {
 
 /**
  * Play the running moment (an occasion: a departure, an epilogue…) one action at a time as settleScenes does — inserted scenes
- * with their first choices, a moment quiz with correct answers and evidence, an epilogue or an arrival read line by line, its
+ * with their quizzes answered correctly and their first choices, an epilogue or an arrival read line by line, its
  * main parts as they start — until `stop(state)` holds (checked before each action, so a stop that already holds returns the
  * state as it is). For a state at a stage of the moment (a quiz's conversation, question, reasoning or result, the scene after
  * it: the E2E's saves to resume from). Throws when the moment ends or cannot go on before `stop`.
@@ -619,8 +613,6 @@ export function openTourismScene(state: GameState, landmarkId: string): GameStat
 
 /** Start a battle at its place: a landmark's battle, a special battle B/C or the city finale. */
 export function openBattleScene(state: GameState, battleId: string): GameState {
-  // A moment quiz (# at: depart|epilogue; 2026-11-18) opened by itself would run outside its moment, which the save check refuses.
-  if (isMomentQuiz(battleId)) throw new Error(`この場面は時点の場面です。時点を開く操作（エピローグ・出発など）で流してください（${battleId}）。`);
   const landmarkId = battles.find((item) => item.id === battleId)?.landmarkId ?? undefined;
   const eventId = episodes.find((item) => item.cityId === state.currentCityId && item.battleId === battleId)?.id ?? battleId;
   const next = startBattle(atPlace(state, scenePlaceId(state.currentCityId, eventId, landmarkId)), battleId);

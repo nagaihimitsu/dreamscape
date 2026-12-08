@@ -16,7 +16,6 @@ INCLUDE modules.ink
 name: ナズレット・エル＝サンマン
 description: ギザの台地のふもとの町。大スフィンクスの入口の向かいから、家と店と路地が続く。平らな屋根の上に、ピラミッドが近く見える。
 image_asset: eg_img_cairo_giza_pyramids
-battle: eg_cairo_special_c_bakery
 observation: false
 clues: eg_clue_cairo_bread_mark eg_clue_cairo_workshop_mark eg_clue_cairo_said_scar eg_clue_cairo_bakery_sign eg_clue_cairo_workshop_ledger eg_clue_cairo_third_reading eg_clue_cairo_receipt
 :::
@@ -70,20 +69,6 @@ title: 上り1の腹の書き付け
 description: 白い帆の舟の、縫いつけた腹の板の下に、四つにたたんで入っていた紙。「確かに預かりました。毎朝、お返しします」。署名の代わりに、舟の舳先と目の絵。日付はない。
 :::
 
-::: battle eg_cairo_special_c_bakery
-title: 金は、どこへ行ったのか
-description: 夜明け前、ふもとの町のパン屋の前で、サラーハが帳面を開く。「預かった」と書いた人がいるなら、預けた金は、その人のところにあるはずだ、と。
-landmark: cairo_nazlet_el_samman
-enemy_name: サラーハ
-enemy_title: 取り立て屋
-enemy_description: 帳面を手放さない、几帳面な人。乱暴はしない。預けたものは、どこかに必ずある、と考える。取り立ての前に、相手の商いを知ることにしている。
-enemy_quote: 「借りたものは返す。それだけのことです」
-quiz: eg_cairo_special_c_bakery_quiz
-format: C
-background: eg_bg_cairo_giza_pyramids
-portrait: abstract
-:::
-
 // ───── 推理クイズC（証拠連結）。エピローグの前（# at: epilogue cairo、-1）。ギザのフィナーレの次の朝、夜明け前。
 // 相手はサラーハ。クイズを出す理由：取り立ての前に、相手の商いを知る（彼の帳面の決まり）。パン屋の商いなので、パンのことから問う。
 // 第1問・第2問の後に、主張（「預かった人が、金を持っている。返済に充てていただく」）と、資料2枚をつなぐ推理。第3問は舳先の目。
@@ -93,9 +78,11 @@ portrait: abstract
 // C5 は「エジプトの舟の模型にも目は描かれた」と「地中海の目がそこから来たかは決まっていない」を分けて書く（確かでないことを確かと言わない）。
 // 店の中の様子・三度ふるう粉・サラーハの「パンの代金は取り立てない」決まりは、場面のための【仮定】。
 === eg_cairo_special_c_bakery ===
-# scene: battle
+# scene
+# title: 金は、どこへ行ったのか
 # at: epilogue cairo
 # priority: -1
+# person: eg_salah
 # person: eg_said_baker
 # person: eg_hazem
 # person: eg_rashid
@@ -120,14 +107,14 @@ portrait: abstract
 歩いてきた。三時に出た
 # speaker: eg_hazem
 ぼくは、三時に寝ようとしてた
-# speaker: enemy
-# cutin: name
+# speaker: eg_salah
+# introduce: eg_salah
 おはようございます。サラーハです。……改めまして
-# speaker: enemy
+# speaker: eg_salah
 ハーゼム様の借りの約束は、今月の末まで。帳面には、そう書いてあります
-# speaker: enemy
+# speaker: eg_salah
 舟の腹から出た紙には、「確かに預かりました」とありました
-# speaker: enemy
+# speaker: eg_salah
 預かった、と書いた方がいる。ならば、預けたものは、その方のところにある
 # speaker: narrator
 サラーハは、窯の前の背中を見た。サイードは、へらを動かし続けている。
@@ -138,9 +125,9 @@ portrait: abstract
 # speaker: heroine
 # emotion: serious
 ……サイードさんは、言わないんだと思う。誰かと約束してる人の、背中
-# speaker: enemy
+# speaker: eg_salah
 では、話の分かる方に、うかがいましょう。わたしは、取り立ての前に、相手の商いを知ることにしています
-# speaker: enemy
+# speaker: eg_salah
 ここは、パン屋の商いです。パンのことから
 
 ::: quiz eg_cairo_bakery_sand_teeth
@@ -157,10 +144,10 @@ wrong: 甘さやビールの酸ではありません。石臼でひいた粉に�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_salah
     砂です。パンは、四千年、人の歯を削ってきた
 - else:
-    # speaker: enemy
+    # speaker: eg_salah
     甘さでも、酸でもありません。砂です。石の臼と、砂漠の風
 }
 # speaker: narrator
@@ -172,7 +159,7 @@ wrong: 甘さやビールの酸ではありません。石臼でひいた粉に�
 だから、毎朝のパン、じゃりってしないんだ
 # speaker: eg_rashid
 四千年かけて、ふるい方を覚えたわけだ
-# speaker: enemy
+# speaker: eg_salah
 次は、今のパンのことを
 
 ::: quiz eg_cairo_bakery_bread_riots
@@ -189,28 +176,28 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_salah
     取り消しました。二日で
 - else:
-    # speaker: enemy
+    # speaker: eg_salah
     人々は、黙りませんでした。大統領は、二日で取り消した
 }
-# speaker: enemy
+# speaker: eg_salah
 パンの値段は、国より重い。……わたしの帳面でも、パンの代金だけは、取り立てたことがありません
 # speaker: eg_hazem
 # reaction: heroine,surprised,question
 え。そうなの
-# speaker: enemy
+# speaker: eg_salah
 決まりです。わたしの
 # speaker: narrator
 サラーハは帳面をめくった。それから、窯の前の背中に、もう一度向き直った。
-# speaker: enemy
+# speaker: eg_salah
 ですが、金は、別です
 -> eg_cairo_special_c_bakery_claim ->
 # speaker: heroine
 # emotion: serious
 ……その金が、まだ金の形をしてるなら、ですよね
-# speaker: enemy
+# speaker: eg_salah
 と、おっしゃいますと
 # speaker: heroine
 手がかり帳、見せて。……つながる気がするの
@@ -218,7 +205,7 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 -> reasoning ->
 { evidence_result == "failure":
     # background: eg_bg_cairo_giza_pyramids
-    # speaker: enemy
+    # speaker: eg_salah
     それでは、金がまだ金の形で、どこかにある、という話と変わりません
     # speaker: heroine
     どこに、じゃなくて……いつ、の話かも。金が舟を出た年と、何かが始まった年
@@ -253,9 +240,9 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 ハーゼムは、何か言おうとして、口を開けた。何も出てこなかった。開けたまま、閉じた。
 # speaker: eg_rashid
 ……ナビーラらしい。値引きはしないが、使い道には、うるさい
-# speaker: enemy
+# speaker: eg_salah
 帳面を、書き直さなければなりませんね
-# speaker: enemy
+# speaker: eg_salah
 最後に、一つだけ。……舳先の目のことを、うかがっても
 
 ::: quiz eg_cairo_bakery_boat_eyes
@@ -272,10 +259,10 @@ wrong: 目がなかったのでも、伝わったと証明されたのでもあ�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_salah
     描かれた。……伝わったかどうかは、分からない
 - else:
-    # speaker: enemy
+    # speaker: eg_salah
     描かれたことは、確かです。伝わったかどうかは、分からない
 }
 # speaker: eg_said_baker
@@ -288,14 +275,14 @@ wrong: 目がなかったのでも、伝わったと証明されたのでもあ�
     パンにも道がある、って。……あれ、冗談じゃなかったんだ
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_salah
     三つとも。……帳面に、そう書いておきます
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_salah
     二つ。取り立ての前に知るには、十分な数です
 - else:
-    # speaker: enemy
+    # speaker: eg_salah
     数は、少ないです。……それでも、金の行き先は、あなたが言い当てた
 }
 # speaker: narrator
@@ -307,8 +294,8 @@ wrong: 目がなかったのでも、伝わったと証明されたのでもあ�
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
 === eg_cairo_special_c_bakery_claim ===
 # background: eg_bg_cairo_giza_pyramids
-# speaker: enemy
+# speaker: eg_salah
 預かった、と書いた方がいる。ならば、預けた金は、その方のところにある
-# speaker: enemy
+# speaker: eg_salah
 ハーゼム様の返済に、充てていただきます。金は、どこかに、必ずあるはずです
 ->->

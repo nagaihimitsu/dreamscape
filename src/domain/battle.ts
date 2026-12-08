@@ -5,7 +5,6 @@ import { WEATHER_KINDS } from "../content/tags";
 import { STICKY_KEYS, stickyOf } from "../story/frame-reader";
 import { sceneConditionReader } from "./scene-conditions";
 import { hasObservation } from "../content/tourism-schemas";
-import { momentQuizBattle } from "../content/scene-schemas";
 import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { mainScene, sceneOfAddress } from "./reservations";
 import { advanceRunningOccasion } from "./occasion-hooks";
@@ -176,12 +175,6 @@ export function getBattleAvailability(
 ): Availability {
   return battleAvailability(state, battleId, false);
 }
-
-/**
- * Whether a moment quiz (時点のクイズ, 2026-11-18) can start as its moment's turn: the battle's city and no other scene open; its map
- * condition is not read (no map shows it; its scene's `# when:` was read before, occasion.ts momentStepAvailability).
- */
-export const momentBattleAvailability = (state: GameState, battleId: string): Availability => battleAvailability(state, battleId, true);
 
 /**
  * `mapChecked`: the battle continues a visit whose departure from the map already checked that it
@@ -432,10 +425,10 @@ export function startBattle(state: GameState, battleId: string): GameState {
 }
 
 /** A sightseeing scene already in progress before an update must still finish. */
-export function startBattleFromTourism(state: GameState, battleId: string): GameState {
+export function startBattleFromTourism(state: GameState, battleId: string | undefined): GameState {
   const active = state.activeTourism;
   const landmark = landmarks.find((item) => item.id === active?.landmarkId);
-  if (!active || !landmark || landmark.battleId !== battleId || state.activeBattle || state.activeScene) return state;
+  if (!active || !landmark || !battleId || landmark.battleId !== battleId || state.activeBattle || state.activeScene) return state;
   const next = {
     ...state,
     activeTourism: null,
@@ -451,8 +444,8 @@ export function startBattleFromTourism(state: GameState, battleId: string): Game
  * observation starts its battle on arrival, and one without an observation after its guide.
  * `mapChecked` as in battleAvailability.
  */
-export function startVisitBattle(state: GameState, battleId: string, mapChecked: boolean): GameState {
-  return startBattleInternal(state, battleId, mapChecked);
+export function startVisitBattle(state: GameState, battleId: string | undefined, mapChecked: boolean): GameState {
+  return battleId ? startBattleInternal(state, battleId, mapChecked) : state;
 }
 
 function startBattleInternal(state: GameState, battleId: string, mapChecked: boolean): GameState {
@@ -786,16 +779,6 @@ export function validateBattleState(state: GameState): void {
   const { battle, quiz } = getActiveBattleContent(active);
   if (battleCityId(battle.id) !== state.currentCityId)
     throw new Error("クイズの都市と現在地が一致しません。");
-  // A moment quiz (時点のクイズ, # at: depart|epilogue …; 2026-11-18) is open only as its moment's turn: an occasion of that moment, at
-  // its scene, started there (as an inserted scene's encounter, encounter.ts validateSceneMoment).
-  const moment = mainScene({ battle: battle.id });
-  if (moment && momentQuizBattle(moment)) {
-    const occasion = state.occasion;
-    const atMoment = !!occasion && moment.at.some((at) => ("depart" in at && occasion.kind === "depart" && at.depart === occasion.cityId) ||
-      ("epilogue" in at && occasion.kind === "epilogue" && at.epilogue === occasion.cityId));
-    if (!atMoment || occasion!.at !== moment.id || !occasion!.started.includes(moment.id))
-      throw new Error("クイズの時点の記録が一致しません。");
-  }
   const episode = episodes.find((item) => item.battleId === battle.id);
   // A map condition (`when`) was checked on departing and may have turned false since (decision 21).
   if (episode && !episode.when && !isEpisodeUnlocked(state, episode))

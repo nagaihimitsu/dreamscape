@@ -1,6 +1,5 @@
 import { landmarks, presentation, storyState, tourismAssets, getCityContent } from "../content";
 import { scenePerson } from "../domain/scene-person";
-import { isMomentQuiz } from "../domain/moments";
 import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
 import { getReadableDocumentIds } from "../domain/tourism";
 import {
@@ -95,16 +94,13 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // The background the story scene on screen draws its picture from (in the order of the screens): the header's
   // place plate names where it is, if it says (hudPlaceName). None where a landmark's photo shows: the party is there.
   // A battle's quiz, reasoning and result keep its last line's (battleBackgroundId), so the plate stays where the story is.
-  // A moment quiz (2026-11-18) is not where the map took the party: its background, else its landmark, names the plate.
-  const momentQuiz = !!game?.activeBattle && !game.activeScene && !game.activeEpilogue && !game.activeTourism && isMomentQuiz(game.activeBattle.battleId);
   const sceneBackgroundId = !game || packing ? undefined
     : encounter ? (encounter.image ? undefined : encounter.active.frame.background)
     : game.activeEpilogue ? game.activeEpilogue.frame.background
     : game.activeTourism ? (landmarkPhoto(game.activeTourism.landmarkId) ? undefined : game.activeTourism.frame?.background)
     : game.activeBattle && currentBattle
-      ? (landmarkPhoto(currentBattle.landmarkId) && !momentQuiz ? undefined : battleBackgroundId(game.activeBattle, currentBattle))
+      ? (landmarkPhoto(currentBattle.landmarkId) ? undefined : battleBackgroundId(game.activeBattle, currentBattle))
     : active?.frame.background;
-  const scenePlaceJa = momentQuiz && currentBattle ? landmarks.find((landmark) => landmark.id === currentBattle.landmarkId)?.nameJa : undefined;
   // A reasoning quiz's case file in the clue book (not while a visit's observation opened from it shows).
   const caseClueIds = sceneReasoning ? sceneReasoning.rule.caseClueIds
     : game?.activeBattle && reasoningRule && reasoningContext && !game.activeTourism ? reasoningRule.caseClueIds : undefined;
@@ -141,7 +137,7 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const screenPhotos = furtherPhotos.filter((photo, index) => furtherPhotos.findIndex((other) => other.key === photo.key) === index);
   return {
     encounter, activeBattleContent, reasoningRule, reasoningContext, currentLandmarkId, canObserve, cityNotebook, notebookCityId,
-    observationLandmarkId, explanationSources, scenePhoto, sceneBackgroundId, scenePlaceJa, caseClueIds, screenClues, screenAnswer,
+    observationLandmarkId, explanationSources, scenePhoto, sceneBackgroundId, caseClueIds, screenClues, screenAnswer,
     screenPhotos, sceneReasoning,
   };
 }

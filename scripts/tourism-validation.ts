@@ -44,6 +44,8 @@ export function validateTourism(
   storyLabel: (storyId: string) => string = (storyId) => `${storyId}.ink`,
   /** A guide content:build walks as a scene instead (a place file's knot, or a guide with choices; stage 3a): counted, not walked here. */
   walkedAsScene: (guideStoryId: string) => boolean = () => false,
+  /** The questions of the city's scenes' quizzes (`::: quiz` in a `# scene`, docs/17 stage 2): a clue of the city may name them. */
+  sceneQuestionIds: ReadonlySet<string> = new Set(),
 ): number {
   unique(
     catalog.landmarks.map((item) => item.id),
@@ -69,8 +71,9 @@ export function validateTourism(
       throw new Error(`Unknown tourism imageAssetId: ${landmark.id}`);
     const photoProblem = observationPhotoProblem(landmark, catalog);
     if (photoProblem) throw new Error(photoProblem);
+    // A landmark without a quiz (one that keeps a scene's reasoning clues, docs/17 stage 2c-1) has no battle to match.
     const battle = battles.find((item) => item.id === landmark.battleId);
-    if (!battle || battle.landmarkId !== landmark.id)
+    if (landmark.battleId !== undefined && (!battle || battle.landmarkId !== landmark.id))
       throw new Error(`Tourism battle landmark mismatch: ${landmark.id}`);
     for (const clueId of landmark.clueIds) {
       const clue = catalog.clues.find((item) => item.id === clueId);
@@ -145,11 +148,13 @@ export function validateTourism(
         `（imageAssetId と observationImageAssetIds）のどれかにしてください` +
         `（A clue's photo is one of its landmark's observation photos: ${clue.id}/${clue.imageAssetId}）`);
     // An empty list is an observation-only clue and needs no check. A listed
-    // question must belong to a quiz of the clue's own landmark, or to the
+    // question must belong to a quiz of the clue's own landmark, to the
     // city finale of the landmark's city (it has no landmark; its clue book
-    // reads the whole city's clues, and a reasoning finale uses them as case evidence).
+    // reads the whole city's clues, and a reasoning finale uses them as case evidence),
+    // or to the quiz of a scene of the city (docs/17 stage 2c-1).
     for (const questionId of clue.relatedQuestionIds) {
       if (
+        !sceneQuestionIds.has(questionId) &&
         !Object.values(quizzes).some(
           (quiz) =>
             (quiz.landmarkId === clue.landmarkId ||

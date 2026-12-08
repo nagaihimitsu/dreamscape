@@ -269,7 +269,7 @@ export type ConditionWarning = {
 };
 
 /**
- * A scene's condition (an inserted scene's or a moment quiz's `# when:`, a choice's `# requires:`, a `cond()`) that reads `clue <ID>`
+ * A scene's condition (an inserted scene's `# when:`, a choice's `# requires:`, a `cond()`) that reads `clue <ID>`
  * of a clue no scene gives (`# clue:`, `# on_done: clue`) and no observation finds (its landmark has `observation: false`): it never
  * holds (4.2, 2026-11-18; a warning). A map condition reading such a clue stops instead: its city has no way to clear it
  * (progression-check.ts). `landmarks` tells the observations.

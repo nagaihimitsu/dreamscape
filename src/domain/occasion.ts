@@ -3,8 +3,8 @@ import { battles, dates, episodes, getCityContent, getCityShop, getTour, landmar
 import { landmarkParts } from "../content/tourism-schemas";
 import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
-import { momentBattleAvailability, startVisitBattle } from "./battle";
-import { battlePlayed, meets } from "./conditions";
+import { startVisitBattle } from "./battle";
+import { battlePlayed } from "./conditions";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
 import { beginCityEpilogue, canStartAuthoredEpilogue, epilogueOpening } from "./epilogue";
@@ -21,7 +21,7 @@ import { sceneById, sceneWithoutMoment } from "./scene-effects";
 import { cheapestOnTimeFare, compareRouteCost, findTravelHomeRoutes } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
 import { getTravelEventDefinition, getTravelHomeRoutes, isCompletedTravelEvent, isTravelEventVisible, reasonJa } from "./travel-game";
-import { momentQuizBattle, type AfterPart, type SceneEntry, type SceneMain, type SceneThen } from "../content/scene-schemas";
+import { type AfterPart, type SceneEntry, type SceneMain, type SceneThen } from "../content/scene-schemas";
 import { WALK_MODE_ID } from "../content/transport";
 import { sceneRunsIn } from "../content/journeys";
 import { registerOccasionHooks } from "./occasion-hooks";
@@ -81,7 +81,7 @@ function visitOccasion(state: Readonly<GameState>, landmarkId: string, eventId: 
   const parts = eventId === null ? [] : landmarkParts(landmark).filter((part) => part !== "guide" || first);
   const tour = eventId === null ? undefined : runningTourStep(state, eventId);
   return { kind: "visit", eventId, landmarkId, parts, ran: [], at: null, started: [], ...(tour ? { tour } : {}),
-    ...(special && battlePlayed(state, landmark.battleId) ? { observeIfWaiting: true as const } : {}) };
+    ...(special && landmark.battleId && battlePlayed(state, landmark.battleId) ? { observeIfWaiting: true as const } : {}) };
 }
 
 /**
@@ -215,25 +215,8 @@ function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefin
   return main && mainScene(main);
 }
 
-/** The battle of a moment quiz (時点のクイズ: a battle knot's `# at:`; 2026-11-18) the step's scene plays, if it is one. */
-const momentQuizOf = (sceneId: string): string | undefined => {
-  const scene = sceneById(sceneId);
-  return scene && momentQuizBattle(scene);
-};
-
-/**
- * Why a scene step of the occasion can or cannot start now (Debug's candidate table reads the reason). A moment quiz: its `# when:`
- * (read now, as its turn comes), its `# repeat:` (once: not after it was played), then whether the battle can start (its city, no
- * other scene open; momentBattleAvailability). An inserted scene: its entry rules (encounter.ts momentSceneAvailability).
- */
-export function momentStepAvailability(state: GameState, sceneId: string): Availability {
-  const scene = sceneById(sceneId);
-  const battleId = scene && momentQuizBattle(scene);
-  if (!scene || !battleId) return momentSceneAvailability(state, sceneId);
-  if (!meets(state, scene.when)) return { available: false, reason: t("時点の条件を満たしていません。") };
-  if (scene.repeat === "once" && battlePlayed(state, battleId)) return { available: false, reason: t("もう遊んだクイズです。") };
-  return momentBattleAvailability(state, battleId);
-}
+/** Why a scene step of the occasion can or cannot start now (its entry rules, encounter.ts; Debug's candidate table reads the reason). */
+export const momentStepAvailability = (state: GameState, sceneId: string): Availability => momentSceneAvailability(state, sceneId);
 /** A scene step of the occasion can start now. */
 export const momentStepEligible = (state: GameState, sceneId: string): boolean => momentStepAvailability(state, sceneId).available;
 
@@ -307,16 +290,7 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
     const step = steps[index];
     if ("scene" in step) {
       if ((step.after && !occasion.ran.includes(step.after)) || occasion.started.includes(step.scene) || !momentStepEligible(state, step.scene)) continue;
-      const moved = withOccasion(state, { ...occasion, at: step.scene, started: [...occasion.started, step.scene] });
-      // A moment quiz (時点のクイズ, 2026-11-18) runs as the turn's battle: its result screen's exit goes on with the next step.
-      const quiz = momentQuizOf(step.scene);
-      if (!quiz) return beginMomentScene(moved, step.scene);
-      // An arrival's city-name logo shows over a scene only (docs/17 1-3): a quiz that follows it passes it over.
-      const { logo: _logo, ...unmarked } = moved.occasion!;
-      const started = startVisitBattle(withOccasion(moved, unmarked), quiz, true);
-      // Not started (it cannot start now): the next step is tried, and the scene is not recorded as started.
-      if (!started.activeBattle) continue;
-      return started;
+      return beginMomentScene(withOccasion(state, { ...occasion, at: step.scene, started: [...occasion.started, step.scene] }), step.scene);
     }
     // Each main part runs once (a scene listed at two moments of the occasion resumes the walk after its first slot).
     if (occasion.ran.includes(step.part)) continue;

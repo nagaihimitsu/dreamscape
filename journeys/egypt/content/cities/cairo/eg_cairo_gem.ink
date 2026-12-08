@@ -493,7 +493,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 {heroine_name}は、胸のバッグから白い帆の舟を出して、手のひらの上で、そっと裏返した。
 # speaker: narrator
 舟の腹の真ん中を、舳先から艫まで、細い線が一本走っている。目をこらすと、それは線ではなかった。髪の毛ほどの縄が、小さな縫い目を並べていた。
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: heroine
     # emotion: serious
     ……お弟子さんの縫い目。こうして見ると、ほんとに細かい

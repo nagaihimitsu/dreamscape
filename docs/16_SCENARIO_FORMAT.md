@@ -86,7 +86,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 - 選択肢は `answer:` を出す順に3つ、正解は番号（`correct: 1`〜`3`）。
 - 欄の名前：`difficulty`（easy・medium・hard）・`question`・`answer`×3・`correct`・`hint`・`right`（正解の解説）・`wrong`（不正解の解説）。任意で `heroine_hint`・`heroine_right`（ヒロインの言葉）・`reveal`（写真の種明かしの範囲「x y 幅 高さ」）・`reveal_photo`・`reveal_caption`。
 - 解説の出典は、データファイルの `sources` に問題IDで書く（下）。
-- 推理クイズ（B・C）・都市フィナーレ・時点のクイズも同じ欄で書く。形式・観光地・クイズIDは、クイズの相手の登録（`format`・`landmarkId`・`quizId`）から決まる。
+- 推理クイズ（B・C）・都市フィナーレも同じ欄で書く。形式・観光地・クイズIDは、クイズの相手の登録（`format`・`landmarkId`・`quizId`）から決まる。場面（`# scene`）の中の欄は、その場面のクイズになる（時点に置くクイズも場面に書く。[docs/17](17_ONE_SCENE.md) 段階2a・2c-1）。
 
 ### 登録の欄
 

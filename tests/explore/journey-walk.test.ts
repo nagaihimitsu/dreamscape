@@ -32,7 +32,6 @@
 import { screenFor } from "../../src/domain/screen";
 import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
-import { momentQuizBattle } from "../../src/content/scene-schemas";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import { battles, cityContents, dates, episodes, getCityContent, getTour, journeyConfig, landmarks, scenes, tourismClues, tours } from "../../src/content";
@@ -179,7 +178,6 @@ const progressionContent: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
   roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
   sceneItems: sceneItemsOf(scenes), clues: tourismClues,
-  momentQuizIds: scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
   // Registered cities only (a journey may list cities not built yet).
   travel: playable.flatMap((journey) => journey.cities).filter((city) => city.id in cityContents).map((city) => {
     const { travel, travelSettings } = getCityContent(city.id);
@@ -363,15 +361,12 @@ function summary(): string {
     const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.battleId),
       ...cityIds.flatMap((cityId) => storyBattlesForCity(cityId).map((battle) => battle.battleId))].filter((id) => battles.some((battle) => battle.id === id));
     const cityEncounters = insertedScenes().filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
-    // Moment quizzes (時点のクイズ, # at: depart|epilogue; 2026-11-18): reached or not, counted only (a run may never meet their condition).
-    const momentQuizIds = scenes.filter((scene) => scene.cityId !== undefined && cityIds.includes(scene.cityId)).flatMap((scene) => momentQuizBattle(scene) ?? []);
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,
       count("cities reached", cityIds, seen.cities),
       count("cities cleared", cityIds, seen.cleared),
       count("epilogues read", cityIds, seen.epilogues),
       count("stops completed", episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.id), seen.episodes),
       count("battles started", battleIds, seen.battles),
-      ...(momentQuizIds.length ? [count("moment quizzes started (not failed)", momentQuizIds, seen.battles)] : []),
       count("dates started", dateIds, seen.dates),
       count("place encounters met", cityEncounters.map((event) => event.id), seen.encounters),
       count("rentals made", cityIds.flatMap((cityId) => (getCityContent(cityId).travelSettings.rentals ?? []).map((offer) => `${cityId}/${offer.modeId}`)), seen.rentals),

@@ -22458,40 +22458,6 @@
               "eg_clue_cairo_adly_ledger"
             ]
           }
-        },
-        {
-          "id": "eg_cairo_special_b_ramses_station",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "eg_clue_cairo_ramses_moved_to_protect",
-              "eg_clue_cairo_ramses_found_memphis",
-              "eg_clue_cairo_night_trains_bashtil",
-              "eg_clue_cairo_cairo_station_film"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_ramses_moved_to_protect"
-            ]
-          }
-        },
-        {
-          "id": "eg_cairo_special_c_bakery",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "eg_clue_cairo_bread_mark",
-              "eg_clue_cairo_workshop_mark",
-              "eg_clue_cairo_said_scar",
-              "eg_clue_cairo_bakery_sign",
-              "eg_clue_cairo_workshop_ledger"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_bakery_sign",
-              "eg_clue_cairo_workshop_ledger"
-            ]
-          }
         }
       ]
     },
@@ -23481,6 +23447,38 @@
               "claimJa": "アハラン・ワ・サハラン（ʔahlan wasahlan）は「ようこそ」の挨拶（ハーゼムの口上は架空）。"
             }
           ]
+        },
+        {
+          "id": "eg_cairo_special_b_ramses_station",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "eg_clue_cairo_ramses_moved_to_protect",
+              "eg_clue_cairo_ramses_found_memphis",
+              "eg_clue_cairo_night_trains_bashtil",
+              "eg_clue_cairo_cairo_station_film"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_ramses_moved_to_protect"
+            ]
+          }
+        },
+        {
+          "id": "eg_cairo_special_c_bakery",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "eg_clue_cairo_bread_mark",
+              "eg_clue_cairo_workshop_mark",
+              "eg_clue_cairo_said_scar",
+              "eg_clue_cairo_bakery_sign",
+              "eg_clue_cairo_workshop_ledger"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_bakery_sign",
+              "eg_clue_cairo_workshop_ledger"
+            ]
+          }
         }
       ]
     },

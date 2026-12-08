@@ -111,7 +111,7 @@ const noop = () => undefined;
  * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them.
  * A photo's print flies into 「旅の記録」 (over a quiet line, which hides the header, it fades where it was).
  */
-export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
+export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
   itemFlight = null, itemOutFlight = null, photoFlight = null, toast = null, clueNotice = null, onClueNoticeDone, clock, onWearOutfit, ...actions }: {
   game: GameState; place: TravelPlace | undefined; view: HudView;
   /** 「服」's choice (2026-11-20; outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
@@ -126,8 +126,6 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
    * photo shows): when it says where it is (`placeId`/`placeJa`), the place plate names that place (hudPlaceName).
    */
   sceneBackgroundId?: string;
-  /** Where the story scene on screen is when the party did not go there on the map (a moment quiz's landmark): the plate's name if its background names no place. */
-  scenePlaceJa?: string;
   /** Counts the times a load (or Debug's return) put another game in place (GameApp): what it brings has no cue. */
   replaced?: number;
   /** The held items the player has looked at in the open detail during this play (GameApp's memory, seen-marks.ts). */
@@ -213,7 +211,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   // In a tour's car (its leg's narration begun, the move not yet) the leg's label, not the place left behind; while the
   // scene shows a background that says where it is (a station, the hotel's alley in a finale), that place.
   const backdrop = sceneBackgroundId === undefined ? undefined : presentation.backgrounds[sceneBackgroundId];
-  const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop, sceneJa: scenePlaceJa },
+  const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop },
     backdrop?.placeId ? mapCities() : []);
   return (
     // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).

@@ -79,6 +79,11 @@ export interface StoryTags {
   /** `# cutin: name`: the speaker's name plate over the scene for a moment (the line it is written on only). */
   cutin?: CutInKind;
   /**
+   * `# introduce: <person ID>` (相手の紹介; docs/17 stage 2c): the person's introduction over the scene for a moment, as a
+   * name plate with their role, name and few words (`titleJa`・`nameJa`・`quoteJa` of progression/story.json people).
+   */
+  introduce?: string;
+  /**
    * `# remembered` (2026-11-16 user decision; no value): words the line's speaker said before, heard again in someone's
    * head (the line it is written on only). Written with its `# speaker:` (a person, enemy or the heroine).
    */
@@ -409,6 +414,11 @@ export function parseStoryTags(
         throw new Error(`Unknown leave: ${value} (heroine, enemy, or a person of progression/story.json people; the narrator and the player never stand on the stage)`);
       if (result.leave?.includes(value)) throw new Error(`Duplicate leave tag: ${value}`);
       result.leave = [...(result.leave ?? []), value];
+    } else if (key === "introduce") {
+      if (RESERVED_SPEAKERS.includes(value as never) || !/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value)))
+        throw new Error(`# introduce: ${value}：紹介できるのは人物の欄（::: person）で登録した人です（introduce a person of progression/story.json people）。`);
+      if (result.introduce) throw new Error(`1つの行に # introduce: が2つあります：${value}。1つにしてください（Duplicate introduce tag）。`);
+      result.introduce = value;
     } else if (key === "together") {
       const names = readTogether(value, context.personIds);
       if (result.together) throw new Error(`1つの行に # together: が2つあります：${value}。1つにしてください（Duplicate together tag）。`);
@@ -586,6 +596,10 @@ export function parseStoryTags(
     throw new Error("# cutin: name shows the speaker's name: write # speaker: enemy or # speaker: <person ID> on the same line");
   if (result.cutin && (result.phone || result.letter))
     throw new Error("# cutin: name is for a line said in the scene, not a phone message or a letter");
+  if (result.introduce && result.cutin)
+    throw new Error("# introduce: と # cutin: name は同じ行に書けません。紹介の札が名札を兼ねます（# introduce: with # cutin: name）。");
+  if (result.introduce && (result.phone || result.letter))
+    throw new Error("# introduce: は場面の中で会う人の紹介です。携帯（# phone:）と手紙（# letter:）の行には書けません（# introduce: is not for a phone message or a letter）。");
   if (result.remembered) checkRemembered(result);
   if (result.unnamed) checkUnnamed(result, context);
   if (result.itemShow && result.itemOut)

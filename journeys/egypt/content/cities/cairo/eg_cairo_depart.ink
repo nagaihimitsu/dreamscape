@@ -302,7 +302,6 @@ INCLUDE modules.ink
 name: 上エジプト駅のホーム
 description: 南へ向かう夜行が出る、カイロの新しい駅。ラムセス駅前の広場には、1955年から2006年まで、ラムセス2世の巨像が立っていた。
 image_asset: eg_img_cairo_gem
-battle: eg_cairo_special_b_ramses_station
 observation: false
 clues: eg_clue_cairo_ramses_moved_to_protect eg_clue_cairo_ramses_found_memphis eg_clue_cairo_night_trains_bashtil eg_clue_cairo_cairo_station_film
 :::
@@ -335,20 +334,6 @@ title: 映画『カイロ駅』
 description: 1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。
 :::
 
-::: battle eg_cairo_special_b_ramses_station
-title: 駅を見捨てた王
-description: 夜行で南へ発つ前、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
-landmark: cairo_ramses_station
-enemy_name: ムスタファ
-enemy_title: 王の足もとの新聞売り
-enemy_description: 子どものころから、ラムセス駅前の広場で新聞を売ってきた。夜行が新しい駅へ移ったので、束を抱えてついてきた。王を駅へ返せという手紙を、十一年、自分の売る新聞に出し続けている。
-enemy_quote: 「夕刊、夕刊……」
-quiz: eg_cairo_special_b_ramses_station_quiz
-format: B
-background: eg_bg_cairo_station
-portrait: abstract
-:::
-
 // 【出発・初めて（2）ホーム】時点の推理クイズB「駅を見捨てた王」（拡張の設計 2.1）。題：王の足もとの新聞売り。
 // 4回目の書き直し（2026-11-30）：インド編の元放送係ドゥベイ（gt_delhi_lodhi_garden.ink。元鉄道員が二人のために昔の仕事を一度だけする）と
 //   重ならないよう、ムスタファを、子どものころからラムセス駅前の広場で新聞を売ってきた人にした【仮定】。今も現役で、夜行が新しい駅へ移ったので、
@@ -362,11 +347,12 @@ portrait: abstract
 //   結末は帳面に書き足す形にしない。読めないアラビア語の夕刊を抱えて南へ発つ。王の記事は載っていない（誤解は解けないまま）。
 // - 前の稿の「お元気そうでしたか」（GEM の後の一言）を戻した。
 // - 品物 eg_cairo_ticket_stub は、ID を変えずに中身を「ムスタファの夕刊」にした（encounters/catalog.json。ID は前の筋の名残）。
-// 時点のクイズ（docs/02「時点に置く推理クイズ」）：# at: depart cairo・# priority: -2。地図にも storyBattles にも書かない。
+// 時点のクイズの場面（docs/17 段階2c-1 で # scene: battle から場面にした。相手は # person: eg_mustafa、推理の資料は scenes/catalog.json）：
+// # at: depart cairo・# priority: -2。地図にも storyBattles にも書かない。
 // 行き来の都市なので、カイロのフィナーレより前の出発で流れる（2026-11-30 のメインの会話の決定。探索テストで確かめた：U2.md）。
 // # repeat: を書かないので一度きり。# when: not seen eg_cairo_depart_first は、宿の場面と同じく前の版の保存のため（新しい旅では必ず真）。
-// 頭の # on_done: item は、最初の結果を記録したときだけ当たる。会話の選択肢の札（look_at_her の trust）も最初の1回だけ。
-// 観光地 cairo_ramses_station は地図の出来事を持たない記録（案内・観察なし）。ケース資料4枚はその観光地の手がかり。
+// 頭の # on_done: item は、場面を終えたときに1回当たる。会話の選択肢の札（look_at_her の trust）も1回。
+// 観光地 cairo_ramses_station は地図の出来事を持たない記録（案内・観察・クイズなし）。ケース資料4枚はその観光地の手がかり。
 // - 推理の一段：正しい資料（eg_clue_cairo_ramses_moved_to_protect）は「引っ越しの記録」で、何が像を傷めていたか（第2問の答え）は書いていない。
 //   2006年に仮の置き場へ移り、そこで修復を受け、2018年に博物館の大広間へ——の年を比べて、「客寄せの看板を、十二年も仮の置き場に置くか」で主張が崩れる。
 // - 「知っていたのです」「置いていかれた」の反転はしない。気持ちが変わるのは、運ぶ数週間前に王の写しが同じ道を先に運ばれた
@@ -383,11 +369,13 @@ portrait: abstract
 // ムスタファは架空（69歳。1955年は「生まれる二年前」）。新聞売り・手紙・記者の誤解・写しを見た思い出は【仮定】。
 // ミニゲーム「一緒に言う」（say_together）は置かない（インド編の駅の放送の言葉のまま決まっているため）。
 === eg_cairo_special_b_ramses_station ===
-# scene: battle
+# scene
+# title: 駅を見捨てた王
 # at: depart cairo
 # priority: -2
 # when: not seen eg_cairo_depart_first
 # on_done: item eg_cairo_ticket_stub
+# person: eg_mustafa
 # background: eg_bg_cairo_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
@@ -447,18 +435,18 @@ portrait: abstract
 # speaker: heroine
 # emotion: serious
 ……では、少しだけ、お話を聞かせてください
-# speaker: enemy
-# cutin: name
+# speaker: eg_mustafa
+# introduce: eg_mustafa
 喜んで。ムスタファと申します。子どものころから、ラムセス駅の前の広場で、新聞を売っておりました。王の、足もとで
 # speaker: heroine
 王さまの、足もとで……。と、書いておきます
-# speaker: enemy
+# speaker: eg_mustafa
 ええ。南へ行く寝台は、昔は毎晩、あの駅から出ていた。発つ前の窓に、夕刊を投げこむのが、わたくしの商売で
-# speaker: enemy
+# speaker: eg_mustafa
 夜行がこちらの新しい……建物へ移ったので、わたくしも、束を抱えてついてきた
-# speaker: enemy
+# speaker: eg_mustafa
 まあ、今だけの話だと、わたくしは思っておりますがね
-# speaker: enemy
+# speaker: eg_mustafa
 王がいて、夜行が出て、わたくしが夕刊を売る。ずっと、そうだった。ずっと、そうであるはずだった
 { cond("episode eg_cairo_main_gem"):
     # speaker: narrator
@@ -471,7 +459,7 @@ portrait: abstract
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     ……し、取材で
-    # speaker: enemy
+    # speaker: eg_mustafa
     お会いになりましたか。……お元気そうでしたか
     # speaker: heroine
     # emotion: smile
@@ -482,9 +470,9 @@ portrait: abstract
 あの……その「ずっと」って、いつから、ですか
 # speaker: narrator
 ムスタファは少し驚いたように彼女を見て、それから、新聞の束を抱え直した。
-# speaker: enemy
+# speaker: eg_mustafa
 いい質問だ。記者さんは、そうでなくては。新聞売りも、「いつ」と聞かれると、うれしくなるものでして
-# speaker: enemy
+# speaker: eg_mustafa
 日付は、毎日、いちばん上に刷ってありますから
 
 ::: quiz eg_cairo_ramses_station_square_name
@@ -501,19 +489,19 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 
 # background: eg_bg_cairo_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_mustafa
     そう。王が来て、広場は王の名になった。それまでは、バーブ・アル＝ハディード。鉄の門、という意味です
 - else:
-    # speaker: enemy
+    # speaker: eg_mustafa
     広場は、ラムセス広場と名を変えたのです。それまでは、バーブ・アル＝ハディード。鉄の門、という意味です
 }
-# speaker: enemy
+# speaker: eg_mustafa
 1955年。……わたくしが生まれる、二年前か
 # speaker: narrator
 ムスタファは指を折って数え、その指を、ゆっくり握った。
-# speaker: enemy
+# speaker: eg_mustafa
 ずっと、ではなかったのですな。王は、わたくしより、ほんの少し先に来ただけだ
-# speaker: enemy
+# speaker: eg_mustafa
 それでも、五十年あまり、あの広場の王だった。そこで、記者さんに書いていただきたいのは、ここからです
 -> eg_cairo_special_b_ramses_station_claim ->
 # speaker: heroine
@@ -527,7 +515,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 }
 { evidence_result == "failure":
     # background: eg_bg_cairo_station
-    # speaker: enemy
+    # speaker: eg_mustafa
     その紙で、王が客寄せに連れて行かれたのではない、と言えますか
     # speaker: heroine
     # emotion: worried
@@ -539,13 +527,13 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。
 # speaker: narrator
 2006年。2018年。指が、その間で止まった。
-# speaker: enemy
+# speaker: eg_mustafa
 十二年……
-# speaker: enemy
+# speaker: eg_mustafa
 看板を、十二年も仮の置き場に？　客を呼びたいなら、着いた次の日には、入口に立てるものです。わたくしなら、そうする。一面に
 # speaker: heroine
 置き場で、手当てを受けてたみたいです。直してから、運んだって
-# speaker: enemy
+# speaker: eg_mustafa
 手当て。……では、王は、どこか悪かったのか。あの広場で
 
 ::: quiz eg_cairo_ramses_station_what_harmed
@@ -562,35 +550,35 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 
 # background: eg_bg_cairo_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_mustafa
     車の煙と、揺れ。……地下鉄なら、わたくしの足の下も、毎日通っておりました。束の紐が、ときどき震えた
 - else:
-    # speaker: enemy
+    # speaker: eg_mustafa
     車の煙と、車や地下鉄の揺れ、だそうです。……地下鉄なら、わたくしの足の下も、毎日通っておりました
 }
-# speaker: enemy
+# speaker: eg_mustafa
 三千年も残ってきた王が、駅の前の五十年で、傷みはじめていた。わたくしの売る紙が黄ばむより、ずっと遅く、ずっと確かに
 # speaker: narrator
 ムスタファは、ふいに顔を上げた。
-# speaker: enemy
+# speaker: eg_mustafa
 ……あの年。王が運ばれる何週間か前の晩、王とそっくりの大きな像が、王の通るはずの道を、ゆっくり運ばれていったのです
-# speaker: enemy
+# speaker: eg_mustafa
 わたくしは、てっきり、王がすり替えられるのだと思った
-# speaker: enemy
+# speaker: eg_mustafa
 翌朝の一面を、売る前に全部めくって探しましたよ。どこにも載っていなかった
 # speaker: heroine
 # reaction: heroine,surprised,question
 それ……写しを先に走らせて、道を確かめたんじゃ
-# speaker: enemy
+# speaker: eg_mustafa
 写し。……偽物を先に走らせて、本物の通る道を確かめた
-# speaker: enemy
+# speaker: eg_mustafa
 看板に、そこまでする人は、おりませんな
-# speaker: enemy
+# speaker: eg_mustafa
 記者さん。記事にするなら、見出しは『王、避難す』で。『見捨てる』は、取り消しだ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ……ひ、避難す
-# speaker: enemy
+# speaker: eg_mustafa
 それから、もう一つ。鉄の門、と言いましたな。……記者さんなら、あの名前を、ほかでもご存じでしょう
 # speaker: heroine
 # reaction: heroine,surprised,sweat
@@ -610,45 +598,45 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 
 # background: eg_bg_cairo_station
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_mustafa
     さすが、記者さんだ。広場の、昔の名前。映画ができたころには、広場はもうラムセス広場でしたがね
 - else:
-    # speaker: enemy
+    # speaker: eg_mustafa
     ……記者さんにしては、映画をご覧にならない。広場の、昔の名前ですよ。映画ができたころには、もうラムセス広場でしたがね
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     え、映画担当じゃ、ないので……
 }
-# speaker: enemy
+# speaker: eg_mustafa
 わたくしが一つのときの映画です。駅で新聞を売る若者の話でね。若いころ、休みの日に何度も見ました
-# speaker: enemy
+# speaker: eg_mustafa
 ほかの客は筋を見る。わたくしは、新聞の束の持ち方ばかり見ていた。……あれは、持ち方が違う
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_mustafa
     三つとも。記者さんというのは、大したものだ。わたくしの手紙より、よく調べておられる
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_mustafa
     二つ。記者さんにしては……いえ、十分です。新聞は、毎日出るものですから
 - else:
-    # speaker: enemy
+    # speaker: eg_mustafa
     記者さんも、駅のことは、あまりご存じない。……まあ、それでこそ、取材においでになる甲斐がある
 }
 # speaker: heroine
 # emotion: smile
 王さまは、守ってもらえたんですね。……それなら、よかった
-# speaker: enemy
+# speaker: eg_mustafa
 ええ。王は博物館へ、夜行はこちらへ。昔の名前は、映画の題の中に
-# speaker: enemy
+# speaker: eg_mustafa
 わたくしも、束を抱えて、ここまで引っ越してきた
-# speaker: enemy
+# speaker: eg_mustafa
 ……売る場所が変わっても、売り声は変えません。これは、わたくしの言葉として書いてください
-# speaker: enemy
+# speaker: eg_mustafa
 それから、記者さんのお名前を。記事の下に載る、お名前を
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 な、名前……！　えっと、その……と、匿名で
-# speaker: enemy
+# speaker: eg_mustafa
 なるほど。記者さんは、名乗らないものだ。……ますます本物らしい
 # speaker: narrator
 {heroine_name}は、手帳で顔の半分を隠した。耳が赤い。
@@ -656,15 +644,15 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # reaction: heroine,shy,sweat
 ……どんどん、本物にされていく
 * [「新しい駅は、どうですか」 # option: ask_new_station]
-    # speaker: enemy
+    # speaker: eg_mustafa
     床が光りすぎる。新聞を置くと、すべる。……それから、ベンチが座りやすい
     # speaker: heroine
     # reaction: heroine,teasing,music
     最後のは、褒めてますよね。……書いていいですか
-    # speaker: enemy
+    # speaker: eg_mustafa
     それは、書かないでいただきたい。……ここを駅と呼ぶのは、もう少し先にします
 * [「夕刊は、毎晩ですか」 # option: ask_every_night]
-    # speaker: enemy
+    # speaker: eg_mustafa
     雨の日のほかは、毎晩。……カイロに雨は、ほとんど降りませんが
     # speaker: heroine
     # emotion: smile
@@ -673,7 +661,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # rel: trust +1
     # speaker: heroine
     あの……取材とは別に、一部、買ってもいいですか
-    # speaker: enemy
+    # speaker: eg_mustafa
     記者さんが、ご自分の新聞を？
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
@@ -697,17 +685,17 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 
 === eg_cairo_special_b_ramses_station_claim ===
 # background: eg_bg_cairo_station
-# speaker: enemy
+# speaker: eg_mustafa
 その王を、新しい博物館の客寄せに連れて行ったのです。人を呼ぶ看板が、ほしかったのでしょう
-# speaker: enemy
+# speaker: eg_mustafa
 王も、夜行も、駅を見捨てた。……見出しは、それで
 ->->
 
 === eg_cairo_special_b_ramses_station_press ===
 # background: eg_bg_cairo_station
-# speaker: enemy
+# speaker: eg_mustafa
 夜行だって同じです。寝台は、もうラムセスからは出ない。切符の窓口だけが、まだあちらに残っている
-# speaker: enemy
+# speaker: eg_mustafa
 切符は売るのに、列車は出さない。おかげで、わたくしの夕刊も、ここまで引っ越しだ
 # speaker: heroine
 # emotion: serious
@@ -735,7 +723,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # person: eg_rashid
 # person: eg_musa
 # background: eg_bg_cairo_station
-{ cond("not battle eg_cairo_special_b_ramses_station"):
+{ cond("not done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
     上エジプト駅。ホームの柱のそばで、新聞の束を抱えた老人が、窓から窓へ売り歩いていた。
     # speaker: eg_mustafa
@@ -816,7 +804,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # ambience: eg_amb_night_train
 # speaker: narrator
 列車が動きだした。
-{ cond("battle eg_cairo_special_b_ramses_station"):
+{ cond("done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
     ホームの端で、新聞の束を抱えた背中が、列車と並んで歩きだした。ムスタファが、いちばん上の一部を、手首だけで二つに折る。
     # speaker: narrator
