@@ -1,6 +1,5 @@
 import type { Condition } from "../src/content/condition-schemas";
 import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
-import { knotOf } from "../src/content/story-address";
 import { RELATIONSHIP_AXES } from "../src/content/condition-schemas";
 import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
 
@@ -481,7 +480,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
 
 /**
  * The map events that start a scene (docs/17 stage 2b): their ID is a knot whose head says `# scene` and no `# at:`, read from the
- * place files' sources like momentQuizBattleIds (for the tools that do not build the scene table: journey:readiness).
+ * place files' sources (for the tools that do not build the scene table: journey:readiness).
  */
 export function mapSceneIds(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>): string[] {
   return eventIds.filter((eventId) => {
@@ -493,21 +492,4 @@ export function mapSceneIds(eventIds: readonly string[], source: (storyId: strin
       return head.some((tag) => tag.key === "scene" && tag.value === "") && !head.some((tag) => tag.key === "at");
     } catch { return false; }
   });
-}
-
-/**
- * The battles of a catalog whose knot head says `# at:` (moment quizzes, 時点のクイズ; 2026-11-18), read from the place files' sources
- * (`source`: a story file's Ink). For the tools that do not build the scene table (journey:readiness); content:build
- * checks the rest of their head. A file that is not a place file has none.
- */
-export function momentQuizBattleIds(battles: readonly { id: string; storyId: string }[], source: (storyId: string) => string | undefined,
-  knotFiles: ReadonlyMap<string, string>): string[] {
-  return battles.filter((battle) => {
-    const knot = knotOf(battle.storyId);
-    const storyId = knotFiles.get(knot);
-    const text = storyId === undefined ? undefined : source(storyId);
-    if (storyId === undefined || text === undefined) return false;
-    try { return !!readPlaceFile(storyId, text).knots.find((item) => item.name === knot)?.head.some((tag) => tag.key === "at"); }
-    catch { return false; }
-  }).map((battle) => battle.id);
 }

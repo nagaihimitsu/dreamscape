@@ -78,6 +78,8 @@ export interface StoryFrame {
   stand?: StandPosition;
   /** The line's `# cutin:` (only the line it is written on): its speaker's name plate over the scene for a moment. */
   cutin?: CutInKind;
+  /** The line's `# introduce:` (only the line it is written on; docs/17 stage 2c): the person introduced over the scene for a moment. */
+  introduce?: string;
   /**
    * The line's `# remembered` (only the line it is written on; 2026-11-16): words its speaker said before, heard again in
    * someone's head. Its plate shows 「回想」 beside the name (speaker-plate.ts), its speaker does not come on stage
@@ -220,6 +222,7 @@ function readTags(
   if (parsed.quiet) frame.quiet = parsed.quiet;
   if (parsed.stand) frame.stand = parsed.stand;
   if (parsed.cutin) frame.cutin = parsed.cutin;
+  if (parsed.introduce) frame.introduce = parsed.introduce;
   if (parsed.leave) frame.leave = [...new Set([...(frame.leave ?? []), ...parsed.leave])];
   if (parsed.together) frame.together = parsed.together;
   if (parsed.voiceId) frame.voiceId = parsed.voiceId;

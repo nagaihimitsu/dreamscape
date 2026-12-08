@@ -1082,21 +1082,6 @@
               "smp_obs_mihon_library_letters"
             ]
           }
-        },
-        {
-          "id": "smp_mihon_special_b_coach",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "smp_obs_mihon_coach_bell",
-              "smp_obs_mihon_coach_timetable",
-              "smp_obs_mihon_coach_trough"
-            ],
-            "correctClueIds": [
-              "smp_obs_mihon_coach_bell"
-            ]
-          }
         }
       ]
     },
@@ -1414,6 +1399,20 @@
             ],
             "correctClueIds": [
               "smp_obs_mihon_library_diary"
+            ]
+          }
+        },
+        {
+          "id": "smp_mihon_special_b_coach",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "smp_obs_mihon_coach_bell",
+              "smp_obs_mihon_coach_timetable",
+              "smp_obs_mihon_coach_trough"
+            ],
+            "correctClueIds": [
+              "smp_obs_mihon_coach_bell"
             ]
           }
         }

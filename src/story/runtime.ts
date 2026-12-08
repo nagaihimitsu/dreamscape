@@ -83,6 +83,8 @@ export const storyFrameSchema = z
     quiet: z.enum(QUIET_SPANS).optional(),
     stand: z.enum(STAND_POSITIONS).optional(),
     cutin: z.enum(CUTIN_KINDS).optional(),
+    // `# introduce:` (docs/17 stage 2c): the person the line introduces.
+    introduce: imageIdSchema.optional(),
     // `# leave:` (2026-11-13): who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
     leave: z.array(imageIdSchema).min(1).optional(),
     // `# together:` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
@@ -419,6 +421,7 @@ export function validateStorySnapshot(
     // A person's line names a declared person (and only a person's line names one).
     (frame.speaker === "person") !== (frame.speakerPersonId !== undefined) ||
     (frame.speakerPersonId !== undefined && !tagContext.personIds.includes(frame.speakerPersonId)) ||
+    (frame.introduce !== undefined && !tagContext.personIds.includes(frame.introduce)) ||
     // An unnamed line is a person's with a call (as parseStoryTags reads `# unnamed`).
     (frame.unnamed !== undefined && !tagContext.calledPersonIds.includes(frame.speakerPersonId ?? "")) ||
     // Who leaves the stage at the line: the heroine, the scene's enemy or a declared person (as parseStoryTags reads `# leave:`).

@@ -87,7 +87,7 @@ describe("the order of a stage-4 moment (4.3)", () => {
     const trip = { from: "mihon_hotel", to: TOWER, modeId: "rental_bicycle", arrivalMinute: 543 };
     expect(keys({ ...base, kind: "hotel", cityId: "mihon", eventId: null, landmarkId: null, parts: ["move", "sleep"], trip: { ...trip, from: TOWER, to: "mihon_hotel" } }))
       .toEqual(["main:move", "smp_mihon_hotel_bell_night", "main:sleep", "smp_mihon_hotel_morning", "smp_mihon_last_morning"]);
-    // The epilogue: the coach stop's reasoning quiz placed at the moment (-3, a moment quiz), the bookmark (-2), Lili (-1).
+    // The epilogue: the coach stop's quiz scene (-3), the bookmark (-2), Lili (-1).
     expect(keys({ ...base, kind: "epilogue", cityId: "mihon", eventId: null, landmarkId: null, parts: ["epilogue"] }))
       .toEqual(["smp_mihon_special_b_coach", "smp_mihon_bookmark_before_leaving", "smp_mihon_lili_seeoff", "main:epilogue"]);
     // A trip before a visit: its scenes at the place it leaves (`from mihon_hotel`), the move, then the visit's own.

@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // デリーの差し込み（旅の始まり・デートの後・宿・都市の出発）。どれも【4】の時点を使う。
 // 土地の事実を言う場面は scenes/catalog.json に出典を書く（gt_delhi_arrive_hands・gt_delhi_hotel_homework・gt_delhi_hotel_sick_morning・gt_delhi_depart_scam・gt_delhi_depart_scam_office・gt_delhi_depart_station）。ほかは # sources: none。
-// 推理クイズ（# scene: battle）の gt_delhi_depart_scam_quiz は出典の決まりの対象外。事実の出典は、問題と手がかりの出典に書く。
+// クイズの場面 gt_delhi_depart_scam_quiz（docs/17 段階2c-1 で # scene: battle から場面にした）は出典の決まりの対象外。事実の出典は、問題と手がかりの出典に書く。
 
 // 【4】到着・ロゴの前（-1）：旅のいちばん最初の場面。オープニングムービーの後、「デリー」のロゴの前に流れる（2026-11-23）。
 // 意図：空港の到着の広間の「手の彫刻（ムドラー）」で、インド編の通し線「言わなかった言葉」を、最初の一枚の絵で見せる。
@@ -584,7 +584,6 @@ They're both saying the same thing... They went out of their way to tell us, so 
 name: New Delhi Railway Station
 description: The station where trains to Agra leave. In front of the station, a kind person tells you that the train is canceled.
 image_asset: gt_img_delhi_station_front
-battle: gt_delhi_special_station_battle
 observation: false
 clues: gt_delhi_clue_station_vest gt_delhi_clue_dubey_announcement gt_delhi_clue_station_office
 :::
@@ -610,28 +609,17 @@ title: The "government-approved" sign
 description: At the entrance of an alley across the road is a sign in English. Government-approved tourist information office. The arrow points to the back of the alley. According to the safety information of Japan's Ministry of Foreign Affairs, the India Tourism Office does not arrange tours. In 2019, the Delhi Police told private travel agencies not to use the government logo on their signs.
 :::
 
-::: battle gt_delhi_special_station_battle
-title: A cancellation decided this morning
-description: In front of New Delhi Railway Station, a young man with a name tag says your train is cancelled.
-enemy_name: Young man
-enemy_title: The "guide" in front of the station
-enemy_description: He stands at the same corner in front of the station every morning. He wears a white shirt with a name tag, and he speaks first to any traveller who looks worried.
-quiz: gt_delhi_special_station_quiz
-format: B
-landmark: delhi_new_delhi_station
-background: gt_bg_delhi_station_front
-portrait: abstract
-:::
-
 // 【4】都市の出発：道1（ロディ・ガーデンでドゥベイの話を聞いた人）。推理クイズB（矛盾追及）。
 // 主張・追及は手伝いの knot _claim・_press。
 // 道を渡る前に見抜くので、案内所の場面 gt_delhi_depart_scam_office（# when: not clue …）は流れない。
 // 会話の選択肢の札（終わりの返事の3択の # rel:）は、このクイズを最初に遊んだときだけ当たる。
 === gt_delhi_depart_scam_quiz ===
-# scene: battle
+# scene
+# title: A cancellation decided this morning
 # at: depart delhi
 # priority: -2
 # when: clue gt_delhi_clue_dubey_announcement
+# person: gt_delhi_scam_young_man
 # background: gt_bg_delhi_station_front
 # bgm: gt_vadodora
 # ambience: gt_amb_street_traffic
@@ -639,7 +627,7 @@ portrait: abstract
 Hurried by the young man, you passed between the lines of taxis in front of the station.
 Across the road, at the entrance of an alley, you saw an English sign with an arrow pointing inside. Government-approved Tourist Information Office.
 # speaker: enemy
-# cutin: name
+# introduce: gt_delhi_scam_young_man
 # voice: gt_delhi_depart_scam_quiz_delhi_scam_young_man_001
 The station counter is under construction today. The temporary counter is at the end of that alley, up the stairs. Five minutes on foot
 

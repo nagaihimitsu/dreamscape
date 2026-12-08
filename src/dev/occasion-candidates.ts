@@ -58,7 +58,6 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     }
     const id = step.scene;
     const started = occasion.started.includes(id);
-    // (A moment quiz's row reads its # when:, its repetition and whether its battle can start: momentStepAvailability.)
     const availability = momentStepAvailability({ ...state, activeTourism: null, activeScene: null, activeBattle: null }, id);
     const thenPlan = sceneById(id)?.then && planThen(state, sceneById(id)!.then!, id, insertedDoneReserve(id));
     const reason = started ? "" : occasion.then ? "前の場面の then: で時点が終わる" :

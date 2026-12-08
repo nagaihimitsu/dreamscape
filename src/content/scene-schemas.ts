@@ -18,23 +18,6 @@ export const SCENE_KINDS = ["scene", "guide", "battle", "date", "epilogue"] as c
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
-/**
- * The moments a reasoning quiz can be placed at (時点のクイズ, 2026-11-18: a battle knot's `# at:`): its city's departure and its
- * epilogue, both after the finale. The others stay closed until a quiz open there is shown to save and resume (content:build stops them).
- */
-export const MOMENT_QUIZ_MOMENTS = ["depart", "epilogue"] as const;
-
-/**
- * Whether the scene runs as a turn of its moment: an inserted scene, or a battle whose knot says `# at:` (a moment quiz, 時点のクイズ;
- * 2026-11-18). INSERTED_KINDS keeps its meaning (the scenes a bare `# scene` writes).
- */
-export const runsAtMoment = (scene: Pick<SceneEntry, "kind" | "at">): boolean =>
-  INSERTED_KINDS.includes(scene.kind) || (scene.kind === "battle" && scene.at.length > 0);
-
-/** The battle a moment quiz plays (the battle its catalog points at it as), if the scene is one. */
-export const momentQuizBattle = (scene: Pick<SceneEntry, "kind" | "at" | "main">): string | undefined =>
-  scene.kind === "battle" && scene.at.length > 0 && scene.main && "battle" in scene.main ? scene.main.battle : undefined;
-
 /** Fixed relationship changes (`# rel: affection +1, trust -1`): whole numbers, any size (rev. 5). */
 export const relationshipDeltaSchema = z.object(Object.fromEntries(RELATIONSHIP_AXES.map((axis) => [axis, signed.optional()])) as
   Record<(typeof RELATIONSHIP_AXES)[number], z.ZodOptional<typeof signed>>).strict();
@@ -183,18 +166,15 @@ export const sceneEntrySchema = z.object({
   /** Where the scene starts: its story file and, in a place file, its knot. */
   story: z.object({ storyId: z.string().regex(STORY_FILE_PATTERN), knot: id.optional() }).strict(),
   main: sceneMainSchema.optional(),
-  /**
-   * `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them); a
-   * moment quiz (a battle's knot with `# at:`, 2026-11-18): its departure or epilogue.
-   */
+  /** `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them). */
   at: z.array(sceneAtSchema),
-  /** `# priority:` (an inserted scene, a moment quiz): a whole number, or after one main part of its moment. */
+  /** `# priority:` (an inserted scene): a whole number, or after one main part of its moment. */
   priority: z.union([signed, z.literal("after guide"), z.literal("after observe"), z.literal("after battle"), z.literal("after date")]).optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),
   people: z.array(id),
-  /** Every `# when:` and none of the `# until:` (an inserted scene's and a moment quiz's: read when its turn comes). */
+  /** Every `# when:` and none of the `# until:` (an inserted scene's: read when its turn comes). */
   when: conditionSchema.optional(),
   options: z.array(sceneOptionSchema),
   done: sceneDoneSchema,
@@ -260,11 +240,13 @@ export const storyStateCatalogSchema = z.object({
    * (presentation/characters.json) that stands for the person in a scene with their `# person:`,
    * and from their own lines (`# speaker: <person ID>`) in any scene (speakingPerson); `titleJa`: their role, shown with
    * the name on the name plate of a `# cutin: name` line (nameCutIn); `callJa`: what the lines call them until they give
-   * their name (老人, 宿の娘; 2026-11-27), shown on the plate of their lines with `# unnamed` (speakerPlate). One person, one
-   * ID, before and after the name.
+   * their name (老人, 宿の娘; 2026-11-27), shown on the plate of their lines with `# unnamed` (speakerPlate); `quoteJa`: their few
+   * words, shown under the name on the plate of a line's `# introduce:` (相手の紹介; docs/17 stage 2c). One person, one ID,
+   * before and after the name.
    */
   people: z.array(z.object({
     id, cityId: id, nameJa: text, callJa: japaneseText.optional(), titleJa: japaneseText.optional(), descriptionJa: japaneseText.optional(),
+    quoteJa: japaneseText.optional(),
     characterId: id.optional(),
     /** The person on the SNS (2026-11-26; authoring/SNS_PLAN.md): see snsProfileSchema. */
     sns: snsProfileSchema.optional(),

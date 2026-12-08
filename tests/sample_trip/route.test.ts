@@ -20,8 +20,6 @@ import { advanceCityEpilogue } from "../../src/domain/epilogue";
 import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
 import { advanceTourismGuide, discoverClue } from "../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
-import { getBattleResultExits } from "../../src/domain/chapter";
-import { resultExitLabel } from "../../src/domain/screen";
 
 const JOURNEY = "sample_trip";
 const CITY = "mihon";
@@ -262,21 +260,12 @@ describe("sample journey route", () => {
     expect(loadGame(storage)).toEqual({ status: "loaded", state: s });
 
     // 4. Epilogue (3.4 I): 「今日は、ここまでにしよう」 starts it right after the scene; its moment's turns come first. The bell's
-    // 「下から見上げておく」 recorded the coach stop's clue (# clue:), so the reasoning quiz placed at the moment starts (-3, a
-    // moment quiz; its # when: clue …) ...
+    // 「下から見上げておく」 recorded the coach stop's clue (# clue:), so the quiz scene placed at the moment runs (-3; its
+    // # when: clue …; docs/17 stage 2c-1), then Lili's farewell (-1), then the epilogue.
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_coach_bell");
-    s = playScene(s, "to_epilogue");
-    expect(s.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_special_b_coach"], at: "smp_mihon_special_b_coach" });
-    expect(s.activeBattle?.battleId).toBe("smp_mihon_special_b_coach");
-    s = playBattle(s);
-    // ... its result's exit says 「先へ進む」 (no free time inside the moment) and goes on with it: Lili's farewell (-1), the epilogue.
-    expect(getBattleResultExits(s)).toEqual({ epilogue: false, leave: true });
-    expect(resultExitLabel(s)).toBe("先へ進む");
-    s = act(s, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(s.activeScene?.sceneId).toBe("smp_mihon_lili_seeoff");
-    s = playScene(s);
+    s = playScene(s, "to_epilogue", "ask_which_three");
     expect(s.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"], at: "main:epilogue" });
-    expect(s.doneSceneIds).toContain("smp_mihon_lili_seeoff");
+    expect(s.doneSceneIds).toEqual(expect.arrayContaining(["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"]));
     expect(s.activeEpilogue).not.toBeNull();
     // The epilogue's choice (stage 3a): waving back is affection +1, applied once.
     const affection = s.affection;

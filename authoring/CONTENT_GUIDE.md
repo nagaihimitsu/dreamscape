@@ -69,7 +69,7 @@ order: guide battle observe
 | `battle` | `battles/catalog.json` の `battles` | `title`・`description`・`landmark`・`scope`・`city`・`enemy_name`・`enemy_title`・`enemy_description`・`enemy_quote`・`story`・`quiz`・`format`・`background`・`portrait` | story（すぐ下の # scene: battle の knot から） | `reasoning` |
 | `episode` | `progression/journey.json` の `episodes` | `kind`・`city`・`landmark`・`required_episodes`・`when`・`epilogue_story`・`battle`・`title`・`description`・`clear_title`・`clear_description` | city（都市のフォルダから） | — |
 | `story_battle` | `progression/journey.json` の `storyBattles`（ID は `battleId`） | `required_episodes`・`when`・`title`・`description`・`action_label` | — | — |
-| `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description` | city（都市のフォルダから） | `sns` |
+| `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description`・`quote` | city（都市のフォルダから） | `sns` |
 | `flag` | `progression/story.json` の `flags` | `note` | — | — |
 | `date` | `romance/date_catalog.json` の `dates` | `kind`・`chapter`・`title`・`description`・`clear_title`・`clear_description`・`min_romance_stage`・`story`・`when`・`until`・`hint`・`destination`・`reward_only_once`・`background`・`min_affection`・`repeatable`・`recovery`・`needs_deferred`・`choice_count`・`effect_count`・`allow_after_ending` | chapter（都市のフォルダから）、story（すぐ下の # scene: date の knot から） | `validationContexts` |
 | `destination` | `romance/date_destinations.json` の `destinations` | `city`・`name`・`description`・`background` | city（都市のフォルダから） | `nameEn`・`facts` |
@@ -728,8 +728,9 @@ B/Cの `reasoning`（欄に書けないので、都市のデータファイル�
 - クイズの欄（上の「クイズの欄」）を置いた所で、会話の窓の中にクイズ（問い・ヒント・3つの答え・正誤と解説）が出ます。答えの後の「次へ」で、欄の次の行から続きます。欄は knot の中に書いた順に1問目・2問目…で、どの道でも順に1回ずつ通るように書きます（通らない欄のある道は `content:build` が止めます）。数は自由です（1つでもよい）。
 - 戻ると `quiz_correct`（その問いの正誤）と `quiz_score`（その場面でここまでに正解した数）が入ります。点数で変わる反応は `{ quiz_score == 2: … }` のように台詞で書きます。
 - 問いを出すのは、場面の人物（`# person:`）です（名札にその人の名前と「Quiz」の印が出ます。対決と同じ）。人物のない場面では、欄の前の行の話し手の名前が出ます。
-- 結果の画面と相手の紹介はありません。場面は最後の行で終わります。場面の中のクイズは、クイズの記録（クイズの相手の成績）には入りません。
-- 問題の出典は、対決の問題と同じく、データファイルの `sources` に問題IDで書きます。場面そのものの出典（`# sources: none` か、データファイルの `scenes/catalog.json` の `sources`）も、ほかの場面と同じく要ります。
+- 結果の画面はありません。場面は最後の行で終わります。場面の中のクイズは、クイズの記録（クイズの相手の成績）には入りません。相手の紹介は、相手の最初の台詞に `# introduce: <人物ID>` を書きます（すぐ下）。
+- **相手の紹介 `# introduce: <人物ID>`**（2026-12-08、docs/17 段階2c-1）：その行で、名札のカットインが、人物の欄の役どころ（`title`）・名前（`name`）・ひとこと（任意の `quote`。書いたとおりに出るので、台詞ならかぎかっこも書きます）の紹介になります（前の対決の欄の `enemy_title`・`enemy_name`・`enemy_quote` の名札と同じ見た目）。ふつうは相手が初めて話す行に、`# speaker:` と一緒に書きます。名札を兼ねるので `# cutin: name` と同じ行には書けず、携帯（`# phone:`）・手紙（`# letter:`）の行にも書けません。登録していない人物ID・`heroine` などの決まった話し手は `content:build` が止めます。人物の説明（`description`）は、紹介ではなく旅の記録の「出会った人」に出ます。
+- 問題の出典は、対決の問題と同じく、データファイルの `sources` に問題IDで書きます。クイズの欄か推理クイズのある場面には、場面そのものの出典（`# sources: none` か、データファイルの `scenes/catalog.json` の `sources`）は要りません（2026-12-08、docs/17 段階2c-1。対決と同じく、問題と手がかりの出典が事実を支えます）。書いてもかまいません。
 - 写真の種明かし（`reveal`）は、場面には対決の観光地の写真がないので、`reveal_photo` に観光地の観察の写真を書いたときだけ使えます（書かないと止まります）。
 - 推理クイズ（B・C）は、資料を示す所に `-> reasoning ->` を書きます（場面の knot に1回。止まる所 `- (stop)` と `-> stop` の書き方は、上の「対決の会話を1本の流れで書く」と同じ）。資料と正解は、データファイルの `scenes/catalog.json` の、その場面のIDの項目に `reasoning` として書きます（`kind`：`contradiction` か `connection`、`caseClueIds`：候補3〜5枚、`correctClueIds`：Bは1枚・Cは2枚）。何問目の後かは書きません（その前に置いたクイズの欄の数で決まります）。
 
@@ -887,7 +888,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 | 曜日 | `{ "weekday": [5, 6] }` | 月曜が0。暦のある旅だけ |
 | 乗った回数 | `{ "rides": { "mode": "<乗り物ID>", "atLeast": 2 } }` | この都市で、これまでにその乗り物に乗った回数（徒歩は数えない） |
 | 借りた | `{ "rented": "<乗り物ID>" }` | この都市で借りた乗り物 |
-| 都市のバトルをいくつ遊んだ | `{ "battlesPlayed": { "city": "<都市ID>", "atLeast": 2 } }` | その都市の地図に出るバトル（フィナーレと、時点に置く推理クイズを除く。勝ち負けは問わない）を遊んだ数 |
+| 都市のバトルをいくつ遊んだ | `{ "battlesPlayed": { "city": "<都市ID>", "atLeast": 2 } }` | その都市の地図に出るバトル（フィナーレを除く。勝ち負けは問わない）を遊んだ数。場面の中のクイズは数えない（`seen`・`done` で読む） |
 | 関係の値 | `{ "relationship": { "axis": "affection", "atLeast": 3 } }` | 親しさ `affection`・信頼 `trust`・恋愛の意識 `spark` の今の値（`atMost` も。負の数も書ける）。プレイヤーには、値も、条件が満たされたかも見せない |
 | 使えるお金 | `{ "money": { "atLeast": 300 } }` | 旅行予算から帰りの交通費の取り置きを引いた額（`atMost` も） |
 | 恋の段階 | `{ "romanceStage": { "atLeast": 2 } }` | 今の段階（1〜4。`atMost` も） |
@@ -1010,26 +1011,28 @@ until: episode milano_last_supper_episode
 - `then: move <場所>` は、`by <乗り物>` を書かなければ徒歩で動きます（徒歩の道がなければいちばん安い道）。地図の出発と同じく時刻を確かめるので、夕方や遠い場所へ徒歩で動くと、動いた先の本筋が間に合わず本筋のない訪問になったり、帰り道が間に合わずその選択肢が選べなくなったりします。速い乗り物で動かしたいときは `by <乗り物>` を書いてください。
 - 例は見本の編の `cities/mihon/smp_mihon_clock_tower.ink`（デートの前のベンチを塗る人・初めての貸し自転車・宿の眠る前と起きた後・エピローグの前のしおりとリリの見送り）と `cities/mihon/smp_mihon_city_end.ink`（フィナーレの前後と、エピローグを始める時。統一イベント設計 3.9 の (d)）です。時点の並びは `npm run journey:readthrough -- --journey <旅行編>` で読めます。街歩きから始める道はありません（札を書かない交流のカタログの形は、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1でなくしました）。ミラノの道中交流は、2026-11-13の改稿で、どの順に観光地を回っても起こる時点に置き直しました：観察の後（ガッレリアの願掛けと券、ブレラの学生）、本筋の後（`# priority: +1`。ドゥオモのノラ・城のティノ・ガッレリアのリナ・スカラ座の喉飴・最後の晩餐の兄妹）、フィナーレの前（ダルセナの一音。城を先に回ってティノにピックなしで会ったときだけ）。「また今度」は、同じ場所に後の時点（デート）がある交流にだけ残し、`# at: place <地点>` でその場所のデートの後にもう一度出します。各交流がいつ起こるかは、場所のファイルのその knot の前のコメントに書いています。起こる時を変えたら、そのコメントも直してください。既存の会話や賞品を差し替える際は、現在のゲームの参照と獲得・使用の整合性を確認してください。
 
-#### 推理クイズを時点に置く
+#### クイズの場面を時点に置く
 
-推理クイズ（形式 B・C）は、観光地の訪問のほか、出発やエピローグの時点の中にも置けます（例：街を出る前の駅前。2026-11-18）。場所のファイルの `# scene: battle` の knot の頭に、会話と同じ `# at:`・`# priority:`（必須）を書き、任意で `# when:`・`# until:`・`# repeat:` を書きます。
+クイズ（問題と推理クイズ B・C）は、観光地の訪問のほか、出発やエピローグなど、どの時点にも置けます（例：街を出る前の駅前。2026-11-18。2026-12-08 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-1 から、時点に置くクイズは `# scene: battle` ではなく、ふつうの場面 `# scene` に書きます）。場面の頭に、相手の `# person:` と、ほかの場面と同じ `# at:`・`# priority:` を書き、任意で `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:` を書きます。問題は `::: quiz` の欄、推理クイズは `-> reasoning ->`（主張は手伝いの knot `<場面>_claim`、追及は `<場面>_press`）で、書き方は[場面の中のクイズと推理クイズ](#場面の中のクイズと推理クイズ2026-12-08)と同じです。
 
 ```ink
 === smp_mihon_special_b_coach ===
-# scene: battle
+# scene
+# title: 三時に出た馬車
 # at: epilogue mihon
 # priority: -3
 # when: clue smp_obs_mihon_coach_bell
-（会話、第1問のクイズの欄、主張、- (stop)、-> reasoning ->、第2問・第3問の欄。書き方はふつうの推理クイズと同じ）
+# person: smp_mihon_yona
+（会話。相手の最初の台詞に # introduce: smp_mihon_yona、::: quiz の欄、-> smp_mihon_special_b_coach_claim ->、- (stop)、-> reasoning ->）
 -> END
 ```
 
-- 書ける時点は、今は `depart <都市>` と `epilogue <都市>` だけです（ふつうはフィナーレの後。行き来できる都市の出発は、フィナーレの前にも来ます。例：エジプト編 `cities/cairo/eg_cairo_depart.ink` の `eg_cairo_special_b_ramses_station`、2026-11-30）。形式は推理のある B・C だけ。ほかの時点・形式 A、頭の `# then:` は `content:build` が止めます。時点の都市とクイズの観光地の都市は同じにします。
-- `# when:` の意味が変わります：`# at:` のないバトルの `# when:` は地図に出る条件、`# at:` のあるバトルでは番が来たときの条件です。満たさなければ、そのクイズは流れず、次の場面へ進みます。`# repeat:` を書かなければ一度きり（遊んだクイズはもう流れません）。
-- クイズの観光地は、地図の出来事を持たない観光地にできます（案内も観察もなし。案内・観察を書くと決して流れないので注意が出ます）。このクイズはエピソード・特殊戦の欄（`::: episode`・`::: story_battle`）にも travel の出来事にも書きません（書くと止まります）。条件 `battles <都市> >= N` は、このクイズを数えません。
-- 結果の画面の出口は「先へ進む」で、時点の次の場面へ続きます。
-- 会話の選択肢の札と頭の `# on_done:` は、最初の1回だけ当たります（`# repeat: always` でも2回目からは当たらず、注意が出ます）。頭の `# on_done:` でお金は減らせません（払いは選択肢の `# money:` に）。
-- 例は見本の編の `cities/mihon/smp_mihon_coach_stop.ink`（任意の部分「会話の手がかりと時点の推理クイズ」）です。仕組みは[技術設計の「時点に置く推理クイズ」](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)。
+- 推理の資料（どの手がかりを出すか `caseClueIds`・正しい手がかり `correctClueIds`・形式 `kind`）は、データファイルの `scenes/catalog.json` に場面のIDで書きます（`{"id": "<場面>", "reasoning": {...}}`）。手がかりは観光地に登録します。地図の出来事を持たず、手がかりを持つだけの観光地にもできます（`observation: false` で、`battle:` を書かない）。
+- `# when:` は、ほかの差し込みの場面と同じく、番が来たときの条件です。満たさなければ、その場面は流れず、次の場面へ進みます。`# repeat:` を書かなければ一度きりです。
+- 会話の選択肢の札と頭の `# on_done:` は、ほかの場面と同じく書いたとおりに1回当たります。お金を減らす札も書けます。場面が終わると、時点の次の場面へ続きます。
+- 本番の旅行編でも、クイズのある場面には `# sources:` が要りません（問題の出典と手がかりの出典が、事実を支えます）。
+- `# scene: battle` の knot に `# at:` を書くと、`content:build` が止めます（時点に置くクイズは場面に書きます）。
+- 例は見本の編の `cities/mihon/smp_mihon_coach_stop.ink`（任意の部分「会話の手がかりと時点のクイズの場面」）です。仕組みは[技術設計の「時点に置くクイズの場面」](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)。
 
 旅行予算は都市別に初期化しない共通残高です（APはありません。2026-11-29のユーザー判断）。次の都市へ出発すると、その都市でまだ持っている品物は「置いてきた」になり、持ち越せません。旅の間持ち歩く品物（`"carry": "journey"`）だけは、持ったまま次の都市へ行きます。置いていくことのある品物（持ち歩く印がなく、次の都市がある都市の品物）には、その都市での使い道が要ります。入手・贈与・使用の履歴、交流の履歴、思い出・関係値は残ります。
 

@@ -67,7 +67,7 @@ function explore(initial = createGame()) {
 
 /** Build current battle checkpoints through the public game operations. */
 function battleCheckpoint(key: "intro" | "question" | "feedback" | "reaction" | "result"): GameState {
-  let state = startBattle(createGame(), firstLandmark().battleId);
+  let state = startBattle(createGame(), firstLandmark().battleId!);
   expect(state.activeBattle).not.toBeNull();
   if (key === "intro") return state;
   for (let step = 0; step < 250; step++) {
@@ -162,7 +162,7 @@ describe("optional tourism and discoveries", () => {
     expect(fresh.activeBattle).toBeNull();
     expect(finalizeBattleProgress(fresh)).toBe(fresh);
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
-    expect(startBattle(fresh, firstLandmark().battleId)).toBe(fresh);
+    expect(startBattle(fresh, firstLandmark().battleId!)).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     const dating = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01", () => 0);

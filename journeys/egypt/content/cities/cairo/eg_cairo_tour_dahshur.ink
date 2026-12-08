@@ -92,7 +92,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 カード四番。メンフィスは、上エジプトと下エジプトの、境目の町でした
 {
-- cond("battle eg_luxor_special_b_train"):
+- cond("done eg_luxor_special_b_train"):
     # speaker: heroine
     # emotion: smile
     上と下……。あ、知ってます。南が上、なんですよね。川上だから。ルクソールの駅で、問題に出されました

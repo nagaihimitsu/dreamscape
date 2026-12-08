@@ -194,6 +194,8 @@ character: gt_meena
 ::: person gt_delhi_scam_young_man
 name: 青年
 character: gt_delhi_scam_young_man
+title: 駅前の「案内係」
+description: 駅前の同じ角に、毎朝立っている。白いシャツに名札を下げ、困った顔の旅行者には、誰よりも先に声をかける。
 :::
 
 ::: person gt_delhi_scam_vest_man

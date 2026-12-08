@@ -289,7 +289,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
   - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決の欄は `scope: city_finale`・`city: <都市ID>` で、`landmark` は書かない。`quiz` は `<頭>_finale_quiz`）。エピソードの欄は `kind: city_finale` と `battle`・`epilogue_story`。
   - 推理クイズB・C：対決の欄の `format`（`B`・`C`）と、都市のデータファイルの `battles/catalog.json` の、対決のIDの項目の `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。対決の欄の隣に `::: story_battle <対決ID>` の欄（前提 `required_episodes` か `when`・案内文 `title`・`description`・ボタン名 `action_label`）。
-  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `::: landmark` の欄で足し（対決の knot のすぐ上。案内の knot を置かず `observation: false`。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズの相手は `::: battle` の欄で足して `landmark` でその観光地を指し、その knot に3つのクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。`::: story_battle`・`::: episode` の欄にも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
+  - 時点に置くクイズの場面（駅前など、地図に出ない所。2026-11-18。2026-12-08 の docs/17 段階2c-1 から場面に書く）：手がかりだけを持つ観光地を `::: landmark` の欄で足し（案内の knot を置かず `observation: false`、`battle:` を書かない。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。相手は `::: person` の欄で足し（任意で紹介のひとこと `quote`）、場面（`# scene`）の頭の `# person:` で指し、その knot にクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。推理の資料は、データファイルの `scenes/catalog.json` に場面のIDで書く。脚本は手順10の表の「時点に置くクイズの場面」。
 - 守る決まり：
   - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
   - 英語版の訳に正解の根拠を足さない。成績から英語力を推し量らない。
@@ -313,7 +313,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。すぐ上の観光地の欄 `::: landmark` の案内になる（`guide_story` は書かなくてよい）。要らない場所は書かない |
 | 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。すぐ上にクイズの相手の欄 `::: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
 | 推理クイズB・C | その観光地 | 主張は `<バトル>_claim`、追及は `<バトル>_press`。`- (stop)` の次に `-> reasoning ->`。戻ると `reasoning_action`・`evidence_result` |
-| 時点に置く推理クイズ（B・C） | 時点の場所（駅前など） | 同じ書き方の knot の頭に `# at: depart <都市>` か `# at: epilogue <都市>` と `# priority:`（必須）、任意の `# when:`・`# until:`・`# repeat:`。`# when:` は番が来たときの条件（`# at:` のないクイズでは地図に出る条件）。頭に `# then:` は書けない。結果の画面の出口は「先へ進む」で、時点の次の手番へ続く（[CONTENT_GUIDE の「推理クイズを時点に置く」](CONTENT_GUIDE.md#推理クイズを時点に置く)） |
+| 時点に置くクイズの場面 | 時点の場所（駅前など） | 場面（`# scene`）の頭に相手の `# person:` と `# at:`・`# priority:`、任意の `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:`。knot の中にクイズの欄と `-> reasoning ->`。`# when:` は番が来たときの条件。場面が終わると時点の次の手番へ続く（[CONTENT_GUIDE の「クイズの場面を時点に置く」](CONTENT_GUIDE.md#クイズの場面を時点に置く)） |
 | フィナーレ | 会場の地点 | クイズの欄を5つ |
 | デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
 | 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |

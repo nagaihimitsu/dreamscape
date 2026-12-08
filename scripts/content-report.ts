@@ -27,7 +27,7 @@ export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | 
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
   | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
   | "scene-tag" | "recovery-date" | "epilogue-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
-  | "ambience" | "voice-changed" | "glossary" | "opening-movie" | "moment-quiz-landmark" | "moment-quiz-repeat-tags"
+  | "ambience" | "voice-changed" | "glossary" | "opening-movie"
   | "english" | "scene-placement";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
 /** How content:build counts each kind of warning. */
@@ -65,8 +65,6 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "ambience": "ambience note(s) (a journey's ambience track that no play.places value or # ambience: plays)",
   "glossary": "glossary note(s) (旅の図鑑: a term's line over 40 characters, a term no # term: names, a term tagged again where every path has passed its tag, or on a choice)",
   "voice-changed": "recorded line(s) whose text is no longer what their voice says, or not in recorded.json (record again; npm run voice:changes)",
-  "moment-quiz-landmark": "moment quiz landmark(s) with a guide or an observation, which never run (no map event opens the visit)",
-  "moment-quiz-repeat-tags": "moment quiz(zes) repeated always whose tags apply on the first play only",
   "english": "English version note(s) (English files without a source, English no longer in its source, emphasis left out)",
   "opening-movie": "opening movie note(s) (a movie without credits, or a credit whose licence is not CC BY, CC0 or public domain; scripts/opening-movie.ts)",
 };

@@ -92,7 +92,7 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
   },
   {
     name: "person", catalog: "progression/story.json", list: "people", cityKey: "cityId",
-    fields: [t("cityId"), t("nameJa"), t("characterId"), t("callJa"), t("titleJa"), t("descriptionJa")],
+    fields: [t("cityId"), t("nameJa"), t("characterId"), t("callJa"), t("titleJa"), t("descriptionJa"), t("quoteJa")],
     dataKeys: ["sns"],
   },
   { name: "flag", catalog: "progression/story.json", list: "flags", fields: [t("noteJa")], dataKeys: [] },

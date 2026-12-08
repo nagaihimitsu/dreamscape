@@ -32,11 +32,6 @@ export type ProgressionContent = {
     requiredEpisodeIds: readonly string[]; when?: Condition }[];
   storyBattles: readonly { battleId: string; requiredEpisodeIds: readonly string[]; when?: Condition }[];
   battles: readonly { id: string; cityId?: string; landmarkId: string | null; scope?: string }[];
-  /**
-   * The moment quizzes (時点のクイズ: a battle knot's `# at: depart|epilogue`; 2026-11-18): no map event opens them, so
-   * `battles <city> >= N` does not count them (as the game does, conditions.ts).
-   */
-  momentQuizIds?: readonly string[];
   landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean }[];
   /**
    * The inserted scenes (the city whose `encounter`/`seen` conditions read them; their items are the scenes' sceneItems). A
@@ -114,8 +109,7 @@ export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; rep
       return { sceneId: scene.id, cityId: scene.cityId, gives: givesOf(scene),
         spends: [...(scene.done.use ?? []), ...scene.options.flatMap((option) => [option.give?.item, option.use].filter((id): id is string => !!id))],
         ...(clues.length ? { clues } : {}), ...(choiceClues.length ? { choiceClues } : {}), ...(scene.repeat ? { repeat: scene.repeat } : {}),
-        // A moment quiz (a battle's scene with # at:, 2026-11-18) keeps both: it gives at its moment, and is over once played.
-        ...(scene.main ? { main: scene.main } : {}), ...(!scene.main || scene.at.length ? { at: scene.at } : {}) };
+        ...(scene.main ? { main: scene.main } : { at: scene.at }) };
     });
 }
 
@@ -201,8 +195,7 @@ function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: strin
 function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSource[] {
   const main = scene.main;
   // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
-  // (A moment quiz, a main battle with # at:, gives at its moment below: its departure or epilogue, after the finale.)
-  if (main && !scene.at?.length) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
+  if (main) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
     : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
   // A scene without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
   if (!main && !scene.at?.length) return [{}];
@@ -449,8 +442,8 @@ function earlierSourceReachable(content: ProgressionContent, cityId: string, ite
 function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, leaf: Leaf, mode: Mode = {}): Truth {
   const both = { canTrue: true, canFalse: true };
   const landmarkCity = (id: string) => content.landmarks.find((item) => item.id === id)?.cityId;
-  // The city's map quizzes: not its finale, nor a moment quiz (no map event opens it; 2026-11-18).
-  const cityBattles = (cityId: string) => content.battles.filter((battle) => battle.scope !== "city_finale" && !content.momentQuizIds?.includes(battle.id) &&
+  // The city's map quizzes: not its finale.
+  const cityBattles = (cityId: string) => content.battles.filter((battle) => battle.scope !== "city_finale" &&
     battleCityOf(content, battle.id) === cityId).map((battle) => battle.id);
   if ("battlePlayed" in leaf) return fact(content, city, now, battleCityOf(content, leaf.battlePlayed), now.battles.has(leaf.battlePlayed), reach.battles.has(leaf.battlePlayed));
   if ("episodeCompleted" in leaf)

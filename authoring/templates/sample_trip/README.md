@@ -97,12 +97,12 @@
 - ファイル：`cities/mihon/smp_mihon_city_end.ink`
 - 項目のID：`smp_mihon_date_bench_painter`、`smp_mihon_hotel_bell_night`、`smp_mihon_hotel_morning`（場所のファイルからは、その knot と、その ID を書いた行を消す。エピローグの前の2つの場面は「道中交流・会話と品物」の、移動の場面は「乗り物（貸し自転車）」の項目のIDにあり、それぞれの部分と一緒に外れる）
 
-### 会話の手がかりと時点の推理クイズ
+### 会話の手がかりと時点のクイズの場面
 
-会話で聞いたことを手がかり帳に記録し、街を出る前の時点（エピローグの時点）に置いた推理クイズBの証拠にする例です（2026-11-18）。時計塔の鐘の会話で「下から見上げておく」を選ぶと、トーマが乗合馬車の合図を話し、選択肢の札 `# clue:` で手がかり「夕方の鐘の合図」が手がかり帳に入ります（画面の上に「手がかり帳に…を記録しました」と短く出ます）。その手がかりを持っていると、エピローグの前（`# at: epilogue mihon`、`# priority: -3`、`# when: clue …`）に、時計塔の下の架空の停留所で切符売りのヨナとの推理クイズが始まります。結果の画面の「先へ進む」で、エピローグの時点の次の場面へ続きます。停留所（`tourism/catalog.json` の `mihon_coach_stop`）は地図の出来事を持たない観光地で、案内も観察もありません（`observation: false`）。このクイズは `progression/journey.json` にも都市の `travel` にも書きません（地図に置くとビルドが止めます）。手がかりを拾わずに進む人には、このクイズは流れません。
+会話で聞いたことを手がかり帳に記録し、街を出る前の時点（エピローグの時点）に置いたクイズの場面の、推理の証拠にする例です（2026-11-18。2026-12-08 の docs/17 段階2c-1 から、クイズは場面（`# scene`）の中に書きます）。時計塔の鐘の会話で「下から見上げておく」を選ぶと、トーマが乗合馬車の合図を話し、選択肢の札 `# clue:` で手がかり「夕方の鐘の合図」が手がかり帳に入ります（画面の上に「手がかり帳に…を記録しました」と短く出ます）。その手がかりを持っていると、エピローグの前（`# at: epilogue mihon`、`# priority: -3`、`# when: clue …`）に、時計塔の下の架空の停留所で、切符売りのヨナ（`# person: smp_mihon_yona`、最初の台詞の `# introduce:` で名札が紹介になる）とのクイズの場面が始まります。場面の中で問題（`::: quiz`）に答え、推理クイズ（`-> reasoning ->`。資料は `scenes/catalog.json` の `reasoning`）で証拠を選び、場面が終わると、エピローグの時点の次の場面へ続きます。停留所（`tourism/catalog.json` の `mihon_coach_stop`）は推理の手がかりを持つだけの観光地で、地図の出来事も、案内・観察・クイズもありません（`observation: false`、`battle:` なし）。手がかりを拾わずに進む人には、この場面は流れません。
 
 - ファイル：`cities/mihon/smp_mihon_coach_stop.ink`
-- 項目のID：`smp_mihon_special_b_coach`、`mihon_coach_stop`、`smp_obs_mihon_coach_bell`、`smp_obs_mihon_coach_timetable`、`smp_obs_mihon_coach_trough`、`smp_mihon_coach_b_q1`、`smp_mihon_coach_b_q2`、`smp_mihon_coach_b_q3`（場所のファイルからは、その ID を書いた行（時計塔の鐘の会話の `# clue:` の札）を消す。鐘の会話は「道中交流・会話と品物」の部分にあり、それだけを外すと手がかりを渡す場面がなくなり、このクイズは決して流れないと `content:build` の注意に出ます（止まりません））
+- 項目のID：`smp_mihon_special_b_coach`、`mihon_coach_stop`、`smp_obs_mihon_coach_bell`、`smp_obs_mihon_coach_timetable`、`smp_obs_mihon_coach_trough`、`smp_mihon_coach_b_q1`、`smp_mihon_coach_b_q2`、`smp_mihon_coach_b_q3`（場所のファイルからは、その ID を書いた行（時計塔の鐘の会話の `# clue:` の札）を消す。鐘の会話は「道中交流・会話と品物」の部分にあり、それだけを外すと手がかりを渡す場面がなくなり、この場面は決して流れないと `content:build` の注意に出ます（止まりません））
 
 ### 乗り物（貸し自転車）
 

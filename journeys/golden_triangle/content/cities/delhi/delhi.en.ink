@@ -194,6 +194,8 @@ character: gt_meena
 ::: person gt_delhi_scam_young_man
 name: Young man
 character: gt_delhi_scam_young_man
+title: The "guide" in front of the station
+description: He stands at the same corner in front of the station every morning. He wears a white shirt with a name tag, and he speaks first to any traveller who looks worried.
 :::
 
 ::: person gt_delhi_scam_vest_man

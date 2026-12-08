@@ -479,7 +479,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 教会の通りを出て、路地を二つ曲がった。{heroine_name}は、さっきから人さし指の先の金ばかり見ている。三つ目で、たぶん曲がる方を間違えた。
 # speaker: narrator
 シャッターの下りた小さな店の前の段に、見覚えのある背中が座っていた。膝の上に、紐でくくった古い冊子の束。
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: narrator
     北行きのホームで、頁を繰った注文帳だ。
 }
@@ -522,7 +522,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 縁があるのは、ばあちゃんだけだよ。……工房は、今月の終わりに大家に返す
 # speaker: narrator
 ハーゼムは、膝の冊子の束を、指で一度だけ叩いた。
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     ばあちゃんの注文帳。サラーハさんには、売れる物に入らないって言われた。紙くず屋なら、三ポンド
 - else:
@@ -557,7 +557,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 -
 # speaker: narrator
 路地の先で、誰かの足音がした。きちんとした、急がない足音。
-{ cond("battle eg_luxor_special_b_train"):
+{ cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     # se: footsteps_run
     ……帳面の人だ。ぼくは、まだルクソールにいるって言っておいて

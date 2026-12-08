@@ -12364,26 +12364,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "gt_delhi_special_station_battle",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "gt_delhi_clue_station_vest",
-              "gt_delhi_clue_dubey_announcement",
-              "gt_delhi_clue_station_office"
-            ],
-            "correctClueIds": [
-              "gt_delhi_clue_dubey_announcement"
-            ]
-          }
-        }
-      ]
-    },
     "encounters/catalog.json": {
       "schemaVersion": 1,
       "items": [
@@ -13427,6 +13407,20 @@
               "claimJa": "フマユーン廟は、デリー観光局がインドにおけるムガル建築の最初の本格的な例と説明する（建設年は資料により異なる。カムラの地図の「東の門から三本目の木陰」は架空）。"
             }
           ]
+        },
+        {
+          "id": "gt_delhi_depart_scam_quiz",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "gt_delhi_clue_station_vest",
+              "gt_delhi_clue_dubey_announcement",
+              "gt_delhi_clue_station_office"
+            ],
+            "correctClueIds": [
+              "gt_delhi_clue_dubey_announcement"
+            ]
+          }
         }
       ]
     },
