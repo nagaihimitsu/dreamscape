@@ -23,7 +23,7 @@ INCLUDE modules.ink
 
 // 【ツアー】out の前（-1）：宿の前で待つターレク
 === eg_cairo_tour_dahshur_morning ===
-# scene: talk
+# scene
 # at: tour eg_cairo_tour_dahshur out
 # priority: -1
 # person: eg_tarek
@@ -122,7 +122,7 @@ INCLUDE modules.ink
 // 【ツアー】out の後（+1）：メンフィスの野外博物館
 // 終えると eg_cairo_tarek_upper_egypt を立てる。行きの車でターレクが「南が上」を教えたことを、北行きの推理クイズBの彼女の一言が読む（2026-12-08 の二度目の点検 R2-02）。
 === eg_cairo_tour_dahshur_memphis ===
-# scene: talk
+# scene
 # at: tour eg_cairo_tour_dahshur out
 # priority: +1
 # on_done: set eg_cairo_tarek_upper_egypt
@@ -255,7 +255,7 @@ INCLUDE modules.ink
 
 // 【ツアー】dahshur の後（+1）：見学を終えて車へ戻る道。言い間違いを、本人にだけ伝えるか
 === eg_cairo_tour_dahshur_to_car ===
-# scene: talk
+# scene
 # at: tour eg_cairo_tour_dahshur dahshur
 # priority: +1
 # person: eg_tarek
@@ -354,7 +354,7 @@ INCLUDE modules.ink
 
 // 【ツアー】back の車の中の交流（語りの後、着く前）
 === eg_cairo_tour_dahshur_back_car ===
-# scene: encounter
+# scene
 # title: 星はいくつ
 # at: tour eg_cairo_tour_dahshur back
 # priority: after leg

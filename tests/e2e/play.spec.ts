@@ -200,7 +200,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
 
   // Nora's scene after the Duomo's battle (「切れた三本目」) comes before free time: its first choice gives her blue pick.
   const free = await ops.toFreeTimeThroughScenes(page);
-  expect(free.completedEncounterIds).toEqual(["duomo_string"]);
+  expect(free.doneSceneIds).toEqual(["duomo_string"]);
   expect(free.inventory.blue_pick).toBe("held");
   const cleared = await ops.openRecords(page);
   // 旅の記録 of a journey without posts is its 「写真」 alone (2026-11-27: 「体験」 made the SNS).
@@ -427,7 +427,7 @@ test("in each available journey a new trip's first vehicle route is named and sh
     if (index > 0) await (await ops.openSaveLoad(page)).getByLabel("旅行編").selectOption(journey.id);
     await ops.beginJourney(page, journey.id);
     // Through the arrival, if the journey opens with one, and the scenes of its moment (India's airport before it: GT-4).
-    await playUntil(page, (state) => !state.activeEpilogue && !state.activeEncounter && !state.occasion, { source: savedGame(journey.id) });
+    await playUntil(page, (state) => !state.activeEpilogue && !state.activeScene && !state.occasion, { source: savedGame(journey.id) });
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     const before = await readSave(page, journey.id);
     type Route = { fromPlaceId: string; toPlaceId: string; mode: string; minutes: number; cost: number };

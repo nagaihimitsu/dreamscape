@@ -18,7 +18,7 @@ describe("tour schema (tour design stage 2a)", () => {
     expect(tourSchema.parse(tour())).toEqual(tour());
     expect(tourCatalogSchema.parse([])).toEqual([]);
     expect(tourSchema.parse(tour({ when: { cityCompleted: "tst_city" } })).when).toEqual({ cityCompleted: "tst_city" });
-    const introduced = { id: "friend", channel: "introduced", sellerJa: "知り合いの紹介", price: 0, when: { encounterSeen: "tst_meeting" }, sources: [source] };
+    const introduced = { id: "friend", channel: "introduced", sellerJa: "知り合いの紹介", price: 0, when: { sceneSeen: "tst_meeting" }, sources: [source] };
     expect(tourSchema.parse(tour({ offers: [introduced] })).offers[0]).toEqual(introduced);
   });
 

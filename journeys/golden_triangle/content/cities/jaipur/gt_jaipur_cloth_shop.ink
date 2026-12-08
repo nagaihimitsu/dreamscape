@@ -30,7 +30,7 @@ terms: gt_term_kurta gt_term_block_print
 
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_jaipur_cloth_shop_haggle）が続く。
 === gt_jaipur_cloth_shop_intro ===
-# scene: talk
+# scene
 # at: shop gt_jaipur_cloth_shop
 # priority: -2
 # person: gt_sumitra
@@ -83,7 +83,7 @@ terms: gt_term_kurta gt_term_block_print
 // 交渉の場面。何度でも入れる（# repeat: always）。クルタを手に入れると、もう流れない（# when:）。
 // 関係値はクルタを手に入れる選択肢にだけ付ける（買わずに出る道には付けない）。
 === gt_jaipur_cloth_shop_haggle ===
-# scene: encounter
+# scene
 # title: 一度だけの値段
 # at: shop gt_jaipur_cloth_shop
 # priority: -1

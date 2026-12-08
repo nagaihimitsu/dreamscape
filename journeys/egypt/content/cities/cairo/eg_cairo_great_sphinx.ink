@@ -383,7 +383,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 // 正誤はない。名前のカルトゥーシュ（eg_cairo_cartouche。エピローグで彼女が宿の部屋に飾る：単位1）を買うかは、その後の日本語の選択。
 // 払えないときは、買う選択肢を出さずに話を閉じる（cond("money >= 400") で先に分ける）。値段 400 は【仮定】（設計 6章）。
 === eg_cairo_sphinx_papyrus ===
-# scene: encounter
+# scene
 # title: 取り戻された紙
 # at: visit cairo_great_sphinx
 # priority: +1
@@ -570,7 +570,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 // 毎朝のパンを見ていれば、彼女は宿のパンの印と気づく。見ていなければ、自分の舟の舳先の目と気づく（どちらでも、言い切らない）。
 // 町とパン屋は実在の町の中の架空の店。看板の字は、彼女が携帯の訳で読む。
 === eg_cairo_sphinx_bakery_sign ===
-# scene: talk
+# scene
 # at: visit cairo_great_sphinx
 # priority: +2
 # when: flag eg_letter_read_1

@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { landmarks, scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
-import { insertedScenes } from "../../src/domain/encounter";
+import { insertedScenes } from "../../src/domain/scene";
 import type { SceneEntry } from "../../src/content/scene-schemas";
 import { advanceCompletedJourneyCity } from "../../src/domain/city-travel";
 import { canReadCityEpilogue, isAuthoredEpilogueCity } from "../../src/domain/epilogue";
@@ -76,7 +76,7 @@ describe("the moment record of a visit", () => {
   it("records the visit as it opens in any order, and runs the battle first when the landmark's order says so", () => {
     patch(tower(), { order: ["battle", "observe", "guide"] });
     const trip = depart(cityStart("mihon"), EPISODE);
-    expect(trip.activeEncounter?.encounterId).toBe(STALL);
+    expect(trip.activeScene?.sceneId).toBe(STALL);
     expect(trip.visitedLandmarkIds).toContain(TOWER);
     expect(trip.occasion).toMatchObject({ parts: ["battle", "observe", "guide"], at: STALL });
     const battle = playUntil(trip, (state) => !!state.activeBattle);
@@ -96,7 +96,7 @@ describe("# then:", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     const end = trip.travel.activeEvent!.endMinute;
     expect(trip.occasion?.then).toMatchObject({ move: "mihon_market", eventId: "smp_mihon_special_b_market" });
-    const moved = playUntil(trip, (state) => !state.activeEncounter);
+    const moved = playUntil(trip, (state) => !state.activeScene);
     // The tower's guide never ran; the market's visit (its special battle shows on the map) opened from the move.
     expect(moved.completedGuideIds).not.toContain(TOWER);
     expect(moved.travel.currentPlaceId).toBe("mihon_market");
@@ -165,8 +165,8 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   it("opens a visit and plays it with the real functions up to the scene named by from", () => {
     const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "smp_mihon_clock_gears" });
-    expect(state.activeEncounter?.encounterId).toBe("smp_mihon_clock_gears");
-    expect(state.seenEncounterIds).toContain(STALL);
+    expect(state.activeScene?.sceneId).toBe("smp_mihon_clock_gears");
+    expect(state.seenSceneIds).toContain(STALL);
     expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "duomo_string" })).toThrow("場面 duomo_string はこの時点で始まりませんでした。");
   });

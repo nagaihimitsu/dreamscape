@@ -44,7 +44,7 @@
 
 次の4つが、デートの所にだけ書かれているから。どれも場面の種類の都合ではない。
 
-1. 画面：ミニゲームを出すのはデートの画面（`RomanceScene`）だけ。ほかの4つの画面（`EncounterScreen`・`EpilogueScreen`・`TourismScreen`・`BattleScreen`）は、選択肢をそれぞれの部品（`EncounterChoices`・`SceneChoices`）で出す。
+1. 画面：ミニゲームを出すのはデートの画面（`RomanceScene`）だけ。ほかの4つの画面（`SceneScreen`・`EpilogueScreen`・`TourismScreen`・`BattleScreen`）は、選択肢をそれぞれの部品（`EncounterChoices`・`SceneChoices`）で出す。
 2. ビルド：`content:build` は、場所のファイルのデートを歩くときだけ `TagContext.miniGames` を `true` にする（`scripts/content-validation.ts`）。ほかの歩みは `false` で、札を止める。
 3. ゲームの関数：結果を選ぶのはデートの `chooseDate` だけ。E2E の補助（`tests/e2e/helpers.ts`）も `activeDate` だけを見る。
 4. 相手の絵：投げる人はヒロインに決め打ち（`partner`）。
@@ -58,7 +58,7 @@
 | 場面 | 画面 | 今の選ぶ関数 | 候補の例 |
 | --- | --- | --- | --- |
 | デート（場所のファイル。通常・特別・再交流。告白を除く） | `RomanceScene` | `chooseDate` | クリケット、かくれんぼ、ローティー、ゴルガッパ、布で鳩 |
-| 道中交流と差し込みの場面（`talk`・`encounter`。観光地の訪問のほか、宿・移動・窓口・出発・到着の時点や、デート・フィナーレの前後） | `EncounterScreen` | `chooseEncounter` | メヘンディ（宿の夜）、バラート（フィナーレの後） |
+| 道中交流と差し込みの場面（`# scene`。観光地の訪問のほか、宿・移動・窓口・出発・到着の時点や、デート・フィナーレの前後） | `SceneScreen` | `chooseScene` | メヘンディ（宿の夜）、バラート（フィナーレの後） |
 | 観光案内 | `TourismScreen` | `chooseTourismGuide` | 猿の小瓶（案内の中なら） |
 | 到着・エピローグ・ツアーの区間の語り | `EpilogueScreen` | `chooseCityEpilogue` | — |
 | バトルの会話（通常戦・特殊戦・都市フィナーレ） | `BattleScreen` | `chooseBattle` | バラート（フィナーレの会話） |

@@ -339,7 +339,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
   - 胸を張る（5）：23行「ぼく、ラージュー。この地図、全部ぼくが描いたんだ」、31行（大砲の話）、97行（「宝は、ここ」）、176行「まいど。……」。目が泳ぐ（6）：59行「池になったのは、ちょっと盛った」、69行「え、それは……今日は遠いから、無理」、84行。
 - 1人に2枚目の絵を出す仕組み（今のコード）：
   - `presentation/characters.json` の人物の `variants`（`emotion`・`pose`・`costume` で選ぶ。`src/content/character-assets.ts`）は型にあるが、インド編はどの人物も空。
-  - 表情を渡すのは、バトルの相手（`src/features/battle/BattleScreen.tsx` の `enemyEmotion`）と、到着・エピローグ・差し込みの場面の `# person:`（`EpilogueScreen.tsx`・`EncounterScreen.tsx`）だけ。デート（`RomanceScene.tsx`）と観光案内（`TourismScreen.tsx`）の向かいに立つ人は、いつも1枚目（`imagePath`）。ラージューの場面はデートなので、`variants` に足しても出ない。
+  - 表情を渡すのは、バトルの相手（`src/features/battle/BattleScreen.tsx` の `enemyEmotion`）と、到着・エピローグ・差し込みの場面の `# person:`（`EpilogueScreen.tsx`・`SceneScreen.tsx`）だけ。デート（`RomanceScene.tsx`）と観光案内（`TourismScreen.tsx`）の向かいに立つ人は、いつも1枚目（`imagePath`）。ラージューの場面はデートなので、`variants` に足しても出ない。
   - `# emotion:` に書けるのはヒロインの12の表情（`content/romance/presentation.json` の `emotions`）で、姿勢を選ぶ札はない。
   - コードを変えずに出す道：背中の絵を別の人物として `characters.json` に登録し（例 `gt_raju_back`、絵は `assets/characters/gt_raju/back.webp`、元の絵は `characters/gt_raju/back.png`、置き方は今の立ち絵と同じ）、`progression/story.json` の `people` に同じ名前「ラージュー」の別名（例 `gt_raju_walking`、`characterId: gt_raju_back`）を足して、その行を `# speaker: gt_raju_walking` にする。今の「男の子」→ラージューと同じ別名の仕組みで、立ち絵はその人が話した行から入れ替わる（向かいは一人ずつ）。`# leave:` は別名の ID で書く。ミニゲームとデートの両方で使うなら、絵は2か所に置く。
   - コードで直す道：人物の行で、その人の絵を選ぶ札（例 `# emotion:` を話す人にも効かせる、または姿勢の札）と、デート・案内の向かいの人にそれを渡す作業。

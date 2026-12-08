@@ -26,7 +26,7 @@ type MusicFrame = { bgm?: string; ambience?: string; quiet?: string } | null;
 /** The parts of the game state the music reads (GameState has them). */
 export type MusicGame = {
   travel: { minute: number; currentPlaceId: string };
-  activeEncounter: { frame: MusicFrame } | null;
+  activeScene: { frame: MusicFrame } | null;
   activeEpilogue: { kind?: string; logoComplete?: boolean; frame: MusicFrame } | null;
   activeTourism: { phase: string; frame: MusicFrame } | null;
   /** A battle without a frame (a call's question, its result) keeps its frame's `# bgm:` and `# ambience:` (src/domain/battle.ts). */
@@ -75,7 +75,7 @@ const battleBgm = (battle: NonNullable<MusicGame["activeBattle"]>): string | und
 
 /** The line on screen (as lineFrameOnScreen of local-words.ts): the scene shown, none under an arrival's title or outside a story. */
 function lineOnScreen(game: MusicGame): MusicFrame {
-  return game.activeEncounter ? game.activeEncounter.frame
+  return game.activeScene ? game.activeScene.frame
     : game.activeEpilogue ? (game.activeEpilogue.kind === "arrival" && !game.activeEpilogue.logoComplete ? null : game.activeEpilogue.frame)
       : game.activeTourism ? (game.activeTourism.phase === "guide" ? game.activeTourism.frame : null)
         : game.activeBattle ? (game.activeBattle.phase === "dialogue" ? game.activeBattle.frame : null)
@@ -84,7 +84,7 @@ function lineOnScreen(game: MusicGame): MusicFrame {
 
 /** A quiz's question part is on screen: a battle in any phase but its conversation. */
 function quizOnScreen(game: MusicGame): boolean {
-  if (game.activeEncounter || game.activeEpilogue || game.activeTourism) return false;
+  if (game.activeScene || game.activeEpilogue || game.activeTourism) return false;
   return !!game.activeBattle && game.activeBattle.phase !== "dialogue";
 }
 
@@ -95,7 +95,7 @@ const written = (bgm: string | undefined, usual: string): string | null => (bgm 
 function screenTrack(play: MusicPlay, screen: MusicScreen, game: MusicGame): string | null | undefined {
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : play.place;
-  if (game.activeEncounter) return written(game.activeEncounter.frame?.bgm, place);
+  if (game.activeScene) return written(game.activeScene.frame?.bgm, place);
   if (game.activeEpilogue) {
     const { kind } = game.activeEpilogue;
     // A tour leg's narration is a ride between places, not a farewell: the place's track.

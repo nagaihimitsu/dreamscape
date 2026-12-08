@@ -12,8 +12,8 @@ import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 import { advanceBattle, answerBattle, battleDialogueStop, chooseBattle, getActiveBattleContent, leaveBattle, selectReasoningClue, startBattle, submitBattleEvidence } from "../../src/domain/battle";
 import {
-  advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, leaveBattleToFreeTime, proceedFromTourism,
-} from "../../src/domain/encounter";
+  advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime, proceedFromTourism,
+} from "../../src/domain/scene";
 import { advanceCityEpilogue } from "../../src/domain/epilogue";
 import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
 import { advanceTourismGuide, discoverClue } from "../../src/domain/tourism";
@@ -89,21 +89,21 @@ function playBattle(state: GameState, untilLastSave = false): GameState {
 }
 
 /** Play the active encounter and the ones that follow in the same moment, choosing `optionIds` in turn. */
-function playEncounter(state: GameState, ...optionIds: string[]): GameState {
+function playScene(state: GameState, ...optionIds: string[]): GameState {
   let s = state;
   const choices = [...optionIds];
-  for (let step = 0; s.activeEncounter; step++) {
+  for (let step = 0; s.activeScene; step++) {
     expect(step, "encounter stuck").toBeLessThan(60);
-    const frame = s.activeEncounter.frame;
+    const frame = s.activeScene.frame;
     if (frame.choices.length) {
       const optionId = choices.shift();
       const choice = frame.choices.find((item) => item.optionId === optionId);
       expect(choice, `option ${optionId}`).toBeDefined();
-      s = act(s, (current) => chooseEncounter(current, choice!.index, current.revision));
+      s = act(s, (current) => chooseScene(current, choice!.index, current.revision));
     } else
       // Like GameApp: when an encounter ends, its moment goes on in the same action (the next encounter, or on a trip the visit's main part).
-      s = act(s, (current) => continueTourismEncounters(current, encounterCanFinish(current)
-        ? finishEncounter(current, current.revision) : advanceEncounter(current, current.revision), () => 0));
+      s = act(s, (current) => continueAfterScene(current, sceneCanFinish(current)
+        ? finishScene(current, current.revision) : advanceScene(current, current.revision), () => 0));
   }
   return s;
 }
@@ -142,10 +142,10 @@ describe("sample journey route", () => {
     // 1. Clock tower. (Optional part) Departing from the map, the stall comes first (its head tags: priority -1,
     // before the visit's main part) on the trip, whose fare and time the departure settled: receive the bookmark.
     s = begin(s, EPISODE);
-    expect(s.activeEncounter).toMatchObject({ encounterId: "smp_mihon_bookmark_stall" });
+    expect(s.activeScene).toMatchObject({ sceneId: "smp_mihon_bookmark_stall" });
     expect(s.travel.activeEvent?.eventId).toBe(EPISODE);
     expect(s.activeTourism).toBeNull();
-    s = playEncounter(s, "ask");
+    s = playScene(s, "ask");
     expect(s.inventory.smp_mihon_three_bookmark).toBe("held");
     // Then the main part as before: guide and observation; the reserved time still runs.
     expect(s.activeTourism?.landmarkId).toBe(TOWER);
@@ -154,12 +154,12 @@ describe("sample journey route", () => {
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_clock_tower_hands");
     // Going on from the observation, the talk placed after observe runs (a place file's knot, stage 3a), back to the
     // observation.
-    expect(s.activeEncounter).toMatchObject({ encounterId: "smp_mihon_clock_gears" });
-    s = playEncounter(s);
+    expect(s.activeScene).toMatchObject({ sceneId: "smp_mihon_clock_gears" });
+    s = playScene(s);
     expect(s.activeTourism?.phase).toBe("exploring");
     s = act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
     // Then no encounter waits there now: the battle.
-    expect(s.activeEncounter).toBeNull();
+    expect(s.activeScene).toBeNull();
     expect(s.activeBattle?.battleId).toBe(BATTLE);
     const lastSave = playBattle(s, true);
     s = playBattle(lastSave);
@@ -170,21 +170,21 @@ describe("sample journey route", () => {
     // (priority +1, after the main part; its when: the bookmark is held), the time settled at the result ...
     const meeting = act(restore(s), (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
     expect(leaveBattleToFreeTime(meeting, s.revision, () => 0)).toBe(meeting);
-    expect(meeting.activeEncounter).toMatchObject({ encounterId: "smp_mihon_bookmark_gift" });
+    expect(meeting.activeScene).toMatchObject({ sceneId: "smp_mihon_bookmark_gift" });
     // The time window settles when the visit's occasion closes, after its +N scenes (stage 3b).
     expect(meeting.travel.activeEvent?.eventId).toBe(EPISODE);
     // The gift, then the bell (looking up from below needs nothing).
-    const left = playEncounter(meeting, "give", "stay_below");
+    const left = playScene(meeting, "give", "stay_below");
     expect(left.inventory.smp_mihon_three_bookmark).toBe("gifted");
     const all = ["smp_mihon_bookmark_stall", "smp_mihon_clock_gears", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"];
-    expect(left.completedEncounterIds).toEqual(all);
-    expect(left.seenEncounterIds).toEqual(all);
-    expect(left.itemUses).toEqual({ smp_mihon_three_bookmark: { encounterId: "smp_mihon_bookmark_gift", optionId: "give" } });
-    expect(left).toMatchObject({ activeEncounter: null, activeBattle: null, activeTourism: null });
+    expect(left.doneSceneIds).toEqual(all);
+    expect(left.seenSceneIds).toEqual(all);
+    expect(left.itemUses).toEqual({ smp_mihon_three_bookmark: { sceneId: "smp_mihon_bookmark_gift", optionId: "give" } });
+    expect(left).toMatchObject({ activeScene: null, activeBattle: null, activeTourism: null });
     // ... and clearing the battle again from the map (re-clear), whose result meets no encounter now.
     const again = playBattle(act(left, (current) => startBattle(current, BATTLE)));
     const replayed = act(again, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(replayed.activeEncounter).toBeNull();
+    expect(replayed.activeScene).toBeNull();
     expect(replayed.battleRecords.find((record) => record.battleId === BATTLE)?.attempts).toBe(2);
     s = left;
 
@@ -193,9 +193,9 @@ describe("sample journey route", () => {
     // By day, the bench painter comes before the date (stage 4: the date's moment). Helping him earns a little money;
     // then the date starts.
     s = begin(s, DATE);
-    expect(s.activeEncounter?.encounterId).toBe("smp_mihon_date_bench_painter");
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_date_bench_painter");
     const budget = s.travelBudget;
-    s = playEncounter(s, "help");
+    s = playScene(s, "help");
     expect(s.travelBudget).toBe(budget + 20);
     expect(s.activeDate?.dateId).toBe(DATE);
     s = playDate(s);
@@ -217,15 +217,15 @@ describe("sample journey route", () => {
     // finale's -1; its # on_done: money -20 is kept back while it runs and paid as it ends).
     const beforeFinale = s.travelBudget;
     s = begin(s, FINALE);
-    expect(s.activeEncounter?.encounterId).toBe("smp_mihon_finale_sweets");
-    s = playEncounter(s);
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_finale_sweets");
+    s = playScene(s);
     expect(s.travelBudget).toBe(beforeFinale - 20);
     expect(s.activeBattle?.battleId).toBe("smp_mihon_finale_battle");
     s = playBattle(s);
     // The city writes then: epilogue (3.9 (d)): the result offers no 「エピローグへ」; leaving it, the square after the finale.
     s = act(s, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
     expect(s.completedCityIds).toEqual([CITY]);
-    expect(s.activeEncounter?.encounterId).toBe("smp_mihon_after_finale");
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_after_finale");
 
     // A normal save of the cleared city resumes as it was (same save version).
     const storage = journeyStorage(new MemoryStorage(), JOURNEY);
@@ -236,7 +236,7 @@ describe("sample journey route", () => {
     // 「下から見上げておく」 recorded the coach stop's clue (# clue:), so the reasoning quiz placed at the moment starts (-3, a
     // moment quiz; its # when: clue …) ...
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_coach_bell");
-    s = playEncounter(s, "to_epilogue");
+    s = playScene(s, "to_epilogue");
     expect(s.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_special_b_coach"], at: "smp_mihon_special_b_coach" });
     expect(s.activeBattle?.battleId).toBe("smp_mihon_special_b_coach");
     s = playBattle(s);
@@ -244,10 +244,10 @@ describe("sample journey route", () => {
     expect(getBattleResultExits(s)).toEqual({ epilogue: false, leave: true });
     expect(resultExitLabel(s)).toBe("先へ進む");
     s = act(s, (current) => leaveBattleToFreeTime(current, current.revision, () => 0));
-    expect(s.activeEncounter?.encounterId).toBe("smp_mihon_lili_seeoff");
-    s = playEncounter(s);
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_lili_seeoff");
+    s = playScene(s);
     expect(s.occasion).toMatchObject({ kind: "epilogue", started: ["smp_mihon_special_b_coach", "smp_mihon_lili_seeoff"], at: "main:epilogue" });
-    expect(s.completedEncounterIds).toContain("smp_mihon_lili_seeoff");
+    expect(s.doneSceneIds).toContain("smp_mihon_lili_seeoff");
     expect(s.activeEpilogue).not.toBeNull();
     // The epilogue's choice (stage 3a): waving back is affection +1, applied once.
     const affection = s.affection;

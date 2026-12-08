@@ -27,7 +27,7 @@ INCLUDE modules.ink
 
 // 【ツアー】out の前（-1）：宿の帳場のサミールと、大通りで待つ運転手のヴィノード
 === gt_agra_tour_morning ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri out
 # priority: -1
 # background: gt_bg_agra_hotel_hub
@@ -270,7 +270,7 @@ HORN OK PLEASE。
 
 // 【ツアー】out の車の中の交流（語りの後、着く前）。母に、二人のことを何と伝えるか（予約サイトの乗り合いでは流れない）
 === gt_agra_tour_out_mother ===
-# scene: encounter
+# scene
 # title: 母への土産話
 # at: tour gt_agra_tour_fatehpur_sikri out
 # priority: after leg
@@ -365,7 +365,7 @@ HORN OK PLEASE。
 
 // 【ツアー・予約サイト】out の車の中の交流（語りの後、着く前）。乗り合いの夫婦の、四十年前のサンダル。上で靴を預けることは言うが、町・門・碑文のことは言わない
 === gt_agra_tour_out_shared ===
-# scene: encounter
+# scene
 # title: 四十年前のサンダル
 # at: tour gt_agra_tour_fatehpur_sikri out
 # priority: after leg
@@ -462,7 +462,7 @@ HORN OK PLEASE。
 
 // 【ツアー】out の後（+1）：着いた所。ヴィノードは母の家へ。見学の前（観光案内の最初の眺めの前なので、町の様子は書かない）
 === gt_agra_tour_arrive ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri out
 # priority: +1
 # background: gt_bg_agra_fatehpur_sikri_bazaar
@@ -525,7 +525,7 @@ HORN OK PLEASE。
 
 // 【ツアー・宿のフロント】out の後（+2）：ガイドのルクサーナと合流する。本筋の前なので、町の様子・門・碑文・聖者のことは言わない
 === gt_agra_tour_guide_gate ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri out
 # priority: +2
 # when: tour gt_agra_tour_fatehpur_sikri by hotel_desk
@@ -595,7 +595,7 @@ HORN OK PLEASE。
 
 // 【ツアー・宿のフロント】visit の後（+1）：ジョーダー・バーイーの宮殿と呼ばれる所で、ルクサーナが恋の伝説を語り、記録にあることと、ないことを分ける
 === gt_agra_tour_guide_palace ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri visit
 # priority: +1
 # when: tour gt_agra_tour_fatehpur_sikri by hotel_desk
@@ -797,7 +797,7 @@ HORN OK PLEASE。
 
 // 【ツアー・予約サイト】visit の後（+1）：車へ下りる道で、夫婦のサンダルの決着（out の車の中の選択のフラグで、言葉が変わる）
 === gt_agra_tour_shared_sandals ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri visit
 # priority: +1
 # when: tour gt_agra_tour_fatehpur_sikri by web
@@ -885,7 +885,7 @@ HORN OK PLEASE。
 
 // 【ツアー】visit の後（+2）：見学を終えて車に戻る前。ヴィノードの母から、マトリーと、さっきの話への返事
 === gt_agra_tour_mathri ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri visit
 # priority: +2
 # sources: none
@@ -975,7 +975,7 @@ HORN OK PLEASE。
 
 // 【ツアー・紹介】visit の後（+3）：ヴィノードに直接頼んだ日だけ、会社の時間表がないので、帰る前に母の家の戸口へ寄る（母への土産話のフラグで、母の言葉が変わる）
 === gt_agra_tour_mother_door ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri visit
 # priority: +3
 # when: tour gt_agra_tour_fatehpur_sikri by vinod_direct
@@ -1142,7 +1142,7 @@ HORN OK PLEASE。
 
 // 【ツアー】back の車の中の交流（語りの後、着く前）。眠ったはずの彼女（予約サイトの乗り合いでは流れない）
 === gt_agra_tour_back_awake ===
-# scene: encounter
+# scene
 # title: 眠ったふり
 # at: tour gt_agra_tour_fatehpur_sikri back
 # priority: after leg
@@ -1199,7 +1199,7 @@ HORN OK PLEASE。
 
 // 【ツアー・予約サイト】back の車の中の交流（語りの後、着く前）。後ろの夫婦が同じ向きに眠り、やっと二人で話す
 === gt_agra_tour_back_shared ===
-# scene: encounter
+# scene
 # title: 同じ向きの寝顔
 # at: tour gt_agra_tour_fatehpur_sikri back
 # priority: after leg
@@ -1245,7 +1245,7 @@ HORN OK PLEASE。
 
 // 【ツアー】back の後（+1）：宿に戻った後。ヴィノードと別れ、帳場のサミールに迎えられる
 === gt_agra_tour_home ===
-# scene: talk
+# scene
 # at: tour gt_agra_tour_fatehpur_sikri back
 # priority: +1
 # sources: none

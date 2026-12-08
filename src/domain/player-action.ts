@@ -9,9 +9,9 @@ import { advanceOccasion, closeRomanceEnding, enterShop, openOccasion, shopScene
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
-  advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, leaveBattleToFreeTime,
-  getEncounterOptionAvailability, proceedFromTourism,
-} from "./encounter";
+  advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime,
+  getSceneOptionAvailability, proceedFromTourism,
+} from "./scene";
 import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, completeArrivalLogo, epilogueChoiceDisplay } from "./epilogue";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
@@ -82,10 +82,10 @@ export type PlayerAction =
   | { kind: "guide_again" }
   | { kind: "discover"; clueId: string }
   | { kind: "observation_next" }
-  // Place encounters: EncounterScreen.
-  | { kind: "encounter_choose"; index: number }
-  | { kind: "encounter_next" }
-  | { kind: "encounter_finish" }
+  // Place encounters: SceneScreen.
+  | { kind: "scene_choose"; index: number }
+  | { kind: "scene_next" }
+  | { kind: "scene_finish" }
   // Battles: BattleScreen, ReasoningPanel, the clue book (evidence, 「観光に戻って調べる」).
   | { kind: "battle_next" }
   | { kind: "battle_choose"; index: number }
@@ -118,12 +118,12 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   // A line's # minigame: shows its start in place of the choices: what the player can end it with is its outcomes.
   const played = miniGameActions(state);
   if (screen === "romance_ending") return [{ kind: "romance_close" }];
-  const encounter = screen === "encounter" ? state.activeEncounter : null;
+  const encounter = screen === "scene" ? state.activeScene : null;
   if (encounter) {
     if (encounter.frame.choices.length)
-      return played ?? encounter.frame.choices.filter((choice) => getEncounterOptionAvailability(state, choice.index).available)
-        .map((choice) => ({ kind: "encounter_choose", index: choice.index }));
-    return [encounterCanFinish(state) ? { kind: "encounter_finish" } : { kind: "encounter_next" }];
+      return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
+        .map((choice) => ({ kind: "scene_choose", index: choice.index }));
+    return [sceneCanFinish(state) ? { kind: "scene_finish" } : { kind: "scene_next" }];
   }
   const epilogue = state.activeEpilogue;
   if (epilogue) {
@@ -210,11 +210,11 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  encounter: "encounter_choose", epilogue: "epilogue_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
+  scene: "scene_choose", epilogue: "epilogue_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
-  encounter: (state, index) => getEncounterOptionAvailability(state, index).available,
+  scene: (state, index) => getSceneOptionAvailability(state, index).available,
   epilogue: (state, index) => epilogueChoiceDisplay(state, index).show === "open",
   guide: (state, index) => guideChoiceDisplay(state, index).show === "open",
   battle: (state, index) => battleChoiceDisplay(state, index).show === "open",
@@ -275,9 +275,9 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "guide_again": return replayTourismGuide(state, revision);
       case "discover": return discoverClue(state, action.clueId, revision);
       case "observation_next": return proceedFromTourism(state, revision, nextRoll);
-      case "encounter_choose": return chooseEncounter(state, action.index, revision, nextRoll);
-      case "encounter_next": return continueTourismEncounters(state, advanceEncounter(state, revision), nextRoll);
-      case "encounter_finish": return continueTourismEncounters(state, finishEncounter(state, revision), nextRoll);
+      case "scene_choose": return chooseScene(state, action.index, revision, nextRoll);
+      case "scene_next": return continueAfterScene(state, advanceScene(state, revision), nextRoll);
+      case "scene_finish": return continueAfterScene(state, finishScene(state, revision), nextRoll);
       case "battle_next": return advanceBattle(state, revision);
       case "battle_choose": return chooseBattle(state, action.index, revision, nextRoll);
       case "battle_answer": return answerBattle(state, action.optionId, revision);

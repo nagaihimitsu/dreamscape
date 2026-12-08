@@ -6,9 +6,9 @@ import { clearCity, playBattleToResult, withEpilogueRead } from "../dev/scenario
 import { readGuide } from "../../tests/fixtures/read-guide";
 import { departToNextCity, getNextCity } from "./city-travel";
 import { getEpisodeAvailability, leaveBattleResult, startEpisode } from "./chapter";
-import { advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, proceedFromTourism } from "./encounter";
-import { meetEncounter } from "../../tests/fixtures/encounter-moment";
-import { addTestCityEncounter } from "../../tests/fixtures/test-city-encounter";
+import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromTourism } from "./scene";
+import { meetScene } from "../../tests/fixtures/scene-moment";
+import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
 import { startCityEpilogue } from "./epilogue";
 import { createGame, getDateAvailability, startDate, validateGameState, type GameState } from "./game";
 import { installTestCity } from "../dev/test-cities";
@@ -34,14 +34,14 @@ function finishBattle(initial: GameState): GameState {
 const finishMilan = () => withEpilogueRead(clearCity(createGame()));
 
 /** Meet the encounter in a new observation of its landmark, play it with one option, and close the observation. */
-function playEncounter(initial: GameState, encounterId: string, optionId: string): GameState {
-  let state = meetEncounter(initial, encounterId);
-  expect(state.activeEncounter?.encounterId).toBe(encounterId);
-  for (let step = 0; state.activeEncounter; step++) {
-    expect(step, `${encounterId}/${optionId}`).toBeLessThan(100);
-    const choice = state.activeEncounter.frame.choices.find((item) => item.optionId === optionId);
-    state = choice ? chooseEncounter(state, choice.index, state.revision)
-      : encounterCanFinish(state) ? continueTourismEncounters(state, finishEncounter(state, state.revision), () => 0) : advanceEncounter(state, state.revision);
+function playScene(initial: GameState, sceneId: string, optionId: string): GameState {
+  let state = meetScene(initial, sceneId);
+  expect(state.activeScene?.sceneId).toBe(sceneId);
+  for (let step = 0; state.activeScene; step++) {
+    expect(step, `${sceneId}/${optionId}`).toBeLessThan(100);
+    const choice = state.activeScene.frame.choices.find((item) => item.optionId === optionId);
+    state = choice ? chooseScene(state, choice.index, state.revision)
+      : sceneCanFinish(state) ? continueAfterScene(state, finishScene(state, state.revision), () => 0) : advanceScene(state, state.revision);
   }
   // Met while observing, it returns to the observation (closed here); after a battle (Nora, Tino), its moment went on.
   return state.activeTourism ? closeTourism(state, state.revision) : state;
@@ -52,7 +52,7 @@ describe("two registered cities through the real game runtime", () => {
   // Milan's IDs below (dates, encounters, items) are part of the test. The test city's encounter gives its own item.
   beforeEach(() => {
     const city = installTestCity({ templateCityId: "milano" });
-    const encounter = addTestCityEncounter({ gives: "test_item" });
+    const encounter = addTestCityScene({ gives: "test_item" });
     cleanup = () => { encounter(); city(); };
   });
   afterEach(() => cleanup());
@@ -63,7 +63,7 @@ describe("two registered cities through the real game runtime", () => {
     try {
       const reached = finishMilan();
       const before = validateGameState({ ...reached, inventory: { ...reached.inventory, blue_pick: "held" },
-        completedEncounterIds: [...reached.completedEncounterIds, "duomo_string"], seenEncounterIds: [...reached.seenEncounterIds, "duomo_string"] });
+        doneSceneIds: [...reached.doneSceneIds, "duomo_string"], seenSceneIds: [...reached.seenSceneIds, "duomo_string"] });
       const after = departToNextCity(before, before.revision);
       expect(after.currentCityId).toBe("test_city");
       expect(after.inventory.blue_pick).toBe("held");
@@ -72,10 +72,10 @@ describe("two registered cities through the real game runtime", () => {
       // A choice that gives it away shows in the later city (it would be hidden if the item could not be given there).
       expect(choiceDisplay(after, { id: "give_pick", knot: "test", give: { item: "blue_pick", to: "heroine" } })).toEqual({ show: "open" });
       // Never left behind; and an item not carried is not held in another city.
-      expect(() => validateGameState({ ...after, inventory: { ...after.inventory, blue_pick: "left_behind" } })).toThrow("道中交流の保存状態が一致しません。");
+      expect(() => validateGameState({ ...after, inventory: { ...after.inventory, blue_pick: "left_behind" } })).toThrow("場面の保存状態が一致しません。");
       delete pick.carry;
       expect(itemUsableIn(after, "blue_pick", "test_city")).toBe(false);
-      expect(() => validateGameState(after)).toThrow("道中交流の保存状態が一致しません。");
+      expect(() => validateGameState(after)).toThrow("場面の保存状態が一致しません。");
     } finally { delete pick.carry; }
   });
 
@@ -87,7 +87,7 @@ describe("two registered cities through the real game runtime", () => {
     const memory = effects.find((effect) => effect.memoryId)?.memoryId ?? scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
     if (!memory) throw new Error("No existing memory fixture");
     const before = validateGameState({ ...reached, inventory: { ...reached.inventory, blue_pick: "held" },
-      completedEncounterIds: [...reached.completedEncounterIds, "duomo_string"], seenEncounterIds: [...reached.seenEncounterIds, "duomo_string"],
+      doneSceneIds: [...reached.doneSceneIds, "duomo_string"], seenSceneIds: [...reached.seenSceneIds, "duomo_string"],
       memories: [memory] });
     expect(getNextCity(before)?.city.id).toBe("test_city");
     const activeMilanDate = startDate(before, "milano_cafe_01", () => 0);
@@ -99,9 +99,9 @@ describe("two registered cities through the real game runtime", () => {
     const activeMilanTourism = openTourism(before, "duomo_milano");
     expect(activeMilanTourism.activeTourism).not.toBeNull();
     expect(departToNextCity(activeMilanTourism, activeMilanTourism.revision)).toBe(activeMilanTourism);
-    const activeMilanEncounter = meetEncounter(before, "supper_pantomime");
-    expect(activeMilanEncounter.activeEncounter).not.toBeNull();
-    expect(departToNextCity(activeMilanEncounter, activeMilanEncounter.revision)).toBe(activeMilanEncounter);
+    const activeMilanScene = meetScene(before, "supper_pantomime");
+    expect(activeMilanScene.activeScene).not.toBeNull();
+    expect(departToNextCity(activeMilanScene, activeMilanScene.revision)).toBe(activeMilanScene);
     const activeMilanEpilogue = startCityEpilogue(before, "milano", before.revision);
     expect(activeMilanEpilogue.activeEpilogue).not.toBeNull();
     expect(departToNextCity(activeMilanEpilogue, activeMilanEpilogue.revision)).toBe(activeMilanEpilogue);
@@ -114,8 +114,8 @@ describe("two registered cities through the real game runtime", () => {
     expect(after.currentCityId).toBe("test_city");
     expect(after.travel).toMatchObject({ currentPlaceId: "test_hotel", hotelPlaceId: "test_hotel", day: 1, minute: 540, activeEvent: null });
     expect(after.inventory.blue_pick).toBe("left_behind");
-    expect(after.completedEncounterIds).toContain("duomo_string");
-    expect(after.seenEncounterIds).toEqual(before.seenEncounterIds);
+    expect(after.doneSceneIds).toContain("duomo_string");
+    expect(after.seenSceneIds).toEqual(before.seenSceneIds);
     for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "tour", "completedTourIds"] as const)
       expect(after[field], field).toEqual(before[field]);
     expect(departToNextCity(after, before.revision)).toBe(after);
@@ -153,19 +153,19 @@ describe("two registered cities through the real game runtime", () => {
     expect(departToNextCity(cityState, cityState.revision)).toBe(cityState);
     cityState = readGuide(cityState);
     cityState = proceedFromTourism(cityState, cityState.revision, () => 0);
-    expect(cityState.activeEncounter?.encounterId).toBe("test_encounter");
+    expect(cityState.activeScene?.sceneId).toBe("test_encounter");
     expect(departToNextCity(cityState, cityState.revision)).toBe(cityState);
     const encounterStorage = new MemoryStorage();
     expect(saveGame(encounterStorage, cityState).ok).toBe(true);
     expect(loadGame(encounterStorage)).toEqual({ status: "loaded", state: cityState });
-    for (let count = 0; cityState.activeEncounter; count++) {
+    for (let count = 0; cityState.activeScene; count++) {
       expect(count).toBeLessThan(60);
-      const active = cityState.activeEncounter;
-      if (active.frame.choices.length) cityState = chooseEncounter(cityState, active.frame.choices[0].index, cityState.revision);
-      else if (encounterCanFinish(cityState)) cityState = finishEncounter(cityState, cityState.revision);
-      else cityState = advanceEncounter(cityState, cityState.revision);
+      const active = cityState.activeScene;
+      if (active.frame.choices.length) cityState = chooseScene(cityState, active.frame.choices[0].index, cityState.revision);
+      else if (sceneCanFinish(cityState)) cityState = finishScene(cityState, cityState.revision);
+      else cityState = advanceScene(cityState, cityState.revision);
     }
-    expect(cityState.completedEncounterIds).toContain("test_encounter");
+    expect(cityState.doneSceneIds).toContain("test_encounter");
     expect(cityState.inventory.test_item).toBe("held");
     expect(cityState.inventory.blue_pick).toBe("left_behind");
     expect(cityState.activeTourism?.landmarkId).toBe("test_landmark");
@@ -194,23 +194,23 @@ describe("two registered cities through the real game runtime", () => {
 
   it("keeps the record of an item given away in Milan through the departure, and the next city's save still checks it", () => {
     // The pick received at the Duomo and given at the Castello (game functions; docs/07: use records stay after leaving the city).
-    const milan = playEncounter(playEncounter(finishMilan(), "duomo_string", "case"), "castello_pick", "give");
+    const milan = playScene(playScene(finishMilan(), "duomo_string", "case"), "castello_pick", "give");
     expect(milan.inventory.blue_pick).toBe("gifted");
-    expect(milan.itemUses).toEqual({ blue_pick: { encounterId: "castello_pick", optionId: "give" } });
+    expect(milan.itemUses).toEqual({ blue_pick: { sceneId: "castello_pick", optionId: "give" } });
     expect(getNextCity(milan)?.city.id).toBe("test_city");
     const after = departToNextCity(milan, milan.revision);
     expect(after.currentCityId).toBe("test_city");
     expect(after.itemUses).toEqual(milan.itemUses);
     // A given item is history, not an unused one: it is not left behind.
     expect(after.inventory).toEqual({ blue_pick: "gifted" });
-    expect(after.seenEncounterIds).toEqual(["duomo_string", "castello_pick"]);
-    expect(after.completedEncounterIds).toEqual(["duomo_string", "castello_pick"]);
+    expect(after.seenSceneIds).toEqual(["duomo_string", "castello_pick"]);
+    expect(after.doneSceneIds).toEqual(["duomo_string", "castello_pick"]);
     const storage = new MemoryStorage();
     expect(saveGame(storage, after)).toEqual({ ok: true });
     expect(loadGame(storage)).toEqual({ status: "loaded", state: after });
     // The departed city's records are still checked in the next city.
     expect(() => validateGameState({ ...after, itemUses: {} })).toThrow("品物を渡した・使った記録が一致しません。");
-    expect(() => validateGameState({ ...after, itemUses: { blue_pick: { encounterId: "castello_pick", optionId: "later" } } }))
+    expect(() => validateGameState({ ...after, itemUses: { blue_pick: { sceneId: "castello_pick", optionId: "later" } } }))
       .toThrow("品物を渡した・使った記録が一致しません。");
   });
 });

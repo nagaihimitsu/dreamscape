@@ -345,7 +345,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 // 注文帳の年と看板の年をつなぐのは遊ぶ人。書き付けで答えが言えてしまわないように：SCENE_PLAN 6章）。
 // サラーハが「明日の朝、舳先の目の印のパン屋へ」と言うので、エピローグの前の推理クイズCが夜明け前のパン屋になる。
 === eg_cairo_finale_hull ===
-# scene: talk
+# scene
 # at: finale cairo
 # priority: +1
 # on_done: clue eg_clue_cairo_receipt

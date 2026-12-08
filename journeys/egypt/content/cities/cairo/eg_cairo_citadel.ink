@@ -381,7 +381,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 // 結婚の祝いはカルカデで乾杯する（文化 S44）。どの道でも乾杯の話を聞く（告白のデートが seen で読む）。
 // 出典は scenes/catalog.json（この knot の ID）。
 === eg_cairo_citadel_karkade ===
-# scene: encounter
+# scene
 # title: 赤い冷たい飲み物
 # at: visit cairo_citadel
 # priority: +1

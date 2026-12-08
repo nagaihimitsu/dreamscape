@@ -63,6 +63,6 @@ function leastCost(state: GameState, event: TravelEvent, from: string): number {
 /** Whether a scene of the city (`# money: +N`, `# on_done: money +N`) may still pay the party. */
 function moneyMayCome(state: GameState): boolean {
   const city = state.currentCityId;
-  return scenes.some((scene) => sceneRunsIn(scene, city) && (scene.repeat === "always" || !state.seenEncounterIds.includes(scene.id)) &&
+  return scenes.some((scene) => sceneRunsIn(scene, city) && (scene.repeat === "always" || !state.seenSceneIds.includes(scene.id)) &&
       ((scene.done.money ?? 0) > 0 || scene.options.some((option) => (option.money ?? 0) > 0)));
 }

@@ -24,7 +24,7 @@ export interface RelationshipChange {
 /** The parts of the game state the change is read from (a GameState has them). */
 export type RelationshipChangeState = Pick<GameState, "affection" | "trust" | "spark"> & {
   activeDate: { runId: string; replay: boolean; resolvedChoices: readonly { result: "positive" | "negative"; chance: number }[] } | null;
-  activeEncounter: { runId: string; chosen: readonly { result?: "positive" | "negative" }[] } | null;
+  activeScene: { runId: string; chosen: readonly { result?: "positive" | "negative" }[] } | null;
 };
 
 /** The change from `previous` to `next`, or null when no value changed and no reply was resolved. */
@@ -35,8 +35,8 @@ export function relationshipChange(previous: RelationshipChangeState, next: Rela
   const earlierChoices = date && previous.activeDate?.runId === date.runId ? previous.activeDate.resolvedChoices.length : 0;
   const dateChoice = date && date.resolvedChoices.length > earlierChoices ? date.resolvedChoices.at(-1)! : null;
   // A scene's `# profile:` choice made in this step (its result is recorded with the choice).
-  const scene = next.activeEncounter;
-  const earlierSceneChoices = scene && previous.activeEncounter?.runId === scene.runId ? previous.activeEncounter.chosen.length : 0;
+  const scene = next.activeScene;
+  const earlierSceneChoices = scene && previous.activeScene?.runId === scene.runId ? previous.activeScene.chosen.length : 0;
   const sceneResult = scene && scene.chosen.length > earlierSceneChoices ? scene.chosen.at(-1)!.result : undefined;
   const reaction = dateChoice ? { result: dateChoice.result, chancePercent: dateChoice.chance }
     : sceneResult ? { result: sceneResult, chancePercent: null } : null;

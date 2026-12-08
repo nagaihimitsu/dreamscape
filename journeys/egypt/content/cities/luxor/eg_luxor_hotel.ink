@@ -119,7 +119,7 @@ INCLUDE modules.ink
 // 一度ルクソールを発った後（eg_luxor_depart_first を見た後）の、次の到着で一度だけ流れる。
 // ルクソールのフィナーレ（竜骨の字）の後なら、船長が「窯」の続きを聞く。カイロで読み3を見ていれば、彼女は答えを言い切らずに笑う。
 === eg_luxor_arrive_again ===
-# scene: talk
+# scene
 # at: arrive luxor
 # priority: -1
 # when: seen eg_luxor_depart_first
@@ -160,7 +160,7 @@ INCLUDE modules.ink
 // 西の岸が墓の岸なのは、日の沈む方だから（出典は scenes/catalog.json）。王家の谷の後なら、谷の上の峰を探す
 // （宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
 === eg_luxor_hotel_first_morning ===
-# scene: talk
+# scene
 # at: hotel luxor_hotel
 # priority: +1
 # background: eg_bg_luxor_hotel

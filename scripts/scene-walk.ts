@@ -152,7 +152,7 @@ function gatherStaging(staging: LineStaging, tags: StoryTags): void {
  * who does not stand there at the line (with the line's own comings: they may say the line they leave on). The cues are
  * the ones the screens read from the line's tags: her reaction (which brings her back after her `# leave:` in a scene
  * that has her from the start), the enemy's (in an arrival or epilogue only with a figure; a guide reads none), and in a
- * talk or an encounter an emotion on the narration (hers) or on the enemy's line (theirs). A reaction keyed by its text
+ * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A reaction keyed by its text
  * in presentation/dialogue-reactions.json is not read here. A line's `# together:` (2026-11-15; three 2026-11-20) must
  * name two or three people who stand there: it stops the build for a person without a figure, the enemy where the scene
  * has none for them, and two names of one figure (checkTogether).
@@ -161,7 +161,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   stage: NonNullable<SceneWalkInput["stage"]>, scene: StageScene, warn: (problem: string) => void): Stage {
   const { kind } = stage;
   const { staging, speaker } = line;
-  const talk = kind === "talk" || kind === "encounter";
+  const talk = kind === "scene";
   const cues = {
     heroine: staging.heroineReaction || (talk && staging.emotion && speaker === "narrator"),
     enemy: talk ? staging.enemyReaction || (staging.emotion && speaker === "enemy")
@@ -181,7 +181,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   return stageAfter(previous, stageLine({ ...frame, leave: staging.leave }, stage.people, cues), scene);
 }
 
-const KIND_JA: Record<SceneKind, string> = { talk: "会話", encounter: "寄り道", battle: "バトル", arrival: "到着", epilogue: "エピローグ",
+const KIND_JA: Record<SceneKind, string> = { scene: "場面", battle: "バトル", arrival: "到着", epilogue: "エピローグ",
   tour_leg: "ツアーの移動", date: "デート", guide: "観光案内" };
 
 /**

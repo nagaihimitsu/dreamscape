@@ -42,7 +42,7 @@ describe("a round trip between two cities", () => {
   it("goes there at any time, keeps every item and the days, and comes back without a second arrival", () => {
     const start = freeTime(createGame());
     // Milan's pick (an item of Milan, not carried through the journey) held before leaving.
-    const holding = reloaded({ ...start, inventory: { blue_pick: "held" }, completedEncounterIds: ["duomo_string"], seenEncounterIds: ["duomo_string"] });
+    const holding = reloaded({ ...start, inventory: { blue_pick: "held" }, doneSceneIds: ["duomo_string"], seenSceneIds: ["duomo_string"] });
     expect(getPlayerDeparture(holding)?.city.id).toBe("test_city");
 
     const there = travel(holding);

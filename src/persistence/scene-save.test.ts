@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDebugState, type DebugSettings } from "../dev/debug-state";
-import { advanceEncounter, chooseEncounter } from "../domain/encounter";
+import { advanceScene, chooseScene } from "../domain/scene";
 import { setNames, startDate, validateGameState } from "../domain/game";
 import { getBattleAvailability } from "../domain/battle";
 import { getTourismAvailability } from "../domain/tourism";
@@ -20,18 +20,18 @@ const initial: DebugSettings = {
 describe("encounter save protection", () => {
   it("persists the chosen reply and rejects a stale competing choice", () => {
     let state = createDebugState(initial);
-    for (let count = 0; !state.activeEncounter!.frame.choices.length && count < 100; count++)
-      state = advanceEncounter(state, state.revision);
-    expect(state.activeEncounter!.frame.choices.length).toBeGreaterThan(1);
+    for (let count = 0; !state.activeScene!.frame.choices.length && count < 100; count++)
+      state = advanceScene(state, state.revision);
+    expect(state.activeScene!.frame.choices.length).toBeGreaterThan(1);
     const storage = new MemoryStorage();
     expect(saveGame(storage, state).ok).toBe(true);
-    const first = chooseEncounter(state, 0, state.revision);
-    const other = chooseEncounter(state, 1, state.revision);
+    const first = chooseScene(state, 0, state.revision);
+    const other = chooseScene(state, 1, state.revision);
     expect(saveGame(storage, first, state).ok).toBe(true);
     expect(saveGame(storage, other, state).ok).toBe(false);
     const loaded = loadGame(storage);
     expect(loaded.status).toBe("loaded");
-    if (loaded.status === "loaded") expect(loaded.state.activeEncounter).toEqual(first.activeEncounter);
+    if (loaded.status === "loaded") expect(loaded.state.activeScene).toEqual(first.activeScene);
   });
 
   it("blocks other activity while an encounter is active", () => {

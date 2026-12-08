@@ -1,4 +1,4 @@
-import { encounterLandmarkId, encounterVisitSlot, insertedScenes, insertedSceneTitle, landmarkVisitOrder, sceneLandmarkId } from "../domain/encounter";
+import { landmarkOfScene, sceneVisitSlot, insertedScenes, insertedSceneTitle, landmarkVisitOrder, sceneLandmarkId } from "../domain/scene";
 import { sceneById } from "../domain/scene-effects";
 import { battles, dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
@@ -11,7 +11,7 @@ import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
   atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openBattleScene, openEpilogueScene, openTourismScene, rollTickets,
-  startDateScene, startDebugEncounterScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
+  startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
   checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
@@ -34,7 +34,7 @@ const TOUR_ONLY = { unavailable: "ツアーの場面（scene=tour）から開け
 
 /**
  * Debug's states hold no items: items come only from encounters. An encounter met while observing
- * starts after the observation's scenes before it, played with their first choices (startEncounterScene),
+ * starts after the observation's scenes before it, played with their first choices (startInsertedScene),
  * so one whose every choice needs an item that no such scene gives never starts there (its observation
  * refuses it: 必要な品物を持っていません). One met before or after a landmark's main part follows its
  * moment, playing the encounters before it with their first choices, which may give the item; when
@@ -42,7 +42,7 @@ const TOUR_ONLY = { unavailable: "ツアーの場面（scene=tour）から開け
  */
 function encounterTarget(item: SceneEntry): DebugTarget {
   const name = insertedSceneTitle(item.id);
-  if (encounterVisitSlot(item.id) !== "observe") return { id: item.id, name };
+  if (sceneVisitSlot(item.id) !== "observe") return { id: item.id, name };
   const landmarkId = sceneLandmarkId(item);
   const order = landmarkId ? landmarkVisitOrder(landmarkId, "observe") : [];
   const givenBefore = new Set(order.slice(0, Math.max(0, order.indexOf(item.id))).flatMap((id) => sceneById(id)?.done.items ?? []));
@@ -245,7 +245,7 @@ export function createDebugState(settings: DebugSettings): GameState {
     case "free": return openFreeTime(state, settings.id, settings);
     case "tourism": return openTourismScene(state, settings.id);
     case "battle": return openBattleScene(state, settings.id);
-    case "encounter": return startDebugEncounterScene(state, settings.id, ticket);
+    case "encounter": return startDebugInsertedScene(state, settings.id, ticket);
     case "date": return settings.before ? dateBeforeEpisode(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
     case "occasion": return startOccasionScene(state, settings.id, settings.from, settings.prep ?? [], ticket);
     case "hotel": return startHotelInsertScene(state, settings.id, ticket);
@@ -278,7 +278,7 @@ export function debugSceneLocation(settings: DebugSettings, state: GameState): s
   }
   const landmarkId = settings.scene === "tourism" ? settings.id
     : settings.scene === "battle" ? battles.find((item) => item.id === settings.id)?.landmarkId
-      : settings.scene === "encounter" ? encounterLandmarkId(settings.id)
+      : settings.scene === "encounter" ? landmarkOfScene(settings.id)
         : undefined;
   const destinationId = settings.scene === "date" ? dates.find((item) => item.id === settings.id)?.destinationId : undefined;
   return landmarks.find((item) => item.id === landmarkId)?.nameJa ??

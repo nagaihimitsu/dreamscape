@@ -467,7 +467,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 // もう頁を繰った注文帳として受ける（cond。2026-12-07の点検 G2-03）。
 // 方舟の天井の事実は、クイズ2（eg_cairo_coptic_ark_ceiling）の出典と同じ（scenes/catalog.json）。工房・看板・注文帳は架空。
 === eg_cairo_coptic_workshop ===
-# scene: talk
+# scene
 # at: visit cairo_coptic_cairo
 # priority: +1
 # when: flag eg_letter_read_1
@@ -582,7 +582,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 // 今いる駅を数に入れるかで、九と十の境目に立ってしまう（数え方の決まりは調べていないので、場面でも決めない。彼女の迷いのまま）。
 // （前の稿にあった「呪いの猫」の地下鉄の回は、2026-11-30 の作り直しでなくした。）
 === eg_cairo_trip_metro ===
-# scene: talk
+# scene
 # title: 九つ目の駅
 # at: trip metro
 # priority: -1

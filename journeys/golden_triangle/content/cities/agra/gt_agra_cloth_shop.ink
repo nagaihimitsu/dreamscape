@@ -41,7 +41,7 @@ terms: gt_term_anarkali gt_term_churidar gt_term_dupatta
 
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_agra_cloth_shop_haggle）が続く。
 === gt_agra_cloth_shop_intro ===
-# scene: talk
+# scene
 # at: shop gt_agra_cloth_shop
 # priority: -2
 # person: gt_rafiq
@@ -110,7 +110,7 @@ terms: gt_term_anarkali gt_term_churidar gt_term_dupatta
 
 // 交渉の場面。何度でも入れる（# repeat: always）。二着とも手に入れると、もう流れない（# when:）。
 === gt_agra_cloth_shop_haggle ===
-# scene: encounter
+# scene
 # title: 日にちの値段
 # at: shop gt_agra_cloth_shop
 # priority: -1

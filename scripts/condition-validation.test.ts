@@ -33,7 +33,7 @@ describe("condition build checks", () => {
     const when: Condition = { all: [
       { episodesCompleted: { city: "beta", atLeast: 1 } }, { episodeCompleted: "alpha_episode" }, { cityCompleted: "alpha" },
       { battlePlayed: "alpha_battle" }, { landmarkVisited: "alpha_tower" }, { guideRead: "beta_gate" },
-      { encounterCompleted: "alpha_meeting" }, { encounterSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
+      { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
       { epilogueViewed: "alpha" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
       { item: { id: "alpha_key", is: "left_behind" } }, { item: { id: "alpha_key", is: "gifted" } }, { item: { id: "beta_coin", is: "held" } },
@@ -55,7 +55,7 @@ describe("condition build checks", () => {
     [{ battlePlayed: "missing" }, "Unknown battle in a condition of date probe (when): missing"],
     [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ guideRead: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
-    [{ encounterSeen: "missing" }, "Unknown encounter in a condition of date probe (when): missing"],
+    [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
     [{ datePlayed: "missing" }, "Unknown date in a condition of date probe (when): missing"],
     [{ item: { id: "missing", is: "obtained" } }, "Unknown item in a condition of date probe (when): missing"],
     [{ battlesPlayed: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
@@ -86,15 +86,15 @@ describe("condition build checks", () => {
 
   it("checks an entry rule's when in its encounter's city", () => {
     const owners = entryRuleConditionOwners(content, [
-      { encounterId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { item: { id: "alpha_key", is: "held" } }] } },
-      { encounterId: "alpha_meeting" },
-      { encounterId: "missing_meeting", when: { episodeCompleted: "missing" } },
+      { sceneId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { item: { id: "alpha_key", is: "held" } }] } },
+      { sceneId: "alpha_meeting" },
+      { sceneId: "missing_meeting", when: { episodeCompleted: "missing" } },
     ]);
     expect(owners).toHaveLength(1);
     expect(conditionErrors(content, owners)).toEqual([]);
-    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ encounterId: "alpha_meeting", when: { item: { id: "beta_coin", is: "held" } } }])))
+    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ sceneId: "alpha_meeting", when: { item: { id: "beta_coin", is: "held" } } }])))
       .toEqual([expect.stringMatching(/^An item of another city is never held in a condition of the entry rule of encounter alpha_meeting \(when\)/)]);
-    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ encounterId: "alpha_meeting", when: { not: { landmarkVisited: "nowhere" } } }])))
+    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ sceneId: "alpha_meeting", when: { not: { landmarkVisited: "nowhere" } } }])))
       .toEqual(["Unknown landmark in a condition of the entry rule of encounter alpha_meeting (when): nowhere"]);
   });
 
@@ -173,18 +173,18 @@ describe("condition build warnings", () => {
     conditionWarnings({ ...content, ...extra }, rules);
 
   it("warns about an observation-only encounter that needs its own landmark's episode or battle (the Milan case)", () => {
-    const ownEpisode = warn({}, [{ encounterId: "alpha_meeting", priority: "after observe", when: { episodeCompleted: "alpha_episode" } }]);
+    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: "after observe", when: { episodeCompleted: "alpha_episode" } }]);
     expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
     expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only while observing alpha_tower, but its entry rule's when needs episode alpha_episode/);
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { time: "day" }] } }])[0].message)
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { time: "day" }] } }])[0].message)
       .toMatch(/needs battle alpha_battle of that same landmark/);
     // After the visit's main part (a positive priority) it can be met.
-    expect(warn({}, [{ encounterId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.
     const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta", landmarkId: "beta_gate" }] };
-    expect(warn(twoCityEncounter, [{ encounterId: "beta_meeting", when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { any: [{ episodeCompleted: "alpha_episode" }, { time: "night" }] } }])).toEqual([]);
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { not: { episodeCompleted: "alpha_episode" } } }])).toEqual([]);
+    expect(warn(twoCityEncounter, [{ sceneId: "beta_meeting", when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { any: [{ episodeCompleted: "alpha_episode" }, { time: "night" }] } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { not: { episodeCompleted: "alpha_episode" } } }])).toEqual([]);
   });
 
   it("warns about a required part of a later city, but not of an earlier one", () => {
@@ -232,7 +232,7 @@ describe("condition build warnings", () => {
     // A date whose map event ends by 18:00 starts in the day whatever the trip.
     expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "day" }, endsByDayEnd: true }] })).toEqual([]);
     // Entry rules read the moment's own state: no such warning.
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { time: "day" } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { time: "day" } }])).toEqual([]);
   });
 
   it("gives every condition warning kind a label in the build report", () => {

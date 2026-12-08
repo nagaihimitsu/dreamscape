@@ -44,7 +44,7 @@ type LineFrame = { text: string; choices: readonly { call?: string }[] } | null 
 
 /** The line on screen (as lineFrameOnScreen of local-words.ts reads it): the story scene shown, none outside one. */
 function lineOnScreen(state: GameState): LineFrame {
-  return state.activeEncounter ? state.activeEncounter.frame
+  return state.activeScene ? state.activeScene.frame
     : state.activeEpilogue ? (state.activeEpilogue.kind === "arrival" && !state.activeEpilogue.logoComplete ? null : state.activeEpilogue.frame)
       : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
         : state.activeBattle ? (state.activeBattle.phase === "dialogue" ? state.activeBattle.frame : null)

@@ -472,7 +472,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 // 事実：クフ王の船の板は、草の縄で綴じ合わせてあった。1,224の部品から何年もかけて組み直した（クイズ3で言った組み直しの話はくり返さない）。
 // 出典は scenes/catalog.json（Wikipedia「Khufu ship」）。船の長さは「四十メートルを超える」とだけ書く。
 === eg_cairo_gem_hull ===
-# scene: talk
+# scene
 # at: visit cairo_gem
 # priority: +1
 # when: flag eg_letter_read_1

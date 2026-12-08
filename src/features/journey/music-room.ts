@@ -140,11 +140,11 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
  * them, the lines of the knots it calls included. A date's ID (RomanceScene), a battle's ID (BattleScreen), an inserted
- * scene's ID (EncounterScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId), an
+ * scene's ID (SceneScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId), an
  * epilogue, an arrival, a tour's leg (EpilogueScreen: activeEpilogueStoryId).
  */
 export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "story">): string {
-  if (scene.kind === "talk" || scene.kind === "encounter") return scene.id;
+  if (scene.kind === "scene") return scene.id;
   const main = scene.main;
   if (main && "date" in main) return main.date;
   if (main && "battle" in main) return main.battle;

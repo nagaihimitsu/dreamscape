@@ -41,8 +41,8 @@ function visitStops(initial: GameState): GameState[] {
     expect(step).toBeLessThan(300);
     stops.push(state);
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
-    state = act(state, first(state, "guide_choose", "guide_next", "observation_next", "encounter_choose", "encounter_finish",
-      "encounter_next", "battle_leave"));
+    state = act(state, first(state, "guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
+      "scene_next", "battle_leave"));
   }
   stops.push(state);
   return stops;
@@ -54,12 +54,12 @@ describe("a tour through save and load (save v18)", () => {
     const booked = book(newJourney(testTour.journeyId));
     roundTrip(booked);
     const morning = rest(booked);
-    expect(morning.activeEncounter?.encounterId).toBe("smp_mihon_hotel_morning");
+    expect(morning.activeScene?.sceneId).toBe("smp_mihon_hotel_morning");
     roundTrip(morning);
     let state = morning;
     for (let step = 0; state.tour?.status !== "running"; step++) {
       expect(step).toBeLessThan(50);
-      state = act(state, first(state, "encounter_choose", "encounter_finish", "encounter_next"));
+      state = act(state, first(state, "scene_choose", "scene_finish", "scene_next"));
     }
     const stops = visitStops(state);
     expect(stops.some((stop) => stop.activeTourism?.phase === "guide")).toBe(true);
@@ -74,9 +74,9 @@ describe("a tour through save and load (save v18)", () => {
     cleanup = installTourTestCity({ place: "clock_tower", required: false });
     const morning = rest(book(newJourney(testTour.journeyId)));
     let state = morning;
-    for (let step = 0; state.tour?.status !== "running"; step++) state = act(state, first(state, "encounter_choose", "encounter_finish", "encounter_next"));
+    for (let step = 0; state.tour?.status !== "running"; step++) state = act(state, first(state, "scene_choose", "scene_finish", "scene_next"));
     const stops = visitStops(state);
-    const after = stops.filter((stop) => stop.activeEncounter && stop.occasion?.ran.includes("battle"));
+    const after = stops.filter((stop) => stop.activeScene && stop.occasion?.ran.includes("battle"));
     expect(after.length).toBeGreaterThan(0);
     for (const stop of after) roundTrip(stop);
   });

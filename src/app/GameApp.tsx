@@ -67,7 +67,7 @@ import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { advanceEncounter, chooseEncounter, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
+import { advanceScene, chooseScene, finishScene, proceedFromTourism, continueAfterScene, leaveBattleToFreeTime } from "../domain/scene";
 import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
@@ -123,7 +123,7 @@ import { RecordsDialogs, useRecords } from "./RecordsDialogs";
 import { usePhotoNotice } from "./usePhotoNotice";
 import { useMiniGameEnvironment } from "./useMiniGameEnvironment";
 import { clueBookOffered, sceneOnScreen } from "./scene-on-screen";
-import { encounterScreenView } from "./encounter-view";
+import { sceneScreenView } from "./scene-view";
 import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
 import { sceneClueBook } from "./scene-clue-book";
@@ -197,7 +197,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, EncounterScreen, EpilogueScreen } = screenViews();
+  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, SceneScreen, EpilogueScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -486,7 +486,7 @@ export function GameApp({
   const showRomanceEnding = !!game && screenFor(game) === "romance_ending";
   const conversationActive = !!(
     active ||
-    game?.activeEncounter ||
+    game?.activeScene ||
     game?.activeEpilogue ||
     game?.activeTourism?.phase === "guide" ||
     (!game?.activeTourism && game?.activeBattle?.phase === "dialogue")
@@ -508,7 +508,7 @@ export function GameApp({
   const idle =
     game &&
     !game.activeDate &&
-    !game.activeEncounter &&
+    !game.activeScene &&
     !game.activeBattle &&
     !game.activeTourism &&
     !game.activeEpilogue;
@@ -686,19 +686,19 @@ export function GameApp({
               difficulty, onDifficulty: setDifficulty, journeyId, guide: guideWanted, onGuide: setGuideWanted, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
         ) : moments.packingScene ? moments.packingScene : encounter ? (
-          <EncounterScreen
+          <SceneScreen
             autoAdvanceEnabled={displaySettings.value.autoAdvance}
             readSkip={readLines}
             key={`${encounter.active.runId}-${sceneEpoch}`}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            view={encounterScreenView(game, encounter)}
-            onChoose={(index) => commit((state) => chooseEncounter(state, index, game.revision, nextRomanceRoll))}
+            view={sceneScreenView(game, encounter)}
+            onChoose={(index) => commit((state) => chooseScene(state, index, game.revision, nextRomanceRoll))}
             onAdvance={() => {
-              commit((state) => continueTourismEncounters(state, advanceEncounter(state, game.revision), nextRomanceRoll));
+              commit((state) => continueAfterScene(state, advanceScene(state, game.revision), nextRomanceRoll));
             }}
             onFinish={() => {
-              commit((state) => continueTourismEncounters(state, finishEncounter(state, game.revision), nextRomanceRoll));
+              commit((state) => continueAfterScene(state, finishScene(state, game.revision), nextRomanceRoll));
             }}
           />
         ) : game.activeEpilogue ? (
@@ -897,7 +897,7 @@ export function GameApp({
         <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
       </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeEncounter || game.activeBattle || game.activeTourism || game.activeEpilogue ? null : {
+        names={active || game.activeScene || game.activeBattle || game.activeTourism || game.activeEpilogue ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());

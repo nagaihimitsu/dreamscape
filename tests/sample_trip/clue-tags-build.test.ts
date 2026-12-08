@@ -17,7 +17,7 @@ const HANDS = "smp_obs_mihon_clock_tower_hands";
 // The bell talk's 「下から見上げておく」 records the coach stop's clue already (the sample's optional part, 2026-11-18).
 const BELL_CLUE = "smp_obs_mihon_coach_bell";
 const STAY = `* [下から見上げておく # option: stay_below]\n    # clue: ${BELL_CLUE}\n`;
-const GEARS = "=== smp_mihon_clock_gears ===\n# scene: talk\n";
+const GEARS = "=== smp_mihon_clock_gears ===\n# scene\n";
 let sample: ContentSources;
 
 beforeAll(() => {

@@ -17,7 +17,7 @@ const battleAmbience = (battle: NonNullable<MusicGame["activeBattle"]>): string 
 function storyAmbience(play: AmbienceJourneyPlay, game: MusicGame): string | null {
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : null;
-  if (game.activeEncounter) return written(game.activeEncounter.frame?.ambience, place);
+  if (game.activeScene) return written(game.activeScene.frame?.ambience, place);
   if (game.activeEpilogue) return written(game.activeEpilogue.frame?.ambience, place);
   if (game.activeTourism) {
     // The guide is the tourism's scene; an observation opened from a battle keeps the battle's ambience.

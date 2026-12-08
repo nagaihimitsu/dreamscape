@@ -228,7 +228,7 @@ Not this chair's history, but the “always” part. What record, for which seat
 // 前の劇場が焼け、その桟敷の持ち主たちが新しい劇場の建設費を出したことは scenes/catalog.json の出典。推理クイズの答え（桟敷の内装・平土間の椅子・瓦礫の中の演奏）には触れない。
 // デートの後にも読めるように、アダの椅子の件を前提にしない。
 === scala_mint ===
-# scene: encounter
+# scene
 # title: Crunching a Throat Sweet
 # at: place p_scala
 # priority: +1

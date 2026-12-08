@@ -104,7 +104,7 @@ INCLUDE modules.ink
 // 結果の選択肢はいつも払える：頭の # when: money >= 400（最初の都市の到着なので、旅の初めの予算がある）。
 // 写真を載せる（彼女の失敗が筋を動かす：この写真で、ラシードとサラーハに見つかる）。
 === eg_cairo_arrival_stall ===
-# scene: talk
+# scene
 # at: arrive cairo
 # priority: +1
 # when: money >= 400
@@ -227,7 +227,7 @@ INCLUDE modules.ink
 // 主人公の3択（ラシードの十倍の値）はどれも正解にしない。「売ってもいいのでは」には、彼女が自分で決めると返す（設計 10章）。
 // 時刻の札は付けない（休めば、その晩の場面として書く）。手紙の品物は、ここでは渡さない（ハーゼムが持っている。南行きの寝台で預かる）。
 === eg_cairo_hotel_first_night ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -1
 # when: not flag eg_letter_read_1
@@ -451,7 +451,7 @@ INCLUDE modules.ink
 // 師匠の口ぐせで弟子と分かり、彼女は舟の結び目をほどくので、名乗り直し・「木を削っていた」・「ほどくな」が食い違う。2026-12-07 の点検 G1-04）。
 // 名乗りはパン2（# cutin: name）。それまでのサイードの行は、どれも # unnamed（呼び名「パン売りの男」）。
 === eg_cairo_bread_1 ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +6
 # when: not condition eg_cairo_answer_waiting
@@ -497,7 +497,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_2 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +5
@@ -549,7 +549,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_3 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +4
@@ -582,7 +582,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_4 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +3
@@ -616,7 +616,7 @@ INCLUDE modules.ink
 -> END
 
 === eg_cairo_bread_5 ===
-# scene: talk
+# scene
 # sources: none
 # at: hotel cairo_hotel
 # priority: +2
@@ -655,7 +655,7 @@ INCLUDE modules.ink
 // ───── 【宿・眠る前】ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていない夜（一度だけ。SCENE_PLAN 2章）。
 // 三度目の読みには、竜骨の写しの「フルン（窯）」と、なぞなぞの答えの両方が要る。彼女が最後の一行の話をして、スフィンクスの前のラシードを思い出させる。
 === eg_cairo_hotel_riddle_hint ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -2
 # when: city luxor
@@ -685,7 +685,7 @@ INCLUDE modules.ink
 // ハーゼムは窯の種類を数え、三つ目に「パン」を言っても気づかない。彼女は灯りの消えた食堂を見る（推理クイズCの前に答えを言わない）。
 // ハーゼムの目が上り1へ行く（次の朝のすり替えの前触れ）。主人公の3択は、どれも彼女の判断を代わりに決めない。
 === eg_cairo_third_reading ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: -1
 # when: city luxor
@@ -793,7 +793,7 @@ INCLUDE modules.ink
 // フラグ（eg_cairo_swap_her_call・_together・_angry）をエピローグのハーゼムの一言が読む。
 // 終わりに、支配人がラシードの伝言を渡す（ギザのフィナーレの入口。フィナーレの地図の条件はこの場面を見たこと）。
 === eg_cairo_hazem_swap ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +7
 # when: flag eg_letter_read_3
@@ -914,7 +914,7 @@ INCLUDE modules.ink
 // 彼女の三行の書き置きを、パンを届けるサイードが皿にのせていく（「預かった。……渡した」）。
 // パン2の前（名を聞く前）なら、サイードは呼び名で話す（# unnamed）。
 === eg_cairo_hotel_morning_after_deferral ===
-# scene: talk
+# scene
 # at: hotel cairo_hotel
 # priority: +1
 # when: date eg_cairo_date_confession

@@ -43,7 +43,7 @@ import {
   canStillClearCity, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
 } from "../../scripts/progression-check";
 import { encounters } from "../../src/content/encounters";
-import { insertedScenes } from "../../src/domain/encounter";
+import { insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
@@ -183,7 +183,7 @@ const progressionContent: ProgressionContent = {
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   exact: true, battles: new Set(state.battleRecords.filter((item) => item.attempts > 0).map((item) => item.battleId)),
   episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
-  guides: new Set(state.completedGuideIds), encounters: new Set(state.completedEncounterIds), seenEncounters: new Set(state.seenEncounterIds),
+  guides: new Set(state.completedGuideIds), encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
   dates: new Set(state.playedDateIds), epilogues: new Set(state.viewedEpilogueCityIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),
@@ -218,7 +218,7 @@ function record(start: Start, previous: GameState, state: GameState) {
   added(previous.completedEpisodeIds, state.completedEpisodeIds).forEach((id) => seen.episodes.add(id));
   if (state.activeBattle) seen.battles.add(state.activeBattle.battleId);
   if (state.activeDate) seen.dates.add(state.activeDate.dateId);
-  if (state.activeEncounter) seen.encounters.add(state.activeEncounter.encounterId);
+  if (state.activeScene) seen.encounters.add(state.activeScene.sceneId);
   // A rental (rent action) of this step, by city: mode IDs are journey-local.
   added(previous.travel.rentedModeIds, state.travel.rentedModeIds).forEach((id) => seen.rentals.add(`${state.currentCityId}/${id}`));
   // A ride by vehicle of this step (the saved ride count went up), by city.
@@ -302,10 +302,10 @@ function walk(seed: number, total: number) {
       if (cancelTourBooking(changed, previous.revision) !== changed || cancelTourBooking(previous, previous.revision - 1) !== previous)
         fail(step, "the cancel was taken again in the same revision");
     }
-    const met = changed.activeEncounter;
-    if (met && met.runId !== previous.activeEncounter?.runId && previous.completedEncounterIds.includes(met.encounterId) &&
-        scenes.find((item) => item.id === met.encounterId)?.repeat !== "always")
-      fail(step, `a scene run once started again: ${met.encounterId}`);
+    const met = changed.activeScene;
+    if (met && met.runId !== previous.activeScene?.runId && previous.doneSceneIds.includes(met.sceneId) &&
+        scenes.find((item) => item.id === met.sceneId)?.repeat !== "always")
+      fail(step, `a scene run once started again: ${met.sceneId}`);
     // A held item is this city's or carried through the journey from a city it has done (the item design §2.8).
     for (const [itemId, status] of Object.entries(changed.inventory))
       if (status === "held" && !itemHeldIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);

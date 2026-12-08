@@ -7,7 +7,7 @@ import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 // the choices' effect tags read statically, and what stops the build (A1, A2, A6, A7).
 
 const top = "INCLUDE modules.ink\n-> DONE\n";
-const talk = (head: string, body = "「こんにちは」\n-> END\n") => `${top}\n=== smp_x_talk ===\n# scene: talk\n${head}${body}`;
+const talk = (head: string, body = "「こんにちは」\n-> END\n") => `${top}\n=== smp_x_talk ===\n# scene\n${head}${body}`;
 
 describe("place files", () => {
   it("reads a knot's head, blanks it (line numbers kept) and compiles with the game's modules.ink", () => {
@@ -16,14 +16,14 @@ describe("place files", () => {
     expect(file.source.split("\n")).toHaveLength(source.split("\n").length);
     expect(file.source).not.toContain("# at:");
     const head = readHead(file.knots[0])!;
-    expect(head).toMatchObject({ kind: "talk", at: [{ visit: "x_tower" }], priority: 2, when: { flag: "smp_x_flag" }, people: ["smp_x_lili"],
+    expect(head).toMatchObject({ kind: "scene", at: [{ visit: "x_tower" }], priority: 2, when: { flag: "smp_x_flag" }, people: ["smp_x_lili"],
       done: { money: -1, items: ["smp_x_card"] }, sources: "none" });
     expect(() => compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK })).not.toThrow();
   });
 
   it.each([
-    ["VAR x = 1\n" + top + "=== a ===\n# scene: talk\nx\n-> END\n", "starts with the two lines"],
-    [`${top}VAR x = 1\n=== a ===\n# scene: talk\nx\n-> END\n`, "declares no VAR"],
+    ["VAR x = 1\n" + top + "=== a ===\n# scene\nx\n-> END\n", "starts with the two lines"],
+    [`${top}VAR x = 1\n=== a ===\n# scene\nx\n-> END\n`, "declares no VAR"],
     [talk("# at: visit x\n# priority: -1\n", "line\n# priority: -2\n-> END\n"), "Head tag outside the head"],
     [talk("# at: visit x\n# priority: -1\n", "line\n# rel: affection +1\n-> END\n"), "An effect tag follows a choice"],
     [talk("# at: visit x\n# priority: -1\n", "= stitch\nline\n-> END\n"), "A stitch right after the head"],
@@ -93,7 +93,7 @@ describe("place files", () => {
   it("follows diverts to helper knots and refuses a target that is no knot, stitch or label (A2)", () => {
     const file = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_date ===\n# scene: date\nhi\n-> smp_x_aside ->\n-> tea\n= tea\ntea\n- (stop) -> END\n\n=== smp_x_aside ===\nx\n->->\n`);
     expect(reachableKnots(file, "smp_x_date").map((knot) => knot.name)).toEqual(["smp_x_date", "smp_x_aside"]);
-    const variable = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_a ===\n# scene: talk\n# at: visit x\n# priority: +1\n-> somewhere_var\n`);
+    const variable = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_a ===\n# scene\n# at: visit x\n# priority: +1\n-> somewhere_var\n`);
     expect(() => reachableKnots(variable, "smp_x_a")).toThrow("A divert goes to no knot, stitch or label");
   });
 

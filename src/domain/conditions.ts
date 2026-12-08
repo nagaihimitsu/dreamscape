@@ -68,8 +68,8 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   battlePlayed,
   landmarkVisited: (state, id) => state.visitedLandmarkIds.includes(id),
   guideRead: (state, id) => state.completedGuideIds.includes(id),
-  encounterCompleted: (state, id) => state.completedEncounterIds.includes(id),
-  encounterSeen: (state, id) => state.seenEncounterIds.includes(id),
+  sceneDone: (state, id) => state.doneSceneIds.includes(id),
+  sceneSeen: (state, id) => state.seenSceneIds.includes(id),
   datePlayed: (state, id) => state.playedDateIds.includes(id),
   epilogueViewed: (state, id) => state.viewedEpilogueCityIds.includes(id),
   // Read, or the city's epilogue on screen now (activeEpilogue without a kind: not an arrival or a tour leg).
@@ -101,7 +101,7 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   normalDateAvailable: (state) => normalDateAvailable(state),
   flag: (state, id) => state.storyProgress.flags.includes(id),
   // Met: a scene naming the person in # person: was seen (decision 42; seen covers every ending), or Debug records them as met.
-  met: (state, id) => scenes.some((scene) => scene.people.includes(id) && state.seenEncounterIds.includes(scene.id)) ||
+  met: (state, id) => scenes.some((scene) => scene.people.includes(id) && state.seenSceneIds.includes(scene.id)) ||
     !!state.debugMetIds?.includes(id),
   condition: (state, name) => Object.hasOwn(storyState.conditions, name) && meets(state, storyState.conditions[name]),
   // A clue in 手がかり帳: found in an observation or heard in a scene (# clue:, # on_done: clue; 2026-11-18).

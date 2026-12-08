@@ -246,13 +246,13 @@ describe("a battle's conversation choices (stage 5, decision 10)", () => {
     (scenes as SceneEntry[])[scenes.indexOf(scene)] = { ...scene, options: [
       { id: "give_bookmark", knot: scene.id, give: { item: "smp_mihon_three_bookmark", to: "heroine" } }, { id: "legend_first", knot: scene.id }] };
     const holding = restore({ ...cityStart("mihon"), inventory: { smp_mihon_three_bookmark: "held" },
-      completedEncounterIds: ["smp_mihon_bookmark_stall"], seenEncounterIds: ["smp_mihon_bookmark_stall"] });
+      doneSceneIds: ["smp_mihon_bookmark_stall"], seenSceneIds: ["smp_mihon_bookmark_stall"] });
     let state = openBattleScene(holding, TOWER);
     while (battleDialogueStop(state.activeBattle!) !== "choices") state = act(state, (current) => advanceBattle(current, current.revision));
     const give = state.activeBattle!.frame!.choices.find((item) => item.optionId === "give_bookmark")!;
     const given = act(state, (current) => chooseBattle(current, give.index, current.revision));
     expect(given.inventory.smp_mihon_three_bookmark).toBe("gifted");
-    expect(given.itemUses.smp_mihon_three_bookmark).toEqual({ encounterId: "smp_mihon_main_clock_tower", optionId: "give_bookmark" });
+    expect(given.itemUses.smp_mihon_three_bookmark).toEqual({ sceneId: "smp_mihon_main_clock_tower", optionId: "give_bookmark" });
     // Saved and loaded during the battle (act) and after its result and leaving it.
     const done = play(given, { answers: [true, true, true] }).state;
     expect(restore(leaveBattle(done, done.revision)).itemUses.smp_mihon_three_bookmark.optionId).toBe("give_bookmark");
@@ -261,9 +261,9 @@ describe("a battle's conversation choices (stage 5, decision 10)", () => {
   it("refuse a save whose battle choice gave or used an item it did not (a battle's knot and a special battle's)", () => {
     const bookmark = "smp_mihon_three_bookmark";
     const holding = restore({ ...cityStart("mihon"), inventory: { [bookmark]: "held" },
-      completedEncounterIds: ["smp_mihon_bookmark_stall"], seenEncounterIds: ["smp_mihon_bookmark_stall"] });
-    const given = (state: GameState, encounterId: string, optionId: string): GameState =>
-      ({ ...state, inventory: { ...state.inventory, [bookmark]: "gifted" }, itemUses: { [bookmark]: { encounterId, optionId } } });
+      doneSceneIds: ["smp_mihon_bookmark_stall"], seenSceneIds: ["smp_mihon_bookmark_stall"] });
+    const given = (state: GameState, sceneId: string, optionId: string): GameState =>
+      ({ ...state, inventory: { ...state.inventory, [bookmark]: "gifted" }, itemUses: { [bookmark]: { sceneId, optionId } } });
     const refused = /品物を渡した・使った記録が一致しません/u;
     // The tower battle (a place file's battle knot) with a choice that gives the bookmark.
     stories[placeStory] = compileInk(readPlaceFile(placeStory, source(placeStory).replace("\n-> quiz(1) ->\n",
@@ -292,7 +292,7 @@ describe("a battle's conversation choices (stage 5, decision 10)", () => {
     expect(() => restore(given(market, MARKET, "give_bookmark_market"))).toThrow(refused);
     const give = market.activeBattle!.frame!.choices.find((item) => item.optionId === "give_bookmark_market")!;
     const gave = act(market, (current) => chooseBattle(current, give.index, current.revision));
-    expect(gave.itemUses[bookmark]).toEqual({ encounterId: MARKET, optionId: "give_bookmark_market" });
+    expect(gave.itemUses[bookmark]).toEqual({ sceneId: MARKET, optionId: "give_bookmark_market" });
     expect(gave.activeBattle!.appliedOptionIds).toEqual(["give_bookmark_market"]);
     // A run records each applied choice once, among its choices (turns), and a replay records none before its result.
     const forged = /保存された選択の記録が一致しません/u;

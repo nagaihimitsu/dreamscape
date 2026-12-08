@@ -116,7 +116,7 @@ function applyChoiceTags(state: GameState, option: SceneOption, sceneId = ""): G
   for (const [item, status] of [[option.give?.item, "gifted"], [option.use, "used"]] as const) {
     if (!item) continue;
     if (next.inventory[item] !== "held") throw new Error("必要な品物を持っていません。");
-    next = { ...next, inventory: { ...next.inventory, [item]: status }, itemUses: { ...next.itemUses, [item]: { encounterId: sceneId, optionId: option.id } } };
+    next = { ...next, inventory: { ...next.inventory, [item]: status }, itemUses: { ...next.itemUses, [item]: { sceneId: sceneId, optionId: option.id } } };
   }
   return next;
 }
@@ -150,7 +150,7 @@ export function applyDoneEffects(state: GameState, sceneId: string, done: SceneD
   let next = state;
   for (const item of done.items ?? []) if (!(item in next.inventory)) next = { ...next, inventory: { ...next.inventory, [item]: "held" } };
   for (const item of done.use ?? []) if (next.inventory[item] === "held")
-    next = { ...next, inventory: { ...next.inventory, [item]: "used" }, itemUses: { ...next.itemUses, [item]: { encounterId: sceneId } } };
+    next = { ...next, inventory: { ...next.inventory, [item]: "used" }, itemUses: { ...next.itemUses, [item]: { sceneId: sceneId } } };
   next = addFlags(next, done.set);
   next = addClues(next, done.clues);
   next = addRelationship(next, done.rel);

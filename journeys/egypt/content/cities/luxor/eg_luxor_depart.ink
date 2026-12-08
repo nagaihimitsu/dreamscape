@@ -21,7 +21,7 @@ INCLUDE modules.ink
 
 // 【出発】初めてルクソールを発つ夕方。ルクソール駅のホーム。
 === eg_luxor_depart_first ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -3
 # person: eg_samir
@@ -115,7 +115,7 @@ INCLUDE modules.ink
 
 // 【出発】2回目からルクソールを発つ夕方（毎回）。短く、運賃だけ。
 === eg_luxor_depart_again ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -4
 # when: seen eg_luxor_depart_first
@@ -172,7 +172,7 @@ INCLUDE modules.ink
 // はじめて寝台を買う。頑固者の最初の譲歩（設計 6章）。値段に一ポンドも上乗せしない人が、窓口で値段を聞かずに払う。
 // カルナックで八回まわった（flag eg_luxor_scarab_eight）なら、その話を一言。選択肢の3つは、どれも正解にしない。
 === eg_luxor_depart_rashid ===
-# scene: talk
+# scene
 # at: depart luxor
 # priority: -2
 # when: city luxor
