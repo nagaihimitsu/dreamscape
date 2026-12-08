@@ -34,9 +34,13 @@ def points(spec):
 
 
 def fetch(url):
-    result = subprocess.run(["curl", "-sS", "-m", "120", "-A", USER_AGENT, "-w", "\n%{http_code}", url],
-                            capture_output=True, text=True, check=True)
-    body, code = result.stdout.rsplit("\n", 1)
+    for attempt in range(6):
+        result = subprocess.run(["curl", "-sS", "-m", "120", "-A", USER_AGENT, "-w", "\n%{http_code}", url],
+                                capture_output=True, text=True, check=True)
+        body, code = result.stdout.rsplit("\n", 1)
+        if code != "429":
+            break
+        time.sleep(30 * (attempt + 1))  # 混んでいると断られるので、間をあけてやり直す
     if code != "200":
         raise SystemExit(f"HTTP {code}: {url}")
     data = json.loads(body)

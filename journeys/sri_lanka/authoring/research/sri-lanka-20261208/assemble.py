@@ -36,7 +36,7 @@ BACKDROP = {
     "kandy": "kandy_lake",
     "ella": "ella_nine_arch_bridge",
     "tissamaharama": "tissamaharama_dagoba",
-    "galle": "galle_fort",
+    "galle": "galle_ramparts",
 }
 
 # 貸し自転車を置かない都市の自転車の判断（調査の記録の事実の出典 transitSources.bicycle とあわせて台帳に書く）。

@@ -1,0 +1,1333 @@
+{
+  "schemaVersion": 1,
+  "cityId": "tissamaharama",
+  "nameJa": "ティッサマハーラーマ",
+  "nameEn": "Tissamaharama",
+  "themeJa": "ルフナ王国の古都と、ヤーラの野生",
+  "countryCode": "LK",
+  "checkedAt": "2026-12-08",
+  "transitSources": {
+    "tuk_tuk": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Tissamaharama",
+        "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、スリランカのほかの町と同じく、ティッサでもトゥクトゥク（三輪タクシー）はいつも近くにいる。町から少し離れたゲストハウスの紹介に「トゥクトゥクで Rs 200」の距離という書き方もある。"
+      }
+    ],
+    "walk": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Tissamaharama",
+        "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、ティッサの町はほとんど歩いて回れる。ティッサ湖のまわりを歩くことも勧めている（湖にはワニがいるので水には入らない）。"
+      }
+    ],
+    "bicycle": [
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Tissamaharama",
+        "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）のティッサマハーラーマの項には、貸し自転車の店や宿の自転車の貸し出しの記載はなかった（2026-12-08に読んだ版）。ほかに貸し自転車の資料も見つからなかったので、貸し自転車は置かない。"
+      }
+    ]
+  },
+  "hotel": {
+    "id": "tissamaharama_hotel",
+    "nameJa": "ティッサマハーラーマの宿",
+    "nameEn": "Tissamaharama Hotel",
+    "latitude": 6.2770724,
+    "longitude": 81.2892814,
+    "noteJa": "架空の宿。点は町の中心、ラバー・ワッタ通りの辺り（バス乗り場から東へ約270m。宿の多い所）。",
+    "sources": [
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "ティッサマハーラーマの宿（架空）",
+        "url": "https://www.openstreetmap.org/node/1723384697",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "ゲームの架空の宿。点は OpenStreetMap の町の点（node 1723384697）。Nominatim の逆引きではラバー・ワッタ通り。バス乗り場（node 1744470929）から東へ約270m。"
+      },
+      {
+        "publisher": "Wikivoyage（英語版）",
+        "title": "Tissamaharama",
+        "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "旅行案内（ウィキボヤージュ）では、安い宿の多くは時計塔のあたりにあるらしい。町の中心でバス乗り場に近い宿や、ラバー・ワッタ通りのゲストハウスが紹介されている。宿でヤーラのツアーを頼めるという紹介も多い。"
+      }
+    ]
+  },
+  "rental": null,
+  "places": [
+    {
+      "id": "tissamaharama_yala",
+      "role": "main",
+      "access": "tour",
+      "nameJa": "ヤーラ国立公園",
+      "nameEn": "Yala National Park",
+      "latitude": 6.2798842,
+      "longitude": 81.4015115,
+      "coordinateNoteJa": "OSM の node 3285601812（パラトゥパナにある Yala National Park の案内所）。ツアーの行き先を示す点で、園内の見どころの点ではない。",
+      "descriptionJa": "スリランカ南東の海沿いの国立公園。1900年に保護区、1938年に国立公園になった。ゾウやヒョウなど44種の哺乳類がすみ、ジープで回る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ヤーラ国立公園を巡る",
+        "activityMinutes": 480,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 3285601812（Yala National Park）",
+          "url": "https://www.openstreetmap.org/node/3285601812",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 3285601812 は、パラトゥパナにある「Yala National Park」の案内所（information office）。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yala National Park",
+          "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "スリランカ南東のインド洋に面した国立公園で、広さ約979km²。1900年に野生生物の保護区、1938年3月1日に国立公園になった。ゾウ・ヒョウなど44種の哺乳類がすみ、ヒョウの密度は世界でも高い所の一つ。"
+        },
+        {
+          "publisher": "Centre for a Smart Future（CSF）",
+          "title": "Getting the Price Right: Rationalizing Park Entry Fees and the Case of Yala National Park（2025年3月）",
+          "url": "https://csf-asia.org/wp-content/uploads/2025/03/CSF-Report-GettingthePriceRight_20250312.pdf",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "2022年の官報 2292/11 による国立公園の入園料の表（2025年1月時点）。ヤーラは第1区分で、外国人（南アジアの国以外）の大人の日中の入園料は、観光の時期25ドル、通常の時期20ドル。地元の大人は観光の時期 Rs 150。ほかに外国人の乗る車1台ごとのサービス料10ドルと、ジープの車両料 Rs 300 がかかる。日中の入園は朝6時から夕方6時。"
+        },
+        {
+          "publisher": "Yala Wildlife（サファリ会社）",
+          "title": "Yala National Park Tickets",
+          "url": "https://yalawildlife.com/yala-national-park-tickets",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "サファリ会社の入園料の計算ページ。外国人の大人は25ドル。貸し切りジープで入るときは、運転手兼ガイドの分の地元の大人1人とジープ1台を必ず入れる。サービス料（外国人がいれば10ドル）とジープの料金 Rs 300 を足し、合計に18%の付加価値税がかかる。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Yala National Park",
+          "url": "https://en.wikivoyage.org/wiki/Yala_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、ティッサの多くの宿がツアーを手配し、多くは5:00か14:30に出る（半日か1日かによる）。以前はカタラガマ側からも入れたが、その入口は今は閉じている。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ヤーラ国立公園の時間と入園料（ゲーム用の値）",
+          "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。ツアーは9:00に宿を出て、9:45ごろゲートを入る。公園は18:00に閉まるので、480分回って17:45に出る。始められる時間は9:00〜10:00とした。入園料（外国人の大人1人25ドル）はツアーの代金に入れたので、ここでは0。2人分の入園許可は、外国人の大人25ドル×2とサービス料10ドルで60ドル（Rs 333/ドルで Rs 19,980）、ジープ Rs 300、運転手の地元の大人 Rs 150 を足して Rs 20,430。18%の付加価値税を足して Rs 24,107。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1065,
+        "altJa": "森の中の赤土の道を、屋根つきのサファリ・ジープが何台も列になって進む。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4592×3056px）の縮小版をもとに、1600×1065px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ヤーラ国立公園 ／ サファリのジープ"
+      },
+      "observations": [
+        {
+          "titleJa": "赤土の道に並ぶジープ",
+          "descriptionJa": "赤い土の道を、屋根つきのジープが何台も列になって進む。荷台の座席に乗った人が後ろ向きに小さく写る。貸し切りのジープでは、運転手兼ガイドの分の入園許可も一緒に買う。",
+          "region": {
+            "x": 0.24,
+            "y": 0.5,
+            "width": 0.35,
+            "height": 0.45
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Safari_-_Yala_NP.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Yala Wildlife（サファリ会社）",
+              "title": "Yala National Park Tickets",
+              "url": "https://yalawildlife.com/yala-national-park-tickets",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "貸し切りジープで入るときは、運転手兼ガイドの分の地元の大人1人とジープ1台を、入園許可の計算に必ず入れる。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "手前の大きなジープから奥のジープまで、道の上に並ぶ車の列。"
+        },
+        {
+          "titleJa": "道の両側の茂み",
+          "descriptionJa": "道の両側には、背の低い木と茂みが切れ目なく続き、見通しは道の先にしかきかない。公園には、雨季の森・乾いた森・とげのある木の森・草地・湿地・砂浜など、いろいろな環境がある。",
+          "region": {
+            "x": 0.62,
+            "y": 0.15,
+            "width": 0.36,
+            "height": 0.55
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Safari_-_Yala_NP.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Yala National Park",
+              "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "公園には、湿ったモンスーン林、乾いたモンスーン林、半落葉樹林、とげのある木の森、草地、沼地、海辺の湿地、砂浜など、いろいろな環境がある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右半分の、道の右側に茂る木々。"
+        },
+        {
+          "titleJa": "道ばたの水たまり",
+          "descriptionJa": "道の左の端に、雨水のたまった水たまりが光る。この辺りは乾いた気候で、雨は主に北東のモンスーンの時期に降る。",
+          "region": {
+            "x": 0.14,
+            "y": 0.74,
+            "width": 0.1,
+            "height": 0.16
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Safari_-_Yala_NP.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Yala National Park",
+              "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "公園は乾いた半乾燥の気候の地域にあり、雨は主に北東モンスーンの時期に降る。年の雨量は500〜775mm。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "左下の道の端の、空を映して白く光る水面。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_dagoba",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ティッサマハーラーマ大塔",
+      "nameEn": "Tissamaharama Dagoba (Tissamaharama Raja Maha Vihara)",
+      "latitude": 6.2797756,
+      "longitude": 81.2914823,
+      "coordinateNoteJa": "OSM の way 276217774（Tissamaharama Raja Maha Viharaya。仏塔の輪郭）の中心。境内の入口ではない。",
+      "descriptionJa": "ティッサマハーラーマ寺院の大きな仏塔。高さ156フィート（約48m）、周り550フィートで、南部でいちばん大きい。年代記では紀元前2世紀にカワン・ティッサ王が建てた。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1200
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ティッサマハーラーマ大塔を訪ねる",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 276217774（Tissamaharama Raja Maha Viharaya）",
+          "url": "https://www.openstreetmap.org/way/276217774",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 276217774 は「Tissamaharama Raja Maha Viharaya」の名で描かれた仏塔の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama Raja Maha Vihara",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "寺の仏塔は高さ156フィート、周り550フィートで、南部でいちばん大きい。年代記『マハーワンサ』では、寺は紀元前2世紀にルフナのカワン・ティッサ王（紀元前186〜161年）が建てた。仏塔は花崗岩の四角い台の上にれんがで建てられている。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ティッサマハーラーマ大塔の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "入場料と開門時間の公式の記載は見つからなかった（2026-12-08）。今も使われている寺なので、ゲームでは無料、9:00〜20:00に訪ねられ、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "手前の田畑と木々の向こうに、白い大きな仏塔がそびえる。右に電波塔が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（2592×1944px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ティッサマハーラーマ ／ ティッサマハーラーマ大塔"
+      },
+      "observations": [
+        {
+          "titleJa": "円すい形の尖塔",
+          "descriptionJa": "丸い本体の上に、白い円すい形の尖塔が立ち、先に小さな飾りがのる。尖塔は1900年に仕上がり、同じ年に先端の飾りが据えられた。飾りにはボヘミアから取り寄せた赤い宝石が入っている。",
+          "region": {
+            "x": 0.44,
+            "y": 0.12,
+            "width": 0.16,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Tissamaharama_Dagoba,_0648.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Tissamaharama Raja Maha Vihara",
+              "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "1900年に仏塔の尖塔（コト・ケレッラ）が仕上がり、同じ年のポソン・ポーヤの日に先端の飾り（チューダ・マーニキャ）が据えられた。飾りには、ボヘミアから取り寄せた赤い宝石が入っている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "塔のいちばん上の、白い円すい形の部分と先の飾り。"
+        },
+        {
+          "titleJa": "浮き彫りのある四角い台",
+          "descriptionJa": "丸い本体と尖塔の間に四角い台があり、側面に丸い花のような浮き彫りが並ぶ。この四角い部分（ハタラス・コトゥワ）の修復は1878年に終わり、そこに聖遺物が納められた。",
+          "region": {
+            "x": 0.41,
+            "y": 0.38,
+            "width": 0.22,
+            "height": 0.08
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Tissamaharama_Dagoba,_0648.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Tissamaharama Raja Maha Vihara",
+              "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "1858年に始まった修復で、1878年までに仏塔の四角い部分（ハタラス・コトゥワ）の修復が終わり、聖遺物が納められた。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "尖塔の下の、浮き彫りの模様が並ぶ四角い段。"
+        },
+        {
+          "titleJa": "白い丸屋根の横の線",
+          "descriptionJa": "大きな半球の本体は白く塗られ、横の線が何本も見える。表面には黒ずんだしみもある。1990年に半球のまわりに縦のひびが入り、鋼のケーブルを周りに巻いて締めた。",
+          "region": {
+            "x": 0.31,
+            "y": 0.45,
+            "width": 0.42,
+            "height": 0.3
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Tissamaharama_Dagoba,_0648.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Tissamaharama Raja Maha Vihara",
+              "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "半球の部分（ガルバヤ）は高さ86フィート。1990年に半球のまわりに縦のひびが何本も入り、考古局などが、亜鉛めっきの鋼のケーブルを周りに巻いてひびが広がるのを防いだ。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "木々の上に見える半球の白い面と、そこを横に走る細い線。線がケーブルかどうかは写真からは断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_kataragama",
+      "role": "main",
+      "access": "map",
+      "nameJa": "カタラガマ神殿",
+      "nameEn": "Kataragama Temple (Ruhunu Maha Kataragama Devalaya)",
+      "latitude": 6.4184571,
+      "longitude": 81.3336512,
+      "coordinateNoteJa": "OSM の node 1727709359（ルフヌ・マハー・カタラガマ神殿。シンハラ語の名）。境内の本殿の辺り。ティッサから北東へ車の道のり約18km。",
+      "descriptionJa": "カタラガマの神（ヒンドゥー教ではムルガン）をまつる神殿の集まり。仏教徒・ヒンドゥー教徒・ムスリム・ヴェッダの人々がともに敬う、数少ない聖地。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1200
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "カタラガマ神殿を訪ねる",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 1727709359（රුහුණු මහා කතරගම දේවාලය）",
+          "url": "https://www.openstreetmap.org/node/1727709359",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 1727709359 は、カタラガマのピタ・ヴィーディヤにある礼拝所「රුහුණු මහා කතරගම දේවාලය（ルフヌ・マハー・カタラガマ神殿）」。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kataragama temple",
+          "url": "https://en.wikipedia.org/wiki/Kataragama_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "仏教の守り神カタラガマ・デヴィヨと、ヒンドゥー教の軍神ムルガンをまつる神殿の集まり。仏教徒・ヒンドゥー教徒・ムスリム・ヴェッダの人々が敬う、スリランカでも数少ない聖地。本殿（マハー・デーワーレ）には神の像がなく、神の力を表す図（ヤントラ）を幕の奥に置いている。"
+        },
+        {
+          "publisher": "lankawebsites.com（旅行案内サイト）",
+          "title": "Ruhunu Maha Kataragama Dewalaya",
+          "url": "https://lankawebsites.com/travel/nature/ruhunu-maha-kataragama-dewalaya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内サイトでは、入場は無料。プージャ（礼拝）は毎日4:30・10:30・18:30（土曜は4:30がない）で、ほかの時間も入れる。肩とひざを隠し、お堂の前で靴を脱ぐ。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "カタラガマ神殿の時間と料金（ゲーム用の値）",
+          "url": "https://lankawebsites.com/travel/nature/ruhunu-maha-kataragama-dewalaya",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "入場は無料（旅行案内サイト。公式の料金表は見つからなかった）。ゲームでは9:00〜20:00に始められ、60分いるとした。夕方のプージャ（18:30）に合わせて行ける。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "砂の境内に、オレンジ色の花飾りを下げたお堂が建つ。手前に真ちゅうの灯明台、右に大きな鐘。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+        "licenseName": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditJa": "写真：Ghostface Buddha／Wikimedia Commons／CC BY-SA 2.0",
+        "modificationJa": "Wikimedia Commons の原本（3264×2448px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "カタラガマ ／ カタラガマ神殿"
+      },
+      "observations": [
+        {
+          "titleJa": "花飾りの下の扉",
+          "descriptionJa": "お堂の前の軒にオレンジ色の花飾りが並び、柵の奥に黒っぽい扉が見える。本殿には神の像がなく、神の力を表す図（ヤントラ）を幕の奥に置いている。",
+          "region": {
+            "x": 0.43,
+            "y": 0.6,
+            "width": 0.37,
+            "height": 0.26
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kataragama_Maha_Devale.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Kataragama temple",
+              "url": "https://en.wikipedia.org/wiki/Kataragama_temple",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "いちばん大事なお堂マハー・デーワーレにはカタラガマの神の像がなく、神の力を表す図（ヤントラ）を置いている。ヤントラは、ムルガンと2人の妻を描いた幕の奥にある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "中央のお堂の、花飾りの下の柵と黒い扉。"
+        },
+        {
+          "titleJa": "像のない白い壁",
+          "descriptionJa": "お堂の白い壁には赤い花の絵があるだけで、神の像の飾りはない。境内のお堂はほとんどが飾りのない小さな四角い建物で、ほかのヒンドゥー教の寺と違う。",
+          "region": {
+            "x": 0.79,
+            "y": 0.6,
+            "width": 0.15,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kataragama_Maha_Devale.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Kataragama temple",
+              "url": "https://en.wikipedia.org/wiki/Kataragama_temple",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "境内のお堂はほとんどが飾りのない小さな四角い建物で、外に神の像の飾りがない。スリランカやインドのほかのヒンドゥー教の寺と違う。人々が元の形に手を加えたがらないので、建てたときのまま残されている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "お堂の右側の白い壁と、そこに描かれた赤い花。"
+        },
+        {
+          "titleJa": "真ちゅうの灯明台",
+          "descriptionJa": "お堂の前に、皿をいくつも重ねた細長い真ちゅうの灯明台が立つ。左の手前にも同じ形の灯明台がある。",
+          "region": {
+            "x": 0.86,
+            "y": 0.64,
+            "width": 0.07,
+            "height": 0.26
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kataragama_Maha_Devale.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "右の黄色い柱の前に立つ、金色の灯明台。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_kirinda",
+      "role": "main",
+      "access": "map",
+      "nameJa": "キリンダ寺院",
+      "nameEn": "Kirinda Raja Maha Viharaya",
+      "latitude": 6.2138895,
+      "longitude": 81.3348047,
+      "coordinateNoteJa": "OSM の node 1727709341（Kirinda Viharaya）。海辺の岩の上の寺。ティッサから南東へ車の道のり約12km。",
+      "descriptionJa": "海辺の岩の上に建つ寺。王女ヴィハーラマハーデーヴィーが舟で流れ着いた所という言い伝えがある。今の建物は新しいが、1世紀ごろの岩の碑文が残る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1080
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "キリンダ寺院の岩に登る",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 1727709341（Kirinda Viharaya）",
+          "url": "https://www.openstreetmap.org/node/1727709341",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 1727709341 は、ティッサ〜キリンダの道沿いの礼拝所「Kirinda Viharaya」。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、ケラニヤの王ケラニ・ティッサが償いのため、娘を金の舟に乗せて海に流した。舟はキリンダの近くのドーウェラという浜に着き、ルフナのカワン・ティッサ王が王女を妃にして、ヴィハーラマハーデーヴィーと名づけた。岩の上の仏塔は、無事に着いたお礼に建てたものとされる。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "寺の今の建物はすべて新しい。境内の2つの岩の碑文は1世紀のものとされ、主な碑文には、副王ナーカ（ナーガ）が仏に帰依したと刻まれている。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キリンダ寺院の時間と料金（ゲーム用の値）",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "入場料と開門時間の記載は見つからなかった（2026-12-08）。寺なので、ゲームでは無料、9:00〜18:00に訪ねられ、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "青い空の下、茶色い大きな岩の上に白い仏塔が建ち、参拝の人が小さく立つ。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Sarala Gamage／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（5524×3683px）の縮小版をもとに、1600×1067px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キリンダ ／ キリンダ寺院"
+      },
+      "observations": [
+        {
+          "titleJa": "岩の上の白い仏塔",
+          "descriptionJa": "大きな岩のいちばん高い所に、白い仏塔が建ち、まわりを手すりが囲む。言い伝えでは、王女が無事に流れ着いたお礼に建てた塔とされる。",
+          "region": {
+            "x": 0.3,
+            "y": 0.52,
+            "width": 0.14,
+            "height": 0.29
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kirinda_temple_.Srilanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "AmazingLanka.com",
+              "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+              "url": "https://amazinglanka.com/wp/kirinda/",
+              "checkedAt": "2026-12-08",
+              "claimType": "legend",
+              "claimJa": "岩の上の仏塔は、王女ヴィハーラマハーデーヴィーが無事にこの海岸に着いたお礼に建てたものとされる。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の左寄りの、岩の上の白い仏塔と細い尖塔。"
+        },
+        {
+          "titleJa": "なだらかな花崗岩の岩",
+          "descriptionJa": "仏塔の下は、なだらかに盛り上がった茶色い大きな岩で、人が歩いて登っている。境内の岩には1世紀ごろの碑文が2つあり、主な碑文は東を向いた花崗岩の面に刻まれている。",
+          "region": {
+            "x": 0.1,
+            "y": 0.8,
+            "width": 0.55,
+            "height": 0.2
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kirinda_temple_.Srilanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "AmazingLanka.com",
+              "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+              "url": "https://amazinglanka.com/wp/kirinda/",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "寺の今の建物はすべて新しいが、境内の2つの岩の碑文は1世紀のものとされる。主な碑文は、東を向いた花崗岩の面に刻まれている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "仏塔の下の、茶色い岩の盛り上がり。写真では碑文そのものは見えない。"
+        },
+        {
+          "titleJa": "岩の向こうの海",
+          "descriptionJa": "右下には丸い岩がいくつも重なり、その向こうの端に、海と白い波打ち際が少し見える。言い伝えでは、王女の舟はキリンダの近くのドーウェラという浜に着いた。",
+          "region": {
+            "x": 0.65,
+            "y": 0.86,
+            "width": 0.35,
+            "height": 0.14
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "Kirinda_temple_.Srilanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "AmazingLanka.com",
+              "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+              "url": "https://amazinglanka.com/wp/kirinda/",
+              "checkedAt": "2026-12-08",
+              "claimType": "legend",
+              "claimJa": "言い伝えでは、ケラニヤの王が娘を舟に乗せて海に流し、舟はキリンダの近くのドーウェラという所の浜に着いた。漁師が見つけて、ルフナの王に知らせた。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "右下の重なった丸い岩と、右端に細く見える青い海と白い浜。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_tissa_wewa",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ティッサ湖",
+      "nameEn": "Tissa Wewa",
+      "latitude": 6.2891387,
+      "longitude": 81.2923054,
+      "coordinateNoteJa": "OSM の way 1498515709（ティッサ〜カタラガマの道）の Nominatim の中心点。湖の東側の土手の上の道。湖の中心ではない。",
+      "descriptionJa": "町の北にある大きなため池。紀元前3世紀に作られたと考えられ、1871年に直された。土手の上をカタラガマへの道が通る。",
+      "event": {
+        "titleJa": "ティッサ湖の土手で夕日を見る",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 1498515709（Tissa-Kataragama Road）",
+          "url": "https://www.openstreetmap.org/way/1498515709",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 1498515709 は、ティッサの町の北を通る「Tissa-Kataragama Road」の一区間。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissa Wewa (Tissamaharama)",
+          "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ティッサ・ウェワはティッサマハーラーマのため池（貯水池）。紀元前3世紀に作られたと考えられ、1871年に直された。南の岸の土手の上をティッサ〜カタラガマの道（B464）が通る。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ティッサ湖の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "湖の土手の道なので、ゲームでは時間の決まりも料金もなく、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 900,
+        "altJa": "静かな湖の水の中に、枝を大きく広げた木が立ち、水面に姿が映る。遠くに低い山。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thissa_Lake_තිසා_වැව,_Thissamaharama,_Southern_Province,_Sri_Lanka.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Yashaswin Dineth Bamunusingha／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（6000×3374px）の縮小版をもとに、1600×900px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ティッサマハーラーマ ／ ティッサ湖"
+      },
+      "destination": {
+        "nameJa": "ティッサ湖の土手",
+        "descriptionJa": "ティッサマハーラーマの町の北にある古いため池。土手の道沿いに、イギリス人が日陰のために植えた古いレインツリーが並ぶ。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissa Wewa (Tissamaharama)",
+          "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "紀元前3世紀に、ルフナのマハーナーガ王か、その後のヤタラ・ティッサ王が、田に水を引き、町に水を送るために作ったと考えられている。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissa Wewa (Tissamaharama)",
+          "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "南の土手の上の道には、イギリス人が日陰のために植えた古いレインツリー（Indian rain tree）が並ぶ。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Tissamaharama",
+          "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "湖のまわりの細い道は田畑や家の間を通る。岸では竿で魚を釣る人がいて、その魚を揚げて売る人もいる。ワニがいるので水には入らない。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_yatala",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ヤタラ仏塔",
+      "nameEn": "Yatala Vehera",
+      "latitude": 6.2857004,
+      "longitude": 81.2759325,
+      "coordinateNoteJa": "OSM の way 403566522（Yatala Vehera。礼拝所の輪郭）の中心。仏塔の辺り。",
+      "descriptionJa": "デバラウェワにある紀元前3世紀の古い仏塔。花崗岩の台の上に建ち、ゾウの頭を刻んだ壁と堀に囲まれる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1080
+        }
+      ],
+      "event": {
+        "titleJa": "ヤタラ仏塔のゾウの壁を見て歩く",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 403566522（Yatala Vehera）",
+          "url": "https://www.openstreetmap.org/way/403566522",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 403566522 は、デバラウェワの礼拝所「Yatala Vehera」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yatala Vehera",
+          "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ヤタラ・ヴェヘラは、ティッサマハーラーマのデバラウェワにある紀元前3世紀の仏塔。花崗岩の平たい石の台の上に建ち、ゾウの頭を刻んだ壁・堀・大きなムーンストーンがある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ヤタラ仏塔の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "入場料と開門時間の記載は見つからなかった（2026-12-08）。ゲームでは無料、9:00〜18:00に訪ねられ、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "道ばたの木々の間に、灰色がかった丸い仏塔が建つ。塔の下を低いれんがの壁が囲む。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tissamaharama_dagoba.jpg",
+        "licenseName": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creditJa": "写真：Krankman／Wikimedia Commons／CC BY 3.0",
+        "modificationJa": "Wikimedia Commons の原本（2560×1920px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ティッサマハーラーマ ／ ヤタラ仏塔"
+      },
+      "destination": {
+        "nameJa": "ヤタラ仏塔",
+        "descriptionJa": "ティッサマハーラーマのデバラウェワにある古い仏塔。ゾウの頭を並べた壁と大きなムーンストーンがある。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yatala Vehera",
+          "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "ルフナのヤタラ・ティッサ王が、自分の生まれた場所を記念して建てたと信じられている。父のマハーナーガ王が息子の誕生を記念して建てたという説もある。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yatala Vehera",
+          "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "修復は1883年に始まり、終わるまで100年以上かかった。修復した塔には、造りの時代の違いを見られる小さな開口が残してある。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_kiri_vehera",
+      "role": "date",
+      "access": "map",
+      "nameJa": "キリ・ヴェヘラ",
+      "nameEn": "Kiri Vehera",
+      "latitude": 6.4239927,
+      "longitude": 81.3323629,
+      "coordinateNoteJa": "OSM の way 317502746（Kataragama Kiri Vehera。礼拝所の輪郭）の中心。カタラガマ神殿の本殿の北約600m。",
+      "descriptionJa": "カタラガマの聖地の北にある白い仏塔。高さ95フィート（約29m）で、スリランカの仏教の16の聖地の一つに数えられる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1200
+        }
+      ],
+      "event": {
+        "titleJa": "キリ・ヴェヘラまで並木道を歩く",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 317502746（Kataragama Kiri Vehera）",
+          "url": "https://www.openstreetmap.org/way/317502746",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 317502746 は、カタラガマの礼拝所「Kataragama Kiri Vehera」の輪郭。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kiri Vehera",
+          "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "キリ・ヴェヘラはカタラガマの古い仏塔で、高さ95フィート、周り280フィート。スリランカの仏教の16の聖地（ソロスマスターナ）の一つで、ルフヌ・マハー・カタラガマ神殿の北800mにある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キリ・ヴェヘラの時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "入場料と開門時間の記載は見つからなかった（2026-12-08）。ゲームでは無料、カタラガマ神殿と同じく9:00〜20:00に訪ねられ、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1071,
+        "altJa": "並木の間をまっすぐな砂の参道がのび、仏旗の色の飾りの門がいくつも続く。奥に白い仏塔が小さく見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kataragama_path_towards_Kiri_Vehera.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Adbar／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の原本（3872×2592px）の縮小版をもとに、1600×1071px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "カタラガマ ／ キリ・ヴェヘラへの参道"
+      },
+      "destination": {
+        "nameJa": "キリ・ヴェヘラ",
+        "descriptionJa": "カタラガマ神殿の北にある白い仏塔。仏教の16の聖地の一つで、神殿から並木の参道が続く。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kiri Vehera",
+          "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "紀元前3世紀ごろのものとされ、デーワーナンピヤ・ティッサ王の弟で、この地方を治めたマハーナーガ王が建てたと信じられている。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kiri Vehera",
+          "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "2世紀の碑文が2つ見つかっている。その1つでは、この仏塔は「カジャラガマの大寺のマンガラ大塔」の名で書かれている。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_menik_ganga",
+      "role": "date",
+      "access": "map",
+      "nameJa": "メニック川",
+      "nameEn": "Menik Ganga",
+      "latitude": 6.4157578,
+      "longitude": 81.3344526,
+      "coordinateNoteJa": "OSM の way 162538235（歩行者の細い橋）の中ほど。Nominatim の逆引き（自然の層）でこの点にいちばん近い川はメニック川（way 817350138）。カタラガマ神殿の本殿の南約300m。",
+      "descriptionJa": "カタラガマの聖地のそばを流れる川。名前はシンハラ語で「宝石の川」の意味。長さ約114kmで、スリランカで13番目に長い。",
+      "event": {
+        "titleJa": "メニック川のほとりで足を水につける",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 162538235（Verry Narrow Pedestrian Bridge）",
+          "url": "https://www.openstreetmap.org/way/162538235",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 162538235 は、カタラガマの「Verry Narrow Pedestrian Bridge」という名の歩行者の橋。Nominatim の逆引き（2026-12-08、自然の層）では、この橋の点にいちばん近い自然の物はメニック川（way 817350138）。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Menik Ganga",
+          "url": "https://en.wikipedia.org/wiki/Menik_Ganga",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "メニック川はスリランカで13番目に長い川で、長さ約114km。ガンガはシンハラ語で川、メニックは宝石の意味。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "メニック川の時間と料金（ゲーム用の値）",
+          "url": "https://en.wikipedia.org/wiki/Menik_Ganga",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "川のほとりなので、ゲームでは時間の決まりも料金もなく、45分いるとした。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "木々の間からさす光の下、浅い川の水が白く波立って流れる。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Menik_Ganga_Kataragama_sun_rise.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：SVeezh／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4032×3024px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "カタラガマ ／ メニック川"
+      },
+      "destination": {
+        "nameJa": "メニック川のほとり",
+        "descriptionJa": "カタラガマ神殿の南を流れる川。橋を渡って聖地へ向かう。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Menik Ganga",
+          "url": "https://en.wikipedia.org/wiki/Menik_Ganga",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "名前の意味は「宝石の川」（ガンガは川、メニックは宝石）。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yala National Park",
+          "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "メニック川はヤーラ国立公園の西を流れ、乾いた季節に動物の大事な水場になる。川沿いでは宝石の採掘もされている。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_weerawila_wewa",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ウィーラウィラ湖",
+      "nameEn": "Weerawila Wewa",
+      "latitude": 6.2647952,
+      "longitude": 81.2395791,
+      "coordinateNoteJa": "OSM の way 366975787（ウィーラウィラの村の細い道）の、湖の南の岸に近い点（Nominatim の逆引き）。湖（way 635888244）の南の端から約100m。宿から西へ約5km。",
+      "descriptionJa": "ティッサマハーラーマの西、ウィーラウィラの村にある大きな貯水池。ティッサのまわりの主な5つの湖の一つ。",
+      "event": {
+        "titleJa": "ウィーラウィラ湖のほとりで遠くの山を眺める",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 635888244（Weerawila Wewa）",
+          "url": "https://www.openstreetmap.org/way/635888244",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の way 635888244 は、ウィーラウィラの貯水池（water=reservoir）「Weerawila Wewa」。南北約4km、東西約3.5kmの範囲に広がる。"
+        },
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "way 366975787（Weerawila の細い道）",
+          "url": "https://www.openstreetmap.org/way/366975787",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "Nominatim の逆引き（2026-12-08）で、湖の南の岸の近く（6.2650, 81.2400）にいちばん近い道は way 366975787（ウィーラウィラの村の細い道）。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ティッサマハーラーマの近くの主な5つの湖は、ティッサ湖・ヨーダ湖・ウィーラウィラ湖・パンネガムワ湖・デバラウェワ湖。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ウィーラウィラ湖の時間と料金（ゲーム用の値）",
+          "url": "https://www.openstreetmap.org/way/635888244",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "湖のほとりなので、ゲームでは時間の決まりも料金もなく、45分いるとした。デートの候補のヨーダ湖とデバラウェワに使える写真がなかったので、同じ「5つの湖」の一つで写真のあるこの湖にした（まとめ役の確認が要る）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1183,
+        "altJa": "青空と白い雲が静かな湖の水面に映り、向こう岸の森の上に低い山並みが並ぶ。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weerawila_Tank.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Chamara Rathnaweera／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（3949×2918px）の縮小版をもとに、1600×1183px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "ティッサマハーラーマ ／ ウィーラウィラ湖"
+      },
+      "destination": {
+        "nameJa": "ウィーラウィラ湖のほとり",
+        "descriptionJa": "ティッサの西の村にある大きな貯水池。水面の向こうに低い山並みが見える。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ウィーラウィラ湖は、ティッサマハーラーマの近くの主な5つの湖の一つ（ほかはティッサ湖・ヨーダ湖・パンネガムワ湖・デバラウェワ湖）。"
+        }
+      ]
+    },
+    {
+      "id": "tissamaharama_kirinda_beach",
+      "role": "date",
+      "access": "map",
+      "nameJa": "キリンダの浜",
+      "nameEn": "Kirinda Beach",
+      "latitude": 6.2172007,
+      "longitude": 81.3378188,
+      "coordinateNoteJa": "OSM の node 13718452127（natural=beach の Kirinde Beach）。キリンダ寺院の岩（node 1727709341）の北東約450m。",
+      "descriptionJa": "キリンダの村の海辺の浜。寺院の岩のそばにあり、王女ヴィハーラマハーデーヴィーが流れ着いたという言い伝えの地。",
+      "event": {
+        "titleJa": "キリンダの浜を歩く",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "OpenStreetMap（Nominatim で検索）",
+          "title": "node 13718452127（Kirinde Beach）",
+          "url": "https://www.openstreetmap.org/node/13718452127",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "OpenStreetMap の node 13718452127 は、キリンダの浜（natural=beach）「Kirinde Beach」。Nominatim の逆引き（2026-12-08、自然の層）で、キリンダ寺院の近くの点にいちばん近い自然の物もこの浜。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Viharamahadevi",
+          "url": "https://en.wikipedia.org/wiki/Viharamahadevi",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、ケラニヤの王の娘は「王の娘」と書いた舟で海に流され、ルフナのキリンダのドーウェラという所の岸に着いた。最初に舟を見つけた漁師が王に知らせた（『トゥーパワンサ』では、知らせたのは鳥）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キリンダの浜の時間と料金（ゲーム用の値）",
+          "url": "https://www.openstreetmap.org/node/13718452127",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "浜なので、ゲームでは時間の決まりも料金もなく、45分いるとした。デートの候補のサンダギリ仏塔・デバラウェワ・ヨーダ湖に使える写真がなかったので、本筋のキリンダ寺院のそばのこの浜にした（まとめ役の確認が要る）。泳げるかどうかは確かめていない。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "茶色い大きな岩の上から見た青い海。白い波が寄せ、右の奥へ砂浜と岩の海岸が続く。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirinda_Beach.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Medika92／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の原本（4032×3024px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キリンダ ／ キリンダの浜"
+      },
+      "destination": {
+        "nameJa": "キリンダの浜",
+        "descriptionJa": "キリンダ寺院の岩のそばの浜。王女が舟で流れ着いたという言い伝えがある。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Viharamahadevi",
+          "url": "https://en.wikipedia.org/wiki/Viharamahadevi",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "王女は、ドゥトゥガムヌ王の母になるヴィハーラマハーデーヴィー。言い伝えでは、ランカ寺の近くの岸に着いたので「ヴィハーラ（寺）」の名がついた。上陸した所には、マハーナーガ王子が置いた碑文があるという。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "研究者によれば、近くの大岩に刻まれた王家の紋（太陽と月）が、この出来事を記念し、上陸の場所を示している。一方で、上陸したのはキリンダではなく、東海岸のポットゥヴィルのムドゥ・マハー・ヴィハーラだと考える研究者もいる。"
+        }
+      ]
+    }
+  ],
+  "tour": {
+    "id": "lk_tissamaharama_tour_yala",
+    "titleJa": "ヤーラ国立公園 1日ジープ・サファリ",
+    "summaryJa": "運転手兼ガイドつきの貸し切りジープで、宿から公園へ行き、夕方まで園内を回って宿に戻る。2人分の入園許可とジープ1日分を含む。",
+    "steps": [
+      {
+        "id": "out",
+        "kind": "leg",
+        "labelJa": "ジープでヤーラ国立公園のゲートへ",
+        "toPlaceId": "tissamaharama_yala",
+        "minutes": 45,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "サファリのジープで移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "FOSSGIS e.V.（routing.openstreetmap.de）／地図 © OpenStreetMap contributors（ODbL）",
+            "title": "車の経路計算 routed-car（ティッサの宿の点〜パラトゥパナの案内所）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/81.2892814,6.2770724;81.4015115,6.2798842?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2026-12-08に計算した値。宿の点からパラトゥパナの案内所まで道のり15.9km、25分。"
+          },
+          {
+            "publisher": "Yala Wildlife（サファリ会社）",
+            "title": "Yala Safari Price 2027 for Foreigners",
+            "url": "https://yalawildlife.com/blog/yala-safari-price-2027-foreigners",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "サファリ会社の記事。入園許可を前もって予約すると、朝のゲートの窓口に並ぶ45分を省いて、6:00の開門とともに入れる。ブロック1（ルフナ）はパラトゥパナのゲートから入る。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ゲートへの道の時間（ゲーム用の値）",
+            "url": "https://yalawildlife.com/blog/yala-safari-price-2027-foreigners",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "車で25分に、ゲートの窓口で入園許可を買って並ぶ時間を足し、45分とした。"
+          }
+        ]
+      },
+      {
+        "id": "visit",
+        "kind": "event",
+        "eventId": "lk_tissamaharama_main_yala"
+      },
+      {
+        "id": "back",
+        "kind": "leg",
+        "labelJa": "ジープで宿へ",
+        "toPlaceId": "tissamaharama_hotel",
+        "minutes": 45,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "サファリのジープで移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "宿へ戻る時間（ゲーム用の値）",
+            "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "17:45に園内のゲートへ向かって出て、車で25分に園内からゲートまでの分を足し、45分とした。宿に着くのは18:30ごろ。"
+          }
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "id": "hotel_desk",
+        "channel": "desk",
+        "sellerJa": "ホテルのフロント",
+        "summaryJa": "宿が地元のサファリ・ジープを1日借りる。2人と運転手の入園許可はゲートで払い、代金に含む。",
+        "placeIds": [
+          "tissamaharama_hotel"
+        ],
+        "price": 60500,
+        "sources": [
+          {
+            "publisher": "Centre for a Smart Future（CSF）",
+            "title": "Getting the Price Right: Rationalizing Park Entry Fees and the Case of Yala National Park（2025年3月）",
+            "url": "https://csf-asia.org/wp-content/uploads/2025/03/CSF-Report-GettingthePriceRight_20250312.pdf",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "2022年の官報 2292/11 による国立公園の入園料の表（2025年1月時点）。ヤーラは第1区分で、外国人（南アジアの国以外）の大人の日中の入園料は、観光の時期25ドル、通常の時期20ドル。地元の大人は観光の時期 Rs 150。ほかに外国人の乗る車1台ごとのサービス料10ドルと、ジープの車両料 Rs 300 がかかる。日中の入園は朝6時から夕方6時。"
+          },
+          {
+            "publisher": "Yala Wildlife（サファリ会社）",
+            "title": "Yala National Park Tickets",
+            "url": "https://yalawildlife.com/yala-national-park-tickets",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "サファリ会社の入園料の計算ページ。外国人の大人は25ドル。貸し切りジープで入るときは、運転手兼ガイドの分の地元の大人1人とジープ1台を必ず入れる。サービス料（外国人がいれば10ドル）とジープの料金 Rs 300 を足し、合計に18%の付加価値税がかかる。"
+          },
+          {
+            "publisher": "Yala Wildlife（サファリ会社）",
+            "title": "Yala Full Day Tour (12 Hours)",
+            "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "貸し切りジープ1日のサファリは1台109ドルから（入園料は別。入園券は1人46ドルで一緒に予約できる）。5:30ごろから18:00ごろまで園内を回り、昼はパタナンガラの浜で休む。ティッサ・キリンダ・パラトゥパナ・カタラガマの宿まで迎えに来る。ゲートはパラトゥパナかカタガムワ。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "宿のフロントで頼む1日サファリの料金（ゲーム用の値）",
+            "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2人分の入園許可は、外国人の大人25ドル×2とサービス料10ドルで60ドル（Rs 333/ドルで Rs 19,980）、ジープ Rs 300、運転手の地元の大人 Rs 150 を足して Rs 20,430。18%の付加価値税を足して Rs 24,107。ジープ1日の貸し切り109ドル（Rs 36,297）を足して Rs 60,404。Rs 100 単位で切り上げて Rs 60,500。宿の手数料と、運転手への心付けは考えていない。"
+          }
+        ]
+      },
+      {
+        "id": "web",
+        "channel": "web",
+        "sellerJa": "サファリ会社のサイト",
+        "summaryJa": "サファリ会社のサイトで、貸し切りジープ1日分と2人分の入園券を一緒に予約する。宿まで迎えに来る。",
+        "price": 67000,
+        "sources": [
+          {
+            "publisher": "Yala Wildlife（サファリ会社）",
+            "title": "Yala Full Day Tour (12 Hours)",
+            "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "貸し切りジープ1日のサファリは1台109ドルから（入園料は別。入園券は1人46ドルで一緒に予約できる）。5:30ごろから18:00ごろまで園内を回り、昼はパタナンガラの浜で休む。ティッサ・キリンダ・パラトゥパナ・カタラガマの宿まで迎えに来る。ゲートはパラトゥパナかカタガムワ。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "サイトで予約する1日サファリの料金（ゲーム用の値）",
+            "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ジープ1日109ドルと、入園券1人46ドル×2を足して201ドル。Rs 333/ドルで Rs 66,933、Rs 100 単位で切り上げて Rs 67,000。"
+          }
+        ]
+      }
+    ]
+  }
+}
