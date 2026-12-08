@@ -57,7 +57,6 @@ const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${laye
 
 /** The catalogs merged from layers, by file (CATALOG_RULES). A layer's file may leave out keys, so no top-level key is required. */
 export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.ZodType }> = {
-  "battles/catalog.json": { titleJa: "対決のカタログ", schema: content.battleCatalogSchema },
   "encounters/catalog.json": { titleJa: "品物のカタログ", schema: encounterCatalogSchema },
   "glossary/terms.json": { titleJa: "旅の図鑑の言葉", schema: glossaryCatalogSchema },
   "learning/local-words.json": { titleJa: "その国の言葉", schema: localWordsCatalogSchema },

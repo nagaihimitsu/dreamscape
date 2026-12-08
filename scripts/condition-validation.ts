@@ -17,7 +17,6 @@ export type ConditionContent = {
   /** `roundTripCityId`: the city of its round trip (行き来できる都市; 2026-11-29), whose records it may read as an earlier city's. */
   cities: readonly { id: string; roundTripCityId?: string }[];
   episodes: readonly { id: string; cityId: string; landmarkId: string | null }[];
-  battles: readonly { id: string; cityId?: string; landmarkId: string | null }[];
   /** `observation: false`: the landmark has no observation (its clues are found only where a scene gives them). */
   landmarks: readonly { id: string; cityId: string; observation?: boolean }[];
   /** The story file (`storyId`: the file's story ID) orders encounters of one priority; the options and repetition are read by the visit warnings. */
@@ -54,7 +53,7 @@ export type ConditionContent = {
 export type ConditionOwner = { label: string; cityId: string; conditions: { field: string; condition: Condition }[] };
 
 const KIND_LABELS: Record<LeafReference["kind"], string> = {
-  episode: "episode", city: "city", battle: "battle", landmark: "landmark", scene: "scene", date: "date", item: "item", mode: "transport mode",
+  episode: "episode", city: "city", landmark: "landmark", scene: "scene", date: "date", item: "item", mode: "transport mode",
   flag: "flag (progression/story.json)", person: "person (progression/story.json)", condition: "named condition (progression/story.json)",
   clue: "clue (tourism/catalog.json)", tour: "tour or its offer (tours/)", outfit: "outfit (shop/catalog.json)",
   post: "SNS post (cities/<city>/posts.ink)", comment: "SNS comment (cities/<city>/posts.ink)",
@@ -98,10 +97,6 @@ export function referenceCity(content: ConditionContent, reference: LeafReferenc
   switch (reference.kind) {
     case "episode": return content.episodes.find((item) => item.id === reference.id)?.cityId;
     case "city": return content.cities.some((item) => item.id === reference.id) ? reference.id : undefined;
-    case "battle": {
-      const battle = content.battles.find((item) => item.id === reference.id);
-      return battle?.cityId ?? content.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId;
-    }
     case "landmark": return content.landmarks.find((item) => item.id === reference.id)?.cityId;
     case "scene": return content.encounters.find((item) => item.id === reference.id)?.cityId;
     case "date": return content.dates.find((item) => item.id === reference.id)?.chapterId;
@@ -126,7 +121,6 @@ function exists(content: ConditionContent, reference: LeafReference): boolean {
   switch (reference.kind) {
     case "episode": return content.episodes.some((item) => item.id === reference.id);
     case "city": return content.cities.some((item) => item.id === reference.id);
-    case "battle": return content.battles.some((item) => item.id === reference.id);
     case "landmark": return content.landmarks.some((item) => item.id === reference.id);
     case "scene": return content.encounters.some((item) => item.id === reference.id);
     case "date": return content.dates.some((item) => item.id === reference.id);
@@ -279,7 +273,7 @@ type EntryRule = { sceneId: string; priority?: number | `after ${string}`; when?
 
 /**
  * An entry rule looked up while observing or before the landmark's main part whose `when` needs
- * its own landmark's episode or battle: those come only after the observation (the first visit),
+ * its own landmark's episode: it comes only after the observation (the first visit),
  * and then the map no longer leads to the landmark, so it is never offered (the Milan case).
  */
 function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
@@ -289,15 +283,13 @@ function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRul
     const own = requiredLeaves(rule.when).flatMap((leaf) => {
       if ("episodeCompleted" in leaf && content.episodes.find((item) => item.id === leaf.episodeCompleted)?.landmarkId === encounter.landmarkId)
         return [`episode ${leaf.episodeCompleted}`];
-      if ("battlePlayed" in leaf && content.battles.find((item) => item.id === leaf.battlePlayed)?.landmarkId === encounter.landmarkId)
-        return [`battle ${leaf.battlePlayed}`];
       return [];
     });
     const where = typeof rule.priority === "number" ? `before the main part of ${encounter.landmarkId}'s visit` : `while observing ${encounter.landmarkId}`;
     return own.length ? [{ kind: "never-offered", message: `Encounter never offered: ${encounter.id} is looked up only ${where}, ` +
       `but its entry rule's when needs ${own.join(" and ")} of that same landmark, which is played only after the observation ` +
       `(read another place's progress, or look it up later: after the visit's main part with a positive # priority:, ` +
-      `or at a later moment such as a trip (# at: trip) or the finale's after battle)` }] : [];
+      `or at a later moment such as a trip (# at: trip) or after the finale's quiz scene)` }] : [];
   });
 }
 
@@ -395,8 +387,8 @@ function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
 /**
  * Warnings of the encounters placed at a landmark's visit by their head tags (a `priority`):
  * - 「また今度」 leads to no later moment: the encounter can be ended with 「また今度」 (an option with
- *   deferCompletion), but the map leads to its landmark only once (one sightseeing episode or special
- *   battle there), so it is never met again;
+ *   deferCompletion), but the map leads to its landmark only once (one sightseeing episode there), so it
+ *   is never met again;
  * - two story files share a priority at one landmark's visit: they run in file-name order;
  * - an encounter repeated always (repeatable) without `# until:` at a landmark the map visits more than once: it is met at every visit.
  */
@@ -407,9 +399,8 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
     // A scene at a moment other than a visit (stage 4) has no landmark: the visit's warnings do not read it.
     return encounter?.landmarkId && rule.priority !== undefined ? [{ rule, encounter: { ...encounter, landmarkId: encounter.landmarkId }, priority: rule.priority }] : [];
   });
-  // Map events that visit the landmark: its sightseeing episodes and the special battles held there.
-  const visitsOf = (landmarkId: string) => content.episodes.filter((episode) => episode.landmarkId === landmarkId).length +
-    content.battles.filter((battle) => battle.landmarkId === landmarkId).length;
+  // Map events that visit the landmark: its sightseeing episodes.
+  const visitsOf = (landmarkId: string) => content.episodes.filter((episode) => episode.landmarkId === landmarkId).length;
   const later = placed.flatMap(({ encounter, priority }): ConditionWarning[] => {
     const deferred = encounter.options?.find((option) => option.deferCompletion);
     return deferred && visitsOf(encounter.landmarkId) <= 1 && !content.returningScenes?.has(encounter.id)

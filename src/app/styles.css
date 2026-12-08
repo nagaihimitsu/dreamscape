@@ -344,16 +344,10 @@ body {
   }
 }
 
-/* This stylesheet's things, named once (docs/14 「デザインの決まり」): an effect word's size larger than the steps, and
-   the colours of things of their own (the drawn canal's paper, the quiz partner's stage). */
+/* This stylesheet's things, named once (docs/14 「デザインの決まり」): the colours of things of their own (the drawn
+   canal's paper). */
 :root {
-  --battle-score-size: 55px;
   --canal-scene-ground: var(--ds-gray-5);
-  --battle-stage-light: var(--ds-gray-3);
-  --battle-stage-ground: var(--ds-gray-2);
-  --battle-stage-dark: var(--ds-gray-1);
-  --battle-stage-frame: color-mix(in srgb, var(--ds-gray-5) 16%, transparent);
-  --battle-stage-shade: color-mix(in srgb, var(--ds-gray-1) 32%, transparent);
 }
 
 /* The glass surfaces over a scene (--ds-glass-*; 2026-11-25 user decision: every screen in the one immersive look): free
@@ -1583,86 +1577,6 @@ img { -webkit-user-drag: none; }
   font-size: var(--ds-text-heading);
   margin: 0 var(--ds-space-2);
 }
-.battle-stage {
-  position: relative;
-  background: radial-gradient(
-    ellipse at 78% 46%,
-    var(--battle-stage-light) 0%,
-    var(--battle-stage-ground) 57%,
-    var(--battle-stage-dark) 100%
-  );
-  color: var(--ds-on-dark);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--ds-space-4);
-  padding: var(--ds-space-6) var(--ds-space-8) 0;
-  min-height: 230px;
-  overflow: hidden;
-}
-.battle-stage:before {
-  content: "";
-  position: absolute;
-  inset: var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--battle-stage-frame);
-  pointer-events: none;
-}
-.battle-enemy-info {
-  padding-bottom: var(--ds-space-6);
-  position: relative;
-  min-width: 0;
-  flex: 1;
-}
-.battle-stage .eyebrow {
-  color: var(--ds-on-dark-muted);
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-reading);
-}
-.battle-stage h2 {
-  font-size: var(--ds-text-heading);
-  line-height: var(--ds-leading-body);
-  letter-spacing: var(--ds-tracking-1);
-  margin: var(--ds-space-2) 0 var(--ds-space-3);
-  overflow-wrap: anywhere;
-}
-.enemy-title {
-  font-size: var(--ds-text-small);
-  color: var(--ds-on-dark-muted);
-  margin-top: var(--ds-space-4);
-  letter-spacing: var(--ds-tracking-2);
-}
-.enemy-detail {
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-reading);
-  color: var(--ds-on-dark-muted);
-  max-width: 265px;
-}
-.enemy-portrait {
-  width: 175px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 7px 10px var(--battle-stage-shade));
-  position: relative;
-}
-.battle-stage-compact {
-  min-height: 155px;
-  padding-top: var(--ds-space-4);
-}
-.battle-stage-compact .enemy-portrait {
-  width: 112px;
-}
-.battle-stage-compact h2 {
-  font-size: var(--ds-text-heading);
-  margin-bottom: 0;
-}
-.battle-stage-compact .enemy-title {
-  margin-top: var(--ds-space-2);
-}
-.battle-stage-compact .enemy-detail {
-  display: none;
-}
-.battle-stage-compact .battle-enemy-info {
-  padding-bottom: var(--ds-space-6);
-}
 .battle-paper {
   max-width: var(--ds-width);
 }
@@ -1675,58 +1589,12 @@ img { -webkit-user-drag: none; }
   color: var(--ds-ink);
   overflow-wrap: anywhere;
 }
-.battle-score {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ds-space-2);
-  margin: var(--ds-space-6) 0;
-  color: var(--ds-ink);
-}
-.battle-score strong {
-  font-family: var(--ds-font-sans);
-  font-size: var(--battle-score-size);
-  font-weight: var(--ds-weight-regular);
-  line-height: var(--ds-leading-tight);
-}
-.battle-score > span {
-  font-size: var(--ds-text-note);
-}
 .battle-screen .paused {
   padding-top: var(--ds-space-6);
 }
 .battle-screen .paused h2 {
   margin-bottom: var(--ds-space-4);
 }
-@media (max-width: 600px) {
-  .battle-stage {
-    padding: var(--ds-space-6) var(--ds-space-6) 0;
-    gap: var(--ds-space-2);
-    min-height: 200px;
-  }
-  .battle-stage h2 {
-    font-size: var(--ds-text-heading);
-  }
-  .enemy-portrait {
-    width: 125px;
-  }
-  .battle-enemy-info {
-    padding-bottom: var(--ds-space-6);
-  }
-  .battle-stage-compact {
-    padding-top: var(--ds-space-3);
-    min-height: 135px;
-  }
-  .battle-stage-compact h2 {
-    font-size: var(--ds-text-large);
-  }
-  .battle-stage-compact .enemy-portrait {
-    width: 95px;
-  }
-  .battle-stage-compact .battle-enemy-info {
-    padding-bottom: var(--ds-space-6);
-  }
-}
-
 @media (max-width: 480px) {
   .intro-art .canal-scene.compact {
     height: 120px;

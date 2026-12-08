@@ -258,7 +258,7 @@ export type FrameStaging = Pick<StoryFrame, "recall" | "recallKept" | "remembere
 
 /**
  * The parts of a frame that last from their line to the scene's end (`# bgm:`, `# weather:`, `# tint:`, `# ambience:`):
- * each frame of a scene starts with the frame's before it, and a battle keeps them over its calls (src/domain/battle.ts).
+ * each frame of a scene starts with the frame's before it (a scene's quiz call returns to the frame it stopped at).
  */
 export const STICKY_KEYS = ["bgm", "weather", "tint", "ambience"] as const;
 export type FrameSticky = Pick<StoryFrame, (typeof STICKY_KEYS)[number]>;
@@ -327,7 +327,7 @@ export function readStoryFrame(
   initialBackground = DEFAULT_BACKGROUND_ID,
   /** Say whether the line came from inside this knot (StoryStep.inKnot). */
   originKnot?: string,
-  /** The sticky parts of a fresh frame (no `previous`): a battle's `# bgm:`, `# weather:`… kept over its call (src/domain/battle.ts). */
+  /** The sticky parts of a fresh frame (no `previous`): `# bgm:`, `# weather:`… kept over a call. */
   initialSticky?: FrameSticky,
 ): StoryStep {
   const frame: StoryFrame = {

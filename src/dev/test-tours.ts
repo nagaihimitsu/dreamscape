@@ -1,7 +1,7 @@
 /**
  * Tests only: a tour of the sample journey's city (tour design stage 2a), installed into the shared catalogs and removed again.
  * The sample city 見本の街 (mihon) has the hotel scenes after waking that a booked tour waits for (unified design 2.3), so its
- * library (special battle C) or its clock tower (the main episode, with scenes around its visit) becomes a tour-only place here.
+ * library (special reasoning quiz C) or its clock tower (the main episode, with scenes around its visit) becomes a tour-only place here.
  */
 import { cityContents, episodes, tours, type Tour } from "../content";
 import { journeys } from "../content/journeys";
@@ -9,9 +9,9 @@ import { installTestCity } from "./test-cities";
 
 type Variant = { placeId: string; eventId: string; activityMinutes: number };
 const variants = {
-  /** Special battle C at the library: guide, observation, the reasoning battle. */
+  /** Special reasoning quiz C at the library: guide, observation, the reasoning quiz's scene. */
   library: { placeId: "mihon_library", eventId: "smp_mihon_special_c_library", activityMinutes: 40 },
-  /** The main episode at the clock tower: guide, observation, battle, and its scenes (an encounter after the battle). */
+  /** The main episode at the clock tower: guide, observation, the quiz's scene, and the scenes around it. */
   clock_tower: { placeId: "mihon_clock_tower", eventId: "smp_mihon_main_clock_tower", activityMinutes: 60 },
 } satisfies Record<string, Variant>;
 
@@ -62,7 +62,7 @@ export function installTourTestCity(options: { place?: keyof typeof variants; re
   const finale = episodes.find((item) => item.cityId === testTour.cityId && item.kind === "city_finale")!;
   const when = finale.when;
   if (options.required === false && when && "all" in when)
-    finale.when = { all: when.all.filter((leaf) => !("battlePlayed" in leaf) || !leaf.battlePlayed.startsWith(variant.eventId)) };
+    finale.when = { all: when.all.filter((leaf) => !("sceneDone" in leaf) || !leaf.sceneDone.startsWith(variant.eventId)) };
   const journey = journeys.find((item) => item.id === testTour.journeyId)!;
   const transition = journey.cityTransition;
   if (options.cityTransition) journey.cityTransition = options.cityTransition;

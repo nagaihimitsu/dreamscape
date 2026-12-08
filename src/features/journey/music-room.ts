@@ -35,7 +35,6 @@ export type SceneNames = {
   city: (cityId: string) => string;
   landmark: (landmarkId: string) => string;
   place: (cityId: string, placeId: string) => string;
-  battle: (battleId: string) => string;
   date: (dateId: string) => string;
   tour: (tourId: string) => string;
   /** A scene's title (`# title:`), for the scenes around it (`# at: scene`; docs/17 stage 2b). */
@@ -66,7 +65,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 
 /**
  * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a guide, a battle's or a date's title); another scene with a title on its own under
+ * is (a guide, a date's title); another scene with a title on its own under
  * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
  * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
@@ -75,7 +74,6 @@ export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId
   const main = scene.main;
   if (main) {
     const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
-      : "battle" in main ? names.battle(main.battle)
       : names.date(main.date);
     return { key: scene.id, labelJa };
   }
@@ -138,14 +136,13 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
- * them, the lines of the knots it calls included. A date's ID (RomanceScene), a battle's ID (BattleScreen), an inserted
+ * them, the lines of the knots it calls included. A date's ID (RomanceScene), an inserted
  * scene's ID (SceneScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId).
  */
 export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "story">): string {
   if (scene.kind === "scene") return scene.id;
   const main = scene.main;
   if (main && "date" in main) return main.date;
-  if (main && "battle" in main) return main.battle;
   const { storyId, knot } = scene.story;
   return knot ?? storyId;
 }

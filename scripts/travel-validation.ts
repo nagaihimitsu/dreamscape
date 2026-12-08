@@ -1,6 +1,6 @@
 import { isTourOnlyPlace, type TravelCatalog } from "../src/content/travel-schemas";
 import type { JourneyConfig } from "../src/content/journey-schemas";
-import type { BattleDefinition, DateDefinition } from "../src/content/schemas";
+import type { DateDefinition } from "../src/content/schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 
 /** Check the city's authored destinations against the existing game catalogs. */
@@ -10,7 +10,6 @@ export function validateTravelContent(
   cityId: string,
   journey: JourneyConfig,
   dates: DateDefinition[],
-  battles: BattleDefinition[],
   landmarkIds: readonly string[],
   destinationIds: readonly string[],
   backgrounds: Record<string, unknown>,
@@ -94,9 +93,8 @@ export function validateTravelContent(
       throw new Error(`Unknown or invalid main travel event: ${event.id}`);
     } else {
       const episode = journey.episodes.find((candidate) => candidate.id === event.id);
-      const battle = battles.find((candidate) => candidate.id === event.id);
       // The city finale deliberately has no landmark; its location is authored in the travel data.
-      const landmarkId = episode ? episode.landmarkId : battle?.landmarkId;
+      const landmarkId = episode?.landmarkId;
       if (landmarkId && !place.landmarkIds?.includes(landmarkId))
         throw new Error(`Travel landmark place mismatch: ${event.id}/${landmarkId}`);
     }

@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { battles, dates, episodes, getCityContent, getCityShop, getTour, landmarks } from "../content";
+import { dates, episodes, getCityContent, getCityShop, getTour, landmarks } from "../content";
 import { landmarkParts } from "../content/tourism-schemas";
 import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
@@ -47,13 +47,13 @@ import { registerOccasionHooks } from "./occasion-hooks";
 
 /** Whether one of the scene fields is open (the occasion itself waits for them). */
 const sceneRunning = (state: Readonly<GameState>) =>
-  !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene);
+  !!(state.activeDate || state.activeTourism || state.activeScene);
 
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 
 /**
  * The landmark whose visit a map event opens (an episode's, or a landmark's scene the map starts: a special quiz, docs/17 stage
- * 2c-2), a scene, the date it is or a finale's battle.
+ * 2c-2), a scene, the date it is or a finale's scene.
  */
 function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | undefined {
   const base = { eventId, ran: [], at: null, started: [] };
@@ -161,8 +161,7 @@ function sequence(occasion: Occasion): Step[] {
 
 /** The city of an occasion (its moments' scenes are of that city). */
 function occasionCity(occasion: Occasion): string | undefined {
-  return occasion.cityId ?? landmarks.find((item) => item.id === occasion.landmarkId)?.cityId ?? eventCity(occasion.eventId) ??
-    battles.find((item) => item.id === occasion.eventId)?.cityId ?? undefined;
+  return occasion.cityId ?? landmarks.find((item) => item.id === occasion.landmarkId)?.cityId ?? eventCity(occasion.eventId);
 }
 
 /** The moment of an occasion other than a visit (stage 4), for its scenes. */
@@ -333,7 +332,7 @@ export function closeOccasion(state: GameState): GameState {
 /** Leave the observation for good (its 「進む」 with no `after observe` scene waiting): the next part follows. */
 export function leaveObservation(state: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   const occasion = state.occasion;
-  if (!occasion || occasion.at !== "main:observe" || state.activeTourism?.phase !== "exploring" || state.activeBattle) return state;
+  if (!occasion || occasion.at !== "main:observe" || state.activeTourism?.phase !== "exploring") return state;
   return advanceOccasion({ ...state, revision: state.revision + 1, activeTourism: null, occasion: { ...occasion, at: "left:observe" } }, nextRoll);
 }
 

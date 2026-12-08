@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
+import { dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
 import { insertedScenes } from "../../../src/domain/scene";
 import { getJourney, journeys } from "../../../src/content/journeys";
@@ -14,7 +14,7 @@ import { balanceInputs } from "../../../scripts/journey-balance-input";
 
 const journey = getJourney("golden_triangle")!;
 const content: ProgressionContent = {
-  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   travel: journey.cities.map((city) => {
     const { travel, travelSettings } = getCityContent(city.id);

@@ -18,7 +18,7 @@ import { served } from "../../components/served";
 import { CityArrivalLogo } from "./CityArrivalLogo";
 import { t } from "../../i18n";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { BattleQuestion } from "../../content/schemas";
+import type { SceneQuestion } from "../../content/schemas";
 import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
 import { sceneTimeTint } from "./time-of-day";
 import { NextButton } from "../conversation/ConversationScene";
@@ -100,7 +100,7 @@ export type SceneScreenView = {
 /** A question of the scene's quiz on screen, or its answer's explanation (scene-view.ts). */
 export type SceneQuizView = {
   phase: "question" | "feedback";
-  question: BattleQuestion;
+  question: SceneQuestion;
   /** The question's number in the scene (from 0) and the scene's questions. */
   round: number;
   total: number;
@@ -219,7 +219,7 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
     </div>
   );
   // The options float above the window, which keeps the question they answer; her whisper (the hint) above them, and after a
-  // right answer her line in its place (as a battle's: BattleScreen).
+  // right answer her line in its place.
   const question = quiz?.question;
   const quizChoices = quiz && question && <div className="vn-choices battle-quiz-choices">
     {(quiz.phase === "question" || holding) && <HeroineNote className="hint-whisper" label={t("{name}の耳打ち", { name: view.heroineName })} hideLabel

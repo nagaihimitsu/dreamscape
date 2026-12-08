@@ -32,7 +32,7 @@ export const sceneOfAddress = (address: string | undefined): SceneEntry | undefi
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
 
 /** A main part of a map event, with the scene whose `# on_done:` it pays. */
-type PendingPart = { part: "guide" | "scene" | "battle" | "date"; scene: SceneEntry | undefined };
+type PendingPart = { part: "guide" | "scene" | "date"; scene: SceneEntry | undefined };
 
 /**
  * The main parts a map event opens that are not finished yet: the guide on a first visit, the landmark's quiz scene (docs/17 stage
@@ -108,7 +108,7 @@ function occasionPayments(state: Readonly<GameState>): Payment {
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a battle, a date).
+ * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a date).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;

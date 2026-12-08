@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battleQuizzes, cityContents, stories } from "../content";
+import { cityContents, stories } from "../content";
 import { bundledParts } from "../content/journey-part-files.all";
 import { partRule, type FieldRule } from "../content/catalog-rules";
 import { gameCatalog } from "../content/game-catalogs";
@@ -9,12 +9,12 @@ import { destinationChoicesOf, getTravelDestinations } from "./travel-destinatio
 import { beginTravelEvent } from "./travel-game";
 
 // A production page loads only the open journey's part of the content (src/content/index.ts loadJourneyContent): its
-// cities, stories and quizzes, and its part of the catalogs (src/content/game-catalogs.ts). The unit tests bring every
+// cities and stories, and its part of the catalogs (src/content/game-catalogs.ts). The unit tests bring every
 // part with the game (journey-part-files.all.ts), so these take the other journeys' parts out again, as a page that
 // opened the journey (or was reloaded on it) has them.
 
 type JourneyPart = {
-  journeyId: string; stories: Record<string, string>; quizzes: Record<string, unknown>; travel: Record<string, unknown>;
+  journeyId: string; stories: Record<string, string>; travel: Record<string, unknown>;
   catalogs: Record<string, unknown>;
 };
 
@@ -62,7 +62,6 @@ function onlyJourneyLoaded(journeyId: string): () => void {
     if (part === own) continue;
     take(cityContents, Object.keys(part.travel).filter((id) => !(id in own.travel)));
     take(stories, Object.keys(part.stories).filter((id) => !(id in own.stories)));
-    take(battleQuizzes, Object.keys(part.quizzes).filter((id) => !(id in own.quizzes)));
     for (const [kind, catalogPart] of Object.entries(part.catalogs))
       removed.push(...takeCatalogPart(gameCatalog(kind), catalogPart, partRule(kind)!, own.catalogs[kind]));
   }

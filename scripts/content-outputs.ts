@@ -31,7 +31,7 @@ import { audioLayersSchema } from "../src/content/audio-layers";
 import type { GENERATED_FILE_RULES } from "../src/content/catalog-rules";
 
 // The outputs of content:build, written after the content was validated:
-// the compiled stories and quizzes, the generated mirror of the merged
+// the compiled stories, the generated mirror of the merged
 // catalogs (src/content/generated/content/) and the served static files
 // (src/content/generated/public/, with the reduced photo copies of derived-images.ts), the list of the served files
 // by the journey they belong to (journey-files.ts) and the list of those a production build leaves out (withheld-files.ts).
@@ -89,7 +89,7 @@ export const JOURNEY_CREDITS_DIRECTORY = `${GENERATED_DIRECTORY}/journey-credits
 export function writeContentOutputs(
   root: string,
   sources: ContentSources,
-  validated: { stories: Record<string, string>; quizzes: Record<string, unknown>; tours?: readonly unknown[];
+  validated: { stories: Record<string, string>; tours?: readonly unknown[];
     catalogOverrides?: Partial<Record<CatalogKind, unknown>>;
     sceneConditions?: { conditions: Record<string, unknown>; stories: Record<string, string[]> };
     scenes?: { scenes: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
@@ -103,7 +103,6 @@ export function writeContentOutputs(
   // Records whether development-only journey folders (the sample journey) are part of these outputs.
   const buildInfo = { extraJourneyFolders: sources.tree.extraJourneyFolders ?? {} };
   writeFileSync(path.join(root, BUILD_INFO_FILE), `${JSON.stringify(buildInfo, null, 2)}\n`);
-  writeFileSync(path.join(directory, "quizzes.json"), `${JSON.stringify(validated.quizzes, null, 2)}\n`);
   // The files the game reads through the parts (PART_FILES), as the game reads them (in their schemas' form): each is also
   // written whole below, every journey together, for the tools and the tests.
   const partFiles: Record<PartFile, unknown> = {
@@ -135,10 +134,10 @@ export function writeContentOutputs(
   };
   writeFileSync(path.join(directory, "tours.json"), `${JSON.stringify(partFiles["tours.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
-  // The game reads the stories, quizzes, cities, album images, SNS, catalogs and the files above per
+  // The game reads the stories, cities, album images, SNS, catalogs and the files above per
   // journey (src/content/index.ts, loadJourneyContent): the other files keep every journey together for the tools and the tests.
   const catalogs = partCatalogValues(sources, validated.catalogOverrides ?? {});
-  writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns,
+  writeJourneyParts(root, journeyParts(sources, validated.stories, { albumImages: validated.albumImages, sns: validated.sns,
     cityForms: validated.cityForms, catalogs, files: partFiles }));
   writeFileSync(path.join(directory, "scene-conditions.json"), `${JSON.stringify(partFiles["scene-conditions.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(partFiles["scenes.json"], null, 2)}\n`);
@@ -224,8 +223,6 @@ export type JourneyPart = {
   stories: Record<string, string>;
   /** The story ID of each knot of those stories (docs/16 stage 4c-3: a scene's address is its knot's name). */
   knots: Record<string, string>;
-  /** The quizzes of the journey's folder, by quiz ID. */
-  quizzes: Record<string, unknown>;
   /** The travel file (places, routes, events) of each city of the journey's folder, by city ID. */
   travel: Record<string, unknown>;
   /** The journey's album images (generated/album-images.json's of this journey). */
@@ -248,13 +245,13 @@ export const JOURNEY_PARTS_DIRECTORY = `${GENERATED_DIRECTORY}/journey-parts`;
 export const SHARED_PART_FILE = `${GENERATED_DIRECTORY}/shared-part.json`;
 
 /**
- * Split the validated stories and quizzes and the cities' travel files by the layer that provides them: one part per
+ * Split the validated stories and the cities' travel files by the layer that provides them: one part per
  * journey folder (an empty one for a journey without any), and the core layer's (`shared`, whose marker is not a
  * journey's: it comes with the game).
  */
 export function journeyParts(
-  sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs" | "tourFiles">>,
-  stories: Readonly<Record<string, string>>, quizzes: Readonly<Record<string, unknown>>,
+  sources: Pick<ContentSources, "layers" | "storyFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs" | "tourFiles">>,
+  stories: Readonly<Record<string, string>>,
   extras: { albumImages?: readonly unknown[]; sns?: unknown; cityForms?: Readonly<Record<string, CityForm>>;
     /** The catalogs to split (partCatalogValues), by catalog. */
     catalogs?: Partial<Record<MergedKind, unknown>>;
@@ -262,7 +259,7 @@ export function journeyParts(
     files?: Partial<Record<PartFile, unknown>> } = {},
 ): { shared: JourneyPart; journeys: JourneyPart[] } {
   const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart =>
-    ({ marker, journeyId, stories: {}, knots: {}, quizzes: {}, travel: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
+    ({ marker, journeyId, stories: {}, knots: {}, travel: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
       cities: {}, settings: {}, catalogs: {} });
   const shared = part(CORE_LAYER, "dreamscape-core-part");
   const journeys = new Map(sources.layers.filter((layer) => layer.type === "journey").map((layer) => [layer.id, part(layer.id)]));
@@ -272,9 +269,6 @@ export function journeyParts(
   for (const story of sources.storyFiles) if (Object.hasOwn(stories, story.id))
     for (const knot of knotNamesOf(story.source)) of(story.layer).knots[knot] = story.id;
   const knotFiles = new Map([shared, ...journeys.values()].flatMap((item) => Object.entries(item.knots)));
-  const quizLayer = new Map(sources.quizFiles
-    .map((quiz) => [(quiz.data as { id?: unknown } | null)?.id, quiz.layer] as const));
-  for (const [id, quiz] of Object.entries(quizzes)) of(quizLayer.get(id) ?? CORE_LAYER).quizzes[id] = quiz;
   for (const city of sources.cities) {
     const form = extras.cityForms?.[city.id];
     of(city.layer).travel[city.id] = form?.travel ?? city.travel;
@@ -374,7 +368,6 @@ export type PartFile = keyof typeof GENERATED_FILE_RULES;
  * (romance/balance.json, romance/response_profiles.json) and the journeys' list (journeys/catalog.json) are read whole.
  */
 export const PART_CATALOGS = [
-  "battles/catalog.json",
   "encounters/catalog.json",
   "learning/local-words.json",
   "presentation/characters.json",

@@ -6,19 +6,18 @@ type Frame = Pick<StoryFrame, "choices" | "quiet">;
 export interface HudState {
   activeScene: { frame: Frame; call?: string } | null;
   activeTourism: { phase: string; frame: Frame | null } | null;
-  activeBattle: { phase: string; frame: Frame | null } | null;
   activeDate: { frame: Frame } | null;
 }
 
 /**
  * What the header shows (user decision 2026-11-11, after playing on an iPhone).
  * - "talk": a story scene that the header lies over (an encounter, an arrival, a tour
- *   leg's narration, a sightseeing guide, a battle, a date) while nothing waits for the player's
+ *   leg's narration, a sightseeing guide, a date) while nothing waits for the player's
  *   choice. The header shows the place and time and the same row of keys as free time (2026-11-29 user decision: the
  *   held items and 「服」 too), not the budget; the place and time fade away after a while (2026-11-25 user decision;
  *   journey-hud.css).
  * - "all": every part, also the budget (and free time's own tool, 地図). Such a scene while it waits for a choice (one of
- *   the story's, a quiz's answer, the evidence of a battle's reasoning), and every other screen (free
+ *   the story's, a quiz's answer, the evidence of a reasoning quiz), and every other screen (free
  *   time, the observation, 交際開始).
  * - "quiet": such a scene, waiting for no choice, while its line is quiet (`# quiet:`, the scene tags of
  *   2026-11-11): the whole header steps aside. At a choice it shows "all" again.
@@ -33,28 +32,26 @@ export function hudView(state: HudState | null): HudView {
 }
 
 /**
- * The frame whose line the story scene on screen shows, in sceneWaits' order (the observation and a battle's other phases
+ * The frame whose line the story scene on screen shows, in sceneWaits' order (the observation and a scene's quiz
  * show none): its `# quiet:` here.
  */
-function lineOnScreen({ activeScene: encounter, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): Frame | null {
+function lineOnScreen({ activeScene: encounter, activeTourism: tourism, activeDate: date }: HudState): Frame | null {
   if (encounter) return encounter.call ? null : encounter.frame;
   if (tourism) return tourism.phase === "guide" ? tourism.frame : null;
-  if (battle) return battle.phase === "dialogue" ? battle.frame : null;
   return date?.frame ?? null;
 }
 
-/** A frame that waits for one of its choices (a battle's call to its quiz or reasoning is no choice: battleDialogueStop). */
+/** A frame that waits for one of its choices (a scene's call to its quiz or reasoning is no choice). */
 const choosing = (frame: Frame | null) => !!frame?.choices.length && !frameCall(frame);
 
 /**
  * Whether the story scene on screen waits for the player's choice, or null when no story scene is
  * on screen. Follows GameApp's order of screens: a scene, the tourism
- * screen (its guide; the observation is no scene), a battle (every phase), a date.
+ * screen (its guide; the observation is no scene), a date.
  */
-function sceneWaits({ activeScene: encounter, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): boolean | null {
+function sceneWaits({ activeScene: encounter, activeTourism: tourism, activeDate: date }: HudState): boolean | null {
   // A scene's quiz question and reasoning quiz wait like a choice (docs/17 stage 2); its answer's explanation does not.
   if (encounter) return encounter.call === "question" || encounter.call === "reasoning" || (!encounter.call && choosing(encounter.frame));
   if (tourism) return tourism.phase === "guide" ? choosing(tourism.frame) : null;
-  if (battle) return battle.phase === "question" || battle.phase === "reasoning" || (battle.phase === "dialogue" && choosing(battle.frame));
   return date ? choosing(date.frame) : null;
 }

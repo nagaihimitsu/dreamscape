@@ -15,7 +15,7 @@ const uniqueIds = z
 /**
  * A part of an image: its top-left corner (`x`, `y`) and its size (`width`, `height`) as fractions (0–1) of the
  * image's width and height, inside the image (`outside` is the message when it is not). An observation hotspot's
- * region and a battle question's reveal (revealRegion) use it.
+ * region and a quiz question's reveal (revealRegion) use it.
  */
 export const imageRegionSchema = (outside: string) => z
   .object({
@@ -78,9 +78,7 @@ export const tourismClueSchema = z
     /**
      * Questions of a quiz of the same landmark whose question, correct answer
      * or explanation needs what this clue shows (checked by content:build; no
-     * screen or rule reads it). Only a special battle's save fingerprint hashes
-     * its evidence clues whole (battle.ts hashBattle), so changing an evidence
-     * clue's links makes that battle's mid-battle save non-resumable. An empty
+     * screen or rule reads it). An empty
      * list is deliberate: an observation-only clue (観察だけの手がかり) that no
      * question depends on. See docs/07 「観察だけの手がかり」.
      */

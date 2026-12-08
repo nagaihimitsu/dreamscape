@@ -1,11 +1,11 @@
 import { t } from "../../i18n";
 import { useLayoutEffect, useRef, useState } from "react";
-import { getCityContent, landmarks, tourismClues } from "../../content";
+import { landmarks, tourismClues } from "../../content";
 import { notebookClues } from "./notebook-clues";
 import { playSe } from "../../audio/sound-effects";
 import { ClueDetails } from "./ClueDetails";
 import { ClueImage } from "./ClueImage";
-import { caseProvenanceLabel, cityProvenanceLabel, isHeardClue } from "./clue-source";
+import { caseProvenanceLabel, isHeardClue } from "./clue-source";
 import "./notebook.css";
 import { FitText } from "../../components/FitText";
 
@@ -17,47 +17,42 @@ export interface NotebookReasoning {
   selectedIds: string[];
   maxSelections: 1 | 2;
   selectionEnabled: boolean;
-  /** Whether choosing or putting back this clue is possible now (canToggleReasoningClue). */
+  /** Whether choosing or putting back this clue is possible now (canToggleSceneClue). */
   canToggle: (id: string) => boolean;
   onSelect: (id: string) => void;
   clues?: typeof tourismClues;
 }
 
-/** What 手がかり帳's page shows: the place or the city finale's city, the clues found, a reasoning quiz's case file. */
+/** What 手がかり帳's page shows: the place, the clues found, a reasoning quiz's case file. */
 export interface ClueBookProps {
   landmarkId?: string;
-  cityId?: string;
   discoveredIds: string[];
-  onObserve?: () => void;
   /** The documents listed for reading now (getReadableDocumentIds); the unread ones get 「資料を読む」. */
   readableDocumentIds?: readonly string[];
   onDiscoverDocument?: (id: string) => boolean;
   reasoning?: NotebookReasoning;
 }
 
-/** Where 手がかり帳's clues are from, over the note's title on its page: the landmark, else the city finale's city. */
-export function clueBookPlace({ landmarkId, cityId }: Pick<ClueBookProps, "landmarkId" | "cityId">): string {
-  return landmarks.find((item) => item.id === landmarkId)?.nameJa ?? (cityId ? getCityContent(cityId).city.nameJa : t("旅の記録"));
+/** Where 手がかり帳's clues are from, over the note's title on its page: the landmark. */
+export function clueBookPlace({ landmarkId }: Pick<ClueBookProps, "landmarkId">): string {
+  return landmarks.find((item) => item.id === landmarkId)?.nameJa ?? t("旅の記録");
 }
 
 /**
- * 手がかり帳 (S1, S6): a page of 「ノート」 while a sightseeing guide or a battle offers it (NoteDialog; 2026-11-29 user
- * decision: one with the note, the header's own mark gone). The clue shown, one at a time (‹ ›, the picker), a reasoning
- * quiz's claim and case file with its choice of evidence and 「推理に戻る」 (`onClose`: the note closes), or 「観光に戻って
- * 調べる」 back to the observation.
+ * 手がかり帳 (S1, S6): a page of 「ノート」 while a sightseeing guide or a scene's reasoning quiz offers it (NoteDialog;
+ * 2026-11-29 user decision: one with the note, the header's own mark gone). The clue shown, one at a time (‹ ›, the picker),
+ * and a reasoning quiz's claim and case file with its choice of evidence and 「推理に戻る」 (`onClose`: the note closes).
  */
 export function ClueBookPage({
   landmarkId,
-  cityId,
   discoveredIds,
   onClose,
-  onObserve,
   readableDocumentIds = [],
   onDiscoverDocument,
   reasoning,
 }: ClueBookProps & { onClose: () => void }) {
   const clues = notebookClues({
-    landmarkId, cityId, discoveredIds, readableDocumentIds, caseClueIds: reasoning?.caseClueIds, clues: reasoning?.clues,
+    landmarkId, discoveredIds, readableDocumentIds, caseClueIds: reasoning?.caseClueIds, clues: reasoning?.clues,
   });
   const [currentId, setCurrentId] = useState(
     () => [...(reasoning?.selectedIds ?? [])].reverse().find((id) => clues.some((clue) => clue.id === id)) ?? clues[0]?.id ?? "",
@@ -74,8 +69,8 @@ export function ClueBookPage({
   // A clue a scene gives, once recorded, was heard in conversation (2026-11-18): said so, and shown without its landmark's
   // photo. Not found yet (a reasoning quiz's case file), it is a case file like the others.
   const heard = !!current && discoveredIds.includes(current.id) && isHeardClue(current.id);
-  // The mark over it (a reasoning quiz's, a city finale's) already says it was heard: no heading of its kind says it again.
-  const marked = !!reasoning || !!cityId;
+  // The mark over it (a reasoning quiz's) already says it was heard: no heading of its kind says it again.
+  const marked = !!reasoning;
   return (
     <>
       {reasoning?.claimText && (
@@ -150,9 +145,6 @@ export function ClueBookPage({
               {reasoning && (
                 <p className="case-provenance">{caseProvenanceLabel(discoveredIds.includes(current.id), heard)}</p>
               )}
-              {cityId && (
-                <p className="case-provenance">{cityProvenanceLabel(current, heard)}</p>
-              )}
               {unreadDocument ? <>
                 <h3><FitText text={current.titleJa} /></h3>
                 <button className="secondary" data-testid={`read-document-${current.id}`} onClick={() => onDiscoverDocument(current.id)}>{t("資料を読む")}</button>
@@ -186,9 +178,6 @@ export function ClueBookPage({
             <button className="primary" data-testid="case-return" onClick={onClose}>{t("推理に戻る")}</button>
           </div>
         </footer>
-      )}
-      {!reasoning && onObserve && (
-        <div className="clue-footer"><button className="secondary" onClick={onObserve}>{t("観光に戻って調べる")}</button></div>
       )}
     </>
   );

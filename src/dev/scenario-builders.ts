@@ -16,13 +16,12 @@ import { dates, episodes, getCities, getCityContent, getCityTours, getTour, land
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
-import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, submitBattleEvidence } from "../domain/battle";
-import { getNextEpisode, leaveBattleResult, startEpisode } from "../domain/chapter";
+import { getNextEpisode, startEpisode } from "../domain/chapter";
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
   activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene,
-  getSceneOptionAvailability, insertedScenes, leaveBattleToFreeTime, nextObservationScene, proceedFromTourism, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
+  getSceneOptionAvailability, insertedScenes, nextObservationScene, proceedFromTourism, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
 } from "../domain/scene";
 import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
 import { sceneById, sceneOption } from "../domain/scene-effects";
@@ -33,7 +32,7 @@ import { hasObservation, landmarkParts } from "../content/tourism-schemas";
 import { completedDateCount, createGame, startDate, validateGameState, type GameState } from "../domain/game";
 import {
   advanceTourismGuide, beginLandmarkGuide, chooseTourismGuide, clueRecordAllowed, getTourismAvailability, guideChoiceDisplay, openLandmarkVisit, openTourism,
-  replayTourismGuide, startTourismBattle,
+  replayTourismGuide, startTourismScene,
 } from "../domain/tourism";
 
 /** The first shown, choosable choice of the open guide (stage 3a: a guide may have choices), if any. */
@@ -73,9 +72,7 @@ export interface PlayOptions {
 }
 export type EpisodePlayOptions = PlayOptions;
 export interface CityPlayOptions extends EpisodePlayOptions {
-  /** Called at each battle's result, before it is left. */
-  onResult?: (state: GameState) => void;
-  /** Stop in free time just before the finale would start (every earlier battle played), instead of at its result. */
+  /** Stop in free time just before the finale would start (every earlier quiz played), instead of playing it. */
   beforeFinale?: boolean;
 }
 /** Names of the player and the heroine for a new game. */
@@ -98,33 +95,7 @@ function act(state: GameState, change: (current: GameState) => GameState, what: 
 }
 
 /**
- * One action in the open battle before its result: in the reasoning, a correct clue not chosen yet, else the submission (B/C);
- * a question's answer by `options.answer`; a conversation's first open choice; else the next line.
- */
-function battleStep(state: GameState, options: PlayOptions = {}): GameState {
-  const active = state.activeBattle!;
-  const what = `クイズ ${active.battleId}（${active.phase}）`;
-  const { battle, quiz } = getActiveBattleContent(active);
-  if (active.phase === "reasoning") {
-    const missing = battle.reasoning!.correctClueIds.find((clueId) => !active.reasoning!.selectedClueIds.includes(clueId));
-    return missing !== undefined
-      ? act(state, (current) => selectReasoningClue(current, missing, current.revision), what, options)
-      : act(state, (current) => submitBattleEvidence(current, current.revision), what, options);
-  }
-  if (active.phase === "question") {
-    const optionId = (options.answer ?? correctAnswer)(quiz.questions[active.roundIndex], active.roundIndex);
-    return act(state, (current) => answerBattle(current, optionId, current.revision), what, options);
-  }
-  if (active.phase === "dialogue" && battleDialogueStop(active) === "choices") {
-    const choice = active.frame!.choices.find((item) => battleChoiceDisplay(state, item.index).show === "open");
-    if (!choice) throw new Error(`${what}：選べる選択肢がありません。`);
-    return act(state, (current) => chooseBattle(current, choice.index, current.revision), what, options);
-  }
-  return act(state, (current) => advanceBattle(current, current.revision), what, options);
-}
-
-/**
- * One action at the open scene's quiz or reasoning quiz (docs/17 stage 2), as battleStep plays a battle's: the answer by
+ * One action at the open scene's quiz or reasoning quiz (docs/17 stage 2): the answer by
  * `options.answer`, a correct clue not chosen yet, else the submission; on from the explanation, or into the call its frame
  * stops at. Null when the scene is at neither.
  */
@@ -147,18 +118,6 @@ export function sceneCallStep(state: GameState, options: PlayOptions = {}): Game
   return act(state, (current) => advanceScene(current, current.revision), what, options);
 }
 
-/** Play the active battle to its result screen: correct evidence for B/C, answers by `options.answer`, a conversation's first open choice. */
-export function playBattleToResult(initial: GameState, options: PlayOptions = {}): GameState {
-  let state = initial;
-  for (let step = 0; state.activeBattle?.phase !== "result"; step++) {
-    const active = state.activeBattle;
-    if (!active) throw new Error("クイズが始まっていません。");
-    if (step > MAX_STEPS) throw new Error(`クイズ ${active.battleId} を結果まで進められませんでした。`);
-    state = battleStep(state, options);
-  }
-  return validateGameState(state);
-}
-
 /** Read the open sightseeing guide line by line to its end. */
 export function readGuide(initial: GameState, options: PlayOptions = {}): GameState {
   let state = initial;
@@ -174,7 +133,7 @@ function tourismToQuiz(initial: GameState, options: EpisodePlayOptions): GameSta
   let state = initial;
   if (state.activeTourism?.phase === "guide") state = readGuide(state, options);
   if (state.activeTourism)
-    state = act(state, (current) => startTourismBattle(current, current.revision), "観光地のクイズ", options);
+    state = act(state, (current) => startTourismScene(current, current.revision), "観光地のクイズ", options);
   return state;
 }
 
@@ -256,23 +215,6 @@ function nextSpecialScene(state: GameState): string | undefined {
 }
 
 /**
- * Leave the battle's result screen and play the inserted scenes that follow it (a visit's `# priority: +N` / `after battle`
- * scenes) with their first choices, back to free time.
- */
-function leaveResult(result: GameState, options: PlayOptions): GameState {
-  return settleScenes(act(result, (current) => leaveBattleResult(current, current.revision), "クイズの結果を閉じる", options), 0);
-}
-
-/**
- * Leave the open battle's result screen as its button does, then play the inserted scenes that follow it with their first
- * choices (a choice without a `# then:` first), until no inserted scene is open: a map visit's +N scenes (Milan's Nora,
- * Tino and Rina) come there.
- */
-export function leaveBattleResultAndScenes(result: GameState): GameState {
-  return validateGameState(leaveResult(result, {}));
-}
-
-/**
  * Finish one main episode like a player: a landmark's episode its visit (guide, the quiz scene, the scenes after it); the
  * finale its scene and the epilogue it opens, read (docs/17 stage 2c-3a).
  */
@@ -315,7 +257,7 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
     nights = 0;
     if (options.beforeFinale && episode?.kind === "city_finale") return state;
-    // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
+    // A quiz at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special ?? episode!.id);
     if (tour) {
       state = playTour(state, tour.id, options);
@@ -356,7 +298,7 @@ function sceneStep(state: GameState, ticket: number): GameState {
 /**
  * Play the scenes the running occasion shows (stage 4: after the finale, around an arrival, an epilogue, a night) with their
  * quizzes answered correctly and their first choices, a choice without a `# then:` first (so a scene that offers to move on or to
- * start the epilogue stays where it is), until none is open. Another scene that starts (a guide, a map battle, a date, an
+ * start the epilogue stays where it is), until none is open. Another scene that starts (a guide, a date, an
  * arrival) is left open for its own player.
  */
 function settleScenes(initial: GameState, ticket: number): GameState {
@@ -379,9 +321,9 @@ export function playMomentUntil(initial: GameState, stop: (state: GameState) => 
   let state = initial;
   for (let step = 0; !stop(state); step++) {
     if (step > MAX_STEPS) throw new Error("時点を止める所まで進められませんでした。");
-    if (!state.occasion && !state.activeScene && !state.activeBattle)
+    if (!state.occasion && !state.activeScene)
       throw new Error("時点が終わりました（止める所に届きませんでした）。");
-    state = state.activeScene || state.activeBattle ? sceneStep(state, 0) : playOccasionStep(state, 0);
+    state = state.activeScene ? sceneStep(state, 0) : playOccasionStep(state, 0);
   }
   return validateGameState(state);
 }
@@ -545,7 +487,7 @@ function restAtHotel(state: GameState, options: PlayOptions = {}): GameState {
 
 /**
  * Play a running tour's current step like a player: an event step's visit (the guide read with its first choices, the
- * observation's 「進む」, the scenes with their first choices, the battle to its result (`options.onResult` there) and 「ツアーを続ける」),
+ * observation's 「進む」, the scenes with their first choices and their quizzes),
  * or a leg's moment (its scenes with their first choices and its narration; tour stages 2b, 3). Stops when the tour has moved past
  * the step (its next step's moment, or its end).
  */
@@ -554,11 +496,7 @@ function playTourStep(initial: GameState, options: CityPlayOptions = {}): GameSt
   const step = state.tour?.status === "running" ? state.tour.step : -1;
   for (let count = 0; state.tour?.status === "running" && state.tour.step === step; count++) {
     if (count > MAX_STEPS) throw new Error("ツアーの見学を終えられませんでした。");
-    if (state.activeBattle?.phase === "result") {
-      options.onResult?.(state);
-      state = act(state, (current) => leaveBattleToFreeTime(current, current.revision, () => rollTickets.positive), "ツアーを続ける", options);
-    } else if (state.activeBattle) state = playBattleToResult(state, options);
-    else if (state.activeTourism?.phase === "guide") state = readGuide(state, options);
+    if (state.activeTourism?.phase === "guide") state = readGuide(state, options);
     else state = playOccasionStep(state, rollTickets.positive);
   }
   return state;
@@ -661,7 +599,7 @@ export function openTourismScene(state: GameState, landmarkId: string): GameStat
   let next = openTourism(at, landmarkId);
   if (next.activeTourism?.phase === "exploring") next = replayTourismGuide(next, next.revision);
   // A visited landmark without an observation (India's) has no observation to re-read the guide from: the guide opens
-  // as its visit opens it (beginLandmarkGuide), and its end goes on to the landmark's battle.
+  // as its visit opens it (beginLandmarkGuide), and its end goes on to the landmark's quiz scene.
   else if (!next.activeTourism && at.visitedLandmarkIds.includes(landmarkId) && getTourismAvailability(at, landmarkId).available &&
       landmarks.some((item) => item.id === landmarkId && !hasObservation(item)))
     next = beginLandmarkGuide(at, landmarkId);
@@ -725,7 +663,7 @@ function throughObservation(initial: GameState, ticket: number, quizSceneId: str
   return state;
 }
 
-/** Depart from the map to the landmark's map event (its episode or special battle) by the first mode that can go now. */
+/** Depart from the map to the landmark's map event (its episode or special quiz scene) by the first mode that can go now. */
 function departToLandmark(initial: GameState, landmarkId: string, ticket: number): GameState {
   const { travel } = getCityContent(initial.currentCityId);
   const modes = [WALK_MODE_ID, ...getTransportModes(initial.currentCityId).map((mode) => mode.id)];
@@ -752,8 +690,8 @@ function departToLandmark(initial: GameState, landmarkId: string, ticket: number
  * Start an encounter the way play meets it, with a saved reaction ticket, at the moment of its
  * landmark's visit its rule names (the unified event design, stage 1):
  * - before the main part (a negative priority): depart to the landmark from the map (beginTravelEvent);
- * - after it (a positive priority): depart, play the landmark's battle to its result with the real
- *   functions (guides read, every answer correct) and leave it with 「街歩きへ」;
+ * - after it (a positive priority): depart, play the landmark's quiz scene with the real
+ *   functions (guides read, every answer correct);
  * - while observing: at its place the landmark's observation opens (a first visit reads the guide)
  *   and the encounter starts there under the observation's own rule (getObservationSceneAvailability);
  *   after the scene the observation goes on.
@@ -893,8 +831,6 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
   }
   if (state.activeTourism?.phase === "guide") return act(state, guideStep, "観光案内");
   if (state.activeTourism) return act(state, (current) => proceedFromTourism(current, current.revision, () => ticket), "観察の「進む」");
-  if (state.activeBattle?.phase === "result") return act(state, (current) => leaveBattleToFreeTime(current, current.revision, () => ticket), "クイズの結果を閉じる");
-  if (state.activeBattle) return playBattleToResult(state);
   if (state.occasion?.romanceEnding) return act(state, (current) => closeRomanceEnding(current, current.revision, () => ticket), "「交際開始」");
   throw new Error("この時点を進められませんでした。");
 }

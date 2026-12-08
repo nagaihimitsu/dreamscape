@@ -26,7 +26,7 @@ export type SampleReadme = {
   core: { file: string; role: string; error: string }[];
   optional: SampleOptionalPart[];
   /**
-   * The data file sections that hold only entries of optional parts, of more than one part (the special battles' `reasoning`):
+   * The data file sections that hold only entries of optional parts, of more than one part (the reasoning quizzes' `reasoning`):
    * each part takes out its own entries, and the section goes when nothing is left (withoutOptionalParts).
    */
   shared: string[];

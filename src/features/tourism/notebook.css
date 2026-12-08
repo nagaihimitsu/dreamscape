@@ -183,8 +183,6 @@ dialog.modal.clue-notebook {
 }
 .case-footer-actions { display: flex; gap: var(--ds-space-2); align-items: stretch; }
 .case-footer-actions > button { flex: 1 1 0; min-width: 0; }
-.clue-footer { flex: none; padding: var(--ds-space-2) var(--ds-space-4) max(var(--ds-space-2), var(--ds-safe-bottom)); border-top: var(--ds-edge-thin) solid var(--ds-line); }
-.clue-footer .secondary { min-height: var(--ds-press-small); margin: 0; }
 .case-footer p {
   margin-bottom: var(--ds-space-1);
   font-size: var(--ds-text-small);

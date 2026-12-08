@@ -72,13 +72,11 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   await expect(page.getByTestId("dialogue-text")).toHaveText(line!);
   expect(await readSave(page, journeyId)).toEqual(guide);
 
-  // The battle (the visit has no observation since 2026-11-11, the user's decision), and its result's 「ツアーを続ける」: the
+  // The quiz scene (the visit has no observation since 2026-11-11, the user's decision), then the
   // scenes after the visit (the desk's guide first, 2026-11-26), the car back (its narration and encounter, the car), the scene
   // at the inn, then free time at the inn.
   await ops.settled(page);
-  await playUntil(page, (state) => state.activeBattle?.phase === "result", { source });
-  await ops.leaveResult(page, /ツアーを続ける/);
-  await expect.poll(async () => (await readSave(page, journeyId)).activeScene?.sceneId).toBe("gt_agra_tour_guide_palace");
+  await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_guide_palace", { source });
   await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_home", { source });
   const home = await readSave(page, journeyId);
   expect(home.travel).toMatchObject({ currentPlaceId: "agra_hotel_hub", minute: 840 });

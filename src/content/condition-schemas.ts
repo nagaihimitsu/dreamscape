@@ -33,8 +33,6 @@ export type LeafValues = {
   /** At least `atLeast` episodes (the finale included) of the city are completed. */
   episodesCompleted: { city: string; atLeast: number };
   cityCompleted: string;
-  /** The battle has a record with at least one attempt (won or lost). */
-  battlePlayed: string;
   landmarkVisited: string;
   /** The landmark's guide was read to its end (completedGuideIds). */
   guideRead: string;
@@ -136,7 +134,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   episodeCompleted: id,
   episodesCompleted: z.object({ city: id, atLeast: positive }).strict(),
   cityCompleted: id,
-  battlePlayed: id,
   landmarkVisited: id,
   guideRead: id,
   sceneDone: id,
@@ -278,7 +275,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "episode" | "city" | "battle" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+  kind: "episode" | "city" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
     "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
@@ -289,7 +286,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("episodeCompleted" in leaf) return { kind: "episode", id: leaf.episodeCompleted };
   if ("episodesCompleted" in leaf) return { kind: "city", id: leaf.episodesCompleted.city };
   if ("cityCompleted" in leaf) return { kind: "city", id: leaf.cityCompleted };
-  if ("battlePlayed" in leaf) return { kind: "battle", id: leaf.battlePlayed };
   if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
   if ("guideRead" in leaf) return { kind: "landmark", id: leaf.guideRead };
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };

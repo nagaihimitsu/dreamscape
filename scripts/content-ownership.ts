@@ -15,15 +15,15 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "battle" | "episode" | "date" | "destination" | "effect"
-  | "background" | "memory" | "story" | "quiz" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
+  | "city" | "landmark" | "asset" | "clue" | "episode" | "date" | "destination" | "effect"
+  | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
 type Definition = { layer: string; file: string; cityId?: string };
 
-/** Wardrobe scenes and travel events reuse the ID of a date, battle, landmark or episode. */
-const SCENE = ["date", "battle", "landmark", "episode"] as const;
-const EVENT = ["episode", "date", "battle"] as const;
+/** Wardrobe scenes and travel events reuse the ID of a date, landmark or episode. */
+const SCENE = ["date", "landmark", "episode"] as const;
+const EVENT = ["episode", "date"] as const;
 
 const ref = (namespace: Reference["namespace"], field: string, ids: unknown): Reference => ({ namespace, field, ids });
 const fields = (entry: JsonObject, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
@@ -46,13 +46,6 @@ function conditionReferences(raw: unknown, field: string): Reference[] {
 
 /** References of an array element (`key`) or a record entry (`key` with `recordKey`) of a catalog. */
 const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonObject, recordKey: string) => Reference[]>>> = {
-  "battles/catalog.json": {
-    battles: (entry) => [
-      ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
-      ...fields(entry, "quiz", ["quizId"]), ...fields(entry, "background", ["backgroundId"]),
-      ...(isObject(entry.reasoning) ? fields(entry.reasoning, "clue", ["caseClueIds", "correctClueIds"]) : []),
-    ],
-  },
   "encounters/catalog.json": {
     items: (entry) => [...fields(entry, "city", ["cityId"]),
       ...objectList(entry.linesJa).flatMap((line) => conditionReferences(line.when, "linesJa[].when"))],
@@ -66,7 +59,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
     outfits: (entry) => fields(entry, "term", ["termIds"]),
   },
   "presentation/characters.json": {
-    battleCharacters: (_, key) => [ref("battle", "battle ID", key)],
     "wardrobe.cities": (_, key) => [ref("city", "city ID", key)],
     "wardrobe.scenes": (_, key) => [ref(SCENE, "scene ID", key)],
   },
@@ -107,7 +99,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "landmarks", "landmark"],
   ["tourism/catalog.json", "assets", "asset"],
   ["tourism/catalog.json", "clues", "clue"],
-  ["battles/catalog.json", "battles", "battle"],
   ["progression/journey.json", "episodes", "episode"],
   ["romance/date_catalog.json", "dates", "date"],
   ["romance/date_destinations.json", "destinations", "destination"],
@@ -193,8 +184,8 @@ export function imageReferences(sources: Pick<ContentSources, "catalogs" | "mani
  * - An entry's cities (cityId, chapterId, the city of its landmark, …) must be
  *   cities of its own layer: a journey's manifest cities or the city files in
  *   the layer (the core layer describes no city).
- * - Everything an entry, city, travel, quiz or Ink file refers to (stories,
- *   battles, quizzes, backgrounds, images, memories, effects, …) must be
+ * - Everything an entry, city, travel or Ink file refers to (stories,
+ *   backgrounds, images, memories, effects, …) must be
  *   defined in the same layer or in the core layer; the core layer may refer
  *   only to core content.
  * - Images (tourism images, backgrounds, item icons, character images, a
@@ -261,12 +252,6 @@ export function checkContentOwnership(sources: ContentSources): void {
   // A city map's places (a background names where it is by one: placeId).
   for (const city of sources.cities)
     if (isObject(city.travel)) for (const place of objectList(city.travel.places)) define("place", place.id, city.file);
-  const quizzes = sources.quizFiles;
-  for (const quiz of quizzes.filter((item) => isObject(item.data))) {
-    const data = quiz.data as JsonObject;
-    define("quiz", data.id, quiz.file);
-    for (const question of objectList(data.questions)) define("question", question.id, quiz.file);
-  }
 
   const checkCity = (layer: ContentLayer, where: string, field: string, id: string) => {
     if (ownCities.get(layer.id)!.has(id) || !cityOwner.has(id)) return;
@@ -321,7 +306,7 @@ export function checkContentOwnership(sources: ContentSources): void {
     }
   }
 
-  // City, travel, quiz and Ink files.
+  // City, travel and Ink files.
   for (const city of sources.cities) {
     const { data, settings, travel } = city;
     if (isObject(data))
@@ -357,8 +342,6 @@ export function checkContentOwnership(sources: ContentSources): void {
     errors.push(`Reference to another layer: ${show(image.file)}${image.label ? ` ${image.label}` : ""} ${image.field} "${image.path}" ` +
       `is the image of ${show(served)}; ${scope}.`);
   }
-  for (const quiz of quizzes)
-    if (isObject(quiz.data)) checkReferences(quiz.file, "", [...fields(quiz.data, "landmark", ["landmarkId"]), ...fields(quiz.data, "city", ["cityId"])]);
   for (const story of sources.storyFiles) checkReferences(story.file, "", inkTagReferences(story.source));
   // Tours (tour design stage 2a): a city of their own journey, its map events, and what their conditions name.
   for (const tour of sources.tourFiles)

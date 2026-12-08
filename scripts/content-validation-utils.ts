@@ -16,7 +16,7 @@ export const schemaIssues = (error: unknown): SchemaIssue[] => {
   const issues = (error as { issues?: unknown } | undefined)?.issues;
   return Array.isArray(issues) ? issues : [];
 };
-/** One short line per problem: its position (e.g. `battles[0].id`) and the schema's message. */
+/** One short line per problem: its position (e.g. `dates[0].id`) and the schema's message. */
 export function schemaIssueLines(issues: readonly SchemaIssue[]): string {
   const position = (keys: readonly PropertyKey[]) =>
     keys.reduce<string>((text, key) => (typeof key === "number" ? `${text}[${key}]` : text ? `${text}.${String(key)}` : String(key)), "") || "(the whole file)";

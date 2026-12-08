@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { conditionSchema, RELATIONSHIP_AXES } from "./condition-schemas";
-import { battleQuestionSchema, quizQuestionSchema } from "./schemas";
+import { sceneQuestionSchema, quizQuestionSchema } from "./schemas";
 import { STORY_FILE_PATTERN } from "./story-address";
 import { japaneseText } from "./text-language";
 
@@ -14,7 +14,7 @@ import { japaneseText } from "./text-language";
  */
 
 const signed = z.number().int().safe();
-export const SCENE_KINDS = ["scene", "guide", "battle", "date"] as const;
+export const SCENE_KINDS = ["scene", "guide", "date"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
@@ -52,8 +52,8 @@ export const sceneAtSchema = z.union([
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide, observation and battle, a finale's battle
- * and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive after; docs/17 1-3.)
+ * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide, observation and landmark's scene
+ * (`after battle`: its quiz; docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive after; docs/17 1-3.)
  */
 export const AFTER_PARTS = ["guide", "observe", "battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
@@ -125,7 +125,6 @@ export type SceneDone = z.infer<typeof sceneDoneSchema>;
 /** Which main part a main scene is (a catalog points at it). */
 export const sceneMainSchema = z.union([
   z.object({ guide: id }).strict(),
-  z.object({ battle: id }).strict(),
   z.object({ date: id }).strict(),
 ]);
 export type SceneMain = z.infer<typeof sceneMainSchema>;
@@ -181,7 +180,7 @@ export const sceneEntrySchema = z.object({
    * The scene's quiz (docs/17 stage 2): its `::: quiz` blocks in order (each `-> quiz(n) ->` asks the n-th), each with the
    * sources a data file gives under the question's ID. Asked in the scene's talk; `quiz_score` reads the right answers.
    */
-  quiz: z.array(battleQuestionSchema).min(1).optional(),
+  quiz: z.array(sceneQuestionSchema).min(1).optional(),
   /** Its reasoning quiz (`-> reasoning ->`; sceneReasoningSchema). */
   reasoning: sceneReasoningSchema.optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */

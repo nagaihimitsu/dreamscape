@@ -320,8 +320,8 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   await ops.goTo(page, "p_duomo");
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
   await expectPictures(page);
-  await ops.readGuideToBattle(page);
-  await playUntil(page, (state) => state.activeBattle?.phase === "question");
+  await ops.readGuideToQuiz(page);
+  await playUntil(page, (state) => state.activeScene?.call === "question");
   await expect(page.getByTestId("answer-A")).toBeVisible();
   await expectPictures(page);
   // A part of a tune, as the music player asks for it.

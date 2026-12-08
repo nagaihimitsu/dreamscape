@@ -19,7 +19,7 @@ export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", 
  * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
  * tour's file, `places/<tourId>`, holds the scenes of its steps).
  */
-export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "battle", "date"];
+export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "date"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -153,8 +153,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
     openChoice = undefined;
     const stitch = STITCH_LINE.exec(line);
     if (stitch) {
-      if (afterHead) throw new Error(`A stitch right after the head of ${current.name} (${at(index)}): write the scene's first line before = ${stitch[1]} ` +
-        `(a battle: the head, then -> DONE, then its stitches)`);
+      if (afterHead) throw new Error(`A stitch right after the head of ${current.name} (${at(index)}): write the scene's first line before = ${stitch[1]}`);
       current.stitches.push(stitch[1]);
       continue;
     }
@@ -175,7 +174,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
   return { storyId, knots, source: kept.join("\n") };
 }
 
-/** The knots of the game's modules.ink a scene may call (a battle's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`. */
+/** The knots of the game's modules.ink a scene may call (a scene's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`. */
 export const MODULE_KNOTS = ["quiz", "reasoning"] as const;
 
 /** Whether a story file includes the game's modules.ink (a place file does; stage 5). */
@@ -183,7 +182,7 @@ export const includesModules = (source: string) => /^\s*INCLUDE\s+modules\.ink\s
 
 /**
  * Where a target goes from a knot: another knot, inside the knot (its stitch, label, a stitch's label), the end, a knot
- * of modules.ink (a battle's call), or nowhere known.
+ * of modules.ink (a scene's call), or nowhere known.
  */
 export function resolveTarget(file: Pick<PlaceFile, "knots">, from: PlaceKnot, target: string): { knot: string } | { module: string } | "inside" | "end" | undefined {
   if (target === "DONE" || target === "END") return "end";

@@ -8,7 +8,6 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   episodeCompleted: { episodeCompleted: "a_episode" },
   episodesCompleted: { episodesCompleted: { city: "a_city", atLeast: 1 } },
   cityCompleted: { cityCompleted: "a_city" },
-  battlePlayed: { battlePlayed: "a_battle" },
   landmarkVisited: { landmarkVisited: "a_landmark" },
   guideRead: { guideRead: "a_landmark" },
   sceneDone: { sceneDone: "an_encounter" },

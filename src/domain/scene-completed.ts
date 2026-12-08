@@ -7,18 +7,17 @@ import type { GameState } from "./game-state-schema";
 /** A scene as the room and the people met read it (the scene table's entry). */
 export type RoomScene = Pick<SceneEntry, "id" | "kind" | "main" | "at" | "story" | "knots" | "cityId" | "title">;
 /** The parts of the game it reads. */
-export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "completedGuideIds" | "battleRecords" | "playedDateIds">;
+export type RoomGame = Pick<GameState, "seenSceneIds" | "completedTourIds" | "completedGuideIds" | "playedDateIds">;
 
 /**
- * Whether the player has completed `scene`: an inserted scene seen to its end (any choice), a guide read, a battle
- * played to its result, a date played (a city's arrival, a tour's leg and an epilogue are scenes: seen).
+ * Whether the player has completed `scene`: an inserted scene seen to its end (any choice), a guide read, a date played (a
+ * city's arrival, a tour's leg, a quiz and an epilogue are scenes: seen).
  */
 export function sceneCompleted(scene: RoomScene, game: RoomGame): boolean {
   if (scene.kind === "scene") return game.seenSceneIds.includes(scene.id);
   const main = scene.main;
   if (!main) return false;
   if ("guide" in main) return game.completedGuideIds.includes(main.guide);
-  if ("battle" in main) return game.battleRecords.some((record) => record.battleId === main.battle);
   return game.playedDateIds.includes(main.date);
 }
 

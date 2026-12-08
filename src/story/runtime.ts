@@ -334,7 +334,7 @@ export function selectStoryChoice(
   /** The background of a fresh frame (no `previous`). */
   initialBackground = DEFAULT_BACKGROUND_ID,
   originKnot?: string,
-  /** The sticky parts of a fresh frame (no `previous`): a battle's `# bgm:`, `# weather:`, `# tint:` and `# ambience:` kept over its call. */
+  /** The sticky parts of a fresh frame (no `previous`): `# bgm:`, `# weather:`, `# tint:` and `# ambience:` kept over a call. */
   initialSticky?: FrameSticky,
 ): StoryStep {
   const story = runtime(storyId, saved, memoryIds, inventory, conditions);

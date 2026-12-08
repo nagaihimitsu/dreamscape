@@ -8,7 +8,7 @@ import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's reading of a quiz placed at a moment, on the sample journey (fictional), with its files changed in memory: a
 // `# scene` with its person, its quiz and its reasoning quiz (docs/17 stage 2c-1; it was a battle's knot with # at:, 時点のクイズ).
-// A battle's knot with # at: stops now; the scene's # when: is read as an inserted scene's (an unknown clue stops; a calendar part
+// The scene's # when: is read as an inserted scene's (an unknown clue stops; a calendar part
 // in a journey without one and a clue nothing gives are warned of), and guarantees its cond("…") on every path.
 
 const repository = path.resolve(".");
@@ -40,23 +40,16 @@ function sampleWith(changes: Record<string, (text: string) => string>): ContentS
 const head = (from: string, to: string) => ({ [STOP]: (text: string) => text.replace(HEAD, HEAD.replace(from, to)) });
 
 describe("a quiz scene at a moment, as content:build reads it", () => {
-  it("lists it as a scene of its moment, with its person, quiz and reasoning quiz, and no battle", () => {
+  it("lists it as a scene of its moment, with its person, quiz and reasoning quiz", () => {
     const content = validateContent(sample);
     const quiz = content.scenes.scenes.find((scene) => scene.id === QUIZ)!;
     expect(quiz).toMatchObject({ kind: "scene", at: [{ epilogue: "mihon" }], priority: -3, repeat: "once", when: { clue: BELL },
       people: ["smp_mihon_yona"], reasoning: { kind: "contradiction", correctClueIds: [BELL] } });
     expect(quiz.quiz?.length).toBeGreaterThan(0);
-    // Its # when: is not a map condition, and no battle of the catalog is it.
+    // Its # when: is not a map condition.
     expect(JSON.stringify(content.catalogOverrides["progression/journey.json"])).not.toContain(BELL);
-    const battles = (content.catalogOverrides["battles/catalog.json"] as { battles: { id: string }[] }).battles;
-    expect(battles.map((battle) => battle.id)).not.toContain(QUIZ);
   });
 
-  it("stops a battle's knot placed at a moment (a quiz placed at a moment is a # scene)", () => {
-    const tower = { [TOWER]: (text: string) => text.replace("=== smp_mihon_main_clock_tower ===\n# scene: battle\n",
-      "=== smp_mihon_main_clock_tower ===\n# scene: battle\n# at: epilogue mihon\n# priority: -4\n") };
-    expect(() => validateContent(sampleWith(tower))).toThrow(/A main part's knot takes no # at:[\s\S]*a quiz placed at a moment is a # scene/u);
-  });
 
   it("stops an unknown clue in its condition, and walks a cond(\"clue …\") its # when: guarantees as true", () => {
     expect(() => validateContent(sampleWith({ [STOP]: (text) => text.replace(`# when: clue ${BELL}`, "# when: clue smp_no_such_clue") })))

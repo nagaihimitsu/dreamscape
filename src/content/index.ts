@@ -21,8 +21,6 @@ import { type glossaryListSchema, type ListedTerm } from "./glossary";
 import { type miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
 import { type sceneConditionsSchema } from "./condition-schemas";
 import {
-  type battleCatalogSchema,
-  type QuizDefinition,
   type progressionSchema,
   type citySchema,
   type dateCatalogSchema,
@@ -56,7 +54,6 @@ function withoutJapaneseHelp<T>(data: T): T {
 // development server and the unit tests open every journey at once). Each is the same array or object throughout.
 /** The words of the countries visited, of the journeys loaded (learning/local-words.json; `# local_word:` teaches one). */
 export const localWords: readonly LocalWord[] = trusted<typeof localWordsCatalogSchema>("learning/local-words.json").words;
-export const battles = trusted<typeof battleCatalogSchema>("battles/catalog.json").battles;
 export const journeyConfig = trusted<typeof journeySchema>("progression/journey.json");
 export const episodes = journeyConfig.episodes;
 /**
@@ -116,8 +113,6 @@ export function getCityStoryBackground(cityId: string, placeId: string): string 
   return travelSettings.storyBackgroundId ?? (travel.places.find((place) => place.id === placeId) ??
     travel.places.find((place) => place.id === travelSettings.hotelPlaceId))?.backgroundId;
 }
-/** The quizzes of the journeys whose content is loaded, by quiz ID. */
-export const battleQuizzes: Record<string, QuizDefinition> = Object.create(null);
 /**
  * Every journey's tours (`tours/<tourId>.json`; tour design stage 2a). Fixture tours of the unit tests
  * are added here and removed again (src/dev/test-tours.ts), like the fixture cities.
@@ -153,8 +148,8 @@ export const dialogueExpressions = trusted<typeof dialogueExpressionCatalogSchem
 export const stories: Record<string, string> = Object.create(null);
 
 /**
- * A journey's part of the content (content:build, scripts/content-outputs.ts journeyParts): the stories, quizzes and
- * cities' travel of its folder, the bulk of the content. A production build serves each part as a plain file, its pack
+ * A journey's part of the content (content:build, scripts/content-outputs.ts journeyParts): the stories and cities' travel
+ * of its folder, the bulk of the content. A production build serves each part as a plain file, its pack
  * (journeys/<journeyId>/pack-<hash>.json, src/content/journey-part-files.ts), that the page reads when the journey opens
  * (loadJourneyContent; src/app/JourneyContentGate.tsx), so the title and a journey download no other journey's part.
  * The core layer's part (normally empty) comes with the game.
@@ -168,12 +163,12 @@ export const albumImages: AlbumImage[] = [];
 const albumPhotoIds: string[] = [];
 export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photoWith: {} };
 /**
- * A journey's part as content:build writes it (scripts/content-outputs.ts journeyParts): its quizzes, its cities' travel,
+ * A journey's part as content:build writes it (scripts/content-outputs.ts journeyParts): its cities' travel,
  * its translations, album images and SNS in their schemas' form (scripts/game-forms.ts), read without checking them again
  * (2026-11-29: on a slow phone, checking インド・ゴールデントライアングル編's part took about 0.2 s as it arrived).
  */
 type JourneyPart = {
-  marker: string; journeyId: string; stories: Record<string, string>; quizzes: Record<string, QuizDefinition>;
+  marker: string; journeyId: string; stories: Record<string, string>;
   /** The story ID of each knot of its stories (a scene's address is its knot's name: docs/16 stage 4c-3). */
   knots: Record<string, string>;
   travel: Record<string, unknown>; cities: Record<string, unknown>; settings: Record<string, unknown>;
@@ -185,7 +180,7 @@ type JourneyPart = {
 const loadedParts = new Set<string>();
 function addJourneyPart(data: unknown, journeyId?: string): void {
   const part = data as JourneyPart;
-  if (typeof part?.journeyId !== "string" || typeof part.quizzes !== "object") throw new Error(`Invalid journey content: ${journeyId ?? "shared"}`);
+  if (typeof part?.journeyId !== "string" || typeof part.stories !== "object") throw new Error(`Invalid journey content: ${journeyId ?? "shared"}`);
   if (journeyId !== undefined && part.journeyId !== journeyId) throw new Error(`Journey content mismatch: ${journeyId}`);
   if (loadedParts.has(part.journeyId)) return;
   // A journey's part comes as content:build wrote it (scripts/localized-content-plugin.ts leaves it): in English play, its
@@ -194,7 +189,6 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
   if (inEnglish) withoutJapaneseHelp(part.sns);
   // The shared part's catalogs are the catalogs the game holds: a journey's part is added to them.
   if (data !== sharedPart) addCatalogParts(part.catalogs);
-  for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quiz;
   for (const [cityId, travel] of Object.entries(part.travel)) registerCity(cityId, part.cities[cityId], travel, part.settings[cityId]);
   Object.assign(stories, part.stories);
   registerKnotFiles(part.knots);
@@ -244,7 +238,7 @@ function addEnglishPart(part: EnglishPart, journeyId: string): void {
   englishLoaded.add(journeyId);
 }
 const needsEnglish = (journeyId: string) => inEnglish && !englishLoaded.has(journeyId) && Object.hasOwn(englishLoaders, journeyId);
-/** Whether the journey's content is loaded: its stories, quizzes and cities can be read (in English play, in English). */
+/** Whether the journey's content is loaded: its stories and cities can be read (in English play, in English). */
 export function journeyContentLoaded(journeyId: string): boolean {
   return loadedParts.has(journeyId) && !needsEnglish(journeyId);
 }
@@ -335,9 +329,6 @@ function refreshTagContext(): void {
 }
 addBundledParts();
 export type {
-  BattleDefinition,
-  BattleReasoning,
-  QuizDefinition,
   QuizQuestion,
   DateDefinition,
   EffectDefinition,

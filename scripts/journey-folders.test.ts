@@ -15,7 +15,7 @@ import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
 import {
-  balanceSchema, battleCatalogSchema, citySchema, dateCatalogSchema, effectCatalogSchema,
+  balanceSchema, citySchema, dateCatalogSchema, effectCatalogSchema,
   presentationSchema, progressionSchema, responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { prepareContentFixture } from "../src/content/test-fixtures";
@@ -51,7 +51,6 @@ const journeyIds = () => (mirror("journeys/catalog.json").journeys as { id: stri
 
 /** The schemas the game parses each generated catalog with (src/content/*.ts). */
 const runtimeSchemas = {
-  "battles/catalog.json": battleCatalogSchema,
   "encounters/catalog.json": encounterCatalogSchema,
   // Read by content:build only (scripts/glossary-terms.ts writes what the game reads: generated/glossary.json).
   "glossary/terms.json": glossaryCatalogSchema,
@@ -136,12 +135,8 @@ describe("journey folders", () => {
 
       const repositorySources = loadContentSources(repository);
       const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle" && !isBlocksOnly(story)).map((story) => story.id);
-      const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle")
-        .map((quiz) => (quiz.data as { id: string }).id);
       expect(storyIds.length).toBeGreaterThan(0);
-      expect(quizIds.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(storyIds));
-      expect(Object.keys(generated("quizzes.json"))).toEqual(expect.arrayContaining(quizIds));
 
       const cityIds = parseMirror();
       const gt = readJson(path.join(clone, "manifest.json")).cities.map((city: { id: string }) => city.id);

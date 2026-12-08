@@ -46,16 +46,15 @@ type LineFrame = { text: string; choices: readonly { call?: string }[] } | null 
 function lineOnScreen(state: GameState): LineFrame {
   return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame)
     : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
-        : state.activeBattle ? (state.activeBattle.phase === "dialogue" ? state.activeBattle.frame : null)
-          : state.activeDate?.frame;
+      : state.activeDate?.frame;
 }
 
-/** Whether a frame offers the player a choice (a battle's call is the game's own, not one). */
+/** Whether a frame offers the player a choice (a scene's call to its quiz is the game's own, not one). */
 const offersChoice = (frame: LineFrame) => !!frame?.choices.some((choice) => !choice.call);
 
 /**
  * What a saved change (`previous` → `next`) did for the measure: a new line shown (the line on screen changed its
- * text), the first choice shown, a battle's quiz answered, a date started. Free time is the
+ * text), the first choice shown, a scene's quiz answered, a date started. Free time is the
  * screen's (GameApp). Never a relationship value.
  */
 export function introChange(previous: GameState, next: GameState): { lines: number; milestones: IntroMilestone[] } {
@@ -63,7 +62,8 @@ export function introChange(previous: GameState, next: GameState): { lines: numb
   const after = lineOnScreen(next);
   const milestones: IntroMilestone[] = [];
   if (offersChoice(after)) milestones.push("choice");
-  if ((next.activeBattle?.answers.length ?? 0) > (previous.activeBattle?.answers.length ?? 0)) milestones.push("quiz");
+  const answered = (state: GameState) => state.activeScene?.answers?.length ?? 0;
+  if (next.activeScene && answered(next) > (previous.activeScene?.runId === next.activeScene.runId ? answered(previous) : 0)) milestones.push("quiz");
   if (next.activeDate && next.activeDate.dateId !== previous.activeDate?.dateId) milestones.push("date");
   return { lines: after?.text && after.text !== before?.text ? 1 : 0, milestones };
 }

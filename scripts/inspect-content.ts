@@ -4,8 +4,6 @@ import { fileURLToPath } from "node:url";
 import { dateDestinationSchema, dateDestinationsSchema } from "../src/content/date-destinations";
 import {
   balanceSchema,
-  battleCatalogSchema,
-  battleSchema,
   citySchema,
   dateCatalogSchema,
   dateSchema,
@@ -39,8 +37,6 @@ import { loadContentSources, parseCatalog } from "./content-sources";
 import { errorText } from "./cli-error";
 
 const schemas = {
-  battle: battleSchema,
-  "battle-catalog": battleCatalogSchema,
   date: dateSchema,
   "date-catalog": dateCatalogSchema,
   "date-destination": dateDestinationSchema,
@@ -65,7 +61,6 @@ export type ContentType = keyof typeof schemas | "ink" | "data";
 /** The schema type of each catalog kind a data file's `catalogs` may give and this tool knows. */
 const CATALOG_TYPES: Partial<Record<MergedKind, keyof typeof schemas>> = {
   "tourism/catalog.json": "tourism-catalog",
-  "battles/catalog.json": "battle-catalog",
   "progression/journey.json": "journey",
   "romance/date_catalog.json": "date-catalog",
   "romance/date_destinations.json": "date-destinations",

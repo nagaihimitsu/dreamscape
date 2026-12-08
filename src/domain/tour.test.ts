@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cityContents, getTour, scenes, tours } from "../content";
 import { journeys } from "../content/journeys";
-import { cityStart, completedCity, finishEpisode, newJourney, playBattleToResult } from "../dev/scenario-builders";
+import { cityStart, completedCity, finishEpisode, newJourney, openLandmarkScene, playLandmarkScene, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
-import { startBattle } from "./battle";
-import { leaveBattleResult } from "./chapter";
 import { canDepart, getPlayerDeparture } from "./city-travel";
 import { validateGameState, type GameState } from "./game";
 import { planThen } from "./occasion";
@@ -33,16 +31,17 @@ function act(state: GameState, action: PlayerAction): GameState {
 const offered = (state: GameState, kind: PlayerAction["kind"]) => listPlayerActions(state).filter((action) => action.kind === kind);
 const book = (state: GameState, offerId: string = testTour.desk.id) => act(state, { kind: "book_tour", tourId: testTour.tourId, offerId });
 const rest = (state: GameState) => act(state, offered(state, "rest")[0]);
-/** Play the open scenes until `done` holds: guides closed, observations left, battles won, encounters with their first choice. */
+/** Play the open scenes until `done` holds: guides closed, observations left, quizzes answered right, encounters with their first choice. */
 function playUntil(initial: GameState, done: (state: GameState) => boolean): GameState {
   let state = initial;
   for (let step = 0; !done(state); step++) {
     expect(step, "the scene did not reach its end").toBeLessThan(300);
-    if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
+    const called = sceneCallStep(state);
+    if (called) { state = validateGameState(called); continue; }
     const actions = listPlayerActions(state);
     const first = (...kinds: PlayerAction["kind"][]) => kinds.map((kind) => actions.find((action) => action.kind === kind)).find(Boolean);
     const action = first("guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
-      "scene_next", "battle_leave");
+      "scene_next");
     expect(action, `no action to go on with: ${actions.map((item) => item.kind).join(", ")}`).toBeDefined();
     state = act(state, action!);
   }
@@ -59,7 +58,7 @@ const afterClockTower = () => finishEpisode(start(), "smp_mihon_main_clock_tower
 function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): GameState {
   let state = finishEpisode(start(), "smp_mihon_main_clock_tower");
   if (booking) state = book(state);
-  state = playUntil(playBattleToResult(validateGameState(startBattle(state, "smp_mihon_special_b_market"))), (current) => !current.activeBattle && !current.occasion);
+  state = playLandmarkScene(state, "smp_mihon_special_b_market");
   state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale")!);
   state = playUntil(state, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
   const choice = state.activeScene!.frame.choices.find((item) => item.optionId === option)!;
@@ -78,7 +77,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
       { kind: "book_tour", tourId: testTour.tourId, offerId: "web" }]);
     // Away from the hotel only the website sells it.
     const away = act(state, { kind: "travel", eventId: "smp_mihon_special_b_market", mode: "walk" });
-    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeBattle && !current.activeScene && !current.occasion);
+    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeScene && !current.occasion);
     expect(atMarket.travel.currentPlaceId).toBe("mihon_market");
     expect(getTourOffers(atMarket).map((choice) => choice.offer.id)).toEqual(["web"]);
   });
@@ -86,12 +85,11 @@ describe("tour offers and booking (tour stage 2a)", () => {
   it("lists nothing during a scene, with a tour booked, after it is finished, or while its event is locked or done", () => {
     install();
     const state = start();
-    expect(getTourOffers(validateGameState(startBattle(state, "smp_mihon_special_b_market")))).toEqual([]);
+    expect(getTourOffers(openLandmarkScene(state, "smp_mihon_special_b_market"))).toEqual([]);
     expect(getTourOffers(book(state))).toEqual([]);
     expect(getTourOffers({ ...state, completedTourIds: [testTour.tourId] })).toEqual([]);
-    // The event step's battle played outside a tour (a builder or Debug state): the tour is not offered.
-    const played = playBattleToResult(validateGameState(startBattle(state, testTour.eventId)));
-    expect(getTourOffers(leaveBattleResult(played, played.revision))).toEqual([]);
+    // The event step's quiz scene played outside a tour (a builder or Debug state): the tour is not offered.
+    expect(getTourOffers(playLandmarkScene(state, testTour.eventId))).toEqual([]);
     // A condition of the tour or of an offer.
     const tour = getTour(testTour.tourId)!;
     tour.when = { cityCompleted: testTour.cityId };
@@ -140,11 +138,10 @@ describe("tour offers and booking (tour stage 2a)", () => {
 
   it("keeps back the event steps' main-part payments from the booking on (the morning's visit can always pay them)", () => {
     install();
-    // The library battle pays 30 when first finished (its knot's # on_done: money -30, patched in: the battle's own scene in
-    // the sample's place file, the one the game reads for the battle).
+    // The library's quiz scene pays 30 when first finished (its knot's # on_done: money -30, patched in).
     const list = scenes as typeof scenes[number][];
-    const index = list.findIndex((scene) => scene.main && "battle" in scene.main && scene.main.battle === testTour.eventId);
-    if (index < 0) throw new Error(`Expected the scene of battle ${testTour.eventId}`);
+    const index = list.findIndex((scene) => scene.id === testTour.eventId);
+    if (index < 0) throw new Error(`Expected the quiz scene ${testTour.eventId}`);
     const original = list[index];
     list[index] = { ...structuredClone(original), done: { money: -30 } };
     try {
@@ -178,17 +175,18 @@ describe("the tour day (tour stage 2a)", () => {
     expect(morning.activeTourism?.phase).toBe("guide");
   });
 
-  it("goes back to the hotel after the visit: 「ツアーを続ける」, the back leg, the end at the schedule's last minute", () => {
+  it("goes back to the hotel after the visit: the back leg, the end at the schedule's last minute", () => {
     install();
     const morning = rest(book(afterClockTower()));
-    const result = playUntil(morning, (state) => state.activeBattle?.phase === "result");
-    expect(resultExitLabel(result)).toBe("ツアーを続ける");
-    const back = act(result, offered(result, "battle_leave")[0]);
+    // A result screen on the tour (the 「交際開始」 screen) names its exit 「ツアーを続ける」.
+    expect(resultExitLabel(morning)).toBe("ツアーを続ける");
+    // The visit's quiz scene ends with its last line; the tour goes on to its back leg.
+    const back = playUntil(morning, (state) => state.tour === null);
     expect(back.tour).toBeNull();
     expect(back.completedTourIds).toEqual([testTour.tourId]);
     expect(back.travel).toMatchObject({ currentPlaceId: testTour.hotelPlaceId, minute: tourSchedule(getTour(testTour.tourId)!).at(-1)!.end, returnReserve: 0, activeEvent: null });
     expect(back.occasion).toBeNull();
-    expect(tourLegsBetween(result, back).map((leg) => leg.id)).toEqual(["back"]);
+    expect(tourLegsBetween(morning, back).map((leg) => leg.id)).toEqual(["back"]);
     // The tour is not offered again.
     expect(getTourOffers(back)).toEqual([]);
   });
@@ -269,8 +267,7 @@ describe("the departure waits for a booked or running tour (tour stage 2a)", () 
     expect(canDepart(waiting)).toBe(false);
     const morning = rest(waiting);
     expect(morning.tour?.status).toBe("running");
-    const result = playUntil(morning, (state) => state.activeBattle?.phase === "result");
-    const left = act(result, offered(result, "battle_leave")[0]);
+    const left = playUntil(morning, (state) => state.tour === null);
     expect(left.currentCityId).toBe("test_city");
     expect(left.completedTourIds).toEqual([testTour.tourId]);
     expect(left.tour).toBeNull();

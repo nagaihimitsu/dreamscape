@@ -4,9 +4,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
+import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 import { validateJourney } from "../../scripts/journey-validation";
-import { battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
@@ -69,42 +68,10 @@ describe("Milan city content", () => {
       return questions;
     });
     expect(normalQuestions).toHaveLength(12);
-    const finale = result.battles.find(
-      (battle) => battle.cityId === cityData.id && battle.scope === "city_finale",
-    )!;
+    // The finale's quiz is its scene (docs/17 stage 2c-3a).
+    const finale = result.journey.episodes.find((episode) => episode.cityId === cityData.id && episode.kind === "city_finale")!;
     expect(finale.landmarkId).toBeNull();
-    expect(finale.cityId).toBe("milano");
-    expect(result.quizzes[finale.quizId].questions).toHaveLength(5);
-    expect(result.battleScenarios).toBeGreaterThan(0);
-  });
-
-  it("allows five questions and no landmark only for a city finale", async () => {
-    const result = await buildContent(fixture, false);
-    const boss = result.battles.find(
-      (battle) => battle.cityId === cityData.id && battle.scope === "city_finale",
-    )!;
-    const quiz = result.quizzes[boss.quizId];
-    expect(() => quizSchema.parse({ ...quiz, scope: undefined })).toThrow("A normal quiz needs three questions; a city finale needs five");
-    expect(() =>
-      quizSchema.parse({ ...quiz, questions: quiz.questions.slice(0, 3) }),
-    ).toThrow("A normal quiz needs three questions; a city finale needs five");
-    expect(() =>
-      battleSchema.parse({ ...boss, landmarkId: "last_supper" }),
-    ).toThrow("Only a city finale has no landmark; it names its city");
-    expect(() =>
-      battleSchema.parse({ ...boss, scope: undefined }),
-    ).toThrow("Only a city finale has no landmark; it names its city");
-  });
-
-  // The finale's quiz takes its city from the battle (its quiz blocks: docs/16 stage 4b-2), so the two cannot differ.
-  it("rejects a finale of an unknown city", async () => {
-    await changeCatalogEntry(fixture, "battles/catalog.json", "battles", "milano_city_boss_01", (finale: { scope?: string; cityId?: string }) => {
-      expect(finale.scope).toBe("city_finale");
-      finale.cityId = "unknown_city";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Unknown quiz city: milano_finale_quiz",
-    );
+    expect(result.scenes.scenes.find((scene) => scene.id === finale.sceneId)?.quiz).toHaveLength(5);
   });
 
   it("allows the sightseeing stops in any order while requiring all four for the finale", () => {

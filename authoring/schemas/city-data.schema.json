@@ -40,9 +40,6 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "battles/catalog.json": {
-          "$ref": "./battles-catalog.schema.json"
-        },
         "encounters/catalog.json": {
           "$ref": "./encounters-catalog.schema.json"
         },

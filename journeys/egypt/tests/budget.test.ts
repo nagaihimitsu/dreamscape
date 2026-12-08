@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
+import { dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
 import { insertedScenes } from "../../../src/domain/scene";
 import { getJourney, journeys } from "../../../src/content/journeys";
@@ -13,7 +13,7 @@ import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tou
 
 const journey = getJourney("egypt")!;
 const content: ProgressionContent = {
-  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   roundTrips: [{ cityId: "cairo", roundTripCityId: "luxor" }],
   travel: journey.cities.map((city) => {

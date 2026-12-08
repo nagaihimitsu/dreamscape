@@ -85,7 +85,7 @@ export function storyScene(id: string | null | undefined): SceneEntry | undefine
     ? scene : undefined;
 }
 
-/** The city of a date or a finale (a battle without a landmark), if it is one. */
+/** The city of a date or a finale, if it is one. */
 export function eventCity(eventId: string | null): string | undefined {
   if (eventId === null) return undefined;
   return dates.find((date) => date.id === eventId)?.chapterId ?? episodes.find((episode) => episode.id === eventId && episode.kind === "city_finale")?.cityId;

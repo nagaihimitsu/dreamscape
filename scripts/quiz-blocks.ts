@@ -1,8 +1,8 @@
-// A battle's quiz written where it is asked (docs/16 stage 4b-2): each question is a `::: quiz <questionId>` block in the
-// battle's knot, in the order the game asks them. The build reads the blocks out of the Ink, puts `-> quiz(n) ->` (the n-th
-// block of the knot) where each one stood and blank lines for its other lines (so Ink's line numbers stay the file's), and
-// makes the battle's quiz from them: its ID, landmark and city are the battle's (battles/catalog.json), the sources of each
-// question are in a data file's `sources`, under the question's ID.
+// A scene's quiz written where it is asked (docs/16 stage 4b-2, docs/17 stage 2): each question is a `::: quiz <questionId>`
+// block in the scene's knot, in the order the game asks them. The build reads the blocks out of the Ink, puts `-> quiz(n) ->`
+// (the n-th block of the knot) where each one stood and blank lines for its other lines (so Ink's line numbers stay the
+// file's), and makes the scene's questions from them; the sources of each question are in a data file's `sources`, under
+// the question's ID.
 //
 //   ::: quiz eg_cairo_citadel_clock_exchange
 //   difficulty: easy

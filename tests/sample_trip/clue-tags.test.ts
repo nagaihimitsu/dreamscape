@@ -11,7 +11,7 @@ import { applyChoiceEffects, applyDoneEffects, sceneById } from "../../src/domai
 import { screenFor } from "../../src/domain/screen";
 import { clueRecordAllowed } from "../../src/domain/tourism";
 import { beginTravelEvent } from "../../src/domain/travel-game";
-import { cityStart, openQuizScene, playBattleToResult } from "../../src/dev/scenario-builders";
+import { cityStart, sceneCallStep } from "../../src/dev/scenario-builders";
 import { ClueBookPage } from "../../src/features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../../src/features/tourism/clue-source";
 
@@ -47,7 +47,9 @@ function visitTower(prefer: readonly string[], until: (state: GameState) => bool
   const steps: { previous: GameState; next: GameState }[] = [];
   for (let step = 0; !until(state); step++) {
     expect(step, `the visit did not reach the expected step (${screenFor(state)})`).toBeLessThan(400);
-    if (state.activeBattle && state.activeBattle.phase !== "result") { state = restore(playBattleToResult(state)); continue; }
+    // A scene's quiz is answered right (the scenario builder's player).
+    const called = sceneCallStep(state);
+    if (called) { state = restore(called); continue; }
     const actions = listPlayerActions(state).filter((action) => !MAP.includes(action.kind));
     const choices = state.activeScene?.frame?.choices ?? [];
     const action = actions.find((item) => item.kind === "scene_choose" &&
@@ -118,24 +120,6 @@ describe("a clue heard in conversation", () => {
     expect(clueRecordedNotice(start, { ...start, discoveredClueIds: [RAIN, "smp_obs_mihon_market_rows"] })).toBe("手がかり帳に2件を記録しました。");
   });
 
-  it("says nothing for a clue found in the observation a quiz was left for (「観光に戻って調べる」: the quiz stays underneath)", () => {
-    const battle = openQuizScene(cityStart("mihon"), "smp_mihon_main_clock_tower_battle", 0);
-    const observe = listPlayerActions(battle).find((action) => action.kind === "battle_observe");
-    expect(observe, "the clock tower's quiz offers 「観光に戻って調べる」").toBeDefined();
-    let state = restore(applyPlayerAction(battle, playerActionChange(observe!, () => 0), () => 0));
-    for (let step = 0; state.activeTourism?.phase === "guide"; step++) {
-      expect(step).toBeLessThan(300);
-      const actions = listPlayerActions(state);
-      state = restore(applyPlayerAction(state, playerActionChange(actions[0], () => 0), () => 0));
-    }
-    expect(state.activeBattle).not.toBeNull();
-    expect(screenFor(state)).toBe("tourism");
-    const discover = listPlayerActions(state).find((action) => action.kind === "discover");
-    expect(discover, "the observation offers a clue to find").toBeDefined();
-    const found = restore(applyPlayerAction(state, playerActionChange(discover!, () => 0), () => 0));
-    expect(found.discoveredClueIds.length).toBeGreaterThan(state.discoveredClueIds.length);
-    expect(clueRecordedNotice(state, found)).toBeNull();
-  });
 });
 
 describe("the clue book for a clue heard in conversation", () => {
@@ -145,11 +129,10 @@ describe("the clue book for a clue heard in conversation", () => {
     selectedIds: [], maxSelections: 1 as const, selectionEnabled: true, canToggle: () => true, onSelect: () => {} };
   const provenance = (markup: string) => [...markup.matchAll(/class="case-provenance">([^<]*)</gu)].map((match) => match[1]);
 
-  it("says 「会話で聞いた」 in a reasoning battle and a city finale, with no landmark photo; an observed clue keeps its words", () => {
+  it("says 「会話で聞いた」 in a reasoning quiz, with no landmark photo; an observed clue keeps its words", () => {
     const observedCase = book({ landmarkId: MARKET, reasoning });
     expect(provenance(observedCase)).toEqual(["観察済み"]);
     expect(observedCase).toContain("資料カード");
-    expect(provenance(book({ cityId: "mihon" }))).toEqual(["見本の朝市"]);
     expect(provenance(book({ landmarkId: MARKET, reasoning, discoveredIds: [] }))).toEqual(["ケース資料"]);
     patch("smp_mihon_clock_bell", onChoice("stay_below", [RAIN]));
     const heardCase = book({ landmarkId: MARKET, reasoning });
@@ -157,10 +140,6 @@ describe("the clue book for a clue heard in conversation", () => {
     // The pill says it was heard: no heading says it again (read aloud twice otherwise).
     expect(heardCase).not.toContain("会話で聞いたこと");
     expect(heardCase).not.toContain(`data-testid="clue-image-${RAIN}"`);
-    const heardCity = book({ cityId: "mihon" });
-    expect(provenance(heardCity)).toEqual(["会話で聞いた"]);
-    expect(heardCity).not.toContain("会話で聞いたこと");
-    expect(heardCity).not.toContain(`data-testid="clue-image-${RAIN}"`);
     // A book with no pill (the landmark's, from its observation) names it heard in its heading.
     expect(book({ landmarkId: MARKET })).toContain("会話で聞いたこと");
     // Not found yet, a case file is a case file however it would be recorded: its mark, its form and its photo.

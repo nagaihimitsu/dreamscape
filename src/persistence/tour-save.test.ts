@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { getTour } from "../content";
-import { finishEpisode, newJourney, playBattleToResult, sceneCallStep } from "../dev/scenario-builders";
+import { finishEpisode, newJourney, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
 import { validateGameState, type GameState } from "../domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../domain/player-action";
@@ -33,19 +33,18 @@ function roundTrip(state: GameState): GameState {
   expect(loaded).toEqual({ status: "loaded", state });
   return state;
 }
-/** Each stop of the visit until the tour is over: the guide, the observation, the battle, its result, the scenes after it. */
+/** Each stop of the visit until the tour is over: the guide, the observation, the quiz scene (its questions and feedback), the scenes after it. */
 function visitStops(initial: GameState): GameState[] {
   const stops: GameState[] = [];
   let state = initial;
   for (let step = 0; state.tour?.status === "running"; step++) {
     expect(step).toBeLessThan(300);
     stops.push(state);
-    if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
-    // A scene's quiz and reasoning quiz (docs/17 stage 2; the library's scene after its battle).
+    // A scene's quiz and reasoning quiz (docs/17 stage 2).
     const called = sceneCallStep(state);
     if (called) { state = called; continue; }
     state = act(state, first(state, "guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
-      "scene_next", "battle_leave"));
+      "scene_next"));
   }
   stops.push(state);
   return stops;
@@ -67,19 +66,19 @@ describe("a tour through save and load (save v18)", () => {
     const stops = visitStops(state);
     expect(stops.some((stop) => stop.activeTourism?.phase === "guide")).toBe(true);
     expect(stops.some((stop) => stop.activeTourism?.phase === "exploring")).toBe(true);
-    expect(stops.some((stop) => stop.activeBattle && stop.activeBattle.phase !== "result")).toBe(true);
-    expect(stops.some((stop) => stop.activeBattle?.phase === "result")).toBe(true);
+    expect(stops.some((stop) => stop.activeScene?.call === "question")).toBe(true);
+    expect(stops.some((stop) => stop.activeScene?.call === "feedback")).toBe(true);
     for (const stop of stops) roundTrip(stop);
     expect(stops.at(-1)!.completedTourIds).toEqual([testTour.tourId]);
   });
 
-  it("reloads a running tour at a scene after its visit's battle (the clock tower's encounter)", () => {
+  it("reloads a running tour at a scene after its visit's quiz scene (the clock tower's encounter)", () => {
     cleanup = installTourTestCity({ place: "clock_tower", required: false });
     const morning = rest(book(newJourney(testTour.journeyId)));
     let state = morning;
     for (let step = 0; state.tour?.status !== "running"; step++) state = act(state, first(state, "scene_choose", "scene_finish", "scene_next"));
     const stops = visitStops(state);
-    const after = stops.filter((stop) => stop.activeScene && stop.occasion?.ran.includes("battle"));
+    const after = stops.filter((stop) => stop.activeScene && stop.occasion?.ran.includes("scene") && stop.occasion.at !== "main:scene");
     expect(after.length).toBeGreaterThan(0);
     for (const stop of after) roundTrip(stop);
   });

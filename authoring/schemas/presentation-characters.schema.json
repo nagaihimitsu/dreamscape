@@ -294,17 +294,6 @@
         "additionalProperties": false
       }
     },
-    "battleCharacters": {
-      "type": "object",
-      "propertyNames": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]*$"
-      },
-      "additionalProperties": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]*$"
-      }
-    },
     "expressionIds": {
       "minItems": 1,
       "type": "array",

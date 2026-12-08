@@ -40,11 +40,11 @@ import type { DialogueObserver } from "./dialogue-line-validation";
 // Warnings (not stopped): a choice point with only 「また今度」 and choices needing items not guaranteed there; a
 // mini-game whose 「おまかせ」 outcome is a 「また今度」 choice (おまかせ then never finishes the scene).
 //
-// A battle (stage 5, `battle`): the walk answers its calls as the game does (modules.ink): each
+// A scene's quiz and reasoning quiz (docs/17 stage 2, `calls`): the walk answers its calls as the game does (modules.ink): each
 // `-> quiz(n) ->` (the n-th quiz block of the knot, read out by the build: scripts/quiz-blocks.ts) right and wrong, each `-> reasoning ->` with every action (B: press, evidence success and failure; C:
 // success and failure), and stops the build when a path calls quiz out of order or not 1..n once each (A16), meets the
-// reasoning stop elsewhere than after quiz(roundIndex) (battles/catalog.json), ends without it, or when a state is reached
-// from which the battle never ends (for example `-> stop` after the evidence's success too; decision 35). A path that comes
+// reasoning stop elsewhere than after quiz(roundIndex) (the data file's "scenes" `reasoning`), ends without it, or when a state
+// is reached from which the scene never ends (for example `-> stop` after the evidence's success too; decision 35). A path that comes
 // back to a state already walked (the stop point after a press) is walked once.
 
 export type SceneWalkInput = {
@@ -69,12 +69,12 @@ export type SceneWalkInput = {
   observe?: DialogueObserver;
   /** Romance choice points: the knot whose choice points are counted (a date's own knot) and how many each path must meet (A14). */
   romanceChoices?: { knot: string; count: number };
-  /** A battle (stage 5): how many quizzes it calls and, for a special battle, its reasoning. */
-  battle?: { quizzes: number; reasoning?: { kind: "contradiction" | "connection"; roundIndex: number } };
+  /** A scene's quiz and reasoning quiz (docs/17 stage 2): how many quiz blocks it calls and its reasoning, if it has one. */
+  calls?: { quizzes: number; reasoning?: { kind: "contradiction" | "connection"; roundIndex: number } };
   onWarning?: (message: string) => void;
   /**
    * Who stands on the scene's stage (src/components/scene-stage.ts): its kind, the figure of `# speaker: enemy` (the
-   * scene's `# person:` with a figure, a battle's opponent) and the people's figures. With it, a line's `# leave:` that
+   * scene's `# person:` with a figure) and the people's figures. With it, a line's `# leave:` that
    * names someone not on the stage there is warned (walkStage).
    */
   stage?: { kind: SceneKind; enemyFigure?: string; people: StoryStateCatalog["people"] };
@@ -165,7 +165,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   const cues = {
     heroine: staging.heroineReaction || (talk && staging.emotion && speaker === "narrator"),
     enemy: talk ? staging.enemyReaction || (staging.emotion && speaker === "enemy")
-      : kind !== "guide" && staging.enemyReaction && (kind === "date" || kind === "battle" || !!stage.enemyFigure),
+      : kind !== "guide" && staging.enemyReaction && (kind === "date" || !!stage.enemyFigure),
   };
   if (staging.together) checkTogether(staging.together, stage.people, scene, kind);
   const frame = { speaker, ...(line.personId ? { speakerPersonId: line.personId } : {}),
@@ -181,7 +181,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   return stageAfter(previous, stageLine({ ...frame, leave: staging.leave }, stage.people, cues), scene);
 }
 
-const KIND_JA: Record<SceneKind, string> = { scene: "場面", battle: "バトル", date: "デート", guide: "観光案内" };
+const KIND_JA: Record<SceneKind, string> = { scene: "場面", date: "デート", guide: "観光案内" };
 
 /**
  * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (2026-11-15; the tag's form,
@@ -238,7 +238,7 @@ export function walkScene(walked: SceneWalkInput): number {
        * taken by the path's own story: building a story for the step alone doubled a walk's stories, 2026-11-30). */
       choose?: { index: number; variables?: Record<string, string | number | boolean> };
       overrides: Record<string, boolean>; trueTexts: string[]; spent: string[]; thens: number; romance: number; speaker: Speaker;
-      /** A battle's quizzes called so far, its score and whether it reached its reasoning stop. */
+      /** The scene's quizzes called so far, its score and whether it reached its reasoning stop. */
       quizzes: number; score: number; reasoned: boolean;
       /** What the choices before on the path paid (negative) or gave (positive): money. */
       money: number;
@@ -246,7 +246,7 @@ export function walkScene(walked: SceneWalkInput): number {
       autoChain: string[];
       /** The person of the speaker's `# speaker: <person ID>`, kept as the frame keeps it; who stands on the stage (input.stage). */
       personId?: string; stage?: Stage };
-    // A battle's states (its stop points, by where they stop and what the path holds) and where each goes: every one must reach the end.
+    // A quiz scene's states (its stop points, by where they stop and what the path holds) and where each goes: every one must reach the end.
     const graph = new Map<string, { next: Set<string>; where: string }>();
     const edge = (from: string, to: string) => graph.get(from)?.next.add(to);
     const make = (overrides: Record<string, boolean>, trueTexts: string[]) => {
@@ -268,7 +268,7 @@ export function walkScene(walked: SceneWalkInput): number {
     if (result && first.variablesState.GlobalVariableExistsWithName("romance_result")) first.variablesState.$("romance_result", result);
     if (input.start) first.ChoosePathString(input.start);
     const seen = new Set<string>();
-    const battle = input.battle;
+    const quiz = input.calls;
     const visit = (path: Path, choiceTags: readonly string[], from = "") => {
       const trueTexts = [...path.trueTexts];
       const story = make(path.overrides, trueTexts);
@@ -298,7 +298,7 @@ export function walkScene(walked: SceneWalkInput): number {
         }
         if (tags.emotion !== undefined) explicitEmotion = true;
         gatherStaging(staging, tags);
-        if (battle && tags.effects.length) throw new Error(`A battle's lines take no # effect: (${input.label}); a choice's tags say what it does`);
+        if (quiz && tags.effects.length) throw new Error(`A quiz scene's lines take no # effect: (${input.label}); a choice's tags say what it does`);
         if (text && game?.line) throw new Error(`# minigame: ${game.tag.id} in ${input.label} is on the line "${game.line}", but the line "${text}" comes ` +
           `after it: write # minigame: on the line right before the choice set it plays`);
         if (tags.minigame) game = { tag: tags.minigame, line: text };
@@ -335,33 +335,33 @@ export function walkScene(walked: SceneWalkInput): number {
           ...(game.tag.art ? { art: { ...game.tag.art } } : {}), ...(game.tag.params ? { params: { ...game.tag.params } } : {}),
           ...(game.tag.retry ? { retry: true as const } : {}), ...(stage?.opposite ? { person: stage.opposite.figure } : {}), line: game.line });
       }
-      if (calls.some(Boolean) && choices.length !== 1) throw new Error(`A battle's call is offered with other choices in ${input.label}: write a quiz block and -> reasoning -> on their own lines`);
+      if (calls.some(Boolean) && choices.length !== 1) throw new Error(`A quiz's call is offered with other choices in ${input.label}: write a quiz block and -> reasoning -> on their own lines`);
       if (!choices.length) {
         if (path.thens > 1) throw new Error(`A path of ${input.label} meets ${path.thens} then: (at most one per path, the head's counted; A8)`);
         if (input.romanceChoices && path.romance !== input.romanceChoices.count)
           throw new Error(`Expected ${input.romanceChoices.count} romance choice moments in ${input.label}; a path meets ${path.romance}`);
-        if (battle && path.quizzes !== battle.quizzes)
-          throw new Error(`A path of ${input.label} ends after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: every path asks the knot's quiz blocks 1..${battle.quizzes} once each, in order (A16)`);
-        if (battle?.reasoning && !path.reasoned)
-          throw new Error(`A path of ${input.label} ends without -> reasoning ->: a special battle stops there after quiz(${battle.reasoning.roundIndex}) on every path`);
+        if (quiz && path.quizzes !== quiz.quizzes)
+          throw new Error(`A path of ${input.label} ends after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: every path asks the knot's quiz blocks 1..${quiz.quizzes} once each, in order (A16)`);
+        if (quiz?.reasoning && !path.reasoned)
+          throw new Error(`A path of ${input.label} ends without -> reasoning ->: a reasoning quiz stops there after quiz(${quiz.reasoning.roundIndex}) on every path`);
         edge(from, "end");
         routes++;
         return;
       }
       const call = calls[0];
-      if (call && !battle) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a call of a scene's quiz (a quiz block, -> reasoning ->): ${input.label} has none`);
-      const key = battle
+      if (call && !quiz) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a call of a scene's quiz (a quiz block, -> reasoning ->): ${input.label} has none`);
+      const key = quiz
         ? `${stopKey(choices)}|${JSON.stringify(path.overrides)}|${path.thens}|${path.quizzes}|${path.score}|${path.reasoned}|${path.money}|` +
           `${["reasoning_action", "evidence_result", "romance_result"].map((name) => String(story.variablesState.$(name))).join(",")}`
         : `${story.state.currentPathString}|${JSON.stringify(path.overrides)}|${path.thens}|${path.romance}|${path.money}|${choices.map((choice) => choice.text).join("/")}`;
-      if (battle) {
+      if (quiz) {
         edge(from, key);
         if (!graph.has(key)) graph.set(key, { next: new Set(), where: call === "quiz" ? `quiz(${path.quizzes + 1})` : call === "reasoning" ? `the reasoning stop` :
           `the choice "${choices[0].text.trim()}" after ${path.quizzes ? `quiz(${path.quizzes})` : "the start"}` });
       }
       if (seen.has(key)) { routes++; return; }
       seen.add(key);
-      if (call && battle) {
+      if (call && quiz) {
         const checkpoint = story.state.ToJson();
         const answer = (variables: Record<string, string | number | boolean>, next: Partial<Path>) => {
           // The game starts a fresh frame after a call; the opponent asks the quiz on the stage (a cue).
@@ -371,22 +371,22 @@ export function walkScene(walked: SceneWalkInput): number {
         if (call === "quiz") {
           const arg = story.variablesState.$("call_arg");
           if (arg !== path.quizzes + 1)
-            throw new Error(`A path of ${input.label} calls quiz(${String(arg)}) where quiz(${path.quizzes + 1}) comes next: ask the knot's quiz blocks 1..${battle.quizzes} once each, in order (A16)`);
-          if (path.quizzes + 1 > battle.quizzes)
-            throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}), but its quiz has ${battle.quizzes} questions (A16)`);
-          if (battle.reasoning && path.quizzes === battle.reasoning.roundIndex && !path.reasoned)
-            throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}) before -> reasoning ->: battles/catalog.json puts the reasoning ` +
-              `before question ${battle.reasoning.roundIndex + 1} (roundIndex ${battle.reasoning.roundIndex}), after quiz(${battle.reasoning.roundIndex})`);
+            throw new Error(`A path of ${input.label} calls quiz(${String(arg)}) where quiz(${path.quizzes + 1}) comes next: ask the knot's quiz blocks 1..${quiz.quizzes} once each, in order (A16)`);
+          if (path.quizzes + 1 > quiz.quizzes)
+            throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}), but its quiz has ${quiz.quizzes} questions (A16)`);
+          if (quiz.reasoning && path.quizzes === quiz.reasoning.roundIndex && !path.reasoned)
+            throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}) before -> reasoning ->: the scene's reasoning comes ` +
+              `before question ${quiz.reasoning.roundIndex + 1} (roundIndex ${quiz.reasoning.roundIndex}), after quiz(${quiz.reasoning.roundIndex})`);
           for (const correct of [false, true])
             answer({ quiz_correct: correct, answer_correct: correct, quiz_score: path.score + Number(correct), battle_score: path.score + Number(correct) },
               { quizzes: path.quizzes + 1, score: path.score + Number(correct) });
           return;
         }
-        if (!battle.reasoning) throw new Error(`-> reasoning -> in ${input.label}: it has no reasoning (a battle's in battles/catalog.json, a scene's in its data file's "scenes"; a reasoning quiz B or C stops there)`);
-        if (path.quizzes !== battle.reasoning.roundIndex)
-          throw new Error(`A path of ${input.label} meets -> reasoning -> after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: battles/catalog.json puts it ` +
-            `after quiz(${battle.reasoning.roundIndex}) and before quiz(${battle.reasoning.roundIndex + 1}) (roundIndex ${battle.reasoning.roundIndex})`);
-        const actions = [...(battle.reasoning.kind === "contradiction" ? [{ reasoning_action: "press", evidence_result: "" }] : []),
+        if (!quiz.reasoning) throw new Error(`-> reasoning -> in ${input.label}: it has no reasoning (a scene's is in its data file's "scenes"; a reasoning quiz B or C stops there)`);
+        if (path.quizzes !== quiz.reasoning.roundIndex)
+          throw new Error(`A path of ${input.label} meets -> reasoning -> after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: the scene's reasoning comes ` +
+            `after quiz(${quiz.reasoning.roundIndex}) and before quiz(${quiz.reasoning.roundIndex + 1}) (roundIndex ${quiz.reasoning.roundIndex})`);
+        const actions = [...(quiz.reasoning.kind === "contradiction" ? [{ reasoning_action: "press", evidence_result: "" }] : []),
           { reasoning_action: "evidence", evidence_result: "success" }, { reasoning_action: "evidence", evidence_result: "failure" }];
         for (const variables of actions) answer(variables, { reasoned: true });
         return;
@@ -457,11 +457,11 @@ export function walkScene(walked: SceneWalkInput): number {
           romance: path.romance + (romanceHere ? 1 : 0), speaker, personId, stage }, choice.tags ?? [], key);
       });
     };
-    if (battle) graph.set("", { next: new Set(), where: "the start" });
+    if (quiz) graph.set("", { next: new Set(), where: "the start" });
     visit({ saved: first.state.ToJson(), overrides: {}, trueTexts: [], spent: [], thens: input.headThen ? 1 : 0, romance: 0, speaker: "narrator", autoChain: [], money: 0,
       quizzes: 0, score: 0, reasoned: false }, []);
-    if (battle) {
-      // Every state the battle reaches must still reach its end (a stop point that only comes back to itself would hold the player).
+    if (quiz) {
+      // Every state the quiz scene reaches must still reach its end (a stop point that only comes back to itself would hold the player).
       const ends = new Set<string>(["end"]);
       for (let grown = true; grown;) {
         grown = false;
@@ -469,7 +469,7 @@ export function walkScene(walked: SceneWalkInput): number {
       }
       // The deepest such state walked (the start is one too, when every way from it is stuck).
       const stuck = [...graph].reverse().find(([node]) => !ends.has(node));
-      if (stuck) throw new Error(`${input.label} never ends from ${stuck[1].where}: every way on from there comes back to it (a battle ends on every path; ` +
+      if (stuck) throw new Error(`${input.label} never ends from ${stuck[1].where}: every way on from there comes back to it (a quiz scene ends on every path; ` +
         `for example, after the evidence's success the flow goes on instead of -> stop; decision 35)`);
     }
   }

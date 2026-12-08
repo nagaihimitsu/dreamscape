@@ -274,94 +274,6 @@ export const progressionSchema = z
 export { japaneseText } from "./text-language";
 import { japaneseText } from "./text-language";
 
-const uniqueEvidenceIds = z
-  .array(id)
-  .refine(
-    (ids) => new Set(ids).size === ids.length,
-    "Evidence IDs must be unique",
-  );
-// The battle's Ink writes the proof's lines: the claim in the helper knot <battle>_claim (the press in <battle>_press), the
-// rest after `-> reasoning ->` by reasoning_action and evidence_result.
-// roundIndex: the question the proof leads to (a normal quiz has 3, a city finale 5; content:build checks it against the quiz).
-const reasoningFields = {
-  roundIndex: z.number().int().min(0).max(4),
-  caseClueIds: uniqueEvidenceIds.min(3).max(5),
-};
-
-/** One exceptional round; the conclusion is still an ordinary English three-choice quiz. */
-export const battleReasoningSchema = z
-  .discriminatedUnion("kind", [
-    z
-      .object({
-        ...reasoningFields,
-        kind: z.literal("contradiction"),
-        correctClueIds: uniqueEvidenceIds.length(1),
-      })
-      .strict(),
-    z
-      .object({
-        ...reasoningFields,
-        kind: z.literal("connection"),
-        correctClueIds: uniqueEvidenceIds.length(2),
-      })
-      .strict(),
-  ])
-  .refine(
-    (reasoning) =>
-      reasoning.correctClueIds.every((id) =>
-        reasoning.caseClueIds.includes(id),
-      ),
-    "Correct evidence must be available in the case materials",
-  );
-
-export const battleSchema = z
-  .object({
-    id,
-    titleJa: japaneseText,
-    descriptionJa: japaneseText,
-    landmarkId: id.nullable(),
-    scope: z.literal("city_finale").optional(),
-    cityId: id.optional(),
-    enemyNameJa: japaneseText,
-    enemyTitleJa: japaneseText,
-    enemyDescriptionJa: japaneseText,
-    /** A one-line quote of the opponent's on the name plate a normal battle opens with (shown as written). */
-    enemyQuoteJa: japaneseText.optional(),
-    storyId: storyAddressSchema,
-    quizId: id,
-    backgroundId: id,
-    portrait: z
-      .enum(["porter", "fortune", "archivist", "conductor", "abstract"])
-      .optional(),
-    // Deliberately no default: an omitted format is an ordinary A battle, and its
-    // definition (and content fingerprint) stays exactly as authored.
-    format: z.enum(["A", "B", "C"]).optional(),
-    reasoning: battleReasoningSchema.optional(),
-  })
-  .strict()
-  .refine((battle) => {
-    if ((battle.format ?? "A") === "A") return battle.reasoning === undefined;
-    return (
-      battle.reasoning?.kind ===
-      (battle.format === "B" ? "contradiction" : "connection")
-    );
-  }, "Battle format and reasoning kind must agree")
-  .refine(
-    (battle) =>
-      battle.scope === "city_finale"
-        ? battle.landmarkId === null && !!battle.cityId
-        : battle.landmarkId !== null && battle.cityId === undefined,
-    "Only a city finale has no landmark; it names its city",
-  );
-
-export const battleCatalogSchema = z
-  .object({
-    schemaVersion: version,
-    // Empty since the city finales are scenes (docs/17 stage 2c-3a); the catalog goes in 2c-4.
-    battles: z.array(battleSchema),
-  })
-  .strict();
-
 /**
  * A quiz's question (docs/16 stage 4b, 2026-12-04 user decision): in Japanese only. The English version shows its English
  * (the journey's English table, en/; a question without it shows in Japanese).
@@ -404,25 +316,24 @@ export const quizQuestionSchema = z
   .strict();
 
 /**
- * A battle's question: the heroine's optional lines by its quiz card and the optional reveal on the landmark
- * photo under its explanation (an encounter's quiz has no hint button and no explanation card, so its question
- * has none of them).
+ * A scene quiz's question (a `::: quiz` block; docs/17 stage 2): the heroine's optional lines by its quiz card and the optional
+ * reveal on the landmark photo under its explanation.
  */
-export const battleQuestionSchema = quizQuestionSchema.extend({
+export const sceneQuestionSchema = quizQuestionSchema.extend({
   /** The hint in her own words, shown in place of hintJa as her whisper. */
   hintHeroineJa: japaneseText.optional(),
   /** Her short line beside the explanation of a right answer. */
   heroineCorrectJa: japaneseText.optional(),
   /**
-   * A part of the battle's landmark photo that the answer's feedback zooms toward and outlines (fractions of the
-   * photo, as an observation hotspot's region). content:build checks that the battle has a landmark photo.
+   * A part of a landmark photo that the answer's feedback zooms toward and outlines (fractions of the photo, as an
+   * observation hotspot's region; the photo is reveal_photo:'s, else the landmark's). content:build checks the photo.
    */
   revealRegion: imageRegionSchema(
     "写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています。x + 幅 と y + 高さ を1以下にしてください" +
     "（Reveal region exceeds image bounds）",
   ).optional(),
   /**
-   * The photo of the reveal (2026-11-30): one of the battle's landmark's observation photos (its imageAssetId and
+   * The photo of the reveal (2026-11-30): one of a landmark's observation photos (its imageAssetId and
    * observationImageAssetIds; content:build checks it), only with a revealRegion. Without it, the landmark's imageAssetId.
    */
   revealImageAssetId: id.optional(),
@@ -430,30 +341,5 @@ export const battleQuestionSchema = quizQuestionSchema.extend({
   revealCaptionJa: japaneseText.optional(),
 });
 
-export const quizSchema = z
-  .object({
-    schemaVersion: version,
-    id,
-    landmarkId: id.nullable(),
-    scope: z.literal("city_finale").optional(),
-    cityId: id.optional(),
-    questions: z.array(battleQuestionSchema).min(3).max(5),
-  })
-  .strict()
-  .refine(
-    (quiz) =>
-      quiz.scope === "city_finale"
-        ? quiz.landmarkId === null &&
-          !!quiz.cityId &&
-          quiz.questions.length === 5
-        : quiz.landmarkId !== null &&
-          quiz.cityId === undefined &&
-          quiz.questions.length === 3,
-    "A normal quiz needs three questions; a city finale needs five",
-  );
-
-export type BattleDefinition = z.infer<typeof battleSchema>;
-export type BattleReasoning = z.infer<typeof battleReasoningSchema>;
-export type QuizDefinition = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
-export type BattleQuestion = z.infer<typeof battleQuestionSchema>;
+export type SceneQuestion = z.infer<typeof sceneQuestionSchema>;

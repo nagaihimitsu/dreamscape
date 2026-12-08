@@ -70,10 +70,9 @@ const wardrobeSchema = z.object({
 export const characterCatalogSchema = z.object({
   schemaVersion: z.literal(1),
   characters: z.array(characterSchema).min(1),
-  battleCharacters: z.record(id, id).optional(),
   expressionIds: z.array(id).min(1).optional(),
   wardrobe: wardrobeSchema.optional(),
-}).strict().superRefine(({ characters, battleCharacters, expressionIds, wardrobe }, context) => {
+}).strict().superRefine(({ characters, expressionIds, wardrobe }, context) => {
   const ids = new Set<string>();
   for (const character of characters) {
     if (ids.has(character.id)) context.addIssue({ code: "custom", message: `Duplicate character ID: ${character.id}` });
@@ -111,9 +110,6 @@ export const characterCatalogSchema = z.object({
     }
   }
   if (expressionIds && new Set(expressionIds).size !== expressionIds.length) context.addIssue({ code: "custom", message: "Duplicate expression ID" });
-  for (const [battleId, characterId] of Object.entries(battleCharacters ?? {})) {
-    if (!ids.has(characterId)) context.addIssue({ code: "custom", message: `Unknown character ID for battle ${battleId}: ${characterId}` });
-  }
   if (wardrobe) {
     const heroineCostumes = characters.find((character) => character.id === "heroine")?.costumes ?? [];
     const checkCostume = (costume: string | undefined, pose: string | undefined, source: string) => {
@@ -179,11 +175,6 @@ export function resolveCharacterCostume(character: CharacterAsset, wardrobe: War
     ? base?.poses.find((item) => item.id === character.defaultPose)
     : base?.poses[0];
   return base && basePose?.expressions.neutral ? { costume: base.id, pose: basePose.id } : {};
-}
-
-/** Unregistered mappings keep the existing battle-specific fallback artwork. */
-export function battleCharacterId(battleCharacters: Record<string, string> | undefined, battleId: string): string {
-  return battleCharacters && Object.hasOwn(battleCharacters, battleId) ? battleCharacters[battleId] : "enemy";
 }
 
 /** Use the selected pose's neutral before falling back to the existing placeholder. */

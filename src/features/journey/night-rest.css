@@ -350,8 +350,6 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
   user-select: none;
   animation: ds-fade-in var(--motion-slow) var(--ease-out) both;
 }
-/* A card with buttons of its own (a result with two ways on): only they are pressed. */
-.night-card.has-actions { cursor: auto; }
 /* Centred in the room under the header; from its top when it does not fit (auto margins). */
 .night-card-content {
   margin: auto;

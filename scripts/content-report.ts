@@ -54,11 +54,11 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "same-priority": "group(s) of encounters sharing a priority at one moment (run in file-name order)",
   "repeat-without-until": "repeated encounter(s) without # until:",
   "data-language": "data field(s) whose text is not in the field's language (Japanese fields, the quizzes' English)",
-  "never-met-again": "city(ies) whose finale condition may never be met again (money spent, an item given, a battle or date under not; no other way)",
+  "never-met-again": "city(ies) whose finale condition may never be met again (money spent, an item given, a scene or date under not; no other way)",
   "earlier-item-start": "city(ies) whose clear needs an item or a clue only an optional scene of an earlier city gives (a Debug or walk start at that city may lack it)",
   "romance-only-city": "city(ies) that can be cleared only through the romance values",
   "unfindable-clue": "clue(s) that no observation, no scene's # clue: / # on_done: clue and no reasoning quiz's case evidence brings (or a scene's condition reading one)",
-  "battle-after-epilogue": "battle(s) that may be left unplayable after the epilogue (the journey moves on after it)",
+  "battle-after-epilogue": "quiz scene(s) that may be left unplayable after the epilogue (the journey moves on after it)",
   "money-shortfall": "journey(s) whose budget may run short for a city's required main parts after the other events (not stopped)",
   "sound": "sound effect note(s) (a journey's sound nothing plays, system sounds missing from the shared list)",
   "music": "music note(s) (a track that no play value or # bgm: plays)",
@@ -170,7 +170,6 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
 /** An ID a journey folder defines, and where. `place` IDs name a location of a city. */
 type Definition = { id: string; file: string; where: string; rule: "id" | "place" | "story" };
 const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
-  ["battles/catalog.json", "battles", "id"],
   ["encounters/catalog.json", "items", "id"],
   ["glossary/terms.json", "terms", "id"],
   ["presentation/characters.json", "characters", "id"],
@@ -208,11 +207,6 @@ function definitions(sources: ContentSources): Definition[] {
   // A journey's journey.ink is named by the build (places/<journey>_journey), not by its author.
   for (const story of sources.storyFiles.filter((item) => item.cityId || path.basename(item.file) !== JOURNEY_SCENARIO_FILE))
     found.push({ id: story.id, file: story.file, where: show(story.file), rule: "story" });
-  for (const quiz of sources.quizFiles.filter((item) => isObject(item.data))) {
-    const data = quiz.data as JsonObject;
-    add(data.id, quiz.file, "id");
-    objectList(data.questions).forEach((question, index) => add(question.id, quiz.file, `questions[${index}]`));
-  }
   for (const tour of sources.tourFiles) if (isObject(tour.data)) add(tour.data.id, tour.file, "id");
   for (const city of sources.cities) {
     if (!isObject(city.travel)) continue;
@@ -322,7 +316,7 @@ export function journeyContents(sources: ContentSources, heard: ReadonlySet<stri
     const counts: [string, number][] = [
       ["cities", sources.cities.filter((city) => city.layer === manifest.id).length],
       ["stories", sources.storyFiles.filter((story) => story.layer === manifest.id).length],
-      ["quizzes", sources.quizFiles.filter((quiz) => quiz.layer === manifest.id).length],
+      ["quizzes", sources.sceneQuizzes.filter((quiz) => quiz.layer === manifest.id).length],
       ["public files", [...sources.publicFiles.values()].filter(own).length],
     ];
     for (const rule of CATALOG_RULES) {
@@ -346,7 +340,7 @@ export function journeyContents(sources: ContentSources, heard: ReadonlySet<stri
 
 /**
  * One line for content:build, headed by the journey's Japanese name and ID (as journey:readiness and
- * journey:transit head theirs), e.g. `Journey ミラノ編（milano） (available): cities 1, stories 14, …; battles 7, …`.
+ * journey:transit head theirs), e.g. `Journey ミラノ編（milano） (available): cities 1, stories 14, …; episodes 5, …`.
  */
 export function formatJourneyContents(contents: JourneyContents): string {
   const [files, entries] = [contents.counts.slice(0, 4), contents.counts.slice(4)];

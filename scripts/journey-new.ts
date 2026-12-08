@@ -25,7 +25,7 @@ export type NewJourneyOptions = {
   cityNameJa: string;
   /** The ID prefix (authoring.eventPrefix) without its `_`; default: the journey ID. */
   prefix?: string;
-  /** Copy the sample's optional parts too (special battles B and C, encounters with an item). */
+  /** Copy the sample's optional parts too (the reasoning quizzes B and C, encounters with an item). */
   withOptional?: boolean;
 };
 

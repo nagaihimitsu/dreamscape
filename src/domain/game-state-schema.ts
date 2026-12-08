@@ -7,7 +7,6 @@ import { DAY_END, TODAY_PLACES_MAX } from "./travel";
 import { activeSceneSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
 import { activeTourismSchema } from "./tourism";
-import { activeBattleSchema, battleRecordSchema } from "./battle";
 import { albumSchema } from "./album-state";
 import { livedTimesSchema } from "./lived-times";
 import { metTimesSchema } from "./met-times";
@@ -16,7 +15,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 37;
+export const GAME_STATE_VERSION = 38;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -160,7 +159,7 @@ export const gameStateSchema = z.object({
   // minute and the place, in the order met. Absent in a save written before it (the people it had met stay without a time).
   metTimes: metTimesSchema.optional(),
   // Debug only (2026-11-27 user request 「デバッグモードで、出会った人を設定したい」; src/dev/debug-edits.ts setDebugMet): the
-  // people Debug records as met, each a person's ID or `quiz:<battle ID>` (met-people.ts meetableEntries). The people met
+  // people Debug records as met, each a person's ID (met-people.ts meetableEntries). The people met
   // (metPeople) and the condition `met` read them besides the play's own records. Play never writes it; Debug plays in its own
   // memory storage, so it never reaches a normal save.
   debugMetIds: z.array(z.string()).refine((items) => new Set(items).size === items.length, "同じ人が2回あります。").optional(),
@@ -171,8 +170,6 @@ export const gameStateSchema = z.object({
   unlockedEventIds: uniqueStrings,
   confessionStatus: z.enum(["none", "deferred", "rejected", "accepted"]),
   endingReached: z.boolean(),
-  activeBattle: activeBattleSchema.nullable(),
-  battleRecords: z.array(battleRecordSchema),
   activeTourism: activeTourismSchema.nullable(),
   discoveredClueIds: uniqueStrings,
   visitedLandmarkIds: uniqueStrings,
@@ -220,7 +217,7 @@ export const gameStateSchema = z.object({
 export type GameState = z.infer<typeof gameStateSchema>;
 export type ActiveDate = NonNullable<GameState["activeDate"]>;
 
-/** A scene is in progress: a map event, a date, a battle, a tourism scene, a scene or a moment. */
+/** A scene is in progress: a map event, a date, a tourism scene, a scene or a moment. */
 export function hasActiveScene(state: GameState): boolean {
   return !!(state.travel.activeEvent || isSceneOpen(state));
 }
@@ -230,6 +227,6 @@ export function hasActiveScene(state: GameState): boolean {
  * starts something by itself (the automatic departure after a cleared city, the entries of 4.2)
  * does nothing while this holds.
  */
-export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeBattle" | "activeTourism" | "activeScene" | "occasion">): boolean {
-  return !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeScene || state.occasion);
+export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeTourism" | "activeScene" | "occasion">): boolean {
+  return !!(state.activeDate || state.activeTourism || state.activeScene || state.occasion);
 }

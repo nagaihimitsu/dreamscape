@@ -1,7 +1,6 @@
 import type { PostsSource } from "./sns-posts";
 import { readScenarioBlocks, type QuizBlock } from "./quiz-blocks";
 import { blockEntry, joinEntry, registrationKind, REGISTRATION_KINDS, type RegistrationKind } from "./registration-blocks";
-import { knotOf } from "../src/content/story-address";
 import { knotNamesOf } from "./place-files";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -73,13 +72,8 @@ export type RegistrationEntry = { kind: RegistrationKind; id: string; line: numb
  */
 export type EnglishSource = { file: string; layer: string; source: string; text: string };
 /**
- * A battle's quiz (docs/16 stage 4b-2), made from the quiz blocks of the battle's knot (`file`: its Ink file) and the sources
- * of its questions (the data files' `sources`): parsed, unvalidated JSON of the quiz schema.
- */
-export type QuizSource = { file: string; layer: string; data: unknown };
-/**
- * A scene's quiz (docs/17 stage 2): the quiz blocks of a knot no battle points at (content:build checks that it is a
- * `# scene` knot), in order, each with its sources (parsed, unvalidated JSON of the question schema).
+ * A scene's quiz (docs/17 stage 2): the quiz blocks of a knot (content:build checks that it is a `# scene` knot), in order,
+ * each with its sources (parsed, unvalidated JSON of the question schema).
  */
 export type SceneQuizSource = { file: string; layer: string; knot: string; line: number; questions: unknown[] };
 /** A tour of a city's data file (`tours`; tour design stage 2a), its ID and its parsed (unvalidated) JSON. */
@@ -145,8 +139,7 @@ export type ContentSources = {
   storyFiles: StorySource[];
   /** The SNS's posts files (`cities/<city>/posts.ink` of a journey folder; scripts/sns-posts.ts). Absent: none. */
   postFiles?: PostsSource[];
-  quizFiles: QuizSource[];
-  /** The scenes' quizzes (docs/17 stage 2): the quiz blocks of the knots no battle points at. */
+  /** The scenes' quizzes (docs/17 stage 2): the quiz blocks of each knot. */
   sceneQuizzes: SceneQuizSource[];
   /** Each knot's story ID (docs/16 stage 4c-3): a scene's address is its knot's name, one in all the stories read. */
   knotFiles: ReadonlyMap<string, string>;
@@ -582,8 +575,8 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
       knotFile.set(knot, story.file);
       knotFiles.set(knot, story.id);
     }
-  const { quizzes: quizFiles, sceneQuizzes } = battleQuizzes(root, catalogs, stories, dataFiles, knotFiles);
-  // Whichever file holds them, the stories, cities, quizzes and tours are listed by ID (then layer).
+  const sceneQuizzes = sceneQuizzesOf(root, stories, dataFiles);
+  // Whichever file holds them, the stories, cities and tours are listed by ID (then layer).
   const byId = <T,>(idOf: (item: T) => string, layerOf: (item: T) => string) => (a: T, b: T) =>
     idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : layerIndex.get(layerOf(a))! - layerIndex.get(layerOf(b))!;
   stories.sort(byId((item) => item.id, (item) => item.layer));
@@ -591,8 +584,6 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   for (const [index, city] of cities.entries()) if (index && cities[index - 1].id === city.id)
     throw new Error(`同じ都市の都市フォルダが2つあります（Duplicate city ${city.id}）: ${cities[index - 1].file} と ${city.file}。都市は1つの旅行編にだけ置いてください。`);
   tourFiles.sort(byId((item) => item.id, (item) => item.layer));
-  const quizId = (item: QuizSource) => isObject(item.data) && typeof item.data.id === "string" ? item.data.id : "";
-  quizFiles.sort(byId(quizId, (item) => item.layer));
 
   // The served files: the root public/'s, then each journey's, a layer's in the order of their served paths.
   const rootServed = [...tree.files.keys()].filter((treePath) => treePath.startsWith(PUBLIC_PREFIX))
@@ -605,18 +596,15 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
       publicFiles.set(assetPath, file);
     }
 
-  return { root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, sceneQuizzes, knotFiles, tourFiles, englishFiles, dataFiles, publicFiles, tree };
+  return { root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, sceneQuizzes, knotFiles, tourFiles, englishFiles, dataFiles, publicFiles, tree };
 }
 
 /**
- * The battles' and the scenes' quizzes (docs/16 stage 4b-2, docs/17 stage 2). A battle's knot (its `storyId`) gives its quiz's
- * questions, its quiz blocks in order, each with the sources a data file of its journey gives under the question's ID
- * (`sources`). The quiz's ID is the battle's `quizId`, its landmark, scope and city the battle's. The quiz blocks of another
- * knot are its scene's quiz (content:build checks that the knot is a `# scene`). Stops at a quiz block before the file's
- * first knot, a question without sources, sources of no question and a question's sources given twice.
+ * The scenes' quizzes (docs/17 stage 2): a knot's quiz blocks in order are its scene's quiz (content:build checks that the knot
+ * is a `# scene`), each with the sources a data file of its journey gives under the question's ID (`sources`). Stops at a quiz
+ * block before the file's first knot, a question without sources, sources of no question and a question's sources given twice.
  */
-function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, MergedCatalog>>, stories: readonly StorySource[],
-  dataFiles: readonly DataFileSource[], knotFiles: ReadonlyMap<string, string>): { quizzes: QuizSource[]; sceneQuizzes: SceneQuizSource[] } {
+function sceneQuizzesOf(root: string, stories: readonly StorySource[], dataFiles: readonly DataFileSource[]): SceneQuizSource[] {
   const sources = new Map<string, { file: string; questionId: string; list: unknown }>();
   for (const item of dataFiles)
     for (const [questionId, list] of Object.entries((item.data.sources as Record<string, unknown> | undefined) ?? {})) {
@@ -625,15 +613,10 @@ function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, Merge
       if (previous) throw new Error(`問題 ${questionId} の出典が2か所にあります（Duplicate sources）: ${displayPath(root, previous.file)} と ${displayPath(root, item.file)} の "sources"`);
       sources.set(key, { file: item.file, questionId, list });
     }
-  const battles = (catalogs["battles/catalog.json"]?.value as { battles?: unknown } | undefined)?.battles;
-  const storyById = new Map(stories.map((story) => [story.id, story]));
-  const asked = new Set<QuizBlock>();
   const sourced = new Set<string>();
-  const quizzes: QuizSource[] = [];
   const sceneQuizzes: SceneQuizSource[] = [];
   const sourcedQuestions = (story: StorySource, blocks: readonly QuizBlock[]) => blocks.map((block) => {
     const { question, line } = block;
-    asked.add(block);
     const key = `${story.layer}:${question.id}`;
     const found = sources.get(key);
     if (!found) throw new Error(`問題 ${question.id} の出典がありません。旅行編か都市のデータファイルの "sources" に、問題IDで書いてください` +
@@ -641,31 +624,18 @@ function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, Merge
     sourced.add(key);
     return { ...question, sources: found.list };
   });
-  for (const battle of Array.isArray(battles) ? battles : []) {
-    if (!isObject(battle) || typeof battle.storyId !== "string") continue;
-    const knot = knotOf(battle.storyId);
-    const story = storyById.get(knotFiles.get(knot) ?? "");
-    const blocks = story?.quizBlocks.filter((block) => block.knot === knot) ?? [];
-    if (!story || !blocks.length) continue;
-    const questions = sourcedQuestions(story, blocks);
-    quizzes.push({ file: story.file, layer: story.layer, data: {
-      schemaVersion: 1, id: battle.quizId, landmarkId: battle.landmarkId,
-      ...(battle.scope !== undefined ? { scope: battle.scope } : {}), ...(battle.cityId !== undefined ? { cityId: battle.cityId } : {}), questions,
-    } });
-  }
-  // The other knots' blocks: their scenes' quizzes.
   for (const story of stories) {
-    const block = story.quizBlocks.find((item) => !asked.has(item) && !item.knot);
-    if (block) throw new Error(`クイズの欄は、場面（# scene）かクイズの相手（battles）の knot の中に書きます。この欄は台本の頭（最初の knot の前）にあります` +
+    const block = story.quizBlocks.find((item) => !item.knot);
+    if (block) throw new Error(`クイズの欄は、場面（# scene）の knot の中に書きます。この欄は台本の頭（最初の knot の前）にあります` +
       `（Quiz block outside a knot）: ${displayPath(root, story.file)}:${block.line}`);
-    for (const knot of new Set(story.quizBlocks.filter((item) => !asked.has(item)).map((item) => item.knot!))) {
+    for (const knot of new Set(story.quizBlocks.map((item) => item.knot!))) {
       const blocks = story.quizBlocks.filter((item) => item.knot === knot);
       sceneQuizzes.push({ file: story.file, layer: story.layer, knot, line: blocks[0].line, questions: sourcedQuestions(story, blocks) });
     }
   }
   for (const [key, found] of sources) if (!sourced.has(key))
     throw new Error(`"sources" の ${found.questionId} に当たるクイズの問題（::: quiz ${found.questionId}）がありません（Sources of no question）: ${displayPath(root, found.file)}`);
-  return { quizzes, sceneQuizzes };
+  return sceneQuizzes;
 }
 
 const SECTION_LABELS: Readonly<Record<string, string>> = { city: "都市", travel: "地点・経路・地図のイベント", travelSettings: "宿の地点・宿泊費・再挑戦の間隔" };

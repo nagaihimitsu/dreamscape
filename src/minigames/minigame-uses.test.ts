@@ -29,27 +29,26 @@ const tagOf = (use: MiniGameUse): MiniGameTag => miniGameUseTag(use);
 /** The scene on screen (its kind and ID): the walk stays in the scene it opened. */
 function sceneOn(state: GameState): string {
   const screen = screenFor(state);
-  const id = state.activeScene?.sceneId ?? state.activeTourism?.landmarkId ??
-    state.activeBattle?.battleId ?? state.activeDate?.dateId ?? "";
+  const id = state.activeScene?.sceneId ?? state.activeTourism?.landmarkId ?? state.activeDate?.dateId ?? "";
   return `${screen}:${id}`;
 }
 /**
  * Where the scene's story is (its Ink state and line, and its phase: a quiz's question and its feedback hold the same line;
- * and a battle's score: the feedback after a right and a wrong answer hold the same line too, and the story after it may
+ * and its answers: the feedback after a right and a wrong answer hold the same line too, and the story after it may
  * branch on the score), to walk each place once.
  */
 function placeOf(state: GameState): string {
-  const active = state.activeScene ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
+  const active = state.activeScene ?? state.activeTourism ?? state.activeDate;
   const frame = active && "frame" in active ? active.frame : null;
-  const phase = active && "phase" in active ? active.phase : "";
-  const score = active && "score" in active ? active.score : "";
+  const phase = state.activeScene?.call ?? (active && "phase" in active ? active.phase : "");
+  const score = JSON.stringify(state.activeScene?.answers ?? []);
   // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
   // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's).
-  const story = state.activeBattle?.phase === "reasoning" ? JSON.stringify(state.activeBattle.reasoning)
+  const story = state.activeScene?.call === "reasoning" ? JSON.stringify(state.activeScene.reasoning)
     : active && "storyState" in active ? active.storyState : "";
   return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
-const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
+const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeTourism ?? state.activeDate)?.frame ?? null);
 
 function memoryStorage(): StorageLike {
   const values = new Map<string, string>();
@@ -81,8 +80,7 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
       // a play may end on falls back to one of them (docs/13 4.2).
       const definition = MINI_GAMES[game.tag.id];
       const available = miniGameAvailableOutcomes(state)!;
-      // (A battle's conversation at a landmark with an observation also has the way back to it: not a choice of the game.)
-      expect(actions.filter((action) => action.kind !== "battle_observe"), text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
+      expect(actions, text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
       for (const outcome of definition.outcomes) {
         expect(available, `${text}: ${outcome.id} falls back to an available outcome`).toContain(availableOutcome(definition, outcome.id, available));
         if (!available.includes(outcome.id)) greyed.add(`${text}: ${outcome.id}`);

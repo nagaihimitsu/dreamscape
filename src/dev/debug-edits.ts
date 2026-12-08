@@ -158,7 +158,7 @@ export function checkDebugMet(cityId: string, ids: readonly string[]): void {
   const refused = ids.find((id) => !offered.has(id));
   if (refused === undefined) return;
   const journey = getJourneyForCity(cityId)?.nameJa ?? getCityContent(cityId).city.nameJa;
-  throw new Error(`「${refused}」は${journey}で出会える人ではありません（その旅行編の都市の progression/story.json の people のID、または名前のある人物のいないクイズの相手の quiz:<クイズのID>。場面の確認の「出会ったことにする」に一覧があります）。`);
+  throw new Error(`「${refused}」は${journey}で出会える人ではありません（その旅行編の都市の progression/story.json の people のID。場面の確認の「出会ったことにする」に一覧があります）。`);
 }
 
 /** The people met in play (the save's own records), without those Debug recorded (GameState.debugMetIds). */

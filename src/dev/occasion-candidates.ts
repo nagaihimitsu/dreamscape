@@ -3,7 +3,7 @@
 // steps with their position, whether each started, runs next or was passed and why, each condition
 // part's truth, the open choice point's hidden choices with their false parts, and the map
 // conditions' parts. It reads the game's own functions (the order and the entry rules the game uses).
-import { battles, dates, episodes, landmarks } from "../content";
+import { dates, episodes, landmarks } from "../content";
 import type { Condition } from "../content/condition-schemas";
 import { sceneChoiceDisplay, sceneRunsAt, sceneVisitSlot, insertedScenes, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
 import type { GameState } from "../domain/game";
@@ -21,7 +21,7 @@ const positionOf = (id: string) => {
   const priority = sceneById(id)?.priority;
   return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "after observe";
 };
-const partNames = { guide: "案内", observe: "観察", battle: "クイズ", date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
+const partNames = { guide: "案内", observe: "観察", date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
   sleep: "眠る", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動", scene: "場面" } as const;
 const sceneName = (id: string) => sceneById(id)?.title ?? insertedSceneTitle(id);
 
@@ -30,8 +30,6 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
   const occasion = state.occasion;
   const mapConditions = [
     ...episodes.filter((item) => item.cityId === state.currentCityId && item.when).map((item) => ({ name: item.titleJa, parts: partsOf(state, item.when) })),
-    ...battles.filter((item) => item.cityId === state.currentCityId && (item as { when?: Condition }).when)
-      .map((item) => ({ name: item.titleJa, parts: partsOf(state, (item as { when?: Condition }).when) })),
     ...dates.filter((item) => item.chapterId === state.currentCityId && item.when).map((item) => ({ name: item.titleJa, parts: partsOf(state, item.when) })),
   ];
   if (!occasion) return { title: "時点なし（街歩き）", rows: [], hiddenChoices: [], mapConditions };
@@ -54,7 +52,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     }
     const id = step.scene;
     const started = occasion.started.includes(id);
-    const availability = momentStepAvailability({ ...state, activeTourism: null, activeScene: null, activeBattle: null }, id);
+    const availability = momentStepAvailability({ ...state, activeTourism: null, activeScene: null }, id);
     const thenPlan = sceneById(id)?.then && planThen(state, sceneById(id)!.then!, id, insertedDoneReserve(id));
     const reason = started ? "" : occasion.then ? "前の場面の then: で時点が終わる" :
       step.after && !occasion.ran.includes(step.after) ? `${partNames[step.after]}がこの時点で流れていない` :
@@ -69,7 +67,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     const option = sceneOption(scene, choice.optionId);
     return { text: choice.text, parts: (option?.requires ?? []).flatMap((condition) => partsOf(state, condition)).filter((part) => !part.value) };
   }) : [];
-  const kindNames = { date: "デート", battle: "クイズ", hotel: "宿", depart: "都市の出発", arrive: "到着", tour: "ツアーの区間", shop: "お店",
+  const kindNames = { date: "デート", hotel: "宿", depart: "都市の出発", arrive: "到着", tour: "ツアーの区間", shop: "お店",
     scene: "場面" } as const;
   const tourStep = occasion.tour ? `${occasion.tour.id} ${occasion.tour.step}` : undefined;
   const title = (occasion.trip ? `移動（${occasion.trip.modeId}：${occasion.trip.from} → ${occasion.trip.to}）→ ` : "") + (occasion.ticket ? "窓口 → " : "") +

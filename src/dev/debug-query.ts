@@ -55,8 +55,7 @@ export type DebugSettings = {
    */
   clues?: string[];
   /**
-   * People of the city's journey (debug-edits.ts debugPersonGroups: a person's ID, or `quiz:<battle ID>` for a quiz's own
-   * partner) the scene's state has met, besides its progress's own (any scene; 2026-11-27 user request): 旅の記録・SNS's
+   * People of the city's journey (debug-edits.ts debugPersonGroups: a person's ID) the scene's state has met, besides its progress's own (any scene; 2026-11-27 user request): 旅の記録・SNS's
    * 「出会った人」 and the condition `met` read them (GameState.debugMetIds), first met as the scene opens.
    */
   met?: string[];
@@ -149,14 +148,12 @@ export const debugQueryKeys = ["data", "city", "scene", "target", "progress", "a
   "before", "day", "time", "episodes", "flags", "clues", "met", "shot"] as const;
 type QueryKey = (typeof debugQueryKeys)[number];
 const idPattern = /^[a-z][a-z0-9_]*$/;
-/** A person met: a person's ID, or a quiz's own partner (`quiz:<battle ID>`). */
-const metIdPattern = /^(?:quiz:)?[a-z][a-z0-9_]*$/;
 const listNames = { prep: "場面", without: "品物", episodes: "エピソード", flags: "フラグ", clues: "手がかり", met: "出会った人" } as const;
 
 function parseValue(key: QueryKey, value: string): string | number {
   if (key === "prep" || key === "without" || key === "episodes" || key === "flags" || key === "clues" || key === "met") {
     const ids = value.split(",");
-    if (ids.some((id) => !(key === "met" ? metIdPattern : idPattern).test(id))) throw new Error(`「${key}=${value}」はIDの形ではありません（${listNames[key]}のIDを , で区切ります）。`);
+    if (ids.some((id) => !idPattern.test(id))) throw new Error(`「${key}=${value}」はIDの形ではありません（${listNames[key]}のIDを , で区切ります）。`);
     return value;
   }
   if (key === "time") {

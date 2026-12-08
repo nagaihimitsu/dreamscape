@@ -3,26 +3,19 @@ import { dates, episodes } from "../../../src/content";
 import { getJourney } from "../../../src/content/journeys";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
-import { advanceBattle, answerBattle, getActiveBattleContent, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
-import { getBattleResultExits, leaveBattleResult, startEpisode } from "../../../src/domain/chapter";
+import { startEpisode } from "../../../src/domain/chapter";
 import { advanceCompletedJourneyCity, getNextCity } from "../../../src/domain/city-travel";
 import { isDateUnlockedForTravel } from "../../../src/domain/date-rules";
 import { meets } from "../../../src/domain/conditions";
 import { completeArrivalLogo, openOccasion } from "../../../src/domain/occasion";
 import { advanceDate, chooseDate, createGame, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
+import { isSceneOpen } from "../../../src/domain/game-state-schema";
+import { activeSceneEntry } from "../../../src/domain/scene";
+import { answerSceneQuiz } from "../../../src/domain/scene-quiz";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
-import { advanceTourismGuide, startTourismBattle } from "../../../src/domain/tourism";
-import { cityEpilogueId, correctAnswer, playBattleToResult, playFinale, wrongAnswer } from "../../../src/dev/scenario-builders";
-
-/**
- * The result screen's way out, as the screen offers it: a sightseeing result offers 「街歩きへ」 (a city finale is a scene now:
- * it has no result screen; playFinale plays it on to its epilogue).
- */
-function closeBattleResult(result: GameState): GameState {
-  expect(getBattleResultExits(result)).toEqual({ leave: true });
-  return leaveBattleResult(result, result.revision);
-}
+import { advanceTourismGuide, startTourismScene } from "../../../src/domain/tourism";
+import { cityEpilogueId, correctAnswer, playFinale, sceneCallStep, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 type Save = (state: GameState) => GameState;
 const firstAction = (state: GameState) => applyPlayerAction(state, playerActionChange(listPlayerActions(state)[0], () => 0), () => 0);
@@ -51,8 +44,8 @@ function leaveCity(before: GameState, save: Save) {
   for (let steps = 0; state.currentCityId === before.currentCityId && state.occasion?.kind === "depart"; steps++) {
     expect(steps).toBeLessThan(200);
     leaving = state;
-    // A reasoning quiz placed in the departure (Delhi's station quiz, for a player who heard Dubey) plays to its result.
-    state = save(state.activeBattle && state.activeBattle.phase !== "result" ? playBattleToResult(state, { answer: correctAnswer }) : firstAction(state));
+    // A quiz scene placed in the departure (Delhi's station quiz, for a player who heard Dubey) is answered right.
+    state = save(sceneCallStep(state, { answer: correctAnswer }) ?? firstAction(state));
   }
   return { state, leaving };
 }
@@ -84,10 +77,14 @@ describe("authored Golden Triangle journey", () => {
       return loaded.state;
     };
     state = checkpoint(openOccasion(state, { kind: "arrive" }, state.revision, () => 0));
-    // Every step of the battle is saved and loaded again on the way to its result.
-    const playBattle = (initial: GameState, correct: boolean) => {
-      const result = playBattleToResult(checkpoint(initial), { answer: correct ? correctAnswer : wrongAnswer, after: (next) => checkpoint(next) });
-      return checkpoint(closeBattleResult(result));
+    // Every step of the landmark's quiz scene and the scenes after it is saved and loaded again, back to free time.
+    const playVisit = (initial: GameState, correct: boolean) => {
+      let current = checkpoint(initial);
+      for (let steps = 0; isSceneOpen(current); steps++) {
+        expect(steps).toBeLessThan(400);
+        current = checkpoint(sceneCallStep(current, { answer: correct ? correctAnswer : wrongAnswer }) ?? firstAction(current));
+      }
+      return current;
     };
     for (const [cityIndex, { id: cityId }] of journey.cities.entries()) {
       expect(state.currentCityId).toBe(cityId);
@@ -136,7 +133,7 @@ describe("authored Golden Triangle journey", () => {
           expect(steps).toBeLessThan(50);
           state = checkpoint(advanceTourismGuide(state, state.revision));
         }
-        state = playBattle(startTourismBattle(state, state.revision), true);
+        state = playVisit(startTourismScene(state, state.revision), true);
         expect(state.completedCityIds).not.toContain(cityId);
         if (index === 0) {
           // A date's chapter is completed by any local main episode, not by city completion.
@@ -164,7 +161,7 @@ describe("authored Golden Triangle journey", () => {
       state = validateGameState({ ...state, travelBudget: state.travelBudget - 111 });
       // The finale (a scene) leads on to the city's epilogue; the journey stays in the city, which the epilogue's end clears.
       state = checkpoint(playFinale(checkpoint(state), finale.id, { answer: wrongAnswer, after: (next) => checkpoint(next) }));
-      expect(state.battleRecords.find((record) => record.battleId === finale.sceneId)?.bestScore).toBe(0);
+      expect(state.doneSceneIds).toContain(finale.sceneId);
       expect(state.currentCityId).toBe(cityId);
       expect(state.activeScene?.sceneId).toBe(cityEpilogueId(cityId));
       expect(state.completedCityIds).not.toContain(cityId);
@@ -183,13 +180,12 @@ describe("authored Golden Triangle journey", () => {
       // Agra's its last night (narration only); Jaipur, the last city, has no departure.
       const departureScenes = cityId === "delhi";
       expect(departed.leaving.occasion?.kind === "depart").toBe(cityId !== "jaipur");
-      const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const;
+      const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "playedDateIds"] as const;
       // The move itself keeps all of them (the last city does not move: its state is the one it left with); since the clear,
       // only the departure's scenes may change the money and the relationship.
       const moved = cityIndex < journey.cities.length - 1;
       if (moved) for (const field of fields) expect(state[field], field).toEqual(departed.leaving[field]);
-      // (Its reasoning quiz, for a player who heard Dubey, also records its result.)
-      const scenesChange = departureScenes ? ["travelBudget", "affection", "trust", "spark", "romanceStage", "battleRecords"] : [];
+      const scenesChange = departureScenes ? ["travelBudget", "affection", "trust", "spark", "romanceStage"] : [];
       for (const field of fields.filter((item) => !scenesChange.includes(item))) expect(state[field], field).toEqual(completed[field]);
       // The station's deposit (# money: -500 with # set: gt_delhi_scam_paid) is the only money spent there.
       if (departureScenes)
@@ -239,45 +235,35 @@ it("finishes the three-city story without any date or optional memory, in altern
         continue;
       }
       state = startEpisode(state, episode.id);
-      if (episode.kind === "episode") {
-        for (let step = 0; state.activeTourism?.phase === "guide"; step++) {
-          expect(step).toBeLessThan(100);
-          state = advanceTourismGuide(state, state.revision);
-        }
-        state = startTourismBattle(state, state.revision);
+      for (let step = 0; state.activeTourism?.phase === "guide"; step++) {
+        expect(step).toBeLessThan(100);
+        state = advanceTourismGuide(state, state.revision);
       }
-      let score = 0;
-      for (let step = 0; state.activeBattle?.phase !== "result"; step++) {
+      // The landmark's quiz scene and the scenes after it, back to free time.
+      state = startTourismScene(state, state.revision);
+      for (let step = 0; isSceneOpen(state); step++) {
         expect(step).toBeLessThan(300);
-        const active = state.activeBattle!;
-        expect(active).toBeTruthy();
-        if (active.phase === "question") {
-          const question = getActiveBattleContent(active).quiz.questions[active.roundIndex];
-          // Include completely wrong, mixed and perfect ordinary battles.
-          const correct = position === 2 || (position > 0 && active.roundIndex % 2 === 0);
+        const active = state.activeScene;
+        if (active?.call === "question") {
+          const round = active.answers?.length ?? 0;
+          const question = activeSceneEntry(active)!.quiz![round];
+          // Include completely wrong, mixed and perfect ordinary quizzes.
+          const correct = position === 2 || (position > 0 && round % 2 === 0);
           const option = correct ? question.correctOptionId : question.options.find((answer) => answer.id !== question.correctOptionId)!.id;
           const beforeAnswer = state;
-          state = answerBattle(state, option, beforeAnswer.revision);
-          expect(answerBattle(state, option, beforeAnswer.revision)).toBe(state);
+          state = answerSceneQuiz(state, option, beforeAnswer.revision);
+          expect(answerSceneQuiz(state, option, beforeAnswer.revision)).toBe(state);
           state = roundtrip(state);
-          if (correct) score++;
-        } else if (active.phase === "reasoning") {
-          // The Agra finale's evidence connection (C, 2026-11-20): pick the two correct clues, then show them.
-          const rule = getActiveBattleContent(active).battle.reasoning!;
-          const missing = rule.correctClueIds.find((clueId) => !active.reasoning!.selectedClueIds.includes(clueId));
-          state = roundtrip(missing !== undefined ? selectReasoningClue(state, missing, state.revision) : submitBattleEvidence(state, state.revision));
         } else if (openMiniGame(state)) {
-          // A # minigame: in the conversation (docs/13; the Jaipur finale's dance): its 「おまかせ」 outcome takes its choice.
+          // A # minigame: in the conversation (docs/13): its 「おまかせ」 outcome takes its choice.
           const revision = state.revision;
           state = roundtrip(chooseMiniGameOutcome(state, openMiniGame(state)!.tag.auto, revision, () => 0));
           expect(state.revision).toBeGreaterThan(revision);
-        } else state = advanceBattle(state, state.revision);
+        } else
+          // A reasoning quiz's right evidence, on from an explanation, or the first action the screen offers.
+          state = roundtrip(sceneCallStep(state) ?? firstAction(state));
       }
-      expect(state.activeBattle?.score).toBe(score);
-      const rewarded = state;
-      state = closeBattleResult(state);
-      expect(leaveBattleResult(state, rewarded.revision)).toBe(state);
-      state = roundtrip(state);
+      expect(state.completedEpisodeIds).toContain(episode.id);
       expect(state.playedDateIds).toEqual([]);
       expect(state.memories).toEqual([]);
       expect(state.endingReached).toBe(false);

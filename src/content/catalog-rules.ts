@@ -36,7 +36,6 @@ const layers = { mode: "layers" } as const;
 const entries = { schemaVersion: same, entries: concat };
 
 export const CATALOG_RULES = [
-  { kind: "battles/catalog.json", fields: { schemaVersion: same, battles: concat } },
   // The items (registered in Ink's `::: item` blocks; the encounters are the scene table's inserted scenes, docs/17 stage 1-2).
   { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat } },
   // 旅の図鑑's terms (optional; src/content/glossary.ts).
@@ -47,7 +46,6 @@ export const CATALOG_RULES = [
     kind: "presentation/characters.json",
     fields: {
       schemaVersion: same,
-      battleCharacters: record,
       characters: concat,
       expressionIds: core,
       wardrobe: { mode: "nested", fields: { regions: core, countries: core, cities: record, scenes: record } },

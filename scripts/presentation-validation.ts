@@ -52,14 +52,9 @@ export function validateCharacters(
   references: {
     cities: readonly { id: string; countryCode: string }[];
     emotions: Presentation["emotions"];
-    battleIds: ReadonlySet<string>;
     sceneIds: ReadonlySet<string>;
   },
 ): CharacterImage[] {
-  for (const battleId of Object.keys(characters.battleCharacters ?? {})) {
-    if (!references.battleIds.has(battleId))
-      throw new Error(`Unknown battle ID in character assignment: ${battleId}`);
-  }
   for (const required of ["heroine", "enemy"]) {
     if (!characters.characters.some((character) => character.id === required))
       throw new Error(`Unknown required character ID: ${required}`);

@@ -16,7 +16,7 @@ import {
   discoverClue,
   getTourismAvailability,
   openTourism,
-  startTourismBattle,
+  startTourismScene,
 } from "./tourism";
 import { readGuide } from "../../tests/fixtures/read-guide";
 
@@ -84,14 +84,14 @@ describe("optional tourism and discoveries", () => {
   it("allows skipping the guide, but never forces observations before the quiz", () => {
     let state = openTourism(createGame(), landmarkId());
     const before = state;
-    state = startTourismBattle(state, state.revision);
+    state = startTourismScene(state, state.revision);
     expect(state.activeTourism).toBeNull();
     // The landmark's quiz is its scene (docs/17 stage 2c-2).
     expect(state.activeScene?.sceneId).toBe(firstLandmark().sceneId);
     expect(state.discoveredClueIds).toEqual([]);
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
     expect(romance(state)).toEqual(romance(before));
-    expect(startTourismBattle(state, before.revision)).toBe(state);
+    expect(startTourismScene(state, before.revision)).toBe(state);
     expect(reload(state)).toEqual(state);
   });
 
@@ -133,7 +133,7 @@ describe("optional tourism and discoveries", () => {
   it("blocks overlapping romance, names and quiz results while allowing visits after the romance ending", () => {
     const fresh = explore();
     expect(fresh.activeTourism).not.toBeNull();
-    expect(fresh.activeBattle).toBeNull();
+    expect(fresh.activeScene).toBeNull();
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
     expect(startDate(state, "milano_cafe_01")).toBe(state);

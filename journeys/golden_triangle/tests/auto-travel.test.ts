@@ -61,7 +61,7 @@ describe("automatic city transition after the epilogue on the three-city chain, 
     expect(test_agra.travel.calendar).toEqual({ journeyDay: 5, cityStartJourneyDay: 5, startWeekday: 0 });
     expect(test_agra.inventory.test_delhi_item).toBe("left_behind");
     // The departure keeps the journey as the epilogue left it.
-    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "doneSceneIds", "seenSceneIds", "itemUses"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "playedDateIds", "doneSceneIds", "seenSceneIds", "itemUses"] as const)
       expect(test_agra[field], field).toEqual(epilogue[field]);
     expect(validateGameState(test_agra)).toEqual(test_agra);
     expect(advanceCompletedJourneyCity(test_agra, lastStep.revision)).toBe(test_agra);
@@ -107,7 +107,7 @@ describe("automatic city transition after the epilogue on the three-city chain, 
 
   it("still clears the city after a zero-score finale", () => {
     const completed = clearCity(fixtureStart("test_jaipur"), { answer: wrongAnswer });
-    expect(completed.battleRecords.find((record) => record.battleId === "test_jaipur_final_battle")?.bestScore).toBe(0);
+    expect(completed.doneSceneIds).toContain("test_jaipur_final_battle");
     expect(completed.completedCityIds).toContain("test_jaipur");
     expect(completed.activeScene).toBeNull();
   }, 120_000);

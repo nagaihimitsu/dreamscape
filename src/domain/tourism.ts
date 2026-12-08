@@ -3,7 +3,6 @@ import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
 import { recordGuideRead, isEpisodeUnlocked } from "./chapter";
 import {
-  battles,
   episodes,
   landmarks,
   tourismClues,
@@ -84,12 +83,6 @@ export function getTourismAvailability(
       available: false,
       reason: t("今の観光画面を閉じてから訪ねられます。"),
     };
-  if (
-    state.activeBattle &&
-    battles.find((item) => item.id === state.activeBattle!.battleId)
-      ?.landmarkId !== landmarkId
-  )
-    return { available: false, reason: t("今のクイズと同じ観光地へ戻れます。") };
   const episode = mapChecked ? undefined : episodes.find((item) => item.landmarkId === landmarkId);
   if (
     episode &&
@@ -149,7 +142,7 @@ export function chooseTourismGuide(state: GameState, index: number, expectedRevi
 /**
  * Open the landmark's tourism: its guide on the first visit (when it has one), else its
  * observation (when it has one). A landmark with neither opens nothing here (openLandmarkVisit
- * starts its battle at once). `mapChecked`: see getTourismAvailability.
+ * starts its scene at once). `mapChecked`: see getTourismAvailability.
  */
 export function openTourism(state: GameState, landmarkId: string, mapChecked = false): GameState {
   if (
@@ -229,7 +222,7 @@ export function openLandmarkVisit(state: GameState, landmarkId: string, mapCheck
  */
 function startLandmarkScene(state: GameState, landmarkId: string, after: "guide" | "observe" | null): GameState {
   const landmark = landmarks.find((item) => item.id === landmarkId);
-  if (!landmark?.sceneId || state.activeScene || state.activeBattle || state.occasion) return state;
+  if (!landmark?.sceneId || state.activeScene || state.occasion) return state;
   return advanceOccasion({ ...state, occasion: { kind: "visit", eventId: null, landmarkId, parts: after ? [after, "scene"] : ["scene"],
     ran: after ? [after] : [], at: after === "guide" ? "main:guide" : after === "observe" ? "left:observe" : null, started: [] } });
 }
@@ -338,8 +331,8 @@ export function closeTourism(
   if (state.revision !== expectedRevision || !state.activeTourism) return state;
   // Leaving the visit closes its occasion (nothing else of it runs) and settles its trip's window.
   const trip = state.occasion ? state.travel.activeEvent : null;
-  return { ...state, revision: state.revision + 1, activeTourism: null, occasion: state.activeBattle ? state.occasion : null,
-    travel: trip && !state.activeBattle ? { ...state.travel, minute: trip.endMinute, activeEvent: null } : state.travel };
+  return { ...state, revision: state.revision + 1, activeTourism: null, occasion: null,
+    travel: trip ? { ...state.travel, minute: trip.endMinute, activeEvent: null } : state.travel };
 }
 
 /** The clues the observation image marks (ObservationViewer): the landmark's hotspots that have a region. */
@@ -391,10 +384,10 @@ export function discoverClue(
 }
 
 /**
- * The observation's 「進む」 outside its occasion's flow: back to a running battle, the visit's next part in its occasion, or
- * (an observation opened outside the map: Debug, tests) the landmark's scene. Exploration is optional.
+ * The observation's 「進む」 outside its occasion's flow: the visit's next part in its occasion, or (an observation opened outside
+ * the map: Debug, tests) the landmark's scene. Exploration is optional.
  */
-export function startTourismBattle(
+export function startTourismScene(
   state: GameState,
   expectedRevision: number,
 ): GameState {
@@ -406,7 +399,6 @@ export function startTourismBattle(
     activeTourism: null,
     visitedLandmarkIds: recordVisit(state, active.landmarkId),
   };
-  if (state.activeBattle) return { ...next, revision: state.revision + 1 };
   // In a visit's occasion the observation is left for its next part (its order; stage 3b).
   if (state.occasion?.at === "main:observe" && active.phase === "exploring")
     return advanceOccasion({ ...next, revision: state.revision + 1, occasion: { ...state.occasion, at: "left:observe" } });
@@ -443,12 +435,6 @@ export function validateTourismState(state: GameState): void {
     throw new Error("未解放の観光地の途中記録です。");
   if (active.phase === "exploring" && !hasObservation(landmark))
     throw new Error("観察のない観光地の途中記録です。");
-  if (
-    state.activeBattle &&
-    battles.find((item) => item.id === state.activeBattle!.battleId)
-      ?.landmarkId !== active.landmarkId
-  )
-    throw new Error("観光地と途中のクイズが一致しません。");
   if (active.phase === "guide") {
     const storyId = activeGuideStoryId(active);
     if (

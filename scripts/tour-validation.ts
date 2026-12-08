@@ -51,7 +51,6 @@ export type TourCheckContent = {
   episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null }[];
   /** The landmarks: one of no episode whose quiz scene (`sceneId`) is a map event is a special (B, C; docs/17 stage 2c-2). */
   landmarks: readonly { id: string; sceneId?: string }[];
-  battles: readonly { id: string; landmarkId: string | null }[];
   /** Journeys published (`status: "available"`; the sample journey aside): their tours keep no placeholder. */
   publishedJourneyIds: ReadonlySet<string>;
   /** The scene list (generated/scenes.json), for the `# then:` warnings. */

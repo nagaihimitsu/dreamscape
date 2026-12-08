@@ -13,7 +13,7 @@ export const sharedPart = sharedPartData as unknown as {
 };
 
 /**
- * A catalog (by its kind, e.g. `battles/catalog.json`) or a generated file (by its name, e.g. `scenes.json`) the game
+ * A catalog (by its kind, e.g. `tourism/catalog.json`) or a generated file (by its name, e.g. `scenes.json`) the game
  * reads through the parts (scripts/content-outputs.ts PART_CATALOGS, PART_FILES) as the game holds it: the shared
  * part's, with the part of each journey opened so far added in place (addCatalogParts). content:build wrote it in its
  * schema's form (scripts/game-forms.ts gameForm), so it is read without checking it again; only its type is given here.

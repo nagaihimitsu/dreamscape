@@ -50,16 +50,16 @@ describe("content boundary", () => {
   it("detects imports and file reads of the authored content/ tree", () => {
     const file = path.join(root, "src/content/index.ts");
     expect(rootContentReferences(file, [
-      'import a from "../../content/battles/catalog.json";',
+      'import a from "../../content/encounters/catalog.json";',
       "const b = import.meta.glob('../../content/cities/*.json');",
       "const c = `../../content/travel/${id}.json`;",
       'readFileSync(path.join(root, "content", "x.json"));',
       'fetch("/content/romance/balance.json?raw");',
       'readFile("content/quizzes/a.json");',
       'readFile("journeys/trip/content/quizzes/b.json");',
-      'import e from "../../journeys/trip/content/battles/catalog.json";',
+      'import e from "../../journeys/trip/content/encounters/catalog.json";',
       // Allowed: the generated mirror and modules in src/content/.
-      'import d from "./generated/content/battles/catalog.json";',
+      'import d from "./generated/content/encounters/catalog.json";',
       'import { journeys } from "../content/journeys";',
       'const label = "contents";',
       'const mirror = generated("journeys/catalog.json");',
@@ -67,12 +67,12 @@ describe("content boundary", () => {
       'fetch("./journeys/trip/pack-0123456789abcdef.json");',
       "// The core layer `content/` and each journey's `journeys/<journeyId>/content/`.",
     ].join("\n"))).toEqual([
-      "../../content/battles/catalog.json",
+      "../../content/encounters/catalog.json",
       "content",
       "/content/romance/balance.json?raw",
       "content/quizzes/a.json",
       "journeys/trip/content/quizzes/b.json",
-      "../../journeys/trip/content/battles/catalog.json",
+      "../../journeys/trip/content/encounters/catalog.json",
       "../../content/cities/*.json",
       "../../content/travel/${id}.json",
     ]);

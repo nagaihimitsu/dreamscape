@@ -12,8 +12,6 @@ const NO_WORDS: readonly string[] = [];
 
 /** The screens a resumed game shows its recap on: free time and the night screen (GameApp's screen keys). */
 const RECAP_SCREENS = /^(free|night):/u;
-/** The screen a completed episode's stamp waits behind: its battle's result (GameApp's screen key), whatever comes after it is where it lands. */
-const STAMP_WAITS_ON = /^battle:/u;
 
 /**
  * The journey's moments on screen (2026-11-11 user decision; rules in journey-moments.ts): what each saved change starts
@@ -21,7 +19,7 @@ const STAMP_WAITS_ON = /^battle:/u;
  * never brings one back (no save format change for them):
  * - the title card of an episode whose first part began, after any ride's or night's art (`effectPlaying`) and the packing;
  *   while it waits a hidden mark keeps the scene from reading on (`data-obstructs-dialogue`);
- * - the stamp 「完」 of an episode completed (2026-11-13) or of a date first finished (2026-11-20), once its battle's result has given way to the next screen and no
+ * - the stamp 「完」 of an episode completed (2026-11-13) or of a date first finished (2026-11-20), once no
  *   ride's or night's art, packing or title card covers it; it takes nothing, and one covered after it began is not replayed;
  * - the packing of a departure, which GameApp shows in place of the screen (the next city's arrival waits for it);
  * - the credit roll when the journey ended (and again from 旅の記録: `openEndRoll`);
@@ -46,8 +44,8 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
   const [stampId, setStampId] = useState<string | null>(null);
   // The stamp on screen has begun (ChapterStamp's onStart): covered from then on, it is put away, not played again.
   const stampStarted = useRef(false);
-  // After each render: an armed recap takes the screen now on show when it is free time or the night screen (a story scene,
-  // a battle or the observation a save brings back is its own reminder, and the card would lie over its picture); a recap
+  // After each render: an armed recap takes the screen now on show when it is free time or the night screen (a story scene
+  // or the observation a save brings back is its own reminder, and the card would lie over its picture); a recap
   // whose screen has gone is put away.
   useEffect(() => {
     if (recapArmed.current) {
@@ -97,7 +95,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
   const titleWaits = !!titleCard && (effectPlaying || !!packing);
   const endRollShown = !!roll && !effectPlaying && !packing;
   const stamp = stampId && game ? chapterStampOf(game, stampId) : null;
-  const stampShown = !!stamp && !STAMP_WAITS_ON.test(screen) && !effectPlaying && !packing && !titleCard && !endRollShown;
+  const stampShown = !!stamp && !effectPlaying && !packing && !titleCard && !endRollShown;
   // A stamp that has begun and is then covered (a ride the player started through it, the next episode's title card) is put away.
   useEffect(() => {
     if (stampId !== null && !stampShown && stampStarted.current) endStamp();
@@ -108,7 +106,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
     openEndRoll: () => setEndRoll(true),
     /** The credit roll is on screen (its music plays: src/audio/scene-music.ts). */
     endRollShown,
-    /** The title card waits or shows: a battle's name plate (`# cutin: name`) waits for it (BattleScreen's introHeld). */
+    /** The title card waits or shows (GameApp: what it covers waits for it). */
     titleHolding: !!titleCard,
     /** The packing, shown in place of the screen (null when none). */
     packingScene: packing && <PackingScene packing={packing} reduceMotion={reduceMotion} onEnd={() => setPacking(null)} />,

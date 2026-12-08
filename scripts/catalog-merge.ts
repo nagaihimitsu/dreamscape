@@ -129,7 +129,7 @@ function mergeFields(
 }
 
 /**
- * The file an error at `issuePath` (e.g. a zod issue path `["battles", 3, "id"]`)
+ * The file an error at `issuePath` (e.g. a zod issue path `["dates", 3, "id"]`)
  * comes from, or undefined when the merged value has no single source there.
  */
 export function sourceFileOf(provenance: CatalogProvenance, issuePath: readonly PropertyKey[]): string | undefined {
@@ -148,8 +148,8 @@ export function sourceFileOf(provenance: CatalogProvenance, issuePath: readonly 
 /**
  * `issuePath` (a path in the merged value) as a path inside the file it comes
  * from: the index of a concatenated array becomes the element's index in its
- * own file (`["battles", 9, "id"]` → `["battles", 0, "id"]` for the first
- * battle of a journey's file). Record keys and other paths stay as they are.
+ * own file (`["dates", 9, "id"]` → `["dates", 0, "id"]` for the first
+ * date of a journey's file). Record keys and other paths stay as they are.
  */
 export function localIssuePath(provenance: CatalogProvenance, issuePath: readonly PropertyKey[]): PropertyKey[] {
   const local = [...issuePath];

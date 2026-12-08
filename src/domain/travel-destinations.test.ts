@@ -15,7 +15,7 @@ describe("nearest destination", () => {
 });
 
 describe("main travel event completion", () => {
-  it("does not offer or restart completed episodes, special battles or ordinary dates", () => {
+  it("does not offer or restart completed episodes, specials or ordinary dates", () => {
     const initial = createGame();
     expect(isUnclearedMainTravelEvent(initial, "milano_duomo_episode")).toBe(true);
     expect(isUnclearedMainTravelEvent(initial, "milano_la_scala_b01")).toBe(true);
@@ -23,7 +23,7 @@ describe("main travel event completion", () => {
     const completed = {
       ...initial,
       completedEpisodeIds: ["milano_duomo_episode"],
-      battleRecords: [{ battleId: "milano_la_scala_b01", attempts: 1, firstScore: 0, bestScore: 0, lastScore: 0 }],
+      doneSceneIds: ["milano_la_scala_b01"], seenSceneIds: ["milano_la_scala_b01"],
       playedDateIds: ["milano_cafe_01"],
     };
     expect(isUnclearedMainTravelEvent(completed, "milano_duomo_episode")).toBe(false);
@@ -52,7 +52,7 @@ describe("main travel event completion", () => {
     const ready = {
       ...initial,
       completedEpisodeIds: ["milano_duomo_episode", "milano_galleria_episode", "milano_last_supper_episode", "milano_castello_episode"],
-      battleRecords: ["milano_la_scala_b01", "milano_brera_c01"].map((battleId) => ({ battleId, attempts: 1, firstScore: 0, bestScore: 0, lastScore: 0 })),
+      doneSceneIds: ["milano_la_scala_b01", "milano_brera_c01"], seenSceneIds: ["milano_la_scala_b01", "milano_brera_c01"],
     };
     expect(isTravelEventUnlocked(ready, "milano_finale")).toBe(true);
     expect(isUnclearedMainTravelEvent(ready, "milano_finale")).toBe(true);
