@@ -15,6 +15,7 @@ const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
 const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const MARKET = "cities/mihon/smp_mihon_market.ink";
 const CATALOG = "cities/mihon/mihon.data.json#battles/catalog.json";
+const SOURCES = "cities/mihon/mihon.data.json#sources";
 let sample: ContentSources;
 
 beforeAll(() => {
@@ -48,6 +49,10 @@ const block = (text: string, id: string) => {
 const aroundBlock = (id: string, before: string, after = "") => (text: string) => swap(block(text, id), `${before}${block(text, id)}${after}`)(text);
 /** A quiz block of a new question (`id`), for a knot it does not belong in. */
 const looseBlock = (id: string) => `::: quiz ${id}\ndifficulty: easy\nquestion: 問い\nanswer: 一\nanswer: 二\nanswer: 三\ncorrect: 1\nhint: ヒント\nright: 正しい\nwrong: 違う\n:::\n`;
+/** The sources of a new question (`id`), as a data file's "sources" gives them. */
+const withSources = (id: string) => (text: string) => JSON.stringify({ ...JSON.parse(text) as object, [id]: [{
+  publisher: "Dreamscape 見本の旅（架空）", title: "見本の街の設定（架空）", url: "https://example.com/dreamscape-sample", checkedAt: "2026-12-08",
+  claimType: "legend", claimJa: "見本用の架空の言い伝え：テストの問い。" }] });
 const battleEntry = (id: string, change: (battle: Record<string, unknown>) => void) => (text: string) => {
   const catalog = JSON.parse(text) as { battles: Record<string, unknown>[] };
   change(catalog.battles.find((battle) => battle.id === id)!);
@@ -76,7 +81,7 @@ describe("a battle's one flow (stage 5)", () => {
       (battle.reasoning as { roundIndex: number }).roundIndex = 2;
     }) }))).toThrow(/meets -> reasoning -> after quiz\(1\): battles\/catalog\.json puts it after quiz\(2\) and before quiz\(3\)/u);
     expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q2", "-> reasoning ->\n") })))
-      .toThrow(/-> reasoning -> in .*: the battle has no reasoning in battles\/catalog\.json/u);
+      .toThrow(/-> reasoning -> in .*: it has no reasoning \(a battle's in battles\/catalog\.json/u);
     expect(() => validateContent(sampleWith({ [MARKET]: swap("- (stop)\n-> reasoning ->\n", "- (stop)\n") })))
       .toThrow(/calls quiz\(2\) before -> reasoning ->: battles\/catalog\.json puts the reasoning before question 2/u);
   });
@@ -119,10 +124,10 @@ describe("a battle's one flow (stage 5)", () => {
     expect(() => validateContent(sampleWith({ [MARKET]: (text) => swap("時計が止まってから、この街では誰も時間を守らなくなった。一人残らず、よ！\n",
       "時計が止まってから、この街では誰も時間を守らなくなった。一人残らず、よ！\n-> smp_claim_more ->\n")(text) +
       "\n=== smp_claim_more ===\n# speaker: enemy\n「どう思う？」\n* [「そうかも」 # option: maybe]\n* [「本当に？」 # option: really]\n- ->->\n" }))).toThrow(/smp_mihon_special_b_market_claim reaches a choice \("「そうかも」"\)/u);
-    // A quiz block belongs to its battle's knot: none in a helper knot.
+    // A quiz block belongs to its battle's or its scene's knot (docs/17 stage 2): none in a helper knot.
     expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_press ===\n",
-      `=== smp_mihon_special_b_market_press ===\n${looseBlock("smp_mihon_market_b_extra")}`) })))
-      .toThrow(/knot smp_mihon_special_b_market_press を指す相手がいません（Quiz block outside a battle）/u);
+      `=== smp_mihon_special_b_market_press ===\n${looseBlock("smp_mihon_market_b_extra")}`), [SOURCES]: withSources("smp_mihon_market_b_extra") })))
+      .toThrow(/クイズの欄は、場面（# scene）の knot の中に書きます（手伝いの knot には書けません）/u);
     // A plain choice (no # option:) in the claim stops it the same way.
     expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_claim ===\n",
       "=== smp_mihon_special_b_market_claim ===\n* [「えっ」]\n- \n") })))
@@ -130,10 +135,13 @@ describe("a battle's one flow (stage 5)", () => {
     // A place file starts with the include (the game's quiz and reasoning calls are there).
     expect(() => validateContent(sampleWith({ [MARKET]: swap("INCLUDE modules.ink\n", "VAR player_name = \"\"\nVAR heroine_name = \"\"\n") })))
       .toThrow(/A place file starts with the two lines "INCLUDE modules\.ink" and "-> DONE"/u);
-    // A quiz block outside a battle has nothing to answer it, and the game's call is the block's only form.
+    // A quiz block in a scene (docs/17 stage 2) is the scene's quiz, with its sources like a battle's; the game's call is the block's only form.
     expect(() => validateContent(sampleWith({ [TOWER]: swap("見て、あの歯車。止まってるのに、油でぴかぴかだ\n",
       `見て、あの歯車。止まってるのに、油でぴかぴかだ\n${looseBlock("smp_mihon_gear_question")}`) })))
-      .toThrow(/を指す相手がいません（Quiz block outside a battle）: .*smp_mihon_clock_tower\.ink:\d+/u);
+      .toThrow(/問題 smp_mihon_gear_question の出典がありません.*smp_mihon_clock_tower\.ink:\d+/u);
+    const gears = validateContent(sampleWith({ [TOWER]: swap("見て、あの歯車。止まってるのに、油でぴかぴかだ\n",
+      `見て、あの歯車。止まってるのに、油でぴかぴかだ\n${looseBlock("smp_mihon_gear_question")}`), [SOURCES]: withSources("smp_mihon_gear_question") }));
+    expect(gears.scenes.scenes.find((scene) => scene.id === "smp_mihon_clock_gears")!.quiz?.map((question) => question.id)).toEqual(["smp_mihon_gear_question"]);
     expect(() => validateContent(sampleWith({ [TOWER]: swap("見て、あの歯車。止まってるのに、油でぴかぴかだ\n", "見て、あの歯車。止まってるのに、油でぴかぴかだ\n-> quiz(1) ->\n") })))
       .toThrow(/`-> quiz\(n\) ->` は書けません/u);
   });

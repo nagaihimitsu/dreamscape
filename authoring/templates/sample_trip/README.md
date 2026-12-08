@@ -52,7 +52,7 @@
 
 ゲームの仕組みを一通り試せるように、次の部分も入っています。なくても旅行編として成立し、外した最小の構成もビルドが通ります（`tests/sample_trip/sample-journey.test.ts` が確かめます）。外すときは、下の「ファイル」を消し、必須のファイルから下の「項目のID」の項目を消します（そのIDを値に持つ配列の要素、そのIDの文字列、そのIDのキー。例：経路は出発地か到着地が消す地点の要素。台本では、そのIDの登録の欄と、1つのIDの名前（`landmark:` など）にそのIDを書いた欄を丸ごと消し、IDを並べた名前（`clues:` など）からはそのIDだけを消す）。
 
-- 任意の部分の項目だけの欄：`cities/mihon/mihon.data.json#battles/catalog.json`（特殊戦B・特殊戦C・停留所の推理クイズの資料の組み `reasoning`。3つの部分がそれぞれ自分の項目を消し、全部を外して空になったら欄ごと消す）
+- 任意の部分の項目だけの欄：`cities/mihon/mihon.data.json#battles/catalog.json`（特殊戦B・特殊戦C・停留所の推理クイズの資料の組み `reasoning`。3つの部分がそれぞれ自分の項目を消し、全部を外して空になったら欄ごと消す）、`cities/mihon/mihon.data.json#scenes/catalog.json`（特殊戦Cの部分の、図書室の後の場面の出典と推理クイズの資料の組み。その部分を外すと空になり、欄ごと消す）
 
 ### 特殊戦B（矛盾追及）
 
@@ -65,8 +65,10 @@
 
 図書室で、司書のイオに資料を2枚組み合わせて示します（全3問のうち第3問）。
 
+図書室の訪問の後（`at: visit mihon_library`、`priority: +1`）には、種類のない場面（`# scene`）の中のクイズと推理クイズの例もあります（統一の場面 段階2）。時計番のトーマが、クイズの欄（`::: quiz`）で2問を出し、その間で「時計は何度も直された」という主張に資料を1枚示します（`-> reasoning ->`。資料と正解は `mihon.data.json` の `scenes/catalog.json` の `reasoning`）。相手の紹介と結果の画面はなく、場面は最後の行で終わります。
+
 - ファイル：`cities/mihon/smp_mihon_library.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_library.png`、`cities/mihon/photos/album/smp_album_library.webp`
-- 項目のID：`smp_mihon_special_c_library`、`mihon_library`、`smp_bg_mihon_library`、`smp_img_mihon_library`、`smp_obs_mihon_library_diary`、`smp_obs_mihon_library_letters`、`smp_obs_mihon_library_weather`、`smp_obs_mihon_library_hours`、`smp_mihon_library_c_q1`、`smp_mihon_library_c_q2`、`smp_mihon_library_c_q3`
+- 項目のID：`smp_mihon_special_c_library`、`mihon_library`、`smp_bg_mihon_library`、`smp_img_mihon_library`、`smp_obs_mihon_library_diary`、`smp_obs_mihon_library_letters`、`smp_obs_mihon_library_weather`、`smp_obs_mihon_library_hours`、`smp_mihon_library_c_q1`、`smp_mihon_library_c_q2`、`smp_mihon_library_c_q3`、`smp_mihon_library_records`、`smp_mihon_library_records_q1`、`smp_mihon_library_records_q2`
 
 ### 道中交流・会話と品物（場所のファイルの差し込み）
 

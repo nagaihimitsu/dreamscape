@@ -11,6 +11,7 @@ import {
   battleChrome,
 } from "../domain/battle";
 import type { GameState } from "../domain/game";
+import { sceneCaseClues, sceneReasoningContext } from "../domain/scene-quiz";
 import { placeDisplayName, sceneBackdropPhoto } from "../features/journey/travel-labels";
 import { shownNotebookClues } from "../features/tourism/notebook-clues";
 import type { ScreenAnswer, ShownPhoto } from "../features/journey/PhotoCredits";
@@ -22,7 +23,9 @@ import { clueImageAssetId, observationPhotoIds } from "../content/tourism-schema
  * rebuttal's lines (battleChrome). Read from the game alone, before the screen's other parts (useNote).
  */
 export function clueBookOffered(game: GameState | null): boolean {
-  if (!game || game.activeScene || game.activeEpilogue) return false;
+  // A scene's reasoning quiz (docs/17 stage 2): its case file, from its stop on.
+  if (game?.activeScene) return !!game.activeScene.reasoning;
+  if (!game || game.activeEpilogue) return false;
   const battle = game.activeBattle ? getActiveBattleContent(game.activeBattle).battle : undefined;
   const landmarkId = game.activeTourism?.landmarkId ?? battle?.landmarkId;
   if (!landmarks.some((landmark) => landmark.id === landmarkId) && battle?.scope !== "city_finale") return false;
@@ -70,13 +73,17 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // The city whose finale's clue book shows its whole city (a city finale's battle).
   const notebookCityId = cityNotebook ? currentBattle.cityId : undefined;
   const observationLandmarkId = game ? getBattleObservationLandmarkId(game) : null;
+  // A scene's quiz and reasoning quiz (docs/17 stage 2): the explanation on screen, and the case file from the stop on.
+  const sceneQuestion = encounter?.active.call === "feedback" ? encounter.definition.quiz?.[(encounter.active.answers?.length ?? 0) - 1] : undefined;
+  const sceneAnswer = sceneQuestion && encounter?.active.answers?.at(-1);
+  const sceneReasoning = game && encounter?.active.reasoning ? sceneReasoningContext(game) : null;
   // The registered photo behind the story scene on screen (in the order of the screens GameApp shows), whose credits
   // ≡メニュー's 「画面の出典」 opens: a scene shows no 出典 of its own (user decision 2026-11-11).
   const photoOf = (id: string | undefined) => (id ? tourismAssets.find((asset) => asset.id === id) : undefined);
   const landmarkPhoto = (id: string | null | undefined) => photoOf(landmarks.find((landmark) => landmark.id === id)?.imageAssetId);
   const backdropPhoto = (backgroundId: string) => photoOf(presentation.backgrounds[backgroundId]?.imageAssetId);
   // The sources of the quiz explanation on screen, listed there too (2026-11-20: the explanation shows none of its own).
-  const explanationSources = game?.activeBattle?.phase === "feedback" && activeBattleContent
+  const explanationSources = sceneQuestion ? sceneQuestion.sources : game?.activeBattle?.phase === "feedback" && activeBattleContent
     ? activeBattleContent.quiz.questions[game.activeBattle.roundIndex]?.sources : undefined;
   const scenePhoto = !game ? undefined
     : encounter ? encounter.image ?? encounter.backdrop?.asset
@@ -99,24 +106,28 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
     : active?.frame.background;
   const scenePlaceJa = momentQuiz && currentBattle ? landmarks.find((landmark) => landmark.id === currentBattle.landmarkId)?.nameJa : undefined;
   // A reasoning quiz's case file in the clue book (not while a visit's observation opened from it shows).
-  const caseClueIds = game?.activeBattle && reasoningRule && reasoningContext && !game.activeTourism ? reasoningRule.caseClueIds : undefined;
+  const caseClueIds = sceneReasoning ? sceneReasoning.rule.caseClueIds
+    : game?.activeBattle && reasoningRule && reasoningContext && !game.activeTourism ? reasoningRule.caseClueIds : undefined;
   // ≡メニュー's 「画面の出典」 (2026-11-20 user decision): the sources of what the screen's clue book shows, where it opens (a
   // visit, a reasoning quiz; 「根拠と解釈を確認する」 is off the clue book).
-  const screenClues = game && !game.activeScene && (canObserve || cityNotebook) && (game.activeTourism || caseClueIds)
+  const screenClues = game && (sceneReasoning || (!game.activeScene && (canObserve || cityNotebook) && (game.activeTourism || caseClueIds)))
     ? shownNotebookClues({ landmarkId: currentLandmarkId ?? undefined, cityId: notebookCityId,
       discoveredIds: game.discoveredClueIds, readableDocumentIds: getReadableDocumentIds(game), caseClueIds,
-      clues: caseClueIds ? activeBattleContent?.clues : undefined })
+      clues: sceneReasoning ? sceneCaseClues(sceneReasoning.rule) : caseClueIds ? activeBattleContent?.clues : undefined })
     : [];
   // The answer of the explanation on screen, said over its sources there (2026-11-20: a right one shows no mark of its own).
-  const explainedQuestion = explanationSources && game?.activeBattle ? activeBattleContent?.quiz.questions[game.activeBattle.roundIndex] : undefined;
-  const explainedAnswer = explainedQuestion && game?.activeBattle?.answers[game.activeBattle.roundIndex];
+  const explainedQuestion = sceneQuestion ?? (explanationSources && game?.activeBattle ? activeBattleContent?.quiz.questions[game.activeBattle.roundIndex] : undefined);
+  const explainedAnswer = sceneQuestion ? sceneAnswer : explainedQuestion && game?.activeBattle?.answers[game.activeBattle.roundIndex];
   const screenAnswer: ScreenAnswer | undefined = explainedQuestion && explainedAnswer
     ? { optionId: explainedAnswer.optionId, correctOptionId: explainedQuestion.correctOptionId } : undefined;
   // A landmark's further observation photos the screen shows (2026-11-30; observationImageAssetIds): the reveal of the answer on
   // screen on one, and the clue book's clues on one. Listed in 「画面の出典」 after the scene's photo, the photo itself.
   const revealAssetId = explainedQuestion?.revealRegion ? explainedQuestion.revealImageAssetId : undefined;
+  // A scene's reveal is on a photo it names (reveal_photo:): one of a landmark's.
+  const revealLandmarkId = sceneQuestion ? landmarks.find((landmark) => revealAssetId && observationPhotoIds(landmark).includes(revealAssetId))?.id
+    : currentBattle?.landmarkId;
   const furtherPhotos = [
-    ...(revealAssetId && currentBattle?.landmarkId ? [{ landmarkId: currentBattle.landmarkId, assetId: revealAssetId }] : []),
+    ...(revealAssetId && revealLandmarkId ? [{ landmarkId: revealLandmarkId, assetId: revealAssetId }] : []),
     ...screenClues.map((clue) => ({ landmarkId: clue.landmarkId, assetId: clue.imageAssetId })),
   ].flatMap(({ landmarkId, assetId }): ShownPhoto[] => {
     const landmark = landmarks.find((item) => item.id === landmarkId);
@@ -131,6 +142,6 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   return {
     encounter, activeBattleContent, reasoningRule, reasoningContext, currentLandmarkId, canObserve, cityNotebook, notebookCityId,
     observationLandmarkId, explanationSources, scenePhoto, sceneBackgroundId, scenePlaceJa, caseClueIds, screenClues, screenAnswer,
-    screenPhotos,
+    screenPhotos, sceneReasoning,
   };
 }

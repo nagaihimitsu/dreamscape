@@ -124,6 +124,7 @@ import { usePhotoNotice } from "./usePhotoNotice";
 import { useMiniGameEnvironment } from "./useMiniGameEnvironment";
 import { clueBookOffered, sceneOnScreen } from "./scene-on-screen";
 import { sceneScreenView } from "./scene-view";
+import { answerSceneQuiz, pressSceneClaim, submitSceneEvidence } from "../domain/scene-quiz";
 import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
 import { sceneClueBook } from "./scene-clue-book";
@@ -701,6 +702,10 @@ export function GameApp({
               commit((state) => continueAfterScene(state, finishScene(state, game.revision), nextRomanceRoll));
             }}
             onLogoComplete={() => commit((state) => completeArrivalLogo(state, game.revision))}
+            onAnswer={(id) => commit((state) => answerSceneQuiz(state, id, game.revision))}
+            onPress={() => commit((state) => pressSceneClaim(state, game.revision))}
+            onSubmitEvidence={() => commit((state) => submitSceneEvidence(state, game.revision))}
+            onNotebook={cluesOffered ? note.openClues : undefined}
           />
         ) : game.activeEpilogue ? (
           <EpilogueScreen

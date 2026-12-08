@@ -4,7 +4,7 @@ type Frame = Pick<StoryFrame, "choices" | "quiet">;
 
 /** The parts of the game state that say which screen is on show and whether it waits for the player's choice. */
 export interface HudState {
-  activeScene: { frame: Frame } | null;
+  activeScene: { frame: Frame; call?: string } | null;
   activeEpilogue: { frame: Frame } | null;
   activeTourism: { phase: string; frame: Frame | null } | null;
   activeBattle: { phase: string; frame: Frame | null } | null;
@@ -38,7 +38,7 @@ export function hudView(state: HudState | null): HudView {
  * show none): its `# quiet:` here.
  */
 function lineOnScreen({ activeScene: encounter, activeEpilogue: epilogue, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): Frame | null {
-  if (encounter) return encounter.frame;
+  if (encounter) return encounter.call ? null : encounter.frame;
   if (epilogue) return epilogue.frame;
   if (tourism) return tourism.phase === "guide" ? tourism.frame : null;
   if (battle) return battle.phase === "dialogue" ? battle.frame : null;
@@ -54,7 +54,8 @@ const choosing = (frame: Frame | null) => !!frame?.choices.length && !frameCall(
  * screen (its guide; the observation is no scene), a battle (every phase), a date.
  */
 function sceneWaits({ activeScene: encounter, activeEpilogue: epilogue, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): boolean | null {
-  if (encounter) return choosing(encounter.frame);
+  // A scene's quiz question and reasoning quiz wait like a choice (docs/17 stage 2); its answer's explanation does not.
+  if (encounter) return encounter.call === "question" || encounter.call === "reasoning" || (!encounter.call && choosing(encounter.frame));
   if (epilogue) return choosing(epilogue.frame);
   if (tourism) return tourism.phase === "guide" ? choosing(tourism.frame) : null;
   if (battle) return battle.phase === "question" || battle.phase === "reasoning" || (battle.phase === "dialogue" && choosing(battle.frame));

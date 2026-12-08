@@ -1017,6 +1017,26 @@
         "claimType": "legend",
         "claimJa": "見本用の架空の言い伝え：鐘を直した記録と三時の招待状から、街はわざと時計を止めたままにしたと考えられる。"
       }
+    ],
+    "smp_mihon_library_records_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-12-08",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：見本の図書室は、司書が手を三度たたいて閉館を知らせる。"
+      }
+    ],
+    "smp_mihon_library_records_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-12-08",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：見本の町の日誌には、鐘の修理が何度も書かれているが、時計を直した記録はない。"
+      }
     ]
   },
   "catalogs": {
@@ -1359,6 +1379,35 @@
               "claimJa": "見本用の架空の資料：停留所の水桶は、毎朝いっぱいに満たされる。"
             }
           ]
+        }
+      ]
+    },
+    "scenes/catalog.json": {
+      "schemaVersion": 1,
+      "scenes": [
+        {
+          "id": "smp_mihon_library_records",
+          "sources": [
+            {
+              "publisher": "Dreamscape 見本の旅（架空）",
+              "title": "見本の街の設定（架空）",
+              "url": "https://example.com/dreamscape-sample",
+              "checkedAt": "2026-12-08",
+              "claimType": "legend",
+              "claimJa": "見本用の架空の言い伝え：見本の時計塔の時計は、止まってから一度も直されていない。"
+            }
+          ],
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "smp_obs_mihon_clock_tower_hands",
+              "smp_obs_mihon_library_weather",
+              "smp_obs_mihon_library_diary"
+            ],
+            "correctClueIds": [
+              "smp_obs_mihon_library_diary"
+            ]
+          }
         }
       ]
     }

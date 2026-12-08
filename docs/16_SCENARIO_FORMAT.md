@@ -82,7 +82,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 }
 ```
 
-- 欄を置いた所でクイズが出る。後の `quiz_correct` は前のまま。欄は、クイズの相手（`battles/catalog.json` の1件）の `storyId` が指す knot の中に、出す順に書く（その knot の欄が第1問・第2問…になる）。`-> quiz(n) ->` は手で書かない（ビルドが欄から作る）。
+- 欄を置いた所でクイズが出る。後の `quiz_correct` は前のまま。欄は、クイズの相手（`battles/catalog.json` の1件）の `storyId` が指す knot か、種類のない場面（`# scene`）の knot の中に、出す順に書く（その knot の欄が第1問・第2問…になる。場面の中のクイズは2026-12-08の[場面を1つにする](17_ONE_SCENE.md)の段階2aから。[制作の手引き](../authoring/CONTENT_GUIDE.md#場面の中のクイズと推理クイズ2026-12-08)）。`-> quiz(n) ->` は手で書かない（ビルドが欄から作る）。
 - 選択肢は `answer:` を出す順に3つ、正解は番号（`correct: 1`〜`3`）。
 - 欄の名前：`difficulty`（easy・medium・hard）・`question`・`answer`×3・`correct`・`hint`・`right`（正解の解説）・`wrong`（不正解の解説）。任意で `heroine_hint`・`heroine_right`（ヒロインの言葉）・`reveal`（写真の種明かしの範囲「x y 幅 高さ」）・`reveal_photo`・`reveal_caption`。
 - 解説の出典は、データファイルの `sources` に問題IDで書く（下）。

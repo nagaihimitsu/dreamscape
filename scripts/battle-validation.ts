@@ -36,7 +36,7 @@ export function checkHelperKnot(compiled: string, knot: string, conds: readonly 
       assignment = current;
       ended = false;
       for (const [name, value] of Object.entries({ player_name: "検証主人公", player_name_latin: latin, heroine_name: "検証ヒロイン",
-        player_address: "検証主人公さん", quiz_correct: correct, answer_correct: correct, battle_score: score }))
+        player_address: "検証主人公さん", quiz_correct: correct, answer_correct: correct, quiz_score: score, battle_score: score }))
         if (story.variablesState.GlobalVariableExistsWithName(name)) story.variablesState.$(name, value);
       story.ChoosePathString(knot);
       for (let lines = 0; story.canContinue && !ended; lines++) {
