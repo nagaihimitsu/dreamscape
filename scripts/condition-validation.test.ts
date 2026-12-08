@@ -50,10 +50,12 @@ describe("condition build checks", () => {
     [{ episodeCompleted: "missing" }, "Unknown episode in a condition of date probe (when): missing"],
     [{ episodesCompleted: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
     [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
-    [{ epilogueViewed: "missing" }, "Unknown city in a condition of date probe (when): missing"],
     [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ guideRead: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
+    // docs/17 stage 2c-3b: the epilogue is a scene; `epilogue <city>` became `done <scene>`, `epilogue_started <city>` became `started <scene>`.
+    [{ sceneDone: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
+    [{ sceneStarted: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
     [{ datePlayed: "missing" }, "Unknown date in a condition of date probe (when): missing"],
     [{ item: { id: "missing", is: "obtained" } }, "Unknown item in a condition of date probe (when): missing"],
   ] as [Condition, string][])("refuses an unknown name: %j", (leaf, message) => {
