@@ -100,6 +100,7 @@ portrait: abstract
 # person: eg_hazem
 # person: eg_rashid
 # background: eg_bg_cairo_giza_pyramids
+# tint: off
 # speaker: narrator
 夜明け前のナズレット・エル＝サンマンは、まだ青かった。路地の屋根の向こうに、ピラミッドの影が、黒く大きく立っている。
 # speaker: narrator

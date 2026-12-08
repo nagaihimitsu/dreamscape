@@ -218,7 +218,7 @@ INCLUDE modules.ink
 その夜の、宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
 # speaker: narrator
 # item_show: eg_luxor_keel_rubbing
-{heroine_name}は手帳を開いて、鉛筆でこすった二枚の紙を、重ねたまま、そっと挟んだ。
+{heroine_name}は手帳を開いた。重ねたまま挟んでおいた、鉛筆でこすった二枚の紙。
 # speaker: heroine
 # emotion: serious
 フルン。……窯
@@ -233,6 +233,9 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: smile
     並べると、ほんとに一組だね。……行く舟と、帰る舟
+- else:
+    # speaker: narrator
+    テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
 }
 # speaker: eg_hazem
 # se: footsteps_run
@@ -293,7 +296,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
 # speaker: heroine
-追いかけてくる人まで、ちゃんとしてるんだね。この旅
+ムーサさんの言ってたとおり。……叔父さんも、帳面に書くだけだった
 # speaker: heroine
 # emotion: smile
 怖い人のはずなのに、ちょっとだけ、感心しちゃった

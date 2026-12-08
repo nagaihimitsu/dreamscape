@@ -483,6 +483,10 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
     # speaker: narrator
     北行きのホームで、頁を繰った注文帳だ。
 }
+{ cond("seen eg_cairo_hazem_swap"):
+    # speaker: narrator
+    ハーゼムは、こちらに気づくと、先に{heroine_name}の胸のバッグを見た。それから、ばつが悪そうに笑った。
+}
 # speaker: eg_hazem
 あれ。……なんで、ここが分かったの
 # speaker: heroine

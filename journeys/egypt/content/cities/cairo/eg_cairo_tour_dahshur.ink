@@ -90,7 +90,14 @@ INCLUDE modules.ink
 次の赤信号で、また一枚。
 # speaker: eg_tarek
 カード四番。メンフィスは、上エジプトと下エジプトの、境目の町でした
-{ cond("flag eg_letter_read_1"):
+{
+- cond("battle eg_luxor_special_b_train"):
+    # speaker: heroine
+    # emotion: smile
+    上と下……。あ、知ってます。南が上、なんですよね。川上だから。ルクソールの駅で、問題に出されました
+    # speaker: eg_tarek
+    ……そうです。ナイルは、南から北へ流れます
+- cond("flag eg_letter_read_1"):
     # speaker: heroine
     # reaction: heroine,surprised,question
     上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？
@@ -113,10 +120,12 @@ INCLUDE modules.ink
 -> END
 
 // 【ツアー】out の後（+1）：メンフィスの野外博物館
+// 終えると eg_cairo_tarek_upper_egypt を立てる。行きの車でターレクが「南が上」を教えたことを、北行きの推理クイズBの彼女の一言が読む（2026-12-08 の二度目の点検 R2-02）。
 === eg_cairo_tour_dahshur_memphis ===
 # scene: talk
 # at: tour eg_cairo_tour_dahshur out
 # priority: +1
+# on_done: set eg_cairo_tarek_upper_egypt
 # person: eg_tarek
 # background: eg_bg_cairo_memphis
 # speaker: narrator

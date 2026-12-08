@@ -76,11 +76,6 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 ハトシェプスト女王葬祭殿。女王でありながら、ファラオになった人の神殿だ。
 # speaker: heroine
 王さまになった、女王さま。……次の王さまに、像を壊されちゃった人だよね
-{ cond("episode eg_luxor_main_karnak"):
-    # speaker: heroine
-    # emotion: teasing
-    ハーゼムさんも、そこだけ声をひそめて言ってた
-}
 # speaker: narrator
 坂の下で、{heroine_name}は手で日差しをよけて、上の段を見上げた。白い柱の列が、一本ずつ光っている。
 # speaker: narrator
@@ -135,11 +130,13 @@ portrait: abstract
 # speaker: narrator
 中段のテラスに着くと、柱の陰で、女の子が腕を組んで立っていた。その前で、ポロシャツの男の人が、案内書を両手で持っている。
 # speaker: eg_nour
+# unnamed
 だから、悪いのは次の王さま。女王さまの像を、ばらばらにしたんだから
 # speaker: enemy
 # cutin: name
 ……ばらばら、だったね。でも、それで憎んでたことになるかは、パパには、まだ分からない
 # speaker: eg_nour
+# unnamed
 なるよ！
 # speaker: narrator
 女の子の声が、柱廊に跳ね返った。男の人はこちらに気づいて、困ったように笑った。
