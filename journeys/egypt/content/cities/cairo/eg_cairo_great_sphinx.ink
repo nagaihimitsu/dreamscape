@@ -13,9 +13,9 @@ INCLUDE modules.ink
 name: 大スフィンクス
 description: ギザの台地の東の端に横たわる像。収集家のラシードが、スフィンクスに代わって、ナビーラのなぞを問う。
 image_asset: eg_img_cairo_great_sphinx
-battle: eg_cairo_main_great_sphinx_battle
+scene: eg_cairo_main_great_sphinx_battle
 clues: eg_obs_cairo_great_sphinx_nose eg_obs_cairo_great_sphinx_beard eg_obs_cairo_great_sphinx_erosion eg_obs_cairo_great_sphinx_khafre_casing eg_clue_cairo_aish
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_nose
@@ -56,7 +56,6 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 ::: episode eg_cairo_main_great_sphinx
 kind: episode
 landmark: cairo_great_sphinx
-battle: eg_cairo_main_great_sphinx_battle
 when: flag eg_letter_read_1
 title: スフィンクスに代わって
 description: 見物の台の前の砂の上で、ラシードが待っている。スフィンクスの前でなら、手紙の最後の行のなぞを問うてもいい、と彼は言っていた。
@@ -123,19 +122,6 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 ハーゼムの目が、ときどき、観光客の人ごみを端から端まで確かめていた。帳面を抱えた、きちんとした髪の男を探すように。
 -> END
 
-::: battle eg_cairo_main_great_sphinx_battle
-title: スフィンクスに代わって
-description: 見物の台の前の砂の上で、ラシードが待っている。本物のスフィンクスは黙っておられるから、代わりに自分が問う、と言う。
-landmark: cairo_great_sphinx
-enemy_name: ラシード
-enemy_title: スフィンクスに代わって問う人
-enemy_description: 引退した輸入商で、手仕事の模型の収集家。四十年前、ナビーラにひとつのなぞを出されて、とうとう解けなかった。
-enemy_quote: 「本物は、黙っておられる」
-quiz: eg_cairo_main_great_sphinx_quiz
-background: eg_bg_cairo_great_sphinx
-portrait: abstract
-:::
-
 // ───── 本筋。1本の流れ（「::: quiz」の欄でクイズ）。設計 7章。
 // 1 冒頭：見物の台の前の砂の上に、ラシードが立っている（歩いて来た。靴が白い）。「スフィンクスがなぞを出すのはギリシアの話だ。本物は黙っておられる。
 //   だから、代わりにわたしが問う」。ギリシアのなぞ（テーバイのスフィンクスが足の数を問い、オイディプスが「人」と答えた）は、彼の口から一度だけ【伝説：ギリシアの話】。
@@ -147,8 +133,10 @@ portrait: abstract
 // 5 主人公の3択はどれも正解にしない。# rel: は別々の軸に1つずつ。
 // クイズの結果がどうでも話は進み、答えは手がかり帳に入る（頭の # on_done: clue）。
 === eg_cairo_main_great_sphinx_battle ===
-# scene: battle
+# scene
+# title: スフィンクスに代わって
 # on_done: clue eg_clue_cairo_aish
+# person: eg_rashid
 # person: eg_hazem
 # background: eg_bg_cairo_great_sphinx
 # weather: dust
@@ -163,30 +151,30 @@ portrait: abstract
 }
 # speaker: eg_hazem
 ラシードさん……まさか、ダウンタウンから歩いて
-# speaker: enemy
-# cutin: name
+# speaker: eg_rashid
+# introduce: eg_rashid
 タクシーは、百五十と言った。正しい値段は百だ。……途中で、少し後悔した
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 少し、なんですね
-# speaker: enemy
+# speaker: eg_rashid
 来たな。約束どおり、スフィンクスの前だ
-# speaker: enemy
+# speaker: eg_rashid
 先に言っておく。スフィンクスが旅人になぞを出すのは、ギリシアの言い伝えだ
-# speaker: enemy
+# speaker: eg_rashid
 テーバイのスフィンクスが、足の数を問うた。答えたのは、オイディプスという男だ
-# speaker: enemy
+# speaker: eg_rashid
 ギザのこの方は、なぞなど出さない。本物は、黙っておられる。……だから、代わりに、わたしが問う
 # speaker: heroine
 # emotion: serious
 ……はい
-# speaker: enemy
+# speaker: eg_rashid
 三つだ。最初の二つは、この方の話。最後の一つが、ナビーラのなぞだ。あの人の問いは、いつも最後に来る
-# speaker: enemy
+# speaker: eg_rashid
 一つ目。さっき、そこの案内人が、鼻はナポレオンの大砲だと言っていたな
 # speaker: eg_hazem
 ……聞こえてた？
-# speaker: enemy
+# speaker: eg_rashid
 カイロじゅうの案内人が、そう言う。だから、聞こえる
 
 ::: quiz eg_cairo_great_sphinx_nose
@@ -203,24 +191,24 @@ wrong: 地震でも、フランスが持ち去ったのでもありません。�
 
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rashid
     そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
 }
 # speaker: eg_hazem
 でも、大砲のほうが、話としては……
-# speaker: enemy
+# speaker: eg_rashid
 話としては、上等だ。値段としては、間違っている
 # speaker: heroine
 # emotion: teasing
 みんなが言ってても、ほんとにはならないね
 # speaker: eg_hazem
 ……カイロ以外では、ね
-# speaker: enemy
+# speaker: eg_rashid
 二つ目。この方の前脚の間に、石板が立っている。王子が見た夢が彫ってあるから、夢の碑文と呼ばれる
-# speaker: enemy
+# speaker: eg_rashid
 # term: eg_term_dream_stele
 だが、あの石には、夢を書かれる前に、別の仕事があった
 
@@ -238,31 +226,31 @@ wrong: 屋根の石でも、道しるべでもありません。裏の扉の軸�
 
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rashid
     そう。扉の上の石だった
     # speaker: heroine
     # emotion: surprised
     借りてきた石に、夢を書いたんだ
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     扉の上の石だった。裏の穴が、古い王の神殿の敷居の穴と合う
     # speaker: heroine
     # emotion: surprised
     じゃあ、借りてきた石に、夢を書いたの？
 }
-# speaker: enemy
+# speaker: eg_rashid
 扉だったものに、夢を書いた。……使い回しは、悪いことではない。いい石なら、なおさらだ
 # speaker: narrator
 ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
-# speaker: enemy
+# speaker: eg_rashid
 三つ目。……四十年前、あの人の工房で、わたしが舟を一艘、値切ろうとしたときだ
-# speaker: enemy
+# speaker: eg_rashid
 あの人は、一ポンドも引かなかった。代わりに、このなぞを出した。「解けたら、値引きしてあげる」と
-# speaker: enemy
+# speaker: eg_rashid
 わたしは、解けなかった。あの人は、答えを教えずに逝った
 # speaker: narrator
 手紙のにじんだ最後の行と、同じ形の字が、紙に書いてあった。ラシードは、それを声に出して読んだ。
-# speaker: enemy
+# speaker: eg_rashid
 毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。名を呼べば、命と答えるもの
 
 ::: quiz eg_cairo_great_sphinx_aish
@@ -279,7 +267,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rashid
     ……アエーシ
     # speaker: narrator
     ラシードは、その言葉をもう一度、口の中で言った。
@@ -290,26 +278,26 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     # speaker: narrator
     ラシードは、紙から目を上げなかった。
 }
-# speaker: enemy
+# speaker: eg_rashid
 パンか
-# speaker: enemy
+# speaker: eg_rashid
 ……毎朝、食べていたのにな
 # speaker: narrator
 口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
 # speaker: narrator
 # pause: 800
 風が、砂を運んでいった。
-# speaker: enemy
+# speaker: eg_rashid
 四十年、毎朝、答えを食べていた。……あの人は、わたしが朝食をとるたびに、笑っていたのだろう
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: surprised
     わたしも、毎朝、宿で食べてます。……舳先に、目の印が押してあるパン
-    # speaker: enemy
+    # speaker: eg_rashid
     目の印？
     # speaker: narrator
     ラシードの眉が、少し寄った。
-    # speaker: enemy
+    # speaker: eg_rashid
     ナビーラの工房の舟は、舳先に目を入れる。道を間違えないように、と。……それを、パンに？
     # speaker: narrator
     ラシードはそれ以上は言わず、紙を、元の折り目どおりにたたんだ。
@@ -319,19 +307,19 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     明日の朝のパン、なんだか、ちゃんと味わわなきゃって気がしてきた
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_rashid
     三つとも。……わたしが四十年かかったのを、ひと息で
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_rashid
     二つ。わたしよりは、だいぶ上等だ。わたしは、最後の一つに四十年かかった
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     一つか。かまわない。わたしなど、四十年で、ゼロだ
 }
 # speaker: eg_hazem
 待って。パン？　ばあちゃんの金が、パン？　どういうこと？
-# speaker: enemy
+# speaker: eg_rashid
 なぞの答えは、答えだ。手紙の続きを読むのは、君たちだ
 # speaker: narrator
 そのとき、ハーゼムの顔色が変わった。階段の上の人ごみの中に、きちんと分けた髪と、わきに抱えた分厚い帳面が見えた。
@@ -339,7 +327,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 用事！　用事を思い出した！
 # speaker: narrator
 ハーゼムは、団体の帽子の波にまぎれて、見えなくなった。ラシードは、それを見送りもしなかった。
-# speaker: enemy
+# speaker: eg_rashid
 あれも、四十年後には、なぞが解けるかもしれん。……わたしよりは、早く
 # speaker: narrator
 # leave: enemy

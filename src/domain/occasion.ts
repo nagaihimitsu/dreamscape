@@ -4,7 +4,6 @@ import { landmarkParts } from "../content/tourism-schemas";
 import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
 import { startVisitBattle } from "./battle";
-import { battlePlayed } from "./conditions";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
 import { beginCityEpilogue, canStartAuthoredEpilogue, epilogueOpening } from "./epilogue";
@@ -54,23 +53,26 @@ const sceneRunning = (state: Readonly<GameState>) =>
 
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 
-/** The landmark whose visit a map event opens, the date it is or a battle (a finale or a battle without a landmark), or a scene. */
+/**
+ * The landmark whose visit a map event opens (an episode's, or a landmark's scene the map starts: a special quiz, docs/17 stage
+ * 2c-2), a scene, the date it is or a finale's battle.
+ */
 function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | undefined {
   const base = { eventId, ran: [], at: null, started: [] };
+  const landmarkId = visitedLandmarkOfEvent(eventId);
+  if (landmarkId) return visitOccasion(state, landmarkId, eventId);
   // A scene without # at: (docs/17 stage 2b): the map event of its ID opens it, with its # at: scene scenes around it.
   if (sceneWithoutMoment(eventId)) return { ...base, kind: "scene", cityId: state.currentCityId, sceneId: eventId, landmarkId: null, parts: ["scene"] };
   const date = dates.find((item) => item.id === eventId);
   // A confession or her answer may begin the relationship: 「交際開始」 follows it when it does (3.9 (c)).
   if (date) return { ...base, kind: "date", landmarkId: null, parts: decidesConfession(date) ? ["date", "ending"] : ["date"] };
-  const landmarkId = visitedLandmarkOfEvent(eventId);
-  if (landmarkId) return visitOccasion(state, landmarkId, eventId);
-  const battleId = episodes.find((item) => item.id === eventId)?.battleId ?? battles.find((item) => item.id === eventId)?.id;
+  const battleId = episodes.find((item) => item.id === eventId)?.battleId;
   return battleId ? { ...base, kind: "battle", landmarkId: null, parts: ["battle"] } : undefined;
 }
 
 /**
- * A landmark's visit: its main group in its order (the guide on a first visit only; the battle when
- * a map event opened it; a special battle's revisit observes only when an `after observe` scene waits).
+ * A landmark's visit: its main group in its order (the guide on a first visit only; its scene when
+ * a map event opened it; a special quiz's revisit observes only when an `after observe` scene waits).
  * A running tour's event step opens it with that step (tour stage 3: the step's scenes run around the visit).
  */
 function visitOccasion(state: Readonly<GameState>, landmarkId: string, eventId: string | null): Occasion | undefined {
@@ -81,7 +83,7 @@ function visitOccasion(state: Readonly<GameState>, landmarkId: string, eventId: 
   const parts = eventId === null ? [] : landmarkParts(landmark).filter((part) => part !== "guide" || first);
   const tour = eventId === null ? undefined : runningTourStep(state, eventId);
   return { kind: "visit", eventId, landmarkId, parts, ran: [], at: null, started: [], ...(tour ? { tour } : {}),
-    ...(special && landmark.battleId && battlePlayed(state, landmark.battleId) ? { observeIfWaiting: true as const } : {}) };
+    ...(special && landmark.sceneId && state.doneSceneIds.includes(landmark.sceneId) ? { observeIfWaiting: true as const } : {}) };
 }
 
 /**
@@ -153,7 +155,7 @@ function sequence(occasion: Occasion): Step[] {
     ...prefix,
     ...schedule.before.map((scene) => ({ scene })),
     ...occasion.parts.filter((part) => part !== "move" && part !== "ticket").flatMap((part): Step[] => [{ part },
-      ...(part === "observe" ? [] : (schedule.afterPart[part as AfterPart] ?? []).map((scene) => ({ scene, after: part })))]),
+      ...(part === "observe" ? [] : (schedule.afterPart[part as AfterPart | "scene"] ?? []).map((scene) => ({ scene, after: part })))]),
     ...schedule.after.map((scene) => ({ scene })),
   ];
 }
@@ -189,8 +191,6 @@ function ownSchedule(occasion: Occasion): MomentSchedule {
     const tour = occasion.tour ? momentSchedule(tourMoment(occasion.tour)) : { before: [], after: [] };
     return { before: [...tour.before, ...visit.before], after: [...visit.after, ...tour.after], afterPart: visit.afterPart };
   }
-  // A finale or a battle without a landmark: a special battle's (no city finale) has no moment of its own.
-  if (occasion.kind === "battle" && !episodes.some((item) => item.id === occasion.eventId && item.kind === "city_finale")) return { before: [], after: [], afterPart: {} };
   const moment = occasionMoment(occasion);
   return moment ? momentSchedule(moment) : { before: [], after: [], afterPart: {} };
 }
@@ -209,7 +209,7 @@ function nextIndex(steps: readonly Step[], at: string | null, ran: readonly Occa
 function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefined {
   const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   const main: SceneMain | undefined = part === "guide" && landmark ? { guide: landmark.id }
-    : part === "battle" ? { battle: landmark?.battleId ?? episodes.find((item) => item.id === occasion.eventId)?.battleId ?? occasion.eventId ?? "" }
+    : part === "battle" ? { battle: episodes.find((item) => item.id === occasion.eventId)?.battleId ?? "" }
       : part === "date" && occasion.eventId ? { date: occasion.eventId }
         : part === "epilogue" && occasion.cityId ? { epilogue: occasion.cityId } : undefined;
   return main && mainScene(main);
@@ -230,11 +230,12 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
     if (occasion.observeIfWaiting && !nextObservationScene(state)) return undefined;
     started = beginLandmarkObservation(state, landmark.id);
   } else if (part === "battle") {
-    const battleId = landmark?.battleId ?? episodes.find((item) => item.id === occasion.eventId)?.battleId ?? occasion.eventId;
+    const battleId = episodes.find((item) => item.id === occasion.eventId)?.battleId;
     if (battleId) started = startVisitBattle(state, battleId, true);
   } else if (part === "date" && occasion.eventId) started = startDate(state, occasion.eventId, nextRoll, true);
-  // A scene without # at: (docs/17 stage 2b): its head # then: is decided as it starts (beginMomentScene).
-  else if (part === "scene" && occasion.sceneId) return beginMomentScene(state, occasion.sceneId);
+  // A scene without # at: (docs/17 stage 2b), or a visit's landmark scene (stage 2c-2): its head # then: is decided as it starts
+  // (beginMomentScene).
+  else if (part === "scene" && (occasion.sceneId ?? landmark?.sceneId)) return beginMomentScene(state, (occasion.sceneId ?? landmark?.sceneId)!);
   else if (part === "ending") {
     // 「交際開始」 (3.9 (c)): only when the confession of this date succeeded.
     return state.confessionStatus === "accepted" ? { ...state, occasion: { ...occasion, romanceEnding: true } } : undefined;
@@ -568,7 +569,7 @@ export function validateOccasionState(state: GameState): void {
     const placeOnly = occasion.kind === "visit" && occasion.eventId === null && occasion.landmarkId === null;
     if ((placeOnly ? occasion.cityId !== state.currentCityId || !occasion.trip || own.length > 0 : occasion.cityId !== undefined) ||
         occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) || (occasion.eventId !== null && expected?.kind !== occasion.kind) ||
-        (occasion.eventId !== null && expected?.landmarkId !== occasion.landmarkId) || (occasion.eventId === null && own.some((part) => part !== "guide" && part !== "observe" && part !== "battle")) ||
+        (occasion.eventId !== null && expected?.landmarkId !== occasion.landmarkId) || (occasion.eventId === null && own.some((part) => part !== "guide" && part !== "observe" && part !== "scene")) ||
         (occasion.landmarkId !== null && !landmarks.some((landmark) => landmark.id === occasion.landmarkId && landmark.cityId === state.currentCityId)) ||
         (occasion.landmarkId !== null && !state.visitedLandmarkIds.includes(occasion.landmarkId) && !(occasion.trip && !occasion.ran.includes("move")) &&
           !(occasion.eventId === null && own.length === 0)))

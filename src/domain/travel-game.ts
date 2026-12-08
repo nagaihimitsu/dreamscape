@@ -2,7 +2,7 @@ import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
 import { dates, episodes, getCityContent } from "../content";
 import { getBattleAvailability, startBattle } from "./battle";
-import { getEpisodeAvailability, isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
+import { episodePlayed, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
 import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
 import { canReturnByDayEnd, DAY_END, getGameWeekday, moveToPlace, planOvernight, planTravelEvent } from "./travel";
@@ -47,7 +47,7 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   if (!event) return undefined;
   const episode = episodes.find((item) => item.id === event.id);
   const isRetry = episode
-    ? battlePlayed(state, episode.battleId)
+    ? episodePlayed(state, episode)
     : event.category === "main" && battlePlayed(state, event.id);
   return {
     ...event,
@@ -71,8 +71,7 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
   if (scene) return meets(state, scene.when);
   const episode = episodes.find((item) => item.id === eventId);
   if (episode) return isEpisodeUnlocked(state, episode);
-  if (dates.some((date) => date.id === eventId)) return isDateUnlockedForTravel(state, eventId);
-  return isStoryBattleUnlocked(state, eventId);
+  return dates.some((date) => date.id === eventId) && isDateUnlockedForTravel(state, eventId);
 }
 
 /** Match the existing progression rules for episodes, finale and special battles. */
@@ -236,7 +235,7 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   const episode = episodes.find((entry) => entry.id === active.eventId);
   const isDate = dates.some((entry) => entry.id === active.eventId);
   const finished = isDate ? !next.activeDate
-    : episode ? (next.activeBattle?.battleId === episode.battleId && next.activeBattle.phase === "result") ||
+    : episode ? (!!episode.battleId && next.activeBattle?.battleId === episode.battleId && next.activeBattle.phase === "result") ||
       (!next.activeTourism && !next.activeBattle && !next.activeScene)
     : (next.activeBattle?.battleId === active.eventId && next.activeBattle.phase === "result") ||
       (!next.activeBattle && !next.activeTourism && !next.activeScene);

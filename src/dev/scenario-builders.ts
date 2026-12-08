@@ -17,7 +17,7 @@ import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
 import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, startBattle, submitBattleEvidence } from "../domain/battle";
-import { getNextEpisode, getNextStoryBattle, leaveBattleResult, startEpisode, storyBattlesForCity } from "../domain/chapter";
+import { getNextEpisode, leaveBattleResult, startEpisode } from "../domain/chapter";
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
@@ -33,8 +33,8 @@ import { hasObservation, landmarkParts } from "../content/tourism-schemas";
 import { advanceCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay, isAuthoredEpilogueCity } from "../domain/epilogue";
 import { completedDateCount, createGame, startDate, validateGameState, type GameState } from "../domain/game";
 import {
-  advanceTourismGuide, beginLandmarkGuide, chooseTourismGuide, clueRecordAllowed, getTourismAvailability, guideChoiceDisplay, openTourism, replayTourismGuide,
-  startTourismBattle,
+  advanceTourismGuide, beginLandmarkGuide, chooseTourismGuide, clueRecordAllowed, getTourismAvailability, guideChoiceDisplay, openLandmarkVisit, openTourism,
+  replayTourismGuide, startTourismBattle,
 } from "../domain/tourism";
 
 /** The first shown, choosable choice of the open guide (stage 3a: a guide may have choices), if any. */
@@ -53,7 +53,10 @@ const epilogueStep = (current: GameState) => {
   const choice = firstEpilogueChoice(current);
   return choice ? chooseCityEpilogue(current, choice.index, current.revision) : advanceCityEpilogue(current, current.revision);
 };
-import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, getTravelSleepOptions, sleepAtHotel, waitForTravel } from "../domain/travel-game";
+import {
+  beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, getTravelSleepOptions, isCompletedTravelEvent, isTravelEventUnlocked, sleepAtHotel,
+  waitForTravel,
+} from "../domain/travel-game";
 import { getTransportModes, WALK_MODE_ID } from "../content/transport";
 import { minimumHomeFare } from "../domain/travel-routes";
 import { getUsableRoutes } from "../domain/transport";
@@ -175,8 +178,8 @@ export function readGuide(initial: GameState, options: PlayOptions = {}): GameSt
   return validateGameState(state);
 }
 
-/** From an opened guide or observation, go on to the landmark's battle (read the guide first). */
-function tourismToBattle(initial: GameState, options: EpisodePlayOptions): GameState {
+/** From an opened guide or observation, go on to the landmark's quiz scene (read the guide first; the observation's 「クイズへ」). */
+function tourismToQuiz(initial: GameState, options: EpisodePlayOptions): GameState {
   let state = initial;
   if (state.activeTourism?.phase === "guide") state = readGuide(state, options);
   if (state.activeTourism)
@@ -184,10 +187,65 @@ function tourismToBattle(initial: GameState, options: EpisodePlayOptions): GameS
   return state;
 }
 
-/** Start an episode (its guide, then its battle; a finale starts its battle) and play to the result screen. */
-export function playEpisodeToResult(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
-  const started = act(state, (current) => startEpisode(current, episodeId), `エピソード ${episodeId} を始める`, options);
-  return playBattleToResult(tourismToBattle(started, options), options);
+/** Start the city finale (its battle) and play to its result screen. */
+function playFinaleToResult(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
+  const started = act(state, (current) => startEpisode(current, episodeId), `フィナーレ ${episodeId} を始める`, options);
+  return playBattleToResult(started, options);
+}
+
+/**
+ * Play an opened landmark visit through like a player (docs/17 stage 2c-2): the guide read with its first choices, the
+ * observation left with 「クイズへ」, the landmark's quiz scene (answers by `options.answer`) and the scenes after it with their
+ * first choices (a choice without a `# then:` first), back to free time.
+ */
+function playVisit(initial: GameState, options: PlayOptions = {}): GameState {
+  let state = initial;
+  for (let step = 0; isSceneOpen(state); step++) {
+    if (step > MAX_STEPS) throw new Error("観光地の訪問を終えられませんでした。");
+    if (state.activeTourism) state = tourismToQuiz(state, options);
+    else if (state.activeScene) state = sceneCallStep(state, options) ?? sceneStep(state, rollTickets.positive);
+    else state = playOccasionStep(state, rollTickets.positive);
+  }
+  return state;
+}
+
+/** The landmark whose quiz a scene is (docs/17 stage 2c-2). */
+function quizLandmark(sceneId: string) {
+  const landmark = landmarks.find((item) => item.sceneId === sceneId);
+  if (!landmark) throw new Error(`場面 ${sceneId} はどの観光地のクイズでもありません。`);
+  return landmark;
+}
+
+/**
+ * Open a landmark's quiz scene from its visit, as a player gets there (the guide read with its first choices, the observation
+ * left with 「クイズへ」, the scenes before it played): the scene at its first line.
+ */
+export function openLandmarkScene(state: GameState, sceneId: string, options: PlayOptions = {}): GameState {
+  const landmark = quizLandmark(sceneId);
+  let current = act(state, (now) => openLandmarkVisit(now, landmark.id, false), `${landmark.id} を訪ねる（${sceneId}）`, options);
+  for (let step = 0; current.activeScene?.sceneId !== sceneId; step++) {
+    if (step > MAX_STEPS || !isSceneOpen(current)) throw new Error(`場面 ${sceneId} を始められませんでした。`);
+    if (current.activeTourism) current = tourismToQuiz(current, options);
+    else if (current.activeScene) current = sceneCallStep(current, options) ?? sceneStep(current, rollTickets.positive);
+    else current = playOccasionStep(current, rollTickets.positive);
+  }
+  return validateGameState(current);
+}
+
+/** A landmark's quiz scene that is its own map event (a reasoning quiz B/C, a special), its visit opened as an episode's is and played through. */
+export function playLandmarkScene(state: GameState, sceneId: string, options: PlayOptions = {}): GameState {
+  const landmark = quizLandmark(sceneId);
+  const opened = act(state, (current) => openLandmarkVisit(current, landmark.id, false), `${landmark.id} を訪ねる（${sceneId}）`, options);
+  const played = playVisit(opened, options);
+  if (!played.doneSceneIds.includes(sceneId)) throw new Error(`場面 ${sceneId} を終えられませんでした。`);
+  return played;
+}
+
+/** The current city's next special on the map (a landmark's quiz scene that is its own map event: docs/17 stage 2c-2), if any. */
+function nextSpecialScene(state: GameState): string | undefined {
+  return getCityContent(state.currentCityId).travel.events.find((event) => event.category === "main" &&
+    landmarks.some((landmark) => landmark.sceneId === event.id) && isTravelEventUnlocked(state, event.id) &&
+    !isCompletedTravelEvent(state, event.id))?.id;
 }
 
 /**
@@ -207,15 +265,20 @@ export function leaveBattleResultAndScenes(result: GameState): GameState {
   return validateGameState(leaveResult(result, {}));
 }
 
-/** Finish one main episode like a player: guide, battle, leaving its result and the scenes after it. */
+/**
+ * Finish one main episode like a player: a landmark's episode its visit (guide, the quiz scene, the scenes after it); the
+ * finale its battle, leaving its result and the scenes after it.
+ */
 export function finishEpisode(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
-  return validateGameState(leaveResult(playEpisodeToResult(state, episodeId, options), options));
+  if (episodes.find((item) => item.id === episodeId)?.kind === "city_finale")
+    return validateGameState(leaveResult(playFinaleToResult(state, episodeId, options), options));
+  const started = act(state, (current) => startEpisode(current, episodeId), `エピソード ${episodeId} を始める`, options);
+  return validateGameState(playVisit(started, options));
 }
 
 /**
- * Play the current city's remaining special battles and episodes in the order
- * the city recommends, until the finale's result screen; stops with a message
- * if that finale did not clear the city.
+ * Play the current city's remaining specials (a landmark's quiz scene on the map) and episodes in the order the city
+ * recommends, until the finale's result screen; stops with a message if that finale did not clear the city.
  */
 export function playCityToFinaleResult(initial: GameState, options: CityPlayOptions = {}): GameState {
   const cityId = initial.currentCityId;
@@ -223,7 +286,7 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
   let nights = 0;
   for (let count = 0; ; count++) {
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
-    const special = getNextStoryBattle(state);
+    const special = nextSpecialScene(state);
     const episode = special ? null : getNextEpisode(state);
     // A round trip's hub whose finale waits for its other city (Egypt's Cairo, after Luxor): the round trip there, that
     // city cleared, and the way back, as a player goes.
@@ -246,21 +309,20 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     nights = 0;
     if (options.beforeFinale && episode?.kind === "city_finale") return state;
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
-    const tour = tourOf(state, special?.battleId ?? episode!.id);
+    const tour = tourOf(state, special ?? episode!.id);
     if (tour) {
       state = playTour(state, tour.id, options);
       continue;
     }
-    state = special
-      ? playBattleToResult(act(state, (current) => startBattle(current, special.battleId), `推理クイズ ${special.battleId} を始める`, options), options)
-      : playEpisodeToResult(state, episode!.id, options);
-    options.onResult?.(state);
-    if (episode?.kind === "city_finale") {
-      if (!state.completedCityIds.includes(cityId))
-        throw new Error(`${cityId} のフィナーレ ${episode.id} の結果になりましたが、都市クリアになっていません。`);
-      return state;
+    if (special || episode!.kind !== "city_finale") {
+      state = special ? playLandmarkScene(state, special, options) : finishEpisode(state, episode!.id, options);
+      continue;
     }
-    state = leaveResult(state, options);
+    state = playFinaleToResult(state, episode!.id, options);
+    options.onResult?.(state);
+    if (!state.completedCityIds.includes(cityId))
+      throw new Error(`${cityId} のフィナーレ ${episode!.id} の結果になりましたが、都市クリアになっていません。`);
+    return state;
   }
 }
 
@@ -416,26 +478,19 @@ export function cityFinaleResult(cityId: string, options: CityPlayOptions & { na
 }
 
 /**
- * Midway through a city: its start, then the first half of the battles before its finale (special
- * battles first, in the order the city recommends) won and left, back in free time.
+ * Midway through a city: its start, then the first half of the quizzes before its finale (its landmarks' quiz scenes,
+ * specials first, in the order the city recommends) played, back in free time.
  */
 export function cityMidway(cityId: string, options: CityPlayOptions & { names?: Names } = {}): GameState {
   let state = cityStart(cityId, options.names);
-  const before = episodes.filter((episode) => episode.cityId === cityId && episode.kind !== "city_finale").length +
-    storyBattlesForCity(cityId).length;
+  const before = landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId).length;
   for (let played = 0; played < Math.ceil(before / 2); played++) {
-    const special = getNextStoryBattle(state);
+    const special = nextSpecialScene(state);
     const episode = special ? null : getNextEpisode(state);
-    if (!episode && !special) throw new Error(`${cityId} の途中まで進められませんでした。`);
-    const tour = tourOf(state, special?.battleId ?? episode!.id);
-    if (tour) {
-      state = playTour(state, tour.id, options);
-      continue;
-    }
-    const result = special
-      ? playBattleToResult(act(state, (current) => startBattle(current, special.battleId), `推理クイズ ${special.battleId} を始める`, options), options)
-      : playEpisodeToResult(state, episode!.id, options);
-    state = act(result, (current) => leaveBattleResult(current, current.revision), "クイズの結果を閉じる", options);
+    if ((!episode && !special) || episode?.kind === "city_finale") throw new Error(`${cityId} の途中まで進められませんでした。`);
+    const tour = tourOf(state, special ?? episode!.id);
+    state = tour ? playTour(state, tour.id, options)
+      : special ? playLandmarkScene(state, special, options) : finishEpisode(state, episode!.id, options);
   }
   return validateGameState(state);
 }
@@ -649,12 +704,12 @@ function untilScene(initial: GameState, sceneId: string, ticket: number): GameSt
 }
 
 /**
- * From an opened guide or observation, on to the landmark's battle as a player goes: the guide read, then the
- * observation's 「進む」, its scenes played with their first choices, until the battle starts.
+ * From an opened guide or observation, on to the landmark's quiz scene (`quizSceneId`) as a player goes: the guide read, then
+ * the observation's 「進む」, its scenes played with their first choices, until the quiz scene starts.
  */
-function throughObservation(initial: GameState, ticket: number): GameState {
+function throughObservation(initial: GameState, ticket: number, quizSceneId: string): GameState {
   let state = initial;
-  for (let step = 0; !state.activeBattle; step++) {
+  for (let step = 0; state.activeScene?.sceneId !== quizSceneId; step++) {
     if (step > MAX_STEPS) throw new Error("観察からクイズへ進めませんでした。");
     if (state.activeTourism?.phase === "guide") state = readGuide(state);
     else if (state.activeScene) state = playSceneFirstChoice(state, ticket);
@@ -733,18 +788,19 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
     if (slot === "after" && next.activeScene?.sceneId !== sceneId) {
       if (next.activeScene) throw new Error(unmetRule(next));
       const arrived = next;
-      const afterBattle = (atBattle: GameState) => {
-        let current = untilScene(act(playBattleToResult(atBattle, {}),
-          (state) => leaveBattleToFreeTime(state, state.revision, () => ticket), "クイズの結果を閉じる"), sceneId, ticket);
-        // The visit's parts its `order` puts after the battle (Cairo's Khan el-Khalili observes after it), as play meets them.
-        for (let step = 0; current.activeScene?.sceneId !== sceneId && (current.activeScene || current.activeTourism || current.activeBattle) &&
-          step < MAX_STEPS; step++) current = playOccasionStep(current, ticket);
+      // The landmark's quiz scene played with correct answers and its first choices, then the scenes after it until this one.
+      const afterQuiz = (atQuiz: GameState) => {
+        let current = untilScene(atQuiz, sceneId, ticket);
+        // The visit's parts its `order` puts after the quiz (Cairo's Khan el-Khalili observes after it), as play meets them.
+        for (let step = 0; current.activeScene?.sceneId !== sceneId && isSceneOpen(current) && step < MAX_STEPS; step++)
+          current = playOccasionStep(current, ticket);
         return current;
       };
-      next = afterBattle(tourismToBattle(arrived, {}));
+      next = afterQuiz(tourismToQuiz(arrived, {}));
       // A scene whose condition a scene of the observation meets (Rina's crest room after the Galleria's wish): the visit
       // again, through its observation's scenes with their first choices, as play meets them.
-      if (next.activeScene?.sceneId !== sceneId) next = afterBattle(throughObservation(arrived, ticket));
+      const quizSceneId = landmarks.find((item) => item.id === landmarkId)?.sceneId;
+      if (next.activeScene?.sceneId !== sceneId && quizSceneId) next = afterQuiz(throughObservation(arrived, ticket, quizSceneId));
     }
     if (next.activeScene?.sceneId !== sceneId) throw new Error(unmetRule(next));
     return validateGameState(next);

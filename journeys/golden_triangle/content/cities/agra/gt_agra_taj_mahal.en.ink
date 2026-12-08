@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Taj Mahal
 description: On the way along the water channel to the white tomb, there is a marble bench where a line forms for souvenir photos.
 image_asset: gt_img_agra_taj_mahal
-battle: gt_agra_main_taj_mahal_battle
+scene: gt_agra_main_taj_mahal_battle
 observation: false
 clues: gt_agra_clue_tavernier_tomb gt_agra_clue_moonlight_garden_dig gt_agra_clue_twenty_thousand gt_agra_clue_garden_marble
 :::
@@ -44,7 +44,6 @@ description: According to Tavernier, in the garden of the Taj, white and black m
 ::: episode gt_agra_main_taj_mahal
 kind: episode
 landmark: agra_taj_mahal
-battle: gt_agra_main_taj_mahal_battle
 title: Guard of the Bench
 description: At the famous bench at the Taj Mahal, you are asked to hold a spot for a marriage proposal.
 clear_title: The Ring, Another Time
@@ -105,21 +104,11 @@ At the side of the line, a young man kept pressing his chest pocket, looking aro
 That man looks more nervous than the building.
 -> END
 
-::: battle gt_agra_main_taj_mahal_battle
-title: Guard of the Bench
-description: At the famous bench at the Taj Mahal, you are asked to take a spot by pretending to be a couple, for a proposal plan.
-landmark: agra_taj_mahal
-enemy_name: Nikhil
-enemy_title: The bank worker who proposes with thirty slides
-enemy_description: A bank worker from Lucknow. He turned the steps of the proposal he decided on three months ago into thirty slides. He showed them to his mother, but not one to his girlfriend.
-quiz: gt_agra_main_taj_mahal_quiz
-background: gt_bg_agra_taj_mahal
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
-# scene: battle
+# scene
+# title: Guard of the Bench
+# person: gt_nikhil
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # leave: enemy
@@ -137,7 +126,7 @@ Please, I need a favour! Please keep that bench for ten minutes!
 # voice: gt_agra_main_taj_mahal_001
 K-keep it?
 # speaker: enemy
-# cutin: name
+# introduce: gt_nikhil
 # voice: gt_agra_main_taj_mahal_battle_nikhil_013
 I'm Nikhil. I'm a bank clerk in Lucknow.
 # speaker: enemy
@@ -323,11 +312,11 @@ Nikhil took his hand off his chest pocket. The ring box did not come out.
 # voice: gt_agra_main_taj_mahal_battle_tanvi_013
 Next time, decide the place together with me. Then the answer will probably be the same.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_taj_mahal_battle_nikhil_010
     You gave Tanvi's answer to all three questions. ...Is no one on my side?
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_taj_mahal_battle_nikhil_011
     Two were just as she said. Please cheer me up with the last one.

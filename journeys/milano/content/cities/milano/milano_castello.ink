@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: スフォルツェスコ城
 description: 城の中庭で、父親が自分の鼻をかばっている。
 image_asset: castello_courtyard_photo
-battle: milano_castello_01
+scene: milano_castello_01
 clues: castello_bona_tower castello_public_courtyard castello_sala_asse castello_court_reception castello_pieta_hospital castello_pieta_rework
 :::
 
@@ -57,11 +57,16 @@ description: 城の美術館によると、ミケランジェロは晩年の約�
 ::: episode milano_castello_episode
 kind: episode
 landmark: castello_sforzesco
-battle: milano_castello_01
 title: 鼻がなくなる前に
 description: 城の中庭で、父親が自分の鼻をかばっている。
 clear_title: スフォルツェスコ城編 クリア
 clear_description: 笑った顔のまま、中庭に人を残して歩き出す。
+:::
+
+::: person milano_davide
+name: ダヴィデ
+title: 顔を取り戻したい父
+description: 娘の作る粘土の自分が妙に気に入った。娘は飽きて次の顔を作りたい。
 :::
 
 // 観光案内。
@@ -83,23 +88,14 @@ clear_description: 笑った顔のまま、中庭に人を残して歩き出す�
 わたしなら、くしゃみした顔のほうが欲しいです
 -> END
 
-::: battle milano_castello_01
-title: 鼻がなくなる前に
-description: 城の中庭で、父親が自分の鼻をかばっている。
-landmark: castello_sforzesco
-enemy_name: ダヴィデ
-enemy_title: 顔を取り戻したい父
-enemy_description: 娘の作る粘土の自分が妙に気に入った。娘は飽きて次の顔を作りたい。
-quiz: milano_main_castello_quiz
-background: milano_castello
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_castello_01 ===
-# scene: battle
+# scene
+# title: 鼻がなくなる前に
+# person: milano_davide
 # background: milano_castello
-# speaker: enemy
-# cutin: name
+# speaker: milano_davide
+# introduce: milano_davide
 # reaction: heroine,smile
 鼻だけ戻せないかな、鼻だけ。今の、俺の親父にそっくりだった
 # speaker: narrator
@@ -113,7 +109,7 @@ background: milano_castello
 娘は自分の指先を見た。
 # speaker: milano_castello_daughter
 砂なら
-# speaker: enemy
+# speaker: milano_davide
 写真、一枚でよかったんだ。新しい顔を作るのは待ってくれよ
 # speaker: narrator
 城の展示に入るため、粘土は小箱にしまわれた。父だけが、閉じたふたを見ていた。
@@ -132,21 +128,21 @@ wrong: ここで示されるかつての使用者は演奏者や彫刻学生で�
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 ここで以前、誰が横になってたのか。部屋の見え方が変わるな
 - else:
-# speaker: enemy
+# speaker: milano_davide
 城と聞くと偉い人ばかり浮かんだけど、ここに寝かされてたのは病気の兵士だった
 }
 # speaker: narrator
 旧病院だった展示室の天井を見上げてから、娘は部屋の中ほどの石の像を見た。
 # speaker: milano_castello_daughter
 寝てたら、天井がいちばんよく見えるね
-# speaker: enemy
+# speaker: milano_davide
 父さんが入院してたときも、天井のしみの話ばっかりでな。俺は毎回、外の天気を教えてた
 # speaker: heroine
 しみの形、聞いたことあります？
-# speaker: enemy
+# speaker: milano_davide
 ……聞けばよかったな
 
 ::: quiz milano_castello_q2
@@ -163,17 +159,17 @@ wrong: 固定模型の忠実な複製でも、病床ごとの連作でもない�
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 作り直した時間も、今の形に入ってるんだな
 - else:
-# speaker: enemy
+# speaker: milano_davide
 ひと彫りであの形、じゃなかった。ミケランジェロだって晩年まで変え続けたんだ
 }
 # speaker: narrator
 娘は一歩ずつ像のまわりを歩いた。父は動かない。いま立っている側から見た形が、気に入ったらしい。
 # speaker: heroine
 わたしは、こっちの横顔が好き。そっちからはどうですか？
-# speaker: enemy
+# speaker: milano_davide
 ここから動いたら、好きだった形を忘れそうでね
 
 ::: quiz milano_castello_q3
@@ -190,21 +186,21 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
 
 # background: milano_castello
 { quiz_correct:
-# speaker: enemy
+# speaker: milano_davide
 横へ一歩行けば、同じ像がまた違う
 - else:
-# speaker: enemy
+# speaker: milano_davide
 俺が回れば、あの像の後ろも見えるのか。向きが一つだと思い込んでたよ
 }
 # speaker: narrator
 中庭に戻ると、娘が小箱から粘土を出した。ダヴィデは、見ていた携帯を伏せた。
-# speaker: enemy
+# speaker: milano_davide
 もう一度、俺が座る。次の顔に、親父がいたら教えてくれ
 # speaker: narrator
 娘は彼の眉を指で上げた。
 # speaker: milano_castello_daughter
 笑わないで。かわいくなっちゃう
-# speaker: enemy
+# speaker: milano_davide
 そこは似せてくれていいんだけど
 # speaker: narrator
 父が笑うたび、娘の作る眉が険しくなった。{heroine_name}は二人のそばを、そっと通り過ぎた。

@@ -52,6 +52,7 @@ name: ガウラ
 call: 女性
 title: 窓の下の野菜売り
 character: gt_gaura
+description: 毎朝四時に卸の市場で仕入れ、昼過ぎまで同じ歩道に座る。窓の数を四十年数え続けたが、宮殿の中には一度も入ったことがない。施しは受けない。
 :::
 
 ::: person gt_vishal
@@ -66,6 +67,7 @@ name: スシュマ
 call: 女性
 title: 漬物で息子を引き止める母
 character: gt_sushma
+description: ジャイプールの母親。季節ごとに漬けた瓶を、息子の旅行鞄に詰めたい。王様だって自分の水を持っていった、が切り札。
 :::
 
 ::: person gt_shastri
@@ -79,6 +81,7 @@ name: ディヴィヤ
 call: 女性
 title: 時刻に厳しい天文学者
 character: gt_divya
+description: ベンガルールの研究所で星を研究する博士課程の学生。秒単位の世界に生きている。占いで決めた時刻には、根拠がないと言い切る。
 :::
 
 ::: person gt_jaipur_hotel_front
@@ -121,6 +124,7 @@ character: gt_kavya
 name: サリーム
 title: 中庭で八年描き続ける画家
 character: gt_saleem
+description: アンベール城の中庭に露店を出す細密画家。描く前に、その場所に何日も座る。説明書きは付けない。付けるなら、正しいことを書く。
 :::
 
 ::: person gt_sumitra

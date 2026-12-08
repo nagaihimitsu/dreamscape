@@ -97,9 +97,9 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 name: シタデルとムハンマド・アリー・モスク
 description: 丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。
 image_asset: eg_img_cairo_citadel
-battle: eg_cairo_main_citadel_battle
+scene: eg_cairo_main_citadel_battle
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_citadel_clock
@@ -131,7 +131,7 @@ portrait: abstract
 …
 ```
 
-- 欄の種類（4c-2 で作った）：観光地（`landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・特殊戦の地図の札（`story_battle`）・人物（`person`）・フラグ（`flag`）・デート（`date`）・デート先（`destination`）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
+- 欄の種類（4c-2 で作った）：観光地（`landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`）・デート先（`destination`）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
 - 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`requiredEpisodeIds` → `required_episodes`）。
 - 場面と登録をつなぐID（`guideStoryId`・`storyId`）と都市（`cityId`・デートの `chapterId`）は、置いた場所から分かるものは書かない：すぐ下の knot（間は空の行・コメント・ほかの欄だけ）が、観光地なら `# scene: guide`、クイズの相手なら `# scene: battle`、デートなら `# scene: date` のとき、それがその場面。都市のフォルダの台本に書いた欄は、その都市。今の台本の頭の札（`# when:` など）に書けるものは、今どおり書ける。
 - 欄に書けない項目（出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの同じIDの項目に書く。2つで1つの項目になる。同じ項目を両方に書くと止まる。

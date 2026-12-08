@@ -3,12 +3,12 @@
 //   種類（# scene:）と、差し込みの場面なら時点（# at:）と順番（# priority:）を決める。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
-// - 本筋（案内・バトル・都市フィナーレ・デート）は、カタログ（tourism/catalog.json の guideStoryId、battles・date_catalog の storyId）が
-//   「places/smp_mihon_clock_tower.<knot>」の住所で指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
+// - 本筋（案内・話のクイズ・都市フィナーレ・デート）は、観光地の欄（::: landmark の guide・scene）と、カタログ（battles・date_catalog の
+//   storyId）が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
 //   フィナーレは会場の地点の場所のファイルに、エピローグは宿の場所のファイル（places/smp_mihon_hotel.ink）に書く。
 // - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# money: など）と、頭の # on_done: にだけ書く。
 //   効果のある選択肢には [ ] の中に # option: <ID> を付ける。ゲームが効果を当ててから、選んだ後の文へ進む。
-// - 本筋の順は既定（案内 → 観察 → バトル）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
+// - 本筋の順は既定（案内 → 観察 → 話のクイズの場面）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
 // - 観光地の訪問のほか、デート・エピローグ・移動・宿の時点の場面も書ける（段階4。# at: date・epilogue・trip・hotel など）。
 //   都市の終わり（フィナーレの前後と、エピローグを始める時）は places/smp_mihon_city_end.ink。
 // - 差し込みの場面（道中交流・会話）には、本番の旅行編では出典（scenes/catalog.json の sources）か # sources: none（本当の土地の
@@ -66,7 +66,7 @@ INCLUDE modules.ink
 name: 見本の時計塔
 description: 針が三時で止まったままの、見本用の架空の時計塔。
 image_asset: smp_img_mihon_clock_tower
-battle: smp_mihon_main_clock_tower_battle
+scene: smp_mihon_main_clock_tower_battle
 clues: smp_obs_mihon_clock_tower_hands smp_obs_mihon_clock_tower_gear
 :::
 
@@ -88,7 +88,6 @@ description: 文字盤の横の小窓から見える歯車は、歯が一つ欠�
 ::: episode smp_mihon_main_clock_tower
 kind: episode
 landmark: mihon_clock_tower
-battle: smp_mihon_main_clock_tower_battle
 title: 止まった針の理由
 description: 時計塔で、時計を直したい時計番のトーマに会う。
 clear_title: いつ来ても三時
@@ -148,42 +147,32 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 近道、教えてもらっちゃった。……ちょっと得した気分
 -> END
 
-::: battle smp_mihon_main_clock_tower_battle
-title: 止まった針の理由
-description: 時計塔で、時計を直したい時計番のトーマに会う。
-landmark: mihon_clock_tower
-enemy_name: トーマ
-enemy_title: 時計を直したい時計番
-enemy_description: 祖母から塔の番を継いだ青年。動かない歯車に毎朝油を差し、止まった時計の番人では仕事にならないと思っている。
-enemy_quote: 「動かない歯車にも、毎朝、油は差します」
-quiz: smp_mihon_main_clock_tower_quiz
-background: smp_bg_mihon_clock_tower
-portrait: abstract
-:::
-
-// ───── 0：バトル（本筋。すぐ上の欄の場面）。1本の流れ（段階5）：頭の札の後に台詞を書き、
+// ───── 0：話のクイズの場面（観光地の scene: が指す場面。訪問の順で、案内の後に始まる。docs/17 段階2c-2）。頭の札は、題 # title: と
+// 相手 # person:（最初に書く）。場面のIDは話（::: episode）のIDと別にする（話のIDは地図の出来事のID）。頭の札の後に台詞を書き、
 // クイズの欄（::: quiz <問題ID> 〜 :::）を置いた所でクイズの画面を出す（書いた順に1問目〜3問目。出典はデータファイルの sources に問題IDで書く）。
-// 戻ると quiz_correct（その問いの正誤）と battle_score（そこまでの正解数）が入る。
-// 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す。-> END の後に結果の画面。
+// 戻ると quiz_correct（その問いの正誤）と quiz_score（そこまでの正解数）が入る。
+// 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す。結果の画面はない（点数で変わる反応は台詞で書く）。
 // 行の札 # pause: 600 は、その行の字が出る前に0.6秒の間を置く（タップで飛ばせる。下のヒロインの問いかけの前）。
 // 行の札 # voice: <ID> は、その行の字が出始めるときに public/assets/voice/<ID>.mp3 を流す（見本の編には声のファイルがないので、書き方の例だけ）。
 // 行の札 # se: <ID> は、その行の字が出始めるときに効果音を鳴らす（例：時計の鐘なら # se: old_bell。共通の音か、その旅行編の presentation/sounds.json の音）。
-// 名乗る前の行は呼び名の人物（progression/story.json の smp_mihon_clock_keeper「青年」）で話し、名乗った後の最初の行に # cutin: name を書く
-// （相手の名札：battles/catalog.json の enemyTitleJa と enemyNameJa）。
-=== smp_mihon_main_clock_tower ===
-# scene: battle
+// 名乗る前の行は呼び名の人物（progression/story.json の smp_mihon_clock_keeper「青年」）で話し、名乗った後の最初の行に # introduce: <人物> を書く
+// （相手の紹介：人物の欄 smp_mihon_toma の title・name・quote の名札）。
+=== smp_mihon_main_clock_tower_battle ===
+# scene
+# title: 止まった針の理由
+# person: smp_mihon_toma
 # background: smp_bg_mihon_clock_tower
 # speaker: smp_mihon_clock_keeper
 旅の人？　三時ですよ。……そう言うと、みんな自分の時計を見て笑うんです
 # speaker: narrator
 青年はトーマと名乗った。塔の時計番で、毎朝、動かない歯車に油を差しているという。
-# speaker: enemy
-# cutin: name
+# speaker: smp_mihon_toma
+# introduce: smp_mihon_toma
 今年こそ直します。止まった時計の番人なんて、仕事をしていないのと同じですから
 # speaker: heroine
 # pause: 600
 直す前に、止まった理由を聞いてもいいですか
-# speaker: enemy
+# speaker: smp_mihon_toma
 古いから止まった。それだけ……のはずです。じゃあ、街の言い伝えで確かめましょうか
 
 ::: quiz smp_mihon_clock_tower_q1
@@ -203,10 +192,10 @@ reveal_caption: 見本の時計塔の針は、今も三時を指したまま（�
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     直さずに、三時のまま残した。……修理代がなかったんだと思ってました
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     言い伝えでは、街の人は新しい塔も建てず、三時のまま残したそうです
 }
 # speaker: heroine
@@ -227,10 +216,10 @@ wrong: 時計がいつも三時なので、時刻の約束ではなく「来ら�
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     『来られるときに来て』……祖母の口癖でした。時刻のことじゃなかったのか
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     この街の『三時に会おう』は、『来られるときに来て』なんです。ぼくも今、つながりました
 }
 # speaker: heroine
@@ -251,23 +240,23 @@ wrong: 鐘は時刻の合図ではなく、街に戻ってきた人がいると�
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     戻ってきた人のための鐘。……毎朝の油差しは、そのためだったんですね
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     鐘は時刻じゃなく、街に戻ってきた人がいるときに手で鳴らすんです。毎朝の油差しは、そのためでした
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: smp_mihon_toma
     全部、街の人の約束の話だった。直すかどうか、ぼく一人で決めることじゃないですね
     # speaker: heroine
     うん。でも、毎朝油を差してたのは、ちゃんと仕事だったと思う
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: smp_mihon_toma
     一つ外れても、言い伝えの形は見えました。町長にも話してみます
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_toma
     ぼくも知らないことばかりでした。祖母の話を、もう一度思い出してみます
     # speaker: heroine
     わたしも。来られるときに、また聞かせてください
@@ -276,9 +265,9 @@ wrong: 鐘は時刻の合図ではなく、街に戻ってきた人がいると�
 
 ::: episode smp_mihon_finale
 kind: city_finale
-when: battle smp_mihon_main_clock_tower_battle
-when: battle smp_mihon_special_b_market
-when: battle smp_mihon_special_c_library
+when: done smp_mihon_main_clock_tower_battle
+when: done smp_mihon_special_b_market
+when: done smp_mihon_special_c_library
 epilogue_story: smp_mihon_epilogue
 battle: smp_mihon_finale_battle
 title: 時計を動かす日
@@ -303,9 +292,9 @@ portrait: abstract
 // ───── 都市フィナーレ（本筋。battles/catalog.json の scope: "city_finale" の storyId がこの住所を指す）：都市の最後の対決。3択5問。
 // フィナーレの会場（travel/mihon.json の smp_mihon_finale の地点）が時計塔なので、時計塔の場所のファイルに書く。knot の名前はバトルID。
 // - 1本の流れ（段階5）：上から流れ、5つのクイズの欄（::: quiz）を置いた所でクイズの画面を出す。戻ると quiz_correct（その問いの正誤）と
-//   battle_score（そこまでの正解数、0〜5）が入る。最後の -> END の後に結果の画面。
+//   quiz_score（そこまでの正解数、0〜5）が入る。最後の -> END の後に結果の画面。
 // - 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す（ゲームは呼び口の後を新しい場面として出す）。
-// - quiz_correct と battle_score のどの組合せでも日本語の台詞が出るようにする。
+// - quiz_correct と quiz_score のどの組合せでも日本語の台詞が出るようにする。
 // - 勝ち負けで相手を改心させて終える定型にせず、相手にも筋の通った願いを持たせる。
 // - 行の札 # cutin: name は、その行の話し手の名札（役どころと名前）を少しのあいだ場面の上に出す。名前が初めて出る行に書く。
 === smp_mihon_finale_battle ===

@@ -2,15 +2,15 @@
 // (formerly qa/full-route.ts), each scene started the way a player starts it: from the title
 // (newJourney), every sightseeing stop, special battle and the finale from the map
 // (getTravelDestinations → beginTravelEvent, as TravelMenu → travelToEvent), the guide, observation,
-// place encounters and battle like TourismScreen, SceneScreen and BattleScreen, every action applied
+// place encounters, the landmarks' quiz scenes and the finale's battle like TourismScreen, SceneScreen and BattleScreen, every action applied
 // with applyPlayerAction as GameApp's commit applies it. Waiting or resting at the hotel (TravelActions)
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
 // Two routes: skipped guides and wrong answers; read guides and correct answers, then the epilogue,
 // every standard date and the three confession outcomes (the dates start directly with startDate).
-// The special battles B and C open their guide on the first visit, so the read route also reads their guides.
+// The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) open their guide on the first visit, so the read route also reads their guides.
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, journeyConfig } from "../../../src/content";
-import { newJourney, relationshipAt, withRelationship } from "../../../src/dev/scenario-builders";
+import { dates, episodes, getCityContent, landmarks } from "../../../src/content";
+import { newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
 import { leaveBattleResult } from "../../../src/domain/chapter";
 import {
@@ -29,9 +29,12 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 const roll = () => 0;
 
 const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.category === "main").map((event) => event.id);
-const specialBattles = mainEvents.filter((id) => journeyConfig.storyBattles.some((battle) => battle.battleId === id));
-// The special battles B and C first (they are open from the start), then the stops and the finale.
-const route = [...specialBattles, ...episodes.filter((episode) => episode.cityId === CITY).map((episode) => episode.id)];
+// The specials: map events that are a landmark's quiz scene.
+const specials = mainEvents.filter((id) => landmarks.some((landmark) => landmark.sceneId === id));
+// The specials B and C first (they are open from the start), then the stops and the finale.
+const route = [...specials, ...episodes.filter((episode) => episode.cityId === CITY).map((episode) => episode.id)];
+/** Whether a scene is a landmark's quiz. */
+const isQuizScene = (sceneId: string) => landmarks.some((landmark) => landmark.sceneId === sceneId);
 
 /** Apply one player action as GameApp's commit does (applyPlayerAction), then save and restore. */
 function act(state: GameState, change: (current: GameState) => GameState): GameState {
@@ -56,8 +59,10 @@ function nextFromMap(s: GameState): GameState {
   return act(s, (current) => sleepAtHotel(current, night!.route.mode, current.revision, night!.route.viaPlaceId ?? null));
 }
 
-/** One step of the active place encounter: the first usable choice, or go on. */
-function encounterStep(s: GameState): GameState {
+/** One step of the active scene: its quiz's call (an answer, the evidence), the first usable choice, or go on. */
+function encounterStep(s: GameState, options: PlayOptions): GameState {
+  const call = sceneCallStep(s, options);
+  if (call) return restore(call);
   const active = s.activeScene!;
   const event = activeSceneEntry(active);
   if (active.frame.choices.length) {
@@ -90,7 +95,8 @@ function battleStep(s: GameState, allCorrect: boolean): GameState {
 
 function playMilano(allCorrect: boolean): GameState {
   let s = newJourney("milano", ["ユウ", "ミオ"]);
-  const battlesSeen: string[] = [];
+  const options: PlayOptions = allCorrect ? {} : { answer: (question) => question.options.find((option) => option.id !== question.correctOptionId)!.id };
+  const quizzesSeen: string[] = [];
   const guidesOpened: string[] = [];
   for (let step = 0; !s.completedCityIds.includes(CITY); step++) {
     expect(step, "route stuck").toBeLessThan(4000);
@@ -98,22 +104,25 @@ function playMilano(allCorrect: boolean): GameState {
       const { landmarkId } = s.activeTourism;
       if (!guidesOpened.includes(landmarkId)) guidesOpened.push(landmarkId);
       s = act(s, (current) => advanceTourismGuide(current, current.revision));
-    } else if (s.activeScene) s = encounterStep(s);
+    } else if (s.activeScene) {
+      if (isQuizScene(s.activeScene.sceneId) && !quizzesSeen.includes(s.activeScene.sceneId)) quizzesSeen.push(s.activeScene.sceneId);
+      s = encounterStep(s, options);
+    }
     else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
     else if (s.activeBattle?.phase === "result") {
-      // The result screen's 戻る: a special battle returns to its place, the others to free time.
+      // The finale's result screen: 戻る.
       s = act(s, (current) => leaveBattleResult(current, current.revision));
     } else if (s.activeBattle) {
-      if (!battlesSeen.includes(s.activeBattle.battleId)) battlesSeen.push(s.activeBattle.battleId);
+      if (!quizzesSeen.includes(s.activeBattle.battleId)) quizzesSeen.push(s.activeBattle.battleId);
       s = battleStep(s, allCorrect);
     } else s = nextFromMap(s);
   }
-  // Every battle of the city, the special battles B and C among them, started from the map.
-  expect(battlesSeen).toHaveLength(7);
-  expect(battlesSeen.slice(0, specialBattles.length)).toEqual(specialBattles);
-  for (const battleId of specialBattles) {
-    const landmarkId = battles.find((battle) => battle.id === battleId)!.landmarkId!;
-    // The first visit opens the special battle's guide like any sightseeing stop; reading it to the end completes it.
+  // Every quiz of the city, the specials B and C among them, started from the map.
+  expect(quizzesSeen).toHaveLength(7);
+  expect(quizzesSeen.slice(0, specials.length)).toEqual(specials);
+  for (const sceneId of specials) {
+    const landmarkId = landmarks.find((landmark) => landmark.sceneId === sceneId)!.id;
+    // The first visit opens the special's guide like any sightseeing stop; reading it to the end completes it.
     expect(guidesOpened).toContain(landmarkId);
     expect(s.completedGuideIds).toContain(landmarkId);
   }
@@ -143,7 +152,7 @@ function playDate(initial: GameState, id: string, amount = 9999, picks = [0, 0])
 }
 
 describe("full Milan route", () => {
-  it("clears all seven battles from the map with wrong answers", () => {
+  it("clears all seven quizzes from the map with wrong answers", () => {
     playMilano(false);
   });
 

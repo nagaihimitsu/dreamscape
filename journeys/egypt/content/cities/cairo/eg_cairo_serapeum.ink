@@ -29,7 +29,7 @@ INCLUDE modules.ink
 name: セラペウム
 description: サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。
 image_asset: eg_img_cairo_saqqara
-battle: eg_cairo_special_c_serapeum
+scene: eg_cairo_special_c_serapeum
 observation: false
 clues: eg_clue_cairo_serapeum_flood eg_clue_cairo_serapeum_diary_lent eg_clue_cairo_serapeum_apis eg_clue_cairo_serapeum_coffins eg_clue_cairo_serapeum_mariette_grave
 :::
@@ -94,34 +94,16 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 でも、上から見たら、ただの砂だったよね。こんな所、誰が、どうやって見つけたんだろう
 -> END
 
-::: story_battle eg_cairo_special_c_serapeum
-title: 日誌のない回廊
-description: サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。
-action_label: セラペウムへ行く
-:::
-
-::: battle eg_cairo_special_c_serapeum
-title: 日誌のない回廊
-description: セラペウムの地下の入口で、手帳を読みにくそうにしている女性に灯りを向ける。回廊を見つけた人の日誌を探しているという。
-landmark: cairo_serapeum
-enemy_name: ペトラ
-enemy_title: 元図書館の司書
-enemy_description: ドイツから一人で来た。正確で、出典を聞きたがる。返ってきた本に挟まっていた、知らない人の旅の予定表どおりに旅をしている。
-enemy_quote: 「その話、どこに書いてあるの？」
-quiz: eg_cairo_special_c_serapeum_quiz
-format: C
-background: eg_bg_cairo_serapeum
-portrait: abstract
-:::
-
 // ───── 推理クイズC（証拠連結）。
-// 地図に出る条件は頭の # when:（同じ台地のサッカラの本筋を先に終えた後。設計 2.5）。progression/journey.json の storyBattles に登録。
+// 地図に出る条件は頭の # when:（同じ台地のサッカラの本筋を先に終えた後。設計 2.5）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問の順で始まる）。
 // 出会い方は「灯りを貸す」：入口の内側で手帳を読みにくそうにしているペトラに、ヒロインが頼まれる前に携帯の灯りを向ける。
 // 第1問・第2問は入口で、第2問の後に回廊の奥の石の棺の前へ移って、主張と資料と第3問。資料は第2問の後に2枚をつなぐ。
 // 途中の選択（予定表の前）は効果なし。最後の選択（ヒロインへ）は、どれか1つが得にならないよう別々の軸にした。
 === eg_cairo_special_c_serapeum ===
-# scene: battle
+# scene
+# title: 日誌のない回廊
 # when: episode eg_cairo_main_saqqara
+# person: eg_petra
 # background: eg_bg_cairo_serapeum
 # ambience: stop
 # speaker: narrator
@@ -134,94 +116,94 @@ portrait: abstract
 あの……よかったら
 # speaker: narrator
 {heroine_name}は携帯の灯りをつけて、女性の手もとへ向けた。頼まれる前だった。
-# speaker: enemy
-# cutin: name
+# speaker: eg_petra
+# introduce: eg_petra
 あら。……ありがとう。助かるわ
-# speaker: enemy
+# speaker: eg_petra
 ペトラです。ドイツから。三十八年、図書館で、人の探す本を探してきたの
-# speaker: enemy
+# speaker: eg_petra
 自分の探し物となると、このとおり。灯りも持たずに来てしまった
 # speaker: heroine
 # emotion: smile
 ここ、日本の案内の本にも載ってました
-# speaker: enemy
+# speaker: eg_petra
 何ページ？
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 えっ
-# speaker: enemy
+# speaker: eg_petra
 ……ごめんなさい、癖なの。誰かが何か言うと、『その話、どこに書いてあるの？』って聞いてしまう
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 たしか、百……何ページかでした
-# speaker: enemy
+# speaker: eg_petra
 『たしか』と『何』が入った出典は、初めて聞いたわ
 # speaker: heroine
 何を、探してるんですか
-# speaker: enemy
+# speaker: eg_petra
 この回廊を見つけた人の日誌。マリエットという人の。初めてここに入った日に、何を書いたか
 { cond("visited cairo_egyptian_museum"):
     # speaker: heroine
     # emotion: surprised
     マリエットさん……。博物館の庭の、お墓の人だ
-    # speaker: enemy
+    # speaker: eg_petra
     そう。お墓の場所なら、どの本にも書いてある。……なのに
 - else:
     # speaker: heroine
     マリエットさん……
-    # speaker: enemy
+    # speaker: eg_petra
     タハリールの博物館のもとを作った人。お墓のことまで、どの本にも書いてある。……なのに
 }
 # speaker: narrator
 ペトラは手帳を一枚めくり、また一枚戻した。
-# speaker: enemy
+# speaker: eg_petra
 ここに入った日のことは、彼自身の言葉では、どこにもない。三冊読んで、写して、まだ見つからない
-# speaker: enemy
+# speaker: eg_petra
 この旅はね、知らない人が決めた旅なの
 # speaker: heroine
 # reaction: heroine,surprised,question
 知らない人……？
 # speaker: narrator
 ペトラは脇に抱えていた平たい紙の箱を、階段の段に下ろした。角のすり切れた、靴の箱ほどの大きさ。十字に掛けた紐を、指でほどく。
-# speaker: enemy
+# speaker: eg_petra
 返ってきた本に、挟まっていた物の箱。勤めはじめた年からの分
-# speaker: enemy
+# speaker: eg_petra
 ……旅に持ってくるものじゃないけれど、図書館に置いてくるのも違う気がして
 # speaker: narrator
 中には、紙がぎっしり立ててあった。しおり代わりのバスの切符。古本屋の領収書。誰かの買い物の控え。押し花が一つ。どれも、挟んだ人の名前は書いていない。
 # speaker: narrator
 いちばん手前の一枚を、ペトラは灯りの下に出した。誰かの手書きの、旅の予定表だった。
-# speaker: enemy
+# speaker: eg_petra
 最後に勤めた日に、エジプトの古い案内の本から出てきたの。持ち主は分からない。……それで、来てみた
-# speaker: enemy
+# speaker: eg_petra
 ずっと、人の探す本を探してきたのよ。最後くらい、人の探してた場所を探したっていいでしょう
 # speaker: narrator
 # letter: note
 ギザ。ルクソール。セラペウム。
 # speaker: narrator
 「セラペウム」の下にだけ、線が三本、引いてあった。ほかには、何も書いていない。
-# speaker: enemy
+# speaker: eg_petra
 理由を書かない人ね。結論だけ書いて、線を引く。図書館の目録なら、落第よ
 # speaker: narrator
 予定表の裏に、色のあせた小さな切符が、錆びたクリップで留めてあった。印刷は半分すれて、端の文字しか残っていない。
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……IDA？
-# speaker: enemy
+# speaker: eg_petra
 持ち主の名前でしょうね。わたしは、イダさん、と呼んでいるの
 # speaker: narrator
 箱のふたの裏に、ペトラの几帳面な字で「持ち主：イダ（推定）」と書いてあった。
 # speaker: heroine
 # reaction: heroine,teasing,music
 イダさん、きっと若い女の人で、新婚旅行の予定だったんですよ
-# speaker: enemy
+# speaker: eg_petra
 出典は？
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……ありません
 # speaker: narrator
 ペトラは手帳の後ろから、名刺ほどの白い札を一枚抜いて、ペンと一緒に差し出した。
-# speaker: enemy
+# speaker: eg_petra
 なら、ここに。仮説の札。出典のない話は、図書館では札に書いて、仮の棚に置くの
 # speaker: narrator
 {heroine_name}は灯りを口にくわえかけて、やめて、こちらに渡した。札の上で、ペンが小さく迷った。
@@ -235,18 +217,18 @@ portrait: abstract
 # speaker: narrator
 # letter: card
 イダさん＝新婚旅行（仮説）
-# speaker: enemy
+# speaker: eg_petra
 署名も
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 署名も……
 # speaker: narrator
 ペトラは署名入りの札を受け取ると、箱の、切符の隣に立てた。紐は、まだ結ばなかった。
-# speaker: enemy
+# speaker: eg_petra
 ……それより。あなたたち、マリエットのこと、どのくらい知ってる？
 # speaker: heroine
 ほとんど、知らないです。……ここを掘りに、エジプトへ来た人なんですか
-# speaker: enemy
+# speaker: eg_petra
 それなら、書いてある。……当ててみる？
 
 ::: quiz eg_cairo_serapeum_coptic
@@ -263,24 +245,24 @@ wrong: アピスの墓を探しに来たのでも、ピラミッドを描きに�
 
 # background: eg_bg_cairo_serapeum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_petra
     そう。本を探しに来た人が、牛のお墓を見つけてしまったの
 - else:
-    # speaker: enemy
+    # speaker: eg_petra
     本よ。コプト語の古い写本を探しに来た人が、牛のお墓を見つけてしまったの
 }
-# speaker: enemy
+# speaker: eg_petra
 目的と違うものを見つけたのね。……わたしと同じ
-# speaker: enemy
+# speaker: eg_petra
 パンを買いに出て、古本を三冊抱えて帰ってくるの。パンは忘れて
 # speaker: heroine
 # emotion: happy
 ふふ。パン、忘れちゃうんだ
-# speaker: enemy
+# speaker: eg_petra
 毎回よ。それで夕食は、古本と水
 # speaker: heroine
 でも、本を探してた人が、どうして地面の下に
-# speaker: enemy
+# speaker: eg_petra
 それも、書いてある。ここからが、いちばん好きな所
 
 ::: quiz eg_cairo_serapeum_sphinx_head
@@ -297,10 +279,10 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 
 # background: eg_bg_cairo_serapeum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_petra
     砂から、頭が一つ。払って、払って、並んだ道をたどったら、ここに着いた
 - else:
-    # speaker: enemy
+    # speaker: eg_petra
     砂から突き出た、スフィンクスの頭よ。砂を払って、並んだ道をたどったら、ここに着いた
 }
 { cond("episode eg_cairo_main_great_sphinx"):
@@ -321,15 +303,15 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 # speaker: heroine
 # emotion: surprised
 わ……。これ、全部、一つの石……？
-# speaker: enemy
+# speaker: eg_petra
 ふたを除いて、四十トンほど。……これも、書いてある
-# speaker: enemy
+# speaker: eg_petra
 でもね。こんなものを見つけた人が、その日の気持ちを、一行も残していないの
 -> eg_cairo_special_c_serapeum_claim ->
 # speaker: heroine
 # emotion: serious
 ……わたしは、そう思いたくないです
-# speaker: enemy
+# speaker: eg_petra
 思いたくない、では、本にならないわ
 # speaker: heroine
 はい。だから、確かめさせてください。今度は、出典つきで
@@ -337,7 +319,7 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 -> reasoning ->
 { evidence_result == "failure":
     # background: eg_bg_cairo_serapeum
-    # speaker: enemy
+    # speaker: eg_petra
     それは、ここに何があるかの話。わたしが知りたいのは、彼の言葉の行き先
     # speaker: heroine
     言葉の、行き先……。どこかへ出ていった跡が、残ってる紙は
@@ -346,17 +328,17 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 # background: eg_bg_cairo_serapeum
 # speaker: narrator
 ペトラは二枚を棺の縁に並べ、灯りをもう少し近くへ、と指で示した。{heroine_name}が携帯を傾ける。
-# speaker: enemy
+# speaker: eg_petra
 洪水で、失われた。……日誌は、借りていかれた
 # speaker: narrator
 ペトラの指が、「借りて」の字の上で止まった。
-# speaker: enemy
+# speaker: eg_petra
 借りられるのは、棚にある本だけ。……貸出のカウンターで、毎日、そう言ってきたのに
-# speaker: enemy
+# speaker: eg_petra
 ……Ach so
-# speaker: enemy
+# speaker: eg_petra
 ごめんなさい、ドイツ語。『なるほど』って意味
-# speaker: enemy
+# speaker: eg_petra
 なら、聞くわ。彼の記録が、こんなに少ないのは、なぜ？
 
 ::: quiz eg_cairo_serapeum_lost_notes
@@ -373,24 +355,24 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 
 # background: eg_bg_cairo_serapeum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_petra
     書かなかったんじゃない。書いて、水と、返さない人の、二つの道でなくなった
 - else:
-    # speaker: enemy
+    # speaker: eg_petra
     ……書いたのよ、彼は。それが、洪水と、返されなかった日誌の、二つの道でなくなった
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_petra
     満点。……閲覧室の机に、あなたたちの席を作っておきたいわ
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_petra
     二つ。出典を確かめる人の答え方ね
 - else:
-    # speaker: enemy
+    # speaker: eg_petra
     一つ……。いいの。わたしも最初の年は、目録を間違えてばかりだった
 }
-# speaker: enemy
+# speaker: eg_petra
 借りたまま返さなかった、グレボーさん。……わたしの図書館なら、とうに催促の手紙を三通、出しているわ
 # speaker: narrator
 そのとき、回廊のずっと奥から、口笛が聞こえてきた。
@@ -401,24 +383,24 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……今、外しましたね
-# speaker: enemy
+# speaker: eg_petra
 外したわね。……しかも、堂々と
 # speaker: narrator
 口笛は、もう一度、頭から始まった。また同じ所で外れる。{heroine_name}が、こらえきれずに小さく噴き出し、慌てて口を押さえた。
-# speaker: enemy
+# speaker: eg_petra
 アイーダ。第二幕の、行進曲
 # speaker: narrator
 言ってから、ペトラは箱から予定表を抜き出した。それから、目の前の石の棺を見た。それから、また予定表を見た。
-# speaker: enemy
+# speaker: eg_petra
 ……アイーダの筋書きを、最初に書いたのが誰か、知ってる？
 # speaker: heroine
 # emotion: surprised
 え……
-# speaker: enemy
+# speaker: eg_petra
 マリエット。エジプトの総督に頼まれて、短い筋を書いた。1869年
-# speaker: enemy
+# speaker: eg_petra
 ……と、されているの。別の人だという説もある。出典は、二つ見ないと
-# speaker: enemy
+# speaker: eg_petra
 最後の幕はね。暗い地下の部屋に閉じこめられて、終わるの。恋人と、二人で
 # speaker: heroine
 # emotion: serious
@@ -430,17 +412,17 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: narrator
 # letter: note
 理由：アイーダ（推定）
-# speaker: enemy
+# speaker: eg_petra
 推定。……出典にはならない。でも、目録の備考には書ける
 # speaker: narrator
 ペトラは箱の中から、すれた切符を抜き出した。……IDA。灯りに近づけると、その前に、もう一文字ぶんの、かすれた跡があった。
-# speaker: enemy
+# speaker: eg_petra
 A。……イダさんじゃなくて、アイーダ
 # speaker: narrator
 ペトラは箱のふたを裏返し、自分の「持ち主：イダ（推定）」の上に、細い線を一本引いた。それから、{heroine_name}の札を抜いて、「新婚旅行」の上にも、同じ線を引いた。
-# speaker: enemy
+# speaker: eg_petra
 わたしの推定も、外れ。……二人そろって、イダさんを一人作ってしまったわね
-# speaker: enemy
+# speaker: eg_petra
 札に書いておくと、外れたことも、ちゃんと残るのよ
 # speaker: heroine
 # reaction: heroine,teasing,music
@@ -449,12 +431,12 @@ A。……イダさんじゃなくて、アイーダ
 ペトラは予定表と、切符と、線を引いた札を重ねて箱に戻し、紐を十字に掛け直した。結び目は、来たときより少しきつかった。
 # speaker: narrator
 奥の口笛が、三度目の頭に戻った。また同じ所で外れる。ペトラは箱を抱え上げた。
-# speaker: enemy
+# speaker: eg_petra
 念のため。あの人に、ドイツの小さな図書館に本を返したことがないか、聞いてくる
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 えっ。あの人が、持ち主かもって……
-# speaker: enemy
+# speaker: eg_petra
 出典は、ないわ。だから、聞きに行くの
 # speaker: narrator
 # leave: enemy
@@ -507,8 +489,8 @@ A。……イダさんじゃなくて、アイーダ
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
 === eg_cairo_special_c_serapeum_claim ===
 # background: eg_bg_cairo_serapeum
-# speaker: enemy
+# speaker: eg_petra
 この回廊を見つけた人は、自分のことを、ほとんど書き残さなかった
-# speaker: enemy
+# speaker: eg_petra
 だから、ここで何があったかは、誰にも分からない。書かなかったことは、なかったのと同じよ
 ->->

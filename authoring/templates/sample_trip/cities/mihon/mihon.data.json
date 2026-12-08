@@ -1048,43 +1048,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "smp_mihon_special_b_market",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "smp_obs_mihon_market_rain",
-              "smp_obs_mihon_market_timer",
-              "smp_obs_mihon_market_rows"
-            ],
-            "correctClueIds": [
-              "smp_obs_mihon_market_timer"
-            ]
-          }
-        },
-        {
-          "id": "smp_mihon_special_c_library",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "smp_obs_mihon_library_diary",
-              "smp_obs_mihon_library_letters",
-              "smp_obs_mihon_library_weather",
-              "smp_obs_mihon_library_hours"
-            ],
-            "correctClueIds": [
-              "smp_obs_mihon_library_diary",
-              "smp_obs_mihon_library_letters"
-            ]
-          }
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
@@ -1413,6 +1376,36 @@
             ],
             "correctClueIds": [
               "smp_obs_mihon_coach_bell"
+            ]
+          }
+        },
+        {
+          "id": "smp_mihon_special_b_market",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "smp_obs_mihon_market_rain",
+              "smp_obs_mihon_market_timer",
+              "smp_obs_mihon_market_rows"
+            ],
+            "correctClueIds": [
+              "smp_obs_mihon_market_timer"
+            ]
+          }
+        },
+        {
+          "id": "smp_mihon_special_c_library",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "smp_obs_mihon_library_diary",
+              "smp_obs_mihon_library_letters",
+              "smp_obs_mihon_library_weather",
+              "smp_obs_mihon_library_hours"
+            ],
+            "correctClueIds": [
+              "smp_obs_mihon_library_diary",
+              "smp_obs_mihon_library_letters"
             ]
           }
         }

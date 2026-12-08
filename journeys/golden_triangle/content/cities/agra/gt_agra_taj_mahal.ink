@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: タージ・マハル
 description: 白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。
 image_asset: gt_img_agra_taj_mahal
-battle: gt_agra_main_taj_mahal_battle
+scene: gt_agra_main_taj_mahal_battle
 observation: false
 clues: gt_agra_clue_tavernier_tomb gt_agra_clue_moonlight_garden_dig gt_agra_clue_twenty_thousand gt_agra_clue_garden_marble
 :::
@@ -44,7 +44,6 @@ description: タヴェルニエによれば、タージの庭では、ヨーロ�
 ::: episode gt_agra_main_taj_mahal
 kind: episode
 landmark: agra_taj_mahal
-battle: gt_agra_main_taj_mahal_battle
 title: ベンチの番
 description: タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。
 clear_title: 指輪は、また今度
@@ -105,21 +104,11 @@ clear_description: 恋人が嫌だったのはタージではなく、一度も�
 なんだか、あの人の方が、建物より緊張してるみたい
 -> END
 
-::: battle gt_agra_main_taj_mahal_battle
-title: ベンチの番
-description: タージ・マハルの名物ベンチで、求婚の段取りのために「恋人のふり」で場所を取らされる。
-landmark: agra_taj_mahal
-enemy_name: ニキル
-enemy_title: 三十枚のスライドで求婚する銀行員
-enemy_description: ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。
-quiz: gt_agra_main_taj_mahal_quiz
-background: gt_bg_agra_taj_mahal
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
-# scene: battle
+# scene
+# title: ベンチの番
+# person: gt_nikhil
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # leave: enemy
@@ -137,7 +126,7 @@ portrait: abstract
 # voice: gt_agra_main_taj_mahal_001
 か、確保？
 # speaker: enemy
-# cutin: name
+# introduce: gt_nikhil
 # voice: gt_agra_main_taj_mahal_battle_nikhil_013
 ニキルです。ラクナウで銀行員をしています
 # speaker: enemy
@@ -323,11 +312,11 @@ wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを�
 # voice: gt_agra_main_taj_mahal_battle_tanvi_013
 次は、場所から一緒に決めて。そうしたら、答えはたぶん同じだから
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_taj_mahal_battle_nikhil_010
     あなた、三問とも彼女の側の答えでしたね。……僕の味方は、いないのか
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_taj_mahal_battle_nikhil_011
     二問は彼女の言うとおりでした。残りの一問で、僕を励ましてください

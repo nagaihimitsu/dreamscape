@@ -1,4 +1,4 @@
-import { battles, dates, episodes, landmarks, scenes, storyState } from "../content";
+import { dates, episodes, scenes, storyState } from "../content";
 import { usableMoney } from "./reservations";
 import { confessionThresholds } from "./difficulty";
 import { leafKind, type Condition, type Leaf, type LeafKind, type LeafValues } from "../content/condition-schemas";
@@ -86,9 +86,6 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   },
   rides: (state, { mode, atLeast }) => (state.travel.rideCounts[mode] ?? 0) >= atLeast,
   rented: (state, id) => state.travel.rentedModeIds.includes(id),
-  // The city's map quizzes (not its finale).
-  battlesPlayed: (state, { city, atLeast }) => battles.filter((battle) => battle.scope !== "city_finale" &&
-    landmarks.find((landmark) => landmark.id === battle.landmarkId)?.cityId === city && battlePlayed(state, battle.id)).length >= atLeast,
   relationship: (state, { axis, ...range }) => inRange(state[axis], range),
   money: (state, range) => inRange(spendableMoney(state), range),
   romanceStage: (state, range) => inRange(state.romanceStage, range),

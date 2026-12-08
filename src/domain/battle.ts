@@ -9,7 +9,7 @@ import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type 
 import { mainScene, sceneOfAddress } from "./reservations";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { evaluateProgression, getPlayerAddress } from "./date-rules";
-import { battleCityId, finalizeBattleProgress, isEpisodeBlockedByStoryBattle, isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
+import { battleCityId, finalizeBattleProgress, isEpisodeUnlocked } from "./chapter";
 import { stableContentId } from "./stable-id";
 import {
   battles,
@@ -199,15 +199,11 @@ function battleAvailability(state: GameState, battleId: string, mapChecked: bool
     };
   const episode = episodes.find((item) => item.battleId === battleId);
   if (mapChecked) return { available: true, reason: "" };
-  if (!isStoryBattleUnlocked(state, battleId))
-    return { available: false, reason: t("先に必要な観光を終えると、クイズへ進めます。") };
   if (episode && !isEpisodeUnlocked(state, episode))
     return {
       available: false,
       reason: t("先の観光エピソードを終えると、クイズへ進めます。"),
     };
-  if (episode && isEpisodeBlockedByStoryBattle(state, episode))
-    return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 
@@ -422,21 +418,6 @@ function finishBattle(state: GameState, active: ActiveBattle): GameState {
 
 export function startBattle(state: GameState, battleId: string): GameState {
   return startBattleInternal(state, battleId, false);
-}
-
-/** A sightseeing scene already in progress before an update must still finish. */
-export function startBattleFromTourism(state: GameState, battleId: string | undefined): GameState {
-  const active = state.activeTourism;
-  const landmark = landmarks.find((item) => item.id === active?.landmarkId);
-  if (!active || !landmark || !battleId || landmark.battleId !== battleId || state.activeBattle || state.activeScene) return state;
-  const next = {
-    ...state,
-    activeTourism: null,
-    visitedLandmarkIds: state.visitedLandmarkIds.includes(landmark.id)
-      ? state.visitedLandmarkIds : [...state.visitedLandmarkIds, landmark.id],
-  };
-  const started = startBattleInternal(next, battleId, true);
-  return started === next ? state : started;
 }
 
 /**

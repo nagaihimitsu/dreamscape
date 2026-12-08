@@ -9841,43 +9841,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "milano_la_scala_b01",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "scala_mobile",
-              "scala_box",
-              "scala_light"
-            ],
-            "correctClueIds": [
-              "scala_mobile"
-            ]
-          }
-        },
-        {
-          "id": "milano_brera_c01",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "brera_colours",
-              "brera_show",
-              "brera_view",
-              "brera_legacy"
-            ],
-            "correctClueIds": [
-              "brera_colours",
-              "brera_show"
-            ]
-          }
-        }
-      ]
-    },
     "romance/date_catalog.json": {
       "schemaVersion": 1,
       "dates": [
@@ -10867,6 +10830,36 @@
               "claimJa": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。"
             }
           ]
+        },
+        {
+          "id": "milano_la_scala_b01",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "scala_mobile",
+              "scala_box",
+              "scala_light"
+            ],
+            "correctClueIds": [
+              "scala_mobile"
+            ]
+          }
+        },
+        {
+          "id": "milano_brera_c01",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "brera_colours",
+              "brera_show",
+              "brera_view",
+              "brera_legacy"
+            ],
+            "correctClueIds": [
+              "brera_colours",
+              "brera_show"
+            ]
+          }
         }
       ]
     },

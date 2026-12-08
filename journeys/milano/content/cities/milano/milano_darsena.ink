@@ -51,7 +51,12 @@ INCLUDE modules.ink
 ::: episode milano_finale
 kind: city_finale
 battle: milano_city_boss_01
-required_episodes: milano_duomo_episode milano_galleria_episode milano_last_supper_episode milano_castello_episode
+when: episode milano_duomo_episode
+when: episode milano_galleria_episode
+when: episode milano_last_supper_episode
+when: episode milano_castello_episode
+when: done milano_brera_c01
+when: done milano_la_scala_b01
 epilogue_story: milano_epilogue
 title: この十秒を誰に渡す
 description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。

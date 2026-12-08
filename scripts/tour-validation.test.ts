@@ -39,11 +39,12 @@ const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}
   tours: tours.map((item) => ({ file: path.join(root, "journeys/trip/content/cities/tst_city/tst_city.data.json"), layer: "trip", tour: item })),
   cities: [{ id: "tst_city", journeyId: "trip", travel: travel(), hotelPlaceId: "tst_hotel" }],
   episodes: [
-    { id: "tst_fort_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_fort_lm", battleId: "tst_fort_battle" },
-    { id: "tst_square_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_square_lm", battleId: "tst_square_battle" },
+    { id: "tst_fort_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_fort_lm" },
+    { id: "tst_square_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_square_lm" },
     { id: "tst_finale", kind: "city_finale", cityId: "tst_city", landmarkId: null, battleId: "tst_final_battle" },
   ],
-  storyBattleIds: [], battles: [], publishedJourneyIds: new Set(["trip"]), scenes: [],
+  landmarks: [{ id: "tst_fort_lm", sceneId: "tst_fort_quiz" }, { id: "tst_square_lm", sceneId: "tst_square_quiz" }],
+  battles: [], publishedJourneyIds: new Set(["trip"]), scenes: [],
   ...patch,
 });
 const notes = (input: TourCheckContent) => validateTours(input).map((warning) => warning.message);
@@ -113,8 +114,8 @@ describe("tour checks of content:build (tour stage 2a)", () => {
       then: { move: "tst_square" }, options: [] }] }), "Then: on a booked tour's morning: the hotel scene tst_morning"],
     ["a then: at the visit of a tour's event step", (input) => ({ ...input, scenes: [{ id: "tst_fort_talk", cityId: "tst_city", at: [{ visit: "tst_fort_lm" }], priority: -1,
       options: [{ id: "go", knot: "tst_fort_talk", then: { epilogue: true } }] }] }), "Then: during a tour: the scene tst_fort_talk"],
-    ["a then: on the head of a tour event's battle", (input) => ({ ...input, scenes: [{ id: "tst_fort_battle", cityId: "tst_city", at: [], main: { battle: "tst_fort_battle" },
-      then: { epilogue: true }, options: [] }] }), "Then: during a tour: the scene tst_fort_battle"],
+    ["a then: on a tour event's landmark quiz scene", (input) => ({ ...input, scenes: [{ id: "tst_fort_quiz", cityId: "tst_city", at: [],
+      then: { epilogue: true }, options: [] }] }), "Then: during a tour: the scene tst_fort_quiz"],
   ])("warns about %s", (_label, change, message) => {
     const input = typeof change === "function" ? change(content()) : content(change);
     expect(notes(input).some((note) => note.includes(message)), notes(input).join("\n")).toBe(true);

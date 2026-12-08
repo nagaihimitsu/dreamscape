@@ -1,5 +1,5 @@
 import { storyFrom } from "./ink-story";
-import type { BattleDefinition, QuizDefinition } from "../src/content/schemas";
+import type { QuizDefinition } from "../src/content/schemas";
 import { hasObservation, observationPhotoIds, type LandmarkDefinition, type TourismCatalog } from "../src/content/tourism-schemas";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { forEachCondAssignment } from "./scene-conditions";
@@ -35,7 +35,6 @@ export function validateTourism(
   catalog: TourismCatalog,
   cityId: string,
   plannedLandmarkIds: string[],
-  battles: BattleDefinition[],
   quizzes: Record<string, QuizDefinition>,
   stories: Record<string, string>,
   context: TagContext,
@@ -71,10 +70,6 @@ export function validateTourism(
       throw new Error(`Unknown tourism imageAssetId: ${landmark.id}`);
     const photoProblem = observationPhotoProblem(landmark, catalog);
     if (photoProblem) throw new Error(photoProblem);
-    // A landmark without a quiz (one that keeps a scene's reasoning clues, docs/17 stage 2c-1) has no battle to match.
-    const battle = battles.find((item) => item.id === landmark.battleId);
-    if (landmark.battleId !== undefined && (!battle || battle.landmarkId !== landmark.id))
-      throw new Error(`Tourism battle landmark mismatch: ${landmark.id}`);
     for (const clueId of landmark.clueIds) {
       const clue = catalog.clues.find((item) => item.id === clueId);
       if (!clue || clue.landmarkId !== landmark.id)

@@ -68,9 +68,9 @@ INCLUDE modules.ink
 name: イスラーム地区
 description: 城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。
 image_asset: eg_img_cairo_islamic_cairo
-battle: eg_cairo_main_islamic_cairo_battle
+scene: eg_cairo_main_islamic_cairo_battle
 clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_islamic_cairo_minaret
@@ -97,7 +97,6 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 ::: episode eg_cairo_main_islamic_cairo
 kind: episode
 landmark: cairo_islamic_cairo
-battle: eg_cairo_main_islamic_cairo_battle
 title: スープの門
 description: アズハル・モスクの門の前で、学生の電話の向こうの祖母に、門の名前を話す。
 clear_title: 教わっていた電話
@@ -150,25 +149,15 @@ clear_description: 孫に教わるはずの祖母は、門の話を孫よりよ�
 道の先、アズハル・モスクのほうへ歩き出すと、彼女はまた、隣に並んだ。
 -> END
 
-::: battle eg_cairo_main_islamic_cairo_battle
-title: スープの門
-description: アズハル・モスクの門の前で、村の祖母と電話で話す学生に頼まれる。外国の人に、この門がどう見えるか聞いてほしい、と。
-landmark: cairo_islamic_cairo
-enemy_name: アマル
-enemy_title: 毎晩、祖母に電話する学生
-enemy_description: 地方の村からアズハル大学に来た学生。外の人には硬い丁寧語で、電話の祖母にはやわらかい声で話す。毎晩、カイロの話を一つずつ祖母に聞かせている。
-quiz: eg_cairo_main_islamic_cairo_quiz
-background: eg_bg_cairo_islamic_cairo
-portrait: abstract
-:::
-
 // ───── クイズ（本筋）。
 // 出会い方：電話。アズハル・モスクの「床屋の門」の前の石段。アマルは名乗るまで呼び名「学生」（# unnamed）。
 // アマルは外の人には硬い丁寧語、電話の祖母にはやわらかい口調（なまりのまねはしない）。祖母は声だけ（電話のスピーカー）。
 // 反転：教えるつもりが、教わっていた（祖母の父が昔アズハルで学んだ、という架空の家の話。実在の人とつながない）。
 // 結末：祖母は孫の心細さを見抜いていて、「今日はよく話したね」とだけ言う。アマルは盛っている話を白状しない（祖母の「分かってるよ」で足りる）。
 === eg_cairo_main_islamic_cairo_battle ===
-# scene: battle
+# scene
+# title: スープの門
+# person: eg_amal
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 アズハル・モスクの正面の門の前に、低い石の段がある。
@@ -181,15 +170,15 @@ portrait: abstract
 電話の向こうの誰かに話すときだけの、やわらかい声だった。
 # speaker: narrator
 若い女性はこちらに気づくと、背筋を伸ばした。声が、急に硬くなる。
-# speaker: enemy
-# cutin: name
+# speaker: eg_amal
+# introduce: eg_amal
 失礼いたしました。アズハル大学で学んでおります、アマルと申します
-# speaker: enemy
+# speaker: eg_amal
 突然で恐縮ですが……祖母が、外国の方にこの門がどう見えるか、うかがってほしいと申しておりまして
 # speaker: heroine
 # emotion: surprised
 おばあさまが？
-# speaker: enemy
+# speaker: eg_amal
 はい。毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです。今日の分が、まだで
 # speaker: narrator
 アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
@@ -201,7 +190,7 @@ portrait: abstract
 # speaker: narrator
 アマルが、{heroine_name}の頭の布にちらりと目をやった。
 { cond("flag eg_cairo_scarf_self"):
-    # speaker: enemy
+    # speaker: eg_amal
     失礼ですが、布が少し……。端を、ここで一度折ると、落ちにくくなります
     # speaker: narrator
     アマルの指が、水色の布の端を一度だけ折り返した。そこから先は、彼女の手に任せた。
@@ -214,17 +203,17 @@ portrait: abstract
     # emotion: smile
     ……ううん。これでいい
 - else:
-    # speaker: enemy
+    # speaker: eg_amal
     入口でお借りになった布ですね。端を、こちらへ回すと落ちにくいです
     # speaker: heroine
     # emotion: worried
     わたし、変じゃない？
-    # speaker: enemy
+    # speaker: eg_amal
     いいえ。少しも
 }
 # speaker: eg_amal_grandmother
 それで、門の名前は言ったのかい
-# speaker: enemy
+# speaker: eg_amal
 ……まだ。いま言うから、おばあちゃん
 # speaker: narrator
 アマルは携帯を胸の前に持ち直し、門を見上げた。
@@ -243,22 +232,22 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 
 # background: eg_bg_cairo_islamic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_amal
     そうです。学生たちが、この門の外で頭を剃ってもらったんです
 - else:
-    # speaker: enemy
+    # speaker: eg_amal
     学生たちが、この門の外で頭を剃ってもらったから、床屋の門なんです
 }
 # speaker: heroine
 # emotion: happy
 床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
-# speaker: enemy
+# speaker: eg_amal
 ほかにも、スープの門というのがあって——
 # speaker: eg_amal_grandmother
 スープの門なら、米のスープだよ。学生にふるまったんだ
 # speaker: narrator
 アマルの口が、開いたまま止まった。
-# speaker: enemy
+# speaker: eg_amal
 ……おばあちゃん、なんで知ってるの
 # speaker: eg_amal_grandmother
 わたしの父さんが、若いころそこで学んだのさ。床屋の門の外で頭を剃って、スープの門で並んだって。何度も聞いたよ
@@ -267,7 +256,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 # speaker: heroine
 # emotion: surprised
 アマルさんの、ひいおじいさんも、ここに……
-# speaker: enemy
+# speaker: eg_amal
 初めて聞きました。……十年、一緒に住んでいたのに
 # speaker: eg_amal_grandmother
 聞かれなかったからね
@@ -313,13 +302,13 @@ wrong: 棺の主はスルタン本人ではありません。スルタン・ハ�
 
 # background: eg_bg_cairo_islamic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_amal
     ……はい。スルタンは殺されて、見つからなかった。眠っているのは、幼い息子さんが二人
 - else:
-    # speaker: enemy
+    # speaker: eg_amal
     スルタン本人ではないんです。殺されて、見つからなかった。眠っているのは、幼い息子さんが二人
 }
-# speaker: enemy
+# speaker: eg_amal
 主のいない墓なんだって、おばあちゃん
 # speaker: narrator
 スピーカーの向こうが、しばらく静かになった。
@@ -327,14 +316,14 @@ wrong: 棺の主はスルタン本人ではありません。スルタン・ハ�
 ……待っている墓だね
 # speaker: eg_amal_grandmother
 昔、あのモスクはピラミッドの石でできている、と聞いたよ。本当かい
-# speaker: enemy
+# speaker: eg_amal
 それは……分からないの
-# speaker: enemy
+# speaker: eg_amal
 そう書いた本は、まだ見たことがない、って先生は言います
 # speaker: heroine
 # emotion: smile
 じゃあ、ほんとかもしれないまま、見上げていいんだ
-# speaker: enemy
+# speaker: eg_amal
 # term: eg_term_minaret
 スルタン・ハサンのモスクは、ミナレットが四本の計画だったそうです。でも、今は二本しかありません
 
@@ -352,10 +341,10 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 
 # background: eg_bg_cairo_islamic_cairo
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_amal
     ……はい。下の学校の、子どもたちも
 - else:
-    # speaker: enemy
+    # speaker: eg_amal
     倒れたんです。1361年に。下の学校の子どもたちを含めて、三百人ほどが亡くなりました
 }
 # speaker: narrator
@@ -366,7 +355,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 ……今日は、よく話したね
 # speaker: narrator
 それだけだった。アマルは携帯を口もとへ寄せた。声が、またやわらかくなる。
-# speaker: enemy
+# speaker: eg_amal
 ……うん。おばあちゃん、あのね。カイロは——
 # speaker: narrator
 言いかけて、アマルは口をつぐんだ。
@@ -374,21 +363,21 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 分かってるよ。また明日、かけておいで
 # speaker: narrator
 電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
-# speaker: enemy
+# speaker: eg_amal
 祖母に、カイロを教えているつもりでした。……教わっていたのは、わたしのほうでした
 # speaker: heroine
 明日は、何の話をするんですか
-# speaker: enemy
+# speaker: eg_amal
 まだ決めていません。……床屋の門の外に、今も床屋があるのか、見てこようかな
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_amal
     祖母には、外国の方が全部ご存じだったと伝えます。……少し、悔しいです
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_amal
     二つも。祖母には、三つと伝えておきます。……冗談です
 - else:
-    # speaker: enemy
+    # speaker: eg_amal
     大丈夫です。わたしも、入学したころは、門の名前ひとつ知りませんでした
 }
 # speaker: narrator

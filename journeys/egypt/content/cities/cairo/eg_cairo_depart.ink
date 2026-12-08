@@ -348,7 +348,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 // - 前の稿の「お元気そうでしたか」（GEM の後の一言）を戻した。
 // - 品物 eg_cairo_ticket_stub は、ID を変えずに中身を「ムスタファの夕刊」にした（encounters/catalog.json。ID は前の筋の名残）。
 // 時点のクイズの場面（docs/17 段階2c-1 で # scene: battle から場面にした。相手は # person: eg_mustafa、推理の資料は scenes/catalog.json）：
-// # at: depart cairo・# priority: -2。地図にも storyBattles にも書かない。
+// # at: depart cairo・# priority: -2。地図の出来事には書かない。
 // 行き来の都市なので、カイロのフィナーレより前の出発で流れる（2026-11-30 のメインの会話の決定。探索テストで確かめた：U2.md）。
 // # repeat: を書かないので一度きり。# when: not seen eg_cairo_depart_first は、宿の場面と同じく前の版の保存のため（新しい旅では必ず真）。
 // 頭の # on_done: item は、場面を終えたときに1回当たる。会話の選択肢の札（look_at_her の trust）も1回。

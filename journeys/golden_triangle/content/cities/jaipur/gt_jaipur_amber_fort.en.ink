@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Amber Fort
 description: A fort with walls that follow the hill. In a corner of the courtyard, a young painter is drawing the fort with a very fine brush.
 image_asset: gt_img_jaipur_amber_fort
-battle: gt_jaipur_main_amber_fort_battle
+scene: gt_jaipur_main_amber_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_amber_fort
 kind: episode
 landmark: jaipur_amber_fort
-battle: gt_jaipur_main_amber_fort_battle
 title: The Copied Painting
 description: The same print as the painting you bought at Amber Fort was on sale at the shop next door.
 clear_title: A Name on the Back
@@ -68,25 +67,15 @@ This might be the first time on this trip I've bought something for myself. ...M
 She put the package carefully in her bag, and the two of you walked toward the gate. Beside the gate, a big souvenir shop stood open.
 -> END
 
-::: battle gt_jaipur_main_amber_fort_battle
-title: The Copied Painting
-description: The same painting you bought at Amber Fort was lined up thirty times at the souvenir shop next door. The painter you doubted told you to put two of them side by side.
-landmark: jaipur_amber_fort
-enemy_name: Saleem
-enemy_title: Painter who has painted in the courtyard for eight years
-enemy_description: A miniature painter with a stall in the courtyard of Amber Fort. Before he paints, he sits in the place for days. He puts no captions on his work. If he did, he would write what is true.
-quiz: gt_jaipur_main_amber_fort_quiz
-background: gt_bg_jaipur_amber_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
 === gt_jaipur_main_amber_fort_battle ===
-# scene: battle
+# scene
+# title: The Copied Painting
 # on_done: item gt_jaipur_salim_miniature
 # on_done: money -900
 # on_done: money -300
+# person: gt_saleem
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature
@@ -108,7 +97,7 @@ Excuse me. You said that painting was hand-painted, right? The shop over there h
 # speaker: narrator
 The shopkeepers at the other stalls glanced over. The painter's brush stopped.
 # speaker: enemy
-# cutin: name
+# introduce: gt_saleem
 # voice: gt_jaipur_main_amber_fort_battle_saleem_001
 ...I'm Saleem. I've been painting in this courtyard for eight years.
 # speaker: narrator
@@ -273,11 +262,11 @@ Some of the tourists looked at each other and started walking toward the courtya
 # speaker: narrator
 When {heroine_name} came back to the stall, Saleem had stopped his brush and was looking at you.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_amber_fort_battle_saleem_013
     You told them all apart. ...A painter's eye. Doubting me was also because you have an eye for seeing. You only turned it the wrong way.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_amber_fort_battle_saleem_014
     You told two apart. I told you the last one. That's fine. Trying to look matters more.

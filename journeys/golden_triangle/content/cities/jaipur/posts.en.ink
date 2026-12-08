@@ -42,7 +42,7 @@ I did. What I said is a secret.
 === gt_post_jaipur_hawa_mahal ===
 # post: heroine
 # images: gt_album_j025 gt_album_j026 gt_album_j027 gt_album_j028 gt_album_j029 gt_album_j030
-# when: battle gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
 # likes: gt_jaipur_hawa_woman
 On the way back from the palace, I got a radish
 
@@ -173,7 +173,7 @@ You found a shop on the first day.
 # post: gt_saleem
 # images: gt_sns_saleem_empty_board
 # where: jaipur_amber_fort
-# when: battle gt_jaipur_main_amber_fort_battle
+# when: done gt_jaipur_main_amber_fort_battle
 The board was free early today.
 
 = heroine
@@ -191,7 +191,7 @@ The part for your voice sold.
 # post: gt_jaipur_hawa_woman
 # images: gt_sns_gaura_ticket_tin
 # where: jaipur_hawa_mahal
-# when: battle gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
 Saving up for the ticket, in tomatoes
 
 = heroine
@@ -205,7 +205,7 @@ They're not listening today.
 # post: gt_jaipur_city_palace_woman
 # images: gt_sns_sushma_two_kilos
 # where: Kitchen at home
-# when: battle gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_city_palace_battle
 Packed exactly two kilos.
 
 = vishal
@@ -225,7 +225,7 @@ I already checked the time difference.
 # post: gt_jaipur_jantar_woman
 # images: gt_sns_divya_shadow_notes
 # where: jaipur_jantar_mantar
-# when: battle gt_jaipur_main_jantar_mantar_battle
+# when: done gt_jaipur_main_jantar_mantar_battle
 Practicing reading shadows. The error is still five minutes.
 
 = shastri
@@ -295,7 +295,7 @@ Answer at the next gate too.
 # post: gt_vishal
 # images: gt_sns_vishal_scale
 # where: Airport counter
-# when: battle gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_city_palace_battle
 # when: epilogue jaipur
 Checked baggage: exactly 23 kilos
 

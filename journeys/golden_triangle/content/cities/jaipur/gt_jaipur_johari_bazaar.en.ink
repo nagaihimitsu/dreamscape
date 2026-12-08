@@ -68,7 +68,7 @@ Welcome. I'm Nasreen.
 # speaker: gt_nasreen
 # voice: gt_jaipur_date_johari_bazaar_nasreen_016
 My husband and his brother make the bangles at small furnaces in the craftsmen's alley nearby. Selling is women's work.
-{ cond("battle gt_delhi_main_red_fort_battle"):
+{ cond("done gt_delhi_main_red_fort_battle"):
     # speaker: narrator
     Her feet stopped in front of the shop. Her hand, reaching for a shelf, stopped halfway.
     # speaker: heroine
@@ -179,7 +179,7 @@ Ow, ow, ow...! Oh, it's on. It jingled on my wrist.
     }
 // 赤い城の回の後だけ出す選択肢。# requires: を満たさないと、選択肢は隠れる（灰色にならない。2026-11-09 に決まった仕組み）
 * [“Let's choose together today, since we couldn't buy them at the Red Fort.” # option: red_fort_promise]
-    # requires: battle gt_delhi_main_red_fort_battle
+    # requires: done gt_delhi_main_red_fort_battle
     # profile: honest
     # memory: gt_jaipur_date_johari_bazaar_memory
     { romance_result == "negative":

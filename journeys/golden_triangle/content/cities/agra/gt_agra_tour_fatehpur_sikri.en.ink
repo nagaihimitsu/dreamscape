@@ -20,7 +20,7 @@ INCLUDE modules.ink
 //   → back の車の中：web は gt_agra_tour_back_shared（同じ向きの寝顔）、ほかは gt_agra_tour_back_awake（眠ったふり）
 //   → back の後（+1）gt_agra_tour_home（共通。宿）。
 // 本筋より前の場面では、観光案内とバトルの中身（町が丸ごとあること・尾根の上の眺め・門の碑文・聖者と跡継ぎ・皇帝が町を出たこと）を先に言わない。
-// 本筋のバトル（ムケーシュ）にふれる文は cond("battle gt_agra_main_fatehpur_sikri_battle") の中だけに書く。
+// 本筋のバトル（ムケーシュ）にふれる文は cond("done gt_agra_main_fatehpur_sikri_battle") の中だけに書く。
 // 文の中に時刻と金額は書かない。運転手のヴィノードはガイドではない（中の説明をしない）。
 // 土地の事実を言う場面は scenes/catalog.json に出典を書く（gt_agra_tour_morning・gt_agra_tour_out_leg・gt_agra_tour_out_shared・gt_agra_tour_arrive・gt_agra_tour_guide_gate・
 //   gt_agra_tour_guide_palace・gt_agra_tour_shared_sandals・gt_agra_tour_back_leg）。ほかは # sources: none。
@@ -608,7 +608,7 @@ When you returned to the palaces, Rukhsana was waiting at the entrance of a squa
 # speaker: gt_rukhsana
 # voice: gt_agra_tour_guide_palace_rukhsana_001
 Welcome back. The first view belonged to you two. ...From here, it's my turn.
-{ cond("battle gt_agra_main_fatehpur_sikri_battle"):
+{ cond("done gt_agra_main_fatehpur_sikri_battle"):
     # speaker: heroine
     # voice: gt_agra_tour_guide_palace_001
     Before the town, I want to tell you about the man we met on the steps. A man building his own house.
@@ -1092,7 +1092,7 @@ Only once. On a school trip. After that, always outside. There are things to see
 # photo: gt_album_a061 # photo_caption: Iron bars sticking out of the roofs
 # term: gt_term_rebar_roof
 From the roofs of the houses along the road, many iron bars stuck out. Every house looked as if it still planned to build something on top.
-{ cond("battle gt_agra_main_fatehpur_sikri_battle"):
+{ cond("done gt_agra_main_fatehpur_sikri_battle"):
     # speaker: heroine
     # voice: gt_agra_tour_back_leg_001
     Mukesh's house gets its roof today, right? The house with a reading room at the back of the second floor.

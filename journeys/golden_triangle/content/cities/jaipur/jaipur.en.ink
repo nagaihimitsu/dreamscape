@@ -52,6 +52,7 @@ name: Gaura
 call: Woman
 title: Vegetable seller under the window
 character: gt_gaura
+description: Every morning at four, she buys stock at the wholesale market, and she sits on the same pavement until after noon. She has counted the windows for forty years, but she has never been inside the palace. She does not accept charity.
 :::
 
 ::: person gt_vishal
@@ -66,6 +67,7 @@ name: Sushma
 call: Woman
 title: Mother who tries to keep her son with pickles
 character: gt_sushma
+description: A mother in Jaipur. She wants to pack her son's travel bag with jars she made in each season. Her trump card is that even a king took his own water.
 :::
 
 ::: person gt_shastri
@@ -79,6 +81,7 @@ name: Divya
 call: Woman
 title: Astronomer who is strict about time
 character: gt_divya
+description: A doctoral student who studies the stars at a research institute in Bengaluru. He lives in a world of seconds. He says plainly that a time picked by astrology has no basis.
 :::
 
 ::: person gt_jaipur_hotel_front
@@ -121,6 +124,7 @@ character: gt_kavya
 name: Saleem
 title: Painter who has painted in the courtyard for eight years
 character: gt_saleem
+description: A miniature painter with a stall in the courtyard of Amber Fort. Before he paints, he sits in the place for days. He puts no captions on his work. If he did, he would write what is true.
 :::
 
 ::: person gt_sumitra

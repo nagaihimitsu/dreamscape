@@ -23,7 +23,6 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   weekday: { weekday: [5, 6] },
   rides: { rides: { mode: "tram", atLeast: 2 } },
   rented: { rented: "bicycle" },
-  battlesPlayed: { battlesPlayed: { city: "a_city", atLeast: 2 } },
   relationship: { relationship: { axis: "affection", atLeast: -1, atMost: 3 } },
   money: { money: { atLeast: 0 } },
   romanceStage: { romanceStage: { atMost: 4 } },
@@ -91,7 +90,6 @@ describe("condition schema", () => {
     expect(messages({ weekday: [7] })).toHaveLength(1);
     expect(messages({ weekday: [1, 1] })).toEqual(["weekday: A weekday is listed twice"]);
     expect(messages({ rides: { mode: "tram", atLeast: 0 } })).toHaveLength(1);
-    expect(messages({ battlesPlayed: { city: "a", atLeast: 0 } })).toHaveLength(1);
     expect(messages({ relationship: { axis: "charm", atLeast: 1 } })).toHaveLength(1);
     expect(messages({ relationship: { axis: "trust" } })).toEqual(["relationship: A range needs atLeast or atMost"]);
     expect(messages({ relationship: { axis: "trust", atLeast: 2, atMost: 1 } })).toEqual(["relationship: A range's atLeast is greater than its atMost"]);

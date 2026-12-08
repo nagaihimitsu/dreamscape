@@ -356,7 +356,6 @@ export type { Tour, TourStep, TourLeg, TourEventStep, TourOffer } from "./tour-s
 export type { Outfit, Shop } from "./shop";
 export type {
   EpisodeDefinition,
-  StoryBattle,
   JourneyConfig,
 } from "./journey-schemas";
 

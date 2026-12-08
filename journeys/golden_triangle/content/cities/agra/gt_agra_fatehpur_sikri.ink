@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ファテープル・シークリー
 description: 尾根の上に残る赤い石の都。巨大な門の石段で、碑文を読んだ男が崩れ落ちている。
 image_asset: gt_img_agra_fatehpur_sikri
-battle: gt_agra_main_fatehpur_sikri_battle
+scene: gt_agra_main_fatehpur_sikri_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_fatehpur_sikri
 kind: episode
 landmark: agra_fatehpur_sikri
-battle: gt_agra_main_fatehpur_sikri_battle
 title: 橋の上の家
 description: 大門の碑文を読んで崩れ落ちた建設業者に、人生の決断を迫られる。
 clear_title: 決めてくれなかった人
@@ -68,21 +67,11 @@ clear_description: 代わりに決めなかったことに、お礼を言われ�
 ……あの人、大丈夫かな
 -> END
 
-::: battle gt_agra_main_fatehpur_sikri_battle
-title: 橋の上の家
-description: ファテープル・シークリーの大門の碑文を読んだ建設業者が、石段で崩れ落ちた。午後四時、彼の家の屋根を流すミキサー車が来る。
-landmark: agra_fatehpur_sikri
-enemy_name: ムケーシュ
-enemy_title: 自分の家だけ建てられない建設業者
-enemy_description: 人の家を三十年建ててきた。三年前から、息子夫婦と暮らすための自分の家を建てている。決断を他人に任せたがるのは、自分の現場だけだ。
-quiz: gt_agra_main_fatehpur_sikri_quiz
-background: gt_bg_agra_fatehpur_sikri
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
-# scene: battle
+# scene
+# title: 橋の上の家
+# person: gt_agra_fatehpur_man
 # background: gt_bg_agra_fatehpur_sikri
 # speaker: narrator
 # photo: gt_album_a052 # photo_caption: アーチの真下、文字の帯
@@ -100,7 +89,7 @@ portrait: abstract
 # voice: gt_agra_main_fatehpur_sikri_001
 だ、大丈夫ですか？
 # speaker: enemy
-# cutin: name
+# introduce: gt_agra_fatehpur_man
 # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_002
 大丈夫に見えますか。ムケーシュ、建設業です。人の家を三十年建ててきて、三年前から、自分の家を建てている
 # speaker: narrator
@@ -298,11 +287,11 @@ wrong: 首都だったのは1585年までの十五年ほどです。建物は完
 # speaker: narrator
 電話を切ると、彼は立ち上がり、ズボンの埃を払った。
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_021
     あなたは全部、正しく読んだ。それなのに、わたしの代わりには決めなかった。……そういう人に、家の鍵を預けたい
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_022
     二つ正解。一つは、この門と同じで、わたしにも読めなかった。おあいこです

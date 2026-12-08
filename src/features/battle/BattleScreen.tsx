@@ -57,8 +57,6 @@ interface Props {
   onNextEpisode?: () => void;
   nextIsFinale?: boolean;
   onEpilogue?: () => void;
-  nextStoryBattle?: { battleId: string; descriptionJa: string; actionLabelJa: string };
-  onNextStoryBattle?: () => void;
 }
 
 export function BattleScreen({
@@ -80,8 +78,6 @@ export function BattleScreen({
   onNextEpisode,
   nextIsFinale,
   onEpilogue,
-  nextStoryBattle,
-  onNextStoryBattle,
 }: Props) {
   const active = game.activeBattle!;
   const { battle, quiz } = getActiveBattleContent(active);
@@ -234,8 +230,6 @@ export function BattleScreen({
   const shownAnswer = holding ? undefined : answer;
   // The result's ways on (BattleResult): one is taken by a tap anywhere, several are buttons.
   const resultWays: ResultWay[] = isResult ? [
-    ...(nextStoryBattle && onNextStoryBattle ? [{ labelJa: nextStoryBattle.actionLabelJa, onPress: onNextStoryBattle,
-      testId: `next-story-battle-${nextStoryBattle.battleId}`, note: nextStoryBattle.descriptionJa }] : []),
     ...(onEpilogue ? [{ labelJa: t("エピローグへ進む"), onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
     ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? t("街歩きへ戻る") : t("街歩きへ進む")), onPress: onLeave }] : []),
     ...(onNextEpisode ? [{ labelJa: nextIsFinale ? t("都市ボスに挑む") : t("次の観光地へ進む"), onPress: onNextEpisode, testId: "next-tourism" }] : []),

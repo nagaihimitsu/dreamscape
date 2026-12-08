@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ハワー・マハル
 description: 小窓が無数に並ぶ桃色の宮殿。その下の歩道で、四十年野菜を売り続ける女性がいる。
 image_asset: gt_img_jaipur_hawa_mahal
-battle: gt_jaipur_main_hawa_mahal_battle
+scene: gt_jaipur_main_hawa_mahal_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_hawa_mahal
 kind: episode
 landmark: jaipur_hawa_mahal
-battle: gt_jaipur_main_hawa_mahal_battle
 title: 窓から見た私
 description: 四十年窓の下で野菜を売る女性に、上からの眺めを報告してほしいと頼まれる。
 clear_title: 自分の足で入る日
@@ -63,24 +62,14 @@ clear_description: 窓から見た彼女は、通りで一番生きていた。�
 彼女はカメラを構えた。画面の端に、日傘と大根が入り込む。
 -> END
 
-::: battle gt_jaipur_main_hawa_mahal_battle
-title: 窓から見た私
-description: ハワー・マハルの下で四十年野菜を売る女性に、頼まれごとをされる。上の窓から、自分がどう見えるか教えてほしい、と。
-landmark: jaipur_hawa_mahal
-enemy_name: ガウラ
-enemy_title: 窓の下の野菜売り
-enemy_description: 毎朝四時に卸の市場で仕入れ、昼過ぎまで同じ歩道に座る。窓の数を四十年数え続けたが、宮殿の中には一度も入ったことがない。施しは受けない。
-quiz: gt_jaipur_main_hawa_mahal_quiz
-background: gt_bg_jaipur_hawa_mahal
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 頭の札（結果を初めて記録したとき1回当たる）：報告のお礼のガウラの大根を受け取る。宿で休むと、眠る前に宿の台所へ渡り（持ち物から消える）、
 // 起きた後の朝食に戻ってくる（gt_jaipur_inserts.ink の gt_jaipur_hotel_radish_night・gt_jaipur_hotel_radish_morning）。
 === gt_jaipur_main_hawa_mahal_battle ===
-# scene: battle
+# scene
+# title: 窓から見た私
 # on_done: item gt_jaipur_gaura_radish
+# person: gt_jaipur_hawa_woman
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 ハワー・マハルの正面は、通りに向かって無数の小窓を広げていた。{heroine_name}が見上げて立ち止まると、足もとから声が飛んだ。
@@ -102,7 +91,7 @@ portrait: abstract
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_002
 撮るなら、大根も一緒に入れなさい。四十年、あの窓の下にいるのは、こっちなんだから
 # speaker: enemy
-# cutin: name
+# introduce: gt_jaipur_hawa_woman
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_019
 ガウラよ。この歩道で野菜を売って四十年
 # speaker: enemy
@@ -313,11 +302,11 @@ wrong: 一般に示される窓の数は953です。年の日数や数珠の玉�
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_014
 行くなら、自分のお金で、自分の足で行く。……今の話を聞いたら、行きたくなったわ。膝が言うことを聞く日にね
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_hawa_mahal_battle_gaura_015
     あんた、全部ちゃんと見てきたね。屋根も、坂も、窓の数も。それに、私も
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_hawa_mahal_battle_gaura_016
     一つ取りこぼしたって、いいのよ。私なんか四十年、窓の数を二つ取りこぼしてた

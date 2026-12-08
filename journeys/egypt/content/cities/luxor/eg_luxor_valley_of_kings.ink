@@ -114,9 +114,9 @@ INCLUDE modules.ink
 name: 王家の谷
 description: ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。
 image_asset: eg_img_luxor_valley_of_kings
-battle: eg_luxor_main_valley_of_kings_battle
+scene: eg_luxor_main_valley_of_kings_battle
 clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_carter_diary
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_tombs
@@ -150,7 +150,6 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 ::: episode eg_luxor_main_valley_of_kings
 kind: episode
 landmark: luxor_valley_of_kings
-battle: eg_luxor_main_valley_of_kings_battle
 title: 言った言葉、書いた言葉
 description: ピラミッドのない谷。歩いてきた汗だくの収集家と、呪いの話をしない墓の番の男。
 clear_title: その日に書いた言葉
@@ -221,18 +220,6 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
 -> END
 
-::: battle eg_luxor_main_valley_of_kings_battle
-title: 言った言葉、書いた言葉
-description: 汗だくの収集家に、墓を掘った人たちの話を聞かれて、墓の番の男は黙っていた。話すなら、谷の中で、と言う。
-landmark: luxor_valley_of_kings
-enemy_name: ハサン
-enemy_title: 王家の谷の墓の番
-enemy_description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
-quiz: eg_luxor_main_valley_of_kings_quiz
-background: eg_bg_luxor_valley_of_kings
-portrait: abstract
-:::
-
 // ───── 本筋。
 // クイズ1：その日の日誌の言葉／2：なぜ谷か（盗掘と「誰にも見られず、誰にも聞かれず」）／3：職人の出勤簿の休みの理由。
 // 彼女はクイズ1の後に、日誌と本の違いを自分の言葉で受け取る（「言葉が追いつかなくて」）。
@@ -240,8 +227,10 @@ portrait: abstract
 // ラシードがそばで聞いている（古い稿のエドマンドの役）。出勤簿の後に、彼が工房の舟を直していた若い弟子の話をする（サイードの前触れ）。
 // 終わりに、最初の一段を見つけた水運びの少年の話（言い伝え）。彼女が、自分の舟を彫った人と直した人を思う。
 === eg_luxor_main_valley_of_kings_battle ===
-# scene: battle
+# scene
+# title: 言った言葉、書いた言葉
 # on_done: clue eg_clue_luxor_carter_diary
+# person: eg_hasan
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
 墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、記録簿に写している。
@@ -249,27 +238,27 @@ portrait: abstract
 数字を一つ写すたびに、鉛筆の先をなめる。急ぐ様子は少しもない。
 # speaker: eg_rashid
 ……追いついた。谷の中だ。話してもらおう
-# speaker: enemy
-# cutin: name
+# speaker: eg_hasan
+# introduce: eg_hasan
 約束はしてない。毎日、同じ墓の、同じ数字を写す。それが俺の仕事だ
-# speaker: enemy
+# speaker: eg_hasan
 ……あんたたちは、呪いの話をしに来たのか
 # speaker: heroine
 いいえ。お墓を見に来ました。……掘った人たちのお話も
-# speaker: enemy
+# speaker: eg_hasan
 なら、話す。そこの汗だくの人が勝手に聞くのは、止めない
 # speaker: eg_rashid
 寛大なことだ
 { cond("flag eg_luxor_tut_tomb_entered"):
-    # speaker: enemy
+    # speaker: eg_hasan
     ツタンカーメンの墓には入ったか。……小さかったろう
     # speaker: heroine
     はい。思ってたより、ずっと
 }
-# speaker: enemy
+# speaker: eg_hasan
 # term: eg_term_howard_carter
 一九二二年の、十一月二十六日。カーターは、ろうそくで、扉の穴から中をのぞいた
-# speaker: enemy
+# speaker: eg_hasan
 後ろで待っていたカーナーヴォン卿が聞いた。何か見えるか、と
 # speaker: eg_rashid
 よく知られた答えがあったな。素晴らしいものが、だったか
@@ -288,10 +277,10 @@ wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でし�
 
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hasan
     そうだ。その日の日誌には、それだけ書いてある
 - else:
-    # speaker: enemy
+    # speaker: eg_hasan
     それは、後で出した本の言葉だ。その日の日誌に書いたのは、もっと短い
 }
 # speaker: narrator
@@ -300,11 +289,11 @@ wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でし�
 その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて
 # speaker: eg_rashid
 言葉が、追いつかない。……値段が追いつかない品なら、わたしも何度か見た。そういうときは、黙って財布をしまう
-# speaker: enemy
+# speaker: eg_hasan
 本は、あとから書いた。言葉を足すのは、あとからでもできる
 # speaker: narrator
 ハサンは鉛筆で、谷の上の峰を指した。
-# speaker: enemy
+# speaker: eg_hasan
 この谷には、ピラミッドがない。ひとつも
 
 ::: quiz eg_luxor_valley_of_kings_hidden_tombs
@@ -321,24 +310,24 @@ wrong: 省の解説によれば、王たちは盗掘を知っていて、目立�
 
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hasan
     そうだ。誰にも見られず、誰にも聞かれず。墓を掘らせた役人が、そう書き残した
 - else:
-    # speaker: enemy
+    # speaker: eg_hasan
     昔のピラミッドが盗まれたのを、王たちは知っていた。だから、隠した。誰にも見られず、誰にも聞かれず
 }
 # speaker: heroine
 でも、上にはあの山がある。……隠れてるのに、目印みたい
-# speaker: enemy
+# speaker: eg_hasan
 神さまの作ったピラミッドだと、昔の人は見た。人の作ったのより、盗まれにくい
 { cond("episode eg_cairo_main_saqqara"):
     # speaker: heroine
     サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人
-    # speaker: enemy
+    # speaker: eg_hasan
     # term: eg_term_horemheb
     ホルエムヘブか。古いのを捨てて、ここへ来た。……みんな、最後はこの谷に来たがった
 }
-# speaker: enemy
+# speaker: eg_hasan
 この墓を掘ったのは、近くの村の職人だ。王じゃない。神官でもない
 
 ::: quiz eg_luxor_valley_of_kings_scorpion_sting
@@ -355,17 +344,17 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_hasan
     サソリに刺された。だから休んだ。三千年前も、同じだ
 - else:
-    # speaker: enemy
+    # speaker: eg_hasan
     休んだ理由が書いてある。目の病。サソリにひどく刺された。……三千年前も、同じだ
 }
 # speaker: eg_rashid
 サソリに刺されて、休んだ。……それでも、墓は仕上がった
 # speaker: eg_rashid
 その男の名は、残っているのか
-# speaker: enemy
+# speaker: eg_hasan
 名簿には、ある。墓の壁には、ない
 # speaker: eg_rashid
 そういうものだ
@@ -380,11 +369,11 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 弟子さんが、いたんですか
 # speaker: eg_rashid
 いた。口数の少ない若いのが。亭主が死んでからは、見なくなった
-# speaker: enemy
+# speaker: eg_hasan
 子どものころ、谷の入口で、呪いの話をして客を集める大人がいた
-# speaker: enemy
+# speaker: eg_hasan
 墓を掘ったのは、俺の村みたいな村の人間だ。その人たちが作った墓を、呪いの見世物にして、金を取ってた
-# speaker: enemy
+# speaker: eg_hasan
 ……俺は、あれが嫌いだった
 # speaker: heroine
 # emotion: serious
@@ -394,21 +383,21 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: eg_rashid
 ……今の話には、値段がつけられない。黙って、聞いておく
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_hasan
     三つとも知ってたか。歩いてきた人より、あんたたちの方が谷を知ってる
-- battle_score >= 1:
-    # speaker: enemy
+- quiz_score >= 1:
+    # speaker: eg_hasan
     知らなかったことは、覚えて帰れ。それでいい
 - else:
-    # speaker: enemy
+    # speaker: eg_hasan
     一つも知らなかったか。……それでいい。知ってると思って来る客より、ずっといい
 }
 # speaker: heroine
 ハサンさん。ツタンカーメンのお墓って、最初は、どうやって見つかったんですか
-# speaker: enemy
+# speaker: eg_hasan
 最初の一段は、砂の下から出た。カーターの記録では、作業員が見つけた、とある
-# speaker: enemy
+# speaker: eg_hasan
 ……水を運んでいた子どもが、決められた所の外で砂を掘っていて見つけた、という話もある。本当かは、分からない
 # speaker: heroine
 # emotion: serious

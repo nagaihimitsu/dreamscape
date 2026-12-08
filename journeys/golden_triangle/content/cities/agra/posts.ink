@@ -2,7 +2,7 @@
 // - knot が1つの投稿、その中の stitch（= 名前）が1件のコメント。コメントの最初の行がコメント、次の行からが返事。
 // - アーグラの常連（彼女の投稿にコメントする人）は4人：サミール・ドゥッガル・ヴィムラー（どれもアーグラで誰もが会う）と、
 //   デリーのカムラ（フィナーレで「アーグラでも、言いたいことは言いなさい」を思い出す。エピローグの「カムラさんに、報告できる」の相手）。
-//   ヴィムラーは、会う前に届くかもしれない投稿では # when: battle gt_agra_main_itimad_tomb_battle を付ける。
+//   ヴィムラーは、会う前に届くかもしれない投稿では # when: done gt_agra_main_itimad_tomb_battle を付ける。
 // - ヒロインの投稿は5つ：到着（白鳥）・アーグラ城（監視団）・フィナーレ（五十人の前で）は誰でも通る。ラーム・バーグ・アクバル廟はデートの後。
 // - 二人がしたことへの反応：ラーム・バーグの「今のところは」（flag gt_agra_said_for_now）、アクバル廟で猿に取られた物
 //   （雨の匂いの小瓶が芝生で割れた・取り返した・サングラス）。どれも # one_of: で書き分ける。
@@ -43,7 +43,7 @@ INCLUDE modules.ink
 === gt_post_agra_agra_fort ===
 # post: heroine
 # images: gt_album_a025 gt_album_a026 gt_album_a030 gt_album_a031
-# when: battle gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_agra_fort_battle
 # likes: gt_riya
 国際監視団に、任命されました
 
@@ -102,7 +102,7 @@ INCLUDE modules.ink
 ……まだ、入れてません
 
 = vimla
-# when: battle gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_itimad_tomb_battle
 # speaker: gt_vimla
 不満も、確かめてから書くこと。
 # speaker: heroine
@@ -165,7 +165,7 @@ INCLUDE modules.ink
 # post: gt_nikhil
 # images: gt_sns_nikhil_map
 # where: タージの近くの食堂
-# when: battle gt_agra_main_taj_mahal_battle
+# when: done gt_agra_main_taj_mahal_battle
 地図は一枚。スライドは、ゼロ枚
 
 = tanvi
@@ -206,7 +206,7 @@ INCLUDE modules.ink
 # post: gt_agra_fort_old_man
 # images: gt_sns_duggal_front_seat
 # where: ジャイプールへの道
-# when: battle gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_agra_fort_battle
 最前列より報告。異常なし。
 
 = riya
@@ -224,7 +224,7 @@ INCLUDE modules.ink
 # post: gt_vimla
 # images: gt_sns_vimla_neem
 # where: agra_itimad_tomb
-# when: battle gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_itimad_tomb_battle
 四十三人目は、自分の文で
 
 = heroine
@@ -238,7 +238,7 @@ INCLUDE modules.ink
 # post: gt_agra_fatehpur_man
 # images: gt_sns_mukesh_roof
 # where: 郊外の現場
-# when: battle gt_agra_main_fatehpur_sikri_battle
+# when: done gt_agra_main_fatehpur_sikri_battle
 四時、予定どおり屋根が乗った
 
 = heroine

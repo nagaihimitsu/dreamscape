@@ -338,7 +338,7 @@
           {
             "textJa": "あの劇、集会所の本番は、いつなんだろう。長老さん、座ったままの幕を見て、なんて言うかな",
             "when": {
-              "battlePlayed": "eg_luxor_special_b_deir_el_medina"
+              "sceneDone": "eg_luxor_special_b_deir_el_medina"
             }
           },
           {
@@ -5329,45 +5329,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "eg_luxor_special_c_hatshepsut",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "eg_clue_luxor_hatshepsut_break_points",
-              "eg_clue_luxor_hatshepsut_ritual",
-              "eg_clue_luxor_hatshepsut_reuse",
-              "eg_clue_luxor_hatshepsut_found_1920s",
-              "eg_clue_luxor_hatshepsut_father_amun"
-            ],
-            "correctClueIds": [
-              "eg_clue_luxor_hatshepsut_break_points",
-              "eg_clue_luxor_hatshepsut_ritual"
-            ]
-          }
-        },
-        {
-          "id": "eg_luxor_special_b_deir_el_medina",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "eg_clue_luxor_deir_strike_papyrus",
-              "eg_clue_luxor_deir_absence_list",
-              "eg_clue_luxor_deir_village",
-              "eg_clue_luxor_deir_scribe"
-            ],
-            "correctClueIds": [
-              "eg_clue_luxor_deir_strike_papyrus"
-            ]
-          }
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
@@ -5672,6 +5633,38 @@
             ],
             "correctClueIds": [
               "eg_clue_luxor_hazem_photos"
+            ]
+          }
+        },
+        {
+          "id": "eg_luxor_special_c_hatshepsut",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "eg_clue_luxor_hatshepsut_break_points",
+              "eg_clue_luxor_hatshepsut_ritual",
+              "eg_clue_luxor_hatshepsut_reuse",
+              "eg_clue_luxor_hatshepsut_found_1920s",
+              "eg_clue_luxor_hatshepsut_father_amun"
+            ],
+            "correctClueIds": [
+              "eg_clue_luxor_hatshepsut_break_points",
+              "eg_clue_luxor_hatshepsut_ritual"
+            ]
+          }
+        },
+        {
+          "id": "eg_luxor_special_b_deir_el_medina",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "eg_clue_luxor_deir_strike_papyrus",
+              "eg_clue_luxor_deir_absence_list",
+              "eg_clue_luxor_deir_village",
+              "eg_clue_luxor_deir_scribe"
+            ],
+            "correctClueIds": [
+              "eg_clue_luxor_deir_strike_papyrus"
             ]
           }
         }

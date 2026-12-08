@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Jama Masjid
 description: The great mosque at the top of a long flight of stairs. The smell of perfume oil drifts from the alley at the bottom of the stairs.
 image_asset: gt_img_delhi_jama_masjid
-battle: gt_delhi_main_jama_masjid_battle
+scene: gt_delhi_main_jama_masjid_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_jama_masjid
 kind: episode
 landmark: delhi_jama_masjid
-battle: gt_delhi_main_jama_masjid_battle
 title: One Bottle of Rain
 description: In a lane below the Jama Masjid, you become the customer in a bet over whether a perfume shop will survive.
 clear_title: Not a Bet, Because I Want It
@@ -74,24 +73,14 @@ Just then, a sweet smell drifted from the back of an alley. It wasn't food. It w
 Can we stop by for a moment? Instead of food, just for the smell.
 -> END
 
-::: battle gt_delhi_main_jama_masjid_battle
-title: One Bottle of Rain
-description: In a lane below Jama Masjid, you are made the "customer" in a bet to save a perfume shop. You are told to leave if you buy out of pity.
-landmark: delhi_jama_masjid
-enemy_name: Hameed
-enemy_title: Old man selling scents in the lane for sixty years
-enemy_description: He has kept selling attar (perfume oil) at the foot of the mosque. He says a discount is pity, and he will not lower the price by one rupee. He does not know why the young man next door wants to buy his shop.
-quiz: gt_delhi_main_jama_masjid_quiz
-background: gt_bg_delhi_jama_masjid
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
 === gt_delhi_main_jama_masjid_battle ===
-# scene: battle
+# scene
+# title: One Bottle of Rain
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
+# person: gt_delhi_jama_old_man
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 At the end of the mosque's long stairs, in an alley just wide enough for one person, {heroine_name} stopped.
@@ -105,7 +94,7 @@ Attar. Flowers and wood, shut inside oil. Your wrist.
 # speaker: narrator
 An old man with a white beard dipped a glass rod in a bottle and drew one line on {heroine_name}'s wrist.
 # speaker: enemy
-# cutin: name
+# introduce: gt_delhi_jama_old_man
 # voice: gt_delhi_main_jama_masjid_battle_hamid_002
 I'm Hameed. For sixty years, I have sold perfume oil in this alley.
 # speaker: heroine
@@ -333,11 +322,11 @@ The old man's eyes turned to the young man next to him. Zoheb didn't run away.
 # speaker: narrator
 He was angry. But the hand that closed the ledger was a little slower than before.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_jama_masjid_battle_hamid_019
     You learned the story of this town before the scent. A customer like that makes the scent last long.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_jama_masjid_battle_hamid_020
     A customer who goes home remembering two stories of this town is a good one. The third can wait until next time.

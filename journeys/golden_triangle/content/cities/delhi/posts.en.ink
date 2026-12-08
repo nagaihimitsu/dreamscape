@@ -39,7 +39,7 @@ All of them. Even the third tree's shade
 === gt_post_delhi_qutb_minar ===
 # post: heroine
 # images: gt_album_d016 gt_album_d017 gt_album_d022
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 I stopped them, and the teacher scolded me anyway
 
 = kamla
@@ -284,7 +284,7 @@ I won't put it in the essay, though
 # post: gt_nidhi
 # images: gt_sns_nidhi_bus
 # where: The bus home
-# when: battle gt_delhi_main_red_fort_battle
+# when: done gt_delhi_main_red_fort_battle
 # likes: gt_anjali gt_faiz
 Nobody sang on the bus home
 
@@ -305,7 +305,7 @@ Go to sleep.
 # post: gt_delhi_qutb_man
 # images: gt_sns_ramkishan_pillar
 # where: The night bus home
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 I can't hug it, so I bought a small one
 
 = heroine
@@ -319,7 +319,7 @@ It's cheap. If it rusts, it becomes a lesson
 === gt_post_delhi_suresh_desk ===
 # post: gt_suresh
 # images: gt_sns_suresh_desk
-# when: battle gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_humayun_tomb_battle
 # likes: gt_meena if date gt_delhi_date_lodhi_garden
 Nothing special to report today
 
@@ -332,7 +332,7 @@ No objection
 === gt_post_delhi_meena_book ===
 # post: gt_meena
 # images: gt_sns_meena_book
-# when: battle gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_humayun_tomb_battle
 # when: date gt_delhi_date_lodhi_garden
 Second pressed flower now
 
@@ -355,7 +355,7 @@ It's closed
 # post: gt_delhi_jama_old_man
 # images: gt_sns_hamid_shelf
 # where: delhi_jama_masjid
-# when: battle gt_delhi_main_jama_masjid_battle
+# when: done gt_delhi_main_jama_masjid_battle
 One umbrella sold
 
 = zoheb
@@ -449,7 +449,7 @@ Reports come from the person themselves
 # post: gt_delhi_qutb_man
 # images: gt_sns_ramkishan_application
 # where: The desk at home
-# when: battle gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_qutb_minar_battle
 # when: episodes agra >= 1
 My daughter and I wrote a university application
 

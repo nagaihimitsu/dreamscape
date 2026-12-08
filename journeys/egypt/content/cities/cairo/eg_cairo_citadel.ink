@@ -12,9 +12,9 @@ INCLUDE modules.ink
 name: シタデルとムハンマド・アリー・モスク
 description: 丘の上の城塞と、オスマン朝風のモスク。中庭の止まった時計塔の下で、収集家のラシードが、値段を間違えた取引を眺めている。
 image_asset: eg_img_cairo_citadel
-battle: eg_cairo_main_citadel_battle
+scene: eg_cairo_main_citadel_battle
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_citadel_clock
@@ -41,7 +41,6 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 ::: episode eg_cairo_main_citadel
 kind: episode
 landmark: cairo_citadel
-battle: eg_cairo_main_citadel_battle
 when: flag eg_letter_read_1
 title: 値段を間違えた取引
 description: シタデルの止まった時計塔の下で、収集家のラシードに会う。舟の話の前に、この場所の話を問われる。
@@ -89,19 +88,6 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 止まってる……。いつから、あの時刻のままなんだろう
 -> END
 
-::: battle eg_cairo_main_citadel_battle
-title: 値段を間違えた取引
-description: シタデルの止まった時計塔の下で、収集家のラシードに会う。舟の話がしたいなら、まずこの場所の話だ、と彼は言う。
-landmark: cairo_citadel
-enemy_name: ラシード
-enemy_title: 値段に一ポンドも上乗せしない収集家
-enemy_description: 引退した輸入商。四十年、ナビーラの工房の客だった。ものを知らない相手とは、取引をしない。今日も、坂の下から歩いて上ってきた。
-quiz: eg_cairo_main_citadel_quiz
-background: eg_bg_cairo_citadel
-portrait: abstract
-enemy_quote: 「値段とは、約束だ」
-:::
-
 // ───── クイズ（本筋）。設計 8章「ラシード：ものを知らぬ者とは取引しない。舟の値段の話の前に、その場所の話を問う」。
 // 場面の意図：
 // - 出会い：止まった時計塔の下のベンチで、ラシードが持ってきたパンを食べている。年に一度、「値段を間違えた取引の見本」を見に来る。
@@ -118,7 +104,8 @@ enemy_quote: 「値段とは、約束だ」
 //   （cond("episode eg_cairo_main_great_sphinx")。G1-02）。ルクソールの後は、ラシードが杖をついている（cond("city luxor")。G1-11）。
 //   ギザのフィナーレの後に来た道は、四艘の舟のことをたずねない（cond("episode eg_cairo_finale")。2026-12-08 の二度目の点検 R1-01）。
 === eg_cairo_main_citadel_battle ===
-# scene: battle
+# scene
+# title: 値段を間違えた取引
 # person: eg_rashid
 # background: eg_bg_cairo_citadel
 # speaker: narrator
@@ -130,17 +117,17 @@ enemy_quote: 「値段とは、約束だ」
 # speaker: heroine
 # emotion: surprised
 ……ラシードさん？
-# speaker: enemy
-# cutin: name
+# speaker: eg_rashid
+# introduce: eg_rashid
 来たか。……わたしの後をつけたのではあるまいな
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 つけてません。観光です
-# speaker: enemy
+# speaker: eg_rashid
 ならいい。わたしは、年に一度、ここへ来る。値段を間違えた取引の見本を、眺めに
 # speaker: narrator
 ラシードは、パンを持った手で、足場の中の止まった文字盤を指した。
-# speaker: enemy
+# speaker: eg_rashid
 坂の下から歩いてきた。タクシーは、六十ポンドと言った。あの坂は、四十が正しい値段だ
 { cond("city luxor"):
     # speaker: heroine
@@ -151,7 +138,7 @@ enemy_quote: 「値段とは、約束だ」
     # emotion: teasing
     ……それで、歩いて
 }
-# speaker: enemy
+# speaker: eg_rashid
 約束より一ポンドでも高いなら、歩く。わたしの足は、ただだ
 # speaker: narrator
 {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
@@ -160,24 +147,24 @@ enemy_quote: 「値段とは、約束だ」
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。台地では、ありがとうございました
-    # speaker: enemy
+    # speaker: eg_rashid
     礼を言われる取引は、していない。……舟の話は、もう済んだ
 - cond("episode eg_cairo_main_great_sphinx"):
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか
-    # speaker: enemy
+    # speaker: eg_rashid
     なぞは、もう出した。……舟の話は、また別の取引だ
 - else:
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。手紙の最後の行の、なぞなぞのこと……それと、ラシードさんの四艘の舟のこと、聞いてもいいですか
-    # speaker: enemy
+    # speaker: eg_rashid
     スフィンクスの前で、と言った。約束は、場所ごと守る
 }
-# speaker: enemy
+# speaker: eg_rashid
 それに、わたしは、ものを知らぬ者とは取引をしない。舟の話がしたいなら、まず、この場所の話だ
-# speaker: enemy
+# speaker: eg_rashid
 あの時計は、フランスの王からの贈り物だ。ただでもらったわけではない。エジプトは、お返しに何を渡したか
 
 ::: quiz eg_cairo_citadel_clock_exchange
@@ -194,19 +181,19 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 
 # background: eg_bg_cairo_citadel
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rashid
     # term: eg_term_obelisk
     そう。ルクソールの神殿の、石の柱だ。今は、パリの広場に立っている
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     # term: eg_term_obelisk
     オベリスクだ。ルクソールの神殿の石の柱を一本、パリへ。今も、向こうの広場に立っている
 }
-# speaker: enemy
+# speaker: eg_rashid
 三千年の石と、長いこと動かなかった時計。……値段を間違えた取引の、見本だ
-# speaker: enemy
+# speaker: eg_rashid
 しかも、あのオベリスクには、片割れがいる。神殿の門の前に、二本で一対で立っていた
-# speaker: enemy
+# speaker: eg_rashid
 片方だけが海を渡って、もう片方は、今もルクソールに立っている
 # speaker: heroine
 # emotion: surprised
@@ -217,22 +204,22 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
     # speaker: heroine
     # emotion: serious
     ……ラシードさんの四艘、ずっと、割らずにいてくれたんですね
-    # speaker: enemy
+    # speaker: eg_rashid
     あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
 - else:
     # speaker: heroine
     # emotion: serious
     ラシードさんの四艘は……振ってみましたか
-    # speaker: enemy
+    # speaker: eg_rashid
     振った。音はしない。四艘とも
     # speaker: heroine
     割って、確かめたりは
-    # speaker: enemy
+    # speaker: eg_rashid
     馬鹿を言いなさい。あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
 }
 # speaker: narrator
 ラシードはパンの最後のひとかけを口に入れ、膝の紙をきちんと四つに畳んだ。
-# speaker: enemy
+# speaker: eg_rashid
 ……あのハーゼムなら、やりかねんがね
 # speaker: narrator
 ラシードについて、城壁の上の見晴らしの台へ回った。眼下に、カイロの屋根が、霞の果てまで続いていた。
@@ -240,11 +227,11 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
 # speaker: narrator
 ラシードは、そこで足を止めた。
-# speaker: enemy
+# speaker: eg_rashid
 あの下の門へ下りる道を、わたしは、一度も歩いたことがない
-# speaker: enemy
+# speaker: eg_rashid
 千八百十一年。祝いの式に、マムルークの長たちが招かれた。コーヒーでもてなされて、列を作って、あの坂を下りていった
-# speaker: enemy
+# speaker: eg_rashid
 門に着いたとき、何が起きたか
 
 ::: quiz eg_cairo_citadel_closed_gate
@@ -261,15 +248,15 @@ wrong: 長たちは、称号や贈り物を受け取って帰ったのでも、�
 
 # background: eg_bg_cairo_citadel
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rashid
     ……そうだ。門が閉められて、壁と屋根の上から撃たれた
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     門が閉められて、壁と屋根の上から撃たれたのだ
 }
-# speaker: enemy
+# speaker: eg_rashid
 逃れた者は、ほとんどいなかった
-# speaker: enemy
+# speaker: eg_rashid
 もてなしの形をした、約束だった。……約束の形をした嘘ほど、高くつくものはない
 # speaker: narrator
 ラシードはそれきり黙った。{heroine_name}も、口を開かなかった。
@@ -317,21 +304,21 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 }
 # speaker: narrator
 老人は手綱を放して、得意そうに胸を張った。この話を、もう何百回も、人に聞かせてきた顔だった。
-# speaker: enemy
+# speaker: eg_rashid
 別の話もある。その男は遅れて、門の外で待っていた。様子がおかしいと気づいて、逃げた。シリアまで
 # speaker: eg_cairo_citadel_guard
 そっちの話じゃ、誰も壁を見上げんよ
-# speaker: enemy
+# speaker: eg_rashid
 劇的な話は、皆が覚える。地味な話は、たぶん本当だ
 # speaker: narrator
 老人は、手のひらを上に向けて、そっと差し出した。話の代金、という手だった。
 # speaker: narrator
 ラシードは財布を出し、中を指でたしかめて、硬貨を一枚、きっちり置いた。
-# speaker: enemy
+# speaker: eg_rashid
 話の値段は、これが正しい
 # speaker: eg_cairo_citadel_guard
 ……馬の分は？
-# speaker: enemy
+# speaker: eg_rashid
 跳んだかどうか分からん馬には、払わん
 # speaker: heroine
 # reaction: heroine,teasing,music
@@ -339,34 +326,34 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # speaker: narrator
 {heroine_name}が、自分の財布から、もう一枚出して置いた。老人は、ラシードに見せつけるように、その一枚を高く掲げた。
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_rashid
     三つとも。……ものを知らぬ相手では、なかったな
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_rashid
     二つ。取引の相手としては、まあ、足りる
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     一つか。だが、問いから逃げなかった。それも、値段のうちだ
 }
 # speaker: narrator
 帰りぎわ、ラシードは中庭のほうを振り返った。モスクの屋根の向こうに、足場の時計塔の先が、少しだけのぞいている。
-# speaker: enemy
+# speaker: eg_rashid
 ナビーラは、四十年、わたしに一度も値引きをしなかった
 # speaker: heroine
 # emotion: surprised
 ……一度も、ですか。四十年のお客さんなのに
-# speaker: enemy
+# speaker: eg_rashid
 対等の相手には、値引きはしない。値引きは、相手を下に見ることだ。……わたしも、あの人に、一ポンドも上乗せしなかった
-# speaker: enemy
+# speaker: eg_rashid
 だから、四十年、続いた
 # speaker: narrator
 口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
 { cond("episode eg_cairo_main_great_sphinx"):
-    # speaker: enemy
+    # speaker: eg_rashid
     どこへ行くにも、歩きなさい。歩けば、道の値段が分かる
 - else:
-    # speaker: enemy
+    # speaker: eg_rashid
     なぞは、スフィンクスの前で出す。……来るときは、歩いてきなさい。歩けば、道の値段が分かる
 }
 # speaker: narrator

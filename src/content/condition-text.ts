@@ -21,7 +21,6 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `journey_day >= 5` / `journey_day <= 7` | `journeyDay` |
  * | `weekday 5,6` | `weekday` |
  * | `rides <mode> >= 1` / `rented <mode>` | `rides` / `rented` |
- * | `battles <city> >= 2` (2a) | `battlesPlayed` |
  * | `rel affection >= 3` / `rel trust <= -1` (`affection`・`trust`・`spark`; 2a) | `relationship` |
  * | `money >= 300` / `money <= 0` (2a) | `money` |
  * | `stage >= 2` / `stage <= 3` (2a) | `romanceStage` |
@@ -89,10 +88,6 @@ function leafOf(words: string[]): Condition {
     }
     case "day": return { cityDay: compared("day >= N (or <= N)", 0) };
     case "journey_day": return { journeyDay: compared("journey_day >= N (or <= N)", 0) };
-    case "battles": {
-      const range = compared("battles <city> >= N", 1);
-      return "atLeast" in range ? { battlesPlayed: { city: rest[0], atLeast: range.atLeast } } : fail("battles <city> >= N");
-    }
     case "rel": {
       const axis = rest[0] as (typeof RELATIONSHIP_AXES)[number];
       if (!RELATIONSHIP_AXES.includes(axis)) return fail(`rel ${RELATIONSHIP_AXES.join("|")} >= N (or <= N)`);
@@ -184,7 +179,6 @@ export function conditionText(condition: Condition): string | undefined {
       case "item": return `item ${String(object.id)} ${String(object.is)}`;
       case "episodesCompleted": return `episodes ${String(object.city)} >= ${String(object.atLeast)}`;
       case "rides": return `rides ${String(object.mode)} >= ${String(object.atLeast)}`;
-      case "battlesPlayed": return `battles ${String(object.city)} >= ${String(object.atLeast)}`;
       case "relationship": return `rel ${String(object.axis)} ${range(object)}`;
       case "tourOffer": return `tour ${String(object.tour)} by ${String(object.offer)}`;
       case "count": return `count ${String(object.name)} ${range(object)}`;

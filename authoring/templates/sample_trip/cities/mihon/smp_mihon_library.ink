@@ -10,7 +10,7 @@ INCLUDE modules.ink
 name: 見本の図書室
 description: 司書のイオが、記録にない言い伝えは信じないと言う。
 image_asset: smp_img_mihon_library
-battle: smp_mihon_special_c_library
+scene: smp_mihon_special_c_library
 clues: smp_obs_mihon_library_diary smp_obs_mihon_library_letters smp_obs_mihon_library_weather smp_obs_mihon_library_hours
 :::
 
@@ -42,6 +42,12 @@ title: 閉館の合図
 description: 図書室は今も、司書が手を三度たたいて閉館を知らせる。
 :::
 
+::: person smp_mihon_io
+name: イオ
+title: 記録しか信じない司書
+description: 書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。
+:::
+
 // ───── 案内（本筋。すぐ上の欄の場面）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
 // - 最初の行の # photo: は、図書室の絵（public/assets/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
@@ -55,41 +61,25 @@ description: 図書室は今も、司書が手を三度たたいて閉館を知�
 時計が止まった年の日誌も、ここにあるのかな
 -> END
 
-::: story_battle smp_mihon_special_c_library
-title: 記録にない約束
-description: 図書室で、二枚の資料を結んで司書のイオに見せる。
-action_label: 図書室へ行く
-:::
-
-::: battle smp_mihon_special_c_library
-title: 記録にない約束
-description: 図書室で、二枚の資料を結んで司書のイオに見せる。全3問のうち第3問は証拠連結。
-landmark: mihon_library
-enemy_name: イオ
-enemy_title: 記録しか信じない司書
-enemy_description: 書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。
-quiz: smp_mihon_special_c_library_quiz
-format: C
-background: smp_bg_mihon_library
-portrait: abstract
-:::
-
-// ───── 特殊戦C・証拠連結（本筋。battles/catalog.json の format: "C"、reasoning.kind: "connection"。storyId がこの住所を指す）。
-// - knot の名前はバトルID。1本の流れ（段階5）。書き方は朝市の特殊戦Bと同じで、C には追及がない（reasoning_action は
-//   いつも "evidence"）。reasoning.roundIndex（ここでは2）のとおり、第2問の後・第3問の前に、資料を2枚組み合わせて示す。
+// ───── 特殊戦C・証拠連結（地図から行く場面。推理の資料は scenes/catalog.json のこの場面の reasoning（kind: "connection"））。
+// - knot の名前は場面のID（地図の出来事と同じ）。書き方は朝市の特殊戦Bと同じで、C には追及がない（reasoning_action は
+//   いつも "evidence"）。ここでは第2問の後・第3問の前に、資料を2枚組み合わせて示す。
 //   主張は手伝いの knot <バトル>_claim（<バトル> は、この knot の名前）。
 // - 正しい資料（correctClueIds）は異なる2枚で、順不同。1枚だけでは言えないことが2枚で言えるようにする。
 // - 観察できる事実と、そこからの解釈を台詞で区別する。
 === smp_mihon_special_c_library ===
-# scene: battle
+# scene
+# title: 記録にない約束
+# person: smp_mihon_io
 # background: smp_bg_mihon_library
-# speaker: enemy
+# speaker: smp_mihon_io
+# introduce: smp_mihon_io
 三時の言い伝え？　記録にないことは、起きていないのと同じです
 # speaker: narrator
 司書のイオは、日誌の背表紙を指でそろえた。一冊だけ、少し奥に押し込まれている。
 # speaker: heroine
 記録なら、ここにたくさんありますよね。一緒に読んでもいいですか
-# speaker: enemy
+# speaker: smp_mihon_io
 どうぞ。読めば分かります。言い伝えなんて、あとから付けた飾りだって
 
 ::: quiz smp_mihon_library_c_q1
@@ -106,10 +96,10 @@ wrong: 時計を直した記録はない。何度も書かれているのは鐘�
 
 # background: smp_bg_mihon_library
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     鐘の修理は何度も。……鐘を直す職人は、この街にいたわけですね
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     日誌に何度も出てくるのは、鐘の修理です。時計の修理は……見当たりません
 }
 
@@ -127,10 +117,10 @@ wrong: 古い招待状には『三時に広場で』と書いてある。
 
 # background: smp_bg_mihon_library
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     『三時に広場で』。招待状なんて、ただの私信だと思っていました
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     古い招待状には、『三時に広場で』とあります。何通も、同じ書き方で
 }
 -> smp_mihon_special_c_library_claim ->
@@ -138,7 +128,7 @@ wrong: 古い招待状には『三時に広場で』と書いてある。
 -> reasoning ->
 { evidence_result == "failure":
     # background: smp_bg_mihon_library
-    # speaker: enemy
+    # speaker: smp_mihon_io
     その二枚では、わざとだとは言えませんね。偶然という説明で足ります
     # speaker: heroine
     直せたのに直さなかったこと、それから三時の使われ方。その二つを並べてみよう
@@ -147,7 +137,7 @@ wrong: 古い招待状には『三時に広場で』と書いてある。
 # background: smp_bg_mihon_library
 # speaker: narrator
 イオは二枚の資料を並べ、しばらく黙って見比べた。
-# speaker: enemy
+# speaker: smp_mihon_io
 ……一枚ずつなら、どちらも偶然で片付けられたのに。では、二枚から何が言えますか
 
 ::: quiz smp_mihon_library_c_q3
@@ -164,23 +154,23 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 
 # background: smp_bg_mihon_library
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     直せたのに直さず、三時を誘いに使った。わざと、と考えるのが自然ですね
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     鐘は直したのに時計は直さず、三時の招待状が残る。わざと止めたままにした、と考えられます
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: smp_mihon_io
     書かれていないことは起きていない……昔、それで言い伝えを笑われたんです。今日は、わたしが読み落としていました
     # speaker: heroine
     読み落としてたのは、わたしたちも同じです。二枚並べて、やっと見えたので
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: smp_mihon_io
     一問は外れましたね。でも、この二枚は同じ棚に並べ直しておきます
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_io
     記録は逃げません。次に来るときまでに、索引を作っておきます
     # speaker: heroine
     助かります。次は、わたしも最初から一緒に探させてください
@@ -189,7 +179,7 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 
 === smp_mihon_special_c_library_claim ===
 # background: smp_bg_mihon_library
-# speaker: enemy
+# speaker: smp_mihon_io
 時計が止まったままなのは、ただの偶然です。わざと残したという記録は、一つもありません
 ->->
 

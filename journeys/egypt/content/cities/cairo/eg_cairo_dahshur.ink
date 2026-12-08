@@ -14,9 +14,9 @@ INCLUDE modules.ink
 name: ダハシュールの屈折ピラミッド
 description: 砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。
 image_asset: eg_img_cairo_dahshur
-battle: eg_cairo_main_dahshur_battle
+scene: eg_cairo_main_dahshur_battle
 clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_dahshur_bend
@@ -36,7 +36,6 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 ::: episode eg_cairo_main_dahshur
 kind: episode
 landmark: cairo_dahshur
-battle: eg_cairo_main_dahshur_battle
 title: 途中で角度を変えた王
 description: 日帰りツアーの車で、ダハシュールの屈折ピラミッドへ。運転手兼ガイドのターレクが、番号を振ったカードで問題を出す。
 clear_title: 下書きのピラミッド
@@ -94,40 +93,31 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
 でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
 -> END
 
-::: battle eg_cairo_main_dahshur_battle
-title: 途中で角度を変えた王
-description: ダハシュールの屈折ピラミッドの前で、運転手兼ガイドのターレクが、カードの束を扇のように広げる。読む声になると、問題が始まる。
-landmark: cairo_dahshur
-enemy_name: ターレク
-enemy_title: 運転手兼ガイド
-enemy_description: 社長の会社で、初めて一人で客を案内する運転手兼ガイド。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。
-quiz: eg_cairo_main_dahshur_quiz
-background: eg_bg_cairo_dahshur
-portrait: abstract
-:::
-
 // 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // ターレクがカードを読む声で問題を出す（クイズの英文の「the driver says, holding a little card」）。
 === eg_cairo_main_dahshur_battle ===
-# scene: battle
+# scene
+# title: 途中で角度を変えた王
+# person: eg_tarek
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
 ピラミッドの影の端で、ターレクは輪ゴムを外し、カードの束を扇のように広げた。
 { cond("tour eg_cairo_tour_dahshur by web"):
-    # speaker: enemy
+    # speaker: eg_tarek
+    # introduce: eg_tarek
     問題を出すだけなら、口の分の料金に入りません
     # speaker: heroine
     # emotion: teasing
     それ、どういう計算ですか
-    # speaker: enemy
+    # speaker: eg_tarek
     社長の計算です。……たぶん
 - else:
-    # speaker: enemy
+    # speaker: eg_tarek
     ここからは、問題を出しながら案内します。社長のやり方です。自分で考えた答えは、覚えて帰れるから
 }
 # speaker: narrator
 一枚を抜いて、背筋を伸ばす。読む声になった。
-# speaker: enemy
+# speaker: eg_tarek
 カード二十一番
 
 ::: quiz eg_cairo_dahshur_bent_angle
@@ -144,18 +134,18 @@ wrong: 途中で折れたような形は、飾りでも、王の命令の変わ�
 
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_tarek
     そうです。急な坂のまま積み続けていたら、崩れていたかもしれない
 - else:
-    # speaker: enemy
+    # speaker: eg_tarek
     急な坂のまま積むと、石の重さで危うくなった。それで途中から、ゆるい角度に変えた、と言われています
 }
-# speaker: enemy
+# speaker: eg_tarek
 ほかの説もあります。王の命が残り少なくて、急いだのだ、という説も。カードには、いちばん多い説を書きました
 # speaker: heroine
 # emotion: teasing
 じゃあ、あの肩のところで、「ここまでにしとこう」って言ったんだ
-# speaker: enemy
+# speaker: eg_tarek
 ……その説は、聞いたことがありません。カード二十二番
 
 ::: quiz eg_cairo_dahshur_red_pyramid
@@ -172,17 +162,17 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
 
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_tarek
     はい。王は、満足しなかった
 - else:
-    # speaker: enemy
+    # speaker: eg_tarek
     王は、満足しませんでした。でも、壊しもしなかった
 }
 # speaker: narrator
 ターレクが北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
-# speaker: enemy
+# speaker: eg_tarek
 赤いピラミッドです。初めから、こちらの上の部分と同じ、ゆるい角度で積んだ
-# speaker: enemy
+# speaker: eg_tarek
 面がまっすぐなピラミッドが初めてうまくいったのは、あちらだと言われています
 # speaker: narrator
 {heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。
@@ -190,7 +180,7 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
 折れた方を壊さないで、すぐ近くで、もう一回やったんだ
 # speaker: narrator
 ターレクは、何も答えなかった。親指が、束の真ん中のあたりで止まっている。
-# speaker: enemy
+# speaker: eg_tarek
 ……最後の問題です。カード二十三番
 
 ::: quiz eg_cairo_dahshur_son_khufu
@@ -207,28 +197,28 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_tarek
     そうです。息子のクフ王。ギザの、いちばん大きなピラミッドの王です
 - else:
-    # speaker: enemy
+    # speaker: eg_tarek
     息子のクフ王です。父が三度試したことの先に、ギザの大ピラミッドがある
 }
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ギザのピラミッドって、いきなりあの形でできたんじゃないんだ。お父さんの、折れたのと赤いのが、先にあって
-# speaker: enemy
+# speaker: eg_tarek
 社長は、ここをこう言います。ギザは清書で、ダハシュールは下書きだ、と
 # speaker: heroine
 # emotion: smile
 わたし、下書きを見るの、好きです。どこで迷ったか、分かるから
 # speaker: narrator
 ターレクは、少し驚いた顔をした。それから、カードの束に目を落とした。
-# speaker: enemy
+# speaker: eg_tarek
 社長は、カードを持たないガイドです。三十年、口だけで案内して、三十年、言い間違えてきた
-# speaker: enemy
+# speaker: eg_tarek
 わたしは、社長の言い間違いを全部聞いてから、三十七枚、書きました。……それでも
 # speaker: narrator
 そこで、言葉が切れた。ターレクは束に輪ゴムを掛け直し、上着の胸に押しこんだ。
-# speaker: enemy
+# speaker: eg_tarek
 ……問題は、ここまでです。少し、歩いてきてください。車で待っています
 -> END

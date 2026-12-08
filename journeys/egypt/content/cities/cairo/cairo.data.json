@@ -22388,79 +22388,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "eg_cairo_special_c_ibn_tulun",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "eg_clue_cairo_ibn_tulun_ark_hill",
-              "eg_clue_cairo_ibn_tulun_flood_well",
-              "eg_obs_cairo_ibn_tulun_spiral",
-              "eg_clue_cairo_ibn_tulun_samarra",
-              "eg_clue_cairo_ibn_tulun_cretan_house"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_ibn_tulun_ark_hill",
-              "eg_clue_cairo_ibn_tulun_flood_well"
-            ]
-          }
-        },
-        {
-          "id": "eg_cairo_special_b_egyptian_museum",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "eg_clue_cairo_museum_no_curse_text",
-              "eg_clue_cairo_museum_corelli_letter",
-              "eg_clue_cairo_museum_canary",
-              "eg_clue_cairo_museum_saqqara_curse",
-              "eg_clue_cairo_museum_mariette_grave"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_museum_no_curse_text"
-            ]
-          }
-        },
-        {
-          "id": "eg_cairo_special_c_serapeum",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 2,
-            "caseClueIds": [
-              "eg_clue_cairo_serapeum_flood",
-              "eg_clue_cairo_serapeum_diary_lent",
-              "eg_clue_cairo_serapeum_apis",
-              "eg_clue_cairo_serapeum_coffins",
-              "eg_clue_cairo_serapeum_mariette_grave"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_serapeum_flood",
-              "eg_clue_cairo_serapeum_diary_lent"
-            ]
-          }
-        },
-        {
-          "id": "eg_cairo_main_khan_el_khalili_battle",
-          "reasoning": {
-            "kind": "contradiction",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "eg_clue_cairo_adly_ledger",
-              "eg_clue_cairo_adly_price_tag",
-              "eg_clue_cairo_adly_shelf"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_adly_ledger"
-            ]
-          }
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
@@ -23477,6 +23404,70 @@
             "correctClueIds": [
               "eg_clue_cairo_bakery_sign",
               "eg_clue_cairo_workshop_ledger"
+            ]
+          }
+        },
+        {
+          "id": "eg_cairo_special_c_ibn_tulun",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "eg_clue_cairo_ibn_tulun_ark_hill",
+              "eg_clue_cairo_ibn_tulun_flood_well",
+              "eg_obs_cairo_ibn_tulun_spiral",
+              "eg_clue_cairo_ibn_tulun_samarra",
+              "eg_clue_cairo_ibn_tulun_cretan_house"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_ibn_tulun_ark_hill",
+              "eg_clue_cairo_ibn_tulun_flood_well"
+            ]
+          }
+        },
+        {
+          "id": "eg_cairo_special_b_egyptian_museum",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "eg_clue_cairo_museum_no_curse_text",
+              "eg_clue_cairo_museum_corelli_letter",
+              "eg_clue_cairo_museum_canary",
+              "eg_clue_cairo_museum_saqqara_curse",
+              "eg_clue_cairo_museum_mariette_grave"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_museum_no_curse_text"
+            ]
+          }
+        },
+        {
+          "id": "eg_cairo_special_c_serapeum",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "eg_clue_cairo_serapeum_flood",
+              "eg_clue_cairo_serapeum_diary_lent",
+              "eg_clue_cairo_serapeum_apis",
+              "eg_clue_cairo_serapeum_coffins",
+              "eg_clue_cairo_serapeum_mariette_grave"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_serapeum_flood",
+              "eg_clue_cairo_serapeum_diary_lent"
+            ]
+          }
+        },
+        {
+          "id": "eg_cairo_main_khan_el_khalili_battle",
+          "reasoning": {
+            "kind": "contradiction",
+            "caseClueIds": [
+              "eg_clue_cairo_adly_ledger",
+              "eg_clue_cairo_adly_price_tag",
+              "eg_clue_cairo_adly_shelf"
+            ],
+            "correctClueIds": [
+              "eg_clue_cairo_adly_ledger"
             ]
           }
         }

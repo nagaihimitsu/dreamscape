@@ -99,9 +99,9 @@ INCLUDE modules.ink
 name: サッカラ
 description: 階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。
 image_asset: eg_img_cairo_saqqara
-battle: eg_cairo_main_saqqara_battle
+scene: eg_cairo_main_saqqara_battle
 clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_curse eg_clue_cairo_horemheb
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_saqqara_six_steps
@@ -142,7 +142,6 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 ::: episode eg_cairo_main_saqqara
 kind: episode
 landmark: cairo_saqqara
-battle: eg_cairo_main_saqqara_battle
 title: にわか案内人
 description: サッカラの周壁の前で、寝そべって彫りを写す大学院生のために、団体の案内役を買って出る。
 clear_title: 掃除当番への張り紙
@@ -198,19 +197,6 @@ clear_description: 本物の墓の呪いの文は、墓の世話をする神官�
 あ、今の光、きれい。帰る前に、あの扉の写真を撮っておきたいな
 -> END
 
-::: battle eg_cairo_main_saqqara_battle
-title: にわか案内人
-description: サッカラの周壁の前で、寝そべって彫りを写す大学院生を、映画の悪役の墓を探す団体から守るため、案内役を買って出る。
-landmark: cairo_saqqara
-enemy_name: ハーテム
-enemy_title: 碑文を写す大学院生
-enemy_description: サッカラで、壁の彫りや碑文を鉛筆で写している大学院生。説明を始めると止まらない。映画の悪役の墓を聞きに来る観光客に、今日もうんざりしている。
-quiz: eg_cairo_main_saqqara_quiz
-background: eg_bg_cairo_saqqara
-portrait: abstract
-enemy_quote: 「来ないで！　……影が」
-:::
-
 // 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // 場面の意図：
 // - 出会い：周壁の前の砂の上に、うつぶせに倒れている男。駆け寄ると「来ないで、影が」。壁の低い所の彫りを、寝そべって真横から写していた。
@@ -226,9 +212,11 @@ enemy_quote: 「来ないで！　……影が」
 //   「軽くても、ここまで来たのは本当でしょ？」と返す。ハーテムは答えない（謎として残す）。
 // - スケッチは光に間に合わない（明日もう一度来る）。ホルエムヘブの話は、伝言係への「取り分」として渡す。
 === eg_cairo_main_saqqara_battle ===
-# scene: battle
+# scene
+# title: にわか案内人
 # on_done: clue eg_clue_cairo_saqqara_curse
 # on_done: clue eg_clue_cairo_horemheb
+# person: eg_hatem
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
 周壁の前の砂の上に、男が一人、うつぶせに倒れていた。
@@ -251,28 +239,28 @@ enemy_quote: 「来ないで！　……影が」
 # speaker: heroine
 # emotion: exasperated
 よかった……。倒れてるのかと思いました
-# speaker: enemy
-# cutin: name
+# speaker: eg_hatem
+# introduce: eg_hatem
 ハーテムです。大学院で、碑文や壁の彫りを写しています。日が回りきる前に、この扉を写し終えたい
-# speaker: enemy
+# speaker: eg_hatem
 写真だと平らになる。鉛筆で写すと、手が深さを覚えるんです
-# speaker: enemy
+# speaker: eg_hatem
 この写しは、論文に載ります。書き上げても、読むのは、たぶん三人
 # speaker: heroine
 # reaction: heroine,surprised,question
 三人しか読まないのに、こんなに？
-# speaker: enemy
+# speaker: eg_hatem
 三人が読めば、四人目が来るかもしれない
 # speaker: heroine
 # emotion: teasing
 四人目、わたしじゃだめですか
-# speaker: enemy
+# speaker: eg_hatem
 日本語に訳すほうが、論文より時間がかかります
 # speaker: narrator
 そこまで言ったとき、ハーテムの顔が、砂地の向こうを見て曇った。
 # speaker: narrator
 十人ほどの団体が、話しながらこちらへ歩いてくる。先頭の大柄な男のTシャツには、包帯を巻いたミイラの絵が描いてあった。
-# speaker: enemy
+# speaker: eg_hatem
 # reaction: enemy,sigh
 来た。……あの人たちは、必ず聞きます。映画の悪役の墓はどこか、って。そして、必ず、ここに立つ
 # speaker: heroine
@@ -282,14 +270,14 @@ enemy_quote: 「来ないで！　……影が」
 # speaker: heroine
 # emotion: serious
 ……わたしが、あっちで相手をします。壁から離れた所で
-# speaker: enemy
+# speaker: eg_hatem
 何も知らないでしょう
 # speaker: heroine
 # emotion: teasing
 知らないけど、案内してる顔なら、できます。……答えは、ハーテムさんが下から教えて
 # speaker: narrator
 ハーテムは、しばらく彼女を見上げていた。それから、壁の角の陰まで、腹ばいのまま少しずれた。
-# speaker: enemy
+# speaker: eg_hatem
 ……小さい声で言います。そのまま、伝えてください。そのまま、ですよ
 # speaker: narrator
 {heroine_name}は鞄から水のペットボトルを出して、頭の上に高く掲げた。旗のつもりらしい。壁の角から三歩だけ離れた所に立つ。
@@ -301,7 +289,7 @@ enemy_quote: 「来ないで！　……影が」
 ガイドさん？　助かった。イムホテプの墓はどこだい。ほら、映画の、あの悪役の
 # speaker: narrator
 壁の角の陰から、ハーテムのささやきが聞こえてきた。
-# speaker: enemy
+# speaker: eg_hatem
 まず、史料の性格から言うと、像の台座に残る称号と、二千年あとの時代の記述とでは、重みがちがって——
 # speaker: narrator
 # se: car_horn
@@ -327,7 +315,7 @@ wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段�
     本物のイムホテプは、悪役じゃないんです。王さまの、すごく偉い部下で、たぶん、この階段のピラミッドを建てた人！
     # speaker: narrator
     団体から、おお、と声が上がった。壁の角の陰から、小さな声がした。
-    # speaker: enemy
+    # speaker: eg_hatem
     ……「たぶん」の場所が、ちがう
     # speaker: heroine
     # emotion: teasing
@@ -337,12 +325,12 @@ wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段�
 - else:
     # speaker: narrator
     {heroine_name}が言いかけた答えに、壁の角の陰から、こらえきれない声が飛んだ。
-    # speaker: enemy
+    # speaker: eg_hatem
     # reaction: enemy,exclamation
     大臣です！　ジェセル王の大臣！　この階段を設計した人！
     # speaker: narrator
     叫んだ拍子に、ハーテムの鉛筆が、紙の上で大きく滑った。
-    # speaker: enemy
+    # speaker: eg_hatem
     # reaction: enemy,sigh
     ……線が
     # speaker: heroine
@@ -354,7 +342,7 @@ wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段�
 じゃあ、イムホテプって、いい人？
 # speaker: narrator
 Tシャツの男の後ろから、娘らしい女の子が顔を出していた。{heroine_name}は、壁の角のほうへ、ちらりと耳を向けた。
-# speaker: enemy
+# speaker: eg_hatem
 ……人柄までは、記録がありません
 # speaker: heroine
 # term: eg_term_djoser
@@ -365,7 +353,7 @@ Tシャツの男の後ろから、娘らしい女の子が顔を出していた�
 ねえ、あっちの小さい建物、なんで、開かないドアばっかりなの？
 # speaker: narrator
 女の子が指さしたのは、ピラミッドの東の中庭だった。小さな礼拝堂が並び、どの壁にも扉が彫ってあるのに、入る口が一つもない。
-# speaker: enemy
+# speaker: eg_hatem
 あれは、まず前提として、古王国の王権というものの——
 # speaker: narrator
 # se: old_bell
@@ -387,7 +375,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
 { quiz_correct:
     # speaker: heroine
     生きてる人のための建物じゃないんだって。王さまが死んだあとも、ずっと、若返りのお祭りをするための……舞台のセット！
-    # speaker: enemy
+    # speaker: eg_hatem
     ……セット。……まあ、セット
     # speaker: heroine
     # emotion: serious
@@ -399,7 +387,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
     ……ちがうと思う
     # speaker: narrator
     壁の角の陰から、今度は、ささやきとは言えない声がした。
-    # speaker: enemy
+    # speaker: eg_hatem
     見せかけの建物です！　死んだ王が、あの世でも祭りをするための！
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
@@ -412,7 +400,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
 団体の目が、いっせいに壁の角へ向いた。
 # speaker: narrator
 誰かが角をのぞきこみ、誰かがそれに続いた。十人が、ぞろぞろと周壁の前へ回りこむ。斜めの光の、ちょうど真ん中に。
-# speaker: enemy
+# speaker: eg_hatem
 ……影
 # speaker: heroine
 # reaction: heroine,surprised_big,sweat
@@ -458,7 +446,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 それって……「ちゃんと掃除しないと、たたります」？
 # speaker: heroine
 掃除当番への、張り紙みたいなものかな
-# speaker: enemy
+# speaker: eg_hatem
 そこまでは、言ってません
 # speaker: narrator
 # pause: 600
@@ -467,13 +455,13 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 掃除当番！　掃除当番の呪い！
 # speaker: narrator
 女の子が、跳びはねながら繰り返した。笑い声を聞きつけて、隣の団体まで、こちらへ流れてくる。
-# speaker: enemy
+# speaker: eg_hatem
 ……らしい、です。そう考えられている、です。解釈です
 # speaker: narrator
 誰も聞いていなかった。Tシャツの男は周壁の前で、ほうきで掃く真似をしながら、仲間に写真を撮らせている。
 # speaker: narrator
 ハーテムは画板を膝に伏せて、空を見上げた。
-# speaker: enemy
+# speaker: eg_hatem
 わたしが三年かけて調べた話を、あなたは一行で、わたしより面白くした
 # speaker: narrator
 # se: whistle
@@ -484,7 +472,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 二人で分けな。……俺がここへ来たのは、あの映画のせいなんだ。軽いだろ？
 # speaker: narrator
 男は笑って手を振り、団体の後ろについていった。
-# speaker: enemy
+# speaker: eg_hatem
 ……軽い
 { cond("flag eg_letter_read_1"):
     { cond("episode eg_cairo_finale"):
@@ -514,25 +502,25 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: narrator
 ハーテムは答えなかった。画板の上の、途中で止まった線を見ていた。
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_hatem
     伝言は、三つとも届きました。……途中で、だいぶ形が変わったけど
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_hatem
     三つのうち二つは、届いた。一つは、わたしが叫ぶはめになった
 - else:
-    # speaker: enemy
+    # speaker: eg_hatem
     伝言より、わたしの叫び声のほうが多かった
 }
 # speaker: narrator
 周壁の彫りの影は、もう浅くなっていた。扉の縁が、平らな石に戻っていく。
-# speaker: enemy
+# speaker: eg_hatem
 # reaction: enemy,sigh
 ……間に合わなかった。明日、もう一度来ます
 # speaker: heroine
 # emotion: worried
 ……光、なくなっちゃった
-# speaker: enemy
+# speaker: eg_hatem
 ええ。いちばんいい所で
 # speaker: narrator
 {heroine_name}の手の中には、折りたたんだお札が残っていた。
@@ -569,7 +557,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     # give: eg_cairo_taameya eg_hatem
     # speaker: narrator
     ハーテムが包みを開けると、揚げた豆の匂いがした。彼の手が止まる。
-    # speaker: enemy
+    # speaker: eg_hatem
     # reaction: enemy,surprised
     # local_word: eg_cairo_word_taameya
     ……ターメイヤ。いいんですか
@@ -578,7 +566,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     タクシーの運転手さんの、おすそわけの、おすそわけです。……光のおわびも、少し
     # speaker: narrator
     ハーテムは乾いたパンをポケットに戻し、画板を膝にのせたまま、ひと口で半分を食べた。
-    # speaker: enemy
+    # speaker: eg_hatem
     おわびとしては、足りません。……昼ごはんとしては、足ります
 * [包みのことは言わずにおく # option: keep_taameya]
     # speaker: narrator
@@ -586,16 +574,16 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 - -> horemheb
 
 = horemheb
-# speaker: enemy
+# speaker: eg_hatem
 ……帰る前に、一つだけ。さっきの客には、言わなかった話です
 # speaker: heroine
 # reaction: heroine,surprised,question
 わたしだけの案内？
-# speaker: enemy
+# speaker: eg_hatem
 伝言係の、取り分です
-# speaker: enemy
+# speaker: eg_hatem
 このサッカラには、王になった将軍の墓もあるんです。将軍のうちに、ここに立派な墓を造った
-# speaker: enemy
+# speaker: eg_hatem
 ところが本当に王になったので、王家の谷に、王にふさわしい墓を造り直した。ここの墓は、使われなかった
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
@@ -605,12 +593,12 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     # speaker: heroine
     王家の谷って、ルクソールの？　夜行列車で行ける、あの谷
 }
-# speaker: enemy
+# speaker: eg_hatem
 # term: eg_term_horemheb
 ホルエムヘブ。名前を、覚えておいてください。ここに、空いた墓を残していった人です
 # speaker: narrator
 ハーテムは画板を抱えて、壁の前に寝そべり直した。それから、首だけをこちらへ向けた。
-# speaker: enemy
+# speaker: eg_hatem
 明日は、もう一度来ます。……あなたは、来ないでください
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -618,12 +606,12 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: heroine
 # emotion: teasing
 じゃあ、明後日なら？
-# speaker: enemy
+# speaker: eg_hatem
 明後日は、雨です
 # speaker: heroine
 # reaction: heroine,surprised,question
 サッカラに？
-# speaker: enemy
+# speaker: eg_hatem
 ……降るかもしれない
 -> END
 

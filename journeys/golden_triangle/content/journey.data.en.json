@@ -1129,21 +1129,9 @@
         }
       ],
       "battleCharacters": {
-        "gt_delhi_main_red_fort_battle": "gt_nidhi",
         "gt_delhi_finale_battle": "gt_aman",
         "gt_jaipur_finale_battle": "gt_kamla",
-        "gt_delhi_main_qutb_minar_battle": "gt_ramkishan",
-        "gt_delhi_main_humayun_tomb_battle": "gt_suresh",
-        "gt_delhi_main_jama_masjid_battle": "gt_hamid",
-        "gt_agra_main_taj_mahal_battle": "gt_nikhil",
-        "gt_agra_main_agra_fort_battle": "gt_duggal",
-        "gt_agra_main_itimad_tomb_battle": "gt_vimla",
-        "gt_agra_main_fatehpur_sikri_battle": "gt_mukesh",
-        "gt_agra_finale_battle": "gt_anwar",
-        "gt_jaipur_main_amber_fort_battle": "gt_saleem",
-        "gt_jaipur_main_hawa_mahal_battle": "gt_gaura",
-        "gt_jaipur_main_city_palace_battle": "gt_sushma",
-        "gt_jaipur_main_jantar_mantar_battle": "gt_divya"
+        "gt_agra_finale_battle": "gt_anwar"
       }
     },
     "presentation/ambience.json": {

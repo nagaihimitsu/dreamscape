@@ -61,7 +61,7 @@ export function validateTravelContent(
         throw new Error(`Missing usable directed route: ${place.id}/${destination.id}`);
     }
   }
-  const mainIds = new Set([...journey.episodes.map((episode) => episode.id), ...journey.storyBattles.map((battle) => battle.battleId)]);
+  const mainIds = new Set(journey.episodes.map((episode) => episode.id));
   const datesById = new Map(dates.map((date) => [date.id, date]));
   const eventIds = new Set(travel.events.map((event) => event.id));
   for (const id of [...mainIds, ...datesById.keys()]) {

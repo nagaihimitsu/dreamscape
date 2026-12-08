@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, journeyConfig, landmarks, scenes, tours } from "../../../src/content";
+import { battles, dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
 import { insertedScenes } from "../../../src/domain/scene";
 import { getJourney, journeys } from "../../../src/content/journeys";
 import { isTourOnlyPlace } from "../../../src/content/travel-schemas";
-import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
+import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
 import { journeyBalance } from "../../../scripts/journey-balance";
 import { balanceInputs } from "../../../scripts/journey-balance-input";
 
@@ -14,7 +14,7 @@ import { balanceInputs } from "../../../scripts/journey-balance-input";
 
 const journey = getJourney("golden_triangle")!;
 const content: ProgressionContent = {
-  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   travel: journey.cities.map((city) => {
     const { travel, travelSettings } = getCityContent(city.id);
@@ -22,7 +22,7 @@ const content: ProgressionContent = {
       tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) };
   }),
   tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, storyBattles: journeyConfig.storyBattles, battles }),
+  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
 };
 
 describe("Golden Triangle budget", () => {

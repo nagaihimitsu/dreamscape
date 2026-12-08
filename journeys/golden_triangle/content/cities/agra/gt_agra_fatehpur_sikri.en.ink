@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Fatehpur Sikri
 description: A red stone city left on a ridge. On the stone steps of the huge gate, a man who read the inscription has collapsed.
 image_asset: gt_img_agra_fatehpur_sikri
-battle: gt_agra_main_fatehpur_sikri_battle
+scene: gt_agra_main_fatehpur_sikri_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_agra_main_fatehpur_sikri
 kind: episode
 landmark: agra_fatehpur_sikri
-battle: gt_agra_main_fatehpur_sikri_battle
 title: A House on the Bridge
 description: A builder collapses after reading the inscription on the great gate, and pushes you to decide his life for him.
 clear_title: The One Who Didn't Decide
@@ -68,21 +67,11 @@ A man sat on the same step. He held his phone up to the writing, and his shoulde
 ...Is that man okay?
 -> END
 
-::: battle gt_agra_main_fatehpur_sikri_battle
-title: A House on the Bridge
-description: A builder who read the inscription on the great gate of Fatehpur Sikri has fallen onto the stone steps. At four in the afternoon, a mixer truck will come to pour the roof of his house.
-landmark: agra_fatehpur_sikri
-enemy_name: Mukesh
-enemy_title: Builder who can't build only his own house
-enemy_description: He has built other people's houses for thirty years. For three years, he has been building his own house, to live with his son and his wife. He wants to leave decisions to others only at his own site.
-quiz: gt_agra_main_fatehpur_sikri_quiz
-background: gt_bg_agra_fatehpur_sikri
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
-# scene: battle
+# scene
+# title: A House on the Bridge
+# person: gt_agra_fatehpur_man
 # background: gt_bg_agra_fatehpur_sikri
 # speaker: narrator
 # photo: gt_album_a052 # photo_caption: Right under the arch, a band of letters
@@ -100,7 +89,7 @@ Do not build a house... he says.
 # voice: gt_agra_main_fatehpur_sikri_001
 A-are you all right?
 # speaker: enemy
-# cutin: name
+# introduce: gt_agra_fatehpur_man
 # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_002
 Do I look all right? I'm Mukesh. I'm a builder. I've built other people's houses for thirty years, and for three years now I've been building my own.
 # speaker: narrator
@@ -298,11 +287,11 @@ When my son comes home, we'll drink tea there together.
 # speaker: narrator
 After the call, he stood up and brushed the dust off his trousers.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_021
     You read everything correctly. And still you didn't decide for me. ...I'd trust the key of my house to a person like that.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_022
     Two right answers. One, like this gate, I couldn't read either. So we're even.

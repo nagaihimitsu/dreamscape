@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: アンベール城
 description: 丘に沿って城壁が続く城。中庭の隅で、若い画家が極細の筆で城を描いている。
 image_asset: gt_img_jaipur_amber_fort
-battle: gt_jaipur_main_amber_fort_battle
+scene: gt_jaipur_main_amber_fort_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_amber_fort
 kind: episode
 landmark: jaipur_amber_fort
-battle: gt_jaipur_main_amber_fort_battle
 title: 写された絵
 description: アンベール城で買った絵と同じ印刷が、隣の店に並んでいた。
 clear_title: 裏に書かれた名前
@@ -68,25 +67,15 @@ clear_description: 写したのは土産物屋の方だった。人前で疑っ�
 包みを大事そうに鞄にしまい、二人は門の方へ歩き出した。門の脇には、大きな土産物屋が口を開けている。
 -> END
 
-::: battle gt_jaipur_main_amber_fort_battle
-title: 写された絵
-description: アンベール城で買った細密画と同じ絵が、隣の土産物屋に三十枚並んでいた。疑いを向けた先の画家は、二枚を並べて見ろと言った。
-landmark: jaipur_amber_fort
-enemy_name: サリーム
-enemy_title: 中庭で八年描き続ける画家
-enemy_description: アンベール城の中庭に露店を出す細密画家。描く前に、その場所に何日も座る。説明書きは付けない。付けるなら、正しいことを書く。
-quiz: gt_jaipur_main_amber_fort_quiz
-background: gt_bg_jaipur_amber_fort
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
 === gt_jaipur_main_amber_fort_battle ===
-# scene: battle
+# scene
+# title: 写された絵
 # on_done: item gt_jaipur_salim_miniature
 # on_done: money -900
 # on_done: money -300
+# person: gt_saleem
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature
@@ -108,7 +97,7 @@ portrait: abstract
 # speaker: narrator
 周りの露店の店主たちが、ちらりとこちらを見た。画家の筆が、止まった。
 # speaker: enemy
-# cutin: name
+# introduce: gt_saleem
 # voice: gt_jaipur_main_amber_fort_battle_saleem_001
 ……サリームだ。この中庭で、八年描いている
 # speaker: narrator
@@ -273,11 +262,11 @@ wrong: 城を築かせたのはマーン・シング1世で、1592年のこと�
 # speaker: narrator
 {heroine_name}が露店へ戻ると、サリームは筆を止めて、こちらを見ていた。
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_amber_fort_battle_saleem_013
     全部、見分けた。……画家の目だな。疑ったのも、見る目があったからだ。向きを間違えただけで
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_amber_fort_battle_saleem_014
     二つは見分けた。残りの一つは、おれが言った。それでいい。見ようとしたことの方が大事だ

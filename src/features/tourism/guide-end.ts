@@ -1,11 +1,11 @@
 import { t } from "../../i18n";
 import { landmarkParts, type VisitPart } from "../../content/tourism-schemas";
 
-type GuidedLandmark = { guideStoryId?: string; observation?: boolean; order?: readonly VisitPart[] };
+type GuidedLandmark = { guideStoryId?: string; sceneId?: string; observation?: boolean; order?: readonly VisitPart[] };
 
 /**
  * The part of the visit that follows a sightseeing guide: the next main part after the guide in the landmark's order (its
- * observation, or its quiz where it has none or its order puts the quiz next), and the observation for a guide read again
+ * observation, or its scene (its quiz) where it has none or its order puts the scene next), and the observation for a guide read again
  * from there. None when the guide is the visit's last part.
  */
 function partAfterGuide(landmark: GuidedLandmark, replay: boolean): VisitPart | undefined {
@@ -21,5 +21,5 @@ function partAfterGuide(landmark: GuidedLandmark, replay: boolean): VisitPart | 
  */
 export function guideEndLabel(landmark: GuidedLandmark, replay: boolean): string {
   const next = partAfterGuide(landmark, replay);
-  return next === "observe" ? t("観察を始める") : next === "battle" ? t("クイズへ進む") : t("次へ");
+  return next === "observe" ? t("観察を始める") : next === "scene" ? t("クイズへ進む") : t("次へ");
 }

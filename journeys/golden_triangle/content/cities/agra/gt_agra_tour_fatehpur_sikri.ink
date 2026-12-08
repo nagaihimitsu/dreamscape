@@ -20,7 +20,7 @@ INCLUDE modules.ink
 //   → back の車の中：web は gt_agra_tour_back_shared（同じ向きの寝顔）、ほかは gt_agra_tour_back_awake（眠ったふり）
 //   → back の後（+1）gt_agra_tour_home（共通。宿）。
 // 本筋より前の場面では、観光案内とバトルの中身（町が丸ごとあること・尾根の上の眺め・門の碑文・聖者と跡継ぎ・皇帝が町を出たこと）を先に言わない。
-// 本筋のバトル（ムケーシュ）にふれる文は cond("battle gt_agra_main_fatehpur_sikri_battle") の中だけに書く。
+// 本筋のバトル（ムケーシュ）にふれる文は cond("done gt_agra_main_fatehpur_sikri_battle") の中だけに書く。
 // 文の中に時刻と金額は書かない。運転手のヴィノードはガイドではない（中の説明をしない）。
 // 土地の事実を言う場面は scenes/catalog.json に出典を書く（gt_agra_tour_morning・gt_agra_tour_out_leg・gt_agra_tour_out_shared・gt_agra_tour_arrive・gt_agra_tour_guide_gate・
 //   gt_agra_tour_guide_palace・gt_agra_tour_shared_sandals・gt_agra_tour_back_leg）。ほかは # sources: none。
@@ -608,7 +608,7 @@ HORN OK PLEASE。
 # speaker: gt_rukhsana
 # voice: gt_agra_tour_guide_palace_rukhsana_001
 おかえりなさい。最初の眺めは、お二人のものでした。……ここからは、わたしの番
-{ cond("battle gt_agra_main_fatehpur_sikri_battle"):
+{ cond("done gt_agra_main_fatehpur_sikri_battle"):
     # speaker: heroine
     # voice: gt_agra_tour_guide_palace_001
     町のことより先に、石段で会った人のことを、話したくなっちゃいます。自分の家を建てている人で
@@ -1092,7 +1092,7 @@ HORN OK PLEASE。
 # photo: gt_album_a061 # photo_caption: 屋上から突き出た鉄の棒
 # term: gt_term_rebar_roof
 道沿いの家の屋上から、鉄の棒が何本も突き出していた。どの家も、まだ上に何かを建てるつもりのように見える。
-{ cond("battle gt_agra_main_fatehpur_sikri_battle"):
+{ cond("done gt_agra_main_fatehpur_sikri_battle"):
     # speaker: heroine
     # voice: gt_agra_tour_back_leg_001
     ムケーシュさんの家、今日、屋根ができるんだよね。二階の奥に、本を読む部屋のある家

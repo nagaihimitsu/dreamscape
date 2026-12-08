@@ -29,6 +29,8 @@ import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "../persistence";
 
 // The first episode of the reference journey (Milan; catalogs follow the title's order, which puts India first).
 const episode = episodes.find((item) => item.cityId === "milano")!;
+// Milan's finale battle (a landmark's quiz is its scene, docs/17 stage 2c-2; the finale keeps its battle until stage 2c-3).
+const finaleBattleId = episodes.find((item) => item.cityId === "milano" && item.kind === "city_finale")!.battleId!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);
@@ -97,8 +99,8 @@ describe("integrated tourism, battle, and free time", () => {
     let state = startEpisode(createGame());
     state = finishBattle(startTourismBattle(state, state.revision), 0);
     expect(state.completedGuideIds).toEqual([]);
-    state = finishBattle(startBattle(state, episode.battleId), 2);
-    state = finishBattle(startBattle(state, episode.battleId), 3);
+    state = finishBattle(startBattle(state, finaleBattleId), 2);
+    state = finishBattle(startBattle(state, finaleBattleId), 3);
     expect(state.battleRecords[0]).toMatchObject({
       attempts: 3,
       firstScore: 0,
@@ -140,7 +142,7 @@ describe("integrated tourism, battle, and free time", () => {
     expect(state.playedDateIds).not.toContain("milano_invitation_01");
     expect(state.playedDateIds).not.toContain("milano_night_01");
     const ended = state;
-    state = finishBattle(startBattle(state, episode.battleId), 2);
+    state = finishBattle(startBattle(state, finaleBattleId), 2);
     expect(state.endingReached).toBe(true);
     expect(state.affection).toBe(ended.affection);
     expect(state.trust).toBe(ended.trust);
@@ -162,7 +164,7 @@ class MemoryStorage implements StorageLike {
 }
 
 it("retries a failed final save without dropping or duplicating the first record", () => {
-  let state = startBattle(createGame(), episode.battleId);
+  let state = startBattle(createGame(), finaleBattleId);
   for (let n = 0; n < 100; n++) {
     const active = state.activeBattle!;
     if (

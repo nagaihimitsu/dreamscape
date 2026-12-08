@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: ジャーマー・マスジド
 description: 長い階段の上の大モスク。階段を下りた路地から、香油の匂いが流れてくる。
 image_asset: gt_img_delhi_jama_masjid
-battle: gt_delhi_main_jama_masjid_battle
+scene: gt_delhi_main_jama_masjid_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_delhi_main_jama_masjid
 kind: episode
 landmark: delhi_jama_masjid
-battle: gt_delhi_main_jama_masjid_battle
 title: 雨の匂い一瓶
 description: ジャーマー・マスジドの下の路地で、香油屋の存続を懸けた賭けの客にされる。
 clear_title: 賭けではなく、欲しいから
@@ -74,24 +73,14 @@ clear_description: 雨の匂いの小瓶を、定価で買った。店の行方�
 ちょっとだけ寄ってもいい？　ごはんの代わりに、匂いだけでも
 -> END
 
-::: battle gt_delhi_main_jama_masjid_battle
-title: 雨の匂い一瓶
-description: ジャーマー・マスジドの下の路地で、香油屋の店の存続を懸けた賭けの「客」にされる。同情で買うなら、出ていけと言われて。
-landmark: delhi_jama_masjid
-enemy_name: ハミード
-enemy_title: 六十年、路地で香りを売る老人
-enemy_description: モスクの足もとでアタル（香油）を売り続けてきた。値引きは同情だと言って、一ルピーもまけない。隣の若者が、なぜ店を買いたがるのかは知らない。
-quiz: gt_delhi_main_jama_masjid_quiz
-background: gt_bg_delhi_jama_masjid
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
 === gt_delhi_main_jama_masjid_battle ===
-# scene: battle
+# scene
+# title: 雨の匂い一瓶
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
+# person: gt_delhi_jama_old_man
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 モスクの長い階段を下りきった先、人ひとりがやっと通れる路地で、{heroine_name}の足が止まった。
@@ -105,7 +94,7 @@ portrait: abstract
 # speaker: narrator
 白い髭の老人が、ガラス棒を瓶に浸し、{heroine_name}の手首にひと筋つけた。
 # speaker: enemy
-# cutin: name
+# introduce: gt_delhi_jama_old_man
 # voice: gt_delhi_main_jama_masjid_battle_hamid_002
 ハミードだ。この路地で六十年、香油を売っている
 # speaker: heroine
@@ -333,11 +322,11 @@ wrong: 告げられるのは、その日の断食を終える時刻です。断�
 # speaker: narrator
 怒っている。けれど、帳面を閉じる手は、さっきより少しだけ遅かった。
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_delhi_main_jama_masjid_battle_hamid_019
     あんたは、香りより先に、この町の話を覚えた。そういう客は、香りを長く持たせる
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_delhi_main_jama_masjid_battle_hamid_020
     町の話を二つ覚えて帰る客は、上等だ。三つ目は、次に来たときでいい

@@ -25,7 +25,7 @@ INCLUDE modules.ink
 name: イブン・トゥールーン・モスク
 description: らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。
 image_asset: eg_img_cairo_ibn_tulun
-battle: eg_cairo_special_c_ibn_tulun
+scene: eg_cairo_special_c_ibn_tulun
 clues: eg_obs_cairo_ibn_tulun_spiral eg_clue_cairo_ibn_tulun_ark_hill eg_clue_cairo_ibn_tulun_flood_well eg_clue_cairo_ibn_tulun_samarra eg_clue_cairo_ibn_tulun_cretan_house
 :::
 
@@ -107,27 +107,8 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 冗談。でも、どうしてこういう形にしたんだろう。気になる
 -> END
 
-::: story_battle eg_cairo_special_c_ibn_tulun
-title: 井戸に映らなかった顔
-description: らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。
-action_label: イブン・トゥールーンへ行く
-:::
-
-::: battle eg_cairo_special_c_ibn_tulun
-title: 井戸に映らなかった顔
-description: らせんの塔の下で、ラナが空港の出発の案内をにらんでいる。隣の家の井戸をのぞいても、何も映らなかったという。
-landmark: cairo_ibn_tulun
-enemy_name: ラナ
-enemy_title: 見送りに行けない人
-enemy_description: 結論を急ぐ早口。今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまい、それきり口をきいていない。
-quiz: eg_cairo_special_c_ibn_tulun_quiz
-format: C
-background: eg_bg_cairo_ibn_tulun
-portrait: abstract
-:::
-
 // ───── 推理クイズC（証拠連結）。
-// 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。progression/journey.json の storyBattles に登録。
+// 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問の順で始まる）。
 // 第1問・第2問はモスクの塔の下、第2問の後に隣の家（ガイヤー・アンダーソン博物館）の中庭の井戸へ移って、主張と資料と第3問。
 // 5回目の書き直し（2026-11-30）：婚約（インド編アーグラと重なる）も、動画（インド編デリーの階段井戸と重なる）もやめた。
 // - ラナ（26）の賭け金【仮定】：子どものころからの友だちモナが、今夜の飛行機でシドニーへ働きに出る。先週、「行くの？」と聞かれて、
@@ -142,32 +123,34 @@ portrait: abstract
 //   「自分で決める」で締めない。電話の早口の言い直しと、「どっちでもよくない！」の締めで笑いを残す。
 // 終わりの選択肢で、フラグ eg_cairo_rana_called を立てる（SNS の下書きが読む。意味は「ラナが、発つ前の友だちに電話をかけた」）。
 === eg_cairo_special_c_ibn_tulun ===
-# scene: battle
+# scene
+# title: 井戸に映らなかった顔
 # when: episodes cairo >= 2
+# person: eg_rana
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
 塔の足もとの日陰に、携帯の画面をにらんでいる女性がいた。
 # speaker: narrator
 画面には、空港の出発の案内が開いている。指で閉じて、また開く。それを三回、くり返した。
-# speaker: enemy
-# cutin: name
+# speaker: eg_rana
+# introduce: eg_rana
 ……ねえ。あなたたち、隣の家の井戸、のぞいた？
 # speaker: heroine
 # reaction: heroine,surprised,question
 井戸、ですか？　まだです
-# speaker: enemy
+# speaker: eg_rana
 のぞかなくていい。わたしは、さっきのぞいた。何も映らなかった。水だけ
-# speaker: enemy
+# speaker: eg_rana
 ラナです。……ごめんなさい、いきなり。誰かに言いたかったの。知らない人のほうが、言いやすい
-# speaker: enemy
+# speaker: eg_rana
 あれは、恋人がのぞくと、恋しい人の顔が映るっていう井戸。わたしは恋人じゃないから、映らなくて当然よね
-# speaker: enemy
+# speaker: eg_rana
 で、塔の話と井戸の話、どっちから聞きたい？　この辺の話なら、子どものころから聞かされてるの
 # speaker: heroine
 えっと……どっちでも
 # speaker: narrator
 ラナの眉が、ほんの少しだけ動いた。けれど何も言わずに、塔を見上げた。
-# speaker: enemy
+# speaker: eg_rana
 じゃあ、塔。階段が外にあるでしょう。遠足のたびに聞かされた話があるの。当ててみて
 
 ::: quiz eg_cairo_ibn_tulun_parchment
@@ -184,16 +167,16 @@ wrong: 言い伝えで語られるのは、設計の読み違いや地震では�
 
 # background: eg_bg_cairo_ibn_tulun
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rana
     当たり。照れ隠しの言い訳が、そのまま塔になったの。えらい人も、言い訳が下手よね
 - else:
-    # speaker: enemy
+    # speaker: eg_rana
     答えは、照れ隠し。指に羊皮紙を巻いてて、何してるのって聞かれたのよ
 }
 # speaker: heroine
 # emotion: happy
 ふふ。言い訳から、こんな大きな塔が
-# speaker: enemy
+# speaker: eg_rana
 ……まあ、言い伝えだけどね
 
 ::: quiz eg_cairo_ibn_tulun_samarra
@@ -210,25 +193,25 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 
 # background: eg_bg_cairo_ibn_tulun
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rana
     そう。遠くの都の塔をまねて、今のは後で建て直したもの。言い伝えより、ずっとつまらない
 - else:
-    # speaker: enemy
+    # speaker: eg_rana
     本当は、遠くの都の塔をまねたの。今のは後で建て直した塔。言い伝えより、ずっとつまらない
 }
-# speaker: enemy
+# speaker: eg_rana
 でも、つまらなくても、本当のほうがいい。わたしは、はっきりしてるほうが好き。……人には、はっきり言えないくせにね
 # speaker: narrator
 ラナの携帯が鳴った。画面を見て、出ないまま、鳴りやむのを待つ。
-# speaker: enemy
+# speaker: eg_rana
 ……友だち。モナ。今夜の飛行機で、シドニーへ行くの。向こうで働くって
-# speaker: enemy
+# speaker: eg_rana
 先週、「行くの？」って聞かれて、わたし、「行けば？　どっちでもいいでしょ」って言ったの
-# speaker: enemy
+# speaker: eg_rana
 ……あの子、黙って帰った。それきり
-# speaker: enemy
+# speaker: eg_rana
 見送りに行くか、決められない。だから、井戸に聞いたの。映ったら行こうって。……映るわけ、なかったのに
-# speaker: enemy
+# speaker: eg_rana
 井戸まで、一緒に来る？　来ない？
 # speaker: heroine
 わたしは、どっちでも
@@ -240,7 +223,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 中に入ると、急に涼しい。木の格子の窓に囲まれて、石を敷いた小さな中庭がある。
 # speaker: narrator
 その隅に、低い縁の井戸があった。
-# speaker: enemy
+# speaker: eg_rana
 ここ。……わたしが行かない理由を、ちゃんと言っておく
 -> eg_cairo_special_c_ibn_tulun_claim ->
 # speaker: heroine
@@ -252,7 +235,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 -> reasoning ->
 { evidence_result == "failure":
     # background: eg_bg_cairo_ibn_tulun
-    # speaker: enemy
+    # speaker: eg_rana
     それは塔の話。家の話。わたしが聞いてるのは、この井戸のこと
     # speaker: heroine
     # emotion: worried
@@ -262,13 +245,13 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
 ラナは二枚をひったくるように取って、井戸の縁に、ぱん、ぱん、と並べた。
-# speaker: enemy
+# speaker: eg_rana
 方舟は、この丘に着いた。……で、最後の洪水の水は、この井戸から引いていった
 # speaker: narrator
 読み上げながら、ラナの声が、だんだん遅くなった。井戸の中を、ちらりとのぞく。
-# speaker: enemy
+# speaker: eg_rana
 ……洪水のときに、もうあるじゃない、この井戸
-# speaker: enemy
+# speaker: eg_rana
 で？　それと恋人の顔と、何の関係があるの
 
 ::: quiz eg_cairo_ibn_tulun_well_legend
@@ -285,43 +268,43 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 
 # background: eg_bg_cairo_ibn_tulun
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_rana
     ……言い伝えの中で、この井戸は、世界の洪水が引いた所。恋人の顔の話は、そんな古い井戸について語られる話の一つ
-    # speaker: enemy
+    # speaker: eg_rana
     恋人のために掘った、なんて、どこにも言われてない。わたしが勝手に、そう決めてただけ
 - else:
-    # speaker: enemy
+    # speaker: eg_rana
     ……違う。言い伝えの中じゃ、この井戸は、洪水の最後の水が引いた所。恋人のために掘った井戸、なんて話は、どこにもない
-    # speaker: enemy
+    # speaker: eg_rana
     恋人の顔の話は、そんな古い井戸について語られる話の一つ。わたしが勝手に、作られた理由にしてた
 }
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_rana
     全問。……この家の、前の住人だったりする？
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_rana
     二つ。わたしより、よっぽどちゃんと見てる
 - else:
-    # speaker: enemy
+    # speaker: eg_rana
     ……ほとんど、わたしが答えちゃったじゃない。早口も、たまには役に立つのね
 }
-# speaker: enemy
+# speaker: eg_rana
 見せる井戸じゃなくて、水を流した井戸。……恋人の井戸だから、って言い訳、流されちゃった
 # speaker: narrator
 ラナは井戸の縁に手をついて、しばらく水面を見ていた。
-# speaker: enemy
+# speaker: eg_rana
 じゃあ、映らなかったのは、何でもないってこと。行かない理由にも、行く理由にもならない
-# speaker: enemy
+# speaker: eg_rana
 ……それはそれで、困るのよ
 # speaker: narrator
 ラナは顔を上げて、{heroine_name}を見た。
-# speaker: enemy
+# speaker: eg_rana
 あなた、さっきから二回言ったわね。どっちでも、って
 # speaker: heroine
 # emotion: surprised
 え……
-# speaker: enemy
+# speaker: eg_rana
 わたしがモナに言ったのと、同じ言葉。……言われたほうは、どっちでもよくないのよ。あの子の顔を見て、やっと分かった
 # speaker: narrator
 責める声ではなかった。自分に言っているような声だった。そのぶん、まっすぐ届いた。
@@ -341,29 +324,29 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ……わたしの顔でした。思ったより、困った顔
-# speaker: enemy
+# speaker: eg_rana
 自分の顔！
 # speaker: narrator
 ラナは噴き出した。中庭の格子窓に、笑い声が跳ね返った。笑いながら、携帯を取り出していた。
-# speaker: enemy
+# speaker: eg_rana
 ……わたしがのぞいても、たぶん、同じ顔が映るわね。困った顔
 # speaker: narrator
 画面を押す指は、今度は迷わなかった。呼び出しの音が、二回、三回。
-# speaker: enemy
+# speaker: eg_rana
 モナ？　……うん、わたし。今どこ。……搭乗口？　もう？
-# speaker: enemy
+# speaker: eg_rana
 待って、切らないで、二十秒でいいから。……あのね、先週の、あれ。どっちでもよくなかった。全然、よくなかった
-# speaker: enemy
+# speaker: eg_rana
 行かないでって意味じゃないの。行ってほしいの。でも、どっちでもよくないの
-# speaker: enemy
+# speaker: eg_rana
 ……分かる？　分からないわよね、わたしも今分かったんだから
 # speaker: narrator
 電話の向こうで、何か放送が鳴ったらしい。ラナは早口のまま、もう一度、頭から言い直した。三回目は、さすがに短かった。
-# speaker: enemy
+# speaker: eg_rana
 ……どっちでもよくない！　以上！
 # speaker: narrator
 電話が切れた。ラナは画面を見つめて、それから空を見上げた。返事は、たぶん、飛行機が着いてから。
-# speaker: enemy
+# speaker: eg_rana
 二十秒で、三回。……あの子、きっと笑ってる
 # speaker: narrator
 # leave: enemy
@@ -398,11 +381,11 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
 === eg_cairo_special_c_ibn_tulun_claim ===
 # background: eg_bg_cairo_ibn_tulun
-# speaker: enemy
+# speaker: eg_rana
 この井戸は、恋人どうしが顔を見るために作られたの。そういう井戸なのよ
-# speaker: enemy
+# speaker: eg_rana
 だから、恋人でもないわたしがのぞいても、何も映らない
-# speaker: enemy
+# speaker: eg_rana
 友だちのことなんて、井戸にも分からない。……行かない理由は、それで十分
 ->->
 
@@ -415,7 +398,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # title: らせんの塔と、井戸
 # at: visit cairo_ibn_tulun
 # priority: +1
-# when: battle eg_cairo_special_c_ibn_tulun
+# when: done eg_cairo_special_c_ibn_tulun
 # sources: none
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator

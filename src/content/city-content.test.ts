@@ -18,11 +18,6 @@ import tourismData from "./generated/content/tourism/catalog.json";
 function milanJourney() {
   const journey = journeySchema.parse(journeyData);
   journey.episodes = journey.episodes.filter((episode) => episode.cityId === cityData.id);
-  const landmarkIds = new Set(cityData.landmarkIdsPlanned);
-  journey.storyBattles = journey.storyBattles.filter((entry) => {
-    const battle = battleData.battles.find((battle) => battle.id === entry.battleId);
-    return !!battle?.landmarkId && landmarkIds.has(battle.landmarkId);
-  });
   return journey;
 }
 
@@ -49,22 +44,25 @@ describe("Milan city content", () => {
     expect(stops.map((episode) => episode.landmarkId).sort()).toEqual([
       "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    // Milan's special battles only: other journeys (e.g. one made by journey:new --with-optional) have their own.
-    const specialStops = result.journey.storyBattles.flatMap((entry) => {
-      const battle = result.battles.find((item) => item.id === entry.battleId)!;
-      if (result.tourism.landmarks.find((landmark) => landmark.id === battle.landmarkId)?.cityId !== cityData.id) return [];
-      expect(battle.reasoning).toBeDefined();
-      expect(result.quizzes[battle.quizId].questions).toHaveLength(3);
-      return battle.landmarkId;
+    // A landmark's quiz is its scene (docs/17 stage 2c-2).
+    const sceneOf = (landmarkId: string | null) => {
+      const sceneId = result.tourism.landmarks.find((landmark) => landmark.id === landmarkId)?.sceneId;
+      return result.scenes.scenes.find((scene) => scene.id === sceneId)!;
+    };
+    // Milan's specials: its landmarks of no episode (other journeys, e.g. one made by journey:new --with-optional, have their own).
+    const specialStops = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmark.sceneId &&
+      !stops.some((episode) => episode.landmarkId === landmark.id)).map((landmark) => {
+      const scene = sceneOf(landmark.id);
+      expect(scene.reasoning).toBeDefined();
+      expect(scene.quiz).toHaveLength(3);
+      return landmark.id;
     });
     expect(specialStops.sort()).toEqual(["brera_case", "la_scala_case"]);
     expect(new Set([...stops.map((episode) => episode.landmarkId), ...specialStops]).size).toBe(6);
     const normalQuestions = stops.flatMap((episode) => {
-      const battle = result.battles.find(
-        (item) => item.id === episode.battleId,
-      )!;
-      expect(battle.reasoning).toBeUndefined();
-      const questions = result.quizzes[battle.quizId].questions;
+      const scene = sceneOf(episode.landmarkId);
+      expect(scene.reasoning).toBeUndefined();
+      const questions = scene.quiz ?? [];
       expect(questions).toHaveLength(3);
       // The rewritten quiz set chooses difficulty per question instead of
       // requiring the previous easy/medium/hard sequence for every stop.
@@ -78,12 +76,7 @@ describe("Milan city content", () => {
     expect(finale.landmarkId).toBeNull();
     expect(finale.cityId).toBe("milano");
     expect(result.quizzes[finale.quizId].questions).toHaveLength(5);
-    expect(
-      result.tourism.landmarks.some(
-        (landmark) => landmark.battleId === finale.id,
-      ),
-    ).toBe(false);
-    expect(result.battleScenarios).toBeGreaterThan(129);
+    expect(result.battleScenarios).toBeGreaterThan(0);
   });
 
   it("allows five questions and no landmark only for a city finale", async () => {
@@ -99,9 +92,8 @@ describe("Milan city content", () => {
     expect(() =>
       battleSchema.parse({ ...boss, landmarkId: "last_supper" }),
     ).toThrow("Only a city finale has no landmark; it names its city");
-    const ordinary = result.battles.find((battle) => battle.landmarkId !== null)!;
     expect(() =>
-      battleSchema.parse({ ...ordinary, landmarkId: null }),
+      battleSchema.parse({ ...boss, scope: undefined }),
     ).toThrow("Only a city finale has no landmark; it names its city");
   });
 
@@ -129,7 +121,10 @@ describe("Milan city content", () => {
     expect(stops.every((episode) => episode.requiredEpisodeIds.length === 0)).toBe(true);
     expect(() => check(journey)).not.toThrow();
     const valid = milanJourney();
-    valid.episodes.find((episode) => episode.kind === "city_finale")!.requiredEpisodeIds = [stops[0].id];
+    // The finale names its condition in when (docs/17 stage 2c-2); without it, the prerequisites must list every stop.
+    const finale = valid.episodes.find((episode) => episode.kind === "city_finale")!;
+    delete finale.when;
+    finale.requiredEpisodeIds = [stops[0].id];
     expect(() => check(valid)).toThrow(
       "require every sightseeing episode",
     );

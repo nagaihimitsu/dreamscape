@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: 最後の晩餐
 description: 旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。
 image_asset: last_supper_photo
-battle: milano_last_supper_01
+scene: milano_last_supper_01
 clues: last_supper_perspective last_supper_apostle_groups last_supper_light last_supper_doorway last_supper_technique_card last_supper_real_windows last_supper_matthew
 :::
 
@@ -64,7 +64,6 @@ description: 美術館の解説では、マタイは腕をキリストのほう�
 ::: episode milano_last_supper_episode
 kind: episode
 landmark: last_supper
-battle: milano_last_supper_01
 title: 五本の指で話す人
 description: 旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。
 clear_title: 最後の晩餐編 クリア
@@ -89,34 +88,25 @@ clear_description: 三秒のままの録音をしまい、旧食堂を出る。
 声をかける前に、女性が首を振った。
 -> END
 
-::: battle milano_last_supper_01
-title: 五本の指で話す人
-description: 旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。
-landmark: last_supper
-enemy_name: イーダ
-enemy_title: 兄の声を預かった付き人
-enemy_description: 今日だけ兄の付き人を買って出た。兄妹の合図を、世間の常識のように使う。
-quiz: milano_main_last_supper_quiz
-background: milano_refectory
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_last_supper_01 ===
-# scene: battle
+# scene
+# title: 五本の指で話す人
+# person: milano_ida
 # background: milano_refectory
 # speaker: heroine
 お水、いりますか？
 # speaker: narrator
 男は片手を上げた。彼女がもう一歩寄ると、連れの女性が二人の間に入った。
-# speaker: enemy
-# cutin: name
+# speaker: milano_ida
+# introduce: milano_ida
 # reaction: heroine,surprised
 兄には声を休める約束があるの。夕方、小さな舞台が一本。聞き返されると、この人は絶対しゃべっちゃう
 # speaker: narrator
 兄は唇を結んだままうなずいた。
 # speaker: heroine
 あの手、助けてっていう意味かと……
-# speaker: enemy
+# speaker: milano_ida
 # reaction: heroine,shy
 それ、私に「あと五分」の手。子どもの頃、風呂から出ないときも同じ手だった
 
@@ -171,7 +161,7 @@ wrong: 配膳の指示や入室者への振り向きとは解説されていな�
 }
 # speaker: heroine
 同じ手でも、誰に向けたかで違うんですね
-# speaker: enemy
+# speaker: milano_ida
 うちの五分はたいてい七分。それは絵を見ても分かんないよ
 # speaker: narrator
 兄の肩が一度だけ上がった。声を出さずに笑って、時計を妹に返した。

@@ -117,18 +117,19 @@ export const landmarkSchema = z
     /** The landmark's guide (Ink); without it the visit has no guide (stage 2b, decision 26). */
     guideStoryId: storyAddressSchema.optional(),
     /**
-     * The landmark's quiz. Without it the landmark has none: one that keeps the clues of a scene's reasoning quiz (a scene with
-     * `# person:` and a quiz block, docs/17 stage 2c-1), or a visit of guide and observation alone.
+     * The landmark's scene (docs/17 stage 2c-2): a `# scene` without `# at:` the visit starts in its order, with the quiz of its
+     * episode or a special quiz (a map scene of the map event of its ID). Without it the landmark has none: one that keeps the
+     * clues of a scene's reasoning quiz, or a visit of guide and observation alone.
      */
-    battleId: id.optional(),
-    /** false: the visit has no observation (stage 2b). Without a guide either, the battle starts on arrival. */
+    sceneId: id.optional(),
+    /** false: the visit has no observation (stage 2b). Without a guide either, the scene starts on arrival. */
     observation: z.boolean().optional(),
     /**
      * The order of the visit's main parts (stage 3b, 3.9 (b)): each part the landmark has, once
-     * (`guide` with a guideStoryId, `observe` unless observation is false, and `battle`); content:build
-     * checks it. Without it: guide, observe, battle.
+     * (`guide` with a guideStoryId, `observe` unless observation is false, and `scene` with a sceneId); content:build
+     * checks it. Without it: guide, observe, scene.
      */
-    order: z.array(z.enum(["guide", "observe", "battle"])).min(1).optional(),
+    order: z.array(z.enum(["guide", "observe", "scene"])).min(1).optional(),
     clueIds: uniqueIds,
   })
   .strict();
@@ -144,26 +145,26 @@ export const tourismCatalogSchema = z
 
 /** Whether a visit of the landmark has an observation (it has unless `observation: false`). */
 export const hasObservation = (landmark: { observation?: boolean }) => landmark.observation !== false;
-export type VisitPart = "guide" | "observe" | "battle";
-type LandmarkParts = { guideStoryId?: string; battleId?: string; observation?: boolean; order?: readonly VisitPart[] };
-/** Whether the landmark has the part: the guide with a guideStoryId, the observation unless `observation: false`, the battle with a battleId. */
+export type VisitPart = "guide" | "observe" | "scene";
+type LandmarkParts = { guideStoryId?: string; sceneId?: string; observation?: boolean; order?: readonly VisitPart[] };
+/** Whether the landmark has the part: the guide with a guideStoryId, the observation unless `observation: false`, the scene with a sceneId. */
 const hasPart = (landmark: LandmarkParts, part: VisitPart) =>
-  part === "battle" ? !!landmark.battleId : part === "guide" ? !!landmark.guideStoryId : hasObservation(landmark);
-/** The main parts a visit of the landmark has, in its order (`order`, else guide, observe, battle). */
+  part === "scene" ? !!landmark.sceneId : part === "guide" ? !!landmark.guideStoryId : hasObservation(landmark);
+/** The main parts a visit of the landmark has, in its order (`order`, else guide, observe, scene). */
 export function landmarkParts(landmark: LandmarkParts): VisitPart[] {
   const has = (part: VisitPart) => hasPart(landmark, part);
-  return (landmark.order ?? ["guide", "observe", "battle"]).filter(has);
+  return (landmark.order ?? ["guide", "observe", "scene"]).filter(has);
 }
 /** The problem with a landmark's `order`, if any: a part it does not have, one it has left out, or one written twice (A2). */
 export function landmarkOrderError(landmark: LandmarkParts & { id: string }): string | undefined {
   if (!landmark.order) return undefined;
   const has = (part: VisitPart) => hasPart(landmark, part);
-  const parts: VisitPart[] = ["guide", "observe", "battle"];
+  const parts: VisitPart[] = ["guide", "observe", "scene"];
   const missing = parts.filter((part) => has(part) && !landmark.order!.includes(part));
   const extra = landmark.order.filter((part) => !has(part));
   const twice = landmark.order.filter((part, index) => landmark.order!.indexOf(part) !== index);
   if (!missing.length && !extra.length && !twice.length) return undefined;
-  return `The order of ${landmark.id} lists each part the landmark has once (guide with a guideStoryId, observe unless observation is false, battle with a battleId)` +
+  return `The order of ${landmark.id} lists each part the landmark has once (guide with a guideStoryId, observe unless observation is false, scene with a sceneId)` +
     `${missing.length ? `; missing: ${missing.join(", ")}` : ""}${extra.length ? `; not at this landmark: ${extra.join(", ")}` : ""}${twice.length ? `; twice: ${twice.join(", ")}` : ""}`;
 }
 

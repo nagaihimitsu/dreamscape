@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, journeyConfig, landmarks, scenes, tours } from "../../../src/content";
+import { battles, dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
 import { insertedScenes } from "../../../src/domain/scene";
 import { getJourney, journeys } from "../../../src/content/journeys";
 import { isTourOnlyPlace } from "../../../src/content/travel-schemas";
-import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
+import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
 
 // エジプト編's budget (a game value of the city data, 2026-11-29; the balance pass may change it) covers what both cities' finales
 // require at the least (each required main part at its cheapest fares and admission, the tour's Dahshur at its cheapest offer when it is among them), and the
@@ -13,7 +13,7 @@ import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type 
 
 const journey = getJourney("egypt")!;
 const content: ProgressionContent = {
-  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   roundTrips: [{ cityId: "cairo", roundTripCityId: "luxor" }],
   travel: journey.cities.map((city) => {
@@ -22,7 +22,7 @@ const content: ProgressionContent = {
       tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) };
   }),
   tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, storyBattles: journeyConfig.storyBattles, battles }),
+  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
 };
 
 /** The night seats for two, one way (the cheapest fare of eg_cairo_depart.ink and eg_luxor_depart.ink; research B3). */

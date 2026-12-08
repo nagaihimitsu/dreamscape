@@ -68,7 +68,7 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
 # speaker: gt_nasreen
 # voice: gt_jaipur_date_johari_bazaar_nasreen_016
 腕輪は、夫と義理の弟が、近くの職人の路地で、小さな炉に向かって作ってるの。売るのは、女の仕事
-{ cond("battle gt_delhi_main_red_fort_battle"):
+{ cond("done gt_delhi_main_red_fort_battle"):
     # speaker: narrator
     彼女の足が、店の前で止まった。棚に伸ばしかけた手が、途中で止まる。
     # speaker: heroine
@@ -179,7 +179,7 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
     }
 // 赤い城の回の後だけ出す選択肢。# requires: を満たさないと、選択肢は隠れる（灰色にならない。2026-11-09 に決まった仕組み）
 * [「赤い城で買えなかった分、今日は二人で選ぼう」 # option: red_fort_promise]
-    # requires: battle gt_delhi_main_red_fort_battle
+    # requires: done gt_delhi_main_red_fort_battle
     # profile: honest
     # memory: gt_jaipur_date_johari_bazaar_memory
     { romance_result == "negative":

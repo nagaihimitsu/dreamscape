@@ -80,6 +80,7 @@ name: 常連の女
 ::: person milano_ida
 name: イーダ
 description: 声を休める兄に付き添っていた妹。兄の身振りを読む係。
+title: 兄の声を預かった付き人
 :::
 
 ::: person milano_last_supper_brother

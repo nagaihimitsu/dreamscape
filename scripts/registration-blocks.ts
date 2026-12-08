@@ -8,9 +8,9 @@
 //   name: シタデルとムハンマド・アリー・モスク
 //   description: 丘の上の城塞と、オスマン朝風のモスク。
 //   image_asset: eg_img_cairo_citadel
-//   battle: eg_cairo_main_citadel_battle
+//   scene: eg_cairo_main_citadel_battle
 //   clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_gate
-//   order: guide battle observe
+//   order: guide scene observe
 //   :::
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
@@ -64,7 +64,7 @@ const f = (key: string, type: BlockFieldType, absent?: null | readonly []): Fiel
 export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
   {
     name: "landmark", catalog: "tourism/catalog.json", list: "landmarks", cityKey: "cityId", scene: { key: "guideStoryId", kind: "guide" },
-    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), t("guideStoryId"), t("battleId"), f("clueIds", "ids"),
+    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), t("guideStoryId"), t("sceneId"), f("clueIds", "ids"),
       f("order", "ids"), f("observation", "boolean")],
     dataKeys: ["nameEn", "observationImageAssetIds"],
   },
@@ -83,11 +83,6 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     name: "episode", catalog: "progression/journey.json", list: "episodes", cityKey: "cityId",
     fields: [t("kind"), t("cityId"), f("landmarkId", "text", null), f("requiredEpisodeIds", "ids", []), f("when", "when"),
       t("epilogueStoryId"), t("battleId"), t("titleJa"), t("descriptionJa"), t("clearTitleJa"), t("clearDescriptionJa")],
-    dataKeys: [],
-  },
-  {
-    name: "story_battle", catalog: "progression/journey.json", list: "storyBattles", idKey: "battleId",
-    fields: [f("requiredEpisodeIds", "ids", []), f("when", "when"), t("titleJa"), t("descriptionJa"), t("actionLabelJa")],
     dataKeys: [],
   },
   {

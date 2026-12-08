@@ -1,16 +1,16 @@
 /** In-memory fixtures used only by tests and the development-only Debug entry. */
 import {
   battleQuizzes, battles, cityContents, dateDestinations, dates,
-  episodes, journeyConfig, landmarks, tourismClues,
+  episodes, landmarks, scenes, tourismClues,
   type BattleDefinition, type LandmarkDefinition,
 } from "../content";
+import type { SceneEntry } from "../content/scene-schemas";
 import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { findDebugTemplate, type DebugTemplate, type DebugTemplateContent } from "./fixture-template";
 
 /** The runtime catalogs, as findDebugTemplate reads them. */
 function runtimeContent(): DebugTemplateContent {
-  return { journeys, cityContents, episodes, battles, landmarks, tourismClues, storyBattles: journeyConfig.storyBattles,
-    dates, dateDestinations };
+  return { journeys, cityContents, episodes, battles, landmarks, tourismClues, scenes, dates, dateDestinations };
 }
 
 /** The city the fictional test cities copy (see fixture-template.ts); throws a message for the person. */
@@ -31,8 +31,9 @@ export function debugTemplateDescription(): { text: string; note: string } {
 
 /**
  * Install a fictional city that copies the template city's roles: real
- * executable scripts and quizzes under IDs of its own (`<prefix>_episode`,
- * `<prefix>_special_b`, `<cityId>/guide`, …; prefix `test` for test_city).
+ * executable scripts and quizzes under IDs of its own (`<prefix>_episode`, its landmark's scene `<prefix>_battle`,
+ * `<prefix>_special_b` (a scene and its map event), `<cityId>/guide`, …; prefix `test` for test_city). A copied scene
+ * runs the template's knot.
  * Optional roles the template lacks are left out. The shared catalogs are
  * changed in place; the returned function restores them.
  */
@@ -63,8 +64,10 @@ export function installTestCity(options: {
   const sizes = {
     episodes: episodes.length, battles: battles.length, landmarks: landmarks.length,
     dates: dates.length, destinations: dateDestinations.length, clues: tourismClues.length,
-    specials: journeyConfig.storyBattles.length,
+    scenes: scenes.length,
   };
+  // The scene table is read-only for the game; only these fixtures add to it (and take their copies back).
+  const sceneTable = scenes as SceneEntry[];
   const clone = <T>(value: T): T => structuredClone(value);
   const addedQuizzes: string[] = [];
   /** A battle with its own quiz (question IDs prefixed) and story, at a landmark or (finale) of the city. */
@@ -82,10 +85,20 @@ export function installTestCity(options: {
     battles.push(battle);
     return battle;
   };
-  /** A landmark with its guide (a scene shares its knot: its fingerprint belongs to its address) and its own copies of its clues; returns the clue ID mapping. */
-  const copyLandmark = (source: LandmarkDefinition, landmarkId: string, battleId: string) => {
+  /** A landmark's quiz scene: the template's knot under its own ID, of this city, open from the start (its `# when:` and
+   * `then:` name the template's IDs); its reasoning reads the landmark's copied clues. */
+  const copyScene = (source: SceneEntry, sceneId: string, clueIds: ReadonlyMap<string, string>) => {
+    const { when: _when, then: _then, ...copied } = clone(source);
+    const reasoning = copied.reasoning && { ...copied.reasoning,
+      caseClueIds: copied.reasoning.caseClueIds.map((clueId) => clueIds.get(clueId)!),
+      correctClueIds: copied.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!) };
+    sceneTable.push({ ...copied, id: sceneId, cityId, ...(reasoning ? { reasoning } : {}) });
+  };
+  /** A landmark with its guide (a scene shares its knot: its fingerprint belongs to its address), its quiz scene and its
+   * own copies of its clues. */
+  const copyLandmark = (source: LandmarkDefinition, landmarkId: string, scene: SceneEntry, sceneId: string) => {
     const clueIds = new Map<string, string>();
-    const landmark = { ...clone(source), id: landmarkId, cityId, battleId,
+    const landmark = { ...clone(source), id: landmarkId, cityId, sceneId,
       clueIds: source.clueIds.map((clueId) => {
         const clue = clone(tourismClues.find((item) => item.id === clueId && item.landmarkId === source.id)!);
         const copyId = `${prefix}_${clueId}`;
@@ -94,7 +107,8 @@ export function installTestCity(options: {
         return copyId;
       }) };
     landmarks.push(landmark);
-    return { landmark, clueIds };
+    copyScene(scene, sceneId, clueIds);
+    return landmark;
   };
   // Required roles: a normal episode at its landmark and the city finale. A map condition (`when`)
   // names the template's own IDs, so the copies keep the current rule (requiredEpisodeIds) instead.
@@ -103,27 +117,19 @@ export function installTestCity(options: {
     return rest;
   };
   const normal = { ...withoutWhen(clone(template.normal.episode)), id: id("episode"), cityId, landmarkId: id("landmark"),
-    battleId: id("battle"), requiredEpisodeIds: [] };
+    requiredEpisodeIds: [] };
   const finale = { ...withoutWhen(clone(template.finale.episode)), id: id("finale"), cityId, battleId: id("final_battle"),
     epilogueStoryId: template.finale.episode.epilogueStoryId!, requiredEpisodeIds: [normal.id] };
   episodes.push(normal, finale);
-  copyBattle(template.normal.battle, normal.battleId, normal.landmarkId);
-  const { landmark: normalLandmark } = copyLandmark(template.normal.landmark, normal.landmarkId, normal.battleId);
+  const normalLandmark = copyLandmark(template.normal.landmark, normal.landmarkId, template.normal.scene, id("battle"));
 
-  // Optional roles: special battles B and C, each at a landmark of its own.
+  // Optional roles: reasoning quizzes B and C, each the scene of a landmark of its own and its map event (stage 2c-2).
   const specials = (["b", "c"] as const).flatMap((kind) => {
     const role = template[`special_${kind}`];
     if (!role) return [];
-    const battleId = id(`special_${kind}`);
-    const battle = copyBattle(role.battle, battleId, id(`special_${kind}_landmark`));
-    const { landmark, clueIds } = copyLandmark(role.landmark, battle.landmarkId!, battleId);
-    if (battle.reasoning) {
-      battle.reasoning.caseClueIds = battle.reasoning.caseClueIds.map((clueId) => clueIds.get(clueId)!);
-      battle.reasoning.correctClueIds = battle.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!);
-    }
-    const special = { ...withoutWhen(clone(role.storyBattle)), battleId, requiredEpisodeIds: [] };
-    journeyConfig.storyBattles.push(special);
-    return [{ special, landmark }];
+    const sceneId = id(`special_${kind}`);
+    const landmark = copyLandmark(role.landmark, id(`special_${kind}_landmark`), role.scene, sceneId);
+    return [{ sceneId, landmark }];
   });
   copyBattle(template.finale.battle, finale.battleId, null);
 
@@ -147,7 +153,7 @@ export function installTestCity(options: {
   }));
   const event = (eventId: string, category: "main" | "date") => ({ ...clone(template.normal.event), id: eventId, cityId,
     placeId: place.id, category, activityMinutes: 15 });
-  const events = [event(normal.id, "main"), ...specials.map((item) => event(item.special.battleId, "main")), event(finale.id, "main"),
+  const events = [event(normal.id, "main"), ...specials.map((item) => event(item.sceneId, "main")), event(finale.id, "main"),
     ...(date ? [event(date.id, "date")] : [])];
   const city = { ...clone(template.city.city), id: cityId, nextCityId: options.nextCityId, nameJa: options.nameJa ?? "試験都市",
     landmarkIdsPlanned: place.landmarkIds };
@@ -167,7 +173,7 @@ export function installTestCity(options: {
     else delete cityContents[cityId];
     episodes.splice(sizes.episodes); battles.splice(sizes.battles); landmarks.splice(sizes.landmarks);
     dates.splice(sizes.dates); dateDestinations.splice(sizes.destinations); tourismClues.splice(sizes.clues);
-    journeyConfig.storyBattles.splice(sizes.specials);
+    sceneTable.splice(sizes.scenes);
     for (const id of addedQuizzes) delete battleQuizzes[id];
   };
 }

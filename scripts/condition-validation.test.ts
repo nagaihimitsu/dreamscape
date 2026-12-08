@@ -38,8 +38,8 @@ describe("condition build checks", () => {
       // An item of an earlier city: its history is read later; held only in its own city.
       { item: { id: "alpha_key", is: "left_behind" } }, { item: { id: "alpha_key", is: "gifted" } }, { item: { id: "beta_coin", is: "held" } },
       { time: "night" }, { cityDay: { atLeast: 2 } },
-      // Stage 2a: a city's battle count, relationship values, money, the stage and the couple.
-      { battlesPlayed: { city: "alpha", atLeast: 1 } }, { relationship: { axis: "trust", atLeast: -1 } }, { money: { atLeast: 300 } },
+      // Stage 2a: relationship values, money, the stage and the couple.
+      { relationship: { axis: "trust", atLeast: -1 } }, { money: { atLeast: 300 } },
       { romanceStage: { atLeast: 2 } }, { couple: true },
     ] };
     expect(errorsOf(when)).toEqual([]);
@@ -58,7 +58,6 @@ describe("condition build checks", () => {
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
     [{ datePlayed: "missing" }, "Unknown date in a condition of date probe (when): missing"],
     [{ item: { id: "missing", is: "obtained" } }, "Unknown item in a condition of date probe (when): missing"],
-    [{ battlesPlayed: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
   ] as [Condition, string][])("refuses an unknown name: %j", (leaf, message) => {
     expect(errorsOf({ not: { any: [{ time: "day" }, leaf] } })).toEqual([message]);
   });
@@ -194,9 +193,9 @@ describe("condition build warnings", () => {
       message: "Condition never met where it is checked: date alpha_date (when) is read in alpha but needs episode beta_episode of the later city beta" }]);
     expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { not: { cityCompleted: "beta" } } }] })).toEqual([]);
     // A scene's cond("…") is read in the scene's city like the other conditions (stage 2a).
-    const scene = { label: "the scene encounters/alpha_talk", cityId: "alpha", conditions: [{ field: 'cond("battles beta >= 1")', condition: { battlesPlayed: { city: "beta", atLeast: 1 } } }] };
+    const scene = { label: "the scene encounters/alpha_talk", cityId: "alpha", conditions: [{ field: 'cond("episodes beta >= 1")', condition: { episodesCompleted: { city: "beta", atLeast: 1 } } }] };
     expect(conditionWarnings(content, [], [scene])).toEqual([{ kind: "never-offered", message: "Condition never met where it is checked: " +
-      'the scene encounters/alpha_talk (cond("battles beta >= 1")) is read in alpha but needs city beta of the later city beta' }]);
+      'the scene encounters/alpha_talk (cond("episodes beta >= 1")) is read in alpha but needs city beta of the later city beta' }]);
     expect(conditionErrors(content, [{ ...scene, conditions: [{ field: "cond", condition: { item: { id: "beta_coin", is: "held" } } }] }])).toEqual([
       "An item of another city is never held in a condition of the scene encounters/alpha_talk (cond): beta_coin belongs to beta, the condition is read in alpha"]);
   });

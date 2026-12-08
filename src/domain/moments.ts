@@ -61,7 +61,8 @@ const byFile = (left: SceneEntry, right: SceneEntry) => {
 };
 
 /** The schedule of a moment: the scenes before the main part, after a main part, and after the main group (IDs, in play order). */
-export type MomentSchedule = { before: string[]; after: string[]; afterPart: Partial<Record<AfterPart, string[]>> };
+/** (A visit's `after battle` scenes follow its landmark's scene: their part is `scene`; docs/17 stage 2c-2.) */
+export type MomentSchedule = { before: string[]; after: string[]; afterPart: Partial<Record<AfterPart | "scene", string[]>> };
 export function momentSchedule(moment: Moment): MomentSchedule {
   const own = scenesAt(moment);
   const sided = (sign: 1 | -1) => own.filter((scene) => typeof scene.priority === "number" && Math.sign(scene.priority) === sign)

@@ -1,15 +1,13 @@
 import { t } from "../i18n";
-import { applyDoneEffects } from "./scene-effects";
+import { applyDoneEffects, sceneById } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
   battles,
   cityContents,
   landmarks,
   episodes,
-  journeyConfig,
   scenes,
   type EpisodeDefinition,
-  type StoryBattle,
 } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import { openLandmarkVisit } from "./tourism";
@@ -21,9 +19,8 @@ import type { GameState, Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
 
 /**
- * Whether the episode shows on the map: its `when` when written (stage 2b), else the current
- * rule (every requiredEpisodeIds episode completed; a finale: every special battle of its city
- * played too). A completed episode stays unlocked.
+ * Whether the episode shows on the map: its `when` when written (stage 2b), else every requiredEpisodeIds episode completed.
+ * A completed episode stays unlocked.
  */
 export function isEpisodeUnlocked(
   state: GameState,
@@ -32,52 +29,28 @@ export function isEpisodeUnlocked(
   if (episode.cityId !== state.currentCityId) return false;
   if (state.completedEpisodeIds.includes(episode.id)) return true;
   if (episode.when) return meets(state, episode.when);
-  return episode.requiredEpisodeIds.every((id) => state.completedEpisodeIds.includes(id)) &&
-    (episode.kind !== "city_finale" || allStoryBattlesCompleted(state, episode.cityId));
+  return episode.requiredEpisodeIds.every((id) => state.completedEpisodeIds.includes(id));
 }
 
-/** The city finale is explicitly owned; normal and special battles inherit their landmark's city. */
+/** A landmark's scene (its sceneId; docs/17 stage 2c-2): the episode's quiz, or a special quiz the map starts. */
+export const landmarkScene = (landmarkId: string | null | undefined): string | undefined =>
+  landmarks.find((item) => item.id === landmarkId)?.sceneId;
+/**
+ * Whether the episode's own quiz is played: a finale's battle, or a landmark's episode's scene (its landmark's; docs/17 stage
+ * 2c-2) done.
+ */
+export function episodePlayed(state: GameState, episode: EpisodeDefinition): boolean {
+  if (episode.battleId) return battlePlayed(state, episode.battleId);
+  const sceneId = landmarkScene(episode.landmarkId);
+  return !!sceneId && state.doneSceneIds.includes(sceneId);
+}
+
+/** The city finale's battle is explicitly owned (a battle at a landmark inherits its landmark's city). */
 export function battleCityId(battleId: string): string | undefined {
   const battle = battles.find((item) => item.id === battleId);
   return battle?.landmarkId
     ? landmarks.find((item) => item.id === battle.landmarkId)?.cityId
     : battle?.cityId;
-}
-
-export function storyBattlesForCity(cityId: string): StoryBattle[] {
-  return journeyConfig.storyBattles.filter((battle) => battleCityId(battle.battleId) === cityId);
-}
-
-function allStoryBattlesCompleted(state: GameState, cityId: string): boolean {
-  return storyBattlesForCity(cityId).every((battle) => battlePlayed(state, battle.battleId));
-}
-
-/** Whether the special battle shows on the map: its `when` when written (stage 2b), else its requiredEpisodeIds completed. */
-export function isStoryBattleUnlocked(state: GameState, battleId: string): boolean {
-  if (battleCityId(battleId) !== state.currentCityId) return false;
-  const battle = journeyConfig.storyBattles.find((item) => item.battleId === battleId);
-  if (battle?.when) return meets(state, battle.when);
-  return !battle || battle.requiredEpisodeIds.every((id) => state.completedEpisodeIds.includes(id));
-}
-
-/** Eligible special battles can be visited independently in any order. */
-export function getAvailableStoryBattles(state: GameState): StoryBattle[] {
-  return storyBattlesForCity(state.currentCityId).filter((battle) =>
-    isStoryBattleUnlocked(state, battle.battleId) &&
-    !battlePlayed(state, battle.battleId),
-  );
-}
-
-/** Convenience for callers displaying a single recommendation. */
-export function getNextStoryBattle(state: GameState): StoryBattle | null {
-  return getAvailableStoryBattles(state)[0] ?? null;
-}
-
-/** Completed destinations remain revisitable for older saved games. */
-export function isEpisodeBlockedByStoryBattle(state: GameState, episode: EpisodeDefinition): boolean {
-  // A finale with `when` (stage 2b) reads only its condition.
-  return episode.kind === "city_finale" && !episode.when && !state.completedEpisodeIds.includes(episode.id) &&
-    !allStoryBattlesCompleted(state, episode.cityId);
 }
 
 export function getNextEpisode(state: GameState): EpisodeDefinition | null {
@@ -96,7 +69,10 @@ export function getCurrentEpisode(state: GameState): EpisodeDefinition {
         ? episode.id === state.activeEpilogue.episodeId
         : state.activeTourism
           ? episode.landmarkId === state.activeTourism.landmarkId
-          : state.activeBattle?.battleId === episode.battleId,
+          : state.activeBattle
+            ? state.activeBattle.battleId === episode.battleId
+            // A landmark's quiz scene (docs/17 stage 2c-2).
+            : !!state.activeScene && state.activeScene.sceneId === landmarkScene(episode.landmarkId),
     ) ??
     getNextEpisode(state) ??
     episodes.find((episode) => episode.cityId === state.currentCityId)!
@@ -114,16 +90,8 @@ export function getEpisodeAvailability(
   if (!isEpisodeUnlocked(state, episode))
     return {
       available: false,
-      reason:
-        episode.kind !== "city_finale"
-          ? t("先の観光エピソードを終えると出発できます。")
-          // Only cities with special battles have mid-journey battles to mention.
-          : storyBattlesForCity(episode.cityId).length
-            ? t("観光地と旅の途中のクイズを巡ると、このクイズへ進めます。")
-            : t("観光地を巡ると、このクイズへ進めます。"),
+      reason: episode.kind !== "city_finale" ? t("先の観光エピソードを終えると出発できます。") : t("観光地を巡ると、このクイズへ進めます。"),
     };
-  if (isEpisodeBlockedByStoryBattle(state, episode))
-    return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 /** A scene is open that an episode cannot start over. */
@@ -152,7 +120,7 @@ export function startEpisode(
     return state;
   const next = state.activeBattle ? { ...state, activeBattle: null } : state;
   const started = episode.kind === "city_finale"
-    ? (mapChecked ? startVisitBattle(next, episode.battleId, true) : startBattle(next, episode.battleId))
+    ? (mapChecked ? startVisitBattle(next, episode.battleId, true) : startBattle(next, episode.battleId!))
     : openLandmarkVisit(next, episode.landmarkId!, mapChecked);
   return started === next ? state : started;
 }
@@ -186,10 +154,23 @@ export function getBattleResultExits(state: GameState): { epilogue: boolean; lea
   const active = state.activeBattle;
   if (!active || active.phase !== "result" || state.activeTourism) return { epilogue: false, leave: false };
   const { battle } = getActiveBattleContent(active);
-  const epilogue = battle.scope === "city_finale" && battle.cityId === state.currentCityId && !getNextStoryBattle(state) &&
+  const epilogue = battle.scope === "city_finale" && battle.cityId === state.currentCityId && !specialSceneLeft(state) &&
     canReadCityEpilogue(state);
   const automatic = getJourneyForCity(state.currentCityId)?.cityTransition === "after_epilogue";
   return { epilogue, leave: !(automatic && epilogue) };
+}
+
+/**
+ * A special quiz of the city still to play (as the special battles were): a landmark's scene that is no episode's, the map
+ * starts (a map event of its ID), shows on the map now (its `# when:`) and is not done (docs/17 stage 2c-2).
+ */
+function specialSceneLeft(state: GameState): boolean {
+  const events = cityContents[state.currentCityId]?.travel.events ?? [];
+  return landmarks.some((landmark) => {
+    const scene = landmark.cityId === state.currentCityId && landmark.sceneId ? sceneById(landmark.sceneId) : undefined;
+    return !!scene && !episodes.some((episode) => episode.landmarkId === landmark.id) && events.some((event) => event.id === scene.id) &&
+      !state.doneSceneIds.includes(scene.id) && meets(state, scene.when);
+  });
 }
 
 /**
@@ -208,20 +189,18 @@ export function leaveBattleResult(state: GameState, expectedRevision: number, ne
 }
 
 /**
- * Records the episodes whose battle is finished; only a finale marks the whole city. completedEpisodeIds only grows at its
- * end, so it is the order the episodes were completed in.
+ * Records the episodes whose quiz is played (episodePlayed); only a finale marks the whole city. completedEpisodeIds only grows
+ * at its end, so it is the order the episodes were completed in.
  */
 function recordEpisodes(state: GameState): GameState {
   const completedEpisodeIds = [...state.completedEpisodeIds];
   const completedCityIds = [...state.completedCityIds];
   for (const episode of episodes) {
-    if (!battlePlayed(state, episode.battleId)) continue;
+    if (!episodePlayed(state, episode)) continue;
     // A finale with `when` is not checked again once played (4.2): its condition may have turned false.
     if (
       episode.kind === "city_finale" && !episode.when &&
-      (!allStoryBattlesCompleted(state, episode.cityId) || !episode.requiredEpisodeIds.every((id) =>
-        completedEpisodeIds.includes(id),
-      ))
+      !episode.requiredEpisodeIds.every((id) => completedEpisodeIds.includes(id))
     )
       continue;
     if (!completedEpisodeIds.includes(episode.id))
@@ -245,6 +224,10 @@ export function finalizeBattleProgress(state: GameState): GameState {
   const active = state.activeBattle;
   if (!active || active.phase !== "result" || !episodes.some((episode) => episode.battleId === active.battleId)) return state;
   return recordEpisodes(state);
+}
+/** A landmark's scene done for the first time (docs/17 stage 2c-2): the episode it is the quiz of is completed. */
+export function recordSceneEpisodes(state: GameState, sceneId: string): GameState {
+  return episodes.some((episode) => !episode.battleId && landmarkScene(episode.landmarkId) === sceneId) ? recordEpisodes(state) : state;
 }
 export function recordGuideRead(
   state: GameState,
@@ -274,17 +257,14 @@ export function validateJourneyState(state: GameState): void {
     // An episode with `when` is checked only for its played battle (4.2): money or items may have changed since.
     if (
       !episode ||
-      !battlePlayed(state, episode.battleId) ||
-      (!episode.when && (!episode.requiredEpisodeIds.every((required) =>
-        state.completedEpisodeIds.includes(required),
-      ) ||
-      (episode.kind === "city_finale" && !allStoryBattlesCompleted(state, episode.cityId))))
+      !episodePlayed(state, episode) ||
+      (!episode.when && !episode.requiredEpisodeIds.every((required) => state.completedEpisodeIds.includes(required)))
     )
       throw new Error("観光エピソードのクリア記録が一致しません。");
   }
   for (const episode of episodes) {
     if (
-      battlePlayed(state, episode.battleId) !==
+      episodePlayed(state, episode) !==
       state.completedEpisodeIds.includes(episode.id)
     )
       throw new Error("完了したクイズと観光エピソードの記録が一致しません。");
@@ -302,11 +282,10 @@ export function validateJourneyState(state: GameState): void {
         !clearedByScene(state, id))
       throw new Error("都市クリアの記録が一致しません。");
   }
+  // A guide is read at a landmark of an episode, or at one with a scene (a special quiz's; docs/17 stage 2c-2).
   for (const id of state.completedGuideIds)
     if (
-      (!episodes.some((episode) => episode.landmarkId === id) &&
-        !journeyConfig.storyBattles.some((battle) => battles.some((definition) =>
-          definition.id === battle.battleId && definition.landmarkId === id))) ||
+      (!episodes.some((episode) => episode.landmarkId === id) && !landmarkScene(id)) ||
       !state.visitedLandmarkIds.includes(id)
     )
       throw new Error("案内の読了記録が一致しません。");

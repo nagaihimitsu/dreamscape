@@ -8,7 +8,7 @@ INCLUDE modules.ink
 name: Hawa Mahal
 description: A pink palace with countless small windows. On the sidewalk below it is a woman who has been selling vegetables for forty years.
 image_asset: gt_img_jaipur_hawa_mahal
-battle: gt_jaipur_main_hawa_mahal_battle
+scene: gt_jaipur_main_hawa_mahal_battle
 observation: false
 clues:
 :::
@@ -16,7 +16,6 @@ clues:
 ::: episode gt_jaipur_main_hawa_mahal
 kind: episode
 landmark: jaipur_hawa_mahal
-battle: gt_jaipur_main_hawa_mahal_battle
 title: Me, Seen From the Window
 description: A woman who has sold vegetables under the window for forty years asks you to report the view from above.
 clear_title: The Day She Goes in on Her Own Feet
@@ -63,24 +62,14 @@ The people on this street live under these windows every day. They don't even lo
 She raised her camera. The edge of the frame caught the umbrella and the radish.
 -> END
 
-::: battle gt_jaipur_main_hawa_mahal_battle
-title: Me, Seen From the Window
-description: A woman who has sold vegetables below Hawa Mahal for forty years asks you a favour. She wants you to tell her how she looks from the windows above.
-landmark: jaipur_hawa_mahal
-enemy_name: Gaura
-enemy_title: Vegetable seller under the window
-enemy_description: Every morning at four, she buys stock at the wholesale market, and she sits on the same pavement until after noon. She has counted the windows for forty years, but she has never been inside the palace. She does not accept charity.
-quiz: gt_jaipur_main_hawa_mahal_quiz
-background: gt_bg_jaipur_hawa_mahal
-portrait: abstract
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 頭の札（結果を初めて記録したとき1回当たる）：報告のお礼のガウラの大根を受け取る。宿で休むと、眠る前に宿の台所へ渡り（持ち物から消える）、
 // 起きた後の朝食に戻ってくる（gt_jaipur_inserts.ink の gt_jaipur_hotel_radish_night・gt_jaipur_hotel_radish_morning）。
 === gt_jaipur_main_hawa_mahal_battle ===
-# scene: battle
+# scene
+# title: Me, Seen From the Window
 # on_done: item gt_jaipur_gaura_radish
+# person: gt_jaipur_hawa_woman
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 The front of the Hawa Mahal opened countless small windows toward the street. When {heroine_name} stopped and looked up, a voice came from near her feet.
@@ -102,7 +91,7 @@ S-sorry! I was trying to take a photo...
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_002
 If you're taking one, put the radishes in too. I've sat under those windows for forty years, not them.
 # speaker: enemy
-# cutin: name
+# introduce: gt_jaipur_hawa_woman
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_019
 I'm Gaura. I've sold vegetables on this sidewalk for forty years.
 # speaker: enemy
@@ -313,11 +302,11 @@ The voice was sharp. {heroine_name} realized what her words had done.
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_014
 If I go, I go with my own money and my own feet. ...After hearing that story, I want to go. On a day when my knees behave.
 {
-- battle_score == 3:
+- quiz_score == 3:
     # speaker: enemy
     # voice: gt_jaipur_main_hawa_mahal_battle_gaura_015
     You looked at everything properly. The roof, the ramp, the number of windows. And me.
-- battle_score == 2:
+- quiz_score == 2:
     # speaker: enemy
     # voice: gt_jaipur_main_hawa_mahal_battle_gaura_016
     It's all right to miss one thing. I missed two windows for forty years.

@@ -57,6 +57,8 @@ character: gt_harbans
 name: Suresh
 call: Man
 character: gt_suresh
+title: The uncle who can smell a false tax return
+description: He was an income tax inspector for thirty-five years. He questions his niece's companions like an account book. For some reason, a red rose is pinned in his chest pocket.
 :::
 
 ::: person gt_mehr
@@ -84,6 +86,7 @@ name: Hameed
 call: Old man
 title: Old man selling scents in the lane for sixty years
 character: gt_hamid
+description: He has kept selling attar (perfume oil) at the foot of the mosque. He says a discount is pity, and he will not lower the price by one rupee. He does not know why the young man next door wants to buy his shop.
 :::
 
 ::: person gt_delhi_qutb_man
@@ -91,6 +94,7 @@ name: Ramkishan
 call: Man
 title: Science teacher who wants to climb the fence
 character: gt_ramkishan
+description: A science teacher who came by night bus from a town in Uttar Pradesh. He taught his daughter that the pillar is not magic. But a promise she asked for in tears is something science cannot settle.
 :::
 
 ::: person gt_anjali
@@ -241,6 +245,7 @@ name: Voice on the phone
 name: Nidhi
 title: Teacher guarding the bus an hour from now
 character: gt_nidhi
+description: The teacher in charge of a school trip. She carries thirty-eight students, English homework and the time of the bus home. She is used to saying sorry, but she also counts the student who has not spoken for a year.
 :::
 
 ::: person gt_govind

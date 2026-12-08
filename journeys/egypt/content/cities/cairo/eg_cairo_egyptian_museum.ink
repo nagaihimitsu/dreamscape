@@ -32,9 +32,9 @@ INCLUDE modules.ink
 name: エジプト考古学博物館
 description: タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が、青い顔で最終章を広げている。
 image_asset: eg_img_cairo_egyptian_museum
-battle: eg_cairo_special_b_egyptian_museum
+scene: eg_cairo_special_b_egyptian_museum
 clues: eg_clue_cairo_museum_no_curse_text eg_clue_cairo_museum_corelli_letter eg_clue_cairo_museum_canary eg_clue_cairo_museum_saqqara_curse eg_clue_cairo_museum_mariette_grave eg_obs_cairo_museum_facade eg_obs_cairo_museum_moved_out
-order: guide battle observe
+order: guide scene observe
 :::
 
 ::: clue eg_clue_cairo_museum_no_curse_text
@@ -133,57 +133,39 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 あの人、大丈夫かな……
 -> END
 
-::: story_battle eg_cairo_special_b_egyptian_museum
-title: 呪いの最終章
-description: タハリールの博物館の前庭で、作家のエドマンドが青い顔をしている。最終章の原稿が、三日続けて消えたという。
-action_label: エジプト考古学博物館へ行く
-:::
-
-::: battle eg_cairo_special_b_egyptian_museum
-title: 呪いの最終章
-description: タハリールの博物館の前庭で、作家のエドマンドが青い顔をしている。墓の縁に置いた最終章が、三日続けて消えたという。
-landmark: cairo_egyptian_museum
-enemy_name: エドマンド
-enemy_title: 呪いの本の作家
-enemy_description: イギリスの作家。『ツタンカーメンの呪い』を三十年書いてきて、初めて呪いが怖くなった。根に持つことは、手帳に書き留める。
-enemy_quote: 「脅かさないでくれたまえ」
-quiz: eg_cairo_special_b_egyptian_museum_quiz
-format: B
-background: eg_bg_cairo_egyptian_museum
-portrait: abstract
-:::
-
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 第1問（コレッリの手紙）→ 主張と資料（第一章の年表）→ 第2問（カーターは呪いを何と呼んだか。資料には書いていない）→ 第3問（58人のうち8人）
 // → 反転（イドリースと、ひまわりの種の袋）→ 題を消す → 彼女の頼み。
 === eg_cairo_special_b_egyptian_museum ===
-# scene: battle
+# scene
+# title: 呪いの最終章
 # when: episodes cairo >= 2
+# person: eg_edmund
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
 声をかけると、男は跳ねるように振り向いた。手にしたボールペンを、短い剣のように構えている。
-# speaker: enemy
-# cutin: name
+# speaker: eg_edmund
+# introduce: eg_edmund
 ……なんだ、観光客か。脅かさないでくれたまえ。エドマンド。イギリスの、作家だ
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 脅かしてないです。……あの、顔色が
-# speaker: enemy
+# speaker: eg_edmund
 寝ていない。三晩だ
 # speaker: narrator
 ツイードの上着が、ひと回り大きく見えた。中身のほうが縮んだらしい。
-# speaker: enemy
+# speaker: eg_edmund
 王家の谷を出た晩、靴の中にサソリがいた。……死んでいたがね。干からびて
-# speaker: enemy
+# speaker: eg_edmund
 宿では、ペンのインクが漏れた。原稿の、よりによって「扉」の字の上にだ
-# speaker: enemy
+# speaker: eg_edmund
 そして、この庭だ。ここに置いた最終章が、三日続けて消えた。茶を買いに立った、ほんの少しの間に。一枚残らず
 # speaker: heroine
 # emotion: worried
 風で、飛んだとか……
-# speaker: enemy
+# speaker: eg_edmund
 手帳で押さえていた。手帳は残って、原稿だけが消えた
-# speaker: enemy
+# speaker: eg_edmund
 三十年、呪いを書いてきた。一度も信じたことはない。……その報いが、今になって来ている気がするのだよ
 # speaker: narrator
 {heroine_name}の口もとが、ふっとゆるんだ。
@@ -192,43 +174,43 @@ portrait: abstract
 ふふ。……呪いの本の作家さんが、呪いを怖がって——
 # speaker: narrator
 言い終わる前に、エドマンドは手帳を開いていた。ボールペンが、迷わず走る。
-# speaker: enemy
+# speaker: eg_edmund
 四つ。……通りすがりの二人に、笑われた
 # speaker: heroine
 # reaction: heroine,surprised,question
 えっ。今の、不運に数えたんですか
-# speaker: enemy
+# speaker: eg_edmund
 数えるとも。サソリ、インク、原稿、そして君だ。呪いの本の作家は、根に持つ生き物でね
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 サソリと同じ欄は、ちょっと……
-# speaker: enemy
+# speaker: eg_edmund
 それで、だ。確かめてほしい。扉に呪いの言葉が本当にあったなら、わたしは呪われている
-# speaker: enemy
+# speaker: eg_edmund
 なかったなら……ただの、ついていない男だ
 # speaker: heroine
 どっちだったら、いいんですか
-# speaker: enemy
+# speaker: eg_edmund
 分からん。作家としては前者だ。わたし個人としては、断然、後者だ
-# speaker: enemy
+# speaker: eg_edmund
 原稿は、今日中にロンドンへ送る約束でね。呪いがあったにせよ、なかったにせよ
 { cond("flag eg_luxor_tut_tomb_entered"):
     # speaker: heroine
     わたし、王家の谷で、ツタンカーメンのお墓に入りました
-    # speaker: enemy
+    # speaker: eg_edmund
     ……その後、何も起きていないか。靴の中は
     # speaker: heroine
     # emotion: smile
     暑かったです。それと、帰りにマンゴーのジュースを飲みました。おいしかった
-    # speaker: enemy
+    # speaker: eg_edmund
     それは、呪いの逆だ
 - else:
-    # speaker: enemy
+    # speaker: eg_edmund
     君たちは、王の墓には入らんことだ。……賢明な人間は、入らん
 }
-# speaker: enemy
+# speaker: eg_edmund
 わたしの本の第一章は、一通の手紙から始まる。カーナーヴォン卿が死ぬ二週間前に、ニューヨークで載った手紙だ
-# speaker: enemy
+# speaker: eg_edmund
 誰が、何を書いたか。君たちに分かるかね
 
 ::: quiz eg_cairo_egyptian_museum_corelli_letter
@@ -245,18 +227,18 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 
 # background: eg_bg_cairo_egyptian_museum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_edmund
     そのとおり。墓に行ったこともない小説家だ。封じた墓に入る者には、恐ろしい罰がある、とね。わたしの同業者だよ
     # speaker: heroine
     # emotion: surprised
     掘った人じゃなくて、書く人から始まったんですね
 - else:
-    # speaker: enemy
+    # speaker: eg_edmund
     小説家の手紙だよ。マリー・コレッリ。封じた墓に入る者には、恐ろしい罰がある、と書いた
-    # speaker: enemy
+    # speaker: eg_edmund
     墓に行ったこともない、わたしの同業者だ
 }
-# speaker: enemy
+# speaker: eg_edmund
 だが、手紙は手紙だ。最終章の要は、扉にある
 -> eg_cairo_special_b_egyptian_museum_claim ->
 # speaker: heroine
@@ -270,7 +252,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 }
 { evidence_result == "failure":
     # background: eg_bg_cairo_egyptian_museum
-    # speaker: enemy
+    # speaker: eg_edmund
     それは扉の字の話ではない。わたしが聞いているのは、開けたその日に、何が読まれたか、だ
     # speaker: heroine
     # emotion: worried
@@ -280,7 +262,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
 {heroine_name}が差し出したのは、原稿の束のいちばん下にあった一枚だった。端が茶色く、何度も書き足した跡がある。
-# speaker: enemy
+# speaker: eg_edmund
 ……わたしの年表じゃないか。第一章の下書きの
 # speaker: heroine
 はい。墓が開いたのが、11月の終わり。王の墓で呪いが見つかったって新聞が書くのは、次の年の春。小説家の手紙の後です
@@ -288,9 +270,9 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 扉に書いてあって、開けた日に読んだなら……四か月も、誰も書かないかな
 # speaker: narrator
 エドマンドは年表の上で、指を一行目から下へ滑らせた。それから、もう一度、上から滑らせた。
-# speaker: enemy
+# speaker: eg_edmund
 四か月。……本を出すたびにこの年表を書き写してきて、一度も引き算をしなかった
-# speaker: enemy
+# speaker: eg_edmund
 だが、掘った本人は。カーターは、呪いを恐れていたはずだ。そうだろう？　ほかの誰よりも
 
 ::: quiz eg_cairo_egyptian_museum_tommy_rot
@@ -307,14 +289,14 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
 
 # background: eg_bg_cairo_egyptian_museum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_edmund
     「たわごと」、か。……カーターが言うと、上品な悪口に聞こえるな
     # speaker: narrator
     エドマンドは手帳を開いてボールペンを構え、それから、何も書かずに下ろした。
-    # speaker: enemy
+    # speaker: eg_edmund
     恐れではなく、敬意と畏れ。……わたしの本には、一度も出てこない言葉だ
 - else:
-    # speaker: enemy
+    # speaker: eg_edmund
     「たわごと」。カーターは、そう呼んだそうだ。恐れではなく、敬意と畏れだ、と
     # speaker: narrator
     エドマンドは手帳を開いてボールペンを構え、それから、何も書かずに下ろした。
@@ -322,14 +304,14 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
 { cond("episode eg_cairo_main_saqqara"):
     # speaker: heroine
     本物の呪いの文なら、サッカラで聞きました。もっと古い、役人さんたちのお墓に。墓を守る神官に向けて書いてあるって
-    # speaker: enemy
+    # speaker: eg_edmund
     ほう。それは使え——
     # speaker: narrator
     言いかけて、エドマンドは自分の口を押さえた。人の墓の前で言う言葉ではない、と思い直したらしい。
 }
-# speaker: enemy
+# speaker: eg_edmund
 よろしい。扉の字は、なかった。わたしの年表がそう言うなら、仕方がない
-# speaker: enemy
+# speaker: eg_edmund
 だが、人は死んだ。墓に入った者が、次々に。そこは動かんぞ
 
 ::: quiz eg_cairo_egyptian_museum_eight_of_58
@@ -346,40 +328,40 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 
 # background: eg_bg_cairo_egyptian_museum
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_edmund
     五十八人のうち、八人。……残りの五十人は、まだ生きていた
     # speaker: heroine
     # emotion: serious
     次々に、とは言えないですね
 - else:
-    # speaker: enemy
+    # speaker: eg_edmund
     五十八人のうち、八人だ。残りの五十人は、まだ生きていた
 }
-# speaker: enemy
+# speaker: eg_edmund
 最初に墓に入った一人、卿の娘は、1980年まで生きた。わたしの本では、二行で済ませた人だ
 # speaker: narrator
 エドマンドは、長い息を吐いた。上着の肩が、少しだけ元の大きさに戻った。
-# speaker: enemy
+# speaker: eg_edmund
 では、わたしは、ただの、ついていない男か
 # speaker: heroine
 # emotion: smile
 ……はい。たぶん
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_edmund
     三つとも、か。わたしの半生が、昼前に片づいてしまったな
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_edmund
     二つ。残りの一つは、わたしが長年かけて間違えてきた分だと思っておこう
 - else:
-    # speaker: enemy
+    # speaker: eg_edmund
     君たちも、呪いの話はさほど詳しくないらしい。……わたしと同じだ。少し安心した
 }
-# speaker: enemy
+# speaker: eg_edmund
 ありがたい。……いや、待て。ありがたくない。では、原稿はどこへ消えた
 # speaker: narrator
 エドマンドは立ち上がり、原稿の束を手帳とボールペンで押さえ直した。
-# speaker: enemy
+# speaker: eg_edmund
 落ち着かん。茶を買ってくる。君たちの分もだ。……原稿を、見張っていてくれたまえ
 # speaker: narrator
 # leave: enemy
@@ -407,7 +389,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 年配の男の腕は、細いのに、びくともしなかった。三千年分の墓の掃除をしてきたような腕だった。
 # speaker: narrator
 そこへ、エドマンドが戻ってきた。両手に、湯気の立つ小さなグラスを三つ。
-# speaker: enemy
+# speaker: eg_edmund
 ……何を、している
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -415,7 +397,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: eg_cairo_museum_gardener
 # unnamed
 ここは、マリエットさんの墓だ。机じゃない
-# speaker: enemy
+# speaker: eg_edmund
 わ、わたしの最終章は。前の三日分は
 # speaker: narrator
 掃除係の男は、黙って上着のポケットに手を入れ、紙を丸めた三角の小袋を一つ出した。
@@ -428,7 +410,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 エドマンドは、グラスを三つ持ったまま、長いことその袋を見ていた。
 # speaker: narrator
 {heroine_name}は口もとを手で押さえて、こらえていた。目じりに、少し涙がにじんでいる。
-# speaker: enemy
+# speaker: eg_edmund
 ……笑っていいぞ。今度は
 # speaker: heroine
 # emotion: serious
@@ -437,7 +419,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 エドマンドが、ぷっと噴き出した。
 # speaker: narrator
 一度噴き出すと止まらなくなったらしい。グラスの茶をこぼさないよう、腰を折って、声を上げて笑った。掃除係の男は、わけが分からないという顔で、それを見ていた。
-# speaker: enemy
+# speaker: eg_edmund
 わたしの書いた中で、いちばん役に立った頁だ。少なくとも、種がこぼれない
 * [「すみません。もう、ここには置かせません」 # option: museum_apologize_gardener]
     # speaker: eg_cairo_museum_gardener
@@ -450,26 +432,26 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
     # unnamed
     殻は、墓の上に捨てるなよ
 * [エドマンドに、茶のグラスを受け取りに行く # option: museum_take_tea]
-    # speaker: enemy
+    # speaker: eg_edmund
     すまん。手がふさがっているのを、忘れて笑っていた
     # speaker: narrator
     受け取ったグラスは、まだ熱かった。エドマンドの指先が、少し赤くなっていた。
 -
 # speaker: narrator
 掃除係の男は、張っていた原稿の端から、やっと手を離した。{heroine_name}の手のひらに、紙の跡が赤く残っていた。
-# speaker: enemy
+# speaker: eg_edmund
 あなた、お名前は。……本の謝辞に書かせてほしい。三日続けて、わたしの呪いを片づけてくれた人として
 # speaker: eg_cairo_museum_gardener
 # unnamed
 本の名前は
-# speaker: enemy
+# speaker: eg_edmund
 『ツタンカーメンの呪い』
 # speaker: eg_cairo_museum_gardener
 # unnamed
 載せない。マリエットさんの墓の番が、呪いの本に、名前を
 # speaker: narrator
 男は首を横に振り、ほうきを持ち直した。もう話は済んだ、という背中だった。
-# speaker: enemy
+# speaker: eg_edmund
 ……では、呪いの本でなければ？
 # speaker: narrator
 男は、振り返った。
@@ -482,26 +464,26 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: heroine
 # reaction: heroine,surprised,question
 題、変えちゃうんですか？　出版社の人は……
-# speaker: enemy
+# speaker: eg_edmund
 泣くだろうな。だが、謝辞に載る人が、呪いの本は嫌だと言うのだから、仕方がない
-# speaker: enemy
+# speaker: eg_edmund
 最後の章は、墓の番をする人の話にする
-# speaker: enemy
+# speaker: eg_edmund
 サソリに刺されて休んだ三千年前の職人と、それを教えてくれた谷の墓の番と、この庭のイドリースだ
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
     # reaction: heroine,surprised,question
     谷の墓の番って……ハサンさん、ですか
-    # speaker: enemy
+    # speaker: eg_edmund
     知っているのか。……そう、ハサンだ。わたしの質問に、三つに一つしか答えん男だ
 }
-{ cond("battle eg_luxor_special_b_deir_el_medina"):
+{ cond("done eg_luxor_special_b_deir_el_medina"):
     # speaker: heroine
     # emotion: smile
     職人さんの話なら、もう一つあります。西岸の村の跡で、村の劇団の人たちが、劇の稽古をしてて
     # speaker: heroine
     穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。役者さんたち、声をそろえて言ってました
-    # speaker: enemy
+    # speaker: eg_edmund
     ……書記が残した、あの座り込みか。名前しか、知らなかった
     # speaker: narrator
     エドマンドは手帳を開いた。今度は、ボールペンを下ろさずに書いた。
@@ -509,19 +491,19 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: heroine
 # emotion: serious
 エドマンドさん。一つ、お願いしてもいいですか
-# speaker: enemy
+# speaker: eg_edmund
 聞こう
 # speaker: heroine
 谷の墓の番の人の話を書くなら、送る前に、その人に読んでもらってください。あの人の話だから
-# speaker: enemy
+# speaker: eg_edmund
 今日中に送る約束なんだがね
 # speaker: heroine
 はい。それでも、お願いします
 # speaker: narrator
 エドマンドは長いこと彼女を見て、それから、イドリースの名前の下に、谷の墓の番の名前を書いた。二つの名前に、二重の丸がついた。
-# speaker: enemy
+# speaker: eg_edmund
 ハサンに読ませる。イドリースにもだ。……イドリースは英語が読めんそうだから、わたしが読んで聞かせる。一章、まるごと
-# speaker: enemy
+# speaker: eg_edmund
 締め切りは、呪いより怖いが……まあ、遅れるのも予定のうちだ。寝台車の乗務員が、そう言っていた
 # speaker: narrator
 # leave: enemy
@@ -538,17 +520,17 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 
 === eg_cairo_special_b_egyptian_museum_claim ===
 # background: eg_bg_cairo_egyptian_museum
-# speaker: enemy
+# speaker: eg_edmund
 最終章の要は、これだ。墓の扉には、王の眠りを妨げる者への、呪いの言葉が刻まれていた
-# speaker: enemy
+# speaker: eg_edmund
 開けたその日に、カーターたちは、それを読んだのだ。だから、わたしの靴にサソリが入る
 ->->
 
 === eg_cairo_special_b_egyptian_museum_press ===
 # background: eg_bg_cairo_egyptian_museum
-# speaker: enemy
+# speaker: eg_edmund
 読んだからこそ、新聞が書いたのだ。王の墓で呪いが見つかった、とね。新聞は、飛ぶように売れた
-# speaker: enemy
+# speaker: eg_edmund
 卿が死んだのは1923年4月、ここカイロでだ。扉の言葉がなければ、話がつながらん
 # speaker: heroine
 その新聞が書いたのは……いつ、だったんだろう

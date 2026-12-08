@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { battles, cityContents, dates, episodes, journeyConfig, landmarks, scenes, tours } from "../src/content";
+import { battles, cityContents, dates, episodes, landmarks, scenes, tours } from "../src/content";
 import { encounters } from "../src/content/encounters";
 import { insertedScenes } from "../src/domain/scene";
 import { journeys } from "../src/content/journeys";
 import { isTourOnlyPlace } from "../src/content/travel-schemas";
 import { ECONOMY_LEVELS, startingBudget } from "../src/domain/difficulty";
-import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "./progression-check";
+import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "./progression-check";
 import { onlyJourneys } from "./journey-pack";
 
 // AGENTS.md: 「いちばん安く回れば本筋を最後まで遊べることは、テストで守る」, at every difficulty (the tightest's budget). For every published journey of the last content:build
@@ -16,13 +16,13 @@ import { onlyJourneys } from "./journey-pack";
 // DREAMSCAPE_JOURNEYS (journey IDs, comma-separated) checks only those (`npm run journey:pack`: scripts/journey-pack.ts).
 
 const content: ProgressionContent = {
-  journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: insertedScenes(), items: encounters.items, dates,
+  journeys, episodes, battles, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
   sceneItems: sceneItemsOf(scenes),
   travel: Object.values(cityContents).map(({ city, travel, travelSettings }) => ({ cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId,
     initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
     tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
   tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, storyBattles: journeyConfig.storyBattles, battles }),
+  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
 };
 
 describe("journey budgets", () => {

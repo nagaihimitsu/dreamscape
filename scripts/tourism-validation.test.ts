@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BattleDefinition, QuizDefinition } from "../src/content/schemas";
+import type { QuizDefinition } from "../src/content/schemas";
 import { clueImageAssetId, isObservationOnlyClue, observationPhotoIds, type LandmarkDefinition, type TourismCatalog, type TourismClue } from "../src/content/tourism-schemas";
 import { compileInk } from "./ink-validation";
 import { observationPhotoProblem, validateTourism } from "./tourism-validation";
@@ -16,7 +16,7 @@ const guide = compileInk([
 ].join("\n"));
 const landmark = (id: string, clueIds: string[]) => ({
   id, cityId: "a_city", nameJa: "見本の場所", nameEn: "Sample place", descriptionJa: "見本の説明。",
-  imageAssetId: "a_photo", guideStoryId: `tourism/${id}`, battleId: `${id}_battle`, clueIds,
+  imageAssetId: "a_photo", guideStoryId: `tourism/${id}`, sceneId: `${id}_quiz_scene`, clueIds,
 });
 const quiz = (id: string, landmarkId: string | null, questionIds: string[]) =>
   ({ id, landmarkId, questions: questionIds.map((questionId) => ({ id: questionId })) }) as unknown as QuizDefinition;
@@ -27,7 +27,6 @@ const quizzes: Record<string, QuizDefinition> = {
   finale_quiz: { ...quiz("finale_quiz", null, ["finale_q1"]), scope: "city_finale", cityId: "a_city" },
   other_finale_quiz: { ...quiz("other_finale_quiz", null, ["other_finale_q1"]), scope: "city_finale", cityId: "b_city" },
 };
-const battles = ["a_tower", "a_gate"].map((id) => ({ id: `${id}_battle`, landmarkId: id }) as BattleDefinition);
 
 /** Validate the city with the tower's one clue linked to `relatedQuestionIds`. */
 function validateWithLinks(relatedQuestionIds: string[]): number {
@@ -38,7 +37,7 @@ function validateWithLinks(relatedQuestionIds: string[]): number {
     landmarks: [landmark("a_tower", [clue.id]), landmark("a_gate", [])],
     clues: [clue],
   } as unknown as TourismCatalog;
-  return validateTourism(catalog, "a_city", ["a_tower", "a_gate"], battles, quizzes,
+  return validateTourism(catalog, "a_city", ["a_tower", "a_gate"], quizzes,
     { "tourism/a_tower": guide, "tourism/a_gate": guide }, { effectIds: [], backgroundIds: [], emotionIds: [] });
 }
 
@@ -92,7 +91,7 @@ describe("observation photos", () => {
     const validate = (imageAssetId: string, more: string[]) => {
       const clue = { id: "tower_view", landmarkId: "a_tower", relatedQuestionIds: [], imageAssetId } as unknown as TourismClue;
       const catalog = { schemaVersion: 1, assets, landmarks: [{ ...tower(more), clueIds: [clue.id] }, landmark("a_gate", [])], clues: [clue] } as unknown as TourismCatalog;
-      return validateTourism(catalog, "a_city", ["a_tower", "a_gate"], battles, quizzes,
+      return validateTourism(catalog, "a_city", ["a_tower", "a_gate"], quizzes,
         { "tourism/a_tower": guide, "tourism/a_gate": guide }, { effectIds: [], backgroundIds: [], emotionIds: [] });
     };
     expect(validate("a_hall", ["a_hall"])).toBe(2);

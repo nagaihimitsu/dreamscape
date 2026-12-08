@@ -9,7 +9,7 @@ INCLUDE modules.ink
 name: Galleria Vittorio Emanuele II
 description: Behind you two, a stranger keeps doing the same movement again and again.
 image_asset: galleria_milano_photo
-battle: milano_galleria_01
+scene: milano_galleria_01
 clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
 :::
 
@@ -44,11 +44,16 @@ description: The central walkway does not end at the shop doors. The Galleria is
 ::: episode milano_galleria_episode
 kind: episode
 landmark: galleria_vittorio_emanuele_ii
-battle: milano_galleria_01
 title: Excuse Me, You're in the Shot
 description: Behind you two, a stranger keeps doing the same movement again and again.
 clear_title: The Galleria: Clear
 clear_description: The recording of the square is gone. Now you can go back there on your own feet.
+:::
+
+::: person milano_sandro
+name: Sandro
+title: Ad Man Who Borrows Smiles
+description: He takes product photos with the Galleria behind them. He puts his next order before the people walking by.
 :::
 
 // 観光案内。
@@ -68,23 +73,14 @@ A red bag passed in front of you, turned back, and passed again at the same spee
 That wasn't me rewinding it, right?
 -> END
 
-::: battle milano_galleria_01
-title: Excuse Me, You're in the Shot
-description: Behind you two, a stranger keeps doing the same movement again and again.
-landmark: galleria_vittorio_emanuele_ii
-enemy_name: Sandro
-enemy_title: Ad Man Who Borrows Smiles
-enemy_description: He takes product photos with the Galleria behind them. He puts his next order before the people walking by.
-quiz: milano_main_galleria_quiz
-background: milano_galleria
-:::
-
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
-# scene: battle
+# scene
+# title: Excuse Me, You're in the Shot
+# person: milano_sandro
 # background: milano_galleria
-# speaker: enemy
-# cutin: name
+# speaker: milano_sandro
+# introduce: milano_sandro
 # reaction: heroine,serious
 Stay like that, just like that. Now smile at me like we just met.
 # speaker: heroine
@@ -93,11 +89,11 @@ We did just meet.
 The man took a perfume bottle from the case at his feet, held it up in front of your two faces, and checked his screen.
 # speaker: narrator
 The woman with the red bag was already on her third trip back and forth.
-# speaker: enemy
+# speaker: milano_sandro
 A bottle alone doesn't sell. Put a couple behind it, and people want to know what happens next.
 # speaker: player
 Who said you could film us?
-# speaker: enemy
+# speaker: milano_sandro
 If you walk through the Galleria, it's hard not to end up in the background.
 
 ::: quiz milano_galleria_q1
@@ -122,7 +118,7 @@ The people who went straight ahead maybe weren't shopping. Maybe they were going
 }
 # speaker: heroine
 Sure, if you wait on a street people walk through, they'll be in your video. But this person's face isn't your product.
-# speaker: enemy
+# speaker: milano_sandro
 # reaction: heroine,worried
 There's a recorder in your hand too, you know.
 # speaker: narrator
@@ -153,13 +149,13 @@ When I see those two chatting on their feet, I think I understand why people cal
 }
 # speaker: narrator
 She pressed delete, and this time she stood in front of the lens.
-# speaker: enemy
+# speaker: milano_sandro
 Nice face. Now hold the perfume, just like that.
 # speaker: heroine
 No, I won't. Show me what you're filming right now.
 # speaker: narrator
 Sandro held the screen against his chest and pointed his chin at the mosaic on the floor. On the bull, someone was spinning on one heel again.
-# speaker: enemy
+# speaker: milano_sandro
 That's next. “The Lucky Scent of Milan.” A spinning person and this city's bull. No need to explain, right?
 # speaker: milano_galleria_bag_woman
 That bull... is it really Milan's bull?
@@ -186,7 +182,7 @@ People here make wishes on another city's sign. I like things like that.
 # speaker: heroine
 Even on a floor in Milan, the bull is Turin's sign. It wasn't “this city's bull” after all.
 }
-# speaker: enemy
+# speaker: milano_sandro
 ...I have to rewrite the copy. “Another city's luck” won't sell perfume.
 # speaker: narrator
 The woman with the bag put her hand on the edge of the hidden screen.
@@ -194,7 +190,7 @@ The woman with the bag put her hand on the edge of the hidden screen.
 Show me too.
 # speaker: narrator
 With three people around his screen, the man deleted the takes with you two in them. The woman with the bag didn't leave until she got paid for her part.
-# speaker: enemy
+# speaker: milano_sandro
 Next time I'll use dolls. They're cheaper by the hour.
 # speaker: narrator
 The man took the bottle out of the case again and held it in front of his own face.

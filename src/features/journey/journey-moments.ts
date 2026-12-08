@@ -1,4 +1,4 @@
-import { battles, cityContents, dates, encounters, episodes, getAlbumImage, landmarks, presentation, tourismAssets, type DateDefinition, type EpisodeDefinition } from "../../content";
+import { battles, cityContents, dates, encounters, episodes, getAlbumImage, landmarks, presentation, scenes, tourismAssets, type DateDefinition, type EpisodeDefinition } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -38,25 +38,34 @@ const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? city
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 
 /** The parts of a visit or a finale that are the episode itself (its guide, observation and battle). */
-const EPISODE_PARTS: readonly string[] = ["guide", "observe", "battle"];
+const EPISODE_PARTS: readonly string[] = ["guide", "observe", "scene", "battle"];
+
+/** Whether the occasion has run or started one of its main parts (a visit's guide, observation or quiz scene, a battle). */
+const mainPartBegun = (occasion: NonNullable<GameState["occasion"]>) =>
+  occasion.ran.some((part) => EPISODE_PARTS.includes(part)) || !!occasion.at?.startsWith("main:") || occasion.at === "left:observe";
 
 /**
  * Whether the episode's own part has begun in this state: its occasion (the map's visit or finale) has run or started
- * one of its main parts, or (an episode started without an occasion) its guide, observation or battle is open.
+ * one of its main parts, or (an episode started without an occasion) its guide, observation, quiz scene or battle is open.
  */
 function episodeBegun(state: GameState, episode: EpisodeDefinition): boolean {
   const occasion = state.occasion;
-  if (occasion?.eventId === episode.id && (occasion.ran.some((part) => EPISODE_PARTS.includes(part)) ||
-      occasion.at?.startsWith("main:") || occasion.at === "left:observe")) return true;
-  return state.activeBattle?.battleId === episode.battleId ||
+  if (occasion?.eventId === episode.id && mainPartBegun(occasion)) return true;
+  const quizSceneId = landmarks.find((item) => item.id === episode.landmarkId)?.sceneId;
+  return (!!episode.battleId && state.activeBattle?.battleId === episode.battleId) ||
+    (!!quizSceneId && state.activeScene?.sceneId === quizSceneId) ||
     (episode.landmarkId !== null && state.activeTourism?.landmarkId === episode.landmarkId);
 }
 
-/** Whether a 話's own scene has begun (docs/17 stage 2b): its occasion from the map has started or run its scene. */
+/**
+ * Whether a 話's own scene has begun (docs/17 stage 2b): its occasion from the map has started or run its scene; a special's (a
+ * landmark's quiz scene that is its map event; docs/17 stage 2c-2), its landmark's visit one of its parts.
+ */
 function storySceneBegun(state: GameState, sceneId: string): boolean {
   const occasion = state.occasion;
-  return occasion?.kind === "scene" && occasion.sceneId === sceneId && occasion.eventId === sceneId &&
-    (occasion.ran.includes("scene") || occasion.at === "main:scene");
+  if (occasion?.eventId !== sceneId) return false;
+  if (occasion.kind === "visit") return mainPartBegun(occasion);
+  return occasion.kind === "scene" && occasion.sceneId === sceneId && (occasion.ran.includes("scene") || occasion.at === "main:scene");
 }
 
 /**
@@ -66,7 +75,7 @@ function storySceneBegun(state: GameState, sceneId: string): boolean {
  * completed one shows no title. A load or a resumed save is no change, so a scene the save brings back shows none either.
  */
 export function openingStoryId(previous: GameState, next: GameState): string | null {
-  const sceneId = next.occasion?.kind === "scene" ? next.occasion.sceneId : undefined;
+  const sceneId = next.occasion?.kind === "scene" ? next.occasion.sceneId : next.occasion?.kind === "visit" ? next.occasion.eventId ?? undefined : undefined;
   if (sceneId && storyScene(sceneId) && !next.doneSceneIds.includes(sceneId) && storySceneBegun(next, sceneId) &&
     !storySceneBegun(previous, sceneId)) return sceneId;
   return episodes.find((episode) => episode.cityId === next.currentCityId && !next.completedEpisodeIds.includes(episode.id) &&
@@ -164,14 +173,15 @@ export type RecapPicture = { path: string; altJa: string; captionJa: string; cre
 
 /**
  * The stories an episode's own parts are read from, as the album records a photo's story (album.ts lineOnScreen): its
- * landmark's guide (the observation has no line), its battle and, for a city finale, its epilogue. A date's, an
+ * landmark's guide (the observation has no line), its landmark's quiz scene (docs/17 stage 2c-2), a city finale's battle and its epilogue. A date's, an
  * encounter's or an inserted scene's story is never one, even at the same place or in the same place file (the Red Fort's
  * file holds both its own battle and Delhi's finale).
  */
 function episodeStoryIds(episode: EpisodeDefinition): string[] {
-  const guide = landmarks.find((item) => item.id === episode.landmarkId)?.guideStoryId;
+  const landmark = landmarks.find((item) => item.id === episode.landmarkId);
+  const quiz = scenes.find((scene) => scene.id === landmark?.sceneId);
   const battle = battles.find((item) => item.id === episode.battleId)?.storyId;
-  return [guide, battle, episode.epilogueStoryId].filter((id) => id !== undefined);
+  return [landmark?.guideStoryId, quiz && (quiz.story.knot ?? quiz.story.storyId), battle, episode.epilogueStoryId].filter((id) => id !== undefined);
 }
 
 /**

@@ -60,8 +60,6 @@ export type LeafValues = {
   rides: { mode: string; atLeast: number };
   /** The mode was rented in the current city. */
   rented: string;
-  /** At least `atLeast` battles of the city were played (won or lost; the city finale's battle is not counted). Stage 2a. */
-  battlesPlayed: { city: string; atLeast: number };
   /** A hidden relationship value (docs/03): written by the author, never shown to the player. Stage 2a. */
   relationship: { axis: (typeof RELATIONSHIP_AXES)[number]; atLeast?: number; atMost?: number };
   /** The money that can be spent: the travel budget less the fare home kept back (travel.returnReserve). Stage 2a. */
@@ -152,7 +150,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
     .refine((days) => new Set(days).size === days.length, "A weekday is listed twice"),
   rides: z.object({ mode: id, atLeast: positive }).strict(),
   rented: id,
-  battlesPlayed: z.object({ city: id, atLeast: positive }).strict(),
   // Relationship values may be negative; money may be 0.
   relationship: ordered(z.object({ axis: z.enum(RELATIONSHIP_AXES), atLeast: z.number().int().optional(), atMost: z.number().int().optional() }).strict()),
   money: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
@@ -302,7 +299,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("item" in leaf) return { kind: "item", id: leaf.item.id };
   if ("rides" in leaf) return { kind: "mode", id: leaf.rides.mode };
   if ("rented" in leaf) return { kind: "mode", id: leaf.rented };
-  if ("battlesPlayed" in leaf) return { kind: "city", id: leaf.battlesPlayed.city };
   if ("flag" in leaf) return { kind: "flag", id: leaf.flag };
   if ("met" in leaf) return { kind: "person", id: leaf.met };
   if ("condition" in leaf) return { kind: "condition", id: leaf.condition };

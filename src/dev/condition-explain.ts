@@ -43,7 +43,6 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("weekday" in leaf) return `${leaf.weekday.map((day) => WEEKDAYS[day]).join("・")}曜日`;
   if ("rides" in leaf) return `${transportLabel(state.currentCityId, leaf.rides.mode)}に${leaf.rides.atLeast}回以上乗った`;
   if ("rented" in leaf) return `${transportLabel(state.currentCityId, leaf.rented)}を借りた`;
-  if ("battlesPlayed" in leaf) return `${cityName(leaf.battlesPlayed.city)}のクイズ（フィナーレを除く）を${leaf.battlesPlayed.atLeast}つ以上遊んだ`;
   if ("relationship" in leaf) return `${relationshipAxisLabels[leaf.relationship.axis]}が${bounds(leaf.relationship)}（今は${state[leaf.relationship.axis]}）`;
   if ("money" in leaf) return `使えるお金が${bounds(leaf.money)}`;
   if ("romanceStage" in leaf) return `恋の段階が${bounds(leaf.romanceStage)}（今は${state.romanceStage}）`;

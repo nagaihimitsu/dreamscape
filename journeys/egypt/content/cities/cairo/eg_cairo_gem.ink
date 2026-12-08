@@ -31,7 +31,7 @@ INCLUDE modules.ink
 name: 大エジプト博物館
 description: ギザのピラミッドの近くの大きな博物館。大階段で、古い修理の跡をめぐって言い合う修復家二人に、手を一本貸す。
 image_asset: eg_img_cairo_gem
-battle: eg_cairo_main_gem_battle
+scene: eg_cairo_main_gem_battle
 clues: eg_obs_cairo_gem_triangle eg_obs_cairo_gem_alabaster eg_obs_cairo_gem_entrance
 :::
 
@@ -59,7 +59,6 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 ::: episode eg_cairo_main_gem
 kind: episode
 landmark: cairo_gem
-battle: eg_cairo_main_gem_battle
 title: 明かりを持つ人
 description: 大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、手を一本貸す。
 clear_title: 耳を落とすな
@@ -96,23 +95,12 @@ clear_description: 明かりを持つだけのはずが、口を出して人を�
 運んだ人たち、大変だったろうな。……中、早く見たい
 -> END
 
-::: battle eg_cairo_main_gem_battle
-title: 明かりを持つ人
-description: 大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか、三週間言い合っている修復家二人に、手を一本貸す。
-landmark: cairo_gem
-enemy_name: ヤヒヤ
-enemy_title: 手の絵を描く修復家
-enemy_description: 大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。六十年前の糊に残った親指の跡を、消したくない。
-quiz: eg_cairo_main_gem_quiz
-background: eg_bg_cairo_gem
-portrait: abstract
-enemy_quote: 「動かした人の手も、像の一部です」
-:::
-
 // ───── クイズ（本筋。battles/catalog.json の eg_cairo_main_gem_battle の storyId）。1本の流れ。
 // ハディールは名乗るまで呼び名（# unnamed）。ヤヒヤが彼女の名を呼んでからは eg_hadeel。
 === eg_cairo_main_gem_battle ===
-# scene: battle
+# scene
+# title: 明かりを持つ人
+# person: eg_yahya
 # background: eg_bg_cairo_gem
 # speaker: narrator
 # leave: enemy
@@ -150,15 +138,15 @@ enemy_quote: 「動かした人の手も、像の一部です」
 # speaker: eg_hadeel
 # unnamed
 じゃあ、それを持っていてください。綱の外から。落とさないで
-# speaker: enemy
+# speaker: eg_yahya
 # reaction: enemy,sigh
 ハディール。お客さまの手を、借りない
 # speaker: eg_hadeel
 借ります。三週間、二人の手で足りなかったんですから
 # speaker: narrator
 年上の男は、困った顔でこちらに頭を下げた。まくった袖の下の腕に、細かい傷が白く残っている。
-# speaker: enemy
-# cutin: name
+# speaker: eg_yahya
+# introduce: eg_yahya
 ヤヒヤといいます。ここで、古い物の修理をしています。彼女はハディール。三か月前に来ました
 # speaker: eg_hadeel
 三か月と、四日です
@@ -170,19 +158,19 @@ enemy_quote: 「動かした人の手も、像の一部です」
 ハディールが、拡大鏡で像の左の耳を示した。耳のつけ根に、茶色い筋が一本、ぐるりと走っている。筋のまわりの石だけが、白く粉を吹いていた。
 # speaker: eg_hadeel
 六十年くらい前の、ただの古い糊です。硬くなって、まわりの石を引っぱっている。このままだと、十年で耳が落ちます
-# speaker: enemy
+# speaker: eg_yahya
 外す前に、よく見てください。糊の中を
 # speaker: narrator
 ヤヒヤが、明かりの向きを少し変えた。{heroine_name}は紙挟みを胸に抱えたまま、つま先で伸び上がって、茶色い筋をのぞいた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ……指の跡。親指、かな。途中で、すべってる
-# speaker: enemy
+# speaker: eg_yahya
 誰かが、糊が固まるまで、この耳を押さえていた。すべったのは、たぶん、腕がしびれたからです
 # speaker: heroine
 # emotion: serious
 どれくらい、押さえてたんだろう
-# speaker: enemy
+# speaker: eg_yahya
 分かりません。名前も、どこにも書いていない
 # speaker: eg_hadeel
 明かりを持っていて。わたしは、糊の厚さを測るので
@@ -190,7 +178,7 @@ enemy_quote: 「動かした人の手も、像の一部です」
 ヤヒヤの明かりが、{heroine_name}の手に移った。気がつくと、紙挟みは脇に、明かりは右手に。彼女の手は二本とも、ふさがっていた。
 # speaker: narrator
 ハディールが糊を測るあいだ、ヤヒヤは手が空いた。手すりにもたれて、下の広間の、石の王を見下ろす。
-# speaker: enemy
+# speaker: eg_yahya
 待つあいだ、一つ聞いてもいいですか。……あの王は、最初、どこで、どんな姿で見つかったと思いますか
 
 ::: quiz eg_cairo_gem_ramesses_moves
@@ -207,28 +195,28 @@ wrong: 像は王家の谷でもナイルの島でもなく、古都メンフィ�
 
 # background: eg_bg_cairo_gem
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_yahya
     そうです。古い都の、メンフィスで。六つに割れて、土の中にいました
     # speaker: heroine
     # emotion: surprised
     割れてたんですか。あんなに、まっすぐ立ってるのに
 - else:
-    # speaker: enemy
+    # speaker: eg_yahya
     古い都の、メンフィスです。六つに割れて、土の中にいました
     # speaker: heroine
     # emotion: surprised
     六つに……。あんなに、まっすぐ立ってるのに
 }
-# speaker: enemy
+# speaker: eg_yahya
 割れた石をつないだ人がいる。立たせた人がいる。ここまで運んだ人がいる
-# speaker: enemy
+# speaker: eg_yahya
 動かした人の手も、像の一部です。わたしが手帳に描いているのは、それです
 # speaker: narrator
 ヤヒヤが手帳を開いて見せた。頁には、手の絵ばかりが並んでいる。筆を持つ指。継ぎ目を押さえる親指。顔は、一つもない。
 # speaker: heroine
 # emotion: surprised
 全部、手……。顔は、描かないんですか
-# speaker: enemy
+# speaker: eg_yahya
 顔は、描けません。手は、正直なので
 # speaker: eg_hadeel
 明かり、下がってます
@@ -328,7 +316,7 @@ wrong: 鉄は砂漠の鉱山や道具から来たのではありません。刃�
 返事は、来なかった。
 # speaker: narrator
 ハディールが抱えた紙挟みの四角は、二つとも白いままだった。
-# speaker: enemy
+# speaker: eg_yahya
 ハディール。書類は、残っています
 # speaker: narrator
 ハディールが、ようやく振り返った。目は{heroine_name}ではなく、ヤヒヤの手帳を見ていた。
@@ -365,7 +353,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 わたしたち、三週間、言い合ってましたよね。外すか、残すか
 # speaker: eg_hadeel
 でも、この糊を付けた人が、どうやって付けたのか。ちゃんと見ていない。……裏を
-# speaker: enemy
+# speaker: eg_yahya
 裏は、壁に近すぎます。わたしの肩は入らない
 # speaker: eg_hadeel
 わたしの頭も、入りません
@@ -403,31 +391,31 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: narrator
 # pause: 800
 階段の上のほうで、子どもの笑い声がした。
-# speaker: enemy
+# speaker: eg_yahya
 ……耳を、落とすな
 # speaker: narrator
 ヤヒヤが、先に笑った。声を出さない笑い方だった。ハディールは笑わなかった。けれど、紙挟みを持つ指から、力が抜けた。
 # speaker: eg_hadeel
 外せ、って。本人が
-# speaker: enemy
+# speaker: eg_yahya
 残せ、とは、書いていませんね
 # speaker: eg_hadeel
 ただの古い糊じゃ、なかった。……仮、って書いてある。次の誰かが来るのを、待ってたんだ
 # speaker: narrator
 ヤヒヤは、像の耳を長いあいだ見ていた。それから、紙挟みの「外す」の四角を、指で一度だけ叩いた。
-# speaker: enemy
+# speaker: eg_yahya
 外しましょう。……本人の頼みです
-# speaker: enemy
+# speaker: eg_yahya
 外すのは、やはり怖い。……怖いまま、やります
 {
-- battle_score == 3:
-    # speaker: enemy
+- quiz_score == 3:
+    # speaker: eg_yahya
     明かりの人は、問いは三つとも当てました。口を出した所だけ、外れた
-- battle_score == 2:
-    # speaker: enemy
+- quiz_score == 2:
+    # speaker: eg_yahya
     問いを二つ当てて、口を出して外れた。わたしたちと、だいたい同じです
 - else:
-    # speaker: enemy
+    # speaker: eg_yahya
     問いは、外れのほうが多かった。でも、裏をのぞいたのは、あなたです
 }
 # speaker: narrator
