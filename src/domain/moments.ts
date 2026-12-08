@@ -59,9 +59,6 @@ export function scenesAt(moment: Moment): SceneEntry[] {
 export const isMomentQuiz = (battleId: string): boolean => scenes.some((scene) => momentQuizBattle(scene) === battleId);
 /** Whether any scene runs at the moment (the game opens a stage-4 occasion only then; else everything goes on as before). */
 export const momentHasScenes = (moment: Moment) => scenesAt(moment).length > 0;
-/** A tour leg's narration (`# scene: tour_leg`; tour stage 2b), if its leg has one (content:build allows one per leg). */
-export const narrationAt = (moment: Extract<Moment, { kind: "tour" }>): SceneEntry | undefined =>
-  scenes.find((scene) => scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene)));
 
 const byFile = (left: SceneEntry, right: SceneEntry) => {
   const [a, b] = [left.story.storyId, right.story.storyId];

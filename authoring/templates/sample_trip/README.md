@@ -36,7 +36,7 @@
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
-| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話を書くときも、宿の場所のファイルに書く） | `Unknown scene knot: smp_mihon_epilogue` |
+| `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい） | `Unknown scene knot: smp_mihon_epilogue` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
 | `cities/mihon/photos/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
@@ -158,7 +158,7 @@
 | 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい。場面のIDは変わらない） | なし | `smp_mihon_clock_tower.ink`（`places/smp_mihon_clock_tower`） |
 | デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<行き先・出来事>`。デートの地点の場所のファイルの knot） | なし | `smp_mihon_date_tower_square` |
 | 道中交流・会話 | `<交流ID>`（`<頭>_<交流>`） | なし | `smp_mihon_bookmark_stall` |
-| 到着・エピローグ | `<頭>_arrival`・`<頭>_epilogue`（宿の場所のファイルの knot） | なし | `smp_mihon_epilogue` |
+| 到着・エピローグ | `<頭>_arrival`（到着の時点の場面）・`<頭>_epilogue`（宿の場所のファイルの knot） | なし | `smp_mihon_epilogue` |
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`mihon_clock_tower` → `clock_tower`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前（`mihon_tower_square` → `tower_square`）。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語にする。

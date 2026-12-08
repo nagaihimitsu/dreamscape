@@ -24,7 +24,6 @@
       "cairo_nazlet_el_samman"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "eg_cairo_arrival",
     "backdropAssetId": "eg_img_cairo_tower"
   },
   "travel": {
@@ -23451,6 +23450,35 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ピラミッドは、もとは白くなめらかな化粧石に覆われていた。今は大部分が剥がされている（どこへ行ったかの伝えは、この場面では言わない。ギザのフィナーレの問題で扱う）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_arrival",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ハーン・ハリーリはカイロの歴史地区の市場で、土産物を売る店や露店が並ぶ（案内人ハーゼム・宿・名刺・夜の買い物の約束は架空）。"
+            },
+            {
+              "publisher": "The Man in Seat 61",
+              "title": "Cairo to Luxor & Aswan by sleeper train",
+              "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "カイロ⇄ルクソールの夜行の寝台列車は、2023年から Abela Trains が運営する（ハーゼムの誘いは架空）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "أهلا وسهلا",
+              "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%87%D9%84%D8%A7_%D9%88%D8%B3%D9%87%D9%84%D8%A7",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "アハラン・ワ・サハラン（ʔahlan wasahlan）は「ようこそ」の挨拶（ハーゼムの口上は架空）。"
             }
           ]
         }

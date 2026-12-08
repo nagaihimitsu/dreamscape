@@ -1,4 +1,4 @@
-import { storyState, getCityContent } from "../content";
+import { storyState, getCityContent, presentation } from "../content";
 import { tourLegUnderway, tourSceneBadge } from "../domain/tour";
 import {
   sceneChoiceDisplay,
@@ -61,10 +61,11 @@ export function sceneScreenView(game: GameState, encounter: ActiveSceneOnScreen)
         enemy: { emotion: enemy?.expression ?? (frame.speaker === "enemy" ? frame.emotion : "neutral"), mark: enemy?.mark },
       };
     })(),
-    // A scene at no landmark (a date's, the hotel's, a trip's…; stage 4): in a tour's car (its leg's narration
-    // begun, the move not yet: tour stage 3) the leg, even over a road photo; else its background photo's name,
-    // else the place the party is at.
-    placeJa: encounterLandmark?.nameJa ?? tourLegUnderway(game)?.labelJa ?? encounterBackdrop?.nameJa ??
+    // A scene at no landmark (a date's, the hotel's, a trip's…; stage 4): in a tour's car (its leg's scenes before the move, but
+    // one whose background is a map place: tour stage 3, docs/17 stage 1-3) the leg, even over a road photo; else its background
+    // photo's name, else the place the party is at.
+    placeJa: encounterLandmark?.nameJa ?? (activeScene.frame.background && presentation.backgrounds[activeScene.frame.background]?.placeId
+      ? undefined : tourLegUnderway(game)?.labelJa) ?? encounterBackdrop?.nameJa ??
       encounterHereJa ??
       getCityContent(cityOfScene(currentScene, game)).city.nameJa,
     background: activeScene.frame.background,
@@ -94,5 +95,6 @@ export function sceneScreenView(game: GameState, encounter: ActiveSceneOnScreen)
       (game.tour?.status === "running" ? t("ツアーを続ける")
         : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? t("ツアーに出発する") : undefined),
     badgeJa: tourSceneBadge(game),
+    ...(game.occasion?.logo ? { logo: { nameJa: getCityContent(game.currentCityId).city.nameJa } } : {}),
   };
 }

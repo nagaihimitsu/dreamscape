@@ -1,7 +1,7 @@
 import { getCities, getCityContent } from "../content";
 import { deliverSns } from "./sns";
 import { getJourneyForCity } from "../content/journeys";
-import { isAuthoredEpilogueCity, startCityArrival, startCityEpilogue } from "./epilogue";
+import { isAuthoredEpilogueCity, startCityEpilogue } from "./epilogue";
 import { isSceneOpen } from "./game-state-schema";
 import { isCarriedItem, itemUsableIn } from "./item-cities";
 import { isRoundTripDestination, leftCityIds, roundTripPartnerId } from "./round-trip";
@@ -120,9 +120,8 @@ type MomentOpeners = { depart: (state: GameState) => GameState; epilogue: (state
 let openers: MomentOpeners | undefined;
 export function registerMomentOpeners(next: MomentOpeners): void { openers = next; }
 const openDepartureMoment = (state: GameState): GameState => {
-  if (openers) return openers.depart(state);
-  const arrived = leaveForNextCity(state);
-  return arrived === state ? state : startCityArrival(arrived, arrived.revision);
+  // (The next city's arrival opens through its moment: occasion.ts registers it.)
+  return openers ? openers.depart(state) : leaveForNextCity(state);
 };
 
 /** Advance a configured journey only after the current city's result and epilogue.

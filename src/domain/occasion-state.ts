@@ -11,11 +11,12 @@ import { stableContentId } from "./stable-id";
  * The main steps (本筋の組, 0) of the moments: a visit's guide, observation and battle; a date and its
  * 「交際開始」 screen; stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
  * a map event's moment, the hotel's sleep, the city's epilogue, the departure (the items left behind,
- * then the next city), an arrival's logo and its conversation; tour stages 2b and 3: a tour leg's
- * narration ("leg"; `after leg` follows it) and its move ("leg_move": the leg's place and minutes).
+ * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
+ * negative priority, after it by a positive one; docs/17 1-3); tour stages 2b and 3: a tour leg's move ("leg_move": the leg's
+ * place and minutes; its scenes, the leg's narration among them, come before it).
  */
-export const OCCASION_PARTS = ["guide", "observe", "battle", "date", "ending", "move", "ticket", "sleep", "epilogue", "depart", "logo", "arrival",
-  "leg", "leg_move"] as const;
+export const OCCASION_PARTS = ["guide", "observe", "battle", "date", "ending", "move", "ticket", "sleep", "epilogue", "depart", "logo",
+  "leg_move"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 
@@ -87,5 +88,10 @@ export const occasionSchema = z.object({
   onClose: z.literal("epilogue").optional(),
   /** The 「交際開始」 screen is showing (a step of the date's occasion; saved, so a reload shows it again). */
   romanceEnding: z.literal(true).optional(),
+  /**
+   * An arrival's city-name logo shows over the scene its "logo" part was followed by (a city reached for the first time; docs/17
+   * 1-3): the scene waits under it until it ends (saved, so a reload shows it again).
+   */
+  logo: z.literal(true).optional(),
 }).strict();
 export type Occasion = z.infer<typeof occasionSchema>;

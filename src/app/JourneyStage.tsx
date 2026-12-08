@@ -21,8 +21,8 @@ export function JourneyStage({ game, cityJa, reasoning, landmarkId, idle, nextSt
   return (
     <div className="journey-stage" aria-label={t("旅の進行")}>
       <span>
-        {game.activeEpilogue?.kind === "arrival" ? t("{city}に到着", { city: cityJa })
-          : game.activeEpilogue?.kind === "tour_leg" ? runningTour(game)?.titleJa ?? t("ツアー") : reasoning
+        {game.occasion?.kind === "arrive" && game.activeScene ? t("{city}に到着", { city: cityJa })
+          : game.occasion?.kind === "tour" && game.activeScene ? runningTour(game)?.titleJa ?? t("ツアー") : reasoning
           ? t("{place} · 推理クイズ", { place: landmarks.find((item) => item.id === landmarkId)?.nameJa ?? "" })
           : idle && nextStoryBattle
             ? nextStoryBattle.titleJa
@@ -34,8 +34,9 @@ export function JourneyStage({ game, cityJa, reasoning, landmarkId, idle, nextSt
             : getCurrentEpisode(game).titleJa}
       </span>
       <span>
-        {game.activeEpilogue
-          ? game.activeEpilogue.kind === "arrival" ? t("旅のはじまり") : game.activeEpilogue.kind === "tour_leg" ? t("ツアーの移動") : t("都市エピローグ")
+        {game.activeEpilogue ? t("都市エピローグ")
+          : game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
+          : game.occasion?.kind === "tour" && game.activeScene ? t("ツアーの移動")
           : game.activeTourism
             ? game.activeTourism.phase === "guide"
               ? t("観光案内")

@@ -31,16 +31,9 @@ function sampleWith(changes: Record<string, (text: string) => string>): ContentS
 const onlyStarter = (knots: string) => (text: string) => `${text.split("\n").filter((line) => line.trim() !== "# then: epilogue").join("\n")}\n${knots}`;
 const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene\n# at: ${at}\n# priority: -1\n${extra}# then: epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
 const NO_WAY = /No way to start the epilogue of city mihon/u;
-/** A city arrival for mihon (the sample has none): a knot of the hotel's place file, its conversation's head given. */
-const arrival = (head: string) => ({
-  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "smp_mihon_arrival" }),
-  "cities/mihon/smp_mihon_hotel.ink": (text: string) =>
-    `${text}\n=== smp_mihon_arrival ===\n# scene: arrival\n${head}# background: smp_bg_mihon_hotel\n# speaker: heroine\n「着いたね」\n-> END\n`,
-});
 
 describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
-  it("stops a then: epilogue only at a moment that never opens: an arrival of a city without one, a counter without admission, a trip that goes nowhere", () => {
-    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("arrive mihon")) }))).toThrow(NO_WAY);
+  it("stops a then: epilogue only at a moment that never opens: a counter without admission, a trip that goes nowhere", () => {
     expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("ticket mihon_clock_tower")) }))).toThrow(NO_WAY);
     expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("trip walk from mihon_library to mihon_library")) }))).toThrow(NO_WAY);
     // The hotel's moment and a trip on a route of its mode come again whenever the player rests or travels.
@@ -48,12 +41,10 @@ describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
     expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("trip walk from mihon_library")) }))).not.toThrow();
   });
 
-  it("reaches an arrival's own then: epilogue, and an arrival's scene whose condition holds as the city starts", () => {
-    expect(() => validateContent(sampleWith({ ...arrival("# then: epilogue\n"), [CITY_END]: onlyStarter("") }))).not.toThrow();
-    const plain = arrival("");
-    expect(() => validateContent(sampleWith({ ...plain, [CITY_END]: onlyStarter(talk("arrive mihon")) }))).not.toThrow();
+  it("reaches an arrival's scene whose condition holds as the city starts (the arrival's moment opens as the city is reached; docs/17 1-3)", () => {
+    expect(() => validateContent(sampleWith({ [CITY_END]: onlyStarter(talk("arrive mihon")) }))).not.toThrow();
     // The arrival comes once, as the city starts: a condition that only later play makes true never holds there.
-    expect(() => validateContent(sampleWith({ ...plain,
+    expect(() => validateContent(sampleWith({
       [CITY_END]: onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n")) }))).toThrow(NO_WAY);
   });
 });
@@ -84,7 +75,8 @@ describe("the warnings of every moment (2.5, 2.6)", () => {
     const result = validateContent(sampleWith({ [CITY_END]: (text) => `${text}${knot("smp_mihon_zz_arrive", "arrive mihon")}` +
       `${knot("smp_mihon_zz_trip", "trip walk from mihon_library to mihon_library")}` }));
     const notes = result.warnings.filter((warning) => warning.kind === "scene-tag").map((warning) => warning.message);
-    expect(notes).toContainEqual(expect.stringMatching(/^smp_mihon_zz_arrive: # at: arrive mihon never runs/u));
+    // A city's arrival opens whenever a scene is written at it (docs/17 1-3): no city needs an arrival story for it.
+    expect(notes.some((note) => note.startsWith("smp_mihon_zz_arrive:"))).toBe(false);
     expect(notes).toContainEqual(expect.stringMatching(/^smp_mihon_zz_trip: # at: trip walk from mihon_library to mihon_library never runs/u));
     expect(result.warnings).toContainEqual({ kind: "same-priority",
       message: expect.stringContaining("smp_mihon_finale_sweets, smp_mihon_bookmark_stall have priority -1 at finale mihon") });
@@ -134,13 +126,12 @@ describe("A10 after a then: (3.3 check 6, 2.3)", () => {
 describe("an epilogue's spending # on_done: (A21)", () => {
   const EPILOGUE = "cities/mihon/smp_mihon_hotel.ink";
   const spends = (text: string) => text.replace("# background: smp_bg_mihon_hotel\n", "# on_done: money -5\n# background: smp_bg_mihon_hotel\n");
-  const STOP = /An arrival or an epilogue the game starts by itself takes no # on_done: that spends money/u;
+  const STOP = /An epilogue the game starts by itself takes no # on_done: that spends money/u;
 
-  it("lets an epilogue its city starts by a then: epilogue spend, and stops one the game starts by itself, and an arrival's", () => {
+  it("lets an epilogue its city starts by a then: epilogue spend, and stops one the game starts by itself", () => {
     expect(() => validateContent(sampleWith({ [EPILOGUE]: spends }))).not.toThrow();
     // Without the city's then: epilogue lines, the game starts the epilogue by itself.
     expect(() => validateContent(sampleWith({ [EPILOGUE]: spends, [CITY_END]: onlyStarter("") }))).toThrow(STOP);
-    expect(() => validateContent(sampleWith(arrival("# on_done: money -5\n")))).toThrow(STOP);
   });
 });
 

@@ -5,14 +5,14 @@ import { deliverSns } from "./sns";
 import { recordAlbumPhoto } from "./album";
 import { recordGlossaryTerms } from "./glossary";
 import { metPersonIds, recordMetTimes } from "./met-people";
-import { advanceOccasion, closeRomanceEnding, enterShop, openOccasion, shopScenesNow } from "./occasion";
+import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion, shopScenesNow } from "./occasion";
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime,
   getSceneOptionAvailability, proceedFromTourism,
 } from "./scene";
-import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, completeArrivalLogo, epilogueChoiceDisplay } from "./epilogue";
+import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay } from "./epilogue";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
 import { openTourism, advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
@@ -72,8 +72,9 @@ export type PlayerAction =
   | { kind: "rest"; mode: TravelMode; viaPlaceId: string | null }
   | { kind: "depart" }
   | { kind: "read_epilogue" }
-  // Arrival and city epilogue: EpilogueScreen (the arrival logo ends by itself).
+  // An arrival's city-name logo over its scene (SceneScreen; it ends by itself).
   | { kind: "arrival_logo" }
+  // The city epilogue: EpilogueScreen.
   | { kind: "epilogue_next" }
   | { kind: "epilogue_choose"; index: number }
   // Sightseeing: TourismScreen, ObservationViewer, the clue book's 「資料を読む」.
@@ -120,6 +121,7 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   if (screen === "romance_ending") return [{ kind: "romance_close" }];
   const encounter = screen === "scene" ? state.activeScene : null;
   if (encounter) {
+    if (state.occasion?.logo) return [{ kind: "arrival_logo" }];
     if (encounter.frame.choices.length)
       return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "scene_choose", index: choice.index }));
@@ -127,7 +129,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   }
   const epilogue = state.activeEpilogue;
   if (epilogue) {
-    if (epilogue.kind === "arrival" && !epilogue.logoComplete) return [{ kind: "arrival_logo" }];
     if (epilogue.frame.choices.length)
       return played ?? epilogue.frame.choices.filter((choice) => epilogueChoiceDisplay(state, choice.index).show === "open")
         .map((choice) => ({ kind: "epilogue_choose", index: choice.index }));

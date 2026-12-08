@@ -1,4 +1,4 @@
-import { battles, dates, episodes, getCityContent, landmarks, sceneConditions, scenes } from "../content";
+import { battles, dates, episodes, landmarks, sceneConditions, scenes } from "../content";
 import { knotOf, storyFileOf } from "../content/story-address";
 import { meets } from "./conditions";
 import type { GameState } from "./game-state-schema";
@@ -29,14 +29,9 @@ export function sceneConditionReader(state: Readonly<GameState>): ConditionReade
 export function activeSceneStoryId(state: Readonly<GameState>): string | null {
   if (state.activeScene) return state.activeScene.storyId;
   const epilogue = state.activeEpilogue;
-  if (epilogue?.kind === "tour_leg") {
-    // A tour leg's narration (tour stage 2b): its scene's knot.
-    const scene = scenes.find((item) => item.id === epilogue.episodeId);
-    return scene?.story.knot ?? null;
-  }
   if (epilogue) {
     const episode = episodes.find((item) => item.id === epilogue.episodeId);
-    return (epilogue.kind === "arrival" ? episode && getCityContent(episode.cityId).city.arrivalStoryId : episode?.epilogueStoryId) ?? null;
+    return episode?.epilogueStoryId ?? null;
   }
   const tourism = state.activeTourism;
   if (tourism) return tourism.phase === "guide" ? landmarks.find((item) => item.id === tourism.landmarkId)?.guideStoryId ?? null : null;

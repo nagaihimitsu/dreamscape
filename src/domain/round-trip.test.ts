@@ -3,7 +3,6 @@ import { cityContents } from "../content";
 import { cityStart, clearCity, withEpilogueRead } from "../dev/scenario-builders";
 import { installTestCity } from "../dev/test-cities";
 import { departToNextCity, getPlayerDeparture, isJourneyComplete } from "./city-travel";
-import { canBeginArrival } from "./epilogue";
 import { createGame, validateGameState, type GameState } from "./game";
 import { itemHeldIn, itemUsableIn } from "./item-cities";
 import { cityReached } from "./round-trip";
@@ -13,14 +12,8 @@ import { cityReached } from "./round-trip";
 
 /** The state reloaded as a save would be (the save's checks run). */
 const reloaded = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
-/** Free time again: the arrival's conversation (when one began) set aside, as after reading it. */
-const freeTime = (state: GameState): GameState => ({ ...state, activeEpilogue: null, occasion: null });
-/** Read with an arrival written for both cities (only its presence is read: canBeginArrival). */
-function withArrival<T>(read: () => T): T {
-  const cities = [cityContents.milano.city, cityContents.test_city.city];
-  for (const city of cities) city.arrivalStoryId = "arrivals/round_trip_test";
-  try { return read(); } finally { for (const city of cities) delete city.arrivalStoryId; }
-}
+/** Free time again: the arrival's moment (when one opened) set aside, as after playing it. */
+const freeTime = (state: GameState): GameState => ({ ...state, activeEpilogue: null, activeScene: null, occasion: null });
 /** Leave for the round trip's other city now, and check the save. */
 function travel(state: GameState): GameState {
   const moved = departToNextCity(state, state.revision);
@@ -54,22 +47,21 @@ describe("a round trip between two cities", () => {
     // The two cities count their days on: the next morning is day 2, not day 1 again.
     expect(there.travel).toMatchObject({ day: holding.travel.day + 1, minute: 540, hotelPlaceId: "test_hotel" });
     expect(cityReached(there, "milano")).toBe(true);
-    // An arrival (were there one: Milan and its copy have none) begins on the first arrival only.
-    expect(withArrival(() => canBeginArrival(freeTime(there)))).toBe(true);
+    // The arrival's logo (were there arrival scenes: Milan and its copy have none) shows on the first arrival only: a city not
+    // left before (moments.test.ts plays it).
+    expect(there.leftCityIds).not.toContain("test_city");
 
     const away = freeTime(there);
     expect(getPlayerDeparture(away)?.city.id).toBe("milano");
     const back = travel(away);
     expect(back.currentCityId).toBe("milano");
     expect(back.leftCityIds).toEqual(["milano", "test_city"]);
-    expect(withArrival(() => canBeginArrival(back))).toBe(false);
     expect(back.inventory.blue_pick).toBe("held");
     expect(itemUsableIn(back, "blue_pick", "milano")).toBe(true);
     expect(back.travel.day).toBe(holding.travel.day + 2);
 
-    // And again: no arrival there the second time.
+    // And again: no logo there the second time (the city was left before).
     const again = travel(back);
-    expect(withArrival(() => canBeginArrival(freeTime(again)))).toBe(false);
     expect(again.leftCityIds).toEqual(["milano", "test_city"]);
   });
 

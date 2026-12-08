@@ -8,7 +8,6 @@ import { battleCityId } from "./chapter";
 import type { GameState } from "./game-state-schema";
 import type { MetTime } from "./met-times";
 import { sceneCompleted } from "./scene-completed";
-import { cityReached } from "./round-trip";
 
 // The people met on the journey (2026-11-11 user decision; widened 2026-11-13), from the records the game keeps, never a
 // relationship value; 旅の記録's 「出会った人」 (src/features/journey/met-people.ts) lists them. And the record of when and
@@ -42,7 +41,6 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  */
 export function metPeople(game: Readonly<GameState>): MetEntry[] {
   const cityIds = journeyCityIds(game);
-  const reached = (cityId: string) => cityReached(game, cityId);
   const met: MetEntry[] = [];
   const add = (entry: MetEntry) => {
     const same = met.find((item) => item.id === entry.id || (item.cityId === entry.cityId && item.nameJa === entry.nameJa));
@@ -62,14 +60,12 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
       for (const person of scene.people.flatMap((id) => storyState.people.filter((item) => item.id === id)))
         add({ id: person.id, cityId: person.cityId, nameJa: person.nameJa, ...words(person.descriptionJa, person.titleJa), ...portrait(person.characterId) });
   };
-  const isArrival = (scene: (typeof scenes)[number]) => !!scene.main && "arrival" in scene.main;
-  addPeopleOf(cityIds.flatMap((cityId) => scenes.filter((scene) => isArrival(scene) && scene.cityId === cityId && sceneCompleted(scene, game, reached))));
   addPeopleOf(game.seenSceneIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId && INSERTED_KINDS.includes(scene.kind))));
   for (const record of game.battleRecords) {
     const entry = quizPartnerEntry(record.battleId);
     if (entry) add(entry);
   }
-  const other = scenes.filter((scene) => !isArrival(scene) && !INSERTED_KINDS.includes(scene.kind) && sceneCompleted(scene, game, reached));
+  const other = scenes.filter((scene) => !INSERTED_KINDS.includes(scene.kind) && sceneCompleted(scene, game));
   addPeopleOf([...other.filter((scene) => !(scene.main && "epilogue" in scene.main)), ...other.filter((scene) => !!scene.main && "epilogue" in scene.main)]);
   // Debug's (GameState.debugMetIds), last, in the order Debug recorded them.
   if (game.debugMetIds?.length) {

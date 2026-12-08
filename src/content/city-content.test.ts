@@ -9,7 +9,6 @@ import { validateJourney } from "../../scripts/journey-validation";
 import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import battleData from "./generated/content/battles/catalog.json";
@@ -152,8 +151,7 @@ describe("Milan city content", () => {
     const finale = result.journey.episodes.find(
       (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
     )!;
-    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length +
-      getCities().filter((city) => city.arrivalStoryId).length;
+    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length;
     expect(result.epilogueScenarios).toBe(8 * cityConversations);
     const versions: string[] = [];
     for (const [stage, dating] of [

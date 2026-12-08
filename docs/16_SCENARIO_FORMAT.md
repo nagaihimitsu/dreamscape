@@ -260,7 +260,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 
 場面のID（場面の住所）を knot の名前にしました。ゲームが読むデータは、場面の住所の書き方（`places/eg_cairo_hotel.eg_cairo_epilogue` → `eg_cairo_epilogue`）と、声と曲の索引（`scene-audio.json`）のキーだけが変わり、中身は前と同じことを確かめました。
 
-- **場面の住所**：knot の名前（その knot の中の stitch は `<knot>.<stitch>`）。デート・クイズの相手・案内・道中交流の欄は、すぐ下の knot の名前を場面にする（前と同じく書かなくてよい）。書く所は、エピソードの欄の `epilogue_story:`（例：`epilogue_story: eg_cairo_epilogue`）と、都市のデータファイルの `arrivalStoryId`（例：`"arrivalStoryId": "eg_cairo_arrival"`）。
+- **場面の住所**：knot の名前（その knot の中の stitch は `<knot>.<stitch>`）。デート・クイズの相手・案内・道中交流の欄は、すぐ下の knot の名前を場面にする（前と同じく書かなくてよい）。書く所は、エピソードの欄の `epilogue_story:`（例：`epilogue_story: eg_cairo_epilogue`）。（都市のデータファイルの `arrivalStoryId` は、2026-12-08に[場面を1つにする](17_ONE_SCENE.md)の段階1-3でなくした。到着の会話は到着の時点の場面。）
 - **knot の名前は全旅行編で1つずつ**：同じ名前の knot が2つあると、ビルドが両方のファイルを示して止める（旅行編をまたいでも。ゲームは旅行編をいくつも読み込むため）。どの旅行編も、接頭辞の付いた名前で重なっていなかった。
 - **台本のファイル**：台本のID（`places/<ファイル名>`）は、ファイルの名前として残る（コンパイルした台本・場面の表 `scenes.json` の `story.storyId`・会話の表情と反応の表）。旅行編の部品（`journey-parts/<旅行編>.json`）に、knot ごとの台本のID `knots` を足した。ゲームは読み込むときにそれを覚え、場面を、その knot を持つ台本の knot から始める。
 - **セーブ**：アルバムの写真と途中の道中交流が場面の住所を持つので、セーブの版を v27 に上げた（[セーブの版](07_DATA_AND_TESTS.md#セーブの版)。v26 のセーブは古い版として残す）。場面の指紋は変わらない。既読の記録は版を上げない（観光案内・エピローグなど、場面の住所で印を付けた台詞は、もう一度未読になる）。

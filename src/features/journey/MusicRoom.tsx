@@ -14,7 +14,6 @@ import { withNames } from "../romance/names";
 import { heardTracks, heardVoices, sceneCompleted, sceneGroup, type RoomVoice } from "./music-room";
 import { SCENE_NAMES } from "./scene-names";
 import { visitedPlaceIdsIn } from "./visited-places";
-import { cityReached } from "../../domain/round-trip";
 import "./music-room.css";
 
 /**
@@ -58,8 +57,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
   const { tracks, voices } = useMemo(() => {
     const journey = getJourneyForCity(game.currentCityId);
     const cityIds = journey?.cities.map((city) => city.id) ?? [game.currentCityId];
-    const reached = (cityId: string) => cityReached(game, cityId);
-    const done = scenes.filter((scene) => sceneCompleted(scene, game, reached));
+    const done = scenes.filter((scene) => sceneCompleted(scene, game));
     const group = (scene: SceneEntry) => {
       const { key, labelJa } = sceneGroup(scene, SCENE_NAMES);
       return { key, labelJa: withNames(labelJa, game) };

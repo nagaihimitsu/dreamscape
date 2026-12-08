@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（2026-11-10 に新しい書き方へ形を移した）
 
-// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
+// 到着。都市に着いた時点の場面（# at: arrive delhi・# priority: +1。都市の名前の絵の後に出る）。
 // 【3】足した札：カムラの段ボールのメモを受け取る
 // 旅の最初の場面は、この前の空港の場面（gt_delhi_inserts.ink の gt_delhi_arrive_hands。ロゴの前）。
 // 落花生の前振り（2026-11-23）：彼女が落花生を目で追う → カムラが一粒くれて「欲しいものは、欲しいと言いなさい」。
@@ -11,7 +11,9 @@ INCLUDE modules.ink
 // 2026-12-03 改稿：宿の主人の出迎えと挨拶を足し、メモを書く理由と「五つ回ってきなさい」を台詞にした。
 // メモがデリー編の行き先の一覧（四つの観光地と、フィナーレの五行目）だと、ここで分かるようにする。
 === gt_delhi_arrival ===
-# scene: arrival
+# scene
+# at: arrive delhi
+# priority: +1
 # person: gt_kamla
 # on_done: item gt_delhi_kamla_memo
 # background: gt_bg_delhi_hotel_alley

@@ -67,25 +67,10 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       options.push(option);
     }
     const inserted = INSERTED_KINDS.includes(head.kind);
-    // A tour leg's narration (tour stage 2b): no catalog points at it; its # at: names its leg.
-    const narration = head.kind === "tour_leg";
     // A moment quiz (時点のクイズ, 2026-11-18): a battle's knot with # at: runs as a turn of that moment, not on the map.
     const momentQuiz = head.kind === "battle" && head.at.length > 0;
     const main = input.mains.find((item) => item.address === address);
-    // `after leg` follows a leg's narration (tour stage 3): a tour's event step has none.
-    for (const moment of head.at) if ("tour" in moment && head.priority === "after leg" && input.tourStep?.(moment.tour, moment.step)?.kind !== "leg")
-      throw new Error(`# priority: after leg needs a leg of the tour: ${label} is at # at: ${momentText(moment)}, which is not a leg (A2)`);
-    if (narration) {
-      const first = head.at[0];
-      const leg = head.at.length === 1 && first && "tour" in first ? first : undefined;
-      if (!leg || input.tourStep?.(leg.tour, leg.step)?.kind !== "leg")
-        throw new Error(`A tour leg's narration names its leg once: # at: tour <tour> <leg> (${label}${head.at.length ? `; # at: ${head.at.map(momentText).join(", ")}` : ""})`);
-      for (const key of ["priority", "repeat", "when", "until", "on_done", "then", "person"] as const) if (knot.head.some((tag) => tag.key === key))
-        throw new Error(`A tour leg's narration takes no # ${key}: (${label}): it is read as its leg starts, with nothing to choose and nothing it does`);
-      if (reached.some((item) => item.choices.length))
-        throw new Error(`A tour leg's narration has no choices (${label}): write the in-car conversation as the leg's encounter (# scene, # priority: after leg)`);
-      if (main) throw new Error(`The narration ${label} is also the main part ${JSON.stringify(main.main)} of a catalog`);
-    } else if (inserted) {
+    if (inserted) {
       if (!head.at.length) throw new Error(`The scene ${label} needs # at: (visit <landmark>, visit any or place <place>; an inserted ${head.kind})`);
       if (head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
       if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide, battle or date knot`);
@@ -116,7 +101,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
           "a battle's knot with # at: (a reasoning quiz placed at a moment) reads its # when: and # until: when its turn comes instead");
     }
     // An inserted scene's city: its moments' (visit any, bare hotel and a trip without places: the city of the file's other scenes, settled below).
-    const atMoments = inserted || narration || momentQuiz;
+    const atMoments = inserted || momentQuiz;
     const cities = atMoments ? [...new Set(head.at.map((moment) => momentCity(input, moment, label)).filter((city): city is string => !!city))] : [main!.cityId];
     if (cities.length > 1) throw new Error(`The moments of ${label} are in different cities (${cities.join(", ")}); one scene belongs to one city`);
     const cityId: string | undefined = cities[0];
@@ -652,40 +637,5 @@ export function momentQuizWarnings(scenes: readonly SceneEntry[], context: Momen
         "apply on its first play only: when it runs again they give and spend nothing (a battle's tags apply once; not stopped)" });
     return warnings;
   });
-}
-
-/**
- * The rules of a tour's steps across the place files (tour stages 2b, 3; `# at: tour <tour> <step>`): a leg has at most one narration
- * (`# scene: tour_leg`) and at most one scene after it (`# priority: after leg`: the in-car encounter, before the leg moves the
- * party; 2026-11-26: more than one when each has a `# when:`, e.g. one for each offer the tour is bought through). That scene runs once on the one day of the tour, whose price covers it: it neither spends nor gives money,
- * offers no 「また今度」 and does not repeat. Returns the errors (content:build stops on them).
- */
-export function tourMomentErrors(scenes: readonly SceneEntry[]): string[] {
-  const errors: string[] = [];
-  const legs = new Map<string, { narrations: string[]; inCar: string[] }>();
-  for (const scene of scenes) for (const moment of scene.at) {
-    if (!("tour" in moment)) continue;
-    const key = momentText(moment);
-    const leg = legs.get(key) ?? { narrations: [], inCar: [] };
-    legs.set(key, leg);
-    if (scene.kind === "tour_leg") leg.narrations.push(scene.id);
-    if (scene.priority !== "after leg") continue;
-    leg.inCar.push(scene.id);
-    const spends = [...scene.options.filter((option) => option.money !== undefined).map((option) => `the choice ${option.id}'s # money:`),
-      ...(scene.done.money !== undefined ? ["# on_done: money"] : []),
-      ...scene.options.filter((option) => option.later).map((option) => `the choice ${option.id}'s # later (「また今度」)`),
-      ...(scene.repeat === "always" ? ["# repeat: always"] : [])];
-    if (spends.length)
-      errors.push(`The in-car encounter ${scene.id} (# at: ${key}, # priority: after leg) takes no ${spends.join(", ")}: it runs once on the tour's day, ` +
-        "whose price covers it (no money, no 「また今度」, no repetition)");
-  }
-  for (const [key, leg] of legs) {
-    if (leg.narrations.length > 1) errors.push(`A tour leg has one narration: ${leg.narrations.join(", ")} are all # scene: tour_leg at # at: ${key}`);
-    const unconditioned = leg.inCar.filter((id) => !scenes.find((scene) => scene.id === id)?.when);
-    if (leg.inCar.length > 1 && unconditioned.length)
-      errors.push(`A tour leg has at most one in-car encounter, or each has a # when: (e.g. # when: tour <tour> by <offer>): ` +
-        `${leg.inCar.join(", ")} are all # priority: after leg at # at: ${key}, and ${unconditioned.join(", ")} has no # when:`);
-  }
-  return errors;
 }
 

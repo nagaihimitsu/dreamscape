@@ -73,15 +73,14 @@ describe("matching a scene's # at: to a moment (moments.ts)", () => {
     expect(atMatches({ trip: "taxi" }, { kind: "trip", cityId: "milano", modeId: "taxi", from: "a", to: "b" }, egypt)).toBe(false);
   });
 
-  it("orders a moment's scenes: negative by priority then file then written order, after <part> by file, positive after", () => {
+  it("orders a moment's scenes: negative by priority then file then written order, positive after", () => {
     addTalk("zz_test_b", "agra", [{ arrive: "agra" }], -1, 1);
     addTalk("zz_test_a", "agra", [{ arrive: "agra" }], -1, 0);
     addTalk("zz_test_first", "agra", [{ arrive: "agra" }], -3);
-    addTalk("zz_test_logo", "agra", [{ arrive: "agra" }], "after logo");
-    addTalk("zz_test_after", "agra", [{ arrive: "agra" }], 2);
-    // (Agra's own +1, the reel of GT-4, comes before the fictional +2.)
+    addTalk("zz_test_after", "agra", [{ arrive: "agra" }], 3);
+    // (Agra's own +1, its conversation under the city-name logo, and +2, the reel of GT-4, come before the fictional +3.)
     expect(momentSchedule({ kind: "arrive", cityId: "agra" })).toEqual({
-      before: ["zz_test_first", "zz_test_a", "zz_test_b"], after: ["gt_agra_arrive_reel", "zz_test_after"], afterPart: { logo: ["zz_test_logo"] } });
+      before: ["zz_test_first", "zz_test_a", "zz_test_b"], after: ["gt_agra_arrival", "gt_agra_arrive_reel", "zz_test_after"], afterPart: {} });
   });
 });
 
@@ -147,7 +146,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
 });
 
 describe("the departure and the arrival (2.3, 4.2)", () => {
-  it("back in a city a round trip left (行き来できる都市), runs the arrival's scenes without its logo and conversation", () => {
+  it("back in a city a round trip left (行き来できる都市), runs the arrival's scenes without its logo (its conversation was seen once)", () => {
     // Delhi made the city of a round trip to Agra (no next city), in memory for this test.
     const delhi = getCityContent("delhi").city;
     const next = delhi.nextCityId;
@@ -163,56 +162,53 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     const back = restore(openOccasion(there, { kind: "depart" }, there.revision, () => 0));
     const met = playUntil(back, (state) => state.activeScene?.sceneId === "zz_test_back");
     expect(met.currentCityId).toBe("delhi");
-    expect(met.occasion).toMatchObject({ kind: "arrive", cityId: "delhi", parts: ["logo", "arrival"] });
+    expect(met.occasion).toMatchObject({ kind: "arrive", cityId: "delhi", parts: ["logo"] });
+    expect(met.occasion?.logo).toBeUndefined();
     const free = playUntil(met, (state) => !state.occasion && !state.activeScene);
     expect(free.activeEpilogue).toBeNull();
     expect(screenFor(free)).toBe("free_time");
   });
 
-  it("runs the departure's scenes before the items are left behind, then the arrival's before the logo, after it and after the conversation", () => {
+  it("runs the departure's scenes before the items are left behind, then the arrival's before the logo, under it and after", () => {
     addTalk("zz_test_depart", "delhi", [{ depart: "delhi" }], -1);
     addTalk("zz_test_opening", "agra", [{ arrive: "agra" }], -1);
-    addTalk("zz_test_logo", "agra", [{ arrive: "agra" }], "after logo");
-    addTalk("zz_test_arrived", "agra", [{ arrive: "agra" }], 1);
+    // After Agra's conversation (+1) and its reel (+2).
+    addTalk("zz_test_arrived", "agra", [{ arrive: "agra" }], 3);
     // The epilogue read (a city is left only after it), then the departure 「…へ出発」 opens its moment, still in Delhi.
     const read = withEpilogueRead(completedCity("delhi"));
     const departing = restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0));
     const leaving = playUntil(departing, (state) => state.activeScene?.sceneId === "zz_test_depart");
     expect(leaving.currentCityId).toBe("delhi");
     expect(leaving.occasion).toMatchObject({ kind: "depart", cityId: "delhi", parts: ["depart"] });
-    // Then Agra: its scene before the logo (the opening of a city), the logo, the scene after it, the conversation, +1.
+    // Then Agra: its scene before the logo (the opening of a city), the logo over its conversation (+1), the scenes after it.
     const opening = playUntil(leaving, (state) => state.activeScene?.sceneId === "zz_test_opening");
     expect(opening.currentCityId).toBe("agra");
-    expect(opening.occasion).toMatchObject({ kind: "arrive", cityId: "agra", parts: ["logo", "arrival"] });
-    expect(opening.activeEpilogue).toBeNull();
-    const logo = playUntil(opening, (state) => state.activeEpilogue?.kind === "arrival");
-    expect(logo.activeEpilogue?.logoComplete).toBe(false);
-    const afterLogo = playUntil(logo, (state) => !!state.activeScene);
-    expect(afterLogo.activeScene?.sceneId).toBe("zz_test_logo");
-    expect(afterLogo.occasion?.ran).toEqual(["logo"]);
-    const talk = playUntil(afterLogo, (state) => state.activeEpilogue?.kind === "arrival");
-    expect(talk.activeEpilogue?.logoComplete).toBe(true);
-    const after = playUntil(talk, (state) => !!state.activeScene);
-    expect(after.activeScene?.sceneId).toBe("zz_test_arrived");
+    expect(opening.occasion).toMatchObject({ kind: "arrive", cityId: "agra", parts: ["logo"], ran: [] });
+    expect(opening.occasion?.logo).toBeUndefined();
+    const logo = playUntil(opening, (state) => state.activeScene?.sceneId === "gt_agra_arrival");
+    expect(logo.occasion).toMatchObject({ ran: ["logo"], logo: true });
+    expect(listPlayerActions(logo)).toEqual([{ kind: "arrival_logo" }]);
+    const talk = playUntil(logo, (state) => !state.occasion?.logo);
+    expect(talk.activeScene?.sceneId).toBe("gt_agra_arrival");
+    const after = playUntil(talk, (state) => state.activeScene?.sceneId === "zz_test_arrived");
     const free = playUntil(after, (state) => !state.occasion);
-    expect(free.seenSceneIds).toEqual(expect.arrayContaining(["zz_test_depart", "zz_test_opening", "zz_test_logo", "zz_test_arrived"]));
+    expect(free.seenSceneIds).toEqual(expect.arrayContaining(["zz_test_depart", "zz_test_opening", "gt_agra_arrival", "zz_test_arrived"]));
     expect(screenFor(free)).toBe("free_time");
   });
 
-  it("an arrival's # then: (decision 36) moves on from it: the arrival's moment opens for it, the move follows the conversation", () => {
-    const { arrivalStoryId } = getCityContent("agra").city;
+  it("an arrival's # then: (decision 36) moves on from it: the move follows the conversation", () => {
     const place = getCityContent("agra").travel.places.find((item) => item.id !== getCityContent("agra").travelSettings.hotelPlaceId)!.id;
-    // The arrival's own scene entry (a place file's knot) gets the then:.
-    const existing = (scenes as SceneEntry[]).find((scene) => scene.main && "arrival" in scene.main && scene.main.arrival === "agra")!;
-    expect(existing.story.knot).toBe(arrivalStoryId);
+    // The arrival's conversation is a scene at the arrival's moment (docs/17 1-3); its head gets the then:.
+    const existing = (scenes as SceneEntry[]).find((scene) => scene.id === "gt_agra_arrival")!;
+    expect(existing.at).toEqual([{ arrive: "agra" }]);
     const before = existing.then;
     existing.then = { move: place };
     undo.push(() => { existing.then = before; });
     const read = withEpilogueRead(completedCity("delhi"));
     const arrived = playUntil(restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0)),
-      (state) => state.currentCityId === "agra" && state.activeEpilogue?.kind === "arrival" && !!state.activeEpilogue.logoComplete);
+      (state) => state.activeScene?.sceneId === "gt_agra_arrival" && !state.occasion?.logo);
     expect(arrived.occasion).toMatchObject({ kind: "arrive", then: { move: place } });
-    const moved = playUntil(arrived, (state) => !state.activeEpilogue);
+    const moved = playUntil(arrived, (state) => !state.activeScene);
     expect(moved.travel.currentPlaceId).toBe(place);
   });
 });

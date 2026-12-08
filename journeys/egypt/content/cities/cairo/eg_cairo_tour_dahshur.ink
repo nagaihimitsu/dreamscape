@@ -25,7 +25,7 @@ INCLUDE modules.ink
 === eg_cairo_tour_dahshur_morning ===
 # scene
 # at: tour eg_cairo_tour_dahshur out
-# priority: -1
+# priority: -2
 # person: eg_tarek
 # sources: none
 # background: eg_bg_cairo_hotel
@@ -67,7 +67,8 @@ INCLUDE modules.ink
 
 // 【ツアー】out の語り（宿からメンフィスへ）
 === eg_cairo_tour_dahshur_out_leg ===
-# scene: tour_leg
+# scene
+# priority: -1
 # at: tour eg_cairo_tour_dahshur out
 # background: default_scene
 # ambience: eg_amb_taxi_traffic
@@ -219,7 +220,8 @@ INCLUDE modules.ink
 
 // 【ツアー】to_dahshur の語り（メンフィスからダハシュールへ）
 === eg_cairo_tour_dahshur_to_leg ===
-# scene: tour_leg
+# scene
+# priority: -1
 # at: tour eg_cairo_tour_dahshur to_dahshur
 # background: default_scene
 # speaker: narrator
@@ -312,7 +314,8 @@ INCLUDE modules.ink
 
 // 【ツアー】back の語り（ダハシュールから宿へ）。ターレクは、どの道でも自分の口で言い直す
 === eg_cairo_tour_dahshur_back_leg ===
-# scene: tour_leg
+# scene
+# priority: -2
 # at: tour eg_cairo_tour_dahshur back
 # background: default_scene
 # ambience: eg_amb_taxi_traffic
@@ -357,7 +360,7 @@ INCLUDE modules.ink
 # scene
 # title: 星はいくつ
 # at: tour eg_cairo_tour_dahshur back
-# priority: after leg
+# priority: -1
 # person: eg_tarek
 # sources: none
 # background: default_scene

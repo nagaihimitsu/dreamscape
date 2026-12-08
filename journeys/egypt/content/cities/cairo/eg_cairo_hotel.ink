@@ -8,14 +8,16 @@ INCLUDE modules.ink
 // 宿・宿の支配人・ハーゼム・ラシード・サイード・サラーハ・アドリーは架空。
 // 【書き直し中（2026-12-07）】告白の答えを待つ後の朝・エピローグ・彼女の返事のデートは、2026-11-30 の稿のまま（SCENE_PLAN.md 11章の3で書き直す）。
 
-// ───── 到着。cities/cairo/cairo.data.json の city の arrivalStoryId がこの knot を指す。旅の最初の場面で、必ず通る。
+// ───── 到着。カイロに着いた時点の場面（# at: arrive cairo・# priority: +1。都市の名前の絵の後に出る）。旅の最初の場面で、必ず通る。
 // 1日目の前の晩（ゲームの時計は、到着の後の9:00から）。空港からの道 → 宿の前で、ハーゼムが「カイロ一の案内人」を名乗る
 // → 夜のハーン・ハリーリへ誘われる。露店と値切りは、続きの差しこみ eg_cairo_arrival_stall（払えることを頭の when で保証する）。
 // ハーゼムは、まだ祖母の手紙を知らない（手紙が見つかるのは1日目。宿の最初の夜に駆けこむ）。
 // 行き来の決まり（ルクソールへは夜の寝台で一晩、いつでも戻れる）を、ここで一度だけ渡す。
 // 主人公の3択はどれも正解にしない。どれでも、行くと決めるのは彼女（段階1→2の小さな一歩）。
 === eg_cairo_arrival ===
-# scene: arrival
+# scene
+# at: arrive cairo
+# priority: +1
 # person: eg_hazem
 # background: eg_bg_cairo_hotel
 # ambience: eg_amb_tahrir_traffic
@@ -95,7 +97,7 @@ INCLUDE modules.ink
 -> END
 
 // ───── 【到着の時点・差しこみ】夜のハーン・ハリーリ、アドリーの露店（設計 6章「到着」、直した所1）。
-// 到着の会話の後（# priority: +1）。最初の都市の到着は一度だけ（頭の札は一度きり）。
+// 到着の会話の後（# priority: +2）。最初の都市の到着は一度だけ（頭の札は一度きり）。
 // 店先の一艘（上り1）にだけ、本物の縄の帆の綱。いちばん出来のよい舟だから、アドリーが店先に飾っていた。
 // ヒロインがそれに気づく（ほかの人が通り過ぎる細部に気づく目：バイブル 08「言葉選びの特色」）。
 // アドリーはハーゼムを名前で呼び、ハーゼムは目をそらす（先月、彼が十二艘をアドリーに売った。宿の最初の夜に分かる）。
@@ -106,7 +108,7 @@ INCLUDE modules.ink
 === eg_cairo_arrival_stall ===
 # scene
 # at: arrive cairo
-# priority: +1
+# priority: +2
 # when: money >= 400
 # person: eg_adly
 # background: eg_bg_cairo_khan_el_khalili

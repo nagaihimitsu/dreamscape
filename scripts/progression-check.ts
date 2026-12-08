@@ -82,9 +82,9 @@ export type ProgressionContent = {
   epilogueStarters?: readonly { sceneId: string; cityId: string; landmarkIds?: readonly string[]; battleId?: string; dateIds?: readonly string[]; when?: Condition;
     /**
      * Stage 4: at the city's finale (once its finale shows), at its arrival (once, as the city starts: `when` read at the start),
-     * at a moment that comes again whenever the player rests, travels or enters (`anytime`), or the arrival's own then: (`always`).
+     * or at a moment that comes again whenever the player rests, travels or enters (`anytime`).
      */
-    atFinale?: boolean; atArrival?: boolean; anytime?: boolean; always?: boolean }[];
+    atFinale?: boolean; atArrival?: boolean; anytime?: boolean }[];
 };
 
 /**
@@ -169,8 +169,8 @@ type Mode = {
 /**
  * A source of an item and what it waits for: a battle played, a guide read, a landmark visited, the finale (the epilogue,
  * a finale's or a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog
- * encounter). `mainPath`: a main scene a Debug or walk start at a later city plays (arrival, battle, the epilogue: a city is left
- * only after it). Guides are skipped there, so a guide's item counts as outside the main path.
+ * encounter). `mainPath`: a scene a Debug or walk start at a later city plays (the arrival's, a battle, the epilogue: a city is
+ * left only after it). Guides are skipped there, so a guide's item counts as outside the main path.
  */
 type ItemSource = { battleId?: string; guideLandmarkId?: string; landmarkId?: string; afterFinale?: boolean; dateId?: string; mainPath?: boolean };
 /**
@@ -194,8 +194,6 @@ function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: strin
     return (now) => !again && now.dates.has(main.date);
   }
   if (main?.epilogue) return (now) => now.epilogues.has(cityId);
-  // An arrival: the snapshot does not tell whether it is over (counted as still to come).
-  if (main) return () => false;
   return (now) => (scene.repeat ?? "once") === "once" && now.encounters.has(scene.sceneId);
 }
 
@@ -205,7 +203,7 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
   // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
   // (A moment quiz, a main battle with # at:, gives at its moment below: its departure or epilogue, after the finale.)
   if (main && !scene.at?.length) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
-    : main.epilogue ? { afterFinale: true, mainPath: true } : main.date ? { dateId: main.date } : { mainPath: true }];
+    : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
     content.battles.find((battle) => battle.id === eventId)?.landmarkId ?? null;
@@ -224,7 +222,9 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
       });
       return sources.length ? sources : [{}];
     }
-    return [{}]; // arrive, hotel, trip, ticket: they come as the city is played.
+    // The arrival's scenes: a later-city start plays them as the city starts (settleArrival).
+    if ("arrive" in moment) return [{ mainPath: true }];
+    return [{}]; // hotel, trip, ticket: they come as the city is played.
   });
 }
 
@@ -415,7 +415,7 @@ function earlierClueReachable(content: ProgressionContent, cityId: string, clueI
   return sources.some((source) => comes(reach, source, earlierMode) && (!mode.noEarlierItems || !!source.mainPath));
 }
 
-/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival, a battle, the epilogue, never a guide (the item design §2.5 9). */
+/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival's, a battle, the epilogue, never a guide (the item design §2.5 9). */
 const onMainPath = (content: ProgressionContent, cityId: string, itemId: string) =>
   (cityModel(content, cityId).itemSources.get(itemId) ?? []).some((source) => source.mainPath);
 
@@ -568,14 +568,14 @@ const finaleCities = (content: ProgressionContent) => [...new Set(content.episod
 
 /**
  * Whether one of the city's then: epilogue scenes can come in the reach: its battle played, its visit reached, its date or a moment
- * that comes again, with its condition true some day; at the arrival, with its condition true as the city starts; an arrival's own.
+ * that comes again, with its condition true some day; at the arrival, with its condition true as the city starts.
  */
 function epilogueReachable(content: ProgressionContent, city: City, reach: Reach, mode: Mode): boolean {
   const dateWhen = (dateId: string) => content.dates.find((date) => date.id === dateId)?.when;
   const when = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), reach, mode, condition).canTrue;
   const nothing: Reach = { battles: new Set(), episodes: new Set(), landmarks: new Set(), guides: new Set(), finale: false };
   const atStart = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), nothing, mode, condition).canTrue;
-  return (content.epilogueStarters ?? []).filter((starter) => starter.cityId === city.id).some((starter) => !!starter.always ||
+  return (content.epilogueStarters ?? []).filter((starter) => starter.cityId === city.id).some((starter) =>
     (starter.battleId !== undefined && reach.battles.has(starter.battleId)) ||
     (!!starter.atArrival && atStart(starter.when)) ||
     ((!!starter.anytime || (!!starter.atFinale && reach.finale)) && when(starter.when)) ||

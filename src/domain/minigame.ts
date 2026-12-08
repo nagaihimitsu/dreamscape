@@ -17,18 +17,15 @@ export interface OpenMiniGame {
 
 /**
  * The `# minigame:` of the choice point on screen (the screen order of screenFor; listPlayerActions offers the game's
- * outcomes there): an encounter's story, an arrival's (after its title card), an epilogue's or a tour leg's line, a
+ * outcomes there): a scene's line (an arrival's after its title card), an epilogue's line, a
  * guide's, a battle's conversation stopped at its choices (not a quiz's or reasoning's call), a date's. Null elsewhere.
  */
 export function openMiniGame(state: GameState): OpenMiniGame | null {
   const open = (scene: MiniGameScene, frame: { minigame?: MiniGameTag; choices: OpenMiniGame["choices"] } | null | undefined): OpenMiniGame | null =>
     frame?.minigame && frame.choices.length ? { scene, tag: frame.minigame, choices: frame.choices } : null;
   switch (screenFor(state)) {
-    case "scene": return open("scene", state.activeScene!.frame);
-    case "epilogue": {
-      const epilogue = state.activeEpilogue!;
-      return epilogue.kind === "arrival" && !epilogue.logoComplete ? null : open("epilogue", epilogue.frame);
-    }
+    case "scene": return state.occasion?.logo ? null : open("scene", state.activeScene!.frame);
+    case "epilogue": return open("epilogue", state.activeEpilogue!.frame);
     case "tourism":
       return state.activeTourism!.phase === "guide" ? open("guide", state.activeTourism!.frame) : null;
     case "battle": {

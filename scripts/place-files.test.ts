@@ -108,13 +108,17 @@ describe("place files", () => {
     expect(head("# at: trip walk from x_a to x_b\n# priority: -1\n")).toMatchObject({ at: [{ trip: "walk", from: "x_a", to: "x_b" }] });
     expect(head("# at: arrive x\n# at: finale x\n# at: epilogue x\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
       .toEqual([{ arrive: "x" }, { finale: "x" }, { epilogue: "x" }, { depart: "x" }, { ticket: "x_gate" }]);
-    expect(head("# at: arrive x\n# priority: after logo\n")).toMatchObject({ priority: "after logo" });
+    // An arrival's scenes come before its city-name logo by a negative number, after it by a positive one (docs/17 stage 1-3).
+    expect(head("# at: arrive x\n# priority: +1\n")).toMatchObject({ at: [{ arrive: "x" }], priority: 1 });
+    expect(() => head("# at: arrive x\n# priority: after logo\n")).toThrow("# priority: takes a whole number or after <part>");
+    const oldArrival = `${top}\n=== smp_x_arrival ===\n# scene: arrival\n「着いたね」\n-> END\n`;
+    expect(() => readHead(readPlaceFile("places/smp_x_hotel", oldArrival).knots[0])).toThrow("# scene: arrival is now a bare # scene with # at: arrive <city>");
     expect(() => head("# at: visit x\n# priority: after date\n")).toThrow("has no after date");
     expect(() => head("# at: hotel\n# priority: after battle\n")).toThrow("has no after battle");
     expect(() => head("# at: trip walk\n# priority: +1\n")).toThrow("has no positive priority");
     expect(head("# at: tour x_tour first\n# priority: -1\n")).toMatchObject({ at: [{ tour: "x_tour", step: "first" }], priority: -1 });
-    expect(head("# at: tour x_tour first\n# priority: after leg\n")).toMatchObject({ priority: "after leg" });
-    expect(() => head("# at: visit x\n# priority: after leg\n")).toThrow("has no after leg");
+    // A leg's narration and in-car talk are numbered scenes before its move (docs/17 stage 1-3): no `after leg`.
+    expect(() => head("# at: tour x_tour first\n# priority: after leg\n")).toThrow("# priority: takes a whole number or after <part>");
     expect(() => head("# at: tour x_tour\n# priority: -1\n")).toThrow("# at: takes");
     expect(() => head("# at: somewhere x\n# priority: -1\n")).toThrow("# at: takes");
     expect(parseDone(["money -300", "rel affection +1", "use smp_x_card", "set smp_x_flag"]))

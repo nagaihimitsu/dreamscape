@@ -14,7 +14,6 @@
       "luxor_station"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "eg_luxor_arrival",
     "backdropAssetId": "eg_img_luxor_temple"
   },
   "travel": {
@@ -5645,6 +5644,35 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "東岸と西岸のあいだを、青い国営の渡し船が結ぶ（外国人 LE20、2025年10月の時点）。タクシーにメーターはなく、西岸への往復はおよそ LE200（要約で読んだ）。ラシードの「片道二百ポンドだそうだ」は人から聞いた値で、ゲームのタクシー代（transit の推定）に合わせた。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_arrival",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Upper and Lower Egypt",
+              "url": "https://en.wikipedia.org/wiki/Upper_and_Lower_Egypt",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "ナイルは南から北の地中海へ流れる。南が上流、北が下流（船長マフムードの言い分と小舟の飾りは架空）。"
+            },
+            {
+              "publisher": "The Past（Ancient Egypt magazine）",
+              "title": "The development and construction of watercraft",
+              "url": "https://the-past.com/?p=76103",
+              "checkedAt": "2026-12-07",
+              "claimType": "documented_fact",
+              "claimJa": "一年の多くの間、風は北から南へ吹く。古代の記号では、帆を張った船が南へ行くこと、帆のない舟が北へ行くことを表す（要約で読んだ。船長の「北へ帰る舟」の縁起は架空）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "Valley of the Kings - Discover Egypt's Monuments",
+              "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "太陽は西の地平に沈んで東に生まれ直すので、西は葬送と結びつき、墓地はふつう西岸に置かれた（東岸が「生きてる人の岸」という船長の言い方は架空）。"
             }
           ]
         }

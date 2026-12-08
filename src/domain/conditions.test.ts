@@ -35,11 +35,11 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   sceneSeen: [{ sceneSeen: "x1" }, { ...base, seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x2"] }],
   datePlayed: [{ datePlayed: "d1" }, { ...base, playedDateIds: ["d1"] }, base],
   epilogueViewed: [{ epilogueViewed: "c1" }, { ...base, viewedEpilogueCityIds: ["c1"] }, { ...base, completedCityIds: ["c1"] }],
-  // The city's epilogue on screen counts (only what the leaf reads of it is set); an arrival of the same city does not.
+  // The city's epilogue on screen counts (only what the leaf reads of it is set); none on screen does not.
   epilogueStarted: (() => {
     const episode = episodes[0];
-    const on = (kind?: "arrival") => ({ episodeId: episode.id, ...(kind ? { kind } : {}) }) as unknown as GameState["activeEpilogue"];
-    return [{ epilogueStarted: episode.cityId }, { ...base, activeEpilogue: on() }, { ...base, activeEpilogue: on("arrival") }];
+    const on = { episodeId: episode.id } as unknown as GameState["activeEpilogue"];
+    return [{ epilogueStarted: episode.cityId }, { ...base, activeEpilogue: on }, base];
   })(),
   item: [{ item: { id: "i1", is: "held" } }, { ...base, inventory: { i1: "held" } }, { ...base, inventory: { i1: "gifted" } }],
   time: [{ time: "night" }, at(18 * 60), at(17 * 60 + 59)],

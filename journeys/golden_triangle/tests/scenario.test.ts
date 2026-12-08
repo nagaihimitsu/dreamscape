@@ -8,7 +8,8 @@ import { getBattleResultExits, leaveBattleResult, startEpisode } from "../../../
 import { advanceCompletedJourneyCity, getNextCity } from "../../../src/domain/city-travel";
 import { isDateUnlockedForTravel } from "../../../src/domain/date-rules";
 import { meets } from "../../../src/domain/conditions";
-import { advanceCityEpilogue, completeArrivalLogo, startCityArrival, startCityEpilogue } from "../../../src/domain/epilogue";
+import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
+import { completeArrivalLogo, openOccasion } from "../../../src/domain/occasion";
 import { advanceDate, chooseDate, createGame, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
@@ -88,7 +89,7 @@ describe("authored Golden Triangle journey", () => {
       saved = loaded.state;
       return loaded.state;
     };
-    state = checkpoint(startCityArrival(state, state.revision));
+    state = checkpoint(openOccasion(state, { kind: "arrive" }, state.revision, () => 0));
     // Every step of the battle is saved and loaded again on the way to its result.
     const playBattle = (initial: GameState, correct: boolean) => {
       const result = playBattleToResult(checkpoint(initial), { answer: correct ? correctAnswer : wrongAnswer, after: (next) => checkpoint(next) });
@@ -96,30 +97,35 @@ describe("authored Golden Triangle journey", () => {
     };
     for (const [cityIndex, { id: cityId }] of journey.cities.entries()) {
       expect(state.currentCityId).toBe(cityId);
-      expect(state.activeEpilogue?.kind).toBe("arrival");
+      // The arrival's scenes before its logo (Delhi's airport, GT-4), then its conversation under the city-name logo.
+      const conversation = `gt_${cityId}_arrival`;
+      state = playScenes(state, (current) => current.activeScene?.sceneId !== conversation, checkpoint);
+      expect(state.occasion?.logo).toBe(true);
       const arrival = state;
       state = checkpoint(completeArrivalLogo(state, state.revision));
       // A guard against a stuck arrival, not a length rule: the arrival's lines are the author's (Delhi's has 19).
-      for (let steps = 0; state.activeEpilogue?.kind === "arrival"; steps++) {
-        expect(steps).toBeLessThan(50);
-        state = checkpoint(advanceCityEpilogue(state, state.revision));
-      }
+      state = playScenes(state, (current) => current.activeScene?.sceneId === conversation, checkpoint);
       // Agra's arrival goes on with its reel (GT-4: the Delhi stepwell date was played); then the arrival's moment closes.
       state = playScenes(state, (current) => !!current.activeScene, checkpoint);
       expect(state.occasion).toBeNull();
-      const { revision: arrivalRevision, activeEpilogue: arrivalScene, inventory: arrivalInventory, occasion: arrivalMoment,
-        seenSceneIds: arrivalSeen, doneSceneIds: arrivalDone, album: arrivalAlbum, ...beforeWelcome } = arrival;
-      const { revision: welcomedRevision, activeEpilogue: welcomedScene, inventory: welcomedInventory, occasion: welcomedMoment,
-        seenSceneIds: welcomedSeen, doneSceneIds: welcomedDone, album: welcomedAlbum, ...afterWelcome } = state;
+      const { revision: arrivalRevision, activeScene: arrivalScene, inventory: arrivalInventory, occasion: arrivalMoment,
+        seenSceneIds: arrivalSeen, doneSceneIds: arrivalDone, album: arrivalAlbum, glossary: arrivalWords, metTimes: arrivalMet,
+        ...beforeWelcome } = arrival;
+      const { revision: welcomedRevision, activeScene: welcomedScene, inventory: welcomedInventory, occasion: welcomedMoment,
+        seenSceneIds: welcomedSeen, doneSceneIds: welcomedDone, album: welcomedAlbum, glossary: welcomedWords, metTimes: welcomedMet,
+        ...afterWelcome } = state;
       void arrivalRevision; void arrivalScene; void welcomedRevision; void arrivalMoment; void welcomedMoment;
       expect(welcomedScene).toBeNull();
       expect(afterWelcome).toEqual(beforeWelcome);
+      // As any scene (docs/17 1-3), the conversation adds the local words it shows and the people met in it; it takes none away.
+      expect((welcomedWords ?? []).slice(0, (arrivalWords ?? []).length)).toEqual(arrivalWords ?? []);
+      expect((welcomedMet ?? []).slice(0, (arrivalMet ?? []).length)).toEqual(arrivalMet ?? []);
       const reel = cityId === "agra" ? ["gt_agra_arrive_reel"] : [];
-      expect(welcomedSeen).toEqual([...arrivalSeen, ...reel]);
-      expect(welcomedDone).toEqual([...arrivalDone, ...reel]);
-      // The reel's photo goes into the album (its # photo: line); nothing else is added there.
+      expect(welcomedSeen).toEqual([...arrivalSeen, conversation, ...reel]);
+      expect(welcomedDone).toEqual([...arrivalDone, conversation, ...reel]);
+      // The album only grows (the conversation's photos, as any scene's); Agra's reel adds its photo (its # photo: line).
       expect(welcomedAlbum.slice(0, arrivalAlbum.length)).toEqual(arrivalAlbum);
-      expect(welcomedAlbum.slice(arrivalAlbum.length).map((entry) => entry.imageId)).toEqual(cityId === "agra" ? ["gt_album_a006"] : []);
+      if (cityId === "agra") expect(welcomedAlbum.slice(arrivalAlbum.length).map((entry) => entry.imageId)).toContain("gt_album_a006");
       // Only Delhi's arrival gives something when it ends: Kamla's memo (its knot's head # on_done: item).
       expect(welcomedInventory).toEqual({ ...arrivalInventory, ...(cityId === "delhi" ? { gt_delhi_kamla_memo: "held" } : {}) });
       const main = episodes.filter((episode) => episode.cityId === cityId && episode.kind === "episode").reverse();
@@ -221,11 +227,11 @@ it("finishes the three-city story without any date or optional memory, in altern
   };
   for (const [cityIndex, city] of journey.cities.entries()) {
     expect(state.currentCityId).toBe(city.id);
-    state = startCityArrival(state, state.revision);
-    state = completeArrivalLogo(state, state.revision);
-    for (let step = 0; state.activeEpilogue; step++) {
-      expect(step).toBeLessThan(40);
-      state = advanceCityEpilogue(state, state.revision);
+    // The arrival's moment (its scenes, its logo, its conversation) played with the first action the screen offers.
+    if (cityIndex === 0) state = openOccasion(state, { kind: "arrive" }, state.revision, () => 0);
+    for (let step = 0; state.activeScene; step++) {
+      expect(step).toBeLessThan(200);
+      state = firstAction(state);
     }
     const main = episodes.filter((episode) => episode.cityId === city.id && episode.kind === "episode");
     const order = [[1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0]][cityIndex];

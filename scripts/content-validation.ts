@@ -86,7 +86,7 @@ import { readPlaceFile, type PlaceFile } from "./place-files";
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
-import { checkSceneReferences, insertedSceneSummary, scenesByCity, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
+import { checkSceneReferences, insertedSceneSummary, scenesByCity, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
 import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
 import { validateQuizEntries } from "./quiz-validation";
@@ -631,8 +631,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       ? [{ address: landmark.guideStoryId, main: { guide: landmark.id }, cityId: landmark.cityId, title: landmark.nameJa, kind: "guide" as const }] : []),
     ...battles.map((battle) => ({ address: battle.storyId, main: { battle: battle.id }, cityId: earlyBattleCity(battle.id), title: battle.titleJa, kind: "battle" as const })),
     ...dates.map((date) => ({ address: date.storyId, main: { date: date.id }, cityId: date.chapterId, title: date.titleJa, kind: "date" as const })),
-    ...cities.flatMap((city) => city.arrivalStoryId
-      ? [{ address: city.arrivalStoryId, main: { arrival: city.id }, cityId: city.id, title: city.nameJa, kind: "arrival" as const }] : []),
     ...journey.episodes.flatMap((episode) => episode.epilogueStoryId
       ? [{ address: episode.epilogueStoryId, main: { epilogue: episode.cityId }, cityId: episode.cityId,
         title: cities.find((city) => city.id === episode.cityId)?.nameJa ?? episode.cityId, kind: "epilogue" as const }] : []),
@@ -749,9 +747,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     placeEntries.push(...read.map((item) => item.entry));
     sceneNotes.push(...scenePlacementWarnings(read.map((item) => item.entry), storyLabel(file.storyId), folderCityId));
   }
-  // A tour's steps across the files (tour stages 2b, 3): one narration and one in-car encounter per leg, and what that encounter takes.
-  const tourProblems = tourMomentErrors(placeEntries);
-  if (tourProblems.length) throw new Error(tourProblems.join("\n"));
   // A shop's scenes and the outfits scenes give (2026-11-26; shop-scenes.ts).
   const shopProblems = shopSceneErrors(placeEntries, {
     shops: shopCatalog.shops, outfits: shopCatalog.outfits.map((outfit) => outfit.id),
@@ -835,8 +830,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`A main part takes no # later (「また今度」; its end is the game's record, A13): ${label}`);
     if (scene.options.some((option) => option.effect))
       throw new Error(`A place file's date writes its choices with # profile: (and # memory:, # rel:) instead of # effect: (A14): ${label}`);
-    // B4: a production journey's conversation, encounter or tour leg's narration says where its facts come from, or that it states none.
-    if ((scene.kind === "scene" || scene.kind === "tour_leg") && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
+    // B4: a production journey's scene (`# scene`) says where its facts come from, or that it states none.
+    if (scene.kind === "scene" && (scene.journeyId ?? journeyOfCityId(scene.cityId ?? "")) !== SAMPLE_JOURNEY_ID &&
         scene.sources !== "none" && !sceneData.scenes.some((item) => item.id === scene.id))
       throw new Error(`A scene of a journey needs its sources: ${label} has neither # sources: none nor sources in scenes/catalog.json (B4)`);
     if (sceneData.scenes.some((item) => item.id === scene.id) && scene.sources === "none")
@@ -867,14 +862,14 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   }
   // The clues a scene gives (# clue:, # on_done: clue; 2026-11-18), heard in conversation rather than found in an observation.
   const heardClues = sceneGivenClues(taggedScenes);
-  // A21: an arrival, or an epilogue the game starts by itself, takes no # on_done: that spends. An epilogue its city starts by a
+  // A21: an epilogue the game starts by itself takes no # on_done: that spends. An epilogue its city starts by a
   // then: epilogue may (the then: keeps it back and greys when it cannot be paid): such a city is read from every scene, as the
   // game reads them (isAuthoredEpilogueCity; 3.9 (d)).
   const authoredEpilogueCities = new Set(taggedScenes.filter((scene) => (scene.then && "epilogue" in scene.then) ||
     scene.options.some((option) => option.then && "epilogue" in option.then)).map((scene) => scene.cityId));
   for (const scene of taggedScenes)
-    if ((scene.kind === "arrival" || (scene.kind === "epilogue" && !authoredEpilogueCities.has(scene.cityId))) && (scene.done.money ?? 0) < 0)
-      throw new Error(`An arrival or an epilogue the game starts by itself takes no # on_done: that spends money (it cannot be refused; A21; ` +
+    if (scene.kind === "epilogue" && !authoredEpilogueCities.has(scene.cityId) && (scene.done.money ?? 0) < 0)
+      throw new Error(`An epilogue the game starts by itself takes no # on_done: that spends money (it cannot be refused; A21; ` +
         `an epilogue its city starts by a then: epilogue may): ${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`);
   for (const item of sceneData.scenes) if (!taggedScenes.some((scene) => scene.id === item.id))
     throw new Error(`scenes/catalog.json names no scene of a place file: ${item.id}`);
@@ -901,8 +896,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       sceneWarn(`${scene.id}: # at: ticket ${moment.ticket} never runs (no destination there charges admission; the ticket counter opens only with an admission)`);
     if ("depart" in moment && !cityDeparts(moment.depart))
       sceneWarn(`${scene.id}: # at: depart ${moment.depart} never runs (the city has no next city and no round trip, so its departure never opens)`);
-    if ("arrive" in moment && !cities.find((city) => city.id === moment.arrive)?.arrivalStoryId)
-      sceneWarn(`${scene.id}: # at: arrive ${moment.arrive} never runs (the city has no arrival, so its arrival's moment never opens)`);
     if ("trip" in moment && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip && route.fromPlaceId !== route.toPlaceId &&
         (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to))))
       sceneWarn(`${scene.id}: # at: ${momentText(moment)} never runs (no route by ${moment.trip} joins two places as its from and to say)`);
@@ -971,10 +964,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       continue;
     }
     if (scene.kind === "guide") walkedGuides.add(scene.story.knot!);
-    const contexts = scene.kind === "arrival" || scene.kind === "epilogue"
+    const contexts = scene.kind === "epilogue"
       ? [1, 2, 3, 4].flatMap((stage) => [false, true].map((ending) => ({ romance_stage: stage, ending_reached: ending })))
       : [{ romance_stage: 1, ending_reached: false }];
-    // An arrival, like every scene, may show any registered background (2026-11-13: the street or station it happens at
+    // A scene may show any registered background (2026-11-13: the street or station it happens at
     // need not be a place of the map; content-ownership.ts keeps it to the journey's own).
     for (const variables of contexts) withContext(label, () => walkScene({ ...base, variables }));
   }
@@ -1370,12 +1363,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         ...(dateIds.length ? { dateIds } : {}),
         ...(scene.at.length ? { landmarkIds: scene.at.flatMap((moment) => momentLandmarks(moment, scene.cityId)) } : {}),
         ...(scene.main && "guide" in scene.main ? { landmarkIds: [scene.main.guide] } : {}),
-        // An arrival's own then: (decision 36): the arrival runs whenever the city is reached.
-        ...(scene.main && "arrival" in scene.main ? { always: true } : {}),
-        // Stage 4: at the finale (its result reached), at an arrival (once, as the city starts; only a city with an arrival), or
+        // Stage 4: at the finale (its result reached), at an arrival (once, as the city starts), or
         // at a moment that comes again.
         ...(scene.at.some((moment) => "finale" in moment || ("place" in moment && finalesAtPlace(moment.place).length)) ? { atFinale: true } : {}),
-        ...(scene.at.some((moment) => "arrive" in moment && !!cities.find((item) => item.id === moment.arrive)?.arrivalStoryId) ? { atArrival: true } : {}),
+        ...(scene.at.some((moment) => "arrive" in moment) ? { atArrival: true } : {}),
         ...(scene.at.some(comesAgain) ? { anytime: true } : {}),
         ...(scene.when ? { when: scene.when } : {}) };
     }),
@@ -1450,24 +1441,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id) });
   }
   let epilogueScenarios = 0;
-  unique(cities.flatMap((city) => city.arrivalStoryId ? [city.arrivalStoryId] : []), "city arrival story ID");
-  for (const current of cities) {
-    const storyId = current.arrivalStoryId;
-    if (!storyId) continue;
-    if (!journey.episodes.some((episode) => episode.cityId === current.id && episode.kind === "city_finale"))
-      throw new Error(`Arrival city has no finale: ${current.id}`);
-    if (journey.episodes.some((episode) => episode.epilogueStoryId === storyId) ||
-        dates.some((date) => date.storyId === storyId) || battles.some((battle) => battle.storyId === storyId) ||
-        tourism.landmarks.some((landmark) => landmark.guideStoryId === storyId))
-      throw new Error(`Arrival story is used by another system: ${storyId}`);
-    const compiled = stories[fileOf(storyId)];
-    if (!compiled) throw new Error(`Unknown arrival story: ${storyId}`);
-    validateNoInkRandom(compiled);
-    // A place file's arrival knot was walked as a scene above (8 contexts).
-    if (!placeEntries.some((scene) => scene.kind === "arrival" && scene.story.knot === storyId))
-      throw new Error(`Unknown arrival knot: ${storyId} (give it the head tag # scene: arrival)`);
-    epilogueScenarios += 8;
-  }
   for (const episode of journey.episodes) {
     if (!episode.epilogueStoryId) continue;
     const compiled = stories[fileOf(episode.epilogueStoryId)];

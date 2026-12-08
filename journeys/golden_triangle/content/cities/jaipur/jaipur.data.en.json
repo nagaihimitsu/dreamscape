@@ -13,7 +13,6 @@
       "jaipur_city_palace"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "gt_jaipur_arrival",
     "backdropImagePath": "assets/backdrops/jaipur-free-time.webp",
     "backdropVideoPath": "assets/backdrops/jaipur-free-time.mp4"
   },
@@ -10816,6 +10815,35 @@
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
               "claimJa": "Zardozi is embroidery in which gold or silver thread is sewn onto cloth to make patterns (the line \"Agra is sewn\" in the same passage)."
+            }
+          ]
+        },
+        {
+          "id": "gt_jaipur_arrival",
+          "sources": [
+            {
+              "publisher": "Mental Floss",
+              "title": "Why Jaipur's King Painted His City Pink to Impress the Prince of Wales",
+              "url": "https://mentalfloss.com/article/542269/why-jaipurs-king-painted-his-city-pink-impress-prince-wales",
+              "checkedAt": "2026-11-07",
+              "claimType": "interpretation",
+              "claimJa": "It is widely believed that, for the British prince's visit in 1876, Ram Singh II had the city painted pink, a colour that stands for welcome. (The hotel and the view from the window are fictional.)"
+            },
+            {
+              "publisher": "Jaipur Municipal Corporation",
+              "title": "History of Jaipur",
+              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+              "checkedAt": "2026-11-07",
+              "claimType": "documented_fact",
+              "claimJa": "The city was painted pink, a colour of welcome, and even today people in the old city must keep that colour by law."
+            },
+            {
+              "publisher": "The Quint",
+              "title": "Curious Case of The One Rupee: Why It's in Your 'Shagun' Envelope",
+              "url": "https://www.thequint.com/news/india/curious-case-of-the-one-rupee-why-its-in-your-shagun-envelope",
+              "checkedAt": "2026-11-09",
+              "claimType": "interpretation",
+              "claimJa": "Adding one rupee to the end of a gift amount is lucky, because an odd number that cannot be divided means things continue and do not end. (The woman at the front desk and how she speaks about the envelope are fictional.)"
             }
           ]
         }

@@ -40,7 +40,7 @@ export type StageExit = "heroine" | StagePerson;
 
 /** What a scene's stage has apart from its lines. */
 export type StageScene = {
-  /** The heroine stands from the scene's start (a date, a guide, an arrival or epilogue, a battle's talk); else from her first line or cue (a talk, an encounter). */
+  /** The heroine stands from the scene's start (a date, a guide, an epilogue, a battle's talk); else from her first line or cue (a scene). */
   heroineFromStart?: boolean;
   /** The figure of `# speaker: enemy`: the scene's `# person:` (scenePerson), a battle's opponent. Without one, the enemy speaks off stage. */
   enemyFigure?: string;
@@ -88,9 +88,7 @@ export function sceneStageOf(kind: SceneKind, enemyFigure?: string): StageScene 
       return enemyFigure ? { enemyFigure } : { enemyStandIn: "enemy" };
     case "battle":
       return { heroineFromStart: true, ...figure, enemyFromStart: true };
-    case "arrival":
     case "epilogue":
-    case "tour_leg":
       return { heroineFromStart: true, ...figure };
     case "date":
     case "guide":

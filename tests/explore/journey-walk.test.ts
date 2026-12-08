@@ -50,7 +50,7 @@ import { onlyJourneys } from "../../scripts/journey-pack";
 import { getActiveBattleContent } from "../../src/domain/battle";
 import { storyBattlesForCity } from "../../src/domain/chapter";
 import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
-import { startCityArrival } from "../../src/domain/epilogue";
+import { openOccasion } from "../../src/domain/occasion";
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../../src/domain/player-action";
 import { loadGame, saveGame } from "../../src/persistence";
@@ -82,12 +82,12 @@ function random(seed: number): () => number {
 
 const playable = onlyJourneys(journeys.filter((journey) => journey.status === "available"));
 type Start = { journeyId: string; label: string; build: () => GameState };
-// The title (createGame + startCityArrival, as useGameSession.begin) and the start of every later
+// The title (createGame + the arrival's moment, as useGameSession.begin) and the start of every later
 // city, made with the real game functions (src/dev/scenario-builders.ts).
 const starts: Start[] = playable.flatMap((journey) => [
   { journeyId: journey.id, label: `${journey.id}: title`, build: () => {
     const created = createGame("ユウ", "ミオ", { journeyId: journey.id });
-    return startCityArrival(created, created.revision);
+    return openOccasion(created, { kind: "arrive" }, created.revision, () => 0);
   } },
   ...journey.cities.slice(1).map((city) => ({ journeyId: journey.id, label: `${journey.id}: ${city.id} start`, build: () => cityStart(city.id, ["ユウ", "ミオ"]) })),
 ]);

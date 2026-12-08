@@ -3,9 +3,11 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（新しい書き方への形の移し替え。文は今のまま）と、宿で休む前のヴィノード（ツアーの紹介。2026-11-26）
 
-// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
+// 到着。都市に着いた時点の場面（# at: arrive agra・# priority: +1。都市の名前の絵の後に出る）。
 === gt_agra_arrival ===
-# scene: arrival
+# scene
+# at: arrive agra
+# priority: +1
 # background: gt_bg_agra_hotel_hub
 # speaker: narrator
 # photo: gt_album_a001 # photo_caption: 薔薇の花びらの道 # photo_with: gt_samir

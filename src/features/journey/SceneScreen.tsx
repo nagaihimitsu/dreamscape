@@ -15,6 +15,7 @@ import { Choices, type ChoiceView } from "../conversation/Choices";
 import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
 import "./encounter.css";
 import { served } from "../../components/served";
+import { CityArrivalLogo } from "./CityArrivalLogo";
 import { t } from "../../i18n";
 
 export type SceneScreenView = {
@@ -67,10 +68,15 @@ export type SceneScreenView = {
   cutIn?: NameCutIn;
   cityId: string;
   sceneId?: string;
+  /**
+   * An arrival's city-name logo over the scene (a city reached for the first time; docs/17 1-3): it holds the first line's
+   * name plate and items, covers the window, and the scene waits until it ends.
+   */
+  logo?: { nameJa: string };
 };
 
 /** The view contains no game rules: all changes are committed by the caller. */
-export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onFinish }: {
+export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onFinish, onLogoComplete }: {
   view: SceneScreenView;
   speed: number;
   reduceMotion: boolean;
@@ -80,8 +86,11 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
   onAdvance: () => void;
   onChoose: (index: number) => boolean;
   onFinish: () => void;
+  /** The arrival's city-name logo ended (by itself or a tap). */
+  onLogoComplete?: () => void;
 }) {
   // A remembered line's plate and window (`# remembered`).
+  const showLogo = !!view.logo;
   const remembered = !!view.remembered;
   const staging = view.staging;
   const choosing = view.choices.length > 0;
@@ -90,18 +99,20 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
     revision: view.revision,
     // The line's name plate for a moment (`# cutin: name`).
     line: { key: String(view.revision), speaker: loggedSpeaker({ name: view.speaker, remembered }), text: view.text, delivery: view.delivery,
-      letterJa: view.staging?.letter?.translationJa, cutIn: view.cutIn },
+      letterJa: view.staging?.letter?.translationJa, cutIn: view.cutIn, cutInHeld: showLogo },
     // The heroine from her first line (or reaction) and the one opposite her, each to the scene's end or until another comes in.
     stage: { line: view.stage.line, scene: view.stage.scene },
     reduceMotion,
-    advance: { go: () => (view.ended ? onFinish() : onAdvance()) },
-    auto: { can: !view.ended && !choosing, enabled: autoAdvanceEnabled, readSkip,
+    advance: { go: () => (view.ended ? onFinish() : onAdvance()), blocked: showLogo },
+    auto: { can: !view.ended && !choosing && !showLogo, enabled: autoAdvanceEnabled, readSkip,
       lineId: view.text ? readLineId(view.sceneId ?? view.id, view.text) : null },
     tap: { choicesShown: choosing },
   });
-  return (
+  return (<>
+    {view.logo && <CityArrivalLogo nameJa={view.logo.nameJa} reduceMotion={reduceMotion} onEnd={onLogoComplete ?? (() => undefined)} />}
     <ConversationScene talk={talk} dress={{ sceneId: view.sceneId, cityId: view.cityId }} className="encounter-scene" testId="encounter-screen"
-      hasChoices={choosing} minute={view.minute} staging={staging} itemOut={view.itemOut}
+      // Not under an arrival's title card, which holds the first line.
+      hasChoices={choosing} minute={view.minute} staging={staging} itemOut={view.itemOut} itemsHeld={showLogo}
       picture={view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" />
         : <CanalScene backgroundId={view.background} />}
       atmosphere={view.staging}
@@ -113,7 +124,7 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
           return { emotion: enemyLook?.emotion ?? "neutral", mark: enemyLook?.mark };
         } }}
       plate={{ name: view.speaker, narration: view.narration, remembered }}
-      window={{ className: "encounter-dialogue", label: t("寄り道の会話") }}
+      window={{ className: "encounter-dialogue", label: t("寄り道の会話"), covered: showLogo }}
       // The replies float above the window, which keeps the line they answer (conversation-choices.css .vn-choices).
       choices={choosing && <ConversationChoices talk={talk} minigame={view.minigame} heroineEmotion={view.stage.heroine.emotion}>
         <Choices point={String(view.revision)} open={talk.ready} choices={view.choices} label={t("返答を選ぶ")} onChoose={onChoose} onTaken={talk.choice.leave} />
@@ -122,5 +133,5 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
         voiceId: view.voiceId, seId: view.seId }} names={view.phoneNames ?? {}} compact={choosing} speed={speed}
         next={!choosing && view.ended && { testId: "encounter-advance", label: view.finishLabel ?? t("街歩きへ") }} />
     </ConversationScene>
-  );
+  </>);
 }

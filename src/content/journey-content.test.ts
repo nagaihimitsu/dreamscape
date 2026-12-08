@@ -8,7 +8,6 @@ import { validateJourney } from "../../scripts/journey-validation";
 import { journeySchema } from "./journey-schemas";
 import { battleCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import cityData from "./generated/content/cities/milano.json";
@@ -76,8 +75,7 @@ describe("integrated journey content contract", () => {
     expect([...finale.requiredEpisodeIds].sort()).toEqual(stops.map((episode) => episode.id).sort());
     expect(finale.epilogueStoryId).toBe("milano_epilogue");
     expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
-    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length +
-      getCities().filter((city) => city.arrivalStoryId).length;
+    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length;
     expect(result.epilogueScenarios).toBe(8 * cityConversations);
   });
 
