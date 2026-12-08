@@ -14,7 +14,7 @@ import { servedFile } from "./public-assets";
 import { cityTransitPath, cityTransitPlan } from "./journey-transit";
 import { inspectCityTransit } from "./transit-ledger";
 import { describeSampleLeftovers, SAMPLE_SETTINGS, sampleLeftovers, type SampleLeftover } from "./sample-journey";
-import { momentQuizBattleIds } from "./place-files";
+import { mapSceneIds, momentQuizBattleIds } from "./place-files";
 
 /** Report from real catalog entries; no additional hand-maintained content list. */
 export type JourneyReadinessInput = {
@@ -42,6 +42,8 @@ export type JourneyReadinessInput = {
    * them, so the travel events' checks never reach them; their city checks them (4.3).
    */
   momentQuizIds?: readonly string[];
+  /** The map events that start a scene (docs/17 stage 2b): not the plan's main tourism nor its dates. */
+  mapSceneIds?: readonly string[];
 };
 
 export type JourneyReadinessIssue = { code: string; detail: string };
@@ -108,7 +110,8 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       return !!battle?.landmarkId && input.tourism.landmarks.some((landmark) => landmark.id === battle.landmarkId && landmark.cityId === cityId);
     }).map((entry) => entry.battleId));
     const finales = input.journey.episodes.filter((episode) => episode.cityId === cityId && episode.kind === "city_finale");
-    const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) && !finales.some((finale) => finale.id === event.id));
+    const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) && !finales.some((finale) => finale.id === event.id) &&
+      !input.mapSceneIds?.includes(event.id));
     for (const specialId of specialIds) {
       if (!travel.events.some((event) => event.category === "main" && event.id === specialId))
         problem(cityIssues, "special_event_missing", `特殊戦の地点が未登録: ${specialId}`);
@@ -123,7 +126,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       const planned = plannedCityCounts(trip, cityId)!;
       const expected = category === "main" ? planned.mainTourismCount : planned.dateCount;
       const actual = category === "main" ? mainEvents.length
-        : travel.events.filter((event) => event.category === "date" && !specialDate(event.id)).length;
+        : travel.events.filter((event) => event.category === "date" && !specialDate(event.id) && !input.mapSceneIds?.includes(event.id)).length;
       if (actual !== expected)
         problem(cityIssues, "event_count_mismatch", `${cityId} の ${category} は${expected}件必要です（今は${actual}件。数は manifest.json の cityPlan か、cities のその都市の行の mainTourismCount・dateCount で決めます）。`);
     }
@@ -267,6 +270,8 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
   const battles = parseCatalog(sources, battleCatalogSchema, "battles/catalog.json").battles;
   return { trip, cities, quizzes, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
     momentQuizIds: momentQuizBattleIds(battles, (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
+    mapSceneIds: mapSceneIds(cities.flatMap(({ travel }) => travel.events.map((event) => event.id)),
+      (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),
     backgrounds: parseCatalog(sources, presentationSchema, "romance/presentation.json").backgrounds,
     dates: parseCatalog(sources, dateCatalogSchema, "romance/date_catalog.json").dates,

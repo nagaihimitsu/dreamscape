@@ -70,6 +70,13 @@
 - ファイル：`cities/mihon/smp_mihon_library.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_library.png`、`cities/mihon/photos/album/smp_album_library.webp`
 - 項目のID：`smp_mihon_special_c_library`、`mihon_library`、`smp_bg_mihon_library`、`smp_img_mihon_library`、`smp_obs_mihon_library_diary`、`smp_obs_mihon_library_letters`、`smp_obs_mihon_library_weather`、`smp_obs_mihon_library_hours`、`smp_mihon_library_c_q1`、`smp_mihon_library_c_q2`、`smp_mihon_library_c_q3`、`smp_mihon_library_records`、`smp_mihon_library_records_q1`、`smp_mihon_library_records_q2`
 
+### 地図から行く場面
+
+時計塔の地点に、地図から何度でも行ける場面「広場のひと回り」があります（統一の場面 段階2b）。`# at:` を書かない場面（`# scene` だけ）は、データファイルの `travel` の `events` に同じIDの出来事を書くと、地図から始まります（地点・時間・入場料は出来事に書きます）。行くたびに `# on_done: count smp_mihon_square_walks` で数が1つ増え、3度目からは台詞が変わります（`cond("count smp_mihon_square_walks >= 2")`）。「鐘が鳴るまで、待ってみよう」を選ぶと、`# then: smp_mihon_square_bell` で、地図に出ない場面「ベンチで待つ鐘」へ続き、その後に `# at: scene smp_mihon_square_bell`（`# priority: +1`）の場面が流れます。
+
+- ファイル：`cities/mihon/smp_mihon_square.ink`
+- 項目のID：`smp_mihon_square_walk`
+
 ### 道中交流・会話と品物（場所のファイルの差し込み）
 
 時計塔に着くとすぐ（観光案内の前）、子どもから「三時のしおり」を受け取り（入手）、対決の後の交流でヒロインに渡せます（贈与。その最初の行では、ポケットのしおりを行の札 `# item_out:` で取り出して紙の札で見せます。見せるだけで、品物は動きません）。受け取る交流と渡す交流の2件で1組です（使い道が要るのは、次の都市がある都市の、持ち歩く印のない品物だけです。見本の街は旅の最後の都市ですが、使い道のある形を手本にしています）。観察の後の会話（近道を教わる）と、対決の後の鐘の会話（鐘楼に上がると、ときめきが上がる）、デートの中でしおりを渡すかの「場面の中の選択」もあります。どれも時計塔の場所のファイルの knot で、起きる時と順番は knot の頭の札（`at:`・`priority:`・`when:`）で決めています（`-1` は本筋の前、`after observe` は観察の後、`+1`・`+2` は本筋の後）。品物・人物・フラグは `cities/mihon/mihon.ink` の登録の欄（`::: item`・`::: person`・`::: flag`）に、名前付きの条件は `journey.data.json` の `progression/story.json` に宣言します（人物の紹介 `description:` は、出会った後に旅の記録の「出会った人」に出ます。リリの SNS の自己紹介 `sns` は、欄に書けないので `mihon.data.json` の `progression/story.json`）。リリには仮の立ち絵があり（`presentation/characters.json`。人物の `characterId`）、SNS の投稿にコメントといいねをします（下の「SNS」）。

@@ -22,6 +22,14 @@ import { meetTerms } from "./glossary";
 
 /** A scene by its ID (scenes.json). */
 export const sceneById = (id: string): SceneEntry | undefined => scenes.find((scene) => scene.id === id);
+/**
+ * A scene without `# at:` (docs/17 stage 2b): it has no moment of its own; the map starts it (a map event of its ID) or another
+ * scene's `# then: <scene>`.
+ */
+export const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefined => {
+  const scene = id ? sceneById(id) : undefined;
+  return scene?.kind === "scene" && !scene.at.length ? scene : undefined;
+};
 export const sceneOption = (scene: SceneEntry | undefined, optionId: string | undefined): SceneOption | undefined =>
   optionId === undefined ? undefined : scene?.options.find((option) => option.id === optionId);
 
@@ -94,6 +102,22 @@ const addClues = (state: GameState, clues: readonly string[] | undefined): GameS
   return added.length ? { ...state, discoveredClueIds: [...state.discoveredClueIds, ...added] } : state;
 };
 
+/** `# on_done: count <name>` (docs/17 stage 2b): one more for each name (a name written twice adds two). */
+const addCounts = (state: GameState, names: readonly string[] | undefined): GameState => {
+  if (!names?.length) return state;
+  const counts = { ...state.counts };
+  for (const name of names) counts[name] = (counts[name] ?? 0) + 1;
+  return { ...state, counts };
+};
+/**
+ * `# on_done: clear` and a choice's `# clear` (docs/17 stage 2b): the scene's city is cleared (a scene of the journey's scenario:
+ * the city the party is in). A city cleared already stays as it is.
+ */
+const clearSceneCity = (state: GameState, sceneId: string): GameState => {
+  const cityId = sceneById(sceneId)?.cityId ?? state.currentCityId;
+  return state.completedCityIds.includes(cityId) ? state : { ...state, completedCityIds: [...state.completedCityIds, cityId] };
+};
+
 /**
  * A choice's own tags before its then: and its reaction profile: money, relationship, flags, clues, memories, the items
  * got, the item given or used. The choice's display reads the then: on this state too, so it shows as the choice decides it.
@@ -118,7 +142,7 @@ function applyChoiceTags(state: GameState, option: SceneOption, sceneId = ""): G
     if (next.inventory[item] !== "held") throw new Error("必要な品物を持っていません。");
     next = { ...next, inventory: { ...next.inventory, [item]: status }, itemUses: { ...next.itemUses, [item]: { sceneId: sceneId, optionId: option.id } } };
   }
-  return next;
+  return option.clear ? clearSceneCity(next, sceneId) : next;
 }
 
 /**
@@ -154,6 +178,8 @@ export function applyDoneEffects(state: GameState, sceneId: string, done: SceneD
   next = addFlags(next, done.set);
   next = addClues(next, done.clues);
   next = addRelationship(next, done.rel);
+  next = addCounts(next, done.counts);
+  if (done.clear) next = clearSceneCity(next, sceneId);
   return applyMoney(next, done.money);
 }
 

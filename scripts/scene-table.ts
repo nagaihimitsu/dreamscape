@@ -102,8 +102,12 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     const momentQuiz = head.kind === "battle" && head.at.length > 0;
     const main = input.mains.find((item) => item.address === address);
     if (inserted) {
-      if (!head.at.length) throw new Error(`The scene ${label} needs # at: (visit <landmark>, visit any or place <place>; an inserted ${head.kind})`);
-      if (head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
+      // A scene without # at: (docs/17 stage 2b) is started from the map (a map event of its ID) or by another scene's # then: <scene>
+      // (the build checks one of them starts it: scene-links.ts); it has no moment, so no priority either.
+      if (!head.at.length && head.priority !== undefined)
+        throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
+          `（# priority: needs # at:）。`);
+      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
       if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide, battle or date knot`);
     } else if (momentQuiz) {
       if (!main) throw new Error(`No catalog points at the battle ${label}: write its address ${address} as a battle's storyId in battles/catalog.json ` +
@@ -172,6 +176,9 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     if (!input.journeyId)
       throw new Error(`都市を名指さない場面は、都市のフォルダ（cities/<都市>/）の台本か、旅行編の台本（journey.ink）に書いてください：${file.storyId} の ` +
         `${item.entry.id} は # at: ${item.entry.at.map(momentText).join(", ")} で、どの都市の場面か決まりません（A scene that names no city belongs to the city of its folder）。`);
+    if (!item.entry.at.length)
+      throw new Error(`# at: のない場面（地図から行く場面・# then: で続く場面）は、都市のフォルダ（cities/<都市>/）の台本に書いてください：` +
+        `${file.storyId} の ${item.entry.id}（A scene without # at: belongs to a city's folder）。`);
     // A then: moves within a city or starts its epilogue: a scene of every city has none (it would move or end wherever it ran).
     if (item.entry.then || item.entry.options.some((option) => option.then))
       throw new Error(`旅行編の場面には # then: を書けません：${file.storyId} の ${item.entry.id}（どの都市でも起きる場面なので、移る先や` +
@@ -226,6 +233,8 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
   }
   if ("tour" in moment) return known(input.tourStep?.(moment.tour, moment.step)?.cityId, "tour or tour step");
   if ("shop" in moment) return known(input.shopCity?.(moment.shop), "shop (shop/catalog.json)");
+  // Around another scene (docs/17 stage 2b): of the city of the folder (scene-links.ts checks it is that scene's city).
+  if ("scene" in moment) return null;
   const city = "finale" in moment ? moment.finale : "epilogue" in moment ? moment.epilogue : "depart" in moment ? moment.depart : moment.arrive;
   return known(input.cityExists?.(city) ? city : undefined, "city");
 }
@@ -483,6 +492,8 @@ function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, placeLandm
   if ("epilogue" in then)
     return scene.at.some((moment) => "epilogue" in moment && moment.epilogue === scene.cityId)
       ? { sure: true, stops: true, text: `${scene.id} runs at the epilogue of ${scene.cityId} and reopens it by its head's then: epilogue` } : undefined;
+  // A then: <scene> (docs/17 stage 2b) plays that scene next: each waits for the player's lines, so a chain of them never stalls the game.
+  if ("scene" in then) return undefined;
   const visits = placeLandmarks(then.move);
   const verdicts = scene.at.map((moment) => runsAtMoveTarget(scene, moment, then, visits, context));
   const again: Loop | undefined = verdicts.includes("yes") || verdicts.includes("maybe")

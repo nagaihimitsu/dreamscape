@@ -39,6 +39,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `outfit <outfit>` (the party owns it; 2026-11-26) | `outfit` |
  * | `comment <post>.<comment>` (the SNS comment has arrived; 2026-11-26) | `snsComment` |
  * | `liked <post>` (the player likes the SNS post now; 2026-11-26) | `snsLiked` |
+ * | `count <name> >= 3` / `count <name> <= 2` (a count the scenes add to with `# on_done: count`; docs/17 stage 2b) | `count` |
  */
 const LATER_PARTS: Record<string, number> = {};
 
@@ -116,6 +117,10 @@ function leafOf(words: string[]): Condition {
     case "outfit": return { outfit: one("outfit <outfit>") };
     case "comment": return { snsComment: one("comment <post>.<comment>") };
     case "liked": return { snsLiked: one("liked <post>") };
+    case "count": {
+      if (!/^[a-z][a-z0-9_]*$/u.test(rest[0] ?? "")) return fail("count <name> >= N (or <= N)");
+      return { count: { name: rest[0], ...compared("count <name> >= N (or <= N)", 1, (value) => (/^(?:0|[1-9][0-9]*)$/u.test(value) ? Number(value) : undefined)) } };
+    }
     case "weekday": {
       const days = one("weekday 5,6 (Monday is 0)").split(",").map((day) => (/^[0-6]$/u.test(day) ? Number(day) : NaN));
       return days.some(Number.isNaN) ? fail("weekday 5,6 (Monday is 0)") : { weekday: days };
@@ -182,6 +187,7 @@ export function conditionText(condition: Condition): string | undefined {
       case "battlesPlayed": return `battles ${String(object.city)} >= ${String(object.atLeast)}`;
       case "relationship": return `rel ${String(object.axis)} ${range(object)}`;
       case "tourOffer": return `tour ${String(object.tour)} by ${String(object.offer)}`;
+      case "count": return `count ${String(object.name)} ${range(object)}`;
       case "weekday": return Array.isArray(value) ? `weekday ${value.join(",")}` : undefined;
     }
     return undefined;

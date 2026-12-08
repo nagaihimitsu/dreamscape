@@ -95,6 +95,7 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   outfit: [{ outfit: "o1" }, { ...base, outfits: ["o1"] }, base],
   snsComment: [{ snsComment: "p1.c1" }, { ...base, sns: { posts: [], comments: [{ id: "p1.c1", cityId: "c", day: 1, minute: 1260 }], liked: [] } }, base],
   snsLiked: [{ snsLiked: "p1" }, { ...base, sns: { posts: [], comments: [], liked: ["p1"] } }, base],
+  count: [{ count: { name: "walks", atLeast: 2 } }, { ...base, counts: { walks: 2 } }, { ...base, counts: { walks: 1 } }],
 };
 
 describe("meets", () => {

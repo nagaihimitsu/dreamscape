@@ -13,10 +13,11 @@ import { stableContentId } from "./stable-id";
  * a map event's moment, the hotel's sleep, the city's epilogue, the departure (the items left behind,
  * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
  * negative priority, after it by a positive one; docs/17 1-3); tour stages 2b and 3: a tour leg's move ("leg_move": the leg's
- * place and minutes; its scenes, the leg's narration among them, come before it).
+ * place and minutes; its scenes, the leg's narration among them, come before it); docs/17 stage 2b: a scene without `# at:` the map
+ * or a `# then: <scene>` starts ("scene": its `# at: scene` scenes come before it by a negative priority, after it by a positive one).
  */
 export const OCCASION_PARTS = ["guide", "observe", "battle", "date", "ending", "move", "ticket", "sleep", "epilogue", "depart", "logo",
-  "leg_move"] as const;
+  "leg_move", "scene"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 
@@ -29,6 +30,8 @@ export const occasionThenSchema = z.union([
     sceneId: stableContentId,
   }).strict(),
   z.object({ epilogue: z.literal(true), sceneId: stableContentId }).strict(),
+  /** `# then: <scene>` (docs/17 stage 2b): that scene's own occasion opens next (`scene`), here where the party is. */
+  z.object({ scene: stableContentId, sceneId: stableContentId }).strict(),
 ]);
 export type OccasionThen = z.infer<typeof occasionThenSchema>;
 
@@ -42,7 +45,7 @@ export const occasionTripSchema = z.object({
 }).strict();
 export type OccasionTrip = z.infer<typeof occasionTripSchema>;
 
-export const OCCASION_KINDS = ["visit", "battle", "date", "hotel", "epilogue", "depart", "arrive", "tour", "shop"] as const;
+export const OCCASION_KINDS = ["visit", "battle", "date", "hotel", "epilogue", "depart", "arrive", "tour", "shop", "scene"] as const;
 
 /** The tour step an occasion runs (tour stages 2b, 3): its `# at: tour <tour> <step>` scenes run around it. */
 export const occasionTourSchema = z.object({ id: stableContentId, step: stableContentId }).strict();
@@ -51,7 +54,8 @@ export type OccasionTour = z.infer<typeof occasionTourSchema>;
 export const occasionSchema = z.object({
   /**
    * A landmark's visit, a battle (a finale), a date (the map's); stage 4: a rest at the hotel, the city's epilogue, its departure, an
-   * arrival; tour stages 2b, 3: a running tour's leg (its scenes, its narration, its move); 2026-11-26: a city's shop.
+   * arrival; tour stages 2b, 3: a running tour's leg (its scenes, its narration, its move); 2026-11-26: a city's shop; docs/17 stage
+   * 2b: a scene without `# at:` (`sceneId`), from the map or a `# then: <scene>`.
    */
   kind: z.enum(OCCASION_KINDS),
   /** The city of a hotel's, an epilogue's, a departure's, an arrival's or a tour leg's moment (stage 4). */
@@ -60,6 +64,11 @@ export const occasionSchema = z.object({
   tour: occasionTourSchema.optional(),
   /** The shop gone into from free time (2026-11-26): its `# at: shop <shop>` scenes run, with no main part. */
   shop: stableContentId.optional(),
+  /**
+   * The scene a "scene" occasion plays (docs/17 stage 2b): a scene without `# at:`, opened by its map event (its ID) or by a
+   * `# then: <scene>` (no map event).
+   */
+  sceneId: stableContentId.optional(),
   /** The trip before the moment (stage 4; the "move" part applies it). */
   trip: occasionTripSchema.optional(),
   /** The ticket counter's place (stage 4; the "ticket" part is the entry, admission paid on departing). */

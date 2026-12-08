@@ -41,6 +41,7 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   outfit: { outfit: "an_outfit" },
   snsComment: { snsComment: "a_post.a_comment" },
   snsLiked: { snsLiked: "a_post" },
+  count: { count: { name: "a_count", atLeast: 2 } },
 };
 const messages = (value: unknown) => conditionIssues(value).map((issue) => issue.message);
 

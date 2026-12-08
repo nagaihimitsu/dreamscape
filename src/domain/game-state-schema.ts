@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 31;
+export const GAME_STATE_VERSION = 32;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -196,6 +196,9 @@ export const gameStateSchema = z.object({
   // (one of them; absent: 普段の服, the outfit the scene, the city or the region gives her). A save written before has neither.
   outfits: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ服が2つあります。").optional(),
   outfit: stableContentId.optional(),
+  // The counts the scenes add to (`# on_done: count <name>`; docs/17 stage 2b, save v32), by name: how many times a scene adding
+  // to it was done. A count never added to is absent (read as 0); absent before any is.
+  counts: z.record(stableContentId, z.number().int().positive().safe()).optional(),
   inventory: z.record(stableContentId, z.enum(["held", "gifted", "used", "left_behind"])),
   doneSceneIds: uniqueStrings,
   // Every encounter finished, with any choice (「また今度」 included); doneSceneIds is a subset.

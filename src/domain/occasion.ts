@@ -17,12 +17,13 @@ import { leftCityIds } from "./round-trip";
 import type { Occasion, OccasionPart, OccasionThen, OccasionTour, OccasionTrip } from "./occasion-state";
 import { mainPartPayments, mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
 import { beginLandmarkGuide, beginLandmarkObservation } from "./tourism";
-import { sceneById } from "./scene-effects";
+import { sceneById, sceneWithoutMoment } from "./scene-effects";
 import { cheapestOnTimeFare, compareRouteCost, findTravelHomeRoutes } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
 import { getTravelEventDefinition, getTravelHomeRoutes, isCompletedTravelEvent, isTravelEventVisible, reasonJa } from "./travel-game";
 import { momentQuizBattle, type AfterPart, type SceneEntry, type SceneMain, type SceneThen } from "../content/scene-schemas";
 import { WALK_MODE_ID } from "../content/transport";
+import { sceneRunsIn } from "../content/journeys";
 import { registerOccasionHooks } from "./occasion-hooks";
 
 /**
@@ -53,9 +54,11 @@ const sceneRunning = (state: Readonly<GameState>) =>
 
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 
-/** The landmark whose visit a map event opens, the date it is or a battle (a finale or a battle without a landmark). */
+/** The landmark whose visit a map event opens, the date it is or a battle (a finale or a battle without a landmark), or a scene. */
 function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | undefined {
   const base = { eventId, ran: [], at: null, started: [] };
+  // A scene without # at: (docs/17 stage 2b): the map event of its ID opens it, with its # at: scene scenes around it.
+  if (sceneWithoutMoment(eventId)) return { ...base, kind: "scene", cityId: state.currentCityId, sceneId: eventId, landmarkId: null, parts: ["scene"] };
   const date = dates.find((item) => item.id === eventId);
   // A confession or her answer may begin the relationship: 「交際開始」 follows it when it does (3.9 (c)).
   if (date) return { ...base, kind: "date", landmarkId: null, parts: decidesConfession(date) ? ["date", "ending"] : ["date"] };
@@ -173,6 +176,7 @@ export function occasionMoment(occasion: Occasion): Moment | undefined {
     case "epilogue": case "depart": case "arrive": return { kind: occasion.kind, cityId: city };
     case "tour": return occasion.tour ? tourMoment(occasion.tour) : undefined;
     case "shop": return occasion.shop ? { kind: "shop", shopId: occasion.shop } : undefined;
+    case "scene": return occasion.sceneId ? { kind: "scene", sceneId: occasion.sceneId, ...(occasion.eventId ? { placeId: eventPlace(city, occasion.eventId) } : {}) } : undefined;
   }
 }
 
@@ -246,6 +250,8 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
     const battleId = landmark?.battleId ?? episodes.find((item) => item.id === occasion.eventId)?.battleId ?? occasion.eventId;
     if (battleId) started = startVisitBattle(state, battleId, true);
   } else if (part === "date" && occasion.eventId) started = startDate(state, occasion.eventId, nextRoll, true);
+  // A scene without # at: (docs/17 stage 2b): its head # then: is decided as it starts (beginMomentScene).
+  else if (part === "scene" && occasion.sceneId) return beginMomentScene(state, occasion.sceneId);
   else if (part === "ending") {
     // 「交際開始」 (3.9 (c)): only when the confession of this date succeeded.
     return state.confessionStatus === "accepted" ? { ...state, occasion: { ...occasion, romanceEnding: true } } : undefined;
@@ -436,6 +442,8 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
 export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
   const then = state.occasion?.then;
   if (!then) return undefined;
+  // A then: <scene> (docs/17 stage 2b) plays here: today's fare home, and what that scene pays when it is done.
+  if ("scene" in then) return { money: state.travel.returnReserve + Math.max(0, -(sceneById(then.scene)?.done.money ?? 0)) };
   if ("epilogue" in then) {
     const fare = epilogueReturnFare(state);
     const epilogue = mainScene({ epilogue: state.currentCityId })?.done;
@@ -455,12 +463,22 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   // A running tour (tour stage 2a) goes on from its visit: no then: leaves it. A booked tour starts the morning after its night:
   // a then: of the hotel's scenes after waking does not run, so the start is never skipped (A20).
   const tour = state.tour;
-  if (tour?.status === "running") return { ok: false, reason: "epilogue" in then ? t("ツアーの途中ではエピローグに進めません。") : t("ツアーの途中では移動できません。") };
+  if (tour?.status === "running") return { ok: false, reason: "epilogue" in then ? t("ツアーの途中ではエピローグに進めません。")
+    : "scene" in then ? t("ツアーの途中では、ほかの場面へ続けられません。") : t("ツアーの途中では移動できません。") };
   if (tour?.status === "booked" && state.travel.day === tour.bookedDay + 1) return { ok: "still" };
   // What a booked tour keeps back for its event steps (tourKeepBack) is not spent by the then: either.
   const kept = tourKeepBack(state);
   const running = runningMainPayment(state);
   const paying = spend.money + running.money + kept.money;
+  // A then: <scene> (docs/17 stage 2b): no move; that scene's own # on_done: that spends must be payable after this one's, the fare
+  // home kept back. (The build checks it is a scene of this city without # at:.)
+  if ("scene" in then) {
+    const next = sceneWithoutMoment(then.scene);
+    if (!next) return { ok: "still" };
+    const money = Math.max(0, -(next.done.money ?? 0));
+    if (state.travelBudget - paying < state.travel.returnReserve + money) return { ok: false, reason: t("この先の場面での支払いや帰りのための旅行予算が足りません。") };
+    return { ok: true, plan: { scene: next.id, sceneId }, cost: 0 };
+  }
   if ("epilogue" in then) {
     if (!canStartAuthoredEpilogue(state as GameState, state.currentCityId)) return { ok: "still" };
     const epilogue = mainScene({ epilogue: state.currentCityId });
@@ -502,6 +520,9 @@ export function commitThen(state: GameState, then: SceneThen, sceneId: string, s
 function runThen(state: GameState, nextRoll: () => number): GameState {
   const then = state.occasion!.then!;
   const closed = closeOccasion(state);
+  // A then: <scene> (docs/17 stage 2b): that scene's occasion opens here (its # at: scene scenes around it).
+  if ("scene" in then) return advanceOccasion(withOccasion(closed, { kind: "scene", cityId: closed.currentCityId, sceneId: then.scene, eventId: null,
+    landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
   // The move still to make is dropped (4.1): the fare home is kept back from where the party is.
   if ("epilogue" in then) {
     const reserve = epilogueReturnFare(state);
@@ -550,8 +571,14 @@ export function validateOccasionState(state: GameState): void {
   const tour = occasion.kind === "tour" ? runningTourStep(state) : occasion.kind === "visit" && occasion.eventId !== null ? runningTourStep(state, occasion.eventId) : undefined;
   if (occasion.tour?.id !== tour?.id || occasion.tour?.step !== tour?.step || (occasion.kind === "tour" && !tour)) fail();
   // A shop's occasion (2026-11-26): the current city's shop, free time's (no tour, no map event), no main part.
-  if ((occasion.kind === "shop") !== !!occasion.shop) fail();
-  if (occasion.kind === "shop") {
+  if ((occasion.kind === "shop") !== !!occasion.shop || (occasion.kind === "scene") !== !!occasion.sceneId) fail();
+  if (occasion.kind === "scene") {
+    // A scene without # at: (docs/17 stage 2b): of this city; opened by its map event (the trip's window is its) or by a then: (no trip).
+    const scene = sceneWithoutMoment(occasion.sceneId);
+    if (!scene || !sceneRunsIn(scene, state.currentCityId) || occasion.cityId !== state.currentCityId || occasion.landmarkId !== null ||
+        own.join() !== "scene" || occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) ||
+        (occasion.eventId !== null ? occasion.eventId !== scene.id : prefix.length > 0)) fail();
+  } else if (occasion.kind === "shop") {
     if (occasion.cityId !== state.currentCityId || getCityShop(state.currentCityId)?.id !== occasion.shop || occasion.eventId !== null ||
         occasion.landmarkId !== null || state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
         occasion.ticket || occasion.then) fail();

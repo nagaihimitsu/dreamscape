@@ -38,6 +38,8 @@ export type SceneNames = {
   battle: (battleId: string) => string;
   date: (dateId: string) => string;
   tour: (tourId: string) => string;
+  /** A scene's title (`# title:`), for the scenes around it (`# at: scene`; docs/17 stage 2b). */
+  scene: (sceneId: string) => string;
 };
 
 /**
@@ -60,6 +62,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("trip" in at) return t("{city}の移動中に", { city: names.city(cityId) });
   if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
   if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
+  if ("scene" in at) return t("「{scene}」で", { scene: names.scene(at.scene) });
   return t("{place}で", { place: names.tour(at.tour) });
 }
 

@@ -47,6 +47,8 @@
   "移動・入場や帰りのための旅行予算が足りません。": "Not enough travel budget for travel, entry and the trip back.",
   "ツアーの途中ではエピローグに進めません。": "You cannot go to the epilogue during a tour.",
   "ツアーの途中では移動できません。": "You cannot travel during a tour.",
+  "ツアーの途中では、ほかの場面へ続けられません。": "You cannot go on to another scene during a tour.",
+  "この先の場面での支払いや帰りのための旅行予算が足りません。": "Not enough travel budget for payments in the next scene and the trip back.",
   "ここからホテルへ帰る経路がありません。": "There is no way back to the hotel from here.",
   "今日はホテルへの帰路を含めると時間が足りません。": "There is not enough time today, including the trip back to the hotel.",
   "エピローグでの支払いや帰りのための旅行予算が足りません。": "Not enough travel budget for payments in the epilogue and the trip back.",

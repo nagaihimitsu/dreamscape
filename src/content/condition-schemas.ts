@@ -117,6 +117,11 @@ export type LeafValues = {
   snsComment: string;
   /** The player likes the SNS post now (2026-11-26): read when the condition is read; a like taken back later changes nothing already done. */
   snsLiked: string;
+  /**
+   * A count the scenes add to (`# on_done: count <name>`; docs/17 stage 2b): how many times the scenes that add to it were done
+   * (0 before any was).
+   */
+  count: { name: string; atLeast?: number; atMost?: number };
 };
 export type LeafKind = keyof LeafValues;
 export type Leaf = { [K in LeafKind]: { [P in K]: LeafValues[K] } }[LeafKind];
@@ -166,6 +171,7 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   outfit: id,
   snsComment: z.string().regex(/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/u),
   snsLiked: id,
+  count: ordered(z.object({ name: id, atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
 };
 export const LEAF_KINDS = Object.keys(LEAF_VALUE_SCHEMAS) as LeafKind[];
 const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
@@ -275,7 +281,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 
 export type LeafReference = {
   kind: "episode" | "city" | "battle" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
-    "tour" | "outfit" | "post" | "comment";
+    "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
   offer?: string;
@@ -305,5 +311,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("outfit" in leaf) return { kind: "outfit", id: leaf.outfit };
   if ("snsComment" in leaf) return { kind: "comment", id: leaf.snsComment };
   if ("snsLiked" in leaf) return { kind: "post", id: leaf.snsLiked };
+  if ("count" in leaf) return { kind: "count", id: leaf.count.name };
   return undefined;
 }

@@ -63,6 +63,11 @@ export const sceneAtSchema = z.union([
   z.object({ ticket: id }).strict(),
   z.object({ tour: id, step: id }).strict(),
   z.object({ shop: id }).strict(),
+  /**
+   * `scene <scene>` (docs/17 stage 2b): around a scene the map or a `# then: <scene>` starts (a scene without `# at:`), before it
+   * by a negative priority and after it by a positive one.
+   */
+  z.object({ scene: id }).strict(),
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
@@ -72,10 +77,14 @@ export type SceneAt = z.infer<typeof sceneAtSchema>;
 export const AFTER_PARTS = ["guide", "observe", "battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
-/** `# then: move <place> [by <mode>]` / `# then: epilogue`: where the game goes right after the scene ends (stage 3b). */
+/**
+ * `# then: move <place> [by <mode>]` / `# then: epilogue` / `# then: <scene>`: where the game goes right after the scene ends
+ * (stage 3b; docs/17 stage 2b: on to another scene of the city, one without `# at:`, with its own `# at: scene` scenes around it).
+ */
 export const sceneThenSchema = z.union([
   z.object({ move: id, by: id.optional() }).strict(),
   z.object({ epilogue: z.literal(true) }).strict(),
+  z.object({ scene: id }).strict(),
 ]);
 export type SceneThen = z.infer<typeof sceneThenSchema>;
 
@@ -111,6 +120,8 @@ export const sceneOptionSchema = z.object({
    * confession status stays as it was. Only a confession date (kind confession) takes it (content:build).
    */
   withhold: z.literal(true).optional(),
+  /** `# clear` (docs/17 stage 2b): choosing it clears the scene's city (as `# on_done: clear`, but only on this choice). */
+  clear: z.literal(true).optional(),
   then: sceneThenSchema.optional(),
 }).strict();
 export type SceneOption = z.infer<typeof sceneOptionSchema>;
@@ -124,6 +135,10 @@ export const sceneDoneSchema = z.object({
   clues: z.array(id).optional(),
   rel: relationshipDeltaSchema.optional(),
   money: signed.optional(),
+  /** `# on_done: count <name>` (docs/17 stage 2b): adds one to the count of that name each time the scene is done; `count <name> >= N` reads it. */
+  counts: z.array(id).optional(),
+  /** `# on_done: clear` (docs/17 stage 2b): the scene's city is cleared when it is done (the party may depart from it). */
+  clear: z.literal(true).optional(),
 }).strict();
 export type SceneDone = z.infer<typeof sceneDoneSchema>;
 

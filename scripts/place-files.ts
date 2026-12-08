@@ -15,7 +15,7 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 // Light module (no content loading): unit tests use it directly.
 
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
-export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold"] as const;
+export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /**
  * Kinds a place file may hold (a hotel's place file holds its city's epilogue knot; the moments' scenes, a city's arrival among them, may
  * be in any place file; a tour's file, `places/<tourId>`, holds the scenes of its steps).
@@ -250,13 +250,14 @@ export function parseRelationship(value: string, into: RelationshipDelta = {}): 
   return result;
 }
 
-/** `move <place> [by <mode>]` or `epilogue`. */
+/** `move <place> [by <mode>]`, `epilogue`, or a scene's ID (docs/17 stage 2b: on to that scene). */
 export function parseThen(value: string): SceneThen {
   const words = value.trim().split(/\s+/u);
   if (words.length === 1 && words[0] === "epilogue") return { epilogue: true };
   if (words[0] === "move" && /^[a-z][a-z0-9_]*$/u.test(words[1] ?? "") && (words.length === 2 || (words.length === 4 && words[2] === "by" && /^[a-z][a-z0-9_]*$/u.test(words[3]))))
     return { move: words[1], ...(words[3] ? { by: words[3] } : {}) };
-  throw new Error(`# then: takes move <place>, move <place> by <mode> or epilogue: ${value}`);
+  if (words.length === 1 && words[0] !== "move" && /^[a-z][a-z0-9_]*$/u.test(words[0])) return { scene: words[0] };
+  throw new Error(`# then: takes move <place>, move <place> by <mode>, epilogue or a scene's ID: ${value}`);
 }
 
 const condition = (text: string, tag: string): Condition => {
@@ -297,6 +298,8 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "effect": if (option.effect) throw new Error(`One # effect: per choice ${where}`); option.effect = ident(tag.value, "# effect:"); break;
       case "later": if (tag.value) throw new Error(`# later takes no value ${where}`); option.later = true; break;
       case "withhold": if (tag.value) throw new Error(`# withhold takes no value ${where}`); option.withhold = true; break;
+      // The scene's city is cleared with the choice (docs/17 stage 2b).
+      case "clear": if (tag.value) throw new Error(`# clear takes no value ${where}`); option.clear = true; break;
       case "then": if (option.then) throw new Error(`One # then: per choice ${where}`); option.then = parseThen(tag.value); break;
     }
   }
@@ -325,9 +328,15 @@ export function parseDone(values: readonly string[]): SceneDone {
     else if (part === "clue") done.clues = [...(done.clues ?? []), one()];
     else if (part === "rel") done.rel = parseRelationship(rest.join(" "), done.rel);
     else if (part === "money") done.money = (done.money ?? 0) + signedInteger(rest.join(" "), "# on_done: money");
+    // docs/17 stage 2b: a count the conditions read (count <name> >= N), and the city cleared.
+    else if (part === "count") done.counts = [...(done.counts ?? []), one()];
+    else if (part === "clear") {
+      if (rest.length) throw new Error(`# on_done: clear takes no value: ${value}`);
+      done.clear = true;
+    }
     else if (part === "ap" || part === "reward")
       throw new Error(`# on_done: ${part} は使えません。APとその報酬はゲームからなくなりました（2026-11-29）: ${value}`);
-    else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel or money)`);
+    else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel, money, count or clear)`);
   }
   if (done.money === 0) delete done.money;
   return done;
@@ -346,6 +355,7 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^ticket\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ ticket: match[1] }) },
   { pattern: /^tour\s+([a-z][a-z0-9_]*)\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ tour: match[1], step: match[2] }) },
   { pattern: /^shop\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ shop: match[1] }) },
+  { pattern: /^scene\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ scene: match[1] }) },
   { pattern: /^trip\s+([a-z][a-z0-9_]*)((?:\s+(?:from|to)\s+[a-z][a-z0-9_]*)*)$/u, read: (match) => {
     const words = match[2].trim().split(/\s+/u).filter(Boolean);
     const at: SceneAt = { trip: match[1] };
@@ -365,7 +375,7 @@ export function parseAt(value: string): SceneAt {
     if (match) return form.read(match);
   }
   throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, finale <city>, epilogue <city>, depart <city>, ` +
-    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step> or shop <shop>: ${value}`);
+    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop> or scene <scene>: ${value}`);
 }
 
 /**
@@ -375,7 +385,7 @@ export function positionProblem(at: SceneAt, priority: number | `after ${AfterPa
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
     visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], finale: ["battle"], arrive: [],
-    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [],
+    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
   if (typeof priority === "string") {
@@ -467,6 +477,22 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     ...(sources ? { sources } : {}),
     ...(hint ? { hint } : {}),
   };
+}
+
+/**
+ * The map events that start a scene (docs/17 stage 2b): their ID is a knot whose head says `# scene` and no `# at:`, read from the
+ * place files' sources like momentQuizBattleIds (for the tools that do not build the scene table: journey:readiness).
+ */
+export function mapSceneIds(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>): string[] {
+  return eventIds.filter((eventId) => {
+    const storyId = knotFiles.get(eventId);
+    const text = storyId === undefined ? undefined : source(storyId);
+    if (storyId === undefined || text === undefined) return false;
+    try {
+      const head = readPlaceFile(storyId, text).knots.find((item) => item.name === eventId)?.head ?? [];
+      return head.some((tag) => tag.key === "scene" && tag.value === "") && !head.some((tag) => tag.key === "at");
+    } catch { return false; }
+  });
 }
 
 /**

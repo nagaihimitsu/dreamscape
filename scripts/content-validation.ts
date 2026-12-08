@@ -87,6 +87,7 @@ import { readPlaceFile, type PlaceFile } from "./place-files";
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
+import { sceneLinkErrors } from "./scene-links";
 import { checkSceneReferences, insertedSceneSummary, scenesByCity, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
 import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
@@ -1044,6 +1045,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     },
     departs: cityDeparts,
   };
+  // docs/17 stage 2b: the scenes the map and # then: <scene> start, and # at: scene (scene-links.ts).
+  const links = sceneLinkErrors({ scenes: taggedScenes, mapEvents: new Map(travels.map(({ city: item, travel }) => [item.id, travel.events])) });
+  if (links.length) throw new Error(links.join("\n"));
   const loops = thenLoopErrors(taggedScenes, placeLandmarks, loopContext);
   if (loops.length) throw new Error(loops.join("\n"));
   for (const message of thenLoopWarnings(taggedScenes, placeLandmarks, loopContext)) sceneNotes.push({ kind: "then-loop", message });
@@ -1310,6 +1314,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       return { id: clue.id, landmarkId: clue.landmarkId, ...(heardIn.length ? { heardIn } : {}) };
     }),
     tours: tourFiles.map(({ tour }) => tour), outfits: shopCatalog.outfits.map((outfit) => outfit.id),
+    counts: [...new Set(placeEntries.flatMap((scene) => scene.done.counts ?? []))],
     returningScenes: new Set(placeEntries.filter((scene) => scene.at.some((moment) => !("visit" in moment) &&
       (!("place" in moment) || datesAtPlace(moment.place).length > 0 || finalesAtPlace(moment.place).length > 0))).map((scene) => scene.id)),
   };
@@ -1498,7 +1503,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     validateTravelContent(travel, settings, current.id, cityJourney, cityDates, battles,
       cityLandmarks.map((landmark) => landmark.id), cityDestinations.map((destination) => destination.id), presentation.backgrounds,
       { allowPendingContent: isUnpublished, plannedLandmarkIds: current.landmarkIdsPlanned,
-        rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id) });
+        rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
+        // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
+        sceneIds: taggedScenes.filter((scene) => scene.kind === "scene" && !scene.at.length && scene.cityId === current.id).map((scene) => scene.id) });
   }
   let epilogueScenarios = 0;
   for (const episode of journey.episodes) {
