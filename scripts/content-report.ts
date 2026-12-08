@@ -205,9 +205,6 @@ function definitions(sources: ContentSources): Definition[] {
     });
   };
   for (const [kind, key, rule] of ENTRY_IDS) entriesOf(kind, key, (entry, file, position) => add(entry.id, file, position, rule));
-  entriesOf("encounters/catalog.json", "encounters", (encounter, file, position) => {
-    if (isObject(encounter.quiz) && isObject(encounter.quiz.question)) add(encounter.quiz.question.id, file, `${position}.quiz.question`);
-  });
   const presentation = sources.catalogs["romance/presentation.json"];
   for (const key of ["backgrounds", "memories"])
     for (const [id, file] of Object.entries(presentation?.provenance.keys[key] ?? {})) add(id, file, key);

@@ -26,7 +26,7 @@ describe("automatic place encounters", () => {
     ("introduces %s when its location and existing conditions are met", (id, landmarkId) => {
       const state = visit(landmarkId);
       expect(getTourismEncounterAvailability(state, id).available).toBe(true);
-      const next = startTourismEncounter(state, id, state.revision, () => 0);
+      const next = startTourismEncounter(state, id, state.revision);
       expect(next.activeEncounter?.encounterId).toBe(id);
       expect(next.occasion?.started).toContain(id);
     });

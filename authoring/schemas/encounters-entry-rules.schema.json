@@ -17,7 +17,6 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
-          "at": {},
           "priority": {
             "anyOf": [
               {
@@ -51,11 +50,7 @@
               }
             ]
           },
-          "when": {},
-          "quizAfterLandmarkBattle": {
-            "type": "boolean",
-            "const": true
-          }
+          "when": {}
         },
         "required": [
           "encounterId"

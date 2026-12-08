@@ -316,15 +316,12 @@ describe("content build acceptance", () => {
         "utf8",
       ),
     );
-    // A catalog's address names a knot of a place file, or a catalog encounter's story (the generated stories are by file).
+    // A catalog's address names a knot of a place file (the generated stories are by file).
     expect(Object.keys(generated).sort()).toEqual(
       [...new Set([
         ...dates.map((date) => date.storyId),
         ...battleCatalogSchema.parse(await mirror("battles/catalog.json")).battles.map((battle) => battle.storyId),
-        ...encounterCatalog.encounters.flatMap((event) => [
-          event.storyId,
-          ...(event.quiz ? [event.quiz.wonStoryId, event.quiz.lostStoryId, event.quiz.alreadyStoryId] : []),
-        ]),
+        ...encounterCatalog.encounters.map((event) => event.storyId),
         ...tourismCatalogSchema.parse(await mirror("tourism/catalog.json")).landmarks.flatMap((landmark) => landmark.guideStoryId ? [landmark.guideStoryId] : []),
         ...cities.flatMap((city) => city.arrivalStoryId ? [city.arrivalStoryId] : []),
         ...result.journey.episodes.flatMap((episode) =>

@@ -3,7 +3,6 @@ import { tourLegUnderway, tourSceneBadge } from "../domain/tour";
 import {
   encounterChoiceDisplay,
   encounterCityId,
-  getEncounterQuizFeedback,
   encounterCanFinish,
   encounterLeadsOnward,
 } from "../domain/encounter";
@@ -39,9 +38,8 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     hereJa: encounterHereJa, image: encounterImage, backdrop: encounterBackdrop } = encounter;
   const encounterPlate = speakerPlate(activeEncounter.frame,
     { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa }, storyState.people);
-  const encounterFeedback = getEncounterQuizFeedback(game);
   return {
-    id: `${currentEncounter.id}_${activeEncounter.phase}`,
+    id: currentEncounter.id,
     revision: game.revision,
     sceneId: currentEncounter.id,
     cityId: encounterCityId(currentEncounter, game),
@@ -96,11 +94,5 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
       (game.tour?.status === "running" ? t("ツアーを続ける")
         : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? t("ツアーに出発する") : undefined),
     badgeJa: tourSceneBadge(game),
-    quiz: (activeEncounter.phase === "quiz" || activeEncounter.phase === "feedback") && currentEncounter.quiz ? {
-      id: currentEncounter.quiz.question.id,
-      questionJa: currentEncounter.quiz.question.questionJa,
-      options: currentEncounter.quiz.question.options.map((option, index) => ({ index, text: option.textJa })),
-      result: encounterFeedback ? (encounterFeedback.correct ? t("正解。{explanation}", { explanation: encounterFeedback.explanationJa }) : t("不正解。{explanation}", { explanation: encounterFeedback.explanationJa })) : undefined,
-    } : undefined,
   };
 }

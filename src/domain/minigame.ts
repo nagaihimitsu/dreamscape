@@ -24,10 +24,7 @@ export function openMiniGame(state: GameState): OpenMiniGame | null {
   const open = (scene: MiniGameScene, frame: { minigame?: MiniGameTag; choices: OpenMiniGame["choices"] } | null | undefined): OpenMiniGame | null =>
     frame?.minigame && frame.choices.length ? { scene, tag: frame.minigame, choices: frame.choices } : null;
   switch (screenFor(state)) {
-    case "encounter": {
-      const encounter = state.activeEncounter!;
-      return encounter.phase === "story" || encounter.phase === "outcome" ? open("encounter", encounter.frame) : null;
-    }
+    case "encounter": return open("encounter", state.activeEncounter!.frame);
     case "epilogue": {
       const epilogue = state.activeEpilogue!;
       return epilogue.kind === "arrival" && !epilogue.logoComplete ? null : open("epilogue", epilogue.frame);

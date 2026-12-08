@@ -17,7 +17,7 @@ const sameMain = (left: SceneMain, right: SceneMain) => JSON.stringify(left) ===
  */
 export const taggedDateScene = (dateId: string): SceneEntry | undefined => {
   const address = dates.find((item) => item.id === dateId)?.storyId;
-  return scenes.find((scene) => scene.origin === "place" && scene.kind === "date" && scene.story.knot !== undefined &&
+  return scenes.find((scene) => scene.kind === "date" && scene.story.knot !== undefined &&
     scene.story.knot === address);
 };
 
@@ -26,7 +26,7 @@ export const taggedDateScene = (dateId: string): SceneEntry | undefined => {
  * copy of a main part shares the address of a place file's knot.
  */
 export const sceneOfAddress = (address: string | undefined): SceneEntry | undefined => address === undefined ? undefined :
-  scenes.find((scene) => scene.origin === "place" && scene.story.knot === address);
+  scenes.find((scene) => scene.story.knot === address);
 
 /** The scene entry of a main part (a place file's knot), when it has tags. */
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));

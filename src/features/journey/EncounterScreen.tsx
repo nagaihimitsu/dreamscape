@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { CanalScene } from "../../components/CanalScene";
 import { SceneHeading } from "../../components/SceneHeading";
 import { type ItemOutCard } from "../../components/ItemOut";
@@ -13,7 +12,7 @@ import type { LineDelivery } from "../../content/tags";
 import type { FrameStaging, Speaker, StoryFrame } from "../../story/frame-reader";
 import type { TourismAsset } from "../../content/tourism-schemas";
 import { Choices, type ChoiceView } from "../conversation/Choices";
-import { ConversationChoices, ConversationLine, ConversationScene, NextButton } from "../conversation/ConversationScene";
+import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
 import "./encounter.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
@@ -68,16 +67,10 @@ export type EncounterScreenView = {
   cutIn?: NameCutIn;
   cityId: string;
   sceneId?: string;
-  quiz?: {
-    id: string;
-    questionJa: string;
-    options: ChoiceView[];
-    result?: string;
-  };
 };
 
 /** The view contains no game rules: all changes are committed by the caller. */
-export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onAnswer, onFinish }: {
+export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onFinish }: {
   view: EncounterScreenView;
   speed: number;
   reduceMotion: boolean;
@@ -86,44 +79,34 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
   readSkip?: ReadSkip;
   onAdvance: () => void;
   onChoose: (index: number) => boolean;
-  onAnswer: (index: number) => boolean;
   onFinish: () => void;
 }) {
-  const quiz = view.quiz;
-  // A remembered line's plate and window (`# remembered`): not over a quiz, which shows no line.
-  const remembered = !quiz && !!view.remembered;
-  // The quiz (its question, its feedback) shows no line: the line's staging waits for the next one.
-  const staging = quiz ? undefined : view.staging;
-  // The quiz's verdict and explanation, its options gone: 「続きを読む」 or a tap on the scene goes on (2026-11-16 user decision).
-  const resultShown = !!quiz?.result;
+  // A remembered line's plate and window (`# remembered`).
+  const remembered = !!view.remembered;
+  const staging = view.staging;
   const choosing = view.choices.length > 0;
   const talk = useConversation({
     scene: view.id,
     revision: view.revision,
-    // The line's name plate for a moment (`# cutin: name`; none over a quiz, which shows no line).
-    line: { key: String(view.revision), speaker: loggedSpeaker({ name: view.speaker, remembered }), text: quiz ? "" : view.text, delivery: view.delivery,
-      letterJa: view.staging?.letter?.translationJa, cutIn: quiz ? undefined : view.cutIn },
+    // The line's name plate for a moment (`# cutin: name`).
+    line: { key: String(view.revision), speaker: loggedSpeaker({ name: view.speaker, remembered }), text: view.text, delivery: view.delivery,
+      letterJa: view.staging?.letter?.translationJa, cutIn: view.cutIn },
     // The heroine from her first line (or reaction) and the one opposite her, each to the scene's end or until another comes in.
     stage: { line: view.stage.line, scene: view.stage.scene },
     reduceMotion,
-    advance: { go: () => (view.ended ? onFinish() : onAdvance()), blocked: !!quiz },
-    auto: { can: !view.ended && !quiz && !choosing, enabled: autoAdvanceEnabled, readSkip,
-      lineId: !quiz && view.text ? readLineId(view.sceneId ?? view.id, view.text) : null },
-    tap: { choicesShown: (!!quiz && !resultShown) || choosing, result: { shown: resultShown, go: onAdvance } },
+    advance: { go: () => (view.ended ? onFinish() : onAdvance()) },
+    auto: { can: !view.ended && !choosing, enabled: autoAdvanceEnabled, readSkip,
+      lineId: view.text ? readLineId(view.sceneId ?? view.id, view.text) : null },
+    tap: { choicesShown: choosing },
   });
-  const { onReady } = talk;
-  useEffect(() => {
-    if (quiz) onReady(true);
-  }, [quiz, onReady]);
   return (
     <ConversationScene talk={talk} dress={{ sceneId: view.sceneId, cityId: view.cityId }} className="encounter-scene" testId="encounter-screen"
-      hasChoices={!!quiz || choosing} minute={view.minute} staging={staging} itemOut={quiz ? undefined : view.itemOut}
+      hasChoices={choosing} minute={view.minute} staging={staging} itemOut={view.itemOut}
       picture={view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" />
         : <CanalScene backgroundId={view.background} />}
-      // The scene's weather stays over its quiz too.
       atmosphere={view.staging}
       heading={<SceneHeading label={view.placeJa} badge={view.badgeJa} />}
-      cast={{ shown: !quiz && !!(talk.stage.heroine || talk.stage.opposite), opposite: true, heroine: view.stage.heroine,
+      cast={{ shown: !!(talk.stage.heroine || talk.stage.opposite), opposite: true, heroine: view.stage.heroine,
         lookOf: (figure) => {
           // The enemy's expression and mark on their figure (or the stranger's) wherever it stands.
           const enemyLook = figureIsEnemy(figure, view.stage.scene) ? view.stage.enemy : undefined;
@@ -131,23 +114,13 @@ export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled 
         } }}
       plate={{ name: view.speaker, narration: view.narration, remembered }}
       window={{ className: "encounter-dialogue", label: t("寄り道の会話") }}
-      // The replies float above the window, which keeps the line or the question they answer (conversation-choices.css .vn-choices).
-      // The quiz's options are its answers: they do not leave the scene.
-      choices={quiz ? !quiz.result && <div className="vn-choices">
-        <Choices point={String(view.revision)} open={talk.ready} choices={quiz.options} label={t("3択")} onChoose={onAnswer} />
-      </div> : choosing && <ConversationChoices talk={talk} minigame={view.minigame} heroineEmotion={view.stage.heroine.emotion}>
+      // The replies float above the window, which keeps the line they answer (conversation-choices.css .vn-choices).
+      choices={choosing && <ConversationChoices talk={talk} minigame={view.minigame} heroineEmotion={view.stage.heroine.emotion}>
         <Choices point={String(view.revision)} open={talk.ready} choices={view.choices} label={t("返答を選ぶ")} onChoose={onChoose} onTaken={talk.choice.leave} />
       </ConversationChoices>}>
-      {quiz ? (
-        <>
-          <p className="encounter-quiz-prompt">{quiz.questionJa}</p>
-          {quiz.result && <><p role="status">{quiz.result}</p><NextButton testId="encounter-advance" label={t("続きを読む")} onPress={talk.continueResult} /></>}
-        </>
-      ) : (
-        <ConversationLine talk={talk} frame={{ speaker: "narrator", ...staging, text: view.text, japanese: view.japanese, delivery: view.delivery,
-          voiceId: view.voiceId, seId: view.seId }} names={view.phoneNames ?? {}} compact={choosing} speed={speed}
-          next={!choosing && view.ended && { testId: "encounter-advance", label: view.finishLabel ?? t("街歩きへ") }} />
-      )}
+      <ConversationLine talk={talk} frame={{ speaker: "narrator", ...staging, text: view.text, japanese: view.japanese, delivery: view.delivery,
+        voiceId: view.voiceId, seId: view.seId }} names={view.phoneNames ?? {}} compact={choosing} speed={speed}
+        next={!choosing && view.ended && { testId: "encounter-advance", label: view.finishLabel ?? t("街歩きへ") }} />
     </ConversationScene>
   );
 }

@@ -9,8 +9,8 @@ import { advanceOccasion, closeRomanceEnding, enterShop, openOccasion, shopScene
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
-  advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, leaveBattleToFreeTime,
-  getActiveEncounterDefinition, getEncounterOptionAvailability, proceedFromTourism,
+  advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, leaveBattleToFreeTime,
+  getEncounterOptionAvailability, proceedFromTourism,
 } from "./encounter";
 import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, completeArrivalLogo, epilogueChoiceDisplay } from "./epilogue";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
@@ -84,7 +84,6 @@ export type PlayerAction =
   | { kind: "observation_next" }
   // Place encounters: EncounterScreen.
   | { kind: "encounter_choose"; index: number }
-  | { kind: "encounter_answer"; optionId: string }
   | { kind: "encounter_next" }
   | { kind: "encounter_finish" }
   // Battles: BattleScreen, ReasoningPanel, the clue book (evidence, 「観光に戻って調べる」).
@@ -121,9 +120,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   if (screen === "romance_ending") return [{ kind: "romance_close" }];
   const encounter = screen === "encounter" ? state.activeEncounter : null;
   if (encounter) {
-    if (encounter.phase === "quiz")
-      return getActiveEncounterDefinition(encounter).quiz!.question.options.map((option) => ({ kind: "encounter_answer", optionId: option.id }));
-    if (encounter.phase === "feedback") return [{ kind: "encounter_next" }];
     if (encounter.frame.choices.length)
       return played ?? encounter.frame.choices.filter((choice) => getEncounterOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "encounter_choose", index: choice.index }));
@@ -280,7 +276,6 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "discover": return discoverClue(state, action.clueId, revision);
       case "observation_next": return proceedFromTourism(state, revision, nextRoll);
       case "encounter_choose": return chooseEncounter(state, action.index, revision, nextRoll);
-      case "encounter_answer": return answerEncounterQuiz(state, action.optionId, revision);
       case "encounter_next": return continueTourismEncounters(state, advanceEncounter(state, revision), nextRoll);
       case "encounter_finish": return continueTourismEncounters(state, finishEncounter(state, revision), nextRoll);
       case "battle_next": return advanceBattle(state, revision);

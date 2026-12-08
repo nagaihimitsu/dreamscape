@@ -5,15 +5,15 @@ import { storyAddressSchema } from "./story-address";
 import { conditionSchema } from "./condition-schemas";
 
 const storyId = storyAddressSchema;
-const money = z.number().int().nonnegative().safe();
+/**
+ * An inserted scene's choice as content:build writes it (scripts/scene-table.ts insertedSceneEncounter): its `# give:`/`# use:`
+ * items and its 「また今度」 (`# later`), for the checks that read them; the game applies its effects from the scene table.
+ */
 const optionSchema = z.object({
   id,
-  /** In whole units of the journey's currency (manifest currency). */
-  cost: money.optional(),
   requiresItemId: id.optional(),
   consumeItemId: id.optional(),
   giftItemId: id.optional(),
-  responseProfileId: id.optional(),
   deferCompletion: z.boolean().optional(),
 }).strict();
 const encounterSchema = z.object({
@@ -30,17 +30,9 @@ const encounterSchema = z.object({
   // One option per choice of the story, in any number (decision 41); a place file's talk may have none (stage 3a).
   options: z.array(optionSchema),
   repeatable: z.boolean().optional(),
-  completionMoney: money.optional(),
+  /** The item its `# on_done: item` gives, when it gives one. */
   completionItemId: id.optional(),
   sources: z.array(quizQuestionSchema.shape.sources.element),
-  quiz: z.object({
-    question: quizQuestionSchema,
-    chancePercent: z.number().int().min(0).max(100),
-    rewardItemId: id,
-    wonStoryId: storyId,
-    lostStoryId: storyId,
-    alreadyStoryId: storyId,
-  }).strict().optional(),
 }).strict();
 const encounterCatalogObject = z.object({
   schemaVersion: z.literal(1),
@@ -75,7 +67,10 @@ const encounterInputSchema = encounterSchema.extend({
   sources: quizQuestionSchema.shape.sources.optional(),
   options: z.array(optionSchema).optional(),
 });
-/** Author-facing catalog: plain three-choice encounters need no rule boilerplate (other counts list their options). */
+/**
+ * The catalog an author writes: its items. Its `encounters` stay empty (an encounter is a scene of a place file: content:build
+ * adds one for each; the catalog form with a quiz and a lottery was removed on 2026-12-07, docs/17 stage 1).
+ */
 export const encounterCatalogInputSchema = encounterCatalogObject.extend({
   encounters: z.array(encounterInputSchema),
 });

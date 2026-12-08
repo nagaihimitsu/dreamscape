@@ -17,7 +17,7 @@ import { leftCityIds } from "./round-trip";
 import type { Occasion, OccasionPart, OccasionThen, OccasionTour, OccasionTrip } from "./occasion-state";
 import { mainPartPayments, mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
 import { beginLandmarkGuide, beginLandmarkObservation } from "./tourism";
-import { placeSceneById } from "./scene-effects";
+import { sceneById } from "./scene-effects";
 import { cheapestOnTimeFare, compareRouteCost, findTravelHomeRoutes } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
 import { getTravelEventDefinition, getTravelHomeRoutes, isCompletedTravelEvent, isTravelEventVisible, reasonJa } from "./travel-game";
@@ -214,7 +214,7 @@ function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefin
 
 /** The battle of a moment quiz (時点のクイズ: a battle knot's `# at:`; 2026-11-18) the step's scene plays, if it is one. */
 const momentQuizOf = (sceneId: string): string | undefined => {
-  const scene = placeSceneById(sceneId);
+  const scene = sceneById(sceneId);
   return scene && momentQuizBattle(scene);
 };
 
@@ -224,7 +224,7 @@ const momentQuizOf = (sceneId: string): string | undefined => {
  * other scene open; momentBattleAvailability). An inserted scene: its entry rules (encounter.ts momentSceneAvailability).
  */
 export function momentStepAvailability(state: GameState, sceneId: string): Availability {
-  const scene = placeSceneById(sceneId);
+  const scene = sceneById(sceneId);
   const battleId = scene && momentQuizBattle(scene);
   if (!scene || !battleId) return momentSceneAvailability(state, sceneId);
   if (!meets(state, scene.when)) return { available: false, reason: t("時点の条件を満たしていません。") };
@@ -298,7 +298,7 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
   // The observation is where `after observe` scenes return to: the next waiting one, else the observation again.
   if (occasion.at === "main:observe" && occasion.landmarkId) {
     const waiting = nextObservationScene(state);
-    if (waiting) return beginMomentScene(withOccasion(state, { ...occasion, started: [...occasion.started, waiting] }), waiting, nextRoll);
+    if (waiting) return beginMomentScene(withOccasion(state, { ...occasion, started: [...occasion.started, waiting] }), waiting);
     return beginLandmarkObservation(state, occasion.landmarkId);
   }
   const steps = sequence(occasion);
@@ -309,7 +309,7 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
       const moved = withOccasion(state, { ...occasion, at: step.scene, started: [...occasion.started, step.scene] });
       // A moment quiz (時点のクイズ, 2026-11-18) runs as the turn's battle: its result screen's exit goes on with the next step.
       const quiz = momentQuizOf(step.scene);
-      if (!quiz) return beginMomentScene(moved, step.scene, nextRoll);
+      if (!quiz) return beginMomentScene(moved, step.scene);
       const started = startVisitBattle(moved, quiz, true);
       // Not started (it cannot start now): the next step is tried, and the scene is not recorded as started.
       if (!started.activeBattle) continue;

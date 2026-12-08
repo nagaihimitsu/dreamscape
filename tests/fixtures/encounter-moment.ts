@@ -69,5 +69,5 @@ export function meetEncounter(state: GameState, encounterId: string, nextRoll: (
     }
   }
   const observing = observeLandmark(state, landmarkId);
-  return startTourismEncounter(observing, encounterId, observing.revision, nextRoll);
+  return startTourismEncounter(observing, encounterId, observing.revision);
 }

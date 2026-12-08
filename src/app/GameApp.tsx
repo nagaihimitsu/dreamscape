@@ -67,7 +67,7 @@ import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { advanceEncounter, chooseEncounter, answerEncounterQuiz, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
+import { advanceEncounter, chooseEncounter, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
 import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
@@ -694,7 +694,6 @@ export function GameApp({
             reduceMotion={displaySettings.value.reduceMotion}
             view={encounterScreenView(game, encounter)}
             onChoose={(index) => commit((state) => chooseEncounter(state, index, game.revision, nextRomanceRoll))}
-            onAnswer={(index) => commit((state) => answerEncounterQuiz(state, encounter.definition.quiz!.question.options[index].id, game.revision))}
             onAdvance={() => {
               commit((state) => continueTourismEncounters(state, advanceEncounter(state, game.revision), nextRomanceRoll));
             }}

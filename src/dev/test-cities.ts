@@ -4,14 +4,13 @@ import {
   episodes, journeyConfig, landmarks, tourismClues,
   type BattleDefinition, type LandmarkDefinition,
 } from "../content";
-import { encounters } from "../content/encounters";
 import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { findDebugTemplate, type DebugTemplate, type DebugTemplateContent } from "./fixture-template";
 
 /** The runtime catalogs, as findDebugTemplate reads them. */
 function runtimeContent(): DebugTemplateContent {
   return { journeys, cityContents, episodes, battles, landmarks, tourismClues, storyBattles: journeyConfig.storyBattles,
-    encounters, dates, dateDestinations };
+    dates, dateDestinations };
 }
 
 /** The city the fictional test cities copy (see fixture-template.ts); throws a message for the person. */
@@ -65,7 +64,6 @@ export function installTestCity(options: {
     episodes: episodes.length, battles: battles.length, landmarks: landmarks.length,
     dates: dates.length, destinations: dateDestinations.length, clues: tourismClues.length,
     specials: journeyConfig.storyBattles.length,
-    items: encounters.items.length, encounters: encounters.encounters.length,
   };
   const clone = <T>(value: T): T => structuredClone(value);
   const addedQuizzes: string[] = [];
@@ -129,13 +127,6 @@ export function installTestCity(options: {
   });
   copyBattle(template.finale.battle, finale.battleId, null);
 
-  // Optional: an encounter at the normal landmark that gives its own item.
-  if (template.encounter) {
-    const item = { ...clone(template.encounter.item), id: id("item"), cityId };
-    encounters.items.push(item);
-    encounters.encounters.push({ ...clone(template.encounter.encounter), id: id("encounter"), cityId, landmarkId: normalLandmark.id,
-      completionItemId: item.id, storyId: template.encounter.encounter.storyId });
-  }
   // Optional: a normal date at the city's place, open from the start (its conditions are not copied).
   const date = template.date && (() => {
     const destination = { ...clone(template.date.destination), id: id("date_destination"), cityId };
@@ -177,7 +168,6 @@ export function installTestCity(options: {
     episodes.splice(sizes.episodes); battles.splice(sizes.battles); landmarks.splice(sizes.landmarks);
     dates.splice(sizes.dates); dateDestinations.splice(sizes.destinations); tourismClues.splice(sizes.clues);
     journeyConfig.storyBattles.splice(sizes.specials);
-    encounters.items.splice(sizes.items); encounters.encounters.splice(sizes.encounters);
     for (const id of addedQuizzes) delete battleQuizzes[id];
   };
 }

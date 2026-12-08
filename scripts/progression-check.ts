@@ -39,8 +39,8 @@ export type ProgressionContent = {
   momentQuizIds?: readonly string[];
   landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean }[];
   /** A journey's scene's encounter (journey.ink; docs/16 stage 4a-2) has no city: no city's check counts on it. */
-  encounters: readonly { id: string; cityId?: string; repeatable?: boolean; completionMoney?: number; completionItemId?: string;
-    quiz?: { rewardItemId: string }; options: readonly { cost?: number; giftItemId?: string; consumeItemId?: string }[] }[];
+  encounters: readonly { id: string; cityId?: string; repeatable?: boolean; completionItemId?: string;
+    options: readonly { giftItemId?: string; consumeItemId?: string }[] }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /**
    * What the scenes (stage 3 tags) do with items: the ones their `# on_done: item` gives, and the ones a choice's `# give:` /
@@ -308,17 +308,12 @@ function cityModel(content: ProgressionContent, cityId: string): City {
     if (isTourEvent(content, cityId, event.id)) event.condition = { all: [...(event.condition ? [event.condition] : []), tourGate(content, cityId, event.id, base)] };
   const encounters = content.encounters.filter((item) => item.cityId === cityId);
   const journey = journeyOf(content, cityId);
-  // The journey's budget and every gain up to this city (decision: 3.3 check 9).
-  const upTo = journey ? journey.cities.slice(0, orderOf(content, cityId) + 1).map((city) => city.id) : [cityId];
-  const paying = content.encounters.filter((item) => item.cityId !== undefined && upTo.includes(item.cityId) && (item.completionMoney ?? 0) > 0);
+  // The journey's budget (decision: 3.3 check 9; a scene's money is not counted).
   const start = startBudget(content, journey?.initialBudget ?? content.travel.find((item) => item.cityId === (journey?.cities[0]?.id ?? cityId))?.initialBudget ?? 0);
   const scenes = (content.sceneItems ?? []).filter((item) => item.cityId === cityId);
   const itemSources = new Map<string, ItemSource[]>();
   const addSource = (itemId: string, source: ItemSource) => itemSources.set(itemId, [...(itemSources.get(itemId) ?? []), source]);
-  // An inserted scene's encounter gives by its moments (below); a catalog encounter's item is always there.
-  const sceneIds = new Set(scenes.map((scene) => scene.sceneId));
-  for (const item of encounters.filter((entry) => !sceneIds.has(entry.id)))
-    for (const id of [item.completionItemId, item.quiz?.rewardItemId]) if (id) addSource(id, {});
+  // A scene gives by its moments.
   for (const scene of scenes) for (const id of scene.gives) for (const source of sceneSources(content, scene)) addSource(id, source);
   // A clue: the scenes that give it (as an item's sources) and the observations of the city's landmarks that have one.
   const clueSources = new Map<string, ClueSource[]>();
@@ -333,7 +328,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
     id: cityId, journeyId: journey?.id, order: orderOf(content, cityId), events, itemSources, clueSources,
     itemSpends: new Set([...encounters.flatMap((item) => item.options.flatMap((option) => [option.giftItemId, option.consumeItemId].filter((id): id is string => !!id))),
       ...scenes.flatMap((scene) => scene.spends)]),
-    maxMoney: paying.some((item) => item.repeatable) ? Infinity : start + paying.reduce((sum, item) => sum + (item.completionMoney ?? 0), 0),
+    maxMoney: start,
   };
 }
 
@@ -697,18 +692,15 @@ function moneyWarnings(content: ProgressionContent): ProgressionWarning[] {
       const costOf = eventCost(content, cityId);
       const cost = (event: MainEvent) => costOf(event.id);
       const required = requiredEvents(content, city, cost);
-      const encounters = content.encounters.filter((item) => item.cityId === cityId);
-      if (encounters.some((item) => item.repeatable && (item.completionMoney ?? 0) > 0)) return [];
-      const gains = encounters.reduce((sum, item) => sum + (item.completionMoney ?? 0), 0);
       const optional = [...city.events.filter((event) => !required.includes(event)).map(cost),
         ...content.dates.filter((date) => date.chapterId === cityId).map((date) => tripCost(travel, date.id))].reduce((sum, value) => sum + value, 0);
       const needed = required.reduce((sum, event) => sum + cost(event), 0);
-      const left = money + gains - optional - needed;
+      const left = money - optional - needed;
       if (left < 0)
         return [{ kind: "money-shortfall", message: `Money may run short in city ${cityId}: playing the dates and the other events first, each at its cheapest ` +
-          `(fares, admissions, a tour's cheapest offer, the main parts' payments and the fare back; lodging not counted), leaves ${money + gains - optional}, ` +
+          `(fares, admissions, a tour's cheapest offer, the main parts' payments and the fare back; lodging not counted), leaves ${money - optional}, ` +
           `and the main parts the finale needs (${required.map((event) => event.id).join(", ")}) cost at least ${needed}: ${-left} short` +
-          `${gains ? "" : " (no scene of the city pays money)"} (not stopped: the budget is set when balancing the finished scenario)` }];
+          ` (not stopped: the budget is set when balancing the finished scenario)` }];
       money = left;
     }
     return [];
@@ -801,11 +793,8 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
 export function moneyShortNow(content: ProgressionContent, cityId: string, now: ProgressionSnapshot): number | undefined {
   if (now.cities.has(cityId)) return undefined;
   const city = cityModel(content, cityId);
-  const encounters = content.encounters.filter((item) => item.cityId === cityId);
-  if (encounters.some((item) => item.repeatable && (item.completionMoney ?? 0) > 0)) return undefined;
   const costOf = eventCost(content, cityId);
   const cost = (event: MainEvent) => costOf(event.id);
   const needed = requiredEvents(content, city, cost).filter((event) => !now.battles.has(event.battleId)).reduce((sum, event) => sum + cost(event), 0);
-  const gains = encounters.filter((item) => !now.encounters.has(item.id)).reduce((sum, item) => sum + (item.completionMoney ?? 0), 0);
-  return now.money + gains < needed ? needed - now.money - gains : undefined;
+  return now.money < needed ? needed - now.money : undefined;
 }

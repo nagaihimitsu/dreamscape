@@ -60,9 +60,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
       ...fields(entry, "item", ["completionItemId"]),
       ...objectList(entry.options).flatMap((option) => fields(option, "item", ["requiresItemId", "consumeItemId", "giftItemId"])),
-      ...(isObject(entry.quiz)
-        ? [...fields(entry.quiz, "story", ["wonStoryId", "lostStoryId", "alreadyStoryId"]), ...fields(entry.quiz, "item", ["rewardItemId"])]
-        : []),
     ],
   },
   "encounters/entry-rules.json": {
@@ -268,11 +265,6 @@ export function checkContentOwnership(sources: ContentSources): void {
       if (isObject(item)) define(namespace, item.id, merged.provenance.items[key][index], item.cityId);
     });
   }
-  const encounters = catalog("encounters/catalog.json");
-  objectList((encounters?.value as JsonObject | undefined)?.encounters).forEach((encounter, index) => {
-    if (isObject(encounter.quiz) && isObject(encounter.quiz.question))
-      define("question", encounter.quiz.question.id, encounters!.provenance.items.encounters[index]);
-  });
   const presentation = catalog("romance/presentation.json");
   for (const [key, namespace] of [["backgrounds", "background"], ["memories", "memory"]] as const)
     for (const [id, file] of Object.entries(presentation?.provenance.keys[key] ?? {})) define(namespace, id, file);

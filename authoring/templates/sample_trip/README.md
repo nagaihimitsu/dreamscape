@@ -164,13 +164,12 @@
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`mihon_clock_tower` → `clock_tower`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前（`mihon_tower_square` → `tower_square`）。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語にする。
 - 通常戦・特殊戦の knot の名前は、そのバトルIDか、その対決の出来事（エピソード・地図のイベント）のIDにする（見本：`smp_mihon_main_clock_tower`（出来事のID）、`smp_mihon_special_b_market`、`smp_mihon_special_c_library`。`journey:scaffold` はバトルIDの名前を作る）。
 
-問題ID ＝ `<頭>_<観光地>_<要点>`。対決のクイズ・道中交流のクイズに使う。
+問題ID ＝ `<頭>_<観光地>_<要点>`。対決のクイズに使う。
 
 - 問題IDの「観光地」は、もっと短くしてよい。観光地IDの中の続いた語を使う（例：`agra_fort` → `fort`、`taj_mahal` → `taj`、`city_palace` → `palace`）。1つのクイズの中では同じ名前を使う。都市フィナーレは `finale`。
 - 特殊戦B・Cの問題は、観光地のあとに `b`・`c` を付ける（例：`milano_la_scala_b_q2`、`smp_mihon_market_b_q1`）。同じ観光地に対決が3つあっても分けられる。
-- 道中交流のクイズの問題も同じ形（今はどの旅行編の交流にもクイズがない。テストの元データ `tests/fixtures/catalog-encounters/catalog.json` では `test_galleria_wish_bull_city`）。
 - 要点は短い英語（1〜3語。数字も使える。例：`gt_delhi_qutb_iron_pillar_fence` の `iron_pillar_fence`、`gt_delhi_humayun_1857_arrest` の `1857_arrest`）か、`q1`〜`q5`。
-- 問題IDは、すべての旅行編を通して重ならないようにする（本番のクイズと道中交流のクイズの問題は `content:build` が調べる）。問題IDの形そのものは検査しない。
+- 問題IDは、すべての旅行編を通して重ならないようにする（本番のクイズの問題は `content:build` が調べる）。問題IDの形そのものは検査しない。
 
 `npm run journey:new` で複製すると、接頭辞 `smp` と都市ID `mihon` が置き換わるので、複製した旅行編の名前もこの決まりに合います（例：`--prefix ky --city kyoto` なら場面 `ky_kyoto_main_clock_tower`、クイズ `ky_kyoto_main_clock_tower_quiz`）。
 

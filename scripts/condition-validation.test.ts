@@ -173,13 +173,13 @@ describe("condition build warnings", () => {
     conditionWarnings({ ...content, ...extra }, rules);
 
   it("warns about an observation-only encounter that needs its own landmark's episode or battle (the Milan case)", () => {
-    const ownEpisode = warn({}, [{ encounterId: "alpha_meeting", at: ["observe"], when: { episodeCompleted: "alpha_episode" } }]);
+    const ownEpisode = warn({}, [{ encounterId: "alpha_meeting", priority: "after observe", when: { episodeCompleted: "alpha_episode" } }]);
     expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
     expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only while observing alpha_tower, but its entry rule's when needs episode alpha_episode/);
     expect(warn({}, [{ encounterId: "alpha_meeting", when: { all: [{ battlePlayed: "alpha_battle" }, { time: "day" }] } }])[0].message)
       .toMatch(/needs battle alpha_battle of that same landmark/);
-    // The quiz that waits for the battle is not looked up by when during the observation.
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { episodeCompleted: "alpha_episode" }, quizAfterLandmarkBattle: true }])).toEqual([]);
+    // After the visit's main part (a positive priority) it can be met.
+    expect(warn({}, [{ encounterId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.
     const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta", landmarkId: "beta_gate" }] };
     expect(warn(twoCityEncounter, [{ encounterId: "beta_meeting", when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);

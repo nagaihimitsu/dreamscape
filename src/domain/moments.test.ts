@@ -31,7 +31,7 @@ afterEach(() => { while (undo.length) undo.pop()!(); });
 /** A fictional talk at a moment, as content:build would list it (scenes.json, the runtime's encounter and its rule). */
 function addTalk(id: string, cityId: string, at: SceneAt[], priority: SceneEntry["priority"], order = 0, extra: Partial<SceneEntry> = {}) {
   const entry: SceneEntry = { id, kind: "talk", title: id, cityId, story: STORY, at, priority, order, repeat: "once", people: [], options: [], done: {},
-    conds: [], knots: [STORY.knot], fingerprint: "test", origin: "place", ...extra };
+    conds: [], knots: [STORY.knot], fingerprint: "test", ...extra };
   const list = scenes as SceneEntry[];
   list.push(entry);
   encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: STORY.knot, options: [], sources: [] });
