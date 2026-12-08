@@ -40,7 +40,12 @@ BACKDROP = {
 }
 
 # 貸し自転車を置かない都市の自転車の判断（調査の記録の事実の出典 transitSources.bicycle とあわせて台帳に書く）。
-NON_RENTAL_BIKE = {}
+NON_RENTAL_BIKE = {
+    "kandy": {"status": "not_applicable",
+              "reasonJa": "キャンディには貸し自転車を置かない（ゲームの設計）。旅行案内の町の回り方に貸し自転車の案内がなく、町は山に囲まれた丘の中にある。借りられる店が一つもないという意味ではない。"},
+    "ella": {"status": "not_applicable",
+             "reasonJa": "エラには貸し自転車を置かない（ゲームの設計）。旅行案内はスクーターを借りるのをすすめ、貸し自転車の案内がない。町は海抜1,000mを超える丘の中にある。借りられる店が一つもないという意味ではない。"},
+}
 
 WALK_LIMIT_M = 5000
 WALK_M_PER_MIN = 75
