@@ -10369,28 +10369,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "gt_agra_finale_battle",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "gt_agra_clue_tavernier_tomb",
-              "gt_agra_clue_moonlight_garden_dig",
-              "gt_agra_clue_twenty_thousand",
-              "gt_agra_clue_garden_marble"
-            ],
-            "correctClueIds": [
-              "gt_agra_clue_tavernier_tomb",
-              "gt_agra_clue_moonlight_garden_dig"
-            ]
-          }
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
@@ -11252,6 +11230,22 @@
               "claimJa": "Taj Ganj, a bazaar and caravanserai area, stands on slightly higher ground outside the south gate. (The hotel, the manager Sameer and the honeymoon decorations are fictional.)"
             }
           ]
+        },
+        {
+          "id": "gt_agra_finale_battle",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig",
+              "gt_agra_clue_twenty_thousand",
+              "gt_agra_clue_garden_marble"
+            ],
+            "correctClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig"
+            ]
+          }
         }
       ]
     },

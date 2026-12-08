@@ -1,7 +1,7 @@
 import { t } from "../../i18n";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
-import { dialogueExpressions, dialogueReactions, episodes, landmarks, storyState, tourismAssets } from "../../content";
+import { dialogueExpressions, dialogueReactions, landmarks, storyState, tourismAssets } from "../../content";
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
@@ -21,7 +21,6 @@ import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker
 import { useConversation } from "../../components/useConversation";
 import { ConversationChoices, ConversationLine, ConversationScene, NextButton } from "../conversation/ConversationScene";
 import { EnemyPortrait } from "./EnemyPortrait";
-import { clearedEpisodeOf } from "../journey/EpisodeClear";
 import { ReasoningPanel, type ReasoningPanelView } from "./ReasoningPanel";
 import { ReasoningCutIn } from "./ReasoningCutIn";
 import { QuizCutIn } from "./QuizCutIn";
@@ -84,7 +83,6 @@ export function BattleScreen({
   const question = quiz.questions[active.roundIndex];
   const answer = active.answers[active.roundIndex];
   const outcome = getBattleOutcome(active.score, quiz.questions.length);
-  const clearedEpisode = active.phase === "result" ? clearedEpisodeOf(game) : undefined;
   const perfectAnswer = active.phase === "feedback" && !!answer?.correct &&
     active.answers.length === quiz.questions.length && active.score === quiz.questions.length;
   const record = game.battleRecords.find((item) => item.battleId === battle.id);
@@ -117,15 +115,14 @@ export function BattleScreen({
   const beat = useAnswerBeat({ feedback: active.phase === "feedback", answerKey, answer, perfect: perfectAnswer, special: isSpecial, reduceMotion });
   const holding = beat.holding;
   // The result's sound as the result comes in this mounted screen (a restored result is silent), the same whatever the
-  // score; the result of a city finale that completes its city (EpisodeClear) rings city_clear instead.
+  // score.
   const shownPhase = useRef(active.phase);
   useEffect(() => {
     const before = shownPhase.current;
     shownPhase.current = active.phase;
     if (active.phase !== "result" || before === "result") return;
-    const episode = episodes.find((item) => item.battleId === active.battleId);
-    playSe(episode?.kind === "city_finale" && game.completedEpisodeIds.includes(episode.id) ? "city_clear" : "quiz_result");
-  }, [active.phase, active.battleId, game.completedEpisodeIds]);
+    playSe("quiz_result");
+  }, [active.phase]);
   const frame = active.frame;
   const isDialogue = active.phase === "dialogue";
   // A question and its explanation (2026-11-28 user decision): a part of the talk, not a card over it. The opponent asks in
@@ -267,7 +264,7 @@ export function BattleScreen({
         <section ref={readingArea} className="paper battle-paper" aria-label={t("クイズ")} aria-hidden={coveredByCutIn || undefined}
           inert={coveredByCutIn || undefined}>
           {isResult ? (
-            <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length} clearedEpisode={clearedEpisode}
+            <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length}
               reduceMotion={reduceMotion} ways={resultWays} />
           ) : (
             <ReasoningPanel view={battleReasoningView(game)} onPress={onPress} onSubmit={onSubmitEvidence} onNotebook={onNotebook} />

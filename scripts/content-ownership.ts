@@ -74,7 +74,7 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "progression/journey.json": {
     episodes: (entry) => [
-      ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "battle", ["battleId"]),
+      ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]),
       ...fields(entry, "episode", ["requiredEpisodeIds"]), ...fields(entry, "story", ["epilogueStoryId"]), ...conditionReferences(entry.when, "when"),
     ],
   },

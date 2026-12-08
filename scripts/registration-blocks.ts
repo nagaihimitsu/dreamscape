@@ -82,7 +82,7 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
   {
     name: "episode", catalog: "progression/journey.json", list: "episodes", cityKey: "cityId",
     fields: [t("kind"), t("cityId"), f("landmarkId", "text", null), f("requiredEpisodeIds", "ids", []), f("when", "when"),
-      t("epilogueStoryId"), t("battleId"), t("titleJa"), t("descriptionJa"), t("clearTitleJa"), t("clearDescriptionJa")],
+      t("epilogueStoryId"), t("sceneId"), t("titleJa"), t("descriptionJa"), t("clearTitleJa"), t("clearDescriptionJa")],
     dataKeys: [],
   },
   {

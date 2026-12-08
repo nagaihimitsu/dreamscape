@@ -94,7 +94,6 @@ export function getTourismAvailability(
   if (
     episode &&
     !isEpisodeUnlocked(state, episode) &&
-    !(episode.battleId && state.activeBattle?.battleId === episode.battleId) &&
     state.activeTourism?.landmarkId !== landmarkId
   )
     return {

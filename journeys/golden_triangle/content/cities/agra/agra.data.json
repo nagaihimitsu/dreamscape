@@ -10369,28 +10369,6 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "gt_agra_finale_battle",
-          "reasoning": {
-            "kind": "connection",
-            "roundIndex": 1,
-            "caseClueIds": [
-              "gt_agra_clue_tavernier_tomb",
-              "gt_agra_clue_moonlight_garden_dig",
-              "gt_agra_clue_twenty_thousand",
-              "gt_agra_clue_garden_marble"
-            ],
-            "correctClueIds": [
-              "gt_agra_clue_tavernier_tomb",
-              "gt_agra_clue_moonlight_garden_dig"
-            ]
-          }
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
@@ -11252,6 +11230,22 @@
               "claimJa": "南門の外の一段高い場所に、市場と隊商宿の区画であるタージ・ガンジがある（宿・支配人サミール・ハネムーンの飾りつけは架空）。"
             }
           ]
+        },
+        {
+          "id": "gt_agra_finale_battle",
+          "reasoning": {
+            "kind": "connection",
+            "caseClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig",
+              "gt_agra_clue_twenty_thousand",
+              "gt_agra_clue_garden_marble"
+            ],
+            "correctClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig"
+            ]
+          }
         }
       ]
     },

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import type { BattleOutcome } from "../../domain/battle";
 import { reducedMotionNow, NIGHT_TAP_HINT_JA, useTapToEnd } from "../journey/NightRest";
-import { clearedEpisodeOf, EpisodeClear } from "../journey/EpisodeClear";
 import { OutcomeHeading } from "./OutcomeHeading";
 import "../journey/night-rest.css";
 
@@ -18,11 +17,10 @@ export type ResultWay = { labelJa: string; onPress: () => void; testId?: string;
  * glass under it, and only they are pressed. The place's photo shows on, dimmed, behind it (its credit: ≡メニュー's
  * 「画面の出典」).
  */
-export function BattleResult({ outcome, score, total, clearedEpisode, ways, reduceMotion }: {
+export function BattleResult({ outcome, score, total, ways, reduceMotion }: {
   outcome: BattleOutcome;
   score: number;
   total: number;
-  clearedEpisode?: ReturnType<typeof clearedEpisodeOf>;
   ways: readonly ResultWay[];
   reduceMotion: boolean;
 }) {
@@ -39,7 +37,6 @@ export function BattleResult({ outcome, score, total, clearedEpisode, ways, redu
         <strong>{score}</strong>
         <span> / {t("{total}問正解", { total })}</span>
       </p>
-      {clearedEpisode && <EpisodeClear episode={clearedEpisode} />}
       {notes.map((note) => <p key={note} className="next-story-battle-note">{note}</p>)}
       {only ? <p className="sr-only">{t("{label}。{hint}", { label: only.labelJa, hint: NIGHT_TAP_HINT_JA })}</p>
         : ways.length > 0 && <div className="night-screen-actions battle-result-actions">

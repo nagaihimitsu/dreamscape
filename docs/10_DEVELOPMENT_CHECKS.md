@@ -230,8 +230,8 @@
 | 項目 | 値 | 省略したとき |
 | --- | --- | --- |
 | `city` | 都市ID | 既定の旅行編の最初の都市（ミラノ） |
-| `scene` | `tourism`（観光・場所）、`battle`（クイズ。通常のクイズ・推理クイズB/C・都市フィナーレ）、`encounter`（人物との交流）、`date`（デート）、`epilogue`（都市のエピローグ）、`tour`（ツアー。都市の始めに予約した状態。`step` で見学の途中）、`free`（街歩き。地図の画面を、地点・日・時刻を決めて開く）、`hotel`（宿の場面。`# at: hotel` の場面を「休む」で開く）、`map`（制作中の都市の地図・交通） | 省略できない（`?debug` だけなら場面の確認） |
-| `target` | 対象のID。場面の確認の「対象」の括弧内のID（エピローグは都市フィナーレのエピソードID。`scene=free` は街歩きを始める地点のID。`scene=hotel` は場面のID） | その場面の一覧の最初（`scene=free` は宿） |
+| `scene` | `tourism`（観光・場所）、`battle`（クイズの場面。観光地の `scene:` の場面（通常のクイズ・推理クイズB/C）と、都市フィナーレの `scene:` の場面。フィナーレは都市をクリアする前の進行 `progress=initial` で開く。docs/17 段階2c-3a）、`encounter`（人物との交流）、`date`（デート）、`epilogue`（都市のエピローグ）、`tour`（ツアー。都市の始めに予約した状態。`step` で見学の途中）、`free`（街歩き。地図の画面を、地点・日・時刻を決めて開く）、`hotel`（宿の場面。`# at: hotel` の場面を「休む」で開く）、`map`（制作中の都市の地図・交通） | 省略できない（`?debug` だけなら場面の確認） |
+| `target` | 対象のID。場面の確認の「対象」の括弧内のID（`scene=battle` はクイズの場面のID。エピローグは都市フィナーレのエピソードID。`scene=free` は街歩きを始める地点のID。`scene=hotel` は場面のID） | その場面の一覧の最初（`scene=free` は宿） |
 | `progress` | `completed`（都市クリア後）、`initial`（旅の開始時） | `completed`（`scene=tour` は `initial`。ツアーは都市クリアの前に予約するので、`completed` は断る） |
 | `step` | `scene=tour` だけ。ツアーの見学の行程のID（例：`visit`）。予約した翌朝からその行程の訪問が開くところまで本物の関数で進める（その前の区間の場面と語りは最初の選択肢で流す） | 予約しただけの状態 |
 | `without` | `scene=date` だけ。品物IDを `,` で区切る。Debugの状態で持っている品物を、持たずにデートを始める（物語が `cond("item <ID> held")` で分かれる所の、持っていない側。Debugの「ミニゲームの見本」の「Debugで開く」が、その側でしか届かない使い所に付ける。持っていない品物を書くと断る） | Debugの状態のまま（都市クリア後は、その都市までに手に入る品物を持つ） |
@@ -289,7 +289,7 @@
 | ミラノの通常戦 | `/?debug&city=milano&scene=battle&target=milano_duomo_01` |
 | ミラノの特殊戦B（矛盾追及） | `/?debug&city=milano&scene=battle&target=milano_la_scala_b01` |
 | ミラノの特殊戦C（証拠連結） | `/?debug&city=milano&scene=battle&target=milano_brera_c01` |
-| ミラノの都市フィナーレ | `/?debug&city=milano&scene=battle&target=milano_city_boss_01` |
+| ミラノの都市フィナーレ | `/?debug&city=milano&scene=battle&target=milano_city_boss_01&progress=initial` |
 | ミラノの道中交流 | `/?debug&city=milano&scene=encounter&target=galleria_fortune` |
 | デート（成功寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` |
 | デート（失敗寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=negative` |

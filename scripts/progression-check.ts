@@ -28,8 +28,8 @@ export type ProgressionContent = {
    * any time, so each counts as a city before the other (its records may be either, its clues and carried items may come).
    */
   roundTrips?: readonly { cityId: string; roundTripCityId: string }[];
-  /** The episodes: a finale has its battle (`battleId`), a landmark's episode its landmark's quiz scene (docs/17 stage 2c-2). */
-  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId?: string;
+  /** The episodes: a finale has its scene (`sceneId`; docs/17 stage 2c-3a), a landmark's episode its landmark's quiz scene (2c-2). */
+  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; sceneId?: string;
     requiredEpisodeIds: readonly string[]; when?: Condition }[];
   battles: readonly { id: string; cityId?: string; landmarkId: string | null; scope?: string }[];
   /**
@@ -78,7 +78,7 @@ export type ProgressionContent = {
   mainPayments?: Readonly<Record<string, number>>;
   /**
    * The scenes whose `then: epilogue` (head or choice) starts their city's epilogue (stage 3b; 3.9 (d)): an inserted
-   * scene at the visits of `landmarkIds` with its `when`, or a battle's head (`battleId`).
+   * scene at the visits of `landmarkIds` with its `when`, or a quiz scene's head (`battleId`: a landmark's or the finale's, its ID).
    */
   epilogueStarters?: readonly { sceneId: string; cityId: string; landmarkIds?: readonly string[]; battleId?: string; dateIds?: readonly string[]; when?: Condition;
     /**
@@ -206,17 +206,18 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
   // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
   if (main) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
     : main.epilogue ? { afterFinale: true, mainPath: true } : { dateId: main.date }];
-  // A landmark's quiz scene (docs/17 stage 2c-2) comes once it is played, as a battle's did; another scene without # at:
-  // (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
-  if (!main && !scene.at?.length)
-    return [content.landmarks.some((landmark) => landmark.sceneId === scene.sceneId) ? { battleId: scene.sceneId, mainPath: true } : {}];
+  // A quiz scene (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a) comes once it is played, as a battle's did; another scene
+  // without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
+  if (!main && !scene.at?.length) return [quizScene(content, scene.sceneId) ? { battleId: scene.sceneId, mainPath: true } : {}];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
     content.landmarks.find((landmark) => landmark.sceneId === eventId)?.id ?? null;
   return (scene.at ?? []).flatMap((moment): ItemSource[] => {
     if ("visit" in moment) return [moment.visit === "any" ? {} : { landmarkId: moment.visit }];
     if ("date" in moment) return [{ dateId: moment.date }];
-    if ("finale" in moment || "epilogue" in moment || "depart" in moment) return [{ afterFinale: true }];
+    if ("epilogue" in moment || "depart" in moment) return [{ afterFinale: true }];
+    // Around another scene (docs/17 stage 2b): as it comes (the finale's: the finale; a landmark's quiz scene: once it is played).
+    if ("scene" in moment) return [finaleScene(content, moment.scene) ? { afterFinale: true } : quizScene(content, moment.scene) ? { battleId: moment.scene } : {}];
     if ("place" in moment) {
       // A place's scene runs at its landmarks' visits, its dates and its finale (stage 4).
       const events = travel?.events.filter((event) => event.placeId === moment.place) ?? [];
@@ -234,6 +235,12 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
   });
 }
 
+/** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a). */
+const finaleScene = (content: ProgressionContent, sceneId: string) =>
+  content.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === sceneId);
+/** Whether a scene is a quiz scene a main event plays: a landmark's (`scene:`; docs/17 stage 2c-2) or a city finale's (2c-3a). */
+const quizScene = (content: ProgressionContent, sceneId: string) =>
+  finaleScene(content, sceneId) || content.landmarks.some((landmark) => landmark.sceneId === sceneId);
 const journeyOf = (content: ProgressionContent, cityId: string) => content.journeys.find((journey) => journey.cities.some((city) => city.id === cityId));
 const orderOf = (content: ProgressionContent, cityId: string) => journeyOf(content, cityId)?.cities.findIndex((city) => city.id === cityId) ?? -1;
 /** The other city of the city's round trip, if any. */
@@ -263,11 +270,11 @@ export function tourProgression(tour: { id: string; cityId: string; when?: Condi
 
 /**
  * What each main event's parts pay when first finished (ProgressionContent.mainPayments): the `# on_done: money -X` of the finale's
- * battle's head or of the landmark's quiz scene (docs/17 stage 2c-2), and of its landmark's guide, from the scene list content:build
+ * scene (docs/17 stage 2c-3a) or of the landmark's quiz scene (2c-2), and of its landmark's guide, from the scene list content:build
  * makes (by event ID: an episode's, or a special's, its scene's; events that pay nothing are left out).
  */
 export function mainPaymentsOf(scenes: readonly { id: string; main?: Record<string, string>; done: { money?: number } }[],
-  events: { episodes: readonly { id: string; battleId?: string; landmarkId: string | null }[];
+  events: { episodes: readonly { id: string; sceneId?: string; landmarkId: string | null }[];
     landmarks: readonly { id: string; sceneId?: string }[] }): Record<string, number> {
   const spend = (scene: { done: { money?: number } }) => Math.max(0, -(scene.done.money ?? 0));
   const spendOf = (main: Record<string, string>) => scenes.filter((scene) => scene.main && JSON.stringify(scene.main) === JSON.stringify(main))
@@ -275,8 +282,7 @@ export function mainPaymentsOf(scenes: readonly { id: string; main?: Record<stri
   const sceneSpend = (sceneId: string | undefined) => scenes.filter((scene) => scene.id === sceneId).reduce((sum, scene) => sum + spend(scene), 0);
   const landmarkScene = (landmarkId: string | null) => events.landmarks.find((landmark) => landmark.id === landmarkId)?.sceneId;
   return Object.fromEntries([
-    ...events.episodes.map((episode) => [episode.id, episode.battleId ? spendOf({ battle: episode.battleId }) : sceneSpend(landmarkScene(episode.landmarkId)),
-      episode.landmarkId] as const),
+    ...events.episodes.map((episode) => [episode.id, sceneSpend(episode.sceneId ?? landmarkScene(episode.landmarkId)), episode.landmarkId] as const),
     ...events.landmarks.filter((landmark) => landmark.sceneId && !events.episodes.some((episode) => episode.landmarkId === landmark.id))
       .map((landmark) => [landmark.sceneId!, sceneSpend(landmark.sceneId), landmark.id] as const),
   ].map(([eventId, quiz, landmarkId]): [string, number] => [eventId, quiz + (landmarkId ? spendOf({ guide: landmarkId }) : 0)])
@@ -311,7 +317,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
   const events: MainEvent[] = [
     ...content.episodes.filter((episode) => episode.cityId === cityId).map((episode): MainEvent => {
       const kind = episode.kind === "city_finale" ? "finale" : "episode";
-      const quizId = episode.battleId ?? content.landmarks.find((item) => item.id === episode.landmarkId)?.sceneId ?? episode.id;
+      const quizId = episode.sceneId ?? content.landmarks.find((item) => item.id === episode.landmarkId)?.sceneId ?? episode.id;
       return { id: episode.id, kind, quizId, landmarkId: episode.landmarkId, guide: guided(episode.landmarkId),
         condition: episode.when ?? currentRule(episode.requiredEpisodeIds) };
     }),

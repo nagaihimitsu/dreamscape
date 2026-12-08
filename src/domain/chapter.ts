@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { applyDoneEffects, sceneById } from "./scene-effects";
+import { applyDoneEffects, sceneById, sceneWithoutMoment } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
   battles,
@@ -12,9 +12,9 @@ import {
 import { getJourneyForCity } from "../content/journeys";
 import { openLandmarkVisit } from "./tourism";
 import { advanceRunningOccasion } from "./occasion-hooks";
-import { getActiveBattleContent, leaveBattle, startBattle, startVisitBattle } from "./battle";
+import { getActiveBattleContent, leaveBattle } from "./battle";
 import { canReadCityEpilogue } from "./epilogue";
-import { battlePlayed, meets } from "./conditions";
+import { meets } from "./conditions";
 import type { GameState, Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
 
@@ -35,13 +35,11 @@ export function isEpisodeUnlocked(
 /** A landmark's scene (its sceneId; docs/17 stage 2c-2): the episode's quiz, or a special quiz the map starts. */
 export const landmarkScene = (landmarkId: string | null | undefined): string | undefined =>
   landmarks.find((item) => item.id === landmarkId)?.sceneId;
-/**
- * Whether the episode's own quiz is played: a finale's battle, or a landmark's episode's scene (its landmark's; docs/17 stage
- * 2c-2) done.
- */
+/** The episode's own scene: a finale's (docs/17 stage 2c-3a), or a landmark's episode's quiz (its landmark's scene; stage 2c-2). */
+export const episodeScene = (episode: EpisodeDefinition): string | undefined => episode.sceneId ?? landmarkScene(episode.landmarkId);
+/** Whether the episode's own scene is done (episodeScene). */
 export function episodePlayed(state: GameState, episode: EpisodeDefinition): boolean {
-  if (episode.battleId) return battlePlayed(state, episode.battleId);
-  const sceneId = landmarkScene(episode.landmarkId);
+  const sceneId = episodeScene(episode);
   return !!sceneId && state.doneSceneIds.includes(sceneId);
 }
 
@@ -69,10 +67,8 @@ export function getCurrentEpisode(state: GameState): EpisodeDefinition {
         ? episode.id === state.activeEpilogue.episodeId
         : state.activeTourism
           ? episode.landmarkId === state.activeTourism.landmarkId
-          : state.activeBattle
-            ? state.activeBattle.battleId === episode.battleId
-            // A landmark's quiz scene (docs/17 stage 2c-2).
-            : !!state.activeScene && state.activeScene.sceneId === landmarkScene(episode.landmarkId),
+          // A landmark's quiz scene or a finale's (docs/17 stages 2c-2, 2c-3a).
+          : !!state.activeScene && state.activeScene.sceneId === episodeScene(episode),
     ) ??
     getNextEpisode(state) ??
     episodes.find((episode) => episode.cityId === state.currentCityId)!
@@ -104,8 +100,8 @@ export function canAccessFreeTime(_state: GameState): boolean {
   return true;
 }
 /**
- * Start the episode's main part: a finale's battle, or the landmark's visit (its guide,
- * observation, or battle at once, openLandmarkVisit). `mapChecked`: the departure from the map
+ * Start the episode's main part: a finale's scene (openFinaleScene), or the landmark's visit (its guide,
+ * observation, or its scene at once, openLandmarkVisit). `mapChecked`: the departure from the map
  * already checked that the episode shows on the map (decision 21), so a trip's encounters before
  * the main part may have spent money or given items without refusing it; only an open scene
  * still refuses (stage 2b).
@@ -120,9 +116,19 @@ export function startEpisode(
     return state;
   const next = state.activeBattle ? { ...state, activeBattle: null } : state;
   const started = episode.kind === "city_finale"
-    ? (mapChecked ? startVisitBattle(next, episode.battleId, true) : startBattle(next, episode.battleId!))
+    ? openFinaleScene(next, episode.sceneId)
     : openLandmarkVisit(next, episode.landmarkId!, mapChecked);
   return started === next ? state : started;
+}
+
+/**
+ * A city finale's scene outside the map (Debug, tests; docs/17 stage 2c-3a): in an occasion of its own (no map event), so the
+ * scenes at it (`# at: scene <the finale's scene>`) run around it and its `# then:` goes on as the map's would.
+ */
+function openFinaleScene(state: GameState, sceneId: string | undefined): GameState {
+  if (!sceneId || !sceneWithoutMoment(sceneId) || state.activeScene || state.activeBattle || state.occasion) return state;
+  return advanceRunningOccasion({ ...state, occasion: { kind: "scene", cityId: state.currentCityId, sceneId, eventId: null, landmarkId: null,
+    parts: ["scene"], ran: [], at: null, started: [] } });
 }
 export function enterFreeTime(
   state: GameState,
@@ -220,14 +226,9 @@ function recordEpisodes(state: GameState): GameState {
   completedEpisodeIds.slice(state.completedEpisodeIds.length));
 }
 /** A battle's result: the episodes (and the city) its play completes. */
-export function finalizeBattleProgress(state: GameState): GameState {
-  const active = state.activeBattle;
-  if (!active || active.phase !== "result" || !episodes.some((episode) => episode.battleId === active.battleId)) return state;
-  return recordEpisodes(state);
-}
-/** A landmark's scene done for the first time (docs/17 stage 2c-2): the episode it is the quiz of is completed. */
+/** An episode's scene done for the first time (docs/17 stages 2c-2, 2c-3a): the episode (a finale: and its city) is completed. */
 export function recordSceneEpisodes(state: GameState, sceneId: string): GameState {
-  return episodes.some((episode) => !episode.battleId && landmarkScene(episode.landmarkId) === sceneId) ? recordEpisodes(state) : state;
+  return episodes.some((episode) => episodeScene(episode) === sceneId) ? recordEpisodes(state) : state;
 }
 export function recordGuideRead(
   state: GameState,

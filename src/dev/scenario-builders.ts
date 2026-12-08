@@ -12,11 +12,11 @@
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { battles, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
+import { dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
-import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, startBattle, submitBattleEvidence } from "../domain/battle";
+import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, submitBattleEvidence } from "../domain/battle";
 import { getNextEpisode, leaveBattleResult, startEpisode } from "../domain/chapter";
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
@@ -187,11 +187,22 @@ function tourismToQuiz(initial: GameState, options: EpisodePlayOptions): GameSta
   return state;
 }
 
-/** Start the city finale (its battle) and play to its result screen. */
-function playFinaleToResult(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
-  const started = act(state, (current) => startEpisode(current, episodeId), `フィナーレ ${episodeId} を始める`, options);
-  return playBattleToResult(started, options);
+/**
+ * Start the city finale (its scene; docs/17 stage 2c-3a) and play it like a player: the scenes before it with their first choices,
+ * its quiz answered by `options.answer`, until its `# then: epilogue` has opened the epilogue (the scenes before the epilogue
+ * played); a city whose epilogue another scene opens (the sample's) is back in free time.
+ */
+export function playFinale(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
+  let current = act(state, (now) => startEpisode(now, episodeId), `フィナーレ ${episodeId} を始める`, options);
+  for (let step = 0; isSceneOpen(current) && !current.activeEpilogue; step++) {
+    if (step > MAX_STEPS) throw new Error(`フィナーレ ${episodeId} を終えられませんでした。`);
+    current = sceneCallStep(current, options) ?? sceneStep(current, rollTickets.positive);
+  }
+  return current;
 }
+
+/** After the finale: the epilogue its then: opened read to its end, with the scenes after it (free time after the clear). */
+const readOpenedEpilogue = (state: GameState) => (state.activeEpilogue ? readEpilogue(state) : settleScenes(state, 0));
 
 /**
  * Play an opened landmark visit through like a player (docs/17 stage 2c-2): the guide read with its first choices, the
@@ -267,18 +278,19 @@ export function leaveBattleResultAndScenes(result: GameState): GameState {
 
 /**
  * Finish one main episode like a player: a landmark's episode its visit (guide, the quiz scene, the scenes after it); the
- * finale its battle, leaving its result and the scenes after it.
+ * finale its scene and the epilogue it opens, read (docs/17 stage 2c-3a).
  */
 export function finishEpisode(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
   if (episodes.find((item) => item.id === episodeId)?.kind === "city_finale")
-    return validateGameState(leaveResult(playFinaleToResult(state, episodeId, options), options));
+    return validateGameState(readOpenedEpilogue(playFinale(state, episodeId, options)));
   const started = act(state, (current) => startEpisode(current, episodeId), `エピソード ${episodeId} を始める`, options);
   return validateGameState(playVisit(started, options));
 }
 
 /**
  * Play the current city's remaining specials (a landmark's quiz scene on the map) and episodes in the order the city
- * recommends, until the finale's result screen; stops with a message if that finale did not clear the city.
+ * recommends, then the finale until its then: has opened the epilogue (playFinale); stops with a message if that finale did not
+ * clear the city. With `beforeFinale`, stops before the finale.
  */
 export function playCityToFinaleResult(initial: GameState, options: CityPlayOptions = {}): GameState {
   const cityId = initial.currentCityId;
@@ -318,18 +330,16 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
       state = special ? playLandmarkScene(state, special, options) : finishEpisode(state, episode!.id, options);
       continue;
     }
-    state = playFinaleToResult(state, episode!.id, options);
-    options.onResult?.(state);
+    state = playFinale(state, episode!.id, options);
     if (!state.completedCityIds.includes(cityId))
-      throw new Error(`${cityId} のフィナーレ ${episode!.id} の結果になりましたが、都市クリアになっていません。`);
+      throw new Error(`${cityId} のフィナーレ ${episode!.id} を終えましたが、都市クリアになっていません。`);
     return state;
   }
 }
 
-/** Clear the current city: every remaining battle, the finale, and leaving the finale's result (and the scenes after it). */
+/** Clear the current city: every remaining quiz, the finale, and the epilogue its then: opens, read (and the scenes after it). */
 export function clearCity(state: GameState, options: CityPlayOptions = {}): GameState {
-  const result = playCityToFinaleResult(state, options);
-  return validateGameState(leaveResult(result, options));
+  return validateGameState(readOpenedEpilogue(playCityToFinaleResult(state, options)));
 }
 
 /**
@@ -472,7 +482,7 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names, arrive
       ...(journey?.startWeekday === undefined ? {} : { calendar: { journeyDay: 1, cityStartJourneyDay: 1, startWeekday: journey.startWeekday } }) } });
 }
 
-/** The city's finale result screen, every earlier battle of the city cleared (correct answers by default). */
+/** The city's finale played, every earlier quiz of the city played (correct answers by default): its epilogue open (playFinale). */
 export function cityFinaleResult(cityId: string, options: CityPlayOptions & { names?: Names } = {}): GameState {
   return playCityToFinaleResult(cityStart(cityId, options.names), options);
 }
@@ -495,7 +505,7 @@ export function cityMidway(cityId: string, options: CityPlayOptions & { names?: 
   return validateGameState(state);
 }
 
-/** The city cleared and its finale result left: free time after the clear. */
+/** The city cleared and the epilogue its finale opens read: free time after the clear. */
 export function completedCity(cityId: string, options: CityPlayOptions & { names?: Names } = {}): GameState {
   return clearCity(cityStart(cityId, options.names), options);
 }
@@ -666,13 +676,16 @@ export function openTourismScene(state: GameState, landmarkId: string): GameStat
   return validateGameState(next);
 }
 
-/** Start a battle at its place: a landmark's battle, a special battle B/C or the city finale. */
-export function openBattleScene(state: GameState, battleId: string): GameState {
-  const landmarkId = battles.find((item) => item.id === battleId)?.landmarkId ?? undefined;
-  const eventId = episodes.find((item) => item.cityId === state.currentCityId && item.battleId === battleId)?.id ?? battleId;
-  const next = startBattle(atPlace(state, scenePlaceId(state.currentCityId, eventId, landmarkId)), battleId);
-  if (!next.activeBattle) throw new Error("この進行状態ではクイズを始められません。");
-  return validateGameState(next);
+/**
+ * Open a quiz scene (Debug's クイズ; docs/17 stages 2c-2, 2c-3a): a landmark's from its visit (openLandmarkScene), the city
+ * finale's from its map event after the city's earlier quizzes (startFinaleInsertScene; before the clear only).
+ */
+export function openQuizScene(state: GameState, sceneId: string, ticket: number): GameState {
+  if (landmarks.some((item) => item.sceneId === sceneId)) return openLandmarkScene(state, sceneId);
+  if (!finaleOfScene(sceneId)) throw new Error(`場面 ${sceneId} はクイズの場面（観光地の scene: かフィナーレの scene:）ではありません。`);
+  if (state.completedCityIds.includes(state.currentCityId))
+    throw new Error("フィナーレのクイズは都市クリアの前に開けます。旅の進行を「旅の開始時」にしてください。");
+  return startFinaleInsertScene(state, sceneId, ticket);
 }
 
 /** Play the open encounter with its first selectable choice to its end, and let its moment go on (another encounter or the main part). */
@@ -982,21 +995,39 @@ export function startDepartInsertScene(state: GameState, sceneId: string, ticket
   return validateGameState(current);
 }
 
-/** A scene of a city's finale moment (`# at: finale <city>`), before or after the finale's battle. */
-export function isFinaleInsert(sceneId: string): boolean {
-  return !!sceneById(sceneId)?.at.some((at) => "finale" in at);
+/** The city finale whose scene this is, or at whose scene it runs (`# at: scene <the finale's scene>`; docs/17 stage 2c-3a). */
+function finaleOfScene(sceneId: string) {
+  const finaleOf = (id: string) => episodes.find((item) => item.kind === "city_finale" && item.sceneId === id);
+  // The epilogue moment its finale's `# then: epilogue` opens (docs/17 stage 2c-3a; Luxor's keel rubbing, before the epilogue).
+  const epilogueOf = (cityId: string) => episodes.find((item) => {
+    const then = item.kind === "city_finale" && item.cityId === cityId && item.sceneId ? sceneById(item.sceneId)?.then : undefined;
+    return !!then && "epilogue" in then;
+  });
+  const scene = sceneById(sceneId);
+  const before = typeof scene?.priority === "number" && scene.priority < 0;
+  return finaleOf(sceneId) ?? scene?.at.map((at) => ("scene" in at ? finaleOf(at.scene)
+    : "epilogue" in at && before ? epilogueOf(at.epilogue) : undefined)).find((item) => !!item);
 }
 
 /**
- * A scene of a city's finale moment (`# at: finale <city>`; Egypt's Luxor, where the keels are rubbed after the captain's
- * questions, 2026-12-07), from `state` in its city: the records its own `when:` reads are set (withCondition); every earlier
- * battle of the city is played (playCityToFinaleResult, stopped before the finale); then the finale's map event is begun as
- * on the map, and its moment (its scenes with their first choices, the finale's battle with correct answers, its result
- * left) is played until the scene starts.
+ * A city finale's scene, a scene at it (`# at: scene <the finale's scene>`), or one before the epilogue its `# then: epilogue`
+ * opens (`# at: epilogue <city>`, a negative priority): it opens as the finale is played.
+ */
+export function isFinaleInsert(sceneId: string): boolean {
+  return !!finaleOfScene(sceneId);
+}
+
+/**
+ * A city finale's scene or a scene at it (`# at: scene <the finale's scene>`; Egypt's Luxor, where the temple is walked before
+ * the captain's questions) or before the epilogue it opens (`# at: epilogue <city>`; Luxor's keel rubbing, 2026-12-07), from
+ * `state` in its city: the records its own `when:` reads are set (withCondition);
+ * every earlier quiz of the city is played (playCityToFinaleResult, stopped before the finale); then the finale's map event is
+ * begun as on the map, and its moment (its scenes with their first choices) is played until the scene starts.
  */
 export function startFinaleInsertScene(state: GameState, sceneId: string, ticket: number): GameState {
   const scene = sceneById(sceneId);
-  if (!scene || !isFinaleInsert(sceneId)) throw new Error(`${sceneId} はフィナーレの時点（# at: finale）の場面ではありません。`);
+  if (!scene || !isFinaleInsert(sceneId))
+    throw new Error(`${sceneId} はフィナーレの場面でも、その時点（# at: scene <フィナーレの場面>）・その後のエピローグの前（# at: epilogue <都市>）の場面でもありません。`);
   const needed = scene.when ? [scene.when] : [];
   let current = needed.reduce(withCondition, state);
   const unmet = needed.flatMap((condition) => unmetConditionLabels(current, condition));

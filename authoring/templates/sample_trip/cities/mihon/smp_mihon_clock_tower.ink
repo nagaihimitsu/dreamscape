@@ -16,6 +16,12 @@
 INCLUDE modules.ink
 -> DONE
 
+::: person smp_mihon_hanna
+name: ハンナ
+title: 時計を動かしたい町長
+description: 旅人に『時間にいいかげんな街』と言われるのが悔しい。子どもの頃の約束の言葉は、忘れたふりをしている。
+:::
+
 // ───── -1：着いてすぐ、本筋の前。しおりの露店（道中交流）。完了すると、三時のしおりを受け取る。
 // # at: place は、この場所の観光地・デート・フィナーレのどの時点でも（段階4）。「また今度」を選ぶと、
 // 時計塔広場のデートやフィナーレの前に、もう一度出る（完了するまで）。
@@ -269,24 +275,11 @@ when: done smp_mihon_main_clock_tower_battle
 when: done smp_mihon_special_b_market
 when: done smp_mihon_special_c_library
 epilogue_story: smp_mihon_epilogue
-battle: smp_mihon_finale_battle
+scene: smp_mihon_finale_battle
 title: 時計を動かす日
 description: 町長のハンナが、時計を動かす図面を広げている。
 clear_title: 三時の約束
 clear_description: 町長のハンナも子どもの頃の『三時に会おう』を思い出し、時計を動かす図面をひとまず丸めた。
-:::
-
-::: battle smp_mihon_finale_battle
-title: 時計を動かす日
-description: 町長のハンナが、時計を動かす図面を広げている。
-scope: city_finale
-city: mihon
-enemy_name: ハンナ
-enemy_title: 時計を動かしたい町長
-enemy_description: 旅人に『時間にいいかげんな街』と言われるのが悔しい。子どもの頃の約束の言葉は、忘れたふりをしている。
-quiz: smp_mihon_finale_quiz
-background: smp_bg_mihon_clock_tower
-portrait: abstract
 :::
 
 // ───── 都市フィナーレ（本筋。battles/catalog.json の scope: "city_finale" の storyId がこの住所を指す）：都市の最後の対決。3択5問。
@@ -298,16 +291,18 @@ portrait: abstract
 // - 勝ち負けで相手を改心させて終える定型にせず、相手にも筋の通った願いを持たせる。
 // - 行の札 # cutin: name は、その行の話し手の名札（役どころと名前）を少しのあいだ場面の上に出す。名前が初めて出る行に書く。
 === smp_mihon_finale_battle ===
-# scene: battle
+# scene
+# title: 時計を動かす日
+# person: smp_mihon_hanna
 # background: smp_bg_mihon_clock_tower
 # speaker: narrator
 夕方の広場で、町長のハンナが図面を広げていた。新しい歯車の絵に、赤い丸がついている。
-# speaker: enemy
-# cutin: name
+# speaker: smp_mihon_hanna
+# introduce: smp_mihon_hanna
 来月、時計を動かします。旅の人に『時間にいいかげんな街』と言われるのは、もう嫌なの
 # speaker: heroine
 動かしたら、三時の約束はどうなるんですか
-# speaker: enemy
+# speaker: smp_mihon_hanna
 約束？　時計番から聞いたのね。いいわ、この街のことをどれだけ知ったか、聞かせて
 
 ::: quiz smp_mihon_finale_q1
@@ -324,10 +319,10 @@ wrong: 止まった三時が、街の人の約束の言葉になったから。
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     止まった時刻が約束になった。祖父の代の話ね。でも、今の旅人には伝わらないわ
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     昔の人は、止まった三時を約束の言葉にしたの。ただ、今の旅人には伝わらない
 }
 
@@ -345,10 +340,10 @@ wrong: 針が動かないので、旅人はまず壊れていると思う。
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     そう、壊れていると思われる。わたしが困っているのは、そこなのよ
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     旅の人はまず、壊れていると思うの。わたしが困っているのは、そこ
 }
 # speaker: heroine
@@ -368,10 +363,10 @@ wrong: ベンチは、待っている人が文字盤を見られるように塔�
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     待つ人が文字盤を見られるように。……ベンチの向きまで、考えたことがなかった
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     ベンチは、待っている人が文字盤を見られるように塔を向いているの。今朝、わたしも座ってみたわ
 }
 
@@ -389,10 +384,10 @@ wrong: 鐘は、街に戻ってきた人がいるときに手で鳴らす。
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     戻ってきた人のための鐘。時計を動かしたら、あの子の仕事はどうなるのかしら
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     鐘は、戻ってきた人がいるときに手で鳴らすの。トーマが毎朝油を差しているのは、そのためね
 }
 # speaker: heroine
@@ -412,23 +407,23 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     『三時に会おう』。……子どもの頃、わたしもそう言って友達を呼んでいたわ
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     この街では『三時に会おう』と誘うの。子どもの頃、わたしもそう言っていたわ
 }
 {
-- battle_score == 5:
-    # speaker: enemy
+- quiz_score == 5:
+    # speaker: smp_mihon_hanna
     図面はしまうわ。代わりに塔の下へ、言い伝えの札を立てる。旅の人が読めるように
     # speaker: heroine
     札の最後に、『来られるときに来て』って書いてほしいな
-- battle_score >= 3:
-    # speaker: enemy
+- quiz_score >= 3:
+    # speaker: smp_mihon_hanna
     すぐには決めない。まず札を立てて、街の人の声を聞いてからにする
 - else:
-    # speaker: enemy
+    # speaker: smp_mihon_hanna
     わたしにも、知らないことが多かったわ。決めるのは、もう少し話を聞いてから
 }
 # speaker: narrator

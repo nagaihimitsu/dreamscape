@@ -9,11 +9,10 @@ import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type 
 import { mainScene, sceneOfAddress } from "./reservations";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { evaluateProgression, getPlayerAddress } from "./date-rules";
-import { battleCityId, finalizeBattleProgress, isEpisodeUnlocked } from "./chapter";
+import { battleCityId } from "./chapter";
 import { stableContentId } from "./stable-id";
 import {
   battles,
-  episodes,
   landmarks,
   battleQuizzes,
   stories,
@@ -196,13 +195,6 @@ function battleAvailability(state: GameState, battleId: string, mapChecked: bool
     return {
       available: false,
       reason: t("途中のクイズを再開してください。"),
-    };
-  const episode = episodes.find((item) => item.battleId === battleId);
-  if (mapChecked) return { available: true, reason: "" };
-  if (episode && !isEpisodeUnlocked(state, episode))
-    return {
-      available: false,
-      reason: t("先の観光エピソードを終えると、クイズへ進めます。"),
     };
   return { available: true, reason: "" };
 }
@@ -393,7 +385,7 @@ function finishBattle(state: GameState, active: ActiveBattle): GameState {
         bestScore: active.score,
         lastScore: active.score,
       };
-  const recorded = finalizeBattleProgress({
+  const recorded: GameState = ({
     ...state,
     activeBattle: {
       ...withoutLinePart(keepingBgm(active)),
@@ -760,10 +752,6 @@ export function validateBattleState(state: GameState): void {
   const { battle, quiz } = getActiveBattleContent(active);
   if (battleCityId(battle.id) !== state.currentCityId)
     throw new Error("クイズの都市と現在地が一致しません。");
-  const episode = episodes.find((item) => item.battleId === battle.id);
-  // A map condition (`when`) was checked on departing and may have turned false since (decision 21).
-  if (episode && !episode.when && !isEpisodeUnlocked(state, episode))
-    throw new Error("未解放のクイズの途中記録です。");
   if (
     active.answers.length > quiz.questions.length ||
     active.roundIndex >= quiz.questions.length ||

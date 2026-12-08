@@ -346,7 +346,6 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^visit\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ visit: match[1] }) },
   { pattern: /^place\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ place: match[1] }) },
   { pattern: /^date\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ date: match[1] }) },
-  { pattern: /^finale\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ finale: match[1] }) },
   { pattern: /^epilogue\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ epilogue: match[1] }) },
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
   { pattern: /^arrive\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ arrive: match[1] }) },
@@ -369,11 +368,13 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
 
 /** One `# at:` value (2.3). */
 export function parseAt(value: string): SceneAt {
+  // docs/17 stage 2c-3a: the finale is a scene; the scenes around it are at that scene.
+  if (/^finale\s/u.test(value.trim())) throw new Error(`# at: finale <city> is gone: write # at: scene <the finale's scene> (docs/17 stage 2c-3a): ${value}`);
   for (const form of AT_FORMS) {
     const match = form.pattern.exec(value.trim());
     if (match) return form.read(match);
   }
-  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, finale <city>, epilogue <city>, depart <city>, ` +
+  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, epilogue <city>, depart <city>, ` +
     `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop> or scene <scene>: ${value}`);
 }
 
@@ -383,7 +384,7 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
-    visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], finale: ["battle"], arrive: [],
+    visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], arrive: [],
     epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");

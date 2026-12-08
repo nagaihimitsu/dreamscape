@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  battles,
   getCityContent,
   journeyConfig as allJourneyConfig,
   landmarks,
@@ -14,7 +13,7 @@ const episodes = allJourneyConfig.episodes.filter((episode) => episode.cityId ==
 const journeyConfig: JourneyConfig = { ...allJourneyConfig, episodes };
 
 function check(journey: JourneyConfig, cityLandmarks = landmarks) {
-  validateJourney(journey, city, cityLandmarks, battles);
+  validateJourney(journey, city, cityLandmarks);
 }
 
 describe("episodes in the journey", () => {

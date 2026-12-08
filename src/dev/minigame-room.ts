@@ -1,5 +1,5 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { episodes, sceneConditions, scenes } from "../content";
+import { episodes, landmarks, sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -36,16 +36,18 @@ const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
  */
 export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
-  const scene = DEBUG_SCENE[use.kind];
+  // A landmark's quiz scene (docs/17 stage 2c-2): Debug's クイズ opens it from its visit.
+  const quiz = !!entry && landmarks.some((landmark) => landmark.sceneId === entry.id);
+  const scene = quiz ? "battle" : DEBUG_SCENE[use.kind];
   if (!entry || !scene) return `${use.sceneId}（${use.kind}）はDebugの場面の確認から開けません`;
   if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;
   if (isHotelInsert(entry.id))
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
   if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   if (isDepartInsert(entry.id)) return `${use.sceneId}：都市を発つ時点の場面です。地図の「出発」で流れます`;
-  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの時点の場面です。フィナーレを遊ぶと流れます`;
+  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの場面か、その時点・その後のエピローグの前の場面です。フィナーレを遊ぶと流れます`;
   const main = entry.main;
-  const target = !main ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
+  const target = !main || quiz ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
   const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
@@ -158,8 +160,8 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
  * 場面の確認's defaults for the relationship); for a scene of a city's arrival (`# at: arrive …`), through that arrival as a
  * new game reaches it (startArrivalInsertScene); for a scene of a city's departure (`# at: depart …`), through 「出発」 from
- * the city's start (startDepartInsertScene); for a scene of a city's finale (`# at: finale …`), through the finale played
- * from the city's start (startFinaleInsertScene); or why it cannot (a message).
+ * the city's start (startDepartInsertScene); for a city finale's scene or a scene at it (`# at: scene <the finale's scene>`;
+ * docs/17 stage 2c-3a), through the finale played from the city's start (startFinaleInsertScene); or why it cannot (a message).
  */
 export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop" | "arrive" | "depart" | "finale"; settings: DebugSettings; sceneId: string };
 

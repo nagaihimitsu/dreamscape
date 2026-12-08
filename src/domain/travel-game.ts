@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
 import { dates, episodes, getCityContent } from "../content";
-import { getBattleAvailability, startBattle } from "./battle";
+import { getBattleAvailability } from "./battle";
 import { episodePlayed, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
 import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
@@ -188,7 +188,7 @@ function blockedWaysReasonJa(blocked: readonly BlockedWay[]): string {
 }
 
 /** Commit the departure and scene start together. */
-export function beginTravelEvent(state: GameState, eventId: string, mode: TravelMode, expectedRevision: number, nextRoll?: () => number, replayBattleId?: string): GameState {
+export function beginTravelEvent(state: GameState, eventId: string, mode: TravelMode, expectedRevision: number, nextRoll?: () => number): GameState {
   if (state.revision !== expectedRevision) return state;
   const availability = getTravelEventAvailability(state, eventId, mode);
   const event = getTravelEventDefinition(state, eventId);
@@ -198,19 +198,12 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
     ? { ...state.travel.rideCounts, [mode]: (state.travel.rideCounts[mode] ?? 0) + 1 } : state.travel.rideCounts;
   // The trip's and the ticket counter's scenes (stage 4) run first when any runs there: the trip's at the place it
   // leaves, so the party moves after them (the occasion's "move" part); fare and admission are paid now either way.
-  const prefix = replayBattleId ? {} : eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
+  const prefix = eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
   const moved = { ...state, travelBudget: availability.plan.remainingBudget + tourKeepBack(state).money,
     travel: { ...state.travel, returnReserve: availability.plan.returnReserve, returnDeadline: DAY_END,
       ...(prefix.trip ? {} : { ...moveToPlace(state.travel, event.placeId), minute: availability.plan.arrivalMinute, rideCounts: rides }) } };
-  const episode = episodes.find((item) => item.id === eventId);
-  if (replayBattleId && (!episode || episode.battleId !== replayBattleId || !battlePlayed(state, replayBattleId))) return state;
   const reserved = { ...moved, travel: { ...moved.travel,
     activeEvent: { eventId, placeId: event.placeId, endMinute: availability.plan.endMinute } } };
-  // A replayed battle starts by itself (no occasion; its time window settles at its result as before).
-  if (replayBattleId) {
-    const started = startBattle(reserved, replayBattleId);
-    return started === reserved ? state : started;
-  }
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
   // the main part, the guide, the observation, the battle or the date).
   const cleared = reserved.activeBattle?.phase === "result" ? { ...reserved, activeBattle: null } : reserved;
@@ -232,13 +225,8 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   if (previous.occasion || next.occasion) return next;
   const active = previous.travel.activeEvent;
   if (!active || next.travel.activeEvent?.eventId !== active.eventId) return next;
-  const episode = episodes.find((entry) => entry.id === active.eventId);
   const isDate = dates.some((entry) => entry.id === active.eventId);
-  const finished = isDate ? !next.activeDate
-    : episode ? (!!episode.battleId && next.activeBattle?.battleId === episode.battleId && next.activeBattle.phase === "result") ||
-      (!next.activeTourism && !next.activeBattle && !next.activeScene)
-    : (next.activeBattle?.battleId === active.eventId && next.activeBattle.phase === "result") ||
-      (!next.activeBattle && !next.activeTourism && !next.activeScene);
+  const finished = isDate ? !next.activeDate : !next.activeBattle && !next.activeTourism && !next.activeScene;
   if (!finished) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }

@@ -48,7 +48,7 @@ export type TourCheckContent = {
    * scene can be played there yet), whose tours may name events still to be written (`pending_content`).
    */
   cities: readonly { id: string; journeyId?: string; travel: TravelCatalog; hotelPlaceId: string; prototype?: boolean }[];
-  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId?: string }[];
+  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null }[];
   /** The landmarks: one of no episode whose quiz scene (`sceneId`) is a map event is a special (B, C; docs/17 stage 2c-2). */
   landmarks: readonly { id: string; sceneId?: string }[];
   battles: readonly { id: string; landmarkId: string | null }[];

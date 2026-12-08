@@ -19,24 +19,11 @@ when: episodes cairo >= 4
 when: flag eg_letter_read_3
 when: seen eg_cairo_hazem_swap
 epilogue_story: eg_cairo_epilogue
-battle: eg_cairo_finale_battle
+scene: eg_cairo_finale_battle
 title: 窯が焼き上がるまで
 description: ラシードから伝言が届いた。ギザの台地の端で、集めた舟をすべて並べるという。
 clear_title: 窯が焼き上がるまで
 clear_description: 台地の端に並んだ舟は、どれも空だった。窯の番の合間に、パン屋のサイードが、工房の決まりで五つ問うた。答え終えて、彼女は自分の舟を開けると決めた。
-:::
-
-::: battle eg_cairo_finale_battle
-title: 窯が焼き上がるまで
-description: 台地の端に、舟が並んでいる。パンを届けに来たサイードが、刃物を持つ前に、問いに答えろと言う。
-scope: city_finale
-city: cairo
-enemy_name: サイード
-enemy_title: ギザのふもとのパン屋
-enemy_description: 毎朝、ふもとの町から自転車で、宿々へパンを届ける。口数は少ない。手に、古い傷。窯が焼き上がるまでの間だけ、問う。
-quiz: eg_cairo_finale_quiz
-background: eg_bg_cairo_giza_pyramids
-portrait: abstract
 :::
 
 // ───── フィナーレ。5問。問いを出す理由：舟大工の工房の決まり（刃物を持つ前に、師匠の問いに答える。DESIGN 8章）。
@@ -50,7 +37,10 @@ portrait: abstract
 // 会話の小話：スフィンクスの南のピラミッドの町の跡でパンとビールが作られた（02 G2、AERA）。クイズの事実は各問の sources。
 // 台地の茶屋・茶屋へのパンの届け・四十分は、場面のための【仮定】。時刻は言わない（ギザは8:00〜16:00に開いていて、朝にも始められる）。
 === eg_cairo_finale_battle ===
-# scene: battle
+# scene
+# title: 窯が焼き上がるまで
+# then: epilogue
+# person: eg_said_baker
 # person: eg_rashid
 # person: eg_hazem
 # person: eg_salah
@@ -105,22 +95,22 @@ portrait: abstract
 # speaker: narrator
 台地の茶屋へ、パンを届ける途中らしかった。男は、布の上に並んだ舟を見て、足を止めた。それから、ハーゼムの手のナイフを見た。
 { cond("not seen eg_cairo_bread_2"):
-    # speaker: enemy
-    # cutin: name
+    # speaker: eg_said_baker
+    # introduce: eg_said_baker
     サイードだ。……しまえ
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     しまえ
 }
 # speaker: eg_hazem
 え
-# speaker: enemy
+# speaker: eg_said_baker
 縫い目は、刃物で切るものじゃない。ほどくものだ
 # speaker: narrator
 ハーゼムは、ナイフをポケットに戻した。ラシードが、白い口ひげの下で、息を止めた。
 # speaker: eg_rashid
 ……その言い方。あの人のご主人の、口ぐせだ
-# speaker: enemy
+# speaker: eg_said_baker
 師匠の、だ
 # speaker: narrator
 風が、布の端をめくった。誰も、すぐには話さなかった。
@@ -128,18 +118,18 @@ portrait: abstract
 師匠……？　じいちゃんの、弟子……？
 # speaker: narrator
 サイードは答えなかった。籠を自転車から下ろし、砂の上に腰を下ろす。
-# speaker: enemy
+# speaker: eg_said_baker
 窯に、次の分を入れてきた。焼き上がるまで、四十分ある
-# speaker: enemy
+# speaker: eg_said_baker
 工房の決まりだ。刃物を持つ前に、問いに答える
-# speaker: enemy
+# speaker: eg_said_baker
 師匠は、仕事の合間に、いつも問うた。答えられない者には、のみを持たせなかった
 # speaker: heroine
 # emotion: serious
 ……答えたら、開けていいんですか
-# speaker: enemy
+# speaker: eg_said_baker
 開けるかどうかは、持ち主が決める。おれが決めるのは、刃物を持たせるかどうかだ
-# speaker: enemy
+# speaker: eg_said_baker
 最初だ。ピラミッドを造った者は、どんな者たちだった
 
 ::: quiz eg_cairo_finale_builders_tombs
@@ -156,15 +146,15 @@ wrong: 壁は牢屋やナポレオンの陣地ではなく、ピラミッドを�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_said_baker
     墓だ。あの世で食べるパンとビールまで、添えてあった
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     牢屋でも、陣地でもない。造った者たちの墓だ。パンとビールの壺が、添えてあった
 }
-# speaker: enemy
+# speaker: eg_said_baker
 スフィンクスの南の砂の下からは、造った者たちの町の跡も出た。王の倉の麦が、そこでパンとビールになった
-# speaker: enemy
+# speaker: eg_said_baker
 石を積むのも、パンを焼くのも、毎日だ
 # speaker: heroine
 # emotion: happy
@@ -175,7 +165,7 @@ wrong: 壁は牢屋やナポレオンの陣地ではなく、ピラミッドを�
 }
 # speaker: eg_rashid
 重い仕事だったという骨も、出ているそうだ。……楽な仕事など、どこにもない
-# speaker: enemy
+# speaker: eg_said_baker
 次だ。石は、どうやって、ここまで来た
 
 ::: quiz eg_cairo_finale_merer_diary
@@ -192,13 +182,13 @@ wrong: 日誌に書かれていたのは、奴隷の名簿や隠し部屋の計�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_said_baker
     石を運んだ仕事の、日誌だ。トゥーラから、白い石を、舟で
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     名簿でも、秘密の計画でもない。石を運んだ仕事の、日誌だ。トゥーラから、白い石を、舟で
 }
-# speaker: enemy
+# speaker: eg_said_baker
 何日に石を引いて、どこで泊まったか。それだけを書いた
 # speaker: heroine
 王さまの言葉じゃなくて、運んだ人の言葉なんだね
@@ -211,10 +201,10 @@ wrong: 日誌に書かれていたのは、奴隷の名簿や隠し部屋の計�
 { cond("seen eg_cairo_gem_hull"):
     # speaker: heroine
     大エジプト博物館のクフ王の船も、このピラミッドのそばから出てきたんだよね。草の縄で、板を縫い合わせた船
-    # speaker: enemy
+    # speaker: eg_said_baker
     縫い目は、ほどけば、また組める。……ほどき方を知っていればな
 }
-# speaker: enemy
+# speaker: eg_said_baker
 その白い石は、今、どこにある
 
 ::: quiz eg_cairo_finale_casing_stones
@@ -231,17 +221,17 @@ wrong: 風で消えたのでも、別のピラミッドに積み直されたの�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_said_baker
     剥がされて、町へ運ばれた。……と、言われている
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     消えたんじゃない。剥がされて、川向こうの町へ運ばれた。……と、言われている
 }
 { cond("seen eg_cairo_islamic_casing"):
     # speaker: heroine
     # emotion: smile
     イスラーム地区で、ずっと気になってたの。なくなったんじゃなくて、どこかで別の物になってるのかもって
-    # speaker: enemy
+    # speaker: eg_said_baker
     どの壁になったかは、誰も知らない。……知らなくても、町は立っている
 - else:
     # speaker: heroine
@@ -251,11 +241,11 @@ wrong: 風で消えたのでも、別のピラミッドに積み直されたの�
 サイードは、ピラミッドのでこぼこの肌を見上げた。それから、崖の下の町の、平らな屋根を見た。
 # speaker: eg_rashid
 きみは、あの工房を、いつ出た
-# speaker: enemy
+# speaker: eg_said_baker
 ……十五年前だ
 # speaker: narrator
 それ以上は、言わなかった。ラシードも、それ以上は聞かなかった。
-# speaker: enemy
+# speaker: eg_said_baker
 次だ。ナポレオンは、ここで戦ったか
 
 ::: quiz eg_cairo_finale_battle_place
@@ -272,13 +262,13 @@ wrong: 戦いはピラミッドの足もとや台地の上ではなく、ナイ�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_said_baker
     ナイルの岸の、エンババの近くだ。ピラミッドは、遠くに見えていただけだ
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     ここじゃない。ナイルの岸の、エンババの近くだ。ピラミッドは、遠くに見えていただけだ
 }
-# speaker: enemy
+# speaker: eg_said_baker
 名前は、勝ったほうが付けた。ピラミッドの名を借りたほうが、遠くまで届く
 # speaker: eg_hazem
 名前を借りるのは、ぼくも得意だ。「カイロ一」とか
@@ -289,7 +279,7 @@ wrong: 戦いはピラミッドの足もとや台地の上ではなく、ナイ�
 ……今日は、名刺、刷ってない
 # speaker: narrator
 サイードが、ちらりとハーゼムを見た。何も言わずに、目を戻す。
-# speaker: enemy
+# speaker: eg_said_baker
 最後だ。……ピラミッドの中で、金が見つかった話がある
 
 ::: quiz eg_cairo_finale_gold_tunnel
@@ -306,32 +296,32 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
-    # speaker: enemy
+    # speaker: eg_said_baker
     掘った分と、同じ額が出た。……と、言われている
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     掘った工事の分と、ちょうど同じ額だ。……と、言われている
 }
 # speaker: eg_hazem
 カリフが自分で置いたんだろ。……ずるいな
-# speaker: enemy
+# speaker: eg_said_baker
 ずるくても、掘った者は、払われた
 # speaker: eg_salah
 帳面の上では、たいへん正しい話です。働いた分だけ、受け取る
 # speaker: narrator
 サイードは立ち上がって、ズボンの砂を払った。
 {
-- battle_score == 5:
-    # speaker: enemy
+- quiz_score == 5:
+    # speaker: eg_said_baker
     五つとも答えた。……師匠なら、のみを二本持たせた
-- battle_score >= 3:
-    # speaker: enemy
+- quiz_score >= 3:
+    # speaker: eg_said_baker
     答えた。外れた分は、帰りの道で考えろ
 - else:
-    # speaker: enemy
+    # speaker: eg_said_baker
     外れが多い。……だが、最後まで答えた。それでいい
 }
-# speaker: enemy
+# speaker: eg_said_baker
 焼き上がる。……行く
 # speaker: narrator
 サイードは籠を荷台に戻し、自転車を押した。茶屋に寄って、それから窯へ戻るらしい。坂の途中で一度だけ、振り返った。{heroine_name}の手の中の舟を。
@@ -346,8 +336,8 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 // サラーハが「明日の朝、舳先の目の印のパン屋へ」と言うので、エピローグの前の推理クイズCが夜明け前のパン屋になる。
 === eg_cairo_finale_hull ===
 # scene
-# at: finale cairo
-# priority: +1
+# at: epilogue cairo
+# priority: -2
 # on_done: clue eg_clue_cairo_receipt
 # person: eg_rashid
 # person: eg_hazem

@@ -345,32 +345,21 @@ wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを�
 kind: city_finale
 required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
 epilogue_story: gt_agra_epilogue
-battle: gt_agra_finale_battle
+scene: gt_agra_finale_battle
 title: 一番いい話
 description: 名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。
 clear_title: 手を受け継いだ人の話
 clear_description: 新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。
 :::
 
-::: battle gt_agra_finale_battle
-title: 一番いい話
-description: タージ・マハルで、名物ガイドに「日本の新婚さん」として観客に紹介される。泣ける伝説を崩すたび、本当の話で泣かせてみろと迫られる。
-scope: city_finale
-city: agra
-enemy_name: アンワル
-enemy_title: アーグラで一番泣かせるガイド
-enemy_description: 四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。
-quiz: gt_agra_finale_quiz
-background: gt_bg_agra_taj_mahal
-portrait: abstract
-format: C
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
-# scene: battle
+# scene
+# title: 一番いい話
+# then: epilogue
 # on_done: item gt_agra_anwar_petha
+# person: gt_anwar
 # background: gt_bg_agra_taj_mahal
 # ambience: amb_crowd_outdoor
 # speaker: narrator
@@ -382,7 +371,7 @@ format: C
 # speaker: narrator
 名刺にあった名前だ。宿の支配人のサミールが薦めていた、あの叔父。
 # speaker: enemy
-# cutin: name
+# introduce: gt_anwar
 # voice: gt_agra_finale_battle_anwar_001
 そして最後の石が置かれた日。皇帝は命じたのです。二度とこれほどのものを造らせぬよう、二万の職人の手を、切り落とせと
 # speaker: narrator
@@ -727,11 +716,11 @@ wrong: タージ・ガンジは狩猟場でも古い農村でもなく、南門�
 # voice: gt_agra_finale_battle_anwar_017
 だが、終わりに一つ足そう。壁に名前を残した書家の話と、南門の外の町の話を
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: enemy
     # voice: gt_agra_finale_battle_anwar_018
     五つとも、あなたの言うとおりだった。四十年で初めて、話を全部取られた。……悔しいが、いい夕方だった
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: enemy
     # voice: gt_agra_finale_battle_anwar_019
     いくつかは、わしが守った。だが、大事なところは全部あなたに取られた

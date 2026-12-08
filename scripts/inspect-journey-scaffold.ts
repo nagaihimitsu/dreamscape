@@ -13,12 +13,11 @@ try {
   } else {
     const requirements = journeyRequirements(input, selectedCities);
     const episode = { titleJa: null, descriptionJa: null, clearTitleJa: null, clearDescriptionJa: null };
-    const scene = { ...episode, enemyNameJa: null, enemyTitleJa: null, enemyDescriptionJa: null };
     const narrativeTemplate = {
       main: Object.fromEntries(requirements.flatMap((city) => city.main.map((item) => [item.eventId, episode]))),
       dates: Object.fromEntries(requirements.flatMap((city) => city.dates.map((item) => [item.eventId,
         { titleJa: null, descriptionJa: null, memoryTitleJa: null, memoryDescriptionJa: null }]))),
-      finales: Object.fromEntries(requirements.map((city) => [city.cityId, { ...scene, placeId: null, activityMinutes: null }])),
+      finales: Object.fromEntries(requirements.map((city) => [city.cityId, { ...episode, placeId: null, activityMinutes: null }])),
     };
     console.log(JSON.stringify({ requirements, narrativeTemplate }, null, 2));
   }

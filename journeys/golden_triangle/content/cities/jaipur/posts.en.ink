@@ -56,7 +56,7 @@ The leaves are in the photo.
 
 = pooja
 # timing: later
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 # speaker: gt_pooja
 That's across from our house!
 # speaker: heroine
@@ -118,7 +118,7 @@ That's fine.
 === gt_post_jaipur_finale ===
 # post: heroine
 # images: gt_album_j118 gt_album_j123 gt_album_j124 gt_album_j125 gt_album_j129
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 # likes: gt_jaipur_bride_grandmother gt_aman
 I hadn't said I'd dance
 
@@ -245,7 +245,7 @@ I'll match it to the second.
 # post: gt_kamla
 # images: gt_sns_kamla_two_sandals
 # where: The bride's house
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 Both of us have sore feet.
 
 = grandmother
@@ -266,7 +266,7 @@ I can still dance.
 # post: gt_pooja
 # images: gt_sns_pooja_toll_split
 # where: The bride's house
-# when: battle gt_jaipur_finale_battle
+# when: done gt_jaipur_finale_battle
 The toll: the cousins are in a meeting to split it
 
 = heroine_reel

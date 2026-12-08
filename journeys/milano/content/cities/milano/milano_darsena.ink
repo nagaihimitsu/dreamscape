@@ -12,7 +12,7 @@ INCLUDE modules.ink
 === milano_darsena_tino ===
 # scene
 # title: ダルセナの一音
-# at: finale milano
+# at: scene milano_city_boss_01
 # priority: -1
 # when: flag milano_tino_needs_pick
 # when: item blue_pick held
@@ -50,7 +50,7 @@ INCLUDE modules.ink
 
 ::: episode milano_finale
 kind: city_finale
-battle: milano_city_boss_01
+scene: milano_city_boss_01
 when: episode milano_duomo_episode
 when: episode milano_galleria_episode
 when: episode milano_last_supper_episode
@@ -64,37 +64,28 @@ clear_title: ミラノ 都市クリア
 clear_description: 放送は終わった。水辺を離れる時間は、まだ二人で決められる。
 :::
 
-::: battle milano_city_boss_01
-scope: city_finale
-city: milano
-title: この十秒を誰に渡す
-description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
-enemy_name: リヴィオ
-enemy_title: 十秒しか持たない放送主
-enemy_description: 自分の移動放送の最後の一枠を編集している。沈黙が放送事故に聞こえるのが怖い。
-quiz: milano_finale_quiz
-background: milano_darsena_finale
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
-# scene: battle
+# scene
+# title: この十秒を誰に渡す
+# then: epilogue
+# person: milano_livio
 # background: milano_darsena_finale
 # speaker: narrator
 ダルセナの岸に折り畳み椅子と小さな送信機がある。椅子に座ったリヴィオは、膝にパン屑を落としたまま片手を挙げた。
 # speaker: narrator
 ドゥオモ広場で、布をかぶって録音していた男だ。
-# speaker: enemy
-# cutin: name
+# speaker: milano_livio
+# introduce: milano_livio
 # reaction: heroine,surprised
 一枠だけ空いた。十秒。ミラノを知らない人に何を聴かせる？
 # speaker: heroine
 先に聞きたいです。誰が、どこで聴いてるの？
-# speaker: enemy
+# speaker: milano_livio
 小さなネット放送だ。仕事帰りにひとり、飯作りながらひとり。あとは知らない。知らん人の夕飯にお邪魔するんだ
 # speaker: player
 じゃあ、空腹の音は避けたほうが
-# speaker: enemy
+# speaker: milano_livio
 あれは朝の番組に取っといた
 
 ::: quiz milano_finale_q1
@@ -119,7 +110,7 @@ wrong: 舞台や洗礼用水盤は、この水域本来の役割の説明では�
 }
 # speaker: narrator
 岸を歩く足音に自転車のベルが重なる。リヴィオは水面にマイクを向けた。
-# speaker: enemy
+# speaker: milano_livio
 水だけじゃ、ここが何に使われてきたかまでは録れんな
 # speaker: heroine
 広場だって地下に人がいた。最初の十秒、上ばっかり向いてましたね
@@ -146,7 +137,7 @@ wrong: 鉄骨や劇場用の椅子を指す資料ではない。 大聖堂の建
 }
 # speaker: heroine
 荷物を下ろす人の声、録れてたら聴きたいな
-# speaker: enemy
+# speaker: milano_livio
 ない音をあるとは言えない。代わりに君がそう言えば、聴く人は想像できる
 # speaker: narrator
 差し出されたマイクを、彼女はまだ受け取らなかった。
@@ -175,7 +166,7 @@ wrong: 現役の食卓の席数や、通りからの視線が理由ではない�
 旧食堂を出てから録った三秒を、彼女は自分だけで聴いた。消さず、人にも渡さず、スマホを鞄へ戻した。
 # speaker: heroine
 残しておくのと、聴かせるのって、別ですね
-# speaker: enemy
+# speaker: milano_livio
 放送屋としては残念だが、本人の持ち物だ
 
 ::: quiz milano_finale_q4
@@ -205,7 +196,7 @@ wrong: 桟敷の上下や屋外演奏による転用とは説明されない。 
 # speaker: heroine
 # emotion: smile
 これ、生放送でしゃべってもいいですか？
-# speaker: enemy
+# speaker: milano_livio
 # reaction: heroine,teasing
 椅子の話はいい。パンの話なら提供料を払ってほしい
 # speaker: narrator
@@ -237,19 +228,19 @@ wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事に
 ミラノのダルセナにいます。隣に、一緒にここまで歩いた人がいます。……ちょっとだけ、聴いていってください
 # speaker: narrator
 十秒の残りは、水が岸を打つ音だった。リヴィオは指を下ろした。誰もすぐにはしゃべらなかった。
-# speaker: enemy
+# speaker: milano_livio
 俺だったら、あの隙間に曲を入れた
 # speaker: heroine
 知ってます。だから今日は、わたしが持ってたんです
 # speaker: narrator
 マイクを返すと、握っていた彼女の掌に、網目の跡がついていた。
-{ battle_score >= 3:
-# speaker: enemy
+{ quiz_score >= 3:
+# speaker: milano_livio
 番組名、君がつけてよ
 # speaker: heroine
 「十秒のミラノ」。次は、聴く側でもいいですか？
 - else:
-# speaker: enemy
+# speaker: milano_livio
 俺の番組、また聴いてくれるか。たまに場所を取り違える
 # speaker: heroine
 その時は、お便りを出します。匿名で

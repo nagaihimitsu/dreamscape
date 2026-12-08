@@ -106,7 +106,7 @@ describe("the actions a player can take now", () => {
   /** Every finale of the journey has a result (a landmark's quiz is a scene: docs/17 stage 2c-2), and each result a way out. */
   function expectWaysOut(journeyId: string, transition: string, results: GameState[]) {
     const cityIds = playable.find((journey) => journey.id === journeyId)!.cities.map((city) => city.id);
-    const battleIds = episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.battleId).map((episode) => episode.battleId);
+    const battleIds = episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId);
     expect(new Set(results.map((result) => result.activeBattle!.battleId)), "every finale").toEqual(new Set(battleIds));
     for (const result of results) {
       const { battle } = getActiveBattleContent(result.activeBattle!);

@@ -34,7 +34,7 @@
 | `cities/mihon/mihon.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）の英語の名前と小話（`nameEn`・`facts`。名前などは時計塔の場所のファイルの欄 `::: destination`） | `destinations[0].nameEn: Invalid input: expected string, received undefined` |
 | `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
-| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・観光地のクイズの場面・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
+| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・観光地のクイズの場面・都市フィナーレのクイズの場面（フィナーレのエピソードの `scene:`。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい） | `Unknown scene knot: smp_mihon_epilogue` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
@@ -52,7 +52,7 @@
 
 ゲームの仕組みを一通り試せるように、次の部分も入っています。なくても旅行編として成立し、外した最小の構成もビルドが通ります（`tests/sample_trip/sample-journey.test.ts` が確かめます）。外すときは、下の「ファイル」を消し、必須のファイルから下の「項目のID」の項目を消します（そのIDを値に持つ配列の要素、そのIDの文字列、そのIDのキー。例：経路は出発地か到着地が消す地点の要素。台本では、そのIDの登録の欄と、1つのIDの名前（`landmark:` など）にそのIDを書いた欄を丸ごと消し、IDを並べた名前（`clues:` など）からはそのIDだけを消す）。
 
-- 任意の部分の項目だけの欄：`cities/mihon/mihon.data.json#battles/catalog.json`（特殊戦B・特殊戦C・停留所の推理クイズの資料の組み `reasoning`。3つの部分がそれぞれ自分の項目を消し、全部を外して空になったら欄ごと消す）、`cities/mihon/mihon.data.json#scenes/catalog.json`（特殊戦Cの部分の、図書室の後の場面の出典と推理クイズの資料の組み。その部分を外すと空になり、欄ごと消す）
+- 任意の部分の項目だけの欄：`cities/mihon/mihon.data.json#scenes/catalog.json`（特殊戦B・特殊戦C・停留所の推理クイズの資料の組み `reasoning` と、特殊戦Cの部分の図書室の後の場面の出典と推理クイズの資料の組み。それぞれの部分が自分の項目を消し、全部を外して空になったら欄ごと消す）
 
 ### 特殊戦B（矛盾追及）
 

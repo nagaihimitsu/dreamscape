@@ -360,29 +360,19 @@ At the end of the line heading to the bus, Faiz walked along hugging his noteboo
 kind: city_finale
 required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
 epilogue_story: gt_delhi_epilogue
-battle: gt_delhi_finale_battle
+scene: gt_delhi_finale_battle
 title: The Street Where the Moon Fell
 description: On the last day in Delhi, Kamla disappears. With a coded map as a clue, you search Old Delhi at night with her grandson Aman.
 clear_title: A Reply After Sixty Years
 clear_description: In the dark fort, Kamla answered her late husband. She scolded her grandson for bringing her, but he sat down beside her and listened to the rest of her story.
 :::
 
-::: battle gt_delhi_finale_battle
-title: The Street Where the Moon Fell
-description: On the last day in Delhi, Kamla disappears. With her grandson, who looks at you with suspicion, you read the coded map she left and search the old city at night.
-scope: city_finale
-city: delhi
-enemy_name: Aman
-enemy_title: The grandson who wants to take his grandmother home
-enemy_description: Kamla's grandson. Between his grandmother's move and the preparations for his own wedding in a few days, he has taken on everyone's requests in the family. Only his grandmother, who asks for nothing, is a mystery to him.
-quiz: gt_delhi_finale_quiz
-background: gt_bg_delhi_red_fort
-portrait: abstract
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
-# scene: battle
+# scene
+# title: The Street Where the Moon Fell
+# then: epilogue
+# person: gt_aman
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic
 # speaker: narrator
@@ -419,7 +409,7 @@ Hindi and English swapped places with every sentence.
 # speaker: narrator
 The guesthouse owner pointed at you. The young man hung up and walked straight toward you.
 # speaker: enemy
-# cutin: name
+# introduce: gt_aman
 # voice: gt_delhi_finale_battle_aman_001
 I'm Aman. Kamla's grandson. You were the ones talking with my grandmother in the alley the other day, right?
 # speaker: heroine
@@ -790,11 +780,11 @@ After a long silence, Kamla took the bag of spices off her lap.
 # voice: gt_delhi_finale_battle_kamla_007
 The winter of 1966. ...It was darker here then
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: enemy
     # voice: gt_delhi_finale_battle_aman_023
     Everything you read was right. You understood my grandmother better than I, her own grandson
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: enemy
     # voice: gt_delhi_finale_battle_aman_024
     You missed a few, but you got there. I couldn't read one line of my grandmother's map

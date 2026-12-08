@@ -19,27 +19,6 @@
   color: var(--ds-on-dark);
   font-weight: var(--ds-weight-bold);
 }
-/* A cleared episode on a quiz's result (battle.css's glass card): a soft ground on the glass; done is told by its heading's words (§2.1). */
-.episode-clear {
-  margin: 0;
-  padding: var(--ds-space-4);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface-chosen);
-  text-align: left;
-}
-.episode-clear h2 {
-  margin: 0 0 var(--ds-space-2);
-  font-size: var(--ds-text-large);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-1);
-}
-.episode-clear > p {
-  margin: 0;
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-reading);
-}
-
 @media (max-width: 480px) {
   .journey-stage {
     padding: var(--ds-space-2) var(--ds-space-6);

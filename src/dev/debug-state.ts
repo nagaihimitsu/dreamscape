@@ -1,17 +1,16 @@
 import { landmarkOfScene, sceneVisitSlot, insertedScenes, insertedSceneTitle, landmarkVisitOrder, sceneLandmarkId } from "../domain/scene";
 import { sceneById } from "../domain/scene-effects";
-import { battles, dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
+import { dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { landmarkParts } from "../content/tourism-schemas";
 import { encounters } from "../content/encounters";
-import { battleCityId } from "../domain/chapter";
 import { validateGameState, type GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
-  atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openBattleScene, openEpilogueScene, openTourismScene, rollTickets,
-  startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
+  atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openEpilogueScene, openQuizScene, openTourismScene, playCityToFinaleResult,
+  playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
   checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
@@ -81,8 +80,14 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
   const visited = landmarks.filter((item) => item.cityId === cityId && landmarkParts(item).length > 0);
   return {
     tourism: visited.map((item) => mark({ id: item.id, name: item.nameJa }, atTourOnly(item.id))),
-    battle: battles.filter((item) => battleCityId(item.id) === cityId).map((item) => mark({ id: item.id, name: item.titleJa },
-      atTourOnly(item.landmarkId, episodes.find((episode) => episode.battleId === item.id)?.id ?? item.id))),
+    // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks' (`scene:`), opened from their visits, and its finale's,
+    // opened from its map event.
+    battle: [
+      ...landmarks.filter((item) => item.cityId === cityId && item.sceneId)
+        .map((item) => mark({ id: item.sceneId!, name: sceneById(item.sceneId!)?.title ?? item.nameJa }, atTourOnly(item.id, item.sceneId))),
+      ...episodes.filter((item) => item.cityId === cityId && item.kind === "city_finale" && item.sceneId)
+        .map((item) => mark({ id: item.sceneId!, name: item.titleJa }, atTourOnly(undefined, item.id))),
+    ],
     // A landmark's visit's scenes (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
       .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
@@ -236,6 +241,7 @@ export function createDebugState(settings: DebugSettings): GameState {
   const cityId = settings.cityId ?? defaultDebugCityId;
   if (settings.scene === "epilogue" && settings.progress === "initial")
     throw new Error("エピローグは都市クリア後に開けます。旅の進行を「都市クリア後」にしてください。");
+  if (settings.scene === "epilogue") return epilogueDebugState(cityId, settings);
   if (settings.scene === "tour" && settings.progress === "completed")
     throw new Error("ツアーは都市クリアの前に予約します。旅の進行を「旅の開始時」にしてください。");
   const state = prepared(debugCityState(cityId, settings.progress), settings);
@@ -243,7 +249,7 @@ export function createDebugState(settings: DebugSettings): GameState {
   switch (settings.scene) {
     case "free": return openFreeTime(state, settings.id, settings);
     case "tourism": return openTourismScene(state, settings.id);
-    case "battle": return openBattleScene(state, settings.id);
+    case "battle": return openQuizScene(state, settings.id, ticket);
     case "encounter": return startDebugInsertedScene(state, settings.id, ticket);
     case "date": return settings.before ? dateBeforeEpisode(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
     case "occasion": return startOccasionScene(state, settings.id, settings.from, settings.prep ?? [], ticket);
@@ -253,12 +259,19 @@ export function createDebugState(settings: DebugSettings): GameState {
         throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のツアーではありません。`);
       return tourScene(state, settings.id, settings.step);
     }
-    case "epilogue": {
-      if (!episodes.some((item) => item.id === settings.id && item.cityId === cityId && item.kind === "city_finale"))
-        throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のフィナーレではありません。`);
-      return validateGameState(openEpilogueScene(state));
-    }
   }
+}
+
+/**
+ * The city's epilogue (scene=epilogue): the finale's `# then: epilogue` opens it (docs/17 stage 2c-3a), so the city is played to
+ * its finale, Debug's settings are applied there, and the finale is played until the epilogue opens; a city whose epilogue
+ * another scene opens (the sample's) has it opened on its cleared state.
+ */
+function epilogueDebugState(cityId: string, settings: DebugSettings): GameState {
+  if (!episodes.some((item) => item.id === settings.id && item.cityId === cityId && item.kind === "city_finale"))
+    throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のフィナーレではありません。`);
+  const played = playFinale(prepared(playCityToFinaleResult(cityStart(cityId), { beforeFinale: true }), settings), settings.id);
+  return validateGameState(played.activeEpilogue ? played : openEpilogueScene(played));
 }
 
 /** Where the scene starts, for the Debug bar: the landmark, the date's destination or the city; a tour with its step (「予約中」 before it starts). */
@@ -276,7 +289,7 @@ export function debugSceneLocation(settings: DebugSettings, state: GameState): s
     return `${place?.nameJa ?? state.travel.currentPlaceId}（${state.travel.day}日目 ${clockText(state.travel.minute)}）`;
   }
   const landmarkId = settings.scene === "tourism" ? settings.id
-    : settings.scene === "battle" ? battles.find((item) => item.id === settings.id)?.landmarkId
+    : settings.scene === "battle" ? landmarks.find((item) => item.sceneId === settings.id)?.id
       : settings.scene === "encounter" ? landmarkOfScene(settings.id)
         : undefined;
   const destinationId = settings.scene === "date" ? dates.find((item) => item.id === settings.id)?.destinationId : undefined;

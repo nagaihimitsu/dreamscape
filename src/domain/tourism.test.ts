@@ -1,6 +1,5 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
-import { finalizeBattleProgress } from "./chapter";
 import { landmarks,
   tourismClues,
 } from "../content";
@@ -133,10 +132,8 @@ describe("optional tourism and discoveries", () => {
 
   it("blocks overlapping romance, names and quiz results while allowing visits after the romance ending", () => {
     const fresh = explore();
-    // A tourism scene holds no battle, so no battle result can be recorded from it.
     expect(fresh.activeTourism).not.toBeNull();
     expect(fresh.activeBattle).toBeNull();
-    expect(finalizeBattleProgress(fresh)).toBe(fresh);
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
     expect(startDate(state, "milano_cafe_01")).toBe(state);

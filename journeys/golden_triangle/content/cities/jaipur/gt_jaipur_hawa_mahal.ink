@@ -332,30 +332,20 @@ wrong: 一般に示される窓の数は953です。年の日数や数珠の玉�
 kind: city_finale
 required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
 epilogue_story: gt_jaipur_epilogue
-battle: gt_jaipur_finale_battle
+scene: gt_jaipur_finale_battle
 title: 窓の外へ
 description: 旅の最後の夜、花婿の行列。花嫁の家の門の前で、花婿側の代表として問題に答える。
 clear_title: 通りで踊った夜
 clear_description: 大勢の前で答え、通りの真ん中で踊った。六十年、窓から行列を見てきた花嫁の祖母も、杖をついて通りへ出てきた。
 :::
 
-::: battle gt_jaipur_finale_battle
-title: 窓の外へ
-description: 旅の最後の夜、ハワー・マハルの前を進む花婿の行列。花嫁の家の門で、カムラに背中を押され、花婿側の代表として問題に答えることになる。
-scope: city_finale
-city: jaipur
-enemy_name: カムラ
-enemy_title: 六十年黙っていた祖母
-enemy_description: デリーに六十年、ジャイプールにはまだ数日。言わなかった言葉を、デリーの城でやっと口にした。今度は、黙って見ている側を許さない。
-quiz: gt_jaipur_finale_quiz
-background: gt_bg_jaipur_hawa_mahal
-portrait: abstract
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 最後の踊りはミニゲーム「花婿の行列で踊る」（# minigame: baraat_dance）。結果で変わるのは結びの前の数行だけ。
 === gt_jaipur_finale_battle ===
-# scene: battle
+# scene
+# title: 窓の外へ
+# then: epilogue
+# person: gt_kamla
 # background: gt_bg_jaipur_hawa_mahal
 # ambience: gt_amb_street_traffic
 # speaker: narrator
@@ -381,6 +371,7 @@ portrait: abstract
 # recall: gt_album_d113
 輪の真ん中で、鮮やかな桃色のサリーが跳ねた。デリーで見た、ショールの小さな老婦人と同じ人だとは思えない。
 # speaker: enemy
+# introduce: gt_kamla
 # voice: gt_jaipur_finale_battle_kamla_001
 そこの二人！　窓際の客みたいに立ってないで！
 # speaker: heroine
@@ -668,13 +659,13 @@ wrong: 格子窓は、王家の女性たちが外から見られずに通りと�
 # voice: gt_jaipur_finale_battle_jaipur_bride_grandmother_005
 見るためには、見られないことが必要だった。……でも、今夜は、見られてもいいわね
 {
-- battle_score == 5:
+- quiz_score == 5:
     # speaker: narrator
     プージャーがリボンを掲げて叫んだ。
     # speaker: gt_pooja
     # voice: gt_jaipur_finale_battle_pooja_013
     全問正解！　通行料は、百一ルピーにまけてあげる！
-- battle_score >= 3:
+- quiz_score >= 3:
     # speaker: narrator
     プージャーがリボンを掲げて叫んだ。
     # speaker: gt_pooja

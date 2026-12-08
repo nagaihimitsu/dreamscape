@@ -1,6 +1,6 @@
 import { STORY_ADDRESS_PATTERN, storyFileOf } from "../src/content/story-address";
 import { z } from "zod";
-import { citySchema, battleCatalogSchema, dateCatalogSchema, presentationSchema, quizSchema } from "../src/content/schemas";
+import { citySchema, dateCatalogSchema, presentationSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { journeySchema } from "../src/content/journey-schemas";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
@@ -31,8 +31,6 @@ export type JourneyReadinessInput = {
   backgrounds: z.infer<typeof presentationSchema>["backgrounds"];
   dates: z.output<typeof dateCatalogSchema>["dates"];
   destinations: z.infer<typeof dateDestinationsSchema>["destinations"];
-  battles: z.infer<typeof battleCatalogSchema>["battles"];
-  quizzes: Array<z.infer<typeof quizSchema>>;
   storyExists: (id: string) => boolean;
   assetExists: (assetPath: string) => boolean;
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
@@ -69,17 +67,6 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
     const asset = input.tourism.assets.find((entry) => entry.id === background.imageAssetId);
     if (!asset || asset.isPlaceholder || !input.assetExists(asset.path))
       problem(list, "image_missing", `画像・出典台帳・実ファイルが未完成: ${backgroundId}`);
-  };
-  const checkBattle = (battleId: string, landmarkId: string | null, cityId: string, list: JourneyReadinessIssue[]) => {
-    const battle = input.battles.find((item) => item.id === battleId);
-    if (!battle) return problem(list, "battle_missing", `バトル定義が未登録: ${battleId}`);
-    if (landmarkId === null ? battle.scope !== "city_finale" || battle.cityId !== cityId : battle.landmarkId !== landmarkId)
-      problem(list, "battle_owner_mismatch", `バトルの都市・観光地が不一致: ${battleId}`);
-    if (!input.storyExists(battle.storyId)) problem(list, "battle_story_missing", `バトル脚本が未登録: ${battle.storyId}`);
-    const quiz = input.quizzes.find((item) => item.id === battle.quizId);
-    if (!quiz) problem(list, "quiz_missing", `クイズが未登録: ${battle.quizId}`);
-    else if (landmarkId === null ? quiz.scope !== "city_finale" || quiz.cityId !== cityId : quiz.landmarkId !== landmarkId)
-      problem(list, "quiz_owner_mismatch", `クイズの都市・観光地が不一致: ${battle.quizId}`);
   };
   const cities = trip.cities.map(({ id: cityId }) => {
     const cityIssues: JourneyReadinessIssue[] = [];
@@ -198,7 +185,9 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       if (!travel.events.some((event) => event.id === final.id && event.category === "main"))
         problem(cityIssues, "finale_event_missing", `フィナーレの地点が未登録: ${cityId}`);
       if (!final.epilogueStoryId || !input.storyExists(final.epilogueStoryId)) problem(cityIssues, "epilogue_missing", `エピローグが未登録: ${cityId}`);
-      checkBattle(final.battleId ?? "", null, cityId, cityIssues);
+      // Its quiz is its scene (`scene:`; docs/17 stage 2c-3a).
+      if (!final.sceneId || !input.storyExists(final.sceneId))
+        problem(cityIssues, "finale_scene_missing", `フィナーレのクイズの場面が未登録: ${final.sceneId ?? cityId}`);
     }
     return { cityId, issues: cityIssues, events };
   });
@@ -248,17 +237,14 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
     return { city: citySchema.parse(files.data), travel, settings: travelSettingsSchema.parse(files.settings),
       inconclusiveTransit: transit ? Object.values(transit.counts).reduce((sum, byStatus) => sum + byStatus.inconclusive, 0) : 0 };
   });
-  const quizzes = sources.quizFiles.map((quiz) => quizSchema.parse(quiz.data));
   const storyIds = new Set(sources.storyFiles.map((story) => story.id));
-  const battles = parseCatalog(sources, battleCatalogSchema, "battles/catalog.json").battles;
-  return { trip, cities, quizzes, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
+  return { trip, cities, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
     mapSceneIds: mapSceneIds(cities.flatMap(({ travel }) => travel.events.map((event) => event.id)),
       (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),
     backgrounds: parseCatalog(sources, presentationSchema, "romance/presentation.json").backgrounds,
     dates: parseCatalog(sources, dateCatalogSchema, "romance/date_catalog.json").dates,
     destinations: parseCatalog(sources, dateDestinationsSchema, "romance/date_destinations.json").destinations,
-    battles,
     // A scene's knot (docs/16 stage 4c-3): a story of the content has a knot of that name (=== name ===).
     storyExists: (id) => STORY_ADDRESS_PATTERN.test(id) && storyIds.has(storyFileOf(id, sources.knotFiles) ?? ""),
     assetExists: (assetPath) => servedFile(sources.publicFiles, assetPath) !== undefined };

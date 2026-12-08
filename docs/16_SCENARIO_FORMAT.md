@@ -82,7 +82,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 }
 ```
 
-- 欄を置いた所でクイズが出る。後の `quiz_correct` は前のまま。欄は、クイズの相手（`battles/catalog.json` の1件）の `storyId` が指す knot か、種類のない場面（`# scene`）の knot の中に、出す順に書く（その knot の欄が第1問・第2問…になる。場面の中のクイズは2026-12-08の[場面を1つにする](17_ONE_SCENE.md)の段階2aから。[制作の手引き](../authoring/CONTENT_GUIDE.md#場面の中のクイズと推理クイズ2026-12-08)）。`-> quiz(n) ->` は手で書かない（ビルドが欄から作る）。
+- 欄を置いた所でクイズが出る。後の `quiz_correct` は前のまま。欄は、種類のない場面（`# scene`）の knot の中に、出す順に書く（2026-12-09の段階2c-3aからは場面の中だけ。観光地の `scene:`・フィナーレのエピソードの `scene:` が指す場面もこれ）（その knot の欄が第1問・第2問…になる。場面の中のクイズは2026-12-08の[場面を1つにする](17_ONE_SCENE.md)の段階2aから。[制作の手引き](../authoring/CONTENT_GUIDE.md#場面の中のクイズと推理クイズ2026-12-08)）。`-> quiz(n) ->` は手で書かない（ビルドが欄から作る）。
 - 選択肢は `answer:` を出す順に3つ、正解は番号（`correct: 1`〜`3`）。
 - 欄の名前：`difficulty`（easy・medium・hard）・`question`・`answer`×3・`correct`・`hint`・`right`（正解の解説）・`wrong`（不正解の解説）。任意で `heroine_hint`・`heroine_right`（ヒロインの言葉）・`reveal`（写真の種明かしの範囲「x y 幅 高さ」）・`reveal_photo`・`reveal_caption`。
 - 解説の出典は、データファイルの `sources` に問題IDで書く（下）。
@@ -307,7 +307,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 クイズの問題を、都市のデータファイルの `quizzes` から、台本の `::: quiz <問題ID>` の欄へ移しました（ゲームが読むクイズは前と同じことを確かめた）。
 
 - **欄の置き場**：クイズの相手の `storyId` が指す knot の中の、前に `-> quiz(n) ->` があった所。ビルドは欄を `-> quiz(n) ->`（その knot の n 番目の欄）に置き換えて Ink にし、行の番号は台本のまま（欄の残りの行は空の行にする）。
-- **クイズの組み立て**：クイズID・観光地・都市・形式は、クイズの相手の登録（`battles/catalog.json` の `quizId`・`landmarkId`・`cityId`・`format`）から。問題は欄から、その出典は旅行編か都市のデータファイルの `sources`（`{ "<問題ID>": [出典…] }`）から。スキーマは `authoring/schemas/quiz-source.schema.json`（前の `quiz.schema.json` はなくした）。
+- **クイズの組み立て**：クイズID・観光地・都市・形式は、クイズの相手の登録（`battles/catalog.json` の `quizId`・`landmarkId`・`cityId`・`format`）から（2026-12-09の段階2c-3aからは、クイズは場面の中の欄だけで、形式は欄の `format:`、推理の資料は場面の項目の `reasoning`。[場面を1つにする](17_ONE_SCENE.md)）。問題は欄から、その出典は旅行編か都市のデータファイルの `sources`（`{ "<問題ID>": [出典…] }`）から。スキーマは `authoring/schemas/quiz-source.schema.json`（前の `quiz.schema.json` はなくした）。
 - **ビルドが止めるもの**：手で書いた `-> quiz(n) ->`、知らない欄（`:::` で始まる行）、欄の名前の誤り・抜け・重なり、`answer:` が3つでない、`correct:` が1〜3でない、クイズの相手のいない knot の欄、出典のない問題、問題のない出典、同じ問題の出典が2か所、欄のないクイズの相手。
 - **前の検査でなくしたもの**：クイズとクイズの相手の観光地・都市の食い違い（同じ登録から作るので食い違わない）。
 - **英語版**：クイズの文の英語は、その台本の英語の表（`en/stories/places/<ファイル名>.json`）に、台詞と同じく日本語と英語の対で書く（前は都市のデータファイルの英語の表）。

@@ -14,7 +14,7 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
     journeys: [{ id: "trip", cities: [{ id: "town" }], initialBudget: 120 }],
     episodes: [
       { id: "ep_a", kind: "episode", cityId: "town", landmarkId: "lm_a", requiredEpisodeIds: [] },
-      { id: "fin", kind: "city_finale", cityId: "town", landmarkId: null, battleId: "bt_fin", requiredEpisodeIds: finale.requiredEpisodeIds ?? [], when: finale.when },
+      { id: "fin", kind: "city_finale", cityId: "town", landmarkId: null, sceneId: "bt_fin", requiredEpisodeIds: finale.requiredEpisodeIds ?? [], when: finale.when },
     ],
     battles: [{ id: "bt_fin", cityId: "town", landmarkId: null, scope: "city_finale" }],
     landmarks: [
@@ -271,7 +271,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     const oldEpilogue = (cityTransition: "manual" | "after_epilogue") => carried(held, {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition }],
       sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })],
-      episodes: [...base.episodes, { id: "fin_old", kind: "city_finale", cityId: "old", landmarkId: null, battleId: "bt_fin_old", requiredEpisodeIds: [] }],
+      episodes: [...base.episodes, { id: "fin_old", kind: "city_finale", cityId: "old", landmarkId: null, sceneId: "bt_fin_old", requiredEpisodeIds: [] }],
       battles: [...base.battles, { id: "bt_fin_old", cityId: "old", landmarkId: null, scope: "city_finale" }],
     });
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(progressionErrors(oldEpilogue(cityTransition)), cityTransition).toEqual([]);

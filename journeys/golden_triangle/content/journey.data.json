@@ -1127,12 +1127,7 @@
           "figureScale": 1.04,
           "variants": []
         }
-      ],
-      "battleCharacters": {
-        "gt_delhi_finale_battle": "gt_aman",
-        "gt_jaipur_finale_battle": "gt_kamla",
-        "gt_agra_finale_battle": "gt_anwar"
-      }
+      ]
     },
     "presentation/ambience.json": {
       "schemaVersion": 1,

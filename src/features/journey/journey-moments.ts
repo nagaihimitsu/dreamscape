@@ -1,4 +1,4 @@
-import { battles, cityContents, dates, encounters, episodes, getAlbumImage, landmarks, presentation, scenes, tourismAssets, type DateDefinition, type EpisodeDefinition } from "../../content";
+import { cityContents, dates, encounters, episodes, getAlbumImage, landmarks, scenes, tourismAssets, type DateDefinition, type EpisodeDefinition } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -37,23 +37,22 @@ const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? city
 
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 
-/** The parts of a visit or a finale that are the episode itself (its guide, observation and battle). */
-const EPISODE_PARTS: readonly string[] = ["guide", "observe", "scene", "battle"];
+/** The parts of a visit or a finale that are the episode itself (its guide, observation and quiz scene; a finale's scene). */
+const EPISODE_PARTS: readonly string[] = ["guide", "observe", "scene"];
 
-/** Whether the occasion has run or started one of its main parts (a visit's guide, observation or quiz scene, a battle). */
+/** Whether the occasion has run or started one of its main parts (a visit's guide, observation or quiz scene, a finale's scene). */
 const mainPartBegun = (occasion: NonNullable<GameState["occasion"]>) =>
   occasion.ran.some((part) => EPISODE_PARTS.includes(part)) || !!occasion.at?.startsWith("main:") || occasion.at === "left:observe";
 
 /**
  * Whether the episode's own part has begun in this state: its occasion (the map's visit or finale) has run or started
- * one of its main parts, or (an episode started without an occasion) its guide, observation, quiz scene or battle is open.
+ * one of its main parts, or (an episode started without an occasion) its guide, observation, quiz scene or finale scene is open.
  */
 function episodeBegun(state: GameState, episode: EpisodeDefinition): boolean {
   const occasion = state.occasion;
   if (occasion?.eventId === episode.id && mainPartBegun(occasion)) return true;
-  const quizSceneId = landmarks.find((item) => item.id === episode.landmarkId)?.sceneId;
-  return (!!episode.battleId && state.activeBattle?.battleId === episode.battleId) ||
-    (!!quizSceneId && state.activeScene?.sceneId === quizSceneId) ||
+  const quizSceneId = episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId;
+  return (!!quizSceneId && state.activeScene?.sceneId === quizSceneId) ||
     (episode.landmarkId !== null && state.activeTourism?.landmarkId === episode.landmarkId);
 }
 
@@ -104,10 +103,10 @@ export function storyTitleCard(game: GameState, id: string): StoryTitleCard | nu
   const episode = episodes.find((item) => item.id === id);
   if (!episode) return null;
   const landmark = landmarks.find((item) => item.id === episode.landmarkId);
-  const battle = battles.find((item) => item.id === episode.battleId);
-  // The photo the episode's first screen shows: the landmark's, or the finale battle's background photo.
-  const assetId = landmark?.imageAssetId ?? (battle ? presentation.backgrounds[battle.backgroundId]?.imageAssetId : undefined);
-  const photo = tourismAssets.find((asset) => asset.id === assetId);
+  // The photo of the episode's place: the landmark's, or (a finale; docs/17 stage 2c-3a) its map event's place's.
+  const placeId = landmark ? undefined : eventPlace(episode.cityId, episode.id);
+  const photo = landmark ? tourismAssets.find((asset) => asset.id === landmark.imageAssetId)
+    : placeId ? getPlacePhoto(episode.cityId, placeId) ?? undefined : undefined;
   return {
     id, titleJa: withNames(episode.titleJa, game), placeJa: landmark?.nameJa ?? cityNameJa(episode.cityId),
     finale: episode.kind === "city_finale", ...(photo ? { photo } : {}),
@@ -147,11 +146,13 @@ function stampedDate(id: string): DateDefinition | undefined {
 }
 
 /** The stamp of a completed episode, a finished date or a done 話 (`id`): its title (the names filled in), stamped with 「完」. */
-export type ChapterStampCard = { id: string; titleJa: string };
+/** `finale`: a city finale's (its city is cleared: city_clear sounds as it lands, in place of the stamp's sound). */
+export type ChapterStampCard = { id: string; titleJa: string; finale?: true };
 
 export function chapterStampOf(game: Pick<GameState, "playerName" | "heroineName">, id: string): ChapterStampCard | null {
-  const titleJa = episodes.find((item) => item.id === id)?.titleJa ?? stampedDate(id)?.titleJa ?? storyScene(id)?.title;
-  return titleJa === undefined ? null : { id, titleJa: withNames(titleJa, game) };
+  const episode = episodes.find((item) => item.id === id);
+  const titleJa = episode?.titleJa ?? stampedDate(id)?.titleJa ?? storyScene(id)?.title;
+  return titleJa === undefined ? null : { id, titleJa: withNames(titleJa, game), ...(episode?.kind === "city_finale" ? { finale: true as const } : {}) };
 }
 
 // ── 前回までのあらすじ ───────────────────────────────────────────────────────────────
@@ -173,15 +174,14 @@ export type RecapPicture = { path: string; altJa: string; captionJa: string; cre
 
 /**
  * The stories an episode's own parts are read from, as the album records a photo's story (album.ts lineOnScreen): its
- * landmark's guide (the observation has no line), its landmark's quiz scene (docs/17 stage 2c-2), a city finale's battle and its epilogue. A date's, an
+ * landmark's guide (the observation has no line), its landmark's quiz scene (docs/17 stage 2c-2), a city finale's scene (2c-3a) and its epilogue. A date's, an
  * encounter's or an inserted scene's story is never one, even at the same place or in the same place file (the Red Fort's
  * file holds both its own battle and Delhi's finale).
  */
 function episodeStoryIds(episode: EpisodeDefinition): string[] {
   const landmark = landmarks.find((item) => item.id === episode.landmarkId);
-  const quiz = scenes.find((scene) => scene.id === landmark?.sceneId);
-  const battle = battles.find((item) => item.id === episode.battleId)?.storyId;
-  return [landmark?.guideStoryId, quiz && (quiz.story.knot ?? quiz.story.storyId), battle, episode.epilogueStoryId].filter((id) => id !== undefined);
+  const quiz = scenes.find((scene) => scene.id === (episode.sceneId ?? landmark?.sceneId));
+  return [landmark?.guideStoryId, quiz && (quiz.story.knot ?? quiz.story.storyId), episode.epilogueStoryId].filter((id) => id !== undefined);
 }
 
 /**

@@ -3,7 +3,6 @@ import { battles, dates, episodes, getCityContent, getCityShop, getTour, landmar
 import { landmarkParts } from "../content/tourism-schemas";
 import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
-import { startVisitBattle } from "./battle";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
 import { beginCityEpilogue, canStartAuthoredEpilogue, epilogueOpening } from "./epilogue";
@@ -66,8 +65,9 @@ function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | und
   const date = dates.find((item) => item.id === eventId);
   // A confession or her answer may begin the relationship: 「交際開始」 follows it when it does (3.9 (c)).
   if (date) return { ...base, kind: "date", landmarkId: null, parts: decidesConfession(date) ? ["date", "ending"] : ["date"] };
-  const battleId = episodes.find((item) => item.id === eventId)?.battleId;
-  return battleId ? { ...base, kind: "battle", landmarkId: null, parts: ["battle"] } : undefined;
+  // A city finale (docs/17 stage 2c-3a): its map event (the finale's ID) opens its scene, with its # at: scene scenes around it.
+  const finale = episodes.find((item) => item.id === eventId && item.kind === "city_finale");
+  return finale?.sceneId ? { ...base, kind: "scene", cityId: state.currentCityId, sceneId: finale.sceneId, landmarkId: null, parts: ["scene"] } : undefined;
 }
 
 /**
@@ -173,7 +173,6 @@ export function occasionMoment(occasion: Occasion): Moment | undefined {
   switch (occasion.kind) {
     case "visit": return undefined;
     case "date": return occasion.eventId ? { kind: "date", dateId: occasion.eventId, placeId: eventPlace(city, occasion.eventId) } : undefined;
-    case "battle": return { kind: "finale", cityId: city, placeId: eventPlace(city, occasion.eventId) };
     case "hotel": return { kind: "hotel", cityId: city, placeId: getCityContent(city).travelSettings.hotelPlaceId };
     case "epilogue": case "depart": case "arrive": return { kind: occasion.kind, cityId: city };
     case "tour": return occasion.tour ? tourMoment(occasion.tour) : undefined;
@@ -209,8 +208,7 @@ function nextIndex(steps: readonly Step[], at: string | null, ran: readonly Occa
 function partScene(occasion: Occasion, part: OccasionPart): SceneEntry | undefined {
   const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   const main: SceneMain | undefined = part === "guide" && landmark ? { guide: landmark.id }
-    : part === "battle" ? { battle: episodes.find((item) => item.id === occasion.eventId)?.battleId ?? "" }
-      : part === "date" && occasion.eventId ? { date: occasion.eventId }
+    : part === "date" && occasion.eventId ? { date: occasion.eventId }
         : part === "epilogue" && occasion.cityId ? { epilogue: occasion.cityId } : undefined;
   return main && mainScene(main);
 }
@@ -229,9 +227,6 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
   else if (part === "observe" && landmark) {
     if (occasion.observeIfWaiting && !nextObservationScene(state)) return undefined;
     started = beginLandmarkObservation(state, landmark.id);
-  } else if (part === "battle") {
-    const battleId = episodes.find((item) => item.id === occasion.eventId)?.battleId;
-    if (battleId) started = startVisitBattle(state, battleId, true);
   } else if (part === "date" && occasion.eventId) started = startDate(state, occasion.eventId, nextRoll, true);
   // A scene without # at: (docs/17 stage 2b), or a visit's landmark scene (stage 2c-2): its head # then: is decided as it starts
   // (beginMomentScene).
@@ -298,8 +293,7 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
     const started = startPart(withOccasion(state, { ...occasion, at: `main:${step.part}`, ran: [...occasion.ran, step.part] }), step.part, nextRoll);
     if (started) return started;
   }
-  // The finale result's 「エピローグへ」: the epilogue follows its moment's end.
-  return occasion.onClose === "epilogue" ? openEpilogue(closeOccasion(state), false, nextRoll) : closeOccasion(state);
+  return closeOccasion(state);
 }
 
 /** The trip's move (stage 4): the place, the arrival time and a ride (a rest's walk home counts none, as before); the visit is recorded on arriving. */
@@ -549,10 +543,12 @@ export function validateOccasionState(state: GameState): void {
   if ((occasion.kind === "shop") !== !!occasion.shop || (occasion.kind === "scene") !== !!occasion.sceneId) fail();
   if (occasion.kind === "scene") {
     // A scene without # at: (docs/17 stage 2b): of this city; opened by its map event (the trip's window is its) or by a then: (no trip).
+    // A city finale's scene (stage 2c-3a): its map event is the finale's.
     const scene = sceneWithoutMoment(occasion.sceneId);
+    const finale = episodes.find((item) => item.id === occasion.eventId && item.kind === "city_finale");
     if (!scene || !sceneRunsIn(scene, state.currentCityId) || occasion.cityId !== state.currentCityId || occasion.landmarkId !== null ||
         own.join() !== "scene" || occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) ||
-        (occasion.eventId !== null ? occasion.eventId !== scene.id : prefix.length > 0)) fail();
+        (occasion.eventId !== null ? occasion.eventId !== scene.id && finale?.sceneId !== scene.id : prefix.length > 0)) fail();
   } else if (occasion.kind === "shop") {
     if (occasion.cityId !== state.currentCityId || getCityShop(state.currentCityId)?.id !== occasion.shop || occasion.eventId !== null ||
         occasion.landmarkId !== null || state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
@@ -576,7 +572,6 @@ export function validateOccasionState(state: GameState): void {
       fail();
   }
   if (occasion.ran.some((part) => !occasion.parts.includes(part)) || new Set(occasion.started).size !== occasion.started.length ||
-      (occasion.onClose && (occasion.kind !== "battle" || !occasion.ran.includes("battle"))) ||
       (occasion.romanceEnding && !occasion.ran.includes("ending")) ||
       // The city-name logo: over a scene of a first arrival's moment, after its logo part.
       (occasion.logo && (occasion.kind !== "arrive" || !occasion.ran.includes("logo") || !state.activeScene || !firstArrival(state)))) fail();
@@ -617,12 +612,6 @@ const hasThen = (scene: SceneEntry | undefined) => !!scene && (!!scene.then || s
  */
 export function openEpilogue(state: GameState, authored: boolean, nextRoll: () => number = secureRomanceRoll): GameState {
   const cityId = state.currentCityId;
-  const finale = state.occasion;
-  // The finale result's 「エピローグへ」 (stage 4): the rest of the finale's moment runs first (after battle, +N); the epilogue opens as it ends.
-  if (!authored && state.activeBattle?.phase === "result" && finale?.kind === "battle" && !finale.then && !finale.onClose) {
-    if (!epilogueOpening(state, cityId)) return state;
-    return advanceOccasion({ ...state, revision: state.revision + 1, activeBattle: null, occasion: { ...finale, onClose: "epilogue" } }, nextRoll);
-  }
   const opening = epilogueOpening(state, cityId, authored);
   if (!opening) return state;
   if (!momentHasScenes({ kind: "epilogue", cityId }) && !hasThen(mainScene({ epilogue: cityId }))) return beginCityEpilogue(opening, cityId);

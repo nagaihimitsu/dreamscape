@@ -359,8 +359,8 @@ function summary(): string {
     const cityIds = journey.cities.map((city) => city.id);
     const events = cityIds.flatMap((cityId) => getCityContent(cityId).travel.events);
     const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
-    // The quizzes: the finales' battles and the landmarks' quiz scenes.
-    const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.battleId).map((episode) => episode.battleId!),
+    // The quizzes: the finales' scenes (docs/17 stage 2c-3a) and the landmarks' quiz scenes.
+    const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId!),
       ...landmarks.filter((landmark) => cityIds.includes(landmark.cityId) && landmark.sceneId).map((landmark) => landmark.sceneId!)];
     const cityEncounters = insertedScenes().filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,

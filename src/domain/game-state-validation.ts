@@ -51,8 +51,8 @@ export function validateTravelState(state: GameState): void {
     const sceneMatches = state.occasion ? state.occasion.eventId === id : (dates.some((item) => item.id === id)
       ? state.activeDate?.dateId === id
       : episode
-        ? state.activeTourism?.landmarkId === episode.landmarkId || (!!episode.battleId && state.activeBattle?.battleId === episode.battleId) ||
-          (!!state.activeScene && state.activeScene.sceneId === landmarks.find((item) => item.id === episode.landmarkId)?.sceneId)
+        ? state.activeTourism?.landmarkId === episode.landmarkId ||
+          (!!state.activeScene && state.activeScene.sceneId === (episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId))
         // A special's map event is its landmark's quiz scene (docs/17 stage 2c-2).
         : state.activeBattle?.battleId === id || state.activeScene?.sceneId === id ||
           landmarks.some((landmark) => landmark.sceneId === id && state.activeTourism?.landmarkId === landmark.id));

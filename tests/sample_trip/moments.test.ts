@@ -81,7 +81,7 @@ describe("the order of a stage-4 moment (4.3)", () => {
     // The date: the stall (place, -1, written first in its file), the painter (-1), the date. The finale: the sweets
     // (-1, places/smp_mihon_city_end sorts before places/smp_mihon_clock_tower), the stall (place), the battle, +1.
     expect(keys({ ...base, kind: "date", eventId: DATE, landmarkId: null, parts: ["date"] })).toEqual(["smp_mihon_bookmark_stall", PAINTER, "main:date"]);
-    expect(keys({ ...base, kind: "battle", eventId: FINALE, landmarkId: null, parts: ["battle"] }))
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: "smp_mihon_finale_battle", eventId: FINALE, landmarkId: null, parts: ["scene"] }))
       .toEqual(["smp_mihon_finale_sweets", "smp_mihon_bookmark_stall", "main:battle", "smp_mihon_after_finale"]);
     // The hotel: the trip home's scenes, the move, before the night, the night, after it (+1, then the last morning +2).
     const trip = { from: "mihon_hotel", to: TOWER, modeId: "rental_bicycle", arrivalMinute: 543 };

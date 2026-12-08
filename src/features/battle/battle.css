@@ -138,17 +138,6 @@
 .battle-result .battle-score { justify-content: center; margin: var(--ds-space-2) 0 0; color: var(--ds-on-dark); }
 .battle-result .battle-score strong { font-size: var(--result-score-size); }
 .battle-result .battle-score > span { color: var(--ds-on-dark-muted); font-size: var(--ds-text-body); font-weight: var(--ds-weight-medium); letter-spacing: var(--ds-tracking-2); }
-/* The milestone as the recap's record: its title, then its lines. */
-.battle-result .episode-clear { width: 100%; margin-top: var(--ds-space-8); padding: 0; border-radius: 0; background: none; text-align: center; }
-.battle-result .episode-clear h2 {
-  margin: 0;
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-large);
-  font-weight: var(--ds-weight-medium);
-  line-height: var(--ds-leading-reading);
-  letter-spacing: var(--ds-tracking-2);
-}
-.battle-result .episode-clear > p { margin: var(--ds-space-2) 0 0; color: var(--ds-on-dark); font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); }
 .battle-result .next-story-battle-note { margin: var(--ds-space-4) 0 0; color: var(--ds-on-dark); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 /* Several ways on: the night screen's panes of glass (night-rest.css .night-screen-actions). */
 .battle-result .battle-result-actions { margin-top: var(--ds-space-6); }
