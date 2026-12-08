@@ -145,8 +145,9 @@ export function hotelInsertBranches(sceneId: string): string[][] {
 
 /**
  * A date whose story reads whether an item is held (`cond("item <id> held")`), opened again without each such item
- * Debug's state holds (the settings' `without`): Debug's cleared city holds every item met on the way (the rain attar
- * bought in Delhi), so the branch for a player who never got it (Akbar's Tomb's sunglasses) is walked and linked too.
+ * Debug's state holds (the settings' `without`): Debug's cleared city holds every item met on the way, so the branch for a
+ * player who never got it is walked and linked too. A state the save check refuses is left out (dateBranches): an item a
+ * done scene gives is held (Delhi's rain attar, so Akbar's Tomb's sunglasses are reached by no state, 2026-12-08).
  */
 function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
   if (settings.scene !== "date") return [];
