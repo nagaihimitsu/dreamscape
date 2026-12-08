@@ -236,7 +236,6 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
   let knot = path.posix.basename(storyId);
   let address = storyId;
   let title: string | undefined;
-  let person: string | undefined;
   let speaker = "narrator";
   let tags = new Map<string, string>();
   // The line's `# reaction:`s by whom they are for (heroine, enemy).
@@ -249,8 +248,9 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
   let menuPrev: PreviousLine | null = null;
   let prev: PreviousLine | null = null;
   const counter = new Map<string, number>();
+  // The name a line's speaker shows as the line before another: an `enemy` is the one who voices it (whoSpeaks).
   const speakerName = (id: string) => id === "heroine" ? "ヒロイン" : id === "player" ? "主人公" : id === "narrator" ? "地の文"
-    : id === "enemy" ? person || input.battles.get(address)?.enemyNameJa || "相手" : input.people.get(id)?.nameJa ?? id;
+    : id === "enemy" ? whoSpeaks(id)?.speakerJa ?? "相手" : input.people.get(id)?.nameJa ?? id;
   // Who voices a line of `id` here, and the name its plate shows; undefined for an `enemy` no one stands for.
   const whoSpeaks = (id: string): Pick<VoiceLine, "voice" | "speakerJa"> | undefined => {
     if (id === "heroine") return { voice: HEROINE_VOICE, speakerJa: "ヒロイン" };
@@ -274,7 +274,6 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
       section = knot;
       address = knot;
       title = input.battles.get(address)?.titleJa;
-      person = undefined;
       speaker = "narrator";
       tags = new Map();
       reactions = new Map();
@@ -294,8 +293,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
       for (const tag of tagsOf(line)) {
         if (tag.key === "speaker") speaker = tag.value;
         else if (tag.key === "title") title = tag.value;
-        else if (tag.key === "person") person = input.people.get(tag.value)?.nameJa ?? tag.value;
-        else {
+        else if (tag.key !== "person") {
           tags.set(tag.key, tag.value);
           if (tag.key === "reaction") reactions.set(tag.value.split(",")[0].trim(), tag.value);
         }
