@@ -1248,6 +1248,22 @@
         "estimation": "game_model",
         "sources": [
           {
+            "publisher": "FOSSGIS e.V.（routing.openstreetmap.de）／地図 © OpenStreetMap contributors（ODbL）",
+            "title": "車の経路計算 routed-car（ティッサの宿の点〜パラトゥパナの案内所）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/81.2892814,6.2770724;81.4015115,6.2798842?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2026-12-08に計算した値。宿の点からパラトゥパナの案内所まで道のり15.9km、25分。"
+          },
+          {
+            "publisher": "Yala Wildlife（サファリ会社）",
+            "title": "Yala Safari Price 2027 for Foreigners",
+            "url": "https://yalawildlife.com/blog/yala-safari-price-2027-foreigners",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "サファリ会社の記事。入園許可を前もって予約すると、朝のゲートの窓口に並ぶ45分を省いて、6:00の開門とともに入れる。ブロック1（ルフナ）はパラトゥパナのゲートから入る。"
+          },
+          {
             "publisher": "Dreamscape ゲーム編集",
             "title": "宿へ戻る時間（ゲーム用の値）",
             "url": "https://yalawildlife.com/safari-packages/yala-full-day-tour-12-hours",

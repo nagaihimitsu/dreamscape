@@ -1,0 +1,2881 @@
+{
+  "schemaVersion": 1,
+  "clues": [
+    {
+      "id": "lk_obs_anuradhapura_sri_maha_bodhi_01",
+      "landmarkId": "anuradhapura_sri_maha_bodhi",
+      "kind": "hotspot",
+      "titleJa": "石を積んだ高い壁",
+      "descriptionJa": "右側に、四角い石を積んだ高い壁が長く続いている。壁の上の段に、境内のいちばん大事な所がある。Wikipedia によると、菩提樹のまわりの今の壁は、18世紀のキャンディ王国の時代に、野生のゾウから木を守るために造られた。",
+      "factId": "lk_fact_anuradhapura_sri_maha_bodhi_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.38,
+        "y": 0.6,
+        "width": 0.62,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sri Maha Bodhi, Anuradhapura.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sri_Maha_Bodhi,_Anuradhapura.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Jaya Sri Maha Bodhi",
+          "url": "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "今の壁は、キールティ・スリー・ラージャシンハ王（在位1747〜1782年）の時代に、野生のゾウから木を守るために造られた。高さ10フィート、厚さ5フィート。写真の壁がその壁のどの部分かは、写真からは決めない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_sri_maha_bodhi_02",
+      "landmarkId": "anuradhapura_sri_maha_bodhi",
+      "kind": "hotspot",
+      "titleJa": "壁の奥の金色の柵",
+      "descriptionJa": "壁の上の段に、金色に光る柵がのぞいている。柵の奥には、旗や建物の屋根も見える。",
+      "factId": "lk_fact_anuradhapura_sri_maha_bodhi_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.49,
+        "y": 0.66,
+        "width": 0.16,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sri Maha Bodhi, Anuradhapura.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sri_Maha_Bodhi,_Anuradhapura.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Jaya Sri Maha Bodhi",
+          "url": "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "何百年もの間に、木のまわりには像・水路・金色の柵・壁が造られてきた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_sri_maha_bodhi_03",
+      "landmarkId": "anuradhapura_sri_maha_bodhi",
+      "kind": "hotspot",
+      "titleJa": "根元の太い木",
+      "descriptionJa": "手前の木は、幹が何本にも分かれて太く、根元が地面に広がっている。壁の外の低い所に立つ木で、壁の上の木とは別の木に見える。",
+      "factId": "lk_fact_anuradhapura_sri_maha_bodhi_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.08,
+        "y": 0.45,
+        "width": 0.24,
+        "height": 0.53
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sri Maha Bodhi, Anuradhapura.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sri_Maha_Bodhi,_Anuradhapura.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Jaya Sri Maha Bodhi",
+          "url": "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "スリー・マハー菩提樹は地面から約6.5mの高い段の上にあり、まわりの4つの低い段に、守るための菩提樹「パリワーラ菩提樹」が植えられている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_ruwanwelisaya_01",
+      "landmarkId": "anuradhapura_ruwanwelisaya",
+      "kind": "hotspot",
+      "titleJa": "象が並ぶ壁",
+      "descriptionJa": "仏塔の土台を囲む壁に、象の頭と前足の像がすき間なく並んでいる。象が塔を背負って守っているように見える。",
+      "factId": "lk_fact_anuradhapura_ruwanwelisaya_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.08,
+        "y": 0.81,
+        "width": 0.7,
+        "height": 0.13
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Ruwanweli Saya 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Saya_1.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_ruwanwelisaya_02",
+      "landmarkId": "anuradhapura_ruwanwelisaya",
+      "kind": "hotspot",
+      "titleJa": "丸い塔の上の四角い台",
+      "descriptionJa": "白い丸い塔の上に四角い台があり、その上に細い尖塔がのっている。尖塔の先は金色。",
+      "factId": "lk_fact_anuradhapura_ruwanwelisaya_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.35,
+        "y": 0.14,
+        "width": 0.14,
+        "height": 0.33
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Ruwanweli Saya 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Saya_1.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ruwanwelisaya",
+          "url": "https://en.wikipedia.org/wiki/Ruwanwelisaya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "19世紀には、塔は草木におおわれていた。1902年に修復の会ができ、1912年にヘンドリック・アップハーミが2,000万ルピーを寄付した。いちばん上に大きな宝石の「冠」をのせる儀式は1940年6月17日に行われ、最後の冠は2019年11月26日にのせられた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_ruwanwelisaya_03",
+      "landmarkId": "anuradhapura_ruwanwelisaya",
+      "kind": "hotspot",
+      "titleJa": "前に立つ小さな塔",
+      "descriptionJa": "大きな塔の前に、同じ形の小さな白い塔が立っている。左右の遠くにも小さな塔が見える。",
+      "factId": "lk_fact_anuradhapura_ruwanwelisaya_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.57,
+        "width": 0.12,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Ruwanweli Saya 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Saya_1.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Anuradhapura",
+          "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ルワンウェリ・サーヤには、境内の四隅に小さな仏塔が4つある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_abhayagiri_01",
+      "landmarkId": "anuradhapura_abhayagiri",
+      "kind": "hotspot",
+      "titleJa": "れんがの塔の上の四角い台",
+      "descriptionJa": "塔はしっくいを塗っておらず、れんがの色のまま。丸い塔の上に四角い台と、先の欠けた尖塔がある。",
+      "factId": "lk_fact_anuradhapura_abhayagiri_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.44,
+        "y": 0.11,
+        "width": 0.15,
+        "height": 0.27
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Abhayagiri Dagoba in Anuradhapura, Sri Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Abhayagiri_Dagoba_in_Anuradhapura,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_abhayagiri_02",
+      "landmarkId": "anuradhapura_abhayagiri",
+      "kind": "hotspot",
+      "titleJa": "並んで立つ石の柱",
+      "descriptionJa": "手前に、四角い石の柱がまばらに立っている。屋根や床は残っておらず、柱だけが立つ。",
+      "factId": "lk_fact_anuradhapura_abhayagiri_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.02,
+        "y": 0.26,
+        "width": 0.3,
+        "height": 0.63
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Abhayagiri Dagoba in Anuradhapura, Sri Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Abhayagiri_Dagoba_in_Anuradhapura,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_abhayagiri_03",
+      "landmarkId": "anuradhapura_abhayagiri",
+      "kind": "hotspot",
+      "titleJa": "白い小さなほこら",
+      "descriptionJa": "塔の前に、白く塗った小さなほこらがある。古いれんがの塔と石の柱の中で、ここだけ新しく白い。",
+      "factId": "lk_fact_anuradhapura_abhayagiri_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.48,
+        "width": 0.1,
+        "height": 0.39
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Abhayagiri Dagoba in Anuradhapura, Sri Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Abhayagiri_Dagoba_in_Anuradhapura,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_mihintale_01",
+      "landmarkId": "anuradhapura_mihintale",
+      "kind": "hotspot",
+      "titleJa": "柱に囲まれた白い小さな塔",
+      "descriptionJa": "左下に、まわりを細い石の柱に囲まれた白い小さな仏塔がある。塔のまわりの広場に、人が小さく見える。",
+      "factId": "lk_fact_anuradhapura_mihintale_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.18,
+        "y": 0.66,
+        "width": 0.18,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Mihintale Rock view.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock_view.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Mihintale",
+          "url": "https://en.wikipedia.org/wiki/Mihintale",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "アンバスタラ仏塔は山頂近くの平らな所にあり、石の柱に囲まれた小さな塔。デーワーナンピヤティッサ王がマヒンダに初めて会った場所に建つと伝わる。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_mihintale_02",
+      "landmarkId": "anuradhapura_mihintale",
+      "kind": "hotspot",
+      "titleJa": "岩の上の白い仏像",
+      "descriptionJa": "右の大きな岩の上に、白い大きな仏像が座っている。像の下の岩に、上へ続く段が見える。",
+      "factId": "lk_fact_anuradhapura_mihintale_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.58,
+        "y": 0.38,
+        "width": 0.14,
+        "height": 0.16
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Mihintale Rock view.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock_view.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Mihintale",
+          "url": "https://en.wikipedia.org/wiki/Mihintale",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "アンバスタラ仏塔の横から、岩を刻んだ段が大きな白い仏像へ続いている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_anuradhapura_mihintale_03",
+      "landmarkId": "anuradhapura_mihintale",
+      "kind": "hotspot",
+      "titleJa": "どこまでも平らな森",
+      "descriptionJa": "遠くまで、平らな森と畑が続いている。高い山はほとんど見えない。",
+      "factId": "lk_fact_anuradhapura_mihintale_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.0,
+        "y": 0.32,
+        "width": 0.55,
+        "height": 0.1
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Mihintale Rock view.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock_view.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Anuradhapura",
+          "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ミヒンタレーの頂上からは、西の森からアヌラーダプラの3つの大きな仏塔が出ているのが見える。辺りは平らで、大きな岩山や小さな山が点々とある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_rock_01",
+      "landmarkId": "sigiriya_rock",
+      "kind": "hotspot",
+      "titleJa": "岩のすその、だいだい色の帯",
+      "descriptionJa": "岩のすその近くに、横に長いだいだい色の帯が見える。まわりの岩肌の色とははっきり違う。Wikipedia によると、岩の中ほどには、もとはよく磨いた白いしっくいを塗ったれんがの壁「鏡の壁」がある。",
+      "factId": "lk_fact_sigiriya_rock_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.24,
+        "y": 0.415,
+        "width": 0.34,
+        "height": 0.075
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "鏡の壁は、れんがを積んでよく磨いた白いしっくいを塗った壁で、もとは王が横を歩くと自分の姿が映るほど光っていた。8〜10世紀に訪れた人が書いた詩でおおわれ、考古学者パラナウィターナが685の詩を読み解いた。写真の帯が鏡の壁かどうかは、写真からは決めない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_rock_02",
+      "landmarkId": "sigiriya_rock",
+      "kind": "hotspot",
+      "titleJa": "平らな岩の上の木々",
+      "descriptionJa": "岩の上は平らで、木が並んで生えている。横から見ると、岩はテーブルのような形をしている。",
+      "factId": "lk_fact_sigiriya_rock_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.21,
+        "y": 0.16,
+        "width": 0.38,
+        "height": 0.07
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "岩の平らな頂上に上の王宮の跡があり、岩を掘った貯水槽がある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_rock_03",
+      "landmarkId": "sigiriya_rock",
+      "kind": "hotspot",
+      "titleJa": "岩へまっすぐ向かう道と、れんがの区画",
+      "descriptionJa": "手前から岩へまっすぐ延びる道の両側に、低いれんがの壁で囲まれた区画が並んでいる。道の上に人が小さく見える。",
+      "factId": "lk_fact_sigiriya_rock_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.7,
+        "width": 0.42,
+        "height": 0.18
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "岩の西側には、左右がそろった形に造られた王家の庭園があり、水をためる仕組みや、地面の上と下の水の通り道がある。その一部は今も働いている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_pidurangala_01",
+      "landmarkId": "sigiriya_pidurangala",
+      "kind": "hotspot",
+      "titleJa": "岩の上の平らな頂上",
+      "descriptionJa": "向かいのシーギリヤ・ロックは上が平らで、木がこんもり茂っている。",
+      "factId": "lk_fact_sigiriya_pidurangala_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.15,
+        "y": 0.355,
+        "width": 0.235,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シーギリヤの岩の平らな頂上に、上の王宮の跡がある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_pidurangala_02",
+      "landmarkId": "sigiriya_pidurangala",
+      "kind": "hotspot",
+      "titleJa": "岩肌の階段の線",
+      "descriptionJa": "岩の左の面に、細い線がジグザグに走っている。岩をよじ登る階段の通り道に見える。",
+      "factId": "lk_fact_sigiriya_pidurangala_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.2,
+        "y": 0.43,
+        "width": 0.1,
+        "height": 0.09
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Sigiriya",
+          "url": "https://en.wikivoyage.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シーギリヤの頂上へは、岩と金属の階段で登る。高い所では、岩の横に取りつけただけの階段もある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_pidurangala_03",
+      "landmarkId": "sigiriya_pidurangala",
+      "kind": "hotspot",
+      "titleJa": "森の向こうの水面と畑",
+      "descriptionJa": "シーギリヤ・ロックの右のすその向こうに、水面がのぞき、その先に開けた緑の平地が広がる。",
+      "factId": "lk_fact_sigiriya_pidurangala_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.4,
+        "y": 0.6,
+        "width": 0.36,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Sigiriya",
+          "url": "https://en.wikipedia.org/wiki/Sigiriya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シーギリヤの南には、人が造った貯水池がある。写真の水面がどの池かは、写真からは決めない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_dambulla_01",
+      "landmarkId": "sigiriya_dambulla",
+      "kind": "hotspot",
+      "titleJa": "白い門の上の飾り",
+      "descriptionJa": "入口の上に、山の形をした白い飾りの壁（破風）がそびえ、まん中に花の模様がある。白い建物は、弓の形のアーチが横に並ぶ。",
+      "factId": "lk_fact_sigiriya_dambulla_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.18,
+        "width": 0.4,
+        "height": 0.24
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Exterior of Dambulla cave temple 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1938年に、アーチの並ぶ柱の列と、破風のある入口が建物に加えられた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_dambulla_02",
+      "landmarkId": "sigiriya_dambulla",
+      "kind": "hotspot",
+      "titleJa": "屋根のように張り出した岩",
+      "descriptionJa": "白い建物の上に、大きな岩が屋根のように張り出している。岩の下の縁は黒っぽく、雨水の跡のような筋がある。",
+      "factId": "lk_fact_sigiriya_dambulla_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.62,
+        "y": 0.15,
+        "width": 0.38,
+        "height": 0.28
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Exterior of Dambulla cave temple 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dambulla cave temple",
+          "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "5つの洞窟は大きく張り出した岩の下にあり、中が乾くように、岩に水切りの線が刻まれている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_dambulla_03",
+      "landmarkId": "sigiriya_dambulla",
+      "kind": "hotspot",
+      "titleJa": "門の両側のライオン",
+      "descriptionJa": "入口の両側の柱に、前足を上げたライオンの浮き彫りがある。",
+      "factId": "lk_fact_sigiriya_dambulla_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.32,
+        "y": 0.64,
+        "width": 0.36,
+        "height": 0.11
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Exterior of Dambulla cave temple 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_polonnaruwa_01",
+      "landmarkId": "sigiriya_polonnaruwa",
+      "kind": "hotspot",
+      "titleJa": "壁の外に立つ石の柱",
+      "descriptionJa": "れんがの円い壁の外側に、上に飾りのついた石の柱が並んで立っている。柱の上には何ものっていない。",
+      "factId": "lk_fact_sigiriya_polonnaruwa_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.68,
+        "y": 0.38,
+        "width": 0.17,
+        "height": 0.17
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Polonnaruwa Vatadage",
+          "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "考古学者パラナウィターナは、石の柱が木の屋根を支えていたと考え、この説が広く受け入れられている（発掘で見つかった釘と瓦もこの説に合う）。屋根はなく、柱にランプや布や仏教の印をつるしたという別の説もある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_polonnaruwa_02",
+      "landmarkId": "sigiriya_polonnaruwa",
+      "kind": "hotspot",
+      "titleJa": "れんがの円い壁",
+      "descriptionJa": "建物のまん中に、れんがを積んだ円い壁がある。壁の内側は写真からは見えない。",
+      "factId": "lk_fact_sigiriya_polonnaruwa_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.25,
+        "y": 0.29,
+        "width": 0.48,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Polonnaruwa Vatadage",
+          "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "上の段はれんがの壁に囲まれ、中に仏塔があり、そのまわりに4体の仏像が4つの入口の方を向いて座っている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_sigiriya_polonnaruwa_03",
+      "landmarkId": "sigiriya_polonnaruwa",
+      "kind": "hotspot",
+      "titleJa": "彫刻の帯と石の柵",
+      "descriptionJa": "下の段のまわりに、細かい彫刻の帯が2段に巻いている。その上に、格子の模様の石の柵が並ぶ。",
+      "factId": "lk_fact_sigiriya_polonnaruwa_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.17,
+        "y": 0.55,
+        "width": 0.65,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Vatadage de Polonnaruwa - Visió general.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Polonnaruwa Vatadage",
+          "url": "https://en.wikipedia.org/wiki/Polonnaruwa_Vatadage",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "建物全体が石の彫刻で飾られている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_temple_of_tooth_01",
+      "landmarkId": "kandy_temple_of_tooth",
+      "kind": "hotspot",
+      "titleJa": "赤い屋根の八角形の建物",
+      "descriptionJa": "白い段の土台の上に、赤い瓦の八角形の屋根をのせた建物が立つ。この八角形の建物（パッティリップワ）は、はじめは王が楽しみに使い、今は寺の図書室になっている。",
+      "factId": "lk_fact_kandy_temple_of_tooth_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.4,
+        "y": 0.32,
+        "width": 0.27,
+        "height": 0.43
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Temple of the Tooth",
+          "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "八角形のパッティリップワと堀は、スリー・ウィクラマ・ラージャシンハ王の時代に加えられた。はじめは王が楽しみのために使い、のちに仏歯にささげられ、今は寺の図書室がある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_temple_of_tooth_02",
+      "landmarkId": "kandy_temple_of_tooth",
+      "kind": "hotspot",
+      "titleJa": "奥の金色の屋根",
+      "descriptionJa": "灰色の屋根の向こうに、小さな金色の屋根がのぞく。仏歯をまつる本堂の上の金の天蓋は、1987年に作られた。",
+      "factId": "lk_fact_kandy_temple_of_tooth_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.35,
+        "y": 0.27,
+        "width": 0.12,
+        "height": 0.11
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Temple of the Tooth",
+          "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "本堂の上の金の天蓋と、寺を囲む金のさくは、1987年に当時の首相プレーマダーサが作らせた。仏歯は宝石をはめた7つの金の入れ物に納められている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_temple_of_tooth_03",
+      "landmarkId": "kandy_temple_of_tooth",
+      "kind": "hotspot",
+      "titleJa": "穴のあいた白い壁",
+      "descriptionJa": "寺の前を、上が波のような形の白い壁が囲み、小さな穴が並んでいる。堀に沿うこの壁は「水の波の壁」と呼ばれ、穴はやし油の灯をともすためのもの。",
+      "factId": "lk_fact_kandy_temple_of_tooth_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.72,
+        "y": 0.65,
+        "width": 0.27,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Temple of the Tooth",
+          "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "堀と湖に沿うれんがの壁は「水の波の壁」と呼ばれ、壁の穴はやし油の灯をともすために作られた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_peradeniya_01",
+      "landmarkId": "kandy_peradeniya",
+      "kind": "hotspot",
+      "titleJa": "傘のような大きな木",
+      "descriptionJa": "広い芝生の真ん中に、低く丸く広がる大きな木がある。公式の案内は、大芝生の真ん中のベンジャミンの木（ジャワイチジク）を「生きた大きな傘」と呼ぶ。",
+      "factId": "lk_fact_kandy_peradeniya_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.07,
+        "y": 0.39,
+        "width": 0.76,
+        "height": 0.49
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ficus_benjamina_A.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Department of National Botanic Gardens（公式）",
+          "title": "Royal Botanic Gardens, Peradeniya",
+          "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "モニュメント通りの近くに大芝生があり、真ん中のジャワイチジク（ベンジャミンの木）が、生きた大きな傘のように芝生をおおう。"
+        },
+        {
+          "publisher": "Wikimedia Commons",
+          "title": "File:Ficus_benjamina_A.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "写真の説明に、ペラデニヤの植物園のとても大きなベンジャミンの木だと書かれている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_peradeniya_02",
+      "landmarkId": "kandy_peradeniya",
+      "kind": "hotspot",
+      "titleJa": "枝の下の細い幹",
+      "descriptionJa": "大きく広がった枝の下に、細い幹のようなものが何本も立ち並び、木の下は日陰の空間になっている。",
+      "factId": "lk_fact_kandy_peradeniya_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.16,
+        "y": 0.79,
+        "width": 0.64,
+        "height": 0.11
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ficus_benjamina_A.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_peradeniya_03",
+      "landmarkId": "kandy_peradeniya",
+      "kind": "hotspot",
+      "titleJa": "奥の山並み",
+      "descriptionJa": "右の奥に、木におおわれた山が横に続いている。植物園は海抜460mの所にあり、まわりを山に囲まれている。",
+      "factId": "lk_fact_kandy_peradeniya_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.76,
+        "y": 0.42,
+        "width": 0.24,
+        "height": 0.11
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ficus_benjamina_A.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Department of National Botanic Gardens（公式）",
+          "title": "Royal Botanic Gardens, Peradeniya",
+          "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "毎日 7:30〜18:00 に開き、券を売るのは 7:30〜17:00。外国人の大人は 3,540 ルピー。1821年にでき、広さ147エーカー、4000種を超える植物がある。キャンディの町の西、約5.5km、海抜460m。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_tea_museum_01",
+      "landmarkId": "kandy_tea_museum",
+      "kind": "hotspot",
+      "titleJa": "窓の多い高い建物",
+      "descriptionJa": "波形の金属板でおおわれた高い建物に、白い枠の窓がいくつも並ぶ。博物館は、1925年に建った紅茶工場の建物をそのまま使っている。",
+      "factId": "lk_fact_kandy_tea_museum_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.79,
+        "y": 0.01,
+        "width": 0.18,
+        "height": 0.69
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ceylon Tea Museum",
+          "url": "https://en.wikipedia.org/wiki/Ceylon_Tea_Museum",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "博物館は1925年に建ったハンタナ紅茶工場の建物を使う。4階建ての工場は10年以上使われていなかったが、紅茶局などが直し、2001年12月1日に博物館として開いた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_tea_museum_02",
+      "landmarkId": "kandy_tea_museum",
+      "kind": "hotspot",
+      "titleJa": "入口のある低い建物",
+      "descriptionJa": "左の低い建物の前に柱の並ぶひさしがあり、ここが入口になっている。",
+      "factId": "lk_fact_kandy_tea_museum_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.04,
+        "y": 0.47,
+        "width": 0.35,
+        "height": 0.36
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_tea_museum_03",
+      "landmarkId": "kandy_tea_museum",
+      "kind": "hotspot",
+      "titleJa": "建物の前の三輪タクシー",
+      "descriptionJa": "入口の前に、三輪タクシー（トゥクトゥク）が一台止まっている。",
+      "factId": "lk_fact_kandy_tea_museum_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.135,
+        "y": 0.77,
+        "width": 0.135,
+        "height": 0.15
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_lake_01",
+      "landmarkId": "kandy_lake",
+      "kind": "hotspot",
+      "titleJa": "水に張り出した白い建物",
+      "descriptionJa": "湖の岸から水の上に張り出した白い建物がある。写真では足場とシートにおおわれている。王妃たちの水浴びの館（ウルパンゲ）で、イギリスの時代に階が足されて図書館になり、今は警察の詰め所。",
+      "factId": "lk_fact_kandy_lake_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.42,
+        "y": 0.49,
+        "width": 0.38,
+        "height": 0.27
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ウルパンゲ（王妃の水浴びの館）は一部が湖の水の中に建つ。王の妃たちが水浴びに使い、イギリスが町を取った後に階を足して図書館にした。今は警察の詰め所。"
+        },
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "Wikimedia Commons の写真の分類に「Queen's Bath, Kandy」があることを確かめた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_lake_02",
+      "landmarkId": "kandy_lake",
+      "kind": "hotspot",
+      "titleJa": "三角の穴が並ぶ白い壁",
+      "descriptionJa": "岸に沿って、上がでこぼこした白い壁が続き、三角の穴が並んでいる。雲の壁（ワラクル・ビャンマ）と呼ばれ、穴は祭りの日に油の灯をともすためのもの。",
+      "factId": "lk_fact_kandy_lake_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.0,
+        "y": 0.67,
+        "width": 0.42,
+        "height": 0.07
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "湖の半分ほどを囲む雲の壁（ワラクル・ビャンマ）の三角の穴は、昔、祭りの日に油の灯をともすのに使われた。壁は仕上がらないまま残っている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_kandy_lake_03",
+      "landmarkId": "kandy_lake",
+      "kind": "hotspot",
+      "titleJa": "湖の向こうの金色の屋根",
+      "descriptionJa": "湖の向こうの建物の間に、金色の屋根が光っている。湖は仏歯寺のすぐ隣に造られた。",
+      "factId": "lk_fact_kandy_lake_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.48,
+        "y": 0.21,
+        "width": 0.22,
+        "height": 0.17
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "仏歯寺の前の田んぼ（ティゴルウェラ）を、スリー・ウィクラマ・ラージャシンハ王が1807年に湖にした。まわりは 3.21km。雲のような形の白い壁はワラクル・ビャンマと呼ばれ、湖の半分ほどを囲むが、王がイギリスに町を取られる前に仕上がらなかった。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_nine_arch_bridge_01",
+      "landmarkId": "ella_nine_arch_bridge",
+      "kind": "hotspot",
+      "titleJa": "並んだアーチ",
+      "descriptionJa": "高い柱の間に、半円のアーチがいくつも並ぶ。左のはしは木に隠れている。橋のアーチは九つで、長さ約91m、高さ約24m。",
+      "factId": "lk_fact_ella_nine_arch_bridge_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.17,
+        "y": 0.2,
+        "width": 0.66,
+        "height": 0.49
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Nine Arch Bridge",
+          "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ナイン・アーチ・ブリッジはエラ駅とデモダラ駅の間にある鉄道の高架橋で、1919年に完成した。長さ約91m（300フィート）、高さ約24m（80フィート）、アーチは9つ。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_nine_arch_bridge_02",
+      "landmarkId": "ella_nine_arch_bridge",
+      "kind": "hotspot",
+      "titleJa": "曲がりながら渡る線路",
+      "descriptionJa": "橋の上の線路は大きく弧を描き、左手前で画面の下へ曲がっていく。橋は、9度の急な曲がりと急な坂に合わせて設計された。",
+      "factId": "lk_fact_ella_nine_arch_bridge_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.01,
+        "y": 0.33,
+        "width": 0.42,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Nine Arch Bridge",
+          "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "橋は、9度の急な曲がりと急な坂に合わせて設計された。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_nine_arch_bridge_03",
+      "landmarkId": "ella_nine_arch_bridge",
+      "kind": "hotspot",
+      "titleJa": "橋の下の畑と小屋",
+      "descriptionJa": "橋のすぐ下の斜面に、うねの並ぶ畑と、トタン屋根の小さな小屋がある。",
+      "factId": "lk_fact_ella_nine_arch_bridge_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.25,
+        "y": 0.63,
+        "width": 0.5,
+        "height": 0.37
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_little_adams_peak_01",
+      "landmarkId": "ella_little_adams_peak",
+      "kind": "hotspot",
+      "titleJa": "頂上の尾根の人影",
+      "descriptionJa": "とがった尾根の上に、小さな人影と木が見える。頂上は細い尾根になっていて、人が並んで景色を見ている。",
+      "factId": "lk_fact_ella_little_adams_peak_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.59,
+        "y": 0.31,
+        "width": 0.26,
+        "height": 0.11
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_little_adams_peak_02",
+      "landmarkId": "ella_little_adams_peak",
+      "kind": "hotspot",
+      "titleJa": "尾根へ続く小道",
+      "descriptionJa": "右の斜面に、尾根へ上る小道が細く見え、何人かが歩いている。",
+      "factId": "lk_fact_ella_little_adams_peak_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.77,
+        "y": 0.34,
+        "width": 0.22,
+        "height": 0.22
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_little_adams_peak_03",
+      "landmarkId": "ella_little_adams_peak",
+      "kind": "hotspot",
+      "titleJa": "谷に広がる家々",
+      "descriptionJa": "左の谷の斜面に、木々の間に家や道が点々と並ぶ。町は海抜1,041mの、雲霧林と茶畑の丘に囲まれた所にある。",
+      "factId": "lk_fact_ella_little_adams_peak_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.18,
+        "y": 0.38,
+        "width": 0.33,
+        "height": 0.17
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ella, Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラはウバ州バドゥッラ県の小さな町で、海抜1,041m。まわりの丘は雲霧林と茶畑におおわれている。「エラ・ギャップ」から南の平野を見わたせる。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_halpewatte_01",
+      "landmarkId": "ella_halpewatte",
+      "kind": "hotspot",
+      "titleJa": "斜面に並ぶ茶の木の列",
+      "descriptionJa": "丘の斜面に、腰の高さほどに刈りそろえた茶の木が、横に何段も列になって並ぶ（参考写真で、工場の茶畑ではない）。工場の見学では、摘みたての葉が紅茶になるまでの道のりを見せる。",
+      "factId": "lk_fact_ella_halpewatte_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.4,
+        "y": 0.24,
+        "width": 0.38,
+        "height": 0.34
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "参考写真。ハルペワッテ紅茶工場の写真は Wikimedia Commons に見つからなかった。この写真の Flickr の位置情報はエラの町の南西（6.8699, 81.0437）で、工場の茶畑ではない。"
+        },
+        {
+          "publisher": "Halpé Tea（公式）",
+          "title": "Uva Halpewatte Tea Factory Tour-Ella",
+          "url": "https://www.halpetea.com/halpeteatour.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラのウバ・ハルペワッテ紅茶工場で、紅茶の作り方を見せるツアーをしている。工場ツアーは1人 3,000 ルピーで、動いている工場の案内、紅茶の飲みくらべ、工場の紅茶の店と喫茶室が入る。ツアーの時間は 8:00〜16:30。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_halpewatte_02",
+      "landmarkId": "ella_halpewatte",
+      "kind": "hotspot",
+      "titleJa": "茶畑の中に立つ細い木",
+      "descriptionJa": "茶の木の列の間に、細い幹の木がところどころに立っている。手前の木の幹には白い小さな札がついている。",
+      "factId": "lk_fact_ella_halpewatte_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.33,
+        "y": 0.24,
+        "width": 0.2,
+        "height": 0.58
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_horton_plains_01",
+      "landmarkId": "ella_horton_plains",
+      "kind": "hotspot",
+      "titleJa": "崖のふちに張り出した岩",
+      "descriptionJa": "右手前の、草とシダにおおわれた崖のふちから、灰色の岩が谷の上に張り出している。ワールズ・エンドは高さ約870mの切り立った崖。",
+      "factId": "lk_fact_ella_horton_plains_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.82,
+        "y": 0.44,
+        "width": 0.14,
+        "height": 0.22
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:World's_End_precipice.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Horton Plains National Park",
+          "url": "https://en.wikipedia.org/wiki/Horton_Plains_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ワールズ・エンドは、約870m切り立った崖。"
+        },
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:World's_End_precipice.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "写真の説明に、ホートン・プレインズ国立公園のワールズ・エンドの崖からの眺めで、中央州とサバラガムワ州の境を見ていると書かれている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_horton_plains_02",
+      "landmarkId": "ella_horton_plains",
+      "kind": "hotspot",
+      "titleJa": "谷の底の家々",
+      "descriptionJa": "はるか下の谷の底に、家の屋根や細い道が小さく見える。晴れた日には、崖から南へ81km先のインド洋まで見えることがある。",
+      "factId": "lk_fact_ella_horton_plains_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.48,
+        "y": 0.61,
+        "width": 0.2,
+        "height": 0.27
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:World's_End_precipice.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "World's End, Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/World's_End,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "晴れた日には、南へ81km先のインド洋が見える。1km離れた所に、高さ約300mの小さな崖「ミニ・ワールズ・エンド」がある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_ella_horton_plains_03",
+      "landmarkId": "ella_horton_plains",
+      "kind": "hotspot",
+      "titleJa": "斜面にかかる白い雲",
+      "descriptionJa": "左の山の斜面の、崖より低い所に白い雲がかかっている。崖は霧に包まれることが多く、霧のために輪の道を歩けるのは 14:00 までと決まっている。",
+      "factId": "lk_fact_ella_horton_plains_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.0,
+        "y": 0.28,
+        "width": 0.33,
+        "height": 0.3
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "File:World's_End_precipice.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Amazing Lanka",
+          "title": "Horton Plains National Park",
+          "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ワールズ・エンドは輪の道の入口から約4km、ベイカーの滝は約3.3km。輪の道は1周約9.4kmで、どちら回りでも歩ける。霧に包まれることが多く、ワールズ・エンドは「昼前から昼過ぎ」に行くのがよいと書く。案内人なしで決まった道を歩ける、スリランカでただ一つの国立公園。バンダーラウェラかヌワラエリヤから車で約1時間半。"
+        },
+        {
+          "publisher": "Sri Lanka View",
+          "title": "Horton Plains National Park World's End, Location, Ticket Price, Information",
+          "url": "https://www.srilankaview.com/horton_plains.htm",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "国立公園は毎日 6:00〜18:00 に開き、パッティポラとオヒヤの入口の券売り場は 6:00〜16:00。ミニ・ワールズ・エンド、ワールズ・エンド、ベイカーの滝へ歩けるのは 6:00〜14:00 だけで、霧で道が分かりにくくなるため。輪の道は約9kmで、3〜3.5時間かかる。道は、トーマス・ファーが建てた宿で今は案内所のファー・インから始まる。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_yala_01",
+      "landmarkId": "tissamaharama_yala",
+      "kind": "hotspot",
+      "titleJa": "赤土の道に並ぶジープ",
+      "descriptionJa": "赤い土の道を、屋根つきのジープが何台も列になって進む。荷台の座席に乗った人が後ろ向きに小さく写る。貸し切りのジープでは、運転手兼ガイドの分の入園許可も一緒に買う。",
+      "factId": "lk_fact_tissamaharama_yala_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.24,
+        "y": 0.5,
+        "width": 0.35,
+        "height": 0.45
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Safari_-_Yala_NP.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Yala Wildlife（サファリ会社）",
+          "title": "Yala National Park Tickets",
+          "url": "https://yalawildlife.com/yala-national-park-tickets",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "貸し切りジープで入るときは、運転手兼ガイドの分の地元の大人1人とジープ1台を、入園許可の計算に必ず入れる。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_yala_02",
+      "landmarkId": "tissamaharama_yala",
+      "kind": "hotspot",
+      "titleJa": "道の両側の茂み",
+      "descriptionJa": "道の両側には、背の低い木と茂みが切れ目なく続き、見通しは道の先にしかきかない。公園には、雨季の森・乾いた森・とげのある木の森・草地・湿地・砂浜など、いろいろな環境がある。",
+      "factId": "lk_fact_tissamaharama_yala_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.62,
+        "y": 0.15,
+        "width": 0.36,
+        "height": 0.55
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Safari_-_Yala_NP.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yala National Park",
+          "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "公園には、湿ったモンスーン林、乾いたモンスーン林、半落葉樹林、とげのある木の森、草地、沼地、海辺の湿地、砂浜など、いろいろな環境がある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_yala_03",
+      "landmarkId": "tissamaharama_yala",
+      "kind": "hotspot",
+      "titleJa": "道ばたの水たまり",
+      "descriptionJa": "道の左の端に、雨水のたまった水たまりが光る。この辺りは乾いた気候で、雨は主に北東のモンスーンの時期に降る。",
+      "factId": "lk_fact_tissamaharama_yala_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.14,
+        "y": 0.74,
+        "width": 0.1,
+        "height": 0.16
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Safari_-_Yala_NP.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Yala National Park",
+          "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "公園は乾いた半乾燥の気候の地域にあり、雨は主に北東モンスーンの時期に降る。年の雨量は500〜775mm。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_dagoba_01",
+      "landmarkId": "tissamaharama_dagoba",
+      "kind": "hotspot",
+      "titleJa": "円すい形の尖塔",
+      "descriptionJa": "丸い本体の上に、白い円すい形の尖塔が立ち、先に小さな飾りがのる。尖塔は1900年に仕上がり、同じ年に先端の飾りが据えられた。飾りにはボヘミアから取り寄せた赤い宝石が入っている。",
+      "factId": "lk_fact_tissamaharama_dagoba_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.44,
+        "y": 0.12,
+        "width": 0.16,
+        "height": 0.27
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Tissamaharama_Dagoba,_0648.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama Raja Maha Vihara",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1900年に仏塔の尖塔（コト・ケレッラ）が仕上がり、同じ年のポソン・ポーヤの日に先端の飾り（チューダ・マーニキャ）が据えられた。飾りには、ボヘミアから取り寄せた赤い宝石が入っている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_dagoba_02",
+      "landmarkId": "tissamaharama_dagoba",
+      "kind": "hotspot",
+      "titleJa": "浮き彫りのある四角い台",
+      "descriptionJa": "丸い本体と尖塔の間に四角い台があり、側面に丸い花のような浮き彫りが並ぶ。この四角い部分（ハタラス・コトゥワ）の修復は1878年に終わり、そこに聖遺物が納められた。",
+      "factId": "lk_fact_tissamaharama_dagoba_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.41,
+        "y": 0.38,
+        "width": 0.22,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Tissamaharama_Dagoba,_0648.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama Raja Maha Vihara",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1858年に始まった修復で、1878年までに仏塔の四角い部分（ハタラス・コトゥワ）の修復が終わり、聖遺物が納められた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_dagoba_03",
+      "landmarkId": "tissamaharama_dagoba",
+      "kind": "hotspot",
+      "titleJa": "白い丸屋根の横の線",
+      "descriptionJa": "大きな半球の本体は白く塗られ、横の線が何本も見える。表面には黒ずんだしみもある。1990年に半球のまわりに縦のひびが入り、鋼のケーブルを周りに巻いて締めた。",
+      "factId": "lk_fact_tissamaharama_dagoba_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.31,
+        "y": 0.45,
+        "width": 0.42,
+        "height": 0.3
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Tissamaharama_Dagoba,_0648.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Tissamaharama Raja Maha Vihara",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama_Raja_Maha_Vihara",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "半球の部分（ガルバヤ）は高さ86フィート。1990年に半球のまわりに縦のひびが何本も入り、考古局などが、亜鉛めっきの鋼のケーブルを周りに巻いてひびが広がるのを防いだ。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kataragama_01",
+      "landmarkId": "tissamaharama_kataragama",
+      "kind": "hotspot",
+      "titleJa": "花飾りの下の扉",
+      "descriptionJa": "お堂の前の軒にオレンジ色の花飾りが並び、柵の奥に黒っぽい扉が見える。本殿には神の像がなく、神の力を表す図（ヤントラ）を幕の奥に置いている。",
+      "factId": "lk_fact_tissamaharama_kataragama_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.43,
+        "y": 0.6,
+        "width": 0.37,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kataragama_Maha_Devale.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kataragama temple",
+          "url": "https://en.wikipedia.org/wiki/Kataragama_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "いちばん大事なお堂マハー・デーワーレにはカタラガマの神の像がなく、神の力を表す図（ヤントラ）を置いている。ヤントラは、ムルガンと2人の妻を描いた幕の奥にある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kataragama_02",
+      "landmarkId": "tissamaharama_kataragama",
+      "kind": "hotspot",
+      "titleJa": "像のない白い壁",
+      "descriptionJa": "お堂の白い壁には赤い花の絵があるだけで、神の像の飾りはない。境内のお堂はほとんどが飾りのない小さな四角い建物で、ほかのヒンドゥー教の寺と違う。",
+      "factId": "lk_fact_tissamaharama_kataragama_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.79,
+        "y": 0.6,
+        "width": 0.15,
+        "height": 0.27
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kataragama_Maha_Devale.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Kataragama temple",
+          "url": "https://en.wikipedia.org/wiki/Kataragama_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "境内のお堂はほとんどが飾りのない小さな四角い建物で、外に神の像の飾りがない。スリランカやインドのほかのヒンドゥー教の寺と違う。人々が元の形に手を加えたがらないので、建てたときのまま残されている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kataragama_03",
+      "landmarkId": "tissamaharama_kataragama",
+      "kind": "hotspot",
+      "titleJa": "真ちゅうの灯明台",
+      "descriptionJa": "お堂の前に、皿をいくつも重ねた細長い真ちゅうの灯明台が立つ。左の手前にも同じ形の灯明台がある。",
+      "factId": "lk_fact_tissamaharama_kataragama_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.86,
+        "y": 0.64,
+        "width": 0.07,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kataragama_Maha_Devale.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真はカタラガマの中心のお堂（奥にガネーシャのお堂）。写真から年代や現在の状態を断定しない。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kirinda_01",
+      "landmarkId": "tissamaharama_kirinda",
+      "kind": "hotspot",
+      "titleJa": "岩の上の白い仏塔",
+      "descriptionJa": "大きな岩のいちばん高い所に、白い仏塔が建ち、まわりを手すりが囲む。言い伝えでは、王女が無事に流れ着いたお礼に建てた塔とされる。",
+      "factId": "lk_fact_tissamaharama_kirinda_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.52,
+        "width": 0.14,
+        "height": 0.29
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kirinda_temple_.Srilanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "岩の上の仏塔は、王女ヴィハーラマハーデーヴィーが無事にこの海岸に着いたお礼に建てたものとされる。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kirinda_02",
+      "landmarkId": "tissamaharama_kirinda",
+      "kind": "hotspot",
+      "titleJa": "なだらかな花崗岩の岩",
+      "descriptionJa": "仏塔の下は、なだらかに盛り上がった茶色い大きな岩で、人が歩いて登っている。境内の岩には1世紀ごろの碑文が2つあり、主な碑文は東を向いた花崗岩の面に刻まれている。",
+      "factId": "lk_fact_tissamaharama_kirinda_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.1,
+        "y": 0.8,
+        "width": 0.55,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kirinda_temple_.Srilanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "寺の今の建物はすべて新しいが、境内の2つの岩の碑文は1世紀のものとされる。主な碑文は、東を向いた花崗岩の面に刻まれている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_tissamaharama_kirinda_03",
+      "landmarkId": "tissamaharama_kirinda",
+      "kind": "hotspot",
+      "titleJa": "岩の向こうの海",
+      "descriptionJa": "右下には丸い岩がいくつも重なり、その向こうの端に、海と白い波打ち際が少し見える。言い伝えでは、王女の舟はキリンダの近くのドーウェラという浜に着いた。",
+      "factId": "lk_fact_tissamaharama_kirinda_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.65,
+        "y": 0.86,
+        "width": 0.35,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Kirinda_temple_.Srilanka.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "AmazingLanka.com",
+          "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
+          "url": "https://amazinglanka.com/wp/kirinda/",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、ケラニヤの王が娘を舟に乗せて海に流し、舟はキリンダの近くのドーウェラという所の浜に着いた。漁師が見つけて、ルフナの王に知らせた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_ramparts_01",
+      "landmarkId": "galle_ramparts",
+      "kind": "hotspot",
+      "titleJa": "城壁の角の時計塔",
+      "descriptionJa": "城壁の角に、石を積んだ四角い時計塔が立ち、上の方に黒い文字盤の時計がある。塔は1883年、町の人々の寄付で、医者アントニス博士をたたえて建てられた。時計は博士に感謝した患者1人の贈り物。",
+      "factId": "lk_fact_galle_ramparts_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.565,
+        "y": 0.05,
+        "width": 0.135,
+        "height": 0.73
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Fort_galle_2017-10-28_(3).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Clock Tower",
+          "url": "https://en.wikipedia.org/wiki/Galle_Clock_Tower",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "時計塔は月の稜堡を見下ろす、昔の衛兵所の跡に建つ。1883年に、ゴールの人々の寄付で、医者 P. D. アントニス博士をたたえて建てられた。時計は、博士に感謝した患者ムダリヤール・サムソン・デ・アブリュー・ラージャパクセ1人の贈り物。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_ramparts_02",
+      "landmarkId": "galle_ramparts",
+      "kind": "hotspot",
+      "titleJa": "陸側の分厚い城壁",
+      "descriptionJa": "左に、石を積んだ分厚い城壁が続き、表面はでこぼこで黒ずんでいる。砦は、最初にポルトガル人が北の陸側だけに城壁と3つの稜堡を築いた。海側は攻められないと考えていた。",
+      "factId": "lk_fact_galle_ramparts_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.0,
+        "y": 0.47,
+        "width": 0.57,
+        "height": 0.42
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Fort_galle_2017-10-28_(3).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ポルトガル人が16世紀に築いた最初の砦は、土の城壁と柵で北の陸側を守り、城壁と3つの稜堡があった。海側は攻められないと考え、ゾワルト稜堡のほかは海側に守りを築かなかった。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_ramparts_03",
+      "landmarkId": "galle_ramparts",
+      "kind": "hotspot",
+      "titleJa": "城壁の外の芝生と海",
+      "descriptionJa": "城壁の外に、壁にはさまれた細長い芝生のくぼみが続き、その先に港の海と対岸の陸が見える。イギリスの時代に、砦の堀は閉じられた。",
+      "factId": "lk_fact_galle_ramparts_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.7,
+        "y": 0.66,
+        "width": 0.19,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Fort_galle_2017-10-28_(3).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons では、この写真は「Galle Clock Tower」と「Moon Bastion, Galle Fort」の分類に入っている。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Galle Fort",
+          "url": "https://en.wikipedia.org/wiki/Galle_Fort",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1796年に砦を手に入れたイギリス人は、堀を閉じ、ユトレヒト稜堡に灯台を建て、月の稜堡と太陽の稜堡の間に門を作るなど、多くの手を加えた。新しい正門は1873年に開いた。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_dutch_church_01",
+      "landmarkId": "galle_dutch_church",
+      "kind": "hotspot",
+      "titleJa": "うず巻きの切妻",
+      "descriptionJa": "正面の上の大きな壁（切妻）は、うず巻きの曲線で縁取られ、真ん中に丸い飾りがある。うず巻きを二重にした飾りは、この教会にしかないとされる。",
+      "factId": "lk_fact_galle_dutch_church_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.19,
+        "y": 0.1,
+        "width": 0.28,
+        "height": 0.4
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Groote Kerk, Galle",
+          "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "教会には、この教会にしかない珍しい二重のうず巻きの飾りがある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_dutch_church_02",
+      "landmarkId": "galle_dutch_church",
+      "kind": "hotspot",
+      "titleJa": "てっぺんの炎の形の飾り",
+      "descriptionJa": "切妻のてっぺんと両肩に、先のとがった飾りが立つ。石の切妻は、炎のような形の飾り3つで仕上げてある。",
+      "factId": "lk_fact_galle_dutch_church_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.295,
+        "y": 0.1,
+        "width": 0.045,
+        "height": 0.1
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Groote Kerk, Galle",
+          "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "石の切妻は、炎のような形の3つの頂の飾りで仕上げてある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_dutch_church_03",
+      "landmarkId": "galle_dutch_church",
+      "kind": "hotspot",
+      "titleJa": "奥のもう一つの切妻",
+      "descriptionJa": "赤い瓦の屋根の奥に、もう一つ白い切妻があり、写真を撮ったときは足場が組まれていた。教会の中には屋根を支える塔がなく、代わりに北と南に大きな切妻を2つつけた。",
+      "factId": "lk_fact_galle_dutch_church_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.57,
+        "y": 0.31,
+        "width": 0.12,
+        "height": 0.15
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Groote Kerk, Galle",
+          "url": "https://en.wikipedia.org/wiki/Groote_Kerk,_Galle",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "教会の中には屋根の重さを受ける中央の塔がなく、その代わりに北と南に大きなオランダ風の切妻を2つつけている。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_maritime_museum_01",
+      "landmarkId": "galle_maritime_museum",
+      "kind": "hotspot",
+      "titleJa": "瓦屋根の小さな玄関",
+      "descriptionJa": "長い建物の真ん中に、赤い瓦の屋根と丸い窓のついた小さな玄関が突き出している。博物館は、砦の旧門の上に建つ1671年のオランダの倉庫の中にある。",
+      "factId": "lk_fact_galle_maritime_museum_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.345,
+        "y": 0.42,
+        "width": 0.19,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Maritime_Museum_Galle.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "National Maritime Museum (Galle)",
+          "url": "https://en.wikipedia.org/wiki/National_Maritime_Museum_(Galle)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "博物館は1992年5月9日に初めて開き、ゴール砦の旧門の上にある1671年のオランダの倉庫の中にある。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_maritime_museum_02",
+      "landmarkId": "galle_maritime_museum",
+      "kind": "hotspot",
+      "titleJa": "右へ長く続く壁と窓",
+      "descriptionJa": "黄土色の壁が右へ長く続き、黒い木の雨戸のついた窓が上下に並ぶ。2004年の津波で建物そのものは残ったが、展示は水につかり、品の多くが失われた。",
+      "factId": "lk_fact_galle_maritime_museum_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.55,
+        "y": 0.3,
+        "width": 0.45,
+        "height": 0.45
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Maritime_Museum_Galle.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "National Maritime Museum (Galle)",
+          "url": "https://en.wikipedia.org/wiki/National_Maritime_Museum_(Galle)",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "2004年12月26日の津波で、博物館の建物は残ったが、となりのユネスコの海洋考古学の部屋は全部こわれ、展示はすべて水につかり、海の考古学の品の多くが失われた。オランダ政府の助けで直し、2010年3月4日に国で最初の国立海洋考古学博物館として開き直した。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_maritime_museum_03",
+      "landmarkId": "galle_maritime_museum",
+      "kind": "hotspot",
+      "titleJa": "3つの言葉の看板",
+      "descriptionJa": "左下の黒い看板に、シンハラ語・タミル語・英語で「海洋博物館 ゴール」と書かれ、下に国立博物館局の名がある。入場券も国立博物館局の料金表で決まっている。",
+      "factId": "lk_fact_galle_maritime_museum_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.02,
+        "y": 0.69,
+        "width": 0.18,
+        "height": 0.18
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Maritime_Museum_Galle.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明では、写真は1671年のオランダの倉庫に入ったゴールの海洋博物館。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "スリランカ国立博物館局（Department of National Museums）",
+          "title": "Ticket Pricing",
+          "url": "https://www.museum.gov.lk/v1/services/ticket-pricing",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "国立博物館局の料金表に、ゴール海洋博物館（Galle Maritime Museum）の入場券の値段がのっている（外国人の大人5ドル）。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_sinharaja_01",
+      "landmarkId": "galle_sinharaja",
+      "kind": "hotspot",
+      "titleJa": "森の奥へ続く土の道",
+      "descriptionJa": "赤茶色の土の小道が、落ち葉の上を森の奥へ続く。森は車では回れず歩いて入り、ヒルが多いので長い服で歩く。",
+      "factId": "lk_fact_galle_sinharaja_01",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.5,
+        "y": 0.54,
+        "width": 0.24,
+        "height": 0.46
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sinharaja_Forest_trail.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikivoyage（英語版）",
+          "title": "Sinharaja Forest Reserve",
+          "url": "https://en.wikivoyage.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（ウィキボヤージュ）では、森は車で回るのに向かず、歩く。ヒルが多いので、長い服とヒルよけの薬を勧める。丈夫な靴と長ズボンで、ヒルとヘビから身を守る。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_sinharaja_02",
+      "landmarkId": "galle_sinharaja",
+      "kind": "hotspot",
+      "titleJa": "まっすぐに伸びる幹",
+      "descriptionJa": "中央に、枝のないまっすぐな幹が高く伸び、上の葉の間から空の光がもれる。保護区の木の6割以上は、スリランカにしかない種類。",
+      "factId": "lk_fact_galle_sinharaja_02",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.495,
+        "y": 0.05,
+        "width": 0.04,
+        "height": 0.48
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sinharaja_Forest_trail.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Sinharaja Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "保護区の木の60%以上は固有種（スリランカにしかない種類）で、多くはめずらしい。"
+        }
+      ]
+    },
+    {
+      "id": "lk_obs_galle_sinharaja_03",
+      "landmarkId": "galle_sinharaja",
+      "kind": "hotspot",
+      "titleJa": "重なって茂るシダと草木",
+      "descriptionJa": "道の右の斜面には、シダや細い葉の草木が重なって茂り、地面がほとんど見えない。シンハラージャは、アジアでいちばん植物の密な雨林とされる。",
+      "factId": "lk_fact_galle_sinharaja_03",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.78,
+        "y": 0.38,
+        "width": 0.21,
+        "height": 0.34
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape photo review / Wikimedia Commons",
+          "title": "Sinharaja_Forest_trail.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。Commons の説明は「No description」だが、写真は「Sinharaja Forest Reserve」の分類に入っている。どの入口のどの道かは分からない。写真から年代や現在の状態を断定しない。"
+        },
+        {
+          "publisher": "Wikipedia（英語版）",
+          "title": "Sinharaja Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "シンハラージャはアジアでいちばん植物の密な雨林とされ、植物の数は1ヘクタールに約24万本と見積もられている。"
+        }
+      ]
+    }
+  ],
+  "images": {
+    "anuradhapura_sri_maha_bodhi": {
+      "path": "assets/tourism/sri_lanka/anuradhapura_sri_maha_bodhi.webp",
+      "sha256": "494c33b82145830bfd5fc1ed9a76118781cd0076cff2f368aa0d9377d8634598"
+    },
+    "anuradhapura_ruwanwelisaya": {
+      "path": "assets/tourism/sri_lanka/anuradhapura_ruwanwelisaya.webp",
+      "sha256": "4f11fec466f6f309a2b715afd1b733134dbabb483f824a3f2cc0a970fd73ed35"
+    },
+    "anuradhapura_abhayagiri": {
+      "path": "assets/tourism/sri_lanka/anuradhapura_abhayagiri.webp",
+      "sha256": "5538e39cab727ecb5e65b430e5121699c0ffe4828addea8e2d0d0a7892410971"
+    },
+    "anuradhapura_mihintale": {
+      "path": "assets/tourism/sri_lanka/anuradhapura_mihintale.webp",
+      "sha256": "261e3f151b93cb651418b371d4dd76f96542f735b3bb733220776fbc1cabca16"
+    },
+    "sigiriya_rock": {
+      "path": "assets/tourism/sri_lanka/sigiriya_rock.webp",
+      "sha256": "47c1cbb778ba09a92d1533525470f7e29f268d833abb03dbdd496873effb2795"
+    },
+    "sigiriya_pidurangala": {
+      "path": "assets/tourism/sri_lanka/sigiriya_pidurangala.webp",
+      "sha256": "4ea838ff362d0ec412a8788fcb6379e01a48f8193b1e66c855c9bbe9062163f1"
+    },
+    "sigiriya_dambulla": {
+      "path": "assets/tourism/sri_lanka/sigiriya_dambulla.webp",
+      "sha256": "d2e84345c5cbc6a854d83a6a2f9b67d823be0468c6bc756354e01726ec79e3b7"
+    },
+    "sigiriya_polonnaruwa": {
+      "path": "assets/tourism/sri_lanka/sigiriya_polonnaruwa.webp",
+      "sha256": "53a96e97f6dbfdb4b2ed40039f5df5f83503c7ac28c7ec811b165af2b3812502"
+    },
+    "kandy_temple_of_tooth": {
+      "path": "assets/tourism/sri_lanka/kandy_temple_of_tooth.webp",
+      "sha256": "03b7488f01c7eeba63c5c19f39d80683b8408dca60aa370c2646687ddb97e25a"
+    },
+    "kandy_peradeniya": {
+      "path": "assets/tourism/sri_lanka/kandy_peradeniya.webp",
+      "sha256": "f92919fff12b2a5c1de9b3f141c4b77e2ab151d4d14c63654eb340b9cfc822de"
+    },
+    "kandy_tea_museum": {
+      "path": "assets/tourism/sri_lanka/kandy_tea_museum.webp",
+      "sha256": "58e7845b85973584f8c7147a613b4064b1553bceead0660c5bd9e0cb26aacccf"
+    },
+    "kandy_lake": {
+      "path": "assets/tourism/sri_lanka/kandy_lake.webp",
+      "sha256": "196652c9c6770c34b7215acc8ae9a0faf44928ed9350ba53e7b0a93829af0526"
+    },
+    "ella_nine_arch_bridge": {
+      "path": "assets/tourism/sri_lanka/ella_nine_arch_bridge.webp",
+      "sha256": "06a79fa248b4274b8eda035acfd1756311d153f4168e686a12e7c97605ad0f14"
+    },
+    "ella_little_adams_peak": {
+      "path": "assets/tourism/sri_lanka/ella_little_adams_peak.webp",
+      "sha256": "7d76c41ae0ff1092123713e2d1bca54990497d377c267bbc09b5420db61b8528"
+    },
+    "ella_halpewatte": {
+      "path": "assets/tourism/sri_lanka/ella_halpewatte.webp",
+      "sha256": "62d7e3299cf1c527b7608aa2c863f043fb47f71e05354d43c046386f550f8d96"
+    },
+    "ella_horton_plains": {
+      "path": "assets/tourism/sri_lanka/ella_horton_plains.webp",
+      "sha256": "593ae5bac78cde5b05e7994cefc2cf5ce01952ad46082d329a1b4ba5d98afcaa"
+    },
+    "tissamaharama_yala": {
+      "path": "assets/tourism/sri_lanka/tissamaharama_yala.webp",
+      "sha256": "8d0543ea96be8045e795380831e10c8b2a586cacfc79fb7aab35ca81e37621ec"
+    },
+    "tissamaharama_dagoba": {
+      "path": "assets/tourism/sri_lanka/tissamaharama_dagoba.webp",
+      "sha256": "d3a7abbf70d631093db35d7cbbc38b2143131792594503e3b213254dbd32d62b"
+    },
+    "tissamaharama_kataragama": {
+      "path": "assets/tourism/sri_lanka/tissamaharama_kataragama.webp",
+      "sha256": "1b1f00675c30ceec04a38e17108473a7321c81fb0d1ee33ee03aeaac70903b10"
+    },
+    "tissamaharama_kirinda": {
+      "path": "assets/tourism/sri_lanka/tissamaharama_kirinda.webp",
+      "sha256": "8b96487bd4d6a93d3a6ad101823dd703fa6a433780e6003674625a8881d50e05"
+    },
+    "galle_ramparts": {
+      "path": "assets/tourism/sri_lanka/galle_ramparts.webp",
+      "sha256": "984281ead222276423ea9126f9de840e741a9898b216bfeaaf51a40a1d17c735"
+    },
+    "galle_dutch_church": {
+      "path": "assets/tourism/sri_lanka/galle_dutch_church.webp",
+      "sha256": "0389d8c40357255febb2ae19fc15714e896d7e8e89451b4040a2bf6cbfe46073"
+    },
+    "galle_maritime_museum": {
+      "path": "assets/tourism/sri_lanka/galle_maritime_museum.webp",
+      "sha256": "8c537fb48b7ca897b51357aeb1546d60d39907ae2213c2a1ebba2ebf0bc493b5"
+    },
+    "galle_sinharaja": {
+      "path": "assets/tourism/sri_lanka/galle_sinharaja.webp",
+      "sha256": "f0f23368f6f4ab8e821fdd5c5bfd8a389b8aead235292f51ea2e235c8d3c92f3"
+    }
+  },
+  "provenance": {
+    "lk_obs_anuradhapura_sri_maha_bodhi_01": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_sri_maha_bodhi_01",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右下の、四角い石が横に並ぶ壁の面と、その上の縁。"
+    },
+    "lk_obs_anuradhapura_sri_maha_bodhi_02": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_sri_maha_bodhi_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "壁の左の端の上に見える、金色の縦の棒が並ぶ柵。"
+    },
+    "lk_obs_anuradhapura_sri_maha_bodhi_03": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_sri_maha_bodhi_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左下の、太い幹と根元。人の背丈と比べて太さが分かる。"
+    },
+    "lk_obs_anuradhapura_ruwanwelisaya_01": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_ruwanwelisaya_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "下の、灰色の象の像が横一列に並ぶ白い壁。"
+    },
+    "lk_obs_anuradhapura_ruwanwelisaya_02": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_ruwanwelisaya_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "丸い塔の上の、四角い白い台と細い尖塔。"
+    },
+    "lk_obs_anuradhapura_ruwanwelisaya_03": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_ruwanwelisaya_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央の大きな塔の手前の、小さな白い塔。四隅の塔かどうかは、写真の向きからは決めない。"
+    },
+    "lk_obs_anuradhapura_abhayagiri_01": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_abhayagiri_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央上の、れんがの四角い台と、その上の尖塔。"
+    },
+    "lk_obs_anuradhapura_abhayagiri_02": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_abhayagiri_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左側の、高さのそろわない灰色の石の柱の列。"
+    },
+    "lk_obs_anuradhapura_abhayagiri_03": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_abhayagiri_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左寄りの、白いほこら（小さな塔の形の屋根）。"
+    },
+    "lk_obs_anuradhapura_mihintale_01": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_mihintale_01",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左下の、柱の輪の中の白い塔。写真の説明から、山の上からアンバスタラの辺りを見たものと考えた。"
+    },
+    "lk_obs_anuradhapura_mihintale_02": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_mihintale_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右寄りの、岩の上の白い座像と、その下の段。"
+    },
+    "lk_obs_anuradhapura_mihintale_03": {
+      "cityId": "anuradhapura",
+      "sourceFactId": "lk_fact_anuradhapura_mihintale_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの、地平線まで続く緑の平地。この写真の向きに大塔が写っているかは、写真からは決めない。"
+    },
+    "lk_obs_sigiriya_rock_01": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_rock_01",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "岩の左下から中ほどへ続く、だいだい色の横の帯。"
+    },
+    "lk_obs_sigiriya_rock_02": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_rock_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "岩のいちばん上の、木が並ぶ平らな縁。"
+    },
+    "lk_obs_sigiriya_rock_03": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_rock_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の下半分の、まっすぐな道と、その両側の低いれんがの壁。写真の説明に向きは書かれていないが、庭園の中から岩を見たものと考えた。"
+    },
+    "lk_obs_sigiriya_pidurangala_01": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_pidurangala_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "岩のいちばん上の、木の茂った平らな部分。"
+    },
+    "lk_obs_sigiriya_pidurangala_02": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_pidurangala_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "岩の左上の面の、明るい細い線。線が階段かどうかは、写真の大きさでは確かめきれない。"
+    },
+    "lk_obs_sigiriya_pidurangala_03": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_pidurangala_03",
+      "reliability": "low",
+      "needsFurtherResearch": false,
+      "visualEvidence": "岩の右下の、白っぽく光る水面と、その右の明るい緑の平地。"
+    },
+    "lk_obs_sigiriya_dambulla_01": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_dambulla_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央の、白い門の上の山形の壁と、その上の小さな塔。"
+    },
+    "lk_obs_sigiriya_dambulla_02": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_dambulla_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右上の、建物の上に張り出した岩の下の面。水切りの線そのものは、写真からは見分けない。"
+    },
+    "lk_obs_sigiriya_dambulla_03": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_dambulla_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "入口の左右の白い柱の、四角い枠の中の動物の浮き彫り。"
+    },
+    "lk_obs_sigiriya_polonnaruwa_01": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_polonnaruwa_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右側の、上に丸い飾りのある細い石の柱の並び。"
+    },
+    "lk_obs_sigiriya_polonnaruwa_02": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_polonnaruwa_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央上の、赤茶色のれんがの円い壁。"
+    },
+    "lk_obs_sigiriya_polonnaruwa_03": {
+      "cityId": "sigiriya",
+      "sourceFactId": "lk_fact_sigiriya_polonnaruwa_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中ほどの、横に長い彫刻の帯と、その上の格子の石の柵。"
+    },
+    "lk_obs_kandy_temple_of_tooth_01": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_temple_of_tooth_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの、赤い瓦の屋根と柱の並ぶ上の階、白い段の土台。"
+    },
+    "lk_obs_kandy_temple_of_tooth_02": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_temple_of_tooth_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "八角形の建物の左上、灰色の大きな屋根の上に見える金色のとがった屋根。"
+    },
+    "lk_obs_kandy_temple_of_tooth_03": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_temple_of_tooth_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右の、旗のさおの前後に続く白い壁の、波の形の上の部分と並んだ穴。"
+    },
+    "lk_obs_kandy_peradeniya_01": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_peradeniya_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどから下の、丸い形に広がる濃い緑の木のかたまり。"
+    },
+    "lk_obs_kandy_peradeniya_02": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_peradeniya_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "木のかたまりの下のふちに、縦に並ぶ細い幹と、その奥の暗い日陰。"
+    },
+    "lk_obs_kandy_peradeniya_03": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_peradeniya_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右の、空と木々の間に見える青っぽい山の線。"
+    },
+    "lk_obs_kandy_tea_museum_01": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_tea_museum_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右の、とがった屋根の塔のような部分と、上下に並ぶ窓。"
+    },
+    "lk_obs_kandy_tea_museum_02": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_tea_museum_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左の、丸い窓のある三角の屋根と、その下のひさし・赤い戸。"
+    },
+    "lk_obs_kandy_tea_museum_03": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_tea_museum_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "入口の前の植え込みの間に見える、黒い屋根の三輪の車。"
+    },
+    "lk_obs_kandy_lake_01": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_lake_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの、灰色の屋根と足場におおわれた白い建物。"
+    },
+    "lk_obs_kandy_lake_02": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_lake_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左の、水ぎわを横に走る白い壁と、その上の三角の形。"
+    },
+    "lk_obs_kandy_lake_03": {
+      "cityId": "kandy",
+      "sourceFactId": "lk_fact_kandy_lake_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の上の中ほどの、黄色い柱に支えられた金色の屋根。"
+    },
+    "lk_obs_ella_nine_arch_bridge_01": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_nine_arch_bridge_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの、黒っぽい柱と明るい色のアーチの内側が交互に並ぶ所。"
+    },
+    "lk_obs_ella_nine_arch_bridge_02": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_nine_arch_bridge_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左の、橋の上を曲がって走る2本のレールと、左下へ続く線路。"
+    },
+    "lk_obs_ella_nine_arch_bridge_03": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_nine_arch_bridge_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の下の中ほどの、茶色いうねの並ぶ斜面と、その左上の灰色の屋根の小屋。"
+    },
+    "lk_obs_ella_little_adams_peak_01": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_little_adams_peak_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右上の、尾根のいちばん高い所の小さな人の形と、丸い木。"
+    },
+    "lk_obs_ella_little_adams_peak_02": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_little_adams_peak_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右の、草の斜面を斜めに通る白っぽい筋と、その上の小さな人の形。"
+    },
+    "lk_obs_ella_little_adams_peak_03": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_little_adams_peak_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左の中ほどの、緑の斜面に散らばる白い屋根と道。"
+    },
+    "lk_obs_ella_halpewatte_01": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_halpewatte_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの、横に波打つ濃い緑の帯がいくつも重なる所。"
+    },
+    "lk_obs_ella_halpewatte_02": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_halpewatte_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの左寄りの、上から下へのびる細い灰色の幹と、下のほうの白い札。"
+    },
+    "lk_obs_ella_horton_plains_01": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_horton_plains_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右の、緑の草の下に見える四角っぽい灰色の岩。"
+    },
+    "lk_obs_ella_horton_plains_02": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_horton_plains_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中ほどの下の、緑の谷底に散らばる白い屋根と、曲がった細い道。"
+    },
+    "lk_obs_ella_horton_plains_03": {
+      "cityId": "ella",
+      "sourceFactId": "lk_fact_ella_horton_plains_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左の、緑の山肌の前に浮かぶ白いかたまり。"
+    },
+    "lk_obs_tissamaharama_yala_01": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_yala_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "手前の大きなジープから奥のジープまで、道の上に並ぶ車の列。"
+    },
+    "lk_obs_tissamaharama_yala_02": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_yala_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の右半分の、道の右側に茂る木々。"
+    },
+    "lk_obs_tissamaharama_yala_03": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_yala_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左下の道の端の、空を映して白く光る水面。"
+    },
+    "lk_obs_tissamaharama_dagoba_01": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_dagoba_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "塔のいちばん上の、白い円すい形の部分と先の飾り。"
+    },
+    "lk_obs_tissamaharama_dagoba_02": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_dagoba_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "尖塔の下の、浮き彫りの模様が並ぶ四角い段。"
+    },
+    "lk_obs_tissamaharama_dagoba_03": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_dagoba_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "木々の上に見える半球の白い面と、そこを横に走る細い線。線がケーブルかどうかは写真からは断定しない。"
+    },
+    "lk_obs_tissamaharama_kataragama_01": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kataragama_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央のお堂の、花飾りの下の柵と黒い扉。"
+    },
+    "lk_obs_tissamaharama_kataragama_02": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kataragama_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "お堂の右側の白い壁と、そこに描かれた赤い花。"
+    },
+    "lk_obs_tissamaharama_kataragama_03": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kataragama_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右の黄色い柱の前に立つ、金色の灯明台。"
+    },
+    "lk_obs_tissamaharama_kirinda_01": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kirinda_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の左寄りの、岩の上の白い仏塔と細い尖塔。"
+    },
+    "lk_obs_tissamaharama_kirinda_02": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kirinda_02",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "仏塔の下の、茶色い岩の盛り上がり。写真では碑文そのものは見えない。"
+    },
+    "lk_obs_tissamaharama_kirinda_03": {
+      "cityId": "tissamaharama",
+      "sourceFactId": "lk_fact_tissamaharama_kirinda_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右下の重なった丸い岩と、右端に細く見える青い海と白い浜。"
+    },
+    "lk_obs_galle_ramparts_01": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_ramparts_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右寄りの、石積みの四角い塔と黒い文字盤。"
+    },
+    "lk_obs_galle_ramparts_02": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_ramparts_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左半分の、石積みの高い壁の面。"
+    },
+    "lk_obs_galle_ramparts_03": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_ramparts_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右の中ほどの、緑の細長いくぼみと、その先の青い海。くぼみが昔の堀かどうかは写真からは断定しない。"
+    },
+    "lk_obs_galle_dutch_church_01": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_dutch_church_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左寄りの、正面の白い切妻とそのうず巻き。"
+    },
+    "lk_obs_galle_dutch_church_02": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_dutch_church_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "正面の切妻のいちばん上の飾り。両肩にも同じ形の飾りが見える。"
+    },
+    "lk_obs_galle_dutch_church_03": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_dutch_church_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "屋根の奥の、足場に囲まれた白い切妻。どちらが北か南かは写真からは断定しない。"
+    },
+    "lk_obs_galle_maritime_museum_01": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_maritime_museum_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "建物の左寄りの、瓦屋根と丸窓の玄関とアーチの入口。"
+    },
+    "lk_obs_galle_maritime_museum_02": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_maritime_museum_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右半分の、遠くへ続く壁と並んだ黒い雨戸。"
+    },
+    "lk_obs_galle_maritime_museum_03": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_maritime_museum_03",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "左下の黒い看板の、英語の「MARITIME MUSEUM GALLE」と「Department of National Museums」の文字。"
+    },
+    "lk_obs_galle_sinharaja_01": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_sinharaja_01",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "中央から下の、落ち葉の積もった赤土の道。"
+    },
+    "lk_obs_galle_sinharaja_02": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_sinharaja_02",
+      "reliability": "high",
+      "needsFurtherResearch": false,
+      "visualEvidence": "写真の中央の、明るい空に向かって伸びる細い幹。木の種類は写真からは分からない。"
+    },
+    "lk_obs_galle_sinharaja_03": {
+      "cityId": "galle",
+      "sourceFactId": "lk_fact_galle_sinharaja_03",
+      "reliability": "medium",
+      "needsFurtherResearch": false,
+      "visualEvidence": "右の斜面の、シダの葉の茂り。"
+    }
+  }
+}

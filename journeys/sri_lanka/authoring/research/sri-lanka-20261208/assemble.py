@@ -27,7 +27,7 @@ CHECKED = "2026-12-08"
 CITIES = ["anuradhapura", "sigiriya", "kandy", "ella", "tissamaharama", "galle"]
 
 # 開始の旅行予算（ルピー）。balance:report で数えて決めた値（drafts/README.md の「予算」）。
-INITIAL_BUDGET = 260000
+INITIAL_BUDGET = 600000
 
 # 街歩きの背景にする写真（都市ごとに本筋の地点1つ）。
 BACKDROP = {
@@ -96,7 +96,7 @@ TUK_MODEL = {
     "publisher": MODEL_PUBLISHER, "title": "トゥクトゥク（三輪タクシー）の時間と料金（ゲーム用の推定）",
     "url": "https://english.newsfirst.lk/2026/3/23/first-kilometer-fare-for-three-wheelers-raised-to-rs-110", "checkedAt": CHECKED,
     "claimType": "hypothesis",
-    "claimJa": "料金は、FOSSGIS の車の経路計算の道のりに、2026年3月の西部州の改定運賃（最初の1km Rs 110、その後1kmごとに Rs 90）を当て、Rs 10 単位で切り上げた1台（2人）分のゲーム用の値。ほかの州の運賃、外国人に高く言う値段、交渉は考えていない。時間は、車を探して値段を決める5分（仮定）に、道のり10kmまでを時速20km、10kmを超える部分を時速35km（どちらも仮定）で走る時間を足し、5分単位で切り上げた値。道のりが1km未満の組には置かない。",
+    "claimJa": "料金は、FOSSGIS の車の経路計算の道のりに、2026年3月の西部州の改定運賃（最初の1km Rs 110、その後1kmごとに Rs 90）を当て、Rs 10 単位で切り上げた1台（2人）分のゲーム用の値。ほかの州の運賃、外国人に高く言う値段、交渉は考えていない。時間は、車を探して値段を決める5分（仮定）に、道のり10kmまでを時速20km、10kmを超える部分を時速35km（どちらも仮定）で走る時間と、両端の地点の点から車の道までを歩く時間（分速75m）を足し、5分単位で切り上げた値。道のりが1km未満の組には置かない。",
 }
 BIKE_MODEL = {
     "publisher": MODEL_PUBLISHER, "title": "貸し自転車の時間（ゲーム用の推定）",
@@ -132,10 +132,10 @@ def tuk_fare(meters):
     return ceil_to(110 + 90 * max(0.0, km - 1), 10)
 
 
-def tuk_minutes(meters):
+def tuk_minutes(meters, snap_meters):
     km = meters / 1000
     drive = min(km, 10) / 20 * 60 + max(0.0, km - 10) / 35 * 60
-    return ceil_to(5 + drive, 5)
+    return ceil_to(5 + drive + snap_meters / WALK_M_PER_MIN, 5)
 
 
 def coordinate_source(place):
@@ -228,7 +228,7 @@ class City:
                                                    base + [self.ref("fossgis_car", car_src), self.ref("tuk_model", TUK_MODEL)]))
                 else:
                     refs = base + [self.ref("newsfirst_fare", NEWSFIRST_FARE), self.ref("fossgis_car", car_src), self.ref("tuk_model", TUK_MODEL)]
-                    routes.append({"fromPlaceId": a, "toPlaceId": b, "mode": "tuk_tuk", "minutes": tuk_minutes(car_m), "cost": tuk_fare(car_m),
+                    routes.append({"fromPlaceId": a, "toPlaceId": b, "mode": "tuk_tuk", "minutes": tuk_minutes(car_m, car["snapMeters"][i] + car["snapMeters"][j]), "cost": tuk_fare(car_m),
                                    "estimation": "game_model", "sources": sources_of(refs)})
                     decisions.append(self.decision(a, b, "tuk_tuk", "available",
                                                    f"町のどこでも拾える乗り物。車の道のり約{car_m / 1000:.1f}km。時間と料金はゲーム用の推定（メーターの運賃の式）。", refs))

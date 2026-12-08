@@ -1292,6 +1292,30 @@
         "estimation": "game_model",
         "sources": [
           {
+            "publisher": "Civitatis（ツアー予約サイト）",
+            "title": "Sinharaja Forest Reserve Private Day Trip from Galle",
+            "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "ゴールの宿まで迎えに来て、シンハラージャ森林保護区まで車で2時間半。全部で10時間のツアー。"
+          },
+          {
+            "publisher": "Lanka Tour Experts（ツアー会社）",
+            "title": "Sinharaja Day Tour for Nature Lovers Starting from Galle",
+            "url": "https://lankatourexperts.com/tours/sinharaja-day-tour-starting-galle",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "朝6時にゴールで迎え、9時ごろ森の入口に着く。森の中を5〜6時間歩く。"
+          },
+          {
+            "publisher": "FOSSGIS e.V.（routing.openstreetmap.de）／地図 © OpenStreetMap contributors（ODbL）",
+            "title": "車の経路計算 routed-car（ゴールの宿の点〜メデリピティヤのバス停）",
+            "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/80.2188997,6.0257467;80.4990171,6.3474118?overview=false",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "2026-12-08に計算した値。道のり91.8km、106分。山道の遅れや休みは入っていない。"
+          },
+          {
             "publisher": "Dreamscape ゲーム編集",
             "title": "宿へ戻る時間（ゲーム用の値）",
             "url": "https://civitatis.com/en/galle/sinharaja-reserve-day-trip",
