@@ -1,5 +1,6 @@
 import { battles, dates, effects, episodes, getCityContent, scenes, storyState } from "../content";
 import { taggedDateScene } from "./reservations";
+import { storyScene } from "./moments";
 import { validateStorySnapshot } from "../story/runtime";
 import { decidesConfession } from "../content/schemas";
 import { activeDateStoryId, completedDateCount, dateBelongsToCity } from "./date-rules";
@@ -66,7 +67,8 @@ export function validateGameHistory(state: GameState): void {
   ]);
   if (
     state.playedDateIds.some((id) => !dates.some((date) => date.id === id)) ||
-    (state.recapDateId !== undefined && !state.playedDateIds.includes(state.recapDateId)) ||
+    (state.recapId !== undefined && !state.playedDateIds.includes(state.recapId) &&
+      !(storyScene(state.recapId) && state.doneSceneIds.includes(state.recapId))) ||
     state.memories.some((id) => !knownMemories.has(id)) ||
     state.unlockedEventIds.some(
       (id) => !dates.some((date) => date.id === id && date.kind !== "normal"),

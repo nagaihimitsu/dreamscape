@@ -234,8 +234,8 @@ function recordEpisodes(state: GameState): GameState {
   }
   if (completedEpisodeIds.length === state.completedEpisodeIds.length && completedCityIds.length === state.completedCityIds.length)
     return state;
-  // A new episode is the latest thing finished: 前回までのあらすじ no longer follows a date before it (recapDateId).
-  const { recapDateId: _recapDate, ...rest } = state;
+  // A new episode is the latest thing finished: 前回までのあらすじ no longer follows a date or a 話 before it (recapId).
+  const { recapId: _recap, ...rest } = state;
   // Each episode completed now is timed for 旅の記録 (lived-times.ts).
   return withLivedTimes({ ...(completedEpisodeIds.length > state.completedEpisodeIds.length ? rest : state), completedEpisodeIds, completedCityIds },
   completedEpisodeIds.slice(state.completedEpisodeIds.length));

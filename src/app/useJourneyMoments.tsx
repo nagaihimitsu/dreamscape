@@ -3,7 +3,8 @@ import { focusSceneHeading } from "../components/scene-focus";
 import type { GameState } from "../domain/game";
 import { ChapterStamp, EndRollDialog, EpisodeTitle, PackingScene, ResumeRecapCard } from "../features/journey/JourneyMoments";
 import {
-  chapterStampOf, completedDateId, completedEpisodeId, endRollOf, episodeTitleCard, journeyEnded, openingEpisodeId, packingOf, resumeRecap, type Packing,
+  chapterStampOf, completedDateId, completedEpisodeId, completedStorySceneId, endRollOf, journeyEnded, openingStoryId, packingOf, resumeRecap,
+  storyTitleCard, type Packing,
 } from "../features/journey/journey-moments";
 import { journeyNumbers } from "../features/journey/journey-numbers";
 
@@ -62,12 +63,12 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
 
   /** A saved change (previous → next): the moments it starts. */
   function committed(previous: GameState, next: GameState) {
-    const opening = openingEpisodeId(previous, next);
+    const opening = openingStoryId(previous, next);
     if (opening) setTitleId(opening);
     const packed = packingOf(previous, next);
     if (packed) setPacking(packed);
     if (journeyEnded(previous, next)) setEndRoll(true);
-    const completed = completedEpisodeId(previous, next) ?? completedDateId(previous, next);
+    const completed = completedEpisodeId(previous, next) ?? completedDateId(previous, next) ?? completedStorySceneId(previous, next);
     if (completed) {
       stampStarted.current = false;
       setStampId(completed);
@@ -92,7 +93,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
     // The dialog's opener (the epilogue's last line) is gone: a lost focus goes to the screen's heading.
     window.requestAnimationFrame(() => focusSceneHeading(document.getElementById("main")));
   }
-  const titleCard = titleId && game ? episodeTitleCard(game, titleId) : null;
+  const titleCard = titleId && game ? storyTitleCard(game, titleId) : null;
   const titleWaits = !!titleCard && (effectPlaying || !!packing);
   const endRollShown = !!roll && !effectPlaying && !packing;
   const stamp = stampId && game ? chapterStampOf(game, stampId) : null;
@@ -119,7 +120,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
     /** The title card (or its waiting mark), the stamp and the credit roll, after the screens. */
     overlays: <>
       {titleCard && (titleWaits ? <span hidden data-obstructs-dialogue="" />
-        : <EpisodeTitle key={titleCard.episodeId} card={titleCard} reduceMotion={reduceMotion} onEnd={() => setTitleId(null)} />)}
+        : <EpisodeTitle key={titleCard.id} card={titleCard} reduceMotion={reduceMotion} onEnd={() => setTitleId(null)} />)}
       {stamp && stampShown && <ChapterStamp key={stamp.id} stamp={stamp} reduceMotion={reduceMotion}
         onStart={() => { stampStarted.current = true; }} onEnd={endStamp} />}
       {roll && endRollShown && <EndRollDialog roll={roll} numbers={numbers} reduceMotion={reduceMotion} onClose={closeEndRoll} />}

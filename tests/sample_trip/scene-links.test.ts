@@ -1,6 +1,7 @@
 // Scenes the map and a # then: <scene> start (docs/17 stage 2b): the sample's 「広場のひと回り」 (smp_mihon_square_walk), a map
 // event of its ID; its # on_done: count read by cond("count … >= 2"); its choice's # then: smp_mihon_square_bell and the scene
-// after it (# at: scene). And the city-clear tag's effect and the save's check of it. Every step goes through the save's checks.
+// after it (# at: scene). And the city-clear tag's effect and the save's check of it; the 話's title card, 「完」 and recap (2b-2).
+// Every step goes through the save's checks.
 import { beforeAll, describe, expect, it } from "vitest";
 import { getJourney } from "../../src/content/journeys";
 import { parseConditionText } from "../../src/content/condition-text";
@@ -10,6 +11,8 @@ import { applyDoneEffects } from "../../src/domain/scene-effects";
 import { meets } from "../../src/domain/conditions";
 import { validateGameState, type GameState } from "../../src/domain/game";
 import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent } from "../../src/domain/travel-game";
+import { storyScene } from "../../src/domain/moments";
+import { chapterStampOf, completedStorySceneId, openingStoryId, resumeRecap, storyTitleCard } from "../../src/features/journey/journey-moments";
 
 const WALK = "smp_mihon_square_walk";
 const BELL = "smp_mihon_square_bell";
@@ -97,5 +100,34 @@ describe("the count condition and the city-clear tag (docs/17 stage 2b)", () => 
     expect(cleared.completedCityIds).toContain("mihon");
     expect(cleared.counts).toEqual({ walks: 2 });
     expect(() => validateGameState(JSON.parse(JSON.stringify(cleared)))).toThrow();
+  });
+});
+
+describe("a titled scene the map starts is a 話 (docs/17 stage 2b-2)", () => {
+  it("is a 話 only when it has a title and its map event; the scene a # then: starts is not", () => {
+    expect(storyScene(WALK)?.title).toBe("広場のひと回り");
+    expect(storyScene(BELL)).toBeUndefined();
+    expect(storyScene(AFTER)).toBeUndefined();
+  });
+
+  it("shows its title card as its scene begins, 「完」 on its first finish, and the recap looks back on it", () => {
+    const opened = go(start);
+    expect(openingStoryId(start, opened)).toBe(WALK);
+    expect(openingStoryId(opened, opened)).toBeNull();
+    const card = storyTitleCard(opened, WALK);
+    expect(card).toMatchObject({ id: WALK, titleJa: "広場のひと回り", finale: false });
+    expect(card?.placeJa).toBeTruthy();
+    const ending = toChoices(opened);
+    const home = finishRunning(choose(ending, "walk_home"));
+    expect(completedStorySceneId(ending, home)).toBe(WALK);
+    expect(chapterStampOf(home, WALK)).toEqual({ id: WALK, titleJa: "広場のひと回り" });
+    expect(home.recapId).toBe(WALK);
+    expect(home.livedTimes?.map((item) => item.id)).toContain(WALK);
+    expect(resumeRecap(home)?.chapter).toEqual({ titleJa: "広場のひと回り" });
+    // A repeat shows no title and stamps nothing new.
+    const again = go(home);
+    expect(openingStoryId(home, again)).toBeNull();
+    const twice = finishRunning(choose(toChoices(again), "walk_home"));
+    expect(completedStorySceneId(again, twice)).toBeNull();
   });
 });

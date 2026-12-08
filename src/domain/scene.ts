@@ -19,6 +19,8 @@ import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
 import { usableMoney } from "./reservations";
 import { INSERTED_KINDS, type SceneEntry } from "../content/scene-schemas";
+import { storyScene } from "./moments";
+import { withLivedTimes } from "./lived-times";
 
 /**
  * The inserted scenes of the place files (a bare `# scene`): the game reads each from the scene table (scenes.json;
@@ -311,8 +313,10 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
   const seenSceneIds = state.seenSceneIds.includes(scene.id) ? state.seenSceneIds : [...state.seenSceneIds, scene.id];
   let next: GameState = { ...state, revision: state.revision + 1, activeScene: null, seenSceneIds };
   if (!later) {
-    next = applyDoneEffects({ ...next, doneSceneIds: next.doneSceneIds.includes(scene.id) ? next.doneSceneIds : [...next.doneSceneIds, scene.id] },
-      scene.id, scene.done);
+    const first = !next.doneSceneIds.includes(scene.id);
+    next = applyDoneEffects({ ...next, doneSceneIds: first ? [...next.doneSceneIds, scene.id] : next.doneSceneIds }, scene.id, scene.done);
+    // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
+    if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
   }
   return changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
 }
