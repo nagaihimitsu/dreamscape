@@ -83,7 +83,7 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 # speaker: eg_hazem
 見てるんだよ。顔は東。毎朝、ナイルの向こうから上る太陽を待ってる
 # speaker: narrator
-ハーゼムは、いつの間にか横に立っていた。今日の名刺を、もう差し出している。「カイロ一の」の字が、昨日より太い。
+ハーゼムは、いつの間にか横に立っていた。今日の名刺を、もう差し出している。「カイロ一の」の字が、前のより太い。
 # speaker: eg_hazem
 # term: eg_term_horus
 昔の王さまの時代には、太陽の神さまだと思われてた。地平線のホルス。地平線から上る、太陽の神さま
@@ -154,8 +154,13 @@ portrait: abstract
 # weather: dust
 # speaker: narrator
 見物の台の階段を下りた所、柵の手前の砂の上に、白い口ひげの老人が立っていた。
-# speaker: narrator
-背広の肩に、うっすら砂。靴は、膝のあたりまで白い。
+{ cond("city luxor"):
+    # speaker: narrator
+    背広の肩に、うっすら砂。杖の先も靴も、膝のあたりまで白い。右の足首には、まだ白い布が巻いてある。
+- else:
+    # speaker: narrator
+    背広の肩に、うっすら砂。靴は、膝のあたりまで白い。
+}
 # speaker: eg_hazem
 ラシードさん……まさか、ダウンタウンから歩いて
 # speaker: enemy
@@ -342,7 +347,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # speaker: heroine
 # emotion: surprised
 ……ねえ。毎朝食べてたものが、なぞの答えだったんだね
-* [「明日の朝、サイードさんに聞いてみる？」 # option: ask_said]
+* [「明日の朝、パン屋さんに聞いてみる？」 # option: ask_said]
     # rel: trust +1
     # speaker: heroine
     # emotion: serious
@@ -370,7 +375,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 {heroine_name}は、バッグの舟を出して、帆の結び目を指でなぞった。
 # speaker: heroine
 # emotion: smile
-行こっか。……帰りは、少し歩きたいな。歩けば、道の値段が分かるんだって
+行こっか。……帰りは、少し歩きたいな。ラシードさんみたいに歩いたら、道の値段、分かるかも
 -> END
 
 // ───── 寄り道（本筋の後、+1）。台地の下の町のパピルスの店。設計 6章 eg_cairo_sphinx_papyrus。出典は scenes/catalog.json（文化 S52・S55）。
@@ -573,7 +578,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # sources: none
 # background: eg_bg_cairo_great_sphinx
 # speaker: narrator
-台地の入口を出ると、道の向かいは、もう町だった。土産物の店と、ラクダ引きと、洗濯物の干された窓。
+台地の入口の向かいは、もう町だった。土産物の店と、ラクダ引きと、洗濯物の干された窓。
 # speaker: narrator
 角の小さな店が、ちょうど鉄の戸を半分下ろしたところだった。戸の上に、色のはげた看板。
 # speaker: narrator
@@ -585,7 +590,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 看板のいちばん端に、細い線で描いた、舟の舳先。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
-    毎朝のパンの印と、同じ……。サイードさん、ギザのふもとから来るって言ってた
+    宿の朝のパンの印と、同じ……
 - else:
     # speaker: heroine
     わたしの舟の、舳先の目と同じ……

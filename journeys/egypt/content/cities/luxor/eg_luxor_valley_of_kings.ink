@@ -13,7 +13,8 @@ INCLUDE modules.ink
 // ───── 本筋の前の寄り道（SCENE_PLAN 7章 eg_luxor_valley_rashid）。
 // タクシー代を惜しんだラシードが、渡し船と徒歩で汗だくで着く（調査 交通 B5：宿から谷まで渡しを含めて歩いて約94分、
 // タクシーは片道 EGP 200。どちらもゲーム用の推定。出典は scenes/catalog.json）。日よけの下のハサンの隣に座りこんでいる。
-// 3択に正誤はない。どれでも、ハサンは「話すなら、谷の中で」と言って歩きだし、ラシードもついてくる。
+// 3択に正誤はない。どれでも、ハサンは「話すなら、谷の中で」と言って歩きだす。ラシードは「先に行きなさい」と日よけに残り、
+// 案内（二人だけ）の後、本筋の頭で「……追いついた」と来る。ハサンは名のるまで `# unnamed`（呼び名は luxor.ink の call）。
 === eg_luxor_valley_rashid ===
 # scene: encounter
 # title: 足は、ただだ
@@ -22,7 +23,9 @@ INCLUDE modules.ink
 # person: eg_rashid
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-谷の入口の日よけの下に、白い口ひげの老人が座りこんでいた。ハンカチで額を押さえている。靴は、膝の高さまで白い埃をかぶっていた。
+谷の入口の日よけの下に、白い口ひげの老人が座りこんでいた。ハンカチで額を押さえている。
+# speaker: narrator
+靴は、膝の高さまで白い埃をかぶっていた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ラシードさん！
@@ -57,6 +60,7 @@ INCLUDE modules.ink
     # emotion: worried
     ごめんなさい。お仕事の途中ですよね
     # speaker: eg_hasan
+    # unnamed
     ……邪魔じゃない。数字を写してるだけだ。毎日、同じ墓の、同じ数字を
     # speaker: narrator
     男が、初めて記録簿から顔を上げた。ラシードではなく、こちらを見ている。
@@ -64,21 +68,26 @@ INCLUDE modules.ink
     # speaker: narrator
     作業着の男の鉛筆が止まった。
     # speaker: eg_hasan
+    # unnamed
     今、掘った人たち、と言ったな
     # speaker: eg_rashid
     わたしも、同じことを言った
     # speaker: eg_hasan
+    # unnamed
     あんたは、汗をかきながら言った。聞こえなかった
 * [「呪いの話は、しないんですか」 # option: curses]
     # speaker: eg_hasan
+    # unnamed
     しない
     # speaker: narrator
     乾いた、短い声だった。
     # speaker: eg_hasan
+    # unnamed
     この谷に来る客は、ほとんどが呪いの話を聞きに来る。……だから、俺は言わない
     # speaker: eg_rashid
     わたしは、一度も呪いのことなど聞いていない
     # speaker: eg_hasan
+    # unnamed
     知ってる。だから、追い返さなかった
 -
 # speaker: narrator
@@ -97,6 +106,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: smile
 ゆっくり行きましょう。お墓は、逃げないから
+# speaker: eg_rashid
+先に行きなさい。わたしは、膝と値段の相談をしてから行く
 -> END
 
 ::: landmark luxor_valley_of_kings
@@ -265,7 +276,7 @@ portrait: abstract
 
 ::: quiz eg_luxor_valley_of_kings_carter_diary
 difficulty: medium
-question: ハサンが言います。「1922年11月26日、カーターはろうそくの明かりで墓の中をのぞいた。カーナヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌にどんな答えを書いたでしょうか？
+question: ハサンが言います。「1922年11月26日、カーターはろうそくの明かりで墓の中をのぞいた。カーナーヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌にどんな答えを書いたでしょうか？
 answer: ええ、すばらしい物が。
 answer: まだです。ほこりと割れた石だけです。
 answer: ええ、すばらしい。

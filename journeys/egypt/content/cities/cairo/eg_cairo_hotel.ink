@@ -129,7 +129,7 @@ INCLUDE modules.ink
 # cutin: name
 いらっしゃい。うちは、全部売れる店だ。毎晩、棚が空っぽになる。……おや、ハーゼムじゃないか。今夜は客連れか
 # speaker: eg_hazem
-……仕事中だよ
+……仕事中だよ、アドリー
 # speaker: narrator
 ハーゼムは、隣の店のランタンを急に熱心に見はじめた。
 # speaker: narrator
@@ -241,7 +241,7 @@ INCLUDE modules.ink
 帳場の後ろの棚に、木の舟が一艘飾ってある。白い帆を上げた舟。{heroine_name}が、自分の舟と見比べて、首をかしげた。
 # speaker: heroine
 # emotion: surprised
-……あれ。あの舟も、綱が本物
+……あれ。あの舟も、舳先に目がある
 # speaker: narrator
 そのとき、宿の扉が勢いよく開いた。
 # speaker: eg_hazem
@@ -250,7 +250,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムだった。シャツのアイロンは、朝の名残しかない。手に、茶色いしみの広がった封筒を握っている。
 # speaker: eg_hazem
-ばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
+ばあちゃんが……ナビーラばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
 # speaker: heroine
 # emotion: worried
 ……お祖母さまが。ごめんなさい、知らなくて
@@ -411,6 +411,7 @@ INCLUDE modules.ink
 # speaker: eg_cairo_hotel_manager
 さあ。存じません
 # speaker: eg_salah
+# unnamed
 そうですか。……また、参ります
 # speaker: narrator
 帳面の男は、丁寧に頭を下げて出ていった。足音が遠くなるまで、ハーゼムは柱の陰から出てこなかった。
@@ -419,6 +420,8 @@ INCLUDE modules.ink
 ……今の人は？
 # speaker: eg_hazem
 友だち。……たぶん、カイロでいちばん熱心な
+# speaker: eg_hazem
+……それより。十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
 # speaker: narrator
 ハーゼムが帰った後、ロビーには扇風機の音だけが戻った。
 # speaker: narrator
@@ -428,7 +431,9 @@ INCLUDE modules.ink
 ……音、しないね
 # speaker: heroine
 # emotion: smile
-十二艘のうちの、一艘。……わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
+十二艘のうちの、一艘。……ほかの十一艘は、今どこにいるんだろう
+# speaker: heroine
+わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
 # speaker: heroine
 どっちでもいいや。きれいなのは、ほんとだから
 -> END
@@ -442,11 +447,15 @@ INCLUDE modules.ink
 // 並びは小さい優先度から調べるので、+2（パン5）から+6（パン1）の順に「前の一つを見たか」を見て、一朝に一つだけ流れる。
 // 告白の返事を待つ朝（+1 の書き置き。サイードが届ける）から、屋上の返事のデートまでは、パンを出さない（名前付きの条件 eg_cairo_answer_waiting。
 // 彼女は屋上で待っていて、食堂にいないため。2026-12-07）。
+// フィナーレの後（エピローグの前の街歩き）も、パンを出さない（# until: episode eg_cairo_finale。サイードはフィナーレで名乗り、
+// 師匠の口ぐせで弟子と分かり、彼女は舟の結び目をほどくので、名乗り直し・「木を削っていた」・「ほどくな」が食い違う。2026-12-07 の点検 G1-04）。
+// 名乗りはパン2（# cutin: name）。それまでのサイードの行は、どれも # unnamed（呼び名「パン売りの男」）。
 === eg_cairo_bread_1 ===
 # scene: talk
 # at: hotel cairo_hotel
 # priority: +6
 # when: not condition eg_cairo_answer_waiting
+# until: episode eg_cairo_finale
 # on_done: clue eg_clue_cairo_bread_mark
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -466,6 +475,7 @@ INCLUDE modules.ink
 # speaker: narrator
 男は、返事が返ってきたことに少し驚いた顔をして、それから、籠のいちばん上の一枚を彼女の皿に置いた。
 # speaker: eg_said_baker
+# unnamed
 焼きたては、熱いうちに。冷めたら、それはもう昨日のパンだ
 # speaker: narrator
 パンは、指で押すと、ふくらんだ中の空気が抜けた。表に、小さな焼き印が押してある。
@@ -493,6 +503,7 @@ INCLUDE modules.ink
 # priority: +5
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_1
+# until: episode eg_cairo_finale
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
@@ -503,19 +514,23 @@ INCLUDE modules.ink
 # emotion: smile
 おはようございます。……あの、このパン、どこのパンですか
 # speaker: eg_said_baker
+# unnamed
 ギザだ
 # speaker: heroine
 # emotion: surprised
 ギザ……ピラミッドの？
 # speaker: eg_said_baker
+# unnamed
 ふもとの町だ。毎朝、焼いて、積んで、来る
 # speaker: heroine
 自転車で？　……遠くないですか
 # speaker: eg_said_baker
+# unnamed
 遠い。だから、早く起きる
 # speaker: heroine
 このパン、なんていう名前ですか
 # speaker: eg_said_baker
+# unnamed
 # local_word: eg_cairo_word_aish
 アエーシ
 # speaker: heroine
@@ -530,7 +545,7 @@ INCLUDE modules.ink
 # emotion: happy
 サイードさん
 # speaker: narrator
-{heroine_name}も、名乗った。サイードはうなずいただけだった。それでも、昨日より一枚多く、彼女の皿にパンを置いていった。
+{heroine_name}も、名乗った。サイードはうなずいただけだった。それでも、この前より一枚多く、彼女の皿にパンを置いていった。
 -> END
 
 === eg_cairo_bread_3 ===
@@ -540,6 +555,7 @@ INCLUDE modules.ink
 # priority: +4
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_2
+# until: episode eg_cairo_finale
 # on_done: clue eg_clue_cairo_said_scar
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -572,6 +588,7 @@ INCLUDE modules.ink
 # priority: +3
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_3
+# until: episode eg_cairo_finale
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
@@ -605,6 +622,7 @@ INCLUDE modules.ink
 # priority: +2
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_4
+# until: episode eg_cairo_finale
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
@@ -648,14 +666,14 @@ INCLUDE modules.ink
 ロビーの長椅子で、{heroine_name}は手紙を灯りの下に広げていた。横に、手帳にはさんだ竜骨の写し。
 # speaker: heroine
 # emotion: serious
-真ん中の行の、にじんだ字。……形が、竜骨の彫りに似てる気がするの。フルン。窯
+まだ読めない、真ん中あたりの行。……にじんだ字の形が、竜骨の彫りに似てる気がするの。フルン。窯
 # speaker: heroine
 でも、その前の言葉が読めない。いちばん下の、なぞなぞの行と同じ字に見えるんだけど
 # speaker: narrator
 便せんのいちばん下。ナビーラのなぞなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
 # speaker: heroine
 # emotion: smile
-答えを知ってるのは、ラシードさんだけ。……スフィンクスの前でなら問うてもいい、って言ってたよね
+なぞを覚えてるのは、ラシードさんだけ。……スフィンクスの前でなら問うてもいい、って言ってたよね
 # speaker: heroine
 行ってみよう、ギザへ。なぞなぞが解けたら、この行も、きっと読める
 -> END
@@ -701,7 +719,7 @@ INCLUDE modules.ink
 # speaker: heroine
 フルン。……窯
 # speaker: eg_hazem
-窯？
+また窯だ
 # speaker: heroine
 それから、その前の字。いちばん下の、なぞなぞの行と同じ書き方なの
 # speaker: narrator
@@ -765,7 +783,7 @@ INCLUDE modules.ink
 # emotion: worried
 今の顔。……ちょっと、いやな感じがした
 # speaker: heroine
-ううん。疲れてるだけだよね。月末まで、あと何日もないんだもん
+ううん。疲れてるだけだよね。サラーハさんに返す約束、今月の末だもん
 -> END
 
 // ───── 【宿・起きた後】ハーゼムのすり替え（DESIGN 6章、SCENE_PLAN 2章・7章）。三度目の読みの次の朝（+7。パンの朝の後）。
@@ -879,7 +897,7 @@ INCLUDE modules.ink
 ラシード様から、ご伝言でございます。今朝、歩いてお見えになりまして
 # speaker: narrator
 # letter: note
-夕方、ギザの台地の端で、集めた舟をすべて並べる。
+ギザの台地の端で、集めた舟をすべて並べる。
 # letter: note
 開けるなら、全部の前で。
 # letter: note
@@ -961,6 +979,10 @@ INCLUDE modules.ink
 金がもう舟にないって、知ってた。手紙を読めば、ぼくがカイロじゅうを、ルクソールまで走り回るって
 # speaker: eg_hazem
 走り回って、最後に、ここへ来るって
+# speaker: eg_hazem
+売るなら、腹を見てからにしなさい。舟大工の孫でしょう。……いつもの小言だと思ってた
+# speaker: eg_hazem
+開けたんだよ、ちゃんと。十艘も。……答えの入ってた一艘だけ、ほどけなかった
 # speaker: narrator
 笑っているのか、泣いているのか、分からない声だった。たぶん、両方だった。
 # speaker: eg_hazem
@@ -1030,6 +1052,8 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは籠を一つ抱えて、サイードの自転車を追いかけていった。名刺は、持っていなかった。
 # speaker: narrator
+ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。
+# speaker: narrator
 戸口の段に、二人が残った。焼きたての一枚が、{heroine_name}の膝の上で湯気を立てている。
 {
 - ending_reached:
@@ -1058,14 +1082,14 @@ INCLUDE modules.ink
 - cond("date eg_cairo_date_confession"):
     # speaker: heroine
     # emotion: serious
-    返事、まだだったね。……帰りの飛行機で言う。ちゃんと、わたしから
+    返事、まだだったね。……もう少しだけ。言う場所は、もう決めてあるの。ちゃんと、わたしから
     # speaker: heroine
     # emotion: smile
     その前に、焼きたて。冷めたら、昨日のパンだから
 - else:
     # speaker: heroine
     # emotion: smile
-    旅のはじめに、どこでもいいよって言ったでしょ。次の旅は、行き先から、わたしが決める
+    この旅は、ずっと舟に連れていってもらったね。次の旅は、行き先から、わたしが決める
     # speaker: heroine
     ……まずは、焼きたてを半分こ。決めるのは、それから
 }
@@ -1078,7 +1102,7 @@ INCLUDE modules.ink
 ::: date eg_cairo_date_answer
 kind: answer
 title: 光の朝を
-description: 「少しだけ、待ってて」と言った次の朝。宿の屋上で、彼女が先に待っている。
+description: 「少しだけ、待ってて」の返事。宿の屋上で、彼女が先に待っている。
 min_romance_stage: 2
 min_affection: 0
 reward_only_once: true
@@ -1091,7 +1115,7 @@ effect_count: 1
 
 ::: memory eg_cairo_date_answer_memory
 title: 光の朝を
-description: カイロの宿の屋上で、朝。毎朝のパンを一枚ずつ持って、たとえ話をやめた彼女が、声で言った返事。
+description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持って、たとえ話をやめた彼女が、声で言った返事。
 :::
 
 // 彼女の返事（kind: answer。needsDeferred）。告白のデート（ナイルのファルーカ、eg_cairo_nile_felucca.ink の eg_cairo_date_confession）で
@@ -1108,7 +1132,7 @@ description: カイロの宿の屋上で、朝。毎朝のパンを一枚ずつ�
 # background: eg_bg_cairo_hotel_rooftop
 # bgm: morning
 # speaker: narrator
-宿の屋上には、干した敷布と、古いアンテナと、朝の光があった。
+宿の屋上には、干した敷布と、古いアンテナと、白い日ざしがあった。
 # speaker: narrator
 # term: eg_term_minaret
 手すりのそばで、{heroine_name}が先に待っていた。両手に、パンを一枚ずつ。屋根の向こうに、ミナレットが何本も立っている。
@@ -1145,7 +1169,7 @@ description: カイロの宿の屋上で、朝。毎朝のパンを一枚ずつ�
 # emotion: serious
 好き。……あなたの隣で、この先も旅をしたい
 # speaker: narrator
-屋根の下で、朝のクラクションが一つ鳴った。彼女は笑わずに、こちらを見たまま待っている。パンが、手の中で少し冷めはじめていた。
+屋根の下で、クラクションが一つ鳴った。彼女は笑わずに、こちらを見たまま待っている。パンが、手の中で少し冷めはじめていた。
 * [「好きだ。ずっと、言いたかった」 # option: say_it_back]
     # memory: eg_cairo_date_answer_memory
     # speaker: heroine
@@ -1177,7 +1201,7 @@ description: カイロの宿の屋上で、朝。毎朝のパンを一枚ずつ�
 # speaker: heroine
 恋人としては、今は、一緒にいられない。これが、わたしの答え
 # speaker: narrator
-彼女は目をそらさなかった。屋根の向こうで、ミナレットの影が少しずつ短くなっていく。
+彼女は目をそらさなかった。屋根の向こうで、ミナレットの影が、少しずつ向きを変えていく。
 # speaker: heroine
 この旅で隣にいてくれたのは、本当にうれしかった。それは、答えとは別に、ちゃんと本当
 * [「言ってくれて、ありがとう」 # option: thank_her]

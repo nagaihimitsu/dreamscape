@@ -465,9 +465,10 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 あの耳、落ちないといいね
 -> END
 
-// ───── 【差しこみ・訪問の後】クフ王の船の縫い目（SCENE_PLAN 7章。読み1の後だけ。2026-12-07）。
+// ───── 【差しこみ・訪問の後】クフ王の船の縫い目（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
 // 舟の腹は、ほどけば開く造りだと分かる。開けるかどうかは、ここでは決めない（ギザのフィナーレで、彼女が自分で決めて開ける。
 // パン5のサイードの「ほどくときは、自分で決めてからにしろ」）。縫い目の結び目が、帆の綱の結び目と同じ（ギザで読む種）。
+// ルクソールから戻って初めて来た道（北行きのBの後）では、ハーゼムから縫い目を聞いた後の言い方にする（cond。2026-12-07の点検 G2-02）。
 // 事実：クフ王の船の板は、草の縄で綴じ合わせてあった。1,224の部品から何年もかけて組み直した（クイズ3で言った組み直しの話はくり返さない）。
 // 出典は scenes/catalog.json（Wikipedia「Khufu ship」）。船の長さは「四十メートルを超える」とだけ書く。
 === eg_cairo_gem_hull ===
@@ -475,6 +476,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # at: visit cairo_gem
 # priority: +1
 # when: flag eg_letter_read_1
+# until: episode eg_cairo_finale
 # background: eg_bg_cairo_gem
 # speaker: narrator
 帰る前に、二人は、クフ王の船の展示室に寄った。
@@ -491,11 +493,19 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 {heroine_name}は、胸のバッグから白い帆の舟を出して、手のひらの上で、そっと裏返した。
 # speaker: narrator
 舟の腹の真ん中を、舳先から艫まで、細い線が一本走っている。目をこらすと、それは線ではなかった。髪の毛ほどの縄が、小さな縫い目を並べていた。
-# speaker: heroine
-# emotion: surprised
-……縫い目。この舟、おなかが縫ってある
-# speaker: heroine
-振ったときは、何の音もしなかったのに。……じゃあ、この縫い目をほどけば、開くのかな
+{ cond("battle eg_luxor_special_b_train"):
+    # speaker: heroine
+    # emotion: surprised
+    ……ほんとだ。ハーゼムさんの言ってたとおり。おなか、縫ってある
+    # speaker: heroine
+    振ったときは、何の音もしなかったのに。……この縫い目をほどけば、開くんだよね
+- else:
+    # speaker: heroine
+    # emotion: surprised
+    ……縫い目。この舟、おなかが縫ってある
+    # speaker: heroine
+    振ったときは、何の音もしなかったのに。……じゃあ、この縫い目をほどけば、開くのかな
+}
 * [「ほどいてみる？」 # option: untie_now]
     # speaker: heroine
     # emotion: serious
