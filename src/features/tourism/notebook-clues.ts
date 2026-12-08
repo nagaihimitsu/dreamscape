@@ -14,11 +14,14 @@ export interface NotebookClueScope {
   clues?: readonly TourismClue[];
 }
 
-/** The clues the clue book lists: its place's found ones, the documents listed for reading now and a reasoning quiz's case file. */
+/**
+ * The clues the clue book lists: its place's found ones, the documents listed for reading now and a reasoning quiz's case file
+ * (wherever its clues are: a scene's may be of several landmarks of its city; docs/17 stage 2).
+ */
 export function notebookClues({ landmarkId, cityId, discoveredIds, readableDocumentIds = [], caseClueIds, clues = tourismClues }: NotebookClueScope) {
   const places = cityId ? landmarks.filter((item) => item.cityId === cityId).map((item) => item.id) : [landmarkId];
-  return clues.filter((clue) => places.includes(clue.landmarkId) &&
-    (discoveredIds.includes(clue.id) || readableDocumentIds.includes(clue.id) || !!caseClueIds?.includes(clue.id)));
+  return clues.filter((clue) => !!caseClueIds?.includes(clue.id) ||
+    (places.includes(clue.landmarkId) && (discoveredIds.includes(clue.id) || readableDocumentIds.includes(clue.id))));
 }
 
 /**

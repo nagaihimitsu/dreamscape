@@ -13,7 +13,7 @@ import { screenFor } from "../../src/domain/screen";
 import { DAY_END, DAY_START } from "../../src/domain/travel";
 import { beginTravelEvent, sleepAtHotel } from "../../src/domain/travel-game";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
-import { cityStart, playBattleToResult } from "../../src/dev/scenario-builders";
+import { cityStart, playBattleToResult, sceneCallStep } from "../../src/dev/scenario-builders";
 import { rentTransport } from "../../src/domain/transport";
 import { mainScene, runningMainPayment, usableMoney } from "../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
@@ -47,6 +47,9 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean, pref
     expect(step, "the moment did not reach the expected step").toBeLessThan(limit);
     // A battle is played with its correct answers and evidence (the scenario builder's player).
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = restore(playBattleToResult(state)); continue; }
+    // A scene's quiz and reasoning quiz (docs/17 stage 2) too.
+    const called = sceneCallStep(state);
+    if (called) { state = restore(called); continue; }
     const actions = listPlayerActions(state).filter((item: PlayerAction) => !MAP.includes(item.kind));
     const frame = state.activeScene?.frame ?? state.activeDate?.frame ?? state.activeEpilogue?.frame;
     const chosen = actions.find((item) => "index" in item && prefer.includes(frame?.choices.find((choice) => choice.index === item.index)?.optionId ?? ""));

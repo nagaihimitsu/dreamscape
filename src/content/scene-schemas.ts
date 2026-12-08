@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { conditionSchema, RELATIONSHIP_AXES } from "./condition-schemas";
-import { quizQuestionSchema } from "./schemas";
+import { battleQuestionSchema, quizQuestionSchema } from "./schemas";
 import { STORY_FILE_PATTERN } from "./story-address";
 import { japaneseText } from "./text-language";
 
@@ -136,6 +136,22 @@ export const sceneMainSchema = z.union([
 ]);
 export type SceneMain = z.infer<typeof sceneMainSchema>;
 
+const uniqueClueIds = z.array(id).refine((ids) => new Set(ids).size === ids.length, "A clue is named once");
+/**
+ * A scene's reasoning quiz (推理クイズ; docs/17 stage 2): its `-> reasoning ->` stop, the data file's `reasoning` of the scene
+ * (`scenes`, by its ID): B (`contradiction`) shows one clue against the claim, C (`connection`) joins two. The claim is the
+ * helper knot `<scene>_claim` (the press `<scene>_press`); `roundIndex` is how many of its quizzes come before the stop (the
+ * build reads it from the knot: its quiz blocks before `-> reasoning ->`).
+ */
+export const sceneReasoningDataSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("contradiction"), caseClueIds: uniqueClueIds.min(3).max(5), correctClueIds: uniqueClueIds.length(1) }).strict(),
+  z.object({ kind: z.literal("connection"), caseClueIds: uniqueClueIds.min(3).max(5), correctClueIds: uniqueClueIds.length(2) }).strict(),
+]).refine((reasoning) => reasoning.correctClueIds.every((clueId) => reasoning.caseClueIds.includes(clueId)),
+  "Correct evidence must be available in the case materials (correctClueIds in caseClueIds)");
+export type SceneReasoningData = z.infer<typeof sceneReasoningDataSchema>;
+export const sceneReasoningSchema = z.intersection(sceneReasoningDataSchema, z.object({ roundIndex: z.number().int().nonnegative() }));
+export type SceneReasoning = z.infer<typeof sceneReasoningSchema>;
+
 export const sceneEntrySchema = z.object({
   /** The knot's name. */
   id,
@@ -170,6 +186,13 @@ export const sceneEntrySchema = z.object({
   then: sceneThenSchema.optional(),
   /** `# sources: none` (B4: a production journey's scene says it states no real fact, or lists sources in its scene JSON). */
   sources: z.enum(["none", "listed"]).optional(),
+  /**
+   * The scene's quiz (docs/17 stage 2): its `::: quiz` blocks in order (each `-> quiz(n) ->` asks the n-th), each with the
+   * sources a data file gives under the question's ID. Asked in the scene's talk; `quiz_score` reads the right answers.
+   */
+  quiz: z.array(battleQuestionSchema).min(1).optional(),
+  /** Its reasoning quiz (`-> reasoning ->`; sceneReasoningSchema). */
+  reasoning: sceneReasoningSchema.optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */
   conds: z.array(z.string()),
   /** The scene's knot and every knot it calls (helper knots), for the fingerprint. */
@@ -246,5 +269,8 @@ export type StoryStateCatalog = z.infer<typeof storyStateCatalogSchema>;
  */
 export const sceneDataCatalogSchema = z.object({
   schemaVersion: z.literal(1),
-  scenes: z.array(z.object({ id, sources: z.array(quizQuestionSchema.shape.sources.element).min(1) }).strict()).default([]),
+  scenes: z.array(z.object({ id, sources: z.array(quizQuestionSchema.shape.sources.element).min(1).optional(),
+    /** The scene's reasoning quiz: its case file and answer (sceneReasoningDataSchema; docs/17 stage 2). */
+    reasoning: sceneReasoningDataSchema.optional() }).strict()
+    .refine((item) => item.sources !== undefined || item.reasoning !== undefined, "A scene's item gives its sources or its reasoning")).default([]),
 }).strict();

@@ -23,9 +23,11 @@ VAR relationship_tone_before = "reserved"
 VAR relationship_tone_after = "reserved"
 VAR answer_correct = false
 VAR battle_score = 0
-// A battle (stage 5): the game sets these as it returns from a call below.
+// A battle and a scene with quiz blocks (docs/17 stage 2): the game sets these as it returns from a call below. quiz_score is
+// the scene's right answers so far (battle_score, a battle's, holds the same).
 VAR call_arg = 0
 VAR quiz_correct = false
+VAR quiz_score = 0
 VAR reasoning_action = ""
 VAR evidence_result = ""
 EXTERNAL cond(text)
@@ -36,7 +38,7 @@ EXTERNAL cond(text)
 
 // A battle's quiz (stage 5): `-> quiz(1) ->`, which content:build puts in place of a scenario's quiz block (`::: quiz
 // <question ID>`; docs/16 stage 4b-2): the n-th block of a knot. The game shows the quiz's screen at the one choice
-// (hint, answer, right or wrong) and comes back with quiz_correct and battle_score set.
+// (hint, answer, right or wrong) and comes back with quiz_correct, quiz_score and battle_score set.
 === quiz(round) ===
 ~ call_arg = round
 + [quiz # call: quiz]

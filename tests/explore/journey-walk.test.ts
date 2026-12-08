@@ -43,7 +43,7 @@ import {
   canStillClearCity, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
 } from "../../scripts/progression-check";
 import { encounters } from "../../src/content/encounters";
-import { insertedScenes } from "../../src/domain/scene";
+import { activeSceneEntry, insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
@@ -122,9 +122,19 @@ function weight(state: GameState, action: PlayerAction): number {
       const selected = active.reasoning!.selectedClueIds.includes(action.clueId);
       return correct !== selected ? 4 : 1;
     }
-    case "evidence_submit": return 6;
+    // A scene's quiz and reasoning quiz (docs/17 stage 2): as a battle's.
+    case "scene_answer": {
+      const active = state.activeScene!;
+      return activeSceneEntry(active).quiz![active.answers?.length ?? 0].correctOptionId === action.optionId ? 3 : 1;
+    }
+    case "scene_evidence_toggle": {
+      const active = state.activeScene!;
+      const correct = activeSceneEntry(active).reasoning!.correctClueIds.includes(action.clueId);
+      return correct !== active.reasoning!.selectedClueIds.includes(action.clueId) ? 4 : 1;
+    }
+    case "evidence_submit": case "scene_evidence_submit": return 6;
     case "guide_again": return 0.2;
-    case "battle_press": case "discover": return 0.4;
+    case "battle_press": case "scene_press": case "discover": return 0.4;
     case "battle_observe": return 0.1;
     case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": return 3;
     // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the

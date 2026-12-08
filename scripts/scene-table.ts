@@ -1,7 +1,9 @@
 import type { Condition } from "../src/content/condition-schemas";
 import { fnvHash } from "../src/content/fingerprint";
-import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
-import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
+import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption,
+  type SceneReasoningData } from "../src/content/scene-schemas";
+import type { BattleQuestion } from "../src/content/schemas";
+import { choiceOption, moduleCalls, readHead, reachableKnots, withoutComments, type PlaceFile, type PlaceHead, type PlaceKnot } from "./place-files";
 import type { ContentWarning } from "./content-report";
 
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
@@ -45,7 +47,36 @@ export type PlaceTableInput = {
    * the journey's, run in every city of it (docs/16_SCENARIO_FORMAT.md, stage 4a-2).
    */
   journeyId?: string;
+  /** A scene's quiz (its knot's quiz blocks, with their sources) and its reasoning quiz (the data file's), by its knot (docs/17 stage 2). */
+  sceneQuiz?: (knot: string) => { quiz?: BattleQuestion[]; reasoning?: SceneReasoningData };
 };
+
+/** A call of the reasoning quiz (modules.ink) and of a quiz (a quiz block, as the build writes it: scripts/quiz-blocks.ts). */
+const REASONING_CALL = /->\s*reasoning\s*->/u;
+const QUIZ_CALL = /->\s*quiz\s*\(/u;
+/**
+ * The scene's reasoning quiz (docs/17 stage 2): the data file's (`reasoning` of its item) and its stop, `-> reasoning ->`, written
+ * once in the scene's own knot; its roundIndex is how many quiz blocks come before it there (the walk checks every path meets it
+ * after as many quizzes). Stops a stop without the data, the data without a stop, and a stop elsewhere.
+ */
+function sceneReasoning(file: PlaceFile, knot: PlaceKnot, reached: readonly PlaceKnot[], data: SceneReasoningData | undefined,
+  label: string): (SceneReasoningData & { roundIndex: number }) | undefined {
+  const lines = withoutComments(file.source).split("\n");
+  const bodyOf = (item: PlaceKnot) => lines.slice(item.line, (file.knots.find((other) => other.line > item.line)?.line ?? lines.length + 1) - 1);
+  const body = bodyOf(knot);
+  const stops = body.flatMap((line, index) => REASONING_CALL.test(line) ? [index] : []);
+  const elsewhere = reached.find((item) => item !== knot && bodyOf(item).some((line) => REASONING_CALL.test(line)));
+  if (elsewhere) throw new Error(`推理クイズの -> reasoning -> は、場面の knot に1つだけ書きます：${label} の手伝いの knot ${elsewhere.name} にあります` +
+    "（the reasoning stop is written once, in the scene's own knot）。");
+  if (stops.length > 1) throw new Error(`推理クイズの -> reasoning -> は、場面の knot に1つだけ書きます：${label} に${stops.length}つあります。` +
+    "選び直しは - (stop) の印と -> stop で戻ります（the reasoning stop is written once）。");
+  if (!data && stops.length) throw new Error(`${label} に -> reasoning -> がありますが、データファイルの "scenes" にこの場面の "reasoning"（資料と正解）がありません` +
+    "（a reasoning stop needs its case in the data file）。");
+  if (!data) return undefined;
+  if (!stops.length) throw new Error(`データファイルの "scenes" の ${knot.name} に "reasoning" がありますが、${label} に -> reasoning -> がありません` +
+    "（the reasoning's data needs its stop in the scene）。");
+  return { ...data, roundIndex: body.slice(0, stops[0]).filter((line) => QUIZ_CALL.test(line)).length };
+}
 
 /** Every scene of one place file, with its head read and its options gathered (its knot and the helper knots it calls). */
 export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: PlaceHead }[] {
@@ -112,7 +143,13 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     // The helper knots, then the calls of modules.ink (a battle's -> quiz(n) -> and -> reasoning ->, stage 5).
     const knots = [...reached.map((item) => item.name), ...moduleCalls(file, reached)];
     const conds = [...new Set(reached.flatMap((item) => item.conds))];
-    const data = { options, done: head.done, people: head.people, kind: head.kind };
+    // A scene's quiz and reasoning quiz (docs/17 stage 2): only a `# scene` (a battle's are its catalog's).
+    const extra = head.kind === "battle" ? {} : input.sceneQuiz?.(knot.name) ?? {};
+    if ((extra.quiz || extra.reasoning) && head.kind !== "scene")
+      throw new Error(`クイズの欄と推理クイズは、場面（# scene）かクイズの相手の knot に書きます：${label} は # scene: ${head.kind} です` +
+        `（a quiz block or a reasoning quiz in a ${head.kind}）。`);
+    const reasoning = head.kind === "scene" ? sceneReasoning(file, knot, reached, extra.reasoning, label) : undefined;
+    const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}) };
     result.push({ head, entry: {
       id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), ...(cityId ? { cityId } : {}),
       story: { storyId: file.storyId, knot: knot.name }, ...(main ? { main: main.main } : {}),
@@ -120,6 +157,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       ...(inserted || momentQuiz ? { priority: head.priority } : {}), order,
       repeat: head.repeat ?? "once", people: head.people, ...(head.when && (inserted || momentQuiz) ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
+      ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}),
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });

@@ -220,7 +220,7 @@ describe("which old saved data can be removed", () => {
     const context = oldDataContext("milano");
     expect(context).toEqual({ journeys, currentJourneyId: "milano" });
     const preparing = journeys.filter((journey) => journey.status === "preparing");
-    expect(preparing.map((journey) => journey.id).sort()).toEqual(["luang_prabang", "uzbekistan"]);
+    expect(preparing.map((journey) => journey.id).sort()).toEqual(["luang_prabang", "sri_lanka", "uzbekistan"]);
     const values = Object.fromEntries(preparing.flatMap((journey) => [
       [save(journey.id), JSON.stringify({ kind: "journey_preparation", schemaVersion: 1, journeyId: journey.id })],
       [notes(journey.id), notebook],

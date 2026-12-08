@@ -21,11 +21,13 @@ import { getNextEpisode, getNextStoryBattle, leaveBattleResult, startEpisode, st
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
-  advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene,
   getSceneOptionAvailability, insertedScenes, leaveBattleToFreeTime, nextObservationScene, proceedFromTourism, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
 } from "../domain/scene";
 import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openEpilogue, openOccasion } from "../domain/occasion";
 import { sceneById, sceneOption } from "../domain/scene-effects";
+import { answerSceneQuiz, selectSceneClue, submitSceneEvidence } from "../domain/scene-quiz";
+import { frameCall } from "../story/runtime";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { hasObservation, landmarkParts } from "../content/tourism-schemas";
 import { advanceCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay, isAuthoredEpilogueCity } from "../domain/epilogue";
@@ -126,6 +128,30 @@ function battleStep(state: GameState, options: PlayOptions = {}): GameState {
     return act(state, (current) => chooseBattle(current, choice.index, current.revision), what, options);
   }
   return act(state, (current) => advanceBattle(current, current.revision), what, options);
+}
+
+/**
+ * One action at the open scene's quiz or reasoning quiz (docs/17 stage 2), as battleStep plays a battle's: the answer by
+ * `options.answer`, a correct clue not chosen yet, else the submission; on from the explanation, or into the call its frame
+ * stops at. Null when the scene is at neither.
+ */
+export function sceneCallStep(state: GameState, options: PlayOptions = {}): GameState | null {
+  const active = state.activeScene;
+  if (!active || (!active.call && !frameCall(active.frame))) return null;
+  const scene = activeSceneEntry(active)!;
+  const what = `場面 ${active.sceneId} のクイズ（${active.call ?? "呼び出し"}）`;
+  if (active.call === "question") {
+    const roundIndex = active.answers?.length ?? 0;
+    const optionId = (options.answer ?? correctAnswer)(scene.quiz![roundIndex], roundIndex);
+    return act(state, (current) => answerSceneQuiz(current, optionId, current.revision), what, options);
+  }
+  if (active.call === "reasoning") {
+    const missing = scene.reasoning!.correctClueIds.find((clueId) => !active.reasoning!.selectedClueIds.includes(clueId));
+    return missing !== undefined
+      ? act(state, (current) => selectSceneClue(current, missing, current.revision), what, options)
+      : act(state, (current) => submitSceneEvidence(current, current.revision), what, options);
+  }
+  return act(state, (current) => advanceScene(current, current.revision), what, options);
 }
 
 /** Play the active battle to its result screen: correct evidence for B/C, answers by `options.answer`, a conversation's first open choice. */
@@ -255,6 +281,8 @@ const momentQuizOpen = (state: GameState) => !!state.activeBattle && isMomentQui
 function sceneStep(state: GameState, ticket: number): GameState {
   if (state.occasion?.logo) return logoStep(state);
   const active = state.activeScene;
+  const called = sceneCallStep(state);
+  if (called) return called;
   if (active) {
     const scene = sceneById(active.sceneId);
     const open = active.frame.choices.filter((item) => getSceneOptionAvailability(state, item.index).available);
@@ -607,6 +635,8 @@ function playSceneFirstChoice(initial: GameState, ticket: number): GameState {
   for (let step = 0; state.activeScene?.sceneId === id && state.activeScene.runId === initial.activeScene!.runId; step++) {
     if (step > MAX_STEPS) throw new Error(`場面 ${id} を終えられませんでした。`);
     const active = state.activeScene;
+    const called = sceneCallStep(state);
+    if (called) { state = called; continue; }
     const choice = active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
     state = choice
       ? act(state, (current) => chooseScene(current, choice.index, current.revision), `場面 ${id} の選択`)
@@ -800,6 +830,8 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
   if (state.occasion?.logo) return logoStep(state);
   if (state.activeScene) {
     const active = state.activeScene;
+    const called = sceneCallStep(state);
+    if (called) return called;
     const choice = active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
     if (choice) return act(state, (current) => chooseScene(current, choice.index, current.revision, () => ticket), "交流の選択");
     return act(state, (current) => continueAfterScene(current, sceneCanFinish(current) ? finishScene(current, current.revision)

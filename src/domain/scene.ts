@@ -2,12 +2,12 @@ import { t } from "../i18n";
 import { encounters } from "../content/encounters";
 import { sceneConditionReader } from "./scene-conditions";
 import { getCityStoryBackground, landmarks, scenes } from "../content";
-import { beginStory, continueStory, selectStoryChoice, storyFingerprint, validateStorySnapshot, type StoryStep } from "../story/runtime";
+import { beginStory, continueStory, frameCall, selectStoryChoice, storyFingerprint, validateStorySnapshot } from "../story/runtime";
 import { secureRomanceRoll } from "../random/romance-source";
 import { canAccessFreeTime, leaveBattleResult } from "./chapter";
-import { evaluateProgression, getPlayerAddress, type Availability, type GameState } from "./game";
-import { relationshipTone } from "./romance-tone-scale";
+import { evaluateProgression, type Availability, type GameState } from "./game";
 import type { ActiveScene } from "./scene-state";
+import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls } from "./scene-quiz";
 import { beginLandmarkObservation, startTourismBattle } from "./tourism";
 import { meets } from "./conditions";
 import { advanceOccasion, commitThen, leaveObservation, occasionSteps, planThen } from "./occasion";
@@ -136,7 +136,7 @@ function getSceneEntryAvailability(state: GameState, scene: SceneEntry): Availab
 
 /** The encounter's last line ends the scene (SceneScreen's 「観光に戻る」／「街歩きへ」) instead of reading on. */
 export function sceneCanFinish(state: GameState): boolean {
-  return !!state.activeScene?.frame.ended;
+  return !!state.activeScene?.frame.ended && !state.activeScene.call;
 }
 
 /**
@@ -148,6 +148,8 @@ export function sceneChoiceDisplay(state: GameState, index: number): ChoiceDispl
   const active = state.activeScene;
   const choice = active?.frame.choices.find((item) => item.index === index);
   if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
+  // A quiz's or the reasoning's call is no choice (the scene stops there: scene-quiz.ts).
+  if (choice.call) return { show: "hidden" };
   const scene = sceneOf(active.sceneId);
   const option = sceneOption(scene, choice.optionId);
   if (choice.optionId !== undefined && !option) return { show: "hidden" };
@@ -160,28 +162,17 @@ export function getSceneOptionAvailability(state: GameState, index: number): Ava
   return shown.show === "open" ? available : unavailable(shown.show === "grey" ? shown.reason : t("この選択肢は使えません。"));
 }
 
-function variables(state: GameState) {
-  return { player_address: getPlayerAddress(state), romance_stage: state.romanceStage, ending_reached: state.endingReached, relationship_tone: relationshipTone(state) };
-}
-function checkedStep(step: StoryStep): StoryStep {
-  if (step.effects.length) throw new Error("場面に未対応の効果があります。");
-  return step;
-}
-function withStep(active: ActiveScene, step: StoryStep): ActiveScene {
-  checkedStep(step);
-  return { ...active, storyState: step.storyState, frame: step.frame };
-}
-
 function beginScene(state: GameState, scene: SceneEntry): GameState {
   const id = scene.id;
   const storyId = storyOf(scene);
-  const step = checkedStep(beginStory(storyId, state, variables(state), state.memories, state.inventory,
-    getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state)));
+  const step = beginStory(storyId, state, variables(state), state.memories, state.inventory,
+    getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state));
   const next = { ...state, revision: state.revision + 1 };
-  return { ...next, activeScene: {
+  // A scene that opens on a quiz (no line before it) waits at its question.
+  return { ...next, activeScene: settleSceneStep({
     sceneId: id, runId: `${id}:${next.revision}`, contentHash: scene.fingerprint,
     storyId, storyHash: storyFingerprint(storyId), storyState: step.storyState, frame: step.frame, chosen: [],
-  } };
+  }, scene, step) };
 }
 
 /**
@@ -282,7 +273,8 @@ export function continueAfterScene(previous: GameState, next: GameState, nextRol
 /** A choice's tags apply first (one save), then Ink goes on with the new state (4.4). */
 export function chooseScene(state: GameState, index: number, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   const active = state.activeScene;
-  if (state.revision !== expectedRevision || !active || state.occasion?.logo || !getSceneOptionAvailability(state, index).available) return state;
+  if (state.revision !== expectedRevision || !active || active.call || frameCall(active.frame) || state.occasion?.logo ||
+      !getSceneOptionAvailability(state, index).available) return state;
   const scene = activeSceneEntry(active);
   const choice = active.frame.choices.find((item) => item.index === index)!;
   const option = sceneOption(scene, choice.optionId);
@@ -292,7 +284,7 @@ export function chooseScene(state: GameState, index: number, expectedRevision: n
   const chosen = [...active.chosen, { optionId: option?.id ?? `_${choice.index}`, ...(profile ? { result: profile.result, roll: profile.roll } : {}) }];
   const step = selectStoryChoice(activeStoryId(active), active.storyState, active.frame, index, next.memories, {},
     { ...variables(next), ...(profile ? { romance_result: profile.result } : {}) }, next.inventory, sceneConditionReader(next));
-  return { ...next, revision: state.revision + 1, activeScene: withStep({ ...active, chosen }, step) };
+  return { ...next, revision: state.revision + 1, activeScene: settleSceneStep({ ...active, chosen }, scene, step) };
 }
 
 /** Read on to the next line (a choice or the last line waits; an arrival's city-name logo over it holds it: completeArrivalLogo). */
@@ -302,8 +294,14 @@ export function advanceScene(state: GameState, expectedRevision: number): GameSt
   let scene: SceneEntry;
   try { scene = activeSceneEntry(active); }
   catch { return state; }
-  if (!sceneRunsIn(scene, state.currentCityId) || active.frame.choices.length || active.frame.ended) return state;
-  return { ...state, revision: state.revision + 1, activeScene: withStep(active, continueStory(activeStoryId(active), active.storyState, active.frame, state.memories, variables(state), state.inventory, sceneConditionReader(state))) };
+  if (!sceneRunsIn(scene, state.currentCityId)) return state;
+  // An answer's explanation: the answer goes to Ink as the player leaves it. The line before a call: its quiz or reasoning.
+  if (active.call === "feedback") return returnFromSceneCall(state, active);
+  if (active.call) return state;
+  if (frameCall(active.frame)) return { ...state, revision: state.revision + 1, activeScene: enterSceneCall(active, scene) };
+  if (active.frame.choices.length || active.frame.ended) return state;
+  const step = continueStory(activeStoryId(active), active.storyState, active.frame, state.memories, variables(state), state.inventory, sceneConditionReader(state));
+  return { ...state, revision: state.revision + 1, activeScene: settleSceneStep(active, scene, step) };
 }
 
 /** Close the scene: seen; done unless a 「また今度」 was chosen, with its # on_done: (A24: in this one save). */
@@ -419,4 +417,5 @@ export function validateSceneState(state: GameState): void {
   if (active.chosen.some((item) => !item.optionId.startsWith("_") && !sceneOption(scene, item.optionId))) fail();
   validateStorySnapshot(activeStoryId(active), active.storyState, active.frame,
     { playerName: state.playerName, heroineName: state.heroineName, choiceCount: active.chosen.length }, state.memories, state.inventory);
+  validateSceneCalls(active, scene);
 }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { getTour } from "../content";
-import { finishEpisode, newJourney, playBattleToResult } from "../dev/scenario-builders";
+import { finishEpisode, newJourney, playBattleToResult, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
 import { validateGameState, type GameState } from "../domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../domain/player-action";
@@ -41,6 +41,9 @@ function visitStops(initial: GameState): GameState[] {
     expect(step).toBeLessThan(300);
     stops.push(state);
     if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
+    // A scene's quiz and reasoning quiz (docs/17 stage 2; the library's scene after its battle).
+    const called = sceneCallStep(state);
+    if (called) { state = called; continue; }
     state = act(state, first(state, "guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
       "scene_next", "battle_leave"));
   }

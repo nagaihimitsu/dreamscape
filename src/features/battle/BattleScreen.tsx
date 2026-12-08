@@ -1,12 +1,11 @@
 import { t } from "../../i18n";
-import { systemMotionReduced } from "../../components/reduced-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
 import { dialogueExpressions, dialogueReactions, episodes, landmarks, storyState, tourismAssets } from "../../content";
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
-import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutcome } from "../../domain/battle";
+import { battleBackgroundId, battleChrome, canSubmitBattleEvidence, getActiveBattleContent, getBattleOutcome, getReasoningContext, reasoningEvidenceCount } from "../../domain/battle";
 import { Choices, type ChoiceView } from "../conversation/Choices";
 import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
 import { itemOutCard } from "../../components/ItemOut";
@@ -23,7 +22,7 @@ import { useConversation } from "../../components/useConversation";
 import { ConversationChoices, ConversationLine, ConversationScene, NextButton } from "../conversation/ConversationScene";
 import { EnemyPortrait } from "./EnemyPortrait";
 import { clearedEpisodeOf } from "../journey/EpisodeClear";
-import { ReasoningPanel } from "./ReasoningPanel";
+import { ReasoningPanel, type ReasoningPanelView } from "./ReasoningPanel";
 import { ReasoningCutIn } from "./ReasoningCutIn";
 import { QuizCutIn } from "./QuizCutIn";
 import { battleCutInView, shouldShowQuizCutIn } from "./quiz-cutin";
@@ -31,9 +30,7 @@ import { BattleResult, type ResultWay } from "./BattleResult";
 import { HeroineNote } from "./HeroineNote";
 import { QuizChoices } from "./QuizChoices";
 import { LandmarkReveal } from "./LandmarkReveal";
-import { DOUBLE_TAP_WINDOW_MS, isSecondTap } from "../../components/double-tap";
-import { answerBeat, CORRECT_HOLD_MS } from "./answer-beat";
-import { showIgnoredTap } from "../../components/ignored-tap";
+import { useAnswerBeat } from "./useAnswerBeat";
 import { focusSceneHeading } from "../../components/scene-focus";
 import "./battle.css";
 
@@ -118,43 +115,11 @@ export function BattleScreen({
   // The reasoning's panel (the talk's window: its conversation's bodyRef).
   const readingArea = useRef<HTMLElement>(null);
   const displayedStoryState = active.phase === "dialogue" ? active.storyState : null;
-  // Only animate an answer saved in this mounted screen. A restored feedback
-  // frame is already final and must never be scored or animated again.
-  const [animatedAnswer, setAnimatedAnswer] = useState<string | null>(null);
-  // When this screen last saved an answer; a tap right after it is the answer's double tap.
-  const answeredAt = useRef<number | null>(null);
-  // Shown as data-answer-settling while such taps are ignored (tests wait for it to end).
-  const [answerSettling, setAnswerSettling] = useState(false);
-  useEffect(() => {
-    if (!answerSettling) return;
-    const timer = window.setTimeout(() => setAnswerSettling(false), DOUBLE_TAP_WINDOW_MS);
-    return () => window.clearTimeout(timer);
-  }, [answerSettling]);
-  const [effectAnswer, setEffectAnswer] = useState<string | null>(null);
   const answerKey = `${battle.id}:${active.roundIndex}:${answer?.optionId}`;
-  // ためと決め (CORRECT_HOLD_MS): the right answer being held still (its key), then the one whose option gives its gold
-  // pulse. Presentation only: the answer is saved and scored before either; a restored feedback has neither.
-  const [heldAnswer, setHeldAnswer] = useState<string | null>(null);
-  const [glowAnswer, setGlowAnswer] = useState<string | null>(null);
-  const holding = active.phase === "feedback" && heldAnswer === answerKey;
-  useEffect(() => {
-    if (!heldAnswer) return;
-    const timer = window.setTimeout(() => {
-      setHeldAnswer(null);
-      setGlowAnswer(heldAnswer);
-      setEffectAnswer(heldAnswer);
-    }, CORRECT_HOLD_MS);
-    return () => window.clearTimeout(timer);
-  }, [heldAnswer]);
-  // The answer's sound, once, for an answer saved in this mounted screen (a restored feedback is silent, as it does not
-  // animate): quiz_correct or quiz_incorrect, and quiz_perfect in place of quiz_correct for the last answer of a full score.
-  // A right answer's comes as its hold ends, with its pulse.
-  const soundedAnswer = useRef<string | null>(null);
-  useEffect(() => {
-    if (active.phase !== "feedback" || !answer || animatedAnswer !== answerKey || holding || soundedAnswer.current === answerKey) return;
-    soundedAnswer.current = answerKey;
-    playSe(perfectAnswer ? "quiz_perfect" : answer.correct ? "quiz_correct" : "quiz_incorrect");
-  }, [active.phase, answer, animatedAnswer, answerKey, perfectAnswer, holding]);
+  const isSpecial = !!battle.reasoning;
+  // ためと決め (useAnswerBeat): the answer's hold, glow, sound, stamp and focus, for an answer saved in this mounted screen.
+  const beat = useAnswerBeat({ feedback: active.phase === "feedback", answerKey, answer, perfect: perfectAnswer, special: isSpecial, reduceMotion });
+  const holding = beat.holding;
   // The result's sound as the result comes in this mounted screen (a restored result is silent), the same whatever the
   // score; the result of a city finale that completes its city (EpisodeClear) rings city_clear instead.
   const shownPhase = useRef(active.phase);
@@ -165,71 +130,6 @@ export function BattleScreen({
     const episode = episodes.find((item) => item.battleId === active.battleId);
     playSe(episode?.kind === "city_finale" && game.completedEpisodeIds.includes(episode.id) ? "city_clear" : "quiz_result");
   }, [active.phase, active.battleId, game.completedEpisodeIds]);
-  useEffect(() => {
-    if (!effectAnswer) return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (active.phase !== "feedback" || effectAnswer !== answerKey || reduceMotion || document.hidden || media.matches) {
-      setEffectAnswer(null);
-      return;
-    }
-    const dismiss = () => setEffectAnswer(null);
-    const timer = window.setTimeout(dismiss, perfectAnswer ? 1300 : 900);
-    const onVisibility = () => { if (document.hidden) dismiss(); };
-    const onMotionChange = () => { if (media.matches) dismiss(); };
-    document.addEventListener("pointerdown", dismiss, true);
-    document.addEventListener("keydown", dismiss, true);
-    document.addEventListener("visibilitychange", onVisibility);
-    if (media.addEventListener) media.addEventListener("change", onMotionChange);
-    else media.addListener(onMotionChange);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("pointerdown", dismiss, true);
-      document.removeEventListener("keydown", dismiss, true);
-      document.removeEventListener("visibilitychange", onVisibility);
-      if (media.removeEventListener) media.removeEventListener("change", onMotionChange);
-      else media.removeListener(onMotionChange);
-    };
-  }, [active.phase, answerKey, effectAnswer, perfectAnswer, reduceMotion]);
-  useEffect(() => {
-    // The feedback is not on the page while its right answer is held (it comes, and is focused, after).
-    if (active.phase !== "feedback" || holding) return;
-    // The explanation stands in the window in the question's place (screen readers read on from it), its start shown:
-    // the window's reading area back at its top, and where the page scrolls instead (below 500 px of portrait height,
-    // battle.css) the page brought to it when it starts below the screen; the marked options above stay where they are.
-    const focusFeedback = () => {
-      const feedback = document.getElementById("battle-feedback");
-      if (!feedback) return;
-      feedback.closest(".vn-window-body")?.scrollTo({ top: 0 });
-      feedback.focus({ preventScroll: true });
-      const explanation = feedback.querySelector(".quiz-explanation");
-      if (explanation && explanation.getBoundingClientRect().top > window.innerHeight - 48) explanation.scrollIntoView({ block: "nearest" });
-    };
-    // A newly saved answer gets a short, optional visual beat. Restored frames,
-    // hidden tabs and reduced-motion preferences never wait for an animation.
-    if (animatedAnswer !== answerKey || reduceMotion || document.hidden ||
-        systemMotionReduced()) {
-      focusFeedback();
-      return;
-    }
-    const timer = window.setTimeout(focusFeedback, 420);
-    const cancel = () => window.clearTimeout(timer);
-    const onVisibility = () => {
-      if (document.hidden) {
-        cancel();
-        focusFeedback();
-      }
-    };
-    // A player who starts interacting should keep their chosen focus.
-    document.addEventListener("pointerdown", cancel, true);
-    document.addEventListener("keydown", cancel, true);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      cancel();
-      document.removeEventListener("pointerdown", cancel, true);
-      document.removeEventListener("keydown", cancel, true);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [active.phase, active.roundIndex, animatedAnswer, answerKey, reduceMotion, holding]);
   const frame = active.frame;
   const isDialogue = active.phase === "dialogue";
   // A question and its explanation (2026-11-28 user decision): a part of the talk, not a card over it. The opponent asks in
@@ -332,7 +232,6 @@ export function BattleScreen({
   const isResult = active.phase === "result";
   // What the options show of the answer: nothing yet while a right answer is held (they stay as they were tapped).
   const shownAnswer = holding ? undefined : answer;
-  const isSpecial = !!battle.reasoning;
   // The result's ways on (BattleResult): one is taken by a tap anywhere, several are buttons.
   const resultWays: ResultWay[] = isResult ? [
     ...(nextStoryBattle && onNextStoryBattle ? [{ labelJa: nextStoryBattle.actionLabelJa, onPress: onNextStoryBattle,
@@ -377,7 +276,7 @@ export function BattleScreen({
             <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length} clearedEpisode={clearedEpisode}
               reduceMotion={reduceMotion} ways={resultWays} />
           ) : (
-            <ReasoningPanel game={game} onPress={onPress} onSubmit={onSubmitEvidence} onNotebook={onNotebook} />
+            <ReasoningPanel view={battleReasoningView(game)} onPress={onPress} onSubmit={onSubmitEvidence} onNotebook={onNotebook} />
           )}
         </section>
         {cutIn && <ReasoningCutIn kind={cutIn} reduceMotion={reduceMotion} onComplete={() => {
@@ -392,7 +291,7 @@ export function BattleScreen({
 
   // The stamp over the scene: a special battle's answer and the last answer of a full score. An ordinary quiz's right
   // answer has its 「○ 正解！」 on the option itself (QuizChoices; 2026-11-28 user decision).
-  const answerEffect = active.phase === "feedback" && answer && effectAnswer === answerKey && (isSpecial || perfectAnswer) && (
+  const answerEffect = answer && beat.effect && (isSpecial || perfectAnswer) && (
     <div
       className={`answer-effect ${answer.correct ? "answer-effect-correct" : "answer-effect-incorrect"}${perfectAnswer ? " answer-effect-perfect" : ""}`}
       data-testid="answer-effect"
@@ -440,47 +339,28 @@ export function BattleScreen({
       answer={shownAnswer}
       disabled={active.phase !== "question"}
       chosenId={answer?.optionId}
-      glowing={!holding && active.phase === "feedback" && glowAnswer === answerKey}
-      popping={active.phase === "feedback" && effectAnswer === answerKey}
-      animateLeaving={animatedAnswer === answerKey && !reduceMotion}
+      glowing={beat.glowing}
+      popping={beat.effect}
+      animateLeaving={beat.animated && !reduceMotion}
       onAnswer={(optionId) => {
-        if (onAnswer(optionId)) {
-          answeredAt.current = performance.now();
-          setAnswerSettling(true);
-          const key = `${battle.id}:${active.roundIndex}:${optionId}`;
-          setAnimatedAnswer(key);
-          const moving = !reduceMotion && !document.hidden && !systemMotionReduced();
-          // A right answer: held still first (its pulse, sound, mark and explanation come after); under reduced
-          // motion no hold, its glow at once. A wrong one of a special battle: its stamp.
-          const beat = answerBeat({ right: optionId === question.correctOptionId, moving, special: isSpecial });
-          if (beat === "hold") setHeldAnswer(key);
-          else if (beat === "glow") setGlowAnswer(key);
-          else if (beat === "stamp") setEffectAnswer(key);
-        }
+        if (onAnswer(optionId)) beat.answered(`${battle.id}:${active.roundIndex}:${optionId}`, optionId === question.correctOptionId);
       }}
     />
   </div>;
 
   return (
     <ConversationScene talk={talk} dress={{ sceneId: battle.id, cityId }}
-      className={`battle-talk${answer && animatedAnswer === answerKey ? " answer-animating" : ""}`}
+      className={`battle-talk${answer && beat.animated ? " answer-animating" : ""}`}
       root={{
         // The second tap of a double tap on an answer is ignored, whatever moved under it.
-        onClickCapture: (event) => {
-          if (answeredAt.current !== null && isSecondTap(performance.now() - answeredAt.current)) {
-            event.preventDefault();
-            event.stopPropagation();
-            // Heard and ignored: a faint ring where it landed (2026-11-13).
-            if (event.detail > 0) showIgnoredTap(event.clientX, event.clientY);
-          }
-        },
+        onClickCapture: beat.onClickCapture,
         "data-phase": active.phase,
-        "data-answer-settling": answerSettling || undefined,
+        "data-answer-settling": beat.settling || undefined,
         // ためと決め: the right answer held still (battle.css keeps the options as they were tapped, the chosen one pressed).
         "data-answer-held": holding || undefined,
-        "data-effect-active": active.phase === "feedback" && effectAnswer === answerKey || undefined,
+        "data-effect-active": beat.effect || undefined,
         // An ordinary quiz's wrong answer, saved in this screen, plays no stamp: the option chosen gives a small shake (battle.css).
-        "data-answer-missed": active.phase === "feedback" && !!answer && !answer.correct && !isSpecial && animatedAnswer === answerKey || undefined,
+        "data-answer-missed": active.phase === "feedback" && !!answer && !answer.correct && !isSpecial && beat.animated || undefined,
       }}
       hasChoices={quizCard || choosing} picture={picture} minute={game.travel.minute} staging={staging} atmosphere={atmosphere}
       itemOut={itemOutCard(game, staging?.itemOut)} heading={heading}
@@ -549,4 +429,18 @@ export function BattleScreen({
       )}
     </ConversationScene>
   );
+}
+
+/** What the reasoning panel shows of the battle's reasoning (its phase `reasoning`). */
+function battleReasoningView(game: GameState): ReasoningPanelView {
+  const active = game.activeBattle!;
+  const { battle, clues } = getActiveBattleContent(active);
+  const rule = battle.reasoning!;
+  const context = getReasoningContext(game);
+  return {
+    kind: rule.kind, count: reasoningEvidenceCount(rule), claimantJa: battle.enemyNameJa, claimText: context?.claimText ?? "",
+    pressedText: context?.pressedText ?? null, pressed: !!active.reasoning?.pressed,
+    selected: (active.reasoning?.selectedClueIds ?? []).map((id) => ({ id, titleJa: clues.find((clue) => clue.id === id)?.titleJa ?? id })),
+    canSubmit: canSubmitBattleEvidence(game),
+  };
 }

@@ -12,8 +12,10 @@ import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 import { advanceBattle, answerBattle, battleDialogueStop, chooseBattle, getActiveBattleContent, leaveBattle, selectReasoningClue, startBattle, submitBattleEvidence } from "../../src/domain/battle";
 import {
-  advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime, proceedFromTourism,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime, proceedFromTourism,
 } from "../../src/domain/scene";
+import { answerSceneQuiz, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "../../src/domain/scene-quiz";
+import { frameCall } from "../../src/story/runtime";
 import { advanceCityEpilogue } from "../../src/domain/epilogue";
 import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
 import { advanceTourismGuide, discoverClue } from "../../src/domain/tourism";
@@ -94,6 +96,28 @@ function playScene(state: GameState, ...optionIds: string[]): GameState {
   const choices = [...optionIds];
   for (let step = 0; s.activeScene; step++) {
     expect(step, "encounter stuck").toBeLessThan(60);
+    const active = s.activeScene;
+    // A scene's quiz and reasoning quiz (docs/17 stage 2): the right answers; the claim pressed once (B), then the right evidence.
+    if (active.call === "question") {
+      const question = activeSceneEntry(active).quiz![active.answers?.length ?? 0];
+      s = act(s, (current) => answerSceneQuiz(current, question.correctOptionId, current.revision));
+      continue;
+    }
+    if (active.call === "reasoning") {
+      const rule = activeSceneEntry(active).reasoning!;
+      if (rule.kind === "contradiction" && !active.reasoning!.pressed) {
+        s = act(s, (current) => pressSceneClaim(current, current.revision));
+        continue;
+      }
+      for (const id of rule.correctClueIds)
+        if (!s.activeScene!.reasoning!.selectedClueIds.includes(id)) s = act(s, (current) => selectSceneClue(current, id, current.revision));
+      s = act(s, (current) => submitSceneEvidence(current, current.revision));
+      continue;
+    }
+    if (active.call === "feedback" || frameCall(active.frame)) {
+      s = act(s, (current) => advanceScene(current, current.revision));
+      continue;
+    }
     const frame = s.activeScene.frame;
     if (frame.choices.length) {
       const optionId = choices.shift();
@@ -212,6 +236,11 @@ describe("sample journey route", () => {
     expect(s.activeBattle?.battleId).toBe("smp_mihon_special_c_library");
     s = playBattle(s);
     s = act(s, (current) => leaveBattle(current, current.revision));
+    // (Optional part) After the library's battle, a scene's quiz and reasoning quiz (docs/17 stage 2): two questions, the claim
+    // pressed and the evidence shown between them; the scene ends with its last line (no result screen).
+    expect(s.activeScene?.sceneId).toBe("smp_mihon_library_records");
+    s = playScene(s);
+    expect(s.doneSceneIds).toContain("smp_mihon_library_records");
 
     // 3. City finale. Before it, the sugar sweets (stage 4: the
     // finale's -1; its # on_done: money -20 is kept back while it runs and paid as it ends).

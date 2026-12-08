@@ -350,7 +350,7 @@ export function walkScene(walked: SceneWalkInput): number {
         return;
       }
       const call = calls[0];
-      if (call && !battle) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a battle's call (stage 5): ${input.label} is not a battle`);
+      if (call && !battle) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a call of a scene's quiz (a quiz block, -> reasoning ->): ${input.label} has none`);
       const key = battle
         ? `${stopKey(choices)}|${JSON.stringify(path.overrides)}|${path.thens}|${path.quizzes}|${path.score}|${path.reasoned}|${path.money}|` +
           `${["reasoning_action", "evidence_result", "romance_result"].map((name) => String(story.variablesState.$(name))).join(",")}`
@@ -379,11 +379,11 @@ export function walkScene(walked: SceneWalkInput): number {
             throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}) before -> reasoning ->: battles/catalog.json puts the reasoning ` +
               `before question ${battle.reasoning.roundIndex + 1} (roundIndex ${battle.reasoning.roundIndex}), after quiz(${battle.reasoning.roundIndex})`);
           for (const correct of [false, true])
-            answer({ quiz_correct: correct, answer_correct: correct, battle_score: path.score + Number(correct) },
+            answer({ quiz_correct: correct, answer_correct: correct, quiz_score: path.score + Number(correct), battle_score: path.score + Number(correct) },
               { quizzes: path.quizzes + 1, score: path.score + Number(correct) });
           return;
         }
-        if (!battle.reasoning) throw new Error(`-> reasoning -> in ${input.label}: the battle has no reasoning in battles/catalog.json (a special battle B or C stops there)`);
+        if (!battle.reasoning) throw new Error(`-> reasoning -> in ${input.label}: it has no reasoning (a battle's in battles/catalog.json, a scene's in its data file's "scenes"; a reasoning quiz B or C stops there)`);
         if (path.quizzes !== battle.reasoning.roundIndex)
           throw new Error(`A path of ${input.label} meets -> reasoning -> after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: battles/catalog.json puts it ` +
             `after quiz(${battle.reasoning.roundIndex}) and before quiz(${battle.reasoning.roundIndex + 1}) (roundIndex ${battle.reasoning.roundIndex})`);

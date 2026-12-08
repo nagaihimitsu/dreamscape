@@ -9,9 +9,11 @@ import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, op
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
-  advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, leaveBattleToFreeTime,
   getSceneOptionAvailability, proceedFromTourism,
 } from "./scene";
+import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
+import { frameCall } from "../story/runtime";
 import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, epilogueChoiceDisplay } from "./epilogue";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
@@ -87,6 +89,11 @@ export type PlayerAction =
   | { kind: "scene_choose"; index: number }
   | { kind: "scene_next" }
   | { kind: "scene_finish" }
+  // A scene's quiz and reasoning quiz (docs/17 stage 2; its explanation goes on with scene_next).
+  | { kind: "scene_answer"; optionId: string }
+  | { kind: "scene_press" }
+  | { kind: "scene_evidence_toggle"; clueId: string }
+  | { kind: "scene_evidence_submit" }
   // Battles: BattleScreen, ReasoningPanel, the clue book (evidence, 「観光に戻って調べる」).
   | { kind: "battle_next" }
   | { kind: "battle_choose"; index: number }
@@ -122,6 +129,8 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   const encounter = screen === "scene" ? state.activeScene : null;
   if (encounter) {
     if (state.occasion?.logo) return [{ kind: "arrival_logo" }];
+    const called = sceneCallActions(state);
+    if (called) return called;
     if (encounter.frame.choices.length)
       return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "scene_choose", index: choice.index }));
@@ -226,6 +235,28 @@ const CHOICE_OPEN = {
  * The outcomes of the mini-game open on screen (openMiniGame) whose choices can be taken now, in the game's order: its
  * play ends on one of them (a play that ends on another takes its declared fallback; fallback.ts, docs/13 4.2). Null: none open.
  */
+/**
+ * The controls of the open scene at a quiz's or the reasoning quiz's call (docs/17 stage 2), as SceneScreen shows them: the
+ * question's answers, the explanation's 「次へ」 (and the line before a call), the clues to choose, 追及 (B) and the evidence.
+ */
+function sceneCallActions(state: GameState): PlayerAction[] | null {
+  const active = state.activeScene;
+  if (!active || (!active.call && !frameCall(active.frame))) return null;
+  if (active.call === "question") {
+    const question = activeSceneEntry(active).quiz?.[active.answers?.length ?? 0];
+    return question?.options.map((option) => ({ kind: "scene_answer" as const, optionId: option.id })) ?? [];
+  }
+  if (active.call === "reasoning") {
+    const rule = activeSceneEntry(active).reasoning!;
+    return [
+      ...rule.caseClueIds.filter((clueId) => canToggleSceneClue(state, clueId)).map((clueId) => ({ kind: "scene_evidence_toggle" as const, clueId })),
+      ...(rule.kind === "contradiction" ? [{ kind: "scene_press" as const }] : []),
+      ...(canSubmitSceneEvidence(state) ? [{ kind: "scene_evidence_submit" as const }] : []),
+    ];
+  }
+  return [{ kind: "scene_next" }];
+}
+
 export function miniGameAvailableOutcomes(state: GameState): string[] | null {
   const game = openMiniGame(state);
   const definition = game && miniGameDefinition(game.tag.id);
@@ -279,6 +310,10 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "scene_choose": return chooseScene(state, action.index, revision, nextRoll);
       case "scene_next": return continueAfterScene(state, advanceScene(state, revision), nextRoll);
       case "scene_finish": return continueAfterScene(state, finishScene(state, revision), nextRoll);
+      case "scene_answer": return answerSceneQuiz(state, action.optionId, revision);
+      case "scene_press": return pressSceneClaim(state, revision);
+      case "scene_evidence_toggle": return selectSceneClue(state, action.clueId, revision);
+      case "scene_evidence_submit": return submitSceneEvidence(state, revision);
       case "battle_next": return advanceBattle(state, revision);
       case "battle_choose": return chooseBattle(state, action.index, revision, nextRoll);
       case "battle_answer": return answerBattle(state, action.optionId, revision);

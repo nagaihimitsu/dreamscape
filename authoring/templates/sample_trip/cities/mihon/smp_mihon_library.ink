@@ -192,3 +192,102 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 # speaker: enemy
 時計が止まったままなのは、ただの偶然です。わざと残したという記録は、一つもありません
 ->->
+
+// ───── +1：場面の中のクイズと推理クイズ（docs/17 段階2）。種類のない場面（# scene）にも、クイズの欄と推理クイズを書ける。
+// - クイズの欄（::: quiz <問題ID> 〜 :::）は、置いた所でクイズの画面を出す（書いた順に1問目・2問目）。戻ると quiz_correct（その問いの
+//   正誤）と quiz_score（その場面でここまでに正解した数）が読める。出典はデータファイルの sources に問題IDで書く。
+//   問いを出すのは、場面の人物（# person:）。
+// - -> reasoning -> は、推理クイズで資料を示す所（場面の knot に1回だけ）。資料と正解は、データファイルの "scenes/catalog.json" の
+//   この場面のIDの項目の "reasoning" に書く（kind・caseClueIds・correctClueIds。何問目の後かは、その前のクイズの欄の数で決まる）。
+//   主張は手伝いの knot <場面>_claim（人物の台詞だけが主張になる）、追及（矛盾追及 contradiction だけ）は <場面>_press。
+//   戻ると reasoning_action（"press" か "evidence"）と evidence_result（"success" か "failure"）が読める。書き方は朝市の特殊戦Bと同じ。
+// - 相手の紹介と結果の画面はない。場面は最後の行で終わる。
+=== smp_mihon_library_records ===
+# scene
+# at: visit mihon_library
+# priority: +1
+# person: smp_mihon_toma
+# speaker: narrator
+図書室を出ようとすると、入口でトーマとすれ違った。油の匂いのする手に、時計塔の古い図面を抱えている。
+# speaker: smp_mihon_toma
+あ、さっきの。時計を直した記録を探しに来たんです。ここの記録が、いちばん詳しいので
+# speaker: heroine
+司書さんとは、さっきまで話していたんです
+# speaker: smp_mihon_toma
+じゃあ、図書室のことを一つ。旅の人は、たいてい間違えるんです
+
+::: quiz smp_mihon_library_records_q1
+difficulty: easy
+question: 見本の図書室は、閉館をどう知らせる？
+answer: 塔の鐘を鳴らす。
+answer: 司書が手を三度たたく。
+answer: 明かりを一つずつ消す。
+correct: 2
+hint: 塔の鐘は、時刻を知らせない。
+right: 図書室は今も、司書が手を三度たたいて閉館を知らせる。
+wrong: 鐘でも明かりでもない。図書室は、司書が手を三度たたいて閉館を知らせる。
+:::
+
+{ quiz_correct:
+    # speaker: smp_mihon_toma
+    三度たたく。……よく見ていましたね
+- else:
+    # speaker: smp_mihon_toma
+    手を三度たたくんです。この街の鐘は、時刻を知らせませんから
+}
+-> smp_mihon_library_records_claim ->
+- (stop)
+-> reasoning ->
+{ reasoning_action == "press":
+    -> smp_mihon_library_records_press ->
+    -> stop
+}
+{ evidence_result == "failure":
+    # speaker: smp_mihon_toma
+    それで、時計を直した記録がないと言えますか
+    # speaker: heroine
+    これじゃない。直したことが書いてあるはずの記録を探そう
+    -> stop
+}
+# speaker: heroine
+町の日誌には、鐘の修理は何度も書いてありました。でも、時計を直した記録は一つもないんです
+# speaker: narrator
+トーマは図面を胸に抱えたまま、しばらく黙っていた。
+# speaker: smp_mihon_toma
+……直してきたのは、鐘だけ。時計は、ずっと止めたままにしてあったんですね
+
+::: quiz smp_mihon_library_records_q2
+difficulty: easy
+question: 町の日誌に、何度も書かれている修理は？
+answer: 鐘の修理。
+answer: 時計の針の修理。
+answer: 図書室の屋根の修理。
+correct: 1
+hint: さっき示した資料を思い出す。
+right: 日誌に何度も書かれているのは、鐘の修理。時計を直した記録はない。
+wrong: 時計でも屋根でもない。日誌に何度も書かれているのは、鐘の修理。
+:::
+
+{ quiz_score == 2:
+    # speaker: smp_mihon_toma
+    二つとも正解です。……止めたままにした理由を、今度は街のみんなに聞いてみます
+    # speaker: heroine
+    # emotion: happy
+    答えが分かったら、また三時に聞きに来ますね
+- else:
+    # speaker: smp_mihon_toma
+    鐘の修理ばかりなんです。……止めたままにした理由を、今度は街のみんなに聞いてみます
+}
+-> END
+
+=== smp_mihon_library_records_claim ===
+# speaker: smp_mihon_toma
+時計は止まってからも、何度も直されてきたと聞いています。記録にも、きっと残っているはずです
+->->
+
+=== smp_mihon_library_records_press ===
+# speaker: smp_mihon_toma
+父が、そう言っていたんです。直したのに、なぜかまた止まるんだって
+# speaker: heroine
+……直したのは、本当に時計だったんでしょうか。記録を確かめてみませんか
+->->
