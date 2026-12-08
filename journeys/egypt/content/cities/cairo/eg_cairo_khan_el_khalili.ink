@@ -78,14 +78,14 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 # scene: guide
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-昼の石の門をくぐると、路地に屋根がかかっていた。着いた晩のランタンは、灯りを消して、ただの色ガラスの籠になっている。
+石の門をくぐると、路地に屋根がかかっていた。着いた晩は、ランタンの灯りばかり見ていて、屋根があるのに気づかなかった。
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
 屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
-昼に来ると、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
+あの晩とは、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
 # speaker: narrator
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
@@ -140,6 +140,8 @@ enemy_quote: 「うちの棚は、毎晩空っぽになる」
 あの晩の露店は、あらためて見ると、ずいぶん小さかった。
 # speaker: narrator
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
+# speaker: narrator
+露店の前で、ハーゼムが先に待っていた。
 { cond("battle eg_luxor_special_b_train"):
     # speaker: eg_hazem
     アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ
@@ -422,7 +424,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: enemy
 おれの店は、全部売れる店だ。……売り先まで、売り物にはしないがな
 # speaker: narrator
-{heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは一度も帳面を見なかった。
+{heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
 # speaker: narrator
 路地の奥から、また聞こえた。金の舟。金の舟。
 # speaker: heroine
@@ -469,7 +471,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     おっ、金の舟の人だ
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    違います……。金は、入ってないと思います。たぶん
+    違います……。金なんて、入ってません
     # speaker: eg_cairo_fanous_seller
     うちのランタンには、何も入ってないよ。電池だけ。安心して買っていきな
 }
@@ -681,6 +683,12 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 ……あった。金の舟
 # speaker: eg_karim
 あれは、ムーサです。サラーハさんの甥の。帳面の人の
+{ cond("seen eg_cairo_depart_first"):
+    # speaker: narrator
+    南行きの寝台の通路で、頭を下げて帰っていった顔だった。
+    # speaker: eg_musa
+    あっ……寝台の
+}
 # speaker: eg_musa
 # cutin: name
 あの、すみません！　その舟、ちょっとだけ、見せてもらえませんか！　叔父に、見てこいって言われて——
@@ -689,8 +697,13 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: heroine
 # emotion: serious
 ……逃げよう
-# speaker: heroine
-悪い人じゃないと思う。でも、この舟は、まだ誰にも渡したくない
+{ cond("seen eg_cairo_depart_first"):
+    # speaker: heroine
+    ムーサさんは、悪い人じゃない。でも、この舟は、まだ誰にも渡したくない
+- else:
+    # speaker: heroine
+    悪い人じゃないと思う。でも、この舟は、まだ誰にも渡したくない
+}
 # speaker: eg_karim
 裏の階段から、屋根に出られます。この路地の屋根は、端まで、つながってます
 # speaker: eg_karim

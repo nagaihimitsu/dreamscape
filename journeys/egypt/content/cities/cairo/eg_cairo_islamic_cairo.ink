@@ -61,7 +61,7 @@ INCLUDE modules.ink
 
 = inside
 # speaker: narrator
-二人は、見上げるほど高い門をくぐった。
+二人は、門の下に立った。
 -> END
 
 ::: landmark cairo_islamic_cairo

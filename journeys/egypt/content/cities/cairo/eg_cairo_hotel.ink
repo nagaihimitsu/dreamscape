@@ -431,7 +431,7 @@ INCLUDE modules.ink
 ……音、しないね
 # speaker: heroine
 # emotion: smile
-十二艘のうちの、一艘。……ほかの十一艘は、今どこにいるんだろう
+十二艘のうちの、一艘。……ほかの舟たちは、今どこにいるんだろう
 # speaker: heroine
 わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
 # speaker: heroine
@@ -755,7 +755,7 @@ INCLUDE modules.ink
 # speaker: heroine
 ……毎朝、窯の腹から
 # speaker: eg_hazem
-待てよ。上り1だけは、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
+待てよ。上り1は、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
 # speaker: narrator
 ハーゼムの目が、彼女の膝の上の舟へ行った。それから、すぐにそれた。
 # speaker: eg_hazem
@@ -873,7 +873,7 @@ INCLUDE modules.ink
 # emotion: serious
 どうして
 # speaker: eg_hazem
-今月の末なんだ。サラーハとの約束の日。……上り1だけは、ぼくは開けてない
+今月の末なんだ。サラーハとの約束の日。……上り1の腹だけ、ぼくには、ほどけなかった
 # speaker: eg_hazem
 開けて、金があれば助かる。なかったら、それでおしまいにできる
 # speaker: eg_hazem
@@ -928,7 +928,7 @@ INCLUDE modules.ink
 # speaker: narrator
 朝の食堂に降りると、皿の上に、焼きたてのパンが一枚と、たたんだ紙が一枚のっていた。
 # speaker: narrator
-戸口で、パン売りの男が、籠を背負い直していた。
+戸口で、自転車の荷台に籠を戻す背中が見えた。
 { cond("seen eg_cairo_bread_2"):
     # speaker: eg_said_baker
     お連れさんから、預かった。……渡した
@@ -1050,7 +1050,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 道？　道なら、カイロ一だ
 # speaker: narrator
-ハーゼムは籠を一つ抱えて、サイードの自転車を追いかけていった。名刺は、持っていなかった。
+ハーゼムは籠を一つ抱えて、店の脇の古い自転車にまたがり、サイードの後を追っていった。名刺は、持っていなかった。
 # speaker: narrator
 ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。
 # speaker: narrator
@@ -1188,7 +1188,7 @@ description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持っ�
 -
 # speaker: heroine
 # emotion: smile
-……パン、冷めちゃった。冷めたら昨日のパンだって、サイードさんに怒られる
+……パン、冷めちゃった。冷めたら昨日のパンだって、パン屋さんに怒られちゃう
 -> END
 
 = not_now
