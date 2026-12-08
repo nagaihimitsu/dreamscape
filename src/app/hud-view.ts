@@ -4,7 +4,7 @@ type Frame = Pick<StoryFrame, "choices" | "quiet">;
 
 /** The parts of the game state that say which screen is on show and whether it waits for the player's choice. */
 export interface HudState {
-  activeEncounter: { phase: string; frame: Frame } | null;
+  activeEncounter: { frame: Frame } | null;
   activeEpilogue: { frame: Frame } | null;
   activeTourism: { phase: string; frame: Frame | null } | null;
   activeBattle: { phase: string; frame: Frame | null } | null;
@@ -34,11 +34,11 @@ export function hudView(state: HudState | null): HudView {
 }
 
 /**
- * The frame whose line the story scene on screen shows, in sceneWaits' order (an encounter's quiz and its feedback, the
- * observation and a battle's other phases show none): its `# quiet:` here.
+ * The frame whose line the story scene on screen shows, in sceneWaits' order (the observation and a battle's other phases
+ * show none): its `# quiet:` here.
  */
 function lineOnScreen({ activeEncounter: encounter, activeEpilogue: epilogue, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): Frame | null {
-  if (encounter) return encounter.phase === "quiz" || encounter.phase === "feedback" ? null : encounter.frame;
+  if (encounter) return encounter.frame;
   if (epilogue) return epilogue.frame;
   if (tourism) return tourism.phase === "guide" ? tourism.frame : null;
   if (battle) return battle.phase === "dialogue" ? battle.frame : null;
@@ -54,8 +54,7 @@ const choosing = (frame: Frame | null) => !!frame?.choices.length && !frameCall(
  * screen (its guide; the observation is no scene), a battle (every phase), a date.
  */
 function sceneWaits({ activeEncounter: encounter, activeEpilogue: epilogue, activeTourism: tourism, activeBattle: battle, activeDate: date }: HudState): boolean | null {
-  // An encounter's quiz shows its English answers; its feedback shows the result in their place.
-  if (encounter) return encounter.phase === "quiz" || (encounter.phase !== "feedback" && choosing(encounter.frame));
+  if (encounter) return choosing(encounter.frame);
   if (epilogue) return choosing(epilogue.frame);
   if (tourism) return tourism.phase === "guide" ? choosing(tourism.frame) : null;
   if (battle) return battle.phase === "question" || battle.phase === "reasoning" || (battle.phase === "dialogue" && choosing(battle.frame));

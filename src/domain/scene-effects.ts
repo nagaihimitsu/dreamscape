@@ -22,8 +22,6 @@ import { meetTerms } from "./glossary";
 
 /** A scene by its ID (scenes.json). */
 export const sceneById = (id: string): SceneEntry | undefined => scenes.find((scene) => scene.id === id);
-/** A place file's scene (its effects come from its tags; today's catalogs keep their own fields). */
-export const placeSceneById = (id: string): SceneEntry | undefined => scenes.find((scene) => scene.id === id && scene.origin === "place");
 export const sceneOption = (scene: SceneEntry | undefined, optionId: string | undefined): SceneOption | undefined =>
   optionId === undefined ? undefined : scene?.options.find((option) => option.id === optionId);
 
@@ -31,7 +29,7 @@ export const sceneOption = (scene: SceneEntry | undefined, optionId: string | un
 export const doneReserve = (done: SceneDone | undefined) => ({ money: Math.max(0, -(done?.money ?? 0)) });
 /** An inserted place scene's reserve (a main part's first payment is the occasion's: reservations.ts runningMainPayment). */
 export const insertedDoneReserve = (sceneId: string) => {
-  const scene = placeSceneById(sceneId);
+  const scene = sceneById(sceneId);
   return doneReserve(scene && INSERTED_KINDS.includes(scene.kind) ? scene.done : undefined);
 };
 

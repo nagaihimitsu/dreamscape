@@ -14,7 +14,7 @@ import { newJourney, relationshipAt, withRelationship } from "../../../src/dev/s
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
 import { leaveBattleResult } from "../../../src/domain/chapter";
 import {
-  advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish,
+  advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish,
   finishEncounter, getActiveEncounterDefinition, getEncounterOptionAvailability, proceedFromTourism,
 } from "../../../src/domain/encounter";
 import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
@@ -56,15 +56,10 @@ function nextFromMap(s: GameState): GameState {
   return act(s, (current) => sleepAtHotel(current, night!.route.mode, current.revision, night!.route.viaPlaceId ?? null));
 }
 
-/** One step of the active place encounter: the first usable choice, the quiz answer, or go on. */
-function encounterStep(s: GameState, allCorrect: boolean): GameState {
+/** One step of the active place encounter: the first usable choice, or go on. */
+function encounterStep(s: GameState): GameState {
   const active = s.activeEncounter!;
   const event = getActiveEncounterDefinition(active);
-  if (active.phase === "quiz") {
-    const question = event.quiz!.question;
-    const answer = allCorrect ? question.correctOptionId : question.options.find((option) => option.id !== question.correctOptionId)!.id;
-    return act(s, (current) => answerEncounterQuiz(current, answer, current.revision));
-  }
   if (active.frame.choices.length) {
     const choice = active.frame.choices.find((item) => getEncounterOptionAvailability(s, item.index).available);
     expect(choice, `${event.id}: no usable choice`).toBeDefined();
@@ -103,7 +98,7 @@ function playMilano(allCorrect: boolean): GameState {
       const { landmarkId } = s.activeTourism;
       if (!guidesOpened.includes(landmarkId)) guidesOpened.push(landmarkId);
       s = act(s, (current) => advanceTourismGuide(current, current.revision));
-    } else if (s.activeEncounter) s = encounterStep(s, allCorrect);
+    } else if (s.activeEncounter) s = encounterStep(s);
     else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
     else if (s.activeBattle?.phase === "result") {
       // The result screen's 戻る: a special battle returns to its place, the others to free time.

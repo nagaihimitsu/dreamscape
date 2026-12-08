@@ -1,4 +1,4 @@
-import { encounters, getCityContent, scenes } from "../content";
+import { getCityContent, scenes } from "../content";
 import { sceneRunsIn } from "../content/journeys";
 import type { TravelEvent } from "../content/travel-schemas";
 import { getPlayerDeparture } from "./city-travel";
@@ -60,11 +60,9 @@ function leastCost(state: GameState, event: TravelEvent, from: string): number {
   return Math.min(...there) + (event.admissionCost ?? 0) + Math.min(...back) + mainPartPayments(state, event.id).money;
 }
 
-/** Whether a scene (`# money: +N`, `# on_done: money +N`) or an encounter (its completion money) of the city may still pay the party. */
+/** Whether a scene of the city (`# money: +N`, `# on_done: money +N`) may still pay the party. */
 function moneyMayCome(state: GameState): boolean {
   const city = state.currentCityId;
   return scenes.some((scene) => sceneRunsIn(scene, city) && (scene.repeat === "always" || !state.seenEncounterIds.includes(scene.id)) &&
-      ((scene.done.money ?? 0) > 0 || scene.options.some((option) => (option.money ?? 0) > 0))) ||
-    encounters.encounters.some((item) => item.cityId === city && (item.completionMoney ?? 0) > 0 &&
-      (!!item.repeatable || !state.completedEncounterIds.includes(item.id)));
+      ((scene.done.money ?? 0) > 0 || scene.options.some((option) => (option.money ?? 0) > 0)));
 }

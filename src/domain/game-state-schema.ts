@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 27;
+export const GAME_STATE_VERSION = 28;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -206,11 +206,6 @@ export const gameStateSchema = z.object({
   // The authored story state of the common condition system: the flags (stage 3a) that progression/story.json declares
   // and a scene's `# set:` writes, each once. `lines` (lines → reached step) belongs to a dropped design and stays empty.
   storyProgress: z.object({ lines: z.record(stableContentId, stableContentId), flags: uniqueStrings }).strict(),
-  encounterRewards: z.record(stableContentId, z.object({
-    roll: z.number().int().min(0).max(9999),
-    chancePercent: z.number().int().min(0).max(100),
-    won: z.boolean(),
-  }).strict()),
   activeEncounter: activeEncounterSchema.nullable(),
   // The moment record (stage 3b): the visit, finale or date running now, with its main group and position.
   occasion: occasionSchema.nullable(),

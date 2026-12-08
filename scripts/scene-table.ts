@@ -2,13 +2,12 @@ import type { Condition } from "../src/content/condition-schemas";
 import type { EncounterDefinition } from "../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../src/content/encounter-entry-rules";
 import { fnvHash } from "../src/content/fingerprint";
-import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneDone, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
+import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
 import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
 import type { ContentWarning } from "./content-report";
 
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
-// place files with their option tables, and the encounter catalogs read as the same table (the same scenes at the same moments with the
-// same money; no journey has one since Milan moved to place files on 2026-11-13).
+// place files with their option tables.
 // Pure: the caller passes the read place files and the parsed catalogs.
 
 /** Where the catalogs point at a main part: the address (a place file's knot) of each guide, battle, date, arrival and epilogue. */
@@ -139,7 +138,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       ...(inserted || momentQuiz ? { priority: head.priority } : {}), order,
       repeat: head.repeat ?? "once", people: head.people, ...(head.when && (inserted || momentQuiz) ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
-      conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data), origin: "place",
+      conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });
   // `visit any`, a bare `hotel` or a trip without places names no city: the scene is of the city whose folder holds its file; in
@@ -239,32 +238,6 @@ export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmar
     } as EncounterDefinition,
     rule: { encounterId: entry.id, priority: entry.priority, ...(entry.when ? { when: entry.when } : {}) },
   };
-}
-
-/** The encounter catalog read as the scene table (content:build converts it, nothing is moved; only the tests' fixtures write one now). */
-export function catalogScenes(encounters: readonly EncounterDefinition[], rules: readonly EncounterEntryRule[], fingerprint: (storyId: string) => string): SceneEntry[] {
-  return encounters.map((event, order) => {
-    const rule = rules.find((item) => item.encounterId === event.id);
-    const done: SceneDone = {
-      ...(event.completionItemId ? { items: [event.completionItemId] } : {}),
-      ...(event.completionMoney ? { money: event.completionMoney } : {}),
-    };
-    return {
-      id: event.id, kind: "encounter", title: event.titleJa, cityId: event.cityId, story: { storyId: event.storyId },
-      at: event.landmarkId ? [{ visit: event.landmarkId }] : [], ...(rule?.priority !== undefined ? { priority: rule.priority } : { priority: "after observe" as const }), order,
-      repeat: event.repeatable ? "always" : "once", people: [], ...(rule?.when ? { when: rule.when } : {}),
-      options: event.options.map((option) => ({
-        id: option.id, knot: event.storyId.split("/").at(-1)!,
-        ...(option.requiresItemId ? { requires: [{ item: { id: option.requiresItemId, is: "held" as const } }] } : {}),
-        ...(option.giftItemId ? { give: { item: option.giftItemId, to: "heroine" } } : {}),
-        ...(option.consumeItemId ? { use: option.consumeItemId } : {}),
-        ...(option.cost ? { money: -option.cost } : {}),
-        ...(option.responseProfileId ? { profile: option.responseProfileId } : {}),
-        ...(option.deferCompletion ? { later: true as const } : {}),
-      })),
-      done, conds: [], knots: [], fingerprint: fingerprint(event.storyId), origin: "catalog",
-    };
-  });
 }
 
 /** The references a scene's options and done effects make, checked against the declared content. */

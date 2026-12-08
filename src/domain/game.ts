@@ -99,7 +99,6 @@ export function createGame(
     seenEncounterIds: [],
     itemUses: {},
     storyProgress: { lines: {}, flags: [] },
-    encounterRewards: {},
     activeEncounter: null,
     occasion: null,
     tour: null,

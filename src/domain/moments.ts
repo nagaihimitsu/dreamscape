@@ -50,7 +50,7 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
  * moment quizzes (a battle's knot with `# at:`, 時点のクイズ; 2026-11-18).
  */
 export function scenesAt(moment: Moment): SceneEntry[] {
-  return scenes.filter((scene) => scene.origin === "place" && runsAtMoment(scene) && scene.at.some((at) => atMatches(at, moment, scene)));
+  return scenes.filter((scene) => runsAtMoment(scene) && scene.at.some((at) => atMatches(at, moment, scene)));
 }
 /**
  * Whether a battle is a moment quiz (時点のクイズ: its knot says `# at: depart|epilogue …`; 2026-11-18): it runs only as its moment's
@@ -61,7 +61,7 @@ export const isMomentQuiz = (battleId: string): boolean => scenes.some((scene) =
 export const momentHasScenes = (moment: Moment) => scenesAt(moment).length > 0;
 /** A tour leg's narration (`# scene: tour_leg`; tour stage 2b), if its leg has one (content:build allows one per leg). */
 export const narrationAt = (moment: Extract<Moment, { kind: "tour" }>): SceneEntry | undefined =>
-  scenes.find((scene) => scene.origin === "place" && scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene)));
+  scenes.find((scene) => scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene)));
 
 const byFile = (left: SceneEntry, right: SceneEntry) => {
   const [a, b] = [left.story.storyId, right.story.storyId];

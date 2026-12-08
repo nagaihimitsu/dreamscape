@@ -24,6 +24,7 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
       { id: "lm_a", cityId: "town", guideStoryId: "tourism/a" }, { id: "lm_b", cityId: "town" }, { id: "lm_c", cityId: "town", observation: false },
     ],
     encounters: [{ id: "en_gift", cityId: "town", completionItemId: "key", options: [{ giftItemId: "key" }, {}] }],
+    sceneItems: [{ sceneId: "en_gift", cityId: "town", gives: ["key"], spends: ["key"], at: [{ visit: "lm_a" }] }],
     items: [{ id: "key", cityId: "town" }],
     dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
     travel: [{ cityId: "town", hotelPlaceId: "hotel", initialBudget: 120,
@@ -45,16 +46,14 @@ describe("check 9: a way to clear every city", () => {
 
   it("stops a finale that can never show on the map, naming the city", () => {
     expect(progressionErrors(town({ when: { battlesPlayed: { city: "town", atLeast: 4 } } }))[0]).toMatch(/^No way to clear city town: .*fin/);
-    // The budget is 120 and no scene pays: money >= 3000 is never met (3.9 (a)).
+    // The budget is 120: money >= 3000 is never met (3.9 (a)).
     expect(progressionErrors(town({ when: { money: { atLeast: 3000 } } }))).toHaveLength(1);
-    const paying = town({ when: { money: { atLeast: 3000 } } }, { encounters: [{ id: "en_pay", cityId: "town", repeatable: true, completionMoney: 10, options: [{}] }] });
-    expect(progressionErrors(paying)).toEqual([]);
     // A special battle that waits for the finale, read by the finale: never.
     const cycle = town({ when: { battlePlayed: "bt_b" } });
     expect(progressionErrors({ ...cycle, storyBattles: [{ battleId: "bt_b", requiredEpisodeIds: [], when: { cityCompleted: "town" } }] })).toHaveLength(1);
     // An item no scene gives is never held; one a scene gives is.
     expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }))).toEqual([]);
-    expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }, { encounters: [] }))).toHaveLength(1);
+    expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }, { encounters: [], sceneItems: [] }))).toHaveLength(1);
   });
 
   it("reads a round trip's other city as visited before (行き来できる都市, 2026-11-29): its clear may come first", () => {

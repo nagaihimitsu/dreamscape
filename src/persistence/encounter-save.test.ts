@@ -18,7 +18,7 @@ const initial: DebugSettings = {
 };
 
 describe("encounter save protection", () => {
-  it("persists the preselected tickets and rejects a stale competing choice", () => {
+  it("persists the chosen reply and rejects a stale competing choice", () => {
     let state = createDebugState(initial);
     for (let count = 0; !state.activeEncounter!.frame.choices.length && count < 100; count++)
       state = advanceEncounter(state, state.revision);
@@ -27,8 +27,6 @@ describe("encounter save protection", () => {
     expect(saveGame(storage, state).ok).toBe(true);
     const first = chooseEncounter(state, 0, state.revision);
     const other = chooseEncounter(state, 1, state.revision);
-    expect(first.activeEncounter?.romanceRoll).toEqual(state.activeEncounter?.romanceRoll);
-    expect(first.activeEncounter?.rewardRoll).toEqual(state.activeEncounter?.rewardRoll);
     expect(saveGame(storage, first, state).ok).toBe(true);
     expect(saveGame(storage, other, state).ok).toBe(false);
     const loaded = loadGame(storage);
@@ -36,7 +34,7 @@ describe("encounter save protection", () => {
     if (loaded.status === "loaded") expect(loaded.state.activeEncounter).toEqual(first.activeEncounter);
   });
 
-  it("blocks other activity and reward mutation while an encounter is active", () => {
+  it("blocks other activity while an encounter is active", () => {
     const state = createDebugState(initial);
     expect(getBattleAvailability(state, "milano_galleria_01").available).toBe(false);
     expect(getTourismAvailability(state, "galleria_vittorio_emanuele_ii").available).toBe(false);

@@ -1,4 +1,3 @@
 /* An encounter's own (the scene, its window and who stands there: conversation.css, stage-cast.css; its replies:
-   conversation-choices.css): its place's photo and a wayside quiz's question in the window. */
+   conversation-choices.css): its place's photo. */
 .encounter-background { width: 100%; height: 100%; display: block; object-fit: cover; }
-.encounter-dialogue .encounter-quiz-prompt { font-size: var(--ds-text-large); line-height: var(--ds-leading-body); }

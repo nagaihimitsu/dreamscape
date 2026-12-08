@@ -26,7 +26,7 @@ type MusicFrame = { bgm?: string; ambience?: string; quiet?: string } | null;
 /** The parts of the game state the music reads (GameState has them). */
 export type MusicGame = {
   travel: { minute: number; currentPlaceId: string };
-  activeEncounter: { phase: string; frame: MusicFrame } | null;
+  activeEncounter: { frame: MusicFrame } | null;
   activeEpilogue: { kind?: string; logoComplete?: boolean; frame: MusicFrame } | null;
   activeTourism: { phase: string; frame: MusicFrame } | null;
   /** A battle without a frame (a call's question, its result) keeps its frame's `# bgm:` and `# ambience:` (src/domain/battle.ts). */
@@ -82,10 +82,9 @@ function lineOnScreen(game: MusicGame): MusicFrame {
           : game.activeDate?.frame ?? null;
 }
 
-/** A quiz's question part is on screen: a battle in any phase but its conversation, an encounter's question and its answer. */
+/** A quiz's question part is on screen: a battle in any phase but its conversation. */
 function quizOnScreen(game: MusicGame): boolean {
-  if (game.activeEncounter) return game.activeEncounter.phase === "quiz" || game.activeEncounter.phase === "feedback";
-  if (game.activeEpilogue || game.activeTourism) return false;
+  if (game.activeEncounter || game.activeEpilogue || game.activeTourism) return false;
   return !!game.activeBattle && game.activeBattle.phase !== "dialogue";
 }
 

@@ -283,19 +283,17 @@ export function unfindableClueConditionWarnings(content: Pick<ConditionContent, 
         "observation finds (its landmark has observation: false); give it in a scene, or the scene never runs or the choice never shows (not stopped)",
     }))));
 }
-type EntryRule = { encounterId: string; at?: readonly string[]; priority?: number | `after ${string}`; when?: Condition; quizAfterLandmarkBattle?: true };
+type EntryRule = { encounterId: string; priority?: number | `after ${string}`; when?: Condition };
 
 /**
  * An entry rule looked up while observing or before the landmark's main part whose `when` needs
  * its own landmark's episode or battle: those come only after the observation (the first visit),
- * and then the map no longer leads to the landmark, so it is never offered (the Milan case). A
- * quiz that waits for the landmark's battle is skipped: its observation ignores `when`.
+ * and then the map no longer leads to the landmark, so it is never offered (the Milan case).
  */
 function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
   return rules.flatMap((rule): ConditionWarning[] => {
     const encounter = content.encounters.find((item) => item.id === rule.encounterId);
-    if (!encounter?.landmarkId || !rule.when || rule.quizAfterLandmarkBattle || (rule.at && rule.at.some((moment) => moment !== "observe")) ||
-        (typeof rule.priority === "number" && rule.priority > 0)) return [];
+    if (!encounter?.landmarkId || !rule.when || (typeof rule.priority === "number" && rule.priority > 0)) return [];
     const own = requiredLeaves(rule.when).flatMap((leaf) => {
       if ("episodeCompleted" in leaf && content.episodes.find((item) => item.id === leaf.episodeCompleted)?.landmarkId === encounter.landmarkId)
         return [`episode ${leaf.episodeCompleted}`];

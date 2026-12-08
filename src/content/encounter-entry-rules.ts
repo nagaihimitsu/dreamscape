@@ -3,16 +3,6 @@ import { contentId as id } from "./content-id";
 import { conditionSchema } from "./condition-schemas";
 
 /**
- * When an encounter is looked up: the observation at the encounter's own
- * landmark (also when `at` and `priority` are left out). An encounter of a place
- * file's knot with the head tags `# at: visit <landmark>` and `# priority:` gets its
- * rule from content:build (scripts/scene-table.ts) with `priority` instead.
- */
-const momentsSchema = z.custom<["observe"]>().superRefine((value, context) => {
-  if (!Array.isArray(value) || value.length !== 1 || value[0] !== "observe")
-    context.addIssue({ code: "custom", message: 'Encounters written in JSON are met while observing: at must be ["observe"] (place an encounter elsewhere with the head tags of its Ink)' });
-});
-/**
  * The encounter's place at its landmark's visit (the unified event design, stage 1): a negative
  * number before the main part (guide, observation, battle), a positive one after it (from the
  * battle result's 「街歩きへ」), "after observe" while observing (as an encounter without it);
@@ -31,23 +21,17 @@ export const visitPrioritySchema = z.union([
   z.literal("after leg"),
 ]);
 export type VisitPriority = z.infer<typeof visitPrioritySchema>;
+/**
+ * When an inserted scene of a place file runs (content:build writes one rule for each, from its head tags `# priority:` and
+ * `# when:`/`# until:`; scripts/scene-table.ts insertedSceneEncounter). An author writes none (the JSON form with its own moment
+ * and a quiz after the landmark's battle was removed on 2026-12-07, docs/17 stage 1).
+ */
 const ruleSchema = z.object({
   encounterId: id,
-  at: momentsSchema.optional(),
   priority: visitPrioritySchema.optional(),
   /** When the encounter can be met (src/content/condition-schemas.ts); without it, always. */
   when: conditionSchema.optional(),
-  /**
-   * An encounter with a quiz that waits for the landmark's battle: it can be
-   * met during the first observation, before its `when` holds (its story
-   * then ends without the quiz); met after the battle was played, it goes on
-   * to the quiz. No journey uses it since Milan's encounters became place
-   * file scenes (2026-11-13); tests/fixtures/catalog-encounters keeps it
-   * covered.
-   */
-  quizAfterLandmarkBattle: z.literal(true).optional(),
-}).strict().refine((rule) => rule.at === undefined || rule.priority === undefined,
-  "An entry rule has either at or priority");
+}).strict();
 
 export const encounterEntryRulesSchema = z.object({
   schemaVersion: z.literal(2),
@@ -60,18 +44,3 @@ export const encounterEntryRulesSchema = z.object({
 
 export type EncounterEntryRules = z.infer<typeof encounterEntryRulesSchema>;
 export type EncounterEntryRule = EncounterEntryRules["entries"][number];
-
-/** A rule names an existing encounter; the quiz-after-battle flag needs a quiz. (Its `when` is checked by condition-validation.ts.) */
-export function validateEncounterEntryRules(
-  rules: EncounterEntryRules,
-  encounters: readonly { id: string; quiz?: unknown }[],
-): void {
-  for (const rule of rules.entries) {
-    const event = encounters.find((item) => item.id === rule.encounterId);
-    if (!event) throw new Error(`Unknown encounter entry: ${rule.encounterId}`);
-    if (rule.quizAfterLandmarkBattle && !event.quiz)
-      throw new Error(`A quiz after the landmark battle needs an encounter with a quiz: ${rule.encounterId}`);
-    if (rule.quizAfterLandmarkBattle && typeof rule.priority === "number")
-      throw new Error(`A quiz after the landmark battle is met while observing: ${rule.encounterId} has priority ${rule.priority}`);
-  }
-}

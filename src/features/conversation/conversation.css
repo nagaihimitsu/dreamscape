@@ -94,7 +94,7 @@
   flex: 0 1 auto;
   min-height: min(var(--vn-window-height), 100%);
 }
-.vn-window:not(:has(.phone-screen, .letter-sheet, .encounter-quiz-prompt, .quiz-question, .quiz-feedback)) { height: var(--vn-window-height); }
+.vn-window:not(:has(.phone-screen, .letter-sheet, .quiz-question, .quiz-feedback)) { height: var(--vn-window-height); }
 /* The glass: no edge line and no shadow; its edges melt into the scene (--ds-glass-mask), as a soft light over it. */
 .vn-window::before {
   content: "";

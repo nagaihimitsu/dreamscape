@@ -56,16 +56,15 @@ const offersChoice = (frame: LineFrame) => !!frame?.choices.some((choice) => !ch
 
 /**
  * What a saved change (`previous` → `next`) did for the measure: a new line shown (the line on screen changed its
- * text), the first choice shown, a quiz answered (a battle's or an encounter's), a date started. Free time is the
+ * text), the first choice shown, a battle's quiz answered, a date started. Free time is the
  * screen's (GameApp). Never a relationship value.
  */
 export function introChange(previous: GameState, next: GameState): { lines: number; milestones: IntroMilestone[] } {
   const before = lineOnScreen(previous);
   const after = lineOnScreen(next);
   const milestones: IntroMilestone[] = [];
-  if (offersChoice(after) || (next.activeEncounter?.phase === "quiz" && previous.activeEncounter?.phase !== "quiz")) milestones.push("choice");
-  if ((next.activeBattle?.answers.length ?? 0) > (previous.activeBattle?.answers.length ?? 0) ||
-      (next.activeEncounter?.phase === "feedback" && previous.activeEncounter?.phase !== "feedback")) milestones.push("quiz");
+  if (offersChoice(after)) milestones.push("choice");
+  if ((next.activeBattle?.answers.length ?? 0) > (previous.activeBattle?.answers.length ?? 0)) milestones.push("quiz");
   if (next.activeDate && next.activeDate.dateId !== previous.activeDate?.dateId) milestones.push("date");
   return { lines: after?.text && after.text !== before?.text ? 1 : 0, milestones };
 }

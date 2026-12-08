@@ -84,7 +84,7 @@ describe("condition records of the sample journey's encounters (seenEncounterIds
     // Choosing to tuck it into her guidebook gives it away: the status and the option are written at the same moment,
     // before the scene ends (a save in between keeps both).
     const chosen = saved(choose(state, GIFT, "guidebook"));
-    expect(chosen.activeEncounter).toMatchObject({ encounterId: GIFT, selectedOptionId: "guidebook" });
+    expect(chosen.activeEncounter).toMatchObject({ encounterId: GIFT, chosen: [{ optionId: "guidebook" }] });
     expect(chosen.inventory).toEqual({ [BOOKMARK]: "gifted" });
     expect(chosen.itemUses).toEqual({ [BOOKMARK]: { encounterId: GIFT, optionId: "guidebook" } });
     expect(chosen.seenEncounterIds).toEqual([STALL, GIFT]);
@@ -128,7 +128,7 @@ describe("condition records of the sample journey's encounters (seenEncounterIds
     expect(() => validateGameState({ ...chosen, itemUses: { [BOOKMARK]: { encounterId: GIFT, optionId: "guidebook" } } })).toThrow(usesMessage);
     // The gift running with 「また今度」 chosen: a gifted bookmark recorded as given by `give` is not that choice.
     const putOff = choose(finish(choose(cityStart("mihon"), STALL, "drawn")), GIFT, "later");
-    expect(putOff.activeEncounter).toMatchObject({ encounterId: GIFT, selectedOptionId: "later" });
+    expect(putOff.activeEncounter).toMatchObject({ encounterId: GIFT, chosen: [{ optionId: "later" }] });
     expect(putOff.inventory).toEqual({ [BOOKMARK]: "held" });
     expect(() => validateGameState({ ...putOff, inventory: { [BOOKMARK]: "gifted" },
       itemUses: { [BOOKMARK]: { encounterId: GIFT, optionId: "give" } } })).toThrow(usesMessage);

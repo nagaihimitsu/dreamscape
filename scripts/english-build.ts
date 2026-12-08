@@ -183,7 +183,7 @@ export function buildEnglish(sources: ContentSources, content: {
       const compiled = compileEnglish(compiledFrom, lines, japanese, englishFile, (knots) => differs(englishFile, knots, []), warnings);
       part.stories[storyId] = compiled;
       for (const scene of content.scenes.scenes.filter((item) => item.story.storyId === storyId)) {
-        part.sceneFingerprints[sceneFingerprintKey(storyId, scene.story.knot)] = scene.origin === "place" && scene.story.knot
+        part.sceneFingerprints[sceneFingerprintKey(storyId, scene.story.knot)] = scene.story.knot
           ? placeFingerprint(compiled, scene.knots, scene.fingerprint) : fnvHash(compiled);
       }
     }

@@ -111,7 +111,7 @@
           },
           "storyId": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*(?:\\/[a-z][a-z0-9_]*)+(?:\\.[a-z][a-z0-9_]*){0,2}$"
+            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)?$"
           },
           "options": {
             "type": "array",
@@ -122,21 +122,6 @@
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9_]*$"
                 },
-                "textEn": {
-                  "type": "string",
-                  "minLength": 1,
-                  "language": "en"
-                },
-                "translationJa": {
-                  "type": "string",
-                  "minLength": 1,
-                  "language": "ja"
-                },
-                "cost": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
                 "requiresItemId": {
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9_]*$"
@@ -146,10 +131,6 @@
                   "pattern": "^[a-z][a-z0-9_]*$"
                 },
                 "giftItemId": {
-                  "type": "string",
-                  "pattern": "^[a-z][a-z0-9_]*$"
-                },
-                "responseProfileId": {
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9_]*$"
                 },
@@ -165,11 +146,6 @@
           },
           "repeatable": {
             "type": "boolean"
-          },
-          "completionMoney": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
           },
           "completionItemId": {
             "type": "string",
@@ -222,174 +198,6 @@
               ],
               "additionalProperties": false
             }
-          },
-          "quiz": {
-            "type": "object",
-            "properties": {
-              "question": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]*$"
-                  },
-                  "questionJa": {
-                    "type": "string",
-                    "minLength": 1,
-                    "language": "ja"
-                  },
-                  "options": {
-                    "minItems": 3,
-                    "maxItems": 3,
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "string",
-                          "enum": [
-                            "A",
-                            "B",
-                            "C"
-                          ]
-                        },
-                        "textJa": {
-                          "type": "string",
-                          "minLength": 1,
-                          "language": "ja"
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "textJa"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "correctOptionId": {
-                    "type": "string",
-                    "enum": [
-                      "A",
-                      "B",
-                      "C"
-                    ]
-                  },
-                  "hintJa": {
-                    "type": "string",
-                    "minLength": 1,
-                    "language": "ja"
-                  },
-                  "correctExplanationJa": {
-                    "type": "string",
-                    "minLength": 1,
-                    "language": "ja"
-                  },
-                  "incorrectExplanationJa": {
-                    "type": "string",
-                    "minLength": 1,
-                    "language": "ja"
-                  },
-                  "sources": {
-                    "minItems": 1,
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "publisher": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "title": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "url": {
-                          "type": "string",
-                          "format": "uri"
-                        },
-                        "checkedAt": {
-                          "type": "string",
-                          "format": "date",
-                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-                        },
-                        "claimType": {
-                          "type": "string",
-                          "enum": [
-                            "documented_fact",
-                            "interpretation",
-                            "legend"
-                          ]
-                        },
-                        "claimJa": {
-                          "type": "string",
-                          "minLength": 1,
-                          "language": "ja"
-                        }
-                      },
-                      "required": [
-                        "publisher",
-                        "title",
-                        "url",
-                        "checkedAt",
-                        "claimType",
-                        "claimJa"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "difficulty": {
-                    "type": "string",
-                    "enum": [
-                      "easy",
-                      "medium",
-                      "hard"
-                    ]
-                  }
-                },
-                "required": [
-                  "id",
-                  "questionJa",
-                  "options",
-                  "correctOptionId",
-                  "hintJa",
-                  "correctExplanationJa",
-                  "incorrectExplanationJa",
-                  "sources",
-                  "difficulty"
-                ],
-                "additionalProperties": false
-              },
-              "chancePercent": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 100
-              },
-              "rewardItemId": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*$"
-              },
-              "wonStoryId": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*(?:\\/[a-z][a-z0-9_]*)+(?:\\.[a-z][a-z0-9_]*){0,2}$"
-              },
-              "lostStoryId": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*(?:\\/[a-z][a-z0-9_]*)+(?:\\.[a-z][a-z0-9_]*){0,2}$"
-              },
-              "alreadyStoryId": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*(?:\\/[a-z][a-z0-9_]*)+(?:\\.[a-z][a-z0-9_]*){0,2}$"
-              }
-            },
-            "required": [
-              "question",
-              "chancePercent",
-              "rewardItemId",
-              "wonStoryId",
-              "lostStoryId",
-              "alreadyStoryId"
-            ],
-            "additionalProperties": false
           }
         },
         "required": [

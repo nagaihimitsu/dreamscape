@@ -5,18 +5,15 @@
  * A city qualifies when it has every required role: a normal episode whose
  * landmark (with its guide) holds the episode's battle, the place hosting that
  * episode's map event plus a walk route, and a city finale with an epilogue.
- * The optional roles (special battles B and C, an encounter that gives an item,
- * a normal date) are copied when the city has them and are listed as missing
+ * The optional roles (special battles B and C, a normal date) are copied when the city has them and are listed as missing
  * otherwise. Candidates: the sample journey when it is loaded (npm run
  * dev:sample, unit tests), then the available city missing the fewest optional
  * roles (the first in manifest order on a tie).
  */
-import { placeSceneById } from "../domain/scene-effects";
 import type {
   BattleDefinition, CityContent, DateDefinition, DateDestination, EpisodeDefinition, LandmarkDefinition,
   StoryBattle, TourismClue,
 } from "../content";
-import type { EncounterCatalog, EncounterDefinition } from "../content/encounter-schemas";
 import type { Journey } from "../content/journey-catalog";
 import { isTourOnlyPlace, type TravelEvent, type TravelPlace, type TravelRoute } from "../content/travel-schemas";
 
@@ -32,15 +29,14 @@ export type DebugTemplateContent = {
   landmarks: readonly LandmarkDefinition[];
   tourismClues: readonly TourismClue[];
   storyBattles: readonly StoryBattle[];
-  encounters: Pick<EncounterCatalog, "items" | "encounters">;
   dates: readonly DateDefinition[];
   dateDestinations: readonly DateDestination[];
 };
 
-export type OptionalTemplateRole = "special_b" | "special_c" | "encounter" | "date";
-export const optionalTemplateRoles: readonly OptionalTemplateRole[] = ["special_b", "special_c", "encounter", "date"];
+export type OptionalTemplateRole = "special_b" | "special_c" | "date";
+export const optionalTemplateRoles: readonly OptionalTemplateRole[] = ["special_b", "special_c", "date"];
 export const optionalTemplateRoleLabels: Record<OptionalTemplateRole, string> = {
-  special_b: "推理クイズB（矛盾追及）", special_c: "推理クイズC（証拠連結）", encounter: "品物をくれる道中交流", date: "デート",
+  special_b: "推理クイズB（矛盾追及）", special_c: "推理クイズC（証拠連結）", date: "デート",
 };
 
 export type TemplateSpecial = { storyBattle: StoryBattle; battle: BattleDefinition; landmark: LandmarkDefinition };
@@ -53,7 +49,6 @@ export type DebugTemplate = {
   finale: { episode: EpisodeDefinition; battle: BattleDefinition };
   special_b?: TemplateSpecial;
   special_c?: TemplateSpecial;
-  encounter?: { encounter: EncounterDefinition; item: EncounterCatalog["items"][number] };
   date?: { date: DateDefinition; destination: DateDestination };
   /** Optional roles this city does not have, in the order of optionalTemplateRoles. */
   missing: OptionalTemplateRole[];
@@ -130,24 +125,13 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
       content.tourismClues.some((clue) => clue.id === id && clue.landmarkId === landmark.id));
     return battle && landmark && battle.reasoning && ownClues(battle.reasoning.caseClueIds) ? [{ storyBattle, battle, landmark }] : [];
   })[0];
-  // A plain encounter that gives an item of this city: no quiz, no item needed to choose.
-  // A place file's encounter (stage 3a) gives its item by # on_done: item and needs nothing by # give:/# use:/# requires:.
-  const encounter = content.encounters.encounters.flatMap((event) => {
-    const place = placeSceneById(event.id);
-    const plain = place ? place.kind === "encounter" && place.options.every((option) => !option.give && !option.use && !option.requires)
-      : event.options.every((option) => !option.requiresItemId && !option.consumeItemId && !option.giftItemId);
-    const itemId = place ? place.done.items?.[0] : event.completionItemId;
-    const item = event.cityId === cityId && !event.quiz && plain
-      ? content.encounters.items.find((entry) => entry.id === itemId && entry.cityId === cityId) : undefined;
-    return item ? [{ encounter: event, item }] : [];
-  })[0];
   const date = content.dates.flatMap((entry) => {
     const destination = entry.kind === "normal" && travel.events.some((event) => event.id === entry.id && event.category === "date")
       ? content.dateDestinations.find((item) => item.id === entry.destinationId && item.cityId === cityId) : undefined;
     return destination ? [{ date: entry, destination }] : [];
   })[0];
 
-  const roles = { special_b: special("B"), special_c: special("C"), encounter, date };
+  const roles = { special_b: special("B"), special_c: special("C"), date };
   const missing = optionalTemplateRoles.filter((role) => !roles[role]);
   const note = missing.length
     ? `元にした${city.city.nameJa}に${missing.map((role) => optionalTemplateRoleLabels[role]).join("・")}がないため、仮の場面にもありません。`
