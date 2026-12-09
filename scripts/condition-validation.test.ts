@@ -197,7 +197,7 @@ describe("condition build warnings", () => {
   });
 
   it("gives every condition warning kind a label in the build report", () => {
-    expect(CONTENT_WARNING_LABELS["never-offered"]).toBe("encounter(s) or date(s) whose condition can never be met where it is checked");
+    expect(CONTENT_WARNING_LABELS["never-offered"]).toBe("scene(s) whose condition can never be met where it is checked");
     expect(CONTENT_WARNING_LABELS["map-condition-trip"]).toBe("map condition(s) of scenes reading the time, rides or money, which the trip to the scene changes");
   });
 });
