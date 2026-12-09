@@ -232,32 +232,32 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 ### IDの付け方
 
-会話（ストーリー）・クイズ・問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にする。頭は `<接頭辞>_<都市ID>`（例：`gt_delhi`、`smp_mihon`）。接頭辞を持たないミラノ編は、都市ID `milano` を頭にする。同じ文を見本の編の [README](../authoring/templates/sample_trip/README.md#idの付け方) にも置いている。
+場面と問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にする。頭は `<接頭辞>_<都市ID>`（例：`gt_delhi`、`smp_mihon`）。接頭辞を持たないミラノ編は、都市ID `milano` を頭にする。場面に種類はない（[場面を1つにする](17_ONE_SCENE.md)）が、名前の役割の語は、場面で起きることで選ぶ。同じ文を見本の編の [README](../authoring/templates/sample_trip/README.md#idの付け方) にも置いている。
 
-| 種類 | 場面のID（knot の名前。`cities/<都市>/` の場所のファイルに書く） | 問題ID（場面の中の `::: quiz` の欄） |
+| 場面で起きること | 場面のID（knot の名前。`cities/<都市>/` の場所のファイルに書く） | 問題ID（場面の中の `::: quiz` の欄） |
 | --- | --- | --- |
-| 通常戦 | 観光地の `scene:` の場面（観光地の場所のファイル `<頭>_<観光地>.ink` の knot。`journey:scaffold` は `<頭>_main_<観光地>_battle`） | `<頭>_<観光地>_<話題>` |
-| 特殊戦B・C | 観光地の `scene:` の場面（`<頭>_special_b_<観光地>`、Cは `special_c`。観光地の場所のファイルの knot。手伝いの knot は `<場面のID>_claim`・`_press`） | `<頭>_<観光地>_<話題>` |
+| 観光地の案内・観察・クイズ | 観光地の場所のファイル `<頭>_<観光地>.ink` の knot（同じIDの地図の出来事から行く。`journey:scaffold` は `<頭>_main_<観光地>_battle` を本筋の観光地の場面として読む） | `<頭>_<観光地>_<話題>` |
+| 推理クイズ（B・C）のある観光地 | `<頭>_special_b_<観光地>`、Cは `special_c`（観光地の場所のファイルの knot。手伝いの knot は `<場面のID>_claim`・`_press`） | `<頭>_<観光地>_<話題>` |
 | 都市フィナーレ | 都市の最後の地図の場面 `<頭>_finale_battle`（同じIDの地図の出来事から行く。会場の地点の場所のファイルの knot。docs/17 段階2c-3a・3c-1） | `<頭>_finale_<話題>` |
-| 観光案内 | `<頭>_<観光地>_guide`（観光地の場面がトンネル `-> <knot> ->` で呼ぶふつうの knot。観光地の場所のファイルに書く。docs/17 段階3b） | なし |
-| デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<場所・出来事>`。デートの地点の場所のファイルの knot） | なし |
-| 道中交流・会話 | `<交流ID>`（`<頭>_<交流>`） | なし |
+| 観光地の案内 | `<頭>_<観光地>_guide`（観光地の場面がトンネル `-> <knot> ->` で呼ぶふつうの knot。観光地の場所のファイルに書く。docs/17 段階3b） | なし |
+| デート・告白・返事 | `<頭>_date_<場所・出来事>`（デートの地点の場所のファイルの knot。同じIDの地図の出来事から行く） | なし |
+| 時点に置く場面・続く場面 | `<頭>_<出来事>` | なし |
 | 到着・エピローグ | `<頭>_arrival`（到着の時点の場面）・`<頭>_epilogue`（宿の場所のファイルの knot。例：`gt_delhi_epilogue`） | なし |
 | 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・地図の地点のIDから都市名を除いた名前。例：`places/gt_delhi_red_fort`、`places/gt_delhi_lodhi_garden`、`places/gt_delhi_hotel_hub`）。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい（例：宿の屋上の告白と「待って」の後の `places/gt_agra_hotel_hub_dates`）。ツアーの行程の場面は、ツアーIDの名前の場所のファイル（`places/<ツアーID>`、例：`places/gt_agra_tour_fatehpur_sikri`） | なし |
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`delhi_red_fort` → `red_fort`）。ミラノは対決IDで使っている短い名前（`duomo`、`galleria`、`last_supper`、`castello`、`la_scala`、`brera`）。デートの「場所・出来事」は、デートで過ごす場所の短い名前（地点IDから都市名を除いた名前など）。2つのデートが同じ場所を使うときは、出来事を表す語（`milano_date_confession`）。
-- クイズの場面の knot の名前は、観光地の `scene:` に書く名前で、地図の出来事のIDでもある（地図の出来事のIDは場面のID。docs/17 段階3c-1。`journey:scaffold` は上の名前を作る）。
-- クイズは、その場面の knot の中の `::: quiz` の欄から、ビルドが作る。問題IDは欄の `::: quiz` の後の名前（docs/17 段階2c-2・2c-3a）。
+- 地図から行く場面の knot の名前は、地図の出来事のIDでもある（地図の出来事のIDは場面のID。docs/17 段階3c-1）。終わりの `_battle` は、クイズの場面を種類で分けていたころの名前の名残で、場面のIDは保存と声の住所に入るので変えていない。新しい場面に付ける必要はないが、`journey:scaffold` は観光地の場面とフィナーレを上の名前で探す。
+- クイズは、その場面の knot の中の `::: quiz` の欄から、ビルドが作る（クイズのIDはなく、場面のIDで呼ぶ）。問題IDは欄の `::: quiz` の後の名前（docs/17 段階2c-2・2c-3a）。
 
-問題ID ＝ `<頭>_<観光地>_<要点>`。クイズの場面の問題に使う。
+問題ID ＝ `<頭>_<観光地>_<要点>`。クイズの欄に使う。
 
-- 問題IDの「観光地」は、もっと短くしてよい。観光地IDの中の続いた語を使う（例：`agra_fort` → `fort`、`taj_mahal` → `taj`、`city_palace` → `palace`）。1つのクイズの中では同じ名前を使う。都市フィナーレは `finale`。
-- 特殊戦B・Cの問題は、観光地のあとに `b`・`c` を付ける（例：`milano_la_scala_b_q2`、`smp_mihon_market_b_q1`）。同じ観光地に対決が3つあっても分けられる。
+- 問題IDの「観光地」は、もっと短くしてよい。観光地IDの中の続いた語を使う（例：`agra_fort` → `fort`、`taj_mahal` → `taj`、`city_palace` → `palace`）。1つの場面の中では同じ名前を使う。都市フィナーレは `finale`。
+- 推理クイズ（B・C）のある場面の問題は、観光地のあとに `b`・`c` を付ける（例：`milano_la_scala_b_q2`、`smp_mihon_market_b_q1`）。同じ観光地にクイズのある場面が3つあっても分けられる。
 - 要点は短い英語（1〜3語。数字も使える。例：`gt_delhi_qutb_iron_pillar_fence` の `iron_pillar_fence`、`gt_delhi_humayun_1857_arrest` の `1857_arrest`）か、`q1`〜`q5`。
 - 問題IDは、すべての旅行編を通して重ならないようにする（本番のクイズの問題は `content:build` が調べる）。問題IDの形そのものは検査しない。
 - ツアーのID（ファイル名も同じ）は `<頭>_tour_<場所>`（例：`gt_agra_tour_fatehpur_sikri`）。行程・販売のIDはツアーの中で一意な短い語（`out`・`visit`・`back`、`hotel_desk`・`web`）。どれも保存データに入るので変えない（上の「ツアー」）。
-- 対決・エピソード・地図の出来事のIDも、同じ役割の語をそろえる（見本の編：`smp_mihon_main_clock_tower`、`smp_mihon_special_b_market`、`smp_mihon_special_c_library`）。ミラノ編の対決・デート・エピソードなどのIDは保存データに入るため、この決まりに合わせて変えていない（上の項目）。
+- 地図の出来事のIDは場面のIDなので、同じ役割の語がそろう（見本の編：`smp_mihon_main_clock_tower_battle`、`smp_mihon_special_b_market`、`smp_mihon_special_c_library`）。ミラノ編の場面などのIDは保存データに入るため、この決まりに合わせて変えていない（上の項目）。
 
 ### 予約された名前
 
@@ -419,7 +419,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 既存の入口を保ちながら、次の単位で処理を分担する。
 
 - 画面（`src/app/`・`src/components/`・`src/features/`）は表示・操作と、保存した後の状態の反映だけを持つ。お金や関係の値の計算はしない。
-- `src/domain/scene-quiz.ts`：場面の中のクイズの採点と、推理クイズの資料の選択・追及・組み合わせ（前の対決の `battle.ts` は2026-12-09の[場面を1つにする](17_ONE_SCENE.md)の段階2c-4でなくした。[観光・クイズ](04_BATTLE_TOURISM.md#バトル)）。`src/domain/tourism.ts`：案内・観察・発見・クイズとの行き来。案内を読み終えたときに共通の章の記録へ知らせる。`src/domain/chapter.ts`：エピソードと特殊戦が開く条件、エピソードと都市の完了の記録、街歩き。デートの開く条件（`when`・`until`）と道中交流の入場ルールの条件は、`src/domain/conditions.ts` の `meets` がエピソードなどの記録から決める（何も保存しない）。`src/domain/travel.ts`・`travel-game.ts`：旅行の事前の計算と、現在地・時刻・支払いの状態の更新。
+- `src/domain/scene-quiz.ts`：場面の中のクイズの採点と、推理クイズの資料の選択・追及・組み合わせ（前の対決の `battle.ts` は2026-12-09の[場面を1つにする](17_ONE_SCENE.md)の段階2c-4でなくした。[観光とクイズ](04_TOURISM_QUIZ.md#クイズ)）。`src/domain/tourism.ts`：案内・観察・発見・クイズとの行き来。案内を読み終えたときに共通の章の記録へ知らせる。`src/domain/chapter.ts`：エピソードと特殊戦が開く条件、エピソードと都市の完了の記録、街歩き。デートの開く条件（`when`・`until`）と道中交流の入場ルールの条件は、`src/domain/conditions.ts` の `meets` がエピソードなどの記録から決める（何も保存しない）。`src/domain/travel.ts`・`travel-game.ts`：旅行の事前の計算と、現在地・時刻・支払いの状態の更新。
 - `src/features/tourism/viewport.ts`：観察の画像の座標・拡大・動かせる範囲の計算。
 - **観察の写真を何枚も**（2026-11-30のユーザー判断「観察は増やせるのでは？」）：観光地の観察で見られる写真は、観光地の `imageAssetId`（1枚目。案内・クイズの背景と同じ）と、その後に続く任意の `observationImageAssetIds`（2枚目から、書いた順）。手がかりは任意の `imageAssetId` で、どの写真の上にあるかを書く（書かなければ観光地の `imageAssetId`）。`region` はその写真に対する割合（0〜1）なので、写真の外には出せない（スキーマ）。手がかり帳・推理クイズのケース資料・その拡大は、手がかりの写真で出す（`ClueImage.tsx`）。答えの後の写真の種明かしは、問いの任意の `revealImageAssetId` で観光地のほかの観察の写真を選べる（`revealRegion` と一緒に。書かなければ観光地の `imageAssetId`）。規則は `src/content/tourism-schemas.ts` の `observationPhotoIds`・`clueImageAssetId`。`content:build` は、知らない写真・観光地の写真の書き直し（`scripts/tourism-validation.ts` の `observationPhotoProblem`）、観光地の観察の写真でない手がかりの写真・種明かしの写真（`revealRegionProblem`）、ほかの旅行編の写真（`scripts/content-ownership.ts`）を止める。`journey:readiness` は観察の写真ごとに、仮の画像・ファイルのない画像を知らせる。`images:optimize` は観察の写真を元の大きさのまま変換し、出典・権利の一覧は観光地の名前の下に並べ。
   - 画面（`ObservationViewer.tsx`）：写真が2枚以上の観光地では、写真の左右に「‹」「›」（端の写真では出さない。読み上げは「前の写真」「次の写真」）、写真の下に写真の数だけの点（今の写真が白）を出す。写真全体を見ているとき（拡大していないとき）は、指で横に払う・はじくと切り替わる（SNS の札・旅の記録の写真と同じ `albumSwipeStep`。拡大しているときは、今までどおり写真が動く。マウスは払わない）。切り替えた写真は払った側から入る（動きを減らす設定では入りの動きなし）。今の写真の観察ポイントだけに印を出し、番号は写真ごとに1から。見つけた数は数字で出さず（今までどおり印の ✓）、読み上げは「写真 2 / 3」。写真を切り替えると、全体の表示に戻り、開いていた説明の札を閉じる。どの写真を見ているかは保存しない（観察を開き直すと1枚目）。「画像の出典と利用条件」は今の写真のもの。≡メニューの「画面の出典」は、種明かしや手がかり帳が出す2枚目からの写真も、場面の写真の後に並べる（`scene-on-screen.ts` の `screenPhotos`）。先読み（`preload-ahead.ts` の `observationRequests`）は、観光地の場面の間に2枚目からの写真（観察中は soon、案内中は idle）と、クイズの種明かしの写真を読む。
