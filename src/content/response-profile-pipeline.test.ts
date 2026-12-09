@@ -48,7 +48,7 @@ describe("response profile cross-file validation", () => {
   const confessionWith = async (line: string) => {
     const file = path.join(fixture, storySourceFile("milano_confession_01"));
     const [before, scene] = (await readFile(file, "utf8")).split("=== milano_confession_01 ===\n");
-    expect(scene).toMatch(/^# scene\n[^=]*# confession\n[^=]*# background:[^\n]*\n/);
+    expect(scene).toMatch(/^# scene\n(?:# [^\n]*\n)*?# confession\n(?:# [^\n]*\n)*?# background:[^\n]*\n/);
     await writeFile(file, `${before}=== milano_confession_01 ===\n${scene.replace(/(# background:[^\n]*\n)/, `$1${line}\n`)}`);
   };
 

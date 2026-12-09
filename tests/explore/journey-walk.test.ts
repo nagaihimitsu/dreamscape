@@ -159,8 +159,9 @@ const progressionContent = runtimeProgressionContent();
 /** The map scenes (docs/17 stage 3c-1): the stories done are counted among them, the quizzes among those with a quiz. */
 const mapSceneIds = new Set(progressionContent.mapScenes.map((scene) => scene.id));
 /** The dates: the map scenes whose map event is a date (docs/17 stage 4b). */
-const isDate = (id: string) => mapSceneIds.has(id) &&
-  Object.values(cityContents).some(({ travel }) => travel.events.some((event) => event.id === id && event.category === "date"));
+const dateSceneIds = new Set(Object.values(cityContents).flatMap(({ travel }) => travel.events)
+  .filter((event) => event.category === "date" && mapSceneIds.has(event.id)).map((event) => event.id));
+const isDate = (id: string) => dateSceneIds.has(id);
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   exact: true, counts: state.counts ?? {}, cities: new Set(state.completedCityIds),
