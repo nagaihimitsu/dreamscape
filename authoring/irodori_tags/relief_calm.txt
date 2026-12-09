@@ -1,0 +1,645 @@
+# 落ち着き・ほっとする・ふつうの会話（624語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+high-pitched breathy sigh of relief	3
+drawn-out breathy sigh of relief	3
+
+## 5語
+
+slightly higher-pitched conversational tone	3
+slightly lower-pitched conversational tone	3
+returning to measured narrative tone	3
+returning to composed narrative tone	2
+matter-of-fact conversational tone	3
+returning to steady narrative tone	3
+matter-of-fact instructional tone	3
+matter-of-fact announcement tone	3
+prolonged breathy sigh of relief	3
+returning to calm narrative tone	2
+matter-of-fact explanatory tone	3
+matter-of-fact newsreading tone	3
+matter-of-fact disclaimer tone	3
+matter-of-fact character voice	2
+matter-of-fact character tone	3
+matter-of-fact reporting tone	3
+soft vocalized sigh of relief	3
+matter-of-fact narrative tone	1
+confident and matter-of-fact	3
+matter-of-fact narrator tone	3
+cheerful and matter-of-fact	3
+composed and matter-of-fact	3
+matter-of-fact list reading	3
+matter-of-fact reading tone	3
+soft breathy sigh of relief	2
+long breathy sigh of relief	1
+earnest and matter-of-fact	3
+matter-of-fact boyish tone	3
+bright and matter-of-fact	3
+casual and matter-of-fact	3
+long shaky sigh of relief	3
+polite and matter-of-fact	3
+brisk and matter-of-fact	3
+drawn-out sigh of relief	3
+firm and matter-of-fact	3
+calm and matter-of-fact	2
+
+## 4語
+
+slightly brighter conversational tone	3
+slightly hesitant conversational tone	3
+slightly breathy conversational tone	3
+higher-pitched conversational tone	3
+relieved and playfully exasperated	3
+slightly lower conversational tone	3
+lower-pitched conversational tone	3
+mildly amused conversational tone	3
+trembling with overwhelmed relief	3
+relieved and slightly exhausted	3
+relieved and slightly flustered	3
+returning to measured narration	3
+soft-spoken conversational tone	3
+trembling with exhausted relief	3
+returning to composed narration	2
+composed customer-service tone	3
+fast-paced conversational tone	3
+resuming steady narrative tone	3
+composed and slightly teasing	3
+mildly surprised and relieved	3
+sighing with exhausted relief	3
+returning to steady narration	2
+composed and gently teasing	3
+relieved and gently teasing	3
+relieved and slightly weary	3
+returning to calm narration	2
+calm and gently commanding	3
+matter-of-fact explanation	3
+matter-of-fact realization	3
+measured lecture-like tone	3
+deeply moved and relieved	3
+matter-of-fact commentary	3
+sighing with quiet relief	3
+sighing with weary relief	3
+matter-of-fact narrative	3
+sighing with deep relief	3
+trembling sigh of relief	3
+trying to sound composed	3
+matter-of-fact narration	2
+playfully matter-of-fact	2
+calm and gently teasing	3
+breathy gasp of relief	3
+matter-of-fact reading	3
+matter-of-fact readout	3
+quietly matter-of-fact	3
+breathy sigh of relief	2
+calmly matter-of-fact	3
+casual with vocal fry	3
+coldly matter-of-fact	3
+gently matter-of-fact	3
+grimly matter-of-fact	3
+soft breath of relief	3
+soft exhale of relief	3
+dryly matter-of-fact	3
+heavy sigh of relief	3
+matter-of-fact aside	3
+matter-of-fact reply	3
+matter-of-fact voice	3
+shaky sigh of relief	3
+wryly matter-of-fact	2
+airy sigh of relief	3
+long sigh of relief	3
+matter-of-fact tone	2
+soft sigh of relief	2
+
+## 3語
+
+appreciative conversational tone	3
+measured instructional narration	3
+composed broadcast announcement	3
+conversational explanatory tone	3
+encouraging conversational tone	3
+informative conversational tone	3
+inquisitive conversational tone	3
+reminiscent conversational tone	3
+spontaneous conversational tone	3
+understated conversational tone	3
+composed explanatory narration	3
+measured documentary narration	3
+measured educational narration	3
+measured explanatory narration	3
+measured informational reading	3
+reassuring conversational tone	3
+conversational character voice	2
+reflective conversational tone	2
+thoughtful conversational tone	2
+conversational broadcast tone	3
+conversational character tone	3
+conversational narrative tone	3
+measured classical recitation	3
+unhurried conversational tone	3
+animated conversational tone	3
+cheerful conversational tone	3
+composed broadcast narration	3
+composed conversational tone	3
+hesitant conversational tone	3
+inviting conversational tone	3
+measured broadcast narration	3
+measured classical narration	3
+measured conversational tone	3
+pleasant conversational tone	3
+slightly more conversational	3
+friendly conversational tone	2
+intimate conversational tone	2
+breathy conversational tone	3
+cheerful and conversational	3
+composed informational tone	3
+composed title announcement	3
+conversational hosting tone	3
+conversational quoting tone	3
+curious conversational tone	3
+engaged conversational tone	3
+knowing conversational tone	3
+measured dramatic narration	3
+pleased conversational tone	3
+subdued conversational tone	3
+composed dramatic narration	2
+composed instructional tone	2
+earnest conversational tone	2
+measured instructional tone	2
+measured literary narration	2
+relaxed conversational tone	2
+amused conversational tone	3
+candid conversational tone	3
+colloquial character voice	3
+composed and authoritative	3
+composed announcement tone	3
+composed broadcast hosting	3
+composed narrative reading	3
+composed presentation tone	3
+curious and conversational	3
+direct conversational tone	3
+earnest and conversational	3
+lively conversational tone	3
+measured announcement tone	3
+nonchalant character voice	3
+poised classical narration	3
+casual conversational tone	2
+gentle conversational tone	2
+measured narrative reading	2
+measured poetic recitation	2
+measured storytelling tone	2
+polite conversational tone	2
+affectionate and relieved	3
+brisk conversational tone	3
+composed formal narration	3
+composed questioning tone	3
+measured formal narration	3
+measured newsreading tone	3
+poised literary narration	3
+relieved sighing delivery	3
+composed explanatory tone	2
+composed newsreading tone	2
+measured explanatory tone	2
+relieved and affectionate	2
+calm conversational tone	3
+composed commentary tone	3
+composed narrative voice	3
+composed tactical report	3
+conversational host tone	3
+folksy storytelling tone	3
+fond conversational tone	3
+grounded character voice	3
+measured character voice	3
+measured commentary tone	3
+measured narrative voice	3
+poised narrative reading	3
+poised poetic recitation	3
+relaxed and affectionate	3
+relaxed sighing delivery	3
+relieved character voice	3
+soft conversational tone	3
+unhurried narrative tone	3
+warm conversational tone	3
+composed character voice	2
+soft relieved exhalation	2
+breathless and relieved	3
+calm instructional tone	3
+casual explanatory tone	3
+casual questioning tone	3
+composed and determined	3
+composed broadcast tone	3
+composed character tone	3
+composed narrator voice	3
+measured broadcast tone	3
+measured formal reading	3
+measured narrator voice	3
+overwhelmed with relief	3
+reassuring and composed	3
+relaxed character voice	3
+relieved and breathless	3
+relieved and vulnerable	3
+relieved narrative tone	3
+relieved sighing exhale	3
+warm and conversational	3
+composed reporting tone	2
+grounded narrative tone	2
+composed narrative tone	1
+measured narrative tone	1
+calm and authoritative	3
+calm storytelling tone	3
+composed and confident	3
+composed and seductive	3
+composed tactical tone	3
+composed title reading	3
+confident and composed	3
+flustered and relieved	3
+folksy character voice	3
+measured title reading	3
+neutral announcer tone	3
+neutral narrator voice	3
+normal narrative voice	3
+relaxed narrative tone	3
+relieved and concerned	3
+relieved and flustered	3
+relieved and refreshed	3
+relieved and satisfied	3
+relieved and tentative	3
+relieved and trembling	3
+slightly more composed	3
+steady narrative voice	3
+surprised and relieved	3
+casual character voice	2
+exhausted and relieved	2
+exhausted yet relieved	2
+neutral narrative tone	2
+relieved and exhausted	1
+calm explanatory tone	3
+calm questioning tone	3
+casual and dismissive	3
+casual and nonchalant	3
+casual and reassuring	3
+casual character tone	3
+casual narrative tone	3
+cheerful and composed	3
+composed and resolute	3
+composed hosting tone	3
+composed warning tone	3
+measured lecture tone	3
+measured list reading	3
+measured reading tone	3
+neutral narrator tone	3
+normal narrative tone	3
+reassuring and casual	3
+relaxed and contented	3
+relaxed and satisfied	3
+relieved and animated	3
+relieved and hesitant	3
+relieved and intimate	3
+relieved breathy sigh	3
+relieved yet hesitant	3
+returning to composed	3
+steady narrator voice	3
+calmer narrative tone	2
+cheerful and relieved	2
+poised narrative tone	2
+relieved and cheerful	2
+relieved and grateful	2
+relieved sighing tone	2
+serene narrative tone	2
+trembling with relief	2
+steady narrative tone	1
+breathy and relieved	3
+calling out casually	3
+calm character voice	3
+calm narrative voice	3
+cheerful and relaxed	3
+composed and teasing	3
+earnest and measured	3
+earnest and relieved	3
+excited and relieved	3
+haughty and composed	3
+pleased and relieved	3
+poised and confident	3
+relaxed breathy sigh	3
+relaxed sighing tone	3
+relieved and bashful	3
+relieved and earnest	3
+relieved and excited	3
+relieved and playful	3
+relieved and pleased	3
+relieved and sincere	3
+relieved and touched	3
+relieved and wistful	3
+serious and composed	3
+soft relieved breath	3
+teasing and composed	3
+touched and relieved	3
+earnest and composed	2
+relieved and breathy	2
+soft relieved exhale	2
+bright and relieved	3
+calm and determined	3
+calm and reflective	3
+calm narrator voice	3
+casual boyish voice	3
+casual quoting tone	3
+cheerful and casual	3
+cheerful and poised	3
+composed and polite	3
+gentle and relieved	3
+hushed and composed	3
+relaxed and content	3
+relaxed and pleased	3
+relieved and winded	3
+solemn and measured	3
+steady reading tone	3
+tender and relieved	3
+winded and relieved	3
+with breathy relief	3
+calm and mysterious	2
+calm and reassuring	2
+polite and composed	2
+relieved and gentle	2
+relieved and tender	2
+sighing with relief	2
+solemn and composed	2
+calm narrative tone	1
+calm and confident	3
+calm narrator tone	3
+casual boyish tone	3
+composed host tone	3
+earnest and poised	3
+happy and relieved	3
+haughty and poised	3
+long relieved sigh	3
+poised and refined	3
+proud and composed	3
+relaxed and dreamy	3
+relieved and happy	3
+relieved and sweet	3
+relieved and tired	3
+weary and relieved	3
+weary yet relieved	3
+with gentle relief	3
+relieved and weary	2
+soft relieved sigh	2
+calm and decisive	3
+calm and detached	3
+calm and intimate	3
+calm and measured	3
+calm and resigned	3
+calm and resolute	3
+cold and composed	3
+cool and composed	3
+firm and composed	3
+long relaxed sigh	3
+relieved and warm	3
+warm and composed	3
+calm and composed	2
+returning to calm	2
+warm and relieved	2
+with quiet relief	2
+calm and earnest	3
+calm and knowing	3
+calm and serious	3
+calm and sincere	3
+calm and teasing	3
+earnest and calm	3
+low and grounded	3
+matter-of-factly	3
+relieved and shy	3
+shy and relieved	3
+warm and relaxed	3
+with warm relief	3
+calm and assured	2
+low and composed	2
+low and measured	2
+calm and gentle	3
+calm and polite	3
+low and relaxed	3
+warm and casual	3
+laid-back tone	3
+sigh of relief	3
+matter-of-fact	1
+calm and firm	3
+
+## 2語
+
+conversational storytelling	2
+conversational explanation	3
+conversational commentary	3
+conversational narration	3
+conversational narrative	3
+slightly conversational	2
+calmly confrontational	3
+lightly conversational	2
+casual acknowledgment	3
+composed announcement	3
+measured storytelling	3
+softly conversational	3
+warmly conversational	3
+gently conversational	2
+calmly condescending	3
+calmly contemplative	3
+calmly understanding	3
+composed newsreading	3
+playfully nonchalant	3
+relieved exclamation	3
+relieved realization	3
+tentatively relieved	3
+calmly authoritative	2
+conversational aside	2
+wryly conversational	2
+calmly appreciative	3
+calmly intimidating	3
+casual storytelling	3
+casually dismissive	3
+composed commentary	3
+measured commentary	3
+measured recitation	3
+regaining composure	3
+relieved excitement	3
+relieved exhalation	3
+conversational tone	2
+calmly affirmative	3
+calmly encouraging	3
+calmly exasperated	3
+calmly explanatory	3
+calmly instructive	3
+calmly reproachful	3
+calmly speculative	3
+calmly threatening	3
+casually confident	3
+composed narrative	3
+measured countdown	3
+measured narrative	3
+overwhelmed relief	3
+playfully composed	3
+playfully relieved	3
+relieved narration	3
+slightly plaintive	3
+tearfully relieved	3
+teasingly composed	3
+calmly inquisitive	2
+calmly questioning	2
+casual realization	2
+grounded narration	2
+composed narration	1
+measured narration	1
+breathless relief	3
+brightly relieved	3
+calmly analytical	3
+calmly corrective	3
+calmly dismissive	3
+calmly persuasive	3
+calmly reflective	3
+calmly suggestive	3
+calmly suspicious	3
+measured counting	3
+neutral narrative	3
+slightly relieved	3
+tenderly relieved	3
+calmly commanding	2
+calmly determined	2
+calmly reassuring	2
+neutral narration	1
+calm realization	3
+calmly accepting	3
+calmly agreeable	3
+calmly approving	3
+calmly concerned	3
+calmly impressed	3
+calmly insistent	3
+calmly intrigued	3
+calmly realizing	3
+calmly satisfied	3
+calmly skeptical	3
+casual agreement	3
+lightly relieved	3
+measured listing	3
+measured reading	3
+playfully casual	3
+poised narration	3
+quietly composed	3
+relieved chuckle	3
+relieved sighing	3
+serene narration	3
+sweetly relieved	3
+tentative relief	3
+calmly assertive	2
+calmly confident	2
+calmly observant	2
+exhausted relief	2
+quietly relieved	1
+steady narration	1
+calmly admiring	3
+calmly decisive	3
+calmly detached	3
+calmly menacing	3
+calmly relieved	3
+calmly resolved	3
+casual greeting	3
+colloquial tone	3
+coolly composed	3
+gently composed	3
+grimly composed	3
+nonchalant tone	3
+relieved exhale	3
+relieved giggle	3
+slightly calmer	3
+slightly casual	3
+softly composed	3
+softly relieved	3
+warmly composed	3
+wryly pragmatic	3
+calmly resigned	2
+calmly resolute	2
+coldly composed	2
+deeply relieved	2
+gently relieved	2
+menacingly calm	2
+mildly relieved	2
+warmly relieved	2
+breathy relief	3
+calmly bemused	3
+calmly chiding	3
+calmly knowing	3
+calmly pleased	3
+calmly serious	3
+calmly teasing	3
+composed voice	3
+deeply relaxed	3
+easygoing tone	3
+plaintive tone	3
+pragmatic tone	3
+tearful relief	3
+wryly composed	3
+wryly relieved	3
+calm narrative	2
+calmly assured	2
+calmly curious	2
+calmly probing	2
+shyly relieved	2
+calm narration	1
+calmly amused	3
+gentle relief	3
+measured tone	3
+more composed	3
+more grounded	3
+more measured	3
+relieved gasp	3
+composed tone	2
+grounded tone	2
+relieved sigh	2
+relieved tone	2
+casual aside	3
+normal voice	3
+quiet relief	3
+relaxed sigh	3
+relaxed tone	3
+wryly casual	3
+weary relief	2
+calmly firm	3
+chatty tone	3
+coldly calm	3
+serene tone	3
+with relief	3
+casual tone	2
+calm voice	3
+calm tone	3
+laid-back	2
+
+## 1語
+
+conversational	1
+colloquial	3
+unbothered	2
+nonchalant	1
+practical	3
+easygoing	2
+plaintive	2
+pragmatic	2
+unhurried	2
+casually	3
+peaceful	3
+steadier	3
+grounded	2
+composed	1
+measured	1
+relieved	1
+calming	3
+offhand	3
+settled	3
+neutral	2
+relaxed	1
+folksy	3
+calmly	2
+chatty	2
+steady	2
+calmer	1
+casual	1
+poised	1
+serene	1
+calm	1

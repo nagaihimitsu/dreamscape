@@ -1,0 +1,531 @@
+# 得意・自信・いばる・きっぱり（513語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 5語
+
+long breathy sigh of satisfaction	3
+confident and matter-of-fact	3
+
+## 4語
+
+enthusiastic and playfully assertive	3
+reassuring and playfully confident	3
+confident and playfully assertive	3
+assertive and slightly flustered	3
+cheerful and playfully assertive	3
+cheerful and playfully confident	3
+confident and playfully boastful	3
+playfully haughty and theatrical	3
+confident and playfully haughty	3
+haughty and playfully indignant	3
+playfully haughty and assertive	3
+playfully haughty and confident	3
+cheerful and playfully haughty	3
+haughty and playfully arrogant	3
+playfully haughty and animated	3
+teasing and quietly commanding	3
+playfully bossy and energetic	3
+playfully haughty and breathy	3
+playfully haughty and curious	3
+playfully haughty and teasing	3
+playfully smug and theatrical	3
+slightly smug character voice	3
+breathy sigh of satisfaction	3
+cheerful and playfully bossy	3
+cheerful and playfully proud	3
+confident and playfully smug	3
+playfully haughty and amused	3
+playfully smug and confident	3
+playfully smug and energetic	3
+proud and playfully boastful	3
+self-assured character voice	3
+cheerful and playfully smug	3
+long breathy satisfied sigh	3
+playfully bossy and teasing	3
+playfully smug and animated	3
+playfully smug and cheerful	3
+proud and playfully haughty	3
+calm and gently commanding	3
+playfully smug and breathy	3
+satisfied closed-mouth hum	3
+playfully smug and teasing	2
+smug closed-mouth chuckle	3
+haughty and self-assured	3
+low breathy smug chuckle	3
+playfully smug and proud	3
+proud and playfully smug	3
+drawn-out satisfied hum	3
+smug and self-satisfied	3
+smug and drawn-out	3
+
+## 3語
+
+authoritative broadcast narration	3
+authoritative instructional tone	3
+authoritative title announcement	3
+authoritative explanatory tone	3
+authoritative newsreading tone	2
+condescending and exasperated	3
+condescending character voice	3
+authoritative character voice	2
+authoritative broadcast tone	3
+satisfied breathy exhalation	3
+authoritative narrative tone	2
+assured instructional tone	3
+composed and authoritative	3
+enthusiastic and assertive	3
+satisfied sighing delivery	3
+swaggering character voice	3
+triumphant character voice	3
+commanding character voice	2
+confident and enthusiastic	2
+enthusiastic and confident	2
+assertive character voice	3
+boastful and enthusiastic	3
+condescending and breathy	3
+confident and encouraging	3
+confident character voice	3
+earnest and authoritative	3
+haughty and condescending	3
+mocking and condescending	3
+satisfied breathy release	3
+satisfied character voice	3
+sighing with satisfaction	3
+soft satisfied exhalation	3
+teasing and condescending	3
+condescending and teasing	2
+assured explanatory tone	3
+boastful character voice	3
+confident and determined	3
+confident and reassuring	3
+confident and theatrical	3
+confident narrative tone	3
+contemptuous and haughty	3
+decisive character voice	3
+haughty and contemptuous	3
+playfully self-satisfied	3
+satisfied breathy exhale	3
+satisfied narrative tone	3
+reassuring and confident	2
+solemn and authoritative	2
+assertive and energetic	3
+assertive and indignant	3
+assertive and insistent	3
+assured character voice	3
+boastful and theatrical	3
+calling out assertively	3
+cheerful and triumphant	3
+confident and assertive	3
+confident and energetic	3
+defensive and assertive	3
+energetic and assertive	3
+exhausted and satisfied	3
+exhausted yet satisfied	3
+haughty and exasperated	3
+haughty character voice	3
+pompous character voice	3
+satisfied and exhausted	3
+slightly more assertive	3
+stern and authoritative	3
+triumphant and boastful	3
+with quiet satisfaction	3
+assertive and animated	3
+boastful and energetic	3
+brief satisfied exhale	3
+calm and authoritative	3
+commanding and breathy	3
+commanding and teasing	3
+composed and confident	3
+confident and animated	3
+confident and boastful	3
+confident and composed	3
+confident and resolute	3
+confident and spirited	3
+enthusiastic and proud	3
+excited and triumphant	3
+firm and authoritative	3
+haughty and commanding	3
+haughty and determined	3
+haughty and disdainful	3
+haughty and dismissive	3
+haughty and theatrical	3
+playfully self-assured	3
+proud and enthusiastic	3
+relieved and satisfied	3
+satisfied breathy sigh	3
+satisfied sighing tone	3
+serious and commanding	3
+short satisfied exhale	3
+smug and condescending	3
+teasing and commanding	3
+triumphant and excited	3
+assured narrative tone	2
+cheerful and confident	2
+cheerful and satisfied	2
+confident and cheerful	2
+assertive and earnest	3
+boastful and animated	3
+cheerful and boastful	3
+cheerful and decisive	3
+confident and defiant	3
+confident and earnest	3
+confident and teasing	3
+defiant and assertive	3
+earnest and assertive	3
+earnest and confident	3
+earnest and dignified	3
+excited and confident	3
+haughty and assertive	3
+haughty and confident	3
+haughty and defensive	3
+hushed and commanding	3
+languid and satisfied	3
+low and authoritative	3
+playful and confident	3
+pleased and confident	3
+proud and declarative	3
+proud character voice	3
+relaxed and satisfied	3
+satisfied and teasing	3
+slightly haughty tone	3
+teasing and confident	3
+urgent and commanding	3
+with quiet confidence	3
+confident and playful	2
+haughty and indignant	2
+soft satisfied exhale	2
+solemn and commanding	2
+boastful and excited	3
+boastful and playful	3
+breathy smug chuckle	3
+bright and confident	3
+confident and lively	3
+confident and upbeat	3
+coy and confidential	3
+defiant and boastful	3
+excited and boastful	3
+haughty and animated	3
+haughty and composed	3
+playful and boastful	3
+poised and confident	3
+proud and determined	3
+proud and theatrical	3
+smug breathy chuckle	3
+smug character voice	3
+solemn and dignified	3
+stern and commanding	3
+upbeat and confident	3
+breathy smug giggle	3
+bright and decisive	3
+confident and eager	3
+confident and proud	3
+defiant and haughty	3
+eager and assertive	3
+eager and confident	3
+firm and commanding	3
+haughty and breathy	3
+haughty and defiant	3
+haughty and teasing	3
+haughty nasal scoff	3
+proud and assertive	3
+proud and confident	3
+proud and energetic	3
+self-satisfied tone	3
+smug and theatrical	3
+soft satisfied sigh	3
+teasing and haughty	3
+upbeat and decisive	3
+breathy smug scoff	3
+brisk and decisive	3
+calm and confident	3
+firm and assertive	3
+haughty and amused	3
+haughty and poised	3
+haughty nasal huff	3
+low and commanding	3
+proud and animated	3
+proud and boastful	3
+proud and composed	3
+proud and spirited	3
+quiet smug chuckle	3
+short smug chuckle	3
+slightly smug tone	3
+smug and confident	3
+smug and satisfied	3
+smug nasal chuckle	3
+soft satisfied hum	3
+warm and confident	3
+wryly self-assured	3
+cheerful and proud	2
+proud and cheerful	2
+calm and decisive	3
+cheerful and smug	3
+earnest and proud	3
+firm and decisive	3
+playful and proud	3
+proud and earnest	3
+proud and excited	3
+proud and haughty	3
+proud and playful	3
+self-assured tone	3
+short smug exhale	3
+short smug giggle	3
+smug and boastful	3
+smug and cheerful	3
+soft smug chuckle	3
+excited and proud	2
+bright and proud	3
+haughty and smug	3
+playful and smug	3
+proud and lively	3
+smug and mocking	3
+smug and playful	3
+smug nasal scoff	3
+soft smug exhale	3
+soft smug giggle	3
+teasing and smug	3
+with quiet pride	3
+calm and assured	2
+smug and teasing	2
+eager and proud	3
+smug and proud	3
+smug nasal hum	3
+warm and proud	3
+
+## 2語
+
+authoritative announcement	3
+authoritative commentary	3
+commanding proclamation	3
+playfully authoritative	3
+teasingly authoritative	3
+teasingly condescending	3
+playfully condescending	2
+authoritative narration	1
+commanding declamation	3
+condescendingly amused	3
+slightly authoritative	3
+exhausted satisfaction	2
+slightly condescending	2
+playfully domineering	3
+playfully patronizing	3
+quietly condescending	3
+shouting triumphantly	3
+slightly confidential	3
+sweetly condescending	3
+quietly authoritative	2
+shouting commandingly	2
+calmly condescending	3
+coldly authoritative	3
+commanding narration	3
+coolly condescending	3
+gently condescending	3
+mildly authoritative	3
+mildly condescending	3
+playfully triumphant	3
+smugly condescending	3
+softly authoritative	3
+warmly authoritative	3
+calmly authoritative	2
+coldly condescending	2
+gently authoritative	2
+teasingly commanding	2
+playfully commanding	1
+authoritative voice	3
+confident narration	3
+dignified narration	3
+dreamy satisfaction	3
+languidly satisfied	3
+playfully imperious	3
+playfully satisfied	3
+slightly commanding	3
+teasingly assertive	3
+teasingly confident	3
+triumphant laughter	3
+triumphant shouting	3
+playfully assertive	2
+playfully confident	2
+casually confident	3
+lightly commanding	3
+playfully arrogant	3
+playfully decisive	3
+playfully dominant	3
+quietly triumphant	3
+slightly assertive	3
+teasingly dominant	3
+authoritative tone	2
+condescending tone	2
+playfully boastful	2
+quietly commanding	2
+assured narration	3
+boastful shouting	3
+coldly commanding	3
+firmly commanding	3
+lightly confident	3
+mildly commanding	3
+proudly assertive	3
+quietly assertive	3
+teasingly haughty	3
+calmly commanding	2
+confidential tone	2
+gently commanding	2
+lightly assertive	2
+playfully haughty	2
+quietly convinced	2
+softly commanding	2
+quietly confident	1
+quietly satisfied	1
+calmly satisfied	3
+coldly assertive	3
+coldly confident	3
+coldly satisfied	3
+commanding growl	3
+commanding voice	3
+darkly satisfied	3
+domineering tone	3
+firmly assertive	3
+firmly convinced	3
+gently confident	3
+gently satisfied	3
+grimly satisfied	3
+haughty laughter	3
+haughty shouting	3
+mildly assertive	3
+mildly satisfied	3
+patronizing tone	3
+proudly boastful	3
+proudly emphatic	3
+quietly decisive	3
+quietly dominant	3
+satisfied exhale	3
+smugly confident	3
+smugly satisfied	3
+triumphant laugh	3
+warmly assertive	3
+warmly confident	3
+calmly assertive	2
+calmly confident	2
+commanding shout	2
+deeply satisfied	2
+gently assertive	2
+slightly haughty	2
+triumphant shout	2
+warmly satisfied	2
+calmly decisive	3
+coldly decisive	3
+commanding call	3
+gently decisive	3
+menacingly smug	3
+quietly certain	3
+self-convincing	3
+self-justifying	3
+smugly cheerful	3
+smugly menacing	3
+swaggering tone	3
+wryly assertive	3
+wryly confident	3
+wryly satisfied	3
+playfully bossy	2
+playfully proud	2
+quietly assured	2
+commanding tone	1
+arrogant growl	3
+assertive tone	3
+barked command	3
+boastful laugh	3
+bossy shouting	3
+confident tone	3
+gently assured	3
+hushed command	3
+knowingly smug	3
+more assertive	3
+satisfied sigh	3
+self-important	3
+slightly bossy	3
+slightly proud	3
+smug chuckling	3
+smugly playful	3
+smugly pleased	3
+smugly teasing	3
+softly assured	3
+teasingly smug	3
+warmly assured	3
+calmly assured	2
+satisfied tone	2
+self-satisfied	2
+playfully smug	1
+arrogant tone	3
+boastful tone	3
+decisive tone	3
+dominant tone	3
+haughty laugh	3
+haughty scoff	3
+imposing tone	3
+lightly proud	3
+more decisive	3
+satisfied hum	3
+smugly amused	3
+quietly proud	2
+slightly smug	1
+assured tone	3
+gently bossy	3
+gently proud	3
+mildly bossy	3
+mildly proud	3
+more assured	3
+warmly proud	3
+haughty tone	2
+lightly smug	2
+quietly smug	2
+smug chuckle	2
+self-assured	1
+coyly proud	3
+gently smug	3
+mildly smug	3
+shyly proud	3
+smug giggle	3
+subtly smug	3
+bossy tone	3
+cocky tone	3
+proud tone	3
+smug laugh	3
+smug scoff	3
+smug tone	2
+
+## 1語
+
+authoritative	1
+condescending	1
+unapologetic	3
+confidential	2
+magnanimous	3
+opinionated	3
+domineering	2
+patronizing	2
+definitive	3
+swaggering	2
+commanding	1
+triumphant	1
+convinced	2
+dignified	2
+imperious	2
+assertive	1
+confident	1
+satisfied	1
+gloating	3
+imposing	3
+arrogant	2
+dominant	2
+boastful	1
+decisive	1
+certain	3
+pompous	3
+proudly	2
+assured	1
+haughty	1
+smugly	3
+bossy	2
+cocky	2
+proud	1
+smug	1

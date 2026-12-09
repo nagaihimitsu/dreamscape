@@ -1,0 +1,1371 @@
+# 語り・説明・読み上げ・演じる・歌う（1350語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+high-pitched cat-like meow imitation	3
+performed as two soft nasal sniffs	3
+performed as a soft kissing sound	3
+performed as a soft kiss sound	3
+
+## 5語
+
+slightly higher-pitched character voice	2
+slightly lower-pitched character voice	2
+slightly lower boyish character voice	3
+slightly lower-pitched narrative tone	3
+high-pitched squeaky character voice	3
+returning to measured narrative tone	3
+slightly higher-pitched quoting tone	3
+returning to composed narrative tone	2
+playfully mimicking a pleading tone	3
+playfully mimicking a scolding tone	3
+returning to subdued narrative tone	3
+slightly higher-pitched quoted tone	3
+performed as actual kissing sounds	3
+returning to gentle narrative tone	3
+returning to steady narrative tone	3
+matter-of-fact instructional tone	3
+matter-of-fact announcement tone	3
+returning to warm narrative tone	3
+returning to calm narrative tone	2
+high-pitched cat-like imitation	3
+matter-of-fact explanatory tone	3
+matter-of-fact newsreading tone	3
+sing-song with elongated vowels	3
+matter-of-fact character voice	2
+matter-of-fact character tone	3
+matter-of-fact reporting tone	3
+matter-of-fact narrative tone	1
+matter-of-fact narrator tone	3
+matter-of-fact list reading	3
+matter-of-fact reading tone	3
+drawn-out and sing-song	3
+
+## 4語
+
+playfully exasperated character voice	3
+professional broadcast announcer tone	3
+pleasantly surprised character voice	3
+slightly exasperated character voice	3
+slightly exasperated narrative tone	3
+slightly suspenseful narrative tone	3
+cheerful and playfully instructive	3
+gently inquisitive character voice	3
+mildly exasperated character voice	3
+quietly suspenseful narrative tone	3
+slightly flustered character voice	3
+theatrical elderly character voice	3
+detached system announcement tone	3
+detached system-announcement tone	3
+gently melancholic narrative tone	3
+gently reassuring character voice	3
+mildly exasperated narrative tone	3
+mildly suspenseful narrative tone	3
+playfully teasing character voice	3
+polished broadcast announcer tone	3
+singing melodically and breathily	3
+slightly brighter character voice	3
+slightly flustered narrative tone	3
+slightly gravelly character voice	3
+slightly hesitant character voice	3
+slightly strained character voice	3
+slightly troubled character voice	3
+tremulous elderly character voice	3
+wryly exasperated character voice	3
+fondly reflective narrative tone	3
+gently concerned character voice	3
+gently expressive narrative tone	3
+gently reflective narrative tone	3
+gravelly elderly character voice	3
+mildly bewildered narrative tone	3
+mildly surprised character voice	3
+playfully haughty and theatrical	3
+quietly observant narrative tone	3
+slightly dramatic narrative tone	3
+slightly lighter character voice	3
+slightly lowered character voice	3
+slightly rougher character voice	3
+slightly troubled narrative tone	3
+softly expressive narrative tone	3
+wryly exasperated narrative tone	3
+slightly breathy character voice	2
+gently observant narrative tone	3
+mildly concerned narrative tone	3
+performed throat-clearing sound	3
+quietly resigned narrative tone	3
+returning to measured narration	3
+self-deprecating narrative tone	3
+slightly boyish character voice	3
+slightly deeper character voice	3
+slightly higher character voice	3
+slightly ominous narrative tone	3
+slightly playful narrative tone	3
+slightly serious narrative tone	3
+slightly urgent character voice	3
+slightly wistful narrative tone	3
+softly projected narrative tone	3
+wryly reflective narrative tone	3
+returning to composed narration	2
+slightly breathy narrative tone	2
+gently chiding character voice	3
+gently teasing character voice	3
+gravelly older character voice	3
+mildly resigned narrative tone	3
+mock-disappointed sighing tone	3
+quietly serious narrative tone	3
+resuming steady narrative tone	3
+returning to serious narration	3
+slightly gruff character voice	3
+slightly husky character voice	3
+slightly lower character voice	3
+slightly nasal character voice	3
+slightly raspy character voice	3
+slightly somber narrative tone	3
+slightly uneasy narrative tone	3
+slightly urgent narrative tone	3
+slightly weary character voice	3
+wryly observant narrative tone	3
+wryly resigned character voice	3
+slightly hushed narrative tone	2
+slightly rough character voice	2
+higher-pitched character voice	1
+gently amused character voice	3
+gently breathy narrative tone	3
+gently wistful narrative tone	3
+high-pitched mocking laughter	3
+high-pitched theatrical laugh	3
+lightly amused narrative tone	3
+lower-pitched narrative voice	3
+mildly bemused narrative tone	3
+mildly wistful narrative tone	3
+mock-sympathetic sighing tone	3
+playfully smug and theatrical	3
+polished radio announcer tone	3
+raspy elderly character voice	3
+returning to gentle narration	3
+returning to hushed narration	3
+slightly lower narrative tone	3
+slightly rough character tone	3
+slightly smug character voice	3
+slightly weary narrative tone	3
+subtly ominous narrative tone	3
+wryly resigned narrative tone	3
+lower-pitched character voice	2
+returning to steady narration	2
+slightly tense narrative tone	2
+softly breathy narrative tone	2
+fondly amused narrative tone	3
+gently amused narrative tone	3
+gently hushed narrative tone	3
+lower-pitched narrator voice	3
+resuming main narrative tone	3
+returning to tense narration	3
+self-assured character voice	3
+singing gently and breathily	3
+singing softly and breathily	3
+soft-spoken explanatory tone	3
+teasing and mock-sympathetic	3
+high-pitched character voice	2
+lower-pitched narrative tone	2
+mildly amused narrative tone	2
+quietly tense narrative tone	2
+wryly amused character voice	2
+softly spoken narrative tone	1
+high-pitched bark imitation	3
+high-pitched mocking giggle	3
+higher-pitched quoting tone	3
+low-pitched character voice	3
+lower-pitched narrator tone	3
+mildly weary narrative tone	3
+raspy older character voice	3
+returning to narrative tone	3
+returning to warm narration	3
+rough-edged character voice	3
+slightly dry narrative tone	3
+subtly tense narrative tone	3
+welcoming podcast host tone	3
+wryly amused narrative tone	3
+returning to calm narration	2
+slightly wry narrative tone	2
+friendly podcast host tone	3
+gently warm narrative tone	3
+high-pitched cartoon voice	3
+high-pitched mocking laugh	3
+lightly wry narrative tone	3
+low-pitched narrative tone	3
+matter-of-fact explanation	3
+measured lecture-like tone	3
+soft-spoken narrative tone	2
+energetic radio host tone	3
+energetic radio-host tone	3
+gently wry narrative tone	3
+matter-of-fact commentary	3
+projected radio-host tone	3
+sing-song character voice	3
+welcoming radio host tone	3
+welcoming radio-host tone	3
+drawn-out character voice	2
+mildly wry narrative tone	2
+animated radio-host tone	3
+cheerful radio-host tone	3
+engaging radio-host tone	3
+friendly radio host tone	3
+friendly radio-host tone	3
+matter-of-fact narrative	3
+polished radio host tone	3
+polished radio-host tone	3
+rhythmic sing-song chant	3
+matter-of-fact narration	2
+animated host-like tone	3
+friendly host-like tone	3
+breathy sing-song tone	3
+high-pitched sing-song	3
+matter-of-fact reading	3
+playful sing-song tone	3
+sing-song calling tone	3
+teasing sing-song tone	3
+upbeat radio host tone	3
+upbeat radio-host tone	3
+cutesy sing-song tone	3
+mocking and drawn-out	3
+sing-song calling out	3
+warm radio host tone	3
+warm radio-host tone	3
+drawn-out sing-song	3
+performed as a soft	3
+
+## 3語
+
+professional broadcast announcement	3
+authoritative broadcast narration	3
+expressive storytelling narration	3
+authoritative instructional tone	3
+authoritative title announcement	3
+conspiratorial storytelling tone	3
+contemplative internal monologue	3
+measured instructional narration	3
+polished instructional narration	3
+professional broadcast narration	3
+composed broadcast announcement	3
+confrontational character voice	3
+contemplative poetic recitation	3
+conversational explanatory tone	3
+informative conversational tone	3
+polished broadcast announcement	3
+authoritative explanatory tone	3
+composed explanatory narration	3
+conspiratorial character voice	3
+measured documentary narration	3
+measured educational narration	3
+measured explanatory narration	3
+measured informational reading	3
+polished explanatory narration	3
+professional presentation tone	3
+slightly exasperated narration	3
+authoritative newsreading tone	2
+conversational character voice	2
+encouraging instructional tone	2
+condescending character voice	3
+conversational broadcast tone	3
+conversational character tone	3
+conversational narrative tone	3
+deliberate instructional tone	3
+expressive literary narration	3
+friendly commercial voiceover	3
+informative presentation tone	3
+measured classical recitation	3
+polished commercial narration	3
+polished commercial voiceover	3
+professional explanatory tone	3
+reassuring instructional tone	3
+reminiscent storytelling tone	3
+suspenseful storytelling tone	3
+authoritative character voice	2
+contemplative character voice	2
+professional newsreading tone	2
+quietly suspenseful narration	2
+affectionate character voice	3
+authoritative broadcast tone	3
+composed broadcast narration	3
+contemptuous character voice	3
+deliberate narrative reading	3
+deliberate storytelling tone	3
+energetic title announcement	3
+engaging broadcast narration	3
+enthusiastic character voice	3
+gently melancholic narration	3
+informative explanatory tone	3
+informative newsreading tone	3
+introspective narrative tone	3
+lightly expressive narration	3
+measured broadcast narration	3
+measured classical narration	3
+mildly exasperated narration	3
+mysterious storytelling tone	3
+observational narrative tone	3
+parenthetical narrative tone	3
+playfully dramatic narration	3
+reflective poetic recitation	3
+reflective storytelling tone	3
+slightly flustered narration	3
+softly suspenseful narration	3
+theatrical storytelling tone	3
+authoritative narrative tone	2
+expressive storytelling tone	2
+polished broadcast narration	2
+contemplative narrative tone	1
+affectionate narrative tone	3
+animated instructional tone	3
+animated title announcement	3
+appreciative narrative tone	3
+cheerful instructional tone	3
+complaining character voice	3
+composed informational tone	3
+composed title announcement	3
+conversational hosting tone	3
+conversational quoting tone	3
+deliberate explanatory tone	3
+earnest corporate narration	3
+encouraging character voice	3
+energetic announcement tone	3
+engaging instructional tone	3
+enthusiastic and theatrical	3
+enthusiastic announcer tone	3
+exaggerated character voice	3
+explanatory character voice	3
+friendly instructional tone	3
+gently reflective narration	3
+incredulous character voice	3
+lighthearted narrative tone	3
+measured dramatic narration	3
+polished instructional tone	3
+polished title announcement	3
+projected announcement tone	3
+reassuring explanatory tone	3
+reminiscent character voice	3
+slightly dramatic narration	3
+softly expressive narration	3
+softly reflective narration	3
+sympathetic character voice	3
+thoughtful explanatory tone	3
+warmly reflective narration	3
+welcoming announcement tone	3
+wryly exasperated narration	3
+composed dramatic narration	2
+composed instructional tone	2
+deferential character voice	2
+exasperated character voice	2
+gently expressive narration	2
+inquisitive character voice	2
+measured instructional tone	2
+measured literary narration	2
+professional broadcast tone	2
+questioning character voice	2
+soothing instructional tone	2
+accusatory character voice	3
+aggressive character voice	3
+analytical character voice	3
+analytical commentary tone	3
+animated announcement tone	3
+apologetic character voice	3
+assured instructional tone	3
+astonished character voice	3
+bewildered character voice	3
+boisterous character voice	3
+breathless character voice	3
+breathy instructional tone	3
+breathy internal monologue	3
+calculating narrative tone	3
+cautionary character voice	3
+cheerful and instructional	3
+cheerful announcement tone	3
+cheerful storytelling tone	3
+colloquial character voice	3
+composed announcement tone	3
+composed broadcast hosting	3
+composed narrative reading	3
+composed presentation tone	3
+deliberate character voice	3
+detached announcement tone	3
+determined character voice	3
+dramatic storytelling tone	3
+earnest instructional tone	3
+encouraging narrative tone	3
+engaging presentation tone	3
+engaging storytelling tone	3
+exasperated and theatrical	3
+exasperated narrative tone	3
+explanatory narrative tone	3
+expressive character voice	3
+frustrated character voice	3
+gently observant narration	3
+gravelly storytelling tone	3
+informative broadcast tone	3
+informative narrative tone	3
+inquisitive broadcast tone	3
+intimate storytelling tone	3
+measured announcement tone	3
+nonchalant character voice	3
+objective newsreading tone	3
+patient instructional tone	3
+persuasive character voice	3
+poised classical narration	3
+polished announcement tone	3
+polished broadcast hosting	3
+polished presentation tone	3
+questioning character tone	3
+quietly dramatic narration	3
+reflective character voice	3
+reminiscent narrative tone	3
+serious dramatic narration	3
+soothing storytelling tone	3
+suspicious character voice	3
+swaggering character voice	3
+sympathetic narrative tone	3
+thoughtful character voice	3
+triumphant character voice	3
+wryly expressive narration	3
+wryly reflective narration	3
+animated storytelling tone	2
+commanding character voice	2
+dismissive character voice	2
+measured narrative reading	2
+measured poetic recitation	2
+measured storytelling tone	2
+melancholic narrative tone	2
+reassuring character voice	2
+slightly breathy narration	2
+suspenseful narrative tone	2
+theatrical character voice	2
+understated narrative tone	2
+agreeable character voice	3
+analytical broadcast tone	3
+animated explanatory tone	3
+approving character voice	3
+assertive character voice	3
+breathy poetic recitation	3
+breathy storytelling tone	3
+cautionary narrative tone	3
+composed formal narration	3
+concerned character voice	3
+confident character voice	3
+defensive character voice	3
+delighted character voice	3
+demanding character voice	3
+determined narrative tone	3
+earnest storytelling tone	3
+empathetic narrative tone	3
+engaged storytelling tone	3
+engaging explanatory tone	3
+flustered character voice	3
+formal instructional tone	3
+friendly explanatory tone	3
+friendly promotional tone	3
+gently dramatic narration	3
+hushed internal monologue	3
+impatient character voice	3
+impressed character voice	3
+insistent character voice	3
+intrigued character voice	3
+intriguing narrative tone	3
+irritated character voice	3
+measured formal narration	3
+measured newsreading tone	3
+mocking and condescending	3
+observant character voice	3
+playful storytelling tone	3
+poised literary narration	3
+polished explanatory tone	3
+polished newsreading tone	3
+polite informational tone	3
+pondering character voice	3
+projected character voice	3
+quietly intense narration	3
+quietly ominous narration	3
+reassuring character tone	3
+reluctant character voice	3
+respectful narrative tone	3
+satisfied character voice	3
+skeptical character voice	3
+slightly hushed narration	3
+softly dramatic narration	3
+subtly dramatic narration	3
+surprised character voice	3
+tentative character voice	3
+welcoming character voice	3
+wistful poetic recitation	3
+wistful storytelling tone	3
+wondering character voice	3
+wryly observant narration	3
+analytical narrative tone	2
+composed explanatory tone	2
+composed newsreading tone	2
+controlled narrative tone	2
+deliberate narrative tone	2
+energetic character voice	2
+expressive narrative tone	2
+gentle instructional tone	2
+hushed dramatic narration	2
+indignant character voice	2
+measured explanatory tone	2
+mysterious narrative tone	2
+polite instructional tone	2
+reassuring narrative tone	2
+theatrical announcer tone	2
+theatrical narrative tone	2
+thoughtful narrative tone	2
+reflective narrative tone	1
+restrained narrative tone	1
+admiring character voice	3
+affected character voice	3
+agitated character voice	3
+assured explanatory tone	3
+attentive narrative tone	3
+boastful character voice	3
+brighter character voice	3
+cautious character voice	3
+cheerful and explanatory	3
+cheerful and informative	3
+clear instructional tone	3
+composed commentary tone	3
+composed narrative voice	3
+composed tactical report	3
+concerned narrative tone	3
+confident and theatrical	3
+confident narrative tone	3
+contemptuous and mocking	3
+conversational host tone	3
+critical commentary tone	3
+decisive character voice	3
+dramatic character voice	3
+drawling character voice	3
+emphatic character voice	3
+energetic announcer tone	3
+energetic broadcast tone	3
+energetic presenter tone	3
+engaging commercial tone	3
+folksy storytelling tone	3
+forceful character voice	3
+formal announcement tone	3
+formal presentation tone	3
+friendly character voice	3
+friendly commercial tone	3
+gentle poetic recitation	3
+gently breathy narration	3
+gently wistful narration	3
+grateful character voice	3
+gravelly theatrical tone	3
+grounded character voice	3
+guttural character voice	3
+hesitant character voice	3
+hushed storytelling tone	3
+instructive lecture tone	3
+inviting character voice	3
+lightly amused narration	3
+measured character voice	3
+measured commentary tone	3
+measured narrative voice	3
+menacing character voice	3
+nostalgic narrative tone	3
+panicked character voice	3
+poised narrative reading	3
+poised poetic recitation	3
+polished commercial tone	3
+polite presentation tone	3
+projected announcer tone	3
+projected broadcast tone	3
+regretful narrative tone	3
+relieved character voice	3
+resigned character voice	3
+resolute character voice	3
+resonant character voice	3
+satisfied narrative tone	3
+scolding character voice	3
+serious explanatory tone	3
+serious newsreading tone	3
+sheepish character voice	3
+skeptical narrative tone	3
+slightly tense narration	3
+slightly weary narration	3
+softly breathy narration	3
+startled character voice	3
+subtly ominous narration	3
+subtly sensual narration	3
+taunting character voice	3
+tense dramatic narration	3
+troubled character voice	3
+unhurried narrative tone	3
+upbeat announcement tone	3
+wryly dramatic narration	3
+wryly resigned narration	3
+youthful character voice	3
+animated character voice	2
+cheerful character voice	2
+composed character voice	2
+earnest explanatory tone	2
+gentle storytelling tone	2
+gravelly character voice	2
+pleading character voice	2
+polite announcement tone	2
+strained character voice	2
+welcoming broadcast tone	2
+observant narrative tone	1
+alarmed character voice	3
+animated announcer tone	3
+animated broadcast tone	3
+animated presenter tone	3
+annoyed character voice	3
+anxious character voice	3
+assured character voice	3
+baffled character voice	3
+boastful and theatrical	3
+booming character voice	3
+booming theatrical tone	3
+breathy mocking chuckle	3
+brooding narrative tone	3
+calm instructional tone	3
+casual explanatory tone	3
+cautious narrative tone	3
+cheerful and theatrical	3
+cheerful broadcast tone	3
+cheerful narrative tone	3
+chiding character voice	3
+coaxing character voice	3
+composed broadcast tone	3
+composed character tone	3
+composed narrator voice	3
+critical narrative tone	3
+cynical character voice	3
+defiant character voice	3
+deliberate list reading	3
+deliberate reading tone	3
+detached reporting tone	3
+earnest and explanatory	3
+earnest and instructive	3
+elderly character voice	3
+engaging broadcast tone	3
+engaging presenter tone	3
+excited character voice	3
+formal explanatory tone	3
+friendly broadcast tone	3
+friendly presenter tone	3
+gently amused narration	3
+gossipy character voice	3
+gravelly narrative tone	3
+haughty character voice	3
+inviting broadcast tone	3
+inviting narrative tone	3
+knowing character voice	3
+lighter character voice	3
+lowered character voice	3
+measured broadcast tone	3
+measured formal reading	3
+measured narrator voice	3
+mildly amused narration	3
+mocking and exasperated	3
+mocking character voice	3
+pleasant broadcast tone	3
+pleased character voice	3
+pointed character voice	3
+polished announcer tone	3
+pompous character voice	3
+probing character voice	3
+puzzled character voice	3
+raspy storytelling tone	3
+relaxed character voice	3
+relieved narrative tone	3
+resolute narrative tone	3
+resonant narrative tone	3
+resuming narrative tone	3
+reverent narrative tone	3
+rougher character voice	3
+shocked character voice	3
+squeaky character voice	3
+strained and theatrical	3
+subdued character voice	3
+upbeat promotional tone	3
+weighty character voice	3
+wistful character voice	3
+admiring narrative tone	2
+animated narrative tone	2
+breathy character voice	2
+composed reporting tone	2
+curious character voice	2
+detached narrative tone	2
+dramatic narrative tone	2
+earnest character voice	2
+engaging narrative tone	2
+formal newsreading tone	2
+gentle explanatory tone	2
+grounded narrative tone	2
+lower-pitched narration	2
+playful character voice	2
+pleasant narrative tone	2
+polished broadcast tone	2
+polished narrative tone	2
+polite explanatory tone	2
+quietly tense narration	2
+resigned narrative tone	2
+serious character voice	2
+softly spoken narration	2
+soothing narrative tone	2
+teasing character voice	2
+composed narrative tone	1
+intimate narrative tone	1
+measured narrative tone	1
+softly spoken narrative	1
+amused character voice	3
+bemused narrative tone	3
+booming announcer tone	3
+boyish character voice	3
+breathy and theatrical	3
+breathy mocking giggle	3
+bright character voice	3
+brisk explanatory tone	3
+calm storytelling tone	3
+clearer narrative tone	3
+composed title reading	3
+curious narrative tone	3
+cutesy character voice	3
+deeper character voice	3
+direct character voice	3
+dramatically drawn out	3
+dramatically drawn-out	3
+dutiful reporting tone	3
+earnest and theatrical	3
+earnest broadcast tone	3
+earnest reporting tone	3
+energetic hosting tone	3
+engaged narrative tone	3
+excited and theatrical	3
+firmer character voice	3
+folksy character voice	3
+fond storytelling tone	3
+formal character voice	3
+haughty and theatrical	3
+hearty character voice	3
+hushed character voice	3
+jovial character voice	3
+knowing narrative tone	3
+low dramatic narration	3
+measured title reading	3
+mock-serious narration	3
+musing character voice	3
+neutral announcer tone	3
+neutral narrator voice	3
+normal narrative voice	3
+ominous narrative tone	3
+pensive narrative tone	3
+playful narrative tone	3
+pleased narrative tone	3
+puzzled narrative tone	3
+relaxed narrative tone	3
+sensual narrative tone	3
+serious reporting tone	3
+sincere narrative tone	3
+slightly wry narration	3
+smooth narrative voice	3
+softly tense narration	3
+solemn character voice	3
+steady narrative voice	3
+subtly tense narration	3
+welcoming hosting tone	3
+wryly amused narration	3
+assured narrative tone	2
+casual character voice	2
+deadpan narrative tone	2
+focused narrative tone	2
+gentle character voice	2
+lively character voice	2
+neutral narrative tone	2
+polite character voice	2
+urgent character voice	2
+warm storytelling tone	2
+wistful narrative tone	2
+breathy narrative tone	1
+earnest narrative tone	1
+serious narrative tone	1
+subdued narrative tone	1
+acted character voice	3
+acted throat clearing	3
+amused narrative tone	3
+animated hosting tone	3
+animated quoting tone	3
+blunt character voice	3
+breathy mocking laugh	3
+breathy mocking scoff	3
+brisk character voice	3
+calm explanatory tone	3
+casual character tone	3
+casual narrative tone	3
+chant-like recitation	3
+clear narrative voice	3
+composed hosting tone	3
+direct character tone	3
+dreamy narrative tone	3
+eager character voice	3
+earnest advisory tone	3
+engaging hosting tone	3
+fast-paced commentary	3
+firmer narrative tone	3
+friendly hosting tone	3
+grave character voice	3
+husky character voice	3
+lightly wry narration	3
+lively narrative tone	3
+low-pitched narration	3
+measured lecture tone	3
+measured list reading	3
+measured reading tone	3
+nasal character voice	3
+neutral narrator tone	3
+normal narrative tone	3
+polished hosting tone	3
+polite broadcast tone	3
+polite character tone	3
+polite reporting tone	3
+pouty character voice	3
+proud character voice	3
+raspy theatrical tone	3
+short mocking chuckle	3
+smooth narrative tone	3
+smooth narrator voice	3
+soft-spoken narration	3
+soft-spoken narrative	3
+softer narrative tone	3
+solemn and theatrical	3
+steady narrator voice	3
+stern character voice	3
+tense character voice	3
+uneasy narrative tone	3
+upbeat announcer tone	3
+upbeat broadcast tone	3
+urgent narrative tone	3
+urgent reporting tone	3
+weary character voice	3
+whiny character voice	3
+calmer narrative tone	2
+formal narrative tone	2
+formal reporting tone	2
+gruff character voice	2
+poised narrative tone	2
+polite narrative tone	2
+raspy character voice	2
+rough character voice	2
+serene narrative tone	2
+solemn narrative tone	2
+tender narrative tone	2
+gentle narrative tone	1
+hushed narrative tone	1
+somber narrative tone	1
+steady narrative tone	1
+acted character tone	3
+aged character voice	3
+brisk broadcast tone	3
+brisk narrative tone	3
+brisk reporting tone	3
+calm character voice	3
+calm narrative voice	3
+clear narrator voice	3
+cute character voice	3
+deep character voice	3
+eager and theatrical	3
+earnest and dramatic	3
+firm character voice	3
+hushed dramatic tone	3
+hushed stage whisper	3
+mildly wry narration	3
+playful quoting tone	3
+polite advisory tone	3
+proud and theatrical	3
+rough and theatrical	3
+short mocking giggle	3
+smug character voice	3
+soft mocking chuckle	3
+warm character voice	3
+wary character voice	3
+clear narrative tone	2
+grave narrative tone	2
+lower narrative tone	2
+quiet narrative tone	2
+short dramatic pause	2
+tense narrative tone	2
+weary narrative tone	2
+brief dramatic pause	1
+calm narrator voice	3
+casual quoting tone	3
+deep narrative tone	3
+energetic host tone	3
+firm narrative tone	3
+flat narrative tone	3
+formal reading tone	3
+grim narrative tone	3
+low character voice	3
+playfully sing-song	3
+polite hosting tone	3
+polite quoting tone	3
+polite reading tone	3
+raspy stage whisper	3
+sharp mocking scoff	3
+smug and theatrical	3
+solemn and dramatic	3
+steady reading tone	3
+upbeat hosting tone	3
+warm broadcast tone	3
+wary narrative tone	3
+welcoming host tone	3
+wry character voice	3
+fond narrative tone	2
+long dramatic pause	2
+soft narrative tone	2
+calm narrative tone	1
+warm narrative tone	1
+animated host tone	3
+calm narrator tone	3
+composed host tone	3
+dry narrative tone	3
+engaging host tone	3
+friendly host tone	3
+mock-pleading tone	3
+mock-scolding tone	3
+polished host tone	3
+polite quoted tone	3
+reading a question	3
+rhythmic sing-song	3
+sing-song greeting	3
+wry narrative tone	3
+low narrative tone	2
+breathy sing-song	3
+mock-quoting tone	3
+mock-serious tone	3
+playful sing-song	3
+quoting a thought	3
+reading a message	3
+sing-song cadence	3
+sing-song humming	3
+sing-song teasing	3
+teasing sing-song	3
+polite host tone	3
+sing-song cooing	3
+smug and mocking	3
+system-like tone	3
+upbeat host tone	3
+sing-song chant	3
+sing-song call	3
+sing-song tone	2
+as if quoting	3
+
+## 2語
+
+conversational storytelling	2
+authoritative announcement	3
+conversational explanation	3
+conversational commentary	3
+dramatically disappointed	3
+enthusiastic announcement	3
+authoritative commentary	3
+contemplative recitation	3
+conversational narration	3
+conversational narrative	3
+dramatically exasperated	3
+reminiscent storytelling	3
+suspenseful storytelling	3
+theatrically exasperated	3
+deliberate storytelling	3
+instructional narration	3
+introspective narration	3
+observational narration	3
+reflective storytelling	3
+theatrical proclamation	3
+expressive storytelling	2
+theatrical announcement	2
+theatrical storytelling	2
+authoritative narration	1
+contemplative narration	1
+affectionate narration	3
+appreciative narration	3
+dramatically elongated	3
+energetic announcement	3
+informative commentary	3
+lighthearted narration	3
+projected announcement	3
+theatrical declamation	3
+theatrical declaration	3
+theatrical exclamation	3
+theatrical realization	3
+professional narration	2
+analytical commentary	3
+animated announcement	3
+atmospheric narration	3
+cheerful announcement	3
+cheerful storytelling	3
+composed announcement	3
+deliberate recitation	3
+descriptive narration	3
+dramatic storytelling	3
+earnestly explanatory	3
+exasperated narration	3
+explanatory narration	3
+gravelly storytelling	3
+instructive narration	3
+intimate storytelling	3
+measured storytelling	3
+mockingly exasperated	3
+mockingly sympathetic	3
+playfully explanatory	3
+playfully instructive	3
+reflective recitation	3
+sympathetic narration	3
+theatrical commentary	3
+theatrical excitement	3
+theatrical recitation	3
+thoughtful commentary	3
+animated storytelling	2
+informative narration	2
+melancholic narration	2
+playfully exaggerated	2
+understated narration	2
+suspenseful narration	1
+breathy storytelling	3
+cautionary narration	3
+commanding narration	3
+composed newsreading	3
+determined narration	3
+dramatic realization	3
+earnest storytelling	3
+empathetic narration	3
+energetic commentary	3
+engaged storytelling	3
+expressive narrative	3
+foreboding narration	3
+gently instructional	3
+intriguing narration	3
+listing deliberately	3
+mysterious narration	3
+persuasive narration	3
+playful storytelling	3
+playfully theatrical	3
+quietly confessional	3
+reading deliberately	3
+reassuring narration	3
+reflective narrative	3
+restrained narration	3
+rhythmic enumeration	3
+theatrical narrative	3
+thoughtful narration	3
+analytical narration	2
+controlled narration	2
+expressive narration	2
+theatrical narration	2
+deliberate narration	1
+reflective narration	1
+amused storytelling	3
+animated commentary	3
+attentive narration	3
+awestruck narration	3
+casual storytelling	3
+composed commentary	3
+confident narration	3
+critical commentary	3
+dignified narration	3
+energetic narration	3
+evocative narration	3
+exaggeratedly sweet	3
+flustered narration	3
+formal announcement	3
+lightly explanatory	3
+lightly instructive	3
+measured commentary	3
+measured recitation	3
+mock disappointment	3
+mockingly disgusted	3
+nostalgic narration	3
+parenthetical aside	3
+playfully lecturing	3
+regretful narration	3
+rhythmic recitation	3
+softly confessional	3
+theatrical laughter	3
+theatrical scolding	3
+objective narration	2
+observant narration	2
+playfully mimicking	2
+slightly theatrical	2
+theatrical shouting	2
+admiring narration	3
+animated narrative	3
+brooding narration	3
+calmly explanatory	3
+calmly instructive	3
+cautious narration	3
+cheerful narration	3
+composed narrative	3
+critical narration	3
+deliberate reading	3
+dramatic narrative	3
+earnest commentary	3
+engaged commentary	3
+engaging narration	3
+gently informative	3
+internal monologue	3
+inviting narration	3
+lightly theatrical	3
+measured narrative	3
+mildly instructive	3
+parenthetical tone	3
+pleasant narration	3
+relieved narration	3
+resigned narration	3
+resolute narration	3
+resonant narration	3
+reverent narration	3
+softly explanatory	3
+soothing narration	3
+warmly explanatory	3
+warmly instructive	3
+animated narration	2
+detached narration	2
+gently explanatory	2
+gently instructive	2
+gravelly narration	2
+grounded narration	2
+instructional tone	2
+intimate narration	2
+playfully dramatic	2
+polished narration	2
+composed narration	1
+dramatic narration	1
+measured narration	1
+assured narration	3
+darkly theatrical	3
+deadpan narration	3
+engaged narration	3
+formal recitation	3
+gently theatrical	3
+illustrative tone	3
+intense narration	3
+mimicking panting	3
+mock-disappointed	3
+mock-enthusiastic	3
+mocking amusement	3
+mocking disbelief	3
+neutral narrative	3
+playful narration	3
+poetic recitation	3
+presentation-like	3
+quietly narrative	3
+reading carefully	3
+rhythmic chanting	3
+sensual narration	3
+urgent commentary	3
+weighty narration	3
+breathy narration	2
+confessional tone	2
+earnest narration	2
+focused narration	2
+ominous narration	2
+playfully mocking	2
+playfully quoting	2
+slightly dramatic	2
+storytelling tone	2
+subdued narration	2
+wistful narration	2
+neutral narration	1
+serious narration	1
+amused narration	3
+character-voiced	3
+dreamy narration	3
+instructive tone	3
+lively narration	3
+measured listing	3
+measured reading	3
+mock-incredulous	3
+mock-threatening	3
+mocking laughter	3
+mocking sympathy	3
+mockingly polite	3
+poetic narration	3
+poised narration	3
+polite narration	3
+promotional tone	3
+rhythmic listing	3
+serene narration	3
+slightly mocking	3
+smooth narration	3
+softly narrative	3
+theatrical growl	3
+theatrical laugh	3
+theatrical shout	3
+theatrical voice	3
+warmly narrative	3
+wryly theatrical	3
+explanatory tone	2
+formal narration	2
+gentle narration	2
+informative tone	2
+mock-exasperated	2
+mock-sympathetic	2
+quietly dramatic	2
+solemn narration	2
+tender narration	2
+urgent narration	2
+hushed narration	1
+somber narration	1
+steady narration	1
+announcing tone	3
+brisk narration	3
+broadcast-style	3
+character voice	3
+clear narration	3
+gently advisory	3
+gently dramatic	3
+lightly mocking	3
+lightly quoting	3
+mock-aggressive	3
+mocking chuckle	3
+mocking disgust	3
+mockingly sweet	3
+polite dialogue	3
+procedural tone	3
+quiet narration	3
+quietly mocking	3
+raspy narration	3
+theatrical gasp	3
+weary narration	3
+wryly narrative	3
+gently advising	2
+mock-apologetic	2
+theatrical tone	2
+grave narration	1
+tense narration	1
+acted dialogue	3
+announcer-like	3
+broadcast-like	3
+coldly mocking	3
+deep narration	3
+dramatic shout	3
+even narration	3
+flat narration	3
+fond narration	3
+formal reading	3
+gently guiding	3
+gently quoting	3
+grim narration	3
+lecturing tone	3
+mock-concerned	3
+mock-disgusted	3
+mock-indignant	3
+mock-surprised	3
+mocking giggle	3
+narrator voice	3
+presenter-like	3
+rhythmic chant	3
+slightly acted	3
+warmly quoting	3
+wary narration	3
+wryly dramatic	3
+calm narrative	2
+mimicking tone	2
+soft narration	2
+warm narration	2
+calm narration	1
+dramatic pause	1
+narrative tone	1
+advisory tone	3
+dramatic gasp	3
+lightly acted	3
+low narration	3
+mock surprise	3
+mock-cheerful	3
+mock-innocent	3
+mock-offended	3
+mock-panicked	3
+mock-resigned	3
+mocking growl	3
+mocking laugh	3
+mocking scoff	3
+mocking shout	3
+narrator tone	3
+wry narration	3
+dramatic tone	2
+mock-dramatic	2
+mock-pleading	2
+mock-scolding	2
+reading aloud	2
+gently acted	3
+guiding tone	3
+listing tone	3
+mock disgust	3
+mock-annoyed	3
+mock-earnest	3
+mock-fearful	3
+mock-shocked	3
+mock-tearful	3
+mocking pity	3
+reading tone	3
+softly acted	3
+mock-serious	2
+mocking tone	2
+quoting tone	2
+mock-formal	3
+mock-heroic	3
+mock-pained	3
+mock-polite	3
+mock-solemn	3
+mock-urgent	3
+quoted tone	3
+sermon-like	3
+acted tone	3
+chant-like	3
+mock-angry	3
+mock-gruff	3
+mock-stern	3
+mock-sweet	3
+mock-whiny	3
+host-like	3
+sing-song	1
+mock-sad	3
+
+## 1語
+
+presentational	3
+demonstrative	3
+parenthetical	3
+instructional	2
+illustrative	3
+storytelling	3
+confessional	2
+descriptive	3
+enumerating	3
+enumerative	3
+promotional	3
+declamatory	2
+exaggerated	2
+informative	2
+instructive	2
+explanatory	1
+announcing	3
+explaining	3
+oratorical	3
+recounting	3
+theatrical	1
+lecturing	3
+prayerful	3
+mimicking	2
+narrating	2
+narrative	1
+advising	3
+didactic	3
+reciting	3
+sermonic	3
+advisory	2
+dramatic	1
+guiding	3
+reading	3
+listing	2
+quoting	2
+mocking	1
+poetic	3
+acted	3

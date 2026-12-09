@@ -1,0 +1,1562 @@
+# 音：ため息（1532語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 9語
+
+low strained groan releasing into a heavy breathy sigh	3
+wet sucking and lip-smacking sounds with breathy sighs	3
+weary closed-mouth hum trailing into a breathy sigh	3
+sharp gasp followed by a high-pitched breathy sigh	3
+drawn-out breathy moan trailing into an airy sigh	3
+weary closed-mouth hum fading into a breathy sigh	3
+
+## 8語
+
+wet sucking and slurping sounds with breathy sighs	3
+strained breathy moan releasing into a heavy sigh	3
+soft strained moan releasing into a breathy sigh	3
+drawn-out breathy groan trailing into a sigh	3
+soft breathy sigh and quick intake of breath	3
+wet lip-smacking sound and soft breathy sigh	3
+soft breathy moan trailing into an airy sigh	2
+drawn-out breathy moan trailing into a sigh	3
+drawn-out breathy sigh and wet mouth sounds	3
+soft breathy moan fading into an airy sigh	3
+drawn-out breathy moan fading into a sigh	3
+soft breathy moan fading into a long sigh	3
+wet mouth sounds and a soft breathy sigh	3
+
+## 7語
+
+breathy sigh and soft closed-mouth vocalization	3
+soft closed-mouth vocalization and breathy sigh	3
+shaky panting breaths and soft vocalized sigh	3
+high-pitched trembling moan and breathy sigh	3
+sharp inhale and long trembling breathy sigh	3
+strained groan releasing into a breathy sigh	3
+drawn-out breathy sigh and sharp inhalation	3
+strained breathy groan trailing into a sigh	3
+strained breathy moan releasing into a sigh	3
+trembling breathy moan trailing into a sigh	3
+high-pitched vocalized sigh and sharp gasp	3
+sharp breathy gasp and soft vocalized sigh	3
+sharp gasp and high-pitched vocalized sigh	3
+sharp inhale and high-pitched breathy sigh	3
+strained breathy moan trailing into a sigh	3
+panting breaths and a soft vocalized sigh	3
+trembling sigh and sharp intake of breath	3
+wet kissing sounds and soft breathy sighs	3
+wet lip-smacking sounds and breathy sighs	3
+high-pitched breathy sigh and quick gasp	3
+high-pitched breathy sigh and sharp gasp	3
+shaky gasp and high-pitched breathy sigh	3
+sharp breathy gasp and high-pitched sigh	3
+sharp high-pitched gasp and breathy sigh	3
+soft trembling sigh and intake of breath	3
+wet kissing sounds and soft breathy sigh	3
+wet lip-smacking sounds and breathy sigh	3
+wet mouth sounds and soft vocalized sigh	3
+wet sucking sounds and soft breathy sigh	3
+sharp gasp and high-pitched breathy sigh	2
+breathy sigh and quick intake of breath	3
+breathy sigh and sharp intake of breath	3
+drawn-out breathy sigh and sharp inhale	3
+high-pitched nasal hum and breathy sigh	3
+sharp inhale and drawn-out breathy sigh	3
+soft breathy groan trailing into a sigh	3
+soft closed-mouth moan and breathy sigh	3
+wet kissing sound and soft breathy sigh	3
+wet lip-smacking sound and breathy sigh	3
+wet mouth sound and soft vocalized sigh	3
+wet mouth sounds and soft breathy sighs	3
+wet sucking sound and soft breathy sigh	3
+long breathy sigh and wet mouth sounds	3
+soft breathy giggle and long airy sigh	3
+soft breathy sigh and intake of breath	3
+soft breathy sigh and wet mouth sounds	3
+soft closed-mouth hum and breathy sigh	3
+soft breathy moan trailing into a sigh	2
+wet mouth sounds and soft breathy sigh	2
+drawn-out breathy sigh and quick gasp	3
+drawn-out breathy sigh and sharp gasp	3
+drawn-out nasal moan and breathy sigh	3
+shaky panting breaths and a soft sigh	3
+shaky sigh and quick intake of breath	3
+shaky sigh and sharp intake of breath	3
+soft breathy sigh and wet mouth sound	3
+trailing off into a long breathy sigh	3
+trailing off with a soft breathy sigh	3
+wet mouth sound and long breathy sigh	3
+wet mouth sound and soft breathy sigh	2
+drawn-out breathy sigh and soft gasp	3
+drawn-out breathy sigh and soft moan	3
+drawn-out nasal hum and breathy sigh	3
+soft drawn-out breathy moan and sigh	3
+soft shaky sigh and intake of breath	3
+soft breathy moan fading into a sigh	2
+
+## 6語
+
+breathy sigh and soft hesitant vocalization	3
+prolonged breathy sigh and shaky inhalation	3
+prolonged breathy sigh and sharp inhalation	3
+shaky inhalation and prolonged breathy sigh	3
+soft breathy sigh and hesitant vocalization	3
+breathy sigh and soft vocalized hesitation	3
+shaky inhalation and trailing breathy sigh	3
+soft vocalized sigh and breathy inhalation	3
+trailing breathy sigh and quick inhalation	3
+trailing breathy sigh and sharp inhalation	3
+breathy gasp and trembling vocalized sigh	3
+sharp inhale and trembling vocalized sigh	3
+audible inhalation and long breathy sigh	3
+breathy panting and soft vocalized sighs	3
+breathy sigh and soft nasal vocalization	3
+panting breaths and soft vocalized sighs	3
+shaky inhalation and soft vocalized sigh	3
+soft nasal vocalization and breathy sigh	3
+breathy vocalized sigh and quick inhale	3
+breathy vocalized sigh and sharp inhale	3
+prolonged breathy sigh and shaky inhale	3
+prolonged breathy sigh and sharp inhale	3
+shaky inhale and prolonged breathy sigh	3
+sharp breathy inhale and trembling sigh	3
+sharp gasp and trembling vocalized sigh	3
+sharp inhale and trembling breathy sigh	3
+trembling breathy sigh and quick inhale	3
+trembling breathy sigh and sharp inhale	3
+panting breaths and soft vocalized sigh	2
+breathy exhale and soft vocalized sigh	3
+breathy inhale and soft vocalized sigh	3
+breathy sigh and soft vocalized exhale	3
+long breathy sigh and sharp inhalation	3
+long breathy sigh of fond exasperation	3
+long shaky breathy sigh and inhalation	3
+long shaky sigh and breathy inhalation	3
+panting breath and soft vocalized sigh	3
+shaky inhalation and long breathy sigh	3
+shaky inhalation and soft breathy sigh	3
+shaky inhale and trailing breathy sigh	3
+sharp inhalation and long breathy sigh	3
+sharp inhalation and soft breathy sigh	3
+sharp inhale and trailing breathy sigh	3
+soft breathy sigh and quick inhalation	3
+soft breathy vocalized sigh and inhale	3
+soft trembling sigh and breathy inhale	3
+soft vocalized sigh and breathy exhale	3
+soft vocalized sigh and breathy inhale	3
+trailing breathy sigh and quick inhale	3
+trailing breathy sigh and shaky inhale	3
+trailing breathy sigh and sharp inhale	2
+breathy gasp and short vocalized sigh	3
+breathy sigh and soft hesitant murmur	3
+breathy sigh and soft vocalized groan	3
+breathy vocalized sigh and quick gasp	3
+breathy vocalized sigh and sharp gasp	3
+deep inhalation and long breathy sigh	3
+drawn-out breathy sigh and inhalation	3
+drawn-out breathy sigh of realization	3
+heavy sighing exhale and sharp inhale	3
+high-pitched breathy sigh and panting	3
+long breathy sigh and soft inhalation	3
+shaky breath and faint vocalized sigh	3
+shaky gasp and breathy vocalized sigh	3
+shaky gasp and prolonged breathy sigh	3
+shaky gasp and trembling breathy sigh	3
+shaky sighing exhale and quick inhale	3
+sharp gasp and breathy vocalized sigh	3
+short vocalized gasp and breathy sigh	3
+soft breathy closed-mouth sighing hum	3
+soft breathy sigh and hesitant murmur	3
+soft sighing exhale and gentle inhale	3
+soft trembling sigh and breath intake	3
+soft vocalized sigh and breath intake	3
+trembling breathy sigh and quick gasp	3
+wet swallowing sound and breathy sigh	3
+sharp breathy gasp and trembling sigh	2
+sharp gasp and trembling breathy sigh	2
+audible inhale and long breathy sigh	3
+breathy gasp and soft vocalized sigh	3
+breathy sigh and soft vocalized gasp	3
+breathy sighing and wet mouth sounds	3
+high-pitched breathy gasps and sighs	3
+high-pitched breathy giggle and sigh	3
+high-pitched breathy sigh and inhale	3
+high-pitched breathy squeak and sigh	3
+high-pitched squeak and breathy sigh	3
+high-pitched vocalized sigh and gasp	3
+long trembling sigh and sharp inhale	3
+shaky breath and soft vocalized sigh	3
+shaky inhale and long trembling sigh	3
+shaky inhale and soft sighing exhale	3
+shaky inhale and soft vocalized sigh	3
+sharp gasp and strained breathy sigh	3
+sharp gasp and trailing breathy sigh	3
+sharp inhale and long trembling sigh	3
+sharp inhale and soft vocalized sigh	3
+soft breathy sighs and quiet panting	3
+soft sighing exhale and quiet inhale	3
+soft trembling moan and breathy sigh	3
+soft trembling sigh and breathy gasp	3
+soft trembling sigh and quick inhale	3
+soft vocalized gasp and breathy sigh	3
+soft vocalized sigh and breathy gasp	3
+soft vocalized sigh and quick inhale	3
+soft vocalized sigh and shaky inhale	3
+soft vocalized sigh and sharp inhale	3
+trailing breathy sigh and faint gasp	3
+trailing breathy sigh and quick gasp	3
+trailing breathy sigh and shaky gasp	3
+trailing breathy sigh and sharp gasp	3
+trembling breathy sigh and soft gasp	3
+wet kissing sounds and breathy sighs	3
+wet slurping sounds and breathy sigh	3
+wet sucking sounds and breathy sighs	3
+soft sighing exhale and quick inhale	2
+breathy sigh and soft vocalized hum	3
+breathy sigh and wet kissing sounds	3
+breathy sigh and wet sucking sounds	3
+drawn-out high-pitched breathy sigh	3
+high-pitched breathy sigh of relief	3
+shaky breathy sigh and sharp inhale	3
+shaky gasp and faint vocalized sigh	3
+shaky inhale and faint breathy sigh	3
+shaky panting breaths and soft sigh	3
+sharp gasp and brief vocalized sigh	3
+sharp gasp and shaky vocalized sigh	3
+sharp gasp and short vocalized sigh	3
+sharp inhale and shaky breathy sigh	3
+soft breathy sigh and faint chuckle	3
+soft breathy sigh and gentle inhale	3
+soft contented hum and breathy sigh	3
+soft drawn-out breathy sighing moan	3
+soft nasal chuckle and breathy sigh	3
+soft nasal whimper and breathy sigh	3
+soft vocalized hum and breathy sigh	3
+trailing breathy sigh and soft moan	3
+trembling sigh and intake of breath	3
+wet slurping sound and breathy sigh	3
+shaky breathy sigh and quick inhale	2
+trailing breathy sigh and soft gasp	2
+wet kissing sounds and breathy sigh	2
+wet sucking sounds and breathy sigh	2
+breathy gasp and high-pitched sigh	3
+breathy groan trailing into a sigh	3
+breathy sigh and soft nasal murmur	3
+breathy sigh and wet kissing sound	3
+breathy sighs and wet mouth sounds	3
+drawn-out breathy sigh and panting	3
+high-pitched breathy moan and sigh	3
+high-pitched gasp and breathy sigh	3
+long breathy sigh and quick inhale	3
+long breathy sigh and sharp inhale	3
+long breathy sigh and soft panting	3
+long shaky breathy sigh and inhale	3
+long shaky inhale and breathy sigh	3
+quick inhale and soft breathy sigh	3
+shaky gasp and soft vocalized sigh	3
+shaky inhale and soft breathy sigh	3
+sharp breathy inhale and soft sigh	3
+sharp gasp and soft vocalized sigh	3
+soft breathy sigh and faint giggle	3
+soft breathy sigh and faint murmur	3
+soft breathy sigh and hesitant hum	3
+soft breathy sigh and light giggle	3
+soft breathy sigh and nasal murmur	3
+soft breathy sigh and quiet giggle	3
+soft breathy sigh and shaky inhale	3
+soft hesitant hum and breathy sigh	3
+soft nasal murmur and breathy sigh	3
+soft trembling sigh and quick gasp	3
+soft vocalized sigh and quick gasp	3
+high-pitched breathy gasp and sigh	2
+high-pitched breathy sigh and gasp	2
+shaky inhale and long breathy sigh	2
+sharp inhale and long breathy sigh	2
+sharp inhale and soft breathy sigh	2
+soft breathy sigh and quick inhale	2
+wet kissing sound and breathy sigh	2
+wet mouth sounds and breathy sighs	2
+wet sucking sound and breathy sigh	2
+breathy giggle and long airy sigh	3
+breathy moan trailing into a sigh	3
+breathy sigh and intake of breath	3
+drawn-out breathy sigh and inhale	3
+long breathy sigh and soft inhale	3
+long breathy yawn and sleepy sigh	3
+long shaky sigh and breath intake	3
+shaky breathy sigh and faint gasp	3
+shaky breathy sigh and sharp gasp	3
+sharp breathy gasp and shaky sigh	3
+sharp gasp and shaky breathy sigh	3
+soft breathy giggle and airy sigh	3
+soft breathy giggle and long sigh	3
+soft breathy sigh and airy giggle	3
+soft shaky sigh and breath intake	3
+trailing into a long breathy sigh	3
+wet lip-smacking and breathy sigh	3
+breathy sigh and wet mouth sounds	2
+shaky breathy sigh and quick gasp	2
+wet mouth sounds and breathy sigh	1
+breathy hum trailing into a sigh	3
+breathy sigh and soft nasal moan	3
+drawn-out breathy groan and sigh	3
+drawn-out breathy sigh of relief	3
+drawn-out with a sighing release	3
+long shaky breathy sigh and gasp	3
+long shaky sigh and quick inhale	3
+long shaky sigh and sharp inhale	3
+quick gasp and soft breathy sigh	3
+shaky breathy sigh and soft gasp	3
+shaky gasp and long breathy sigh	3
+sharp breathy gasp and soft sigh	3
+sharp gasp and long breathy sigh	3
+sharp inhale and long shaky sigh	3
+soft breathy sigh and faint gasp	3
+soft breathy sigh and faint moan	3
+soft breathy sigh and gentle hum	3
+soft breathy sigh and shy giggle	3
+soft shaky sigh and quick inhale	3
+soft sleepy hum and breathy sigh	3
+breathy sigh and wet mouth sound	2
+sharp gasp and soft breathy sigh	2
+soft breathy sigh and quick gasp	2
+soft nasal moan and breathy sigh	2
+trailing off into a breathy sigh	2
+trailing off with a breathy sigh	2
+wet mouth sound and breathy sigh	1
+breathy moan fading into a sigh	3
+breathy sigh and soft nasal hum	3
+drawn-out breathy sigh and moan	3
+long breathy sigh and soft gasp	3
+long breathy sigh and soft moan	3
+long shaky inhale and soft sigh	3
+long shaky sigh and soft inhale	3
+panting breaths and a soft sigh	3
+shaky sigh and wet mouth sounds	3
+soft breathy nasal hum and sigh	3
+soft breathy sigh and brief hum	3
+soft breathy sigh and faint hum	3
+soft breathy sigh and nasal hum	3
+soft breathy sigh and quiet hum	3
+weary moan trailing into a sigh	3
+wet kissing sound and soft sigh	3
+drawn-out breathy moan and sigh	2
+drawn-out breathy sigh and gasp	2
+shaky sigh and intake of breath	2
+soft nasal hum and breathy sigh	2
+drawn-out breathy hum and sigh	3
+long breathy sigh and soft hum	3
+soft sigh and intake of breath	3
+trailing off into a shaky sigh	3
+trailing off into an airy sigh	3
+trailing off with a weary sigh	3
+trails off into a breathy sigh	3
+wet lip smack and breathy sigh	3
+wet lip sound and breathy sigh	3
+wet mouth sounds and soft sigh	3
+drawn-out shaky sigh and gasp	3
+drawn-out with a breathy sigh	3
+trailing off into a long sigh	3
+trailing off into a soft sigh	3
+wet mouth sound and soft sigh	3
+trailing off with a soft sigh	2
+trails off into a soft sigh	3
+
+## 5語
+
+sighing exhalation and audible inhalation	3
+shaky inhalation and sighing exhalation	3
+shaky sighing exhalation and inhalation	3
+breathy sigh and hesitant vocalization	3
+breathy sigh and strained vocalization	3
+drawn-out breathy sighing vocalization	3
+long sighing exhalation and inhalation	3
+soft inhalation and sighing exhalation	3
+soft sighing exhalation and inhalation	3
+strained vocalization and breathy sigh	3
+breathy sigh and vocalized hesitation	3
+breathy vocalized sigh and inhalation	3
+high-pitched breathy sighing delivery	3
+lingering breathy sigh and inhalation	3
+trembling sigh and breathy inhalation	3
+trembling breathy sigh and inhalation	2
+prolonged breathy sigh and inhalation	1
+prolonged shaky breathy sighing moan	3
+trailing breathy sigh and inhalation	2
+audible breathy sigh and inhalation	3
+audible inhalation and breathy sigh	3
+breathy vocalized sighs and panting	3
+high-pitched trembling breathy sigh	3
+panting and breathy vocalized sighs	3
+panting and strained vocalized sigh	3
+prolonged high-pitched breathy sigh	3
+soft trembling breathy sighing moan	3
+strained vocalized sigh and panting	3
+trembling sigh and sharp inhalation	3
+trembling vocalized sigh and inhale	3
+prolonged shaky sigh and inhalation	2
+breathy sigh and gentle inhalation	3
+breathy vocalized sigh and panting	3
+drawn-out breathy sighing delivery	3
+drawn-out exasperated sighing tone	3
+gentle breathy sigh and inhalation	3
+long trembling sigh and inhalation	3
+panting and breathy vocalized sigh	3
+prolonged airy sigh and inhalation	3
+prolonged breathy sigh and panting	3
+repeated breathy sighs and panting	3
+shaky inhalation and trailing sigh	3
+soft breathy vocalization and sigh	3
+soft trembling sigh and inhalation	3
+soft vocalization and breathy sigh	3
+soft vocalized sigh and inhalation	3
+trailing breathy sighs and panting	3
+trembling breathy sigh and panting	3
+breathy sigh and soft vocalization	2
+breathy sigh and quiet inhalation	3
+breathy sigh and shaky inhalation	3
+breathy vocalized sighs and gasps	3
+faint breathy sigh and inhalation	3
+heavy breathy panting and sighing	3
+heavy breathy sigh and inhalation	3
+high-pitched breathy sighing moan	3
+high-pitched breathy sighing tone	3
+lingering breathy sigh and inhale	3
+long breathy sigh of exasperation	3
+long breathy sigh of satisfaction	3
+prolonged trembling sigh and gasp	3
+quiet breathy sigh and inhalation	3
+shaky breathy panting and sighing	3
+shaky sigh and audible inhalation	3
+shaky sighing exhalation and gasp	3
+sighing exhale and audible inhale	3
+trailing breathy sigh and panting	3
+trembling breathy sighs and gasps	3
+trembling inhale and breathy sigh	3
+trembling sigh and breathy inhale	3
+trembling vocalized sigh and gasp	3
+breathy sigh and quick inhalation	2
+breathy sigh and sharp inhalation	2
+breathy vocalized sigh and inhale	2
+prolonged breathy sigh and inhale	2
+shaky breathy sigh and inhalation	2
+shaky sigh and breathy inhalation	2
+sharp inhalation and breathy sigh	2
+trembling breathy sigh and inhale	2
+shaky inhalation and breathy sigh	1
+audible inhalation and soft sigh	3
+breathy inhalation and soft sigh	3
+breathy sigh and hesitant murmur	3
+breathy sigh and panting breaths	3
+breathy sigh and soft inhalation	3
+deep breathy sigh and inhalation	3
+drawn-out breathy vocalized sigh	3
+high-pitched panting and sighing	3
+long breathy inhalation and sigh	3
+long breathy sigh of contentment	3
+long breathy sigh of realization	3
+long breathy sigh of resignation	3
+long inhalation and breathy sigh	3
+panting and soft vocalized sighs	3
+panting breaths and breathy sigh	3
+prolonged breathy sigh of relief	3
+repeated breathy gasps and sighs	3
+repeated breathy sighs and gasps	3
+soft breathy inhalation and sigh	3
+soft breathy sigh of realization	3
+soft inhalation and breathy sigh	3
+soft sigh and breathy inhalation	3
+strained vocalized sigh and gasp	3
+trailing breathy sigh and inhale	3
+trailing breathy sighs and gasps	3
+trembling sigh and breath intake	3
+long breathy sigh and inhalation	1
+soft breathy sigh and inhalation	1
+audible breathy inhale and sigh	3
+audible breathy sigh and inhale	3
+audible inhale and breathy sigh	3
+breathy vocalized sigh and pant	3
+drawn-out breathy sighing groan	3
+heavy breathy sighs and panting	3
+heavy panting and breathy sighs	3
+heavy sighing exhale and inhale	3
+long breathy sigh of exhaustion	3
+long shaky breathy sighing moan	3
+long trembling sigh and panting	3
+panting and shaky breathy sighs	3
+panting gasps and breathy sighs	3
+prolonged breathy moan and sigh	3
+rapid panting and breathy sighs	3
+shaky breathy sighs and panting	3
+shaky inhalation and faint sigh	3
+shaky inhale and sighing exhale	3
+shaky inhale and trembling sigh	3
+shaky panting and breathy sighs	3
+shaky sigh and quick inhalation	3
+shaky sigh and sharp inhalation	3
+shaky sigh and trembling inhale	3
+shaky sighing exhale and inhale	3
+shaky vocalized sigh and inhale	3
+sharp inhalation and shaky sigh	3
+sharp inhale and trembling sigh	3
+short high-pitched breathy sigh	3
+sighing exhale and quiet inhale	3
+sighing exhale and sharp inhale	3
+soft vocalized sigh and panting	3
+strained breathy groan and sigh	3
+strained groan and breathy sigh	3
+strained grunt and breathy sigh	3
+trembling breathy gasp and sigh	3
+trembling breathy moan and sigh	3
+trembling gasp and breathy sigh	3
+trembling sigh and breathy gasp	3
+trembling sigh and quiet inhale	3
+trembling sigh and shaky inhale	3
+breathy gasp and trembling sigh	2
+breathy gasp and vocalized sigh	2
+breathy vocalized sigh and gasp	2
+panting and soft vocalized sigh	2
+prolonged breathy sigh and gasp	2
+prolonged shaky sigh and inhale	2
+sighing exhale and quick inhale	2
+trembling breathy sigh and gasp	2
+trembling sigh and quick inhale	2
+trembling sigh and sharp inhale	2
+breathy gasp and strained sigh	3
+breathy gasp and trailing sigh	3
+breathy sigh and faint chuckle	3
+breathy sigh and faint whimper	3
+breathy sigh and gentle inhale	3
+breathy sigh and light chuckle	3
+breathy sigh and nasal whimper	3
+breathy sigh and quiet chuckle	3
+breathy sigh and quiet panting	3
+breathy sigh and rapid panting	3
+gentle breathy sigh and inhale	3
+heavy panting and breathy sigh	3
+long breathy sigh of amazement	3
+long sighing exhale and inhale	3
+long trembling sigh and inhale	3
+panting and shaky breathy sigh	3
+panting and soft breathy sighs	3
+quiet breathy chuckle and sigh	3
+rapid panting and breathy sigh	3
+shaky breathy sigh and panting	3
+shaky panting and breathy sigh	3
+sharp inhalation and soft sigh	3
+sighing exhale and soft inhale	3
+soft breathy closed-mouth sigh	3
+soft breathy sighs and panting	3
+soft contented sigh and inhale	3
+soft high-pitched breathy sigh	3
+soft panting and breathy sighs	3
+soft shaky sigh and inhalation	3
+soft vocalized sigh and breath	3
+startled gasp and breathy sigh	3
+strained breathy sigh and gasp	3
+strained gasp and breathy sigh	3
+trailing breathy moan and sigh	3
+trailing breathy sigh and pant	3
+weary closed-mouth sighing hum	3
+winded inhale and breathy sigh	3
+drawn-out breathy sighing moan	2
+drawn-out breathy sighing tone	2
+long high-pitched breathy sigh	2
+long shaky sigh and inhalation	2
+shaky inhalation and soft sigh	2
+shaky sigh and panting breaths	2
+soft sighing exhale and inhale	2
+soft trembling sigh and inhale	2
+soft vocalized sigh and inhale	2
+trailing breathy sigh and gasp	1
+audible gasp and breathy sigh	3
+breathy chuckle and long sigh	3
+breathy panting and soft sigh	3
+breathy sigh and faint giggle	3
+breathy sigh and hesitant hum	3
+breathy sigh and light giggle	3
+breathy sigh and nasal murmur	3
+breathy sigh and quiet giggle	3
+breathy sigh and quiet inhale	3
+breathy sigh and soft chuckle	3
+breathy sigh and soft panting	3
+breathy sigh and soft whimper	3
+drawn-out breathy hummed sigh	3
+drawn-out breathy sighing hum	3
+drawn-out breathy voiced sigh	3
+drawn-out sigh of realization	3
+faint breathy sigh and inhale	3
+heavy breathy sigh and inhale	3
+long airy sigh and inhalation	3
+panting and long breathy sigh	3
+panting and soft breathy sigh	3
+panting breaths and soft sigh	3
+quick inhale and breathy sigh	3
+quiet breathy giggle and sigh	3
+quiet breathy sigh and inhale	3
+rapid breathy gasps and sighs	3
+shaky breath and breathy sigh	3
+shaky breathy gasps and sighs	3
+shaky breathy inhale and sigh	3
+shaky breathy sighs and gasps	3
+shaky gasp and vocalized sigh	3
+shaky gasps and breathy sighs	3
+shaky sigh and audible inhale	3
+shaky sigh and panting breath	3
+shaky sighing exhale and gasp	3
+shaky vocalized sigh and gasp	3
+sharp breathy inhale and sigh	3
+sharp gasp and vocalized sigh	3
+short breathy gasps and sighs	3
+short breathy sigh and inhale	3
+sleepy groan and breathy sigh	3
+soft breathy sigh and chuckle	3
+soft breathy sigh and panting	3
+soft breathy whimper and sigh	3
+soft drawn-out vocalized sigh	3
+soft panting and breathy sigh	3
+soft vocalized sigh of relief	3
+soft whimper and breathy sigh	3
+stifled gasp and breathy sigh	3
+strained groan and heavy sigh	3
+trembling sigh and quick gasp	3
+trembling sigh and sharp gasp	3
+wet slurping and breathy sigh	3
+breathy sigh and shaky inhale	2
+long breathy sigh and panting	2
+prolonged shaky sigh and gasp	2
+shaky gasp and trembling sigh	2
+shaky sigh and breathy inhale	2
+sharp gasp and trembling sigh	2
+soft breathy chuckle and sigh	2
+breathy sigh and quick inhale	1
+breathy sigh and sharp inhale	1
+shaky breathy sigh and inhale	1
+shaky inhale and breathy sigh	1
+sharp inhale and breathy sigh	1
+airy giggle and breathy sigh	3
+audible breath and soft sigh	3
+audible inhale and soft sigh	3
+breathy giggle and airy sigh	3
+breathy giggle and long sigh	3
+breathy giggle and soft sigh	3
+breathy inhale and soft sigh	3
+breathy sigh and airy giggle	3
+breathy sigh and soft murmur	3
+deep breathy sigh and inhale	3
+drawn-out shaky breathy sigh	3
+inhale and long breathy sigh	3
+long breathy sigh of delight	3
+long trembling sigh and gasp	3
+prolonged airy sigh and gasp	3
+shaky gasps and breathy sigh	3
+soft breathy gasps and sighs	3
+soft breathy moans and sighs	3
+soft breathy sigh and murmur	3
+soft breathy sighs and gasps	3
+soft giggle and breathy sigh	3
+soft inhale and breathy sigh	3
+soft sigh and breathy inhale	3
+soft vocalized gasp and sigh	3
+trembling sigh and soft gasp	3
+voiced sigh and sharp inhale	3
+weary groan and breathy sigh	3
+weary sigh and breath intake	3
+breathy sigh and soft giggle	2
+breathy sigh and soft inhale	2
+long breathy sigh and inhale	2
+shaky sigh and breath intake	2
+soft breathy giggle and sigh	2
+soft breathy sigh and giggle	2
+soft trembling sigh and gasp	2
+soft vocalized sigh and gasp	2
+trailing into a breathy sigh	2
+soft breathy sigh and inhale	1
+breathy gasp and shaky sigh	3
+breathy sigh and faint gasp	3
+breathy sigh and nasal moan	3
+breathy sigh and shaky gasp	3
+breathy sigh and soft groan	3
+breathy sigh and soft grunt	3
+breathy sigh and soft moans	3
+heavy sigh and sharp inhale	3
+long breathy yawn-like sigh	3
+long drawn-out breathy sigh	3
+long shaky sigh and panting	3
+quick breathy gasp and sigh	3
+quick gasp and breathy sigh	3
+shaky breath and faint sigh	3
+shaky breathy gasp and sigh	3
+shaky breathy moan and sigh	3
+shaky inhale and faint sigh	3
+shaky inhale and heavy sigh	3
+shaky sigh and breathy gasp	3
+shaky sigh and quiet inhale	3
+shaky sigh and soft whimper	3
+short breathy gasp and sigh	3
+short gasp and breathy sigh	3
+sleepy hum and breathy sigh	3
+soft breathy groan and sigh	3
+soft grunt and breathy sigh	3
+soft sigh and gentle inhale	3
+weak breathy groan and sigh	3
+breathy sigh and quick gasp	2
+breathy sigh and sharp gasp	2
+shaky breathy sigh and gasp	2
+shaky sigh and sharp inhale	2
+sharp breathy gasp and sigh	2
+sharp inhale and shaky sigh	2
+soft breathy sigh of relief	2
+soft drawn-out breathy sigh	2
+soft sigh and breath intake	2
+long breathy sigh of relief	1
+shaky gasp and breathy sigh	1
+shaky sigh and quick inhale	1
+sharp gasp and breathy sigh	1
+airy sigh and quick inhale	3
+breathy gasp and airy sigh	3
+breathy gasp and long sigh	3
+breathy sigh and faint hum	3
+breathy sigh and nasal hum	3
+breathy sigh and soft pant	3
+long breathy moan and sigh	3
+long breathy sigh and moan	3
+long breathy yawn and sigh	3
+long sleepy yawn-like sigh	3
+long weary sigh and inhale	3
+quick inhale and soft sigh	3
+shaky breath and soft sigh	3
+shaky sigh and soft inhale	3
+soft breathy gasp and sigh	3
+soft breathy sigh and moan	3
+soft breathy sigh and pant	3
+soft gasp and breathy sigh	3
+soft moan and breathy sigh	3
+soft sigh and shaky inhale	3
+trailing into a shaky sigh	3
+trailing into an airy sigh	3
+breathy gasp and soft sigh	2
+breathy sigh and soft gasp	2
+breathy sigh and soft moan	2
+long breathy sigh and gasp	2
+long shaky sigh and inhale	2
+shaky inhale and soft sigh	2
+sharp inhale and soft sigh	2
+soft breathy moan and sigh	2
+soft shaky sigh and inhale	2
+soft sigh and quick inhale	2
+soft breathy sigh and gasp	1
+long airy sigh and inhale	3
+long shaky sigh of relief	3
+shaky gasp and faint sigh	3
+shaky sigh and faint gasp	3
+shaky sigh and sharp gasp	3
+soft airy sigh and inhale	3
+trailing into a long sigh	3
+trailing into a soft sigh	3
+wet gulp and breathy sigh	3
+breathy sigh and soft hum	2
+shaky sigh and quick gasp	2
+sharp gasp and shaky sigh	2
+soft breathy hum and sigh	2
+soft breathy sigh and hum	2
+soft hum and breathy sigh	2
+drawn-out sigh of relief	3
+quick gasp and soft sigh	3
+shaky gasp and soft sigh	3
+shaky sigh and breath in	3
+shaky sigh and soft gasp	3
+shaky sigh and soft moan	3
+sharp gasp and soft sigh	3
+soft sleepy hum and sigh	3
+trailing off into a sigh	3
+trailing off with a sigh	3
+wet mouth sound and sigh	3
+long shaky sigh and gasp	2
+soft nasal hum and sigh	3
+soft sigh and breath in	3
+
+## 4語
+
+playfully exasperated sighing tone	3
+prolonged breathy sighing delivery	3
+long breathy sighing vocalization	3
+sighing exhalation and inhalation	3
+soft breathy sighing vocalization	3
+prolonged breathy vocalized sigh	3
+prolonged trembling breathy sigh	3
+sighing with dawning realization	3
+heavily breathy sighing delivery	2
+breathy vocalizations and sighs	3
+long breathy sighing exhalation	3
+prolonged breathy sighing groan	3
+prolonged wavering breathy sigh	3
+trailing breathy vocalized sigh	3
+drawn-out sighing vocalization	3
+elongated breathy sighing moan	3
+mock-disappointed sighing tone	3
+sighing with quiet realization	3
+sustained breathy sighing moan	3
+trembling breathy sighing moan	3
+prolonged breathy sighing moan	2
+breathy vocalization and sigh	3
+exhausted sighing and panting	3
+heavily breathy sighing groan	3
+high-pitched sighing delivery	3
+long shaky sighing exhalation	3
+long trembling vocalized sigh	3
+mock-sympathetic sighing tone	3
+panting and sighing breathily	3
+sighing with exhausted relief	3
+soft breathy sighing delivery	3
+trailing breathy sighing moan	3
+long breathy exasperated sigh	2
+soft trembling vocalized sigh	2
+trembling sigh and inhalation	2
+long breathy sighing delivery	1
+breathy sigh of exasperation	3
+breathy sigh of satisfaction	3
+drawn-out sighing exhalation	3
+faint breathy vocalized sigh	3
+heavily breathy sighing tone	3
+high-pitched breathy sighing	3
+high-pitched whimpering sigh	3
+long airy sighing exhalation	3
+quiet breathy vocalized sigh	3
+soft breathy sighing chuckle	3
+soft breathy whimpering sigh	3
+soft hesitant vocalized sigh	3
+soft strained vocalized sigh	3
+soft trailing vocalized sigh	3
+prolonged shaky breathy sigh	2
+short breathy vocalized sigh	2
+audible inhalation and sigh	3
+audible sigh and inhalation	3
+breathy inhalation and sigh	3
+breathy panting and sighing	3
+breathy sigh of recognition	3
+breathy sighing and panting	3
+exasperated sigh and inhale	3
+heavily breathy and sighing	3
+high-pitched trembling sigh	3
+high-pitched vocalized sigh	3
+long breathy exhausted sigh	3
+long breathy satisfied sigh	3
+long breathy trembling sigh	3
+long contented breathy sigh	3
+long heavy sighing delivery	3
+long trembling sighing moan	3
+long weary sighing delivery	3
+panting and breathy sighing	3
+panting and sighing heavily	3
+short strained breathy sigh	3
+soft breathy sighing giggle	3
+soft lingering breathy sigh	3
+soft trembling sighing moan	3
+breathy sigh of realization	2
+long breathy contented sigh	2
+long breathy sighing exhale	2
+long breathy vocalized sigh	2
+long trembling breathy sigh	2
+soft trembling breathy sigh	2
+breathy sigh and inhalation	1
+soft breathy vocalized sigh	1
+drawn-out exasperated sigh	3
+gentle sigh and inhalation	3
+high-pitched panting sighs	3
+long breathy wavering sigh	3
+long sleepy sighing breath	3
+long wavering breathy sigh	3
+panting and vocalized sigh	3
+shaky breathy sighing moan	3
+soft breathy sighing groan	3
+soft sleepy vocalized sigh	3
+soft trailing breathy sigh	3
+trembling sigh and panting	3
+yawn-like sighing delivery	3
+drawn-out sighing delivery	2
+long breathy sighing groan	2
+long trailing breathy sigh	2
+breathy panting and sighs	3
+breathy sigh trailing off	3
+breathy sighing trail-off	3
+drawn-out breathy sighing	3
+drawn-out whimpering sigh	3
+exhausted sigh and inhale	3
+faint sigh and inhalation	3
+heavy panting and sighing	3
+heavy sigh and inhalation	3
+high-pitched sighing moan	3
+high-pitched sighing tone	3
+long breathy sighing tone	3
+long breathy wistful sigh	3
+long shaky sighing breath	3
+long shaky vocalized sigh	3
+long weary sighing breath	3
+long weary sighing exhale	3
+long weary vocalized sigh	3
+sighing with quiet relief	3
+sighing with weary relief	3
+soft breathy chuckle-sigh	3
+soft breathy sigh-chuckle	3
+soft breathy sighing tone	3
+weary sigh and inhalation	3
+breathy sighs and panting	2
+long breathy sighing moan	2
+long shaky sighing exhale	2
+panting and breathy sighs	2
+shaky inhalation and sigh	2
+sighing exhale and inhale	2
+trembling sigh and inhale	2
+high-pitched breathy sigh	1
+shaky sigh and inhalation	1
+soft breathy sighing moan	1
+airy sigh and inhalation	3
+breathy sigh and chuckle	3
+breathy sigh and whimper	3
+breathy whimper and sigh	3
+drawn-out sighing exhale	3
+drawn-out trembling sigh	3
+drawn-out vocalized sigh	3
+long airy sighing exhale	3
+long breathy exhale sigh	3
+long breathy hummed sigh	3
+long breathy sighing hum	3
+long breathy sleepy sigh	3
+long breathy voiced sigh	3
+long sleepy breathy sigh	3
+long soft sighing exhale	3
+long weary sighing groan	3
+short shaky breathy sigh	3
+sighing with deep relief	3
+sighing with mild effort	3
+soft breathy exhale sigh	3
+soft breathy sigh-giggle	3
+soft inhalation and sigh	3
+soft sleepy sighing moan	3
+trembling sigh of relief	3
+breathy chuckle and sigh	2
+soft breathy hummed sigh	2
+soft breathy sighing hum	2
+soft breathy voiced sigh	2
+soft sigh and inhalation	2
+breathy sigh and panting	1
+panting and breathy sigh	1
+audible breath and sigh	3
+audible inhale and sigh	3
+audible sigh and inhale	3
+breathy groan-like sigh	3
+breathy inhale and sigh	3
+breathy moans and sighs	3
+breathy sigh of delight	3
+breathy sighs and gasps	3
+breathy sighs and moans	3
+drawn-out breathy sighs	3
+drawn-out sighing groan	3
+drawn-out wavering sigh	3
+inhale and breathy sigh	3
+long heavy breathy sigh	3
+long shaky sighing moan	3
+long weary breathy sigh	3
+low breathy voiced sigh	3
+panting and shaky sighs	3
+panting sighs and gasps	3
+soft breathy nasal sigh	3
+soft shaky breathy sigh	3
+soft sleepy hummed sigh	3
+trembling gasp and sigh	3
+tremulous sigh and gasp	3
+vocalized sigh and gasp	3
+breathy gasps and sighs	2
+breathy giggle and sigh	2
+breathy sigh and giggle	2
+long breathy weary sigh	2
+trembling sigh and gasp	2
+breathy sigh and inhale	1
+long shaky breathy sigh	1
+breathy gasps and sigh	3
+breathy groan and sigh	3
+breathy laugh and sigh	3
+breathy moan-like sigh	3
+breathy sigh and gasps	3
+breathy sigh and groan	3
+breathy sigh and pause	3
+breathy sigh of effort	3
+breathy yawn-like sigh	3
+drawn-out sighing moan	3
+gentle sigh and inhale	3
+heavy sigh and panting	3
+long shaky exhale sigh	3
+panting and shaky sigh	3
+shaky sigh and sniffle	3
+shaky sigh and whimper	3
+sighing with vocal fry	3
+sleepy sigh and inhale	3
+soft high-pitched sigh	3
+two soft breathy sighs	3
+voiced sigh and inhale	3
+winded sigh and inhale	3
+with a sighing quality	3
+breathy sigh of relief	2
+long soft breathy sigh	2
+shaky sigh and panting	2
+drawn-out breathy sigh	1
+drawn-out sighing tone	1
+airy chuckle and sigh	3
+drawn-out and sighing	3
+drawn-out hummed sigh	3
+drawn-out sighing hum	3
+drawn-out sleepy sigh	3
+drawn-out voiced sigh	3
+long airy exhale sigh	3
+panting and soft sigh	3
+panting sigh and gasp	3
+quiet sigh and inhale	3
+shaky breath and sigh	3
+shaky sigh and breath	3
+sharp inhale and sigh	3
+sleepy yawn-like sigh	3
+tired sigh and inhale	3
+weary groan-like sigh	3
+weary sigh and breath	3
+breathy moan and sigh	2
+breathy sigh and moan	2
+breathy sigh and pant	2
+gasp and breathy sigh	2
+heavy sigh and inhale	2
+shaky inhale and sigh	2
+weary sigh and inhale	2
+breathy gasp and sigh	1
+breathy sigh and gasp	1
+shaky sigh and inhale	1
+airy giggle and sigh	3
+breathy hum and sigh	3
+drawn-out shaky sigh	3
+drawn-out weary sigh	3
+heavy sigh of relief	3
+shaky sigh of relief	3
+soft inhale and sigh	3
+soft sigh and breath	3
+trailing into a sigh	3
+voiced sigh and gasp	3
+weary groan and sigh	3
+airy sigh and inhale	2
+breathy sigh and hum	2
+soft sigh and inhale	1
+airy sigh of relief	3
+drawn-out airy sigh	3
+gasp and shaky sigh	3
+heavy sigh and gasp	3
+long sigh of relief	3
+soft drawn-out sigh	3
+soft yawn-like sigh	3
+with a breathy sigh	3
+shaky gasp and sigh	2
+soft sigh of relief	2
+shaky sigh and gasp	1
+soft gasp and sigh	3
+
+## 3語
+
+exasperated sighing delivery	3
+prolonged sighing exhalation	3
+trembling sighing exhalation	3
+breathy sighing vocalization	2
+breathy sighing realization	3
+audible sighing inhalation	3
+awestruck sighing delivery	3
+breathy sighing inhalation	3
+contented sighing delivery	3
+elongated sighing delivery	3
+exasperated sighing breath	3
+exasperated sighing exhale	3
+exasperated vocalized sigh	3
+satisfied sighing delivery	3
+trembling sighing delivery	3
+breathy sighing exhalation	2
+exhausted sighing delivery	2
+affectionate sighing tone	3
+disappointed sighing tone	3
+exasperated sighing groan	3
+exasperated sighing onset	3
+prolonged breathy sighing	3
+relieved sighing delivery	3
+resigned sighing delivery	3
+sighing with satisfaction	3
+soft sighing vocalization	3
+strained sighing delivery	3
+trembling vocalized sighs	3
+trembling whimpering sigh	3
+wavering sighing delivery	3
+gentle sighing exhalation	2
+breathy exasperated sigh	3
+brief sighing exhalation	3
+exasperated breathy sigh	3
+exhausted sighing exhale	3
+exhausted vocalized sigh	3
+flustered vocalized sigh	3
+heavy sighing exhalation	3
+lingering sighing exhale	3
+prolonged exhausted sigh	3
+prolonged sighing exhale	3
+quiet sighing exhalation	3
+raspy sighing exhalation	3
+relaxed sighing delivery	3
+rough sighing exhalation	3
+shaky sighing inhalation	3
+sighing with realization	3
+trailing whimpering sigh	3
+trembling sighing breath	3
+weary sighing exhalation	3
+wistful sighing delivery	3
+exasperated sighing tone	2
+faint sighing exhalation	2
+overwhelmed sighing tone	2
+prolonged trembling sigh	2
+trembling sighing exhale	2
+trembling vocalized sigh	2
+breathy sighing delivery	1
+shaky sighing exhalation	1
+airy sighing exhalation	3
+apologetic sighing tone	3
+breathy vocalized sighs	3
+breathy whimpering sigh	3
+drowsy sighing delivery	3
+exhausted panting sighs	3
+exhausted sighing groan	3
+exhausted sighing laugh	3
+hesitant vocalized sigh	3
+prolonged wavering sigh	3
+relieved sighing exhale	3
+sleepy sighing delivery	3
+soft sighing inhalation	3
+trailing exhausted sigh	3
+trailing sighing exhale	3
+trembling breathy sighs	3
+wavering vocalized sigh	3
+weak sighing exhalation	3
+breathy sighing chuckle	2
+breathy sighing release	2
+heavily breathy sighing	2
+long sighing exhalation	2
+strained vocalized sigh	2
+soft sighing exhalation	1
+breathy delighted sigh	3
+breathy exhausted sigh	3
+breathy flustered sigh	3
+breathy sighing giggle	3
+breathy sighing inhale	3
+breathy sighing murmur	3
+breathy trembling sigh	3
+contented breathy sigh	3
+disgusted sighing tone	3
+elongated breathy sigh	3
+entranced sighing tone	3
+exasperated nasal sigh	3
+exhausted breathy sigh	3
+exhausted sighing moan	3
+faint sighing delivery	3
+flustered breathy sigh	3
+heavily aspirated sigh	3
+heavy sighing delivery	3
+impressed sighing tone	3
+reluctant sighing tone	3
+satisfied breathy sigh	3
+satisfied sighing tone	3
+shaky sighing delivery	3
+trailing breathy sighs	3
+trembling sighing moan	3
+tremulous breathy sigh	3
+audible sighing breath	2
+awestruck sighing tone	2
+breathy sighing exhale	2
+contented sighing tone	2
+delighted sighing tone	2
+exhausted sighing tone	2
+flustered sighing tone	2
+short exasperated sigh	2
+trembling sighing tone	2
+weary sighing delivery	2
+breathy vocalized sigh	1
+lingering breathy sigh	1
+prolonged breathy sigh	1
+trembling breathy sigh	1
+admiring sighing tone	3
+airy sighing delivery	3
+blissful sighing tone	3
+breathy panting sighs	3
+breathy sighing laugh	3
+breathy trailing sigh	3
+deflated sighing tone	3
+dismayed sighing tone	3
+ecstatic sighing tone	3
+extended breathy sigh	3
+faint whimpering sigh	3
+gentle contented sigh	3
+gentle lingering sigh	3
+heavy sighing breaths	3
+hesitant breathy sigh	3
+long exasperated sigh	3
+relieved breathy sigh	3
+resigned sighing tone	3
+shaky breathless sigh	3
+shaky whimpering sigh	3
+sheepish sighing tone	3
+sleepy vocalized sigh	3
+startled sighing tone	3
+strained sighing tone	3
+trailing tearful sigh	3
+trembling voiced sigh	3
+wavering sighing moan	3
+winded sighing breath	3
+breathy sighing groan	2
+breathy sighing onset	2
+gentle sighing breath	2
+gentle sighing exhale	2
+relieved sighing tone	2
+shaky sighing breaths	2
+soft exasperated sigh	2
+strained breathy sigh	2
+wavering breathy sigh	2
+wavering sighing tone	2
+trailing breathy sigh	1
+airy sighing release	3
+audible breathy sigh	3
+breathy chuckle-sigh	3
+breathy gasping sigh	3
+breathy panting sigh	3
+breathy sighing gasp	3
+brief sighing exhale	3
+excited breathy sigh	3
+excited sighing tone	3
+faint exhausted sigh	3
+faint sighing breath	3
+faint vocalized sigh	3
+heavy exhausted sigh	3
+high-pitched sighing	3
+languid sighing tone	3
+long breathy sighing	3
+nervous breathy sigh	3
+playful sighing tone	3
+pleased sighing tone	3
+prolonged weary sigh	3
+quiet trembling sigh	3
+quiet vocalized sigh	3
+raspy sighing exhale	3
+relaxed breathy sigh	3
+relaxed sighing tone	3
+rough sighing exhale	3
+shaky exhausted sigh	3
+shaky sighing inhale	3
+short sighing exhale	3
+short vocalized sigh	3
+sleepy sighing groan	3
+soft frustrated sigh	3
+soft sighing release	3
+teasing sighing tone	3
+tired sighing breath	3
+tired sighing exhale	3
+voiced panting sighs	3
+weary vocalized sigh	3
+wistful sighing tone	3
+breathy sighing moan	2
+faint sighing exhale	2
+faint trembling sigh	2
+gentle trailing sigh	2
+heavily breathy sigh	2
+heavy sighing breath	2
+heavy sighing exhale	2
+prolonged shaky sigh	2
+quiet sighing breath	2
+quiet sighing exhale	2
+shaky vocalized sigh	2
+soft whimpering sigh	2
+weary sighing breath	2
+weary sighing exhale	2
+breathy sighing tone	1
+shaky sighing breath	1
+shaky sighing exhale	1
+airy sighing breath	3
+amused sighing tone	3
+breathy amused sigh	3
+breathy and sighing	3
+breathy hummed sigh	3
+breathy sighing hum	3
+creaky sighing tone	3
+deep sighing breath	3
+dreamy sighing tone	3
+drowsy sighing tone	3
+fading breathy sigh	3
+gentle sighing tone	3
+heavy breathy sighs	3
+lingering airy sigh	3
+long contented sigh	3
+long sighing breath	3
+panting and sighing	3
+quiet resigned sigh	3
+shaky breathy sighs	3
+shaky panting sighs	3
+sighing and breathy	3
+sleepy breathy sigh	3
+sleepy sighing tone	3
+soft emotional sigh	3
+soft flustered sigh	3
+soft nasalized sigh	3
+soft satisfied sigh	3
+soft sighing inhale	3
+voiced breathy sigh	3
+weak sighing exhale	3
+weak trembling sigh	3
+weary sighing groan	3
+winded breathy sigh	3
+winded sighing tone	3
+airy sighing exhale	2
+amazed sighing tone	2
+breathy voiced sigh	2
+gentle breathy sigh	2
+long exhausted sigh	2
+long sighing exhale	2
+prolonged airy sigh	2
+quiet trailing sigh	2
+shaky trailing sigh	2
+sighing with relief	2
+soft contented sigh	2
+soft exhausted sigh	2
+soft lingering sigh	2
+trailing shaky sigh	2
+faint trailing sigh	1
+long trembling sigh	1
+soft sighing breath	1
+soft sighing exhale	1
+soft trembling sigh	1
+soft vocalized sigh	1
+breathy laugh-sigh	3
+breathy nasal sigh	3
+brief breathy sigh	3
+faint sighing moan	3
+faint sighing tone	3
+faint tearful sigh	3
+gentle voiced sigh	3
+long breathy sighs	3
+long relieved sigh	3
+long wavering sigh	3
+low vocalized sigh	3
+shaky gasping sigh	3
+shaky sighing moan	3
+shaky sighing tone	3
+shaky tearful sigh	3
+sharp breathy sigh	3
+sleepy hummed sigh	3
+soft defeated sigh	3
+soft deflated sigh	3
+soft panting sighs	3
+soft resigned sigh	3
+soft sighing groan	3
+soft strained sigh	3
+soft troubled sigh	3
+tired breathy sigh	3
+weary sighing moan	3
+whiny sighing tone	3
+dazed sighing tone	2
+heavy breathy sigh	2
+long trailing sigh	2
+shaky panting sigh	2
+shaky sighing gasp	2
+soft breathy sighs	2
+soft relieved sigh	2
+trailing airy sigh	2
+weak trailing sigh	2
+weary breathy sigh	2
+weary sighing tone	2
+faint breathy sigh	1
+quiet breathy sigh	1
+shaky breathy sigh	1
+short breathy sigh	1
+soft trailing sigh	1
+airy sighing moan	3
+airy sighing tone	3
+awed sighing tone	3
+faint sleepy sigh	3
+high-pitched sigh	3
+long relaxed sigh	3
+shaky voiced sigh	3
+slow breathy sigh	3
+soft moaning sigh	3
+soft nervous sigh	3
+soft panting sigh	3
+soft sighing moan	3
+soft sighing tone	3
+soft tearful sigh	3
+soft wistful sigh	3
+weary hummed sigh	3
+weary sighing hum	3
+deep breathy sigh	2
+drawn-out sighing	2
+weak breathy sigh	2
+weary voiced sigh	2
+long breathy sigh	1
+soft breathy sigh	1
+faint weary sigh	3
+gentle airy sigh	3
+heavy raspy sigh	3
+heavy shaky sigh	3
+heavy weary sigh	3
+low breathy sigh	3
+quiet nasal sigh	3
+quiet shaky sigh	3
+quiet weary sigh	3
+soft winded sigh	3
+faint shaky sigh	2
+long sleepy sigh	2
+soft exhale sigh	2
+soft hummed sigh	2
+soft sighing hum	2
+soft sleepy sigh	2
+soft voiced sigh	2
+deep shaky sigh	3
+long raspy sigh	3
+long tired sigh	3
+quiet airy sigh	3
+sigh and inhale	3
+soft happy sigh	3
+soft heavy sigh	3
+soft tired sigh	3
+faint airy sigh	2
+long heavy sigh	2
+long weary sigh	2
+soft brief sigh	2
+soft nasal sigh	2
+soft shaky sigh	2
+soft weary sigh	2
+long shaky sigh	1
+long soft sigh	3
+sigh of relief	3
+soft fond sigh	3
+weak airy sigh	3
+yawn-like sigh	3
+drawn-out sigh	2
+soft airy sigh	2
+long airy sigh	1
+
+## 2語
+
+sighing vocalization	3
+overwhelmed sighing	3
+sighing affirmation	3
+sighing realization	2
+sighing inhalation	3
+sighing exhalation	1
+contented sighing	3
+flustered sighing	3
+sighing agreement	3
+sighing breathily	3
+trembling sighing	3
+exhausted sighing	2
+overwhelmed sigh	3
+relieved sighing	3
+exasperated sigh	2
+sighing delivery	2
+slightly sighing	2
+strained sighing	2
+breathless sigh	3
+exhausted sighs	3
+frustrated sigh	3
+heavily sighing	3
+labored sighing	3
+sighing chuckle	3
+sighing heavily	3
+sighing release	3
+sighing wearily	3
+trembling sighs	3
+whimpering sigh	3
+breathy sighing	2
+awestruck sigh	3
+contented sigh	3
+delighted sigh	3
+gently sighing	3
+heavily sighed	3
+lingering sigh	3
+prolonged sigh	3
+satisfied sigh	3
+sighing inhale	3
+sighing murmur	3
+sighing softly	3
+softly sighing	3
+tremulous sigh	3
+whispered sigh	3
+winded sighing	3
+exhausted sigh	2
+flustered sigh	2
+vocalized sigh	2
+sighing breath	1
+sighing exhale	1
+trembling sigh	1
+admiring sigh	3
+dazed sighing	3
+deflated sigh	3
+giggling sigh	3
+groaning sigh	3
+heavy sighing	3
+resigned sigh	3
+shaky sighing	3
+sighing laugh	3
+sighing onset	3
+softly sighed	3
+startled sigh	3
+strained sigh	3
+troubled sigh	3
+weary sighing	3
+breathy sighs	2
+panting sighs	2
+relieved sigh	2
+sighing groan	2
+trailing sigh	2
+wavering sigh	2
+airy sighing	3
+groaned sigh	3
+relaxed sigh	3
+sighing gasp	3
+teasing sigh	3
+wistful sigh	3
+yawning sigh	3
+audible sigh	2
+gasping sigh	2
+sighing moan	2
+tearful sigh	2
+breathy sigh	1
+panting sigh	1
+sighing tone	1
+amazed sigh	3
+amused sigh	3
+dreamy sigh	3
+drowsy sigh	3
+fading sigh	3
+sighing hum	3
+sleepy sigh	2
+voiced sigh	2
+winded sigh	2
+gentle sigh	1
+airy sighs	3
+dazed sigh	3
+raspy sigh	3
+rough sigh	3
+short sigh	3
+tired sigh	3
+heavy sigh	2
+quiet sigh	2
+faint sigh	1
+shaky sigh	1
+weary sigh	1
+long sigh	3
+sigh-like	2
+weak sigh	2
+airy sigh	1
+soft sigh	1
+
+## 1語
+
+sighing	1
+sighed	3
+sigh	1

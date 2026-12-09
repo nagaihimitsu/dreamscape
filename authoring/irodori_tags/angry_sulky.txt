@@ -1,0 +1,672 @@
+# 怒り・不満・すねる・言い返す（651語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+screaming furiously with heavy vocal strain	3
+
+## 5語
+
+playfully mimicking a scolding tone	3
+playfully whiny and drawn-out	3
+drawn-out pouty nasal groan	3
+
+## 4語
+
+screaming furiously and desperately	3
+flustered and bashfully defensive	3
+flustered and playfully defensive	3
+flustered and playfully indignant	3
+screaming in furious exasperation	3
+cheerful and playfully defensive	3
+defensive and slightly flustered	3
+flustered and playfully scolding	3
+reassuring and lightly defensive	3
+screaming in furious desperation	3
+screaming in furious frustration	3
+slightly flustered and defensive	3
+haughty and playfully indignant	3
+playfully indignant and teasing	3
+playfully whiny and exasperated	3
+trembling with suppressed anger	3
+earnest and slightly indignant	3
+gently chiding character voice	3
+trembling with suppressed rage	3
+earnest and slightly defensive	2
+eager and playfully impatient	3
+sharp frustrated tongue click	3
+mildly exasperated and pouty	3
+playfully whiny and pleading	3
+screaming in furious anguish	3
+coy and playfully defensive	3
+high-pitched wavering whine	3
+playfully pouting and whiny	3
+playfully sulky and breathy	3
+playfully sulky and teasing	3
+playfully whiny and breathy	3
+playfully whiny and pouting	3
+quietly bitter and resigned	3
+wavering high-pitched whine	3
+drawn-out frustrated groan	3
+earnest and gently chiding	3
+earnest and slightly pouty	3
+gently chiding and teasing	3
+sharp annoyed tongue click	3
+slightly pouty and breathy	3
+coy and playfully pouting	3
+heavily breathy and whiny	3
+drawn-out wavering whine	3
+high-pitched nasal whine	3
+coy and playfully sulky	3
+drawn-out breathy whine	3
+drawn-out pouting groan	3
+drawn-out tearful whine	3
+drawn-out whining groan	3
+coy and gently chiding	3
+drawn-out whining moan	3
+drawn-out whining tone	3
+brief pouty nasal hum	3
+drawn-out nasal whine	3
+drawn-out pouting hum	3
+drawn-out pouty groan	3
+drawn-out whiny groan	3
+short pouty nasal hum	3
+coy and mildly sulky	3
+drawn-out whiny moan	3
+soft pouty nasal hum	3
+drawn-out and whiny	3
+whiny and drawn-out	3
+
+## 3語
+
+confrontational character voice	3
+suspicious and confrontational	3
+frustrated breathy exhalation	3
+complaining character voice	3
+exasperated and complaining	3
+shocked and confrontational	3
+accusatory character voice	3
+aggressive character voice	3
+frustrated and exasperated	3
+frustrated character voice	3
+playfully aggressive shout	3
+soft frustrated exhalation	3
+trembling with frustration	3
+defensive and exasperated	3
+defensive character voice	3
+demanding character voice	3
+exasperated and defensive	3
+exasperated and indignant	3
+flustered and complaining	3
+frustrated breathy exhale	3
+impatient and exasperated	3
+impatient character voice	3
+incredulous and indignant	3
+indignant and exasperated	3
+irritated character voice	3
+rough and confrontational	3
+strained frustrated groan	3
+indignant character voice	2
+critical commentary tone	3
+exasperated and scolding	3
+flustered and protesting	3
+frustrated and indignant	3
+quietly self-reproachful	3
+scolding character voice	3
+screaming in frustration	3
+seething with resentment	3
+annoyed character voice	3
+assertive and indignant	3
+calling out impatiently	3
+chiding character voice	3
+critical narrative tone	3
+defensive and assertive	3
+defensive and insistent	3
+defiant and exasperated	3
+defiant character voice	3
+earnest and reproachful	3
+exasperated and annoyed	3
+exasperated and chiding	3
+flustered and demanding	3
+flustered and impatient	3
+frustrated and pleading	3
+frustrated and strained	3
+frustrated tongue click	3
+impatient and demanding	3
+impatient and flustered	3
+impatient and insistent	3
+indignant and defensive	3
+low and confrontational	3
+mildly self-reproachful	3
+panicked and frustrated	3
+pleading and frustrated	3
+sharp frustrated exhale	3
+short frustrated exhale	3
+defensive and flustered	2
+defensive and indignant	2
+flustered and indignant	2
+indignant and flustered	2
+flustered and defensive	1
+angry and contemptuous	3
+bitter breathy chuckle	3
+breathless and defiant	3
+defensive and animated	3
+defensive and emphatic	3
+defiant and dismissive	3
+earnest and frustrated	3
+flustered and scolding	3
+frustrated nasal groan	3
+frustrated nasal grunt	3
+indignant and animated	3
+indignant and strained	3
+panicked and defensive	3
+pouty and disappointed	3
+seething with contempt	3
+short frustrated grunt	3
+soft frustrated exhale	3
+solemn and reproachful	3
+tearful and frustrated	3
+trailing breathy whine	3
+irritated tongue click	2
+bitter and frustrated	3
+breathy and defensive	3
+breathy and indignant	3
+confident and defiant	3
+defensive and earnest	3
+defensive and hurried	3
+defiant and assertive	3
+defiant and energetic	3
+defiant and flustered	3
+defiant and indignant	3
+disgusted and annoyed	3
+dismissive nasal huff	3
+earnest and defensive	3
+earnest and indignant	3
+exasperated and whiny	3
+flustered and annoyed	3
+flustered and defiant	3
+flustered nasal whine	3
+frustrated and urgent	3
+haughty and defensive	3
+hurried and defensive	3
+pouty character voice	3
+tearful and indignant	3
+whiny and exasperated	3
+whiny character voice	3
+haughty and indignant	2
+shocked and indignant	2
+annoyed tongue click	3
+bitter and resentful	3
+breathless and whiny	3
+defiant and agitated	3
+defiant and boastful	3
+defiant and petulant	3
+defiant and strained	3
+high-pitched protest	3
+high-pitched whining	3
+impatient and urgent	3
+indignant and urgent	3
+playful biting sound	3
+pleading and whining	3
+rushed and defensive	3
+soft frustrated sigh	3
+strained and defiant	3
+tense and frustrated	3
+trembling with anger	3
+urgent and defensive	3
+urgent and indignant	3
+weary and frustrated	3
+bitter and resigned	3
+bitter and strained	3
+defiant and annoyed	3
+defiant and haughty	3
+eager and impatient	3
+flustered and whiny	3
+gently chiding tone	3
+haughty and defiant	3
+mildly chiding tone	3
+pouty and defensive	3
+pouty and indignant	3
+seething with anger	3
+stern and indignant	3
+trembling and whiny	3
+trembling with rage	3
+whiny and trembling	3
+wistful and envious	3
+breathy nasal huff	3
+haughty nasal huff	3
+high-pitched whine	3
+hurt and indignant	3
+mock-scolding tone	3
+pleading and whiny	3
+strained and whiny	3
+whiny and pleading	3
+whiny sighing tone	3
+brief nasal whine	3
+defiant and pouty	3
+drawn-out protest	3
+short nasal whine	3
+tearful and whiny	3
+whiny and breathy	3
+whiny nasal groan	3
+breathy and whiny	2
+bitter and tense	3
+sharp nasal huff	3
+short nasal huff	3
+soft nasal whine	3
+weary and bitter	3
+drawn-out whine	3
+pouty and sulky	3
+pouty and whiny	3
+pouty nasal hum	3
+weary and whiny	3
+
+## 2語
+
+playfully confrontational	3
+teasingly confrontational	3
+confrontational shouting	3
+slightly confrontational	3
+affectionately scolding	3
+quietly confrontational	2
+affectionately chiding	3
+calmly confrontational	3
+coldly confrontational	3
+mildly confrontational	3
+playfully dissatisfied	3
+restrained frustration	3
+bitterly disappointed	3
+confrontational growl	3
+confrontational shout	3
+defensive exclamation	3
+earnestly admonishing	3
+earnestly reproachful	3
+frustrated exhalation	3
+indignant exclamation	3
+playfully reproachful	3
+shouting aggressively	3
+slightly disapproving	3
+slightly dissatisfied	3
+teasingly admonishing	3
+teasingly reproachful	3
+playfully admonishing	2
+playfully complaining	2
+bashfully protesting	3
+building frustration	3
+confrontational tone	3
+earnestly protesting	3
+exasperated scolding	3
+playfully frustrated	3
+playfully judgmental	3
+quietly disapproving	3
+quietly dissatisfied	3
+shouting defensively	3
+shouting impatiently	3
+shouting indignantly	3
+slightly complaining	3
+teasingly accusatory	3
+teasingly possessive	3
+playfully accusatory	2
+playfully aggressive	2
+playfully possessive	2
+playfully protesting	2
+accusatory shouting	3
+aggressive shouting	3
+bashfully defensive	3
+bitterly frustrated	3
+coldly disapproving	3
+critical commentary	3
+earnestly defensive	3
+earnestly indignant	3
+embarrassed protest	3
+exasperated protest	3
+frustrated outburst	3
+frustrated shouting	3
+lightly admonishing	3
+slightly protesting	3
+subdued frustration	3
+tearfully indignant	3
+teasingly impatient	3
+teasingly indignant	3
+theatrical scolding	3
+mildly disapproving	2
+mildly dissatisfied	2
+playfully demanding	2
+playfully impatient	2
+quietly reproachful	2
+screaming furiously	2
+slightly frustrated	2
+playfully defensive	1
+playfully indignant	1
+bitter frustration	3
+bitter realization	3
+bitterly resentful	3
+breathless protest	3
+calmly reproachful	3
+coldly reproachful	3
+critical narration	3
+defensive outburst	3
+earnestly scolding	3
+firmly admonishing	3
+flustered scolding	3
+gently complaining	3
+impatient shouting	3
+indignant outburst	3
+mildly admonishing	3
+playfully accusing	3
+playfully critical	3
+playfully offended	3
+playfully petulant	3
+playfully stubborn	3
+quietly displeased	3
+quietly judgmental	3
+shouting defiantly	3
+softly complaining	3
+softly reproachful	3
+teasingly critical	3
+teasingly scolding	3
+weakly complaining	3
+defensive shouting	2
+gently admonishing	2
+gently reproachful	2
+indignant shouting	2
+mildly complaining	2
+mildly reproachful	2
+quietly accusatory	2
+quietly frustrated	2
+quietly possessive	2
+shouting furiously	2
+slightly impatient	2
+slightly indignant	2
+playfully scolding	1
+slightly defensive	1
+bitter resentment	3
+bitterly resigned	3
+coldly accusatory	3
+coldly displeased	3
+coldly judgmental	3
+coyly complaining	3
+earnestly chiding	3
+flustered protest	3
+frustrated exhale	3
+frustrated mutter	3
+furious screaming	3
+gently possessive	3
+indignant protest	3
+lightly defensive	3
+mildly accusatory	3
+mildly displeased	3
+mildly judgmental	3
+petulant shouting	3
+quietly defensive	3
+quietly demanding	3
+quietly impatient	3
+quietly irritated	3
+slightly critical	3
+slightly scolding	3
+softly protesting	3
+teasingly annoyed	3
+teasingly chiding	3
+weary frustration	3
+whiny exclamation	3
+wryly complaining	3
+gently protesting	2
+mildly frustrated	2
+mildly protesting	2
+playfully annoyed	2
+playfully defiant	2
+playfully envious	2
+playfully whining	2
+quietly indignant	2
+quietly resentful	2
+weakly protesting	2
+playfully chiding	1
+playfully pouting	1
+accusatory shout	3
+admonishing tone	3
+aggressive growl	3
+aggressive shout	3
+annoyed shouting	3
+bitter disbelief	3
+coldly indignant	3
+coldly irritated	3
+coldly resentful	3
+defiant shouting	3
+escalating anger	3
+fiercely defiant	3
+frustrated growl	3
+frustrated grunt	3
+frustrated shout	3
+gently defensive	3
+gently impatient	3
+irritated mutter	3
+lightly scolding	3
+mildly aggrieved	3
+mildly irritated	3
+protesting shout	3
+quietly accusing	3
+quietly critical	3
+resentful mutter	3
+self-admonishing	3
+shouting angrily	3
+shyly protesting	3
+slightly annoyed	3
+slightly chiding	3
+slightly defiant	3
+slightly envious	3
+slightly whining	3
+suppressed anger	3
+weakly indignant	3
+complaining tone	2
+coyly protesting	2
+frustrated groan	2
+furious shouting	2
+mildly defensive	2
+mildly impatient	2
+mildly indignant	2
+restrained anger	2
+self-reproachful	2
+slightly pouting	2
+accusatory tone	3
+bitterly amused	3
+breathy protest	3
+coyly defensive	3
+defensive shout	3
+demanding shout	3
+firmly scolding	3
+fondly scolding	3
+frustrated sigh	3
+gently critical	3
+impatient shout	3
+indignant growl	3
+irritated growl	3
+mock-aggressive	3
+playfully angry	3
+playfully pouty	3
+possessive tone	3
+protesting tone	3
+quietly chiding	3
+quietly defiant	3
+quietly envious	3
+shyly defensive	3
+simmering anger	3
+slightly bitter	3
+softly scolding	3
+tearful whining	3
+teasingly sulky	3
+trembling whine	3
+urgent scolding	3
+weakly scolding	3
+wryly defensive	3
+gently scolding	2
+indignant shout	2
+lightly chiding	2
+mildly critical	2
+mildly scolding	2
+playfully sulky	2
+quietly annoyed	2
+playfully whiny	1
+angry outburst	3
+annoyed mutter	3
+building anger	3
+calmly chiding	3
+coldly annoyed	3
+coyly scolding	3
+defensive tone	3
+demanding tone	3
+dryly critical	3
+firmly chiding	3
+fondly annoyed	3
+fondly chiding	3
+furious scream	3
+gently envious	3
+gently pouting	3
+gently whining	3
+gruff scolding	3
+indignant tone	3
+irritated tone	3
+mildly envious	3
+mildly pouting	3
+mock-indignant	3
+pleading whine	3
+seething anger	3
+seething growl	3
+softly chiding	3
+softly pouting	3
+urgent protest	3
+warmly chiding	3
+wavering whine	3
+weakly defiant	3
+whiny pleading	3
+whiny shouting	3
+wryly critical	3
+angry shouting	2
+mildly chiding	2
+quietly bitter	2
+scolding shout	2
+slightly pouty	2
+slightly sulky	2
+slightly whiny	2
+gently chiding	1
+mildly annoyed	1
+accusing tone	3
+bitter mutter	3
+breathy whine	3
+coyly chiding	3
+coyly pouting	3
+coyly whining	3
+critical tone	3
+furious growl	3
+mock-offended	3
+pouting groan	3
+pouting whine	3
+pouty protest	3
+quietly sulky	3
+self-critical	3
+tearful whine	3
+whining groan	3
+whiny protest	3
+wryly chiding	3
+defiant shout	2
+furious shout	2
+mock-scolding	2
+quietly angry	2
+scolding tone	2
+annoyed tone	3
+breathy huff	3
+chiding tone	3
+defiant tone	3
+envious tone	3
+gently pouty	3
+hushed anger	3
+mildly pouty	3
+mildly whiny	3
+mock-annoyed	3
+pouty murmur	3
+rising anger	3
+whining moan	3
+coldly angry	2
+gently sulky	2
+mildly sulky	2
+pouting tone	2
+whining tone	2
+bitter tone	3
+coyly sulky	3
+coyly whiny	3
+harsh shout	3
+nasal whine	3
+pouty groan	3
+whining cry	3
+angry shout	2
+whiny groan	2
+mock-angry	3
+mock-whiny	3
+pouty tone	3
+sulky tone	3
+whiny moan	3
+whiny tone	2
+whiny cry	3
+
+## 1語
+
+confrontational	1
+dissatisfied	3
+reprimanding	3
+disapproving	2
+bittersweet	3
+admonishing	2
+reproachful	2
+complaining	1
+displeased	3
+judgmental	3
+vindictive	3
+possessive	2
+accusatory	1
+aggressive	1
+frustrated	1
+protesting	1
+ferocious	3
+obsessive	3
+aggrieved	2
+grumbling	2
+resentful	2
+defensive	1
+demanding	1
+impatient	1
+indignant	1
+irritated	1
+bitterly	3
+offended	3
+outraged	3
+snapping	3
+snarling	3
+stubborn	3
+vengeful	3
+accusing	2
+critical	2
+petulant	2
+seething	2
+scolding	1
+enraged	3
+jealous	3
+envious	2
+hostile	2
+annoyed	1
+chiding	1
+defiant	1
+furious	1
+pouting	1
+whining	1
+biting	3
+grumpy	3
+snappy	3
+bitter	1
+brash	3
+upset	3
+harsh	2
+angry	1
+pouty	1
+sulky	1
+whiny	1
+curt	2

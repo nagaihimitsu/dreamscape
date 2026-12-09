@@ -1,0 +1,992 @@
+# うれしい・はずむ・元気（971語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+soft contented hum and breathy sigh	3
+
+## 5語
+
+calling out loudly and energetically	3
+slightly brighter and more animated	3
+perking up with sudden realization	3
+bright tone of sudden realization	3
+long breathy sigh of satisfaction	3
+calling out loudly and excitedly	3
+long breathy sigh of contentment	3
+high-pitched squeal of delight	3
+quick excited intake of breath	3
+soft contented sigh and inhale	3
+long breathy sigh of delight	3
+quick eager intake of breath	3
+with a cheerful smiling tone	3
+cheerful and matter-of-fact	3
+bright and matter-of-fact	3
+low-energy with vocal fry	3
+
+## 4語
+
+slightly brighter conversational tone	3
+trembling with overwhelmed excitement	3
+enthusiastic and playfully assertive	3
+brightening with sudden realization	3
+cheerful and playfully inquisitive	3
+cheerful and playfully instructive	3
+bright exclamation of realization	3
+cheerful and playfully determined	3
+cheerful and playfully persuasive	3
+cheerful and playfully reassuring	3
+cheerful and pleasantly surprised	3
+slightly brighter character voice	3
+cheerful and playfully assertive	3
+cheerful and playfully confident	3
+cheerful and playfully defensive	3
+cheerful and playfully insistent	3
+excited and pleasantly surprised	3
+cheerful and slightly flustered	3
+excited and playfully insistent	3
+cheerful and playfully curious	3
+cheerful and playfully haughty	3
+cheerful and playfully teasing	3
+cheerful customer-service tone	3
+excited and slightly flustered	3
+playfully haughty and animated	3
+short excited vocalized intake	3
+trembling with overwhelmed joy	2
+cheerful higher-pitched voice	3
+eager and playfully impatient	3
+eager and playfully insistent	3
+eager and slightly breathless	3
+high-pitched delighted squeal	3
+playfully bossy and energetic	3
+breathy sigh of satisfaction	3
+cheerful and playfully bossy	3
+cheerful and playfully proud	3
+eager and playfully pleading	3
+eager and slightly flustered	3
+playfully smug and energetic	3
+cheerful and playfully firm	3
+cheerful and playfully smug	3
+energetic with rising pitch	3
+high-pitched excited squeal	3
+long breathy satisfied sigh	3
+long contented breathy sigh	3
+playfully smug and animated	3
+playfully smug and cheerful	3
+long breathy contented sigh	2
+bright tone of realization	3
+pleased and gently teasing	3
+satisfied closed-mouth hum	3
+energetic radio host tone	3
+energetic radio-host tone	3
+high-pitched and animated	3
+animated radio-host tone	3
+cheerful radio-host tone	3
+excited intake of breath	3
+animated host-like tone	3
+breathy gasp of delight	3
+breathy sigh of delight	3
+drawn-out contented hum	3
+drawn-out satisfied hum	3
+smug and self-satisfied	3
+cheerful and drawn-out	3
+upbeat radio host tone	3
+upbeat radio-host tone	3
+with a cheerful smile	3
+
+## 3語
+
+breathy delighted exclamation	3
+animated conversational tone	3
+calling out enthusiastically	3
+cheerful conversational tone	3
+energetic title announcement	3
+enthusiastic and encouraging	3
+enthusiastic character voice	3
+satisfied breathy exhalation	3
+animated instructional tone	3
+animated title announcement	3
+cheerful and conversational	3
+cheerful instructional tone	3
+determined and enthusiastic	3
+energetic announcement tone	3
+enthusiastic and persuasive	3
+enthusiastic and reassuring	3
+enthusiastic and theatrical	3
+enthusiastic announcer tone	3
+lighthearted narrative tone	3
+pleased conversational tone	3
+reassuring and enthusiastic	3
+reassuring and lighthearted	3
+sudden cheerful realization	3
+enthusiastic and determined	2
+animated announcement tone	3
+boisterous character voice	3
+cheerful and accommodating	3
+cheerful and instructional	3
+cheerful and understanding	3
+cheerful announcement tone	3
+cheerful storytelling tone	3
+contented sighing delivery	3
+delighted and enthusiastic	3
+enthusiastic and assertive	3
+enthusiastic and delighted	3
+enthusiastic and energetic	3
+enthusiastic and impressed	3
+enthusiastic and insistent	3
+excited breathy exhalation	3
+impressed and enthusiastic	3
+lively conversational tone	3
+overwhelmed with happiness	3
+satisfied sighing delivery	3
+sudden excited realization	3
+animated storytelling tone	2
+confident and enthusiastic	2
+enthusiastic and confident	2
+admiring and enthusiastic	3
+affectionate and cheerful	3
+animated explanatory tone	3
+boastful and enthusiastic	3
+bright sudden realization	3
+calling out energetically	3
+cheerful and anticipatory	3
+cheerful and appreciative	3
+delighted character voice	3
+energetic and encouraging	3
+enthusiastic and animated	3
+enthusiastic and friendly	3
+enthusiastic and grateful	3
+enthusiastic and inviting	3
+enthusiastic and spirited	3
+quivering with excitement	3
+satisfied breathy release	3
+satisfied character voice	3
+sighing with satisfaction	3
+soft contented exhalation	3
+soft satisfied exhalation	3
+cheerful and affectionate	2
+energetic character voice	2
+enthusiastic and admiring	2
+enthusiastic and cheerful	2
+sudden bright realization	2
+trembling with excitement	2
+cheerful and enthusiastic	1
+breathy delighted giggle	3
+brighter character voice	3
+cheerful and cooperative	3
+cheerful and explanatory	3
+cheerful and informative	3
+cheerful and inquisitive	3
+cheerful childlike voice	3
+delighted breathy giggle	3
+determined and energetic	3
+earnestly and cheerfully	3
+energetic and determined	3
+energetic announcer tone	3
+energetic broadcast tone	3
+energetic exertion shout	3
+energetic presenter tone	3
+enthusiastic and earnest	3
+enthusiastic and playful	3
+exasperated and animated	3
+excited and affectionate	3
+hopeful and enthusiastic	3
+overwhelmed and blissful	3
+overwhelmed with delight	3
+playful and enthusiastic	3
+playfully self-satisfied	3
+pleased and affectionate	3
+reassuring and energetic	3
+satisfied breathy exhale	3
+satisfied narrative tone	3
+shouting with excitement	3
+upbeat announcement tone	3
+animated character voice	2
+cheerful character voice	2
+earnest and enthusiastic	2
+excited and enthusiastic	2
+cheerful and encouraging	1
+amazed and enthusiastic	3
+animated announcer tone	3
+animated broadcast tone	3
+animated presenter tone	3
+assertive and energetic	3
+breathless and ecstatic	3
+bright and affectionate	3
+cheerful and boisterous	3
+cheerful and persuasive	3
+cheerful and reflective	3
+cheerful and respectful	3
+cheerful and suggestive	3
+cheerful and theatrical	3
+cheerful and thoughtful	3
+cheerful and triumphant	3
+cheerful broadcast tone	3
+cheerful narrative tone	3
+confident and energetic	3
+energetic and assertive	3
+enthusiastic and bouncy	3
+enthusiastic and bright	3
+enthusiastic and lively	3
+enthusiastic and upbeat	3
+excited breathy release	3
+excited character voice	3
+exhausted and satisfied	3
+exhausted yet satisfied	3
+flustered and energetic	3
+high-pitched excitement	3
+pleased character voice	3
+reassuring and animated	3
+satisfied and exhausted	3
+spirited and determined	3
+surprised and delighted	3
+upbeat and enthusiastic	3
+upbeat promotional tone	3
+with quiet satisfaction	3
+animated narrative tone	2
+bright and enthusiastic	2
+cheerful and determined	2
+reassuring and cheerful	2
+cheerful and reassuring	1
+assertive and animated	3
+astonished and excited	3
+boastful and energetic	3
+bouncy affirmative hum	3
+breathless and excited	3
+breathy delighted gasp	3
+breathy delighted sigh	3
+brief satisfied exhale	3
+bright and encouraging	3
+bright and inquisitive	3
+bright character voice	3
+cheerful and agreeable	3
+cheerful and approving	3
+cheerful and attentive	3
+cheerful and delighted	3
+cheerful and expectant	3
+cheerful and insistent	3
+cheerful and reassured	3
+cheerful and refreshed	3
+confident and animated	3
+confident and spirited	3
+contented breathy sigh	3
+defensive and animated	3
+delighted and admiring	3
+delighted and animated	3
+delighted breathy gasp	3
+eager and affectionate	3
+energetic calling tone	3
+energetic hosting tone	3
+enthusiastic and eager	3
+enthusiastic and proud	3
+excited and astonished	3
+excited and theatrical	3
+excited and triumphant	3
+excited breathy exhale	3
+excited breathy giggle	3
+flustered and cheerful	3
+happy and affectionate	3
+hopeful and vulnerable	3
+impressed and animated	3
+impressed and cheerful	3
+indignant and animated	3
+pleased narrative tone	3
+proud and enthusiastic	3
+relieved and refreshed	3
+relieved and satisfied	3
+satisfied breathy sigh	3
+satisfied sighing tone	3
+short satisfied exhale	3
+slightly brighter tone	3
+surprised and animated	3
+trembling with delight	3
+triumphant and excited	3
+upbeat and encouraging	3
+with quiet contentment	3
+calling out cheerfully	2
+cheerful and confident	2
+cheerful and impressed	2
+cheerful and satisfied	2
+cheerful and welcoming	2
+cheerfully calling out	2
+confident and cheerful	2
+contented sighing tone	2
+delighted sighing tone	2
+eager and enthusiastic	2
+excited and breathless	2
+excited and determined	2
+flustered and animated	2
+lively character voice	2
+slightly more animated	2
+cheerful and energetic	1
+admiring and cheerful	3
+animated hosting tone	3
+animated quoting tone	3
+blissful sighing tone	3
+boastful and animated	3
+bright and determined	3
+bright and reassuring	3
+calling out excitedly	3
+cheerful and boastful	3
+cheerful and carefree	3
+cheerful and composed	3
+cheerful and decisive	3
+cheerful and emphatic	3
+cheerful and engaging	3
+cheerful and spirited	3
+cheerful calling tone	3
+curious and delighted	3
+curious and energetic	3
+defiant and energetic	3
+delighted and breathy	3
+delighted and excited	3
+eager and inquisitive	3
+eager character voice	3
+eager childlike voice	3
+earnest and energetic	3
+ecstatic sighing tone	3
+energetic calling out	3
+excited and confident	3
+excited and energetic	3
+excited and impressed	3
+excited and insistent	3
+excited and surprised	3
+excited breath intake	3
+exhausted and content	3
+exhausted and pleased	3
+exhausted yet content	3
+flustered and excited	3
+flustered and pleased	3
+gentle contented sigh	3
+hopeful and tentative	3
+languid and satisfied	3
+lively narrative tone	3
+playful and energetic	3
+pleased and approving	3
+pleased and confident	3
+pleased and exhausted	3
+reassuring and lively	3
+reassuring and upbeat	3
+relaxed and contented	3
+relaxed and satisfied	3
+relieved and animated	3
+satisfied and teasing	3
+soft contented breath	3
+surprised and excited	3
+surprised and hopeful	3
+upbeat and determined	3
+upbeat and reassuring	3
+upbeat announcer tone	3
+upbeat broadcast tone	3
+warm and enthusiastic	3
+cheerful and admiring	2
+cheerful and grateful	2
+cheerful and inviting	2
+cheerful and relieved	2
+excited and delighted	2
+excited and flustered	2
+excitedly calling out	2
+exhausted yet pleased	2
+relieved and cheerful	2
+soft contented exhale	2
+soft satisfied exhale	2
+cheerful and animated	1
+cheerful and friendly	1
+admiring and excited	3
+amazed and delighted	3
+boastful and excited	3
+breathless and eager	3
+bright and confident	3
+bright and delighted	3
+bright and energetic	3
+bright and welcoming	3
+brightly calling out	3
+calling out brightly	3
+cheerful and content	3
+cheerful and helpful	3
+cheerful and hopeful	3
+cheerful and pleased	3
+cheerful and relaxed	3
+cheerful and smiling	3
+cheerful and wistful	3
+cheerful calling out	3
+cheerfully drawn out	3
+confident and lively	3
+confident and upbeat	3
+curious and cheerful	3
+dreamy and delighted	3
+eager and breathless	3
+eager and reassuring	3
+eager and theatrical	3
+earnest and spirited	3
+energetic battle cry	3
+energetic title call	3
+excited and boastful	3
+excited and grateful	3
+excited and relieved	3
+excited breathy gasp	3
+excited breathy sigh	3
+excited sighing tone	3
+haughty and animated	3
+hopeful and animated	3
+hopeful and cheerful	3
+hopeful and pleading	3
+playful and animated	3
+playful and cheerful	3
+pleased and relieved	3
+pleased sighing tone	3
+quick delighted gasp	3
+relieved and excited	3
+relieved and pleased	3
+teasing and animated	3
+upbeat and confident	3
+upbeat and energetic	3
+cheerful and breathy	2
+cheerful and curious	2
+cheerful and earnest	2
+cheerful and excited	2
+cheerful and teasing	2
+curious and animated	2
+eager and determined	2
+earnest and animated	2
+excited and admiring	2
+excited and animated	2
+excited and cheerful	2
+overwhelmed with joy	2
+quick excited breath	2
+quick excited inhale	2
+cheerful and playful	1
+earnest and cheerful	1
+bashful and pleased	3
+bright and animated	3
+bright and decisive	3
+bright and friendly	3
+bright and grateful	3
+bright and inviting	3
+bright and relieved	3
+calling out eagerly	3
+cheerful and amazed	3
+cheerful and amused	3
+cheerful and caring	3
+cheerful and casual	3
+cheerful and cutesy	3
+cheerful and lively	3
+cheerful and modest	3
+cheerful and poised	3
+confident and eager	3
+curious and excited	3
+curious and hopeful	3
+eager and assertive	3
+eager and attentive	3
+eager and confident	3
+eager and energetic	3
+eager and expectant	3
+eager and flustered	3
+eager and impatient	3
+eagerly calling out	3
+energetic host tone	3
+excited and breathy	3
+excited and curious	3
+excited and earnest	3
+excited and hopeful	3
+excited and teasing	3
+faint contented hum	3
+hopeful and breathy	3
+hopeful and curious	3
+hopeful and earnest	3
+hopeful and excited	3
+hopeful and wistful	3
+long contented sigh	3
+playful and excited	3
+pleased and bashful	3
+pleased and breathy	3
+pleased and playful	3
+proud and energetic	3
+quiet contented hum	3
+relaxed and content	3
+relaxed and pleased	3
+rhythmic and bouncy	3
+self-satisfied tone	3
+shocked and excited	3
+soft delighted gasp	3
+soft satisfied sigh	3
+surprised and eager	3
+upbeat and cheerful	3
+upbeat and decisive	3
+upbeat and friendly	3
+upbeat and inviting	3
+upbeat hosting tone	3
+wistful and hopeful	3
+bright and cheerful	2
+cheerful and bouncy	2
+cheerful and bright	2
+cheerful and gentle	2
+cheerful and polite	2
+cheerful and upbeat	2
+eager and insistent	2
+earnest and hopeful	2
+excited and playful	2
+flustered and eager	2
+pleased and teasing	2
+polite and cheerful	2
+soft contented sigh	2
+amazed and excited	3
+animated host tone	3
+bright and curious	3
+bright and earnest	3
+bright and excited	3
+bright and playful	3
+cheerful and brisk	3
+curious and bright	3
+curious and lively	3
+curious and upbeat	3
+eager and friendly	3
+eager and inviting	3
+eager and pleading	3
+eager and spirited	3
+earnest and bright	3
+earnest and lively	3
+excited and bouncy	3
+excited and bubbly	3
+excited and dreamy	3
+excited and joyful	3
+excited and urgent	3
+gentle and pleased	3
+happy and relieved	3
+hopeful and gentle	3
+joyful and excited	3
+playful and bouncy	3
+playful and lively	3
+playful and upbeat	3
+proud and animated	3
+proud and spirited	3
+quick eager breath	3
+quick eager inhale	3
+relieved and happy	3
+short excited gasp	3
+smug and satisfied	3
+soft satisfied hum	3
+suddenly perked up	3
+teasing and lively	3
+trembling with joy	3
+upbeat and playful	3
+urgent and excited	3
+warm and contented	3
+warm and delighted	3
+cheerful and proud	2
+cheerful and sweet	2
+eager and animated	2
+eager and cheerful	2
+excited and amazed	2
+proud and cheerful	2
+sharp excited gasp	2
+soft contented hum	2
+cheerful and eager	1
+quick excited gasp	1
+bright and lively	3
+bright and polite	3
+bright and upbeat	3
+cheerful and fond	3
+cheerful and smug	3
+cheerful sign-off	3
+eager and breathy	3
+eager and dutiful	3
+eager and helpful	3
+eager and hurried	3
+hopeful and eager	3
+playful and eager	3
+polite and bright	3
+proud and excited	3
+shouting with joy	3
+smug and cheerful	3
+soft excited gasp	3
+soft happy breath	3
+soft happy exhale	3
+cheerful and warm	2
+curious and eager	2
+eager and curious	2
+eager and earnest	2
+eager and excited	2
+eager and hopeful	2
+eager and playful	2
+earnest and eager	2
+excited and eager	2
+excited and proud	2
+warm and cheerful	2
+bright and brisk	3
+bright and proud	3
+eager and bouncy	3
+eager and bright	3
+eager and lively	3
+eager and polite	3
+eager and upbeat	3
+eager and urgent	3
+polite and eager	3
+proud and lively	3
+quick eager gasp	3
+soft pleased hum	3
+upbeat and eager	3
+upbeat host tone	3
+warm and content	3
+warm and hopeful	3
+warm and pleased	3
+bright and eager	2
+eager and brisk	3
+eager and proud	3
+pleased and coy	3
+soft happy gasp	3
+soft happy sigh	3
+upbeat sign-off	3
+warm and upbeat	3
+coy and pleased	2
+warm and happy	3
+
+## 2語
+
+cheering enthusiastically	3
+enthusiastic announcement	3
+shouting enthusiastically	3
+breathlessly delighted	3
+earnestly enthusiastic	3
+energetic announcement	3
+enthusiastic agreement	3
+lighthearted narration	3
+overwhelmed excitement	3
+playfully enthusiastic	3
+exhausted satisfaction	2
+animated announcement	3
+brightly enthusiastic	3
+cheerful announcement	3
+cheerful storytelling	3
+cheerfully determined	3
+delighted exclamation	3
+delighted realization	3
+exhausted contentment	3
+theatrical excitement	3
+animated storytelling	2
+breathless excitement	2
+energetic exclamation	2
+breathlessly excited	3
+brightly inquisitive	3
+brightly questioning	3
+cheerful exclamation	3
+cheerful realization	3
+cheerfully elongated	3
+energetic commentary	3
+flustered excitement	3
+quietly enthusiastic	3
+animated realization	2
+animated commentary	3
+boisterous laughter	3
+brightly determined	3
+brightly reassuring	3
+building enthusiasm	3
+dreamy satisfaction	3
+eagerly inquisitive	3
+eagerly questioning	3
+ecstatic excitement	3
+energetic narration	3
+excited exclamation	3
+forced cheerfulness	3
+gently enthusiastic	3
+gravelly excitement	3
+languidly satisfied	3
+mildly enthusiastic	3
+playfully delighted	3
+playfully energetic	3
+playfully satisfied	3
+pleased realization	3
+relieved excitement	3
+reluctantly pleased	3
+strained excitement	3
+boisterous shouting	2
+building excitement	2
+excited realization	2
+tentatively hopeful	2
+warmly enthusiastic	2
+animated narrative	3
+awkwardly cheerful	3
+breathy excitement	3
+bright exclamation	3
+brightly projected	3
+brightly realizing	3
+cautiously hopeful	3
+cheerful narration	3
+delighted surprise	3
+dreamy contentment	3
+energetic exertion	3
+energetic laughter	3
+energetic shouting	3
+enthusiastic shout	3
+excited inhalation	3
+excitedly cheering	3
+exuberant laughter	3
+frantic excitement	3
+gleefully menacing	3
+joyful exclamation	3
+lively realization	3
+nervous excitement	3
+playfully cheerful	3
+shouting excitedly	3
+animated narration	2
+bright realization	2
+brightly surprised	2
+energetic greeting	2
+excitedly shouting	2
+playfully animated	2
+bashfully excited	3
+bashfully pleased	3
+bouncy inflection	3
+brightly relieved	3
+cheerful greeting	3
+cheerful laughter	3
+cheerful shouting	3
+contented sighing	3
+eager realization	3
+earnestly hopeful	3
+ecstatic shouting	3
+energetic callout	3
+enthusiastic tone	3
+excited disbelief	3
+hopeful disbelief	3
+hushed excitement	3
+mock-enthusiastic	3
+playfully hopeful	3
+playfully pleased	3
+quietly delighted	3
+slightly livelier	3
+suddenly animated	3
+sweetly delighted	3
+tearfully excited	3
+teasingly pleased	3
+laughing brightly	2
+playfully excited	2
+slightly animated	2
+slightly brighter	2
+quietly satisfied	1
+boisterous laugh	3
+boisterous shout	3
+briefly animated	3
+brightly curious	3
+brightly excited	3
+calmly satisfied	3
+coldly satisfied	3
+contented giggle	3
+contented murmur	3
+darkly satisfied	3
+delighted giggle	3
+eagerly pleading	3
+excited shouting	3
+gently delighted	3
+gently satisfied	3
+gleeful cackling	3
+gleeful laughter	3
+gleeful shouting	3
+grimly satisfied	3
+lightly cheerful	3
+lively narration	3
+manic excitement	3
+mildly satisfied	3
+playfully upbeat	3
+quietly thrilled	3
+satisfied exhale	3
+slightly hopeful	3
+smugly satisfied	3
+suddenly excited	3
+sweetly cheerful	3
+tearfully joyful	3
+tenderly content	3
+warmly contented	3
+deeply satisfied	2
+lightly animated	2
+playfully bouncy	2
+warmly delighted	2
+warmly satisfied	2
+bashfully happy	3
+bouncy laughter	3
+bright greeting	3
+bright laughter	3
+bubbly giggling	3
+bubbly laughter	3
+building energy	3
+cheerful giggle	3
+eagerly curious	3
+energetic laugh	3
+mildly animated	3
+mildly cheerful	3
+pleased chuckle	3
+quietly content	3
+shyly delighted	3
+slightly upbeat	3
+smugly cheerful	3
+sweetly hopeful	3
+sweetly pleased	3
+tearfully happy	3
+warmly animated	3
+warmly cheerful	3
+wryly satisfied	3
+energetic shout	2
+gently animated	2
+gently cheerful	2
+playfully eager	2
+quietly excited	2
+quietly hopeful	2
+quietly pleased	2
+bouncy cadence	3
+brighter voice	3
+calmly pleased	3
+cheerful laugh	3
+cheerful shout	3
+cheerful voice	3
+contented sigh	3
+contented tone	3
+delighted gasp	3
+delighted sigh	3
+energetic call	3
+energetic tone	3
+excited breath	3
+excited giggle	3
+excited inhale	3
+gently excited	3
+jubilant shout	3
+lightly upbeat	3
+mildly excited	3
+mildly hopeful	3
+more energetic	3
+pleased giggle	3
+pleased murmur	3
+quietly joyful	3
+satisfied sigh	3
+slightly eager	3
+smugly pleased	3
+softly hopeful	3
+softly pleased	3
+spirited shout	3
+tenderly happy	3
+warmly excited	3
+warmly hopeful	3
+wryly animated	3
+delighted tone	2
+gently hopeful	2
+gently pleased	2
+mildly pleased	2
+satisfied tone	2
+self-satisfied	2
+warmly content	2
+warmly pleased	2
+blissful tone	3
+brighter tone	3
+bubbly giggle	3
+carefree tone	3
+cheerful call	3
+contented hum	3
+coyly excited	3
+coyly pleased	3
+delighted hum	3
+ecstatic moan	3
+energetic cue	3
+excited shout	3
+gently upbeat	3
+gleeful laugh	3
+mock-cheerful	3
+quietly eager	3
+satisfied hum	3
+savoring tone	3
+sweetly eager	3
+warmly joyful	3
+wryly hopeful	3
+animated tone	2
+cheerful tone	2
+ecstatic tone	2
+more animated	2
+quietly happy	2
+shyly excited	2
+shyly hopeful	2
+shyly pleased	2
+bouncy laugh	3
+bright laugh	3
+bright voice	3
+content tone	3
+ecstatic cry	3
+excited tone	3
+gently eager	3
+gleeful tone	3
+happy giggle	3
+hopeful tone	3
+joyful shout	3
+warmly eager	3
+pleased tone	2
+warmly happy	2
+excited gasp	1
+bouncy tone	3
+bubbly tone	3
+high-energy	3
+lively tone	3
+more upbeat	3
+pleased hum	3
+upbeat tone	3
+bright tone	2
+shyly eager	2
+shyly happy	2
+eager gasp	3
+eager tone	3
+happy tone	3
+perking up	3
+low-energy	2
+perked up	3
+fired up	3
+
+## 1語
+
+enthusiastically	3
+enthusiastic	1
+lighthearted	1
+celebratory	3
+contentedly	3
+brightening	2
+optimistic	3
+cheerfully	2
+boisterous	1
+excitedly	3
+refreshed	3
+relishing	3
+exuberant	2
+overjoyed	2
+contented	1
+delighted	1
+energetic	1
+satisfied	1
+carefree	3
+jubilant	3
+livelier	3
+thrilled	3
+blissful	2
+brightly	2
+savoring	2
+spirited	2
+animated	1
+brighter	1
+cheerful	1
+ecstatic	1
+gushing	3
+happily	3
+rousing	3
+eagerly	2
+gleeful	2
+content	1
+excited	1
+hopeful	1
+pleased	1
+breezy	3
+bubbly	2
+feisty	2
+joyful	2
+bouncy	1
+bright	1
+lively	1
+upbeat	1
+perky	3
+giddy	2
+happy	2
+eager	1

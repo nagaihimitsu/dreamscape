@@ -1,0 +1,2315 @@
+# 声の質・高さ・年ごろ（声そのもの）（2282語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+wet sucking and lip-smacking sounds with muffled nasal vocalizations	3
+wet sucking and lip-smacking sounds with soft nasal vocalizations	3
+wet sucking and slurping mouth sounds with soft nasal hums	3
+wet sucking and lip-smacking sounds with soft nasal hums	3
+
+## 9語
+
+wet slurping and sucking sounds with breathy nasal vocalizations	3
+wet slurping and sucking sounds with muffled nasal vocalizations	3
+wet sucking and slurping sounds with breathy nasal vocalizations	3
+wet sucking and slurping sounds with muffled nasal vocalizations	3
+wet sucking and slurping sounds with soft nasal vocalizations	3
+wavering high-pitched cry trailing into a breathy exhale	3
+wet slurping and sucking sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal hums	3
+wet slurping and sucking sounds with soft nasal hums	3
+wet sucking and slurping sounds with soft nasal hums	3
+wet kissing and sucking sounds with soft nasal hums	3
+wet sucking and lip-smacking sounds with nasal hums	3
+sharp gasp followed by a high-pitched breathy sigh	3
+wet mouth and sucking sounds with soft nasal hums	3
+
+## 8語
+
+continuous wet mouth sounds and muffled nasal vocalizations	3
+sharp startled gasp and short high-pitched exclamation	3
+closed-mouth nasal vocalizations and wet mouth sounds	3
+high-pitched squeak trailing into a breathy exhale	3
+high-pitched breathy moan trailing into an exhale	3
+wet sucking and slurping sounds with nasal moans	3
+wet sucking and slurping sounds with nasal hums	3
+high-pitched breathy moan and wet mouth sounds	3
+drawn-out nasal moan and wet mouth sounds	3
+wet slurping sound with a soft nasal hum	3
+wet mouth sounds and a soft nasal hum	3
+
+## 7語
+
+continuous wet slurping and muffled nasal vocalizations	3
+startled gasp and strained high-pitched vocalization	3
+muffled nasal vocalizations and wet sucking sounds	3
+rapid high-pitched gasps and breathy vocalizations	3
+sharp inhale and high-pitched breathy vocalization	3
+strained nasal vocalizations with wet mouth sounds	3
+high-pitched strained vocalization and sharp gasp	3
+muffled nasal vocalizations with wet mouth sounds	3
+sharp gasp and high-pitched strained vocalization	3
+strained high-pitched vocalization and sharp gasp	3
+strained nasal vocalizations and wet mouth sounds	3
+high-pitched breathy vocalization and sharp gasp	3
+muffled nasal vocalization with wet mouth sounds	3
+muffled nasal vocalizations and wet mouth sounds	3
+short high-pitched breathy vocalization and gasp	3
+wet mouth sounds and breathy nasal vocalizations	3
+sharp gasp and high-pitched breathy vocalization	2
+wet mouth sounds and muffled nasal vocalizations	2
+breathy gasp and short high-pitched exclamation	3
+muffled nasal vocalization and wet mouth sounds	3
+wet mouth sounds and muffled nasal vocalization	3
+high-pitched gasping and strained vocal bursts	3
+sharp gasp and brief high-pitched vocalization	3
+sharp gasp and short high-pitched vocalization	3
+sharp high-pitched gasp and breathy exhalation	3
+short high-pitched vocalization and sharp gasp	3
+wet mouth sound and muffled nasal vocalization	3
+rapid high-pitched panting and strained cries	3
+rapid panting and high-pitched strained cries	3
+rapid panting and strained high-pitched cries	3
+repeated breathy gasps and high-pitched moans	3
+repeated high-pitched breathy cries and gasps	3
+repeated high-pitched breathy gasps and moans	3
+repeated high-pitched breathy moans and gasps	3
+repeated high-pitched gasps and breathy moans	3
+wet mouth sounds and soft nasal vocalizations	3
+escalating into a high-pitched trembling cry	3
+escalating into a sustained high-pitched cry	3
+high-pitched breathy giggle and quick inhale	3
+high-pitched trembling moan and breathy sigh	3
+prolonged high-pitched breathy moan and gasp	3
+rapid breathy panting and high-pitched gasps	3
+rapid gasping and high-pitched breathy cries	3
+rapid high-pitched gasps and breathy panting	3
+rapid panting and high-pitched breathy cries	3
+rapid panting and high-pitched breathy gasps	3
+rapid panting and high-pitched breathy moans	3
+soft nasal vocalization and wet mouth sounds	3
+strained high-pitched cry and breathy exhale	3
+wet mouth sounds and soft nasal vocalization	3
+escalating into a high-pitched wavering cry	3
+escalating into a strained high-pitched cry	3
+escalating into a wavering high-pitched cry	3
+high-pitched breathy moan and rapid panting	3
+high-pitched breathy whimper and quick gasp	3
+high-pitched breathy whimper and sharp gasp	3
+high-pitched nasal whimper and quick inhale	3
+high-pitched strained cry and rapid panting	3
+high-pitched wavering cry and rapid panting	3
+high-pitched whimpering moan and sharp gasp	3
+rapid high-pitched gasps and strained cries	3
+shaky gasp and high-pitched breathy whimper	3
+sharp breathy gasp and high-pitched whimper	3
+sharp gasp and high-pitched breathy whimper	3
+strained high-pitched cry and rapid panting	3
+sustained high-pitched cry and sharp inhale	3
+wet mouth sound and soft nasal vocalization	3
+high-pitched breathy cry and rapid panting	3
+high-pitched breathy moan and sharp inhale	3
+high-pitched squeak with a breathy release	3
+high-pitched squeal with a breathy release	3
+high-pitched trembling moan and sharp gasp	3
+high-pitched vocalized sigh and sharp gasp	3
+high-pitched wavering cry and sharp inhale	3
+muffled nasal moans and wet sucking sounds	3
+prolonged high-pitched moan and sharp gasp	3
+rapid breathy gasps and high-pitched cries	3
+rapid breathy gasps and high-pitched moans	3
+rapid gasps and high-pitched breathy cries	3
+rapid high-pitched breathy cries and gasps	3
+rapid high-pitched gasps and breathy cries	3
+rapid high-pitched gasps and breathy moans	3
+rising pitch with an abrupt glottal cutoff	3
+sharp gasp and high-pitched trembling moan	3
+sharp gasp and high-pitched vocalized sigh	3
+sharp gasp and sustained high-pitched moan	3
+sharp high-pitched gasp and breathy exhale	3
+sharp inhale and high-pitched breathy gasp	3
+sharp inhale and high-pitched breathy moan	3
+sharp inhale and high-pitched breathy sigh	3
+short high-pitched gasp and breathy exhale	3
+wet sucking sounds and muffled nasal moans	3
+high-pitched nasal whimper and quick gasp	3
+high-pitched strained moan and sharp gasp	3
+high-pitched wavering moan and sharp gasp	3
+muffled nasal grunts and wet mouth sounds	3
+muffled nasal hums and wet sucking sounds	3
+muffled nasal moan and wet sucking sounds	3
+prolonged high-pitched cry and sharp gasp	3
+sharp gasp and high-pitched breathy groan	3
+sharp gasp and high-pitched strained moan	3
+sharp gasp and high-pitched wavering moan	3
+sharp gasp and strained high-pitched moan	3
+sharp gasp and trailing high-pitched moan	3
+sharp startled gasp and high-pitched yelp	3
+strained high-pitched moan and sharp gasp	3
+sustained high-pitched cry and sharp gasp	3
+wet mouth sounds and muffled nasal grunts	3
+high-pitched breathy moan and quick gasp	3
+high-pitched breathy sigh and quick gasp	3
+high-pitched breathy sigh and sharp gasp	3
+high-pitched strained cry and sharp gasp	3
+high-pitched wavering cry and sharp gasp	3
+muffled nasal groan and wet mouth sounds	3
+muffled nasal moans and wet mouth sounds	3
+rising into a sustained high-pitched cry	3
+rising pitch with an abrupt glottal stop	3
+shaky gasp and high-pitched breathy moan	3
+shaky gasp and high-pitched breathy sigh	3
+sharp breathy gasp and high-pitched moan	3
+sharp breathy gasp and high-pitched sigh	3
+sharp gasp and high-pitched strained cry	3
+sharp gasp and trailing high-pitched cry	3
+sharp high-pitched gasp and breathy moan	3
+sharp high-pitched gasp and breathy sigh	3
+strained high-pitched cry and sharp gasp	3
+wavering high-pitched cry and sharp gasp	3
+wet mouth sounds and breathy nasal moans	3
+wet mouth sounds and muffled nasal groan	3
+wet mouth sounds and muffled nasal moans	3
+high-pitched breathy moan and sharp gasp	2
+sharp gasp and high-pitched breathy moan	2
+sharp gasp and high-pitched breathy sigh	2
+high-pitched breathy cry and sharp gasp	3
+high-pitched nasal hum and breathy sigh	3
+muffled nasal hums and wet mouth sounds	3
+muffled nasal moan and wet mouth sounds	3
+rising into a high-pitched wavering cry	3
+rising into a strained high-pitched cry	3
+rising into a wavering high-pitched cry	3
+sharp gasp and high-pitched breathy cry	3
+wet mouth sound and muffled nasal groan	3
+wet mouth sounds and breathy nasal hums	3
+wet mouth sounds and muffled nasal hums	3
+wet mouth sounds and muffled nasal moan	3
+wet mouth sounds and soft nasal murmurs	3
+high-pitched moan and wet mouth sounds	3
+high-pitched nasal moan and quick gasp	3
+muffled nasal hum and wet mouth sounds	3
+muffled nasal moan and wet mouth sound	3
+sharp gasp and short high-pitched moan	3
+wet kissing sounds and soft nasal hums	3
+wet mouth sound and muffled nasal moan	3
+wet mouth sounds and soft nasal murmur	3
+wet sucking sounds and soft nasal hums	3
+wet sucking sounds and soft nasal moan	3
+drawn-out nasal moan and breathy sigh	3
+high-pitched vocal cry and sharp gasp	3
+muffled nasal hum and wet mouth sound	3
+sharp gasp and high-pitched vocal cry	3
+soft nasal hum and wet kissing sounds	3
+soft nasal hum and wet sucking sounds	3
+wet kissing sounds and soft nasal hum	3
+wet mouth sound and muffled nasal hum	3
+wet mouth sound and soft nasal murmur	3
+wet mouth sounds and soft nasal moans	3
+wet sucking sound and soft nasal moan	3
+wet sucking sounds and soft nasal hum	3
+crying out in a sustained high pitch	3
+drawn-out high-pitched moan and gasp	3
+drawn-out nasal hum and breathy sigh	3
+loud high-pitched cry and sharp gasp	3
+soft nasal hum and wet kissing sound	3
+soft nasal hums and wet mouth sounds	3
+soft nasal moan and wet mouth sounds	3
+wet kissing sound and soft nasal hum	3
+wet mouth sounds and brief nasal hum	3
+wet mouth sounds and soft nasal moan	3
+wet sucking sound and soft nasal hum	3
+with a drawn-out initial nasal sound	3
+wet mouth sounds and soft nasal hums	2
+crying out in a strained high pitch	3
+crying out in a wavering high pitch	3
+drawn-out high-pitched cry and gasp	3
+soft nasal moan and wet mouth sound	3
+wet mouth sound and brief nasal hum	3
+wet mouth sound and soft nasal moan	3
+soft nasal hum and wet mouth sounds	2
+wet mouth sounds and soft nasal hum	2
+soft nasal hum and wet mouth sound	2
+wet mouth sound and soft nasal hum	2
+crying out in a high-pitched wail	3
+soft nasal hum and wet lip smack	3
+soft nasal hum and wet lip sound	3
+wet lip smack and soft nasal hum	3
+
+## 6語
+
+high-pitched panting and strained vocalizations	3
+panting and high-pitched breathy vocalizations	3
+high-pitched gasps and strained vocalizations	3
+high-pitched breathy vocalizations and gasps	3
+high-pitched gasping and strained vocalizing	3
+high-pitched gasps and breathy vocalizations	3
+high-pitched panting and strained vocalizing	3
+high-pitched trembling vocalization and gasp	3
+wet slurping and muffled nasal vocalizations	3
+high-pitched breathy whimpering and gasping	3
+high-pitched gasp and strained vocalization	3
+high-pitched strained vocalization and gasp	3
+strained high-pitched vocalization and gasp	3
+high-pitched gasp and breathy vocalization	3
+soft nasal vocalization and breathy exhale	3
+high-pitched breathy vocalization and gasp	2
+high-pitched gasping and strained moaning	3
+high-pitched panting and strained moaning	3
+high-pitched whimpering and rapid panting	3
+nasal vocalizations with wet mouth sounds	3
+rapid high-pitched panting and whimpering	3
+rapid panting and high-pitched whimpering	3
+breathy gasp and soft nasal vocalization	3
+breathy sigh and soft nasal vocalization	3
+high-pitched breathy moaning and gasping	3
+high-pitched breathy moaning and panting	3
+high-pitched breathy panting and gasping	3
+high-pitched breathy whimper and panting	3
+high-pitched vocalization and sharp gasp	3
+nasal vocalization with wet mouth sounds	3
+nasal vocalizations and wet mouth sounds	3
+sharp gasp and high-pitched vocalization	3
+short high-pitched vocalization and gasp	3
+soft nasal vocalization and breathy gasp	3
+soft nasal vocalization and breathy sigh	3
+wet mouth sounds and nasal vocalizations	3
+escalating high-pitched cries and gasps	3
+high-pitched breathy gasps and whimpers	3
+high-pitched breathy whimper and inhale	3
+high-pitched breathy whimpers and gasps	3
+high-pitched gasp and trembling whimper	3
+high-pitched gasping and strained cries	3
+high-pitched gasps and breathy whimpers	3
+high-pitched panting and strained cries	3
+high-pitched trembling whimper and gasp	3
+high-pitched vocalized gasp and panting	3
+high-pitched whimpering moans and gasps	3
+rapid panting and high-pitched whimpers	3
+repeated high-pitched gasps and panting	3
+short nasal vocalization and sharp gasp	3
+strained high-pitched cries and panting	3
+drawn-out high-pitched whimpering moan	3
+frantic gasping and high-pitched cries	3
+high-pitched breathy cries and panting	3
+high-pitched breathy giggle and inhale	3
+high-pitched breathy moans and panting	3
+high-pitched gasps and breathy panting	3
+high-pitched moaning and rapid panting	3
+high-pitched squeak and breathy exhale	3
+high-pitched squeak and breathy giggle	3
+high-pitched strained whimper and gasp	3
+high-pitched trembling moans and gasps	3
+high-pitched whimper and rapid panting	3
+nasal vocalizing with wet mouth sounds	3
+panting and high-pitched breathy cries	3
+panting and high-pitched breathy moans	3
+rapid gasping and high-pitched moaning	3
+rapid high-pitched gasping and panting	3
+rapid panting and high-pitched moaning	3
+rapid panting and high-pitched whimper	3
+strained high-pitched whimper and gasp	3
+sustained high-pitched cry and panting	3
+trailing high-pitched whimper and gasp	3
+wet mouth sound and nasal vocalization	3
+high-pitched breathy gasps and panting	2
+rapid high-pitched panting and gasping	2
+breathy gasp and high-pitched whimper	3
+deep inhalation and long breathy sigh	3
+elongated vowel with slight vocal fry	3
+escalating into a high-pitched scream	3
+escalating into a high-pitched squeal	3
+high-pitched breathy gasp and panting	3
+high-pitched breathy moan and panting	3
+high-pitched breathy sigh and panting	3
+high-pitched gasp and breathy panting	3
+high-pitched gasp and breathy whimper	3
+high-pitched gasps and strained cries	3
+high-pitched gasps and strained moans	3
+high-pitched squeak and rapid panting	3
+high-pitched squeal and rapid panting	3
+high-pitched strained cries and gasps	3
+high-pitched strained cry and panting	3
+high-pitched strained moans and gasps	3
+high-pitched wavering cries and gasps	3
+high-pitched wavering cry in falsetto	3
+high-pitched wavering moans and gasps	3
+high-pitched wavering shriek of shock	3
+high-pitched whimper and breathy gasp	3
+high-pitched whimper and sharp inhale	3
+high-pitched whimpering moan and gasp	3
+panting and high-pitched breathy moan	3
+rapid high-pitched gasps and whimpers	3
+repeated high-pitched cries and gasps	3
+repeated high-pitched gasps and cries	3
+repeated high-pitched gasps and moans	3
+repeated high-pitched moans and gasps	3
+sharp inhale and high-pitched whimper	3
+soft nasal hum and breathy inhalation	3
+soft nasal whimper and breathy exhale	3
+strained high-pitched cries and gasps	3
+strained high-pitched cry and panting	3
+strained high-pitched moans and gasps	3
+trailing high-pitched cries and gasps	3
+trailing high-pitched moans and gasps	3
+wavering high-pitched cries and gasps	3
+high-pitched breathy gasp and whimper	2
+high-pitched breathy whimper and gasp	2
+breathy gasps and high-pitched moans	3
+drawn-out high-pitched wavering moan	3
+drawn-out wavering high-pitched moan	3
+high-pitched breathy cry and panting	3
+high-pitched breathy gasps and cries	3
+high-pitched breathy gasps and moans	3
+high-pitched breathy gasps and sighs	3
+high-pitched breathy giggle and gasp	3
+high-pitched breathy giggle and sigh	3
+high-pitched breathy moan and exhale	3
+high-pitched breathy moan and inhale	3
+high-pitched breathy sigh and inhale	3
+high-pitched breathy squeak and gasp	3
+high-pitched breathy squeak and sigh	3
+high-pitched cat-like meow imitation	3
+high-pitched cries and heavy panting	3
+high-pitched cries and rapid gasping	3
+high-pitched cries and rapid panting	3
+high-pitched gasp and breathy exhale	3
+high-pitched gasps and breathy cries	3
+high-pitched gasps and breathy moans	3
+high-pitched gasps and rapid panting	3
+high-pitched giggle and quick inhale	3
+high-pitched squeak and breathy gasp	3
+high-pitched squeak and breathy sigh	3
+high-pitched squeak and quick inhale	3
+high-pitched squeak and sharp inhale	3
+high-pitched squeal and breathy gasp	3
+high-pitched vocalized sigh and gasp	3
+prolonged high-pitched moan and gasp	3
+rapid gasping and high-pitched cries	3
+rapid high-pitched panting and gasps	3
+rapid panting and high-pitched moans	3
+short high-pitched gasps and panting	3
+soft nasal murmur and breathy exhale	3
+strained high-pitched groan and gasp	3
+strained nasal moan and quick inhale	3
+sustained high-pitched moan and gasp	3
+high-pitched breathy cries and gasps	2
+high-pitched breathy moans and gasps	2
+high-pitched trembling moan and gasp	2
+rapid high-pitched gasps and panting	2
+rapid panting and high-pitched cries	2
+rapid panting and high-pitched gasps	2
+breathy gasp and soft nasal whimper	3
+breathy half-whisper with vocal fry	3
+drawn-out high-pitched breathy sigh	3
+drawn-out high-pitched wavering cry	3
+drawn-out wavering high-pitched cry	3
+escalating into a high-pitched wail	3
+high-pitched breathy moan and gasps	3
+high-pitched breathy sigh of relief	3
+high-pitched gasp and rapid panting	3
+high-pitched gasp and strained moan	3
+high-pitched moan and rapid panting	3
+high-pitched nasal whimper and gasp	3
+high-pitched strained cry and gasps	3
+high-pitched trembling cry and gasp	3
+high-pitched wavering moan and gasp	3
+high-pitched whimper and quick gasp	3
+high-pitched whimper and shaky gasp	3
+nasal moaning with wet mouth sounds	3
+prolonged high-pitched cry and gasp	3
+rapid panting and high-pitched gasp	3
+shaky gasp and high-pitched whimper	3
+sharp high-pitched gasp and whimper	3
+soft nasal chuckle and breathy sigh	3
+soft nasal whimper and breathy gasp	3
+soft nasal whimper and breathy sigh	3
+soft nasal whimper and quick inhale	3
+soft nasal whimper and shaky exhale	3
+strained high-pitched cry and gasps	3
+sustained high-pitched cry and gasp	3
+trailing high-pitched moan and gasp	3
+wet mouth sounds and nasal whimpers	3
+drawn-out high-pitched breathy moan	2
+half-whispered with heavy vocal fry	2
+high-pitched strained moan and gasp	2
+high-pitched whimper and sharp gasp	2
+sharp gasp and high-pitched whimper	2
+strained high-pitched moan and gasp	2
+breathy gasp and high-pitched moan	3
+breathy gasp and high-pitched sigh	3
+breathy gasp and soft nasal murmur	3
+breathy sigh and soft nasal murmur	3
+high-pitched breathy cry and gasps	3
+high-pitched breathy gasp and moan	3
+high-pitched breathy moan and sigh	3
+high-pitched cries and rapid gasps	3
+high-pitched cry and rapid panting	3
+high-pitched gasp and breathy sigh	3
+high-pitched gasp and strained cry	3
+high-pitched moan and sharp inhale	3
+high-pitched moans and sharp gasps	3
+high-pitched squeal and sharp gasp	3
+high-pitched wavering cry and gasp	3
+nasal moaning and wet mouth sounds	3
+performed as two soft nasal sniffs	3
+rapid gasps and high-pitched cries	3
+rapid gasps and high-pitched moans	3
+rapid high-pitched cries and gasps	3
+rapid high-pitched gasps and cries	3
+rapid high-pitched gasps and moans	3
+sharp gasp and brief nasal whimper	3
+sharp gasp and high-pitched squeak	3
+sharp gasp and strained nasal moan	3
+sharp gasps and high-pitched cries	3
+sharp high-pitched squeak and gasp	3
+sharp inhale and high-pitched gasp	3
+sharp inhale and high-pitched moan	3
+soft breathy sigh and nasal murmur	3
+soft nasal hum and breathy chuckle	3
+soft nasal moan and breathy exhale	3
+soft nasal moan and breathy inhale	3
+soft nasal murmur and breathy sigh	3
+soft nasal murmur and quick breath	3
+soft nasal murmur and quick inhale	3
+strained nasal moan and quick gasp	3
+strained nasal moan and sharp gasp	3
+trailing high-pitched cry and gasp	3
+trailing off with slight vocal fry	3
+wavering high-pitched cry and gasp	3
+wet mouth sounds and nasal whimper	3
+wet sucking sounds and nasal moans	3
+escalating into a high-pitched cry	2
+high-pitched breathy gasp and sigh	2
+high-pitched breathy sigh and gasp	2
+high-pitched gasp and breathy moan	2
+high-pitched squeak and quick gasp	2
+high-pitched squeak and sharp gasp	2
+high-pitched strained cry and gasp	2
+strained high-pitched cry and gasp	2
+high-pitched breathy moan and gasp	1
+drawn-out high-pitched nasal moan	3
+high-pitched cry and sharp inhale	3
+high-pitched gasp and breathy cry	3
+quick gasp and soft nasal whimper	3
+rising into a high-pitched squeal	3
+sharp gasp and soft nasal whimper	3
+soft breathy nasal hum and exhale	3
+soft nasal hum and breathy giggle	3
+soft nasal hum and breathy inhale	3
+soft nasal sound and quick inhale	3
+soft nasal whimper and quick gasp	3
+wet mouth sound and nasal whimper	3
+wet mouth sounds and nasal grunts	3
+wet slurping sound and nasal moan	3
+wet sucking sounds and nasal hums	3
+wet sucking sounds and nasal moan	3
+with a drawn-out initial sibilant	3
+high-pitched breathy cry and gasp	2
+rising into a high-pitched squeak	2
+soft nasal hum and breathy exhale	2
+breathy gasp and soft nasal moan	3
+breathy sigh and soft nasal moan	3
+high-pitched cry and rapid gasps	3
+high-pitched nasal moan and gasp	3
+sharp high-pitched gasp and moan	3
+short high-pitched moan and gasp	3
+soft nasal moan and breathy gasp	3
+soft nasal moan and quick inhale	3
+soft nasal moan and sharp inhale	3
+wet kissing sound and nasal moan	3
+wet mouth sound and nasal inhale	3
+wet slurping sound and nasal hum	3
+wet sucking sound and nasal moan	3
+wet sucking sounds and nasal hum	3
+high-pitched moan and sharp gasp	2
+sharp gasp and high-pitched moan	2
+soft nasal moan and breathy sigh	2
+wet mouth sounds and nasal moans	2
+breathy gasp and soft nasal hum	3
+breathy sigh and soft nasal hum	3
+drawn-out with slight vocal fry	3
+groan-like with heavy vocal fry	3
+high-pitched vocal cry and gasp	3
+nasal hums and wet mouth sounds	3
+nasal moan and wet mouth sounds	3
+sharp gasp and brief nasal moan	3
+sharp high-pitched cry and gasp	3
+sharp high-pitched gasp and cry	3
+short nasal moan and sharp gasp	3
+soft breathy nasal hum and sigh	3
+soft breathy sigh and nasal hum	3
+soft nasal hum and breathy gasp	3
+soft nasal hum and quick breath	3
+soft nasal hum and quick inhale	3
+wet kissing sound and nasal hum	3
+wet mouth sound and nasal groan	3
+wet mouth sound and nasal grunt	3
+wet sucking sound and nasal hum	3
+high-pitched cry and sharp gasp	2
+sharp gasp and high-pitched cry	2
+soft nasal hum and breathy sigh	2
+wet mouth sounds and nasal hums	2
+wet mouth sounds and nasal moan	2
+drawn-out with heavy vocal fry	3
+loud high-pitched cry and gasp	3
+nasal hum and wet mouth sounds	3
+nasal moan and wet mouth sound	3
+soft nasal moan and quick gasp	3
+wet mouth sounds and nasal hum	3
+rising into a high-pitched cry	2
+wet mouth sound and nasal moan	2
+drawn-out nasal moan and gasp	3
+nasal hum and wet mouth sound	3
+soft nasal hum and quick gasp	3
+wet mouth sound and nasal hum	2
+crying out in a high-pitched	3
+rising to a high-pitched cry	3
+with a drawn-out nasal onset	3
+crying out in a high pitch	3
+
+## 5語
+
+slightly higher-pitched conversational tone	3
+slightly lower-pitched conversational tone	3
+short high-pitched strained vocalization	3
+slightly higher-pitched questioning tone	3
+high-pitched exclamation of realization	3
+slightly lower-pitched questioning tone	3
+short high-pitched breathy vocalization	2
+slightly higher-pitched character voice	2
+high-pitched closed-mouth vocalization	3
+high-pitched trembling whimpering moan	3
+prolonged high-pitched whimpering moan	3
+prolonged wavering high-pitched scream	3
+prolonged wavering high-pitched shriek	3
+screaming with extreme guttural strain	3
+soft high-pitched breathy vocalization	3
+slightly lower-pitched character voice	2
+sustained high-pitched whimpering moan	2
+high-pitched breathy sighing delivery	3
+prolonged high-pitched trembling moan	3
+slightly lower boyish character voice	3
+slightly lower-pitched narrative tone	3
+sustained high-pitched trembling moan	3
+sustained trembling high-pitched moan	3
+high-pitched breathy whimpering moan	3
+high-pitched squeaky character voice	3
+prolonged high-pitched strained moan	3
+prolonged high-pitched trembling cry	3
+prolonged high-pitched wavering moan	3
+prolonged trembling high-pitched cry	3
+prolonged wavering high-pitched moan	3
+prolonged wavering high-pitched wail	3
+slightly higher-pitched quoting tone	3
+sustained high-pitched strained moan	3
+sustained high-pitched trembling cry	3
+sustained trembling high-pitched cry	3
+sustained wavering high-pitched wail	3
+sustained high-pitched wavering moan	2
+sustained wavering high-pitched moan	2
+breathy gasp and nasal vocalization	3
+elongated high-pitched breathy moan	3
+high-pitched gasping and whimpering	3
+high-pitched moaning and whimpering	3
+high-pitched panting and whimpering	3
+high-pitched strained wavering moan	3
+high-pitched trembling breathy moan	3
+high-pitched trembling breathy sigh	3
+high-pitched wavering falsetto moan	3
+high-pitched whimpering and moaning	3
+high-pitched whimpering and panting	3
+panting and high-pitched whimpering	3
+prolonged high-pitched breathy sigh	3
+prolonged high-pitched strained cry	3
+repeated high-pitched breathy gasps	3
+screaming with extreme raspy strain	3
+short high-pitched vocalized intake	3
+slightly higher-pitched and breathy	3
+slightly higher-pitched quoted tone	3
+sustained high-pitched falsetto cry	3
+sustained high-pitched strained cry	3
+trembling high-pitched breathy moan	3
+high-pitched whimpering and gasping	2
+prolonged high-pitched breathy moan	2
+prolonged high-pitched wavering cry	2
+prolonged wavering high-pitched cry	2
+sustained high-pitched breathy moan	2
+sustained high-pitched wavering cry	2
+sustained wavering high-pitched cry	2
+drawn-out high-pitched exclamation	3
+escalating into high-pitched cries	3
+high-pitched breathy wavering moan	3
+high-pitched gasp-like exclamation	3
+high-pitched gasping and squealing	3
+high-pitched shrieking and gasping	3
+high-pitched squeaking and gasping	3
+high-pitched squeaking and panting	3
+high-pitched squealing and gasping	3
+high-pitched strained breathy moan	3
+high-pitched strained wavering cry	3
+high-pitched trembling breathy cry	3
+high-pitched vocalization and gasp	3
+high-pitched wavering breathy moan	3
+high-pitched wavering falsetto cry	3
+prolonged high-pitched breathy cry	3
+prolonged high-pitched wailing cry	3
+sharp aspirated gasp-like delivery	3
+sharp high-pitched gasping whimper	3
+short high-pitched breathy whimper	3
+slightly lower-pitched boyish tone	3
+soft nasal vocalization and breath	3
+soft nasal vocalization and inhale	3
+sustained high-pitched breathy cry	3
+sustained high-pitched muffled cry	3
+sustained high-pitched wailing cry	3
+trailing high-pitched breathy moan	3
+wavering high-pitched breathy moan	3
+high-pitched gasping and squeaking	2
+drawn-out creaky hesitation groan	3
+drawn-out creaky hesitation sound	3
+escalating into a piercing scream	3
+high-pitched breathy falsetto cry	3
+high-pitched breathy gasping moan	3
+high-pitched breathy sighing moan	3
+high-pitched breathy sighing tone	3
+high-pitched wavering breathy cry	3
+prolonged high-pitched nasal moan	3
+rapid staccato high-pitched cries	3
+short high-pitched breathy giggle	3
+short high-pitched breathy squeak	3
+short high-pitched vocalized gasp	3
+short nasal vocalization and gasp	3
+short strained high-pitched grunt	3
+sudden high-pitched startled gasp	3
+sustained high-pitched nasal moan	3
+trailing high-pitched breathy cry	3
+with a prolonged initial sibilant	3
+sudden high-pitched startled yelp	2
+deep breathy sigh and inhalation	3
+high-pitched panting and moaning	3
+high-pitched panting and sighing	3
+high-pitched sobbing and gasping	3
+high-pitched wavering nasal moan	3
+high-pitched whimper and panting	3
+panting and high-pitched moaning	3
+panting and high-pitched whimper	3
+rapid high-pitched breathy cries	3
+rapid high-pitched breathy gasps	3
+rapid high-pitched gasping cries	3
+rapid high-pitched panting cries	3
+sharp high-pitched startled gasp	3
+short high-pitched breathy gasps	3
+short high-pitched breathy sound	3
+short high-pitched panting gasps	3
+short high-pitched startled gasp	3
+soft nasal vocalization and gasp	3
+strained high-pitched nasal moan	3
+sudden high-pitched breathy gasp	3
+sudden high-pitched startled cry	3
+sudden high-pitched strained cry	3
+sustained high-pitched nasal hum	3
+wavering high-pitched nasal moan	3
+high-pitched gasping and moaning	2
+high-pitched gasping and panting	2
+high-pitched moaning and gasping	2
+high-pitched moaning and panting	2
+high-pitched panting and gasping	2
+rapid high-pitched panting gasps	2
+elongated with slight vocal fry	3
+high-pitched bark-like delivery	3
+high-pitched cat-like imitation	3
+high-pitched closed-mouth groan	3
+high-pitched closed-mouth grunt	3
+high-pitched crying and moaning	3
+high-pitched crying and panting	3
+high-pitched gasping and crying	3
+high-pitched gasps and whimpers	3
+high-pitched panting and crying	3
+high-pitched squeak and panting	3
+high-pitched squeak of surprise	3
+high-pitched whimpers and gasps	3
+long high-pitched wavering moan	3
+long wavering high-pitched moan	3
+loud sustained high-pitched cry	3
+sharp high-pitched breathy gasp	3
+sharp high-pitched gasping moan	3
+sharp sibilant intake of breath	3
+short high-pitched breathy moan	3
+short high-pitched breathy sigh	3
+strained nasal whimper and gasp	3
+high-pitched crying and gasping	2
+short high-pitched breathy gasp	2
+breathy gasp and nasal whimper	3
+breathy sigh and nasal whimper	3
+drawn-out high-pitched whimper	3
+elongated vowel with vocal fry	3
+heavily breathy with vocal fry	3
+high-pitched closed-mouth moan	3
+high-pitched cries and panting	3
+high-pitched gasps and squeaks	3
+high-pitched moans and panting	3
+high-pitched squeaks and gasps	3
+high-pitched squeal of delight	3
+high-pitched whimper and gasps	3
+long high-pitched wavering cry	3
+long wavering high-pitched cry	3
+loud high-pitched strained cry	3
+loud high-pitched wavering cry	3
+loud strained high-pitched cry	3
+loud wavering high-pitched cry	3
+nasal whimper and shaky inhale	3
+nasal whimper and sharp inhale	3
+panting and high-pitched gasps	3
+panting and high-pitched moans	3
+sharp inhale and nasal whimper	3
+short closed-mouth nasal sound	3
+short high-pitched vocal catch	3
+soft closed-mouth nasal murmur	3
+soft high-pitched breathy moan	3
+soft high-pitched breathy sigh	3
+strained nasal moans and gasps	3
+escalating into a high-pitched	2
+high-pitched gasps and panting	2
+long high-pitched breathy moan	2
+long high-pitched breathy sigh	2
+breathy murmur with vocal fry	3
+breathy sigh and nasal murmur	3
+drawling with heavy vocal fry	3
+drawn-out breathy voiced sigh	3
+drawn-out high-pitched squeal	3
+drawn-out wavering nasal moan	3
+gravelly with heavy vocal fry	3
+high-pitched moan and panting	3
+murmured with heavy vocal fry	3
+panting and high-pitched moan	3
+rising into a startled squeak	3
+rising into a strained squeak	3
+short high-pitched nasal moan	3
+soft closed-mouth nasal sound	3
+soft nasal chuckle and inhale	3
+soft nasal whimper and inhale	3
+strained nasal groan and gasp	3
+half-whispered with vocal fry	2
+high-pitched gasp and panting	2
+high-pitched gasp and whimper	2
+high-pitched whimper and gasp	2
+deep breathy sigh and inhale	3
+drawn-out breathy nasal moan	3
+high-pitched cries and moans	3
+high-pitched cry and panting	3
+high-pitched gasp and squeak	3
+high-pitched gasps and cries	3
+high-pitched giggle and gasp	3
+high-pitched squeal and gasp	3
+mumbled with heavy vocal fry	3
+nasal whimper and sharp gasp	3
+shaky gasp and nasal whimper	3
+short high-pitched nasal hum	3
+short nasal whimper and gasp	3
+soft high-pitched nasal moan	3
+soft nasal murmur and breath	3
+soft nasal murmur and inhale	3
+strained nasal moan and gasp	3
+sudden loud high-pitched cry	3
+trailing nasal moan and gasp	3
+voiced sigh and sharp inhale	3
+high-pitched cries and gasps	2
+high-pitched gasps and moans	2
+high-pitched moans and gasps	2
+high-pitched squeak and gasp	2
+sharp gasp and nasal whimper	2
+breathy sigh and nasal moan	3
+drawn-out breathy nasal hum	3
+drawn-out pouty nasal groan	3
+high-pitched moan and gasps	3
+hushed with heavy vocal fry	3
+nasal moan and sharp inhale	3
+sharp inhale and nasal moan	3
+short nasal moans and gasps	3
+soft closed-mouth nasal hum	3
+soft high-pitched nasal hum	3
+soft nasal moan and panting	3
+soft nasal whimper and gasp	3
+breathy gasp and nasal moan	2
+drawn-out high-pitched moan	2
+trailing off with vocal fry	2
+breathy gasp and nasal hum	3
+breathy moan and nasal hum	3
+breathy sigh and nasal hum	3
+gasp and high-pitched moan	3
+high-pitched and drawn-out	3
+high-pitched cat-like meow	3
+high-pitched cat-like tone	3
+high-pitched cry and gasps	3
+matter-of-fact boyish tone	3
+rising into a high-pitched	3
+short nasal groan and gasp	3
+short nasal grunt and gasp	3
+soft nasal moan and breath	3
+drawn-out high-pitched cry	2
+high-pitched gasp and moan	2
+high-pitched moan and gasp	2
+soft nasal moan and inhale	2
+high-pitched gasp and cry	3
+low-energy with vocal fry	3
+nasal moan and sharp gasp	3
+rising into a high squeak	3
+shaky gasp and nasal moan	3
+sharp gasp and nasal moan	3
+short gasp and nasal moan	3
+soft nasal hum and exhale	3
+soft nasal hum and giggle	3
+high-pitched cry and gasp	2
+short nasal moan and gasp	2
+soft drawn-out nasal moan	2
+soft nasal hum and breath	2
+soft nasal hum and inhale	2
+high-pitched cry of pain	3
+soft nasal moan and gasp	3
+drawn out with vocal fry	2
+soft drawn-out nasal hum	2
+drawn-out with vocal fry	1
+drawn-out cat-like meow	3
+drawn-out cat-like tone	3
+soft nasal hum and gasp	3
+soft nasal hum and sigh	3
+
+## 4語
+
+high-pitched strained vocalizations	3
+high-pitched trembling vocalization	3
+high-pitched breathy vocalizations	3
+high-pitched gasping vocalizations	3
+high-pitched panting vocalizations	3
+high-pitched squealing exclamation	3
+high-pitched squeezed vocalization	3
+high-pitched surprised exclamation	3
+high-pitched wavering vocalization	3
+higher-pitched conversational tone	3
+strained high-pitched vocalization	3
+theatrical elderly character voice	3
+wavering high-pitched vocalization	3
+high-pitched strained vocalization	2
+high-pitched squeaky vocalization	3
+high-pitched startled exclamation	3
+high-pitched wavering exclamation	3
+lower-pitched conversational tone	3
+slightly gravelly character voice	3
+tremulous elderly character voice	3
+wavering high-pitched exclamation	3
+high-pitched breathy vocalization	2
+breathy high-pitched exclamation	3
+gravelly elderly character voice	3
+high-pitched breathless giggling	3
+high-pitched breathless laughter	3
+high-pitched strained whimpering	3
+slightly rougher character voice	3
+squeaky high-pitched exclamation	3
+high-pitched breathy exclamation	2
+high-pitched squeaky exclamation	2
+closed-mouth nasal vocalization	3
+high-pitched breathy exhalation	3
+high-pitched breathy whimpering	3
+high-pitched mischievous giggle	3
+high-pitched nasal vocalization	3
+high-pitched rising exclamation	3
+high-pitched squeaking delivery	3
+high-pitched squeaky whimpering	3
+high-pitched squealing delivery	3
+higher-pitched questioning tone	3
+short high-pitched vocalization	3
+slightly boyish character voice	3
+slightly deeper character voice	3
+soft breathy nasal vocalization	3
+soft nasalized hesitation sound	3
+sudden high-pitched exclamation	3
+gravelly older character voice	3
+high-pitched breathless giggle	3
+high-pitched cackling laughter	3
+high-pitched squeaking whimper	3
+high-pitched squealing whimper	3
+high-pitched vocal exclamation	3
+high-pitched wavering falsetto	3
+high-pitched whimpering exhale	3
+high-pitched whimpering squeak	3
+higher-pitched childlike voice	3
+lower-pitched questioning tone	3
+sharp high-pitched exclamation	3
+slightly gruff character voice	3
+slightly husky character voice	3
+slightly nasal character voice	3
+slightly raspy character voice	3
+strained high-pitched delivery	3
+strained high-pitched falsetto	3
+sustained high-pitched whimper	3
+trembling high-pitched whimper	3
+wavering high-pitched delivery	3
+wavering high-pitched falsetto	3
+high-pitched trembling whimper	2
+slightly rough character voice	2
+higher-pitched character voice	1
+breathless high-pitched cries	3
+cheerful higher-pitched voice	3
+deeply moved and affectionate	3
+drawn-out sibilant inhalation	3
+high-pitched breathless cries	3
+high-pitched breathless laugh	3
+high-pitched breathy falsetto	3
+high-pitched breathy laughter	3
+high-pitched breathy whimpers	3
+high-pitched delighted squeal	3
+high-pitched flustered shriek	3
+high-pitched flustered squeak	3
+high-pitched flustered squeal	3
+high-pitched gasping delivery	3
+high-pitched gasping whimpers	3
+high-pitched moaning delivery	3
+high-pitched mocking laughter	3
+high-pitched nasal whimpering	3
+high-pitched sighing delivery	3
+high-pitched squeaky falsetto	3
+high-pitched squeaky surprise	3
+high-pitched squealing shriek	3
+high-pitched squeezed whimper	3
+high-pitched strained whimper	3
+high-pitched surprised squeak	3
+high-pitched theatrical laugh	3
+high-pitched trembling shriek	3
+high-pitched trembling squeak	3
+high-pitched trembling squeal	3
+high-pitched whimpering gasps	3
+high-pitched whimpering groan	3
+higher-pitched feminine voice	3
+higher-pitched youthful voice	3
+lower-pitched narrative voice	3
+prolonged high-pitched scream	3
+prolonged high-pitched squeal	3
+prolonged strained nasal moan	3
+prolonged wavering nasal moan	3
+raspy elderly character voice	3
+short exasperated nasal groan	3
+short exasperated nasal grunt	3
+slightly higher-pitched voice	3
+slightly rough character tone	3
+strained high-pitched whimper	3
+stuttering high-pitched cries	3
+sustained high-pitched scream	3
+sustained high-pitched shriek	3
+sustained high-pitched squeal	3
+sustained strained nasal moan	3
+trailing high-pitched whimper	3
+trembling high-pitched shriek	3
+trembling high-pitched squeal	3
+wavering high-pitched moaning	3
+wavering high-pitched whimper	3
+escalating high-pitched cries	2
+high-pitched breathy giggling	2
+high-pitched questioning tone	2
+high-pitched squeaky delivery	2
+high-pitched wavering whimper	2
+lower-pitched character voice	2
+sustained wavering nasal moan	2
+brief flustered nasal murmur	3
+brief nasal hesitation sound	3
+contemplative with vocal fry	3
+drawn-out nasal vocalization	3
+escalating into high-pitched	3
+high-pitched breathless gasp	3
+high-pitched breathy moaning	3
+high-pitched breathy sighing	3
+high-pitched childlike voice	3
+high-pitched falsetto shriek	3
+high-pitched falsetto squeak	3
+high-pitched falsetto squeal	3
+high-pitched gasping squeaks	3
+high-pitched panicked squeak	3
+high-pitched panicked squeal	3
+high-pitched questioning hum	3
+high-pitched squeaking cries	3
+high-pitched squeaking gasps	3
+high-pitched squealing laugh	3
+high-pitched squealing shout	3
+high-pitched squeezed squeak	3
+high-pitched startled scream	3
+high-pitched strained scream	3
+high-pitched strained shriek	3
+high-pitched trembling cries	3
+high-pitched trembling voice	3
+high-pitched vocalized gasps	3
+high-pitched wavering squeak	3
+high-pitched whimpering sigh	3
+high-pitched whimpering tone	3
+higher-pitched feminine tone	3
+low-pitched questioning tone	3
+lower-pitched narrator voice	3
+panicked high-pitched scream	3
+panicked high-pitched shriek	3
+piercing high-pitched scream	3
+piercing high-pitched shriek	3
+piercing high-pitched squeal	3
+playful baby-talk inflection	3
+short flustered nasal murmur	3
+short nasal hesitation sound	3
+slightly higher-pitched tone	3
+squeezed high-pitched squeak	3
+startled high-pitched shriek	3
+startled high-pitched squeak	3
+startled high-pitched squeal	3
+strained high-pitched crying	3
+strained high-pitched scream	3
+strained high-pitched shriek	3
+strained high-pitched squeak	3
+sustained high-pitched shout	3
+sustained muffled nasal moan	3
+sustained wavering nasal hum	3
+trembling high-pitched cries	3
+wavering high-pitched squeak	3
+high-pitched breathy panting	2
+high-pitched breathy whimper	2
+high-pitched character voice	2
+high-pitched crying delivery	2
+high-pitched gasping whimper	2
+high-pitched panicked scream	2
+high-pitched panicked shriek	2
+high-pitched squeaky whimper	2
+high-pitched startled shriek	2
+high-pitched startled squeak	2
+high-pitched startled squeal	2
+high-pitched strained squeak	2
+high-pitched strained squeal	2
+high-pitched wavering scream	2
+high-pitched wavering shriek	2
+high-pitched wavering squeal	2
+high-pitched whimpering gasp	2
+lower-pitched narrative tone	2
+slightly lower-pitched voice	2
+strained high-pitched squeal	2
+wavering high-pitched scream	2
+wavering high-pitched shriek	2
+wavering high-pitched squeal	2
+high-pitched whimpering moan	1
+affectionate baby-talk tone	3
+breathless high-pitched cry	3
+breathy high-pitched squeal	3
+brief exasperated nasal hum	3
+brief hesitant nasal murmur	3
+brief nasalized vocal onset	3
+drawn-out creaky hesitation	3
+earnest and deeply grateful	3
+escalating high-pitched cry	3
+faint hesitant nasal murmur	3
+frantic high-pitched shriek	3
+high-pitched and breathless	3
+high-pitched bark imitation	3
+high-pitched breathless cry	3
+high-pitched breathy exhale	3
+high-pitched breathy shriek	3
+high-pitched cackling laugh	3
+high-pitched comical shriek	3
+high-pitched crying whimper	3
+high-pitched distressed cry	3
+high-pitched excited squeal	3
+high-pitched feminine voice	3
+high-pitched gasping bursts	3
+high-pitched gasping squeak	3
+high-pitched manic cackling	3
+high-pitched mocking giggle	3
+high-pitched muffled squeak	3
+high-pitched playful giggle	3
+high-pitched playful squeak	3
+high-pitched playful squeal	3
+high-pitched raspy cackling	3
+high-pitched screaming wail	3
+high-pitched shocked shriek	3
+high-pitched shocked squeak	3
+high-pitched shocked squeal	3
+high-pitched squeaking moan	3
+high-pitched squeaky giggle	3
+high-pitched squeaky shriek	3
+high-pitched squealing gasp	3
+high-pitched squealing moan	3
+high-pitched squealing tone	3
+high-pitched staccato cries	3
+high-pitched staccato gasps	3
+high-pitched strained groan	3
+high-pitched strained voice	3
+high-pitched teasing giggle	3
+high-pitched trembling gasp	3
+high-pitched trembling sigh	3
+high-pitched trembling wail	3
+high-pitched vocalized sigh	3
+high-pitched wailing scream	3
+high-pitched wavering cries	3
+high-pitched wavering groan	3
+high-pitched wavering voice	3
+high-pitched wavering whine	3
+high-pitched whimpering sob	3
+higher-pitched boyish voice	3
+higher-pitched quoting tone	3
+higher-pitched teasing tone	3
+low-pitched character voice	3
+low-pitched masculine voice	3
+lower-pitched narrator tone	3
+polite higher-pitched voice	3
+prolonged high-pitched wail	3
+quiet breathy nasal chuckle	3
+quiet hesitant nasal murmur	3
+raspy older character voice	3
+repeated high-pitched gasps	3
+rough-edged character voice	3
+screaming with raspy strain	3
+short breathy nasal chuckle	3
+short exasperated nasal hum	3
+short flustered nasal grunt	3
+short flustered nasal sound	3
+short hesitant nasal murmur	3
+short nasalized vocal onset	3
+slightly lower boyish voice	3
+slightly lower-pitched tone	3
+soft unvoiced kissing sound	3
+staccato high-pitched cries	3
+strained high-pitched gasps	3
+strained high-pitched groan	3
+strained high-pitched grunt	3
+strained high-pitched moans	3
+sustained high-pitched wail	3
+trembling high-pitched moan	3
+trembling high-pitched wail	3
+wavering high-pitched groan	3
+wavering high-pitched whine	3
+breathy high-pitched squeak	2
+high-pitched breathy giggle	2
+high-pitched breathy squeak	2
+high-pitched breathy squeal	2
+high-pitched squeaking gasp	2
+high-pitched strained cries	2
+high-pitched trembling moan	2
+high-pitched vocalized gasp	2
+high-pitched whimpering cry	2
+prolonged high-pitched moan	2
+strained high-pitched cries	2
+sustained high-pitched moan	2
+wavering high-pitched cries	2
+breathy high-pitched cries	3
+brief nasal hesitation hum	3
+brief sibilant false start	3
+deeply moved and exhausted	3
+deeply moved and trembling	3
+drawn-out nasal hesitation	3
+escalating into a piercing	3
+faint high-pitched whimper	3
+frantic high-pitched cries	3
+heavily breathy and creaky	3
+heavily raspy and strained	3
+heavily strained and raspy	3
+high-pitched and flustered	3
+high-pitched and tremulous	3
+high-pitched breathy groan	3
+high-pitched breathy laugh	3
+high-pitched breathy moans	3
+high-pitched cartoon voice	3
+high-pitched choked squeak	3
+high-pitched gasping moans	3
+high-pitched mocking laugh	3
+high-pitched muffled groan	3
+high-pitched pained shriek	3
+high-pitched panicked wail	3
+high-pitched panting gasps	3
+high-pitched panting moans	3
+high-pitched panting sighs	3
+high-pitched rising squeak	3
+high-pitched rising squeal	3
+high-pitched screaming cry	3
+high-pitched shaky whimper	3
+high-pitched squeaking cry	3
+high-pitched squeaky gasps	3
+high-pitched startled gasp	3
+high-pitched strained gasp	3
+high-pitched sustained cry	3
+high-pitched trailing moan	3
+high-pitched vocalized cry	3
+high-pitched wavering wail	3
+higher-pitched and breathy	3
+low-pitched narrative tone	3
+lower-pitched boyish voice	3
+piercing high-pitched wail	3
+rapid high-pitched gasping	3
+short startled nasal grunt	3
+short strained nasal grunt	3
+shouting with raspy strain	3
+soft nasalized vocal onset	3
+soft questioning nasal hum	3
+startled high-pitched gasp	3
+startled high-pitched yelp	3
+strained high-pitched gasp	3
+strained high-pitched wail	3
+sudden high-pitched scream	3
+sudden high-pitched shriek	3
+sudden high-pitched squeak	3
+sudden high-pitched squeal	3
+trailing high-pitched gasp	3
+voiced panting and gasping	3
+high-pitched and trembling	2
+high-pitched breathy cries	2
+high-pitched breathy gasps	2
+high-pitched nasal whimper	2
+high-pitched panting cries	2
+high-pitched squeaky voice	2
+high-pitched squealing cry	2
+high-pitched startled yelp	2
+high-pitched strained moan	2
+high-pitched trembling cry	2
+prolonged high-pitched cry	2
+rapid high-pitched panting	2
+short high-pitched whimper	2
+slightly lower boyish tone	2
+soft breathy nasal chuckle	2
+soft hesitant nasal murmur	2
+strained high-pitched moan	2
+trailing high-pitched moan	2
+trembling high-pitched cry	2
+wavering high-pitched moan	2
+wavering high-pitched wail	2
+high-pitched gasping cries	1
+high-pitched wavering moan	1
+sustained high-pitched cry	1
+breathy high-pitched gasp	3
+breathy high-pitched moan	3
+breathy high-pitched yelp	3
+breathy voiced kiss sound	3
+brief flustered nasal hum	3
+brief reluctant nasal hum	3
+closed-mouth nasal murmur	3
+creaky closed-mouth groan	3
+cute voiced kissing sound	3
+deeply moved and relieved	3
+heavily breathy and raspy	3
+heavily raspy and breathy	3
+high-pitched and animated	3
+high-pitched and pleading	3
+high-pitched calling tone	3
+high-pitched falsetto cry	3
+high-pitched muffled moan	3
+high-pitched nasal squeak	3
+high-pitched panicked cry	3
+high-pitched sighing moan	3
+high-pitched sighing tone	3
+high-pitched sobbing gasp	3
+high-pitched squeaky moan	3
+high-pitched squeezed cry	3
+high-pitched startled cry	3
+high-pitched trailing cry	3
+light high-pitched giggle	3
+lower-pitched boyish tone	3
+nasal whimper and panting	3
+panting and nasal whimper	3
+piercing high-pitched cry	3
+quiet sleepy nasal murmur	3
+sharp high-pitched shriek	3
+sharp high-pitched squeal	3
+short breathy nasal scoff	3
+short flustered nasal hum	3
+short high-pitched squeak	3
+soft breathy nasal exhale	3
+soft breathy nasal giggle	3
+soft breathy nasal murmur	3
+soft high-pitched whimper	3
+soft trembling nasal moan	3
+squeaky high-pitched yelp	3
+trailing high-pitched cry	3
+high-pitched and strained	2
+high-pitched and wavering	2
+high-pitched breathy yelp	2
+high-pitched gasping moan	2
+high-pitched squeaky gasp	2
+high-pitched squeaky tone	2
+high-pitched squeaky yelp	2
+high-pitched vocal bursts	2
+sharp high-pitched squeak	2
+short high-pitched giggle	2
+high-pitched breathy gasp	1
+high-pitched breathy moan	1
+high-pitched breathy sigh	1
+high-pitched strained cry	1
+high-pitched wavering cry	1
+strained high-pitched cry	1
+wavering high-pitched cry	1
+breathy and deeply moved	3
+breathy high-pitched cry	3
+brief hesitant nasal hum	3
+brief nasal thinking hum	3
+closed-mouth nasal groan	3
+closed-mouth nasal grunt	3
+closed-mouth nasal sound	3
+deep inhalation and long	3
+deeply moved and tearful	3
+drawn-out gravelly groan	3
+drawn-out guttural groan	3
+earnest and deeply moved	3
+frantic high-pitched cry	3
+high-pitched airy giggle	3
+high-pitched and gasping	3
+high-pitched and panting	3
+high-pitched and squeaky	3
+high-pitched calling out	3
+high-pitched crying gasp	3
+high-pitched crying moan	3
+high-pitched crying wail	3
+high-pitched cute squeak	3
+high-pitched cutesy tone	3
+high-pitched gasping sob	3
+high-pitched muffled cry	3
+high-pitched nasal groan	3
+high-pitched nasal grunt	3
+high-pitched nasal whine	3
+high-pitched rising tone	3
+high-pitched tearful cry	3
+high-pitched vocal burst	3
+high-pitched vocal catch	3
+high-pitched vocal cries	3
+long breathy voiced sigh	3
+long wavering nasal moan	3
+loud high-pitched scream	3
+rapid high-pitched cries	3
+rising high-pitched moan	3
+sharp high-pitched cries	3
+sharp high-pitched gasps	3
+sighing with deep relief	3
+soft breathy nasal sound	3
+soft high-pitched giggle	3
+soft lingering nasal hum	3
+soft reluctant nasal hum	3
+soft sleepy nasal murmur	3
+soft strained nasal moan	3
+tiny high-pitched squeak	3
+wet gurgling and choking	3
+elongated with vocal fry	2
+high-pitched and breathy	2
+high-pitched gasping cry	2
+high-pitched squeaky cry	2
+high-pitched wailing cry	2
+rapid high-pitched gasps	2
+short high-pitched gasps	2
+soft breathy voiced sigh	2
+soft wavering nasal moan	2
+sudden high-pitched gasp	2
+sudden high-pitched yelp	2
+high-pitched breathy cry	1
+high-pitched crying tone	1
+choked high-pitched cry	3
+closed-mouth nasal hums	3
+closed-mouth nasal moan	3
+coddling baby-talk tone	3
+deeply moved and tender	3
+drawling with vocal fry	3
+faint high-pitched gasp	3
+gravelly with vocal fry	3
+groaning with vocal fry	3
+guttural scream of pain	3
+high-pitched battle cry	3
+high-pitched choked cry	3
+high-pitched pained cry	3
+high-pitched shaky gasp	3
+high-pitched shaky moan	3
+long wavering nasal hum	3
+loud high-pitched cries	3
+low breathy voiced sigh	3
+nasal closed-mouth moan	3
+quick high-pitched gasp	3
+rising high-pitched cry	3
+shaky high-pitched gasp	3
+sharp high-pitched moan	3
+short tense nasal grunt	3
+soft breathy nasal moan	3
+soft breathy nasal sigh	3
+soft strained nasal hum	3
+soft trailing nasal hum	3
+soft wavering nasal hum	3
+trailing into vocal fry	3
+voiced gasp and panting	3
+drawn-out nasal whimper	2
+high-pitched crying out	2
+high-pitched nasal moan	2
+murmured with vocal fry	2
+sharp high-pitched yelp	2
+short high-pitched gasp	2
+short high-pitched moan	2
+soft hesitant nasal hum	2
+sudden high-pitched cry	2
+sharp high-pitched gasp	1
+breathy baby-talk tone	3
+closed-mouth nasal hum	3
+drawn-out creaky groan	3
+drawn-out nasal murmur	3
+gasp and nasal whimper	3
+guttural groan of pain	3
+guttural grunt of pain	3
+high-pitched nasal cry	3
+high-pitched nasal hum	3
+high-pitched sing-song	3
+long high-pitched moan	3
+loud high-pitched moan	3
+mumbled with vocal fry	3
+nasal moan and panting	3
+playful baby-talk tone	3
+short high-pitched cry	3
+short soft nasal grunt	3
+sighing with vocal fry	3
+slurred with vocal fry	3
+soft high-pitched gasp	3
+soft high-pitched moan	3
+soft high-pitched sigh	3
+subdued with vocal fry	3
+teasing baby-talk tone	3
+voiced sigh and inhale	3
+breathy with vocal fry	2
+high-pitched vocal cry	2
+nasal whimper and gasp	2
+sharp high-pitched cry	2
+soft breathy nasal hum	2
+brief pouty nasal hum	3
+brief tense nasal hum	3
+casual with vocal fry	3
+cutesy baby-talk tone	3
+doting baby-talk tone	3
+drawn-out nasal onset	3
+drawn-out nasal whine	3
+drawn-out raspy groan	3
+drawn-out voiced sigh	3
+high-pitched and airy	3
+raspy scream of agony	3
+short pouty nasal hum	3
+short tense nasal hum	3
+soft high-pitched hum	3
+soft sleepy nasal hum	3
+two soft nasal sniffs	3
+cooing baby-talk tone	2
+drawn-out nasal groan	2
+loud high-pitched cry	2
+brief soft nasal hum	3
+cutesy cat-like tone	3
+drawn-out creaky hum	3
+guttural cry of pain	3
+short soft nasal hum	3
+soft pouty nasal hum	3
+soft weary nasal hum	3
+voiced sigh and gasp	3
+drawn-out nasal moan	2
+with heavy vocal fry	2
+gasp and nasal moan	3
+drawn-out nasal hum	2
+nasal moan and gasp	2
+cute cat-like meow	3
+cute cat-like tone	3
+in a lower-pitched	3
+
+## 3語
+
+strained guttural exclamation	3
+strained nasal vocalizations	3
+breathy nasal vocalizations	3
+muffled nasal vocalizations	3
+strained nasal vocalization	3
+breathy nasal vocalization	3
+brief nasalized hesitation	3
+gravelly storytelling tone	3
+higher-pitched exclamation	3
+muffled nasal vocalization	3
+short nasalized hesitation	3
+slight sibilant hesitation	3
+high-pitched vocalizations	2
+brief sibilant hesitation	3
+higher-pitched inflection	3
+rough and confrontational	3
+soft nasalized hesitation	3
+strained nasal whimpering	3
+high-pitched vocalization	2
+sharp sibilant inhalation	2
+cheerful childlike voice	3
+gravelly theatrical tone	3
+guttural character voice	3
+high-pitched realization	3
+piercing panicked scream	3
+prolonged guttural groan	3
+raspy breathy exhalation	3
+raspy sighing exhalation	3
+resonant character voice	3
+rough sighing exhalation	3
+youthful character voice	3
+audible nasal inhalation	2
+gravelly character voice	2
+rough breathy exhalation	2
+short nasal vocalization	2
+high-pitched exclamation	1
+boyish questioning tone	3
+creaky hesitation sound	3
+curious childlike voice	3
+elderly character voice	3
+exasperated boyish tone	3
+exasperated nasal groan	3
+gravelly narrative tone	3
+high-pitched excitement	3
+high-pitched stammering	3
+innocent childlike tone	3
+prolonged nasal whimper	3
+raspy storytelling tone	3
+resonant narrative tone	3
+rougher character voice	3
+slight nasal hesitation	3
+squeaky character voice	3
+strained nasal whimpers	3
+sustained nasal whimper	3
+trembling nasal whimper	3
+deep breathy inhalation	2
+high-pitched vocalizing	2
+high-pitched whimpering	2
+lower-pitched narration	2
+soft nasal vocalization	2
+strained guttural groan	2
+strained guttural grunt	2
+slightly higher-pitched	1
+affectionate baby-talk	3
+audible nasal sniffing	3
+boyish character voice	3
+clearer narrative tone	3
+deep contemplative hum	3
+deeper character voice	3
+exasperated nasal sigh	3
+flustered nasal murmur	3
+frustrated nasal groan	3
+frustrated nasal grunt	3
+guttural gagging sound	3
+heavily aspirated sigh	3
+high-pitched disbelief	3
+higher-pitched mimicry	3
+playfully high-pitched	3
+quick nasal inhalation	3
+reassuring boyish tone	3
+sharp raspy inhalation	3
+short gruff exhalation	3
+short nasal hesitation	3
+short rough exhalation	3
+strained nasal moaning	3
+wavering falsetto moan	3
+wavering falsetto wail	3
+wavering high falsetto	3
+wavering nasal whimper	3
+brief nasal hesitation	2
+dismissive nasal scoff	2
+high-pitched screaming	2
+high-pitched shrieking	2
+high-pitched squeaking	2
+high-pitched squealing	2
+sharp nasal inhalation	2
+slightly lower-pitched	2
+strained nasal whimper	2
+trailing nasal whimper	2
+unvoiced kissing sound	2
+abrupt glottal cutoff	3
+breathy nasal whimper	3
+choked guttural groan	3
+choked guttural grunt	3
+choked guttural sound	3
+dismissive nasal huff	3
+eager childlike voice	3
+exasperated nasal hum	3
+flustered nasal groan	3
+flustered nasal grunt	3
+flustered nasal sound	3
+flustered nasal whine	3
+guttural impact grunt	3
+high-pitched cheering	3
+high-pitched falsetto	3
+high-pitched groaning	3
+high-pitched laughing	3
+high-pitched outburst	3
+high-pitched pleading	3
+high-pitched staccato	3
+high-pitched whimpers	3
+higher feminine voice	3
+husky character voice	3
+long raspy exhalation	3
+low-pitched narration	3
+muffled nasal moaning	3
+muffled nasal whimper	3
+nasal character voice	3
+nasal whimpering moan	3
+nasal whimpering tone	3
+piercing falsetto cry	3
+playful nasal chuckle	3
+questioning nasal hum	3
+raspy breathy chuckle	3
+raspy theatrical tone	3
+reluctant nasal groan	3
+rough breathy chuckle	3
+rough breathy release	3
+rough guttural exhale	3
+sharp sibilant inhale	3
+slightly higher voice	3
+soft nasal exhalation	3
+soft nasal hesitation	3
+soft nasal inhalation	3
+soft nasalized murmur	3
+soft raspy exhalation	3
+soft raspy inhalation	3
+strained and gravelly	3
+strained falsetto cry	3
+strained nasal groans	3
+strained nasal grunts	3
+strained nasal murmur	3
+sustained nasal groan	3
+trembling voiced sigh	3
+wavering falsetto cry	3
+wet gurgling delivery	3
+breathy nasal chuckle	2
+deep shaky inhalation	2
+gruff character voice	2
+hesitant nasal murmur	2
+high-pitched cackling	2
+high-pitched giggling	2
+high-pitched laughter	2
+high-pitched shouting	2
+raspy character voice	2
+rough character voice	2
+slightly higher pitch	1
+aged character voice	3
+amused nasal chuckle	3
+baby-talk inflection	3
+breathy falsetto cry	3
+breathy nasal exhale	3
+breathy nasal giggle	3
+breathy nasal murmur	3
+brief guttural grunt	3
+choked glottal catch	3
+choked glottal sound	3
+deep character voice	3
+earnest boyish voice	3
+elongated nasal moan	3
+hesitant nasal groan	3
+hesitant nasal sound	3
+high-pitched calling	3
+high-pitched protest	3
+high-pitched sighing	3
+high-pitched squeaks	3
+high-pitched stammer	3
+high-pitched wailing	3
+high-pitched whining	3
+high-pitched yelping	3
+higher feminine tone	3
+muffled nasal groans	3
+muffled nasal grunts	3
+rapid voiced panting	3
+raspy breathy exhale	3
+raspy cackling laugh	3
+raspy sighing exhale	3
+rough and theatrical	3
+rough breath release	3
+rough breathy exhale	3
+rough sighing exhale	3
+sharp aspirated gasp	3
+sharp guttural grunt	3
+short nasal whimpers	3
+slight glottal catch	3
+slightly boyish tone	3
+slightly more voiced	3
+slow deep inhalation	3
+soft nasalized groan	3
+squeaky rising pitch	3
+strained nasal moans	3
+strained nasal sound	3
+strained raspy groan	3
+tense guttural grunt	3
+trembling nasal moan	3
+voiced kissing sound	3
+voiced panting sighs	3
+wavering nasal groan	3
+audible nasal inhale	2
+high-pitched gasping	2
+high-pitched moaning	2
+high-pitched panting	2
+higher-pitched voice	2
+prolonged nasal moan	2
+short guttural grunt	2
+strained nasal groan	2
+strained nasal grunt	2
+sustained nasal moan	2
+high-pitched whimper	1
+abrupt glottal stop	3
+audible nasal sniff	3
+breathy nasal groan	3
+breathy nasal sound	3
+breathy voiced gasp	3
+brief nasal snicker	3
+brief nasal whimper	3
+brief nasalized hum	3
+casual boyish voice	3
+choked and guttural	3
+choked glottal stop	3
+clipped nasal sound	3
+creaky half-whisper	3
+creaky sighing tone	3
+creaky thinking hum	3
+curious boyish tone	3
+deep breathy inhale	3
+deep guttural groan	3
+deep guttural growl	3
+deep narrative tone	3
+deep sighing breath	3
+ear-piercing scream	3
+earnest boyish tone	3
+elongated nasal hum	3
+faint nasal chuckle	3
+faint nasal whimper	3
+flustered nasal hum	3
+guttural battle cry	3
+haughty nasal scoff	3
+high-pitched effort	3
+high-pitched sneeze	3
+higher-pitched tone	3
+light nasal chuckle	3
+lingering nasal hum	3
+low masculine voice	3
+muffled nasal grunt	3
+muffled nasal moans	3
+muffled nasal sound	3
+prolonged nasal hum	3
+quiet nasal snicker	3
+quiet nasal whimper	3
+raspy stage whisper	3
+reluctant nasal hum	3
+rough growling tone	3
+sharp glottal catch	3
+short nasal chuckle	3
+short nasalized hum	3
+short raspy chuckle	3
+sleepy nasal murmur	3
+slightly gruff tone	3
+slightly rough tone	3
+soft nasal whimpers	3
+soft nasalized moan	3
+soft nasalized sigh	3
+squeaky and breathy	3
+strained high pitch	3
+strained nasal hums	3
+sustained nasal hum	3
+tense glottal catch	3
+tight glottal catch	3
+unvoiced kiss sound	3
+voiced breathy gasp	3
+voiced breathy sigh	3
+wavering high pitch	3
+breathy nasal scoff	2
+breathy voiced sigh	2
+brief glottal catch	2
+brief nasal chuckle	2
+high-pitched crying	2
+high-pitched giggle	2
+high-pitched scream	2
+hushed and gravelly	2
+lower-pitched voice	2
+muffled nasal groan	2
+quiet nasal chuckle	2
+short nasal whimper	2
+trailing nasal moan	2
+wavering nasal moan	2
+high-pitched shriek	1
+high-pitched squeak	1
+high-pitched squeal	1
+strained nasal moan	1
+breathy and creaky	3
+breathy nasal huff	3
+breathy nasal sigh	3
+brief glottal hold	3
+brief glottal stop	3
+brief gruff exhale	3
+brief nasal exhale	3
+brief nasal giggle	3
+casual boyish tone	3
+deep guttural roar	3
+drawn-out sibilant	3
+gentle voiced sigh	3
+gruff warning tone	3
+haughty nasal huff	3
+heavy raspy exhale	3
+high-pitched cheer	3
+high-pitched grunt	3
+high-pitched laugh	3
+high-pitched moans	3
+high-pitched panic	3
+high-pitched voice	3
+high-pitched whine	3
+high-pitched yelps	3
+low gravelly groan	3
+low gravelly growl	3
+low guttural groan	3
+low guttural growl	3
+low guttural grunt	3
+lower boyish voice	3
+lower-pitched tone	3
+muffled nasal hums	3
+quiet nasal exhale	3
+quiet nasal giggle	3
+quiet nasal inhale	3
+raspy and strained	3
+raspy elderly tone	3
+raspy half-whisper	3
+sharp glottal stop	3
+sharp nasal exhale	3
+sharp raspy inhale	3
+sharp squeaky gasp	3
+short nasal exhale	3
+short nasal giggle	3
+short nasal murmur	3
+short raspy exhale	3
+short rough exhale	3
+sleepy nasal groan	3
+smug nasal chuckle	3
+soft nasalized hum	3
+squeaky high pitch	3
+strained and raspy	3
+strained nasal cry	3
+trailing nasal hum	3
+wavering nasal hum	3
+breathy nasal moan	2
+brief nasal murmur	2
+faint nasal murmur	2
+hesitant nasal hum	2
+high-pitched gasps	2
+high-pitched groan	2
+high-pitched shout	2
+muffled nasal moan	2
+quick nasal inhale	2
+quiet nasal murmur	2
+sharp nasal inhale	2
+short gruff exhale	2
+strained nasal hum	2
+high-pitched cries	1
+soft nasal chuckle	1
+soft nasal whimper	1
+breathy and raspy	3
+breathy baby-talk	3
+brief nasal groan	3
+brief nasal grunt	3
+brief nasal scoff	3
+brief nasal whine	3
+coy nasal chuckle	3
+deep and gravelly	3
+deep breathy gasp	3
+deep shaky breath	3
+high-pitched call	3
+high-pitched sigh	3
+high-pitched wail	3
+long raspy exhale	3
+low gravelly tone	3
+low growling tone	3
+low-pitched voice	3
+muffled nasal hum	3
+playful baby-talk	3
+playful nasal hum	3
+quiet nasal grunt	3
+quiet nasal scoff	3
+raspy and breathy	3
+returning to deep	3
+rising nasal moan	3
+shaky voiced gasp	3
+shaky voiced sigh	3
+sharp nasal grunt	3
+sharp nasal scoff	3
+short nasal groan	3
+short nasal moans	3
+short nasal scoff	3
+short nasal sound	3
+short nasal whine	3
+short voiced gasp	3
+soft nasal inhale	3
+soft raspy exhale	3
+tense nasal groan	3
+tense nasal grunt	3
+tight nasal grunt	3
+very high-pitched	3
+weary nasal groan	3
+whiny nasal groan	3
+breathy nasal hum	2
+deep breathy sigh	2
+deep shaky inhale	2
+lower boyish tone	2
+sharp voiced gasp	2
+short nasal grunt	2
+soft nasal exhale	2
+weary voiced sigh	2
+high-pitched gasp	1
+high-pitched moan	1
+high-pitched yelp	1
+soft nasal giggle	1
+soft nasal murmur	1
+brief nasal moan	3
+creaky vocal fry	3
+cutesy baby-talk	3
+doting baby-talk	3
+faint nasal moan	3
+heavy raspy sigh	3
+high-pitched sob	3
+long raspy groan	3
+low creaky groan	3
+low gravelly hum	3
+quick nasal gasp	3
+quiet nasal moan	3
+quiet nasal sigh	3
+raspy battle cry	3
+rising nasal hum	3
+sharp nasal gasp	3
+sharp nasal huff	3
+sharp raspy gasp	3
+short nasal gasp	3
+short nasal huff	3
+sleepy nasal hum	3
+smug nasal scoff	3
+soft nasal moans	3
+soft nasal scoff	3
+soft nasal sound	3
+soft nasal whine	3
+soft voiced gasp	3
+soft voiced pant	3
+tense nasal moan	3
+cooing baby-talk	2
+hushed and raspy	2
+low and gravelly	2
+short nasal moan	2
+soft nasal groan	2
+soft nasal grunt	2
+soft voiced sigh	2
+high-pitched cry	1
+child-like tone	3
+deep shaky sigh	3
+drawn-out growl	3
+long raspy sigh	3
+low raspy groan	3
+pouty nasal hum	3
+soft nasal hums	3
+tense nasal hum	3
+weary nasal hum	3
+brief nasal hum	2
+deep shaky gasp	2
+faint nasal hum	2
+quiet nasal hum	2
+short nasal hum	2
+soft nasal sigh	2
+soft nasal moan	1
+baby-talk tone	3
+low and creaky	3
+low creaky hum	3
+smug nasal hum	3
+soft nasal hum	1
+with vocal fry	1
+cat-like tone	3
+low and gruff	3
+low and husky	3
+low and raspy	3
+low nasal hum	3
+in a deeper	3
+
+## 2語
+
+confrontational growl	3
+gravelly storytelling	3
+guttural vocalization	3
+squeaky vocalizations	3
+gravelly exclamation	3
+gravelly realization	3
+gruffly affectionate	3
+guttural exclamation	3
+breathless falsetto	3
+gravelly excitement	3
+gruffly exasperated	3
+nasal vocalizations	3
+sibilant inhalation	3
+squeaky exclamation	2
+constricted squeak	3
+creaky realization	3
+gravelly disbelief	3
+gravelly intensity	3
+gruffly reassuring	3
+guttural screaming	3
+nasal vocalization	3
+prolonged sibilant	3
+resonant narration	3
+squeaky stammering	3
+squeaky whimpering	3
+trembling falsetto	3
+contemptuous growl	2
+gravelly narration	2
+breathless squeak	3
+creaky hesitation	3
+deeply apologetic	3
+gravelly laughter	3
+gruffly impressed	3
+gurgling delivery	3
+guttural coughing	3
+guttural exertion	3
+guttural groaning	3
+guttural grunting	3
+guttural retching	3
+heavily nasalized	3
+incredulous growl	3
+slightly gravelly	3
+strained falsetto	3
+gravelly shouting	2
+guttural shouting	2
+heavily aspirated	2
+wavering falsetto	2
+aggressive growl	3
+breathy falsetto	3
+character-voiced	3
+commanding growl	3
+flustered squeak	3
+frustrated growl	3
+guttural gagging	3
+nasal vocalizing	3
+robotic monotone	3
+slightly clearer	3
+slightly rougher	3
+squeaky delivery	3
+squeaky falsetto	3
+strained squeaks	3
+theatrical growl	3
+trembling squeak	3
+deeply satisfied	2
+nasal whimpering	2
+raspy exhalation	2
+raspy inhalation	2
+rough exhalation	2
+childlike voice	3
+gravelly murmur	3
+gravelly mutter	3
+gravelly strain	3
+gravely serious	3
+guttural exhale	3
+guttural groans	3
+guttural grunts	3
+guttural strain	3
+indignant growl	3
+irritated growl	3
+masculine voice	3
+nasalized groan	3
+panicked squeak	3
+piercing squeal	3
+playfully crisp	3
+playfully gruff	3
+playfully rough	3
+raspy narration	3
+raspy screaming	3
+sibilant inhale	3
+slightly creaky	3
+slightly deeper	3
+slightly voiced	3
+squeaky stammer	3
+squeaky whimper	3
+startled squeak	3
+strained squeak	3
+wavering squeak	3
+deep inhalation	2
+deeply grateful	2
+deeply relieved	2
+guttural scream	2
+piercing scream	2
+piercing shriek	2
+arrogant growl	3
+deep narration	3
+deeply relaxed	3
+deeply touched	3
+feminine voice	3
+gravelly drawl	3
+gravelly groan	3
+gravelly laugh	3
+gravelly voice	3
+growling shout	3
+gruff scolding	3
+gruff shouting	3
+gruffly amused	3
+gruffly caring	3
+guttural cries	3
+guttural laugh	3
+heavily creaky	3
+lightly voiced	3
+nasal groaning	3
+nasalized moan	3
+raspy cackling	3
+raspy laughter	3
+rough shouting	3
+seething growl	3
+slightly husky	3
+slightly nasal	3
+slightly raspy	3
+slightly rough	3
+sneering growl	3
+squeaky giggle	3
+taunting growl	3
+breathy squeak	2
+childlike tone	2
+gravelly growl	2
+gravelly shout	2
+guttural groan	2
+guttural growl	2
+guttural grunt	2
+guttural shout	2
+menacing growl	2
+raspy shouting	2
+slightly gruff	2
+strained growl	2
+voiced panting	2
+higher-pitched	1
+breathy growl	3
+choked squeak	3
+creaky murmur	3
+furious growl	3
+gently voiced	3
+glottal catch	3
+gravelly roar	3
+guttural gasp	3
+guttural roar	3
+guttural tone	3
+heavily raspy	3
+lighter voice	3
+mocking growl	3
+nasal chuckle	3
+nasal moaning	3
+piercing wail	3
+raspy panting	3
+shrill scream	3
+softly voiced	3
+squeaky cries	3
+squeaky gasps	3
+youthful tone	3
+growling tone	2
+nasal whimper	2
+raspy chuckle	2
+gravelly tone	1
+lower-pitched	1
+boyish voice	3
+creaky voice	3
+gritty growl	3
+gruff exhale	3
+guttural cry	3
+higher voice	3
+hushed growl	3
+nasal giggle	3
+nasal murmur	3
+raspy breath	3
+raspy inhale	3
+raspy murmur	3
+raspy strain	3
+rougher tone	3
+sharp squeak	3
+squeaky yelp	3
+voiced gasps	3
+wet gurgling	3
+creaky groan	2
+deeper voice	2
+higher pitch	2
+piercing cry	2
+raspy exhale	2
+raspy scream	2
+robotic tone	2
+rough exhale	2
+squeaky gasp	2
+deeply moved	1
+high-pitched	1
+creaky tone	3
+deep breath	3
+deeper tone	3
+gruff growl	3
+gruff shout	3
+gruff voice	3
+more voiced	3
+nasal grunt	3
+nasal moans	3
+nasal scoff	3
+nasal whine	3
+raspy drawl	3
+raspy growl	3
+raspy laugh	3
+raspy voice	3
+rough growl	3
+rough shout	3
+rough-edged	3
+squeak-like	3
+squeaky cry	3
+tense growl	3
+voiced moan	3
+boyish tone	2
+deep inhale	2
+nasal groan	2
+raspy groan	2
+raspy shout	2
+voiced gasp	2
+voiced sigh	2
+low-pitched	1
+child-like	3
+creaky hum	3
+deep voice	3
+high pitch	3
+husky tone	3
+mock-gruff	3
+nasal hums	3
+nasal tone	3
+raspy gasp	3
+raspy roar	3
+raspy sigh	3
+rough sigh	3
+rough tone	3
+gruff tone	2
+raspy tone	2
+nasal moan	1
+aged tone	3
+deep gasp	3
+deep tone	3
+low pitch	3
+nasal cry	3
+vocal fry	3
+low growl	2
+nasal hum	2
+
+## 1語
+
+glottalized	3
+aspirated	3
+congested	3
+childlike	2
+nasalized	2
+deepened	3
+gurgling	3
+sibilant	3
+unvoiced	3
+youthful	3
+resonant	2
+gravelly	1
+growling	1
+guttural	1
+piercing	1
+glottal	3
+gruffer	3
+plosive	3
+robotic	3
+rougher	3
+throaty	3
+clearer	2
+growled	2
+squeaky	1
+hoarse	3
+voiced	3
+boyish	2
+deeper	2
+shrill	2
+creaky	1
+crisp	2
+nasal	2
+rough	2
+gruff	1
+husky	1
+raspy	1
+aged	3
+deep	1

@@ -1,0 +1,1103 @@
+# 考える・迷う・問いかける・ためらう（1079語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+drawn-out questioning hum with rising pitch	3
+
+## 6語
+
+audible breath and brief vocalized hesitation	3
+drawn-out with rising questioning intonation	3
+breathy sigh and soft hesitant vocalization	3
+soft breathy sigh and hesitant vocalization	3
+breathy sigh and soft vocalized hesitation	3
+soft inhale and brief vocalized hesitation	3
+shaky gasp and brief vocalized hesitation	3
+soft questioning hum and breathy exhale	3
+soft questioning hum with rising pitch	3
+breathy sigh and soft hesitant murmur	3
+questioning with a sharp rising pitch	3
+soft breathy sigh and hesitant murmur	3
+soft hesitant murmur and quick breath	3
+confused with a sharp rising pitch	3
+soft breathy sigh and hesitant hum	3
+soft hesitant hum and breathy sigh	3
+
+## 5語
+
+deliberately segmented syllable by syllable	3
+deliberate syllable-by-syllable delivery	3
+slightly higher-pitched questioning tone	3
+slightly lower-pitched questioning tone	3
+soft breathy vocalization of hesitation	3
+soft hesitant closed-mouth vocalization	3
+breathy gasp and hesitant vocalization	3
+breathy sigh and hesitant vocalization	3
+breathy gasp and vocalized hesitation	3
+breathy sigh and vocalized hesitation	3
+soft breath and hesitant vocalization	3
+soft hesitant vocalization and breath	3
+soft vocalized hesitation and inhale	3
+drawn-out breathy contemplative hum	3
+long drawn-out vocalized hesitation	3
+short gasp and vocalized hesitation	3
+drawn-out breathy hesitation sound	3
+low contemplative closed-mouth hum	3
+questioning tone with rising pitch	3
+drawn-out creaky hesitation groan	3
+drawn-out creaky hesitation sound	3
+questioning hum with rising pitch	3
+soft hesitant closed-mouth murmur	3
+breathy sigh and hesitant murmur	3
+drawn-out rising questioning hum	3
+long drawn-out contemplative hum	3
+questioning with a breathy onset	3
+soft drawn-out contemplative hum	3
+quiet hesitant intake of breath	3
+soft drawn-out hesitation sound	3
+soft hesitant murmur and breath	3
+soft hesitant closed-mouth hum	3
+soft hesitant intake of breath	3
+breathy sigh and hesitant hum	3
+soft hesitant hum and breath	3
+long drawn-out thinking hum	3
+soft drawn-out thinking hum	2
+low drawn-out thinking hum	3
+
+## 4語
+
+short surprised questioning vocalization	3
+deliberately enunciating each syllable	3
+slightly hesitant conversational tone	3
+soft breathy questioning vocalization	2
+drawn-out contemplative vocalization	3
+short flustered vocalized hesitation	3
+deliberate throat-clearing delivery	3
+prolonged breathy contemplative hum	3
+short breathy hesitant vocalization	3
+cheerful and playfully inquisitive	3
+gently inquisitive character voice	3
+mildly surprised and contemplative	3
+short breathy vocalized hesitation	3
+short nervous vocalized hesitation	3
+soft breathy hesitant vocalization	3
+soft hesitant breathy vocalization	3
+with rising questioning intonation	3
+curious and playfully inquisitive	3
+curious and playfully speculative	3
+curious and slightly apprehensive	3
+deliberately syllable by syllable	3
+mildly surprised questioning tone	3
+slightly breathy questioning tone	3
+slightly hesitant character voice	3
+soft breathy vocalized hesitation	2
+curious and playfully suspicious	3
+deliberate throat-clearing sound	3
+fondly reflective narrative tone	3
+gently reflective narrative tone	3
+mildly bewildered narrative tone	3
+mildly surprised and questioning	3
+short shaky vocalized hesitation	3
+short tense vocalized hesitation	3
+curious and playfully concerned	3
+curious and playfully expectant	3
+curious and playfully skeptical	3
+curious and playfully surprised	3
+curious and slightly bewildered	3
+deliberate syllable-by-syllable	3
+deliberate throat-clearing tone	3
+drawn-out hesitant vocalization	3
+drawn-out thinking vocalization	3
+higher-pitched questioning tone	3
+mildly surprised and reflective	3
+short hesitant vocalized breath	3
+short soft vocalized hesitation	3
+slightly flustered and hesitant	3
+soft breathy questioning murmur	3
+soft nasalized hesitation sound	3
+wryly reflective narrative tone	3
+brief low vocalized hesitation	3
+cheerful and playfully curious	3
+closed-mouth contemplative hum	3
+contemplative closed-mouth hum	3
+curious and slightly concerned	3
+curious and slightly flustered	3
+curious and slightly skeptical	3
+curious and slightly surprised	3
+earnest and slightly tentative	3
+elongated vowel while thinking	3
+long breathy contemplative hum	3
+lower-pitched questioning tone	3
+quiet breathy hesitation sound	3
+short breathy hesitation sound	3
+short breathy questioning gasp	3
+slightly hushed and deliberate	3
+soft breathy questioning sound	3
+tiny hesitant vocalized breath	3
+drawn-out vocalized hesitation	2
+mildly surprised and intrigued	2
+soft hesitant vocalized breath	2
+breathy exclamation of wonder	3
+curious and playfully probing	3
+curious and playfully puzzled	3
+curious and playfully teasing	3
+drawn-out contemplative groan	3
+earnest and slightly hesitant	3
+mildly surprised and hesitant	3
+playfully haughty and curious	3
+questioning with rising pitch	3
+sharp rising questioning tone	3
+soft breathy questioning gasp	3
+curious and slightly hesitant	2
+high-pitched questioning tone	2
+soft breathy hesitation sound	2
+brief nasal hesitation sound	3
+closed-mouth questioning hum	3
+contemplative with vocal fry	3
+curious and slightly puzzled	3
+drawn-out breathy hesitation	3
+drawn-out contemplative tone	3
+gently curious and concerned	3
+gently surprised and curious	3
+heavily breathy and hesitant	3
+hesitant closed-mouth murmur	3
+high-pitched questioning hum	3
+low-pitched questioning tone	3
+polite and slightly hesitant	3
+quiet hesitant breath intake	3
+short breathy hesitant sound	3
+short nasal hesitation sound	3
+short rising questioning hum	3
+soft hesitant vocalized sigh	3
+curious and gently concerned	2
+curious and mildly concerned	2
+curious and mildly surprised	2
+mildly surprised and curious	2
+questioning closed-mouth hum	2
+soft breathy questioning hum	2
+brief hesitant nasal murmur	3
+brief soft hesitation sound	3
+drawn-out and contemplative	3
+drawn-out creaky hesitation	3
+drawn-out hesitation filler	3
+faint hesitant nasal murmur	3
+quiet hesitant nasal murmur	3
+short hesitant nasal murmur	3
+soft hesitant breath intake	3
+thoughtful closed-mouth hum	3
+tiny hesitant breathy sound	3
+soft rising questioning hum	2
+drawn-out contemplative hum	1
+as if suddenly remembering	3
+brief hesitant vocal catch	3
+brief hesitant vocal onset	3
+brief low hesitation sound	3
+brief nasal hesitation hum	3
+curious and gently playful	3
+curious and gently teasing	3
+curious and mildly puzzled	3
+drawn-out hesitation groan	3
+drawn-out hesitation sound	3
+drawn-out nasal hesitation	3
+drawn-out questioning tone	3
+drawn-out vowel hesitation	3
+faint hesitant vocal onset	3
+gently teasing and curious	3
+mildly curious and pensive	3
+short hesitant vocal catch	3
+soft hesitant vocal murmur	3
+soft questioning nasal hum	3
+soft hesitant nasal murmur	2
+brief mid-word hesitation	3
+drawn-out 'uh' hesitation	3
+drawn-out hesitant murmur	3
+drawn-out thinking filler	3
+hesitant closed-mouth hum	3
+soft hesitant vocal onset	3
+tiny hesitant vocal catch	3
+tiny hesitant vocal onset	3
+drawn-out questioning hum	2
+brief hesitant nasal hum	3
+brief nasal thinking hum	3
+drawn-out hesitant groan	3
+drawn-out thinking groan	3
+drawn-out thinking sound	3
+drawn-out thoughtful hum	3
+pensive closed-mouth hum	3
+drawn-out and intrigued	3
+drawn-out pondering hum	3
+drawn-out thinking tone	3
+soft hesitant nasal hum	2
+drawn-out hesitant hum	3
+drawn-out thinking hum	2
+drawn-out and curious	3
+
+## 3語
+
+breathy questioning vocalization	3
+contemplative internal monologue	3
+deliberately separated syllables	3
+contemplative poetic recitation	3
+inquisitive conversational tone	3
+elongated vocalized hesitation	3
+flustered vocalized hesitation	3
+short questioning vocalization	3
+suspicious and confrontational	3
+reflective conversational tone	2
+thoughtful conversational tone	2
+breathy hesitant vocalization	3
+deliberate instructional tone	3
+hesitant breathy vocalization	3
+questioning upward inflection	3
+rising questioning inflection	3
+rising questioning intonation	3
+strained vocalized hesitation	3
+contemplative character voice	2
+soft questioning vocalization	2
+breathy vocalized hesitation	3
+deliberate narrative reading	3
+deliberate storytelling tone	3
+hesitant conversational tone	3
+introspective narrative tone	3
+nervous vocalized hesitation	3
+reflective poetic recitation	3
+reflective storytelling tone	3
+suspicious and contemplative	3
+trailing off contemplatively	3
+contemplative narrative tone	1
+curious conversational tone	3
+deliberate explanatory tone	3
+elongated hesitation filler	3
+faint hesitant vocalization	3
+gently reflective narration	3
+gently seeking confirmation	3
+questioning self-correction	3
+quiet hesitant vocalization	3
+soft hesitant vocalizations	3
+softly reflective narration	3
+sustained contemplative hum	3
+thoughtful explanatory tone	3
+warmly reflective narration	3
+brief hesitant vocalization	2
+inquisitive character voice	2
+prolonged contemplative hum	2
+questioning character voice	2
+short hesitant vocalization	2
+analytical character voice	3
+analytical commentary tone	3
+bewildered and exasperated	3
+bewildered character voice	3
+breathy questioning murmur	3
+brief consonant hesitation	3
+brief nasalized hesitation	3
+brief stuttered hesitation	3
+calculating narrative tone	3
+cautionary character voice	3
+concerned questioning tone	3
+curious and conversational	3
+deliberate character voice	3
+deliberate throat clearing	3
+elongated hesitation sound	3
+elongated vowel hesitation	3
+faint vocalized hesitation	3
+inquisitive broadcast tone	3
+questioning character tone	3
+quiet vocalized hesitation	3
+reflective character voice	3
+shaky vocalized hesitation	3
+short nasalized hesitation	3
+skeptical questioning tone	3
+slight sibilant hesitation	3
+soft thinking vocalization	3
+surprised questioning tone	3
+suspicious and exasperated	3
+suspicious character voice	3
+tentative questioning tone	3
+thoughtful character voice	3
+wavering contemplative hum	3
+wryly reflective narration	3
+short vocalized hesitation	2
+tiny hesitant vocalization	2
+brief vocalized hesitation	1
+soft hesitant vocalization	1
+analytical broadcast tone	3
+bewildered and vulnerable	3
+breathy questioning sound	3
+brief contemplative pause	3
+brief sibilant hesitation	3
+cautionary narrative tone	3
+composed questioning tone	3
+concerned and questioning	3
+conflicted and vulnerable	3
+earnestly and tentatively	3
+elongated thinking filler	3
+flustered and questioning	3
+hesitant vocalized murmur	3
+intrigued character voice	3
+intriguing narrative tone	3
+pondering character voice	3
+serious and contemplative	3
+short contemplative pause	3
+skeptical and questioning	3
+slight breathy hesitation	3
+slightly questioning tone	3
+soft nasalized hesitation	3
+surprised and inquisitive	3
+tentative character voice	3
+tiny vocalized hesitation	3
+trailing off thoughtfully	3
+wondering character voice	3
+analytical narrative tone	2
+breathy contemplative hum	2
+deliberate narrative tone	2
+hesitant vocalized breath	2
+soft vocalized hesitation	2
+surprised and questioning	2
+thoughtful narrative tone	2
+reflective narrative tone	1
+breathy questioning gasp	3
+breathy questioning tone	3
+brief breathy hesitation	3
+cautious character voice	3
+cheerful and inquisitive	3
+earnest questioning tone	3
+flustered and bewildered	3
+flustered and suspicious	3
+hesitant and embarrassed	3
+hesitant and questioning	3
+hesitant character voice	3
+hesitant vocalized groan	3
+low vocalized hesitation	3
+playful questioning tone	3
+puzzled questioning tone	3
+quiet breathy hesitation	3
+serious questioning tone	3
+shaky breathy hesitation	3
+short breathy hesitation	3
+soft hesitant inhalation	3
+solemn and contemplative	3
+subdued questioning tone	3
+surprised and bewildered	3
+thoughtful and concerned	3
+trailing off tentatively	3
+trailing off uncertainly	3
+curious questioning tone	2
+hushed and contemplative	2
+apologetic and hesitant	3
+baffled and exasperated	3
+baffled and incredulous	3
+baffled character voice	3
+boyish questioning tone	3
+brief contemplative hum	3
+brief hesitation filler	3
+brief hummed hesitation	3
+casual questioning tone	3
+cautious narrative tone	3
+cheerful and reflective	3
+cheerful and thoughtful	3
+creaky hesitation sound	3
+curious and inquisitive	3
+curious and questioning	3
+curious childlike voice	3
+curious questioning hum	3
+deliberate list reading	3
+deliberate reading tone	3
+deliberate throat clear	3
+direct questioning tone	3
+earnest and inquisitive	3
+earnest and questioning	3
+exasperated and baffled	3
+gently inquisitive tone	3
+hesitant and apologetic	3
+hesitant and bewildered	3
+hesitant and vulnerable	3
+hesitant breathy murmur	3
+hesitant vocalized sigh	3
+piecing things together	3
+probing character voice	3
+puzzled and questioning	3
+puzzled character voice	3
+quiet contemplative hum	3
+short contemplative hum	3
+short questioning grunt	3
+slight nasal hesitation	3
+slight vocal hesitation	3
+soft questioning murmur	3
+subdued and questioning	3
+surprised and tentative	3
+tentative and concerned	3
+tiny breathy hesitation	3
+vulnerable and hesitant	3
+breathy questioning hum	2
+curious character voice	2
+gentle questioning tone	2
+polite questioning tone	2
+rising questioning tone	2
+soft breathy hesitation	2
+trailing off hesitantly	2
+bewildered and anxious	3
+breathy thoughtful hum	3
+brief deliberate pause	3
+brief hesitation pause	3
+brief hesitation sound	3
+brief reflective pause	3
+brief thoughtful pause	3
+bright and inquisitive	3
+cautious and concerned	3
+curious and thoughtful	3
+curious narrative tone	3
+deep contemplative hum	3
+earnest and analytical	3
+earnest and cautionary	3
+earnest and conflicted	3
+earnest and deliberate	3
+elongated thinking hum	3
+gentle questioning hum	3
+hesitant and concerned	3
+hesitant and flustered	3
+hesitant and trembling	3
+hesitant breathy sound	3
+long contemplative hum	3
+musing character voice	3
+pensive narrative tone	3
+polite and inquisitive	3
+prolonged hesitant hum	3
+puzzled narrative tone	3
+questioning rising hum	3
+regretful and hesitant	3
+relieved and tentative	3
+serious and cautionary	3
+serious and deliberate	3
+serious and suspicious	3
+sharp questioning tone	3
+shocked and bewildered	3
+short deliberate pause	3
+short hesitation sound	3
+short nasal hesitation	3
+short questioning tone	3
+short thoughtful pause	3
+short vocal hesitation	3
+slightly hesitant tone	3
+soft hesitation filler	3
+soft hesitation murmur	3
+soft hummed hesitation	3
+soft questioning grunt	3
+surprised and confused	3
+suspicious and teasing	3
+sustained thinking hum	3
+thoughtful and curious	3
+brief nasal hesitation	2
+brief vocal hesitation	2
+earnest and reflective	2
+earnest and thoughtful	2
+flustered and hesitant	2
+prolonged thinking hum	2
+rising questioning hum	2
+soft contemplative hum	2
+surprised and hesitant	2
+anxious and tentative	3
+breathy pondering hum	3
+brief 'uh' hesitation	3
+calm questioning tone	3
+confused and hesitant	3
+curious and attentive	3
+curious and concerned	3
+curious and delighted	3
+curious and energetic	3
+curious and impressed	3
+curious and insistent	3
+curious and observant	3
+curious and surprised	3
+curious and wondering	3
+cute questioning tone	3
+dazed and questioning	3
+eager and inquisitive	3
+earnest and perplexed	3
+faint hesitant murmur	3
+gentle and reflective	3
+hesitant and pleading	3
+hesitant and sheepish	3
+hesitant and troubled	3
+hesitant breathy sigh	3
+hesitant filler sound	3
+hopeful and tentative	3
+hushed and deliberate	3
+hushed and reflective	3
+intrigued and teasing	3
+low and contemplative	3
+questioning nasal hum	3
+quiet hesitant breath	3
+relieved and hesitant	3
+relieved yet hesitant	3
+sheepish and hesitant	3
+short hesitant breath	3
+short hesitant murmur	3
+slightly puzzled tone	3
+soft nasal hesitation	3
+soft questioning tone	3
+soft vocal hesitation	3
+solemn and deliberate	3
+solemn and reflective	3
+startled and confused	3
+surprised and puzzled	3
+tiny vocal hesitation	3
+wavering thinking hum	3
+wistful and uncertain	3
+with gentle curiosity	3
+brief hesitant murmur	2
+curious and tentative	2
+earnest and tentative	2
+hesitant nasal murmur	2
+low contemplative hum	2
+quiet hesitant murmur	2
+short questioning hum	2
+soft hesitation sound	2
+surprised and curious	2
+amused and intrigued	3
+anxious and hesitant	3
+bashful and hesitant	3
+breathy and hesitant	3
+breathy thinking hum	3
+brief hesitant catch	3
+brief hesitant grunt	3
+brief hesitation hum	3
+brief thinking pause	3
+brief thoughtful hum	3
+cautious and earnest	3
+curious and cheerful	3
+curious and innocent	3
+curious and intimate	3
+curious and inviting	3
+drawn-out hesitation	3
+earnest and cautious	3
+earnest and hesitant	3
+hesitant and bashful	3
+hesitant and breathy	3
+hesitant and curious	3
+hesitant false start	3
+hesitant nasal groan	3
+hesitant nasal sound	3
+hesitant vocal catch	3
+hesitant vocal onset	3
+hurt and questioning	3
+nervous and hesitant	3
+polite and tentative	3
+puzzled and hesitant	3
+quiet thoughtful hum	3
+serious and cautious	3
+short hesitant grunt	3
+short hesitant pause	3
+shyly and hesitantly	3
+soft hesitant exhale	3
+soft hesitant inhale	3
+tense and suspicious	3
+tiny hesitant breath	3
+tiny hesitant murmur	3
+wary character voice	3
+wistful and hesitant	3
+worried and hesitant	3
+brief hesitant pause	2
+cheerful and curious	2
+curious and animated	2
+curious and friendly	2
+curious and hesitant	2
+soft hesitant breath	2
+soft hesitant murmur	1
+soft questioning hum	1
+calm and reflective	3
+coy and questioning	3
+creaky thinking hum	3
+curious and excited	3
+curious and hopeful	3
+curious and puzzled	3
+curious and teasing	3
+curious boyish tone	3
+earnest and curious	3
+earnest and puzzled	3
+excited and curious	3
+hesitant 'uh' sound	3
+hopeful and curious	3
+hushed and cautious	3
+long hesitant pause	3
+playful and curious	3
+polite and hesitant	3
+puzzled and curious	3
+serious and probing	3
+slow and deliberate	3
+soft hesitant groan	3
+soft hesitant grunt	3
+soft hesitant sound	3
+soft hesitation hum	3
+teasing and curious	3
+warm and reflective	3
+wary and suspicious	3
+wary narrative tone	3
+weary and perplexed	3
+with mild curiosity	3
+curious and breathy	2
+curious and earnest	2
+curious and playful	2
+searching for words	2
+soft thoughtful hum	2
+bright and curious	3
+curious and amazed	3
+curious and bright	3
+curious and gentle	3
+curious and lively	3
+curious and musing	3
+curious and polite	3
+curious and upbeat	3
+curious rising hum	3
+dazed and confused	3
+faint hesitant hum	3
+gentle and curious	3
+hushed and probing	3
+low and reflective	3
+low thoughtful hum	3
+quiet hesitant hum	3
+quiet thinking hum	3
+reading a question	3
+short hesitant hum	3
+short thinking hum	3
+timid and hesitant	3
+brief hesitant hum	2
+brief thinking hum	2
+hesitant nasal hum	2
+low and deliberate	2
+polite and curious	2
+curious and sweet	3
+quoting a thought	3
+shy and tentative	3
+tiny hesitant hum	3
+with quiet wonder	3
+curious and eager	2
+eager and curious	2
+soft hesitant hum	2
+soft thinking hum	1
+coy and hesitant	3
+hesitant and shy	3
+low thinking hum	3
+serious and wary	3
+warm and curious	3
+wary and baffled	3
+shy and hesitant	2
+trying to recall	2
+coy and curious	3
+curious and coy	3
+hushed and wary	3
+in quiet wonder	3
+low and probing	3
+shy and curious	3
+
+## 2語
+
+contemplative realization	3
+contemplative recitation	3
+deliberate storytelling	3
+deliberately enunciated	3
+introspective narration	3
+playfully contemplative	3
+questioning realization	3
+reflective storytelling	3
+contemplative narration	1
+cautiously inquisitive	3
+deliberately segmented	3
+innocently questioning	3
+questioning inflection	3
+reflective realization	3
+slightly contemplative	3
+suspicious realization	3
+questioning intonation	2
+thoughtful realization	2
+analytical commentary	3
+deliberate recitation	3
+pointedly inquisitive	3
+questioning disbelief	3
+quietly introspective	3
+reflective recitation	3
+teasingly inquisitive	3
+teasingly questioning	3
+tentative realization	3
+thoughtful commentary	3
+earnestly inquisitive	2
+earnestly questioning	2
+hesitant vocalization	2
+playfully questioning	2
+playfully speculative	2
+pointedly questioning	2
+quietly contemplative	2
+playfully inquisitive	1
+brightly inquisitive	3
+brightly questioning	3
+calmly contemplative	3
+cautionary narration	3
+contemplative murmur	3
+deliberate countdown	3
+grimly contemplative	3
+hesitant realization	3
+intriguing narration	3
+listing deliberately	3
+playfully bewildered	3
+playfully cautionary	3
+playfully conflicted	3
+playfully deliberate	3
+playfully indecisive	3
+playfully reflective	3
+politely questioning	3
+reading deliberately	3
+reflective narrative	3
+slightly inquisitive	3
+slightly speculative	3
+softly contemplative	3
+stuttered hesitation	3
+suddenly remembering	3
+teasingly suspicious	3
+tenderly questioning	3
+tentatively relieved	3
+thoughtful agreement	3
+thoughtful narration	3
+analytical narration	2
+playfully suspicious	2
+politely inquisitive	2
+seeking confirmation	2
+slightly questioning	2
+vocalized hesitation	2
+deliberate narration	1
+reflective narration	1
+contemplative pause	3
+contemplative voice	3
+curious realization	3
+eagerly inquisitive	3
+eagerly questioning	3
+earnest questioning	3
+earnestly perplexed	3
+hesitant stammering	3
+lightly inquisitive	3
+lightly speculative	3
+playfully prompting	3
+playfully uncertain	3
+playfully wondering	3
+quietly calculating	3
+quietly speculative	3
+recalling something	3
+sharply questioning	3
+slightly cautionary	3
+slightly conflicted	3
+slightly reflective	3
+slightly suspicious	3
+sudden recollection	3
+sweetly inquisitive	3
+sweetly questioning	3
+tentative disbelief	3
+tentatively curious	3
+wavering hesitation	3
+wryly contemplative	3
+lightly questioning	2
+playfully intrigued	2
+playfully pondering	2
+quietly inquisitive	2
+quietly questioning	2
+slightly bewildered	2
+tentatively hopeful	2
+breathy hesitation	3
+briefly hesitating	3
+calmly speculative	3
+cautious narration	3
+cautiously hopeful	3
+coldly calculating	3
+coldly questioning	3
+deliberate reading	3
+feigning confusion	3
+gentle questioning	3
+gently considerate	3
+gently speculative	3
+hesitant disbelief	3
+innocently puzzled	3
+lightly cautionary	3
+mildly speculative	3
+playfully cautious	3
+playfully doubtful	3
+polite questioning	3
+questioning murmur	3
+quietly cautionary	3
+quietly conflicted	3
+quietly intriguing	3
+slightly intrigued	3
+slightly perplexed	3
+slightly wondering	3
+softly inquisitive	3
+warmly inquisitive	3
+weakly questioning	3
+calmly inquisitive	2
+calmly questioning	2
+contemplative tone	2
+mildly inquisitive	2
+mildly questioning	2
+playfully hesitant	2
+quietly bewildered	2
+quietly suspicious	2
+slightly tentative	2
+slightly uncertain	2
+softly questioning	2
+gently inquisitive	1
+gently questioning	1
+quietly reflective	1
+bewildered murmur	3
+breathless wonder	3
+calmly analytical	3
+calmly reflective	3
+calmly suspicious	3
+coldly analytical	3
+coldly suspicious	3
+coyly inquisitive	3
+creaky hesitation	3
+dryly questioning	3
+earnestly curious	3
+earnestly puzzled	3
+feigned confusion	3
+gently bewildered	3
+grimly analytical	3
+grimly reflective	3
+hesitation filler	3
+inquisitive voice	3
+mildly cautionary	3
+mildly conflicted	3
+mildly reflective	3
+questioning grunt	3
+questioning voice	3
+quietly perplexed	3
+quietly uncertain	3
+shyly questioning	3
+slightly cautious	3
+teasingly curious	3
+teasingly probing	3
+wryly speculative	3
+contemplative hum	2
+coyly questioning	2
+fondly reflective	2
+gently cautionary	2
+gently reflective	2
+mildly bewildered	2
+mildly suspicious	2
+playfully probing	2
+playfully puzzled	2
+quietly intrigued	2
+quietly wondering	2
+slight hesitation	2
+slightly doubtful	2
+softly reflective	2
+warmly reflective	2
+wryly questioning	2
+playfully curious	1
+slightly hesitant	1
+briefly hesitant	3
+brightly curious	3
+calmly intrigued	3
+considerate tone	3
+dryly reflective	3
+gentle curiosity	3
+gently inquiring	3
+gently intrigued	3
+gently prompting	3
+gently uncertain	3
+hesitant concern	3
+hesitant stutter	3
+hesitation sound	3
+mildly quizzical	3
+mildly wondering	3
+politely probing	3
+quietly confused	3
+quietly doubtful	3
+quietly hesitant	3
+self-questioning	3
+slightly curious	3
+slightly pensive	3
+slightly probing	3
+softly intrigued	3
+softly wondering	3
+speculative tone	3
+suddenly curious	3
+tentative relief	3
+warmly intrigued	3
+wary realization	3
+wryly analytical	3
+wryly bewildered	3
+wryly cautionary	3
+wryly suspicious	3
+calculating tone	2
+gently wondering	2
+hesitant stammer	2
+inquisitive tone	2
+mildly intrigued	2
+mildly perplexed	2
+mildly uncertain	2
+playfully musing	2
+polite curiosity	2
+politely curious	2
+reflective pause	2
+slightly puzzled	2
+thoughtful pause	2
+wryly reflective	2
+brief hesitation	1
+deliberate pause	1
+questioning tone	1
+analytical tone	3
+bewildered tone	3
+deliberate tone	3
+eagerly curious	3
+gently doubtful	3
+gently hesitant	3
+hesitant breath	3
+hesitant filler	3
+hesitation 'uh'	3
+intriguing tone	3
+lightly curious	3
+lightly probing	3
+mildly confused	3
+quietly baffled	3
+quietly pensive	3
+rhetorical tone	3
+self-reflective	3
+slightly musing	3
+thoughtful tone	3
+cautionary tone	2
+hesitant murmur	2
+mildly doubtful	2
+mildly hesitant	2
+questioning hum	2
+quietly curious	2
+quietly probing	2
+quietly puzzled	2
+reflective tone	2
+suspicious tone	2
+sweetly curious	2
+breathy wonder	3
+coyly hesitant	3
+gentle inquiry	3
+gently puzzled	3
+hesitant groan	3
+hesitant grunt	3
+hesitant voice	3
+inquiring tone	3
+intrigued tone	3
+lightly musing	3
+mildly baffled	3
+mildly probing	3
+pensive murmur	3
+pondering tone	3
+puzzled murmur	3
+quietly musing	3
+searching tone	3
+softly curious	3
+softly probing	3
+tentative tone	3
+wary narration	3
+wryly cautious	3
+wryly hesitant	3
+calmly curious	2
+calmly probing	2
+gently probing	2
+hesitant pause	2
+polite inquiry	2
+shyly hesitant	2
+thinking aloud	2
+thoughtful hum	2
+warmly curious	2
+wondering tone	2
+gently curious	1
+mildly curious	1
+mildly puzzled	1
+cautious tone	3
+curious voice	3
+fondly musing	3
+gentle wonder	3
+hesitant gasp	3
+hesitant tone	3
+intrigued hum	3
+pondering hum	3
+slightly wary	3
+softly musing	3
+warmly musing	3
+wryly curious	3
+coyly curious	2
+gently musing	2
+self-doubting	2
+shyly curious	2
+puzzled tone	3
+quiet wonder	3
+quietly wary	3
+curious tone	2
+hesitant hum	2
+probing tone	2
+thinking hum	2
+wryly musing	2
+curious hum	3
+pensive hum	3
+musing tone	2
+wary tone	2
+
+## 1語
+
+contemplatively	3
+interrogative	3
+reconsidering	3
+introspective	2
+contemplative	1
+deliberative	3
+recollecting	3
+reflectively	3
+thoughtfully	3
+wonderstruck	3
+recollective	2
+remembering	3
+tentatively	3
+considerate	2
+speculative	2
+calculating	1
+inquisitive	1
+questioning	1
+cautiously	3
+distracted	3
+evaluative	3
+hesitation	3
+intriguing	3
+suggesting	3
+cautionary	2
+hesitantly	2
+rhetorical	2
+analytical	1
+bewildered	1
+conflicted	1
+deliberate	1
+reflective	1
+suspicious	1
+thoughtful	1
+curiously	3
+deductive	3
+prompting	3
+reasoning	3
+inquiring	2
+perplexed	2
+quizzical	2
+recalling	2
+searching	2
+intrigued	1
+pondering	1
+tentative	1
+uncertain	1
+wondering	1
+doubtful	2
+thinking	2
+cautious	1
+confused	1
+hesitant	1
+baffled	1
+curious	1
+pensive	1
+probing	1
+puzzled	1
+unsure	3
+musing	1
+wary	1

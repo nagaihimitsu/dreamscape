@@ -1,0 +1,819 @@
+# 心配・不安・こわい・あわてる（798語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+frantic gasping and high-pitched cries	3
+short tense breathy grunt and exhale	3
+tense vocal catch and sharp gasp	3
+
+## 5語
+
+startled gasp and tense vocalization	3
+screaming in panic and desperation	3
+calling out loudly and urgently	3
+escalating in pitch and urgency	3
+quick anxious intake of breath	3
+quick nervous intake of breath	3
+quiet nervous intake of breath	3
+short tense closed-mouth grunt	3
+soft anxious intake of breath	3
+soft nervous intake of breath	3
+quick tense intake of breath	3
+quiet tense intake of breath	3
+soft tense intake of breath	3
+
+## 4語
+
+screaming furiously and desperately	3
+short nervous vocalized hesitation	3
+shouting with urgent determination	3
+curious and slightly apprehensive	3
+slightly troubled character voice	3
+gently concerned character voice	3
+screaming in furious desperation	3
+short tense vocalized hesitation	3
+slightly troubled narrative tone	3
+curious and playfully concerned	3
+mildly concerned narrative tone	3
+slightly ominous narrative tone	3
+slightly urgent character voice	3
+tense closed-mouth vocalization	3
+curious and slightly concerned	3
+earnest and slightly concerned	3
+mildly surprised and concerned	3
+screaming in desperate anguish	3
+seductive and quietly menacing	3
+short nervous vocalized breath	3
+slightly flustered and hurried	3
+slightly uneasy narrative tone	3
+slightly urgent narrative tone	3
+earnest and slightly troubled	3
+frantic squealing and gasping	3
+screaming in intense distress	3
+subtly ominous narrative tone	3
+tiny nervous vocalized breath	3
+slightly tense narrative tone	2
+earnest and gently concerned	3
+earnest and slightly anxious	3
+earnest and slightly hurried	3
+earnest and slightly nervous	3
+gently curious and concerned	3
+gently teasing and concerned	3
+high-pitched panicked squeak	3
+high-pitched panicked squeal	3
+panicked high-pitched scream	3
+panicked high-pitched shriek	3
+returning to tense narration	3
+screaming in furious anguish	3
+short tense vocalized intake	3
+shouting with fierce urgency	3
+teasing and quietly menacing	3
+curious and gently concerned	2
+curious and mildly concerned	2
+high-pitched panicked scream	2
+high-pitched panicked shriek	2
+quietly tense narrative tone	2
+earnest and slightly urgent	3
+frantic gasping and panting	3
+frantic gasping and sobbing	3
+frantic high-pitched shriek	3
+frantic panting and gasping	3
+high-pitched distressed cry	3
+polite and gently concerned	3
+quick nervous breath intake	3
+quiet nervous breath intake	3
+shrieking in panicked shock	3
+subtly tense narrative tone	3
+frantic gasping and crying	3
+frantic high-pitched cries	3
+high-pitched panicked wail	3
+screaming in shocked panic	3
+shrieked in panicked shock	3
+shrieking in shocked panic	3
+soft anxious breath intake	3
+soft nervous breath intake	2
+escalating into a frantic	3
+high-pitched panicked cry	3
+panicked gasp and stammer	3
+panicked gasp and whimper	3
+quick tense breath intake	3
+quiet tense breath intake	3
+short tense breathy grunt	3
+shrieked in shocked panic	3
+slightly hushed and tense	3
+anxious intake of breath	3
+frantic high-pitched cry	3
+more urgent and pleading	3
+more urgent and strained	3
+nervous intake of breath	3
+short tense breathy gasp	3
+soft tense breath intake	3
+tense closed-mouth groan	3
+tense closed-mouth grunt	3
+tense closed-mouth sound	3
+frantic cries and gasps	3
+short tense choked gasp	3
+short tense nasal grunt	3
+short tense vocal catch	3
+tense closed-mouth moan	3
+tense closed-mouth hum	3
+tense intake of breath	2
+brief tense nasal hum	3
+crying out in anguish	3
+short tense nasal hum	3
+
+## 3語
+
+nervous vocalized hesitation	3
+concerned questioning tone	3
+short nervous vocalization	3
+breathless and distressed	3
+concerned and questioning	3
+concerned character voice	3
+distressed and breathless	3
+exasperated and concerned	3
+quietly ominous narration	3
+sympathetic and concerned	3
+agitated character voice	3
+apologetic and concerned	3
+breathless and concerned	3
+breathless and desperate	3
+concerned narrative tone	3
+desperate and breathless	3
+menacing character voice	3
+nervous vocalized breath	3
+panicked character voice	3
+piercing panicked scream	3
+screaming in desperation	3
+short nervous exhalation	3
+short tense vocalization	3
+slightly tense narration	3
+subtly ominous narration	3
+tense dramatic narration	3
+thoughtful and concerned	3
+troubled character voice	3
+tense breathy exhalation	2
+alarmed character voice	3
+anguished and trembling	3
+anxious character voice	3
+breathless and panicked	3
+breathy nervous chuckle	3
+desperate and trembling	3
+distressed and pleading	3
+escalating into frantic	3
+flustered and concerned	3
+frantic and overwhelmed	3
+hurried self-correction	3
+hushed and apprehensive	3
+overwhelmed and frantic	3
+panicked and breathless	3
+panicked and frustrated	3
+panicked and stammering	3
+pleading and distressed	3
+soft anxious exhalation	3
+soft anxious inhalation	3
+soft nervous exhalation	3
+surprised and concerned	3
+tentative and concerned	3
+trembling with distress	3
+nervous breathy chuckle	2
+quietly tense narration	2
+soft nervous inhalation	2
+anxious and breathless	3
+anxious and vulnerable	3
+apologetic and hurried	3
+audible nervous inhale	3
+bewildered and anxious	3
+breathless and frantic	3
+breathy and distressed	3
+breathy nervous giggle	3
+brief tense inhalation	3
+cautious and concerned	3
+crying out desperately	3
+desperate and strained	3
+exasperated and urgent	3
+flustered and panicked	3
+frantic and escalating	3
+frantic staccato cries	3
+hesitant and concerned	3
+hurried and apologetic	3
+hurried and breathless	3
+nervous breathy exhale	3
+nervous breathy giggle	3
+ominous narrative tone	3
+panicked and defensive	3
+panicked and flustered	3
+panicked and trembling	3
+pleading and desperate	3
+quick tense inhalation	3
+quiet tense exhalation	3
+rapid panicked panting	3
+relieved and concerned	3
+seductive and menacing	3
+shocked and distressed	3
+short tense inhalation	3
+slightly troubled tone	3
+softly tense narration	3
+strained and desperate	3
+subtly tense narration	3
+trembling with anguish	3
+urgent and exasperated	3
+desperate and pleading	2
+frantic and breathless	2
+quiet tense inhalation	2
+short tense exhalation	2
+urgent character voice	2
+anxious and concerned	3
+anxious and tentative	3
+apologetic and urgent	3
+breathy nervous laugh	3
+curious and concerned	3
+defensive and hurried	3
+desperate and tearful	3
+earnest and desperate	3
+flustered and anxious	3
+flustered and frantic	3
+frantic and desperate	3
+frantic and flustered	3
+frantic and trembling	3
+frantic panting cries	3
+frustrated and urgent	3
+hesitant and troubled	3
+hurried and defensive	3
+hurried and flustered	3
+menacing half-whisper	3
+nervous and flustered	3
+nervous breath intake	3
+nervous breathy laugh	3
+panicked and pleading	3
+panicked and strained	3
+rushed and breathless	3
+screaming in distress	3
+serious and concerned	3
+sharp distressed gasp	3
+sharp frightened gasp	3
+tearful and desperate	3
+tense breathy release	3
+tense character voice	3
+uneasy narrative tone	3
+urgent and breathless	3
+urgent and commanding	3
+urgent and distressed	3
+urgent narrative tone	3
+urgent reporting tone	3
+worried and flustered	3
+anxious and flustered	2
+breathless and urgent	2
+earnest and concerned	2
+flustered and hurried	2
+frantic gasping cries	2
+soft tense exhalation	2
+soft tense inhalation	2
+urgent and determined	2
+anxious and hesitant	3
+anxious and pleading	3
+concerned and urgent	3
+defiant and agitated	3
+desperate and urgent	3
+earnest and troubled	3
+flustered and rushed	3
+frantic and panicked	3
+frantic and strained	3
+gentle and concerned	3
+hurried and pleading	3
+hushed and concerned	3
+impatient and urgent	3
+indignant and urgent	3
+low and intimidating	3
+nervous and hesitant	3
+nervous breathy gasp	3
+nervous breathy sigh	3
+panicked and frantic	3
+panicked and tearful	3
+pleading and frantic	3
+polite and concerned	3
+quick anxious breath	3
+quick anxious inhale	3
+quick nervous breath	3
+quiet nervous inhale	3
+rapid panicked gasps	3
+rushed and defensive	3
+rushed and flustered	3
+screaming in anguish	3
+sharp nervous inhale	3
+shocked and panicked	3
+short nervous breath	3
+short nervous exhale	3
+short nervous inhale	3
+slightly more urgent	3
+soft nervous chuckle	3
+strained and frantic	3
+surprised and urgent	3
+teasing and menacing	3
+tender and concerned	3
+tense and determined	3
+tense and frustrated	3
+tense and suspicious	3
+tense breath release	3
+tense breathy exhale	3
+tense guttural grunt	3
+tense vocalized gasp	3
+urgent and concerned	3
+urgent and defensive	3
+urgent and desperate	3
+urgent and indignant	3
+urgent and insistent	3
+urgent and trembling	3
+worried and hesitant	3
+calling out urgently	2
+flustered and urgent	2
+frantic and pleading	2
+quick nervous inhale	2
+tense narrative tone	2
+urgent and flustered	2
+anxious and breathy	3
+anxious and earnest	3
+anxious and hurried	3
+anxious and worried	3
+building in urgency	3
+choked with anguish	3
+earnest and anxious	3
+earnest and hurried	3
+earnest and worried	3
+fearful and breathy	3
+frantic and gasping	3
+frantic and slurred	3
+frantic and tearful	3
+frantic crying tone	3
+hushed and menacing	3
+nervous and breathy	3
+nervous vocal catch	3
+panicked and urgent	3
+pleading and urgent	3
+rushed and pleading	3
+shocked and alarmed	3
+shocked and anxious	3
+shocked and frantic	3
+short panicked gasp	3
+slurred and frantic	3
+soft anxious breath	3
+soft anxious exhale	3
+soft anxious inhale	3
+soft nervous exhale	3
+soft nervous giggle	3
+strained and urgent	3
+tense breath intake	3
+tense glottal catch	3
+trembling with fear	3
+urgent and panicked	3
+urgent and resolute	3
+urgent and strained	3
+urgent calling tone	3
+weary and concerned	3
+with caring concern	3
+with gentle concern	3
+with tender concern	3
+worried and breathy	3
+worried and earnest	3
+quick panicked gasp	2
+sharp panicked gasp	2
+soft nervous breath	2
+soft nervous inhale	2
+urgent and pleading	2
+alarmed and urgent	3
+breathy and urgent	3
+brief tense exhale	3
+excited and urgent	3
+frantic and urgent	3
+frantic crying out	3
+high-pitched panic	3
+quick tense inhale	3
+quiet nervous gasp	3
+quiet tense breath	3
+quiet tense exhale	3
+serious and urgent	3
+sharp anxious gasp	3
+sharp fearful gasp	3
+sharp nervous gasp	3
+sharp tense inhale	3
+short anxious gasp	3
+short tense inhale	3
+soft troubled sigh	3
+tense and resolute	3
+tense half-whisper	3
+timid and hesitant	3
+urgent and alarmed	3
+urgent and anxious	3
+urgent and earnest	3
+urgent and excited	3
+urgent and worried	3
+urgent calling out	3
+wailing in anguish	3
+weary and troubled	3
+with quiet concern	3
+worried and urgent	3
+anxious and urgent	2
+earnest and urgent	2
+quick anxious gasp	2
+quick nervous gasp	2
+quick tense breath	2
+quiet tense inhale	2
+screaming in panic	2
+shocked and urgent	2
+short nervous gasp	2
+short tense breath	2
+short tense exhale	2
+anxious and tense	3
+breathy and tense	3
+brief tense catch	3
+eager and hurried	3
+earnest and tense	3
+hushed and urgent	3
+serious and tense	3
+shocked and tense	3
+shouting in panic	3
+soft anxious gasp	3
+soft nervous sigh	3
+soft tense breath	3
+tense and breathy	3
+tense nasal groan	3
+tense nasal grunt	3
+tense vocal catch	3
+tense vocal onset	3
+with mild concern	3
+with warm concern	3
+brief tense pause	2
+short tense grunt	2
+short tense pause	2
+soft nervous gasp	2
+soft tense exhale	2
+soft tense inhale	2
+timid and breathy	2
+bitter and tense	3
+eager and urgent	3
+low and menacing	3
+quiet tense gasp	3
+sharp tense gasp	3
+tense and urgent	3
+tense nasal moan	3
+urgent and tense	3
+hushed and tense	2
+long tense pause	2
+quick tense gasp	2
+short tense gasp	2
+brief tense hum	3
+grave and tense	3
+low and ominous	3
+soft tense gasp	3
+tense nasal hum	3
+low and tense	3
+
+## 2語
+
+desperate determination	3
+playfully apprehensive	3
+screaming hysterically	3
+stammering frantically	3
+distressed whimpering	3
+playfully intimidated	3
+screaming frantically	3
+slightly apprehensive	3
+slightly intimidating	3
+teasingly threatening	3
+playfully threatening	2
+screaming desperately	2
+foreboding narration	3
+mildly uncomfortable	3
+nervous anticipation	3
+panicked exclamation	3
+playfully distressed	3
+playfully frightened	3
+quietly apprehensive	3
+shouting desperately	3
+shouting frantically	3
+slightly intimidated	3
+stammering nervously	3
+wailing hysterically	3
+hysterical screaming	2
+quietly intimidating	2
+anguished screaming	3
+anxious realization	3
+calmly intimidating	3
+crying hysterically	3
+distressed shouting	3
+hysterical laughter	3
+hysterical shouting	3
+hysterically amused	3
+menacingly intimate	3
+mildly apprehensive	3
+panicked whimpering	3
+quietly threatening	3
+slightly distressed	3
+teasingly concerned	3
+tense vocalizations	3
+terrified screaming	3
+desperate screaming	2
+earnestly concerned	2
+panicked stammering	2
+playfully concerned	2
+anguished shouting	3
+breathless urgency	3
+calmly threatening	3
+coldly threatening	3
+distressed panting	3
+distressed whimper	3
+escalating urgency	3
+faintly distressed	3
+frantic excitement	3
+frantic stammering	3
+frantic struggling	3
+frantic vocalizing	3
+gleefully menacing	3
+hysterical wailing	3
+menacingly playful	3
+nervous excitement	3
+nervous inhalation	3
+nervous stammering	3
+panicked shrieking	3
+playfully panicked	3
+playfully sinister	3
+playfully troubled	3
+politely concerned	3
+quietly distressed	3
+slightly unsettled	3
+teasingly menacing	3
+tenderly concerned	3
+tense vocalization	3
+urgent exclamation	3
+urgent realization	3
+wryly apprehensive	3
+desperate pleading	2
+desperate shouting	2
+panicked screaming	2
+playfully menacing	2
+slightly concerned	2
+agitated shouting	3
+desperate wailing	3
+distressed exhale	3
+flustered urgency	3
+frantic screaming	3
+frantic shrieking	3
+frantic squealing	3
+hysterical scream	3
+hysterical shriek	3
+lightly concerned	3
+maniacal cackling	3
+menacingly amused	3
+menacingly polite	3
+mildly distressed	3
+panicked pleading	3
+playfully anxious	3
+playfully fearful	3
+playfully nervous	3
+playfully ominous	3
+playfully worried	3
+quietly anguished	3
+slightly menacing	3
+sweetly concerned	3
+teasingly ominous	3
+urgent commentary	3
+intimidating tone	2
+ominous narration	2
+panicked shouting	2
+quietly concerned	2
+quietly unsettled	2
+shouting urgently	2
+tense realization	2
+slightly troubled	1
+agonizing scream	3
+alarmed shouting	3
+anguished scream	3
+building tension	3
+calmly concerned	3
+distressed cries	3
+distressed groan	3
+distressed shout	3
+escalating panic	3
+frantic pleading	3
+hesitant concern	3
+menacing resolve	3
+mildly unsettled	3
+mock-threatening	3
+panicked gasping	3
+panicked panting	3
+panicked stammer	3
+panicked wailing	3
+quietly sinister	3
+sinister chuckle	3
+slightly daunted	3
+slightly ominous	3
+softly concerned	3
+subtly concerned	3
+sweetly menacing	3
+tense exhalation	3
+terrified shriek	3
+threatening tone	3
+urgent disbelief	3
+warmly concerned	3
+building urgency	2
+desperate scream	2
+frantic shouting	2
+playfully urgent	2
+quietly menacing	2
+quietly troubled	2
+slightly anxious	2
+slightly hurried	2
+slightly nervous	2
+slightly worried	2
+tense inhalation	2
+terrified scream	2
+urgent narration	2
+gently concerned	1
+mildly concerned	1
+agonized scream	3
+anguished shout	3
+breathy concern	3
+breathy urgency	3
+calmly menacing	3
+coldly menacing	3
+distressed gasp	3
+feigned concern	3
+foreboding tone	3
+frantic panting	3
+menacingly smug	3
+nervous chuckle	3
+nervous stammer	3
+panicked squeak	3
+panicked squeal	3
+playfully eerie	3
+quietly anxious	3
+quietly fearful	3
+quietly worried	3
+shyly concerned	3
+smugly menacing	3
+softly menacing	3
+suddenly urgent	3
+troubled murmur	3
+urgent pleading	3
+urgent scolding	3
+wryly concerned	3
+desperate shout	2
+frantic gasping	2
+gently troubled	2
+menacingly calm	2
+mildly troubled	2
+panicked scream	2
+panicked shriek	2
+quietly ominous	2
+slightly rushed	2
+slightly uneasy	2
+slightly urgent	2
+tense disbelief	2
+urgent shouting	2
+tense narration	1
+agonized groan	3
+anguished wail	3
+concerned tone	3
+desperate plea	3
+desperate wail	3
+distressed cry	3
+frantic crying	3
+frantic scream	3
+frantic shriek	3
+frantic squeal	3
+gently ominous	3
+gently worried	3
+hushed concern	3
+hushed tension	3
+lightly urgent	3
+mildly worried	3
+mock-concerned	3
+nervous breath	3
+nervous giggle	3
+nervous inhale	3
+panicked cries	3
+panicked gasps	3
+panicked groan	3
+polite concern	3
+rising urgency	3
+subtly ominous	3
+troubled groan	3
+unsettled tone	3
+urgent concern	3
+urgent protest	3
+urgent warning	3
+wryly troubled	3
+gentle concern	2
+hushed urgency	2
+menacing growl	2
+mildly anxious	2
+panicked shout	2
+quietly uneasy	2
+quietly urgent	2
+slightly tense	2
+anguished cry	3
+frantic gasps	3
+frantic shout	3
+grave concern	3
+helpless tone	3
+mildly uneasy	3
+mock-panicked	3
+nervous laugh	3
+panicked wail	3
+panicked yelp	3
+sinister tone	3
+softly urgent	3
+subtly uneasy	3
+troubled sigh	3
+troubled tone	3
+weary concern	3
+alarmed shout	2
+desperate cry	2
+frantic cries	2
+gently urgent	2
+menacing tone	2
+mildly urgent	2
+panicked gasp	2
+quietly tense	2
+hurried gasp	3
+mock-fearful	3
+rising panic	3
+subtly tense	3
+worried tone	3
+anxious gasp	2
+frantic gasp	2
+nervous gasp	2
+ominous tone	2
+panicked cry	2
+tense breath	2
+tense exhale	2
+tense inhale	2
+urgent shout	2
+creeped out	3
+mock-urgent	3
+tense groan	3
+tense growl	3
+tense grunt	3
+uneasy tone	3
+urgent call	3
+urgent tone	3
+frantic cry	2
+more urgent	2
+tense pause	2
+eerie tone	3
+tense moan	3
+tense tone	3
+tense gasp	2
+tense hum	3
+
+## 1語
+
+uncomfortable	3
+intimidating	2
+apprehensive	1
+disoriented	3
+intimidated	3
+threatening	2
+distracted	3
+foreboding	3
+menacingly	3
+frightened	2
+hysterical	2
+distressed	1
+horrified	3
+terrified	2
+unsettled	2
+anguished	1
+concerned	1
+desperate	1
+maniacal	3
+restless	3
+unhinged	3
+urgently	3
+agonized	2
+helpless	2
+insecure	2
+sinister	2
+agitated	1
+menacing	1
+panicked	1
+troubled	1
+rushing	3
+timidly	2
+alarmed	1
+anxious	1
+fearful	1
+frantic	1
+hurried	1
+nervous	1
+ominous	1
+worried	1
+creepy	3
+rushed	1
+uneasy	1
+urgent	1
+eerie	2
+tense	1
+timid	1

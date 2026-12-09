@@ -1,0 +1,976 @@
+# 強く・張る・呼びかける・叫ぶ（949語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 8語
+
+sharp startled gasp and short high-pitched exclamation	3
+
+## 7語
+
+breathy gasp and short high-pitched exclamation	3
+high-pitched gasping and strained vocal bursts	3
+loud high-pitched cry and sharp gasp	3
+screaming at the top of her lungs	3
+screaming at the top of the lungs	3
+
+## 6語
+
+drawn-out breathy exclamation of realization	3
+screaming furiously with heavy vocal strain	3
+rapid gasping and strained vocal bursts	3
+rapid panting and strained vocal bursts	3
+escalating into a high-pitched scream	3
+high-pitched wavering shriek of shock	3
+loud wet slurping and sucking sounds	3
+sharp gasp and strained vocal burst	3
+calling out with drawn-out vowels	3
+loud high-pitched cry and gasp	3
+
+## 5語
+
+breathy exclamation of sudden realization	3
+breathy exclamation of pleasant surprise	3
+short breathy exclamation of realization	3
+high-pitched exclamation of realization	3
+soft breathy exclamation of realization	3
+prolonged wavering high-pitched scream	3
+prolonged wavering high-pitched shriek	3
+screaming with extreme guttural strain	3
+breathy exclamation of mild surprise	3
+calling out loudly and energetically	3
+clipped exclamation of mild surprise	3
+drawn-out exclamation of realization	3
+screaming with extreme raspy strain	3
+screaming with extreme vocal strain	3
+drawn-out high-pitched exclamation	3
+high-pitched gasp-like exclamation	3
+high-pitched shrieking and gasping	3
+screaming in panic and desperation	3
+calling out with elongated vowels	3
+escalating in pitch and intensity	3
+escalating into a piercing scream	3
+screaming with heavy vocal strain	3
+calling out loudly and excitedly	3
+escalating into a strained shout	3
+matter-of-fact announcement tone	3
+building in pitch and intensity	3
+calling out loudly and urgently	3
+escalating in pitch and urgency	3
+loud sustained high-pitched cry	3
+strained vocal bursts and gasps	3
+escalating to a strained shout	3
+loud high-pitched strained cry	3
+loud high-pitched wavering cry	3
+loud strained high-pitched cry	3
+loud wavering high-pitched cry	3
+rising in pitch and intensity	3
+strained vocal burst and gasp	3
+sudden loud high-pitched cry	3
+shouting with a rolled r	3
+
+## 4語
+
+professional broadcast announcer tone	3
+enthusiastic and playfully assertive	3
+screaming furiously and desperately	3
+screaming with fierce determination	3
+breathy exclamation of recognition	3
+clipped exclamation of realization	3
+high-pitched squealing exclamation	3
+high-pitched surprised exclamation	3
+reassuring and playfully insistent	3
+shouting with urgent determination	3
+breathy exclamation of realization	2
+shouting with fierce determination	2
+bright exclamation of realization	3
+confident and playfully assertive	3
+detached system announcement tone	3
+detached system-announcement tone	3
+high-pitched startled exclamation	3
+high-pitched wavering exclamation	3
+polished broadcast announcer tone	3
+screaming in furious exasperation	3
+shouted with fierce determination	3
+wavering high-pitched exclamation	3
+assertive and slightly flustered	3
+breathy high-pitched exclamation	3
+cheerful and playfully assertive	3
+cheerful and playfully insistent	3
+screaming in furious desperation	3
+screaming in furious frustration	3
+squeaky high-pitched exclamation	3
+high-pitched breathy exclamation	2
+high-pitched squeaky exclamation	2
+breathy exclamation of surprise	3
+excited and playfully insistent	3
+high-pitched rising exclamation	3
+playfully haughty and assertive	3
+screaming with intense exertion	3
+slightly urgent character voice	3
+softly projected narrative tone	3
+sudden high-pitched exclamation	3
+high-pitched vocal exclamation	3
+screaming in desperate anguish	3
+screaming with fierce exertion	3
+sharp high-pitched exclamation	3
+shouting with intense exertion	3
+shrieking in shocked disbelief	3
+slightly urgent narrative tone	3
+startled gasp-like exclamation	3
+teasing and quietly commanding	3
+breathy drawn-out exclamation	3
+breathy exclamation of wonder	3
+breathy gasp-like exclamation	3
+drawn-out breathy exclamation	3
+eager and playfully insistent	3
+high-pitched flustered shriek	3
+high-pitched squealing shriek	3
+high-pitched trembling shriek	3
+polished radio announcer tone	3
+prolonged high-pitched scream	3
+rapid staccato gasping bursts	3
+screaming in intense distress	3
+screaming with extreme strain	3
+screaming with intense strain	3
+shouting with fierce exertion	3
+shrieked in shocked disbelief	3
+sustained high-pitched scream	3
+sustained high-pitched shriek	3
+trembling high-pitched shriek	3
+drawn-out rising exclamation	3
+earnest and gently insistent	3
+high-pitched falsetto shriek	3
+high-pitched squealing shout	3
+high-pitched startled scream	3
+high-pitched strained scream	3
+high-pitched strained shriek	3
+panicked high-pitched scream	3
+panicked high-pitched shriek	3
+piercing high-pitched scream	3
+piercing high-pitched shriek	3
+screaming in furious anguish	3
+shouting with fierce urgency	3
+shouting with intense strain	3
+startled high-pitched shriek	3
+strained high-pitched scream	3
+strained high-pitched shriek	3
+sustained high-pitched shout	3
+high-pitched panicked scream	2
+high-pitched panicked shriek	2
+high-pitched startled shriek	2
+high-pitched wavering scream	2
+high-pitched wavering shriek	2
+wavering high-pitched scream	2
+wavering high-pitched shriek	2
+earnest and slightly urgent	3
+frantic high-pitched shriek	3
+high-pitched breathy shriek	3
+high-pitched comical shriek	3
+high-pitched gasping bursts	3
+high-pitched screaming wail	3
+high-pitched shocked shriek	3
+high-pitched squeaky shriek	3
+high-pitched wailing scream	3
+rapid staccato vocal bursts	3
+screaming with raspy strain	3
+sharp gasp-like exclamation	3
+short strained vocal bursts	3
+shrieking in panicked shock	3
+calm and gently commanding	3
+high-pitched pained shriek	3
+high-pitched screaming cry	3
+rising pitch and intensity	3
+screaming in shocked panic	3
+short breathy vocal bursts	3
+shouting with raspy strain	3
+shrieked in panicked shock	3
+shrieking in shocked panic	3
+sudden high-pitched scream	3
+sudden high-pitched shriek	3
+high-pitched calling tone	3
+projected radio-host tone	3
+sharp high-pitched shriek	3
+shrieked in shocked panic	3
+high-pitched vocal bursts	2
+amused burst of laughter	3
+high-pitched calling out	3
+high-pitched vocal burst	3
+loud high-pitched scream	3
+more urgent and pleading	3
+more urgent and strained	3
+rhythmic sing-song chant	3
+guttural scream of pain	3
+loud high-pitched cries	3
+drawn-out calling tone	3
+loud high-pitched moan	3
+shouting with rolled r	3
+sing-song calling tone	3
+escalating into a loud	2
+escalating to a shout	3
+raspy scream of agony	3
+sing-song calling out	3
+loud high-pitched cry	2
+building into a loud	3
+building to a shout	3
+rising into a loud	3
+
+## 3語
+
+professional broadcast announcement	3
+authoritative title announcement	3
+pleasantly surprised exclamation	3
+composed broadcast announcement	3
+polished broadcast announcement	3
+breathy delighted exclamation	3
+breathy surprised exclamation	3
+strained guttural exclamation	3
+calling out enthusiastically	3
+energetic title announcement	3
+mildly surprised exclamation	3
+slightly breathy exclamation	3
+animated title announcement	3
+composed title announcement	3
+energetic announcement tone	3
+enthusiastic announcer tone	3
+polished title announcement	3
+projected announcement tone	3
+short surprised exclamation	3
+welcoming announcement tone	3
+animated announcement tone	3
+boisterous character voice	3
+breathless staccato bursts	3
+breathy gasped exclamation	3
+breathy rising exclamation	3
+calling out affectionately	3
+cheerful announcement tone	3
+composed announcement tone	3
+detached announcement tone	3
+enthusiastic and assertive	3
+enthusiastic and insistent	3
+higher-pitched exclamation	3
+measured announcement tone	3
+playfully aggressive shout	3
+polished announcement tone	3
+sudden breathy exclamation	3
+commanding character voice	2
+affectionate calling tone	3
+assertive character voice	3
+calling out energetically	3
+exasperated and insistent	3
+fiercely determined shout	3
+heavily strained shouting	3
+insistent character voice	3
+projected character voice	3
+prolonged wavering scream	3
+prolonged wavering shriek	3
+quietly intense narration	3
+sharp breathy exclamation	3
+short breathy exclamation	3
+sustained wavering shriek	3
+theatrical announcer tone	2
+emphatic character voice	3
+energetic announcer tone	3
+energetic exertion shout	3
+forceful character voice	3
+formal announcement tone	3
+passionate and insistent	3
+piercing panicked scream	3
+projected announcer tone	3
+projected broadcast tone	3
+screaming in desperation	3
+screaming in frustration	3
+shouting in exasperation	3
+shouting with excitement	3
+soft breathy exclamation	3
+upbeat announcement tone	3
+polite announcement tone	2
+high-pitched exclamation	1
+animated announcer tone	3
+assertive and energetic	3
+assertive and indignant	3
+assertive and insistent	3
+booming character voice	3
+booming theatrical tone	3
+breathless vocal bursts	3
+calling out assertively	3
+calling out impatiently	3
+cheerful and boisterous	3
+confident and assertive	3
+defensive and assertive	3
+defensive and insistent	3
+energetic and assertive	3
+heavily strained scream	3
+impatient and insistent	3
+insistent and flustered	3
+polished announcer tone	3
+screaming through tears	3
+slightly more assertive	3
+slightly more insistent	3
+slightly more projected	3
+flustered and insistent	2
+assertive and animated	3
+booming announcer tone	3
+cheerful and insistent	3
+commanding and breathy	3
+commanding and teasing	3
+defensive and emphatic	3
+energetic calling tone	3
+exasperated and urgent	3
+flustered and emphatic	3
+haughty and commanding	3
+heavily strained shout	3
+neutral announcer tone	3
+pleading and insistent	3
+projected calling tone	3
+screaming with intense	3
+serious and commanding	3
+slightly more emphatic	3
+teasing and commanding	3
+trembling vocal bursts	3
+urgent and exasperated	3
+calling out cheerfully	2
+cheerfully calling out	2
+high-pitched screaming	2
+high-pitched shrieking	2
+urgent character voice	2
+apologetic and urgent	3
+assertive and earnest	3
+calling out earnestly	3
+calling out excitedly	3
+calling out playfully	3
+chant-like recitation	3
+cheerful and emphatic	3
+cheerful calling tone	3
+curious and insistent	3
+defiant and assertive	3
+earnest and assertive	3
+energetic calling out	3
+excited and insistent	3
+fierce and determined	3
+friendly calling tone	3
+frustrated and urgent	3
+haughty and assertive	3
+high-pitched cheering	3
+high-pitched outburst	3
+hushed and commanding	3
+playful and insistent	3
+playfully calling out	3
+proud and declarative	3
+rapid staccato bursts	3
+rhythmic vocal bursts	3
+screaming in distress	3
+screaming with fierce	3
+shouting in disbelief	3
+staccato vocal bursts	3
+startled vocal bursts	3
+teasing and insistent	3
+upbeat announcer tone	3
+urgent and breathless	3
+urgent and commanding	3
+urgent and distressed	3
+urgent narrative tone	3
+urgent reporting tone	3
+breathless and urgent	2
+building in intensity	2
+drawn-out exclamation	2
+earnest and insistent	2
+excitedly calling out	2
+high-pitched shouting	2
+solemn and commanding	2
+strained vocal bursts	2
+urgent and determined	2
+breathy vocal bursts	3
+brightly calling out	3
+calling out brightly	3
+calling out casually	3
+calling out politely	3
+cheerful calling out	3
+concerned and urgent	3
+desperate and urgent	3
+earnest and emphatic	3
+energetic title call	3
+escalating into loud	3
+gasping vocal bursts	3
+high-pitched calling	3
+impatient and urgent	3
+indignant and urgent	3
+playful calling tone	3
+rapid gasping bursts	3
+screaming in anguish	3
+sharp exertion shout	3
+shouting with fierce	3
+slightly more urgent	3
+stern and commanding	3
+surprised and urgent	3
+urgent and concerned	3
+urgent and defensive	3
+urgent and desperate	3
+urgent and indignant	3
+urgent and insistent	3
+urgent and trembling	3
+calling out urgently	2
+flustered and urgent	2
+strained vocal burst	2
+urgent and flustered	2
+building in urgency	3
+calling out eagerly	3
+calling out sharply	3
+choked vocal bursts	3
+choppy vocal bursts	3
+eager and assertive	3
+eagerly calling out	3
+ear-piercing scream	3
+firm and commanding	3
+gentle calling tone	3
+loud strained groan	3
+panicked and urgent	3
+playful calling out	3
+pleading and urgent	3
+proud and assertive	3
+rising in intensity	3
+screaming in terror	3
+strained and urgent	3
+urgent and panicked	3
+urgent and resolute	3
+urgent and strained	3
+urgent calling tone	3
+eager and insistent	2
+high-pitched scream	2
+urgent and pleading	2
+high-pitched shriek	1
+alarmed and urgent	3
+breathy and urgent	3
+calling out firmly	3
+calling out gently	3
+calling out softly	3
+calling out warmly	3
+deep guttural roar	3
+excited and urgent	3
+firm and assertive	3
+firm and insistent	3
+frantic and urgent	3
+hushed and intense	3
+loud strained moan	3
+loudly calling out	3
+low and commanding	3
+screaming in agony	3
+screaming in shock	3
+serious and urgent	3
+short vocal bursts	3
+urgent and alarmed	3
+urgent and anxious	3
+urgent and earnest	3
+urgent and excited	3
+urgent and worried	3
+urgent calling out	3
+warmly calling out	3
+worried and urgent	3
+anxious and urgent	2
+calling out loudly	2
+earnest and urgent	2
+gently calling out	2
+high-pitched shout	2
+screaming in panic	2
+shocked and urgent	2
+fierce battle cry	3
+high-pitched call	3
+hushed and urgent	3
+loud wavering cry	3
+screaming in pain	3
+sharp vocal burst	3
+shouting in panic	3
+shouting in shock	3
+shouting with joy	3
+loud strained cry	2
+drawn-out scream	3
+drawn-out shriek	3
+eager and urgent	3
+loud crying wail	3
+loud wailing cry	3
+tense and urgent	3
+urgent and tense	3
+drawn-out shout	3
+low and intense	3
+sing-song chant	3
+sing-song call	3
+drawn-out call	2
+
+## 2語
+
+authoritative announcement	3
+cheering enthusiastically	3
+enthusiastic announcement	3
+shouting enthusiastically	3
+confrontational shouting	3
+commanding proclamation	3
+exasperated exclamation	3
+incredulous exclamation	3
+theatrical announcement	2
+breathless exclamation	3
+commanding declamation	3
+energetic announcement	3
+projected announcement	3
+screaming hysterically	3
+theatrical declaration	3
+theatrical exclamation	3
+animated announcement	3
+awestruck exclamation	3
+cheerful announcement	3
+composed announcement	3
+confrontational shout	3
+contemptuous shouting	3
+defensive exclamation	3
+delighted exclamation	3
+elongated exclamation	3
+impressed exclamation	3
+indignant exclamation	3
+screaming frantically	3
+shouting aggressively	3
+shouting passionately	3
+shouting triumphantly	3
+surprised exclamation	3
+energetic exclamation	2
+flustered exclamation	2
+screaming desperately	2
+shouting commandingly	2
+breathless screaming	3
+breathless shrieking	3
+cheerful exclamation	3
+commanding narration	3
+escalating intensity	3
+exasperated outburst	3
+fierce determination	3
+gravelly exclamation	3
+guttural exclamation	3
+incredulous shouting	3
+laughing exclamation	3
+panicked exclamation	3
+playfully emphasized	3
+relieved exclamation	3
+shouting defensively	3
+shouting desperately	3
+shouting frantically	3
+shouting impatiently	3
+shouting indignantly	3
+strained exclamation	3
+wavering exclamation	3
+exasperated shouting	2
+hysterical screaming	2
+startled exclamation	2
+teasingly commanding	2
+playfully commanding	1
+accusatory shouting	3
+aggressive shouting	3
+anguished screaming	3
+boisterous laughter	3
+breathless shouting	3
+clipped exclamation	3
+determined shouting	3
+distressed shouting	3
+excited exclamation	3
+formal announcement	3
+frustrated outburst	3
+frustrated shouting	3
+hysterical shouting	3
+passionate shouting	3
+playful exclamation	3
+screaming tearfully	3
+shocked exclamation	3
+slightly commanding	3
+teasingly assertive	3
+teasingly insistent	3
+terrified screaming	3
+triumphant shouting	3
+boisterous shouting	2
+breathy exclamation	2
+desperate screaming	2
+earnestly insistent	2
+fiercely determined	2
+playfully assertive	2
+screaming furiously	2
+squeaky exclamation	2
+theatrical shouting	2
+playfully insistent	1
+amazed exclamation	3
+amused exclamation	3
+anguished shouting	3
+breathless urgency	3
+bright exclamation	3
+brightly projected	3
+defensive outburst	3
+determined callout	3
+disgusted shouting	3
+earnestly emphatic	3
+emphatic agreement	3
+energetic shouting	3
+enthusiastic shout	3
+escalating urgency	3
+excitedly cheering	3
+flustered outburst	3
+formal declaration	3
+gasped exclamation	3
+gravelly intensity	3
+guttural screaming	3
+impatient shouting	3
+indignant outburst	3
+insistent shouting	3
+joyful exclamation	3
+lightly commanding	3
+pained exclamation	3
+panicked shrieking	3
+playfully forceful	3
+playfully shouting	3
+politely insistent	3
+punchy exclamation	3
+rising exclamation	3
+screaming fiercely	3
+shouting defiantly	3
+shouting excitedly	3
+slightly assertive	3
+strained intensity	3
+strained shrieking	3
+sudden exclamation	3
+teasingly emphatic	3
+urgent exclamation	3
+urgent realization	3
+building intensity	2
+defensive shouting	2
+desperate shouting	2
+excitedly shouting	2
+flustered shouting	2
+indignant shouting	2
+panicked screaming	2
+playfully emphatic	2
+quietly commanding	2
+shouting furiously	2
+slightly insistent	2
+strained screaming	2
+affectionate call	3
+agitated shouting	3
+boastful shouting	3
+breathless bursts	3
+breathless shriek	3
+cheerful shouting	3
+coldly commanding	3
+ecstatic shouting	3
+encouraging shout	3
+energetic callout	3
+fiercely shouting	3
+firmly commanding	3
+flustered urgency	3
+frantic screaming	3
+frantic shrieking	3
+furious screaming	3
+hysterical scream	3
+hysterical shriek	3
+incredulous shout	3
+intense narration	3
+lightly insistent	3
+mildly commanding	3
+petulant shouting	3
+playfully intense	3
+projected callout	3
+proudly assertive	3
+quietly assertive	3
+rhythmic chanting	3
+scornful shouting	3
+slightly emphatic	3
+strained outburst	3
+sweetly insistent	3
+tearful shrieking	3
+urgent commentary	3
+whiny exclamation	3
+calmly commanding	2
+exasperated shout	2
+gently commanding	2
+gravelly shouting	2
+guttural shouting	2
+lightly assertive	2
+panicked shouting	2
+quietly insistent	2
+sharp exclamation	2
+shouting fiercely	2
+shouting urgently	2
+softly commanding	2
+strained shouting	2
+tearful screaming	2
+accusatory shout	3
+aggressive shout	3
+agonizing scream	3
+alarmed shouting	3
+anguished scream	3
+annoyed shouting	3
+boisterous laugh	3
+boisterous shout	3
+booming laughter	3
+calmly insistent	3
+choked screaming	3
+coldly assertive	3
+commanding growl	3
+commanding voice	3
+cute exclamation	3
+declarative tone	3
+defiant shouting	3
+distressed shout	3
+excited shouting	3
+fiercely defiant	3
+fiercely shouted	3
+firmly assertive	3
+firmly insistent	3
+flustered shriek	3
+frustrated shout	3
+gleeful shouting	3
+haughty shouting	3
+loud exclamation	3
+mildly assertive	3
+playful shouting	3
+playfully fierce	3
+playfully punchy	3
+prolonged scream	3
+protesting shout	3
+proudly emphatic	3
+shocked shouting	3
+shouted fiercely	3
+shouting angrily	3
+softly insistent	3
+softly projected	3
+sustained scream	3
+sustained shriek	3
+tearful outburst	3
+terrified shriek	3
+theatrical shout	3
+trembling scream	3
+trembling shriek	3
+urgent disbelief	3
+warmly assertive	3
+warmly insistent	3
+building urgency	2
+calmly assertive	2
+commanding shout	2
+desperate scream	2
+determined shout	2
+frantic shouting	2
+furious shouting	2
+gently assertive	2
+gently insistent	2
+hushed intensity	2
+loudly projected	2
+mildly insistent	2
+playfully urgent	2
+rising intensity	2
+tearful shouting	2
+terrified scream	2
+triumphant shout	2
+urgent narration	2
+agonized scream	3
+anguished shout	3
+announcing tone	3
+bratty shouting	3
+breathy urgency	3
+cheering loudly	3
+commanding call	3
+coyly insistent	3
+defensive shout	3
+demanding shout	3
+elongated shout	3
+explosive shout	3
+fierce shouting	3
+gently emphatic	3
+gritty shouting	3
+impatient shout	3
+insistent shout	3
+lower intensity	3
+punchy counting	3
+raspy screaming	3
+shyly insistent	3
+slightly louder	3
+staccato bursts	3
+startled scream	3
+startled shriek	3
+sudden outburst	3
+suddenly urgent	3
+trembling shout	3
+urgent pleading	3
+urgent scolding	3
+warmly emphatic	3
+wryly assertive	3
+desperate shout	2
+energetic shout	2
+flustered shout	2
+guttural scream	2
+indignant shout	2
+panicked scream	2
+panicked shriek	2
+piercing scream	2
+piercing shriek	2
+quietly intense	2
+slightly urgent	2
+strained scream	2
+strained shriek	2
+urgent shouting	2
+wavering scream	2
+wavering shriek	2
+commanding tone	1
+angry outburst	3
+announcer-like	3
+assertive tone	3
+barked command	3
+bossy shouting	3
+breathy shriek	3
+cheerful shout	3
+darkly intense	3
+dramatic shout	3
+energetic call	3
+forceful shout	3
+frantic scream	3
+frantic shriek	3
+furious scream	3
+gasping bursts	3
+growling shout	3
+gruff shouting	3
+hushed command	3
+insistent tone	3
+jubilant shout	3
+lightly urgent	3
+manic shouting	3
+more assertive	3
+more insistent	3
+more projected	3
+projected call	3
+rallying shout	3
+rhythmic chant	3
+rising urgency	3
+rough shouting	3
+screaming wail	3
+sobbing scream	3
+spirited shout	3
+startled shout	3
+taunting shout	3
+tearful scream	3
+tearful shriek	3
+urgent concern	3
+urgent protest	3
+urgent warning	3
+wailing scream	3
+wavering shout	3
+whiny shouting	3
+wryly emphatic	3
+angry shouting	2
+gently calling	2
+gravelly shout	2
+guttural shout	2
+hushed urgency	2
+panicked shout	2
+pleading shout	2
+quietly urgent	2
+raspy shouting	2
+scolding shout	2
+strained shout	1
+abruptly loud	3
+barking shout	3
+booming laugh	3
+booming shout	3
+cheerful call	3
+clipped shout	3
+crying scream	3
+emphatic tone	3
+excited shout	3
+frantic shout	3
+gravelly roar	3
+guttural roar	3
+mocking shout	3
+more forceful	3
+pained shriek	3
+playful shout	3
+pleading call	3
+roaring shout	3
+screaming cry	3
+shocked shout	3
+shrieking cry	3
+shrill scream	3
+softly urgent	3
+strained roar	3
+strained yell	3
+suddenly loud	3
+tearful shout	3
+wailing shout	3
+alarmed shout	2
+defiant shout	2
+furious shout	2
+gently urgent	2
+mildly urgent	2
+barked shout	3
+breathy call	3
+calling tone	3
+crying shout	3
+forceful cry	3
+gritty shout	3
+joyful shout	3
+more intense	3
+pained shout	3
+punchy shout	3
+rising shout	3
+fierce shout	2
+raspy scream	2
+urgent shout	2
+gruff shout	3
+harsh shout	3
+intense cry	3
+mock-urgent	3
+rough shout	3
+sharp shout	3
+sudden loud	3
+urgent call	3
+urgent tone	3
+angry shout	2
+more urgent	2
+raspy shout	2
+calling out	1
+chant-like	3
+loud shout	3
+louder cry	3
+raspy roar	3
+loud gasp	3
+loud cry	3
+
+## 1語
+
+insistently	3
+declamatory	2
+declarative	2
+exclamatory	2
+announcing	3
+exclaiming	3
+oratorical	3
+projecting	3
+boisterous	1
+commanding	1
+exclaimed	2
+explosive	2
+projected	2
+shrieking	2
+assertive	1
+insistent	1
+screaming	1
+rallying	3
+shrieked	3
+urgently	3
+vehement	3
+cheering	2
+forceful	2
+emphatic	1
+shouting	1
+calling	3
+roaring	3
+rousing	3
+shouted	2
+booming	1
+intense	1
+louder	2
+punchy	2
+fierce	1
+urgent	1
+harsh	2
+bold	3
+loud	1

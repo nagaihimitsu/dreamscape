@@ -1,0 +1,1407 @@
+# 音：口・のど・鼻の音（舌打ち・飲みこむ・せき・あくび・キス）（1374語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+wet sucking and slurping mouth sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with muffled nasal vocalizations	3
+wet sucking and lip-smacking sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with soft nasal vocalizations	3
+wet sucking and lip-smacking sounds with soft breathy hums	3
+wet sucking and slurping mouth sounds with soft nasal hums	3
+drawn-out closed-mouth hum trailing into a breathy exhale	3
+wet sucking and lip-smacking sounds with soft nasal hums	3
+
+## 9語
+
+wet slurping and sucking sounds with breathy nasal vocalizations	3
+wet slurping and sucking sounds with muffled nasal vocalizations	3
+wet sucking and slurping mouth sounds with breathy vocalizations	3
+wet sucking and slurping mouth sounds with muffled vocalizations	3
+wet sucking and slurping sounds with breathy nasal vocalizations	3
+wet sucking and slurping sounds with muffled nasal vocalizations	3
+wet slurping and sucking sounds with soft breathy vocalizations	3
+wet sucking and slurping sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with breathy vocalizations	3
+wet sucking and lip-smacking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with soft nasal vocalizations	3
+wet mouth and sucking sounds with soft breathy vocalizations	3
+wet slurping and sucking sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal hums	3
+wet sucking and lip-smacking sounds with breathy moans	3
+wet sucking and lip-smacking sounds with breathy sighs	3
+wet slurping and sucking sounds with soft nasal hums	3
+wet sucking and slurping sounds with soft nasal hums	3
+weary closed-mouth hum trailing into a breathy sigh	3
+wet kissing and sucking sounds with soft nasal hums	3
+wet lip-smacking sound with a breathy vocal release	3
+wet sucking and lip-smacking sounds with nasal hums	3
+weary closed-mouth hum fading into a breathy sigh	3
+wet mouth and sucking sounds with soft nasal hums	3
+
+## 8語
+
+continuous wet mouth sounds and muffled nasal vocalizations	3
+continuous wet mouth sounds and soft breathy vocalizations	3
+wet slurping and sucking sounds with breathy vocalizations	3
+wet slurping and sucking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with breathy vocalizations	3
+wet sucking and slurping sounds with muffled vocalizations	3
+strained closed-mouth vocalizations with wet mouth sounds	2
+breathy closed-mouth vocalizations with wet mouth sounds	3
+muffled closed-mouth vocalizations with wet mouth sounds	3
+strained closed-mouth vocalizations and wet mouth sounds	3
+closed-mouth chewing vocalization with wet mouth sounds	3
+muffled closed-mouth vocalizations and wet mouth sounds	3
+wet mouth and sucking sounds with breathy vocalizations	3
+wet mouth and sucking sounds with muffled vocalizations	3
+wet mouth sounds and breathy closed-mouth vocalizations	3
+wet sucking and mouth sounds with breathy vocalizations	3
+wet sucking and slurping sounds with soft vocalizations	3
+strained closed-mouth vocalizing with wet mouth sounds	3
+accompanied by continuous wet mouth and tongue sounds	3
+closed-mouth nasal vocalizations and wet mouth sounds	3
+murmured with continuous wet mouth and tongue sounds	3
+soft closed-mouth vocalizations and wet mouth sounds	3
+wet lip-smacking sound and soft breathy vocalization	3
+wet mouth and sucking sounds with soft vocalizations	3
+wet mouth sounds and soft closed-mouth vocalizations	3
+soft closed-mouth vocalization and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth vocalization	3
+wet sucking and slurping sounds with muffled groans	3
+soft closed-mouth vocalization and wet mouth sound	3
+wet mouth sound and soft closed-mouth vocalization	3
+wet slurping and sucking sounds with breathy gasps	3
+wet slurping and sucking sounds with breathy moans	3
+wet slurping and sucking sounds with muffled moans	3
+wet sucking and slurping sounds with breathy gasps	3
+wet sucking and slurping sounds with breathy moans	3
+wet sucking and slurping sounds with breathy sighs	3
+wet sucking and slurping sounds with muffled moans	3
+wet sucking and slurping sounds with muffled hums	3
+wet sucking and slurping sounds with nasal moans	3
+wet sucking and slurping sounds with nasal hums	3
+high-pitched breathy moan and wet mouth sounds	3
+wet lip-smacking sound and soft breathy sigh	3
+drawn-out breathy moan and wet mouth sounds	3
+drawn-out breathy sigh and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth hums	3
+soft closed-mouth hum and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth hum	3
+drawn-out nasal moan and wet mouth sounds	3
+soft closed-mouth hum and wet mouth sound	3
+wet mouth sounds and a soft breathy moan	3
+wet mouth sounds and a soft breathy sigh	3
+wet slurping sound with a soft nasal hum	3
+wet mouth sounds and a soft nasal hum	3
+
+## 7語
+
+continuous wet slurping and muffled nasal vocalizations	3
+strained vocalizations with continuous wet mouth sounds	3
+breathy vocalizations with continuous wet mouth sounds	3
+muffled vocalizations with continuous wet mouth sounds	3
+continuous wet mouth sounds and breathy vocalizations	3
+rhythmic wet mouth sounds and breathy vocalizations	3
+muffled nasal vocalizations and wet sucking sounds	3
+strained delivery with continuous wet mouth sounds	3
+strained nasal vocalizations with wet mouth sounds	3
+wet mouth sounds and muffled breathy vocalizations	2
+breathy delivery with continuous wet mouth sounds	3
+breathy vocalizations with rapid wet mouth sounds	3
+muffled nasal vocalizations with wet mouth sounds	3
+soft closed-mouth vocalization and breathy exhale	3
+strained nasal vocalizations and wet mouth sounds	3
+wet kissing sounds and soft breathy vocalizations	3
+wet mouth sounds and muffled breathy vocalization	3
+closed-mouth vocalization with a breathy release	3
+closed-mouth vocalizations with wet mouth sounds	3
+continuous rapid wet slurping and sucking sounds	3
+muffled nasal vocalization with wet mouth sounds	3
+muffled nasal vocalizations and wet mouth sounds	3
+wet kissing sounds and soft breathy vocalization	3
+wet mouth sounds and breathy nasal vocalizations	3
+wet sucking sounds and soft breathy vocalization	3
+wet mouth sounds and muffled nasal vocalizations	2
+breathy sigh and soft closed-mouth vocalization	3
+closed-mouth vocalization with wet mouth sounds	3
+closed-mouth vocalizations and wet mouth sounds	3
+muffled nasal vocalization and wet mouth sounds	3
+soft breathy vocalizations and wet mouth sounds	3
+soft closed-mouth vocalization and breathy gasp	3
+soft closed-mouth vocalization and breathy sigh	3
+soft closed-mouth vocalization and quick breath	3
+soft closed-mouth vocalization and quick inhale	3
+wet kissing sound and soft breathy vocalization	3
+wet mouth sounds and muffled nasal vocalization	3
+wet sucking sound and soft breathy vocalization	3
+wet mouth sounds and soft breathy vocalizations	2
+soft breathy vocalization and wet mouth sounds	3
+wet mouth sound and brief breathy vocalization	3
+wet mouth sound and faint breathy vocalization	3
+wet mouth sound and muffled nasal vocalization	3
+wet mouth sounds and soft breathy vocalization	2
+closed-mouth vocalizing with wet mouth sounds	3
+soft breathy vocalization and wet mouth sound	3
+wet mouth sounds and soft nasal vocalizations	3
+wet mouth sound and soft breathy vocalization	2
+close-mic vocalizations and wet mouth sounds	3
+drawn-out vocalization with wet mouth sounds	3
+repeated wet sucking and lip-smacking sounds	3
+soft breathy exhalation and wet mouth sounds	3
+soft nasal vocalization and wet mouth sounds	3
+wet mouth sounds and soft breathy exhalation	3
+wet mouth sounds and soft nasal vocalization	3
+wet slurping and sucking sounds with breathy	3
+wet mouth sound and soft nasal vocalization	3
+with continuous wet mouth and tongue sounds	3
+accompanied by wet mouth and tongue sounds	3
+accompanied by wet tongue and mouth sounds	3
+muffled nasal moans and wet sucking sounds	3
+repeated wet mouth and lip-smacking sounds	3
+rising pitch with an abrupt glottal cutoff	3
+soft closed-mouth grunt and breathy exhale	3
+wet sucking sounds and muffled nasal moans	3
+muffled nasal grunts and wet mouth sounds	3
+muffled nasal hums and wet sucking sounds	3
+muffled nasal moan and wet sucking sounds	3
+slurred and breathy with wet mouth sounds	3
+soft closed-mouth moan and breathy exhale	3
+wet kissing sounds and soft breathy sighs	3
+wet lip-smacking sound and breathy exhale	3
+wet lip-smacking sounds and breathy sighs	3
+wet mouth sounds and muffled nasal grunts	3
+wet mouth sounds and sharp breathy inhale	3
+muffled nasal groan and wet mouth sounds	3
+muffled nasal moans and wet mouth sounds	3
+rising pitch with an abrupt glottal stop	3
+soft breathy exhale and wet mouth sounds	3
+soft closed-mouth hum and breathy exhale	3
+wet kissing sounds and soft breathy hums	3
+wet kissing sounds and soft breathy sigh	3
+wet lip-smacking sounds and breathy sigh	3
+wet mouth sound and quick breathy inhale	3
+wet mouth sound and sharp breathy inhale	3
+wet mouth sounds and breathy nasal moans	3
+wet mouth sounds and muffled nasal groan	3
+wet mouth sounds and muffled nasal moans	3
+wet mouth sounds and soft breathy murmur	3
+wet mouth sounds and soft vocalized sigh	3
+wet sucking sounds and soft breathy moan	3
+wet sucking sounds and soft breathy sigh	3
+wet mouth sounds and soft breathy exhale	2
+muffled nasal hums and wet mouth sounds	3
+muffled nasal moan and wet mouth sounds	3
+sharp breathy gasp and wet mouth sounds	3
+soft breathy exhale and wet mouth sound	3
+soft closed-mouth moan and breathy sigh	3
+wet kissing sound and soft breathy sigh	3
+wet lip-smacking sound and breathy sigh	3
+wet lip-smacking sounds and soft breath	3
+wet mouth sound and muffled nasal groan	3
+wet mouth sound and soft breathy exhale	3
+wet mouth sound and soft breathy inhale	3
+wet mouth sound and soft breathy murmur	3
+wet mouth sound and soft vocalized sigh	3
+wet mouth sounds and breathy nasal hums	3
+wet mouth sounds and muffled nasal hums	3
+wet mouth sounds and muffled nasal moan	3
+wet mouth sounds and sharp breathy gasp	3
+wet mouth sounds and soft breathy moans	3
+wet mouth sounds and soft breathy sighs	3
+wet mouth sounds and soft nasal murmurs	3
+wet sucking sound and soft breathy moan	3
+wet sucking sound and soft breathy sigh	3
+high-pitched moan and wet mouth sounds	3
+long breathy sigh and wet mouth sounds	3
+muffled nasal hum and wet mouth sounds	3
+muffled nasal moan and wet mouth sound	3
+sharp breathy gasp and wet mouth sound	3
+soft breathy moan and wet mouth sounds	3
+soft breathy sigh and wet mouth sounds	3
+soft closed-mouth hum and breathy sigh	3
+soft closed-mouth hum and quick inhale	3
+wet kissing sounds and soft nasal hums	3
+wet lip-smacking sound and soft breath	3
+wet mouth sound and muffled nasal moan	3
+wet mouth sound and quick breathy gasp	3
+wet mouth sound and sharp breathy gasp	3
+wet mouth sounds and soft breathy gasp	3
+wet mouth sounds and soft breathy hums	3
+wet mouth sounds and soft nasal murmur	3
+wet sucking sound and soft breathy hum	3
+wet sucking sounds and soft nasal hums	3
+wet sucking sounds and soft nasal moan	3
+wet mouth sounds and soft breathy moan	2
+wet mouth sounds and soft breathy sigh	2
+muffled nasal hum and wet mouth sound	3
+soft breathy hum and wet mouth sounds	3
+soft breathy moan and wet mouth sound	3
+soft breathy sigh and wet mouth sound	3
+soft nasal hum and wet kissing sounds	3
+soft nasal hum and wet sucking sounds	3
+wet kissing sounds and soft nasal hum	3
+wet mouth sound and long breathy sigh	3
+wet mouth sound and muffled nasal hum	3
+wet mouth sound and soft breathy gasp	3
+wet mouth sound and soft breathy moan	3
+wet mouth sound and soft nasal murmur	3
+wet mouth sounds and soft breathy hum	3
+wet mouth sounds and soft nasal moans	3
+wet sucking sound and soft nasal moan	3
+wet sucking sounds and soft nasal hum	3
+wet mouth sound and soft breathy sigh	2
+soft breathy hum and wet mouth sound	3
+soft nasal hum and wet kissing sound	3
+soft nasal hums and wet mouth sounds	3
+soft nasal moan and wet mouth sounds	3
+wet kissing sound and soft nasal hum	3
+wet mouth sound and soft breathy hum	3
+wet mouth sounds and brief nasal hum	3
+wet mouth sounds and soft nasal moan	3
+wet sucking sound and soft nasal hum	3
+wet mouth sounds and soft nasal hums	2
+soft hum and wet lip-smacking sound	3
+soft nasal moan and wet mouth sound	3
+wet mouth sound and brief nasal hum	3
+wet mouth sound and soft nasal moan	3
+soft nasal hum and wet mouth sounds	2
+wet mouth sounds and soft nasal hum	2
+soft nasal hum and wet mouth sound	2
+wet mouth sound and soft nasal hum	2
+soft nasal hum and wet lip smack	3
+soft nasal hum and wet lip sound	3
+wet lip smack and soft nasal hum	3
+wet mouth sounds and a soft hum	3
+
+## 6語
+
+continuous wet slurping and muffled vocalizations	3
+strained vocalizations with wet gulping sounds	3
+wet slurping and muffled breathy vocalizations	3
+muffled vocalizations and wet sucking sounds	3
+wet kissing sounds and breathy vocalizations	3
+wet kissing sounds and muffled vocalizations	3
+wet slurping and muffled nasal vocalizations	3
+wet sucking sounds and breathy vocalizations	3
+wet sucking sounds and muffled vocalizations	3
+strained vocalizations with wet mouth sounds	2
+breathy vocalization with wet tongue sounds	3
+strained vocalization with wet mouth sounds	3
+strained vocalizations and wet mouth sounds	3
+wet kissing sounds and breathy vocalization	3
+wet mouth sounds and strained vocalizations	3
+wet slurping sound and breathy vocalization	3
+wet sucking sounds and breathy vocalization	3
+breathy vocalizations with wet mouth sounds	2
+muffled vocalizations with wet mouth sounds	2
+breathy vocalization with wet mouth sounds	3
+choked vocalizations with wet mouth sounds	3
+closed-mouth chewing and swallowing sounds	3
+continuous wet slurping and sucking sounds	3
+continuous wet sucking and slurping sounds	3
+slurred vocalization with wet mouth sounds	3
+wet kissing sound and breathy vocalization	3
+wet sucking sound and breathy vocalization	3
+accompanied by continuous wet mouth sounds	2
+breathy vocalizations and wet mouth sounds	2
+muffled vocalization with wet mouth sounds	2
+muffled vocalizations and wet mouth sounds	2
+wet mouth sounds and breathy vocalizations	2
+wet mouth sounds and muffled vocalizations	2
+muffled vocalization and wet mouth sounds	3
+muffled vocalization with wet mouth sound	3
+nasal vocalizations with wet mouth sounds	3
+soft closed-mouth vocalization and breath	3
+soft closed-mouth vocalization and inhale	3
+strained vocalizing with wet mouth sounds	3
+wet kissing sounds and soft vocalizations	3
+wet sucking sounds and breathy exhalation	3
+wet sucking sounds and breathy inhalation	3
+breathy vocalization and wet mouth sounds	2
+murmured with continuous wet mouth sounds	2
+wet mouth sounds and breathy vocalization	2
+wet mouth sounds and muffled vocalization	2
+breathy vocalization and wet mouth sound	3
+extended wet slurping and sucking sounds	3
+extended wet sucking and slurping sounds	3
+muffled vocalization and wet mouth sound	3
+muffled vocalizing with wet mouth sounds	3
+muffled with continuous wet mouth sounds	3
+nasal vocalization with wet mouth sounds	3
+nasal vocalizations and wet mouth sounds	3
+repeated wet sucking and slurping sounds	3
+slurred with continuous wet mouth sounds	3
+wet mouth sounds and breathy exhalations	3
+wet mouth sounds and nasal vocalizations	3
+wet sucking sound and breathy inhalation	3
+wet mouth sound and breathy vocalization	2
+wet mouth sound and muffled vocalization	2
+breathy exhalation and wet mouth sounds	3
+continuous wet mouth and sucking sounds	3
+soft closed-mouth vocalization and gasp	3
+wet mouth sounds and soft vocalizations	3
+wet swallowing sound and breathy exhale	3
+wet mouth sounds and breathy exhalation	2
+wet mouth sounds and breathy inhalation	2
+breathy delivery with wet mouth sounds	3
+breathy exhalation and wet mouth sound	3
+continuous wet mouth and tongue sounds	3
+nasal vocalizing with wet mouth sounds	3
+wet mouth sound and breathy exhalation	3
+wet mouth sound and nasal vocalization	3
+wet mouth sounds and soft vocalization	3
+wet mouth sound and breathy inhalation	2
+rapid wet slurping and sucking sounds	3
+rapid wet sucking and slurping sounds	3
+repeated wet mouth and sucking sounds	3
+soft breathy closed-mouth sighing hum	3
+wet kissing sounds and breathy exhale	3
+wet mouth sound and soft vocalization	3
+wet mouth sounds and breathy whimpers	3
+wet mouth sounds and muffled whimpers	3
+wet mouth sounds and sharp inhalation	3
+wet slurping and sucking mouth sounds	3
+wet slurping sound and breathy exhale	3
+wet slurping sound and breathy inhale	3
+wet slurping sounds and muffled moans	3
+wet sucking and smacking mouth sounds	3
+wet sucking sounds and breathy exhale	3
+wet sucking sounds and breathy inhale	3
+wet sucking sounds and muffled groans	3
+wet sucking sounds and muffled grunts	3
+wet swallowing sound and breathy gasp	3
+wet swallowing sound and breathy sigh	3
+wet sucking and slurping mouth sounds	2
+breathy murmur with wet mouth sounds	3
+breathy panting and wet mouth sounds	3
+breathy sighing and wet mouth sounds	3
+breathy whimper and wet mouth sounds	3
+loud wet slurping and sucking sounds	3
+muffled gulping and wet mouth sounds	3
+muffled moaning and wet mouth sounds	3
+muffled moans and wet sucking sounds	3
+muffled whimper and wet mouth sounds	3
+panting breaths and wet mouth sounds	3
+repeated wet mouth and tongue sounds	3
+sharp inhalation and wet mouth sound	3
+sharp intake of breath through teeth	3
+slurred murmur with wet mouth sounds	3
+slurred speech with wet mouth sounds	3
+wet kissing sound and breathy exhale	3
+wet kissing sound and breathy inhale	3
+wet kissing sounds and breathy gasps	3
+wet kissing sounds and breathy moans	3
+wet kissing sounds and breathy sighs	3
+wet kissing sounds and muffled moans	3
+wet licking and sucking mouth sounds	3
+wet mouth sound and quick inhalation	3
+wet mouth sound and sharp inhalation	3
+wet mouth sounds and breathy moaning	3
+wet mouth sounds and breathy panting	3
+wet mouth sounds and breathy whimper	3
+wet mouth sounds and gasping breaths	3
+wet mouth sounds and heavy breathing	3
+wet mouth sounds and muffled moaning	3
+wet mouth sounds and muffled whimper	3
+wet mouth sounds and panting breaths	3
+wet mouth sounds and soft exhalation	3
+wet mouth sounds and soft inhalation	3
+wet rhythmic mouth and tongue sounds	3
+wet slurping and lip-smacking sounds	3
+wet slurping sound and muffled groan	3
+wet slurping sounds and breathy gasp	3
+wet slurping sounds and breathy sigh	3
+wet sucking and licking mouth sounds	3
+wet sucking sound and breathy inhale	3
+wet sucking sounds and breathy gasps	3
+wet sucking sounds and breathy moans	3
+wet sucking sounds and breathy sighs	3
+wet sucking sounds and muffled groan	3
+wet sucking sound and breathy exhale	2
+wet sucking sounds and muffled moans	2
+breathy exhale and wet mouth sounds	3
+breathy gasp and wet kissing sounds	3
+breathy gasp and wet sucking sounds	3
+breathy giggle and wet mouth sounds	3
+breathy moan and wet sucking sounds	3
+breathy sigh and wet kissing sounds	3
+breathy sigh and wet sucking sounds	3
+muffled groans and wet mouth sounds	3
+muffled grunts and wet mouth sounds	3
+nasal moaning with wet mouth sounds	3
+strained moans and wet mouth sounds	3
+wet kissing and lip-smacking sounds	3
+wet kissing sounds and breathy gasp	3
+wet licking and lip-smacking sounds	3
+wet lip-smacking and kissing sounds	3
+wet mouth sound and breathy whimper	3
+wet mouth sound and soft exhalation	3
+wet mouth sound and soft inhalation	3
+wet mouth sounds and breathy murmur	3
+wet mouth sounds and nasal whimpers	3
+wet mouth sounds and soft breathing	3
+wet mouth sounds and strained moans	3
+wet slurping sound and breathy gasp	3
+wet slurping sound and breathy moan	3
+wet slurping sound and breathy sigh	3
+wet slurping sound and muffled moan	3
+wet slurping sound and quick breath	3
+wet slurping sound and sharp inhale	3
+wet sucking sound and muffled groan	3
+wet sucking sounds and breathy hums	3
+wet sucking sounds and breathy moan	3
+wet sucking sounds and muffled hums	3
+wet sucking sounds and muffled moan	3
+wet sucking sounds and sharp inhale	3
+wet kissing sounds and breathy sigh	2
+wet lip-smacking and sucking sounds	2
+wet mouth sounds and breathy exhale	2
+wet mouth sounds and breathy inhale	2
+wet mouth sounds and muffled groans	2
+wet mouth sounds and muffled grunts	2
+wet sucking sounds and breathy gasp	2
+wet sucking sounds and breathy sigh	2
+wet sucking and lip-smacking sounds	1
+audible breath and wet mouth sound	3
+breathy exhale and wet mouth sound	3
+breathy gasps and wet mouth sounds	3
+breathy moans and wet mouth sounds	3
+breathy sigh and wet kissing sound	3
+breathy sighs and wet mouth sounds	3
+closed-mouth with wet mouth sounds	3
+muffled grunt and wet mouth sounds	3
+muffled moan with wet mouth sounds	3
+nasal moaning and wet mouth sounds	3
+performed as two soft nasal sniffs	3
+rapid panting and wet mouth sounds	3
+soft closed-mouth grunt and inhale	3
+soft mouth click and gentle breath	3
+strained moan and wet mouth sounds	3
+wet kissing sound and breathy gasp	3
+wet kissing sound and breathy moan	3
+wet kissing sound and sharp inhale	3
+wet kissing sounds and soft breath	3
+wet lip-smacking and tongue sounds	3
+wet mouth sounds and breathy groan	3
+wet mouth sounds and heavy panting	3
+wet mouth sounds and muffled gasps	3
+wet mouth sounds and muffled grunt	3
+wet mouth sounds and nasal whimper	3
+wet mouth sounds and rapid panting	3
+wet mouth sounds and shaky breaths	3
+wet mouth sounds and strained moan	3
+wet sucking sound and muffled moan	3
+wet sucking sound and quick breath	3
+wet sucking sound and sharp inhale	3
+wet sucking sounds and breathy hum	3
+wet sucking sounds and nasal moans	3
+wet sucking sounds and soft breath	3
+wet tongue and lip-smacking sounds	3
+muffled groan and wet mouth sounds	2
+muffled moans and wet mouth sounds	2
+wet kissing sound and breathy sigh	2
+wet mouth sound and breathy exhale	2
+wet mouth sound and breathy inhale	2
+wet mouth sounds and breathy gasps	2
+wet mouth sounds and breathy moans	2
+wet mouth sounds and breathy sighs	2
+wet mouth sounds and muffled groan	2
+wet mouth sounds and muffled moans	2
+wet sucking sound and breathy gasp	2
+wet sucking sound and breathy moan	2
+wet sucking sound and breathy sigh	2
+long breathy yawn and sleepy sigh	3
+muffled groan and wet mouth sound	3
+muffled grunt and wet mouth sound	3
+muffled hums and wet mouth sounds	3
+performed as a soft kissing sound	3
+rapid wet tongue and mouth sounds	3
+shaky breath and wet mouth sounds	3
+shaky exhale and wet mouth sounds	3
+sharp inhale and wet mouth sounds	3
+wet kissing sound and soft breath	3
+wet kissing sound and soft exhale	3
+wet kissing sounds and soft moans	3
+wet lip-smacking and breathy sigh	3
+wet lip-smacking and mouth sounds	3
+wet mouth and lip-smacking sounds	3
+wet mouth sound and breath intake	3
+wet mouth sound and breathy groan	3
+wet mouth sound and muffled grunt	3
+wet mouth sound and nasal whimper	3
+wet mouth sound and strained moan	3
+wet mouth sounds and breathy hums	3
+wet mouth sounds and heavy breath	3
+wet mouth sounds and muffled gasp	3
+wet mouth sounds and nasal grunts	3
+wet mouth sounds and quick breath	3
+wet mouth sounds and quick inhale	3
+wet mouth sounds and quiet breath	3
+wet mouth sounds and shaky breath	3
+wet mouth sounds and shaky exhale	3
+wet mouth sounds and shaky inhale	3
+wet mouth sounds and sharp breath	3
+wet mouth sounds and soft breaths	3
+wet mouth sounds and soft panting	3
+wet mouth sounds and soft whimper	3
+wet slurping sound and nasal moan	3
+wet slurping sound and sharp gasp	3
+wet sucking sound and breathy hum	3
+wet sucking sound and soft breath	3
+wet sucking sound and soft exhale	3
+wet sucking sounds and nasal hums	3
+wet sucking sounds and nasal moan	3
+wet sucking sounds and sharp gasp	3
+wet tongue and lip-smacking sound	3
+breathy gasp and wet mouth sounds	2
+breathy moan and wet mouth sounds	2
+breathy sigh and wet mouth sounds	2
+muffled moan and wet mouth sounds	2
+rapid wet mouth and tongue sounds	2
+wet mouth sound and muffled groan	2
+wet mouth sounds and breathy moan	2
+wet mouth sounds and muffled hums	2
+wet mouth sounds and muffled moan	2
+wet mouth sounds and sharp inhale	2
+wet mouth sounds and breathy gasp	1
+wet mouth sounds and breathy sigh	1
+breathy gasp and wet mouth sound	3
+breathy moan and wet mouth sound	3
+muffled moan and wet mouth sound	3
+sharp inhale and wet mouth sound	3
+soft breath and wet mouth sounds	3
+soft closed-mouth hum and breath	3
+soft closed-mouth hum and inhale	3
+soft exhale and wet mouth sounds	3
+wet kissing sound and nasal moan	3
+wet kissing sound and sharp gasp	3
+wet kissing sounds and soft hums	3
+wet kissing sounds and soft moan	3
+wet lip smack and breathy exhale	3
+wet lip smack and breathy inhale	3
+wet lip sound and breathy exhale	3
+wet mouth sound and muffled gasp	3
+wet mouth sound and muffled moan	3
+wet mouth sound and nasal inhale	3
+wet mouth sound and shaky breath	3
+wet mouth sound and shaky exhale	3
+wet mouth sound and sharp breath	3
+wet mouth sound and soft whimper	3
+wet mouth sound and tongue click	3
+wet mouth sounds and breathy hum	3
+wet mouth sounds and muffled hum	3
+wet mouth sounds and sharp gasps	3
+wet mouth sounds and soft inhale	3
+wet slurping sound and nasal hum	3
+wet sucking sound and nasal moan	3
+wet sucking sound and sharp gasp	3
+wet sucking sounds and nasal hum	3
+wet sucking sounds and soft moan	3
+wet tongue click and mouth sound	3
+with wet mouth and tongue sounds	3
+with wet tongue and mouth sounds	3
+breathy sigh and wet mouth sound	2
+wet mouth sound and breathy gasp	2
+wet mouth sound and breathy moan	2
+wet mouth sound and quick breath	2
+wet mouth sound and quick inhale	2
+wet mouth sound and shaky inhale	2
+wet mouth sound and sharp inhale	2
+wet mouth sounds and nasal moans	2
+wet mouth sounds and soft breath	2
+wet mouth sounds and soft exhale	2
+wet mouth sound and breathy sigh	1
+close-mic with wet mouth sounds	3
+drawn-out with wet mouth sounds	3
+nasal hums and wet mouth sounds	3
+nasal moan and wet mouth sounds	3
+shaky gasp and wet mouth sounds	3
+shaky sigh and wet mouth sounds	3
+sharp gasp and wet mouth sounds	3
+soft closed-mouth moan and gasp	3
+soft drawn-out closed-mouth hum	3
+soft exhale and wet mouth sound	3
+soft hum and wet kissing sounds	3
+soft inhale and wet mouth sound	3
+wet kissing sound and nasal hum	3
+wet kissing sound and soft moan	3
+wet kissing sound and soft sigh	3
+wet kissing sounds and soft hum	3
+wet mouth click and soft inhale	3
+wet mouth sound and breathy hum	3
+wet mouth sound and muffled hum	3
+wet mouth sound and nasal groan	3
+wet mouth sound and nasal grunt	3
+wet mouth sounds and quick gasp	3
+wet mouth sounds and shaky gasp	3
+wet mouth sounds and soft grunt	3
+wet mouth sounds and soft moans	3
+wet sucking sound and nasal hum	3
+wet sucking sound and soft moan	3
+wet sucking sounds and soft hum	3
+soft breath and wet mouth sound	2
+wet mouth sound and soft breath	2
+wet mouth sound and soft exhale	2
+wet mouth sound and soft inhale	2
+wet mouth sounds and nasal hums	2
+wet mouth sounds and nasal moan	2
+wet mouth sounds and sharp gasp	2
+nasal hum and wet mouth sounds	3
+nasal moan and wet mouth sound	3
+performed as a soft kiss sound	3
+shaky gasp and wet mouth sound	3
+soft hum and wet kissing sound	3
+soft moan and wet mouth sounds	3
+wet kissing sound and soft hum	3
+wet lip smack and breathy gasp	3
+wet lip smack and breathy sigh	3
+wet lip smack and sharp inhale	3
+wet lip sound and breathy sigh	3
+wet mouth sound and quick gasp	3
+wet mouth sound and shaky gasp	3
+wet mouth sound and soft grunt	3
+wet mouth sounds and nasal hum	3
+wet mouth sounds and soft gasp	3
+wet mouth sounds and soft hums	3
+wet mouth sounds and soft sigh	3
+wet sucking sound and soft hum	3
+sharp gasp and wet mouth sound	2
+wet mouth sound and nasal moan	2
+wet mouth sound and sharp gasp	2
+wet mouth sounds and soft moan	2
+nasal hum and wet mouth sound	3
+soft hum and wet mouth sounds	3
+soft moan and wet mouth sound	3
+wet lip smack and soft breath	3
+wet lip smack and soft exhale	3
+wet lip smack and soft inhale	3
+wet mouth sound and brief hum	3
+wet mouth sound and soft gasp	3
+wet mouth sound and soft moan	3
+wet mouth sound and soft sigh	3
+with a wet lip-smacking sound	3
+wet mouth sound and nasal hum	2
+wet mouth sounds and soft hum	2
+soft hum and wet mouth sound	3
+wet mouth sound and soft hum	2
+muffled as if mouth is full	3
+soft hum and wet lip smack	3
+soft hum and wet lip sound	3
+
+## 5語
+
+slightly strained closed-mouth vocalization	3
+short strained closed-mouth vocalization	3
+soft hesitant closed-mouth vocalization	3
+high-pitched closed-mouth vocalization	3
+soft breathy closed-mouth vocalization	3
+wet slurping and breathy vocalizations	3
+wet slurping and muffled vocalizations	3
+audible gulping and swallowing sounds	3
+muffled chewing and swallowing sounds	3
+muffled gulping and swallowing sounds	3
+wet slurping and breathy vocalization	3
+wet sucking and muffled vocalizations	3
+short soft closed-mouth vocalization	3
+sustained wavering closed-mouth moan	3
+two soft closed-mouth vocalizations	3
+low contemplative closed-mouth hum	3
+performed as actual kissing sounds	3
+wet slurping and swallowing sounds	3
+wet swallowing and slurping sounds	3
+with continuous wet sucking sounds	3
+interspersed with wet mouth sounds	2
+drawn-out vocalized kissing sound	3
+short startled closed-mouth grunt	3
+short strained closed-mouth grunt	3
+soft hesitant closed-mouth murmur	3
+wet gagging and swallowing sounds	3
+wet gulping and swallowing sounds	3
+wet slurping and muffled groaning	3
+wet swallowing and sucking sounds	3
+wet sucking and swallowing sounds	2
+accompanied by wet tongue sounds	3
+breathless with wet mouth sounds	3
+rapid wet tongue-flicking sounds	3
+repeated wet lip-smacking sounds	3
+soft breathy closed-mouth murmur	3
+strained with wet gulping sounds	3
+wet slurping and muffled moaning	3
+with continuous wet mouth sounds	2
+high-pitched closed-mouth groan	3
+high-pitched closed-mouth grunt	3
+kissing and lip-smacking sounds	3
+low strained closed-mouth groan	3
+soft breathy closed-mouth grunt	3
+strained with wet throat sounds	3
+wet gulping and slurping sounds	3
+wet kissing and slurping sounds	3
+wet licking and slurping sounds	3
+wet mouth sounds and inhalation	3
+wet mouth sounds and swallowing	3
+wet slurping and gulping sounds	3
+wet slurping and licking sounds	3
+wet slurping and muffled groans	3
+wet slurping and muffled grunts	3
+wet swallowing and mouth sounds	3
+wet tongue-flicking mouth sound	3
+with prominent wet mouth sounds	3
+accompanied by wet mouth sounds	2
+murmured with wet tongue sounds	2
+wet mouth and swallowing sounds	2
+wet sucking and smacking sounds	2
+wet slurping and sucking sounds	1
+wet sucking and slurping sounds	1
+audible breath and mouth click	3
+high-pitched closed-mouth moan	3
+muffled with wet tongue sounds	3
+panting and wet kissing sounds	3
+panting and wet sucking sounds	3
+quiet sniffle and shaky inhale	3
+short closed-mouth nasal sound	3
+short tense closed-mouth grunt	3
+soft breathy closed-mouth moan	3
+soft breathy closed-mouth sigh	3
+soft closed-mouth nasal murmur	3
+soft hesitant closed-mouth hum	3
+weary closed-mouth sighing hum	3
+wet gulping and gagging sounds	3
+wet gulping and muffled groans	3
+wet gulping and muffled grunts	3
+wet gulping and sucking sounds	3
+wet kissing and licking sounds	3
+wet kissing sounds and panting	3
+wet licking and kissing sounds	3
+wet mouth sound and inhalation	3
+wet slurping and muffled groan	3
+wet slurping and muffled moans	3
+wet slurping and sucking sound	3
+wet slurping and tongue sounds	3
+wet sucking and gasping sounds	3
+wet sucking sounds and panting	3
+with wet slurping mouth sounds	3
+murmured with wet mouth sounds	2
+slurred with wet tongue sounds	2
+strained with wet mouth sounds	2
+wet kissing and sucking sounds	2
+wet licking and sucking sounds	2
+wet sucking and gulping sounds	2
+wet sucking and kissing sounds	2
+wet sucking and licking sounds	2
+breathy with wet mouth sounds	3
+drawn-out closed-mouth murmur	3
+short soft closed-mouth grunt	3
+soft closed-mouth nasal sound	3
+soft sniffle and shaky inhale	3
+wet gulping and muffled groan	3
+wet gulping and muffled moans	3
+wet kissing and tongue sounds	3
+wet kissing-like mouth sounds	3
+wet mouth and slurping sounds	3
+wet slurping and breathy gasp	3
+wet slurping and breathy moan	3
+wet slurping and breathy sigh	3
+wet slurping sound and breath	3
+wet sucking sounds and breath	3
+wet swallowing sound and gasp	3
+wet tongue and sucking sounds	3
+muffled with wet mouth sounds	2
+slurred with wet mouth sounds	2
+soft breathy closed-mouth hum	2
+wet slurping and mouth sounds	2
+wet sucking and tongue sounds	2
+audible breath and lip smack	3
+choked with wet mouth sounds	3
+drawn-out closed-mouth groan	3
+kissing and wet mouth sounds	3
+lip smack and audible breath	3
+muffled with wet mouth sound	3
+soft close-mic kissing sound	3
+soft lip-smacking kiss sound	3
+wet gulping and mouth sounds	3
+wet kissing sound and breath	3
+wet licking and mouth sounds	3
+wet mouth and gulping sounds	3
+wet mouth and kissing sounds	3
+wet mouth sounds and breathy	3
+wet mouth sounds and gasping	3
+wet mouth sounds and gulping	3
+wet mouth sounds and muffled	3
+wet sniffle and shaky breath	3
+wet sniffle and shaky exhale	3
+wet sucking sound and breath	3
+wet sucking sounds and gasps	3
+wet tongue-flick mouth sound	3
+with wet lip-smacking sounds	3
+panting and wet mouth sounds	2
+wet kissing and mouth sounds	2
+wet mouth and licking sounds	2
+wet mouth and sucking sounds	2
+wet mouth sounds and panting	2
+wet sniffle and shaky inhale	2
+wet sucking and mouth sounds	2
+drawn-out closed-mouth moan	3
+long breathy yawn-like sigh	3
+muffled by wet mouth sounds	3
+soft breath and mouth click	3
+soft breath and mouth sound	3
+soft closed-mouth nasal hum	3
+soft inhale and mouth click	3
+soft mouth click and breath	3
+soft mouth click and inhale	3
+wet mouth sound and panting	3
+wet mouth sound and swallow	3
+wet mouth sounds and inhale	3
+wet slurping sound and gasp	3
+wet sucking sounds and gasp	3
+with rapid wet mouth sounds	3
+wet mouth sounds and breath	2
+wet tongue and mouth sounds	2
+wet mouth and tongue sounds	1
+brief low closed-mouth hum	3
+choked sob and wet sniffle	3
+closed-mouth moan and gasp	3
+lip smack and quick breath	3
+long breathy yawn and sigh	3
+long sleepy yawn-like sigh	3
+speaking with a full mouth	3
+two quick wet mouth sounds	3
+wet gasp and muffled groan	3
+wet gulp and muffled groan	3
+wet kissing sound and gasp	3
+wet mouth sound and exhale	3
+wet sniffle and choked sob	3
+wet sniffle and shaky gasp	3
+wet sucking and lip sounds	3
+wet sucking sound and gasp	3
+wet tongue and mouth sound	3
+with soft wet mouth sounds	3
+drawn-out closed-mouth hum	2
+wet mouth sound and breath	2
+wet mouth sound and inhale	2
+wet mouth sounds and gasps	2
+gasp and wet mouth sounds	3
+wet gasp and muffled moan	3
+wet gulp and breathy gasp	3
+wet gulp and breathy sigh	3
+wet sniffle and shaky sob	3
+wet tongue and lip sounds	3
+with a soft kissing sound	3
+wet mouth sounds and gasp	2
+gasp and wet mouth sound	3
+wet lip smack and breath	3
+wet lip smack and inhale	3
+wet mouth sound and gulp	3
+wet mouth sound and sigh	3
+wet tongue and lip sound	3
+with a wet kissing sound	3
+wet mouth sound and gasp	2
+wet gulp and sharp gasp	3
+with a wet mouth sound	2
+
+## 4語
+
+deliberate throat-clearing delivery	3
+rhythmic closed-mouth vocalizations	3
+sustained open-mouthed vocalization	3
+strained closed-mouth vocalizations	2
+breathy closed-mouth vocalizations	3
+closed-mouth chewing vocalizations	3
+muffled closed-mouth vocalizations	3
+startled closed-mouth vocalization	3
+wavering closed-mouth vocalization	3
+strained closed-mouth vocalization	2
+breathy open-mouthed vocalization	3
+closed-mouth chewing vocalization	3
+muffled closed-mouth vocalization	3
+stylized throat-clearing delivery	3
+breathy closed-mouth vocalization	2
+deliberate throat-clearing sound	3
+rising closed-mouth vocalization	3
+strained closed-mouth vocalizing	2
+breathy closed-mouth vocalizing	3
+brief closed-mouth vocalization	3
+closed-mouth nasal vocalization	3
+deliberate throat-clearing tone	3
+faint closed-mouth vocalization	3
+muffled closed-mouth vocalizing	3
+performed throat-clearing sound	3
+sharp closed-mouth vocalization	3
+short closed-mouth vocalization	3
+soft closed-mouth vocalizations	3
+strained gulping and swallowing	3
+tense closed-mouth vocalization	3
+quiet closed-mouth vocalization	2
+audible gulping and swallowing	3
+closed-mouth affirmative grunt	3
+closed-mouth contemplative hum	3
+contemplative closed-mouth hum	3
+sharp inhalation through teeth	3
+strained closed-mouth grunting	3
+tiny closed-mouth vocalization	3
+soft closed-mouth vocalization	2
+strained closed-mouth delivery	2
+strained closed-mouth groaning	2
+closed-mouth chewing delivery	3
+continuous wet slurping sound	3
+gulping and swallowing sounds	3
+hissed through clenched teeth	3
+muffled closed-mouth delivery	3
+muffled closed-mouth groaning	3
+reluctant closed-mouth murmur	3
+sharp frustrated tongue click	3
+strained closed-mouth moaning	3
+strained closed-mouth whimper	3
+stylized throat-clearing tone	3
+affirmative closed-mouth hum	3
+breathy closed-mouth chuckle	3
+breathy closed-mouth moaning	3
+choked sobbing and sniffling	3
+closed-mouth affirmative hum	3
+closed-mouth hummed delivery	3
+closed-mouth questioning hum	3
+hesitant closed-mouth murmur	3
+prolonged wet slurping sound	3
+strained closed-mouth groans	3
+strained closed-mouth grunts	3
+strained gagging and gulping	3
+sustained closed-mouth groan	3
+questioning closed-mouth hum	2
+breathy closed-mouth giggle	3
+breathy closed-mouth murmur	3
+choked coughing and gagging	3
+choked coughing and gasping	3
+closed-mouth chewing sounds	3
+continuous wet mouth sounds	3
+muffled closed-mouth grunts	3
+repeated wet kissing sounds	3
+repeated wet sucking sounds	3
+soft unvoiced kissing sound	3
+startled closed-mouth grunt	3
+strained closed-mouth moans	3
+strained closed-mouth sound	3
+sustained closed-mouth moan	3
+tearful whimper and sniffle	3
+thoughtful closed-mouth hum	3
+trembling closed-mouth moan	3
+wavering closed-mouth groan	3
+strained closed-mouth groan	2
+strained closed-mouth grunt	2
+breathy closed-mouth groan	3
+breathy closed-mouth sound	3
+breathy yawn-like delivery	3
+clipped closed-mouth sound	3
+faint closed-mouth whimper	3
+lingering closed-mouth hum	3
+lip-smacking kissing sound	3
+mouth click and inhalation	3
+muffled closed-mouth grunt	3
+muffled closed-mouth sound	3
+quiet closed-mouth chuckle	3
+quiet closed-mouth whimper	3
+reluctant closed-mouth hum	3
+satisfied closed-mouth hum	3
+sharp annoyed tongue click	3
+short closed-mouth whimper	3
+sleepy closed-mouth murmur	3
+sustained closed-mouth hum	3
+wet gagging and swallowing	3
+wet gulping and swallowing	3
+wet tongue-flicking sounds	3
+with wet swallowing sounds	3
+yawn-like sighing delivery	3
+muffled closed-mouth groan	2
+strained closed-mouth moan	2
+wavering closed-mouth moan	2
+abrupt closed-mouth grunt	3
+breathy voiced kiss sound	3
+closed-mouth chewing hums	3
+closed-mouth nasal murmur	3
+creaky closed-mouth groan	3
+cute voiced kissing sound	3
+hesitant closed-mouth hum	3
+muffled closed-mouth moan	3
+quiet closed-mouth murmur	3
+rapid wet slurping sounds	3
+repeated wet mouth sounds	3
+rhythmic wet mouth sounds	3
+smug closed-mouth chuckle	3
+soft closed-mouth chuckle	3
+strained closed-mouth hum	3
+wavering closed-mouth hum	3
+wet smacking mouth sounds	3
+breathy closed-mouth moan	2
+faint closed-mouth murmur	2
+soft closed-mouth whimper	2
+wet slurping mouth sounds	2
+brief closed-mouth grunt	3
+closed-mouth nasal groan	3
+closed-mouth nasal grunt	3
+closed-mouth nasal sound	3
+faint closed-mouth grunt	3
+faint closed-mouth sound	3
+lip smack and inhalation	3
+muffled closed-mouth hum	3
+pensive closed-mouth hum	3
+playful closed-mouth hum	3
+quiet closed-mouth grunt	3
+quiet closed-mouth sound	3
+rapid wet sucking sounds	3
+rising closed-mouth moan	3
+shaky exhale and sniffle	3
+sharp closed-mouth grunt	3
+short closed-mouth sound	3
+sniffle and shaky breath	3
+soft closed-mouth giggle	3
+tense closed-mouth groan	3
+tense closed-mouth grunt	3
+tense closed-mouth sound	3
+tight closed-mouth sound	3
+tiny closed-mouth murmur	3
+weary closed-mouth groan	3
+wet coughing and gagging	3
+wet gagging and coughing	3
+wet gagging and retching	3
+wet gurgling and choking	3
+wet slurping and gasping	3
+wet slurping and gulping	3
+wet sucking mouth sounds	3
+with wet slurping sounds	3
+breathy closed-mouth hum	2
+short closed-mouth grunt	2
+sniffle and shaky inhale	2
+soft closed-mouth murmur	2
+wet slurping mouth sound	2
+close-mic kissing sound	3
+closed-mouth nasal hums	3
+closed-mouth nasal moan	3
+drawn-out kissing sound	3
+faint closed-mouth moan	3
+gentle closed-mouth hum	3
+nasal closed-mouth moan	3
+quiet closed-mouth moan	3
+rapid wet tongue sounds	3
+rising closed-mouth hum	3
+short closed-mouth moan	3
+sleepy closed-mouth hum	3
+soft closed-mouth groan	3
+soft closed-mouth moans	3
+soft closed-mouth sound	3
+soft lip-smacking sound	3
+speaking through a yawn	3
+tense closed-mouth moan	3
+tiny closed-mouth grunt	3
+tiny closed-mouth sound	3
+wet choking and gasping	3
+wet gagging and choking	3
+wet gagging and gasping	3
+wet gagging and gulping	3
+wet gulping and gagging	3
+wet gulping and gasping	3
+wet kissing-like sounds	3
+wet sniffle and whimper	3
+wet sobbing and gasping	3
+wet sucking mouth sound	3
+with wet chewing sounds	3
+with wet gulping sounds	3
+with wet kissing sounds	3
+with wet sucking sounds	3
+lip-smacking kiss sound	2
+soft closed-mouth grunt	2
+wet lip-smacking sounds	2
+breathy yawn-like sigh	3
+choked catch in throat	3
+choked sob and sniffle	3
+closed-mouth nasal hum	3
+low closed-mouth grunt	3
+rapid wet mouth sounds	3
+shaky gasp and sniffle	3
+shaky sigh and sniffle	3
+short closed-mouth hum	3
+sniffle and shaky gasp	3
+soft closed-mouth hums	3
+soft wet kissing sound	3
+tense closed-mouth hum	3
+weary closed-mouth hum	3
+wet kissing-like sound	3
+brief closed-mouth hum	2
+faint closed-mouth hum	2
+quiet closed-mouth hum	2
+soft closed-mouth moan	2
+with wet tongue sounds	2
+wet lip-smacking sound	1
+faint wet mouth sound	3
+sleepy yawn-like sigh	3
+tiny closed-mouth hum	3
+two soft nasal sniffs	3
+soft closed-mouth hum	1
+with wet mouth sounds	1
+lip smack and breath	3
+lip smack and inhale	3
+low closed-mouth hum	3
+soft wet mouth sound	3
+wet gasp and swallow	3
+wet sniffle and gasp	2
+soft yawn-like sigh	3
+wet sniffle and sob	3
+wet slurp and gasp	3
+wet gulp and gasp	3
+wet sob and gasp	3
+
+## 3語
+
+muffled chewing vocalizations	3
+muffled chewing vocalization	3
+closed-mouth vocalizations	3
+deliberate throat clearing	3
+wet slurping vocalization	3
+closed-mouth vocalization	2
+audible swallowing sound	3
+stylized throat clearing	3
+wet muffled vocalization	3
+closed-mouth struggling	3
+closed-mouth whimpering	3
+deliberate throat clear	3
+frustrated tongue click	3
+vocalized kissing sound	3
+closed-mouth vocalizing	2
+audible nasal sniffing	3
+guttural gagging sound	3
+intimate kissing sound	3
+muffled gulping sounds	3
+irritated tongue click	2
+unvoiced kissing sound	2
+abrupt glottal cutoff	3
+acted throat clearing	3
+breathy kissing sound	3
+choked hiccuping sobs	3
+closed-mouth delivery	3
+closed-mouth groaning	3
+closed-mouth grunting	3
+muffled gulping sound	3
+sobbing and sniffling	3
+stylized throat clear	3
+tearful hiccuping sob	3
+through gritted teeth	3
+wet gurgling delivery	3
+wet swallowing sounds	3
+annoyed tongue click	3
+choked gagging sound	3
+choked glottal catch	3
+choked glottal sound	3
+choked gulping sound	3
+choked hiccuping sob	3
+closed-mouth chuckle	3
+closed-mouth gulping	3
+closed-mouth humming	3
+closed-mouth moaning	3
+closed-mouth whimper	3
+coughing and gasping	3
+crying and sniffling	3
+gentle kissing sound	3
+sharp wet inhalation	3
+slight glottal catch	3
+soft throat clearing	3
+voiced kissing sound	3
+wet gagging delivery	3
+wet swallowing sound	2
+abrupt glottal stop	3
+audible nasal sniff	3
+choked glottal stop	3
+choking and gagging	3
+closed-mouth giggle	3
+closed-mouth groans	3
+closed-mouth grunts	3
+high-pitched sneeze	3
+muffled mouth sound	3
+sharp glottal catch	3
+soft kissing sounds	3
+tense glottal catch	3
+tight glottal catch	3
+tight gulping sound	3
+unvoiced kiss sound	3
+wet smacking sounds	3
+brief glottal catch	2
+closed-mouth murmur	2
+wet slurping sounds	2
+brief glottal hold	3
+brief glottal stop	3
+brief throat clear	3
+closed-mouth moans	3
+drawn-out shushing	3
+lip-smacking sound	3
+quiet throat clear	3
+rapid wet slurping	3
+sharp glottal stop	3
+subtle mouth click	3
+subtle mouth sound	3
+wet breathy exhale	3
+wet gulping sounds	3
+wet licking sounds	3
+wet sobbing inhale	3
+closed-mouth groan	2
+closed-mouth grunt	2
+sharp tongue click	2
+soft kissing sound	2
+wet kissing sounds	2
+wet smacking sound	2
+wet slurping sound	1
+wet sucking sounds	1
+faint mouth click	3
+faint mouth sound	3
+gentle kiss sound	3
+long breathy yawn	3
+open-mouthed gasp	3
+quiet mouth click	3
+sharp mouth click	3
+soft breathy yawn	3
+soft throat clear	3
+wet choking sound	3
+wet licking sound	3
+wet mouth release	3
+wet muffled groan	3
+wet tongue sounds	3
+closed-mouth moan	2
+wet gagging sound	2
+wet gulping sound	2
+wet kissing sound	1
+wet sucking sound	1
+long sleepy yawn	3
+sharp wet inhale	3
+soft mouth sound	3
+wet lip-smacking	3
+wet mouth clicks	3
+wet muffled moan	3
+wet sobbing gasp	3
+closed-mouth hum	2
+soft mouth click	2
+wet tongue sound	2
+wet mouth sounds	1
+soft kiss sound	3
+wet gasping sob	3
+wet lip release	3
+wet mouth click	3
+wet mouth smack	3
+yawn-like groan	3
+wet mouth sound	1
+sharp wet gasp	3
+soft lip smack	3
+wet kiss sound	3
+yawn-like sigh	3
+wet lip-smack	3
+wet lip sound	2
+wet lip smack	1
+
+## 2語
+
+sniffing inhalation	3
+audible swallowing	3
+prolonged shushing	3
+sustained shushing	3
+gurgling delivery	3
+guttural coughing	3
+guttural retching	3
+strained coughing	3
+wet vocalizations	3
+audible sniffing	3
+breathy coughing	3
+breathy shushing	3
+gagging delivery	3
+guttural gagging	3
+rhythmic gulping	3
+sleepily yawning	3
+strained gagging	3
+strained gulping	3
+swallowing sound	3
+wet vocalization	3
+yawning delivery	3
+audible gulping	3
+audible sniffle	3
+choked coughing	3
+clearing throat	3
+muffled gagging	3
+muffled gulping	3
+tearful sniffle	3
+audible swallow	2
+throat clearing	2
+choked gagging	3
+choked gulping	3
+choked sniffle	3
+hiccuping sobs	3
+kissing sounds	3
+light coughing	3
+sniffing sound	3
+strained cough	3
+wet inhalation	3
+wet vocalizing	3
+audible sniff	3
+clears throat	3
+faint sniffle	3
+glottal catch	3
+gulping sound	3
+hiccuping sob	3
+quiet sniffle	3
+shaky sniffle	3
+sharp sniffle	3
+stifled cough	3
+strained gulp	3
+kissing sound	1
+breathy yawn	3
+choked cough	3
+mouth clicks	3
+open-mouthed	3
+soft sniffle	3
+tongue click	3
+wet coughing	3
+wet delivery	3
+wet gurgling	3
+wet slurping	3
+yawning sigh	3
+yawning tone	3
+audible gulp	2
+throat clear	2
+closed-mouth	1
+choked gulp	3
+sharp cough	3
+sleepy yawn	3
+wet gagging	3
+wet gulping	3
+wet sobbing	3
+wet swallow	3
+mouth click	2
+wet sniffle	2
+soft sniff	3
+kiss sound	2
+wet groan	3
+wet slurp	3
+yawn-like	2
+lip smack	1
+wet gasp	2
+wet gulp	2
+wet sob	3
+
+## 1語
+
+glottalized	3
+hiccuping	3
+swallowed	3
+gurgling	3
+slurping	3
+sniffles	3
+coughing	2
+sniffing	2
+chewing	3
+gagging	3
+glottal	3
+swallow	3
+throaty	3
+gulping	2
+yawning	2
+sniffle	1
+cough	3
+sniff	2
+yawn	3
+wet	1

@@ -1,0 +1,733 @@
+# 笑い（笑う言い方と笑い声）（709語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+high-pitched breathy giggle and quick inhale	3
+soft breathy giggle and long airy sigh	3
+
+## 6語
+
+high-pitched breathy giggle and inhale	3
+high-pitched squeak and breathy giggle	3
+short breathy giggle and quick inhale	3
+soft breathy chuckle and quick inhale	3
+speaking with a light breathy chuckle	3
+high-pitched breathy giggle and gasp	3
+high-pitched breathy giggle and sigh	3
+high-pitched giggle and quick inhale	3
+soft breathy giggle and quick inhale	3
+breathy giggle and wet mouth sounds	3
+soft breathy sigh and faint chuckle	3
+soft nasal chuckle and breathy sigh	3
+soft breathy sigh and faint giggle	3
+soft breathy sigh and light giggle	3
+soft breathy sigh and quiet giggle	3
+soft nasal hum and breathy chuckle	3
+breathy giggle and long airy sigh	3
+soft breathy giggle and airy sigh	3
+soft breathy giggle and long sigh	3
+soft breathy sigh and airy giggle	3
+soft nasal hum and breathy giggle	3
+soft breathy sigh and shy giggle	3
+
+## 5語
+
+soft breathy chuckle and inhalation	3
+soft giggle and breathy inhalation	3
+soft breathy giggle and inhalation	2
+short high-pitched breathy giggle	3
+speaking through a breathy giggle	3
+breathy chuckle and sharp inhale	3
+speaking through a light chuckle	3
+breathy chuckle and quick inhale	2
+quiet breathy chuckle and inhale	2
+breathy chuckle and soft inhale	3
+quiet breathy giggle and exhale	3
+quiet breathy giggle and inhale	3
+short breathy giggle and inhale	3
+soft breathy giggle and panting	3
+breathy giggle and quick inhale	2
+breathy giggle and sharp inhale	2
+soft breathy chuckle and exhale	2
+soft breathy chuckle and inhale	1
+airy giggle and breathy exhale	3
+airy giggle and breathy inhale	3
+breathy chuckle and quick gasp	3
+breathy exhale and soft giggle	3
+breathy giggle and soft inhale	3
+breathy laugh and quick inhale	3
+breathy laugh and sharp inhale	3
+breathy sigh and faint chuckle	3
+breathy sigh and light chuckle	3
+breathy sigh and quiet chuckle	3
+quiet breathy chuckle and sigh	3
+soft giggle and breathy exhale	3
+soft giggle and breathy inhale	3
+soft breathy giggle and exhale	2
+soft breathy giggle and inhale	1
+breathy chuckle and long sigh	3
+breathy gasp and soft chuckle	3
+breathy giggle and quick gasp	3
+breathy giggle and sharp gasp	3
+breathy sigh and faint giggle	3
+breathy sigh and light giggle	3
+breathy sigh and quiet giggle	3
+breathy sigh and soft chuckle	3
+quiet breathy giggle and sigh	3
+shaky breathy giggle and gasp	3
+sharp breathy gasp and giggle	3
+sharp gasp and breathy giggle	3
+shy breathy giggle and inhale	3
+soft breathy chuckle and gasp	3
+soft breathy laugh and inhale	3
+soft breathy sigh and chuckle	3
+soft nasal chuckle and inhale	3
+speaking with a light chuckle	3
+soft breathy chuckle and sigh	2
+airy giggle and breathy sigh	3
+airy giggle and quick inhale	3
+breathy gasp and airy giggle	3
+breathy gasp and soft giggle	3
+breathy giggle and airy sigh	3
+breathy giggle and long sigh	3
+breathy giggle and soft sigh	3
+breathy sigh and airy giggle	3
+high-pitched giggle and gasp	3
+soft breathy giggle and gasp	3
+soft giggle and breathy sigh	3
+soft giggle and quick inhale	3
+soft hum and breathy chuckle	3
+with a brief breathy chuckle	3
+with a light breathy chuckle	3
+breathy sigh and soft giggle	2
+soft breathy giggle and sigh	2
+soft breathy sigh and giggle	2
+airy giggle and soft inhale	3
+breathy giggle and soft hum	3
+soft breathy giggle and hum	3
+soft hum and breathy giggle	3
+with a soft breathy chuckle	3
+soft nasal hum and giggle	3
+
+## 4語
+
+speaking through breathless laughter	3
+speaking through suppressed laughter	2
+laughing breathily through speech	3
+mildly amused conversational tone	3
+speaking through breathy laughter	3
+high-pitched breathless giggling	3
+high-pitched breathless laughter	3
+speaking through breathy giggles	3
+breathless giggling and gasping	3
+breathy chuckle-like exhalation	3
+high-pitched mischievous giggle	3
+laughing lightly through speech	3
+bemused and mildly exasperated	3
+high-pitched breathless giggle	3
+high-pitched cackling laughter	3
+laughing softly through speech	3
+breathy chuckle and inhalation	2
+amused and slightly flustered	3
+gently amused character voice	3
+giggling softly and breathily	3
+high-pitched breathless laugh	3
+high-pitched breathy laughter	3
+high-pitched mocking laughter	3
+high-pitched theatrical laugh	3
+lightly amused narrative tone	3
+mildly bemused narrative tone	3
+reassuring and lightly amused	3
+breathy giggle and inhalation	2
+high-pitched breathy giggling	2
+breathy closed-mouth chuckle	3
+breathy giggling and panting	3
+breathy laugh and inhalation	3
+exasperated and wryly amused	3
+fondly amused narrative tone	3
+gently amused narrative tone	3
+high-pitched squealing laugh	3
+playfully haughty and amused	3
+soft breathy sighing chuckle	3
+mildly amused narrative tone	2
+wryly amused character voice	2
+breathy chuckle and panting	3
+breathy chuckle-like exhale	3
+breathy closed-mouth giggle	3
+breathy giggles and panting	3
+high-pitched cackling laugh	3
+high-pitched manic cackling	3
+high-pitched mocking giggle	3
+high-pitched playful giggle	3
+high-pitched raspy cackling	3
+high-pitched squeaky giggle	3
+high-pitched teasing giggle	3
+mildly surprised and amused	3
+panting and breathy chuckle	3
+quiet breathy nasal chuckle	3
+short breathy nasal chuckle	3
+soft amused breathy release	3
+soft breathy sighing giggle	3
+wryly amused narrative tone	3
+high-pitched breathy giggle	2
+airy giggle and inhalation	3
+breathless giggle and gasp	3
+breathy chuckle and exhale	3
+high-pitched breathy laugh	3
+high-pitched mocking laugh	3
+panting and breathy giggle	3
+quiet closed-mouth chuckle	3
+speaking through a chuckle	3
+breathy chuckle and inhale	2
+breathy giggle and panting	2
+soft breathy nasal chuckle	2
+breathy giggle and exhale	3
+breathy giggles and gasps	3
+breathy laugh and panting	3
+breathy laugh-like exhale	3
+giggling through the word	3
+light high-pitched giggle	3
+smug closed-mouth chuckle	3
+soft breathy chuckle-sigh	3
+soft breathy nasal giggle	3
+soft breathy sigh-chuckle	3
+soft closed-mouth chuckle	3
+speaking through a giggle	3
+short high-pitched giggle	2
+breathy giggle and inhale	1
+amused burst of laughter	3
+breathy chuckle in voice	3
+breathy gasp and chuckle	3
+breathy sigh and chuckle	3
+high-pitched airy giggle	3
+low breathy smug chuckle	3
+soft breathy sigh-giggle	3
+soft closed-mouth giggle	3
+soft high-pitched giggle	3
+breathy chuckle and gasp	2
+breathy chuckle and sigh	2
+breathy laugh and inhale	2
+airy chuckle and inhale	3
+breathy laugh-like gasp	3
+giggle and quick inhale	3
+giggle and sharp inhale	3
+soft chuckle and inhale	3
+breathy gasp and giggle	2
+breathy giggle and gasp	2
+breathy giggle and sigh	2
+breathy sigh and giggle	2
+airy giggle and breath	3
+airy giggle and exhale	3
+breathy laugh and sigh	3
+fond and gently amused	3
+light chuckle in voice	3
+soft giggle and breath	3
+soft giggle and inhale	3
+weary and wryly amused	3
+airy giggle and inhale	2
+breathy laugh and gasp	2
+with a breathy chuckle	2
+airy chuckle and sigh	3
+soft chuckle in voice	3
+with a breathy giggle	3
+airy giggle and gasp	3
+airy giggle and sigh	3
+with a soft chuckle	3
+
+## 3語
+
+amused conversational tone	3
+breathy mischievous giggle	3
+quiet affectionate chuckle	3
+breathy amused exhalation	3
+flustered breathy chuckle	3
+speaking through laughter	2
+breathy delighted giggle	3
+breathy scoffing chuckle	3
+chuckling through speech	3
+chuckling while speaking	3
+delighted breathy giggle	3
+lightly amused narration	3
+self-deprecating chuckle	3
+soft affectionate giggle	3
+stifled breathy giggling	3
+strained breathy chuckle	3
+trailing breathy chuckle	3
+amused and affectionate	3
+awkward breathy chuckle	3
+bemused and exasperated	3
+breathy awkward chuckle	3
+breathy mocking chuckle	3
+breathy nervous chuckle	3
+exhausted sighing laugh	3
+gently amused narration	3
+giggling while speaking	3
+mildly amused narration	3
+soft mischievous giggle	3
+stifled breathy chuckle	3
+trailing breathy giggle	3
+breathy sighing chuckle	2
+giggling through speech	2
+nervous breathy chuckle	2
+laughing through speech	1
+amused character voice	3
+bemused narrative tone	3
+bitter breathy chuckle	3
+breathy bashful giggle	3
+breathy hummed chuckle	3
+breathy mocking giggle	3
+breathy nervous giggle	3
+breathy scoffing laugh	3
+breathy sighing giggle	3
+breathy stifled giggle	3
+breathy teasing giggle	3
+exasperated and amused	3
+excited breathy giggle	3
+gentle breathy chuckle	3
+laughing through tears	3
+laughing through words	3
+light breathy laughter	3
+nervous breathy giggle	3
+playful breathy giggle	3
+quiet breathy giggling	3
+soft amused inhalation	3
+soft breathy chuckling	3
+stifled breathy giggle	3
+trailing breathy laugh	3
+wryly amused narration	3
+breathy amused chuckle	2
+light breathy giggling	2
+soft amused exhalation	2
+amused narrative tone	3
+breathy amused exhale	3
+breathy amused giggle	3
+breathy mocking laugh	3
+breathy nervous laugh	3
+breathy panting laugh	3
+breathy sighing laugh	3
+high-pitched laughing	3
+holding back laughter	3
+nervous breathy laugh	3
+playful nasal chuckle	3
+quick breathy chuckle	3
+raspy breathy chuckle	3
+rough breathy chuckle	3
+shaky breathy chuckle	3
+short mocking chuckle	3
+soft breathy giggling	3
+stifled breathy laugh	3
+with gentle amusement	3
+breathy nasal chuckle	2
+faint breathy chuckle	2
+high-pitched cackling	2
+high-pitched giggling	2
+high-pitched laughter	2
+brief breathy chuckle	1
+light breathy chuckle	1
+quiet breathy chuckle	1
+short breathy chuckle	1
+amused and flustered	3
+amused and impressed	3
+amused and intrigued	3
+amused nasal chuckle	3
+breathy amused laugh	3
+breathy amused scoff	3
+breathy chuckle-sigh	3
+breathy nasal giggle	3
+breathy smug chuckle	3
+closed-mouth chuckle	3
+flustered and amused	3
+light bashful giggle	3
+light playful giggle	3
+quick breathy giggle	3
+quiet amused chuckle	3
+quiet bashful giggle	3
+raspy cackling laugh	3
+shaky breathy giggle	3
+short mocking giggle	3
+short playful giggle	3
+slightly amused tone	3
+smug breathy chuckle	3
+soft breathy giggles	3
+soft mocking chuckle	3
+soft nervous chuckle	3
+soft trailing giggle	3
+surprised and amused	3
+sweet breathy giggle	3
+tiny breathy chuckle	3
+warm breathy chuckle	3
+weak breathy chuckle	3
+brief breathy giggle	2
+faint breathy giggle	2
+light breathy giggle	1
+quiet breathy giggle	1
+short breathy giggle	1
+soft breathy chuckle	1
+amused sighing tone	3
+breathy amused sigh	3
+breathy smug giggle	3
+brief breathy laugh	3
+brief nasal snicker	3
+brief quiet chuckle	3
+cheerful and amused	3
+closed-mouth giggle	3
+coyly amused giggle	3
+cute breathy giggle	3
+dry breathy chuckle	3
+faint nasal chuckle	3
+light nasal chuckle	3
+lightly amused tone	3
+quick amused breath	3
+quick breathy laugh	3
+quiet breathy laugh	3
+quiet nasal snicker	3
+shaky breathy laugh	3
+sharp breathy laugh	3
+short nasal chuckle	3
+short raspy chuckle	3
+shy breathy chuckle	3
+soft amused chuckle	3
+soft bashful giggle	3
+soft hummed chuckle	3
+soft nervous giggle	3
+soft playful giggle	3
+soft teasing giggle	3
+with mild amusement	3
+brief nasal chuckle	2
+high-pitched giggle	2
+light breathy laugh	2
+low breathy chuckle	2
+quiet nasal chuckle	2
+short breathy laugh	2
+tiny breathy giggle	2
+soft breathy giggle	1
+breathy laugh-sigh	3
+brief airy chuckle	3
+brief nasal giggle	3
+brief soft chuckle	3
+faint airy chuckle	3
+gently amused tone	3
+haughty and amused	3
+high-pitched laugh	3
+light airy chuckle	3
+mildly amused tone	3
+playful and amused	3
+quiet airy chuckle	3
+quiet nasal giggle	3
+quiet smug chuckle	3
+short nasal giggle	3
+short smug chuckle	3
+smug nasal chuckle	3
+soft amused breath	3
+teasing and amused	3
+tiny breathy laugh	3
+amused and teasing	2
+shy breathy giggle	2
+soft amused exhale	2
+soft breathy laugh	2
+soft nasal chuckle	1
+coy nasal chuckle	3
+faint airy giggle	3
+short airy giggle	3
+short cute giggle	3
+short smug giggle	3
+soft smug chuckle	3
+wryly amused tone	3
+light airy giggle	2
+quiet airy giggle	2
+soft airy chuckle	2
+soft nasal giggle	1
+drawn-out giggle	3
+light airy laugh	3
+quiet shy giggle	3
+soft smug giggle	3
+soft airy giggle	2
+fond and amused	3
+soft shy giggle	3
+warm and amused	3
+coy and amused	2
+
+## 2語
+
+condescendingly amused	3
+exasperated amusement	3
+laughing breathlessly	3
+affectionate chuckle	3
+laughing exclamation	3
+mischievous giggling	3
+amused exasperation	3
+amused storytelling	3
+boisterous laughter	3
+breathless giggling	3
+chuckling breathily	3
+hysterical laughter	3
+hysterically amused	3
+mischievous chuckle	3
+theatrical laughter	3
+triumphant laughter	3
+affectionate giggle	2
+breathless laughter	2
+amused exclamation	3
+breathless chuckle	3
+breathy snickering	3
+cascading laughter	3
+embarrassed giggle	3
+energetic laughter	3
+exuberant laughter	3
+flustered giggling	3
+giggling bashfully	3
+suppressed chuckle	3
+suppressed snicker	3
+amused realization	2
+laughing breathily	2
+mischievous giggle	2
+giggling breathily	1
+bemused disbelief	3
+breathy chuckling	3
+briefly chuckling	3
+cackling laughter	3
+cheerful laughter	3
+chuckling lightly	3
+flustered chuckle	3
+fluttering giggle	3
+gravelly laughter	3
+laughing slightly	3
+lightly chuckling	3
+maniacal cackling	3
+menacingly amused	3
+mocking amusement	3
+quietly chuckling	3
+rhythmic laughter	3
+sheepishly amused	3
+suppressed giggle	3
+trembling chuckle	3
+breathless giggle	2
+exhausted chuckle	2
+laughing brightly	2
+amused chuckling	3
+amused narration	3
+awkwardly amused	3
+bashful giggling	3
+bashfully amused	3
+boisterous laugh	3
+booming laughter	3
+breathy cackling	3
+chuckling softly	3
+contented giggle	3
+delighted giggle	3
+exhausted giggle	3
+giggling lightly	3
+gleeful cackling	3
+gleeful laughter	3
+haughty laughter	3
+knowingly amused	3
+mocking laughter	3
+playful laughter	3
+relieved chuckle	3
+scheming chuckle	3
+scoffing chuckle	3
+sheepish chuckle	3
+sinister chuckle	3
+softly chuckling	3
+stifled giggling	3
+strained chuckle	3
+suppressed laugh	3
+teasingly amused	3
+theatrical laugh	3
+triumphant laugh	3
+whispered giggle	3
+amused disbelief	2
+breathless laugh	2
+breathy giggling	2
+breathy laughter	2
+flustered giggle	2
+laughing lightly	2
+playful giggling	2
+playfully amused	2
+slightly bemused	2
+trembling giggle	2
+amused giggling	3
+amused laughter	3
+amused surprise	3
+awkward chuckle	3
+bashful chuckle	3
+bitterly amused	3
+bouncy laughter	3
+breathy giggles	3
+breathy snicker	3
+bright laughter	3
+bubbly giggling	3
+bubbly laughter	3
+cheerful giggle	3
+chuckle-infused	3
+energetic laugh	3
+exhausted laugh	3
+flustered laugh	3
+hearty laughter	3
+mocking chuckle	3
+nervous chuckle	3
+panting chuckle	3
+playful chuckle	3
+pleased chuckle	3
+quietly bemused	3
+relieved giggle	3
+sighing chuckle	3
+slightly giggly	3
+softly giggling	3
+stifled chuckle	3
+stifled snicker	3
+tearful chuckle	3
+tenderly amused	3
+trailing giggle	3
+trembling laugh	3
+wistful chuckle	3
+giggling softly	2
+laughing softly	2
+sheepish giggle	2
+slightly amused	2
+teasing chuckle	2
+breathy chuckle	1
+awkward giggle	3
+boastful laugh	3
+cackling laugh	3
+calmly bemused	3
+cheerful laugh	3
+coyly giggling	3
+excited giggle	3
+faintly amused	3
+gentle chuckle	3
+gently bemused	3
+gravelly laugh	3
+gruffly amused	3
+guttural laugh	3
+hearty chuckle	3
+manic cackling	3
+manic laughter	3
+mocking giggle	3
+nervous giggle	3
+panting giggle	3
+pleased giggle	3
+rapid giggling	3
+rapid laughter	3
+raspy cackling	3
+raspy laughter	3
+sheepish laugh	3
+shyly giggling	3
+smug chuckling	3
+squeaky giggle	3
+tearful giggle	3
+winded chuckle	3
+amused chuckle	2
+bashful giggle	2
+mildly bemused	2
+quietly amused	2
+stifled giggle	2
+teasing giggle	2
+breathy giggle	1
+lightly amused	1
+playful giggle	1
+airy giggling	3
+airy laughter	3
+awkward laugh	3
+booming laugh	3
+bubbly giggle	3
+calmly amused	3
+dryly bemused	3
+gasping laugh	3
+gentle giggle	3
+giggling sigh	3
+giggling tone	3
+gleeful laugh	3
+grimly amused	3
+haughty laugh	3
+laughing tone	3
+mocking laugh	3
+nasal chuckle	3
+nervous laugh	3
+open laughter	3
+panting laugh	3
+playful laugh	3
+short chuckle	3
+sighing laugh	3
+sleepy giggle	3
+smugly amused	3
+softly amused	3
+subtly amused	3
+teasing laugh	3
+ticklish tone	3
+weakly amused	3
+weary chuckle	3
+brief chuckle	2
+coldly amused	2
+darkly amused	2
+fondly amused	2
+light chuckle	2
+quiet chuckle	2
+raspy chuckle	2
+stifled laugh	2
+wryly bemused	2
+amused giggle	1
+breathy laugh	1
+gently amused	1
+mildly amused	1
+warmly amused	1
+amused scoff	3
+bemused tone	3
+bouncy laugh	3
+brief giggle	3
+bright laugh	3
+coy giggling	3
+fond chuckle	3
+forced laugh	3
+happy giggle	3
+hearty laugh	3
+nasal giggle	3
+short giggle	3
+slyly amused	3
+warm chuckle	3
+weak chuckle	3
+airy chuckle	2
+amused laugh	2
+coyly amused	2
+dryly amused	2
+light giggle	2
+quiet giggle	2
+shyly amused	2
+smug chuckle	2
+soft chuckle	1
+wryly amused	1
+amused sigh	3
+coy chuckle	3
+light laugh	3
+raspy laugh	3
+short laugh	3
+smug giggle	3
+weak giggle	3
+wry chuckle	3
+amused tone	2
+airy giggle	1
+soft giggle	1
+amused hum	3
+smug laugh	3
+airy laugh	2
+coy giggle	2
+shy giggle	2
+
+## 1語
+
+chuckling	2
+cackling	3
+chuckles	3
+laughter	3
+ticklish	2
+giggling	1
+laughing	1
+snicker	3
+bemused	1
+chuckle	1
+giggly	2
+amused	1
+giggle	1
+laugh	3

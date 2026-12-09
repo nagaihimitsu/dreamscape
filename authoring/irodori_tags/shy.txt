@@ -1,0 +1,605 @@
+# 照れ・恥ずかしさ・はにかみ（584語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+short flustered vocalization and quick breath	3
+fading into a fragile near-whisper	3
+coyly drawn-out with rising pitch	3
+soft breathy sigh and shy giggle	3
+
+## 5語
+
+breathy gasp and flustered vocalization	3
+flustered vocalization and quick gasp	3
+quick gasp and flustered vocalization	3
+sharp gasp and flustered vocalization	3
+quick flustered intake of breath	3
+shy breathy giggle and inhale	3
+
+## 4語
+
+short flustered breathy vocalization	3
+short flustered vocalized hesitation	3
+flustered and playfully exasperated	3
+slightly flustered character voice	3
+apologetic and slightly flustered	3
+flustered and bashfully defensive	3
+flustered and playfully defensive	3
+flustered and playfully indignant	3
+slightly flustered and apologetic	3
+slightly flustered and reassuring	3
+slightly flustered narrative tone	3
+vulnerable and slightly trembling	3
+reassuring and slightly flustered	2
+assertive and slightly flustered	3
+defensive and slightly flustered	3
+flustered and mildly exasperated	3
+flustered and playfully scolding	3
+short flustered vocalized breath	3
+short flustered vocalized intake	3
+slightly flustered and defensive	3
+surprised and slightly flustered	3
+cheerful and slightly flustered	3
+relieved and slightly flustered	3
+self-deprecating narrative tone	3
+slightly flustered and hesitant	3
+soft flustered vocalized breath	3
+curious and slightly flustered	3
+excited and slightly flustered	3
+mildly surprised and flustered	3
+short flustered vocalized gasp	3
+slightly flustered and breathy	3
+slightly flustered and earnest	3
+slightly flustered and hurried	3
+earnest and slightly flustered	2
+amused and slightly flustered	3
+coy and playfully exasperated	3
+earnest and slightly sheepish	3
+flustered moaning and gasping	3
+flustered moaning and panting	3
+gentle and slightly flustered	3
+heavily breathy and flustered	3
+high-pitched flustered shriek	3
+high-pitched flustered squeak	3
+high-pitched flustered squeal	3
+polite and slightly flustered	3
+short flustered breathy sound	3
+brief flustered nasal murmur	3
+coy and playfully apologetic	3
+eager and slightly flustered	3
+earnest and slightly bashful	3
+short flustered nasal murmur	3
+slightly bashful and breathy	3
+wistful and self-deprecating	3
+coy and playfully defensive	3
+short flustered nasal grunt	3
+short flustered nasal sound	3
+short flustered vocal catch	3
+coy and playfully pleading	3
+coy and slightly flustered	3
+flustered gasp and stammer	3
+flustered intake of breath	3
+high-pitched and flustered	3
+tiny flustered vocal catch	3
+brief flustered nasal hum	3
+coy and playfully pouting	3
+coy and playfully teasing	3
+drawn-out flustered groan	3
+playfully coy and breathy	3
+short flustered nasal hum	3
+earnest and slightly shy	3
+slightly shy and breathy	3
+coy and gently pleading	3
+coy and playfully sulky	3
+coy and gently chiding	3
+coy and gently teasing	3
+coy and mildly sulky	3
+coy and drawn-out	3
+
+## 3語
+
+flustered stammering vocalization	3
+flustered breathy vocalization	3
+flustered vocalized hesitation	3
+slightly flustered realization	3
+brief flustered vocalization	3
+slightly flustered narration	3
+sudden flustered realization	3
+short flustered vocalization	2
+soft flustered vocalization	3
+tiny flustered vocalization	3
+flustered and affectionate	3
+flustered vocalized breath	3
+flustered vocalized intake	3
+playfully self-deprecating	3
+bewildered and vulnerable	3
+conflicted and vulnerable	3
+flustered and complaining	3
+flustered and embarrassed	3
+flustered and incredulous	3
+flustered and overwhelmed	3
+flustered and questioning	3
+flustered breathy chuckle	3
+flustered character voice	3
+flustered self-correction	3
+flustered vocalized groan	3
+flustered whimpering tone	3
+overwhelmed and flustered	3
+slightly self-deprecating	3
+vulnerable and reassuring	3
+exasperated and flustered	2
+flustered and exasperated	2
+affectionate and bashful	3
+astonished and flustered	3
+bashful and affectionate	3
+coyly and affectionately	3
+flustered and bewildered	3
+flustered and determined	3
+flustered and protesting	3
+flustered and reassuring	3
+flustered and stammering	3
+flustered and suspicious	3
+flustered and whimpering	3
+flustered vocalized sigh	3
+flustered yet reassuring	3
+hesitant and embarrassed	3
+lightly self-deprecating	3
+playfully self-conscious	3
+quietly self-deprecating	3
+reassuring yet flustered	3
+self-deprecating chuckle	3
+sheepish character voice	3
+vulnerable and trembling	3
+apologetic and flustered	2
+flustered and apologetic	2
+flustered and breathless	2
+flustered vocalized gasp	2
+shyly and affectionately	2
+breathless and flustered	1
+apologetic and sheepish	3
+awkward breathy chuckle	3
+breathy awkward chuckle	3
+embarrassed and breathy	3
+exhausted and flustered	3
+flustered and concerned	3
+flustered and demanding	3
+flustered and disgusted	3
+flustered and energetic	3
+flustered and exhausted	3
+flustered and impatient	3
+flustered and reluctant	3
+flustered and surprised	3
+flustered breathy groan	3
+flustered breathy sound	3
+gently self-deprecating	3
+hesitant and vulnerable	3
+impatient and flustered	3
+insistent and flustered	3
+mildly self-deprecating	3
+relieved and vulnerable	3
+sheepish and apologetic	3
+slightly flustered tone	3
+vulnerable and hesitant	3
+vulnerable and resigned	3
+defensive and flustered	2
+flustered and indignant	2
+flustered and insistent	2
+flustered and quivering	2
+indignant and flustered	2
+slightly self-conscious	2
+surprised and flustered	2
+vulnerable and pleading	2
+flustered and defensive	1
+flustered and trembling	1
+anxious and vulnerable	3
+apologetic and bashful	3
+breathy and vulnerable	3
+breathy bashful giggle	3
+breathy flustered gasp	3
+breathy flustered sigh	3
+brief flustered murmur	3
+flustered and admiring	3
+flustered and cheerful	3
+flustered and emphatic	3
+flustered and panicked	3
+flustered and relieved	3
+flustered and resigned	3
+flustered and scolding	3
+flustered and sheepish	3
+flustered and yearning	3
+flustered and yielding	3
+flustered breathy gasp	3
+flustered breathy sigh	3
+flustered nasal murmur	3
+hesitant and flustered	3
+hopeful and vulnerable	3
+panicked and flustered	3
+pleading and flustered	3
+quick flustered breath	3
+relieved and flustered	3
+short flustered breath	3
+short flustered exhale	3
+short flustered intake	3
+slightly sheepish tone	3
+startled and flustered	3
+strained and flustered	3
+touched and vulnerable	3
+vulnerable and wistful	3
+wistful and vulnerable	3
+earnest and vulnerable	2
+flustered and animated	2
+flustered and hesitant	2
+flustered and strained	2
+flustered and wavering	2
+flustered sighing tone	2
+wryly self-deprecating	2
+flustered and pleading	1
+bashful and flustered	3
+defiant and flustered	3
+flustered and annoyed	3
+flustered and anxious	3
+flustered and bashful	3
+flustered and defiant	3
+flustered and excited	3
+flustered and frantic	3
+flustered and playful	3
+flustered and pleased	3
+flustered and shocked	3
+flustered and tearful	3
+flustered nasal groan	3
+flustered nasal grunt	3
+flustered nasal sound	3
+flustered nasal whine	3
+flustered vocal onset	3
+frantic and flustered	3
+hesitant and sheepish	3
+hurried and flustered	3
+mildly self-conscious	3
+nervous and flustered	3
+self-deprecating tone	3
+sheepish and hesitant	3
+sheepish sighing tone	3
+short flustered groan	3
+slightly bashful tone	3
+soft flustered breath	3
+soft flustered exhale	3
+soft flustered murmur	3
+sudden flustered gasp	3
+teasing and flustered	3
+tender and vulnerable	3
+touched and flustered	3
+worried and flustered	3
+anxious and flustered	2
+breathy and flustered	2
+earnest and flustered	2
+excited and flustered	2
+flustered and breathy	2
+flustered and earnest	2
+flustered and hurried	2
+flustered and teasing	2
+flustered vocal catch	2
+shocked and flustered	2
+short flustered grunt	2
+affectionate and coy	3
+affectionate and shy	3
+amazed and flustered	3
+amused and flustered	3
+bashful and hesitant	3
+coy and confidential	3
+coyly and intimately	3
+flustered and amazed	3
+flustered and amused	3
+flustered and polite	3
+flustered and rushed	3
+flustered and tender	3
+hesitant and bashful	3
+light bashful giggle	3
+quiet bashful giggle	3
+relieved and bashful	3
+rushed and flustered	3
+sharp flustered gasp	3
+sheepish and breathy	3
+shy and affectionate	3
+shyly and hesitantly	3
+shyly and intimately	3
+soft flustered groan	3
+wryly self-conscious	3
+coy and affectionate	2
+flustered and urgent	2
+quick flustered gasp	2
+short flustered gasp	2
+urgent and flustered	2
+bashful and breathy	3
+bashful and pleased	3
+breathy and fragile	3
+coy and questioning	3
+coyly amused giggle	3
+coyly and breathily	3
+eager and flustered	3
+earnest and bashful	3
+earnestly and shyly	3
+flustered and whiny	3
+flustered nasal hum	3
+hurt and vulnerable	3
+pleased and bashful	3
+shy breathy chuckle	3
+shyly and breathily	3
+soft bashful giggle	3
+soft flustered gasp	3
+soft flustered sigh	3
+touched and bashful	3
+flustered and eager	2
+apologetic and shy	3
+coy and apologetic	3
+shy and vulnerable	3
+shyly and tenderly	3
+shyly trailing off	3
+timid and hesitant	3
+shy breathy giggle	2
+coy and confiding	3
+coy and expectant	3
+coy and indulgent	3
+coy and secretive	3
+coy and trembling	3
+coy nasal chuckle	3
+flustered and coy	3
+flustered and shy	3
+shy and exhausted	3
+shy and flustered	3
+shy and tentative	3
+coy and flustered	2
+timid and breathy	2
+coy and alluring	3
+coy and hesitant	3
+coy and wavering	3
+coy and yearning	3
+coy half-whisper	3
+hesitant and shy	3
+intimate and coy	3
+quiet shy giggle	3
+relieved and shy	3
+shy and intimate	3
+shy and pleading	3
+shy and relieved	3
+shy and yielding	3
+wryly self-aware	3
+coy and inviting	2
+coy and pleading	2
+shy and hesitant	2
+coy and intimate	1
+breathy and coy	3
+coy and curious	3
+coy and languid	3
+curious and coy	3
+earnest and shy	3
+playful and coy	3
+pleased and coy	3
+shy and bashful	3
+shy and curious	3
+shy and earnest	3
+shy and playful	3
+soft shy giggle	3
+teasing and coy	3
+touched and shy	3
+coy and breathy	2
+coy and playful	2
+coy and pleased	2
+coyly drawn out	2
+coyly drawn-out	2
+shy and breathy	2
+coy and teasing	1
+coy and cutesy	3
+gentle and shy	3
+shy and tender	3
+coy and amused	2
+
+## 2語
+
+flustered vocalizations	3
+emotionally vulnerable	3
+flustered vocalization	2
+playfully embarrassed	3
+sheepishly apologetic	3
+flustered exclamation	2
+flustered realization	2
+bashfully protesting	3
+flustered excitement	3
+flustered whimpering	3
+sheepish realization	3
+flustered stammering	2
+slightly embarrassed	2
+bashfully defensive	3
+embarrassed protest	3
+embarrassed whimper	3
+flustered amazement	3
+flustered disbelief	3
+flustered narration	3
+slightly vulnerable	3
+playfully flustered	2
+awkwardly cheerful	3
+coyly affectionate	3
+coyly disappointed	3
+embarrassed giggle	3
+flustered giggling	3
+flustered outburst	3
+flustered scolding	3
+giggling bashfully	3
+mildly embarrassed	3
+quietly vulnerable	3
+suddenly flustered	3
+flustered shouting	2
+playfully sheepish	2
+shyly affectionate	2
+slightly flustered	1
+bashfully excited	3
+bashfully pleased	3
+briefly flustered	3
+coyly complaining	3
+coyly inquisitive	3
+embarrassed groan	3
+flustered chuckle	3
+flustered gasping	3
+flustered moaning	3
+flustered panting	3
+flustered protest	3
+flustered sighing	3
+flustered stutter	3
+flustered urgency	3
+flustered whimper	3
+fragile disbelief	3
+lightly flustered	3
+quietly flustered	3
+sheepishly amused	3
+shyly questioning	3
+coyly exasperated	2
+coyly questioning	2
+flustered stammer	2
+playfully bashful	2
+slightly sheepish	1
+awkwardly amused	3
+awkwardly polite	3
+bashful giggling	3
+bashfully amused	3
+coyly apologetic	3
+coyly dismissive	3
+coyly persuasive	3
+coyly reassuring	3
+flustered breath	3
+flustered murmur	3
+flustered shriek	3
+flustered squeak	3
+flustered squeal	3
+gently flustered	3
+lightly sheepish	3
+sheepish chuckle	3
+shyly apologetic	3
+shyly determined	3
+shyly fascinated	3
+shyly protesting	3
+shyly reassuring	3
+slightly awkward	3
+coyly protesting	2
+flustered giggle	2
+mildly flustered	2
+self-deprecating	1
+slightly bashful	1
+awkward chuckle	3
+bashful chuckle	3
+bashfully happy	3
+coyly defensive	3
+coyly elongated	3
+coyly expectant	3
+coyly flustered	3
+coyly indulgent	3
+coyly insistent	3
+coyly reluctant	3
+coyly surprised	3
+flustered cries	3
+flustered gasps	3
+flustered grunt	3
+flustered laugh	3
+gently sheepish	3
+shyly concerned	3
+shyly defensive	3
+shyly delighted	3
+shyly expectant	3
+shyly flustered	3
+shyly insistent	3
+shyly surprised	3
+vulnerable tone	3
+flustered groan	2
+flustered shout	2
+mildly sheepish	2
+sheepish giggle	2
+awkward giggle	3
+coyly giggling	3
+coyly hesitant	3
+coyly inviting	3
+coyly resigned	3
+coyly scolding	3
+flustered yelp	3
+gently bashful	3
+mildly bashful	3
+sheepish laugh	3
+shyly admiring	3
+shyly giggling	3
+shyly inviting	3
+shyly pleading	3
+wryly sheepish	3
+bashful giggle	2
+coyly pleading	2
+flustered gasp	2
+flustered moan	2
+flustered sigh	2
+flustered tone	2
+self-conscious	2
+shyly grateful	2
+shyly hesitant	2
+shyly relieved	2
+awkward laugh	3
+coyly chiding	3
+coyly excited	3
+coyly playful	3
+coyly pleased	3
+coyly pouting	3
+coyly whining	3
+flustered cry	3
+playfully shy	3
+sheepish tone	3
+shyly playful	3
+shyly teasing	3
+shyly touched	3
+coyly curious	2
+coyly teasing	2
+playfully coy	2
+shyly curious	2
+shyly earnest	2
+shyly excited	2
+shyly hopeful	2
+shyly pleased	2
+bashful tone	3
+coy giggling	3
+coyly rising	3
+fragile tone	3
+guilt-ridden	3
+shyly polite	3
+shyly tender	3
+coyly amused	2
+shyly amused	2
+slightly coy	2
+slightly shy	2
+coy chuckle	3
+coyly proud	3
+coyly sulky	3
+coyly whiny	3
+shyly proud	3
+shyly eager	2
+shyly happy	2
+self-aware	3
+coy giggle	2
+shy giggle	2
+shy tone	3
+coy tone	2
+
+## 1語
+
+embarrassed	1
+vulnerable	1
+bashfully	3
+mortified	3
+flustered	1
+sheepish	1
+ashamed	3
+awkward	2
+fragile	2
+timidly	2
+bashful	1
+demure	2
+guilty	2
+coyly	1
+shyly	1
+timid	1
+coy	1
+shy	1

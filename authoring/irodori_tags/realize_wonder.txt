@@ -1,0 +1,539 @@
+# はっとする・気づく・感心する・見とれる（518語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+drawn-out breathy exclamation of realization	3
+drawn-out breathy sigh of realization	3
+drawn-out tone of sudden realization	3
+as if having a sudden idea	3
+
+## 5語
+
+breathy exclamation of sudden realization	3
+short breathy exclamation of realization	3
+soft breathy vocalization of realization	3
+high-pitched exclamation of realization	3
+soft breathy exclamation of realization	3
+short vocalized intake of realization	3
+drawn-out exclamation of realization	3
+short vocalized sound of realization	3
+short vocalized gasp of realization	3
+soft vocalized sound of realization	3
+breathy gasp of sudden realization	3
+breathy tone of sudden realization	3
+perking up with sudden realization	3
+soft vocalized gasp of realization	3
+sudden breathy gasp of realization	3
+breathy tone of quiet realization	3
+bright tone of sudden realization	3
+quick breathy gasp of realization	3
+sharp breathy gasp of realization	3
+short breathy gasp of realization	3
+soft breathy sound of realization	3
+sudden high-pitched startled gasp	3
+sudden high-pitched startled yelp	2
+breathy tone of mild realization	3
+long breathy sigh of realization	3
+soft breathy gasp of realization	3
+soft breathy sigh of realization	3
+sudden high-pitched breathy gasp	3
+sudden high-pitched startled cry	3
+sudden high-pitched strained cry	3
+drawn-out sigh of realization	3
+drawn-out tone of realization	3
+sudden loud high-pitched cry	3
+
+## 4語
+
+trembling with overwhelmed excitement	3
+trembling with overwhelmed affection	3
+brightening with sudden realization	3
+breathy exclamation of recognition	3
+clipped exclamation of realization	3
+trembling with overwhelmed emotion	3
+breathy exclamation of realization	2
+bright exclamation of realization	3
+trembling with overwhelmed relief	3
+quietly observant narrative tone	3
+sighing with dawning realization	3
+gently observant narrative tone	3
+overwhelmed moaning and gasping	3
+overwhelmed moaning and panting	3
+sudden high-pitched exclamation	3
+mildly surprised and impressed	3
+sighing with quiet realization	3
+wryly observant narrative tone	3
+trembling with overwhelmed joy	2
+breathy exclamation of wonder	3
+deeply moved and affectionate	3
+drawn-out breathy realization	3
+breathy gasp of recognition	3
+breathy sigh of recognition	3
+earnest and deeply grateful	3
+breathy gasp of realization	2
+breathy sigh of realization	2
+breathy tone of realization	2
+as if suddenly remembering	3
+bright tone of realization	3
+deeply moved and exhausted	3
+deeply moved and trembling	3
+drawn-out appreciative hum	3
+matter-of-fact realization	3
+sudden gasp of realization	3
+sudden high-pitched scream	3
+sudden high-pitched shriek	3
+sudden high-pitched squeak	3
+sudden high-pitched squeal	3
+deeply moved and relieved	3
+light gasp of realization	3
+short gasp of realization	3
+quick gasp of realization	2
+sharp gasp of realization	2
+breathy and deeply moved	3
+deeply moved and tearful	3
+earnest and deeply moved	3
+soft gasp of realization	3
+sudden high-pitched gasp	2
+sudden high-pitched yelp	2
+deeply moved and tender	3
+sudden high-pitched cry	2
+
+## 3語
+
+appreciative conversational tone	3
+slightly flustered realization	3
+observational narrative tone	3
+overwhelmed and affectionate	3
+slightly breathy realization	3
+sudden flustered realization	3
+sudden strained vocalization	3
+mildly surprised realization	2
+appreciative narrative tone	3
+breathy sighing realization	3
+sudden cheerful realization	3
+awestruck sighing delivery	3
+enthusiastic and impressed	3
+gently observant narration	3
+impressed and enthusiastic	3
+overwhelmed and breathless	3
+overwhelmed with gratitude	3
+overwhelmed with happiness	3
+sudden breathy exclamation	3
+sudden breathy realization	3
+sudden excited realization	3
+sudden playful realization	3
+breathless and overwhelmed	2
+overwhelmed with affection	2
+admiring and enthusiastic	3
+bright sudden realization	3
+cheerful and appreciative	3
+enthusiastic and grateful	3
+exhausted and overwhelmed	3
+flustered and overwhelmed	3
+impressed character voice	3
+observant character voice	3
+overwhelmed and exhausted	3
+overwhelmed and flustered	3
+overwhelmed and quivering	3
+sudden gentle realization	3
+trembling and overwhelmed	3
+wondering character voice	3
+wryly observant narration	3
+enthusiastic and admiring	2
+overwhelmed and trembling	2
+sudden bright realization	2
+admiring character voice	3
+earnest and appreciative	3
+grateful character voice	3
+high-pitched realization	3
+light sudden realization	3
+overwhelmed and blissful	3
+overwhelmed and pleading	3
+overwhelmed and strained	3
+overwhelmed and wavering	3
+overwhelmed with delight	3
+sighing with realization	3
+soft breathy realization	3
+strained and overwhelmed	3
+sudden quiet realization	3
+touched and affectionate	3
+trembling with gratitude	3
+with dawning realization	3
+overwhelmed sighing tone	2
+overwhelmed with emotion	2
+observant narrative tone	1
+breathy and overwhelmed	3
+dreamy and affectionate	3
+frantic and overwhelmed	3
+overwhelmed and frantic	3
+overwhelmed and tearful	3
+overwhelmed crying tone	3
+overwhelmed with relief	3
+piecing things together	3
+polite and appreciative	3
+reverent narrative tone	3
+soft sudden realization	3
+sudden mild realization	3
+surprised and impressed	3
+with gentle realization	3
+admiring narrative tone	2
+with sudden realization	2
+delighted and admiring	3
+exhausted and grateful	3
+flustered and admiring	3
+impressed and admiring	3
+impressed and animated	3
+impressed and cheerful	3
+impressed sighing tone	3
+overwhelmed and tender	3
+overwhelmed with bliss	3
+touched and vulnerable	3
+with quiet realization	3
+with sincere gratitude	3
+awestruck sighing tone	2
+cheerful and impressed	2
+admiring and cheerful	3
+admiring sighing tone	3
+curious and impressed	3
+curious and observant	3
+curious and wondering	3
+dreamy narrative tone	3
+earnest and impressed	3
+excited and impressed	3
+impressed and teasing	3
+sudden flustered gasp	3
+touched and flustered	3
+with mild realization	3
+with quiet admiration	3
+cheerful and admiring	2
+cheerful and grateful	2
+drawn-out realization	2
+relieved and grateful	2
+warm and appreciative	2
+admiring and breathy	3
+admiring and earnest	3
+admiring and excited	3
+admiring and wistful	3
+amused and impressed	3
+dreamy and delighted	3
+earnest and grateful	3
+earnest and reverent	3
+excited and grateful	3
+grateful and breathy	3
+relieved and touched	3
+sincere and grateful	3
+sudden mild surprise	3
+sudden startled gasp	3
+sudden startled yelp	3
+touched and relieved	3
+wistful and admiring	3
+with quiet gratitude	3
+earnest and admiring	2
+excited and admiring	2
+overwhelmed with joy	2
+bright and grateful	3
+dreamy and admiring	3
+dreamy sighing tone	3
+gentle and admiring	3
+grateful and gentle	3
+polite and grateful	3
+solemn and reverent	3
+sudden breathy gasp	3
+sudden startled cry	3
+sudden strained cry	3
+touched and bashful	3
+dreamy and breathy	3
+excited and dreamy	3
+relaxed and dreamy	3
+sudden choked gasp	3
+suddenly perked up	3
+trembling with awe	3
+wistful and dreamy	3
+awed sighing tone	3
+sudden sharp gasp	3
+warm and admiring	3
+with quiet wonder	3
+warm and grateful	2
+trying to recall	2
+in quiet wonder	3
+touched and shy	3
+with quiet awe	3
+in quiet awe	2
+
+## 2語
+
+contemplative realization	3
+observational narration	3
+questioning realization	3
+emotionally overwhelmed	2
+appreciative narration	3
+breathless realization	3
+expressive realization	3
+overwhelmed excitement	3
+overwhelmed whimpering	3
+playfully appreciative	3
+reflective realization	3
+suspicious realization	3
+theatrical realization	3
+thoughtful realization	2
+awestruck exclamation	3
+breathless admiration	3
+breathlessly admiring	3
+delighted realization	3
+elongated realization	3
+exhausted realization	3
+impressed exclamation	3
+impressed realization	3
+overwhelmed affection	3
+overwhelmed disbelief	3
+playfully overwhelmed	3
+reluctantly impressed	3
+tearfully overwhelmed	3
+tentative realization	3
+flustered realization	2
+surprised realization	2
+cheerful realization	3
+dismayed realization	3
+dramatic realization	3
+gravelly realization	3
+grudgingly impressed	3
+hesitant realization	3
+pleasantly impressed	3
+relieved realization	3
+resigned realization	3
+sheepish realization	3
+slightly overwhelmed	3
+startled realization	3
+suddenly remembering	3
+animated realization	2
+quietly appreciative	2
+anxious realization	3
+awestruck narration	3
+calmly appreciative	3
+clipped realization	3
+curious realization	3
+dreamy satisfaction	3
+earnest realization	3
+earnestly impressed	3
+knowing realization	3
+mildly appreciative	3
+overwhelmed moaning	3
+overwhelmed sighing	3
+playfully observant	3
+playfully realizing	3
+playfully wondering	3
+pleased realization	3
+quietly overwhelmed	3
+recalling something	3
+serious realization	3
+softly appreciative	3
+stunned realization	3
+subdued realization	3
+sudden recollection	3
+teasing realization	3
+teasingly impressed	3
+wistful realization	3
+dawning realization	2
+excited realization	2
+gently appreciative	2
+observant narration	2
+playful realization	2
+playfully impressed	2
+shocked realization	2
+sighing realization	2
+warmly appreciative	2
+breathy realization	1
+admiring narration	3
+bitter realization	3
+breathy admiration	3
+brightly realizing	3
+creaky realization	3
+dreamy contentment	3
+earnestly admiring	3
+earnestly grateful	3
+lively realization	3
+mildly overwhelmed	3
+overwhelmed relief	3
+overwhelmed squeal	3
+playfully admiring	3
+quietly captivated	3
+quietly fascinated	3
+reverent narration	3
+sincerely grateful	3
+slightly impressed	3
+slightly wondering	3
+solemn realization	3
+somber realization	3
+sudden exclamation	3
+suddenly flustered	3
+suddenly realizing	3
+suddenly surprised	3
+tearfully grateful	3
+tender realization	3
+urgent realization	3
+wryly appreciative	3
+amused realization	2
+bright realization	2
+casual realization	2
+gentle realization	2
+hushed realization	2
+sudden realization	1
+appreciative tone	3
+breathless wonder	3
+dazed realization	3
+eager realization	3
+gentle admiration	3
+grave realization	3
+gruffly impressed	3
+light realization	3
+lightly realizing	3
+overwhelmed cries	3
+overwhelmed groan	3
+quietly awestruck	3
+sincere gratitude	3
+suddenly animated	3
+suddenly inspired	3
+suddenly startled	3
+tenderly admiring	3
+tenderly grateful	3
+weary realization	3
+emotionally moved	2
+quietly impressed	2
+quietly observant	2
+quietly wondering	2
+tense realization	2
+quiet realization	1
+quietly realizing	1
+awed realization	3
+calm realization	3
+calmly impressed	3
+calmly realizing	3
+dreamy narration	3
+firm realization	3
+fondly observant	3
+gently impressed	3
+grim realization	3
+mildly observant	3
+mildly wondering	3
+overwhelmed gasp	3
+overwhelmed sigh	3
+quietly grateful	3
+shyly fascinated	3
+soft realization	3
+softly impressed	3
+softly observant	3
+softly realizing	3
+softly wondering	3
+suddenly curious	3
+suddenly excited	3
+sweetly admiring	3
+sweetly grateful	3
+warm realization	3
+warmly observant	3
+warmly realizing	3
+wary realization	3
+calmly observant	2
+gently observant	2
+gently realizing	2
+gently wondering	2
+mild realization	2
+mildly realizing	2
+overwhelmed moan	2
+overwhelmed tone	2
+quietly admiring	2
+warmly impressed	2
+mildly impressed	1
+calmly admiring	3
+captivated tone	3
+dryly observant	3
+fascinated tone	3
+fondly admiring	3
+gently admiring	3
+gently grateful	3
+quietly touched	3
+softly admiring	3
+sudden outburst	3
+suddenly urgent	3
+tearfully moved	3
+wry realization	3
+wryly realizing	3
+deeply grateful	2
+overwhelmed cry	2
+warmly admiring	2
+warmly grateful	2
+wryly impressed	2
+wryly observant	2
+awestruck sigh	3
+breathless awe	3
+breathy wonder	3
+deeply touched	3
+observant tone	3
+shyly admiring	3
+sudden muffled	3
+suddenly alert	3
+tenderly moved	3
+warmly touched	3
+wryly admiring	3
+impressed tone	2
+realizing tone	2
+shyly grateful	2
+wondering tone	2
+admiring sigh	3
+dreamy murmur	3
+gentle wonder	3
+grateful tone	3
+reverent tone	3
+shyly touched	3
+slightly awed	3
+suddenly loud	3
+admiring tone	2
+quietly moved	2
+gently moved	3
+quiet wonder	3
+warmly moved	3
+quietly awed	2
+deeply moved	1
+breathy awe	3
+dreamy sigh	3
+sudden gasp	3
+sudden loud	3
+dreamy tone	2
+awed tone	3
+quiet awe	2
+
+## 1語
+
+observational	3
+recollecting	3
+wonderstruck	3
+recollective	2
+appreciative	1
+recognizing	3
+remembering	3
+realization	2
+overwhelmed	1
+admiringly	3
+gratefully	3
+captivated	2
+fascinated	2
+deductive	3
+enchanted	3
+reasoning	3
+recalling	2
+awestruck	1
+impressed	1
+observant	1
+realizing	1
+wondering	1
+dreamily	3
+noticing	3
+reverent	2
+admiring	1
+grateful	1
+touched	1
+sudden	2
+dreamy	1
+moved	2
+awed	1

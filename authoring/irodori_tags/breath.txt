@@ -1,0 +1,2943 @@
+# 音：息（吸う・吐く・息切れ）（2910語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+drawn-out closed-mouth hum trailing into a breathy exhale	3
+
+## 9語
+
+wavering high-pitched cry trailing into a breathy exhale	3
+
+## 8語
+
+high-pitched squeak trailing into a breathy exhale	3
+high-pitched breathy moan trailing into an exhale	3
+drawn-out breathy moan trailing into an exhale	3
+drawn-out breathy moan fading into an exhale	3
+soft breathy sigh and quick intake of breath	3
+
+## 7語
+
+sharp inhale and high-pitched breathy vocalization	3
+soft closed-mouth vocalization and breathy exhale	3
+short startled vocalized gasp and breathy exhale	3
+soft closed-mouth vocalization and quick breath	3
+soft closed-mouth vocalization and quick inhale	3
+sharp high-pitched gasp and breathy exhalation	3
+breathy exhalation and sharp intake of breath	3
+rapid high-pitched panting and strained cries	3
+rapid panting and high-pitched strained cries	3
+rapid panting and strained high-pitched cries	3
+shaky panting breaths and soft vocalized sigh	3
+short strained grunt and sharp breathy exhale	3
+high-pitched breathy giggle and quick inhale	3
+rapid breathy panting and high-pitched gasps	3
+rapid high-pitched gasps and breathy panting	3
+rapid panting and high-pitched breathy cries	3
+rapid panting and high-pitched breathy gasps	3
+rapid panting and high-pitched breathy moans	3
+sharp inhale and long trembling breathy sigh	3
+soft breathy exhalation and wet mouth sounds	3
+strained high-pitched cry and breathy exhale	3
+wavering moan trailing into a breathy exhale	3
+wet mouth sounds and soft breathy exhalation	3
+drawn-out breathy sigh and sharp inhalation	3
+high-pitched breathy moan and rapid panting	3
+high-pitched nasal whimper and quick inhale	3
+high-pitched strained cry and rapid panting	3
+high-pitched wavering cry and rapid panting	3
+strained high-pitched cry and rapid panting	3
+sustained high-pitched cry and sharp inhale	3
+trailing off with a soft breathy exhalation	3
+high-pitched breathy cry and rapid panting	3
+high-pitched breathy moan and sharp inhale	3
+high-pitched wavering cry and sharp inhale	3
+sharp high-pitched gasp and breathy exhale	3
+sharp inhale and high-pitched breathy gasp	3
+sharp inhale and high-pitched breathy moan	3
+sharp inhale and high-pitched breathy sigh	3
+short choked gasp and sharp breathy exhale	3
+short high-pitched gasp and breathy exhale	3
+soft closed-mouth grunt and breathy exhale	3
+drawn-out trembling moan and sharp inhale	3
+panting breaths and a soft vocalized sigh	3
+soft breathy moan trailing into an exhale	3
+soft closed-mouth moan and breathy exhale	3
+trembling sigh and sharp intake of breath	3
+wet lip-smacking sound and breathy exhale	3
+wet mouth sounds and sharp breathy inhale	3
+drawn-out wavering moan and sharp inhale	3
+soft breathy exhale and wet mouth sounds	3
+soft closed-mouth hum and breathy exhale	3
+soft trembling sigh and intake of breath	3
+wet mouth sound and quick breathy inhale	3
+wet mouth sound and sharp breathy inhale	3
+wet mouth sounds and soft breathy exhale	2
+breathy sigh and quick intake of breath	3
+breathy sigh and sharp intake of breath	3
+drawn-out breathy moan and sharp inhale	3
+drawn-out breathy sigh and sharp inhale	3
+drawn-out wavering cry and sharp inhale	3
+shaky exhale and sharp intake of breath	3
+sharp inhale and drawn-out breathy moan	3
+sharp inhale and drawn-out breathy sigh	3
+soft breathy exhale and wet mouth sound	3
+soft breathy moan fading into an exhale	3
+wet lip-smacking sounds and soft breath	3
+wet mouth sound and soft breathy exhale	3
+wet mouth sound and soft breathy inhale	3
+drawn-out moan trailing into an exhale	3
+soft breathy sigh and intake of breath	3
+soft closed-mouth hum and quick inhale	3
+wet lip-smacking sound and soft breath	3
+shaky panting breaths and a soft sigh	3
+shaky sigh and quick intake of breath	3
+shaky sigh and sharp intake of breath	3
+soft shaky sigh and intake of breath	3
+
+## 6語
+
+high-pitched panting and strained vocalizations	3
+panting and high-pitched breathy vocalizations	3
+short strained vocalization and breathy exhale	3
+strained breathy vocalization and sharp inhale	3
+audible breath and brief vocalized hesitation	3
+short flustered vocalization and quick breath	3
+wavering vocalization trailing into an exhale	3
+breathy vocalization trailing into an exhale	3
+high-pitched panting and strained vocalizing	3
+long breathy exhalation and sharp inhalation	3
+soft breathy exhalation and quick inhalation	3
+prolonged breathy sigh and shaky inhalation	3
+prolonged breathy sigh and sharp inhalation	3
+shaky inhalation and prolonged breathy sigh	3
+short breathy vocalization and quick inhale	3
+strained breathy groan and heavy exhalation	3
+shaky inhalation and trailing breathy sigh	3
+sharp inhale and soft breathy vocalization	3
+sharp startled gasp and breathy exhalation	3
+short startled breathy gasp and exhalation	3
+short startled gasp and breathy exhalation	3
+soft breathy vocalization and quick inhale	3
+soft inhale and brief vocalized hesitation	3
+soft nasal vocalization and breathy exhale	3
+soft vocalized sigh and breathy inhalation	3
+trailing breathy sigh and quick inhalation	3
+trailing breathy sigh and sharp inhalation	3
+high-pitched panting and strained moaning	3
+high-pitched whimpering and rapid panting	3
+rapid high-pitched panting and whimpering	3
+rapid panting and high-pitched whimpering	3
+sharp inhale and trembling vocalized sigh	3
+soft closed-mouth vocalization and breath	3
+soft closed-mouth vocalization and inhale	3
+trailing breathy whimper and sharp inhale	3
+wet sucking sounds and breathy exhalation	3
+wet sucking sounds and breathy inhalation	3
+audible inhalation and long breathy sigh	3
+breathy panting and soft vocalized sighs	3
+high-pitched breathy moaning and panting	3
+high-pitched breathy panting and gasping	3
+high-pitched breathy whimper and panting	3
+long breathy exhalation and sharp inhale	3
+panting breaths and soft vocalized sighs	3
+prolonged wavering moan and sharp inhale	3
+shaky inhalation and soft vocalized sigh	3
+soft breathy exhalation and quick inhale	3
+wet mouth sounds and breathy exhalations	3
+wet sucking sound and breathy inhalation	3
+breathy exhalation and wet mouth sounds	3
+breathy vocalized sigh and quick inhale	3
+breathy vocalized sigh and sharp inhale	3
+high-pitched breathy whimper and inhale	3
+high-pitched panting and strained cries	3
+high-pitched vocalized gasp and panting	3
+prolonged breathy sigh and shaky inhale	3
+prolonged breathy sigh and sharp inhale	3
+prolonged wavering cry and sharp inhale	3
+rapid panting and high-pitched whimpers	3
+rapid panting and short vocalized gasps	3
+rapid panting and strained vocal bursts	3
+repeated high-pitched gasps and panting	3
+shaky breathy exhalation and quick gasp	3
+shaky breathy exhalation and sharp gasp	3
+shaky inhale and prolonged breathy sigh	3
+sharp breathy inhale and trembling sigh	3
+sharp gasp and shaky breathy exhalation	3
+sharp inhale and trembling breathy moan	3
+sharp inhale and trembling breathy sigh	3
+short strained grunt and breathy exhale	3
+short vocalized gasp and breathy exhale	3
+soft questioning hum and breathy exhale	3
+strained grunt and sharp breathy exhale	3
+strained high-pitched cries and panting	3
+strained vocal catch and breathy exhale	3
+trembling breathy moan and sharp inhale	3
+trembling breathy sigh and quick inhale	3
+trembling breathy sigh and sharp inhale	3
+wet swallowing sound and breathy exhale	3
+panting breaths and soft vocalized sigh	2
+wet mouth sounds and breathy exhalation	2
+wet mouth sounds and breathy inhalation	2
+breathy exhalation and wet mouth sound	3
+breathy exhale and soft vocalized sigh	3
+breathy inhale and soft vocalized sigh	3
+breathy sigh and soft vocalized exhale	3
+high-pitched breathy cries and panting	3
+high-pitched breathy giggle and inhale	3
+high-pitched breathy moans and panting	3
+high-pitched gasps and breathy panting	3
+high-pitched moaning and rapid panting	3
+high-pitched squeak and breathy exhale	3
+high-pitched whimper and rapid panting	3
+long breathy exhalation and quick gasp	3
+long breathy exhalation and sharp gasp	3
+long breathy sigh and sharp inhalation	3
+long shaky breathy sigh and inhalation	3
+long shaky sigh and breathy inhalation	3
+panting and high-pitched breathy cries	3
+panting and high-pitched breathy moans	3
+panting breath and soft vocalized sigh	3
+rapid high-pitched gasping and panting	3
+rapid panting and high-pitched moaning	3
+rapid panting and high-pitched whimper	3
+shaky breathy exhalation and soft gasp	3
+shaky inhalation and long breathy sigh	3
+shaky inhalation and soft breathy sigh	3
+shaky inhale and trailing breathy sigh	3
+sharp gasp and strained breathy exhale	3
+sharp inhalation and long breathy sigh	3
+sharp inhalation and soft breathy sigh	3
+sharp inhale and trailing breathy moan	3
+sharp inhale and trailing breathy sigh	3
+short startled gasp and breathy exhale	3
+soft breathy sigh and quick inhalation	3
+soft breathy vocalized sigh and inhale	3
+soft trembling moan and breathy exhale	3
+soft trembling moan and breathy inhale	3
+soft trembling sigh and breathy inhale	3
+soft vocalized sigh and breathy exhale	3
+soft vocalized sigh and breathy inhale	3
+strained breathy moan and sharp inhale	3
+sustained high-pitched cry and panting	3
+trailing breathy sigh and quick inhale	3
+trailing breathy sigh and shaky inhale	3
+wavering breathy moan and sharp inhale	3
+wet mouth sound and breathy exhalation	3
+high-pitched breathy gasps and panting	2
+rapid high-pitched panting and gasping	2
+trailing breathy moan and sharp inhale	2
+trailing breathy sigh and sharp inhale	2
+wet mouth sound and breathy inhalation	2
+breathy groan trailing into an exhale	3
+deep inhalation and long breathy sigh	3
+drawn-out breathy sigh and inhalation	3
+heavy sighing exhale and sharp inhale	3
+high-pitched breathy gasp and panting	3
+high-pitched breathy moan and panting	3
+high-pitched breathy sigh and panting	3
+high-pitched gasp and breathy panting	3
+high-pitched squeak and rapid panting	3
+high-pitched squeal and rapid panting	3
+high-pitched strained cry and panting	3
+high-pitched whimper and sharp inhale	3
+long breathy exhalation and soft gasp	3
+long breathy sigh and soft inhalation	3
+panting and high-pitched breathy moan	3
+rapid breathy panting and short gasps	3
+rapid shaky gasps and breathy panting	3
+shaky breath and faint vocalized sigh	3
+shaky breathy exhale and quick inhale	3
+shaky breathy exhale and sharp inhale	3
+shaky sighing exhale and quick inhale	3
+sharp breathy exhale and quick inhale	3
+sharp inhale and brief vocalized gasp	3
+sharp inhale and cut-off vocalization	3
+sharp inhale and high-pitched whimper	3
+sharp inhale and shaky breathy exhale	3
+sharp inhale and short vocalized gasp	3
+sharp inhale and soft breathy whimper	3
+sharp inhale and strained vocal catch	3
+short breathy giggle and quick inhale	3
+soft breathy chuckle and quick inhale	3
+soft breathy release and quick inhale	3
+soft breathy whimper and quick inhale	3
+soft hesitant murmur and quick breath	3
+soft nasal hum and breathy inhalation	3
+soft nasal whimper and breathy exhale	3
+soft sighing exhale and gentle inhale	3
+soft trembling sigh and breath intake	3
+soft vocalized sigh and breath intake	3
+strained high-pitched cry and panting	3
+strained moan trailing into an exhale	3
+trailing breathy exhale and soft gasp	3
+wavering moan trailing into an exhale	3
+wet kissing sounds and breathy exhale	3
+wet mouth sounds and sharp inhalation	3
+wet slurping sound and breathy exhale	3
+wet slurping sound and breathy inhale	3
+wet sucking sounds and breathy exhale	3
+wet sucking sounds and breathy inhale	3
+audible inhale and long breathy sigh	3
+breathy moan trailing into an exhale	3
+breathy panting and wet mouth sounds	3
+high-pitched breathy cry and panting	3
+high-pitched breathy moan and exhale	3
+high-pitched breathy moan and inhale	3
+high-pitched breathy sigh and inhale	3
+high-pitched cries and heavy panting	3
+high-pitched cries and rapid panting	3
+high-pitched gasp and breathy exhale	3
+high-pitched gasps and rapid panting	3
+high-pitched giggle and quick inhale	3
+high-pitched squeak and quick inhale	3
+high-pitched squeak and sharp inhale	3
+long breathy exhale and quick inhale	3
+long breathy exhale and sharp inhale	3
+long shaky exhalation and quick gasp	3
+long trembling sigh and sharp inhale	3
+panting breaths and wet mouth sounds	3
+quick inhale and soft breathy exhale	3
+rapid breathy panting and soft moans	3
+rapid high-pitched panting and gasps	3
+rapid panting and high-pitched moans	3
+shaky breath and soft vocalized sigh	3
+shaky inhale and long breathy exhale	3
+shaky inhale and long trembling sigh	3
+shaky inhale and soft sighing exhale	3
+shaky inhale and soft vocalized sigh	3
+shaky panting and soft breathy moans	3
+sharp inhalation and wet mouth sound	3
+sharp inhale and long breathy exhale	3
+sharp inhale and long trembling sigh	3
+sharp inhale and soft breathy exhale	3
+sharp inhale and soft vocalized gasp	3
+sharp inhale and soft vocalized sigh	3
+sharp intake of breath through teeth	3
+short high-pitched gasps and panting	3
+short tense breathy grunt and exhale	3
+soft breathy giggle and quick inhale	3
+soft breathy sighs and quiet panting	3
+soft nasal murmur and breathy exhale	3
+soft sighing exhale and quiet inhale	3
+soft trembling sigh and quick inhale	3
+soft vocalized sigh and quick inhale	3
+soft vocalized sigh and shaky inhale	3
+soft vocalized sigh and sharp inhale	3
+strained nasal moan and quick inhale	3
+wet kissing sound and breathy exhale	3
+wet kissing sound and breathy inhale	3
+wet mouth sound and quick inhalation	3
+wet mouth sound and sharp inhalation	3
+wet mouth sounds and breathy panting	3
+wet mouth sounds and gasping breaths	3
+wet mouth sounds and heavy breathing	3
+wet mouth sounds and panting breaths	3
+wet mouth sounds and soft exhalation	3
+wet mouth sounds and soft inhalation	3
+wet sucking sound and breathy inhale	3
+rapid high-pitched gasps and panting	2
+rapid panting and high-pitched cries	2
+rapid panting and high-pitched gasps	2
+soft breathy exhale and quick inhale	2
+soft sighing exhale and quick inhale	2
+wet sucking sound and breathy exhale	2
+breathy exhale and wet mouth sounds	3
+drawn-out wavering moan and panting	3
+high-pitched gasp and rapid panting	3
+high-pitched moan and rapid panting	3
+long breathy exhale and soft inhale	3
+rapid panting and high-pitched gasp	3
+shaky breathy exhale and faint gasp	3
+shaky breathy exhale and quick gasp	3
+shaky breathy exhale and sharp gasp	3
+shaky breathy sigh and sharp inhale	3
+shaky inhale and faint breathy sigh	3
+shaky panting breaths and soft sigh	3
+sharp breathy gasp and shaky exhale	3
+sharp gasp and shaky breathy exhale	3
+sharp inhale and shaky breathy sigh	3
+sharp inhale and soft trailing moan	3
+soft breathy sigh and gentle inhale	3
+soft nasal whimper and quick inhale	3
+soft nasal whimper and shaky exhale	3
+trembling sigh and intake of breath	3
+wet mouth sound and soft exhalation	3
+wet mouth sound and soft inhalation	3
+wet mouth sounds and soft breathing	3
+wet slurping sound and quick breath	3
+wet slurping sound and sharp inhale	3
+wet sucking sounds and sharp inhale	3
+shaky breathy sigh and quick inhale	2
+wet mouth sounds and breathy exhale	2
+wet mouth sounds and breathy inhale	2
+audible breath and wet mouth sound	3
+breathy exhale and wet mouth sound	3
+drawn-out breathy sigh and panting	3
+drawn-out whimper and sharp inhale	3
+high-pitched cry and rapid panting	3
+high-pitched moan and sharp inhale	3
+long breathy exhale and quick gasp	3
+long breathy sigh and quick inhale	3
+long breathy sigh and sharp inhale	3
+long breathy sigh and soft panting	3
+long shaky breathy sigh and inhale	3
+long shaky exhale and quick inhale	3
+long shaky exhale and sharp inhale	3
+long shaky inhale and breathy sigh	3
+quick inhale and soft breathy sigh	3
+rapid panting and wet mouth sounds	3
+shaky breathy exhale and soft gasp	3
+shaky inhale and soft breathy moan	3
+shaky inhale and soft breathy sigh	3
+sharp breathy inhale and soft sigh	3
+sharp inhale and high-pitched gasp	3
+sharp inhale and high-pitched moan	3
+sharp inhale and long shaky exhale	3
+soft breathy moan and quick inhale	3
+soft breathy sigh and shaky inhale	3
+soft closed-mouth grunt and inhale	3
+soft mouth click and gentle breath	3
+soft nasal moan and breathy exhale	3
+soft nasal moan and breathy inhale	3
+soft nasal murmur and quick breath	3
+soft nasal murmur and quick inhale	3
+trailing off into a breathy exhale	3
+weary moan trailing into an exhale	3
+wet kissing sound and sharp inhale	3
+wet kissing sounds and soft breath	3
+wet mouth sounds and heavy panting	3
+wet mouth sounds and rapid panting	3
+wet mouth sounds and shaky breaths	3
+wet sucking sound and quick breath	3
+wet sucking sound and sharp inhale	3
+wet sucking sounds and soft breath	3
+drawn-out breathy moan and panting	2
+shaky inhale and long breathy sigh	2
+sharp inhale and long breathy sigh	2
+sharp inhale and soft breathy moan	2
+sharp inhale and soft breathy sigh	2
+soft breathy sigh and quick inhale	2
+wet mouth sound and breathy exhale	2
+wet mouth sound and breathy inhale	2
+breathy sigh and intake of breath	3
+drawn-out breathy cry and panting	3
+drawn-out breathy exhale and gasp	3
+drawn-out breathy moan and exhale	3
+drawn-out breathy moan and inhale	3
+drawn-out breathy sigh and inhale	3
+high-pitched cry and sharp inhale	3
+long breathy sigh and soft inhale	3
+long shaky inhale and soft exhale	3
+long shaky sigh and breath intake	3
+shaky breath and wet mouth sounds	3
+shaky exhale and intake of breath	3
+shaky exhale and wet mouth sounds	3
+sharp inhale and wet mouth sounds	3
+soft breathy nasal hum and exhale	3
+soft nasal hum and breathy inhale	3
+soft nasal sound and quick inhale	3
+soft shaky sigh and breath intake	3
+wet kissing sound and soft breath	3
+wet kissing sound and soft exhale	3
+wet mouth sound and breath intake	3
+wet mouth sounds and heavy breath	3
+wet mouth sounds and quick breath	3
+wet mouth sounds and quick inhale	3
+wet mouth sounds and quiet breath	3
+wet mouth sounds and shaky breath	3
+wet mouth sounds and shaky exhale	3
+wet mouth sounds and shaky inhale	3
+wet mouth sounds and sharp breath	3
+wet mouth sounds and soft breaths	3
+wet mouth sounds and soft panting	3
+wet sucking sound and soft breath	3
+wet sucking sound and soft exhale	3
+soft nasal hum and breathy exhale	2
+wet mouth sounds and sharp inhale	2
+long shaky exhale and quick gasp	3
+long shaky sigh and quick inhale	3
+long shaky sigh and sharp inhale	3
+sharp inhale and cut-off whimper	3
+sharp inhale and long shaky sigh	3
+sharp inhale and wet mouth sound	3
+soft breath and wet mouth sounds	3
+soft closed-mouth hum and breath	3
+soft closed-mouth hum and inhale	3
+soft exhale and wet mouth sounds	3
+soft nasal moan and quick inhale	3
+soft nasal moan and sharp inhale	3
+soft shaky sigh and quick inhale	3
+trailing off into an airy exhale	3
+wet lip smack and breathy exhale	3
+wet lip smack and breathy inhale	3
+wet lip sound and breathy exhale	3
+wet mouth sound and nasal inhale	3
+wet mouth sound and shaky breath	3
+wet mouth sound and shaky exhale	3
+wet mouth sound and sharp breath	3
+wet mouth sounds and soft inhale	3
+wet mouth sound and quick breath	2
+wet mouth sound and quick inhale	2
+wet mouth sound and shaky inhale	2
+wet mouth sound and sharp inhale	2
+wet mouth sounds and soft breath	2
+wet mouth sounds and soft exhale	2
+long shaky exhale and soft gasp	3
+long shaky inhale and soft sigh	3
+long shaky sigh and soft inhale	3
+panting breaths and a soft sigh	3
+soft exhale and wet mouth sound	3
+soft inhale and wet mouth sound	3
+soft nasal hum and quick breath	3
+soft nasal hum and quick inhale	3
+wet mouth click and soft inhale	3
+shaky sigh and intake of breath	2
+soft breath and wet mouth sound	2
+wet mouth sound and soft breath	2
+wet mouth sound and soft exhale	2
+wet mouth sound and soft inhale	2
+soft sigh and intake of breath	3
+wet lip smack and sharp inhale	3
+sharp inhale and cut-off moan	3
+wet lip smack and soft breath	3
+wet lip smack and soft exhale	3
+wet lip smack and soft inhale	3
+
+## 5語
+
+prolonged breathy exhalation and inhalation	2
+breathy panting and strained vocalizations	3
+panting and strained breathy vocalizations	3
+short breathy vocalization and inhalation	3
+sighing exhalation and audible inhalation	3
+strained breathy vocalization and panting	3
+strained vocalizations with rapid panting	3
+panting and short strained vocalizations	3
+rapid panting and strained vocalizations	3
+strained breathy vocalization and inhale	3
+strained vocalization and breathy exhale	3
+strained vocalizations and heavy panting	3
+strained vocalizations and rapid panting	3
+soft breathy vocalization and inhalation	2
+breathy exhalation and quick inhalation	3
+breathy exhalation and shaky inhalation	3
+breathy vocalizations and heavy panting	3
+breathy vocalizations and rapid panting	3
+panting and short breathy vocalizations	3
+rapid panting and breathy vocalizations	3
+shaky breathy exhalation and inhalation	3
+shaky inhalation and sighing exhalation	3
+shaky sighing exhalation and inhalation	3
+sharp inhalation and breathy exhalation	3
+short breathy vocalizations and panting	3
+strained vocalization and rapid panting	3
+breathy exhalation and sharp inhalation	2
+shaky inhalation and breathy exhalation	2
+breathy exhalation and soft inhalation	3
+long sighing exhalation and inhalation	3
+panting and soft breathy vocalizations	3
+sharp inhale and strained vocalization	3
+soft inhalation and sighing exhalation	3
+soft sighing exhalation and inhalation	3
+strained vocalization and quick inhale	3
+strained vocalization and sharp inhale	3
+long breathy exhalation and inhalation	2
+soft breathy exhalation and inhalation	2
+breathy gasp and trembling exhalation	3
+breathy vocalization and sharp inhale	3
+breathy vocalized sigh and inhalation	3
+lingering breathy sigh and inhalation	3
+panting and soft breathy vocalization	3
+sharp inhale and breathy vocalization	3
+short breathy vocalization and exhale	3
+short vocalized intake of realization	3
+soft breath and hesitant vocalization	3
+soft hesitant vocalization and breath	3
+trailing breathy whimpers and panting	3
+trembling breathy exhalation and gasp	3
+trembling sigh and breathy inhalation	3
+prolonged breathy exhalation and gasp	2
+short breathy vocalization and inhale	2
+trembling breathy sigh and inhalation	2
+prolonged breathy sigh and inhalation	1
+long shaky exhalation and inhalation	3
+rapid breathless panting and gasping	3
+rapid breathy panting and whimpering	3
+soft breathy vocalization and exhale	3
+soft vocalized hesitation and inhale	3
+strained breathy exhalation and gasp	3
+strained vocalized gasps and panting	3
+trailing breathy exhalation and gasp	3
+trailing breathy whimper and panting	3
+soft breathy vocalization and inhale	2
+trailing breathy sigh and inhalation	2
+audible breathy sigh and inhalation	3
+audible inhalation and breathy sigh	3
+breathy exhalation and quick inhale	3
+breathy exhalation and shaky inhale	3
+breathy vocalized sighs and panting	3
+high-pitched panting and whimpering	3
+high-pitched whimpering and panting	3
+panting and breathy vocalized sighs	3
+panting and high-pitched whimpering	3
+panting and strained vocalized sigh	3
+prolonged breathy exhale and inhale	3
+prolonged shaky exhalation and gasp	3
+rapid breathless gasps and whimpers	3
+rapid panting and strained whimpers	3
+short high-pitched vocalized intake	3
+soft breathy chuckle and inhalation	3
+strained vocalized gasp and panting	3
+strained vocalized sigh and panting	3
+strained whimper and breathy exhale	3
+trailing breathy whimper and inhale	3
+trembling exhalation and quick gasp	3
+trembling sigh and sharp inhalation	3
+trembling vocalized sigh and inhale	3
+breathy exhalation and sharp inhale	2
+prolonged shaky sigh and inhalation	2
+breathless cries and rapid panting	3
+breathy sigh and gentle inhalation	3
+breathy vocalized sigh and panting	3
+gentle breathy sigh and inhalation	3
+high-pitched squeaking and panting	3
+long trembling sigh and inhalation	3
+panting and breathy vocalized sigh	3
+panting and strained vocal catches	3
+prolonged airy sigh and inhalation	3
+prolonged breathy moan and panting	3
+prolonged breathy sigh and panting	3
+rapid breathless gasps and panting	3
+rapid breathless panting and gasps	3
+rapid breathy panting and whimpers	3
+rapid panting and breathy whimpers	3
+rapid shaky panting and whimpering	3
+rapid strained panting and gasping	3
+repeated breathy gasps and panting	3
+repeated breathy moans and panting	3
+repeated breathy sighs and panting	3
+shaky inhalation and trailing sigh	3
+shaky panting and breathy whimpers	3
+sharp inhale and soft vocalization	3
+soft giggle and breathy inhalation	3
+soft nasal vocalization and breath	3
+soft nasal vocalization and inhale	3
+soft trembling sigh and inhalation	3
+soft vocalized sigh and inhalation	3
+strained breathy groan and panting	3
+strained vocalized exhale and gasp	3
+strained whimper and rapid panting	3
+trailing breathy moans and panting	3
+trailing breathy sighs and panting	3
+trailing into a breathy exhalation	3
+trembling breathy moan and panting	3
+trembling breathy sigh and panting	3
+trembling whimper and sharp inhale	3
+soft breathy giggle and inhalation	2
+breathy exhalation and shaky gasp	3
+breathy gasp and shaky exhalation	3
+breathy gasp and trembling exhale	3
+breathy moaning and rapid panting	3
+breathy sigh and quiet inhalation	3
+breathy sigh and shaky inhalation	3
+breathy vocalized exhale and gasp	3
+faint breathy sigh and inhalation	3
+heavy breathy panting and sighing	3
+heavy breathy sigh and inhalation	3
+heavy panting and gasping breaths	3
+lingering breathy sigh and inhale	3
+long breathy exhalation and pause	3
+panting and short vocalized gasps	3
+prolonged breathy exhale and gasp	3
+prolonged breathy moan and exhale	3
+prolonged shaky exhale and inhale	3
+quiet breathy sigh and inhalation	3
+shaky breathy panting and sighing	3
+shaky inhalation and soft whimper	3
+shaky panting and gasping breaths	3
+shaky sigh and audible inhalation	3
+shaky sighing exhalation and gasp	3
+sharp breathy gasp and exhalation	3
+sharp gasp and breathless panting	3
+sharp inhalation and soft whimper	3
+sharp inhale and strained whimper	3
+sharp inhale and trailing whimper	3
+sharp inhale and trembling exhale	3
+short breathy gasp and exhalation	3
+short vocalized gasps and panting	3
+sighing exhale and audible inhale	3
+soft trembling whimper and inhale	3
+strained breathy groan and exhale	3
+strained breathy groan and inhale	3
+strained breathy grunt and exhale	3
+strained breathy moan and panting	3
+strained groan and breathy exhale	3
+strained grunt and breathy exhale	3
+strained whimper and quick inhale	3
+strained whimper and shaky exhale	3
+strained whimper and sharp inhale	3
+trailing breathy moan and panting	3
+trailing breathy sigh and panting	3
+trailing whimper and sharp inhale	3
+trembling breathy exhale and gasp	3
+trembling breathy moan and exhale	3
+trembling breathy moan and inhale	3
+trembling exhale and quick inhale	3
+trembling exhale and sharp inhale	3
+trembling inhale and breathy sigh	3
+trembling sigh and breathy inhale	3
+wavering whimper and sharp inhale	3
+whispered exhale and sharp inhale	3
+breathy exhalation and quick gasp	2
+breathy exhalation and sharp gasp	2
+breathy sigh and quick inhalation	2
+breathy sigh and sharp inhalation	2
+breathy vocalized sigh and inhale	2
+prolonged breathy sigh and inhale	2
+rapid breathy panting and gasping	2
+shaky breathy exhalation and gasp	2
+shaky breathy sigh and inhalation	2
+shaky gasp and breathy exhalation	2
+shaky sigh and breathy inhalation	2
+sharp gasp and breathy exhalation	2
+sharp inhalation and breathy sigh	2
+trembling breathy sigh and inhale	2
+shaky inhalation and breathy sigh	1
+audible inhalation and soft sigh	3
+breathless with wet mouth sounds	3
+breathy chuckle and sharp inhale	3
+breathy exhalation and soft gasp	3
+breathy gasp and strained exhale	3
+breathy inhalation and soft sigh	3
+breathy panting and soft whimper	3
+breathy release and quick inhale	3
+breathy sigh and panting breaths	3
+breathy sigh and soft inhalation	3
+breathy whimper and sharp inhale	3
+deep breathy sigh and inhalation	3
+high-pitched panting and moaning	3
+high-pitched panting and sighing	3
+high-pitched whimper and panting	3
+long breathy inhalation and sigh	3
+long inhalation and breathy sigh	3
+panting and high-pitched moaning	3
+panting and high-pitched whimper	3
+panting and soft vocalized gasps	3
+panting and soft vocalized sighs	3
+panting breaths and breathy sigh	3
+panting breaths and soft whimper	3
+quick flustered intake of breath	3
+rapid high-pitched panting cries	3
+rapid panting and strained cries	3
+rapid panting and strained gasps	3
+rapid panting and strained moans	3
+repeated breathy gasps and pants	3
+shaky breathy whimper and inhale	3
+shaky whimpering exhale and gasp	3
+sharp inhale and breathy whimper	3
+sharp vocalized gasp and panting	3
+short high-pitched panting gasps	3
+short vocalized gasp and panting	3
+short vocalized intake of breath	3
+soft breathy inhalation and sigh	3
+soft breathy moan and inhalation	3
+soft inhalation and breathy sigh	3
+soft sigh and breathy inhalation	3
+soft vocalized breath and inhale	3
+strained breathy exhale and gasp	3
+strained breathy gasp and exhale	3
+strained breathy moan and exhale	3
+strained breathy moan and inhale	3
+strained cries and rapid panting	3
+strained exhale and quick inhale	3
+strained exhale and sharp inhale	3
+strained gasp and breathy exhale	3
+strained groan and heavy panting	3
+strained groan and rapid panting	3
+strained grunt and heavy panting	3
+strained grunt and rapid panting	3
+strained moans and heavy panting	3
+strained moans and rapid panting	3
+tearful whimper and shaky inhale	3
+trailing breathy exhale and gasp	3
+trailing breathy moan and inhale	3
+trailing breathy sigh and inhale	3
+trembling sigh and breath intake	3
+breathy chuckle and quick inhale	2
+high-pitched gasping and panting	2
+high-pitched moaning and panting	2
+high-pitched panting and gasping	2
+long breathy exhalation and gasp	2
+quiet breathy chuckle and inhale	2
+rapid high-pitched panting gasps	2
+long breathy sigh and inhalation	1
+soft breathy sigh and inhalation	1
+audible breathy inhale and sigh	3
+audible breathy sigh and inhale	3
+audible inhale and breathy sigh	3
+breathy chuckle and soft inhale	3
+breathy cries and rapid panting	3
+breathy exhalation and soft hum	3
+breathy exhale and quiet inhale	3
+breathy exhale and shaky inhale	3
+breathy exhale and soft panting	3
+breathy exhale and soft whimper	3
+breathy vocalized sigh and pant	3
+brief pause and soft inhalation	3
+choked whimper and sharp inhale	3
+heavy breathy exhale and inhale	3
+heavy breathy sighs and panting	3
+heavy panting and breathy sighs	3
+heavy sighing exhale and inhale	3
+high-pitched crying and panting	3
+high-pitched panting and crying	3
+high-pitched squeak and panting	3
+long pause with shaky breathing	3
+long trembling sigh and panting	3
+panting and shaky breathy sighs	3
+panting and short breathy gasps	3
+panting and short breathy moans	3
+panting and soft vocalized gasp	3
+panting exhale and quick inhale	3
+panting exhale and sharp inhale	3
+panting gasps and breathy moans	3
+panting gasps and breathy sighs	3
+prolonged shaky exhale and gasp	3
+quick inhale and breathy exhale	3
+quick startled intake of breath	3
+quiet breathy giggle and exhale	3
+quiet breathy giggle and inhale	3
+quiet hesitant intake of breath	3
+rapid gasps and breathy panting	3
+rapid panting and breathy cries	3
+rapid panting and breathy moans	3
+rapid panting and breathy sighs	3
+rapid panting and gasping cries	3
+rapid panting and soft whimpers	3
+shaky breathy sighs and panting	3
+shaky exhalation and sharp gasp	3
+shaky exhale and breathy inhale	3
+shaky gasp and trembling exhale	3
+shaky gasp and trembling inhale	3
+shaky gasps and breathy panting	3
+shaky gasps and panting breaths	3
+shaky inhalation and faint sigh	3
+shaky inhale and sighing exhale	3
+shaky inhale and trembling sigh	3
+shaky panting and breathy gasps	3
+shaky panting and breathy moans	3
+shaky panting and breathy sighs	3
+shaky panting and soft whimpers	3
+shaky sigh and quick inhalation	3
+shaky sigh and sharp inhalation	3
+shaky sigh and trembling inhale	3
+shaky sighing exhale and inhale	3
+shaky vocalized exhale and gasp	3
+shaky vocalized sigh and inhale	3
+sharp breathy exhale and inhale	3
+sharp breathy inhale and exhale	3
+sharp gasp and shaky exhalation	3
+sharp gasp and trembling exhale	3
+sharp inhalation and shaky sigh	3
+sharp inhale and strained groan	3
+sharp inhale and strained grunt	3
+sharp inhale and trembling moan	3
+sharp inhale and trembling sigh	3
+sharp sibilant intake of breath	3
+short breathy gasps and panting	3
+short breathy giggle and inhale	3
+sighing exhale and quiet inhale	3
+sighing exhale and sharp inhale	3
+soft breathy giggle and panting	3
+soft breathy whimper and exhale	3
+soft emotional intake of breath	3
+soft hesitant murmur and breath	3
+soft vocalized intake of breath	3
+soft vocalized sigh and panting	3
+soft whimper and breathy exhale	3
+soft whimper and breathy inhale	3
+strained groan and heavy exhale	3
+strained groan and sharp inhale	3
+strained grunt and heavy exhale	3
+strained grunt and quick inhale	3
+strained grunt and sharp exhale	3
+strained moan and rapid panting	3
+trembling exhale and quick gasp	3
+trembling exhale and sharp gasp	3
+trembling moan and sharp inhale	3
+trembling sigh and quiet inhale	3
+trembling sigh and shaky inhale	3
+wavering moan and rapid panting	3
+wet mouth sounds and inhalation	3
+whispered exhale and sharp gasp	3
+breathy exhale and quick inhale	2
+breathy exhale and sharp inhale	2
+breathy giggle and quick inhale	2
+breathy giggle and sharp inhale	2
+panting and soft vocalized sigh	2
+prolonged shaky sigh and inhale	2
+rapid breathy gasps and panting	2
+rapid breathy panting and gasps	2
+rapid panting and breathy gasps	2
+rapid shaky panting and gasping	2
+shaky breathy exhale and inhale	2
+shaky exhalation and quick gasp	2
+shaky inhale and breathy exhale	2
+sharp inhale and breathy exhale	2
+sighing exhale and quick inhale	2
+soft breathy chuckle and exhale	2
+soft breathy whimper and inhale	2
+strained grunt and sharp inhale	2
+trembling sigh and quick inhale	2
+trembling sigh and sharp inhale	2
+soft breathy chuckle and inhale	1
+airy giggle and breathy exhale	3
+airy giggle and breathy inhale	3
+audible breath and mouth click	3
+breathy exhale and soft giggle	3
+breathy exhale and soft inhale	3
+breathy giggle and soft inhale	3
+breathy groan and sharp inhale	3
+breathy laugh and quick inhale	3
+breathy laugh and sharp inhale	3
+breathy moan and rapid panting	3
+breathy panting and soft moans	3
+breathy sigh and gentle inhale	3
+breathy sigh and quiet panting	3
+breathy sigh and rapid panting	3
+choked gasp and breathy exhale	3
+gentle breathy sigh and inhale	3
+heavy panting and breathy sigh	3
+high-pitched cries and panting	3
+high-pitched moans and panting	3
+long pause with soft breathing	3
+long shaky exhalation and gasp	3
+long sighing exhale and inhale	3
+long trembling exhale and gasp	3
+long trembling sigh and inhale	3
+nasal whimper and shaky inhale	3
+nasal whimper and sharp inhale	3
+panting and high-pitched gasps	3
+panting and high-pitched moans	3
+panting and shaky breathy sigh	3
+panting and soft breathy moans	3
+panting and soft breathy sighs	3
+panting and wet kissing sounds	3
+panting and wet sucking sounds	3
+panting breaths and soft gasps	3
+panting breaths and soft moans	3
+quick anxious intake of breath	3
+quick excited intake of breath	3
+quick nervous intake of breath	3
+quiet nervous intake of breath	3
+quiet sniffle and shaky inhale	3
+rapid panting and breathy gasp	3
+rapid panting and breathy sigh	3
+shaky breath and faint whimper	3
+shaky breathy moan and panting	3
+shaky breathy sigh and panting	3
+shaky exhalation and soft gasp	3
+shaky exhale and faint whimper	3
+shaky gasp and panting breaths	3
+shaky inhale and faint whimper	3
+shaky panting and breathy sigh	3
+shaky panting and soft whimper	3
+sharp gasp and panting breaths	3
+sharp gasp and strained exhale	3
+sharp inhalation and soft sigh	3
+sharp inhale and breathy groan	3
+sharp inhale and faint whimper	3
+sharp inhale and nasal whimper	3
+sharp inhale and strained moan	3
+sharp inhale and trailing moan	3
+short breathy grunt and exhale	3
+sighing exhale and soft inhale	3
+soft breathy moans and panting	3
+soft breathy murmur and inhale	3
+soft breathy sighs and panting	3
+soft contented sigh and inhale	3
+soft giggle and breathy exhale	3
+soft giggle and breathy inhale	3
+soft hesitant intake of breath	3
+soft panting and breathy gasps	3
+soft panting and breathy moans	3
+soft panting and breathy sighs	3
+soft shaky sigh and inhalation	3
+soft trembling moan and inhale	3
+soft vocalized sigh and breath	3
+startled gasp and shaky exhale	3
+strained cry and rapid panting	3
+strained exhale and sharp gasp	3
+strained gasp and shaky exhale	3
+strained moan and sharp inhale	3
+strained vocal cry and panting	3
+trailing breathy moan and pant	3
+trailing breathy sigh and pant	3
+trailing moan and sharp inhale	3
+trembling exhale and soft gasp	3
+wavering cry and rapid panting	3
+wet kissing sounds and panting	3
+wet mouth sound and inhalation	3
+wet sucking sounds and panting	3
+winded inhale and breathy sigh	3
+high-pitched gasps and panting	2
+long breathy exhale and inhale	2
+long shaky sigh and inhalation	2
+shaky gasp and breathy panting	2
+shaky inhalation and soft sigh	2
+shaky sigh and panting breaths	2
+sharp gasp and breathy panting	2
+soft breathy exhale and inhale	2
+soft breathy giggle and exhale	2
+soft sighing exhale and inhale	2
+soft trembling sigh and inhale	2
+soft vocalized sigh and inhale	2
+trailing into a breathy exhale	2
+wavering moan and sharp inhale	2
+soft breathy giggle and inhale	1
+breathy exhale and shaky gasp	3
+breathy gasp and shaky exhale	3
+breathy gasp and soft panting	3
+breathy moan and quick inhale	3
+breathy panting and soft moan	3
+breathy panting and soft sigh	3
+breathy sigh and quiet inhale	3
+breathy sigh and soft panting	3
+choked grunt and sharp inhale	3
+faint breathy sigh and inhale	3
+heavy breathy sigh and inhale	3
+heavy exhale and quick inhale	3
+heavy exhale and sharp inhale	3
+high-pitched moan and panting	3
+long airy sigh and inhalation	3
+panting and high-pitched moan	3
+panting and long breathy sigh	3
+panting and soft breathy moan	3
+panting and soft breathy sigh	3
+panting breaths and soft gasp	3
+panting breaths and soft moan	3
+panting breaths and soft sigh	3
+quick breathy gasp and exhale	3
+quick gasp and breathy exhale	3
+quick inhale and breathy sigh	3
+quick inhale and shaky exhale	3
+quiet breathy sigh and inhale	3
+rapid breathy gasps and pants	3
+rapid panting and shaky gasps	3
+rapid panting and sharp gasps	3
+rapid panting and short gasps	3
+rapid shaky gasps and panting	3
+rapid shaky panting and gasps	3
+shaky breath and breathy sigh	3
+shaky breath and soft whimper	3
+shaky breathy inhale and sigh	3
+shaky breathy moan and exhale	3
+shaky breathy moan and inhale	3
+shaky exhale and breathy gasp	3
+shaky exhale and quiet inhale	3
+shaky exhale and soft whimper	3
+shaky gasp and breathy inhale	3
+shaky sigh and audible inhale	3
+shaky sigh and panting breath	3
+shaky sighing exhale and gasp	3
+sharp breathy exhale and gasp	3
+sharp breathy inhale and sigh	3
+sharp gasp and panting breath	3
+sharp inhale and breathy gasp	3
+sharp inhale and breathy moan	3
+sharp inhale and heavy exhale	3
+sharp inhale and soft panting	3
+short breathy gasp and exhale	3
+short breathy sigh and inhale	3
+short gasp and breathy exhale	3
+shy breathy giggle and inhale	3
+soft anxious intake of breath	3
+soft breathy groan and exhale	3
+soft breathy groan and inhale	3
+soft breathy grunt and exhale	3
+soft breathy laugh and inhale	3
+soft breathy moan and panting	3
+soft breathy sigh and panting	3
+soft nasal chuckle and inhale	3
+soft nasal whimper and inhale	3
+soft nervous intake of breath	3
+soft panting and breathy sigh	3
+soft sniffle and shaky inhale	3
+soft vocalized hum and inhale	3
+soft whimper and quick inhale	3
+soft whimper and shaky breath	3
+soft whimper and shaky inhale	3
+soft whimper and sharp inhale	3
+strained cry and sharp inhale	3
+wavering cry and sharp inhale	3
+wet slurping sound and breath	3
+wet sucking sounds and breath	3
+breathy exhale and quick gasp	2
+breathy exhale and sharp gasp	2
+breathy moan and sharp inhale	2
+breathy sigh and shaky inhale	2
+high-pitched gasp and panting	2
+long breathy sigh and panting	2
+shaky breathy exhale and gasp	2
+shaky exhale and quick inhale	2
+shaky exhale and sharp inhale	2
+shaky gasp and panting breath	2
+shaky inhale and soft whimper	2
+shaky sigh and breathy inhale	2
+sharp breathy gasp and exhale	2
+sharp inhale and shaky exhale	2
+sharp inhale and soft whimper	2
+breathy sigh and quick inhale	1
+breathy sigh and sharp inhale	1
+shaky breathy sigh and inhale	1
+shaky gasp and breathy exhale	1
+shaky inhale and breathy sigh	1
+sharp gasp and breathy exhale	1
+sharp inhale and breathy sigh	1
+airy giggle and quick inhale	3
+audible breath and lip smack	3
+audible breath and soft sigh	3
+audible inhale and soft sigh	3
+breathy exhale and soft gasp	3
+breathy exhale and soft moan	3
+breathy inhale and soft sigh	3
+choked gasp and shaky exhale	3
+deep breathy sigh and inhale	3
+faint quick intake of breath	3
+high-pitched cry and panting	3
+inhale and long breathy sigh	3
+lip smack and audible breath	3
+long shaky exhale and inhale	3
+panting breath and soft moan	3
+quick eager intake of breath	3
+quick inhale and soft exhale	3
+quick shaky intake of breath	3
+quick tense intake of breath	3
+quiet quick intake of breath	3
+quiet shaky intake of breath	3
+quiet sharp intake of breath	3
+quiet tense intake of breath	3
+shaky exhale and soft inhale	3
+shaky inhale and soft exhale	3
+sharp gasp and heavy panting	3
+sharp gasp and rapid panting	3
+sharp gasp and shaky panting	3
+sharp inhale and soft exhale	3
+soft breathy exhale and gasp	3
+soft breathy gasp and exhale	3
+soft exhale and quick inhale	3
+soft exhale and quiet inhale	3
+soft exhale and shaky inhale	3
+soft gasp and breathy exhale	3
+soft giggle and quick inhale	3
+soft hesitant hum and breath	3
+soft inhale and breathy sigh	3
+soft moan and breathy exhale	3
+soft moan and breathy inhale	3
+soft nasal murmur and breath	3
+soft nasal murmur and inhale	3
+soft shaky exhale and inhale	3
+soft sigh and breathy inhale	3
+trailing into an airy exhale	3
+voiced sigh and sharp inhale	3
+weary sigh and breath intake	3
+wet kissing sound and breath	3
+wet sniffle and shaky breath	3
+wet sniffle and shaky exhale	3
+wet sucking sound and breath	3
+breathy sigh and soft inhale	2
+long breathy exhale and gasp	2
+long breathy sigh and inhale	2
+panting and wet mouth sounds	2
+rapid panting and sharp gasp	2
+shaky sigh and breath intake	2
+soft breathy moan and exhale	2
+soft breathy moan and inhale	2
+wet mouth sounds and panting	2
+wet sniffle and shaky inhale	2
+soft breathy sigh and inhale	1
+airy giggle and soft inhale	3
+breathy exhale and soft hum	3
+brief pause and soft inhale	3
+choked sob and shaky inhale	3
+heavy sigh and sharp inhale	3
+long pause with soft breath	3
+long pause with soft inhale	3
+long shaky sigh and panting	3
+nasal moan and sharp inhale	3
+quick gasp and shaky exhale	3
+shaky breath and faint sigh	3
+shaky exhale and faint gasp	3
+shaky gasp and heavy exhale	3
+shaky inhale and faint sigh	3
+shaky inhale and heavy sigh	3
+shaky sigh and quiet inhale	3
+sharp gasp and heavy exhale	3
+sharp gasp and shaky breath	3
+sharp gasp and soft panting	3
+sharp inhale and brief gasp	3
+sharp inhale and nasal moan	3
+soft breath and mouth click	3
+soft breath and mouth sound	3
+soft breathy exhale and hum	3
+soft breathy hum and inhale	3
+soft hum and breathy exhale	3
+soft hum and breathy inhale	3
+soft inhale and mouth click	3
+soft mouth click and breath	3
+soft mouth click and inhale	3
+soft nasal moan and panting	3
+soft shaky intake of breath	3
+soft sigh and gentle inhale	3
+soft tense intake of breath	3
+soft vocal catch and inhale	3
+trailing into a soft exhale	3
+trailing off into an exhale	3
+wet mouth sound and panting	3
+wet mouth sounds and inhale	3
+quick soft intake of breath	2
+shaky exhale and quick gasp	2
+shaky exhale and sharp gasp	2
+shaky gasp and breathy pant	2
+shaky sigh and sharp inhale	2
+sharp gasp and breathy pant	2
+sharp gasp and shaky exhale	2
+sharp inhale and shaky sigh	2
+soft breathy hum and exhale	2
+soft quick intake of breath	2
+soft sigh and breath intake	2
+wet mouth sounds and breath	2
+shaky sigh and quick inhale	1
+airy sigh and quick inhale	3
+breathy sigh and soft pant	3
+lip smack and quick breath	3
+long weary sigh and inhale	3
+quick gasp and soft exhale	3
+quick inhale and soft sigh	3
+shaky breath and soft sigh	3
+shaky exhale and soft gasp	3
+shaky exhale and soft moan	3
+shaky inhale and soft moan	3
+shaky sigh and soft inhale	3
+sharp gasp and soft exhale	3
+sharp inhale and soft gasp	3
+soft breathy moan and pant	3
+soft breathy sigh and pant	3
+soft hum and gentle inhale	3
+soft moan and sharp inhale	3
+soft nasal moan and breath	3
+soft sigh and shaky inhale	3
+wet mouth sound and exhale	3
+long shaky exhale and gasp	2
+long shaky sigh and inhale	2
+shaky inhale and soft sigh	2
+sharp inhale and soft moan	2
+sharp inhale and soft sigh	2
+soft nasal moan and inhale	2
+soft shaky sigh and inhale	2
+soft sigh and quick inhale	2
+wet mouth sound and breath	2
+wet mouth sound and inhale	2
+long airy sigh and inhale	3
+soft airy sigh and inhale	3
+soft hum and quick inhale	3
+soft nasal hum and exhale	3
+soft nasal hum and breath	2
+soft nasal hum and inhale	2
+shaky sigh and breath in	3
+wet lip smack and breath	3
+wet lip smack and inhale	3
+soft sigh and breath in	3
+
+## 4語
+
+speaking through breathless laughter	3
+breathy vocalization and inhalation	3
+breathless vocalizations and gasps	3
+high-pitched panting vocalizations	3
+strained vocalizations and panting	3
+panting and strained vocalizations	2
+audible exhalation and inhalation	3
+breathy vocalizations and panting	3
+long trembling breathy exhalation	3
+panting and strained vocalization	3
+sighing exhalation and inhalation	3
+strained vocalization and panting	3
+panting and breathy vocalizations	2
+breathy exhalation and inhalation	1
+breathy vocalization and panting	3
+high-pitched breathless giggling	3
+high-pitched breathless laughter	3
+long trailing breathy exhalation	3
+panting and breathy vocalization	3
+panting and gasping breathlessly	3
+panting heavily and breathlessly	3
+short flustered vocalized breath	3
+short flustered vocalized intake	3
+short surprised vocalized intake	3
+strained vocalization and inhale	3
+breathless giggling and gasping	3
+breathy chuckle-like exhalation	3
+breathy vocalization and exhale	3
+breathy vocalization and inhale	3
+earnest and slightly breathless	3
+heavily strained and breathless	3
+high-pitched breathy exhalation	3
+long breathy sighing exhalation	3
+overwhelmed moaning and panting	3
+panting and short vocalizations	3
+panting and strained whimpering	3
+shaky inhalation and exhalation	3
+short hesitant vocalized breath	3
+short strained vocalized breath	3
+short strained vocalized exhale	3
+short strained vocalized inhale	3
+soft exasperated breath release	3
+soft flustered vocalized breath	3
+soft trembling vocalized breath	3
+strained panting and whimpering	3
+strained whimpering and panting	3
+shaky exhalation and inhalation	2
+breathless gasping and moaning	3
+breathless gasping and panting	3
+breathless moaning and gasping	3
+breathless moaning and panting	3
+breathless panting and gasping	3
+breathy exhalation and panting	3
+breathy panting and whimpering	3
+breathy whimpering and panting	3
+heavily muffled and breathless	3
+heavily slurred and breathless	3
+high-pitched breathless giggle	3
+high-pitched whimpering exhale	3
+panting and breathy whimpering	3
+panting and soft vocalizations	3
+repeated shaky panting breaths	3
+sharp inhalation through teeth	3
+short breathy vocalized exhale	3
+short breathy vocalized inhale	3
+short excited vocalized intake	3
+short nervous vocalized breath	3
+soft exhalation and inhalation	3
+tiny hesitant vocalized breath	3
+breathy chuckle and inhalation	2
+soft hesitant vocalized breath	2
+breathless gasps and whimpers	3
+breathless high-pitched cries	3
+breathy exhalation and inhale	3
+breathy exhale and inhalation	3
+drawn-out sibilant inhalation	3
+eager and slightly breathless	3
+exhausted sighing and panting	3
+flustered moaning and panting	3
+high-pitched breathless cries	3
+high-pitched breathless laugh	3
+long shaky sighing exhalation	3
+long trembling breathy exhale	3
+panting and sighing breathily	3
+panting and strained whimpers	3
+panting heavily and breathily	3
+soft breathy vocalized inhale	3
+tiny nervous vocalized breath	3
+trembling exhalation and gasp	3
+trembling whimper and panting	3
+two quick breathy exhalations	3
+breathy giggle and inhalation	2
+long shaky breathy exhalation	2
+panting and gasping breathily	2
+soft breathy vocalized exhale	2
+trembling sigh and inhalation	2
+breathless cries and panting	3
+breathless gasps and panting	3
+breathy exhalation and pause	3
+breathy giggling and panting	3
+breathy laugh and inhalation	3
+breathy whimpers and panting	3
+drawn-out sighing exhalation	3
+high-pitched breathless gasp	3
+long airy sighing exhalation	3
+long soft breathy exhalation	3
+long trailing breathy exhale	3
+panting and breathy whimpers	3
+panting and strained moaning	3
+panting and strained whimper	3
+quiet hesitant breath intake	3
+rapid panting and whimpering	3
+rapid staccato panting cries	3
+shaky exhalation and panting	3
+shaky inhalation and whimper	3
+shaky panting and whimpering	3
+short light vocalized intake	3
+short shaky vocalized breath	3
+short tense vocalized intake	3
+soft vocalization and breath	3
+soft vocalization and inhale	3
+strained gasping and panting	3
+strained moaning and panting	3
+strained panting and gasping	3
+strained panting and moaning	3
+trailing whimper and panting	3
+trembling whimper and inhale	3
+drawn-out breathy exhalation	2
+high-pitched breathy panting	2
+strained whimper and panting	2
+audible inhalation and sigh	3
+audible sigh and inhalation	3
+breathless high-pitched cry	3
+breathless whimper and gasp	3
+breathy chuckle and panting	3
+breathy chuckle-like exhale	3
+breathy gasp and inhalation	3
+breathy gasping and panting	3
+breathy giggles and panting	3
+breathy inhalation and sigh	3
+breathy moan and inhalation	3
+breathy panting and moaning	3
+breathy panting and sighing	3
+breathy sighing and panting	3
+drawn-out whimpering exhale	3
+exasperated sigh and inhale	3
+frantic gasping and panting	3
+frantic panting and gasping	3
+heavily breathy and panting	3
+high-pitched and breathless	3
+high-pitched breathless cry	3
+high-pitched breathy exhale	3
+labored panting and gasping	3
+panting and breathy chuckle	3
+panting and breathy moaning	3
+panting and breathy sighing	3
+panting and breathy whimper	3
+panting and gasping breaths	3
+panting and gasping heavily	3
+panting and sighing heavily	3
+panting and soft whimpering	3
+panting exhalation and gasp	3
+quick nervous breath intake	3
+quiet nervous breath intake	3
+rapid breathy panting gasps	3
+rapid shaky panting breaths	3
+short soft vocalized breath	3
+short soft vocalized intake	3
+soft hesitant breath intake	3
+soft shaky vocalized breath	3
+strained whimper and inhale	3
+trembling exhale and inhale	3
+trembling moans and panting	3
+breathy gasp and exhalation	2
+breathy moaning and panting	2
+breathy panting and gasping	2
+breathy whimper and panting	2
+long breathy sighing exhale	2
+breathy exhalation and gasp	1
+breathy sigh and inhalation	1
+airy giggle and inhalation	3
+breathless cries and gasps	3
+breathless gasps and cries	3
+breathless gasps and moans	3
+breathless giggle and gasp	3
+breathless moans and gasps	3
+breathy chuckle and exhale	3
+breathy exhale and panting	3
+breathy whimper and exhale	3
+breathy whimper and inhale	3
+emotional intake of breath	3
+flustered intake of breath	3
+gentle sigh and inhalation	3
+high-pitched panting gasps	3
+high-pitched panting moans	3
+high-pitched panting sighs	3
+long sleepy sighing breath	3
+mouth click and inhalation	3
+panting and breathy giggle	3
+panting and short whimpers	3
+panting and strained gasps	3
+panting and strained groan	3
+panting and strained moans	3
+panting and vocalized sigh	3
+panting gasps and whimpers	3
+ragged gasping and panting	3
+ragged panting and gasping	3
+rapid panting and strained	3
+rapid panting and whimpers	3
+soft anxious breath intake	3
+soft rapid panting breaths	3
+strained cries and panting	3
+strained exhale and inhale	3
+strained gasps and panting	3
+strained groan and panting	3
+strained grunt and panting	3
+strained moans and panting	3
+trembling intake of breath	3
+trembling moan and panting	3
+trembling sigh and panting	3
+voiced panting and gasping	3
+whimpering exhale and gasp	3
+breathy chuckle and inhale	2
+breathy giggle and panting	2
+high-pitched panting cries	2
+rapid high-pitched panting	2
+soft nervous breath intake	2
+breathy cries and panting	3
+breathy giggle and exhale	3
+breathy groan and panting	3
+breathy laugh and panting	3
+breathy laugh-like exhale	3
+breathy panting and sighs	3
+exhausted sigh and inhale	3
+faint sigh and inhalation	3
+heavy panting and sighing	3
+heavy sigh and inhalation	3
+labored exhale and inhale	3
+long shaky sighing breath	3
+long weary sighing breath	3
+long weary sighing exhale	3
+nasal whimper and panting	3
+panting and muffled moans	3
+panting and nasal whimper	3
+panting and shaky breaths	3
+panting and shaky whimper	3
+panting and soft whimpers	3
+panting and strained moan	3
+panting breaths and gasps	3
+panting exhale and inhale	3
+quick tense breath intake	3
+quiet shaky breath intake	3
+quiet tense breath intake	3
+rapid panting and moaning	3
+shaky gasp and exhalation	3
+shaky panting and whimper	3
+shaky whimper and panting	3
+soft breathy nasal exhale	3
+stifled gasps and panting	3
+strained gasp and panting	3
+strained groan and inhale	3
+strained grunt and exhale	3
+strained grunt and inhale	3
+strained intake of breath	3
+trembling gasp and exhale	3
+trembling moan and inhale	3
+two quick panting breaths	3
+wavering moan and panting	3
+weary sigh and inhalation	3
+whispered exhale and gasp	3
+audible exhale and inhale	2
+breathy gasps and panting	2
+breathy moans and panting	2
+breathy panting and gasps	2
+breathy sighs and panting	2
+heavy panting and gasping	2
+long shaky breathy exhale	2
+long shaky breathy inhale	2
+long shaky sighing exhale	2
+panting and breathy gasps	2
+panting and breathy moans	2
+panting and breathy sighs	2
+rapid gasping and panting	2
+shaky exhalation and gasp	2
+shaky inhalation and sigh	2
+shaky panting and gasping	2
+sighing exhale and inhale	2
+strained moan and panting	2
+trembling exhale and gasp	2
+trembling sigh and inhale	2
+breathy exhale and inhale	1
+breathy giggle and inhale	1
+rapid panting and gasping	1
+shaky sigh and inhalation	1
+airy sigh and inhalation	3
+anxious intake of breath	3
+breathy exhale and pause	3
+breathy groan and exhale	3
+breathy groan and inhale	3
+choked gasps and panting	3
+deep inhalation and long	3
+drawn-out sighing exhale	3
+excited intake of breath	3
+gentle exhale and inhale	3
+high-pitched and panting	3
+lip smack and inhalation	3
+long airy sighing exhale	3
+long breathy exhale sigh	3
+long slow breathy exhale	3
+long soft sighing exhale	3
+nervous intake of breath	3
+panting and breathy gasp	3
+panting and breathy moan	3
+panting and sharp inhale	3
+ragged gasps and panting	3
+shaky exhale and panting	3
+shaky exhale and sniffle	3
+shaky exhale and whimper	3
+shaky inhale and whimper	3
+shaky whimper and inhale	3
+sharp inhale and whimper	3
+sniffle and shaky breath	3
+soft breathy exhale sigh	3
+soft inhalation and sigh	3
+soft panting and gasping	3
+soft shaky breath intake	3
+soft tense breath intake	3
+soft whimper and panting	3
+stifled gasp and panting	3
+strained cry and panting	3
+strained exhale and gasp	3
+strained gasp and exhale	3
+wavering cry and panting	3
+winded exhale and inhale	3
+breathy gasp and panting	2
+breathy laugh and inhale	2
+breathy moan and panting	2
+drawn-out breathy exhale	2
+long soft breathy exhale	2
+panting and soft whimper	2
+quick soft breath intake	2
+sniffle and shaky inhale	2
+soft quick breath intake	2
+soft sigh and inhalation	2
+audible intake of breath	1
+breathy sigh and panting	1
+panting and breathy sigh	1
+airy chuckle and inhale	3
+audible breath and sigh	3
+audible inhale and sigh	3
+audible sigh and inhale	3
+breathy exhale and pant	3
+breathy gasp and inhale	3
+breathy inhale and sigh	3
+breathy moan and exhale	3
+choked gasp and panting	3
+gasp and breathy exhale	3
+giggle and quick inhale	3
+giggle and sharp inhale	3
+inhale and breathy sigh	3
+labored exhale and gasp	3
+panting and shaky gasps	3
+panting and shaky sighs	3
+panting and sharp gasps	3
+panting and short gasps	3
+panting and short moans	3
+panting exhale and gasp	3
+panting gasps and moans	3
+panting sighs and gasps	3
+shaky panting and gasps	3
+sharp gasps and panting	3
+sharp inhale and exhale	3
+short gasps and panting	3
+sobbing exhale and gasp	3
+soft chuckle and inhale	3
+soft whimper and inhale	3
+tearful exhale and gasp	3
+trailing into an exhale	3
+two quick breathy pants	3
+two quick shallow pants	3
+voiced gasp and panting	3
+weary exhale and inhale	3
+breathy gasp and exhale	2
+breathy moan and inhale	2
+gentle intake of breath	2
+heavy exhale and inhale	2
+rapid gasps and panting	2
+shaky gasps and panting	2
+shaky inhale and exhale	2
+breathy exhale and gasp	1
+breathy sigh and inhale	1
+rapid panting and gasps	1
+shaky exhale and inhale	1
+airy exhale and inhale	3
+airy giggle and breath	3
+airy giggle and exhale	3
+brief intake of breath	3
+drawn-out shaky exhale	3
+gentle catch of breath	3
+gentle sigh and inhale	3
+heavy sigh and panting	3
+long shaky exhale sigh	3
+nasal moan and panting	3
+panting and shaky gasp	3
+panting and shaky sigh	3
+panting and soft gasps	3
+ragged exhale and gasp	3
+sleepy sigh and inhale	3
+slight catch of breath	3
+soft giggle and breath	3
+soft giggle and inhale	3
+soft moans and panting	3
+voiced sigh and inhale	3
+winded sigh and inhale	3
+airy giggle and inhale	2
+faint intake of breath	2
+panting and sharp gasp	2
+panting and soft moans	2
+shaky gasp and panting	2
+shaky sigh and panting	2
+sharp gasp and panting	2
+short intake of breath	2
+slight catch in breath	2
+tense intake of breath	2
+quick intake of breath	1
+quiet intake of breath	1
+shaky intake of breath	1
+sharp intake of breath	1
+soft exhale and inhale	1
+breathy moan and pant	3
+breathy pant and gasp	3
+faint catch of breath	3
+gasp and shaky exhale	3
+heavy exhale and gasp	3
+long airy exhale sigh	3
+panting and soft moan	3
+panting and soft sigh	3
+panting sigh and gasp	3
+quiet catch of breath	3
+quiet sigh and inhale	3
+shaky breath and gasp	3
+shaky breath and sigh	3
+shaky catch of breath	3
+shaky gasp and inhale	3
+shaky sigh and breath	3
+sharp catch of breath	3
+sharp gasp and exhale	3
+sharp inhale and long	3
+sharp inhale and sigh	3
+short catch of breath	3
+soft breath of relief	3
+soft exhale of relief	3
+soft grunt and inhale	3
+soft moan and panting	3
+tired sigh and inhale	3
+weary sigh and breath	3
+breathy gasp and pant	2
+breathy sigh and pant	2
+brief catch in breath	2
+brief catch of breath	2
+heavy sigh and inhale	2
+quick catch of breath	2
+shaky gasp and exhale	2
+shaky inhale and sigh	2
+weary sigh and inhale	2
+shaky exhale and gasp	1
+shaky sigh and inhale	1
+soft intake of breath	1
+lip smack and breath	3
+lip smack and inhale	3
+shaky inhale and sob	3
+soft catch of breath	3
+soft gasp and exhale	3
+soft inhale and sigh	3
+soft moan and inhale	3
+soft sigh and breath	3
+tiny catch of breath	3
+airy sigh and inhale	2
+soft sigh and inhale	1
+shaky gasp and pant	3
+sharp gasp and pant	3
+soft hum and breath	3
+soft hum and inhale	2
+
+## 3語
+
+breathy panting vocalizations	3
+frustrated breathy exhalation	3
+breathy vocalized exhalation	3
+elongated breathy exhalation	3
+prolonged sighing exhalation	3
+satisfied breathy exhalation	3
+trembling sighing exhalation	3
+tremulous breathy exhalation	3
+lingering breathy exhalation	2
+trembling breathy exhalation	2
+prolonged breathy exhalation	1
+affectionate and breathless	3
+breathless and affectionate	3
+breathy trailing exhalation	3
+brief dismissive exhalation	3
+rapid panting vocalizations	3
+sharp breathless exhalation	3
+short dismissive exhalation	3
+soft exasperated exhalation	3
+strained gasping inhalation	3
+trailing breathless whimper	3
+trembling whimpering exhale	3
+tremulous whimpering exhale	3
+wavering breathy exhalation	3
+strained breathy exhalation	2
+trailing breathy exhalation	1
+audible gasping inhalation	3
+audible sighing inhalation	3
+breathless and exasperated	3
+breathless character voice	3
+breathless staccato bursts	3
+breathy panting exhalation	3
+breathy sighing inhalation	3
+exasperated breathy exhale	3
+exasperated sighing breath	3
+exasperated sighing exhale	3
+excited breathy exhalation	3
+faint exhausted exhalation	3
+flustered vocalized breath	3
+flustered vocalized intake	3
+overwhelmed and breathless	3
+prolonged trembling exhale	3
+shaky vocalized inhalation	3
+shaky whispered exhalation	3
+soft frustrated exhalation	3
+strained whimpering exhale	3
+trailing whimpering exhale	3
+trembling vocalized exhale	3
+breathless and overwhelmed	2
+breathy sighing exhalation	2
+faint trembling exhalation	2
+gentle trailing exhalation	2
+prolonged shaky exhalation	2
+soft dismissive exhalation	2
+audible breathy inhalation	1
+breathless and determined	3
+breathless and distressed	3
+breathless and stammering	3
+breathless and whimpering	3
+breathless staccato cries	3
+breathless staccato gasps	3
+breathy amused exhalation	3
+breathy whimpering exhale	3
+choked breathy exhalation	3
+dismissive breathy exhale	3
+distressed and breathless	3
+frustrated breathy exhale	3
+gentle breathy inhalation	3
+lingering airy exhalation	3
+long trembling exhalation	3
+prolonged airy exhalation	3
+quiet trailing exhalation	3
+shaky breathy exhalations	3
+shaky trailing exhalation	3
+sharp strained inhalation	3
+soft contented exhalation	3
+soft emotional inhalation	3
+soft exhausted exhalation	3
+soft satisfied exhalation	3
+soft trembling exhalation	3
+stammering and breathless	3
+tearful whimpering inhale	3
+trailing exhausted exhale	3
+wavering vocalized exhale	3
+gentle breathy exhalation	2
+gentle sighing exhalation	2
+hesitant vocalized breath	2
+sharp sibilant inhalation	2
+soft lingering exhalation	2
+strained vocalized breath	2
+strained vocalized exhale	2
+strained vocalized inhale	2
+trailing shaky exhalation	2
+faint trailing exhalation	1
+audible shaky inhalation	3
+breathless and concerned	3
+breathless and desperate	3
+breathless and exhausted	3
+breathless and quavering	3
+breathless and quivering	3
+breathless and tremulous	3
+breathless panting cries	3
+breathy panting delivery	3
+breathy trembling exhale	3
+breathy vocalized inhale	3
+brief exasperated exhale	3
+brief sighing exhalation	3
+desperate and breathless	3
+exhausted and breathless	3
+exhausted breathy exhale	3
+exhausted sighing exhale	3
+faint breathy inhalation	3
+faint gasping inhalation	3
+heavy breathy exhalation	3
+heavy sighing exhalation	3
+light breathy exhalation	3
+lingering sighing exhale	3
+long trailing exhalation	3
+nervous vocalized breath	3
+prolonged sighing exhale	3
+quick gasping inhalation	3
+quiet sighing exhalation	3
+raspy breathy exhalation	3
+raspy sighing exhalation	3
+repeated breathy panting	3
+repeated panting breaths	3
+rhythmic breathy panting	3
+rhythmic sleep breathing	3
+rough sighing exhalation	3
+satisfied breathy exhale	3
+shaky gasping inhalation	3
+shaky panting exhalation	3
+shaky sighing inhalation	3
+shaky sobbing inhalation	3
+shaky tearful inhalation	3
+shaky whimpering breaths	3
+sharp exasperated exhale	3
+sharp hissing inhalation	3
+short exasperated breath	3
+short nervous exhalation	3
+soft breathy exhalations	3
+soft hesitant inhalation	3
+soft resigned exhalation	3
+soft strained exhalation	3
+soft strained inhalation	3
+trailing airy exhalation	3
+trailing breathless gasp	3
+trailing breathy panting	3
+trailing panting breaths	3
+trembling breathy inhale	3
+trembling sighing breath	3
+tremulous and breathless	3
+tremulous breathy exhale	3
+weak trailing exhalation	3
+weary breathy exhalation	3
+weary sighing exhalation	3
+audible nasal inhalation	2
+breathless gasping cries	2
+breathy vocalized exhale	2
+brief breathy exhalation	2
+faint sighing exhalation	2
+flustered and breathless	2
+prolonged breathy exhale	2
+quick audible inhalation	2
+quick breathy exhalation	2
+quiet breathy exhalation	2
+quiet breathy inhalation	2
+rapid breathless panting	2
+rough breathy exhalation	2
+sharp gasping inhalation	2
+short breathy inhalation	2
+short exasperated exhale	2
+soft relieved exhalation	2
+tense breathy exhalation	2
+trembling and breathless	2
+trembling sighing exhale	2
+breathless and flustered	1
+breathless and trembling	1
+faint breathy exhalation	1
+lingering breathy exhale	1
+quick breathy inhalation	1
+shaky breathy exhalation	1
+shaky breathy inhalation	1
+shaky sighing exhalation	1
+sharp breathy exhalation	1
+sharp breathy inhalation	1
+short breathy exhalation	1
+soft trailing exhalation	1
+trembling breathy exhale	1
+airy sighing exhalation	3
+breathless and ecstatic	3
+breathless and panicked	3
+breathless and relieved	3
+breathless vocal bursts	3
+breathy scoffing exhale	3
+breathy trailing exhale	3
+brief dismissive exhale	3
+continued rapid panting	3
+exhausted panting sighs	3
+heavily breathy panting	3
+labored panting breaths	3
+long audible inhalation	3
+long breathy inhalation	3
+panicked and breathless	3
+quiet dismissive exhale	3
+rapid vocalized panting	3
+relieved and breathless	3
+relieved sighing exhale	3
+shaky whimpering breath	3
+shaky whimpering inhale	3
+shallow panting breaths	3
+sharp breathless exhale	3
+sharp frustrated exhale	3
+short dismissive exhale	3
+short frustrated exhale	3
+slow audible exhalation	3
+slow audible inhalation	3
+slow breathy exhalation	3
+slow breathy inhalation	3
+soft anxious exhalation	3
+soft anxious inhalation	3
+soft labored inhalation	3
+soft nervous exhalation	3
+soft panting exhalation	3
+soft preparatory breath	3
+soft preparatory exhale	3
+soft sighing inhalation	3
+strained breath release	3
+strained gasping inhale	3
+trailing sighing exhale	3
+trailing sobbing exhale	3
+trailing tearful exhale	3
+wavering and breathless	3
+weak sighing exhalation	3
+breathless and pleading	2
+breathless and wavering	2
+deep breathy inhalation	2
+faint whimpering exhale	2
+long sighing exhalation	2
+pleading and breathless	2
+shaky breathless exhale	2
+shaky whimpering exhale	2
+soft exasperated breath	2
+soft gasping inhalation	2
+soft nervous inhalation	2
+strained and breathless	2
+strained breathy exhale	2
+wavering breathy exhale	2
+weak breathy exhalation	2
+breathless and strained	1
+long breathy exhalation	1
+soft breathy exhalation	1
+soft breathy inhalation	1
+soft exasperated exhale	1
+soft sighing exhalation	1
+trailing breathy exhale	1
+anxious and breathless	3
+audible breathy exhale	3
+audible gasping inhale	3
+audible nervous inhale	3
+breathless and defiant	3
+breathless and excited	3
+breathless and frantic	3
+breathless and slurred	3
+breathless and teasing	3
+breathless crying tone	3
+breathy panting exhale	3
+breathy sighing inhale	3
+breathy sobbing exhale	3
+brief breathless catch	3
+brief breathless pause	3
+brief satisfied exhale	3
+brief tense inhalation	3
+earnest and breathless	3
+excited breathy exhale	3
+faint exhausted exhale	3
+faint shaky inhalation	3
+faint trembling breath	3
+faint vocalized breath	3
+faint vocalized exhale	3
+faint weary exhalation	3
+faint whispered exhale	3
+gentle airy exhalation	3
+hurried and breathless	3
+lingering shaky exhale	3
+long gentle exhalation	3
+low breathy exhalation	3
+muffled and breathless	3
+nervous breathy exhale	3
+panting and breathless	3
+prolonged shaky inhale	3
+quick flustered breath	3
+quick nasal inhalation	3
+quick shaky inhalation	3
+quick tense inhalation	3
+quiet heavy inhalation	3
+quiet lingering exhale	3
+quiet shaky exhalation	3
+quiet tense exhalation	3
+quiet trembling breath	3
+quiet trembling exhale	3
+quiet trembling inhale	3
+quiet vocalized breath	3
+quiet weary exhalation	3
+rapid panicked panting	3
+rapid rhythmic panting	3
+rapid staccato panting	3
+rapid strained panting	3
+shaky emotional inhale	3
+shaky exhausted exhale	3
+shaky vocalized exhale	3
+sharp emotional inhale	3
+sharp raspy inhalation	3
+sharp shaky inhalation	3
+sharp trembling inhale	3
+shocked and breathless	3
+short breathless gasps	3
+short breathless pants	3
+short flustered breath	3
+short flustered exhale	3
+short flustered intake	3
+short gruff exhalation	3
+short rough exhalation	3
+short satisfied exhale	3
+short shaky inhalation	3
+short sharp exhalation	3
+short tense inhalation	3
+slow gentle exhalation	3
+slurred and breathless	3
+soft amused inhalation	3
+soft frustrated exhale	3
+soft sleepy exhalation	3
+soft wheezy inhalation	3
+strained crying exhale	3
+strained panting cries	3
+tearful and breathless	3
+teasing and breathless	3
+whimpering and panting	3
+winded panting breaths	3
+audible sighing breath	2
+breathy sighing exhale	2
+excited and breathless	2
+faint trembling exhale	2
+frantic and breathless	2
+gentle trailing exhale	2
+panting and whimpering	2
+prolonged shaky exhale	2
+quiet shaky inhalation	2
+quiet tense inhalation	2
+rapid breathless gasps	2
+shaky vocalized breath	2
+shaky vocalized inhale	2
+sharp nasal inhalation	2
+short tense exhalation	2
+short vocalized breath	2
+short vocalized intake	2
+soft amused exhalation	2
+soft dismissive exhale	2
+soft whimpering exhale	2
+audible breathy inhale	1
+faint shaky exhalation	1
+breathless and amazed	3
+breathy amused exhale	3
+breathy panting cries	3
+breathy panting gasps	3
+breathy panting laugh	3
+breathy panting sighs	3
+brief scoffing exhale	3
+choked breathy exhale	3
+choked sobbing breath	3
+choked sobbing inhale	3
+dismissive nasal huff	3
+excited breath intake	3
+fading breathy exhale	3
+faint panting breaths	3
+faint strained exhale	3
+frantic panting cries	3
+heavy breathy panting	3
+heavy panting breaths	3
+heavy sighing breaths	3
+hushed and breathless	3
+long exhausted exhale	3
+long raspy exhalation	3
+long shaky inhalation	3
+nervous breath intake	3
+panting and trembling	3
+prolonged airy exhale	3
+quick breathless gasp	3
+quick breathy panting	3
+quick gasping breaths	3
+quick shallow panting	3
+quick soft inhalation	3
+quick startled inhale	3
+quiet airy exhalation	3
+quiet breathy panting	3
+quiet hesitant breath	3
+quiet panting breaths	3
+quiet resigned breath	3
+quiet resigned exhale	3
+quiet trailing exhale	3
+ragged breathy exhale	3
+rough guttural exhale	3
+rushed and breathless	3
+shaky breathless gasp	3
+shaky breathless sigh	3
+shaky breathy panting	3
+shaky sobbing breaths	3
+shaky trailing exhale	3
+sharp breathless gasp	3
+sharp sibilant inhale	3
+sharp strained exhale	3
+sharp strained inhale	3
+short breathless gasp	3
+short hesitant breath	3
+short panting breaths	3
+short scoffing breath	3
+short scoffing exhale	3
+short strained breath	3
+short strained exhale	3
+soft contented breath	3
+soft emotional breath	3
+soft emotional inhale	3
+soft flustered breath	3
+soft flustered exhale	3
+soft heavy inhalation	3
+soft lingering breath	3
+soft nasal exhalation	3
+soft nasal inhalation	3
+soft prolonged exhale	3
+soft raspy exhalation	3
+soft raspy inhalation	3
+soft tired exhalation	3
+soft trembling breath	3
+soft trembling inhale	3
+soft vocalized inhale	3
+soft weary inhalation	3
+tiny vocalized breath	3
+tiny vocalized intake	3
+urgent and breathless	3
+winded sighing breath	3
+breathless and urgent	2
+deep shaky inhalation	2
+faint trailing breath	2
+faint trailing exhale	2
+gentle breathy exhale	2
+gentle breathy inhale	2
+gentle sighing breath	2
+gentle sighing exhale	2
+lingering airy exhale	2
+long trembling exhale	2
+quick panting breaths	2
+rapid panting breaths	2
+rapid shallow panting	2
+shaky gasping breaths	2
+shaky sighing breaths	2
+soft brief exhalation	2
+soft contented exhale	2
+soft exhausted exhale	2
+soft quick inhalation	2
+soft satisfied exhale	2
+soft shaky exhalation	2
+soft tense exhalation	2
+soft tense inhalation	2
+soft trembling exhale	2
+soft vocalized breath	2
+soft vocalized exhale	2
+soft vocalized intake	2
+soft weary exhalation	2
+trailing shaky exhale	2
+audible breath intake	1
+faint airy exhalation	1
+long shaky exhalation	1
+rapid breathy panting	1
+rapid gasping breaths	1
+shaky panting breaths	1
+soft lingering exhale	1
+soft shaky inhalation	1
+airy trailing exhale	3
+audible shaky inhale	3
+breathless and eager	3
+breathless and shaky	3
+breathless and whiny	3
+breathy nasal exhale	3
+breathy panting sigh	3
+brief breathy inhale	3
+brief sighing exhale	3
+drawn-out exhalation	3
+drawn-out inhalation	3
+eager and breathless	3
+faint sighing breath	3
+faint tearful exhale	3
+gentle breath intake	3
+heavy panting breath	3
+light breathy exhale	3
+long slow inhalation	3
+long trailing exhale	3
+quick anxious breath	3
+quick anxious inhale	3
+quick breath release	3
+quick gasping breath	3
+quick nervous breath	3
+quick panting breath	3
+quick shallow inhale	3
+quick sobbing inhale	3
+quiet breath release	3
+quiet labored inhale	3
+quiet nervous inhale	3
+quiet panting breath	3
+rapid and breathless	3
+rapid voiced panting	3
+raspy breathy exhale	3
+raspy sighing exhale	3
+rough breath release	3
+rough breathy exhale	3
+rough sighing exhale	3
+shaky and breathless	3
+shaky breath release	3
+shaky gasping breath	3
+shaky gasping exhale	3
+shaky sighing inhale	3
+shaky sobbing exhale	3
+shaky tearful breath	3
+sharp breathy intake	3
+sharp gasping exhale	3
+sharp hissing inhale	3
+sharp labored inhale	3
+sharp nervous inhale	3
+sharp sobbing inhale	3
+sharp wet inhalation	3
+short breathy intake	3
+short nervous breath	3
+short nervous exhale	3
+short nervous inhale	3
+short panting breath	3
+short sighing exhale	3
+slow deep inhalation	3
+soft airy inhalation	3
+soft defeated exhale	3
+soft deflated breath	3
+soft deflated exhale	3
+soft hesitant exhale	3
+soft hesitant inhale	3
+soft panting exhales	3
+soft relieved breath	3
+soft resigned breath	3
+soft scoffing exhale	3
+soft strained breath	3
+tense breath release	3
+tense breathy exhale	3
+tiny hesitant breath	3
+tired sighing breath	3
+tired sighing exhale	3
+voiced panting sighs	3
+weak trailing exhale	3
+weary breathy exhale	3
+audible nasal inhale	2
+brief breath release	2
+brief breathy exhale	2
+faint sighing exhale	2
+heavy breathy exhale	2
+heavy sighing breath	2
+heavy sighing exhale	2
+high-pitched panting	2
+long airy exhalation	2
+long slow exhalation	2
+long soft exhalation	2
+panting and strained	2
+quick audible breath	2
+quick audible inhale	2
+quick breathy exhale	2
+quick breathy intake	2
+quick excited breath	2
+quick excited inhale	2
+quick gasping inhale	2
+quick nervous inhale	2
+quiet breathy exhale	2
+quiet breathy inhale	2
+quiet sighing breath	2
+quiet sighing exhale	2
+shaky gasping inhale	2
+shaky panting breath	2
+shaky panting exhale	2
+shaky sobbing breath	2
+shaky tearful exhale	2
+shaky tearful inhale	2
+sharp breath release	2
+sharp gasping inhale	2
+sharp tearful inhale	2
+short breath release	2
+short breathy inhale	2
+soft breathy panting	2
+soft hesitant breath	2
+soft relieved exhale	2
+soft resigned exhale	2
+soft strained exhale	2
+soft trailing breath	2
+trailing airy exhale	2
+weary sighing breath	2
+weary sighing exhale	2
+faint breath release	1
+faint breathy exhale	1
+quick breathy inhale	1
+shaky breathy exhale	1
+shaky breathy inhale	1
+shaky sighing breath	1
+shaky sighing exhale	1
+shaky sobbing inhale	1
+sharp breathy exhale	1
+sharp breathy inhale	1
+short breathy exhale	1
+soft airy exhalation	1
+soft panting breaths	1
+soft trailing exhale	1
+airy sighing breath	3
+brief breath intake	3
+choked breath catch	3
+deep breathy inhale	3
+deep sighing breath	3
+faint sleepy exhale	3
+heavy shaky panting	3
+long breathy inhale	3
+long sighing breath	3
+panting and breathy	3
+panting and sighing	3
+quick amused breath	3
+quick breathy pants	3
+quick panting gasps	3
+rapid heavy panting	3
+rapid panting cries	3
+relieved and winded	3
+shaky crying inhale	3
+shaky panting gasps	3
+shaky panting sighs	3
+short breathy pants	3
+short panting gasps	3
+slow audible inhale	3
+slow breathy exhale	3
+slow breathy inhale	3
+soft anxious breath	3
+soft anxious exhale	3
+soft anxious inhale	3
+soft gasping exhale	3
+soft gasping inhale	3
+soft labored breath	3
+soft labored inhale	3
+soft nervous exhale	3
+soft sighing inhale	3
+soft sobbing breath	3
+soft sobbing exhale	3
+soft stunned exhale	3
+soft tearful exhale	3
+soft wry exhalation	3
+tense breath intake	3
+weak sighing exhale	3
+winded and relieved	3
+winded breathy sigh	3
+winded sighing tone	3
+airy sighing exhale	2
+faint breath intake	2
+gasping and panting	2
+long sighing exhale	2
+panting and moaning	2
+rapid shaky panting	2
+shaky crying exhale	2
+sharp breath intake	2
+soft breathy intake	2
+soft nervous breath	2
+soft nervous inhale	2
+soft panting breath	2
+soft panting exhale	2
+weak breathy exhale	2
+long breathy exhale	1
+panting and gasping	1
+quick breath intake	1
+quiet breath intake	1
+rapid panting gasps	1
+shaky breath intake	1
+short breath intake	1
+soft breath release	1
+soft breathy exhale	1
+soft breathy inhale	1
+soft sighing breath	1
+soft sighing exhale	1
+breathy and winded	3
+breathy nasal huff	3
+brief breath catch	3
+brief gruff exhale	3
+brief nasal exhale	3
+brief shaky breath	3
+brief shaky inhale	3
+brief tense exhale	3
+brief weary exhale	3
+faint quick inhale	3
+faint shaky inhale	3
+faint tired exhale	3
+haughty nasal huff	3
+heavy raspy exhale	3
+long gentle exhale	3
+long sleepy exhale	3
+low breathy exhale	3
+quick breath catch	3
+quick breathy pant	3
+quick catch breath	3
+quick eager breath	3
+quick eager inhale	3
+quick light breath	3
+quick light inhale	3
+quick panting gasp	3
+quick quiet breath	3
+quick quiet inhale	3
+quick sharp inhale	3
+quick tense inhale	3
+quiet heavy breath	3
+quiet heavy exhale	3
+quiet nasal exhale	3
+quiet nasal inhale	3
+quiet quick inhale	3
+quiet shaky exhale	3
+quiet sharp inhale	3
+quiet tense breath	3
+quiet tense exhale	3
+rapid airy panting	3
+shaky breath catch	3
+shaky breathy pant	3
+shaky panting gasp	3
+sharp breath catch	3
+sharp breathy pant	3
+sharp catch-breath	3
+sharp nasal exhale	3
+sharp raspy inhale	3
+sharp tense inhale	3
+short breath catch	3
+short breathy pant	3
+short heavy exhale	3
+short nasal exhale	3
+short quiet inhale	3
+short raspy exhale	3
+short rough exhale	3
+short sharp inhale	3
+short tense inhale	3
+short tired exhale	3
+soft amused breath	3
+soft breath exhale	3
+soft breathy pants	3
+soft crying exhale	3
+soft panting gasps	3
+soft panting sighs	3
+soft rapid panting	3
+soft shaky breaths	3
+soft shaky panting	3
+soft sleepy breath	3
+soft winded exhale	3
+wet breathy exhale	3
+wet sobbing inhale	3
+faint shaky breath	2
+faint weary exhale	2
+gentle airy exhale	2
+quick catch-breath	2
+quick nasal inhale	2
+quick shaky breath	2
+quick shaky inhale	2
+quick tense breath	2
+quiet shaky breath	2
+quiet shaky inhale	2
+quiet tense inhale	2
+quiet weary exhale	2
+shaky panting sigh	2
+sharp nasal inhale	2
+sharp shaky inhale	2
+short gruff exhale	2
+short shaky breath	2
+short shaky inhale	2
+short sharp exhale	2
+short tense breath	2
+short tense exhale	2
+short weary exhale	2
+soft amused exhale	2
+soft sleepy exhale	2
+faint shaky exhale	1
+soft breath intake	1
+deep shaky breath	3
+faint airy breath	3
+long heavy exhale	3
+long raspy exhale	3
+long shaky breath	3
+long weary exhale	3
+quiet airy exhale	3
+shaky airy exhale	3
+short smug exhale	3
+short soft inhale	3
+soft breathy pant	3
+soft brief exhale	3
+soft happy breath	3
+soft happy exhale	3
+soft heavy exhale	3
+soft nasal inhale	3
+soft panting sigh	3
+soft raspy exhale	3
+soft tense breath	3
+soft tired exhale	3
+soft weary breath	3
+soft weary inhale	3
+weak shaky exhale	3
+deep shaky inhale	2
+panting and gasps	2
+quick soft breath	2
+soft nasal exhale	2
+soft tense exhale	2
+soft tense inhale	2
+faint airy exhale	1
+long shaky exhale	1
+long shaky inhale	1
+quick soft inhale	1
+soft quick breath	1
+soft quick inhale	1
+soft shaky breath	1
+soft shaky exhale	1
+soft shaky inhale	1
+soft weary exhale	1
+brief low exhale	3
+drawn-out exhale	3
+drawn-out inhale	3
+gasp and panting	3
+long slow exhale	3
+long slow inhale	3
+shaky breath out	3
+sharp breath out	3
+sharp nasal huff	3
+sharp wet inhale	3
+short breath out	3
+short low exhale	3
+short nasal huff	3
+soft smug exhale	3
+soft voiced pant	3
+soft winded sigh	3
+weak airy exhale	3
+faint breath out	2
+long soft exhale	2
+soft airy breath	2
+soft exhale sigh	2
+long airy exhale	1
+soft airy exhale	1
+sharp breath in	3
+short breath in	3
+sigh and inhale	3
+sob-like breath	3
+sob-like exhale	3
+soft wry exhale	3
+quick breath in	2
+soft breath out	1
+soft breath in	3
+out of breath	2
+
+## 2語
+
+breathless determination	3
+breathless vocalizations	2
+breathless vocalization	3
+breathless exclamation	3
+breathless realization	3
+breathlessly delighted	3
+breathless admiration	3
+breathless exhalation	3
+breathless vocalizing	3
+breathless whimpering	3
+breathlessly admiring	3
+frustrated exhalation	3
+laughing breathlessly	3
+panting vocalizations	3
+trembling exhalations	3
+breathless excitement	2
+breathless stammering	2
+breathless amazement	3
+breathless disbelief	3
+breathless screaming	3
+breathless shrieking	3
+breathless squealing	3
+breathlessly excited	3
+exhausted exhalation	3
+whispered exhalation	3
+trembling exhalation	2
+trembling inhalation	2
+breathless delivery	3
+breathless falsetto	3
+breathless giggling	3
+breathless shouting	3
+breathless whimpers	3
+breathlessly amazed	3
+panting exhalations	3
+relieved exhalation	3
+sibilant inhalation	3
+sniffing inhalation	3
+strained inhalation	3
+trailing exhalation	3
+breathless laughter	2
+breathless pleading	2
+breathy exhalations	2
+slightly breathless	2
+strained exhalation	2
+audible exhalation	3
+breathless chuckle	3
+breathless moaning	3
+breathless protest	3
+breathless release	3
+breathless stammer	3
+breathless urgency	3
+breathless whimper	3
+distressed panting	3
+exasperated breath	3
+exasperated exhale	3
+excited inhalation	3
+hissing inhalation	3
+labored inhalation	3
+nervous inhalation	3
+sighing inhalation	3
+sobbing exhalation	3
+tearful exhalation	3
+tearful inhalation	3
+whimpering breaths	3
+breathless gasping	2
+breathless panting	2
+panting exhalation	2
+panting inhalation	2
+rhythmic breathing	2
+sobbing inhalation	2
+audible inhalation	1
+breathy exhalation	1
+breathy inhalation	1
+gasping inhalation	1
+sighing exhalation	1
+breathless bursts	3
+breathless crying	3
+breathless grunts	3
+breathless inhale	3
+breathless murmur	3
+breathless relief	3
+breathless shriek	3
+breathless squeak	3
+breathless squeal	3
+breathless wonder	3
+breathy breathing	3
+choked inhalation	3
+dismissive exhale	3
+distressed exhale	3
+flustered panting	3
+frustrated exhale	3
+labored breathing	3
+mimicking panting	3
+panting breathily	3
+ragged exhalation	3
+ragged inhalation	3
+stammering breath	3
+trembling panting	3
+whimpering breath	3
+whimpering inhale	3
+winded inhalation	3
+breathless exhale	2
+breathless giggle	2
+exhausted panting	2
+gentle exhalation	2
+whimpering exhale	2
+gentle inhalation	1
+breathless groan	3
+breathless grunt	3
+breathless moans	3
+brief exhalation	3
+emotional inhale	3
+exhausted breath	3
+flustered breath	3
+heavy exhalation	3
+heavy inhalation	3
+lingering exhale	3
+panicked panting	3
+panting whimpers	3
+prolonged exhale	3
+rhythmic panting	3
+satisfied exhale	3
+shivering breath	3
+shivering exhale	3
+shivering inhale	3
+short exhalation	3
+staccato panting	3
+tense exhalation	3
+trailing panting	3
+tremulous exhale	3
+weary exhalation	3
+breathless cries	2
+breathless gasps	2
+breathless laugh	2
+brief inhalation	2
+exhausted exhale	2
+faint inhalation	2
+quiet exhalation	2
+raspy exhalation	2
+raspy inhalation	2
+rough exhalation	2
+sharp exhalation	2
+short inhalation	2
+strained panting	2
+tense inhalation	2
+trembling breath	2
+weary inhalation	2
+whispered exhale	2
+faint exhalation	1
+panting delivery	1
+quick inhalation	1
+quiet inhalation	1
+shaky exhalation	1
+shaky inhalation	1
+sharp inhalation	1
+trembling exhale	1
+trembling inhale	1
+airy inhalation	3
+breathless pant	3
+breathless sigh	3
+breathless tone	3
+breathless wail	3
+breathless yelp	3
+frantic panting	3
+guttural exhale	3
+heavily panting	3
+hesitant breath	3
+hitching breath	3
+panting chuckle	3
+panting whimper	3
+relieved exhale	3
+scoffing exhale	3
+sibilant inhale	3
+slow inhalation	3
+sobbing breaths	3
+wavering exhale	3
+weak exhalation	3
+airy exhalation	2
+breathless gasp	2
+breathless moan	2
+deep inhalation	2
+gasping breaths	2
+labored panting	2
+panting heavily	2
+shallow panting	2
+slightly winded	2
+slow exhalation	2
+strained breath	2
+strained exhale	2
+strained inhale	2
+trailing exhale	2
+breathy panting	1
+panting breaths	1
+soft exhalation	1
+soft inhalation	1
+breathless awe	3
+breathy intake	3
+choppy panting	3
+excited breath	3
+excited inhale	3
+gasping exhale	3
+heavily panted	3
+heavily winded	3
+hitched breath	3
+labored exhale	3
+nervous breath	3
+nervous inhale	3
+panting giggle	3
+shallow breath	3
+sighing inhale	3
+softly exhaled	3
+tearful breath	3
+wet inhalation	3
+winded chuckle	3
+winded panting	3
+winded sighing	3
+audible exhale	2
+breathless cry	2
+labored breath	2
+labored inhale	2
+panting inhale	2
+ragged panting	2
+sobbing breath	2
+sobbing exhale	2
+sobbing inhale	2
+tearful exhale	2
+tearful inhale	2
+voiced panting	2
+audible breath	1
+audible inhale	1
+breathy exhale	1
+breathy inhale	1
+gasping breath	1
+gasping inhale	1
+panting breath	1
+panting exhale	1
+sighing breath	1
+sighing exhale	1
+breath intake	3
+breathy pants	3
+choked breath	3
+choked exhale	3
+crying exhale	3
+faint panting	3
+panting cries	3
+panting laugh	3
+panting moans	3
+quiet panting	3
+ragged breath	3
+ragged inhale	3
+raspy panting	3
+slight breath	3
+winded breath	3
+winded exhale	3
+gentle exhale	2
+panting sighs	2
+ragged exhale	2
+shaky breaths	2
+winded inhale	2
+gentle breath	1
+gentle inhale	1
+heavy panting	1
+panting gasps	1
+rapid panting	1
+shaky panting	1
+breathy huff	3
+brief exhale	3
+gasping pant	3
+gruff exhale	3
+heavy inhale	3
+light breath	3
+light inhale	3
+panting moan	3
+panting tone	3
+quick exhale	3
+raspy breath	3
+raspy inhale	3
+tired breath	3
+tired exhale	3
+weary breath	3
+weary inhale	3
+airy panting	2
+breathy pant	2
+brief breath	2
+brief inhale	2
+faint inhale	2
+heavy breath	2
+heavy exhale	2
+raspy exhale	2
+rough exhale	2
+sharp exhale	2
+short exhale	2
+short inhale	2
+tense breath	2
+tense exhale	2
+tense inhale	2
+weary exhale	2
+faint breath	1
+faint exhale	1
+panting gasp	1
+panting sigh	1
+quick breath	1
+quick inhale	1
+quiet breath	1
+quiet exhale	1
+quiet inhale	1
+shaky breath	1
+shaky exhale	1
+shaky inhale	1
+sharp breath	1
+sharp inhale	1
+short breath	1
+soft panting	1
+airy breath	3
+airy inhale	3
+deep breath	3
+long exhale	3
+slow breath	3
+slow exhale	3
+slow inhale	3
+winded gasp	3
+deep inhale	2
+weak exhale	2
+winded sigh	2
+airy exhale	1
+soft breath	1
+soft exhale	1
+soft inhale	1
+quiet pant	3
+shaky pant	3
+soft pant	3
+
+## 1語
+
+breathlessly	3
+exhalation	3
+inhalation	2
+breathless	1
+exhales	3
+inhales	3
+panting	1
+breath	2
+exhale	2
+inhale	1
+winded	1
+pant	2
