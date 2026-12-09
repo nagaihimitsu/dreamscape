@@ -65,14 +65,13 @@ export const CATALOG_RULES = [
   // The story state an author declares (flags, people, named conditions; the unified event design, stage 3a).
   { kind: "progression/story.json", fields: { schemaVersion: same, flags: concat, people: concat, conditions: record, heroineSns: record } },
   { kind: "romance/balance.json", file: "core" },
-  { kind: "romance/effect_catalog.json", fields: { schemaVersion: same, effects: concat } },
   {
     kind: "romance/presentation.json",
     fields: { schemaVersion: same, ending: core, backgrounds: record, emotions: core, memories: record },
   },
   {
     kind: "romance/progression.json",
-    fields: { schemaVersion: same, stages: core, confession: core, memoryCallbacks: concat, fallbackMemoryCallbackJa: core },
+    fields: { schemaVersion: same, stages: core, confession: core },
   },
   { kind: "romance/response_profiles.json", file: "core" },
   // The scene JSON: what a place file's tags cannot say, by scene ID (sources; stage 3a, 3.7).

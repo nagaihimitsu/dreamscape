@@ -6,20 +6,6 @@ import { imageRegionSchema } from "./tourism-schemas";
 
 const text = z.string().trim().min(1);
 const version = z.literal(1);
-export const effectSchema = z
-  .object({
-    id,
-    affectionDelta: z.number().int(),
-    trustDelta: z.number().int().optional(),
-    sparkDelta: z.number().int().optional(),
-    responseProfileId: id.optional(),
-    memoryId: id.optional(),
-    outcome: z.enum(["accepted", "deferred", "rejected"]).optional(),
-  })
-  .strict();
-export const effectCatalogSchema = z
-  .object({ schemaVersion: version, effects: z.array(effectSchema).min(1) })
-  .strict();
 
 const deltaRangeSchema = z.tuple([z.number().int(), z.number().int()])
   .refine(([min, max]) => min <= max, "Delta range minimum exceeds maximum");
@@ -151,7 +137,6 @@ export const presentationSchema = z
   })
   .strict();
 
-export type EffectDefinition = z.infer<typeof effectSchema>;
 export type Presentation = z.infer<typeof presentationSchema>;
 
 export const progressionSchema = z
@@ -173,9 +158,6 @@ export const progressionSchema = z
       .length(4),
     /** The confession's thresholds; a journey may set its own at a level of money (manifest `economyLevels`). */
     confession: confessionThresholdsSchema,
-    // May be empty: a date without a matching callback uses fallbackMemoryCallbackJa.
-    memoryCallbacks: z.array(z.object({ memoryId: id, textJa: text }).strict()),
-    fallbackMemoryCallbackJa: text,
   })
   .strict();
 

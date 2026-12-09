@@ -15,7 +15,7 @@ const gameFolders = readdirSync(folder("./"), { withFileTypes: true }).filter((e
 const sounds = (JSON.parse(readFileSync(folder("../../content/presentation/sounds.json"), "utf8")) as { sounds: { id: string }[] }).sounds.map((sound) => sound.id);
 const ownArtwork = (JSON.parse(readFileSync(folder("../../content/presentation/own-artwork.json"), "utf8")) as { artworks: { paths: string[] }[] })
   .artworks.flatMap((group) => group.paths);
-const context = { effectIds: [], backgroundIds: [], emotionIds: [] };
+const context = { backgroundIds: [], emotionIds: [] };
 const japanese = /[぀-ヿ一-鿿]/u;
 /** What a game's and an engine's rules may never read (docs/13 2.4): randomness, the clock, the page, React, the generated content. */
 const BANNED = ["Math.random", "crypto", "Date.now", "performance.now", "from \"react\"", "content/generated", "requestAnimationFrame", "setTimeout", "document.", "window.location"];

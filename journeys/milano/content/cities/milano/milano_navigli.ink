@@ -10,7 +10,7 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_night_01 ===
 # scene
 # title: 拍を外して歩く
@@ -127,7 +127,7 @@ description: 石の洗い場の前で、持ち主が戻るのを待った。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_navigli_date_01 ===
 # scene
 # title: 片方だけの手袋

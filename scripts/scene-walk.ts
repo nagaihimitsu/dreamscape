@@ -298,7 +298,6 @@ export function walkScene(walked: SceneWalkInput): number {
         }
         if (tags.emotion !== undefined) explicitEmotion = true;
         gatherStaging(staging, tags);
-        if (quiz && tags.effects.length) throw new Error(`A quiz scene's lines take no # effect: (${input.label}); a choice's tags say what it does`);
         if (text && game?.line) throw new Error(`# minigame: ${game.tag.id} in ${input.label} is on the line "${game.line}", but the line "${text}" comes ` +
           `after it: write # minigame: on the line right before the choice set it plays`);
         if (tags.minigame) game = { tag: tags.minigame, line: text };

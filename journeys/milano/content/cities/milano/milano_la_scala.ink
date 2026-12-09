@@ -281,7 +281,7 @@ description: 自分の番を最後まで待った。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_la_scala_date_01 ===
 # scene
 # title: 故意のアンコール

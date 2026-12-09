@@ -15,7 +15,7 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "effect"
+  | "city" | "landmark" | "asset" | "clue"
   | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
@@ -66,9 +66,7 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   },
   "presentation/dialogue-expressions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
-  "romance/effect_catalog.json": { effects: (entry) => fields(entry, "memory", ["memoryId"]) },
   "romance/presentation.json": { backgrounds: (entry) => [...fields(entry, "asset", ["imageAssetId"]), ...fields(entry, "place", ["placeId"])] },
-  "romance/progression.json": { memoryCallbacks: (entry) => fields(entry, "memory", ["memoryId"]) },
   "tourism/catalog.json": {
     landmarks: (entry) => [
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "asset", ["imageAssetId", "observationImageAssetIds"]),
@@ -84,17 +82,16 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "landmarks", "landmark"],
   ["tourism/catalog.json", "assets", "asset"],
   ["tourism/catalog.json", "clues", "clue"],
-  ["romance/effect_catalog.json", "effects", "effect"],
   ["encounters/catalog.json", "items", "item"],
   ["learning/local-words.json", "words", "localWord"],
   ["glossary/terms.json", "terms", "term"],
   ["shop/catalog.json", "outfits", "outfit"],
 ];
 
-/** `# background: id`, `# effect: id`, `# local_word: id` and `# term: id` tags of an Ink source, and a `# minigame:`'s `bg` and `art.<slot>`. */
+/** `# background: id`, `# local_word: id` and `# term: id` tags of an Ink source, and a `# minigame:`'s `bg` and `art.<slot>`. */
 function inkTagReferences(source: string): Reference[] {
-  const namespaces: Record<string, Namespace> = { background: "background", effect: "effect", local_word: "localWord", term: "term" };
-  return [...[...source.matchAll(/#\s*(background|effect|local_word|term)\s*:\s*([A-Za-z0-9_]+)/gu)]
+  const namespaces: Record<string, Namespace> = { background: "background", local_word: "localWord", term: "term" };
+  return [...[...source.matchAll(/#\s*(background|local_word|term)\s*:\s*([A-Za-z0-9_]+)/gu)]
     .map(([, tag, id]) => ref(namespaces[tag], `#${tag}`, id)),
   // A # minigame:'s bg <id> (docs/13) is a background like # background:.
   ...[...source.matchAll(/#\s*minigame\s*:[^#\n]*?\sbg\s+([A-Za-z0-9_]+)/gu)].map(([, id]) => ref("background", "#minigame bg", id)),
@@ -167,7 +164,7 @@ export function imageReferences(sources: Pick<ContentSources, "catalogs" | "mani
  *   cities of its own layer: a journey's manifest cities or the city files in
  *   the layer (the core layer describes no city).
  * - Everything an entry, city, travel or Ink file refers to (stories,
- *   backgrounds, images, memories, effects, …) must be
+ *   backgrounds, images, memories, …) must be
  *   defined in the same layer or in the core layer; the core layer may refer
  *   only to core content.
  * - Images (tourism images, backgrounds, item icons, character images, a

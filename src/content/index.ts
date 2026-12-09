@@ -21,7 +21,6 @@ import { type sceneConditionsSchema } from "./condition-schemas";
 import {
   type progressionSchema,
   type citySchema,
-  type effectCatalogSchema,
   type responseProfileCatalogSchema,
   type presentationSchema,
 } from "./schemas";
@@ -130,7 +129,6 @@ export function getOutfit(outfitId: string): Outfit | undefined {
   return shopCatalog.outfits.find((outfit) => outfit.id === outfitId);
 }
 export const progression = trusted<typeof progressionSchema>("romance/progression.json");
-export const effects = trusted<typeof effectCatalogSchema>("romance/effect_catalog.json").effects;
 // The core layer gives this catalog whole (no journey has a part of it): read from the generated mirror.
 export const responseProfiles = (responseProfileData as unknown as z.output<typeof responseProfileCatalogSchema>).profiles;
 export { balance } from "./balance";
@@ -290,7 +288,6 @@ export const miniGameArt: readonly MiniGameArt[] = trusted<typeof miniGameArtLis
  * (refreshTagContext), so read it from this object when a tag is read (never kept from before).
  */
 export const tagContext = {
-  effectIds: [] as string[],
   backgroundIds: [] as string[],
   emotionIds: [] as string[],
   /** The images a line's `# photo:` and `# recall:` may name: the album images of the journeys loaded (filled as each loads). */
@@ -309,7 +306,6 @@ export const tagContext = {
 };
 function refreshTagContext(): void {
   Object.assign(tagContext, {
-    effectIds: effects.map((effect) => effect.id),
     backgroundIds: Object.keys(presentation.backgrounds),
     emotionIds: Object.keys(presentation.emotions),
     localWordIds: localWords.map((word) => word.id),
@@ -323,7 +319,6 @@ function refreshTagContext(): void {
 addBundledParts();
 export type {
   QuizQuestion,
-  EffectDefinition,
 } from "./schemas";
 export type {
   LandmarkDefinition,

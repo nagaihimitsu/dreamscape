@@ -1,5 +1,4 @@
 import {
-  commonDateEffect,
   compileInk,
   validateNoInkRandom,
   validateRelationshipToneSource,
@@ -43,7 +42,6 @@ import {
   balanceSchema,
   ECONOMY_LEVELS,
   citySchema,
-  effectCatalogSchema,
   responseProfileCatalogSchema,
   presentationSchema,
   progressionSchema,
@@ -235,7 +233,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const tourism = parseCatalog(tourismCatalogSchema, "tourism/catalog.json");
   // The items (an encounter is a scene of a place file, read from the scene table: the JSON form was removed on 2026-12-07, docs/17 stage 1).
   const encounterCatalog = parseCatalog(encounterCatalogSchema, "encounters/catalog.json");
-  const effects = parseCatalog(effectCatalogSchema, "romance/effect_catalog.json").effects;
   const responseProfiles = parseCatalog(responseProfileCatalogSchema, "romance/response_profiles.json").profiles;
   unique(responseProfiles.map((profile) => profile.id), "response profile ID");
   const cityFiles = sources.cities.map(({ file }) => displayPath(root, file));
@@ -345,7 +342,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         throw new Error(`お店の服がありません：shop/catalog.json の shops "${shop.id}" の outfitIds "${outfitId}" が outfits にありません（Unknown shop outfit: ${shop.id}/${outfitId}）`);
   }
   const progression = parseCatalog(progressionSchema, "romance/progression.json");
-  unique(effects.map((effect) => effect.id), "effectId", entryFiles("romance/effect_catalog.json", "effects"));
   unique(cities.flatMap((item) => item.landmarkIdsPlanned), "landmarkId", cities.flatMap((item, index) => item.landmarkIdsPlanned.map(() => cityFiles[index])));
   unique(tourism.landmarks.map((item) => item.id), "tourism landmark ID", entryFiles("tourism/catalog.json", "landmarks"));
   unique(tourism.assets.map((item) => item.id), "tourism asset ID", entryFiles("tourism/catalog.json", "assets"));
@@ -473,7 +469,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // The ambience (2026-11-13): each layer's presentation/ambience.json against its public/assets/ambience/ and its play (ambience-files.ts).
   const ambience = ambienceRegistry(sources);
   const context: TagContext = {
-    effectIds: effects.map((effect) => effect.id),
     backgroundIds: Object.keys(presentation.backgrounds),
     emotionIds: Object.keys(presentation.emotions),
     // A line's # photo: and # recall: name an album image (of the story's own journey: checkAlbumTags below).
@@ -489,18 +484,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     miniGameArt: Object.fromEntries(miniGameArt.map((image) => [image.id, image.path])),
     miniGamePhotos: Object.fromEntries(tourism.assets.map((asset) => [asset.id, asset.path])),
   };
-  for (const effect of effects) {
-    if (effect.responseProfileId && !responseProfiles.some((profile) => profile.id === effect.responseProfileId))
-      throw new Error(`Unknown response profile: ${effect.id}/${effect.responseProfileId}`);
-    if (effect.outcome && effect.responseProfileId)
-      throw new Error(`Confession outcome cannot use a response profile: ${effect.id}`);
-    if (effect.outcome && (effect.affectionDelta !== 0 || (effect.trustDelta ?? 0) !== 0 || (effect.sparkDelta ?? 0) !== 0))
-      throw new Error("Confession outcome cannot award relationship points");
-    if (!effect.memoryId && !effect.outcome && !effect.responseProfileId)
-      throw new Error(`Effect has neither memory nor outcome: ${effect.id}`);
-    if (effect.memoryId && !presentation.memories[effect.memoryId])
-      throw new Error(`Unknown memory: ${effect.memoryId}`);
-  }
   const stories: Record<string, string> = {};
   const storySources: Record<string, string> = {};
   // The texts of each story's cond("…") (scene-conditions.ts), checked once the scenes' cities are known.
@@ -699,7 +682,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     carried: (itemId: string) => encounterCatalog.items.find((entry) => entry.id === itemId)?.carry === "journey",
     items: itemCities, flags: new Set(storyStateCatalog.flags.map((flag) => flag.id)),
     people: new Set(storyStateCatalog.people.map((person) => person.id)), memories: new Set(Object.keys(presentation.memories)),
-    profiles: new Set(responseProfiles.map((profile) => profile.id)), effects: new Set(effects.map((effect) => effect.id)),
+    profiles: new Set(responseProfiles.map((profile) => profile.id)),
     // A clue's journey: its observation's city's (# clue:, # on_done: clue; 2026-11-18).
     clues: new Map(tourism.clues.map((clue) => {
       const cityId = landmarkCityOf(clue.landmarkId);
@@ -714,8 +697,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   for (const scene of taggedScenes) {
     const label = `${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
     withContext(label, () => checkSceneReferences(scene, sceneRefs));
-    if (scene.options.some((option) => option.effect))
-      throw new Error(`A scene writes its choices' effects with # rel: (and # profile:, # memory:) instead of # effect: (A14): ${label}`);
     // B4: a production journey's scene (`# scene`) says where its facts come from, or that it states none. A scene with a quiz or a
     // reasoning quiz (docs/17 stage 2c-1) is not asked: its questions' sources (the data file's sources, by
     // question ID) and its clues' carry its facts. A city's epilogue (its scene with # on_done: clear; docs/17 stage 2c-3b) is not
@@ -896,14 +877,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     )
       throw new Error("Stages must be ordered with nondecreasing thresholds");
   });
-  unique(
-    progression.memoryCallbacks.map((callback) => callback.memoryId),
-    "memory callback",
-  );
-  for (const callback of progression.memoryCallbacks) {
-    if (!presentation.memories[callback.memoryId])
-      throw new Error(`Unknown callback memory: ${callback.memoryId}`);
-  }
   // The production quiz questions: the scenes' quiz blocks (docs/17 stage 2).
   const productionQuestionIds: string[] = [];
   productionQuestionIds.push(...[...sceneQuizzes.values()].flatMap((item) => item.questions.map((question) => question.id)));
@@ -922,23 +895,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       assets: tourism.assets,
       clues: tourism.clues.filter((clue) => ids.has(clue.landmarkId)),
     }, current.id, current.landmarkIdsPlanned, new Set(taggedScenes.filter((scene) => scene.cityId === current.id).flatMap((scene) => scene.quiz?.map((question) => question.id) ?? [])));
-  }
-  for (const effect of effects) {
-    // These shared, memoryless effects let ordinary dates use the existing
-    // response profiles without inventing a memory for every choice. Their
-    // location-specific counterparts remain available when a scene needs one.
-    const commonChoice = commonDateEffect.exec(effect.id);
-    if (commonChoice) {
-      if (effect.memoryId || effect.outcome ||
-          effect.affectionDelta !== 0 || (effect.trustDelta ?? 0) !== 0 || (effect.sparkDelta ?? 0) !== 0 ||
-          effect.responseProfileId !== commonChoice[2])
-        throw new Error(`Invalid common date effect: ${effect.id}`);
-      continue;
-    }
-    // Any other effect leaves a memory or a confession's outcome (no scene uses an effect for a relationship repair since
-    // a story of one scene in its own file was removed in docs/16 stage 4c-5).
-    if (!effect.memoryId && !effect.outcome)
-      throw new Error(`Effect has neither memory nor outcome outside recovery: ${effect.id}`);
   }
   // Conditions of map scenes and encounter entry rules (scripts/condition-validation.ts): names that exist, readable where checked.
   const insertedSummaries = insertedEncounters.map((item) => item.encounter);
@@ -1133,7 +1089,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     storySources,
     /** Every scene's cond("…") texts and their JSON conditions (src/domain/scene-conditions.ts reads them). */
     sceneConditions,
-    effects,
     /** Each city's files as the game reads them (generated/content/cities, travel settings and its journey's part). */
     cityForms: partForms.cities,
     /** Every journey's tours (generated/tours.json; tour design stage 2a). */

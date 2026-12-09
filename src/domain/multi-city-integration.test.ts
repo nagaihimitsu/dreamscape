@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { effects, scenes } from "../content";
+import { scenes } from "../content";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
 import { clearCity, openLandmarkAt, playMomentUntil, withEpilogueRead } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
@@ -83,7 +83,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(newGame.currentCityId).toBe("milano");
     expect(getNextCity(newGame)).toBeUndefined();
     const reached = finishMilanKeepingPick();
-    const memory = effects.find((effect) => effect.memoryId)?.memoryId ?? scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
+    const memory = scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
     if (!memory) throw new Error("No existing memory fixture");
     const before = validateGameState({ ...reached, memories: [memory] });
     expect(getNextCity(before)?.city.id).toBe("test_city");

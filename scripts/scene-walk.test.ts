@@ -10,7 +10,7 @@ import type { SceneEntry } from "../src/content/scene-schemas";
 // The build's walk of a tagged scene (3.3 check 6: A8, A10, the romance choice count) and the
 // then: loop (A12).
 
-const context = { effectIds: [], backgroundIds: [], emotionIds: ["neutral"] };
+const context = { backgroundIds: [], emotionIds: ["neutral"] };
 const top = "INCLUDE modules.ink\n-> DONE\n";
 
 function scenesOf(source: string): { compiled: string; scenes: SceneEntry[] } {

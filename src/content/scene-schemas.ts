@@ -88,8 +88,6 @@ export const sceneOptionSchema = z.object({
   memory: z.array(id).optional(),
   /** `# profile:` (docs/03 「噛み合い」): the reaction profile the choice resolves with. */
   profile: id.optional(),
-  /** `# effect:`, the dates' former form (gone with the dates, docs/17 stage 4b): content:build stops it (A14). */
-  effect: id.optional(),
   /** `# later` (「また今度」): the scene ends seen, not done. */
   later: z.literal(true).optional(),
   /**

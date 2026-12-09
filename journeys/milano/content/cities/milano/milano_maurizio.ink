@@ -10,7 +10,7 @@ description: 仕切りの両側を見て、色を一つずつ持ち寄った。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_maurizio_date_sound ===
 # scene
 # title: 別々に見て、ここで会う
