@@ -38,7 +38,7 @@ description: On the lawn at India Gate, one person with a different face joined 
 === gt_delhi_date_india_gate ===
 # scene: date
 # title: The Thirteenth Person
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # background: gt_bg_delhi_india_gate
 # speaker: narrator

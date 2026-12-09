@@ -2,7 +2,6 @@ import { STORY_ADDRESS_PATTERN, storyFileOf } from "../src/content/story-address
 import { z } from "zod";
 import { citySchema, dateCatalogSchema, presentationSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
-import { journeySchema } from "../src/content/journey-schemas";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
 import { hasObservation, observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
@@ -15,10 +14,10 @@ import { cityTransitPath, cityTransitPlan } from "./journey-transit";
 import { inspectCityTransit } from "./transit-ledger";
 import { describeSampleLeftovers, SAMPLE_SETTINGS, sampleLeftovers, type SampleLeftover } from "./sample-journey";
 import { mapSceneIds } from "./place-files";
+import { sceneDataCatalogSchema } from "../src/content/scene-schemas";
 
 /** Report from real catalog entries; no additional hand-maintained content list. */
 export type JourneyReadinessInput = {
-  journey: z.infer<typeof journeySchema>;
   trip: Journey;
   cities: Array<{
     city: z.infer<typeof citySchema>;
@@ -35,8 +34,13 @@ export type JourneyReadinessInput = {
   assetExists: (assetPath: string) => boolean;
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
   sampleLeftovers: { folder: string; leftovers: SampleLeftover[] };
-  /** The map events that start a scene (docs/17 stage 2b): not the plan's main tourism nor its dates. */
+  /**
+   * The map events that start a scene (docs/17 stage 2b): a landmark's scene is the plan's main tourism (docs/17 stage 3c-1), another
+   * is neither the plan's main tourism nor its dates.
+   */
   mapSceneIds?: readonly string[];
+  /** The scenes with a reasoning quiz (the data files' `scenes`): a landmark's is a special (B, C), not the plan's main tourism. */
+  reasoningSceneIds?: readonly string[];
 };
 
 export type JourneyReadinessIssue = { code: string; detail: string };
@@ -87,16 +91,16 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       seenPlaceIds.add(place.id);
       if (place.id === settings.hotelPlaceId) checkImage(place.backgroundId, cityIssues, true);
     }
-    // A special (docs/17 stage 2c-2): a landmark of no episode whose quiz scene is its own map event.
+    // A landmark's scene is its map event (docs/17 stage 3c-1); one with a reasoning quiz is a special (B, C).
+    const landmarkOf = (eventId: string) => input.tourism.landmarks.find((landmark) => landmark.cityId === cityId && landmark.sceneId === eventId);
     const specialIds = new Set(input.tourism.landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId &&
-      !input.journey.episodes.some((episode) => episode.landmarkId === landmark.id)).map((landmark) => landmark.sceneId!));
-    const finales = input.journey.episodes.filter((episode) => episode.cityId === cityId && episode.kind === "city_finale");
-    const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) && !finales.some((finale) => finale.id === event.id) &&
-      !input.mapSceneIds?.includes(event.id));
-    for (const specialId of specialIds) {
-      if (!travel.events.some((event) => event.category === "main" && event.id === specialId))
-        problem(cityIssues, "special_event_missing", `特殊戦の地点が未登録: ${specialId}`);
-    }
+      input.reasoningSceneIds?.includes(landmark.sceneId)).map((landmark) => landmark.sceneId!));
+    // The plan's main tourism: the landmarks' scenes but the specials, and a main event still to be written (no scene yet).
+    const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) &&
+      (!!landmarkOf(event.id) || !input.mapSceneIds?.includes(event.id)));
+    for (const landmark of input.tourism.landmarks.filter((item) => item.cityId === cityId && item.sceneId))
+      if (!travel.events.some((event) => event.category === "main" && event.id === landmark.sceneId))
+        problem(cityIssues, "landmark_event_missing", `観光地の場面の地図の出来事が未登録: ${landmark.sceneId}（${landmark.id}）`);
     // The plan's dateCount counts the dates at a destination (normal dates); a special date (confession, reassurance…)
     // has no destination and runs at a place of its city, beside them (Milan's at the canal, India's on the hotel roof).
     const specialDate = (eventId: string) => {
@@ -119,32 +123,23 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       const place = travel.places.find((item) => item.id === event.placeId);
       if (!place) problem(eventIssues, "place_missing", `地点が未登録: ${event.placeId}`);
       else checkImage(place.backgroundId, eventIssues);
-      if (event.category === "main" && finales.some((item) => item.id === event.id)) {
-        // Finale references, reward and quiz are checked once at city level.
-      } else if (event.category === "main" && specialIds.has(event.id)) {
-        const special = input.tourism.landmarks.find((item) => item.sceneId === event.id);
+      if (event.category === "main" && specialIds.has(event.id)) {
+        const special = landmarkOf(event.id);
         if (!special || !place?.landmarkIds?.includes(special.id))
           problem(eventIssues, "special_place_mismatch", `特殊戦の観光地・地点が不一致: ${event.id}`);
         if (!input.storyExists(event.id)) problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${event.id}`);
-      } else if (input.mapSceneIds?.includes(event.id)) {
-        // A scene the map starts (docs/17 stage 2b): no episode nor date; its knot is the event's own (mapSceneIds read it), and
-        // content:build checks the scene.
+      } else if (input.mapSceneIds?.includes(event.id) && !landmarkOf(event.id)) {
+        // A scene the map starts (docs/17 stage 2b; a city's finale): no landmark nor date; its knot is the event's own (mapSceneIds
+        // read it), and content:build checks the scene and the city's clear.
       } else if (event.category === "main") {
-        const episode = input.journey.episodes.find((item) => item.id === event.id);
-        if (!episode) problem(eventIssues, "episode_missing", `観光エピソードが未登録: ${event.id}`);
+        // The landmark whose scene the event is (docs/17 stage 3c-1).
+        const landmark = landmarkOf(event.id);
+        if (!landmark) problem(eventIssues, "landmark_scene_missing", `観光地の場面が未登録: ${event.id}（観光地の欄の scene: にこのIDを書き、同じ名前の場面を書きます）`);
         else {
-          if (episode.cityId !== cityId || episode.landmarkId !== event.placeId || episode.kind === "city_finale")
-            problem(eventIssues, "episode_owner_mismatch", `エピソードの都市・観光地が不一致: ${event.id}`);
-          if (episode.requiredEpisodeIds.length) problem(eventIssues, "tourism_order_restricted", `観光順序に前提があります: ${event.id}`);
-        }
-        const landmark = input.tourism.landmarks.find((item) => item.id === event.placeId);
-        if (!landmark) problem(eventIssues, "landmark_missing", `観光地・観察定義が未登録: ${event.placeId}`);
-        else {
-          if (landmark.cityId !== cityId || !place?.landmarkIds?.includes(landmark.id))
+          if (landmark.id !== event.placeId || !place?.landmarkIds?.includes(landmark.id))
             problem(eventIssues, "landmark_owner_mismatch", `観光地・地点の参照が不一致: ${event.placeId}`);
-          // Its quiz is the landmark's scene (`scene:`; docs/17 stage 2c-2).
-          if (!landmark.sceneId || !input.storyExists(landmark.sceneId))
-            problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${landmark.sceneId ?? event.placeId}`);
+          if (!input.storyExists(event.id))
+            problem(eventIssues, "quiz_scene_missing", `観光地の場面が未登録: ${event.id}`);
           const asset = input.tourism.assets.find((item) => item.id === landmark.imageAssetId);
           if (!asset || asset.isPlaceholder || !input.assetExists(asset.path)) problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}`);
           // The observation's further photos (observationImageAssetIds; 2026-11-30), each named.
@@ -176,20 +171,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       }
       return { id: event.id, cityId, category: event.category, placeId: event.placeId, issues: eventIssues };
     });
-    const finale = finales;
-    if (finale.length !== 1) problem(cityIssues, "finale_missing", `都市フィナーレが未登録: ${cityId}`);
-    else {
-      const final = finale[0];
-      const mainIds = mainEvents.map((event) => event.id);
-      // A finale with `when` (stage 2b) names its own condition; the build's progression check covers it.
-      if (!final.when && (final.requiredEpisodeIds.length !== mainIds.length || mainIds.some((id) => !final.requiredEpisodeIds.includes(id))))
-        problem(cityIssues, "finale_prerequisites_mismatch", `フィナーレに全観光の条件がありません: ${cityId}`);
-      if (!travel.events.some((event) => event.id === final.id && event.category === "main"))
-        problem(cityIssues, "finale_event_missing", `フィナーレの地点が未登録: ${cityId}`);
-      // Its quiz is its scene (`scene:`; docs/17 stage 2c-3a).
-      if (!final.sceneId || !input.storyExists(final.sceneId))
-        problem(cityIssues, "finale_scene_missing", `フィナーレのクイズの場面が未登録: ${final.sceneId ?? cityId}`);
-    }
+    // The city's clear (its epilogue's # on_done: clear, and the scenes that lead to it) is content:build's (progression-check.ts).
     return { cityId, issues: cityIssues, events };
   });
   const readyForPromotion = issues.every((issue) => issue.code === "journey_unavailable") &&
@@ -239,7 +221,8 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
       inconclusiveTransit: transit ? Object.values(transit.counts).reduce((sum, byStatus) => sum + byStatus.inconclusive, 0) : 0 };
   });
   const storyIds = new Set(sources.storyFiles.map((story) => story.id));
-  return { trip, cities, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
+  return { trip, cities, sampleLeftovers: journeySampleLeftovers(sources, journeyId),
+    reasoningSceneIds: parseCatalog(sources, sceneDataCatalogSchema, "scenes/catalog.json").scenes.flatMap((scene) => (scene.reasoning ? [scene.id] : [])),
     mapSceneIds: mapSceneIds(cities.flatMap(({ travel }) => travel.events.map((event) => event.id)),
       (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),

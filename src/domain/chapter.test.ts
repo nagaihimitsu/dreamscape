@@ -1,9 +1,8 @@
 import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
 import { meets } from "./conditions";
-import { episodes,
-} from "../content";
-import { finishEpisode, firstCorrect, relationshipAt, withRelationship } from "../dev/scenario-builders";
+import { landmarks } from "../content";
+import { finishMapScene, firstCorrect, relationshipAt, withRelationship } from "../dev/scenario-builders";
 import {
   createGame,
   validateGameState,
@@ -14,23 +13,20 @@ import {
   evaluateProgression,
   type GameState,
 } from "./index";
-import {
-  canAccessFreeTime,
-  getCurrentEpisode,
-  getEpisodeAvailability,
-} from "./chapter";
+import { canAccessFreeTime } from "./chapter";
 import { isSceneOpen } from "./game-state-schema";
+import { isTravelEventUnlocked } from "./travel-game";
 
-// The first episode of the reference journey (Milan; catalogs follow the title's order, which puts India first).
-const episode = episodes.find((item) => item.cityId === "milano")!;
+// The first landmark of the reference journey (Milan; catalogs follow the title's order, which puts India first), and its scene.
+const landmark = landmarks.find((item) => item.cityId === "milano" && item.sceneId)!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);
   return next;
 }
-/** The episode's visit played through (its quiz scene: the first `score` answers correct), saving and restoring every action. */
-const playEpisode = (state: GameState, episodeId: string, score: number): GameState =>
-  reload(finishEpisode(reload(state), episodeId, { answer: firstCorrect(score), after: (next) => reload(next) }));
+/** A map scene played through (its quiz: the first `score` answers correct), saving and restoring every action. */
+const playMapScene = (state: GameState, sceneId: string, score: number): GameState =>
+  reload(finishMapScene(reload(state), sceneId, { answer: firstCorrect(score), after: (next) => reload(next) }));
 function playDate(
   initial: GameState,
   id: string,
@@ -54,16 +50,16 @@ function playDate(
 
 describe("integrated tourism, quiz scenes, and free time", () => {
   it.each([0, 1, 2, 3])(
-    "completes an actual episode with %i correct, without a mock chapter button",
+    "completes an actual landmark's scene with %i correct, without a mock chapter button",
     (score) => {
       let state = createGame("航", "澪");
-      expect(getCurrentEpisode(state)).toEqual(episode);
       expect(canAccessFreeTime(state)).toBe(true);
-      expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(false);
-      state = playEpisode(state, episode.id, score);
-      expect(state.visitedLandmarkIds).toContain(episode.landmarkId);
-      expect(state.completedEpisodeIds).toEqual([episode.id]);
-      expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(true);
+      // Milan's stories are counted by its map scenes' # on_done: count milano_stories (docs/17 stage 3c-1).
+      expect(meets(state, { count: { name: "milano_stories", atLeast: 1 } })).toBe(false);
+      state = playMapScene(state, landmark.sceneId!, score);
+      expect(state.visitedLandmarkIds).toContain(landmark.id);
+      expect(state.doneSceneIds).toContain(landmark.sceneId);
+      expect(meets(state, { count: { name: "milano_stories", atLeast: 1 } })).toBe(true);
       expect(state.completedCityIds).toEqual([]);
       expect(canAccessFreeTime(state)).toBe(true);
       expect(isSceneOpen(state)).toBe(false);
@@ -77,7 +73,7 @@ describe("integrated tourism, quiz scenes, and free time", () => {
     // The repeat mechanism, on Milan's confession made repeatable for the test with the wait after a rejection its writer
     // would write (# when: date_since_rejection; the journey's own is played once).
     onTestFinished(installRepeatableDate("milano_confession_01", { waitsAfterRejection: true }));
-    let state = playEpisode(createGame(), "milano_last_supper_episode", 0);
+    let state = playMapScene(createGame(), "milano_last_supper_01", 0);
     // One date opens the conversation, not a guaranteed success.
     // The values stand for each step's relationship (2026-11-29: they grow over more dates than these).
     state = playDate(state, "milano_cafe_01", [0, 2], lowAffectionRolls());
@@ -120,12 +116,10 @@ function lowAffectionRolls() {
   return () => tickets[index++ % tickets.length];
 }
 
-describe("the locked city finale", () => {
-  it("says how to open it, the same in every city (a special is a landmark's quiz scene since docs/17 stage 2c-2, no kind of its own)", () => {
-    // Milan's finale also waits for its specials (its when:); Delhi (Golden Triangle) has none.
-    expect(getEpisodeAvailability(createGame(), "milano_finale"))
-      .toEqual({ available: false, reason: "観光地を巡ると、このクイズへ進めます。" });
-    expect(getEpisodeAvailability(createGame("旅人", "同行者", { journeyId: "golden_triangle" }), "gt_delhi_finale"))
-      .toEqual({ available: false, reason: "観光地を巡ると、このクイズへ進めます。" });
+describe("the city finale's scene", () => {
+  it("is not on the map until its # when: is met (its map condition; docs/17 stage 3c-1)", () => {
+    // Milan's finale also waits for its specials (its # when:); Delhi (Golden Triangle) has none.
+    expect(isTravelEventUnlocked(createGame(), "milano_city_boss_01")).toBe(false);
+    expect(isTravelEventUnlocked(createGame("旅人", "同行者", { journeyId: "golden_triangle" }), "gt_delhi_finale_battle")).toBe(false);
   });
 });

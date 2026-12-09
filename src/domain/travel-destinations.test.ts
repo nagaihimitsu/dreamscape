@@ -14,21 +14,23 @@ describe("nearest destination", () => {
   });
 });
 
+/** Milan's six landmarks' scenes, which its finale's # when: names. */
+const mainScenes = ["milano_duomo_01", "milano_galleria_01", "milano_last_supper_01", "milano_castello_01", "milano_la_scala_b01", "milano_brera_c01"];
+
 describe("main travel event completion", () => {
-  it("does not offer or restart completed episodes, specials or ordinary dates", () => {
+  it("does not offer or restart done landmarks' scenes, specials or ordinary dates", () => {
     const initial = createGame();
-    expect(isUnclearedMainTravelEvent(initial, "milano_duomo_episode")).toBe(true);
+    expect(isUnclearedMainTravelEvent(initial, "milano_duomo_01")).toBe(true);
     expect(isUnclearedMainTravelEvent(initial, "milano_la_scala_b01")).toBe(true);
     expect(isUnclearedMainTravelEvent(initial, "milano_walk_01")).toBe(false);
     const completed = {
       ...initial,
-      completedEpisodeIds: ["milano_duomo_episode"],
-      doneSceneIds: ["milano_la_scala_b01"], seenSceneIds: ["milano_la_scala_b01"],
+      doneSceneIds: ["milano_duomo_01", "milano_la_scala_b01"], seenSceneIds: ["milano_duomo_01", "milano_la_scala_b01"],
       playedDateIds: ["milano_cafe_01"],
     };
-    expect(isUnclearedMainTravelEvent(completed, "milano_duomo_episode")).toBe(false);
+    expect(isUnclearedMainTravelEvent(completed, "milano_duomo_01")).toBe(false);
     expect(isUnclearedMainTravelEvent(completed, "milano_la_scala_b01")).toBe(false);
-    for (const id of ["milano_duomo_episode", "milano_la_scala_b01", "milano_cafe_01"]) {
+    for (const id of ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"]) {
       expect(isCompletedTravelEvent(completed, id)).toBe(true);
       expect(getTravelEventAvailability(completed, id, "walk").available).toBe(false);
       expect(beginTravelEvent(completed, id, "walk", completed.revision)).toBe(completed);
@@ -48,21 +50,20 @@ describe("main travel event completion", () => {
 
   it("counts an unlocked, uncompleted finale as the guaranteed main event", () => {
     const initial = createGame();
-    expect(isTravelEventUnlocked(initial, "milano_finale")).toBe(false);
+    expect(isTravelEventUnlocked(initial, "milano_city_boss_01")).toBe(false);
     const ready = {
       ...initial,
-      completedEpisodeIds: ["milano_duomo_episode", "milano_galleria_episode", "milano_last_supper_episode", "milano_castello_episode"],
-      doneSceneIds: ["milano_la_scala_b01", "milano_brera_c01"], seenSceneIds: ["milano_la_scala_b01", "milano_brera_c01"],
+      doneSceneIds: [...mainScenes], seenSceneIds: [...mainScenes],
     };
-    expect(isTravelEventUnlocked(ready, "milano_finale")).toBe(true);
-    expect(isUnclearedMainTravelEvent(ready, "milano_finale")).toBe(true);
-    expect(getTravelEventAvailability(ready, "milano_finale", "walk").available).toBe(true);
+    expect(isTravelEventUnlocked(ready, "milano_city_boss_01")).toBe(true);
+    expect(isUnclearedMainTravelEvent(ready, "milano_city_boss_01")).toBe(true);
+    expect(getTravelEventAvailability(ready, "milano_city_boss_01", "walk").available).toBe(true);
     const dates = Array.from({ length: 5 }, (_, i) => ({ id: `date_${i}`, placeId: `place_${i}`, category: "date" as const, walkMinutes: i + 1, available: true, unclearedMain: false }));
-    const finale = { id: "milano_finale", placeId: "p_darsena", category: "main" as const, walkMinutes: 30, available: true, unclearedMain: isUnclearedMainTravelEvent(ready, "milano_finale") };
+    const finale = { id: "milano_city_boss_01", placeId: "p_darsena", category: "main" as const, walkMinutes: 30, available: true, unclearedMain: isUnclearedMainTravelEvent(ready, "milano_city_boss_01") };
     const result = selectNearbyDestinations(groupDestinationEvents([...dates, finale]));
     expect(result.nearby[4].id).toBe("p_darsena");
     expect(result.recommendedMainId).toBe("p_darsena");
-    expect(isUnclearedMainTravelEvent({ ...ready, completedEpisodeIds: [...ready.completedEpisodeIds, "milano_finale"] }, "milano_finale")).toBe(false);
+    expect(isUnclearedMainTravelEvent({ ...ready, doneSceneIds: [...ready.doneSceneIds, "milano_city_boss_01"] }, "milano_city_boss_01")).toBe(false);
   });
 });
 
@@ -70,12 +71,12 @@ describe("main travel event completion", () => {
 describe("travel menu planning", () => {
   it("keeps an unvisited destination and its route while hiding a completed event", () => {
     const initial = createGame();
-    const state = { ...initial, completedEpisodeIds: ["milano_galleria_episode"] };
+    const state = { ...initial, doneSceneIds: ["milano_galleria_01"], seenSceneIds: ["milano_galleria_01"] };
     const before = structuredClone(state);
     const menu = getTravelDestinations(state);
     expect(menu.current?.id).toBe("p_hotel");
-    expect(menu.candidates.some((event) => event.id === "milano_galleria_episode")).toBe(false);
-    const duomo = menu.candidates.find((event) => event.id === "milano_duomo_episode");
+    expect(menu.candidates.some((event) => event.id === "milano_galleria_01")).toBe(false);
+    const duomo = menu.candidates.find((event) => event.id === "milano_duomo_01");
     expect(duomo).toMatchObject({ placeId: "p_duomo", walkMinutes: 7, available: true });
     expect(duomo?.routes).toContainEqual(expect.objectContaining({ fromPlaceId: "p_hotel", toPlaceId: "p_duomo", mode: "walk", minutes: 7, cost: 0 }));
     expect(menu.places.find((place) => place.id === "p_duomo")?.events).toContain(duomo);

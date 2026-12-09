@@ -61,15 +61,6 @@ title: Source: Arms and face, toward different people
 description: In the museum's guide, Matthew reaches his arms toward Christ, but turns his face to the apostles next to him. This is read as him trying to make them notice the words they just heard. This is the museum's reading, not an intention the artist wrote down.
 :::
 
-::: episode milano_last_supper_episode
-kind: episode
-landmark: last_supper
-title: Talking with Five Fingers
-description: In the old refectory, a brother won't speak, and his sister stands up when she sees his hand.
-clear_title: The Last Supper: Clear
-clear_description: You put away the three-second recording as it is and leave the old refectory.
-:::
-
 // 観光案内。
 === last_supper_guide ===
 # background: milano_refectory
@@ -91,6 +82,7 @@ Before she could speak to him, the woman shook her head.
 === milano_last_supper_01 ===
 # scene
 # title: Talking with Five Fingers
+# on_done: count milano_stories
 # person: milano_ida
 # observe: last_supper
 -> last_supper_guide ->

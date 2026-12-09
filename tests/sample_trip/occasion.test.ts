@@ -21,7 +21,7 @@ import { cityEpilogueId, cityStart } from "../../src/dev/scenario-builders";
 // with its data changed in memory for a test and restored after it.
 
 const TOWER = "mihon_clock_tower";
-const EPISODE = "smp_mihon_main_clock_tower";
+const EPISODE = "smp_mihon_main_clock_tower_battle";
 const STALL = "smp_mihon_bookmark_stall";
 const DATE = "smp_mihon_date_tower_square";
 /** The city's epilogue: its scene that clears the city. */

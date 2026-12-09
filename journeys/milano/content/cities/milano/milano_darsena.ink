@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ダルセナ（都市フィナーレの会場）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 都市フィナーレ（travel/milano.json の milano_finale の地点 p_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
+// 都市フィナーレ（travel/milano.json の milano_city_boss_01 の地点 p_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
 // （どちらも地図の出来事がダルセナにある）と、エピローグ。
 
 // 道中交流「ダルセナの一音」（knot の名前 milano_darsena_tino）。都市フィナーレの前（# at: finale milano、# priority: -1）。
@@ -48,25 +48,17 @@ INCLUDE modules.ink
     わたしは、渡してもいいと思ったけどな。……決めたなら、旅の終わりまでちゃんと持ってて
     -> END
 
-::: episode milano_finale
-kind: city_finale
-scene: milano_city_boss_01
-when: episode milano_duomo_episode
-when: episode milano_galleria_episode
-when: episode milano_last_supper_episode
-when: episode milano_castello_episode
-when: done milano_brera_c01
-when: done milano_la_scala_b01
-title: この十秒を誰に渡す
-description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
-clear_title: ミラノ 都市クリア
-clear_description: 放送は終わった。水辺を離れる時間は、まだ二人で決められる。
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
 # scene
 # title: この十秒を誰に渡す
+# when: done milano_duomo_01
+# when: done milano_galleria_01
+# when: done milano_last_supper_01
+# when: done milano_castello_01
+# when: done milano_brera_c01
+# when: done milano_la_scala_b01
+# on_done: count milano_stories
 # then: milano_epilogue
 # person: milano_livio
 # background: milano_darsena_finale
@@ -252,7 +244,7 @@ title: 橋の途中で、こちらを向く
 description: ナヴィリオの夜。橋を渡る前に、旅のあとも続けたい関係を言葉にする。
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_night_landmark
 repeatable: false
@@ -385,7 +377,7 @@ description: ダルセナの通りの標識の前で、彼女が自分の言葉�
 # speaker: heroine
 # reaction: heroine,teasing
 ……今の、ちょっと格好つけた。でも、本当にそう思ってたの
-{ cond("episode milano_finale"):
+{ cond("done milano_city_boss_01"):
     # speaker: heroine
     ラジオで十秒しゃべったとき、分かった気がする。自分の声って、出してみると、ちゃんと自分のなんだって
 }

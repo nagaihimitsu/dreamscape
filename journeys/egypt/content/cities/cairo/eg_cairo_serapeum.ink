@@ -101,7 +101,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 === eg_cairo_special_c_serapeum ===
 # scene
 # title: 日誌のない回廊
-# when: episode eg_cairo_main_saqqara
+# when: done eg_cairo_main_saqqara_battle
 # person: eg_petra
 -> eg_cairo_serapeum_guide ->
 # background: eg_bg_cairo_serapeum
@@ -285,7 +285,7 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
     # speaker: eg_petra
     砂から突き出た、スフィンクスの頭よ。砂を払って、並んだ道をたどったら、ここに着いた
 }
-{ cond("episode eg_cairo_main_great_sphinx"):
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: happy
     また、砂から出てくるスフィンクスだ

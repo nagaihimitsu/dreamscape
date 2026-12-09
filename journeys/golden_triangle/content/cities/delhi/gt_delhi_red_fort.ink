@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_red_fort
-kind: episode
-landmark: delhi_red_fort
-title: 質問は英語で
-description: レッド・フォートで、遠足の中学生たちに英語の質問攻めにされる。
-clear_title: 三十九人目の聞き手
-clear_description: 一年話さなかった少年が、最後の皇帝の話をした。引率の先生は、明日になればまた黙ると言った。それでも、聞いていた。
-:::
-
 ::: person gt_delhi_red_fort_guide
 name: 案内の係員
 character: gt_delhi_red_fort_guide
@@ -83,6 +74,7 @@ character: gt_delhi_red_fort_guide
 === gt_delhi_main_red_fort_battle ===
 # scene
 # title: 質問は英語で
+# on_done: count delhi_stories
 # person: gt_nidhi
 -> gt_delhi_red_fort_guide ->
 # background: gt_bg_delhi_red_fort
@@ -356,20 +348,15 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 バスへ向かう列の最後、ファイズがノートを胸に抱えて歩いていく。閉じたノートの端から、さっきの一行がはみ出していた。
 -> END
 
-::: episode gt_delhi_finale
-kind: city_finale
-required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
-scene: gt_delhi_finale_battle
-title: 月が落ちた通り
-description: デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。
-clear_title: 六十年目の返事
-clear_description: 暗い城の中で、カムラは亡き夫に返事をした。連れてきたことを怒られたけれど、孫は隣に座り、話の続きを聞いた。
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
 # scene
 # title: 月が落ちた通り
+# when: done gt_delhi_main_red_fort_battle
+# when: done gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_jama_masjid_battle
+# on_done: count delhi_stories
 # then: gt_delhi_epilogue
 # person: gt_aman
 # background: gt_bg_delhi_red_fort

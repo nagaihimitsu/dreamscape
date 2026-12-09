@@ -4705,7 +4705,7 @@
     ],
     "events": [
       {
-        "id": "milano_duomo_episode",
+        "id": "milano_duomo_01",
         "cityId": "milano",
         "placeId": "p_duomo",
         "category": "main",
@@ -4713,7 +4713,7 @@
         "activityMinutes": 75
       },
       {
-        "id": "milano_galleria_episode",
+        "id": "milano_galleria_01",
         "cityId": "milano",
         "placeId": "p_galleria",
         "category": "main",
@@ -4721,7 +4721,7 @@
         "activityMinutes": 75
       },
       {
-        "id": "milano_last_supper_episode",
+        "id": "milano_last_supper_01",
         "cityId": "milano",
         "placeId": "p_supper",
         "category": "main",
@@ -4741,7 +4741,7 @@
         ]
       },
       {
-        "id": "milano_castello_episode",
+        "id": "milano_castello_01",
         "cityId": "milano",
         "placeId": "p_castello",
         "category": "main",
@@ -4761,7 +4761,7 @@
         ]
       },
       {
-        "id": "milano_finale",
+        "id": "milano_city_boss_01",
         "cityId": "milano",
         "placeId": "p_darsena",
         "category": "main",

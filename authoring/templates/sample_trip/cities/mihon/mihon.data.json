@@ -627,7 +627,7 @@
     ],
     "events": [
       {
-        "id": "smp_mihon_main_clock_tower",
+        "id": "smp_mihon_main_clock_tower_battle",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "category": "main",
@@ -659,7 +659,7 @@
         "activityMinutes": 45
       },
       {
-        "id": "smp_mihon_finale",
+        "id": "smp_mihon_finale_battle",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "category": "main",

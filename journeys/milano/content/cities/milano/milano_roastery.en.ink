@@ -14,7 +14,7 @@ background: milano_starbucks_roastery_date
 title: It Gets Good When It Cools
 description: At the Roastery, you envy her cup, so the two of you decide the order of tasting together.
 min_romance_stage: 1
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_starbucks_roastery_date
 kind: normal
@@ -149,7 +149,7 @@ title: The Souvenir We Didn't Buy
 description: At the Roastery, a game of guessing each other's taste goes in a direction no one expected.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_galleria_episode
+when: done milano_galleria_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_starbucks_roastery_date

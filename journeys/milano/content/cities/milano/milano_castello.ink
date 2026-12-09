@@ -54,15 +54,6 @@ title: 資料：作り変え続けた像
 description: 城の美術館によると、ミケランジェロは晩年の約十年、この像を繰り返し作り変えた。今の展示では、像の周りを歩いて多方向から見られる。
 :::
 
-::: episode milano_castello_episode
-kind: episode
-landmark: castello_sforzesco
-title: 鼻がなくなる前に
-description: 城の中庭で、父親が自分の鼻をかばっている。
-clear_title: スフォルツェスコ城編 クリア
-clear_description: 笑った顔のまま、中庭に人を残して歩き出す。
-:::
-
 ::: person milano_davide
 name: ダヴィデ
 title: 顔を取り戻したい父
@@ -91,6 +82,7 @@ description: 娘の作る粘土の自分が妙に気に入った。娘は飽き�
 === milano_castello_01 ===
 # scene
 # title: 鼻がなくなる前に
+# on_done: count milano_stories
 # person: milano_davide
 # observe: castello_sforzesco
 -> castello_sforzesco_guide ->

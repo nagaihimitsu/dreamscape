@@ -24,10 +24,10 @@ describe("a destination with no walking route home", () => {
       routes.splice(0, routes.length, ...saved.filter((item) => item.fromPlaceId !== "p_duomo" || item.toPlaceId === "p_duomo"), taxi);
       const initial = createGame();
       const insufficient = { ...initial, travelBudget: 9 };
-      expect(getTravelEventAvailability(insufficient, "milano_duomo_episode", "walk").available).toBe(false);
-      expect(beginTravelEvent(insufficient, "milano_duomo_episode", "walk", insufficient.revision)).toBe(insufficient);
+      expect(getTravelEventAvailability(insufficient, "milano_duomo_01", "walk").available).toBe(false);
+      expect(beginTravelEvent(insufficient, "milano_duomo_01", "walk", insufficient.revision)).toBe(insufficient);
       const enough = { ...initial, travelBudget: 10 };
-      const started = beginTravelEvent(enough, "milano_duomo_episode", "walk", enough.revision);
+      const started = beginTravelEvent(enough, "milano_duomo_01", "walk", enough.revision);
       expect(started.travel.currentPlaceId).toBe("p_duomo");
       expect(started.travel.returnReserve).toBe(10);
       expect(started.travelBudget).toBe(10);
@@ -54,17 +54,17 @@ describe("a destination with no walking route home", () => {
       routes.splice(0, routes.length, ...saved.filter((item) => item.fromPlaceId !== "p_duomo" || item.toPlaceId === "p_duomo"), direct, connection);
 
       const base = { ...createGame(), travelBudget: 4 };
-      const availability = getTravelEventAvailability(base, "milano_duomo_episode", "walk");
+      const availability = getTravelEventAvailability(base, "milano_duomo_01", "walk");
       expect(availability.available).toBe(true);
       expect(availability.plan?.returnReserve).toBe(4);
-      const started = beginTravelEvent(base, "milano_duomo_episode", "walk", base.revision);
+      const started = beginTravelEvent(base, "milano_duomo_01", "walk", base.revision);
       expect(started.travel.returnReserve).toBe(4);
       const storage = new MemoryStorage();
       expect(saveGame(storage, started).ok).toBe(true);
       const loaded = loadGame(storage);
       if (loaded.status !== "loaded") throw new Error("Expected active travel to load");
       expect(loaded.state).toEqual(started);
-      expect(beginTravelEvent(loaded.state, "milano_duomo_episode", "walk", base.revision)).toBe(loaded.state);
+      expect(beginTravelEvent(loaded.state, "milano_duomo_01", "walk", base.revision)).toBe(loaded.state);
       // Once the visit is over (its scene played; here left in memory), the reserved fare pays for the return.
       const complete = { ...loaded.state, activeScene: null, occasion: null,
         travel: { ...loaded.state.travel, minute: loaded.state.travel.activeEvent!.endMinute, activeEvent: null } };
@@ -96,7 +96,7 @@ describe("a destination with no walking route home", () => {
       expect(sleepAtHotel(late, "taxi", late.revision, "p_galleria")).toBe(late);
       expect(sleepAtHotel(late, "taxi", late.revision, null).travel.currentPlaceId).toBe("p_hotel");
       const nearClose = { ...createGame(), travelBudget: 10, travel: { ...createGame().travel, minute: 19 * 60 + 27 } };
-      expect(getTravelEventAvailability(nearClose, "milano_duomo_episode", "walk").plan?.returnReserve).toBe(10);
+      expect(getTravelEventAvailability(nearClose, "milano_duomo_01", "walk").plan?.returnReserve).toBe(10);
     } finally {
       routes.splice(0, routes.length, ...saved);
     }
@@ -122,14 +122,14 @@ describe("the reason of a destination that no way home lets the party take", () 
   const lastTaxi = 19 * 60 + 28;
 
   it("names both when the walk home is too late and the taxi, in time, too dear", () => withWaysHome(() => {
-    expect(getTravelEventAvailability(at(lastTaxi, 9), "milano_duomo_episode", "walk")).toEqual({ available: false,
+    expect(getTravelEventAvailability(at(lastTaxi, 9), "milano_duomo_01", "walk")).toEqual({ available: false,
       reason: "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには旅行予算が足りません）。" });
-    expect(getTravelEventAvailability(at(lastTaxi, 10), "milano_duomo_episode", "walk").plan?.returnReserve).toBe(10);
+    expect(getTravelEventAvailability(at(lastTaxi, 10), "milano_duomo_01", "walk").plan?.returnReserve).toBe(10);
   }));
 
   it("names the time alone when the taxi would be late too, whatever the money", () => withWaysHome(() => {
-    expect(getTravelEventAvailability(at(lastTaxi + 1, 9), "milano_duomo_episode", "walk")).toEqual({ available: false,
+    expect(getTravelEventAvailability(at(lastTaxi + 1, 9), "milano_duomo_01", "walk")).toEqual({ available: false,
       reason: "今日はホテルへの帰路を含めると時間が足りません。" });
-    expect(getTravelEventAvailability(at(lastTaxi + 1, 10), "milano_duomo_episode", "walk").available).toBe(false);
+    expect(getTravelEventAvailability(at(lastTaxi + 1, 10), "milano_duomo_01", "walk").available).toBe(false);
   }));
 });

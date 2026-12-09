@@ -9,7 +9,7 @@ import { metPersonIds } from "../domain/met-people";
 import { DebugBudgetFields } from "../app/DebugBudget";
 import {
   debugEditRefusal, debugFlagGroups, debugPersonGroups, playMetIds, setDebugFlag, setDebugMet, setDebugStage, withDebugClock, type DebugClueGroup,
-  type DebugEpisode, type DebugFlagGroup, type DebugPersonGroup,
+  type DebugFlagGroup, type DebugPersonGroup, type DebugStory,
 } from "./debug-edits";
 
 /**
@@ -139,7 +139,7 @@ export function DebugClockFields({ scene, time, day, onChange }: {
 const toggled = (chosen: readonly string[], id: string, on: boolean) => (on ? [...chosen, id] : chosen.filter((item) => item !== id));
 
 /**
- * One of 場面の確認's folded choices (the flags, clues, people met, episodes): folded until opened (open while some are
+ * One of 場面の確認's folded choices (the flags, clues, people met, 話): folded until opened (open while some are
  * chosen as it first shows), the count chosen in its summary, its note under it.
  */
 function DebugFold({ testId, title, chosen, unit = "件", note, children }: {
@@ -220,20 +220,20 @@ export function DebugMetChooser({ groups, cityId, chosen, onChange }: {
 }
 
 /**
- * 場面の確認's episodes of the city to finish first (2026-11-25 user request; debugEpisodes), folded like the flags. Shown with
- * 旅の進行「旅の開始時」 only: a cleared city has finished them all.
+ * 場面の確認's 話 of the city to play first (2026-11-25 user request; debugStories: its scenes the map starts, without its last),
+ * folded like the flags. Shown with 旅の進行「旅の開始時」 only: a cleared city has played them all.
  */
-export function DebugEpisodeChooser({ episodes, cityNameJa, chosen, onChange }: {
-  episodes: readonly DebugEpisode[];
+export function DebugStoryChooser({ stories, cityNameJa, chosen, onChange }: {
+  stories: readonly DebugStory[];
   cityNameJa: string;
   chosen: readonly string[];
-  onChange: (episodes: string[]) => void;
+  onChange: (stories: string[]) => void;
 }) {
-  if (!episodes.length) return null;
-  return <DebugFold testId="debug-episodes" title="エピソードを終えたことにする" chosen={chosen.length}
-    note="旅の開始時から、チェックしたエピソードを遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。エピソードで得るフラグ・品物・時刻の進みもそのまま残り、その後に上で選んだ値・下で選んだフラグと手がかりが入ります。フィナーレを終えた状態は「都市クリア後」で開きます。">
-    <DebugCheckList testId="debug-episode" cityId="" checked={chosen}
-      groups={[{ cityId: null, nameJa: cityNameJa, rows: episodes.map((episode) => ({ id: episode.id, text: episode.nameJa })) }]}
+  if (!stories.length) return null;
+  return <DebugFold testId="debug-stories" title="話を終えたことにする" chosen={chosen.length}
+    note="旅の開始時から、チェックした話（地図から行く場面）を遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。話で得るフラグ・品物・時刻の進みもそのまま残り、その後に上で選んだ値・下で選んだフラグと手がかりが入ります。都市の最後の場面を終えた状態は「都市クリア後」で開きます。">
+    <DebugCheckList testId="debug-story" cityId="" checked={chosen}
+      groups={[{ cityId: null, nameJa: cityNameJa, rows: stories.map((story) => ({ id: story.id, text: story.nameJa })) }]}
       onChange={(id, finished) => onChange(toggled(chosen, id, finished))} />
   </DebugFold>;
 }

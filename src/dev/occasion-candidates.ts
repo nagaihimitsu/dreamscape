@@ -3,7 +3,7 @@
 // steps with their position, whether each started, runs next or was passed and why, each condition
 // part's truth, the open choice point's hidden choices with their false parts, and the map
 // conditions' parts. It reads the game's own functions (the order and the entry rules the game uses).
-import { dates, episodes, landmarks } from "../content";
+import { dates, getCityContent, landmarks } from "../content";
 import type { Condition } from "../content/condition-schemas";
 import { sceneChoiceDisplay, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
 import { observeScenes } from "../domain/moments";
@@ -30,7 +30,11 @@ const sceneName = (id: string) => sceneById(id)?.title ?? insertedSceneTitle(id)
 export function occasionCandidates(state: GameState): OccasionCandidates {
   const occasion = state.occasion;
   const mapConditions = [
-    ...episodes.filter((item) => item.cityId === state.currentCityId && item.when).map((item) => ({ name: item.titleJa, parts: partsOf(state, item.when) })),
+    // The scenes the map starts (docs/17 stage 3c-1: the map event has the scene's ID) with a `# when:`.
+    ...getCityContent(state.currentCityId).travel.events.flatMap((event) => {
+      const scene = sceneById(event.id);
+      return scene?.kind === "scene" && !scene.at.length && scene.when ? [{ name: sceneName(event.id), parts: partsOf(state, scene.when) }] : [];
+    }),
     ...dates.filter((item) => item.chapterId === state.currentCityId && item.when).map((item) => ({ name: item.titleJa, parts: partsOf(state, item.when) })),
   ];
   if (!occasion) return { title: "時点なし（街歩き）", rows: [], hiddenChoices: [], mapConditions };

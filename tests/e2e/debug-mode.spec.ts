@@ -164,7 +164,8 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
 test("production Debug opens the cities of a journey players cannot open yet without a file the build left out", { tag: tier.prod }, async ({ page }) => {
   test.setTimeout(120_000);
   await page.addInitScript((key) => localStorage.setItem(key, "on"), DEBUG_MODE_KEY);
-  const authored = new Set(generated<{ episodes: { cityId: string }[] }>("progression/journey.json").episodes.map((episode) => episode.cityId));
+  // The cities with scenes of their own (an authored story, not 仮の場面).
+  const authored = new Set(generated<{ scenes: { cityId?: string }[] }>("../scenes.json").scenes.flatMap((scene) => scene.cityId ?? []));
   const images = () => page.evaluate(() => [...document.images].map((image) => ({ src: image.src, complete: image.complete })));
   let opened = 0;
   for (const journey of journeyCatalog().journeys.filter((item) => !journeyFilesShip(item))) {

@@ -4,14 +4,14 @@ import { sceneConditionReader } from "./scene-conditions";
 import { getCityStoryBackground, landmarks, scenes } from "../content";
 import { beginStory, continueStory, frameCall, selectStoryChoice, storyFingerprint, validateStorySnapshot } from "../story/runtime";
 import { secureRomanceRoll } from "../random/romance-source";
-import { canAccessFreeTime, recordSceneEpisodes } from "./chapter";
+import { canAccessFreeTime } from "./chapter";
 import { evaluateProgression, type Availability, type GameState } from "./game";
 import type { ActiveScene } from "./scene-state";
 import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls, withSceneStep } from "./scene-quiz";
 import { meets } from "./conditions";
 import { advanceOccasion, commitThen, occasionSteps, planThen } from "./occasion";
 import { visitOrder, visitSlot, type MomentEntry, type VisitSlot } from "./scene-moments";
-import { cityContents, episodes } from "../content";
+import { cityContents } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { itemHeldIn } from "./item-cities";
 import { sceneRunsIn } from "../content/journeys";
@@ -254,12 +254,10 @@ export function beginMomentScene(state: GameState, id: string): GameState {
 }
 
 /**
- * The landmark a map event visits: a sightseeing episode's, or the one whose scene the event starts (a special quiz; docs/17
- * stage 2c-2). A finale and a date are other moments, not visits.
+ * The landmark a map event visits: the one whose scene the event starts (the map event has the scene's ID; docs/17 stages 2c-2,
+ * 3c-1). Another scene the map starts and a date are other moments, not visits.
  */
 export function visitedLandmarkOfEvent(eventId: string): string | undefined {
-  const episode = episodes.find((item) => item.id === eventId);
-  if (episode) return episode.kind === "city_finale" ? undefined : episode.landmarkId ?? undefined;
   return landmarks.find((landmark) => landmark.sceneId === eventId)?.id;
 }
 
@@ -339,8 +337,6 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
     next = applyDoneEffects({ ...next, doneSceneIds: first ? [...next.doneSceneIds, scene.id] : next.doneSceneIds }, scene.id, scene.done);
     // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
     if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
-    // A landmark's scene done for the first time completes its episode (stage 2c-2).
-    if (first) next = recordSceneEpisodes(next, scene.id);
   }
   return changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
 }

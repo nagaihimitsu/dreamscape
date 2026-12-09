@@ -2,7 +2,7 @@
 // from: the list is built from the same rule functions the screens call, and each offered action
 // changes the game.
 import { describe, expect, it } from "vitest";
-import { episodes, landmarks, scenes } from "../content";
+import { landmarks, scenes } from "../content";
 import { defaultJourneyId, journeys } from "../content/journeys";
 import {
   cityFinaleResult, cityStart, clearCity, departFromClearedCity, newJourney, openEpilogueScene, openLandmarkScene, readEpilogue, wrongAnswer,
@@ -61,8 +61,8 @@ describe("the actions a player can take now", () => {
 
   it("a landmark's quiz scene offers its question's three answers", () => {
     const cityId = startCity(defaultJourneyId);
-    const episode = episodes.find((item) => item.cityId === cityId && item.kind !== "city_finale")!;
-    const question = until(openLandmarkScene(newJourney(defaultJourneyId), landmarkScene(episode.landmarkId)!), (state) => state.activeScene?.call === "question");
+    const landmark = landmarks.find((item) => item.cityId === cityId && item.sceneId)!;
+    const question = until(openLandmarkScene(newJourney(defaultJourneyId), landmarkScene(landmark.id)!), (state) => state.activeScene?.call === "question");
     expect(listPlayerActions(question)).toEqual([
       { kind: "scene_answer", optionId: "A" }, { kind: "scene_answer", optionId: "B" }, { kind: "scene_answer", optionId: "C" },
     ]);

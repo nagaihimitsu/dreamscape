@@ -38,7 +38,7 @@ description: インド門の芝生で、知らない家族の写真に、一人�
 === gt_delhi_date_india_gate ===
 # scene: date
 # title: 十三人目
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # background: gt_bg_delhi_india_gate
 # speaker: narrator

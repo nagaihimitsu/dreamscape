@@ -25,7 +25,7 @@ import { isObservationOnlyClue } from "../src/content/tourism-schemas";
 export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | "unused-public-file" | "id-prefix" | "unused-transport-mode" | "tourism-photo" | "portrait"
   | "transit-walk-missing" | "transit-route-unsourced" | "never-offered" | "date-condition-trip"
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
-  | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
+  | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
   | "scene-tag" | "recovery-date" | "clear-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
   | "ambience" | "voice-changed" | "glossary" | "opening-movie"
   | "english" | "scene-placement";
@@ -38,7 +38,7 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "scene-tag": "scene tag note(s) (place files and choice tags)",
   "scene-placement": "scene(s) written in another city's folder or in the journey's scenario (docs/16_SCENARIO_FORMAT.md)",
   "recovery-date": "relationship repair date(s) whose repeats cannot rebuild the relationship (not repeatable, or rewardOnlyOnce)",
-  "clear-unreachable": "city(ies) whose clear may never come (the scenes that clear it, or lead to it, out of reach in some plays)",
+  "clear-unreachable": "city(ies) whose clear may never come in some plays (money spent, an item given, a scene or date under not; no other way)",
   "then-loop": "then: loop(s) left only when a condition turns false",
   "unknown-file": "unknown file(s) in journey folders",
   "unused-public-file": "unused public file(s)",
@@ -54,12 +54,11 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "same-priority": "group(s) of encounters sharing a priority at one moment (run in file-name order)",
   "repeat-without-until": "repeated encounter(s) without # until:",
   "data-language": "data field(s) whose text is not in the field's language (Japanese fields, the quizzes' English)",
-  "never-met-again": "city(ies) whose finale condition may never be met again (money spent, an item given, a scene or date under not; no other way)",
   "earlier-item-start": "city(ies) whose clear needs an item or a clue only an optional scene of an earlier city gives (a Debug or walk start at that city may lack it)",
   "romance-only-city": "city(ies) that can be cleared only through the romance values",
   "unfindable-clue": "clue(s) that no observation, no scene's # clue: / # on_done: clue and no reasoning quiz's case evidence brings (or a scene's condition reading one)",
-  "battle-after-epilogue": "quiz scene(s) that may be left unplayable after the epilogue (the journey moves on after it)",
-  "money-shortfall": "journey(s) whose budget may run short for a city's required main parts after the other events (not stopped)",
+  "battle-after-epilogue": "map scene(s) that may be left unplayable after the epilogue (the journey moves on after it)",
+  "money-shortfall": "journey(s) whose budget may run short for the map scenes a city's clear needs after the other events (not stopped)",
   "sound": "sound effect note(s) (a journey's sound nothing plays, system sounds missing from the shared list)",
   "music": "music note(s) (a track that no play value or # bgm: plays)",
   "ambience": "ambience note(s) (a journey's ambience track that no play.places value or # ambience: plays)",
@@ -176,7 +175,6 @@ const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["presentation/music.json", "tracks", "id"],
   ["presentation/ambience.json", "tracks", "id"],
   ["presentation/sounds.json", "sounds", "id"],
-  ["progression/journey.json", "episodes", "id"],
   ["romance/date_catalog.json", "dates", "id"],
   ["romance/date_destinations.json", "destinations", "place"],
   ["romance/effect_catalog.json", "effects", "id"],
@@ -340,7 +338,7 @@ export function journeyContents(sources: ContentSources, heard: ReadonlySet<stri
 
 /**
  * One line for content:build, headed by the journey's Japanese name and ID (as journey:readiness and
- * journey:transit head theirs), e.g. `Journey ミラノ編（milano） (available): cities 1, stories 14, …; episodes 5, …`.
+ * journey:transit head theirs), e.g. `Journey ミラノ編（milano） (available): cities 1, stories 14, …; dates 5, …`.
  */
 export function formatJourneyContents(contents: JourneyContents): string {
   const [files, entries] = [contents.counts.slice(0, 4), contents.counts.slice(4)];

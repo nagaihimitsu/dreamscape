@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_city_palace
-kind: episode
-landmark: jaipur_city_palace
-title: 漬物五キロ
-description: シティ・パレスで、ドイツへ発つ息子と漬物を持たせたい母の口論の審判にされる。
-clear_title: 二キロと毎週の電話
-clear_description: どちらの味方もせず、二キロと毎週日曜の電話で手を打った。審判の報酬は、二百グラムのライムの漬物。
-:::
-
 // 観光案内。
 === gt_jaipur_city_palace_guide ===
 # background: gt_bg_jaipur_city_palace
@@ -67,6 +58,7 @@ clear_description: どちらの味方もせず、二キロと毎週日曜の電�
 === gt_jaipur_main_city_palace_battle ===
 # scene
 # title: 漬物五キロ
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_sushma_lime_pickle
 # person: gt_jaipur_city_palace_woman
 -> gt_jaipur_city_palace_guide ->

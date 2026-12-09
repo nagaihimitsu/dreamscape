@@ -6,17 +6,16 @@
  * made only through the domain functions the screens call (every action must
  * change the state, and a finished map event is settled like GameApp does);
  * every exported builder returns its state through validateGameState, and the
- * city builders stop with a message unless the finale cleared the city. Only
+ * city builders stop with a message unless the city was cleared. Only
  * the scene openers and withRelationship/withClues set values directly, as
  * Debug always has: they place the player at the scene's place and set the
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
+import { dates, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
-import { getNextEpisode, startEpisode } from "../domain/chapter";
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
@@ -24,7 +23,7 @@ import {
   getSceneOptionAvailability, insertedScenes, nextObservationScene, proceedFromObservation, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
 } from "../domain/scene";
 import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
-import { sceneById, sceneOption } from "../domain/scene-effects";
+import { sceneById, sceneOption, sceneWithoutMoment } from "../domain/scene-effects";
 import { answerSceneQuiz, selectSceneClue, submitSceneEvidence } from "../domain/scene-quiz";
 import { frameCall } from "../story/runtime";
 import { isSceneOpen } from "../domain/game-state-schema";
@@ -39,6 +38,7 @@ import { minimumHomeFare } from "../domain/travel-routes";
 import { getUsableRoutes } from "../domain/transport";
 import { otherCityItemsMissing, unmetConditionLabels } from "./condition-explain";
 import type { Condition } from "../content/condition-schemas";
+import { lastMapScene } from "./fixture-template";
 import { meets } from "../domain/conditions";
 import { DAY_START, getTimePeriod, NIGHT_START } from "../domain/travel";
 
@@ -57,9 +57,8 @@ export interface PlayOptions {
   /** Called after every action with the new and the previous state, e.g. a save/restore round trip or a check. */
   after?: (next: GameState, previous: GameState) => GameState;
 }
-export type EpisodePlayOptions = PlayOptions;
-export interface CityPlayOptions extends EpisodePlayOptions {
-  /** Stop in free time just before the finale would start (every earlier quiz played), instead of playing it. */
+export interface CityPlayOptions extends PlayOptions {
+  /** Stop in free time just before the city's last map scene would start (cityFinaleSceneId; every earlier one played), instead of playing it. */
   beforeFinale?: boolean;
 }
 /** Names of the player and the heroine for a new game. */
@@ -135,14 +134,35 @@ const epilogueOnScreen = (state: GameState): boolean =>
   !!state.activeScene && state.activeScene.sceneId === cityEpilogueId(state.currentCityId);
 
 /**
- * Start the city finale (its scene; docs/17 stage 2c-3a) and play it like a player: the scenes before it with their first choices,
+ * The city's last map scene (Debug and tests only; docs/17 stage 3c-1: the game tells no city finale apart): the scene the map
+ * starts after which the city's epilogue (cityEpilogueId) opens (fixture-template.ts lastMapScene).
+ */
+export const cityFinaleSceneId = (cityId: string): string | undefined =>
+  lastMapScene(scenes, getCityContent(cityId).travel.events, cityId)?.scene.id;
+
+/**
+ * Start a scene the map starts outside the map (Debug, tests; no map event): a landmark's scene from its visit (openLandmarkVisit),
+ * another in an occasion of its own, so the scenes at it (`# at: scene <it>`) run around it and its `# then:` goes on as the map's
+ * would. Unchanged when it cannot start (another scene open, its `# when:` unmet).
+ */
+export function startMapScene(state: GameState, sceneId: string): GameState {
+  const landmark = landmarks.find((item) => item.sceneId === sceneId);
+  if (landmark) return openLandmarkVisit(state, landmark.id, false);
+  const scene = sceneWithoutMoment(sceneId);
+  if (!scene || !sceneRunsIn(scene, state.currentCityId) || isSceneOpen(state) || state.occasion || !meets(state, scene.when)) return state;
+  return advanceOccasion({ ...state, occasion: { kind: "scene", cityId: state.currentCityId, sceneId, eventId: null, landmarkId: null,
+    parts: ["scene"], ran: [], at: null, started: [] } }, () => 0);
+}
+
+/**
+ * Start the city's last map scene (cityFinaleSceneId) and play it like a player: the scenes before it with their first choices,
  * its quiz answered by `options.answer`, until its `# then:` has opened the epilogue (the scenes before the epilogue played;
  * docs/17 stage 2c-3b); a city whose epilogue another scene opens later (the sample's) is back in free time.
  */
-export function playFinale(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
-  let current = act(state, (now) => startEpisode(now, episodeId), `フィナーレ ${episodeId} を始める`, options);
+export function playFinale(state: GameState, sceneId: string, options: PlayOptions = {}): GameState {
+  let current = act(state, (now) => startMapScene(now, sceneId), `フィナーレ ${sceneId} を始める`, options);
   for (let step = 0; isSceneOpen(current) && !epilogueOnScreen(current); step++) {
-    if (step > MAX_STEPS) throw new Error(`フィナーレ ${episodeId} を終えられませんでした。`);
+    if (step > MAX_STEPS) throw new Error(`フィナーレ ${sceneId} を終えられませんでした。`);
     current = sceneCallStep(current, options) ?? sceneStep(current, rollTickets.positive);
   }
   return current;
@@ -185,7 +205,7 @@ export function openLandmarkScene(state: GameState, sceneId: string, options: Pl
   return validateGameState(current);
 }
 
-/** A landmark's quiz scene that is its own map event (a reasoning quiz B/C, a special), its visit opened as an episode's is and played through. */
+/** A landmark's quiz scene (its map event has the scene's ID), its visit opened outside the map and played through. */
 export function playLandmarkScene(state: GameState, sceneId: string, options: PlayOptions = {}): GameState {
   const landmark = quizLandmark(sceneId);
   const opened = act(state, (current) => openLandmarkVisit(current, landmark.id, false), `${landmark.id} を訪ねる（${sceneId}）`, options);
@@ -194,41 +214,43 @@ export function playLandmarkScene(state: GameState, sceneId: string, options: Pl
   return played;
 }
 
-/** The current city's next special on the map (a landmark's quiz scene that is its own map event: docs/17 stage 2c-2), if any. */
-function nextSpecialScene(state: GameState): string | undefined {
-  return getCityContent(state.currentCityId).travel.events.find((event) => event.category === "main" &&
-    landmarks.some((landmark) => landmark.sceneId === event.id) && isTravelEventUnlocked(state, event.id) &&
-    !isCompletedTravelEvent(state, event.id))?.id;
+/**
+ * The current city's next main map scene to play (docs/17 stage 3c-1: the map event has the scene's ID), if any: shown on the map
+ * now and not done, a landmark's scene first, in the map's order.
+ */
+function nextMapScene(state: GameState): string | undefined {
+  const open = getCityContent(state.currentCityId).travel.events.filter((event) => event.category === "main" && sceneWithoutMoment(event.id) &&
+    isTravelEventUnlocked(state, event.id) && !isCompletedTravelEvent(state, event.id));
+  return (open.find((event) => landmarks.some((landmark) => landmark.sceneId === event.id)) ?? open[0])?.id;
 }
 
 /**
- * Finish one main episode like a player: a landmark's episode its visit (its scene with its guide and observation, the scenes
- * after it); the
- * finale its scene and the epilogue it opens, read (docs/17 stage 2c-3a).
+ * Play one scene the map starts like a player (startMapScene: a landmark's visit with its scene, its guide and observation; the
+ * scenes around it); the city's last one (cityFinaleSceneId) with the epilogue it opens, read (docs/17 stage 2c-3b).
  */
-export function finishEpisode(state: GameState, episodeId: string, options: EpisodePlayOptions = {}): GameState {
-  if (episodes.find((item) => item.id === episodeId)?.kind === "city_finale") return readEpilogue(playFinale(state, episodeId, options));
-  const started = act(state, (current) => startEpisode(current, episodeId), `エピソード ${episodeId} を始める`, options);
+export function finishMapScene(state: GameState, sceneId: string, options: PlayOptions = {}): GameState {
+  if (sceneId === cityFinaleSceneId(state.currentCityId)) return readEpilogue(playFinale(state, sceneId, options));
+  const started = act(state, (current) => startMapScene(current, sceneId), `場面 ${sceneId} を始める`, options);
   return validateGameState(playVisit(started, options));
 }
 
 /**
- * Play the current city's remaining specials (a landmark's quiz scene on the map) and episodes in the order the city
- * recommends, then the finale until its then: has opened the epilogue (playFinale; the city is cleared as the epilogue ends,
- * readEpilogue). With `beforeFinale`, stops before the finale.
+ * Play the current city's main map scenes in the order nextMapScene gives, then its last (cityFinaleSceneId) until its then:
+ * has opened the epilogue (playFinale; the city is cleared as the epilogue ends, readEpilogue). With `beforeFinale`, stops
+ * before the last.
  */
 export function playCityToFinaleResult(initial: GameState, options: CityPlayOptions = {}): GameState {
   const cityId = initial.currentCityId;
+  const finale = cityFinaleSceneId(cityId);
   let state = initial;
   let nights = 0;
   for (let count = 0; ; count++) {
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
-    const special = nextSpecialScene(state);
-    const episode = special ? null : getNextEpisode(state);
+    const next = nextMapScene(state);
     // A round trip's hub whose finale waits for its other city (Egypt's Cairo, after Luxor): the round trip there, that
     // city cleared, and the way back, as a player goes.
     const away = getCities().find((item) => item.id === cityId)?.roundTripCityId;
-    if (!special && !episode && away && !state.completedCityIds.includes(away)) {
+    if (!next && away && !state.completedCityIds.includes(away)) {
       const there = settleArrival(settleScenes(advanceOccasion(departToNextCity(state, state.revision), () => 0), 0));
       if (there.currentCityId !== away) throw new Error(`${cityId} から行き来の都市 ${away} へ出発できませんでした。`);
       state = departFromClearedCity(clearCity(there, options));
@@ -237,25 +259,25 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     }
     // A quiz that waits on the hotel's night or morning scenes (Egypt's Cairo after Luxor: the letter's third reading before
     // the night, the swap the next morning): rest as a player does, a few nights at most.
-    if (!special && !episode && nights < 3) {
+    if (!next && nights < 3) {
       state = settleScenes(restAtHotel(state, options), 0);
       nights++;
       continue;
     }
-    if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
+    if (!next) throw new Error(`${cityId} に次のクイズがありません。`);
     nights = 0;
-    if (options.beforeFinale && episode?.kind === "city_finale") return state;
+    if (options.beforeFinale && next === finale) return state;
     // A quiz at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
-    const tour = tourOf(state, special ?? episode!.id);
+    const tour = tourOf(state, next);
     if (tour) {
       state = playTour(state, tour.id, options);
       continue;
     }
-    if (special || episode!.kind !== "city_finale") {
-      state = special ? playLandmarkScene(state, special, options) : finishEpisode(state, episode!.id, options);
+    if (next !== finale) {
+      state = finishMapScene(state, next, options);
       continue;
     }
-    return playFinale(state, episode!.id, options);
+    return playFinale(state, next, options);
   }
 }
 
@@ -403,7 +425,7 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names, arrive
 }
 
 /**
- * The city's finale played, every earlier quiz of the city played (correct answers by default): its epilogue open (playFinale),
+ * The city's last map scene played, every earlier one played (correct answers by default): its epilogue open (playFinale),
  * or free time for a city whose epilogue another scene opens later (the sample's: openEpilogueScene opens it).
  */
 export function cityFinaleResult(cityId: string, options: CityPlayOptions & { names?: Names } = {}): GameState {
@@ -411,19 +433,17 @@ export function cityFinaleResult(cityId: string, options: CityPlayOptions & { na
 }
 
 /**
- * Midway through a city: its start, then the first half of the quizzes before its finale (its landmarks' quiz scenes,
- * specials first, in the order the city recommends) played, back in free time.
+ * Midway through a city: its start, then the first half of its landmarks' quiz scenes (in the order nextMapScene gives) played,
+ * back in free time.
  */
 export function cityMidway(cityId: string, options: CityPlayOptions & { names?: Names } = {}): GameState {
   let state = cityStart(cityId, options.names);
   const before = landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId).length;
   for (let played = 0; played < Math.ceil(before / 2); played++) {
-    const special = nextSpecialScene(state);
-    const episode = special ? null : getNextEpisode(state);
-    if ((!episode && !special) || episode?.kind === "city_finale") throw new Error(`${cityId} の途中まで進められませんでした。`);
-    const tour = tourOf(state, special ?? episode!.id);
-    state = tour ? playTour(state, tour.id, options)
-      : special ? playLandmarkScene(state, special, options) : finishEpisode(state, episode!.id, options);
+    const next = nextMapScene(state);
+    if (!next || next === cityFinaleSceneId(cityId)) throw new Error(`${cityId} の途中まで進められませんでした。`);
+    const tour = tourOf(state, next);
+    state = tour ? playTour(state, tour.id, options) : finishMapScene(state, next, options);
   }
   return validateGameState(state);
 }
@@ -601,12 +621,12 @@ export function openLandmarkObservation(state: GameState, landmarkId: string, ti
 }
 
 /**
- * Open a quiz scene (Debug's クイズ; docs/17 stages 2c-2, 2c-3a): a landmark's from its visit (openLandmarkScene), the city
- * finale's from its map event after the city's earlier quizzes (startFinaleInsertScene; before the clear only).
+ * Open a quiz scene (Debug's クイズ; docs/17 stages 2c-2, 2c-3a): a landmark's from its visit (openLandmarkScene), the city's last
+ * map scene (cityFinaleSceneId) from its map event after the city's earlier ones (startFinaleInsertScene; before the clear only).
  */
 export function openQuizScene(state: GameState, sceneId: string, ticket: number): GameState {
   if (landmarks.some((item) => item.sceneId === sceneId)) return openLandmarkScene(state, sceneId);
-  if (!finaleOfScene(sceneId)) throw new Error(`場面 ${sceneId} はクイズの場面（観光地の scene: かフィナーレの scene:）ではありません。`);
+  if (sceneId !== cityFinaleSceneId(state.currentCityId)) throw new Error(`場面 ${sceneId} はクイズの場面（観光地の scene: か都市の最後の場面）ではありません。`);
   if (state.completedCityIds.includes(state.currentCityId))
     throw new Error("フィナーレのクイズは都市クリアの前に開けます。旅の進行を「旅の開始時」にしてください。");
   return startFinaleInsertScene(state, sceneId, ticket);
@@ -640,7 +660,7 @@ function untilScene(initial: GameState, sceneId: string, ticket: number): GameSt
   return state;
 }
 
-/** Depart from the map to the landmark's map event (its episode or special quiz scene) by the first mode that can go now. */
+/** Depart from the map to the landmark's map event (its scene's ID) by the first mode that can go now. */
 function departToLandmark(initial: GameState, landmarkId: string, ticket: number): GameState {
   const { travel } = getCityContent(initial.currentCityId);
   const modes = [WALK_MODE_ID, ...getTransportModes(initial.currentCityId).map((mode) => mode.id)];
@@ -885,49 +905,49 @@ export function startDepartInsertScene(state: GameState, sceneId: string, ticket
 }
 
 /**
- * The city finale whose scene this is, or the epilogue its scene's `# then:` opens (docs/17 stage 2c-3b), or at whose scene or
- * epilogue it runs (`# at: scene <the finale's scene>`, `# at: scene <its epilogue>`; docs/17 stage 2c-3a).
+ * The city's last map scene (cityFinaleSceneId) this scene is, or whose `# then:` opens it (its epilogue; docs/17 stage 2c-3b), or
+ * at whose scene or epilogue it runs (`# at: scene <the last scene>`, `# at: scene <its epilogue>`; docs/17 stage 2c-3a).
  */
-function finaleOfScene(sceneId: string) {
-  const finaleOf = (id: string) => episodes.find((item) => {
-    if (item.kind !== "city_finale" || !item.sceneId) return false;
-    const then = sceneById(item.sceneId)?.then;
-    return item.sceneId === id || (!!then && "scene" in then && then.scene === id);
-  });
-  return finaleOf(sceneId) ?? sceneById(sceneId)?.at.map((at) => ("scene" in at ? finaleOf(at.scene) : undefined)).find((item) => !!item);
+function finaleOfScene(sceneId: string): string | undefined {
+  const scene = sceneById(sceneId);
+  const finale = scene?.cityId ? cityFinaleSceneId(scene.cityId) : undefined;
+  if (!scene || !finale) return undefined;
+  const then = sceneById(finale)?.then;
+  const own = (id: string) => id === finale || (!!then && "scene" in then && then.scene === id);
+  return own(sceneId) || scene.at.some((at) => "scene" in at && own(at.scene)) ? finale : undefined;
 }
 
 /**
- * A city finale's scene, the epilogue its `# then:` opens, or a scene at either (`# at: scene <the finale's scene>`,
- * `# at: scene <the epilogue>`): it opens as the finale is played.
+ * The city's last map scene, the epilogue its `# then:` opens, or a scene at either (`# at: scene <the last scene>`,
+ * `# at: scene <the epilogue>`): it opens as the last map scene is played.
  */
 export function isFinaleInsert(sceneId: string): boolean {
   return !!finaleOfScene(sceneId);
 }
 
 /**
- * A city finale's scene or a scene at it (`# at: scene <the finale's scene>`; Egypt's Luxor, where the temple is walked before
+ * The city's last map scene or a scene at it (`# at: scene <the last scene>`; Egypt's Luxor, where the temple is walked before
  * the captain's questions), the epilogue it opens or a scene at that (`# at: scene <the epilogue>`; Luxor's keel rubbing), from
  * `state` in its city: the records its own `when:` reads are set (withCondition);
- * every earlier quiz of the city is played (playCityToFinaleResult, stopped before the finale); then the finale's map event is
+ * every earlier map scene of the city is played (playCityToFinaleResult, stopped before the last); then the last one's map event is
  * begun as on the map, and its moment (its scenes with their first choices) is played until the scene starts.
  */
 export function startFinaleInsertScene(state: GameState, sceneId: string, ticket: number): GameState {
   const scene = sceneById(sceneId);
   if (!scene || !isFinaleInsert(sceneId))
-    throw new Error(`${sceneId} はフィナーレの場面・その後のエピローグでも、その時点（# at: scene <フィナーレの場面かエピローグ>）の場面でもありません。`);
+    throw new Error(`${sceneId} は都市の最後の場面・その後のエピローグでも、その時点（# at: scene <最後の場面かエピローグ>）の場面でもありません。`);
   const needed = scene.when ? [scene.when] : [];
   let current = needed.reduce(withCondition, state);
   const unmet = needed.flatMap((condition) => unmetConditionLabels(current, condition));
   if (unmet.length) throw new Error(`フィナーレの時点の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
   current = playCityToFinaleResult(validateGameState(current), { beforeFinale: true });
-  const finale = getNextEpisode(current);
-  if (finale?.kind !== "city_finale") throw new Error(`${current.currentCityId} のフィナーレを始められませんでした。`);
+  const finale = cityFinaleSceneId(current.currentCityId);
+  if (!finale || nextMapScene(current) !== finale) throw new Error(`${current.currentCityId} のフィナーレを始められませんでした。`);
   const from = current;
   const mode = [WALK_MODE_ID, ...getTransportModes(from.currentCityId).map((item) => item.id)]
-    .find((item) => getTravelEventAvailability(from, finale.id, item).available);
-  if (!mode) throw new Error(`フィナーレ ${finale.id} へ地図から出発できませんでした。`);
-  current = act(current, (now) => beginTravelEvent(now, finale.id, mode, now.revision, () => ticket), `フィナーレ ${finale.id} へ出発`);
+    .find((item) => getTravelEventAvailability(from, finale, item).available);
+  if (!mode) throw new Error(`フィナーレ ${finale} へ地図から出発できませんでした。`);
+  current = act(current, (now) => beginTravelEvent(now, finale, mode, now.revision, () => ticket), `フィナーレ ${finale} へ出発`);
   for (let step = 0; current.activeScene?.sceneId !== sceneId; step++) {
     if (step > MAX_STEPS || !isSceneOpen(current))
       throw new Error(`フィナーレの時点の場面 ${sceneId} はフィナーレの時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);

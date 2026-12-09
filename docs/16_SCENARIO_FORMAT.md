@@ -126,8 +126,8 @@ description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ
 
 - 前の形（4c-2 で作った）は、観光地の欄の `order:`（案内・観察・クイズの順）、案内の knot の `# scene: guide`、クイズの相手の `::: battle` の欄と `# scene: battle` の knot だった。`::: battle` と `# scene: battle` は段階2c-4、`order:` と `# scene: guide` は段階3b でなくした（書くと `content:build` が止める）。案内・観察・クイズの順は、観光地の場面の中で書く順で決まる。
 
-- 欄の種類（4c-2 で作った）：観光地（`landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`）・デート先（`destination`）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
-- 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`requiredEpisodeIds` → `required_episodes`）。
+- 欄の種類（4c-2 で作った）：観光地（`landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`）・デート先（`destination`）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。本筋のエピソード（`episode`）の欄は、[場面を1つにする](17_ONE_SCENE.md)の段階3c-1（2026-12-09）でなくした（書くと `content:build` が止める）。話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDは場面のIDにする。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
+- 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`clueIds` → `clues`）。
 - 場面と登録をつなぐID（`storyId`）と都市（`cityId`・デートの `chapterId`）は、置いた場所から分かるものは書かない：すぐ下の knot（間は空の行・コメント・ほかの欄だけ）が、デートなら `# scene: date` のとき、それがその場面（観光地の場面は欄の `scene:` に書く。前の観光地の `# scene: guide`・クイズの相手の `# scene: battle` はなくした）。都市のフォルダの台本に書いた欄は、その都市。今の台本の頭の札（`# when:` など）に書けるものは、今どおり書ける。
 - 欄に書けない項目（出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの同じIDの項目に書く。2つで1つの項目になる。同じ項目を両方に書くと止まる。
 - 欄を書く場所の決まりも同じ：その登録が属する都市の台本（どの都市にも属さない人物・用語などは `journey.ink`）。

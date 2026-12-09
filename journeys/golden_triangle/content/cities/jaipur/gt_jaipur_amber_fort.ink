@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_amber_fort
-kind: episode
-landmark: jaipur_amber_fort
-title: 写された絵
-description: アンベール城で買った絵と同じ印刷が、隣の店に並んでいた。
-clear_title: 裏に書かれた名前
-clear_description: 写したのは土産物屋の方だった。人前で疑ったことを、人前で取り消した。初めて自分のために買った絵の裏に、画家の名前が入った。
-:::
-
 // 観光案内。
 === gt_jaipur_amber_fort_guide ===
 # background: gt_bg_jaipur_amber_fort
@@ -71,6 +62,7 @@ clear_description: 写したのは土産物屋の方だった。人前で疑っ�
 === gt_jaipur_main_amber_fort_battle ===
 # scene
 # title: 写された絵
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_salim_miniature
 # on_done: money -900
 # on_done: money -300

@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_itimad_tomb
-kind: episode
-landmark: agra_itimad_tomb
-title: 署名をください
-description: 「ベビー・タージ」と言ったせいで、元教師に請願書への署名を迫られる。
-clear_title: 自分の一文で署名する
-clear_description: 盛られた一行には署名しなかった。代わりに書いた短い一文が、請願書の一番上に留められた。
-:::
-
 // 観光案内。
 === gt_agra_itimad_tomb_guide ===
 # background: gt_bg_agra_itimad_tomb
@@ -71,6 +62,7 @@ clear_description: 盛られた一行には署名しなかった。代わりに�
 === gt_agra_main_itimad_tomb_battle ===
 # scene
 # title: 署名をください
+# on_done: count agra_stories
 # person: gt_vimla
 -> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb

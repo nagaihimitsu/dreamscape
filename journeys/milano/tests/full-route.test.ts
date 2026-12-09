@@ -9,7 +9,7 @@
 // every standard date and the three confession outcomes (the dates start directly with startDate).
 // The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) read their guides in their scenes like any sightseeing stop.
 import { describe, expect, it } from "vitest";
-import { dates, episodes, getCityContent, landmarks } from "../../../src/content";
+import { dates, getCityContent, landmarks, scenes } from "../../../src/content";
 import { newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
@@ -25,13 +25,13 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 const roll = () => 0;
 
 const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.category === "main").map((event) => event.id);
-// The specials: map events that are a landmark's quiz scene.
-const specials = mainEvents.filter((id) => landmarks.some((landmark) => landmark.sceneId === id));
-// The specials B and C first (they are open from the start), then the stops and the finale.
-const route = [...specials, ...episodes.filter((episode) => episode.cityId === CITY).map((episode) => episode.id)];
-/** Whether a scene is a quiz: a landmark's (docs/17 stage 2c-2) or the finale's (2c-3a). */
-const isQuizScene = (sceneId: string) =>
-  landmarks.some((landmark) => landmark.sceneId === sceneId) || episodes.some((episode) => episode.sceneId === sceneId);
+// The landmarks' scenes among the map events (docs/17 stage 3c-1), and the specials among them: the ones with a reasoning quiz.
+const landmarkScenes = mainEvents.filter((id) => landmarks.some((landmark) => landmark.sceneId === id));
+const specials = landmarkScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.reasoning));
+// The specials B and C first, then the stops and the finale (the map scene of no landmark).
+const route = [...specials, ...landmarkScenes.filter((id) => !specials.includes(id)), ...mainEvents.filter((id) => !landmarkScenes.includes(id))];
+/** Whether a scene is a quiz: a map scene's (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a). */
+const isQuizScene = (sceneId: string) => mainEvents.includes(sceneId);
 
 /** Apply one player action as GameApp's commit does (applyPlayerAction), then save and restore. */
 function act(state: GameState, change: (current: GameState) => GameState): GameState {

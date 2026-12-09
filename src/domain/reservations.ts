@@ -1,4 +1,4 @@
-import { dates, episodes, getTour, landmarks, scenes } from "../content";
+import { dates, getTour, landmarks, scenes } from "../content";
 import type { SceneEntry, SceneMain } from "../content/scene-schemas";
 import type { GameState } from "./game-state-schema";
 import { keptByThen } from "./occasion-hooks";
@@ -35,16 +35,13 @@ export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.fin
 type PendingPart = { part: "scene" | "date"; scene: SceneEntry | undefined };
 
 /**
- * The main parts a map event opens that are not finished yet: the landmark's quiz scene (docs/17 stage 2c-2: an episode's
- * landmark's, or a special's, whose map event is the scene; again each time when it repeats; its guide is in it from stage 3b),
- * the finale's scene (stage 2c-3a), a date.
+ * The main parts a map event opens that are not finished yet: the landmark's quiz scene (docs/17 stage 2c-2: its map event has the
+ * scene's ID, stage 3c-1; again each time when it repeats; its guide is in it from stage 3b), a date.
  */
 function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
-  const episode = episodes.find((item) => item.id === eventId);
   const date = dates.find((item) => item.id === eventId);
   const parts: PendingPart[] = [];
-  const landmark = landmarks.find((item) => (episode ? item.id === episode.landmarkId : item.sceneId === eventId));
-  const sceneId = episode?.sceneId ?? landmark?.sceneId;
+  const sceneId = landmarks.find((item) => item.sceneId === eventId)?.sceneId;
   const quiz = sceneId ? scenes.find((item) => item.id === sceneId) : undefined;
   if (quiz && (quiz.repeat === "always" || !state.doneSceneIds.includes(quiz.id))) parts.push({ part: "scene", scene: quiz });
   if (date && !state.playedDateIds.includes(date.id)) parts.push({ part: "date", scene: mainScene({ date: date.id }) });

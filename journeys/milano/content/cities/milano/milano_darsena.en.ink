@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ダルセナ（都市フィナーレの会場）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 都市フィナーレ（travel/milano.json の milano_finale の地点 p_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
+// 都市フィナーレ（travel/milano.json の milano_city_boss_01 の地点 p_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
 // （どちらも地図の出来事がダルセナにある）と、エピローグ。
 
 // 道中交流「ダルセナの一音」（knot の名前 milano_darsena_tino）。都市フィナーレの前（# at: finale milano、# priority: -1）。
@@ -48,25 +48,17 @@ Hey, look at this. It's the same shape as the mark in that case.
     I thought we could give it to him, you know. ...But if that's your choice, keep it safe until the end of the trip.
     -> END
 
-::: episode milano_finale
-kind: city_finale
-scene: milano_city_boss_01
-when: episode milano_duomo_episode
-when: episode milano_galleria_episode
-when: episode milano_last_supper_episode
-when: episode milano_castello_episode
-when: done milano_brera_c01
-when: done milano_la_scala_b01
-title: Who Gets These Ten Seconds?
-description: A little radio show starts at the Darsena. He asks you to choose just one sound from your trip.
-clear_title: Milan: City Clear
-clear_description: The show is over. The two of you can still decide when to leave the water.
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
 # scene
 # title: Who Gets These Ten Seconds?
+# when: done milano_duomo_01
+# when: done milano_galleria_01
+# when: done milano_last_supper_01
+# when: done milano_castello_01
+# when: done milano_brera_c01
+# when: done milano_la_scala_b01
+# on_done: count milano_stories
 # then: milano_epilogue
 # person: milano_livio
 # background: milano_darsena_finale
@@ -252,7 +244,7 @@ title: Halfway Across, She Turns to You
 description: A night in the Navigli. Before crossing the bridge, you put into words the relationship you want to keep after the trip.
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_night_landmark
 repeatable: false
@@ -385,7 +377,7 @@ I didn't want to be carried along. I wanted to pull myself there.
 # speaker: heroine
 # reaction: heroine,teasing
 ...Okay, that was me trying to sound cool. But I really did feel that way.
-{ cond("episode milano_finale"):
+{ cond("done milano_city_boss_01"):
     # speaker: heroine
     When I talked on the radio for ten seconds, I think I understood. When you really use your voice, it's yours.
 }

@@ -51,13 +51,8 @@ async function addSecondCity() {
   milanJourney.cities.push({ id: second.id, nameJa: second.nameJa });
   await write(manifest("milano"), milanJourney);
 
-  const journey = await catalog("progression/journey.json");
-  const chosenEpisodes = journey.episodes.filter((episode: any) => ["milano_duomo_episode", "milano_finale"].includes(episode.id));
-  journey.episodes.push(...chosenEpisodes.map((episode: any) => ({ ...episode, id: prefix(episode.id),
-    cityId: second.id, landmarkId: episode.landmarkId && prefix(episode.landmarkId), ...(episode.sceneId ? { sceneId: prefix(episode.sceneId) } : {}),
-    // The copied finale waits for the copied Duomo episode only (Milan's finale writes its map condition in when:, docs/17 2c-2).
-    requiredEpisodeIds: [], when: episode.kind === "city_finale" ? { episodeCompleted: prefix("milano_duomo_episode") } : episode.when })));
-  await setCatalog("progression/journey.json", journey);
+  // The copied city's map scenes (docs/17 stage 3c-1: a map event's ID is its scene's): the Duomo's scene and the finale's.
+  const mapSceneIds = ["milano_duomo_01", "milano_city_boss_01"];
 
   const tourism = await catalog("tourism/catalog.json");
   const landmark = tourism.landmarks.find((item: any) => item.id === "duomo_milano");
@@ -68,17 +63,20 @@ async function addSecondCity() {
       factId: prefix(clue.factId), relatedQuestionIds: clue.relatedQuestionIds.map(prefix) })));
   await setCatalog("tourism/catalog.json", tourism);
 
-  // The copied city's scenes (docs/17 stage 2): the landmark's quiz scene, the finale's, and the scenes their # then: goes on to
+  // The copied city's scenes (docs/17 stage 2): the landmark's scene, the finale's, and the scenes their # then: goes on to
   // (the epilogue, which clears the city). Each is its knot copied, renamed, into the copied city's own place file; the quiz
-  // blocks' questions are renamed, and their sources go to the copied city's data file under the new IDs.
+  // blocks' questions are renamed, and their sources go to the copied city's data file under the new IDs. The copied finale
+  // waits for the copied Duomo's scene only (its # when: names Milan's scenes).
   const milanSources = await citySection("milano", "sources");
   const sources: Record<string, unknown> = {};
   const knots: string[] = [];
-  const queue: string[] = [landmark.sceneId, ...chosenEpisodes.flatMap((episode: any) => (episode.sceneId ? [episode.sceneId] : []))];
+  const queue: string[] = [...mapSceneIds];
   for (const knot of queue) {
     const text = placeKnot(await readFile(path.join(root, storySourceFile(knot)), "utf8"), knot).text;
     for (const [, next] of text.matchAll(/^# then: ([a-z][a-z0-9_]*)$/gmu)) if (!queue.includes(next)) queue.push(next);
+    const when = knot === "milano_city_boss_01" ? `# when: done ${prefix("milano_duomo_01")}\n` : "";
     knots.push(text.replace(`=== ${knot} ===`, `=== ${prefix(knot)} ===`)
+      .replace(/^# when: .*\n/gmu, "").replace(/^# scene\n/mu, `# scene\n${when}`)
       .replace(/^# then: ([a-z][a-z0-9_]*)$/gmu, (_, next: string) => `# then: ${prefix(next)}`)
       .replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
         sources[prefix(id)] = milanSources[id];
@@ -97,7 +95,7 @@ async function addSecondCity() {
   }));
   const routes = originalTravel.routes.filter((route: any) => placeIds.includes(route.fromPlaceId) && placeIds.includes(route.toPlaceId))
     .map((route: any) => ({ ...route, fromPlaceId: prefix(route.fromPlaceId), toPlaceId: prefix(route.toPlaceId) }));
-  const events = originalTravel.events.filter((event: any) => chosenEpisodes.some((episode: any) => episode.id === event.id))
+  const events = originalTravel.events.filter((event: any) => mapSceneIds.includes(event.id))
     .map((event: any) => ({ ...event, id: prefix(event.id), cityId: second.id, placeId: prefix("p_duomo") }));
   await setCitySection(second.id, "travel", { cityId: second.id, places, routes, events });
   const settings = await citySection("milano", "travelSettings");
@@ -142,7 +140,7 @@ describe("multi-city content build", () => {
     milanJourney.cities.push({ id: "future_city", nameJa: "予定都市" });
     await write(manifest("milano"), milanJourney);
     const result = await buildContent(root, false);
-    expect(result.journey.episodes.some((episode) => episode.cityId === "test_city")).toBe(true);
+    expect(result.scenes.scenes.some((scene) => scene.cityId === "test_city")).toBe(true);
     expect(result.tourism.landmarks.some((landmark) => landmark.cityId === "test_city")).toBe(true);
   }, 120000);
 
@@ -220,7 +218,7 @@ describe("multi-city content build", () => {
   it("rejects a main event at a place without its landmark", async () => {
     await addSecondCity();
     const travel = await citySection("test_city", "travel");
-    travel.events.find((event: any) => event.id === "test_milano_duomo_episode").placeId = "test_p_hotel";
+    travel.events.find((event: any) => event.id === "test_milano_duomo_01").placeId = "test_p_hotel";
     await setCitySection("test_city", "travel", travel);
     await expect(buildContent(root, false)).rejects.toThrow(/Travel landmark place mismatch/);
   }, 60000);

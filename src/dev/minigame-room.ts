@@ -5,6 +5,7 @@ import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
+import { cityStoryScenes } from "./debug-edits";
 import { createDebugState, debugCityState, debugSettingsToReach, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
 import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
@@ -44,7 +45,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
   if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   if (isDepartInsert(entry.id)) return `${use.sceneId}：都市を発つ時点の場面です。地図の「出発」で流れます`;
-  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市のフィナーレの場面かその後のエピローグ、またはその時点の場面です。フィナーレを遊ぶと流れます`;
+  if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市の最後の場面かその後のエピローグ、またはその時点の場面です。最後の場面を遊ぶと流れます`;
   const target = !entry.main || quiz ? entry.id : entry.main.date;
   const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
@@ -54,8 +55,8 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
 
 /**
  * The Debug launch URL (`?debug&…`) that opens a use's scene on the use's own branch, or why it cannot be opened: 場面の確認's
- * settings, or for a date whose story asks whether an item is held or an episode is done, the settings without the item
- * or before the episode when only those reach the use (Akbar's Tomb's sunglasses, Lodhi Garden's 「一緒に言おう」:
+ * settings, or for a date whose story asks whether an item is held or a 話 is done, the settings without the item
+ * or before the 話 when only those reach the use (Akbar's Tomb's sunglasses, Lodhi Garden's 「一緒に言おう」:
  * dateBranches, which the content test walks too).
  */
 export function miniGameUseUrl(use: MiniGameUse): { url: string } | { reason: string } {
@@ -115,8 +116,8 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
  * 場面の確認's defaults for the relationship); for a scene of a city's arrival (`# at: arrive …`), through that arrival as a
  * new game reaches it (startArrivalInsertScene); for a scene of a city's departure (`# at: depart …`), through 「出発」 from
- * the city's start (startDepartInsertScene); for a city finale's scene or a scene at it (`# at: scene <the finale's scene>`;
- * docs/17 stage 2c-3a), through the finale played from the city's start (startFinaleInsertScene); or why it cannot (a message).
+ * the city's start (startDepartInsertScene); for the city's last map scene or a scene at it (`# at: scene <the last scene>`;
+ * docs/17 stage 2c-3a), through the last scene played from the city's start (startFinaleInsertScene); or why it cannot (a message).
  */
 export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop" | "arrive" | "depart" | "finale"; settings: DebugSettings; sceneId: string };
 
@@ -157,19 +158,22 @@ function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
 }
 
 /**
- * A date whose story reads whether an episode is done (`cond("episode <id>")`), opened again before it (the settings'
- * `before`; createDebugState builds it from the city's start): Debug's cleared city has done every episode, so Lodhi
- * Garden's branch for a player who has not seen Humayun's Tomb, with its 「一緒に言おう」, is walked and linked too.
+ * A date whose story reads whether a 話 of its city is done (`cond("done <scene>")`, a scene the map starts; debug-edits.ts
+ * cityStoryScenes), opened again before it (the settings' `before`; createDebugState builds it from the city's start): Debug's
+ * cleared city has done every 話, so Lodhi Garden's branch for a player who has not seen Humayun's Tomb, with its 「一緒に言おう」,
+ * is walked and linked too.
  */
-function dateBeforeEpisodes(settings: DebugSettings): DebugSettings[] {
-  if (settings.scene !== "date") return [];
+function dateBeforeStories(settings: DebugSettings): DebugSettings[] {
+  if (settings.scene !== "date" || !settings.cityId) return [];
+  const stories = cityStoryScenes(settings.cityId);
   const read = scenes.find((scene) => scene.main && "date" in scene.main && scene.main.date === settings.id)?.conds ?? [];
-  return read.map((text) => /^episode (\S+)$/u.exec(text)?.[1]).filter((id): id is string => !!id).map((before) => ({ ...settings, progress: "initial" as const, before }));
+  return read.map((text) => /^done (\S+)$/u.exec(text)?.[1]).filter((id): id is string => !!id && stories.includes(id))
+    .map((before) => ({ ...settings, progress: "initial" as const, before }));
 }
 
-/** The branches of a date Debug opens besides 場面の確認's: without a held item, before an episode; those it cannot start are left out. */
+/** The branches of a date Debug opens besides 場面の確認's: without a held item, before a 話; those it cannot start are left out. */
 function dateBranches(settings: DebugSettings): { settings: DebugSettings; state: GameState }[] {
-  return [...dateWithoutHeldItems(settings), ...dateBeforeEpisodes(settings)].flatMap((branch) => {
+  return [...dateWithoutHeldItems(settings), ...dateBeforeStories(settings)].flatMap((branch) => {
     try {
       return [{ settings: branch, state: createDebugState(branch) }];
     } catch {
@@ -208,7 +212,7 @@ export function miniGameShortPurseStates(state: GameState, sceneId: string): Gam
 
 /**
  * The states a use's scene opens at for a reaction ticket: 場面の確認's one (a date also without each carried item its
- * story asks about: dateWithoutHeldItems; and before each episode it asks about: dateBeforeEpisodes); a hotel-moment
+ * story asks about: dateWithoutHeldItems; and before each 話 it asks about: dateBeforeStories); a hotel-moment
  * scene's, once per branch (hotelInsertBranches). A branch Debug cannot set up, or one where the scene does not start, is
  * left out (the test then names any use it did not reach); the first (no branch) must open.
  */
@@ -220,7 +224,7 @@ export function miniGameUseStates(opening: MiniGameUseOpening, roll: DebugSettin
   // A scene of the departure moment: 「出発」 from the city's start (a city left only once cleared is cleared first).
   if (opening.kind === "depart")
     return [startDepartInsertScene(withRelationship(debugCityState(settings.cityId ?? "", "initial"), settings), opening.sceneId, rollTickets[roll])];
-  // A scene of the finale moment: the city's earlier battles played from its start, then the finale until the scene starts.
+  // A scene at the city's last map scene: the city's earlier ones played from its start, then the last one until the scene starts.
   if (opening.kind === "finale")
     return [startFinaleInsertScene(withRelationship(debugCityState(settings.cityId ?? "", "initial"), settings), opening.sceneId, rollTickets[roll])];
   const base = withRelationship(debugCityState(settings.cityId ?? "", "completed"), settings);

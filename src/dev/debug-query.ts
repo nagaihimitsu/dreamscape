@@ -35,8 +35,8 @@ export type DebugSettings = {
    */
   without?: string[];
   /**
-   * A date (scene=date): an episode of the city its story asks about (`cond("episode <id>")`), not yet done. The date
-   * opens from the city's start with the city's other episodes finished one by one until it can start (Lodhi Garden
+   * A date (scene=date): a 話 of the city its story asks about (`cond("done <scene>")`; debug-edits.ts debugStories), not yet
+   * done. The date opens from the city's start with the city's other 話 played one by one until it can start (Lodhi Garden
    * before Humayun's Tomb); `progress` is not read.
    */
   before?: string;
@@ -60,11 +60,11 @@ export type DebugSettings = {
    */
   met?: string[];
   /**
-   * Episodes of the city (not its finale; debug-edits.ts debugEpisodes) the scene's state has finished, as a player finishes them
-   * (2026-11-25 user request): from 旅の進行「旅の開始時」 only (a cleared city has finished them all); the flags, clues and values
-   * chosen are given after them.
+   * 話 of the city (its scenes the map starts, without its last: debug-edits.ts debugStories) the scene's state has played, as a
+   * player plays them (2026-11-25 user request; docs/17 stage 3c-1: scenes in place of episodes): from 旅の進行「旅の開始時」 only
+   * (a cleared city has played them all); the flags, clues and values chosen are given after them.
    */
-  episodes?: string[];
+  stories?: string[];
   /**
    * 恋の段階 (GameState.romanceStage; 2026-11-16 user request) the scene's state starts at (any scene); left out keeps the
    * progress's own. Debug only: set as chosen, higher or lower (debug-edits.ts withDebugStage).
@@ -121,7 +121,7 @@ export interface DebugQuery {
   flags?: string[];
   clues?: string[];
   met?: string[];
-  episodes?: string[];
+  stories?: string[];
   stage?: DebugRomanceStage;
   /**
    * 撮影の形 (shot mode, 2026-11-16): the page opens with Debug's own marks hidden (its bar, the relationship-change strip, the
@@ -145,13 +145,13 @@ const choices = {
 } as const;
 /** URL items in the order a copied URL lists them. */
 export const debugQueryKeys = ["data", "city", "scene", "target", "progress", "affection", "trust", "spark", "stage", "roll", "from", "prep", "step", "without",
-  "before", "day", "time", "episodes", "flags", "clues", "met", "shot"] as const;
+  "before", "day", "time", "stories", "flags", "clues", "met", "shot"] as const;
 type QueryKey = (typeof debugQueryKeys)[number];
 const idPattern = /^[a-z][a-z0-9_]*$/;
-const listNames = { prep: "場面", without: "品物", episodes: "エピソード", flags: "フラグ", clues: "手がかり", met: "出会った人" } as const;
+const listNames = { prep: "場面", without: "品物", stories: "話", flags: "フラグ", clues: "手がかり", met: "出会った人" } as const;
 
 function parseValue(key: QueryKey, value: string): string | number {
-  if (key === "prep" || key === "without" || key === "episodes" || key === "flags" || key === "clues" || key === "met") {
+  if (key === "prep" || key === "without" || key === "stories" || key === "flags" || key === "clues" || key === "met") {
     const ids = value.split(",");
     if (ids.some((id) => !idPattern.test(id))) throw new Error(`「${key}=${value}」はIDの形ではありません（${listNames[key]}のIDを , で区切ります）。`);
     return value;
@@ -225,7 +225,7 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
     if (values.before !== undefined) query.before = values.before as string;
     if (values.day !== undefined) query.day = values.day as number;
     if (values.time !== undefined) query.time = values.time as number;
-    if (values.episodes !== undefined) query.episodes = (values.episodes as string).split(",");
+    if (values.stories !== undefined) query.stories = (values.stories as string).split(",");
     if (values.flags !== undefined) query.flags = (values.flags as string).split(",");
     if (values.clues !== undefined) query.clues = (values.clues as string).split(",");
     if (values.met !== undefined) query.met = (values.met as string).split(",");
@@ -235,7 +235,7 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
     if (query.step && query.scene !== "tour") throw new Error("step は scene=tour（ツアー）で使います。");
     if ((query.without || query.before) && query.scene !== "date") throw new Error("without と before は scene=date（デート）で使います。");
     // The map check shows a prototype city's data, without a game state or Debug's marks.
-    const sceneOnly = (["day", "time", "episodes", "flags", "clues", "met", "stage", "shot"] as const).filter((key) => values[key] !== undefined);
+    const sceneOnly = (["day", "time", "stories", "flags", "clues", "met", "stage", "shot"] as const).filter((key) => values[key] !== undefined);
     if (sceneOnly.length && query.scene === "map")
       throw new Error(`${sceneOnly.join(" と ")} は scene=map（地図・交通の確認）では使えません。物語のある場面で使います。`);
     return { kind: "launch", query };
@@ -251,7 +251,7 @@ export function debugQueryString(query: DebugQuery): string {
     target: query.target, progress: query.progress, affection: query.affection,
     trust: query.trust, spark: query.spark, stage: query.stage, roll: query.roll, from: query.from, prep: query.prep?.join(","), step: query.step,
     without: query.without?.join(","), before: query.before, day: query.day,
-    time: query.time === undefined ? undefined : clockText(query.time), episodes: query.episodes?.join(","), flags: query.flags?.join(","), clues: query.clues?.join(","),
+    time: query.time === undefined ? undefined : clockText(query.time), stories: query.stories?.join(","), flags: query.flags?.join(","), clues: query.clues?.join(","),
     met: query.met?.join(","), shot: query.shot ? 1 : undefined,
   };
   // A time keeps its colon (allowed in a query), so that the URL reads time=19:00.
@@ -266,7 +266,7 @@ export function settingsQuery(dataMode: DebugDataMode, settings: DebugSettings):
     ...(settings.from ? { from: settings.from } : {}), ...(settings.prep?.length ? { prep: settings.prep } : {}), ...(settings.step ? { step: settings.step } : {}),
     ...(settings.without?.length ? { without: settings.without } : {}), ...(settings.before ? { before: settings.before } : {}),
     ...(settings.day !== undefined ? { day: settings.day } : {}), ...(settings.time !== undefined ? { time: settings.time } : {}),
-    ...(settings.episodes?.length ? { episodes: settings.episodes } : {}),
+    ...(settings.stories?.length ? { stories: settings.stories } : {}),
     ...(settings.flags?.length ? { flags: settings.flags } : {}), ...(settings.clues?.length ? { clues: settings.clues } : {}),
     ...(settings.met?.length ? { met: settings.met } : {}),
     ...(settings.stage !== undefined ? { stage: settings.stage } : {}) };

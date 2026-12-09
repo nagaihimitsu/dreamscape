@@ -93,7 +93,7 @@ I'll clear up the misunderstanding properly. But first, where should we go?
 # at: hotel agra_hotel_hub
 # priority: -1
 # when: time night
-# when: not episode gt_agra_main_fatehpur_sikri
+# when: not done gt_agra_main_fatehpur_sikri_battle
 # when: not tour gt_agra_tour_fatehpur_sikri by hotel_desk
 # when: not tour gt_agra_tour_fatehpur_sikri by web
 # person: gt_vinod

@@ -138,15 +138,6 @@ title: 使われなかった将軍の墓
 description: 将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。
 :::
 
-::: episode eg_cairo_main_saqqara
-kind: episode
-landmark: cairo_saqqara
-title: にわか案内人
-description: サッカラの周壁の前で、寝そべって彫りを写す大学院生のために、団体の案内役を買って出る。
-clear_title: 掃除当番への張り紙
-clear_description: 本物の墓の呪いの文は、墓の世話をする神官に宛てたものだったらしい。その一言で団体は大笑いし、光は戻らなかった。ハーテムは「明日は、来ないでください」と言った。
-:::
-
 // 【観光案内】クイズの答えは言わない。
 === eg_cairo_saqqara_guide ===
 # background: eg_bg_cairo_saqqara
@@ -212,6 +203,7 @@ clear_description: 本物の墓の呪いの文は、墓の世話をする神官�
 === eg_cairo_main_saqqara_battle ===
 # scene
 # title: にわか案内人
+# on_done: count cairo_stories
 # on_done: clue eg_clue_cairo_saqqara_curse
 # on_done: clue eg_clue_cairo_horemheb
 # person: eg_hatem
@@ -475,7 +467,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: eg_hatem
 ……軽い
 { cond("flag eg_letter_read_1"):
-    { cond("episode eg_cairo_finale"):
+    { cond("done eg_cairo_finale_battle"):
         # speaker: heroine
         # emotion: smile
         わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ
@@ -585,7 +577,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 このサッカラには、王になった将軍の墓もあるんです。将軍のうちに、ここに立派な墓を造った
 # speaker: eg_hatem
 ところが本当に王になったので、王家の谷に、王にふさわしい墓を造り直した。ここの墓は、使われなかった
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # reaction: heroine,surprised
     王家の谷……。行ったのに、気づかなかった。あの谷のどこかに、その人の墓もあるんだ
@@ -625,7 +617,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # at: visit cairo_saqqara
 # priority: +1
 # when: flag eg_letter_read_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
 帰りぎわ、{heroine_name}は、もう一度ピラミッドの北の側へ回った。

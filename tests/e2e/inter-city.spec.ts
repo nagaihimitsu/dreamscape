@@ -49,9 +49,9 @@ test("finishing a journey's first city reads its ending and moves the journey to
   expectNoActiveScene(arrived);
   expect(arrived.completedCityIds).toEqual([from.id]);
   expect(arrived.travel.currentPlaceId).toBe(arrived.travel.hotelPlaceId);
-  for (const field of ["playerName", "heroineName", "travelBudget", "completedCityIds", "completedEpisodeIds", "memories"] as const)
+  for (const field of ["playerName", "heroineName", "travelBudget", "completedCityIds", "counts", "memories"] as const)
     expect(arrived[field], field).toEqual(leaving[field]);
-  for (const field of ["playerName", "heroineName", "completedEpisodeIds"] as const)
+  for (const field of ["playerName", "heroineName", "counts"] as const)
     expect(arrived[field], field).toEqual(finale[field]);
 
   // A reload reopens the journey last opened on this device with its save, without choosing it again.

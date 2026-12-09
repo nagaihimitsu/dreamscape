@@ -39,7 +39,7 @@ description: 理由もなく笑う輪の中で、作り笑いが本物になっ�
 === gt_delhi_date_lodhi_garden ===
 # scene: date
 # title: 笑う会の秘密
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # on_done: clue gt_delhi_clue_dubey_announcement
 # background: gt_bg_delhi_lodhi_garden
@@ -179,7 +179,7 @@ description: 理由もなく笑う輪の中で、作り笑いが本物になっ�
 # voice: gt_delhi_date_lodhi_garden_028
 # photo: gt_album_d092 # photo_caption: 元・放送係のお知らせ # photo_with: gt_dubey
 放送で言われると、忘れられなさそう
-{ cond("episode gt_delhi_main_humayun_tomb"):
+{ cond("done gt_delhi_main_humayun_tomb_battle"):
     -> suresh_again
 - else:
     -> rose_stranger

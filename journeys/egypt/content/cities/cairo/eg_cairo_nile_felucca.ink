@@ -40,7 +40,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 === eg_cairo_date_nile_felucca ===
 # scene: date
 # title: 行きは風、帰りは川
-# when: episodes cairo >= 1
+# when: count cairo_stories >= 1
 # when: not date eg_cairo_date_confession
 # hint: カイロの観光を一つ終えてから
 # person: eg_abbas

@@ -12,9 +12,9 @@ import { requireServedFile } from "./public-assets";
 // Reduced copies of the photos the free-time screen shows (UI spec §4.2): a
 // `card` for every photo a place's row can show (photo-choice.ts
 // choosePlacePhoto) and 「待機」's, the tour's and the shop's (chooseCardPhotos) and a `backdrop` for every city backdrop; and a `recap`
-// (2026-11-13) of the photo of each episode's map place, which the resume
-// recap shows when the episode took no album photo (journey-moments.ts
-// recapPicture: sharp on a 3× phone at its 280 px); and a square `thumb`
+// (2026-11-13) of the photo of each 話's map place, which the resume
+// recap shows when the 話 took no album photo (journey-moments.ts
+// subjectPicture: sharp on a 3× phone at its 280 px); and a square `thumb`
 // (2026-11-27) of every album and SNS picture, which 旅の記録's grids read
 // (the 「写真」 grid, the SNS's person pages). content:build
 // makes them after the content is valid and serves them from the generated
@@ -62,8 +62,8 @@ export type DerivedImage = {
 
 /**
  * Every copy the game can ask for: a card per place photo, a backdrop per
- * city backdrop, a recap per photo of a place where an episode is on the map
- * (`episodePlaceIds`), once per served path. `journeyOf` maps an asset ID to
+ * city backdrop, a recap per photo of a place where a 話 is on the map
+ * (`storyPlaceIds`), once per served path. `journeyOf` maps an asset ID to
  * the journey that provides it (image-rights.ts imageJourneyIndex).
  */
 export function derivedImageList(input: {
@@ -72,8 +72,8 @@ export function derivedImageList(input: {
     city: { backdropAssetId?: string };
     places: readonly TravelPlace[];
     hotelPlaceId: string;
-    /** The places of the city's episodes' map events (a landmark's place, or where a finale is set). */
-    episodePlaceIds: readonly string[];
+    /** The places of the city's 話 (titled scenes the map starts, docs/17 stage 2b): their map events' places. */
+    storyPlaceIds: readonly string[];
     /** Its travel settings and shop, for the photos of 「待機」's, the tour's and the shop's cards (none: no such photos). */
     settings?: { waitPhotoAssetId?: string; tourPhotoAssetId?: string };
     shop?: { photoAssetId?: string };
@@ -93,12 +93,12 @@ export function derivedImageList(input: {
     const served = derivedImageFile(journeyId, asset.id, kind);
     if (!images.has(served)) images.set(served, { path: served, kind, assetId: asset.id, source: requireServedFile(input.publicFiles, asset.path) });
   };
-  for (const { city, places, hotelPlaceId, episodePlaceIds, settings = {}, shop } of input.cities) {
+  for (const { city, places, hotelPlaceId, storyPlaceIds, settings = {}, shop } of input.cities) {
     for (const place of places) add(choosePlacePhoto(input.content, place, hotelPlaceId), "card");
     for (const asset of Object.values(chooseCardPhotos(input.content.assets, { settings, shop }))) add(asset, "card");
     add(chooseCityBackdrop(input.content.assets, city), "backdrop");
-    // 前回までのあらすじ's photo: an episode's place, or a date's destination (a date finished last, 2026-11-19).
-    for (const place of places.filter((item) => episodePlaceIds.includes(item.id) || item.destinationIds?.length))
+    // 前回までのあらすじ's photo: a 話's place, or a date's destination (a date finished last, 2026-11-19).
+    for (const place of places.filter((item) => storyPlaceIds.includes(item.id) || item.destinationIds?.length))
       add(choosePlacePhoto(input.content, place, hotelPlaceId), "recap");
   }
   for (const picture of input.pictures ?? []) {

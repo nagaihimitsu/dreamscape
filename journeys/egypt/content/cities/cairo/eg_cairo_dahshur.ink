@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の見学の行程 dahshur で開く
-// エピソード eg_cairo_main_dahshur（観光地 cairo_dahshur）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり。段階3b）。
+// 観光地 cairo_dahshur の場面 eg_cairo_main_dahshur_battle（地図の出来事も同じID）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり。段階3b）。
 // 相手は運転手兼ガイドのターレク（人物 eg_tarek。クイズの間は相手 enemy）。ツアーの行程の場面は eg_cairo_tour_dahshur.ink。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by web")（車と運転手だけ。案内は英語のカード）。
 // 案内は、クイズの3問の答え（角度を変えた理由・王が次にしたこと・ギザの大ピラミッドの王）を言わない。
@@ -32,15 +32,6 @@ title: 残った化粧石
 description: 下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。
 :::
 
-::: episode eg_cairo_main_dahshur
-kind: episode
-landmark: cairo_dahshur
-title: 途中で角度を変えた王
-description: 日帰りツアーの車で、ダハシュールの屈折ピラミッドへ。運転手兼ガイドのターレクが、番号を振ったカードで問題を出す。
-clear_title: 下書きのピラミッド
-clear_description: 折れたピラミッドは、壊されずに残った。王はすぐ近くで造り直し、その先に、息子のギザの大ピラミッドがある。ターレクは、カードの十二番のところで、何度も指を止めていた。
-:::
-
 // 【観光案内】
 === eg_cairo_dahshur_guide ===
 # background: eg_bg_cairo_dahshur
@@ -59,7 +50,7 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
     # speaker: narrator
     そう言いながら、ターレクは自分の分の束も、胸の前で握ったままだった。
 }
-{ cond("episode eg_cairo_main_saqqara"):
+{ cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     サッカラの階段のピラミッドと、ぜんぜん違う。段がなくて、坂になってる
     # speaker: eg_tarek
@@ -96,6 +87,7 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
 === eg_cairo_main_dahshur_battle ===
 # scene
 # title: 途中で角度を変えた王
+# on_done: count cairo_stories
 # person: eg_tarek
 # observe: cairo_dahshur
 -> eg_cairo_dahshur_guide ->

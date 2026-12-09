@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { getTour } from "../content";
-import { finishEpisode, newJourney, sceneCallStep } from "../dev/scenario-builders";
+import { finishMapScene, newJourney, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
 import { validateGameState, type GameState } from "../domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../domain/player-action";
@@ -88,7 +88,7 @@ describe("a tour through save and load (save v18)", () => {
     cleanup = installTourTestCity();
     // The clock tower visited (its bell's scene after it) and that night spent: the bell's night scene runs before its sleep, so
     // no hotel scene runs on the tour's night and the tour starts in the night's action.
-    let start = rest(finishEpisode(newJourney(testTour.journeyId), "smp_mihon_main_clock_tower"));
+    let start = rest(finishMapScene(newJourney(testTour.journeyId), "smp_mihon_main_clock_tower_battle"));
     expect(start.activeScene?.sceneId).toBe("smp_mihon_hotel_bell_night");
     for (let step = 0; start.activeScene || start.occasion; step++) {
       expect(step).toBeLessThan(50);

@@ -37,15 +37,6 @@ title: 高い所の教会
 description: 吊り下げ教会の名は、ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから。
 :::
 
-::: episode eg_cairo_main_coptic_cairo
-kind: episode
-landmark: cairo_coptic_cairo
-title: 消した一枚
-description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
-clear_title: 今日は、しない
-clear_description: 祈る人を撮ってしまい、写真を消して謝った。言い伝えの結末を、彼女はデミアナの声では聞けなかった。指先の金は、まだ取れない。
-:::
-
 // ───── 観光案内。
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
 // デミアナの「上じゃなくて、足の下」で返す。黒い服の女性（ウンム・ミーナ）は、本筋で祈っている人。
@@ -102,6 +93,7 @@ clear_description: 祈る人を撮ってしまい、写真を消して謝った�
 === eg_cairo_main_coptic_cairo_battle ===
 # scene
 # title: 消した一枚
+# on_done: count cairo_stories
 # person: eg_demiana
 # observe: cairo_coptic_cairo
 -> eg_cairo_coptic_cairo_guide ->
@@ -460,7 +452,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # at: visit cairo_coptic_cairo
 # priority: +1
 # when: flag eg_letter_read_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # on_done: clue eg_clue_cairo_workshop_mark
 # person: eg_hazem
 # background: eg_bg_cairo_coptic_cairo

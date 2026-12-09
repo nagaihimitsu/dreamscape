@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_humayun_tomb
-kind: episode
-landmark: delhi_humayun_tomb
-title: 三人目の友達
-description: フマユーン廟で、隠れて会う大学生の二人に「友達のふり」を頼まれる。
-clear_title: 誰も誰にも会わなかった日
-clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔薇があった。今日は誰も誰にも会わなかったことにして、三人は東と西の門へ別れていった。
-:::
-
 // 観光案内。
 === gt_delhi_humayun_tomb_guide ===
 # background: gt_bg_delhi_humayun_tomb
@@ -69,6 +60,7 @@ clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔�
 === gt_delhi_main_humayun_tomb_battle ===
 # scene
 # title: 三人目の友達
+# on_done: count delhi_stories
 # person: gt_suresh
 -> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb

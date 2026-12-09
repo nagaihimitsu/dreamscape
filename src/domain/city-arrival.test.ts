@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { episodes, getCityContent } from "../content";
+import { getCityContent, landmarks } from "../content";
 import { createGame, validateGameState, type GameState } from "./game";
 import { advanceCompletedJourneyCity, departToNextCity } from "./city-travel";
 import { completeArrivalLogo, openOccasion } from "./occasion";
 import { advanceScene, chooseScene, continueAfterScene, finishScene, getSceneOptionAvailability, sceneCanFinish } from "./scene";
 import { beginTravelEvent, sleepAtHotel, waitForTravel } from "./travel-game";
-import { startEpisode } from "./chapter";
 import { loadGame, saveGame } from "../persistence";
 import { journeyStorage } from "../persistence/journey-storage";
 
@@ -85,9 +84,8 @@ describe("city arrival conversations (a scene at the arrival's moment, under the
     const original = createGame("旅人", "同行者", { journeyId: "golden_triangle" });
     const state = openOccasion(original, { kind: "arrive" }, original.revision, () => 0);
     expect(state.occasion?.kind).toBe("arrive");
-    const episode = episodes.find((episode) => episode.cityId === "delhi" && episode.kind === "episode")!;
-    expect(startEpisode(state, episode.id)).toBe(state);
-    expect(beginTravelEvent(state, episode.id, "auto_rickshaw", state.revision)).toBe(state);
+    const sceneId = landmarks.find((landmark) => landmark.cityId === "delhi" && landmark.sceneId)!.sceneId!;
+    expect(beginTravelEvent(state, sceneId, "auto_rickshaw", state.revision)).toBe(state);
     expect(waitForTravel(state, 30, state.revision)).toBe(state);
     expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
     expect(departToNextCity(state, state.revision)).toBe(state);

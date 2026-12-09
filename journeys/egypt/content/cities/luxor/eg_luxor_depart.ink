@@ -502,7 +502,7 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 十五年前。……わたしの舟を縫ったのは、お弟子さんだったんだ
 # speaker: eg_hazem
 弟子？　ばあちゃんに、弟子なんていたかな。ぼく、そのころ十くらいで、工房には寄りつかなかったから
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     王家の谷で、ラシードさんも言ってた。舟を直してたのは、若いお弟子さんだったって。……名前は、聞きもしなかったって
 }

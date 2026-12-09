@@ -43,7 +43,7 @@ description: In an empty lot with the Taj behind you, the first day you were cho
 === gt_agra_date_mehtab_bagh ===
 # scene: date
 # title: Over the Wall Is Out
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # background: gt_bg_agra_mehtab_bagh
 # weather: dust

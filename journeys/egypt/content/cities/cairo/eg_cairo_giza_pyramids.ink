@@ -11,20 +11,6 @@ INCLUDE modules.ink
 // 告白のデートは、ナイルのファルーカのファイルへ移した（SCENE_PLAN 7章）。
 // 予備のミニゲーム hull_open は作らなかった（舟を開ける所は、彼女が指で結び目をほどく選択の場面にした。SCENE_PLAN 15章）。
 
-::: episode eg_cairo_finale
-kind: city_finale
-when: city luxor
-when: episode eg_cairo_main_great_sphinx
-when: episodes cairo >= 4
-when: flag eg_letter_read_3
-when: seen eg_cairo_hazem_swap
-scene: eg_cairo_finale_battle
-title: 窯が焼き上がるまで
-description: ラシードから伝言が届いた。ギザの台地の端で、集めた舟をすべて並べるという。
-clear_title: 窯が焼き上がるまで
-clear_description: 台地の端に並んだ舟は、どれも空だった。窯の番の合間に、パン屋のサイードが、工房の決まりで五つ問うた。答え終えて、彼女は自分の舟を開けると決めた。
-:::
-
 // ───── フィナーレ。5問。問いを出す理由：舟大工の工房の決まり（刃物を持つ前に、師匠の問いに答える。DESIGN 8章）。
 // 出会い方：ラシードが台地の端の砂に布を広げ、集めた舟を並べている（自分の四艘・支配人に借りた上り4・ハーゼムの上り6、
 // 主人公が下り4を持っていれば、それも）。ハーゼムがナイフを出したところへ、茶屋にパンを届けるサイードが来る。
@@ -38,6 +24,12 @@ clear_description: 台地の端に並んだ舟は、どれも空だった。窯�
 === eg_cairo_finale_battle ===
 # scene
 # title: 窯が焼き上がるまで
+# when: city luxor
+# when: done eg_cairo_main_great_sphinx_battle
+# when: count cairo_stories >= 4
+# when: flag eg_letter_read_3
+# when: seen eg_cairo_hazem_swap
+# on_done: count cairo_stories
 # then: eg_cairo_epilogue
 # person: eg_said_baker
 # person: eg_rashid
@@ -158,7 +150,7 @@ wrong: 壁は牢屋やナポレオンの陣地ではなく、ピラミッドを�
 # speaker: heroine
 # emotion: happy
 ピラミッドのそばで、毎朝、パンを焼いてた人がいたんだ
-{ cond("episode eg_cairo_main_saqqara"):
+{ cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     奴隷が造ったって、映画で見た気がする。……サッカラのハーテムさんが聞いたら、またうんざりしそう
 }
@@ -425,7 +417,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 預かった？　……何を。毎朝、何を返すって
 # speaker: narrator
 誰も答えなかった。崖の下の町で、どこかの煙突から、細い煙が上っていた。
-{ cond("episode eg_cairo_main_gem"):
+{ cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     ……大エジプト博物館の像の耳の裏にも、職人さんの書き置きがあったね。開ける人に、ちゃんと話しかけてる
 }

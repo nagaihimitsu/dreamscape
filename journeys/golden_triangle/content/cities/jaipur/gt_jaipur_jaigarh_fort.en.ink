@@ -38,7 +38,7 @@ description: Strong, sweet chai at the last X on the treasure map. The treasure 
 === gt_jaipur_date_jaigarh_fort ===
 # scene: date
 # title: The Last X
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -20
 # background: gt_bg_jaipur_jaigarh_fort
@@ -232,7 +232,7 @@ They dug for months. What came out was bats and one old shoe.
 # speaker: narrator
 # photo: gt_album_j055 # photo_caption: Amber Fort Like a Model
 With the cups of chai in your hands, you stood at the edge of the wall. Below, Amber Fort and the lake in front of it looked as small as a model.
-{ cond("episode gt_jaipur_main_amber_fort"):
+{ cond("done gt_jaipur_main_amber_fort_battle"):
     # speaker: narrator
     The gate was in the painting you bought from the painter Saleem in Amber's courtyard, too.
     # speaker: heroine

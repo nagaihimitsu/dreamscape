@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_itimad_tomb
-kind: episode
-landmark: agra_itimad_tomb
-title: Please Sign
-description: Because you said "Baby Taj," a retired teacher presses you to sign her petition.
-clear_title: Signing With Your Own Sentence
-clear_description: You did not sign the exaggerated line. The short sentence you wrote instead was pinned at the top of the petition.
-:::
-
 // 観光案内。
 === gt_agra_itimad_tomb_guide ===
 # background: gt_bg_agra_itimad_tomb
@@ -71,6 +62,7 @@ Under a neem tree in the corner of the garden, a white-haired woman sat with a c
 === gt_agra_main_itimad_tomb_battle ===
 # scene
 # title: Please Sign
+# on_done: count agra_stories
 # person: gt_vimla
 -> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb

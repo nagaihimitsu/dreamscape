@@ -17,7 +17,7 @@ title: 空中に書いた名前
 description: ノヴェチェント美術館のネオンの前で、文字になる直前の線を二人で描く。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_duomo_episode
+when: done milano_duomo_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_novecento_date

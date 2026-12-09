@@ -79,7 +79,7 @@ describe("sample leftovers", () => {
   it("leaves shared phrasing alone: the currency", () => {
     const manifest = sampleData("manifest.json");
     expect(sampleLeftovers(files({
-      "journey.data.json": json({ catalogs: { "progression/journey.json": { episodes: [] } } }),
+      "journey.data.json": json({ catalogs: { "progression/story.json": { flags: [] } } }),
       "manifest.json": json({ id: "kyoto_trip", nameJa: "京都の旅", currency: manifest.currency }),
     }))).toEqual([]);
   });

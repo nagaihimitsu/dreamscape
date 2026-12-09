@@ -449,7 +449,7 @@ INCLUDE modules.ink
 // 並びは小さい優先度から調べるので、+2（パン5）から+6（パン1）の順に「前の一つを見たか」を見て、一朝に一つだけ流れる。
 // 告白の返事を待つ朝（+1 の書き置き。サイードが届ける）から、屋上の返事のデートまでは、パンを出さない（名前付きの条件 eg_cairo_answer_waiting。
 // 彼女は屋上で待っていて、食堂にいないため。2026-12-07）。
-// フィナーレの後（エピローグの前の街歩き）も、パンを出さない（# until: episode eg_cairo_finale。サイードはフィナーレで名乗り、
+// フィナーレの後（エピローグの前の街歩き）も、パンを出さない（# until: done eg_cairo_finale_battle。サイードはフィナーレで名乗り、
 // 師匠の口ぐせで弟子と分かり、彼女は舟の結び目をほどくので、名乗り直し・「木を削っていた」・「ほどくな」が食い違う。2026-12-07 の点検 G1-04）。
 // 名乗りはパン2（# cutin: name）。それまでのサイードの行は、どれも # unnamed（呼び名「パン売りの男」）。
 === eg_cairo_bread_1 ===
@@ -457,7 +457,7 @@ INCLUDE modules.ink
 # at: hotel cairo_hotel
 # priority: +6
 # when: not condition eg_cairo_answer_waiting
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # on_done: clue eg_clue_cairo_bread_mark
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -505,7 +505,7 @@ INCLUDE modules.ink
 # priority: +5
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
@@ -557,7 +557,7 @@ INCLUDE modules.ink
 # priority: +4
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_2
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # on_done: clue eg_clue_cairo_said_scar
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
@@ -590,7 +590,7 @@ INCLUDE modules.ink
 # priority: +3
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_3
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
@@ -624,7 +624,7 @@ INCLUDE modules.ink
 # priority: +2
 # when: not condition eg_cairo_answer_waiting
 # when: seen eg_cairo_bread_4
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator

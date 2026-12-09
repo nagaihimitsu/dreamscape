@@ -43,7 +43,7 @@ description: タージを背にした空き地で、初めて最初に選ばれ�
 === gt_agra_date_mehtab_bagh ===
 # scene: date
 # title: 塀を越えたらアウト
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # background: gt_bg_agra_mehtab_bagh
 # weather: dust

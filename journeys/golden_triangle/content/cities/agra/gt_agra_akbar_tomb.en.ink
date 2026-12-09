@@ -41,7 +41,7 @@ description: A lawn with blackbuck, and a commotion with an apprentice monkey. T
 === gt_agra_date_akbar_tomb ===
 # scene: date
 # title: A Deal With a Monkey
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # background: gt_bg_agra_akbar_tomb
 # speaker: narrator

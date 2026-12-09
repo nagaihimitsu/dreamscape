@@ -1,29 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { cityContents, dates, episodes, landmarks, scenes, tours } from "../src/content";
-import { encounters } from "../src/content/encounters";
-import { insertedScenes } from "../src/domain/scene";
+import { cityContents } from "../src/content";
 import { journeys } from "../src/content/journeys";
-import { isTourOnlyPlace } from "../src/content/travel-schemas";
 import { ECONOMY_LEVELS, startingBudget } from "../src/domain/difficulty";
-import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "./progression-check";
+import { runtimeProgressionContent } from "../tests/fixtures/progression-content";
+import { requiredCitySpend } from "./progression-check";
 import { onlyJourneys } from "./journey-pack";
 
 // AGENTS.md: 「いちばん安く回れば本筋を最後まで遊べることは、テストで守る」, at every difficulty (the tightest's budget). For every published journey of the last content:build
-// (the sample too after content:build -- --with-sample), the journey's budget covers what its cities' finales require at the least,
-// counted by the money warning's own function (requiredCitySpend: each required main part at its cheapest fares and admission, a
-// tour-only place at its tour's cheapest offer, and the main parts' # on_done: payments). Money a scene gives is not counted.
+// (the sample too after content:build -- --with-sample), the journey's budget covers what its cities' clears require at the least,
+// counted by the money warning's own function (requiredCitySpend: each required map scene at its cheapest fares and admission, a
+// tour-only place at its tour's cheapest offer, and the map scenes' # on_done: payments). Money a scene gives is not counted.
 // Running short by playing the dearest way is part of the trip and is not checked here (the balance report shows it).
 // DREAMSCAPE_JOURNEYS (journey IDs, comma-separated) checks only those (`npm run journey:pack`: scripts/journey-pack.ts).
 
-const content: ProgressionContent = {
-  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
-  sceneItems: sceneItemsOf(scenes),
-  travel: Object.values(cityContents).map(({ city, travel, travelSettings }) => ({ cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId,
-    initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
-    tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
-  tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
-};
+const content = runtimeProgressionContent();
 
 describe("journey budgets", () => {
   it("let every published journey's main story be played to the end at the cheapest fares", () => {

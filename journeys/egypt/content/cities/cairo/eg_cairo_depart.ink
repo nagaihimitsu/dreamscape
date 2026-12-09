@@ -448,7 +448,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 まあ、今だけの話だと、わたくしは思っておりますがね
 # speaker: eg_mustafa
 王がいて、夜行が出て、わたくしが夕刊を売る。ずっと、そうだった。ずっと、そうであるはずだった
-{ cond("episode eg_cairo_main_gem"):
+{ cond("done eg_cairo_main_gem_battle"):
     # speaker: narrator
     {heroine_name}が、はっと顔を上げた。大エジプト博物館の入口で、首が痛くなるほど見上げた石の王。
     # speaker: heroine

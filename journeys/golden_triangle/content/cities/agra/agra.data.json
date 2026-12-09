@@ -6876,7 +6876,7 @@
     ],
     "events": [
       {
-        "id": "gt_agra_main_taj_mahal",
+        "id": "gt_agra_main_taj_mahal_battle",
         "cityId": "agra",
         "placeId": "agra_taj_mahal",
         "category": "main",
@@ -6885,7 +6885,7 @@
         "admissionCost": 2200
       },
       {
-        "id": "gt_agra_main_agra_fort",
+        "id": "gt_agra_main_agra_fort_battle",
         "cityId": "agra",
         "placeId": "agra_agra_fort",
         "category": "main",
@@ -6894,7 +6894,7 @@
         "admissionCost": 1300
       },
       {
-        "id": "gt_agra_main_itimad_tomb",
+        "id": "gt_agra_main_itimad_tomb_battle",
         "cityId": "agra",
         "placeId": "agra_itimad_tomb",
         "category": "main",
@@ -6912,7 +6912,7 @@
         "admissionCost": 600
       },
       {
-        "id": "gt_agra_main_fatehpur_sikri",
+        "id": "gt_agra_main_fatehpur_sikri_battle",
         "cityId": "agra",
         "placeId": "agra_fatehpur_sikri",
         "category": "main",
@@ -6966,7 +6966,7 @@
         "admissionCost": 0
       },
       {
-        "id": "gt_agra_finale",
+        "id": "gt_agra_finale_battle",
         "cityId": "agra",
         "placeId": "agra_taj_mahal",
         "category": "main",
@@ -9958,7 +9958,7 @@
         {
           "id": "visit",
           "kind": "event",
-          "eventId": "gt_agra_main_fatehpur_sikri"
+          "eventId": "gt_agra_main_fatehpur_sikri_battle"
         },
         {
           "id": "back",

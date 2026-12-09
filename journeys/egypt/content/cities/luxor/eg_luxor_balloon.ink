@@ -32,7 +32,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 // 終わりは「宿に戻って、もう一度眠った」。
 === eg_luxor_date_balloon ===
 # scene: date
-# when: episodes luxor >= 1
+# when: count luxor_stories >= 1
 # when: time night
 # hint: ルクソールの観光を一つ終えた日の夜に
 # background: eg_bg_luxor_hotel
@@ -134,11 +134,11 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # speaker: heroine
 # emotion: surprised
 ……生まれた
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     あそこ、王家の谷。ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
 }
-{ cond("episode eg_luxor_main_karnak"):
+{ cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     川の向こうの、門がいくつも並んでるの、カルナックだよね。ハーゼムさん、あの日、結局スカラベのまわりを何回まわったんだろう
 }

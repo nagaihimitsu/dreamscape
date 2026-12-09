@@ -54,15 +54,6 @@ title: Source: A statue he kept changing
 description: According to the castle museum, Michelangelo reworked this statue again and again for about the last ten years of his life. In today's display, you can walk around the statue and see it from many sides.
 :::
 
-::: episode milano_castello_episode
-kind: episode
-landmark: castello_sforzesco
-title: Before the Nose Is Gone
-description: In the castle courtyard, a father is protecting his own nose.
-clear_title: Sforza Castle: Clear
-clear_description: Still smiling, you walk on and leave the people in the courtyard.
-:::
-
 ::: person milano_davide
 name: Davide
 title: A Father Who Wants His Face Back
@@ -91,6 +82,7 @@ If it were me, I'd want the sneezing face.
 === milano_castello_01 ===
 # scene
 # title: Before the Nose Is Gone
+# on_done: count milano_stories
 # person: milano_davide
 # observe: castello_sforzesco
 -> castello_sforzesco_guide ->

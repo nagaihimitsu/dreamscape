@@ -8770,7 +8770,7 @@
     ],
     "events": [
       {
-        "id": "gt_delhi_main_red_fort",
+        "id": "gt_delhi_main_red_fort_battle",
         "cityId": "delhi",
         "placeId": "delhi_red_fort",
         "category": "main",
@@ -8779,7 +8779,7 @@
         "admissionCost": 1000
       },
       {
-        "id": "gt_delhi_main_qutb_minar",
+        "id": "gt_delhi_main_qutb_minar_battle",
         "cityId": "delhi",
         "placeId": "delhi_qutb_minar",
         "category": "main",
@@ -8788,7 +8788,7 @@
         "admissionCost": 1200
       },
       {
-        "id": "gt_delhi_main_humayun_tomb",
+        "id": "gt_delhi_main_humayun_tomb_battle",
         "cityId": "delhi",
         "placeId": "delhi_humayun_tomb",
         "category": "main",
@@ -8806,7 +8806,7 @@
         "admissionCost": 0
       },
       {
-        "id": "gt_delhi_main_jama_masjid",
+        "id": "gt_delhi_main_jama_masjid_battle",
         "cityId": "delhi",
         "placeId": "delhi_jama_masjid",
         "category": "main",
@@ -8860,7 +8860,7 @@
         "admissionCost": 0
       },
       {
-        "id": "gt_delhi_finale",
+        "id": "gt_delhi_finale_battle",
         "cityId": "delhi",
         "placeId": "delhi_red_fort",
         "category": "main",

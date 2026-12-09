@@ -46,8 +46,6 @@ describe("a quiz scene at a moment, as content:build reads it", () => {
     expect(quiz).toMatchObject({ kind: "scene", at: [{ scene: "smp_mihon_epilogue" }], priority: -3, repeat: "once", when: { clue: BELL },
       people: ["smp_mihon_yona"], reasoning: { kind: "contradiction", correctClueIds: [BELL] } });
     expect(quiz.quiz?.length).toBeGreaterThan(0);
-    // Its # when: is not a map condition.
-    expect(JSON.stringify(content.catalogOverrides["progression/journey.json"])).not.toContain(BELL);
   });
 
 

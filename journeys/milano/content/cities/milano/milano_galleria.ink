@@ -42,15 +42,6 @@ title: 店の先にも続く道
 description: 中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。
 :::
 
-::: episode milano_galleria_episode
-kind: episode
-landmark: galleria_vittorio_emanuele_ii
-title: そこ、映っています
-description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
-clear_title: ガッレリア編 クリア
-clear_description: 録音を消した広場に、今度は自分の足で戻れる。
-:::
-
 ::: person milano_sandro
 name: サンドロ
 title: 笑顔を借りる広告屋
@@ -77,6 +68,7 @@ description: ガッレリアを背景に商品の撮影をする。通行人の�
 === milano_galleria_01 ===
 # scene
 # title: そこ、映っています
+# on_done: count milano_stories
 # person: milano_sandro
 # observe: galleria_vittorio_emanuele_ii
 -> galleria_vittorio_emanuele_ii_guide ->
@@ -383,7 +375,7 @@ title: 片道だけの先導
 description: ガッレリアで、彼女が先に曲がる。
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_city_date_landmark
 repeatable: false
@@ -470,7 +462,7 @@ title: 今日は返事をしない日
 description: 保留のあと、ガッレリアで普段の話をするには何が要るかを二人で決める。
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: time night
 reward_only_once: true
 background: milano_city_date_landmark
@@ -565,7 +557,7 @@ title: 帰り道の予約
 description: ガッレリアの合流点で、旅のあとに会う理由を二人で探す。
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: city milano
 allow_after_ending: true
 reward_only_once: true
@@ -696,9 +688,9 @@ title: 雨が決めた相席
 description: ガッレリアの入口で、傘を開くまでのわずかな時間をどう使うか。
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
-when: episode milano_galleria_episode
-until: episode milano_last_supper_episode
+when: count milano_stories >= 1
+when: done milano_galleria_01
+until: done milano_last_supper_01
 reward_only_once: true
 background: milano_city_date_landmark
 repeatable: false
@@ -782,7 +774,7 @@ title: 一言ずつ先に言う
 description: ガッレリアの人波を離れ、今日の希望を一つだけ口にする。
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: rejected
 when: date_since_rejection
 reward_only_once: false

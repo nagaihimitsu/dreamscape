@@ -38,7 +38,7 @@ description: At the edge of a well you can't climb back from by the same steps, 
 === gt_jaipur_date_panna_meena_kund ===
 # scene: date
 # title: A Literal Well-Side Chat
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # background: gt_bg_jaipur_panna_meena_kund
 # speaker: narrator
@@ -137,7 +137,7 @@ And then...
     Suresh and Mina. I'm sure they meet outside the laughing club now too. I bet he picks a different color of rose every time.
     # speaker: narrator
     They were the former inspector you met at Humayun's Tomb, and his college classmate who sat next to him at the laughing club.
-- cond("episode gt_delhi_main_humayun_tomb"):
+- cond("done gt_delhi_main_humayun_tomb_battle"):
     # speaker: heroine
     # emotion: teasing
     # voice: gt_jaipur_date_panna_meena_kund_014
@@ -145,7 +145,7 @@ And then...
     # speaker: narrator
     He was the former inspector who had been questioning his niece and her classmate at Humayun's Tomb.
 }
-{ cond("episode gt_agra_main_taj_mahal"):
+{ cond("done gt_agra_main_taj_mahal_battle"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_031
     Nikhil turns even the wedding plans into thirty slides.

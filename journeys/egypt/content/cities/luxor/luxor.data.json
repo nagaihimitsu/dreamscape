@@ -96,7 +96,7 @@
           {
             "textJa": "お墓にも、お休みの日があったね。……掘った人たちの休んだ理由まで、残ってるなんて",
             "when": {
-              "episodeCompleted": "eg_luxor_main_valley_of_kings"
+              "sceneDone": "eg_luxor_main_valley_of_kings_battle"
             }
           },
           "あの山の向こうの谷に、王さまたちのお墓があるんだよね。掘った人たちの村も、その近く"
@@ -344,7 +344,7 @@
           {
             "textJa": "ハサンさんが言ってた、お墓を掘った人たちの村。……すぐ近くなんだね",
             "when": {
-              "episodeCompleted": "eg_luxor_main_valley_of_kings"
+              "sceneDone": "eg_luxor_main_valley_of_kings_battle"
             }
           },
           "丘のあいだの、小さな村の跡。家の壁だけが、きれいに並んでる"
@@ -3525,7 +3525,7 @@
     ],
     "events": [
       {
-        "id": "eg_luxor_main_karnak",
+        "id": "eg_luxor_main_karnak_battle",
         "cityId": "luxor",
         "placeId": "luxor_karnak",
         "category": "main",
@@ -3534,7 +3534,7 @@
         "admissionCost": 1200
       },
       {
-        "id": "eg_luxor_main_valley_of_kings",
+        "id": "eg_luxor_main_valley_of_kings_battle",
         "cityId": "luxor",
         "placeId": "luxor_valley_of_kings",
         "category": "main",
@@ -3552,7 +3552,7 @@
         "admissionCost": 880
       },
       {
-        "id": "eg_luxor_finale",
+        "id": "eg_luxor_finale_battle",
         "cityId": "luxor",
         "placeId": "luxor_temple",
         "category": "main",

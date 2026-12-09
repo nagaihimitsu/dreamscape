@@ -42,7 +42,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 === eg_cairo_date_tower ===
 # scene: date
 # title: 小銭の塔
-# when: episodes cairo >= 1
+# when: count cairo_stories >= 1
 # when: time night
 # hint: 夜、カイロの観光を一つ終えてから
 # person: eg_munir

@@ -13,7 +13,7 @@
 //   :::
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
-// (`nameJa` → `name`, `requiredEpisodeIds` → `required_episodes`). What the place tells is not written:
+// (`nameJa` → `name`, `clueIds` → `clues`). What the place tells is not written:
 // the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the story of a date: the knot right below
 // the block (only blank lines, comments and other blocks between) with the matching `# scene:`. A landmark's guide and
 // observation are in its scene (docs/17 stage 3b): its block writes neither.
@@ -72,12 +72,6 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     dataKeys: ["factId", "relatedQuestionIds", "region", "sources"],
   },
   {
-    name: "episode", catalog: "progression/journey.json", list: "episodes", cityKey: "cityId",
-    fields: [t("kind"), t("cityId"), f("landmarkId", "text", null), f("requiredEpisodeIds", "ids", []), f("when", "when"),
-      t("sceneId"), t("titleJa"), t("descriptionJa"), t("clearTitleJa"), t("clearDescriptionJa")],
-    dataKeys: [],
-  },
-  {
     name: "person", catalog: "progression/story.json", list: "people", cityKey: "cityId",
     fields: [t("cityId"), t("nameJa"), t("characterId"), t("callJa"), t("titleJa"), t("descriptionJa"), t("quoteJa")],
     dataKeys: ["sns"],
@@ -129,6 +123,17 @@ const KINDS = new Map(REGISTRATION_KINDS.map((kind) => [kind.name, kind]));
 
 export function registrationKind(name: string): RegistrationKind | undefined {
   return KINDS.get(name);
+}
+
+/** Kinds of block that are gone, and where the author writes their parts now. */
+const GONE_KINDS: Readonly<Record<string, string>> = {
+  episode: "話の欄（::: episode）はなくなりました（docs/17 段階3c-1）。題は場面の頭の札 # title: に、地図に出る条件は場面の # when: に書きます。" +
+    "地図の出来事のIDは場面のIDです（条件は done <場面>）。都市の話の数は、数える場面の頭に # on_done: count <名前> を書き、条件 count <名前> >= N で読みます",
+};
+
+/** Why a block of this kind can no longer be written (a kind that is gone), or undefined. */
+export function goneBlockKind(name: string): string | undefined {
+  return GONE_KINDS[name];
 }
 
 /** A field's name in a block: its key without `Ja` and `Id` (`Ids` → `s`), in lower case with `_`. */

@@ -39,7 +39,7 @@ description: The morning a fake laugh became real in a circle laughing for no re
 === gt_delhi_date_lodhi_garden ===
 # scene: date
 # title: The Laughing Club's Secret
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # on_done: clue gt_delhi_clue_dubey_announcement
 # background: gt_bg_delhi_lodhi_garden
@@ -179,7 +179,7 @@ She whispered to you.
 # voice: gt_delhi_date_lodhi_garden_028
 # photo: gt_album_d092 # photo_caption: A notice from the former announcer # photo_with: gt_dubey
 If it's said in an announcement, I don't think I'll forget it.
-{ cond("episode gt_delhi_main_humayun_tomb"):
+{ cond("done gt_delhi_main_humayun_tomb_battle"):
     -> suresh_again
 - else:
     -> rose_stranger

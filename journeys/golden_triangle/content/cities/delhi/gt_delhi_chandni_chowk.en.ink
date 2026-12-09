@@ -39,7 +39,7 @@ description: The hands of the stall that never stop, and the "enough" in the nam
 === gt_delhi_date_chandni_chowk ===
 # scene: date
 # title: Until You Say “Bas”
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # on_done: money -80
 { cond("time night"):

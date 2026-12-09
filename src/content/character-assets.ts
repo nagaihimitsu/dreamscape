@@ -53,7 +53,7 @@ const characterSchema = z.object({
   // smaller, feet where they were (character-portrait.css). Every screen that shows the character follows it.
   figureScale: z.number().min(0.5).max(1.2).optional(),
   variants: z.array(variantSchema),
-  // What someone other than the heroine wears in a scene (2026-12-02): the scene's episode ID → a costume one of their
+  // What someone other than the heroine wears in a scene (2026-12-02): the scene's ID → a costume one of their
   // variants names (Kamla's pink saree in the Jaipur epilogue). Unlisted scenes keep their first picture.
   sceneCostumes: z.record(id, id).optional(),
   costumes: z.array(costumeSchema).optional(),

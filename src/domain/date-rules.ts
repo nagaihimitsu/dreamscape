@@ -164,7 +164,7 @@ export function getDateAvailability(
       available: false,
       reason: t("このひとときは、もう思い出になりました。"),
     };
-  // The reasons keep their order: an unmet city clear, an unmet episode (the
+  // The reasons keep their order: an unmet city clear, an unmet scene done (the
   // top-level parts of `when`), a reached `until`, then an unmet wait after a
   // rejection (a top-level `dateSinceRejection` its writer wrote; 2026-11-15),
   // then an ordinary date that can be chosen instead (a top-level
@@ -177,7 +177,7 @@ export function getDateAvailability(
       available: false,
       reason: t("都市の旅を終えると、このデートに誘えます。"),
     };
-  if (parts.some((part) => "episodeCompleted" in part && !meets(state, part)))
+  if (parts.some((part) => "sceneDone" in part && !meets(state, part)))
     return { available: false, reason: t("旅を進めると、この場所に誘えます。") };
   if (untilReached(state, date))
     return { available: false, reason: t("この機会は過ぎました。") };

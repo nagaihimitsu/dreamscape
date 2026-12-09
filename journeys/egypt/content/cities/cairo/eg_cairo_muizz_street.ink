@@ -43,7 +43,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 === eg_cairo_date_muizz_street ===
 # scene: date
 # title: 通りがかりの運び手
-# when: episodes cairo >= 1
+# when: count cairo_stories >= 1
 # when: time night
 # hint: カイロの観光を一つ終えて、夜に
 # person: eg_hanan
@@ -166,7 +166,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     # emotion: exasperated
     あ、カルカデ。……手がふさがってて、飲めない
 }
-{ cond("episode eg_luxor_finale"):
+{ cond("done eg_luxor_finale_battle"):
     # speaker: heroine
     ルクソールの神殿の門より、ずっと狭いね。……そのかわり、人がぎゅうぎゅう
 }

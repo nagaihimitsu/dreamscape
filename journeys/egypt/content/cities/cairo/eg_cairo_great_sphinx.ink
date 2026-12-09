@@ -52,16 +52,6 @@ title: ひげのないあご
 description: あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。
 :::
 
-::: episode eg_cairo_main_great_sphinx
-kind: episode
-landmark: cairo_great_sphinx
-when: flag eg_letter_read_1
-title: スフィンクスに代わって
-description: 見物の台の前の砂の上で、ラシードが待っている。スフィンクスの前でなら、手紙の最後の行のなぞを問うてもいい、と彼は言っていた。
-clear_title: 毎朝食べていたもの
-clear_description: ナビーラのなぞの答えは、アエーシ。パンのこと。もとは「暮らし・命」の言葉。四十年解けなかったラシードは、「毎朝食べていたのにな」と笑った。
-:::
-
 // 観光案内。ハーゼムが「カイロ一の案内人」として、盛りすぎる案内をする。彼女は、一つを見抜き、一つは本筋まで持ち越す。
 // 事実：第18王朝にスフィンクスは地平線のホルス（ホルエムアケト）と見なされた（観光・考古省）。頭と胴の傷み方の違いは観察（eg_obs_cairo_great_sphinx_erosion）に任せる。
 // ハーゼムの「鼻はナポレオンの大砲で」は俗説のまま言わせ、ここでは正さない（本筋の第1問の入口。答えは言わない）。
@@ -132,6 +122,8 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 === eg_cairo_main_great_sphinx_battle ===
 # scene
 # title: スフィンクスに代わって
+# when: flag eg_letter_read_1
+# on_done: count cairo_stories
 # on_done: clue eg_clue_cairo_aish
 # person: eg_rashid
 # person: eg_hazem

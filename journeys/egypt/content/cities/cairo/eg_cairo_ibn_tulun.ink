@@ -124,7 +124,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 === eg_cairo_special_c_ibn_tulun ===
 # scene
 # title: 井戸に映らなかった顔
-# when: episodes cairo >= 2
+# when: count cairo_stories >= 2
 # person: eg_rana
 # observe: cairo_ibn_tulun
 -> eg_cairo_ibn_tulun_guide ->

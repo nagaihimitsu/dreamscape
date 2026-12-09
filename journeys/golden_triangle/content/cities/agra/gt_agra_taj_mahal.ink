@@ -41,15 +41,6 @@ title: 同じ旅行記・庭の小道の大理石
 description: タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。
 :::
 
-::: episode gt_agra_main_taj_mahal
-kind: episode
-landmark: agra_taj_mahal
-title: ベンチの番
-description: タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。
-clear_title: 指輪は、また今度
-clear_description: 恋人が嫌だったのはタージではなく、一度も聞かれなかったこと。指輪は出てこなかった。名物のベンチに座ったのは、ふりの恋人の二人だけ。
-:::
-
 // 観光案内。
 === gt_agra_taj_mahal_guide ===
 # background: gt_bg_agra_taj_mahal
@@ -107,6 +98,7 @@ clear_description: 恋人が嫌だったのはタージではなく、一度も�
 === gt_agra_main_taj_mahal_battle ===
 # scene
 # title: ベンチの番
+# on_done: count agra_stories
 # person: gt_nikhil
 -> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
@@ -341,21 +333,16 @@ wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを�
 ……ねえ。わたしたち、世界で一番ロマンチックなベンチに座っちゃったね。ふりで、だけど
 -> END
 
-::: episode gt_agra_finale
-kind: city_finale
-required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
-scene: gt_agra_finale_battle
-title: 一番いい話
-description: 名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。
-clear_title: 手を受け継いだ人の話
-clear_description: 新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
 # scene
 # title: 一番いい話
+# when: done gt_agra_main_taj_mahal_battle
+# when: done gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_fatehpur_sikri_battle
+# on_done: count agra_stories
 # then: gt_agra_epilogue
 # on_done: item gt_agra_anwar_petha
 # person: gt_anwar

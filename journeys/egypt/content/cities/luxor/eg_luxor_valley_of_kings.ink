@@ -146,15 +146,6 @@ title: その日の日誌の言葉
 description: 1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。
 :::
 
-::: episode eg_luxor_main_valley_of_kings
-kind: episode
-landmark: luxor_valley_of_kings
-title: 言った言葉、書いた言葉
-description: ピラミッドのない谷。歩いてきた汗だくの収集家と、呪いの話をしない墓の番の男。
-clear_title: その日に書いた言葉
-clear_description: カーターのその日の日誌は、本の名文より短かった。墓を掘った職人は、サソリに刺されて休んだ。最初の一段を見つけたのは、名前の残らない誰かだったかもしれない。
-:::
-
 // 観光案内。
 // 券売所の掲示（開いている墓は日ごとの掲示：ルクソール A3 観察3）。
 // ツタンカーメン王墓は別の券（2人で EGP 1,400：ルクソール入場料の表）。入るかは選択肢。入ったらフラグ eg_luxor_tut_tomb_entered。
@@ -227,6 +218,7 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 === eg_luxor_main_valley_of_kings_battle ===
 # scene
 # title: 言った言葉、書いた言葉
+# on_done: count luxor_stories
 # on_done: clue eg_clue_luxor_carter_diary
 # person: eg_hasan
 # observe: luxor_valley_of_kings
@@ -320,7 +312,7 @@ wrong: 省の解説によれば、王たちは盗掘を知っていて、目立�
 でも、上にはあの山がある。……隠れてるのに、目印みたい
 # speaker: eg_hasan
 神さまの作ったピラミッドだと、昔の人は見た。人の作ったのより、盗まれにくい
-{ cond("episode eg_cairo_main_saqqara"):
+{ cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人
     # speaker: eg_hasan

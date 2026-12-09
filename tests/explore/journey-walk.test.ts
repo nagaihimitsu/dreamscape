@@ -8,8 +8,8 @@
 // - liveness: before the end of the journey there is always something to do (zero actions = stuck);
 // - progression (unified event design stage 2b): a city not yet cleared can still be cleared — the
 //   build's progression check (scripts/progression-check.ts) run from the current state finds a way
-//   to its finale ("the city can no longer be cleared" otherwise). Money that no longer covers
-//   the main parts a city's finale still needs is listed in the summary, never failed
+//   to its clear ("the city can no longer be cleared" otherwise). Money that no longer covers
+//   the map scenes a city's clear still needs is listed in the summary, never failed
 //   (they are set when balancing the finished scenario);
 // - progress (the fixed run only): every start's run leaves its first city at least once (a departure,
 //   or the end of the journey from its last city), and the walks clear every city of every available
@@ -34,14 +34,11 @@ import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { cityContents, dates, episodes, getCityContent, getTour, landmarks, scenes, tourismClues, tours } from "../../src/content";
-import { isTourOnlyPlace } from "../../src/content/travel-schemas";
+import { cityContents, dates, getCityContent, getTour, landmarks, scenes, tours } from "../../src/content";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
-import {
-  canStillClearCity, landmarkSceneWhen, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
-} from "../../scripts/progression-check";
-import { encounters } from "../../src/content/encounters";
+import { canStillClearCity, moneyShortNow, type ProgressionSnapshot } from "../../scripts/progression-check";
+import { runtimeProgressionContent } from "../fixtures/progression-content";
 import { activeSceneEntry, insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
@@ -142,12 +139,10 @@ function weight(state: GameState, action: PlayerAction): number {
     default: return 1;
   }
 }
-/** Whether a tour opens a main part its city's finale needs (its requiredEpisodeIds, or a special: a landmark's quiz scene on the map). */
+/** Whether a tour opens a map scene its city's clear may need (a landmark's scene; docs/17 stage 3c-1). */
 function tourIsRequired(tourId: string): boolean {
   const tour = getTour(tourId);
-  const finale = episodes.find((episode) => episode.cityId === tour?.cityId && episode.kind === "city_finale");
-  return !!tour && !!finale && tour.steps.some((step) => step.kind === "event" &&
-    (finale.requiredEpisodeIds.includes(step.eventId) || landmarks.some((landmark) => landmark.sceneId === step.eventId)));
+  return !!tour && tour.steps.some((step) => step.kind === "event" && landmarks.some((landmark) => landmark.sceneId === step.eventId));
 }
 function pick(state: GameState, actions: PlayerAction[], next: () => number): PlayerAction {
   const weights = actions.map((action) => weight(state, action));
@@ -160,43 +155,34 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 }
 
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
-const progressionContent: ProgressionContent = {
-  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
-  roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
-  sceneItems: sceneItemsOf(scenes), clues: tourismClues,
-  // Registered cities only (a journey may list cities not built yet).
-  travel: playable.flatMap((journey) => journey.cities).filter((city) => city.id in cityContents).map((city) => {
-    const { travel, travelSettings } = getCityContent(city.id);
-    return { cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId, initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
-      tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) };
-  }),
-  tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
-};
+const progressionContent = runtimeProgressionContent();
+/** The map scenes (docs/17 stage 3c-1): the stories done are counted among them, the quizzes among those with a quiz. */
+const mapSceneIds = new Set(progressionContent.mapScenes.map((scene) => scene.id));
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
-  exact: true, episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
+  exact: true, counts: state.counts ?? {}, cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
   encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
   dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),
 });
-/** Seeds whose walk had too little money for what a city's finale still needs, by city (the summary; never failed). */
+/** Seeds whose walk had too little money for what a city's clear still needs, by city (the summary; never failed). */
 const shortOf = { money: new Map<string, Set<number>>() };
 const noteShort = (kind: keyof typeof shortOf, cityId: string, seed: number) => {
   if (!shortOf[kind].has(cityId)) shortOf[kind].set(cityId, new Set());
   shortOf[kind].get(cityId)!.add(seed);
 };
-const hasFinale = (cityId: string) => episodes.some((episode) => episode.cityId === cityId && episode.kind === "city_finale");
+/** Whether a scene clears the city (its epilogue's # on_done: clear, a # clear choice; docs/17 stage 2c-3b). */
+const hasClear = (cityId: string) => scenes.some((scene) => scene.cityId === cityId && (scene.done.clear || scene.options.some((option) => option.clear)));
 
 const describeAction = (action: PlayerAction) => JSON.stringify(action);
 
 /** What the walks reached, per journey (printed at the end, never asserted). */
-type Reached = Record<"cities" | "episodes" | "quizzes" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared", Set<string>> & { ends: number; steps: number };
+type Reached = Record<"cities" | "mapScenes" | "quizzes" | "dates" | "encounters" | "rentals" | "rides" | "tours" | "cleared", Set<string>> & { ends: number; steps: number };
 const reached = new Map<string, Reached>();
 function reachedFor(journeyId: string): Reached {
   if (!reached.has(journeyId)) reached.set(journeyId, {
-    cities: new Set(), episodes: new Set(), quizzes: new Set(), dates: new Set(), encounters: new Set(), rentals: new Set(), rides: new Set(),
+    cities: new Set(), mapScenes: new Set(), quizzes: new Set(), dates: new Set(), encounters: new Set(), rentals: new Set(), rides: new Set(),
     tours: new Set(), cleared: new Set(), ends: 0, steps: 0,
   });
   return reached.get(journeyId)!;
@@ -208,11 +194,10 @@ function record(start: Start, previous: GameState, state: GameState) {
   const added = (before: string[], after: string[]) => after.filter((id) => !before.includes(id));
   seen.steps++;
   seen.cities.add(state.currentCityId);
-  added(previous.completedEpisodeIds, state.completedEpisodeIds).forEach((id) => seen.episodes.add(id));
-  // A quiz is a scene: a landmark's (docs/17 stage 2c-2) or a finale's (2c-3a).
+  added(previous.doneSceneIds, state.doneSceneIds).filter((id) => mapSceneIds.has(id)).forEach((id) => seen.mapScenes.add(id));
+  // A quiz is a map scene's (a landmark's, docs/17 stage 2c-2; a finale's, 2c-3a).
   const sceneId = state.activeScene?.sceneId;
-  if (sceneId && (landmarks.some((landmark) => landmark.sceneId === sceneId) || episodes.some((episode) => episode.sceneId === sceneId)))
-    seen.quizzes.add(sceneId);
+  if (sceneId && mapSceneIds.has(sceneId) && scenes.some((scene) => scene.id === sceneId && scene.quiz)) seen.quizzes.add(sceneId);
   if (state.activeDate) seen.dates.add(state.activeDate.dateId);
   if (state.activeScene) seen.encounters.add(state.activeScene.sceneId);
   // A rental (rent action) of this step, by city: mode IDs are journey-local.
@@ -320,10 +305,10 @@ function walk(seed: number, total: number) {
     catch { fail(step, "the save → load round trip changed the state"); }
     // Stage 2b: a city not yet cleared can still be cleared from here (the build's check, from the current state).
     const cityId = restored.currentCityId;
-    if (hasFinale(cityId) && !restored.completedCityIds.includes(cityId)) {
+    if (hasClear(cityId) && !restored.completedCityIds.includes(cityId)) {
       const now = snapshotOf(restored);
       if (!run(step, "the progression check", () => canStillClearCity(progressionContent, cityId, now)))
-        fail(step, `the city can no longer be cleared: ${cityId}'s finale can never show on the map from this state (scripts/progression-check.ts)`);
+        fail(step, `the city can no longer be cleared: none of the scenes ${cityId}'s clear comes from can come from this state (scripts/progression-check.ts)`);
       if (run(step, "the money summary", () => moneyShortNow(progressionContent, cityId, now)) !== undefined) noteShort("money", cityId, seed);
     }
     state = restored;
@@ -345,14 +330,14 @@ function summary(): string {
     const cityIds = journey.cities.map((city) => city.id);
     const events = cityIds.flatMap((cityId) => getCityContent(cityId).travel.events);
     const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
-    // The quizzes: the finales' scenes (docs/17 stage 2c-3a) and the landmarks' quiz scenes.
-    const quizIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId) && episode.sceneId).map((episode) => episode.sceneId!),
-      ...landmarks.filter((landmark) => cityIds.includes(landmark.cityId) && landmark.sceneId).map((landmark) => landmark.sceneId!)];
+    // The map scenes of its cities (docs/17 stage 3c-1), and the quizzes among them (a landmark's or a finale's scene).
+    const ownMapScenes = progressionContent.mapScenes.filter((scene) => cityIds.includes(scene.cityId)).map((scene) => scene.id);
+    const quizIds = ownMapScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.quiz));
     const cityEncounters = insertedScenes().filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,
       count("cities reached", cityIds, seen.cities),
       count("cities cleared", cityIds, seen.cleared),
-      count("stops completed", episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.id), seen.episodes),
+      count("map scenes done", ownMapScenes, seen.mapScenes),
       count("quizzes started", quizIds, seen.quizzes),
       count("dates started", dateIds, seen.dates),
       count("place encounters met", cityEncounters.map((event) => event.id), seen.encounters),
@@ -361,7 +346,7 @@ function summary(): string {
         .filter((route) => route.mode !== "walk").map((route) => `${cityId}/${route.mode}`))]), seen.rides),
       count("tours finished", tours.filter((tour) => cityIds.includes(tour.cityId)).map((tour) => tour.id), seen.tours));
   }
-  lines.push(`money too short for the main parts a finale still needs (not failed): ${shortOf.money.size ? [...shortOf.money].map(([cityId, seen]) => `${cityId} (seeds ${[...seen].join(", ")})`).join("; ") : "none"}`);
+  lines.push(`money too short for the map scenes a clear still needs (not failed): ${shortOf.money.size ? [...shortOf.money].map(([cityId, seen]) => `${cityId} (seeds ${[...seen].join(", ")})`).join("; ") : "none"}`);
   return lines.join("\n");
 }
 

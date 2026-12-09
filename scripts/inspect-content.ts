@@ -21,10 +21,6 @@ import {
   tourismCatalogSchema,
   tourismClueSchema,
 } from "../src/content/tourism-schemas";
-import {
-  episodeSchema,
-  journeySchema,
-} from "../src/content/journey-schemas";
 import { tourSchema } from "../src/content/tour-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { buildContent } from "./content-pipeline";
@@ -49,8 +45,6 @@ const schemas = {
   clue: tourismClueSchema,
   asset: tourismAssetSchema,
   "tourism-catalog": tourismCatalogSchema,
-  episode: episodeSchema,
-  journey: journeySchema,
   city: citySchema,
   balance: balanceSchema,
   presentation: presentationSchema,
@@ -61,7 +55,6 @@ export type ContentType = keyof typeof schemas | "ink" | "data";
 /** The schema type of each catalog kind a data file's `catalogs` may give and this tool knows. */
 const CATALOG_TYPES: Partial<Record<MergedKind, keyof typeof schemas>> = {
   "tourism/catalog.json": "tourism-catalog",
-  "progression/journey.json": "journey",
   "romance/date_catalog.json": "date-catalog",
   "romance/date_destinations.json": "date-destinations",
   "romance/effect_catalog.json": "effect-catalog",

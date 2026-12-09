@@ -242,7 +242,7 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     const fresh = createGame();
     expect(fresh.travel.todayPlaceIds).toEqual([]);
     // The Duomo's episode walked to from the hotel: the route has the Duomo, and resumes with it.
-    const moved = finishTravelEventIfComplete(fresh, beginTravelEvent(fresh, "milano_duomo_episode", "walk", fresh.revision));
+    const moved = finishTravelEventIfComplete(fresh, beginTravelEvent(fresh, "milano_duomo_01", "walk", fresh.revision));
     expect(moved.travel.currentPlaceId).not.toBe(fresh.travel.currentPlaceId);
     expect(moved.travel.todayPlaceIds).toEqual([moved.travel.currentPlaceId]);
     const storage = new MemoryStorage();
@@ -334,7 +334,7 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     expect(() => validateGameState(moment({ landmarkId: "duomo_milano" }))).toThrow(/一致しません。/u);
     expect(() => validateGameState(moment({ at: "main:date" }))).toThrow("場面の時点の記録が一致しません。");
     // The record's shape is strict: refused by the schema before the moment check.
-    expect(() => validateGameState(moment({ detour: { eventId: "milano_duomo_episode" } })))
+    expect(() => validateGameState(moment({ detour: { eventId: "milano_duomo_01" } })))
       .toThrow(zodIssues({ code: "unrecognized_keys", path: ["occasion"], keys: ["detour"] }));
   });
 
@@ -346,7 +346,7 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     };
     // Before the main part (priority -1): the occasion of the trip to the tower's episode, with the map event still running.
     const stall = meetScene(cityStart("mihon"), "smp_mihon_bookmark_stall");
-    expect(stall.occasion).toMatchObject({ eventId: "smp_mihon_main_clock_tower", landmarkId: "mihon_clock_tower", at: "smp_mihon_bookmark_stall", ran: [] });
+    expect(stall.occasion).toMatchObject({ eventId: "smp_mihon_main_clock_tower_battle", landmarkId: "mihon_clock_tower", at: "smp_mihon_bookmark_stall", ran: [] });
     resumed(stall);
     const with_ = (state: GameState, fields: object) => ({ ...state, occasion: { ...state.occasion!, ...fields } });
     // Another event than the running one (the travel record refuses it first), a step not of this visit, another landmark.

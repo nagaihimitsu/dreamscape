@@ -49,7 +49,7 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
       "::: date eg_cairo_date_x",
       "title: 川の上",
       "min_affection: 2",
-      "when: episode eg_cairo_main_a",
+      "when: done eg_cairo_main_a",
       "when: not flag eg_x",
       "until: city cairo",
       ":::",
@@ -57,13 +57,15 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
       "# scene",
     ].join("\n");
     expect(entryOf(text)).toEqual({ chapterId: "cairo", titleJa: "川の上", minAffection: 2,
-      when: { all: [{ episodeCompleted: "eg_cairo_main_a" }, { not: { flag: "eg_x" } }] }, until: { cityCompleted: "cairo" } });
+      when: { all: [{ sceneDone: "eg_cairo_main_a" }, { not: { flag: "eg_x" } }] }, until: { cityCompleted: "cairo" } });
     expect(entryOf("::: item eg_x\nlines: 一行目\nlines: 二行目\n:::\n")).toEqual({ cityId: "cairo", linesJa: ["一行目", "二行目"] });
     expect(entryOf("::: term eg_t\nmentions:\n:::\n")).toEqual({ mentionsJa: [] });
   });
 
   it("stops at an unknown block, name or value", () => {
     expect(() => story("::: landmarks x\n:::\n")).toThrow("知らない欄です");
+    // The episode block is gone (docs/17 stage 3c-1): its title is the scene's # title:, its map condition the scene's # when:.
+    expect(() => story("::: episode eg_x\ntitle: 話\n:::\n")).toThrow("話の欄（::: episode）はなくなりました（docs/17 段階3c-1）");
     expect(() => entryOf("::: landmark x\nphoto: a\n:::\n")).toThrow("知らない名前「photo」");
     expect(() => entryOf("::: date x\nmin_affection: two\n:::\n")).toThrow("「min_affection:」は数です");
     expect(() => entryOf("::: landmark x\nname: a\nname: b\n:::\n")).toThrow("「name:」が2つあります");
@@ -75,17 +77,14 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
     expect(Object.keys(joinEntry(kind, "x", { nameJa: "名", cityId: "cairo" }, { id: "x", nameEn: "Name" }, "here")))
       .toEqual(["id", "cityId", "nameJa", "nameEn"]);
     expect(() => joinEntry(kind, "x", { nameJa: "名" }, { id: "x", nameJa: "別" }, "here")).toThrow("両方に書いてあります");
-    // An episode's landmark is null when the block leaves it out (a city finale, which names its scene; docs/17 stage 2c-3a).
-    expect(joinEntry(registrationKind("episode")!, "f", { kind: "city_finale", sceneId: "f_scene" }, undefined, "here"))
-      .toMatchObject({ id: "f", landmarkId: null, requiredEpisodeIds: [], sceneId: "f_scene" });
   });
 
   it("writes an entry as a block that reads back into it, the rest for the data file", () => {
     const kind = registrationKind("date")!;
     const entry = { id: "eg_d", kind: "normal", chapterId: "cairo", titleJa: "川", storyId: "eg_d", minAffection: 0,
-      when: { all: [{ episodeCompleted: "eg_e" }, { not: { couple: true } }] }, validationContexts: [{ romanceStage: 1, confessionReady: false }] };
+      when: { all: [{ sceneDone: "eg_e" }, { not: { couple: true } }] }, validationContexts: [{ romanceStage: 1, confessionReady: false }] };
     const { lines, rest } = registrationBlock(kind, "eg_d", entry, { cityId: "cairo", scene: "eg_d" });
-    expect(lines).toEqual(["::: date eg_d", "kind: normal", "title: 川", "min_affection: 0", "when: episode eg_e", "when: not couple", ":::"]);
+    expect(lines).toEqual(["::: date eg_d", "kind: normal", "title: 川", "min_affection: 0", "when: done eg_e", "when: not couple", ":::"]);
     expect(rest).toEqual({ id: "eg_d", validationContexts: entry.validationContexts });
     const read = entryOf([...lines, "=== eg_d ===", "# scene: date"].join("\n"));
     const { validationContexts: _contexts, id: _id, ...own } = entry;

@@ -44,7 +44,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 === eg_cairo_date_nmec ===
 # scene: date
 # title: 静かな部屋の笑い声
-# when: episode eg_cairo_main_gem
+# when: done eg_cairo_main_gem_battle
 # hint: 大エジプト博物館を見てから
 # person: eg_raafat
 # background: eg_bg_cairo_nmec

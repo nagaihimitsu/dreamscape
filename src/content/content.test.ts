@@ -466,7 +466,7 @@ describe("content build acceptance", () => {
   });
 
   it("builds a normal date that waits for another date (the author decides)", async () => {
-    const when = { all: [{ episodesCompleted: { city: "milano", atLeast: 1 } }, { datePlayed: "milano_walk_01" }] };
+    const when = { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { datePlayed: "milano_walk_01" }] };
     await changeDate("milano_cafe_01", (date) => {
       (date as { when: unknown }).when = when;
     });

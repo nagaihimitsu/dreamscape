@@ -38,7 +38,7 @@ description: 剥がれたタイルが少しだけ残る墓廟で、代役とし�
 === gt_agra_date_chini_rauza ===
 # scene: date
 # title: 代役の二人
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # background: gt_bg_agra_chini_rauza
 # speaker: narrator
@@ -211,7 +211,7 @@ description: 剥がれたタイルが少しだけ残る墓廟で、代役とし�
 # speaker: narrator
 # se: car_door
 車のドアの閉まる音。走ってくる足音が二つ。
-{ cond("episode gt_agra_main_taj_mahal"):
+{ cond("done gt_agra_main_taj_mahal_battle"):
     # speaker: narrator
     # together: gt_nikhil gt_tanvi
     汗だくの青年と、緑のクルタの女性。青年が、こちらを見て立ち止まった。

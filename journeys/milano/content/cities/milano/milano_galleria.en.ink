@@ -41,15 +41,6 @@ title: A path that goes on past the shops
 description: The central walkway does not end at the shop doors. The Galleria is also a covered street that connects Piazza del Duomo and Piazza della Scala. Follow the walkway you see in the photo as a route through the city.
 :::
 
-::: episode milano_galleria_episode
-kind: episode
-landmark: galleria_vittorio_emanuele_ii
-title: Excuse Me, You're in the Shot
-description: Behind you two, a stranger keeps doing the same movement again and again.
-clear_title: The Galleria: Clear
-clear_description: The recording of the square is gone. Now you can go back there on your own feet.
-:::
-
 ::: person milano_sandro
 name: Sandro
 title: Ad Man Who Borrows Smiles
@@ -76,6 +67,7 @@ That wasn't me rewinding it, right?
 === milano_galleria_01 ===
 # scene
 # title: Excuse Me, You're in the Shot
+# on_done: count milano_stories
 # person: milano_sandro
 # observe: galleria_vittorio_emanuele_ii
 -> galleria_vittorio_emanuele_ii_guide ->
@@ -382,7 +374,7 @@ title: Leading the Way, One Way Only
 description: In the Galleria, she turns the corner first.
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_city_date_landmark
 repeatable: false
@@ -469,7 +461,7 @@ title: A Day Without an Answer
 description: After she asks to wait, the two of you decide what you need to talk normally in the Galleria.
 min_romance_stage: 2
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: time night
 reward_only_once: true
 background: milano_city_date_landmark
@@ -564,7 +556,7 @@ title: Booking the Way Back
 description: At the crossing in the middle of the Galleria, the two of you look for a reason to meet after the trip.
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: city milano
 allow_after_ending: true
 reward_only_once: true
@@ -695,9 +687,9 @@ title: Sheltered Together by the Rain
 description: At the Galleria entrance, how will you spend the short time before the umbrella opens?
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
-when: episode milano_galleria_episode
-until: episode milano_last_supper_episode
+when: count milano_stories >= 1
+when: done milano_galleria_01
+until: done milano_last_supper_01
 reward_only_once: true
 background: milano_city_date_landmark
 repeatable: false
@@ -781,7 +773,7 @@ title: Taking Turns to Speak
 description: Away from the crowds in the Galleria, each of you says just one wish for today.
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 when: rejected
 when: date_since_rejection
 reward_only_once: false

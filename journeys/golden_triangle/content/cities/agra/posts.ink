@@ -186,7 +186,7 @@ INCLUDE modules.ink
 # post: gt_tanvi
 # images: gt_sns_tanvi_ring
 # when: date gt_agra_date_chini_rauza
-# when: episode gt_agra_main_taj_mahal
+# when: done gt_agra_main_taj_mahal_battle
 場所は、二人で決めました
 
 = heroine
@@ -316,7 +316,7 @@ INCLUDE modules.ink
 # images: gt_sns_gurmeet_brampton
 # where: ブランプトンの家
 # when: date gt_agra_date_guru_ka_taal
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 ブランプトンで、親父の形を再現
 
 = harbans

@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_jantar_mantar
-kind: episode
-landmark: jaipur_jantar_mantar
-title: 吉時の計算
-description: 大日時計の陰で、天文学者が占星術師に抗議していた。
-clear_title: 時刻は母に、中身は自分に
-clear_description: 時刻を読み違えていたのは天文学者の方だった。論文は十一時四十三分に出す。中身は、何時に出しても彼女のものだから。
-:::
-
 // 観光案内。
 === gt_jaipur_jantar_mantar_guide ===
 # background: gt_bg_jaipur_jantar_mantar
@@ -65,6 +56,7 @@ clear_description: 時刻を読み違えていたのは天文学者の方だっ�
 === gt_jaipur_main_jantar_mantar_battle ===
 # scene
 # title: 吉時の計算
+# on_done: count jaipur_stories
 # person: gt_jaipur_jantar_woman
 -> gt_jaipur_jantar_mantar_guide ->
 # background: gt_bg_jaipur_jantar_mantar

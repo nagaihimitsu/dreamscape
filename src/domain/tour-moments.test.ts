@@ -26,7 +26,7 @@ describe("a tour step's moment (tour stages 2b, 3)", () => {
   });
 
   it("runs an event step's scenes around its visit's main group", () => {
-    const visit: Occasion = { kind: "visit", tour: { id: tourId, step: "visit" }, eventId: "gt_agra_main_fatehpur_sikri", landmarkId: "agra_fatehpur_sikri",
+    const visit: Occasion = { kind: "visit", tour: { id: tourId, step: "visit" }, eventId: "gt_agra_main_fatehpur_sikri_battle", landmarkId: "agra_fatehpur_sikri",
       parts: ["scene"], ran: [], at: null, started: [] };
     expect(occasionSteps(visit)).toEqual([{ part: "scene" }, { scene: "gt_agra_tour_guide_palace" },
       { scene: "gt_agra_tour_shared_sandals" }, { scene: "gt_agra_tour_mathri" }, { scene: "gt_agra_tour_mother_door" }]);

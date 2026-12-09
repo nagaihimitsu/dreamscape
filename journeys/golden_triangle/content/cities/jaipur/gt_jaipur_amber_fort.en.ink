@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_amber_fort
-kind: episode
-landmark: jaipur_amber_fort
-title: The Copied Painting
-description: The same print as the painting you bought at Amber Fort was on sale at the shop next door.
-clear_title: A Name on the Back
-clear_description: It was the souvenir shop that had copied it. You took back in public what you had said in public. On the back of the first painting you bought for yourself, the painter's name was written.
-:::
-
 // 観光案内。
 === gt_jaipur_amber_fort_guide ===
 # background: gt_bg_jaipur_amber_fort
@@ -71,6 +62,7 @@ She put the package carefully in her bag, and the two of you walked toward the g
 === gt_jaipur_main_amber_fort_battle ===
 # scene
 # title: The Copied Painting
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_salim_miniature
 # on_done: money -900
 # on_done: money -300

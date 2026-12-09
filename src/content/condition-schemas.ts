@@ -28,10 +28,6 @@ export const ITEM_STATUSES = ["obtained", "held", "gifted", "used", "left_behind
 
 /** The value each leaf takes. */
 export type LeafValues = {
-  /** The episode is in completedEpisodeIds. */
-  episodeCompleted: string;
-  /** At least `atLeast` episodes (the finale included) of the city are completed. */
-  episodesCompleted: { city: string; atLeast: number };
   cityCompleted: string;
   landmarkVisited: string;
   /** The encounter was finished with another option than 「また今度」. */
@@ -129,8 +125,6 @@ export type Condition =
   | Leaf;
 
 const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
-  episodeCompleted: id,
-  episodesCompleted: z.object({ city: id, atLeast: positive }).strict(),
   cityCompleted: id,
   landmarkVisited: id,
   sceneDone: id,
@@ -169,6 +163,11 @@ export const LEAF_KINDS = Object.keys(LEAF_VALUE_SCHEMAS) as LeafKind[];
 const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
 /** Parts planned for later stages of the condition system (docs: the unified event design's condition table); none now. */
 const LATER_PARTS: Record<string, number> = {};
+/** Parts that are gone, with what is written instead. */
+const GONE_PARTS: Record<string, string> = {
+  episodeCompleted: "write sceneDone with the scene the map event starts (its ID is the scene's ID; docs/17 stage 3c-1)",
+  episodesCompleted: "write count { name, atLeast }, and # on_done: count <name> in the head of each scene it counts (docs/17 stage 3c-1)",
+};
 
 type Issue = { message: string; path: (string | number)[] };
 
@@ -206,7 +205,7 @@ function checkCondition(value: unknown, path: (string | number)[], issues: Issue
     issues.push({
       message: key in LATER_PARTS
         ? `Condition part "${key}" is not available yet (stage ${LATER_PARTS[key]})`
-        : `Unknown condition part: ${key}`,
+        : key in GONE_PARTS ? `Condition part "${key}" is gone: ${GONE_PARTS[key]}` : `Unknown condition part: ${key}`,
       path: at,
     });
     return;
@@ -272,7 +271,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "episode" | "city" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+  kind: "city" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
     "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
@@ -280,8 +279,6 @@ export type LeafReference = {
 };
 /** What a leaf names (situational leaves such as time and days name nothing). */
 export function leafReference(leaf: Leaf): LeafReference | undefined {
-  if ("episodeCompleted" in leaf) return { kind: "episode", id: leaf.episodeCompleted };
-  if ("episodesCompleted" in leaf) return { kind: "city", id: leaf.episodesCompleted.city };
   if ("cityCompleted" in leaf) return { kind: "city", id: leaf.cityCompleted };
   if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };

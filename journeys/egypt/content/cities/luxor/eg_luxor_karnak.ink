@@ -46,15 +46,6 @@ title: 門の奥へ続く道
 description: アメン大神殿は、東西の軸に沿って建つ。けれど例外的に、南北の軸も持っている。
 :::
 
-::: episode eg_luxor_main_karnak
-kind: episode
-landmark: luxor_karnak
-title: ルクソール一の案内人
-description: 「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のスカラベのまわりを、人が黙って歩いている。一人だけ、声に出して数えている人がいる。
-clear_title: 線を引いた名刺
-clear_description: あとの夜行で追いついたハーゼムは、ルクソールでも一番の案内人だと言い張って、三つ問題を出した。願いごとは、借金が消えますように。口に出してしまった。
-:::
-
 // 観光案内。
 // クイズの答え（習わしの古さ・オベリスクの足もと・中庭の下）を先に言わない。地の文で講義をしない。
 // 聖なる池の身清め（ルクソール A1-2、観光・文化省）は、彼女が一行で言う。ハーゼムは本筋で出す（ここでは出さない）。
@@ -94,6 +85,7 @@ clear_description: あとの夜行で追いついたハーゼムは、ルクソ�
 === eg_luxor_main_karnak_battle ===
 # scene
 # title: ルクソール一の案内人
+# on_done: count luxor_stories
 # person: eg_hazem
 # observe: luxor_karnak
 -> eg_luxor_karnak_guide ->

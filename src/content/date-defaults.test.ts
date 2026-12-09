@@ -33,14 +33,14 @@ describe("ordinary date defaults", () => {
     const date = dateSchema.parse({
       ...minimal,
       minRomanceStage: 2,
-      when: { episodeCompleted: "milano_galleria_episode" },
-      until: { any: [{ episodeCompleted: "milano_last_supper_episode" }, { cityCompleted: "milano" }] },
+      when: { sceneDone: "milano_galleria_01" },
+      until: { any: [{ sceneDone: "milano_last_supper_01" }, { cityCompleted: "milano" }] },
       destinationId: "milano_brera",
       allowAfterEnding: false,
     });
     expect(date.minRomanceStage).toBe(2);
-    expect(date.when).toEqual({ episodeCompleted: "milano_galleria_episode" });
-    expect(date.until).toEqual({ any: [{ episodeCompleted: "milano_last_supper_episode" }, { cityCompleted: "milano" }] });
+    expect(date.when).toEqual({ sceneDone: "milano_galleria_01" });
+    expect(date.until).toEqual({ any: [{ sceneDone: "milano_last_supper_01" }, { cityCompleted: "milano" }] });
     expect(date.allowAfterEnding).toBe(false);
   });
 

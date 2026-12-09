@@ -39,7 +39,7 @@ description: In the quiet of white petals, five letters written on your back. We
 === gt_delhi_date_lotus_temple ===
 # scene: date
 # title: Guessing the Letters on Your Back
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # background: gt_bg_delhi_lotus_temple
 # speaker: narrator

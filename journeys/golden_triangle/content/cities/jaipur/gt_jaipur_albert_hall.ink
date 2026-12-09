@@ -38,7 +38,7 @@ description: トゥトゥに会いに行った階段と、怖いと言えた女�
 === gt_jaipur_date_albert_hall ===
 # scene: date
 # title: ミイラより鳩
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # background: gt_bg_jaipur_albert_hall
 # speaker: narrator

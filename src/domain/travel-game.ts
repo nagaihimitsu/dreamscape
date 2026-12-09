@@ -1,7 +1,6 @@
 import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
-import { dates, episodes, getCityContent } from "../content";
-import { episodePlayed, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
+import { dates, getCityContent } from "../content";
 import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
 import { canReturnByDayEnd, DAY_END, getGameWeekday, moveToPlace, planOvernight, planTravelEvent } from "./travel";
@@ -44,8 +43,8 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   const { travel, travelSettings } = getCityContent(state.currentCityId);
   const event = travel.events.find((item) => item.id === eventId);
   if (!event) return undefined;
-  const episode = episodes.find((item) => item.id === event.id);
-  const isRetry = !!episode && episodePlayed(state, episode);
+  // A main scene the map starts again after it was done (`# repeat: always`).
+  const isRetry = event.category === "main" && state.doneSceneIds.includes(event.id);
   return {
     ...event,
     activityMinutes: isRetry ? travelSettings.retryMinutes : event.activityMinutes,
@@ -54,7 +53,6 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
 function normalAvailability(state: GameState, eventId: string) {
   // A scene (docs/17 stage 2b): its own rules (no other scene running, its # then: and # on_done: payable).
   if (sceneWithoutMoment(eventId)) return momentSceneAvailability(state, eventId);
-  if (episodes.some((episode) => episode.id === eventId)) return getEpisodeAvailability(state, eventId);
   if (dates.some((date) => date.id === eventId)) return getDateAvailability(state, eventId);
   return { available: false, reason: t("行き先が見つかりません。") };
 }
@@ -66,19 +64,15 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
   // A scene (docs/17 stage 2b): its # when: and # until:.
   const scene = sceneWithoutMoment(eventId);
   if (scene) return meets(state, scene.when);
-  const episode = episodes.find((item) => item.id === eventId);
-  if (episode) return isEpisodeUnlocked(state, episode);
   return dates.some((date) => date.id === eventId) && isDateUnlockedForTravel(state, eventId);
 }
 
-/** Match the existing progression rules for episodes, the finale and the scenes the map starts (a main event of neither: not played yet). */
+/** Whether a main map event is not played yet: a scene the map starts until it is done (a main date: always). */
 export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.category !== "main") return false;
   // A scene (docs/17 stage 2b) is done once it was played to its end without 「また今度」.
   if (sceneWithoutMoment(eventId)) return !state.doneSceneIds.includes(eventId);
-  if (episodes.some((episode) => episode.id === eventId))
-    return !state.completedEpisodeIds.includes(eventId);
   return true;
 }
 

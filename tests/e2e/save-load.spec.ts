@@ -27,7 +27,7 @@ test("autosaved progress, a battle question and the text speed are restored afte
   // Through Nora's scene after the Duomo's quiz scene, to free time.
   await ops.toFreeTimeThroughScenes(page);
   const progress = await readSave(page);
-  expect(progress.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
+  expect(progress.doneSceneIds).toContain("milano_duomo_01");
 
   // The text speed (the presentation settings) is kept as chosen. Milan has no 「ノート」 in the header (no page of it yet).
   await expect(page.getByTestId("hud-note")).toHaveCount(0);

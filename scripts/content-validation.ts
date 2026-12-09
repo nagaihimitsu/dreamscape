@@ -23,9 +23,10 @@ import { validateItemContent } from "./item-validation";
 import { dataLanguageWarnings } from "./data-language";
 import { transitLedgerSchema } from "./transit-ledger";
 import { z } from "zod";
-import { checkConditions, conditionWarnings, dateConditionOwners, entryRuleConditionOwners, mapConditionOwners, unfindableClueConditionWarnings, type ConditionContent, type ConditionOwner } from "./condition-validation";
+import { checkConditions, conditionWarnings, dateConditionOwners, entryRuleConditionOwners, unfindableClueConditionWarnings, type ConditionContent, type ConditionOwner } from "./condition-validation";
 import {
-  landmarkSceneWhen, mainPaymentsOf, progressionErrors, progressionWarnings, sceneItemsOf, tourProgression, type ProgressionContent,
+  clearStartersOf, mainPaymentsOf, mapScenesOf, progressionErrors, progressionWarnings, sceneCountsOf, sceneItemsOf, tourProgression,
+  type ProgressionContent,
 } from "./progression-check";
 import { parseSceneConditions, readSceneConditions } from "./scene-conditions";
 import type { Condition } from "../src/content/condition-schemas";
@@ -78,9 +79,7 @@ import { withFaceFrames } from "./face-frames";
 import { parseTourFiles, validateTours } from "./tour-validation";
 import { checkCityRentals, checkCityTransit, checkRouteModes, checkTransportModeCount, cityTransitWarnings, transportSummary } from "./transport-validation";
 import type { CityTransitReview } from "./transit-ledger";
-import { journeySchema } from "../src/content/journey-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { validateJourney } from "./journey-validation";
 import { storyFileOf } from "../src/content/story-address";
 import { readPlaceFile, type PlaceFile } from "./place-files";
 import { checkSpeakerPeople } from "./speaker-people";
@@ -104,11 +103,9 @@ import { isObject } from "../src/content/json-object";
 /**
  * Checks of the journeys' cities on the loaded data, before the schemas (so
  * they name the files even when other content is unfinished; values of the
- * wrong type are left to the schemas):
- * - a city's name in the manifest (`cities[].nameJa`) equals its city file's `nameJa`;
- * - a complete city (`productionStatus` "complete") has a city finale episode
- *   (`kind` "city_finale" in progression/journey.json): the city clear,
- *   epilogue and departure happen only after the finale.
+ * wrong type are left to the schemas): a city's name in the manifest
+ * (`cities[].nameJa`) equals its city file's `nameJa`. (A complete city's clear
+ * is checked with the scenes: progression-check.ts.)
  */
 function checkJourneyCities(sources: ContentSources): void {
   const show = (file: string) => displayPath(sources.root, file);
@@ -122,14 +119,6 @@ function checkJourneyCities(sources: ContentSources): void {
         throw new Error(`City name differs from the manifest: ${show(manifest.file)} cities[${index}] has nameJa ${JSON.stringify(entry.nameJa)}, ` +
           `${show(city.file)} has ${JSON.stringify(cityName)}; use the same name in both files`);
     });
-  }
-  const progression = sources.catalogs["progression/journey.json"];
-  const episodes = isObject(progression?.value) && Array.isArray(progression.value.episodes) ? progression.value.episodes : [];
-  for (const city of sources.cities) {
-    if (!isObject(city.data) || city.data.productionStatus !== "complete") continue;
-    if (!episodes.some((episode) => isObject(episode) && episode.kind === "city_finale" && episode.cityId === city.id))
-      throw new Error(`Complete city has no city finale: ${show(city.file)} is "complete", but no episode of progression/journey.json ` +
-        `has "kind": "city_finale" and "cityId": ${JSON.stringify(city.id)}; add the finale or keep the city "prototype"`);
   }
 }
 
@@ -236,7 +225,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // Messages name the real Ink file of a story, whichever layer it is in.
   const storyFiles = new Map(sources.storyFiles.map((story) => [story.id, displayPath(root, story.file)]));
   const storyLabel = (storyId: string) => storyFiles.get(storyId) ?? `${storyId}.ink`;
-  let journey = parseCatalog(journeySchema, "progression/journey.json");
   // The place files (stage 3a; every story is one: docs/16 stage 4c-5): read statically here (heads, choices, targets),
   // compiled with the stories below.
   // A scene's address is its knot's name (or knot.stitch; docs/16 stage 4c-3): the story that holds the knot, and the Ink path.
@@ -428,9 +416,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   encounterCatalog.items.forEach((item, index) => {
     if (item.iconPath) withContext(`encounter item ${item.id}`, () => requireServedFile(publicFiles, item.iconPath!, journeyFolderOf(itemFiles[index])));
   });
-  const episodeFiles = entryFiles("progression/journey.json", "episodes");
-  unique(journey.episodes.map((item) => item.id), "episode ID", episodeFiles);
-  unique(journey.episodes.flatMap((item) => item.sceneId ? [item.sceneId] : []), "episode scene ID");
   if (tourism.clues.some((clue) => !tourism.landmarks.some((landmark) => landmark.id === clue.landmarkId)))
     throw new Error("Unknown or mismatched tourism clue");
   if (tourism.landmarks.some((landmark) => !cities.some((entry) => entry.id === landmark.cityId && entry.landmarkIdsPlanned.includes(landmark.id))))
@@ -673,15 +658,14 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const sceneWarn = (message: string) => sceneNotes.push({ kind: "scene-tag", message });
   const landmarkCity = (landmarkId: string) => tourism.landmarks.find((landmark) => landmark.id === landmarkId)?.cityId;
   const placeCity = (placeId: string) => travels.find(({ travel }) => travel.places.some((place) => place.id === placeId))?.city.id;
-  // The landmarks a scene's moment runs at (stage 3: visit <landmark>, visit any = the city's landmarks, place <place> = the landmarks visited there).
-  const landmarksAtPlace = (placeId: string) => travels.flatMap(({ travel }) => travel.events.filter((event) => event.placeId === placeId)
-    .flatMap((event) => journey.episodes.find((episode) => episode.id === event.id && episode.kind !== "city_finale")?.landmarkId ?? []));
-  const momentLandmarks = (moment: SceneEntry["at"][number], cityId: string): string[] => "place" in moment ? [...new Set(landmarksAtPlace(moment.place))]
-    : !("visit" in moment) ? [] : moment.visit === "any" ? tourism.landmarks.filter((landmark) => landmark.cityId === cityId).map((landmark) => landmark.id) : [moment.visit];
-  // The dates and finales of a place (stage 4: `place <place>` runs at them too).
+  // The map events of a place: its dates, and its map scenes (stage 4: `place <place>` runs at them too).
   const eventsAtPlace = (placeId: string) => travels.flatMap(({ travel }) => travel.events.filter((event) => event.placeId === placeId));
   const datesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => dates.some((date) => date.id === event.id));
-  const finalesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => journey.episodes.some((episode) => episode.id === event.id && episode.kind === "city_finale"));
+  // The landmarks a scene's moment runs at (stage 3: visit <landmark>, visit any = the city's landmarks, place <place> = the landmarks
+  // visited there: a landmark's scene is its map event, docs/17 stage 3c-1).
+  const landmarksAtPlace = (placeId: string) => eventsAtPlace(placeId).flatMap((event) => tourism.landmarks.find((landmark) => landmark.sceneId === event.id)?.id ?? []);
+  const momentLandmarks = (moment: SceneEntry["at"][number], cityId: string): string[] => "place" in moment ? [...new Set(landmarksAtPlace(moment.place))]
+    : !("visit" in moment) ? [] : moment.visit === "any" ? tourism.landmarks.filter((landmark) => landmark.cityId === cityId).map((landmark) => landmark.id) : [moment.visit];
   // The scenes' quizzes (docs/17 stage 2): the quiz blocks of a scene's knot, with their sources (content-sources.ts).
   const sceneQuizSchema = z.array(sceneQuestionSchema).min(1);
   const sceneQuizzes = new Map(sources.sceneQuizzes.map((item) => {
@@ -733,6 +717,11 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // Every tagged scene is a place file's knot (a story of one scene in its own file was removed in docs/16 stage 4c-5).
   const taggedScenes = placeEntries;
   unique(taggedScenes.map((scene) => scene.id), "scene ID");
+  // The map scenes (docs/17 stages 2b, 3c-1): the # scene without # at: whose ID is a map event of their city; a landmark's is its visit.
+  const mapScenes = mapScenesOf(taggedScenes, travels.map(({ city: item, travel }) => ({ cityId: item.id, events: travel.events })), tourism.landmarks);
+  // The map scenes of a place that are no landmark's (a landmark's runs at its visit).
+  const scenesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => mapScenes.some((scene) => scene.id === event.id && !scene.landmarkId))
+    .map((event) => event.id);
   // A scene's quiz and reasoning quiz (docs/17 stage 2): in a `# scene`'s own knot; the reasoning's claim is its helper knot
   // <scene>_claim (the press <scene>_press), read on its own by the clue book; its case file is clues of the scene's city.
   for (const [knot, { label }] of sceneQuizzes) if (!taggedScenes.some((scene) => scene.id === knot && scene.kind === "scene"))
@@ -859,8 +848,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const sceneTravels = travels.filter(({ city: item }) => sceneCityIds(scene).includes(item.id));
     if ("visit" in moment && moment.visit !== "any" && !tourism.landmarks.some((landmark) => landmark.id === moment.visit))
       throw new Error(`Unknown landmark in # at: visit ${moment.visit} (${scene.id})`);
-    if ("place" in moment && !landmarksAtPlace(moment.place).length && !datesAtPlace(moment.place).length && !finalesAtPlace(moment.place).length)
-      throw new Error(`No landmark, date or finale is at the place of # at: place ${moment.place} (${scene.id}); place runs at their moments (A2)`);
+    if ("place" in moment && !landmarksAtPlace(moment.place).length && !datesAtPlace(moment.place).length && !scenesAtPlace(moment.place).length)
+      throw new Error(`No landmark, date or map scene is at the place of # at: place ${moment.place} (${scene.id}); place runs at their moments (A2)`);
     if ("hotel" in moment && moment.hotel !== "any" && cityTravel?.settings.hotelPlaceId !== moment.hotel)
       throw new Error(`# at: hotel ${moment.hotel} names no hotel (${scene.id}): the hotel of ${scene.cityId} is ${cityTravel?.settings.hotelPlaceId} (A2)`);
     if ("trip" in moment && moment.trip !== "walk" && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip)))
@@ -904,8 +893,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // A journey's scene shares each city's moments (scenesByCity); its own warnings come once.
   sceneNotes.push(...uniqueNotes(momentWarnings(scenesByCity(placeEntries, journeyCityIds), { landmarksAt: (placeId) => [...new Set(landmarksAtPlace(placeId))],
     datesAt: (placeId) => datesAtPlace(placeId).map((event) => event.id),
-    finaleAt: (placeId) => journey.episodes.find((episode) => episode.kind === "city_finale" && finalesAtPlace(placeId).some((event) => event.id === episode.id))?.sceneId,
-    finaleScene: (sceneId) => journey.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === sceneId),
+    scenesAt: scenesAtPlace,
+    onceScene: (sceneId) => mapScenes.some((scene) => scene.id === sceneId) && placeEntries.some((scene) => scene.id === sceneId && scene.repeat !== "always"),
     clearScene: (sceneId) => placeEntries.some((scene) => scene.id === sceneId && scene.done.clear) })));
   // The walk of each tagged scene with choices or tags (scene-walk.ts): every path ends, A8, A10.
   // The mini-game uses the walks meet (docs/13 3.4; generated/minigame-uses.json), one per scene, knot and tag.
@@ -964,51 +953,32 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       ...calls }));
   }
   // A12: an unconditional then: loop.
-  const placeLandmarks = (placeId: string) => travels.flatMap(({ travel }) => travel.events.filter((event) => event.placeId === placeId)
-    .map((event) => journey.episodes.find((episode) => episode.id === event.id)?.landmarkId)
-    .filter((id): id is string => !!id));
   const loopContext: ThenLoopContext = {
     routes: (cityId) => travels.find(({ city: item }) => item.id === cityId)?.travel.routes ?? [],
     hotel: (cityId) => travels.find(({ city: item }) => item.id === cityId)?.settings.hotelPlaceId,
     rental: (cityId, modeId) => !!journeyCatalog.journeys.find((item) => item.cities.some((planned) => planned.id === cityId))
       ?.transportModes.some((mode) => mode.id === modeId && mode.rental),
-    finaleAt: (placeId) => {
-      const event = finalesAtPlace(placeId)[0];
-      const cityId = event && journey.episodes.find((episode) => episode.id === event.id)?.cityId;
-      return cityId ? { cityId, admission: (event.admissionCost ?? 0) > 0 } : undefined;
-    },
+    mapScenesAt: (placeId) => scenesAtPlace(placeId).map((id) => ({ id, admission: (eventsAtPlace(placeId).find((event) => event.id === id)?.admissionCost ?? 0) > 0 })),
     departs: cityDeparts,
   };
-  // A landmark's quiz scene (`scene:`, docs/17 stage 2c-2): a # scene without # at: of the landmark's city, one landmark's, with an ID
-  // of its own (an episode's ID is its map event; a special's scene ID is its map event).
-  unique(tourism.landmarks.flatMap((landmark) => (landmark.sceneId ? [landmark.sceneId] : [])), "landmark scene (a scene is one landmark's quiz)");
+  // A landmark's scene (`scene:`, docs/17 stages 2c-2, 3c-1): a map scene of the landmark's city (its map event visits the landmark),
+  // one landmark's.
+  unique(tourism.landmarks.flatMap((landmark) => (landmark.sceneId ? [landmark.sceneId] : [])), "landmark scene (a scene is one landmark's)");
   for (const landmark of tourism.landmarks) {
     if (landmark.sceneId === undefined) continue;
     const scene = taggedScenes.find((item) => item.id === landmark.sceneId);
     if (!scene || scene.kind !== "scene" || scene.at.length || scene.cityId !== landmark.cityId)
       throw new Error(`A landmark's scene: names a # scene without # at: of its city: ${landmark.id} names ${landmark.sceneId}`);
-    if (journey.episodes.some((episode) => episode.id === landmark.sceneId))
-      throw new Error(`A landmark's quiz scene has an ID of its own, not an episode's (the episode's ID is its map event): ${landmark.id}`);
-  }
-  // A city finale's scene (its episode's `scene:`, docs/17 stage 2c-3a): a # scene without # at: of its city, of its own (the
-  // finale's ID is its map event).
-  for (const episode of journey.episodes) {
-    if (episode.kind !== "city_finale" || episode.sceneId === undefined) continue;
-    const scene = taggedScenes.find((item) => item.id === episode.sceneId);
-    if (!scene || scene.kind !== "scene" || scene.at.length || scene.cityId !== episode.cityId)
-      throw new Error(`A city finale's scene: names a # scene without # at: of its city: ${episode.id} names ${episode.sceneId}`);
-    if (tourism.landmarks.some((landmark) => landmark.sceneId === episode.sceneId) ||
-        travels.some(({ travel }) => travel.events.some((event) => event.id === episode.sceneId)))
-      throw new Error(`A city finale's scene is its own, no landmark's nor a map event (the finale's ID is its map event): ${episode.id} names ${episode.sceneId}`);
+    if (!mapScenes.some((item) => item.id === landmark.sceneId))
+      throw new Error(`観光地の場面は、地図から行く場面です（データファイルの travel の events に、場面と同じIDの出来事を書きます）：` +
+        `${landmark.id} の scene: ${landmark.sceneId}（a landmark's scene is a map event of its city; docs/17 stage 3c-1）。`);
   }
   // docs/17 stage 2b: the scenes the map and # then: <scene> start, and # at: scene (scene-links.ts).
-  const links = sceneLinkErrors({ scenes: taggedScenes, mapEvents: new Map(travels.map(({ city: item, travel }) => [item.id, travel.events])),
-    quizSceneIds: new Set([...tourism.landmarks.flatMap((landmark) => (landmark.sceneId ? [landmark.sceneId] : [])),
-      ...journey.episodes.flatMap((episode) => (episode.sceneId ? [episode.sceneId] : []))]) });
+  const links = sceneLinkErrors({ scenes: taggedScenes, mapEvents: new Map(travels.map(({ city: item, travel }) => [item.id, travel.events])) });
   if (links.length) throw new Error(links.join("\n"));
-  const loops = thenLoopErrors(taggedScenes, placeLandmarks, loopContext);
+  const loops = thenLoopErrors(taggedScenes, landmarksAtPlace, loopContext);
   if (loops.length) throw new Error(loops.join("\n"));
-  for (const message of thenLoopWarnings(taggedScenes, placeLandmarks, loopContext)) sceneNotes.push({ kind: "then-loop", message });
+  for (const message of thenLoopWarnings(taggedScenes, landmarksAtPlace, loopContext)) sceneNotes.push({ kind: "then-loop", message });
   // # then: (stage 3b runs it; an arrival's and an epilogue's from stage 4, decision 36): move goes to a place of the scene's city (by a mode it has).
   for (const scene of taggedScenes) for (const then of [scene.then, ...scene.options.map((option) => option.then)]) {
     if (!then) continue;
@@ -1167,13 +1137,11 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     if (!effect.memoryId && !effect.outcome)
       throw new Error(`Effect has neither memory nor outcome outside recovery: ${effect.id}`);
   }
-  if (journey.episodes.some((episode) => !cities.some((item) => item.id === episode.cityId)))
-    throw new Error("Unknown journey city");
   // Conditions of dates and encounter entry rules (scripts/condition-validation.ts): names that exist, readable where checked.
   const insertedSummaries = insertedEncounters.map((item) => item.encounter);
   const insertedRules = insertedEncounters.map((item) => item.rule);
   const conditionContent: ConditionContent = {
-    journeys: journeyCatalog.journeys, cities, episodes: journey.episodes, landmarks: tourism.landmarks,
+    journeys: journeyCatalog.journeys, cities, landmarks: tourism.landmarks,
     // Each encounter with its story file (a scene's address is its knot's name: the file that holds it orders a priority).
     encounters: insertedSummaries.map((encounter) => ({ ...encounter, storyId: storyFileOf(encounter.storyId, sources.knotFiles) ?? encounter.storyId })),
     items: encounterCatalog.items,
@@ -1190,7 +1158,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     tours: tourFiles.map(({ tour }) => tour), outfits: shopCatalog.outfits.map((outfit) => outfit.id),
     counts: [...new Set(placeEntries.flatMap((scene) => scene.done.counts ?? []))],
     returningScenes: new Set(placeEntries.filter((scene) => scene.at.some((moment) => !("visit" in moment) &&
-      (!("place" in moment) || datesAtPlace(moment.place).length > 0 || finalesAtPlace(moment.place).length > 0))).map((scene) => scene.id)),
+      (!("place" in moment) || datesAtPlace(moment.place).length > 0 || scenesAtPlace(moment.place).length > 0))).map((scene) => scene.id)),
   };
   // The SNS (2026-11-26; sns-posts.ts): each journey's cities/<city>/posts.ink, its pictures and the photos' # photo_with:.
   const sns = validateSnsPosts({
@@ -1230,15 +1198,13 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     sceneConditions.stories[storyId] = texts;
     sceneConditionOwners.push({ label: `the scene ${storyId}`, cityId, conditions: texts.map((text) => ({ field: `cond("${text}")`, condition: parsed[text] })) });
   }
-  // The tagged scenes' # requires: (their # when: is an entry rule, or a main part's map condition).
+  // The tagged scenes' # requires: (their # when: is an entry rule: a map scene's is its map condition).
   // A journey's scene (no city; docs/16 stage 4a-2) is read in every city: as a named condition's, only the names it reads are checked.
   const taggedSceneOwners: ConditionOwner[] = taggedScenes.map((scene) => ({ label: `the scene ${scene.id}`, cityId: scene.cityId ?? "",
     conditions: sceneConditionsOf(scene).filter((item) => item.field !== "when") }));
   const conditionOwners = [...dateConditionOwners(conditionContent), ...entryRuleConditionOwners(conditionContent, insertedRules), ...taggedSceneOwners,
     // Named conditions are checked where they are declared, in no particular city (their parts must exist).
     ...Object.entries(storyStateCatalog.conditions).map(([name, condition]) => ({ label: `the named condition ${name}`, cityId: "", conditions: [{ field: name, condition }] }))];
-  // The map conditions of episodes (stage 2b): read like the others, in their city.
-  const mapOwners = mapConditionOwners(journey);
   // The tours' and their offers' conditions (tour stage 2a), read in the tour's city.
   const tourOwners: ConditionOwner[] = tourFiles.map(({ tour }) => ({ label: `the tour ${tour.id}`, cityId: tour.cityId, conditions: [
     ...(tour.when ? [{ field: "when", condition: tour.when }] : []),
@@ -1250,9 +1216,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     conditions: (["heroineLinesJa", "recapLinesJa"] as const).flatMap((field) => (place[field] ?? [])
       .flatMap((line, index) => (typeof line === "string" ? [] : [{ field: `${field}[${index}].when`, condition: line.when }]))),
   }))).filter((owner) => owner.conditions.length);
-  checkConditions(conditionContent, [...conditionOwners, ...sceneConditionOwners, ...mapOwners, ...tourOwners, ...placeLineOwners, ...snsOwners]);
+  checkConditions(conditionContent, [...conditionOwners, ...sceneConditionOwners, ...tourOwners, ...placeLineOwners, ...snsOwners]);
   const conditionNotes: ContentWarning[] = [...conditionWarnings(conditionContent, insertedRules,
-    [...sceneConditionOwners, ...mapOwners, ...placeLineOwners]),
+    [...sceneConditionOwners, ...placeLineOwners]),
     // A scene's condition reading a clue no scene gives and no observation finds (4.2; a map condition's stops: progression-check.ts).
     ...unfindableClueConditionWarnings({ clues: conditionContent.clues, landmarks: tourism.landmarks },
       [...entryRuleConditionOwners(conditionContent, insertedRules), ...sceneConditionOwners, ...taggedSceneOwners])];
@@ -1261,19 +1227,20 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     cities: travels.map(({ city: current, travel, settings }) => ({ id: current.id, travel, hotelPlaceId: settings.hotelPlaceId,
       journeyId: journeyCatalog.journeys.find((item) => item.cities.some((planned) => planned.id === current.id))?.id,
       prototype: current.productionStatus === "prototype" })),
-    episodes: journey.episodes, landmarks: tourism.landmarks,
+    landmarks: tourism.landmarks,
     publishedJourneyIds: new Set(journeyCatalog.journeys.filter((item) => item.status === "available" && item.id !== SAMPLE_JOURNEY_ID).map((item) => item.id)),
     scenes: generatedScenes.scenes });
-  // What each main event's parts pay when first finished (their # on_done: money -X), for the money warning (unified design 3.3).
-  const mainPayments = mainPaymentsOf(generatedScenes.scenes, { episodes: journey.episodes, landmarks: tourism.landmarks });
+  // What each map scene pays when first finished (its # on_done: money -X), for the money warning (unified design 3.3).
+  const mainPayments = mainPaymentsOf(generatedScenes.scenes, mapScenes);
   // Check 9 (stage 2b): every city has a way to clear it; its warnings name probable dead ends (progression-check.ts).
   // The scenes that clear their city (`# on_done: clear`, a `# clear` choice; docs/17 stages 2b, 2c-3b).
   const clearScenes = generatedScenes.scenes.filter((scene) => scene.done.clear || scene.options.some((option) => option.clear));
   const progressionContent: ProgressionContent = {
     // Money is checked at the tightest difficulty (2026-11-19): its budget still covers the main story at the cheapest.
     budgetPercent: Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent)),
-    journeys: journeyCatalog.journeys, episodes: journey.episodes, landmarks: tourism.landmarks,
-    sceneWhen: landmarkSceneWhen(generatedScenes.scenes, tourism.landmarks),
+    journeys: journeyCatalog.journeys, mapScenes, landmarks: tourism.landmarks, sceneCounts: sceneCountsOf(generatedScenes.scenes),
+    // A complete city must have a way to its clear (a city is left only after it; docs/17 stage 2c-3b).
+    cityIds: cities.filter((city) => city.productionStatus === "complete").map((city) => city.id),
     roundTrips: cities.flatMap((city) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
     encounters: insertedSummaries,
     items: encounterCatalog.items, dates,
@@ -1281,37 +1248,12 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       events: travel.events, routes: travel.routes, tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
     tours: tourFiles.map(({ tour }) => tourProgression(tour)), mainPayments,
     // The scenes that clear their city (docs/17 stage 2c-3b: the epilogue's `# on_done: clear`, a `# clear` choice), and the ones whose
-    // `# then:` (head or choice) goes on to such a scene (the finale's scene to its epilogue): at their visits, or a quiz scene's head
-    // (a landmark's or the finale's: docs/17 stages 2c-2, 2c-3a). (A journey's scene takes no then: or clear, so each has its city.)
+    // `# then:` (head or choice) goes on to such a scene (a map scene to the epilogue): a map scene, or an inserted scene at its
+    // moments. (A journey's scene takes no then: or clear, so each has its city.)
     clearSceneIds: clearScenes.map((scene) => scene.id),
-    clearStarters: scenesByCity(generatedScenes.scenes, journeyCityIds).filter((scene) => clearScenes.includes(scene) ||
-      [scene.then, ...scene.options.map((option) => option.then)].some((then) => !!then && "scene" in then && clearScenes.some((item) => item.id === then.scene)))
-      .map((scene) => {
-      const cityTravel = travels.find(({ city: item }) => item.id === scene.cityId);
-      // Stage 4: a moment that comes whenever the player rests, travels or enters, by its real opening rule (2.3, 4.2): the hotel's
-      // on every rest; a trip's only on a route of its mode between two places it names; a ticket counter's only with an admission there.
-      const comesAgain = (moment: SceneEntry["at"][number]) => "hotel" in moment ||
-        ("trip" in moment && !!cityTravel?.travel.routes.some((route) => route.fromPlaceId !== route.toPlaceId && route.mode === moment.trip &&
-          (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to))) ||
-        ("ticket" in moment && eventsAtPlace(moment.ticket).some((event) => (event.admissionCost ?? 0) > 0));
-      const dateIds = [...(scene.main && "date" in scene.main ? [scene.main.date] : []),
-        ...scene.at.flatMap((moment) => "date" in moment ? [moment.date] : "place" in moment ? datesAtPlace(moment.place).map((event) => event.id) : [])];
-      return { sceneId: scene.id, cityId: scene.cityId,
-        ...(!scene.at.length && (journey.episodes.some((episode) => episode.sceneId === scene.id) || tourism.landmarks.some((landmark) => landmark.sceneId === scene.id))
-          ? { quizSceneId: scene.id } : {}),
-        ...(dateIds.length ? { dateIds } : {}),
-        ...(scene.at.length ? { landmarkIds: scene.at.flatMap((moment) => momentLandmarks(moment, scene.cityId)) } : {}),
-        // Stage 4: at the finale (at its scene, docs/17 stage 2c-3a, or its place), at an arrival (once, as the city starts), or
-        // at a moment that comes again.
-        ...(scene.at.some((moment) => ("scene" in moment && journey.episodes.some((episode) => episode.kind === "city_finale" && episode.sceneId === moment.scene)) ||
-          ("place" in moment && finalesAtPlace(moment.place).length)) ? { atFinale: true } : {}),
-        ...(scene.at.some((moment) => "arrive" in moment) ? { atArrival: true } : {}),
-        ...(scene.at.some(comesAgain) ? { anytime: true } : {}),
-        // A scene the map starts (docs/17 stage 2b; no # at:, a map event of its ID): as the city is played.
-        ...(!scene.at.length && !tourism.landmarks.some((landmark) => landmark.sceneId === scene.id) &&
-          cityTravel?.travel.events.some((event) => event.id === scene.id) ? { anytime: true } : {}),
-        ...(scene.when ? { when: scene.when } : {}) };
-    }),
+    clearStarters: clearStartersOf(scenesByCity(generatedScenes.scenes, journeyCityIds), mapScenes, {
+      travel: travels.map(({ city: current, travel }) => ({ cityId: current.id, events: travel.events, routes: travel.routes })),
+      landmarks: tourism.landmarks, dateIds: dates.map((date) => date.id) }),
     // The scenes' items (stage 3 tags): what they give, give away or use (the item design §2.5 7–9); and the clues they record.
     sceneItems: sceneItemsOf(generatedScenes.scenes),
     // The clues an observation finds at their landmarks (a condition's clue <ID>; 2026-11-18).
@@ -1333,7 +1275,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // Walks and route sources a city with a ledger lacks: warnings, not errors (transport-validation.ts).
   const transitWarnings: ContentWarning[] = [];
   for (const { city: current, travel, travelFile, settingsFile, transit, transitFile, settings } of travels) {
-    const episodes = journey.episodes.filter((episode) => episode.cityId === current.id);
     const owner = journeyCatalog.journeys.find((item) => item.cities.some((planned) => planned.id === current.id));
     // The travel file's Japanese fields (a place's description, the sources' claims) without Japanese.
     languageNotes.push(...dataLanguageWarnings(travelCatalogSchema, travel, travelFile));
@@ -1352,22 +1293,18 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // A journey may publish its first city while keeping later, pre-registered
     // cities unfinished. The city status controls the deferred content gate.
     const isUnpublished = current.productionStatus === "prototype";
-    if (!episodes.length && !isUnpublished) throw new Error(`City has no episodes: ${current.id}`);
-    const cityJourney = { ...journey, episodes };
     const cityLandmarks = tourism.landmarks.filter((landmark) => landmark.cityId === current.id);
     const cityDates = dates.filter((date) => date.chapterId === current.id);
     const cityDestinations = destinations.filter((destination) => destination.cityId === current.id);
     // A pending prototype may defer only its own unwritten story; it may not
     // reuse an actual event belonging to another city.
     for (const event of travel.events) {
-      const foreignEpisode = journey.episodes.find((item) => item.id === event.id && item.cityId !== current.id);
       const foreignDate = dates.find((item) => item.id === event.id && item.chapterId !== current.id);
-      if (foreignEpisode || foreignDate) throw new Error(`Travel event belongs to another city: ${event.id}`);
+      if (foreignDate) throw new Error(`Travel event belongs to another city: ${event.id}`);
     }
     validateItemContent({
       items: encounterCatalog.items.filter((item) => item.cityId === current.id),
       cityId: current.id,
-      journey: cityJourney,
       hasNextCity: !!current.nextCityId,
       sceneItems: {
         uses: taggedScenes.flatMap((scene) => [...scene.options.flatMap((option) => [option.give?.item, option.use]), ...(scene.done.use ?? [])])
@@ -1375,9 +1312,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         sources: taggedScenes.flatMap((scene) => [...(scene.done.items ?? []), ...scene.options.flatMap((option) => option.items ?? [])]),
       },
     });
-    if (episodes.length) validateJourney(cityJourney, current, cityLandmarks);
-    validateTravelContent(travel, settings, current.id, cityJourney, cityDates,
-      cityLandmarks.map((landmark) => landmark.id), cityDestinations.map((destination) => destination.id), presentation.backgrounds,
+    validateTravelContent(travel, settings, current.id, cityDates,
+      cityLandmarks, cityDestinations.map((destination) => destination.id), presentation.backgrounds,
       { allowPendingContent: isUnpublished, plannedLandmarkIds: current.landmarkIdsPlanned,
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
         // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
@@ -1416,7 +1352,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     tours: tourFiles.map((item) => item.tour),
     tourism,
     epilogueScenarios,
-    journey,
+    /** The number of map scenes (docs/17 stage 3c-1), for the build's summary. */
+    mapSceneCount: mapScenes.length,
     /**
      * The album's illustrations of every journey (generated/album-images.json; src/content/album-images.ts), with the city and
      * caption of the line that takes each (旅の記録's 「写真」 after the journey, 2026-11-20).
@@ -1444,13 +1381,13 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     images: { characters: characterImages, tourismAssets: tourism.assets },
     /**
      * What chooses the free-time photos (src/content/photo-choice.ts), for their derived copies (scripts/derived-images.ts),
-     * with the places of the episodes' map events (the resume recap's place photo, journey-moments.ts recapPicture).
+     * with the places of the 話's map events (the resume recap's place photo, journey-moments.ts subjectPicture).
      */
     photoContent: {
       cities: travels.map(({ city, travel, settings }) => ({
         city, places: travel.places, hotelPlaceId: settings.hotelPlaceId, settings, shop: shopCatalog.shops.find((shop) => shop.cityId === city.id),
-        // And the places of the 話 (titled scenes the map starts, docs/17 stage 2b), which the recap looks back on too.
-        episodePlaceIds: travel.events.filter((event) => journey.episodes.some((episode) => episode.id === event.id) ||
+        // The places of the 話 (titled scenes the map starts, docs/17 stage 2b), which the recap looks back on.
+        storyPlaceIds: travel.events.filter((event) =>
           taggedScenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.title)).map((event) => event.placeId),
       })),
       backgrounds: presentation.backgrounds,

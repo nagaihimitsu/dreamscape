@@ -103,7 +103,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 === eg_luxor_special_c_hatshepsut ===
 # scene
 # title: 四十二問目
-# when: episodes luxor >= 1
+# when: count luxor_stories >= 1
 # person: eg_wael
 # person: eg_nour
 -> eg_luxor_hatshepsut_guide ->
@@ -206,7 +206,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 # speaker: heroine
 # emotion: serious
 ……うん。わたしも、そう聞いてる
-{ cond("episode eg_luxor_main_karnak"):
+{ cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     カルナックで、ハーゼムさんも、次の王さまが女王さまを消そうとしたって、言ってたし
 }
@@ -269,7 +269,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 ヌールは口をとがらせた。答えが、半分しか手に入らなかった顔だった。
 # speaker: eg_wael
 ……悪いやつがいたせい、なら、話に終わりがあるからね。パパも、子どものころは、そういう話が好きだった
-{ cond("episode eg_luxor_main_karnak"):
+{ cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     カルナックでも、女王さまのオベリスクは、倒されないで、囲まれて残ってました
     # speaker: eg_wael
@@ -384,7 +384,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 // 推理クイズを遊んでいれば、ヌールの一言から一つ足す。カルナックを遊んでいれば、ハーゼムの一言。どの選択も正解にしない。
 === eg_luxor_date_hatshepsut ===
 # scene: date
-# when: episodes luxor >= 1
+# when: count luxor_stories >= 1
 # hint: ルクソールの観光を一つ終えてから
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
@@ -402,7 +402,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 売り込み、上手ですね
 # speaker: eg_luxor_beard_seller
 上の女王さまには、かなわないよ。自分の売り込みを、壁いっぱいに彫らせた人だ
-{ cond("episode eg_luxor_main_karnak"):
+{ cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     # emotion: teasing
     ハーゼムさんなら、「着けたら、ルクソール一の王さまだ」って言いそう

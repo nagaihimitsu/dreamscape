@@ -24,10 +24,10 @@ import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 // the game's own actions, saved and restored at every step. The data is changed in memory for a test and restored.
 
 const TOWER = "mihon_clock_tower";
-const EPISODE = "smp_mihon_main_clock_tower";
+const EPISODE = "smp_mihon_main_clock_tower_battle";
 const QUIZ = "smp_mihon_main_clock_tower_battle";
 const DATE = "smp_mihon_date_tower_square";
-const FINALE = "smp_mihon_finale";
+const FINALE = "smp_mihon_finale_battle";
 const PAINTER = "smp_mihon_date_bench_painter";
 /** The city's epilogue: its scene that clears the city (the scenes of `# at: scene` around it are its moment's turns). */
 const EPILOGUE = cityEpilogueId("mihon")!;
@@ -516,15 +516,15 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     for (const minute of [20 * 60 + 47, 20 * 60 + 54]) expect(shownChoice(restAt(minute), "as_is"), String(minute)).toEqual({ show: "open" });
   });
 
-  it("reads a retry's shorter time at the place a then: move goes to, as the map does (its quiz scene played, the episode not done)", () => {
-    // In memory: the tower's quiz scene played, its episode not done yet (the map then gives it its retry time, 15 minutes).
+  it("reads a retry's shorter time at the place a then: move goes to, as the map does (its scene done, repeated always)", () => {
+    // In memory: the tower's scene repeated always (# repeat: always) and played (the map then gives it its retry time, 15 minutes).
     const played = afterTower();
-    const retry = at({ ...played, completedEpisodeIds: played.completedEpisodeIds.filter((id) => id !== EPISODE) }, MARKET, 20 * 60);
+    patch(scene(EPISODE), { repeat: "always" });
+    const retry = at(played, MARKET, 20 * 60);
     // 20:04 at the tower, 15 minutes (not 60), home by 20:24: its main part opens.
     expect(planThen(retry, { move: TOWER }, "x")).toMatchObject({ ok: true, plan: { eventId: EPISODE } });
-    // Not a retry: 60 minutes would end at 21:04: the visit opens without it.
-    expect(planThen({ ...played, completedEpisodeIds: [], doneSceneIds: played.doneSceneIds.filter((id) => id !== "smp_mihon_main_clock_tower_battle"),
-      travel: { ...retry.travel } }, { move: TOWER }, "x"))
+    // Not a retry (its scene not done): 60 minutes would end at 21:04: the visit opens without it.
+    expect(planThen({ ...played, doneSceneIds: played.doneSceneIds.filter((id) => id !== EPISODE), travel: { ...retry.travel } }, { move: TOWER }, "x"))
       .toMatchObject({ ok: true, plan: { eventId: null } });
   });
 

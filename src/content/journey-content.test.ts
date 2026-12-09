@@ -1,16 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, prepareContentFixture } from "./test-fixtures";
-import { validateJourney } from "../../scripts/journey-validation";
-import { journeySchema } from "./journey-schemas";
-import { tourismCatalogSchema } from "./tourism-schemas";
+import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
-import journeyData from "./generated/content/progression/journey.json";
 import cityData from "./generated/content/cities/milano.json";
-import tourismData from "./generated/content/tourism/catalog.json";
 
 let fixture: string;
 beforeEach(async () => {
@@ -21,154 +16,88 @@ afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });
 });
 
-type JourneyTestData = typeof journeyData;
-const copyJourney = (): JourneyTestData => structuredClone(journeyData);
-
-type Episode = JourneyTestData["episodes"][number];
-/** The first Milan episode, edited wherever its content layer keeps it. */
-const episodeId = "milano_duomo_episode";
-function changeEpisode(change: (episode: Episode) => void) {
-  return changeCatalogEntry(fixture, "progression/journey.json", "episodes", episodeId, change);
-}
-
-/** Route checks do not need to recompile every unrelated Ink file. */
-function checkJourney(change: (data: JourneyTestData) => void): void {
-  const data = copyJourney();
-  data.episodes = data.episodes.filter((episode) => episode.cityId === cityData.id);
-  change(data);
-  validateJourney(
-    journeySchema.parse(data),
-    cityData,
-    tourismCatalogSchema.parse(tourismData).landmarks,
-  );
+/**
+ * Write a scene's `# when:` lines (its map condition, docs/17 stage 3c-1) in the fixture's place file: `whens` in place of its own,
+ * or after them (`keep`). Its head's other tags stay.
+ */
+async function writeWhen(knot: string, whens: readonly string[], keep = false): Promise<void> {
+  const file = path.join(fixture, storySourceFile(knot));
+  const lines = (await readFile(file, "utf8")).split("\n");
+  const start = lines.indexOf(`=== ${knot} ===`);
+  if (start < 0) throw new Error(`No knot ${knot}`);
+  let end = start + 1;
+  while (end < lines.length && lines[end].startsWith("#")) end += 1;
+  const head = lines.slice(start + 1, end).filter((line) => keep || !line.startsWith("# when:"));
+  lines.splice(start + 1, end - start - 1, ...head, ...whens.map((when) => `# when: ${when}`));
+  await writeFile(file, lines.join("\n"));
 }
 
 describe("integrated journey content contract", () => {
-  it("connects four ordered landmarks and a separate city finale", async () => {
+  it("connects four landmarks' scenes, two specials and a finale scene that opens the epilogue", async () => {
     const result = await buildContent(fixture, false);
-    const stops = result.journey.episodes.filter(
-      (episode) => episode.cityId === cityData.id && episode.kind !== "city_finale",
-    );
-    // In the order the entries are written (docs/16 stage 4c-2): the play order is the map's.
-    expect(stops.map((episode) => episode.landmarkId).sort()).toEqual([
+    const sceneOf = (sceneId: string) => result.scenes.scenes.find((scene) => scene.id === sceneId)!;
+    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmark.sceneId);
+    expect(visited.filter((landmark) => !sceneOf(landmark.sceneId!).reasoning).map((landmark) => landmark.id).sort()).toEqual([
       "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    // Milan's specials: its landmarks of no episode, whose quiz scenes are map events (docs/17 stage 2c-2).
-    expect(result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && !stops.some((episode) => episode.landmarkId === landmark.id))
-      .map((landmark) => landmark.sceneId).sort()).toEqual(["milano_brera_c01", "milano_la_scala_b01"]);
-    const finale = result.journey.episodes.find(
-      (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
-    )!;
-    expect(finale.landmarkId).toBeNull();
-    // Its when names the four stops and the two specials.
-    expect(finale.requiredEpisodeIds).toEqual([]);
+    // Milan's specials: its landmarks whose scenes have a reasoning quiz (map scenes as every landmark's; docs/17 stages 2c-2, 3c-1).
+    expect(visited.filter((landmark) => sceneOf(landmark.sceneId!).reasoning).map((landmark) => landmark.sceneId).sort())
+      .toEqual(["milano_brera_c01", "milano_la_scala_b01"]);
+    // The finale is a map scene of no landmark: its # when: names the four stops and the two specials, and its # then: opens the
+    // city's epilogue (the scene that clears the city).
+    const finale = sceneOf("milano_city_boss_01");
+    expect(visited.some((landmark) => landmark.sceneId === finale.id)).toBe(false);
     expect(JSON.stringify(finale.when)).toContain("milano_brera_c01");
-    // The finale's scene opens the city's epilogue (the scene that clears the city) by its head's then:.
-    expect(result.scenes.scenes.find((scene) => scene.id === finale.sceneId)?.then).toEqual({ scene: "milano_epilogue" });
+    expect(finale.then).toEqual({ scene: "milano_epilogue" });
     const epilogues = result.scenes.scenes.filter((scene) => scene.done.clear);
     expect(result.epilogueScenarios).toBe(8 * epilogues.length);
   });
 
-  it("requires an episode of the city to start without prerequisites", () => {
-    expect(() => checkJourney((data) => {
-      data.episodes.forEach((episode, index) => {
-        delete episode.when;
-        episode.requiredEpisodeIds = [data.episodes[(index + 1) % data.episodes.length].id];
-      });
-    })).toThrow("Entry episode must begin the route without prerequisites");
+  it("stops stops that wait for each other (no way to clear the city)", async () => {
+    await writeWhen("milano_duomo_01", ["done milano_galleria_01"]);
+    await writeWhen("milano_galleria_01", ["done milano_duomo_01"]);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/^No way to clear city milano: /m);
   });
 
-  it("rejects duplicate episodes and two episodes of one landmark", () => {
-    expect(() => checkJourney((data) => {
-      data.episodes.push({ ...data.episodes[0] });
-    })).toThrow(
-      "Duplicate episode ID",
-    );
-    expect(() => checkJourney((data) => {
-      data.episodes.push({ ...data.episodes[0], id: "another_episode" });
-    })).toThrow(
-      "Duplicate episode landmark",
-    );
+  it("stops a landmark whose scene is not a map scene of its city", async () => {
+    await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "duomo_milano", (landmark: { sceneId?: string }) => {
+      landmark.sceneId = "missing";
+    });
+    await expect(buildContent(fixture, false)).rejects.toThrow("A landmark's scene: names a # scene without # at: of its city: duomo_milano names missing");
   });
 
-  it.each([
-    ["cityId", "Unknown journey city"],
-    ["landmarkId", "An episode's landmark needs its quiz scene (the landmark's scene:): milano_duomo_episode"],
-    ["sceneId", "a landmark's episode has its landmark's scene"],
-  ] as const)(
-    "rejects an unknown episode %s",
-    async (field, message) => {
-      await changeEpisode((episode) => {
-        episode[field] = "missing";
-      });
-      await expect(buildContent(fixture, false)).rejects.toThrow(message);
-    },
-  );
-
-  it("keeps city completion, mandatory discoveries and affection out of the journey integration contract", async () => {
-    await changeEpisode((episode) => {
-      (episode as { kind: string }).kind = "city_clear";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/kind[\s\S]*Invalid option/);
-    await changeEpisode((episode) => {
-      Object.assign(episode, { requiredDiscoveredClueIds: ["last_supper_light"] });
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/Unrecognized key: .*requiredDiscoveredClueIds/);
-    await changeEpisode((episode) => {
-      Object.assign(episode, { affectionDelta: 1 });
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/Unrecognized key: .*affectionDelta/);
-  });
-
-  it("keeps episode descriptions in editable data, warning when one has no Japanese (data-language)", async () => {
-    await changeEpisode((episode) => {
-      episode.clearDescriptionJa = "The city is complete.";
-    });
-    const warnings = (await buildContent(fixture, false)).warnings.filter((warning) => warning.kind === "data-language");
-    expect(warnings).toHaveLength(1);
-    expect(warnings[0].message).toMatch(/^日本語の欄に日本語がありません：.+ の episodes\[\d+\]\.clearDescriptionJa「The city is complete…」/u);
+  it("stops an episode block (docs/17 stage 3c-1): the title and map condition are the scene's head tags", async () => {
+    const file = path.join(fixture, storySourceFile("milano_duomo_01"));
+    const source = await readFile(file, "utf8");
+    await writeFile(file, source.replace("=== milano_duomo_01 ===", "::: episode milano_duomo_episode\ntitle: 話\n:::\n=== milano_duomo_01 ==="));
+    await expect(buildContent(fixture, false)).rejects.toThrow("話の欄（::: episode）はなくなりました（docs/17 段階3c-1）");
   });
 });
 
 describe("the main parts' shape and the progression check in the build (unified event design stage 2b)", () => {
-  const changeFinale = (change: (episode: Episode) => void) =>
-    changeCatalogEntry(fixture, "progression/journey.json", "episodes", "milano_finale", change);
-
   it("stops a city whose finale's when can never be met (check 9), and warns of one cleared only through the romance", async () => {
-    await changeFinale((episode) => {
-      episode.requiredEpisodeIds = [];
-      Object.assign(episode, { when: { episodesCompleted: { city: "milano", atLeast: 9 } } });
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city milano: the map condition of the finale milano_finale can never be met/);
-    // Each change starts from the repository's file (changeCatalogEntry), so it writes both fields again.
-    await changeFinale((episode) => Object.assign(episode, { requiredEpisodeIds: [], when: { couple: true } }));
+    await writeWhen("milano_city_boss_01", ["count milano_stories >= 99"]);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city milano: none of the scenes its clear comes from/);
+    // Each change starts from the repository's file (prepareContentFixture makes a new fixture for each test): here, written again.
+    await writeWhen("milano_city_boss_01", ["couple"]);
     const warnings = (await buildContent(fixture, false)).warnings.map((warning) => warning.kind);
     expect(warnings).toContain("romance-only-city");
   });
 
-  // The scene items the build passes to the check (sceneItemsOf; the item design §2.5 7): Delhi's Jama Masjid battle scene gives the
-  // carried attar (# on_done: item), Delhi's epilogue scene the carried wedding invitation, Agra's finale battle scene the petha.
-  // Each finale is in its city's files: one call each (each starts from the repository's file, changeCatalogEntry).
-  const changeGtFinales = async (whens: Record<string, (required: string[]) => unknown>) => {
-    for (const [cityId, when] of Object.entries(whens))
-      await changeCatalogEntry(fixture, "progression/journey.json", "episodes", `gt_${cityId}_finale`, (episode: Episode) => {
-        Object.assign(episode, { when: when(episode.requiredEpisodeIds), requiredEpisodeIds: [] });
-      });
-  };
-  const allOf = (required: string[], ...more: unknown[]) => ({ all: [...required.map((id) => ({ episodeCompleted: id })), ...more] });
-
-  it("reads the items the scenes give: a carried item an earlier city's main battle gives is held some day (no stop, no Debug-start warning)", async () => {
-    await changeGtFinales({ agra: (required) => allOf(required, { item: { id: "gt_delhi_rain_attar", is: "held" } }) });
+  // The scene items the build passes to the check (sceneItemsOf; the item design §2.5 7): Delhi's Jama Masjid scene gives the
+  // carried attar (# on_done: item), Delhi's epilogue scene the carried wedding invitation, Agra's finale scene the petha.
+  it("reads the items the scenes give: a carried item an earlier city's landmark scene gives is held some day (no stop, no Debug-start warning)", async () => {
+    await writeWhen("gt_agra_finale_battle", ["item gt_delhi_rain_attar held"], true);
     const warnings = (await buildContent(fixture, false)).warnings.map((warning) => warning.kind);
     expect(warnings).not.toContain("earlier-item-start");
   });
 
-  it("stops a finale that needs an item only its own battle, or an earlier city's epilogue that never comes, gives", async () => {
-    await changeGtFinales({ agra: (required) => allOf(required, { item: { id: "gt_agra_anwar_petha", is: "held" } }) });
+  it("stops a finale that needs an item only its own scene, or an earlier city's epilogue that never comes, gives", async () => {
+    await writeWhen("gt_agra_finale_battle", ["item gt_agra_anwar_petha held"], true);
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
-    await changeGtFinales({ agra: (required) => allOf(required, { item: { id: "gt_delhi_aman_wedding_invitation", is: "held" } }),
-      delhi: () => ({ episodesCompleted: { city: "delhi", atLeast: 99 } }) });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
+    await writeWhen("gt_agra_finale_battle", ["item gt_delhi_aman_wedding_invitation held"]);
+    await writeWhen("gt_delhi_finale_battle", ["count delhi_stories >= 99"]);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city (agra|delhi): /);
   });
 
   it("stops an encounter met while observing at a landmark without an observation", async () => {

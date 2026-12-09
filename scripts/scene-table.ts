@@ -268,7 +268,7 @@ export type InsertedSceneRule = { sceneId: string; priority?: SceneEntry["priori
 /** An inserted place scene as the build's checks read it (InsertedSceneSummary) and its head tags (InsertedSceneRule). */
 export function insertedSceneSummary(entry: SceneEntry,
   landmarksOf: (moment: SceneEntry["at"][number], cityId: string) => readonly string[] = (moment) => ("visit" in moment ? [moment.visit] : [])): { encounter: InsertedSceneSummary; rule: InsertedSceneRule } {
-  // The landmark it is drawn at: the first its moments visit (the game's sceneLandmarkId). A scene at no visit (a date, a finale,
+  // The landmark it is drawn at: the first its moments visit (the game's sceneLandmarkId). A scene at no visit (a date, a map scene,
   // the hotel, … stage 4) has none; a journey's scene (no city; docs/16 stage 4a-2) runs at the landmarks of every city of its journey: none.
   const cityId = entry.cityId;
   const landmarkId = cityId === undefined ? undefined : entry.at.flatMap((moment) => landmarksOf(moment, cityId))[0];
@@ -380,8 +380,11 @@ export type ThenLoopContext = {
   departs?: (cityId: string) => boolean;
   /** The city's hotel (「休む」 is a trip there). */
   hotel?: (cityId: string) => string | undefined;
-  /** The city whose finale is at the place, and whether it charges admission (its ticket counter opens then). */
-  finaleAt?: (placeId: string) => { cityId: string; admission: boolean } | undefined;
+  /**
+   * The map scenes at the place that are no landmark's (docs/17 stage 3c-1: a landmark's is its visit), and whether each charges
+   * admission (its ticket counter opens then).
+   */
+  mapScenesAt?: (placeId: string) => readonly { id: string; admission: boolean }[];
 };
 type Loop = { sure: boolean; stops: boolean; text: string };
 type Verdict = "yes" | "maybe" | "no";
@@ -493,7 +496,7 @@ function runsAtMoveTarget(scene: SceneEntry, moment: SceneAt, then: { move: stri
 /**
  * The then: loop a scene repeated always makes with its head (A12, 3.3 check 10), if any: a `then: move` to a place whose visit,
  * ticket counter or trip runs it again; a `then: move` from before a moment's main step the game needs (stage 4: the hotel's night,
- * also on the trip home of 「休む」, the city's finale, also at its place and its ticket counter, the departure), which
+ * also on the trip home of 「休む」, a map scene, also at its place and its ticket counter, the departure), which
  * drops that step each time the moment comes.
  */
 function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, placeLandmarks: (placeId: string) => readonly string[], context: ThenLoopContext): Loop | undefined {
@@ -518,10 +521,10 @@ function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { m
   const blocked = scene.at.flatMap((moment): { text: string; sure: boolean }[] => {
     if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
     if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];
-    const finale = "place" in moment ? (before ? context.finaleAt?.(moment.place)?.cityId : undefined)
-      : "ticket" in moment && context.finaleAt?.(moment.ticket)?.admission ? context.finaleAt(moment.ticket)!.cityId : undefined;
-    if (finale) return [{ text: `the finale of ${finale}`, sure: true }];
-    // Before a scene (docs/17 stage 2b; a city finale's, 2c-3a): the occasion ends at the move, so that scene never comes.
+    // Before a map scene (docs/17 stage 2b), at its place or its ticket counter: the occasion ends at the move, so that scene never comes.
+    const mapScenes = "place" in moment ? (before ? context.mapScenesAt?.(moment.place) ?? [] : [])
+      : "ticket" in moment ? (context.mapScenesAt?.(moment.ticket) ?? []).filter((item) => item.admission) : [];
+    if (mapScenes.length) return mapScenes.map((item) => ({ text: `the scene ${item.id}`, sure: true }));
     if ("scene" in moment) return before ? [{ text: `the scene ${moment.scene}`, sure: true }] : [];
     // The trip home of 「休む」 (to the hotel, or anywhere); a move to the hotel itself gets there (the night comes next time).
     if ("trip" in moment && then.move !== hotel && (!moment.to || moment.to === hotel)) {
@@ -562,17 +565,17 @@ export function thenLoopWarnings(scenes: readonly SceneEntry[], placeLandmarks: 
   });
 }
 
-/** What the warnings of the stage-4 moments read of the journey: the landmarks, dates and finale (its scene) at a place. */
+/** What the warnings of the stage-4 moments read of the journey: the landmarks, dates and map scenes at a place. */
 export type MomentPlaces = {
   landmarksAt: (placeId: string) => readonly string[];
   datesAt: (placeId: string) => readonly string[];
   /**
-   * The scene of the city finale whose map event is at the place (its episode's `scene:`; docs/17 stage 2c-3a): a place's scene
-   * runs at its moment, as a scene `# at: scene <it>` does.
+   * The map scenes at the place that are no landmark's (docs/17 stage 3c-1: a landmark's is its visit): a place's scene runs at
+   * their moments, as a scene `# at: scene <it>` does.
    */
-  finaleAt: (placeId: string) => string | undefined;
-  /** Whether a scene is a city finale's (`scene:` of its episode; docs/17 stage 2c-3a): it comes once. */
-  finaleScene?: (sceneId: string) => boolean;
+  scenesAt: (placeId: string) => readonly string[];
+  /** Whether a scene is a map scene played once (no `# repeat: always`; docs/17 stage 3c-1): once done, it never comes again. */
+  onceScene?: (sceneId: string) => boolean;
   /** Whether a scene clears its city (a city's epilogue, `# on_done: clear`; docs/17 stage 2c-3b): it comes once. */
   clearScene?: (sceneId: string) => boolean;
 };
@@ -582,18 +585,16 @@ export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "
  * The warnings of 2.5 and 2.6 at the moments other than a landmark's visit (stage 4; a visit's are condition-validation.ts's,
  * read through the scene's landmark): inserted scenes of different files that share a priority at one moment (they run in file
  * name order), a scene repeated always without `# until:` (it runs every time its moment comes), and 「また今度」 at moments that
- * come only once (the epilogue, an arrival, a departure, after the finale's scene). Warnings only.
+ * come only once (the epilogue, an arrival, a departure, after a map scene played once). Warnings only.
  */
 export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlaces): MomentWarning[] {
   const shown = (priority: SceneEntry["priority"]) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
   const hasVisit = (scene: SceneEntry) => scene.at.some((moment) => "visit" in moment || ("place" in moment && places.landmarksAt(moment.place).length > 0));
-  /** The moments an `at` names here (a visit's are read elsewhere; `place` names the dates and the finale's scene there). */
+  /** The moments an `at` names here (a visit's are read elsewhere; `place` names the dates and the map scenes there). */
   const keysOf = (scene: SceneEntry, moment: SceneAt): { key: string; from?: string; to?: string }[] => {
     if ("visit" in moment) return [];
-    if ("place" in moment) {
-      const finale = places.finaleAt(moment.place);
-      return [...places.datesAt(moment.place).map((id) => ({ key: `date ${id}` })), ...(finale ? [{ key: momentText({ scene: finale }) }] : [])];
-    }
+    if ("place" in moment)
+      return [...places.datesAt(moment.place).map((id) => ({ key: `date ${id}` })), ...places.scenesAt(moment.place).map((id) => ({ key: momentText({ scene: id }) }))];
     if ("hotel" in moment) return [{ key: `hotel ${scene.cityId}` }];
     if ("trip" in moment) return [{ key: `trip ${moment.trip} in ${scene.cityId}`, from: moment.from, to: moment.to }];
     return [{ key: momentText(moment) }];
@@ -622,12 +623,13 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
   const repeated = inserted.filter((scene) => scene.repeat === "always" && !closes(scene.when) && !hasVisit(scene) && !observed(scene) && stageFour(scene).length)
     .map((scene): MomentWarning => ({ kind: "repeat-without-until", message: `Repeated scene without until: ${scene.id} (# repeat: always) has no # until:, ` +
       `so it runs every time ${stageFour(scene).map(momentText).join(", ")} comes` }));
-  const afterFinale = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority > 0 : scene.priority === "after battle");
+  const afterMain = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority > 0 : scene.priority === "after battle");
+  const onceScenesAt = (placeId: string) => places.scenesAt(placeId).length > 0 && places.scenesAt(placeId).every((id) => !!places.onceScene?.(id));
   const once = (scene: SceneEntry, moment: SceneAt) => "arrive" in moment || "depart" in moment || "tour" in moment ||
     ("scene" in moment && !!places.clearScene?.(moment.scene)) ||
-    ((("scene" in moment && !!places.finaleScene?.(moment.scene)) ||
-      ("place" in moment && !places.landmarksAt(moment.place).length && !places.datesAt(moment.place).length && !!places.finaleAt(moment.place))) &&
-      afterFinale(scene));
+    ((("scene" in moment && !!places.onceScene?.(moment.scene)) ||
+      ("place" in moment && !places.landmarksAt(moment.place).length && !places.datesAt(moment.place).length && onceScenesAt(moment.place))) &&
+      afterMain(scene));
   const later = inserted.flatMap((scene): MomentWarning[] => {
     const option = scene.options.find((item) => item.later);
     return option && scene.at.length && scene.at.every((moment) => once(scene, moment))

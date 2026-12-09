@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_hawa_mahal
-kind: episode
-landmark: jaipur_hawa_mahal
-title: Me, Seen From the Window
-description: A woman who has sold vegetables under the window for forty years asks you to report the view from above.
-clear_title: The Day She Goes in on Her Own Feet
-clear_description: Seen from the window, she was the most alive person on the street. She turned down the kind offer, but said that someday she will climb up with her own money.
-:::
-
 // 観光案内。
 === gt_jaipur_hawa_mahal_guide ===
 # background: gt_bg_jaipur_hawa_mahal
@@ -67,6 +58,7 @@ She raised her camera. The edge of the frame caught the umbrella and the radish.
 === gt_jaipur_main_hawa_mahal_battle ===
 # scene
 # title: Me, Seen From the Window
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_gaura_radish
 # person: gt_jaipur_hawa_woman
 -> gt_jaipur_hawa_mahal_guide ->
@@ -328,21 +320,16 @@ A r-radish... What do I do with it at the hotel...
 Give it to the hotel kitchen. Tomorrow morning it'll come back on your plate.
 -> END
 
-::: episode gt_jaipur_finale
-kind: city_finale
-required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
-scene: gt_jaipur_finale_battle
-title: Out the Window
-description: On the last night of the trip, a groom's procession. At the gate of the bride's house, you answer questions as the groom's representative.
-clear_title: The Night We Danced in the Street
-clear_description: You answered in front of a crowd and danced in the middle of the street. The bride's grandmother, who had watched processions from her window for sixty years, came out into the street with her cane.
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 最後の踊りはミニゲーム「花婿の行列で踊る」（# minigame: baraat_dance）。結果で変わるのは結びの前の数行だけ。
 === gt_jaipur_finale_battle ===
 # scene
 # title: Out the Window
+# when: done gt_jaipur_main_amber_fort_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_jantar_mantar_battle
+# on_done: count jaipur_stories
 # then: gt_jaipur_epilogue
 # person: gt_kamla
 # background: gt_bg_jaipur_hawa_mahal

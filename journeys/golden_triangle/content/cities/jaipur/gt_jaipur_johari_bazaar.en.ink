@@ -38,7 +38,7 @@ description: The clink of a bangle she chose herself, asked for, and bought.
 === gt_jaipur_date_johari_bazaar ===
 # scene: date
 # title: Say What You Want
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -500
 # on_done: item gt_jaipur_lac_bangles
@@ -84,7 +84,7 @@ My husband and his brother make the bangles at small furnaces in the craftsmen's
     ...And Kamla had just told me to say what I want.
 }
 // 結婚式（フィナーレ）の後にも選べるので、式の前と後で分ける（2026-12-03）。
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: narrator
     When {heroine_name} said she had been to a wedding in this city, Nasreen's eyes lit up.
 - else:
@@ -107,7 +107,7 @@ N-no! I'm only a guest!
     # voice: gt_jaipur_date_johari_bazaar_005
     You, the “for now” person. You were about to say something just now, weren't you?
 }
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: gt_nasreen
     # voice: gt_jaipur_date_johari_bazaar_nasreen_019
     Even guests need bangles. In this city, when one wedding is over, the next one comes soon.

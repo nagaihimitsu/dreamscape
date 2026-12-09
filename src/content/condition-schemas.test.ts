@@ -5,8 +5,6 @@ import {
 
 /** One well-formed example of every leaf. */
 const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
-  episodeCompleted: { episodeCompleted: "a_episode" },
-  episodesCompleted: { episodesCompleted: { city: "a_city", atLeast: 1 } },
   cityCompleted: { cityCompleted: "a_city" },
   landmarkVisited: { landmarkVisited: "a_landmark" },
   sceneDone: { sceneDone: "an_encounter" },
@@ -48,7 +46,7 @@ describe("condition schema", () => {
     for (const status of ["obtained", "held", "gifted", "used", "left_behind"])
       expect(messages({ item: { id: "x", is: status } })).toEqual([]);
     const nested: Condition = { all: [
-      EXAMPLES.episodesCompleted,
+      EXAMPLES.count,
       { any: [EXAMPLES.cityCompleted, { not: EXAMPLES.datePlayed }] },
       { atLeast: { count: 2, of: [EXAMPLES.landmarkVisited, EXAMPLES.sceneDone, { all: [{ not: { not: EXAMPLES.time } }] }] } },
     ] };
@@ -63,7 +61,7 @@ describe("condition schema", () => {
   });
 
   it("refuses nodes without exactly one key, empty lists and out-of-range counts", () => {
-    for (const value of [{}, { episodeCompleted: "a", cityCompleted: "b" }, [], "x", null])
+    for (const value of [{}, { sceneDone: "a", cityCompleted: "b" }, [], "x", null])
       expect(messages(value)).toEqual(["A condition node has exactly one key"]);
     expect(messages({ all: [] })).toEqual(["A condition list must be a non-empty array"]);
     expect(messages({ any: EXAMPLES.time })).toEqual(["A condition list must be a non-empty array"]);
@@ -75,8 +73,8 @@ describe("condition schema", () => {
   });
 
   it("checks each leaf's value", () => {
-    expect(messages({ episodeCompleted: "Bad-Id" })).toHaveLength(1);
-    expect(messages({ episodesCompleted: { city: "a", atLeast: 0 } })).toHaveLength(1);
+    expect(messages({ sceneDone: "Bad-Id" })).toHaveLength(1);
+    expect(messages({ count: { name: "a", atLeast: -1 } })).toHaveLength(1);
     expect(messages({ item: { id: "x", is: "lost" } })).toHaveLength(1);
     expect(messages({ item: { id: "x", is: "gifted", encounter: "y" } })).toHaveLength(1);
     expect(messages({ time: "closed" })).toHaveLength(1);
@@ -107,7 +105,7 @@ describe("condition schema", () => {
 });
 
 describe("leaves of a condition", () => {
-  const a = EXAMPLES.episodeCompleted;
+  const a = EXAMPLES.sceneDone;
   const b = EXAMPLES.cityCompleted;
   const c = EXAMPLES.datePlayed;
 
@@ -127,7 +125,8 @@ describe("leaves of a condition", () => {
   });
 
   it("names what a leaf refers to", () => {
-    expect(leafReference(EXAMPLES.episodesCompleted)).toEqual({ kind: "city", id: "a_city" });
+    expect(leafReference(EXAMPLES.cityCompleted)).toEqual({ kind: "city", id: "a_city" });
+    expect(leafReference(EXAMPLES.count)).toEqual({ kind: "count", id: "a_count" });
     expect(leafReference(EXAMPLES.landmarkVisited)).toEqual({ kind: "landmark", id: "a_landmark" });
     expect(leafReference(EXAMPLES.item)).toEqual({ kind: "item", id: "an_item" });
     expect(leafReference(EXAMPLES.rides)).toEqual({ kind: "mode", id: "tram" });

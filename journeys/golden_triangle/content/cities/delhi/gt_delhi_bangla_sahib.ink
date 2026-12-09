@@ -37,7 +37,7 @@ description: 誰のお腹に入ったか分からない、地図の形のロー�
 === gt_delhi_date_bangla_sahib ===
 # scene: date
 # title: 世界地図のローティー
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # background: gt_bg_delhi_bangla_sahib
 # speaker: narrator

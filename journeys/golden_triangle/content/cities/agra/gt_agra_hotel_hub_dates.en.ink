@@ -29,7 +29,7 @@ effect_count: 1
 === gt_agra_date_confession ===
 # scene: date
 # title: What I Want to Say on the Roof
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
@@ -347,7 +347,7 @@ effect_count: 1
 === gt_agra_date_reassurance ===
 # scene: date
 # title: Until the Chai Gets Cold
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # when: not couple
 # when: time night
 # background: gt_bg_agra_hotel_rooftop_night

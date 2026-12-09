@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_qutb_minar
-kind: episode
-landmark: delhi_qutb_minar
-title: A Pillar You Can't Hug
-description: A father is about to step over the fence around the iron pillar at the Qutb Minar again.
-clear_title: A Story Instead of a Hug
-clear_description: The father took home to his daughter the story of an iron pillar that kept standing though it was carried from far away. He had stopped himself, but she scolded him anyway.
-:::
-
 // 観光案内。
 === gt_delhi_qutb_minar_guide ===
 # background: gt_bg_delhi_qutb_minar
@@ -73,6 +64,7 @@ Then she noticed a man in front of the fence, moving his hands as if measuring s
 === gt_delhi_main_qutb_minar_battle ===
 # scene
 # title: A Pillar You Can't Hug
+# on_done: count delhi_stories
 # person: gt_delhi_qutb_man
 -> gt_delhi_qutb_minar_guide ->
 # background: gt_bg_delhi_qutb_minar

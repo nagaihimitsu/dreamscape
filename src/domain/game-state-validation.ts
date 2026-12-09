@@ -1,4 +1,4 @@
-import { dates, effects, episodes, getCityContent, landmarks, scenes, storyState } from "../content";
+import { dates, effects, getCityContent, scenes, storyState } from "../content";
 import { taggedDateScene } from "./reservations";
 import { storyScene } from "./moments";
 import { validateStorySnapshot } from "../story/runtime";
@@ -46,14 +46,10 @@ export function validateTravelState(state: GameState): void {
     throw new Error("帰路の交通費を確保できていません。");
   if (travel.activeEvent) {
     const id = travel.activeEvent.eventId;
-    const episode = episodes.find((item) => item.id === id);
-    // An occasion (stage 3b) keeps the trip it opened for until it closes.
+    // An occasion (stage 3b) keeps the trip it opened for until it closes; a scene the map starts has the map event's ID.
     const sceneMatches = state.occasion ? state.occasion.eventId === id : (dates.some((item) => item.id === id)
       ? state.activeDate?.dateId === id
-      : episode
-        ? !!state.activeScene && state.activeScene.sceneId === (episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId)
-        // A special's map event is its landmark's quiz scene (docs/17 stage 2c-2).
-        : state.activeScene?.sceneId === id);
+      : state.activeScene?.sceneId === id);
     if (!sceneMatches) throw new Error("旅行の時間枠と進行中の場面が一致しません。");
   }
 }

@@ -17,7 +17,7 @@ title: 金色のせいにする
 description: プラダ財団の金色の建物を前に、自分で選んだ派手な服の話になる。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_last_supper_episode
+when: done milano_last_supper_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_fondazione_prada_date

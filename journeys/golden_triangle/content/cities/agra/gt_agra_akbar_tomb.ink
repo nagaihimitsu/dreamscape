@@ -41,7 +41,7 @@ description: ブラックバックの芝生と、見習いの猿との一騒動�
 === gt_agra_date_akbar_tomb ===
 # scene: date
 # title: 猿との取引
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # background: gt_bg_agra_akbar_tomb
 # speaker: narrator

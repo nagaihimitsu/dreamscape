@@ -6591,7 +6591,7 @@
     ],
     "events": [
       {
-        "id": "gt_jaipur_main_amber_fort",
+        "id": "gt_jaipur_main_amber_fort_battle",
         "cityId": "jaipur",
         "placeId": "jaipur_amber_fort",
         "category": "main",
@@ -6600,7 +6600,7 @@
         "admissionCost": 2000
       },
       {
-        "id": "gt_jaipur_main_hawa_mahal",
+        "id": "gt_jaipur_main_hawa_mahal_battle",
         "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "category": "main",
@@ -6609,7 +6609,7 @@
         "admissionCost": 1200
       },
       {
-        "id": "gt_jaipur_main_city_palace",
+        "id": "gt_jaipur_main_city_palace_battle",
         "cityId": "jaipur",
         "placeId": "jaipur_city_palace",
         "category": "main",
@@ -6618,7 +6618,7 @@
         "admissionCost": 2000
       },
       {
-        "id": "gt_jaipur_main_jantar_mantar",
+        "id": "gt_jaipur_main_jantar_mantar_battle",
         "cityId": "jaipur",
         "placeId": "jaipur_jantar_mantar",
         "category": "main",
@@ -6681,7 +6681,7 @@
         "admissionCost": 0
       },
       {
-        "id": "gt_jaipur_finale",
+        "id": "gt_jaipur_finale_battle",
         "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "category": "main",

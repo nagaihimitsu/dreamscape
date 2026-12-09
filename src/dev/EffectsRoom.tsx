@@ -4,7 +4,7 @@ import { audioLayersSchema, CORE_LAYER_ID } from "../content/audio-layers";
 import { soundCatalogSchema } from "../content/sounds";
 import { musicDataSchema } from "../content/music";
 import { ambienceDataSchema } from "../content/ambience";
-import { albumImages, cityContents, episodes, getCities, getCityContent, getCityStoryBackground, presentation } from "../content";
+import { albumImages, cityContents, getCities, getCityContent, getCityStoryBackground, presentation } from "../content";
 import { encounters } from "../content/encounters";
 import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { getTransportModes, type TransportMode } from "../content/transport";
@@ -36,6 +36,7 @@ import { rideRoute, type RideRoute } from "../features/journey/ride-map";
 import { sceneTimeTint } from "../features/journey/time-of-day";
 import type { GameState } from "../domain/game";
 import { heldItemIds } from "../domain/item-changes";
+import { storyScene } from "../domain/moments";
 import { cityStart } from "./scenario-builders";
 import { defaultDebugCityId } from "./debug-state";
 import {
@@ -467,7 +468,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
   const place = content?.travel.places.find((item) => item.id === game?.travel.currentPlaceId);
   const otherPlaceId = content?.travel.places.find((item) => item.id !== hotelPlaceId)?.id;
   const route = game ? rideRoute(game, hotelPlaceId, otherPlaceId) : undefined;
-  const firstEpisode = episodes.find((episode) => episode.cityId === cityId);
+  // The city's first 話 on its map (a titled scene the map starts; docs/17 stage 2b), for the stamp's sample.
+  const firstStory = content?.travel.events.find((event) => storyScene(event.id))?.id;
   const journeyId = getJourneyForCity(cityId)?.id;
   const albumImage = albumImages.find((image) => image.journeyId === journeyId) ?? albumImages[0];
   const tint = ROOM_TINTS.find((item) => item.id === tintId) ?? ROOM_TINTS[1];
@@ -666,8 +668,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
 
     <h3>画面の演出</h3>
     <div className="effects-room-chips">
-      <button type="button" className="effects-room-chip" disabled={!firstEpisode || !game} onClick={() => {
-        const card = firstEpisode && game ? chapterStampOf(game, firstEpisode.id) : null;
+      <button type="button" className="effects-room-chip" disabled={!firstStory || !game} onClick={() => {
+        const card = firstStory && game ? chapterStampOf(game, firstStory) : null;
         if (card) setStamp((last) => ({ key: (last?.key ?? 0) + 1, card }));
       }}>話の終わりの「完」の判</button>
       <button type="button" className="effects-room-chip" disabled={!albumImage || !hotelPlaceId} onClick={() => showPhoto(false)}>写真の札</button>

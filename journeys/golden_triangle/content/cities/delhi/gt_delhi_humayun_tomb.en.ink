@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_humayun_tomb
-kind: episode
-landmark: delhi_humayun_tomb
-title: The Third Friend
-description: At Humayun's Tomb, two college students who meet in secret ask you to act as a "friend."
-clear_title: The Day Nobody Met Anybody
-clear_description: After getting through the uncle's questions, you find the uncle has a rose on his chest too. They agreed that nobody met anybody today, and the three went off to the east and west gates.
-:::
-
 // 観光案内。
 === gt_delhi_humayun_tomb_guide ===
 # background: gt_bg_delhi_humayun_tomb
@@ -69,6 +60,7 @@ Saying that, she looked back at the third tree once more.
 === gt_delhi_main_humayun_tomb_battle ===
 # scene
 # title: The Third Friend
+# on_done: count delhi_stories
 # person: gt_suresh
 -> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb

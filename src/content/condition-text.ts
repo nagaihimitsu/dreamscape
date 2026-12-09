@@ -13,8 +13,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
  * | `started <scene>` (the scene on screen or seen; docs/17 stage 2c-3b, for the epilogue's `epilogue_started`) | `sceneStarted` |
  * | `visited <landmark>` | `landmarkVisited` |
- * | `episode <episode>` / `city <city>` | `episodeCompleted` / `cityCompleted` |
- * | `episodes <city> >= 1` | `episodesCompleted` |
+ * | `city <city>` | `cityCompleted` |
  * | `date <date>` | `datePlayed` |
  * | `time day` / `time night` | `time` |
  * | `day >= 2` / `day <= 3` | `cityDay` |
@@ -70,17 +69,17 @@ function leafOf(words: string[]): Condition {
     // The guide is a knot of its landmark's scene from docs/17 stage 3b: the scene's done covers it.
     case "guide": throw new Error("The condition guide <landmark> is gone: the guide is read in its landmark's scene now, so write done <scene> " +
       "(that scene's ID; docs/17 stage 3b)");
-    case "episode": return { episodeCompleted: one("episode <episode>") };
+    // The episodes are scenes from docs/17 stage 3c-1: a story is done as its scene is, and a city's stories are a count.
+    case "episode": throw new Error("The condition episode <episode> is gone: write done <scene> (the scene the map event starts; " +
+      "the map event's ID is the scene's ID now; docs/17 stage 3c-1)");
+    case "episodes": throw new Error("The condition episodes <city> >= N is gone: write count <name> >= N, and # on_done: count <name> " +
+      "in the head of each scene it counts (the stories of a city: count <city>_stories; docs/17 stage 3c-1)");
     case "city": return { cityCompleted: one("city <city>") };
     case "date": return { datePlayed: one("date <date>") };
     case "rented": return { rented: one("rented <mode>") };
     case "time": {
       const period = one("time day|night");
       return period === "day" || period === "night" ? { time: period } : fail("time day|night");
-    }
-    case "episodes": {
-      const range = compared("episodes <city> >= N", 1);
-      return "atLeast" in range ? { episodesCompleted: { city: rest[0], atLeast: range.atLeast } } : fail("episodes <city> >= N");
     }
     case "rides": {
       const range = compared("rides <mode> >= N", 1);
@@ -147,7 +146,7 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 
 const NAMED: Record<string, string> = {
   sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited",
-  episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date",
+  cityCompleted: "city", datePlayed: "date",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",
 };
@@ -177,7 +176,6 @@ export function conditionText(condition: Condition): string | undefined {
     if (key in RANGES) return `${RANGES[key]} ${range(object)}`;
     switch (key) {
       case "item": return `item ${String(object.id)} ${String(object.is)}`;
-      case "episodesCompleted": return `episodes ${String(object.city)} >= ${String(object.atLeast)}`;
       case "rides": return `rides ${String(object.mode)} >= ${String(object.atLeast)}`;
       case "relationship": return `rel ${String(object.axis)} ${range(object)}`;
       case "tourOffer": return `tour ${String(object.tour)} by ${String(object.offer)}`;

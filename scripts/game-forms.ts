@@ -11,7 +11,6 @@ import { albumImageSchema } from "../src/content/album-images";
 import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { localWordsCatalogSchema } from "../src/content/local-words";
-import { journeySchema } from "../src/content/journey-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
@@ -24,7 +23,6 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
  */
 export const GAME_CHECKED_CATALOGS = {
   "learning/local-words.json": localWordsCatalogSchema,
-  "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
   "tourism/catalog.json": tourismCatalogSchema,
   "shop/catalog.json": shopCatalogSchema,

@@ -48,8 +48,7 @@ export type TourCheckContent = {
    * scene can be played there yet), whose tours may name events still to be written (`pending_content`).
    */
   cities: readonly { id: string; journeyId?: string; travel: TravelCatalog; hotelPlaceId: string; prototype?: boolean }[];
-  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null }[];
-  /** The landmarks: one of no episode whose quiz scene (`sceneId`) is a map event is a special (B, C; docs/17 stage 2c-2). */
+  /** The landmarks with their scenes (`sceneId`): a landmark's scene is the map event of its visit (docs/17 stage 3c-1). */
   landmarks: readonly { id: string; sceneId?: string }[];
   /** Journeys published (`status: "available"`; the sample journey aside): their tours keep no placeholder. */
   publishedJourneyIds: ReadonlySet<string>;
@@ -127,11 +126,10 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       if (event.placeId !== place) fail(`行程 ${step.id} の出来事 ${event.id} は、ツアーがいる地点 ${place} ではなく ${event.placeId} の出来事です（Event step away from the tour's place）`);
       if (!isTourOnlyPlace(placeOf(event.placeId)))
         fail(`行程 ${step.id} の出来事 ${event.id} はツアー専用の地点（"access": "tour"）の出来事ではありません（Tour event at a normal place）`);
-      const episode = content.episodes.find((item) => item.id === event.id);
-      const special = content.landmarks.some((landmark) => landmark.sceneId === event.id);
+      const visit = content.landmarks.some((landmark) => landmark.sceneId === event.id);
       // An event still to be written opens nothing; in a prototype city no tour can run yet (as its map events wait), so it waits too.
-      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || (episode ? episode.kind !== "episode" : !special))
-        fail(`行程 ${step.id} の出来事 ${event.id} は、観光地のエピソードか特殊戦にしてください（都市フィナーレ・デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
+      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || !visit)
+        fail(`行程 ${step.id} の出来事 ${event.id} は、観光地の場面（観光地の scene: が指す場面）にしてください（観光地のない場面・デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
       const end = minute + event.activityMinutes;
       timed.push({ index, from: place, to: place, start: minute, end, event });
       if (end > LAST_EVENT_END) fail(`行程 ${step.id} は ${clock(end)} に終わります。地図の出来事は22:00までに終わる必要があります（Tour event ends after 22:00）`);
@@ -202,7 +200,7 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
  * its landmark's quiz scene) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
  * runs. Both only warn: the game refuses the then: and goes on.
  */
-export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "episodes" | "landmarks" | "scenes">): ContentWarning[] {
+export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "landmarks" | "scenes">): ContentWarning[] {
   const warnings: ContentWarning[] = [];
   const hasThen = (scene: TourCheckContent["scenes"][number]) => !!scene.then || scene.options.some((option) => !!option.then);
   const tourCities = new Set(content.tours.map((item) => item.tour.cityId));
@@ -215,8 +213,7 @@ export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tour
     for (const step of tour.steps) {
       if (step.kind !== "event") continue;
       const event = travel?.events.find((item) => item.id === step.eventId);
-      const episode = content.episodes.find((item) => item.id === step.eventId);
-      const landmark = content.landmarks.find((item) => episode ? item.id === episode.landmarkId : item.sceneId === step.eventId);
+      const landmark = content.landmarks.find((item) => item.sceneId === step.eventId);
       const landmarkId = landmark?.id;
       const atVisit = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (scene.id === landmark?.sceneId ||
         scene.at.some((moment) => ("visit" in moment && (moment.visit === landmarkId || moment.visit === "any")) || ("place" in moment && moment.place === event?.placeId)));

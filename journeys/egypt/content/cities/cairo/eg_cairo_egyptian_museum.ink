@@ -137,7 +137,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 === eg_cairo_special_b_egyptian_museum ===
 # scene
 # title: 呪いの最終章
-# when: episodes cairo >= 2
+# when: count cairo_stories >= 2
 # person: eg_edmund
 # observe: cairo_egyptian_museum
 -> eg_cairo_egyptian_museum_guide ->
@@ -301,7 +301,7 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
     # speaker: narrator
     エドマンドは手帳を開いてボールペンを構え、それから、何も書かずに下ろした。
 }
-{ cond("episode eg_cairo_main_saqqara"):
+{ cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     本物の呪いの文なら、サッカラで聞きました。もっと古い、役人さんたちのお墓に。墓を守る神官に向けて書いてあるって
     # speaker: eg_edmund
@@ -470,7 +470,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 最後の章は、墓の番をする人の話にする
 # speaker: eg_edmund
 サソリに刺されて休んだ三千年前の職人と、それを教えてくれた谷の墓の番と、この庭のイドリースだ
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,question
     谷の墓の番って……ハサンさん、ですか

@@ -61,15 +61,6 @@ title: 資料：腕と顔が、別々の相手へ
 description: 美術館の解説では、マタイは腕をキリストのほうへ伸ばしながら、顔は隣の使徒たちへ向けている。いま聞いた言葉に気づかせようとする姿だと読まれている。作者が書き残した意図ではなく、館の解釈。
 :::
 
-::: episode milano_last_supper_episode
-kind: episode
-landmark: last_supper
-title: 五本の指で話す人
-description: 旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。
-clear_title: 最後の晩餐編 クリア
-clear_description: 三秒のままの録音をしまい、旧食堂を出る。
-:::
-
 // 観光案内。
 === last_supper_guide ===
 # background: milano_refectory
@@ -91,6 +82,7 @@ clear_description: 三秒のままの録音をしまい、旧食堂を出る。
 === milano_last_supper_01 ===
 # scene
 # title: 五本の指で話す人
+# on_done: count milano_stories
 # person: milano_ida
 # observe: last_supper
 -> last_supper_guide ->

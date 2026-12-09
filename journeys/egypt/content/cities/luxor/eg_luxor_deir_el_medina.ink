@@ -124,7 +124,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 === eg_luxor_special_b_deir_el_medina ===
 # scene
 # title: 一礼で終わる劇
-# when: episode eg_luxor_main_valley_of_kings
+# when: done eg_luxor_main_valley_of_kings_battle
 # person: eg_rasha
 # person: eg_khaled
 -> eg_luxor_deir_el_medina_guide ->
@@ -418,7 +418,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 稽古が、また始まった。真ん中で太い声が一度だけ谷間に高く響き、最後に、全員が地面に座りこんだ。誰も、頭を下げなかった。
 # speaker: narrator
 立ち上がった{heroine_name}の服の裾に、乾いた土がついていた。彼女はそれを払わずに、少しのあいだ眺めていた。
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # emotion: smile
     ラシードさんに、教えてあげたいな。お墓を掘った手の人たち、座り込みまでしてたって

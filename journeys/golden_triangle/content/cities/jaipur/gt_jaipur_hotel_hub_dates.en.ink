@@ -29,7 +29,7 @@ effect_count: 1
 === gt_jaipur_date_confession ===
 # scene: date
 # title: What I Want to Say on the Roof
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
@@ -367,7 +367,7 @@ effect_count: 1
 === gt_jaipur_date_reassurance ===
 # scene: date
 # title: Until the Chai Gets Cold
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # until: date gt_agra_date_reassurance
@@ -506,7 +506,7 @@ On the roof I said I didn't want to blame the night. The band, the lights. That'
     # voice: gt_jaipur_date_answer_003
     I promised my answer would come from me. So today, it comes from me.
 }
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_jaipur_date_answer_004
@@ -621,7 +621,7 @@ effect_count: 1
 === gt_jaipur_date_her_confession ===
 # scene: date
 # title: Let Me Say It First
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: time night
 # when: condition gt_jaipur_her_turn
 # background: gt_bg_jaipur_hotel_rooftop_night

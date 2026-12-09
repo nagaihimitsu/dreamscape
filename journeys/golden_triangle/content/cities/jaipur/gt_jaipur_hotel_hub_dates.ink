@@ -29,7 +29,7 @@ effect_count: 1
 === gt_jaipur_date_confession ===
 # scene: date
 # title: 屋上の、言いたいこと
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
@@ -367,7 +367,7 @@ effect_count: 1
 === gt_jaipur_date_reassurance ===
 # scene: date
 # title: チャイが冷めるまで
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # until: date gt_agra_date_reassurance
@@ -506,7 +506,7 @@ description: ハワー・マハルの前で、昼の光の下で聞いた、彼�
     # voice: gt_jaipur_date_answer_003
     答えは、わたしから言うって約束したもんね。だから、今日はわたしから
 }
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_jaipur_date_answer_004
@@ -621,7 +621,7 @@ effect_count: 1
 === gt_jaipur_date_her_confession ===
 # scene: date
 # title: 先に、言わせて
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # when: time night
 # when: condition gt_jaipur_her_turn
 # background: gt_bg_jaipur_hotel_rooftop_night

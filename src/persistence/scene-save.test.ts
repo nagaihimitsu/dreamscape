@@ -42,7 +42,7 @@ describe("encounter save protection", () => {
 });
 
 describe("Debug's 場面の確認 of a scene the cleared city has played (openDebugScene)", () => {
-  it("opens it from the city's start with episodes finished, and shows those settings", () => {
+  it("opens it from the city's start with its stories played, and shows those settings", () => {
     // The castle's pick talk comes after its landmark's quiz scene, which Debug's cleared city plays (docs/17 stage 2c-2).
     const chosen: DebugSettings = { ...initial, id: "castello_pick" };
     expect(() => createDebugState(chosen)).toThrow();

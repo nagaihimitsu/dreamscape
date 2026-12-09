@@ -39,7 +39,7 @@ description: 百八段あるという階段の底で上げた、質問みたい�
 === gt_delhi_date_agrasen_baoli ===
 # scene: date
 # title: 本物の悲鳴
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # background: gt_bg_delhi_agrasen_baoli
 # speaker: narrator

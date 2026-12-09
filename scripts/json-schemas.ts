@@ -6,7 +6,6 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { journeySchema } from "../src/content/journey-schemas";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
@@ -67,7 +66,6 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
   "presentation/music.json": { titleJa: "BGM とその出典・流す場面", schema: musicCatalogSchema },
   "presentation/own-artwork.json": { titleJa: "Dreamscape のために作った絵", schema: ownArtworkCatalogSchema },
   "presentation/sounds.json": { titleJa: "効果音とその出典", schema: soundCatalogSchema },
-  "progression/journey.json": { titleJa: "本筋の回・特殊戦・報酬", schema: journeySchema },
   "progression/story.json": { titleJa: "物語の状態（フラグ・人物・名前つきの条件）", schema: storyStateCatalogSchema },
   "romance/balance.json": { titleJa: "恋愛の釣り合い", schema: content.balanceSchema },
   "romance/date_catalog.json": { titleJa: "デートのカタログ", schema: content.dateCatalogSchema },

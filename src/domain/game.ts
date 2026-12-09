@@ -123,7 +123,6 @@ export function createGame(
     endingReached: false,
     discoveredClueIds: [],
     visitedLandmarkIds: [],
-    completedEpisodeIds: [],
     completedCityIds: [],
   };
 }

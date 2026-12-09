@@ -37,7 +37,7 @@ description: A roti shaped like a map, and no one knows whose stomach it went in
 === gt_delhi_date_bangla_sahib ===
 # scene: date
 # title: The Roti Shaped Like a World Map
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # background: gt_bg_delhi_bangla_sahib
 # speaker: narrator

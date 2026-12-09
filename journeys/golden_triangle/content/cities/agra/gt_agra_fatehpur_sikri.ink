@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_fatehpur_sikri
-kind: episode
-landmark: agra_fatehpur_sikri
-title: 橋の上の家
-description: 大門の碑文を読んで崩れ落ちた建設業者に、人生の決断を迫られる。
-clear_title: 決めてくれなかった人
-clear_description: 代わりに決めなかったことに、お礼を言われた。四時のミキサー車は予定どおり。二階の奥に、本を読む部屋が増える。
-:::
-
 // 観光案内。
 === gt_agra_fatehpur_sikri_guide ===
 # background: gt_bg_agra_fatehpur_sikri
@@ -70,6 +61,7 @@ clear_description: 代わりに決めなかったことに、お礼を言われ�
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene
 # title: 橋の上の家
+# on_done: count agra_stories
 # person: gt_agra_fatehpur_man
 -> gt_agra_fatehpur_sikri_guide ->
 # background: gt_bg_agra_fatehpur_sikri
