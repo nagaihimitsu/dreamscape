@@ -54,7 +54,8 @@ describe("travel encounters (a place file's scene)", () => {
     expect(chooseScene(chosen, 0, offered.revision)).toBe(chosen);
     const ended = untilEnd(restored(chosen));
     const done = restored(finishScene(ended, ended.revision));
-    expect(done.activeScene).toBeNull();
+    // Met while observing (# at: observe), it goes back to the Galleria's scene at its observation (docs/17 stage 3a).
+    expect(done.activeScene).toMatchObject({ sceneId: "milano_galleria_01", call: "observe" });
     expect(done.seenSceneIds).toContain(WISH);
     expect(done.doneSceneIds).toContain(WISH);
     expect(finishScene(done, ended.revision)).toBe(done);
@@ -87,9 +88,9 @@ describe("travel encounters (a place file's scene)", () => {
     const original = list[index];
     try {
       list[index] = { ...original, cityId: "roma" };
-      // A changed scene is not applied to the saved run.
+      // A changed scene is not applied to the saved run. (Milan's play-through met the wish already: its seen record refuses it first.)
       expect(advanceScene(reloaded, reloaded.revision)).toBe(reloaded);
-      expect(() => validateSceneState(reloaded)).toThrow("場面の保存状態が一致しません。");
+      expect(() => validateSceneState(reloaded)).toThrow("場面を見た記録が一致しません。");
       // Nor one whose knots or data changed (its fingerprint).
       list[index] = { ...original, fingerprint: "changed" };
       expect(advanceScene(reloaded, reloaded.revision)).toBe(reloaded);

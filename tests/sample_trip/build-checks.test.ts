@@ -146,9 +146,11 @@ describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
   });
 });
 
-describe("a question's reveal on its quiz scene's landmark photo (reveal:, 2026-11-11; docs/17 stage 2c-2)", () => {
-  /** The clock tower's place file, with the landmark's quiz scene's and the finale's scene's quiz blocks. */
+describe("a question's reveal on its scene's observation photo (reveal:, 2026-11-11; docs/17 stages 2c-2, 3c-2)", () => {
+  /** The clock tower's place file, with the landmark's scene's and the finale's scene's quiz blocks. */
   const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
+  /** The coach stop's file: its quiz scene runs at the epilogue (no # observe:, no map event). */
+  const COACH = "cities/mihon/smp_mihon_coach_stop.ink";
   /** The question's quiz block with this `reveal:` line first (an existing one replaced). */
   const withReveal = (questionId: string, reveal: string) => (text: string) => {
     const open = `::: quiz ${questionId}\n`;
@@ -158,9 +160,14 @@ describe("a question's reveal on its quiz scene's landmark photo (reveal:, 2026-
     return `${text.slice(0, start)}reveal: ${reveal}\n${body}${text.slice(end)}`;
   };
 
-  it("stops one on a city finale's question without its photo (the finale's scene is no landmark's) and one outside the photo, naming the file", () => {
-    expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_finale_q1", "0.1 0.1 0.2 0.2") })))
-      .toThrow(/場面のクイズの写真の種明かしは、範囲（reveal:）と写真（reveal_photo:）を一緒に書きます：.*smp_mihon_clock_tower\.ink のクイズの欄（場面 smp_mihon_finale_battle） の問い smp_mihon_finale_q1/u);
+  it("draws a map scene's reveal on its place's observation photo, and stops one of a scene with no photo or outside the photo, naming the file", () => {
+    // The finale has no # observe:: its map event's place's observation (the clock tower's) pictures it.
+    const finale = validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_finale_q1", "0.1 0.1 0.2 0.2") }));
+    const towerPhoto = finale.tourism.landmarks.find((landmark) => landmark.id === "mihon_clock_tower")!.imageAssetId;
+    expect(finale.scenes.scenes.find((scene) => scene.id === "smp_mihon_finale_battle")!.quiz![0])
+      .toMatchObject({ id: "smp_mihon_finale_q1", revealImageAssetId: towerPhoto });
+    expect(() => validateContent(sampleWith({ [COACH]: withReveal("smp_mihon_coach_b_q1", "0.1 0.1 0.2 0.2") })))
+      .toThrow(/場面のクイズの写真の種明かしは、範囲（reveal:）と写真（reveal_photo:）を一緒に書きます：.*smp_mihon_coach_stop\.ink のクイズの欄（場面 smp_mihon_special_b_coach） の問い smp_mihon_coach_b_q1/u);
     expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_clock_tower_q3", "0.5 0.5 0.6 0.2") })))
       .toThrow(/smp_mihon_clock_tower\.ink のクイズの欄（場面 smp_mihon_main_clock_tower_battle）[\s\S]*写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています/u);
   });

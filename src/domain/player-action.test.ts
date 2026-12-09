@@ -21,14 +21,20 @@ import { DAY_END, NIGHT_START } from "./travel";
 const roll = () => 0;
 const kinds = (actions: PlayerAction[]) => actions.map((action) => action.kind);
 const apply = (state: GameState, action: PlayerAction) => applyPlayerAction(state, playerActionChange(action, roll));
-/** Play the open scene on (next, or the right answer) until `done` holds. */
+/**
+ * Play the open scene on (next, the right answer, the observation's 「進む」 and the scenes met there, or the first choice: a
+ * landmark's scene reads its guide and opens its observation before its quiz, docs/17 stage 3b) until `done` holds.
+ */
 function until(initial: GameState, done: (state: GameState) => boolean): GameState {
   let state = initial;
   for (let step = 0; !done(state); step++) {
     expect(step, "the scene did not get there").toBeLessThan(200);
     const active = state.activeScene!;
     const right = active.call === "question" ? activeSceneEntry(active).quiz![active.answers?.length ?? 0].correctOptionId : null;
-    const action = listPlayerActions(state).find((item) => item.kind === "scene_next" || (item.kind === "scene_answer" && item.optionId === right));
+    const offered = listPlayerActions(state);
+    const action = offered.find((item) => item.kind === "scene_next" || item.kind === "scene_finish" || item.kind === "observation_next" ||
+      (item.kind === "scene_answer" && item.optionId === right)) ??
+      offered.find((item) => item.kind === "scene_choose");
     expect(action, `nothing moves the scene ${active.sceneId} on`).toBeDefined();
     state = apply(state, action!);
   }

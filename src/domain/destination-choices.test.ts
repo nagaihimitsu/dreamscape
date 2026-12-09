@@ -3,7 +3,8 @@
 // travel and rest actions the exploration tests walk (listPlayerActions).
 import { describe, expect, it } from "vitest";
 import { journeys } from "../content/journeys";
-import { cityMidway, completedCity, newJourney } from "../dev/scenario-builders";
+import { getCityContent } from "../content";
+import { atPlace, cityMidway, completedCity, newJourney } from "../dev/scenario-builders";
 import type { GameState } from "./game";
 import { listPlayerActions } from "./player-action";
 import { getDestinationChoices, getTravelDestinations, getTravelSleepChoices } from "./travel-destinations";
@@ -53,9 +54,9 @@ describe("destination choices", () => {
     expect(getDestinationChoices(start, "no_such_place")).toBeNull();
   });
 
-  // The Debug-free states the E2E travel-select spec uses (they must keep existing).
-  it("Milan cleared has a place with two one-route events and one where an unavailable event sits beside a two-mode event", () => {
-    const state = completedCity("milano");
+  // Milan cleared, at its hotel (the builders open the city's last map scene without travelling to it; docs/17 stage 3c-1).
+  it("Milan cleared has, from the hotel, a place with two one-route events and one where an unavailable event sits beside a two-mode event", () => {
+    const state = atPlace(completedCity("milano"), getCityContent("milano").travelSettings.hotelPlaceId);
     checkState(state);
     const roastery = getDestinationChoices(state, "p_roastery")!;
     expect(roastery.events.length).toBe(2);

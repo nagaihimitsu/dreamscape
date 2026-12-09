@@ -360,14 +360,20 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(restore(moved)).toEqual(moved);
   });
 
-  it("counts a main part's first # on_done: money while it runs (it is paid before a then: of it runs)", () => {
+  it("counts a map scene's # on_done: money while it runs (it is paid before a then: of it runs)", () => {
     const quiz = scene(QUIZ);
-    patch(quiz, { done: { ...quiz.done, money: -5 } });
-    const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeScene?.sceneId === QUIZ, ["ask"]);
+    patch(quiz, { done: { ...quiz.done, money: -5 },
+      options: quiz.options.map((option) => (option.id === "ask_keeper" ? { ...option, then: { move: TOWER } } : option)) });
+    const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeScene?.sceneId === QUIZ &&
+      state.activeScene.frame.choices.some((choice) => choice.optionId === "ask_keeper"), ["ask"]);
     expect(reading.occasion?.at).toBe("main:scene");
-    expect(runningMainPayment(reading)).toEqual({ money: 5 });
-    const read = playUntil(reading, (state) => state.doneSceneIds.includes(QUIZ));
-    expect(runningMainPayment({ ...read, occasion: read.occasion && { ...read.occasion, at: "main:scene" } })).toEqual({ money: 0 });
+    // The scene keeps its own payment back (docs/17 stage 3c-2: a map scene is a scene), not the occasion's running part again.
+    expect(runningMainPayment(reading)).toEqual({ money: 0 });
+    const fare = reading.travel.returnReserve;
+    const shown = (budget: number) => sceneChoiceDisplay({ ...reading, travelBudget: budget },
+      reading.activeScene!.frame.choices.find((choice) => choice.optionId === "ask_keeper")!.index);
+    expect(shown(fare + 5)).toEqual({ show: "open" });
+    expect(shown(fare + 4)).toEqual({ show: "grey", reason: "移動・入場や帰りのための旅行予算が足りません。" });
   });
 
   /** How a choice of the open encounter (by its option ID) shows. */

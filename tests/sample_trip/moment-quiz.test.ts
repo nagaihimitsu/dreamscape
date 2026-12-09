@@ -26,6 +26,11 @@ const QUIZ = "smp_mihon_special_b_coach";
 /** The city's epilogue: the scene whose `# on_done: clear` clears it (the coach stop's `# at: scene` names it). */
 const EPILOGUE = cityEpilogueId("mihon")!;
 const BELL = "smp_obs_mihon_coach_bell";
+/**
+ * The epilogue's next turn after the quiz (priority -1): Lili's see-off, whose # when: (the bookmark stall done) holds in the
+ * builders' states (the stall is a scene at the clock tower's place, played on the way there; docs/17 stage 3c-2).
+ */
+const SEEOFF = "smp_mihon_lili_seeoff";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 
 class MemoryStorage implements StorageLike {
@@ -75,8 +80,8 @@ function cleared(clue: boolean): GameState {
  */
 const toEpilogue = (state: GameState) => restore(advanceOccasion({ ...state, revision: state.revision + 1, occasion: {
   kind: "scene", cityId: state.currentCityId, sceneId: EPILOGUE, eventId: null, parts: ["scene"], ran: [], at: null, started: [] } }, () => 0));
-/** The moment played on until the quiz scene has ended and the epilogue itself is open. */
-const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => current.activeScene?.sceneId === EPILOGUE);
+/** The moment played on until the quiz scene has ended and the moment's next scene (Lili's see-off) is open. */
+const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => current.activeScene?.sceneId === SEEOFF);
 
 describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => {
   it("is a # scene with its person, its quiz and its reasoning quiz, at its moment", () => {
@@ -93,13 +98,13 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     expect(heard.occasion).toMatchObject({ kind: "scene", cityId: "mihon", sceneId: EPILOGUE, at: QUIZ, started: [QUIZ] });
     expect(heard.activeScene?.sceneId).toBe(QUIZ);
     expect(screenFor(heard)).toBe("scene");
-    // Without the clue, its # when: is false as its turn comes: the moment goes on without it (to the epilogue itself here; the
-    // bookmark's and Lili's scenes wait for their own conditions).
+    // Without the clue, its # when: is false as its turn comes: the moment goes on without it (to Lili's see-off here; the
+    // bookmark's scene waits for its own condition).
     const unheard = cleared(false);
     expect(momentStepAvailability(unheard, QUIZ).available).toBe(false);
     const passed = toEpilogue(unheard);
-    expect(passed.activeScene?.sceneId).toBe(EPILOGUE);
-    expect(passed.occasion).toMatchObject({ kind: "scene", at: "main:scene", started: [] });
+    expect(passed.activeScene?.sceneId).toBe(SEEOFF);
+    expect(passed.occasion).toMatchObject({ kind: "scene", at: SEEOFF, started: [SEEOFF] });
     expect(passed.doneSceneIds).not.toContain(QUIZ);
   });
 
@@ -114,9 +119,9 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
       expect(at.occasion).toMatchObject({ kind: "scene", at: QUIZ, started: [QUIZ] });
       reload(at);
     }
-    // After it: the moment's next step (the epilogue itself here), as saved.
+    // After it: the moment's next step (Lili's see-off here), as saved.
     const after = pastQuiz(started);
-    expect(after.occasion).toMatchObject({ kind: "scene", at: "main:scene", started: [QUIZ] });
+    expect(after.occasion).toMatchObject({ kind: "scene", at: SEEOFF, started: [QUIZ, SEEOFF] });
     expect(after.doneSceneIds).toContain(QUIZ);
     reload(after);
   });
@@ -136,8 +141,8 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     const played = restore({ ...before, seenSceneIds: [...before.seenSceneIds, QUIZ], doneSceneIds: after.doneSceneIds, travelBudget: after.travelBudget });
     expect(momentStepAvailability(played, QUIZ).available).toBe(false);
     const passed = toEpilogue(played);
-    expect(passed.activeScene?.sceneId).toBe(EPILOGUE);
-    expect(passed.occasion).toMatchObject({ at: "main:scene", started: [] });
+    expect(passed.activeScene?.sceneId).toBe(SEEOFF);
+    expect(passed.occasion).toMatchObject({ at: SEEOFF, started: [SEEOFF] });
   });
 });
 

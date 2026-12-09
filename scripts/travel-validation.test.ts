@@ -100,11 +100,10 @@ describe("Milan travel data references", () => {
     expect(() => validate(travel, "missing")).toThrow(/Unknown travel hotel/);
   });
 
-  it("rejects a date or main event at a different catalogued landmark", () => {
+  // A map scene's place is the travel data's own (docs/17 stage 3c-2: an observation names no scene), so only a date is checked.
+  it("rejects a date at a different catalogued landmark", () => {
     const dateEvents = travel.events.map((event) => event.id === "milano_brera_date_01" ? { ...event, placeId: "p_scala" } : event);
     expect(() => validate({ ...travel, events: dateEvents })).toThrow(/Travel date place mismatch/);
-    const mainEvents = travel.events.map((event) => event.id === "milano_castello_01" ? { ...event, placeId: "p_scala" } : event);
-    expect(() => validate({ ...travel, events: mainEvents })).toThrow(/Travel landmark place mismatch/);
   });
   it("keeps a tour-only place out of the map's routes (tour stage 2a): only its same-place walk, and never the hotel", () => {
     const [first, second] = travel.places;

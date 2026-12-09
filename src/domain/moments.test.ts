@@ -101,8 +101,8 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     const before = existing.then;
     existing.then = then;
     undo.push(() => { existing.then = before; });
-    const debug = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ...relationshipAt.accepted, roll: "positive" });
-    let state = restore({ ...debug, occasion: null, activeScene: null });
+    // Debug's free time at the Duomo after Milan's clear (a map event opens its scene, docs/17 stage 3c-2: no running scene to strip).
+    let state = restore(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", ...relationshipAt.accepted, roll: "positive" }));
     // The confession needs three dates done (romance/progression.json).
     for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) {
       state = startDate(state, dateId, () => 0);
@@ -228,9 +228,11 @@ describe("the ticket counter and a trip narrowed by its places (2.3)", () => {
     const counter = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_ticket");
     expect(counter.travel.currentPlaceId).toBe(event.placeId);
     expect(counter.occasion?.ran).toEqual(["move"]);
-    const visit = playUntil(counter, (state) => !state.activeScene);
+    // Then the map scene (docs/17 stage 3c-2: the map event opens its scene's moment).
+    const visit = playUntil(counter, (state) => state.activeScene?.sceneId === event.id);
+    expect(visit.occasion).toMatchObject({ kind: "scene", sceneId: event.id, at: "main:scene" });
     expect(visit.occasion?.ran).toContain("ticket");
-    expect(visit.seenSceneIds).toContain(event.id);
+    expect(playUntil(visit, (state) => !state.occasion).seenSceneIds).toContain(event.id);
   });
 });
 

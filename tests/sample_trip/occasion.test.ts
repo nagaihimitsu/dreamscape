@@ -137,7 +137,8 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   it("lists the visit's steps with their state and reasons", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     const table = occasionCandidates(trip);
-    expect(table.title).toContain("見本の時計塔");
+    // The map scene's occasion by the scene's ID (docs/17 stage 3c-1: the map event has the scene's ID).
+    expect(table.title).toBe(`場面：${EPISODE}`);
     expect(table.rows.find((row) => row.name.includes("しおり") || row.position === "-1")).toMatchObject({ status: "実行中" });
     expect(table.rows.find((row) => row.position === "+1")?.reason).toBeTruthy();
   });
@@ -174,8 +175,8 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
         message = (error as Error).message;
       }
       expect(message).toBe("場面 smp_mihon_clock_gears はこの時点で始まりませんでした。偽の部品：品物「青いピック」を持っている。" +
-        "ミラノの品物 blue_pick を持っていることが要ります（Debug は前の都市を本筋（到着・クイズ・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ。観光の案内は読む）に沿って遊んでから始まるので、" +
-        "デート・差し込み・観光の案内・道中交流でしかもらえない品物や、選択肢で渡した・使った記録はないことがあります。prep= は同じ都市の場面だけを流します）。");
+        "ミラノの品物 blue_pick を持っていることが要ります（Debug は前の都市を本筋（到着・クイズ（観光地の場面。案内と観察を含む）・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ）に沿って遊んでから始まるので、" +
+        "デート・差し込み・道中交流でしかもらえない品物や、選択肢で渡した・使った記録はないことがあります。prep= は同じ都市の場面だけを流します）。");
       expect(message).not.toMatch(/品物をくれる場面|duomo_string/u);
     } finally {
       if (before === undefined) delete rule.when; else rule.when = before;

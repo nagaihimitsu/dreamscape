@@ -76,7 +76,8 @@ describe("optional tourism and discoveries", () => {
     expect(lines.length).toBeGreaterThan(1);
     expect(lines.join("\n")).toMatch(/[ぁ-んァ-ヶ一-龠]/);
     expect(openObservationLandmark(state)).toBe(landmarkId());
-    expect(state.seenSceneIds).toEqual([sceneId()]);
+    // Seen only once it ends (`started` holds while it runs; docs/17 stage 2c-3b).
+    expect(state.seenSceneIds).toEqual([]);
     expect(romance(state)).toEqual(romance(before));
     expect(reload(state)).toEqual(state);
     // A scene runs once at a time.
@@ -89,7 +90,8 @@ describe("optional tourism and discoveries", () => {
     expect(state).not.toBe(before);
     expect(openObservationLandmark(state)).toBeUndefined();
     expect(state.discoveredClueIds).toEqual([]);
-    expect(state.seenSceneIds).toEqual([sceneId()]);
+    expect(state.activeScene?.sceneId).toBe(sceneId());
+    expect(state.seenSceneIds).toEqual([]);
     expect(romance(state)).toEqual(romance(before));
     expect(proceedFromObservation(state, before.revision)).toBe(state);
     expect(reload(state)).toEqual(state);

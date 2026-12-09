@@ -62,11 +62,12 @@ describe("integrated journey content contract", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/^No way to clear city milano: /m);
   });
 
-  it("stops a landmark whose scene is not a map scene of its city", async () => {
-    await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "duomo_milano", (landmark: { sceneId?: string }) => {
-      landmark.sceneId = "missing";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow("A landmark's scene: names a # scene without # at: of its city: duomo_milano names missing");
+  it("stops a scene's # observe: that names no observation (docs/17 stage 3c-2: an observation names no scene; its scene opens it)", async () => {
+    for (const file of [storySourceFile("milano_duomo_01"), storySourceFile("milano_duomo_01").replace(/\.ink$/u, ".en.ink")]) {
+      const source = await readFile(path.join(fixture, file), "utf8");
+      await writeFile(path.join(fixture, file), source.replace("# observe: duomo_milano", "# observe: missing"));
+    }
+    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown observation in # observe: missing (");
   });
 
   it("stops an episode block (docs/17 stage 3c-1): the title and map condition are the scene's head tags", async () => {
@@ -103,11 +104,15 @@ describe("the main parts' shape and the progression check in the build (unified 
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city (agra|delhi): /);
   });
 
-  it("stops an encounter met while observing at a landmark without an observation", async () => {
-    await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "brera_case", (landmark: { observation?: boolean }) => {
-      landmark.observation = false;
-    });
+  // An observation no scene opens (docs/17 stage 3c-2; before, a landmark with observation: false) is never observed: its scenes never run.
+  it("warns of an encounter met while observing at an observation no scene opens", async () => {
     // The Brera student is a knot of Brera's place file, met from the observation (# at: observe brera_case; docs/17 stage 3a).
-    await expect(buildContent(fixture, false)).rejects.toThrow("# at: observe brera_case needs a landmark with an observation (brera_sitter; A2): brera_case has observation: false");
+    const brera = storySourceFile("brera_sitter");
+    for (const file of [brera, brera.replace(/\.ink$/u, ".en.ink")]) {
+      const source = await readFile(path.join(fixture, file), "utf8");
+      await writeFile(path.join(fixture, file), source.replace("# observe: brera_case\n", "").replace("-> observe ->\n", ""));
+    }
+    const warnings = (await buildContent(fixture, false)).warnings.map((warning) => warning.message);
+    expect(warnings).toContainEqual(expect.stringContaining("brera_sitter: # at: observe brera_case never runs (no scene opens the observation brera_case"));
   });
 });

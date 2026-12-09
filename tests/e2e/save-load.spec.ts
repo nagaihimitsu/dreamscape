@@ -6,6 +6,9 @@ import { allStorage, expect, generated, journeyCatalog, learningKey, ops, placeG
 
 // Lane 1 (docs/10): saving and resuming are only ever checked through the real flow.
 
+/** The journey besides Milan the tests use (the E2E play only the sample journey and Milan, user decision 2026-12-09). */
+const OTHER = "sample_trip";
+
 // AGENTS.md 「同一バージョン内の保存・再開を守る」「セーブ再開で二重消費しない」; docs/07 acceptance 2, 5, 6.
 test("autosaved progress, a battle question and the text speed are restored after a reload", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(120_000);
@@ -338,8 +341,8 @@ test("セーブ・ロード saves into the slot chosen and loads another slot's 
 });
 
 test("a quick double tap on 「切り替える」 does not read on the other journey's saved story scene", { tag: tier.gate }, async ({ page }) => {
-  const other = journeyCatalog().journeys.find((journey) => journey.id !== "milano" && journey.status === "available");
-  expect(other, "an available journey besides Milan").toBeDefined();
+  const other = journeyCatalog().journeys.find((journey) => journey.id === OTHER && journey.status === "available");
+  expect(other, "the sample journey, available").toBeDefined();
   await page.clock.install();
   await ops.startJourney(page);
   // State shortcut (lane 2 in docs/10): the other journey's save holds a landmark's visit at its first line.
@@ -400,7 +403,7 @@ test("a quick double tap on 「もう一度試す」 does not read on the saved 
   // State shortcut (lane 2 in docs/10): Milan's save holds its first landmark's visit at the first line.
   const placed = await placeGuideSave(page, "milano");
   await page.reload();
-  // The title opens the first journey in a new browser (the Indian one since #367): Milan's is chosen.
+  // The title opens the first journey in a new browser (not Milan's): Milan's is chosen.
   await ops.chooseJourney(page, "milano");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   const second = await context.newPage();
@@ -562,8 +565,8 @@ test("a save from a newer version is reported as such, and deleting it removes o
   const newer = JSON.stringify({ schemaVersion: 999, revision: 1 });
   const others = {
     [`${saveKey()}.backup.1`]: "an earlier backup",
-    [saveKey("golden_triangle")]: "another journey's save",
-    [learningKey("golden_triangle")]: "another journey's notes",
+    [saveKey(OTHER)]: "another journey's save",
+    [learningKey(OTHER)]: "another journey's notes",
   };
   await page.goto("/");
   await page.evaluate((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); },
@@ -605,9 +608,9 @@ test("a save from a newer version is reported as such, and deleting it removes o
 // tab (its Web Lock) refuses the removal, and afterwards exactly the chosen keys are gone.
 test("old saved data is listed with its keys, removed only after confirmation and never while its journey is open in another tab", { tag: tier.gate }, async ({ page, context }) => {
   await ops.startJourney(page);
-  const indiaName = journeyCatalog().journeys.find((journey) => journey.id === "golden_triangle")!.nameJa;
+  const otherName = journeyCatalog().journeys.find((journey) => journey.id === OTHER)!.nameJa;
   const old = {
-    [saveKey("golden_triangle")]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
+    [saveKey(OTHER)]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
     [`${saveKey()}.backup.1762500000000`]: "{damaged-save",
     "dreamscape.save.v1": JSON.stringify({ schemaVersion: 9, revision: 30 }),
     "dreamscape.learning.v1": JSON.stringify({ schemaVersion: 1, records: {} }),
@@ -615,42 +618,42 @@ test("old saved data is listed with its keys, removed only after confirmation an
   await page.evaluate((items) => {
     for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value);
     localStorage.setItem("another-app.on-this-origin", "kept");
-  }, { ...old, [learningKey("golden_triangle")]: JSON.stringify({ schemaVersion: 1, records: {} }), [DEBUG_MODE_KEY]: "on" });
+  }, { ...old, [learningKey(OTHER)]: JSON.stringify({ schemaVersion: 1, records: {} }), [DEBUG_MODE_KEY]: "on" });
   const seeded = await allStorage(page);
-  expect(seeded[LAST_JOURNEY_KEY]).not.toBe("golden_triangle");
+  expect(seeded[LAST_JOURNEY_KEY]).not.toBe(OTHER);
 
-  // Another tab opens the Indian journey (its title reports the old save and holds the journey's lock).
+  // Another tab opens the sample journey (its title reports the old save and holds the journey's lock).
   const other = await context.newPage();
   await other.goto("/");
   await expect(other.getByRole("alert")).toContainText("別のタブで開いています");
-  await ops.chooseJourney(other, "golden_triangle");
+  await ops.chooseJourney(other, OTHER);
   await expect(other.getByRole("alert")).toContainText("保存データの形式はバージョン13です");
   // Back to this tab (the other keeps the journey's lock): a tab in the background answers each read of its storage slowly.
   await page.bringToFront();
   // Choosing it remembers the journey on this device (a preference, never listed for removal); the
   // other tab writes nothing else (the old save it reports stays as it was).
-  await expect.poll(async () => (await allStorage(page))[LAST_JOURNEY_KEY]).toBe("golden_triangle");
+  await expect.poll(async () => (await allStorage(page))[LAST_JOURNEY_KEY]).toBe(OTHER);
   const before = await allStorage(page);
   // (With it, the journeys this device opened, the most recent first: a preference of the same kind.)
-  expect(JSON.parse(before[RECENT_JOURNEYS_KEY])[0]).toBe("golden_triangle");
-  expect(before).toEqual({ ...seeded, [LAST_JOURNEY_KEY]: "golden_triangle", [RECENT_JOURNEYS_KEY]: before[RECENT_JOURNEYS_KEY] });
+  expect(JSON.parse(before[RECENT_JOURNEYS_KEY])[0]).toBe(OTHER);
+  expect(before).toEqual({ ...seeded, [LAST_JOURNEY_KEY]: OTHER, [RECENT_JOURNEYS_KEY]: before[RECENT_JOURNEYS_KEY] });
 
   const cleanup = await ops.openOldDataCleanup(page);
   for (const key of Object.keys(old)) await expect(cleanup.getByText(key, { exact: true })).toBeVisible();
   // The save in use, every journey's English notes, the settings, the remembered journey, the Debug-mode switch and other apps' keys are not listed.
-  for (const key of [saveKey(), learningKey(), learningKey("golden_triangle"), presentationKey, LAST_JOURNEY_KEY, RECENT_JOURNEYS_KEY, DEBUG_MODE_KEY, "another-app.on-this-origin"])
+  for (const key of [saveKey(), learningKey(), learningKey(OTHER), presentationKey, LAST_JOURNEY_KEY, RECENT_JOURNEYS_KEY, DEBUG_MODE_KEY, "another-app.on-this-origin"])
     await expect(cleanup.getByText(key, { exact: true })).toHaveCount(0);
 
   // 「消去せず戻る」 changes nothing.
-  const confirm = await ops.chooseOldData(page, cleanup, [new RegExp(`${indiaName}のセーブ（旧版）`), /ミラノ編のバックアップ/]);
-  await expect(confirm.getByText(saveKey("golden_triangle"), { exact: true })).toBeVisible();
+  const confirm = await ops.chooseOldData(page, cleanup, [new RegExp(`${otherName}のセーブ（旧版）`), /ミラノ編のバックアップ/]);
+  await expect(confirm.getByText(saveKey(OTHER), { exact: true })).toBeVisible();
   await confirm.getByRole("button", { name: "消去せず戻る" }).click();
   expect(await allStorage(page)).toEqual(before);
 
   // While the other tab has the journey open, nothing is removed.
   await cleanup.getByRole("button", { name: "選んだデータを消去する" }).click();
   await confirm.getByRole("button", { name: "消去する", exact: true }).click();
-  await expect(cleanup.getByRole("alert")).toHaveText(`${indiaName}を別のタブで開いているため、何も消去しませんでした。そのタブを閉じてからやり直してください。`);
+  await expect(cleanup.getByRole("alert")).toHaveText(`${otherName}を別のタブで開いているため、何も消去しませんでした。そのタブを閉じてからやり直してください。`);
   expect(await allStorage(page)).toEqual(before);
 
   // Once it is closed, exactly the chosen keys go; the game in this tab carries on.
@@ -659,12 +662,12 @@ test("old saved data is listed with its keys, removed only after confirmation an
   await confirm.getByRole("button", { name: "消去する", exact: true }).click();
   await expect(cleanup.getByRole("status")).toHaveText("消去しました（キー2個）。");
   const after = await allStorage(page);
-  const { [saveKey("golden_triangle")]: _removedSave, [`${saveKey()}.backup.1762500000000`]: _removedBackup, ...kept } = before;
+  const { [saveKey(OTHER)]: _removedSave, [`${saveKey()}.backup.1762500000000`]: _removedBackup, ...kept } = before;
   expect(after).toEqual(kept);
   await ops.closeDialog(cleanup);
-  // The reload opens the journey last chosen on this device (the other tab's Indian journey).
+  // The reload opens the journey last chosen on this device (the other tab's sample journey).
   await page.reload();
-  await expect(page.getByLabel("旅行編")).toHaveValue("golden_triangle");
+  await expect(page.getByLabel("旅行編")).toHaveValue(OTHER);
 });
 
 // The same cleanup for the data of the time before journeys had their own slots (no lock: no version that wrote these
@@ -687,7 +690,7 @@ test("Milan's data from before the journeys' own slots is listed and removed, an
   expect(await allStorage(page)).toEqual(left);
 });
 
-// The cleanup opened from a journey other than the default one (here the Indian journey) treats that
+// The cleanup opened from a journey other than the default one (here the sample journey) treats that
 // journey as the one open in this tab (GameApp passes its own ID): its backups go without a lock (this
 // tab holds it) and its own slot is never listed, while Milan's old save is another journey's.
 // AGENTS.md 「明示確認」「誤タップ防止」: a quick second tap that reaches 「消去する」 (here tapped on purpose
@@ -697,30 +700,30 @@ test("Milan's data from before the journeys' own slots is listed and removed, an
 // 「消去せず戻る」: the next test.)
 test("from another journey, the cleanup lists that journey's own old data, and a double tap cannot pass its confirmation", { tag: tier.gate }, async ({ page }) => {
   await page.clock.install();
-  // The Indian journey opens on its arrival talk; 設定 is already there.
+  // The sample journey opens on its map; 設定 is already there.
   await page.goto("/");
-  await ops.beginJourney(page, "golden_triangle");
-  await expect.poll(async () => (await allStorage(page))[saveKey("golden_triangle")]).toBeDefined();
+  await ops.beginJourney(page, OTHER);
+  await expect.poll(async () => (await allStorage(page))[saveKey(OTHER)]).toBeDefined();
   // The version the game writes now (its own new save): never a fixed number, which each new version of the save breaks.
-  const version = (JSON.parse((await allStorage(page))[saveKey("golden_triangle")]) as { schemaVersion: number }).schemaVersion;
+  const version = (JSON.parse((await allStorage(page))[saveKey(OTHER)]) as { schemaVersion: number }).schemaVersion;
   const name = (journeyId: string) => journeyCatalog().journeys.find((journey) => journey.id === journeyId)!.nameJa;
-  const backup = `${saveKey("golden_triangle")}.backup.1762500000000`;
+  const backup = `${saveKey(OTHER)}.backup.1762500000000`;
   const old = { [backup]: "{damaged-save", [saveKey()]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }) };
   await page.evaluate((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); }, old);
   // The game keeps writing its own save and the lines read (the arrival's opening finishes on a timer); they
   // are never listed and are compared apart: the save must stay, everything else exactly as expected.
   const besidesGame = async () => {
-    const { [saveKey("golden_triangle")]: game, [readLinesKey("golden_triangle")]: _read, ...rest } = await allStorage(page);
+    const { [saveKey(OTHER)]: game, [readLinesKey(OTHER)]: _read, ...rest } = await allStorage(page);
     expect(game).toContain(`"schemaVersion":${version}`);
     return rest;
   };
   const before = await besidesGame();
 
   const cleanup = await ops.openOldDataCleanup(page);
-  await expect(cleanup.getByRole("checkbox", { name: new RegExp(`^${name("golden_triangle")}のバックアップ（1件）`) })).toBeVisible();
+  await expect(cleanup.getByRole("checkbox", { name: new RegExp(`^${name(OTHER)}のバックアップ（1件）`) })).toBeVisible();
   await expect(cleanup.getByRole("checkbox", { name: new RegExp(`^${name("milano")}のセーブ（旧版）`) })).toBeVisible();
   for (const key of Object.keys(old)) await expect(cleanup.getByText(key, { exact: true })).toBeVisible();
-  await expect(cleanup.getByText(saveKey("golden_triangle"), { exact: true })).toHaveCount(0);
+  await expect(cleanup.getByText(saveKey(OTHER), { exact: true })).toHaveCount(0);
 
   // The double tap: nothing goes, the confirmation stays until 消去せず戻る or a deliberate press.
   await cleanup.getByRole("checkbox", { name: /のバックアップ（1件）/ }).check();
@@ -778,7 +781,7 @@ for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await page.clock.install();
     await ops.startJourney(page);
     await page.evaluate((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); }, {
-      [saveKey("golden_triangle")]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
+      [saveKey(OTHER)]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
       [`${saveKey()}.backup.1762500000000`]: "{damaged-save",
       "dreamscape.learning.v1": JSON.stringify({ schemaVersion: 1, records: {} }),
     });
@@ -814,7 +817,7 @@ for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await ops.startJourney(page);
     const backup = `${saveKey()}.backup.1762500000000`;
     await page.evaluate((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); }, {
-      [saveKey("golden_triangle")]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
+      [saveKey(OTHER)]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }),
       [backup]: "{damaged-save",
       "dreamscape.learning.v1": JSON.stringify({ schemaVersion: 1, records: {} }),
     });

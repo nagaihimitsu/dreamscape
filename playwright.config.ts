@@ -45,7 +45,8 @@ export const shared = {
   reporter: ci ? [["github"], ["html", { open: "never" }], ["list"]] : "list",
 } satisfies Parameters<typeof defineConfig>[0];
 
-// Development server tier (docs/10「E2Eの段」): `npm run test:e2e` runs it on one server.
+// Development server tier (docs/10「E2Eの段」): `npm run test:e2e` runs it on one server, with the sample journey (the E2E
+// play only the sample journey and Milan, user decision 2026-12-09).
 export default defineConfig({
   ...shared,
   use: {
@@ -57,10 +58,11 @@ export default defineConfig({
     { name: "gate", grep: /@gate/, use: phone },
   ],
   webServer: {
-    command: "npm run dev -- --port 4173",
+    command: "npm run dev:sample -- --port 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !ci,
-    // `predev` builds the content first (about half a minute on a slow runner).
+    // `dev:sample` builds the content with the sample journey first (about half a minute on a slow runner); run
+    // `npm run content:build` afterwards to leave it out again.
     timeout: 180_000,
   },
 });

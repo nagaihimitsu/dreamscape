@@ -867,6 +867,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // An observation's moment (docs/17 stage 3a): the observation exists (a scene's `-> observe ->` opens it).
     if ("observe" in moment && !tourism.landmarks.some((item) => item.id === moment.observe))
       throw new Error(`Unknown observation in # at: observe ${moment.observe} (${scene.id}; write its ::: observation block)`);
+    // ... and a scene opens it (`# observe:`; docs/17 stage 3c-2: an observation no scene opens only gathers clues): else never.
+    if ("observe" in moment && !openedObservations.has(moment.observe))
+      sceneWarn(`${scene.id}: # at: observe ${moment.observe} never runs (no scene opens the observation ${moment.observe} with # observe: and -> observe ->)`);
   }
   // A scene's observation (`# observe:`, `-> observe ->`; docs/17 stage 3a): an observation that exists.
   for (const scene of placeEntries) if (scene.observe !== undefined && !tourism.landmarks.some((item) => item.id === scene.observe))

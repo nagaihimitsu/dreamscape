@@ -233,7 +233,8 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     // Given only by old's epilogue (a scene that clears old; docs/17 stage 2c-3b), which old (no scene leads to it) never reaches; by a
     // map scene of old that never shows (docs/17 stage 3c-1).
     expect(progressionErrors(carried(held, { sceneItems: [scene("old_epilogue", "old", ["memo"], {})], clearSceneIds: ["old_epilogue"] }))).toHaveLength(1);
-    const neverShown = town().mapScenes.concat({ id: "sc_never", cityId: "old", when: never });
+    // (The finale keeps its # when: (memo held): the map scenes given here replace town's.)
+    const neverShown = town({ when: held }).mapScenes.concat({ id: "sc_never", cityId: "old", when: never });
     expect(progressionErrors(carried(held, { sceneItems: [scene("sc_never", "old", ["memo"], {})], mapScenes: neverShown }))).toHaveLength(1);
   });
 
@@ -248,7 +249,9 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     // An inserted scene: around a map scene the city reaches, at the hotel; around the city's own finale or epilogue scene
     // (# at: scene; docs/17 stages 2c-3a, 2c-3b), or at its departure: never in time.
     expect(keyFrom({ at: [{ scene: "sc_a" }] })).toEqual([]);
-    expect(keyFrom({ at: [{ scene: "sc_without_event" }] })).toHaveLength(1);
+    // Around a map scene that never shows (docs/17 stage 3c-2; before, a visit to a landmark without a map event): never.
+    expect(progressionErrors(withWhen(town({ when: keyHeld }, { encounters: [], sceneItems: [scene("giver", "town", ["key"], { at: [{ scene: "sp_c" }] })],
+      clearSceneIds: ["epilogue"] }), "sp_c", never))).toHaveLength(1);
     expect(keyFrom({ at: [{ hotel: "hotel" }] })).toEqual([]);
     for (const moment of [{ scene: "fin" }, { scene: "epilogue" }, { depart: "town" }] as Record<string, string>[])
       expect(keyFrom({ at: [moment] })[0], JSON.stringify(moment)).toMatch(/^No way to clear city town: /);

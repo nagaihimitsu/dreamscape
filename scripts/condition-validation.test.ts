@@ -167,20 +167,6 @@ describe("condition build warnings", () => {
   const warn = (extra: Partial<ConditionContent>, rules: Parameters<typeof conditionWarnings>[1] = []) =>
     conditionWarnings({ ...content, ...extra }, rules);
 
-  it("warns about an observation-only encounter that needs its own landmark's scene done (the Milan case)", () => {
-    // (The observation's scenes are `# at: observe` from docs/17 stage 3a; the guide is in the landmark's scene from stage 3b.)
-    const own = warn({}, [{ sceneId: "alpha_meeting", priority: -1, when: { sceneDone: "alpha_tower_scene" } }]);
-    expect(own.map((warning) => warning.kind)).toEqual(["never-offered"]);
-    expect(own[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only before the main part of alpha_tower's visit, but its entry rule's when needs done alpha_tower_scene/);
-    // After the visit's main part (a positive priority) it can be met.
-    expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
-    // Another landmark's progress, or the own one only as one alternative or negated, can be met.
-    const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta" }] };
-    expect(warn(twoCityEncounter, [{ sceneId: "beta_meeting", when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { any: [{ sceneDone: "alpha_tower_scene" }, { time: "night" }] } }])).toEqual([]);
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { not: { sceneDone: "alpha_tower_scene" } } }])).toEqual([]);
-  });
-
   it("warns about a required part of a later city, but not of an earlier one", () => {
     const dates = [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ sceneDone: "alpha_tower_scene" }, { sceneDone: "beta_gate_scene" }] } },
       { id: "beta_date", chapterId: "beta", when: { cityCompleted: "alpha" } }];

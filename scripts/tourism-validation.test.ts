@@ -44,8 +44,7 @@ describe("clue links to quiz questions", () => {
 // More than one photo to observe at a landmark (2026-11-30): observationImageAssetIds, and the photo a clue is on.
 describe("observation photos", () => {
   const assets = [{ id: "a_photo" }, { id: "a_hall" }, { id: "a_obelisk" }] as TourismCatalog["assets"];
-  const tower = (more?: string[], observation?: boolean) =>
-    ({ ...landmark("a_tower", []), ...(more ? { observationImageAssetIds: more } : {}), ...(observation === undefined ? {} : { observation }) }) as LandmarkDefinition;
+  const tower = (more?: string[]) => ({ ...landmark("a_tower", []), ...(more ? { observationImageAssetIds: more } : {}) }) as LandmarkDefinition;
 
   it("shows the landmark's photo first, then the further ones in order; a clue is on its own photo, else the landmark's", () => {
     expect(observationPhotoIds(tower())).toEqual(["a_photo"]);
@@ -54,12 +53,12 @@ describe("observation photos", () => {
     expect(clueImageAssetId({ imageAssetId: "a_hall" }, tower())).toBe("a_hall");
   });
 
-  it("stops an unknown photo, the landmark's own photo again, and photos at a landmark without an observation", () => {
+  // (Every observation block is an observation now: `observation: false` is gone, docs/17 stage 3c-2.)
+  it("stops an unknown photo and the observation's own photo again", () => {
     expect(observationPhotoProblem(tower(), { assets })).toBeUndefined();
     expect(observationPhotoProblem(tower(["a_hall", "a_obelisk"]), { assets })).toBeUndefined();
     expect(observationPhotoProblem(tower(["a_hall", "a_gate"]), { assets })).toMatch(/Unknown observation photo: a_tower\/a_gate/u);
-    expect(observationPhotoProblem(tower(["a_photo"]), { assets })).toMatch(/The landmark's own photo again/u);
-    expect(observationPhotoProblem(tower(["a_hall"], false), { assets })).toMatch(/No observation photos without an observation: a_tower/u);
+    expect(observationPhotoProblem(tower(["a_photo"]), { assets })).toMatch(/The observation's own photo again/u);
   });
 
   it("stops a clue on a photo the landmark's observation does not show", () => {

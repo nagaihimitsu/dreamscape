@@ -4,6 +4,7 @@ import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { readPlaceFile } from "./place-files";
 import { placeScenes, momentWarnings, thenLoopErrors, thenLoopWarnings } from "./scene-table";
 import { walkScene } from "./scene-walk";
+import type { Condition } from "../src/content/condition-schemas";
 import type { SceneEntry } from "../src/content/scene-schemas";
 
 // The build's walk of a tagged scene (3.3 check 6: A8, A10, the romance choice count) and the
@@ -15,7 +16,7 @@ const top = "INCLUDE modules.ink\n-> DONE\n";
 function scenesOf(source: string): { compiled: string; scenes: SceneEntry[] } {
   const file = readPlaceFile("places/smp_x_tower", source);
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-  const scenes = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x" }).map((item) => item.entry);
+  const scenes = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
   return { compiled, scenes };
 }
 const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}) => {
@@ -24,7 +25,8 @@ const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = 
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
     ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, itemIds: ["smp_x_card"], memoryIds: [], ...extra });
 };
-const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: observe x\n# priority: +1\n${head}${body}`;
+// A scene at a place's moment: it may take a then: (a scene at # at: observe may not; docs/17 stage 3a).
+const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: place x\n# priority: +1\n${head}${body}`;
 
 describe("the scene walk", () => {
   it("walks every choice with every cond text both ways, and the scene's own effects as it goes", () => {
@@ -195,6 +197,17 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     expect(kinds([later("scene smp_x_end", "-1")])).toEqual(["later-never-again"]);
     expect(kinds([later("scene smp_x_final", "+1")])).toEqual(["later-never-again"]);
     expect(kinds([later("scene smp_x_final", "-1"), later("hotel x_hotel", "-1"), { ...later("scene smp_x_end", "-1"), at: [{ scene: "smp_x_end" }, { hotel: "x_hotel" }] }])).toEqual([]);
+    // Before a map scene played once, needing that scene done (or seen, or started): never offered (the Milan case of before; docs/17
+    // stage 3c-2). After it, before a scene that repeats, another scene's progress, or one of its conditions only: it may come.
+    const before = (when: Condition, moment = "scene smp_x_final", priority = "-1") => ({ ...at(moment, priority), when });
+    const own = momentWarnings([before({ sceneDone: "smp_x_final" })], places);
+    expect(own.map((warning) => warning.kind)).toEqual(["never-offered"]);
+    expect(own[0].message).toMatch(/^Scene never offered: smp_x_moment runs only before smp_x_final \(priority -1\), but its # when: needs smp_x_final/u);
+    expect(kinds([before({ sceneSeen: "smp_x_final" })])).toEqual(["never-offered"]);
+    expect(kinds([before({ all: [{ flag: "f" }, { sceneStarted: "smp_x_final" }] })])).toEqual(["never-offered"]);
+    expect(kinds([before({ sceneDone: "smp_x_final" }, "scene smp_x_final", "+1"), before({ sceneDone: "smp_x_other" }),
+      before({ sceneDone: "smp_x_again" }, "scene smp_x_again"), before({ any: [{ sceneDone: "smp_x_final" }, { flag: "f" }] }),
+      before({ not: { sceneDone: "smp_x_final" } }), { ...before({ sceneDone: "smp_x_final" }), at: [{ scene: "smp_x_final" }, { hotel: "x_hotel" }] }])).toEqual([]);
   });
 
   // (A trip names no city: the scene of the file's city, its # at: given.)

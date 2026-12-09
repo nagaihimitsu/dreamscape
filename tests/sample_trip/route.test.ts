@@ -51,8 +51,8 @@ function sightsee(state: GameState, clueId?: string): GameState {
   let s = state;
   for (let step = 0; s.activeScene && s.activeScene.call !== "observe"; step++) {
     expect(step, "guide stuck").toBeLessThan(60);
-    // A guide may have Japanese choices (stage 3a): the first one.
-    const choice = s.activeScene.frame.choices[0];
+    // A guide may have Japanese choices (stage 3a): the first one. The observation's call (`-> observe ->`) is read on like a line.
+    const choice = frameCall(s.activeScene.frame) ? undefined : s.activeScene.frame.choices[0];
     s = act(s, (current) => choice ? chooseScene(current, choice.index, current.revision) : advanceScene(current, current.revision));
   }
   expect(s.activeScene?.call).toBe("observe");

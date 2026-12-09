@@ -405,12 +405,12 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   await expect(page.locator(".hud-place", { hasText: "最後の晩餐" })).toBeVisible();
 });
 
-// Every available journey (from the generated catalog, Golden Triangle with its auto-rickshaw
-// and metro included): at the start, the first sightseeing card that is reached on foot (else by another vehicle) and by one
-// of its vehicles (the city's travel data) and that the party can ride to now shows the modes
+// Milan and the sample journey (the E2E play only these two, user decision 2026-12-09; the sample's rental bicycle is rented at
+// the start first, where its offer is): at the start, the first sightseeing card that is reached on foot (else by another
+// vehicle) and by one of its vehicles (the city's travel data) and that the party can ride to now shows the modes
 // in its introduction card when chosen, with the vehicle named as its manifest declares it (nameJa),
 // and the transition shows its caption (movingJa), ID and art kind.
-test("in each available journey a new trip's first vehicle route is named and shown as its manifest declares", { tag: tier.gate }, async ({ page }) => {
+test("in Milan and the sample journey a new trip's first vehicle route is named and shown as its manifest declares", { tag: tier.gate }, async ({ page }) => {
   // Each journey's arrival is played through (Cairo's opens with the stall's haggle, 2026-12-07): its mini-games play
   // themselves to their auto outcomes (≡メニュー's 「ミニゲームをおまかせにする」, the presentation settings' key).
   test.setTimeout(120_000);
@@ -419,8 +419,9 @@ test("in each available journey a new trip's first vehicle route is named and sh
       localStorage.setItem(key, JSON.stringify({ schemaVersion: 1, confirmChoices: false, reduceMotion: false, miniGameAuto: true }));
   }, [presentationKey]);
   await page.clock.install();
-  const journeys = journeyCatalog().journeys.filter((item) => item.status === "available" && item.transportModes.length);
-  expect(journeys.map((journey) => journey.id)).toEqual(expect.arrayContaining(["milano", "golden_triangle"]));
+  const journeys = journeyCatalog().journeys.filter((item) => ["milano", "sample_trip"].includes(item.id) && item.status === "available" &&
+    item.transportModes.length);
+  expect(journeys.map((journey) => journey.id).sort()).toEqual(["milano", "sample_trip"]);
   await page.goto("/");
   for (const [index, journey] of journeys.entries()) {
     // The next journey from セーブ・ロード (a page load would resume the journey just played).
@@ -429,6 +430,13 @@ test("in each available journey a new trip's first vehicle route is named and sh
     // Through the arrival, if the journey opens with one, and the scenes of its moment (India's airport before it: GT-4).
     await playUntil(page, (state) => !state.activeScene && !state.occasion, { source: savedGame(journey.id) });
     await expect(page.getByTestId("travel-menu")).toBeVisible();
+    // A rental vehicle offered here (the sample's bicycle at its inn) is rented first, as a player does before riding it.
+    const rentals = journey.transportModes.filter((mode) => mode.rental);
+    if (rentals.length) {
+      await page.getByTestId("travel-rentals").getByRole("button", { name: /を借りる$/u }).click();
+      for (const mode of rentals) await page.getByTestId(`travel-rent-${mode.id}`).click();
+      await expect(page.getByTestId("travel-rentals")).toContainText("を借りています");
+    }
     const before = await readSave(page, journey.id);
     type Route = { fromPlaceId: string; toPlaceId: string; mode: string; minutes: number; cost: number };
     const travel = generated<{ events: { placeId: string }[]; routes: Route[] }>(`travel/${before.currentCityId}.json`);
@@ -466,6 +474,16 @@ test("in each available journey a new trip's first vehicle route is named and sh
     await ops.holdClock(page);
     await ops.pressGo(go);
     const transition = page.getByTestId("travel-transition");
+    // A scene of the trip's moment before the ride (the sample's first ride from its inn, `# at: trip`) is read first, with the
+    // clock running, to its last line; the tap that ends it moves on, with the clock held.
+    const scene = page.getByTestId("encounter-screen");
+    await expect(transition.or(scene).first()).toBeVisible();
+    if (!(await transition.isVisible())) {
+      await page.clock.resume();
+      await playUntil(page, (state) => !!state.activeScene?.frame.ended, { source: savedGame(journey.id) });
+      await ops.holdClock(page);
+      await page.getByTestId("dialogue-text").click();
+    }
     await expect(transition).toHaveAttribute("data-mode", mode.id);
     await expect(transition).toHaveAttribute("data-kind", mode.kind);
     await expect(transition.locator(".travel-transition-label")).toHaveText(mode.movingJa);

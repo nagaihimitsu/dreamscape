@@ -20,8 +20,13 @@ describe("Golden Triangle budget", () => {
     // The tour's cheapest offer without a condition is the booking website's shared car (₹2,400 for two, the admission included;
     // 2026-11-26: the inn's desk adds a guide, Vinod's own car needs meeting him first).
     const shared = tours.find((tour) => tour.id === "gt_agra_tour_fatehpur_sikri")!.offers.find((offer) => offer.id === "web")!;
-    const withoutTour = requiredCitySpend({ ...content, tours: [] }, "agra").money;
-    expect(spend.agra.money - withoutTour).toBe(shared.price);
+    // The same check with the tour's offers free: the difference is what the tour is counted at (a check without the tour would
+    // never show Fatehpur Sikri, a tour-only place, and so find no way to clear Agra).
+    const freeTour = content.tours!.map((tour) => tour.id === "gt_agra_tour_fatehpur_sikri"
+      ? { ...tour, offers: tour.offers.map((offer) => ({ ...offer, price: 0 })) } : tour);
+    const withoutTour = requiredCitySpend({ ...content, tours: freeTour }, "agra");
+    expect(withoutTour.eventIds).toEqual(spend.agra.eventIds);
+    expect(spend.agra.money - withoutTour.money).toBe(shared.price);
     // The battles' # on_done: payments are counted (Jama Masjid ₹300, Amber Fort ₹900 and ₹300).
     expect(content.mainPayments).toMatchObject({ gt_delhi_main_jama_masjid_battle: 300, gt_jaipur_main_amber_fort_battle: 1200 });
     const total = Object.values(spend).reduce((sum, city) => sum + city.money, 0);

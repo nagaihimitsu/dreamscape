@@ -966,7 +966,9 @@ export function startFinaleInsertScene(state: GameState, sceneId: string, ticket
   const scene = sceneById(sceneId);
   if (!scene || !isFinaleInsert(sceneId))
     throw new Error(`${sceneId} は都市の最後の場面・その後のエピローグでも、その時点（# at: scene <最後の場面かエピローグ>）の場面でもありません。`);
-  const needed = scene.when ? [scene.when] : [];
+  // The last map scene's own when: (its earlier map scenes done) is met by playing them below, as on the map: set directly, they
+  // would be done without what their # on_done: gives (an item; the save check holds it).
+  const needed = scene.when && sceneId !== cityFinaleSceneId(state.currentCityId) ? [scene.when] : [];
   let current = needed.reduce(withCondition, state);
   const unmet = needed.flatMap((condition) => unmetConditionLabels(current, condition));
   if (unmet.length) throw new Error(`フィナーレの時点の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
