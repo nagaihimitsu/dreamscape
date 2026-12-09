@@ -220,6 +220,8 @@ function choiceWords(line: string): string | undefined {
 
 function inkEnglish(line: string): string | undefined {
   if (/^(?:#|=|->|~|INCLUDE\s|VAR\s|CONST\s|EXTERNAL\s)/u.test(line)) return undefined;
+  // A branch of a multiline `{ … }` is code: `- confession_result == "accepted":`, `- else:`.
+  if (/^-\s*(?:else|[^:]*(?:==|!=|<=|>=|<|>|&&|\|\||\bnot\b|\band\b|\bor\b)[^:]*):\s*$/u.test(line)) return undefined;
   // Code in braces is not text: whole `{…}`, an opening `{ cond:` left open, and the end of a block `… }`.
   const plain = line.replace(/\{[^{}]*\}/gu, " ").replace(/\{.*$/u, " ").replace(/^.*\}/u, " ");
   const choice = choiceWords(plain);
