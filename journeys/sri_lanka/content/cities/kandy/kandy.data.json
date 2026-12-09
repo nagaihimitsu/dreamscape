@@ -54,6 +54,7 @@
         "latitude": 7.2936148,
         "longitude": 80.6413453,
         "backgroundId": "lk_bg_kandy_temple_of_tooth",
+        "photoAssetId": "lk_img_kandy_temple_of_tooth",
         "openingWindows": [
           {
             "start": 540,
@@ -112,6 +113,7 @@
         "latitude": 7.2681964,
         "longitude": 80.5966448,
         "backgroundId": "lk_bg_kandy_peradeniya",
+        "photoAssetId": "lk_img_kandy_peradeniya",
         "openingWindows": [
           {
             "start": 540,
@@ -170,6 +172,7 @@
         "latitude": 7.2686376,
         "longitude": 80.6326564,
         "backgroundId": "lk_bg_kandy_tea_museum",
+        "photoAssetId": "lk_img_kandy_tea_museum",
         "openingWindows": [
           {
             "start": 540,
@@ -231,6 +234,7 @@
         "latitude": 7.28995,
         "longitude": 80.6423,
         "backgroundId": "lk_bg_kandy_lake",
+        "photoAssetId": "lk_img_kandy_lake",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -275,6 +279,7 @@
         "latitude": 7.2988835,
         "longitude": 80.6402146,
         "backgroundId": "lk_bg_kandy_udawattakele",
+        "photoAssetId": "lk_img_kandy_udawattakele",
         "openingWindows": [
           {
             "start": 540,
@@ -325,6 +330,7 @@
         "latitude": 7.2890117,
         "longitude": 80.6399363,
         "backgroundId": "lk_bg_kandy_arthurs_seat",
+        "photoAssetId": "lk_img_kandy_arthurs_seat",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -369,6 +375,7 @@
         "latitude": 7.2920379,
         "longitude": 80.6424098,
         "backgroundId": "lk_bg_kandy_dance",
+        "photoAssetId": "lk_img_kandy_dance",
         "openingWindows": [
           {
             "start": 990,
@@ -435,6 +442,7 @@
         "latitude": 7.2919955,
         "longitude": 80.6341533,
         "backgroundId": "lk_bg_kandy_market",
+        "photoAssetId": "lk_img_kandy_market",
         "openingWindows": [
           {
             "start": 540,
@@ -485,6 +493,7 @@
         "latitude": 7.2928801,
         "longitude": 80.6433808,
         "backgroundId": "lk_bg_kandy_garrison_cemetery",
+        "photoAssetId": "lk_img_kandy_garrison_cemetery",
         "openingWindows": [
           {
             "start": 540,
@@ -543,6 +552,7 @@
         "latitude": 7.2934779,
         "longitude": 80.6382964,
         "backgroundId": "lk_bg_kandy_queens_hotel",
+        "photoAssetId": "lk_img_kandy_queens_hotel",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -8330,7 +8340,6 @@
         "id": "lk_kandy_main_temple_of_tooth",
         "cityId": "kandy",
         "placeId": "kandy_temple_of_tooth",
-        "category": "main",
         "titleJa": "仏歯寺を訪ねる",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -8340,7 +8349,6 @@
         "id": "lk_kandy_main_peradeniya",
         "cityId": "kandy",
         "placeId": "kandy_peradeniya",
-        "category": "main",
         "titleJa": "ペラデニヤ植物園を歩いて巡る",
         "activityMinutes": 150,
         "contentStatus": "pending_content",
@@ -8350,7 +8358,6 @@
         "id": "lk_kandy_main_tea_museum",
         "cityId": "kandy",
         "placeId": "kandy_tea_museum",
-        "category": "main",
         "titleJa": "セイロン紅茶博物館を見学する",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8360,7 +8367,6 @@
         "id": "lk_kandy_main_lake",
         "cityId": "kandy",
         "placeId": "kandy_lake",
-        "category": "main",
         "titleJa": "キャンディ湖のまわりを歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8370,7 +8376,6 @@
         "id": "lk_kandy_date_udawattakele",
         "cityId": "kandy",
         "placeId": "kandy_udawattakele",
-        "category": "date",
         "titleJa": "ウダワッタケレの森の小道を歩く",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -8380,7 +8385,6 @@
         "id": "lk_kandy_date_arthurs_seat",
         "cityId": "kandy",
         "placeId": "kandy_arthurs_seat",
-        "category": "date",
         "titleJa": "アーサーズ・シートから湖と町を見下ろす",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -8390,7 +8394,6 @@
         "id": "lk_kandy_date_dance",
         "cityId": "kandy",
         "placeId": "kandy_dance",
-        "category": "date",
         "titleJa": "キャンディアン・ダンスの舞台を見る",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -8400,7 +8403,6 @@
         "id": "lk_kandy_date_market",
         "cityId": "kandy",
         "placeId": "kandy_market",
-        "category": "date",
         "titleJa": "中央市場で香辛料や果物の店を見て回る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -8410,7 +8412,6 @@
         "id": "lk_kandy_date_garrison_cemetery",
         "cityId": "kandy",
         "placeId": "kandy_garrison_cemetery",
-        "category": "date",
         "titleJa": "英国駐屯地墓地の古い墓碑を見て歩く",
         "activityMinutes": 40,
         "contentStatus": "pending_content",
@@ -8420,7 +8421,6 @@
         "id": "lk_kandy_date_queens_hotel",
         "cityId": "kandy",
         "placeId": "kandy_queens_hotel",
-        "category": "date",
         "titleJa": "クイーンズ・ホテルのラウンジでひと休みする",
         "activityMinutes": 60,
         "contentStatus": "pending_content",

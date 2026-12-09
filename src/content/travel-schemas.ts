@@ -38,8 +38,8 @@ export const travelPlaceSchema = z.object({
   longitude: z.number().min(-180).max(180),
   backgroundId: id,
   /**
-   * The photo of the place's free-time card: a tourism asset of the same journey (content:build checks it), shown
-   * instead of its first landmark's or its background's photo. The hotel's card shows only this one (photo-choice.ts).
+   * The photo of the place (docs/17 stage 5): its free-time card, its mark's card and the recap show it. A tourism asset of the
+   * same journey (content:build checks it). Without one (or with a placeholder) the card is the plain tile (photo-choice.ts).
    */
   photoAssetId: id.optional(),
   /** Existing catalogs stay authoritative; these IDs identify the same physical place. */
@@ -85,11 +85,15 @@ export const travelRouteSchema = z.object({
   }
 });
 
+/**
+ * A map event: the scene of its ID the map starts at its place (docs/17 stage 2b), with its time and admission. Every map
+ * event is the same kind (docs/17 stage 5: its `category`, story or date, is gone; the place's name and photo and the scene's
+ * title say what is there).
+ */
 export const travelEventSchema = z.object({
   id,
   cityId: id,
   placeId: id,
-  category: z.enum(["main", "date"]),
   titleJa: text,
   /** A registered prototype event has no story/quiz implementation yet. */
   contentStatus: z.literal("pending_content").optional(),

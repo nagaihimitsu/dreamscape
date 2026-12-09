@@ -50,6 +50,7 @@
         "latitude": 25.71969,
         "longitude": 32.65273,
         "backgroundId": "eg_bg_luxor_karnak",
+        "photoAssetId": "eg_img_luxor_karnak",
         "landmarkIds": [
           "luxor_karnak"
         ],
@@ -104,6 +105,7 @@
         "latitude": 25.74049,
         "longitude": 32.60176,
         "backgroundId": "eg_bg_luxor_valley_of_kings",
+        "photoAssetId": "eg_img_luxor_valley_of_kings",
         "landmarkIds": [
           "luxor_valley_of_kings"
         ],
@@ -152,6 +154,7 @@
         "latitude": 25.70049,
         "longitude": 32.64058,
         "backgroundId": "eg_bg_luxor_temple",
+        "photoAssetId": "eg_img_luxor_temple",
         "openingWindows": [
           {
             "start": 420,
@@ -197,6 +200,7 @@
         "latitude": 25.73761,
         "longitude": 32.6074,
         "backgroundId": "eg_bg_luxor_hatshepsut",
+        "photoAssetId": "eg_img_luxor_hatshepsut",
         "landmarkIds": [
           "luxor_hatshepsut"
         ],
@@ -245,6 +249,7 @@
         "latitude": 25.72049,
         "longitude": 32.61044,
         "backgroundId": "eg_bg_luxor_memnon",
+        "photoAssetId": "eg_img_luxor_memnon",
         "sources": [
           {
             "publisher": "OpenStreetMap contributors（Nominatim の検索）",
@@ -284,6 +289,7 @@
         "latitude": 25.73156,
         "longitude": 32.61889,
         "backgroundId": "eg_bg_luxor_balloon",
+        "photoAssetId": "eg_img_luxor_balloon",
         "sources": [
           {
             "publisher": "OpenStreetMap contributors（Nominatim の検索）",
@@ -343,6 +349,7 @@
         "latitude": 25.72838,
         "longitude": 32.60104,
         "backgroundId": "eg_bg_luxor_deir_el_medina",
+        "photoAssetId": "eg_img_luxor_valley_of_kings",
         "landmarkIds": [
           "luxor_deir_el_medina"
         ],
@@ -3519,7 +3526,6 @@
         "id": "eg_luxor_main_karnak_battle",
         "cityId": "luxor",
         "placeId": "luxor_karnak",
-        "category": "main",
         "titleJa": "ルクソール一の案内人",
         "activityMinutes": 120,
         "admissionCost": 1200
@@ -3528,7 +3534,6 @@
         "id": "eg_luxor_main_valley_of_kings_battle",
         "cityId": "luxor",
         "placeId": "luxor_valley_of_kings",
-        "category": "main",
         "titleJa": "言った言葉、書いた言葉",
         "activityMinutes": 120,
         "admissionCost": 1500
@@ -3537,7 +3542,6 @@
         "id": "eg_luxor_special_c_hatshepsut",
         "cityId": "luxor",
         "placeId": "luxor_hatshepsut",
-        "category": "main",
         "titleJa": "四十二問目",
         "activityMinutes": 90,
         "admissionCost": 880
@@ -3546,7 +3550,6 @@
         "id": "eg_luxor_finale_battle",
         "cityId": "luxor",
         "placeId": "luxor_temple",
-        "category": "main",
         "titleJa": "分かる客",
         "activityMinutes": 105,
         "admissionCost": 1000
@@ -3555,7 +3558,6 @@
         "id": "eg_luxor_date_hatshepsut",
         "cityId": "luxor",
         "placeId": "luxor_hatshepsut",
-        "category": "date",
         "titleJa": "付けひげの命令",
         "activityMinutes": 75,
         "admissionCost": 880
@@ -3564,7 +3566,6 @@
         "id": "eg_luxor_date_memnon",
         "cityId": "luxor",
         "placeId": "luxor_memnon",
-        "category": "date",
         "titleJa": "聞こえた人のノート",
         "activityMinutes": 45
       },
@@ -3572,7 +3573,6 @@
         "id": "eg_luxor_date_balloon",
         "cityId": "luxor",
         "placeId": "luxor_balloon",
-        "category": "date",
         "titleJa": "死者の岸の上の朝",
         "activityMinutes": 60,
         "admissionCost": 3000
@@ -3581,7 +3581,6 @@
         "id": "eg_luxor_special_b_deir_el_medina",
         "cityId": "luxor",
         "placeId": "luxor_deir_el_medina",
-        "category": "main",
         "titleJa": "一礼で終わる劇",
         "activityMinutes": 90,
         "admissionCost": 440

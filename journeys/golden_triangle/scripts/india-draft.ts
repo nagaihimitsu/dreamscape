@@ -24,10 +24,11 @@ function withCurrentPlaceFields(catalog: unknown): unknown {
   const places = (catalog as { places: unknown[] }).places.map((place) => place && typeof place === "object"
     ? Object.fromEntries(Object.entries(place).map(([key, value]) => [key === "backgroundAssetId" ? "backgroundId" : key, value]))
     : place);
-  // The research's events still carry the AP cost the game no longer has (AP removed, 2026-11-29 user decision).
+  // The research's events still carry the AP cost the game no longer has (AP removed, 2026-11-29 user decision) and their kind
+  // (story or date), which map events no longer have (docs/17 stage 5): a planned landmark's place holds the main candidate.
   const events = (catalog as { events?: unknown }).events;
   return { ...catalog, places, ...(Array.isArray(events) ? { events: events.map((event) => event && typeof event === "object"
-    ? Object.fromEntries(Object.entries(event).filter(([key]) => key !== "apCost")) : event) } : {}) };
+    ? Object.fromEntries(Object.entries(event).filter(([key]) => key !== "apCost" && key !== "category")) : event) } : {}) };
 }
 /** The research's city without the first-clear AP field the game no longer has (2026-11-29). */
 function withCurrentCityFields(city: unknown): unknown {
@@ -83,10 +84,10 @@ export function buildIndiaDraft(): Record<string, unknown> {
     if (city.nextCityId !== sequence[index + 1]) return fail(`${id} next city`);
     if (settings.hotelPlaceId !== `${id}_hotel_hub` || !original.places.some((place) => place.id === settings.hotelPlaceId)) return fail(`${id} hotel`);
     if (settings.lodgingCost !== journey.cityPlan.lodgingCost || settings.initialBudget !== (index === 0 ? journey.initialBudget : 0)) return fail(`${id} budget or lodging`);
-    const main = original.events.filter((event) => event.category === "main");
-    const dates = original.events.filter((event) => event.category === "date");
+    const main = original.events.filter((event) => city.landmarkIdsPlanned.includes(event.placeId));
+    const dates = original.events.filter((event) => !city.landmarkIdsPlanned.includes(event.placeId));
     if (main.length !== journey.cityPlan.mainTourismCount || dates.length !== journey.cityPlan.dateCount) return fail(`${id} candidate counts`);
-    if (new Set(main.map((event) => event.placeId)).size !== main.length || main.some((event) => !city.landmarkIdsPlanned.includes(event.placeId))) return fail(`${id} candidate place`);
+    if (new Set(main.map((event) => event.placeId)).size !== main.length) return fail(`${id} candidate place`);
     for (const place of original.places) {
       if (usedPlaceIds.has(place.id)) return fail(`duplicate place ${place.id}`);
       usedPlaceIds.add(place.id);

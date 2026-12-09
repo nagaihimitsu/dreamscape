@@ -54,6 +54,7 @@
         "latitude": 7.9576235,
         "longitude": 80.7535068,
         "backgroundId": "lk_bg_sigiriya_rock",
+        "photoAssetId": "lk_img_sigiriya_rock",
         "openingWindows": [
           {
             "start": 540,
@@ -128,6 +129,7 @@
         "latitude": 7.9658517,
         "longitude": 80.7623997,
         "backgroundId": "lk_bg_sigiriya_pidurangala",
+        "photoAssetId": "lk_img_sigiriya_pidurangala",
         "openingWindows": [
           {
             "start": 540,
@@ -194,6 +196,7 @@
         "latitude": 7.8566286,
         "longitude": 80.6484958,
         "backgroundId": "lk_bg_sigiriya_dambulla",
+        "photoAssetId": "lk_img_sigiriya_dambulla",
         "openingWindows": [
           {
             "start": 540,
@@ -260,6 +263,7 @@
         "latitude": 7.9473418,
         "longitude": 81.0014847,
         "backgroundId": "lk_bg_sigiriya_polonnaruwa",
+        "photoAssetId": "lk_img_sigiriya_polonnaruwa",
         "openingWindows": [
           {
             "start": 540,
@@ -327,6 +331,7 @@
         "latitude": 7.8779297,
         "longitude": 80.6918704,
         "backgroundId": "lk_bg_sigiriya_kandalama",
+        "photoAssetId": "lk_img_sigiriya_kandalama",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -363,6 +368,7 @@
         "latitude": 7.8608104,
         "longitude": 80.6758588,
         "backgroundId": "lk_bg_sigiriya_popham",
+        "photoAssetId": "lk_img_sigiriya_popham",
         "openingWindows": [
           {
             "start": 540,
@@ -421,6 +427,7 @@
         "latitude": 7.8372255,
         "longitude": 80.6298651,
         "backgroundId": "lk_bg_sigiriya_ibbankatuwa",
+        "photoAssetId": "lk_img_sigiriya_ibbankatuwa",
         "openingWindows": [
           {
             "start": 540,
@@ -471,6 +478,7 @@
         "latitude": 7.8750828,
         "longitude": 80.7349719,
         "backgroundId": "lk_bg_sigiriya_kaludiya_pokuna",
+        "photoAssetId": "lk_img_sigiriya_kaludiya_pokuna",
         "openingWindows": [
           {
             "start": 540,
@@ -521,6 +529,7 @@
         "latitude": 7.956819,
         "longitude": 80.755592,
         "backgroundId": "lk_bg_sigiriya_water_garden",
+        "photoAssetId": "lk_img_sigiriya_water_garden",
         "openingWindows": [
           {
             "start": 540,
@@ -579,6 +588,7 @@
         "latitude": 7.8555161,
         "longitude": 80.6517909,
         "backgroundId": "lk_bg_sigiriya_golden_temple",
+        "photoAssetId": "lk_img_sigiriya_golden_temple",
         "openingWindows": [
           {
             "start": 540,
@@ -8678,7 +8688,6 @@
         "id": "lk_sigiriya_main_rock",
         "cityId": "sigiriya",
         "placeId": "sigiriya_rock",
-        "category": "main",
         "titleJa": "シーギリヤ・ロックに登る",
         "activityMinutes": 180,
         "contentStatus": "pending_content",
@@ -8688,7 +8697,6 @@
         "id": "lk_sigiriya_main_pidurangala",
         "cityId": "sigiriya",
         "placeId": "sigiriya_pidurangala",
-        "category": "main",
         "titleJa": "ピドゥランガラに登る",
         "activityMinutes": 120,
         "contentStatus": "pending_content",
@@ -8698,7 +8706,6 @@
         "id": "lk_sigiriya_main_dambulla",
         "cityId": "sigiriya",
         "placeId": "sigiriya_dambulla",
-        "category": "main",
         "titleJa": "ダンブッラ石窟寺院を訪ねる",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -8708,7 +8715,6 @@
         "id": "lk_sigiriya_main_polonnaruwa",
         "cityId": "sigiriya",
         "placeId": "sigiriya_polonnaruwa",
-        "category": "main",
         "titleJa": "ポロンナルワを巡る",
         "activityMinutes": 240,
         "contentStatus": "pending_content",
@@ -8718,7 +8724,6 @@
         "id": "lk_sigiriya_date_kandalama",
         "cityId": "sigiriya",
         "placeId": "sigiriya_kandalama",
-        "category": "date",
         "titleJa": "カンダラマ・ウェワのほとりを歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8728,7 +8733,6 @@
         "id": "lk_sigiriya_date_popham",
         "cityId": "sigiriya",
         "placeId": "sigiriya_popham",
-        "category": "date",
         "titleJa": "ポファム植物園の森の小道を歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8738,7 +8742,6 @@
         "id": "lk_sigiriya_date_ibbankatuwa",
         "cityId": "sigiriya",
         "placeId": "sigiriya_ibbankatuwa",
-        "category": "date",
         "titleJa": "イッバンカトゥワの石の墓を見て歩く",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -8748,7 +8751,6 @@
         "id": "lk_sigiriya_date_kaludiya_pokuna",
         "cityId": "sigiriya",
         "placeId": "sigiriya_kaludiya_pokuna",
-        "category": "date",
         "titleJa": "カルディヤ・ポクナの池と僧院の跡を歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8758,7 +8760,6 @@
         "id": "lk_sigiriya_date_water_garden",
         "cityId": "sigiriya",
         "placeId": "sigiriya_water_garden",
-        "category": "date",
         "titleJa": "シーギリヤの水の庭園を歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -8768,7 +8769,6 @@
         "id": "lk_sigiriya_date_golden_temple",
         "cityId": "sigiriya",
         "placeId": "sigiriya_golden_temple",
-        "category": "date",
         "titleJa": "黄金寺院の大仏を見上げる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",

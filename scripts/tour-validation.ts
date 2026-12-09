@@ -127,8 +127,8 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       // A map scene (docs/17 stage 3c-2): the scene without # at: of the event's ID, in the tour's city.
       const mapScene = content.scenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.cityId === tour.cityId);
       // An event still to be written opens nothing; in a prototype city no tour can run yet (as its map events wait), so it waits too.
-      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || !mapScene)
-        fail(`行程 ${step.id} の出来事 ${event.id} は、地図から行く場面（同じIDの # at: のない場面）にしてください（デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
+      if (event.contentStatus === "pending_content" ? !city.prototype : !mapScene)
+        fail(`行程 ${step.id} の出来事 ${event.id} は、地図から行く場面（同じIDの # at: のない場面）にしてください（制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
       const end = minute + event.activityMinutes;
       timed.push({ index, from: place, to: place, start: minute, end, event });
       if (end > LAST_EVENT_END) fail(`行程 ${step.id} は ${clock(end)} に終わります。地図の出来事は22:00までに終わる必要があります（Tour event ends after 22:00）`);

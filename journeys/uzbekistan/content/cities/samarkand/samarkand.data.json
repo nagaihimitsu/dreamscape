@@ -26,6 +26,7 @@
         "latitude": 39.65469,
         "longitude": 66.97587,
         "backgroundId": "uz_bg_samarkand_registan",
+        "photoAssetId": "uz_img_samarkand_registan",
         "openingWindows": [
           {
             "start": 540,
@@ -75,6 +76,7 @@
         "latitude": 39.66248,
         "longitude": 66.98781,
         "backgroundId": "uz_bg_samarkand_shah_i_zinda",
+        "photoAssetId": "uz_img_samarkand_shah_i_zinda",
         "openingWindows": [
           {
             "start": 540,
@@ -124,6 +126,7 @@
         "latitude": 39.64861,
         "longitude": 66.96932,
         "backgroundId": "uz_bg_samarkand_gur_e_amir",
+        "photoAssetId": "uz_img_samarkand_gur_e_amir",
         "openingWindows": [
           {
             "start": 540,
@@ -173,6 +176,7 @@
         "latitude": 39.66069,
         "longitude": 66.98006,
         "backgroundId": "uz_bg_samarkand_bibi_khanym",
+        "photoAssetId": "uz_img_samarkand_bibi_khanym",
         "openingWindows": [
           {
             "start": 540,
@@ -222,6 +226,7 @@
         "latitude": 39.66279,
         "longitude": 66.98053,
         "backgroundId": "uz_bg_samarkand_siyob_bazaar",
+        "photoAssetId": "uz_img_samarkand_siyob_bazaar",
         "openingWindows": [
           {
             "start": 540,
@@ -274,6 +279,7 @@
         "latitude": 39.67506,
         "longitude": 67.00534,
         "backgroundId": "uz_bg_samarkand_ulugh_beg_observatory",
+        "photoAssetId": "uz_img_samarkand_ulugh_beg_observatory",
         "openingWindows": [
           {
             "start": 540,
@@ -315,6 +321,7 @@
         "latitude": 39.66934,
         "longitude": 66.99335,
         "backgroundId": "uz_bg_samarkand_afrasiab_museum",
+        "photoAssetId": "uz_img_samarkand_afrasiab_museum",
         "openingWindows": [
           {
             "start": 540,
@@ -356,6 +363,7 @@
         "latitude": 39.66343,
         "longitude": 66.98332,
         "backgroundId": "uz_bg_samarkand_hazrat_khizr",
+        "photoAssetId": "uz_img_samarkand_hazrat_khizr",
         "openingWindows": [
           {
             "start": 540,
@@ -397,6 +405,7 @@
         "latitude": 39.65085,
         "longitude": 66.96819,
         "backgroundId": "uz_bg_samarkand_rukhabad",
+        "photoAssetId": "uz_img_samarkand_rukhabad",
         "openingWindows": [
           {
             "start": 540,
@@ -438,6 +447,7 @@
         "latitude": 39.64694,
         "longitude": 66.96194,
         "backgroundId": "uz_bg_samarkand_university_boulevard",
+        "photoAssetId": "uz_img_samarkand_university_boulevard",
         "openingWindows": [
           {
             "start": 540,
@@ -8292,7 +8302,6 @@
         "id": "uz_samarkand_main_registan",
         "cityId": "samarkand",
         "placeId": "samarkand_registan",
-        "category": "main",
         "titleJa": "レギスタン広場を巡る",
         "contentStatus": "pending_content",
         "activityMinutes": 120,
@@ -8302,7 +8311,6 @@
         "id": "uz_samarkand_main_shah_i_zinda",
         "cityId": "samarkand",
         "placeId": "samarkand_shah_i_zinda",
-        "category": "main",
         "titleJa": "シャーヒ・ズィンダ廟群を巡る",
         "contentStatus": "pending_content",
         "activityMinutes": 90,
@@ -8312,7 +8320,6 @@
         "id": "uz_samarkand_main_gur_e_amir",
         "cityId": "samarkand",
         "placeId": "samarkand_gur_e_amir",
-        "category": "main",
         "titleJa": "グーリ・アミール廟を巡る",
         "contentStatus": "pending_content",
         "activityMinutes": 75,
@@ -8322,7 +8329,6 @@
         "id": "uz_samarkand_main_bibi_khanym",
         "cityId": "samarkand",
         "placeId": "samarkand_bibi_khanym",
-        "category": "main",
         "titleJa": "ビビハニム・モスクを巡る",
         "contentStatus": "pending_content",
         "activityMinutes": 90,
@@ -8332,7 +8338,6 @@
         "id": "uz_samarkand_date_siyob_bazaar",
         "cityId": "samarkand",
         "placeId": "samarkand_siyob_bazaar",
-        "category": "date",
         "titleJa": "シヨブ・バザールでひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -8342,7 +8347,6 @@
         "id": "uz_samarkand_date_ulugh_beg_observatory",
         "cityId": "samarkand",
         "placeId": "samarkand_ulugh_beg_observatory",
-        "category": "date",
         "titleJa": "ウルグベク天文台でひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 75,
@@ -8352,7 +8356,6 @@
         "id": "uz_samarkand_date_afrasiab_museum",
         "cityId": "samarkand",
         "placeId": "samarkand_afrasiab_museum",
-        "category": "date",
         "titleJa": "アフラシャブ博物館でひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 75,
@@ -8362,7 +8365,6 @@
         "id": "uz_samarkand_date_hazrat_khizr",
         "cityId": "samarkand",
         "placeId": "samarkand_hazrat_khizr",
-        "category": "date",
         "titleJa": "ハズラティ・ヒズル・モスク前でひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -8372,7 +8374,6 @@
         "id": "uz_samarkand_date_rukhabad",
         "cityId": "samarkand",
         "placeId": "samarkand_rukhabad",
-        "category": "date",
         "titleJa": "ルハバード廟前でひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -8382,7 +8383,6 @@
         "id": "uz_samarkand_date_university_boulevard",
         "cityId": "samarkand",
         "placeId": "samarkand_university_boulevard",
-        "category": "date",
         "titleJa": "大学大通りでひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 60,

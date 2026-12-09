@@ -2741,7 +2741,6 @@
       "id": "gt_delhi_main_red_fort",
       "cityId": "delhi",
       "placeId": "delhi_red_fort",
-      "category": "main",
       "titleJa": "レッド・フォートを巡る",
       "activityMinutes": 120
     },
@@ -2749,7 +2748,6 @@
       "id": "gt_delhi_main_qutb_minar",
       "cityId": "delhi",
       "placeId": "delhi_qutb_minar",
-      "category": "main",
       "titleJa": "クトゥブ・ミナールを巡る",
       "activityMinutes": 105
     },
@@ -2757,7 +2755,6 @@
       "id": "gt_delhi_main_humayun_tomb",
       "cityId": "delhi",
       "placeId": "delhi_humayun_tomb",
-      "category": "main",
       "titleJa": "フマユーン廟を巡る",
       "activityMinutes": 120
     },
@@ -2765,7 +2762,6 @@
       "id": "gt_delhi_date_india_gate",
       "cityId": "delhi",
       "placeId": "delhi_india_gate",
-      "category": "date",
       "titleJa": "インド門で過ごす",
       "activityMinutes": 45
     },
@@ -2773,7 +2769,6 @@
       "id": "gt_delhi_main_jama_masjid",
       "cityId": "delhi",
       "placeId": "delhi_jama_masjid",
-      "category": "main",
       "titleJa": "ジャーマー・マスジドを巡る",
       "activityMinutes": 60
     },
@@ -2781,7 +2776,6 @@
       "id": "gt_delhi_date_chandni_chowk",
       "cityId": "delhi",
       "placeId": "delhi_chandni_chowk",
-      "category": "date",
       "titleJa": "チャンドニー・チョークで過ごす",
       "activityMinutes": 80
     },
@@ -2789,7 +2783,6 @@
       "id": "gt_delhi_date_lodhi_garden",
       "cityId": "delhi",
       "placeId": "delhi_lodhi_garden",
-      "category": "date",
       "titleJa": "ロディ・ガーデンで過ごす",
       "activityMinutes": 70
     },
@@ -2797,7 +2790,6 @@
       "id": "gt_delhi_date_agrasen_baoli",
       "cityId": "delhi",
       "placeId": "delhi_agrasen_baoli",
-      "category": "date",
       "titleJa": "アグラセン・キ・バオリで過ごす",
       "activityMinutes": 40
     },
@@ -2805,7 +2797,6 @@
       "id": "gt_delhi_date_lotus_temple",
       "cityId": "delhi",
       "placeId": "delhi_lotus_temple",
-      "category": "date",
       "titleJa": "ロータス寺院で過ごす",
       "activityMinutes": 70
     },
@@ -2813,7 +2804,6 @@
       "id": "gt_delhi_date_bangla_sahib",
       "cityId": "delhi",
       "placeId": "delhi_bangla_sahib",
-      "category": "date",
       "titleJa": "グルドワーラ・バングラ・サーヒブで過ごす",
       "activityMinutes": 60
     }

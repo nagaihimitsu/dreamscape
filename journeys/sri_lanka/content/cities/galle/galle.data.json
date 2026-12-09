@@ -54,6 +54,7 @@
         "latitude": 6.0301375,
         "longitude": 80.2150659,
         "backgroundId": "lk_bg_galle_ramparts",
+        "photoAssetId": "lk_img_galle_ramparts",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -106,6 +107,7 @@
         "latitude": 6.0281645,
         "longitude": 80.2171268,
         "backgroundId": "lk_bg_galle_dutch_church",
+        "photoAssetId": "lk_img_galle_dutch_church",
         "openingWindows": [
           {
             "start": 540,
@@ -172,6 +174,7 @@
         "latitude": 6.0281548,
         "longitude": 80.2184438,
         "backgroundId": "lk_bg_galle_maritime_museum",
+        "photoAssetId": "lk_img_galle_maritime_museum",
         "openingWindows": [
           {
             "start": 540,
@@ -250,6 +253,7 @@
         "latitude": 6.3474118,
         "longitude": 80.4990171,
         "backgroundId": "lk_bg_galle_sinharaja",
+        "photoAssetId": "lk_img_galle_sinharaja",
         "openingWindows": [
           {
             "start": 540,
@@ -309,6 +313,7 @@
         "latitude": 6.0245483,
         "longitude": 80.2193733,
         "backgroundId": "lk_bg_galle_lighthouse",
+        "photoAssetId": "lk_img_galle_lighthouse",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -353,6 +358,7 @@
         "latitude": 6.0237063,
         "longitude": 80.217551,
         "backgroundId": "lk_bg_galle_flag_rock",
+        "photoAssetId": "lk_img_galle_flag_rock",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -397,6 +403,7 @@
         "latitude": 6.0261898,
         "longitude": 80.2181569,
         "backgroundId": "lk_bg_galle_pedlar_street",
+        "photoAssetId": "lk_img_galle_pedlar_street",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -441,6 +448,7 @@
         "latitude": 6.0265998,
         "longitude": 80.2195254,
         "backgroundId": "lk_bg_galle_old_dutch_hospital",
+        "photoAssetId": "lk_img_galle_old_dutch_hospital",
         "openingWindows": [
           {
             "start": 540,
@@ -491,6 +499,7 @@
         "latitude": 6.01587,
         "longitude": 80.2378075,
         "backgroundId": "lk_bg_galle_peace_pagoda",
+        "photoAssetId": "lk_img_galle_peace_pagoda",
         "openingWindows": [
           {
             "start": 540,
@@ -549,6 +558,7 @@
         "latitude": 6.0081669,
         "longitude": 80.2443683,
         "backgroundId": "lk_bg_galle_unawatuna",
+        "photoAssetId": "lk_img_galle_unawatuna",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -5488,7 +5498,6 @@
         "id": "lk_galle_main_ramparts",
         "cityId": "galle",
         "placeId": "galle_ramparts",
-        "category": "main",
         "titleJa": "ゴール砦の城壁を巡る",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -5498,7 +5507,6 @@
         "id": "lk_galle_main_dutch_church",
         "cityId": "galle",
         "placeId": "galle_dutch_church",
-        "category": "main",
         "titleJa": "オランダ改革派教会を訪ねる",
         "activityMinutes": 40,
         "contentStatus": "pending_content",
@@ -5508,7 +5516,6 @@
         "id": "lk_galle_main_maritime_museum",
         "cityId": "galle",
         "placeId": "galle_maritime_museum",
-        "category": "main",
         "titleJa": "国立海洋考古学博物館を訪ねる",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -5518,7 +5525,6 @@
         "id": "lk_galle_main_sinharaja",
         "cityId": "galle",
         "placeId": "galle_sinharaja",
-        "category": "main",
         "titleJa": "シンハラージャ森林保護区を巡る",
         "activityMinutes": 270,
         "contentStatus": "pending_content",
@@ -5528,7 +5534,6 @@
         "id": "lk_galle_date_lighthouse",
         "cityId": "galle",
         "placeId": "galle_lighthouse",
-        "category": "date",
         "titleJa": "灯台の下の城壁で海を見る",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -5538,7 +5543,6 @@
         "id": "lk_galle_date_flag_rock",
         "cityId": "galle",
         "placeId": "galle_flag_rock",
-        "category": "date",
         "titleJa": "フラッグ・ロックで夕日を待つ",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5548,7 +5552,6 @@
         "id": "lk_galle_date_pedlar_street",
         "cityId": "galle",
         "placeId": "galle_pedlar_street",
-        "category": "date",
         "titleJa": "ペドラー通りをぶらぶら歩く",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -5558,7 +5561,6 @@
         "id": "lk_galle_date_old_dutch_hospital",
         "cityId": "galle",
         "placeId": "galle_old_dutch_hospital",
-        "category": "date",
         "titleJa": "旧オランダ病院のベランダでひと休みする",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -5568,7 +5570,6 @@
         "id": "lk_galle_date_peace_pagoda",
         "cityId": "galle",
         "placeId": "galle_peace_pagoda",
-        "category": "date",
         "titleJa": "平和塔から海を見下ろす",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5578,7 +5579,6 @@
         "id": "lk_galle_date_unawatuna",
         "cityId": "galle",
         "placeId": "galle_unawatuna",
-        "category": "date",
         "titleJa": "ウナワトゥナの浜を歩く",
         "activityMinutes": 90,
         "contentStatus": "pending_content",

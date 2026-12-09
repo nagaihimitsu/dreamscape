@@ -29,6 +29,7 @@
         "latitude": 45.46389,
         "longitude": 9.19066,
         "backgroundId": "milano_duomo",
+        "photoAssetId": "duomo_milano_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -68,6 +69,7 @@
         "latitude": 45.46564,
         "longitude": 9.19001,
         "backgroundId": "milano_galleria",
+        "photoAssetId": "galleria_milano_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -107,6 +109,7 @@
         "latitude": 45.46621,
         "longitude": 9.17066,
         "backgroundId": "milano_refectory",
+        "photoAssetId": "last_supper_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -154,6 +157,7 @@
         "latitude": 45.46968,
         "longitude": 9.18035,
         "backgroundId": "milano_castello",
+        "photoAssetId": "castello_courtyard_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -193,6 +197,7 @@
         "latitude": 45.4671,
         "longitude": 9.18973,
         "backgroundId": "milano_la_scala_date",
+        "photoAssetId": "la_scala_date_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -232,6 +237,7 @@
         "latitude": 45.47224,
         "longitude": 9.18841,
         "backgroundId": "milano_brera_date",
+        "photoAssetId": "brera_courtyard_case_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -271,6 +277,7 @@
         "latitude": 45.45235,
         "longitude": 9.17701,
         "backgroundId": "milano_darsena_finale",
+        "photoAssetId": "darsena_finale_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -307,6 +314,7 @@
         "latitude": 45.4522736,
         "longitude": 9.1746997,
         "backgroundId": "milano_navigli_date",
+        "photoAssetId": "navigli_date_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -351,6 +359,7 @@
         "latitude": 45.4627,
         "longitude": 9.18777,
         "backgroundId": "milano_san_satiro_date",
+        "photoAssetId": "san_satiro_date_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -395,6 +404,7 @@
         "latitude": 45.46495,
         "longitude": 9.18609,
         "backgroundId": "milano_starbucks_roastery_date",
+        "photoAssetId": "roastery_exterior_date_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -467,6 +477,7 @@
         "latitude": 45.46339,
         "longitude": 9.19023,
         "backgroundId": "milano_novecento_date",
+        "photoAssetId": "novecento_window_photo",
         "sources": [
           {
             "publisher": "Mapcarta / location sources",
@@ -4677,7 +4688,6 @@
         "id": "milano_duomo_01",
         "cityId": "milano",
         "placeId": "p_duomo",
-        "category": "main",
         "titleJa": "An Empty Square, Plus One",
         "activityMinutes": 75
       },
@@ -4685,7 +4695,6 @@
         "id": "milano_galleria_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "main",
         "titleJa": "Excuse Me, You're in the Shot",
         "activityMinutes": 75
       },
@@ -4693,7 +4702,6 @@
         "id": "milano_last_supper_01",
         "cityId": "milano",
         "placeId": "p_supper",
-        "category": "main",
         "titleJa": "Talking with Five Fingers",
         "activityMinutes": 75,
         "startWindows": [
@@ -4713,7 +4721,6 @@
         "id": "milano_castello_01",
         "cityId": "milano",
         "placeId": "p_castello",
-        "category": "main",
         "titleJa": "Before the Nose Is Gone",
         "activityMinutes": 75,
         "startWindows": [
@@ -4733,7 +4740,6 @@
         "id": "milano_city_boss_01",
         "cityId": "milano",
         "placeId": "p_darsena",
-        "category": "main",
         "titleJa": "Who Gets These Ten Seconds?",
         "activityMinutes": 45
       },
@@ -4741,7 +4747,6 @@
         "id": "milano_la_scala_b01",
         "cityId": "milano",
         "placeId": "p_scala",
-        "category": "main",
         "titleJa": "Even a Chair Has a Story",
         "activityMinutes": 40
       },
@@ -4749,7 +4754,6 @@
         "id": "milano_brera_c01",
         "cityId": "milano",
         "placeId": "p_brera",
-        "category": "main",
         "titleJa": "Untying the Blue Cloth",
         "activityMinutes": 40,
         "startWindows": [
@@ -4769,7 +4773,6 @@
         "id": "milano_cafe_01",
         "cityId": "milano",
         "placeId": "p_roastery",
-        "category": "date",
         "titleJa": "It Gets Good When It Cools",
         "activityMinutes": 60,
         "startWindows": [
@@ -4789,7 +4792,6 @@
         "id": "milano_walk_01",
         "cityId": "milano",
         "placeId": "p_duomo",
-        "category": "date",
         "titleJa": "A Photo to Find Me In",
         "activityMinutes": 60
       },
@@ -4797,7 +4799,6 @@
         "id": "milano_invitation_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "date",
         "titleJa": "Leading the Way, One Way Only",
         "activityMinutes": 15
       },
@@ -4805,7 +4806,6 @@
         "id": "milano_night_01",
         "cityId": "milano",
         "placeId": "p_navigli",
-        "category": "date",
         "titleJa": "Walking Off the Beat",
         "activityMinutes": 60,
         "startWindows": [
@@ -4819,7 +4819,6 @@
         "id": "milano_confession_01",
         "cityId": "milano",
         "placeId": "p_darsena",
-        "category": "date",
         "titleJa": "Halfway Across, She Turns to You",
         "activityMinutes": 15
       },
@@ -4827,7 +4826,6 @@
         "id": "milano_reassurance_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "date",
         "titleJa": "A Day Without an Answer",
         "activityMinutes": 15
       },
@@ -4835,7 +4833,6 @@
         "id": "milano_answer_01",
         "cityId": "milano",
         "placeId": "p_darsena",
-        "category": "date",
         "titleJa": "The Day for an Answer",
         "activityMinutes": 15,
         "endWindows": [
@@ -4849,7 +4846,6 @@
         "id": "milano_city_date_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "date",
         "titleJa": "Booking the Way Back",
         "activityMinutes": 60
       },
@@ -4857,7 +4853,6 @@
         "id": "milano_la_scala_date_01",
         "cityId": "milano",
         "placeId": "p_scala",
-        "category": "date",
         "titleJa": "An Encore on Purpose",
         "activityMinutes": 60
       },
@@ -4865,7 +4860,6 @@
         "id": "milano_brera_date_01",
         "cityId": "milano",
         "placeId": "p_brera",
-        "category": "date",
         "titleJa": "One Word Before Looking Back",
         "activityMinutes": 60,
         "startWindows": [
@@ -4885,7 +4879,6 @@
         "id": "milano_navigli_date_01",
         "cityId": "milano",
         "placeId": "p_navigli",
-        "category": "date",
         "titleJa": "Just One Glove",
         "activityMinutes": 60
       },
@@ -4893,7 +4886,6 @@
         "id": "milano_san_satiro_date_01",
         "cityId": "milano",
         "placeId": "p_satiro",
-        "category": "date",
         "titleJa": "A Secret One Step Wide",
         "activityMinutes": 60,
         "startWindows": [
@@ -4913,7 +4905,6 @@
         "id": "milano_starbucks_roastery_date_01",
         "cityId": "milano",
         "placeId": "p_roastery",
-        "category": "date",
         "titleJa": "The Souvenir We Didn't Buy",
         "activityMinutes": 60,
         "startWindows": [
@@ -4933,7 +4924,6 @@
         "id": "milano_fondazione_prada_date_01",
         "cityId": "milano",
         "placeId": "p_prada",
-        "category": "date",
         "titleJa": "Blame It on the Gold",
         "activityMinutes": 60,
         "startWindows": [
@@ -4953,7 +4943,6 @@
         "id": "milano_rain_pause_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "date",
         "titleJa": "Sheltered Together by the Rain",
         "activityMinutes": 15
       },
@@ -4961,7 +4950,6 @@
         "id": "milano_recovery_01",
         "cityId": "milano",
         "placeId": "p_galleria",
-        "category": "date",
         "titleJa": "Taking Turns to Speak",
         "activityMinutes": 15
       },
@@ -4969,7 +4957,6 @@
         "id": "milano_novecento_date_01",
         "cityId": "milano",
         "placeId": "p_novecento",
-        "category": "date",
         "titleJa": "A Name Written in the Air",
         "activityMinutes": 60,
         "startWindows": [
@@ -4989,7 +4976,6 @@
         "id": "milano_maurizio_date_sound",
         "cityId": "milano",
         "placeId": "p_maurizio",
-        "category": "date",
         "titleJa": "Look Apart, Meet Here",
         "activityMinutes": 60,
         "startWindows": [

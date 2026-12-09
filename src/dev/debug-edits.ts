@@ -13,7 +13,7 @@ import { clueRecordAllowed } from "../domain/tourism";
 import { getUsableRoutes } from "../domain/transport";
 import { minimumHomeFare } from "../domain/travel-routes";
 import { clockText, debugDayRange, debugRomanceStages, debugTimeRange, type DebugRomanceStage } from "./debug-query";
-import { cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
+import { cityDateSceneIds, cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
 
 /**
  * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; 2026-11-16
@@ -206,13 +206,14 @@ export function setDebugMet(state: GameState, id: string, met: boolean): GameSta
 export type DebugStory = { id: string; nameJa: string };
 
 /**
- * The city's main scenes the map starts (docs/17 stage 3c-1: the map event has the scene's ID), in the map's order, without its
- * last (scenario-builders.ts cityFinaleSceneId: playing it leads to the city clear, 旅の進行「都市クリア後」).
+ * The city's main scenes the map starts (docs/17 stage 3c-1: the map event has the scene's ID), in the map's order: not its dates
+ * (scenario-builders.ts cityDateSceneIds) nor its last (cityFinaleSceneId: playing it leads to the city clear, 旅の進行「都市クリア後」).
  */
 export function cityStoryScenes(cityId: string): string[] {
   const finale = cityFinaleSceneId(cityId);
+  const dates = cityDateSceneIds(cityId);
   return getCityContent(cityId).travel.events
-    .filter((event) => event.category === "main" && event.id !== finale && sceneWithoutMoment(event.id)).map((event) => event.id);
+    .filter((event) => !dates.includes(event.id) && event.id !== finale && sceneWithoutMoment(event.id)).map((event) => event.id);
 }
 
 /**

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { landmarkSceneId } from "../dev/scenario-builders";
+import { cityDateSceneIds, landmarkSceneId } from "../dev/scenario-builders";
 import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
@@ -121,7 +121,7 @@ describe("Milan city content", () => {
   it("keeps the city date gated, and makes every date a map scene the others do not wait for (docs/17 stage 4b)", async () => {
     const result = await buildContent(fixture, false);
     const milan = result.scenes.scenes.filter((scene) => scene.cityId === cityData.id);
-    const dateIds = travelData.events.filter((event) => event.category === "date").map((event) => event.id);
+    const dateIds = cityDateSceneIds(cityData.id);
     const date = milan.find((item) => item.id === "milano_city_date_01")!;
     expect(dateIds).toContain(date.id);
     expect(date).toMatchObject({ at: [], when: { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { cityCompleted: "milano" }] },

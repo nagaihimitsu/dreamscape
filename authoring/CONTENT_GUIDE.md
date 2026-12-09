@@ -392,7 +392,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 - 頭の札：`# scene`、題 `# title:`、地図に出る条件 `# when:`・`# until:`（[条件の書き方](#条件の書き方)）、繰り返して遊べるなら `# repeat: always`、デートとして数えるなら `# on_done: count dates`、出典（`# sources: none` か、データファイルの `scenes` の `sources`）、背景 `# background:`。任意で `# hint:`（Debugモードで、鍵のかかった札に出す一言）。
 - 選択：選択の数・選択肢の数は自由です（ふつう2回の選択で、選択肢は3つ）。噛み合いの選択には `# option:` と `# profile:`（`content/romance/response_profiles.json` の `attentive`・`playful`・`honest`・`bold`・`provocative`）を付け、返事を `romance_result` の `positive`・`negative` で書き分けます。決まった増減は `# rel:` です。書き方は下の「[恋愛とInk](#恋愛とink)」にあります。
 - 登録するもの：
-  - 都市のデータファイルの `travel` の `events`：同じIDで、`placeId`（行く地点）、`category: "date"`、`titleJa`、`activityMinutes`。
+  - 都市のデータファイルの `travel` の `events`：同じIDで、`placeId`（行く地点）、`titleJa`、`activityMinutes`。
   - その場所の事実と出典（データファイルの `scenes/catalog.json` の、場面のIDの項目の `sources`）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
 - 実在の旅行編の例：ミラノ編の `cities/milano/milano_roastery.ink` の `milano_cafe_01`、インド編の `cities/delhi/gt_delhi_lodhi_garden.ink`。
 
@@ -749,7 +749,7 @@ B/Cの `reasoning`（欄に書けないので、都市のデータファイル�
 
 [場面を1つにする](../docs/17_ONE_SCENE.md)の段階2b で作った書き方です。見本の編の `cities/mihon/smp_mihon_square.ink`（広場のひと回り）が手本です。
 
-- **地図から行く場面**：種類のない場面（`# scene`）で `# at:` を書かないものは、データファイル（`<都市>.data.json`）の `travel` の `events` に、場面と同じIDの出来事を書くと、地図から行けます。地点・時間・入場料・時間窓は、出来事に今どおり書きます（`category` は段階5まで `main` と書きます）。地図に出る条件は場面の頭の `# when:`・`# until:`、繰り返しは `# repeat:` です。`# repeat: always` の場面は、終えた後も地図に残ります。
+- **地図から行く場面**：種類のない場面（`# scene`）で `# at:` を書かないものは、データファイル（`<都市>.data.json`）の `travel` の `events` に、場面と同じIDの出来事を書くと、地図から行けます。地点・時間・入場料・時間窓は、出来事に今どおり書きます（出来事に種類はありません。何ができる所かは、地点の名前と写真（地点の `photoAssetId`）と場面の題で伝わります）。地図に出る条件は場面の頭の `# when:`・`# until:`、繰り返しは `# repeat:` です。`# repeat: always` の場面は、終えた後も地図に残ります。
 - **話**：地図から行く場面に題（`# title:`）を書くと、その場面は「話」になります。場面が始まるとき題名の札（題と地点の名前・写真）が出て、初めて終えたとき「完」の判が押され、セーブから再開したときの前回までのあらすじにも題と写真が出ます（あらすじの文はありません）。2回目からは札も判も出ません。題のない場面と、`# then:` で続く場面は話になりません。
 - **続く場面**：場面の頭か選択肢の札に `# then: <場面>` を書くと、その場面を終えたすぐ後に、その場面へ続きます（同じ都市の、`# at:` のない場面。続く先の `# when:`・`# repeat:` は読みません）。続く先の `# on_done:` の支払いと帰りの交通費が足りないときは、その選択肢は選べません。ツアーの途中では書けません。地図から行かない場面は、どこかの `# then:` から続く必要があります（どちらからも届かない場面は `content:build` が止めます）。
 - **場面の前後**：`# at: scene <場面>` で、`# at:` のない場面の前（`# priority:` が負）と後（正）に場面を置けます。地図から行く場面には、今どおり `# at: place <地点>` の場面も合います。

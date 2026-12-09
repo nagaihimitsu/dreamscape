@@ -3,6 +3,7 @@ import path from "node:path";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { balanceSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
+import { dateMapSceneIds } from "../src/content/map-scene-roles";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { MIRROR_DIRECTORY } from "./content-layout";
@@ -26,6 +27,7 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   const items = (read("content/encounters/catalog.json") as { items: { id: string; nameJa: string }[] }).items;
   const memoryIds = Object.keys(presentationSchema.parse(read("content/romance/presentation.json")).memories);
   const itemIds = items.map((item) => item.id);
+  const landmarks = (read("content/tourism/catalog.json") as { landmarks: { id: string; cityId: string }[] }).landmarks;
   const balance = balanceSchema.parse(read("content/romance/balance.json"));
   const shared = {
     tours: tourCatalogSchema.parse(read("tours.json")),
@@ -47,8 +49,11 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
       cities: journey.cities.map(({ id }) => {
         const travel = travelCatalogSchema.parse(read(`content/travel/${id}.json`));
         const settings = travelSettingsSchema.parse(read(`content/travel/${id}-settings.json`));
+        const planned = (read(`content/cities/${id}.json`) as { landmarkIdsPlanned: string[] }).landmarkIdsPlanned;
         return { cityId: id, initialBudget: settings.initialBudget, hotelPlaceId: settings.hotelPlaceId, lodgingCost: settings.lodgingCost, rentals: settings.rentals,
-          places: travel.places, events: travel.events, routes: travel.routes };
+          places: travel.places, events: travel.events, routes: travel.routes, dateIds: [...dateMapSceneIds(own, travel, landmarks, id),
+            // An event still to be written (a prototype city's) away from the planned landmarks.
+            ...travel.events.filter((event) => !own.some((scene) => scene.id === event.id) && !planned.includes(event.placeId)).map((event) => event.id)] };
       }),
     };
   });

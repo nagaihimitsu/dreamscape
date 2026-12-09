@@ -76,25 +76,18 @@ describe("Milan travel data references", () => {
   });
 
   it("allows explicitly pending city content only in an unpublished prototype", () => {
-    const original = travel.events.find((event) => event.category === "main")!;
+    const original = travel.events[0];
     const pending = { ...original, id: "prototype_pending_main", contentStatus: "pending_content" as const };
     const candidate = { ...travel, events: [...travel.events, pending] };
     expect(() => validate(candidate)).toThrow(/Pending travel event in playable city/);
-    const runPrototype = (placeIds: string[]) => validateTravelContent(candidate, settings, "milano",
-      landmarks, backgrounds, { allowPendingContent: true, plannedLandmarkIds: placeIds, sceneIds });
-    expect(() => runPrototype([original.placeId])).not.toThrow();
-    expect(() => runPrototype(["wrong_place"])).toThrow(/Invalid pending main/);
-    // A planned date only holds its place (docs/17 stage 4c: no destination).
-    const date = travel.events.find((event) => event.category === "date")!;
-    const pendingDate = { ...date, id: "prototype_pending_date", contentStatus: "pending_content" as const };
-    expect(() => validateTravelContent({ ...travel, events: [...travel.events, pendingDate] }, settings, "milano",
-      landmarks, backgrounds, { allowPendingContent: true, sceneIds })).not.toThrow();
+    // A planned event only holds its place (docs/17 stage 5: a map event has no kind; stage 4c: a date no destination).
+    expect(() => validateTravelContent(candidate, settings, "milano", landmarks, backgrounds, { allowPendingContent: true, sceneIds })).not.toThrow();
     expect(() => validate({ ...candidate, events: [...travel.events, { ...pending, contentStatus: undefined }] }))
       .toThrow("Travel event without its scene (a # scene knot of its ID with no # at:): prototype_pending_main");
   });
 
   it("rejects a map event without its scene (a date's too: stage 4b), wrong background or hotel", () => {
-    const date = travel.events.find((event) => event.category === "date")!;
+    const date = travel.events.find((event) => event.id === "milano_walk_01")!;
     expect(sceneIds).toContain(date.id);
     expect(() => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId }, "milano", landmarks, backgrounds,
       { sceneIds: sceneIds.filter((id) => id !== date.id) })).toThrow(`Travel event without its scene (a # scene knot of its ID with no # at:): ${date.id}`);

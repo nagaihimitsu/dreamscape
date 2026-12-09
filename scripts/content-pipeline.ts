@@ -50,8 +50,7 @@ export async function buildContent(
     const journeyOf = new Map(Object.entries(imageJourneyIndex(sources).journeys)
       .flatMap(([journeyId, assetIds]) => assetIds.map((assetId): [string, string] => [assetId, journeyId])));
     const derived = await prepareDerivedImages(derivedImageList({
-      content: { assets: content.tourism.assets, landmarks: content.tourism.landmarks, backgrounds: content.photoContent.backgrounds },
-      cities: content.photoContent.cities, journeyOf, publicFiles: sources.publicFiles,
+      assets: content.tourism.assets, cities: content.photoContent.cities, journeyOf, publicFiles: sources.publicFiles,
       pictures: [...content.albumImages, ...content.sns.images],
       titles: sources.manifests.flatMap((manifest) => {
         const art = manifest.data.titleArt;

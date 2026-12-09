@@ -11,7 +11,7 @@
 // The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) read their guides in their scenes like any sightseeing stop.
 import { describe, expect, it } from "vitest";
 import { getCityContent, landmarks, scenes } from "../../../src/content";
-import { landmarkOfMapScene, newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
+import { cityDateSceneIds, landmarkOfMapScene, newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
   finishScene, activeSceneEntry, getSceneOptionAvailability,
@@ -26,14 +26,15 @@ const CITY = "milano";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 const roll = () => 0;
 
-const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.category === "main").map((event) => event.id);
+/** The dates: the map scenes neither a landmark's nor the city's last (src/content/map-scene-roles.ts; docs/17 stage 5). */
+const dateIds = cityDateSceneIds(CITY);
+/** The map's other scenes: the landmarks' and the finale. */
+const mainEvents = getCityContent(CITY).travel.events.map((event) => event.id).filter((id) => !dateIds.includes(id));
 // The landmarks' scenes among the map events (docs/17 stages 3c-1, 3c-2), and the specials among them: the ones with a reasoning quiz.
 const landmarkScenes = mainEvents.filter((id) => !!landmarkOfMapScene(id));
 const specials = landmarkScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.reasoning));
 // The specials B and C first, then the stops and the finale (the map scene of no landmark).
 const route = [...specials, ...landmarkScenes.filter((id) => !specials.includes(id)), ...mainEvents.filter((id) => !landmarkScenes.includes(id))];
-/** The dates: the map scenes whose map event is a date (docs/17 stage 4b). */
-const dateIds = getCityContent(CITY).travel.events.filter((event) => event.category === "date").map((event) => event.id);
 /** Whether a scene is a quiz: a map scene's (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a). */
 const isQuizScene = (sceneId: string) => mainEvents.includes(sceneId);
 

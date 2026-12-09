@@ -1,9 +1,8 @@
-import { PLACE_MARK } from "./place-marks";
 import { useEffect, useRef, useState } from "react";
 import type * as L from "leaflet";
 import { useLeaflet, type Leaflet } from "./leaflet";
 import type { TravelPlace } from "../../content/travel-schemas";
-import { escapeHtml, markGlyphs, OSM_TILES } from "./PlaceMap";
+import { escapeHtml, MARK_GLYPH, OSM_TILES } from "./PlaceMap";
 import { motionReduced } from "../../components/reduced-motion";
 import { whenLaidOut } from "./when-laid-out";
 import "./place-map.css";
@@ -44,8 +43,6 @@ type InsetProps = {
   there: TravelPlace;
   /** The selected place's name as the screens write it (placeDisplayName). */
   name: string;
-  /** Its mark: ◆ sightseeing, ♥ a date. */
-  glyph: string;
   /** The places the party has been to (visited-places.ts): their marks carry the stamp of 「行った場所」. */
   visited?: readonly string[];
   /** Each time the view has settled on the marks (after a move, or its animation): what lies over the map can step aside. */
@@ -59,7 +56,7 @@ export function PlaceInsetMap(props: InsetProps) {
   return <div className="place-inset"><div className="place-inset-map" data-testid="place-inset-map" /></div>;
 }
 
-function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: InsetProps & { L: Leaflet }) {
+function LeafletInsetMap({ L, here, there, name, visited = [], onView }: InsetProps & { L: Leaflet }) {
   const [tilesFailed, setTilesFailed] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -119,8 +116,8 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
     // other way round when the selected place lies to the south (2026-11-29: two places a street apart north and south
     // put both names between the marks, over the ring).
     const south = !!from && there.latitude < from.latitude;
-    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">${t("現在地")}</span>`, 32).addTo(group);
-    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === PLACE_MARK.main, glyph === PLACE_MARK.date)}</span><span class="travel-map-marker-label${south ? " is-below" : ""}" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
+    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${MARK_GLYPH}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">${t("現在地")}</span>`, 32).addTo(group);
+    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${MARK_GLYPH}</span><span class="travel-map-marker-label${south ? " is-below" : ""}" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
     // The view needs the frame's size (in a dialog, a frame or so later).
     return whenLaidOut(frame, () => {
       map.invalidateSize();
@@ -141,7 +138,7 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
       if (animate) map.flyToBounds(bounds, { ...padding, duration: INSET_FLY_S });
       else map.fitBounds(bounds, { ...padding, animate: false });
     });
-  }, [L, here, there, name, glyph, visitedKey]);
+  }, [L, here, there, name, visitedKey]);
 
   return <div className="place-inset">
     <div ref={container} className="place-inset-map" data-testid="place-inset-map" />

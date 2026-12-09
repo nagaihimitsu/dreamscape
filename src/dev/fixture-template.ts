@@ -13,7 +13,7 @@
  * roles (the first in manifest order on a tie).
  */
 import type { CityContent, LandmarkDefinition, TourismClue } from "../content";
-import type { Condition } from "../content/condition-schemas";
+import { dateMapSceneIds, landmarkMapScene, lastMapScene } from "../content/map-scene-roles";
 import type { SceneEntry } from "../content/scene-schemas";
 import type { Journey } from "../content/journey-catalog";
 import { isTourOnlyPlace, type TravelEvent, type TravelPlace, type TravelRoute } from "../content/travel-schemas";
@@ -91,40 +91,6 @@ export function findDebugTemplate(content: DebugTemplateContent, cityId?: string
   throw new Error(noTemplateMessage);
 }
 
-/** The scenes a condition needs done (its `done <scene>` parts, alone or in an `all`). */
-export const doneScenesIn = (condition: Condition | undefined): string[] =>
-  !condition ? [] : "all" in condition ? condition.all.flatMap(doneScenesIn) : "sceneDone" in condition ? [condition.sceneDone] : [];
-
-/**
- * A landmark's scene (Debug and tests only; docs/17 stage 3c-2: no landmark names it): of the scenes the map starts (no `# at:`) at
- * the landmark's place, the one that opens its observation (`# observe:`), else the first in the map's order.
- */
-export function landmarkMapScene(scenes: readonly SceneEntry[], travel: Pick<CityContent["travel"], "places" | "events">, cityId: string,
-  landmarkId: string): SceneEntry | undefined {
-  const places = new Set(travel.places.filter((place) => place.landmarkIds?.includes(landmarkId)).map((place) => place.id));
-  const mapScenes = travel.events.filter((event) => places.has(event.placeId)).flatMap((event) =>
-    scenes.find((item) => item.id === event.id && item.kind === "scene" && item.cityId === cityId && !item.at.length) ?? []);
-  return mapScenes.find((item) => item.observe === landmarkId) ?? mapScenes[0];
-}
-
-/**
- * A city's last map scene (Debug and tests only; docs/17 stage 3c-1: the game tells no city finale apart) and its epilogue (its
- * scene with `# on_done: clear`): the scene the map starts (a scene without `# at:`, a map event of its ID) after which the epilogue
- * opens — the one whose `# then:` (head or choice) opens it, or that a scene opening it runs at (`# at: scene <it>`) or needs done
- * (`# when: done <it>`: the sample's last morning).
- */
-export function lastMapScene(scenes: readonly SceneEntry[], events: readonly { id: string }[], cityId: string):
-  { scene: SceneEntry; epilogue: SceneEntry } | undefined {
-  const epilogue = scenes.find((item) => item.cityId === cityId && item.done.clear);
-  if (!epilogue) return undefined;
-  const mapScene = (id: string) => scenes.find((item) => item.id === id && item.kind === "scene" && !item.at.length && events.some((event) => event.id === id));
-  const opens = (scene: SceneEntry) => [scene.then, ...scene.options.map((option) => option.then)]
-    .some((then) => !!then && "scene" in then && then.scene === epilogue.id);
-  const scene = scenes.filter((item) => item.cityId === cityId && opens(item))
-    .flatMap((item) => [item.id, ...item.at.flatMap((at) => ("scene" in at ? [at.scene] : [])), ...doneScenesIn(item.when)])
-    .map(mapScene).find((item) => !!item);
-  return scene && { scene, epilogue };
-}
 
 function templateOf(content: DebugTemplateContent, journey: Journey, cityId: string): DebugTemplate | undefined {
   const city = content.cityContents[cityId];
@@ -156,8 +122,8 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
     const kind = format === "B" ? "contradiction" : "connection";
     return scene?.reasoning?.kind === kind && ownClues(scene.reasoning.caseClueIds) ? [{ scene, landmark }] : [];
   })[0];
-  const date = travel.events.flatMap((event) => {
-    const scene = event.category === "date" ? content.scenes.find((item) => item.id === event.id && !item.at.length && !item.confession) : undefined;
+  const date = dateMapSceneIds(content.scenes, travel, content.landmarks, cityId).flatMap((id) => {
+    const scene = content.scenes.find((item) => item.id === id && !item.at.length && !item.confession);
     return scene ? [{ scene }] : [];
   })[0];
 

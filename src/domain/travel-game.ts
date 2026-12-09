@@ -43,8 +43,8 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   const { travel, travelSettings } = getCityContent(state.currentCityId);
   const event = travel.events.find((item) => item.id === eventId);
   if (!event) return undefined;
-  // A main scene the map starts again after it was done (`# repeat: always`).
-  const isRetry = event.category === "main" && state.doneSceneIds.includes(event.id);
+  // A scene the map starts again after it was done (`# repeat: always`) takes the city's retry time (docs/17 stage 5: any map event).
+  const isRetry = state.doneSceneIds.includes(event.id);
   return {
     ...event,
     activityMinutes: isRetry ? travelSettings.retryMinutes : event.activityMinutes,
@@ -65,12 +65,13 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
   return !!scene && meets(state, scene.when);
 }
 
-/** Whether a main map event is not played yet: a scene the map starts until it is done. */
-export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
+/**
+ * Whether a map event is not played yet: a scene the map starts until it is done (played to its end without 「また今度」).
+ * Every map event alike (docs/17 stage 5: no story or date kind).
+ */
+export function isUnplayedTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
-  if (!event || event.category !== "main") return false;
-  // A scene (docs/17 stage 2b) is done once it was played to its end without 「また今度」.
-  return !!sceneWithoutMoment(eventId) && !state.doneSceneIds.includes(eventId);
+  return !!event && !!sceneWithoutMoment(eventId) && !state.doneSceneIds.includes(eventId);
 }
 
 /** A map event's scene (docs/17 stage 2b) is not offered again once done, unless it repeats (`# repeat: always`). */

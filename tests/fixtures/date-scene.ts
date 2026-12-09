@@ -1,6 +1,6 @@
 /**
  * Tests only: a date as the game plays it since docs/17 stage 4b, a scene the map starts (an Ink knot with `# scene` and no
- * `# at:`, whose map event of category "date" has the scene's ID), and a date made repeatable for the checks of the repeat
+ * `# at:`, whose map event has the scene's ID), and a date made repeatable for the checks of the repeat
  * mechanism (a confession played again after a deferral or a rejection: the journeys' confessions are played once each,
  * 2026-11-13).
  */

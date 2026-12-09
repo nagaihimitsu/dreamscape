@@ -285,6 +285,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const dataFile = displayPath(root, files.file);
     const travelFile = `${dataFile} の travel`;
     const settingsFile = `${dataFile} の travelSettings`;
+    // A map event's kind (docs/17 stage 5): gone, with the map's marks of a story and a date.
+    const kinded = (files.travel as { events?: { id?: unknown; category?: unknown }[] } | undefined)?.events?.find((event) => event && typeof event === "object" && "category" in event);
+    if (kinded)
+      throw new Error(`${travelFile} の地図の出来事 ${String(kinded.id)} の "category" はなくしました（docs/17 段階5：地図の出来事は1種類で、本筋とデートを分けません）。"category" を消してください。何ができる所かは、地点の名前と写真（地点の "photoAssetId"）と場面の題で伝えます。`);
     const travel = parseSourceFile(travelCatalogSchema, travelFile, files.travel);
     return { city: item, travel, travelFile, settingsFile, transit: files.transit, transitFile: `${dataFile} の transit`,
       settings: parseSourceFile(travelSettingsSchema, settingsFile, files.settings) };
@@ -302,8 +306,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   validateBackgroundAssets(publicFiles, presentation.backgrounds, tourism.assets);
   validateBackgroundPlaces(presentation.backgrounds, new Set(travels.flatMap(({ travel }) => travel.places.map((place) => place.id))));
   const wardrobeSceneIds = new Set([
-    // A date is a scene the map starts from its date event (docs/17 stage 4b): the event's ID is the scene's.
-    ...travels.flatMap(({ travel }) => travel.events.filter((event) => event.category === "date").map((event) => event.id)),
+    // A scene the map starts (its map event's ID; docs/17 stage 5: any of them, a date among them, may dress the heroine).
+    ...travels.flatMap(({ travel }) => travel.events.map((event) => event.id)),
     ...tourism.landmarks.map((landmark) => landmark.id),
   ]);
   const characterImages = validateCharacters(publicFiles, characters, {
@@ -1059,7 +1063,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     });
     validateTravelContent(travel, settings, current.id,
       cityLandmarks, presentation.backgrounds,
-      { allowPendingContent: isUnpublished, plannedLandmarkIds: current.landmarkIdsPlanned,
+      { allowPendingContent: isUnpublished,
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
         // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
         sceneIds: taggedScenes.filter((scene) => scene.kind === "scene" && !scene.at.length && scene.cityId === current.id).map((scene) => scene.id) });
@@ -1124,12 +1128,11 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
      */
     photoContent: {
       cities: travels.map(({ city, travel, settings }) => ({
-        city, places: travel.places, hotelPlaceId: settings.hotelPlaceId, settings, shop: shopCatalog.shops.find((shop) => shop.cityId === city.id),
+        city, places: travel.places, settings, shop: shopCatalog.shops.find((shop) => shop.cityId === city.id),
         // The places of the 話 (titled scenes the map starts, docs/17 stage 2b), which the recap looks back on.
         storyPlaceIds: travel.events.filter((event) =>
           taggedScenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.title)).map((event) => event.placeId),
       })),
-      backgrounds: presentation.backgrounds,
     },
     /** The generated mirror's catalogs that differ from the merged sources (the place scenes, the knots' map conditions). */
     catalogOverrides: withGameForms(sources, {

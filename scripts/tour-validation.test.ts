@@ -29,9 +29,9 @@ const travel = (extra: Partial<TravelCatalog> = {}): TravelCatalog => ({
   places: [place("tst_hotel"), place("tst_square"), place("tst_fort", { access: "tour", openingWindows: [{ start: 540, end: 1020 }] })],
   routes: [{ fromPlaceId: "tst_square", toPlaceId: "tst_hotel", mode: "walk", minutes: 20, cost: 0, sources: [guess] }],
   events: [
-    { id: "tst_fort_quiz", cityId: "tst_city", placeId: "tst_fort", category: "main", titleJa: "砦を巡る", activityMinutes: 180, admissionCost: 100 },
-    { id: "tst_square_quiz", cityId: "tst_city", placeId: "tst_square", category: "main", titleJa: "広場", activityMinutes: 60 },
-    { id: "tst_finale", cityId: "tst_city", placeId: "tst_square", category: "main", titleJa: "フィナーレ", activityMinutes: 60 },
+    { id: "tst_fort_quiz", cityId: "tst_city", placeId: "tst_fort", titleJa: "砦を巡る", activityMinutes: 180, admissionCost: 100 },
+    { id: "tst_square_quiz", cityId: "tst_city", placeId: "tst_square", titleJa: "広場", activityMinutes: 60 },
+    { id: "tst_finale", cityId: "tst_city", placeId: "tst_square", titleJa: "フィナーレ", activityMinutes: 60 },
   ],
   ...extra,
 });

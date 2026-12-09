@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/date-scene";
 import { createGame } from "./game";
-import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent, isTravelEventUnlocked, isUnclearedMainTravelEvent, getTravelSleepOptions, sleepAtHotel } from "./travel-game";
+import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent, isTravelEventUnlocked, isUnplayedTravelEvent, getTravelSleepOptions, sleepAtHotel } from "./travel-game";
 import { getTravelDestinations, getTravelWaitOptions, nearestDestinationId } from "./travel-destinations";
 import { groupDestinationEvents, selectNearbyDestinations } from "./travel";
 
@@ -17,19 +17,21 @@ describe("nearest destination", () => {
 /** Milan's six landmarks' scenes, which its finale's # when: names. */
 const mainScenes = ["milano_duomo_01", "milano_galleria_01", "milano_last_supper_01", "milano_castello_01", "milano_la_scala_b01", "milano_brera_c01"];
 
-describe("main travel event completion", () => {
+describe("map event completion", () => {
   it("does not offer or restart done landmarks' scenes, specials or ordinary dates", () => {
     const initial = createGame();
-    expect(isUnclearedMainTravelEvent(initial, "milano_duomo_01")).toBe(true);
-    expect(isUnclearedMainTravelEvent(initial, "milano_la_scala_b01")).toBe(true);
-    expect(isUnclearedMainTravelEvent(initial, "milano_walk_01")).toBe(false);
+    expect(isUnplayedTravelEvent(initial, "milano_duomo_01")).toBe(true);
+    expect(isUnplayedTravelEvent(initial, "milano_la_scala_b01")).toBe(true);
+    // A date's scene is unplayed alike: the map tells no kind of event apart (docs/17 stage 5).
+    expect(isUnplayedTravelEvent(initial, "milano_walk_01")).toBe(true);
     // A date is a scene the map starts (docs/17 stage 4b): done as its scene is.
     const completed = {
       ...initial,
       doneSceneIds: ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"], seenSceneIds: ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"],
     };
-    expect(isUnclearedMainTravelEvent(completed, "milano_duomo_01")).toBe(false);
-    expect(isUnclearedMainTravelEvent(completed, "milano_la_scala_b01")).toBe(false);
+    expect(isUnplayedTravelEvent(completed, "milano_duomo_01")).toBe(false);
+    expect(isUnplayedTravelEvent(completed, "milano_la_scala_b01")).toBe(false);
+    expect(isUnplayedTravelEvent(completed, "milano_cafe_01")).toBe(false);
     for (const id of ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"]) {
       expect(isCompletedTravelEvent(completed, id)).toBe(true);
       expect(getTravelEventAvailability(completed, id, "walk").available).toBe(false);
@@ -56,14 +58,14 @@ describe("main travel event completion", () => {
       doneSceneIds: [...mainScenes], seenSceneIds: [...mainScenes],
     };
     expect(isTravelEventUnlocked(ready, "milano_city_boss_01")).toBe(true);
-    expect(isUnclearedMainTravelEvent(ready, "milano_city_boss_01")).toBe(true);
+    expect(isUnplayedTravelEvent(ready, "milano_city_boss_01")).toBe(true);
     expect(getTravelEventAvailability(ready, "milano_city_boss_01", "walk").available).toBe(true);
-    const dates = Array.from({ length: 5 }, (_, i) => ({ id: `date_${i}`, placeId: `place_${i}`, category: "date" as const, walkMinutes: i + 1, available: true, unclearedMain: false }));
-    const finale = { id: "milano_city_boss_01", placeId: "p_darsena", category: "main" as const, walkMinutes: 30, available: true, unclearedMain: isUnclearedMainTravelEvent(ready, "milano_city_boss_01") };
+    const dates = Array.from({ length: 5 }, (_, i) => ({ id: `date_${i}`, placeId: `place_${i}`, walkMinutes: i + 1, available: true, unplayed: false }));
+    const finale = { id: "milano_city_boss_01", placeId: "p_darsena", walkMinutes: 30, available: true, unplayed: isUnplayedTravelEvent(ready, "milano_city_boss_01") };
     const result = selectNearbyDestinations(groupDestinationEvents([...dates, finale]));
     expect(result.nearby[4].id).toBe("p_darsena");
-    expect(result.recommendedMainId).toBe("p_darsena");
-    expect(isUnclearedMainTravelEvent({ ...ready, doneSceneIds: [...ready.doneSceneIds, "milano_city_boss_01"] }, "milano_city_boss_01")).toBe(false);
+    expect(result.recommendedId).toBe("p_darsena");
+    expect(isUnplayedTravelEvent({ ...ready, doneSceneIds: [...ready.doneSceneIds, "milano_city_boss_01"] }, "milano_city_boss_01")).toBe(false);
   });
 });
 

@@ -26,6 +26,7 @@
         "latitude": 39.77777778,
         "longitude": 64.41027778,
         "backgroundId": "uz_bg_bukhara_ark",
+        "photoAssetId": "uz_img_bukhara_ark",
         "openingWindows": [
           {
             "start": 540,
@@ -75,6 +76,7 @@
         "latitude": 39.77583333,
         "longitude": 64.41416667,
         "backgroundId": "uz_bg_bukhara_poi_kalyan",
+        "photoAssetId": "uz_img_bukhara_poi_kalyan",
         "openingWindows": [
           {
             "start": 540,
@@ -124,6 +126,7 @@
         "latitude": 39.77694444,
         "longitude": 64.40055556,
         "backgroundId": "uz_bg_bukhara_samanid_mausoleum",
+        "photoAssetId": "uz_img_bukhara_samanid_mausoleum",
         "openingWindows": [
           {
             "start": 540,
@@ -173,6 +176,7 @@
         "latitude": 39.77305556,
         "longitude": 64.42027778,
         "backgroundId": "uz_bg_bukhara_lyabi_hauz",
+        "photoAssetId": "uz_img_bukhara_lyabi_hauz",
         "openingWindows": [
           {
             "start": 540,
@@ -214,6 +218,7 @@
         "latitude": 39.77482706,
         "longitude": 64.42736864,
         "backgroundId": "uz_bg_bukhara_chor_minor",
+        "photoAssetId": "uz_img_bukhara_chor_minor",
         "openingWindows": [
           {
             "start": 540,
@@ -255,6 +260,7 @@
         "latitude": 39.77777778,
         "longitude": 64.4075,
         "backgroundId": "uz_bg_bukhara_bolo_hauz",
+        "photoAssetId": "uz_img_bukhara_bolo_hauz",
         "openingWindows": [
           {
             "start": 540,
@@ -296,6 +302,7 @@
         "latitude": 39.776391,
         "longitude": 64.416639,
         "backgroundId": "uz_bg_bukhara_toki_zargaron",
+        "photoAssetId": "uz_img_bukhara_toki_zargaron",
         "openingWindows": [
           {
             "start": 540,
@@ -337,6 +344,7 @@
         "latitude": 39.77583333,
         "longitude": 64.41777778,
         "backgroundId": "uz_bg_bukhara_abdulaziz_khan",
+        "photoAssetId": "uz_img_bukhara_abdulaziz_khan",
         "openingWindows": [
           {
             "start": 540,
@@ -386,6 +394,7 @@
         "latitude": 39.77667906,
         "longitude": 64.41753077,
         "backgroundId": "uz_bg_bukhara_ulugh_beg",
+        "photoAssetId": "uz_img_bukhara_ulugh_beg",
         "openingWindows": [
           {
             "start": 540,
@@ -435,6 +444,7 @@
         "latitude": 39.7732,
         "longitude": 64.4183,
         "backgroundId": "uz_bg_bukhara_magoki_attori",
+        "photoAssetId": "uz_img_bukhara_magoki_attori",
         "openingWindows": [
           {
             "start": 540,
@@ -6493,7 +6503,6 @@
         "id": "uz_bukhara_main_ark",
         "cityId": "bukhara",
         "placeId": "bukhara_ark",
-        "category": "main",
         "titleJa": "アルク城",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -6515,7 +6524,6 @@
         "id": "uz_bukhara_main_poi_kalyan",
         "cityId": "bukhara",
         "placeId": "bukhara_poi_kalyan",
-        "category": "main",
         "titleJa": "ポイ・カリヤン",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -6537,7 +6545,6 @@
         "id": "uz_bukhara_main_samanid_mausoleum",
         "cityId": "bukhara",
         "placeId": "bukhara_samanid_mausoleum",
-        "category": "main",
         "titleJa": "サーマーン朝廟",
         "contentStatus": "pending_content",
         "activityMinutes": 40,
@@ -6559,7 +6566,6 @@
         "id": "uz_bukhara_main_lyabi_hauz",
         "cityId": "bukhara",
         "placeId": "bukhara_lyabi_hauz",
-        "category": "main",
         "titleJa": "リャビ・ハウズ",
         "contentStatus": "pending_content",
         "activityMinutes": 30,
@@ -6581,7 +6587,6 @@
         "id": "uz_bukhara_date_chor_minor",
         "cityId": "bukhara",
         "placeId": "bukhara_chor_minor",
-        "category": "date",
         "titleJa": "チョル・ミノル外観",
         "contentStatus": "pending_content",
         "activityMinutes": 35,
@@ -6603,7 +6608,6 @@
         "id": "uz_bukhara_date_bolo_hauz",
         "cityId": "bukhara",
         "placeId": "bukhara_bolo_hauz",
-        "category": "date",
         "titleJa": "ボロ・ハウズ外観",
         "contentStatus": "pending_content",
         "activityMinutes": 30,
@@ -6625,7 +6629,6 @@
         "id": "uz_bukhara_date_toki_zargaron",
         "cityId": "bukhara",
         "placeId": "bukhara_toki_zargaron",
-        "category": "date",
         "titleJa": "トキ・ザルガロン",
         "contentStatus": "pending_content",
         "activityMinutes": 35,
@@ -6647,7 +6650,6 @@
         "id": "uz_bukhara_date_abdulaziz_khan",
         "cityId": "bukhara",
         "placeId": "bukhara_abdulaziz_khan",
-        "category": "date",
         "titleJa": "アブドゥルアジズ・ハン・マドラサ",
         "contentStatus": "pending_content",
         "activityMinutes": 40,
@@ -6669,7 +6671,6 @@
         "id": "uz_bukhara_date_ulugh_beg",
         "cityId": "bukhara",
         "placeId": "bukhara_ulugh_beg",
-        "category": "date",
         "titleJa": "ウルグ・ベク・マドラサ",
         "contentStatus": "pending_content",
         "activityMinutes": 40,
@@ -6691,7 +6692,6 @@
         "id": "uz_bukhara_date_magoki_attori",
         "cityId": "bukhara",
         "placeId": "bukhara_magoki_attori",
-        "category": "date",
         "titleJa": "マゴキ・アッタリ",
         "contentStatus": "pending_content",
         "activityMinutes": 35,

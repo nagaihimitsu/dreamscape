@@ -29,6 +29,7 @@
         "latitude": 27.17501,
         "longitude": 78.04209,
         "backgroundId": "gt_bg_agra_taj_mahal",
+        "photoAssetId": "gt_img_agra_taj_mahal",
         "openingWindows": [
           {
             "start": 540,
@@ -155,6 +156,7 @@
         "latitude": 27.17602,
         "longitude": 78.02192,
         "backgroundId": "gt_bg_agra_agra_fort",
+        "photoAssetId": "gt_img_agra_agra_fort",
         "openingWindows": [
           {
             "start": 540,
@@ -262,6 +264,7 @@
         "latitude": 27.19281,
         "longitude": 78.03143,
         "backgroundId": "gt_bg_agra_itimad_tomb",
+        "photoAssetId": "gt_img_agra_itimad_tomb",
         "openingWindows": [
           {
             "start": 540,
@@ -353,6 +356,7 @@
         "latitude": 27.17967,
         "longitude": 78.04204,
         "backgroundId": "gt_bg_agra_mehtab_bagh",
+        "photoAssetId": "gt_img_agra_mehtab_bagh",
         "openingWindows": [
           {
             "start": 540,
@@ -449,6 +453,7 @@
         "latitude": 27.09602,
         "longitude": 77.66473,
         "backgroundId": "gt_bg_agra_fatehpur_sikri",
+        "photoAssetId": "gt_img_agra_fatehpur_sikri",
         "openingWindows": [
           {
             "start": 540,
@@ -541,6 +546,7 @@
         "latitude": 27.22042,
         "longitude": 77.9504,
         "backgroundId": "gt_bg_agra_akbar_tomb",
+        "photoAssetId": "gt_img_agra_akbar_tomb",
         "openingWindows": [
           {
             "start": 540,
@@ -621,6 +627,7 @@
         "latitude": 27.205306,
         "longitude": 78.038639,
         "backgroundId": "gt_bg_agra_ram_bagh",
+        "photoAssetId": "gt_img_agra_ram_bagh",
         "openingWindows": [
           {
             "start": 540,
@@ -701,6 +708,7 @@
         "latitude": 27.20086,
         "longitude": 78.03439,
         "backgroundId": "gt_bg_agra_chini_rauza",
+        "photoAssetId": "gt_img_agra_chini_rauza",
         "openingWindows": [
           {
             "start": 540,
@@ -781,6 +789,7 @@
         "latitude": 27.2153,
         "longitude": 77.94272,
         "backgroundId": "gt_bg_agra_mariam_tomb",
+        "photoAssetId": "gt_img_agra_mariam_tomb",
         "openingWindows": [
           {
             "start": 540,
@@ -861,6 +870,7 @@
         "latitude": 27.21162,
         "longitude": 77.96763,
         "backgroundId": "gt_bg_agra_guru_ka_taal",
+        "photoAssetId": "gt_img_agra_guru_ka_taal",
         "openingWindows": [
           {
             "start": 540,
@@ -6861,7 +6871,6 @@
         "id": "gt_agra_main_taj_mahal_battle",
         "cityId": "agra",
         "placeId": "agra_taj_mahal",
-        "category": "main",
         "titleJa": "タージ・マハルを巡る",
         "activityMinutes": 150,
         "admissionCost": 2200
@@ -6870,7 +6879,6 @@
         "id": "gt_agra_main_agra_fort_battle",
         "cityId": "agra",
         "placeId": "agra_agra_fort",
-        "category": "main",
         "titleJa": "アーグラ城を巡る",
         "activityMinutes": 120,
         "admissionCost": 1300
@@ -6879,7 +6887,6 @@
         "id": "gt_agra_main_itimad_tomb_battle",
         "cityId": "agra",
         "placeId": "agra_itimad_tomb",
-        "category": "main",
         "titleJa": "イティマード・ウッダウラ廟を巡る",
         "activityMinutes": 70,
         "admissionCost": 620
@@ -6888,7 +6895,6 @@
         "id": "gt_agra_date_mehtab_bagh",
         "cityId": "agra",
         "placeId": "agra_mehtab_bagh",
-        "category": "date",
         "titleJa": "メヘターブ・バーグで過ごす",
         "activityMinutes": 60,
         "admissionCost": 600
@@ -6897,7 +6903,6 @@
         "id": "gt_agra_main_fatehpur_sikri_battle",
         "cityId": "agra",
         "placeId": "agra_fatehpur_sikri",
-        "category": "main",
         "titleJa": "ファテープル・シークリーを巡る",
         "activityMinutes": 180,
         "admissionCost": 1220
@@ -6906,7 +6911,6 @@
         "id": "gt_agra_date_akbar_tomb",
         "cityId": "agra",
         "placeId": "agra_akbar_tomb",
-        "category": "date",
         "titleJa": "アクバル廟で過ごす",
         "activityMinutes": 80,
         "admissionCost": 620
@@ -6915,7 +6919,6 @@
         "id": "gt_agra_date_ram_bagh",
         "cityId": "agra",
         "placeId": "agra_ram_bagh",
-        "category": "date",
         "titleJa": "ラーム・バーグで過ごす",
         "activityMinutes": 60,
         "admissionCost": 600
@@ -6924,7 +6927,6 @@
         "id": "gt_agra_date_chini_rauza",
         "cityId": "agra",
         "placeId": "agra_chini_rauza",
-        "category": "date",
         "titleJa": "チーニー・カ・ラウザーで過ごす",
         "activityMinutes": 45,
         "admissionCost": 0
@@ -6933,7 +6935,6 @@
         "id": "gt_agra_date_mariam_tomb",
         "cityId": "agra",
         "placeId": "agra_mariam_tomb",
-        "category": "date",
         "titleJa": "マリアム・ウッザマーニー廟で過ごす",
         "activityMinutes": 50,
         "admissionCost": 600
@@ -6942,7 +6943,6 @@
         "id": "gt_agra_date_guru_ka_taal",
         "cityId": "agra",
         "placeId": "agra_guru_ka_taal",
-        "category": "date",
         "titleJa": "グル・カ・タールで過ごす",
         "activityMinutes": 55,
         "admissionCost": 0
@@ -6951,7 +6951,6 @@
         "id": "gt_agra_finale_battle",
         "cityId": "agra",
         "placeId": "agra_taj_mahal",
-        "category": "main",
         "titleJa": "一番いい話",
         "activityMinutes": 30,
         "admissionCost": 2200
@@ -6960,7 +6959,6 @@
         "id": "gt_agra_date_confession",
         "cityId": "agra",
         "placeId": "agra_hotel_hub",
-        "category": "date",
         "titleJa": "屋上の、言いたいこと",
         "activityMinutes": 15,
         "admissionCost": 0
@@ -6969,7 +6967,6 @@
         "id": "gt_agra_date_reassurance",
         "cityId": "agra",
         "placeId": "agra_hotel_hub",
-        "category": "date",
         "titleJa": "チャイが冷めるまで",
         "activityMinutes": 15,
         "admissionCost": 0

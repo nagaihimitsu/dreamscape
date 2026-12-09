@@ -45,6 +45,7 @@
         "latitude": 0.001,
         "longitude": 0.001,
         "backgroundId": "smp_bg_mihon_clock_tower",
+        "photoAssetId": "smp_img_mihon_clock_tower",
         "landmarkIds": [
           "mihon_clock_tower"
         ],
@@ -76,6 +77,7 @@
         "latitude": 0.0015,
         "longitude": -0.001,
         "backgroundId": "smp_bg_mihon_market",
+        "photoAssetId": "smp_img_mihon_market",
         "landmarkIds": [
           "mihon_market"
         ],
@@ -101,6 +103,7 @@
         "latitude": -0.001,
         "longitude": 0.0015,
         "backgroundId": "smp_bg_mihon_library",
+        "photoAssetId": "smp_img_mihon_library",
         "landmarkIds": [
           "mihon_library"
         ],
@@ -627,7 +630,6 @@
         "id": "smp_mihon_main_clock_tower_battle",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "main",
         "titleJa": "止まった針の理由",
         "activityMinutes": 60
       },
@@ -635,7 +637,6 @@
         "id": "smp_mihon_special_b_market",
         "cityId": "mihon",
         "placeId": "mihon_market",
-        "category": "main",
         "titleJa": "誰も時間を守らない？",
         "activityMinutes": 40
       },
@@ -643,7 +644,6 @@
         "id": "smp_mihon_special_c_library",
         "cityId": "mihon",
         "placeId": "mihon_library",
-        "category": "main",
         "titleJa": "記録にない約束",
         "activityMinutes": 40
       },
@@ -651,7 +651,6 @@
         "id": "smp_mihon_date_tower_square",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "date",
         "titleJa": "三時までの席",
         "activityMinutes": 45
       },
@@ -659,7 +658,6 @@
         "id": "smp_mihon_date_confession",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "date",
         "titleJa": "止まった針の下で",
         "activityMinutes": 30
       },
@@ -667,7 +665,6 @@
         "id": "smp_mihon_date_answer",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "date",
         "titleJa": "三時の返事",
         "activityMinutes": 30
       },
@@ -675,7 +672,6 @@
         "id": "smp_mihon_finale_battle",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "main",
         "titleJa": "時計を動かす日",
         "activityMinutes": 45
       },
@@ -683,7 +679,6 @@
         "id": "smp_mihon_square_walk",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",
-        "category": "main",
         "titleJa": "広場のひと回り",
         "activityMinutes": 30
       }

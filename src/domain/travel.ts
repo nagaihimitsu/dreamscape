@@ -4,12 +4,11 @@ import type { TravelEvent, TravelPlace, TravelRoute } from "../content/travel-sc
 export type DestinationEventCandidate = {
   id: string;
   placeId: string;
-  category: "main" | "date";
   /** Walking-route duration, or null when no walking route is registered. */
   walkMinutes: number | null;
   available: boolean;
-  /** Whether this main event has not yet been cleared, independent of availability. */
-  unclearedMain: boolean;
+  /** Whether its scene has not been played to its end yet (docs/17 stage 5: any map event alike), independent of availability. */
+  unplayed: boolean;
 };
 
 export type DestinationPlace<T extends DestinationEventCandidate> = {
@@ -17,7 +16,7 @@ export type DestinationPlace<T extends DestinationEventCandidate> = {
   walkMinutes: number | null;
   events: T[];
   available: boolean;
-  hasAvailableUnclearedMain: boolean;
+  hasAvailableUnplayed: boolean;
 };
 
 export type Coordinate = { id?: string; latitude: number; longitude: number };
@@ -79,20 +78,23 @@ export function groupDestinationEvents<T extends DestinationEventCandidate>(even
     ids.add(event.id);
     let place = places.get(event.placeId);
     if (!place) {
-      place = { id: event.placeId, walkMinutes: event.walkMinutes, events: [], available: false, hasAvailableUnclearedMain: false };
+      place = { id: event.placeId, walkMinutes: event.walkMinutes, events: [], available: false, hasAvailableUnplayed: false };
       places.set(event.placeId, place);
     } else if (place.walkMinutes !== event.walkMinutes) {
       throw new Error("Events at the same place have inconsistent walking times");
     }
     place.events.push(event);
     place.available ||= event.available;
-    place.hasAvailableUnclearedMain ||= event.category === "main" && event.unclearedMain && event.available;
+    place.hasAvailableUnplayed ||= event.unplayed && event.available;
   }
   return [...places.values()];
 }
 
-/** Sort known walking times first, leaving places without a walking route in the list. */
-export function selectNearbyDestinations<T extends Pick<DestinationPlace<DestinationEventCandidate>, "id" | "walkMinutes" | "available" | "hasAvailableUnclearedMain">>(destinations: readonly T[]): { nearby: T[]; other: T[]; recommendedMainId: string | null } {
+/**
+ * Sort known walking times first, leaving places without a walking route in the list. When the five nearest hold nothing
+ * not yet played, the nearest place that does takes the fifth slot (`recommendedId`: free time's 「おすすめ」).
+ */
+export function selectNearbyDestinations<T extends Pick<DestinationPlace<DestinationEventCandidate>, "id" | "walkMinutes" | "available" | "hasAvailableUnplayed">>(destinations: readonly T[]): { nearby: T[]; other: T[]; recommendedId: string | null } {
   if (destinations.some((item) => !item.id || (item.walkMinutes !== null && (!Number.isFinite(item.walkMinutes) || item.walkMinutes < 0))) ||
       new Set(destinations.map((item) => item.id)).size !== destinations.length) {
     throw new Error("Invalid or duplicate destination");
@@ -104,16 +106,16 @@ export function selectNearbyDestinations<T extends Pick<DestinationPlace<Destina
   };
   const sorted = destinations.filter((item) => item.available).sort(compare);
   const nearby = sorted.slice(0, 5);
-  let recommendedMainId: string | null = null;
-  if (nearby.length === 5 && !nearby.some((item) => item.hasAvailableUnclearedMain)) {
-    const nearestMain = sorted.find((item) => item.hasAvailableUnclearedMain);
-    if (nearestMain) {
-      nearby[4] = nearestMain;
-      recommendedMainId = nearestMain.id;
+  let recommendedId: string | null = null;
+  if (nearby.length === 5 && !nearby.some((item) => item.hasAvailableUnplayed)) {
+    const nearestNew = sorted.find((item) => item.hasAvailableUnplayed);
+    if (nearestNew) {
+      nearby[4] = nearestNew;
+      recommendedId = nearestNew.id;
     }
   }
   const selectedIds = new Set(nearby.map((item) => item.id));
-  return { nearby, other: [...sorted.filter((item) => !selectedIds.has(item.id)), ...destinations.filter((item) => !item.available).sort(compare)], recommendedMainId };
+  return { nearby, other: [...sorted.filter((item) => !selectedIds.has(item.id)), ...destinations.filter((item) => !item.available).sort(compare)], recommendedId };
 }
 
 /** Initial geographic bearing; only an identical place ID establishes the current location. */

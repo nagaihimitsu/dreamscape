@@ -178,7 +178,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 乗り物の宣言（`manifest.json` の `transportModes`）：`{ id, nameJa, movingJa, kind, rental?, se? }`。`kind` は演出の絵で、`rail`・`tram`・`bus`・`car`・`three_wheeler`・`bicycle` から選ぶ。徒歩（`walk`）は宣言しない。借りる乗り物は `"rental": true` と、設定の `rentals`。
   - 宿と都市の設定（都市のデータファイルの `travelSettings`）：`hotelPlaceId`、`initialBudget`、`lodgingCost`（`cityPlan.lodgingCost` と同じ）、`retryMinutes`、`notes`（ゲーム用の前提のメモ）、任意の `storyBackgroundId`・`rentals`。
   - 地点（`travel` の `places`）：`id`・`cityId`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds` で観察を指す（合わないと止まる）。デートの地点は、デートの地図の出来事の `placeId` が指す。
-  - 地図の出来事（同じファイルの `events`）：それが始める場面（観光地の場面・推理クイズ・フィナーレ）かデートと同じID、`cityId`・`placeId`・`category`（`main`・`date`）・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
+  - 地図の出来事（同じファイルの `events`）：それが始める場面（観光地の場面・推理クイズ・フィナーレ）かデートと同じID、`cityId`・`placeId`・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
   - 経路（`routes`）：片道ごとに `fromPlaceId`・`toPlaceId`・`mode`・`minutes`・`cost`（片道の `farePartySize` 人分）・`estimation: "game_model"`・`sources`・任意の `transferNote`（40字まで。超えると止まる）。各地点に同じ地点への徒歩0分の経路も置く（ないと止まる）。
   - 交通判断台帳（`transit`、`schemaVersion: 2`）：地点の組（向きを区別）×乗り物ごとに `available`・`not_suitable`・`not_applicable`・`inconclusive` と、`checkedAt`・`reasonJa`・出典。
   - 地点・経路・台帳は手順6の都市のデータファイルにまとめて書ける。
@@ -393,7 +393,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 ### 手順13. 背景・移動画面・タイトルの絵
 
 - 目的と前に要るもの：会話の背景、街歩きの背景、地点の写真札、品物のアイコン、タイトルの絵（場合Bだけ）を整える。写真は手順5の後。描いた絵は手順2の後ならいつでも頼める。
-- 作るもの：会話の背景は `journey.data.json` の `romance/presentation.json`（写真 `imageAssetId`、描いた絵 `imagePath`）、街歩きは都市のデータファイルの `city` の `backdropImagePath` か `backdropAssetId`（どちらか一方）、地点の写真札は都市のデータファイルの `travel` の `photoAssetId`（宿はこの欄だけ）、「待機」「ツアー」の札は `travelSettings` の `waitPhotoAssetId`・`tourPhotoAssetId`、店の札は店の欄 `::: shop` の `photo_asset`、品物は品物の欄 `::: item` の `icon_path`、タイトルは `manifest.json` の `titleArt`。
+- 作るもの：会話の背景は `journey.data.json` の `romance/presentation.json`（写真 `imageAssetId`、描いた絵 `imagePath`）、街歩きは都市のデータファイルの `city` の `backdropImagePath` か `backdropAssetId`（どちらか一方）、地点の写真札は都市のデータファイルの `travel` の地点の `photoAssetId`（札の写真はこの欄だけ。ないと写真のない札）、「待機」「ツアー」の札は `travelSettings` の `waitPhotoAssetId`・`tourPhotoAssetId`、店の札は店の欄 `::: shop` の `photo_asset`、品物は品物の欄 `::: item` の `icon_path`、タイトルは `manifest.json` の `titleArt`。
 - 描いた絵の頼み方・大きさ・受け取り方（WebP、自作の絵の一覧 `own-artwork.json`）：[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章。確かめ方：`npm run content:build` と、スマートフォンの幅で街歩きと会話の画面を見る。
 - インド編では：3都市の移動画面の背景を自作の絵にした（#57。元のJPEGは `journeys/golden_triangle/authoring/backdrops/`）。
 

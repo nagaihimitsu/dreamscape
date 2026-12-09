@@ -41,7 +41,7 @@ import { canStillClearCity, moneyShortNow, type ProgressionSnapshot } from "../.
 import { runtimeProgressionContent } from "../fixtures/progression-content";
 import { activeSceneEntry, insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
-import { cityStart, landmarkOfMapScene } from "../../src/dev/scenario-builders";
+import { cityDateSceneIds, cityStart, landmarkOfMapScene } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
 import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
 import { openOccasion } from "../../src/domain/occasion";
@@ -158,9 +158,8 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 const progressionContent = runtimeProgressionContent();
 /** The map scenes (docs/17 stage 3c-1): the stories done are counted among them, the quizzes among those with a quiz. */
 const mapSceneIds = new Set(progressionContent.mapScenes.map((scene) => scene.id));
-/** The dates: the map scenes whose map event is a date (docs/17 stage 4b). */
-const dateSceneIds = new Set(Object.values(cityContents).flatMap(({ travel }) => travel.events)
-  .filter((event) => event.category === "date" && mapSceneIds.has(event.id)).map((event) => event.id));
+/** The dates: the map scenes neither a landmark's nor the city's last (src/content/map-scene-roles.ts; docs/17 stage 5). */
+const dateSceneIds = new Set(Object.keys(cityContents).flatMap(cityDateSceneIds).filter((id) => mapSceneIds.has(id)));
 const isDate = (id: string) => dateSceneIds.has(id);
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({

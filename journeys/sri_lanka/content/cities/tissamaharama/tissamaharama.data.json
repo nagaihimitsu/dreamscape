@@ -54,6 +54,7 @@
         "latitude": 6.2798842,
         "longitude": 81.4015115,
         "backgroundId": "lk_bg_tissamaharama_yala",
+        "photoAssetId": "lk_img_tissamaharama_yala",
         "openingWindows": [
           {
             "start": 540,
@@ -129,6 +130,7 @@
         "latitude": 6.2797756,
         "longitude": 81.2914823,
         "backgroundId": "lk_bg_tissamaharama_dagoba",
+        "photoAssetId": "lk_img_tissamaharama_dagoba",
         "openingWindows": [
           {
             "start": 540,
@@ -179,6 +181,7 @@
         "latitude": 6.4184571,
         "longitude": 81.3336512,
         "backgroundId": "lk_bg_tissamaharama_kataragama",
+        "photoAssetId": "lk_img_tissamaharama_kataragama",
         "openingWindows": [
           {
             "start": 540,
@@ -237,6 +240,7 @@
         "latitude": 6.2138895,
         "longitude": 81.3348047,
         "backgroundId": "lk_bg_tissamaharama_kirinda",
+        "photoAssetId": "lk_img_tissamaharama_kirinda",
         "openingWindows": [
           {
             "start": 540,
@@ -295,6 +299,7 @@
         "latitude": 6.2891387,
         "longitude": 81.2923054,
         "backgroundId": "lk_bg_tissamaharama_tissa_wewa",
+        "photoAssetId": "lk_img_tissamaharama_tissa_wewa",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -339,6 +344,7 @@
         "latitude": 6.2857004,
         "longitude": 81.2759325,
         "backgroundId": "lk_bg_tissamaharama_yatala",
+        "photoAssetId": "lk_img_tissamaharama_yatala",
         "openingWindows": [
           {
             "start": 540,
@@ -389,6 +395,7 @@
         "latitude": 6.4239927,
         "longitude": 81.3323629,
         "backgroundId": "lk_bg_tissamaharama_kiri_vehera",
+        "photoAssetId": "lk_img_tissamaharama_kiri_vehera",
         "openingWindows": [
           {
             "start": 540,
@@ -439,6 +446,7 @@
         "latitude": 6.4157578,
         "longitude": 81.3344526,
         "backgroundId": "lk_bg_tissamaharama_menik_ganga",
+        "photoAssetId": "lk_img_tissamaharama_menik_ganga",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -483,6 +491,7 @@
         "latitude": 6.2647952,
         "longitude": 81.2395791,
         "backgroundId": "lk_bg_tissamaharama_weerawila_wewa",
+        "photoAssetId": "lk_img_tissamaharama_weerawila_wewa",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -535,6 +544,7 @@
         "latitude": 6.2172007,
         "longitude": 81.3378188,
         "backgroundId": "lk_bg_tissamaharama_kirinda_beach",
+        "photoAssetId": "lk_img_tissamaharama_kirinda_beach",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -5556,7 +5566,6 @@
         "id": "lk_tissamaharama_main_yala",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_yala",
-        "category": "main",
         "titleJa": "ヤーラ国立公園を巡る",
         "activityMinutes": 480,
         "contentStatus": "pending_content",
@@ -5566,7 +5575,6 @@
         "id": "lk_tissamaharama_main_dagoba",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_dagoba",
-        "category": "main",
         "titleJa": "ティッサマハーラーマ大塔を訪ねる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5576,7 +5584,6 @@
         "id": "lk_tissamaharama_main_kataragama",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_kataragama",
-        "category": "main",
         "titleJa": "カタラガマ神殿を訪ねる",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -5586,7 +5593,6 @@
         "id": "lk_tissamaharama_main_kirinda",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_kirinda",
-        "category": "main",
         "titleJa": "キリンダ寺院の岩に登る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5596,7 +5602,6 @@
         "id": "lk_tissamaharama_date_tissa_wewa",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_tissa_wewa",
-        "category": "date",
         "titleJa": "ティッサ湖の土手で夕日を見る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5606,7 +5611,6 @@
         "id": "lk_tissamaharama_date_yatala",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_yatala",
-        "category": "date",
         "titleJa": "ヤタラ仏塔のゾウの壁を見て歩く",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5616,7 +5620,6 @@
         "id": "lk_tissamaharama_date_kiri_vehera",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_kiri_vehera",
-        "category": "date",
         "titleJa": "キリ・ヴェヘラまで並木道を歩く",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5626,7 +5629,6 @@
         "id": "lk_tissamaharama_date_menik_ganga",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_menik_ganga",
-        "category": "date",
         "titleJa": "メニック川のほとりで足を水につける",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5636,7 +5638,6 @@
         "id": "lk_tissamaharama_date_weerawila_wewa",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_weerawila_wewa",
-        "category": "date",
         "titleJa": "ウィーラウィラ湖のほとりで遠くの山を眺める",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -5646,7 +5647,6 @@
         "id": "lk_tissamaharama_date_kirinda_beach",
         "cityId": "tissamaharama",
         "placeId": "tissamaharama_kirinda_beach",
-        "category": "date",
         "titleJa": "キリンダの浜を歩く",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
