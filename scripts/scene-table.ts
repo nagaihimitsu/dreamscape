@@ -54,6 +54,27 @@ export type PlaceTableInput = {
 /** A call of the reasoning quiz (modules.ink) and of a quiz (a quiz block, as the build writes it: scripts/quiz-blocks.ts). */
 const REASONING_CALL = /->\s*reasoning\s*->/u;
 const QUIZ_CALL = /->\s*quiz\s*\(/u;
+/** A call of the scene's observation (modules.ink; docs/17 stage 3a). */
+const OBSERVE_CALL = /->\s*observe\s*->/u;
+/** The lines of a knot's body (comments blanked). */
+const knotBody = (file: PlaceFile, item: PlaceKnot, lines = withoutComments(file.source).split("\n")) =>
+  lines.slice(item.line, (file.knots.find((other) => other.line > item.line)?.line ?? lines.length + 1) - 1);
+
+/**
+ * The scene's observation (docs/17 stage 3a): `# observe: <landmark>` in its head and `-> observe ->` in its knot or the helper knots
+ * it calls (as many as it likes; the walk checks a path meets one). Stops a call without the head tag and the head tag without a call.
+ */
+function sceneObservation(file: PlaceFile, reached: readonly PlaceKnot[], head: PlaceHead, label: string, landmarkCity: (id: string) => string | undefined): void {
+  const lines = withoutComments(file.source).split("\n");
+  const calls = reached.filter((item) => knotBody(file, item, lines).some((line) => OBSERVE_CALL.test(line)));
+  if (calls.length && head.observe === undefined)
+    throw new Error(`-> observe -> needs # observe: <landmark> in the scene's head: ${label} calls it in ${calls.map((item) => item.name).join(", ")} ` +
+      "(the head names whose observation it opens; docs/17 stage 3a)");
+  if (head.observe === undefined) return;
+  if (!calls.length)
+    throw new Error(`# observe: ${head.observe} needs -> observe -> in the scene: ${label} never calls it (write -> observe -> where the observation opens; docs/17 stage 3a)`);
+  if (!landmarkCity(head.observe)) throw new Error(`Unknown landmark in # observe: ${head.observe} (${label})`);
+}
 /**
  * The scene's reasoning quiz (docs/17 stage 2): the data file's (`reasoning` of its item) and its stop, `-> reasoning ->`, written
  * once in the scene's own knot; its roundIndex is how many quiz blocks come before it there (the walk checks every path meets it
@@ -62,7 +83,7 @@ const QUIZ_CALL = /->\s*quiz\s*\(/u;
 function sceneReasoning(file: PlaceFile, knot: PlaceKnot, reached: readonly PlaceKnot[], data: SceneReasoningData | undefined,
   label: string): (SceneReasoningData & { roundIndex: number }) | undefined {
   const lines = withoutComments(file.source).split("\n");
-  const bodyOf = (item: PlaceKnot) => lines.slice(item.line, (file.knots.find((other) => other.line > item.line)?.line ?? lines.length + 1) - 1);
+  const bodyOf = (item: PlaceKnot) => knotBody(file, item, lines);
   const body = bodyOf(knot);
   const stops = body.flatMap((line, index) => REASONING_CALL.test(line) ? [index] : []);
   const elsewhere = reached.find((item) => item !== knot && bodyOf(item).some((line) => REASONING_CALL.test(line)));
@@ -105,7 +126,10 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       if (!head.at.length && head.priority !== undefined)
         throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
           `（# priority: needs # at:）。`);
-      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after observe, after battle or +1)`);
+      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after battle or +1)`);
+      // A scene met from an observation goes back to it (docs/17 stage 3a): a then: would leave the observation behind.
+      if (head.at.some((moment) => "observe" in moment) && (head.then || options.some((option) => option.then)))
+        throw new Error(`A scene at # at: observe takes no # then: (${label}): it goes back to the observation it was met from (docs/17 stage 3a)`);
       if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide or date knot`);
     } else {
       for (const key of ["at", "priority", "repeat"] as const) if (knot.head.some((tag) => tag.key === key))
@@ -129,7 +153,11 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       throw new Error(`クイズの欄と推理クイズは、場面（# scene）に書きます：${label} は # scene: ${head.kind} です` +
         `（a quiz block or a reasoning quiz in a ${head.kind}）。`);
     const reasoning = head.kind === "scene" ? sceneReasoning(file, knot, reached, extra.reasoning, label) : undefined;
-    const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}) };
+    sceneObservation(file, reached, head, label, input.landmarkCity);
+    if (head.observe !== undefined && cityId !== undefined && input.landmarkCity(head.observe) !== cityId)
+      throw new Error(`# observe: ${head.observe} names a landmark of another city (${label} is a scene of ${cityId})`);
+    const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}),
+      ...(head.observe ? { observe: head.observe } : {}) };
     result.push({ head, entry: {
       id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), ...(cityId ? { cityId } : {}),
       story: { storyId: file.storyId, knot: knot.name }, ...(main ? { main: main.main } : {}),
@@ -137,7 +165,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       ...(inserted ? { priority: head.priority } : {}), order,
       repeat: head.repeat ?? "once", people: head.people, ...(head.when && inserted ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
-      ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}),
+      ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}), ...(head.observe ? { observe: head.observe } : {}),
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });
@@ -147,6 +175,8 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
   for (const item of result) if (item.entry.cityId === undefined) {
     if (input.folderCityId) {
       item.entry.cityId = input.folderCityId;
+      if (item.entry.observe !== undefined && input.landmarkCity(item.entry.observe) !== input.folderCityId)
+        throw new Error(`# observe: ${item.entry.observe} names a landmark of another city (${file.storyId} (${item.entry.id}) is a scene of ${input.folderCityId})`);
       continue;
     }
     if (!input.journeyId)
@@ -155,6 +185,9 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     if (!item.entry.at.length)
       throw new Error(`# at: のない場面（地図から行く場面・# then: で続く場面）は、都市のフォルダ（cities/<都市>/）の台本に書いてください：` +
         `${file.storyId} の ${item.entry.id}（A scene without # at: belongs to a city's folder）。`);
+    if (item.entry.observe)
+      throw new Error(`旅行編の場面には # observe: を書けません：${file.storyId} の ${item.entry.id}（観光地はどれか1つの都市のものです）` +
+        `（A scene of the journey's scenario takes no # observe:）。`);
     // A then: moves within a city or starts its epilogue: a scene of every city has none (it would move or end wherever it ran).
     if (item.entry.then || item.entry.options.some((option) => option.then))
       throw new Error(`旅行編の場面には # then: を書けません：${file.storyId} の ${item.entry.id}（どの都市でも起きる場面なので、移る先や` +
@@ -211,6 +244,8 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
   if ("shop" in moment) return known(input.shopCity?.(moment.shop), "shop (shop/catalog.json)");
   // Around another scene (docs/17 stage 2b): of the city of the folder (scene-links.ts checks it is that scene's city).
   if ("scene" in moment) return null;
+  // A landmark's observation (docs/17 stage 3a).
+  if ("observe" in moment) return known(input.landmarkCity(moment.observe), "landmark");
   const city = "depart" in moment ? moment.depart : moment.arrive;
   return known(input.cityExists?.(city) ? city : undefined, "city");
 }
@@ -582,7 +617,9 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
   // `# until:` becomes a `not` in the scene's when, like a `# when: not …`: either closes the repetition.
   const closes = (condition: Condition | undefined): boolean => !!condition && ("not" in condition || ("all" in condition && condition.all.some(closes)));
   const stageFour = (scene: SceneEntry) => scene.at.filter((moment) => keysOf(scene, moment).length > 0);
-  const repeated = inserted.filter((scene) => scene.repeat === "always" && !closes(scene.when) && !hasVisit(scene) && stageFour(scene).length)
+  // A visit's scene and an observation's (`# at: observe`, docs/17 stage 3a) run at most once in each visit, as before.
+  const observed = (scene: SceneEntry) => scene.at.some((moment) => "observe" in moment);
+  const repeated = inserted.filter((scene) => scene.repeat === "always" && !closes(scene.when) && !hasVisit(scene) && !observed(scene) && stageFour(scene).length)
     .map((scene): MomentWarning => ({ kind: "repeat-without-until", message: `Repeated scene without until: ${scene.id} (# repeat: always) has no # until:, ` +
       `so it runs every time ${stageFour(scene).map(momentText).join(", ")} comes` }));
   const afterFinale = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority > 0 : scene.priority === "after battle");

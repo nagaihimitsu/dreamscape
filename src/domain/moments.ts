@@ -23,7 +23,9 @@ export type Moment =
   | { kind: "tour"; tourId: string; stepId: string }
   | { kind: "shop"; shopId: string }
   /** A scene without `# at:` the map or a `# then: <scene>` starts (docs/17 stage 2b); `placeId`: its map event's place. */
-  | { kind: "scene"; sceneId: string; placeId?: string };
+  | { kind: "scene"; sceneId: string; placeId?: string }
+  /** A landmark's observation, as the player goes on from it (a visit's or a scene's `-> observe ->`; docs/17 stage 3a). */
+  | { kind: "observe"; landmarkId: string };
 
 /**
  * Whether one `# at:` of a scene names the moment. `hotel any` and a trip are of the scene's city: its own, or (a scene of the
@@ -41,6 +43,7 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
     case "shop": return "shop" in at && at.shop === moment.shopId;
     case "scene": return ("scene" in at && at.scene === moment.sceneId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
+    case "observe": return "observe" in at && at.observe === moment.landmarkId;
   }
 }
 
@@ -69,6 +72,15 @@ export function momentSchedule(moment: Moment): MomentSchedule {
     (afterPart[part] ??= []).push(scene.id);
   }
   return { before: sided(-1), after: sided(1), afterPart };
+}
+
+/**
+ * The scenes of a landmark's observation (`# at: observe <landmark>`; docs/17 stage 3a), in play order: by priority (smaller
+ * first; any sign: the observation has no main part), the same priority in written order within a place file, then by file name.
+ */
+export function observeScenes(landmarkId: string): string[] {
+  return scenesAt({ kind: "observe", landmarkId })
+    .sort((left, right) => (left.priority as number) - (right.priority as number) || byFile(left, right)).map((scene) => scene.id);
 }
 
 /** The place a map event happens at (a date's or a finale's), if any. */

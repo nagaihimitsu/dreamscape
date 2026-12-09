@@ -13,7 +13,7 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 //
 // Light module (no content loading): unit tests use it directly.
 
-export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
+export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe"] as const;
 export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /**
  * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
@@ -174,8 +174,11 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
   return { storyId, knots, source: kept.join("\n") };
 }
 
-/** The knots of the game's modules.ink a scene may call (a scene's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`. */
-export const MODULE_KNOTS = ["quiz", "reasoning"] as const;
+/**
+ * The knots of the game's modules.ink a scene may call (a scene's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`,
+ * `-> observe ->` (its `# observe:` landmark's observation; docs/17 stage 3a).
+ */
+export const MODULE_KNOTS = ["quiz", "reasoning", "observe"] as const;
 
 /** Whether a story file includes the game's modules.ink (a place file does; stage 5). */
 export const includesModules = (source: string) => /^\s*INCLUDE\s+modules\.ink\s*$/mu.test(withoutComments(source));
@@ -356,6 +359,7 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^tour\s+([a-z][a-z0-9_]*)\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ tour: match[1], step: match[2] }) },
   { pattern: /^shop\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ shop: match[1] }) },
   { pattern: /^scene\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ scene: match[1] }) },
+  { pattern: /^observe\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ observe: match[1] }) },
   { pattern: /^trip\s+([a-z][a-z0-9_]*)((?:\s+(?:from|to)\s+[a-z][a-z0-9_]*)*)$/u, read: (match) => {
     const words = match[2].trim().split(/\s+/u).filter(Boolean);
     const at: SceneAt = { trip: match[1] };
@@ -379,7 +383,8 @@ export function parseAt(value: string): SceneAt {
     if (match) return form.read(match);
   }
   throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, depart <city>, ` +
-    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop> or scene <scene>: ${value}`);
+    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop>, scene <scene> ` +
+    `or observe <landmark>: ${value}`);
 }
 
 /**
@@ -388,8 +393,8 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
-    visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], arrive: [],
-    depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [],
+    visit: ["guide", "battle"], place: ["guide", "battle", "date"], date: ["date"], arrive: [],
+    depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [], observe: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
   if (typeof priority === "string") {
@@ -417,6 +422,8 @@ export type PlaceHead = {
   sources?: "none";
   /** A date's `# hint:` (2026-11-13): its locked card's words in free time while its map condition does not hold. */
   hint?: string;
+  /** `# observe: <landmark>` (docs/17 stage 3a): the landmark whose observation the scene's `-> observe ->` opens. */
+  observe?: string;
 };
 
 /** Read a knot's head tags; throws for a value of the wrong form and for a position its moment lacks (A2, positionProblem). */
@@ -445,6 +452,9 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   const priorityText = single("priority");
   let priority: PlaceHead["priority"];
   if (priorityText !== undefined) {
+    // docs/17 stage 3a: the observation's scenes are a moment of their own, in number order.
+    if (/^after\s+observe$/u.test(priorityText))
+      throw new Error(`# priority: after observe is gone: write # at: observe <landmark> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
     const after = /^after\s+([a-z]+)$/u.exec(priorityText);
     if (after && (AFTER_PARTS as readonly string[]).includes(after[1])) priority = priorityText as PlaceHead["priority"];
     else if (/^[+-]?[0-9]+$/u.test(priorityText)) {
@@ -466,6 +476,13 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   if (sources !== undefined && sources !== "none") throw new Error(`# sources: takes none (list a scene's sources in scenes/catalog.json): ${sources}`);
   const then = single("then");
   const hint = single("hint");
+  const observe = single("observe");
+  if (observe !== undefined) {
+    if (kind !== "scene") throw new Error(`# observe: is a scene's head tag (${knot.name} is a # scene: ${kind}): a guide or a date has no observation call`);
+    ident(observe, "# observe:");
+    if (at.some((moment) => "observe" in moment))
+      throw new Error(`# observe: and # at: observe in one head (${knot.name}): a scene met from an observation opens none of its own (docs/17 stage 3a)`);
+  }
   if (hint !== undefined && kind !== "date")
     throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene${kind === "scene" ? "" : `: ${kind}`} です。デートの knot に書いてください` +
       `（# hint: is a date's head tag; ${knot.name} is a ${kind}）。`);
@@ -480,6 +497,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     ...(then ? { then: parseThen(then) } : {}),
     ...(sources ? { sources } : {}),
     ...(hint ? { hint } : {}),
+    ...(observe ? { observe } : {}),
   };
 }
 

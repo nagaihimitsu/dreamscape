@@ -118,12 +118,19 @@ export function runningMainPayment(state: Readonly<GameState>): Payment {
 }
 
 /**
+ * What the scene waiting at its observation (state.observingScene; docs/17 stage 3a) pays when it is done (its `# on_done: money
+ * -X`): kept back while the scene met there runs, as it was while it ran itself.
+ */
+const observerKeepBack = (state: Readonly<GameState>): number =>
+  state.observingScene ? spendOf(scenes.find((scene) => scene.id === state.observingScene!.sceneId)).money : 0;
+
+/**
  * The money that can be spent now: the budget less the fare home and the main parts' payments kept back (A9). Once a `# then:`
  * is decided, less what the main part running now still pays (the occasion's other parts will not run) and the larger of
- * today's fare home (kept until the then: runs) and what the then: keeps back.
+ * today's fare home (kept until the then: runs) and what the then: keeps back. Less what a scene waiting at its observation pays.
  */
 export function usableMoney(state: Readonly<GameState>): number {
   const keep = keptByThen(state);
-  return keep ? state.travelBudget - runningMainPayment(state).money - Math.max(state.travel.returnReserve, keep.money) - tourKeepBack(state).money
-    : state.travelBudget - state.travel.returnReserve - reservedPayments(state).money;
+  return (keep ? state.travelBudget - runningMainPayment(state).money - Math.max(state.travel.returnReserve, keep.money) - tourKeepBack(state).money
+    : state.travelBudget - state.travel.returnReserve - reservedPayments(state).money) - observerKeepBack(state);
 }

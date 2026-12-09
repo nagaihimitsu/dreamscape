@@ -67,7 +67,7 @@ import { checkTermTags, glossaryTermsOf, glossaryWarnings } from "./glossary-ter
 import { checkEmphasisTags } from "./line-emphasis";
 import { checkTranslationTags } from "./line-translation";
 import { checkHelperKnot } from "./helper-knots";
-import { landmarkOrderError, landmarkParts, tourismCatalogSchema, type VisitPart } from "../src/content/tourism-schemas";
+import { hasObservation, landmarkOrderError, landmarkParts, tourismCatalogSchema, type VisitPart } from "../src/content/tourism-schemas";
 import { validateTourism } from "./tourism-validation";
 import { isTourOnlyPlace, travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { validateTravelContent } from "./travel-validation";
@@ -876,6 +876,12 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       sceneWarn(`${scene.id}: # at: ${momentText(moment)} never runs (no route by ${moment.trip} joins two places as its from and to say)`);
     if (scene.priority === "after date" && "place" in moment && !datesAtPlace(moment.place).length)
       throw new Error(`# priority: after date needs a date at the place: ${scene.id} at place ${moment.place} (A2)`);
+    // A landmark's observation (docs/17 stage 3a): the landmark has one (a visit's or a scene's `-> observe ->` opens it).
+    if ("observe" in moment) {
+      const landmark = tourism.landmarks.find((item) => item.id === moment.observe);
+      if (!landmark) throw new Error(`Unknown landmark in # at: observe ${moment.observe} (${scene.id})`);
+      if (!hasObservation(landmark)) throw new Error(`# at: observe ${moment.observe} needs a landmark with an observation (${scene.id}; A2): ${moment.observe} has observation: false`);
+    }
     if (!("visit" in moment) && !("place" in moment)) continue;
     const written = typeof scene.priority === "string" ? scene.priority.slice("after ".length) : undefined;
     // `after battle` follows a landmark's quiz scene (its `scene` part; docs/17 stage 2c-2).
@@ -885,7 +891,13 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const named = "visit" in moment && moment.visit !== "any";
     const having = landmarksThere.filter((landmark) => landmarkParts(landmark).includes(part));
     if (named ? having.length !== landmarksThere.length : !having.length)
-      throw new Error(`# priority: after ${written} needs a landmark with ${part === "observe" ? "an observation" : part === "scene" ? "a quiz scene (scene:)" : `a ${part}`}: ${scene.id} at ${landmarksThere.map((landmark) => landmark.id).join(", ")} (A2)`);
+      throw new Error(`# priority: after ${written} needs a landmark with ${part === "scene" ? "a quiz scene (scene:)" : `a ${part}`}: ${scene.id} at ${landmarksThere.map((landmark) => landmark.id).join(", ")} (A2)`);
+  }
+  // A scene's observation (`# observe:`, `-> observe ->`; docs/17 stage 3a): of a landmark that has one.
+  for (const scene of placeEntries) if (scene.observe !== undefined) {
+    const landmark = tourism.landmarks.find((item) => item.id === scene.observe);
+    if (!landmark || !hasObservation(landmark))
+      throw new Error(`# observe: ${scene.observe} needs a landmark with an observation (${scene.id}): ${landmark ? "it has observation: false" : "no such landmark"}`);
   }
   // 2.5/2.6's warnings at the moments other than a visit (stage 4): the same priority, a repetition without until, 「また今度」 there.
   // A journey's scene shares each city's moments (scenesByCity); its own warnings come once.
@@ -948,8 +960,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     if (scene.done.clear) epilogueScenarios += contexts.length;
     // A scene's quiz and reasoning quiz (docs/17 stage 2): its calls are answered as the game answers them (every path asks its
     // quiz blocks 1..n once each, in order, and meets the reasoning stop after quiz(roundIndex); A16).
-    const calls = scene.quiz || scene.reasoning ? { calls: { quizzes: scene.quiz?.length ?? 0,
-      ...(scene.reasoning ? { reasoning: { kind: scene.reasoning.kind, roundIndex: scene.reasoning.roundIndex } } : {}) } } : {};
+    // Its observation (`-> observe ->`; docs/17 stage 3a) returns as it goes on: some path meets it.
+    const calls = scene.quiz || scene.reasoning || scene.observe ? { calls: { quizzes: scene.quiz?.length ?? 0,
+      ...(scene.reasoning ? { reasoning: { kind: scene.reasoning.kind, roundIndex: scene.reasoning.roundIndex } } : {}),
+      ...(scene.observe ? { observe: true } : {}) } } : {};
     // A scene may show any registered background (2026-11-13: the street or station it happens at
     // need not be a place of the map; content-ownership.ts keeps it to the journey's own).
     for (const variables of contexts) withContext(label, () => walkScene({ ...base, variables: { ...variables, ...(scene.quiz || scene.reasoning ? SCENE_CALL_VARIABLES : {}) },

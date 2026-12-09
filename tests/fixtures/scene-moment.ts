@@ -1,5 +1,5 @@
 import {
-  landmarkOfScene, sceneVisitSlot, getObservationSceneAvailability, startObservationScene,
+  landmarkOfScene, observedLandmarkOfScene, sceneVisitSlot, getObservationSceneAvailability, startObservationScene,
 } from "../../src/domain/scene";
 import { landmarks } from "../../src/content";
 import { advanceOccasion } from "../../src/domain/occasion";
@@ -12,7 +12,7 @@ import { readGuide } from "./read-guide";
 
 // An encounter never starts from free time (that start was removed with the save
 // format v14; condition system decision 7). These helpers meet one at its
-// landmark's visit (while observing it, or before or after its main part by its
+// landmark's visit (from its observation, `# at: observe`, or before or after its main part by its
 // # priority:) with the game's own functions, for unit tests whose states are
 // planted or built. The scenes of other moments (a date, the finale, the hotel,
 // a trip…; stage 4) run through their moment instead (occasion.ts, moments.ts).
@@ -53,7 +53,8 @@ function inFreeTime(state: GameState): GameState {
 export function meetScene(state: GameState, sceneId: string, nextRoll: () => number = () => 0): GameState {
   const landmarkId = landmarkOf(sceneId);
   const slot = sceneVisitSlot(sceneId);
-  if (slot !== "observe") {
+  // Met from the landmark's observation (`# at: observe`; docs/17 stage 3a) below; else at its visit.
+  if (!observedLandmarkOfScene(sceneId)) {
     // Before, after a part or after the main group: the visit's occasion from the map (as Debug opens it).
     const free = inFreeTime(state);
     try { return startInsertedScene(free, sceneId, nextRoll()); }

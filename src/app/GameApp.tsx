@@ -75,6 +75,7 @@ import "../features/journey/journey.css";
 import {
   advanceTourismGuide,
   discoverClue,
+  openObservationLandmark,
   replayTourismGuide,
 } from "../domain/tourism";
 
@@ -183,7 +184,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, TourismScreen, FreeTimeHub, SceneScreen } = screenViews();
+  const { RomanceScene, TourismScreen, SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -470,9 +471,11 @@ export function GameApp({
   const active = game?.activeDate;
   // The 「交際開始」 screen is a step of the date's occasion (stage 3b, 3.9 (c)): saved, so a reload shows it again.
   const showRomanceEnding = !!game && screenFor(game) === "romance_ending";
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a) shows as a visit's: the observation, no dialogue window.
+  const sceneObservationId = game?.activeScene ? openObservationLandmark(game) : undefined;
   const conversationActive = !!(
     active ||
-    game?.activeScene ||
+    (game?.activeScene && !sceneObservationId) ||
     game?.activeTourism?.phase === "guide"
   );
   // 「写真の札」 and the print of a photo shown large (usePhotoNotice.ts).
@@ -486,7 +489,7 @@ export function GameApp({
   const lineItemOutId = lineFrameOnScreen(game)?.itemOut?.itemId;
   const itemOutLeave = useItemShowLeave(lineItemOutId, game?.inventory, replacedGame);
   const mobilePlayActive = conversationActive;
-  const mobileObservationActive = game?.activeTourism?.phase === "exploring";
+  const mobileObservationActive = game?.activeTourism?.phase === "exploring" || !!sceneObservationId;
   const idle =
     game &&
     !game.activeDate &&
@@ -660,7 +663,16 @@ export function GameApp({
             start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
               difficulty, onDifficulty: setDifficulty, journeyId, guide: guideWanted, onGuide: setGuideWanted, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
-        ) : moments.packingScene ? moments.packingScene : encounter ? (
+        ) : moments.packingScene ? moments.packingScene : encounter && sceneObservationId ? (
+          <SceneObservationScreen
+            key={`${encounter.active.runId}-observe-${sceneEpoch}`}
+            game={game}
+            landmarkId={sceneObservationId}
+            onDiscover={(id) => game.discoveredClueIds.includes(id) || commit((state) => discoverClue(state, id, game.revision))}
+            onNotebook={note.openClues}
+            onProceed={() => commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))}
+          />
+        ) : encounter ? (
           <SceneScreen
             autoAdvanceEnabled={displaySettings.value.autoAdvance}
             readSkip={readLines}

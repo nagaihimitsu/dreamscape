@@ -444,8 +444,8 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 === eg_cairo_khan_fanous ===
 # scene
 # title: 一年中のランタン
-# at: visit cairo_khan_el_khalili
-# priority: after observe
+# at: observe cairo_khan_el_khalili
+# priority: +1
 # person: eg_cairo_fanous_seller
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator

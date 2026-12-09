@@ -142,7 +142,7 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     expect(getTravelEventAvailability({ ...departed, travel: { ...departed.travel, activeEvent: null } }, EPISODE, "walk").available).toBe(false);
     const opened = restore(startTravelEventScene(departed, EPISODE, () => 0));
     expect(opened.activeTourism?.landmarkId).toBe(LANDMARK);
-    // While observing (as an encounter after observe would), money spent does not refuse the way on to the quiz scene either.
+    // While observing (as a scene met there, # at: observe, would), money spent does not refuse the way on to the quiz scene either.
     normal.when = { money: { atLeast: 30 } };
     const observing = restore(readGuide(opened));
     expect(observing.activeTourism?.phase).toBe("exploring");

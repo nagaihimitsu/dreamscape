@@ -186,7 +186,7 @@ describe("the main parts' shape and the progression check in the build (unified 
     await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "brera_case", (landmark: { observation?: boolean }) => {
       landmark.observation = false;
     });
-    // The Brera student is a knot of Brera's place file, met after the observation (# priority: after observe).
-    await expect(buildContent(fixture, false)).rejects.toThrow("# priority: after observe needs a landmark with an observation: brera_sitter at brera_case (A2)");
+    // The Brera student is a knot of Brera's place file, met from the observation (# at: observe brera_case; docs/17 stage 3a).
+    await expect(buildContent(fixture, false)).rejects.toThrow("# at: observe brera_case needs a landmark with an observation (brera_sitter; A2): brera_case has observation: false");
   });
 });

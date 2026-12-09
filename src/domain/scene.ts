@@ -7,7 +7,7 @@ import { secureRomanceRoll } from "../random/romance-source";
 import { canAccessFreeTime, recordSceneEpisodes } from "./chapter";
 import { evaluateProgression, type Availability, type GameState } from "./game";
 import type { ActiveScene } from "./scene-state";
-import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls } from "./scene-quiz";
+import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls, withSceneStep } from "./scene-quiz";
 import { beginLandmarkObservation, startTourismScene } from "./tourism";
 import { meets } from "./conditions";
 import { advanceOccasion, commitThen, leaveObservation, occasionSteps, planThen } from "./occasion";
@@ -19,7 +19,7 @@ import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
 import { usableMoney } from "./reservations";
 import { INSERTED_KINDS, type SceneEntry } from "../content/scene-schemas";
-import { storyScene } from "./moments";
+import { observeScenes, storyScene } from "./moments";
 import { withLivedTimes } from "./lived-times";
 
 /**
@@ -54,11 +54,17 @@ function sceneLandmarks(scene: SceneEntry): string[] {
     : !("visit" in moment) ? [] : moment.visit === "any" ? landmarks.filter((landmark) => sceneRunsIn(scene, landmark.cityId)).map((landmark) => landmark.id) : [moment.visit]))];
 }
 /**
- * The landmark an inserted scene is drawn at (its heading's place and photo): the first one its `# at:` visits. A scene at no
- * visit (a date's, the hotel's, a trip's…; stage 4) and a journey's scene (it runs in every city of its journey) have none.
+ * The landmark an inserted scene is drawn at (its heading's place and photo): the first one its `# at:` visits, else the one it
+ * observes at (`# at: observe`; docs/17 stage 3a). A scene at no visit (a date's, the hotel's, a trip's…; stage 4) and a journey's
+ * scene (it runs in every city of its journey) have none.
  */
 export function sceneLandmarkId(scene: SceneEntry): string | undefined {
-  return scene.cityId === undefined ? undefined : sceneLandmarks(scene)[0];
+  return scene.cityId === undefined ? undefined
+    : sceneLandmarks(scene)[0] ?? scene.at.flatMap((moment) => ("observe" in moment ? [moment.observe] : []))[0];
+}
+/** The landmark whose observation an inserted scene runs at (`# at: observe`; docs/17 stage 3a), by its ID. */
+export function observedLandmarkOfScene(id: string): string | undefined {
+  return findScene(id)?.at.flatMap((moment) => ("observe" in moment ? [moment.observe] : []))[0];
 }
 /** The landmark an inserted scene is drawn at, by its ID. */
 export function landmarkOfScene(id: string): string | undefined {
@@ -82,14 +88,14 @@ const momentEntries = (): MomentEntry[] => insertedScenes().flatMap((scene) => s
 })));
 /** The inserted scenes of a slot of the landmark's visit, in play order. */
 export const landmarkVisitOrder = (landmarkId: string, slot: VisitSlot) => visitOrder(momentEntries(), landmarkId, slot);
-/** The slot of an encounter's landmark visit it runs in (before the main part, after a part, while observing, after it). */
+/** The slot of an encounter's landmark visit it runs in (before the main part, after a part, after it). */
 export function sceneVisitSlot(sceneId: string): VisitSlot | undefined {
   const scene = findScene(sceneId);
   return scene && visitSlot(scene.priority);
 }
 /**
- * The inserted scenes of a landmark's visit by place in its order (the occasion's sequence, occasion.ts): `after observe` runs from
- * the observation; `after battle` follows the landmark's scene (its quiz; docs/17 stage 2c-2).
+ * The inserted scenes of a landmark's visit by place in its order (the occasion's sequence, occasion.ts): `after battle` follows the
+ * landmark's scene (its quiz; docs/17 stage 2c-2). (The observation's are `# at: observe`: observeScenes.)
  */
 export function sceneSchedule(landmarkId: string): { before: string[]; after: string[]; afterPart: Record<string, string[]> } {
   return { before: landmarkVisitOrder(landmarkId, "before"), after: landmarkVisitOrder(landmarkId, "after"),
@@ -173,52 +179,81 @@ function beginScene(state: GameState, scene: SceneEntry): GameState {
   const step = beginStory(storyId, state, variables(state), state.memories, state.inventory,
     getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state));
   const next = { ...state, revision: state.revision + 1 };
-  // A scene that opens on a quiz (no line before it) waits at its question.
-  return { ...next, activeScene: settleSceneStep({
+  // A scene that opens on a quiz (no line before it) waits at its question (on an observation: at it).
+  return withSceneStep(next, settleSceneStep({
     sceneId: id, runId: `${id}:${next.revision}`, contentHash: scene.fingerprint,
     storyId, storyHash: storyFingerprint(storyId), storyState: step.storyState, frame: step.frame, chosen: [],
-  }, scene, step) };
+  }, scene, step));
+}
+
+/** Whether a scene runs at the landmark's observation (`# at: observe <landmark>`; docs/17 stage 3a). */
+export const observesAt = (scene: Pick<SceneEntry, "at">, landmarkId: string) => scene.at.some((at) => "observe" in at && at.observe === landmarkId);
+
+/**
+ * The scene waiting at its observation now (`-> observe ->`; docs/17 stage 3a) and its landmark (`# observe:`): none while a scene
+ * met from it runs (observingScene).
+ */
+function sceneObserver(state: GameState): { active: ActiveScene; landmarkId: string } | undefined {
+  const active = state.activeScene;
+  const landmarkId = active?.call === "observe" && !state.observingScene ? findScene(active.sceneId)?.observe : undefined;
+  return active && landmarkId ? { active, landmarkId } : undefined;
 }
 
 /**
- * An `after observe` encounter can start from the observation of the landmark's visit now: the occasion's landmark, not
- * started in this occasion, and the scene's own rules (getSceneEntryAvailability).
+ * The landmark of the observation the player goes on from (「進む」): a scene's (`-> observe ->`), the visit's occasion's while it
+ * observes, or (an observation opened outside a map trip: Debug, tests) the open one's.
+ */
+function observationLandmark(state: GameState): string | null {
+  const observer = sceneObserver(state);
+  if (observer) return observer.landmarkId;
+  if (state.occasion) return state.occasion.at === "main:observe" ? state.occasion.landmarkId : null;
+  return state.activeTourism?.phase === "exploring" ? state.activeTourism.landmarkId : null;
+}
+
+/**
+ * A `# at: observe` scene (docs/17 stage 3a) can start from the observation of its landmark now (a visit's or a scene's): not started
+ * in this occasion, and the scene's own rules (getSceneEntryAvailability; a scene's observer keeps its `# on_done:` payment back).
  */
 export function getObservationSceneAvailability(state: GameState, id: string): Availability {
   const scene = findScene(id);
   const occasion = state.occasion;
-  // The observation's landmark: the occasion's, or (an observation opened outside a map trip: Debug, tests) the open one's.
-  const landmarkId = occasion ? occasion.landmarkId : state.activeTourism?.phase === "exploring" ? state.activeTourism.landmarkId : null;
-  if (!scene || !sceneRunsIn(scene, state.currentCityId) || visitSlot(scene.priority) !== "observe" || !landmarkId ||
-      (occasion && occasion.at !== "main:observe") || !sceneRunsAt(id, landmarkId) || !state.visitedLandmarkIds.includes(landmarkId) ||
+  const observer = sceneObserver(state);
+  const landmarkId = observationLandmark(state);
+  if (!scene || !sceneRunsIn(scene, state.currentCityId) || !landmarkId || !observesAt(scene, landmarkId) || !state.visitedLandmarkIds.includes(landmarkId) ||
       (state.activeTourism && (state.activeTourism.phase !== "exploring" || state.activeTourism.landmarkId !== landmarkId)) ||
-      state.activeDate || state.activeScene ||
+      state.activeDate || (state.activeScene && !observer) || state.observingScene ||
       occasion?.started.includes(id) || (scene.repeat !== "always" && state.doneSceneIds.includes(id)))
     return unavailable(t("今は話しかけられません。"));
-  return getSceneEntryAvailability({ ...state, activeTourism: null }, scene);
+  return getSceneEntryAvailability({ ...state, activeTourism: null, activeScene: null, observingScene: observer?.active ?? null }, scene);
 }
 
-/** The next `after observe` encounter that can start from the observation now (the observation's 「進む」, and on returning to it). */
+/** The next `# at: observe` scene that can start from the observation now (its 「進む」, and on returning to it). */
 export function nextObservationScene(state: GameState): string | undefined {
-  const landmarkId = state.occasion?.landmarkId ?? state.activeTourism?.landmarkId;
-  return landmarkId ? landmarkVisitOrder(landmarkId, "observe").find((item) => getObservationSceneAvailability(state, item).available) : undefined;
+  const landmarkId = observationLandmark(state);
+  return landmarkId ? observeScenes(landmarkId).find((item) => getObservationSceneAvailability(state, item).available) : undefined;
 }
 
 /**
- * Start an encounter met from the observation: it returns to the observation (the occasion's position stays there). An
- * observation opened outside a map trip (Debug, tests) gains its occasion here: a visit without a map event (its
- * observation, then the landmark's scene).
+ * Start a scene met from the observation: it returns to the observation. A visit's (the occasion's position stays there); an
+ * observation opened outside a map trip (Debug, tests) gains its occasion here: a visit without a map event (its observation, then
+ * the landmark's scene). A scene's (`-> observe ->`): the scene waits at its observation (observingScene) until this one ends.
  */
 export function startObservationScene(state: GameState, id: string, expectedRevision: number): GameState {
   if (state.revision !== expectedRevision || !getObservationSceneAvailability(state, id).available) return state;
+  const observer = sceneObserver(state);
+  if (observer) {
+    const occasion = state.occasion;
+    if (!occasion) return state;
+    return beginMomentScene({ ...state, activeScene: null, observingScene: observer.active, occasion: { ...occasion, started: [...occasion.started, id] } }, id);
+  }
   const occasion = state.occasion ?? { kind: "visit" as const, eventId: null, landmarkId: state.activeTourism!.landmarkId,
     parts: ["observe" as const, "scene" as const], ran: ["observe" as const], at: "main:observe", started: [] };
   return beginMomentScene({ ...state, activeTourism: null, occasion: { ...occasion, started: [...occasion.started, id] } }, id);
 }
 
-/** Start the next eligible encounter of the observation, once per visit. */
+/** Start the next eligible scene of the observation (a visit's or a scene's), once per occasion. */
 export function startNextObservationScene(state: GameState): GameState {
-  const id = state.activeTourism?.phase === "exploring" ? nextObservationScene(state) : undefined;
+  const id = state.activeTourism?.phase === "exploring" || sceneObserver(state) ? nextObservationScene(state) : undefined;
   return id ? startObservationScene(state, id, state.revision) : state;
 }
 
@@ -249,21 +284,33 @@ export function visitedLandmarkOfEvent(eventId: string): string | undefined {
 /** What finishing the open encounter leads to: back to the observation, on to more of the occasion, or free time (the finish button's label). */
 export function sceneLeadsOnward(state: GameState): "observe" | "onward" | false {
   if (!state.activeScene || !sceneCanFinish(state)) return false;
-  const after = advanceOccasion(finishScene(state, state.revision), () => 0);
+  const finished = finishScene(state, state.revision);
+  // Met from a scene's observation (docs/17 stage 3a): back to it.
+  if (state.observingScene && finished.activeScene?.call === "observe") return "observe";
+  const after = advanceOccasion(finished, () => 0);
   if (after.activeTourism?.phase === "exploring") return "observe";
   return after.activeScene || after.activeTourism || after.activeDate ? "onward" : false;
 }
 
-/** The observation's 「進む」: the next waiting `after observe` encounter, else the next main part. */
+/**
+ * The observation's 「進む」: the next waiting `# at: observe` scene; else, in a visit, its next main part, and in a scene (`-> observe
+ * ->`; docs/17 stage 3a), the scene reads on from its call.
+ */
 export function proceedFromTourism(state: GameState, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   if (state.revision !== expectedRevision) return state;
   const next = startNextObservationScene(state);
-  return next !== state ? next : state.occasion ? leaveObservation(state, nextRoll) : startTourismScene(state, expectedRevision);
+  if (next !== state) return next;
+  const observer = sceneObserver(state);
+  if (observer) return state.occasion?.logo ? state : returnFromSceneCall(state, observer.active);
+  return state.occasion ? leaveObservation(state, nextRoll) : startTourismScene(state, expectedRevision);
 }
 
 /** After an encounter's action, its occasion goes on (the next scene, the observation again, the next part, or its end). */
 export function continueAfterScene(previous: GameState, next: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
-  if (next === previous || next.activeScene) return next;
+  if (next === previous) return next;
+  // Back at a scene's observation (docs/17 stage 3a): the next waiting scene of it starts (once per occasion).
+  if (previous.observingScene && !next.observingScene && sceneObserver(next)) return startNextObservationScene(next);
+  if (next.activeScene) return next;
   // Back in the observation: the next waiting encounter of it starts (once per visit).
   if (next.activeTourism?.phase === "exploring" && previous.activeScene) return startNextObservationScene(next);
   return advanceOccasion(next, nextRoll);
@@ -283,7 +330,7 @@ export function chooseScene(state: GameState, index: number, expectedRevision: n
   const chosen = [...active.chosen, { optionId: option?.id ?? `_${choice.index}`, ...(profile ? { result: profile.result, roll: profile.roll } : {}) }];
   const step = selectStoryChoice(activeStoryId(active), active.storyState, active.frame, index, next.memories, {},
     { ...variables(next), ...(profile ? { romance_result: profile.result } : {}) }, next.inventory, sceneConditionReader(next));
-  return { ...next, revision: state.revision + 1, activeScene: settleSceneStep({ ...active, chosen }, scene, step) };
+  return withSceneStep({ ...next, revision: state.revision + 1 }, settleSceneStep({ ...active, chosen }, scene, step));
 }
 
 /** Read on to the next line (a choice or the last line waits; an arrival's city-name logo over it holds it: completeArrivalLogo). */
@@ -294,13 +341,13 @@ export function advanceScene(state: GameState, expectedRevision: number): GameSt
   try { scene = activeSceneEntry(active); }
   catch { return state; }
   if (!sceneRunsIn(scene, state.currentCityId)) return state;
-  // An answer's explanation: the answer goes to Ink as the player leaves it. The line before a call: its quiz or reasoning.
+  // An answer's explanation: the answer goes to Ink as the player leaves it. The line before a call: its quiz, reasoning or observation.
   if (active.call === "feedback") return returnFromSceneCall(state, active);
   if (active.call) return state;
-  if (frameCall(active.frame)) return { ...state, revision: state.revision + 1, activeScene: enterSceneCall(active, scene) };
+  if (frameCall(active.frame)) return withSceneStep({ ...state, revision: state.revision + 1 }, enterSceneCall(active, scene));
   if (active.frame.choices.length || active.frame.ended) return state;
   const step = continueStory(activeStoryId(active), active.storyState, active.frame, state.memories, variables(state), state.inventory, sceneConditionReader(state));
-  return { ...state, revision: state.revision + 1, activeScene: settleSceneStep(active, scene, step) };
+  return withSceneStep({ ...state, revision: state.revision + 1 }, settleSceneStep(active, scene, step));
 }
 
 /** Close the scene: seen; done unless a 「また今度」 was chosen, with its # on_done: (A24: in this one save). */
@@ -321,7 +368,12 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
 }
 
 export function finishScene(state: GameState, expectedRevision: number): GameState {
-  return backToObservation(finishInsertedScene(state, expectedRevision));
+  return backToObservation(backToObserver(finishInsertedScene(state, expectedRevision)));
+}
+
+/** A scene met from a scene's observation returns to it as it closes: the scene waiting there is open again (docs/17 stage 3a). */
+function backToObserver(state: GameState): GameState {
+  return state.activeScene || !state.observingScene ? state : { ...state, activeScene: state.observingScene, observingScene: null };
 }
 
 /** An encounter met from the observation returns to it as it closes (its next one, if any, starts in continueAfterScene). */
@@ -361,19 +413,21 @@ function validateItemUses(state: GameState): void {
 
 /**
  * An encounter in progress belongs to the running occasion (stage 3b): started in it, at its
- * landmark's visit, and either its current step or (an `after observe` one) met from its observation.
+ * landmark's visit, and either its current step or (an `# at: observe` one) met from its observation.
  */
-function validateSceneMoment(state: GameState, scene: SceneEntry): void {
+function validateSceneMoment(state: GameState, scene: SceneEntry, observer: SceneEntry | undefined): void {
   const occasion = state.occasion;
   const fail = () => { throw new Error("場面の時点の記録が一致しません。"); };
+  // Met from a scene's observation (docs/17 stage 3a): of that scene's landmark, started in the occasion; the scene waiting there
+  // is the occasion's own.
+  if (observer) return occasion?.started.includes(scene.id) && observer.observe && observesAt(scene, observer.observe) ? undefined : fail();
   // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>; or a
   // visit's landmark scene (stage 2c-2).
   if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
   if (occasion?.kind === "visit" && occasion.at === "main:scene" && landmarks.some((item) => item.id === occasion.landmarkId && item.sceneId === scene.id)) return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
   // Met from a visit's observation (it returns there).
-  if (occasion.at === "main:observe" && visitSlot(scene.priority) === "observe")
-    return occasion.landmarkId && sceneRunsAt(scene.id, occasion.landmarkId) ? undefined : fail();
+  if (occasion.at === "main:observe" && occasion.landmarkId && observesAt(scene, occasion.landmarkId)) return;
   // A step of the occasion's sequence (a visit's, or a stage-4 moment's: its trip, ticket counter, date, finale, hotel, …), after its part when it follows one.
   const step = occasionSteps(occasion).find((item) => "scene" in item && item.scene === scene.id);
   if (occasion.at !== scene.id || !step || ("after" in step && step.after && !occasion.ran.includes(step.after))) fail();
@@ -407,15 +461,31 @@ export function validateSceneState(state: GameState): void {
     if (giver && !state.doneSceneIds.includes(giver.id)) fail();
   }
   const active = state.activeScene;
-  if (!active) return;
+  if (!active) {
+    if (state.observingScene) fail();
+    return;
+  }
+  if (state.activeDate || state.activeTourism) fail();
+  // The scene waiting at its observation (docs/17 stage 3a) while one met there runs: at its call, the occasion's own.
+  const observing = state.observingScene;
+  if (observing) {
+    if (observing.call !== "observe") fail();
+    const observer = validateRunningScene(state, observing);
+    validateSceneMoment({ ...state, activeScene: observing, observingScene: null }, observer, undefined);
+    validateSceneMoment(state, validateRunningScene(state, active), observer);
+    if (active.call === "observe") fail();
+  } else validateSceneMoment(state, validateRunningScene(state, active), undefined);
+}
+
+/** A running scene as saved: its story, its choices (its own options or free choices; Ink's turn is their count) and its calls. */
+function validateRunningScene(state: GameState, active: ActiveScene): SceneEntry {
+  const fail = (): never => { throw new Error("場面の保存状態が一致しません。"); };
   const scene = activeSceneEntry(active);
   if (!sceneRunsIn(scene, state.currentCityId)) fail();
-  if (state.activeDate || state.activeTourism) fail();
-  validateSceneMoment(state, scene);
   if (active.storyId !== storyOf(scene) || active.storyHash !== storyFingerprint(activeStoryId(active))) fail();
-  // Its choices so far are its own options (or free choices); Ink's turn is their count.
   if (active.chosen.some((item) => !item.optionId.startsWith("_") && !sceneOption(scene, item.optionId))) fail();
   validateStorySnapshot(activeStoryId(active), active.storyState, active.frame,
     { playerName: state.playerName, heroineName: state.heroineName, choiceCount: active.chosen.length }, state.memories, state.inventory);
-  validateSceneCalls(active, scene);
+  validateSceneCalls(active, scene, state.visitedLandmarkIds);
+  return scene;
 }

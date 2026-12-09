@@ -5,7 +5,8 @@
 // conditions' parts. It reads the game's own functions (the order and the entry rules the game uses).
 import { dates, episodes, landmarks } from "../content";
 import type { Condition } from "../content/condition-schemas";
-import { sceneChoiceDisplay, sceneRunsAt, sceneVisitSlot, insertedScenes, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
+import { sceneChoiceDisplay, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
+import { observeScenes } from "../domain/moments";
 import type { GameState } from "../domain/game";
 import { momentStepAvailability, occasionSteps, planThen } from "../domain/occasion";
 import { insertedDoneReserve, sceneById, sceneOption } from "../domain/scene-effects";
@@ -19,7 +20,7 @@ const leaves = (node: ExplainedNode): CandidatePart[] => node.kind === "leaf" ? 
 const partsOf = (state: Readonly<GameState>, condition: Condition | undefined): CandidatePart[] => condition ? leaves(explainCondition(state, condition)) : [];
 const positionOf = (id: string) => {
   const priority = sceneById(id)?.priority;
-  return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "after observe";
+  return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "なし";
 };
 const partNames = { guide: "案内", observe: "観察", date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
   sleep: "眠る", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動", scene: "場面" } as const;
@@ -38,16 +39,21 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
   const steps = occasionSteps(occasion);
   const atIndex = occasion.at === null ? -1 : steps.findIndex((step) => ("scene" in step ? step.scene : `main:${step.part}`) === (occasion.at === "left:observe" ? "main:observe" : occasion.at));
   let nextFound = false;
+  // The scenes of a landmark's observation (`# at: observe`; docs/17 stage 3a), as its 「進む」 meets them.
+  const observeRows = (landmarkId: string, prefix = "") => {
+    for (const id of observeScenes(landmarkId)) {
+      const started = occasion.started.includes(id);
+      rows.push({ position: `${prefix}${positionOf(id)}`, name: sceneName(id),
+        status: started ? (state.activeScene?.sceneId === id ? "実行中" : "済み") : nextObservationScene(state) === id ? "次の候補" : "未到達",
+        reason: started ? "" : momentSceneAvailability({ ...state, activeTourism: null, activeScene: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
+    }
+  };
   steps.forEach((step, index) => {
     if ("part" in step) {
       const ran = occasion.ran.includes(step.part);
       rows.push({ position: "0（本筋）", name: partNames[step.part], status: ran ? (index === atIndex ? "実行中" : "済み") : index < atIndex ? "とばす" : "未到達",
         reason: ran ? "" : index < atIndex ? "この時点では始まらなかった" : "", parts: [] });
-      if (step.part === "observe" && landmark) for (const id of insertedScenes().filter((event) => sceneVisitSlot(event.id) === "observe" && sceneRunsAt(event.id, landmark.id)).map((event) => event.id)) {
-        const started = occasion.started.includes(id);
-        rows.push({ position: positionOf(id), name: sceneName(id), status: started ? "済み" : nextObservationScene(state) === id ? "次の候補" : "未到達",
-          reason: started ? "" : momentSceneAvailability({ ...state, activeTourism: null, activeScene: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
-      }
+      if (step.part === "observe" && landmark) observeRows(landmark.id, "観察 ");
       return;
     }
     const id = step.scene;
@@ -61,6 +67,10 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     if (status === "次の候補") nextFound = true;
     rows.push({ position: positionOf(id), name: sceneName(id), status, reason, parts: partsOf(state, sceneById(id)?.when) });
   });
+  // A scene's observation (`-> observe ->`): the scenes met there, while the scene waits at it or one met there runs.
+  const observer = state.observingScene ?? (state.activeScene?.call === "observe" ? state.activeScene : null);
+  const observed = observer ? sceneById(observer.sceneId)?.observe : undefined;
+  if (observed) observeRows(observed, "場面の観察 ");
   const active = state.activeScene;
   const scene = active && sceneById(active.sceneId);
   const hiddenChoices = active && scene ? active.frame.choices.filter((choice) => sceneChoiceDisplay(state, choice.index).show === "hidden").map((choice) => {

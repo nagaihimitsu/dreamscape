@@ -60,6 +60,8 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
   if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
   if ("scene" in at) return t("「{scene}」で", { scene: names.scene(at.scene) });
+  // At a landmark's observation (docs/17 stage 3a): where it is.
+  if ("observe" in at) return t("{place}で", { place: names.landmark(at.observe) });
   return t("{place}で", { place: names.tour(at.tour) });
 }
 

@@ -78,7 +78,7 @@ export const occasionSchema = z.object({
   landmarkId: stableContentId.nullable(),
   /** The main group decided when it opened, in its order (a visit: its landmark's order; a date: the date and, for a confession, the 「交際開始」 screen). */
   parts: z.array(part),
-  /** A special's revisit (its landmark's scene done): its observation opens only when an `after observe` scene waits at its turn (4.3). */
+  /** A special's revisit (its landmark's scene done): its observation opens only when an `# at: observe` scene waits at its turn (4.3). */
   observeIfWaiting: z.literal(true).optional(),
   /** The main parts that ran in this occasion (`after <part>` runs only after these). */
   ran: z.array(part),

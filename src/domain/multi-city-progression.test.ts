@@ -44,7 +44,7 @@ describe("city-specific progression", () => {
 
   it("starts another city's tourism encounter through observation and respects its item and completion rules", () => {
     const event = { id: "test_tourism_encounter" };
-    const removeEncounter = addTestCityScene({ ...event, at: [{ visit: "test_special_b_landmark" }], when: { item: { id: "test_city_item", is: "held" } } });
+    const removeEncounter = addTestCityScene({ ...event, at: [{ observe: "test_special_b_landmark" }], when: { item: { id: "test_city_item", is: "held" } } });
     encounters.items.push({ id: "test_city_item", cityId: "test_city", nameJa: "試験の品", descriptionJa: "テスト用の品。" });
     try {
       const initial = createGame();

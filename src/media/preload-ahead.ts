@@ -12,7 +12,7 @@ import { openOccasion } from "../domain/occasion";
 import { wornCostume } from "../domain/outfits";
 import { sceneConditionReader } from "../domain/scene-conditions";
 import { scenePerson, speakingPerson } from "../domain/scene-person";
-import { activeGuideStoryId } from "../domain/tourism";
+import { activeGuideStoryId, openObservationLandmark } from "../domain/tourism";
 import { observationPhotoIds } from "../content/tourism-schemas";
 import { beginTravelEvent, type TravelMode } from "../domain/travel-game";
 import { miniGameArtPath } from "../minigames/tag";
@@ -130,8 +130,10 @@ export function observationRequests(state: GameState): PreloadRequest[] {
     return path ? [{ kind: "image" as const, key: path, priority }] : [];
   });
   const tourism = state.activeTourism;
-  const landmark = tourism && landmarks.find((item) => item.id === tourism.landmarkId);
-  return tourism && landmark ? paths(observationPhotoIds(landmark).slice(1), tourism.phase === "exploring" ? "soon" : "idle") : [];
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a) as a visit's.
+  const observed = tourism ? undefined : openObservationLandmark(state);
+  const landmark = landmarks.find((item) => item.id === (tourism?.landmarkId ?? observed));
+  return landmark ? paths(observationPhotoIds(landmark).slice(1), !tourism || tourism.phase === "exploring" ? "soon" : "idle") : [];
 }
 
 /**

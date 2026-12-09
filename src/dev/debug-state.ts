@@ -1,4 +1,5 @@
-import { landmarkOfScene, sceneVisitSlot, insertedScenes, insertedSceneTitle, landmarkVisitOrder, sceneLandmarkId } from "../domain/scene";
+import { landmarkOfScene, insertedScenes, insertedSceneTitle, observedLandmarkOfScene, sceneLandmarkId } from "../domain/scene";
+import { observeScenes } from "../domain/moments";
 import { sceneById } from "../domain/scene-effects";
 import { dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
@@ -33,7 +34,7 @@ export type DebugTarget = { id: string; name: string; unavailable?: string; unav
 const TOUR_ONLY = { unavailable: "ツアーの場面（scene=tour）から開けます", unavailableKind: "tour" as const };
 
 /**
- * Debug's states hold no items: items come only from encounters. An encounter met while observing
+ * Debug's states hold no items: items come only from encounters. An encounter met from an observation (`# at: observe`)
  * starts after the observation's scenes before it, played with their first choices (startInsertedScene),
  * so one whose every choice needs an item that no such scene gives never starts there (its observation
  * refuses it: 必要な品物を持っていません). One met before or after a landmark's main part follows its
@@ -42,9 +43,9 @@ const TOUR_ONLY = { unavailable: "ツアーの場面（scene=tour）から開け
  */
 function encounterTarget(item: SceneEntry): DebugTarget {
   const name = insertedSceneTitle(item.id);
-  if (sceneVisitSlot(item.id) !== "observe") return { id: item.id, name };
-  const landmarkId = sceneLandmarkId(item);
-  const order = landmarkId ? landmarkVisitOrder(landmarkId, "observe") : [];
+  const landmarkId = observedLandmarkOfScene(item.id);
+  if (!landmarkId) return { id: item.id, name };
+  const order = observeScenes(landmarkId);
   const givenBefore = new Set(order.slice(0, Math.max(0, order.indexOf(item.id))).flatMap((id) => sceneById(id)?.done.items ?? []));
   // The item a choice gives away or uses (`# give:`, `# use:`): it needs it.
   const spends = (option: SceneEntry["options"][number]) => option.give?.item ?? option.use;

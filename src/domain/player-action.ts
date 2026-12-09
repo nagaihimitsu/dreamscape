@@ -179,7 +179,8 @@ const CHOICE_OPEN = {
  */
 /**
  * The controls of the open scene at a quiz's or the reasoning quiz's call (docs/17 stage 2), as SceneScreen shows them: the
- * question's answers, the explanation's 「次へ」 (and the line before a call), the clues to choose, 追及 (B) and the evidence.
+ * question's answers, the explanation's 「次へ」 (and the line before a call), the clues to choose, 追及 (B) and the evidence; at its
+ * observation (stage 3a), the observation's (SceneObservationScreen).
  */
 function sceneCallActions(state: GameState): PlayerAction[] | null {
   const active = state.activeScene;
@@ -188,6 +189,9 @@ function sceneCallActions(state: GameState): PlayerAction[] | null {
     const question = activeSceneEntry(active).quiz?.[active.answers?.length ?? 0];
     return question?.options.map((option) => ({ kind: "scene_answer" as const, optionId: option.id })) ?? [];
   }
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a), as a visit's: 「進む」 and what it lets the player find.
+  if (active.call === "observe")
+    return [{ kind: "observation_next" }, ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId }))];
   if (active.call === "reasoning") {
     const rule = activeSceneEntry(active).reasoning!;
     return [

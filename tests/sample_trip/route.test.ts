@@ -88,6 +88,11 @@ function playSceneUntil(state: GameState, stopAt: string | undefined, ...optionI
       s = act(s, (current) => submitSceneEvidence(current, current.revision));
       continue;
     }
+    // A scene's observation (`-> observe ->`; docs/17 stage 3a): 「進む」.
+    if (active.call === "observe") {
+      s = act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
+      continue;
+    }
     if (active.call === "feedback" || frameCall(active.frame)) {
       s = act(s, (current) => advanceScene(current, current.revision));
       continue;
@@ -150,7 +155,7 @@ describe("sample journey route", () => {
     expect(s.travel.activeEvent?.eventId).toBe(EPISODE);
     s = sightsee(s, "smp_obs_mihon_clock_tower_hands");
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_clock_tower_hands");
-    // Going on from the observation, the talk placed after observe runs (a place file's knot, stage 3a), back to the
+    // Going on from the observation, the talk at observe runs (# at: observe, a place file's knot; docs/17 stage 3a), back to the
     // observation.
     expect(s.activeScene).toMatchObject({ sceneId: "smp_mihon_clock_gears" });
     s = playScene(s);

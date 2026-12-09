@@ -220,21 +220,21 @@ describe("local save persistence", () => {
   });
 });
 
-describe("save format v38 (docs/07: one format per version, no migration)", () => {
+describe("save format v39 (docs/07: one format per version, no migration)", () => {
   // A save as v13 wrote it: the same shape plus the completedChapters record v14 removed.
   const v13Save = () => JSON.stringify({ ...createGame(), schemaVersion: 13, completedChapters: ["milano"] });
 
   it("is the version every new game is written in", () => {
-    expect(SUPPORTED_SAVE_VERSION).toBe(38);
-    expect(createGame().schemaVersion).toBe(38);
+    expect(SUPPORTED_SAVE_VERSION).toBe(39);
+    expect(createGame().schemaVersion).toBe(39);
   });
 
-  it("round-trips a v38 save with a date in progress", () => {
+  it("round-trips a v39 save with a date in progress", () => {
     const storage = new MemoryStorage();
     const state = startDate(seedCurrentFreeTime(createGame("旅人", "小春")), "milano_cafe_01");
     expect(state.activeDate).not.toBeNull();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38 });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39 });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
   });
 
@@ -247,7 +247,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     expect(moved.travel.todayPlaceIds).toEqual([moved.travel.currentPlaceId]);
     const storage = new MemoryStorage();
     expect(saveGame(storage, moved)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, travel: { todayPlaceIds: moved.travel.todayPlaceIds } });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, travel: { todayPlaceIds: moved.travel.todayPlaceIds } });
     expect(loadGame(storage)).toEqual({ status: "loaded", state: moved });
     // A place of another city, or the same place twice in a row: refused.
     const route = (todayPlaceIds: string[]) => ({ ...fresh, travel: { ...fresh.travel, todayPlaceIds } });
@@ -287,7 +287,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     state = { ...state, travel: { ...state.travel, rideCounts: { tram: 2 } } };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, seenSceneIds: state.seenSceneIds,
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, seenSceneIds: state.seenSceneIds,
       itemUses: state.itemUses, travel: { rideCounts: { tram: 2 } } });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // The shape development builds of v14 wrote before these records, with this version's number: not an old version, unreadable, kept as it is.
@@ -369,7 +369,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     expect(fresh.completedTourIds).toEqual([]);
     const storage = new MemoryStorage();
     expect(saveGame(storage, fresh)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, tour: null, completedTourIds: [] });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, tour: null, completedTourIds: [] });
     expect(loadGame(storage)).toEqual({ status: "loaded", state: fresh });
     // A record of the wrong shape, or of a tour no content has, is refused.
     expect(() => validateGameState({ ...fresh, tour: { status: "planned", tourId: "milano_tour_none", offerId: "web", pricePaid: 0, bookedDay: 1 } }))
@@ -394,7 +394,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     const state: GameState = { ...cityStart("mihon"), glossary: ["smp_term_mihon_sanji_pan"] };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, glossary: ["smp_term_mihon_sanji_pan"] });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, glossary: ["smp_term_mihon_sanji_pan"] });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A save of this version written before 旅の図鑑 (no field): it loads, with nothing met, and saves again as it is.
     const { glossary: _glossary, ...older } = cityStart("mihon");
@@ -415,7 +415,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     const state = createGame("太一", "あゆみ", { journeyId: "golden_triangle", playerNameReading: "たいち" });
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, playerNameReading: "たいち" });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, playerNameReading: "たいち" });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A save of this version written before the field (or without a reading): it loads, and saves again as it is.
     const { playerNameReading: _reading, ...older } = state;
@@ -443,7 +443,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
       placeId: "mihon_clock_tower", storyId: "smp_mihon_date_tower_square" }] };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 38, album: state.album });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 39, album: state.album });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A photo this build cannot show (its image gone from the content): unreadable, kept as it is, never overwritten.
     const lost = JSON.stringify({ ...state, album: [{ ...photo, imageId: "smp_album_gone" }] });
@@ -490,8 +490,8 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     // docs/17 stage 1); v29 names a scene's records as scenes (activeScene, seenSceneIds, doneSceneIds; docs/17 stage 1-2b);
     // v30 has no arrival or tour leg of their own (the city-name logo is the arrival's moment's mark; docs/17 stage 1-3); v31 to
     // v38 are docs/17 stage 2 (a scene's quizzes, counts and then: <scene>, the 話, the moment quizzes as scenes, the landmarks'
-    // quizzes and the finale as scenes, the epilogue as a scene, no battle kind or quiz records):
-    // a v14 to v37 save of every journey is old now (not migrated).
+    // quizzes and the finale as scenes, the epilogue as a scene, no battle kind or quiz records); v39 is a scene's observation
+    // (docs/17 stage 3a: the observe call and the observing scene): a v14 to v38 save of every journey is old now (not migrated).
     for (const [journeyId, version] of [["milano", 14], ["golden_triangle", 14], ["milano", 15], ["golden_triangle", 15],
       ["milano", 16], ["golden_triangle", 16], ["milano", 17], ["golden_triangle", 17], ["milano", 18], ["golden_triangle", 18],
       ["milano", 19], ["golden_triangle", 19], ["milano", 20], ["golden_triangle", 20], ["milano", 21], ["golden_triangle", 21],
@@ -500,7 +500,7 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
       ["milano", 28], ["golden_triangle", 28], ["milano", 29], ["golden_triangle", 29], ["milano", 30], ["golden_triangle", 30],
       ["milano", 31], ["golden_triangle", 31], ["milano", 32], ["golden_triangle", 32], ["milano", 33], ["golden_triangle", 33],
       ["milano", 34], ["golden_triangle", 34], ["milano", 35], ["golden_triangle", 35], ["milano", 36], ["golden_triangle", 36],
-      ["milano", 37], ["golden_triangle", 37]] as const) {
+      ["milano", 37], ["golden_triangle", 37], ["milano", 38], ["golden_triangle", 38]] as const) {
       const storage = new MemoryStorage();
       const raw = JSON.stringify({ ...createGame(undefined, undefined, { journeyId }), schemaVersion: version });
       storage.setItem(SAVE_KEY, raw);
@@ -513,9 +513,9 @@ describe("save format v38 (docs/07: one format per version, no migration)", () =
     }
   });
 
-  it("leaves an unknown newer version (v39) unchanged", () => {
+  it("leaves an unknown newer version (v40) unchanged", () => {
     const storage = new MemoryStorage();
-    const raw = JSON.stringify({ ...createGame(), schemaVersion: 39 });
+    const raw = JSON.stringify({ ...createGame(), schemaVersion: 40 });
     storage.setItem(SAVE_KEY, raw);
     expect(loadGame(storage)).toMatchObject({ status: "invalid", kind: "newer", raw });
     expect(saveGame(storage, createGame()).ok).toBe(false);

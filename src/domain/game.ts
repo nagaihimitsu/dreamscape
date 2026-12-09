@@ -96,6 +96,7 @@ export function createGame(
     itemUses: {},
     storyProgress: { lines: {}, flags: [] },
     activeScene: null,
+    observingScene: null,
     occasion: null,
     tour: null,
     completedTourIds: [],

@@ -13,7 +13,7 @@
 | | `eg_cairo_islamic_cairo_guide` | 観光案内 | 38mの門・中では彼女から距離をあける（`# stand: apart`）・棺と書見台（主は言わない）・城塞を撃った屋上 |
 | | `eg_cairo_main_islamic_cairo_battle` | クイズ（アマルと電話の祖母） | アズハルの床屋の門の前。スカーフの端を直してもらう（自分で巻いた道は「……ううん。これでいい」）。スープの門の話を祖母のほうがよく知っていた。主のいない墓・ピラミッドの石は「分からない」・倒れたミナレット。「今日はよく話したね」「分かってるよ」 |
 | `eg_cairo_khan_el_khalili.ink` | `eg_cairo_khan_el_khalili_guide` | 観光案内 | ガウリー門・職人の工房・「カーム？」を覚える |
-| | `eg_cairo_khan_fanous` | 寄り道 `after observe` | ランタンの屋台。一年中の飾りのファヌース（電池式）。英語3択（2つは 250 で `eg_cairo_fanous`、見るだけ） |
+| | `eg_cairo_khan_fanous` | 寄り道 `# at: observe`（2026-12-08 までの `after observe`） | ランタンの屋台。一年中の飾りのファヌース（電池式）。英語3択（2つは 250 で `eg_cairo_fanous`、見るだけ） |
 | | `eg_cairo_main_khan_el_khalili_battle` | クイズ（マフムード） | 手首に勝手に香油 → 言い値で買おうとして「つまらない」→ 3問 → 名前を言わない香りを彼女が自分で選ぶ → 日本語3択：彼女が値段を言う 360（`eg_cairo_haggled`）／言い値 600（言うのは彼女。おまけの小瓶は話の中だけ）／彼女が自分で「いまはいいです」（`eg_cairo_declined_perfume`） |
 | | `eg_cairo_khan_ahwa` | 寄り道 `+1` | 路地のアフワのカリーム（エル・フィシャウィの店員ではない）。英語4択（Shai／Ahwa／Karkade 各 150、Water ただ）。ウンム・クルスームの第一木曜の演奏会（曲名なし）。値切った・断ったで「つまり、…日、と」が変わる。「つまり、お二人は、まだ決めていない、と」 |
 | `eg_cairo_muizz_street.ink` | `eg_cairo_date_muizz_street` | デート（`episodes cairo >= 1`・`time night`） | 段階3以上は彼女から誘った冒頭。カラーウーンの病院の誓いと強制労働 → 3択 → 「宮殿の間」と三部作の題 → ズワイラ門の牢の誓い → 彼女の小さな誓い「明日は、わたしが道を選ぶ」→ 3択。ハーン・ハリーリ・カルカデ・ルクソールのフィナーレで一言 |

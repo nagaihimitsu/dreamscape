@@ -29,7 +29,7 @@ import { registerOccasionHooks } from "./occasion-hooks";
  * the main group and its order once (the landmark's `order`; the guide only on a first visit; the
  * visit is recorded right away); advancing starts the next thing in the order — the inserted
  * scenes before the main group (negative priorities), each main part with its `after <part>`
- * scenes, the observation as the place `after observe` scenes return to, the positive
+ * scenes, the observation as the place its `# at: observe` scenes return to, the positive
  * priorities — and closes the occasion (the time window settles) when nothing is left. A scene's
  * `# then:` ends the occasion right after the scene: the move (or the next scene) opens next.
  *
@@ -71,7 +71,7 @@ function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | und
 
 /**
  * A landmark's visit: its main group in its order (the guide on a first visit only; its scene when
- * a map event opened it; a special quiz's revisit observes only when an `after observe` scene waits).
+ * a map event opened it; a special quiz's revisit observes only when an `# at: observe` scene waits).
  * A running tour's event step opens it with that step (tour stage 3: the step's scenes run around the visit).
  */
 function visitOccasion(state: Readonly<GameState>, landmarkId: string, eventId: string | null): Occasion | undefined {
@@ -135,7 +135,7 @@ export function openEventOccasion(state: GameState, eventId: string, nextRoll: (
   return opened.occasion?.ran.some((part) => part !== "move" && part !== "ticket") || opened.occasion?.started.length || sceneRunning(opened) ? opened : state;
 }
 
-/** The sequence of an occasion (4.3): negative scenes, each main part with its `after <part>` scenes (not observe's), positive scenes. */
+/** The sequence of an occasion (4.3): negative scenes, each main part with its `after <part>` scenes (the observation's run from it: `# at: observe`), positive scenes. */
 export type OccasionStep = { scene: string; after?: OccasionPart } | { part: OccasionPart };
 type Step = OccasionStep;
 /** The occasion's steps in order (also read by Debug's candidate table, src/dev/occasion-candidates.ts). */
@@ -271,7 +271,7 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
       return withOccasion(state, { ...occasion, at: "main:ending", ran: [...occasion.ran, "ending"], romanceEnding: true });
     return runThen(state, nextRoll);
   }
-  // The observation is where `after observe` scenes return to: the next waiting one, else the observation again.
+  // The observation is where `# at: observe` scenes return to: the next waiting one, else the observation again.
   if (occasion.at === "main:observe" && occasion.landmarkId) {
     const waiting = nextObservationScene(state);
     if (waiting) return beginMomentScene(withOccasion(state, { ...occasion, started: [...occasion.started, waiting] }), waiting);
@@ -329,7 +329,7 @@ export function closeOccasion(state: GameState): GameState {
   return { ...state, occasion: null, travel: trip ? { ...state.travel, minute: trip.endMinute, activeEvent: null } : state.travel };
 }
 
-/** Leave the observation for good (its 「進む」 with no `after observe` scene waiting): the next part follows. */
+/** Leave the observation for good (its 「進む」 with no `# at: observe` scene waiting): the next part follows. */
 export function leaveObservation(state: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   const occasion = state.occasion;
   if (!occasion || occasion.at !== "main:observe" || state.activeTourism?.phase !== "exploring") return state;
