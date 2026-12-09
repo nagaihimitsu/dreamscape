@@ -1,0 +1,296 @@
+# 速さ・間合い・流れ（速い・ゆっくり・ためる・たたみかける・切り替える）（278語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 5語
+
+deliberately segmented syllable by syllable	3
+deliberate syllable-by-syllable delivery	3
+halting syllable-by-syllable delivery	3
+returning to measured narrative tone	3
+escalating in pitch and intensity	3
+escalating into a strained shout	3
+rapid wet tongue-flicking sounds	3
+building in pitch and intensity	3
+escalating in pitch and urgency	3
+escalating in pitch and strain	3
+escalating to a strained shout	3
+escalating into a high-pitched	2
+brisk and matter-of-fact	3
+shouting with a rolled r	3
+
+## 4語
+
+deliberately enunciating each syllable	3
+deliberate throat-clearing delivery	3
+deliberately syllable by syllable	3
+deliberate throat-clearing sound	3
+deliberate syllable-by-syllable	3
+deliberate throat-clearing tone	3
+returning to measured narration	3
+fast-paced conversational tone	3
+slightly flustered and hurried	3
+slightly hushed and deliberate	3
+earnest and slightly hurried	3
+escalating into high-pitched	3
+halting syllable by syllable	3
+escalating into a prolonged	3
+escalating into a sustained	3
+escalating into a trembling	3
+rapid staccato vocal bursts	3
+escalating into a piercing	3
+escalating into a wavering	3
+measured lecture-like tone	3
+rhythmic close-mic whisper	3
+escalating into a strained	2
+escalating into a frantic	3
+quick breathy vocal onset	3
+rhythmic sing-song chant	3
+rapid wet tongue sounds	3
+shouting with rolled r	3
+escalating into a loud	2
+escalating to a shout	3
+building into a loud	3
+building to a shout	3
+
+## 3語
+
+deliberately separated syllables	3
+measured instructional narration	3
+measured documentary narration	3
+measured educational narration	3
+measured explanatory narration	3
+measured informational reading	3
+deliberate instructional tone	3
+measured classical recitation	3
+deliberate narrative reading	3
+deliberate storytelling tone	3
+measured broadcast narration	3
+measured classical narration	3
+measured conversational tone	3
+deliberate explanatory tone	3
+measured dramatic narration	3
+measured instructional tone	2
+measured literary narration	2
+deliberate character voice	3
+deliberate throat clearing	3
+measured announcement tone	3
+measured narrative reading	2
+measured poetic recitation	2
+measured storytelling tone	2
+brisk conversational tone	3
+measured formal narration	3
+measured newsreading tone	3
+deliberate narrative tone	2
+measured explanatory tone	2
+escalating into strained	3
+measured character voice	3
+measured commentary tone	3
+measured narrative voice	3
+rhythmic sleep breathing	3
+deliberate list reading	3
+deliberate reading tone	3
+deliberate throat clear	3
+escalating into frantic	3
+hurried self-correction	3
+measured broadcast tone	3
+measured formal reading	3
+measured narrator voice	3
+measured narrative tone	1
+apologetic and hurried	3
+brief deliberate pause	3
+brisk explanatory tone	3
+earnest and deliberate	3
+frantic and escalating	3
+hurried and apologetic	3
+hurried and breathless	3
+measured title reading	3
+serious and deliberate	3
+short deliberate pause	3
+smooth narrative voice	3
+brisk character voice	3
+defensive and hurried	3
+escalating into rapid	3
+escalating into sharp	3
+fast-paced commentary	3
+hurried and defensive	3
+hurried and flustered	3
+hushed and deliberate	3
+measured lecture tone	3
+measured list reading	3
+measured reading tone	3
+quick breathy release	3
+rapid staccato bursts	3
+rhythmic half-whisper	3
+rhythmic vocal bursts	3
+rushed and breathless	3
+smooth narrative tone	3
+smooth narrator voice	3
+solemn and deliberate	3
+building in intensity	2
+flustered and hurried	2
+quick self-correction	2
+brisk and determined	3
+brisk broadcast tone	3
+brisk narrative tone	3
+brisk reporting tone	3
+changing the subject	3
+earnest and measured	3
+escalating into loud	3
+flustered and rushed	3
+hurried and pleading	3
+playful and rhythmic	3
+rapid and breathless	3
+rhythmic and breathy	3
+rhythmic and playful	3
+rhythmic and teasing	3
+rushed and defensive	3
+rushed and flustered	3
+quick breathy intake	2
+anxious and hurried	3
+building in urgency	3
+earnest and hurried	3
+escalating in pitch	3
+quick breathy catch	3
+rhythmic and bouncy	3
+rushed and pleading	3
+slow and deliberate	3
+solemn and measured	3
+brisk and decisive	3
+cheerful and brisk	3
+rhythmic sing-song	3
+low and deliberate	2
+calm and measured	3
+eager and hurried	3
+earnest and brisk	3
+bright and brisk	3
+low and measured	2
+eager and brisk	3
+
+## 2語
+
+deliberate storytelling	3
+deliberately enunciated	3
+building determination	3
+deliberately segmented	3
+building anticipation	3
+deliberate recitation	3
+measured storytelling	3
+building frustration	3
+deliberate countdown	3
+escalating intensity	3
+listing deliberately	3
+playfully deliberate	3
+reading deliberately	3
+rhythmic enumeration	3
+deliberate narration	1
+building conviction	3
+building enthusiasm	3
+measured commentary	3
+measured recitation	3
+rhythmic recitation	3
+building excitement	2
+deliberate reading	3
+escalating urgency	3
+measured countdown	3
+measured narrative	3
+rapidly stammering	3
+rapidly stuttering	3
+rhythmic countdown	3
+stammering rapidly	3
+building intensity	2
+playfully rhythmic	2
+rhythmic breathing	2
+measured narration	1
+building suspense	3
+escalating strain	3
+measured counting	3
+rhythmic chanting	3
+rhythmic counting	3
+rhythmic staccato	3
+transitional tone	3
+building resolve	3
+building tension	3
+escalating anger	3
+escalating panic	3
+escalating pitch	3
+measured listing	3
+measured reading	3
+rapid stammering	3
+rapid stuttering	3
+rhythmic cadence	3
+rhythmic gulping	3
+rhythmic listing	3
+slightly quicker	3
+smooth narration	3
+building urgency	2
+halting delivery	2
+slightly brisker	2
+slightly hurried	2
+deliberate pause	1
+brisk narration	3
+building energy	3
+concluding tone	3
+deliberate tone	3
+playfully brisk	3
+rapidly pulsing	3
+slightly slower	3
+slightly faster	2
+slightly rushed	2
+building anger	3
+rapid staccato	3
+rhythmic chant	3
+shifting topic	3
+slightly brisk	3
+measured tone	3
+more measured	3
+shifting tone	3
+listing tone	3
+slowing down	3
+more fluent	3
+three rapid	3
+wrapping up	3
+brisk tone	3
+fast-paced	3
+rapid-fire	3
+two rapid	3
+two quick	2
+rolled r	3
+
+## 1語
+
+transitioning	3
+accelerating	3
+deliberative	3
+transitional	3
+enumerating	3
+enumerative	3
+concluding	3
+quickening	3
+repetitive	3
+escalating	2
+deliberate	1
+smoother	3
+sluggish	2
+measured	1
+rhythmic	1
+briskly	3
+flowing	3
+pulsing	3
+quicker	3
+rushing	3
+swaying	3
+brisker	2
+listing	2
+halting	1
+hurried	1
+faster	3
+fluent	3
+slower	3
+smooth	2
+rushed	1
+quick	2
+brisk	1
+rapid	1
+fast	2
+slow	2

@@ -1,0 +1,326 @@
+# 強調・強弱（はっきり・強める・言い切る・軽く流す）（308語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 5語
+
+matter-of-fact conversational tone	3
+matter-of-fact instructional tone	3
+matter-of-fact announcement tone	3
+matter-of-fact explanatory tone	3
+matter-of-fact newsreading tone	3
+matter-of-fact disclaimer tone	3
+matter-of-fact character voice	2
+matter-of-fact character tone	3
+matter-of-fact reporting tone	3
+matter-of-fact narrative tone	1
+confident and matter-of-fact	3
+matter-of-fact narrator tone	3
+cheerful and matter-of-fact	3
+composed and matter-of-fact	3
+matter-of-fact list reading	3
+matter-of-fact reading tone	3
+earnest and matter-of-fact	3
+matter-of-fact boyish tone	3
+bright and matter-of-fact	3
+casual and matter-of-fact	3
+polite and matter-of-fact	3
+brisk and matter-of-fact	3
+firm and matter-of-fact	3
+calm and matter-of-fact	2
+
+## 4語
+
+deliberately enunciating each syllable	3
+reassuring and lightly exasperated	3
+reassuring and lightly defensive	3
+reassuring and lightly playful	3
+reassuring and lightly teasing	3
+lightly amused narrative tone	3
+reassuring and lightly amused	3
+lightly strained with effort	3
+cheerful and playfully firm	3
+lightly wry narrative tone	3
+matter-of-fact explanation	3
+matter-of-fact realization	3
+strained with light effort	3
+with light physical effort	3
+matter-of-fact commentary	3
+slightly lower and firmer	3
+matter-of-fact narrative	3
+matter-of-fact narration	2
+playfully matter-of-fact	2
+matter-of-fact reading	3
+matter-of-fact readout	3
+quietly matter-of-fact	3
+calmly matter-of-fact	3
+casual with vocal fry	3
+coldly matter-of-fact	3
+gently matter-of-fact	3
+grimly matter-of-fact	3
+dryly matter-of-fact	3
+matter-of-fact aside	3
+matter-of-fact reply	3
+matter-of-fact voice	3
+wryly matter-of-fact	2
+matter-of-fact tone	2
+
+## 3語
+
+understated conversational tone	3
+lightly expressive narration	3
+lightly playful inflection	3
+nonchalant character voice	3
+casual conversational tone	2
+understated narrative tone	2
+with slurred articulation	3
+decisive character voice	3
+emphatic character voice	3
+light sudden realization	3
+lightly amused narration	3
+lightly self-deprecating	3
+casual explanatory tone	3
+casual questioning tone	3
+lightly self-correcting	3
+pointed character voice	3
+defensive and emphatic	3
+firm and authoritative	3
+firmer character voice	3
+flustered and emphatic	3
+slightly more emphatic	3
+casual character voice	2
+blunt character voice	3
+casual and dismissive	3
+casual and nonchalant	3
+casual and reassuring	3
+casual character tone	3
+casual narrative tone	3
+cheerful and decisive	3
+cheerful and emphatic	3
+firmer narrative tone	3
+light breathy release	3
+lightly wry narration	3
+proud and declarative	3
+reassuring and casual	3
+calling out casually	3
+earnest and emphatic	3
+firm character voice	3
+light effortful tone	3
+lightly teasing tone	3
+slightly firmer tone	3
+bright and decisive	3
+casual boyish voice	3
+casual quoting tone	3
+cheerful and casual	3
+earnest and pointed	3
+firm and commanding	3
+firm and determined	3
+firm and dismissive	3
+firm and reassuring	3
+firm narrative tone	3
+lightly amused tone	3
+low and understated	3
+upbeat and decisive	3
+brisk and decisive	3
+calling out firmly	3
+casual boyish tone	3
+firm and assertive	3
+firm and insistent	3
+calm and decisive	3
+firm and composed	3
+firm and decisive	3
+firm warning tone	3
+firm and resolute	2
+with light effort	2
+firm and earnest	3
+firm and serious	3
+matter-of-factly	3
+serious and firm	3
+earnest and firm	2
+hushed and firm	3
+polite and firm	3
+polite yet firm	3
+warm and casual	3
+matter-of-fact	1
+calm and firm	3
+low and firm	3
+
+## 2語
+
+deliberately enunciated	3
+theatrical declaration	3
+lightly conversational	2
+casual acknowledgment	3
+pointedly inquisitive	3
+pointedly questioning	2
+understated narration	2
+carefully enunciated	3
+muffled articulation	3
+playfully emphasized	3
+playfully nonchalant	3
+slightly understated	3
+slurred articulation	3
+casual storytelling	3
+casually dismissive	3
+lightly admonishing	3
+lightly encouraging	3
+lightly explanatory	3
+lightly incredulous	3
+lightly inquisitive	3
+lightly instructive	3
+lightly speculative	3
+quietly understated	3
+lightly exasperated	2
+lightly questioning	2
+casually confident	3
+earnestly emphatic	3
+emphatic agreement	3
+firmly admonishing	3
+firmly encouraging	3
+formal declaration	3
+lightly apologetic	3
+lightly cautionary	3
+lightly commanding	3
+lightly corrective	3
+lightly expressive	3
+lightly persuasive	3
+lightly reassuring	3
+lightly suggestive	3
+lightly theatrical	3
+playfully decisive	3
+punchy exclamation	3
+teasingly emphatic	3
+casual realization	2
+lightly dismissive	2
+playfully emphatic	2
+dryly understated	3
+firmly commanding	3
+firmly dismissive	3
+firmly reassuring	3
+light realization	3
+lightly concerned	3
+lightly confident	3
+lightly defensive	3
+lightly effortful	3
+lightly expectant	3
+lightly flustered	3
+lightly insistent	3
+lightly realizing	3
+lightly skeptical	3
+lightly surprised	3
+playfully pointed	3
+slightly emphatic	3
+teasingly pointed	3
+understated aside	3
+wryly understated	3
+firmly determined	2
+lightly assertive	2
+casual agreement	3
+declarative tone	3
+firm realization	3
+firmly assertive	3
+firmly convinced	3
+firmly directive	3
+firmly insistent	3
+lightly cheerful	3
+lightly pleading	3
+lightly relieved	3
+lightly resigned	3
+lightly resolute	3
+lightly scolding	3
+lightly sheepish	3
+lightly strained	3
+playfully casual	3
+playfully punchy	3
+proudly emphatic	3
+quietly decisive	3
+understated tone	3
+lightly animated	2
+slightly pointed	2
+calmly decisive	3
+casual greeting	3
+coldly decisive	3
+firmly scolding	3
+gently decisive	3
+gently emphatic	3
+lightly breathy	3
+lightly curious	3
+lightly exerted	3
+lightly knowing	3
+lightly mocking	3
+lightly pointed	3
+lightly probing	3
+lightly quoting	3
+nonchalant tone	3
+playfully blunt	3
+playfully crisp	3
+punchy counting	3
+quietly pointed	3
+slightly casual	3
+warmly emphatic	3
+firmly resolute	2
+firmly resolved	2
+lightly chiding	2
+lightly playful	2
+lightly teasing	1
+slightly firmer	1
+firmly chiding	3
+firmly teasing	3
+gently pointed	3
+lightly musing	3
+lightly upbeat	3
+lightly urgent	3
+lightly voiced	3
+teasingly firm	3
+wryly emphatic	3
+mildly pointed	2
+playfully firm	2
+lightly amused	1
+decisive tone	3
+emphatic tone	3
+lightly acted	3
+lightly proud	3
+more decisive	3
+politely firm	3
+slightly firm	3
+casual aside	3
+firm warning	3
+pointed tone	3
+punchy shout	3
+wryly casual	3
+light effort	2
+lightly smug	2
+quietly firm	2
+calmly firm	3
+firmer tone	3
+mildly firm	3
+softly firm	3
+casual tone	2
+gently firm	2
+lightly wry	2
+blunt tone	3
+light tone	3
+with light	3
+firm tone	2
+
+## 1語
+
+declarative	2
+understated	1
+definitive	3
+nonchalant	1
+pointedly	3
+casually	3
+decisive	1
+emphatic	1
+offhand	3
+lightly	2
+pointed	1
+punchy	2
+casual	1
+firmer	1
+firmly	1
+blunt	2
+crisp	2
+light	1
+firm	1
