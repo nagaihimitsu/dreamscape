@@ -32,7 +32,7 @@ export const activeSceneSchema = z.object({
   frame: storyFrameSchema,
   /**
    * The choices made so far, in order, with the result of each `# profile:` choice (its roll drawn when it was chosen; decision 39).
-   * A free choice is `_<index>`; each return from a quiz's or the reasoning's call is `_call` (Ink counts it as a choice).
+   * A free choice is `_<index>`; each return from a quiz's, the reasoning's or the observation's call is `_call` (Ink counts it as a choice).
    */
   chosen: z.array(z.object({ optionId: z.string().min(1), result: z.enum(["positive", "negative"]).optional(),
     roll: z.number().int().min(0).max(9999).optional() }).strict()),
@@ -40,9 +40,10 @@ export const activeSceneSchema = z.object({
   answers: z.array(sceneAnswerSchema).optional(),
   /**
    * Where the scene waits at a call of its frame (scene-quiz.ts): a quiz's question, its answer's explanation (the answer is
-   * passed to Ink as the player goes on), or the reasoning quiz's evidence.
+   * passed to Ink as the player goes on), the reasoning quiz's evidence, or its landmark's observation (`-> observe ->`; docs/17
+   * stage 3a).
    */
-  call: z.enum(["question", "feedback", "reasoning"]).optional(),
+  call: z.enum(["question", "feedback", "reasoning", "observe"]).optional(),
   /** The reasoning quiz's evidence, from its first stop on. */
   reasoning: sceneReasoningStateSchema.optional(),
 }).strict();

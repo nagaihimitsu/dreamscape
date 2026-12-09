@@ -20,7 +20,7 @@ import {
   type StoryStep,
 } from "../story/runtime";
 import type { Availability, GameState } from "./game";
-import { applyChoiceEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
+import { applyChoiceEffects, choiceDisplay, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { sceneOfAddress } from "./reservations";
 import { evaluateProgression, getPlayerAddress } from "./date-rules";
 import { advanceRunningOccasion as advanceOccasion } from "./occasion-hooks";
@@ -192,7 +192,7 @@ export function beginLandmarkGuide(state: GameState, landmarkId: string): GameSt
       [], {}, getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state))) };
 }
 
-/** The observation of a landmark's visit, as its occasion opens it (first, or again after an `after observe` scene). */
+/** The observation of a landmark's visit, as its occasion opens it (first, or again after an `# at: observe` scene). */
 export function beginLandmarkObservation(state: GameState, landmarkId: string): GameState {
   const landmark = landmarks.find((item) => item.id === landmarkId);
   if (!landmark || !hasObservation(landmark) || state.activeTourism) return state;
@@ -342,20 +342,31 @@ export function observationHotspots(landmarkId: string) {
 }
 
 /**
+ * The landmark whose observation is open now: a visit's (the tourism screen), or a scene's at its `-> observe ->` (the landmark of
+ * its `# observe:`; docs/17 stage 3a). None otherwise.
+ */
+export function openObservationLandmark(state: Pick<GameState, "activeTourism" | "activeScene">): string | undefined {
+  const tourism = state.activeTourism;
+  if (tourism) return tourism.phase === "exploring" ? tourism.landmarkId : undefined;
+  const active = state.activeScene;
+  return active?.call === "observe" ? sceneById(active.sceneId)?.observe : undefined;
+}
+
+/**
  * The documents the clue book lists for reading now (「資料を読む」 on those not yet read): the
  * landmark's documents while its observation is open, none otherwise.
  */
 export function getReadableDocumentIds(state: GameState): string[] {
-  const active = state.activeTourism;
-  if (!active || active.phase !== "exploring") return [];
-  return tourismClues.filter((clue) => clue.kind === "document" && clue.landmarkId === active.landmarkId).map((clue) => clue.id);
+  const landmarkId = openObservationLandmark(state);
+  if (!landmarkId) return [];
+  return tourismClues.filter((clue) => clue.kind === "document" && clue.landmarkId === landmarkId).map((clue) => clue.id);
 }
 
 /** What an open observation still lets the player find: its marked hotspots and the documents the clue book offers to read. */
 export function getDiscoverableClueIds(state: GameState): string[] {
-  const active = state.activeTourism;
-  if (!active || active.phase !== "exploring") return [];
-  return [...observationHotspots(active.landmarkId).map((clue) => clue.id), ...getReadableDocumentIds(state)]
+  const landmarkId = openObservationLandmark(state);
+  if (!landmarkId) return [];
+  return [...observationHotspots(landmarkId).map((clue) => clue.id), ...getReadableDocumentIds(state)]
     .filter((id) => !state.discoveredClueIds.includes(id));
 }
 
@@ -365,14 +376,13 @@ export function discoverClue(
   clueId: string,
   expectedRevision: number,
 ): GameState {
-  const active = state.activeTourism;
+  const landmarkId = openObservationLandmark(state);
   const clue = tourismClues.find((item) => item.id === clueId);
   if (
     state.revision !== expectedRevision ||
-    !active ||
-    active.phase !== "exploring" ||
+    !landmarkId ||
     !clue ||
-    clue.landmarkId !== active.landmarkId ||
+    clue.landmarkId !== landmarkId ||
     state.discoveredClueIds.includes(clueId)
   )
     return state;

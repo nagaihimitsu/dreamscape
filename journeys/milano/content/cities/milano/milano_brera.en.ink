@@ -232,14 +232,14 @@ Why do the colors of these clothes tell a bigger story than just these two peopl
 ->->
 
 // 道中交流「モデルは五秒」（knot の名前 brera_sitter が交流のID）。
-// ブレラ絵画館の観察で「進む」を押した後（# priority: after observe）に始まり、終わると観察に戻る。条件はない。どの選択肢でも完了する。
+// ブレラ絵画館の観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。条件はない。どの選択肢でも完了する。
 // 絵画館の絵が、正式な設立の前から美術学校の学生が学べるように集められたことは scenes/catalog.json の出典。
 // 観察の後に流れるので、推理クイズの答え（《接吻》の衣装と1859年の展覧会、マンテーニャの視点）には触れない。
 === brera_sitter ===
 # scene
 # title: A Five-Second Model
-# at: visit brera_case
-# priority: after observe
+# at: observe brera_case
+# priority: +1
 # person: milano_brera_student
 # background: milano_brera_case
 # speaker: narrator

@@ -203,14 +203,14 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 -> END
 
 // 道中交流「回らない願掛け」（knot の名前 galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
-// ガッレリアの観察で「進む」を押した後（# priority: after observe）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
+// ガッレリアの観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
 // 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
 === galleria_fortune ===
 # scene
 # title: 回らない願掛け
-# at: visit galleria_vittorio_emanuele_ii
-# priority: after observe
+# at: observe galleria_vittorio_emanuele_ii
+# priority: +1
 # repeat: always
 # person: milano_galleria_boy
 # person: milano_galleria_mother
@@ -256,8 +256,8 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 // 券はバトルの後の「リナの紋章室」（galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
 === milano_galleria_ticket_gift ===
 # scene
-# at: visit galleria_vittorio_emanuele_ii
-# priority: after observe
+# at: observe galleria_vittorio_emanuele_ii
+# priority: +2
 # when: done galleria_fortune
 # person: milano_galleria_mother
 # on_done: item galleria_ticket

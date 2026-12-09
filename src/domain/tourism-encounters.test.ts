@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createGame, type GameState } from "./game";
 import { openTourism } from "./tourism";
-import { advanceScene, chooseScene, landmarkOfScene, sceneVisitSlot, insertedScenes, continueAfterScene, sceneCanFinish, finishScene, getObservationSceneAvailability, proceedFromTourism, startObservationScene } from "./scene";
+import { advanceScene, chooseScene, observedLandmarkOfScene, insertedScenes, continueAfterScene, sceneCanFinish, finishScene, getObservationSceneAvailability, proceedFromTourism, startObservationScene } from "./scene";
 
 const quizScenes = ["milano_galleria_01", "milano_la_scala_b01", "milano_brera_c01"];
 
@@ -18,10 +18,10 @@ function visit(landmarkId: string): GameState {
 }
 
 describe("automatic place encounters", () => {
-  // Milan's encounters met while observing, in a Milan game (other journeys' encounters belong to their own cities; the scenes
+  // Milan's encounters met from an observation (`# at: observe`; docs/17 stage 3a), in a Milan game (other journeys' encounters belong to their own cities; the scenes
   // before or after a landmark's main part start at those moments; a scene without a moment at a landmark, such as a quiz scene
   // the visit order or the map starts, the finale or the epilogue, is met at none: docs/17 stage 2).
-  it.each(insertedScenes().filter((event) => event.cityId === "milano" && landmarkOfScene(event.id) && sceneVisitSlot(event.id) === "observe").map((event) => [event.id, landmarkOfScene(event.id)!]))
+  it.each(insertedScenes().filter((event) => event.cityId === "milano" && observedLandmarkOfScene(event.id)).map((event) => [event.id, observedLandmarkOfScene(event.id)!]))
     ("introduces %s when its location and existing conditions are met", (id, landmarkId) => {
       const state = visit(landmarkId);
       expect(getObservationSceneAvailability(state, id).available).toBe(true);

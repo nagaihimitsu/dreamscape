@@ -57,7 +57,7 @@ beforeAll(() => {
 });
 
 describe("the moment record of a visit", () => {
-  it("orders the steps: negative, each main part with its after scenes, the observation's after observe apart, then positive; order rearranges the parts", () => {
+  it("orders the steps: negative, each main part with its after scenes (the observation's run from it: # at: observe), then positive; order rearranges the parts", () => {
     const occasion = (parts: Occasion["parts"]): Occasion => ({ kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts, ran: [], at: null, started: [] });
     const keys = (parts: Occasion["parts"]) => occasionSteps(occasion(parts)).map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
     expect(keys(["guide", "observe", "scene"])).toEqual([STALL, "main:guide", "main:observe", "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);

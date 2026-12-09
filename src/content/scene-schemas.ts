@@ -49,13 +49,19 @@ export const sceneAtSchema = z.union([
    * by a negative priority and after it by a positive one.
    */
   z.object({ scene: id }).strict(),
+  /**
+   * `observe <landmark>` (docs/17 stage 3a): when the player goes on (「進む」) from that landmark's observation, a visit's or a scene's
+   * (`-> observe ->`), in number order; once per occasion, then back to the observation.
+   */
+  z.object({ observe: id }).strict(),
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide, observation and landmark's scene
- * (`after battle`: its quiz; docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive after; docs/17 1-3.)
+ * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide and landmark's scene (`after battle`:
+ * its quiz; docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it,
+ * the positive after; docs/17 1-3. The observation's scenes are `# at: observe <landmark>` from docs/17 stage 3a.)
  */
-export const AFTER_PARTS = ["guide", "observe", "battle", "date"] as const;
+export const AFTER_PARTS = ["guide", "battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /**
@@ -164,7 +170,7 @@ export const sceneEntrySchema = z.object({
   /** `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them). */
   at: z.array(sceneAtSchema),
   /** `# priority:` (an inserted scene): a whole number, or after one main part of its moment. */
-  priority: z.union([signed, z.literal("after guide"), z.literal("after observe"), z.literal("after battle"), z.literal("after date")]).optional(),
+  priority: z.union([signed, z.literal("after guide"), z.literal("after battle"), z.literal("after date")]).optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),
@@ -183,6 +189,8 @@ export const sceneEntrySchema = z.object({
   quiz: z.array(sceneQuestionSchema).min(1).optional(),
   /** Its reasoning quiz (`-> reasoning ->`; sceneReasoningSchema). */
   reasoning: sceneReasoningSchema.optional(),
+  /** `# observe: <landmark>` (docs/17 stage 3a): the landmark whose observation its `-> observe ->` opens. */
+  observe: id.optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */
   conds: z.array(z.string()),
   /** The scene's knot and every knot it calls (helper knots), for the fingerprint. */

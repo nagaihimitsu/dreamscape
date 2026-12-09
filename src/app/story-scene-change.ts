@@ -14,7 +14,8 @@
 
 /** The parts of the game state that say which story scene is on screen. */
 export interface SceneState {
-  activeScene: { runId: string } | null;
+  /** `call` "observe": the scene waits at its observation (`-> observe ->`; docs/17 stage 3a), no story scene on screen. */
+  activeScene: { runId: string; call?: string } | null;
   activeTourism: { landmarkId: string; phase: "guide" | "exploring" } | null;
   activeDate: { runId: string } | null;
 }
@@ -26,7 +27,7 @@ export interface SceneState {
  */
 export function storySceneOnScreen(state: SceneState | null): string | null {
   if (!state) return null;
-  if (state.activeScene) return `encounter:${state.activeScene.runId}`;
+  if (state.activeScene) return state.activeScene.call === "observe" ? null : `encounter:${state.activeScene.runId}`;
   if (state.activeTourism) return state.activeTourism.phase === "guide" ? `guide:${state.activeTourism.landmarkId}` : null;
   return state.activeDate ? `date:${state.activeDate.runId}` : null;
 }
@@ -57,7 +58,7 @@ export interface ScreenState extends SceneState {
 export function screenOnShow(state: ScreenState | null, view: { sceneEpoch: number; showRomanceEnding: boolean }): string {
   if (!state) return "title";
   const epoch = view.sceneEpoch;
-  if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}${state.occasion?.logo ? ":card" : ""}`;
+  if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}${state.occasion?.logo ? ":card" : ""}${state.activeScene.call === "observe" ? ":observe" : ""}`;
   if (state.activeTourism) return `tourism:${state.activeTourism.landmarkId}:${state.activeTourism.phase}`;
   if (state.activeDate) return `date:${state.activeDate.runId}:${epoch}`;
   if (state.endingReached && view.showRomanceEnding) return "romance-ending";

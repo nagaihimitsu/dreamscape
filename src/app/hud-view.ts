@@ -50,7 +50,9 @@ const choosing = (frame: Frame | null) => !!frame?.choices.length && !frameCall(
  * screen (its guide; the observation is no scene), a date.
  */
 function sceneWaits({ activeScene: encounter, activeTourism: tourism, activeDate: date }: HudState): boolean | null {
-  // A scene's quiz question and reasoning quiz wait like a choice (docs/17 stage 2); its answer's explanation does not.
+  // A scene's quiz question and reasoning quiz wait like a choice (docs/17 stage 2); its answer's explanation does not. Its
+  // observation (`-> observe ->`; stage 3a) is no scene, as a visit's.
+  if (encounter?.call === "observe") return null;
   if (encounter) return encounter.call === "question" || encounter.call === "reasoning" || (!encounter.call && choosing(encounter.frame));
   if (tourism) return tourism.phase === "guide" ? choosing(tourism.frame) : null;
   return date ? choosing(date.frame) : null;

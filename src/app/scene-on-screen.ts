@@ -1,7 +1,7 @@
 import { landmarks, presentation, storyState, tourismAssets, getCityContent } from "../content";
 import { scenePerson } from "../domain/scene-person";
 import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
-import { getReadableDocumentIds } from "../domain/tourism";
+import { getReadableDocumentIds, openObservationLandmark } from "../domain/tourism";
 import type { GameState } from "../domain/game";
 import { sceneCaseClues, sceneReasoningContext } from "../domain/scene-quiz";
 import { placeDisplayName, sceneBackdropPhoto } from "../features/journey/travel-labels";
@@ -11,12 +11,12 @@ import { clueImageAssetId, observationPhotoIds } from "../content/tourism-schema
 
 /**
  * Whether the scene on screen offers 手がかり帳 (2026-11-29 user decision: a page of 「ノート」, no mark of its own in the
- * header): a sightseeing visit's (its guide and observation) and a scene's reasoning quiz. Read from the game alone, before
- * the screen's other parts (useNote).
+ * header): a sightseeing visit's (its guide and observation), a scene's observation (`-> observe ->`; docs/17 stage 3a) and a
+ * scene's reasoning quiz. Read from the game alone, before the screen's other parts (useNote).
  */
 export function clueBookOffered(game: GameState | null): boolean {
-  // A scene's reasoning quiz (docs/17 stage 2): its case file, from its stop on.
-  if (game?.activeScene) return !!game.activeScene.reasoning;
+  // A scene's reasoning quiz (docs/17 stage 2): its case file, from its stop on; a scene's observation (stage 3a) while it is open.
+  if (game?.activeScene) return !!game.activeScene.reasoning || !!openObservationLandmark(game);
   const landmarkId = game?.activeTourism?.landmarkId;
   return landmarks.some((landmark) => landmark.id === landmarkId);
 }
@@ -48,7 +48,9 @@ function activeSceneOnScreen(game: GameState | null) {
 export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const active = game?.activeDate;
   const encounter = activeSceneOnScreen(game);
-  const currentLandmarkId = game?.activeTourism?.landmarkId;
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a): its landmark, while it is open.
+  const sceneObserved = game?.activeScene ? openObservationLandmark(game) : undefined;
+  const currentLandmarkId = game?.activeTourism?.landmarkId ?? sceneObserved;
   const canObserve = landmarks.some((landmark) => landmark.id === currentLandmarkId);
   // A scene's quiz and reasoning quiz (docs/17 stage 2): the explanation on screen, and the case file from the stop on.
   const sceneQuestion = encounter?.active.call === "feedback" ? encounter.definition.quiz?.[(encounter.active.answers?.length ?? 0) - 1] : undefined;
@@ -61,21 +63,22 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const backdropPhoto = (backgroundId: string) => photoOf(presentation.backgrounds[backgroundId]?.imageAssetId);
   // The sources of the quiz explanation on screen, listed there too (2026-11-20: the explanation shows none of its own).
   const explanationSources = sceneQuestion?.sources;
+  // (A scene's observation shows its photo's credits itself, as a visit's.)
   const scenePhoto = !game ? undefined
-    : encounter ? encounter.image ?? encounter.backdrop?.asset
+    : encounter ? (sceneObserved ? undefined : encounter.image ?? encounter.backdrop?.asset)
     : game.activeTourism ? (game.activeTourism.phase === "guide" ? landmarkPhoto(game.activeTourism.landmarkId) : undefined)
     : active ? backdropPhoto(active.frame.background) : undefined;
   // The background the story scene on screen draws its picture from (in the order of the screens): the header's
   // place plate names where it is, if it says (hudPlaceName). None where a landmark's photo shows: the party is there.
   const sceneBackgroundId = !game || packing ? undefined
-    : encounter ? (encounter.image ? undefined : encounter.active.frame.background)
+    : encounter ? (encounter.image || sceneObserved ? undefined : encounter.active.frame.background)
     : game.activeTourism ? (landmarkPhoto(game.activeTourism.landmarkId) ? undefined : game.activeTourism.frame?.background)
     : active?.frame.background;
   // A reasoning quiz's case file in the clue book.
   const caseClueIds = sceneReasoning?.rule.caseClueIds;
   // ≡メニュー's 「画面の出典」 (2026-11-20 user decision): the sources of what the screen's clue book shows, where it opens (a
   // visit, a reasoning quiz; 「根拠と解釈を確認する」 is off the clue book).
-  const screenClues = game && (sceneReasoning || (!game.activeScene && canObserve && game.activeTourism))
+  const screenClues = game && (sceneReasoning || (!game.activeScene && canObserve && game.activeTourism) || sceneObserved)
     ? shownNotebookClues({ landmarkId: currentLandmarkId ?? undefined,
       discoveredIds: game.discoveredClueIds, readableDocumentIds: getReadableDocumentIds(game), caseClueIds,
       clues: sceneReasoning ? sceneCaseClues(sceneReasoning.rule) : undefined })

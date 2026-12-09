@@ -12,6 +12,8 @@ type GameFiles = {
 type ScreenFiles = {
   RomanceScene: typeof import("../features/romance/RomanceScene").RomanceScene;
   TourismScreen: typeof import("../features/tourism/TourismScreen").TourismScreen;
+  /** A scene's observation (`-> observe ->`; docs/17 stage 3a), with the tourism screen's file. */
+  SceneObservationScreen: typeof import("../features/tourism/TourismScreen").SceneObservationScreen;
   FreeTimeHub: typeof import("../features/journey/FreeTimeHub").FreeTimeHub;
   SceneScreen: typeof import("../features/journey/SceneScreen").SceneScreen;
 };
@@ -37,7 +39,7 @@ const screens = once(() => Promise.all([
   import("../features/romance/RomanceScene"), import("../features/tourism/TourismScreen"),
   import("../features/journey/FreeTimeHub"), import("../features/journey/SceneScreen"),
 ]).then(([romance, tourism, freeTime, encounter]): ScreenFiles => ({
-  RomanceScene: romance.RomanceScene, TourismScreen: tourism.TourismScreen,
+  RomanceScene: romance.RomanceScene, TourismScreen: tourism.TourismScreen, SceneObservationScreen: tourism.SceneObservationScreen,
   FreeTimeHub: freeTime.FreeTimeHub, SceneScreen: encounter.SceneScreen,
 })));
 
@@ -67,7 +69,7 @@ const notYet = () => null;
  */
 export function screenViews(): ScreenFiles {
   return screens.get() ?? {
-    RomanceScene: notYet, TourismScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet,
+    RomanceScene: notYet, TourismScreen: notYet, SceneObservationScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet,
   } as unknown as ScreenFiles;
 }
 

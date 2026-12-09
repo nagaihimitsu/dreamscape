@@ -136,11 +136,11 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 -
 -> END
 
-// ───── after observe：観察で「進む」を押すと始まり、終わると観察に戻る（会話）。トーマが近道を教えてくれる。
+// ───── at: observe：観察で「進む」を押すと始まり（いくつかあれば # priority: の番号の順）、終わると観察に戻る（会話）。トーマが近道を教えてくれる。
 === smp_mihon_clock_gears ===
 # scene
-# at: visit mihon_clock_tower
-# priority: after observe
+# at: observe mihon_clock_tower
+# priority: +1
 # person: smp_mihon_toma
 # sources: none
 # speaker: heroine

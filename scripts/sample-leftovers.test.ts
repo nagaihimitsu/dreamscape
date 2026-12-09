@@ -70,7 +70,7 @@ describe("sample leftovers", () => {
     expect(sampleLeftovers(files({ "cities/kyoto/kyoto_gift.ink": changed.join("\n") })))
       .toEqual([{ file: "cities/kyoto/kyoto_gift.ink", kind: "text", count: 3 }]);
     // Lines of tags, knots and `cond` code only have no English to count.
-    const code = ["# at: visit mihon_clock_tower", "# priority: after observe", "=== smp_mihon_clock_tower_stall ===",
+    const code = ["# at: observe mihon_clock_tower", "# priority: +1", "=== smp_mihon_clock_tower_stall ===",
       '{ cond("item smp_mihon_three_bookmark held") }', '{ romance_result == "negative":', "- else:", "-> smp_mihon_return_to_square"];
     const codeMarks = { texts: new Set([...sampleMarks().texts, ...code]), imageHashes: new Set<string>() };
     expect(sampleLeftovers(files({ "cities/kyoto/kyoto.ink": code.join("\n") }), codeMarks)).toEqual([]);

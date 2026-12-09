@@ -13,7 +13,8 @@ import type { ActiveScene, SceneAnswer, SceneReasoningState } from "./scene-stat
 // `-> reasoning ->` (modules.ink), and the scene waits there (`call`): the quiz's question, its answer's explanation, the
 // reasoning's evidence. Going on passes the answer to Ink (quiz_correct, quiz_score), or the evidence (reasoning_action,
 // evidence_result), and the scene reads on from the call as from a choice. Its answers are kept in the scene; the evidence never
-// changes the score (decision 35).
+// changes the score (decision 35). A scene's observation (`-> observe ->`; docs/17 stage 3a) waits the same way, at the
+// landmark of its `# observe:` (scene.ts goes on from it).
 
 /** The variables of the game a scene's Ink reads (as it starts, and on each step). */
 export function sceneStoryVariables(state: GameState) {
@@ -44,10 +45,15 @@ function withoutCall(active: ActiveScene): ActiveScene {
   return rest;
 }
 
-/** The scene stops at its frame's call: the quiz's question, or the reasoning quiz's evidence. */
+/** The scene stops at its frame's call: the quiz's question, the reasoning quiz's evidence, or its landmark's observation. */
 export function enterSceneCall(active: ActiveScene, scene: SceneEntry): ActiveScene {
   const call = frameCall(active.frame);
   const answers = active.answers ?? [];
+  // content:build checks a scene with `-> observe ->` names its landmark (`# observe:`).
+  if (call === "observe") {
+    if (!scene.observe) throw new Error("観察の呼び出しが一致しません。");
+    return { ...active, call: "observe" };
+  }
   if (call === "quiz") {
     // content:build checks that every path asks the knot's quiz blocks 1..n once, in order (A16).
     const at = storyCallAt(active.storyId, active.storyState);
@@ -68,6 +74,16 @@ export function settleSceneStep(active: ActiveScene, scene: SceneEntry, step: St
   return !step.lineRead && frameCall(step.frame) ? enterSceneCall(moved, scene) : moved;
 }
 
+/**
+ * The state with the open scene as it moved: a scene that stops at its observation (`-> observe ->`; docs/17 stage 3a) records its
+ * landmark's visit (the clues found there are the visit's).
+ */
+export function withSceneStep(state: GameState, active: ActiveScene): GameState {
+  const landmarkId = active.call === "observe" ? runningScene(active).observe : undefined;
+  return { ...state, activeScene: active,
+    ...(landmarkId && !state.visitedLandmarkIds.includes(landmarkId) ? { visitedLandmarkIds: [...state.visitedLandmarkIds, landmarkId] } : {}) };
+}
+
 /** Pass the call's answer to Ink and read on from it (Ink counts it as a choice: `_call`). */
 export function returnFromSceneCall(state: GameState, active: ActiveScene, variables: Record<string, string | number | boolean> = {}): GameState {
   const scene = runningScene(active);
@@ -75,7 +91,7 @@ export function returnFromSceneCall(state: GameState, active: ActiveScene, varia
   const step = selectStoryChoice(active.storyId, active.storyState, active.frame, 0, state.memories,
     { ...quizVariables(active.answers ?? []), ...variables }, sceneStoryVariables(state), state.inventory, sceneConditionReader(state));
   const chosen = [...active.chosen, { optionId: "_call" }];
-  return { ...state, revision: state.revision + 1, activeScene: settleSceneStep({ ...withoutCall(active), chosen }, scene, step) };
+  return withSceneStep({ ...state, revision: state.revision + 1 }, settleSceneStep({ ...withoutCall(active), chosen }, scene, step));
 }
 
 /** Answer the scene's quiz question: its explanation shows (the answer goes to Ink as the player goes on). */
@@ -175,10 +191,11 @@ export function sceneReasoningContext(state: GameState): { claimText: string; pr
 export const sceneCaseClues = (rule: Pick<SceneReasoning, "caseClueIds">) => tourismClues.filter((clue) => rule.caseClueIds.includes(clue.id));
 
 /**
- * A saved scene's quiz and reasoning: its answers are its questions' (in order, scored as written), its story holds them as
- * passed (quiz_score, quiz_correct, call_arg), its call is where its frame stops, and its evidence is the case's.
+ * A saved scene's quiz, reasoning and observation: its answers are its questions' (in order, scored as written), its story holds
+ * them as passed (quiz_score, quiz_correct, call_arg), its call is where its frame stops, its evidence is the case's, and its
+ * observation's landmark (`# observe:`) is visited.
  */
-export function validateSceneCalls(active: ActiveScene, scene: SceneEntry): void {
+export function validateSceneCalls(active: ActiveScene, scene: SceneEntry, visitedLandmarkIds: readonly string[] = []): void {
   const fail = (): never => { throw new Error("保存されたクイズの進行が一致しません。"); };
   const answers = active.answers ?? [];
   const quiz = scene.quiz ?? [];
@@ -192,6 +209,7 @@ export function validateSceneCalls(active: ActiveScene, scene: SceneEntry): void
   if (active.call === "question" && (call !== "quiz" || answers.length >= quiz.length)) fail();
   if (active.call === "feedback" && (call !== "quiz" || !answers.length)) fail();
   if (active.call === "reasoning" && call !== "reasoning") fail();
+  if (active.call === "observe" && (call !== "observe" || !scene.observe || !visitedLandmarkIds.includes(scene.observe))) fail();
   const passed = passedAnswers(active);
   const saved = storyVariables(active.storyId, active.storyState, ["quiz_score", "quiz_correct", "call_arg"]);
   const expected = quizVariables(passed);

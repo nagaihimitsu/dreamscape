@@ -15,7 +15,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 38;
+export const GAME_STATE_VERSION = 39;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -204,6 +204,9 @@ export const gameStateSchema = z.object({
   // and a scene's `# set:` writes, each once. `lines` (lines → reached step) belongs to a dropped design and stays empty.
   storyProgress: z.object({ lines: z.record(stableContentId, stableContentId), flags: uniqueStrings }).strict(),
   activeScene: activeSceneSchema.nullable(),
+  // The scene waiting at its observation (`-> observe ->`; docs/17 stage 3a, save v39) while a `# at: observe` scene met from it
+  // runs (activeScene): it comes back, at its observation, when that one ends.
+  observingScene: activeSceneSchema.nullable(),
   // The moment record (stage 3b): the visit, finale or date running now, with its main group and position.
   occasion: occasionSchema.nullable(),
   // The tour system's records (tour stage 2a, save v18; src/domain/tour.ts): the tour booked or running (its offer and the price

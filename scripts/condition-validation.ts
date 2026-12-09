@@ -272,8 +272,8 @@ export function unfindableClueConditionWarnings(content: Pick<ConditionContent, 
 type EntryRule = { sceneId: string; priority?: number | `after ${string}`; when?: Condition };
 
 /**
- * An entry rule looked up while observing or before the landmark's main part whose `when` needs
- * its own landmark's episode: it comes only after the observation (the first visit),
+ * An entry rule looked up before the landmark's main part or right after its guide whose `when` needs
+ * its own landmark's episode: it comes only after the visit's quiz scene (the first visit),
  * and then the map no longer leads to the landmark, so it is never offered (the Milan case).
  */
 function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
@@ -285,7 +285,8 @@ function ownLandmarkWarnings(content: ConditionContent, rules: readonly EntryRul
         return [`episode ${leaf.episodeCompleted}`];
       return [];
     });
-    const where = typeof rule.priority === "number" ? `before the main part of ${encounter.landmarkId}'s visit` : `while observing ${encounter.landmarkId}`;
+    const where = typeof rule.priority === "number" ? `before the main part of ${encounter.landmarkId}'s visit`
+      : `right ${rule.priority ?? "after a part"} of ${encounter.landmarkId}'s visit`;
     return own.length ? [{ kind: "never-offered", message: `Encounter never offered: ${encounter.id} is looked up only ${where}, ` +
       `but its entry rule's when needs ${own.join(" and ")} of that same landmark, which is played only after the observation ` +
       `(read another place's progress, or look it up later: after the visit's main part with a positive # priority:, ` +

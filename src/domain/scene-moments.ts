@@ -9,12 +9,12 @@ export type VisitPriority = NonNullable<SceneEntry["priority"]>;
  * reads only the list it is given, so a table test can use small fictional content.
  *
  * - `before`: negative priorities, from the map's departure to the landmark until its main part opens;
- * - `observe`: while observing (no priority, or `after observe`), returning to the observation;
  * - `afterGuide` / `afterBattle` (stage 3b): right after that main part, when it ran in the visit;
  * - `after`: positive priorities, after the visit's main group;
  * - `notAtVisit`: after a date (stage 4), never at a visit.
+ * (The observation's scenes are `# at: observe <landmark>`, a moment of their own: moments.ts observeScenes; docs/17 stage 3a.)
  */
-export type VisitSlot = "before" | "afterGuide" | "observe" | "afterBattle" | "after" | "notAtVisit";
+export type VisitSlot = "before" | "afterGuide" | "afterBattle" | "after" | "notAtVisit";
 
 /**
  * What the order needs of an encounter: its landmark, its story (address; the same priority runs in
@@ -25,9 +25,9 @@ export type MomentEntry = { sceneId: string; landmarkId: string; storyId: string
 export function visitSlot(priority: VisitPriority | undefined): VisitSlot {
   if (priority === "after guide") return "afterGuide";
   if (priority === "after battle") return "afterBattle";
-  // After a date (stage 4): never at a landmark's visit.
-  if (priority === "after date") return "notAtVisit";
-  return typeof priority !== "number" ? "observe" : priority < 0 ? "before" : "after";
+  // After a date (stage 4): never at a landmark's visit (nor a scene without a priority: content:build gives every visit's one).
+  if (priority === "after date" || typeof priority !== "number") return "notAtVisit";
+  return priority < 0 ? "before" : "after";
 }
 
 /**
@@ -41,16 +41,11 @@ const byStoryId = (left: MomentEntry, right: MomentEntry) => {
 
 /**
  * The encounters of one slot of a landmark's visit, in play order. Before and after the main
- * part: by priority (smaller first), the same priority by story file name. While observing:
- * the encounters without a priority in catalog order (as before stage 1), then those written
- * `after observe` by story file name.
+ * part: by priority (smaller first), the same priority by story file name; after a part: by story file name.
  */
 export function visitOrder(entries: readonly MomentEntry[], landmarkId: string, slot: VisitSlot): string[] {
   const own = entries.filter((entry) => entry.landmarkId === landmarkId && visitSlot(entry.priority) === slot);
   if (slot === "afterGuide" || slot === "afterBattle") return own.sort(byStoryId).map((entry) => entry.sceneId);
-  if (slot === "observe")
-    return [...own.filter((entry) => entry.priority === undefined), ...own.filter((entry) => entry.priority !== undefined).sort(byStoryId)]
-      .map((entry) => entry.sceneId);
   return own.sort((left, right) => (left.priority as number) - (right.priority as number) || byStoryId(left, right))
     .map((entry) => entry.sceneId);
 }

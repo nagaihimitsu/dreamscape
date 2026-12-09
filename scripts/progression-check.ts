@@ -215,6 +215,8 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
     content.landmarks.find((landmark) => landmark.sceneId === eventId)?.id ?? null;
   return (scene.at ?? []).flatMap((moment): ItemSource[] => {
     if ("visit" in moment) return [moment.visit === "any" ? {} : { landmarkId: moment.visit }];
+    // A landmark's observation (docs/17 stage 3a): at its visit (a scene's `-> observe ->` may open it too).
+    if ("observe" in moment) return [{ landmarkId: moment.observe }];
     if ("date" in moment) return [{ dateId: moment.date }];
     if ("depart" in moment) return [{ afterFinale: true }];
     // Around another scene (docs/17 stage 2b): as it comes (the finale's or the epilogue's: the finale; a landmark's quiz scene:

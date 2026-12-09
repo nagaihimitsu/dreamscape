@@ -172,9 +172,10 @@ describe("condition build warnings", () => {
     conditionWarnings({ ...content, ...extra }, rules);
 
   it("warns about an observation-only encounter that needs its own landmark's episode (the Milan case)", () => {
-    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: "after observe", when: { episodeCompleted: "alpha_episode" } }]);
+    // (The observation's scenes are `# at: observe` from docs/17 stage 3a: right after the guide here.)
+    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: "after guide", when: { episodeCompleted: "alpha_episode" } }]);
     expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
-    expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only while observing alpha_tower, but its entry rule's when needs episode alpha_episode/);
+    expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only right after guide of alpha_tower's visit, but its entry rule's when needs episode alpha_episode/);
     // After the visit's main part (a positive priority) it can be met.
     expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.

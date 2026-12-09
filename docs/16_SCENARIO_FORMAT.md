@@ -49,7 +49,7 @@ journeys/egypt/
 
 ## 台本
 
-今の Ink の書き方（場面の knot、`# speaker:`・`# emotion:` などの札、選択肢、`cond(…)`、`# when:`・`# at:`・`# then:`・`# on_done:`、`# minigame:`）はそのまま使います。変わるのは次の3つです。
+今の Ink の書き方（場面の knot、`# speaker:`・`# emotion:` などの札、選択肢、`cond(…)`、`# when:`・`# at:`・`# then:`・`# on_done:`、`# minigame:`）はそのまま使います。2026-12-08 に[場面を1つにする](17_ONE_SCENE.md)の段階3a で、場面の中の観察を足しました：頭の `# observe: <観光地>` と本文の `-> observe ->` で観察を開き、観察の「進む」で流れる場面は `# at: observe <観光地>` と数の `# priority:` で書きます（`# priority: after observe` はなくしました）。変わるのは次の3つです。
 
 1. **場面のIDは knot の名前**にする（前は `places/eg_cairo_citadel.eg_cairo_citadel_guide` のようにファイルの道筋を含んでいた）。ファイルを分けてもまとめても、IDは変わらない。knot の名前は全旅行編で1つずつ（ビルドが確かめる。4c-3 で作った）。
 2. **クイズの欄**：クイズを、台本の中の出す所に書く（下）。

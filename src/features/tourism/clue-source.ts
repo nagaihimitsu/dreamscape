@@ -20,10 +20,11 @@ export const caseProvenanceLabel = (discovered: boolean, heard: boolean) =>
   !discovered ? t("ケース資料") : heard ? t("会話で聞いた") : t("観察済み");
 
 /**
- * Whether the observation is on screen (its own button gleams for a clue it finds), by the screen the state shows: no scene
- * runs over it.
+ * Whether the observation is on screen (its own button gleams for a clue it finds), by the screen the state shows: a visit's (no
+ * scene runs over it), or a scene's at its `-> observe ->` (docs/17 stage 3a).
  */
-const observing = (state: GameState) => screenFor(state) === "tourism" && state.activeTourism?.phase === "exploring";
+const observing = (state: GameState) => (screenFor(state) === "tourism" && state.activeTourism?.phase === "exploring") ||
+  (screenFor(state) === "scene" && state.activeScene?.call === "observe");
 
 /**
  * The word for the clues the player's last action recorded in 手がかり帳, outside the observation (3.11): a date, a walk or a

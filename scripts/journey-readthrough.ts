@@ -8,8 +8,8 @@ import { latinNameValues } from "./ink-validation";
 
 // journey:readthrough (the unified event design, stage 3a, 3.3): a tool for reading a journey's
 // script, not a build check. For every landmark visit (and, stage 4, every other moment a scene is
-// placed at: a date, the finale, the epilogue, the hotel, a trip…): the order table of its moment (the inserted
-// scenes before the main part, the main part, those while observing, those after it) and, for every
+// placed at: a date, the finale, the epilogue, the hotel, a trip, an observation…): the order table of its moment (the inserted
+// scenes before the main part, the main part, those after it) and, for every
 // scene in that order, its lines path by path (each choice taken; every cond("…") read false, then
 // true; at most `maxPaths` paths a scene), so a reader can follow a play order and find what one
 // scene says that another contradicts. Pure: it reads the generated scene list and stories.
@@ -31,7 +31,7 @@ const position = (scene: SceneEntry) =>
   typeof scene.priority === "string" ? scene.priority : typeof scene.priority === "number" ? (scene.priority > 0 ? `+${scene.priority}` : String(scene.priority)) : "0";
 
 /**
- * The order of a landmark's visit: negative, then while observing, then positive (the same priority: file, then written order).
+ * The order of a landmark's visit: negative, then positive (the same priority: file, then written order).
  * `visit any` (pass the scenes of the landmark's city) and `place <place>` of the landmark's place (`events`) run there too.
  */
 export function visitTable(scenes: readonly SceneEntry[], landmarkId: string, events: readonly MapEvent[] = []): SceneEntry[] {
@@ -109,10 +109,8 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
     // The main parts the landmark has, in its order (tourism catalog `order`, `observation: false`).
     for (const part of landmarkParts(landmark)) {
       if (part === "guide") out.push(`              0  〔案内〕${landmark.guideStoryId}  初めての訪問だけ`);
-      if (part === "observe") {
-        out.push("              0  〔観察〕「進む」まで止まる");
-        for (const scene of order.filter((item) => item.priority === "after observe")) show(scene);
-      }
+      // The scenes met from it (`# at: observe`; docs/17 stage 3a) are listed at that moment below.
+      if (part === "observe") out.push(`              0  〔観察〕「進む」まで止まる（そこで起きる場面は observe ${landmark.id} の表）`);
       if (part === "scene") out.push(`              0  〔クイズの場面〕${landmark.sceneId}`);
     }
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
@@ -140,7 +138,8 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
     }
     const main: Record<string, string> = { date: "〔デート〕（告白なら「交際開始」の画面）", finale: "〔フィナーレの場面〕", scene: "〔その場面〕", depart: "〔出発：品物を置いていく → 次の都市〕",
       arrive: "〔ロゴ〕→〔到着の会話〕", hotel: "〔眠る〕", trip: "〔移動〕", ticket: "〔入場〕",
-      tour: "〔ツアーの行程：区間は移動の前の場面（番号の順）→ 移動、見学は訪問〕" };
+      tour: "〔ツアーの行程：区間は移動の前の場面（番号の順）→ 移動、見学は訪問〕",
+      observe: "〔観察の「進む」：場面は番号の順に1つずつ、終わると観察に戻る〕" };
     for (const [key, own] of moments) {
       const rank = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority : 0);
       const order = [...own].sort((left, right) => rank(left) - rank(right) || (left.story.storyId < right.story.storyId ? -1 : left.story.storyId > right.story.storyId ? 1 : left.order - right.order));

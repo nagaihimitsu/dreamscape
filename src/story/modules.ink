@@ -49,3 +49,10 @@ EXTERNAL cond(text)
 === reasoning ===
 + [reasoning # call: reasoning]
 - ->->
+
+// A scene's observation (docs/17 stage 3a): `-> observe ->`, in a scene whose head names its landmark (`# observe: <landmark>`).
+// The game shows the landmark's observation (its photos, what can be found there, the clue book) and comes back when the
+// player goes on (`# at: observe <landmark>` scenes run first, when one waits).
+=== observe ===
++ [observe # call: observe]
+- ->->

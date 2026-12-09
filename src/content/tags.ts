@@ -311,8 +311,11 @@ function readDelivery(key: "pause" | "shake" | "size", value: string, delivery: 
   return { ...delivery, large: true };
 }
 
-/** What a battle's call choice asks the game for (modules.ink: `-> quiz(n) ->`, `-> reasoning ->`; stage 5). */
-export const STORY_CALLS = ["quiz", "reasoning"] as const;
+/**
+ * What a scene's call choice asks the game for (modules.ink: `-> quiz(n) ->`, `-> reasoning ->`; stage 5; `-> observe ->`, the
+ * observation of the scene's `# observe:` landmark, docs/17 stage 3a).
+ */
+export const STORY_CALLS = ["quiz", "reasoning", "observe"] as const;
 export type StoryCall = (typeof STORY_CALLS)[number];
 
 /**

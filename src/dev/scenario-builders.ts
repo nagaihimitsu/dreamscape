@@ -20,7 +20,7 @@ import { getNextEpisode, startEpisode } from "../domain/chapter";
 import { canDepart, departToNextCity } from "../domain/city-travel";
 import { confessionThresholds } from "../domain/difficulty";
 import {
-  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, sceneVisitSlot, finishScene, observedLandmarkOfScene,
   getSceneOptionAvailability, insertedScenes, nextObservationScene, proceedFromTourism, sceneLandmarkId, startObservationScene, visitedLandmarkOfEvent,
 } from "../domain/scene";
 import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
@@ -97,7 +97,7 @@ function act(state: GameState, change: (current: GameState) => GameState, what: 
 /**
  * One action at the open scene's quiz or reasoning quiz (docs/17 stage 2): the answer by
  * `options.answer`, a correct clue not chosen yet, else the submission; on from the explanation, or into the call its frame
- * stops at. Null when the scene is at neither.
+ * stops at; on from its observation (stage 3a). Null when the scene is at none.
  */
 export function sceneCallStep(state: GameState, options: PlayOptions = {}): GameState | null {
   const active = state.activeScene;
@@ -109,6 +109,9 @@ export function sceneCallStep(state: GameState, options: PlayOptions = {}): Game
     const optionId = (options.answer ?? correctAnswer)(scene.quiz![roundIndex], roundIndex);
     return act(state, (current) => answerSceneQuiz(current, optionId, current.revision), what, options);
   }
+  // Its observation (`-> observe ->`; docs/17 stage 3a): 「進む」 (an `# at: observe` scene waiting there starts first).
+  if (active.call === "observe")
+    return act(state, (current) => proceedFromTourism(current, current.revision, () => rollTickets.positive), what, options);
   if (active.call === "reasoning") {
     const missing = scene.reasoning!.correctClueIds.find((clueId) => !active.reasoning!.selectedClueIds.includes(clueId));
     return missing !== undefined
@@ -692,7 +695,7 @@ function departToLandmark(initial: GameState, landmarkId: string, ticket: number
  * - before the main part (a negative priority): depart to the landmark from the map (beginTravelEvent);
  * - after it (a positive priority): depart, play the landmark's quiz scene with the real
  *   functions (guides read, every answer correct);
- * - while observing: at its place the landmark's observation opens (a first visit reads the guide)
+ * - at the observation (`# at: observe`): at its place the landmark's observation opens (a first visit reads the guide)
  *   and the encounter starts there under the observation's own rule (getObservationSceneAvailability);
  *   after the scene the observation goes on.
  * The encounters that run before it in the same moment are played with their first choices. Free time never starts one.
@@ -712,7 +715,7 @@ export function startDebugInsertedScene(state: GameState, sceneId: string, ticke
   } catch (error) {
     const encounter = cityScene(sceneId, state.currentCityId);
     const landmarkId = encounter && sceneLandmarkId(encounter);
-    if (!landmarkId || sceneVisitSlot(sceneId) === "observe" || !state.visitedLandmarkIds.includes(landmarkId)) throw error;
+    if (!landmarkId || observedLandmarkOfScene(sceneId) || !state.visitedLandmarkIds.includes(landmarkId)) throw error;
     return startOccasionScene(state, landmarkId, sceneId, [], ticket);
   }
 }
@@ -721,13 +724,15 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
   const encounter = cityScene(sceneId, state.currentCityId);
   const landmarkId = encounter && sceneLandmarkId(encounter);
   const slot = sceneVisitSlot(sceneId);
+  // Met from the landmark's observation (`# at: observe`; docs/17 stage 3a).
+  const observes = !!observedLandmarkOfScene(sceneId);
   const unmetRule = (at: GameState) => {
     const when = sceneById(sceneId)?.when;
     const unmet = when ? unmetConditionLabels(at, when) : [];
     return `この進行状態では交流を始められません。必要な進行や品物を確認してください。${unmet.length ? `入場の条件を満たしていません：${unmet.join("、")}` : ""}`;
   };
   if (encounter && !landmarkId) throw new Error(`この場面は観光地の訪問の場面ではありません（${sceneId}）。時点を開く操作で流してください。`);
-  if (landmarkId && slot !== "observe") {
+  if (landmarkId && !observes) {
     let next = untilScene(departToLandmark(state, landmarkId, ticket), sceneId, ticket);
     if (slot === "after" && next.activeScene?.sceneId !== sceneId) {
       if (next.activeScene) throw new Error(unmetRule(next));

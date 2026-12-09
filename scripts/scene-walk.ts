@@ -45,7 +45,8 @@ import type { DialogueObserver } from "./dialogue-line-validation";
 // success and failure), and stops the build when a path calls quiz out of order or not 1..n once each (A16), meets the
 // reasoning stop elsewhere than after quiz(roundIndex) (the data file's "scenes" `reasoning`), ends without it, or when a state
 // is reached from which the scene never ends (for example `-> stop` after the evidence's success too; decision 35). A path that comes
-// back to a state already walked (the stop point after a press) is walked once.
+// back to a state already walked (the stop point after a press) is walked once. A scene's observation (`-> observe ->`; docs/17
+// stage 3a) returns as the player goes on; a scene with `# observe:` must meet it on some path, and one without may not call it.
 
 export type SceneWalkInput = {
   compiled: string;
@@ -69,8 +70,11 @@ export type SceneWalkInput = {
   observe?: DialogueObserver;
   /** Romance choice points: the knot whose choice points are counted (a date's own knot) and how many each path must meet (A14). */
   romanceChoices?: { knot: string; count: number };
-  /** A scene's quiz and reasoning quiz (docs/17 stage 2): how many quiz blocks it calls and its reasoning, if it has one. */
-  calls?: { quizzes: number; reasoning?: { kind: "contradiction" | "connection"; roundIndex: number } };
+  /**
+   * A scene's quiz and reasoning quiz (docs/17 stage 2): how many quiz blocks it calls and its reasoning, if it has one; `observe`: it
+   * has `# observe:` (its `-> observe ->` opens the landmark's observation; docs/17 stage 3a).
+   */
+  calls?: { quizzes: number; reasoning?: { kind: "contradiction" | "connection"; roundIndex: number }; observe?: boolean };
   onWarning?: (message: string) => void;
   /**
    * Who stands on the scene's stage (src/components/scene-stage.ts): its kind, the figure of `# speaker: enemy` (the
@@ -232,6 +236,8 @@ export function walkScene(walked: SceneWalkInput): number {
 
   // Each cond assignment, both reactions of a profiled choice, and each value of the name in Latin letters the story reads.
   const latinValues = latinNameValues(input.compiled);
+  // Whether a path met the scene's observation (`-> observe ->`; docs/17 stage 3a).
+  let observed = false;
   for (const assignment of assignments) for (const result of profiled ? ["positive", "negative"] : [undefined]) for (const latin of latinValues) {
     type Path = { saved: string;
       /** The choice to take once `saved` is loaded, after setting `variables` (the step from a choice point's checkpoint is
@@ -349,6 +355,8 @@ export function walkScene(walked: SceneWalkInput): number {
         return;
       }
       const call = calls[0];
+      if (call === "observe" && !quiz?.observe)
+        throw new Error(`-> observe -> needs # observe: <landmark> in the scene's head: ${input.label} has none (docs/17 stage 3a)`);
       if (call && !quiz) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a call of a scene's quiz (a quiz block, -> reasoning ->): ${input.label} has none`);
       const key = quiz
         ? `${stopKey(choices)}|${JSON.stringify(path.overrides)}|${path.thens}|${path.quizzes}|${path.score}|${path.reasoned}|${path.money}|` +
@@ -357,6 +365,7 @@ export function walkScene(walked: SceneWalkInput): number {
       if (quiz) {
         edge(from, key);
         if (!graph.has(key)) graph.set(key, { next: new Set(), where: call === "quiz" ? `quiz(${path.quizzes + 1})` : call === "reasoning" ? `the reasoning stop` :
+          call === "observe" ? "the observation" :
           `the choice "${choices[0].text.trim()}" after ${path.quizzes ? `quiz(${path.quizzes})` : "the start"}` });
       }
       if (seen.has(key)) { routes++; return; }
@@ -368,6 +377,12 @@ export function walkScene(walked: SceneWalkInput): number {
           visit({ ...path, ...next, saved: checkpoint, choose: { index: 0, variables }, speaker: "narrator", personId: undefined,
             ...(stageScene ? { stage: stageAfter(stage, { enemyCue: true }, stageScene) } : {}) }, [], key);
         };
+        // The observation (docs/17 stage 3a): the scene reads on from it as the player goes on (no answer is passed).
+        if (call === "observe") {
+          observed = true;
+          visit({ ...path, saved: checkpoint, choose: { index: 0 }, speaker: "narrator", personId: undefined, stage }, [], key);
+          return;
+        }
         if (call === "quiz") {
           const arg = story.variablesState.$("call_arg");
           if (arg !== path.quizzes + 1)
@@ -473,5 +488,7 @@ export function walkScene(walked: SceneWalkInput): number {
         `for example, after the evidence's success the flow goes on instead of -> stop; decision 35)`);
     }
   }
+  if (input.calls?.observe && !observed)
+    throw new Error(`# observe: needs -> observe -> on some path of ${input.label}: no path meets it (docs/17 stage 3a)`);
   return routes;
 }
