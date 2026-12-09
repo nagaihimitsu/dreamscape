@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 旅で会った人たちの噂話をする。噂の中身は、遊んだデートや回の記録で変わる（全部は出さず、数件に絞る）。
 // 階段を下りられるかどうかは確かめられていないので、二人は井戸のふちに座るだけにする。
 
-::: destination jaipur_panna_meena_kund
-name: パンナ・ミーナー・クンド
-description: アンベールにある階段井戸。
-background: gt_bg_jaipur_panna_meena_kund
-:::
-
 ::: memory gt_jaipur_date_panna_meena_kund_memory
 title: 文字どおりの井戸端会議
 description: 同じ階段では戻れない井戸のふちで、旅の噂話。最後の噂は、二人のこと。

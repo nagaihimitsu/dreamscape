@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // スターバックス・ロースタリーの場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_starbucks_roastery
-name: Starbucks Reserve Roastery
-description: Watch the roasting in a building that was once a post office.
-background: milano_starbucks_roastery_date
-:::
-
 ::: memory sound_memory_cafe_01
 title: It Gets Good When It Cools
 description: Watching the roast, you each chose the cup you wanted to drink.

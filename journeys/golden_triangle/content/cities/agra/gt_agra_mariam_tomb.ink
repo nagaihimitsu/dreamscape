@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // イティマード・ウッダウラ廟の回を終えていれば、ヴィムラーが新しい請願書を持って現れる（署名は手伝いの knot の選択）。
 // 終えていなければ、ピクニックの家族だけで話が進む（ヴィムラーとの初対面は本筋に残す）。
 
-::: destination agra_mariam_tomb
-name: マリアム・ウッザマーニー廟
-description: アクバルの王妃、ジャハーンギールの母とされる女性の墓廟。
-background: gt_bg_agra_mariam_tomb
-:::
-
 ::: memory gt_agra_date_mariam_tomb_memory
 title: 本当の名前
 description: 違う名前で呼ばれ続けた人の墓の前で、お互いの呼び方を確かめた。

@@ -96,7 +96,7 @@ async function addSecondCity() {
   const placeIds = ["p_hotel", "p_duomo"];
   const places = originalTravel.places.filter((place: any) => placeIds.includes(place.id)).map((place: any) => ({
     ...place, id: prefix(place.id), cityId: second.id,
-    landmarkIds: place.id === "p_duomo" ? [prefix("duomo_milano")] : [], destinationIds: [],
+    landmarkIds: place.id === "p_duomo" ? [prefix("duomo_milano")] : [],
   }));
   const routes = originalTravel.routes.filter((route: any) => placeIds.includes(route.fromPlaceId) && placeIds.includes(route.toPlaceId))
     .map((route: any) => ({ ...route, fromPlaceId: prefix(route.fromPlaceId), toPlaceId: prefix(route.toPlaceId) }));
@@ -128,7 +128,7 @@ describe("multi-city content build", () => {
     await write(manifest("milano"), milanJourney);
     const travel = await citySection("milano", "travel");
     travel.cityId = successor.id;
-    travel.places = travel.places.map((place: any) => ({ ...place, id: `future_${place.id}`, cityId: successor.id, landmarkIds: [], destinationIds: [] }));
+    travel.places = travel.places.map((place: any) => ({ ...place, id: `future_${place.id}`, cityId: successor.id, landmarkIds: [] }));
     travel.routes = travel.routes.map((route: any) => ({ ...route, fromPlaceId: `future_${route.fromPlaceId}`, toPlaceId: `future_${route.toPlaceId}` }));
     travel.events = [];
     await setCitySection(successor.id, "travel", travel);

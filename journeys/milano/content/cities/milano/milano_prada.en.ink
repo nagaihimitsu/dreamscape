@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // プラダ財団の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_fondazione_prada
-name: Fondazione Prada
-description: Walk through an old distillery and spaces for contemporary art.
-background: milano_fondazione_prada_date
-:::
-
 ::: memory sound_memory_fondazione_prada_date_01
 title: Blame It on the Gold
 description: In front of the golden walls, you talked about the clothes she wants to wear.

@@ -252,9 +252,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_kalta_minor"
         ]
       },
       {
@@ -296,9 +293,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_pahlavan_mahmud"
         ]
       },
       {
@@ -340,9 +334,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_muhammad_amin_khan"
         ]
       },
       {
@@ -384,9 +375,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_ota_darvoza"
         ]
       },
       {
@@ -428,9 +416,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_palvan_darvoza"
         ]
       },
       {
@@ -472,9 +457,6 @@
             "claimType": "hypothesis",
             "claimJa": "開館・訪問枠は主観光09:00〜18:00、外観訪問06:00〜21:00として設定したゲーム仕様。実施設の営業時間・礼拝・臨時閉館は再現しない。"
           }
-        ],
-        "destinationIds": [
-          "khiva_bogcha_darvoza"
         ]
       },
       {
@@ -6418,96 +6400,5 @@
         ]
       }
     ]
-  },
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "khiva_kalta_minor",
-          "nameEn": "Kalta Minor exterior",
-          "facts": [
-            {
-              "publisher": "Uzbekistan Travel",
-              "title": "Kalta Minor exterior",
-              "url": "https://uzbekistan.travel/en/o/kalta-minor-khiva/",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "青緑のタイルに覆われた、未完のミナレットを外から眺める場所。"
-            }
-          ]
-        },
-        {
-          "id": "khiva_pahlavan_mahmud",
-          "nameEn": "Pahlavan Mahmud Mausoleum exterior",
-          "facts": [
-            {
-              "publisher": "Advantour",
-              "title": "Pahlavan Mahmud Mausoleum exterior",
-              "url": "https://www.advantour.com/uzbekistan/khiva.htm",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "詩人・力士として知られる人物をまつる廟。ここでは路地からドームを見上げる外観の訪問を扱う。"
-            }
-          ]
-        },
-        {
-          "id": "khiva_muhammad_amin_khan",
-          "nameEn": "Muhammad Amin Khan Madrasa exterior",
-          "facts": [
-            {
-              "publisher": "Uzbekistan Travel",
-              "title": "Muhammad Amin Khan Madrasa exterior",
-              "url": "https://uzbekistan.travel/en/o/the-madrasah-of-muhammad-amin-khan/",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "カルタ・ミノルに隣接するマドラサ。二階の居室や装飾された正面を外から見る。"
-            }
-          ]
-        },
-        {
-          "id": "khiva_ota_darvoza",
-          "nameEn": "Ota Darvoza (West Gate)",
-          "facts": [
-            {
-              "publisher": "Khiva Guide",
-              "title": "Ota Darvoza (West Gate)",
-              "url": "https://khivaguide.uz/places/ota-darvoza",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "イチャン・カラの西門。旧市街と城壁の外をつなぐ入口。"
-            }
-          ]
-        },
-        {
-          "id": "khiva_palvan_darvoza",
-          "nameEn": "Palvan Darvoza (East Gate)",
-          "facts": [
-            {
-              "publisher": "Khiva Guide",
-              "title": "Palvan Darvoza (East Gate)",
-              "url": "https://khivaguide.uz/places/polvon-gate",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "イチャン・カラの東門。通路を抜けると城壁の厚みを感じられる。"
-            }
-          ]
-        },
-        {
-          "id": "khiva_bogcha_darvoza",
-          "nameEn": "Bogcha Darvoza (North Gate)",
-          "facts": [
-            {
-              "publisher": "Wikimedia Commons",
-              "title": "Bogcha Darvoza (North Gate)",
-              "url": "https://commons.wikimedia.org/wiki/Category:Itchan_Kala_north_gate",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "イチャン・カラ北側の城門。城壁の外から内城の囲いを見渡す。"
-            }
-          ]
-        }
-      ]
-    }
   }
 }

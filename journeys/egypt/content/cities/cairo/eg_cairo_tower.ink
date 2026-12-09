@@ -1,12 +1,6 @@
 INCLUDE modules.ink
 -> DONE
 
-::: destination cairo_tower
-name: カイロタワー
-description: ナイルの中州ゲジーラ島に立つ高さ187mの塔。格子の外壁はハスの花を思わせ、上に展望台と回転レストランがある。
-background: eg_bg_cairo_tower
-:::
-
 ::: memory eg_cairo_date_tower_memory
 title: 小銭の塔
 description: カイロタワーの回る食堂で、{heroine_name}が知らない老紳士の向かいに座ってしまった夜。勘定を突き返すと、彼は小銭で卓の上に塔を建てた。

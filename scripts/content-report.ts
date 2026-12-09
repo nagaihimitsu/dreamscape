@@ -174,7 +174,6 @@ const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["presentation/music.json", "tracks", "id"],
   ["presentation/ambience.json", "tracks", "id"],
   ["presentation/sounds.json", "sounds", "id"],
-  ["romance/date_destinations.json", "destinations", "place"],
   ["romance/effect_catalog.json", "effects", "id"],
   ["tourism/catalog.json", "assets", "id"],
   ["tourism/catalog.json", "landmarks", "place"],
@@ -225,8 +224,8 @@ export function idWithPrefix(sources: ContentSources, prefix: string): { id: str
 /**
  * IDs of journey folders with `authoring.eventPrefix` in their manifest that
  * do not follow the convention of docs/02 (IDs share one namespace across all
- * journeys): an ID starts with `<prefix>_`; a place (landmark, date
- * destination, travel place) starts with one of the journey's city IDs and
+ * journeys): an ID starts with `<prefix>_`; a place (landmark, travel
+ * place) starts with one of the journey's city IDs and
  * `_`; a story's file name starts with `<prefix>_` or is a city ID (one story
  * per city, e.g. `arrivals/delhi`). UNPREFIXED_ID_EXCEPTIONS lists the
  * existing exceptions. Journeys without a prefix (Milano) are not checked. With `journeyId`, only that journey's IDs

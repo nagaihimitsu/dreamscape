@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // サン・マウリツィオ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_san_maurizio
-name: San Maurizio church
-description: Look at the wall paintings on each side of the dividing wall on your own, then bring your colors together.
-background: milano_san_maurizio_sound
-:::
-
 ::: memory sound_memory_maurizio_date_sound
 title: Look Apart, Meet Here
 description: You looked at both sides of the wall and each brought back one color.

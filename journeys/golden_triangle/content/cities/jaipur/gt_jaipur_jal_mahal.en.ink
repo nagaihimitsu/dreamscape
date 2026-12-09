@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // メヘンディと焼きとうもろこしの代金は、頭の # on_done: で払う（選択のない買い物。合わせた額の案）。
 // 模様に隠したものは、その夜と翌朝の宿の差し込み（gt_jaipur_inserts.ink【4】）で見つかる。
 
-::: destination jaipur_jal_mahal
-name: Jal Mahal
-description: A palace in the middle of Man Sagar Lake.
-background: gt_bg_jaipur_jal_mahal
-:::
-
 ::: memory gt_jaipur_date_jal_mahal_memory
 title: The Name Hidden in a Palm
 description: Looking at the lake palace, what you hid in the design on your palm. Roasted corn, fed to you by hand.

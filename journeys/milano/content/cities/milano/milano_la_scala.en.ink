@@ -275,12 +275,6 @@ Oops. I just added fuel to the fire.
     They both complained at once. Their sweets made the same cheek puff out.
     -> END
 
-::: destination milano_la_scala
-name: La Scala
-description: Watch the people waiting for the show to start, and talk about being on stage.
-background: milano_la_scala_date
-:::
-
 ::: memory sound_memory_la_scala_date_01
 title: An Encore on Purpose
 description: She waited for her turn until the very end.

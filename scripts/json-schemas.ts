@@ -1,7 +1,6 @@
 import { z } from "zod";
 import * as content from "../src/content/schemas";
 import { characterCatalogSchema } from "../src/content/character-assets";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
@@ -68,7 +67,6 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
   "presentation/sounds.json": { titleJa: "効果音とその出典", schema: soundCatalogSchema },
   "progression/story.json": { titleJa: "物語の状態（フラグ・人物・名前つきの条件）", schema: storyStateCatalogSchema },
   "romance/balance.json": { titleJa: "恋愛の釣り合い", schema: content.balanceSchema },
-  "romance/date_destinations.json": { titleJa: "デートの行き先", schema: dateDestinationsSchema },
   "romance/effect_catalog.json": { titleJa: "デートの効果", schema: content.effectCatalogSchema },
   "romance/presentation.json": { titleJa: "背景と思い出", schema: content.presentationSchema },
   "romance/progression.json": { titleJa: "恋の段階", schema: content.progressionSchema },

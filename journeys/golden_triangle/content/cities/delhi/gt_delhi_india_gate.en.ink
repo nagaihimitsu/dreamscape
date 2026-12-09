@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 写真屋を呼んだときの写真は、デートの後の差し込み（gt_delhi_inserts.ink）で渡す【4】。
 // 1回目の3択のフラグ（写真屋 gt_delhi_photo_both_in・アイス gt_delhi_india_gate_ice）で、SNS のモヌの投稿の写真が変わる（stories/posts/delhi.ink）。
 
-::: destination delhi_india_gate
-name: India Gate
-description: A war memorial gate built in the colonial period. Today it is loved as a public space of the capital.
-background: gt_bg_delhi_india_gate
-:::
-
 ::: memory gt_delhi_date_india_gate_memory
 title: The Thirteenth Person
 description: On the lawn at India Gate, one person with a different face joined a stranger family's photo. A grandmother looking for a name, and a family that goes on.

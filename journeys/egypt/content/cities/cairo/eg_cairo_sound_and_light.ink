@@ -1,12 +1,6 @@
 INCLUDE modules.ink
 -> DONE
 
-::: destination cairo_sound_and_light
-name: ピラミッドの音と光のショー
-description: 夜のギザで、ピラミッドとスフィンクスを光で照らすショー。スフィンクスが語り手になり、言葉は10の言語から選べる。
-background: eg_bg_cairo_sound_and_light
-:::
-
 ::: memory eg_cairo_date_sound_and_light_memory
 title: スフィンクスの答え
 description: 夜の台地のショーで、隣の席のサルマがスフィンクスに質問をした。鼻はどこ？　答えたのは、座席の後ろの{heroine_name}だった。

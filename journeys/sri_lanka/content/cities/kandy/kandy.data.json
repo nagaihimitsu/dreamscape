@@ -275,9 +275,6 @@
         "latitude": 7.2988835,
         "longitude": 80.6402146,
         "backgroundId": "lk_bg_kandy_udawattakele",
-        "destinationIds": [
-          "kandy_udawattakele"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -328,9 +325,6 @@
         "latitude": 7.2890117,
         "longitude": 80.6399363,
         "backgroundId": "lk_bg_kandy_arthurs_seat",
-        "destinationIds": [
-          "kandy_arthurs_seat"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -375,9 +369,6 @@
         "latitude": 7.2920379,
         "longitude": 80.6424098,
         "backgroundId": "lk_bg_kandy_dance",
-        "destinationIds": [
-          "kandy_dance"
-        ],
         "openingWindows": [
           {
             "start": 990,
@@ -444,9 +435,6 @@
         "latitude": 7.2919955,
         "longitude": 80.6341533,
         "backgroundId": "lk_bg_kandy_market",
-        "destinationIds": [
-          "kandy_market"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -497,9 +485,6 @@
         "latitude": 7.2928801,
         "longitude": 80.6433808,
         "backgroundId": "lk_bg_kandy_garrison_cemetery",
-        "destinationIds": [
-          "kandy_garrison_cemetery"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -558,9 +543,6 @@
         "latitude": 7.2934779,
         "longitude": 80.6382964,
         "backgroundId": "lk_bg_kandy_queens_hotel",
-        "destinationIds": [
-          "kandy_queens_hotel"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -11495,160 +11477,5 @@
         ]
       }
     ]
-  },
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "kandy_udawattakele",
-          "nameEn": "Udawattakele Forest Reserve",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Udawattakele Forest Reserve",
-              "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "名前のもとの「ウダ・ワサラ・ワッタ」は「王宮の上の庭」という意味。王の時代は人が入れない森で、「タハンチ・ケレ（入ってはいけない森）」と呼ばれた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Udawattakele Forest Reserve",
-              "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "森の中の道「レディー・ホートンの道」は、1834年にホートン総督が妻のために造らせた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Udawattakele Forest Reserve",
-              "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "仲のよすぎる未婚のカップルは森に入れないと書かれている（出典は2009年の新聞）。王家の池に沿った木陰の「恋人の道」が、いちばん人気の散歩道だとも書く。"
-            }
-          ]
-        },
-        {
-          "id": "kandy_arthurs_seat",
-          "nameEn": "Arthur's Seat Viewpoint",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandy Lake",
-              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "湖は「キリ・ムフダ（乳の海）」とも呼ばれる。田んぼの真ん中にあった同じ名前の池から名づけられた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandy Lake",
-              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "湖の真ん中の小さな島（ディヤティラカ・マンダパヤ）は、はじめ王妃や宮廷の女性が休む夏の家で、のちにイギリスが弾薬の倉庫にした。島と宮殿は秘密のトンネルでつながっていたという言い伝えもある。"
-            }
-          ]
-        },
-        {
-          "id": "kandy_dance",
-          "nameEn": "Kandyan Art Association & Cultural Centre (Kandyan dance show)",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandyan dance",
-              "url": "https://en.wikipedia.org/wiki/Kandyan_dance",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "いちばん知られた「ウェス」の踊りは、コホンバ・カンカリヤという清めの儀式から生まれ、もとは男だけが踊った。ウェスの衣装、とくに頭飾りは神聖なものとされる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandyan dance",
-              "url": "https://en.wikipedia.org/wiki/Kandyan_dance",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ウェスの踊り手が、儀式の寺の外のペラヘラ祭りで踊るようになったのは、19世紀の終わりごろから。"
-            }
-          ]
-        },
-        {
-          "id": "kandy_market",
-          "nameEn": "Kandy Municipal Central Market",
-          "facts": [
-            {
-              "publisher": "Wikivoyage",
-              "title": "Kandy",
-              "url": "https://en.wikivoyage.org/wiki/Kandy",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "市場には、カルダモン、シナモン、ナツメグ、唐辛子、こしょう、ウコン、よい香りのバニラなどの香辛料が並ぶ。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Kandy",
-              "url": "https://en.wikivoyage.org/wiki/Kandy",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "市場のまわりには道ばたの靴直しが多く、腕がよく、早くて安いと書く。"
-            }
-          ]
-        },
-        {
-          "id": "kandy_garrison_cemetery",
-          "nameEn": "British Garrison Cemetery",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "British Garrison Cemetery",
-              "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ジョン・スポッティスウッド・ロバートソン（1823〜1856）が眠る。セイロンで野生の象に殺されたと記録された7人目で、最後のヨーロッパ人。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "British Garrison Cemetery",
-              "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "キャンディ王国をイギリスに渡す1815年のキャンディ条約を書いたジョン・ドイリー（1774〜1824）もここに眠る。2013年11月には、イギリスのチャールズ皇太子（今のチャールズ3世）が墓を訪ねた。"
-            }
-          ]
-        },
-        {
-          "id": "kandy_queens_hotel",
-          "nameEn": "Queen's Hotel",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Queen's Hotel, Kandy",
-              "url": "https://en.wikipedia.org/wiki/Queen's_Hotel,_Kandy",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ホテルのラウンジ・バーは、マウントバッテン卿の名前がついている。卿は第二次世界大戦のとき、キャンディに置かれた東南アジア司令部の最高司令官で、このホテルによく来た。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Kandy",
-              "url": "https://en.wikivoyage.org/wiki/Kandy",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ペラヘラ祭りのときは、クイーンズ・ホテルで行列を見る席を買える（およそ40ドル）と書く。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandy Lake",
-              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
-              "checkedAt": "2026-12-08",
-              "claimType": "interpretation",
-              "claimJa": "湖を造ったのも、王の建築家デーウェーンドラ・ムーラーチャーリヤだと考えられている（ホテルのもとの屋敷を設計した人と同じ名前）。"
-            }
-          ]
-        }
-      ]
-    }
   }
 }

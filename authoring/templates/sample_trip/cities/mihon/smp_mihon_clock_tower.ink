@@ -531,12 +531,6 @@ Come back at three. Any three will do.
     手間賃だって。……三時のお茶代くらいには、なるかな
     -> END
 
-::: destination mihon_tower_square
-name: 時計塔の広場
-description: ベンチがどれも時計塔を向いている、見本の街の架空の広場。
-background: smp_bg_mihon_clock_tower
-:::
-
 // ───── デート（段階4a）：地図から行く場面（# at: のない # scene。地図の出来事が同じIDで始める）。地図に出る条件は頭の # when:。
 // 頭の # on_done: count dates で、終えたデートとして数える（関係の段階と告白の閾値の「デートの回数」。条件 count dates >= N で読める）。
 // 頭の # hint: は、# when: がかなうまで、Debugモードの間だけ街歩きの札の列に鍵のかかった灰色の札として出す一言（書いた言葉だけが出る。任意。段階4b-1）。

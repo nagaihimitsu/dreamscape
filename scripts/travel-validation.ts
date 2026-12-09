@@ -1,14 +1,13 @@
 import { isTourOnlyPlace, type TravelCatalog } from "../src/content/travel-schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 
-/** Check the city's authored destinations against the existing game catalogs. */
+/** Check the city's places, routes and map events against the existing game catalogs. */
 export function validateTravelContent(
   travel: TravelCatalog,
   settings: { hotelPlaceId: string; storyBackgroundId?: string },
   cityId: string,
   /** The city's observations (`::: observation`): a place lists its own (`landmarkIds`; its picture and name). */
   landmarks: readonly { id: string }[],
-  destinationIds: readonly string[],
   backgrounds: Record<string, unknown>,
   options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[];
     /** The city's scenes without `# at:` (docs/17 stage 2b): a map event of one's ID starts it. */
@@ -24,16 +23,11 @@ export function validateTravelContent(
   if (settings.storyBackgroundId !== undefined && !backgrounds[settings.storyBackgroundId])
     throw new Error(`Unknown travel story background: ${cityId}/${settings.storyBackgroundId}`);
   const assignedLandmarks = new Set<string>();
-  const assignedDestinations = new Set<string>();
   for (const place of travel.places) {
     if (!backgrounds[place.backgroundId]) throw new Error(`Unknown travel background: ${place.id}/${place.backgroundId}`);
     for (const landmarkId of place.landmarkIds ?? []) {
       if (!landmarks.some((landmark) => landmark.id === landmarkId) || assignedLandmarks.has(landmarkId)) throw new Error(`Unknown or duplicate travel landmark: ${place.id}/${landmarkId}`);
       assignedLandmarks.add(landmarkId);
-    }
-    for (const destinationId of place.destinationIds ?? []) {
-      if (!destinationIds.includes(destinationId) || assignedDestinations.has(destinationId)) throw new Error(`Unknown or duplicate travel destination: ${place.id}/${destinationId}`);
-      assignedDestinations.add(destinationId);
     }
     // Events at the current place and returning from the hotel require an
     // explicit zero-time self route. A different place can be reached by any
@@ -65,10 +59,8 @@ export function validateTravelContent(
       if (event.category === "main") {
         if (!options.plannedLandmarkIds?.includes(place.id))
           throw new Error(`Invalid pending main travel event: ${event.id}`);
-      } else if (event.category === "date") {
-        if (!place.destinationIds?.some((id) => destinationIds.includes(id)))
-          throw new Error(`Pending date lacks its city destination: ${event.id}`);
-      } else throw new Error(`Invalid pending travel event: ${event.id}`);
+      // A planned date only holds its place on the map (docs/17 stage 4c: its notes are in the journey's authoring/date_destinations.md).
+      } else if (event.category !== "date") throw new Error(`Invalid pending travel event: ${event.id}`);
       continue;
     }
     // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5); its place is

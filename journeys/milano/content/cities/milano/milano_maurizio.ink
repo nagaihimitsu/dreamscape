@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // サン・マウリツィオ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_san_maurizio
-name: サン・マウリツィオ教会
-description: 仕切りの両側に描かれた壁画を別々に見て、色を持ち寄る。
-background: milano_san_maurizio_sound
-:::
-
 ::: memory sound_memory_maurizio_date_sound
 title: 別々に見て、ここで会う
 description: 仕切りの両側を見て、色を一つずつ持ち寄った。

@@ -49,7 +49,7 @@ describe("sample journey", () => {
   });
 
   it("(c) lists every file and data file section of the folder in its README, each once, as required or optional", () => {
-    expect(readme.core).toHaveLength(14);
+    expect(readme.core).toHaveLength(13);
     const listed = [...readme.core.map((item) => item.file), ...optionalFiles, ...readme.shared];
     expect(new Set(listed).size).toBe(listed.length);
     expect(listed.sort()).toEqual(sampleEntriesOf(full));

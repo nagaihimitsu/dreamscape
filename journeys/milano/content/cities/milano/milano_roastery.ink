@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // スターバックス・ロースタリーの場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_starbucks_roastery
-name: スターバックス・ロースタリー
-description: かつて郵便局だった建物で、焙煎を眺める。
-background: milano_starbucks_roastery_date
-:::
-
 ::: memory sound_memory_cafe_01
 title: 冷めてからが本番
 description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。

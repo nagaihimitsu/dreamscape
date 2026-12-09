@@ -15,7 +15,7 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "destination" | "effect"
+  | "city" | "landmark" | "asset" | "clue" | "effect"
   | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
@@ -66,9 +66,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   },
   "presentation/dialogue-expressions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
-  "romance/date_destinations.json": {
-    destinations: (entry) => [...fields(entry, "city", ["cityId"]), ...fields(entry, "background", ["backgroundId"])],
-  },
   "romance/effect_catalog.json": { effects: (entry) => fields(entry, "memory", ["memoryId"]) },
   "romance/presentation.json": { backgrounds: (entry) => [...fields(entry, "asset", ["imageAssetId"]), ...fields(entry, "place", ["placeId"])] },
   "romance/progression.json": { memoryCallbacks: (entry) => fields(entry, "memory", ["memoryId"]) },
@@ -87,7 +84,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "landmarks", "landmark"],
   ["tourism/catalog.json", "assets", "asset"],
   ["tourism/catalog.json", "clues", "clue"],
-  ["romance/date_destinations.json", "destinations", "destination"],
   ["romance/effect_catalog.json", "effects", "effect"],
   ["encounters/catalog.json", "items", "item"],
   ["learning/local-words.json", "words", "localWord"],
@@ -308,7 +304,7 @@ export function checkContentOwnership(sources: ContentSources): void {
     for (const place of objectList(travel.places))
       checkReferences(city.file, `travel.places["${String(place.id)}"]`, [
         ...fields(place, "city", ["cityId"]), ...fields(place, "background", ["backgroundId"]), ...fields(place, "asset", ["photoAssetId"]),
-        ...fields(place, "landmark", ["landmarkIds"]), ...fields(place, "destination", ["destinationIds"]),
+        ...fields(place, "landmark", ["landmarkIds"]),
         ...objectList(place.heroineLinesJa).flatMap((line) => conditionReferences(line.when, "heroineLinesJa[].when")),
         ...objectList(place.recapLinesJa).flatMap((line) => conditionReferences(line.when, "recapLinesJa[].when")),
       ]);

@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 遠足の子は、展示室の前で先生とクラスが待っている所まで付き添うだけにする（知らない子を連れ回さない）。
 // ミイラの展示室が何階にあるかは書かない（2017年に地下の展示室へ移ったが、2020年8月の浸水で上の階へ移され、今の階は確かめられていない。2026-11-15）。
 
-::: destination jaipur_albert_hall
-name: Albert Hall Museum
-description: A museum in Ram Niwas Garden.
-background: gt_bg_jaipur_albert_hall
-:::
-
 ::: memory gt_jaipur_date_albert_hall_memory
 title: Pigeons Over Mummies
 description: The stairs where you went to meet Tutu, and the girl who could say she was scared. The pigeons filling the square.

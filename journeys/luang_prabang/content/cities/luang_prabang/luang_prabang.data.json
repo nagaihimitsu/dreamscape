@@ -189,9 +189,6 @@
         "latitude": 19.8886,
         "longitude": 102.1353,
         "backgroundId": "lpb_bg_ethnology",
-        "destinationIds": [
-          "luang_prabang_ethnology"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -233,9 +230,6 @@
         "latitude": 19.89288,
         "longitude": 102.13664,
         "backgroundId": "lpb_bg_heuan_chan",
-        "destinationIds": [
-          "luang_prabang_heuan_chan"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -277,9 +271,6 @@
         "latitude": 19.89537,
         "longitude": 102.14161,
         "backgroundId": "lpb_bg_wat_sen",
-        "destinationIds": [
-          "luang_prabang_wat_sen"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -321,9 +312,6 @@
         "latitude": 19.878889,
         "longitude": 102.145833,
         "backgroundId": "lpb_bg_wat_phol_phao",
-        "destinationIds": [
-          "luang_prabang_wat_phol_phao"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -365,9 +353,6 @@
         "latitude": 19.89175,
         "longitude": 102.13644,
         "backgroundId": "lpb_bg_haw_pha_bang",
-        "destinationIds": [
-          "luang_prabang_haw_pha_bang"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -409,9 +394,6 @@
         "latitude": 19.8913699,
         "longitude": 102.1364268,
         "backgroundId": "lpb_bg_night_market",
-        "destinationIds": [
-          "luang_prabang_night_market"
-        ],
         "openingWindows": [
           {
             "start": 1020,
@@ -7437,96 +7419,5 @@
         ]
       }
     ]
-  },
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "luang_prabang_ethnology",
-          "nameEn": "Traditional Arts and Ethnology Centre",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Traditional Arts and Ethnology Centre",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "ラオスの民族文化を扱う博物館。展示替えなどで休館する場合がある。"
-            }
-          ]
-        },
-        {
-          "id": "luang_prabang_heuan_chan",
-          "nameEn": "Heuan Chan Heritage House",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Heuan Chan Heritage House",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "伝統的な家屋や手仕事を紹介する施設。"
-            }
-          ]
-        },
-        {
-          "id": "luang_prabang_wat_sen",
-          "nameEn": "Wat Sensoukharam",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Wat Sensoukharam",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "旧市街の通り沿いにある寺院。"
-            }
-          ]
-        },
-        {
-          "id": "luang_prabang_wat_phol_phao",
-          "nameEn": "Wat Phol Phao",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Wat Phol Phao",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "ナムカーン川の東側にある寺院。高台へ向かう道路を経由する。"
-            }
-          ]
-        },
-        {
-          "id": "luang_prabang_haw_pha_bang",
-          "nameEn": "Haw Pha Bang",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Haw Pha Bang",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "旧王宮の敷地にある礼拝堂。"
-            }
-          ]
-        },
-        {
-          "id": "luang_prabang_night_market",
-          "nameEn": "Luang Prabang Night Market",
-          "facts": [
-            {
-              "publisher": "Wikivoyage / OpenStreetMap",
-              "title": "Luang Prabang: Luang Prabang Night Market",
-              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "シーサワーンウォン通り周辺で開かれる夜市。時間帯により歩行者で混雑する。"
-            }
-          ]
-        }
-      ]
-    }
   }
 }

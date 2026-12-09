@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // 後の道（スレーシュたちに会わない道）の二回目の噛み合いは、ミニゲーム「一緒に言う」（# minigame: say_together）。彼女の「せーの」に声を合わせ、そろい方で話が進む。
 // 最初の噛み合いの後、ドゥベイが元・放送係として、駅の運休の知らせ方を話す（手がかり gt_delhi_clue_dubey_announcement を、デートを初めて終えたときに頭の # on_done: で渡す。デリーを発つ日の駅前の推理クイズの証拠になる）。
 
-::: destination delhi_lodhi_garden
-name: Lodhi Garden
-description: A green space in a modern city that holds tombs and mosques of the Sayyid and Lodi dynasties.
-background: gt_bg_delhi_lodhi_garden
-:::
-
 ::: memory gt_delhi_date_lodhi_garden_memory
 title: The Laughing Club's Secret
 description: The morning a fake laugh became real in a circle laughing for no reason. The rose on his chest, and the secret he can't tell.

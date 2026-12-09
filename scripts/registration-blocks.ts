@@ -77,11 +77,6 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     dataKeys: ["sns"],
   },
   { name: "flag", catalog: "progression/story.json", list: "flags", fields: [t("noteJa")], dataKeys: [] },
-  {
-    name: "destination", catalog: "romance/date_destinations.json", list: "destinations", cityKey: "cityId",
-    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("backgroundId")],
-    dataKeys: ["nameEn", "facts"],
-  },
   { name: "memory", catalog: "romance/presentation.json", list: "memories", record: true, fields: [t("titleJa"), t("descriptionJa")], dataKeys: [] },
   {
     name: "item", catalog: "encounters/catalog.json", list: "items", cityKey: "cityId",
@@ -127,6 +122,8 @@ const GONE_KINDS: Readonly<Record<string, string>> = {
   date: "デートの欄（::: date）はなくなりました（docs/17 段階4b）。デートは場面（# scene）です。題は # title:、地図に出る条件は # when:・# until:" +
     "（関係の段階は stage >= 2、返事待ちは deferred、交際の後に出ないものは not couple）、繰り返しは # repeat: always、告白は # confession" +
     "（彼女の返事は # confession: answer）、デートの回数は # on_done: count dates で書きます。条件は done <場面> です",
+  destination: "行き先の欄（::: destination）はなくなりました（docs/17 段階4c）。デートの場所は地図の出来事の地点で、背景は場面の頭の札 # background:、" +
+    "その場所の事実と出典は、データファイルの場面の出典（scenes の sources）に書きます",
 };
 
 /** Why a block of this kind can no longer be written (a kind that is gone), or undefined. */

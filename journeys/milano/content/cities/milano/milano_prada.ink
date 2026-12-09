@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // プラダ財団の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_fondazione_prada
-name: プラダ財団
-description: 古い蒸留所と現代美術の空間を歩く。
-background: milano_fondazione_prada_date
-:::
-
 ::: memory sound_memory_fondazione_prada_date_01
 title: 金色のせいにする
 description: 金色の外壁の前で、着たい服の話をした。

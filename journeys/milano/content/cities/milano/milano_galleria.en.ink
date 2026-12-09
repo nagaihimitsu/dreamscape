@@ -521,12 +521,6 @@ Your two pairs of shoes, still with no answer, walked on to one more pillar.
 At the next pillar, she asked, “What did you eat yesterday?” Today, she really waited for just that answer.
 -> END
 
-::: destination milano_galleria_revisit
-name: The way back through the Galleria
-description: Look back on your trip, walking down the street under the roof.
-background: milano_city_date_landmark
-:::
-
 ::: memory sound_memory_city_date_01
 title: Booking the Way Back
 description: You made the way back a little longer.

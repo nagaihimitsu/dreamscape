@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // イティマード・ウッダウラ廟の回を終えていれば、ヴィムラーが新しい請願書を持って現れる（署名は手伝いの knot の選択）。
 // 終えていなければ、ピクニックの家族だけで話が進む（ヴィムラーとの初対面は本筋に残す）。
 
-::: destination agra_mariam_tomb
-name: Tomb of Mariam-uz-Zamani
-description: The tomb of a woman who was a queen of Akbar and is said to be the mother of Jahangir.
-background: gt_bg_agra_mariam_tomb
-:::
-
 ::: memory gt_agra_date_mariam_tomb_memory
 title: A Real Name
 description: In front of the grave of someone who was called by other names, you checked what you call each other.

@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // グル・カ・タールのデート（噛み合いの選択は2回）。
 // デリーのバングラー・サーヒブのデートで会っていれば、ハルバンスとの再会になる。会っていなければ、ここで初めて会う。
 
-::: destination agra_guru_ka_taal
-name: Guru ka Taal
-description: A house of worship linked to a story of the ninth Sikh Guru and a 17th-century water tank.
-background: gt_bg_agra_guru_ka_taal
-:::
-
 ::: memory gt_agra_date_guru_ka_taal_memory
 title: To the Cold Country, Only in Summer
 description: Beside the noise of trucks, the one-person gap between a father and son was filled. Not by a message, but in his own words.

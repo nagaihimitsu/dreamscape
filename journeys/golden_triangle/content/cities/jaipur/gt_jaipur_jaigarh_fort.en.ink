@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 宝の地図と、祖父が1976年の宝探しで水を運んだという話は、人物の作り話。砦の事実と分けて書く。
 // 地図の値段は手伝いの knot のミニゲーム（raju_haggle）で決める（買わなくても話は進む）。二人分のチャイは頭の # on_done: で払う。
 
-::: destination jaipur_jaigarh_fort
-name: Jaigarh Fort
-description: A fort in the hills of Jaipur.
-background: gt_bg_jaipur_jaigarh_fort
-:::
-
 ::: memory gt_jaipur_date_jaigarh_fort_memory
 title: The Last X
 description: Strong, sweet chai at the last X on the treasure map. The treasure that can't be found.

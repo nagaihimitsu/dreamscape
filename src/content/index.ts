@@ -8,7 +8,6 @@ import { addCatalogParts, gameCatalog, sharedPart } from "./game-catalogs";
 import { addEnglishText, inEnglish, localizeContent } from "../i18n";
 import { type tourCatalogSchema, type Tour } from "./tour-schemas";
 import { type shopCatalogSchema, type Outfit, type Shop } from "./shop";
-import { type dateDestinationsSchema } from "./date-destinations";
 import responseProfileData from "./generated/content/romance/response_profiles.json";
 import { type dialogueReactionCatalogSchema } from "./dialogue-reactions";
 import { type dialogueExpressionCatalogSchema } from "./dialogue-expressions";
@@ -131,7 +130,6 @@ export function getOutfit(outfitId: string): Outfit | undefined {
   return shopCatalog.outfits.find((outfit) => outfit.id === outfitId);
 }
 export const progression = trusted<typeof progressionSchema>("romance/progression.json");
-export const dateDestinations = trusted<typeof dateDestinationsSchema>("romance/date_destinations.json").destinations;
 export const effects = trusted<typeof effectCatalogSchema>("romance/effect_catalog.json").effects;
 // The core layer gives this catalog whole (no journey has a part of it): read from the generated mirror.
 export const responseProfiles = (responseProfileData as unknown as z.output<typeof responseProfileCatalogSchema>).profiles;
@@ -333,7 +331,6 @@ export type {
   TourismClue,
   ObservationRegion,
 } from "./tourism-schemas";
-export type { DateDestination } from "./date-destinations";
 export type { AlbumImage } from "./album-images";
 export type { LocalWord } from "./local-words";
 export type { GlossaryTerm, ListedTerm } from "./glossary";

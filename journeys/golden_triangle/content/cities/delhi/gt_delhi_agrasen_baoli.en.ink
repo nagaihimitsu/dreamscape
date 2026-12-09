@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // 2回目の3択の後、主人公が鳩の役になり、布を広げる所がミニゲーム「鳩の役」（# minigame: cloth_flap、
 // 手伝いの knot gt_delhi_agrasen_baoli_pigeon_flap）。3択のどれでも遊ぶ（2026-11-16）。どの結果でも、ジャスミートの本物の悲鳴で動画が撮れる。
 
-::: destination delhi_agrasen_baoli
-name: Agrasen ki Baoli
-description: A remain that served as a stepwell. Legends about its origin must be told apart from proven history.
-background: gt_bg_delhi_agrasen_baoli
-:::
-
 ::: memory gt_delhi_date_agrasen_baoli_memory
 title: A Real Scream
 description: At the bottom of the stairs said to have a hundred and eight steps, a scream like a question, and a real scream. The worldly desires did not shrink even after the climb.

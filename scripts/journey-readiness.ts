@@ -1,7 +1,6 @@
 import { STORY_ADDRESS_PATTERN, storyFileOf } from "../src/content/story-address";
 import { z } from "zod";
 import { citySchema, presentationSchema } from "../src/content/schemas";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
 import { observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
@@ -28,7 +27,6 @@ export type JourneyReadinessInput = {
   }>;
   tourism: z.infer<typeof tourismCatalogSchema>;
   backgrounds: z.infer<typeof presentationSchema>["backgrounds"];
-  destinations: z.infer<typeof dateDestinationsSchema>["destinations"];
   storyExists: (id: string) => boolean;
   assetExists: (assetPath: string) => boolean;
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
@@ -218,7 +216,6 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
       (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),
     backgrounds: parseCatalog(sources, presentationSchema, "romance/presentation.json").backgrounds,
-    destinations: parseCatalog(sources, dateDestinationsSchema, "romance/date_destinations.json").destinations,
     // A scene's knot (docs/16 stage 4c-3): a story of the content has a knot of that name (=== name ===).
     storyExists: (id) => STORY_ADDRESS_PATTERN.test(id) && storyIds.has(storyFileOf(id, sources.knotFiles) ?? ""),
     assetExists: (assetPath) => servedFile(sources.publicFiles, assetPath) !== undefined };

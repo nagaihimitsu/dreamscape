@@ -97,8 +97,8 @@ export function derivedImageList(input: {
     for (const place of places) add(choosePlacePhoto(input.content, place, hotelPlaceId), "card");
     for (const asset of Object.values(chooseCardPhotos(input.content.assets, { settings, shop }))) add(asset, "card");
     add(chooseCityBackdrop(input.content.assets, city), "backdrop");
-    // 前回までのあらすじ's photo: a 話's place, or a date's destination (a date finished last, 2026-11-19).
-    for (const place of places.filter((item) => storyPlaceIds.includes(item.id) || item.destinationIds?.length))
+    // 前回までのあらすじ's photo: a 話's place (a titled scene the map starts, a date among them; journey-moments.ts recapSubject).
+    for (const place of places.filter((item) => storyPlaceIds.includes(item.id)))
       add(choosePlacePhoto(input.content, place, hotelPlaceId), "recap");
   }
   for (const picture of input.pictures ?? []) {

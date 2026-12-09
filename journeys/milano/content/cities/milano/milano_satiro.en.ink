@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // サン・サティロ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_san_satiro
-name: San Satiro church
-description: Look at the altar with its strange depth, from the side too.
-background: milano_san_satiro_date
-:::
-
 ::: memory sound_memory_san_satiro_date_01
 title: A Secret One Step Wide
 description: The two of you swapped places.

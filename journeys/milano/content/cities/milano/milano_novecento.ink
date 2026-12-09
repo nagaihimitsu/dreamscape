@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ノヴェチェント美術館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_novecento
-name: ノヴェチェント美術館
-description: フォンタナのネオンとドゥオモ広場を同じ窓から眺める。
-background: milano_novecento_date
-:::
-
 ::: memory sound_memory_novecento_date_01
 title: 空中に書いた名前
 description: 空中で最後の一画を止めた。

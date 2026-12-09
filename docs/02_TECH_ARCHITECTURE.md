@@ -93,7 +93,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 | `presentation/own-artwork.json` | `artworks` を連結。ただし各層の一覧は、その層が配信する画像（直下の `public/`、旅行編の写真の置き場）だけを扱う（下の「画像の出典と自作の絵」）。どの層にもなければエラー（共通データが持つ） |
 | `progression/story.json` | `flags`・`people` を連結、名前付きの条件 `conditions` をキーごとに統合（作者が宣言する物語の状態） |
 | `romance/balance.json`・`romance/response_profiles.json` | ファイル全体を共通データだけが持つ |
-| `romance/date_destinations.json`・`effect_catalog.json` | `destinations`・`effects` を連結（`date_catalog.json` は2026-12-09の[場面を1つにする](17_ONE_SCENE.md)の段階4b-1でなくした） |
+| `romance/effect_catalog.json` | `effects` を連結（`date_catalog.json` は2026-12-09の[場面を1つにする](17_ONE_SCENE.md)の段階4b-1で、`date_destinations.json` は段階4cでなくした） |
 | `romance/presentation.json` | `backgrounds`・`memories` をキーごとに統合。`ending`・`emotions` は共通データのみ |
 | `romance/progression.json` | `memoryCallbacks` を連結。`stages`・`confession`・`fallbackMemoryCallbackJa` は共通データのみ |
 | `scenes/catalog.json` | `scenes` を連結（場所のファイルの札に書けないこと。今は差し込みの場面の出典 `sources`） |
@@ -228,7 +228,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 ### ストーリーIDとIDの名前空間
 
 - ストーリーIDは、今は場所のファイル（`cities/<都市>/<ファイル名>.ink`）なら `places/<ファイル名>`（都市のフォルダ名は含まない。例：`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`）、SNSの投稿（`cities/<都市>/posts.ink`）なら `posts/<都市>`（1つの場面だけのファイル `stories/<種類>/<名前>.ink` と、そのID `<種類>/<名前>` は、[台本の形](16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくした）。旅行編フォルダ名は含まない。ファイル名でIDが重ならないようにする（同じ名前の台本ファイルが旅行編の中に2つあるとビルドが止める）。1つのファイルに場面をいくつも書く「場所のファイル」（`places/<頭>_<場所>`）では、場面のID（場面の住所）は knot の名前（knot の中の stitch は `<knot>.<stitch>`）で、knot の名前は全旅行編で1つずつ（同じ名前が2つあるとビルドが止める。[台本の形](16_SCENARIO_FORMAT.md#4c-3-で作ったもの2026-12-04)の4c-3）。場面のIDは保存に入る（扱いは [必要な安定ID](07_DATA_AND_TESTS.md#必要な安定id) の道中交流のIDと同じ）。knotの名前を変えると、その場面を記録したセーブは、理由を出して再開を断る（データは残す）。ファイルの間で移すだけなら、場面のIDは変わらない。ゲームは、旅行編の部品の `knots`（knot ごとの台本のID。`src/content/story-address.ts` の `registerKnotFiles`）で、場面の knot を持つ台本を開く。
-- 都市・地点・観光地・発見・画像・背景・思い出・効果・デート・行き先・エピソード・対決・クイズ・問題・道中交流・品物・旅行編のIDは、すべての旅行編で共有する一つの名前空間にある。保存データもこれらのIDを記録するため、公開後は変更しない（例外として、セーブ版 v14 で一度だけ改名した。以後は変えない。[セーブの版](07_DATA_AND_TESTS.md#セーブの版)）。乗り物のID（`transportModes[].id`）は旅行編の中だけで一意（2つの旅行編が同じ `taxi` を使える）だが、保存データ（`travel.rentedModeIds`・`travel.rideCounts`）に入るので、同じく公開後は変えない。品物を渡す・使う道中交流の選択肢のID（Inkの `# option:`）も保存データ（`itemUses`）に入るので、公開後は変えない。
+- 都市・地点・観光地・発見・画像・背景・思い出・効果・デート・エピソード・対決・クイズ・問題・道中交流・品物・旅行編のIDは、すべての旅行編で共有する一つの名前空間にある。保存データもこれらのIDを記録するため、公開後は変更しない（例外として、セーブ版 v14 で一度だけ改名した。以後は変えない。[セーブの版](07_DATA_AND_TESTS.md#セーブの版)）。乗り物のID（`transportModes[].id`）は旅行編の中だけで一意（2つの旅行編が同じ `taxi` を使える）だが、保存データ（`travel.rentedModeIds`・`travel.rideCounts`）に入るので、同じく公開後は変えない。品物を渡す・使う道中交流の選択肢のID（Inkの `# option:`）も保存データ（`itemUses`）に入るので、公開後は変えない。
 - 新しい旅行編では、`manifest.json` の `authoring.eventPrefix` と同じ接頭辞をIDとストーリーのファイル名に付ける（インド編 `gt_`、ウズベキスタン編 `uz_`、ルアンパパーン編 `lpb_`、スリランカ編 `lk_`）。`content:build` は付け忘れを注意するだけだが、1つの旅行編だけを公開するパックを作る `npm run journey:pack`（[編パックの段階2e](15_JOURNEY_PACKS.md#段階2本体と編パックを分ける)）は、接頭辞のない旅行編と接頭辞のないIDのある旅行編を止める（別々に上げるパックどうしでIDが重ならないため。ミラノ編は接頭辞を持たないまま作れる）。地点ID（観光地・デートの行き先・移動の地点）は都市IDを接頭辞にする（例：`delhi_red_fort`）。ミラノ編は接頭辞を持たない。ストーリー・クイズ・問題は下の「IDの付け方」に合わせて頭を `milano` にした（セーブ版 v14）。対決・デート・エピソードなどのIDは作成時からの名前（`milano_duomo_01` など）のままで、効果・思い出・背景の一部には `sound_` が残る（Inkのタグと保存データに入る名前のため）。`authoring.eventPrefix` を持つ旅行編でこの決まりに合わないIDは、`content:build` が警告する（ミラノ編は接頭辞を持たないため対象外。既存の例外は `UNPREFIXED_ID_EXCEPTIONS`）。対象は、カタログの項目のID（対決・道中交流・品物・人物・エピソード・デート・行き先・効果・画像・観光地・発見）、背景・思い出、ストーリー、クイズと問題、移動の地点とイベント。
 
 ### IDの付け方
@@ -241,13 +241,13 @@ tests/sample_trip/            # 見本の編の単体テスト
 | 特殊戦B・C | 観光地の `scene:` の場面（`<頭>_special_b_<観光地>`、Cは `special_c`。観光地の場所のファイルの knot。手伝いの knot は `<場面のID>_claim`・`_press`） | `<頭>_<観光地>_<話題>` |
 | 都市フィナーレ | 都市の最後の地図の場面 `<頭>_finale_battle`（同じIDの地図の出来事から行く。会場の地点の場所のファイルの knot。docs/17 段階2c-3a・3c-1） | `<頭>_finale_<話題>` |
 | 観光案内 | `<頭>_<観光地>_guide`（観光地の場面がトンネル `-> <knot> ->` で呼ぶふつうの knot。観光地の場所のファイルに書く。docs/17 段階3b） | なし |
-| デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<行き先・出来事>`。デートの地点の場所のファイルの knot） | なし |
+| デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<場所・出来事>`。デートの地点の場所のファイルの knot） | なし |
 | 道中交流・会話 | `<交流ID>`（`<頭>_<交流>`） | なし |
 | 到着・エピローグ | `<頭>_arrival`（到着の時点の場面）・`<頭>_epilogue`（宿の場所のファイルの knot。例：`gt_delhi_epilogue`） | なし |
-| 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。例：`places/gt_delhi_red_fort`、`places/gt_delhi_lodhi_garden`、`places/gt_delhi_hotel_hub`）。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい（例：宿の屋上の告白と「待って」の後の `places/gt_agra_hotel_hub_dates`）。ツアーの行程の場面は、ツアーIDの名前の場所のファイル（`places/<ツアーID>`、例：`places/gt_agra_tour_fatehpur_sikri`） | なし |
+| 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・地図の地点のIDから都市名を除いた名前。例：`places/gt_delhi_red_fort`、`places/gt_delhi_lodhi_garden`、`places/gt_delhi_hotel_hub`）。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい（例：宿の屋上の告白と「待って」の後の `places/gt_agra_hotel_hub_dates`）。ツアーの行程の場面は、ツアーIDの名前の場所のファイル（`places/<ツアーID>`、例：`places/gt_agra_tour_fatehpur_sikri`） | なし |
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
-- 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`delhi_red_fort` → `red_fort`）。ミラノは対決IDで使っている短い名前（`duomo`、`galleria`、`last_supper`、`castello`、`la_scala`、`brera`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語（`milano_date_confession`）。
+- 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`delhi_red_fort` → `red_fort`）。ミラノは対決IDで使っている短い名前（`duomo`、`galleria`、`last_supper`、`castello`、`la_scala`、`brera`）。デートの「場所・出来事」は、デートで過ごす場所の短い名前（地点IDから都市名を除いた名前など）。2つのデートが同じ場所を使うときは、出来事を表す語（`milano_date_confession`）。
 - クイズの場面の knot の名前は、観光地の `scene:` に書く名前で、地図の出来事のIDでもある（地図の出来事のIDは場面のID。docs/17 段階3c-1。`journey:scaffold` は上の名前を作る）。
 - クイズは、その場面の knot の中の `::: quiz` の欄から、ビルドが作る。問題IDは欄の `::: quiz` の後の名前（docs/17 段階2c-2・2c-3a）。
 
@@ -282,7 +282,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 2. `npm run content:build` を実行し、`npm run dev` のタイトル画面に旅行編が「準備中」として並ぶこと、`?debug` で都市が「制作中」として選べることを確認する。`npm run journey:readiness -- --journey <旅行編ID>` で、残っている見本の内容と未完成の項目（仮の画像など）を確かめる。
 3. `CHECKLIST.md` に沿って、実在する著名な観光地、実際に確認した出典、権利を確認した画像、新しい文章に置き換える（AGENTS.md、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)。ヒロインの台詞は [キャラクターバイブル](09_HEROINE_CHARACTER_BIBLE.md) を読んでから書く）。旅行編の `currency`・`initialBudget`・`cityPlan` なども決める。タイトルの絵は任意の `titleArt` で後から付けられる（下の「既定背景とタイトルの絵」）。見本の出典（`https://example.com/` のURL）、見本と同じ画像、見本の文章が残っているうちは、readiness が `sample_content_left` として一覧し、`journey:release` は公開を止める（下の「見本の編」）。
 4. 都市を増やすときは（いつでも行き来できる都市は、都市データの `roundTripCityId`。[都市の追加手順](../authoring/FUTURE_CITIES.md#行き来できる都市2026-11-29)）、都市ごとに、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json` を置き、欄 `city`（最初は `productionStatus: "prototype"`。`nameJa` は `manifest.json` の `cities[].nameJa` と同じにする）・`travel`・`travelSettings`（旅行編が乗り物を宣言していれば `transit` も。上の「乗り物と交通判断台帳」）を書く。このファイルを直接編集する（`npm run content:inspect -- <データファイル>` で1ファイルを確かめられる）。複数の都市を回る旅行編では、各都市の `nextCityId` で同じ旅行編の次の都市をつなぐ（[FUTURE_CITIES](../authoring/FUTURE_CITIES.md) の手順5）。観察資料と画像を用意した後は、観光地・デートの登録に `journey:scaffold`（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)。手順1の注意）も使える。
-5. 観察・行き先・人物・品物などの登録は、都市のフォルダの台本の `::: <種類> <ID>` の欄に書く（欄に書けない項目だけを、データファイルの同じIDの項目に書く。[台本の形](16_SCENARIO_FORMAT.md#4c-2-で作ったもの2026-12-04)の4c-2）。背景・写真の台帳など、欄にしない項目は、旅行編のデータファイル（都市の項目は都市のデータファイル、ほかは `journey.data.json`）の `catalogs` の中の、共通データと同じ名前のカタログ（`romance/presentation.json`、`tourism/catalog.json` など）に書く。必要なキーだけでよい。その旅行編だけが使う画像は写真の置き場（旅行編の `photos/`、その都市だけのものは `cities/<都市>/photos/`）に置き、データには配信時のパス（`photos/tourism/<フォルダ>/<ファイル>` なら `assets/tourism/<フォルダ>/<ファイル>`）を書く。音・声・動画は `journeys/<旅行編ID>/content/public/assets/…` に置く。全旅行編で共有するものだけを直下の `public/assets/` に置く。
+5. 観察・人物・品物などの登録は、都市のフォルダの台本の `::: <種類> <ID>` の欄に書く（欄に書けない項目だけを、データファイルの同じIDの項目に書く。[台本の形](16_SCENARIO_FORMAT.md#4c-2-で作ったもの2026-12-04)の4c-2）。背景・写真の台帳など、欄にしない項目は、旅行編のデータファイル（都市の項目は都市のデータファイル、ほかは `journey.data.json`）の `catalogs` の中の、共通データと同じ名前のカタログ（`romance/presentation.json`、`tourism/catalog.json` など）に書く。必要なキーだけでよい。その旅行編だけが使う画像は写真の置き場（旅行編の `photos/`、その都市だけのものは `cities/<都市>/photos/`）に置き、データには配信時のパス（`photos/tourism/<フォルダ>/<ファイル>` なら `assets/tourism/<フォルダ>/<ファイル>`）を書く。音・声・動画は `journeys/<旅行編ID>/content/public/assets/…` に置く。全旅行編で共有するものだけを直下の `public/assets/` に置く。
 6. 会話・クイズを登録するときは都市のフォルダの `.ink`（クイズはクイズの場面の knot の中の `::: quiz` の欄、クイズの相手はその knot のすぐ上の `::: person` の欄。話とデートの題と地図に出る条件は、場面の頭の `# title:`・`# when:`）と、データファイルの `sources`（クイズの出典）に書く（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)）。
 7. 下書き・調査記録は `journeys/<旅行編ID>/authoring/`、その旅行編だけで使う制作ツールは `journeys/<旅行編ID>/scripts/`、その旅行編の内容・経路・制作ツールを確かめる単体テストは `journeys/<旅行編ID>/tests/` に置く（共通コード・共通ツール・共通のテストからは読み込まない）。テストはフォルダに置くだけで単体テストに加わり、共通のテストや設定は変えない（[旅行編ごとのテスト](10_DEVELOPMENT_CHECKS.md#旅行編ごとのテスト)）。
 8. `npm run content:build` を実行し、エラーと警告を直す。最後に出る旅行編ごとの1行で、置いたデータが数えられているかを確かめる。
@@ -294,7 +294,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 ### 見本の編
 
-`authoring/templates/sample_trip/` は、開発・テスト専用の遊べる最小の旅行編「見本の旅」（旅行編ID `sample_trip`、都市 `mihon`「見本の街」、接頭辞 `smp_`、`order: 9000`）。必須の19ファイル（登録・都市・移動と設定・背景・デートの行き先と通常デート1件・観光地と観察ポイント・進行・話し手の人物・通常戦3問と都市フィナーレ5問・和訳・語の意味・場所のファイルのInk 2本（時計塔と宿）・自作画像1枚・アルバムの絵1枚）と、任意の特殊戦B・特殊戦C・品物つきの道中交流を持つ。ファイルの一覧と役割、外したときのエラー、任意の部分の外し方はその [README](../authoring/templates/sample_trip/README.md)、各Inkの書き方はファイル冒頭のコメントにある。
+`authoring/templates/sample_trip/` は、開発・テスト専用の遊べる最小の旅行編「見本の旅」（旅行編ID `sample_trip`、都市 `mihon`「見本の街」、接頭辞 `smp_`、`order: 9000`）。必須の19ファイル（登録・都市・移動と設定・背景・通常デート1件・観光地と観察ポイント・進行・話し手の人物・通常戦3問と都市フィナーレ5問・和訳・語の意味・場所のファイルのInk 2本（時計塔と宿）・自作画像1枚・アルバムの絵1枚）と、任意の特殊戦B・特殊戦C・品物つきの道中交流を持つ。ファイルの一覧と役割、外したときのエラー、任意の部分の外し方はその [README](../authoring/templates/sample_trip/README.md)、各Inkの書き方はファイル冒頭のコメントにある。
 
 - 架空であること：街・人物・言い伝え・出典・画像はすべて架空で、AGENTS.md の実在地と出典の規則の例外として認められている（開発・テスト専用に限る）。出典は `https://example.com/dreamscape-sample`、`claimJa` は「見本用の架空の…」で始め、画像は図形だけの自作PNG（CC0）。本番の旅行編にこれらを残さない。
 - 読み込み：`journeys/` の外にあるため、通常の `npm run content:build`・`npm run dev`・`npm run build`・制作ツール（`journey:readiness`・`journey:release` など）は読まない。`scripts/content-sources.ts` の `loadContentSources(root, { extraJourneyDirectories })` に明示したフォルダだけを旅行編として加え（フォルダ名が旅行編ID。`root` の中で `content/`・`journeys/` の外にあり、`journeys/` の旅行編と同じ名前でないこと）、統合・所有・画像の検査は `journeys/` の旅行編と同じに行う。`npm run content:build -- --with-sample` はこの方法で見本を加え、`src/content/generated/build-info.json` に記録する。`npm run dev:sample` は見本を含めて生成してから開発サーバーを起動する。

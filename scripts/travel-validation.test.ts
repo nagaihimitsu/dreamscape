@@ -3,11 +3,9 @@ import travelData from "../src/content/generated/content/travel/milano.json";
 import settingsData from "../src/content/generated/content/travel/milano-settings.json";
 import presentationData from "../src/content/generated/content/romance/presentation.json";
 import tourismData from "../src/content/generated/content/tourism/catalog.json";
-import destinationData from "../src/content/generated/content/romance/date_destinations.json";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { presentationSchema } from "../src/content/schemas";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { validateTravelContent } from "./travel-validation";
 import { planTravelEvent } from "../src/domain/travel";
 import { scenes } from "../src/content";
@@ -19,9 +17,8 @@ const settings = travelSettingsSchema.parse(settingsData);
 const sceneIds = scenes.filter((scene) => scene.kind === "scene" && scene.cityId === travel.cityId && !scene.at?.length).map((scene) => scene.id);
 const backgrounds = presentationSchema.parse(presentationData).backgrounds;
 const landmarks = tourismCatalogSchema.parse(tourismData).landmarks;
-const destinationIds = dateDestinationsSchema.parse(destinationData).destinations.map((destination) => destination.id);
 const validate = (data = travel, hotel = settings.hotelPlaceId) =>
-  validateTravelContent(data, { hotelPlaceId: hotel }, "milano", landmarks, destinationIds, backgrounds, { sceneIds });
+  validateTravelContent(data, { hotelPlaceId: hotel }, "milano", landmarks, backgrounds, { sceneIds });
 
 describe("Milan travel data references", () => {
   it("covers the existing events, backgrounds and all directed walking pairs", () => {
@@ -30,7 +27,7 @@ describe("Milan travel data references", () => {
 
   it("requires a city's story background to be a registered background", () => {
     const check = (storyBackgroundId: string) => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId, storyBackgroundId },
-      "milano", landmarks, destinationIds, backgrounds, { sceneIds });
+      "milano", landmarks, backgrounds, { sceneIds });
     expect(() => check(settings.storyBackgroundId!)).not.toThrow();
     expect(() => check("missing_background")).toThrow("Unknown travel story background: milano/missing_background");
   });
@@ -68,9 +65,9 @@ describe("Milan travel data references", () => {
     // A rental mode is an extra way: a pair reached only by it is missing for a party that has not rented.
     const rentalOnly = [...routes, { ...walk, mode: "rental_bicycle", minutes: 5 }];
     expect(() => validateTravelContent({ ...travel, routes: rentalOnly }, { hotelPlaceId: settings.hotelPlaceId }, "milano",
-      landmarks, destinationIds, backgrounds, { rentalModeIds: ["rental_bicycle"], sceneIds })).toThrow(/Missing usable directed route: p_duomo\/p_hotel/);
+      landmarks, backgrounds, { rentalModeIds: ["rental_bicycle"], sceneIds })).toThrow(/Missing usable directed route: p_duomo\/p_hotel/);
     expect(() => validateTravelContent({ ...travel, routes: rentalOnly }, { hotelPlaceId: settings.hotelPlaceId }, "milano",
-      landmarks, destinationIds, backgrounds, { sceneIds })).not.toThrow();
+      landmarks, backgrounds, { sceneIds })).not.toThrow();
   });
 
   it("requires the free zero-time route for events at the current place", () => {
@@ -84,9 +81,14 @@ describe("Milan travel data references", () => {
     const candidate = { ...travel, events: [...travel.events, pending] };
     expect(() => validate(candidate)).toThrow(/Pending travel event in playable city/);
     const runPrototype = (placeIds: string[]) => validateTravelContent(candidate, settings, "milano",
-      landmarks, destinationIds, backgrounds, { allowPendingContent: true, plannedLandmarkIds: placeIds, sceneIds });
+      landmarks, backgrounds, { allowPendingContent: true, plannedLandmarkIds: placeIds, sceneIds });
     expect(() => runPrototype([original.placeId])).not.toThrow();
     expect(() => runPrototype(["wrong_place"])).toThrow(/Invalid pending main/);
+    // A planned date only holds its place (docs/17 stage 4c: no destination).
+    const date = travel.events.find((event) => event.category === "date")!;
+    const pendingDate = { ...date, id: "prototype_pending_date", contentStatus: "pending_content" as const };
+    expect(() => validateTravelContent({ ...travel, events: [...travel.events, pendingDate] }, settings, "milano",
+      landmarks, backgrounds, { allowPendingContent: true, sceneIds })).not.toThrow();
     expect(() => validate({ ...candidate, events: [...travel.events, { ...pending, contentStatus: undefined }] }))
       .toThrow("Travel event without its scene (a # scene knot of its ID with no # at:): prototype_pending_main");
   });
@@ -94,7 +96,7 @@ describe("Milan travel data references", () => {
   it("rejects a map event without its scene (a date's too: stage 4b), wrong background or hotel", () => {
     const date = travel.events.find((event) => event.category === "date")!;
     expect(sceneIds).toContain(date.id);
-    expect(() => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId }, "milano", landmarks, destinationIds, backgrounds,
+    expect(() => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId }, "milano", landmarks, backgrounds,
       { sceneIds: sceneIds.filter((id) => id !== date.id) })).toThrow(`Travel event without its scene (a # scene knot of its ID with no # at:): ${date.id}`);
     const places = travel.places.map((place, index) => index === 0 ? { ...place, backgroundId: "missing" } : place);
     expect(() => validate({ ...travel, places })).toThrow(/Unknown travel background/);

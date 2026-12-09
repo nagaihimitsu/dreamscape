@@ -7,12 +7,6 @@ INCLUDE modules.ink
 // 「名前を呼ぶ」を3回（call_her_name）・何もしないで待つ（just_wait）。結果の選択肢の # profile: で1回目の噛み合いが決まる。
 // 扉には名前を描かない（扉に王妃の名前が書かれていたことは確かめられていないので、地の文でも言わない）。
 
-::: destination jaipur_nahargarh_fort
-name: Nahargarh Fort
-description: A fort on a hill that looks over the city of Jaipur.
-background: gt_bg_jaipur_nahargarh_fort
-:::
-
 ::: memory gt_jaipur_date_nahargarh_fort_memory
 title: Rooms of the Same Shape
 description: A game of hide-and-seek in a maze of rooms of the same shape. Not through the corridor, but from the front.

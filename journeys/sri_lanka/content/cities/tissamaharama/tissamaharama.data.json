@@ -295,9 +295,6 @@
         "latitude": 6.2891387,
         "longitude": 81.2923054,
         "backgroundId": "lk_bg_tissamaharama_tissa_wewa",
-        "destinationIds": [
-          "tissamaharama_tissa_wewa"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -342,9 +339,6 @@
         "latitude": 6.2857004,
         "longitude": 81.2759325,
         "backgroundId": "lk_bg_tissamaharama_yatala",
-        "destinationIds": [
-          "tissamaharama_yatala"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -395,9 +389,6 @@
         "latitude": 6.4239927,
         "longitude": 81.3323629,
         "backgroundId": "lk_bg_tissamaharama_kiri_vehera",
-        "destinationIds": [
-          "tissamaharama_kiri_vehera"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -448,9 +439,6 @@
         "latitude": 6.4157578,
         "longitude": 81.3344526,
         "backgroundId": "lk_bg_tissamaharama_menik_ganga",
-        "destinationIds": [
-          "tissamaharama_menik_ganga"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -495,9 +483,6 @@
         "latitude": 6.2647952,
         "longitude": 81.2395791,
         "backgroundId": "lk_bg_tissamaharama_weerawila_wewa",
-        "destinationIds": [
-          "tissamaharama_weerawila_wewa"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -550,9 +535,6 @@
         "latitude": 6.2172007,
         "longitude": 81.3378188,
         "backgroundId": "lk_bg_tissamaharama_kirinda_beach",
-        "destinationIds": [
-          "tissamaharama_kirinda_beach"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -8254,144 +8236,5 @@
         }
       ]
     }
-  ],
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "tissamaharama_tissa_wewa",
-          "nameEn": "Tissa Wewa",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Tissa Wewa (Tissamaharama)",
-              "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "紀元前3世紀に、ルフナのマハーナーガ王か、その後のヤタラ・ティッサ王が、田に水を引き、町に水を送るために作ったと考えられている。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Tissa Wewa (Tissamaharama)",
-              "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Tissamaharama)",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "南の土手の上の道には、イギリス人が日陰のために植えた古いレインツリー（Indian rain tree）が並ぶ。"
-            },
-            {
-              "publisher": "Wikivoyage（英語版）",
-              "title": "Tissamaharama",
-              "url": "https://en.wikivoyage.org/wiki/Tissamaharama",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "湖のまわりの細い道は田畑や家の間を通る。岸では竿で魚を釣る人がいて、その魚を揚げて売る人もいる。ワニがいるので水には入らない。"
-            }
-          ]
-        },
-        {
-          "id": "tissamaharama_yatala",
-          "nameEn": "Yatala Vehera",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Yatala Vehera",
-              "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "ルフナのヤタラ・ティッサ王が、自分の生まれた場所を記念して建てたと信じられている。父のマハーナーガ王が息子の誕生を記念して建てたという説もある。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Yatala Vehera",
-              "url": "https://en.wikipedia.org/wiki/Yatala_Vehera",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "修復は1883年に始まり、終わるまで100年以上かかった。修復した塔には、造りの時代の違いを見られる小さな開口が残してある。"
-            }
-          ]
-        },
-        {
-          "id": "tissamaharama_kiri_vehera",
-          "nameEn": "Kiri Vehera",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Kiri Vehera",
-              "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "紀元前3世紀ごろのものとされ、デーワーナンピヤ・ティッサ王の弟で、この地方を治めたマハーナーガ王が建てたと信じられている。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Kiri Vehera",
-              "url": "https://en.wikipedia.org/wiki/Kiri_Vehera",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "2世紀の碑文が2つ見つかっている。その1つでは、この仏塔は「カジャラガマの大寺のマンガラ大塔」の名で書かれている。"
-            }
-          ]
-        },
-        {
-          "id": "tissamaharama_menik_ganga",
-          "nameEn": "Menik Ganga",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Menik Ganga",
-              "url": "https://en.wikipedia.org/wiki/Menik_Ganga",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "名前の意味は「宝石の川」（ガンガは川、メニックは宝石）。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Yala National Park",
-              "url": "https://en.wikipedia.org/wiki/Yala_National_Park",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "メニック川はヤーラ国立公園の西を流れ、乾いた季節に動物の大事な水場になる。川沿いでは宝石の採掘もされている。"
-            }
-          ]
-        },
-        {
-          "id": "tissamaharama_weerawila_wewa",
-          "nameEn": "Weerawila Wewa",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Tissamaharama",
-              "url": "https://en.wikipedia.org/wiki/Tissamaharama",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ウィーラウィラ湖は、ティッサマハーラーマの近くの主な5つの湖の一つ（ほかはティッサ湖・ヨーダ湖・パンネガムワ湖・デバラウェワ湖）。"
-            }
-          ]
-        },
-        {
-          "id": "tissamaharama_kirinda_beach",
-          "nameEn": "Kirinda Beach",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Viharamahadevi",
-              "url": "https://en.wikipedia.org/wiki/Viharamahadevi",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "王女は、ドゥトゥガムヌ王の母になるヴィハーラマハーデーヴィー。言い伝えでは、ランカ寺の近くの岸に着いたので「ヴィハーラ（寺）」の名がついた。上陸した所には、マハーナーガ王子が置いた碑文があるという。"
-            },
-            {
-              "publisher": "AmazingLanka.com",
-              "title": "Kirinda Viharamahadevi Raja Maha Viharaya",
-              "url": "https://amazinglanka.com/wp/kirinda/",
-              "checkedAt": "2026-12-08",
-              "claimType": "interpretation",
-              "claimJa": "研究者によれば、近くの大岩に刻まれた王家の紋（太陽と月）が、この出来事を記念し、上陸の場所を示している。一方で、上陸したのはキリンダではなく、東海岸のポットゥヴィルのムドゥ・マハー・ヴィハーラだと考える研究者もいる。"
-            }
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }

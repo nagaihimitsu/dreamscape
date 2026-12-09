@@ -587,9 +587,6 @@
         "latitude": 30.03623,
         "longitude": 31.22937,
         "backgroundId": "eg_bg_cairo_nile_felucca",
-        "destinationIds": [
-          "cairo_nile_felucca"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap contributors（Nominatim の検索）",
@@ -629,9 +626,6 @@
         "latitude": 30.04052,
         "longitude": 31.26463,
         "backgroundId": "eg_bg_cairo_azhar_park",
-        "destinationIds": [
-          "cairo_azhar_park"
-        ],
         "sources": [
           {
             "publisher": "Wikipedia",
@@ -671,9 +665,6 @@
         "latitude": 30.04583,
         "longitude": 31.22444,
         "backgroundId": "eg_bg_cairo_tower",
-        "destinationIds": [
-          "cairo_tower"
-        ],
         "sources": [
           {
             "publisher": "Wikipedia",
@@ -713,9 +704,6 @@
         "latitude": 30.04667,
         "longitude": 31.26,
         "backgroundId": "eg_bg_cairo_muizz_street",
-        "destinationIds": [
-          "cairo_muizz_street"
-        ],
         "sources": [
           {
             "publisher": "Wikipedia",
@@ -763,9 +751,6 @@
         "latitude": 30.00761,
         "longitude": 31.24836,
         "backgroundId": "eg_bg_cairo_nmec",
-        "destinationIds": [
-          "cairo_nmec"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -819,9 +804,6 @@
         "latitude": 29.9747,
         "longitude": 31.14,
         "backgroundId": "eg_bg_cairo_sound_and_light",
-        "destinationIds": [
-          "cairo_sound_and_light"
-        ],
         "openingWindows": [
           {
             "start": 1080,
@@ -22612,183 +22594,6 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "エジプト方言 mabrūk。おめでとう。"
-            }
-          ]
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "cairo_nile_felucca",
-          "nameEn": "Felucca on the Nile",
-          "facts": [
-            {
-              "publisher": "The Fitzwilliam Museum, Education Department",
-              "title": "Fact Sheet: The Ancient Egyptians（Boats）",
-              "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Felucca",
-              "url": "https://en.wikipedia.org/wiki/Felucca",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ファルーカは地中海などで使われる帆の木の舟。エジプトなどでは大きな三角の帆を二枚張ることもある。客は10人ほど、乗組員は2〜3人。"
-            }
-          ]
-        },
-        {
-          "id": "cairo_azhar_park",
-          "nameEn": "Al-Azhar Park",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Al-Azhar Park",
-              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "何百年もがれきを捨てた丘（ダラーサ）を、アーガー・ハーン文化財団が公園にし、2005年に開園した。工事の途中で、ごみの山の下からアイユーブ朝の城壁が現れた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Al-Azhar Park",
-              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "公園の費用3千万ドル超はアーガー・ハーン4世の寄付。アーガー・ハーンは、カイロを都にしたファーティマ朝のカリフの子孫にあたるとされる。"
-            }
-          ]
-        },
-        {
-          "id": "cairo_tower",
-          "nameEn": "Cairo Tower",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Cairo Tower",
-              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1956〜1961年に建てた高さ187mの塔。格子の外壁はハスの花を思わせる。エジプトで37年、アフリカで1年いちばん高かった。上に回転レストランがある。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Cairo Tower",
-              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
-              "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "アーデル・シャヒーン少将が出した文書によれば、アメリカの情報機関がナセル個人に渡した金を、ナセルが塔の建設に回したと伝えられる。"
-            }
-          ]
-        },
-        {
-          "id": "cairo_muizz_street",
-          "nameEn": "Al-Muizz Street",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Qalawun complex",
-              "url": "https://en.wikipedia.org/wiki/Qalawun_complex",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1284〜1285年に、ムイッズ通りのバイン・アル・カスラインに、病院・学院・霊廟・モスクをまとめたカラーウーンの複合体が建てられた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Cairo Trilogy",
-              "url": "https://en.wikipedia.org/wiki/Cairo_Trilogy",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ナギーブ・マフフーズの『カイロ三部作』の三冊の題は、カイロの実在の通りの名。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Bab Zuwayla",
-              "url": "https://en.wikipedia.org/wiki/Bab_Zuwayla",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "スルタン・ムアイヤドは牢にいたとき、王になれば牢を宗教と学びの場にすると誓い、即位後に牢を壊してモスクを建てた（1415〜1422年）。ズウェイラ門の二つの塔はそのミナレット。"
-            }
-          ]
-        },
-        {
-          "id": "cairo_nmec",
-          "nameEn": "National Museum of Egyptian Civilization",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Egyptian Museum",
-              "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "2021-04-03、王18体・女王4体の22体のミイラが、エジプト考古学博物館からフスタートの国立エジプト文明博物館へ移された。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ramesses II",
-              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1976年、ラムセス2世のミイラは修復のためパリへ運ばれた。ミイラに旅券が出されたという話は誤りで、必要な書類をフランス語で passeport と呼んだことから生まれたのかもしれない。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Pharaohs' Golden Parade",
-              "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "2021年の「ファラオの黄金のパレード」で、ミイラは窒素を入れた容器に入れられ、統治の順に約5kmを運ばれた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ramesses II",
-              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "2021年4月、ラムセス2世のミイラは、ほかの王17人・女王4人のミイラとともに、エジプト考古学博物館から国立エジプト文明博物館へ移された（ファラオの黄金のパレード）。1976年9月、パリのル・ブルジェ空港で王にふさわしい軍の儀礼で迎えられ、1977年5月にエジプトへ戻った。髪の根もとの顕微鏡の調べで、髪はもとは赤かった。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Pharaohs' Golden Parade",
-              "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "車列は統治の順に並び、国立エジプト文明博物館の入口で大統領が迎え、21発の礼砲が鳴った。"
-            }
-          ]
-        },
-        {
-          "id": "cairo_sound_and_light",
-          "nameEn": "Pyramids Sound and Light Show",
-          "facts": [
-            {
-              "publisher": "Misr Company for Sound, Light and Tourism Development",
-              "title": "Pyramids Sound and Light Show",
-              "url": "https://www.soundandlight.show/en/show/pyramids-show",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ギザの音と光のショーは、スフィンクスが語り手になって王たちの歴史を語る。10の言語から選べる。大人 $20、子ども $11、VIP $26。会場の住所は Abu Alhol Square, Nazlet El-Semman。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Great Sphinx of Giza",
-              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-              "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "16世紀の旅人ヘルフリッヒは、神官が頭の中に入って話すと、スフィンクスがしゃべるようだったと書いた（旅行記の記述で、真偽は分からない）。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Great Sphinx of Giza",
-              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "スフィンクスの頭の上の穴は、1926年に金属のふたで閉じられた。"
             }
           ]
         }

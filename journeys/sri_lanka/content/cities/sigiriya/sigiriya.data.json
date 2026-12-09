@@ -327,9 +327,6 @@
         "latitude": 7.8779297,
         "longitude": 80.6918704,
         "backgroundId": "lk_bg_sigiriya_kandalama",
-        "destinationIds": [
-          "sigiriya_kandalama"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -366,9 +363,6 @@
         "latitude": 7.8608104,
         "longitude": 80.6758588,
         "backgroundId": "lk_bg_sigiriya_popham",
-        "destinationIds": [
-          "sigiriya_popham"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -427,9 +421,6 @@
         "latitude": 7.8372255,
         "longitude": 80.6298651,
         "backgroundId": "lk_bg_sigiriya_ibbankatuwa",
-        "destinationIds": [
-          "sigiriya_ibbankatuwa"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -480,9 +471,6 @@
         "latitude": 7.8750828,
         "longitude": 80.7349719,
         "backgroundId": "lk_bg_sigiriya_kaludiya_pokuna",
-        "destinationIds": [
-          "sigiriya_kaludiya_pokuna"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -533,9 +521,6 @@
         "latitude": 7.956819,
         "longitude": 80.755592,
         "backgroundId": "lk_bg_sigiriya_water_garden",
-        "destinationIds": [
-          "sigiriya_water_garden"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -594,9 +579,6 @@
         "latitude": 7.8555161,
         "longitude": 80.6517909,
         "backgroundId": "lk_bg_sigiriya_golden_temple",
-        "destinationIds": [
-          "sigiriya_golden_temple"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -11803,176 +11785,5 @@
         }
       ]
     }
-  ],
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "sigiriya_kandalama",
-          "nameEn": "Kandalama Reservoir",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandalama Reservoir",
-              "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "英語で「カンダラマ湖」と呼ばれることがあるが、自然の湖ではなく、人が川をせき止めて造った貯水池。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandalama Reservoir",
-              "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "カラー・ウェワに流れこむミリスゴニヤ川をせき止めて造られた。1952〜1957年にかんがい局が直した。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kandalama Reservoir",
-              "url": "https://en.wikipedia.org/wiki/Kandalama_Reservoir",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "長さ4.8km、幅2.3km。近くにカルディヤ・ポクナの森の遺跡がある。"
-            }
-          ]
-        },
-        {
-          "id": "sigiriya_popham",
-          "nameEn": "Popham's Arboretum",
-          "facts": [
-            {
-              "publisher": "スリランカ環境省",
-              "title": "Opening of Renovated Popham Arboretum as an Eco Tourism Destination for the Nature Lovers（2023-07-20 の発表）",
-              "url": "https://env.gov.lk/web/images/pdf/News/The_Arboretum_-_Media_Note_E.pdf",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ポファムは、在来の木の苗のまわりの低木を取りのぞくだけで森を育て直した。この「人の手で助ける自然の再生」のやり方は、今も植物園で使われている。"
-            },
-            {
-              "publisher": "スリランカ環境省",
-              "title": "Opening of Renovated Popham Arboretum as an Eco Tourism Destination for the Nature Lovers（2023-07-20 の発表）",
-              "url": "https://env.gov.lk/web/images/pdf/News/The_Arboretum_-_Media_Note_E.pdf",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "夜のサファリでは、ほっそりした体のスレンダーロリス（サルの仲間）とセンザンコウを探す。"
-            },
-            {
-              "publisher": "Jetwing（スリランカのホテル会社）",
-              "title": "Popham's Arboretum: A Perfect Escape into Sri Lanka's Natural Beauty",
-              "url": "https://www.jetwinghotels.com/islandinsider/pophams-arboretum-a-perfect-escape-into-sri-lankas-natural-beauty/",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "スリランカでただ一つの乾燥地帯の植物園。ポファムは紅茶の農園で働いていた人で、ダンブッラを旅した時に、マンゴーを育てるつもりで小さな土地を買った。"
-            }
-          ]
-        },
-        {
-          "id": "sigiriya_ibbankatuwa",
-          "nameEn": "Ibbankatuwa Megalithic Tombs",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Dambulla cave temple",
-              "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "イッバンカトゥワの墓地からは約2,700年前の人の骨が見つかっている。ダンブッラの洞窟には、仏教が来る前から人が住んでいたと考えられる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ibbankatuwa Megalithic Tombs",
-              "url": "https://en.wikipedia.org/wiki/Ibbankatuwa_Megalithic_Tombs",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "スリランカの巨石の先史時代から原史時代の墓地と考えられ、国の中で見つかっているいくつかの古い墓地の1つ。"
-            }
-          ]
-        },
-        {
-          "id": "sigiriya_kaludiya_pokuna",
-          "nameEn": "Kaludiya Pokuna Forest Monastery",
-          "facts": [
-            {
-              "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
-              "title": "Kaludiya Pokuna Forest Monastery (2026)",
-              "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "名前は、遺跡に囲まれた黒い水の池から来ている。"
-            },
-            {
-              "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
-              "title": "Kaludiya Pokuna Forest Monastery (2026)",
-              "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "森の僧が使った洞窟があり、古いシンハラ文字が刻まれたものもある。"
-            },
-            {
-              "publisher": "Airial（SNS の口コミをまとめた旅行案内サイト）",
-              "title": "Kaludiya Pokuna Forest Monastery (2026)",
-              "url": "https://airial.travel/attractions/sri-lanka/dambulla/kaludiya-pokuna-forest-monastery-I9Bml2Oj",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "野生のゾウがすむ所にあるので、朝早くと夕方おそくは避けるようにすすめられている。"
-            }
-          ]
-        },
-        {
-          "id": "sigiriya_water_garden",
-          "nameEn": "Sigiriya Water Gardens",
-          "facts": [
-            {
-              "publisher": "Wikivoyage",
-              "title": "Sigiriya",
-              "url": "https://en.wikivoyage.org/wiki/Sigiriya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "水の庭園の池の底には小石やみがいた大理石が敷かれ、浅い水がゆっくり流れていた。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Sigiriya",
-              "url": "https://en.wikivoyage.org/wiki/Sigiriya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "噴水は、地下の水路で堀から水を引き、重さと圧力のかんたんな仕組みで動く。水の流れを整えるための、浅く曲がりくねった小川もある。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Sigiriya",
-              "url": "https://en.wikivoyage.org/wiki/Sigiriya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "西の区域の庭園と堀は、南北と東西の軸の両側に同じ形をくり返す「こだまの設計」で造られている。"
-            }
-          ]
-        },
-        {
-          "id": "sigiriya_golden_temple",
-          "nameEn": "Golden Temple of Dambulla",
-          "facts": [
-            {
-              "publisher": "Salt in our Hair（旅行ブログ）",
-              "title": "Dambulla Cave Temple, Sri Lanka: Our Visiting Guide（2026-11-18 公開）",
-              "url": "https://www.saltinourhair.com/sri-lanka/dambulla-cave-temple/",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "黄金寺院は洞窟の寺より新しく、色があざやか。大きな金色の仏像は、石窟寺院から下りる道の遠くからも見える。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Dambulla",
-              "url": "https://en.wikivoyage.org/wiki/Dambulla",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "黄金の大仏の側から石窟寺院に登りはじめると、券を買うために丘の反対側へ回らなければならない。"
-            }
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }

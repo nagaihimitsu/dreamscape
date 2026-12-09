@@ -1,11 +1,5 @@
 // milano の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。
 
-::: destination milano_cafe_naviglio
-name: Café on the Naviglio canal
-description: Spend time by the canal, hearing small stories about the waterways and the cathedral.
-background: milano_cafe_landmark
-:::
-
 ::: item galleria_ticket
 name: Galleria exhibit ticket
 description: A ticket for "Lina's Crest Room," a hand-cranked print stall in the Galleria.

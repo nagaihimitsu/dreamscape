@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // グル・カ・タールのデート（噛み合いの選択は2回）。
 // デリーのバングラー・サーヒブのデートで会っていれば、ハルバンスとの再会になる。会っていなければ、ここで初めて会う。
 
-::: destination agra_guru_ka_taal
-name: グル・カ・タール
-description: シク教第9代グルの逸話と17世紀の水槽に関わる礼拝所。
-background: gt_bg_agra_guru_ka_taal
-:::
-
 ::: memory gt_agra_date_guru_ka_taal_memory
 title: 寒い国へは、夏だけ
 description: トラックの音の横で、父と息子のあいだの一人分の隙間が埋まった。伝言ではなく、自分の口で。

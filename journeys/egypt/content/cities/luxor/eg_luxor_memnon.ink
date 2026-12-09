@@ -1,12 +1,6 @@
 INCLUDE modules.ink
 -> DONE
 
-::: destination luxor_memnon
-name: メムノンの巨像
-description: 西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。
-background: eg_bg_luxor_memnon
-:::
-
 ::: memory eg_luxor_date_memnon_memory
 title: 聞こえなかった、と書いた
 description: メムノンの巨像の前で、茶売りのガマールのノートに一行書いた。聞こえなかった。スプーンを鳴らしたのは、{heroine_name}だった。
