@@ -200,9 +200,6 @@
         "landmarkIds": [
           "luxor_hatshepsut"
         ],
-        "destinationIds": [
-          "luxor_hatshepsut"
-        ],
         "openingWindows": [
           {
             "start": 360,
@@ -248,9 +245,6 @@
         "latitude": 25.72049,
         "longitude": 32.61044,
         "backgroundId": "eg_bg_luxor_memnon",
-        "destinationIds": [
-          "luxor_memnon"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap contributors（Nominatim の検索）",
@@ -290,9 +284,6 @@
         "latitude": 25.73156,
         "longitude": 32.61889,
         "backgroundId": "eg_bg_luxor_balloon",
-        "destinationIds": [
-          "luxor_balloon"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap contributors（Nominatim の検索）",
@@ -5355,125 +5346,6 @@
               "checkedAt": "2026-12-07",
               "claimType": "documented_fact",
               "claimJa": "エジプト方言 furn。窯、炉（oven, kiln）。アラビア語では、パン屋の意味でも使う。"
-            }
-          ]
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "luxor_hatshepsut",
-          "nameEn": "Temple of Hatshepsut",
-          "facts": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ハトシェプスト女王葬祭殿は外国人大人 EGP 440、営業は毎日 6:00〜17:00。中段の柱廊に、香りの国プントへの遠征の場面が描かれる。"
-            },
-            {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "葬祭殿から出た女王の像が壊されていたのは、憎しみだけでなく、儀式として力を抜く扱いや、後の石の再利用でも説明できる、とする2025年の研究がある。"
-            },
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "プントへの遠征の向かい側の壁で、女王は、父トトメス1世に跡継ぎに選ばれたうえに本当の父はアメン自身だと述べて、自分が正しい王だと語る。プントは今のエリトリア近くと考えられている。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Hatshepsut",
-              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ハトシェプストの公式の像は、王の力の印である付けひげを着けている。像と名は後に削られ、その理由の解釈は分かれる。"
-            }
-          ]
-        },
-        {
-          "id": "luxor_memnon",
-          "nameEn": "Colossi of Memnon",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Colossi of Memnon",
-              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "アメンヘテプ3世の2体の巨像。音は日の出から1〜2時間のうちに出たと伝えられ、ローマ時代の碑文が107ある（要約で読んだ）。"
-            },
-            {
-              "publisher": "LacusCurtius（Bill Thayer）",
-              "title": "Strabo, Geography, Book 17.1（Loeb 版の英訳）",
-              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ストラボンは、巨像の一体の座から朝ごとに音がすると聞き、自分もその場で音を聞いたが、どこから出たのかは疑わしいと書いた。"
-            },
-            {
-              "publisher": "Sententiae Antiquae",
-              "title": "Memnon's Speaking Stone: Two Poems by Julia Balbilla（2020-03-19）",
-              "url": "https://sententiaeantiquae.com/2020/03/19/memnons-speaking-stone-two-poems-by-julia-balbilla/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "130年、皇帝ハドリアヌスの妻サビナに同行したユリア・バルビッラは、石が語るのを聞いたという詩をメムノンの左足に刻んだ。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Colossi of Memnon",
-              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "像を修復した年は分からない。セプティミウス・セウェルス帝が直したという地元の言い伝えがある（ページも「よりよい出典が要る」とする。要約で読んだ）。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Colossi of Memnon",
-              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
-              "claimType": "hypothesis",
-              "claimJa": "音の確かな最後の記録は196年で、上の段を積み直した重さのために音が止んだと考えられている（要約で読んだ）。"
-            }
-          ]
-        },
-        {
-          "id": "luxor_balloon",
-          "nameEn": "Hot Air Balloon Launch Site",
-          "facts": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Valley of the Kings",
-              "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "太陽は西の地平に沈み（死に）、東の地平に生まれ直すので、西は葬送と結びつき、墓地はふつうナイルの西岸に置かれた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Hot air ballooning in Luxor",
-              "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "観光会社は日の出の気球の遊覧を出し、古代テーベ、カルナックとルクソールの神殿、王家の谷を空から見られる。2009年から気球は専用の発着場からだけ離陸する（要約で読んだ）。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Hot air ballooning in Luxor",
-              "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ルクソールの気球には事故の歴史がある。2009年の事故の後に飛行を6か月止めて操縦士の訓練と安全策を見直し、2013年には燃料の管の漏れによる火で19人が亡くなり、2018年にも強風で1人が亡くなった（要約で読んだ）。"
             }
           ]
         }

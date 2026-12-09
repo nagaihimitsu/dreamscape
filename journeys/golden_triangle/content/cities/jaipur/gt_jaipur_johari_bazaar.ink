@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // デリーの赤い城（チャッタ・チョーク）で、彼女は腕輪の棚に手を伸ばしたところで生徒たちの波に遮られ、買えずじまいだった。その続き。
 // 腕輪は必ず一組買う（選択のない買い物）。代金と品物は、頭の # on_done: で、デートを終えたときに当たる。
 
-::: destination jaipur_johari_bazaar
-name: ジョーハリー・バザール
-description: 宝飾品や工芸品を扱う市場。
-background: gt_bg_jaipur_johari_bazaar
-:::
-
 ::: memory gt_jaipur_date_johari_bazaar_memory
 title: 欲しいものは、欲しいと
 description: 自分で選んで、欲しいと言って買った腕輪の、からんという音。

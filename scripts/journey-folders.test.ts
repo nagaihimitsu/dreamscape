@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { characterCatalogSchema } from "../src/content/character-assets";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
@@ -68,7 +67,6 @@ const runtimeSchemas = {
   "presentation/sounds.json": soundCatalogSchema,
   "progression/story.json": storyStateCatalogSchema,
   "romance/balance.json": balanceSchema,
-  "romance/date_destinations.json": dateDestinationsSchema,
   "romance/effect_catalog.json": effectCatalogSchema,
   "romance/presentation.json": presentationSchema,
   "romance/progression.json": progressionSchema,
@@ -158,7 +156,7 @@ describe("journey folders", () => {
       expect(journeyIds()).toEqual([...repositoryJourneys.map(({ id, status }) => ({ id, status })), { id: SAMPLE_JOURNEY_ID, status: "available" }]
         .map((journey) => expect.objectContaining(journey)));
       expect(parseMirror()).toContain("mihon");
-      expect(mirror("romance/date_destinations.json").destinations.map((item: { id: string }) => item.id)).toContain("mihon_tower_square");
+      expect(mirror("scenes/catalog.json").scenes.map((item: { id: string }) => item.id)).toContain("smp_mihon_library_records");
       const sampleStories = loadContentSources(root).storyFiles.filter((story) => story.layer === SAMPLE_JOURNEY_ID && !isBlocksOnly(story)).map((story) => story.id);
       expect(sampleStories.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(sampleStories));

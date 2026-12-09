@@ -1,11 +1,5 @@
 // milano の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。
 
-::: destination milano_cafe_naviglio
-name: ナヴィリオ運河のカフェ
-description: 運河沿いで、水路と大聖堂にまつわる小話を聞きながら過ごす。
-background: milano_cafe_landmark
-:::
-
 ::: item galleria_ticket
 name: ガッレリアの展示券
 description: ガッレリアの手回しの版画の出店『リナの紋章室』で使える券。

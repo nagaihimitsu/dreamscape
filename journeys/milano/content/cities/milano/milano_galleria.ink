@@ -522,12 +522,6 @@ description: 返事を急がずに過ごす時間を選んだ。
 次の柱まで歩いて、彼女から「昨日、何食べた？」と尋ねた。その答えだけを、今日はちゃんと待った。
 -> END
 
-::: destination milano_galleria_revisit
-name: ガッレリアの帰り道
-description: 屋根の下の通りで旅の出来事を振り返る。
-background: milano_city_date_landmark
-:::
-
 ::: memory sound_memory_city_date_01
 title: 帰り道の予約
 description: 帰り道を少し延ばした。

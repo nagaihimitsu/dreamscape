@@ -8,12 +8,6 @@ INCLUDE modules.ink
 // 小瓶を受け止められなければ（fumbled・missed）瓶が割れて小瓶は「使った」になり、芝生に雨の匂いの場面になる。
 // サングラスは、受け止めても落としても無事に戻る。
 
-::: destination agra_akbar_tomb
-name: Akbar's Tomb
-description: A tomb that Emperor Akbar himself began and his son Jahangir finished.
-background: gt_bg_agra_akbar_tomb
-:::
-
 ::: memory gt_agra_date_akbar_tomb_memory
 title: A Deal With a Monkey
 description: A lawn with blackbuck, and a commotion with an apprentice monkey. To be read to is to be trusted.
@@ -98,7 +92,7 @@ You were watching the blackbuck. Then it happened.
 # leave: gt_agra_akbar_guard
 When the guard went back toward the gate, she opened the English guide to the tomb on her phone. You looked at the screen together.
 // 案内の英文と訳（2026-11-15のユーザー判断「英語の原文を出し、下に日本語の訳を添える」）。読めなかったことは
-// 「伝えられている」に留める（出典は romance/date_destinations.json の agra_akbar_tomb の facts。「毎日」は The Tribune の
+// 「伝えられている」に留める（出典はデータファイルのこの場面の sources。「毎日」は The Tribune の
 // B.N. Goswamy の記事が引くアブル・ファズルの「daily」。『アーイーニ・アクバリー』の原典は開いていない）。
 # speaker: narrator
 # letter: card

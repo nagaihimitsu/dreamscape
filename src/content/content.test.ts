@@ -358,8 +358,8 @@ describe("content build acceptance", () => {
   });
 
   it("rejects valid JSON with invalid schema", async () => {
-    await changeCatalogEntry(fixture, "romance/date_destinations.json", "destinations", "milano_la_scala", (destination) => {
-      destination.facts[0].checkedAt = 20261209;
+    await changeCatalogEntry(fixture, "scenes/catalog.json", "scenes", "milano_la_scala_date_01", (scene) => {
+      scene.sources[0].checkedAt = 20261209;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/checkedAt[\s\S]*expected string/);
   });

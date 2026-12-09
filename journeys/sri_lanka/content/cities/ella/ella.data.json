@@ -327,9 +327,6 @@
         "latitude": 6.876147,
         "longitude": 81.0474878,
         "backgroundId": "lk_bg_ella_station",
-        "destinationIds": [
-          "ella_station"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -382,9 +379,6 @@
         "latitude": 6.8408548,
         "longitude": 81.0545278,
         "backgroundId": "lk_bg_ella_ravana_falls",
-        "destinationIds": [
-          "ella_ravana_falls"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -443,9 +437,6 @@
         "latitude": 6.8550355,
         "longitude": 81.0523841,
         "backgroundId": "lk_bg_ella_rock",
-        "destinationIds": [
-          "ella_rock"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -496,9 +487,6 @@
         "latitude": 6.9029776,
         "longitude": 81.0629151,
         "backgroundId": "lk_bg_ella_demodara",
-        "destinationIds": [
-          "ella_demodara"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -551,9 +539,6 @@
         "latitude": 6.8562524,
         "longitude": 81.0222394,
         "backgroundId": "lk_bg_ella_dowa",
-        "destinationIds": [
-          "ella_dowa"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -612,9 +597,6 @@
         "latitude": 6.8643793,
         "longitude": 81.0485407,
         "backgroundId": "lk_bg_ella_ravana_cave",
-        "destinationIds": [
-          "ella_ravana_cave"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -8930,152 +8912,5 @@
         }
       ]
     }
-  ],
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "ella_station",
-          "nameEn": "Ella Railway Station",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Ella, Sri Lanka",
-              "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "町の名前のエラ（ඇල්ල）は、シンハラ語で「滝」という意味。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Ella",
-              "url": "https://en.wikivoyage.org/wiki/Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "コロンボからキャンディを通ってエラへ行く列車は9〜10時間かかり、景色がとてもよい。予約席は32日前から売られ、すぐに売り切れると書く。"
-            }
-          ]
-        },
-        {
-          "id": "ella_ravana_falls",
-          "nameEn": "Ravana Falls (Ravana Ella)",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Ravana Ella",
-              "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "interpretation",
-              "claimJa": "雨の季節には、滝はしおれかけたビンロウの花のような形になると言われる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ravana Ella",
-              "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "言い伝えでは、ランカの王ラーワナがシーター姫をさらい、この滝の奥の洞窟に隠した。ラーマ王子の妃が、この滝の水がたまった池で水浴びをしたとも言われる。"
-            }
-          ]
-        },
-        {
-          "id": "ella_rock",
-          "nameEn": "Ella Rock",
-          "facts": [
-            {
-              "publisher": "Wikivoyage",
-              "title": "Ella",
-              "url": "https://en.wikivoyage.org/wiki/Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "エラ・ロックのふもとの人たちは、ときどき山へ上る道を消して新しい道を作る。ガイドブックを見て歩く旅行者が道に迷うと、地元の人が現れて案内を申し出る、と書く。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Ella",
-              "url": "https://en.wikivoyage.org/wiki/Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "最初の1.5kmは線路の上を歩くので、列車の音に気をつける（列車はゆっくり走る）と書く。"
-            }
-          ]
-        },
-        {
-          "id": "ella_demodara",
-          "nameEn": "Demodara Railway Station (Demodara Loop)",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Demodara railway station",
-              "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
-              "checkedAt": "2026-12-08",
-              "claimType": "interpretation",
-              "claimJa": "輪の形の線路は、駅がトンネルのちょうど真上にある、世界でただ一つのループと言われる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Demodara railway station",
-              "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "言い伝えでは、技師のウィマラスレンドラは、茶園の監督（カンガーニ）が頭のターバンをほどいて巻き直すのを見て、輪の線路を思いついた。"
-            }
-          ]
-        },
-        {
-          "id": "ella_dowa",
-          "nameEn": "Dhowa Rock Temple (Dowa Raja Maha Viharaya)",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Dhowa rock temple",
-              "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "岩の壁の仏像は高さ約11m（36フィート）で、彫りかけのまま残っている。大乗仏教の彫刻の例とされる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Dhowa rock temple",
-              "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "洞窟の中の堂の入口の両側には守り神の像が立ち、一つは口に象を、もう一つは口に牛をくわえている。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Dhowa rock temple",
-              "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "ワラガンバ王が、南インドの軍に都アヌラーダプラを取られてウバ地方に逃れていたときに建てた寺の一つと信じられている。"
-            }
-          ]
-        },
-        {
-          "id": "ella_ravana_cave",
-          "nameEn": "Ravana Cave (Ravana Ella Cave)",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Ravana Ella",
-              "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "言い伝えでは、ランカの王ラーワナが、妹の鼻を切られた仕返しにシーター姫をさらい、洞窟に隠した。記事は、ラーマーヤナの話は神話で、確かめられた歴史ではないと書く。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ravana Ella",
-              "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "洞窟は海抜1,370mの崖のふもとにあり、2万5000年前に人が住んでいた跡が見つかった。"
-            }
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }

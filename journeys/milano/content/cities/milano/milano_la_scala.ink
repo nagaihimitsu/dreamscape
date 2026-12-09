@@ -275,12 +275,6 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     二人は同時に抗議した。飴が頬の同じ側でふくらんだ。
     -> END
 
-::: destination milano_la_scala
-name: スカラ座
-description: 開演を待つ人の流れを見ながら、舞台に立つことや言葉を交わす。
-background: milano_la_scala_date
-:::
-
 ::: memory sound_memory_la_scala_date_01
 title: 故意のアンコール
 description: 自分の番を最後まで待った。

@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ノヴェチェント美術館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_novecento
-name: Museo del Novecento
-description: See Fontana's neon and Piazza del Duomo through the same window.
-background: milano_novecento_date
-:::
-
 ::: memory sound_memory_novecento_date_01
 title: A Name Written in the Air
 description: The last stroke stopped in midair.

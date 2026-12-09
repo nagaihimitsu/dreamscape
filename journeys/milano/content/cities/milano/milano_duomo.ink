@@ -285,12 +285,6 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 張り替えた弦が鳴った。塔の上の客は、今日も一人も帰らなかった。
 -> END
 
-::: destination milano_duomo_square_walk
-name: ドゥオモ広場の散歩
-description: 大聖堂の尖塔を見上げ、広場を歩く。
-background: milano_walk_landmark
-:::
-
 ::: memory sound_memory_walk_01
 title: わたしを探す一枚
 description: 広場を渡って自分から写真に入った。

@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ナヴィリオ地区の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_naviglio_night
-name: ナヴィリオの夜景
-description: 運河の橋から、揺れる灯りと街の暮らしを眺める。
-background: milano_night_landmark
-:::
-
 ::: memory sound_memory_night_01
 title: 拍を外して歩く
 description: 橋の手前で足を止め、自分たちの速さを選んだ。
@@ -126,12 +120,6 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 # speaker: narrator
 橋を下りて、二人は違う速さで同じ角を曲がった。
 -> END
-
-::: destination milano_navigli
-name: ナヴィリオ地区
-description: 運河に沿って歩き、洗濯場の残る小さな路地へ寄る。
-background: milano_navigli_date
-:::
 
 ::: memory sound_memory_navigli_date_01
 title: 片方だけの手袋

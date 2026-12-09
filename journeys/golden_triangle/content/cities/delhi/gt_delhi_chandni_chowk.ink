@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // 二人分の皿の代金は、頭の # on_done: で払う（選択のない買い物。2026-11-16 からゲームで二人とも食べるので二皿分）。腹を壊した夜と翌朝は gt_delhi_inserts.ink【4】。
 // 一回目の噛み合いは、ミニゲーム「ゴルガッパの勝負」（結果で、前の3択の道の台詞へつなぐ。下の注）。
 
-::: destination delhi_chandni_chowk
-name: チャンドニー・チョーク
-description: 17世紀のシャージャハーナーバードに由来し、再整備された現代の歩行者商業空間。
-background: gt_bg_delhi_chandni_chowk
-:::
-
 ::: memory gt_delhi_date_chandni_chowk_memory
 title: バス、と言うまで
 description: 止まらない屋台の手と、乗り物の名前の「もう十分」。酸っぱくて辛い、緑の水。

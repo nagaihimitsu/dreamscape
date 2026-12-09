@@ -517,9 +517,6 @@
             "claimType": "documented_fact",
             "claimJa": "A palace in the middle of Man Sagar Lake in Jaipur, repaired and expanded by Maharaja Madho Singh I in the mid-18th century. The promenade along the road faces west. (Sources differ on who repaired it, so the main text says \"in the 18th century, by kings.\")"
           }
-        ],
-        "destinationIds": [
-          "jaipur_jal_mahal"
         ]
       },
       {
@@ -600,9 +597,6 @@
             "claimType": "documented_fact",
             "claimJa": "From the walls, there is a wonderful view of Jaipur's streets."
           }
-        ],
-        "destinationIds": [
-          "jaipur_nahargarh_fort"
         ]
       },
       {
@@ -683,9 +677,6 @@
             "claimType": "documented_fact",
             "claimJa": "Maharaja Sawai Madho Singh II opened it to the public in 1887. It holds a collection of crafts from India and abroad over many centuries."
           }
-        ],
-        "destinationIds": [
-          "jaipur_albert_hall"
         ]
       },
       {
@@ -790,9 +781,6 @@
             "claimType": "documented_fact",
             "claimJa": "Built as the front-line fort guarding Amber Fort and the palaces. Its sandstone walls run over 3 km, with views of the surrounding landscape and hills."
           }
-        ],
-        "destinationIds": [
-          "jaipur_jaigarh_fort"
         ]
       },
       {
@@ -881,9 +869,6 @@
             "claimType": "documented_fact",
             "claimJa": "One of the oldest markets in Jaipur, near the Hawa Mahal, born around the 18th century with the building of the town. It deals in gold, silver and gems, kundan and meenakari jewelry, lehariya and bandhej dyed cloth, saris and dupattas."
           }
-        ],
-        "destinationIds": [
-          "jaipur_johari_bazaar"
         ]
       },
       {
@@ -988,9 +973,6 @@
             "claimType": "documented_fact",
             "claimJa": "A stepwell that has been there for centuries and was the main water source for the neighborhood."
           }
-        ],
-        "destinationIds": [
-          "jaipur_panna_meena_kund"
         ]
       },
       {
@@ -10267,231 +10249,6 @@
               "I don't write explanations."
             ]
           }
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "jaipur_jal_mahal",
-          "nameEn": "Jal Mahal",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jal Mahal",
-              "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/jal-mahal.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The Rajasthan tourism department describes Jal Mahal as a palace in the middle of Man Sagar Lake in Jaipur."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jal Mahal",
-              "url": "https://en.wikipedia.org/wiki/Jal_Mahal",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Jal Mahal was once a duck-hunting lodge. You cannot go inside, and you look at it from the promenade along the lake."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jal Mahal",
-              "url": "https://en.wikipedia.org/wiki/Jal_Mahal",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "It is explained that when the lake water rises, the lower floors go under water."
-            },
-            {
-              "publisher": "Cathay Pacific",
-              "title": "A look at India's henna tradition",
-              "url": "https://www.cathaypacific.com/cx/en_GB/inspiration/travel/look-indias-henna-tradition.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "There is a custom of hiding the groom's name in the bride's mehndi, which the groom looks for on the wedding night. The design lasts about two to four weeks."
-            }
-          ]
-        },
-        {
-          "id": "jaipur_nahargarh_fort",
-          "nameEn": "Nahargarh Fort",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Nahargarh Fort",
-              "url": "https://www.tourism.rajasthan.gov.in/nahargarh-fort.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The Rajasthan tourism department explains that Nahargarh Fort stands on a ridge of the Aravalli hills overlooking Jaipur."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Nahargarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "The fort's name comes from the spirit of Nahar Singh, said to have disturbed the building work."
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Nahargarh Fort Jaipur: Unveiling Royal Heritage | Incredible India",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/nahargarh-fort",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "Madhavendra Bhawan has two floors with rooms for the king and queens. It is divided into nine sections, each with an anteroom, bedroom, toilet, kitchen, and storeroom. (This source does not say that the rooms were connected by corridors, or that the queens' names were written on the doors.)"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Nahargarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "The rooms of Madhavendra Bhawan are connected by corridors, and some delicate wall paintings remain today."
-            },
-            {
-              "publisher": "Rajasthan Explored (Caper Travel)",
-              "title": "Nahargarh Fort",
-              "url": "https://www.rajasthanexplored.com/rajasthan-travel/jaipur/nahargarh-fort.html",
-              "checkedAt": "2026-11-15",
-              "claimType": "legend",
-              "claimJa": "Travel guides say it was built so the king could go to any queen's room without being seen by the other queens. This is not confirmed in official sources, so the script writes it as a legend."
-            }
-          ]
-        },
-        {
-          "id": "jaipur_albert_hall",
-          "nameEn": "Albert Hall Museum",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Ram Niwas Garden",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The Rajasthan tourism department says Albert Hall Museum is in Ram Niwas Garden."
-            },
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Albert Hall Museum (Central Museum)",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "The state tourism department's introduction of Albert Hall describes collections on show of metalwork, woodwork, carpets, and miniature paintings of several schools. The script uses only these categories and does not invent names of specific works or the people and history they show."
-            },
-            {
-              "publisher": "Pinkcity Post",
-              "title": "New gallery in Jaipur's Albert Hall museum displays Egyptian mummy and 215 rare antique items",
-              "url": "https://www.pinkcitypost.com/new-gallery-jaipur-albert-hall-museum-displays-egyptian-mummy-215-antique-items/",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "The mummy at Albert Hall is said to be a woman of a priest's household, about 2,300 years old, and came from Cairo in 1887. She is called Tutu."
-            },
-            {
-              "publisher": "ThePrint",
-              "title": "2,300-yr-old mummy in Jaipur's Albert Hall Museum taken out of box to rescue it from rains",
-              "url": "https://theprint.in/india/2300-yr-old-mummy-in-jaipurs-albert-hall-museum-taken-out-of-box-to-rescue-it-from-rains/484389/",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "In August 2020, the basement where the mummy was kept was flooded by heavy rain, and staff broke the glass case and moved her to an upper floor. (Which floor she can be seen on now has not been confirmed in official materials of the museum or the state, so the script does not name a floor of the exhibition room. 2026-11-15)"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_jaigarh_fort",
-          "nameEn": "Jaigarh Fort",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Jaigarh Fort",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The Rajasthan tourism department introduces Jaigarh Fort as a fort in the hills of Jaipur."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "The cannon Jaivana was made at this fort in 1720, and at the time was the largest on wheels in the world. There are three water tanks, the largest of 6 million gallons. No record has been found of the 1976 treasure hunt."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "Jaivana is said to have been test fired only once, using 100 kilos of gunpowder, and the shot flew 35 kilometers."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Jaigarh Fort and Amber Fort are connected by an underground passage."
-            }
-          ]
-        },
-        {
-          "id": "jaipur_johari_bazaar",
-          "nameEn": "Johari Bazaar",
-          "facts": [
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "Main Market: Johari Bazaar",
-              "url": "https://jaipurmc.org/Presentation/Aboutjaipur/MainMarket.aspx",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The local government introduces Johari Bazaar as a market of jewelry and crafts."
-            },
-            {
-              "publisher": "LiveHistory India",
-              "title": "Lac Bangles: Jaipur's Royal Treasure",
-              "url": "https://livehistoryindia.com/story/living-history/lac-bangles-jaipur",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "Jaipur's lac bangles are made by men at small furnaces, and women run the shops."
-            },
-            {
-              "publisher": "LiveHistory India",
-              "title": "Lac Bangles: Jaipur's Royal Treasure",
-              "url": "https://livehistoryindia.com/story/living-history/lac-bangles-jaipur",
-              "checkedAt": "2026-11-09",
-              "claimType": "legend",
-              "claimJa": "There is a legend that bangle makers made lac bangles for the wedding of Parvati and Shiva."
-            }
-          ]
-        },
-        {
-          "id": "jaipur_panna_meena_kund",
-          "nameEn": "Panna Meena ka Kund",
-          "facts": [
-            {
-              "publisher": "Incredible India",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/panna-meena-ka-kund",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The Indian government's tourism guide introduces Panna Meena ka Kund as a stepwell in Amber."
-            },
-            {
-              "publisher": "Rajasthan Tour Planner",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.rajasthantourplanner.com/Jaipur-Tour-Planner/Jaipur-Attractions/panna-meena-ka-kund.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Panna Meena ka Kund is a 16th-century stepwell that collects rainwater, and was a place where women gathered to talk."
-            },
-            {
-              "publisher": "Rajasthan Tour Planner",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.rajasthantourplanner.com/Jaipur-Tour-Planner/Jaipur-Attractions/panna-meena-ka-kund.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "There is a legend that you cannot climb back up by the same steps you went down."
-            }
-          ]
         }
       ]
     },

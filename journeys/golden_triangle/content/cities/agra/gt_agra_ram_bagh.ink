@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ラーム・バーグのデート（二人きり。茶屋の主人が少し出る。噛み合いの選択は2回）。
 // 不満リストに何を書くかは、手伝いの knot の選択。茶屋の代金は頭の # on_done: で払う（選択のない買い物）。
 
-::: destination agra_ram_bagh
-name: ラーム・バーグ
-description: バーブル期に造営された、インドに残る初期ムガル庭園の一つ。
-background: gt_bg_agra_ram_bagh
-:::
-
 ::: memory gt_agra_date_ram_bagh_memory
 title: 皇帝の不満リスト
 description: メロンで泣いた皇帝の庭で、裏返した不満リスト。日本の味がしないのに懐かしいマギー。

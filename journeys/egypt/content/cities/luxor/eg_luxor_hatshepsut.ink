@@ -343,12 +343,6 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 悪いのは、あの王さま。それで、この話はおしまい
 ->->
 
-::: destination luxor_hatshepsut
-name: ハトシェプスト女王葬祭殿
-description: 西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、遠い国への船旅が描かれる。
-background: eg_bg_luxor_hatshepsut
-:::
-
 ::: memory eg_luxor_date_hatshepsut_memory
 title: 付けひげの命令
 description: 坂の下の土産物屋の、紐の付いた付けひげ。上の段の女王の像と同じあごで、彼女は一つだけ命令を出した。

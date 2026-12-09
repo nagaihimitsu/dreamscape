@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // サン・サティロ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_san_satiro
-name: サン・サティロ教会
-description: 奥行きの不思議な祭壇を、横からも眺める。
-background: milano_san_satiro_date
-:::
-
 ::: memory sound_memory_san_satiro_date_01
 title: 一歩ぶんの秘密
 description: 二人で立ち位置を取り替えた。

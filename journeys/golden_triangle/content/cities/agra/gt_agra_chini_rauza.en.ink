@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // タージ・マハルの回を終えていれば、遅れてくる二人はニキルとタンヴィ（「次は、場所から一緒に決めて」の続き）。
 // 終えていなければ、プネーから来た婚約中の二人。試し撮りを残すかは、手伝いの knot の選択。
 
-::: destination agra_chini_rauza
-name: Chini ka Rauza
-description: The tomb of a poet and high official, Afzal Khan. It is known for its Persian-style glazed tiles.
-background: gt_bg_agra_chini_rauza
-:::
-
 ::: memory gt_agra_date_chini_rauza_memory
 title: The Two Stand-Ins
 description: A test shoot, kneeling as stand-ins in a tomb where a little peeled tile remains.

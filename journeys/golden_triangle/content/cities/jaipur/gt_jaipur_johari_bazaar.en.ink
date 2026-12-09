@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // デリーの赤い城（チャッタ・チョーク）で、彼女は腕輪の棚に手を伸ばしたところで生徒たちの波に遮られ、買えずじまいだった。その続き。
 // 腕輪は必ず一組買う（選択のない買い物）。代金と品物は、頭の # on_done: で、デートを終えたときに当たる。
 
-::: destination jaipur_johari_bazaar
-name: Johari Bazaar
-description: A market of jewelry and crafts.
-background: gt_bg_jaipur_johari_bazaar
-:::
-
 ::: memory gt_jaipur_date_johari_bazaar_memory
 title: Say What You Want
 description: The clink of a bangle she chose herself, asked for, and bought.

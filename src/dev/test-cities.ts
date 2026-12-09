@@ -117,9 +117,9 @@ export function installTestCity(options: {
   })();
 
   // Travel: a hotel and one place hosting every event, both copies of the landmark scene's place.
-  const hotel = { ...clone(template.normal.place), id: id("hotel"), cityId, landmarkIds: [], destinationIds: [] };
+  const hotel = { ...clone(template.normal.place), id: id("hotel"), cityId, landmarkIds: [] };
   const place = { ...clone(template.normal.place), id: id("place"), cityId,
-    landmarkIds: [normalLandmark.id, ...specials.map((item) => item.landmark.id)], destinationIds: [] };
+    landmarkIds: [normalLandmark.id, ...specials.map((item) => item.landmark.id)] };
   const routes = [[hotel.id, hotel.id, 0], [hotel.id, place.id, 5], [place.id, hotel.id, 5], [place.id, place.id, 0]].map(([fromPlaceId, toPlaceId, minutes]) => ({
     ...clone(template.walkRoute), fromPlaceId: String(fromPlaceId), toPlaceId: String(toPlaceId), minutes: Number(minutes), cost: 0,
   }));

@@ -284,12 +284,6 @@ Five seconds is fine. ...Oh no, I already froze my knees, ready to move.
     The legs walking away after saying no... those were the ones he really wanted to draw.
     -> END
 
-::: destination milano_brera
-name: Pinacoteca di Brera
-description: In front of Hayez's The Kiss, you each notice a different detail.
-background: milano_brera_date
-:::
-
 ::: memory sound_memory_brera_date_01
 title: One Word Before Looking Back
 description: In front of the painting, you thought about how to say goodbye.

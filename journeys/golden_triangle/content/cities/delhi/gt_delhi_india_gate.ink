@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 写真屋を呼んだときの写真は、デートの後の差し込み（gt_delhi_inserts.ink）で渡す【4】。
 // 1回目の3択のフラグ（写真屋 gt_delhi_photo_both_in・アイス gt_delhi_india_gate_ice）で、SNS のモヌの投稿の写真が変わる（stories/posts/delhi.ink）。
 
-::: destination delhi_india_gate
-name: インド門
-description: 植民地期に造られた戦没者記念門。現在は首都の公共空間として親しまれる。
-background: gt_bg_delhi_india_gate
-:::
-
 ::: memory gt_delhi_date_india_gate_memory
 title: 十三人目
 description: インド門の芝生で、知らない家族の写真に、一人だけ顔立ちの違う人が入った。名前を探す祖母と、続いていく家族と。

@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // タージ・マハルの回を終えていれば、遅れてくる二人はニキルとタンヴィ（「次は、場所から一緒に決めて」の続き）。
 // 終えていなければ、プネーから来た婚約中の二人。試し撮りを残すかは、手伝いの knot の選択。
 
-::: destination agra_chini_rauza
-name: チーニー・カ・ラウザー
-description: 詩人・高官アフザル・ハーンの墓廟。ペルシア式釉薬タイルに特色がある。
-background: gt_bg_agra_chini_rauza
-:::
-
 ::: memory gt_agra_date_chini_rauza_memory
 title: 代役の二人
 description: 剥がれたタイルが少しだけ残る墓廟で、代役として膝をついた試し撮り。

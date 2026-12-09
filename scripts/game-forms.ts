@@ -12,7 +12,6 @@ import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { shopCatalogSchema } from "../src/content/shop";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 
@@ -27,7 +26,6 @@ export const GAME_CHECKED_CATALOGS = {
   "tourism/catalog.json": tourismCatalogSchema,
   "shop/catalog.json": shopCatalogSchema,
   "romance/progression.json": progressionSchema,
-  "romance/date_destinations.json": dateDestinationsSchema,
   "romance/effect_catalog.json": effectCatalogSchema,
   "romance/response_profiles.json": responseProfileCatalogSchema,
   "romance/balance.json": balanceSchema,

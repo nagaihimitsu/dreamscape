@@ -517,9 +517,6 @@
             "claimType": "documented_fact",
             "claimJa": "ジャイプールのマン・サーガル湖の中央にある宮殿で、18世紀半ばにマハーラージャ・マドー・シング1世が改修・拡張した。道沿いの遊歩道は西を向いている（改修者は資料で異なるため、本文は「18世紀に王たちの手で」とした）。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_jal_mahal"
         ]
       },
       {
@@ -600,9 +597,6 @@
             "claimType": "documented_fact",
             "claimJa": "城壁からはジャイプールの街並みの素晴らしい眺めが広がる。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_nahargarh_fort"
         ]
       },
       {
@@ -683,9 +677,6 @@
             "claimType": "documented_fact",
             "claimJa": "マハーラージャ・サワーイー・マドー・シング2世が1887年に一般公開した。何世紀にもわたるインド内外の工芸品の収蔵品を持つ。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_albert_hall"
         ]
       },
       {
@@ -790,9 +781,6 @@
             "claimType": "documented_fact",
             "claimJa": "アンベール城と宮殿群を守る最前線の砦として築かれた。砂岩の城壁は3km以上続き、周囲の景観と丘陵を見渡せる。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_jaigarh_fort"
         ]
       },
       {
@@ -881,9 +869,6 @@
             "claimType": "documented_fact",
             "claimJa": "ハワー・マハル近くにあるジャイプール最古の市場の一つで、町の建設とともに18世紀ごろに生まれた。金・銀・宝石、クンダンやミーナーカーリーのジュエリー、レヘリヤやバンデージの染め布、サリーやドゥパッターを扱う。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_johari_bazaar"
         ]
       },
       {
@@ -988,9 +973,6 @@
             "claimType": "documented_fact",
             "claimJa": "何世紀も前からある階段井戸で、近隣の主な水源だった。"
           }
-        ],
-        "destinationIds": [
-          "jaipur_panna_meena_kund"
         ]
       },
       {
@@ -10267,231 +10249,6 @@
               "説明は、書かない。"
             ]
           }
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "jaipur_jal_mahal",
-          "nameEn": "Jal Mahal",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jal Mahal",
-              "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/jal-mahal.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "ラージャスターン州観光局は、ジャル・マハルがジャイプールのマン・サーガル湖の中央にある宮殿と説明する。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jal Mahal",
-              "url": "https://en.wikipedia.org/wiki/Jal_Mahal",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "ジャル・マハルはもと鴨猟の館で、中には入れず、湖沿いの遊歩道から眺める。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jal Mahal",
-              "url": "https://en.wikipedia.org/wiki/Jal_Mahal",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "湖の水が満ちると、下の階は水の下になると説明されている。"
-            },
-            {
-              "publisher": "Cathay Pacific",
-              "title": "A look at India's henna tradition",
-              "url": "https://www.cathaypacific.com/cx/en_GB/inspiration/travel/look-indias-henna-tradition.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "花嫁のメヘンディには花婿の名前を隠し、初夜に花婿が探す風習がある。模様は二週間から四週間ほど残る。"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_nahargarh_fort",
-          "nameEn": "Nahargarh Fort",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Nahargarh Fort",
-              "url": "https://www.tourism.rajasthan.gov.in/nahargarh-fort.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "ラージャスターン州観光局は、ナハルガル城がジャイプールを望むアラヴァリ丘陵の尾根上に位置すると説明する。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Nahargarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "砦の名は、工事を邪魔したと伝えられるナハル・シンの霊にちなむ。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Nahargarh Fort Jaipur: Unveiling Royal Heritage | Incredible India",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/nahargarh-fort",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "マーダヴェーンドラ・バワンは二階建てで、王と王妃たちの部屋がある。九つの区画に分かれ、それぞれに控えの間・寝室・手洗い・台所・物置がある。（部屋が廊下でつながることと、扉に王妃の名前が書かれていたことは、この出典には書かれていない）"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Nahargarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "マーダヴェーンドラ・バワンの部屋どうしは廊下でつながり、繊細な壁画がいくつか今も残る。"
-            },
-            {
-              "publisher": "Rajasthan Explored (Caper Travel)",
-              "title": "Nahargarh Fort",
-              "url": "https://www.rajasthanexplored.com/rajasthan-travel/jaipur/nahargarh-fort.html",
-              "checkedAt": "2026-11-15",
-              "claimType": "legend",
-              "claimJa": "王が、ほかの王妃に見られずに、どの王妃の部屋にも行けるように造られた、と旅行案内で語られる。公的な資料では確かめられていないので、脚本では言い伝えとして書く。"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_albert_hall",
-          "nameEn": "Albert Hall Museum",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Ram Niwas Garden",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "ラージャスターン州観光局は、ラームニワース庭園内にアルバート・ホール博物館があると案内する。"
-            },
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Albert Hall Museum (Central Museum)",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-04",
-              "claimType": "documented_fact",
-              "claimJa": "州観光局のアルバート・ホール紹介は、金属工芸、木工、絨毯、複数の流派による細密画の収蔵展示を案内している。脚本ではこの分類のみを用い、特定作品の名前や描かれた人物・歴史は創作していない。"
-            },
-            {
-              "publisher": "Pinkcity Post",
-              "title": "New gallery in Jaipur's Albert Hall museum displays Egyptian mummy and 215 rare antique items",
-              "url": "https://www.pinkcitypost.com/new-gallery-jaipur-albert-hall-museum-displays-egyptian-mummy-215-antique-items/",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "アルバート・ホールのミイラは神官の家の女性とされ、およそ2,300年前のもので、1887年にカイロから来た。トゥトゥと呼ばれる。"
-            },
-            {
-              "publisher": "ThePrint",
-              "title": "2,300-yr-old mummy in Jaipur's Albert Hall Museum taken out of box to rescue it from rains",
-              "url": "https://theprint.in/india/2300-yr-old-mummy-in-jaipurs-albert-hall-museum-taken-out-of-box-to-rescue-it-from-rains/484389/",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "2020年8月、ミイラを置いていた地下が大雨で水に浸かり、職員がガラスの箱を割って上の階へ移した。（今どの階で見られるかは、博物館や州の公式資料で確かめられていないので、脚本では展示室の階を書かない。2026-11-15）"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_jaigarh_fort",
-          "nameEn": "Jaigarh Fort",
-          "facts": [
-            {
-              "publisher": "Rajasthan Tourism",
-              "title": "Jaipur: Jaigarh Fort",
-              "url": "https://www.tourism.rajasthan.gov.in/jaipur.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "ラージャスターン州観光局は、ジャイガル城をジャイプールの丘陵にある城として案内する。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "大砲ジャイヴァーナは1720年にこの砦で造られ、当時は車輪つきで世界最大。貯水槽は三つで、最大は600万ガロン。1976年の宝探しで見つかった記録はない。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "ジャイヴァーナの試し撃ちは一度きりで、火薬100キロを使い、35キロ飛んだと伝えられる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jaigarh Fort",
-              "url": "https://en.wikipedia.org/wiki/Jaigarh_Fort",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "ジャイガル城とアンベール城は、地下の通路でつながっている。"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_johari_bazaar",
-          "nameEn": "Johari Bazaar",
-          "facts": [
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "Main Market: Johari Bazaar",
-              "url": "https://jaipurmc.org/Presentation/Aboutjaipur/MainMarket.aspx",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "地元自治体はジョーハリー・バザールをジュエリーや工芸品の市場として案内。"
-            },
-            {
-              "publisher": "LiveHistory India",
-              "title": "Lac Bangles: Jaipur's Royal Treasure",
-              "url": "https://livehistoryindia.com/story/living-history/lac-bangles-jaipur",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "ジャイプールのラックの腕輪は、男たちが小さな炉で作り、女たちが店を切り盛りする。"
-            },
-            {
-              "publisher": "LiveHistory India",
-              "title": "Lac Bangles: Jaipur's Royal Treasure",
-              "url": "https://livehistoryindia.com/story/living-history/lac-bangles-jaipur",
-              "checkedAt": "2026-11-09",
-              "claimType": "legend",
-              "claimJa": "パールヴァティーとシヴァの婚礼のために腕輪職人がラックの腕輪を作ったという言い伝えがある。"
-            }
-          ]
-        },
-        {
-          "id": "jaipur_panna_meena_kund",
-          "nameEn": "Panna Meena ka Kund",
-          "facts": [
-            {
-              "publisher": "Incredible India",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/panna-meena-ka-kund",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "インド政府観光案内は、パナ・ミーナ・カ・クンドをアンベールの階段井戸として紹介する。"
-            },
-            {
-              "publisher": "Rajasthan Tour Planner",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.rajasthantourplanner.com/Jaipur-Tour-Planner/Jaipur-Attractions/panna-meena-ka-kund.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "パンナー・ミーナー・カ・クンドは雨水をためる16世紀の階段井戸で、女たちが集まって話をする場所だった。"
-            },
-            {
-              "publisher": "Rajasthan Tour Planner",
-              "title": "Panna Meena ka Kund",
-              "url": "https://www.rajasthantourplanner.com/Jaipur-Tour-Planner/Jaipur-Attractions/panna-meena-ka-kund.html",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "下りたときと同じ階段で上ってくることはできない、という言い伝えがある。"
-            }
-          ]
         }
       ]
     },

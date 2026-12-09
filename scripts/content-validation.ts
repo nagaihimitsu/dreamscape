@@ -33,7 +33,6 @@ import type { Condition } from "../src/content/condition-schemas";
 import { validateBackgroundAssets, validateBackgroundPlaces, validateCharacters } from "./presentation-validation";
 import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { validateMemoryReferences } from "../src/story/memory";
 import { validateItemReferences } from "../src/story/items";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
@@ -236,7 +235,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const tourism = parseCatalog(tourismCatalogSchema, "tourism/catalog.json");
   // The items (an encounter is a scene of a place file, read from the scene table: the JSON form was removed on 2026-12-07, docs/17 stage 1).
   const encounterCatalog = parseCatalog(encounterCatalogSchema, "encounters/catalog.json");
-  const destinations = parseCatalog(dateDestinationsSchema, "romance/date_destinations.json").destinations;
   const effects = parseCatalog(effectCatalogSchema, "romance/effect_catalog.json").effects;
   const responseProfiles = parseCatalog(responseProfileCatalogSchema, "romance/response_profiles.json").profiles;
   unique(responseProfiles.map((profile) => profile.id), "response profile ID");
@@ -303,13 +301,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     travels.flatMap(({ travel, travelFile }) => travel.places.map(() => travelFile)));
   unique(travels.flatMap(({ travel }) => travel.events.map((event) => event.id)), "travel event ID",
     travels.flatMap(({ travel, travelFile }) => travel.events.map(() => travelFile)));
-  unique(destinations.map((destination) => destination.id), "date destination ID", entryFiles("romance/date_destinations.json", "destinations"));
-  for (const destination of destinations) {
-    if (!cities.some((item) => item.id === destination.cityId))
-      throw new Error(`Unknown date destination city: ${destination.id}/${destination.cityId}`);
-    if (!presentation.backgrounds[destination.backgroundId])
-      throw new Error(`Unknown date destination background: ${destination.id}/${destination.backgroundId}`);
-  }
   const characters = parseCatalog(characterCatalogSchema, "presentation/characters.json");
   validateBackgroundAssets(publicFiles, presentation.backgrounds, tourism.assets);
   validateBackgroundPlaces(presentation.backgrounds, new Set(travels.flatMap(({ travel }) => travel.places.map((place) => place.id))));
@@ -1100,7 +1091,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // cities unfinished. The city status controls the deferred content gate.
     const isUnpublished = current.productionStatus === "prototype";
     const cityLandmarks = tourism.landmarks.filter((landmark) => landmark.cityId === current.id);
-    const cityDestinations = destinations.filter((destination) => destination.cityId === current.id);
     validateItemContent({
       items: encounterCatalog.items.filter((item) => item.cityId === current.id),
       cityId: current.id,
@@ -1112,7 +1102,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       },
     });
     validateTravelContent(travel, settings, current.id,
-      cityLandmarks, cityDestinations.map((destination) => destination.id), presentation.backgrounds,
+      cityLandmarks, presentation.backgrounds,
       { allowPendingContent: isUnpublished, plannedLandmarkIds: current.landmarkIdsPlanned,
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
         // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
@@ -1139,7 +1129,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     storySources,
     /** Every scene's cond("…") texts and their JSON conditions (src/domain/scene-conditions.ts reads them). */
     sceneConditions,
-    destinations,
     effects,
     /** Each city's files as the game reads them (generated/content/cities, travel settings and its journey's part). */
     cityForms: partForms.cities,

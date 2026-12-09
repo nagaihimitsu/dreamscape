@@ -24,9 +24,9 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | 案内の knot のすぐ上の `::: observation`・`::: clue` の欄と、データファイルの `tourism/catalog.json` | 観察（観光地）・観察の手がかりの名前と説明（欄）。画像の出典と権利（`assets`）、英語の名前、発見の範囲・史実とクイズの参照・出典（データファイル） |
 | `<旅行編>/photos/`・`<旅行編>/cities/<都市>/photos/` | 画像（観光写真・アルバムと SNS の絵・ミニゲームの絵・立ち絵・品物のアイコンなど）。その都市だけで使う画像は都市の `photos/`、そのほかは旅行編の `photos/`。`photos/<x>` は配信時に `assets/<x>` になる（`photos/tourism/india/delhi.webp` → データには `assets/tourism/india/delhi.webp` と書く。[台本の形](../docs/16_SCENARIO_FORMAT.md)の4c-4）。外部サイトの画像へ直接リンクしない |
 | `<旅行編>/public/assets/` | 音・声・動画（画像は置かない） |
-| `::: destination` の欄と、データファイルの `romance/date_destinations.json` | デートの行き先（欄）と、英語の名前・その場所の事実と出典 `facts`（データファイル。下の「デートで訪れる観光地」） |
+| （なくした：`::: destination` の欄と `romance/date_destinations.json`） | 2026-12-09（[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4c）から、デートの場所は地図の出来事の地点、背景は場面の `# background:`、その場所の事実と出典はデータファイルの場面の出典（`scenes/catalog.json` の `sources`）に書く（下の「デートで訪れる観光地」。欄を書くと `content:build` が止める） |
 | 同じデータファイルの `travel`・`travelSettings` | 地点・経路・地図の出来事（`events`）、宿・予算・借りる乗り物（下の「都市内の移動（乗り物）」） |
-| `<旅行編>/scenes/catalog.json` | 差し込みの場面（道中交流・会話・ツアーの語り）の出典。場面のIDごと |
+| `<旅行編>/scenes/catalog.json` | 場面（差し込みの道中交流・会話・ツアーの語り、デート）の出典。場面のIDごと |
 | `::: flag`・`::: person` の欄と、データファイルの `progression/story.json` | 物語のフラグ・名前で話す人（欄）、名前付きの条件 `conditions`・人物の SNS `sns`（データファイル） |
 | 都市の台本の `::: item` の欄（条件つきの行 `linesJa` はデータファイルの `encounters/catalog.json`） | 品物（`encounters/catalog.json` は品物だけ。道中交流は場所のファイルの knot に書く。クイズとくじのある道中交流のカタログの形は、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1でなくした） |
 | 都市の台本の `::: word` の欄（出典 `sources` はデータファイルの `learning/local-words.json`） | その国の言葉（下の「その国の言葉」） |
@@ -37,7 +37,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 
 ## 登録の欄（2026-12-04）
 
-観察・行き先・人物・品物などの登録（カタログの項目）は、台本の中に `::: <種類> <ID>` の欄で書きます（[台本の形](../docs/16_SCENARIO_FORMAT.md)の段階4c-2）。欄は `:::` だけの行で閉じ、中は1行に1つ「名前: 値」。ビルドが欄を取り出してカタログの項目にし、Ink としては読みません（クイズの欄 `::: quiz` と同じ）。
+観察・人物・品物などの登録（カタログの項目）は、台本の中に `::: <種類> <ID>` の欄で書きます（[台本の形](../docs/16_SCENARIO_FORMAT.md)の段階4c-2）。欄は `:::` だけの行で閉じ、中は1行に1つ「名前: 値」。ビルドが欄を取り出してカタログの項目にし、Ink としては読みません（クイズの欄 `::: quiz` と同じ）。
 
 ```
 ::: observation cairo_citadel
@@ -77,7 +77,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description`・`quote` | city（都市のフォルダから） | `sns` |
 | `flag` | `progression/story.json` の `flags` | `note` | — | — |
 | （なくした：`date`） | （`romance/date_catalog.json` は 2026-12-09 の段階4b-1でなくした） | デートは地図から行く場面で、題は `# title:`、地図に出る条件は `# when:`・`# until:`、告白は `# confession`、デートの回数は `# on_done: count dates` に書く（下の「[デートを追加する](#デートを追加する)」。段階4b-2 から、欄を書くと `content:build` が場面の書き方を示して止める） | — | — |
-| `destination` | `romance/date_destinations.json` の `destinations` | `city`・`name`・`description`・`background` | city（都市のフォルダから） | `nameEn`・`facts` |
+| （なくした：`destination`） | （`romance/date_destinations.json` は 2026-12-09 の段階4cでなくした） | デートの場所は地図の出来事の地点、背景は場面の頭の `# background:`、その場所の事実と出典はデータファイルの場面の `sources` に書く（欄を書くと `content:build` が止める） | — | — |
 | `memory` | `romance/presentation.json` の `memories` | `title`・`description` | — | — |
 | `item` | `encounters/catalog.json` の `items` | `city`・`name`・`description`・`icon_path`・`lines`・`carry` | city（都市のフォルダから） | — |
 | `shop` | `shop/catalog.json` の `shops` | `city`・`name`・`description`・`heroine_line`・`outfits`・`photo_asset` | city（都市のフォルダから） | — |
@@ -358,7 +358,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 
 ## デートを追加する
 
-デートは、デートで行く地点の場所のファイルに書く、地図から行く場面（`# at:` のない `# scene`）です。knot の名前（場面のID）は地図の出来事のIDと同じで、ふつう `<頭>_date_<行き先・出来事>` にします（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b で、デートの欄 `::: date` とデートの種類 `# scene: date` をなくしました。書くと `content:build` が、この書き方を示して止めます）。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
+デートは、デートで行く地点の場所のファイルに書く、地図から行く場面（`# at:` のない `# scene`）です。knot の名前（場面のID）は地図の出来事のIDと同じで、ふつう `<頭>_date_<場所・出来事>` にします（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b で、デートの欄 `::: date` とデートの種類 `# scene: date` をなくしました。書くと `content:build` が、この書き方を示して止めます）。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
 
 ```ink
 === smp_mihon_date_tower_square ===
@@ -394,7 +394,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 - 選択：選択の数・選択肢の数は自由です（ふつう2回の選択で、選択肢は3つ）。噛み合いの選択には `# option:` と `# profile:`（`content/romance/response_profiles.json` の `attentive`・`playful`・`honest`・`bold`・`provocative`）を付け、返事を `romance_result` の `positive`・`negative` で書き分けます。決まった増減は `# rel:` です。書き方は下の「[恋愛とInk](#恋愛とink)」にあります。
 - 登録するもの：
   - 都市のデータファイルの `travel` の `events`：同じIDで、`placeId`（行く地点）、`category: "date"`、`titleJa`、`activityMinutes`。
-  - 行き先（`::: destination` の欄と、データファイルの `romance/date_destinations.json` の英語の名前と事実）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
+  - その場所の事実と出典（データファイルの `scenes/catalog.json` の、場面のIDの項目の `sources`）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
 - 実在の旅行編の例：ミラノ編の `cities/milano/milano_roastery.ink` の `milano_cafe_01`、インド編の `cities/delhi/gt_delhi_lodhi_garden.ink`。
 
 公開済みInkを編集・差し替えると途中セーブの指紋が変わり、過去のセーブや途中の会話が再開できなくなる場合があります。開発中は誤字修正や改稿のたびに旧セーブ再開用の旧稿を保存する必要はありません。現在のゲームが使っている脚本・データは誤って削除しないでください。安全に読めないデータは勝手に消さず、利用者が案内に従って消去し、最初から始められます。古い外部演出の行や脚本がなくなった場合は警告されます。`npm run content:check` は差分だけでなく全コンテンツの参照と分岐を検証し、ゲーム用データを生成します。
@@ -411,7 +411,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | 3択（観光地のクイズ3問・フィナーレ5問。日本語だけ） | `cities/mihon/smp_mihon_clock_tower.ink` の観光地のクイズの場面 `smp_mihon_main_clock_tower_battle` のクイズの欄（`::: quiz smp_mihon_clock_tower_q1` など）と、`cities/mihon/mihon.data.json` の `sources` | クイズの場面かフィナーレの knot のクイズの欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（か `journey.data.json`）の `sources`（問題IDごと） |
 | 相手と観光地のクイズ、矛盾追及、証拠連結 | 地図の出来事と同じIDの観光地の場面（頭の `# observe:` で観察の欄を開く。相手は `# person:`。特殊戦は `smp_mihon_market.ink`・`smp_mihon_library.ink` の場面）と、フィナーレの場面（同じIDの地図の出来事から行く `smp_mihon_finale_battle`）、`cities/mihon/mihon.data.json` の `scenes/catalog.json`（場面の推理クイズの資料 `reasoning`） | 場面と、`<旅行編>/cities/<都市>/<都市>.data.json` の `scenes/catalog.json`（`reasoning`） |
 | 敵の会話                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower_battle`（観光地のクイズの場面）・`smp_mihon_finale_battle`, `cities/mihon/smp_mihon_market.ink` の `smp_mihon_special_b_market`, `cities/mihon/smp_mihon_library.ink` の `smp_mihon_special_c_library`（場所のファイルの knot） | `<旅行編>/cities/<都市>/` |
-| デート、行き先、背景           | `cities/mihon/smp_mihon_clock_tower.ink` の `::: destination` の欄（デートの場面の knot のすぐ上）, `cities/mihon/mihon.data.json` の `romance/date_destinations.json`（英語の名前と事実）, `journey.data.json` の `romance/presentation.json`（背景） | デートの場面の knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（行き先の `nameEn`・`facts`）、`<旅行編>/journey.data.json` の `romance/presentation.json`（背景） |
+| デートの場所の出典、背景       | 見本の街は架空なので、デートの場面の頭は `# sources: none`。背景は `journey.data.json` の `romance/presentation.json`（場面の頭の `# background:` で選ぶ） | `<旅行編>/cities/<都市>/<都市>.data.json` の `scenes/catalog.json`（場面のIDの `sources`）、`<旅行編>/journey.data.json` の `romance/presentation.json`（背景） |
 | デートの会話                   | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`（地図から行く場面）、告白 `smp_mihon_date_confession`、彼女の返事 `smp_mihon_date_answer` | `<旅行編>/cities/<都市>/` |
 | 観光案内                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_clock_tower_guide`、`cities/mihon/smp_mihon_market.ink` の `smp_mihon_market_guide` | `<旅行編>/cities/<都市>/` |
 | 都市・順路                     | `cities/mihon/mihon.data.json` の `city`, 地図から行く場面の頭の札（`# title:`・`# when:`・`# on_done: count mihon_stories`） | `<旅行編>/cities/<都市>/<都市>.data.json` の `city` と、場面の頭の札 |
@@ -796,11 +796,11 @@ B/Cの `reasoning`（欄に書けないので、都市のデータファイル�
 
 ### デートで訪れる観光地
 
-観光・発見・バトルを持つメイン観光地と、デート中に訪れる行き先は別のデータです。デート先のために敵・クイズ・観光エピソードを作る必要はありません。将来、メイン観光地と同じ場所をデートで再訪する場合も、同じ場所を指すデート先を登録できます。
+観光・発見・クイズを持つメイン観光地と、デートで過ごす場所は別に書けます。デートのためにクイズの相手・クイズ・観光の話を作る必要はありません。メイン観光地と同じ地点をデートで再訪することもできます。デートの場所は、地図の出来事の地点（`travel` の `places`。名前・座標・出典）です。
 
-1. 行き先を `::: destination <行き先ID>` の欄（安定したID、日本語の名称 `name`、短い `description`、`background`。デートの欄の隣に。デートのない行き先は都市の台本 `cities/<都市>/<都市>.ink` に）で登録し、英語の名称 `nameEn` と事実 `facts` を、その都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `romance/date_destinations.json` の同じIDの項目に書きます（上の「登録の欄」）。事実ごとに `publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa` を記録し、実際に資料の該当箇所を確認してください。事実・解釈・仮説・伝説は既存の観光資料と同じ区分を使います。
+1. その場所の事実を確かめ、デートの場面の出典として、その都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `scenes/catalog.json` の `scenes` に、場面のIDの項目の `sources` を書きます（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4cで、行き先の欄 `::: destination` とデータファイルの `romance/date_destinations.json` をなくしました。欄を書くと `content:build` が止めます）。出典ごとに `publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa` を記録し、実際に資料の該当箇所を確認してください。事実・解釈・仮説・伝説は既存の観光資料と同じ区分を使います。本当の土地の事実を言わないデートは、場面の頭に `# sources: none` を書きます。
 2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/`（どの都市とも決めない写真は旅行編の `photos/tourism/`）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
-3. デートの場面（上の「[デートを追加する](#デートを追加する)」）を、行き先の地点の場所のファイルに書き、地図に出る条件を頭の `# when:` に書きます。行き先の欄はデートの場面の knot のすぐ上に置き、場面の `# background:` は行き先の背景にそろえます。観光地の場面の後に開くデートでは、`# when:` にその場面だけを書けます（例：`# when: done milano_galleria_01`）。交際の後には出さないデートには `# when: not couple` を書きます（書かなければ、交際の後も遊べます）。
+3. デートの場面（上の「[デートを追加する](#デートを追加する)」）を、デートの地点の場所のファイルに書き、地図に出る条件を頭の `# when:`、背景を頭の `# background:` に書きます。観光地の場面の後に開くデートでは、`# when:` にその場面だけを書けます（例：`# when: done milano_galleria_01`）。交際の後には出さないデートには `# when: not couple` を書きます（書かなければ、交際の後も遊べます）。
 4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択（ふつう2回。選択肢はふつう3つ。数は自由）の選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `::: memory <思い出ID>` の欄（`title`・`description`。`# memory:` を書いた knot のすぐ上）で登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
 5. `npm run content:check` でIDの重複、都市・場面・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。
 
@@ -1143,7 +1143,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 ### 前回までのあらすじの、彼女のひと言（任意）
 
-セーブから再開したときの「前回までのあらすじ」の札の下に、彼女の小さな顔と吹き出しで、最後に終えた場所をふり返るひと言を出せます（2026-11-19のユーザー判断。吹き出しに名前は出しません）。都市のデータファイルの `travel` の `places[]` に `recapLinesJa`（形は `heroineLinesJa` と同じ。上から見て、今出せる最初の1つ）として書きます。どの場所のひと言を出すかはゲームが決めます：あらすじが出す回（最後に終えた話（地図から行く題のある場面）、その後に行き先のある通常デートを終えていればそのデート。デートの読み直しは数えません）の場所です。写真札の `heroineLinesJa` は行く前のひと言、`recapLinesJa` は終えた後のひと言として書き分けます。書かない場所では何も出ません。例はインド編の `cities/delhi/delhi.data.json` の `travel`。
+セーブから再開したときの「前回までのあらすじ」の札の下に、彼女の小さな顔と吹き出しで、最後に終えた場所をふり返るひと言を出せます（2026-11-19のユーザー判断。吹き出しに名前は出しません）。都市のデータファイルの `travel` の `places[]` に `recapLinesJa`（形は `heroineLinesJa` と同じ。上から見て、今出せる最初の1つ）として書きます。どの場所のひと言を出すかはゲームが決めます：あらすじが出す回（最後に終えた話。地図から行く題のある場面で、題のあるデートも含みます）の場所です。写真札の `heroineLinesJa` は行く前のひと言、`recapLinesJa` は終えた後のひと言として書き分けます。書かない場所では何も出ません。例はインド編の `cities/delhi/delhi.data.json` の `travel`。
 
 ```json
 "heroineLinesJa": ["ビルの間に、昔の階段井戸があるんだって。こんな都会の真ん中に？"],

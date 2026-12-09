@@ -310,9 +310,6 @@
         "latitude": 8.3344744,
         "longitude": 80.3903278,
         "backgroundId": "lk_bg_anuradhapura_isurumuniya",
-        "destinationIds": [
-          "anuradhapura_isurumuniya"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -379,9 +376,6 @@
         "latitude": 8.3376973,
         "longitude": 80.3901345,
         "backgroundId": "lk_bg_anuradhapura_ranmasu_uyana",
-        "destinationIds": [
-          "anuradhapura_ranmasu_uyana"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -424,9 +418,6 @@
         "latitude": 8.3366,
         "longitude": 80.3877,
         "backgroundId": "lk_bg_anuradhapura_tissa_wewa",
-        "destinationIds": [
-          "anuradhapura_tissa_wewa"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -471,9 +462,6 @@
         "latitude": 8.3711441,
         "longitude": 80.4018282,
         "backgroundId": "lk_bg_anuradhapura_kuttam_pokuna",
-        "destinationIds": [
-          "anuradhapura_kuttam_pokuna"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -532,9 +520,6 @@
         "latitude": 8.3516411,
         "longitude": 80.403653,
         "backgroundId": "lk_bg_anuradhapura_jetavanaramaya",
-        "destinationIds": [
-          "anuradhapura_jetavanaramaya"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -593,9 +578,6 @@
         "latitude": 8.3553604,
         "longitude": 80.396461,
         "backgroundId": "lk_bg_anuradhapura_thuparamaya",
-        "destinationIds": [
-          "anuradhapura_thuparamaya"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -16340,192 +16322,5 @@
         ]
       }
     ]
-  },
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "anuradhapura_isurumuniya",
-          "nameEn": "Isurumuniya",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Isurumuniya",
-              "url": "https://en.wikipedia.org/wiki/Isurumuniya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "「イスルムニヤの恋人たち」の浮き彫りの石板は、別の場所から運ばれてきて、今の所に置かれた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Isurumuniya",
-              "url": "https://en.wikipedia.org/wiki/Isurumuniya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "池から立ち上がるような岩の割れ目の両側に、ゾウの姿が彫られている。岩には馬の姿の彫刻もある。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Isurumuniya",
-              "url": "https://en.wikipedia.org/wiki/Isurumuniya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "カッサパ1世（473〜491年）がこの寺を直し、自分と2人の娘の名をとって名づけた。"
-            }
-          ]
-        },
-        {
-          "id": "anuradhapura_ranmasu_uyana",
-          "nameEn": "Ranmasu Uyana",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Ranmasu Uyana",
-              "url": "https://en.wikipedia.org/wiki/Ranmasu_Uyana",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ヴェッサギリヤで見つかった碑文によると、庭園の水はティッサ・ウェワから来て、そのあとイスルムニヤのまわりの田に流された。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ranmasu Uyana",
-              "url": "https://en.wikipedia.org/wiki/Ranmasu_Uyana",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "王家の庭園が最初に造られたのはティッサ王の時代（紀元前3世紀）。今見える建物の跡などは8〜9世紀のもの。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Ranmasu Uyana",
-              "url": "https://en.wikipedia.org/wiki/Ranmasu_Uyana",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "サーリヤ王子がアソーカマーラとこの庭で出会ったと伝わる（Wikipedia には出典が要るという印がある）。"
-            }
-          ]
-        },
-        {
-          "id": "anuradhapura_tissa_wewa",
-          "nameEn": "Tissa Wewa",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Tissa Wewa (Anuradhapura)",
-              "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Anuradhapura)",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "これより古いアヌラーダプラの貯水池は、パンダ・ウェワ（紀元前5世紀）とアバヤ・ウェワ（紀元前5〜4世紀）だけ。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Tissa Wewa (Anuradhapura)",
-              "url": "https://en.wikipedia.org/wiki/Tissa_Wewa_(Anuradhapura)",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ティッサ・ウェワは、ティッサ王の王家の庭園にも水を送った。後の時代には、ほかの湖とともに広げられ、地域の水路のつながりに組みこまれた。"
-            },
-            {
-              "publisher": "Wikivoyage",
-              "title": "Anuradhapura",
-              "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "地元の人と一緒にティッサ・ウェワで泳げる。"
-            }
-          ]
-        },
-        {
-          "id": "anuradhapura_kuttam_pokuna",
-          "nameEn": "Kuttam Pokuna",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Kuttam Pokuna",
-              "url": "https://en.wikipedia.org/wiki/Kuttam_Pokuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "「双子の池」と呼ばれるが、2つの池は同じ年代ではなく、小さい北の池のほうが古いとされる。大きい南の池は132×51フィート、小さい北の池は91×51フィート。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kuttam Pokuna",
-              "url": "https://en.wikipedia.org/wiki/Kuttam_Pokuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "水は約3km先の雨水の貯水池から地下の水路で運ばれ、ろ過の仕組みを通ってから北の池に入った。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Kuttam Pokuna",
-              "url": "https://en.wikipedia.org/wiki/Kuttam_Pokuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "小さい池の北側に、マカラ（想像の動物）のアーチの下の、5つの頭のコブラ（ナーガ）の彫刻がある。"
-            }
-          ]
-        },
-        {
-          "id": "anuradhapura_jetavanaramaya",
-          "nameEn": "Jetavanaramaya",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Jetavanaramaya",
-              "url": "https://en.wikipedia.org/wiki/Jetavanaramaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "建てられた時は、ギザの大ピラミッドとカフラー王のピラミッドに次ぐ、世界で3番目に高い建物だった。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jetavanaramaya",
-              "url": "https://en.wikipedia.org/wiki/Jetavanaramaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "マハーセーナ王の時代、マハーヴィハーラとアバヤギリの僧の対立が深まり、マハーヴィハーラは捨てられて豆畑にされた。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Jetavanaramaya",
-              "url": "https://en.wikipedia.org/wiki/Jetavanaramaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "13世紀の文献によると、ここには仏陀の腰帯の一部が納められていると信じられている。"
-            }
-          ]
-        },
-        {
-          "id": "anuradhapura_thuparamaya",
-          "nameEn": "Thuparamaya",
-          "facts": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Thuparamaya",
-              "url": "https://en.wikipedia.org/wiki/Thuparamaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "マヒンダの願いで、デーワーナンピヤ・ティッサ王が仏陀の右の鎖骨を納めるために建てたと伝わる。このため、スリランカで最初の仏塔とされる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Thuparamaya",
-              "url": "https://en.wikipedia.org/wiki/Thuparamaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "interpretation",
-              "claimJa": "塔のまわりの石の柱から、昔は円すいの屋根の建物（ワタダーゲ）が塔をおおっていたと考えられている。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Thuparamaya",
-              "url": "https://en.wikipedia.org/wiki/Thuparamaya",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "塔はつり鐘の形に造られた。何度も壊れ、今の塔は1842年に建て直したもの。"
-            }
-          ]
-        }
-      ]
-    }
   }
 }

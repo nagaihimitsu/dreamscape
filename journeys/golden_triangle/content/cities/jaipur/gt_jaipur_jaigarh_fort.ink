@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 宝の地図と、祖父が1976年の宝探しで水を運んだという話は、人物の作り話。砦の事実と分けて書く。
 // 地図の値段は手伝いの knot のミニゲーム（raju_haggle）で決める（買わなくても話は進む）。二人分のチャイは頭の # on_done: で払う。
 
-::: destination jaipur_jaigarh_fort
-name: ジャイガル城
-description: ジャイプールの丘陵にある城。
-background: gt_bg_jaipur_jaigarh_fort
-:::
-
 ::: memory gt_jaipur_date_jaigarh_fort_memory
 title: 最後のバツ印
 description: 宝の地図の最後のバツ印で飲んだ、濃くて甘いチャイ。見つからない宝。

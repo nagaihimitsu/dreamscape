@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // gt_<都市>_hotel_hub_dates.ink。2026-11-16 のユーザー判断：「まだいたい」と書いたことは、この場面の中では分からないように）。
 // 「読めなかった」と答えると、彼女は「いつか声で言う」と約束し、告白の夜にその約束どおり言い直す。
 
-::: destination delhi_lotus_temple
-name: ロータス寺院
-description: バハイ信仰の礼拝堂として1986年完成。多様な信仰の来訪者に開かれる。
-background: gt_bg_delhi_lotus_temple
-:::
-
 ::: memory gt_delhi_date_lotus_temple_memory
 title: 背中の字あて
 description: 白い花びらの静けさの中で、背中に書かれた五文字。点々が二つあったか、なかったか。

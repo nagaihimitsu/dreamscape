@@ -10,12 +10,6 @@ INCLUDE modules.ink
 // 結果ごとの出来事と彼女の反応は、手伝いの knot（gt_agra_mehtab_bagh_ball_*）にまとめ、一球目と二球目で同じものを使う。
 // 写真代を払うかは、手伝いの knot の選択（払わなくても話は進む）。
 
-::: destination agra_mehtab_bagh
-name: Mehtab Bagh
-description: A garden across the Yamuna river from the Taj Mahal.
-background: gt_bg_agra_mehtab_bagh
-:::
-
 ::: memory gt_agra_date_mehtab_bagh_memory
 title: Over the Wall Is Out
 description: In an empty lot with the Taj behind you, the first day you were chosen first. One throw, thrown for real.

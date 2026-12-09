@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ラーム・バーグのデート（二人きり。茶屋の主人が少し出る。噛み合いの選択は2回）。
 // 不満リストに何を書くかは、手伝いの knot の選択。茶屋の代金は頭の # on_done: で払う（選択のない買い物）。
 
-::: destination agra_ram_bagh
-name: Ram Bagh
-description: One of the early Mughal gardens remaining in India, laid out in the time of Babur.
-background: gt_bg_agra_ram_bagh
-:::
-
 ::: memory gt_agra_date_ram_bagh_memory
 title: The Emperor's List of Complaints
 description: In the garden of the emperor who cried over melons, a list of complaints turned over. Maggi that doesn't taste like Japan, but feels so familiar.

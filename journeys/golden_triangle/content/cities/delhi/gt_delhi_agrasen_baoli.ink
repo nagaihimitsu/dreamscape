@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // 2回目の3択の後、主人公が鳩の役になり、布を広げる所がミニゲーム「鳩の役」（# minigame: cloth_flap、
 // 手伝いの knot gt_delhi_agrasen_baoli_pigeon_flap）。3択のどれでも遊ぶ（2026-11-16）。どの結果でも、ジャスミートの本物の悲鳴で動画が撮れる。
 
-::: destination delhi_agrasen_baoli
-name: アグラセン・キ・バオリ
-description: 階段井戸の機能を持つ遺構。由来に関する伝承と立証された歴史を区別する必要がある。
-background: gt_bg_delhi_agrasen_baoli
-:::
-
 ::: memory gt_delhi_date_agrasen_baoli_memory
 title: 本物の悲鳴
 description: 百八段あるという階段の底で上げた、質問みたいな悲鳴と、本物の悲鳴。上りきっても減らなかった煩悩。

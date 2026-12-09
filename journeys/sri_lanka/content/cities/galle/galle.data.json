@@ -309,9 +309,6 @@
         "latitude": 6.0245483,
         "longitude": 80.2193733,
         "backgroundId": "lk_bg_galle_lighthouse",
-        "destinationIds": [
-          "galle_lighthouse"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -356,9 +353,6 @@
         "latitude": 6.0237063,
         "longitude": 80.217551,
         "backgroundId": "lk_bg_galle_flag_rock",
-        "destinationIds": [
-          "galle_flag_rock"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -403,9 +397,6 @@
         "latitude": 6.0261898,
         "longitude": 80.2181569,
         "backgroundId": "lk_bg_galle_pedlar_street",
-        "destinationIds": [
-          "galle_pedlar_street"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -450,9 +441,6 @@
         "latitude": 6.0265998,
         "longitude": 80.2195254,
         "backgroundId": "lk_bg_galle_old_dutch_hospital",
-        "destinationIds": [
-          "galle_old_dutch_hospital"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -503,9 +491,6 @@
         "latitude": 6.01587,
         "longitude": 80.2378075,
         "backgroundId": "lk_bg_galle_peace_pagoda",
-        "destinationIds": [
-          "galle_peace_pagoda"
-        ],
         "openingWindows": [
           {
             "start": 540,
@@ -564,9 +549,6 @@
         "latitude": 6.0081669,
         "longitude": 80.2443683,
         "backgroundId": "lk_bg_galle_unawatuna",
-        "destinationIds": [
-          "galle_unawatuna"
-        ],
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -8221,144 +8203,5 @@
         }
       ]
     }
-  ],
-  "catalogs": {
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "galle_lighthouse",
-          "nameEn": "Galle Lighthouse",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Galle Lighthouse",
-              "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "ゴールで最初の灯台は1848年にイギリス人が建てた高さ24.4mの鉄の灯台で、イギリスから運んだ鋳鉄の板で作った。1936年7月に火事で焼けた。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Galle Lighthouse",
-              "url": "https://en.wikipedia.org/wiki/Galle_Lighthouse",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "1650年代のオランダ人の牧師バルダエウスは、海に突き出した岩の上に、船乗りを導く明かりがあったと書いている。"
-            }
-          ]
-        },
-        {
-          "id": "galle_flag_rock",
-          "nameEn": "Flag Rock Bastion",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Galle Fort",
-              "url": "https://en.wikipedia.org/wiki/Galle_Fort",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "船への警告は、フラッグ・ロックの近くのピジョン島からマスケット銃を撃って知らせた。"
-            },
-            {
-              "publisher": "Wikivoyage（英語版）",
-              "title": "Galle",
-              "url": "https://en.wikivoyage.org/wiki/Galle",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "旅行案内（ウィキボヤージュ）では、砦の城壁を夕方に歩くのは気持ちがよい（テーブルクロスや古いオランダの硬貨のにせ物を売りに来る人もいる）。"
-            }
-          ]
-        },
-        {
-          "id": "galle_pedlar_street",
-          "nameEn": "Pedlar Street",
-          "facts": [
-            {
-              "publisher": "Wikivoyage（英語版）",
-              "title": "Galle",
-              "url": "https://en.wikivoyage.org/wiki/Galle",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "旅行案内（ウィキボヤージュ）では、観光客向けのいちばんの買い物は砦の中。ペドラー通りにも家族でやる小さなゲストハウスがある。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Galle Fort",
-              "url": "https://en.wikipedia.org/wiki/Galle_Fort",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "砦の通りの名には、灯台通り・病院通り・縄作りの通り（レイン・バーン通り）など、昔の使われ方が残る。"
-            }
-          ]
-        },
-        {
-          "id": "galle_old_dutch_hospital",
-          "nameEn": "Old Dutch Hospital, Galle",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Old Dutch Hospital, Galle",
-              "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "港に近いので、オランダの船乗りの手当てもした。ポルトガル時代の造幣所の跡に建てられた。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Old Dutch Hospital, Galle",
-              "url": "https://en.wikipedia.org/wiki/Old_Dutch_Hospital,_Galle",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "1850年にイギリス人が兵舎に変え、独立の後はゴールの町役場として使われた。2009年12月、修理の途中で建物の一部が崩れた。"
-            }
-          ]
-        },
-        {
-          "id": "galle_peace_pagoda",
-          "nameEn": "Japanese Peace Pagoda, Rumassala",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Unawatuna",
-              "url": "https://en.wikipedia.org/wiki/Unawatuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "legend",
-              "claimJa": "ラーマーヤナの言い伝えでは、猿の戦士ハヌマーンが薬草を探して山ごと運び、そのかけらが落ちたのがこの辺り。村の名は「落ちた」という意味の「ウナ・ワトゥナ」から来たという。"
-            },
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Unawatuna",
-              "url": "https://en.wikipedia.org/wiki/Unawatuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "平和塔の近く、ルマッサラの丘の港側の端に、同じ日本の僧たちがハヌマーンをたたえる建物を建てている（記事の書き方のまま。今の様子は確かめていない）。"
-            }
-          ]
-        },
-        {
-          "id": "galle_unawatuna",
-          "nameEn": "Unawatuna Beach",
-          "facts": [
-            {
-              "publisher": "Wikipedia（英語版）",
-              "title": "Unawatuna",
-              "url": "https://en.wikipedia.org/wiki/Unawatuna",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "開発が進んだ今も、スリランカの森にしかいない、人見知りの猿カオムラサキラングールがすむ。"
-            },
-            {
-              "publisher": "Wikivoyage（英語版）",
-              "title": "Galle",
-              "url": "https://en.wikivoyage.org/wiki/Galle",
-              "checkedAt": "2026-12-08",
-              "claimType": "documented_fact",
-              "claimJa": "旅行案内（ウィキボヤージュ）では、泳ぐのによい美しい浜で、食べる所が多い。ゴールからバスで10〜15分。混んで、大きな音で音楽が鳴ることもある。"
-            }
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }

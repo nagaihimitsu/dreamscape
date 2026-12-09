@@ -1,12 +1,6 @@
 INCLUDE modules.ink
 -> DONE
 
-::: destination luxor_balloon
-name: 熱気球の発着場
-description: 西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。
-background: eg_bg_luxor_balloon
-:::
-
 ::: memory eg_luxor_date_balloon_memory
 title: 死者の岸の上の朝
 description: まだ暗い原っぱで鳴った火と、数える声。西の岸の上から、東に日が生まれた。

@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // ナヴィリオ地区の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: destination milano_naviglio_night
-name: The Navigli at night
-description: From a bridge over the canal, watch the moving lights and the life of the city.
-background: milano_night_landmark
-:::
-
 ::: memory sound_memory_night_01
 title: Walking Off the Beat
 description: You stopped before the bridge and chose a pace of your own.
@@ -126,12 +120,6 @@ On the bridge, you couldn't hear either of your footsteps.
 # speaker: narrator
 Down from the bridge, the two of you turned the same corner at different speeds.
 -> END
-
-::: destination milano_navigli
-name: The Navigli
-description: Walk along the canal and stop by a small lane where old washing places remain.
-background: milano_navigli_date
-:::
 
 ::: memory sound_memory_navigli_date_01
 title: Just One Glove

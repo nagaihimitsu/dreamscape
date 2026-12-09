@@ -85,7 +85,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | クイズ（観光地3問・フィナーレ5問） | クイズの場面（観光地の場面かフィナーレの場面）のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
 | 名前で話す人 | 都市の台本 `<旅行編>/cities/<都市ID>/<都市ID>.ink` の `::: person` の欄（SNS の `sns` は都市のデータファイルの `progression/story.json`） | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink`（同じフォルダの中なら、いくつに分けてもよい） | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
-| デート・行き先・思い出 | デートの場面（地図の出来事と同じIDの knot）、そのすぐ上の `::: destination` の欄、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。行き先の `nameEn`・`facts` は都市のデータファイル | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
+| デート・思い出 | デートの場面（地図の出来事と同じIDの knot。背景は頭の `# background:`）、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。その場所の事実と出典は、都市のデータファイルの `scenes/catalog.json` の場面のIDの `sources`（行き先の欄 `::: destination` は2026-12-09の段階4cでなくした） | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
 | 推理クイズB・C | 地図の出来事と同じIDの場面。推理の資料 `reasoning` は都市のデータファイルの `scenes/catalog.json` | 仕上げ（物語に合うときだけ） |
 | 道中交流・差し込みの場面の出典 | 場所のファイルの knot、データファイルの `scenes/catalog.json` | 仕上げ |
 | 品物 | 都市の台本 `<都市ID>.ink` の `::: item` の欄（条件つきの行のある `linesJa` は都市のデータファイルの `encounters/catalog.json`） | 仕上げ |
@@ -158,7 +158,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 本筋の観光（通常のクイズ3問） | 都市の `mainTourismCount`、なければ `cityPlan.mainTourismCount`（インド編4） | 実在する著名な観光地を主舞台にする |
 | 推理クイズB（矛盾追及）・C（証拠連結） | 物語に合うときだけ（稀） | 置き場所は制作者が決める（実在の観光地の場面のほか、駅など場面の時点 `# at:` の中でもよい）。BとCは互いに主舞台を重ねない（『最後の晩餐』とも重ねない）。その場所・事件固有の資料で推理する |
 | 都市フィナーレ（5問） | 1 | 実在する著名な観光地を主舞台にする。複数の観光地の知識や出会いを回収する |
-| デートの行き先 | 都市の `dateCount`、なければ `cityPlan.dateCount`（インド編6）＋告白などの特別なデート | 名所を明示し、その場所ならではの体験にする。本筋の観光地と同じ場所でもよい（データは別） |
+| デートの場所 | 都市の `dateCount`、なければ `cityPlan.dateCount`（インド編6）＋告白などの特別なデート | 名所を明示し、その場所ならではの体験にする。本筋の観光地と同じ場所でもよい（データは別） |
 | 道中交流・差し込みの場面 | 自由 | 名所を明示し、その場所ならではの体験にする |
 | 宿 | 1 | 架空の宿でよい（画面では「滞在先のホテル」と出る） |
 
@@ -177,7 +177,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの：
   - 乗り物の宣言（`manifest.json` の `transportModes`）：`{ id, nameJa, movingJa, kind, rental?, se? }`。`kind` は演出の絵で、`rail`・`tram`・`bus`・`car`・`three_wheeler`・`bicycle` から選ぶ。徒歩（`walk`）は宣言しない。借りる乗り物は `"rental": true` と、設定の `rentals`。
   - 宿と都市の設定（都市のデータファイルの `travelSettings`）：`hotelPlaceId`、`initialBudget`、`lodgingCost`（`cityPlan.lodgingCost` と同じ）、`retryMinutes`、`notes`（ゲーム用の前提のメモ）、任意の `storyBackgroundId`・`rentals`。
-  - 地点（`travel` の `places`）：`id`・`cityId`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds`、デートの地点は `destinationIds` で観光地・行き先を指す（合わないと止まる）。
+  - 地点（`travel` の `places`）：`id`・`cityId`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds` で観察を指す（合わないと止まる）。デートの地点は、デートの地図の出来事の `placeId` が指す。
   - 地図の出来事（同じファイルの `events`）：それが始める場面（観光地の場面・推理クイズ・フィナーレ）かデートと同じID、`cityId`・`placeId`・`category`（`main`・`date`）・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
   - 経路（`routes`）：片道ごとに `fromPlaceId`・`toPlaceId`・`mode`・`minutes`・`cost`（片道の `farePartySize` 人分）・`estimation: "game_model"`・`sources`・任意の `transferNote`（40字まで。超えると止まる）。各地点に同じ地点への徒歩0分の経路も置く（ないと止まる）。
   - 交通判断台帳（`transit`、`schemaVersion: 2`）：地点の組（向きを区別）×乗り物ごとに `available`・`not_suitable`・`not_applicable`・`inconclusive` と、`checkedAt`・`reasonJa`・出典。
@@ -209,7 +209,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | --- | --- |
 | 観察ポイント | 都市のデータファイルの `tourism/catalog.json` の `clues` の、手がかりのIDの項目の `sources`（欄 `::: clue` には書けない） |
 | クイズの問い | 都市のデータファイルの `sources`（問題IDごと） |
-| デートの行き先の小話 | 都市のデータファイルの `romance/date_destinations.json` の、行き先のIDの項目の `facts` |
+| デートの場所の小話 | 都市のデータファイルの `scenes/catalog.json` の、デートの場面のIDの項目の `sources` |
 | 会話・道中交流・到着の会話・ツアーの語り（`# scene`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
 | 地点・経路 | 都市のデータファイルの `travel` の `sources` |
 | その国の言葉 | 都市のデータファイルの `learning/local-words.json` の、語のIDの項目の `sources` |
@@ -241,7 +241,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの：
   - 場合A：`manifest.json` の `cities` に都市を足し、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json`（欄 `city`・`travel`・`travelSettings`、乗り物を宣言した旅行編では `transit` も）を作る。既にある都市（例：`cities/milano/milano.data.json`）を参考にし、`npm run content:inspect -- <データファイル>` で1ファイルを確かめ、`npm run content:build` で全体を検査する。
   - 場合B：`journey:new` が作った都市のデータファイルを、実在のデータに直接置き換える。
-  - 観光地・観察ポイント・デートの行き先などの登録は、台本の `::: <種類> <ID>` の欄に書き、欄に書けない項目（英語の名前・出典・観察の範囲など）を都市のデータファイルの `catalogs` の同じIDの項目に、どの都市にも属さない項目（背景・画像など）を `journey.data.json` の `catalogs` に書く。経路の出典は `routeSources` と `sourceRef`。
+  - 観察・観察ポイント・人物などの登録は、台本の `::: <種類> <ID>` の欄に書き、欄に書けない項目（英語の名前・出典・観察の範囲など）を都市のデータファイルの `catalogs` の同じIDの項目に、どの都市にも属さない項目（背景・画像など）を `journey.data.json` の `catalogs` に書く。経路の出典は `routeSources` と `sourceRef`。
   - 都市の欄（`city`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`backdropImagePath` か `backdropAssetId`。
   - 場合A：前の都市の `nextCityId`。
 - 守る決まり：作業用JSONは編集用の写しで、正本は `content/` です。書き出しは `content/`・`public/` の外へ。`baseFingerprint` は手で変えない。地点・出来事のIDは都市をまたいで重ねない。
@@ -306,7 +306,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 目的：都市のすべての場面を、遊べる会話にする。
 - 前に要るもの：手順6（背景・地点・出来事のID）、手順7、手順8。対決の会話の完成にはクイズ（手順9）の問いの数が要る。
-- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。場面のIDは knot の名前（全旅行編で1つずつ）。登録の欄（`::: observation`・`::: person`・`::: destination` など）は、その場面の knot のすぐ上に書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)）。
+- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。場面のIDは knot の名前（全旅行編で1つずつ）。登録の欄（`::: observation`・`::: person`・`::: memory` など）は、その場面の knot のすぐ上に書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)）。
 
 | 場面 | 置く場所のファイル | 頭の札と要点 |
 | --- | --- | --- |

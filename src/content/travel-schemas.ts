@@ -29,7 +29,7 @@ export const travelPlaceSchema = z.object({
   heroineLinesJa: z.array(z.union([japaneseText, z.object({ textJa: japaneseText, when: conditionSchema }).strict()])).min(1).optional(),
   /**
    * The heroine's few words looking back on the place (2026-11-19 user decision): in 前回までのあらすじ, when the latest thing
-   * finished was here (a 話's place (a titled scene the map starts), or a normal date's destination finished after it; save `recapId`),
+   * finished was here (a 話's place: a titled scene the map starts, a date among them; save `recapId`),
    * her small face and the first entry that holds now. The same shape as heroineLinesJa. Optional: without one, or with
    * none holding, the recap shows no line.
    */
@@ -44,7 +44,6 @@ export const travelPlaceSchema = z.object({
   photoAssetId: id.optional(),
   /** Existing catalogs stay authoritative; these IDs identify the same physical place. */
   landmarkIds: z.array(id).optional(),
-  destinationIds: z.array(id).optional(),
   openingWindows: z.array(timeWindowSchema).optional(),
   /** Game-calendar weekdays when the place is closed; Monday is 0. */
   closedWeekdays: z.array(z.number().int().min(0).max(6)).refine((days) => new Set(days).size === days.length, "Duplicate closed weekday").optional(),

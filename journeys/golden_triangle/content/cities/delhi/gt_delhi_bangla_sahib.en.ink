@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // バングラー・サーヒブのデート（噛み合いの選択は2回）。一回目は、主人公がミニゲーム「ローティーを伸ばす」で生地を伸ばし、伸びた形で話が進む（下の注）。
 // ハルバンス・シンは、アーグラのグル・カ・タールのデートで息子と一緒に再登場する。
 
-::: destination delhi_bangla_sahib
-name: Gurudwara Bangla Sahib
-description: A Sikh house of worship, said to be where the eighth Sikh Guru stayed.
-background: gt_bg_delhi_bangla_sahib
-:::
-
 ::: memory gt_delhi_date_bangla_sahib_memory
 title: The Roti Shaped Like a World Map
 description: A roti shaped like a map, and no one knows whose stomach it went into. The highway story of a man who drove for forty years.

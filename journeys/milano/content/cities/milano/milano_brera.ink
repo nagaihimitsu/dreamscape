@@ -284,12 +284,6 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
     断ったあとの足が、いちばん描きたい足だったんだ
     -> END
 
-::: destination milano_brera
-name: ブレラ絵画館
-description: ハイエツの『接吻』の前で、違う細部に目を留める。
-background: milano_brera_date
-:::
-
 ::: memory sound_memory_brera_date_01
 title: 振り返る前のひとこと
 description: 絵の前で別れの挨拶を考えた。

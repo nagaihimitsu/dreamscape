@@ -460,9 +460,6 @@
             "claimType": "documented_fact",
             "claimJa": "礎石は1921年にコノート公が置き、10年後に総督アーウィン卿が国に捧げた。周囲の広い芝生は人気のピクニックの場所。"
           }
-        ],
-        "destinationIds": [
-          "delhi_india_gate"
         ]
       },
       {
@@ -650,9 +647,6 @@
             "claimType": "hypothesis",
             "claimJa": "二人分の入場費はゲーム内の試算額0ルピー。現地の実際の券種や料金を保証しない。"
           }
-        ],
-        "destinationIds": [
-          "delhi_chandni_chowk"
         ]
       },
       {
@@ -741,9 +735,6 @@
             "claimType": "documented_fact",
             "claimJa": "ニューデリーの約90エーカーの都市公園。ムハンマド・シャー廟は1444年、シカンダル・ロディ廟とバラ・グンバドは1494年ごろの建造で、デリー市民の朝の散歩の人気の場所。"
           }
-        ],
-        "destinationIds": [
-          "delhi_lodhi_garden"
         ]
       },
       {
@@ -840,9 +831,6 @@
             "claimType": "legend",
             "claimJa": "地元の言い伝えでは、アグラワール共同体の祖として知られるアグラセン王が造ったとされる。ただし正確な起源ははっきりしない。"
           }
-        ],
-        "destinationIds": [
-          "delhi_agrasen_baoli"
         ]
       },
       {
@@ -907,9 +895,6 @@
             "claimType": "hypothesis",
             "claimJa": "二人分の入場費はゲーム内の試算額0ルピー。現地の実際の券種や料金を保証しない。"
           }
-        ],
-        "destinationIds": [
-          "delhi_lotus_temple"
         ],
         "closedWeekdays": [
           0
@@ -993,9 +978,6 @@
             "claimType": "documented_fact",
             "claimJa": "輝く白大理石の建物と金色のドームを持ち、境内に聖なる池（サローワル）と、シク教の平等と奉仕の原則を示すランガル・ホールがある。"
           }
-        ],
-        "destinationIds": [
-          "delhi_bangla_sahib"
         ]
       },
       {
@@ -12878,223 +12860,6 @@
               "バスの時刻は、守ります。"
             ]
           }
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "delhi_india_gate",
-          "nameEn": "India Gate",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "India Gate",
-              "url": "https://delhitourism.gov.in/tourist_place/india_gate.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "インド門は第一次世界大戦などの戦没者の記憶を刻む戦争記念碑。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "India Gate",
-              "url": "https://en.wikipedia.org/wiki/India_Gate",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "インド門には、第一次世界大戦などで亡くなった兵士の名前が13,313刻まれている。"
-            }
-          ]
-        },
-        {
-          "id": "delhi_chandni_chowk",
-          "nameEn": "Chandni Chowk",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "Chandni Chowk",
-              "url": "https://delhitourism.gov.in/dt/delhi_delicacies/chandni_chowk.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "シャージャハーナーバードの17世紀の市場・通りが現在も商業の中心。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Panipuri",
-              "url": "https://en.wikipedia.org/wiki/Panipuri",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "パーニープーリーは、デリーと北インドではゴルガッパと呼ばれる。揚げた空洞の玉に指で穴を開け、じゃがいもなどを詰め、味をつけた水にくぐらせ、一つずつ出す。葉の皿を使う売り手もいる。"
-            },
-            {
-              "publisher": "Rekhta Dictionary",
-              "title": "Meaning of bas",
-              "url": "https://rekhtadictionary.com/meaning-of-bas",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "「バス（bas）」は「もう十分」「やめて」「それだけ」の意味の言葉。"
-            }
-          ]
-        },
-        {
-          "id": "delhi_lodhi_garden",
-          "nameEn": "Lodhi Gardens",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "Lodi Tomb",
-              "url": "https://delhitourism.gov.in/tourist_place/lodi_tomb.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "ロディ・ガーデンにサイイド朝とロディ朝の廟やモスクがある。"
-            },
-            {
-              "publisher": "HistoryHit",
-              "title": "Lodi Gardens",
-              "url": "https://www.historyhit.com/locations/lodi-gardens/",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "ロディ・ガーデンは1930年代に、それ以前からあった墓のまわりに造られた公園。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Laughter yoga",
-              "url": "https://en.wikipedia.org/wiki/Laughter_yoga",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "笑いヨガは、理由なく笑う運動として1995年にムンバイの公園で始まった。"
-            },
-            {
-              "publisher": "Active.com",
-              "title": "20 Laughter Yoga Exercises",
-              "url": "https://www.active.com/health/articles/20-laughter-yoga-exercises",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "笑いヨガには、あいさつの笑い、電話の笑いなどの体操がある。"
-            },
-            {
-              "publisher": "Laughter Yoga International",
-              "title": "Ten Questions Answered on Laughter Yoga and Mental Health by Dr. Madan Kataria",
-              "url": "https://www.laughteryoga.org/newsroom/detail=ten-questions-answered-on-laughter-yoga-and-mental-health-by-dr-madan-kataria",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "笑いヨガは手を叩くことから始まり、「ホー、ホー、ハ、ハ、ハ」と声を合わせる。"
-            },
-            {
-              "publisher": "DNA India",
-              "title": "Meet Sarla Chaudhary, the voice behind 'yatrigan kripya dhyan de' announcement on railway stations",
-              "url": "https://dnaindia.com/india/report-meet-sarla-chaudhary-the-voice-behind-yatrigan-kripya-dhyan-de-announcement-on-railway-stations-3014997",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "インドの鉄道駅の案内放送は「ヤートリーガン、クリプヤー、ディヤーン、デーン（乗客の皆さま、ご注意ください）」で始まる。"
-            }
-          ]
-        },
-        {
-          "id": "delhi_agrasen_baoli",
-          "nameEn": "Agrasen ki Baoli",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "Agrasen ki Baoli",
-              "url": "https://www.delhitourism.gov.in/dt/explore_the_city/agrasen_ki_baoli.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "デリー観光局は階段井戸に103段の踏段があると案内。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Agrasen Ki Baoli",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "インド政府観光局のサイト（Incredible India）は、アグラセン・キ・バオリの階段を108段と案内している。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Agrasen Ki Baoli",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "底の黒い水が人を呼び寄せたという言い伝えがある。"
-            }
-          ]
-        },
-        {
-          "id": "delhi_lotus_temple",
-          "nameEn": "Lotus Temple",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "Lotus Temple",
-              "url": "https://delhitourism.gov.in/tourist_place/bahai_temple.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "バハイ礼拝堂は信仰を問わず祈り・瞑想のために訪ねられる。"
-            },
-            {
-              "publisher": "Culture and Heritage",
-              "title": "The Lotus Temple, New Delhi",
-              "url": "https://cultureandheritage.org/the-lotus-temple-new-delhi-indias-iconic-baha%CA%BCi-house-of-worship",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "ロータス寺院の花びらは27枚で、三枚ずつ組になって九つの面をつくる。どの宗教の人も入れ、決まった儀式・説教・楽器の演奏はなく、中では静かにする。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Lotus Temple",
-              "url": "https://incredibleindia.gov.in/en/delhi/delhi/lotus-temple",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "ロータス寺院のまわりを、九つの池が囲む。"
-            }
-          ]
-        },
-        {
-          "id": "delhi_bangla_sahib",
-          "nameEn": "Gurdwara Bangla Sahib",
-          "facts": [
-            {
-              "publisher": "Delhi Tourism",
-              "title": "Spiritual Delhi: Bangla Sahib",
-              "url": "https://delhitourism.gov.in/tourist_place/spritual_delhi.html",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "第8代シク教グルが1664年に滞在した屋敷が礼拝所の由来とされる。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Gurudwara Bangla Sahib",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "バングラー・サーヒブのランガル（無料の食堂）は、毎日何千人分の食事を出す。"
-            },
-            {
-              "publisher": "Incredible India",
-              "title": "Gurudwara Bangla Sahib",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "八代目のグルが、天然痘やコレラに苦しむ人を井戸の水で助けたと伝えられ、池の水には癒やす力があると信じられている。"
-            },
-            {
-              "publisher": "Travel2Next",
-              "title": "Langar Etiquette in India – 10 tips to visit like a local",
-              "url": "https://travel2next.com/langar-etiquette-in-india-10-tips/",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "ランガルでは頭を覆い、床に並んで座り、ローティーは両手を椀の形にして受け取る。残さずに食べる。"
-            },
-            {
-              "publisher": "Sikh Missionary Society (UK)",
-              "title": "Gurdwara, The Sikh House of Worship - Discipline and Procedures (Dr. Kulwant Singh Khokhar)",
-              "url": "https://www.sikhmissionarysociety.org/sms/smspublications/Gurdwara%20-%20Discipline%20and%20Procedures.pdf",
-              "checkedAt": "2026-11-15",
-              "claimType": "documented_fact",
-              "claimJa": "ランガルの広間の作法として、残さずに食べられる分だけもらい、食べ残しを出さないようにと書いている。（皿を床に置いたまま持ち上げないという作法は、この本にも政府観光局の案内にも見つからず、皿を差し出して受け取ると書く案内もあったので、脚本では言わない。2026-11-15）"
-            }
-          ]
         }
       ]
     },

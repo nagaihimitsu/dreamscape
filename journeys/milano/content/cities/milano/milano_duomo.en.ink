@@ -285,12 +285,6 @@ Take one. Some days, a spare is what someone really needs.
 The new string rang out. Today again, not one of the listeners on the spires went home.
 -> END
 
-::: destination milano_duomo_square_walk
-name: A walk in Piazza del Duomo
-description: Look up at the cathedral's spires and walk around the square.
-background: milano_walk_landmark
-:::
-
 ::: memory sound_memory_walk_01
 title: A Photo to Find Me In
 description: She crossed the square and stepped into the photo on her own.

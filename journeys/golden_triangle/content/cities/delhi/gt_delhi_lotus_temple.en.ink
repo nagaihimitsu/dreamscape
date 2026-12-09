@@ -6,12 +6,6 @@ INCLUDE modules.ink
 // gt_<都市>_hotel_hub_dates.ink。2026-11-16 のユーザー判断：「まだいたい」と書いたことは、この場面の中では分からないように）。
 // 「読めなかった」と答えると、彼女は「いつか声で言う」と約束し、告白の夜にその約束どおり言い直す。
 
-::: destination delhi_lotus_temple
-name: Lotus Temple
-description: Completed in 1986 as a Baha'i house of worship. It is open to visitors of many faiths.
-background: gt_bg_delhi_lotus_temple
-:::
-
 ::: memory gt_delhi_date_lotus_temple_memory
 title: Guessing the Letters on Your Back
 description: In the quiet of white petals, five letters written on your back. Were there two dots or not?

@@ -438,9 +438,6 @@
             "claimType": "documented_fact",
             "claimJa": "It is described as an ideal place to look at the Taj and take photos, especially at dusk."
           }
-        ],
-        "destinationIds": [
-          "agra_mehtab_bagh"
         ]
       },
       {
@@ -613,9 +610,6 @@
             "claimType": "documented_fact",
             "claimJa": "It has a pyramid-shaped tomb of five levels in sandstone and marble, and a richly decorated great gate (written Buland Darwaza on the page)."
           }
-        ],
-        "destinationIds": [
-          "agra_akbar_tomb"
         ]
       },
       {
@@ -696,9 +690,6 @@
             "claimType": "interpretation",
             "claimJa": "It has terraced paths, water channels and a pavilion with a view of the Yamuna. It is seen as the model for the charbagh tradition that reached its peak in the garden of the Taj Mahal."
           }
-        ],
-        "destinationIds": [
-          "agra_ram_bagh"
         ]
       },
       {
@@ -779,9 +770,6 @@
             "claimType": "documented_fact",
             "claimJa": "The only building in Agra covered all over with Persian-style glazed tiles (kashi, or chini)."
           }
-        ],
-        "destinationIds": [
-          "agra_chini_rauza"
         ]
       },
       {
@@ -862,9 +850,6 @@
             "claimType": "documented_fact",
             "claimJa": "A rebuilt Lodi-period baradari, with a carved sandstone outside and a quiet walled garden."
           }
-        ],
-        "destinationIds": [
-          "agra_mariam_tomb"
         ]
       },
       {
@@ -945,9 +930,6 @@
             "claimType": "legend",
             "claimJa": "The place where the ninth Guru, Tegh Bahadur, is said to have given himself up to Aurangzeb in 1665 (the district government page states it as history, but it is written here as \"is said,\" a Sikh tradition)."
           }
-        ],
-        "destinationIds": [
-          "agra_guru_ka_taal"
         ]
       },
       {
@@ -10597,207 +10579,6 @@
               "When I hear a story, I want to tell it right away."
             ]
           }
-        }
-      ]
-    },
-    "romance/date_destinations.json": {
-      "schemaVersion": 1,
-      "destinations": [
-        {
-          "id": "agra_mehtab_bagh",
-          "nameEn": "Mehtab Bagh",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Mehtab Bagh",
-              "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The garden faces the Taj straight across the Yamuna river."
-            }
-          ]
-        },
-        {
-          "id": "agra_akbar_tomb",
-          "nameEn": "Akbar’s Tomb, Sikandra",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Akbar Tomb",
-              "url": "https://agra.nic.in/tourist-place/akbars-tomb-sikandra/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "Akbar began building the tomb, and his son Jahangir completed it."
-            },
-            {
-              "publisher": "District Agra",
-              "title": "Akbar's Tomb",
-              "url": "https://agra.nic.in/tourist-place/akbars-tomb/",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "In the garden of Akbar's tomb, blackbuck graze on the grass."
-            },
-            {
-              "publisher": "Daily Times",
-              "title": "How Akbar came to love books despite never learning to read",
-              "url": "https://dailytimes.com.pk/377146/how-akbar-came-to-love-books-despite-never-learning-to-read/",
-              "checkedAt": "2026-11-16",
-              "claimType": "documented_fact",
-              "claimJa": "Akbar is said to have been unable to read, and had books read to him and collected manuscripts. According to an article, the Ain-i-Akbari says he had books read aloud every night (the original was not opened)."
-            },
-            {
-              "publisher": "The Tribune",
-              "title": "Treasures from the past (B.N. Goswamy, 2024)",
-              "url": "https://www.tribuneindia.com/news/uncategorized/treasures-from-the-past/",
-              "checkedAt": "2026-11-16",
-              "claimType": "documented_fact",
-              "claimJa": "Akbar could not read or write himself. The article quotes a sentence by Abu'l-Fazl saying that an experienced person brought a book every day and read it aloud, and Akbar listened from beginning to end (the article does not give the title of the source, and the original was not opened)."
-            },
-            {
-              "publisher": "The Tribune",
-              "title": "Doing business with smart simians",
-              "url": "https://www.tribuneindia.com/news/musings/doing-business-with-smart-simians-564927",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "The monkeys of Vrindavan are known for stealing glasses and trading them for fruit drinks."
-            },
-            {
-              "publisher": "The Better India",
-              "title": "This Indian Town Has Been Bottling the Scent of Rain for Thousands of Years",
-              "url": "https://thebetterindia.com/59606/scent-rain-mitti-attar-kannauj",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Mitti attar is a perfume oil that holds the smell of baked earth, the smell of rain."
-            }
-          ]
-        },
-        {
-          "id": "agra_ram_bagh",
-          "nameEn": "Ram Bagh",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Ram Bagh",
-              "url": "https://agra.nic.in/tourist-place/ram-bagh-bagh-i-gul-afshan/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "An early Mughal-style garden laid out by Babur around 1528."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Aram Bagh, Agra",
-              "url": "https://en.wikipedia.org/wiki/Aram_Bagh,_Agra",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Ram Bagh is said to be one of the oldest Mughal gardens, made by order of Babur."
-            },
-            {
-              "publisher": "Scroll.in",
-              "title": "Babur in India: An emperor who loved the monsoon breeze but wasn't impressed by the melons or grapes",
-              "url": "https://scroll.in/article/943126/babur-in-india-an-emperor-who-loved-the-monsoon-breezes-but-wasnt-impressed-by-the-melons-or-grap",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "In his memoirs, Babur wrote about things this country does not have (good horses, meat, grapes, melons, ice, bread, baths, schools, candles) and praised the rainy season. He was first buried in this garden and later moved to Kabul."
-            },
-            {
-              "publisher": "Luzac (Internet Archive)",
-              "title": "The Babur-nama in English (Memoirs of Babur)",
-              "url": "https://archive.org/details/baburnamainengli02babuuoft/page/645/mode/2up",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "Babur wrote in a letter that he cut a melon that came from Kabul and cried."
-            }
-          ]
-        },
-        {
-          "id": "agra_chini_rauza",
-          "nameEn": "Chini ka Rauza",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Chini ka Rauza",
-              "url": "https://agra.nic.in/tourist-place/chini-ka-rauza/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "The tomb of Afzal Khan, a scholar and poet and a trusted minister of Shah Jahan."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Chini Ka Rauza",
-              "url": "https://en.wikipedia.org/wiki/Chini_Ka_Rauza",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Chini ka Rauza is the tomb of Afzal Khan Shirazi, a scholar, poet, and prime minister of Shah Jahan, and it was covered with glazed tiles."
-            }
-          ]
-        },
-        {
-          "id": "agra_mariam_tomb",
-          "nameEn": "Tomb of Mariam-uz-Zamani",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Tomb of Mariam-uz-Zamani",
-              "url": "https://agra.nic.in/tourist-place/tomb-of-mariam-uz-zamani/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "Mariam-uz-Zamani is said to be the mother of Jahangir."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Tomb of Mariam-uz-Zamani",
-              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Mariam-uz-Zamani was the daughter of the king of Amber. She gave birth to Akbar's heir and received a title. In British times, her tomb was used as a government printing office."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Tomb of Mariam-uz-Zamani",
-              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
-              "checkedAt": "2026-11-08",
-              "claimType": "interpretation",
-              "claimJa": "The name \"Jodha Bai\" is thought to have become common in a later period."
-            },
-            {
-              "publisher": "Rekhta Dictionary",
-              "title": "Meaning of bahu",
-              "url": "https://www.rekhtadictionary.com/meaning-of-bahuu",
-              "checkedAt": "2026-11-09",
-              "claimType": "documented_fact",
-              "claimJa": "\"Bahu\" is a word for a son's wife (daughter-in-law) or a bride."
-            }
-          ]
-        },
-        {
-          "id": "agra_guru_ka_taal",
-          "nameEn": "Guru ka Taal Gurdwara",
-          "facts": [
-            {
-              "publisher": "Agra District Government",
-              "title": "Guru ka Taal",
-              "url": "https://agra.nic.in/tourist-place/guru-ka-taal-gurudwara/",
-              "checkedAt": "2026-11-03",
-              "claimType": "documented_fact",
-              "claimJa": "A 17th-century water tank and towers of carved sandstone remain in the grounds."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Guru Ka Tal",
-              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
-              "checkedAt": "2026-11-08",
-              "claimType": "documented_fact",
-              "claimJa": "Guru ka Taal is a rainwater reservoir built in 1610. Of the twelve towers, eight remain."
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Guru Ka Tal",
-              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
-              "checkedAt": "2026-11-08",
-              "claimType": "legend",
-              "claimJa": "It is said that the ninth Guru, Tegh Bahadur, gave himself up to be arrested here."
-            }
-          ]
         }
       ]
     },

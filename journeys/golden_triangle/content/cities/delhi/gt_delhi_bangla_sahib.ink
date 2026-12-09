@@ -4,12 +4,6 @@ INCLUDE modules.ink
 // バングラー・サーヒブのデート（噛み合いの選択は2回）。一回目は、主人公がミニゲーム「ローティーを伸ばす」で生地を伸ばし、伸びた形で話が進む（下の注）。
 // ハルバンス・シンは、アーグラのグル・カ・タールのデートで息子と一緒に再登場する。
 
-::: destination delhi_bangla_sahib
-name: グルドワーラ・バングラ・サーヒブ
-description: 第8代シク教グルが滞在した地と伝えられるシク教の礼拝所。
-background: gt_bg_delhi_bangla_sahib
-:::
-
 ::: memory gt_delhi_date_bangla_sahib_memory
 title: 世界地図のローティー
 description: 誰のお腹に入ったか分からない、地図の形のローティー。四十年走った人の、街道の話。

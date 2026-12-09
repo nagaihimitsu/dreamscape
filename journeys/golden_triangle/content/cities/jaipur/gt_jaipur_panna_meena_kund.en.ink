@@ -5,12 +5,6 @@ INCLUDE modules.ink
 // 旅で会った人たちの噂話をする。噂の中身は、遊んだデートや回の記録で変わる（全部は出さず、数件に絞る）。
 // 階段を下りられるかどうかは確かめられていないので、二人は井戸のふちに座るだけにする。
 
-::: destination jaipur_panna_meena_kund
-name: Panna Meena ka Kund
-description: A stepwell in Amber.
-background: gt_bg_jaipur_panna_meena_kund
-:::
-
 ::: memory gt_jaipur_date_panna_meena_kund_memory
 title: A Literal Well-Side Chat
 description: At the edge of a well you can't climb back from by the same steps, the trip's gossip. The last gossip was about the two of you.
