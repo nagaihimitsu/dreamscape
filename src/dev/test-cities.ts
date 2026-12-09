@@ -123,10 +123,8 @@ export function installTestCity(options: {
   const routes = [[hotel.id, hotel.id, 0], [hotel.id, place.id, 5], [place.id, hotel.id, 5], [place.id, place.id, 0]].map(([fromPlaceId, toPlaceId, minutes]) => ({
     ...clone(template.walkRoute), fromPlaceId: String(fromPlaceId), toPlaceId: String(toPlaceId), minutes: Number(minutes), cost: 0,
   }));
-  const event = (eventId: string, category: "main" | "date") => ({ ...clone(template.normal.event), id: eventId, cityId,
-    placeId: place.id, category, activityMinutes: 15 });
-  const events = [event(id("battle"), "main"), ...specials.map((item) => event(item.sceneId, "main")), event(id("final_battle"), "main"),
-    ...(date ? [event(date.id, "date")] : [])];
+  const event = (eventId: string) => ({ ...clone(template.normal.event), id: eventId, cityId, placeId: place.id, activityMinutes: 15 });
+  const events = [event(id("battle")), ...specials.map((item) => event(item.sceneId)), event(id("final_battle")), ...(date ? [event(date.id)] : [])];
   const city = { ...clone(template.city.city), id: cityId, nextCityId: options.nextCityId, nameJa: options.nameJa ?? "試験都市",
     landmarkIdsPlanned: place.landmarkIds };
   // Scenes of a test city start with its own place's background, not the template's story background.

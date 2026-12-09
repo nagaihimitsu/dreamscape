@@ -54,6 +54,7 @@
         "latitude": 6.876954,
         "longitude": 81.0614563,
         "backgroundId": "lk_bg_ella_nine_arch_bridge",
+        "photoAssetId": "lk_img_ella_nine_arch_bridge",
         "openingWindows": [
           {
             "start": 540,
@@ -120,6 +121,7 @@
         "latitude": 6.86505,
         "longitude": 81.0630167,
         "backgroundId": "lk_bg_ella_little_adams_peak",
+        "photoAssetId": "lk_img_ella_little_adams_peak",
         "openingWindows": [
           {
             "start": 540,
@@ -178,6 +180,7 @@
         "latitude": 6.8895645,
         "longitude": 81.0347674,
         "backgroundId": "lk_bg_ella_halpewatte",
+        "photoAssetId": "lk_img_ella_halpewatte",
         "openingWindows": [
           {
             "start": 540,
@@ -244,6 +247,7 @@
         "latitude": 6.8017914,
         "longitude": 80.8065843,
         "backgroundId": "lk_bg_ella_horton_plains",
+        "photoAssetId": "lk_img_ella_horton_plains",
         "openingWindows": [
           {
             "start": 540,
@@ -327,6 +331,7 @@
         "latitude": 6.876147,
         "longitude": 81.0474878,
         "backgroundId": "lk_bg_ella_station",
+        "photoAssetId": "lk_img_ella_station",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -379,6 +384,7 @@
         "latitude": 6.8408548,
         "longitude": 81.0545278,
         "backgroundId": "lk_bg_ella_ravana_falls",
+        "photoAssetId": "lk_img_ella_ravana_falls",
         "openingWindows": [
           {
             "start": 540,
@@ -437,6 +443,7 @@
         "latitude": 6.8550355,
         "longitude": 81.0523841,
         "backgroundId": "lk_bg_ella_rock",
+        "photoAssetId": "lk_img_ella_rock",
         "openingWindows": [
           {
             "start": 540,
@@ -487,6 +494,7 @@
         "latitude": 6.9029776,
         "longitude": 81.0629151,
         "backgroundId": "lk_bg_ella_demodara",
+        "photoAssetId": "lk_img_ella_demodara",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -539,6 +547,7 @@
         "latitude": 6.8562524,
         "longitude": 81.0222394,
         "backgroundId": "lk_bg_ella_dowa",
+        "photoAssetId": "lk_img_ella_dowa",
         "openingWindows": [
           {
             "start": 540,
@@ -597,6 +606,7 @@
         "latitude": 6.8643793,
         "longitude": 81.0485407,
         "backgroundId": "lk_bg_ella_ravana_cave",
+        "photoAssetId": "lk_img_ella_ravana_cave",
         "openingWindows": [
           {
             "start": 540,
@@ -6136,7 +6146,6 @@
         "id": "lk_ella_main_nine_arch_bridge",
         "cityId": "ella",
         "placeId": "ella_nine_arch_bridge",
-        "category": "main",
         "titleJa": "ナイン・アーチ・ブリッジを訪ねる",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -6146,7 +6155,6 @@
         "id": "lk_ella_main_little_adams_peak",
         "cityId": "ella",
         "placeId": "ella_little_adams_peak",
-        "category": "main",
         "titleJa": "リトル・アダムズ・ピークに登る",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -6156,7 +6164,6 @@
         "id": "lk_ella_main_halpewatte",
         "cityId": "ella",
         "placeId": "ella_halpewatte",
-        "category": "main",
         "titleJa": "ハルペワッテ紅茶工場を見学する",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -6166,7 +6173,6 @@
         "id": "lk_ella_main_horton_plains",
         "cityId": "ella",
         "placeId": "ella_horton_plains",
-        "category": "main",
         "titleJa": "ホートン・プレインズのワールズ・エンドを巡る",
         "activityMinutes": 240,
         "contentStatus": "pending_content",
@@ -6176,7 +6182,6 @@
         "id": "lk_ella_date_station",
         "cityId": "ella",
         "placeId": "ella_station",
-        "category": "date",
         "titleJa": "エラ駅のホームで列車を待つ",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -6186,7 +6191,6 @@
         "id": "lk_ella_date_ravana_falls",
         "cityId": "ella",
         "placeId": "ella_ravana_falls",
-        "category": "date",
         "titleJa": "ラーワナの滝を見上げる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -6196,7 +6200,6 @@
         "id": "lk_ella_date_rock",
         "cityId": "ella",
         "placeId": "ella_rock",
-        "category": "date",
         "titleJa": "エラ・ロックに上って谷を見下ろす",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -6206,7 +6209,6 @@
         "id": "lk_ella_date_demodara",
         "cityId": "ella",
         "placeId": "ella_demodara",
-        "category": "date",
         "titleJa": "デモダラ駅で線路の輪とトンネルを見る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -6216,7 +6218,6 @@
         "id": "lk_ella_date_dowa",
         "cityId": "ella",
         "placeId": "ella_dowa",
-        "category": "date",
         "titleJa": "ドーワ寺院で彫りかけの大仏を見る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -6226,7 +6227,6 @@
         "id": "lk_ella_date_ravana_cave",
         "cityId": "ella",
         "placeId": "ella_ravana_cave",
-        "category": "date",
         "titleJa": "石段を上ってラーワナの洞窟に入る",
         "activityMinutes": 60,
         "contentStatus": "pending_content",

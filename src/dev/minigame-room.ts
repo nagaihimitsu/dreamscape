@@ -1,5 +1,5 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { getCityContent, sceneConditions, scenes } from "../content";
+import { sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -7,7 +7,7 @@ import { applyPlayerAction, listPlayerActions, playerActionChange } from "../dom
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { cityStoryScenes } from "./debug-edits";
 import { createDebugState, debugCityState, debugSettingsToReach, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, landmarkOfMapScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
+import { cityDateSceneIds, isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, landmarkOfMapScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import type { Condition } from "../content/condition-schemas";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
@@ -29,8 +29,7 @@ const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
 };
 
 /**
- * How Debug opens a use's scene: its city and the Debug target of its scene (a date: a scene a date event of the map starts,
- * docs/17 stage 4b; a landmark's quiz scene (its guide and observation are in it; docs/17 stage 3b); the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
+ * How Debug opens a use's scene: its city and the Debug target of its scene (a date: a scene of the map's dates, cityDateSceneIds; a landmark's quiz scene (its guide and observation are in it; docs/17 stage 3b); the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
  * of the hotel's moment opens in 場面の確認 (scene=hotel, 2026-11-16) the first time only, while a use may be on a branch of a
  * later night (its own `seen`), so it is not linked.
  */
@@ -38,7 +37,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
   // A landmark's quiz scene (docs/17 stage 2c-2): Debug's クイズ opens it as its map event does (stage 3c-2).
   const quiz = !!entry && !!landmarkOfMapScene(entry.id);
-  const date = !!entry && getCityContent(sceneFirstCity(entry)).travel.events.some((event) => event.id === entry.id && event.category === "date");
+  const date = !!entry && cityDateSceneIds(sceneFirstCity(entry)).includes(entry.id);
   const scene = quiz ? "battle" : date ? "date" : DEBUG_SCENE[use.kind];
   if (!entry || !scene) return `${use.sceneId}（${use.kind}）はDebugの場面の確認から開けません`;
   if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;

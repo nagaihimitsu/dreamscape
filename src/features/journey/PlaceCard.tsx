@@ -1,5 +1,4 @@
 import { ignoreRepeat } from "../../components/press-keys";
-import { PLACE_MARK } from "./place-marks";
 import { forwardRef, useId, useImperativeHandle, useRef, useState} from "react";
 import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
@@ -13,7 +12,7 @@ import { compareRouteTime } from "../../domain/travel-routes";
 import { HeroineNote } from "../battle/HeroineNote";
 import { withNames } from "../romance/names";
 import {
-  blockedSleepWays, blockedWays, chooseSleepWay, chooseWay, chosenEvent, departureOf, eventKindJa, refusalReasonsJa, sleepRefusalReasonsJa, sleepWayKey,
+  blockedSleepWays, blockedWays, chooseSleepWay, chooseWay, chosenEvent, departureOf, refusalReasonsJa, sleepRefusalReasonsJa, sleepWayKey,
   sleepWayLabelJa, sleepWayShortJa, WAIT_BLOCKED_JA, waitKey, waitLabelJa, waitLineJa, type DeparturePlan, type PhotoCardEntry,
 } from "./photo-cards";
 import { placeHeroineLine } from "./place-heroine-line";
@@ -40,9 +39,9 @@ function CardName({ id, name, heading }: { id: string; name: string; heading: bo
 /**
  * The selected place's introduction card (B案): its name, the place's own description (`descriptionJa` of the travel
  * place: general tourist information, never an event's teaser; none, no line), the heroine's few words about it (her
- * small face and a bubble, from its `heroineLinesJa`; on the page only, none without a line), then for each of its events its tag
- * (「ストーリー」 or 「デート」), time and admission (with several events, each tag beside its
- * title, which chooses the event a departure takes), the chosen event's ways with their time and fare; the return
+ * small face and a bubble, from its `heroineLinesJa`; on the page only, none without a line), then for each of its events its
+ * time and admission (with several events, each beside its scene's title, which chooses the event a departure takes; no
+ * story or date tag: docs/17 stage 5), the chosen event's ways with their time and fare; the return
  * reserve, and the small map of the current place and this one. The event and the way chosen here (`plan`) are what a
  * swipe up on the place's photo card takes; its 「行く」 takes them too (`quietGo`: in the row, where the swipe departs, for
  * screen readers and keys only), through the shared selection's pressRoute (its arming waits out a double tap), and
@@ -74,7 +73,6 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
   const isCurrent = place.id === game.travel.currentPlaceId;
   const selected = api.isSelected({ kind: "place", placeId: place.id });
   const name = placeDisplayName(game, place);
-  const dateOnly = entry.events.every((choice) => choice.event.category === "date");
   const reserve = game.travel.returnReserve;
   const several = entry.events.length > 1;
   const chosen = chosenEvent(entry, plan.eventId).event.id;
@@ -92,7 +90,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
     {several ? <div className="place-card-event-list" role="group" aria-label={t("することを選ぶ")}>{events}</div> : events}
     {reserve > 0 && <p className="place-card-note">{t("帰路用に{cost}を確保（所持金に含む）", { cost: formatMoneyForCity(cityId, reserve) })}</p>}
     {map && <div className="place-card-map">
-      <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? PLACE_MARK.date : PLACE_MARK.main} visited={visitedPlaceIds(game)}
+      <PlaceInsetMap here={here} there={place} name={name} visited={visitedPlaceIds(game)}
         onView={() => pill.current?.place()} />
       {/* The direction as a small pill over the map's corner (2026-11-20 user decision: the header already names the current place). */}
       {here && <DirectionPill ref={pill} here={here} place={place} isCurrent={isCurrent} />}
@@ -156,8 +154,8 @@ type WayContext = {
 };
 
 /**
- * One event at the place: its tag (with several events, on the button that chooses it, before its title; else at the
- * start of its time and admission line), and its ways (with several events, the chosen one's only).
+ * One event at the place: with several events, the button that chooses it (its scene's title), then its time and admission
+ * line and its ways (with several events, the chosen one's only).
  */
 function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
   game: GameState;
@@ -170,7 +168,6 @@ function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
 }) {
   const { event } = choice;
   const definition = getTravelEventDefinition(game, event.id) ?? event;
-  const tag = <span className={`place-card-tag${event.category === "date" ? " is-date" : ""}`}>{eventKindJa(event.category)}</span>;
   const meta = [
     t("{minutes}分", { minutes: definition.activityMinutes }),
     definition.admissionCost ? t("入場料 {cost}", { cost: formatMoneyForCity(game.currentCityId, definition.admissionCost) }) : null,
@@ -178,9 +175,9 @@ function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
   return <div className="place-card-event" data-testid={`place-event-${event.id}`} data-chosen={several && chosen ? "true" : undefined}>
     {several && <button type="button" className="place-card-event-choice" data-testid={`event-choice-${event.id}`} aria-pressed={chosen}
       onKeyDown={ignoreRepeat} onClick={onChoose}>
-      <span className="place-card-event-mark" aria-hidden="true">{chosen ? "●" : "○"}</span>{tag}<span>{withNames(event.titleJa, game)}</span>
+      <span className="place-card-event-mark" aria-hidden="true">{chosen ? "●" : "○"}</span><span>{withNames(event.titleJa, game)}</span>
     </button>}
-    <p className="place-card-event-meta">{!several && tag}{meta}</p>
+    <p className="place-card-event-meta">{meta}</p>
     {(!several || chosen) && <WayPicker cityId={game.currentCityId} placeId={placeId} eventId={event.id} routes={choice.routes} {...way} />}
   </div>;
 }
@@ -264,8 +261,7 @@ function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
 
 /**
  * The expanded map's bar for a place (2026-11-14, the UI audit: pinned at the dialog's foot, so it never sits below the
- * fold after a marker press): the name, the chosen event's tag and chosen way with its time and fare (else why it cannot
- * go now), and 「行く」 (「ここで始める」 at the current place). It takes what the card above chose (`plan`, as the photo
+ * fold after a marker press): the name, the chosen way with its time and fare (else why it cannot go now), and 「行く」 (「ここで始める」 at the current place). It takes what the card above chose (`plan`, as the photo
  * card's swipe does) through the shared selection's pressRoute, only while the place is the selection.
  */
 export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry: PhotoCardEntry; api: TravelSelectionApi; plan: DeparturePlan }) {
@@ -281,9 +277,7 @@ export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry:
   return <div className="map-go-bar" data-armed={selected && api.armed ? "true" : undefined}>
     <p className="map-go-bar-text">
       <span className="map-go-bar-name">{placeDisplayName(game, place)}</span>
-      <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>
-        <span className={`place-card-tag${event.event.category === "date" ? " is-date" : ""}`}>{eventKindJa(event.event.category)}</span>{detail}
-      </span>
+      <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>
     </p>
     <button type="button" className="primary map-go-bar-go" data-testid={`travel-go-${event.event.id}`} data-mode={route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
@@ -434,7 +428,7 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
 
 /** The tour's card: what a tour is, then today's tours line (a booked tour with its cancel, 「ツアーを見る」 and its sheet). */
 /**
- * A locked date's card under the row (2026-11-13, `# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
+ * A locked scene's card under the row (2026-11-13, `# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
  * place, no title, no reason): it cannot be chosen to go, and nothing on it is pressable.
  */
 export function LockedCard({ hintJa, heading = true }: { hintJa: string; heading?: boolean }) {

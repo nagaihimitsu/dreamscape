@@ -9,8 +9,7 @@ import { FitText } from "../../components/FitText";
 import { Icon } from "../../components/icons";
 import type { GameState } from "../../domain/game";
 import {
-  cardKinds, cardScales, lockedCardJa, nearestIndex, photoCardLabel, stepIndex, takesSwipe, type CardArrangement, type CardKinds,
-  type PhotoCardEntry, type RowCard,
+  cardScales, lockedCardJa, nearestIndex, photoCardLabel, stepIndex, takesSwipe, type CardArrangement, type PhotoCardEntry, type RowCard,
 } from "./photo-cards";
 import { placeDisplayName } from "./travel-labels";
 import { centreOf, INSTANT, rowItems, useCardGestures, type CardSwipe } from "./useCardGestures";
@@ -197,7 +196,7 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
         const isChosen = rowCard.id === chosenId;
         const locked = rowCard.kind === "locked";
         const marks = [face.top, face.bottom, face.available ? null : t("今は行けない")].filter((mark): mark is string => !!mark);
-        const classes = ["photo-card", face.kinds === "none" ? null : `is-${face.kinds}`, face.available ? null : "is-unavailable", locked ? "is-locked" : null];
+        const classes = ["photo-card", face.available ? null : "is-unavailable", locked ? "is-locked" : null];
         return <li key={rowCard.id} data-card-id={rowCard.id} data-testid={face.testId} data-selected={isChosen ? "true" : undefined}
           data-joining={joining.includes(rowCard.id) ? "true" : undefined}>
           <button type="button" className={classes.filter((name) => name).join(" ")} tabIndex={rowCard.id === tabStop ? 0 : -1}
@@ -225,9 +224,6 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
             }}>
             <span className="photo-card-photo">
               {face.photo}
-              {face.kinds !== "none" && <span className={`photo-card-kind is-${face.kinds}`} aria-hidden="true">
-                {face.kinds !== "date" && <Icon name="book" />}{face.kinds !== "story" && <Icon name="heart" />}
-              </span>}
               {face.top && <span className="photo-card-chip is-top" aria-hidden="true">{face.top}</span>}
               {face.bottom && <span className="photo-card-chip is-bottom" aria-hidden="true">{face.bottom}</span>}
             </span>
@@ -274,8 +270,8 @@ function CardSheet({ cardId, children }: { cardId: string; children: ReactNode }
 }
 
 /**
- * What a card shows: its name, its photo or plain tile, its marks over the photo (top and bottom), what the place holds
- * (a book for the story, a heart for a date, at the photo's corner; 2026-11-25), whether a swipe up takes it (takesSwipe: a place's departing, or at the current place starting there;
+ * What a card shows: its name, its photo or plain tile, its marks over the photo (top and bottom; no mark of a story or a
+ * date: docs/17 stage 5), whether a swipe up takes it (takesSwipe: a place's departing, or at the current place starting there;
  * 「待機」's waiting; 「ホテル」's resting; shown by the swipe cue's motion, no words) and its testid.
  */
 function cardFace(game: GameState, card: RowCard, recommendedId: string | null | undefined, nearestId?: string | null): {
@@ -285,34 +281,32 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
   top: string | null;
   bottom: string | null;
   photo: ReactNode;
-  kinds: CardKinds;
   swipeable: boolean;
 } {
-  const kinds = cardKinds(card);
   const swipeable = takesSwipe(card);
   // 「待機」's, the tour's and the shop's own photos when the city registers them (2026-11-25), else their marks on the plain tile.
   const photos = getCardPhotos(game.currentCityId);
   if (card.kind === "wait")
-    return { testId: "travel-wait", name: t("待機"), available: true, top: null, bottom: null, kinds, swipeable,
+    return { testId: "travel-wait", name: t("待機"), available: true, top: null, bottom: null, swipeable,
       photo: photos.wait ? <CardPhoto asset={photos.wait} /> : <PlainTile><Icon name="hourglass" /></PlainTile> };
   if (card.kind === "stay") {
     // The inn's own photo (a travel place's photoAssetId) when it has one, else the bed on its background colour.
     const hotelPhoto = getPlacePhoto(game.currentCityId, game.travel.hotelPlaceId);
-    return { testId: "travel-stay", name: t("ホテル"), available: true, top: null, bottom: null, kinds, swipeable,
+    return { testId: "travel-stay", name: t("ホテル"), available: true, top: null, bottom: null, swipeable,
       photo: hotelPhoto
         ? <CardPhoto asset={hotelPhoto} />
         : <PlainTile><Icon name="bed" /></PlainTile> };
   }
   // The city's shop (2026-11-20): its name over an awning, at the right end of the row.
   if (card.kind === "shop")
-    return { testId: "travel-shop", name: card.nameJa, available: true, top: null, bottom: null, kinds, swipeable,
+    return { testId: "travel-shop", name: card.nameJa, available: true, top: null, bottom: null, swipeable,
       photo: photos.shop ? <CardPhoto asset={photos.shop} /> : <PlainTile><Icon name="shop" /></PlainTile> };
   if (card.kind === "tour")
-    return { testId: "travel-tour", name: t("ツアー"), available: true, top: game.tour?.status === "booked" ? t("予約済み") : null, bottom: null, kinds, swipeable,
+    return { testId: "travel-tour", name: t("ツアー"), available: true, top: game.tour?.status === "booked" ? t("予約済み") : null, bottom: null, swipeable,
       photo: photos.tour ? <CardPhoto asset={photos.tour} /> : <PlainTile><Icon name="ticket" /></PlainTile> };
   // A scene not open yet (2026-11-13, # hint:): a grey silhouette with a lock, its name the writer's hint (nothing else).
   if (card.kind === "locked")
-    return { testId: `travel-locked-${card.sceneId}`, name: card.hintJa, available: false, top: null, bottom: null, kinds, swipeable,
+    return { testId: `travel-locked-${card.sceneId}`, name: card.hintJa, available: false, top: null, bottom: null, swipeable,
       photo: <span className="photo-card-plain photo-card-silhouette"><Icon name="lock" /></span> };
   const { entry } = card;
   const placeId = entry.place.id;
@@ -324,7 +318,6 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
     top: here ? t("現在地") : placeId === recommendedId ? t("おすすめ") : placeId === nearestId ? t("最寄り") : null,
     bottom: placeVisited(game, placeId) ? t("訪問済み") : null,
     photo: <PlacePhoto game={game} entry={entry} />,
-    kinds,
     swipeable,
   };
 }
@@ -350,13 +343,10 @@ function PlainTile({ children }: { children: ReactNode }) {
 }
 
 /**
- * A place's photo: the reduced `card` copy of its registered photo (its credit is in ≡メニュー's 「画面の出典」), or, for a
- * place without one, today's plain tile in its background colour with the mark of what is there (♡ dates only, else ◇).
+ * A place's photo: the reduced `card` copy of its registered photo (its `photoAssetId`; its credit is in ≡メニュー's
+ * 「画面の出典」), or, for a place without one, the plain tile with the place's mark (PLACE_MARK).
  */
 function PlacePhoto({ game, entry }: { game: GameState; entry: PhotoCardEntry }) {
-  const place = entry.place.events[0].place;
-  const photo = getPlacePhoto(game.currentCityId, place.id);
-  if (photo) return <CardPhoto asset={photo} />;
-  const date = entry.events.every((choice) => choice.event.category === "date");
-  return <PlainTile>{date ? PLACE_MARK.date : PLACE_MARK.main}</PlainTile>;
+  const photo = getPlacePhoto(game.currentCityId, entry.place.events[0].place.id);
+  return photo ? <CardPhoto asset={photo} /> : <PlainTile>{PLACE_MARK}</PlainTile>;
 }

@@ -9,7 +9,7 @@ export function validateTravelContent(
   /** The city's observations (`::: observation`): a place lists its own (`landmarkIds`; its picture and name). */
   landmarks: readonly { id: string }[],
   backgrounds: Record<string, unknown>,
-  options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[];
+  options: { allowPendingContent?: boolean; rentalModeIds?: readonly string[];
     /** The city's scenes without `# at:` (docs/17 stage 2b): a map event of one's ID starts it. */
     sceneIds?: readonly string[] } = {},
 ): void {
@@ -52,19 +52,12 @@ export function validateTravelContent(
     }
   }
   for (const event of travel.events) {
-    const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
     if (event.contentStatus === "pending_content" && !options.allowPendingContent)
       throw new Error(`Pending travel event in playable city: ${event.id}`);
-    if (event.contentStatus === "pending_content" && !options.sceneIds?.includes(event.id)) {
-      if (event.category === "main") {
-        if (!options.plannedLandmarkIds?.includes(place.id))
-          throw new Error(`Invalid pending main travel event: ${event.id}`);
-      // A planned date only holds its place on the map (docs/17 stage 4c: its notes are in the journey's authoring/date_destinations.md).
-      } else if (event.category !== "date") throw new Error(`Invalid pending travel event: ${event.id}`);
-      continue;
-    }
-    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5); its place is
-    // authored in the travel data.
+    // A planned event only holds its place on the map (docs/17 stage 5: a planned landmark's place holds a main tourism, any other
+    // a date, whose notes are in the journey's authoring/date_destinations.md).
+    if (event.contentStatus === "pending_content" && !options.sceneIds?.includes(event.id)) continue;
+    // A scene the map starts (docs/17 stage 2b); its place is authored in the travel data.
     if (!options.sceneIds?.includes(event.id)) throw new Error(`Travel event without its scene (a # scene knot of its ID with no # at:): ${event.id}`);
   }
 }

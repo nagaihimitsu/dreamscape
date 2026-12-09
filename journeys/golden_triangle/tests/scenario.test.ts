@@ -12,12 +12,12 @@ import { activeSceneEntry } from "../../../src/domain/scene";
 import { answerSceneQuiz } from "../../../src/domain/scene-quiz";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
-import { cityEpilogueId, cityFinaleSceneId, correctAnswer, landmarkSceneId, playFinale, sceneCallStep, startMapScene, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { cityDateSceneIds, cityEpilogueId, cityFinaleSceneId, correctAnswer, landmarkSceneId, playFinale, sceneCallStep, startMapScene, wrongAnswer } from "../../../src/dev/scenario-builders";
 import { dateOffered, playDate, startDate } from "../../../tests/fixtures/date-scene";
 
 type Save = (state: GameState) => GameState;
 /** A city's dates: its map scenes whose map event is a date (docs/17 stage 4b). */
-const dateIdsOf = (cityId: string) => getCityContent(cityId).travel.events.filter((event) => event.category === "date").map((event) => event.id);
+const dateIdsOf = cityDateSceneIds;
 /** The ordinary dates among them: the ones counted as dates (`# on_done: count dates`; no confession, answer or reassurance). */
 const countedDateIdsOf = (cityId: string) =>
   dateIdsOf(cityId).filter((id) => scenes.some((scene) => scene.id === id && scene.done.counts?.includes("dates")));

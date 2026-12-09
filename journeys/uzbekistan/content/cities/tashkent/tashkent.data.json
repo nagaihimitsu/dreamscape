@@ -26,6 +26,7 @@
         "latitude": 41.33731,
         "longitude": 69.24008,
         "backgroundId": "uz_bg_tashkent_khast_imam",
+        "photoAssetId": "uz_img_tashkent_khast_imam",
         "openingWindows": [
           {
             "start": 540,
@@ -67,6 +68,7 @@
         "latitude": 41.32617,
         "longitude": 69.23653,
         "backgroundId": "uz_bg_tashkent_chorsu_bazaar",
+        "photoAssetId": "uz_img_tashkent_chorsu_bazaar",
         "openingWindows": [
           {
             "start": 540,
@@ -108,6 +110,7 @@
         "latitude": 41.32333,
         "longitude": 69.23611,
         "backgroundId": "uz_bg_tashkent_kukeldash",
+        "photoAssetId": "uz_img_tashkent_kukeldash",
         "openingWindows": [
           {
             "start": 540,
@@ -149,6 +152,7 @@
         "latitude": 41.31139,
         "longitude": 69.27972,
         "backgroundId": "uz_bg_tashkent_amir_temur_square",
+        "photoAssetId": "uz_img_tashkent_amir_temur_square",
         "openingWindows": [
           {
             "start": 540,
@@ -190,6 +194,7 @@
         "latitude": 41.3352,
         "longitude": 69.2741,
         "backgroundId": "uz_bg_tashkent_anhor_canal",
+        "photoAssetId": "uz_img_tashkent_anhor_canal",
         "openingWindows": [
           {
             "start": 540,
@@ -231,6 +236,7 @@
         "latitude": 41.33843,
         "longitude": 69.28192,
         "backgroundId": "uz_bg_tashkent_japanese_garden",
+        "photoAssetId": "uz_img_tashkent_japanese_garden",
         "openingWindows": [
           {
             "start": 600,
@@ -280,6 +286,7 @@
         "latitude": 41.30922,
         "longitude": 69.27152,
         "backgroundId": "uz_bg_tashkent_navoi_theatre",
+        "photoAssetId": "uz_img_tashkent_navoi_theatre",
         "openingWindows": [
           {
             "start": 540,
@@ -321,6 +328,7 @@
         "latitude": 41.3164,
         "longitude": 69.2668,
         "backgroundId": "uz_bg_tashkent_independence_square",
+        "photoAssetId": "uz_img_tashkent_independence_square",
         "openingWindows": [
           {
             "start": 540,
@@ -362,6 +370,7 @@
         "latitude": 41.30672,
         "longitude": 69.24027,
         "backgroundId": "uz_bg_tashkent_abulkasym",
+        "photoAssetId": "uz_img_tashkent_abulkasym",
         "openingWindows": [
           {
             "start": 540,
@@ -403,6 +412,7 @@
         "latitude": 41.30148,
         "longitude": 69.24124,
         "backgroundId": "uz_bg_tashkent_navoi_park",
+        "photoAssetId": "uz_img_tashkent_navoi_park",
         "openingWindows": [
           {
             "start": 540,
@@ -12455,7 +12465,6 @@
         "id": "uz_tashkent_main_khast_imam",
         "cityId": "tashkent",
         "placeId": "tashkent_khast_imam",
-        "category": "main",
         "titleJa": "ハスト・イマーム複合体",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -12465,7 +12474,6 @@
         "id": "uz_tashkent_main_chorsu_bazaar",
         "cityId": "tashkent",
         "placeId": "tashkent_chorsu_bazaar",
-        "category": "main",
         "titleJa": "チョルスー・バザール",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -12475,7 +12483,6 @@
         "id": "uz_tashkent_main_kukeldash",
         "cityId": "tashkent",
         "placeId": "tashkent_kukeldash",
-        "category": "main",
         "titleJa": "クカルダシュ・マドラサ",
         "contentStatus": "pending_content",
         "activityMinutes": 50,
@@ -12485,7 +12492,6 @@
         "id": "uz_tashkent_main_amir_temur_square",
         "cityId": "tashkent",
         "placeId": "tashkent_amir_temur_square",
-        "category": "main",
         "titleJa": "アミール・ティムール広場",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -12495,7 +12501,6 @@
         "id": "uz_tashkent_date_anhor_canal",
         "cityId": "tashkent",
         "placeId": "tashkent_anhor_canal",
-        "category": "date",
         "titleJa": "ミノール周辺のアンホール運河",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -12505,7 +12510,6 @@
         "id": "uz_tashkent_date_japanese_garden",
         "cityId": "tashkent",
         "placeId": "tashkent_japanese_garden",
-        "category": "date",
         "titleJa": "日本庭園",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -12515,7 +12519,6 @@
         "id": "uz_tashkent_date_navoi_theatre",
         "cityId": "tashkent",
         "placeId": "tashkent_navoi_theatre",
-        "category": "date",
         "titleJa": "ナヴォイ劇場（外観）",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -12525,7 +12528,6 @@
         "id": "uz_tashkent_date_independence_square",
         "cityId": "tashkent",
         "placeId": "tashkent_independence_square",
-        "category": "date",
         "titleJa": "独立広場の庭園",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -12535,7 +12537,6 @@
         "id": "uz_tashkent_date_abulkasym",
         "cityId": "tashkent",
         "placeId": "tashkent_abulkasym",
-        "category": "date",
         "titleJa": "アブルカシム・マドラサ",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -12545,7 +12546,6 @@
         "id": "uz_tashkent_date_navoi_park",
         "cityId": "tashkent",
         "placeId": "tashkent_navoi_park",
-        "category": "date",
         "titleJa": "アリシェル・ナヴォイ公園",
         "contentStatus": "pending_content",
         "activityMinutes": 60,

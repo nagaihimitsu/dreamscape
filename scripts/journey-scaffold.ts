@@ -54,12 +54,14 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
     return { cityId: travel.cityId,
       // IDs come from the registered main-event namespace, excluding a later
       // finale or special quiz scene (B, C) even when it shares an attraction.
-      main: travel.events.filter((event) => event.category === "main" && event.id.startsWith(`${head}_main_`) &&
+      main: travel.events.filter((event) => event.id.startsWith(`${head}_main_`) &&
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
         eventId: event.id, landmarkId: event.placeId, sceneId: event.id,
       })),
-      // The dates: a scene of each date event's ID the author writes in its place's file.
-      dates: travel.events.filter((event) => event.category === "date").map((event) => ({ eventId: event.id, placeId: event.placeId, sceneId: event.id })),
+      // The dates: a scene of each other map event's ID away from the planned landmarks (a map event has no kind of its own;
+      // docs/17 stage 5), which the author writes in its place's file.
+      dates: travel.events.filter((event) => event.id !== finale.eventId && !input.plannedLandmarks[travel.cityId]?.includes(event.placeId))
+        .map((event) => ({ eventId: event.id, placeId: event.placeId, sceneId: event.id })),
       finale: { ...finale, sceneStoryId: finalePlaceId ? finale.sceneId : null,
         epilogueSceneId: `${head}_epilogue` },
     };
@@ -117,7 +119,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
     if (costs.size !== 1) throw new Error(`journey:scaffold: 地点 ${place.id} の出来事の入場料（admissionCost）がそろっていません。`);
     const admissionCost = [...costs][0];
     finaleEvents.push(travelEventSchema.parse({ id: plan.finale.eventId, cityId: plan.cityId, placeId: place.id,
-      category: "main", titleJa: script.titleJa, activityMinutes: script.activityMinutes,
+      titleJa: script.titleJa, activityMinutes: script.activityMinutes,
       ...(admissionCost ? { admissionCost } : {}), contentStatus: "pending_content" }));
   }
   return { landmarks, clues, finaleEvents };
@@ -153,8 +155,8 @@ export function loadJourneyScaffold(root: string, journeyId: string, sources = l
   const { assets } = parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json");
   const { backgrounds } = parseCatalog(sources, presentationSchema, "romance/presentation.json");
   const imageAssetIds: Record<string, string> = {};
-  // The planned landmarks a main map event visits (one without a map event, such as one keeping a scene's reasoning clues, has no place of its own here).
-  for (const city of cities) for (const landmarkId of plannedLandmarks[city.cityId].filter((id) => city.events.some((event) => event.category === "main" && event.placeId === id))) {
+  // The planned landmarks a map event visits (one without a map event, such as one keeping a scene's reasoning clues, has no place of its own here).
+  for (const city of cities) for (const landmarkId of plannedLandmarks[city.cityId].filter((id) => city.events.some((event) => event.placeId === id))) {
     const place = city.places.find((entry) => entry.id === landmarkId);
     const assetId = place && backgrounds[place.backgroundId]?.imageAssetId;
     const asset = assets.find((entry) => entry.id === assetId);

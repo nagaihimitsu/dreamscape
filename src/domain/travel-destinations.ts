@@ -3,7 +3,7 @@ import { getCityContent } from "../content";
 import type { TravelEvent, TravelPlace, TravelRoute } from "../content/travel-schemas";
 import type { GameState } from "./game";
 import { NIGHT_START, groupDestinationEvents, selectNearbyDestinations, type DestinationPlace } from "./travel";
-import { getTravelEventAvailability, getTravelSleepOptions, isTravelEventVisible, isUnclearedMainTravelEvent, travelWaitEnd, waitForTravel } from "./travel-game";
+import { getTravelEventAvailability, getTravelSleepOptions, isTravelEventVisible, isUnplayedTravelEvent, travelWaitEnd, waitForTravel } from "./travel-game";
 import { isTransportModeUsable } from "./transport";
 
 export type TravelDestinationEvent = TravelEvent & {
@@ -18,7 +18,7 @@ export type TravelDestinationEvent = TravelEvent & {
   describedRoutes: TravelRoute[];
   available: boolean;
   unavailableReason?: string;
-  unclearedMain: boolean;
+  unplayed: boolean;
 };
 export type TravelDestinationPlace = DestinationPlace<TravelDestinationEvent>;
 
@@ -39,11 +39,11 @@ export function getTravelDestinations(state: GameState) {
     const availability = describedRoutes.map((route) => getTravelEventAvailability(state, event.id, route.mode));
     return [{ ...event, walkMinutes: walk?.minutes ?? null, place, routes, describedRoutes,
       available: availability.some((result) => result.available), unavailableReason: availability[0]?.reason,
-      unclearedMain: isUnclearedMainTravelEvent(state, event.id) }];
+      unplayed: isUnplayedTravelEvent(state, event.id) }];
   });
   const places = groupDestinationEvents(candidates);
   const selected = selectNearbyDestinations(places);
-  return { current, candidates, places, ...selected, nearestId: nearestDestinationId(selected.nearby, current?.id, selected.recommendedMainId) };
+  return { current, candidates, places, ...selected, nearestId: nearestDestinationId(selected.nearby, current?.id, selected.recommendedId) };
 }
 
 /** The 「最寄り」 place: the nearest by walking time among the open ones, not the current place nor the 「おすすめ」 one. */

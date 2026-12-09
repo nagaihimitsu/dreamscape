@@ -1,7 +1,7 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
 import { dateOffered, startDate } from "../../tests/fixtures/date-scene";
-import { landmarkSceneId, playLandmarkScene } from "../dev/scenario-builders";
+import { cityDateSceneIds, landmarkSceneId, playLandmarkScene } from "../dev/scenario-builders";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
 import { balance, getCityContent } from "../content";
 import { defaultJourneyId } from "../content/journeys";
@@ -18,7 +18,7 @@ import { advanceScene, chooseScene, continueAfterScene, finishScene } from "./sc
 import { isTravelEventVisible } from "./travel-game";
 
 // The first date of the reference journey (Milan): the first date event of its map (a scene the map starts; docs/17 stage 4b).
-const dateEvent = getCityContent("milano").travel.events.find((event) => event.category === "date")!;
+const dateEvent = getCityContent("milano").travel.events.find((event) => cityDateSceneIds("milano").includes(event.id))!;
 const dateId = dateEvent.id;
 function freshDate() {
   return startDate(seedCurrentFreeTime(createGame()), dateId, stableRolls());

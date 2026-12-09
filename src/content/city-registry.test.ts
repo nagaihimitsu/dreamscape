@@ -3,6 +3,7 @@ import path from "node:path";
 import { expect, it } from "vitest";
 import { getCities, getCityContent } from ".";
 import { createGame } from "../domain/game";
+import { cityDateSceneIds } from "../dev/scenario-builders";
 import { departToNextCity, getNextCity } from "../domain/city-travel";
 
 it("registers authored cities without making prototypes playable", () => {
@@ -55,8 +56,8 @@ it("registers India's authored events while keeping estimated route costs explic
       expect(event.admissionCost ?? 0).toBeGreaterThanOrEqual(0);
       // A finale's map event is its scene's ID (docs/17 stage 3c-1).
       if (event.id.endsWith("_finale_battle")) finales++;
-      else if (event.category === "main") main++;
-      else dates++;
+      else if (cityDateSceneIds(id).includes(event.id)) dates++;
+      else main++;
     }
     for (const route of travel.routes.filter((item) => item.fromPlaceId !== item.toPlaceId)) {
       expect(route.estimation).toBe("game_model");

@@ -1,14 +1,13 @@
 // B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」), its rules as pure functions: the row of cards (「待機」, each place
 // with all its events, then the tour and 「ホテル」) and the card chosen first, the selection each card stands for,
-// the event and way a swipe up takes (and 「待機」's wait, 「ホテル」's way home), the fill and the tag that say what a
-// place holds, how a card is read out, how the arrow keys and a flick move the choice, how big each card of the row is,
+// the event and way a swipe up takes (and 「待機」's wait, 「ホテル」's way home), how a card is read out, how the arrow keys and a flick move the choice, how big each card of the row is,
 // where a drag of the screen starts and which way it goes, when a swipe up departs, and when the cards stand in a
 // vertical list. The game's rules stay where they are: these only arrange what getTravelDestinations,
 // destinationChoicesOf, getTravelWaitOptions and getTravelSleepChoices say.
 import { TOUCH } from "../../components/touch";
 import { DAY_END, NIGHT_START } from "../../domain/travel";
 import type {
-  DestinationChoices, EventChoice, RouteChoice, SleepOption, TravelDestinationEvent, TravelDestinationPlace, TravelWaitOption,
+  DestinationChoices, EventChoice, RouteChoice, SleepOption, TravelDestinationPlace, TravelWaitOption,
 } from "../../domain/travel-destinations";
 import type { TravelMode } from "../../domain/travel-game";
 import { compareRouteTime } from "../../domain/travel-routes";
@@ -17,7 +16,7 @@ import { formatTravelTime } from "./travel-time";
 import { MOTION } from "../../components/motion";
 import { inEnglish, t } from "../../i18n";
 
-/** A place's card: the destination with every event there (sightseeing and dates alike). */
+/** A place's card: the destination with every event there (every map event alike: docs/17 stage 5). */
 export type PhotoCardEntry = {
   place: TravelDestinationPlace;
   /** The place's events (data order), each with its routes from the current place. */
@@ -34,7 +33,7 @@ function photoCardEntry(place: TravelDestinationPlace, choices: DestinationChoic
 
 /**
  * The places' cards in today's order (`places`: the destinations' nearby then other lists, nearest first with the
- * recommended sightseeing in slot 5), those with nothing to do now last.
+ * recommended place in slot 5: selectNearbyDestinations), those with nothing to do now last.
  */
 export function photoCardEntries(places: readonly TravelDestinationPlace[], choices: ReadonlyMap<string, DestinationChoices>): PhotoCardEntry[] {
   const entries = places.flatMap((place) => {
@@ -98,7 +97,7 @@ export const lockedCardJa = (hintJa: string): string => t("まだ行けません
  * The cards new to the row (2026-11-13): those of `ids` (the row as it shows now, in its order) that `seen` (every card
  * the row has shown in this city during this play) does not hold. None the first time the row shows (`seen` null: what
  * a load, a new game or an arrival brings is not new), and never 「待機」, 「ホテル」 (always in the row) or a locked
- * date's card. A destination opened by the story (a date whose `when:` became true, a night's encounter...) is a new
+ * scene's card. A destination opened by the story (a scene whose `# when:` became true...) is a new
  * place card, or the tour's card once a tour is offered.
  */
 export function newCardIds(seen: ReadonlySet<string> | null, ids: readonly string[]): string[] {
@@ -124,13 +123,13 @@ export function defaultCardIndex(cards: readonly RowCard[]): number {
  * Whether a card takes a swipe up (and, in the row, Enter on it): a place's departs (or starts there), 「待機」's waits
  * and 「ホテル」's rests (user decision 2026-11-11), each by what its card under the row has chosen; a talking shop's
  * goes in while its scenes can run (`enters`, user decision 2026-11-28: as the other destinations go, not by a button);
- * the tour's, a shop's that cannot be gone into now and a locked date's never.
+ * the tour's, a shop's that cannot be gone into now and a locked scene's never.
  */
 export function takesSwipe(card: RowCard): boolean {
   return card.kind === "shop" ? card.enters : card.kind !== "tour" && card.kind !== "locked";
 }
 
-/** The selection a card stands for: its place, the hotel's 休む (「ホテル」), or none (「待機」, a locked date, the tour). */
+/** The selection a card stands for: its place, the hotel's 休む (「ホテル」), or none (「待機」, a locked scene, the tour). */
 export function cardTarget(card: RowCard): SelectionTarget | null {
   return card.kind === "place" ? { kind: "place", placeId: card.id } : card.kind === "stay" ? { kind: "sleep" } : null;
 }
@@ -311,22 +310,6 @@ export function blockedWays(routes: readonly RouteChoice[]): { modes: TravelMode
   const lines = new Map<string, TravelMode[]>();
   for (const choice of routes) if (!choice.available) lines.set(choice.reason ?? "", [...(lines.get(choice.reason ?? "") ?? []), choice.route.mode]);
   return [...lines].map(([reason, modes]) => ({ modes, reason }));
-}
-
-/** What a card's fill says at a glance (no words: the selected place's card under the row keeps its tags). */
-export type CardKinds = "story" | "date" | "both" | "none";
-
-/** The kinds of events a card stands for: a place's own (a date, else the story), none for 「待機」, the tour, 「ホテル」 and the shop. */
-export function cardKinds(card: RowCard): CardKinds {
-  if (card.kind !== "place") return "none";
-  const date = card.entry.events.some((choice) => choice.event.category === "date");
-  const story = card.entry.events.some((choice) => choice.event.category !== "date");
-  return story && date ? "both" : story ? "story" : date ? "date" : "none";
-}
-
-/** The tag of an event in the selected place's card, in words: 「ストーリー」 (sightseeing, the main story) or 「デート」. */
-export function eventKindJa(category: TravelDestinationEvent["category"]): string {
-  return category === "date" ? t("デート") : t("ストーリー");
 }
 
 /** What a screen reader reads for a card: 「13件中2件目、ガッレリア」, then its marks (おすすめ, 訪問済み, 今は行けない …). */

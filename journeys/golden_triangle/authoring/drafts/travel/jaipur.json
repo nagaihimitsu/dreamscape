@@ -2725,7 +2725,6 @@
       "id": "gt_jaipur_main_amber_fort",
       "cityId": "jaipur",
       "placeId": "jaipur_amber_fort",
-      "category": "main",
       "titleJa": "アンベール城を巡る",
       "activityMinutes": 165
     },
@@ -2733,7 +2732,6 @@
       "id": "gt_jaipur_main_hawa_mahal",
       "cityId": "jaipur",
       "placeId": "jaipur_hawa_mahal",
-      "category": "main",
       "titleJa": "ハワー・マハルを巡る",
       "activityMinutes": 60
     },
@@ -2741,7 +2739,6 @@
       "id": "gt_jaipur_main_city_palace",
       "cityId": "jaipur",
       "placeId": "jaipur_city_palace",
-      "category": "main",
       "titleJa": "シティ・パレスを巡る",
       "activityMinutes": 120
     },
@@ -2749,7 +2746,6 @@
       "id": "gt_jaipur_main_jantar_mantar",
       "cityId": "jaipur",
       "placeId": "jaipur_jantar_mantar",
-      "category": "main",
       "titleJa": "ジャンタル・マンタルを巡る",
       "activityMinutes": 85
     },
@@ -2757,7 +2753,6 @@
       "id": "gt_jaipur_date_jal_mahal",
       "cityId": "jaipur",
       "placeId": "jaipur_jal_mahal",
-      "category": "date",
       "titleJa": "ジャル・マハルで過ごす",
       "activityMinutes": 30
     },
@@ -2765,7 +2760,6 @@
       "id": "gt_jaipur_date_nahargarh_fort",
       "cityId": "jaipur",
       "placeId": "jaipur_nahargarh_fort",
-      "category": "date",
       "titleJa": "ナハルガル城で過ごす",
       "activityMinutes": 90
     },
@@ -2773,7 +2767,6 @@
       "id": "gt_jaipur_date_albert_hall",
       "cityId": "jaipur",
       "placeId": "jaipur_albert_hall",
-      "category": "date",
       "titleJa": "アルバート・ホール博物館で過ごす",
       "activityMinutes": 90
     },
@@ -2781,7 +2774,6 @@
       "id": "gt_jaipur_date_jaigarh_fort",
       "cityId": "jaipur",
       "placeId": "jaipur_jaigarh_fort",
-      "category": "date",
       "titleJa": "ジャイガル城で過ごす",
       "activityMinutes": 90
     },
@@ -2789,7 +2781,6 @@
       "id": "gt_jaipur_date_johari_bazaar",
       "cityId": "jaipur",
       "placeId": "jaipur_johari_bazaar",
-      "category": "date",
       "titleJa": "ジョーハリー・バザールで過ごす",
       "activityMinutes": 70
     },
@@ -2797,7 +2788,6 @@
       "id": "gt_jaipur_date_panna_meena_kund",
       "cityId": "jaipur",
       "placeId": "jaipur_panna_meena_kund",
-      "category": "date",
       "titleJa": "パンナ・ミーナー・クンドで過ごす",
       "activityMinutes": 45
     }

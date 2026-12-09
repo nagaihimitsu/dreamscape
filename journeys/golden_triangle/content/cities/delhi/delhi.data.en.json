@@ -30,6 +30,7 @@
         "latitude": 28.65588,
         "longitude": 77.23865,
         "backgroundId": "gt_bg_delhi_red_fort",
+        "photoAssetId": "gt_img_delhi_red_fort",
         "openingWindows": [
           {
             "start": 570,
@@ -161,6 +162,7 @@
         "latitude": 28.52442,
         "longitude": 77.18545,
         "backgroundId": "gt_bg_delhi_qutb_minar",
+        "photoAssetId": "gt_img_delhi_qutb_minar",
         "openingWindows": [
           {
             "start": 540,
@@ -276,6 +278,7 @@
         "latitude": 28.59329,
         "longitude": 77.25065,
         "backgroundId": "gt_bg_delhi_humayun_tomb",
+        "photoAssetId": "gt_img_delhi_humayun_tomb",
         "openingWindows": [
           {
             "start": 540,
@@ -383,6 +386,7 @@
         "latitude": 28.61293,
         "longitude": 77.22949,
         "backgroundId": "gt_bg_delhi_india_gate",
+        "photoAssetId": "gt_img_delhi_india_gate",
         "openingWindows": [
           {
             "start": 540,
@@ -471,6 +475,7 @@
         "latitude": 28.6507,
         "longitude": 77.2335,
         "backgroundId": "gt_bg_delhi_jama_masjid",
+        "photoAssetId": "gt_img_delhi_jama_masjid",
         "openingWindows": [
           {
             "start": 540,
@@ -586,6 +591,7 @@
         "latitude": 28.65124,
         "longitude": 77.22912,
         "backgroundId": "gt_bg_delhi_chandni_chowk",
+        "photoAssetId": "gt_img_delhi_chandni_chowk",
         "openingWindows": [
           {
             "start": 540,
@@ -658,6 +664,7 @@
         "latitude": 28.59348,
         "longitude": 77.21956,
         "backgroundId": "gt_bg_delhi_lodhi_garden",
+        "photoAssetId": "gt_img_delhi_lodhi_garden",
         "openingWindows": [
           {
             "start": 540,
@@ -746,6 +753,7 @@
         "latitude": 28.62609,
         "longitude": 77.22501,
         "backgroundId": "gt_bg_delhi_agrasen_baoli",
+        "photoAssetId": "gt_img_delhi_agrasen_baoli",
         "openingWindows": [
           {
             "start": 540,
@@ -842,6 +850,7 @@
         "latitude": 28.55336,
         "longitude": 77.25862,
         "backgroundId": "gt_bg_delhi_lotus_temple",
+        "photoAssetId": "gt_img_delhi_lotus_temple",
         "openingWindows": [
           {
             "start": 540,
@@ -909,6 +918,7 @@
         "latitude": 28.62646,
         "longitude": 77.20883,
         "backgroundId": "gt_bg_delhi_bangla_sahib",
+        "photoAssetId": "gt_img_delhi_bangla_sahib",
         "openingWindows": [
           {
             "start": 540,
@@ -8755,7 +8765,6 @@
         "id": "gt_delhi_main_red_fort_battle",
         "cityId": "delhi",
         "placeId": "delhi_red_fort",
-        "category": "main",
         "titleJa": "Tour the Red Fort",
         "activityMinutes": 120,
         "admissionCost": 1000
@@ -8764,7 +8773,6 @@
         "id": "gt_delhi_main_qutb_minar_battle",
         "cityId": "delhi",
         "placeId": "delhi_qutb_minar",
-        "category": "main",
         "titleJa": "Tour Qutb Minar",
         "activityMinutes": 105,
         "admissionCost": 1200
@@ -8773,7 +8781,6 @@
         "id": "gt_delhi_main_humayun_tomb_battle",
         "cityId": "delhi",
         "placeId": "delhi_humayun_tomb",
-        "category": "main",
         "titleJa": "Tour Humayun's Tomb",
         "activityMinutes": 120,
         "admissionCost": 1200
@@ -8782,7 +8789,6 @@
         "id": "gt_delhi_date_india_gate",
         "cityId": "delhi",
         "placeId": "delhi_india_gate",
-        "category": "date",
         "titleJa": "Spend time at India Gate",
         "activityMinutes": 45,
         "admissionCost": 0
@@ -8791,7 +8797,6 @@
         "id": "gt_delhi_main_jama_masjid_battle",
         "cityId": "delhi",
         "placeId": "delhi_jama_masjid",
-        "category": "main",
         "titleJa": "Tour Jama Masjid",
         "activityMinutes": 60,
         "admissionCost": 800
@@ -8800,7 +8805,6 @@
         "id": "gt_delhi_date_chandni_chowk",
         "cityId": "delhi",
         "placeId": "delhi_chandni_chowk",
-        "category": "date",
         "titleJa": "Spend time in Chandni Chowk",
         "activityMinutes": 80,
         "admissionCost": 0
@@ -8809,7 +8813,6 @@
         "id": "gt_delhi_date_lodhi_garden",
         "cityId": "delhi",
         "placeId": "delhi_lodhi_garden",
-        "category": "date",
         "titleJa": "Spend time in Lodhi Garden",
         "activityMinutes": 70,
         "admissionCost": 0
@@ -8818,7 +8821,6 @@
         "id": "gt_delhi_date_agrasen_baoli",
         "cityId": "delhi",
         "placeId": "delhi_agrasen_baoli",
-        "category": "date",
         "titleJa": "Spend time at Agrasen ki Baoli",
         "activityMinutes": 40,
         "admissionCost": 0
@@ -8827,7 +8829,6 @@
         "id": "gt_delhi_date_lotus_temple",
         "cityId": "delhi",
         "placeId": "delhi_lotus_temple",
-        "category": "date",
         "titleJa": "Spend time at the Lotus Temple",
         "activityMinutes": 70,
         "admissionCost": 0
@@ -8836,7 +8837,6 @@
         "id": "gt_delhi_date_bangla_sahib",
         "cityId": "delhi",
         "placeId": "delhi_bangla_sahib",
-        "category": "date",
         "titleJa": "Spend time at Gurudwara Bangla Sahib",
         "activityMinutes": 60,
         "admissionCost": 0
@@ -8845,7 +8845,6 @@
         "id": "gt_delhi_finale_battle",
         "cityId": "delhi",
         "placeId": "delhi_red_fort",
-        "category": "main",
         "titleJa": "The Street Where the Moon Fell",
         "activityMinutes": 45,
         "admissionCost": 1000

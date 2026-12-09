@@ -25,6 +25,7 @@
         "latitude": 19.8975,
         "longitude": 102.143056,
         "backgroundId": "lpb_bg_xieng_thong",
+        "photoAssetId": "lpb_image_xieng_thong",
         "openingWindows": [
           {
             "start": 540,
@@ -66,6 +67,7 @@
         "latitude": 19.8921,
         "longitude": 102.1356,
         "backgroundId": "lpb_bg_royal_palace",
+        "photoAssetId": "lpb_image_royal_palace",
         "openingWindows": [
           {
             "start": 540,
@@ -107,6 +109,7 @@
         "latitude": 19.8904,
         "longitude": 102.1369,
         "backgroundId": "lpb_bg_phousi",
+        "photoAssetId": "lpb_image_phousi",
         "openingWindows": [
           {
             "start": 540,
@@ -148,6 +151,7 @@
         "latitude": 19.8905738,
         "longitude": 102.1349947,
         "backgroundId": "lpb_bg_wat_mai",
+        "photoAssetId": "lpb_image_wat_mai",
         "openingWindows": [
           {
             "start": 540,
@@ -189,6 +193,7 @@
         "latitude": 19.8886,
         "longitude": 102.1353,
         "backgroundId": "lpb_bg_ethnology",
+        "photoAssetId": "lpb_image_ethnology",
         "openingWindows": [
           {
             "start": 540,
@@ -230,6 +235,7 @@
         "latitude": 19.89288,
         "longitude": 102.13664,
         "backgroundId": "lpb_bg_heuan_chan",
+        "photoAssetId": "lpb_image_heuan_chan",
         "openingWindows": [
           {
             "start": 540,
@@ -271,6 +277,7 @@
         "latitude": 19.89537,
         "longitude": 102.14161,
         "backgroundId": "lpb_bg_wat_sen",
+        "photoAssetId": "lpb_image_wat_sen",
         "openingWindows": [
           {
             "start": 540,
@@ -312,6 +319,7 @@
         "latitude": 19.878889,
         "longitude": 102.145833,
         "backgroundId": "lpb_bg_wat_phol_phao",
+        "photoAssetId": "lpb_image_wat_phol_phao",
         "openingWindows": [
           {
             "start": 540,
@@ -353,6 +361,7 @@
         "latitude": 19.89175,
         "longitude": 102.13644,
         "backgroundId": "lpb_bg_haw_pha_bang",
+        "photoAssetId": "lpb_image_haw_pha_bang",
         "openingWindows": [
           {
             "start": 540,
@@ -394,6 +403,7 @@
         "latitude": 19.8913699,
         "longitude": 102.1364268,
         "backgroundId": "lpb_bg_night_market",
+        "photoAssetId": "lpb_image_night_market",
         "openingWindows": [
           {
             "start": 1020,
@@ -4544,7 +4554,6 @@
         "id": "lpb_luang_prabang_main_xieng_thong",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_xieng_thong",
-        "category": "main",
         "titleJa": "ワット・シェントーンを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -4554,7 +4563,6 @@
         "id": "lpb_luang_prabang_main_royal_palace",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_royal_palace",
-        "category": "main",
         "titleJa": "旧王宮・国立博物館を訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -4564,7 +4572,6 @@
         "id": "lpb_luang_prabang_main_phousi",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_phousi",
-        "category": "main",
         "titleJa": "プーシーの丘を訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -4574,7 +4581,6 @@
         "id": "lpb_luang_prabang_main_wat_mai",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_mai",
-        "category": "main",
         "titleJa": "ワット・マイを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 60,
@@ -4584,7 +4590,6 @@
         "id": "lpb_luang_prabang_date_ethnology",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_ethnology",
-        "category": "date",
         "titleJa": "民族学センターを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -4594,7 +4599,6 @@
         "id": "lpb_luang_prabang_date_heuan_chan",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_heuan_chan",
-        "category": "date",
         "titleJa": "ヘウアン・チャン文化遺産の家を訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -4604,7 +4608,6 @@
         "id": "lpb_luang_prabang_date_wat_sen",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_sen",
-        "category": "date",
         "titleJa": "ワット・セーンを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -4614,7 +4617,6 @@
         "id": "lpb_luang_prabang_date_wat_phol_phao",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_phol_phao",
-        "category": "date",
         "titleJa": "ワット・ポンパオを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -4624,7 +4626,6 @@
         "id": "lpb_luang_prabang_date_haw_pha_bang",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_haw_pha_bang",
-        "category": "date",
         "titleJa": "ホー・パバーンを訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,
@@ -4634,7 +4635,6 @@
         "id": "lpb_luang_prabang_date_night_market",
         "cityId": "luang_prabang",
         "placeId": "luang_prabang_night_market",
-        "category": "date",
         "titleJa": "ルアンパパーン夜市を訪ねる",
         "contentStatus": "pending_content",
         "activityMinutes": 45,

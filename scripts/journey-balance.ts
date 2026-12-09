@@ -39,8 +39,10 @@ export type BalanceInput = {
   /** The journey's cities in travel order: their travel catalog and settings (the first city's initialBudget: a journey without its own). */
   cities: readonly { cityId: string; initialBudget: number; hotelPlaceId: string; lodgingCost: number; rentals?: readonly { modeId: string; cost: number }[];
     places: readonly { id: string; nameJa: string; access?: "tour" }[];
-    events: readonly { id: string; placeId: string; category: "main" | "date"; titleJa: string; admissionCost?: number }[];
-    routes: readonly { fromPlaceId: string; toPlaceId: string; mode: string; cost: number }[] }[];
+    events: readonly { id: string; placeId: string; titleJa: string; admissionCost?: number }[];
+    routes: readonly { fromPlaceId: string; toPlaceId: string; mode: string; cost: number }[];
+    /** The map events this report calls dates (src/content/map-scene-roles.ts dateMapSceneIds); the others are the main parts. */
+    dateIds: readonly string[] }[];
   tours: readonly { id: string; cityId: string; titleJa: string; offers: readonly { id: string; sellerJa: string; price: number }[];
     steps: readonly ({ kind: "leg" } | { kind: "event"; eventId: string })[] }[];
   scenes: readonly SceneEntry[];
@@ -59,7 +61,7 @@ export type SceneGroup = "main" | "date" | "special_date" | "inserted";
  */
 export type SceneBalance = { scene: SceneEntry; group: SceneGroup; money: Range; rel: AxisRanges; expected: AxisRanges; paths: number; truncated: boolean };
 /** A map event's visit from the hotel and back: its admission and the fares (cheapest, dearest), or a tour's offers. */
-export type EventBalance = { id: string; titleJa: string; category: "main" | "date"; confession?: boolean; placeId: string; admission: number;
+export type EventBalance = { id: string; titleJa: string; date: boolean; confession?: boolean; placeId: string; admission: number;
   trip?: Range; tour?: { id: string; titleJa: string; first: boolean; offers: readonly { id: string; sellerJa: string; price: number }[] }; cost: Range };
 export type CityBalance = {
   cityId: string; nameJa: string;
@@ -186,8 +188,9 @@ function cityBalance(input: BalanceInput, city: BalanceInput["cities"][number]):
   const events = city.events.map((event): EventBalance => {
     const place = city.places.find((item) => item.id === event.placeId);
     const tour = input.tours.find((item) => item.cityId === city.cityId && item.steps.some((step) => step.kind === "event" && step.eventId === event.id));
-    const base = { id: event.id, titleJa: event.titleJa, category: event.category, placeId: event.placeId, admission: event.admissionCost ?? 0,
-      ...(event.category === "date" && confessionAt(event.id) ? { confession: true } : {}) };
+    const date = city.dateIds.includes(event.id);
+    const base = { id: event.id, titleJa: event.titleJa, date, placeId: event.placeId, admission: event.admissionCost ?? 0,
+      ...(date && confessionAt(event.id) ? { confession: true } : {}) };
     if (place?.access === "tour" && tour) {
       // A tour's price includes its admissions and rides: counted once, at its first event step.
       const first = tour.steps.find((step): step is { kind: "event"; eventId: string } => step.kind === "event")?.eventId === event.id;
@@ -198,14 +201,13 @@ function cityBalance(input: BalanceInput, city: BalanceInput["cities"][number]):
     const trip = hotelRoundTrip(city, event.placeId);
     return { ...base, ...(trip ? { trip } : {}), cost: add(range(base.admission), trip ?? range(0)) };
   });
-  const categoryOf = (scene: SceneEntry) => city.events.find((event) => event.id === scene.id)?.category;
-  const groupOf = (scene: SceneEntry): SceneGroup => categoryOf(scene) === "date" ? (scene.confession ? "special_date" : "date")
-    : categoryOf(scene) === "main" ? "main" : "inserted";
+  const groupOf = (scene: SceneEntry): SceneGroup => !events.some((event) => event.id === scene.id) ? "inserted"
+    : city.dateIds.includes(scene.id) ? (scene.confession ? "special_date" : "date") : "main";
   const scenes = cityScenes.map((scene) => sceneBalance(scene, groupOf(scene), input));
   const scenesOf = (...groups: SceneGroup[]) => scenes.filter((scene) => groups.includes(scene.group));
   const spendOf = (items: readonly SceneBalance[]) => sum(items.map((item) => paid(item.money)));
-  const mainVisits = sum(events.filter((event) => event.category === "main").map((event) => event.cost));
-  const dateVisits = sum(events.filter((event) => event.category === "date").map((event) => event.cost));
+  const mainVisits = sum(events.filter((event) => !event.date).map((event) => event.cost));
+  const dateVisits = sum(events.filter((event) => event.date).map((event) => event.cost));
   const spend = { mainVisits, dateVisits, mainScenes: spendOf(scenesOf("main")), dateScenes: spendOf(scenesOf("date", "special_date")), inserted: spendOf(scenesOf("inserted")),
     rentals: range(0, (city.rentals ?? []).reduce((total, rental) => total + rental.cost, 0)) };
   const total = sum(Object.values(spend));
@@ -316,7 +318,7 @@ export function formatJourneyBalance(input: BalanceInput, report: JourneyBalance
     out.push(`## ${city.nameJa}（${city.cityId}）`, "");
     out.push(`### 訪問（cities/${city.cityId}/${city.cityId}.data.json の travel・tours）`, "");
     table(["イベント", "種類", "入場料", "往復の運賃", "ツアー", "訪問の計"], city.events.map((event) => [
-      `${event.titleJa}（${event.id}）`, event.category === "main" ? "本筋" : event.confession ? "デート（告白）" : "デート",
+      `${event.titleJa}（${event.id}）`, !event.date ? "本筋" : event.confession ? "デート（告白）" : "デート",
       money(event.admission), event.tour ? "（ツアー）" : event.trip ? moneyRange(event.trip) : "経路なし",
       event.tour ? `${event.tour.id}：${event.tour.offers.map((offer) => `${offer.sellerJa} ${money(offer.price)}`).join("、")}${event.tour.first ? "" : "（最初の見学で数える）"}` : "",
       moneyRange(event.cost)]));

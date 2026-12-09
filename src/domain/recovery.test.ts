@@ -2,7 +2,7 @@ import { describe, expect, it, onTestFinished } from "vitest";
 import { dateOffered, installRepeatableDate, playDate, startDate } from "../../tests/fixtures/date-scene";
 import { getCityContent, scenes } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
-import { relationshipAt } from "../dev/scenario-builders";
+import { cityDateSceneIds, relationshipAt } from "../dev/scenario-builders";
 import type { Condition } from "../content/condition-schemas";
 import { createDebugState } from "../dev/debug-state";
 import { dateSinceRejection } from "./conditions";
@@ -22,7 +22,7 @@ const recoveryId = "milano_recovery_01";
 const confessionId = "milano_confession_01";
 
 /** Milan's dates on its map (docs/17 stage 4b: scenes the map starts). */
-const milanDates = getCityContent("milano").travel.events.filter((event) => event.category === "date").map((event) => event.id);
+const milanDates = cityDateSceneIds("milano");
 /** Milan's ordinary dates: counted as dates (`# on_done: count dates`), played once (not the recovery). */
 const ordinaryDates = milanDates.filter((id) => sceneById(id)!.done.counts?.includes("dates") && sceneById(id)!.repeat !== "always");
 

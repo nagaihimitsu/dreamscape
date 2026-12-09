@@ -4,7 +4,7 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { derivedImageFile, titleImageFile, type DerivedImageKind } from "../src/content/code-images";
-import { chooseCardPhotos, chooseCityBackdrop, choosePlacePhoto, type PhotoContent } from "../src/content/photo-choice";
+import { chooseCardPhotos, chooseCityBackdrop, choosePlacePhoto } from "../src/content/photo-choice";
 import type { TourismAsset } from "../src/content/tourism-schemas";
 import type { TravelPlace } from "../src/content/travel-schemas";
 import { requireServedFile } from "./public-assets";
@@ -67,11 +67,11 @@ export type DerivedImage = {
  * the journey that provides it (image-rights.ts imageJourneyIndex).
  */
 export function derivedImageList(input: {
-  content: PhotoContent;
+  /** The tourism photos (tourism/catalog.json assets). */
+  assets: readonly TourismAsset[];
   cities: readonly {
     city: { backdropAssetId?: string };
     places: readonly TravelPlace[];
-    hotelPlaceId: string;
     /** The places of the city's 話 (titled scenes the map starts, docs/17 stage 2b): their map events' places. */
     storyPlaceIds: readonly string[];
     /** Its travel settings and shop, for the photos of 「待機」's, the tour's and the shop's cards (none: no such photos). */
@@ -93,13 +93,13 @@ export function derivedImageList(input: {
     const served = derivedImageFile(journeyId, asset.id, kind);
     if (!images.has(served)) images.set(served, { path: served, kind, assetId: asset.id, source: requireServedFile(input.publicFiles, asset.path) });
   };
-  for (const { city, places, hotelPlaceId, storyPlaceIds, settings = {}, shop } of input.cities) {
-    for (const place of places) add(choosePlacePhoto(input.content, place, hotelPlaceId), "card");
-    for (const asset of Object.values(chooseCardPhotos(input.content.assets, { settings, shop }))) add(asset, "card");
-    add(chooseCityBackdrop(input.content.assets, city), "backdrop");
+  for (const { city, places, storyPlaceIds, settings = {}, shop } of input.cities) {
+    for (const place of places) add(choosePlacePhoto(input.assets, place), "card");
+    for (const asset of Object.values(chooseCardPhotos(input.assets, { settings, shop }))) add(asset, "card");
+    add(chooseCityBackdrop(input.assets, city), "backdrop");
     // 前回までのあらすじ's photo: a 話's place (a titled scene the map starts, a date among them; journey-moments.ts recapSubject).
     for (const place of places.filter((item) => storyPlaceIds.includes(item.id)))
-      add(choosePlacePhoto(input.content, place, hotelPlaceId), "recap");
+      add(choosePlacePhoto(input.assets, place), "recap");
   }
   for (const picture of input.pictures ?? []) {
     const served = derivedImageFile(picture.journeyId, picture.id, "thumb");

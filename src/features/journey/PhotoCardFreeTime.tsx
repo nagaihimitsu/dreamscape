@@ -97,7 +97,7 @@ export function PhotoCardFreeTime({
   const planOf = (placeId: string) => plans.get(placeId) ?? NO_PLAN;
   const changePlan = (placeId: string, change: Partial<DeparturePlan>) =>
     setPlans((previous) => new Map(previous).set(placeId, { ...(previous.get(placeId) ?? NO_PLAN), ...change }));
-  const { current, nearby, other, candidates, recommendedMainId, nearestId } = api.destinations;
+  const { current, nearby, other, candidates, recommendedId, nearestId } = api.destinations;
   const places = useMemo(() => [...nearby, ...other], [nearby, other]);
   const tour = getTourOffers(game).length > 0 || game.tour?.status === "booked";
   // The city's shop (2026-11-20): its card at the right end of the row; a talking shop's swipe up goes in while one of its
@@ -265,7 +265,7 @@ export function PhotoCardFreeTime({
             places, and turning the phone moves it between them (held-state.tsx). */}
         <HeldStateProvider chosenId={chosen.id}>
           <PhotoCardPicker game={game} cards={cards} chosenId={chosen.id} onChoose={chooseCard} arrangement={arrangement}
-            recommendedId={recommendedMainId} nearestId={nearestId} card={cardOf(chosen)} swipe={swipeFor(chosen)} joining={joining} />
+            recommendedId={recommendedId} nearestId={nearestId} card={cardOf(chosen)} swipe={swipeFor(chosen)} joining={joining} />
         </HeldStateProvider>
       </div>
       <TravelRentals game={game} onRent={onRent} />
@@ -348,7 +348,7 @@ function useJoiningCards(game: GameState, cards: readonly RowCard[], seenCards: 
 /** A hidden middle card with a two-line name and its swipe cue: its height (larger text included) chooses row or list. */
 function CardProbe() {
   return <div className="photo-card-probe" aria-hidden="true">
-    <span className="photo-card is-story">
+    <span className="photo-card">
       <span className="photo-card-photo" />
       <span className="photo-card-text">
         <span className="photo-card-name">行き先の<br />名前</span>

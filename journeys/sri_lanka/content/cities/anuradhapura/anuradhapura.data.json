@@ -54,6 +54,7 @@
         "latitude": 8.3447103,
         "longitude": 80.3972255,
         "backgroundId": "lk_bg_anuradhapura_sri_maha_bodhi",
+        "photoAssetId": "lk_img_anuradhapura_sri_maha_bodhi",
         "openingWindows": [
           {
             "start": 540,
@@ -112,6 +113,7 @@
         "latitude": 8.3500003,
         "longitude": 80.396397,
         "backgroundId": "lk_bg_anuradhapura_ruwanwelisaya",
+        "photoAssetId": "lk_img_anuradhapura_ruwanwelisaya",
         "openingWindows": [
           {
             "start": 540,
@@ -170,6 +172,7 @@
         "latitude": 8.3709938,
         "longitude": 80.3952785,
         "backgroundId": "lk_bg_anuradhapura_abhayagiri",
+        "photoAssetId": "lk_img_anuradhapura_abhayagiri",
         "openingWindows": [
           {
             "start": 540,
@@ -244,6 +247,7 @@
         "latitude": 8.355465,
         "longitude": 80.5119562,
         "backgroundId": "lk_bg_anuradhapura_mihintale",
+        "photoAssetId": "lk_img_anuradhapura_mihintale",
         "openingWindows": [
           {
             "start": 540,
@@ -310,6 +314,7 @@
         "latitude": 8.3344744,
         "longitude": 80.3903278,
         "backgroundId": "lk_bg_anuradhapura_isurumuniya",
+        "photoAssetId": "lk_img_anuradhapura_isurumuniya",
         "openingWindows": [
           {
             "start": 540,
@@ -376,6 +381,7 @@
         "latitude": 8.3376973,
         "longitude": 80.3901345,
         "backgroundId": "lk_bg_anuradhapura_ranmasu_uyana",
+        "photoAssetId": "lk_img_anuradhapura_ranmasu_uyana",
         "openingWindows": [
           {
             "start": 540,
@@ -418,6 +424,7 @@
         "latitude": 8.3366,
         "longitude": 80.3877,
         "backgroundId": "lk_bg_anuradhapura_tissa_wewa",
+        "photoAssetId": "lk_img_anuradhapura_tissa_wewa",
         "sources": [
           {
             "publisher": "OpenStreetMap",
@@ -462,6 +469,7 @@
         "latitude": 8.3711441,
         "longitude": 80.4018282,
         "backgroundId": "lk_bg_anuradhapura_kuttam_pokuna",
+        "photoAssetId": "lk_img_anuradhapura_kuttam_pokuna",
         "openingWindows": [
           {
             "start": 540,
@@ -520,6 +528,7 @@
         "latitude": 8.3516411,
         "longitude": 80.403653,
         "backgroundId": "lk_bg_anuradhapura_jetavanaramaya",
+        "photoAssetId": "lk_img_anuradhapura_jetavanaramaya",
         "openingWindows": [
           {
             "start": 540,
@@ -578,6 +587,7 @@
         "latitude": 8.3553604,
         "longitude": 80.396461,
         "backgroundId": "lk_bg_anuradhapura_thuparamaya",
+        "photoAssetId": "lk_img_anuradhapura_thuparamaya",
         "openingWindows": [
           {
             "start": 540,
@@ -12781,7 +12791,6 @@
         "id": "lk_anuradhapura_main_sri_maha_bodhi",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_sri_maha_bodhi",
-        "category": "main",
         "titleJa": "スリー・マハー菩提樹を訪ねる",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -12791,7 +12800,6 @@
         "id": "lk_anuradhapura_main_ruwanwelisaya",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_ruwanwelisaya",
-        "category": "main",
         "titleJa": "ルワンウェリ・サーヤを巡る",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -12801,7 +12809,6 @@
         "id": "lk_anuradhapura_main_abhayagiri",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_abhayagiri",
-        "category": "main",
         "titleJa": "アバヤギリ大塔を巡る",
         "activityMinutes": 90,
         "contentStatus": "pending_content",
@@ -12811,7 +12818,6 @@
         "id": "lk_anuradhapura_main_mihintale",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_mihintale",
-        "category": "main",
         "titleJa": "ミヒンタレーに登る",
         "activityMinutes": 120,
         "contentStatus": "pending_content",
@@ -12821,7 +12827,6 @@
         "id": "lk_anuradhapura_date_isurumuniya",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_isurumuniya",
-        "category": "date",
         "titleJa": "イスルムニヤ精舎で岩の彫刻を見る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -12831,7 +12836,6 @@
         "id": "lk_anuradhapura_date_ranmasu_uyana",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_ranmasu_uyana",
-        "category": "date",
         "titleJa": "ランマス・ウヤナの池の跡を歩く",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -12841,7 +12845,6 @@
         "id": "lk_anuradhapura_date_tissa_wewa",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_tissa_wewa",
-        "category": "date",
         "titleJa": "ティッサ・ウェワのほとりで夕日を見る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -12851,7 +12854,6 @@
         "id": "lk_anuradhapura_date_kuttam_pokuna",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_kuttam_pokuna",
-        "category": "date",
         "titleJa": "クッタム・ポクナの2つの池を見比べる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -12861,7 +12863,6 @@
         "id": "lk_anuradhapura_date_jetavanaramaya",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_jetavanaramaya",
-        "category": "date",
         "titleJa": "ジェータワナ・ラーマヤのれんがの大塔を一周する",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -12871,7 +12872,6 @@
         "id": "lk_anuradhapura_date_thuparamaya",
         "cityId": "anuradhapura",
         "placeId": "anuradhapura_thuparamaya",
-        "category": "date",
         "titleJa": "トゥーパーラーマの白い塔を訪ねる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",

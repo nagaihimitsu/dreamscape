@@ -530,7 +530,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
  * (`# observe:`) and whether it is a confession scene (`# confession`; docs/17 stage 4a).
  */
 export function mapScenes(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>):
-  { id: string; observe?: string; confession?: boolean }[] {
+  { id: string; observe?: string; confession?: boolean; countsDates?: boolean }[] {
   return eventIds.flatMap((eventId) => {
     const storyId = knotFiles.get(eventId);
     const text = storyId === undefined ? undefined : source(storyId);
@@ -540,7 +540,9 @@ export function mapScenes(eventIds: readonly string[], source: (storyId: string)
       if (!head.some((tag) => tag.key === "scene" && tag.value === "") || head.some((tag) => tag.key === "at")) return [];
       const observe = head.find((tag) => tag.key === "observe")?.value;
       const confession = head.some((tag) => tag.key === "confession");
-      return [{ id: eventId, ...(observe ? { observe } : {}), ...(confession ? { confession } : {}) }];
+      // `# on_done: count dates`: a date the romance stages and the confession count (docs/17 stage 4a).
+      const countsDates = !!parseDone(head.filter((tag) => tag.key === "on_done").map((tag) => tag.value)).counts?.includes("dates");
+      return [{ id: eventId, ...(observe ? { observe } : {}), ...(confession ? { confession } : {}), ...(countsDates ? { countsDates } : {}) }];
     } catch { return []; }
   });
 }

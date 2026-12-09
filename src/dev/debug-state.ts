@@ -9,7 +9,7 @@ import type { GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
-  atPlace, cityFinaleSceneId, cityStart, completedCity, finishMapScene, isHotelInsert, landmarkOfMapScene, landmarkSceneId, openEpilogueScene, openLandmarkAt, openQuizScene,
+  atPlace, cityDateSceneIds, cityFinaleSceneId, cityStart, completedCity, finishMapScene, isHotelInsert, landmarkOfMapScene, landmarkSceneId, openEpilogueScene, openLandmarkAt, openQuizScene,
   playCityToFinaleResult, cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
@@ -96,11 +96,12 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     // The scenes at a landmark's scene or place (a scene of another moment, stage 4, runs when its moment opens in play: the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
       .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
-    // The dates (the map's date events: scenes the map starts; docs/17 stage 4b), the confession (2026-11-16) and her answer to a
-    // deferral among them, each opened after Debug's records of what it needs (startDateScene).
-    date: travel.events.filter((event) => event.category === "date").flatMap((event) => {
-      const scene = sceneById(event.id);
-      return scene ? [mark({ id: scene.id, name: `${scene.title ?? event.titleJa}${scene.confession === "confess" ? "（告白）" : ""}` }, atTourOnly(undefined, scene.id))] : [];
+    // The dates (the map's scenes but its landmarks' and its last: scenario-builders.ts cityDateSceneIds; docs/17 stage 5), the
+    // confession (2026-11-16) and her answer to a deferral among them, each opened after Debug's records of what it needs (startDateScene).
+    date: cityDateSceneIds(cityId).flatMap((id) => {
+      const scene = sceneById(id);
+      const event = travel.events.find((item) => item.id === id);
+      return scene && event ? [mark({ id: scene.id, name: `${scene.title ?? event.titleJa}${scene.confession === "confess" ? "（告白）" : ""}` }, atTourOnly(undefined, scene.id))] : [];
     }),
     epilogue: finale && cityEpilogueId(cityId) ? [{ id: finale, name: `${city.nameJa}のエピローグ` }] : [],
     occasion: visited.map((item) => mark({ id: item.id, name: `${item.nameJa}の時点` }, atTourOnly(item.id))),

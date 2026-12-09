@@ -32,17 +32,18 @@ export type JourneyReadinessInput = {
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
   sampleLeftovers: { folder: string; leftovers: SampleLeftover[] };
   /**
-   * The map events that start a scene (docs/17 stage 2b), with the observation each opens (`# observe:`) and whether it is a
-   * confession scene (`# confession`): a landmark's scene is the plan's main tourism (docs/17 stage 3c-1); a date's, one of its
-   * dates unless it is a confession scene (stage 4b); another is neither.
+   * The map events that start a scene (docs/17 stage 2b), with the observation each opens (`# observe:`), whether it is a
+   * confession scene (`# confession`) and whether it counts a date (`# on_done: count dates`): a landmark's scene is the plan's
+   * main tourism (docs/17 stage 3c-1), a scene that counts a date one of its dates (docs/17 stage 5: a map event has no kind of
+   * its own); another (the city's last, a confession, an answer, a walk) is neither.
    */
-  mapScenes?: readonly { id: string; observe?: string; confession?: boolean }[];
+  mapScenes?: readonly { id: string; observe?: string; confession?: boolean; countsDates?: boolean }[];
   /** The scenes with a reasoning quiz (the data files' `scenes`): a landmark's is a special (B, C), not the plan's main tourism. */
   reasoningSceneIds?: readonly string[];
 };
 
 export type JourneyReadinessIssue = { code: string; detail: string };
-export type JourneyEventReadiness = { id: string; cityId: string; category: "main" | "date"; placeId: string; issues: JourneyReadinessIssue[] };
+export type JourneyEventReadiness = { id: string; cityId: string; placeId: string; issues: JourneyReadinessIssue[] };
 export type JourneyCityReadiness = { cityId: string; events: JourneyEventReadiness[]; issues: JourneyReadinessIssue[] };
 /** `notes`: the sample's settings a journey:new copy still has (sampleSettingNotes); they never make it unready. */
 export type JourneyReadinessReport = {
@@ -102,16 +103,19 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
     // A landmark's scene with a reasoning quiz is a special (B, C).
     const specialIds = new Set(cityLandmarks.flatMap((landmark) => landmarkScene(landmark.id) ?? [])
       .filter((sceneId) => input.reasoningSceneIds?.includes(sceneId)));
-    // The plan's main tourism: the landmarks' scenes but the specials, and a main event still to be written (no scene yet).
-    const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) &&
-      (!!landmarkOf(event.id) || !mapScene(event.id)));
-    // The plan's dateCount counts the dates; a confession scene (# confession) runs beside them (Milan's at the canal, India's on
-    // the hotel roof).
+    // An event still to be written (no scene yet) holds its place for the plan (docs/17 stage 5): a planned landmark's place for a
+    // main tourism, another for a date.
+    const plannedMain = (event: { id: string; placeId: string }) => !mapScene(event.id) && city.landmarkIdsPlanned.includes(event.placeId);
+    // The plan's main tourism: the landmarks' scenes but the specials, and a main event still to be written.
+    const mainEvents = travel.events.filter((event) => !specialIds.has(event.id) && (!!landmarkOf(event.id) || plannedMain(event)));
+    // The plan's dateCount counts the dates (the scenes that count one: # on_done: count dates) and the dates still to be written;
+    // a confession scene (# confession) runs beside them (Milan's at the canal, India's on the hotel roof).
+    const dateEvents = travel.events.filter((event) => mapScene(event.id)?.countsDates ||
+      (!mapScene(event.id) && !plannedMain(event)));
     for (const category of ["main", "date"] as const) {
       const planned = plannedCityCounts(trip, cityId)!;
       const expected = category === "main" ? planned.mainTourismCount : planned.dateCount;
-      const actual = category === "main" ? mainEvents.length
-        : travel.events.filter((event) => event.category === "date" && !mapScene(event.id)?.confession).length;
+      const actual = category === "main" ? mainEvents.length : dateEvents.length;
       if (actual !== expected)
         problem(cityIssues, "event_count_mismatch", `${cityId} の ${category} は${expected}件必要です（今は${actual}件。数は manifest.json の cityPlan か、cities のその都市の行の mainTourismCount・dateCount で決めます）。`);
     }
@@ -123,7 +127,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       const place = travel.places.find((item) => item.id === event.placeId);
       if (!place) problem(eventIssues, "place_missing", `地点が未登録: ${event.placeId}`);
       else checkImage(place.backgroundId, eventIssues);
-      if (event.category === "main" && specialIds.has(event.id)) {
+      if (specialIds.has(event.id)) {
         const special = landmarkOf(event.id);
         if (!special || !place?.landmarkIds?.includes(special.id))
           problem(eventIssues, "special_place_mismatch", `特殊戦の観光地・地点が不一致: ${event.id}`);
@@ -131,7 +135,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       } else if (mapScene(event.id) && !landmarkOf(event.id)) {
         // A scene the map starts (docs/17 stage 2b; a city's finale, a date): no landmark; its knot is the event's own (mapScenes
         // read it), and content:build checks the scene and the city's clear.
-      } else if (event.category === "main") {
+      } else if (landmarkOf(event.id) || plannedMain(event)) {
         // The landmark whose scene the event is (docs/17 stage 3c-2).
         const landmark = landmarkOf(event.id);
         if (!landmark) problem(eventIssues, "landmark_scene_missing", `観光地の場面が未登録: ${event.id}（観光地の地点の台本に、このIDの場面（# scene）を書きます）`);
@@ -158,7 +162,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
         // A date (stage 4b): a scene the map starts at its place, still to be written.
         problem(eventIssues, "date_scene_missing", `デートの場面が未登録: ${event.id}（地点の台本に、このIDの場面（# scene）を書きます）`);
       }
-      return { id: event.id, cityId, category: event.category, placeId: event.placeId, issues: eventIssues };
+      return { id: event.id, cityId, placeId: event.placeId, issues: eventIssues };
     });
     // The city's clear (its epilogue's # on_done: clear, and the scenes that lead to it) is content:build's (progression-check.ts).
     return { cityId, issues: cityIssues, events };

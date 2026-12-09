@@ -37,7 +37,7 @@ import { minimumHomeFare } from "../domain/travel-routes";
 import { getUsableRoutes } from "../domain/transport";
 import { otherCityItemsMissing, unmetConditionLabels } from "./condition-explain";
 import type { Condition } from "../content/condition-schemas";
-import { landmarkMapScene, lastMapScene } from "./fixture-template";
+import { dateMapSceneIds, landmarkMapScene, lastMapScene } from "../content/map-scene-roles";
 import { meets } from "../domain/conditions";
 import { DAY_START, getTimePeriod, NIGHT_START } from "../domain/travel";
 
@@ -134,18 +134,23 @@ const epilogueOnScreen = (state: GameState): boolean =>
 
 /**
  * The city's last map scene (Debug and tests only; docs/17 stage 3c-1: the game tells no city finale apart): the scene the map
- * starts after which the city's epilogue (cityEpilogueId) opens (fixture-template.ts lastMapScene).
+ * starts after which the city's epilogue (cityEpilogueId) opens (map-scene-roles.ts lastMapScene).
  */
 export const cityFinaleSceneId = (cityId: string): string | undefined =>
   lastMapScene(scenes, getCityContent(cityId).travel.events, cityId)?.scene.id;
 
-/** The scene a landmark's map event opens (Debug, tests; docs/17 stage 3c-2: fixture-template.ts landmarkMapScene). */
+/** The scene a landmark's map event opens (Debug, tests; docs/17 stage 3c-2: map-scene-roles.ts landmarkMapScene). */
 export function landmarkSceneId(landmarkId: string): string | undefined {
   const cityId = landmarks.find((item) => item.id === landmarkId)?.cityId;
   return cityId ? landmarkMapScene(scenes, getCityContent(cityId).travel, cityId, landmarkId)?.id : undefined;
 }
 /** The landmark whose map event opens a scene (landmarkSceneId), if any. */
 export const landmarkOfMapScene = (sceneId: string) => landmarks.find((item) => landmarkSceneId(item.id) === sceneId);
+/**
+ * The dates of a city's map (Debug and tests only; docs/17 stage 5: no map event says it is one), in the map's order: its
+ * scenes the map starts but its landmarks' and its last (map-scene-roles.ts dateMapSceneIds).
+ */
+export const cityDateSceneIds = (cityId: string): string[] => dateMapSceneIds(scenes, getCityContent(cityId).travel, landmarks, cityId);
 
 /**
  * Open a scene the map starts as its map event opens it (Debug's 観光地, tests; docs/17 stage 3c-2): the party at its place, its map
@@ -241,10 +246,11 @@ export function playLandmarkScene(state: GameState, sceneId: string, options: Pl
 
 /**
  * The current city's next main map scene to play (docs/17 stage 3c-1: the map event has the scene's ID), if any: shown on the map
- * now and not done, a landmark's scene first, in the map's order.
+ * now and not done, not a date (cityDateSceneIds), a landmark's scene first, in the map's order.
  */
 function nextMapScene(state: GameState): string | undefined {
-  const open = getCityContent(state.currentCityId).travel.events.filter((event) => event.category === "main" && sceneWithoutMoment(event.id) &&
+  const dates = cityDateSceneIds(state.currentCityId);
+  const open = getCityContent(state.currentCityId).travel.events.filter((event) => !dates.includes(event.id) && sceneWithoutMoment(event.id) &&
     isTravelEventUnlocked(state, event.id) && !isCompletedTravelEvent(state, event.id));
   return (open.find((event) => landmarkOfMapScene(event.id)) ?? open[0])?.id;
 }

@@ -25,6 +25,7 @@
         "latitude": 41.37889,
         "longitude": 60.35806,
         "backgroundId": "uz_bg_khiva_kunya_ark",
+        "photoAssetId": "uz_img_khiva_kunya_ark",
         "openingWindows": [
           {
             "start": 540,
@@ -74,6 +75,7 @@
         "latitude": 41.3775,
         "longitude": 60.3599,
         "backgroundId": "uz_bg_khiva_juma_mosque",
+        "photoAssetId": "uz_img_khiva_juma_mosque",
         "openingWindows": [
           {
             "start": 540,
@@ -123,6 +125,7 @@
         "latitude": 41.37838,
         "longitude": 60.36165,
         "backgroundId": "uz_bg_khiva_tash_hauli",
+        "photoAssetId": "uz_img_khiva_tash_hauli",
         "openingWindows": [
           {
             "start": 540,
@@ -172,6 +175,7 @@
         "latitude": 41.3766,
         "longitude": 60.3605,
         "backgroundId": "uz_bg_khiva_islam_khoja",
+        "photoAssetId": "uz_img_khiva_islam_khoja",
         "openingWindows": [
           {
             "start": 540,
@@ -221,6 +225,7 @@
         "latitude": 41.3783,
         "longitude": 60.35797,
         "backgroundId": "uz_bg_khiva_kalta_minor",
+        "photoAssetId": "uz_img_khiva_kalta_minor",
         "openingWindows": [
           {
             "start": 360,
@@ -262,6 +267,7 @@
         "latitude": 41.37688,
         "longitude": 60.35938,
         "backgroundId": "uz_bg_khiva_pahlavan_mahmud",
+        "photoAssetId": "uz_img_khiva_pahlavan_mahmud",
         "openingWindows": [
           {
             "start": 360,
@@ -303,6 +309,7 @@
         "latitude": 41.37801,
         "longitude": 60.35773,
         "backgroundId": "uz_bg_khiva_muhammad_amin_khan",
+        "photoAssetId": "uz_img_khiva_muhammad_amin_khan",
         "openingWindows": [
           {
             "start": 360,
@@ -344,6 +351,7 @@
         "latitude": 41.37823,
         "longitude": 60.35725,
         "backgroundId": "uz_bg_khiva_ota_darvoza",
+        "photoAssetId": "uz_img_khiva_ota_darvoza",
         "openingWindows": [
           {
             "start": 360,
@@ -385,6 +393,7 @@
         "latitude": 41.37718,
         "longitude": 60.36217,
         "backgroundId": "uz_bg_khiva_palvan_darvoza",
+        "photoAssetId": "uz_img_khiva_palvan_darvoza",
         "openingWindows": [
           {
             "start": 360,
@@ -426,6 +435,7 @@
         "latitude": 41.38162,
         "longitude": 60.36119,
         "backgroundId": "uz_bg_khiva_bogcha_darvoza",
+        "photoAssetId": "uz_img_khiva_bogcha_darvoza",
         "openingWindows": [
           {
             "start": 360,
@@ -3632,7 +3642,6 @@
         "id": "uz_khiva_main_kunya_ark",
         "cityId": "khiva",
         "placeId": "khiva_kunya_ark",
-        "category": "main",
         "titleJa": "クフナ・アルクを巡る",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -3642,7 +3651,6 @@
         "id": "uz_khiva_main_juma_mosque",
         "cityId": "khiva",
         "placeId": "khiva_juma_mosque",
-        "category": "main",
         "titleJa": "ジュマ・モスクを巡る",
         "activityMinutes": 60,
         "contentStatus": "pending_content",
@@ -3652,7 +3660,6 @@
         "id": "uz_khiva_main_tash_hauli",
         "cityId": "khiva",
         "placeId": "khiva_tash_hauli",
-        "category": "main",
         "titleJa": "タシュ・ハウリ宮殿を巡る",
         "activityMinutes": 75,
         "contentStatus": "pending_content",
@@ -3662,7 +3669,6 @@
         "id": "uz_khiva_main_islam_khoja",
         "cityId": "khiva",
         "placeId": "khiva_islam_khoja",
-        "category": "main",
         "titleJa": "イスラム・ホジャ複合体を巡る",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -3672,7 +3678,6 @@
         "id": "uz_khiva_date_kalta_minor",
         "cityId": "khiva",
         "placeId": "khiva_kalta_minor",
-        "category": "date",
         "titleJa": "カルタ・ミノル外観を訪ねる",
         "activityMinutes": 45,
         "contentStatus": "pending_content",
@@ -3682,7 +3687,6 @@
         "id": "uz_khiva_date_pahlavan_mahmud",
         "cityId": "khiva",
         "placeId": "khiva_pahlavan_mahmud",
-        "category": "date",
         "titleJa": "パフラヴァン・マフムド廟前を訪ねる",
         "activityMinutes": 40,
         "contentStatus": "pending_content",
@@ -3692,7 +3696,6 @@
         "id": "uz_khiva_date_muhammad_amin_khan",
         "cityId": "khiva",
         "placeId": "khiva_muhammad_amin_khan",
-        "category": "date",
         "titleJa": "ムハンマド・アミン・ハン・マドラサ外観を訪ねる",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -3702,7 +3705,6 @@
         "id": "uz_khiva_date_ota_darvoza",
         "cityId": "khiva",
         "placeId": "khiva_ota_darvoza",
-        "category": "date",
         "titleJa": "オタ門を訪ねる",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -3712,7 +3714,6 @@
         "id": "uz_khiva_date_palvan_darvoza",
         "cityId": "khiva",
         "placeId": "khiva_palvan_darvoza",
-        "category": "date",
         "titleJa": "パルヴァン門を訪ねる",
         "activityMinutes": 30,
         "contentStatus": "pending_content",
@@ -3722,7 +3723,6 @@
         "id": "uz_khiva_date_bogcha_darvoza",
         "cityId": "khiva",
         "placeId": "khiva_bogcha_darvoza",
-        "category": "date",
         "titleJa": "バグチャ門・北側城壁を訪ねる",
         "activityMinutes": 30,
         "contentStatus": "pending_content",

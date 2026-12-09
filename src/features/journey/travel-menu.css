@@ -21,11 +21,10 @@
 .travel-tour-offer-note { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-map-frame .leaflet-control-zoom a { display: grid; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); line-height: 1; }
 .travel-map-marker-wrap { background: transparent; border: 0; }
-/* A place on the map (2026-11-27 user requests: the glyphs outlined in white stood out of the one UI, then the kinds and
-   where the couple are must still read at a glance): a disc of the light glass with a white rim and a soft shadow, its
-   glyphs each in the colour of its kind (PlaceMap.tsx markGlyphs; the legend the same): ◆ the story in the ink, ♥ a date
-   in the muted ink, ● the inn and such muted. Where the couple are, it is ringed in the current place's green (the
-   one green on the map); the selected one is the dark disc with the yellow glyph (below). */
+/* A place on the map (2026-11-27 user request: the glyphs outlined in white stood out of the one UI): a disc of the light
+   glass with a white rim and a soft shadow, the one mark of every place in the ink (PlaceMap.tsx MARK_GLYPH; docs/17
+   stage 5, 2026-12-07 user decision: no story, date or hotel kind). Where the couple are, it is ringed in the current
+   place's green (the one green on the map); the selected one is the dark disc with the white glyph (below). */
 .travel-map-marker {
   display: flex;
   align-items: center;
@@ -37,11 +36,8 @@
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow);
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
-  letter-spacing: -0.08em;
 }
-.travel-map-glyph.is-main { color: var(--ds-ink); }
-.travel-map-glyph.is-date { color: var(--ds-ink-muted); }
-.travel-map-glyph.is-other { color: var(--ds-ink-muted); }
+.travel-map-glyph { color: var(--ds-ink); }
 .travel-map-marker.is-selected .travel-map-glyph { color: inherit; }
 /* Where the couple are: the disc ringed in the current place's green (the legend's 「輪つき」), its white rim outside. */
 .travel-map-marker.is-here { position: relative; border: var(--ds-edge-thick) solid var(--ds-here); box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow); }
@@ -238,7 +234,7 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 .travel-map-marker-wrap:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); border-radius: 50%; box-shadow: var(--ds-focus-halo); }
 
 /* The selected row (§3.6): a dark edge all round the row and the chosen ground, then the hint strip (or
-   its choices) inside it. No mark before its name (2026-11-13 user decision, like the cards: no ◆ badge).
+   its choices) inside it. No mark before its name (2026-11-13 user decision, like the cards).
    Drawn inside the row (no border or margin), so selecting a row never moves what is under the finger. */
 .travel-destination.is-selected { border-radius: var(--ds-radius-control); background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow); }
 
