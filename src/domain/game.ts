@@ -121,12 +121,10 @@ export function createGame(
     unlockedEventIds: [],
     confessionStatus: initial?.confessionStatus ?? "none",
     endingReached: false,
-    activeTourism: null,
     discoveredClueIds: [],
     visitedLandmarkIds: [],
     completedEpisodeIds: [],
     completedCityIds: [],
-    completedGuideIds: [],
   };
 }
 
@@ -141,12 +139,7 @@ export function setNames(
   heroineName: string,
   playerNameReading?: string,
 ): GameState {
-  if (
-    state.activeDate ||
-    state.activeTourism ||
-    state.activeScene
-  )
-    return state;
+  if (state.activeDate || state.activeScene) return state;
   const player = nameSchema.safeParse(playerName),
     heroine = nameSchema.safeParse(heroineName),
     reading = playerNameReading === undefined ? undefined : nameReadingSchema.safeParse(playerNameReading);
@@ -228,7 +221,7 @@ function applyStep(
 export function startDate(state: GameState, dateId: string, nextRoll: () => number = secureRomanceRoll, decided = false): GameState {
   const date = dates.find((item) => item.id === dateId);
   if (!date) return state;
-  const impossible = !dateBelongsToCity(state, date) || !!(state.activeDate || state.activeTourism || state.activeScene) ||
+  const impossible = !dateBelongsToCity(state, date) || !!(state.activeDate || state.activeScene) ||
     ((date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(dateId));
   if (decided ? impossible : !getDateAvailability(state, dateId).available) return state;
   const placeId = getCityContent(state.currentCityId).travel.events.find((item) => item.id === dateId)?.placeId ?? state.travel.currentPlaceId;
@@ -502,7 +495,7 @@ export function finishDate(
 export function validateGameState(input: unknown): GameState {
   const state = gameStateSchema.parse(input);
   validateTravelState(state);
-  if (state.activeScene && (state.activeDate || state.activeTourism))
+  if (state.activeScene && state.activeDate)
     throw new Error("道中の交流と他の進行が重複しています。");
   validateOccasionState(state);
   validateSceneState(state);

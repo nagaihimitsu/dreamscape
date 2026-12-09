@@ -31,7 +31,7 @@ function act(state: GameState, action: PlayerAction): GameState {
 const offered = (state: GameState, kind: PlayerAction["kind"]) => listPlayerActions(state).filter((action) => action.kind === kind);
 const book = (state: GameState, offerId: string = testTour.desk.id) => act(state, { kind: "book_tour", tourId: testTour.tourId, offerId });
 const rest = (state: GameState) => act(state, offered(state, "rest")[0]);
-/** Play the open scenes until `done` holds: guides closed, observations left, quizzes answered right, encounters with their first choice. */
+/** Play the open scenes until `done` holds: observations left, quizzes answered right, encounters with their first choice. */
 function playUntil(initial: GameState, done: (state: GameState) => boolean): GameState {
   let state = initial;
   for (let step = 0; !done(state); step++) {
@@ -40,8 +40,7 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
     if (called) { state = validateGameState(called); continue; }
     const actions = listPlayerActions(state);
     const first = (...kinds: PlayerAction["kind"][]) => kinds.map((kind) => actions.find((action) => action.kind === kind)).find(Boolean);
-    const action = first("guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
-      "scene_next");
+    const action = first("observation_next", "scene_choose", "scene_finish", "scene_next");
     expect(action, `no action to go on with: ${actions.map((item) => item.kind).join(", ")}`).toBeDefined();
     state = act(state, action!);
   }
@@ -86,7 +85,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
       { kind: "book_tour", tourId: testTour.tourId, offerId: "web" }]);
     // Away from the hotel only the website sells it.
     const away = act(state, { kind: "travel", eventId: "smp_mihon_special_b_market", mode: "walk" });
-    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeScene && !current.occasion);
+    const atMarket = playUntil(away, (current) => !current.activeScene && !current.occasion);
     expect(atMarket.travel.currentPlaceId).toBe("mihon_market");
     expect(getTourOffers(atMarket).map((choice) => choice.offer.id)).toEqual(["web"]);
   });
@@ -181,7 +180,8 @@ describe("the tour day (tour stage 2a)", () => {
     expect(morning.occasion).toMatchObject({ kind: "visit", eventId: testTour.eventId, landmarkId: testTour.placeId });
     expect(morning.visitedLandmarkIds).toContain(testTour.placeId);
     expect(tourLegsBetween(booked, morning).map((leg) => leg.id)).toEqual(["out"]);
-    expect(morning.activeTourism?.phase).toBe("guide");
+    // The visit's main part: the landmark's scene (its guide, observation and quiz; docs/17 stage 3b).
+    expect(morning.activeScene?.sceneId).toBe(testTour.eventId);
   });
 
   it("goes back to the hotel after the visit: the back leg, the end at the schedule's last minute", () => {

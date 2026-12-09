@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCityContent } from "../content";
 import { createGame } from "./game";
-import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, sleepAtHotel, waitForTravel } from "./travel-game";
-import { closeTourism } from "./tourism";
+import { beginTravelEvent, getTravelEventAvailability, sleepAtHotel, waitForTravel } from "./travel-game";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
 
 class MemoryStorage implements StorageLike {
@@ -33,7 +32,7 @@ describe("a destination with no walking route home", () => {
       expect(started.travel.returnReserve).toBe(10);
       expect(started.travelBudget).toBe(10);
       // Once the scene is over, the already-reserved fare pays for the return.
-      const afterScene = { ...started, activeTourism: null, occasion: null,
+      const afterScene = { ...started, activeScene: null, occasion: null,
         travel: { ...started.travel, minute: started.travel.activeEvent!.endMinute, activeEvent: null } };
       const home = sleepAtHotel(afterScene, "taxi", afterScene.revision);
       expect(home.travel.currentPlaceId).toBe("p_hotel");
@@ -66,7 +65,9 @@ describe("a destination with no walking route home", () => {
       if (loaded.status !== "loaded") throw new Error("Expected active travel to load");
       expect(loaded.state).toEqual(started);
       expect(beginTravelEvent(loaded.state, "milano_duomo_episode", "walk", base.revision)).toBe(loaded.state);
-      const complete = finishTravelEventIfComplete(loaded.state, closeTourism(loaded.state, loaded.state.revision));
+      // Once the visit is over (its scene played; here left in memory), the reserved fare pays for the return.
+      const complete = { ...loaded.state, activeScene: null, occasion: null,
+        travel: { ...loaded.state.travel, minute: loaded.state.travel.activeEvent!.endMinute, activeEvent: null } };
       const waited = waitForTravel(complete, 30, complete.revision);
       expect(waited.travel.returnReserve).toBe(4);
       expect(saveGame(storage, waited, started).ok).toBe(true);

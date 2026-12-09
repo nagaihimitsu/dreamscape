@@ -122,7 +122,7 @@ export const sceneEvidenceCount = (rule: Pick<SceneReasoning, "correctClueIds">)
  */
 export function canToggleSceneClue(state: GameState, clueId: string): boolean {
   const open = openReasoning(state);
-  if (!open || state.activeTourism || !open.rule.caseClueIds.includes(clueId)) return false;
+  if (!open || !open.rule.caseClueIds.includes(clueId)) return false;
   const selected = open.reasoning.selectedClueIds;
   return selected.includes(clueId) || selected.length < sceneEvidenceCount(open.rule) || open.rule.kind === "contradiction";
 }
@@ -139,13 +139,13 @@ export function selectSceneClue(state: GameState, clueId: string, expectedRevisi
 /** The evidence button (ReasoningPanel): enabled once the chosen clues reach the count. */
 export function canSubmitSceneEvidence(state: GameState): boolean {
   const open = openReasoning(state);
-  return !!open && !state.activeTourism && open.reasoning.selectedClueIds.length === sceneEvidenceCount(open.rule);
+  return !!open && open.reasoning.selectedClueIds.length === sceneEvidenceCount(open.rule);
 }
 
 /** 追及 (B): Ink reads on with reasoning_action "press" (its `<scene>_press` lines, then back to the stop when it says so). */
 export function pressSceneClaim(state: GameState, expectedRevision: number): GameState {
   const open = openReasoning(state);
-  if (state.revision !== expectedRevision || !open || state.activeTourism || open.rule.kind !== "contradiction") return state;
+  if (state.revision !== expectedRevision || !open || open.rule.kind !== "contradiction") return state;
   return returnFromSceneCall(state, { ...open.active, reasoning: { ...open.reasoning, pressed: true } }, { reasoning_action: "press", evidence_result: "" });
 }
 

@@ -83,7 +83,6 @@ description: 弟と小劇場を切り盛りする。遠くの客にも別れが�
 
 // 観光案内。
 === brera_case_guide ===
-# scene: guide
 # background: milano_brera_case
 # speaker: narrator
 ブレラ宮殿の中庭で、赤と青の布を肩にかけた男が歩幅を測っていた。四歩で立ち止まり、一歩だけ戻る。
@@ -95,13 +94,16 @@ description: 弟と小劇場を切り盛りする。遠くの客にも別れが�
 その三歩で、客はあんたを忘れるのよ
 # speaker: narrator
 二人はこちらを見ず、そのまま絵画館へ入った。
--> END
+->->
 
 // ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
 # scene
 # title: 青い布をほどくまで
 # person: milano_mina
+# observe: brera_case
+-> brera_case_guide ->
+-> observe ->
 # background: milano_brera_date
 # speaker: narrator
 《接吻》の前に、赤と青の布を肩にかけた二人がいた。中庭で歩幅を測っていた男女だ。

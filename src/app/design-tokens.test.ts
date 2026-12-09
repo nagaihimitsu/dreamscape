@@ -333,7 +333,7 @@ describe("the design's rules", () => {
   });
 
   it("changes a layout in the code at the stylesheets' screen sizes", () => {
-    const queries = ["src/features/tourism/TourismScreen.tsx", "src/features/journey/free-time-layout.ts"]
+    const queries = ["src/features/tourism/LandmarkObservation.tsx", "src/features/journey/free-time-layout.ts"]
       .flatMap((path) => [...readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").matchAll(/"(\([^"]*(?:max|min)-(?:width|height)[^"]*)"/g)].map(([, query]) => query));
     expect(queries.length).toBeGreaterThan(0);
     expect(queries.flatMap(breakpointErrors)).toEqual([]);

@@ -111,7 +111,7 @@ const MARKS: Readonly<Record<string, string>> = {
 const STANDS: Readonly<Record<string, string>> = { close: "すぐそばに寄る", apart: "少し離れる", near: "いつもの位置" };
 /** A scene without a `# title:`: its kind from its knot's name (the first part found), else 「場面」. */
 const SCENE_KINDS: readonly [string, string][] = [
-  ["_arrival", "到着"], ["_epilogue", "エピローグ"], ["_guide", "観光案内"], ["_finale", "都市フィナーレ"],
+  ["_arrival", "到着"], ["_epilogue", "エピローグ"], ["_finale", "都市フィナーレ"],
   ["_main_", "メイン観光のクイズ"], ["_hotel_", "宿の場面"], ["_depart", "出発"], ["_arrive", "到着のあと"],
   ["_tour_", "ツアー"], ["_confession_lead", "告白の前置き"],
 ];

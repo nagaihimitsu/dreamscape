@@ -24,7 +24,6 @@ clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を�
 
 // 観光案内。
 === gt_delhi_qutb_minar_guide ===
-# scene: guide
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 # photo: gt_album_d015 # photo_caption: 見上げたら帽子がずり落ちた
@@ -68,13 +67,14 @@ clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を�
 # reaction: heroine,worried,question
 # voice: gt_delhi_qutb_minar_guide_005
 ……あの人、柵の高さ、測ってない？
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
 # scene
 # title: 抱けない柱
 # person: gt_delhi_qutb_man
+-> gt_delhi_qutb_minar_guide ->
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 塔の足元、低い柵に囲まれた黒い鉄の柱の前で、男が一人、柵の高さを手のひらで測っていた。

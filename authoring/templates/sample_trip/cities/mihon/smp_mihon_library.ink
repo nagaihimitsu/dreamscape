@@ -1,7 +1,7 @@
 // 【任意：特殊戦C】【場所のファイル】見本の図書室（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。見本の図書室と人物は架空。
 // - この1本に、図書室の観光案内と特殊戦C・証拠連結の会話を書く。書き方は朝市の場所のファイル（places/smp_mihon_market.ink）と同じ。
 //   knot の名前＝場面のID。本筋の knot の頭の札は # scene: だけ。1行目は INCLUDE modules.ink、次の行は -> DONE（VAR は書かない）。
-// - 本筋は、カタログ（tourism/catalog.json の guideStoryId と、観光地の欄の scene:）が「places/smp_mihon_library.<knot>」の住所で指す。
+// - 本筋は、観光地の欄の scene: が指す場面（特殊戦C）。案内は頭の札のない普通の knot で、その場面が -> smp_mihon_library_guide -> で呼ぶ（段階3b）。
 // - 特殊戦Cを外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE
@@ -48,18 +48,17 @@ title: 記録しか信じない司書
 description: 書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。
 :::
 
-// ───── 案内（本筋。すぐ上の欄の場面）。
+// ───── 案内（頭の札のない普通の knot。下の特殊戦Cの場面が最初に呼ぶ。段階3b）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
 // - 最初の行の # photo: は、図書室の絵（public/assets/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
 === smp_mihon_library_guide ===
-# scene: guide
 # background: smp_bg_mihon_library
 # speaker: narrator
 # photo: smp_album_library
 図書室の棚には、街の日誌が年ごとに並んでいる。いちばん古い背表紙は、手ずれで丸くなっていた。
 # speaker: heroine
 時計が止まった年の日誌も、ここにあるのかな
--> END
+->->
 
 // ───── 特殊戦C・証拠連結（地図から行く場面。推理の資料は scenes/catalog.json のこの場面の reasoning（kind: "connection"））。
 // - knot の名前は場面のID（地図の出来事と同じ）。書き方は朝市の特殊戦Bと同じで、C には追及がない（reasoning_action は
@@ -71,6 +70,9 @@ description: 書かれていないことは起きていない、が口癖。本�
 # scene
 # title: 記録にない約束
 # person: smp_mihon_io
+# observe: mihon_library
+-> smp_mihon_library_guide ->
+-> observe ->
 # background: smp_bg_mihon_library
 # speaker: smp_mihon_io
 # introduce: smp_mihon_io

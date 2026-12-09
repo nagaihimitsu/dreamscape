@@ -24,7 +24,6 @@ clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔�
 
 // 観光案内。
 === gt_delhi_humayun_tomb_guide ===
-# scene: guide
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # term: gt_term_humayun
@@ -64,13 +63,14 @@ clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔�
 # voice: gt_delhi_humayun_tomb_guide_005
 # photo: gt_album_d025 # photo_caption: 「……でも、ちょっとだけ想像しちゃった」
 ……でも、ちょっとだけ想像しちゃった。廟の中も見に行こう。水路沿いに歩いたら、正面から見えるはず
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
 # scene
 # title: 三人目の友達
 # person: gt_suresh
+-> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # leave: enemy

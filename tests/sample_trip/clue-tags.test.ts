@@ -11,7 +11,7 @@ import { applyChoiceEffects, applyDoneEffects, sceneById } from "../../src/domai
 import { screenFor } from "../../src/domain/screen";
 import { clueRecordAllowed } from "../../src/domain/tourism";
 import { beginTravelEvent } from "../../src/domain/travel-game";
-import { cityStart, sceneCallStep } from "../../src/dev/scenario-builders";
+import { cityStart, openLandmarkObservation, sceneCallStep } from "../../src/dev/scenario-builders";
 import { ClueBookPage } from "../../src/features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../../src/features/tourism/clue-source";
 
@@ -114,7 +114,8 @@ describe("a clue heard in conversation", () => {
 
   it("says nothing more for a clue the observation finds (its button gleams there), and counts several clues", () => {
     const start = cityStart("mihon");
-    const observing = { ...start, activeTourism: { landmarkId: MARKET, phase: "exploring", contentHash: "x", storyState: null, frame: null } } as GameState;
+    // The market's scene read to its observation (docs/17 stage 3b).
+    const observing = openLandmarkObservation(start, MARKET);
     expect(clueRecordedNotice(observing, { ...observing, discoveredClueIds: [RAIN] })).toBeNull();
     expect(clueRecordedNotice(start, start)).toBeNull();
     expect(clueRecordedNotice(start, { ...start, discoveredClueIds: [RAIN, "smp_obs_mihon_market_rows"] })).toBe("手がかり帳に2件を記録しました。");

@@ -57,37 +57,29 @@ beforeAll(() => {
 });
 
 describe("the moment record of a visit", () => {
-  it("orders the steps: negative, each main part with its after scenes (the observation's run from it: # at: observe), then positive; order rearranges the parts", () => {
+  it("orders the steps: negative, the landmark's scene with its after scenes (the observation's run from it: # at: observe), then positive", () => {
     const occasion = (parts: Occasion["parts"]): Occasion => ({ kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts, ran: [], at: null, started: [] });
     const keys = (parts: Occasion["parts"]) => occasionSteps(occasion(parts)).map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
-    expect(keys(["guide", "observe", "scene"])).toEqual([STALL, "main:guide", "main:observe", "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
-    // A talk after the guide and one after the quiz scene (in memory; `after battle` names it): right after their part, whatever the order.
-    for (const [id, priority] of [["smp_test_after_guide", "after guide"], ["smp_test_after_battle", "after battle"]] as const) {
-      const list = scenes as SceneEntry[];
-      const copy = { ...list.find((item) => item.id === "smp_mihon_clock_bell")!, id, priority };
-      list.push(copy);
-      undo.push(() => list.splice(list.indexOf(copy), 1));
-    }
-    expect(keys(["guide", "observe", "scene"])).toEqual([STALL, "main:guide", "smp_test_after_guide", "main:observe", "main:scene", "smp_test_after_battle",
-      "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
-    expect(keys(["scene", "observe", "guide"])).toEqual([STALL, "main:scene", "smp_test_after_battle", "main:observe", "main:guide", "smp_test_after_guide",
-      "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
+    expect(keys(["scene"])).toEqual([STALL, "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
+    // A talk after the quiz scene (in memory; `after battle` names it): right after it, before the positive numbers.
+    const list = scenes as SceneEntry[];
+    const copy = { ...list.find((item) => item.id === "smp_mihon_clock_bell")!, id: "smp_test_after_battle", priority: "after battle" as const };
+    list.push(copy);
+    undo.push(() => list.splice(list.indexOf(copy), 1));
+    expect(keys(["scene"])).toEqual([STALL, "main:scene", "smp_test_after_battle", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
   });
 
-  it("records the visit as it opens in any order, and runs the quiz scene first when the landmark's order says so", () => {
-    patch(tower(), { order: ["scene", "observe", "guide"] });
+  it("records the visit as it opens, and runs the landmark's scene as its one main part, its guide and observation in it (docs/17 stage 3b)", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     expect(trip.activeScene?.sceneId).toBe(STALL);
     expect(trip.visitedLandmarkIds).toContain(TOWER);
-    expect(trip.occasion).toMatchObject({ parts: ["scene", "observe", "guide"], at: STALL });
+    expect(trip.occasion).toMatchObject({ parts: ["scene"], at: STALL });
     const quiz = playUntil(trip, (state) => state.activeScene?.sceneId === tower().sceneId);
     expect(quiz.occasion?.ran).toEqual(["scene"]);
-    expect(quiz.activeTourism).toBeNull();
-    // After the quiz scene the observation comes, then the guide (a first visit).
-    const observing = playUntil(quiz, (state) => state.activeTourism?.phase === "exploring");
-    expect(observing.occasion?.ran).toEqual(["scene", "observe"]);
-    const guide = playUntil(observing, (state) => state.activeTourism?.phase === "guide");
-    expect(guide.occasion?.ran).toEqual(["scene", "observe", "guide"]);
+    // Its observation (`-> observe ->`) is a stop of the same scene.
+    const observing = playUntil(quiz, (state) => state.activeScene?.call === "observe");
+    expect(observing.activeScene?.sceneId).toBe(tower().sceneId);
+    expect(observing.occasion?.ran).toEqual(["scene"]);
   });
 });
 
@@ -97,13 +89,13 @@ describe("# then:", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     const end = trip.travel.activeEvent!.endMinute;
     expect(trip.occasion?.then).toMatchObject({ move: "mihon_market", eventId: "smp_mihon_special_b_market" });
-    const moved = playUntil(trip, (state) => !state.activeScene);
-    // The tower's guide never ran; the market's visit (its special shows on the map) opened from the move.
-    expect(moved.completedGuideIds).not.toContain(TOWER);
+    const moved = playUntil(trip, (state) => state.occasion?.eventId === "smp_mihon_special_b_market");
+    // The tower's scene (its guide among it) never ran; the market's visit (its special shows on the map) opened from the move.
+    expect(moved.seenSceneIds).not.toContain(tower().sceneId);
     expect(moved.travel.currentPlaceId).toBe("mihon_market");
     expect(moved.occasion).toMatchObject({ eventId: "smp_mihon_special_b_market", landmarkId: "mihon_market", moved: "walk" });
     expect(moved.travel.minute).toBe(end + 4);
-    expect(moved.activeTourism?.phase).toBe("guide");
+    expect(moved.activeScene).not.toBeNull();
     // A reload resumes at the same step and the move is not paid or made again.
     expect(restore(moved)).toEqual(moved);
   });

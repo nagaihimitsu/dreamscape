@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 
-// The game (GameApp, the shared content and the rules) and the play's screens (a date, a guide, free time, a scene) are files of their own, so the title page's first files stay small (2026-11-29: the title read
+// The game (GameApp, the shared content and the rules) and the play's screens (a date, an observation, free time, a scene) are files of their own, so the title page's first files stay small (2026-11-29: the title read
 // about 2.4 MB before it showed). A save's game shows once the game, its screens and the journey's part are all in
 // (JourneyContentGate); a title without a save needs the game only, and fetches the screens and the part once it is on
 // screen (2026-11-30: on a slow line they shared it with the files the title needs). No screen ever waits on screen for
@@ -11,9 +11,8 @@ type GameFiles = {
 };
 type ScreenFiles = {
   RomanceScene: typeof import("../features/romance/RomanceScene").RomanceScene;
-  TourismScreen: typeof import("../features/tourism/TourismScreen").TourismScreen;
-  /** A scene's observation (`-> observe ->`; docs/17 stage 3a), with the tourism screen's file. */
-  SceneObservationScreen: typeof import("../features/tourism/TourismScreen").SceneObservationScreen;
+  /** A scene's observation (`-> observe ->`; docs/17 stage 3a). */
+  SceneObservationScreen: typeof import("../features/tourism/LandmarkObservation").SceneObservationScreen;
   FreeTimeHub: typeof import("../features/journey/FreeTimeHub").FreeTimeHub;
   SceneScreen: typeof import("../features/journey/SceneScreen").SceneScreen;
 };
@@ -36,10 +35,10 @@ const game = once(() => Promise.all([import("./GameApp"), import("../content")])
   GameApp: app.GameApp, content: { loadJourneyContent: content.loadJourneyContent, journeyContentLoaded: content.journeyContentLoaded },
 })));
 const screens = once(() => Promise.all([
-  import("../features/romance/RomanceScene"), import("../features/tourism/TourismScreen"),
+  import("../features/romance/RomanceScene"), import("../features/tourism/LandmarkObservation"),
   import("../features/journey/FreeTimeHub"), import("../features/journey/SceneScreen"),
 ]).then(([romance, tourism, freeTime, encounter]): ScreenFiles => ({
-  RomanceScene: romance.RomanceScene, TourismScreen: tourism.TourismScreen, SceneObservationScreen: tourism.SceneObservationScreen,
+  RomanceScene: romance.RomanceScene, SceneObservationScreen: tourism.SceneObservationScreen,
   FreeTimeHub: freeTime.FreeTimeHub, SceneScreen: encounter.SceneScreen,
 })));
 
@@ -69,7 +68,7 @@ const notYet = () => null;
  */
 export function screenViews(): ScreenFiles {
   return screens.get() ?? {
-    RomanceScene: notYet, TourismScreen: notYet, SceneObservationScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet,
+    RomanceScene: notYet, SceneObservationScreen: notYet, FreeTimeHub: notYet, SceneScreen: notYet,
   } as unknown as ScreenFiles;
 }
 

@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // ハーン・ハリーリの場所のファイル（2026-12-07 に作り直した：remake_20261207/DESIGN.md 6章「ハーン・ハリーリ」・8章、SCENE_PLAN.md 6章・7章）。
 // 観光案内 → 推理クイズB（露店の主アドリー）→ 観察 → 観察の後のランタンの屋台（eg_cairo_khan_fanous）→ 本筋の後の路地のアフワ（カリーム。天井の下り3と、屋根の追いかけっこ）。
-// 順は tourism/catalog.json の order（guide・battle・observe）。
+// 案内と観察は、推理クイズの場面の中（頭の札の後の -> 案内の knot -> と、終わりの -> observe ->）。
 // 本筋は手紙の一度目の読みの後（::: episode の when: flag eg_letter_read_1）。前の晩の値切りは、到着の差しこみ（eg_cairo_hotel.ink の eg_cairo_arrival_stall）。
 // 実在のエル・フィシャウィ・カフェの店員・家族は作らない。カリームは一本入った路地の、別の小さなアフワの給仕（架空）。アドリーと娘も架空。
 
@@ -13,7 +13,6 @@ description: 屋根のある路地に店が続く古い市場。着いた晩に�
 image_asset: eg_img_cairo_khan_el_khalili
 scene: eg_cairo_main_khan_el_khalili_battle
 clues: eg_clue_cairo_adly_ledger eg_clue_cairo_adly_price_tag eg_clue_cairo_adly_shelf eg_obs_cairo_khan_el_khalili_shops eg_obs_cairo_khan_el_khalili_roof eg_obs_cairo_khan_el_khalili_alley
-order: guide scene observe
 :::
 
 // ───── 推理クイズBのケース資料（3枚）。正しい資料は帳面（売り先の行は十。十二艘とも売った、とは言えない）。
@@ -74,7 +73,6 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 // 市場の下の墓（クイズ1）・宮殿の町（クイズ2）・カフェの客（クイズ3）は言わない。
 // 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（着いた晩に自分も値切ったので、比べて笑う）。
 === eg_cairo_khan_el_khalili_guide ===
-# scene: guide
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
 石の門をくぐると、路地に屋根がかかっていた。着いた晩は、ランタンの灯りばかり見ていて、屋根があるのに気づかなかった。
@@ -103,7 +101,7 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 # speaker: narrator
 # term: eg_term_ahwa
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
--> END
+->->
 
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 設計 8章「露店の主アドリー：娘の宿題（観光の問題集）を手伝ってくれたら、帳面を見せる」。3問は娘の問題集の問い（前の稿の3問の中身のまま）。
@@ -122,6 +120,8 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 # on_done: clue eg_clue_cairo_adly_ledger
 # person: eg_adly
 # person: eg_hazem
+# observe: cairo_khan_el_khalili
+-> eg_cairo_khan_el_khalili_guide ->
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
 あの晩の露店は、あらためて見ると、ずいぶん小さかった。
@@ -417,6 +417,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ……「金の舟」って、わたしの舟のことだよね。たぶん
+-> observe ->
 -> END
 
 === eg_cairo_main_khan_el_khalili_battle_claim ===
@@ -440,7 +441,8 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 
 // ───── ランタンの屋台（観察の後。本筋の後に来る）。ラマダンの灯りのファヌースを、一年中の飾りとして売っている（文化 A1 の注意）。
 // 電池式の小さな物（安全。設計 6章）。カリフを迎えたランタンの話は「言われている」伝説（S47）、語はギリシア語から（W17）。
-// 売り子は、アドリーの露店の向かいの屋台の人。本筋で「金の舟」の噂を路地に転がした人（本筋を見ていれば、最初にひと言）。
+// 売り子は、アドリーの露店の向かいの屋台の人。本筋で「金の舟」の噂を路地に転がした人（本筋を見ていれば、最初にひと言。観察は本筋の場面の
+// 終わりで開くので、条件は started <本筋の場面>）。
 === eg_cairo_khan_fanous ===
 # scene
 # title: 一年中のランタン
@@ -453,7 +455,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: heroine
 # emotion: happy
 全部灯ったら、すごそう……
-{ cond("episode eg_cairo_main_khan_el_khalili"):
+{ cond("started eg_cairo_main_khan_el_khalili_battle"):
     # speaker: eg_cairo_fanous_seller
     おっ、金の舟の人だ
     # speaker: heroine

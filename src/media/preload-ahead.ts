@@ -12,7 +12,8 @@ import { openOccasion } from "../domain/occasion";
 import { wornCostume } from "../domain/outfits";
 import { sceneConditionReader } from "../domain/scene-conditions";
 import { scenePerson, speakingPerson } from "../domain/scene-person";
-import { activeGuideStoryId, openObservationLandmark } from "../domain/tourism";
+import { openObservationLandmark } from "../domain/tourism";
+import { sceneById } from "../domain/scene-effects";
 import { observationPhotoIds } from "../content/tourism-schemas";
 import { beginTravelEvent, type TravelMode } from "../domain/travel-game";
 import { miniGameArtPath } from "../minigames/tag";
@@ -57,7 +58,7 @@ function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "
 }
 
 /**
- * The story scene on screen, in GameApp's order of screens (a scene, a guide, a date), or null: none, or one whose story cannot be read (changed content keeps its own screen's message).
+ * The story scene on screen, in GameApp's order of screens (a scene, a date), or null: none, or one whose story cannot be read (changed content keeps its own screen's message).
  */
 export function sceneStoryOnScreen(state: GameState): SceneStory | null {
   const scene = sceneStoryOf(state);
@@ -74,13 +75,6 @@ function sceneStoryOf(state: GameState): SceneStory | null {
       return { storyId: encounter.storyId, storyState: encounter.storyState, frame: encounter.frame,
         look: { sceneId: definition.id, cityId: cityOfScene(definition, state), enemyFigure: person?.characterId ?? "enemy",
           ...landmarkPhoto(sceneLandmarkId(definition)) } };
-    }
-    const tourism = state.activeTourism;
-    if (tourism) {
-      const storyId = tourism.phase === "guide" ? activeGuideStoryId(tourism) : null;
-      const cityId = landmarks.find((landmark) => landmark.id === tourism.landmarkId)?.cityId;
-      return storyId && tourism.frame && tourism.storyState ? { storyId, storyState: tourism.storyState, frame: tourism.frame,
-        look: { sceneId: tourism.landmarkId, cityId, ...landmarkPhoto(tourism.landmarkId) } } : null;
     }
     const date = state.activeDate;
     const definition = date && dates.find((item) => item.id === date.dateId);
@@ -121,19 +115,18 @@ export function freeTimeRequests(cityId: string, priority: PreloadPriority): Pre
 }
 
 /**
- * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): while its
- * visit is open, "soon" as it is observed and "idle" while its guide reads.
+ * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): "soon" while
+ * a scene's observation (`-> observe ->`; docs/17 stage 3a) is open, and "idle" while a scene that opens it (`# observe:`)
+ * reads on.
  */
 export function observationRequests(state: GameState): PreloadRequest[] {
   const paths = (ids: readonly (string | undefined)[], priority: PreloadPriority): PreloadRequest[] => ids.flatMap((id) => {
     const path = id ? tourismAssets.find((asset) => asset.id === id)?.path : undefined;
     return path ? [{ kind: "image" as const, key: path, priority }] : [];
   });
-  const tourism = state.activeTourism;
-  // A scene's observation (`-> observe ->`; docs/17 stage 3a) as a visit's.
-  const observed = tourism ? undefined : openObservationLandmark(state);
-  const landmark = landmarks.find((item) => item.id === (tourism?.landmarkId ?? observed));
-  return landmark ? paths(observationPhotoIds(landmark).slice(1), !tourism || tourism.phase === "exploring" ? "soon" : "idle") : [];
+  const observed = openObservationLandmark(state);
+  const landmark = landmarks.find((item) => item.id === (observed ?? (state.activeScene && sceneById(state.activeScene.sceneId)?.observe)));
+  return landmark ? paths(observationPhotoIds(landmark).slice(1), observed ? "soon" : "idle") : [];
 }
 
 /**

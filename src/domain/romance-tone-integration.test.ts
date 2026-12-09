@@ -10,7 +10,7 @@ import { deriveRelationshipTone } from "./romance-tone";
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
   const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
-  return validateGameState({ ...state, activeTourism: null });
+  return validateGameState({ ...state, activeScene: null, occasion: null });
 }
 
 function storyVariables(state: GameState) {

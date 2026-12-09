@@ -101,7 +101,6 @@ description: 階段ピラミッドの周壁の前で、寝そべって彫られ�
 image_asset: eg_img_cairo_saqqara
 scene: eg_cairo_main_saqqara_battle
 clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_curse eg_clue_cairo_horemheb
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_saqqara_six_steps
@@ -150,7 +149,6 @@ clear_description: 本物の墓の呪いの文は、墓の世話をする神官�
 
 // 【観光案内】クイズの答えは言わない。
 === eg_cairo_saqqara_guide ===
-# scene: guide
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
 台地の上は、砂と石の色しかなかった。その中に、長い石の壁が続いている。
@@ -195,7 +193,7 @@ clear_description: 本物の墓の呪いの文は、墓の世話をする神官�
 来た道を戻るころには、日の傾きが少し変わっていた。周壁の溝に、細い影ができている。
 # speaker: heroine
 あ、今の光、きれい。帰る前に、あの扉の写真を撮っておきたいな
--> END
+->->
 
 // 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // 場面の意図：
@@ -217,6 +215,8 @@ clear_description: 本物の墓の呪いの文は、墓の世話をする神官�
 # on_done: clue eg_clue_cairo_saqqara_curse
 # on_done: clue eg_clue_cairo_horemheb
 # person: eg_hatem
+# observe: cairo_saqqara
+-> eg_cairo_saqqara_guide ->
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
 周壁の前の砂の上に、男が一人、うつぶせに倒れていた。
@@ -613,6 +613,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 サッカラに？
 # speaker: eg_hatem
 ……降るかもしれない
+-> observe ->
 -> END
 
 // ───── 【差しこみ・訪問の後】のぞき穴の王（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。

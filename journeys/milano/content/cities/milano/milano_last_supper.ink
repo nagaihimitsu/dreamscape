@@ -72,7 +72,6 @@ clear_description: 三秒のままの録音をしまい、旧食堂を出る。
 
 // 観光案内。
 === last_supper_guide ===
-# scene: guide
 # background: milano_refectory
 # speaker: narrator
 旧食堂に入った瞬間、絵の横幅を目で追うだけで首が動いた。{heroine_name}はスマホを出しかけて、鞄の底にしまう。
@@ -86,13 +85,16 @@ clear_description: 三秒のままの録音をしまい、旧食堂を出る。
 いいえ。でも、あの人に何か必要なら……
 # speaker: narrator
 声をかける前に、女性が首を振った。
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_last_supper_01 ===
 # scene
 # title: 五本の指で話す人
 # person: milano_ida
+# observe: last_supper
+-> last_supper_guide ->
+-> observe ->
 # background: milano_refectory
 # speaker: heroine
 お水、いりますか？

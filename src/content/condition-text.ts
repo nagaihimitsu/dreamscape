@@ -12,7 +12,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `item <item> held` (`obtained`・`gifted`・`used`・`left_behind`) | `item` |
  * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
  * | `started <scene>` (the scene on screen or seen; docs/17 stage 2c-3b, for the epilogue's `epilogue_started`) | `sceneStarted` |
- * | `visited <landmark>` / `guide <landmark>` | `landmarkVisited` / `guideRead` |
+ * | `visited <landmark>` | `landmarkVisited` |
  * | `episode <episode>` / `city <city>` | `episodeCompleted` / `cityCompleted` |
  * | `episodes <city> >= 1` | `episodesCompleted` |
  * | `date <date>` | `datePlayed` |
@@ -67,7 +67,9 @@ function leafOf(words: string[]): Condition {
     case "done": return { sceneDone: one("done <scene>") };
     case "started": return { sceneStarted: one("started <scene>") };
     case "visited": return { landmarkVisited: one("visited <landmark>") };
-    case "guide": return { guideRead: one("guide <landmark>") };
+    // The guide is a knot of its landmark's scene from docs/17 stage 3b: the scene's done covers it.
+    case "guide": throw new Error("The condition guide <landmark> is gone: the guide is read in its landmark's scene now, so write done <scene> " +
+      "(that scene's ID; docs/17 stage 3b)");
     case "episode": return { episodeCompleted: one("episode <episode>") };
     case "city": return { cityCompleted: one("city <city>") };
     case "date": return { datePlayed: one("date <date>") };
@@ -144,7 +146,7 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 }
 
 const NAMED: Record<string, string> = {
-  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited", guideRead: "guide",
+  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started", landmarkVisited: "visited",
   episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",

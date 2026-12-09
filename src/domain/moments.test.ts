@@ -102,7 +102,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     existing.then = then;
     undo.push(() => { existing.then = before; });
     const debug = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ...relationshipAt.accepted, roll: "positive" });
-    let state = restore({ ...debug, activeTourism: null });
+    let state = restore({ ...debug, occasion: null, activeScene: null });
     // The confession needs three dates done (romance/progression.json).
     for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) {
       state = startDate(state, dateId, () => 0);
@@ -258,7 +258,7 @@ describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden
     expect(saveGame(new MemoryStorage(), late.moved).ok).toBe(true);
   });
 
-  it("does not record a visit without its main part: the landmark's first real visit keeps its guide (3.9 (b))", () => {
+  it("does not record a visit without its main part: the landmark's first real visit opens its scene (3.9 (b))", () => {
     addTalk("zz_test_onward", "delhi", [{ visit: "delhi_red_fort" }], -1, 0, { then: { move: "delhi_jama_masjid" } });
     addTalk("zz_test_at_jama", "delhi", [{ visit: "delhi_jama_masjid" }], -1);
     const start = cityStart("delhi");
@@ -271,13 +271,12 @@ describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden
     expect(saveGame(new MemoryStorage(), empty).ok).toBe(true);
     const free = playUntil(empty, (state) => !state.occasion && !state.activeScene);
     expect(free.visitedLandmarkIds).not.toContain("delhi_jama_masjid");
-    // The night, then the map's departure there next morning: the first real visit opens with its guide.
+    // The night, then the map's departure there next morning: the first real visit opens the landmark's scene (its guide in it).
     const morning = playUntil(restore(applyPlayerAction(free, (state) => sleepAtHotel(state, "walk", state.revision, undefined, () => 0), () => 0)),
       (state) => state.travel.day === 2 && !state.occasion);
     const visit = restore(applyPlayerAction(morning, (state) => beginTravelEvent(state, "gt_delhi_main_jama_masjid", "walk", state.revision, () => 0), () => 0));
-    // The Golden Triangle's visits have no observation (2026-11-11, the user's decision).
-    expect(visit.occasion?.parts).toEqual(["guide", "scene"]);
-    expect(visit.activeTourism?.phase).toBe("guide");
+    expect(visit.occasion?.parts).toEqual(["scene"]);
+    expect(visit.activeScene?.sceneId).toBe("gt_delhi_main_jama_masjid_battle");
   });
 });
 

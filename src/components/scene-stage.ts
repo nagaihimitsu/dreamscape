@@ -76,14 +76,13 @@ export type StageFocus = { heroine?: PortraitFocus } & { [place in OppositePlace
 /**
  * A scene's stage by its kind (the screens' and content:build's one rule; 2026-11-13): the heroine from the start but in
  * a scene a bare `# scene` writes; opposite her, `enemyFigure` for `# speaker: enemy` (the scene's `# person:` with a figure), in such a scene without one the generic stranger at the enemy's cued
- * lines. A date and a guide put no one there for `enemy` (their `# speaker: enemy` sends a person off).
+ * lines. A date puts no one there for `enemy` (its `# speaker: enemy` sends a person off).
  */
 export function sceneStageOf(kind: SceneKind, enemyFigure?: string): StageScene {
   switch (kind) {
     case "scene":
       return enemyFigure ? { enemyFigure } : { enemyStandIn: "enemy" };
     case "date":
-    case "guide":
       return { heroineFromStart: true };
   }
 }

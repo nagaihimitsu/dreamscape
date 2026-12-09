@@ -1,9 +1,4 @@
-import { storyFrom } from "./ink-story";
 import { hasObservation, observationPhotoIds, type LandmarkDefinition, type TourismCatalog } from "../src/content/tourism-schemas";
-import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
-import { forEachCondAssignment } from "./scene-conditions";
-import { parseStoryTags, type TagContext } from "../src/content/tags";
-import type { DialogueObserver } from "./dialogue-line-validation";
 import { unique } from "./content-validation-utils";
 
 /**
@@ -26,24 +21,16 @@ export function observationPhotoProblem(landmark: LandmarkDefinition, catalog: P
 }
 
 /**
- * Tourism is optional. A guide walked here grants no effects and asks no Ink choices; a guide with choices
- * (or in a place file) is walked as a scene instead (walkedAsScene).
- * The image files themselves are checked by checkTourismImages (content-images.ts).
+ * A city's landmarks, their photos and clues. A landmark's guide and observation are in its scene (docs/17 stage 3b), walked as
+ * that scene. The image files themselves are checked by checkTourismImages (content-images.ts).
  */
 export function validateTourism(
   catalog: TourismCatalog,
   cityId: string,
   plannedLandmarkIds: string[],
-  stories: Record<string, string>,
-  context: TagContext,
-  observeForStory?: (storyId: string) => DialogueObserver,
-  /** How messages name a story's Ink file (its real path). */
-  storyLabel: (storyId: string) => string = (storyId) => `${storyId}.ink`,
-  /** A guide content:build walks as a scene instead (a place file's knot, or a guide with choices; stage 3a): counted, not walked here. */
-  walkedAsScene: (guideStoryId: string) => boolean = () => false,
   /** The questions of the city's scenes' quizzes (`::: quiz` in a `# scene`, docs/17 stage 2): a clue of the city may name them. */
   sceneQuestionIds: ReadonlySet<string> = new Set(),
-): number {
+): void {
   unique(
     catalog.landmarks.map((item) => item.id),
     "tourism landmark ID",
@@ -60,7 +47,6 @@ export function validateTourism(
     catalog.clues.map((item) => item.factId),
     "tourism fact ID",
   );
-  let guideCount = 0;
   for (const landmark of catalog.landmarks) {
     if (landmark.cityId !== cityId || !plannedLandmarkIds.includes(landmark.id))
       throw new Error(`Unknown tourism city/landmark: ${landmark.id}`);
@@ -73,61 +59,6 @@ export function validateTourism(
       if (!clue || clue.landmarkId !== landmark.id)
         throw new Error(`Unknown or mismatched tourism clue: ${clueId}`);
     }
-    // A landmark without a guide (stage 2b) has no guide to check.
-    const guideStoryId = landmark.guideStoryId;
-    if (!guideStoryId) continue;
-    if (walkedAsScene(guideStoryId)) { guideCount++; continue; }
-    const compiled = stories[guideStoryId];
-    if (!compiled)
-      throw new Error(`Unknown tourism guideStoryId: ${guideStoryId}`);
-    try {
-      // Each cond assignment, and each value of the name in Latin letters the guide reads.
-      for (const latin of latinNameValues(compiled)) forEachCondAssignment(compiled, (bind) => {
-        const story = storyFrom(compiled);
-        bind(story);
-        story.onError = (message) => {
-          throw new Error(message);
-        };
-        for (const [name, value] of Object.entries({
-          player_name: "検証主人公",
-          heroine_name: "検証ヒロイン",
-          player_address: "検証主人公さん",
-        })) {
-          if (!story.variablesState.GlobalVariableExistsWithName(name))
-            throw new Error(`Missing tourism guide variable: ${name}`);
-          story.variablesState.$(name, value);
-        }
-        // The name in Latin letters: only where the story declares it (modules.ink does).
-        if (story.variablesState.GlobalVariableExistsWithName("player_name_latin")) story.variablesState.$("player_name_latin", latin);
-        let count = 0;
-        let hasText = false;
-        let speaker: string = "narrator";
-        let explicitEmotion = false;
-        while (story.canContinue) {
-          checkLinesWithoutChoice(++count);
-          const line = story.Continue()?.trim() ?? "";
-          const tags = parseStoryTags(story.currentTags ?? [], context);
-          if (tags.speaker) speaker = tags.speaker;
-          if (tags.emotion !== undefined) explicitEmotion = true;
-          if (tags.effects.length)
-            throw new Error("Tourism guide cannot grant effects");
-          if (line) {
-            hasText = true;
-            observeForStory?.(guideStoryId)(line, speaker, explicitEmotion);
-            explicitEmotion = false;
-          }
-        }
-        if (!hasText) throw new Error("Tourism guide is empty");
-        if (story.currentChoices.length)
-          throw new Error("Tourism guide cannot contain choices");
-      });
-    } catch (error) {
-      throw new Error(
-        `${storyLabel(guideStoryId)} (landmark ${landmark.id}): ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error },
-      );
-    }
-    guideCount++;
   }
   for (const clue of catalog.clues) {
     const landmark = catalog.landmarks.find(
@@ -146,5 +77,4 @@ export function validateTourism(
       if (!sceneQuestionIds.has(questionId)) throw new Error(`Unknown related tourism question: ${questionId}`);
     }
   }
-  return guideCount;
 }

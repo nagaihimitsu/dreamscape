@@ -71,7 +71,6 @@ description: 広場の音を録って売りたい。失敗した音まで消す�
 
 // 観光案内。
 === duomo_milano_guide ===
-# scene: guide
 # background: milano_duomo
 # speaker: narrator
 ドゥオモ広場に出ると、{heroine_name}はスマホを縦にかまえた。画面には、大聖堂のてっぺんまできれいに入っている。
@@ -88,13 +87,16 @@ description: 広場の音を録って売りたい。失敗した音まで消す�
 ……帰ってから、この上着が着られますね
 # speaker: narrator
 すぐそばで、もっと大きな布を頭からかぶっている人がいた。
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
 # scene
 # title: 無人の広場、一名追加
 # person: milano_livio
+# observe: duomo_milano
+-> duomo_milano_guide ->
+-> observe ->
 # background: milano_duomo
 # speaker: narrator
 布の下から棒つきのマイクだけが出ている。先端が彼女の袖を追った。

@@ -154,11 +154,7 @@ export function getDateAvailability(
       available: false,
       reason: t("ふたりの物語は、交際エンディングを迎えました。"),
     };
-  if (
-    state.activeDate ||
-    state.activeTourism ||
-    state.activeScene
-  )
+  if (state.activeDate || state.activeScene)
     return {
       available: false,
       reason: t("途中の会話・クイズを再開してください。"),

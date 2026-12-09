@@ -4,13 +4,12 @@ import { sceneById } from "../domain/scene-effects";
 import { dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
-import { landmarkParts } from "../content/tourism-schemas";
 import { encounters } from "../content/encounters";
 import type { GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
-  atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openEpilogueScene, openQuizScene, openTourismScene, playCityToFinaleResult,
+  atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openEpilogueScene, openLandmarkVisitAt, openQuizScene, playCityToFinaleResult,
   cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
@@ -78,8 +77,9 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
   const atTourOnly = (landmarkId: string | null | undefined, eventId?: string) => (!!landmarkId && tourOnly.has(landmarkId)) ||
     (eventId !== undefined && tourOnly.has(travel.events.find((event) => event.id === eventId)?.placeId ?? ""));
   const mark = (target: DebugTarget, tour: boolean): DebugTarget => (tour ? { ...target, ...TOUR_ONLY } : target);
-  // A landmark with no part of a visit (one that keeps the clues of a scene's reasoning quiz, docs/17 stage 2c-1) is no visit to open.
-  const visited = landmarks.filter((item) => item.cityId === cityId && landmarkParts(item).length > 0);
+  // A landmark's visit runs its scene (its guide, observation and quiz; docs/17 stage 3b): one without a scene (one that keeps the
+  // clues of a scene's reasoning quiz, stage 2c-1) is no visit to open.
+  const visited = landmarks.filter((item) => item.cityId === cityId && item.sceneId);
   return {
     tourism: visited.map((item) => mark({ id: item.id, name: item.nameJa }, atTourOnly(item.id))),
     // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks' (`scene:`), opened from their visits, and its finale's,
@@ -248,7 +248,7 @@ export function createDebugState(settings: DebugSettings): GameState {
   const ticket = rollTickets[settings.roll];
   switch (settings.scene) {
     case "free": return openFreeTime(state, settings.id, settings);
-    case "tourism": return openTourismScene(state, settings.id);
+    case "tourism": return openLandmarkVisitAt(state, settings.id);
     case "battle": return openQuizScene(state, settings.id, ticket);
     case "encounter": return startDebugInsertedScene(state, settings.id, ticket);
     case "date": return settings.before ? dateBeforeEpisode(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);

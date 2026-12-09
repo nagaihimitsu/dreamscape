@@ -6,8 +6,8 @@ import type { GameState } from "../../domain/game";
  * The places of the current city the party has been to (「行った場所」 on its maps; 2026-11-11 user decision), read
  * only from records the game already keeps (nothing new is saved):
  * - the hotel, the place the party is at, and the places moved to today (`travel.todayPlaceIds`);
- * - the places of the landmarks visited (`visitedLandmarkIds`), whose guide was read (`completedGuideIds`) or where an
- *   encounter of a landmark's visit was seen (`seenSceneIds`);
+ * - the places of the landmarks visited (`visitedLandmarkIds`) or where an encounter of a landmark's visit was seen
+ *   (`seenSceneIds`);
  * - the places of the dates played: their destination's place (`destinationIds`);
  * - the places of the map events finished there (an episode completed, a date played, a scene seen).
  * In the city's place order.
@@ -47,7 +47,7 @@ export function visitedPlaceIdsIn(game: Readonly<GameState>, cityId: string): st
 export function eventPlaceIdsIn(game: Readonly<GameState>, cityId: string): string[] {
   if (!cityContents[cityId]) return [];
   const { travel } = getCityContent(cityId);
-  const landmarkIds = new Set([...game.visitedLandmarkIds, ...game.completedGuideIds,
+  const landmarkIds = new Set([...game.visitedLandmarkIds,
     ...insertedScenes().filter((scene) => game.seenSceneIds.includes(scene.id)).flatMap((scene) => sceneLandmarkId(scene) ?? [])]);
   const destinationIds = new Set(dates.filter((date) => date.destinationId && game.playedDateIds.includes(date.id)).map((date) => date.destinationId!));
   // A scene the map starts (docs/17 stage 2b) is played once seen.

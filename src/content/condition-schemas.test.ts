@@ -9,7 +9,6 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   episodesCompleted: { episodesCompleted: { city: "a_city", atLeast: 1 } },
   cityCompleted: { cityCompleted: "a_city" },
   landmarkVisited: { landmarkVisited: "a_landmark" },
-  guideRead: { guideRead: "a_landmark" },
   sceneDone: { sceneDone: "an_encounter" },
   sceneSeen: { sceneSeen: "an_encounter" },
   datePlayed: { datePlayed: "a_date" },
@@ -51,7 +50,7 @@ describe("condition schema", () => {
     const nested: Condition = { all: [
       EXAMPLES.episodesCompleted,
       { any: [EXAMPLES.cityCompleted, { not: EXAMPLES.datePlayed }] },
-      { atLeast: { count: 2, of: [EXAMPLES.landmarkVisited, EXAMPLES.guideRead, { all: [{ not: { not: EXAMPLES.time } }] }] } },
+      { atLeast: { count: 2, of: [EXAMPLES.landmarkVisited, EXAMPLES.sceneDone, { all: [{ not: { not: EXAMPLES.time } }] }] } },
     ] };
     expect(conditionSchema.parse(nested)).toEqual(nested);
   });
@@ -129,7 +128,7 @@ describe("leaves of a condition", () => {
 
   it("names what a leaf refers to", () => {
     expect(leafReference(EXAMPLES.episodesCompleted)).toEqual({ kind: "city", id: "a_city" });
-    expect(leafReference(EXAMPLES.guideRead)).toEqual({ kind: "landmark", id: "a_landmark" });
+    expect(leafReference(EXAMPLES.landmarkVisited)).toEqual({ kind: "landmark", id: "a_landmark" });
     expect(leafReference(EXAMPLES.item)).toEqual({ kind: "item", id: "an_item" });
     expect(leafReference(EXAMPLES.rides)).toEqual({ kind: "mode", id: "tram" });
     expect(leafReference(EXAMPLES.sceneStarted)).toEqual({ kind: "scene", id: "an_encounter" });

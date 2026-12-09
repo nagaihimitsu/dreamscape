@@ -129,7 +129,7 @@ export function cancelTourBooking(state: GameState, expectedRevision: number): G
   return { ...state, revision: state.revision + 1, travelBudget: state.travelBudget + record.pricePaid, tour: null };
 }
 
-/** The scene label's tag while a tour runs: 「ツアー・見学」 at its visit (guide, battle, scenes), 「ツアー」 at a leg's scenes (tour stage 3). */
+/** The scene label's tag while a tour runs: 「ツアー・見学」 at its visit (its landmark's scene and the scenes around it), 「ツアー」 at a leg's scenes (tour stage 3). */
 export const tourSceneBadge = (state: Pick<GameState, "tour" | "occasion">): string | undefined =>
   (state.tour?.status !== "running" ? undefined : state.occasion?.kind === "tour" ? t("ツアー") : t("ツアー・見学"));
 

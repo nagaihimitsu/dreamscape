@@ -24,7 +24,6 @@ clear_description: The real reason for the sit-in was a car sickness he could no
 
 // 観光案内。
 === gt_agra_agra_fort_guide ===
-# scene: guide
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 The red walls of Agra Fort looked even thicker than those of the Red Fort in Delhi. On both sides of the slope up to the gate, tall walls rose.
@@ -73,13 +72,14 @@ The tour group began to flow toward the exit. Only one old man in a flat cap sat
 # reaction: heroine,surprised,question
 # voice: gt_agra_agra_fort_guide_006
 ...That man isn't moving.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
 # scene
 # title: The Sit-In Colonel
 # person: gt_agra_fort_old_man
+-> gt_agra_agra_fort_guide ->
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 At the front of the tour group moving toward the exit, the guide was waving a flag.

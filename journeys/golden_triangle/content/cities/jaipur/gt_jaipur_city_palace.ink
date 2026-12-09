@@ -24,7 +24,6 @@ clear_description: どちらの味方もせず、二キロと毎週日曜の電�
 
 // 観光案内。
 === gt_jaipur_city_palace_guide ===
-# scene: guide
 # background: gt_bg_jaipur_city_palace
 # speaker: narrator
 # term: gt_term_pagri
@@ -61,7 +60,7 @@ clear_description: どちらの味方もせず、二キロと毎週日曜の電�
 # speaker: heroine
 # voice: gt_jaipur_city_palace_guide_004
 ……あの二人、何か揉めてる。秤と、瓶……？
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：審判の報酬のライムの漬物を受け取る
@@ -70,6 +69,7 @@ clear_description: どちらの味方もせず、二キロと毎週日曜の電�
 # title: 漬物五キロ
 # on_done: item gt_jaipur_sushma_lime_pickle
 # person: gt_jaipur_city_palace_woman
+-> gt_jaipur_city_palace_guide ->
 # background: gt_bg_jaipur_city_palace
 # speaker: narrator
 人の背丈ほどもある銀の壺の陰で、言い合いは近づくほど大きくなった。

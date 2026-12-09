@@ -34,7 +34,6 @@ description: タハリール広場の赤い博物館。前庭のマリエット�
 image_asset: eg_img_cairo_egyptian_museum
 scene: eg_cairo_special_b_egyptian_museum
 clues: eg_clue_cairo_museum_no_curse_text eg_clue_cairo_museum_corelli_letter eg_clue_cairo_museum_canary eg_clue_cairo_museum_saqqara_curse eg_clue_cairo_museum_mariette_grave eg_obs_cairo_museum_facade eg_obs_cairo_museum_moved_out
-order: guide scene observe
 :::
 
 ::: clue eg_clue_cairo_museum_no_curse_text
@@ -86,10 +85,9 @@ title: 王たちが出ていった扉
 description: 2021年4月3日の夜、王18人と女王4人のミイラが、この館から文明博物館へ移った。金色の車22台が、王の治めた順に並んで、約5kmを走った。
 :::
 
-// ───── 観光案内（tourism/catalog.json の cairo_egyptian_museum の guideStoryId）。前庭。
+// ───── 観光案内（頭の札のない普通の knot。観光地の場面が最初に呼ぶ。段階3b）。前庭。
 // 携帯の読み上げはしない。墓のことは、墓を掃除しているイドリースの口から出す（後の反転の前振り：「墓の上の物は、わたしが片づける」）。
 === eg_cairo_egyptian_museum_guide ===
-# scene: guide
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
 タハリール広場の車の音を背に、赤い壁の建物の前に出た。
@@ -131,7 +129,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # speaker: heroine
 # emotion: worried
 あの人、大丈夫かな……
--> END
+->->
 
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 第1問（コレッリの手紙）→ 主張と資料（第一章の年表）→ 第2問（カーターは呪いを何と呼んだか。資料には書いていない）→ 第3問（58人のうち8人）
@@ -141,6 +139,8 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # title: 呪いの最終章
 # when: episodes cairo >= 2
 # person: eg_edmund
+# observe: cairo_egyptian_museum
+-> eg_cairo_egyptian_museum_guide ->
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
 声をかけると、男は跳ねるように振り向いた。手にしたボールペンを、短い剣のように構えている。
@@ -516,6 +516,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: heroine
 # reaction: heroine,teasing,music
 あ、手帳の不運の欄。わたし、まだサソリの隣だ
+-> observe ->
 -> END
 
 === eg_cairo_special_b_egyptian_museum_claim ===

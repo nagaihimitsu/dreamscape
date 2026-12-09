@@ -29,7 +29,6 @@ character: gt_delhi_red_fort_guide
 
 // 観光案内。
 === gt_delhi_red_fort_guide ===
-# scene: guide
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 # photo: gt_album_d006 # photo_caption: ラホール門の男女別の列
@@ -78,13 +77,14 @@ character: gt_delhi_red_fort_guide
 # speaker: heroine
 # voice: gt_delhi_red_fort_guide_005
 ……見るだけ。見るだけです。まだ何も買ってません
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
 # scene
 # title: 質問は英語で
 # person: gt_nidhi
+-> gt_delhi_red_fort_guide ->
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 城門の奥、天井のある古い商店街チャッタ・チョーク。

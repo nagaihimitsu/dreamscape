@@ -32,19 +32,18 @@ export const sceneOfAddress = (address: string | undefined): SceneEntry | undefi
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
 
 /** A main part of a map event, with the scene whose `# on_done:` it pays. */
-type PendingPart = { part: "guide" | "scene" | "date"; scene: SceneEntry | undefined };
+type PendingPart = { part: "scene" | "date"; scene: SceneEntry | undefined };
 
 /**
- * The main parts a map event opens that are not finished yet: the guide on a first visit, the landmark's quiz scene (docs/17 stage
- * 2c-2: an episode's landmark's, or a special's, whose map event is the scene; again each time when it repeats), the finale's scene
- * (stage 2c-3a), a date.
+ * The main parts a map event opens that are not finished yet: the landmark's quiz scene (docs/17 stage 2c-2: an episode's
+ * landmark's, or a special's, whose map event is the scene; again each time when it repeats; its guide is in it from stage 3b),
+ * the finale's scene (stage 2c-3a), a date.
  */
 function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
   const episode = episodes.find((item) => item.id === eventId);
   const date = dates.find((item) => item.id === eventId);
   const parts: PendingPart[] = [];
   const landmark = landmarks.find((item) => (episode ? item.id === episode.landmarkId : item.sceneId === eventId));
-  if (landmark?.guideStoryId && !state.completedGuideIds.includes(landmark.id)) parts.push({ part: "guide", scene: mainScene({ guide: landmark.id }) });
   const sceneId = episode?.sceneId ?? landmark?.sceneId;
   const quiz = sceneId ? scenes.find((item) => item.id === sceneId) : undefined;
   if (quiz && (quiz.repeat === "always" || !state.doneSceneIds.includes(quiz.id))) parts.push({ part: "scene", scene: quiz });
@@ -70,7 +69,7 @@ const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefin
  */
 export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
   const scene = sceneWithoutMoment(eventId);
-  // A special's map event is its landmark's quiz scene: its visit's parts (the guide too) pay.
+  // A special's map event is its landmark's quiz scene: its visit's parts pay.
   if (scene && !landmarkSceneIds().has(eventId)) return spendOf(scene);
   return { money: pendingMainParts(state, eventId).reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
@@ -108,7 +107,7 @@ function occasionPayments(state: Readonly<GameState>): Payment {
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a guide, a landmark's quiz scene, a date).
+ * its `# on_done: money -X` while it is still to be paid (a landmark's quiz scene, a date).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;

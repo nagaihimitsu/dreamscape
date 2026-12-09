@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createGame, type GameState } from "./game";
-import { openTourism } from "./tourism";
-import { advanceScene, chooseScene, observedLandmarkOfScene, insertedScenes, continueAfterScene, sceneCanFinish, finishScene, getObservationSceneAvailability, proceedFromTourism, startObservationScene } from "./scene";
+import { openLandmarkObservation } from "../dev/scenario-builders";
+import { advanceScene, chooseScene, observedLandmarkOfScene, insertedScenes, continueAfterScene, sceneCanFinish, finishScene, getObservationSceneAvailability, proceedFromObservation, startObservationScene } from "./scene";
 
 const quizScenes = ["milano_galleria_01", "milano_la_scala_b01", "milano_brera_c01"];
 
@@ -12,8 +12,9 @@ function visit(landmarkId: string): GameState {
     // The quiz scenes played (the Galleria's, the specials B and C) and the wish done: its ticket talk follows it.
     doneSceneIds: [...quizScenes, "galleria_fortune"], seenSceneIds: [...quizScenes, "galleria_fortune"],
   };
-  const result = openTourism(state, landmarkId);
-  expect(result.activeTourism?.phase).toBe("exploring");
+  // The landmark's scene read to its observation (docs/17 stage 3b).
+  const result = openLandmarkObservation(state, landmarkId);
+  expect(result.activeScene?.call).toBe("observe");
   return result;
 }
 
@@ -35,9 +36,9 @@ describe("automatic place encounters", () => {
     const inventory = { ...state.inventory };
     delete inventory.galleria_ticket;
     state = { ...state, inventory };
-    state = proceedFromTourism(state, state.revision, () => 0);
+    state = proceedFromObservation(state, state.revision);
     const seen: string[] = [];
-    for (let i = 0; state.activeScene && i < 240; i++) {
+    for (let i = 0; state.observingScene && state.activeScene && i < 240; i++) {
       const active = state.activeScene;
       if (seen.at(-1) !== active.sceneId) seen.push(active.sceneId);
       const before = state;
@@ -49,7 +50,8 @@ describe("automatic place encounters", () => {
       state = continueAfterScene(before, next, () => 0);
     }
     expect(seen).toEqual(["galleria_fortune", "milano_galleria_ticket_gift"]);
-    expect(state.activeScene).toBeNull();
+    // Back at the scene's observation, nothing else waiting there.
+    expect(state.activeScene?.call).toBe("observe");
     expect(state.occasion?.started).toEqual(seen);
     expect(state.inventory.galleria_ticket).toBe("held");
     expect(getObservationSceneAvailability(state, "milano_galleria_ticket_gift").available).toBe(false);

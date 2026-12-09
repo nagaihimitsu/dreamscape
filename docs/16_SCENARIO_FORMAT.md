@@ -49,7 +49,7 @@ journeys/egypt/
 
 ## 台本
 
-今の Ink の書き方（場面の knot、`# speaker:`・`# emotion:` などの札、選択肢、`cond(…)`、`# when:`・`# at:`・`# then:`・`# on_done:`、`# minigame:`）はそのまま使います。2026-12-08 に[場面を1つにする](17_ONE_SCENE.md)の段階3a で、場面の中の観察を足しました：頭の `# observe: <観光地>` と本文の `-> observe ->` で観察を開き、観察の「進む」で流れる場面は `# at: observe <観光地>` と数の `# priority:` で書きます（`# priority: after observe` はなくしました）。変わるのは次の3つです。
+今の Ink の書き方（場面の knot、`# speaker:`・`# emotion:` などの札、選択肢、`cond(…)`、`# when:`・`# at:`・`# then:`・`# on_done:`、`# minigame:`）はそのまま使います。2026-12-08 に[場面を1つにする](17_ONE_SCENE.md)の段階3a で、場面の中の観察を足しました：頭の `# observe: <観光地>` と本文の `-> observe ->` で観察を開き、観察の「進む」で流れる場面は `# at: observe <観光地>` と数の `# priority:` で書きます（`# priority: after observe` はなくしました）。2026-12-09 の段階3b で、観光地の訪問は観光地の場面1つになりました：案内は頭の札のないふつうの knot にして、観光地の場面から `-> <案内の knot> ->` で呼び、観察はその場面の `-> observe ->` の所で開きます（`# scene: guide` と観光地の欄の `order:` はなくしました）。変わるのは次の3つです。
 
 1. **場面のIDは knot の名前**にする（前は `places/eg_cairo_citadel.eg_cairo_citadel_guide` のようにファイルの道筋を含んでいた）。ファイルを分けてもまとめても、IDは変わらない。knot の名前は全旅行編で1つずつ（ビルドが確かめる。4c-3 で作った）。
 2. **クイズの欄**：クイズを、台本の中の出す所に書く（下）。
@@ -90,7 +90,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 
 ### 登録の欄
 
-今いくつものカタログに散らばっている登録を、その場面の近くに書きます。例（シタデル）：
+今いくつものカタログに散らばっている登録を、その場面の近くに書きます。例（シタデル。2026-12-09 の[段階3b](17_ONE_SCENE.md)の形）：
 
 ```
 ::: landmark cairo_citadel
@@ -99,7 +99,6 @@ description: 丘の上の城塞と、オスマン朝風のモスク。中庭の�
 image_asset: eg_img_cairo_citadel
 scene: eg_cairo_main_citadel_battle
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_citadel_clock
@@ -110,30 +109,26 @@ description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ
 :::
 
 === eg_cairo_citadel_guide ===
-# scene: guide
+// 案内：頭の札のないふつうの knot。観光地の場面から呼ぶ。
 …
-
-::: battle eg_cairo_main_citadel_battle
-title: 三百十二人目
-description: シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。…
-landmark: cairo_citadel
-enemy_name: サイード
-enemy_title: 聞きこみをする時計屋
-enemy_description: 城の坂の下の時計屋。今は時計より、携帯の画面を替える仕事のほうが多い。…
-enemy_quote: 「今、何時かね」
-quiz: eg_cairo_main_citadel_quiz
-background: eg_bg_cairo_citadel
-portrait: abstract
-:::
+->->
 
 === eg_cairo_main_citadel_battle ===
-# scene: battle
-…
+# scene
+# title: 値段を間違えた取引
+# person: eg_rashid
+# observe: cairo_citadel
+-> eg_cairo_citadel_guide ->
+…（クイズの欄 ::: quiz）
+-> observe ->
+-> END
 ```
+
+- 前の形（4c-2 で作った）は、観光地の欄の `order:`（案内・観察・クイズの順）、案内の knot の `# scene: guide`、クイズの相手の `::: battle` の欄と `# scene: battle` の knot だった。`::: battle` と `# scene: battle` は段階2c-4、`order:` と `# scene: guide` は段階3b でなくした（書くと `content:build` が止める）。案内・観察・クイズの順は、観光地の場面の中で書く順で決まる。
 
 - 欄の種類（4c-2 で作った）：観光地（`landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`）・デート先（`destination`）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
 - 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`requiredEpisodeIds` → `required_episodes`）。
-- 場面と登録をつなぐID（`guideStoryId`・`storyId`）と都市（`cityId`・デートの `chapterId`）は、置いた場所から分かるものは書かない：すぐ下の knot（間は空の行・コメント・ほかの欄だけ）が、観光地なら `# scene: guide`、クイズの相手なら `# scene: battle`、デートなら `# scene: date` のとき、それがその場面。都市のフォルダの台本に書いた欄は、その都市。今の台本の頭の札（`# when:` など）に書けるものは、今どおり書ける。
+- 場面と登録をつなぐID（`storyId`）と都市（`cityId`・デートの `chapterId`）は、置いた場所から分かるものは書かない：すぐ下の knot（間は空の行・コメント・ほかの欄だけ）が、デートなら `# scene: date` のとき、それがその場面（観光地の場面は欄の `scene:` に書く。前の観光地の `# scene: guide`・クイズの相手の `# scene: battle` はなくした）。都市のフォルダの台本に書いた欄は、その都市。今の台本の頭の札（`# when:` など）に書けるものは、今どおり書ける。
 - 欄に書けない項目（出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの同じIDの項目に書く。2つで1つの項目になる。同じ項目を両方に書くと止まる。
 - 欄を書く場所の決まりも同じ：その登録が属する都市の台本（どの都市にも属さない人物・用語などは `journey.ink`）。
 

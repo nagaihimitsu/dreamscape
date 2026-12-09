@@ -44,7 +44,7 @@ describe("episodes in the journey", () => {
   });
 });
 
-describe("map conditions and guides (unified event design stage 2b)", () => {
+describe("map conditions (unified event design stage 2b)", () => {
   const finaleOf = (journey: JourneyConfig) => journey.episodes.find((episode) => episode.kind === "city_finale")!;
   const all = { all: [{ sceneDone: "milano_duomo_01" }] };
 

@@ -1,6 +1,6 @@
 import { storyFrom } from "./ink-story";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
-import { landmarkParts, type VisitPart } from "../src/content/tourism-schemas";
+import { hasObservation } from "../src/content/tourism-schemas";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
 import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
@@ -17,7 +17,7 @@ import { latinNameValues } from "./ink-validation";
 export type ReadthroughInput = {
   scenes: GeneratedScenes["scenes"];
   stories: Readonly<Record<string, string>>;
-  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; sceneId?: string; observation?: boolean; order?: readonly VisitPart[] }[];
+  landmarks: readonly { id: string; cityId: string; nameJa: string; sceneId?: string; observation?: boolean }[];
   cityIds: readonly string[];
   /** The map events by place (stage 4: `place <place>` runs at the visits, the dates and the finale there). */
   events?: readonly MapEvent[];
@@ -106,13 +106,10 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
     const show = (scene: SceneEntry) => out.push(`  ${position(scene).padStart(13)}  ${scene.id}  ${scene.kind}` +
       `${scene.when ? `  when: ${JSON.stringify(scene.when)}` : ""}${scene.repeat === "always" ? "  repeat: always" : ""}`);
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority < 0)) show(scene);
-    // The main parts the landmark has, in its order (tourism catalog `order`, `observation: false`).
-    for (const part of landmarkParts(landmark)) {
-      if (part === "guide") out.push(`              0  〔案内〕${landmark.guideStoryId}  初めての訪問だけ`);
-      // The scenes met from it (`# at: observe`; docs/17 stage 3a) are listed at that moment below.
-      if (part === "observe") out.push(`              0  〔観察〕「進む」まで止まる（そこで起きる場面は observe ${landmark.id} の表）`);
-      if (part === "scene") out.push(`              0  〔クイズの場面〕${landmark.sceneId}`);
-    }
+    // The main part: the landmark's scene, its guide and observation in it (docs/17 stage 3b). The scenes met from its observation
+    // (`# at: observe`; stage 3a) are listed at that moment below.
+    if (landmark.sceneId) out.push(`              0  〔観光地の場面〕${landmark.sceneId}  案内・クイズ` +
+      `${hasObservation(landmark) ? `・観察（-> observe -> で「進む」まで止まる。そこで起きる場面は observe ${landmark.id} の表）` : ""}`);
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
     out.push(`  本筋の前に流れうる差し込みの場面：${order.filter((item) => typeof item.priority === "number" && item.priority < 0).length}`, "");
     for (const scene of order) {

@@ -1,26 +1,24 @@
 // The sample journey (authoring/templates/sample_trip, development and tests
 // only) played from the title to the city epilogue with the game's real Ink
-// and domain functions, the way the map screen starts each scene: tourism
-// guide → the landmark's quiz scene → date → (optional) encounters and the special quiz scenes
+// and domain functions, the way the map screen starts each scene: the landmark's
+// scene (its guide, observation and quiz; docs/17 stage 3b) → date → (optional) encounters and the special quiz scenes
 // B/C → city finale → the epilogue's moment (its reasoning quiz placed there, 2026-11-18) → epilogue (a scene that clears the city). Every step is restored from JSON and checked
 // with validateGameState; the landmark's quiz scene is played again from a reload.
-import { chooseTourismGuide } from "../../src/domain/tourism";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getJourney } from "../../src/content/journeys";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 import {
-  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromTourism,
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, proceedFromObservation,
 } from "../../src/domain/scene";
 import { answerSceneQuiz, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "../../src/domain/scene-quiz";
 import { frameCall } from "../../src/story/runtime";
 import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
-import { advanceTourismGuide, discoverClue } from "../../src/domain/tourism";
+import { discoverClue } from "../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
 
 const JOURNEY = "sample_trip";
 const CITY = "mihon";
-const TOWER = "mihon_clock_tower";
 const EPISODE = "smp_mihon_main_clock_tower";
 const QUIZ = "smp_mihon_main_clock_tower_battle";
 const DATE = "smp_mihon_date_tower_square";
@@ -48,18 +46,18 @@ function act(state: GameState, next: (current: GameState) => GameState): GameSta
   return restore(result);
 }
 
-/** Read the guide and open the observation point; then go on (the place's encounters first, then its quiz scene). */
+/** Read the landmark's scene up to its observation (its guide lines), find `clueId` there and go on (the scenes at observe first). */
 function sightsee(state: GameState, clueId?: string): GameState {
   let s = state;
-  for (let step = 0; s.activeTourism?.phase === "guide"; step++) {
+  for (let step = 0; s.activeScene && s.activeScene.call !== "observe"; step++) {
     expect(step, "guide stuck").toBeLessThan(60);
     // A guide may have Japanese choices (stage 3a): the first one.
-    const choice = s.activeTourism.frame?.choices[0];
-    s = act(s, (current) => choice ? chooseTourismGuide(current, choice.index, current.revision) : advanceTourismGuide(current, current.revision));
+    const choice = s.activeScene.frame.choices[0];
+    s = act(s, (current) => choice ? chooseScene(current, choice.index, current.revision) : advanceScene(current, current.revision));
   }
-  expect(s.activeTourism?.phase).toBe("exploring");
+  expect(s.activeScene?.call).toBe("observe");
   if (clueId) s = act(s, (current) => discoverClue(current, clueId, current.revision));
-  return act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
+  return act(s, (current) => proceedFromObservation(current, current.revision));
 }
 
 /** Play the active encounter and the ones that follow in the same moment, choosing `optionIds` in turn. */
@@ -90,7 +88,7 @@ function playSceneUntil(state: GameState, stopAt: string | undefined, ...optionI
     }
     // A scene's observation (`-> observe ->`; docs/17 stage 3a): 「進む」.
     if (active.call === "observe") {
-      s = act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
+      s = act(s, (current) => proceedFromObservation(current, current.revision));
       continue;
     }
     if (active.call === "feedback" || frameCall(active.frame)) {
@@ -147,22 +145,22 @@ describe("sample journey route", () => {
     s = begin(s, EPISODE);
     expect(s.activeScene).toMatchObject({ sceneId: "smp_mihon_bookmark_stall" });
     expect(s.travel.activeEvent?.eventId).toBe(EPISODE);
-    expect(s.activeTourism).toBeNull();
-    s = playScene(s, "ask");
+    s = playSceneUntil(s, QUIZ, "ask");
     expect(s.inventory.smp_mihon_three_bookmark).toBe("held");
-    // Then the main part as before: guide and observation; the reserved time still runs.
-    expect(s.activeTourism?.landmarkId).toBe(TOWER);
+    // Then the main part: the landmark's scene (its guide, observation and quiz; stage 3b); the reserved time still runs.
+    expect(s.activeScene).toMatchObject({ sceneId: QUIZ });
     expect(s.travel.activeEvent?.eventId).toBe(EPISODE);
     s = sightsee(s, "smp_obs_mihon_clock_tower_hands");
     expect(s.discoveredClueIds).toContain("smp_obs_mihon_clock_tower_hands");
     // Going on from the observation, the talk at observe runs (# at: observe, a place file's knot; docs/17 stage 3a), back to the
     // observation.
     expect(s.activeScene).toMatchObject({ sceneId: "smp_mihon_clock_gears" });
-    s = playScene(s);
-    expect(s.activeTourism?.phase).toBe("exploring");
-    s = act(s, (current) => proceedFromTourism(current, current.revision, () => 0));
-    // Then no encounter waits there now: the landmark's quiz scene.
-    expect(s.activeScene).toMatchObject({ sceneId: QUIZ });
+    s = playSceneUntil(s, QUIZ);
+    expect(s.activeScene?.call).toBe("observe");
+    s = act(s, (current) => proceedFromObservation(current, current.revision));
+    // Then no encounter waits there now: the scene goes on to its quiz.
+    expect(s.activeScene?.sceneId).toBe(QUIZ);
+    expect(s.activeScene?.call).toBeUndefined();
     const quizStart = s;
     // Its questions, then in the same moment the gift encounter (priority +1, after the main part; its when: the bookmark is held).
     const meeting = playSceneUntil(s, "smp_mihon_bookmark_gift");
@@ -180,7 +178,7 @@ describe("sample journey route", () => {
     expect(left.doneSceneIds).toEqual(all);
     expect(left.seenSceneIds).toEqual(all);
     expect(left.itemUses).toEqual({ smp_mihon_three_bookmark: { sceneId: "smp_mihon_bookmark_gift", optionId: "give" } });
-    expect(left).toMatchObject({ activeScene: null, activeTourism: null });
+    expect(left).toMatchObject({ activeScene: null, observingScene: null });
     s = left;
 
     // 2. Date at the tower square.
@@ -196,7 +194,7 @@ describe("sample journey route", () => {
     s = playDate(s);
     expect(s.playedDateIds).toEqual([DATE]);
 
-    // (Optional part) The special quiz scenes B and C: first visit opens the place's guide, then the quiz scene.
+    // (Optional part) The special quiz scenes B and C: each scene reads its place's guide and observation first, then its quiz.
     s = begin(s, "smp_mihon_special_b_market");
     s = sightsee(s);
     expect(s.activeScene?.sceneId).toBe("smp_mihon_special_b_market");

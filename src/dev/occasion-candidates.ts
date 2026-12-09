@@ -22,7 +22,7 @@ const positionOf = (id: string) => {
   const priority = sceneById(id)?.priority;
   return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "なし";
 };
-const partNames = { guide: "案内", observe: "観察", date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
+const partNames = { date: "デート", ending: "「交際開始」の画面", move: "移動", ticket: "入場",
   sleep: "眠る", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動", scene: "場面" } as const;
 const sceneName = (id: string) => sceneById(id)?.title ?? insertedSceneTitle(id);
 
@@ -37,7 +37,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
   const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   const rows: CandidateRow[] = [];
   const steps = occasionSteps(occasion);
-  const atIndex = occasion.at === null ? -1 : steps.findIndex((step) => ("scene" in step ? step.scene : `main:${step.part}`) === (occasion.at === "left:observe" ? "main:observe" : occasion.at));
+  const atIndex = occasion.at === null ? -1 : steps.findIndex((step) => ("scene" in step ? step.scene : `main:${step.part}`) === occasion.at);
   let nextFound = false;
   // The scenes of a landmark's observation (`# at: observe`; docs/17 stage 3a), as its 「進む」 meets them.
   const observeRows = (landmarkId: string, prefix = "") => {
@@ -45,7 +45,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
       const started = occasion.started.includes(id);
       rows.push({ position: `${prefix}${positionOf(id)}`, name: sceneName(id),
         status: started ? (state.activeScene?.sceneId === id ? "実行中" : "済み") : nextObservationScene(state) === id ? "次の候補" : "未到達",
-        reason: started ? "" : momentSceneAvailability({ ...state, activeTourism: null, activeScene: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
+        reason: started ? "" : momentSceneAvailability({ ...state, activeScene: null }, id).reason, parts: partsOf(state, sceneById(id)?.when) });
     }
   };
   steps.forEach((step, index) => {
@@ -53,12 +53,11 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
       const ran = occasion.ran.includes(step.part);
       rows.push({ position: "0（本筋）", name: partNames[step.part], status: ran ? (index === atIndex ? "実行中" : "済み") : index < atIndex ? "とばす" : "未到達",
         reason: ran ? "" : index < atIndex ? "この時点では始まらなかった" : "", parts: [] });
-      if (step.part === "observe" && landmark) observeRows(landmark.id, "観察 ");
       return;
     }
     const id = step.scene;
     const started = occasion.started.includes(id);
-    const availability = momentStepAvailability({ ...state, activeTourism: null, activeScene: null }, id);
+    const availability = momentStepAvailability({ ...state, activeScene: null }, id);
     const thenPlan = sceneById(id)?.then && planThen(state, sceneById(id)!.then!, id, insertedDoneReserve(id));
     const reason = started ? "" : occasion.then ? "前の場面の then: で時点が終わる" :
       step.after && !occasion.ran.includes(step.after) ? `${partNames[step.after]}がこの時点で流れていない` :
@@ -81,7 +80,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     scene: "場面" } as const;
   const tourStep = occasion.tour ? `${occasion.tour.id} ${occasion.tour.step}` : undefined;
   const title = (occasion.trip ? `移動（${occasion.trip.modeId}：${occasion.trip.from} → ${occasion.trip.to}）→ ` : "") + (occasion.ticket ? "窓口 → " : "") +
-    (occasion.kind === "visit" ? (occasion.landmarkId === null ? "街歩き（観光地なし）" : `観光地：${landmark?.nameJa ?? occasion.landmarkId}${occasion.eventId ? "" : "（本筋なし）"}` +
+    (occasion.kind === "visit" ? (occasion.landmarkId === null ? "街歩き（観光地なし）" : `観光地：${landmark?.nameJa ?? occasion.landmarkId}${occasion.parts.length ? "" : "（本筋なし）"}` +
       (tourStep ? `（ツアー：${tourStep}）` : ""))
       : `${kindNames[occasion.kind]}：${tourStep ?? occasion.shop ?? occasion.sceneId ?? occasion.eventId ?? occasion.cityId}`);
   return { title, rows, hiddenChoices, mapConditions };

@@ -8,13 +8,13 @@ import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
   activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene,
-  getSceneOptionAvailability, proceedFromTourism,
+  getSceneOptionAvailability, proceedFromObservation,
 } from "./scene";
 import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
 import { frameCall } from "../story/runtime";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
-import { advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
+import { discoverClue, getDiscoverableClueIds } from "./tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "./travel-destinations";
 import { miniGameOutcomeChoice, openMiniGame, type MiniGameScene } from "./minigame";
 import { miniGameDefinition } from "../minigames/registry";
@@ -72,10 +72,7 @@ export type PlayerAction =
   | { kind: "depart" }
   // An arrival's city-name logo over its scene (SceneScreen; it ends by itself).
   | { kind: "arrival_logo" }
-  // Sightseeing: TourismScreen, ObservationViewer, the clue book's 「資料を読む」.
-  | { kind: "guide_next" }
-  | { kind: "guide_choose"; index: number }
-  | { kind: "guide_again" }
+  // A scene's observation (SceneObservationScreen): ObservationViewer, the clue book's 「資料を読む」, 「進む」.
   | { kind: "discover"; clueId: string }
   | { kind: "observation_next" }
   // Place encounters: SceneScreen.
@@ -99,7 +96,7 @@ export type PlayerAction =
 /**
  * What the player can do now: every enabled control of the screen this state shows, built from
  * the same availability rules the screens use (GameApp picks the screen by the same order:
- * scene, sightseeing, date, free time). Used by the exploration tests;
+ * scene, date, free time). Used by the exploration tests;
  * when a screen gains or changes a control, change this list with it. Free time at the day's end
  * (21:00 or later, getDayEnd) offers what its night screen does: the night actions open now and
  * the rest by its one way home (alone when there is none: the game then rests by itself).
@@ -118,17 +115,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
       return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "scene_choose", index: choice.index }));
     return [sceneCanFinish(state) ? { kind: "scene_finish" } : { kind: "scene_next" }];
-  }
-  const tourism = state.activeTourism;
-  if (tourism) {
-    if (tourism.phase === "guide" && tourism.frame?.choices.length)
-      return played ?? tourism.frame.choices.filter((choice) => guideChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "guide_choose", index: choice.index }));
-    if (tourism.phase === "guide") return [{ kind: "guide_next" }];
-    return [
-      { kind: "observation_next" }, ...(landmarkHasGuide(tourism.landmarkId) ? [{ kind: "guide_again" as const }] : []),
-      ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId })),
-    ];
   }
   const date = state.activeDate;
   if (date) {
@@ -164,12 +150,11 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  scene: "scene_choose", guide: "guide_choose", date: "date_choose",
+  scene: "scene_choose", date: "date_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
   scene: (state, index) => getSceneOptionAvailability(state, index).available,
-  guide: (state, index) => guideChoiceDisplay(state, index).show === "open",
   date: (state, index) => dateChoiceDisplay(state, index).show === "open",
 } as const satisfies Record<MiniGameScene, (state: GameState, index: number) => boolean>;
 
@@ -189,7 +174,7 @@ function sceneCallActions(state: GameState): PlayerAction[] | null {
     const question = activeSceneEntry(active).quiz?.[active.answers?.length ?? 0];
     return question?.options.map((option) => ({ kind: "scene_answer" as const, optionId: option.id })) ?? [];
   }
-  // A scene's observation (`-> observe ->`; docs/17 stage 3a), as a visit's: 「進む」 and what it lets the player find.
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a): 「進む」 and what it lets the player find.
   if (active.call === "observe")
     return [{ kind: "observation_next" }, ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId }))];
   if (active.call === "reasoning") {
@@ -245,11 +230,8 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "rest": return sleepAtHotel(state, action.mode, revision, action.viaPlaceId, nextRoll);
       case "depart": return openOccasion(state, { kind: "depart" }, revision, nextRoll);
       case "arrival_logo": return completeArrivalLogo(state, revision);
-      case "guide_next": return advanceTourismGuide(state, revision);
-      case "guide_choose": return chooseTourismGuide(state, action.index, revision, nextRoll);
-      case "guide_again": return replayTourismGuide(state, revision);
       case "discover": return discoverClue(state, action.clueId, revision);
-      case "observation_next": return proceedFromTourism(state, revision, nextRoll);
+      case "observation_next": return proceedFromObservation(state, revision);
       case "scene_choose": return chooseScene(state, action.index, revision, nextRoll);
       case "scene_next": return continueAfterScene(state, advanceScene(state, revision), nextRoll);
       case "scene_finish": return continueAfterScene(state, finishScene(state, revision), nextRoll);

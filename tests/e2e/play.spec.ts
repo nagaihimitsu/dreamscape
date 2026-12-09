@@ -3,7 +3,7 @@ import { expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil,
 
 // Lane 1 (docs/10): the real flow from the title screen, no Debug, no state shortcut.
 // docs/07 acceptance 1–4 (names, a date starting once and finishing).
-test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a date, and returns to free time", { tag: [tier.gate, tier.prod, tier.smoke] }, async ({ page }) => {
+test("a new Milan journey walks to the Duomo, plays its scene (guide, observation, quiz) and a date, and returns to free time", { tag: [tier.gate, tier.prod, tier.smoke] }, async ({ page }) => {
   test.setTimeout(120_000);
   // Time runs normally; it is paused only for the typewriter check below.
   await page.clock.install();
@@ -13,24 +13,23 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   // The name is kept as written (ゲームの設定's field).
   expect(await ops.readTravelers(page)).toBe("<b>航</b> と 澪");
 
-  // Walking to the Duomo opens its sightseeing guide on arrival.
+  // Walking to the Duomo opens its scene on arrival, its guide's lines first (docs/17 stage 3b).
   // The default typewriter (文字送り「ふつう」, motion not reduced), which every
   // player starts with (AGENTS.md: 文字送り速度・スキップ, 誤タップ防止): the first
   // tap on a line still being written completes it without changing the save,
   // the second tap goes on to the next line.
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
-  // The talk's tools (at the scene's lower left, DialogueControls) hold the harmless 「隠す」 as in every scene. The guide
-  // has no way to skip it (2026-11-25 user decision).
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
+  // The talk's tools (at the scene's lower left, DialogueControls) hold the harmless 「隠す」 as in every scene.
   await expect(page.getByRole("group", { name: "会話の操作" }).getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
-  // Over the guide the header shows the place and time and ≡メニュー.
+  // Over the scene the header shows the place and time and ≡メニュー.
   await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
   await expect(page.getByTestId("travel-transition")).toHaveCount(0);
   const line = page.getByTestId("dialogue-text");
   await expect(line).toHaveAttribute("data-ready", "true");
   // Freeze the page's clock so the next line cannot finish writing by itself (once the
-  // guide that has just started takes taps: a new scene holds them for a moment).
+  // scene that has just started takes taps: a new scene holds them for a moment).
   await ops.settled(page);
   await ops.holdClock(page);
   const first = await readSave(page);
@@ -71,7 +70,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   expect((await readSave(page)).revision).toBe(first.revision + 3);
   await expect(line).toHaveAttribute("data-ready", "false");
-  // 画面の出典 (the guide's photo) opens at once.
+  // 画面の出典 (the scene's photo) opens at once.
   await ops.menuItem(page, "画面の出典");
   const note = page.getByRole("dialog", { name: "画面の出典" });
   await expect(note).toBeVisible();
@@ -82,15 +81,15 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   expect((await readSave(page)).revision).toBe(first.revision + 3);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await expect(page.locator("html[data-tap-hold]"), "and lets them go").toHaveCount(0);
-  // Its close lies over the guide or, for a tall dialog like this one, the header: the second tap pressed neither.
+  // Its close lies over the scene or, for a tall dialog like this one, the header: the second tap pressed neither.
   expect(await page.evaluate(({ x, y }) => {
     const under = document.elementFromPoint(x, y);
-    return under?.closest("#tourism-screen") ? "guide" : under?.closest(".journey-hud") ? "header" : "other";
-  }, closeNote), "the second tap's point is over the guide or the header").not.toBe("other");
+    return under?.closest('[data-testid="encounter-screen"]') ? "scene" : under?.closest(".journey-hud") ? "header" : "other";
+  }, closeNote), "the second tap's point is over the scene or the header").not.toBe("other");
   await expect(page.getByTestId("hud-menu-panel")).toBeHidden();
   expect((await readSave(page)).revision).toBe(first.revision + 3);
   await expect(line).toHaveAttribute("data-ready", "false");
-  // ≡メニュー's panel over the guide (UI redesign §3.1): while it is open the line is not written
+  // ≡メニュー's panel over the scene (UI redesign §3.1): while it is open the line is not written
   // on (the clock moves 2 s), and a tap on the picture only closes the panel (its layer takes
   // the tap, outside the scene) and gives the focus back to ≡メニュー; the line stays as it was.
   // That tap counts as a tap over something, so the tap on the line below is still its second.
@@ -140,13 +139,14 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   // The line it read on to is written letter by letter (it waited while the settings were open).
   await expect(line).toHaveAttribute("data-ready", "true");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await playUntil(page, (state) => state.activeTourism?.phase === "exploring");
+  // The scene's -> observe -> (after its guide's lines) opens the Duomo's observation.
+  await playUntil(page, (state) => state.activeScene?.call === "observe");
   await expect(page.getByTestId("observation-viewport")).toBeVisible();
-  // 「進む →」 is the wide part of its row (2026-11-14, the phone UI audit: it was the smallest button). A point's
+  // 「進む →」 is a row of its own (2026-11-14, the phone UI audit: it was the smallest button). A point's
   // explanation opens as a sheet over the observation's lower part, its heading and 「説明を閉じる」 in view at once (it
   // opened at the screen's bottom edge, in a small scroll box); 「説明を閉じる」 puts it away.
   expect((await page.getByTestId("observation-proceed").boundingBox())!.width)
-    .toBeGreaterThan((await page.getByTestId("guide-replay").boundingBox())!.width);
+    .toBeGreaterThan((await page.getByTestId("zoom-in").boundingBox())!.width);
   const lowest = await page.locator('[data-testid^="hotspot-"]').evaluateAll((points) => points
     .map((point) => ({ id: point.getAttribute("data-testid")!, y: point.getBoundingClientRect().y })).sort((a, b) => b.y - a.y)[0].id);
   await page.getByTestId(lowest).click();
@@ -156,7 +156,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await detail.getByRole("button", { name: "説明を閉じる", exact: true }).click();
   await expect(detail).toHaveCount(0);
 
-  // The guide leads into the quiz battle; every answer and line is saved before the next.
+  // From the observation the scene goes on to its quiz; every answer and line is saved before the next.
   await page.getByRole("button", { name: "進む", exact: true }).click();
   // The place shows in the header over the battle (the scene has no label of its own since 2026-11-11), a
   // near miss outside the scene: a tap on it does not read the battle's talk on. The battle's first line is
@@ -348,7 +348,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
 test("Enter on a line reads on, and the next line keeps the keyboard", { tag: tier.gate }, async ({ page }) => {
   await ops.startJourney(page);
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   const line = page.getByTestId("dialogue-text");
   await expect(line).toHaveAttribute("data-ready", "true");
   await ops.settled(page);
@@ -401,7 +401,7 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   expect(arrived.travelBudget).toBe(before.travelBudget - 5);
   await page.clock.resume();
   await expect(transition).toHaveCount(0);
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(page.locator(".hud-place", { hasText: "最後の晩餐" })).toBeVisible();
 });
 

@@ -29,7 +29,6 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("episodesCompleted" in leaf) return `${cityName(leaf.episodesCompleted.city)}のエピソードを${leaf.episodesCompleted.atLeast}つ以上終えた`;
   if ("cityCompleted" in leaf) return `${cityName(leaf.cityCompleted)}の旅を終えた`;
   if ("landmarkVisited" in leaf) return `${landmarkName(leaf.landmarkVisited)}を訪れた`;
-  if ("guideRead" in leaf) return `${landmarkName(leaf.guideRead)}の案内を最後まで読んだ`;
   if ("sceneDone" in leaf) return `交流「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
   if ("sceneSeen" in leaf) return `交流「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
   if ("datePlayed" in leaf) return `デート「${dates.find((item) => item.id === leaf.datePlayed)?.titleJa ?? leaf.datePlayed}」を遊んだ`;

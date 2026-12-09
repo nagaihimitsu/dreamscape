@@ -14,7 +14,6 @@ description: 吊り下げ教会の階段の上で、若い女性が聖画に金�
 image_asset: eg_img_cairo_coptic_cairo
 scene: eg_cairo_main_coptic_cairo_battle
 clues: eg_obs_cairo_coptic_cairo_bell_towers eg_obs_cairo_coptic_cairo_stairs eg_obs_cairo_coptic_cairo_raised_church
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_coptic_cairo_bell_towers
@@ -51,7 +50,6 @@ clear_description: 祈る人を撮ってしまい、写真を消して謝った�
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
 // デミアナの「上じゃなくて、足の下」で返す。黒い服の女性（ウンム・ミーナ）は、本筋で祈っている人。
 === eg_cairo_coptic_cairo_guide ===
-# scene: guide
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
 とがった石のアーチの下で、鉄の門が半分だけ開いていた。
@@ -78,7 +76,7 @@ clear_description: 祈る人を撮ってしまい、写真を消して謝った�
 # speaker: heroine
 # emotion: teasing
 数えながら上ってもいい？　名前の謎、上に答えがある気がする
--> END
+->->
 
 // ───── 本筋。
 // 場面の意図：
@@ -105,6 +103,8 @@ clear_description: 祈る人を撮ってしまい、写真を消して謝った�
 # scene
 # title: 消した一枚
 # person: eg_demiana
+# observe: cairo_coptic_cairo
+-> eg_cairo_coptic_cairo_guide ->
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
 二十九段。最後の段で、{heroine_name}は振り返って、肩で一つ息をした。
@@ -446,6 +446,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: heroine
 # emotion: serious
 明日の朝、あの人、どのくらい早く来るんだろう
+-> observe ->
 -> END
 
 // ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。

@@ -24,7 +24,6 @@ clear_description: It was the astronomer who had read the time wrong. She will s
 
 // 観光案内。
 === gt_jaipur_jantar_mantar_guide ===
-# scene: guide
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 # term: gt_term_samrat_yantra
@@ -60,13 +59,14 @@ A young woman in glasses was walking straight toward him.
 # reaction: heroine,worried,question
 # voice: gt_jaipur_jantar_mantar_guide_004
 ...She's so fast. She looks angry about something.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_jaipur_main_jantar_mantar_battle ===
 # scene
 # title: Calculating the Lucky Hour
 # person: gt_jaipur_jantar_woman
+-> gt_jaipur_jantar_mantar_guide ->
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 The slope of the huge triangle stretched toward the sky.

@@ -13,29 +13,35 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
       .toEqual(["enemy_name", "required_episodes", "image_asset", "clues", "min_romance_stage"]);
   });
 
-  it("reads a block into its entry, with the city of its folder and the scene of the knot right below it", () => {
+  it("reads a block into its entry, with the city of its folder, and notes the knot right below it", () => {
     const text = [
       "::: landmark cairo_citadel",
       "name: シタデル",
+      "scene: eg_cairo_citadel_battle",
       "clues: eg_a eg_b",
-      "order: guide battle observe",
       "observation: true",
       ":::",
       "",
       "::: clue eg_a",
       "landmark: cairo_citadel",
       ":::",
-      "// the guide",
-      "=== eg_cairo_citadel_guide ===",
-      "# scene: guide",
+      "// the landmark's scene",
+      "=== eg_cairo_citadel_battle ===",
+      "# scene",
       "Hello.",
     ].join("\n");
     const { source, registrations } = story(text);
     // The blocks leave blank lines: Ink's line numbers stay the file's.
     expect(source.split("\n").slice(0, 10).every((line) => line === "")).toBe(true);
-    expect(registrations.map((block) => block.below)).toEqual([{ knot: "eg_cairo_citadel_guide", scene: "guide" }, { knot: "eg_cairo_citadel_guide", scene: "guide" }]);
-    expect(entryOf(text)).toEqual({ cityId: "cairo", nameJa: "シタデル", guideStoryId: "eg_cairo_citadel_guide",
-      clueIds: ["eg_a", "eg_b"], order: ["guide", "battle", "observe"], observation: true });
+    expect(registrations.map((block) => block.below)).toEqual([{ knot: "eg_cairo_citadel_battle" }, { knot: "eg_cairo_citadel_battle" }]);
+    expect(entryOf(text)).toEqual({ cityId: "cairo", nameJa: "シタデル", sceneId: "eg_cairo_citadel_battle",
+      clueIds: ["eg_a", "eg_b"], observation: true });
+  });
+
+  it("stops a landmark's order: and guide_story: (docs/17 stage 3b: the guide and observation are placed in its scene)", () => {
+    for (const field of ["order: guide battle observe", "guide_story: eg_cairo_citadel_guide"])
+      expect(() => entryOf(["::: landmark cairo_citadel", "name: シタデル", field, ":::"].join("\n")))
+        .toThrow(`landmark の欄の「${field.split(":")[0]}:」はなくなりました（docs/17 段階3b）`);
   });
 
   it("reads numbers, conditions and text lists, and takes no scene from a knot of another kind", () => {

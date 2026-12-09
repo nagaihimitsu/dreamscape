@@ -38,7 +38,8 @@ export const narrativeFinalePlaces = (narrative: z.infer<typeof journeyNarrative
 
 /**
  * Derive every stable ID from the existing authored travel event and place. A scene's address is its knot's name
- * (docs/16 stage 4c-3), written in a place file: a landmark's guide and quiz scene in the landmark's, a date in its place's,
+ * (docs/16 stage 4c-3), written in a place file: a landmark's scene (its guide is a plain knot it calls, its observation its
+ * `-> observe ->`; docs/17 stage 3b) in the landmark's, a date in its place's,
  * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue (a scene that clears the city; 2c-3b) in the hotel's. The finale's venue is `finalePlaceIds` (the
  * narrative's placeId), else the finale's registered map event; before either is known its sceneStoryId is null.
  */
@@ -58,7 +59,6 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
       main: travel.events.filter((event) => event.category === "main" && event.id.startsWith(`${head}_main_`) &&
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
         eventId: event.id, landmarkId: event.placeId, sceneId: `${event.id}_battle`,
-        guideStoryId: `${input.eventPrefix}_${event.placeId}_guide`,
       })),
       // The dates at a destination (normal dates); a special date at another place (India's hotel roof) is no scaffold date.
       dates: travel.events.filter((event) => event.category === "date" && event.id.startsWith(`${head}_date_`) &&
@@ -115,7 +115,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       clues.push(...ownClues);
       // Its quiz is the landmark's scene (`scene:`), a # scene the author writes in the landmark's place file (docs/17 stage 2c-2).
       landmarks.push(landmarkSchema.parse({ id: place.id, cityId: plan.cityId, nameJa: place.nameJa, nameEn: place.nameEn,
-        descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id], guideStoryId: item.guideStoryId,
+        descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id],
         sceneId: item.sceneId, clueIds: ownClues.map((clue) => clue.id) }));
       episodes.push(episodeSchema.parse({ id: event.id, kind: "episode", cityId: plan.cityId, landmarkId: place.id,
         requiredEpisodeIds: [], titleJa: script.titleJa,

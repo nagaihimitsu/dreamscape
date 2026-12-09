@@ -3,8 +3,6 @@ import { getCityContent } from "../content";
 import { createGame, type GameState } from "../domain/game";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { playMomentUntil } from "../dev/scenario-builders";
-import { readGuide } from "../../tests/fixtures/read-guide";
-import { closeTourism, startTourismScene } from "../domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, getTravelHomeRoutes, sleepAtHotel, waitForTravel } from "../domain/travel-game";
 import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "./index";
 
@@ -18,12 +16,11 @@ class MemoryStorage implements StorageLike {
 }
 
 /**
- * Skip the guide and play the landmark's quiz scene. The visit's time window settles when its occasion closes: after the
- * quiz scene and the scenes after it (Nora's after the Duomo; stage 3b).
+ * Play the landmark's scene (its guide, observation and quiz; docs/17 stage 3b) and the scenes after it. The visit's time window
+ * settles when its occasion closes: after the scenes after it (Nora's after the Duomo; stage 3b).
  */
 function completeMainEvent(initial: GameState): GameState {
-  const explored = readGuide(initial);
-  return playMomentUntil(startTourismScene(explored, explored.revision), (current) => !isSceneOpen(current));
+  return playMomentUntil(initial, (current) => !isSceneOpen(current));
 }
 
 describe("travel save and concurrency", () => {
@@ -85,7 +82,7 @@ describe("travel save and concurrency", () => {
       const state = structuredClone(beginTravelEvent(initial, "milano_duomo_episode", "walk", initial.revision));
       if (kind === "unknown-place") state.travel.currentPlaceId = "missing_place";
       if (kind === "unknown-event") state.travel.activeEvent!.eventId = "missing_event";
-      if (kind === "wrong-scene") state.activeTourism = null;
+      if (kind === "wrong-scene") state.activeScene = null;
       if (kind === "past-end") state.travel.activeEvent!.endMinute = state.travel.minute - 1;
       const raw = JSON.stringify(state);
       storage.setItem(SAVE_KEY, raw);
@@ -191,22 +188,5 @@ describe("travel save and concurrency", () => {
       travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 20 * 60 + 20, returnReserve: 5 } };
     expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
     expect(sleepAtHotel(state, "tram", state.revision).travel.day).toBe(2);
-  });
-
-  it("settles an interrupted visit before a new visit is started at the same place", () => {
-    const initial = createGame();
-    const first = beginTravelEvent(initial, "milano_duomo_episode", "walk", initial.revision);
-    const firstEnd = first.travel.activeEvent!.endMinute;
-    const interrupted = finishTravelEventIfComplete(first, closeTourism(first, first.revision));
-    expect(interrupted.travel.activeEvent).toBeNull();
-    expect(interrupted.travel.minute).toBe(firstEnd);
-    const second = beginTravelEvent(interrupted, "milano_duomo_episode", "walk", interrupted.revision);
-    expect(second.activeTourism).not.toBeNull();
-    expect(second.travel.minute).toBe(firstEnd);
-    expect(second.travel.activeEvent!.endMinute).toBeGreaterThan(firstEnd);
-    const guided = readGuide(second);
-    const quiz = startTourismScene(guided, guided.revision);
-    expect(quiz.activeScene?.sceneId).toBe("milano_duomo_01");
-    expect(quiz.travel.activeEvent?.eventId).toBe("milano_duomo_episode");
   });
 });

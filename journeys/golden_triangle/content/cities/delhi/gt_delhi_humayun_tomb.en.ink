@@ -24,7 +24,6 @@ clear_description: After getting through the uncle's questions, you find the unc
 
 // 観光案内。
 === gt_delhi_humayun_tomb_guide ===
-# scene: guide
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # term: gt_term_humayun
@@ -64,13 +63,14 @@ Saying that, she looked back at the third tree once more.
 # voice: gt_delhi_humayun_tomb_guide_005
 # photo: gt_album_d025 # photo_caption: “...But I imagined it a little.”
 ...But I imagined it a little. Let's go see inside the tomb. If we walk along the water channel, we should see it from the front.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
 # scene
 # title: The Third Friend
 # person: gt_suresh
+-> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
 # leave: enemy

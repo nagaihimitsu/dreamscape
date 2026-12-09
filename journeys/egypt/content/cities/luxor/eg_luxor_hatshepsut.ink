@@ -58,7 +58,6 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 // 彼女はここで「女王の像は次の王に壊された」というよく聞く話を、自分の知識として持っている（推理クイズで、それが外れる）。
 // 坂の上から、女の子の怒った声がして、対決へ続く。
 === eg_luxor_hatshepsut_guide ===
-# scene: guide
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
 西岸の乾いた平地を進むと、道が崖に突き当たった。
@@ -83,10 +82,10 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # speaker: eg_nour
 # unnamed
 悪いのは、その王さまでしょ！
--> END
+->->
 
 // ───── 推理クイズC（証拠連結）。
-// 地図に出る条件は頭の # when:（デートと同じ）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問の順で始まる）。
+// 地図に出る条件は頭の # when:（デートと同じ）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問で始まる）。
 // 反転の型（2026-11-30 の4回目）：1「相手の方が正しかった」。正しかったのは、地味で慎重な父ワーエル。
 //   間違っていたのは、分かりやすい悪者の話を持っていた娘ヌールと、彼女（ヒロイン）。
 //   （インド編のマリアム廟「自信満々の父が間違え、娘が正しい」、メヘターブ・バーグの仕切り屋の女の子、
@@ -107,6 +106,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # when: episodes luxor >= 1
 # person: eg_wael
 # person: eg_nour
+-> eg_luxor_hatshepsut_guide ->
 # background: eg_bg_luxor_hatshepsut
 # bgm: eg_expeditionary
 # speaker: narrator

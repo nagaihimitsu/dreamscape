@@ -52,7 +52,6 @@ clear_description: 恋人が嫌だったのはタージではなく、一度も�
 
 // 観光案内。
 === gt_agra_taj_mahal_guide ===
-# scene: guide
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # term: gt_term_taj_electric_bus
@@ -102,13 +101,14 @@ clear_description: 恋人が嫌だったのはタージではなく、一度も�
 # voice: gt_agra_taj_mahal_guide_005
 # photo: gt_album_a012 # photo_caption: 建物より緊張している青年 # photo_with: gt_nikhil
 なんだか、あの人の方が、建物より緊張してるみたい
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
 # scene
 # title: ベンチの番
 # person: gt_nikhil
+-> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # leave: enemy

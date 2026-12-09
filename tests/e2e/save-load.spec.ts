@@ -220,14 +220,15 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   const initial = await readSave(page);
 
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  // The Duomo's scene, its guide's lines first (docs/17 stage 3b).
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   expect(await readSave(page)).toEqual(initial);
   // A quick double tap on the header's 「セーブ・ロード」 over the guide (AGENTS.md 選択肢の誤タップ防止): the dialog opens
   // under the finger and takes no press for a moment, so the second tap saves nothing; then 「セーブ」 of the slot played
   // saves the scene, the dialog closes and the guide's line stays where it was. The page's clock is held, so the second
   // tap comes within that moment however slow the machine.
   const guideLine = await page.getByTestId("dialogue-text").textContent();
-  // (Once the header shows over the guide: its title card hides it at first.)
+  // (Once the header shows over the scene: its title card hides it at first.)
   await page.getByTestId("hud-save-load").click({ trial: true });
   const savePoint = await ops.centerOf(page.getByTestId("hud-save-load"));
   await ops.holdClock(page);
@@ -243,15 +244,15 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await saveDialog.locator(".save-slot.playing").getByRole("button", { name: /にセーブ$/u }).click();
   await ops.settled(page);
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(page.getByTestId("dialogue-text")).toHaveText(guideLine!);
   const manual = await readSave(page);
   expect(manual.travel.currentPlaceId).toBe("p_duomo");
-  expect(manual.activeTourism?.landmarkId).toBe("duomo_milano");
+  expect(manual.occasion?.landmarkId).toBe("duomo_milano");
 
   // Progress after the manual save is not stored. Switching journeys asks first; やめる keeps this scene.
   await ops.readGuide(page);
-  await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
+  await expect(page.getByTestId("scene-observation")).toBeVisible();
   const otherJourney = journeyCatalog().journeys.find((journey) => journey.id !== "milano")!.id;
   const slots = await ops.openSaveLoad(page);
   await slots.getByLabel("旅行編").selectOption(otherJourney);
@@ -263,14 +264,14 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(slots).toBeVisible();
   await expect(slots.getByLabel("旅行編")).toHaveValue("milano");
   await ops.closeDialog(slots);
-  await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
+  await expect(page.getByTestId("scene-observation")).toBeVisible();
   await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
 
   // Reloading asks through the browser's own prompt; leaving restores the manual save.
   const prompts: string[] = [];
   page.on("dialog", (dialog) => { prompts.push(dialog.type()); void dialog.accept(); });
   await page.reload();
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   expect(prompts).toEqual(["beforeunload"]);
   expect(await readSave(page)).toEqual(manual);
   const reopened = await ops.openSaveLoad(page, "save");
@@ -284,11 +285,11 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await asked.dialog.getByRole("button", { name: "やめる", exact: true }).click();
   await expect(asked.dialog).toBeHidden();
   await expect(page.getByTestId("hud-save-load")).toBeFocused();
-  await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
+  await expect(page.getByTestId("scene-observation")).toBeVisible();
   const loading = await ops.askToLoad(page);
   await loading.loadButton.click();
   await expect(loading.dialog).toBeHidden();
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "保存した場面から再開しました。" })).toBeVisible();
   expect(prompts).toEqual(["beforeunload"]);
 });
@@ -329,7 +330,7 @@ test("セーブ・ロード saves into the slot chosen and loads another slot's 
   });
   dialog = await ops.openSaveLoad(page, "load");
   await dialog.getByTestId("save-slot-2").getByRole("button", { name: /をロード$/u }).click();
-  await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
+  await expect(page.getByTestId("encounter-screen")).toHaveCount(0);
   dialog = await ops.openSaveLoad(page, "load");
   await expect(dialog.getByTestId("save-slot-2")).toContainText("遊んでいる枠");
   expect(await page.evaluate(() => (window as { introSeen?: boolean }).introSeen ?? false)).toBe(false);
@@ -341,12 +342,12 @@ test("a quick double tap on 「切り替える」 does not read on the other jou
   expect(other, "an available journey besides Milan").toBeDefined();
   await page.clock.install();
   await ops.startJourney(page);
-  // State shortcut (lane 2 in docs/10): the other journey's save holds a sightseeing guide at its first line.
+  // State shortcut (lane 2 in docs/10): the other journey's save holds a landmark's visit at its first line.
   const placed = await placeGuideSave(page, other!.id);
   // With manual saving and a move not yet saved, switching asks first, with its 「切り替える」.
   await ops.setAutoSave(page, false);
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await ops.settled(page);
   const saveLoad = await ops.openSaveLoad(page);
   await saveLoad.getByLabel("旅行編").selectOption(other!.id);
@@ -354,18 +355,18 @@ test("a quick double tap on 「切り替える」 does not read on the other jou
   await ops.holdClock(page);
   await page.touchscreen.tap(confirm.x, confirm.y);
   const line = page.getByTestId("dialogue-text");
-  // The second tap comes while the other journey's guide is on screen (the held clock keeps it a double tap).
-  await expect(line).toContainText(placed.activeTourism!.frame!.text);
+  // The second tap comes while the other journey's scene is on screen (the held clock keeps it a double tap).
+  await expect(line).toContainText(placed.activeScene!.frame.text);
   await page.touchscreen.tap(confirm.x, confirm.y);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await page.clock.resume();
   await ops.settled(page);
-  await expect(line).toContainText(placed.activeTourism!.frame!.text);
-  // It lands where a tap would act on the guide: the picture or the line (a tap reads on; over a line's photo print, which
-  // takes no tap of its own, it would end the photo's turn), not a gap or one of the guide's controls; and it did neither.
-  expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest("#tourism-screen"), confirm),
-    "the second tap landed on the other journey's guide").toBe(true);
-  expect(await ops.readsOnAt(page, confirm), "the second tap landed on the guide's picture or line, not on a control").toBe(true);
+  await expect(line).toContainText(placed.activeScene!.frame.text);
+  // It lands where a tap would act on the scene: the picture or the line (a tap reads on; over a line's photo print, which
+  // takes no tap of its own, it would end the photo's turn), not a gap or one of the scene's controls; and it did neither.
+  expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-testid="encounter-screen"]'), confirm),
+    "the second tap landed on the other journey's scene").toBe(true);
+  expect(await ops.readsOnAt(page, confirm), "the second tap landed on the scene's picture or line, not on a control").toBe(true);
   expect(await readSave(page, other!.id)).toEqual(placed);
 });
 
@@ -396,12 +397,12 @@ test("a second tab cannot open a journey that is already open", { tag: tier.gate
 // scene under the finger; the second tap of a quick double tap does not read its first line on.
 test("a quick double tap on 「もう一度試す」 does not read on the saved story scene that opens", { tag: tier.gate }, async ({ page, context }) => {
   await page.goto("/");
-  // State shortcut (lane 2 in docs/10): Milan's save holds its first sightseeing guide at the first line.
+  // State shortcut (lane 2 in docs/10): Milan's save holds its first landmark's visit at the first line.
   const placed = await placeGuideSave(page, "milano");
   await page.reload();
   // The title opens the first journey in a new browser (the Indian one since #367): Milan's is chosen.
   await ops.chooseJourney(page, "milano");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   const second = await context.newPage();
   await second.clock.install();
   await second.goto("/");
@@ -414,17 +415,17 @@ test("a quick double tap on 「もう一度試す」 does not read on the saved 
   await ops.holdClock(second);
   await second.touchscreen.tap(point.x, point.y);
   const line = second.getByTestId("dialogue-text");
-  // The second tap comes while the guide is on screen (the held clock keeps it a double tap).
-  await expect(line).toContainText(placed.activeTourism!.frame!.text);
+  // The second tap comes while the scene is on screen (the held clock keeps it a double tap).
+  await expect(line).toContainText(placed.activeScene!.frame.text);
   await second.touchscreen.tap(point.x, point.y);
   await second.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await second.clock.resume();
   await ops.settled(second);
-  await expect(line).toContainText(placed.activeTourism!.frame!.text);
-  // It reads on only where a tap would: the picture or the line, not one of the guide's controls.
-  expect(await second.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest("#tourism-screen"), point),
-    "the second tap landed on the guide").toBe(true);
-  expect(await ops.readsOnAt(second, point), "the second tap landed on the guide's picture or line, not on a control").toBe(true);
+  await expect(line).toContainText(placed.activeScene!.frame.text);
+  // It reads on only where a tap would: the picture or the line, not one of the scene's controls.
+  expect(await second.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-testid="encounter-screen"]'), point),
+    "the second tap landed on the scene").toBe(true);
+  expect(await ops.readsOnAt(second, point), "the second tap landed on the scene's picture or line, not on a control").toBe(true);
   expect(await readSave(second)).toEqual(placed);
 });
 
@@ -861,7 +862,7 @@ test("a save that cannot be written is reported, the game stays usable and the l
   const notice = page.getByRole("status").filter({ hasText: "保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" });
   await ops.goTo(page, "p_duomo");
   await expect(notice).toBeVisible();
-  await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
+  await expect(page.getByTestId("encounter-screen")).toHaveCount(0);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(good);
   // The notice closes and the same action can be tried again.
@@ -875,6 +876,6 @@ test("a save that cannot be written is reported, the game stays usable and the l
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(good);
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   expect((await readSave(page)).revision).toBeGreaterThan(good.revision);
 });

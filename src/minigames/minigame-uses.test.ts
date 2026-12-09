@@ -29,7 +29,7 @@ const tagOf = (use: MiniGameUse): MiniGameTag => miniGameUseTag(use);
 /** The scene on screen (its kind and ID): the walk stays in the scene it opened. */
 function sceneOn(state: GameState): string {
   const screen = screenFor(state);
-  const id = state.activeScene?.sceneId ?? state.activeTourism?.landmarkId ?? state.activeDate?.dateId ?? "";
+  const id = state.activeScene?.sceneId ?? state.activeDate?.dateId ?? "";
   return `${screen}:${id}`;
 }
 /**
@@ -39,9 +39,9 @@ function sceneOn(state: GameState): string {
  * may branch on them; which wrong option was taken is not read), to walk each place once.
  */
 function placeOf(state: GameState): string {
-  const active = state.activeScene ?? state.activeTourism ?? state.activeDate;
-  const frame = active && "frame" in active ? active.frame : null;
-  const phase = state.activeScene?.call ?? (active && "phase" in active ? active.phase : "");
+  const active = state.activeScene ?? state.activeDate;
+  const frame = active?.frame ?? null;
+  const phase = state.activeScene?.call ?? "";
   const answers = state.activeScene?.answers ?? [];
   const score = `${answers.length}/${answers.filter((answer) => answer.correct).length}/${answers.at(-1)?.correct ?? ""}`;
   // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
@@ -51,7 +51,7 @@ function placeOf(state: GameState): string {
   const reasoning = state.activeScene?.reasoning;
   const story = state.activeScene?.call === "reasoning" ? JSON.stringify(reasoning)
     : reasoning && state.activeScene ? `${JSON.stringify(reasoning)}|${withoutInkCounts(state.activeScene.storyState)}`
-    : active && "storyState" in active ? active.storyState : "";
+    : active?.storyState ?? "";
   return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
 /** An Ink state without its visit counts and turns (where the story is, its variables and choices stay). */
@@ -60,7 +60,7 @@ function withoutInkCounts(storyState: string | null): string {
   const { visitCounts: _visits, turnIndices: _turns, turnIdx: _turn, ...rest } = JSON.parse(storyState) as Record<string, unknown>;
   return JSON.stringify(rest);
 }
-const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeTourism ?? state.activeDate)?.frame ?? null);
+const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeDate)?.frame ?? null);
 
 function memoryStorage(): StorageLike {
   const values = new Map<string, string>();

@@ -17,19 +17,14 @@ export function JourneyStage({ game, cityJa }: {
       <span>
         {game.occasion?.kind === "arrive" && game.activeScene ? t("{city}に到着", { city: cityJa })
           : game.occasion?.kind === "tour" && game.activeScene ? runningTour(game)?.titleJa ?? t("ツアー")
-          : game.completedCityIds.includes(game.currentCityId) &&
-              !game.activeTourism
+          : game.completedCityIds.includes(game.currentCityId)
             ? t("{city} · 都市クリア", { city: cityJa })
             : getCurrentEpisode(game).titleJa}
       </span>
       <span>
         {game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
           : game.occasion?.kind === "tour" && game.activeScene ? t("ツアーの移動")
-          : game.activeTourism
-            ? game.activeTourism.phase === "guide"
-              ? t("観光案内")
-              : t("自由な観察")
-            : isJourneyComplete(game) ? t("旅の思い出") : t("ふたりの街歩き")}
+          : isJourneyComplete(game) ? t("旅の思い出") : t("ふたりの街歩き")}
       </span>
     </div>
   );

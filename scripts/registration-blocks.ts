@@ -10,14 +10,13 @@
 //   image_asset: eg_img_cairo_citadel
 //   scene: eg_cairo_main_citadel_battle
 //   clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_gate
-//   order: guide scene observe
 //   :::
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
 // (`nameJa` → `name`, `requiredEpisodeIds` → `required_episodes`). What the place tells is not written:
-// the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the scene of a landmark (its guide) or a
-// date: the knot right below the block (only blank lines, comments and other blocks between) with the
-// matching `# scene:`.
+// the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the story of a date: the knot right below
+// the block (only blank lines, comments and other blocks between) with the matching `# scene:`. A landmark's guide and
+// observation are in its scene (docs/17 stage 3b): its block writes neither.
 
 import { isDeepStrictEqual } from "node:util";
 import { combineWhenUntil, conditionText, parseConditionText } from "../src/content/condition-text";
@@ -63,9 +62,8 @@ const f = (key: string, type: BlockFieldType, absent?: null | readonly []): Fiel
 
 export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
   {
-    name: "landmark", catalog: "tourism/catalog.json", list: "landmarks", cityKey: "cityId", scene: { key: "guideStoryId", kind: "guide" },
-    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), t("guideStoryId"), t("sceneId"), f("clueIds", "ids"),
-      f("order", "ids"), f("observation", "boolean")],
+    name: "landmark", catalog: "tourism/catalog.json", list: "landmarks", cityKey: "cityId",
+    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), t("sceneId"), f("clueIds", "ids"), f("observation", "boolean")],
     dataKeys: ["nameEn", "observationImageAssetIds"],
   },
   {
@@ -157,6 +155,12 @@ const conditionOf = (value: string, where: string): Condition => {
   }
 };
 
+/** A landmark's fields that went with its visit's parts (docs/17 stage 3b), and where the author writes them now. */
+const GONE_LANDMARK_FIELDS: Readonly<Record<string, string>> = {
+  order: "観察の位置は、観光地の場面の中の -> observe -> の場所で決まります（頭の札 # observe: <観光地> と一緒に書きます）",
+  guide_story: "案内は頭の札のない普通の knot にして、観光地の場面から -> <knot> -> で呼びます",
+};
+
 /**
  * The entry a block writes (only its own fields, with what its place tells: the city of `cityId` and the address of the
  * scene below it, its knot's name: docs/16 stage 4c-3), its keys in the kind's order. `cityId`: the city of the block's folder.
@@ -167,6 +171,8 @@ export function blockEntry(block: RegistrationBlock, file: string, place: { city
   const byName = new Map(kind.fields.map((field) => [blockFieldName(field.key), field]));
   const values = new Map<string, { value: string; line: number }[]>();
   for (const field of block.fields) {
+    const gone = block.kind === "landmark" ? GONE_LANDMARK_FIELDS[field.key] : undefined;
+    if (gone) throw new Error(`landmark の欄の「${field.key}:」はなくなりました（docs/17 段階3b）：${gone}: ${file}:${field.line}`);
     if (!byName.has(field.key))
       throw new Error(`${block.kind} の欄に知らない名前「${field.key}」があります（書ける名前：${[...byName.keys()].join("・")}。` +
         `ほかの項目はデータファイルの同じIDの項目に書きます）: ${file}:${field.line}`);

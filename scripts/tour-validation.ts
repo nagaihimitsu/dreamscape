@@ -199,7 +199,7 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
 /**
  * The `# then:` cases a tour skips (A20, tour design §2.6): a hotel scene after the night (`# priority:` +N) with a then: in a city
  * that has a tour does not run its then: on a booked tour's morning; a then: at a tour event step's visit (its inserted scenes and
- * its guide's head and its landmark's quiz scene) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
+ * its landmark's quiz scene) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
  * runs. Both only warn: the game refuses the then: and goes on.
  */
 export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "episodes" | "landmarks" | "scenes">): ContentWarning[] {
@@ -219,8 +219,7 @@ export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tour
       const landmark = content.landmarks.find((item) => episode ? item.id === episode.landmarkId : item.sceneId === step.eventId);
       const landmarkId = landmark?.id;
       const atVisit = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (scene.id === landmark?.sceneId ||
-        scene.at.some((moment) => ("visit" in moment && (moment.visit === landmarkId || moment.visit === "any")) || ("place" in moment && moment.place === event?.placeId)) ||
-        (!!scene.main && "guide" in scene.main && scene.main.guide === landmarkId));
+        scene.at.some((moment) => ("visit" in moment && (moment.visit === landmarkId || moment.visit === "any")) || ("place" in moment && moment.place === event?.placeId)));
       for (const scene of content.scenes.filter((item) => hasThen(item) && atVisit(item)))
         warnings.push({ kind: "tour-note", message: `Then: during a tour: the scene ${scene.id} at the visit of ${step.eventId} has a then:, and that visit ` +
           `is step ${step.id} of the tour ${tour.id}; while a tour runs the then: is refused (the tour goes on; not stopped)` });

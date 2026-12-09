@@ -4,13 +4,12 @@ import type { GameState } from "./game-state-schema";
 /**
  * The screen a state shows (4.7): one pure function the game's screen (GameApp) and the list of the
  * player's actions (listPlayerActions, the exploration tests) both read, so they cannot drift. The
- * order is the screens': a scene (an arrival's, an epilogue's among them), sightseeing (the guide or the
- * observation), a date, the 「交際開始」 screen (a step of the date's occasion), free time.
+ * order is the screens': a scene (an arrival's, an epilogue's, a landmark's with its guide and observation among them), a date,
+ * the 「交際開始」 screen (a step of the date's occasion), free time.
  */
-export type Screen = "scene" | "tourism" | "date" | "romance_ending" | "free_time";
-export function screenFor(state: Pick<GameState, "activeScene" | "activeTourism" | "activeDate" | "occasion">): Screen {
+export type Screen = "scene" | "date" | "romance_ending" | "free_time";
+export function screenFor(state: Pick<GameState, "activeScene" | "activeDate" | "occasion">): Screen {
   if (state.activeScene) return "scene";
-  if (state.activeTourism) return "tourism";
   if (state.activeDate) return "date";
   if (state.occasion?.romanceEnding) return "romance_ending";
   return "free_time";

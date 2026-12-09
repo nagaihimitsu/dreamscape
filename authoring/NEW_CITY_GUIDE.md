@@ -76,7 +76,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
 | 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
-| 観光地 | 案内の knot（案内のない観光地はクイズの場面の knot）のすぐ上の `::: landmark` の欄。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
+| 観光地 | 案内の knot か観光地の場面の knot のすぐ上の `::: landmark` の欄。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
 | 観察ポイント | 観光地の欄の隣の `::: clue` の欄。`factId`・`relatedQuestionIds`・写真の上の範囲 `region`・出典 `sources` は都市のデータファイルの `tourism/catalog.json` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
 | 本筋・フィナーレ | 観光地の欄（フィナーレはその場面）の隣の `::: episode` の欄 | 最小 |
@@ -164,7 +164,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 守る決まり：
   - 本筋・フィナーレは実在する著名な観光地。推理クイズは観光地の訪問のほか、駅など場面の時点の中にも置ける（[AGENTS.md の「観光と学習」](../AGENTS.md)）。
-  - 観察は任意です。観察を入れるか、案内・観察・クイズをどの順にするかは、場所ごとに決めます（観光地の欄の `observation: false`・`order`）。
+  - 観察は任意です。観察を入れるか、案内・観察・クイズをどの順にするかは、場所ごとに決めます（観光地の場面の中で、案内を呼ぶ `-> <案内の knot> ->` と `-> observe ->` を書く所。観察のない観光地は欄に `observation: false`。2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3b）。
   - ゲームの行動は9:00〜21:00、夜は18:00からです。フィナーレはその地点の営業時間内に始まります。夜の場面は、物語の中で時間を進めてから描きます（[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)の7章）。
   - ツアーでだけ行く遠い地点（`"access": "tour"`）も作れます（[CONTENT_GUIDE のツアー](CONTENT_GUIDE.md#ツアー決まった行程の日帰り)）。
 - 確かめ方と終わりの目安：一覧のどの行にも役目がある。推理クイズの主舞台が重ならない。この段階を確かめるコマンドはありません（台本の点検で見る）。
@@ -290,7 +290,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
   - フィナーレ：フィナーレの場面（`# scene`。`# at:` を書かない。相手は頭の `# person:`、終えたらエピローグへ続ける頭の `# then: <エピローグの場面>`）に5つのクイズの欄。エピソードの欄は `kind: city_finale` と `scene`（その場面。2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-3a・2c-3b。対決の欄と `epilogue_story` はなくした）。
   - 推理クイズB・C（特殊戦）：話のない観光地の欄の `scene:` が指す場面に、クイズの欄と `-> reasoning ->` を書き、都市のデータファイルの `scenes/catalog.json` の、場面のIDの項目に `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。場面と同じIDの地図の出来事を置き、地図に出る条件は場面の頭の `# when:`（2026-12-08。前の `::: story_battle` の欄はなくした）。
-  - 時点に置くクイズの場面（駅前など、地図に出ない所。2026-11-18。2026-12-08 の docs/17 段階2c-1 から場面に書く）：手がかりだけを持つ観光地を `::: landmark` の欄で足し（案内の knot を置かず `observation: false`、`battle:` を書かない。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。相手は `::: person` の欄で足し（任意で紹介のひとこと `quote`）、場面（`# scene`）の頭の `# person:` で指し、その knot にクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。推理の資料は、データファイルの `scenes/catalog.json` に場面のIDで書く。脚本は手順10の表の「時点に置くクイズの場面」。
+  - 時点に置くクイズの場面（駅前など、地図に出ない所。2026-11-18。2026-12-08 の docs/17 段階2c-1 から場面に書く）：手がかりだけを持つ観光地を `::: landmark` の欄で足し（案内の knot も場面（`scene:`）も置かず `observation: false`。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。相手は `::: person` の欄で足し（任意で紹介のひとこと `quote`）、場面（`# scene`）の頭の `# person:` で指し、その knot にクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。推理の資料は、データファイルの `scenes/catalog.json` に場面のIDで書く。脚本は手順10の表の「時点に置くクイズの場面」。
 - 守る決まり：
   - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
   - 英語版の訳に正解の根拠を足さない。成績から英語力を推し量らない。
@@ -311,8 +311,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 場面 | 置く場所のファイル | 頭の札と要点 |
 | --- | --- | --- |
 | 到着 | 宿のファイル（`<頭>_<宿>.ink`。knot は `<頭>_arrival`） | `# scene`・`# at: arrive <都市>`・`# priority: +1`（都市の名前の絵の後に出る。2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3） |
-| 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。すぐ上の観光地の欄 `::: landmark` の案内になる（`guide_story` は書かなくてよい）。要らない場所は書かない |
-| 観光地のクイズ | その観光地（knot は観光地の欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、任意で `# introduce:`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。正解の枝に余韻の1行（2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-2） |
+| 観光案内 | その観光地（`<頭>_<観光地>_guide`） | 頭の札のないふつうの knot で、終わりは `->->`。観光地のクイズの場面から `-> <頭>_<観光地>_guide ->` で呼ぶ（2026-12-09、段階3b）。要らない場所は書かない |
+| 観光地のクイズ | その観光地（knot は観光地の欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、任意で `# introduce:`。観光地を訪ねるとこの場面が始まる。案内は `-> <案内の knot> ->` で呼び、観察のある観光地は頭に `# observe: <観光地>`、観察を開く所に `-> observe ->`（書く順が案内・観察・クイズの順）。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。正解の枝に余韻の1行（2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-2） |
 | 推理クイズB・C | その観光地（話のない観光地） | 観光地のクイズと同じ場面に `-> reasoning ->`。主張は `<場面>_claim`、追及は `<場面>_press`。地図に出る条件は `# when:` |
 | 時点に置くクイズの場面 | 時点の場所（駅前など） | 場面（`# scene`）の頭に相手の `# person:` と `# at:`・`# priority:`、任意の `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:`。knot の中にクイズの欄と `-> reasoning ->`。`# when:` は番が来たときの条件。場面が終わると時点の次の手番へ続く（[CONTENT_GUIDE の「クイズの場面を時点に置く」](CONTENT_GUIDE.md#クイズの場面を時点に置く)） |
 | フィナーレ | 会場の地点（knot はフィナーレのエピソードの欄の `scene:`） | `# scene`（`# at:` は書かない）と相手の `# person:`、頭の `# then: <エピローグの場面>`（終えたらエピローグが続けて開く）。クイズの欄を5つ。前に流す場面は `# at: scene <フィナーレの場面>` の負の数、後の場面は `# at: scene <エピローグの場面>` の負の数に書く（2026-12-09） |

@@ -24,7 +24,6 @@ clear_description: 雨の匂いの小瓶を、定価で買った。店の行方�
 
 // 観光案内。
 === gt_delhi_jama_masjid_guide ===
-# scene: guide
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 # term: gt_term_mosque_robe
@@ -71,7 +70,7 @@ clear_description: 雨の匂いの小瓶を、定価で買った。店の行方�
 # voice: gt_delhi_jama_masjid_guide_005
 # photo: gt_album_d035 # photo_caption: 路地の奥から、甘い匂い
 ちょっとだけ寄ってもいい？　ごはんの代わりに、匂いだけでも
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
@@ -81,6 +80,7 @@ clear_description: 雨の匂いの小瓶を、定価で買った。店の行方�
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
 # person: gt_delhi_jama_old_man
+-> gt_delhi_jama_masjid_guide ->
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 モスクの長い階段を下りきった先、人ひとりがやっと通れる路地で、{heroine_name}の足が止まった。

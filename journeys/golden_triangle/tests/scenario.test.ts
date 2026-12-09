@@ -14,7 +14,6 @@ import { activeSceneEntry } from "../../../src/domain/scene";
 import { answerSceneQuiz } from "../../../src/domain/scene-quiz";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
-import { advanceTourismGuide, startTourismScene } from "../../../src/domain/tourism";
 import { cityEpilogueId, correctAnswer, playFinale, sceneCallStep, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 type Save = (state: GameState) => GameState;
@@ -128,12 +127,9 @@ describe("authored Golden Triangle journey", () => {
       // Reverse the catalog order: sightseeing remains freely ordered.
       for (const [index, episode] of main.entries()) {
         state = startEpisode(state, episode.id);
-        expect(state.activeTourism?.landmarkId).toBe(episode.landmarkId);
-        for (let steps = 0; state.activeTourism?.phase === "guide"; steps++) {
-          expect(steps).toBeLessThan(50);
-          state = checkpoint(advanceTourismGuide(state, state.revision));
-        }
-        state = playVisit(startTourismScene(state, state.revision), true);
+        // The landmark's visit: its scene (its guide and quiz in it; docs/17 stage 3b) and the scenes after it.
+        expect(state.occasion?.landmarkId).toBe(episode.landmarkId);
+        state = playVisit(state, true);
         expect(state.completedCityIds).not.toContain(cityId);
         if (index === 0) {
           // A date's chapter is completed by any local main episode, not by city completion.
@@ -235,13 +231,8 @@ it("finishes the three-city story without any date or optional memory, in altern
             : question.options.find((answer) => answer.id !== question.correctOptionId)!.id }));
         continue;
       }
+      // The landmark's scene (its guide and quiz in it; docs/17 stage 3b) and the scenes after it, back to free time.
       state = startEpisode(state, episode.id);
-      for (let step = 0; state.activeTourism?.phase === "guide"; step++) {
-        expect(step).toBeLessThan(100);
-        state = advanceTourismGuide(state, state.revision);
-      }
-      // The landmark's quiz scene and the scenes after it, back to free time.
-      state = startTourismScene(state, state.revision);
       for (let step = 0; isSceneOpen(state); step++) {
         expect(step).toBeLessThan(300);
         const active = state.activeScene;

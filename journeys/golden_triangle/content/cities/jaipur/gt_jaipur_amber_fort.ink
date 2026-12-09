@@ -24,7 +24,6 @@ clear_description: 写したのは土産物屋の方だった。人前で疑っ�
 
 // 観光案内。
 === gt_jaipur_amber_fort_guide ===
-# scene: guide
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 アンベール城は、丘の斜面にしがみつくように建っていた。蜂蜜色の城壁が、峰に沿ってどこまでも続いている。
@@ -65,7 +64,7 @@ clear_description: 写したのは土産物屋の方だった。人前で疑っ�
 自分のための買い物、この旅で初めてかも。……ちょっと、どきどきした
 # speaker: narrator
 包みを大事そうに鞄にしまい、二人は門の方へ歩き出した。門の脇には、大きな土産物屋が口を開けている。
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
@@ -76,6 +75,7 @@ clear_description: 写したのは土産物屋の方だった。人前で疑っ�
 # on_done: money -900
 # on_done: money -300
 # person: gt_saleem
+-> gt_jaipur_amber_fort_guide ->
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature

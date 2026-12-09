@@ -116,7 +116,6 @@ description: ナイルの西岸の乾いた谷。新王国の王たちが、ピ�
 image_asset: eg_img_luxor_valley_of_kings
 scene: eg_luxor_main_valley_of_kings_battle
 clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_carter_diary
-order: guide scene observe
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_tombs
@@ -162,7 +161,6 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 // 墓の中は小話 A3-3（小さな王の小さな墓・絵は玄室の壁だけ・約5,000点・歴史の皮肉）。
 // クイズ2（なぜピラミッドでなく谷か）の答え（盗掘）は言わない。峰の形だけを見せる。
 === eg_luxor_valley_of_kings_guide ===
-# scene: guide
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
@@ -218,7 +216,7 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 谷の上に、ピラミッドのような形の峰が、ひとつそびえていた。
 # speaker: heroine
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
--> END
+->->
 
 // ───── 本筋。
 // クイズ1：その日の日誌の言葉／2：なぜ谷か（盗掘と「誰にも見られず、誰にも聞かれず」）／3：職人の出勤簿の休みの理由。
@@ -231,6 +229,8 @@ clear_description: カーターのその日の日誌は、本の名文より短�
 # title: 言った言葉、書いた言葉
 # on_done: clue eg_clue_luxor_carter_diary
 # person: eg_hasan
+# observe: luxor_valley_of_kings
+-> eg_luxor_valley_of_kings_guide ->
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
 墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、記録簿に写している。
@@ -409,4 +409,5 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: heroine
 # emotion: serious
 わたしの舟も、誰かが彫って、誰かが直したんだよね。……その人の名前、どこかに残ってるのかな
+-> observe ->
 -> END

@@ -71,7 +71,6 @@ description: He really likes the clay version of himself that his daughter made.
 
 // 観光案内。
 === castello_sforzesco_guide ===
-# scene: guide
 # background: milano_castello
 # speaker: narrator
 In the courtyard of Sforza Castle, a little girl was staring at the side of her father's face. Her father was trying not to sneeze.
@@ -86,13 +85,16 @@ So who says sorry for that one?
 # speaker: heroine
 # emotion: happy
 If it were me, I'd want the sneezing face.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_castello_01 ===
 # scene
 # title: Before the Nose Is Gone
 # person: milano_davide
+# observe: castello_sforzesco
+-> castello_sforzesco_guide ->
+-> observe ->
 # background: milano_castello
 # speaker: milano_davide
 # introduce: milano_davide

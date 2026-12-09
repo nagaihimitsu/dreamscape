@@ -103,6 +103,10 @@ describe("the count condition and the city-clear tag (docs/17 stage 2b)", () => 
     expect(() => parseConditionText("count walks 2")).toThrow();
   });
 
+  it("stops the condition guide <landmark>: the guide is read in the landmark's scene (docs/17 stage 3b)", () => {
+    expect(() => parseConditionText("guide mihon_clock_tower")).toThrow("The condition guide <landmark> is gone");
+  });
+
   it("clears the scene's city; the save refuses a city cleared by no finale and no scene that clears it", () => {
     const cleared = applyDoneEffects(start, "", { clear: true, counts: ["walks", "walks"] });
     expect(cleared.completedCityIds).toContain("mihon");

@@ -51,11 +51,9 @@ export function validateTravelState(state: GameState): void {
     const sceneMatches = state.occasion ? state.occasion.eventId === id : (dates.some((item) => item.id === id)
       ? state.activeDate?.dateId === id
       : episode
-        ? state.activeTourism?.landmarkId === episode.landmarkId ||
-          (!!state.activeScene && state.activeScene.sceneId === (episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId))
+        ? !!state.activeScene && state.activeScene.sceneId === (episode.sceneId ?? landmarks.find((item) => item.id === episode.landmarkId)?.sceneId)
         // A special's map event is its landmark's quiz scene (docs/17 stage 2c-2).
-        : state.activeScene?.sceneId === id ||
-          landmarks.some((landmark) => landmark.sceneId === id && state.activeTourism?.landmarkId === landmark.id));
+        : state.activeScene?.sceneId === id);
     if (!sceneMatches) throw new Error("旅行の時間枠と進行中の場面が一致しません。");
   }
 }

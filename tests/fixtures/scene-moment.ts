@@ -4,11 +4,8 @@ import {
 import { landmarks } from "../../src/content";
 import { advanceOccasion } from "../../src/domain/occasion";
 import type { Availability, GameState } from "../../src/domain/game";
-import { closeTourism, openTourism } from "../../src/domain/tourism";
-import { finishTravelEventIfComplete } from "../../src/domain/travel-game";
-import { playMomentUntil, startInsertedScene } from "../../src/dev/scenario-builders";
+import { openLandmarkObservation, playMomentUntil, startInsertedScene } from "../../src/dev/scenario-builders";
 import { isSceneOpen } from "../../src/domain/game-state-schema";
-import { readGuide } from "./read-guide";
 
 // An encounter never starts from free time (that start was removed with the save
 // format v14; condition system decision 7). These helpers meet one at its
@@ -23,24 +20,22 @@ const landmarkOf = (sceneId: string): string => {
   return landmarkId;
 };
 
-/** A new observation visit of the landmark: an open observation is closed first, a first visit skips its guide. */
+/** Back in free time: an open moment (a visit at its observation…) is played to its end, as a player goes on. */
+function inFreeTime(state: GameState): GameState {
+  return isSceneOpen(state) ? playMomentUntil(state, (current) => !isSceneOpen(current)) : state;
+}
+
+/**
+ * A new visit of the landmark, its scene played to its observation (`-> observe ->`; docs/17 stage 3b: a landmark's guide and
+ * observation are in its scene): an open moment is played to its end first.
+ */
 export function observeLandmark(state: GameState, landmarkId: string): GameState {
-  let next = state.activeTourism ? closeTourism(state, state.revision) : state;
-  next = openTourism(next, landmarkId);
-  if (next.activeTourism?.phase === "guide") next = readGuide(next);
-  if (next.activeTourism?.landmarkId !== landmarkId || next.activeTourism.phase !== "exploring")
-    throw new Error(`the observation of ${landmarkId} does not open in this state`);
-  return next;
+  return openLandmarkObservation(inFreeTime(state), landmarkId);
 }
 
 /** Whether a new observation of the encounter's landmark would offer it (the reason when not). */
 export function sceneOffered(state: GameState, sceneId: string): Availability {
-  return getObservationSceneAvailability(observeLandmark(state, landmarkOf(sceneId)), sceneId);
-}
-
-/** Back in free time: an open observation is closed and its map event settled, as the screen does. */
-function inFreeTime(state: GameState): GameState {
-  return state.activeTourism ? finishTravelEventIfComplete(state, closeTourism(state, state.revision)) : state;
+  return getObservationSceneAvailability(observeLandmark(state, observedLandmarkOfScene(sceneId) ?? landmarkOf(sceneId)), sceneId);
 }
 
 /**
@@ -53,8 +48,9 @@ function inFreeTime(state: GameState): GameState {
 export function meetScene(state: GameState, sceneId: string, nextRoll: () => number = () => 0): GameState {
   const landmarkId = landmarkOf(sceneId);
   const slot = sceneVisitSlot(sceneId);
+  const observed = observedLandmarkOfScene(sceneId);
   // Met from the landmark's observation (`# at: observe`; docs/17 stage 3a) below; else at its visit.
-  if (!observedLandmarkOfScene(sceneId)) {
+  if (!observed) {
     // Before, after a part or after the main group: the visit's occasion from the map (as Debug opens it).
     const free = inFreeTime(state);
     try { return startInsertedScene(free, sceneId, nextRoll()); }
@@ -68,6 +64,6 @@ export function meetScene(state: GameState, sceneId: string, nextRoll: () => num
       return playMomentUntil(replay, (current) => current.activeScene?.sceneId === sceneId || !isSceneOpen(current));
     }
   }
-  const observing = observeLandmark(state, landmarkId);
+  const observing = observeLandmark(state, observed);
   return startObservationScene(observing, sceneId, observing.revision);
 }

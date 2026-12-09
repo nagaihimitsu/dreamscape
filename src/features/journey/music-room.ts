@@ -67,7 +67,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 
 /**
  * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a guide, a date's title); another scene with a title on its own under
+ * is (a date's title); another scene with a title on its own under
  * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
  * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
@@ -75,9 +75,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
   const main = scene.main;
   if (main) {
-    const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
-      : names.date(main.date);
-    return { key: scene.id, labelJa };
+    return { key: scene.id, labelJa: names.date(main.date) };
   }
   if (scene.title) return { key: scene.id, labelJa: scene.title };
   const at = scene.at[0];
@@ -139,14 +137,10 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
  * them, the lines of the knots it calls included. A date's ID (RomanceScene), an inserted
- * scene's ID (SceneScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId).
+ * scene's ID (SceneScreen).
  */
-export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "story">): string {
-  if (scene.kind === "scene") return scene.id;
-  const main = scene.main;
-  if (main && "date" in main) return main.date;
-  const { storyId, knot } = scene.story;
-  return knot ?? storyId;
+export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main">): string {
+  return scene.kind === "date" && scene.main ? scene.main.date : scene.id;
 }
 
 /**
