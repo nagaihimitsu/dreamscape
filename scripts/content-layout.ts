@@ -55,7 +55,7 @@ export type { MergedKind } from "../src/content/catalog-rules";
 
 /**
  * The catalogs the core layer may hold: the base system shared by every
- * journey (balance, response profiles, the common date effects, global
+ * journey (balance, response profiles, global
  * presentation, romance stages, the characters and the
  * list of artwork made for Dreamscape that the root public/ serves, the
  * shared sound effects, the shared background music and the shared ambience).
@@ -69,7 +69,6 @@ export const CORE_LAYER_KINDS: ReadonlySet<MergedKind> = new Set<MergedKind>([
   "presentation/own-artwork.json",
   "presentation/sounds.json",
   "romance/balance.json",
-  "romance/effect_catalog.json",
   "romance/presentation.json",
   "romance/progression.json",
   "romance/response_profiles.json",

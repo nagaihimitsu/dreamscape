@@ -374,7 +374,7 @@ description: いつもと逆の先導役を選んだ。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_invitation_01 ===
 # scene
 # title: 片道だけの先導
@@ -452,7 +452,7 @@ description: 返事を急がずに過ごす時間を選んだ。
 // デート（本筋）。
 // 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
 // ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_reassurance_01 ===
 # scene
 # title: 今日は返事をしない日
@@ -528,7 +528,7 @@ description: 帰り道を少し延ばした。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_city_date_01 ===
 # scene
 # title: 帰り道の予約
@@ -644,7 +644,7 @@ description: 屋根の端で雨を待った。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_rain_pause_01 ===
 # scene
 # title: 雨が決めた相席
@@ -713,7 +713,7 @@ description: 屋根の端で雨を待った。
 -> END
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_recovery_01 ===
 # scene
 # title: 一言ずつ先に言う

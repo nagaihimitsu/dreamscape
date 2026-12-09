@@ -10,7 +10,7 @@ description: The last stroke stopped in midair.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_novecento_date_01 ===
 # scene
 # title: A Name Written in the Air

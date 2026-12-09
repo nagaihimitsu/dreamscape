@@ -219,10 +219,10 @@ describe("tourism content contract", () => {
     const original = await readFile(path.join(fixture, guidePath), "utf8");
     const { text } = placeKnot(original, guideKnot);
     const withGuideEnd = (lines: string) => original.replace(text, text.replace(/->->(\s*)$/u, `${lines}\n->->$1`));
-    await writeFile(path.join(fixture, guidePath), withGuideEnd("# effect: common_date_first_playful\n余韻。"));
+    await writeFile(path.join(fixture, guidePath), withGuideEnd("# rel: affection +1\n余韻。"));
     // The place file's reader stops an effect tag on a line of the guide's knot (A7).
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      `# effect: common_date_first_playful is on an ordinary line of ${guideKnot}`,
+      `# rel: affection +1 is on an ordinary line of ${guideKnot}`,
     );
     await writeFile(path.join(fixture, guidePath), withGuideEnd("* [選ぶ]\n    次へ。\n-"));
     await expect(buildContent(fixture, false)).resolves.toBeDefined();

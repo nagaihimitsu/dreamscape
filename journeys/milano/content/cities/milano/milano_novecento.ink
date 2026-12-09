@@ -10,7 +10,7 @@ description: 空中で最後の一画を止めた。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_novecento_date_01 ===
 # scene
 # title: 空中に書いた名前

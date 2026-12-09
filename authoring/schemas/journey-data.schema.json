@@ -58,9 +58,6 @@
         "romance/balance.json": {
           "$ref": "./romance-balance.schema.json"
         },
-        "romance/effect_catalog.json": {
-          "$ref": "./romance-effect_catalog.schema.json"
-        },
         "romance/presentation.json": {
           "$ref": "./romance-presentation.schema.json"
         },

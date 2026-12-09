@@ -174,7 +174,6 @@ const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["presentation/music.json", "tracks", "id"],
   ["presentation/ambience.json", "tracks", "id"],
   ["presentation/sounds.json", "sounds", "id"],
-  ["romance/effect_catalog.json", "effects", "id"],
   ["tourism/catalog.json", "assets", "id"],
   ["tourism/catalog.json", "landmarks", "place"],
   ["tourism/catalog.json", "clues", "id"],

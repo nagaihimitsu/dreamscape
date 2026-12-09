@@ -59,12 +59,6 @@
     },
     {
       "fileMatch": [
-        "/content/romance/effect_catalog.json"
-      ],
-      "url": "./authoring/schemas/romance-effect_catalog.schema.json"
-    },
-    {
-      "fileMatch": [
         "/content/romance/presentation.json"
       ],
       "url": "./authoring/schemas/romance-presentation.schema.json"

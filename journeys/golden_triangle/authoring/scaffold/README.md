@@ -8,7 +8,7 @@
 
 1. `npm run india:scaffold -- --requirements --city delhi` で、デリーの観光4件、デート6件、フィナーレの固定IDと入力雛形を見る。`agra`、`jaipur` も同様。`--city` を省くと3都市分を表示する。
 2. 出力の `narrativeTemplate` 部分を別のJSONに保存し、各 `null` を実際の脚本の題名・紹介・クリア時の文・登場人物の情報・デートの思い出に置き換える。フィナーレの `placeId` はその都市の登録済みイベント地点から選び、`activityMinutes` は所要時間を入力する。その地点の入場料は既存イベントから引き継ぐ。入力JSONには雛形以外の `requirements` は含めない。
-3. `requirements` に列挙された Ink の案内・対決・デート・エピローグとクイズを作成する。命名、タグ、クイズ形式は [CONTENT_GUIDE](../../../../authoring/CONTENT_GUIDE.md) と見本の編（`authoring/templates/sample_trip/`）に従う。Inkは場所のファイルの knot に書き、デートの2回の選択の選択肢それぞれに、選択内容に合う反応特性を `# profile:` で書く（場所のファイルのデートに `# effect:` は書けない。一覧の `effectIds` は `journey:release` が登録する反応のIDで、作者は書かない）。思い出は `# memory:`（一覧の `memoryId`）で記録する。クイズは日本語だけで書く（2026-12-04 から）。
+3. `requirements` に列挙された Ink の案内・対決・デート・エピローグとクイズを作成する。命名、タグ、クイズ形式は [CONTENT_GUIDE](../../../../authoring/CONTENT_GUIDE.md) と見本の編（`authoring/templates/sample_trip/`）に従う。Inkは場所のファイルの knot に書き、デートの2回の選択の選択肢それぞれに、選択内容に合う反応特性を `# profile:` で書く。思い出は `# memory:`（一覧の `memoryId`）で記録する。クイズは日本語だけで書く（2026-12-04 から）。
 4. `npm run india:scaffold -- --fragments path/to/narrative.json --city delhi` で生成される内容を確認する。このコマンドは標準出力のみで、ファイルや本番データを書き換えない。`--city` を省略した場合は3都市すべての脚本メタデータが必要。
 5. `npm run india:release -- --check --through delhi --narrative path/to/narrative.json` で、生成物を既存データに統合した状態を一時領域で検証する。カタログへの反映には `--apply` を使う。初期登録はデリー、アーグラ、ジャイプールの順に行う。たとえばデリーまで登録した段階なら `--through agra` に必要なメタデータは未登録のアーグラ分だけでよい。登録済みの都市は再生成されない。
 

@@ -10,7 +10,7 @@ description: The two of you swapped places.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_san_satiro_date_01 ===
 # scene
 # title: A Secret One Step Wide

@@ -266,7 +266,6 @@ export type SceneReferences = {
   people: ReadonlySet<string>;
   memories: ReadonlySet<string>;
   profiles: ReadonlySet<string>;
-  effects: ReadonlySet<string>;
   /** An item carried through the journey (`"carry": "journey"`) from a city before the scene's: held, given and used there too. */
   carriedInto?: (itemId: string, sceneCityId: string) => boolean;
   /** Whether an item is carried through the journey (`"carry": "journey"`): a journey's scene gives away and uses only such items. */
@@ -325,7 +324,6 @@ export function checkSceneReferences(scene: SceneEntry, refs: SceneReferences): 
     for (const id of option.clues ?? []) clue(id, `${what} (# clue:)`);
     for (const id of option.memory ?? []) if (!refs.memories.has(id)) throw new Error(`Unknown memory in ${what} of ${where}: ${id}`);
     if (option.profile && !refs.profiles.has(option.profile)) throw new Error(`Unknown reaction profile in ${what} of ${where}: ${option.profile}`);
-    if (option.effect && !refs.effects.has(option.effect)) throw new Error(`Unknown effect in ${what} of ${where}: ${option.effect}`);
   }
   for (const id of scene.done.items ?? []) item(id, "# on_done: item", true);
   for (const id of scene.done.use ?? []) item(id, "# on_done: use");

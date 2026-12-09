@@ -5,7 +5,6 @@ import { TERM_ID } from "./glossary";
 import { parseMiniGameTag, type MiniGameTag } from "../minigames/tag";
 
 export interface TagContext {
-  effectIds: string[];
   backgroundIds: string[];
   emotionIds: string[];
   /** The album images a line's `# photo:` and `# recall:` may name (album-images.ts); absent: none. */
@@ -118,7 +117,6 @@ export interface StoryTags {
   ambience?: string;
   /** `# minigame: <game> [auto <outcome>] [prefix <word>] [bg …] [art.<slot> …] [<key> <value>]…`: the choice set right after the line is played (src/minigames/tag.ts). */
   minigame?: MiniGameTag;
-  effects: string[];
 }
 
 /**
@@ -352,12 +350,16 @@ function checkUnnamed(tags: StoryTags, context: TagContext): void {
       `書いてください（# unnamed: ${tags.speakerPersonId} has no callJa）。`);
 }
 
+/** Why `# effect:` stops (docs/17 stage 4: the date effect catalog is gone); a choice's tags say what it does. */
+export const EFFECT_TAG_GONE = "# effect: はなくなりました（2026-12-09、docs/17 段階4）。選択の効果は、選択肢の札 # rel:・# profile:・# memory: などで書きます" +
+  "（# effect: was removed with the date effect catalog）。";
+
 /** Interpret Ink's official currentTags/choice.tags output, never Ink source. */
 export function parseStoryTags(
   tags: readonly string[],
   context: TagContext,
 ): StoryTags {
-  const result: StoryTags = { effects: [] };
+  const result: StoryTags = {};
   let caption: string | undefined;
   let show: PhotoShow | undefined;
   for (const tag of tags) {
@@ -395,11 +397,8 @@ export function parseStoryTags(
       throw new Error(`# unnamed には値を書きません。# unnamed だけを1行に書いてください（# unnamed takes no value: ${tag}）。`);
     if (separator < 1 || !value) throw new Error(`Invalid story tag: ${tag}`);
     if (key === "effect") {
-      if (!context.effectIds.includes(value))
-        throw new Error(`Unknown effect: ${value}`);
-      if (result.effects.includes(value))
-        throw new Error(`Duplicate effect tag: ${value}`);
-      result.effects.push(value);
+      // The date effect catalog was removed with the dates (docs/17 stage 4).
+      throw new Error(EFFECT_TAG_GONE);
     } else if (key === "speaker") {
       const reserved = (RESERVED_SPEAKERS as readonly string[]).includes(value);
       if (!reserved && (!/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value))))

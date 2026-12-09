@@ -13,7 +13,7 @@ import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
 import {
-  balanceSchema, citySchema, effectCatalogSchema,
+  balanceSchema, citySchema,
   presentationSchema, progressionSchema, responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { prepareContentFixture } from "../src/content/test-fixtures";
@@ -67,7 +67,6 @@ const runtimeSchemas = {
   "presentation/sounds.json": soundCatalogSchema,
   "progression/story.json": storyStateCatalogSchema,
   "romance/balance.json": balanceSchema,
-  "romance/effect_catalog.json": effectCatalogSchema,
   "romance/presentation.json": presentationSchema,
   "romance/progression.json": progressionSchema,
   "romance/response_profiles.json": responseProfileCatalogSchema,

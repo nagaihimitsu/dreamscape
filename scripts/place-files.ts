@@ -2,6 +2,7 @@ import type { Condition } from "../src/content/condition-schemas";
 import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
 import { RELATIONSHIP_AXES } from "../src/content/condition-schemas";
 import { type RelationshipDelta, type SceneAt, type SceneConfession, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
+import { EFFECT_TAG_GONE } from "../src/content/tags";
 
 // The place files and the tags of scenes (the unified event design, stage 3a, 3.1): one Ink file
 // holds every scene of a place, each a knot whose head tags (the tag lines right below the knot
@@ -145,6 +146,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
       if (misplaced) {
         if (isHeadKey(misplaced.key) && misplaced.key !== "then")
           throw new Error(`Head tag outside the head (${at(index)}): write # ${misplaced.key}: right below the knot line (=== ${current.name} ===)`);
+        if (misplaced.key === "effect") throw new Error(`${EFFECT_TAG_GONE} (${at(index)})`);
         throw new Error(`An effect tag follows a choice (${at(index)}): # ${misplaced.key}${misplaced.value ? `: ${misplaced.value}` : ""} ` +
           `is on an ordinary line of ${current.name}; write it on the line right after a choice, or as # on_done: in the knot's head (A7)`);
       }
@@ -301,7 +303,7 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "item": option.items = [...(option.items ?? []), ident(tag.value, "# item:")]; break;
       case "memory": option.memory = [...(option.memory ?? []), ident(tag.value, "# memory:")]; break;
       case "profile": if (option.profile) throw new Error(`One # profile: per choice ${where}`); option.profile = ident(tag.value, "# profile:"); break;
-      case "effect": if (option.effect) throw new Error(`One # effect: per choice ${where}`); option.effect = ident(tag.value, "# effect:"); break;
+      case "effect": throw new Error(`${EFFECT_TAG_GONE} ${where}`);
       case "later": if (tag.value) throw new Error(`# later takes no value ${where}`); option.later = true; break;
       case "withhold": if (tag.value) throw new Error(`# withhold takes no value ${where}`); option.withhold = true; break;
       // The scene's city is cleared with the choice (docs/17 stage 2b).

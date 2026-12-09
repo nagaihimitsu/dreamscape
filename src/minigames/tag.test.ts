@@ -6,7 +6,7 @@ import { cricketBatting } from "./cricket_batting/definition";
 import { MINI_GAMES } from "./registry";
 import { isValidMiniGameTag, MINI_GAME_PRACTICE_KEY, miniGameArtPath, miniGameChoice, miniGameOptionId, miniGameTagText, parseMiniGameTag } from "./tag";
 
-const context = { effectIds: [], backgroundIds: ["bg_pitch"], emotionIds: ["neutral"], miniGameArt: { pitch_x: "assets/minigames/pitch_x.jpg", girl: "assets/minigames/girl.webp" } };
+const context = { backgroundIds: ["bg_pitch"], emotionIds: ["neutral"], miniGameArt: { pitch_x: "assets/minigames/pitch_x.jpg", girl: "assets/minigames/girl.webp" } };
 
 // A game with keys of its own, to read the game keys through the same reader (the registry's games may have none).
 const keyed: AnyMiniGameDefinition = defineMiniGame({
@@ -24,7 +24,7 @@ const games = { cricket_batting: cricketBatting, keyed_game: keyed };
 describe("a line's # minigame:", () => {
   it("reads the game, the outcome 「おまかせ」 gives (the game's own unless the tag names one) and an option prefix", () => {
     expect(parseStoryTags(["speaker: heroine", "minigame: cricket_batting"], context)).toEqual({
-      speaker: "heroine", minigame: { id: "cricket_batting", auto: cricketBatting.defaultAuto }, effects: [],
+      speaker: "heroine", minigame: { id: "cricket_batting", auto: cricketBatting.defaultAuto },
     });
     expect(parseMiniGameTag("cricket_batting auto over_wall")).toEqual({ id: "cricket_batting", auto: "over_wall" });
     expect(parseMiniGameTag("cricket_batting prefix again auto edge")).toEqual({ id: "cricket_batting", auto: "edge", prefix: "again" });

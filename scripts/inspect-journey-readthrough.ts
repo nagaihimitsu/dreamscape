@@ -30,8 +30,7 @@ const lines = journeyReadthrough({
   stories: read("stories.json"),
   cityIds: journey.cities.map((city) => city.id),
   events,
-  context: { effectIds: (read("content/romance/effect_catalog.json") as { effects: { id: string }[] }).effects.map((effect) => effect.id),
-    backgroundIds: Object.keys(presentation.backgrounds), emotionIds: Object.keys(presentation.emotions),
+  context: { backgroundIds: Object.keys(presentation.backgrounds), emotionIds: Object.keys(presentation.emotions),
     // The album images of this journey (its photos/album/; generated/album-images.json).
     photoIds: albumImageListSchema.parse(read("album-images.json")).filter((image) => image.journeyId === journeyId).map((image) => image.id) },
   maxPaths,

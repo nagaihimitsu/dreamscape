@@ -10,7 +10,7 @@ description: In front of the golden walls, you talked about the clothes she want
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_fondazione_prada_date_01 ===
 # scene
 # title: Blame It on the Gold

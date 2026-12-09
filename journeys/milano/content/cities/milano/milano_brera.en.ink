@@ -290,7 +290,7 @@ description: In front of the painting, you thought about how to say goodbye.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_brera_date_01 ===
 # scene
 # title: One Word Before Looking Back

@@ -93,7 +93,7 @@ export function parseMiniGameTag(value: string, context: Partial<TagContext> = {
   const definition = id && Object.hasOwn(games, id) ? games[id] : undefined;
   if (!id || !definition)
     throw new Error(`Unknown minigame: ${id ?? ""} (write ${FORM}; games: ${Object.values(games).map((game) => `${game.id}（${game.titleJa}）`).join(", ")})`);
-  const fullContext = { effectIds: [], backgroundIds: [], emotionIds: [], ...context } as TagContext;
+  const fullContext = { backgroundIds: [], emotionIds: [], ...context } as TagContext;
   const keys = miniGameParamKeys(definition, fullContext);
   const keyHelp = () => [
     ...keys.filter((item) => item.key !== MINI_GAME_PRACTICE_KEY).map((item) => `${item.key}: ${item.descriptionJa}`),

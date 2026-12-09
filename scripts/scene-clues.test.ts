@@ -11,7 +11,7 @@ const scene = (change: Partial<SceneEntry> = {}): SceneEntry => ({
   priority: -1, order: 0, repeat: "once", people: [], options: [], done: {}, conds: [], knots: ["smp_x_talk"], fingerprint: "f", ...change,
 });
 const refs: SceneReferences = {
-  items: new Map(), flags: new Set(), people: new Set(), memories: new Set(), profiles: new Set(), effects: new Set(),
+  items: new Map(), flags: new Set(), people: new Set(), memories: new Set(), profiles: new Set(),
   clues: new Map([["x_clue", "trip_x"], ["y_clue", "trip_y"]]),
   journeyOfCity: (cityId) => (cityId === "x_town" ? "trip_x" : undefined),
 };

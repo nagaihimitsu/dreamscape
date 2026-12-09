@@ -10,7 +10,7 @@ description: You looked at both sides of the wall and each brought back one colo
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_maurizio_date_sound ===
 # scene
 # title: Look Apart, Meet Here
