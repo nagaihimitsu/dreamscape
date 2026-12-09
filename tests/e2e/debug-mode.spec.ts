@@ -16,9 +16,12 @@ import { allStorage, bothStorages, expect, expectNoDebugCode, generated, isPackP
 /** Debug is loaded only when opened (a lazy chunk): it gets a page load's time. */
 const debugTimeout = 30_000;
 
+/** The date's replies (a date is a scene since docs/17 stage 4b). */
+const repliesOf = (page: Page) => page.getByTestId("encounter-screen").locator("[data-choice]");
+
 /** Tap the line on until the date offers its replies. */
 async function readUntilReplies(page: Page) {
-  const replies = page.getByTestId("date-choice");
+  const replies = repliesOf(page);
   for (let step = 0; step < 60 && !(await replies.first().isVisible()); step++) {
     await ops.settled(page);
     await page.getByTestId("dialogue-text").click();
@@ -118,7 +121,7 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
     progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" })}`);
   await expect(page.getByTestId("debug-session")).toBeVisible({ timeout: debugTimeout });
   await readUntilReplies(page);
-  await page.getByTestId("date-choice").first().click();
+  await repliesOf(page).first().click();
   const strip = page.getByTestId("relationship-change");
   await expect(strip).toContainText(/(親しさ|信頼|恋愛の意識) [+−]\d+（−?\d+→−?\d+）/u);
   await expect(strip).toContainText(/反応：噛み合った（噛み合う確率 \d+%）/u);

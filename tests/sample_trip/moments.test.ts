@@ -1,9 +1,9 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { cityContents, dates, getCityContent, scenes } from "../../src/content";
+import { cityContents, getCityContent, scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { sceneChoiceDisplay } from "../../src/domain/scene";
 import { isJourneyComplete } from "../../src/domain/city-travel";
-import { dateChoiceDisplay, validateGameState, type GameState } from "../../src/domain/game";
+import { validateGameState, type GameState } from "../../src/domain/game";
 import { occasionSteps } from "../../src/domain/occasion";
 import type { Occasion } from "../../src/domain/occasion-state";
 import type { SceneAt, SceneThen } from "../../src/content/scene-schemas";
@@ -14,7 +14,7 @@ import { beginTravelEvent, sleepAtHotel } from "../../src/domain/travel-game";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
 import { cityEpilogueId, cityStart, sceneCallStep } from "../../src/dev/scenario-builders";
 import { rentTransport } from "../../src/domain/transport";
-import { runningMainPayment, usableMoney } from "../../src/domain/reservations";
+import { mainPartPayments, usableMoney } from "../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 
 // Stage 4 of the unified event design (2.3, 3.4 H/I, 3.5, 3.6, 3.9 (c)(d), 4.2–4.8) on the sample journey (fictional):
@@ -52,7 +52,7 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean, pref
     const called = sceneCallStep(state);
     if (called) { state = restore(called); continue; }
     const actions = listPlayerActions(state).filter((item: PlayerAction) => !MAP.includes(item.kind));
-    const frame = state.activeScene?.frame ?? state.activeDate?.frame;
+    const frame = state.activeScene?.frame;
     const chosen = actions.find((item) => "index" in item && prefer.includes(frame?.choices.find((choice) => choice.index === item.index)?.optionId ?? ""));
     const action = chosen ?? actions[0];
     if (!action) throw new Error(`no action on the screen ${screenFor(state)}`);
@@ -79,9 +79,11 @@ describe("the order of a stage-4 moment (4.3)", () => {
   it("places the scenes of the date, the finale, the hotel, the epilogue and a trip before, after and around their main part", () => {
     const keys = (occasion: Occasion) => occasionSteps(occasion).map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
     const base = { ran: [], at: null, started: [] };
-    // The date: the stall (place, -1, written first in its file), the painter (-1), the date. The finale: the sweets
-    // (-1, places/smp_mihon_city_end sorts before places/smp_mihon_clock_tower), the stall (place), the finale's scene, +1.
-    expect(keys({ ...base, kind: "date", eventId: DATE, parts: ["date"] })).toEqual(["smp_mihon_bookmark_stall", PAINTER, "main:date"]);
+    // The date (a map scene, docs/17 stage 4b): the stall (place, -1, written first in its file), the painter (-1), the date.
+    // The finale: the sweets (-1, places/smp_mihon_city_end sorts before places/smp_mihon_clock_tower), the stall (place), the
+    // finale's scene, +1.
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: DATE, eventId: DATE, parts: ["scene"] }))
+      .toEqual(["smp_mihon_bookmark_stall", PAINTER, "main:scene"]);
     expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: "smp_mihon_finale_battle", eventId: FINALE, parts: ["scene"] }))
       .toEqual(["smp_mihon_finale_sweets", "smp_mihon_bookmark_stall", "main:scene", "smp_mihon_after_finale"]);
     // The hotel: the trip home's scenes, the move, before the night, the night, after it (+1, then the last morning +2).
@@ -98,6 +100,9 @@ describe("the order of a stage-4 moment (4.3)", () => {
   });
 });
 
+/** The date (a map scene, docs/17 stage 4b) is running. */
+const onDate = (state: GameState) => state.activeScene?.sceneId === DATE;
+
 describe("the date's moment (3.5, 4.2)", () => {
   it("runs the bench painter before the date by day, and a reload in between changes nothing", () => {
     const ready = afterTower();
@@ -108,21 +113,21 @@ describe("the date's moment (3.5, 4.2)", () => {
     expect(saveGame(storage, trip).ok).toBe(true);
     const loaded = loadGame(storage);
     expect(loaded).toEqual({ status: "loaded", state: trip });
-    const dated = playUntil(trip, (state) => !!state.activeDate, ["help"]);
+    const dated = playUntil(trip, onDate, ["help"]);
     expect(dated.travelBudget).toBe(trip.travelBudget + 20);
     // Not by night: the painter does not come, the date starts at once.
     const night = depart(at(ready, "mihon_hotel", 18 * 60), DATE);
-    expect(night.activeScene).toBeNull();
-    expect(night.activeDate?.dateId).toBe(DATE);
+    expect(night.activeScene?.sceneId).toBe(DATE);
+    expect(night.occasion?.started).not.toContain(PAINTER);
   });
 
   it("starts the date it decided although the scene before it made the date's map condition false (decision 21)", () => {
     const ready = afterTower();
     // In memory, the date shows on the map only before the painter was seen.
-    patch(dates.find((item) => item.id === DATE)!, { when: { not: { sceneSeen: PAINTER } } });
-    const dated = playUntil(depart(ready, DATE), (state) => !!state.activeDate);
+    patch(scene(DATE), { when: { not: { sceneSeen: PAINTER } } });
+    const dated = playUntil(depart(ready, DATE), onDate);
     expect(dated.seenSceneIds).toContain(PAINTER);
-    expect(dated.activeDate?.dateId).toBe(DATE);
+    expect(dated.activeScene?.sceneId).toBe(DATE);
   });
 
   it("a then: move of the scene before the date leaves the date unstarted; departing again starts it", () => {
@@ -130,12 +135,12 @@ describe("the date's moment (3.5, 4.2)", () => {
     const painter = scene(PAINTER);
     patch(painter, { options: painter.options.map((option) => option.id === "dry" ? { ...option, then: { move: "mihon_market" } } : option) });
     const moved = playUntil(depart(ready, DATE), (state) => !state.activeScene, ["dry"]);
-    expect(moved.activeDate).toBeNull();
-    expect(moved.playedDateIds).not.toContain(DATE);
+    expect(moved.seenSceneIds).not.toContain(DATE);
+    expect(moved.doneSceneIds).not.toContain(DATE);
     expect(moved.travel.currentPlaceId).toBe("mihon_market");
     const home = playUntil(moved, free);
-    const again = playUntil(depart(at(home, "mihon_hotel", home.travel.minute), DATE), (state) => !!state.activeDate);
-    expect(again.activeDate?.dateId).toBe(DATE);
+    const again = playUntil(depart(at(home, "mihon_hotel", home.travel.minute), DATE), onDate);
+    expect(again.activeScene?.sceneId).toBe(DATE);
   });
 });
 
@@ -367,8 +372,8 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeScene?.sceneId === QUIZ &&
       state.activeScene.frame.choices.some((choice) => choice.optionId === "ask_keeper"), ["ask"]);
     expect(reading.occasion?.at).toBe("main:scene");
-    // The scene keeps its own payment back (docs/17 stage 3c-2: a map scene is a scene), not the occasion's running part again.
-    expect(runningMainPayment(reading)).toEqual({ money: 0 });
+    // The scene keeps its own payment back (docs/17 stage 3c-2: a map scene is a scene).
+    expect(mainPartPayments(QUIZ)).toEqual({ money: 5 });
     const fare = reading.travel.returnReserve;
     const shown = (budget: number) => sceneChoiceDisplay({ ...reading, travelBudget: budget },
       reading.activeScene!.frame.choices.find((choice) => choice.optionId === "ask_keeper")!.index);
@@ -379,7 +384,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
   /** How a choice of the open encounter (by its option ID) shows. */
   const shownChoice = (state: GameState, optionId: string) =>
     sceneChoiceDisplay(state, state.activeScene!.frame.choices.find((item) => item.optionId === optionId)!.index);
-  const untilChoice = (state: GameState) => playUntil(state, (current) => !!(current.activeScene ?? current.activeDate)?.frame.choices.length);
+  const untilChoice = (state: GameState) => playUntil(state, (current) => !!current.activeScene?.frame.choices.length);
 
   it("keeps back what a decided then: move needs from the scene's later choices: the fare home from where it moves (a head then:)", () => {
     dearMarket();
@@ -423,12 +428,12 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
       : option.id.startsWith("second_") ? { ...option, money: -8 } : option) });
     // By night (no painter), with the bicycle rented: the market's ways home are by bicycle (10).
     const ready = playUntil(depart(rented(cityStart("mihon")), EPISODE), free);
-    const dated = playUntil(depart(at({ ...ready, travelBudget: 12 }, "mihon_hotel", 18 * 60), DATE), (state) => !!state.activeDate?.frame.choices.length);
-    const first = dated.activeDate!.frame.choices.find((choice) => choice.optionId?.startsWith("first_"))!;
-    expect(dateChoiceDisplay(dated, first.index)).toEqual({ show: "open" });
-    const second = playUntil(dated, (state) => !!state.activeDate?.frame.choices.some((choice) => choice.optionId?.startsWith("second_")), [first.optionId!]);
+    const dated = playUntil(depart(at({ ...ready, travelBudget: 12 }, "mihon_hotel", 18 * 60), DATE), (state) => onDate(state) && !!state.activeScene?.frame.choices.length);
+    const first = dated.activeScene!.frame.choices.find((choice) => choice.optionId?.startsWith("first_"))!;
+    expect(sceneChoiceDisplay(dated, first.index)).toEqual({ show: "open" });
+    const second = playUntil(dated, (state) => !!state.activeScene?.frame.choices.some((choice) => choice.optionId?.startsWith("second_")), [first.optionId!]);
     expect(second.occasion?.then).toMatchObject({ move: MARKET });
-    for (const choice of second.activeDate!.frame.choices) expect(dateChoiceDisplay(second, choice.index)).toMatchObject({ show: "grey" });
+    for (const choice of second.activeScene!.frame.choices) expect(sceneChoiceDisplay(second, choice.index)).toMatchObject({ show: "grey" });
   });
 
   it("keeps back an authored epilogue's first payment while it is to be read, through its moment", () => {
@@ -583,9 +588,9 @@ describe("Debug's candidate table of a stage-4 moment (4.8)", () => {
   it("names the moment and lists its steps with their state", () => {
     const trip = depart(afterTower(), DATE);
     const table = occasionCandidates(trip);
-    expect(table.title).toBe(`デート：${DATE}`);
+    expect(table.title).toBe(`場面：${DATE}`);
     expect(table.rows.map((row) => [row.name, row.status])).toContainEqual(["ベンチを塗る人", "実行中"]);
-    expect(table.rows.map((row) => row.name)).toContain("デート");
+    expect(table.rows.map((row) => [row.name, row.status])).toContainEqual(["場面", "未到達"]);
   });
 });
 

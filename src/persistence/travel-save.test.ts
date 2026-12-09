@@ -99,7 +99,8 @@ describe("travel save and concurrency", () => {
     const menu = completeMainEvent(tourist);
     expect(getTravelEventAvailability(menu, "milano_san_satiro_date_01", "walk").available).toBe(true);
     const date = beginTravelEvent(menu, "milano_san_satiro_date_01", "walk", menu.revision, () => 1);
-    expect(date.activeDate?.dateId).toBe("milano_san_satiro_date_01");
+    expect(date.activeScene?.sceneId).toBe("milano_san_satiro_date_01");
+    expect(date.occasion).toMatchObject({ kind: "scene", sceneId: "milano_san_satiro_date_01", eventId: "milano_san_satiro_date_01" });
     expect(saveGame(storage, menu).ok).toBe(true);
     expect(saveGame(storage, date, menu).ok).toBe(true);
     const loaded = loadGame(storage);

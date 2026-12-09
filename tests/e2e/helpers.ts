@@ -963,14 +963,13 @@ async function chooseInCard(card: Locator, placeId: string, { eventId, mode = "w
 export type Pick = (state: GameState) => string;
 const firstOption: Pick = () => "A";
 
-const nextButtons = ["battle-advance", "encounter-advance", "date-finish"]
+const nextButtons = ["battle-advance", "encounter-advance"]
   .map((id) => `[data-testid="${id}"]`).join(", ");
 
 /** One player action in the current scene: answer, choose, or tap the line or its next button. */
 async function act(page: Page, state: GameState, pick: Pick) {
   // Right after an answer, a reply or a scene's end, taps are ignored for a moment (the second tap of a double tap).
   await ops.settled(page);
-  const date = state.activeDate;
   const encounter = state.activeScene;
   // An arrival's city-name logo over its scene finishes by itself and saves its completion.
   if (state.occasion?.logo) return;
@@ -985,7 +984,6 @@ async function act(page: Page, state: GameState, pick: Pick) {
     await page.waitForTimeout(MINI_GAME_START_GUARD_MS + 50);
     return play.click();
   }
-  if (date?.frame.choices.length) return page.getByTestId("date-choice").first().click();
   // A scene's observation (`-> observe ->`; docs/17 stage 3b: a landmark's, in its scene): 「進む」.
   if (encounter?.call === "observe") return page.getByTestId("observation-proceed").click();
   if (encounter && !(await page.locator(nextButtons).filter({ visible: true }).count())) {
@@ -1034,6 +1032,6 @@ export async function playUntil(page: Page, done: (state: GameState) => boolean,
 /** No scene is open: the player is back on the travel menu. */
 export function expectNoActiveScene(state: GameState) {
   expect(state).toMatchObject({
-    activeDate: null, activeScene: null, observingScene: null, occasion: null,
+    activeScene: null, observingScene: null, occasion: null,
   });
 }

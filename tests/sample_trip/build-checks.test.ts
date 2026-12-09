@@ -57,23 +57,20 @@ describe("check 9: a then: <the epilogue> at a stage-4 moment (3.3, 3.9 (d); doc
   });
 });
 
-describe("a date's # hint: (2026-11-13)", () => {
+describe("a map scene's # hint: (2026-11-13; docs/17 stage 4b-1)", () => {
   const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
   const DATE = "smp_mihon_date_tower_square";
 
-  it("goes into the date's hintJa, and stops one written in the catalog too", () => {
-    expect(validateContent(sample).dates.find((date) => date.id === DATE)?.hintJa).toBe("時計塔の番人と話したあとで");
-    // The catalog's entry is the date's registration block (docs/16 stage 4c-2).
-    const twice = sampleWith({ [TOWER]: (text) => text.replace(`::: date ${DATE}\n`, `::: date ${DATE}\nhint: もう一つ\n`) });
-    expect(() => validateContent(twice)).toThrow(`The hint of date ${DATE} is written twice`);
+  it("goes into the date scene's hint (a date is a scene the map starts: docs/17 stage 4b)", () => {
+    expect(validateContent(sample).scenes.scenes.find((scene) => scene.id === DATE)?.hint).toBe("時計塔の番人と話したあとで");
   });
 
-  it("stops a hint at the head of a scene that is not a date, and warns for a date without a when", () => {
-    expect(() => validateContent(sampleWith({ "cities/mihon/smp_mihon_market.ink": (text) =>
-      text.replace("=== smp_mihon_special_b_market ===\n# scene\n", "=== smp_mihon_special_b_market ===\n# scene\n# hint: 朝市のあとで\n") })))
-      .toThrow("# hint: is a date's head tag; smp_mihon_special_b_market is a scene");
-    const withoutWhen = validateContent(sampleWith({ [TOWER]: (text) => text.replace("# when: count mihon_stories >= 1\n", "") }));
-    expect(withoutWhen.warnings).toContainEqual({ kind: "scene-tag", message: expect.stringContaining(`鍵の札が出ないデートです：${DATE}`) });
+  it("stops a hint at the head of a scene with # at:, and warns for a map scene without a when", () => {
+    expect(() => validateContent(sampleWith({ [TOWER]: (text) =>
+      text.replace("=== smp_mihon_date_bench_painter ===\n# scene\n", "=== smp_mihon_date_bench_painter ===\n# scene\n# hint: 昼のあいだに\n") })))
+      .toThrow("# hint: は、地図から行く場面（# at: のない # scene）の頭の札です");
+    const withoutWhen = validateContent(sampleWith({ [TOWER]: (text) => text.replace("# when: count mihon_stories >= 1\n# hint:", "# hint:") }));
+    expect(withoutWhen.warnings).toContainEqual({ kind: "scene-tag", message: expect.stringContaining(`鍵の札が出ない場面です：${DATE}`) });
   });
 });
 

@@ -4,7 +4,7 @@ import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
 import { cityEpilogueId, cityStart, completedCity, relationshipAt, withEpilogueRead } from "../dev/scenario-builders";
-import { advanceDate, chooseDate, finishDate, startDate } from "./game";
+import { playDate } from "../../tests/fixtures/date-scene";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
 import { validateGameState, type GameState } from "./game";
@@ -52,8 +52,8 @@ beforeAll(() => {
 });
 
 describe("matching a scene's # at: to a moment (moments.ts)", () => {
-  it("reads place at a date and a finale, a bare hotel in the scene's city, and a trip narrowed by its mode, from and to", () => {
-    expect(atMatches({ place: "p" }, { kind: "date", dateId: "d", placeId: "p" }, { cityId: "c" })).toBe(true);
+  it("reads place at a map scene's place (a date's, a finale's), a bare hotel in the scene's city, and a trip narrowed by its mode, from and to", () => {
+    expect(atMatches({ place: "p" }, { kind: "scene", sceneId: "d", placeId: "p" }, { cityId: "c" })).toBe(true);
     expect(atMatches({ place: "p" }, { kind: "scene", sceneId: "s", placeId: "q" }, { cityId: "c" })).toBe(false);
     expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "c", placeId: "h" }, { cityId: "c" })).toBe(true);
     expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "other", placeId: "h" }, { cityId: "c" })).toBe(false);
@@ -80,40 +80,25 @@ describe("matching a scene's # at: to a moment (moments.ts)", () => {
     addTalk("zz_test_after", "agra", [{ arrive: "agra" }], 3);
     // (Agra's own +1, its conversation under the city-name logo, and +2, the reel of GT-4, come before the fictional +3.)
     expect(momentSchedule({ kind: "arrive", cityId: "agra" })).toEqual({
-      before: ["zz_test_first", "zz_test_a", "zz_test_b"], after: ["gt_agra_arrival", "gt_agra_arrive_reel", "zz_test_after"], afterPart: {} });
+      before: ["zz_test_first", "zz_test_a", "zz_test_b"], after: ["gt_agra_arrival", "gt_agra_arrive_reel", "zz_test_after"] });
   });
 });
 
-describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
-  it("runs after date between the date and the screen, the positive scenes after the screen", () => {
-    addTalk("zz_test_before", "milano", [{ date: "milano_confession_01" }], -1);
-    addTalk("zz_test_after_date", "milano", [{ date: "milano_confession_01" }], "after date");
-    addTalk("zz_test_after_screen", "milano", [{ date: "milano_confession_01" }], 1);
-    const keys = occasionSteps({ kind: "date", eventId: "milano_confession_01", parts: ["date", "ending"], ran: [], at: null, started: [] })
-      .map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
-    expect(keys).toEqual(["zz_test_before", "main:date", "zz_test_after_date", "main:ending", "zz_test_after_screen"]);
-  });
-
+describe("a confession's moment with the 「交際開始」 screen (3.9 (c))", () => {
   /** Milan after its first sightseeing and a date, with the values a confession needs: the confession, departed to from the map. */
   function confessionDate(then: SceneThen): GameState {
-    // The confession date's head then: (as its knot would write it; here in memory, on the real knot of the Darsena's place file).
-    const existing = (scenes as SceneEntry[]).find((scene) => scene.main && "date" in scene.main && scene.main.date === "milano_confession_01")!;
+    // The confession's head then: (as its knot would write it; here in memory, on the real knot of the Darsena's place file).
+    const existing = (scenes as SceneEntry[]).find((scene) => scene.id === "milano_confession_01")!;
     const before = existing.then;
     existing.then = then;
     undo.push(() => { existing.then = before; });
     // Debug's free time at the Duomo after Milan's clear (a map event opens its scene, docs/17 stage 3c-2: no running scene to strip).
     let state = restore(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", ...relationshipAt.accepted, roll: "positive" }));
     // The confession needs three dates done (romance/progression.json).
-    for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) {
-      state = startDate(state, dateId, () => 0);
-      for (let step = 0; state.activeDate && !state.activeDate.frame.ended; step++) {
-        expect(step).toBeLessThan(200);
-        state = state.activeDate.frame.choices.length ? chooseDate(state, state.activeDate.frame.choices[0].index, state.revision) : advanceDate(state, state.revision);
-      }
-      state = restore(finishDate(state, state.revision));
-    }
+    for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) state = restore(playDate(state, dateId));
     const trip = restore(applyPlayerAction(state, (current) => beginTravelEvent(current, "milano_confession_01", "walk", current.revision, () => 0), () => 0));
-    expect(trip.occasion).toMatchObject({ kind: "date", parts: ["date", "ending"], then: "move" in then ? { move: then.move } : { scene: then.scene } });
+    expect(trip.occasion).toMatchObject({ kind: "scene", sceneId: "milano_confession_01", parts: ["scene"],
+      then: "move" in then ? { move: then.move } : { scene: then.scene } });
     return trip;
   }
 
@@ -121,7 +106,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     const trip = confessionDate({ move: "p_duomo" });
     const screen = playUntil(trip, (state) => state.occasion?.romanceEnding === true);
     expect(screen.confessionStatus).toBe("accepted");
-    expect(screen.occasion).toMatchObject({ at: "main:ending", ran: ["date", "ending"], then: { move: "p_duomo" } });
+    expect(screen.occasion).toMatchObject({ at: "main:scene", ran: ["scene"], then: { move: "p_duomo" } });
     expect(screenFor(screen)).toBe("romance_ending");
     expect(resultExitLabel(screen)).toBeUndefined();
     const storage = new MemoryStorage();
@@ -136,7 +121,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     const epilogueId = cityEpilogueId("milano")!;
     const trip = confessionDate({ scene: epilogueId });
     const screen = playUntil(trip, (state) => state.occasion?.romanceEnding === true);
-    expect(screen.occasion).toMatchObject({ at: "main:ending", then: { scene: epilogueId } });
+    expect(screen.occasion).toMatchObject({ at: "main:scene", then: { scene: epilogueId } });
     expect(restore(screen)).toEqual(screen);
     // The epilogue is an ordinary scene: the exit keeps its own label.
     expect(resultExitLabel(screen)).toBeUndefined();

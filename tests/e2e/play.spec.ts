@@ -201,7 +201,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await expect(cleared.getByTestId("travel-log-sns")).toHaveCount(0);
   await ops.closeDialog(cleared);
 
-  // A date returns to the travel menu when it ends (docs/07 acceptance 3, 4).
+  // A date (a map scene, docs/17 stage 4b) returns to the travel menu when it ends (docs/07 acceptance 3, 4).
   // Its photo card (in the row, B案) only selects it, and a quick double tap on the chosen card still
   // only keeps it chosen (a card departs on a swipe up, never on a tap). Its 「行く」 (for keys and screen
   // readers in the row) then starts it once; a tap landing on the travel transition that opens does not
@@ -215,7 +215,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   expect((await readSave(page)).revision, "a double tap on the chosen card does not depart").toBe(beforeDate.revision);
   await ops.holdClock(page);
   await ops.pressGo(ops.wayButton(novecentoCard));
-  await expect.poll(async () => (await readSave(page)).activeDate?.dateId).toBe("milano_novecento_date_01");
+  await expect.poll(async () => (await readSave(page)).activeScene?.sceneId).toBe("milano_novecento_date_01");
   const started = await readSave(page);
   expect(started.revision).toBe(beforeDate.revision + 1);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
@@ -239,10 +239,10 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await ops.settled(page);
   const opened = await readSave(page);
   expect(opened.revision).toBe(started.revision);
-  expect(opened.activeDate?.runId).toBe(started.activeDate!.runId);
+  expect(opened.activeScene?.runId).toBe(started.activeScene!.runId);
   const dateLine = await line.textContent();
-  // The date's heading names its destination (for screen readers; the header shows the place).
-  await expect(ops.sceneHeading(page)).toHaveText(/／/u);
+  // The date's heading names its place (its background's; for screen readers, the header shows the place).
+  await expect(ops.sceneHeading(page)).toHaveText("ノヴェチェント美術館");
   // 「セーブ」's word (2026-11-14: a moment under the header, no longer a notice above the scene that pushed the date
   // down until closed) lies over the date: the date stays where it was under the finger, and reads nothing on.
   const lineBefore = await line.boundingBox();
@@ -272,7 +272,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await page.clock.resume();
   await ops.settled(page);
   await expect(line).toHaveText(dateLine!);
-  expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-testid="romance-scene"]'), load),
+  expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-testid="encounter-screen"]'), load),
     "the second tap landed on the restored date").toBe(true);
   expect(await readSave(page)).toEqual(saved);
   await ops.setAutoSave(page, true);
@@ -284,7 +284,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await ops.hideDialogueWindow(page);
   await ops.holdClock(page);
   await ops.doubleTap(page, scenery);
-  await expect(page.getByTestId("romance-scene").getByRole("region", { name: "デートの会話" })).toBeVisible();
+  await expect(page.getByTestId("encounter-screen").getByRole("region", { name: "寄り道の会話" })).toBeVisible();
   expect((await readSave(page)).revision).toBe(opened.revision);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await page.clock.resume();
@@ -293,11 +293,12 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // While the replies are offered, a tap on the picture neither chooses one nor goes on
   // (選択肢の誤タップ防止). A quick double tap on a reply saves that reply only: its second tap
   // lands on the scene the reply leaves behind and does not skip the reaction line.
-  const choosing = await playUntil(page, (state) => !!state.activeDate?.frame.choices.length);
-  const reply = page.getByTestId("date-choice").first();
+  const choosing = await playUntil(page, (state) => !!state.activeScene?.frame.choices.length);
+  const replies = page.getByTestId("encounter-screen").locator("[data-choice]");
+  const reply = replies.first();
   await expect(reply).toBeEnabled();
   // Replies, which cannot be undone, stand 8 px apart (2026-11-14, the phone UI audit: 4–5 px).
-  const replyBoxes = await page.getByTestId("date-choice").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect));
+  const replyBoxes = await replies.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect));
   for (let index = 1; index < replyBoxes.length; index++)
     expect(replyBoxes[index].top - replyBoxes[index - 1].bottom).toBeGreaterThanOrEqual(7.5);
   await ops.tapAt(page, await ops.sceneBackgroundPoint(page));
@@ -307,7 +308,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await ops.doubleTap(page, { x: replyBox.x + replyBox.width / 2, y: replyBox.y + replyBox.height / 2 });
   await expect.poll(async () => (await readSave(page)).revision).toBe(choosing.revision + 1);
   const replied = await readSave(page);
-  expect(replied.activeDate!.choiceCount).toBe(choosing.activeDate!.choiceCount + 1);
+  expect(replied.activeScene!.chosen.length).toBe(choosing.activeScene!.chosen.length + 1);
   // The relationship values stay hidden from players: only Debug mode (off by default) shows a reply's changes.
   await expect(page.getByTestId("relationship-change")).toHaveCount(0);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
@@ -315,10 +316,10 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // At the last line a tap on the picture ends the date, as a tap on the line does. The free
   // time then appears under the finger: neither the double tap's second tap nor a tap on a
   // destination there acts for a moment (it would start another date or a walk).
-  const last = await playUntil(page, (state) => !!state.activeDate?.frame.ended);
-  // Its 「デートを終える →」 is the right-aligned end of every scene (2026-11-14, the phone UI audit: a full-width bar).
-  const finish = (await page.getByTestId("date-finish").boundingBox())!;
-  const dateWindow = (await page.getByRole("region", { name: "デートの会話" }).boundingBox())!;
+  const last = await playUntil(page, (state) => !!state.activeScene?.frame.ended && !state.activeScene.call);
+  // Its 「街歩きへ」 is the right-aligned end of every scene (2026-11-14, the phone UI audit: a full-width bar).
+  const finish = (await page.getByTestId("encounter-advance").boundingBox())!;
+  const dateWindow = (await page.getByRole("region", { name: "寄り道の会話" }).boundingBox())!;
   expect(finish.width).toBeLessThan(dateWindow.width / 2);
   expect(dateWindow.x + dateWindow.width - (finish.x + finish.width)).toBeLessThan(40);
   const end = await ops.sceneBackgroundPoint(page);
@@ -333,7 +334,9 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await page.clock.resume();
   await ops.settled(page);
   expect(await readSave(page)).toEqual(finished);
-  expect(finished.playedDateIds).toEqual(["milano_novecento_date_01"]);
+  // Its # on_done: count dates.
+  expect(finished.doneSceneIds).toContain("milano_novecento_date_01");
+  expect(finished.counts).toMatchObject({ dates: 1 });
   expect(finished.memories.length).toBeGreaterThan(0);
   expectNoActiveScene(finished);
   await expect(page.locator(".hud-place", { hasText: "ノヴェチェント美術館" })).toBeVisible();

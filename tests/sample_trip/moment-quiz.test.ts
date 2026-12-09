@@ -88,7 +88,6 @@ describe("a quiz scene placed at the epilogue (the sample's coach stop)", () => 
     const quiz = scenes.find((scene) => scene.id === QUIZ)!;
     expect(quiz).toMatchObject({ kind: "scene", title: "三時に出た馬車", at: [{ scene: EPILOGUE }], priority: -3, repeat: "once",
       people: ["smp_mihon_yona"], when: { clue: BELL } });
-    expect(quiz.main).toBeUndefined();
     expect(quiz.quiz?.length).toBeGreaterThan(0);
     expect(quiz.reasoning).toMatchObject({ kind: "contradiction", correctClueIds: [BELL] });
   });

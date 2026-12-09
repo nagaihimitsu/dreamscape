@@ -18,7 +18,7 @@ const FIXTURE: SnsData = {
   photoWith: { smp_album_clock_tower: [TOMA] },
   posts: [
     { id: P1, journeyId: "sample_trip", cityId: "mihon", author: "heroine", imageIds: ["smp_album_clock_tower", "smp_album_market"],
-      when: { datePlayed: DATE }, line: line("heroine", "{player_name}と、三時のお茶"), likes: [{ personId: TOMA }, { personId: LILI, when: { flag: "smp_mihon_lili_told_why" } }],
+      when: { sceneDone: DATE }, line: line("heroine", "{player_name}と、三時のお茶"), likes: [{ personId: TOMA }, { personId: LILI, when: { flag: "smp_mihon_lili_told_why" } }],
       comments: [
         { id: "lili", lines: [line(LILI, "その席、わたしが拭いたの"), line("heroine", "ありがとう")] },
         { id: "toma_a", oneOf: "toma", when: { flag: "smp_mihon_bookmark_to_heroine" }, lines: [line(TOMA, "しおり、似合ってた")] },
@@ -57,7 +57,9 @@ const at = (day: number, minute: number, extra: (state: GameState) => Partial<Ga
 });
 const photo = (state: GameState, imageId: string) =>
   ({ imageId, cityId: "mihon", day: state.travel.day, minute: state.travel.minute, placeId: "mihon_clock_tower", storyId: DATE });
-const datePlayed = (state: GameState): Partial<GameState> => ({ playedDateIds: [DATE], album: [photo(state, "smp_album_clock_tower")] });
+/** The date (a scene the map starts; docs/17 stage 4b) played: seen and done. */
+const played = (state: GameState): Partial<GameState> => ({ seenSceneIds: [...state.seenSceneIds, DATE], doneSceneIds: [...state.doneSceneIds, DATE] });
+const datePlayed = (state: GameState): Partial<GameState> => ({ ...played(state), album: [photo(state, "smp_album_clock_tower")] });
 const flags = (...ids: string[]) => (state: GameState): Partial<GameState> => ({ storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...ids] } });
 
 describe("the SNS", () => {
@@ -91,13 +93,13 @@ describe("the SNS", () => {
 
   it("brings no heroine's post without a photo taken, nor a post of a city not reached, nor anything twice", () => {
     const start = cityStart("mihon");
-    const noPhoto = restore(applyPlayerAction(start, at(1, 21 * 60, () => ({ playedDateIds: [DATE] }))));
+    const noPhoto = restore(applyPlayerAction(start, at(1, 21 * 60, played)));
     expect(noPhoto.sns?.posts).toEqual([]);
     const night = restore(applyPlayerAction(start, at(1, 21 * 60, datePlayed)));
     expect(deliverSns(night)).toBe(night);
     // A photo kept from an earlier journey (「もう一度この旅を」) is in the album but brings no post (2026-12-02).
     const kept = restore(applyPlayerAction(start, at(1, 21 * 60, (state) => ({
-      playedDateIds: [DATE], album: [{ ...photo(state, "smp_album_clock_tower"), earlier: true as const }] }))));
+      ...played(state), album: [{ ...photo(state, "smp_album_clock_tower"), earlier: true as const }] }))));
     expect(kept.sns?.posts).toEqual([]);
     expect(kept.album).toHaveLength(1);
     // A like of a post that has not come, or with a stale revision, changes nothing.

@@ -29,7 +29,7 @@ const tagOf = (use: MiniGameUse): MiniGameTag => miniGameUseTag(use);
 /** The scene on screen (its kind and ID): the walk stays in the scene it opened. */
 function sceneOn(state: GameState): string {
   const screen = screenFor(state);
-  const id = state.activeScene?.sceneId ?? state.activeDate?.dateId ?? "";
+  const id = state.activeScene?.sceneId ?? "";
   return `${screen}:${id}`;
 }
 /**
@@ -39,7 +39,7 @@ function sceneOn(state: GameState): string {
  * may branch on them; which wrong option was taken is not read), to walk each place once.
  */
 function placeOf(state: GameState): string {
-  const active = state.activeScene ?? state.activeDate;
+  const active = state.activeScene;
   const frame = active?.frame ?? null;
   const phase = state.activeScene?.call ?? "";
   const answers = state.activeScene?.answers ?? [];
@@ -60,7 +60,7 @@ function withoutInkCounts(storyState: string | null): string {
   const { visitCounts: _visits, turnIndices: _turns, turnIdx: _turn, ...rest } = JSON.parse(storyState) as Record<string, unknown>;
   return JSON.stringify(rest);
 }
-const frameOf = (state: GameState) => JSON.stringify((state.activeScene ?? state.activeDate)?.frame ?? null);
+const frameOf = (state: GameState) => JSON.stringify(state.activeScene?.frame ?? null);
 
 function memoryStorage(): StorageLike {
   const values = new Map<string, string>();
