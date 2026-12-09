@@ -62,7 +62,6 @@ description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残し�
 
 // 観光案内。
 === la_scala_case_guide ===
-# scene: guide
 # background: milano_la_scala_date
 # speaker: narrator
 スカラ座の前で、女が椅子を一脚持ち上げている。通りかかった男が腰掛けようとした寸前だった。
@@ -70,13 +69,16 @@ description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残し�
 女は一度「すみません」と言い、よく考えてもう一度、「私のです」と言った。
 # speaker: heroine
 座らせてもらえない椅子。劇場の外にもあるんですね
--> END
+->->
 
 // ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
 # scene
 # title: 椅子にも身元がある
 # person: milano_ada
+# observe: la_scala_case
+-> la_scala_case_guide ->
+-> observe ->
 # background: milano_la_scala_date
 # speaker: milano_ada
 # introduce: milano_ada

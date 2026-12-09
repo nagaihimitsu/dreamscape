@@ -14,7 +14,6 @@ description: 丘の上の城塞と、オスマン朝風のモスク。中庭の�
 image_asset: eg_img_cairo_citadel
 scene: eg_cairo_main_citadel_battle
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_citadel_clock
@@ -50,7 +49,6 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 
 // 観光案内。
 === eg_cairo_citadel_guide ===
-# scene: guide
 # background: eg_bg_cairo_citadel
 # speaker: narrator
 城塞へ上る坂は、思ったより長かった。振り返るたびに、町の屋根が少しずつ低くなる。
@@ -86,7 +84,7 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 足場の隙間から、大きな文字盤が見えた。針は、さっきから同じ所を指したままだった。
 # speaker: heroine
 止まってる……。いつから、あの時刻のままなんだろう
--> END
+->->
 
 // ───── クイズ（本筋）。設計 8章「ラシード：ものを知らぬ者とは取引しない。舟の値段の話の前に、その場所の話を問う」。
 // 場面の意図：
@@ -107,6 +105,8 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 # scene
 # title: 値段を間違えた取引
 # person: eg_rashid
+# observe: cairo_citadel
+-> eg_cairo_citadel_guide ->
 # background: eg_bg_cairo_citadel
 # speaker: narrator
 時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
@@ -362,6 +362,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # speaker: heroine
 # emotion: smile
 四十が、正しい値段なんだよね。……あの人、ずっと、ああなんだ
+-> observe ->
 -> END
 
 // ───── 本筋の後の寄り道（城塞の坂の下のカルカデ売り）。

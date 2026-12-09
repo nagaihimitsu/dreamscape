@@ -33,18 +33,20 @@ function roundTrip(state: GameState): GameState {
   expect(loaded).toEqual({ status: "loaded", state });
   return state;
 }
-/** Each stop of the visit until the tour is over: the guide, the observation, the quiz scene (its questions and feedback), the scenes after it. */
+/**
+ * Each stop of the visit until the tour is over: the landmark's scene (its guide, its observation, its questions and feedback;
+ * docs/17 stage 3b), the scenes after it.
+ */
 function visitStops(initial: GameState): GameState[] {
   const stops: GameState[] = [];
   let state = initial;
   for (let step = 0; state.tour?.status === "running"; step++) {
     expect(step).toBeLessThan(300);
     stops.push(state);
-    // A scene's quiz and reasoning quiz (docs/17 stage 2).
+    // A scene's quiz and reasoning quiz (docs/17 stage 2), its observation (stage 3a).
     const called = sceneCallStep(state);
     if (called) { state = called; continue; }
-    state = act(state, first(state, "guide_choose", "guide_next", "observation_next", "scene_choose", "scene_finish",
-      "scene_next"));
+    state = act(state, first(state, "scene_choose", "scene_finish", "scene_next"));
   }
   stops.push(state);
   return stops;
@@ -64,8 +66,7 @@ describe("a tour through save and load (save v18)", () => {
       state = act(state, first(state, "scene_choose", "scene_finish", "scene_next"));
     }
     const stops = visitStops(state);
-    expect(stops.some((stop) => stop.activeTourism?.phase === "guide")).toBe(true);
-    expect(stops.some((stop) => stop.activeTourism?.phase === "exploring")).toBe(true);
+    expect(stops.some((stop) => stop.activeScene?.call === "observe")).toBe(true);
     expect(stops.some((stop) => stop.activeScene?.call === "question")).toBe(true);
     expect(stops.some((stop) => stop.activeScene?.call === "feedback")).toBe(true);
     for (const stop of stops) roundTrip(stop);

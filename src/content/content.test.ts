@@ -10,7 +10,6 @@ import { listFiles } from "../../scripts/content-sources";
 import dateData from "./generated/content/romance/date_catalog.json";
 import { INSERTED_KINDS } from "./scene-schemas";
 import { citySchema, dateCatalogSchema } from "./schemas";
-import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
 import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, sceneStory, storySourceFile } from "./test-fixtures";
@@ -313,7 +312,6 @@ describe("content build acceptance", () => {
       [...new Set([
         ...dates.map((date) => date.storyId),
         ...result.scenes.scenes.filter((scene) => INSERTED_KINDS.includes(scene.kind)).map((scene) => scene.story.knot!),
-        ...tourismCatalogSchema.parse(await mirror("tourism/catalog.json")).landmarks.flatMap((landmark) => landmark.guideStoryId ? [landmark.guideStoryId] : []),
       ].map((address) => sceneFile(result, address)))].sort(),
     );
     // Every date (a knot of a place file) is walked in every validation context, path by path (scene-walk.ts; helper knots

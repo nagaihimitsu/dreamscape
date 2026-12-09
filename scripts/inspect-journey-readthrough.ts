@@ -20,7 +20,7 @@ const journey = (read("content/journeys/catalog.json") as { journeys: { id: stri
 if (!journey) throw new Error(`Unknown journey in the last content:build: ${journeyId}`);
 const presentation = read("content/romance/presentation.json") as { backgrounds: Record<string, { imageAssetId?: string }>; emotions: Record<string, unknown> };
 const tourism = read("content/tourism/catalog.json") as {
-  landmarks: { id: string; cityId: string; nameJa: string; guideStoryId?: string; sceneId?: string; observation?: boolean; order?: ("guide" | "observe" | "scene")[] }[];
+  landmarks: { id: string; cityId: string; nameJa: string; sceneId?: string; observation?: boolean }[];
 };
 // The map events by place: the landmark a visit opens (an episode's, or a special's: its landmark's quiz scene), a date, a city's finale.
 const progressionJson = read("content/progression/journey.json") as { episodes: { id: string; kind: string; cityId: string; landmarkId: string | null }[] };

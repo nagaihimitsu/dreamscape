@@ -145,7 +145,6 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
           // Its quiz is the landmark's scene (`scene:`; docs/17 stage 2c-2).
           if (!landmark.sceneId || !input.storyExists(landmark.sceneId))
             problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${landmark.sceneId ?? event.placeId}`);
-          if (landmark.guideStoryId && !input.storyExists(landmark.guideStoryId)) problem(eventIssues, "guide_story_missing", `観光案内の脚本が未登録: ${landmark.guideStoryId}`);
           const asset = input.tourism.assets.find((item) => item.id === landmark.imageAssetId);
           if (!asset || asset.isPlaceholder || !input.assetExists(asset.path)) problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}`);
           // The observation's further photos (observationImageAssetIds; 2026-11-30), each named.

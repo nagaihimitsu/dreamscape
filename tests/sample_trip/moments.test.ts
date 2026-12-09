@@ -14,7 +14,7 @@ import { beginTravelEvent, sleepAtHotel } from "../../src/domain/travel-game";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
 import { cityEpilogueId, cityStart, sceneCallStep } from "../../src/dev/scenario-builders";
 import { rentTransport } from "../../src/domain/transport";
-import { mainScene, runningMainPayment, usableMoney } from "../../src/domain/reservations";
+import { runningMainPayment, usableMoney } from "../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 
 // Stage 4 of the unified event design (2.3, 3.4 H/I, 3.5, 3.6, 3.9 (c)(d), 4.2–4.8) on the sample journey (fictional):
@@ -25,6 +25,7 @@ import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 
 const TOWER = "mihon_clock_tower";
 const EPISODE = "smp_mihon_main_clock_tower";
+const QUIZ = "smp_mihon_main_clock_tower_battle";
 const DATE = "smp_mihon_date_tower_square";
 const FINALE = "smp_mihon_finale";
 const PAINTER = "smp_mihon_date_bench_painter";
@@ -65,7 +66,7 @@ const free = (state: GameState) => !state.occasion && screenFor(state) === "free
 const depart = (state: GameState, eventId: string, mode = "walk") =>
   restore(applyPlayerAction(state, (current) => beginTravelEvent(current, eventId, mode, current.revision, () => 0), () => 0));
 const rest = (state: GameState) => restore(applyPlayerAction(state, (current) => sleepAtHotel(current, "walk", current.revision, null, () => 0), () => 0));
-/** The clock tower visited from the map and played to free time (its stall, guide, quiz scene, gift, bell). */
+/** The clock tower visited from the map and played to free time (its stall, its scene with the guide and quiz, gift, bell). */
 const afterTower = (prefer: readonly string[] = []) => playUntil(depart(cityStart("mihon"), EPISODE), free, prefer);
 /** The party moved to a place and time in memory (a late hour may not be a state the game saves; the action that follows is checked). */
 const at = (state: GameState, placeId: string, minute: number): GameState => ({ ...state, travel: { ...state.travel, currentPlaceId: placeId, minute } });
@@ -91,9 +92,8 @@ describe("the order of a stage-4 moment (4.3)", () => {
     expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: EPILOGUE, eventId: EPILOGUE, landmarkId: null, parts: ["scene"] }))
       .toEqual(["smp_mihon_special_b_coach", "smp_mihon_bookmark_before_leaving", "smp_mihon_lili_seeoff", "main:scene"]);
     // A trip before a visit: its scenes at the place it leaves (`from mihon_hotel`), the move, then the visit's own.
-    expect(keys({ ...base, kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts: ["move", "guide", "observe", "scene"], trip }))
-      .toEqual(["smp_mihon_first_bicycle", "main:move", "smp_mihon_bookmark_stall", "main:guide", "main:observe", "main:scene",
-        "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
+    expect(keys({ ...base, kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts: ["move", "scene"], trip }))
+      .toEqual(["smp_mihon_first_bicycle", "main:move", "smp_mihon_bookmark_stall", "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
   });
 });
 
@@ -360,14 +360,13 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
   });
 
   it("counts a main part's first # on_done: money while it runs (it is paid before a then: of it runs)", () => {
-    const guide = mainScene({ guide: TOWER })!;
-    patch(guide, { done: { ...guide.done, money: -5 } });
-    const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => !!state.activeTourism, ["ask"]);
-    expect(reading.occasion?.at).toBe("main:guide");
+    const quiz = scene(QUIZ);
+    patch(quiz, { done: { ...quiz.done, money: -5 } });
+    const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeScene?.sceneId === QUIZ, ["ask"]);
+    expect(reading.occasion?.at).toBe("main:scene");
     expect(runningMainPayment(reading)).toEqual({ money: 5 });
-    const read = playUntil(reading, (state) => !state.activeTourism || state.activeTourism.phase !== "guide");
-    expect(read.completedGuideIds).toContain(TOWER);
-    expect(runningMainPayment({ ...read, occasion: read.occasion && { ...read.occasion, at: "main:guide" } })).toEqual({ money: 0 });
+    const read = playUntil(reading, (state) => state.doneSceneIds.includes(QUIZ));
+    expect(runningMainPayment({ ...read, occasion: read.occasion && { ...read.occasion, at: "main:scene" } })).toEqual({ money: 0 });
   });
 
   /** How a choice of the open encounter (by its option ID) shows. */
@@ -569,10 +568,10 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_bookmark_stall");
     const ride = playUntil(trip, (state) => state.activeScene?.sceneId === "smp_mihon_first_bicycle");
     expect(ride.occasion?.ran).toEqual(["move"]);
-    const guide = playUntil(ride, (state) => !!state.activeTourism, ["as_is"]);
-    expect(guide.occasion?.ran).toEqual(["move", "guide"]);
-    expect(guide.travel.rideCounts).toEqual({ [BIKE]: 1 });
-    expect(guide.travel.currentPlaceId).toBe(TOWER);
+    const visit = playUntil(ride, (state) => state.activeScene?.sceneId === QUIZ, ["as_is"]);
+    expect(visit.occasion?.ran).toEqual(["move", "scene"]);
+    expect(visit.travel.rideCounts).toEqual({ [BIKE]: 1 });
+    expect(visit.travel.currentPlaceId).toBe(TOWER);
   });
 
   it("a then: move to a place with no landmark runs the trip's scenes first, then the move and its ride, then free time there", () => {

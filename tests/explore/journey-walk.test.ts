@@ -120,9 +120,8 @@ function weight(state: GameState, action: PlayerAction): number {
       return correct !== active.reasoning!.selectedClueIds.includes(action.clueId) ? 4 : 1;
     }
     case "scene_evidence_submit": return 6;
-    case "guide_again": return 0.2;
     case "scene_press": case "discover": return 0.4;
-    case "guide_next": case "observation_next": return 3;
+    case "observation_next": return 3;
     // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the
     // other city, or back to the city the journey ends in), now and then before (rarely back to a city already done); the departure to a next city stays as it was.
     case "depart": {
@@ -177,7 +176,7 @@ const progressionContent: ProgressionContent = {
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   exact: true, episodes: new Set(state.completedEpisodeIds), cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
-  guides: new Set(state.completedGuideIds), encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
+  encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
   dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),

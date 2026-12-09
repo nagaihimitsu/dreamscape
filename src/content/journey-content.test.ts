@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, placeKnot, prepareContentFixture, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, prepareContentFixture } from "./test-fixtures";
 import { validateJourney } from "../../scripts/journey-validation";
 import { journeySchema } from "./journey-schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
@@ -65,7 +65,6 @@ describe("integrated journey content contract", () => {
     expect(JSON.stringify(finale.when)).toContain("milano_brera_c01");
     // The finale's scene opens the city's epilogue (the scene that clears the city) by its head's then:.
     expect(result.scenes.scenes.find((scene) => scene.id === finale.sceneId)?.then).toEqual({ scene: "milano_epilogue" });
-    expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
     const epilogues = result.scenes.scenes.filter((scene) => scene.done.clear);
     expect(result.epilogueScenarios).toBe(8 * epilogues.length);
   });
@@ -172,17 +171,7 @@ describe("the main parts' shape and the progression check in the build (unified 
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
   });
 
-  it("builds a landmark without a guide, and stops an encounter met while observing at one without an observation", async () => {
-    await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "last_supper", (landmark: { guideStoryId?: string }) => {
-      delete landmark.guideStoryId;
-    });
-    // The guide is a knot of the Last Supper's place file: with no catalog pointing at it, it goes too.
-    const placeFile = path.join(fixture, storySourceFile("places/milano_last_supper"));
-    await writeFile(placeFile, placeKnot(await readFile(placeFile, "utf8"), "last_supper_guide").without);
-    const result = await buildContent(fixture, false);
-    expect(result.tourism.landmarks.find((landmark) => landmark.id === "last_supper")?.guideStoryId).toBeUndefined();
-    // Each change starts from the repository's file (changeCatalogEntry): the Last Supper's guide and its knot come back.
-    await writeFile(placeFile, await readFile(path.resolve(storySourceFile("places/milano_last_supper")), "utf8"));
+  it("stops an encounter met while observing at a landmark without an observation", async () => {
     await changeCatalogEntry(fixture, "tourism/catalog.json", "landmarks", "brera_case", (landmark: { observation?: boolean }) => {
       landmark.observation = false;
     });

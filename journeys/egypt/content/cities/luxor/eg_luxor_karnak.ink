@@ -59,7 +59,6 @@ clear_description: あとの夜行で追いついたハーゼムは、ルクソ�
 // クイズの答え（習わしの古さ・オベリスクの足もと・中庭の下）を先に言わない。地の文で講義をしない。
 // 聖なる池の身清め（ルクソール A1-2、観光・文化省）は、彼女が一行で言う。ハーゼムは本筋で出す（ここでは出さない）。
 === eg_luxor_karnak_guide ===
-# scene: guide
 # background: eg_bg_luxor_karnak
 # speaker: narrator
 # term: eg_term_ram_sphinx
@@ -86,7 +85,7 @@ clear_description: あとの夜行で追いついたハーゼムは、ルクソ�
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……みんな、同じ向きに回ってる。何かの、おまじない？
--> END
+->->
 
 // ───── 本筋。
 // クイズ1：習わしは新しい／2：女王のオベリスクは倒されず包まれた／3：中庭の下の七百の像（ルグランの日誌は見つかっていない）。
@@ -96,6 +95,9 @@ clear_description: あとの夜行で追いついたハーゼムは、ルクソ�
 # scene
 # title: ルクソール一の案内人
 # person: eg_hazem
+# observe: luxor_karnak
+-> eg_luxor_karnak_guide ->
+-> observe ->
 # background: eg_bg_luxor_karnak
 # speaker: narrator
 # term: eg_term_scarab

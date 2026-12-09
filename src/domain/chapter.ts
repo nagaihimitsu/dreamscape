@@ -1,6 +1,5 @@
 import { t } from "../i18n";
-import { applyDoneEffects, sceneWithoutMoment } from "./scene-effects";
-import { mainScene } from "./reservations";
+import { sceneWithoutMoment } from "./scene-effects";
 import {
   cityContents,
   landmarks,
@@ -50,12 +49,8 @@ export function getNextEpisode(state: GameState): EpisodeDefinition | null {
 }
 export function getCurrentEpisode(state: GameState): EpisodeDefinition {
   return (
-    episodes.find((episode) =>
-      state.activeTourism
-        ? episode.landmarkId === state.activeTourism.landmarkId
-        // A landmark's quiz scene or a finale's (docs/17 stages 2c-2, 2c-3a).
-        : !!state.activeScene && state.activeScene.sceneId === episodeScene(episode),
-    ) ??
+    // A landmark's quiz scene or a finale's (docs/17 stages 2c-2, 2c-3a).
+    episodes.find((episode) => !!state.activeScene && state.activeScene.sceneId === episodeScene(episode)) ??
     getNextEpisode(state) ??
     episodes.find((episode) => episode.cityId === state.currentCityId)!
   );
@@ -78,15 +73,15 @@ export function getEpisodeAvailability(
 }
 /** A scene is open that an episode cannot start over. */
 function sceneOpen(state: GameState): boolean {
-  return !!(state.activeScene || state.activeDate || state.activeTourism);
+  return !!(state.activeScene || state.activeDate);
 }
 export function canAccessFreeTime(_state: GameState): boolean {
   // The initial destination is a choice too; no sightseeing stop is mandatory first.
   return true;
 }
 /**
- * Start the episode's main part: a finale's scene (openFinaleScene), or the landmark's visit (its guide,
- * observation, or its scene at once, openLandmarkVisit). `mapChecked`: the departure from the map
+ * Start the episode's main part: a finale's scene (openFinaleScene), or the landmark's visit (its scene, with its guide and
+ * observation in it: openLandmarkVisit). `mapChecked`: the departure from the map
  * already checked that the episode shows on the map (decision 21), so a trip's encounters before
  * the main part may have spent money or given items without refusing it; only an open scene
  * still refuses (stage 2b).
@@ -144,17 +139,6 @@ function recordEpisodes(state: GameState): GameState {
 export function recordSceneEpisodes(state: GameState, sceneId: string): GameState {
   return episodes.some((episode) => episodeScene(episode) === sceneId) ? recordEpisodes(state) : state;
 }
-export function recordGuideRead(
-  state: GameState,
-  landmarkId: string,
-): GameState {
-  const first = !state.completedGuideIds.includes(landmarkId);
-  let next = first ? { ...state, completedGuideIds: [...state.completedGuideIds, landmarkId] } : state;
-  // The guide's main # on_done: (its knot's head): the first time it is read to its end (decision 37).
-  const doneScene = first ? mainScene({ guide: landmarkId }) : undefined;
-  if (doneScene) next = applyDoneEffects(next, doneScene.id, doneScene.done);
-  return next;
-}
 /**
  * Whether a scene's clear tag (`# on_done: clear`, a choice's `# clear`; docs/17 stage 2b) may have cleared the city: such a scene
  * of the city (or of the journey's scenario) was seen, or is running with a `# clear` choice made (applied with the choice).
@@ -189,11 +173,4 @@ export function validateJourneyState(state: GameState): void {
     if (!cityContents[id]) throw new Error("都市の記録が見つかりません。");
     if (!clearedByScene(state, id)) throw new Error("都市クリアの記録が一致しません。");
   }
-  // A guide is read at a landmark of an episode, or at one with a scene (a special quiz's; docs/17 stage 2c-2).
-  for (const id of state.completedGuideIds)
-    if (
-      (!episodes.some((episode) => episode.landmarkId === id) && !landmarkScene(id)) ||
-      !state.visitedLandmarkIds.includes(id)
-    )
-      throw new Error("案内の読了記録が一致しません。");
 }

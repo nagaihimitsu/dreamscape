@@ -10,7 +10,7 @@ import type { ContentWarning } from "./content-report";
 // place files with their option tables.
 // Pure: the caller passes the read place files and the parsed catalogs.
 
-/** Where the catalogs point at a main part: the address (a place file's knot) of each guide, date, arrival and epilogue. */
+/** Where the catalogs point at a main part: the address (a place file's knot) of each date. */
 export type MainAddresses = { address: string; main: SceneMain; cityId: string; title: string; kind: SceneKind }[];
 
 /** The fingerprint of a place-file scene: the file's declarations, the scene's knots and the scene's data (not its head). */
@@ -126,15 +126,15 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       if (!head.at.length && head.priority !== undefined)
         throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
           `（# priority: needs # at:）。`);
-      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after guide, after battle or +1)`);
+      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1, after battle or +1)`);
       // A scene met from an observation goes back to it (docs/17 stage 3a): a then: would leave the observation behind.
       if (head.at.some((moment) => "observe" in moment) && (head.then || options.some((option) => option.then)))
         throw new Error(`A scene at # at: observe takes no # then: (${label}): it goes back to the observation it was met from (docs/17 stage 3a)`);
-      if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a guide or date knot`);
+      if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a date knot`);
     } else {
       for (const key of ["at", "priority", "repeat"] as const) if (knot.head.some((tag) => tag.key === key))
-        throw new Error(`A main part's knot takes no # ${key}: (${label}): the catalog points at it, its order (the landmark's order) and repetition are the game's (A5)`);
-      if (!main) throw new Error(`No catalog points at the ${head.kind} ${label}: write its address ${address} in the catalog (a landmark's guideStoryId or a date's storyId)`);
+        throw new Error(`A main part's knot takes no # ${key}: (${label}): the catalog points at it, its order and repetition are the game's (A5)`);
+      if (!main) throw new Error(`No catalog points at the ${head.kind} ${label}: write its address ${address} in the catalog (a date's storyId)`);
       if (main.kind !== head.kind) throw new Error(`The catalog points at ${label} as a ${main.kind}, its head says # scene: ${head.kind}`);
       if ((head.whenTexts.length || head.untilTexts.length) && head.kind !== "date")
         throw new Error(`Only a date's knot takes # when: and # until: as its map condition (${label}); ` +

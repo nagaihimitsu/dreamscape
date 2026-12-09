@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の見学の行程 dahshur で開く
-// エピソード eg_cairo_main_dahshur（観光地 cairo_dahshur）。訪問の順は 案内 → クイズ → 観察（tourism/catalog.json の order）。
+// エピソード eg_cairo_main_dahshur（観光地 cairo_dahshur）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり。段階3b）。
 // 相手は運転手兼ガイドのターレク（人物 eg_tarek。クイズの間は相手 enemy）。ツアーの行程の場面は eg_cairo_tour_dahshur.ink。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by web")（車と運転手だけ。案内は英語のカード）。
 // 案内は、クイズの3問の答え（角度を変えた理由・王が次にしたこと・ギザの大ピラミッドの王）を言わない。
@@ -16,7 +16,6 @@ description: 砂の台地に立つ、途中で角度の変わったピラミッ�
 image_asset: eg_img_cairo_dahshur
 scene: eg_cairo_main_dahshur_battle
 clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_dahshur_bend
@@ -44,7 +43,6 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
 
 // 【観光案内】
 === eg_cairo_dahshur_guide ===
-# scene: guide
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
 車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ立っている。
@@ -91,7 +89,7 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
 # speaker: heroine
 # emotion: neutral
 でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
--> END
+->->
 
 // 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // ターレクがカードを読む声で問題を出す（クイズの英文の「the driver says, holding a little card」）。
@@ -99,6 +97,8 @@ clear_description: 折れたピラミッドは、壊されずに残った。王�
 # scene
 # title: 途中で角度を変えた王
 # person: eg_tarek
+# observe: cairo_dahshur
+-> eg_cairo_dahshur_guide ->
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
 ピラミッドの影の端で、ターレクは輪ゴムを外し、カードの束を扇のように広げた。
@@ -221,4 +221,5 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 そこで、言葉が切れた。ターレクは束に輪ゴムを掛け直し、上着の胸に押しこんだ。
 # speaker: eg_tarek
 ……問題は、ここまでです。少し、歩いてきてください。車で待っています
+-> observe ->
 -> END

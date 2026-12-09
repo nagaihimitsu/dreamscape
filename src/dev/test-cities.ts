@@ -33,7 +33,7 @@ export function debugTemplateDescription(): { text: string; note: string } {
  * Install a fictional city that copies the template city's roles: real
  * executable scripts and quizzes under IDs of its own (`<prefix>_episode`, its landmark's scene `<prefix>_battle`, the finale's
  * scene `<prefix>_final_battle`,
- * `<prefix>_special_b` (a scene and its map event), `<cityId>/guide`, …; prefix `test` for test_city). A copied scene
+ * `<prefix>_special_b` (a scene and its map event), …; prefix `test` for test_city). A copied scene
  * runs the template's knot.
  * Optional roles the template lacks are left out. The shared catalogs are
  * changed in place; the returned function restores them.
@@ -79,8 +79,8 @@ export function installTestCity(options: {
       correctClueIds: copied.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!) };
     sceneTable.push({ ...copied, id: sceneId, cityId, ...(then ? { then } : {}), ...(reasoning ? { reasoning } : {}) });
   };
-  /** A landmark with its guide (a scene shares its knot: its fingerprint belongs to its address), its quiz scene and its
-   * own copies of its clues. */
+  /** A landmark with its quiz scene (its guide and observation are in it: docs/17 stage 3b; the copy observes this landmark) and
+   * its own copies of its clues. */
   const copyLandmark = (source: LandmarkDefinition, landmarkId: string, scene: SceneEntry, sceneId: string) => {
     const clueIds = new Map<string, string>();
     const landmark = { ...clone(source), id: landmarkId, cityId, sceneId,
@@ -93,6 +93,8 @@ export function installTestCity(options: {
       }) };
     landmarks.push(landmark);
     copyScene(scene, sceneId, clueIds);
+    const copied = sceneTable[sceneTable.length - 1];
+    if (copied.observe === source.id) copied.observe = landmarkId;
     return landmark;
   };
   // Required roles: a normal episode at its landmark and the city finale. A map condition (`when`)

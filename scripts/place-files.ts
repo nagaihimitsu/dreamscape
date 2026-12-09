@@ -19,7 +19,7 @@ export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", 
  * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
  * tour's file, `places/<tourId>`, holds the scenes of its steps).
  */
-export const PLACE_KINDS: readonly SceneKind[] = ["scene", "guide", "date"];
+export const PLACE_KINDS: readonly SceneKind[] = ["scene", "date"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -393,7 +393,7 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
-    visit: ["guide", "battle"], place: ["guide", "battle", "date"], date: ["date"], arrive: [],
+    visit: ["battle"], place: ["battle", "date"], date: ["date"], arrive: [],
     depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [], observe: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
@@ -444,6 +444,9 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     throw new Error(`# scene: tour_leg is now a bare # scene with a negative # priority: (${knot.name}; docs/17 stage 1-3: the scenes before a leg's move run in number order)`);
   if (written === "arrival")
     throw new Error(`# scene: arrival is now a bare # scene with # at: arrive <city> and a positive # priority: (${knot.name}; docs/17 stage 1-3: the city-name logo comes first)`);
+  if (written === "guide")
+    throw new Error(`# scene: guide is gone (${knot.name}; docs/17 stage 3b): a guide is read in its landmark's scene. Make it a plain ` +
+      `knot without head tags (its # person: goes to the scene's head) and call it from the scene with -> ${knot.name} ->`);
   // A bare `# scene`: a scene of no other kind (the game places it at its # at:).
   const kind = written || "scene";
   if (kind === "scene" ? written !== "" : !(PLACE_KINDS as readonly string[]).includes(kind))
@@ -455,6 +458,9 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     // docs/17 stage 3a: the observation's scenes are a moment of their own, in number order.
     if (/^after\s+observe$/u.test(priorityText))
       throw new Error(`# priority: after observe is gone: write # at: observe <landmark> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
+    // docs/17 stage 3b: the guide is in the landmark's scene, no part of its own.
+    if (/^after\s+guide$/u.test(priorityText))
+      throw new Error(`# priority: after guide is gone: the guide is read in the landmark's scene; write a negative number, after battle or a positive number (${knot.name}; docs/17 stage 3b)`);
     const after = /^after\s+([a-z]+)$/u.exec(priorityText);
     if (after && (AFTER_PARTS as readonly string[]).includes(after[1])) priority = priorityText as PlaceHead["priority"];
     else if (/^[+-]?[0-9]+$/u.test(priorityText)) {
@@ -478,7 +484,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   const hint = single("hint");
   const observe = single("observe");
   if (observe !== undefined) {
-    if (kind !== "scene") throw new Error(`# observe: is a scene's head tag (${knot.name} is a # scene: ${kind}): a guide or a date has no observation call`);
+    if (kind !== "scene") throw new Error(`# observe: is a scene's head tag (${knot.name} is a # scene: ${kind}): a date has no observation call`);
     ident(observe, "# observe:");
     if (at.some((moment) => "observe" in moment))
       throw new Error(`# observe: and # at: observe in one head (${knot.name}): a scene met from an observation opens none of its own (docs/17 stage 3a)`);

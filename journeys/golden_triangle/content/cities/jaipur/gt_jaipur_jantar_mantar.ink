@@ -24,7 +24,6 @@ clear_description: 時刻を読み違えていたのは天文学者の方だっ�
 
 // 観光案内。
 === gt_jaipur_jantar_mantar_guide ===
-# scene: guide
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 # term: gt_term_samrat_yantra
@@ -60,13 +59,14 @@ clear_description: 時刻を読み違えていたのは天文学者の方だっ�
 # reaction: heroine,worried,question
 # voice: gt_jaipur_jantar_mantar_guide_004
 ……あの人、すごい勢い。何かに怒ってるみたい
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_jaipur_main_jantar_mantar_battle ===
 # scene
 # title: 吉時の計算
 # person: gt_jaipur_jantar_woman
+-> gt_jaipur_jantar_mantar_guide ->
 # background: gt_bg_jaipur_jantar_mantar
 # speaker: narrator
 巨大な三角の斜面が、空に向かって伸びていた。

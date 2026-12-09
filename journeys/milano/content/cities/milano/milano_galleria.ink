@@ -3,7 +3,8 @@ INCLUDE modules.ink
 
 // ガッレリアの場所のファイル。
 // 観光案内、通常戦、道中交流と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
-// 訪問の流れ：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。観察の後の場面は、終わると次の場面か観察へ戻る。
+// 訪問の流れ（案内・観察・バトルはバトルの場面の中。段階3b）：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。
+// 観察の後の場面は、終わると次の場面か観察へ戻る。
 
 ::: landmark galleria_vittorio_emanuele_ii
 name: ヴィットーリオ・エマヌエーレ2世のガッレリア
@@ -58,7 +59,6 @@ description: ガッレリアを背景に商品の撮影をする。通行人の�
 
 // 観光案内。
 === galleria_vittorio_emanuele_ii_guide ===
-# scene: guide
 # background: milano_galleria
 # speaker: narrator
 ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。
@@ -71,13 +71,16 @@ description: ガッレリアを背景に商品の撮影をする。通行人の�
 目の前を通った赤い鞄が、引き返してもう一度同じ速さで通った。
 # speaker: heroine
 今の、巻き戻したのわたしじゃないよね
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
 # scene
 # title: そこ、映っています
 # person: milano_sandro
+# observe: galleria_vittorio_emanuele_ii
+-> galleria_vittorio_emanuele_ii_guide ->
+-> observe ->
 # background: milano_galleria
 # speaker: milano_sandro
 # introduce: milano_sandro

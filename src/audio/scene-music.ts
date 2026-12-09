@@ -27,7 +27,6 @@ type MusicFrame = { bgm?: string; ambience?: string; quiet?: string } | null;
 export type MusicGame = {
   travel: { minute: number; currentPlaceId: string };
   activeScene: { frame: MusicFrame } | null;
-  activeTourism: { phase: string; frame: MusicFrame } | null;
   activeDate: { frame: MusicFrame } | null;
   /** The moment running: an arrival's scenes play the arrival's track; its city-name logo covers its scene's first line. */
   occasion?: { kind: string; logo?: true } | null;
@@ -71,9 +70,7 @@ export function freeTimePeriod(minute: number): FreeTimePeriod {
 
 /** The line on screen (as lineFrameOnScreen of local-words.ts): the scene shown, none under an arrival's title or outside a story. */
 function lineOnScreen(game: MusicGame): MusicFrame {
-  return game.activeScene ? (game.occasion?.logo ? null : game.activeScene.frame)
-    : game.activeTourism ? (game.activeTourism.phase === "guide" ? game.activeTourism.frame : null)
-      : game.activeDate?.frame ?? null;
+  return game.activeScene ? (game.occasion?.logo ? null : game.activeScene.frame) : game.activeDate?.frame ?? null;
 }
 
 /** The scene's track: its `# bgm:` (`stop`: silence), else `usual`. */
@@ -85,8 +82,6 @@ function screenTrack(play: MusicPlay, screen: MusicScreen, game: MusicGame): str
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : play.place;
   // A scene at a city's arrival (`# at: arrive <city>`; its conversation among them) plays the arrival's track.
   if (game.activeScene) return written(game.activeScene.frame?.bgm, game.occasion?.kind === "arrive" ? play.arrival : place);
-  // The guide is the tourism's scene; the observation has none of its own.
-  if (game.activeTourism) return written(game.activeTourism.phase === "guide" ? game.activeTourism.frame?.bgm : undefined, place);
   if (game.activeDate) return written(game.activeDate.frame?.bgm, place);
   if (screen.romanceEnding) return undefined;
   if (screen.nightScreen) return play.night;

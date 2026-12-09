@@ -272,7 +272,7 @@ export function unfindableClueConditionWarnings(content: Pick<ConditionContent, 
 type EntryRule = { sceneId: string; priority?: number | `after ${string}`; when?: Condition };
 
 /**
- * An entry rule looked up before the landmark's main part or right after its guide whose `when` needs
+ * An entry rule looked up before the landmark's main part whose `when` needs
  * its own landmark's episode: it comes only after the visit's quiz scene (the first visit),
  * and then the map no longer leads to the landmark, so it is never offered (the Milan case).
  */

@@ -124,28 +124,12 @@
               "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
-          "guideStoryId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)?$"
-          },
           "sceneId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
           "observation": {
             "type": "boolean"
-          },
-          "order": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "guide",
-                "observe",
-                "scene"
-              ]
-            }
           },
           "clueIds": {
             "type": "array",

@@ -44,9 +44,7 @@ type LineFrame = { text: string; choices: readonly { call?: string }[] } | null 
 
 /** The line on screen (as lineFrameOnScreen of local-words.ts reads it): the story scene shown, none outside one. */
 function lineOnScreen(state: GameState): LineFrame {
-  return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame)
-    : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
-      : state.activeDate?.frame;
+  return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame) : state.activeDate?.frame;
 }
 
 /** Whether a frame offers the player a choice (a scene's call to its quiz is the game's own, not one). */

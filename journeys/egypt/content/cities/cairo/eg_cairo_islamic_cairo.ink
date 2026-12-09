@@ -70,7 +70,6 @@ description: 城塞の真下のスルタン・ハサン・モスクと、千年�
 image_asset: eg_img_cairo_islamic_cairo
 scene: eg_cairo_main_islamic_cairo_battle
 clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_islamic_cairo_minaret
@@ -106,7 +105,6 @@ clear_description: 孫に教わるはずの祖母は、門の話を孫よりよ�
 // 観光案内。
 // 中では彼女が自分から少し距離をあける（# stand: apart。設計 3章）。棺の主・ミナレットの話はクイズで問うので、ここでは言わない。
 === eg_cairo_islamic_cairo_guide ===
-# scene: guide
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
@@ -147,7 +145,7 @@ clear_description: 孫に教わるはずの祖母は、門の話を孫よりよ�
 }
 # speaker: narrator
 道の先、アズハル・モスクのほうへ歩き出すと、彼女はまた、隣に並んだ。
--> END
+->->
 
 // ───── クイズ（本筋）。
 // 出会い方：電話。アズハル・モスクの「床屋の門」の前の石段。アマルは名乗るまで呼び名「学生」（# unnamed）。
@@ -158,6 +156,8 @@ clear_description: 孫に教わるはずの祖母は、門の話を孫よりよ�
 # scene
 # title: スープの門
 # person: eg_amal
+# observe: cairo_islamic_cairo
+-> eg_cairo_islamic_cairo_guide ->
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 アズハル・モスクの正面の門の前に、低い石の段がある。
@@ -386,6 +386,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 # speaker: heroine
 # emotion: smile
 おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた
+-> observe ->
 -> END
 
 // ───── 【差しこみ・訪問の後】ピラミッドの白い石（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。

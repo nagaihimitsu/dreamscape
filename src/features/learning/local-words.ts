@@ -59,15 +59,14 @@ type FrameWords = { text?: string; mentionOff?: true; localWordIds?: readonly st
 /** The parts of the game state that hold the story scenes' lines. */
 export type SceneFrames = {
   activeScene: { frame: FrameWords } | null;
-  activeTourism: { phase: string; frame: FrameWords } | null;
   activeDate: { frame: FrameWords } | null;
   /** An arrival's city-name logo over the scene (occasion.logo). */
   occasion?: { logo?: true } | null;
 };
 
 /**
- * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows (a scene, the
- * sightseeing guide, the date last); none outside a story scene, and none while an
+ * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows (a scene, the date
+ * last); none outside a story scene, and none while an
  * arrival's title card covers its first line.
  */
 export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] {
@@ -77,9 +76,7 @@ export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] 
 /** The frame of the line on screen whose words lineWordsOnScreen reads (null outside a story scene). */
 export function lineFrameOnScreen(state: SceneFrames | null): FrameWords {
   if (!state) return null;
-  return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame)
-    : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
-      : state.activeDate?.frame ?? null;
+  return state.activeScene ? (state.occasion?.logo ? null : state.activeScene.frame) : state.activeDate?.frame ?? null;
 }
 
 /** Whether the journey has words of the country: one of the catalog belongs to a city of the journey (旅のことば's page). */

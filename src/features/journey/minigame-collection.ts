@@ -32,11 +32,9 @@ export function collectionGames(uses: readonly MiniGameUse[], cityOf: (sceneId: 
 
 /**
  * The scene that dresses the figures of its game (SceneDress: her outfit, the person's), as the scene's screen gives it: a
- * date's ID (RomanceScene), a guide's landmark (TourismScreen), else the scene's own
+ * date's ID (RomanceScene), else the scene's own
  * (SceneScreen; an arrival or epilogue, which no game is in yet, by its city alone).
  */
 export function lookSceneId(scene: Pick<SceneEntry, "id" | "main">): string {
-  const main = scene.main;
-  if (!main) return scene.id;
-  return "date" in main ? main.date : main.guide;
+  return scene.main ? scene.main.date : scene.id;
 }

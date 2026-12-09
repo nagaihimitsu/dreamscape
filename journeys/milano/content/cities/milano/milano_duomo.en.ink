@@ -71,7 +71,6 @@ description: He wants to record the sounds of the square and sell them. He has a
 
 // 観光案内。
 === duomo_milano_guide ===
-# scene: guide
 # background: milano_duomo
 # speaker: narrator
 When you came out onto Piazza del Duomo, {heroine_name} held up her phone. The whole cathedral fit nicely on the screen, all the way to the top.
@@ -88,13 +87,16 @@ When she played it, there was a rustle, rustle, of cloth rubbing. She glared at 
 ...Well, back home I'll get to hear my jacket.
 # speaker: narrator
 Right next to you, someone had an even bigger cloth over their head.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
 # scene
 # title: An Empty Square, Plus One
 # person: milano_livio
+# observe: duomo_milano
+-> duomo_milano_guide ->
+-> observe ->
 # background: milano_duomo
 # speaker: narrator
 Only a microphone on a pole stuck out from under the cloth. Its tip followed her sleeve.

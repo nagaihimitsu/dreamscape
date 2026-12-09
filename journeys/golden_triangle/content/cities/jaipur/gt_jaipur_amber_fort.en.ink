@@ -24,7 +24,6 @@ clear_description: It was the souvenir shop that had copied it. You took back in
 
 // 観光案内。
 === gt_jaipur_amber_fort_guide ===
-# scene: guide
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 Amber Fort clung to the slope of a hill. Its honey-colored walls ran on along the ridge, as far as you could see.
@@ -65,7 +64,7 @@ She said it as if telling herself, then paid. The painter wrapped the painting i
 This might be the first time on this trip I've bought something for myself. ...My heart was beating a little.
 # speaker: narrator
 She put the package carefully in her bag, and the two of you walked toward the gate. Beside the gate, a big souvenir shop stood open.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
@@ -76,6 +75,7 @@ She put the package carefully in her bag, and the two of you walked toward the g
 # on_done: money -900
 # on_done: money -300
 # person: gt_saleem
+-> gt_jaipur_amber_fort_guide ->
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature

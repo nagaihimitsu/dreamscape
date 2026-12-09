@@ -34,15 +34,13 @@ export type LeafValues = {
   episodesCompleted: { city: string; atLeast: number };
   cityCompleted: string;
   landmarkVisited: string;
-  /** The landmark's guide was read to its end (completedGuideIds). */
-  guideRead: string;
   /** The encounter was finished with another option than 「また今度」. */
   sceneDone: string;
   /** The encounter was finished with any option, 「また今度」 included. */
   sceneSeen: string;
   /**
-   * The scene is running now or was seen (docs/17 stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it
-   * shows from its start; 2026-11-15).
+   * The scene is running now (or waiting at its observation while a scene met there runs; docs/17 stage 3b) or was seen (docs/17
+   * stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it shows from its start; 2026-11-15).
    */
   sceneStarted: string;
   datePlayed: string;
@@ -135,7 +133,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   episodesCompleted: z.object({ city: id, atLeast: positive }).strict(),
   cityCompleted: id,
   landmarkVisited: id,
-  guideRead: id,
   sceneDone: id,
   sceneSeen: id,
   sceneStarted: id,
@@ -287,7 +284,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("episodesCompleted" in leaf) return { kind: "city", id: leaf.episodesCompleted.city };
   if ("cityCompleted" in leaf) return { kind: "city", id: leaf.cityCompleted };
   if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
-  if ("guideRead" in leaf) return { kind: "landmark", id: leaf.guideRead };
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
   if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
   if ("sceneStarted" in leaf) return { kind: "scene", id: leaf.sceneStarted };

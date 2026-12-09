@@ -31,7 +31,7 @@ describe("condition build checks", () => {
   it("accepts conditions that name existing content readable where they are checked", () => {
     const when: Condition = { all: [
       { episodesCompleted: { city: "beta", atLeast: 1 } }, { episodeCompleted: "alpha_episode" }, { cityCompleted: "alpha" },
-      { landmarkVisited: "alpha_tower" }, { guideRead: "beta_gate" },
+      { landmarkVisited: "alpha_tower" }, { landmarkVisited: "beta_gate" },
       { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
       { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
@@ -51,7 +51,6 @@ describe("condition build checks", () => {
     [{ episodesCompleted: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
     [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
     [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
-    [{ guideRead: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
     // docs/17 stage 2c-3b: the epilogue is a scene; `epilogue <city>` became `done <scene>`, `epilogue_started <city>` became `started <scene>`.
     [{ sceneDone: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
@@ -172,10 +171,10 @@ describe("condition build warnings", () => {
     conditionWarnings({ ...content, ...extra }, rules);
 
   it("warns about an observation-only encounter that needs its own landmark's episode (the Milan case)", () => {
-    // (The observation's scenes are `# at: observe` from docs/17 stage 3a: right after the guide here.)
-    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: "after guide", when: { episodeCompleted: "alpha_episode" } }]);
+    // (The observation's scenes are `# at: observe` from docs/17 stage 3a; the guide is in the landmark's scene from stage 3b.)
+    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: -1, when: { episodeCompleted: "alpha_episode" } }]);
     expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
-    expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only right after guide of alpha_tower's visit, but its entry rule's when needs episode alpha_episode/);
+    expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only before the main part of alpha_tower's visit, but its entry rule's when needs episode alpha_episode/);
     // After the visit's main part (a positive priority) it can be met.
     expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.

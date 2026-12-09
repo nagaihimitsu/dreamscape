@@ -83,7 +83,6 @@ description: She runs a small theatre with her younger brother. She wants costum
 
 // 観光案内。
 === brera_case_guide ===
-# scene: guide
 # background: milano_brera_case
 # speaker: narrator
 In the Brera Palace courtyard, a man with red and blue cloth on his shoulders was measuring his steps. He stopped after four steps, then went back one.
@@ -95,13 +94,16 @@ A woman watching nearby pulled one of the cloths on his shoulder.
 In those three steps, the audience forgets all about you.
 # speaker: narrator
 Without looking at you, the two of them walked straight into the gallery.
--> END
+->->
 
 // ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
 # scene
 # title: Untying the Blue Cloth
 # person: milano_mina
+# observe: brera_case
+-> brera_case_guide ->
+-> observe ->
 # background: milano_brera_date
 # speaker: narrator
 In front of The Kiss stood two people with red and blue cloth on their shoulders. They were the man and woman who were counting steps in the courtyard.

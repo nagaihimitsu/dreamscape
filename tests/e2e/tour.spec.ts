@@ -57,22 +57,23 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   // The car's narration: a scene of the leg before its move (docs/17 stage 1-3), named by the leg.
   await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_out_leg", { source });
   await expect(ops.sceneHeading(page)).toContainText("ファテープル・シークリー");
-  await playUntil(page, (state) => state.activeTourism?.phase === "guide", { source });
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  // The visit: the landmark's scene, its guide's lines first (docs/17 stage 3b).
+  await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_main_fatehpur_sikri_battle", { source });
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(ops.sceneHeading(page)).toContainText("ツアー・見学");
   const guide = await readSave(page, journeyId);
   expect(guide.tour).toMatchObject({ status: "running", step: 1 });
   expect(guide.travel).toMatchObject({ currentPlaceId: "agra_fatehpur_sikri", minute: 600, day: booked.travel.day + 1 });
   expect(guide.travelBudget).toBe(booked.travelBudget);
 
-  // A reload in the guide: the same line, nothing paid again.
+  // A reload in the guide's lines: the same line, nothing paid again.
   const line = await page.getByTestId("dialogue-text").textContent();
   await page.reload();
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(page.getByTestId("dialogue-text")).toHaveText(line!);
   expect(await readSave(page, journeyId)).toEqual(guide);
 
-  // The quiz scene (the visit has no observation since 2026-11-11, the user's decision), then the
+  // The rest of the scene with its quiz (the visit has no observation since 2026-11-11, the user's decision), then the
   // scenes after the visit (the desk's guide first, 2026-11-26), the car back (its narration and encounter, the car), the scene
   // at the inn, then free time at the inn.
   await ops.settled(page);

@@ -52,7 +52,6 @@ clear_description: What the girlfriend disliked was not the Taj, but never being
 
 // 観光案内。
 === gt_agra_taj_mahal_guide ===
-# scene: guide
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # term: gt_term_taj_electric_bus
@@ -102,13 +101,14 @@ At the side of the line, a young man kept pressing his chest pocket, looking aro
 # voice: gt_agra_taj_mahal_guide_005
 # photo: gt_album_a012 # photo_caption: A young man more nervous than the building # photo_with: gt_nikhil
 That man looks more nervous than the building.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
 # scene
 # title: Guard of the Bench
 # person: gt_nikhil
+-> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
 # leave: enemy

@@ -71,7 +71,6 @@ description: 娘の作る粘土の自分が妙に気に入った。娘は飽き�
 
 // 観光案内。
 === castello_sforzesco_guide ===
-# scene: guide
 # background: milano_castello
 # speaker: narrator
 スフォルツェスコ城の中庭で、小さな女の子が父親の横顔をじっと見ている。父はくしゃみをこらえていた。
@@ -86,13 +85,16 @@ description: 娘の作る粘土の自分が妙に気に入った。娘は飽き�
 # speaker: heroine
 # emotion: happy
 わたしなら、くしゃみした顔のほうが欲しいです
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_castello_01 ===
 # scene
 # title: 鼻がなくなる前に
 # person: milano_davide
+# observe: castello_sforzesco
+-> castello_sforzesco_guide ->
+-> observe ->
 # background: milano_castello
 # speaker: milano_davide
 # introduce: milano_davide

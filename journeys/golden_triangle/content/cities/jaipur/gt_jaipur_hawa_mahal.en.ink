@@ -24,7 +24,6 @@ clear_description: Seen from the window, she was the most alive person on the st
 
 // 観光案内。
 === gt_jaipur_hawa_mahal_guide ===
-# scene: guide
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 The main road of the old city was packed with cars, rickshaws, cows and people.
@@ -60,7 +59,7 @@ The people on this street live under these windows every day. They don't even lo
 # speaker: narrator
 # photo: gt_album_j024 # photo_caption: An umbrella and a radish at the edge of the frame # photo_with: gt_jaipur_hawa_woman
 She raised her camera. The edge of the frame caught the umbrella and the radish.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 頭の札（結果を初めて記録したとき1回当たる）：報告のお礼のガウラの大根を受け取る。宿で休むと、眠る前に宿の台所へ渡り（持ち物から消える）、
@@ -70,6 +69,7 @@ She raised her camera. The edge of the frame caught the umbrella and the radish.
 # title: Me, Seen From the Window
 # on_done: item gt_jaipur_gaura_radish
 # person: gt_jaipur_hawa_woman
+-> gt_jaipur_hawa_mahal_guide ->
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 The front of the Hawa Mahal opened countless small windows toward the street. When {heroine_name} stopped and looked up, a voice came from near her feet.

@@ -3,12 +3,13 @@
 //   種類（# scene:）と、差し込みの場面なら時点（# at:）と順番（# priority:）を決める。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
-// - 本筋（案内・話のクイズ・都市フィナーレ・デート）は、観光地の欄（::: landmark の guide・scene）と、カタログ（battles・date_catalog の
+// - 本筋（観光地の場面・都市フィナーレ・デート）は、観光地の欄（::: landmark の scene:）と、カタログ（battles・date_catalog の
 //   storyId）が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
 //   フィナーレは会場の地点の場所のファイルに、エピローグは宿の場所のファイル（places/smp_mihon_hotel.ink）に書く。
 // - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# money: など）と、頭の # on_done: にだけ書く。
 //   効果のある選択肢には [ ] の中に # option: <ID> を付ける。ゲームが効果を当ててから、選んだ後の文へ進む。
-// - 本筋の順は既定（案内 → 観察 → 話のクイズの場面）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
+// - 観光地の案内・観察・クイズは、観光地の場面1つに書く（段階3b）。案内は頭の札のない普通の knot にして、場面から -> <knot> -> で呼ぶ。
+//   観察は、頭の札 # observe: <観光地> と、本文の -> observe -> を書いた所で出る（順は書いた順）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
 // - 観光地の訪問のほか、デート・エピローグ・移動・宿の時点の場面も書ける（段階4。# at: date・epilogue・trip・hotel など）。
 //   都市の終わり（フィナーレの前後と、エピローグを始める時）は places/smp_mihon_city_end.ink。
 // - 差し込みの場面（道中交流・会話）には、本番の旅行編では出典（scenes/catalog.json の sources）か # sources: none（本当の土地の
@@ -100,12 +101,11 @@ clear_title: いつ来ても三時
 clear_description: 止まった針が、街の約束になっていたと分かった。
 :::
 
-// ───── 0：案内（本筋。すぐ上の欄の場面）。# effect は置かない。
+// ───── 0：案内（頭の札のない普通の knot。下の観光地の場面が、最初に -> smp_mihon_clock_tower_guide -> で呼ぶ。段階3b）。# effect は置かない。
 // 行の札 # local_word: smp_mihon_word_trisol は、その行が出たときにその国の言葉を1つ覚える（下の扉の文字の行。learning/local-words.json の語で、ノートの「旅のことば」に並ぶ。その行では、語のカードが台詞と一緒に会話の窓の下に出る）。
 // 行の札 # em_shake: <語> は、その行の最初の<語>を小さく震わせる（ヒロインの「三時？」）。# em: <語> は、その行の最初の<語>を
 // 太字と強調の色で見せる（「止まってる」）。語は、その行の字に書いたとおりに書く（名前は {heroine_name} のまま）。
 === smp_mihon_clock_tower_guide ===
-# scene: guide
 # background: smp_bg_mihon_clock_tower
 # speaker: narrator
 広場の真ん中に、見本の街の時計塔が立っている。文字盤の針は三時を指していた。
@@ -126,7 +126,7 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 # speaker: heroine
 # emotion: smile
 直さないのか、直せないのか。……わたし、ちょっと聞いてみたい
-// 案内にも選択肢を書ける（段階3a）。読み直しでは効果を当てない。
+// 案内にも選択肢を書ける（呼んだ場面の選択肢になる。段階3a）。
 * [「まず、塔のまわりを見てみよう」 # option: look_around]
     # speaker: heroine
     うん。文字盤の針、近くで見るともっと不思議かも
@@ -134,7 +134,7 @@ clear_description: 止まった針が、街の約束になっていたと分か�
     # speaker: heroine
     いきなりは緊張するね。……でも、聞いてみたい
 -
--> END
+->->
 
 // ───── at: observe：観察で「進む」を押すと始まり（いくつかあれば # priority: の番号の順）、終わると観察に戻る（会話）。トーマが近道を教えてくれる。
 === smp_mihon_clock_gears ===
@@ -153,7 +153,8 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 近道、教えてもらっちゃった。……ちょっと得した気分
 -> END
 
-// ───── 0：話のクイズの場面（観光地の scene: が指す場面。訪問の順で、案内の後に始まる。docs/17 段階2c-2）。頭の札は、題 # title: と
+// ───── 0：観光地の場面（観光地の scene: が指す場面。訪問で始まる。docs/17 段階2c-2）。最初に案内の knot を呼び、頭の札 # observe: と本文の
+// -> observe -> で観察を出してから、クイズへ進む（段階3b）。頭の札は、題 # title: と
 // 相手 # person:（最初に書く）。場面のIDは話（::: episode）のIDと別にする（話のIDは地図の出来事のID）。頭の札の後に台詞を書き、
 // クイズの欄（::: quiz <問題ID> 〜 :::）を置いた所でクイズの画面を出す（書いた順に1問目〜3問目。出典はデータファイルの sources に問題IDで書く）。
 // 戻ると quiz_correct（その問いの正誤）と quiz_score（そこまでの正解数）が入る。
@@ -167,6 +168,9 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 # scene
 # title: 止まった針の理由
 # person: smp_mihon_toma
+# observe: mihon_clock_tower
+-> smp_mihon_clock_tower_guide ->
+-> observe ->
 # background: smp_bg_mihon_clock_tower
 # speaker: smp_mihon_clock_keeper
 旅の人？　三時ですよ。……そう言うと、みんな自分の時計を見て笑うんです

@@ -62,7 +62,6 @@ description: On the morning she closes her repair workshop, she wants to keep ju
 
 // 観光案内。
 === la_scala_case_guide ===
-# scene: guide
 # background: milano_la_scala_date
 # speaker: narrator
 In front of La Scala, a woman was lifting up a chair. A man walking by had been just about to sit on it.
@@ -70,13 +69,16 @@ In front of La Scala, a woman was lifting up a chair. A man walking by had been 
 She said “Sorry” once, thought for a moment, and then said, “It's mine.”
 # speaker: heroine
 A chair you're not allowed to sit on. So there are some outside the theatre too.
--> END
+->->
 
 // ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
 # scene
 # title: Even a Chair Has a Story
 # person: milano_ada
+# observe: la_scala_case
+-> la_scala_case_guide ->
+-> observe ->
 # background: milano_la_scala_date
 # speaker: milano_ada
 # introduce: milano_ada

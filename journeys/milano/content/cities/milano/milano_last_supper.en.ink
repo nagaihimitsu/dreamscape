@@ -72,7 +72,6 @@ clear_description: You put away the three-second recording as it is and leave th
 
 // 観光案内。
 === last_supper_guide ===
-# scene: guide
 # background: milano_refectory
 # speaker: narrator
 The moment you walked into the old refectory, just following the width of the painting made your head turn. {heroine_name} started to take out her phone, then put it back at the bottom of her bag.
@@ -86,13 +85,16 @@ A sign you know?
 No. But if he needs something...
 # speaker: narrator
 Before she could speak to him, the woman shook her head.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_last_supper_01 ===
 # scene
 # title: Talking with Five Fingers
 # person: milano_ida
+# observe: last_supper
+-> last_supper_guide ->
+-> observe ->
 # background: milano_refectory
 # speaker: heroine
 Would you like some water?

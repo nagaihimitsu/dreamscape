@@ -29,7 +29,6 @@ character: gt_delhi_red_fort_guide
 
 // 観光案内。
 === gt_delhi_red_fort_guide ===
-# scene: guide
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 # photo: gt_album_d006 # photo_caption: Separate lines for men and women at Lahori Gate
@@ -78,13 +77,14 @@ In front of the bangle shelves, her steps slowed all by themselves. From far awa
 # speaker: heroine
 # voice: gt_delhi_red_fort_guide_005
 ...Just looking. I'm just looking. I haven't bought anything yet.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
 # scene
 # title: Questions in English
 # person: gt_nidhi
+-> gt_delhi_red_fort_guide ->
 # background: gt_bg_delhi_red_fort
 # speaker: narrator
 Chhatta Chowk, an old covered market just inside the gate.

@@ -9,9 +9,9 @@ import { installTestCity } from "./test-cities";
 
 type Variant = { placeId: string; eventId: string; activityMinutes: number };
 const variants = {
-  /** Special reasoning quiz C at the library: guide, observation, the reasoning quiz's scene. */
+  /** Special reasoning quiz C at the library: its scene (the guide, observation and reasoning quiz in it; docs/17 stage 3b). */
   library: { placeId: "mihon_library", eventId: "smp_mihon_special_c_library", activityMinutes: 40 },
-  /** The main episode at the clock tower: guide, observation, the quiz's scene, and the scenes around it. */
+  /** The main episode at the clock tower: its scene (the guide, observation and quiz in it), and the scenes around it. */
   clock_tower: { placeId: "mihon_clock_tower", eventId: "smp_mihon_main_clock_tower", activityMinutes: 60 },
 } satisfies Record<string, Variant>;
 

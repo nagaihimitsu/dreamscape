@@ -67,17 +67,11 @@ import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { advanceScene, chooseScene, finishScene, proceedFromTourism, continueAfterScene } from "../domain/scene";
+import { advanceScene, chooseScene, finishScene, proceedFromObservation, continueAfterScene } from "../domain/scene";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
-import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
 import "../features/journey/journey.css";
-import {
-  advanceTourismGuide,
-  discoverClue,
-  openObservationLandmark,
-  replayTourismGuide,
-} from "../domain/tourism";
+import { discoverClue, openObservationLandmark } from "../domain/tourism";
 
 import { browserStorage, type AppProps, type SaveSlots } from "./app-storage";
 import { SaveSlotList } from "../features/journey/SaveSlots";
@@ -184,7 +178,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, TourismScreen, SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
+  const { RomanceScene, SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -471,13 +465,9 @@ export function GameApp({
   const active = game?.activeDate;
   // The 「交際開始」 screen is a step of the date's occasion (stage 3b, 3.9 (c)): saved, so a reload shows it again.
   const showRomanceEnding = !!game && screenFor(game) === "romance_ending";
-  // A scene's observation (`-> observe ->`; docs/17 stage 3a) shows as a visit's: the observation, no dialogue window.
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a) shows on a screen of its own: the observation, no dialogue window.
   const sceneObservationId = game?.activeScene ? openObservationLandmark(game) : undefined;
-  const conversationActive = !!(
-    active ||
-    (game?.activeScene && !sceneObservationId) ||
-    game?.activeTourism?.phase === "guide"
-  );
+  const conversationActive = !!(active || (game?.activeScene && !sceneObservationId));
   // 「写真の札」 and the print of a photo shown large (usePhotoNotice.ts).
   const photos = usePhotoNotice({ game, lineFrame, covered: momentCovers, conversation: conversationActive, replaced: replacedGame });
   // A line's item card (# item_show:, ItemShowLayer) and its way into the header's bag as the line goes: 「…を手に入れました」
@@ -489,12 +479,8 @@ export function GameApp({
   const lineItemOutId = lineFrameOnScreen(game)?.itemOut?.itemId;
   const itemOutLeave = useItemShowLeave(lineItemOutId, game?.inventory, replacedGame);
   const mobilePlayActive = conversationActive;
-  const mobileObservationActive = game?.activeTourism?.phase === "exploring" || !!sceneObservationId;
-  const idle =
-    game &&
-    !game.activeDate &&
-    !game.activeScene &&
-    !game.activeTourism;
+  const mobileObservationActive = !!sceneObservationId;
+  const idle = game && !game.activeDate && !game.activeScene;
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
   const frame = active?.frame;
@@ -670,7 +656,7 @@ export function GameApp({
             landmarkId={sceneObservationId}
             onDiscover={(id) => game.discoveredClueIds.includes(id) || commit((state) => discoverClue(state, id, game.revision))}
             onNotebook={note.openClues}
-            onProceed={() => commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))}
+            onProceed={() => commit((state) => proceedFromObservation(state, game.revision))}
           />
         ) : encounter ? (
           <SceneScreen
@@ -692,31 +678,6 @@ export function GameApp({
             onPress={() => commit((state) => pressSceneClaim(state, game.revision))}
             onSubmitEvidence={() => commit((state) => submitSceneEvidence(state, game.revision))}
             onNotebook={cluesOffered ? note.openClues : undefined}
-          />
-        ) : game.activeTourism ? (
-          <TourismScreen
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={game.activeTourism.landmarkId}
-            game={game}
-            speed={speed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onAdvance={() =>
-              commit((state) => advanceTourismGuide(state, game.revision))
-            }
-            onReplayGuide={() =>
-              commit((state) => replayTourismGuide(state, game.revision))
-            }
-            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index))}
-            onChooseGuide={(index) => commit((state) => chooseTourismGuide(state, index, game.revision, nextRomanceRoll))}
-            onDiscover={(id) =>
-              game.discoveredClueIds.includes(id) ||
-              commit((state) => discoverClue(state, id, game.revision))
-            }
-            onNotebook={note.openClues}
-            onProceed={() =>
-              commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))
-            }
           />
         ) : active && frame ? (
           <RomanceScene
@@ -828,7 +789,7 @@ export function GameApp({
         <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
       </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeScene || game.activeTourism ? null : {
+        names={active || game.activeScene ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());

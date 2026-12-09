@@ -1,19 +1,18 @@
 // The shape of a landmark's main part (unified event design stage 2b, 3.9 (a)(b), 4.8 「本筋の形の試験」),
-// on a fictional test city (installTestCity): a landmark without a guide, without an observation, or
-// with neither (the quiz scene starts on arrival; docs/17 stage 2c-2); map conditions (`when`) of all / any / atLeast, money,
+// on a fictional test city (installTestCity): the landmark's scene starts on arrival, its guide and observation in it (docs/17
+// stages 2c-2, 3b); map conditions (`when`) of all / any / atLeast, money,
 // items and the romance; a played finale whose condition later turns false; the map condition checked
 // once, on departing (decision 21).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { episodes, landmarks, scenes } from "../content";
 import { installTestCity } from "../dev/test-cities";
-import { playMomentUntil, readGuide } from "../dev/scenario-builders";
+import { playMomentUntil } from "../dev/scenario-builders";
+import { readGuide } from "../../tests/fixtures/read-guide";
 import type { Condition } from "../content/condition-schemas";
 import { isEpisodeUnlocked } from "./chapter";
 import { isSceneOpen } from "./game-state-schema";
 import { meets } from "./conditions";
-import { proceedFromTourism } from "./scene";
 import { createGame, validateGameState, type GameState } from "./game";
-import { listPlayerActions } from "./player-action";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventUnlocked, isTravelEventVisible, startTravelEventScene } from "./travel-game";
 import { cityContents } from "../content";
 
@@ -46,35 +45,8 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   });
   afterEach(() => cleanup());
 
-  it("opens the observation at once at a landmark without a guide, records the visit, and offers no guide", () => {
-    delete landmark().guideStoryId;
-    const visit = depart(atTestCity(), EPISODE);
-    expect(visit.activeTourism).toMatchObject({ landmarkId: LANDMARK, phase: "exploring", storyState: null, frame: null });
-    expect(meets(visit, { landmarkVisited: LANDMARK })).toBe(true);
-    expect(listPlayerActions(visit).map((action) => action.kind)).not.toContain("guide_again");
-    const quiz = restore(proceedFromTourism(visit, visit.revision, () => 0));
-    expect(quiz.activeScene?.sceneId).toBe(QUIZ);
-    const done = playVisit(quiz);
-    expect(done.completedGuideIds).toEqual([]);
-    expect(done.completedEpisodeIds).toContain(EPISODE);
-  });
-
-  it("goes from the guide straight to the quiz scene at a landmark without an observation", () => {
-    landmark().observation = false;
-    const visit = depart(atTestCity(), EPISODE);
-    expect(visit.activeTourism?.phase).toBe("guide");
-    const quiz = restore(readGuide(visit));
-    expect(quiz.activeTourism).toBeNull();
-    expect(quiz.activeScene?.sceneId).toBe(QUIZ);
-    expect(quiz.completedGuideIds).toEqual([LANDMARK]);
-    expect(meets(quiz, { landmarkVisited: LANDMARK })).toBe(true);
-  });
-
-  it("starts the quiz scene on arrival at a landmark with neither, and records the visit", () => {
-    delete landmark().guideStoryId;
-    landmark().observation = false;
+  it("starts the landmark's scene on arrival (its guide and observation are in it), and records the visit", () => {
     const arrived = depart(atTestCity(), EPISODE);
-    expect(arrived.activeTourism).toBeNull();
     expect(arrived.activeScene?.sceneId).toBe(QUIZ);
     expect(meets(arrived, { landmarkVisited: LANDMARK })).toBe(true);
     const done = playVisit(arrived);
@@ -141,14 +113,13 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     expect(meets(departed, normal.when)).toBe(false);
     expect(getTravelEventAvailability({ ...departed, travel: { ...departed.travel, activeEvent: null } }, EPISODE, "walk").available).toBe(false);
     const opened = restore(startTravelEventScene(departed, EPISODE, () => 0));
-    expect(opened.activeTourism?.landmarkId).toBe(LANDMARK);
-    // While observing (as a scene met there, # at: observe, would), money spent does not refuse the way on to the quiz scene either.
+    expect(opened.activeScene?.sceneId).toBe(QUIZ);
+    // While its scene reads on (its guide, its observation and the scenes met there, # at: observe), money spent does not refuse
+    // the rest of the visit either.
     normal.when = { money: { atLeast: 30 } };
-    const observing = restore(readGuide(opened));
-    expect(observing.activeTourism?.phase).toBe("exploring");
-    const spent = restore({ ...observing, revision: observing.revision + 1, travelBudget: 20 });
+    const reading = restore(readGuide(opened));
+    const spent = restore({ ...reading, revision: reading.revision + 1, travelBudget: 20 });
     expect(meets(spent, normal.when)).toBe(false);
-    const quiz = restore(proceedFromTourism(spent, spent.revision, () => 0));
-    expect(quiz.activeScene?.sceneId).toBe(QUIZ);
+    expect(playVisit(spent).doneSceneIds).toContain(QUIZ);
   });
 });

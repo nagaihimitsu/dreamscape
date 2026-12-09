@@ -27,7 +27,7 @@ describe("ticketed travel", () => {
       const started = beginTravelEvent(enough, "milano_duomo_episode", "walk", enough.revision);
       expect(started.travelBudget).toBe(10);
       expect(started.travel.returnReserve).toBe(10);
-      expect(started.activeTourism).not.toBeNull();
+      expect(started.activeScene).not.toBeNull();
       const values = new Map<string, string>();
       const storage = { getItem: (key: string) => values.get(key) ?? null,
         setItem: (key: string, value: string) => { values.set(key, value); } };

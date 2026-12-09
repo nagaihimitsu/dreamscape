@@ -1349,36 +1349,6 @@ dialog.modal .offline-summary {
     max-height: 30%;
     overflow-y: auto;
   }
-  .mobile-play-active .tourism-screen.guide-active {
-    height: 100%;
-  }
-  .mobile-play-active .tourism-screen.guide-active {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-  /* 「仮画像です…」 (S2): fine print under the header, a light ground pill. */
-  .mobile-play-active .guide-active > .image-placeholder-note {
-    position: absolute;
-    z-index: 1;
-    top: var(--scene-top);
-    left: var(--ds-space-2);
-    max-width: calc(100% - var(--ds-space-4));
-    margin: 0;
-    padding: var(--ds-space-1) var(--ds-space-3);
-    border-radius: var(--ds-radius-pill);
-    background: var(--ds-surface);
-    color: var(--ds-ink);
-    box-shadow: var(--ds-shadow-small);
-    font-size: var(--ds-text-small);
-    line-height: var(--ds-leading-body);
-  }
-  /* Keep the direct battle route available without a large action panel. */
-
-  .mobile-play-active .guide-active .tourism-guide-scene {
-    flex: 1 1 0;
-    min-height: 0;
-  }
 }
 /* An unusually short portrait viewport needs natural page scrolling, while
    the surrounding site header still stays out of the game scene. */

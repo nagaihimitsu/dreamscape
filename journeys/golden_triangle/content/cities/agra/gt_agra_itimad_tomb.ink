@@ -24,7 +24,6 @@ clear_description: 盛られた一行には署名しなかった。代わりに�
 
 // 観光案内。
 === gt_agra_itimad_tomb_guide ===
-# scene: guide
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # term: gt_term_e_rickshaw
@@ -66,13 +65,14 @@ clear_description: 盛られた一行には署名しなかった。代わりに�
 # term: gt_term_neem
 # photo: gt_album_a036 # photo_caption: ニームの木の下の白髪の女性 # photo_with: gt_vimla
 庭の隅のニームの木の下で、白髪の女性が一人、布の手提げを膝に置いて座っていた。その目が、こちらを向いた気がした。
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
 # scene
 # title: 署名をください
 # person: gt_vimla
+-> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # leave: enemy

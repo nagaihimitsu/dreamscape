@@ -24,7 +24,6 @@ clear_description: 代わりに決めなかったことに、お礼を言われ�
 
 // 観光案内。
 === gt_agra_fatehpur_sikri_guide ===
-# scene: guide
 # background: gt_bg_agra_fatehpur_sikri
 # weather: dust
 # speaker: narrator
@@ -65,13 +64,14 @@ clear_description: 代わりに決めなかったことに、お礼を言われ�
 # reaction: heroine,worried,question
 # voice: gt_agra_fatehpur_sikri_guide_005
 ……あの人、大丈夫かな
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene
 # title: 橋の上の家
 # person: gt_agra_fatehpur_man
+-> gt_agra_fatehpur_sikri_guide ->
 # background: gt_bg_agra_fatehpur_sikri
 # speaker: narrator
 # photo: gt_album_a052 # photo_caption: アーチの真下、文字の帯

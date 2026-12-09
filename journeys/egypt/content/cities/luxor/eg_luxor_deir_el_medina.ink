@@ -66,11 +66,8 @@ title: 墓の書記
 description: 職人の仕事場には「墓の書記」がいて、毎日のことを書き留めた。誰が休んだかも、その日のうちに小さなかけらに書いたらしい。ラムセス3世の時代の書記の一人が、アメンナクトという人だった。
 :::
 
-// ───── 観光案内（tourism/catalog.json の luxor_deir_el_medina の guideStoryId）。村の跡。
+// ───── 観光案内（頭の札のない普通の knot。観光地の場面が最初に呼ぶ。段階3b）。村の跡。
 === eg_luxor_deir_el_medina_guide ===
-# scene: guide
-# person: eg_rasha
-# person: eg_khaled
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 西岸の丘のあいだの、小さな谷間に、村の跡があった。
@@ -119,7 +116,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 # speaker: heroine
 # emotion: surprised
 座り込んだ……？
--> END
+->->
 
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 第1問（給料は穀物の配給）→ 主張と資料 → 第2問（見張りの所で叫んだ言葉。資料の「求めた物」から一段で届く）→ ミニゲーム → 第3問（払われた後）。
@@ -129,6 +126,8 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 # title: 一礼で終わる劇
 # when: episode eg_luxor_main_valley_of_kings
 # person: eg_rasha
+# person: eg_khaled
+-> eg_luxor_deir_el_medina_guide ->
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 稽古が止まった。役者たちが、こちらを一斉に見ている。小道具の籠を抱えた男の子が、駆け寄ってきた。

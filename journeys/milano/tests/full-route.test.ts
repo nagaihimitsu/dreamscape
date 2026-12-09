@@ -1,22 +1,21 @@
 // Integration route through the whole Milan journey with the game's real Ink and domain functions
 // (formerly qa/full-route.ts), each scene started the way a player starts it: from the title
 // (newJourney), every sightseeing stop, special and the finale from the map
-// (getTravelDestinations → beginTravelEvent, as TravelMenu → travelToEvent), the guide, observation,
-// place encounters, the landmarks' quiz scenes and the finale's scene like TourismScreen and SceneScreen, every action applied
+// (getTravelDestinations → beginTravelEvent, as TravelMenu → travelToEvent), the landmarks' scenes (their guide, observation
+// and quiz in them; docs/17 stage 3b), place encounters and the finale's scene like SceneScreen, every action applied
 // with applyPlayerAction as GameApp's commit applies it. Waiting or resting at the hotel (TravelActions)
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
-// Two routes: skipped guides and wrong answers; read guides and correct answers, then the epilogue,
+// Two routes: wrong answers; correct answers, then the epilogue,
 // every standard date and the three confession outcomes (the dates start directly with startDate).
-// The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) open their guide on the first visit, so the read route also reads their guides.
+// The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) read their guides in their scenes like any sightseeing stop.
 import { describe, expect, it } from "vitest";
 import { dates, episodes, getCityContent, landmarks } from "../../../src/content";
 import { newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
-  finishScene, activeSceneEntry, getSceneOptionAvailability, proceedFromTourism,
+  finishScene, activeSceneEntry, getSceneOptionAvailability,
 } from "../../../src/domain/scene";
 import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
-import { advanceTourismGuide } from "../../../src/domain/tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "../../../src/domain/travel-destinations";
 import { applyPlayerAction } from "../../../src/domain/player-action";
 import { beginTravelEvent, getTravelEventAvailability, getTravelSleepOptions, sleepAtHotel, waitForTravel } from "../../../src/domain/travel-game";
@@ -76,30 +75,23 @@ function playMilano(allCorrect: boolean): GameState {
   let s = newJourney("milano", ["ユウ", "ミオ"]);
   const options: PlayOptions = allCorrect ? {} : { answer: (question) => question.options.find((option) => option.id !== question.correctOptionId)!.id };
   const quizzesSeen: string[] = [];
-  const guidesOpened: string[] = [];
   for (let step = 0; !s.completedCityIds.includes(CITY); step++) {
     expect(step, "route stuck").toBeLessThan(4000);
-    if (s.activeTourism?.phase === "guide") {
-      const { landmarkId } = s.activeTourism;
-      if (!guidesOpened.includes(landmarkId)) guidesOpened.push(landmarkId);
-      s = act(s, (current) => advanceTourismGuide(current, current.revision));
-    } else if (s.activeScene) {
+    if (s.activeScene) {
       if (isQuizScene(s.activeScene.sceneId) && !quizzesSeen.includes(s.activeScene.sceneId)) quizzesSeen.push(s.activeScene.sceneId);
       s = encounterStep(s, options);
     }
-    else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
     else s = nextFromMap(s);
   }
   // Every quiz of the city, the specials B and C among them, started from the map.
   expect(quizzesSeen).toHaveLength(7);
   expect(quizzesSeen.slice(0, specials.length)).toEqual(specials);
   for (const sceneId of specials) {
-    const landmarkId = landmarks.find((landmark) => landmark.sceneId === sceneId)!.id;
-    // The first visit opens the special's guide like any sightseeing stop; reading it to the end completes it.
-    expect(guidesOpened).toContain(landmarkId);
-    expect(s.completedGuideIds).toContain(landmarkId);
+    // The special's scene is its landmark's visit, like any sightseeing stop (its guide and observation in it; docs/17 stage 3b).
+    expect(s.visitedLandmarkIds).toContain(landmarks.find((landmark) => landmark.sceneId === sceneId)!.id);
+    expect(s.doneSceneIds).toContain(sceneId);
   }
-  // The Galleria's observation runs its fortune-teller encounter before its quiz scene, even after wrong answers.
+  // The Galleria's observation (in its scene, before its quiz) runs its fortune-teller encounter, even after wrong answers.
   expect(s.doneSceneIds).toContain("galleria_fortune");
   // (The epilogue is an ordinary scene the route above played to its end: its `# on_done: clear` cleared the city.)
   expect(s.completedCityIds).toContain(CITY);
@@ -128,7 +120,7 @@ describe("full Milan route", () => {
     playMilano(false);
   });
 
-  it("clears the city from the map with read guides, plays every standard date and reaches each confession outcome", () => {
+  it("clears the city from the map with correct answers, plays every standard date and reaches each confession outcome", () => {
     let s = playMilano(true);
     // At a deferral's values (2026-11-29: the values grow over more dates than one).
     const early = withRelationship(playDate(s, "milano_cafe_01", 5000), relationshipAt.deferred);

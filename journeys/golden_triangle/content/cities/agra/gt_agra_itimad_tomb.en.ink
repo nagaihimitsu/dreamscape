@@ -24,7 +24,6 @@ clear_description: You did not sign the exaggerated line. The short sentence you
 
 // 観光案内。
 === gt_agra_itimad_tomb_guide ===
-# scene: guide
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # term: gt_term_e_rickshaw
@@ -66,13 +65,14 @@ The nickname is “Baby Taj.” What a cute name. ...It does look like a small T
 # term: gt_term_neem
 # photo: gt_album_a036 # photo_caption: The white-haired woman under the neem tree # photo_with: gt_vimla
 Under a neem tree in the corner of the garden, a white-haired woman sat with a cloth bag on her knees. You felt her eyes turn toward you.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
 # scene
 # title: Please Sign
 # person: gt_vimla
+-> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # leave: enemy

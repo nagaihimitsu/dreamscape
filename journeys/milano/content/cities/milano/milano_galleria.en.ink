@@ -58,7 +58,6 @@ description: He takes product photos with the Galleria behind them. He puts his 
 
 // 観光案内。
 === galleria_vittorio_emanuele_ii_guide ===
-# scene: guide
 # background: milano_galleria
 # speaker: narrator
 Footsteps echoed again and again under the glass roof of the Galleria. While {heroine_name} recorded ten seconds, you even held your breath.
@@ -71,13 +70,16 @@ Then my breathing can be a Milan sound too.
 A red bag passed in front of you, turned back, and passed again at the same speed.
 # speaker: heroine
 That wasn't me rewinding it, right?
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
 # scene
 # title: Excuse Me, You're in the Shot
 # person: milano_sandro
+# observe: galleria_vittorio_emanuele_ii
+-> galleria_vittorio_emanuele_ii_guide ->
+-> observe ->
 # background: milano_galleria
 # speaker: milano_sandro
 # introduce: milano_sandro

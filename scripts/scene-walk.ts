@@ -155,7 +155,7 @@ function gatherStaging(staging: LineStaging, tags: StoryTags): void {
  * The stage after a line the walk reads (src/components/scene-stage.ts), warning about each `# leave:` naming someone
  * who does not stand there at the line (with the line's own comings: they may say the line they leave on). The cues are
  * the ones the screens read from the line's tags: her reaction (which brings her back after her `# leave:` in a scene
- * that has her from the start), the enemy's (in an arrival or epilogue only with a figure; a guide reads none), and in a
+ * that has her from the start), the enemy's, and in a
  * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A reaction keyed by its text
  * in presentation/dialogue-reactions.json is not read here. A line's `# together:` (2026-11-15; three 2026-11-20) must
  * name two or three people who stand there: it stops the build for a person without a figure, the enemy where the scene
@@ -168,8 +168,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   const talk = kind === "scene";
   const cues = {
     heroine: staging.heroineReaction || (talk && staging.emotion && speaker === "narrator"),
-    enemy: talk ? staging.enemyReaction || (staging.emotion && speaker === "enemy")
-      : kind !== "guide" && staging.enemyReaction && (kind === "date" || !!stage.enemyFigure),
+    enemy: staging.enemyReaction || (talk && staging.emotion && speaker === "enemy"),
   };
   if (staging.together) checkTogether(staging.together, stage.people, scene, kind);
   const frame = { speaker, ...(line.personId ? { speakerPersonId: line.personId } : {}),
@@ -185,20 +184,20 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   return stageAfter(previous, stageLine({ ...frame, leave: staging.leave }, stage.people, cues), scene);
 }
 
-const KIND_JA: Record<SceneKind, string> = { scene: "場面", date: "デート", guide: "観光案内" };
+const KIND_JA: Record<SceneKind, string> = { scene: "場面", date: "デート" };
 
 /**
  * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (2026-11-15; the tag's form,
  * two or three different IDs of enemy or declared people, is parseStoryTags'): a person without a figure (characterId in
- * progression/story.json people), the enemy where the scene has no figure for `# speaker: enemy` (a date, a guide, a
+ * progression/story.json people), the enemy where the scene has no figure for `# speaker: enemy` (a date, a
  * scene without a `# person:` with a figure), or two names of the same figure (a person's other name). Japanese first.
  */
 function checkTogether(together: readonly string[], people: StoryStateCatalog["people"], scene: StageScene, kind: SceneKind): void {
   const figures = together.map((who) => {
     if (who === "enemy") {
       if (!scene.enemyFigure)
-        throw new Error(`# together: の enemy は、この${KIND_JA[kind]}の場面では向かいに立ちません（${kind === "date" || kind === "guide"
-          ? "デートと観光案内の enemy には絵がありません" : "場面の頭の # person: に絵のある人がいません"}）。その人の人物ID を書いてください` +
+        throw new Error(`# together: の enemy は、この${KIND_JA[kind]}の場面では向かいに立ちません（${kind === "date"
+          ? "デートの enemy には絵がありません" : "場面の頭の # person: に絵のある人がいません"}）。その人の人物ID を書いてください` +
           `（# together: enemy: the scene's enemy has no figure here）。`);
       return scene.enemyFigure;
     }

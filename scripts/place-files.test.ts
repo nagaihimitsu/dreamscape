@@ -99,8 +99,12 @@ describe("place files", () => {
 
   it("reads every moment and its positions, refuses a position its moment lacks (A2), and reads # on_done:", () => {
     const head = (lines: string) => readHead(readPlaceFile("places/smp_x_tower", talk(lines)).knots[0]);
-    // Stage 3b opens place, visit any, several moments and after guide / after battle; the other moments are stage 4.
-    expect(head("# at: place x\n# at: visit any\n# priority: after guide\n")).toMatchObject({ at: [{ place: "x" }, { visit: "any" }], priority: "after guide" });
+    // Stage 3b opens place, visit any, several moments and after battle; the other moments are stage 4. The guide's own scene and
+    // `after guide` are gone (docs/17 stage 3b: a guide is a plain knot its landmark's scene calls).
+    expect(head("# at: place x\n# at: visit any\n# priority: after battle\n")).toMatchObject({ at: [{ place: "x" }, { visit: "any" }], priority: "after battle" });
+    expect(() => head("# at: visit x\n# priority: after guide\n")).toThrow("# priority: after guide is gone");
+    const oldGuide = `${top}\n=== smp_x_guide ===\n# scene: guide\n塔だ。\n-> END\n`;
+    expect(() => readHead(readPlaceFile("places/smp_x_tower", oldGuide).knots[0])).toThrow("# scene: guide is gone");
     expect(head("# at: visit x\n# priority: after battle\n")).toMatchObject({ priority: "after battle" });
     // Stage 4 opens the other moments of 2.3 and their positions; a position a moment lacks stops (A2). Tour stages 2b, 3: a tour's step.
     expect(head("# at: date smp_x_date\n# priority: after date\n")).toMatchObject({ at: [{ date: "smp_x_date" }], priority: "after date" });

@@ -6,7 +6,6 @@ import { storyFrameSchema } from "../story/runtime";
 import { DAY_END, TODAY_PLACES_MAX } from "./travel";
 import { activeSceneSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
-import { activeTourismSchema } from "./tourism";
 import { albumSchema } from "./album-state";
 import { livedTimesSchema } from "./lived-times";
 import { metTimesSchema } from "./met-times";
@@ -15,7 +14,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 39;
+export const GAME_STATE_VERSION = 40;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -170,7 +169,6 @@ export const gameStateSchema = z.object({
   unlockedEventIds: uniqueStrings,
   confessionStatus: z.enum(["none", "deferred", "rejected", "accepted"]),
   endingReached: z.boolean(),
-  activeTourism: activeTourismSchema.nullable(),
   discoveredClueIds: uniqueStrings,
   visitedLandmarkIds: uniqueStrings,
   completedEpisodeIds: uniqueStrings,
@@ -178,7 +176,6 @@ export const gameStateSchema = z.object({
   // A round trip's record (行き来できる都市, 2026-11-29, an optional field; src/domain/round-trip.ts): the cities a round trip
   // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).
   leftCityIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ都市が2つあります。").optional(),
-  completedGuideIds: uniqueStrings,
   trust: z.number().int(),
   spark: z.number().int(),
   lastRejectedDateCount: z.number().int().nonnegative().nullable(),
@@ -220,7 +217,7 @@ export const gameStateSchema = z.object({
 export type GameState = z.infer<typeof gameStateSchema>;
 export type ActiveDate = NonNullable<GameState["activeDate"]>;
 
-/** A scene is in progress: a map event, a date, a tourism scene, a scene or a moment. */
+/** A scene is in progress: a map event, a date, a scene or a moment. */
 export function hasActiveScene(state: GameState): boolean {
   return !!(state.travel.activeEvent || isSceneOpen(state));
 }
@@ -230,6 +227,6 @@ export function hasActiveScene(state: GameState): boolean {
  * starts something by itself (the automatic departure after a cleared city, the entries of 4.2)
  * does nothing while this holds.
  */
-export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeTourism" | "activeScene" | "occasion">): boolean {
-  return !!(state.activeDate || state.activeTourism || state.activeScene || state.occasion);
+export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeScene" | "occasion">): boolean {
+  return !!(state.activeDate || state.activeScene || state.occasion);
 }

@@ -192,31 +192,31 @@
 /* Keep the actual observation surface and its controls together on phones.
    The details and source information remain available below the image. */
 @media (max-width: 600px) {
-  .tourism-screen:not(.guide-active) {
+  .tourism-screen {
     display: flex;
     flex-direction: column;
   }
 
-  .tourism-screen:not(.guide-active) > .image-placeholder-note {
+  .tourism-screen > .image-placeholder-note {
     order: 2;
     margin: var(--ds-space-1) var(--ds-space-4);
     padding: var(--ds-space-2) var(--ds-space-2);
   }
   .tourism-screen > .tourism-observation { order: 3; }
 
-  .tourism-screen:not(.guide-active) > .tourism-credits { order: 5; }
+  .tourism-screen > .tourism-credits { order: 5; }
 }
 
 /* Observation is an interactive game screen, not a long article on phones. */
 @media (max-width: 600px) and (min-height: 501px) {
-  .mobile-observation-active .tourism-screen:not(.guide-active) {
+  .mobile-observation-active .tourism-screen {
     position: relative;
     width: 100%;
     min-height: 0;
     overflow: hidden;
   }
 
-  .mobile-observation-active .tourism-screen:not(.guide-active) > .image-placeholder-note {
+  .mobile-observation-active .tourism-screen > .image-placeholder-note {
     flex: none;
     margin: var(--ds-space-1) var(--ds-space-3);
     padding: var(--ds-space-1) var(--ds-space-2);
@@ -245,7 +245,7 @@
   }
   .mobile-observation-active .observation-controls { flex: 1 1 0; }
   .mobile-observation-active .observation-options { flex: none; }
-  /* 「観光案内をもう一度読む」 and 「進む」 on a row of their own under the toolbar. */
+  /* 「進む」 on a row of its own under the toolbar. */
   .mobile-observation-active .observation-next { flex: 1 0 100%; margin: 0 0 var(--ds-space-1); }
   /* A found clue's explanation (2026-11-14, the phone UI audit: it opened at the screen's bottom edge in a 159-px
      scroll box): a sheet over the lower part of the observation, its heading and 「説明を閉じる」 at its top, readable

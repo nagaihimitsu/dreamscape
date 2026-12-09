@@ -39,7 +39,7 @@ try {
     warn(`${result.warnings.length} content warning(s): ${[...counts].map(([kind, count]) => `${count} ${CONTENT_WARNING_LABELS[kind]}`).join(", ")}; ${details}`);
   }
   console.log(
-    `Content OK: ${result.dates.length} date, ${Object.keys(result.stories).length} story, ${result.routes} romance routes, ${result.tourismGuides} tourism guide, ${result.epilogueScenarios} epilogue contexts, ${result.tourism.clues.length} clues, ${result.journey.episodes.length} episode.`,
+    `Content OK: ${result.dates.length} date, ${Object.keys(result.stories).length} story, ${result.routes} romance routes, ${result.epilogueScenarios} epilogue contexts, ${result.tourism.clues.length} clues, ${result.journey.episodes.length} episode.`,
   );
   // One line per journey folder, so a forgotten or still empty folder shows before it is published.
   for (const journey of result.journeyContents) console.log(formatJourneyContents(journey));

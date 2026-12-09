@@ -14,7 +14,7 @@ import { japaneseText } from "./text-language";
  */
 
 const signed = z.number().int().safe();
-export const SCENE_KINDS = ["scene", "guide", "date"] as const;
+export const SCENE_KINDS = ["scene", "date"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
@@ -57,11 +57,12 @@ export const sceneAtSchema = z.union([
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's guide and landmark's scene (`after battle`:
- * its quiz; docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it,
- * the positive after; docs/17 1-3. The observation's scenes are `# at: observe <landmark>` from docs/17 stage 3a.)
+ * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's landmark scene (`after battle`: its quiz;
+ * docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive
+ * after; docs/17 1-3. The observation's scenes are `# at: observe <landmark>` from docs/17 stage 3a; the guide is a knot the
+ * landmark's scene calls from stage 3b, so `after guide` is gone.)
  */
-export const AFTER_PARTS = ["guide", "battle", "date"] as const;
+export const AFTER_PARTS = ["battle", "date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /**
@@ -128,11 +129,8 @@ export const sceneDoneSchema = z.object({
 }).strict();
 export type SceneDone = z.infer<typeof sceneDoneSchema>;
 
-/** Which main part a main scene is (a catalog points at it). */
-export const sceneMainSchema = z.union([
-  z.object({ guide: id }).strict(),
-  z.object({ date: id }).strict(),
-]);
+/** Which main part a main scene is (a catalog points at it): a date (the guide is a knot of its landmark's scene from docs/17 stage 3b). */
+export const sceneMainSchema = z.object({ date: id }).strict();
 export type SceneMain = z.infer<typeof sceneMainSchema>;
 
 const uniqueClueIds = z.array(id).refine((ids) => new Set(ids).size === ids.length, "A clue is named once");
@@ -170,7 +168,7 @@ export const sceneEntrySchema = z.object({
   /** `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them). */
   at: z.array(sceneAtSchema),
   /** `# priority:` (an inserted scene): a whole number, or after one main part of its moment. */
-  priority: z.union([signed, z.literal("after guide"), z.literal("after battle"), z.literal("after date")]).optional(),
+  priority: z.union([signed, z.literal("after battle"), z.literal("after date")]).optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),

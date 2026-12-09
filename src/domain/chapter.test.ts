@@ -61,7 +61,7 @@ describe("integrated tourism, quiz scenes, and free time", () => {
       expect(canAccessFreeTime(state)).toBe(true);
       expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(false);
       state = playEpisode(state, episode.id, score);
-      expect(state.completedGuideIds).toEqual([episode.landmarkId]);
+      expect(state.visitedLandmarkIds).toContain(episode.landmarkId);
       expect(state.completedEpisodeIds).toEqual([episode.id]);
       expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(true);
       expect(state.completedCityIds).toEqual([]);

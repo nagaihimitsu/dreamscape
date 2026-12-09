@@ -202,7 +202,7 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   const reserved = { ...moved, travel: { ...moved.travel,
     activeEvent: { eventId, placeId: event.placeId, endMinute: availability.plan.endMinute } } };
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
-  // the main part, the guide, the observation, the scene or the date).
+  // the main part, the scene or the date).
   const opened = openEventOccasion(reserved, eventId, nextRoll, prefix);
   return opened === reserved ? state : opened;
 }
@@ -222,7 +222,7 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   const active = previous.travel.activeEvent;
   if (!active || next.travel.activeEvent?.eventId !== active.eventId) return next;
   const isDate = dates.some((entry) => entry.id === active.eventId);
-  const finished = isDate ? !next.activeDate : !next.activeTourism && !next.activeScene;
+  const finished = isDate ? !next.activeDate : !next.activeScene;
   if (!finished) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }

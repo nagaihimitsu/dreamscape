@@ -65,9 +65,8 @@ clear_title: 耳を落とすな
 clear_description: 明かりを持つだけのはずが、口を出して人を傷つけた。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは、謝っても返事をしなかった。
 :::
 
-// ───── 観光案内（tourism/catalog.json の cairo_gem の guideStoryId）。外の広場。
+// ───── 観光案内（頭の札のない普通の knot。観光地の場面が最初に呼ぶ。段階3b）。外の広場。
 === eg_cairo_gem_guide ===
-# scene: guide
 # background: eg_bg_cairo_gem
 # speaker: narrator
 ギザのピラミッドから2キロほど。砂色の土地に、巨大な建物が斜めに横たわっていた。
@@ -93,7 +92,7 @@ clear_description: 明かりを持つだけのはずが、口を出して人を�
 # speaker: heroine
 # emotion: smile
 運んだ人たち、大変だったろうな。……中、早く見たい
--> END
+->->
 
 // ───── クイズ（本筋。battles/catalog.json の eg_cairo_main_gem_battle の storyId）。1本の流れ。
 // ハディールは名乗るまで呼び名（# unnamed）。ヤヒヤが彼女の名を呼んでからは eg_hadeel。
@@ -101,6 +100,9 @@ clear_description: 明かりを持つだけのはずが、口を出して人を�
 # scene
 # title: 明かりを持つ人
 # person: eg_yahya
+# observe: cairo_gem
+-> eg_cairo_gem_guide ->
+-> observe ->
 # background: eg_bg_cairo_gem
 # speaker: narrator
 # leave: enemy

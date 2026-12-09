@@ -17,7 +17,7 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
       { id: "fin", kind: "city_finale", cityId: "town", landmarkId: null, sceneId: "bt_fin", requiredEpisodeIds: finale.requiredEpisodeIds ?? [], when: finale.when },
     ],
     landmarks: [
-      { id: "lm_a", cityId: "town", guideStoryId: "tourism/a", sceneId: "sc_a" }, { id: "lm_b", cityId: "town", sceneId: "sp_b" },
+      { id: "lm_a", cityId: "town", sceneId: "sc_a" }, { id: "lm_b", cityId: "town", sceneId: "sp_b" },
       { id: "lm_c", cityId: "town", observation: false, sceneId: "sp_c" },
     ],
     encounters: [{ id: "en_gift", cityId: "town" }],
@@ -262,16 +262,14 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(kinds(carried(held))).not.toContain("earlier-item-start");
     const fromDate = carried(held, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] });
     expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/^City town needs an item from an earlier city that only an optional date, inserted scene, guide or encounter there gives: its finale fin .*only with memo; .*main path only/);
-    // A guide's item: a start at town skips the guides (cityStart reads no guide), so it counts as outside the main path.
+      .toMatch(/^City town needs an item from an earlier city that only an optional date, inserted scene or encounter there gives: its finale fin .*only with memo; .*main path only/);
+    // A landmark's scene's item (its guide is in it, docs/17 stage 3b): a start at town has played it on the main path.
     const base = town({ when: held });
-    const oldGuide = (sceneItems: Scene[]) => carried(held, {
+    const oldVisit = (sceneItems: Scene[]) => carried(held, {
       sceneItems, episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", requiredEpisodeIds: [] }],
-      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", guideStoryId: "tourism/old", sceneId: "sc_old" }],
+      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", sceneId: "sc_old" }],
     });
-    expect(progressionErrors(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toEqual([]);
-    expect(kinds(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toContain("earlier-item-start");
-    expect(kinds(oldGuide([scene("sc_old", "old", ["memo"], {})]))).not.toContain("earlier-item-start");
+    expect(kinds(oldVisit([scene("sc_old", "old", ["memo"], {})]))).not.toContain("earlier-item-start");
     // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity). The epilogue is a
     // scene that clears old, opened by the # then: of old's finale scene (docs/17 stage 2c-3b).
     const oldEpilogue = (cityTransition: "manual" | "after_epilogue") => carried(held, {
@@ -449,7 +447,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(progressionErrors(fromDate)).toEqual([]);
     expect(kinds(fromDate)).toEqual(expect.arrayContaining(["romance-only-city", "earlier-item-start"]));
     expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene, guide or encounter there gives: .*only with clue_c; .*may lack the clue/);
+      .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene or encounter there gives: .*only with clue_c; .*may lack the clue/);
     // The earlier city's landmark quiz scene gives it: on every way, and on a later-city start's main path.
     const fromBattle = earlier(scene({ id: "sc_old", cityId: "old", at: [], options: [{ clues: ["clue_c"] }] }));
     expect(progressionErrors(fromBattle)).toEqual([]);

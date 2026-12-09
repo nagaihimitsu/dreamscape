@@ -24,7 +24,6 @@ clear_description: You bought the small bottle of rain scent at the full price. 
 
 // 観光案内。
 === gt_delhi_jama_masjid_guide ===
-# scene: guide
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 # term: gt_term_mosque_robe
@@ -71,7 +70,7 @@ Just then, a sweet smell drifted from the back of an alley. It wasn't food. It w
 # voice: gt_delhi_jama_masjid_guide_005
 # photo: gt_album_d035 # photo_caption: A sweet smell from the back of an alley
 Can we stop by for a moment? Instead of food, just for the smell.
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
@@ -81,6 +80,7 @@ Can we stop by for a moment? Instead of food, just for the smell.
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
 # person: gt_delhi_jama_old_man
+-> gt_delhi_jama_masjid_guide ->
 # background: gt_bg_delhi_jama_masjid
 # speaker: narrator
 At the end of the mosque's long stairs, in an alley just wide enough for one person, {heroine_name} stopped.

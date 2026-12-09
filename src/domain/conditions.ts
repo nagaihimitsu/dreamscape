@@ -60,12 +60,12 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
     .filter((id) => episodes.some((episode) => episode.id === id && episode.cityId === city)).length >= atLeast,
   cityCompleted: (state, id) => state.completedCityIds.includes(id),
   landmarkVisited: (state, id) => state.visitedLandmarkIds.includes(id),
-  guideRead: (state, id) => state.completedGuideIds.includes(id),
   sceneDone: (state, id) => state.doneSceneIds.includes(id),
   sceneSeen: (state, id) => state.seenSceneIds.includes(id),
   datePlayed: (state, id) => state.playedDateIds.includes(id),
-  // Seen, or on screen now (docs/17 stage 2c-3b; the epilogue's former epilogue_started).
-  sceneStarted: (state, id) => state.seenSceneIds.includes(id) || state.activeScene?.sceneId === id,
+  // Seen, or on screen now (docs/17 stage 2c-3b; the epilogue's former epilogue_started), or waiting at its observation while a scene
+  // met there runs (stage 3b: a landmark's quiz scene observing).
+  sceneStarted: (state, id) => state.seenSceneIds.includes(id) || state.activeScene?.sceneId === id || state.observingScene?.sceneId === id,
   item: (state, { id, is }) => (is === "obtained" ? id in state.inventory : state.inventory[id] === is),
   // Night lasts from 18:00 until sleeping sets the next morning (9:00): a rest at
   // 21:00 or a late return after it is still night, though getTimePeriod calls it closed.

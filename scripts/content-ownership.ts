@@ -87,7 +87,7 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   "tourism/catalog.json": {
     landmarks: (entry) => [
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "asset", ["imageAssetId", "observationImageAssetIds"]),
-      ...fields(entry, "story", ["guideStoryId"]), ...fields(entry, "clue", ["clueIds"]),
+      ...fields(entry, "clue", ["clueIds"]),
     ],
     clues: (entry) => [...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "asset", ["imageAssetId"]),
       ...fields(entry, "question", ["relatedQuestionIds"])],

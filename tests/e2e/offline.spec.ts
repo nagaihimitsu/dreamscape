@@ -205,7 +205,7 @@ test("nothing is loaded for 「オフラインで遊ぶ」 until the player asks
   await ops.beginJourney(page, MILANO);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
   // セーブ・ロード looks at what the device keeps as it opens: nothing, and it asks the server nothing.
   const saveLoad = await ops.openSaveLoad(page);
@@ -313,12 +313,12 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   await expect.poll(() => page.evaluate(() => [...document.fonts].filter((face) => face.family.replace(/["']/gu, "") === "Noto Sans JP").length)).toBe(FONT_FILES.length);
   expect(await page.evaluate(async (file) => (await fetch(file)).text(), FONT_FILES[0])).toBe(`font ${FONT_FILES[0]}`);
 
-  // The journey starts and plays into its first sightseeing guide and the quiz after it.
+  // The journey starts and plays into its first landmark's scene (its guide's lines first) and its quiz.
   await ops.beginJourney(page, MILANO);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   await expectPictures(page);
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
   await ops.readGuideToQuiz(page);
   await playUntil(page, (state) => state.activeScene?.call === "question");
@@ -694,7 +694,7 @@ test("「端末から消す」 removes the kept journey and leaves the save, the
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(server.requests.some((request) => request.path === ""), "the page is asked of the server again").toBe(true);
   await ops.goTo(page, "p_duomo");
-  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
 });
 

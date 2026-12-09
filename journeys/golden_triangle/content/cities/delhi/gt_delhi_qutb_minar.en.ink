@@ -24,7 +24,6 @@ clear_description: The father took home to his daughter the story of an iron pil
 
 // 観光案内。
 === gt_delhi_qutb_minar_guide ===
-# scene: guide
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 # photo: gt_album_d015 # photo_caption: Looking up, the hat slipped off
@@ -68,13 +67,14 @@ Then she noticed a man in front of the fence, moving his hands as if measuring s
 # reaction: heroine,worried,question
 # voice: gt_delhi_qutb_minar_guide_005
 ...Isn't that man measuring the height of the fence?
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
 # scene
 # title: A Pillar You Can't Hug
 # person: gt_delhi_qutb_man
+-> gt_delhi_qutb_minar_guide ->
 # background: gt_bg_delhi_qutb_minar
 # speaker: narrator
 At the foot of the tower, in front of the black iron pillar inside the low fence, a man was measuring the height of the fence with his palm.

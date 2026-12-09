@@ -21,7 +21,7 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  * The people met so far, in the order 旅の記録 meets them (not yet grouped by city):
  * - the people of progression/story.json named in the `# person:` of a scene the player has completed (sceneCompleted):
  *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts; a quiz's partner is its scene's
- *   `# person:`), a guide read, a date played.
+ *   `# person:`; a landmark's guide is in its scene), a date played.
  * In a city's order: the arrival's people, then those of the talks and encounters in the order seen and the other scenes'. One
  * entry a person (the same name in the same city is the same person). Each has the writer's few words: the person's
  * description, else their role (the names set not yet filled in).

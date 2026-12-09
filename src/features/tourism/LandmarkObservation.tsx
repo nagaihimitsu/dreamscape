@@ -16,16 +16,14 @@ interface Props {
   onDiscover: (id: string) => boolean;
   onNotebook: () => void;
   onProceed: () => void;
-  /** 「観光案内をもう一度読む」: a visit's observation only (a landmark with a guide). */
-  onReplayGuide?: () => void;
 }
 
 /**
  * A landmark's observation (the photos and their turning, the points to find, a found clue's explanation, the clue book and
- * 「進む」): a visit's (TourismScreen) and a scene's at its `-> observe ->` (SceneObservationScreen; docs/17 stage 3a). Its
- * placeholder note comes first, as the screen's first child.
+ * 「進む」), as a scene's `-> observe ->` shows it (SceneObservationScreen; docs/17 stage 3a). Its placeholder note comes first, as
+ * the screen's first child.
  */
-export function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProceed, onReplayGuide }: Props) {
+function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProceed }: Props) {
   const landmark = landmarks.find((item) => item.id === landmarkId)!;
   const asset = tourismAssets.find((item) => item.id === landmark.imageAssetId)!;
   const clues = landmark.clueIds.map((id) => tourismClues.find((item) => item.id === id)!);
@@ -109,7 +107,6 @@ export function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, 
           landmarkName={landmark.nameJa}
           onNotebook={onNotebook}
           onProceed={onProceed}
-          onReplayGuide={landmark.guideStoryId ? onReplayGuide : undefined}
           onSelect={(id) => selectClue(id, false)}
         />
         {/* On a phone held upright, a sheet over the lower part of the observation (tourism.css): its heading and
@@ -137,19 +134,11 @@ export function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, 
   );
 }
 
-interface SceneObservationProps {
-  game: GameState;
-  landmarkId: string;
-  onDiscover: (id: string) => boolean;
-  onNotebook: () => void;
-  onProceed: () => void;
-}
-
 /**
- * A scene's observation (`-> observe ->`; docs/17 stage 3a): the landmark's observation on the screen of its own, as a visit's
- * (no 「観光案内をもう一度読む」). Its 「進む」 meets the observation's waiting scene, else the scene reads on.
+ * A scene's observation (`-> observe ->`; docs/17 stage 3a): the landmark's observation on the screen of its own. Its 「進む」 meets
+ * the observation's waiting scene, else the scene reads on.
  */
-export function SceneObservationScreen({ game, landmarkId, onDiscover, onNotebook, onProceed }: SceneObservationProps) {
+export function SceneObservationScreen({ game, landmarkId, onDiscover, onNotebook, onProceed }: Props) {
   useEffect(() => {
     document.getElementById("tourism-screen")?.scrollIntoView({ block: "start" });
   }, [landmarkId]);

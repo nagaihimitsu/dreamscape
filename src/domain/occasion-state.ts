@@ -8,7 +8,7 @@ import { stableContentId } from "./stable-id";
  * far it has gone. Light module (zod only): the save schema reads it.
  */
 /**
- * The main steps (本筋の組, 0) of the moments: a visit's guide, observation and landmark's scene; a date and its
+ * The main steps (本筋の組, 0) of the moments: a visit's landmark scene (its guide and observation in it; docs/17 stage 3b); a date and its
  * 「交際開始」 screen; stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
  * a map event's moment, the hotel's sleep, the departure (the items left behind,
  * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
@@ -16,8 +16,7 @@ import { stableContentId } from "./stable-id";
  * place and minutes; its scenes, the leg's narration among them, come before it); docs/17 stage 2b: a scene without `# at:` the map
  * or a `# then: <scene>` starts ("scene": its `# at: scene` scenes come before it by a negative priority, after it by a positive one).
  */
-export const OCCASION_PARTS = ["guide", "observe", "date", "ending", "move", "ticket", "sleep", "depart", "logo",
-  "leg_move", "scene"] as const;
+export const OCCASION_PARTS = ["date", "ending", "move", "ticket", "sleep", "depart", "logo", "leg_move", "scene"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 
@@ -76,13 +75,11 @@ export const occasionSchema = z.object({
   eventId: stableContentId.nullable(),
   /** A visit's landmark. */
   landmarkId: stableContentId.nullable(),
-  /** The main group decided when it opened, in its order (a visit: its landmark's order; a date: the date and, for a confession, the 「交際開始」 screen). */
+  /** The main group decided when it opened, in its order (a visit: its landmark's scene; a date: the date and, for a confession, the 「交際開始」 screen). */
   parts: z.array(part),
-  /** A special's revisit (its landmark's scene done): its observation opens only when an `# at: observe` scene waits at its turn (4.3). */
-  observeIfWaiting: z.literal(true).optional(),
   /** The main parts that ran in this occasion (`after <part>` runs only after these). */
   ran: z.array(part),
-  /** The last step started: an inserted scene's ID, `main:<part>`, or `left:observe` once the observation was left. */
+  /** The last step started: an inserted scene's ID, or `main:<part>`. */
   at: z.string().min(1).nullable(),
   /** The inserted scenes started in this occasion (each runs at most once in it). */
   started: z.array(stableContentId),

@@ -7,7 +7,7 @@ import {
 // still show on the map when the player plays as well as possible: the map conditions (`when`, or
 // the current rule written as the same condition) are read as "can become true" over the main
 // parts that can be reached, until nothing new can be reached. Facts that never turn back
-// (a played quiz scene, a read guide, a held item that may be obtained, …) count as true once their
+// (a played quiz scene, a held item that may be obtained, …) count as true once their
 // source can be reached; the romance parts without `not` count as "some day true" (decision:
 // お答え1). content:build stops a city without a way to clear it (from the start of each city); the
 // exploration walk asks the same from the current state of every step (tests/explore). The other
@@ -35,7 +35,7 @@ export type ProgressionContent = {
    * The landmarks, each with its quiz scene (`sceneId`, the landmark's `scene:`). A landmark of no episode whose scene is a map
    * event of its city is a special (a reasoning quiz B/C): the scene's `# when:` (`sceneWhen`) is its map condition.
    */
-  landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean; sceneId?: string }[];
+  landmarks: readonly { id: string; cityId: string; observation?: boolean; sceneId?: string }[];
   /** The `# when:` of the landmarks' quiz scenes, by scene ID (a special's map condition). */
   sceneWhen?: Readonly<Record<string, Condition>>;
   /**
@@ -46,8 +46,8 @@ export type ProgressionContent = {
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /**
    * What the scenes (stage 3 tags) do with items: the ones their `# on_done: item` gives, and the ones a choice's `# give:` /
-   * `# use:` or the head's `# on_done: use` gives away or uses. A main part's scene gives only once its part comes: a guide's
-   * once it is read (`guideLandmarkId`), a quiz scene's once it is played (`quizSceneId`); a city's epilogue (a clear scene) after the finale.
+   * `# use:` or the head's `# on_done: use` gives away or uses. A main part's scene gives only once its part comes: a quiz scene's
+   * once it is played (`quizSceneId`; a landmark's guide is in it, docs/17 stage 3b); a city's epilogue (a clear scene) after the finale.
    */
   sceneItems?: readonly SceneItems[];
   /**
@@ -129,7 +129,7 @@ export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; rep
 export type ProgressionSnapshot = {
   exact: boolean;
   episodes: ReadonlySet<string>; cities: ReadonlySet<string>; landmarks: ReadonlySet<string>;
-  guides: ReadonlySet<string>; encounters: ReadonlySet<string>; seenEncounters: ReadonlySet<string>; dates: ReadonlySet<string>;
+  encounters: ReadonlySet<string>; seenEncounters: ReadonlySet<string>; dates: ReadonlySet<string>;
   items: Readonly<Record<string, string>>;
   /** The clues in 手がかり帳 (discoveredClueIds; 2026-11-18). */
   clues: ReadonlySet<string>;
@@ -140,7 +140,7 @@ export type ProgressionSnapshot = {
  * A city's map events with a condition each: an episode's `when` or a special's scene's `# when:`, or the current rule written as a
  * condition. `quizId`: the finale's quiz scene (docs/17 stage 2c-3a), or the landmark's (2c-2), played once the event is.
  */
-type MainEvent = { id: string; kind: "episode" | "finale" | "special"; quizId: string; landmarkId: string | null; guide: boolean; condition?: Condition };
+type MainEvent = { id: string; kind: "episode" | "finale" | "special"; quizId: string; landmarkId: string | null; condition?: Condition };
 
 type City = {
   id: string; journeyId?: string; order: number;
@@ -156,7 +156,7 @@ type City = {
 /** Leaves of the romance (decision: お答え1). */
 const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected"];
 /** Leaves whose record never turns back once true. */
-const MONOTONE: readonly LeafKind[] = ["episodeCompleted", "episodesCompleted", "cityCompleted", "landmarkVisited", "guideRead",
+const MONOTONE: readonly LeafKind[] = ["episodeCompleted", "episodesCompleted", "cityCompleted", "landmarkVisited",
   "sceneDone", "sceneSeen", "sceneStarted", "datePlayed", "couple", "rented", "clue"];
 
 /** How a run of the check reads some leaves (the warnings' "what if" runs). */
@@ -172,12 +172,12 @@ type Mode = {
 };
 
 /**
- * A source of an item and what it waits for: a quiz scene played (`quizSceneId`: a landmark's or the finale's), a guide read, a landmark visited, the finale (the epilogue,
+ * A source of an item and what it waits for: a quiz scene played (`quizSceneId`: a landmark's or the finale's), a landmark visited, the finale (the epilogue,
  * a finale's or a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog
- * encounter). `mainPath`: a scene a Debug or walk start at a later city plays (the arrival's, a quiz scene, the epilogue: a city is
- * cleared by it, and left only after the clear). Guides are skipped there, so a guide's item counts as outside the main path.
+ * encounter). `mainPath`: a scene a Debug or walk start at a later city plays (the arrival's, a quiz scene with its landmark's guide,
+ * the epilogue: a city is cleared by it, and left only after the clear).
  */
-type ItemSource = { quizSceneId?: string; guideLandmarkId?: string; landmarkId?: string; afterFinale?: boolean; dateId?: string; mainPath?: boolean };
+type ItemSource = { quizSceneId?: string; landmarkId?: string; afterFinale?: boolean; dateId?: string; mainPath?: boolean };
 /**
  * A source of a clue (2026-11-18): when it comes, as an item's, and whether it is over in the real records of an exact
  * snapshot (`over`: a scene played once and done, a main part already played; an observation is never counted as over).
@@ -191,7 +191,6 @@ type ClueSource = ItemSource & { over?: (now: ProgressionSnapshot) => boolean };
  */
 function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: string, clueId: string): (now: ProgressionSnapshot) => boolean {
   const main = scene.main;
-  if (main?.guide) return (now) => now.guides.has(main.guide);
   if (main?.date) {
     const date = content.dates.find((item) => item.id === main.date);
     const again = !!date && date.kind !== "normal" && !!date.repeatable && !date.rewardOnlyOnce && !!scene.choiceClues?.includes(clueId);
@@ -203,8 +202,7 @@ function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: strin
 /** The sources of a scene's items: one per main part, or one per moment the inserted scene runs at (any of them gives it). */
 function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSource[] {
   const main = scene.main;
-  // A later-city start skips the guides.
-  if (main) return [main.guide ? { guideLandmarkId: main.guide } : { dateId: main.date }];
+  if (main) return [{ dateId: main.date }];
   // A quiz scene (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a) comes once it is played; a city's
   // epilogue (a clear scene, 2c-3b) after the finale, and a later-city start reads it (a city is left only after its clear);
   // another scene without # at: (docs/17 stage 2b): the map or a # then: <scene> starts it as the city is played.
@@ -274,23 +272,20 @@ export function tourProgression(tour: { id: string; cityId: string; when?: Condi
 
 /**
  * What each main event's parts pay when first finished (ProgressionContent.mainPayments): the `# on_done: money -X` of the finale's
- * scene (docs/17 stage 2c-3a) or of the landmark's quiz scene (2c-2), and of its landmark's guide, from the scene list content:build
+ * scene (docs/17 stage 2c-3a) or of the landmark's quiz scene (2c-2; its guide is in it, stage 3b), from the scene list content:build
  * makes (by event ID: an episode's, or a special's, its scene's; events that pay nothing are left out).
  */
-export function mainPaymentsOf(scenes: readonly { id: string; main?: Record<string, string>; done: { money?: number } }[],
+export function mainPaymentsOf(scenes: readonly { id: string; done: { money?: number } }[],
   events: { episodes: readonly { id: string; sceneId?: string; landmarkId: string | null }[];
     landmarks: readonly { id: string; sceneId?: string }[] }): Record<string, number> {
   const spend = (scene: { done: { money?: number } }) => Math.max(0, -(scene.done.money ?? 0));
-  const spendOf = (main: Record<string, string>) => scenes.filter((scene) => scene.main && JSON.stringify(scene.main) === JSON.stringify(main))
-    .reduce((sum, scene) => sum + spend(scene), 0);
   const sceneSpend = (sceneId: string | undefined) => scenes.filter((scene) => scene.id === sceneId).reduce((sum, scene) => sum + spend(scene), 0);
   const landmarkScene = (landmarkId: string | null) => events.landmarks.find((landmark) => landmark.id === landmarkId)?.sceneId;
   return Object.fromEntries([
-    ...events.episodes.map((episode) => [episode.id, sceneSpend(episode.sceneId ?? landmarkScene(episode.landmarkId)), episode.landmarkId] as const),
+    ...events.episodes.map((episode): [string, number] => [episode.id, sceneSpend(episode.sceneId ?? landmarkScene(episode.landmarkId))]),
     ...events.landmarks.filter((landmark) => landmark.sceneId && !events.episodes.some((episode) => episode.landmarkId === landmark.id))
-      .map((landmark) => [landmark.sceneId!, sceneSpend(landmark.sceneId), landmark.id] as const),
-  ].map(([eventId, quiz, landmarkId]): [string, number] => [eventId, quiz + (landmarkId ? spendOf({ guide: landmarkId }) : 0)])
-    .filter(([, money]) => money > 0));
+      .map((landmark): [string, number] => [landmark.sceneId!, sceneSpend(landmark.sceneId)]),
+  ].filter(([, money]) => money > 0));
 }
 
 /** The `# when:` of the landmarks' quiz scenes, by scene ID (ProgressionContent.sceneWhen: a special's map condition). */
@@ -316,19 +311,18 @@ function tourGate(content: ProgressionContent, cityId: string, eventId: string, 
 }
 
 function cityModel(content: ProgressionContent, cityId: string): City {
-  const guided = (landmarkId: string | null) => !!content.landmarks.find((item) => item.id === landmarkId)?.guideStoryId;
   const mapEventIds = new Set(content.travel.find((item) => item.cityId === cityId)?.events.map((event) => event.id) ?? []);
   const events: MainEvent[] = [
     ...content.episodes.filter((episode) => episode.cityId === cityId).map((episode): MainEvent => {
       const kind = episode.kind === "city_finale" ? "finale" : "episode";
       const quizId = episode.sceneId ?? content.landmarks.find((item) => item.id === episode.landmarkId)?.sceneId ?? episode.id;
-      return { id: episode.id, kind, quizId, landmarkId: episode.landmarkId, guide: guided(episode.landmarkId),
+      return { id: episode.id, kind, quizId, landmarkId: episode.landmarkId,
         condition: episode.when ?? currentRule(episode.requiredEpisodeIds) };
     }),
     // A special (docs/17 stage 2c-2): a landmark of no episode whose quiz scene is its own map event.
     ...content.landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId && mapEventIds.has(landmark.sceneId) &&
       !content.episodes.some((episode) => episode.landmarkId === landmark.id)).map((landmark): MainEvent =>
-      ({ id: landmark.sceneId!, kind: "special", quizId: landmark.sceneId!, landmarkId: landmark.id, guide: guided(landmark.id),
+      ({ id: landmark.sceneId!, kind: "special", quizId: landmark.sceneId!, landmarkId: landmark.id,
         condition: content.sceneWhen?.[landmark.sceneId!] })),
   ];
   // Check 10 (tour stage 2a): an event at a tour-only place shows only through a tour holding it, while the tour's and one of its
@@ -361,7 +355,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
 }
 
 /** What the run has reached in the city. */
-type Reach = { quizzes: Set<string>; episodes: Set<string>; landmarks: Set<string>; guides: Set<string>; finale: boolean };
+type Reach = { quizzes: Set<string>; episodes: Set<string>; landmarks: Set<string>; finale: boolean };
 type Truth = { canTrue: boolean; canFalse: boolean };
 
 function judge(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, mode: Mode, condition: Condition): Truth {
@@ -410,9 +404,9 @@ function fact(content: ProgressionContent, city: City, now: ProgressionSnapshot,
   return { canTrue: cameBefore(content, factCity, city) || isNow, canFalse: !isNow };
 }
 
-/** Whether a source comes in the reach: it needs no main part, or its quiz scene, guide, visit or the finale is reached (a date: some day). */
+/** Whether a source comes in the reach: it needs no main part, or its quiz scene, visit or the finale is reached (a date: some day). */
 const comes = (reach: Reach, source: ItemSource, mode: Mode) =>
-  (!source.quizSceneId || reach.quizzes.has(source.quizSceneId)) && (!source.guideLandmarkId || reach.guides.has(source.guideLandmarkId)) &&
+  (!source.quizSceneId || reach.quizzes.has(source.quizSceneId)) &&
   (!source.landmarkId || reach.landmarks.has(source.landmarkId)) && (!source.afterFinale || reach.finale) && (!source.dateId || !mode.noRomance);
 /** Whether a source of the item comes in the reach. */
 const sourceReached = (city: City, reach: Reach, itemId: string, mode: Mode = {}) => (city.itemSources.get(itemId) ?? []).some((source) => comes(reach, source, mode));
@@ -443,7 +437,7 @@ function earlierClueReachable(content: ProgressionContent, cityId: string, clueI
   return sources.some((source) => comes(reach, source, earlierMode) && (!mode.noEarlierItems || !!source.mainPath));
 }
 
-/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival's, a quiz scene, the epilogue, never a guide (the item design §2.5 9). */
+/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival's, a quiz scene, the epilogue (the item design §2.5 9). */
 const onMainPath = (content: ProgressionContent, cityId: string, itemId: string) =>
   (cityModel(content, cityId).itemSources.get(itemId) ?? []).some((source) => source.mainPath);
 
@@ -484,7 +478,6 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
   }
   if ("cityCompleted" in leaf) return fact(content, city, now, leaf.cityCompleted, now.cities.has(leaf.cityCompleted), reach.finale);
   if ("landmarkVisited" in leaf) return fact(content, city, now, landmarkCity(leaf.landmarkVisited), now.landmarks.has(leaf.landmarkVisited), reach.landmarks.has(leaf.landmarkVisited));
-  if ("guideRead" in leaf) return fact(content, city, now, landmarkCity(leaf.guideRead), now.guides.has(leaf.guideRead), reach.guides.has(leaf.guideRead));
   if ("sceneDone" in leaf || "sceneSeen" in leaf || "sceneStarted" in leaf) {
     const id = "sceneDone" in leaf ? leaf.sceneDone : "sceneSeen" in leaf ? leaf.sceneSeen : leaf.sceneStarted;
     const done = ("sceneDone" in leaf ? now.encounters : now.seenEncounters).has(id);
@@ -500,7 +493,7 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     const status = now.items[id];
     const itemCity = content.items.find((item) => item.id === id)?.cityId;
     // Started here (a Debug or walk start), the earlier cities were played along their main path: an item only an optional
-    // date, inserted scene, guide or encounter gives there has no records.
+    // date, inserted scene or encounter gives there has no records.
     if (mode.noEarlierItems && itemCity !== undefined && itemCity !== city.id && journeyOf(content, itemCity)?.id === city.journeyId &&
         orderOf(content, itemCity) < city.order && !onMainPath(content, itemCity, id)) return { canTrue: false, canFalse: true };
     const carried = carriedFromEarlier(content, city, id);
@@ -545,12 +538,11 @@ const playedNow = (now: ProgressionSnapshot, event: MainEvent) => now.encounters
 
 /** Reach every main part of the city that can show on the map, until nothing new shows. */
 function reachCity(content: ProgressionContent, city: City, now: ProgressionSnapshot, mode: Mode): Reach {
-  const reach: Reach = { quizzes: new Set(), episodes: new Set(), landmarks: new Set(), guides: new Set(), finale: now.cities.has(city.id) };
+  const reach: Reach = { quizzes: new Set(), episodes: new Set(), landmarks: new Set(), finale: now.cities.has(city.id) };
   const add = (event: MainEvent) => {
     reach.quizzes.add(event.quizId);
     if (event.kind !== "special") reach.episodes.add(event.id);
     if (event.landmarkId) reach.landmarks.add(event.landmarkId);
-    if (event.landmarkId && event.guide) reach.guides.add(event.landmarkId);
     if (event.kind === "finale") reach.finale = true;
   };
   const done = new Set<string>();
@@ -572,7 +564,7 @@ function reachCity(content: ProgressionContent, city: City, now: ProgressionSnap
 /** The records at the start of a city in the build's check: nothing played yet, other cities unknown. */
 export function startSnapshot(): ProgressionSnapshot {
   const none = new Set<string>();
-  return { exact: false, episodes: none, cities: none, landmarks: none, guides: none, encounters: none, seenEncounters: none,
+  return { exact: false, episodes: none, cities: none, landmarks: none, encounters: none, seenEncounters: none,
     dates: none, items: {}, clues: none, couple: false, romanceStage: 1, cityDay: 1, money: 0 };
 }
 
@@ -597,7 +589,7 @@ const finaleCities = (content: ProgressionContent) => [...new Set(content.episod
 function clearReachable(content: ProgressionContent, city: City, reach: Reach, mode: Mode): boolean {
   const dateWhen = (dateId: string) => content.dates.find((date) => date.id === dateId)?.when;
   const when = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), reach, mode, condition).canTrue;
-  const nothing: Reach = { quizzes: new Set(), episodes: new Set(), landmarks: new Set(), guides: new Set(), finale: false };
+  const nothing: Reach = { quizzes: new Set(), episodes: new Set(), landmarks: new Set(), finale: false };
   const atStart = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), nothing, mode, condition).canTrue;
   return (content.clearStarters ?? []).filter((starter) => starter.cityId === city.id).some((starter) =>
     (starter.quizSceneId !== undefined && reach.quizzes.has(starter.quizSceneId)) ||
@@ -648,7 +640,7 @@ function requiredEvents(content: ProgressionContent, city: City, cost: (event: M
       const named = city.events.filter((item) =>
         ("sceneDone" in leaf && item.quizId === leaf.sceneDone) ||
         ("episodeCompleted" in leaf && item.id === leaf.episodeCompleted) ||
-        ("landmarkVisited" in leaf && item.landmarkId === leaf.landmarkVisited) || ("guideRead" in leaf && item.landmarkId === leaf.guideRead));
+        ("landmarkVisited" in leaf && item.landmarkId === leaf.landmarkVisited));
       for (const item of named.slice(0, 1))
         if (!needed.has(item.id)) {
           needed.set(item.id, item);
@@ -760,10 +752,10 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
         earlierClueSources(content, city).some(({ sources }) => sources.has(id)) &&
         !earlierClueSources(content, city).some(({ cityId: earlier }) => earlierClueReachable(content, earlier, id, { noEarlierItems: true }))))];
       const what = items.length && clues.length ? "an item and a clue" : clues.length ? "a clue" : "an item";
-      warnings.push({ kind: "earlier-item-start", message: `City ${cityId} needs ${what} from an earlier city that only an optional date, inserted scene, ` +
-        `guide or encounter there gives: its finale ${finale.id} (or a main part it needs) shows on the map only with ` +
+      warnings.push({ kind: "earlier-item-start", message: `City ${cityId} needs ${what} from an earlier city that only an optional date, inserted scene ` +
+        `or encounter there gives: its finale ${finale.id} (or a main part it needs) shows on the map only with ` +
         `${[...items, ...clues].join(", ")}; a play started at ${cityId} (Debug, the exploration walk's start of a later city) has played the earlier cities along their ` +
-        `main path only (arrival, quiz scenes, finale, epilogue; guides skipped), so it may lack ` +
+        `main path only (arrival, quiz scenes, finale, epilogue), so it may lack ` +
         `${clues.length && !items.length ? "the clue" : "the item"} and then cannot clear ${cityId} (normal play starts at the first city; not stopped)` });
     }
     if (!reachCity(content, city, start, { noRomance: true }).finale)

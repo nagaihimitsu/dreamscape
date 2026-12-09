@@ -50,8 +50,6 @@ interface Props {
   landmarkName: string;
   onNotebook: () => void;
   onProceed: () => void;
-  /** 「観光案内をもう一度読む」, before 「進む」 (a landmark with a guide; 2026-11-13 user decision). */
-  onReplayGuide?: () => void;
   onSelect: (id: string) => void;
 }
 
@@ -74,7 +72,6 @@ export function ObservationViewer({
   landmarkName,
   onNotebook,
   onProceed,
-  onReplayGuide,
   onSelect,
   photos,
 }: Props) {
@@ -425,9 +422,8 @@ export function ObservationViewer({
         </button>
       </div>
       {/* 「進む」 on a row of its own under the toolbar, the row's wide part (2026-11-14, the phone UI audit: it was the
-          smallest button); a guide to read again puts its button before it. */}
+          smallest button). */}
       <div className="observation-next">
-        {onReplayGuide && <button type="button" className="observation-replay" data-testid="guide-replay" onClick={onReplayGuide}>{t("観光案内をもう一度読む")}</button>}
         {proceed}
       </div>
       {/* For screen readers only (2026-11-11, the user's decision): on screen the numbered marks not yet found

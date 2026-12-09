@@ -15,8 +15,6 @@ function storyAmbience(play: AmbienceJourneyPlay, game: MusicGame): string | nul
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : null;
   if (game.activeScene) return written(game.activeScene.frame?.ambience, place);
-  // The guide is the tourism's scene; the observation has none of its own.
-  if (game.activeTourism) return written(game.activeTourism.phase === "guide" ? game.activeTourism.frame?.ambience : undefined, place);
   if (game.activeDate) return written(game.activeDate.frame?.ambience, place);
   return null;
 }

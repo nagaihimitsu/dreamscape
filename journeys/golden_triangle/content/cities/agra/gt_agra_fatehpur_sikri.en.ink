@@ -24,7 +24,6 @@ clear_description: He thanked you for not deciding for him. The four o'clock cem
 
 // 観光案内。
 === gt_agra_fatehpur_sikri_guide ===
-# scene: guide
 # background: gt_bg_agra_fatehpur_sikri
 # weather: dust
 # speaker: narrator
@@ -65,13 +64,14 @@ A man sat on the same step. He held his phone up to the writing, and his shoulde
 # reaction: heroine,worried,question
 # voice: gt_agra_fatehpur_sikri_guide_005
 ...Is that man okay?
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene
 # title: A House on the Bridge
 # person: gt_agra_fatehpur_man
+-> gt_agra_fatehpur_sikri_guide ->
 # background: gt_bg_agra_fatehpur_sikri
 # speaker: narrator
 # photo: gt_album_a052 # photo_caption: Right under the arch, a band of letters

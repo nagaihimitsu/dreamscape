@@ -3,7 +3,7 @@ import type { GameState } from "./game-state-schema";
 import type { Payment } from "./reservations";
 
 /**
- * The moment's rules that light modules call (the guide's close advances its occasion, a choice's
+ * The moment's rules that light modules call (a landmark's visit opened outside the map advances its occasion, a choice's
  * `# then:` is checked and decided with its other tags): occasion.ts registers them when it loads.
  * The hook keeps those modules (imported by the save schema) out of the moment's import cycle.
  */

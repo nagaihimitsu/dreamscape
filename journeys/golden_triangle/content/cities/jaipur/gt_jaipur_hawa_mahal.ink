@@ -24,7 +24,6 @@ clear_description: 窓から見た彼女は、通りで一番生きていた。�
 
 // 観光案内。
 === gt_jaipur_hawa_mahal_guide ===
-# scene: guide
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 旧市街の大通りは、車とリキシャと牛と人で、隙間なく埋まっていた。
@@ -60,7 +59,7 @@ clear_description: 窓から見た彼女は、通りで一番生きていた。�
 # speaker: narrator
 # photo: gt_album_j024 # photo_caption: 画面の端に、日傘と大根 # photo_with: gt_jaipur_hawa_woman
 彼女はカメラを構えた。画面の端に、日傘と大根が入り込む。
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 頭の札（結果を初めて記録したとき1回当たる）：報告のお礼のガウラの大根を受け取る。宿で休むと、眠る前に宿の台所へ渡り（持ち物から消える）、
@@ -70,6 +69,7 @@ clear_description: 窓から見た彼女は、通りで一番生きていた。�
 # title: 窓から見た私
 # on_done: item gt_jaipur_gaura_radish
 # person: gt_jaipur_hawa_woman
+-> gt_jaipur_hawa_mahal_guide ->
 # background: gt_bg_jaipur_hawa_mahal
 # speaker: narrator
 ハワー・マハルの正面は、通りに向かって無数の小窓を広げていた。{heroine_name}が見上げて立ち止まると、足もとから声が飛んだ。

@@ -15,7 +15,6 @@ description: ギザの台地の東の端に横たわる像。収集家のラシ�
 image_asset: eg_img_cairo_great_sphinx
 scene: eg_cairo_main_great_sphinx_battle
 clues: eg_obs_cairo_great_sphinx_nose eg_obs_cairo_great_sphinx_beard eg_obs_cairo_great_sphinx_erosion eg_obs_cairo_great_sphinx_khafre_casing eg_clue_cairo_aish
-order: guide scene observe
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_nose
@@ -68,8 +67,6 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 // ハーゼムの「鼻はナポレオンの大砲で」は俗説のまま言わせ、ここでは正さない（本筋の第1問の入口。答えは言わない）。
 // 「この見物の台を見つけたのはぼく」は、彼女が看板で見抜く（作り話の笑い。事実としては言わない）。
 === eg_cairo_great_sphinx_guide ===
-# scene: guide
-# person: eg_hazem
 # background: eg_bg_cairo_great_sphinx
 # weather: dust
 # speaker: narrator
@@ -120,7 +117,7 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 スフィンクスの首から胴のあたりは、顔よりもずっと荒れて見える。前脚の間には、石板が一枚立っていた。ここからでは、字までは読めない。
 # speaker: narrator
 ハーゼムの目が、ときどき、観光客の人ごみを端から端まで確かめていた。帳面を抱えた、きちんとした髪の男を探すように。
--> END
+->->
 
 // ───── 本筋。1本の流れ（「::: quiz」の欄でクイズ）。設計 7章。
 // 1 冒頭：見物の台の前の砂の上に、ラシードが立っている（歩いて来た。靴が白い）。「スフィンクスがなぞを出すのはギリシアの話だ。本物は黙っておられる。
@@ -138,6 +135,8 @@ clear_description: ナビーラのなぞの答えは、アエーシ。パンの�
 # on_done: clue eg_clue_cairo_aish
 # person: eg_rashid
 # person: eg_hazem
+# observe: cairo_great_sphinx
+-> eg_cairo_great_sphinx_guide ->
 # background: eg_bg_cairo_great_sphinx
 # weather: dust
 # speaker: narrator
@@ -364,6 +363,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # speaker: heroine
 # emotion: smile
 行こっか。……帰りは、少し歩きたいな。ラシードさんみたいに歩いたら、道の値段、分かるかも
+-> observe ->
 -> END
 
 // ───── 寄り道（本筋の後、+1）。台地の下の町のパピルスの店。設計 6章 eg_cairo_sphinx_papyrus。出典は scenes/catalog.json（文化 S52・S55）。

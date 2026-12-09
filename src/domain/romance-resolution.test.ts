@@ -11,7 +11,7 @@ class Storage implements StorageLike {
 }
 function currentFreeTime(): GameState {
   const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
-  return validateGameState({ ...state, activeTourism: null });
+  return validateGameState({ ...state, activeScene: null, occasion: null });
 }
 function choice(state: GameState): GameState {
   for (let n = 0; n < 100 && state.activeDate && !state.activeDate.frame.choices.length && !state.activeDate.frame.ended; n++)

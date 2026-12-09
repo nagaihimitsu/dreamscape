@@ -24,7 +24,6 @@ clear_description: 座り込みの本当の理由は、言えない車酔い。�
 
 // 観光案内。
 === gt_agra_agra_fort_guide ===
-# scene: guide
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 アーグラ城の赤い城壁は、デリーの赤い城より、さらに分厚く見えた。入口の門へ続く坂道の両側に、高い壁がそびえている。
@@ -73,13 +72,14 @@ clear_description: 座り込みの本当の理由は、言えない車酔い。�
 # reaction: heroine,surprised,question
 # voice: gt_agra_agra_fort_guide_006
 ……あの人、動かないね
--> END
+->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
 # scene
 # title: 大佐の座り込み
 # person: gt_agra_fort_old_man
+-> gt_agra_agra_fort_guide ->
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
 出口へ流れていくツアーの一行の先頭で、添乗員が旗を振っている。

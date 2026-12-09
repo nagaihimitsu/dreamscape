@@ -3,7 +3,7 @@
  * copy. Development and tests only; pure over the content passed in.
  *
  * A city qualifies when it has every required role: a normal episode whose
- * landmark (with its guide) holds its quiz scene (the landmark's `scene:`), the place hosting that
+ * landmark holds its quiz scene (the landmark's `scene:`), the place hosting that
  * episode's map event plus a walk route, and a city finale and an epilogue (the scene that clears the city; the copies' finale
  * opens it by its `# then:`).
  * The optional roles (reasoning quizzes B and C: a landmark of no episode whose scene has its reasoning quiz, a normal

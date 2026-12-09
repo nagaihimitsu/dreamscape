@@ -9,12 +9,12 @@ export type VisitPriority = NonNullable<SceneEntry["priority"]>;
  * reads only the list it is given, so a table test can use small fictional content.
  *
  * - `before`: negative priorities, from the map's departure to the landmark until its main part opens;
- * - `afterGuide` / `afterBattle` (stage 3b): right after that main part, when it ran in the visit;
+ * - `afterBattle` (stage 3b): right after the landmark's scene (its guide and observation in it; docs/17 stage 3b), when it ran in the visit;
  * - `after`: positive priorities, after the visit's main group;
  * - `notAtVisit`: after a date (stage 4), never at a visit.
  * (The observation's scenes are `# at: observe <landmark>`, a moment of their own: moments.ts observeScenes; docs/17 stage 3a.)
  */
-export type VisitSlot = "before" | "afterGuide" | "afterBattle" | "after" | "notAtVisit";
+export type VisitSlot = "before" | "afterBattle" | "after" | "notAtVisit";
 
 /**
  * What the order needs of an encounter: its landmark, its story (address; the same priority runs in
@@ -23,7 +23,6 @@ export type VisitSlot = "before" | "afterGuide" | "afterBattle" | "after" | "not
 export type MomentEntry = { sceneId: string; landmarkId: string; storyId: string; priority?: VisitPriority; order?: number };
 
 export function visitSlot(priority: VisitPriority | undefined): VisitSlot {
-  if (priority === "after guide") return "afterGuide";
   if (priority === "after battle") return "afterBattle";
   // After a date (stage 4): never at a landmark's visit (nor a scene without a priority: content:build gives every visit's one).
   if (priority === "after date" || typeof priority !== "number") return "notAtVisit";
@@ -45,7 +44,7 @@ const byStoryId = (left: MomentEntry, right: MomentEntry) => {
  */
 export function visitOrder(entries: readonly MomentEntry[], landmarkId: string, slot: VisitSlot): string[] {
   const own = entries.filter((entry) => entry.landmarkId === landmarkId && visitSlot(entry.priority) === slot);
-  if (slot === "afterGuide" || slot === "afterBattle") return own.sort(byStoryId).map((entry) => entry.sceneId);
+  if (slot === "afterBattle") return own.sort(byStoryId).map((entry) => entry.sceneId);
   return own.sort((left, right) => (left.priority as number) - (right.priority as number) || byStoryId(left, right))
     .map((entry) => entry.sceneId);
 }

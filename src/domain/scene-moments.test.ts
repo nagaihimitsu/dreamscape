@@ -15,7 +15,7 @@ const entries: MomentEntry[] = [
 
 describe("the order of a landmark visit's encounters", () => {
   it.each([
-    [undefined, "notAtVisit"], ["after date", "notAtVisit"], ["after guide", "afterGuide"], [-3, "before"], [-1, "before"], [1, "after"], [10, "after"],
+    [undefined, "notAtVisit"], ["after date", "notAtVisit"], ["after battle", "afterBattle"], [-3, "before"], [-1, "before"], [1, "after"], [10, "after"],
   ] as const)("puts priority %s in the %s slot", (priority, slot) => {
     expect(visitSlot(priority)).toBe(slot);
   });
