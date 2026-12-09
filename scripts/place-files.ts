@@ -1,7 +1,7 @@
 import type { Condition } from "../src/content/condition-schemas";
 import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
 import { RELATIONSHIP_AXES } from "../src/content/condition-schemas";
-import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
+import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type SceneConfession, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
 
 // The place files and the tags of scenes (the unified event design, stage 3a, 3.1): one Ink file
 // holds every scene of a place, each a knot whose head tags (the tag lines right below the knot
@@ -13,7 +13,7 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 //
 // Light module (no content loading): unit tests use it directly.
 
-export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe"] as const;
+export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe", "confession"] as const;
 export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /**
  * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
@@ -128,8 +128,9 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
         if (heads.length !== tags.length) throw new Error(`Write each head tag on its own line (${at(index)}): ${line.trim()}`);
         for (const tag of tags) {
           if (/[{}]/u.test(tag.value)) throw new Error(`A head tag is plain text, without {…} (${at(index)}): # ${tag.key}: ${tag.value}`);
-          // A bare `# scene` heads a scene of no other kind (docs/17 stage 1-2b); every other head tag has a value.
-          if (!tag.value && tag.key !== "scene") throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
+          // A bare `# scene` heads a scene of no other kind (docs/17 stage 1-2b), a bare `# confession` a confession (stage 4a); every
+          // other head tag has a value.
+          if (!tag.value && tag.key !== "scene" && tag.key !== "confession") throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
         }
         current.head.push(...heads);
         kept[index] = "";
@@ -427,6 +428,8 @@ export type PlaceHead = {
   hint?: string;
   /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
   observe?: string;
+  /** `# confession` / `# confession: answer` (docs/17 stage 4a): the scene decides the confession. */
+  confession?: SceneConfession;
 };
 
 /** Read a knot's head tags; throws for a value of the wrong form and for a position its moment lacks (A2, positionProblem). */
@@ -496,6 +499,16 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     if (at.some((moment) => "observe" in moment))
       throw new Error(`# observe: and # at: observe in one head (${knot.name}): a scene met from an observation opens none of its own (docs/17 stage 3a)`);
   }
+  // `# confession` (a confession) and `# confession: answer` (her answer to a deferral; docs/17 stage 4a): a scene's.
+  const confessionText = single("confession");
+  let confession: SceneConfession | undefined;
+  if (confessionText !== undefined) {
+    if (kind !== "scene") throw new Error(`# confession は、場面（# scene）の頭の札です：${knot.name} は # scene: ${kind} です（# confession is a scene's head tag）。`);
+    if (confessionText !== "" && confessionText !== "answer")
+      throw new Error(`# confession は、何も付けないか（告白）、answer（彼女の返事）と書きます：${knot.name} の # confession: ${confessionText}` +
+        `（# confession, or # confession: answer）。`);
+    confession = confessionText === "answer" ? "answer" : "confess";
+  }
   if (hint !== undefined && kind !== "date")
     throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene${kind === "scene" ? "" : `: ${kind}`} です。デートの knot に書いてください` +
       `（# hint: is a date's head tag; ${knot.name} is a ${kind}）。`);
@@ -511,6 +524,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     ...(sources ? { sources } : {}),
     ...(hint ? { hint } : {}),
     ...(observe ? { observe } : {}),
+    ...(confession ? { confession } : {}),
   };
 }
 

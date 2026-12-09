@@ -4,7 +4,7 @@ import { balance } from "../content";
 import { responseProfileSchema } from "../content/schemas";
 import { storyFrameSchema } from "../story/runtime";
 import { DAY_END, TODAY_PLACES_MAX } from "./travel";
-import { activeSceneSchema } from "./scene-state";
+import { activeSceneSchema, romanceTicketSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
 import { albumSchema } from "./album-state";
 import { livedTimesSchema } from "./lived-times";
@@ -14,7 +14,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 42;
+export const GAME_STATE_VERSION = 43;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -30,12 +30,7 @@ export const nameReadingSchema = z.string().max(balance.maxNameLength * MAX_KANA
 const relationshipValuesSchema = z.object({
   affection: z.number().int(), trust: z.number().int(), spark: z.number().int(),
 }).strict();
-const romanceRollTicketSchema = z.object({
-  reaction: z.number().int().min(0).max(9999),
-  affection: z.number().int().min(0).max(9999),
-  trust: z.number().int().min(0).max(9999),
-  spark: z.number().int().min(0).max(9999),
-}).strict();
+const romanceRollTicketSchema = romanceTicketSchema;
 const resolvedChoiceSchema = z.object({
   choiceIndex: z.number().int().nonnegative(),
   /** Today's date effect (`# effect:`), or the option of a date written with tags (`# option:` and `# profile:`; stage 3a). */

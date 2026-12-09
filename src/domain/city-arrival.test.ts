@@ -20,7 +20,7 @@ function atCity(cityId: string): GameState {
 /** One step in the open scene: its first open choice, else its next line, else its end (and the moment goes on). */
 function sceneStep(state: GameState): GameState {
   const choice = state.activeScene!.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
-  if (choice) return chooseScene(state, choice.index, state.revision, () => 0);
+  if (choice) return chooseScene(state, choice.index, state.revision);
   return continueAfterScene(state, sceneCanFinish(state) ? finishScene(state, state.revision) : advanceScene(state, state.revision), () => 0);
 }
 

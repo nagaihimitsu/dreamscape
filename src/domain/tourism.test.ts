@@ -57,7 +57,7 @@ function explore(initial = createGame()) {
 function readStep(state: GameState): GameState {
   const active = state.activeScene!;
   const choice = frameCall(active.frame) ? undefined : active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
-  return choice ? chooseScene(state, choice.index, state.revision, () => 0) : advanceScene(state, state.revision);
+  return choice ? chooseScene(state, choice.index, state.revision) : advanceScene(state, state.revision);
 }
 
 describe("optional tourism and discoveries", () => {

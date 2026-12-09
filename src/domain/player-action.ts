@@ -231,8 +231,8 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "depart": return openOccasion(state, { kind: "depart" }, revision, nextRoll);
       case "arrival_logo": return completeArrivalLogo(state, revision);
       case "discover": return discoverClue(state, action.clueId, revision);
-      case "observation_next": return proceedFromObservation(state, revision);
-      case "scene_choose": return chooseScene(state, action.index, revision, nextRoll);
+      case "observation_next": return proceedFromObservation(state, revision, nextRoll);
+      case "scene_choose": return chooseScene(state, action.index, revision);
       case "scene_next": return continueAfterScene(state, advanceScene(state, revision), nextRoll);
       case "scene_finish": return continueAfterScene(state, finishScene(state, revision), nextRoll);
       case "scene_answer": return answerSceneQuiz(state, action.optionId, revision);

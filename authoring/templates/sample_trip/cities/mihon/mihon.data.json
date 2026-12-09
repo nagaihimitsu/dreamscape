@@ -659,6 +659,22 @@
         "activityMinutes": 45
       },
       {
+        "id": "smp_mihon_date_confession",
+        "cityId": "mihon",
+        "placeId": "mihon_clock_tower",
+        "category": "date",
+        "titleJa": "止まった針の下で",
+        "activityMinutes": 30
+      },
+      {
+        "id": "smp_mihon_date_answer",
+        "cityId": "mihon",
+        "placeId": "mihon_clock_tower",
+        "category": "date",
+        "titleJa": "三時の返事",
+        "activityMinutes": 30
+      },
+      {
         "id": "smp_mihon_finale_battle",
         "cityId": "mihon",
         "placeId": "mihon_clock_tower",

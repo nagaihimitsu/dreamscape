@@ -15,7 +15,7 @@ const axes = Object.keys(relationshipAxisLabels) as RelationshipAxis[];
 export interface RelationshipChange {
   /** The axes whose value changed, in the order of relationshipAxisLabels. */
   axes: { axis: RelationshipAxis; before: number; after: number; delta: number }[];
-  /** The reaction of a reply resolved in this step (a date's chance in percent; a scene's `# profile:` choice stores none). */
+  /** The reaction of a reply resolved in this step, with its chance in percent (a date's, or a scene's `# profile:` choice's). */
   reaction: { result: "positive" | "negative"; chancePercent: number | null } | null;
   /** The reply belongs to a date read again (reward once): its values never change. */
   replay: boolean;
@@ -24,7 +24,7 @@ export interface RelationshipChange {
 /** The parts of the game state the change is read from (a GameState has them). */
 export type RelationshipChangeState = Pick<GameState, "affection" | "trust" | "spark"> & {
   activeDate: { runId: string; replay: boolean; resolvedChoices: readonly { result: "positive" | "negative"; chance: number }[] } | null;
-  activeScene: { runId: string; chosen: readonly { result?: "positive" | "negative" }[] } | null;
+  activeScene: { runId: string; chosen: readonly { result?: "positive" | "negative"; chance?: number }[] } | null;
 };
 
 /** The change from `previous` to `next`, or null when no value changed and no reply was resolved. */
@@ -37,9 +37,9 @@ export function relationshipChange(previous: RelationshipChangeState, next: Rela
   // A scene's `# profile:` choice made in this step (its result is recorded with the choice).
   const scene = next.activeScene;
   const earlierSceneChoices = scene && previous.activeScene?.runId === scene.runId ? previous.activeScene.chosen.length : 0;
-  const sceneResult = scene && scene.chosen.length > earlierSceneChoices ? scene.chosen.at(-1)!.result : undefined;
+  const sceneChoice = scene && scene.chosen.length > earlierSceneChoices ? scene.chosen.at(-1)! : undefined;
   const reaction = dateChoice ? { result: dateChoice.result, chancePercent: dateChoice.chance }
-    : sceneResult ? { result: sceneResult, chancePercent: null } : null;
+    : sceneChoice?.result ? { result: sceneChoice.result, chancePercent: sceneChoice.chance ?? null } : null;
   if (!changed.length && !reaction) return null;
   return { axes: changed, reaction, replay: !!dateChoice && date!.replay };
 }

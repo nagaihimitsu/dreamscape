@@ -15,10 +15,13 @@ import { normalDateAvailable } from "./date-rules";
  * src/dev/condition-explain.ts).
  */
 
-/** Completed ordinary dates and up to three real recovery conversations (the count the romance stages and the confession read). */
+/**
+ * The dates the romance stages and the confession count: the scenes counted with `# on_done: count dates` (docs/17 stage 4a), and
+ * the completed ordinary dates and up to three real recovery conversations of the date catalog.
+ */
 export function completedDateCount(state: Readonly<GameState>): number {
   const ordinary = state.playedDateIds.filter((id) => dates.some((date) => date.id === id && date.kind === "normal")).length;
-  return ordinary + state.completedRecoveryCount;
+  return ordinary + state.completedRecoveryCount + (state.counts?.dates ?? 0);
 }
 
 /**
@@ -80,6 +83,7 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   couple: (state) => state.confessionStatus === "accepted",
   dateSinceRejection,
   rejected: (state) => state.confessionStatus === "rejected",
+  deferred: (state) => state.confessionStatus === "deferred",
   datesCompleted: (state, range) => inRange(completedDateCount(state), range),
   confessionReady: canConfessSuccessfully,
   normalDateAvailable: (state) => normalDateAvailable(state),

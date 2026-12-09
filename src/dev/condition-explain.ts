@@ -42,6 +42,7 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("couple" in leaf) return "交際している";
   if ("dateSinceRejection" in leaf) return "断られた後に、新しいデートか再交流を終えた（断られていなければ成り立つ）";
   if ("rejected" in leaf) return "最後の告白で断られた";
+  if ("deferred" in leaf) return "告白の返事を待っている";
   if ("datesCompleted" in leaf) return `終えたデート（再交流は3回まで）が${bounds(leaf.datesCompleted)}（今は${completedDateCount(state)}）`;
   if ("confessionReady" in leaf) return "今告白すれば受け入れられる（関係の値と終えたデートの数を読む）";
   if ("normalDateAvailable" in leaf) return "この都市で、通常デートを今始められる";

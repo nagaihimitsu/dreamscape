@@ -101,9 +101,9 @@ export const sceneOptionSchema = z.object({
   /** `# later` (「また今度」): the scene ends seen, not done. */
   later: z.literal(true).optional(),
   /**
-   * `# withhold` (告白を見送る; 2026-11-20 user decision): a choice of a confession date's own knot that does not confess.
-   * The date ends played (a memory like any date; a confession date is not played twice) but decides nothing: the
-   * confession status stays as it was. Only a confession date (kind confession) takes it (content:build).
+   * `# withhold` (告白を見送る; 2026-11-20 user decision): a choice of a confession that does not confess. The scene (or date)
+   * ends done but decides nothing: the confession status stays as it was. Only a confession takes it: a `# confession` scene
+   * (docs/17 stage 4a), or a confession date's own knot (content:build).
    */
   withhold: z.literal(true).optional(),
   /** `# clear` (docs/17 stage 2b): choosing it clears the scene's city (as `# on_done: clear`, but only on this choice). */
@@ -131,6 +131,15 @@ export type SceneDone = z.infer<typeof sceneDoneSchema>;
 /** Which main part a main scene is (a catalog points at it): a date (the guide is a knot of its landmark's scene from docs/17 stage 3b). */
 export const sceneMainSchema = z.object({ date: id }).strict();
 export type SceneMain = z.infer<typeof sceneMainSchema>;
+
+/**
+ * `# confession` / `# confession: answer` (docs/17 stage 4a): the scene decides the confession. Its outcome is fixed from the
+ * relationship and the journey's thresholds as it starts (never random) and passed to Ink as `confession_result`: a confession
+ * (`confess`) is accepted, deferred or rejected; her answer to a deferral (`answer`) is accepted or rejected. It is recorded as the
+ * scene ends (unless a `# withhold` choice was chosen); 「交際開始」 follows an acceptance.
+ */
+export const SCENE_CONFESSIONS = ["confess", "answer"] as const;
+export type SceneConfession = (typeof SCENE_CONFESSIONS)[number];
 
 const uniqueClueIds = z.array(id).refine((ids) => new Set(ids).size === ids.length, "A clue is named once");
 /**
@@ -188,6 +197,8 @@ export const sceneEntrySchema = z.object({
   reasoning: sceneReasoningSchema.optional(),
   /** `# observe: <observation>` (docs/17 stage 3a): the observation its `-> observe ->` opens. */
   observe: id.optional(),
+  /** `# confession` / `# confession: answer` (docs/17 stage 4a; SCENE_CONFESSIONS): the scene decides the confession. */
+  confession: z.enum(SCENE_CONFESSIONS).optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */
   conds: z.array(z.string()),
   /** The scene's knot and every knot it calls (helper knots), for the fingerprint. */
