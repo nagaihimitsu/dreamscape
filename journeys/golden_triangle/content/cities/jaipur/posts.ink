@@ -68,7 +68,7 @@ INCLUDE modules.ink
 === gt_post_jaipur_jal_mahal ===
 # post: heroine
 # images: gt_album_j056 gt_album_j057 gt_album_j060 gt_album_j061 gt_album_j062 gt_album_j064
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 乾くまで、両手が使えません
 
 = farhana_name
@@ -101,7 +101,7 @@ INCLUDE modules.ink
 === gt_post_jaipur_johari_bazaar ===
 # post: heroine
 # images: gt_album_j065 gt_album_j066 gt_album_j067 gt_album_j068 gt_album_j069 gt_album_j070 gt_album_j072
-# when: date gt_jaipur_date_johari_bazaar
+# when: done gt_jaipur_date_johari_bazaar
 # likes: gt_nasreen
 生まれて初めて、値切りました
 

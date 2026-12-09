@@ -109,7 +109,7 @@ White, from river water... Is that true? But when I hear that, this white looks 
     # speaker: narrator
     Small red flowers were neatly lined up in rows.
 }
-{ cond("date gt_jaipur_date_johari_bazaar"):
+{ cond("done gt_jaipur_date_johari_bazaar"):
     # speaker: heroine
     # reaction: heroine,happy,sparkle
     # voice: gt_jaipur_cloth_shop_haggle_001
@@ -126,7 +126,7 @@ Twelve hundred. I say the price only once.
 # speaker: gt_sumitra
 # voice: gt_jaipur_cloth_shop_haggle_sumitra_003
 It's like the block. Once you press, you can't press again. Press the same place twice, and it smudges.
-{ cond("date gt_jaipur_date_johari_bazaar"):
+{ cond("done gt_jaipur_date_johari_bazaar"):
     # speaker: heroine
     # reaction: heroine,teasing,question
     # voice: gt_jaipur_cloth_shop_haggle_003

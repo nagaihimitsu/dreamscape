@@ -14,24 +14,6 @@ description: A tomb that Emperor Akbar himself began and his son Jahangir finish
 background: gt_bg_agra_akbar_tomb
 :::
 
-::: date gt_agra_date_akbar_tomb
-kind: normal
-title: A Deal With a Monkey
-description: In a tomb garden with blackbuck, a monkey steals your things. In front of the grave of an emperor who could not read, you become the one who reads the guide pages aloud.
-clear_title: A Garden Ruled by Deer and Monkeys
-clear_description: In the garden of an emperor's tomb, monkeys went after your things and blackbuck kept watch. In place of the emperor who could not read, you read the guide pages out loud.
-min_romance_stage: 1
-destination: agra_akbar_tomb
-reward_only_once: true
-background: gt_bg_agra_akbar_tomb
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_akbar_tomb_memory
 title: A Deal With a Monkey
 description: A lawn with blackbuck, and a commotion with an apprentice monkey. To be read to is to be trusted.
@@ -39,10 +21,11 @@ description: A lawn with blackbuck, and a commotion with an apprentice monkey. T
 
 // 【3】
 === gt_agra_date_akbar_tomb ===
-# scene: date
+# scene
 # title: A Deal With a Monkey
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
+# on_done: count dates
 # background: gt_bg_agra_akbar_tomb
 # speaker: narrator
 # term: gt_term_akbar

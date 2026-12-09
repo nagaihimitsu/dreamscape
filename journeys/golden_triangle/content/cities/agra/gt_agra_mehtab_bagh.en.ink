@@ -16,24 +16,6 @@ description: A garden across the Yamuna river from the Taj Mahal.
 background: gt_bg_agra_mehtab_bagh
 :::
 
-::: date gt_agra_date_mehtab_bagh
-kind: normal
-title: Over the Wall Is Out
-description: In an empty lot outside the garden wall, village kids call you in for cricket because they are one short.
-clear_title: With the Taj Behind You, Bowling
-clear_description: In an empty lot with a view of the Taj Mahal, you played cricket with village kids. {heroine_name} chose to bowl, and the twelve-year-old captain firmly charged you a fee for the photo.
-min_romance_stage: 1
-destination: agra_mehtab_bagh
-reward_only_once: true
-background: gt_bg_agra_mehtab_bagh
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_mehtab_bagh_memory
 title: Over the Wall Is Out
 description: In an empty lot with the Taj behind you, the first day you were chosen first. One throw, thrown for real.
@@ -41,10 +23,11 @@ description: In an empty lot with the Taj behind you, the first day you were cho
 
 // 【3】
 === gt_agra_date_mehtab_bagh ===
-# scene: date
+# scene
 # title: Over the Wall Is Out
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
+# on_done: count dates
 # background: gt_bg_agra_mehtab_bagh
 # weather: dust
 # speaker: narrator

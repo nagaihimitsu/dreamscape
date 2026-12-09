@@ -109,7 +109,7 @@ terms: gt_term_kurta gt_term_block_print
     # speaker: narrator
     小さな赤い花が、きちんと列になっている。
 }
-{ cond("date gt_jaipur_date_johari_bazaar"):
+{ cond("done gt_jaipur_date_johari_bazaar"):
     # speaker: heroine
     # reaction: heroine,happy,sparkle
     # voice: gt_jaipur_cloth_shop_haggle_001
@@ -126,7 +126,7 @@ terms: gt_term_kurta gt_term_block_print
 # speaker: gt_sumitra
 # voice: gt_jaipur_cloth_shop_haggle_sumitra_003
 版と同じだ。一度押したら、押し直せない。同じ所に二度押すと、にじむ
-{ cond("date gt_jaipur_date_johari_bazaar"):
+{ cond("done gt_jaipur_date_johari_bazaar"):
     # speaker: heroine
     # reaction: heroine,teasing,question
     # voice: gt_jaipur_cloth_shop_haggle_003

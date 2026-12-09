@@ -12,24 +12,6 @@ description: バハイ信仰の礼拝堂として1986年完成。多様な信仰
 background: gt_bg_delhi_lotus_temple
 :::
 
-::: date gt_delhi_date_lotus_temple
-kind: normal
-title: 背中の字あて
-description: 話してはいけない礼拝堂で、彼女が背中に指で字を書いてくる。
-clear_title: 背中に書いた五文字
-clear_description: 話してはいけない礼拝堂で、{heroine_name}は背中に指で字を書いてきた。最後の五文字の正解は、まだ声では聞いていない。
-min_romance_stage: 1
-destination: delhi_lotus_temple
-reward_only_once: true
-background: gt_bg_delhi_lotus_temple
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_lotus_temple_memory
 title: 背中の字あて
 description: 白い花びらの静けさの中で、背中に書かれた五文字。点々が二つあったか、なかったか。
@@ -37,10 +19,11 @@ description: 白い花びらの静けさの中で、背中に書かれた五文�
 
 // 【3】
 === gt_delhi_date_lotus_temple ===
-# scene: date
+# scene
 # title: 背中の字あて
 # when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_delhi_lotus_temple
 # speaker: narrator
 # photo: gt_album_d064 # photo_caption: 芝生の向こうの白い蓮

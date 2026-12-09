@@ -7,18 +7,6 @@ description: 西岸の道ばたに座る、アメンヘテプ3世の2体の巨�
 background: eg_bg_luxor_memnon
 :::
 
-::: date eg_luxor_date_memnon
-kind: normal
-title: 聞こえた人のノート
-description: 道ばたに座る二体の巨像。ローマの時代、朝に声を出すと評判になった石。
-clear_title: スプーンは、わたし
-clear_description: 巨像の足には、二千年近く前の旅人の字。道の向かいのガマールのノートに、{heroine_name}は『聞こえなかった』と書き、行の終わりに一言足した。
-destination: luxor_memnon
-background: eg_bg_luxor_memnon
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory eg_luxor_date_memnon_memory
 title: 聞こえなかった、と書いた
 description: メムノンの巨像の前で、茶売りのガマールのノートに一行書いた。聞こえなかった。スプーンを鳴らしたのは、{heroine_name}だった。
@@ -41,11 +29,12 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 // 「寂しい」「旅が終わる」の一言は使わない（2章の「実は寂しかった」型を避ける）。段階3以上は、次に来たらこのページを自分が探す、と彼女から言う。
 // 反転は使わない（ガマールは「知っていた」にならない。目を閉じていたが、音がしたから片目を開けただけ）。
 === eg_luxor_date_memnon ===
-# scene: date
+# scene
 # title: 聞こえた人のノート
 # when: count luxor_stories >= 1
 # hint: ルクソールの観光を一つ終えてから
 # person: eg_gamal
+# on_done: count dates
 # background: eg_bg_luxor_memnon
 # speaker: narrator
 # term: eg_term_amenhotep_iii

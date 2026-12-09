@@ -54,7 +54,7 @@ INCLUDE modules.ink
 === gt_post_delhi_india_gate ===
 # post: heroine
 # images: gt_album_d054 gt_album_d056 gt_album_d057 gt_album_d058 gt_album_d061 gt_album_d062
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # likes: gt_kamla
 # likes: gt_roohi if met gt_roohi
 親戚が十二人、増えました
@@ -79,7 +79,7 @@ INCLUDE modules.ink
 === gt_post_delhi_chandni_chowk ===
 # post: heroine
 # images: gt_album_d044 gt_album_d047 gt_album_d048 gt_album_d049 gt_album_d051 gt_album_d052
-# when: date gt_delhi_date_chandni_chowk
+# when: done gt_delhi_date_chandni_chowk
 「もう十分」は、「バス」です
 
 = kamla_said
@@ -112,7 +112,7 @@ INCLUDE modules.ink
 === gt_post_delhi_agrasen_baoli ===
 # post: heroine
 # images: gt_album_d073 gt_album_d077 gt_album_d081
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # likes: gt_roohi if met gt_roohi
 人生初の悲鳴は、疑問形でした
 
@@ -140,7 +140,7 @@ INCLUDE modules.ink
 # post: gt_monu
 # images: gt_album_d056
 # where: delhi_india_gate
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # when: not flag gt_delhi_photo_both_in
 # when: not flag gt_delhi_india_gate_ice
 十三人目は、外国の人
@@ -184,7 +184,7 @@ INCLUDE modules.ink
 # post: gt_kunal
 # images: gt_album_d080 gt_album_d078
 # where: delhi_agrasen_baoli
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 新作。本物の悲鳴が二本
 
 = heroine
@@ -206,7 +206,7 @@ INCLUDE modules.ink
 # post: gt_monu
 # images: gt_sns_monu_village
 # where: ハリヤーナーの村
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 ダーディー、村で上映会
 
 = heroine
@@ -220,7 +220,7 @@ INCLUDE modules.ink
 === gt_post_delhi_kunal_location ===
 # post: gt_kunal
 # images: gt_sns_kunal_location
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # when: city delhi
 # likes: gt_roohi if met gt_roohi
 次の現場、下見中
@@ -320,7 +320,7 @@ INCLUDE modules.ink
 # post: gt_suresh
 # images: gt_sns_suresh_desk
 # when: done gt_delhi_main_humayun_tomb_battle
-# likes: gt_meena if date gt_delhi_date_lodhi_garden
+# likes: gt_meena if done gt_delhi_date_lodhi_garden
 本日、特記事項なし
 
 = mehr
@@ -333,7 +333,7 @@ INCLUDE modules.ink
 # post: gt_meena
 # images: gt_sns_meena_book
 # when: done gt_delhi_main_humayun_tomb_battle
-# when: date gt_delhi_date_lodhi_garden
+# when: done gt_delhi_date_lodhi_garden
 押し花、二本目になりました
 
 = heroine
@@ -370,7 +370,7 @@ INCLUDE modules.ink
 # post: gt_harbans
 # images: gt_sns_harbans_roti
 # where: delhi_bangla_sahib
-# when: date gt_delhi_date_bangla_sahib
+# when: done gt_delhi_date_bangla_sahib
 夕方の分は、全部まん丸。つまらん
 
 = heroine
@@ -465,7 +465,7 @@ INCLUDE modules.ink
 # post: gt_monu
 # images: gt_sns_monu_bridal_cloth
 # where: 村の布屋
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # when: couple
 ダーディーが、婚礼の布を選び始めた
 

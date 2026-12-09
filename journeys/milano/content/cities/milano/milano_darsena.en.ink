@@ -238,21 +238,6 @@ Then I'll write in to the show. Without my name.
 }
 -> END
 
-::: date milano_confession_01
-kind: confession
-title: Halfway Across, She Turns to You
-description: A night in the Navigli. Before crossing the bridge, you put into words the relationship you want to keep after the trip.
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_night_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory milano_confession_promise
 title: Halfway Across
 description: Halfway across a bridge in the Navigli, she turned to you. Before you reached the other side, you put your feelings into words.
@@ -265,8 +250,13 @@ description: Halfway across a bridge in the Navigli, she turned to you. Before y
 // 「待って」の後は、ガッレリアの「今日は返事をしない日」の次の日以降に、彼女から返事をする（下の milano_answer_01）。
 // どの選択肢でも思い出 milano_confession_promise（橋の途中で告白したこと）を残す。マウリツィオ教会のデートを遊んでいれば、待ち合わせの話を一言足す。
 === milano_confession_01 ===
-# scene: date
+# scene
 # title: Halfway Across, She Turns to You
+# confession
+# when: count milano_stories >= 1
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: milano_night_landmark
 # speaker: narrator
 Even before you stepped onto the bridge, you had opened your mouth a few times, then closed it again.
@@ -274,7 +264,7 @@ Even before you stepped onto the bridge, you had opened your mouth a few times, 
 Halfway up the bridge over the Navigli, she stopped first. She wasn't looking at the canal. She was looking at you.
 # speaker: heroine
 You were about to say something, right? I want to hear it before we get across.
-{ cond("date milano_maurizio_date_sound"):
+{ cond("done milano_maurizio_date_sound"):
     # speaker: heroine
     I thought so at San Maurizio too, when we looked around on our own and met up again. I really like meeting up with you.
 }
@@ -325,22 +315,6 @@ You were about to say something, right? I want to hear it before we get across.
 }
 -> END
 
-::: date milano_answer_01
-kind: answer
-title: The Day for an Answer
-description: After the night you decided not to answer. At the Darsena by day, she begins by talking about a street name.
-min_romance_stage: 2
-min_affection: 0
-when: date milano_reassurance_01
-when: time day
-reward_only_once: true
-background: milano_darsena_finale
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory milano_answer_memory
 title: A Rope Pulled from the Shore
 description: In front of a street sign at the Darsena, she gave you her answer in her own words.
@@ -359,8 +333,14 @@ description: In front of a street sign at the Darsena, she gave you her answer i
 // （Treccani「alzaia」）。市内の区間は、昔は舟を綱で上流へ引いた二本の引き道に沿う（italia.it「Naviglio Grande」ドイツ語版）。どちらも2026-11-13に確認。
 // 港・大理石・洗い場はフィナーレのクイズの答えなので、ここでは言わない。フィナーレの後なら、ラジオの十秒を一言。
 === milano_answer_01 ===
-# scene: date
+# scene
 # title: The Day for an Answer
+# confession: answer
+# when: done milano_reassurance_01
+# when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: milano_darsena_finale
 # speaker: narrator
 At midday, the sky was in the water of the Darsena. A few people sat here and there on the steps by the water.

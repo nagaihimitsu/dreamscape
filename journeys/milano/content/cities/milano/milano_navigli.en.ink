@@ -10,23 +10,6 @@ description: From a bridge over the canal, watch the moving lights and the life 
 background: milano_night_landmark
 :::
 
-::: date milano_night_01
-kind: normal
-title: Walking Off the Beat
-description: At night in the Navigli, your walking speeds don't match. She tells you why.
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_night_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-destination: milano_naviglio_night
-:::
-
 ::: memory sound_memory_night_01
 title: Walking Off the Beat
 description: You stopped before the bridge and chose a pace of your own.
@@ -35,8 +18,10 @@ description: You stopped before the bridge and chose a pace of your own.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_night_01 ===
-# scene: date
+# scene
 # title: Walking Off the Beat
+# when: count milano_stories >= 1
+# on_done: count dates
 # background: milano_night_landmark
 # speaker: narrator
 Night in the Navigli. Voices from the other bank came across the water. Only the footsteps beside you were sometimes half a beat late.
@@ -148,23 +133,6 @@ description: Walk along the canal and stop by a small lane where old washing pla
 background: milano_navigli_date
 :::
 
-::: date milano_navigli_date_01
-kind: normal
-destination: milano_navigli
-title: Just One Glove
-description: On Vicolo dei Lavandai, you don't agree on how to wait for someone's lost glove.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_castello_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_navigli_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_navigli_date_01
 title: Just One Glove
 description: By the stone washing place, you waited for the owner to come back.
@@ -173,8 +141,10 @@ description: By the stone washing place, you waited for the owner to come back.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_navigli_date_01 ===
-# scene: date
+# scene
 # title: Just One Glove
+# when: done milano_castello_01
+# on_done: count dates
 # background: milano_navigli_date
 # speaker: narrator
 Near the stone washing place in Vicolo dei Lavandai, a child's red glove lay on the ground. She picked it up and stopped, still crouching.

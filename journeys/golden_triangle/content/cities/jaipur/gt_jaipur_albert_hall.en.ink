@@ -11,24 +11,6 @@ description: A museum in Ram Niwas Garden.
 background: gt_bg_jaipur_albert_hall
 :::
 
-::: date gt_jaipur_date_albert_hall
-kind: normal
-title: Pigeons Over Mummies
-description: A square full of pigeons, and a mummy in the museum. You meet a girl left behind on a school trip.
-clear_title: Ek, Do, Teen
-clear_description: In a square full of pigeons, you met a girl separated from her school trip, and counted to three together before entering the mummy room. The eight-year-old who could say she was scared ran off to show off to her teacher, "I saw it!"
-min_romance_stage: 1
-destination: jaipur_albert_hall
-reward_only_once: true
-background: gt_bg_jaipur_albert_hall
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_albert_hall_memory
 title: Pigeons Over Mummies
 description: The stairs where you went to meet Tutu, and the girl who could say she was scared. The pigeons filling the square.
@@ -36,10 +18,11 @@ description: The stairs where you went to meet Tutu, and the girl who could say 
 
 // 【3】
 === gt_jaipur_date_albert_hall ===
-# scene: date
+# scene
 # title: Pigeons Over Mummies
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
+# on_done: count dates
 # background: gt_bg_jaipur_albert_hall
 # speaker: narrator
 # photo: gt_album_j040 # photo_caption: A Square Rippling Gray
@@ -54,7 +37,7 @@ At the edge of the square, a man was selling grain in small bags.
 # speaker: narrator
 # se: pigeons_takeoff
 Each time a buyer threw some, the gray wave moved with a loud whoosh.
-{ cond("date gt_delhi_date_agrasen_baoli"):
+{ cond("done gt_delhi_date_agrasen_baoli"):
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     # recall: gt_album_d078

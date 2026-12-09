@@ -367,21 +367,6 @@ The bull on the floor is Turin's crest. Another city's bull, right in the middle
     If we'd shaken hands with her, we'd have a great souvenir.
     -> END
 
-::: date milano_invitation_01
-kind: special
-title: Leading the Way, One Way Only
-description: In the Galleria, she turns the corner first.
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_invitation_01
 title: Leading the Way, One Way Only
 description: She chose to lead the way, the opposite of usual.
@@ -390,8 +375,12 @@ description: She chose to lead the way, the opposite of usual.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_invitation_01 ===
-# scene: date
+# scene
 # title: Leading the Way, One Way Only
+# when: count milano_stories >= 1
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 In the middle of the Galleria, she stepped in front of you. She reached out, and stopped just before touching your sleeve.
@@ -454,22 +443,6 @@ She didn't choose a shop. She chose a spot between the pillars, where you first 
 I wanted to be the one waiting here today.
 -> END
 
-::: date milano_reassurance_01
-kind: reassurance
-title: A Day Without an Answer
-description: After she asks to wait, the two of you decide what you need to talk normally in the Galleria.
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-when: time night
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_reassurance_01
 title: A Day Without an Answer
 description: You chose time together without rushing an answer.
@@ -480,8 +453,13 @@ description: You chose time together without rushing an answer.
 // ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_reassurance_01 ===
-# scene: date
+# scene
 # title: A Day Without an Answer
+# when: count milano_stories >= 1
+# when: time night
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 The crowd in the Galleria opened up, and a space two pillars wide appeared in front of you two. She stopped in the middle of it.
@@ -549,24 +527,6 @@ description: Look back on your trip, walking down the street under the roof.
 background: milano_city_date_landmark
 :::
 
-::: date milano_city_date_01
-kind: normal
-title: Booking the Way Back
-description: At the crossing in the middle of the Galleria, the two of you look for a reason to meet after the trip.
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: city milano
-allow_after_ending: true
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-destination: milano_galleria_revisit
-:::
-
 ::: memory sound_memory_city_date_01
 title: Booking the Way Back
 description: You made the way back a little longer.
@@ -575,8 +535,11 @@ description: You made the way back a little longer.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_city_date_01 ===
-# scene: date
+# scene
 # title: Booking the Way Back
+# when: count milano_stories >= 1
+# when: city milano
+# on_done: count dates
 # background: milano_city_date_landmark
 # speaker: narrator
 The Galleria links two squares. In the middle of it, she didn't turn right or left. She turned back the way you came.
@@ -680,23 +643,6 @@ She looked at the two of you in the shop glass, then started walking.
 This time she really turned toward home. The two in the glass turned at almost the same time.
 -> END
 
-::: date milano_rain_pause_01
-kind: special
-title: Sheltered Together by the Rain
-description: At the Galleria entrance, how will you spend the short time before the umbrella opens?
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: done milano_galleria_01
-until: done milano_last_supper_01
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_rain_pause_01
 title: Sheltered Together by the Rain
 description: You waited for the rain at the edge of the roof.
@@ -705,8 +651,13 @@ description: You waited for the rain at the edge of the roof.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_rain_pause_01 ===
-# scene: date
+# scene
 # title: Sheltered Together by the Rain
+# when: count milano_stories >= 1
+# when: done milano_galleria_01
+# when: not couple
+# until: done milano_last_supper_01
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 At the end of the Galleria, rain was falling only outside the glass roof. She took out her umbrella, but just before opening it, she held the handle again.
@@ -766,29 +717,18 @@ On the handle of the closed umbrella, the shadows of your fingers touched.
 People who stopped and people who walked on went their own ways. When she opened her umbrella, the rain was still light.
 -> END
 
-::: date milano_recovery_01
-kind: special
-title: Taking Turns to Speak
-description: Away from the crowds in the Galleria, each of you says just one wish for today.
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: rejected
-when: date_since_rejection
-reward_only_once: false
-background: milano_city_date_landmark
-repeatable: true
-recovery: true
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_recovery_01 ===
-# scene: date
+# scene
 # title: Taking Turns to Speak
+# when: count milano_stories >= 1
+# when: rejected
+# when: date_since_rejection
+# when: not couple
+# repeat: always
+# on_done: count dates
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 At the edge of the Galleria, she stepped out of the flow of people. In a shop window, you two stood with a small gap between you.

@@ -19,7 +19,7 @@ INCLUDE modules.ink
 # scene
 # at: hotel jaipur_hotel_hub
 # priority: -1
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 # when: time night
 # background: gt_bg_jaipur_hotel_courtyard_night
 # tint: off
@@ -176,7 +176,7 @@ INCLUDE modules.ink
 # scene
 # at: hotel jaipur_hotel_hub
 # priority: +1
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 # background: gt_bg_jaipur_hotel_hub
 # bgm: morning
 # speaker: narrator
@@ -408,7 +408,7 @@ On the front of the envelope, she wrote her name and yours side by side. Then sh
     # voice: gt_jaipur_finale_before_envelope_007
     I'll put on the bangles right before we leave. Nasreen said they break easily. Tonight, they'll jingle.
 }
-{ cond("date gt_jaipur_date_jal_mahal"):
+{ cond("done gt_jaipur_date_jal_mahal"):
     # speaker: heroine
     # voice: gt_jaipur_finale_before_envelope_008
     The mehndi is still there, too. I'm glad the wedding is when the color is darkest.
@@ -486,7 +486,7 @@ Kamla tucked the envelope into the front of her sari and went back toward the da
 # scene
 # at: scene gt_jaipur_epilogue
 # priority: -1
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # sources: none
 # background: gt_bg_jaipur_hawa_mahal_night
 # tint: off

@@ -368,21 +368,6 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     あれで握手してたら、立派なお土産ができてたね
     -> END
 
-::: date milano_invitation_01
-kind: special
-title: 片道だけの先導
-description: ガッレリアで、彼女が先に曲がる。
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_invitation_01
 title: 片道だけの先導
 description: いつもと逆の先導役を選んだ。
@@ -391,8 +376,12 @@ description: いつもと逆の先導役を選んだ。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_invitation_01 ===
-# scene: date
+# scene
 # title: 片道だけの先導
+# when: count milano_stories >= 1
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの中央で、彼女がこちらの前に回った。手を伸ばし、袖に触れる直前で止める。
@@ -455,22 +444,6 @@ description: いつもと逆の先導役を選んだ。
 ここで、今日はわたしが待ってたかったの
 -> END
 
-::: date milano_reassurance_01
-kind: reassurance
-title: 今日は返事をしない日
-description: 保留のあと、ガッレリアで普段の話をするには何が要るかを二人で決める。
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-when: time night
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_reassurance_01
 title: 今日は返事をしない日
 description: 返事を急がずに過ごす時間を選んだ。
@@ -481,8 +454,13 @@ description: 返事を急がずに過ごす時間を選んだ。
 // ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_reassurance_01 ===
-# scene: date
+# scene
 # title: 今日は返事をしない日
+# when: count milano_stories >= 1
+# when: time night
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。
@@ -550,24 +528,6 @@ description: 屋根の下の通りで旅の出来事を振り返る。
 background: milano_city_date_landmark
 :::
 
-::: date milano_city_date_01
-kind: normal
-title: 帰り道の予約
-description: ガッレリアの合流点で、旅のあとに会う理由を二人で探す。
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: city milano
-allow_after_ending: true
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-destination: milano_galleria_revisit
-:::
-
 ::: memory sound_memory_city_date_01
 title: 帰り道の予約
 description: 帰り道を少し延ばした。
@@ -576,8 +536,11 @@ description: 帰り道を少し延ばした。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_city_date_01 ===
-# scene: date
+# scene
 # title: 帰り道の予約
+# when: count milano_stories >= 1
+# when: city milano
+# on_done: count dates
 # background: milano_city_date_landmark
 # speaker: narrator
 二つの広場を結ぶガッレリア。その真ん中で、彼女は右でも左でもなく、来た方を向いた。
@@ -681,23 +644,6 @@ description: 帰り道を少し延ばした。
 今度こそ帰る方を向いた。ガラスの二人も、ほとんど同時に向きを変えた。
 -> END
 
-::: date milano_rain_pause_01
-kind: special
-title: 雨が決めた相席
-description: ガッレリアの入口で、傘を開くまでのわずかな時間をどう使うか。
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: done milano_galleria_01
-until: done milano_last_supper_01
-reward_only_once: true
-background: milano_city_date_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory sound_memory_rain_pause_01
 title: 雨が決めた相席
 description: 屋根の端で雨を待った。
@@ -706,8 +652,13 @@ description: 屋根の端で雨を待った。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_rain_pause_01 ===
-# scene: date
+# scene
 # title: 雨が決めた相席
+# when: count milano_stories >= 1
+# when: done milano_galleria_01
+# when: not couple
+# until: done milano_last_supper_01
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端まで来ると、ガラス屋根の外だけ雨が降っていた。傘を出した彼女は、開く寸前で柄を握り直した。
@@ -767,29 +718,18 @@ description: 屋根の端で雨を待った。
 立ち止まる人と追い越す人が分かれていく。彼女が傘を開いたとき、雨はまだ小降りだった。
 -> END
 
-::: date milano_recovery_01
-kind: special
-title: 一言ずつ先に言う
-description: ガッレリアの人波を離れ、今日の希望を一つだけ口にする。
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-when: rejected
-when: date_since_rejection
-reward_only_once: false
-background: milano_city_date_landmark
-repeatable: true
-recovery: true
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_recovery_01 ===
-# scene: date
+# scene
 # title: 一言ずつ先に言う
+# when: count milano_stories >= 1
+# when: rejected
+# when: date_since_rejection
+# when: not couple
+# repeat: always
+# on_done: count dates
+# sources: none
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。

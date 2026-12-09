@@ -11,24 +11,6 @@ description: ラームニワース庭園内の博物館。
 background: gt_bg_jaipur_albert_hall
 :::
 
-::: date gt_jaipur_date_albert_hall
-kind: normal
-title: ミイラより鳩
-description: 鳩だらけの広場と、博物館のミイラ。遠足で一人取り残された女の子に出会う。
-clear_title: エーク、ドー、ティーン
-clear_description: 鳩だらけの広場で遠足からはぐれた女の子と、三つ数えてミイラの展示室へ入った。怖いと言えた八歳は、先生に「見た！」と自慢しに走っていった。
-min_romance_stage: 1
-destination: jaipur_albert_hall
-reward_only_once: true
-background: gt_bg_jaipur_albert_hall
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_albert_hall_memory
 title: ミイラより鳩
 description: トゥトゥに会いに行った階段と、怖いと言えた女の子。広場を埋める鳩。
@@ -36,10 +18,11 @@ description: トゥトゥに会いに行った階段と、怖いと言えた女�
 
 // 【3】
 === gt_jaipur_date_albert_hall ===
-# scene: date
+# scene
 # title: ミイラより鳩
 # when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_jaipur_albert_hall
 # speaker: narrator
 # photo: gt_album_j040 # photo_caption: 灰色に揺れる広場
@@ -54,7 +37,7 @@ description: トゥトゥに会いに行った階段と、怖いと言えた女�
 # speaker: narrator
 # se: pigeons_takeoff
 買った人が撒くたびに、灰色の波が、ざあっと音を立てて動く。
-{ cond("date gt_delhi_date_agrasen_baoli"):
+{ cond("done gt_delhi_date_agrasen_baoli"):
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     # recall: gt_album_d078

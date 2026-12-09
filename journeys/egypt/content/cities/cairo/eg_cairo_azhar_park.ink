@@ -27,29 +27,18 @@ description: 何百年もがれきを捨てた丘を公園にし、2005年に開
 background: eg_bg_cairo_azhar_park
 :::
 
-::: date eg_cairo_date_azhar_park
-kind: normal
-title: がれきに一本
-description: 何百年もがれきを捨ててきた丘の公園。花壇で、腰を痛めた庭師が、苗木を一本植えあぐねている。
-destination: cairo_azhar_park
-background: eg_bg_cairo_azhar_park
-choice_count: 2
-effect_count: 2
-clear_title: がれきの上の一本
-clear_description: 庭師の代わりに、{heroine_name}がシャベルを持った。掘るたびにがれきが出る丘に、二人で苗木を一本植えた。
-:::
-
 ::: memory eg_cairo_date_azhar_park_memory
 title: がれきに一本
 description: 何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から器のかけらが一つ出て、その穴に苗木を一本植えた。
 :::
 
 === eg_cairo_date_azhar_park ===
-# scene: date
+# scene
 # title: がれきに一本
 # when: count cairo_stories >= 1
 # hint: 昼、カイロの観光を一つ終えてから
 # person: eg_cairo_azhar_gardener
+# on_done: count dates
 # background: eg_bg_cairo_azhar_park
 # speaker: narrator
 # term: eg_term_minaret

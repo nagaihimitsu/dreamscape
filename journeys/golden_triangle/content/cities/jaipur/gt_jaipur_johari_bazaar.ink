@@ -11,24 +11,6 @@ description: 宝飾品や工芸品を扱う市場。
 background: gt_bg_jaipur_johari_bazaar
 :::
 
-::: date gt_jaipur_date_johari_bazaar
-kind: normal
-title: 欲しいものは、欲しいと
-description: 宝石街の端の腕輪屋で、初めての値切り。デリーの赤い城で買えなかった腕輪の続き。
-clear_title: 自分で欲しいと言った音
-clear_description: 宝石街の端の腕輪屋で、{heroine_name}は初めて値切り、欲しいものを欲しいと言った。歩くたびに、手首で小さな音がする。
-min_romance_stage: 1
-destination: jaipur_johari_bazaar
-reward_only_once: true
-background: gt_bg_jaipur_johari_bazaar
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_johari_bazaar_memory
 title: 欲しいものは、欲しいと
 description: 自分で選んで、欲しいと言って買った腕輪の、からんという音。
@@ -36,12 +18,13 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
 
 // 【3】
 === gt_jaipur_date_johari_bazaar ===
-# scene: date
+# scene
 # title: 欲しいものは、欲しいと
 # when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # on_done: money -500
 # on_done: item gt_jaipur_lac_bangles
+# on_done: count dates
 # background: gt_bg_jaipur_johari_bazaar
 # speaker: narrator
 # term: gt_term_kundan

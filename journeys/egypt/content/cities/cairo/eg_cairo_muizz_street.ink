@@ -23,30 +23,19 @@ description: ファーティマ朝のカイロを南北に貫いた古い大通�
 background: eg_bg_cairo_muizz_street
 :::
 
-::: date eg_cairo_date_muizz_street
-kind: normal
-title: 通りがかりの運び手
-description: 灯りに照らされた夜のムイッズ通り。誓いから建った病院の前を通って、南のズワイラ門まで歩く。
-destination: cairo_muizz_street
-background: eg_bg_cairo_muizz_street
-choice_count: 2
-effect_count: 2
-clear_title: 布の前と後ろ
-clear_description: 布の店のハナーンに頼まれて、長い布の両端を持ち、夜の通りを南の門まで運んだ。前を持ったのは{heroine_name}だった。
-:::
-
 ::: memory eg_cairo_date_muizz_street_memory
 title: 通りがかりの運び手
 description: 夜のムイッズ通りを、長い布の両端を持って南の門まで歩いた。誓いで建った病院の前で、自分たちも通りがかりで働かされていると気づいた。
 :::
 
 === eg_cairo_date_muizz_street ===
-# scene: date
+# scene
 # title: 通りがかりの運び手
 # when: count cairo_stories >= 1
 # when: time night
 # hint: カイロの観光を一つ終えて、夜に
 # person: eg_hanan
+# on_done: count dates
 # background: eg_bg_cairo_muizz_street
 { cond("stage >= 3"):
     # speaker: heroine

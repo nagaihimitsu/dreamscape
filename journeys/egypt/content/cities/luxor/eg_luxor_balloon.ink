@@ -7,18 +7,6 @@ description: 西岸の発着場から、日の出のころ熱気球が飛び立�
 background: eg_bg_luxor_balloon
 :::
 
-::: date eg_luxor_date_balloon
-kind: normal
-title: 死者の岸の上の朝
-description: まだ暗いうちに西岸へ渡り、夜明けの気球に乗る。操縦士は、確認を声に出して数える人。
-clear_title: 五、全員、無事
-clear_description: 死者の岸の上から、東に日が生まれるのを見た。下に見えた神殿も谷も、指でつまめそうなほど小さかった。
-destination: luxor_balloon
-background: eg_bg_luxor_balloon
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory eg_luxor_date_balloon_memory
 title: 死者の岸の上の朝
 description: まだ暗い原っぱで鳴った火と、数える声。西の岸の上から、東に日が生まれた。
@@ -31,10 +19,12 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 // 怖がらせる場面にしない。小話：西は死者の岸、東は生きる人の岸。日は東から生まれる（A6-1）。
 // 終わりは「宿に戻って、もう一度眠った」。
 === eg_luxor_date_balloon ===
-# scene: date
+# scene
+# title: 死者の岸の上の朝
 # when: count luxor_stories >= 1
 # when: time night
 # hint: ルクソールの観光を一つ終えた日の夜に
+# on_done: count dates
 # background: eg_bg_luxor_hotel
 # speaker: narrator
 宿の受付で、夜明けの気球を頼んだ。迎えの車は、まだ暗いうちに来るという。

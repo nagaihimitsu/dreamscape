@@ -238,21 +238,6 @@ wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事に
 }
 -> END
 
-::: date milano_confession_01
-kind: confession
-title: 橋の途中で、こちらを向く
-description: ナヴィリオの夜。橋を渡る前に、旅のあとも続けたい関係を言葉にする。
-min_romance_stage: 2
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_night_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory milano_confession_promise
 title: 橋の途中で
 description: ナヴィリオの橋の途中で、こちらを向いた。渡り切る前に、気持ちを言葉にした。
@@ -265,8 +250,13 @@ description: ナヴィリオの橋の途中で、こちらを向いた。渡り�
 // 「待って」の後は、ガッレリアの「今日は返事をしない日」の次の日以降に、彼女から返事をする（下の milano_answer_01）。
 // どの選択肢でも思い出 milano_confession_promise（橋の途中で告白したこと）を残す。マウリツィオ教会のデートを遊んでいれば、待ち合わせの話を一言足す。
 === milano_confession_01 ===
-# scene: date
+# scene
 # title: 橋の途中で、こちらを向く
+# confession
+# when: count milano_stories >= 1
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: milano_night_landmark
 # speaker: narrator
 橋に上がる前から、こちらは何度か口を開きかけては、閉じていた。
@@ -274,7 +264,7 @@ description: ナヴィリオの橋の途中で、こちらを向いた。渡り�
 ナヴィリオの橋に半分ほど上がったところで、彼女の方から立ち止まった。運河を見ないで、こちらを向いている。
 # speaker: heroine
 何か言いかけたよね。渡り切る前に聞きたい
-{ cond("date milano_maurizio_date_sound"):
+{ cond("done milano_maurizio_date_sound"):
     # speaker: heroine
     サン・マウリツィオで、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです
 }
@@ -325,22 +315,6 @@ description: ナヴィリオの橋の途中で、こちらを向いた。渡り�
 }
 -> END
 
-::: date milano_answer_01
-kind: answer
-title: 今日は返事をする日
-description: 返事をしないと決めた夜のあと。昼のダルセナで、彼女は通りの名前の話から始める。
-min_romance_stage: 2
-min_affection: 0
-when: date milano_reassurance_01
-when: time day
-reward_only_once: true
-background: milano_darsena_finale
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory milano_answer_memory
 title: 岸から引く綱
 description: ダルセナの通りの標識の前で、彼女が自分の言葉で返事をくれた。
@@ -359,8 +333,14 @@ description: ダルセナの通りの標識の前で、彼女が自分の言葉�
 // （Treccani「alzaia」）。市内の区間は、昔は舟を綱で上流へ引いた二本の引き道に沿う（italia.it「Naviglio Grande」ドイツ語版）。どちらも2026-11-13に確認。
 // 港・大理石・洗い場はフィナーレのクイズの答えなので、ここでは言わない。フィナーレの後なら、ラジオの十秒を一言。
 === milano_answer_01 ===
-# scene: date
+# scene
 # title: 今日は返事をする日
+# confession: answer
+# when: done milano_reassurance_01
+# when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: milano_darsena_finale
 # speaker: narrator
 昼のダルセナは、水に空が映っていた。岸の段には、人がまばらに座っている。

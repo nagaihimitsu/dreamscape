@@ -7,18 +7,6 @@ description: 夜のギザで、ピラミッドとスフィンクスを光で照�
 background: eg_bg_cairo_sound_and_light
 :::
 
-::: date eg_cairo_date_sound_and_light
-kind: normal
-title: スフィンクスの答え
-description: 夜の台地のふもとで、光がスフィンクスの顔を照らす。このショーの語り手は、スフィンクスだという。
-clear_title: 鼻をさがす光
-clear_description: ショーのスフィンクスは、隣の席のサルマの質問に答えなかった。代わりに答えたのは、座席の後ろの{heroine_name}だった。
-destination: cairo_sound_and_light
-background: eg_bg_cairo_sound_and_light
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory eg_cairo_date_sound_and_light_memory
 title: スフィンクスの答え
 description: 夜の台地のショーで、隣の席のサルマがスフィンクスに質問をした。鼻はどこ？　答えたのは、座席の後ろの{heroine_name}だった。
@@ -41,11 +29,12 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 // 段階4で、まだフィナーレの前なら、告白のデートの前触れの一言（設計 5章）。
 // 反転は使わない（祖父は「知っていた」にならない。寝ていただけ）。
 === eg_cairo_date_sound_and_light ===
-# scene: date
+# scene
 # title: スフィンクスの答え
 # when: time night
 # when: done eg_cairo_main_great_sphinx_battle
 # person: eg_salma
+# on_done: count dates
 # background: eg_bg_cairo_sound_and_light
 # tint: off
 # speaker: narrator
@@ -276,7 +265,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
         ……うん。手のひらに書いてくるくらい、聞いてほしかったんだもん。見てられなかった
     }
 -
-{ romance_stage >= 4 and not cond("date eg_cairo_date_confession"):
+{ romance_stage >= 4 and not cond("done eg_cairo_date_confession"):
     # speaker: heroine
     # emotion: shy
     ……答えるのって、案外どきどきするね。今度、わたしが何か言うときは、ちゃんと最後まで聞いてね

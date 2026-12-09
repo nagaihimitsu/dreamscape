@@ -310,9 +310,9 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
   if (card.kind === "tour")
     return { testId: "travel-tour", name: t("ツアー"), available: true, top: game.tour?.status === "booked" ? t("予約済み") : null, bottom: null, kinds, swipeable,
       photo: photos.tour ? <CardPhoto asset={photos.tour} /> : <PlainTile><Icon name="ticket" /></PlainTile> };
-  // A date not open yet (2026-11-13, # hint:): a grey silhouette with a lock, its name the writer's hint (nothing else).
+  // A scene not open yet (2026-11-13, # hint:): a grey silhouette with a lock, its name the writer's hint (nothing else).
   if (card.kind === "locked")
-    return { testId: `travel-locked-${card.dateId}`, name: card.hintJa, available: false, top: null, bottom: null, kinds, swipeable,
+    return { testId: `travel-locked-${card.sceneId}`, name: card.hintJa, available: false, top: null, bottom: null, kinds, swipeable,
       photo: <span className="photo-card-plain photo-card-silhouette"><Icon name="lock" /></span> };
   const { entry } = card;
   const placeId = entry.place.id;

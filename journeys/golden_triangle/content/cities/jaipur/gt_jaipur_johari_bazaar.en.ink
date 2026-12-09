@@ -11,24 +11,6 @@ description: A market of jewelry and crafts.
 background: gt_bg_jaipur_johari_bazaar
 :::
 
-::: date gt_jaipur_date_johari_bazaar
-kind: normal
-title: Say What You Want
-description: At a bangle shop at the edge of the jewelry street, her first time bargaining. A sequel to the bangles she could not buy at the Red Fort in Delhi.
-clear_title: The Sound of Wanting It
-clear_description: At a bangle shop at the edge of the jewelry street, {heroine_name} bargained for the first time and said she wanted what she wanted. With every step, her wrist makes a small sound.
-min_romance_stage: 1
-destination: jaipur_johari_bazaar
-reward_only_once: true
-background: gt_bg_jaipur_johari_bazaar
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_johari_bazaar_memory
 title: Say What You Want
 description: The clink of a bangle she chose herself, asked for, and bought.
@@ -36,12 +18,13 @@ description: The clink of a bangle she chose herself, asked for, and bought.
 
 // 【3】
 === gt_jaipur_date_johari_bazaar ===
-# scene: date
+# scene
 # title: Say What You Want
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -500
 # on_done: item gt_jaipur_lac_bangles
+# on_done: count dates
 # background: gt_bg_jaipur_johari_bazaar
 # speaker: narrator
 # term: gt_term_kundan

@@ -291,23 +291,6 @@ description: Look up at the cathedral's spires and walk around the square.
 background: milano_walk_landmark
 :::
 
-::: date milano_walk_01
-kind: normal
-title: A Photo to Find Me In
-description: In Piazza del Duomo, she steps into the corner of a tourist photo on her own.
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_walk_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-destination: milano_duomo_square_walk
-:::
-
 ::: memory sound_memory_walk_01
 title: A Photo to Find Me In
 description: She crossed the square and stepped into the photo on her own.
@@ -316,8 +299,10 @@ description: She crossed the square and stepped into the photo on her own.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_walk_01 ===
-# scene: date
+# scene
 # title: A Photo to Find Me In
+# when: count milano_stories >= 1
+# on_done: count dates
 # background: milano_walk_landmark
 # speaker: narrator
 In Piazza del Duomo, she held out her camera. She didn't plan to pose. It seemed she wanted to mix into the crowd in the square.

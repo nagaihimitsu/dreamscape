@@ -290,23 +290,6 @@ description: ハイエツの『接吻』の前で、違う細部に目を留め�
 background: milano_brera_date
 :::
 
-::: date milano_brera_date_01
-kind: normal
-destination: milano_brera
-title: 振り返る前のひとこと
-description: ブレラの《接吻》を前に、彼女は別れる側の台詞を自分で選ぶ。
-min_romance_stage: 1
-min_affection: 0
-when: done milano_last_supper_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_brera_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_brera_date_01
 title: 振り返る前のひとこと
 description: 絵の前で別れの挨拶を考えた。
@@ -315,8 +298,10 @@ description: 絵の前で別れの挨拶を考えた。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_brera_date_01 ===
-# scene: date
+# scene
 # title: 振り返る前のひとこと
+# when: done milano_last_supper_01
+# on_done: count dates
 # background: milano_brera_date
 # speaker: narrator
 ブレラの《接吻》の前。彼女は抱き合う二人を見て、片手を自分の背中へ回した。

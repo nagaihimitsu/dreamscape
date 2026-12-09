@@ -11,29 +11,18 @@ INCLUDE modules.ink
 // （告白の記録は前のまま）、このデートは遊んだことになるので、ジャイプールではもう告白できない。告白した選択肢は gt_jaipur_confessed を立てる
 // （「待って」の後の彼女の返事が読む）。前の町で告白したかは、アーグラの告白で立つ gt_agra_confessed で読む（告白しない選択肢では立たない）。
 
-::: date gt_jaipur_date_confession
-kind: confession
-title: What I Want to Say on the Roof
-description: At night on the roof of the hotel in Jaipur. She doesn't miss the look of someone about to say something. "You first. Tell me."
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】
 === gt_jaipur_date_confession ===
-# scene: date
+# scene
 # title: What I Want to Say on the Roof
+# confession
 # when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
 # when: not condition gt_jaipur_her_turn
+# when: stage >= 2
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -264,7 +253,7 @@ The shop lights on the street below went out, one by one. In which city was it t
 {
 - confession_result == "accepted":
     {
-    - cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+    - cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_jaipur_confession_lead_001
@@ -303,7 +292,7 @@ The shop lights on the street below went out, one by one. In which city was it t
         # reaction: heroine,shy,blush
         # voice: gt_jaipur_confession_lead_008
         I promised to say it with my voice, not on your back. ...There, I said it. So next, it's your turn.
-    - cond("date gt_delhi_date_lotus_temple"):
+    - cond("done gt_delhi_date_lotus_temple"):
         // ほかの答えの人：あの場面では読めなかった字を、ここで初めて明かす（2026-11-16）。
         # speaker: heroine
         # recall: gt_album_d069
@@ -329,7 +318,7 @@ The shop lights on the street below went out, one by one. In which city was it t
         Tonight too, it was you who had asked her up to the roof. She probably knew.
         # speaker: narrator
         Looking toward the sound of the band, she waited for you to speak.
-        { cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+        { cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
             # speaker: narrator
             She had once said the answer would come from her. Even so, you couldn't help but say it.
         }
@@ -349,28 +338,17 @@ The shop lights on the street below went out, one by one. In which city was it t
 }
 - ->->
 
-::: date gt_jaipur_date_reassurance
-kind: reassurance
-title: Until the Chai Gets Cold
-description: On the roof after she said "Wait." You don't talk about the answer. Until the chai gets cold, you talk about the usual, silly things.
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_jaipur_date_reassurance ===
-# scene: date
+# scene
 # title: Until the Chai Gets Cold
 # when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
-# until: date gt_agra_date_reassurance
+# when: stage >= 2
+# when: deferred
+# until: done gt_agra_date_reassurance
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: stages_of_grief
@@ -419,7 +397,7 @@ I won't talk about the answer today. ...Instead, until the chai gets cold, let's
         # voice: gt_jaipur_date_reassurance_007
         When we get back... Talking about going back feels a little sad right now.
     - else:
-        { cond("date gt_agra_date_ram_bagh"):
+        { cond("done gt_agra_date_ram_bagh"):
             # speaker: heroine
             # reaction: heroine,teasing,music
             # voice: gt_jaipur_date_reassurance_008
@@ -444,20 +422,6 @@ Thank you for waiting. I don't want to say sorry for making you wait. I want to 
 I'll give you my answer myself, once I've really decided. Until then, please stay the same as always. That helps me the most.
 -> END
 
-::: date gt_jaipur_date_answer
-kind: answer
-title: An Answer That Doesn't Blame the Night
-description: Daytime, after she said "Wait." She leaves the hotel first and turns around in front of Hawa Mahal.
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hawa_mahal
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory gt_jaipur_date_answer_memory
 title: An Answer That Doesn't Blame the Night
 description: In front of Hawa Mahal, in the light of day, her answer. A cow walked right behind you.
@@ -480,10 +444,14 @@ description: In front of Hawa Mahal, in the light of day, her answer. A cow walk
 // 観光とフィナーレのクイズの答えなので、ここでは言わない（見えるもの：桃色の正面と、たくさんの小さな窓だけ）。
 // 前の「待って」の後のデート（どの都市でも）を遊んでいれば、「わたしから言う」の約束を一言。フィナーレの後なら、通りで踊った夜を一言。
 === gt_jaipur_date_answer ===
-# scene: date
+# scene
 # title: An Answer That Doesn't Blame the Night
+# confession: answer
 # when: flag gt_jaipur_confessed
 # when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: gt_bg_jaipur_hawa_mahal
 # bgm: inner_light
 # speaker: narrator
@@ -501,7 +469,7 @@ Since the night you told her your feelings on the roof, you still hadn't heard h
 # emotion: serious
 # voice: gt_jaipur_date_answer_002
 On the roof I said I didn't want to blame the night. The band, the lights. That's why I chose daytime. The most ordinary time.
-{ cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+{ cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
     # speaker: heroine
     # voice: gt_jaipur_date_answer_003
     I promised my answer would come from me. So today, it comes from me.
@@ -591,20 +559,6 @@ I was really happy that you were beside me on this trip. That's true, apart from
 Across the street, another shutter went up. The city was moving as usual.
 -> END
 
-::: date gt_jaipur_date_her_confession
-kind: confession
-title: Let Me Say It First
-description: At night on the roof of the hotel in Jaipur. Tonight, she was the one who tugged your sleeve. "Come to the roof. ...Tonight, it's my turn to ask."
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】彼女から先に告白するデート（kind: confession。2026-11-20 のユーザー判断「インド編ではヒロインから先に告白される展開も作りたい」）。
 // デリーでカムラに言われた「言いたいことは言いなさい」（デリーのエピローグ）と、アーグラで、人前で自分の言葉で言えたこと（アーグラの
 // フィナーレとエピローグ）を受けて、彼女が自分から言う。アーグラはエピローグの後も街に残れる（2026-11-29から、
@@ -619,11 +573,15 @@ effect_count: 1
 // やめる（告白しない選択肢 # withhold だけの道。返事は決まらず、主人公の告白のデートがまた出る）。
 // 交際が始まる道では、ほかの屋上の告白と同じく、背中の字（ロータス寺院）とメヘンディの名前を一度だけ受ける。
 === gt_jaipur_date_her_confession ===
-# scene: date
+# scene
 # title: Let Me Say It First
+# confession
 # when: count jaipur_stories >= 1
 # when: time night
 # when: condition gt_jaipur_her_turn
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -662,7 +620,7 @@ In Agra, when I couldn't say we weren't newlyweds, it kept ringing in my ears.
 # emotion: smile
 # voice: gt_jaipur_date_her_confession_005
 But in front of the Taj, in front of everyone, I could say it. And when I said it, it was less scary than I thought.
-{ cond("date gt_agra_date_confession"):
+{ cond("done gt_agra_date_confession"):
     # speaker: heroine
     # voice: gt_jaipur_date_her_confession_006
     On the roof in Agra, you were about to say something, weren't you? ...I was about to say something then too.
@@ -693,7 +651,7 @@ I want you to go out with me. Even after the trip ends, I want to be with you. N
     # reaction: heroine,shy,blush
     # voice: gt_jaipur_date_her_confession_012
     I promised to say it with my voice, not on your back. ...That was the rest of it.
-- cond("date gt_delhi_date_lotus_temple"):
+- cond("done gt_delhi_date_lotus_temple"):
     # speaker: heroine
     # recall: gt_album_d069
     # voice: gt_jaipur_date_her_confession_013

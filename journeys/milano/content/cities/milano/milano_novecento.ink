@@ -10,23 +10,6 @@ description: フォンタナのネオンとドゥオモ広場を同じ窓から�
 background: milano_novecento_date
 :::
 
-::: date milano_novecento_date_01
-kind: normal
-destination: milano_novecento
-title: 空中に書いた名前
-description: ノヴェチェント美術館のネオンの前で、文字になる直前の線を二人で描く。
-min_romance_stage: 1
-min_affection: 0
-when: done milano_duomo_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_novecento_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_novecento_date_01
 title: 空中に書いた名前
 description: 空中で最後の一画を止めた。
@@ -35,8 +18,10 @@ description: 空中で最後の一画を止めた。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_novecento_date_01 ===
-# scene: date
+# scene
 # title: 空中に書いた名前
+# when: done milano_duomo_01
+# on_done: count dates
 # background: milano_novecento_date
 # speaker: narrator
 ノヴェチェント美術館。フォンタナのネオンの線を目で追っていた彼女が、指で小さな曲線を描いた。

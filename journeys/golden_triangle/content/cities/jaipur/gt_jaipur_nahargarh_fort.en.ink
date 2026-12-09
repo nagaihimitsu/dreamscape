@@ -13,24 +13,6 @@ description: A fort on a hill that looks over the city of Jaipur.
 background: gt_bg_jaipur_nahargarh_fort
 :::
 
-::: date gt_jaipur_date_nahargarh_fort
-kind: normal
-title: Rooms of the Same Shape
-description: Hide-and-seek in a palace with queens' rooms built in the same shape, side by side. A building where the king is said to have come to see them through the corridors.
-clear_title: I Want You to Come Through the Front
-clear_description: You played hide-and-seek in a palace with rooms of the same shape. In front of the room where the king is said to have come by the corridor, {heroine_name} said, "I don't want to only wait. I want to go to you, too."
-min_romance_stage: 1
-destination: jaipur_nahargarh_fort
-reward_only_once: true
-background: gt_bg_jaipur_nahargarh_fort
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_nahargarh_fort_memory
 title: Rooms of the Same Shape
 description: A game of hide-and-seek in a maze of rooms of the same shape. Not through the corridor, but from the front.
@@ -38,10 +20,11 @@ description: A game of hide-and-seek in a maze of rooms of the same shape. Not t
 
 // 【3】
 === gt_jaipur_date_nahargarh_fort ===
-# scene: date
+# scene
 # title: Rooms of the Same Shape
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
+# on_done: count dates
 # background: gt_bg_jaipur_nahargarh_fort
 # speaker: narrator
 # photo: gt_album_j073 # photo_caption: An Old City in a Grid

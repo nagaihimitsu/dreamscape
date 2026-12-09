@@ -424,7 +424,7 @@ export type PlaceHead = {
   done: SceneDone;
   then?: SceneThen;
   sources?: "none";
-  /** A date's `# hint:` (2026-11-13): its locked card's words in free time while its map condition does not hold. */
+  /** `# hint:` (2026-11-13; docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
   hint?: string;
   /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
   observe?: string;
@@ -509,9 +509,10 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
         `（# confession, or # confession: answer）。`);
     confession = confessionText === "answer" ? "answer" : "confess";
   }
-  if (hint !== undefined && kind !== "date")
-    throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene${kind === "scene" ? "" : `: ${kind}`} です。デートの knot に書いてください` +
-      `（# hint: is a date's head tag; ${knot.name} is a ${kind}）。`);
+  // `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
+  if (hint !== undefined && (kind === "scene" ? at.length > 0 : kind !== "date"))
+    throw new Error(`# hint: は、地図から行く場面（# at: のない # scene）の頭の札です：${knot.name} は ${kind === "scene" ? "# at: のある場面" : `# scene: ${kind}`} です` +
+      `（# hint: is the head tag of a scene the map starts）。`);
   return {
     kind: kind as SceneKind,
     ...(single("title") ? { title: single("title") } : {}),

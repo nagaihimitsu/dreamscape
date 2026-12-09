@@ -184,7 +184,7 @@ INCLUDE modules.ink
 昔の墓には、そういう舟を二つ一組で入れたんだって
 # speaker: eg_hazem
 帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
-{ cond("date eg_cairo_date_nile_felucca"):
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: surprised
     ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟

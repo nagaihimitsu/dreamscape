@@ -10,24 +10,6 @@ description: 第8代シク教グルが滞在した地と伝えられるシク教
 background: gt_bg_delhi_bangla_sahib
 :::
 
-::: date gt_delhi_date_bangla_sahib
-kind: normal
-title: 世界地図のローティー
-description: 無料の食堂の台所で、元トラック運転手とローティーを丸める。
-clear_title: 自分で言えた「バス」
-clear_description: 無料の食堂の台所で、ローティーを丸めた。{heroine_name}の一枚はインドの形に焼け、豆の煮込みのおかわりには、自分で「バス」と言えた。
-min_romance_stage: 1
-destination: delhi_bangla_sahib
-reward_only_once: true
-background: gt_bg_delhi_bangla_sahib
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_bangla_sahib_memory
 title: 世界地図のローティー
 description: 誰のお腹に入ったか分からない、地図の形のローティー。四十年走った人の、街道の話。
@@ -35,10 +17,11 @@ description: 誰のお腹に入ったか分からない、地図の形のロー�
 
 // 【3】
 === gt_delhi_date_bangla_sahib ===
-# scene: date
+# scene
 # title: 世界地図のローティー
 # when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_delhi_bangla_sahib
 # speaker: narrator
 # local_word: gt_delhi_word_gurdwara

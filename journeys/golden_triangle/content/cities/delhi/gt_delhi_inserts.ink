@@ -132,7 +132,7 @@ INCLUDE modules.ink
 // 【4】デートの後：写真屋に頼んだときだけ、刷った写真をもらう
 === gt_delhi_date_india_gate_print ===
 # scene
-# at: date gt_delhi_date_india_gate
+# at: scene gt_delhi_date_india_gate
 # priority: +1
 # when: flag gt_delhi_photo_both_in
 # on_done: item gt_delhi_family_photo

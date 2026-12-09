@@ -810,6 +810,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`A scene of a journey needs its sources: ${label} has neither # sources: none nor sources in scenes/catalog.json (B4)`);
     if (sceneData.scenes.some((item) => item.id === scene.id && item.sources) && scene.sources === "none")
       throw new Error(`The sources of ${scene.id} are written twice: # sources: none in ${label} and sources in scenes/catalog.json (keep one; A4)`);
+    // A scene's # hint: (docs/17 stage 4b-1) shows only while its map condition does not hold: without one, nobody sees it.
+    if (scene.hint && !scene.when)
+      sceneNotes.push({ kind: "scene-tag", message: `鍵の札が出ない場面です：${scene.id} の # hint: は、地図に出る条件（# when:）がないので、どこにも出ません（止めません）。` });
     if (scene.title !== undefined && !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(scene.title))
       languageNotes.push({ kind: "data-language", message: `\`# title:\` に日本語がありません：${scene.id}「${scene.title}」。場面の題名として、そのまま出ます（止めません）。` });
     for (const option of scene.options) if (option.profile && scene.kind === "date" && decidesConfession(dateOf(scene) ?? { kind: "normal" }))

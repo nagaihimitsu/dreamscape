@@ -11,24 +11,6 @@ description: The tomb of a woman who was a queen of Akbar and is said to be the 
 background: gt_bg_agra_mariam_tomb
 :::
 
-::: date gt_agra_date_mariam_tomb
-kind: normal
-title: A Real Name
-description: You walk through the tomb of a queen who is still called by a name given after her death.
-clear_title: About What You Call Each Other
-clear_description: You walked through the tomb of a queen who has been called by a name given after her death. On the way back, you talked about what the two of you call each other.
-min_romance_stage: 1
-destination: agra_mariam_tomb
-reward_only_once: true
-background: gt_bg_agra_mariam_tomb
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_mariam_tomb_memory
 title: A Real Name
 description: In front of the grave of someone who was called by other names, you checked what you call each other.
@@ -36,10 +18,11 @@ description: In front of the grave of someone who was called by other names, you
 
 // 【3】
 === gt_agra_date_mariam_tomb ===
-# scene: date
+# scene
 # title: A Real Name
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
+# on_done: count dates
 # background: gt_bg_agra_mariam_tomb
 # speaker: narrator
 # term: gt_term_akbar

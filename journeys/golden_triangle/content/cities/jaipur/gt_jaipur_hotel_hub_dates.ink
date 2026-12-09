@@ -11,29 +11,18 @@ INCLUDE modules.ink
 // （告白の記録は前のまま）、このデートは遊んだことになるので、ジャイプールではもう告白できない。告白した選択肢は gt_jaipur_confessed を立てる
 // （「待って」の後の彼女の返事が読む）。前の町で告白したかは、アーグラの告白で立つ gt_agra_confessed で読む（告白しない選択肢では立たない）。
 
-::: date gt_jaipur_date_confession
-kind: confession
-title: 屋上の、言いたいこと
-description: ジャイプールの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】
 === gt_jaipur_date_confession ===
-# scene: date
+# scene
 # title: 屋上の、言いたいこと
+# confession
 # when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
 # when: not condition gt_jaipur_her_turn
+# when: stage >= 2
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -264,7 +253,7 @@ effect_count: 1
 {
 - confession_result == "accepted":
     {
-    - cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+    - cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_jaipur_confession_lead_001
@@ -303,7 +292,7 @@ effect_count: 1
         # reaction: heroine,shy,blush
         # voice: gt_jaipur_confession_lead_008
         背中じゃなくて、声で言うって約束したから。……はい、言った。じゃあ、次はそっちの番
-    - cond("date gt_delhi_date_lotus_temple"):
+    - cond("done gt_delhi_date_lotus_temple"):
         // ほかの答えの人：あの場面では読めなかった字を、ここで初めて明かす（2026-11-16）。
         # speaker: heroine
         # recall: gt_album_d069
@@ -329,7 +318,7 @@ effect_count: 1
         屋上に誘ったのは、今夜もこちらだった。彼女も、たぶん分かっている。
         # speaker: narrator
         楽隊の音のする方を見たまま、こちらが口を開くのを待っていた。
-        { cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+        { cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
             # speaker: narrator
             答えは彼女から、と一度は言われていた。それでも、言わずにいられなかった。
         }
@@ -349,28 +338,17 @@ effect_count: 1
 }
 - ->->
 
-::: date gt_jaipur_date_reassurance
-kind: reassurance
-title: チャイが冷めるまで
-description: 「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_jaipur_date_reassurance ===
-# scene: date
+# scene
 # title: チャイが冷めるまで
 # when: count jaipur_stories >= 1
 # when: not couple
 # when: time night
-# until: date gt_agra_date_reassurance
+# when: stage >= 2
+# when: deferred
+# until: done gt_agra_date_reassurance
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: stages_of_grief
@@ -419,7 +397,7 @@ effect_count: 1
         # voice: gt_jaipur_date_reassurance_007
         帰ったら……。帰る話は、今はちょっと、さみしいかも
     - else:
-        { cond("date gt_agra_date_ram_bagh"):
+        { cond("done gt_agra_date_ram_bagh"):
             # speaker: heroine
             # reaction: heroine,teasing,music
             # voice: gt_jaipur_date_reassurance_008
@@ -444,20 +422,6 @@ effect_count: 1
 答えは、わたしから言うね。ちゃんと決めたら。それまでは、いつもどおりでいて。いつもどおりが、いちばん助かる
 -> END
 
-::: date gt_jaipur_date_answer
-kind: answer
-title: 夜のせいにしない返事
-description: 「待って」と言った後の、昼。彼女が先に宿を出て、ハワー・マハルの前で振り返る。
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hawa_mahal
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory gt_jaipur_date_answer_memory
 title: 夜のせいにしない返事
 description: ハワー・マハルの前で、昼の光の下で聞いた、彼女からの返事。すぐ後ろを通っていった牛。
@@ -480,10 +444,14 @@ description: ハワー・マハルの前で、昼の光の下で聞いた、彼�
 // 観光とフィナーレのクイズの答えなので、ここでは言わない（見えるもの：桃色の正面と、たくさんの小さな窓だけ）。
 // 前の「待って」の後のデート（どの都市でも）を遊んでいれば、「わたしから言う」の約束を一言。フィナーレの後なら、通りで踊った夜を一言。
 === gt_jaipur_date_answer ===
-# scene: date
+# scene
 # title: 夜のせいにしない返事
+# confession: answer
 # when: flag gt_jaipur_confessed
 # when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: gt_bg_jaipur_hawa_mahal
 # bgm: inner_light
 # speaker: narrator
@@ -501,7 +469,7 @@ description: ハワー・マハルの前で、昼の光の下で聞いた、彼�
 # emotion: serious
 # voice: gt_jaipur_date_answer_002
 屋上で、夜のせいにしたくないって言ったでしょ。楽隊と、灯りのせいに。だから、昼にしたの。いちばん普通の時間に
-{ cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+{ cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
     # speaker: heroine
     # voice: gt_jaipur_date_answer_003
     答えは、わたしから言うって約束したもんね。だから、今日はわたしから
@@ -591,20 +559,6 @@ description: ハワー・マハルの前で、昼の光の下で聞いた、彼�
 通りの向こうで、また一枚、シャッターが上がった。町は、いつもどおりに動いていた。
 -> END
 
-::: date gt_jaipur_date_her_confession
-kind: confession
-title: 先に、言わせて
-description: ジャイプールの宿の屋上で、夜。今夜は、彼女のほうから袖を引いた。「屋上、来て。……今夜は、わたしが誘う番」
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_jaipur_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】彼女から先に告白するデート（kind: confession。2026-11-20 のユーザー判断「インド編ではヒロインから先に告白される展開も作りたい」）。
 // デリーでカムラに言われた「言いたいことは言いなさい」（デリーのエピローグ）と、アーグラで、人前で自分の言葉で言えたこと（アーグラの
 // フィナーレとエピローグ）を受けて、彼女が自分から言う。アーグラはエピローグの後も街に残れる（2026-11-29から、
@@ -619,11 +573,15 @@ effect_count: 1
 // やめる（告白しない選択肢 # withhold だけの道。返事は決まらず、主人公の告白のデートがまた出る）。
 // 交際が始まる道では、ほかの屋上の告白と同じく、背中の字（ロータス寺院）とメヘンディの名前を一度だけ受ける。
 === gt_jaipur_date_her_confession ===
-# scene: date
+# scene
 # title: 先に、言わせて
+# confession
 # when: count jaipur_stories >= 1
 # when: time night
 # when: condition gt_jaipur_her_turn
+# when: stage >= 2
+# when: not couple
+# sources: none
 # background: gt_bg_jaipur_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -662,7 +620,7 @@ effect_count: 1
 # emotion: smile
 # voice: gt_jaipur_date_her_confession_005
 でも、タージの前で、人前で、ちゃんと言えた。言えたら、思ってたより、こわくなかった
-{ cond("date gt_agra_date_confession"):
+{ cond("done gt_agra_date_confession"):
     # speaker: heroine
     # voice: gt_jaipur_date_her_confession_006
     アーグラの屋上で、何か言いかけてたでしょ。……わたしも、あのとき、言いかけてた
@@ -693,7 +651,7 @@ effect_count: 1
     # reaction: heroine,shy,blush
     # voice: gt_jaipur_date_her_confession_012
     背中じゃなくて、声で言うって約束したから。……今のが、その続き
-- cond("date gt_delhi_date_lotus_temple"):
+- cond("done gt_delhi_date_lotus_temple"):
     # speaker: heroine
     # recall: gt_album_d069
     # voice: gt_jaipur_date_her_confession_013

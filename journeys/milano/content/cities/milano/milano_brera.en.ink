@@ -290,23 +290,6 @@ description: In front of Hayez's The Kiss, you each notice a different detail.
 background: milano_brera_date
 :::
 
-::: date milano_brera_date_01
-kind: normal
-destination: milano_brera
-title: One Word Before Looking Back
-description: In front of Hayez's The Kiss at Brera, she chooses for herself the words of the one who says goodbye.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_last_supper_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_brera_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_brera_date_01
 title: One Word Before Looking Back
 description: In front of the painting, you thought about how to say goodbye.
@@ -315,8 +298,10 @@ description: In front of the painting, you thought about how to say goodbye.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_brera_date_01 ===
-# scene: date
+# scene
 # title: One Word Before Looking Back
+# when: done milano_last_supper_01
+# on_done: count dates
 # background: milano_brera_date
 # speaker: narrator
 In front of The Kiss at Brera. She looked at the two people holding each other and put one hand behind her back.

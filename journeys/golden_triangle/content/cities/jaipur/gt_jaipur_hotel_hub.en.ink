@@ -206,7 +206,7 @@ I have to write the Agra one myself. ...The true story, in short.
     # voice: gt_jaipur_epilogue_014
     I won't take back my answer. ...But I'm really glad we were together on this trip. That's true too.
 // 「待って」の後のデートで「答えは、わたしから言うね」と約束し、返事の場面がないまま旅が終わる道（2026-12-03）。
-- cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+- cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
     # speaker: heroine
     # emotion: serious
     # voice: gt_jaipur_epilogue_015

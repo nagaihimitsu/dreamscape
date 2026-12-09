@@ -11,24 +11,6 @@ description: A war memorial gate built in the colonial period. Today it is loved
 background: gt_bg_delhi_india_gate
 :::
 
-::: date gt_delhi_date_india_gate
-kind: normal
-title: The Thirteenth Person
-description: On the lawn in front of the war memorial gate, a family of twelve from Haryana asks you to take their photo.
-clear_title: Fried Bread and an Early Question
-clear_description: On the lawn in front of the war memorial gate, you took a photo of a family of twelve from Haryana and looked for the carved names together. As you left, you were given fried bread and an early question from the grandmother.
-min_romance_stage: 1
-destination: delhi_india_gate
-reward_only_once: true
-background: gt_bg_delhi_india_gate
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_india_gate_memory
 title: The Thirteenth Person
 description: On the lawn at India Gate, one person with a different face joined a stranger family's photo. A grandmother looking for a name, and a family that goes on.
@@ -36,10 +18,11 @@ description: On the lawn at India Gate, one person with a different face joined 
 
 // 【3】
 === gt_delhi_date_india_gate ===
-# scene: date
+# scene
 # title: The Thirteenth Person
 # when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
+# on_done: count dates
 # background: gt_bg_delhi_india_gate
 # speaker: narrator
 # term: gt_term_tiffin

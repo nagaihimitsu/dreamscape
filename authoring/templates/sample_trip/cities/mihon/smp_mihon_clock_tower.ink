@@ -539,6 +539,7 @@ background: smp_bg_mihon_clock_tower
 
 // ───── デート（段階4a）：地図から行く場面（# at: のない # scene。地図の出来事が同じIDで始める）。地図に出る条件は頭の # when:。
 // 頭の # on_done: count dates で、終えたデートとして数える（関係の段階と告白の閾値の「デートの回数」。条件 count dates >= N で読める）。
+// 頭の # hint: は、# when: がかなうまで、Debugモードの間だけ街歩きの札の列に鍵のかかった灰色の札として出す一言（書いた言葉だけが出る。任意。段階4b-1）。
 // 噛み合いの選択は、# option: と # profile: で書く（場面を始めたときに引いた乱数で、選んだ言葉が噛み合ったかが決まる。
 // 結果は romance_result で分ける）。# profile: のない選択は、乱数を使わず、札の効果だけが当たる（手伝いの knot の中でも同じ）。
 // 行の札 # stand: は、ヒロインの立ち位置（apart 少し離れて・near いつもの位置・close すぐそば）。次の # stand: まで続く。
@@ -548,6 +549,7 @@ background: smp_bg_mihon_clock_tower
 # scene
 # title: 三時までの席
 # when: count mihon_stories >= 1
+# hint: 時計塔の番人と話したあとで
 # on_done: count dates
 # sources: none
 # background: smp_bg_mihon_clock_tower

@@ -11,24 +11,6 @@ description: A stepwell in Amber.
 background: gt_bg_jaipur_panna_meena_kund
 :::
 
-::: date gt_jaipur_date_panna_meena_kund
-kind: normal
-title: A Literal Well-Side Chat
-description: At the edge of a stepwell with crossing stairs, you gossip about the people you met on the trip.
-clear_title: The Gossip Left at the Bottom of the Well
-clear_description: At the edge of a stepwell with crossing stairs, you gossiped about the people you met on the trip. The last gossip was about the two of you.
-min_romance_stage: 1
-destination: jaipur_panna_meena_kund
-reward_only_once: true
-background: gt_bg_jaipur_panna_meena_kund
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_panna_meena_kund_memory
 title: A Literal Well-Side Chat
 description: At the edge of a well you can't climb back from by the same steps, the trip's gossip. The last gossip was about the two of you.
@@ -36,10 +18,11 @@ description: At the edge of a well you can't climb back from by the same steps, 
 
 // 【3】
 === gt_jaipur_date_panna_meena_kund ===
-# scene: date
+# scene
 # title: A Literal Well-Side Chat
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
+# on_done: count dates
 # background: gt_bg_jaipur_panna_meena_kund
 # speaker: narrator
 On the edge of the town of Amber, a square hole opened deep in the ground.
@@ -156,13 +139,13 @@ And then...
     The two who missed their chance to bring out the ring on the bench at the Taj Mahal.
 }
 {
-- cond("date gt_agra_date_guru_ka_taal"):
+- cond("done gt_agra_date_guru_ka_taal"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_016
     Harbans will never stay a car washer in Canada. By the third day, I bet he's rewriting the dispatch table of his son's company.
     # speaker: narrator
     He was the man you met at the diner at Guru ka Taal, who had driven a truck for forty years.
-- cond("date gt_agra_date_mehtab_bagh"):
+- cond("done gt_agra_date_mehtab_bagh"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_017
     Sonia will be a state representative in ten years. And her photo fee will be much higher.

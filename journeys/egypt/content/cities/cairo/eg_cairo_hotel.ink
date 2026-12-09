@@ -285,7 +285,7 @@ INCLUDE modules.ink
 昔の墓には、そういう舟を二つ一組で入れたんだって
 # speaker: eg_hazem
 帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
-{ cond("date eg_cairo_date_nile_felucca"):
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: surprised
     ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
@@ -919,7 +919,7 @@ INCLUDE modules.ink
 # scene
 # at: hotel cairo_hotel
 # priority: +1
-# when: date eg_cairo_date_confession
+# when: done eg_cairo_date_confession
 # when: not couple
 # when: not rejected
 # on_done: set eg_cairo_answer_ready
@@ -1082,7 +1082,7 @@ INCLUDE modules.ink
     わたしたち、旅の連れだったね。最後まで、いい連れでした
     # speaker: heroine
     焼きたて、半分こ。……連れの分
-- cond("date eg_cairo_date_confession"):
+- cond("done eg_cairo_date_confession"):
     # speaker: heroine
     # emotion: serious
     返事、まだだったね。……もう少しだけ。言う場所は、もう決めてあるの。ちゃんと、わたしから
@@ -1102,20 +1102,6 @@ INCLUDE modules.ink
 路地の向こうで、自転車のベルが二つ、少しずれて鳴った。
 -> END
 
-::: date eg_cairo_date_answer
-kind: answer
-title: 光の朝を
-description: 「少しだけ、待ってて」の返事。宿の屋上で、彼女が先に待っている。
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: eg_bg_cairo_islamic_cairo
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 ::: memory eg_cairo_date_answer_memory
 title: 光の朝を
 description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持って、たとえ話をやめた彼女が、声で言った返事。
@@ -1128,10 +1114,14 @@ description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持っ�
 // 「サバーフ・イル＝ヘール」は、パン1（サイードの朝のあいさつ）を見ていれば「返事、覚えてる？」で受ける。
 // 選択は、返事の後の主人公の返し（1回。choiceCount）。成立の道だけ思い出を残す。
 === eg_cairo_date_answer ===
-# scene: date
+# scene
 # title: 光の朝を
+# confession: answer
 # when: flag eg_cairo_answer_ready
 # when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: eg_bg_cairo_hotel_rooftop
 # bgm: morning
 # speaker: narrator

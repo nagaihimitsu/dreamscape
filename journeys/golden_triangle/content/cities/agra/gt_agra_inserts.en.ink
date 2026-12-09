@@ -8,7 +8,7 @@ INCLUDE modules.ink
 # scene
 # at: arrive agra
 # priority: +2
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # sources: none
 # background: gt_bg_agra_hotel_hub
 # bgm: gt_jalandhar

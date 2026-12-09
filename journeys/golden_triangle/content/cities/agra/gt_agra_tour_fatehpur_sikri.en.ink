@@ -51,7 +51,7 @@ It was the same card he had left in your room on the day you arrived. His uncle 
     # term: gt_term_akbar
     # voice: gt_agra_tour_morning_samir_008
     Yes. She's my uncle's student, and the only woman guide he has. For the love story of Emperor Akbar and his queen, Rukhsana can make people cry too.
-    { cond("date gt_agra_date_mariam_tomb"):
+    { cond("done gt_agra_date_mariam_tomb"):
         # speaker: heroine
         # voice: gt_agra_tour_morning_008
         Is that queen called Jodha? At Mariam's tomb, I heard it might be a name that was added later.
@@ -94,7 +94,7 @@ It was the same card he had left in your room on the day you arrived. His uncle 
     # speaker: narrator
     # emotion: surprised
     After she said it, she looked a little surprised at herself. The words of refusal had come out faster than she expected.
-    { cond("date gt_agra_date_mariam_tomb"):
+    { cond("done gt_agra_date_mariam_tomb"):
         # speaker: heroine
         # voice: gt_agra_tour_morning_002
         Also, I heard the name Jodha might have spread later.
@@ -646,7 +646,7 @@ When the morning came, the emperor called her by name for the first time. ...Jod
 # speaker: narrator
 # pause: 700
 The wind in the courtyard seemed to stop for a moment. Rukhsana's eyes were a little wet. The person telling the story was the first to cry.
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: heroine
     # emotion: serious
     # voice: gt_agra_tour_guide_palace_002
@@ -665,7 +665,7 @@ The wind in the courtyard seemed to stop for a moment. Rukhsana's eyes were a li
 }
 # speaker: narrator
 Rukhsana pressed the corner of her shawl to her eyes. Then she spoke in a surprisingly ordinary voice.
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: gt_rukhsana
     # voice: gt_agra_tour_guide_palace_rukhsana_008
     I know. That name doesn't appear in the records of that time. It was in my guide exam too.
@@ -764,7 +764,7 @@ It's written in the records.
 # reaction: heroine,surprised,sparkle
 # voice: gt_agra_tour_guide_palace_011
 A ship! I thought it was a princess story, but it's a ship owner's story.
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_agra_tour_guide_palace_012

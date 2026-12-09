@@ -64,7 +64,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # speaker: heroine
 # emotion: surprised
 わ……。崖まで、神殿の一部みたい
-{ cond("date eg_luxor_date_hatshepsut"):
+{ cond("done eg_luxor_date_hatshepsut"):
     # speaker: heroine
     # emotion: smile
     二回目なのに、「わ」って言っちゃった
@@ -349,18 +349,6 @@ description: 西岸の崖の前に、三段のテラスで建てられた女王�
 background: eg_bg_luxor_hatshepsut
 :::
 
-::: date eg_luxor_date_hatshepsut
-kind: normal
-title: 付けひげの命令
-description: 崖の前の段々の葬祭殿。坂の下の土産物屋の主人が、紐の付いた付けひげを売っている。外国の人は、買っても着けない、と笑う。
-clear_title: 王の命令は、冷たいカルカデ
-clear_description: 付けひげを着けた{heroine_name}は、上の段の女王の像の前で、芝居の「王の命令」を一つ出した。ひげを外しても言えるかは、そのあとで決めた。
-destination: luxor_hatshepsut
-background: eg_bg_luxor_hatshepsut
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory eg_luxor_date_hatshepsut_memory
 title: 付けひげの命令
 description: 坂の下の土産物屋の、紐の付いた付けひげ。上の段の女王の像と同じあごで、彼女は一つだけ命令を出した。
@@ -381,9 +369,11 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 //   「わたしも付けひげを着けてた」とは言わない。意味は、行為で見せる。
 // 推理クイズを遊んでいれば、ヌールの一言から一つ足す。カルナックを遊んでいれば、ハーゼムの一言。どの選択も正解にしない。
 === eg_luxor_date_hatshepsut ===
-# scene: date
+# scene
+# title: 付けひげの命令
 # when: count luxor_stories >= 1
 # hint: ルクソールの観光を一つ終えてから
+# on_done: count dates
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
 坂の下に、土産物の店が並んでいた。いちばん手前の店先に、籠が一つ。紐の付いた、細く編んだ黒いひげが、何本も入っている。

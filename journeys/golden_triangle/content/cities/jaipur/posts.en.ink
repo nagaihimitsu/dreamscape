@@ -68,7 +68,7 @@ I should have waved at the window
 === gt_post_jaipur_jal_mahal ===
 # post: heroine
 # images: gt_album_j056 gt_album_j057 gt_album_j060 gt_album_j061 gt_album_j062 gt_album_j064
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 I can't use both hands until it dries
 
 = farhana_name
@@ -101,7 +101,7 @@ Look closely at the middle of the palm.
 === gt_post_jaipur_johari_bazaar ===
 # post: heroine
 # images: gt_album_j065 gt_album_j066 gt_album_j067 gt_album_j068 gt_album_j069 gt_album_j070 gt_album_j072
-# when: date gt_jaipur_date_johari_bazaar
+# when: done gt_jaipur_date_johari_bazaar
 # likes: gt_nasreen
 I bargained for the first time in my life
 

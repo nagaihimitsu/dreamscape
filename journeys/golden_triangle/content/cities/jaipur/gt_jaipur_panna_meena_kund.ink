@@ -11,24 +11,6 @@ description: アンベールにある階段井戸。
 background: gt_bg_jaipur_panna_meena_kund
 :::
 
-::: date gt_jaipur_date_panna_meena_kund
-kind: normal
-title: 文字どおりの井戸端会議
-description: 交差する階段の井戸のふちで、旅で会った人たちの噂話。
-clear_title: 井戸の底に置いてきた噂
-clear_description: 交差する階段の井戸のふちで、旅で会った人たちの噂話をした。最後の噂は、二人自身のことだった。
-min_romance_stage: 1
-destination: jaipur_panna_meena_kund
-reward_only_once: true
-background: gt_bg_jaipur_panna_meena_kund
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_panna_meena_kund_memory
 title: 文字どおりの井戸端会議
 description: 同じ階段では戻れない井戸のふちで、旅の噂話。最後の噂は、二人のこと。
@@ -36,10 +18,11 @@ description: 同じ階段では戻れない井戸のふちで、旅の噂話。�
 
 // 【3】
 === gt_jaipur_date_panna_meena_kund ===
-# scene: date
+# scene
 # title: 文字どおりの井戸端会議
 # when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_jaipur_panna_meena_kund
 # speaker: narrator
 アンベールの町はずれに、四角い穴が、地面に深く口を開けていた。
@@ -156,13 +139,13 @@ description: 同じ階段では戻れない井戸のふちで、旅の噂話。�
     タージ・マハルのベンチで、指輪を出しそびれた二人。
 }
 {
-- cond("date gt_agra_date_guru_ka_taal"):
+- cond("done gt_agra_date_guru_ka_taal"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_016
     ハルバンスさんは、カナダで絶対、洗車係じゃ終わらない。三日目には、息子さんの会社の配車表を書き直してると思う
     # speaker: narrator
     グル・カ・タールの食堂で会った、四十年トラックを走らせてきた人だ。
-- cond("date gt_agra_date_mehtab_bagh"):
+- cond("done gt_agra_date_mehtab_bagh"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_017
     ソニアさんは、十年後に州の代表。写真代も、ずっと高くなってるね

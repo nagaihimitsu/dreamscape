@@ -12881,65 +12881,6 @@
         }
       ]
     },
-    "romance/date_catalog.json": {
-      "schemaVersion": 1,
-      "dates": [
-        {
-          "id": "gt_delhi_date_india_gate",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_delhi_date_chandni_chowk",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_delhi_date_lodhi_garden",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_delhi_date_agrasen_baoli",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_delhi_date_lotus_temple",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_delhi_date_bangla_sahib",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        }
-      ]
-    },
     "romance/date_destinations.json": {
       "schemaVersion": 1,
       "destinations": [
@@ -13421,6 +13362,212 @@
               "gt_delhi_clue_dubey_announcement"
             ]
           }
+        },
+        {
+          "id": "gt_delhi_date_agrasen_baoli",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Agrasen ki Baoli",
+              "url": "https://www.delhitourism.gov.in/dt/explore_the_city/agrasen_ki_baoli.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "The Delhi tourism department says the stepwell has 103 steps."
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Agrasen Ki Baoli",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "The website of India's tourism ministry (Incredible India) says Agrasen ki Baoli has 108 steps."
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Agrasen Ki Baoli",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "There is a legend that the black water at the bottom called people to it."
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_date_bangla_sahib",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Spiritual Delhi: Bangla Sahib",
+              "url": "https://delhitourism.gov.in/tourist_place/spritual_delhi.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "The house where the eighth Sikh Guru stayed in 1664 is said to be the origin of this house of worship."
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Gurudwara Bangla Sahib",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "The langar (free dining hall) at Bangla Sahib serves meals to thousands of people every day."
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Gurudwara Bangla Sahib",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "It is said the eighth Guru helped people suffering from smallpox and cholera with water from the well, and people believe the pool's water has healing power."
+            },
+            {
+              "publisher": "Travel2Next",
+              "title": "Langar Etiquette in India – 10 tips to visit like a local",
+              "url": "https://travel2next.com/langar-etiquette-in-india-10-tips/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "In the langar, you cover your head, sit in rows on the floor, and receive roti with both hands cupped like a bowl. You eat everything."
+            },
+            {
+              "publisher": "Sikh Missionary Society (UK)",
+              "title": "Gurdwara, The Sikh House of Worship - Discipline and Procedures (Dr. Kulwant Singh Khokhar)",
+              "url": "https://www.sikhmissionarysociety.org/sms/smspublications/Gurdwara%20-%20Discipline%20and%20Procedures.pdf",
+              "checkedAt": "2026-11-15",
+              "claimType": "documented_fact",
+              "claimJa": "As manners in the langar hall, the book writes that you take only what you can finish, so there is no leftover food. (The manner of not lifting a plate while it is on the floor is found neither in this book nor in the tourism office's guide, and one guide wrote that you hold out your plate to receive food, so the script does not mention it. 2026-11-15)"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_date_chandni_chowk",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Chandni Chowk",
+              "url": "https://delhitourism.gov.in/dt/delhi_delicacies/chandni_chowk.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "The 17th-century markets and streets of Shahjahanabad are still the center of shopping today."
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Panipuri",
+              "url": "https://en.wikipedia.org/wiki/Panipuri",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "Pani puri is called golgappa in Delhi and North India. You poke a hole in the fried hollow ball with a finger, fill it with potato and more, dip it in flavored water, and it is served one at a time. Some sellers use leaf plates."
+            },
+            {
+              "publisher": "Rekhta Dictionary",
+              "title": "Meaning of bas",
+              "url": "https://rekhtadictionary.com/meaning-of-bas",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "\"Bas\" is a word meaning \"enough,\" \"stop,\" or \"that's all.\""
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_date_india_gate",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "India Gate",
+              "url": "https://delhitourism.gov.in/tourist_place/india_gate.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "India Gate is a war memorial that carries the memory of those who died in World War I and other wars."
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "India Gate",
+              "url": "https://en.wikipedia.org/wiki/India_Gate",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "India Gate has 13,313 names carved on it, of soldiers who died in World War I and other wars."
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_date_lodhi_garden",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Lodi Tomb",
+              "url": "https://delhitourism.gov.in/tourist_place/lodi_tomb.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "Lodhi Garden has tombs and mosques of the Sayyid and Lodi dynasties."
+            },
+            {
+              "publisher": "HistoryHit",
+              "title": "Lodi Gardens",
+              "url": "https://www.historyhit.com/locations/lodi-gardens/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "Lodhi Garden is a park made in the 1930s around tombs that were already there."
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Laughter yoga",
+              "url": "https://en.wikipedia.org/wiki/Laughter_yoga",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "Laughter yoga began in 1995 in a park in Mumbai, as an exercise of laughing for no reason."
+            },
+            {
+              "publisher": "Active.com",
+              "title": "20 Laughter Yoga Exercises",
+              "url": "https://www.active.com/health/articles/20-laughter-yoga-exercises",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "Laughter yoga has exercises such as the greeting laugh and the phone laugh."
+            },
+            {
+              "publisher": "Laughter Yoga International",
+              "title": "Ten Questions Answered on Laughter Yoga and Mental Health by Dr. Madan Kataria",
+              "url": "https://www.laughteryoga.org/newsroom/detail=ten-questions-answered-on-laughter-yoga-and-mental-health-by-dr-madan-kataria",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "Laughter yoga starts with clapping hands, and everyone says \"Ho, ho, ha, ha, ha\" together."
+            },
+            {
+              "publisher": "DNA India",
+              "title": "Meet Sarla Chaudhary, the voice behind 'yatrigan kripya dhyan de' announcement on railway stations",
+              "url": "https://dnaindia.com/india/report-meet-sarla-chaudhary-the-voice-behind-yatrigan-kripya-dhyan-de-announcement-on-railway-stations-3014997",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "Announcements at Indian railway stations begin with \"Yatrigan, kripya dhyan dein (Dear passengers, please pay attention).\""
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_date_lotus_temple",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Lotus Temple",
+              "url": "https://delhitourism.gov.in/tourist_place/bahai_temple.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "The Baha'i house of worship can be visited for prayer and meditation, whatever your faith."
+            },
+            {
+              "publisher": "Culture and Heritage",
+              "title": "The Lotus Temple, New Delhi",
+              "url": "https://cultureandheritage.org/the-lotus-temple-new-delhi-indias-iconic-baha%CA%BCi-house-of-worship",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "The Lotus Temple has 27 petals, in groups of three that make nine sides. People of any religion may enter. There are no set rituals, sermons, or instrument playing, and you keep quiet inside."
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Lotus Temple",
+              "url": "https://incredibleindia.gov.in/en/delhi/delhi/lotus-temple",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "Nine pools surround the Lotus Temple."
+            }
+          ]
         }
       ]
     },

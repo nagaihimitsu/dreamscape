@@ -10,24 +10,6 @@ description: バーブル期に造営された、インドに残る初期ムガ�
 background: gt_bg_agra_ram_bagh
 :::
 
-::: date gt_agra_date_ram_bagh
-kind: normal
-title: 皇帝の不満リスト
-description: インドへの文句を書き残した初代皇帝の庭で、二人もインドの不満リストを作る。
-clear_title: 不満リストの裏側
-clear_description: 初代皇帝にならって、インドの不満リストを作った。裏返すと、帰ったら恋しくなるもののリストになっていた。
-min_romance_stage: 1
-destination: agra_ram_bagh
-reward_only_once: true
-background: gt_bg_agra_ram_bagh
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_ram_bagh_memory
 title: 皇帝の不満リスト
 description: メロンで泣いた皇帝の庭で、裏返した不満リスト。日本の味がしないのに懐かしいマギー。
@@ -35,11 +17,12 @@ description: メロンで泣いた皇帝の庭で、裏返した不満リスト�
 
 // 【3】
 === gt_agra_date_ram_bagh ===
-# scene: date
+# scene
 # title: 皇帝の不満リスト
 # when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # on_done: money -80
+# on_done: count dates
 # background: gt_bg_agra_ram_bagh
 # speaker: narrator
 # photo: gt_album_a086 # photo_caption: 最初の皇帝の、静かな庭

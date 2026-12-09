@@ -11,24 +11,6 @@ description: The tomb of a poet and high official, Afzal Khan. It is known for i
 background: gt_bg_agra_chini_rauza
 :::
 
-::: date gt_agra_date_chini_rauza
-kind: normal
-title: The Two Stand-Ins
-description: You stand in for a late couple at a photographer's test shoot. Even a kneeling pose.
-clear_title: A Little Color Left
-clear_description: In a tomb where a little of the colored tile remains, you stood in for the photographer's test shoot. The real couple's "haan (yes)" could be heard even from behind the pillar.
-min_romance_stage: 1
-destination: agra_chini_rauza
-reward_only_once: true
-background: gt_bg_agra_chini_rauza
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_chini_rauza_memory
 title: The Two Stand-Ins
 description: A test shoot, kneeling as stand-ins in a tomb where a little peeled tile remains.
@@ -36,10 +18,11 @@ description: A test shoot, kneeling as stand-ins in a tomb where a little peeled
 
 // 【3】
 === gt_agra_date_chini_rauza ===
-# scene: date
+# scene
 # title: The Two Stand-Ins
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
+# on_done: count dates
 # background: gt_bg_agra_chini_rauza
 # speaker: narrator
 On the east bank of the Yamuna, at the end of a narrow road, a square tomb stood alone. It was Chini ka Rauza.
