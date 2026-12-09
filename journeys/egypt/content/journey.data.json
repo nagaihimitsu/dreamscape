@@ -479,7 +479,7 @@
             },
             {
               "not": {
-                "datePlayed": "eg_cairo_date_answer"
+                "sceneDone": "eg_cairo_date_answer"
               }
             }
           ]

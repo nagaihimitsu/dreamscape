@@ -20,31 +20,20 @@ description: 一枚か二枚の大きな三角の帆で走る、ナイルの木�
 background: eg_bg_cairo_nile_felucca
 :::
 
-::: date eg_cairo_date_nile_felucca
-kind: normal
-title: 行きは風、帰りは川
-description: ナイルの帆船ファルーカで、風を受けて川を上り、帆を下ろして流れで戻る。船頭は、川の上でだけよく話す。
-destination: cairo_nile_felucca
-background: eg_bg_cairo_nile_felucca
-choice_count: 2
-effect_count: 2
-clear_title: 川の上だけの話
-clear_description: 風で川を上り、流れに乗って戻ってきた。船頭のアッバースは、帆と風だけでルクソールまで上ってみたいと、川の上でだけ言った。
-:::
-
 ::: memory eg_cairo_date_nile_felucca_memory
 title: 行きは風、帰りは川
 description: ナイルのファルーカで、風を受けて上り、流れに任せて戻った。風が止んだとき、{heroine_name}は舵を持ってみたいと自分から言った。
 :::
 
 === eg_cairo_date_nile_felucca ===
-# scene: date
+# scene
 # title: 行きは風、帰りは川
 # when: count cairo_stories >= 1
-# when: not date eg_cairo_date_confession
+# when: not done eg_cairo_date_confession
 # hint: カイロの観光を一つ終えてから
 # person: eg_abbas
 # person: eg_cairo_felucca_boy
+# on_done: count dates
 # background: eg_bg_cairo_nile_felucca
 # speaker: narrator
 # term: eg_term_felucca
@@ -370,20 +359,6 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 船はまた南へ傾いて走りだす。
 ->->
 
-::: date eg_cairo_date_confession
-kind: confession
-title: 行きは風、帰りは
-description: カイロに戻ってから、彼女のほうから誘われた。「川の上に、出てみたい」。川岸で、年配の船頭が帆の綱をほどいている。
-min_romance_stage: 1
-min_affection: 0
-reward_only_once: true
-background: eg_bg_cairo_nile_felucca
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 1
-:::
-
 // ───── 告白のデート（kind: confession。彼女から。DESIGN 6章「告白のデート」・11章、SCENE_PLAN 7章）。romance/date_catalog.json の eg_cairo_date_confession。
 // 地図に出るのは、ルクソールのクリアの後、すり替えの朝を見た後、まだ恋人でないとき（頭の # when:）。一度だけ（repeatable: false）。
 // 場所は、帰りのカイロのナイルのファルーカ。北風で帆が南へふくらむ（行き）、帆を下ろして流れで北へ戻る（帰り）。
@@ -395,15 +370,17 @@ effect_count: 1
 // ふつうのファルーカのデートは、告白の後には地図に出ない（頭の # when:）。ヤーシーンは出さない（二人と船頭だけの船）。
 // 選択は、どの道も2回（帆の綱の時に1回、返事の後に1回。choiceCount）。
 === eg_cairo_date_confession ===
-# scene: date
+# scene
 # title: 行きは風、帰りは
+# confession
 # when: city luxor
 # when: seen eg_cairo_hazem_swap
 # when: not couple
 # person: eg_abbas
+# sources: none
 # background: eg_bg_cairo_nile_felucca
 # bgm: immersed
-{ cond("date eg_cairo_date_nile_felucca"):
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: narrator
     川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
     # speaker: heroine
@@ -416,7 +393,7 @@ effect_count: 1
     # emotion: shy
     今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
 }
-{ cond("date eg_cairo_date_nile_felucca"):
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: eg_abbas
     来たな。……南の風の話を、聞かせてくれ
     # speaker: heroine

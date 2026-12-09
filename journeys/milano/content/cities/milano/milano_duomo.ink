@@ -291,23 +291,6 @@ description: 大聖堂の尖塔を見上げ、広場を歩く。
 background: milano_walk_landmark
 :::
 
-::: date milano_walk_01
-kind: normal
-title: わたしを探す一枚
-description: ドゥオモ広場で、観光写真の隅に自分から写り込む。
-min_romance_stage: 1
-min_affection: 0
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_walk_landmark
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-destination: milano_duomo_square_walk
-:::
-
 ::: memory sound_memory_walk_01
 title: わたしを探す一枚
 description: 広場を渡って自分から写真に入った。
@@ -316,8 +299,10 @@ description: 広場を渡って自分から写真に入った。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_walk_01 ===
-# scene: date
+# scene
 # title: わたしを探す一枚
+# when: count milano_stories >= 1
+# on_done: count dates
 # background: milano_walk_landmark
 # speaker: narrator
 ドゥオモ広場で、彼女がカメラを差し出した。自分はポーズを取らず、広場の人の流れに混じるつもりらしい。

@@ -2212,7 +2212,7 @@
             },
             {
               "not": {
-                "datePlayed": "gt_jaipur_date_her_confession"
+                "sceneDone": "gt_jaipur_date_her_confession"
               }
             }
           ]

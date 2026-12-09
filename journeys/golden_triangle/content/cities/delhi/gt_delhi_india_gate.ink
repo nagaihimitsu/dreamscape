@@ -11,24 +11,6 @@ description: 植民地期に造られた戦没者記念門。現在は首都の�
 background: gt_bg_delhi_india_gate
 :::
 
-::: date gt_delhi_date_india_gate
-kind: normal
-title: 十三人目
-description: 戦没者の門の前の芝生で、ハリヤーナーから来た十二人の家族に、写真を頼まれる。
-clear_title: 揚げパンと、気の早い質問
-clear_description: 戦没者の門の前の芝生で、ハリヤーナーから来た十二人の家族の写真を撮り、刻まれた名前を一緒に探した。帰りぎわ、揚げパンと、祖母からの気の早い質問をもらった。
-min_romance_stage: 1
-destination: delhi_india_gate
-reward_only_once: true
-background: gt_bg_delhi_india_gate
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_india_gate_memory
 title: 十三人目
 description: インド門の芝生で、知らない家族の写真に、一人だけ顔立ちの違う人が入った。名前を探す祖母と、続いていく家族と。
@@ -36,10 +18,11 @@ description: インド門の芝生で、知らない家族の写真に、一人�
 
 // 【3】
 === gt_delhi_date_india_gate ===
-# scene: date
+# scene
 # title: 十三人目
 # when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_delhi_india_gate
 # speaker: narrator
 # term: gt_term_tiffin

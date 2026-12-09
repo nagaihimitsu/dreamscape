@@ -51,7 +51,7 @@ INCLUDE modules.ink
     # term: gt_term_akbar
     # voice: gt_agra_tour_morning_samir_008
     はい。叔父の弟子で、女のガイドは、彼女だけです。皇帝アクバルと、お妃の恋の話なら、ルクサーナも、ちゃんと泣かせます
-    { cond("date gt_agra_date_mariam_tomb"):
+    { cond("done gt_agra_date_mariam_tomb"):
         # speaker: heroine
         # voice: gt_agra_tour_morning_008
         そのお妃、ジョーダーって呼ばれるのかな。マリアムさんのお墓で、あとから付いた名前かもしれないって、聞いたんです
@@ -94,7 +94,7 @@ INCLUDE modules.ink
     # speaker: narrator
     # emotion: surprised
     言い終えてから、彼女は自分で少し驚いた顔をした。断る言葉が、思ったより先に出たらしい。
-    { cond("date gt_agra_date_mariam_tomb"):
+    { cond("done gt_agra_date_mariam_tomb"):
         # speaker: heroine
         # voice: gt_agra_tour_morning_002
         それに、ジョーダーって名前、あとから広まった呼び名かもしれないって、聞きました
@@ -646,7 +646,7 @@ HORN OK PLEASE。
 # speaker: narrator
 # pause: 700
 中庭の風が、一瞬止まったような気がした。ルクサーナの目が、少し潤んでいる。話している本人が、いちばん先に。
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: heroine
     # emotion: serious
     # voice: gt_agra_tour_guide_palace_002
@@ -665,7 +665,7 @@ HORN OK PLEASE。
 }
 # speaker: narrator
 ルクサーナは、目元をショールの端で押さえた。それから、思いがけないほど普通の声で言った。
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: gt_rukhsana
     # voice: gt_agra_tour_guide_palace_rukhsana_008
     知っています。当時の記録に、その名前は出てきません。ガイドの試験にも出ました
@@ -764,7 +764,7 @@ HORN OK PLEASE。
 # reaction: heroine,surprised,sparkle
 # voice: gt_agra_tour_guide_palace_011
 船！　お姫さまの話だと思ってたら、船主さんの話だった
-{ cond("date gt_agra_date_mariam_tomb"):
+{ cond("done gt_agra_date_mariam_tomb"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_agra_tour_guide_palace_012

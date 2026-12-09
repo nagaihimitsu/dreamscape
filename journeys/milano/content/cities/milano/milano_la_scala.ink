@@ -281,23 +281,6 @@ description: 開演を待つ人の流れを見ながら、舞台に立つこと�
 background: milano_la_scala_date
 :::
 
-::: date milano_la_scala_date_01
-kind: normal
-destination: milano_la_scala
-title: 故意のアンコール
-description: スカラ座前で、彼女は子供の頃に言えなかった台詞を練習する。
-min_romance_stage: 1
-min_affection: 0
-when: done milano_galleria_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_la_scala_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_la_scala_date_01
 title: 故意のアンコール
 description: 自分の番を最後まで待った。
@@ -306,8 +289,10 @@ description: 自分の番を最後まで待った。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_la_scala_date_01 ===
-# scene: date
+# scene
 # title: 故意のアンコール
+# when: done milano_galleria_01
+# on_done: count dates
 # background: milano_la_scala_date
 # speaker: narrator
 スカラ座前の広場で彼女が一礼した。拍手をすると手で制される。

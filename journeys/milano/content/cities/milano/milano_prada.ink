@@ -10,23 +10,6 @@ description: 古い蒸留所と現代美術の空間を歩く。
 background: milano_fondazione_prada_date
 :::
 
-::: date milano_fondazione_prada_date_01
-kind: normal
-destination: milano_fondazione_prada
-title: 金色のせいにする
-description: プラダ財団の金色の建物を前に、自分で選んだ派手な服の話になる。
-min_romance_stage: 1
-min_affection: 0
-when: done milano_last_supper_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_fondazione_prada_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_fondazione_prada_date_01
 title: 金色のせいにする
 description: 金色の外壁の前で、着たい服の話をした。
@@ -35,8 +18,10 @@ description: 金色の外壁の前で、着たい服の話をした。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_fondazione_prada_date_01 ===
-# scene: date
+# scene
 # title: 金色のせいにする
+# when: done milano_last_supper_01
+# on_done: count dates
 # background: milano_fondazione_prada_date
 # speaker: narrator
 元蒸留所を生かしたプラダ財団。金色の建物の前で、彼女は上着を一度脱いで、すぐに着直した。

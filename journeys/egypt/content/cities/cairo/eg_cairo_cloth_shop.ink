@@ -42,7 +42,7 @@ terms: eg_term_galabeya
 # background: eg_bg_cairo_muizz_street
 # speaker: narrator
 ムイッズ通りから一本入った脇道に、布の店がある。間口いっぱいに、色とりどりの長い服が吊るしてあった。
-{ cond("date eg_cairo_date_muizz_street"):
+{ cond("done eg_cairo_date_muizz_street"):
     # speaker: eg_hanan
     いらっしゃい。……あら、ズワイラ門まで布を運んでくれた人たち
     # speaker: eg_hanan
@@ -55,7 +55,7 @@ terms: eg_term_galabeya
 # speaker: heroine
 # emotion: surprised
 え、そうですか？
-{ cond("date eg_cairo_date_muizz_street"):
+{ cond("done eg_cairo_date_muizz_street"):
     # speaker: eg_hanan
     # cutin: name
     # term: eg_term_galabeya

@@ -88,6 +88,19 @@ export function isCompletedTravelEvent(state: GameState, eventId: string): boole
   const date = dates.find((item) => item.id === eventId);
   return !!date && (date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(eventId);
 }
+/**
+ * The scenes the current city's map starts that free time's row shows as a locked card with their writer's hint while Debug
+ * mode is on (`# hint:`, 2026-11-13; a scene's from docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
+ * scene with a hint whose map condition (`# when:` / `# until:`) does not hold now, and that is not done (unless it repeats).
+ */
+export function hintedLockedScenes(state: GameState): { sceneId: string; hintJa: string }[] {
+  return getCityContent(state.currentCityId).travel.events.flatMap((event) => {
+    const scene = sceneWithoutMoment(event.id);
+    return scene?.hint && scene.when && event.contentStatus !== "pending_content" && !meets(state, scene.when) &&
+      !isCompletedTravelEvent(state, event.id) ? [{ sceneId: scene.id, hintJa: scene.hint }] : [];
+  });
+}
+
 /** Visibility is shared by destination selection, map markers and wait shortcuts. */
 export function isTravelEventVisible(state: GameState, event: TravelEvent): boolean {
   if (isCompletedTravelEvent(state, event.id) || !isTravelEventUnlocked(state, event.id)) return false;

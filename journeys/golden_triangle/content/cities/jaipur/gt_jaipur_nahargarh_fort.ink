@@ -13,24 +13,6 @@ description: ジャイプール市街を望む丘上の城。
 background: gt_bg_jaipur_nahargarh_fort
 :::
 
-::: date gt_jaipur_date_nahargarh_fort
-kind: normal
-title: 同じ形の部屋
-description: 王妃の部屋が同じ造りで並ぶ宮殿で、かくれんぼ。王が廊下を通って会いに来たと伝わる建物。
-clear_title: 正面から来てほしい
-clear_description: 同じ形の部屋が並ぶ宮殿で、かくれんぼをした。王が廊下から通ったという部屋の前で、{heroine_name}は「待つだけじゃなくて、自分からも行きたい」と言った。
-min_romance_stage: 1
-destination: jaipur_nahargarh_fort
-reward_only_once: true
-background: gt_bg_jaipur_nahargarh_fort
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_nahargarh_fort_memory
 title: 同じ形の部屋
 description: 同じ形の部屋の迷路で探し合ったかくれんぼ。廊下ではなく、正面から。
@@ -38,10 +20,11 @@ description: 同じ形の部屋の迷路で探し合ったかくれんぼ。廊�
 
 // 【3】
 === gt_jaipur_date_nahargarh_fort ===
-# scene: date
+# scene
 # title: 同じ形の部屋
 # when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_jaipur_nahargarh_fort
 # speaker: narrator
 # photo: gt_album_j073 # photo_caption: 碁盤の目の旧市街

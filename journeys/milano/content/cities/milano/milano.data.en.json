@@ -9841,577 +9841,6 @@
     ]
   },
   "catalogs": {
-    "romance/date_catalog.json": {
-      "schemaVersion": 1,
-      "dates": [
-        {
-          "id": "milano_cafe_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_walk_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_invitation_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_night_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_confession_01",
-          "validationContexts": [
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "confessionResult": "rejected",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "confessionResult": "deferred",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": true,
-              "confessionResult": "accepted",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "confessionResult": "rejected",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": false,
-              "confessionResult": "deferred",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "confessionResult": "accepted",
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false,
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "confessionResult": "accepted",
-              "endingReached": false,
-              "memoryIds": [
-                "sound_memory_maurizio_date_sound"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "milano_reassurance_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_answer_01",
-          "validationContexts": [
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "confessionResult": "rejected",
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": true,
-              "confessionResult": "accepted",
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "confessionResult": "rejected",
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "confessionResult": "accepted",
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": false,
-              "confessionResult": "rejected",
-              "endingReached": false
-            }
-          ]
-        },
-        {
-          "id": "milano_city_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_la_scala_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_brera_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_navigli_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_san_satiro_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_starbucks_roastery_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_fondazione_prada_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false,
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false,
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false,
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false,
-              "memoryIds": []
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true,
-              "memoryIds": []
-            }
-          ]
-        },
-        {
-          "id": "milano_rain_pause_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": false,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_recovery_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": false,
-              "endingReached": false
-            }
-          ]
-        },
-        {
-          "id": "milano_novecento_date_01",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        },
-        {
-          "id": "milano_maurizio_date_sound",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        }
-      ]
-    },
     "romance/date_destinations.json": {
       "schemaVersion": 1,
       "destinations": [
@@ -10860,6 +10289,322 @@
               "brera_show"
             ]
           }
+        },
+        {
+          "id": "milano_brera_date_01",
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera (official)",
+              "title": "10 Masterpieces for you — The kiss by Francesco Hayez",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/10-masterpieces-for-you/",
+              "checkedAt": "2026-10-31",
+              "claimType": "interpretation",
+              "claimJa": "The official audio guide explains that it looks like a goodbye kiss because the man has one foot on a step. It also says the shadow of a person can be seen on the wall on the left. It is not certain that it is a goodbye, or whose shadow it is."
+            },
+            {
+              "publisher": "Pinacoteca di Brera (official)",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The official artwork page says The Kiss is by Francesco Hayez and was made in 1859."
+            },
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-11-02",
+              "claimType": "interpretation",
+              "claimJa": "The museum reads the colors of the clothes as a hint of the two countries' flags."
+            }
+          ]
+        },
+        {
+          "id": "milano_cafe_01",
+          "sources": [
+            {
+              "publisher": "Starbucks Stories EMEA",
+              "title": "The historic, weird and wonderful former lives of Starbucks stores across EMEA",
+              "url": "https://stories.starbucks.com/emea/stories/2024/the-historic-weird-and-wonderful-former-lives-of-starbucks-stores-across-emea/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "Milan's Roastery, in Piazza Cordusio, opened in 2018 in a building that was once used as a post office."
+            },
+            {
+              "publisher": "Starbucks Reserve Roastery Milano (official)",
+              "title": "Explore by Bar",
+              "url": "https://www.roastery.starbucks.it/explorebybar",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The official guide says that at the Milan Roastery, you can watch the roasting process from all around."
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "Milan Roastery Factsheet — Design and Experience",
+              "url": "https://stories.starbucks.com/uploads/2018/09/Milan_Roastery_Factsheet_-_Design_and_Experience_ENG-1.pdf",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "The beans go to the roaster through clear tubes, and after roasting, they go to the coffee bar through copper tubes."
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "9 beautiful Starbucks patios around the world",
+              "url": "https://about.starbucks.com/stories/2025/9-beautiful-starbucks-patios-around-the-world/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "You can watch small-batch roasting and choose beans."
+            }
+          ]
+        },
+        {
+          "id": "milano_city_date_01",
+          "sources": [
+            {
+              "publisher": "Lombardia Beni Culturali (Lombardy Region cultural heritage portal)",
+              "title": "Galleria Vittorio Emanuele II — SIRBeC LMD80-00142",
+              "url": "https://www.lombardiabeniculturali.it/architetture/schede/LMD80-00142/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "The region's cultural heritage portal explains the plan for a covered walkway that connects Piazza del Duomo and Piazza della Scala."
+            },
+            {
+              "publisher": "inLombardia (Lombardy Region tourist board)",
+              "title": "Vittorio Emanuele Gallery",
+              "url": "https://www.in-lombardia.it/en/tourism-in-lombardy/tourism-milan/monuments-milan/vittorio-emanuele-gallery",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The Galleria is also called \"Milan's living room,\" and it has a glass and iron roof."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Galleria Vittorio Emanuele II",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "The passage that connects the two squares is a social place for the city."
+            }
+          ]
+        },
+        {
+          "id": "milano_fondazione_prada_date_01",
+          "sources": [
+            {
+              "publisher": "Fondazione Prada",
+              "title": "Milan",
+              "url": "https://www.fondazioneprada.org/visit/visit-milan/?lang=en",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The foundation's Milan site reuses a former distillery from the 1910s, combining seven existing buildings with three new ones."
+            },
+            {
+              "publisher": "Fondazione Prada",
+              "title": "Robert Gober / Louise Bourgeois",
+              "url": "https://www.fondazioneprada.org/project/louise-bourgeois/%3Flang%3Den",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "They kept the shape of the old distillery and made the outside of the building gold."
+            }
+          ]
+        },
+        {
+          "id": "milano_la_scala_date_01",
+          "sources": [
+            {
+              "publisher": "Teatro alla Scala (official)",
+              "title": "History — 1776",
+              "url": "https://www.teatroallascala.org/en/the-theater/history.html",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "According to the official timeline, the old Teatro Ducale was lost in a fire in 1776. The owners of its boxes paid to build the new theater, and La Scala opened in 1778."
+            },
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "Curios at La Scala",
+              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "In the early theater, the families who owned boxes chose the interior decoration."
+            }
+          ]
+        },
+        {
+          "id": "milano_maurizio_date_sound",
+          "sources": [
+            {
+              "publisher": "YesMilano",
+              "title": "Let’s visit San Maurizio church",
+              "url": "https://www.yesmilano.it/en/whats-on/all-events/lets-visit-san-maurizio-church",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "A wall divides the long, rectangular nave in two. In the past, ordinary worshippers and nuns took part in Mass from different sides."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Let’s visit San Maurizio church",
+              "url": "https://www.yesmilano.it/en/whats-on/all-events/lets-visit-san-maurizio-church",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "A wall divides the nave in two, and nuns and ordinary worshippers took part in Mass in separate spaces."
+            },
+            {
+              "publisher": "Comune di Milano (City of Milan, official)",
+              "title": "Culture. From Friday 9th the church of San Maurizio al Monastero Maggiore in Corso Magenta will reopen to the public",
+              "url": "https://www2.comune.milano.it/en/-/cultura.-da-venerdi-9-riapre-al-pubblico-la-chiesa-di-san-maurizio-al-monastero-maggiore-in-corso-magenta",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "Wall paintings and other decoration remain both in the worshippers' hall and in the nuns' choir."
+            }
+          ]
+        },
+        {
+          "id": "milano_navigli_date_01",
+          "sources": [
+            {
+              "publisher": "inLOMBARDIA (Lombardy Region tourist information)",
+              "title": "Vicolo dei Lavandai",
+              "url": "https://www.in-lombardia.it/en/vicolo-dei-lavandai",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The regional tourist information says this lane is along the Naviglio Grande and that stones used for washing are still there. The water channel took its water from the canal."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "A Walk on the Navigli",
+              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "The old port and the waterside are places where people of the city take walks. Stone washing places remain on Vicolo dei Lavandai."
+            }
+          ]
+        },
+        {
+          "id": "milano_night_01",
+          "sources": [
+            {
+              "publisher": "inLombardia (Lombardy Region tourist board)",
+              "title": "La Milano dei ballatoi",
+              "url": "https://www.in-lombardia.it/en/tourism-in-lombardy/tourism-milan/la-milano-dei-ballatoi",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "A traditional Milan casa di ringhiera has a shared walkway that connects the doors of the homes."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "A Walk on the Navigli",
+              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "The old port and the waterside are places where people of the city take walks. Stone washing places remain on Vicolo dei Lavandai."
+            }
+          ]
+        },
+        {
+          "id": "milano_novecento_date_01",
+          "sources": [
+            {
+              "publisher": "Museo del Novecento",
+              "title": "Sala Fontana",
+              "url": "https://www.museodelnovecento.org/percorsi/sala-fontana",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "The Fontana Room has a neon work by Lucio Fontana made of bent tubes."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Museo del Novecento",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/museo-del-novecento",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "You can see the Duomo from the Fontana Room."
+            },
+            {
+              "publisher": "Comune di Milano",
+              "title": "Sala Fontana",
+              "url": "https://www.museodelnovecento.org/percorsi/sala-fontana",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "Fontana's neon work is made of tubes bent by hand."
+            }
+          ]
+        },
+        {
+          "id": "milano_san_satiro_date_01",
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera (official)",
+              "title": "Cristo alla colonna",
+              "url": "https://pinacotecabrera.org/collezioni/collezione-on-line/cristo-alla-colonna/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "According to the Pinacoteca di Brera's notes on an artwork, San Satiro church did not have enough space for a choir, so Bramante made the space look bigger with a fake vault made of stucco."
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Chiesa di Santa Maria presso San Satiro: accessibility",
+              "url": "https://www.yesmilano.it/en/accessibility-venues/chiesa-di-santa-maria-presso-san-satiro-accessibility",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "False depth made up for the lack of space caused by the road behind it."
+            }
+          ]
+        },
+        {
+          "id": "milano_starbucks_roastery_date_01",
+          "sources": [
+            {
+              "publisher": "Starbucks Stories EMEA",
+              "title": "The historic, weird and wonderful former lives of Starbucks stores across EMEA",
+              "url": "https://stories.starbucks.com/emea/stories/2024/the-historic-weird-and-wonderful-former-lives-of-starbucks-stores-across-emea/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "Milan's Roastery, in Piazza Cordusio, opened in 2018 in a building that was once used as a post office."
+            },
+            {
+              "publisher": "Starbucks Reserve Roastery Milano (official)",
+              "title": "Explore by Bar",
+              "url": "https://www.roastery.starbucks.it/explorebybar",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "The official guide says that at the Milan Roastery, you can watch the roasting process from all around."
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "Milan Roastery Factsheet — Design and Experience",
+              "url": "https://stories.starbucks.com/uploads/2018/09/Milan_Roastery_Factsheet_-_Design_and_Experience_ENG-1.pdf",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "The beans go to the roaster through clear tubes, and after roasting, they go to the coffee bar through copper tubes."
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "9 beautiful Starbucks patios around the world",
+              "url": "https://about.starbucks.com/stories/2025/9-beautiful-starbucks-patios-around-the-world/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "You can watch small-batch roasting and choose beans."
+            }
+          ]
+        },
+        {
+          "id": "milano_walk_01",
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano (the foundation that runs the cathedral)",
+              "title": "Madonnina Main Spire",
+              "url": "https://www.duomomilano.it/en/spire/madonnina-main-spire/?id_guglia=135",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "When the Pirelli Tower was built taller than the statue of the Virgin Mary, a copy of the statue was put on its roof."
+            },
+            {
+              "publisher": "Veneranda Fabbrica del Duomo",
+              "title": "Archaeological Area",
+              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "Remains of earlier places of worship are still under the square."
+            }
+          ]
         }
       ]
     },

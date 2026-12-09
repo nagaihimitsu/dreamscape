@@ -54,7 +54,7 @@ If I explain it, it's boring.
 === gt_post_delhi_india_gate ===
 # post: heroine
 # images: gt_album_d054 gt_album_d056 gt_album_d057 gt_album_d058 gt_album_d061 gt_album_d062
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # likes: gt_kamla
 # likes: gt_roohi if met gt_roohi
 Twelve more relatives
@@ -79,7 +79,7 @@ Dadi said, "See?"
 === gt_post_delhi_chandni_chowk ===
 # post: heroine
 # images: gt_album_d044 gt_album_d047 gt_album_d048 gt_album_d049 gt_album_d051 gt_album_d052
-# when: date gt_delhi_date_chandni_chowk
+# when: done gt_delhi_date_chandni_chowk
 "Enough" means "bus"
 
 = kamla_said
@@ -112,7 +112,7 @@ I heard you cried all night
 === gt_post_delhi_agrasen_baoli ===
 # post: heroine
 # images: gt_album_d073 gt_album_d077 gt_album_d081
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # likes: gt_roohi if met gt_roohi
 My first scream ever came out as a question
 
@@ -140,7 +140,7 @@ The bonus is getting more views than the main one
 # post: gt_monu
 # images: gt_album_d056
 # where: delhi_india_gate
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # when: not flag gt_delhi_photo_both_in
 # when: not flag gt_delhi_india_gate_ice
 The thirteenth person is a foreigner
@@ -184,7 +184,7 @@ Half of it was dropped by the great-grandchild
 # post: gt_kunal
 # images: gt_album_d080 gt_album_d078
 # where: delhi_agrasen_baoli
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 New video. Two real screams
 
 = heroine
@@ -206,7 +206,7 @@ Don't watch it at night
 # post: gt_monu
 # images: gt_sns_monu_village
 # where: A village in Haryana
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 Dadi's movie night in the village
 
 = heroine
@@ -220,7 +220,7 @@ Third showing today
 === gt_post_delhi_kunal_location ===
 # post: gt_kunal
 # images: gt_sns_kunal_location
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # when: city delhi
 # likes: gt_roohi if met gt_roohi
 Scouting the next spot
@@ -320,7 +320,7 @@ It's cheap. If it rusts, it becomes a lesson
 # post: gt_suresh
 # images: gt_sns_suresh_desk
 # when: done gt_delhi_main_humayun_tomb_battle
-# likes: gt_meena if date gt_delhi_date_lodhi_garden
+# likes: gt_meena if done gt_delhi_date_lodhi_garden
 Nothing special to report today
 
 = mehr
@@ -333,7 +333,7 @@ No objection
 # post: gt_meena
 # images: gt_sns_meena_book
 # when: done gt_delhi_main_humayun_tomb_battle
-# when: date gt_delhi_date_lodhi_garden
+# when: done gt_delhi_date_lodhi_garden
 Second pressed flower now
 
 = heroine
@@ -370,7 +370,7 @@ My son taught me again
 # post: gt_harbans
 # images: gt_sns_harbans_roti
 # where: delhi_bangla_sahib
-# when: date gt_delhi_date_bangla_sahib
+# when: done gt_delhi_date_bangla_sahib
 Everything in the evening batch is perfectly round. Boring
 
 = heroine
@@ -465,7 +465,7 @@ Withdrawn. Blame the pillar
 # post: gt_monu
 # images: gt_sns_monu_bridal_cloth
 # where: The cloth shop in the village
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # when: couple
 Dadi has started picking out wedding cloth
 

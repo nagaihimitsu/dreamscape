@@ -199,6 +199,11 @@ export const sceneEntrySchema = z.object({
   observe: id.optional(),
   /** `# confession` / `# confession: answer` (docs/17 stage 4a; SCENE_CONFESSIONS): the scene decides the confession. */
   confession: z.enum(SCENE_CONFESSIONS).optional(),
+  /**
+   * `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): a scene the map starts. While its map condition does not hold, free
+   * time's row shows a locked card with these words, with Debug mode on only (travel-game.ts hintedLockedScenes).
+   */
+  hint: z.string().min(1).optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */
   conds: z.array(z.string()),
   /** The scene's knot and every knot it calls (helper knots), for the fingerprint. */
@@ -271,13 +276,18 @@ export const storyStateCatalogSchema = z.object({
 }).strict();
 export type StoryStateCatalog = z.infer<typeof storyStateCatalogSchema>;
 
+/** A scene's source: a quiz's, and a hypothesis too (a date's destination's facts moved here: docs/17 stage 4b-1). */
+const sceneSourceSchema = quizQuestionSchema.shape.sources.element.extend({
+  claimType: z.enum(["documented_fact", "interpretation", "hypothesis", "legend"]),
+});
+
 /**
  * The scene JSON (`scenes/catalog.json`, 3.7): what tags cannot say, by scene ID. Stage 3a
  * reads `sources` (B4); an encounter's quiz stays a catalog encounter's (encounters/catalog.json).
  */
 export const sceneDataCatalogSchema = z.object({
   schemaVersion: z.literal(1),
-  scenes: z.array(z.object({ id, sources: z.array(quizQuestionSchema.shape.sources.element).min(1).optional(),
+  scenes: z.array(z.object({ id, sources: z.array(sceneSourceSchema).min(1).optional(),
     /** The scene's reasoning quiz: its case file and answer (sceneReasoningDataSchema; docs/17 stage 2). */
     reasoning: sceneReasoningDataSchema.optional() }).strict()
     .refine((item) => item.sources !== undefined || item.reasoning !== undefined, "A scene's item gives its sources or its reasoning")).default([]),

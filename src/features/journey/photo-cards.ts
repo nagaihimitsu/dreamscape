@@ -52,20 +52,20 @@ export const STAY_CARD_ID = ":stay";
 /** The id of the city's shop's card (2026-11-20; no place id starts with a colon). */
 export const SHOP_CARD_ID = ":shop";
 
-/** The id of a locked date's card (`:locked:<date ID>`; no place id starts with a colon). */
+/** The id of a locked scene's card (`:locked:<scene ID>`; no place id starts with a colon). */
 const LOCKED_PREFIX = ":locked:";
-export const lockedCardId = (dateId: string): string => `${LOCKED_PREFIX}${dateId}`;
+export const lockedCardId = (sceneId: string): string => `${LOCKED_PREFIX}${sceneId}`;
 
 /**
- * A card of the row: 「待機」 (the waits), a place, a date not open yet whose writer gave it a hint (`# hint:`, 2026-11-13;
- * date-rules.ts hintedLockedDates; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテル」 (休む)
+ * A card of the row: 「待機」 (the waits), a place, a scene the map starts not open yet whose writer gave it a hint (`# hint:`,
+ * 2026-11-13; travel-game.ts hintedLockedScenes; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテル」 (休む)
  * or the city's shop (its outfits; 2026-11-20, shop/catalog.json: `nameJa` is its name; `enters`: a talking shop's scenes can
  * run now, so a swipe up goes in, occasion.ts shopScenesNow; 2026-11-28).
  */
 export type RowCard =
   | { kind: "wait"; id: typeof WAIT_CARD_ID }
   | { kind: "place"; id: string; entry: PhotoCardEntry }
-  | { kind: "locked"; id: string; dateId: string; hintJa: string }
+  | { kind: "locked"; id: string; sceneId: string; hintJa: string }
   | { kind: "tour"; id: typeof TOUR_CARD_ID }
   | { kind: "stay"; id: typeof STAY_CARD_ID }
   | { kind: "shop"; id: typeof SHOP_CARD_ID; nameJa: string; enters: boolean };
@@ -76,22 +76,22 @@ export type RowCard =
  * into now; 2026-11-20 user decision).
  * A destination not open yet is not in the row (2026-11-13 user decision: it joins as a new card once it opens,
  * newCardIds); a place open but not usable now (its hours, the way back by 21:00) is, with its reasons. Only while
- * Debug mode is on (`debug`, the writer's check) do the dates not open yet whose writer gave a hint (`locked`, in their
+ * Debug mode is on (`debug`, the writer's check) do the map's scenes not open yet whose writer gave a hint (`locked`, in their
  * order) stand as locked cards after the places'.
  */
 export function rowCards(entries: readonly PhotoCardEntry[], { tour, shop = null, locked = [], debug = false }: {
   tour: boolean;
   shop?: { nameJa: string; enters: boolean } | null;
-  locked?: readonly { dateId: string; hintJa: string }[];
+  locked?: readonly { sceneId: string; hintJa: string }[];
   debug?: boolean;
 }): RowCard[] {
   const places = entries.map((entry): RowCard => ({ kind: "place", id: entry.place.id, entry }));
-  const lockedCards = debug ? locked.map((date): RowCard => ({ kind: "locked", id: lockedCardId(date.dateId), dateId: date.dateId, hintJa: date.hintJa })) : [];
+  const lockedCards = debug ? locked.map((scene): RowCard => ({ kind: "locked", id: lockedCardId(scene.sceneId), sceneId: scene.sceneId, hintJa: scene.hintJa })) : [];
   return [{ kind: "wait", id: WAIT_CARD_ID }, ...places, ...lockedCards, ...(tour ? [{ kind: "tour", id: TOUR_CARD_ID } as const] : []),
     { kind: "stay", id: STAY_CARD_ID }, ...(shop !== null ? [{ kind: "shop", id: SHOP_CARD_ID, ...shop } as const] : [])];
 }
 
-/** What a locked date's card says (its face's words for readers, and the live regions' when it is chosen): the writer's hint only. */
+/** What a locked scene's card says (its face's words for readers, and the live regions' when it is chosen): the writer's hint only. */
 export const lockedCardJa = (hintJa: string): string => t("まだ行けません：{hint}", { hint: hintJa });
 
 /**

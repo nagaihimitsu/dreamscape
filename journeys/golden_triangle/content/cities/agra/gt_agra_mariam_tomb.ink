@@ -11,24 +11,6 @@ description: アクバルの王妃、ジャハーンギールの母とされる�
 background: gt_bg_agra_mariam_tomb
 :::
 
-::: date gt_agra_date_mariam_tomb
-kind: normal
-title: 本当の名前
-description: 死んだ後に付いた名前で、今も呼ばれる妃の墓を歩く。
-clear_title: 呼び方の話
-clear_description: 死んだ後に付いた名前で呼ばれてきた妃の墓を歩いた。帰り道、二人がお互いをどう呼ぶかの話になった。
-min_romance_stage: 1
-destination: agra_mariam_tomb
-reward_only_once: true
-background: gt_bg_agra_mariam_tomb
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_mariam_tomb_memory
 title: 本当の名前
 description: 違う名前で呼ばれ続けた人の墓の前で、お互いの呼び方を確かめた。
@@ -36,10 +18,11 @@ description: 違う名前で呼ばれ続けた人の墓の前で、お互いの�
 
 // 【3】
 === gt_agra_date_mariam_tomb ===
-# scene: date
+# scene
 # title: 本当の名前
 # when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_agra_mariam_tomb
 # speaker: narrator
 # term: gt_term_akbar

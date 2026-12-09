@@ -12,24 +12,6 @@ description: A modern pedestrian shopping area, rebuilt, with roots in the 17th-
 background: gt_bg_delhi_chandni_chowk
 :::
 
-::: date gt_delhi_date_chandni_chowk
-kind: normal
-title: Until You Say “Bas”
-description: At a golgappa stall, the seller's hands never stop. She can't say "enough."
-clear_title: The Last One
-clear_description: You compared golgappas at the stall and learned "bas (enough)" together. What happens to the last one, you find out at night.
-min_romance_stage: 1
-destination: delhi_chandni_chowk
-reward_only_once: true
-background: gt_bg_delhi_chandni_chowk
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_chandni_chowk_memory
 title: Until You Say “Bas”
 description: The hands of the stall that never stop, and the "enough" in the name of a vehicle. Green water, sour and spicy.
@@ -37,11 +19,12 @@ description: The hands of the stall that never stop, and the "enough" in the nam
 
 // 【3】
 === gt_delhi_date_chandni_chowk ===
-# scene: date
+# scene
 # title: Until You Say “Bas”
 # when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # on_done: money -80
+# on_done: count dates
 { cond("time night"):
     # background: gt_bg_delhi_chandni_chowk_night
     # tint: off

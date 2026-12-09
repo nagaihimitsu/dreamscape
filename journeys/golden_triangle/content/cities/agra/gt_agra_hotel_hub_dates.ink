@@ -11,28 +11,17 @@ INCLUDE modules.ink
 // 告白のデートが出るのは、断られた後に新しい通常デートを1つ終えてから（# when: date_since_rejection。2026-11-15 から書く人が決める）。
 // 旅で最初の告白なので、今は通らない（このデートを繰り返せるように JSON の repeatable にしたときに通る）。
 
-::: date gt_agra_date_confession
-kind: confession
-title: 屋上の、言いたいこと
-description: アーグラの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_agra_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】
 === gt_agra_date_confession ===
-# scene: date
+# scene
 # title: 屋上の、言いたいこと
+# confession
 # when: count agra_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
+# when: stage >= 2
+# sources: none
 # background: gt_bg_agra_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -45,7 +34,7 @@ effect_count: 1
 # speaker: heroine
 # voice: gt_agra_date_confession_001
 タージの方を向いてると、なんだか、誰かの有名な恋の話の中にいるみたいで。こっち向きの方が、落ち着く
-{ cond("date gt_agra_date_chini_rauza"):
+{ cond("done gt_agra_date_chini_rauza"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_agra_date_confession_002
@@ -239,7 +228,7 @@ effect_count: 1
 // した人に明かす（あの場面では読めない。「読めなかった」と答えた人には、約束どおり声で言い直す形で）。
 // 断る・「待って」の道は、主人公から誘って言い出す。前に告白していれば、挑み直しの言い出しにする。
 // 告白のデートは、ほかのデートと同じく各都市で1回（2026-11-13。返事にかかわらず思い出になる）。アーグラは旅で最初の告白なので、
-// 下の cond("date gt_agra_date_confession")・cond("date gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
+// 下の cond("done gt_agra_date_confession")・cond("done gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
 // （JSON の repeatable）したときだけ真になる（声の収録があるので消さない）。
 // 【3】手伝いの knot：告白の前置き（選択なし）
 === gt_agra_confession_lead ===
@@ -249,7 +238,7 @@ effect_count: 1
 {
 - confession_result == "accepted":
     {
-    - cond("date gt_agra_date_reassurance"):
+    - cond("done gt_agra_date_reassurance"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_agra_confession_lead_001
@@ -257,7 +246,7 @@ effect_count: 1
         # speaker: heroine
         # voice: gt_agra_confession_lead_002
         でも、わたしが答える前に、もう一回だけ、聞かせてほしい。今度は、ちゃんと受け取るから
-    - cond("date gt_agra_date_confession"):
+    - cond("done gt_agra_date_confession"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_agra_confession_lead_003
@@ -289,7 +278,7 @@ effect_count: 1
         # voice: gt_agra_confession_lead_008
         # photo: gt_album_a124 # photo_caption: 背中の字は『まだいたい』
         背中じゃなくて、声で言うって約束したから。……はい、言った。じゃあ、次はそっちの番
-    - cond("date gt_delhi_date_lotus_temple"):
+    - cond("done gt_delhi_date_lotus_temple"):
         // ほかの答えの人：あの場面では読めなかった字を、ここで初めて明かす（2026-11-16）。
         # speaker: heroine
         # recall: gt_album_d069
@@ -306,12 +295,12 @@ effect_count: 1
     }
 - else:
     {
-    - cond("date gt_agra_date_confession"):
+    - cond("done gt_agra_date_confession"):
         # speaker: narrator
         屋上に誘ったのは、今夜もこちらだった。彼女も、たぶん分かっている。
         # speaker: narrator
         縁に腰かけたまま、こちらが口を開くのを待っていた。
-        { cond("date gt_agra_date_reassurance"):
+        { cond("done gt_agra_date_reassurance"):
             # speaker: narrator
             答えは彼女から、と一度は言われていた。それでも、言わずにいられなかった。
         }
@@ -329,27 +318,16 @@ effect_count: 1
 }
 - ->->
 
-::: date gt_agra_date_reassurance
-kind: reassurance
-title: チャイが冷めるまで
-description: 「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_agra_hotel_rooftop_night
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_agra_date_reassurance ===
-# scene: date
+# scene
 # title: チャイが冷めるまで
 # when: count agra_stories >= 1
 # when: not couple
 # when: time night
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: gt_bg_agra_hotel_rooftop_night
 # tint: off
 # bgm: stages_of_grief
@@ -398,7 +376,7 @@ effect_count: 1
         # voice: gt_agra_date_reassurance_007
         帰ったら……。帰る話は、今はちょっと、さみしいかも
     - else:
-        { cond("date gt_agra_date_ram_bagh"):
+        { cond("done gt_agra_date_ram_bagh"):
             # speaker: heroine
             # reaction: heroine,teasing,music
             # voice: gt_agra_date_reassurance_008

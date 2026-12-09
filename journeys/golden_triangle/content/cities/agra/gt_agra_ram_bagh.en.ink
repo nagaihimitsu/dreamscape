@@ -10,24 +10,6 @@ description: One of the early Mughal gardens remaining in India, laid out in the
 background: gt_bg_agra_ram_bagh
 :::
 
-::: date gt_agra_date_ram_bagh
-kind: normal
-title: The Emperor's List of Complaints
-description: In the garden of the first emperor, who wrote down his complaints about India, you two make a list of complaints about India too.
-clear_title: The Other Side of the List
-clear_description: Following the first emperor, you made a list of complaints about India. Turned over, it was a list of things you will miss when you go home.
-min_romance_stage: 1
-destination: agra_ram_bagh
-reward_only_once: true
-background: gt_bg_agra_ram_bagh
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_ram_bagh_memory
 title: The Emperor's List of Complaints
 description: In the garden of the emperor who cried over melons, a list of complaints turned over. Maggi that doesn't taste like Japan, but feels so familiar.
@@ -35,11 +17,12 @@ description: In the garden of the emperor who cried over melons, a list of compl
 
 // 【3】
 === gt_agra_date_ram_bagh ===
-# scene: date
+# scene
 # title: The Emperor's List of Complaints
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # on_done: money -80
+# on_done: count dates
 # background: gt_bg_agra_ram_bagh
 # speaker: narrator
 # photo: gt_album_a086 # photo_caption: The first emperor's quiet garden

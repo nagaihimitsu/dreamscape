@@ -19,7 +19,7 @@ INCLUDE modules.ink
 # scene
 # at: hotel jaipur_hotel_hub
 # priority: -1
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 # when: time night
 # background: gt_bg_jaipur_hotel_courtyard_night
 # tint: off
@@ -176,7 +176,7 @@ INCLUDE modules.ink
 # scene
 # at: hotel jaipur_hotel_hub
 # priority: +1
-# when: date gt_jaipur_date_jal_mahal
+# when: done gt_jaipur_date_jal_mahal
 # background: gt_bg_jaipur_hotel_hub
 # bgm: morning
 # speaker: narrator
@@ -408,7 +408,7 @@ INCLUDE modules.ink
     # voice: gt_jaipur_finale_before_envelope_007
     腕輪は、出かける直前にはめる。ナスリーンさんに、割れやすいって言われたから。今夜、からんって鳴らすの
 }
-{ cond("date gt_jaipur_date_jal_mahal"):
+{ cond("done gt_jaipur_date_jal_mahal"):
     # speaker: heroine
     # voice: gt_jaipur_finale_before_envelope_008
     メヘンディも、まだちゃんと残ってる。色、いちばん濃いときに結婚式でよかった
@@ -486,7 +486,7 @@ INCLUDE modules.ink
 # scene
 # at: scene gt_jaipur_epilogue
 # priority: -1
-# when: date gt_delhi_date_agrasen_baoli
+# when: done gt_delhi_date_agrasen_baoli
 # sources: none
 # background: gt_bg_jaipur_hawa_mahal_night
 # tint: off

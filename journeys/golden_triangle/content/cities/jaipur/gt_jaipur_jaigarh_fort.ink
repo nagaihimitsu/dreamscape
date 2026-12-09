@@ -11,24 +11,6 @@ description: ジャイプールの丘陵にある城。
 background: gt_bg_jaipur_jaigarh_fort
 :::
 
-::: date gt_jaipur_date_jaigarh_fort
-kind: normal
-title: 最後のバツ印
-description: 男の子の手描きの宝の地図をたどる。大砲、貯水槽、そして最後のバツ印へ。
-clear_title: 宝物の味
-clear_description: 男の子の手描きの宝の地図をたどると、最後のバツ印は祖父の茶屋だった。宝は出てこなかったが、甘くて濃いチャイが出てきた。
-min_romance_stage: 1
-destination: jaipur_jaigarh_fort
-reward_only_once: true
-background: gt_bg_jaipur_jaigarh_fort
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_jaigarh_fort_memory
 title: 最後のバツ印
 description: 宝の地図の最後のバツ印で飲んだ、濃くて甘いチャイ。見つからない宝。
@@ -36,11 +18,12 @@ description: 宝の地図の最後のバツ印で飲んだ、濃くて甘いチ�
 
 // 【3】
 === gt_jaipur_date_jaigarh_fort ===
-# scene: date
+# scene
 # title: 最後のバツ印
 # when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # on_done: money -20
+# on_done: count dates
 # background: gt_bg_jaipur_jaigarh_fort
 # speaker: narrator
 ジャイガル城は、アンベール城の真上の尾根にあった。

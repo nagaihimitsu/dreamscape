@@ -12,24 +12,6 @@ description: Completed in 1986 as a Baha'i house of worship. It is open to visit
 background: gt_bg_delhi_lotus_temple
 :::
 
-::: date gt_delhi_date_lotus_temple
-kind: normal
-title: Guessing the Letters on Your Back
-description: In a chapel where you must not talk, she writes letters on your back with her finger.
-clear_title: Five Letters on Your Back
-clear_description: In a chapel where you must not talk, {heroine_name} wrote letters on your back with her finger. You have not yet heard the answer to the last five letters out loud.
-min_romance_stage: 1
-destination: delhi_lotus_temple
-reward_only_once: true
-background: gt_bg_delhi_lotus_temple
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_lotus_temple_memory
 title: Guessing the Letters on Your Back
 description: In the quiet of white petals, five letters written on your back. Were there two dots or not?
@@ -37,10 +19,11 @@ description: In the quiet of white petals, five letters written on your back. We
 
 // 【3】
 === gt_delhi_date_lotus_temple ===
-# scene: date
+# scene
 # title: Guessing the Letters on Your Back
 # when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
+# on_done: count dates
 # background: gt_bg_delhi_lotus_temple
 # speaker: narrator
 # photo: gt_album_d064 # photo_caption: A white lotus beyond the lawn

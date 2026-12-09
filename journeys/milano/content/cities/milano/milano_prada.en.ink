@@ -10,23 +10,6 @@ description: Walk through an old distillery and spaces for contemporary art.
 background: milano_fondazione_prada_date
 :::
 
-::: date milano_fondazione_prada_date_01
-kind: normal
-destination: milano_fondazione_prada
-title: Blame It on the Gold
-description: In front of the golden building at Fondazione Prada, you start talking about a bright outfit she once chose herself.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_last_supper_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_fondazione_prada_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_fondazione_prada_date_01
 title: Blame It on the Gold
 description: In front of the golden walls, you talked about the clothes she wants to wear.
@@ -35,8 +18,10 @@ description: In front of the golden walls, you talked about the clothes she want
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_fondazione_prada_date_01 ===
-# scene: date
+# scene
 # title: Blame It on the Gold
+# when: done milano_last_supper_01
+# on_done: count dates
 # background: milano_fondazione_prada_date
 # speaker: narrator
 Fondazione Prada is in an old distillery. In front of the golden building, she took off her jacket, then put it right back on.

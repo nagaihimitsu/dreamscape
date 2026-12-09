@@ -81,7 +81,7 @@ INCLUDE modules.ink
 === gt_post_agra_ram_bagh ===
 # post: heroine
 # images: gt_album_a086 gt_album_a087 gt_album_a088 gt_album_a090 gt_album_a091 gt_album_a093
-# when: date gt_agra_date_ram_bagh
+# when: done gt_agra_date_ram_bagh
 # likes: gt_agra_ram_bagh_tea_master
 インドの不満リスト、作成中
 
@@ -112,7 +112,7 @@ INCLUDE modules.ink
 === gt_post_agra_akbar_tomb ===
 # post: heroine
 # images: gt_album_a067 gt_album_a069 gt_album_a070 gt_album_a072 gt_album_a073 gt_album_a074 gt_album_a075 gt_album_a076 gt_album_a079
-# when: date gt_agra_date_akbar_tomb
+# when: done gt_agra_date_akbar_tomb
 # likes: gt_agra_akbar_guard
 見習いの猿に、やられました
 
@@ -185,7 +185,7 @@ INCLUDE modules.ink
 === gt_post_agra_tanvi_ring ===
 # post: gt_tanvi
 # images: gt_sns_tanvi_ring
-# when: date gt_agra_date_chini_rauza
+# when: done gt_agra_date_chini_rauza
 # when: done gt_agra_main_taj_mahal_battle
 場所は、二人で決めました
 
@@ -292,7 +292,7 @@ INCLUDE modules.ink
 # post: gt_harbans
 # images: gt_sns_harbans_canada_roti
 # where: agra_guru_ka_taal
-# when: date gt_agra_date_guru_ka_taal
+# when: done gt_agra_date_guru_ka_taal
 カナダのつもりで焼いた
 
 = gurmeet
@@ -302,7 +302,7 @@ INCLUDE modules.ink
 寒い国は、みんな同じだ
 
 = heroine
-# when: date gt_delhi_date_bangla_sahib
+# when: done gt_delhi_date_bangla_sahib
 # speaker: heroine
 やっぱり、違う国になりましたね
 # speaker: gt_harbans
@@ -315,7 +315,7 @@ INCLUDE modules.ink
 # post: gt_gurmeet
 # images: gt_sns_gurmeet_brampton
 # where: ブランプトンの家
-# when: date gt_agra_date_guru_ka_taal
+# when: done gt_agra_date_guru_ka_taal
 # when: count jaipur_stories >= 1
 ブランプトンで、親父の形を再現
 

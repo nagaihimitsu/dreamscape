@@ -7,9 +7,10 @@ import sharp from "sharp";
 import { buildContent } from "../../scripts/content-pipeline";
 import { MIRROR_DIRECTORY } from "../../scripts/content-layout";
 import { listFiles } from "../../scripts/content-sources";
-import dateData from "./generated/content/romance/date_catalog.json";
+import dateJson from "./generated/content/romance/date_catalog.json";
 import { INSERTED_KINDS } from "./scene-schemas";
 import { citySchema, dateCatalogSchema } from "./schemas";
+import type { z } from "zod";
 import { parseStoryTags } from "./tags";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
 import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, sceneStory, storySourceFile } from "./test-fixtures";
@@ -35,6 +36,8 @@ async function replace(file: string, from: string, to: string) {
   await writeFile(target, original.replace(from, to));
 }
 
+// The generated date catalog is empty from docs/17 stage 4b-1 (its dates are scenes): typed by its schema.
+const dateData = dateJson as unknown as z.infer<typeof dateCatalogSchema>;
 type DateEntry = (typeof dateData)["dates"][number];
 /** Change one date, by ID, in the layer file that defines it. */
 function changeDate(id: string, change: (date: DateEntry, catalog: typeof dateData) => void) {

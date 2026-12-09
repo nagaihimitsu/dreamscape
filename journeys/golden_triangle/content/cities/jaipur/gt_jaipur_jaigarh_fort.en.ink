@@ -11,24 +11,6 @@ description: A fort in the hills of Jaipur.
 background: gt_bg_jaipur_jaigarh_fort
 :::
 
-::: date gt_jaipur_date_jaigarh_fort
-kind: normal
-title: The Last X
-description: You follow a boy's hand-drawn treasure map. The cannon, the water tank, and then the last X.
-clear_title: The Taste of Treasure
-clear_description: You followed a boy's hand-drawn treasure map, and the last X was his grandfather's tea stall. No treasure came out, but sweet, strong chai did.
-min_romance_stage: 1
-destination: jaipur_jaigarh_fort
-reward_only_once: true
-background: gt_bg_jaipur_jaigarh_fort
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_jaigarh_fort_memory
 title: The Last X
 description: Strong, sweet chai at the last X on the treasure map. The treasure that can't be found.
@@ -36,11 +18,12 @@ description: Strong, sweet chai at the last X on the treasure map. The treasure 
 
 // 【3】
 === gt_jaipur_date_jaigarh_fort ===
-# scene: date
+# scene
 # title: The Last X
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -20
+# on_done: count dates
 # background: gt_bg_jaipur_jaigarh_fort
 # speaker: narrator
 Jaigarh Fort stood on the ridge right above Amber Fort.

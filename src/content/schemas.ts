@@ -94,7 +94,7 @@ export const dateSchema = z
 export const decidesConfession = (date: { kind: string }): boolean => date.kind === "confession" || date.kind === "answer";
 
 export const dateCatalogSchema = z
-  .object({ schemaVersion: version, dates: z.array(dateSchema).min(1) })
+  .object({ schemaVersion: version, dates: z.array(dateSchema) })
   .strict();
 export const effectSchema = z
   .object({

@@ -10600,130 +10600,6 @@
         }
       ]
     },
-    "romance/date_catalog.json": {
-      "schemaVersion": 1,
-      "dates": [
-        {
-          "id": "gt_agra_date_mehtab_bagh",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_akbar_tomb",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_ram_bagh",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_chini_rauza",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_mariam_tomb",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_guru_ka_taal",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_confession",
-          "validationContexts": [
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "confessionResult": "rejected"
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "confessionResult": "deferred"
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": true,
-              "confessionResult": "accepted"
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "confessionResult": "rejected"
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": false,
-              "confessionResult": "deferred"
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "confessionResult": "accepted"
-            }
-          ]
-        },
-        {
-          "id": "gt_agra_date_reassurance",
-          "validationContexts": [
-            {
-              "romanceStage": 1,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 2,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 3,
-              "confessionReady": false,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": false
-            },
-            {
-              "romanceStage": 4,
-              "confessionReady": true,
-              "endingReached": true
-            }
-          ]
-        }
-      ]
-    },
     "romance/date_destinations.json": {
       "schemaVersion": 1,
       "destinations": [
@@ -11246,6 +11122,196 @@
               "gt_agra_clue_moonlight_garden_dig"
             ]
           }
+        },
+        {
+          "id": "gt_agra_date_akbar_tomb",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Akbar Tomb",
+              "url": "https://agra.nic.in/tourist-place/akbars-tomb-sikandra/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルが墓の建設を始め、息子ジャハーンギールが完成させた。"
+            },
+            {
+              "publisher": "District Agra",
+              "title": "Akbar's Tomb",
+              "url": "https://agra.nic.in/tourist-place/akbars-tomb/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "アクバル廟の庭では、ブラックバックが草を食む。"
+            },
+            {
+              "publisher": "Daily Times",
+              "title": "How Akbar came to love books despite never learning to read",
+              "url": "https://dailytimes.com.pk/377146/how-akbar-came-to-love-books-despite-never-learning-to-read/",
+              "checkedAt": "2026-11-16",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルは文字を読めなかったと伝えられ、本を人に読み上げさせ、写本を集めた。記事によれば、『アーイーニ・アクバリー』に、毎晩本を読み上げさせたとある（原典は開いていない）。"
+            },
+            {
+              "publisher": "The Tribune",
+              "title": "Treasures from the past (B.N. Goswamy, 2024)",
+              "url": "https://www.tribuneindia.com/news/uncategorized/treasures-from-the-past/",
+              "checkedAt": "2026-11-16",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルは自分では読み書きができなかった。記事はアブル・ファズルの文として、経験のある者が毎日本を持ってきて読み上げ、アクバルは初めから終わりまで聞いた、と引く（出典の書名は記事になく、原典は開いていない）。"
+            },
+            {
+              "publisher": "The Tribune",
+              "title": "Doing business with smart simians",
+              "url": "https://www.tribuneindia.com/news/musings/doing-business-with-smart-simians-564927",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ヴリンダーヴァンの猿は、眼鏡を盗んで果物の飲み物と交換することで知られる。"
+            },
+            {
+              "publisher": "The Better India",
+              "title": "This Indian Town Has Been Bottling the Scent of Rain for Thousands of Years",
+              "url": "https://thebetterindia.com/59606/scent-rain-mitti-attar-kannauj",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ミッティの香油は、焼いた土の匂いを閉じこめた、雨の匂いの香油。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_chini_rauza",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Chini ka Rauza",
+              "url": "https://agra.nic.in/tourist-place/chini-ka-rauza/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "シャー・ジャハーンの重臣で学者・詩人のアフザル・ハーンの廟。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Chini Ka Rauza",
+              "url": "https://en.wikipedia.org/wiki/Chini_Ka_Rauza",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "チーニー・カ・ラウザーは、シャー・ジャハーンの宰相で学者・詩人のアフザル・ハーン・シーラーズィーの墓で、釉薬のタイルで覆われていた。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_guru_ka_taal",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Guru ka Taal",
+              "url": "https://agra.nic.in/tourist-place/guru-ka-taal-gurudwara/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "17世紀の貯水施設と彫刻砂岩の塔が境内に残る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Guru Ka Tal",
+              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "グル・カ・タールは1610年に造られた雨水の貯水池で、十二本あった塔のうち八本が残る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Guru Ka Tal",
+              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "九代目のグル、テーグ・バハードゥルがここで自ら捕らえられに出たと伝えられる。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_mariam_tomb",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://agra.nic.in/tourist-place/tomb-of-mariam-uz-zamani/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "マリアム・ウッザマーニーはジャハーンギールの母とされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "マリアム・ウッザマーニーはアンベールの王の娘で、アクバルの跡継ぎを産み称号を受けた。墓廟はイギリス時代に政府の印刷所として使われた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
+              "checkedAt": "2026-11-08",
+              "claimType": "interpretation",
+              "claimJa": "「ジョーダー・バーイー」という呼び名は、後の時代に広まったものと考えられている。"
+            },
+            {
+              "publisher": "Rekhta Dictionary",
+              "title": "Meaning of bahu",
+              "url": "https://www.rekhtadictionary.com/meaning-of-bahuu",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "「バフー（bahu）」は、息子の妻（嫁）・花嫁を指す言葉。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_mehtab_bagh",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Mehtab Bagh",
+              "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "庭園はタージとヤムナー川を挟んで正面に対応する。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_ram_bagh",
+          "sources": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Ram Bagh",
+              "url": "https://agra.nic.in/tourist-place/ram-bagh-bagh-i-gul-afshan/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルが1528年頃に造営した早期のムガル式庭園。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Aram Bagh, Agra",
+              "url": "https://en.wikipedia.org/wiki/Aram_Bagh,_Agra",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ラーム・バーグは最古のムガル庭園の一つで、バーブルが造らせたと伝えられる。"
+            },
+            {
+              "publisher": "Scroll.in",
+              "title": "Babur in India: An emperor who loved the monsoon breeze but wasn't impressed by the melons or grapes",
+              "url": "https://scroll.in/article/943126/babur-in-india-an-emperor-who-loved-the-monsoon-breezes-but-wasnt-impressed-by-the-melons-or-grap",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルは自伝に、この国にないもの（良い馬・肉・ぶどう・メロン・氷・パン・風呂・学校・ろうそく）を書き、雨の季節は褒めた。いったんこの庭に葬られ、のちにカーブルへ運ばれた。"
+            },
+            {
+              "publisher": "Luzac (Internet Archive)",
+              "title": "The Babur-nama in English (Memoirs of Babur)",
+              "url": "https://archive.org/details/baburnamainengli02babuuoft/page/645/mode/2up",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルは、カーブルから届いたメロンを切って泣いたと手紙に書いている。"
+            }
+          ]
         }
       ]
     },

@@ -11,24 +11,6 @@ description: A palace in the middle of Man Sagar Lake.
 background: gt_bg_jaipur_jal_mahal
 :::
 
-::: date gt_jaipur_date_jal_mahal
-kind: normal
-title: The Name Hidden in a Palm
-description: On a lakeside promenade, you have mehndi drawn. What will you hide in the design? She can't use her hands until it dries, so you get her roasted corn.
-clear_title: Both Hands Until They Dry
-clear_description: On a lakeside promenade, you had mehndi drawn and hid a name in the design. Until her hands dried, the only way to eat roasted corn was to be fed.
-min_romance_stage: 1
-destination: jaipur_jal_mahal
-reward_only_once: true
-background: gt_bg_jaipur_jal_mahal
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_jaipur_date_jal_mahal_memory
 title: The Name Hidden in a Palm
 description: Looking at the lake palace, what you hid in the design on your palm. Roasted corn, fed to you by hand.
@@ -36,11 +18,12 @@ description: Looking at the lake palace, what you hid in the design on your palm
 
 // 【3】
 === gt_jaipur_date_jal_mahal ===
-# scene: date
+# scene
 # title: The Name Hidden in a Palm
 # when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -340
+# on_done: count dates
 { cond("time night"):
     # background: gt_bg_jaipur_jal_mahal_night
     # tint: off

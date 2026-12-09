@@ -10,23 +10,6 @@ description: See Fontana's neon and Piazza del Duomo through the same window.
 background: milano_novecento_date
 :::
 
-::: date milano_novecento_date_01
-kind: normal
-destination: milano_novecento
-title: A Name Written in the Air
-description: In front of the neon at Museo del Novecento, the two of you draw a line just before it becomes a letter.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_duomo_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_novecento_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_novecento_date_01
 title: A Name Written in the Air
 description: The last stroke stopped in midair.
@@ -35,8 +18,10 @@ description: The last stroke stopped in midair.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_novecento_date_01 ===
-# scene: date
+# scene
 # title: A Name Written in the Air
+# when: done milano_duomo_01
+# on_done: count dates
 # background: milano_novecento_date
 # speaker: narrator
 Museo del Novecento. She had been following Fontana's neon lines with her eyes. Then she drew a small curve in the air with her finger.

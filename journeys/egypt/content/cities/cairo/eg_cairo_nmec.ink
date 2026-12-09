@@ -26,27 +26,18 @@ description: フスタートにある博物館。2021年に、王と女王のミ
 background: eg_bg_cairo_nmec
 :::
 
-::: date eg_cairo_date_nmec
-kind: normal
-title: 静かな部屋の笑い声
-description: フスタートの国立エジプト文明博物館で、王のミイラの部屋を訪ねる。大広間で見上げた像の、本人に会いに。
-destination: cairo_nmec
-background: eg_bg_cairo_nmec
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory eg_cairo_date_nmec_memory
 title: パスポールの王
 description: 王のミイラの部屋で、静けさの番の人を笑わせてしまった。三千年たっても、引っ越しは書類だった。
 :::
 
 === eg_cairo_date_nmec ===
-# scene: date
+# scene
 # title: 静かな部屋の笑い声
 # when: done eg_cairo_main_gem_battle
 # hint: 大エジプト博物館を見てから
 # person: eg_raafat
+# on_done: count dates
 # background: eg_bg_cairo_nmec
 # speaker: narrator
 フスタートの国立エジプト文明博物館。広い展示室のガラスの箱に、壺や小さな像が、ゆったりと並んでいる。

@@ -11,28 +11,17 @@ INCLUDE modules.ink
 // 告白のデートが出るのは、断られた後に新しい通常デートを1つ終えてから（# when: date_since_rejection。2026-11-15 から書く人が決める）。
 // 旅で最初の告白なので、今は通らない（このデートを繰り返せるように JSON の repeatable にしたときに通る）。
 
-::: date gt_agra_date_confession
-kind: confession
-title: What I Want to Say on the Roof
-description: At night on the roof of the hotel in Agra. She doesn't miss the look of someone about to say something. "You first. Tell me."
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_agra_hotel_rooftop_night
-repeatable: false
-needs_deferred: false
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】
 === gt_agra_date_confession ===
-# scene: date
+# scene
 # title: What I Want to Say on the Roof
+# confession
 # when: count agra_stories >= 1
 # when: not couple
 # when: time night
 # when: date_since_rejection
+# when: stage >= 2
+# sources: none
 # background: gt_bg_agra_hotel_rooftop_night
 # tint: off
 # bgm: immersed
@@ -45,7 +34,7 @@ With her back to the dome, she sat down on the opposite edge, where there was no
 # speaker: heroine
 # voice: gt_agra_date_confession_001
 When I face the Taj, I feel like I'm inside someone's famous love story. This way feels calmer.
-{ cond("date gt_agra_date_chini_rauza"):
+{ cond("done gt_agra_date_chini_rauza"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_agra_date_confession_002
@@ -239,7 +228,7 @@ When I face the Taj, I feel like I'm inside someone's famous love story. This wa
 // した人に明かす（あの場面では読めない。「読めなかった」と答えた人には、約束どおり声で言い直す形で）。
 // 断る・「待って」の道は、主人公から誘って言い出す。前に告白していれば、挑み直しの言い出しにする。
 // 告白のデートは、ほかのデートと同じく各都市で1回（2026-11-13。返事にかかわらず思い出になる）。アーグラは旅で最初の告白なので、
-// 下の cond("date gt_agra_date_confession")・cond("date gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
+// 下の cond("done gt_agra_date_confession")・cond("done gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
 // （JSON の repeatable）したときだけ真になる（声の収録があるので消さない）。
 // 【3】手伝いの knot：告白の前置き（選択なし）
 === gt_agra_confession_lead ===
@@ -249,7 +238,7 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
 {
 - confession_result == "accepted":
     {
-    - cond("date gt_agra_date_reassurance"):
+    - cond("done gt_agra_date_reassurance"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_agra_confession_lead_001
@@ -257,7 +246,7 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
         # speaker: heroine
         # voice: gt_agra_confession_lead_002
         But before I answer, I want to hear it once more. This time, I'll really take it in.
-    - cond("date gt_agra_date_confession"):
+    - cond("done gt_agra_date_confession"):
         # speaker: heroine
         # emotion: serious
         # voice: gt_agra_confession_lead_003
@@ -289,7 +278,7 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
         # voice: gt_agra_confession_lead_008
         # photo: gt_album_a124 # photo_caption: The letters on your back: “I want to stay a little longer”
         I promised to say it with my voice, not on your back. ...There, I said it. Now it's your turn.
-    - cond("date gt_delhi_date_lotus_temple"):
+    - cond("done gt_delhi_date_lotus_temple"):
         // ほかの答えの人：あの場面では読めなかった字を、ここで初めて明かす（2026-11-16）。
         # speaker: heroine
         # recall: gt_album_d069
@@ -306,12 +295,12 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
     }
 - else:
     {
-    - cond("date gt_agra_date_confession"):
+    - cond("done gt_agra_date_confession"):
         # speaker: narrator
         It was you who asked her up to the roof again tonight. She probably knew.
         # speaker: narrator
         Still sitting on the edge, she waited for you to open your mouth.
-        { cond("date gt_agra_date_reassurance"):
+        { cond("done gt_agra_date_reassurance"):
             # speaker: narrator
             She had once told you that the answer would come from her. Even so, you couldn't help but say it.
         }
@@ -329,27 +318,16 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
 }
 - ->->
 
-::: date gt_agra_date_reassurance
-kind: reassurance
-title: Until the Chai Gets Cold
-description: On the roof after she said "Wait." You don't talk about the answer. Until the chai gets cold, you talk about the usual, silly things.
-min_romance_stage: 2
-min_affection: 0
-reward_only_once: true
-background: gt_bg_agra_hotel_rooftop_night
-repeatable: false
-needs_deferred: true
-choice_count: 1
-effect_count: 1
-:::
-
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_agra_date_reassurance ===
-# scene: date
+# scene
 # title: Until the Chai Gets Cold
 # when: count agra_stories >= 1
 # when: not couple
 # when: time night
+# when: stage >= 2
+# when: deferred
+# sources: none
 # background: gt_bg_agra_hotel_rooftop_night
 # tint: off
 # bgm: stages_of_grief
@@ -398,7 +376,7 @@ I won't talk about my answer today. ...Instead, until the chai gets cold, let's 
         # voice: gt_agra_date_reassurance_007
         When we get back... Talking about going home makes me a little sad right now.
     - else:
-        { cond("date gt_agra_date_ram_bagh"):
+        { cond("done gt_agra_date_ram_bagh"):
             # speaker: heroine
             # reaction: heroine,teasing,music
             # voice: gt_agra_date_reassurance_008

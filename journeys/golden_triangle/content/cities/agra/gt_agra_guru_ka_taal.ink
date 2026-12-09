@@ -10,24 +10,6 @@ description: シク教第9代グルの逸話と17世紀の水槽に関わる礼�
 background: gt_bg_agra_guru_ka_taal
 :::
 
-::: date gt_agra_date_guru_ka_taal
-kind: normal
-title: 寒い国へは、夏だけ
-description: 幹線道路沿いの古い貯水池で、カナダへ来いという息子と、行かないという父。二人のあいだで、彼女に伝言役が回ってくる。
-clear_title: 自分の口で
-clear_description: 古い貯水池のそばで、カナダへ来いという息子と、行かないという父に会った。{heroine_name}は伝言を運ばなかった。寒い国へは、夏だけなら行くらしい。
-min_romance_stage: 1
-destination: agra_guru_ka_taal
-reward_only_once: true
-background: gt_bg_agra_guru_ka_taal
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_guru_ka_taal_memory
 title: 寒い国へは、夏だけ
 description: トラックの音の横で、父と息子のあいだの一人分の隙間が埋まった。伝言ではなく、自分の口で。
@@ -35,10 +17,11 @@ description: トラックの音の横で、父と息子のあいだの一人分�
 
 // 【3】
 === gt_agra_date_guru_ka_taal ===
-# scene: date
+# scene
 # title: 寒い国へは、夏だけ
 # when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_agra_guru_ka_taal
 # speaker: narrator
 # photo: gt_album_a103 # photo_caption: 幹線道路のそばの、古い石の池
@@ -58,7 +41,7 @@ description: トラックの音の横で、父と息子のあいだの一人分�
 # speaker: narrator
 # term: gt_term_langar
 礼拝所の食堂で、湯気の立つ豆の皿を受け取ったときだった。
-{ cond("date gt_delhi_date_bangla_sahib"):
+{ cond("done gt_delhi_date_bangla_sahib"):
     # speaker: narrator
     奥の長い敷物の端から、聞き覚えのある大声が飛んできた。
     # speaker: gt_harbans
@@ -236,7 +219,7 @@ description: トラックの音の横で、父と息子のあいだの一人分�
 # speaker: gt_gurmeet
 # voice: gt_agra_date_guru_ka_taal_gurmeet_008
 濃いのを探しておく。ブランプトンには、パンジャーブの店がいくらでもある
-{ cond("date gt_delhi_date_bangla_sahib"):
+{ cond("done gt_delhi_date_bangla_sahib"):
     # speaker: gt_harbans
     # voice: gt_agra_date_guru_ka_taal_harbans_011
     世界地図の娘。カナダの地図のローティーを、いつか焼いてやる。……たぶん、また違う国になるがな

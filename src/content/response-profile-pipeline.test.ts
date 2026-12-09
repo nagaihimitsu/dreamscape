@@ -4,7 +4,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, changeMilanEffects, prepareContentFixture, storySourceFile } from "./test-fixtures";
-import dateData from "./generated/content/romance/date_catalog.json";
+import dateJson from "./generated/content/romance/date_catalog.json";
+import type { DateDefinition } from "./schemas";
+
+// The generated date catalog is empty from docs/17 stage 4b-1 (its dates are scenes): typed by its schema.
+const dateData = dateJson as unknown as { dates: DateDefinition[] };
 
 let fixture: string;
 beforeEach(async () => {

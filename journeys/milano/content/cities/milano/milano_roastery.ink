@@ -10,23 +10,6 @@ description: かつて郵便局だった建物で、焙煎を眺める。
 background: milano_starbucks_roastery_date
 :::
 
-::: date milano_cafe_01
-title: 冷めてからが本番
-description: ロースタリーで彼女の一杯をうらやんだことから、味見の順番を二人で決める。
-min_romance_stage: 1
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_starbucks_roastery_date
-kind: normal
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-destination: milano_starbucks_roastery
-:::
-
 ::: memory sound_memory_cafe_01
 title: 冷めてからが本番
 description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
@@ -35,8 +18,10 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_cafe_01 ===
-# scene: date
+# scene
 # title: 冷めてからが本番
+# when: count milano_stories >= 1
+# on_done: count dates
 # background: milano_starbucks_roastery_date
 # speaker: narrator
 # reaction: heroine,worried,sweat
@@ -142,23 +127,6 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 帰り際、彼女はカップの底をもう一度のぞいた。残っていた一滴だけ、自分の舌で確かめた。
 -> END
 
-::: date milano_starbucks_roastery_date_01
-kind: normal
-destination: milano_starbucks_roastery
-title: 買わないおみやげ
-description: ロースタリーで、相手の好みを当てる遊びが予想と違う方向へ進む。
-min_romance_stage: 1
-min_affection: 0
-when: done milano_galleria_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_starbucks_roastery_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_starbucks_roastery_date_01
 title: 買わないおみやげ
 description: 持ち帰りたい香りを選んだ。
@@ -167,8 +135,10 @@ description: 持ち帰りたい香りを選んだ。
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_starbucks_roastery_date_01 ===
-# scene: date
+# scene
 # title: 買わないおみやげ
+# when: done milano_galleria_01
+# on_done: count dates
 # background: milano_starbucks_roastery_date
 # speaker: narrator
 豆を選ぶ人の手元を眺めながら、彼女が自分のポケットを両方裏返した。糸くずが一つ落ちた。

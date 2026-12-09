@@ -10,24 +10,6 @@ description: A house of worship linked to a story of the ninth Sikh Guru and a 1
 background: gt_bg_agra_guru_ka_taal
 :::
 
-::: date gt_agra_date_guru_ka_taal
-kind: normal
-title: To the Cold Country, Only in Summer
-description: At an old reservoir by the highway, a son says "Come to Canada" and his father says "I won't go." She is made the messenger between them.
-clear_title: In His Own Words
-clear_description: By an old reservoir, you met a son who says "Come to Canada" and a father who says he won't go. {heroine_name} did not carry the message. It seems he will go to the cold country, but only in summer.
-min_romance_stage: 1
-destination: agra_guru_ka_taal
-reward_only_once: true
-background: gt_bg_agra_guru_ka_taal
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_agra_date_guru_ka_taal_memory
 title: To the Cold Country, Only in Summer
 description: Beside the noise of trucks, the one-person gap between a father and son was filled. Not by a message, but in his own words.
@@ -35,10 +17,11 @@ description: Beside the noise of trucks, the one-person gap between a father and
 
 // 【3】
 === gt_agra_date_guru_ka_taal ===
-# scene: date
+# scene
 # title: To the Cold Country, Only in Summer
 # when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
+# on_done: count dates
 # background: gt_bg_agra_guru_ka_taal
 # speaker: narrator
 # photo: gt_album_a103 # photo_caption: An old stone pond by the highway
@@ -58,7 +41,7 @@ The road noise is loud. But when you face the pond, it gets a little quieter.
 # speaker: narrator
 # term: gt_term_langar
 You had just taken a plate of steaming dal in the dining hall of the gurdwara.
-{ cond("date gt_delhi_date_bangla_sahib"):
+{ cond("done gt_delhi_date_bangla_sahib"):
     # speaker: narrator
     From the end of a long mat in the back, a familiar loud voice came flying.
     # speaker: gt_harbans
@@ -236,7 +219,7 @@ Only summer. To the cold country, only in summer. ...And if the chai there is we
 # speaker: gt_gurmeet
 # voice: gt_agra_date_guru_ka_taal_gurmeet_008
 I'll look for strong chai. In Brampton there are plenty of Punjabi shops.
-{ cond("date gt_delhi_date_bangla_sahib"):
+{ cond("done gt_delhi_date_bangla_sahib"):
     # speaker: gt_harbans
     # voice: gt_agra_date_guru_ka_taal_harbans_011
     World-map girl. Someday I'll bake you a roti shaped like the map of Canada. ...Probably it'll turn out to be another country again.

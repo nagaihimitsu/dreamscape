@@ -10,23 +10,6 @@ description: Look at the altar with its strange depth, from the side too.
 background: milano_san_satiro_date
 :::
 
-::: date milano_san_satiro_date_01
-kind: normal
-destination: milano_san_satiro
-title: A Secret One Step Wide
-description: At San Satiro church, who gets the moment of noticing it first?
-min_romance_stage: 1
-min_affection: 0
-when: done milano_duomo_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_san_satiro_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_san_satiro_date_01
 title: A Secret One Step Wide
 description: The two of you swapped places.
@@ -35,8 +18,10 @@ description: The two of you swapped places.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_san_satiro_date_01 ===
-# scene: date
+# scene
 # title: A Secret One Step Wide
+# when: done milano_duomo_01
+# on_done: count dates
 # background: milano_san_satiro_date
 # speaker: narrator
 San Satiro church. She looked deep behind the altar, said “Huh?”, and quickly covered her mouth.

@@ -12,24 +12,6 @@ description: サイイド朝・ロディ朝の廟やモスクを含む近代都�
 background: gt_bg_delhi_lodhi_garden
 :::
 
-::: date gt_delhi_date_lodhi_garden
-kind: normal
-title: 笑う会の秘密
-description: 墓の間の芝生で、元駅の案内放送係が率いる「笑う会」に入る。理由のない笑いの輪の向こうに、胸に薔薇をさした老人がいる。
-clear_title: 理由のない笑い
-clear_description: 墓の間の芝生で、元駅の案内放送係が率いる「笑う会」に混ざった。理由がなくても笑っていいと言われて、{heroine_name}は少し楽になったらしい。
-min_romance_stage: 1
-destination: delhi_lodhi_garden
-reward_only_once: true
-background: gt_bg_delhi_lodhi_garden
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_lodhi_garden_memory
 title: 笑う会の秘密
 description: 理由もなく笑う輪の中で、作り笑いが本物になった朝。胸の薔薇と、言えない秘密。
@@ -37,11 +19,12 @@ description: 理由もなく笑う輪の中で、作り笑いが本物になっ�
 
 // 【3】
 === gt_delhi_date_lodhi_garden ===
-# scene: date
+# scene
 # title: 笑う会の秘密
 # when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # on_done: clue gt_delhi_clue_dubey_announcement
+# on_done: count dates
 # background: gt_bg_delhi_lodhi_garden
 # speaker: narrator
 ロディ・ガーデンの芝生には、五百年以上前の墓が、まるで大きな置物のように点々と座っている。

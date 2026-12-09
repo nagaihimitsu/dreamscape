@@ -12,24 +12,6 @@ description: 階段井戸の機能を持つ遺構。由来に関する伝承と�
 background: gt_bg_delhi_agrasen_baoli
 :::
 
-::: date gt_delhi_date_agrasen_baoli
-kind: normal
-title: 本物の悲鳴
-description: 階段井戸で、大学生の怖い動画の撮影に巻き込まれる。彼女の悲鳴は、なぜか「質問」にしかならない。
-clear_title: 質問みたいな悲鳴
-clear_description: 階段井戸で、大学生の怖い動画の撮影を手伝った。{heroine_name}の悲鳴は、最後まで少し質問の形をしていた。
-min_romance_stage: 1
-destination: delhi_agrasen_baoli
-reward_only_once: true
-background: gt_bg_delhi_agrasen_baoli
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_agrasen_baoli_memory
 title: 本物の悲鳴
 description: 百八段あるという階段の底で上げた、質問みたいな悲鳴と、本物の悲鳴。上りきっても減らなかった煩悩。
@@ -37,10 +19,11 @@ description: 百八段あるという階段の底で上げた、質問みたい�
 
 // 【3】
 === gt_delhi_date_agrasen_baoli ===
-# scene: date
+# scene
 # title: 本物の悲鳴
 # when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
+# on_done: count dates
 # background: gt_bg_delhi_agrasen_baoli
 # speaker: narrator
 # photo: gt_album_d073 # photo_caption: ビルの谷間に口を開けた階段井戸

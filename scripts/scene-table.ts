@@ -166,7 +166,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       repeat: head.repeat ?? "once", people: head.people, ...(head.when && inserted ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
       ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}), ...(head.observe ? { observe: head.observe } : {}),
-      ...(head.confession ? { confession: head.confession } : {}),
+      ...(head.confession ? { confession: head.confession } : {}), ...(head.hint && head.kind === "scene" ? { hint: head.hint } : {}),
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });

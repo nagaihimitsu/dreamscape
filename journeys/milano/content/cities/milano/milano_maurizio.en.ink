@@ -10,23 +10,6 @@ description: Look at the wall paintings on each side of the dividing wall on you
 background: milano_san_maurizio_sound
 :::
 
-::: date milano_maurizio_date_sound
-kind: normal
-destination: milano_san_maurizio
-title: Look Apart, Meet Here
-description: From the two sides of the wall in San Maurizio church, you each bring back one color.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_castello_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_san_maurizio_sound
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_maurizio_date_sound
 title: Look Apart, Meet Here
 description: You looked at both sides of the wall and each brought back one color.
@@ -35,8 +18,10 @@ description: You looked at both sides of the wall and each brought back one colo
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_maurizio_date_sound ===
-# scene: date
+# scene
 # title: Look Apart, Meet Here
+# when: done milano_castello_01
+# on_done: count dates
 # background: milano_san_maurizio_sound
 # speaker: narrator
 Inside San Maurizio church, a wall divides the space in two.

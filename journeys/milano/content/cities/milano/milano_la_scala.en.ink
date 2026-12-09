@@ -281,23 +281,6 @@ description: Watch the people waiting for the show to start, and talk about bein
 background: milano_la_scala_date
 :::
 
-::: date milano_la_scala_date_01
-kind: normal
-destination: milano_la_scala
-title: An Encore on Purpose
-description: In front of La Scala, she practices a line she could not say as a child.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_galleria_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_la_scala_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_la_scala_date_01
 title: An Encore on Purpose
 description: She waited for her turn until the very end.
@@ -306,8 +289,10 @@ description: She waited for her turn until the very end.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_la_scala_date_01 ===
-# scene: date
+# scene
 # title: An Encore on Purpose
+# when: done milano_galleria_01
+# on_done: count dates
 # background: milano_la_scala_date
 # speaker: narrator
 In the square in front of La Scala, she bowed. When you clapped, she stopped you with her hand.

@@ -7,6 +7,7 @@ import { isBudgetDeadEnd } from "../../domain/budget-dead-end";
 import type { GameState } from "../../domain/game";
 import { getTourOffers } from "../../domain/tour";
 import { getTravelWaitOptions } from "../../domain/travel-destinations";
+import { hintedLockedScenes } from "../../domain/travel-game";
 import type { FreeTimeHubProps } from "./FreeTimeHub";
 import { FreeTimeBackdrop } from "./FreeTimeBackdrop";
 import { FreeTimeExtras } from "./FreeTimeExtras";
@@ -16,7 +17,6 @@ import { PhotoCardPicker, rowCardName } from "./PhotoCardPicker";
 import { LockedCard, PlaceCard, PlaceGoBar, sleepWayJa, StayCard, StayGoBar, TourCard, WaitCard } from "./PlaceCard";
 import { HeldStateProvider } from "./held-state";
 import { Announce, mapPlaces, PlaceMapDialog } from "./PlaceMap";
-import { hintedLockedDates } from "../../domain/date-rules";
 import {
   cardOfTarget, cardTarget, chooseArrangement, chooseSleepWay, chooseWait, defaultCardIndex, departureOf, joinedCardsJa, lockedCardJa, newCardIds, NO_PLAN,
   photoCardAnnouncement, photoCardEntries, refusalJa, refusalNoteJa, refusalReasonsJa, rowCards, shopChosenJa, sleepRefusalJa, sleepRefusalReasonsJa, syncRow, takesSwipe,
@@ -104,10 +104,10 @@ export function PhotoCardFreeTime({
   // scenes can run (2026-11-28).
   const shopName = currentShop(game)?.nameJa ?? null;
   const shopEnters = shopScenesNow(game).length > 0;
-  // The dates not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
-  // places', never chosen to go (players never see them: a date joins the row as a new card once it opens).
-  const locked = useMemo(() => (debug ? hintedLockedDates(game) : []), [game, debug]);
-  const lockedKey = locked.map((date) => `${date.dateId}:${date.hintJa}`).join("\n");
+  // The map's scenes not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
+  // places', never chosen to go (players never see them: a scene joins the row as a new card once it opens).
+  const locked = useMemo(() => (debug ? hintedLockedScenes(game) : []), [game, debug]);
+  const lockedKey = locked.map((scene) => `${scene.sceneId}:${scene.hintJa}`).join("\n");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const cards = useMemo(() => rowCards(photoCardEntries(places, api.choices),
     { tour, shop: shopName === null ? null : { nameJa: shopName, enters: shopEnters }, locked, debug }), [places, api.choices, tour, shopName, shopEnters, lockedKey, debug]);

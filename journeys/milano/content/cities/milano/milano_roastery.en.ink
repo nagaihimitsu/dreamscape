@@ -10,23 +10,6 @@ description: Watch the roasting in a building that was once a post office.
 background: milano_starbucks_roastery_date
 :::
 
-::: date milano_cafe_01
-title: It Gets Good When It Cools
-description: At the Roastery, you envy her cup, so the two of you decide the order of tasting together.
-min_romance_stage: 1
-when: count milano_stories >= 1
-reward_only_once: true
-background: milano_starbucks_roastery_date
-kind: normal
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-destination: milano_starbucks_roastery
-:::
-
 ::: memory sound_memory_cafe_01
 title: It Gets Good When It Cools
 description: Watching the roast, you each chose the cup you wanted to drink.
@@ -35,8 +18,10 @@ description: Watching the roast, you each chose the cup you wanted to drink.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_cafe_01 ===
-# scene: date
+# scene
 # title: It Gets Good When It Cools
+# when: count milano_stories >= 1
+# on_done: count dates
 # background: milano_starbucks_roastery_date
 # speaker: narrator
 # reaction: heroine,worried,sweat
@@ -142,23 +127,6 @@ Your cups touched lightly. Before pulling hers back, she looked at you just once
 As you were leaving, she looked into the bottom of her cup again. She tasted the one last drop herself.
 -> END
 
-::: date milano_starbucks_roastery_date_01
-kind: normal
-destination: milano_starbucks_roastery
-title: The Souvenir We Didn't Buy
-description: At the Roastery, a game of guessing each other's taste goes in a direction no one expected.
-min_romance_stage: 1
-min_affection: 0
-when: done milano_galleria_01
-allow_after_ending: true
-reward_only_once: true
-background: milano_starbucks_roastery_date
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-:::
-
 ::: memory sound_memory_starbucks_roastery_date_01
 title: The Souvenir We Didn't Buy
 description: You chose a scent you wanted to take home.
@@ -167,8 +135,10 @@ description: You chose a scent you wanted to take home.
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_starbucks_roastery_date_01 ===
-# scene: date
+# scene
 # title: The Souvenir We Didn't Buy
+# when: done milano_galleria_01
+# on_done: count dates
 # background: milano_starbucks_roastery_date
 # speaker: narrator
 Watching the hands of people choosing beans, she turned both of her pockets inside out. One bit of lint fell out.

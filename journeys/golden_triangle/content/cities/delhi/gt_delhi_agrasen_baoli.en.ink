@@ -12,24 +12,6 @@ description: A remain that served as a stepwell. Legends about its origin must b
 background: gt_bg_delhi_agrasen_baoli
 :::
 
-::: date gt_delhi_date_agrasen_baoli
-kind: normal
-title: A Real Scream
-description: At the stepwell, you get pulled into college students filming a scary video. Somehow, her scream only comes out as a question.
-clear_title: A Scream Like a Question
-clear_description: At the stepwell, you helped with college students filming a scary video. To the end, {heroine_name}'s scream stayed a little like a question.
-min_romance_stage: 1
-destination: delhi_agrasen_baoli
-reward_only_once: true
-background: gt_bg_delhi_agrasen_baoli
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_agrasen_baoli_memory
 title: A Real Scream
 description: At the bottom of the stairs said to have a hundred and eight steps, a scream like a question, and a real scream. The worldly desires did not shrink even after the climb.
@@ -37,10 +19,11 @@ description: At the bottom of the stairs said to have a hundred and eight steps,
 
 // 【3】
 === gt_delhi_date_agrasen_baoli ===
-# scene: date
+# scene
 # title: A Real Scream
 # when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
+# on_done: count dates
 # background: gt_bg_delhi_agrasen_baoli
 # speaker: narrator
 # photo: gt_album_d073 # photo_caption: A stepwell opening between buildings

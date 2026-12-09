@@ -103,7 +103,7 @@ INCLUDE modules.ink
 # reaction: heroine,exasperated,sweat
 予定のうち、なんだ……
 // ファルーカのアッバースの「向こうの風を見てきてくれ」を、ここで一行だけ回収する（W3。乗った人にだけ）。
-{ cond("date eg_cairo_date_nile_felucca"):
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: smile
     ホームの旗、南へなびいてる。……アッバースさんに言わなきゃ。ルクソールの風も、北から来てたよって

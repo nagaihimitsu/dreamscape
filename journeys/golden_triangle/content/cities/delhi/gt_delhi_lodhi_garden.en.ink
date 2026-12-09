@@ -12,24 +12,6 @@ description: A green space in a modern city that holds tombs and mosques of the 
 background: gt_bg_delhi_lodhi_garden
 :::
 
-::: date gt_delhi_date_lodhi_garden
-kind: normal
-title: The Laughing Club's Secret
-description: On the lawn between the tombs, you join the "laughing club" led by a former station announcer. Beyond the circle laughing for no reason, there is an old man with a rose pinned to his chest.
-clear_title: Laughing for No Reason
-clear_description: On the lawn between the tombs, you joined the "laughing club" led by a former station announcer. Told that you can laugh without a reason, {heroine_name} seemed to feel a little lighter.
-min_romance_stage: 1
-destination: delhi_lodhi_garden
-reward_only_once: true
-background: gt_bg_delhi_lodhi_garden
-min_affection: 0
-repeatable: false
-needs_deferred: false
-choice_count: 2
-effect_count: 2
-allow_after_ending: true
-:::
-
 ::: memory gt_delhi_date_lodhi_garden_memory
 title: The Laughing Club's Secret
 description: The morning a fake laugh became real in a circle laughing for no reason. The rose on his chest, and the secret he can't tell.
@@ -37,11 +19,12 @@ description: The morning a fake laugh became real in a circle laughing for no re
 
 // 【3】
 === gt_delhi_date_lodhi_garden ===
-# scene: date
+# scene
 # title: The Laughing Club's Secret
 # when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # on_done: clue gt_delhi_clue_dubey_announcement
+# on_done: count dates
 # background: gt_bg_delhi_lodhi_garden
 # speaker: narrator
 On the lawns of Lodhi Garden, tombs more than five hundred years old sat here and there like big ornaments.
