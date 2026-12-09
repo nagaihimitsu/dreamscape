@@ -8,7 +8,6 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   cityCompleted: { cityCompleted: "a_city" },
   sceneDone: { sceneDone: "an_encounter" },
   sceneSeen: { sceneSeen: "an_encounter" },
-  datePlayed: { datePlayed: "a_date" },
   sceneStarted: { sceneStarted: "an_encounter" },
   item: { item: { id: "an_item", is: "held" } },
   time: { time: "night" },
@@ -24,9 +23,7 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   dateSinceRejection: { dateSinceRejection: true },
   rejected: { rejected: true },
   deferred: { deferred: true },
-  datesCompleted: { datesCompleted: { atLeast: 1 } },
   confessionReady: { confessionReady: true },
-  normalDateAvailable: { normalDateAvailable: true },
   flag: { flag: "a_flag" },
   met: { met: "a_person" },
   condition: { condition: "a_condition" },
@@ -47,7 +44,7 @@ describe("condition schema", () => {
       expect(messages({ item: { id: "x", is: status } })).toEqual([]);
     const nested: Condition = { all: [
       EXAMPLES.count,
-      { any: [EXAMPLES.cityCompleted, { not: EXAMPLES.datePlayed }] },
+      { any: [EXAMPLES.cityCompleted, { not: EXAMPLES.sceneStarted }] },
       { atLeast: { count: 2, of: [EXAMPLES.sceneSeen, EXAMPLES.sceneDone, { all: [{ not: { not: EXAMPLES.time } }] }] } },
     ] };
     expect(conditionSchema.parse(nested)).toEqual(nested);
@@ -58,6 +55,16 @@ describe("condition schema", () => {
     expect(messages({ flag: "x" })).toEqual([]);
     expect(messages({ all: [{ placeVisited: "x" }] })).toEqual(["Unknown condition part: placeVisited"]);
     expect(conditionIssues({ all: [EXAMPLES.time, { met: "X" }] })[0].path).toEqual(["all", 1, "met"]);
+  });
+
+  it("names the part that replaces a part that is gone (docs/17 stages 3c-1, 4b)", () => {
+    expect(messages({ not: { episodeCompleted: "x" } })).toEqual([expect.stringMatching(/^Condition part "episodeCompleted" is gone: write sceneDone/)]);
+    // Stage 4b: a date is a scene; the dates played are a count.
+    expect(messages({ datePlayed: "a_date" })).toEqual([expect.stringMatching(/^Condition part "datePlayed" is gone: write sceneDone with the date's scene/)]);
+    expect(messages({ all: [EXAMPLES.time, { datesCompleted: { atLeast: 1 } }] })).toEqual([
+      expect.stringMatching(/^Condition part "datesCompleted" is gone: write count \{ name: dates, atLeast \}/)]);
+    expect(conditionIssues({ all: [EXAMPLES.time, { datesCompleted: { atLeast: 1 } }] })[0].path).toEqual(["all", 1, "datesCompleted"]);
+    expect(messages({ normalDateAvailable: true })).toEqual([expect.stringMatching(/^Condition part "normalDateAvailable" is gone: write the scenes' own conditions/)]);
   });
 
   it("refuses nodes without exactly one key, empty lists and out-of-range counts", () => {
@@ -94,20 +101,16 @@ describe("condition schema", () => {
     expect(messages({ romanceStage: { atLeast: 0 } })).toHaveLength(1);
     expect(messages({ couple: false })).toHaveLength(1);
     expect(messages({ dateSinceRejection: false })).toHaveLength(1);
-    // 2026-11-15: the completed dates (0 allowed, as a count), a confession that would succeed, an ordinary date to start.
-    expect(messages({ datesCompleted: { atMost: 0 } })).toEqual([]);
-    expect(messages({ datesCompleted: {} })).toEqual(["datesCompleted: A range needs atLeast or atMost"]);
-    expect(messages({ datesCompleted: { atLeast: -1 } })).toHaveLength(1);
-    expect(messages({ datesCompleted: { atLeast: 1, city: "milano" } })).toHaveLength(1);
+    // 2026-11-15: a confession that would succeed. Stage 4b: the dates played are a count (0 allowed).
     expect(messages({ confessionReady: false })).toHaveLength(1);
-    expect(messages({ normalDateAvailable: "milano" })).toHaveLength(1);
+    expect(messages({ count: { name: "dates", atMost: 0 } })).toEqual([]);
   });
 });
 
 describe("leaves of a condition", () => {
   const a = EXAMPLES.sceneDone;
   const b = EXAMPLES.cityCompleted;
-  const c = EXAMPLES.datePlayed;
+  const c = EXAMPLES.sceneStarted;
 
   it("lists every leaf whatever its polarity", () => {
     expect(conditionLeaves({ all: [a, { not: b }, { atLeast: { count: 1, of: [c, a] } }] })).toEqual([a, b, c, a]);
@@ -132,7 +135,7 @@ describe("leaves of a condition", () => {
     expect(leafReference(EXAMPLES.sceneStarted)).toEqual({ kind: "scene", id: "an_encounter" });
     expect(leafReference(EXAMPLES.clue)).toEqual({ kind: "clue", id: "a_clue" });
     for (const situational of [EXAMPLES.time, EXAMPLES.cityDay, EXAMPLES.journeyDay, EXAMPLES.weekday, EXAMPLES.dateSinceRejection, EXAMPLES.rejected,
-      EXAMPLES.datesCompleted, EXAMPLES.confessionReady, EXAMPLES.normalDateAvailable])
+      EXAMPLES.confessionReady])
       expect(leafReference(situational)).toBeUndefined();
   });
 });

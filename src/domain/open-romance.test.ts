@@ -27,12 +27,16 @@ function nextChoice(state: GameState): GameState {
 }
 /** A date played through (its choices by their place among those shown), refusing a repeated tap and reloading after each choice. */
 function play(state: GameState, id: string, choices: number[], transcript: string[] = []): GameState {
-  let lastChoice: GameState | undefined;
+  let previous: GameState | undefined;
   const played = playDate(state, id, choices, { nextRoll: stableRolls(), transcript, each: (next) => {
-    const chosen = next.activeScene?.sceneId === id && lastChoice && next.activeScene.chosen.length > lastChoice.activeScene!.chosen.length;
-    if (chosen) expect(chooseScene(next, 0, lastChoice!.revision)).toBe(next);
-    lastChoice = next.activeScene?.frame.choices.length ? next : lastChoice;
-    return chosen ? validateGameState(JSON.parse(JSON.stringify(next))) : next;
+    const before = previous;
+    previous = next;
+    const chose = before?.activeScene && next.activeScene?.runId === before.activeScene.runId &&
+      next.activeScene.chosen.length > before.activeScene.chosen.length;
+    if (!chose) return next;
+    // The same tap again (the revision it was made at) changes nothing; the choice is in the save.
+    expect(chooseScene(next, before.activeScene!.frame.choices[0].index, before.revision)).toBe(next);
+    return (previous = validateGameState(JSON.parse(JSON.stringify(next))));
   } });
   expect(played.doneSceneIds).toContain(id);
   return played;
@@ -63,7 +67,7 @@ describe("open romance progression", () => {
     expect(state.trust).toBe(-1);
     expect(state.spark).toBe(0);
     state = validateGameState(JSON.parse(JSON.stringify(state)));
-    const played = playDate(initial(), "milano_novecento_date_01", [1, 2], { nextRoll: negativeRolls() });
+    const played = playDate(state, "milano_novecento_date_01", [2]);
     expect(played.doneSceneIds).toContain("milano_novecento_date_01");
     expect(dateOffered(played, "milano_brera_date_01")).toBe(true);
     expect(validateGameState(JSON.parse(JSON.stringify(played)))).toEqual(played);

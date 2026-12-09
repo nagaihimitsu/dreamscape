@@ -7,18 +7,15 @@ import sharp from "sharp";
 import { buildContent } from "../../scripts/content-pipeline";
 import { MIRROR_DIRECTORY } from "../../scripts/content-layout";
 import { listFiles } from "../../scripts/content-sources";
-import dateJson from "./generated/content/romance/date_catalog.json";
 import { INSERTED_KINDS } from "./scene-schemas";
-import { citySchema, dateCatalogSchema } from "./schemas";
-import type { z } from "zod";
+import { citySchema } from "./schemas";
 import { parseStoryTags } from "./tags";
-import { RELATIONSHIP_TONES } from "../domain/romance-tone";
-import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, sceneStory, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
 /** Milan's cafe date (milano_cafe_01): a knot of the roastery's place file. */
 const cafeFile = storySourceFile("places/milano_roastery");
-/** Milan's data file: its catalogs (the date catalog, the tourism catalog, its characters' part…). */
+/** Milan's data file: its catalogs (the tourism catalog, its characters' part…). */
 const milanData = "journeys/milano/content/journey.data.json";
 
 beforeEach(async () => {
@@ -34,14 +31,6 @@ async function replace(file: string, from: string, to: string) {
   const original = await readFile(target, "utf8");
   expect(original).toContain(from);
   await writeFile(target, original.replace(from, to));
-}
-
-// The generated date catalog is empty from docs/17 stage 4b-1 (its dates are scenes): typed by its schema.
-const dateData = dateJson as unknown as z.infer<typeof dateCatalogSchema>;
-type DateEntry = (typeof dateData)["dates"][number];
-/** Change one date, by ID, in the layer file that defines it. */
-function changeDate(id: string, change: (date: DateEntry, catalog: typeof dateData) => void) {
-  return changeCatalogEntry<DateEntry>(fixture, "romance/date_catalog.json", "dates", id, change);
 }
 
 describe("content build acceptance", () => {
@@ -296,12 +285,11 @@ describe("content build acceptance", () => {
     await writeFile(file, JSON.stringify(data));
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown scene in character wardrobe: missing_scene");
   });
-  it("compiles every declared scenario context and route", async () => {
+  it("compiles every scene's story file", async () => {
     const result = await buildContent(fixture);
     // Compare with the fixture's own generated mirror: the repository's generated
     // output may hold other journeys (the unit tests build it with the sample journey).
     const mirror = async (relative: string) => JSON.parse(await readFile(path.join(fixture, MIRROR_DIRECTORY, relative), "utf8"));
-    const dates = dateCatalogSchema.parse(await mirror("romance/date_catalog.json")).dates;
     const cities = await Promise.all(listFiles(path.join(fixture, MIRROR_DIRECTORY, "cities"))
       .map(async (file) => citySchema.parse(await mirror(`cities/${file}`))));
     const generated = JSON.parse(
@@ -310,24 +298,12 @@ describe("content build acceptance", () => {
         "utf8",
       ),
     );
-    // A catalog's address names a knot of a place file (the generated stories are by file).
+    // Every scene names a knot of a place file (the generated stories are by file); a date is a scene too (docs/17 stage 4b).
+    expect(result.scenes.scenes.every((scene) => INSERTED_KINDS.includes(scene.kind))).toBe(true);
     expect(Object.keys(generated).sort()).toEqual(
-      [...new Set([
-        ...dates.map((date) => date.storyId),
-        ...result.scenes.scenes.filter((scene) => INSERTED_KINDS.includes(scene.kind)).map((scene) => scene.story.knot!),
-      ].map((address) => sceneFile(result, address)))].sort(),
+      [...new Set(result.scenes.scenes.map((scene) => sceneFile(result, scene.story.knot!)))].sort(),
     );
-    // Every date (a knot of a place file) is walked in every validation context, path by path (scene-walk.ts; helper knots
-    // and cond texts make its paths differ from its declared combinations), in each context and tone, and a confession that
-    // reads confession_result once per outcome its contexts give (DA-1).
-    expect(Object.keys(result.dateRoutes).sort()).toEqual(dates.map((date) => date.id).sort());
-    for (const date of dates) {
-      expect(result.dateRoutes[date.id], date.id).toBeGreaterThanOrEqual(date.validationContexts.length * RELATIONSHIP_TONES.length);
-      if (date.kind === "confession" && (generated[sceneFile(result, date.storyId)] as string).includes('"VAR?":"confession_result"'))
-        expect(new Set(result.placeDateWalks[date.id].map((walk) => walk.confession_result)), date.id).toEqual(new Set(
-          date.validationContexts.map((context) => context.confessionResult ?? (context.confessionReady ? "accepted" : "deferred"))));
-    }
-    expect(result.routes).toBe(Object.values(result.dateRoutes).reduce((sum, count) => sum + count, 0));
+    expect(result.scenes.scenes.some((scene) => scene.id === "milano_cafe_01" && scene.done.counts?.includes("dates"))).toBe(true);
   });
 
   it("reflects edited Ink prose in runtime without a UI source change", async () => {
@@ -342,37 +318,6 @@ describe("content build acceptance", () => {
     story.ChoosePathString("milano_cafe_01");
     expect(story.Continue()).toContain("窓辺に、二人分のコーヒー。");
   });
-
-  it("rejects a story reference that names no knot of a scenario, or a stitch", async () => {
-    // A scene is named by its knot's name (docs/16 stage 4c-3).
-    await changeDate("milano_cafe_01", (date) => {
-      date.storyId = "milano_date_cafe";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown scene knot: milano_date_cafe");
-    await changeDate("milano_cafe_01", (date) => {
-      date.storyId = "milano_cafe_01.later";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow("A catalog names a scene by its knot's name, without a stitch (docs/16 stage 4c-3): milano_cafe_01.later");
-  });
-
-  it("rejects duplicate stable date IDs", async () => {
-    await changeDate("milano_cafe_01", (date, catalog) => {
-      catalog.dates.push({ ...date });
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Duplicate dateId",
-    );
-  });
-
-  it("rejects a normal date configured for replay", async () => {
-    await changeDate("milano_cafe_01", (date) => {
-      date.repeatable = true;
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "One-time event is repeatable: milano_cafe_01",
-    );
-  });
-
   it("rejects unrecognized tags instead of treating them as code", async () => {
     await replace(cafeFile, "# emotion: teasing", "# javascript: alert(1)");
     await expect(buildContent(fixture, false)).rejects.toThrow(
@@ -405,14 +350,6 @@ describe("content build acceptance", () => {
       "milano_roastery.ink (milano_cafe_01): RUNTIME ERROR: ran out of content",
     );
   });
-
-  it("rejects routes ending before the second choice", async () => {
-    await replace(cafeFile, "-> join_1", "-> END");
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Expected 2 romance choice moments in journeys/milano/content/cities/milano/milano_roastery.ink (milano_cafe_01); a path meets 1",
-    );
-  });
-
   it("rejects malformed JSON syntax", async () => {
     await writeFile(path.join(fixture, milanData), '{"catalogs":');
     await expect(buildContent(fixture, false)).rejects.toThrow(
@@ -421,10 +358,10 @@ describe("content build acceptance", () => {
   });
 
   it("rejects valid JSON with invalid schema", async () => {
-    await changeDate("milano_cafe_01", (date) => {
-      date.minAffection = -1;
+    await changeCatalogEntry(fixture, "romance/date_destinations.json", "destinations", "milano_la_scala", (destination) => {
+      destination.facts[0].checkedAt = 20261209;
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/minAffection[\s\S]*Too small: expected number to be >=0/);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/checkedAt[\s\S]*expected string/);
   });
 
   it("rejects relationship rewards attached to confession outcomes", async () => {
@@ -444,37 +381,20 @@ describe("content build acceptance", () => {
       );
     }
   });
-
-  it("validates special events with one choice instead of demanding nine routes", async () => {
-    const result = await buildContent(fixture, false);
-    const invitation = result.dates.find((date) => date.kind === "special")!;
-    expect(invitation.choiceCount).toBe(1);
-    // A knot of its place file, started by name as the game starts it.
-    const knot = invitation.storyId;
-    const story = new Story(sceneStory(result, knot));
-    // Its opening line asks cond(…) whether a date was played; either answer leads to the same three choices.
-    story.BindExternalFunction("cond", () => false, true);
-    story.ChoosePathString(knot);
-    while (story.canContinue) story.Continue();
-    expect(story.currentChoices).toHaveLength(3);
-  });
-
   it("rejects a stage tied to a specific date", async () => {
     await replace(
       "content/romance/progression.json",
       '"stage": 2,',
-      '"stage": 2, "when": { "datePlayed": "milano_walk_01" },',
+      '"stage": 2, "when": { "sceneDone": "milano_walk_01" },',
     );
     await expect(buildContent(fixture, false)).rejects.toThrow(/Unrecognized key: .*when/);
   });
 
-  it("builds a normal date that waits for another date (the author decides)", async () => {
-    const when = { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { datePlayed: "milano_walk_01" }] };
-    await changeDate("milano_cafe_01", (date) => {
-      (date as { when: unknown }).when = when;
-    });
+  it("builds a date that waits for another date (the author decides; docs/17 stage 4b: a date is a scene)", async () => {
+    await replace(cafeFile, "# when: count milano_stories >= 1\n", "# when: count milano_stories >= 1\n# when: done milano_walk_01\n");
     const result = await buildContent(fixture, false);
-    expect(result.dates.find((date) => date.id === "milano_cafe_01")?.when).toEqual(when);
+    expect(result.scenes.scenes.find((scene) => scene.id === "milano_cafe_01")?.when)
+      .toEqual({ all: [{ count: { name: "milano_stories", atLeast: 1 } }, { sceneDone: "milano_walk_01" }] });
   });
 });
 

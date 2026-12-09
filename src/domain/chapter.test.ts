@@ -1,15 +1,11 @@
 import { describe, expect, it, onTestFinished } from "vitest";
-import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
+import { installRepeatableDate, playDate as playDateScene, startDate } from "../../tests/fixtures/date-scene";
 import { meets } from "./conditions";
 import { landmarks } from "../content";
 import { finishMapScene, firstCorrect, landmarkSceneId, relationshipAt, withRelationship } from "../dev/scenario-builders";
 import {
   createGame,
   validateGameState,
-  startDate,
-  advanceDate,
-  chooseDate,
-  finishDate,
   evaluateProgression,
   type GameState,
 } from "./index";
@@ -28,24 +24,15 @@ function reload(state: GameState): GameState {
 /** A map scene played through (its quiz: the first `score` answers correct), saving and restoring every action. */
 const playMapScene = (state: GameState, sceneId: string, score: number): GameState =>
   reload(finishMapScene(reload(state), sceneId, { answer: firstCorrect(score), after: (next) => reload(next) }));
+/** A date (a map scene; docs/17 stage 4b) played through with its choices, saving and restoring every action. */
 function playDate(
   initial: GameState,
   id: string,
   choices: number[],
   nextRoll: () => number = stableRolls(),
 ): GameState {
-  let state = startDate(initial, id, nextRoll);
-  expect(state.activeDate?.dateId).toBe(id);
-  for (let count = 0; state.activeDate && count < 100; count++) {
-    state = reload(state);
-    const active = state.activeDate!;
-    state = active.frame.ended
-      ? finishDate(state, state.revision)
-      : active.frame.choices.length
-        ? chooseDate(state, choices[active.choiceCount], state.revision)
-        : advanceDate(state, state.revision);
-  }
-  expect(state.activeDate).toBeNull();
+  const state = playDateScene(reload(initial), id, choices, { nextRoll, each: reload });
+  expect(state.doneSceneIds).toContain(id);
   return reload(state);
 }
 
@@ -65,7 +52,7 @@ describe("integrated tourism, quiz scenes, and free time", () => {
       expect(canAccessFreeTime(state)).toBe(true);
       expect(isSceneOpen(state)).toBe(false);
       state = startDate(state, "milano_cafe_01");
-      expect(state.activeDate?.dateId).toBe("milano_cafe_01");
+      expect(state.activeScene?.sceneId).toBe("milano_cafe_01");
       reload(state);
     },
   );
@@ -98,8 +85,8 @@ describe("integrated tourism, quiz scenes, and free time", () => {
     expect(state.confessionStatus).toBe("accepted");
     expect(state.endingReached).toBe(true);
     expect(state.completedCityIds).toEqual([]);
-    expect(state.playedDateIds).not.toContain("milano_invitation_01");
-    expect(state.playedDateIds).not.toContain("milano_night_01");
+    expect(state.seenSceneIds).not.toContain("milano_invitation_01");
+    expect(state.seenSceneIds).not.toContain("milano_night_01");
   });
 });
 

@@ -49,13 +49,14 @@ export interface DatePlay {
 }
 
 /**
- * Play a date the map offers through, as a player does: started (startDate), at its n-th choice the choice at `choices[n]` of the
- * choices shown (the first when not given), its last line finished; then the scenes after it (its place's, the 「交際開始」 of an
- * accepted confession) with their first choices, back to free time. Throws when it does not start.
+ * Play a date the map offers through, as a player does: started (startDate; or gone on with, when it is on screen already), at its
+ * n-th choice (from here) the choice at `choices[n]` of the choices shown (the first when not given), its last line finished; then
+ * the scenes after it (its place's, the 「交際開始」 of an accepted confession) with their first choices, back to free time. Throws
+ * when it does not start.
  */
 export function playDate(initial: GameState, id: string, choices: readonly number[] = [], play: DatePlay = {}): GameState {
   const { nextRoll = () => 0, each = (state: GameState) => state, transcript } = play;
-  let state = each(startDate(initial, id, nextRoll));
+  let state = initial.activeScene?.sceneId === id ? initial : each(startDate(initial, id, nextRoll));
   const runId = state.activeScene?.sceneId === id ? state.activeScene.runId : undefined;
   if (runId === undefined) throw new Error(`The date ${id} did not start`);
   let chosen = 0;

@@ -41,7 +41,6 @@ const clue = (catalog: TourismCatalog, id: string) => catalog.clues.find((entry)
 describe("tourism content contract", () => {
   it("compiles a short guide in the landmark's scene, four visual discoveries and three unpositioned research cards", async () => {
     const result = await buildContent(fixture);
-    expect(result.routes).toBeGreaterThanOrEqual(105);
     expect(
       result.tourism.clues.filter(
         (clue) => clue.landmarkId === "last_supper" && clue.kind === "hotspot",
