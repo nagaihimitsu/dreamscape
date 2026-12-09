@@ -356,7 +356,7 @@ AI が編集者を務めるときは、都市や場面のまとまりごとに�
   - 入っていないもの：観光案内・クイズの会話・デート・フィナーレ・到着・エピローグの行は、並びに名前が出るだけです。これらは場所のファイル（`journeys/<旅行編ID>/content/cities/<都市>/*.ink`）を読むか、Debug で開いて読みます。
 - **ヒロインの台詞を前後の行と一緒に**：`npm run voice:script -- --journey <旅行編ID>` が、台詞ごとに前の行・分かれ道・表情・演出を付けた `artifacts/voice/<旅行編ID>/heroine_lines.txt` を書きます。
 - **一行の字数や札の数**を数える道具は、リポジトリにありません。インド編の2回は、使い捨てのスクリプトで数えました（リポジトリには入れていません）。要るときは、その都度作ります。
-- **遊ぶ人と同じ画面で**：Debug 起動URL で場面を直接開きます（例 `/?debug&city=<都市ID>&scene=battle&target=<バトルID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。スマートフォンの幅（390×844 など）で、効果音をオフにしても、高速送りでも、字だけで筋が分かるか読みます。
+- **遊ぶ人と同じ画面で**：Debug 起動URL で場面を直接開きます（例 `/?debug&city=<都市ID>&scene=battle&target=<場面ID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。スマートフォンの幅（390×844 など）で、効果音をオフにしても、高速送りでも、字だけで筋が分かるか読みます。
 
 ### 5.3 検査
 
