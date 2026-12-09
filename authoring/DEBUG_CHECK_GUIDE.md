@@ -93,7 +93,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 | 都市フィナーレ | `/?debug&city=milano&scene=battle&target=milano_city_boss_01` | |
 | 旅の開始時のクイズ | `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial` | 都市の最初の状態から |
 | デート | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` | `roll=negative` で失敗寄りの反応 |
-| 道中交流 | `/?debug&city=milano&scene=encounter&target=galleria_fortune` | 遊びと同じ時点で始まり、終わると次の画面へ進む |
+| 人物との交流 | `/?debug&city=milano&scene=encounter&target=galleria_fortune` | 遊びと同じ時点で始まり、終わると次の画面へ進む |
 | エピローグ | `/?debug&city=milano&scene=epilogue&target=milano_city_boss_01` | `target` は都市の最後の地図の場面（フィナーレの場面）のID |
 | 次の都市の到着 | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale_battle` | デリーのエピローグを読み進めると、アーグラの到着へ続く |
 | ツアー（予約した所） | `/?debug&city=agra&scene=tour&target=gt_agra_tour_fatehpur_sikri` | 都市クリア前に予約するので、進行は「旅の開始時」 |
@@ -172,7 +172,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 ### 4.7 終えた話（`stories=`）
 
-`stories=` に、その都市の話（地図から行く場面。観光地の場面と特殊戦。都市の最後の場面＝フィナーレは除く）のIDを `,` で区切って書きます（2026-12-09。前の `episodes=` から変えた。[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3c-1）。旅の進行が「旅の開始時」（`progress=initial`）のときだけ使え、都市の始めから、選んだ話を遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。場面の確認では「話を終えたことにする」（たたんだ欄）で選びます。
+`stories=` に、その都市の話（地図から行く場面。観光地の場面と推理クイズの場面。都市の最後の場面＝フィナーレは除く）のIDを `,` で区切って書きます（2026-12-09。前の `episodes=` から変えた。[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3c-1）。旅の進行が「旅の開始時」（`progress=initial`）のときだけ使え、都市の始めから、選んだ話を遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。場面の確認では「話を終えたことにする」（たたんだ欄）で選びます。
 
 - 話で得るフラグ・品物・数（`# on_done: count`）・時刻の進みもそのまま残り、その後に選んだ値・フラグ・手がかりが入ります。都市の最後の場面を終えた状態は「都市クリア後」で開きます。
 - 例：デリーで、赤い城の話だけ終えてからデートを開く `/?debug&city=delhi&scene=date&target=gt_delhi_date_lodhi_garden&progress=initial&stories=gt_delhi_main_red_fort_battle`
@@ -304,7 +304,7 @@ docs/10 のURLの例には見本の編（`city=mihon`）も入っていて、単
 
 ### 9.6 品物を持っていないことがある
 
-Debug は、場面の前のデート・差し込みの場面・道中交流を流しません。そこでしかもらえない品物は持っていません（2章）。それでも品物が足りずに始められない観察の後の交流は、一覧で選べず理由が出ます。同じ都市の場面がくれる品物なら、観光地の時点（`scene=occasion`）の `prep=` で先に流せます。
+Debug は、場面の前のデートと時点の場面を流しません。そこでしかもらえない品物は持っていません（2章）。それでも品物が足りずに始められない観察の後の場面は、一覧で選べず理由が出ます。同じ都市の場面がくれる品物なら、観光地の時点（`scene=occasion`）の `prep=` で先に流せます。
 
 ### 9.7 書き直したのに変わらない
 

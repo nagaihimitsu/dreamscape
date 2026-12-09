@@ -107,7 +107,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 }
 ```
 
-- `scenes` のキー：デートID・バトルID・観光地ID・都市エピローグのエピソードID。その場面の間だけ着ます。
+- `scenes` のキー：場面のID（どの場面でも。デートも、エピローグも）。その場面の間だけ着ます。
 - `cities` のキー：都市ID。`country` に国のコード（インド編は `IN`）を書きます。
 - 国ごと・地域ごとの標準は、共通の `content/presentation/characters.json` の `countries`・`regions` に書きます。
 - 衣装の絵が届いていない（`neutral` がない）衣装を書くと、基本の衣装が出ます。
