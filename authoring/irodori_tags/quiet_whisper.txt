@@ -1,0 +1,3040 @@
+# 小声・ささやき・つぶやき・静か（3007語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+wet sucking and slurping mouth sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with muffled nasal vocalizations	3
+wet sucking and lip-smacking sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with soft nasal vocalizations	3
+wet sucking and lip-smacking sounds with soft breathy hums	3
+wet sucking and slurping mouth sounds with soft nasal hums	3
+wet sucking and lip-smacking sounds with soft nasal hums	3
+
+## 9語
+
+wet slurping and sucking sounds with muffled nasal vocalizations	3
+wet sucking and slurping mouth sounds with muffled vocalizations	3
+wet sucking and slurping sounds with muffled nasal vocalizations	3
+wet slurping and sucking sounds with soft breathy vocalizations	3
+wet sucking and slurping sounds with soft breathy vocalizations	3
+wet sucking and lip-smacking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with soft nasal vocalizations	3
+wet mouth and sucking sounds with soft breathy vocalizations	3
+wet slurping and sucking sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal hums	3
+low strained groan releasing into a heavy breathy sigh	3
+wet slurping and sucking sounds with soft nasal hums	3
+wet sucking and slurping sounds with soft nasal hums	3
+wet kissing and sucking sounds with soft nasal hums	3
+wet mouth and sucking sounds with soft nasal hums	3
+
+## 8語
+
+continuous wet mouth sounds and muffled nasal vocalizations	3
+continuous wet mouth sounds and soft breathy vocalizations	3
+wet slurping and sucking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with muffled vocalizations	3
+muffled closed-mouth vocalizations with wet mouth sounds	3
+muffled closed-mouth vocalizations and wet mouth sounds	3
+wet mouth and sucking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with soft vocalizations	3
+murmured with continuous wet mouth and tongue sounds	3
+soft closed-mouth vocalizations and wet mouth sounds	3
+wet lip-smacking sound and soft breathy vocalization	3
+wet mouth and sucking sounds with soft vocalizations	3
+wet mouth sounds and soft closed-mouth vocalizations	3
+soft closed-mouth vocalization and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth vocalization	3
+wet sucking and slurping sounds with muffled groans	3
+soft closed-mouth vocalization and wet mouth sound	3
+wet mouth sound and soft closed-mouth vocalization	3
+wet slurping and sucking sounds with muffled moans	3
+wet sucking and slurping sounds with muffled moans	3
+wet sucking and slurping sounds with muffled hums	3
+soft strained moan releasing into a breathy sigh	3
+soft breathy sigh and quick intake of breath	3
+wet lip-smacking sound and soft breathy sigh	3
+soft breathy moan trailing into an airy sigh	2
+wet mouth sounds and soft closed-mouth hums	3
+soft breathy moan fading into an airy sigh	3
+soft closed-mouth hum and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth hum	3
+soft breathy moan fading into a long sigh	3
+soft closed-mouth hum and wet mouth sound	3
+wet mouth sounds and a soft breathy moan	3
+wet mouth sounds and a soft breathy sigh	3
+wet slurping sound with a soft nasal hum	3
+wet mouth sounds and a soft nasal hum	3
+
+## 7語
+
+continuous wet slurping and muffled nasal vocalizations	3
+muffled vocalizations with continuous wet mouth sounds	3
+muffled nasal vocalizations and wet sucking sounds	3
+wet mouth sounds and muffled breathy vocalizations	2
+muffled nasal vocalizations with wet mouth sounds	3
+soft closed-mouth vocalization and breathy exhale	3
+wet kissing sounds and soft breathy vocalizations	3
+wet mouth sounds and muffled breathy vocalization	3
+muffled nasal vocalization with wet mouth sounds	3
+muffled nasal vocalizations and wet mouth sounds	3
+wet kissing sounds and soft breathy vocalization	3
+wet sucking sounds and soft breathy vocalization	3
+wet mouth sounds and muffled nasal vocalizations	2
+breathy sigh and soft closed-mouth vocalization	3
+muffled nasal vocalization and wet mouth sounds	3
+soft breathy vocalizations and wet mouth sounds	3
+soft closed-mouth vocalization and breathy gasp	3
+soft closed-mouth vocalization and breathy sigh	3
+soft closed-mouth vocalization and quick breath	3
+soft closed-mouth vocalization and quick inhale	3
+wet kissing sound and soft breathy vocalization	3
+wet mouth sounds and muffled nasal vocalization	3
+wet sucking sound and soft breathy vocalization	3
+wet mouth sounds and soft breathy vocalizations	2
+soft breathy vocalization and wet mouth sounds	3
+wet mouth sound and faint breathy vocalization	3
+wet mouth sound and muffled nasal vocalization	3
+wet mouth sounds and soft breathy vocalization	2
+shaky panting breaths and soft vocalized sigh	3
+soft breathy vocalization and wet mouth sound	3
+wet mouth sounds and soft nasal vocalizations	3
+wet mouth sound and soft breathy vocalization	2
+close-mic vocalizations and wet mouth sounds	3
+soft breathy exhalation and wet mouth sounds	3
+soft nasal vocalization and wet mouth sounds	3
+wet mouth sounds and soft breathy exhalation	3
+wet mouth sounds and soft nasal vocalization	3
+trailing off with a soft breathy exhalation	3
+wet mouth sound and soft nasal vocalization	3
+muffled nasal moans and wet sucking sounds	3
+sharp breathy gasp and soft vocalized sigh	3
+soft closed-mouth grunt and breathy exhale	3
+wet sucking sounds and muffled nasal moans	3
+muffled nasal grunts and wet mouth sounds	3
+muffled nasal hums and wet sucking sounds	3
+muffled nasal moan and wet sucking sounds	3
+panting breaths and a soft vocalized sigh	3
+soft breathy moan trailing into an exhale	3
+soft closed-mouth moan and breathy exhale	3
+wet kissing sounds and soft breathy sighs	3
+wet mouth sounds and muffled nasal grunts	3
+muffled nasal groan and wet mouth sounds	3
+muffled nasal moans and wet mouth sounds	3
+soft breathy exhale and wet mouth sounds	3
+soft closed-mouth hum and breathy exhale	3
+soft trembling sigh and intake of breath	3
+trailing off into a breathy near-whisper	3
+trailing off with a soft breathy release	3
+wet kissing sounds and soft breathy hums	3
+wet kissing sounds and soft breathy sigh	3
+wet mouth sounds and muffled nasal groan	3
+wet mouth sounds and muffled nasal moans	3
+wet mouth sounds and soft breathy murmur	3
+wet mouth sounds and soft vocalized sigh	3
+wet sucking sounds and soft breathy moan	3
+wet sucking sounds and soft breathy sigh	3
+wet mouth sounds and soft breathy exhale	2
+muffled nasal hums and wet mouth sounds	3
+muffled nasal moan and wet mouth sounds	3
+soft breathy exhale and wet mouth sound	3
+soft breathy groan trailing into a sigh	3
+soft breathy moan fading into an exhale	3
+soft closed-mouth moan and breathy sigh	3
+wet kissing sound and soft breathy sigh	3
+wet lip-smacking sounds and soft breath	3
+wet mouth sound and muffled nasal groan	3
+wet mouth sound and soft breathy exhale	3
+wet mouth sound and soft breathy inhale	3
+wet mouth sound and soft breathy murmur	3
+wet mouth sound and soft vocalized sigh	3
+wet mouth sounds and muffled nasal hums	3
+wet mouth sounds and muffled nasal moan	3
+wet mouth sounds and soft breathy moans	3
+wet mouth sounds and soft breathy sighs	3
+wet mouth sounds and soft nasal murmurs	3
+wet sucking sound and soft breathy moan	3
+wet sucking sound and soft breathy sigh	3
+muffled nasal hum and wet mouth sounds	3
+muffled nasal moan and wet mouth sound	3
+soft breathy giggle and long airy sigh	3
+soft breathy moan and wet mouth sounds	3
+soft breathy sigh and intake of breath	3
+soft breathy sigh and wet mouth sounds	3
+soft closed-mouth hum and breathy sigh	3
+soft closed-mouth hum and quick inhale	3
+wet kissing sounds and soft nasal hums	3
+wet lip-smacking sound and soft breath	3
+wet mouth sound and muffled nasal moan	3
+wet mouth sounds and soft breathy gasp	3
+wet mouth sounds and soft breathy hums	3
+wet mouth sounds and soft nasal murmur	3
+wet sucking sound and soft breathy hum	3
+wet sucking sounds and soft nasal hums	3
+wet sucking sounds and soft nasal moan	3
+soft breathy moan trailing into a sigh	2
+wet mouth sounds and soft breathy moan	2
+wet mouth sounds and soft breathy sigh	2
+drawn-out with a soft breathy release	3
+muffled nasal hum and wet mouth sound	3
+shaky panting breaths and a soft sigh	3
+soft breathy hum and wet mouth sounds	3
+soft breathy moan and wet mouth sound	3
+soft breathy sigh and wet mouth sound	3
+soft nasal hum and wet kissing sounds	3
+soft nasal hum and wet sucking sounds	3
+trailing off with a soft breathy sigh	3
+wet kissing sounds and soft nasal hum	3
+wet mouth sound and muffled nasal hum	3
+wet mouth sound and soft breathy gasp	3
+wet mouth sound and soft breathy moan	3
+wet mouth sound and soft nasal murmur	3
+wet mouth sounds and soft breathy hum	3
+wet mouth sounds and soft nasal moans	3
+wet sucking sound and soft nasal moan	3
+wet sucking sounds and soft nasal hum	3
+wet mouth sound and soft breathy sigh	2
+drawn-out breathy sigh and soft gasp	3
+drawn-out breathy sigh and soft moan	3
+soft breathy hum and wet mouth sound	3
+soft drawn-out breathy moan and sigh	3
+soft nasal hum and wet kissing sound	3
+soft nasal hums and wet mouth sounds	3
+soft nasal moan and wet mouth sounds	3
+soft shaky sigh and intake of breath	3
+wet kissing sound and soft nasal hum	3
+wet mouth sound and soft breathy hum	3
+wet mouth sounds and soft nasal moan	3
+wet sucking sound and soft nasal hum	3
+soft breathy moan fading into a sigh	2
+wet mouth sounds and soft nasal hums	2
+soft hum and wet lip-smacking sound	3
+soft nasal moan and wet mouth sound	3
+wet mouth sound and soft nasal moan	3
+soft nasal hum and wet mouth sounds	2
+wet mouth sounds and soft nasal hum	2
+soft nasal hum and wet mouth sound	2
+wet mouth sound and soft nasal hum	2
+soft nasal hum and wet lip smack	3
+soft nasal hum and wet lip sound	3
+wet lip smack and soft nasal hum	3
+wet mouth sounds and a soft hum	3
+
+## 6語
+
+continuous wet slurping and muffled vocalizations	3
+wet slurping and muffled breathy vocalizations	3
+muffled vocalizations and wet sucking sounds	3
+soft breathy exhalation and quick inhalation	3
+wet kissing sounds and muffled vocalizations	3
+wet slurping and muffled nasal vocalizations	3
+wet sucking sounds and muffled vocalizations	3
+breathy sigh and soft hesitant vocalization	3
+soft breathy sigh and hesitant vocalization	3
+muffled vocalizations with wet mouth sounds	2
+breathy sigh and soft vocalized hesitation	3
+sharp inhale and soft breathy vocalization	3
+soft breathy vocalization and quick inhale	3
+soft inhale and brief vocalized hesitation	3
+soft nasal vocalization and breathy exhale	3
+soft vocalized sigh and breathy inhalation	3
+muffled vocalization with wet mouth sounds	2
+muffled vocalizations and wet mouth sounds	2
+wet mouth sounds and muffled vocalizations	2
+muffled vocalization and wet mouth sounds	3
+muffled vocalization with wet mouth sound	3
+soft closed-mouth vocalization and breath	3
+soft closed-mouth vocalization and inhale	3
+wet kissing sounds and soft vocalizations	3
+murmured with continuous wet mouth sounds	2
+wet mouth sounds and muffled vocalization	2
+breathy gasp and soft nasal vocalization	3
+breathy panting and soft vocalized sighs	3
+breathy sigh and soft nasal vocalization	3
+muffled vocalization and wet mouth sound	3
+muffled vocalizing with wet mouth sounds	3
+muffled with continuous wet mouth sounds	3
+panting breaths and soft vocalized sighs	3
+quick gasp and soft breathy vocalization	3
+shaky inhalation and soft vocalized sigh	3
+sharp gasp and soft breathy vocalization	3
+soft breathy exhalation and quick inhale	3
+soft breathy vocalization and quick gasp	3
+soft nasal vocalization and breathy gasp	3
+soft nasal vocalization and breathy sigh	3
+wet mouth sound and muffled vocalization	2
+soft closed-mouth vocalization and gasp	3
+soft questioning hum and breathy exhale	3
+wet mouth sounds and soft vocalizations	3
+panting breaths and soft vocalized sigh	2
+breathy exhale and soft vocalized sigh	3
+breathy inhale and soft vocalized sigh	3
+breathy sigh and soft vocalized exhale	3
+panting breath and soft vocalized sigh	3
+shaky breathy exhalation and soft gasp	3
+shaky inhalation and soft breathy sigh	3
+sharp inhalation and soft breathy sigh	3
+soft breathy gasp of pleasant surprise	3
+soft breathy sigh and quick inhalation	3
+soft breathy vocalized sigh and inhale	3
+soft questioning hum with rising pitch	3
+soft trembling moan and breathy exhale	3
+soft trembling moan and breathy inhale	3
+soft trembling sigh and breathy inhale	3
+soft vocalized sigh and breathy exhale	3
+soft vocalized sigh and breathy inhale	3
+wet mouth sounds and soft vocalization	3
+breathy sigh and soft hesitant murmur	3
+breathy sigh and soft vocalized groan	3
+elongated with a soft breathy release	3
+long breathy exhalation and soft gasp	3
+long breathy sigh and soft inhalation	3
+shaky breath and faint vocalized sigh	3
+sharp inhale and soft breathy whimper	3
+soft breathy chuckle and quick inhale	3
+soft breathy closed-mouth sighing hum	3
+soft breathy release and quick inhale	3
+soft breathy sigh and hesitant murmur	3
+soft breathy whimper and quick inhale	3
+soft hesitant murmur and quick breath	3
+soft nasal hum and breathy inhalation	3
+soft nasal whimper and breathy exhale	3
+soft sighing exhale and gentle inhale	3
+soft trembling sigh and breath intake	3
+soft vocalized sigh and breath intake	3
+trailing breathy exhale and soft gasp	3
+wet mouth sound and soft vocalization	3
+wet mouth sounds and muffled whimpers	3
+wet slurping sounds and muffled moans	3
+wet sucking sounds and muffled groans	3
+wet sucking sounds and muffled grunts	3
+breathy gasp and soft vocalized sigh	3
+breathy murmur with wet mouth sounds	3
+breathy sigh and soft vocalized gasp	3
+muffled gulping and wet mouth sounds	3
+muffled moaning and wet mouth sounds	3
+muffled moans and wet sucking sounds	3
+muffled whimper and wet mouth sounds	3
+quick inhale and soft breathy exhale	3
+rapid breathy panting and soft moans	3
+shaky breath and soft vocalized sigh	3
+shaky inhale and soft sighing exhale	3
+shaky inhale and soft vocalized sigh	3
+shaky panting and soft breathy moans	3
+sharp breathy gasp and faint whimper	3
+sharp inhale and soft breathy exhale	3
+sharp inhale and soft vocalized gasp	3
+sharp inhale and soft vocalized sigh	3
+slurred murmur with wet mouth sounds	3
+soft breathy giggle and quick inhale	3
+soft breathy sighs and quiet panting	3
+soft nasal murmur and breathy exhale	3
+soft sighing exhale and quiet inhale	3
+soft trembling moan and breathy sigh	3
+soft trembling sigh and breathy gasp	3
+soft trembling sigh and quick inhale	3
+soft vocalized gasp and breathy sigh	3
+soft vocalized sigh and breathy gasp	3
+soft vocalized sigh and quick inhale	3
+soft vocalized sigh and shaky inhale	3
+soft vocalized sigh and sharp inhale	3
+trailing breathy sigh and faint gasp	3
+trailing into a breathy near-whisper	3
+trembling breathy sigh and soft gasp	3
+wet kissing sounds and muffled moans	3
+wet mouth sounds and muffled moaning	3
+wet mouth sounds and muffled whimper	3
+wet mouth sounds and soft exhalation	3
+wet mouth sounds and soft inhalation	3
+wet slurping sound and muffled groan	3
+wet sucking sounds and muffled groan	3
+soft breathy exhale and quick inhale	2
+soft sighing exhale and quick inhale	2
+wet sucking sounds and muffled moans	2
+breathy gasp and soft nasal whimper	3
+breathy half-whisper with vocal fry	3
+breathy sigh and soft vocalized hum	3
+long breathy exhale and soft inhale	3
+muffled groans and wet mouth sounds	3
+muffled grunts and wet mouth sounds	3
+shaky breathy exhale and faint gasp	3
+shaky gasp and faint vocalized sigh	3
+shaky inhale and faint breathy sigh	3
+shaky panting breaths and soft sigh	3
+sharp breathy gasp and soft whimper	3
+sharp gasp and soft breathy whimper	3
+sharp inhale and soft trailing moan	3
+soft breathy sigh and faint chuckle	3
+soft breathy sigh and gentle inhale	3
+soft breathy whimper and quick gasp	3
+soft contented hum and breathy sigh	3
+soft drawn-out breathy sighing moan	3
+soft nasal chuckle and breathy sigh	3
+soft nasal whimper and breathy gasp	3
+soft nasal whimper and breathy sigh	3
+soft nasal whimper and quick inhale	3
+soft nasal whimper and shaky exhale	3
+soft vocalized hum and breathy sigh	3
+trailing breathy sigh and soft moan	3
+trailing off into a breathy whisper	3
+wet mouth sound and soft exhalation	3
+wet mouth sound and soft inhalation	3
+wet mouth sounds and breathy murmur	3
+wet mouth sounds and soft breathing	3
+wet slurping sound and muffled moan	3
+wet sucking sound and muffled groan	3
+wet sucking sounds and muffled hums	3
+wet sucking sounds and muffled moan	3
+half-whispered with heavy vocal fry	2
+trailing breathy sigh and soft gasp	2
+wet mouth sounds and muffled groans	2
+wet mouth sounds and muffled grunts	2
+breathy gasp and soft nasal murmur	3
+breathy sigh and soft nasal murmur	3
+fading into a breathy near-whisper	3
+fading into a fragile near-whisper	3
+long breathy sigh and soft panting	3
+muffled grunt and wet mouth sounds	3
+muffled moan with wet mouth sounds	3
+performed as two soft nasal sniffs	3
+quick inhale and soft breathy sigh	3
+shaky breathy exhale and soft gasp	3
+shaky gasp and soft vocalized sigh	3
+shaky inhale and soft breathy moan	3
+shaky inhale and soft breathy sigh	3
+sharp breathy inhale and soft sigh	3
+sharp gasp and soft vocalized sigh	3
+soft breathy moan and quick inhale	3
+soft breathy sigh and faint giggle	3
+soft breathy sigh and faint murmur	3
+soft breathy sigh and hesitant hum	3
+soft breathy sigh and light giggle	3
+soft breathy sigh and nasal murmur	3
+soft breathy sigh and quiet giggle	3
+soft breathy sigh and shaky inhale	3
+soft closed-mouth grunt and inhale	3
+soft hesitant hum and breathy sigh	3
+soft mouth click and gentle breath	3
+soft nasal hum and breathy chuckle	3
+soft nasal moan and breathy exhale	3
+soft nasal moan and breathy inhale	3
+soft nasal murmur and breathy sigh	3
+soft nasal murmur and quick breath	3
+soft nasal murmur and quick inhale	3
+soft trembling sigh and quick gasp	3
+soft vocalized sigh and quick gasp	3
+wet kissing sounds and soft breath	3
+wet mouth sounds and muffled gasps	3
+wet mouth sounds and muffled grunt	3
+wet sucking sound and muffled moan	3
+wet sucking sounds and soft breath	3
+muffled groan and wet mouth sounds	2
+muffled moans and wet mouth sounds	2
+sharp inhale and soft breathy moan	2
+sharp inhale and soft breathy sigh	2
+soft breathy sigh and quick inhale	2
+wet mouth sounds and muffled groan	2
+wet mouth sounds and muffled moans	2
+long breathy sigh and soft inhale	3
+long shaky inhale and soft exhale	3
+muffled groan and wet mouth sound	3
+muffled grunt and wet mouth sound	3
+muffled hums and wet mouth sounds	3
+performed as a soft kissing sound	3
+quick gasp and soft nasal whimper	3
+shaky breathy sigh and faint gasp	3
+sharp gasp and soft nasal whimper	3
+soft breathy giggle and airy sigh	3
+soft breathy giggle and long sigh	3
+soft breathy nasal hum and exhale	3
+soft breathy sigh and airy giggle	3
+soft nasal hum and breathy giggle	3
+soft nasal hum and breathy inhale	3
+soft nasal sound and quick inhale	3
+soft nasal whimper and quick gasp	3
+soft shaky sigh and breath intake	3
+wet kissing sound and soft breath	3
+wet kissing sound and soft exhale	3
+wet kissing sounds and soft moans	3
+wet mouth sound and muffled grunt	3
+wet mouth sounds and muffled gasp	3
+wet mouth sounds and quiet breath	3
+wet mouth sounds and soft breaths	3
+wet mouth sounds and soft panting	3
+wet mouth sounds and soft whimper	3
+wet sucking sound and soft breath	3
+wet sucking sound and soft exhale	3
+muffled moan and wet mouth sounds	2
+soft nasal hum and breathy exhale	2
+wet mouth sound and muffled groan	2
+wet mouth sounds and muffled hums	2
+wet mouth sounds and muffled moan	2
+breathy gasp and soft nasal moan	3
+breathy sigh and soft nasal moan	3
+muffled moan and wet mouth sound	3
+quick gasp and soft breathy sigh	3
+shaky breathy sigh and soft gasp	3
+shaky gasp and soft breathy moan	3
+sharp breathy gasp and soft moan	3
+sharp breathy gasp and soft sigh	3
+sharp gasp and soft breathy moan	3
+soft breath and wet mouth sounds	3
+soft breathy moan and quick gasp	3
+soft breathy sigh and faint gasp	3
+soft breathy sigh and faint moan	3
+soft breathy sigh and gentle hum	3
+soft breathy sigh and shy giggle	3
+soft closed-mouth hum and breath	3
+soft closed-mouth hum and inhale	3
+soft exhale and wet mouth sounds	3
+soft nasal moan and breathy gasp	3
+soft nasal moan and quick inhale	3
+soft nasal moan and sharp inhale	3
+soft shaky sigh and quick inhale	3
+soft sleepy hum and breathy sigh	3
+wet kissing sounds and soft hums	3
+wet kissing sounds and soft moan	3
+wet mouth sound and muffled gasp	3
+wet mouth sound and muffled moan	3
+wet mouth sound and soft whimper	3
+wet mouth sounds and muffled hum	3
+wet mouth sounds and soft inhale	3
+wet sucking sounds and soft moan	3
+sharp gasp and soft breathy sigh	2
+soft breathy sigh and quick gasp	2
+soft nasal moan and breathy sigh	2
+trailing off into a near-whisper	2
+wet mouth sounds and soft breath	2
+wet mouth sounds and soft exhale	2
+breathy gasp and soft nasal hum	3
+breathy sigh and soft nasal hum	3
+close-mic with wet mouth sounds	3
+long breathy sigh and soft gasp	3
+long breathy sigh and soft moan	3
+long shaky exhale and soft gasp	3
+long shaky inhale and soft sigh	3
+long shaky sigh and soft inhale	3
+panting breaths and a soft sigh	3
+soft breathy nasal hum and sigh	3
+soft breathy sigh and brief hum	3
+soft breathy sigh and faint hum	3
+soft breathy sigh and nasal hum	3
+soft breathy sigh and quiet hum	3
+soft closed-mouth moan and gasp	3
+soft drawn-out closed-mouth hum	3
+soft exhale and wet mouth sound	3
+soft hum and wet kissing sounds	3
+soft inhale and wet mouth sound	3
+soft nasal hum and breathy gasp	3
+soft nasal hum and quick breath	3
+soft nasal hum and quick inhale	3
+wet kissing sound and soft moan	3
+wet kissing sound and soft sigh	3
+wet kissing sounds and soft hum	3
+wet mouth click and soft inhale	3
+wet mouth sound and muffled hum	3
+wet mouth sounds and soft grunt	3
+wet mouth sounds and soft moans	3
+wet sucking sound and soft moan	3
+wet sucking sounds and soft hum	3
+soft breath and wet mouth sound	2
+soft nasal hum and breathy sigh	2
+wet mouth sound and soft breath	2
+wet mouth sound and soft exhale	2
+wet mouth sound and soft inhale	2
+long breathy sigh and soft hum	3
+performed as a soft kiss sound	3
+soft hum and wet kissing sound	3
+soft moan and wet mouth sounds	3
+soft nasal moan and quick gasp	3
+soft sigh and intake of breath	3
+wet kissing sound and soft hum	3
+wet mouth sound and soft grunt	3
+wet mouth sounds and soft gasp	3
+wet mouth sounds and soft hums	3
+wet mouth sounds and soft sigh	3
+wet sucking sound and soft hum	3
+wet mouth sounds and soft moan	2
+sharp gasp followed by a soft	3
+soft hum and wet mouth sounds	3
+soft moan and wet mouth sound	3
+soft nasal hum and quick gasp	3
+trailing off into a soft sigh	3
+wet lip smack and soft breath	3
+wet lip smack and soft exhale	3
+wet lip smack and soft inhale	3
+wet mouth sound and soft gasp	3
+wet mouth sound and soft moan	3
+wet mouth sound and soft sigh	3
+trailing off with a soft sigh	2
+wet mouth sounds and soft hum	2
+soft hum and wet mouth sound	3
+wet mouth sound and soft hum	2
+muffled as if mouth is full	3
+trails off into a soft sigh	3
+soft hum and wet lip smack	3
+soft hum and wet lip sound	3
+
+## 5語
+
+slightly lower-pitched conversational tone	3
+soft breathy vocalization of realization	3
+soft breathy vocalization and inhalation	2
+slightly lower-pitched questioning tone	3
+soft breathy exclamation of realization	3
+soft breathy vocalization of hesitation	3
+soft hesitant closed-mouth vocalization	3
+breathy exhalation and soft inhalation	3
+panting and soft breathy vocalizations	3
+soft breathy closed-mouth vocalization	3
+soft high-pitched breathy vocalization	3
+soft inhalation and sighing exhalation	3
+soft sighing exhalation and inhalation	3
+wet slurping and muffled vocalizations	3
+slightly lower-pitched character voice	2
+soft breathy exhalation and inhalation	2
+muffled chewing and swallowing sounds	3
+muffled gulping and swallowing sounds	3
+panting and soft breathy vocalization	3
+slightly lower boyish character voice	3
+slightly lower-pitched narrative tone	3
+soft breath and hesitant vocalization	3
+soft breathy vocalization of surprise	3
+soft hesitant vocalization and breath	3
+wet sucking and muffled vocalizations	3
+short soft closed-mouth vocalization	3
+soft breathy vocalization and exhale	3
+soft breathy vocalizations and gasps	3
+soft vocalized hesitation and inhale	3
+soft breathy vocalization and inhale	2
+muffled vocalization and sharp gasp	3
+returning to subdued narrative tone	3
+soft breathy chuckle and inhalation	3
+soft drawn-out breathy vocalization	3
+soft trembling breathy sighing moan	3
+soft vocalized sound of realization	3
+two soft closed-mouth vocalizations	3
+breathy gasp and soft vocalization	3
+low contemplative closed-mouth hum	3
+sharp inhale and soft vocalization	3
+slightly lower-pitched boyish tone	3
+soft breathy vocalization and sigh	3
+soft gasp and breathy vocalization	3
+soft giggle and breathy inhalation	3
+soft nasal vocalization and breath	3
+soft nasal vocalization and inhale	3
+soft trembling sigh and inhalation	3
+soft vocalization and breathy sigh	3
+soft vocalized gasp of realization	3
+soft vocalized sigh and inhalation	3
+sustained high-pitched muffled cry	3
+breathy sigh and soft vocalization	2
+soft breathy giggle and inhalation	2
+soft breathy vocalization and gasp	2
+breathy sigh and quiet inhalation	3
+breathy tone of quiet realization	3
+faint breathy sigh and inhalation	3
+quiet breathy sigh and inhalation	3
+shaky inhalation and soft whimper	3
+sharp inhalation and soft whimper	3
+soft breathy sound of realization	3
+soft hesitant closed-mouth murmur	3
+soft trembling whimper and inhale	3
+wet slurping and muffled groaning	3
+whispered exhale and sharp inhale	3
+audible inhalation and soft sigh	3
+breathy exhalation and soft gasp	3
+breathy inhalation and soft sigh	3
+breathy panting and soft whimper	3
+breathy sigh and hesitant murmur	3
+breathy sigh and soft inhalation	3
+panting and soft vocalized gasps	3
+panting and soft vocalized sighs	3
+panting breaths and soft whimper	3
+sharp gasp and soft vocalization	3
+soft breathy closed-mouth murmur	3
+soft breathy gasp of realization	3
+soft breathy inhalation and sigh	3
+soft breathy moan and inhalation	3
+soft breathy sigh of realization	3
+soft drawn-out contemplative hum	3
+soft inhalation and breathy sigh	3
+soft nasal vocalization and gasp	3
+soft sigh and breathy inhalation	3
+soft vocalized breath and inhale	3
+wet slurping and muffled moaning	3
+quiet breathy chuckle and inhale	2
+soft breathy sigh and inhalation	1
+breathy chuckle and soft inhale	3
+breathy exhalation and soft hum	3
+breathy exhale and quiet inhale	3
+breathy exhale and soft panting	3
+breathy exhale and soft whimper	3
+brief pause and soft inhalation	3
+low strained closed-mouth groan	3
+panting and soft vocalized gasp	3
+quiet breathy giggle and exhale	3
+quiet breathy giggle and inhale	3
+quiet hesitant intake of breath	3
+rapid panting and soft whimpers	3
+shaky inhalation and faint sigh	3
+shaky panting and soft whimpers	3
+sighing exhale and quiet inhale	3
+soft breathy closed-mouth grunt	3
+soft breathy giggle and panting	3
+soft breathy whimper and exhale	3
+soft drawn-out hesitation sound	3
+soft emotional intake of breath	3
+soft hesitant murmur and breath	3
+soft trembling whimper and gasp	3
+soft vocalized intake of breath	3
+soft vocalized sigh and panting	3
+soft whimper and breathy exhale	3
+soft whimper and breathy inhale	3
+trailing into a breathy whisper	3
+trembling sigh and quiet inhale	3
+wet slurping and muffled groans	3
+wet slurping and muffled grunts	3
+whispered exhale and sharp gasp	3
+murmured with wet tongue sounds	2
+panting and soft vocalized sigh	2
+soft breathy chuckle and exhale	2
+soft breathy whimper and inhale	2
+soft breathy chuckle and inhale	1
+breathy exhale and soft giggle	3
+breathy exhale and soft inhale	3
+breathy gasp and faint whimper	3
+breathy giggle and soft inhale	3
+breathy panting and soft moans	3
+breathy sigh and faint chuckle	3
+breathy sigh and faint whimper	3
+breathy sigh and quiet chuckle	3
+breathy sigh and quiet panting	3
+long pause with soft breathing	3
+muffled whimper and quick gasp	3
+muffled whimper and sharp gasp	3
+muffled with wet tongue sounds	3
+panting and soft breathy moans	3
+panting and soft breathy sighs	3
+panting breaths and soft gasps	3
+panting breaths and soft moans	3
+quiet breathy chuckle and sigh	3
+quiet nervous intake of breath	3
+quiet sniffle and shaky inhale	3
+shaky breath and faint whimper	3
+shaky exhalation and soft gasp	3
+shaky exhale and faint whimper	3
+shaky inhale and faint whimper	3
+shaky panting and soft whimper	3
+sharp gasp and muffled whimper	3
+sharp inhalation and soft sigh	3
+sharp inhale and faint whimper	3
+sighing exhale and soft inhale	3
+soft breathy closed-mouth moan	3
+soft breathy closed-mouth sigh	3
+soft breathy moans and panting	3
+soft breathy murmur and inhale	3
+soft breathy sighs and panting	3
+soft closed-mouth nasal murmur	3
+soft contented sigh and inhale	3
+soft giggle and breathy exhale	3
+soft giggle and breathy inhale	3
+soft hesitant closed-mouth hum	3
+soft hesitant intake of breath	3
+soft high-pitched breathy moan	3
+soft high-pitched breathy sigh	3
+soft panting and breathy gasps	3
+soft panting and breathy moans	3
+soft panting and breathy sighs	3
+soft shaky sigh and inhalation	3
+soft trembling moan and inhale	3
+soft vocalized sigh and breath	3
+trembling exhale and soft gasp	3
+wet gulping and muffled groans	3
+wet gulping and muffled grunts	3
+wet slurping and muffled groan	3
+wet slurping and muffled moans	3
+murmured with wet mouth sounds	2
+shaky inhalation and soft sigh	2
+soft breathy exhale and inhale	2
+soft breathy giggle and exhale	2
+soft sighing exhale and inhale	2
+soft trembling sigh and inhale	2
+soft vocalized sigh and inhale	2
+soft breathy giggle and inhale	1
+breathy gasp and soft chuckle	3
+breathy gasp and soft panting	3
+breathy murmur with vocal fry	3
+breathy panting and soft moan	3
+breathy panting and soft sigh	3
+breathy sigh and faint giggle	3
+breathy sigh and nasal murmur	3
+breathy sigh and quiet giggle	3
+breathy sigh and quiet inhale	3
+breathy sigh and soft chuckle	3
+breathy sigh and soft panting	3
+breathy sigh and soft whimper	3
+drawn-out closed-mouth murmur	3
+fading into a breathy whisper	3
+faint breathy sigh and inhale	3
+murmured with heavy vocal fry	3
+panting and soft breathy moan	3
+panting and soft breathy sigh	3
+panting breaths and soft gasp	3
+panting breaths and soft moan	3
+panting breaths and soft sigh	3
+quiet breathy giggle and sigh	3
+quiet breathy sigh and inhale	3
+shaky breath and soft whimper	3
+shaky exhale and quiet inhale	3
+shaky exhale and soft whimper	3
+sharp inhale and soft panting	3
+short soft closed-mouth grunt	3
+soft anxious intake of breath	3
+soft breathy chuckle and gasp	3
+soft breathy gasp of surprise	3
+soft breathy groan and exhale	3
+soft breathy groan and inhale	3
+soft breathy grunt and exhale	3
+soft breathy laugh and inhale	3
+soft breathy moan and panting	3
+soft breathy sigh and chuckle	3
+soft breathy sigh and panting	3
+soft breathy whimper and sigh	3
+soft closed-mouth nasal sound	3
+soft drawn-out vocalized sigh	3
+soft nasal chuckle and inhale	3
+soft nasal whimper and inhale	3
+soft nervous intake of breath	3
+soft panting and breathy sigh	3
+soft sniffle and shaky inhale	3
+soft vocalized hum and inhale	3
+soft vocalized sigh of relief	3
+soft whimper and breathy gasp	3
+soft whimper and breathy sigh	3
+soft whimper and quick inhale	3
+soft whimper and shaky breath	3
+soft whimper and shaky inhale	3
+soft whimper and sharp inhale	3
+stifled gasp and breathy sigh	3
+wet gulping and muffled groan	3
+wet gulping and muffled moans	3
+breathy gasp and soft whimper	2
+half-whispered with vocal fry	2
+muffled with wet mouth sounds	2
+shaky inhale and soft whimper	2
+sharp inhale and soft whimper	2
+soft breathy chuckle and sigh	2
+soft breathy closed-mouth hum	2
+soft breathy whimper and gasp	2
+audible breath and soft sigh	3
+audible inhale and soft sigh	3
+breathy exhale and soft gasp	3
+breathy exhale and soft moan	3
+breathy gasp and soft giggle	3
+breathy gasps and soft moans	3
+breathy giggle and soft sigh	3
+breathy inhale and soft sigh	3
+breathy sigh and soft murmur	3
+confident and matter-of-fact	3
+faint quick intake of breath	3
+muffled groan and sharp gasp	3
+muffled grunt and sharp gasp	3
+muffled with wet mouth sound	3
+mumbled with heavy vocal fry	3
+panting breath and soft moan	3
+quick gasp and faint whimper	3
+quick inhale and soft exhale	3
+quiet quick intake of breath	3
+quiet shaky intake of breath	3
+quiet sharp intake of breath	3
+quiet tense intake of breath	3
+shaky exhale and soft inhale	3
+shaky inhale and soft exhale	3
+sharp gasp and faint whimper	3
+sharp gasp and muffled groan	3
+sharp inhale and soft exhale	3
+soft breathy exhale and gasp	3
+soft breathy gasp and exhale	3
+soft breathy gasps and sighs	3
+soft breathy giggle and gasp	3
+soft breathy moans and gasps	3
+soft breathy moans and sighs	3
+soft breathy sigh and murmur	3
+soft breathy sighs and gasps	3
+soft close-mic kissing sound	3
+soft drawn-out breathy groan	3
+soft exhale and quick inhale	3
+soft exhale and quiet inhale	3
+soft exhale and shaky inhale	3
+soft gasp and breathy exhale	3
+soft giggle and breathy sigh	3
+soft giggle and quick inhale	3
+soft hesitant hum and breath	3
+soft high-pitched nasal moan	3
+soft hum and breathy chuckle	3
+soft inhale and breathy sigh	3
+soft lip-smacking kiss sound	3
+soft moan and breathy exhale	3
+soft moan and breathy inhale	3
+soft nasal murmur and breath	3
+soft nasal murmur and inhale	3
+soft shaky exhale and inhale	3
+soft sigh and breathy inhale	3
+soft vocalized gasp and sigh	3
+trembling sigh and soft gasp	3
+wet mouth sounds and muffled	3
+breathy sigh and soft giggle	2
+breathy sigh and soft inhale	2
+shaky gasp and faint whimper	2
+soft breathy giggle and sigh	2
+soft breathy moan and exhale	2
+soft breathy moan and inhale	2
+soft breathy sigh and giggle	2
+soft trembling moan and gasp	2
+soft trembling sigh and gasp	2
+soft vocalized sigh and gasp	2
+trailing into a near-whisper	2
+soft breathy sigh and inhale	1
+airy giggle and soft inhale	3
+breathy exhale and soft hum	3
+breathy gasps and soft moan	3
+breathy giggle and soft hum	3
+breathy sigh and faint gasp	3
+breathy sigh and soft groan	3
+breathy sigh and soft grunt	3
+breathy sigh and soft moans	3
+brief pause and soft inhale	3
+hushed with heavy vocal fry	3
+long pause with soft breath	3
+long pause with soft inhale	3
+muffled by wet mouth sounds	3
+muffled moan and sharp gasp	3
+quick gasp and soft whimper	3
+shaky breath and faint sigh	3
+shaky exhale and faint gasp	3
+shaky inhale and faint sigh	3
+shaky sigh and quiet inhale	3
+shaky sigh and soft whimper	3
+sharp gasp and muffled moan	3
+sharp gasp and soft panting	3
+soft breath and mouth click	3
+soft breath and mouth sound	3
+soft breathy exhale and hum	3
+soft breathy giggle and hum	3
+soft breathy groan and sigh	3
+soft breathy hum and inhale	3
+soft closed-mouth nasal hum	3
+soft grunt and breathy sigh	3
+soft high-pitched nasal hum	3
+soft hum and breathy exhale	3
+soft hum and breathy giggle	3
+soft hum and breathy inhale	3
+soft inhale and mouth click	3
+soft mouth click and breath	3
+soft mouth click and inhale	3
+soft nasal moan and panting	3
+soft nasal whimper and gasp	3
+soft shaky intake of breath	3
+soft sigh and gentle inhale	3
+soft tense intake of breath	3
+soft vocal catch and inhale	3
+soft whimper and quick gasp	3
+soft whimper and shaky gasp	3
+soft whimper and sharp gasp	3
+trailing into a soft exhale	3
+trailing off into a whisper	3
+with a soft breathy chuckle	3
+with a soft breathy release	3
+quick soft intake of breath	2
+shaky gasp and soft whimper	2
+sharp gasp and soft whimper	2
+soft breathy hum and exhale	2
+soft breathy sigh of relief	2
+soft drawn-out breathy moan	2
+soft drawn-out breathy sigh	2
+soft drawn-out thinking hum	2
+soft quick intake of breath	2
+soft sigh and breath intake	2
+breathy sigh and faint hum	3
+breathy sigh and soft pant	3
+brief low closed-mouth hum	3
+dropping to a near-whisper	3
+low drawn-out thinking hum	3
+quick gasp and soft exhale	3
+quick inhale and soft sigh	3
+shaky breath and soft sigh	3
+shaky exhale and soft gasp	3
+shaky exhale and soft moan	3
+shaky inhale and soft moan	3
+shaky sigh and soft inhale	3
+sharp gasp and soft exhale	3
+sharp inhale and soft gasp	3
+soft breathy gasp and sigh	3
+soft breathy moan and pant	3
+soft breathy sigh and moan	3
+soft breathy sigh and pant	3
+soft breathy two-part moan	3
+soft drawn-out breathy hum	3
+soft gasp and breathy sigh	3
+soft hum and gentle inhale	3
+soft moan and breathy gasp	3
+soft moan and breathy sigh	3
+soft moan and sharp inhale	3
+soft nasal moan and breath	3
+soft sigh and shaky inhale	3
+wet gasp and muffled groan	3
+wet gulp and muffled groan	3
+with soft wet mouth sounds	3
+breathy gasp and soft moan	2
+breathy gasp and soft sigh	2
+breathy sigh and soft gasp	2
+breathy sigh and soft moan	2
+fading into a near-whisper	2
+shaky inhale and soft sigh	2
+sharp inhale and soft moan	2
+sharp inhale and soft sigh	2
+soft breathy moan and gasp	2
+soft breathy moan and sigh	2
+soft nasal moan and inhale	2
+soft shaky sigh and inhale	2
+soft sigh and quick inhale	2
+soft breathy sigh and gasp	1
+breathy gasp and soft hum	3
+low-energy with vocal fry	3
+shaky gasp and faint sigh	3
+shaky sigh and faint gasp	3
+sharp gasp and soft grunt	3
+soft airy sigh and inhale	3
+soft breathy moan and hum	3
+soft hum and breathy gasp	3
+soft hum and quick inhale	3
+soft nasal hum and exhale	3
+soft nasal hum and giggle	3
+trailing into a soft sigh	3
+wet gasp and muffled moan	3
+with a soft kissing sound	3
+breathy sigh and soft hum	2
+soft breathy hum and sigh	2
+soft breathy sigh and hum	2
+soft drawn-out nasal moan	2
+soft hum and breathy sigh	2
+soft nasal hum and breath	2
+soft nasal hum and inhale	2
+fading to a near-whisper	3
+in a hushed breathy tone	3
+quick gasp and soft sigh	3
+shaky gasp and soft moan	3
+shaky gasp and soft sigh	3
+shaky sigh and soft gasp	3
+shaky sigh and soft moan	3
+sharp gasp and soft sigh	3
+soft moan and sharp gasp	3
+soft nasal moan and gasp	3
+soft sleepy hum and sigh	3
+sharp gasp and soft moan	2
+soft drawn-out nasal hum	2
+soft nasal hum and gasp	3
+soft nasal hum and sigh	3
+soft sigh and breath in	3
+
+## 4語
+
+soft breathy questioning vocalization	2
+speaking through suppressed laughter	2
+muffled closed-mouth vocalizations	3
+quietly suspenseful narrative tone	3
+reassuring and playfully confident	3
+slightly lower conversational tone	3
+soft breathy hesitant vocalization	3
+soft hesitant breathy vocalization	3
+confident and playfully assertive	3
+lower-pitched conversational tone	3
+muffled closed-mouth vocalization	3
+soft breathy sighing vocalization	3
+soft breathy vocalized hesitation	2
+cheerful and playfully confident	3
+confident and playfully boastful	3
+quietly observant narrative tone	3
+short soft startled vocalization	3
+slightly lowered character voice	3
+softly expressive narrative tone	3
+confident and playfully haughty	3
+faint closed-mouth vocalization	3
+muffled closed-mouth vocalizing	3
+playfully haughty and confident	3
+quietly resigned narrative tone	3
+short soft breathy vocalization	3
+short soft vocalized hesitation	3
+soft breathy nasal vocalization	3
+soft breathy questioning murmur	3
+soft closed-mouth vocalizations	3
+soft exasperated breath release	3
+soft flustered vocalized breath	3
+soft nasalized hesitation sound	3
+soft trembling vocalized breath	3
+soft-spoken conversational tone	3
+softly projected narrative tone	3
+trembling with suppressed anger	3
+quiet closed-mouth vocalization	2
+brief low vocalized hesitation	3
+earnest and quietly determined	3
+heavily muffled and breathless	3
+laughing softly through speech	3
+lower-pitched questioning tone	3
+panting and soft vocalizations	3
+quiet breathy hesitation sound	3
+quietly serious narrative tone	3
+quietly sorrowful and resigned	3
+seductive and quietly menacing	3
+sighing with quiet realization	3
+slightly hushed and deliberate	3
+slightly lower character voice	3
+soft breathy questioning sound	3
+soft exhalation and inhalation	3
+soft trembling whimpering moan	3
+teasing and quietly commanding	3
+trembling with suppressed rage	3
+slightly hushed narrative tone	2
+soft closed-mouth vocalization	2
+soft hesitant vocalized breath	2
+giggling softly and breathily	3
+lower-pitched narrative voice	3
+muffled closed-mouth delivery	3
+muffled closed-mouth groaning	3
+reluctant closed-mouth murmur	3
+returning to hushed narration	3
+slightly lower narrative tone	3
+soft breathy questioning gasp	3
+soft breathy sighing delivery	3
+soft breathy vocalized inhale	3
+solemn and quietly determined	3
+lower-pitched character voice	2
+soft breathy hesitation sound	2
+soft breathy vocalized exhale	2
+soft trembling vocalized sigh	2
+softly breathy narrative tone	2
+brief flustered nasal murmur	3
+confident and playfully smug	3
+faint breathy vocalized sigh	3
+gently hushed narrative tone	3
+hesitant closed-mouth murmur	3
+long soft breathy exhalation	3
+low-pitched questioning tone	3
+lower-pitched narrator voice	3
+playfully smug and confident	3
+quiet breathy vocalized sigh	3
+quiet hesitant breath intake	3
+short flustered nasal murmur	3
+singing softly and breathily	3
+slightly lower and weightier	3
+soft breathy sighing chuckle	3
+soft breathy vocalized onset	3
+soft breathy whimpering sigh	3
+soft hesitant vocalized sigh	3
+soft strained vocalized sigh	3
+soft trailing vocalized sigh	3
+soft vocalization and breath	3
+soft vocalization and inhale	3
+soft-spoken explanatory tone	3
+sustained muffled nasal moan	3
+teasing and quietly menacing	3
+heavily breathy half-whisper	2
+heavily muffled and strained	2
+lower-pitched narrative tone	2
+quietly tense narrative tone	2
+slightly lower-pitched voice	2
+soft breathy questioning hum	2
+softly spoken narrative tone	1
+breathy closed-mouth murmur	3
+brief hesitant nasal murmur	3
+brief soft hesitation sound	3
+faint hesitant nasal murmur	3
+heavily breathy and muffled	3
+heavily muffled and breathy	3
+heavily slurred and muffled	3
+high-pitched muffled squeak	3
+low-pitched character voice	3
+low-pitched masculine voice	3
+lower-pitched narrator tone	3
+muffled closed-mouth grunts	3
+panting and soft whimpering	3
+quiet breathy nasal chuckle	3
+quiet hesitant nasal murmur	3
+quiet nervous breath intake	3
+quietly bitter and resigned	3
+short hesitant nasal murmur	3
+short soft vocalized breath	3
+short soft vocalized intake	3
+slightly hushed and weighty	3
+slightly lower boyish voice	3
+slightly lower-pitched tone	3
+soft amused breathy release	3
+soft breathy sighing giggle	3
+soft breathy vocalized gasp	3
+soft hesitant breath intake	3
+soft lingering breathy sigh	3
+soft shaky vocalized breath	3
+soft trembling sighing moan	3
+soft unvoiced kissing sound	3
+solemn and quietly resigned	3
+solemn and quietly resolute	3
+heavily muffled and slurred	2
+soft rising questioning hum	2
+soft trembling breathy moan	2
+soft trembling breathy sigh	2
+soft breathy vocalized sigh	1
+brief low hesitation sound	3
+faint closed-mouth whimper	3
+faint hesitant vocal onset	3
+faint high-pitched whimper	3
+high-pitched muffled groan	3
+intimate close-mic whisper	3
+low-pitched narrative tone	3
+lower-pitched boyish voice	3
+muffled closed-mouth grunt	3
+muffled closed-mouth sound	3
+quiet closed-mouth chuckle	3
+quiet closed-mouth whimper	3
+rhythmic close-mic whisper	3
+sleepy closed-mouth murmur	3
+soft anxious breath intake	3
+soft breathy sighing groan	3
+soft hesitant vocal murmur	3
+soft nasalized vocal onset	3
+soft questioning nasal hum	3
+soft rapid panting breaths	3
+soft sleepy vocalized sigh	3
+soft trailing breathy sigh	3
+soft vocalization and gasp	3
+soft wavering breathy moan	3
+stifled gasps and whimpers	3
+stifled whimpers and gasps	3
+muffled closed-mouth groan	2
+slightly lower boyish tone	2
+soft breathy nasal chuckle	2
+soft hesitant nasal murmur	2
+soft nervous breath intake	2
+soft-spoken narrative tone	2
+closed-mouth nasal murmur	3
+drawn-out hesitant murmur	3
+faint breathy vocal onset	3
+faint sigh and inhalation	3
+high-pitched muffled moan	3
+lower-pitched boyish tone	3
+muffled closed-mouth moan	3
+panting and muffled moans	3
+panting and soft whimpers	3
+quiet closed-mouth murmur	3
+quiet shaky breath intake	3
+quiet sleepy nasal murmur	3
+quiet tense breath intake	3
+quietly hurt and resigned	3
+short soft strained grunt	3
+short soft vocalized gasp	3
+sighing with quiet relief	3
+slightly hushed and grave	3
+slightly hushed and tense	3
+slightly lower and firmer	3
+slightly lower and softer	3
+soft and slightly breathy	3
+soft breathy chuckle-sigh	3
+soft breathy effort sound	3
+soft breathy filler sound	3
+soft breathy gasping moan	3
+soft breathy nasal exhale	3
+soft breathy nasal giggle	3
+soft breathy nasal murmur	3
+soft breathy sigh-chuckle	3
+soft breathy sighing tone	3
+soft closed-mouth chuckle	3
+soft cut-off vocalization	3
+soft hesitant vocal onset	3
+soft high-pitched whimper	3
+soft trembling nasal moan	3
+stifled gasps and panting	3
+whispered exhale and gasp	3
+faint closed-mouth murmur	2
+soft closed-mouth whimper	2
+soft breathy sighing moan	1
+drawn-out breathy murmur	3
+faint closed-mouth grunt	3
+faint closed-mouth sound	3
+high-pitched muffled cry	3
+long soft sighing exhale	3
+low and slightly breathy	3
+low breathy smug chuckle	3
+muffled closed-mouth hum	3
+muffled groans and gasps	3
+muffled grunts and gasps	3
+muffled whimper and gasp	3
+quiet closed-mouth grunt	3
+quiet closed-mouth sound	3
+quietly sad and resigned	3
+short soft breathy grunt	3
+soft breathy exhale sigh	3
+soft breathy nasal sound	3
+soft breathy sigh-giggle	3
+soft breathy vocal catch	3
+soft closed-mouth giggle	3
+soft gasp of realization	3
+soft high-pitched giggle	3
+soft inhalation and sigh	3
+soft lingering nasal hum	3
+soft panting and gasping	3
+soft reluctant nasal hum	3
+soft shaky breath intake	3
+soft sleepy nasal murmur	3
+soft sleepy sighing moan	3
+soft strained nasal moan	3
+soft tense breath intake	3
+soft whimper and panting	3
+stifled gasp and panting	3
+stifled gasp and whimper	3
+stifled whimper and gasp	3
+tiny closed-mouth murmur	3
+long soft breathy exhale	2
+panting and soft whimper	2
+quick soft breath intake	2
+soft breathy hummed sigh	2
+soft breathy sighing hum	2
+soft breathy vocal onset	2
+soft breathy voiced sigh	2
+soft closed-mouth murmur	2
+soft quick breath intake	2
+soft sigh and inhalation	2
+soft wavering nasal moan	2
+close-mic kissing sound	3
+drawn-out muffled groan	3
+drawn-out sleepy murmur	3
+faint closed-mouth moan	3
+faint high-pitched gasp	3
+low breathy voiced sigh	3
+muffled moans and gasps	3
+quiet closed-mouth moan	3
+short low breathy grunt	3
+short soft breathy gasp	3
+soft breathy nasal moan	3
+soft breathy nasal sigh	3
+soft chuckle and inhale	3
+soft closed-mouth groan	3
+soft closed-mouth moans	3
+soft closed-mouth sound	3
+soft lip-smacking sound	3
+soft shaky breathy sigh	3
+soft sleepy hummed sigh	3
+soft strained nasal hum	3
+soft trailing nasal hum	3
+soft wavering nasal hum	3
+soft whimper and inhale	3
+stifled moans and gasps	3
+murmured with vocal fry	2
+soft closed-mouth grunt	2
+soft hesitant nasal hum	2
+trailing into a whisper	2
+drawn-out muffled moan	3
+drawn-out nasal murmur	3
+low closed-mouth grunt	3
+muffled groan and gasp	3
+mumbled with vocal fry	3
+panting and soft gasps	3
+quietly matter-of-fact	3
+short soft nasal grunt	3
+short soft vocal catch	3
+short soft vocal sound	3
+soft closed-mouth hums	3
+soft giggle and breath	3
+soft giggle and inhale	3
+soft high-pitched gasp	3
+soft high-pitched moan	3
+soft high-pitched sigh	3
+soft moans and panting	3
+soft wet kissing sound	3
+subdued with vocal fry	3
+two soft breathy sighs	3
+faint closed-mouth hum	2
+faint intake of breath	2
+long soft breathy sigh	2
+panting and soft moans	2
+quiet closed-mouth hum	2
+soft breathy nasal hum	2
+soft closed-mouth moan	2
+quiet intake of breath	1
+soft exhale and inhale	1
+fading into a whisper	3
+faint catch of breath	3
+faint wet mouth sound	3
+gasp and soft whimper	3
+muffled moan and gasp	3
+panting and soft moan	3
+panting and soft sigh	3
+quiet catch of breath	3
+quiet sigh and inhale	3
+soft breath of relief	3
+soft chuckle in voice	3
+soft exhale of relief	3
+soft gasp of surprise	3
+soft grunt and inhale	3
+soft high-pitched hum	3
+soft moan and panting	3
+soft sleepy nasal hum	3
+stifled moan and gasp	3
+two soft nasal sniffs	3
+soft whimper and gasp	2
+soft closed-mouth hum	1
+soft intake of breath	1
+brief soft nasal hum	3
+close-mic asmr style	3
+low closed-mouth hum	3
+matter-of-fact aside	3
+short soft nasal hum	3
+soft catch of breath	3
+soft drawn-out groan	3
+soft gasp and exhale	3
+soft grunt of effort	3
+soft inhale and sigh	3
+soft moan and inhale	3
+soft moans and gasps	3
+soft pouty nasal hum	3
+soft sigh and breath	3
+soft weary nasal hum	3
+soft wet mouth sound	3
+stifled sob and gasp	3
+soft sigh and inhale	1
+low drawn-out groan	3
+performed as a soft	3
+soft drawn-out moan	3
+soft drawn-out sigh	3
+soft hum and breath	3
+soft yawn-like sigh	3
+with a soft chuckle	3
+soft hum and inhale	2
+soft sigh of relief	2
+drawn-out soft hum	3
+gasp and soft moan	3
+in a lower-pitched	3
+soft gasp and sigh	3
+soft drawn-out hum	2
+soft moan and gasp	2
+drawn-out low hum	3
+low and drawn-out	3
+shifts to a lower	3
+
+## 3語
+
+conspiratorial storytelling tone	3
+understated conversational tone	3
+conspiratorial character voice	3
+muffled chewing vocalizations	3
+quietly suspenseful narration	2
+soft questioning vocalization	2
+muffled chewing vocalization	3
+softly suspenseful narration	3
+faint hesitant vocalization	3
+faint strained vocalization	3
+muffled nasal vocalizations	3
+quiet hesitant vocalization	3
+soft effortful vocalization	3
+soft exasperated exhalation	3
+soft flustered vocalization	3
+soft hesitant vocalizations	3
+soft surprised vocalization	3
+soft trembling vocalization	3
+softly expressive narration	3
+softly reflective narration	3
+subdued conversational tone	3
+breathy questioning murmur	3
+faint exhausted exhalation	3
+faint vocalized hesitation	3
+muffled nasal vocalization	3
+quiet affectionate chuckle	3
+quiet breathy vocalization	3
+quiet vocalized hesitation	3
+quietly dramatic narration	3
+shaky whispered exhalation	3
+soft breathy vocalizations	3
+soft frustrated exhalation	3
+soft startled vocalization	3
+soft strained vocalization	3
+soft thinking vocalization	3
+soft trailing vocalization	3
+confident and enthusiastic	2
+enthusiastic and confident	2
+faint breathy vocalization	2
+faint trembling exhalation	2
+soft dismissive exhalation	2
+understated narrative tone	2
+soft hesitant vocalization	1
+affectionate half-whisper	3
+confident and encouraging	3
+confident character voice	3
+hesitant vocalized murmur	3
+hushed and conspiratorial	3
+hushed internal monologue	3
+quiet trailing exhalation	3
+quietly intense narration	3
+quietly ominous narration	3
+slightly hushed narration	3
+soft contented exhalation	3
+soft emotional inhalation	3
+soft exhausted exhalation	3
+soft muffled vocalization	3
+soft nasalized hesitation	3
+soft satisfied exhalation	3
+soft sighing vocalization	3
+soft trembling exhalation	3
+softly dramatic narration	3
+hushed dramatic narration	2
+soft lingering exhalation	2
+soft vocalized hesitation	2
+faint trailing exhalation	1
+restrained narrative tone	1
+soft breathy vocalization	1
+confident and determined	3
+confident and reassuring	3
+confident and theatrical	3
+confident narrative tone	3
+faint breathy inhalation	3
+faint gasping inhalation	3
+hushed storytelling tone	3
+low vocalized hesitation	3
+quiet affirmative murmur	3
+quiet breathy hesitation	3
+quiet sighing exhalation	3
+quietly self-deprecating	3
+quietly self-reproachful	3
+reassuring and secretive	3
+soft affectionate giggle	3
+soft breathy exclamation	3
+soft breathy exhalations	3
+soft breathy realization	3
+soft conversational tone	3
+soft hesitant inhalation	3
+soft resigned exhalation	3
+soft strained exhalation	3
+soft strained inhalation	3
+softly breathy narration	3
+stifled breathy giggling	3
+subdued questioning tone	3
+sudden quiet realization	3
+wet muffled vocalization	3
+with quiet determination	3
+with quiet understanding	3
+faint sighing exhalation	2
+hushed and contemplative	2
+quiet breathy exhalation	2
+quiet breathy inhalation	2
+reassuring and confident	2
+soft relieved exhalation	2
+faint breathy exhalation	1
+soft trailing exhalation	1
+confident and assertive	3
+confident and energetic	3
+faint trembling whimper	3
+hesitant breathy murmur	3
+hushed and apprehensive	3
+low and confrontational	3
+lowered character voice	3
+prolonged muffled groan	3
+quiet affirmative grunt	3
+quiet contemplative hum	3
+quiet dismissive exhale	3
+quietly self-correcting	3
+short soft vocalization	3
+soft affirmative murmur	3
+soft anxious exhalation	3
+soft anxious inhalation	3
+soft brief vocalization	3
+soft effortful delivery	3
+soft labored inhalation	3
+soft mischievous giggle	3
+soft nervous exhalation	3
+soft panting exhalation	3
+soft preparatory breath	3
+soft preparatory exhale	3
+soft questioning murmur	3
+soft sighing inhalation	3
+soft sudden realization	3
+stifled breathy chuckle	3
+subdued and questioning	3
+subdued character voice	3
+sustained muffled groan	3
+with quiet anticipation	3
+with quiet satisfaction	3
+faint whimpering exhale	2
+lower-pitched narration	2
+quietly tense narration	2
+soft breathy hesitation	2
+soft exasperated breath	2
+soft gasping inhalation	2
+soft nasal vocalization	2
+soft nervous inhalation	2
+softly spoken narration	2
+soft breathy exhalation	1
+soft breathy inhalation	1
+soft exasperated exhale	1
+soft sighing exhalation	1
+softly spoken narrative	1
+breathy sighing murmur	3
+breathy stifled giggle	3
+brief flustered murmur	3
+composed and confident	3
+confident and animated	3
+confident and boastful	3
+confident and composed	3
+confident and resolute	3
+confident and spirited	3
+faint exhausted exhale	3
+faint shaky inhalation	3
+faint sighing delivery	3
+faint strained whimper	3
+faint trailing whimper	3
+faint trembling breath	3
+faint vocalized breath	3
+faint vocalized exhale	3
+faint weary exhalation	3
+faint whispered exhale	3
+flustered nasal murmur	3
+hushed character voice	3
+low breathy exhalation	3
+low dramatic narration	3
+muffled and breathless	3
+muffled gulping sounds	3
+muffled strained groan	3
+muffled strained grunt	3
+quiet breathy giggling	3
+quiet heavy inhalation	3
+quiet lingering exhale	3
+quiet shaky exhalation	3
+quiet tense exhalation	3
+quiet trembling breath	3
+quiet trembling exhale	3
+quiet trembling inhale	3
+quiet vocalized breath	3
+quiet weary exhalation	3
+slightly lowered pitch	3
+soft affirmative grunt	3
+soft amused inhalation	3
+soft breathy chuckling	3
+soft frustrated exhale	3
+soft hesitation filler	3
+soft hesitation murmur	3
+soft hummed hesitation	3
+soft questioning grunt	3
+soft sleepy exhalation	3
+soft wheezy inhalation	3
+softly self-correcting	3
+softly tense narration	3
+stifled breathy giggle	3
+stifled vocalized gasp	3
+strained muffled groan	3
+sustained muffled moan	3
+trembling half-whisper	3
+wavering muffled groan	3
+with quiet contentment	3
+with quiet realization	3
+with quiet resignation	3
+cheerful and confident	2
+confident and cheerful	2
+faint trembling exhale	2
+heavily breathy murmur	2
+quiet shaky inhalation	2
+quiet tense inhalation	2
+seductive half-whisper	2
+slightly lower-pitched	2
+soft amused exhalation	2
+soft contemplative hum	2
+soft dismissive exhale	2
+soft trembling whimper	2
+soft whimpering exhale	2
+faint shaky exhalation	1
+subdued narrative tone	1
+confident and defiant	3
+confident and earnest	3
+confident and teasing	3
+earnest and confident	3
+excited and confident	3
+faint breathy release	3
+faint hesitant murmur	3
+faint panting breaths	3
+faint strained exhale	3
+faint tearful whimper	3
+faint whimpering gasp	3
+faint whimpering sigh	3
+half-whispered murmur	3
+haughty and confident	3
+hushed and breathless	3
+hushed and commanding	3
+hushed and deliberate	3
+hushed and determined	3
+hushed and reflective	3
+intimate near-whisper	3
+low affirmative grunt	3
+low and authoritative	3
+low and contemplative	3
+low-pitched narration	3
+menacing half-whisper	3
+muffled and trembling	3
+muffled gulping sound	3
+muffled nasal moaning	3
+muffled nasal whimper	3
+playful and confident	3
+pleased and confident	3
+quick soft inhalation	3
+quiet affirmative hum	3
+quiet airy exhalation	3
+quiet breathy panting	3
+quiet hesitant breath	3
+quiet panting breaths	3
+quiet resigned breath	3
+quiet resigned exhale	3
+quiet trailing exhale	3
+regretful and subdued	3
+rhythmic half-whisper	3
+short hesitant murmur	3
+slightly lowered tone	3
+soft breathy giggling	3
+soft breathy whimpers	3
+soft contented breath	3
+soft emotional breath	3
+soft emotional inhale	3
+soft flustered breath	3
+soft flustered exhale	3
+soft flustered murmur	3
+soft heavy inhalation	3
+soft introductory hum	3
+soft lingering breath	3
+soft nasal exhalation	3
+soft nasal hesitation	3
+soft nasal inhalation	3
+soft nasalized murmur	3
+soft prolonged exhale	3
+soft questioning tone	3
+soft raspy exhalation	3
+soft raspy inhalation	3
+soft strained whimper	3
+soft tired exhalation	3
+soft trembling breath	3
+soft trembling inhale	3
+soft vocal hesitation	3
+soft vocalized inhale	3
+soft wavering whimper	3
+soft weary inhalation	3
+soft whimpering groan	3
+soft-spoken narration	3
+soft-spoken narrative	3
+softer narrative tone	3
+solemn and restrained	3
+stifled breathy laugh	3
+strained half-whisper	3
+strained muffled moan	3
+strained nasal murmur	3
+teasing and confident	3
+with quiet admiration	3
+with quiet confidence	3
+brief hesitant murmur	2
+confident and playful	2
+faint breathy chuckle	2
+faint breathy whimper	2
+faint trailing breath	2
+faint trailing exhale	2
+hesitant nasal murmur	2
+intimate half-whisper	2
+low contemplative hum	2
+quiet hesitant murmur	2
+soft affectionate hum	2
+soft brief exhalation	2
+soft contented exhale	2
+soft exasperated sigh	2
+soft exhausted exhale	2
+soft hesitation sound	2
+soft quick inhalation	2
+soft satisfied exhale	2
+soft shaky exhalation	2
+soft tense exhalation	2
+soft tense inhalation	2
+soft trailing whimper	2
+soft trembling exhale	2
+soft vocalized breath	2
+soft vocalized exhale	2
+soft vocalized intake	2
+soft vocalized murmur	2
+soft weary exhalation	2
+soothing half-whisper	2
+faint airy exhalation	1
+hushed narrative tone	1
+quiet breathy chuckle	1
+soft lingering exhale	1
+soft shaky inhalation	1
+breathy nasal murmur	3
+bright and confident	3
+confident and lively	3
+confident and upbeat	3
+coy and confidential	3
+faint breathy murmur	3
+faint exhausted sigh	3
+faint sighing breath	3
+faint strained groan	3
+faint strained grunt	3
+faint tearful exhale	3
+faint trembling gasp	3
+faint trembling moan	3
+faint vocalized gasp	3
+faint vocalized sigh	3
+hushed and concerned	3
+hushed and regretful	3
+hushed and trembling	3
+hushed dramatic tone	3
+hushed stage whisper	3
+in subdued disbelief	3
+low and intimidating	3
+muffled and strained	3
+muffled nasal groans	3
+muffled nasal grunts	3
+muttering to oneself	3
+playful half-whisper	3
+poised and confident	3
+quiet amused chuckle	3
+quiet bashful giggle	3
+quiet breath release	3
+quiet breathy murmur	3
+quiet labored inhale	3
+quiet nervous inhale	3
+quiet panting breath	3
+quiet strained grunt	3
+quiet thoughtful hum	3
+quiet trembling gasp	3
+quiet trembling sigh	3
+quiet vocalized sigh	3
+quietly trailing off	3
+rising muffled groan	3
+sharp whispered gasp	3
+short muffled grunts	3
+slightly hushed tone	3
+slightly softer tone	3
+soft airy inhalation	3
+soft breathy giggles	3
+soft breathy stammer	3
+soft defeated exhale	3
+soft deflated breath	3
+soft deflated exhale	3
+soft flustered groan	3
+soft frustrated sigh	3
+soft hesitant exhale	3
+soft hesitant inhale	3
+soft mocking chuckle	3
+soft nasalized groan	3
+soft nervous chuckle	3
+soft panting exhales	3
+soft preparatory hum	3
+soft relieved breath	3
+soft resigned breath	3
+soft scoffing exhale	3
+soft sighing release	3
+soft strained breath	3
+soft throat clearing	3
+soft trailing giggle	3
+soft trembling groan	3
+soft vocalized catch	3
+soft vocalized groan	3
+soft vocalized grunt	3
+soft vocalized onset	3
+soft vocalized sound	3
+subdued and resigned	3
+tiny hesitant murmur	3
+upbeat and confident	3
+with quiet gratitude	3
+breathy near-whisper	2
+faint breathy giggle	2
+faint sighing exhale	2
+faint trembling sigh	2
+long soft exhalation	2
+lower narrative tone	2
+quiet breathy exhale	2
+quiet breathy inhale	2
+quiet narrative tone	2
+quiet sighing breath	2
+quiet sighing exhale	2
+slightly lower voice	2
+soft affirmative hum	2
+soft breathy panting	2
+soft gasping whimper	2
+soft hesitant breath	2
+soft relieved exhale	2
+soft resigned exhale	2
+soft strained exhale	2
+soft tearful whimper	2
+soft trailing breath	2
+soft whimpering gasp	2
+soft whimpering moan	2
+soft whimpering sigh	2
+teasing half-whisper	2
+breathy half-whisper	1
+faint breath release	1
+faint breathy exhale	1
+quiet breathy giggle	1
+slightly lower pitch	1
+soft airy exhalation	1
+soft breathy chuckle	1
+soft breathy release	1
+soft breathy whimper	1
+soft hesitant murmur	1
+soft panting breaths	1
+soft questioning hum	1
+soft trailing exhale	1
+brief quiet chuckle	3
+confident and eager	3
+confident and proud	3
+creaky half-whisper	3
+eager and confident	3
+faint and exhausted	3
+faint and trembling	3
+faint breathy catch	3
+faint breathy groan	3
+faint breathy onset	3
+faint breathy sound	3
+faint contented hum	3
+faint nasal chuckle	3
+faint nasal whimper	3
+faint shaky whimper	3
+faint sleepy exhale	3
+faint sleepy murmur	3
+faint strained gasp	3
+gentle half-whisper	3
+hushed and cautious	3
+hushed and composed	3
+hushed and menacing	3
+hushed and resigned	3
+hushed and resolute	3
+hushed and strained	3
+hushed half-whisper	3
+hushed warning tone	3
+low affirmative hum	3
+low and understated	3
+low character voice	3
+low masculine voice	3
+low vocalized groan	3
+muffled and breathy	3
+muffled mouth sound	3
+muffled nasal grunt	3
+muffled nasal moans	3
+muffled nasal sound	3
+muffled vocal catch	3
+proud and confident	3
+quiet breathy laugh	3
+quiet breathy scoff	3
+quiet breathy sound	3
+quiet contented hum	3
+quiet lingering hum	3
+quiet nasal snicker	3
+quiet nasal whimper	3
+quiet resigned sigh	3
+quiet sleepy murmur	3
+quiet startled gasp	3
+raspy stage whisper	3
+returning to hushed	3
+short muffled grunt	3
+short stifled grunt	3
+sleepy nasal murmur	3
+slurred and muffled	3
+soft amused chuckle	3
+soft anxious breath	3
+soft anxious exhale	3
+soft anxious inhale	3
+soft bashful giggle	3
+soft breathy effort	3
+soft choked whimper	3
+soft delighted gasp	3
+soft effortful tone	3
+soft emotional sigh	3
+soft flustered gasp	3
+soft flustered sigh	3
+soft gasping exhale	3
+soft gasping inhale	3
+soft hesitant groan	3
+soft hesitant grunt	3
+soft hesitant sound	3
+soft hesitation hum	3
+soft hummed chuckle	3
+soft kissing sounds	3
+soft labored breath	3
+soft labored inhale	3
+soft lingering moan	3
+soft nasal whimpers	3
+soft nasalized moan	3
+soft nasalized sigh	3
+soft nervous exhale	3
+soft nervous giggle	3
+soft playful giggle	3
+soft reassuring hum	3
+soft satisfied sigh	3
+soft sighing inhale	3
+soft sobbing breath	3
+soft sobbing exhale	3
+soft stunned exhale	3
+soft surprised gasp	3
+soft sustained moan	3
+soft tearful exhale	3
+soft teasing giggle	3
+soft trailing groan	3
+soft trembling gasp	3
+soft wavering groan	3
+soft whimpering sob	3
+soft wry exhalation	3
+softly trailing off	3
+stifled vocal catch	3
+trailing off softly	3
+closed-mouth murmur	2
+faint breath intake	2
+hushed and gravelly	2
+low breathy chuckle	2
+lower-pitched voice	2
+muffled and slurred	2
+muffled nasal groan	2
+quiet nasal chuckle	2
+quiet trailing sigh	2
+slightly lower tone	2
+soft breathy intake	2
+soft breathy murmur	2
+soft contented sigh	2
+soft emotional gasp	2
+soft exhausted sigh	2
+soft lingering sigh	2
+soft narrative tone	2
+soft nervous breath	2
+soft nervous inhale	2
+soft panting breath	2
+soft panting exhale	2
+soft strained groan	2
+soft strained grunt	2
+soft thoughtful hum	2
+soft trembling moan	2
+soft vocalized moan	2
+faint trailing sigh	1
+quiet breath intake	1
+soft breath release	1
+soft breathy exhale	1
+soft breathy giggle	1
+soft breathy inhale	1
+soft sighing breath	1
+soft sighing exhale	1
+soft trembling sigh	1
+soft vocalized gasp	1
+soft vocalized sigh	1
+brief soft chuckle	3
+calling out softly	3
+calm and confident	3
+drawn-out shushing	3
+faint airy chuckle	3
+faint breathy moan	3
+faint hesitant hum	3
+faint quick inhale	3
+faint shaky inhale	3
+faint sighing moan	3
+faint sighing tone	3
+faint strained hum	3
+faint tearful sigh	3
+faint tired exhale	3
+faint trailing hum	3
+hushed and earnest	3
+hushed and intense	3
+hushed and probing	3
+hushed and serious	3
+in quiet amazement	3
+low and commanding	3
+low and controlled	3
+low and dismissive	3
+low and reflective	3
+low and restrained	3
+low breathy exhale	3
+low gravelly groan	3
+low gravelly growl	3
+low guttural groan	3
+low guttural growl	3
+low guttural grunt	3
+low strained grunt	3
+low thoughtful hum	3
+low vocalized sigh	3
+lower boyish voice	3
+lower-pitched tone	3
+muffled and choked	3
+muffled nasal hums	3
+quick quiet breath	3
+quick quiet inhale	3
+quiet airy chuckle	3
+quiet breathy moan	3
+quiet effort sound	3
+quiet heavy breath	3
+quiet heavy exhale	3
+quiet hesitant hum	3
+quiet nasal exhale	3
+quiet nasal giggle	3
+quiet nasal inhale	3
+quiet nervous gasp	3
+quiet quick inhale	3
+quiet shaky exhale	3
+quiet sharp inhale	3
+quiet smug chuckle	3
+quiet tense breath	3
+quiet tense exhale	3
+quiet thinking hum	3
+quiet throat clear	3
+raspy half-whisper	3
+returning to lower	3
+sharp muffled gasp	3
+short nasal murmur	3
+short quiet inhale	3
+smug and confident	3
+soft amused breath	3
+soft breath exhale	3
+soft breathy catch	3
+soft breathy gasps	3
+soft breathy moans	3
+soft breathy onset	3
+soft breathy pants	3
+soft breathy pause	3
+soft crying exhale	3
+soft defeated sigh	3
+soft deflated sigh	3
+soft muffled groan	3
+soft nasalized hum	3
+soft panting gasps	3
+soft panting sighs	3
+soft rapid panting	3
+soft reluctant hum	3
+soft resigned sigh	3
+soft satisfied hum	3
+soft shaky breaths	3
+soft shaky panting	3
+soft shaky whimper	3
+soft sighing groan	3
+soft sleepy breath	3
+soft strained gasp	3
+soft strained sigh	3
+soft sustained hum	3
+soft trailing gasp	3
+soft trembling hum	3
+soft troubled sigh	3
+soft winded exhale	3
+solemn and subdued	3
+soothing asmr tone	3
+strained low groan	3
+sustained soft hum	3
+tense half-whisper	3
+warm and confident	3
+with quiet concern	3
+with quiet resolve	3
+brief nasal murmur	2
+faint breathy gasp	2
+faint nasal murmur	2
+faint shaky breath	2
+faint weary exhale	2
+in quiet disbelief	2
+low and deliberate	2
+low narrative tone	2
+low strained groan	2
+muffled nasal moan	2
+quiet breathy gasp	2
+quiet nasal murmur	2
+quiet shaky breath	2
+quiet shaky inhale	2
+quiet tense inhale	2
+quiet weary exhale	2
+soft amused exhale	2
+soft breathy groan	2
+soft breathy grunt	2
+soft breathy laugh	2
+soft breathy scoff	2
+soft breathy sighs	2
+soft breathy sound	2
+soft contented hum	2
+soft kissing sound	2
+soft lingering hum	2
+soft relieved sigh	2
+soft sleepy exhale	2
+soft sleepy murmur	2
+soft startled gasp	2
+soft strained moan	2
+soft trailing moan	2
+soft vocalized hum	2
+soft wavering moan	2
+faint breathy sigh	1
+faint shaky exhale	1
+hushed and breathy	1
+quiet breathy sigh	1
+soft breath intake	1
+soft nasal chuckle	1
+soft nasal whimper	1
+soft trailing sigh	1
+coy and confiding	3
+coy and secretive	3
+faint airy breath	3
+faint airy giggle	3
+faint breathy hum	3
+faint mouth click	3
+faint mouth sound	3
+faint sleepy sigh	3
+faint vocal catch	3
+faint vocal onset	3
+hushed and somber	3
+hushed and urgent	3
+low breathy grunt	3
+low gravelly tone	3
+low growling tone	3
+low vocalized hum	3
+low-pitched voice	3
+muffled nasal hum	3
+quiet airy exhale	3
+quiet breathy hum	3
+quiet mouth click	3
+quiet nasal grunt	3
+quiet nasal scoff	3
+quiet vocal catch	3
+returning to soft	3
+short quiet grunt	3
+short soft inhale	3
+soft anxious gasp	3
+soft breathy hums	3
+soft breathy pant	3
+soft breathy yawn	3
+soft brief exhale	3
+soft effort grunt	3
+soft effort sound	3
+soft excited gasp	3
+soft gasping moan	3
+soft happy breath	3
+soft happy exhale	3
+soft heavy exhale	3
+soft moaning sigh	3
+soft muffled moan	3
+soft nasal inhale	3
+soft nervous sigh	3
+soft panting sigh	3
+soft raspy exhale	3
+soft sighing moan	3
+soft sighing tone	3
+soft sleepy groan	3
+soft smug chuckle	3
+soft sobbing gasp	3
+soft strained hum	3
+soft tearful sigh	3
+soft tense breath	3
+soft throat clear	3
+soft tired exhale	3
+soft trailing hum	3
+soft trailing sob	3
+soft vocal murmur	3
+soft vocalized ah	3
+soft wavering hum	3
+soft weary breath	3
+soft weary inhale	3
+soft wistful sigh	3
+solemn and hushed	3
+wet muffled groan	3
+with quiet warmth	3
+with quiet wonder	3
+low breathy groan	2
+lower boyish tone	2
+quick soft breath	2
+quiet airy giggle	2
+soft airy chuckle	2
+soft hesitant hum	2
+soft nasal exhale	2
+soft nervous gasp	2
+soft tense exhale	2
+soft tense inhale	2
+with quiet relief	2
+faint airy exhale	1
+quick soft inhale	1
+soft breathy gasp	1
+soft breathy moan	1
+soft breathy sigh	1
+soft nasal giggle	1
+soft nasal murmur	1
+soft quick breath	1
+soft quick inhale	1
+soft shaky breath	1
+soft shaky exhale	1
+soft shaky inhale	1
+soft thinking hum	1
+soft weary exhale	1
+brief low exhale	3
+coy half-whisper	3
+faint nasal moan	3
+faint quick gasp	3
+faint shaky gasp	3
+faint sleepy hum	3
+faint weary sigh	3
+hushed and grave	3
+hushed and weary	3
+low and grounded	3
+low and intimate	3
+low and menacing	3
+low and resolute	3
+low breathy moan	3
+low breathy sigh	3
+low creaky groan	3
+low gravelly hum	3
+low thinking hum	3
+quick faint gasp	3
+quick quiet gasp	3
+quiet nasal moan	3
+quiet nasal sigh	3
+quiet shaky gasp	3
+quiet shaky sigh	3
+quiet sharp gasp	3
+quiet shy giggle	3
+quiet sleepy hum	3
+quiet tense gasp	3
+quiet weary sigh	3
+returning to low	3
+sharp quiet gasp	3
+short faint gasp	3
+short low exhale	3
+short quiet gasp	3
+soft hummed moan	3
+soft mouth sound	3
+soft nasal moans	3
+soft nasal scoff	3
+soft nasal sound	3
+soft nasal whine	3
+soft playful hum	3
+soft pleased hum	3
+soft smug exhale	3
+soft smug giggle	3
+soft vocal onset	3
+soft vocal sound	3
+soft voiced gasp	3
+soft voiced pant	3
+soft weary groan	3
+soft winded sigh	3
+softly drawn-out	3
+wet muffled moan	3
+with quiet pride	3
+drawn-out murmur	2
+faint breath out	2
+faint shaky sigh	2
+hushed and raspy	2
+hushed and tense	2
+long soft exhale	2
+low and composed	2
+low and gravelly	2
+low and measured	2
+short soft grunt	2
+soft airy breath	2
+soft airy giggle	2
+soft and breathy	2
+soft exhale sigh	2
+soft hummed sigh	2
+soft mouth click	2
+soft nasal groan	2
+soft nasal grunt	2
+soft sighing hum	2
+soft sleepy sigh	2
+soft vocal catch	2
+soft voiced sigh	2
+soft airy exhale	1
+soft breathy hum	1
+brief low grunt	3
+hushed and firm	3
+hushed and grim	3
+hushed and wary	3
+in quiet wonder	3
+low and guarded	3
+low and intense	3
+low and ominous	3
+low and probing	3
+low and relaxed	3
+low and serious	3
+low and subdued	3
+low and teasing	3
+low and weighty	3
+low breathy hum	3
+low raspy groan	3
+low weary groan	3
+quiet airy sigh	3
+short low grunt	3
+short soft moan	3
+soft breathy ah	3
+soft happy gasp	3
+soft happy sigh	3
+soft heavy sigh	3
+soft kiss sound	3
+soft nasal hums	3
+soft quick gasp	3
+soft rising hum	3
+soft shaky gasp	3
+soft sharp gasp	3
+soft shy giggle	3
+soft tense gasp	3
+soft tired sigh	3
+soft wry exhale	3
+faint airy sigh	2
+faint nasal hum	2
+low and breathy	2
+quiet nasal hum	2
+short soft gasp	2
+soft brief sigh	2
+soft nasal sigh	2
+soft shaky sigh	2
+soft sleepy hum	2
+soft weary sigh	2
+quick soft gasp	1
+soft breath out	1
+soft nasal moan	1
+brief soft hum	3
+faint soft hum	3
+long soft sigh	3
+low and creaky	3
+low and hushed	3
+low creaky hum	3
+short soft hum	3
+soft breath in	3
+soft brief hum	3
+soft fond sigh	3
+soft lip smack	3
+soft weary hum	3
+with quiet awe	3
+soft airy sigh	2
+soft nasal hum	1
+brief low hum	3
+low and gruff	3
+low and husky	3
+low and raspy	3
+low and tense	3
+low nasal hum	3
+quiet low hum	3
+low and firm	3
+soft low hum	3
+in quiet awe	2
+in a lower	3
+
+## 2語
+
+playfully conspiratorial	2
+slightly conspiratorial	3
+quietly confrontational	2
+restrained frustration	3
+quietly acknowledging	3
+quietly condescending	3
+quietly introspective	3
+quietly understanding	3
+slightly confidential	3
+softly conversational	3
+muffled vocalizations	2
+quietly authoritative	2
+quietly contemplative	2
+understated narration	2
+contemplative murmur	3
+hushed determination	3
+muffled articulation	3
+quietly affectionate	3
+quietly apprehensive	3
+quietly confessional	3
+quietly contemptuous	3
+quietly disapproving	3
+quietly disbelieving	3
+quietly dissatisfied	3
+quietly enthusiastic	3
+restrained narration	3
+slightly understated	3
+softly authoritative	3
+softly contemplative	3
+stifled vocalization	3
+whispered exhalation	3
+conversational aside	2
+muffled vocalization	2
+quietly anticipatory	2
+quietly appreciative	2
+quietly disappointed	2
+quietly intimidating	2
+affectionate murmur	3
+confident narration	3
+contemptuous mutter	3
+parenthetical aside	3
+partially whispered	3
+playfully confiding	3
+quietly affirmative	3
+quietly calculating	3
+quietly challenging	3
+quietly encouraging	3
+quietly overwhelmed	3
+quietly speculative	3
+quietly sympathetic	3
+quietly threatening	3
+quietly understated	3
+softly appreciative	3
+softly confessional	3
+softly disappointed	3
+subdued frustration	3
+subdued realization	3
+teasingly confident	3
+conspiratorial tone	2
+playfully confident	2
+playfully secretive	2
+quietly exasperated	2
+quietly incredulous	2
+quietly inquisitive	2
+quietly melancholic	2
+quietly questioning	2
+quietly reproachful	2
+quietly suspenseful	2
+casually confident	3
+exasperated murmur	3
+exasperated mutter	3
+faint vocalization	3
+faintly distressed	3
+low acknowledgment	3
+muffled whimpering	3
+prolonged shushing	3
+questioning murmur	3
+quietly apologetic	3
+quietly captivated	3
+quietly cautionary	3
+quietly conclusive	3
+quietly confirming	3
+quietly conflicted	3
+quietly dismissive	3
+quietly displeased	3
+quietly distressed	3
+quietly empathetic	3
+quietly fascinated	3
+quietly intriguing	3
+quietly judgmental	3
+quietly mysterious	3
+quietly persuasive	3
+quietly reassuring	3
+quietly remorseful	3
+quietly suggestive	3
+quietly triumphant	3
+quietly vulnerable	3
+slightly secretive	3
+slightly whispered	3
+softly complaining	3
+softly exasperated	3
+softly explanatory	3
+softly inquisitive	3
+softly reproachful	3
+suppressed chuckle	3
+suppressed snicker	3
+sustained shushing	3
+hushed realization	2
+muffled vocalizing	2
+quietly accusatory	2
+quietly astonished	2
+quietly bewildered	2
+quietly commanding	2
+quietly disdainful	2
+quietly frustrated	2
+quietly possessive	2
+quietly suspicious	2
+softly questioning	2
+quietly determined	1
+quietly reflective	1
+apologetic murmur	3
+bewildered murmur	3
+breathless murmur	3
+dismissive mutter	3
+dryly understated	3
+faintly trembling	3
+faintly whispered	3
+frustrated mutter	3
+hushed excitement	3
+lightly confident	3
+playfully muffled	3
+quiet affirmation	3
+quietly affirming	3
+quietly agreeable	3
+quietly anguished	3
+quietly approving	3
+quietly assertive	3
+quietly attentive	3
+quietly awestruck	3
+quietly chuckling	3
+quietly compliant	3
+quietly conceding	3
+quietly defensive	3
+quietly delighted	3
+quietly demanding	3
+quietly disgusted	3
+quietly effortful	3
+quietly emotional	3
+quietly expectant	3
+quietly flustered	3
+quietly impatient	3
+quietly irritated	3
+quietly narrative	3
+quietly perplexed	3
+quietly reassured	3
+quietly reluctant	3
+quietly sorrowful	3
+quietly uncertain	3
+sleepily murmured	3
+softly apologetic	3
+softly determined	3
+softly dismissive	3
+softly expressive	3
+softly persuasive	3
+softly protesting	3
+softly reassuring	3
+subdued disbelief	3
+suppressed giggle	3
+understated aside	3
+wryly understated	3
+confidential tone	2
+quietly accepting	2
+quietly concerned	2
+quietly convinced	2
+quietly impressed	2
+quietly indignant	2
+quietly insistent	2
+quietly intrigued	2
+quietly observant	2
+quietly regretful	2
+quietly resentful	2
+quietly skeptical	2
+quietly surprised	2
+quietly unsettled	2
+quietly wondering	2
+sleepily mumbling	2
+slightly softened	2
+soft vocalization	2
+softly commanding	2
+softly reflective	2
+subdued narration	2
+quiet realization	1
+quietly confident	1
+quietly realizing	1
+quietly satisfied	1
+abruptly muffled	3
+breathy shushing	3
+chuckling softly	3
+coldly confident	3
+contented murmur	3
+flustered murmur	3
+gently confident	3
+gently confiding	3
+gently secretive	3
+irritated mutter	3
+muffled delivery	3
+muffled groaning	3
+muffled grunting	3
+playfully hushed	3
+quietly accusing	3
+quietly agreeing	3
+quietly composed	3
+quietly confused	3
+quietly critical	3
+quietly decisive	3
+quietly detached	3
+quietly dismayed	3
+quietly dominant	3
+quietly doubtful	3
+quietly downcast	3
+quietly grateful	3
+quietly hesitant	3
+quietly inviting	3
+quietly murmured	3
+quietly pleading	3
+quietly scheming	3
+quietly sinister	3
+quietly startled	3
+quietly strained	3
+quietly thrilled	3
+reluctant murmur	3
+resentful mutter	3
+slightly lowered	3
+slightly muffled	3
+slightly mumbled	3
+slurred mumbling	3
+smugly confident	3
+soft realization	3
+softly chuckling	3
+softly concerned	3
+softly confiding	3
+softly impressed	3
+softly insistent	3
+softly intrigued	3
+softly narrative	3
+softly observant	3
+softly projected	3
+softly realizing	3
+softly wondering	3
+stifled giggling	3
+suppressed anger	3
+suppressed laugh	3
+understated tone	3
+warmly confident	3
+whispered giggle	3
+almost whispered	2
+calmly confident	2
+exhausted murmur	2
+faint inhalation	2
+faintly strained	2
+hushed disbelief	2
+hushed intensity	2
+nearly whispered	2
+quiet exhalation	2
+quietly admiring	2
+quietly dramatic	2
+quietly menacing	2
+quietly resolved	2
+quietly troubled	2
+restrained anger	2
+sleepily mumbled	2
+slightly subdued	2
+softly surprised	2
+whispered exhale	2
+faint exhalation	1
+hushed narration	1
+quiet inhalation	1
+quietly relieved	1
+quietly resigned	1
+quietly resolute	1
+faintly smiling	3
+gravelly murmur	3
+gravelly mutter	3
+heavily mumbled	3
+lower intensity	3
+muffled gagging	3
+muffled gulping	3
+muffled moaning	3
+quiet amazement	3
+quiet narration	3
+quietly anxious	3
+quietly baffled	3
+quietly bemused	3
+quietly certain	3
+quietly chiding	3
+quietly content	3
+quietly cynical	3
+quietly defiant	3
+quietly devoted	3
+quietly envious	3
+quietly fearful	3
+quietly focused	3
+quietly knowing	3
+quietly mocking	3
+quietly pensive	3
+quietly playful	3
+quietly pointed	3
+quietly shocked	3
+quietly sincere	3
+quietly subdued	3
+quietly touched	3
+quietly weighty	3
+quietly wistful	3
+quietly worried	3
+resigned murmur	3
+soft whimpering	3
+softly admiring	3
+softly composed	3
+softly giggling	3
+softly inviting	3
+softly menacing	3
+softly murmured	3
+softly pleading	3
+softly relieved	3
+softly resigned	3
+softly resolute	3
+softly scolding	3
+softly strained	3
+stifled chuckle	3
+stifled snicker	3
+stifled whimper	3
+strained murmur	3
+subdued sadness	3
+troubled murmur	3
+wavering murmur	3
+wryly confident	3
+giggling softly	2
+heavily muffled	2
+hesitant murmur	2
+intimate murmur	2
+laughing softly	2
+muffled whimper	2
+quiet disbelief	2
+quietly annoyed	2
+quietly assured	2
+quietly curious	2
+quietly earnest	2
+quietly excited	2
+quietly hopeful	2
+quietly intense	2
+quietly ominous	2
+quietly pleased	2
+quietly probing	2
+quietly puzzled	2
+quietly serious	2
+quietly stunned	2
+quietly teasing	2
+quietly warning	2
+slightly hushed	1
+slightly softer	1
+soft exhalation	1
+soft inhalation	1
+annoyed mutter	3
+breathy mumble	3
+confident tone	3
+faintly amused	3
+gently subdued	3
+hushed command	3
+hushed concern	3
+hushed resolve	3
+hushed tension	3
+hushed warning	3
+languid murmur	3
+muffled groans	3
+muffled grunts	3
+muffled murmur	3
+mumbled murmur	3
+muttered aside	3
+pensive murmur	3
+pleased murmur	3
+puzzled murmur	3
+quietly candid	3
+quietly joyful	3
+quietly musing	3
+quietly pained	3
+quietly solemn	3
+quietly somber	3
+sighing murmur	3
+sighing softly	3
+slurred mumble	3
+softly assured	3
+softly chiding	3
+softly coaxing	3
+softly curious	3
+softly earnest	3
+softly exhaled	3
+softly hopeful	3
+softly pleased	3
+softly pouting	3
+softly probing	3
+softly sighing	3
+softly smiling	3
+softly teasing	3
+softly wistful	3
+subdued murmur	3
+sudden muffled	3
+teasing murmur	3
+whispered gasp	3
+whispered sigh	3
+wistful murmur	3
+breathy mutter	2
+confiding tone	2
+hushed urgency	2
+near-whispered	2
+quietly amazed	2
+quietly amused	2
+quietly bitter	2
+quietly uneasy	2
+quietly urgent	2
+secretive tone	2
+slurred murmur	2
+soft narration	2
+stifled giggle	2
+breathy murmur	1
+half-whispered	1
+slightly lower	1
+softly breathy	1
+bitter mutter	3
+breathy aside	3
+creaky murmur	3
+deadpan aside	3
+dreamy murmur	3
+faint panting	3
+faint sniffle	3
+gentle murmur	3
+groggy murmur	3
+hushed mutter	3
+low narration	3
+lowered voice	3
+muffled moans	3
+mumbled groan	3
+muttered tone	3
+playful aside	3
+quiet panting	3
+quiet resolve	3
+quiet sniffle	3
+quiet whimper	3
+quietly eager	3
+quietly grave	3
+quietly stern	3
+quietly sulky	3
+quietly weary	3
+sleepy murmur	3
+softly amazed	3
+softly amused	3
+softly musing	3
+softly sighed	3
+softly urgent	3
+softly voiced	3
+somber murmur	3
+stifled cough	3
+stifled gasps	3
+stifled groan	3
+stifled grunt	3
+stifled moans	3
+subdued voice	3
+tender murmur	3
+drowsy murmur	2
+faint whimper	2
+hushed murmur	2
+lowered pitch	2
+muffled groan	2
+muffled grunt	2
+quiet chuckle	2
+quietly angry	2
+quietly happy	2
+quietly moved	2
+quietly proud	2
+quietly tense	2
+stifled laugh	2
+lower-pitched	1
+softly spoken	1
+casual aside	3
+dazed murmur	3
+faint murmur	3
+hushed anger	3
+hushed growl	3
+lower volume	3
+muffled gasp	3
+nasal murmur	3
+pouty murmur	3
+quiet effort	3
+quiet murmur	3
+quiet relief	3
+quiet wonder	3
+quietly fond	3
+quietly wary	3
+raspy murmur	3
+soft sniffle	3
+soft stammer	3
+softly acted	3
+stifled moan	3
+faint inhale	2
+lowered tone	2
+muffled moan	2
+near-whisper	2
+quiet giggle	2
+quietly awed	2
+quietly firm	2
+quietly hurt	2
+quietly smug	2
+stifled gasp	2
+subdued tone	2
+weary murmur	2
+faint breath	1
+faint exhale	1
+quiet breath	1
+quiet exhale	1
+quiet inhale	1
+soft chuckle	1
+soft panting	1
+soft whimper	1
+close-mic'd	3
+even softer	3
+faint groan	3
+inward tone	3
+lower voice	3
+muffled cry	3
+muffled hum	3
+quiet grunt	3
+quiet pause	3
+quietly sad	3
+quietly wry	3
+soft effort	3
+soft murmur	3
+softly firm	3
+stifled sob	3
+soft-spoken	2
+hushed tone	1
+low-pitched	1
+lower pitch	1
+soft breath	1
+soft exhale	1
+soft giggle	1
+soft inhale	1
+faint moan	3
+low murmur	3
+low mutter	3
+quiet pant	3
+quiet tone	3
+soft sniff	3
+faint gasp	2
+low-energy	2
+lower tone	2
+quiet sigh	2
+soft groan	2
+soft grunt	2
+faint sigh	1
+quiet gasp	1
+faint hum	3
+faint sob	3
+low groan	3
+low grunt	3
+low pitch	3
+low voice	3
+quiet sob	3
+soft pant	3
+close-mic	2
+low growl	2
+quiet awe	2
+quiet hum	2
+soft gasp	1
+soft moan	1
+soft sigh	1
+low moan	3
+two soft	3
+low tone	2
+soft sob	2
+soft hum	1
+low hum	2
+low-key	2
+
+## 1語
+
+conspiratorial	1
+confidential	2
+understated	1
+indistinct	3
+suppressed	3
+whispering	2
+restrained	1
+murmuring	3
+confiding	2
+muttering	2
+softening	2
+whispered	2
+confident	1
+secretive	1
+delicate	3
+mumbling	3
+softened	3
+muttered	2
+whispery	2
+murmured	1
+faintly	3
+quieter	3
+lowered	2
+quietly	2
+stifled	2
+muffled	1
+mumbled	1
+subdued	1
+inward	3
+meekly	3
+softer	2
+hushed	1
+softly	1
+frail	2
+lower	2
+faint	1
+quiet	1
+meek	2
+soft	1
+low	1

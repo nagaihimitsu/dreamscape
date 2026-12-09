@@ -1,0 +1,581 @@
+# 甘え・愛情・恋しさ（560語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+long breathy sigh of fond exasperation	3
+
+## 5語
+
+playfully mimicking a pleading tone	3
+playfully whiny and drawn-out	3
+
+## 4語
+
+reassuring and playfully affectionate	3
+trembling with overwhelmed affection	3
+affectionate and playfully teasing	3
+exhausted and fondly exasperated	3
+fondly reflective narrative tone	3
+affectionate and gently teasing	3
+gently teasing and affectionate	3
+playfully whiny and exasperated	3
+deeply moved and affectionate	3
+trembling with tender emotion	3
+eager and playfully pleading	3
+fondly amused narrative tone	3
+heavily breathy and pleading	3
+playful baby-talk inflection	3
+playfully whiny and pleading	3
+weary and fondly exasperated	3
+affectionate baby-talk tone	3
+earnest and gently pleading	3
+playfully pouting and whiny	3
+playfully whiny and breathy	3
+playfully whiny and pouting	3
+intimate and gently teasing	2
+coy and playfully pleading	3
+intimate close-mic whisper	3
+heavily breathy and whiny	3
+high-pitched and pleading	3
+more urgent and pleading	3
+coddling baby-talk tone	3
+coy and gently pleading	3
+deeply moved and tender	3
+fond and gently teasing	3
+breathy baby-talk tone	3
+drawn-out and pleading	3
+fond and gently amused	3
+playful baby-talk tone	3
+pleading and drawn-out	3
+teasing baby-talk tone	3
+cutesy baby-talk tone	3
+doting baby-talk tone	3
+drawn-out cooing tone	3
+drawn-out whiny groan	3
+cooing baby-talk tone	2
+drawn-out whiny moan	3
+drawn-out and whiny	3
+whiny and drawn-out	3
+
+## 3語
+
+affectionate character voice	3
+earnestly and affectionately	3
+inviting conversational tone	3
+overwhelmed and affectionate	3
+intimate conversational tone	2
+affectionate and breathless	3
+affectionate and reassuring	3
+affectionate narrative tone	3
+apologetic and affectionate	3
+breathless and affectionate	3
+reassuring and affectionate	2
+affectionate and exhausted	3
+calling out affectionately	3
+flustered and affectionate	3
+intimate storytelling tone	3
+nostalgic and affectionate	3
+quiet affectionate chuckle	3
+sweetly and affectionately	3
+exhausted and affectionate	2
+exhausted yet affectionate	2
+overwhelmed with affection	2
+affectionate and cheerful	3
+affectionate and inviting	3
+affectionate and pleading	3
+affectionate and relieved	3
+affectionate calling tone	3
+affectionate half-whisper	3
+affectionate sighing tone	3
+enthusiastic and inviting	3
+gently and affectionately	3
+warmly and affectionately	3
+cheerful and affectionate	2
+relieved and affectionate	2
+affectionate and bashful	3
+affectionate and earnest	3
+affectionate and playful	3
+affectionate and wistful	3
+affectionate cooing tone	3
+bashful and affectionate	3
+breathy and affectionate	3
+coyly and affectionately	3
+earnestly and intimately	3
+exasperated and pleading	3
+excited and affectionate	3
+fond conversational tone	3
+inviting character voice	3
+overwhelmed and pleading	3
+pleading and exasperated	3
+pleased and affectionate	3
+relaxed and affectionate	3
+soft affectionate giggle	3
+teasing and affectionate	3
+touched and affectionate	3
+trembling with affection	3
+wistful and affectionate	3
+affectionate and breathy	2
+affectionate and teasing	2
+earnest and affectionate	2
+playful and affectionate	2
+pleading character voice	2
+shyly and affectionately	2
+affectionate and gentle	3
+affectionate and tender	3
+amused and affectionate	3
+apologetic and pleading	3
+bright and affectionate	3
+coaxing character voice	3
+distressed and pleading	3
+dreamy and affectionate	3
+frustrated and pleading	3
+inviting broadcast tone	3
+inviting narrative tone	3
+pleading and distressed	3
+pleading and frustrated	3
+reassuring and intimate	3
+sleepy and affectionate	3
+stammering and pleading	3
+tender and affectionate	3
+breathless and pleading	2
+gentle and affectionate	2
+pleading and breathless	2
+vulnerable and pleading	2
+intimate narrative tone	1
+affectionate baby-talk	3
+eager and affectionate	3
+earnestly and tenderly	3
+exhausted and intimate	3
+exhausted and pleading	3
+exhausted and yearning	3
+exhausted and yielding	3
+flustered and yearning	3
+flustered and yielding	3
+fond storytelling tone	3
+happy and affectionate	3
+intimate kissing sound	3
+overwhelmed and tender	3
+pleading and desperate	3
+pleading and flustered	3
+pleading and insistent	3
+sweet and affectionate	3
+trembling and pleading	3
+weary and affectionate	3
+desperate and pleading	2
+pleading and trembling	2
+flustered and pleading	1
+apologetic and tender	3
+exasperated and whiny	3
+hesitant and pleading	3
+high-pitched pleading	3
+indulgent and teasing	3
+intimate and pleading	3
+intimate near-whisper	3
+panicked and pleading	3
+pleading and wavering	3
+reassuring and tender	3
+relieved and intimate	3
+sweetly and breathily	3
+sweetly and playfully	3
+tender and reassuring	3
+tender and vulnerable	3
+whiny and exasperated	3
+whiny character voice	3
+cheerful and inviting	2
+intimate half-whisper	2
+pleading and strained	2
+soft affectionate hum	2
+strained and pleading	2
+tender narrative tone	2
+warm and affectionate	2
+affectionate and coy	3
+affectionate and shy	3
+anxious and pleading	3
+baby-talk inflection	3
+breathless and whiny	3
+breathy and intimate	3
+breathy and yearning	3
+coyly and intimately	3
+curious and intimate	3
+curious and inviting	3
+earnest and intimate	3
+earnest and yearning	3
+exasperated yet fond	3
+exhausted and tender	3
+flustered and tender	3
+gentle and indulgent	3
+hopeful and pleading	3
+hurried and pleading	3
+intimate and breathy	3
+intimate and coaxing	3
+intimate and playful	3
+nostalgic and tender	3
+playful and intimate	3
+playful and inviting	3
+pleading and breathy	3
+pleading and frantic	3
+pleading and tearful	3
+pleading and whining	3
+shy and affectionate	3
+shyly and intimately	3
+slurred and pleading	3
+soothing cooing tone	3
+sweet breathy giggle	3
+tearful and pleading	3
+teasing and intimate	3
+teasing and pleading	3
+tender and concerned	3
+tender and exhausted	3
+breathy and pleading	2
+coy and affectionate	2
+earnest and pleading	2
+frantic and pleading	2
+intimate and teasing	1
+breathy and coaxing	3
+bright and inviting	3
+earnest and devoted	3
+flustered and whiny	3
+gentle and pleading	3
+gentle and yielding	3
+gently and tenderly	3
+playful and coaxing	3
+playful cooing tone	3
+pleading and urgent	3
+polite and inviting	3
+resigned and tender	3
+rushed and pleading	3
+teasing and coaxing	3
+tender and relieved	3
+tender and resigned	3
+tender and yearning	3
+trembling and whiny	3
+upbeat and inviting	3
+weary and indulgent	3
+whiny and trembling	3
+wistful and longing	3
+with tender concern	3
+breathy cooing tone	2
+fond narrative tone	2
+gentle and intimate	2
+gentle and inviting	2
+relieved and tender	2
+urgent and pleading	2
+breathy and cooing	3
+breathy and tender	3
+cutesy cooing tone	3
+eager and inviting	3
+eager and pleading	3
+exhausted yet fond	3
+gentle cooing tone	3
+mock-pleading tone	3
+pleading and shaky	3
+pleading and whiny	3
+relieved and sweet	3
+shyly and tenderly	3
+sincere and tender	3
+strained and whiny	3
+sweet smiling tone	3
+tender and breathy	3
+tender and teasing	3
+tender and wistful	3
+weary and pleading	3
+whiny and pleading	3
+whiny sighing tone	3
+cheerful and sweet	2
+earnest and tender	2
+gentle and coaxing	2
+wistful and tender	2
+breathy baby-talk	3
+calm and intimate	3
+cheerful and fond	3
+coy and indulgent	3
+curious and sweet	3
+earnest and sweet	3
+hurt and pleading	3
+playful baby-talk	3
+solemn and tender	3
+sweet and breathy	3
+sweetly drawn out	3
+sweetly drawn-out	3
+tearful and whiny	3
+weak and pleading	3
+whiny and breathy	3
+whiny nasal groan	3
+breathy and whiny	2
+warm and inviting	2
+coy and yearning	3
+cutesy baby-talk	3
+doting baby-talk	3
+drawn-out cooing	3
+fond and breathy	3
+fond and teasing	3
+fond and wistful	3
+fondly drawn out	3
+fondly drawn-out	3
+intimate and coy	3
+low and intimate	3
+shy and intimate	3
+shy and pleading	3
+shy and yielding	3
+sing-song cooing	3
+teasing and fond	3
+weary and tender	3
+wistful and fond	3
+cooing baby-talk	2
+coy and inviting	2
+coy and pleading	2
+coy and intimate	1
+fond and amused	3
+pouty and whiny	3
+warm and tender	3
+weary and whiny	3
+baby-talk tone	3
+shy and tender	3
+soft fond sigh	3
+warm and fond	2
+
+## 2語
+
+affectionately exasperated	2
+affectionately exhausted	3
+affectionately pleading	3
+affectionately scolding	3
+affectionate narration	3
+affectionately chiding	3
+affectionately coaxing	3
+affectionately teasing	3
+tearfully affectionate	3
+teasingly affectionate	3
+playfully affectionate	2
+intimate storytelling	3
+overwhelmed affection	3
+reluctantly indulgent	3
+sweetly condescending	3
+affectionate chuckle	3
+gruffly affectionate	3
+quietly affectionate	3
+reluctantly yielding	3
+sweetly affectionate	3
+tenderly questioning	3
+affectionate cooing	3
+affectionate murmur	3
+exaggeratedly sweet	3
+gently affectionate	3
+menacingly intimate	3
+sweetly encouraging	3
+sweetly inquisitive	3
+sweetly questioning	3
+teasingly indulgent	3
+tenderly reassuring	3
+affectionate giggle	2
+breathless pleading	2
+playfully indulgent	2
+warmly affectionate	2
+coyly affectionate	3
+fondly reminiscent	3
+inviting narration	3
+playfully coddling	3
+playfully intimate	3
+sweetly apologetic	3
+sweetly persuasive	3
+teasingly intimate	3
+tender realization	3
+tenderly concerned	3
+wryly affectionate	3
+desperate pleading	2
+earnestly pleading	2
+intimate narration	2
+playfully inviting	2
+playfully pleading	2
+shyly affectionate	2
+sweetly reassuring	2
+fondly exasperated	1
+affectionate call	3
+panicked pleading	3
+playfully longing	3
+pleading delivery	3
+politely pleading	3
+strained pleading	3
+sweetly concerned	3
+sweetly delighted	3
+sweetly insistent	3
+sweetly surprised	3
+tenderly admiring	3
+tenderly grateful	3
+tenderly relieved	3
+tenderly resigned	3
+whiny exclamation	3
+fondly reflective	2
+playfully coaxing	2
+slightly pleading	2
+affectionate tone	1
+affectionate hum	3
+breathy pleading	3
+eagerly pleading	3
+fondly indulgent	3
+fondly observant	3
+frantic pleading	3
+gently appealing	3
+lightly pleading	3
+mildly indulgent	3
+playfully cooing	3
+playfully tender	3
+pleading whimper	3
+quietly inviting	3
+quietly pleading	3
+sweetly admiring	3
+sweetly cheerful	3
+sweetly grateful	3
+sweetly inviting	3
+sweetly menacing	3
+sweetly relieved	3
+tenderly content	3
+warmly indulgent	3
+fondly nostalgic	2
+gently indulgent	2
+playfully doting	2
+sweetly pleading	2
+tearful pleading	2
+tender narration	2
+coyly indulgent	3
+fondly admiring	3
+fondly scolding	3
+gently yielding	3
+infatuated tone	3
+mildly pleading	3
+mockingly sweet	3
+playfully needy	3
+playfully sweet	3
+quietly devoted	3
+softly inviting	3
+softly pleading	3
+sweetly earnest	3
+sweetly hopeful	3
+sweetly playful	3
+sweetly pleased	3
+tenderly amused	3
+urgent pleading	3
+weakly pleading	3
+wryly indulgent	3
+fondly resigned	2
+gently inviting	2
+intimate murmur	2
+sweetly coaxing	2
+sweetly curious	2
+sweetly teasing	2
+warmly inviting	2
+gently pleading	1
+playfully whiny	1
+coyly inviting	3
+fond narration	3
+fondly annoyed	3
+fondly chiding	3
+fondly wistful	3
+indulgent tone	3
+pampering tone	3
+playfully fond	3
+pleading voice	3
+pleading whine	3
+shyly inviting	3
+shyly pleading	3
+softly coaxing	3
+sweetly cooing	3
+sweetly polite	3
+tenderly happy	3
+tenderly moved	3
+warmly charmed	3
+warmly coaxing	3
+weary fondness	3
+whiny pleading	3
+whiny shouting	3
+wryly pleading	3
+breathy cooing	2
+coyly pleading	2
+fondly teasing	2
+gently coaxing	2
+pleading shout	2
+slightly whiny	2
+coddling tone	3
+fondly musing	3
+pleading call	3
+pleading moan	3
+savoring tone	3
+sweetly eager	3
+tender murmur	3
+whiny protest	3
+yearning tone	3
+fondly amused	2
+inviting tone	2
+mock-pleading	2
+yielding tone	2
+intimate tone	1
+pleading tone	1
+devoted tone	3
+fond chuckle	3
+longing tone	3
+mildly whiny	3
+quietly fond	3
+shyly tender	3
+pleading cry	2
+coaxing tone	1
+coyly whiny	3
+gently fond	3
+tender tone	3
+doting tone	2
+warmly fond	2
+whiny groan	2
+cooing tone	1
+mock-sweet	3
+mock-whiny	3
+whiny moan	3
+wryly fond	3
+whiny tone	2
+sweet tone	1
+whiny cry	3
+fond tone	2
+
+## 1語
+
+affectionately	2
+affectionate	1
+flirtatious	3
+begrudging	3
+pleadingly	3
+infatuated	2
+intimately	2
+invitingly	2
+appealing	3
+imploring	3
+pampering	3
+prayerful	3
+wheedling	3
+indulgent	1
+coddling	3
+enticing	3
+swooning	3
+trusting	3
+savoring	2
+intimate	1
+inviting	1
+pleading	1
+tenderly	1
+yearning	1
+yielding	1
+smitten	3
+adoring	2
+charmed	2
+devoted	2
+longing	2
+coaxing	1
+sweetly	1
+clingy	3
+fondly	2
+cooing	1
+doting	1
+tender	1
+needy	3
+sweet	1
+whiny	1
+fond	1

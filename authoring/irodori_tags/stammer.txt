@@ -1,0 +1,842 @@
+# 言いよどむ・つかえる・言い直す（809語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+wet sucking and slurping mouth sounds with soft breathy vocalizations	3
+wet sucking and slurping mouth sounds with soft nasal hums	3
+drawn-out closed-mouth hum trailing into a breathy exhale	3
+
+## 9語
+
+wet slurping and sucking sounds with breathy nasal vocalizations	3
+wet slurping and sucking sounds with muffled nasal vocalizations	3
+wet sucking and slurping mouth sounds with breathy vocalizations	3
+wet sucking and slurping mouth sounds with muffled vocalizations	3
+wet sucking and slurping sounds with breathy nasal vocalizations	3
+wet sucking and slurping sounds with muffled nasal vocalizations	3
+wet slurping and sucking sounds with soft breathy vocalizations	3
+wet sucking and slurping sounds with soft breathy vocalizations	3
+wet sucking and slurping sounds with soft nasal vocalizations	3
+wavering high-pitched cry trailing into a breathy exhale	3
+wet slurping and sucking sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal moans	3
+wet sucking and slurping sounds with muffled nasal hums	3
+wet slurping and sucking sounds with soft nasal hums	3
+wet sucking and slurping sounds with soft nasal hums	3
+weary closed-mouth hum trailing into a breathy sigh	3
+drawn-out breathy moan trailing into an airy sigh	3
+
+## 8語
+
+wet slurping and sucking sounds with breathy vocalizations	3
+wet slurping and sucking sounds with muffled vocalizations	3
+wet sucking and slurping sounds with breathy vocalizations	3
+wet sucking and slurping sounds with muffled vocalizations	3
+wet sucking and slurping sounds with soft vocalizations	3
+wet sucking and slurping sounds with muffled groans	3
+high-pitched squeak trailing into a breathy exhale	3
+wet slurping and sucking sounds with breathy gasps	3
+wet slurping and sucking sounds with breathy moans	3
+wet slurping and sucking sounds with muffled moans	3
+wet sucking and slurping sounds with breathy gasps	3
+wet sucking and slurping sounds with breathy moans	3
+wet sucking and slurping sounds with breathy sighs	3
+wet sucking and slurping sounds with muffled moans	3
+high-pitched breathy moan trailing into an exhale	3
+wet sucking and slurping sounds with muffled hums	3
+wet sucking and slurping sounds with nasal moans	3
+wet sucking and slurping sounds with nasal hums	3
+drawn-out breathy moan trailing into an exhale	3
+drawn-out breathy groan trailing into a sigh	3
+soft breathy moan trailing into an airy sigh	2
+drawn-out breathy moan trailing into a sigh	3
+wet slurping sound with a soft nasal hum	3
+
+## 7語
+
+continuous wet slurping and muffled nasal vocalizations	3
+continuous rapid wet slurping and sucking sounds	3
+wavering moan trailing into a breathy exhale	3
+wet slurping and sucking sounds with breathy	3
+sharp gasp and cut-off breathy vocalization	3
+strained breathy groan trailing into a sigh	3
+trailing off with a soft breathy exhalation	3
+trembling breathy moan trailing into a sigh	3
+strained breathy moan trailing into a sigh	3
+sharp gasp and trailing high-pitched moan	3
+slurred and breathy with wet mouth sounds	3
+soft breathy moan trailing into an exhale	3
+sharp gasp and trailing high-pitched cry	3
+trailing off into a breathy near-whisper	3
+trailing off with a soft breathy release	3
+soft breathy groan trailing into a sigh	3
+drawn-out moan trailing into an exhale	3
+soft breathy moan trailing into a sigh	2
+trailing off into a long breathy sigh	3
+trailing off with a soft breathy sigh	3
+
+## 6語
+
+continuous wet slurping and muffled vocalizations	3
+wet slurping and muffled breathy vocalizations	3
+audible breath and brief vocalized hesitation	3
+wavering vocalization trailing into an exhale	3
+breathy vocalization trailing into an exhale	3
+sharp gasp and trailing breathy vocalization	3
+wet slurping and muffled nasal vocalizations	3
+wet slurping sound and breathy vocalization	3
+breathy sigh and soft vocalized hesitation	3
+continuous wet slurping and sucking sounds	3
+continuous wet sucking and slurping sounds	3
+shaky inhalation and trailing breathy sigh	3
+slurred vocalization with wet mouth sounds	3
+soft inhale and brief vocalized hesitation	3
+trailing breathy sigh and quick inhalation	3
+trailing breathy sigh and sharp inhalation	3
+shaky gasp and brief vocalized hesitation	3
+slightly stuttering on the first syllable	3
+stuttering slightly on the first syllable	3
+trailing breathy whimper and sharp inhale	3
+brief verbal stumble and self-correction	3
+extended wet slurping and sucking sounds	3
+extended wet sucking and slurping sounds	3
+repeated wet sucking and slurping sounds	3
+slurred with continuous wet mouth sounds	3
+rising sharply and cutting off abruptly	3
+sharp gasp and trailing breathy whimper	3
+shaky inhale and trailing breathy sigh	3
+sharp inhale and trailing breathy moan	3
+sharp inhale and trailing breathy sigh	3
+trailing breathy sigh and quick inhale	3
+trailing breathy sigh and shaky inhale	3
+trailing high-pitched whimper and gasp	3
+trailing breathy moan and sharp inhale	2
+trailing breathy sigh and sharp inhale	2
+breathy groan trailing into an exhale	3
+rapid wet slurping and sucking sounds	3
+rapid wet sucking and slurping sounds	3
+sharp inhale and cut-off vocalization	3
+strained moan trailing into an exhale	3
+trailing breathy exhale and soft gasp	3
+trailing high-pitched cries and gasps	3
+trailing high-pitched moans and gasps	3
+wavering moan trailing into an exhale	3
+wet slurping and sucking mouth sounds	3
+wet slurping sound and breathy exhale	3
+wet slurping sound and breathy inhale	3
+wet slurping sounds and muffled moans	3
+wet sucking and slurping mouth sounds	2
+breathy moan trailing into an exhale	3
+loud wet slurping and sucking sounds	3
+sharp gasp and trailing breathy sigh	3
+slurred murmur with wet mouth sounds	3
+slurred speech with wet mouth sounds	3
+trailing breathy moan and quick gasp	3
+trailing breathy moan and sharp gasp	3
+trailing breathy sigh and faint gasp	3
+trailing breathy sigh and quick gasp	3
+trailing breathy sigh and shaky gasp	3
+trailing breathy sigh and sharp gasp	3
+trailing into a breathy near-whisper	3
+wet slurping and lip-smacking sounds	3
+wet slurping sound and muffled groan	3
+wet slurping sounds and breathy gasp	3
+wet slurping sounds and breathy sigh	3
+sharp gasp and trailing breathy moan	2
+sharp gasp and cut-off vocalization	3
+sharp gasp and trailing breathy cry	3
+sharp inhale and soft trailing moan	3
+trailing breathy sigh and soft moan	3
+trailing high-pitched moan and gasp	3
+trailing off into a breathy whisper	3
+wet slurping sound and breathy gasp	3
+wet slurping sound and breathy moan	3
+wet slurping sound and breathy sigh	3
+wet slurping sound and muffled moan	3
+wet slurping sound and quick breath	3
+wet slurping sound and sharp inhale	3
+trailing breathy sigh and soft gasp	2
+breathy groan trailing into a sigh	3
+trailing high-pitched cry and gasp	3
+trailing off into a breathy exhale	3
+trailing off with slight vocal fry	3
+weary moan trailing into an exhale	3
+breathy moan trailing into a sigh	3
+trailing into a long breathy sigh	3
+wet slurping sound and nasal moan	3
+wet slurping sound and sharp gasp	3
+breathy hum trailing into a sigh	3
+sharp inhale and cut-off whimper	3
+trailing off into an airy exhale	3
+wet slurping sound and nasal hum	3
+trailing off into a breathy sigh	2
+trailing off into a near-whisper	2
+trailing off with a breathy sigh	2
+weary moan trailing into a sigh	3
+sharp gasp and cut-off whimper	3
+trailing off into a shaky sigh	3
+trailing off into an airy sigh	3
+trailing off with a weary sigh	3
+trails off into a breathy sigh	3
+sharp inhale and cut-off moan	3
+trailing off into a long sigh	3
+trailing off into a soft sigh	3
+trailing off with a soft sigh	2
+sharp gasp and cut-off moan	3
+trails off into a soft sigh	3
+sharp gasp and cut-off cry	3
+
+## 5語
+
+soft breathy vocalization of hesitation	3
+trailing breathy vocalization and gasp	3
+wet slurping and breathy vocalizations	3
+wet slurping and muffled vocalizations	3
+breathy gasp and vocalized hesitation	3
+breathy sigh and vocalized hesitation	3
+briefly stumbling and self-correcting	3
+halting syllable-by-syllable delivery	3
+trailing breathy whimpers and panting	3
+wet slurping and breathy vocalization	3
+soft vocalized hesitation and inhale	3
+trailing breathy exhalation and gasp	3
+trailing breathy whimper and panting	3
+trailing breathy sigh and inhalation	2
+long drawn-out vocalized hesitation	3
+short gasp and vocalized hesitation	3
+slight stutter on initial consonant	3
+trailing breathy gasps and whimpers	3
+trailing breathy whimper and inhale	3
+trailing breathy whimpers and gasps	2
+drawn-out breathy hesitation sound	3
+shaky inhalation and trailing sigh	3
+trailing breathy moans and panting	3
+trailing breathy sighs and panting	3
+trailing high-pitched breathy moan	3
+trailing into a breathy exhalation	3
+wet slurping and swallowing sounds	3
+wet swallowing and slurping sounds	3
+breathy gasp and trailing whimper	3
+drawn-out creaky hesitation groan	3
+drawn-out creaky hesitation sound	3
+sharp inhale and trailing whimper	3
+trailing breathy moan and panting	3
+trailing breathy sigh and panting	3
+trailing high-pitched breathy cry	3
+trailing whimper and sharp inhale	3
+wet slurping and muffled groaning	3
+trailing breathy whimper and gasp	2
+stuttering on the first syllable	3
+trailing breathy cries and gasps	3
+trailing breathy exhale and gasp	3
+trailing breathy moan and inhale	3
+trailing breathy sigh and inhale	3
+trailing breathy sighs and gasps	3
+wet slurping and muffled moaning	3
+trailing breathy moans and gasps	2
+sharp gasp and trailing whimper	3
+soft drawn-out hesitation sound	3
+trailing breathy groan and gasp	3
+trailing into a breathy whisper	3
+trailing whimper and sharp gasp	3
+wet gulping and slurping sounds	3
+wet kissing and slurping sounds	3
+wet licking and slurping sounds	3
+wet slurping and gulping sounds	3
+wet slurping and licking sounds	3
+wet slurping and muffled groans	3
+wet slurping and muffled grunts	3
+wet slurping and sucking sounds	1
+wet sucking and slurping sounds	1
+breathy gasp and trailing moan	3
+breathy gasp and trailing sigh	3
+gasp and trailing breathy moan	3
+sharp inhale and trailing moan	3
+trailing breathy moan and pant	3
+trailing breathy moan and sigh	3
+trailing breathy sigh and pant	3
+trailing moan and sharp inhale	3
+wet slurping and muffled groan	3
+wet slurping and muffled moans	3
+wet slurping and sucking sound	3
+wet slurping and tongue sounds	3
+with wet slurping mouth sounds	3
+slurred with wet tongue sounds	2
+trailing into a breathy exhale	2
+trailing breathy moan and gasp	1
+trailing breathy sigh and gasp	1
+trailing breathy cry and gasp	3
+wet mouth and slurping sounds	3
+wet slurping and breathy gasp	3
+wet slurping and breathy moan	3
+wet slurping and breathy sigh	3
+wet slurping sound and breath	3
+with a slight initial stutter	3
+slurred with wet mouth sounds	2
+wet slurping and mouth sounds	2
+mumbled with heavy vocal fry	3
+sharp gasp and trailing moan	3
+trailing into an airy exhale	3
+trailing moan and sharp gasp	3
+trailing nasal moan and gasp	3
+trailing into a breathy sigh	2
+trailing into a near-whisper	2
+trailing into a soft exhale	3
+trailing off into a whisper	3
+trailing off into an exhale	3
+wet slurping sound and gasp	3
+trailing off with vocal fry	2
+sharp gasp and vocal hitch	3
+trailing into a shaky sigh	3
+trailing into an airy sigh	3
+short cut-off vocal sound	3
+trailing into a long sigh	3
+trailing into a soft sigh	3
+trailing off into a sigh	3
+trailing off with a sigh	3
+trailing off at the end	2
+
+## 4語
+
+short flustered vocalized hesitation	3
+short breathy vocalized hesitation	3
+short nervous vocalized hesitation	3
+soft breathy vocalized hesitation	2
+long trailing breathy exhalation	3
+short shaky vocalized hesitation	3
+short tense vocalized hesitation	3
+short soft vocalized hesitation	3
+soft nasalized hesitation sound	3
+trailing breathy vocalized sigh	3
+brief low vocalized hesitation	3
+heavily slurred and breathless	3
+quiet breathy hesitation sound	3
+short breathy hesitation sound	3
+drawn-out vocalized hesitation	2
+continuous wet slurping sound	3
+stumbling and self-correcting	3
+stuttering high-pitched cries	3
+trailing breathy sighing moan	3
+trailing high-pitched whimper	3
+soft breathy hesitation sound	2
+brief nasal hesitation sound	3
+cut-off breathy vocalization	3
+drawn-out breathy hesitation	3
+halting syllable by syllable	3
+long trailing breathy exhale	3
+prolonged wet slurping sound	3
+short nasal hesitation sound	3
+soft trailing vocalized sigh	3
+trailing whimper and panting	3
+brief consonant false start	3
+brief soft hesitation sound	3
+drawn-out creaky hesitation	3
+drawn-out hesitation filler	3
+heavily breathy and slurred	3
+heavily slurred and breathy	3
+heavily slurred and muffled	3
+trailing whimpers and gasps	3
+heavily muffled and slurred	2
+brief low hesitation sound	3
+brief nasal hesitation hum	3
+brief sibilant false start	3
+drawn-out hesitation groan	3
+drawn-out hesitation sound	3
+drawn-out nasal hesitation	3
+drawn-out vocalized filler	3
+drawn-out vowel hesitation	3
+flustered gasp and stammer	3
+high-pitched trailing moan	3
+short cut-off vocalization	3
+soft trailing breathy sigh	3
+stumbles and self-corrects	3
+trailing high-pitched gasp	3
+long trailing breathy sigh	2
+trailing high-pitched moan	2
+breathy moan trailing off	3
+breathy sigh trailing off	3
+breathy sighing trail-off	3
+brief mid-word hesitation	3
+drawn-out 'uh' hesitation	3
+drawn-out thinking filler	3
+high-pitched trailing cry	3
+panicked gasp and stammer	3
+rapid wet slurping sounds	3
+soft breathy filler sound	3
+soft cut-off vocalization	3
+trailing high-pitched cry	3
+trailing whimper and gasp	2
+wet slurping mouth sounds	2
+breathy gasp and stammer	3
+wet slurping and gasping	3
+wet slurping and gulping	3
+with wet slurping sounds	3
+wet slurping mouth sound	2
+soft trailing nasal hum	3
+trailing into an exhale	3
+trailing into vocal fry	3
+trailing sobs and gasps	3
+trailing into a whisper	2
+cut-off vocalized gasp	3
+drawn-out filler vowel	3
+drawn-out vocal filler	3
+drawn-out vowel filler	3
+mumbled with vocal fry	3
+shaky gasp and stammer	3
+sharp gasp and stammer	3
+short gasp and stammer	3
+slurred with vocal fry	3
+trailing moan and gasp	3
+slurred and drawn-out	3
+trailing sob and gasp	3
+cut-off breathy gasp	3
+trailing into a sigh	3
+cut-off vocal sound	3
+short cut-off grunt	3
+sharp cut-off gasp	3
+short cut-off gasp	3
+short cut-off moan	3
+wet slurp and gasp	3
+
+## 3語
+
+flustered stammering vocalization	3
+stammering breathy vocalizations	3
+stuttered breathy vocalizations	3
+elongated vocalized hesitation	3
+flustered vocalized hesitation	3
+stammered breathy vocalization	3
+stuttered breathy vocalization	3
+strained vocalized hesitation	3
+trailing breathy vocalization	3
+breathy vocalized hesitation	3
+nervous vocalized hesitation	3
+trailing off contemplatively	3
+breathy trailing exhalation	3
+elongated hesitation filler	3
+questioning self-correction	3
+stuttered initial consonant	3
+trailing breathless whimper	3
+trailing breathy exhalation	1
+brief consonant hesitation	3
+brief nasalized hesitation	3
+brief stuttered hesitation	3
+elongated hesitation sound	3
+elongated vocalized filler	3
+elongated vowel hesitation	3
+faint vocalized hesitation	3
+quiet vocalized hesitation	3
+shaky vocalized hesitation	3
+short nasalized hesitation	3
+slight sibilant hesitation	3
+soft trailing vocalization	3
+trailing off suspensefully	3
+trailing whimpering exhale	3
+gentle trailing exhalation	2
+short vocalized hesitation	2
+brief vocalized hesitation	1
+breathless and stammering	3
+brief sibilant hesitation	3
+elongated thinking filler	3
+flustered self-correction	3
+playfully self-correcting	3
+quiet trailing exhalation	3
+shaky trailing exhalation	3
+slight breathy hesitation	3
+soft nasalized hesitation	3
+stammering and breathless	3
+tiny vocalized hesitation	3
+trailing breathy whimpers	3
+trailing exhausted exhale	3
+trailing off thoughtfully	3
+wet slurping vocalization	3
+with slurred articulation	3
+soft vocalized hesitation	2
+trailing shaky exhalation	2
+faint trailing exhalation	1
+abruptly self-correcting	3
+brief breathy hesitation	3
+flustered and stammering	3
+long trailing exhalation	3
+low vocalized hesitation	3
+quiet breathy hesitation	3
+shaky breathy hesitation	3
+short breathy hesitation	3
+stammering and trembling	3
+stammering breathy gasps	3
+trailing airy exhalation	3
+trailing breathless gasp	3
+trailing breathy chuckle	3
+trailing breathy panting	3
+trailing off expectantly	3
+trailing off tentatively	3
+trailing off uncertainly	3
+trailing panting breaths	3
+trailing tearful whimper	3
+trailing whimpering moan	3
+trailing whimpering sigh	3
+weak trailing exhalation	3
+soft trailing exhalation	1
+trailing breathy whimper	1
+breathy trailing exhale	3
+brief consonant stumble	3
+brief consonant stutter	3
+brief hesitation filler	3
+brief hummed hesitation	3
+briefly self-correcting	3
+creaky hesitation sound	3
+high-pitched stammering	3
+hurried self-correction	3
+lightly self-correcting	3
+panicked and stammering	3
+quietly self-correcting	3
+slight nasal hesitation	3
+slight vocal hesitation	3
+stammering and pleading	3
+stammering and strained	3
+stammering in disbelief	3
+stuttered breathy gasps	3
+stuttered breathy moans	3
+tiny breathy hesitation	3
+trailing breathy giggle	3
+trailing exhausted sigh	3
+trailing sighing exhale	3
+trailing sobbing exhale	3
+trailing strained groan	3
+trailing tearful exhale	3
+trailing trembling moan	3
+soft breathy hesitation	2
+trailing off hesitantly	2
+trailing breathy exhale	1
+breathless and slurred	3
+breathy and stammering	3
+brief hesitation pause	3
+brief hesitation sound	3
+brief vocalized filler	3
+elongated filler sound	3
+elongated filler vowel	3
+elongated vowel filler	3
+faint trailing whimper	3
+gentle self-correction	3
+rapid stammering gasps	3
+rapid stuttering gasps	3
+short hesitation sound	3
+short nasal hesitation	3
+short vocal hesitation	3
+short vocalized filler	3
+slight initial stutter	3
+slurred and breathless	3
+slurred and whimpering	3
+soft hesitation filler	3
+soft hesitation murmur	3
+soft hummed hesitation	3
+softly self-correcting	3
+stammering and breathy	3
+stammering vocal catch	3
+stuttered breathy gasp	3
+stuttering and gasping	3
+trailing breathy cries	3
+trailing breathy laugh	3
+trailing breathy moans	3
+trailing breathy sighs	3
+trailing breathy whine	3
+trailing off wistfully	3
+trailing shaky whimper	3
+trailing strained moan	3
+trailing wavering moan	3
+brief nasal hesitation	2
+brief vocal hesitation	2
+gentle trailing exhale	2
+stammering and gasping	2
+trailing breathy gasps	2
+trailing breathy groan	2
+trailing nasal whimper	2
+trailing off breathily	2
+breathy trailing sigh	3
+brief 'uh' hesitation	3
+brief self-correction	3
+hesitant filler sound	3
+quiet trailing exhale	3
+rapid gasping hitches	3
+rapid stuttered gasps	3
+shaky trailing exhale	3
+short breathy stammer	3
+slightly trailing off	3
+slurred and trembling	3
+soft nasal hesitation	3
+soft vocal hesitation	3
+stammered vocal onset	3
+stuttered false start	3
+stuttered vocal catch	3
+stuttered vocal onset	3
+tiny vocal hesitation	3
+trailing sobbing gasp	3
+trailing tearful sigh	3
+trembling and slurred	3
+wryly self-correcting	3
+faint trailing breath	2
+faint trailing exhale	2
+quick self-correction	2
+slight verbal stumble	2
+soft hesitation sound	2
+soft trailing whimper	2
+trailing breathy gasp	2
+trailing off slightly	2
+trailing shaky exhale	2
+trailing breathy moan	1
+trailing breathy sigh	1
+abruptly cutting off	3
+airy trailing exhale	3
+breathy trailing off	3
+brief hesitation hum	3
+choppy gasping cries	3
+cut-off vocalization	3
+cutting off abruptly	3
+drawn-out hesitation	3
+hesitant false start	3
+high-pitched stammer	3
+long trailing exhale	3
+quietly trailing off	3
+self-correcting tone	3
+slurred and pleading	3
+slurred and strained	3
+slurred and wavering	3
+soft breathy stammer	3
+soft trailing giggle	3
+strained vocal hitch	3
+stumbling over words	3
+trailing breathy sob	3
+weak trailing exhale	3
+brief verbal stumble	2
+gentle trailing sigh	2
+soft trailing breath	2
+trailing airy exhale	2
+trailing breathy cry	2
+soft trailing exhale	1
+breathy and slurred	3
+brief vocal stumble	3
+choppy vocal bursts	3
+frantic and slurred	3
+gasping vocal hitch	3
+gently trailing off	3
+hesitant 'uh' sound	3
+sharp hitching gasp	3
+slurred and breathy	3
+slurred and frantic	3
+slurred and muffled	3
+soft hesitation hum	3
+soft trailing groan	3
+softly trailing off	3
+trailing off gently	3
+trailing off softly	3
+trailing off weakly	3
+trailing shaky moan	3
+muffled and slurred	2
+quiet trailing sigh	2
+searching for words	2
+shaky trailing sigh	2
+trailing nasal moan	2
+trailing shaky sigh	2
+wet slurping sounds	2
+faint trailing sigh	1
+brief vocal filler	3
+choked vocal hitch	3
+faint trailing hum	3
+rapid wet slurping	3
+shyly trailing off	3
+soft trailing gasp	3
+trailing nasal hum	3
+long trailing sigh	2
+soft trailing moan	2
+trailing airy sigh	2
+weak trailing sigh	2
+soft trailing sigh	1
+wet slurping sound	1
+breathy trail-off	3
+brief 'uh' filler	3
+soft trailing hum	3
+soft trailing sob	3
+brief false start	2
+drawn-out filler	3
+broken by gasps	3
+cut-off whimper	3
+sob-like hitch	3
+cut-off grunt	3
+cut-off moan	3
+cut-off gasp	2
+cut-off cry	3
+
+## 2語
+
+stammering vocalizations	3
+stuttering vocalization	3
+stammering vocalization	2
+stammered vocalization	3
+stammering frantically	3
+stuttered vocalization	3
+halting vocalizations	3
+breathless stammering	2
+choppy vocalizations	3
+playfully corrective	3
+slurred articulation	3
+slurred vocalization	3
+stammering breathily	3
+stammering nervously	3
+stuttered hesitation	3
+flustered stammering	2
+vocalized hesitation	2
+hesitant stammering	3
+slightly stuttering	3
+stuttered consonant	3
+trailing exhalation	3
+wavering hesitation	3
+panicked stammering	2
+slightly stammering	2
+stuttering slightly	2
+stammering slightly	1
+breathless stammer	3
+breathy hesitation	3
+briefly hesitating	3
+briefly stuttering	3
+frantic stammering	3
+lightly corrective	3
+nervous stammering	3
+rapidly stammering	3
+rapidly stuttering	3
+squeaky stammering	3
+stammering rapidly	3
+stammering whimper	3
+stumbling slightly	3
+stuttering whimper	3
+breathy stammering	2
+calmly corrective	3
+choked stammering	3
+creaky hesitation	3
+flustered stutter	3
+hesitation filler	3
+mildly corrective	3
+playfully slurred	3
+self-interrupting	3
+stammering breath	3
+stammers slightly	3
+stumbles slightly	3
+stuttered whimper	3
+trembling stammer	3
+briefly stumbling	2
+flustered stammer	2
+gently corrective	2
+sleepily mumbling	2
+slight hesitation	2
+hesitant stutter	3
+hesitation sound	3
+panicked stammer	3
+rapid stammering	3
+rapid stuttering	3
+slightly mumbled	3
+slightly slurred	3
+slurred delivery	3
+slurred mumbling	3
+stammering groan	3
+stammering onset	3
+stammers briefly	3
+stuttering gasps	3
+stuttering onset	3
+trailing panting	3
+vocalized filler	3
+wavering stammer	3
+elongated filler	2
+halting delivery	2
+hesitant stammer	2
+sleepily mumbled	2
+stammering gasps	2
+brief hesitation	1
+trailing whimper	1
+breathy stutter	3
+corrective tone	3
+heavily mumbled	3
+hesitant filler	3
+hesitation 'uh'	3
+hitching breath	3
+nervous stammer	3
+squeaky stammer	3
+stuttered gasps	3
+stuttered onset	3
+stuttered start	3
+stuttering gasp	3
+trailing giggle	3
+unfinished tone	3
+breathy stammer	2
+heavily slurred	2
+stammering gasp	2
+trailing exhale	2
+self-correcting	1
+breathy mumble	3
+choked stammer	3
+choked stutter	3
+choppy gasping	3
+choppy panting	3
+hitched breath	3
+hitching gasps	3
+mumbled murmur	3
+slight stammer	3
+slight stumble	3
+slurred mumble	3
+slurred speech	3
+stammered gasp	3
+trailing gasps	3
+trailing groan	3
+slight stutter	2
+slurred murmur	2
+stuttered gasp	2
+breathy hitch	3
+brief stammer	3
+brief stumble	3
+gasping hitch	3
+hitching gasp	3
+hitching sobs	3
+mumbled groan	3
+shaky stammer	3
+slurred groan	3
+tearful hitch	3
+trailing gasp	3
+trailing sobs	3
+brief stutter	2
+trailing moan	2
+trailing sigh	2
+choked hitch	3
+choppy gasps	3
+hitched gasp	3
+hitching sob	3
+soft stammer	3
+wet slurping	3
+trailing sob	2
+trailing off	1
+brief hitch	3
+cutting off	3
+slurred cry	3
+vocal hitch	3
+wet slurp	3
+cut-off	2
+
+## 1語
+
+correcting	3
+hesitation	3
+unfinished	3
+corrective	2
+stammering	1
+stuttering	1
+faltering	3
+stumbling	2
+stuttered	2
+mumbling	3
+slurping	3
+trailing	3
+stammers	2
+halting	1
+mumbled	1
+slurred	1
+broken	3
+choppy	2

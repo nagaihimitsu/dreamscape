@@ -1,0 +1,1551 @@
+# 音：泣き声・すすり泣き・鼻をすする（1524語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 9語
+
+wavering high-pitched cry trailing into a breathy exhale	3
+
+## 7語
+
+rapid high-pitched panting and strained cries	3
+rapid panting and high-pitched strained cries	3
+rapid panting and strained high-pitched cries	3
+repeated high-pitched breathy cries and gasps	3
+escalating into a high-pitched trembling cry	3
+escalating into a sustained high-pitched cry	3
+rapid gasping and high-pitched breathy cries	3
+rapid panting and high-pitched breathy cries	3
+strained high-pitched cry and breathy exhale	3
+escalating into a high-pitched wavering cry	3
+escalating into a strained high-pitched cry	3
+escalating into a wavering high-pitched cry	3
+high-pitched breathy whimper and quick gasp	3
+high-pitched breathy whimper and sharp gasp	3
+high-pitched nasal whimper and quick inhale	3
+high-pitched strained cry and rapid panting	3
+high-pitched wavering cry and rapid panting	3
+high-pitched whimpering moan and sharp gasp	3
+rapid high-pitched gasps and strained cries	3
+shaky gasp and high-pitched breathy whimper	3
+sharp breathy gasp and high-pitched whimper	3
+sharp gasp and high-pitched breathy whimper	3
+strained high-pitched cry and rapid panting	3
+sustained high-pitched cry and sharp inhale	3
+high-pitched breathy cry and rapid panting	3
+high-pitched wavering cry and sharp inhale	3
+rapid breathy gasps and high-pitched cries	3
+rapid gasps and high-pitched breathy cries	3
+rapid high-pitched breathy cries and gasps	3
+rapid high-pitched gasps and breathy cries	3
+short choked gasp and sharp breathy exhale	3
+choked grunt with a sharp breathy release	3
+high-pitched nasal whimper and quick gasp	3
+prolonged high-pitched cry and sharp gasp	3
+sustained high-pitched cry and sharp gasp	3
+high-pitched strained cry and sharp gasp	3
+high-pitched wavering cry and sharp gasp	3
+rising into a sustained high-pitched cry	3
+sharp gasp and high-pitched strained cry	3
+sharp gasp and trailing high-pitched cry	3
+strained high-pitched cry and sharp gasp	3
+wavering high-pitched cry and sharp gasp	3
+drawn-out wavering cry and sharp inhale	3
+high-pitched breathy cry and sharp gasp	3
+rising into a high-pitched wavering cry	3
+rising into a strained high-pitched cry	3
+rising into a wavering high-pitched cry	3
+sharp gasp and high-pitched breathy cry	3
+drawn-out wavering cry and sharp gasp	3
+high-pitched vocal cry and sharp gasp	3
+sharp gasp and high-pitched vocal cry	3
+crying out in a sustained high pitch	3
+loud high-pitched cry and sharp gasp	3
+crying out in a strained high pitch	3
+crying out in a wavering high pitch	3
+drawn-out high-pitched cry and gasp	3
+crying out in a high-pitched wail	3
+
+## 6語
+
+high-pitched breathy whimpering and gasping	3
+choked vocalizations with wet mouth sounds	3
+high-pitched whimpering and rapid panting	3
+rapid high-pitched panting and whimpering	3
+rapid panting and high-pitched whimpering	3
+trailing breathy whimper and sharp inhale	3
+high-pitched breathy whimper and panting	3
+escalating high-pitched cries and gasps	3
+high-pitched breathy gasps and whimpers	3
+high-pitched breathy whimper and inhale	3
+high-pitched breathy whimpers and gasps	3
+high-pitched gasp and trembling whimper	3
+high-pitched gasping and strained cries	3
+high-pitched gasps and breathy whimpers	3
+high-pitched panting and strained cries	3
+high-pitched trembling whimper and gasp	3
+high-pitched whimpering moans and gasps	3
+prolonged wavering cry and sharp inhale	3
+rapid panting and high-pitched whimpers	3
+sharp gasp and trailing breathy whimper	3
+strained high-pitched cries and panting	3
+drawn-out high-pitched whimpering moan	3
+frantic gasping and high-pitched cries	3
+high-pitched breathy cries and panting	3
+high-pitched strained whimper and gasp	3
+high-pitched whimper and rapid panting	3
+panting and high-pitched breathy cries	3
+rapid panting and high-pitched whimper	3
+rapid shaky gasps and breathy whimpers	3
+strained high-pitched whimper and gasp	3
+sustained high-pitched cry and panting	3
+trailing high-pitched whimper and gasp	3
+breathy gasp and high-pitched whimper	3
+high-pitched gasp and breathy whimper	3
+high-pitched gasps and strained cries	3
+high-pitched strained cries and gasps	3
+high-pitched strained cry and panting	3
+high-pitched wavering cries and gasps	3
+high-pitched wavering cry in falsetto	3
+high-pitched whimper and breathy gasp	3
+high-pitched whimper and sharp inhale	3
+high-pitched whimpering moan and gasp	3
+prolonged wavering cry and sharp gasp	3
+rapid high-pitched gasps and whimpers	3
+repeated high-pitched cries and gasps	3
+repeated high-pitched gasps and cries	3
+sharp inhale and high-pitched whimper	3
+sharp inhale and soft breathy whimper	3
+soft breathy whimper and quick inhale	3
+soft nasal whimper and breathy exhale	3
+strained high-pitched cries and gasps	3
+strained high-pitched cry and panting	3
+trailing high-pitched cries and gasps	3
+wavering high-pitched cries and gasps	3
+wet mouth sounds and breathy whimpers	3
+wet mouth sounds and muffled whimpers	3
+high-pitched breathy gasp and whimper	2
+high-pitched breathy whimper and gasp	2
+breathy whimper and wet mouth sounds	3
+high-pitched breathy cry and panting	3
+high-pitched breathy gasps and cries	3
+high-pitched cries and heavy panting	3
+high-pitched cries and rapid gasping	3
+high-pitched cries and rapid panting	3
+high-pitched gasps and breathy cries	3
+muffled whimper and wet mouth sounds	3
+rapid gasping and high-pitched cries	3
+sharp breathy gasp and faint whimper	3
+wet mouth sounds and breathy whimper	3
+wet mouth sounds and muffled whimper	3
+high-pitched breathy cries and gasps	2
+rapid panting and high-pitched cries	2
+breathy gasp and soft nasal whimper	3
+choked grunt with a breathy release	3
+drawn-out high-pitched wavering cry	3
+drawn-out wavering high-pitched cry	3
+escalating into a high-pitched wail	3
+high-pitched nasal whimper and gasp	3
+high-pitched strained cry and gasps	3
+high-pitched trembling cry and gasp	3
+high-pitched whimper and quick gasp	3
+high-pitched whimper and shaky gasp	3
+prolonged high-pitched cry and gasp	3
+shaky gasp and high-pitched whimper	3
+sharp breathy gasp and soft whimper	3
+sharp gasp and soft breathy whimper	3
+sharp gasp and trailing breathy cry	3
+sharp high-pitched gasp and whimper	3
+soft breathy whimper and quick gasp	3
+soft nasal whimper and breathy gasp	3
+soft nasal whimper and breathy sigh	3
+soft nasal whimper and quick inhale	3
+soft nasal whimper and shaky exhale	3
+strained high-pitched cry and gasps	3
+sustained high-pitched cry and gasp	3
+wet mouth sound and breathy whimper	3
+wet mouth sounds and nasal whimpers	3
+high-pitched whimper and sharp gasp	2
+sharp gasp and high-pitched whimper	2
+drawn-out breathy whimper and gasp	3
+drawn-out whimper and sharp inhale	3
+drawn-out whimpering moan and gasp	3
+high-pitched breathy cry and gasps	3
+high-pitched cries and rapid gasps	3
+high-pitched cry and rapid panting	3
+high-pitched gasp and strained cry	3
+high-pitched wavering cry and gasp	3
+performed as two soft nasal sniffs	3
+rapid gasps and high-pitched cries	3
+rapid high-pitched cries and gasps	3
+rapid high-pitched gasps and cries	3
+sharp gasp and brief nasal whimper	3
+sharp gasps and high-pitched cries	3
+trailing high-pitched cry and gasp	3
+wavering high-pitched cry and gasp	3
+wet mouth sounds and nasal whimper	3
+escalating into a high-pitched cry	2
+high-pitched strained cry and gasp	2
+strained high-pitched cry and gasp	2
+crying out with a trembling voice	3
+drawn-out breathy cry and panting	3
+high-pitched cry and sharp inhale	3
+high-pitched gasp and breathy cry	3
+quick gasp and soft nasal whimper	3
+sharp gasp and choked vocal catch	3
+sharp gasp and soft nasal whimper	3
+sharp gasp and strained vocal cry	3
+soft nasal whimper and quick gasp	3
+strained vocal cry and sharp gasp	3
+wet mouth sound and nasal whimper	3
+wet mouth sounds and soft whimper	3
+high-pitched breathy cry and gasp	2
+crying out with a wavering voice	3
+drawn-out whimper and sharp gasp	3
+high-pitched cry and rapid gasps	3
+sharp inhale and cut-off whimper	3
+wet mouth sound and soft whimper	3
+drawn-out wavering cry and gasp	3
+high-pitched vocal cry and gasp	3
+sharp high-pitched cry and gasp	3
+sharp high-pitched gasp and cry	3
+high-pitched cry and sharp gasp	2
+sharp gasp and high-pitched cry	2
+drawn-out breathy cry and gasp	3
+loud high-pitched cry and gasp	3
+sharp gasp and cut-off whimper	3
+rising into a high-pitched cry	2
+crying out in a high-pitched	3
+rising to a high-pitched cry	3
+crying out in a high pitch	3
+sharp gasp and cut-off cry	3
+
+## 5語
+
+high-pitched trembling whimpering moan	3
+prolonged high-pitched whimpering moan	3
+sustained high-pitched whimpering moan	2
+startled gasp and choked vocalization	3
+trailing breathy whimpers and panting	3
+high-pitched breathy whimpering moan	3
+prolonged high-pitched trembling cry	3
+prolonged trembling high-pitched cry	3
+prolonged wavering high-pitched wail	3
+rapid breathy panting and whimpering	3
+sustained high-pitched trembling cry	3
+sustained trembling high-pitched cry	3
+sustained wavering high-pitched wail	3
+trailing breathy whimper and panting	3
+high-pitched gasping and whimpering	3
+high-pitched moaning and whimpering	3
+high-pitched panting and whimpering	3
+high-pitched whimpering and moaning	3
+high-pitched whimpering and panting	3
+panting and high-pitched whimpering	3
+prolonged high-pitched strained cry	3
+rapid breathless gasps and whimpers	3
+rapid panting and strained whimpers	3
+repeated breathy gasps and whimpers	3
+repeated breathy whimpers and gasps	3
+strained whimper and breathy exhale	3
+sustained high-pitched falsetto cry	3
+sustained high-pitched strained cry	3
+trailing breathy gasps and whimpers	3
+trailing breathy whimper and inhale	3
+high-pitched whimpering and gasping	2
+prolonged high-pitched wavering cry	2
+prolonged wavering high-pitched cry	2
+sustained high-pitched wavering cry	2
+sustained wavering high-pitched cry	2
+trailing breathy whimpers and gasps	2
+breathless cries and rapid panting	3
+breathy gasp and trembling whimper	3
+escalating into high-pitched cries	3
+high-pitched strained wavering cry	3
+high-pitched trembling breathy cry	3
+high-pitched wavering falsetto cry	3
+prolonged high-pitched breathy cry	3
+prolonged high-pitched wailing cry	3
+rapid breathy panting and whimpers	3
+rapid panting and breathy whimpers	3
+rapid shaky panting and whimpering	3
+shaky panting and breathy whimpers	3
+sharp gasp and choked vocalization	3
+sharp high-pitched gasping whimper	3
+short high-pitched breathy whimper	3
+strained whimper and rapid panting	3
+sustained high-pitched breathy cry	3
+sustained high-pitched muffled cry	3
+sustained high-pitched wailing cry	3
+trembling breathy whimper and gasp	3
+trembling whimper and sharp inhale	3
+breathy gasp and strained whimper	3
+breathy gasp and trailing whimper	3
+high-pitched breathy falsetto cry	3
+high-pitched wavering breathy cry	3
+rapid staccato high-pitched cries	3
+shaky inhalation and soft whimper	3
+sharp inhalation and soft whimper	3
+sharp inhale and strained whimper	3
+sharp inhale and trailing whimper	3
+soft trembling whimper and inhale	3
+strained breathy whimper and gasp	3
+strained whimper and breathy gasp	3
+strained whimper and quick inhale	3
+strained whimper and shaky exhale	3
+strained whimper and sharp inhale	3
+trailing high-pitched breathy cry	3
+trailing whimper and sharp inhale	3
+wavering whimper and sharp inhale	3
+trailing breathy whimper and gasp	2
+breathy panting and soft whimper	3
+breathy whimper and sharp inhale	3
+choked gasp and strained whimper	3
+crying out with trembling strain	3
+high-pitched sobbing and gasping	3
+high-pitched whimper and panting	3
+panting and high-pitched whimper	3
+panting breaths and soft whimper	3
+rapid breathy whimpers and gasps	3
+rapid gasping and strained cries	3
+rapid gasps and breathy whimpers	3
+rapid high-pitched breathy cries	3
+rapid high-pitched gasping cries	3
+rapid high-pitched panting cries	3
+rapid panting and strained cries	3
+repeated breathy cries and gasps	3
+shaky breathy gasps and whimpers	3
+shaky breathy whimper and inhale	3
+shaky breathy whimpers and gasps	3
+shaky gasps and breathy whimpers	3
+shaky whimpering exhale and gasp	3
+sharp inhale and breathy whimper	3
+short breathy gasps and whimpers	3
+short breathy whimpers and gasps	3
+strained cries and rapid panting	3
+sudden high-pitched startled cry	3
+sudden high-pitched strained cry	3
+tearful whimper and shaky inhale	3
+trailing breathy cries and gasps	3
+trembling whimper and sharp gasp	3
+rapid breathy gasps and whimpers	2
+sharp gasp and trembling whimper	2
+breathy cries and rapid panting	3
+breathy exhale and soft whimper	3
+choked whimper and sharp inhale	3
+crying out with wavering strain	3
+high-pitched crying and moaning	3
+high-pitched crying and panting	3
+high-pitched gasping and crying	3
+high-pitched gasps and whimpers	3
+high-pitched panting and crying	3
+high-pitched whimpers and gasps	3
+loud sustained high-pitched cry	3
+prolonged wavering cry and gasp	3
+rapid panting and breathy cries	3
+rapid panting and gasping cries	3
+rapid panting and soft whimpers	3
+shaky gasp and strained whimper	3
+shaky gasps and breathy whimper	3
+shaky panting and soft whimpers	3
+sharp gasp and trailing whimper	3
+soft breathy whimper and exhale	3
+soft trembling whimper and gasp	3
+soft whimper and breathy exhale	3
+soft whimper and breathy inhale	3
+strained nasal whimper and gasp	3
+strained whimper and quick gasp	3
+strained whimper and shaky gasp	3
+trailing whimper and sharp gasp	3
+wavering whimper and sharp gasp	3
+high-pitched crying and gasping	2
+sharp gasp and strained whimper	2
+soft breathy whimper and inhale	2
+strained whimper and sharp gasp	2
+breathy gasp and faint whimper	3
+breathy gasp and nasal whimper	3
+breathy sigh and faint whimper	3
+breathy sigh and nasal whimper	3
+breathy whimper and quick gasp	3
+breathy whimper and sharp gasp	3
+choked gasp and breathy exhale	3
+choked gasp and strained groan	3
+choked gasp and strained grunt	3
+drawn-out high-pitched whimper	3
+escalating into a strained cry	3
+high-pitched cries and panting	3
+high-pitched whimper and gasps	3
+long high-pitched wavering cry	3
+long wavering high-pitched cry	3
+loud high-pitched strained cry	3
+loud high-pitched wavering cry	3
+loud strained high-pitched cry	3
+loud wavering high-pitched cry	3
+muffled whimper and quick gasp	3
+muffled whimper and sharp gasp	3
+nasal whimper and shaky inhale	3
+nasal whimper and sharp inhale	3
+quiet sniffle and shaky inhale	3
+rapid gasps and strained cries	3
+rapid shaky gasps and whimpers	3
+rapid staccato cries and gasps	3
+rapid staccato gasps and cries	3
+shaky breath and faint whimper	3
+shaky exhale and faint whimper	3
+shaky inhale and faint whimper	3
+shaky panting and soft whimper	3
+shaky tearful gasp and whimper	3
+sharp gasp and muffled whimper	3
+sharp inhale and faint whimper	3
+sharp inhale and nasal whimper	3
+short breathy gasp and whimper	3
+short breathy whimper and gasp	3
+strained cry and rapid panting	3
+strained vocal cries and gasps	3
+strained vocal cry and panting	3
+tearful whimper and shaky gasp	3
+wavering cry and rapid panting	3
+shaky breathy whimper and gasp	2
+shaky gasp and breathy whimper	2
+sharp breathy gasp and whimper	2
+sharp gasp and breathy whimper	2
+breathy sigh and soft whimper	3
+choked grunt and sharp inhale	3
+choked whimper and sharp gasp	3
+rapid breathy cries and gasps	3
+rapid breathy gasps and cries	3
+rapid gasps and breathy cries	3
+shaky breath and soft whimper	3
+shaky exhale and soft whimper	3
+sharp gasp and choked whimper	3
+sharp gasps and breathy cries	3
+soft breathy whimper and sigh	3
+soft nasal whimper and inhale	3
+soft sniffle and shaky inhale	3
+soft whimper and breathy gasp	3
+soft whimper and breathy sigh	3
+soft whimper and quick inhale	3
+soft whimper and shaky breath	3
+soft whimper and shaky inhale	3
+soft whimper and sharp inhale	3
+strained breathy cry and gasp	3
+strained cry and sharp inhale	3
+trailing breathy cry and gasp	3
+wavering breathy cry and gasp	3
+wavering cry and sharp inhale	3
+breathy gasp and soft whimper	2
+high-pitched gasp and whimper	2
+high-pitched whimper and gasp	2
+shaky inhale and soft whimper	2
+sharp inhale and soft whimper	2
+soft breathy whimper and gasp	2
+choked gasp and shaky exhale	3
+choked with wet mouth sounds	3
+high-pitched cries and moans	3
+high-pitched cry and panting	3
+high-pitched gasps and cries	3
+nasal whimper and sharp gasp	3
+quick gasp and faint whimper	3
+shaky gasp and brief whimper	3
+shaky gasp and nasal whimper	3
+shaky whimper and sharp gasp	3
+sharp gasp and brief whimper	3
+sharp gasp and faint whimper	3
+sharp gasp and shaky whimper	3
+sharp gasp and short whimper	3
+short nasal whimper and gasp	3
+sudden loud high-pitched cry	3
+wet sniffle and shaky breath	3
+wet sniffle and shaky exhale	3
+high-pitched cries and gasps	2
+shaky gasp and faint whimper	2
+sharp gasp and nasal whimper	2
+wet sniffle and shaky inhale	2
+choked groan and sharp gasp	3
+choked grunt and sharp gasp	3
+choked sob and shaky inhale	3
+choked vocal catch and gasp	3
+quick gasp and soft whimper	3
+rapid gasps and short cries	3
+shaky sigh and soft whimper	3
+sharp gasp and choked groan	3
+sharp gasp and choked grunt	3
+soft nasal whimper and gasp	3
+soft whimper and quick gasp	3
+soft whimper and shaky gasp	3
+soft whimper and sharp gasp	3
+wavering cry and sharp gasp	3
+shaky gasp and soft whimper	2
+sharp gasp and soft whimper	2
+sharp gasp and strained cry	2
+strained cry and sharp gasp	2
+strained vocal cry and gasp	2
+choked sob and wet sniffle	3
+crying out with a wavering	3
+drawn-out whimper and gasp	3
+high-pitched cry and gasps	3
+rising into a strained cry	3
+rising into a wavering cry	3
+shaky gasp and breathy sob	3
+wet sniffle and choked sob	3
+wet sniffle and shaky gasp	3
+drawn-out high-pitched cry	2
+sharp gasp and breathy cry	2
+choked cry and sharp gasp	3
+choked sob and shaky gasp	3
+choked sob and sharp gasp	3
+high-pitched gasp and cry	3
+shaky gasp and choked sob	3
+wet sniffle and shaky sob	3
+high-pitched cry and gasp	2
+crying out in a strained	3
+high-pitched cry of pain	3
+sharp gasp and brief cry	3
+sharp gasp and short cry	3
+on the verge of tears	3
+crying out in a high	3
+
+## 4語
+
+sustained wavering whimpering moan	3
+high-pitched strained whimpering	3
+high-pitched breathy whimpering	3
+high-pitched squeaky whimpering	3
+panting and strained whimpering	3
+strained panting and whimpering	3
+strained whimpering and panting	3
+strained whimpering and gasping	2
+breathy panting and whimpering	3
+breathy whimpering and gasping	3
+breathy whimpering and panting	3
+choked vocalizations and gasps	3
+high-pitched squeaking whimper	3
+high-pitched squealing whimper	3
+high-pitched whimpering exhale	3
+high-pitched whimpering squeak	3
+panting and breathy whimpering	3
+soft trembling whimpering moan	3
+sustained high-pitched whimper	3
+tearful whimpering and gasping	3
+trembling high-pitched whimper	3
+high-pitched trembling whimper	2
+breathless gasps and whimpers	3
+breathless high-pitched cries	3
+choked whimpering and gasping	3
+high-pitched breathless cries	3
+high-pitched breathy whimpers	3
+high-pitched gasping whimpers	3
+high-pitched nasal whimpering	3
+high-pitched squeezed whimper	3
+high-pitched strained whimper	3
+high-pitched whimpering gasps	3
+high-pitched whimpering groan	3
+panting and strained whimpers	3
+strained closed-mouth whimper	3
+strained high-pitched whimper	3
+strained whimpering and gasps	3
+stuttering high-pitched cries	3
+trailing high-pitched whimper	3
+trembling whimper and panting	3
+wavering high-pitched whimper	3
+escalating high-pitched cries	2
+high-pitched wavering whimper	2
+breathless cries and panting	3
+breathy and slightly tearful	3
+breathy whimpers and panting	3
+choked sobbing and sniffling	3
+high-pitched squeaking cries	3
+high-pitched trembling cries	3
+high-pitched whimpering sigh	3
+high-pitched whimpering tone	3
+panting and breathy whimpers	3
+panting and strained whimper	3
+rapid gasping and whimpering	3
+rapid panting and whimpering	3
+rapid staccato panting cries	3
+shaky inhalation and whimper	3
+shaky panting and whimpering	3
+slightly tearful and breathy	3
+soft breathy whimpering sigh	3
+strained high-pitched crying	3
+trailing whimper and panting	3
+trembling high-pitched cries	3
+trembling whimper and inhale	3
+trembling whimpers and gasps	3
+high-pitched breathy whimper	2
+high-pitched crying delivery	2
+high-pitched gasping whimper	2
+high-pitched squeaky whimper	2
+high-pitched whimpering gasp	2
+rapid staccato gasping cries	2
+strained whimper and panting	2
+high-pitched whimpering moan	1
+breathless high-pitched cry	3
+breathless whimper and gasp	3
+choked coughing and gagging	3
+choked coughing and gasping	3
+drawn-out trembling whimper	3
+drawn-out whimpering exhale	3
+escalating high-pitched cry	3
+frantic gasping and sobbing	3
+high-pitched breathless cry	3
+high-pitched crying whimper	3
+high-pitched distressed cry	3
+high-pitched screaming wail	3
+high-pitched staccato cries	3
+high-pitched trembling wail	3
+high-pitched wailing scream	3
+high-pitched wavering cries	3
+high-pitched whimpering sob	3
+panting and breathy whimper	3
+panting and soft whimpering	3
+prolonged high-pitched wail	3
+staccato high-pitched cries	3
+strained gasps and whimpers	3
+strained whimper and inhale	3
+strained whimpers and gasps	3
+sustained high-pitched wail	3
+tearful whimper and sniffle	3
+trailing whimpers and gasps	3
+trembling high-pitched wail	3
+breathy whimper and panting	2
+high-pitched strained cries	2
+high-pitched whimpering cry	2
+strained high-pitched cries	2
+wavering high-pitched cries	2
+breathless cries and gasps	3
+breathless gasps and cries	3
+breathy high-pitched cries	3
+breathy whimper and exhale	3
+breathy whimper and inhale	3
+breathy whimpers and gasps	3
+choked sobbing and gasping	3
+crying and sobbing heavily	3
+drawn-out strained whimper	3
+drawn-out wavering whimper	3
+drawn-out whimpering groan	3
+faint closed-mouth whimper	3
+faint high-pitched whimper	3
+frantic gasping and crying	3
+frantic high-pitched cries	3
+high-pitched choked squeak	3
+high-pitched panicked wail	3
+high-pitched screaming cry	3
+high-pitched shaky whimper	3
+high-pitched squeaking cry	3
+high-pitched sustained cry	3
+high-pitched vocalized cry	3
+high-pitched wavering wail	3
+panting and short whimpers	3
+panting gasps and whimpers	3
+piercing high-pitched wail	3
+quiet closed-mouth whimper	3
+rapid panting and whimpers	3
+short closed-mouth whimper	3
+stifled gasps and whimpers	3
+stifled whimpers and gasps	3
+strained cries and panting	3
+strained high-pitched wail	3
+strained whimper and gasps	3
+trembling gasp and whimper	3
+whimpering exhale and gasp	3
+breathy gasps and whimpers	2
+high-pitched breathy cries	2
+high-pitched nasal whimper	2
+high-pitched panting cries	2
+high-pitched squealing cry	2
+high-pitched trembling cry	2
+prolonged high-pitched cry	2
+short high-pitched whimper	2
+trembling high-pitched cry	2
+trembling whimper and gasp	2
+wavering high-pitched wail	2
+high-pitched gasping cries	1
+sustained high-pitched cry	1
+breathy cries and panting	3
+breathy whimper and gasps	3
+choked gasps and whimpers	3
+choked whimpers and gasps	3
+drawn-out tearful whimper	3
+drawn-out whimpering sigh	3
+drawn-out whimpering tone	3
+gasp and strained whimper	3
+high-pitched falsetto cry	3
+high-pitched panicked cry	3
+high-pitched sobbing gasp	3
+high-pitched squeezed cry	3
+high-pitched startled cry	3
+high-pitched trailing cry	3
+nasal whimper and panting	3
+panicked gasp and whimper	3
+panting and nasal whimper	3
+panting and shaky whimper	3
+panting and soft whimpers	3
+piercing high-pitched cry	3
+ragged gasps and whimpers	3
+shaky panting and whimper	3
+shaky sobbing and gasping	3
+shaky whimper and panting	3
+soft high-pitched whimper	3
+trailing high-pitched cry	3
+trembling cries and gasps	3
+wavering whimper and gasp	3
+drawn-out breathy whimper	2
+drawn-out whimpering moan	2
+soft closed-mouth whimper	2
+strained gasp and whimper	2
+trailing whimper and gasp	2
+high-pitched strained cry	1
+high-pitched wavering cry	1
+strained high-pitched cry	1
+strained whimper and gasp	1
+wavering high-pitched cry	1
+breathy high-pitched cry	3
+breathy sigh and whimper	3
+breathy whimper and sigh	3
+choked gasps and panting	3
+deeply moved and tearful	3
+drawn-out whimpering cry	3
+drawn-out whimpering sob	3
+frantic high-pitched cry	3
+gasp and breathy whimper	3
+high-pitched crying gasp	3
+high-pitched crying moan	3
+high-pitched crying wail	3
+high-pitched gasping sob	3
+high-pitched muffled cry	3
+high-pitched tearful cry	3
+high-pitched vocal cries	3
+muffled whimper and gasp	3
+rapid gasps and whimpers	3
+rapid high-pitched cries	3
+shaky exhale and sniffle	3
+shaky exhale and whimper	3
+shaky gasps and whimpers	3
+shaky inhale and whimper	3
+shaky whimper and inhale	3
+sharp high-pitched cries	3
+sharp inhale and whimper	3
+short gasps and whimpers	3
+sniffle and shaky breath	3
+sobbing gasp and whimper	3
+soft whimper and panting	3
+stifled gasp and whimper	3
+stifled whimper and gasp	3
+strained cries and moans	3
+strained cry and panting	3
+strained gasps and cries	3
+tearful gasp and whimper	3
+tearful whimper and gasp	3
+wavering cries and gasps	3
+wavering cry and panting	3
+wet gurgling and choking	3
+whimpering moan and gasp	3
+breathy gasp and whimper	2
+high-pitched gasping cry	2
+high-pitched squeaky cry	2
+high-pitched wailing cry	2
+panting and soft whimper	2
+sniffle and shaky inhale	2
+strained cries and gasps	2
+breathy whimper and gasp	1
+high-pitched breathy cry	1
+high-pitched crying tone	1
+breathy gasps and cries	3
+choked gasp and panting	3
+choked gasp and whimper	3
+choked groans and gasps	3
+choked grunts and gasps	3
+choked high-pitched cry	3
+crying gasp and whimper	3
+drawn-out shaky whimper	3
+drawn-out tearful whine	3
+drawn-out wavering wail	3
+frantic cries and gasps	3
+high-pitched battle cry	3
+high-pitched choked cry	3
+high-pitched pained cry	3
+loud high-pitched cries	3
+rising high-pitched cry	3
+short tense choked gasp	3
+sobbing exhale and gasp	3
+soft whimper and inhale	3
+strained and crying out	3
+tearful exhale and gasp	3
+trailing sobs and gasps	3
+wet choking and gasping	3
+wet gagging and choking	3
+wet sniffle and whimper	3
+wet sobbing and gasping	3
+breathy cries and gasps	2
+choked whimper and gasp	2
+drawn-out nasal whimper	2
+drawn-out trembling cry	2
+high-pitched crying out	2
+sudden high-pitched cry	2
+choked catch in throat	3
+choked cries and gasps	3
+choked sob and sniffle	3
+drawn-out tearful wail	3
+gasp and nasal whimper	3
+gasping and crying out	3
+high-pitched nasal cry	3
+shaky gasp and sniffle	3
+shaky sigh and sniffle	3
+shaky sigh and whimper	3
+short gasp and whimper	3
+short high-pitched cry	3
+short whimper and gasp	3
+sniffle and shaky gasp	3
+strained cry and gasps	3
+whimper and sharp gasp	3
+drawn-out strained cry	2
+drawn-out wavering cry	2
+high-pitched vocal cry	2
+nasal whimper and gasp	2
+shaky whimper and gasp	2
+sharp high-pitched cry	2
+shaky gasp and whimper	1
+sharp gasp and whimper	1
+choked groan and gasp	3
+choked grunt and gasp	3
+choked sobs and gasps	3
+crying out in anguish	3
+drawn-out crying moan	3
+drawn-out crying wail	3
+drawn-out wailing cry	3
+gasp and soft whimper	3
+rapid gasps and cries	3
+sharp gasps and cries	3
+trailing sob and gasp	3
+two soft nasal sniffs	3
+wavering cry and gasp	3
+drawn-out breathy cry	2
+loud high-pitched cry	2
+soft whimper and gasp	2
+strained cry and gasp	2
+breathy cry and gasp	3
+breathy sob and gasp	3
+choked grunt of pain	3
+guttural cry of pain	3
+shaky inhale and sob	3
+stifled sob and gasp	3
+strained cry of pain	3
+tearful gasp and sob	3
+wet sniffle and gasp	2
+choked cry and gasp	3
+wet sniffle and sob	3
+choked sob and gasp	2
+crying out in pain	3
+shaky gasp and sob	3
+shaky sob and gasp	3
+sharp cry and gasp	3
+sharp gasp and cry	3
+sharp gasp and sob	3
+sharp cry of pain	3
+wet sob and gasp	3
+
+## 3語
+
+sustained trembling whimper	3
+trailing breathless whimper	3
+trembling whimpering exhale	3
+tremulous whimpering exhale	3
+prolonged wavering whimper	3
+strained whimpering exhale	3
+sustained wavering whimper	3
+trailing whimpering exhale	3
+trembling whimpering groan	3
+breathless and whimpering	3
+breathless staccato cries	3
+breathy whimpering exhale	3
+choked breathy exhalation	3
+escalating strained cries	3
+flustered whimpering tone	3
+short choked vocalization	3
+strained nasal whimpering	3
+strained whimpering groan	3
+sustained whimpering moan	3
+tearful whimpering inhale	3
+trailing breathy whimpers	3
+trembling whimpering moan	3
+trembling whimpering sigh	3
+wavering whimpering groan	3
+trembling breathy whimper	2
+breathless panting cries	3
+breathy whimpering gasps	3
+breathy whimpering groan	3
+escalating breathy cries	3
+flustered and whimpering	3
+shaky sobbing inhalation	3
+shaky tearful inhalation	3
+shaky whimpering breaths	3
+strained gasping whimper	3
+strained whimpering gasp	3
+strained whimpering tone	3
+tearful whimpering groan	3
+trailing tearful whimper	3
+trailing whimpering moan	3
+trailing whimpering sigh	3
+wavering breathy whimper	3
+breathless gasping cries	2
+strained breathy whimper	2
+strained whimpering moan	2
+wavering whimpering moan	2
+trailing breathy whimper	1
+breathy gasping whimper	3
+breathy whimpering gasp	3
+breathy whimpering sigh	3
+closed-mouth whimpering	3
+faint trembling whimper	3
+overwhelmed and tearful	3
+overwhelmed crying tone	3
+pained whimpering groan	3
+prolonged nasal whimper	3
+prolonged trembling cry	3
+prolonged wavering wail	3
+screaming through tears	3
+shaky whimpering breath	3
+shaky whimpering inhale	3
+strained and whimpering	3
+strained nasal whimpers	3
+strained whimpering cry	3
+sustained nasal whimper	3
+sustained trembling cry	3
+sustained wavering wail	3
+tearful whimpering gasp	3
+tearful whimpering moan	3
+trailing sobbing exhale	3
+trailing tearful exhale	3
+trembling nasal whimper	3
+breathy whimpering moan	2
+breathy whimpering tone	2
+faint whimpering exhale	2
+high-pitched whimpering	2
+shaky whimpering exhale	2
+audible nasal sniffing	3
+breathless crying tone	3
+breathy and whimpering	3
+breathy sobbing exhale	3
+breathy staccato cries	3
+choked breathy release	3
+crying out desperately	3
+faint strained whimper	3
+faint trailing whimper	3
+frantic staccato cries	3
+laughing through tears	3
+pained whimpering moan	3
+prolonged strained cry	3
+rapid breathy whimpers	3
+rapid gasping whimpers	3
+shaky gasping whimpers	3
+shaky whimpering gasps	3
+shaky whimpering groan	3
+short breathy whimpers	3
+short strained whimper	3
+slurred and whimpering	3
+sobbing and whimpering	3
+staccato gasping cries	3
+strained crying exhale	3
+strained gasping cries	3
+strained panting cries	3
+sustained strained cry	3
+tearful and breathless	3
+tearful and frustrated	3
+trailing breathy cries	3
+trailing shaky whimper	3
+wavering falsetto wail	3
+wavering nasal whimper	3
+wavering sustained cry	3
+whimpering and gasping	3
+whimpering and panting	3
+gasping and whimpering	2
+panting and whimpering	2
+prolonged wavering cry	2
+soft trembling whimper	2
+soft whimpering exhale	2
+strained nasal whimper	2
+sustained wavering cry	2
+trailing nasal whimper	2
+breathy gasping cries	3
+breathy nasal whimper	3
+breathy panting cries	3
+choked breathy exhale	3
+choked guttural groan	3
+choked guttural grunt	3
+choked guttural sound	3
+choked hiccuping sobs	3
+choked sobbing breath	3
+choked sobbing inhale	3
+crying and whimpering	3
+desperate and tearful	3
+faint tearful whimper	3
+faint whimpering gasp	3
+faint whimpering sigh	3
+flustered and tearful	3
+frantic panting cries	3
+high-pitched whimpers	3
+muffled nasal whimper	3
+nasal whimpering moan	3
+nasal whimpering tone	3
+piercing falsetto cry	3
+shaky sobbing breaths	3
+shaky tearful whimper	3
+shaky whimpering moan	3
+shaky whimpering sigh	3
+shaky whimpering tone	3
+sharp breathy whimper	3
+sharp gasping whimper	3
+sharp whimpering gasp	3
+short whimpering gasp	3
+short whimpering moan	3
+sobbing and sniffling	3
+soft breathy whimpers	3
+soft strained whimper	3
+soft wavering whimper	3
+soft whimpering groan	3
+strained falsetto cry	3
+strained wavering cry	3
+tearful and desperate	3
+tearful and indignant	3
+tearful and trembling	3
+tearful hiccuping sob	3
+trailing sobbing gasp	3
+trailing tearful sigh	3
+trembling and tearful	3
+trembling breathy cry	3
+wailing through tears	3
+wavering falsetto cry	3
+wavering strained cry	3
+faint breathy whimper	2
+frantic gasping cries	2
+shaky gasping whimper	2
+shaky whimpering gasp	2
+short breathy whimper	2
+soft trailing whimper	2
+shaky breathy whimper	1
+breathy falsetto cry	3
+breathy sobbing gasp	3
+choked and trembling	3
+choked breathy catch	3
+choked breathy sound	3
+choked gagging sound	3
+choked glottal catch	3
+choked glottal sound	3
+choked gulping sound	3
+choked hiccuping sob	3
+choked sobbing gasps	3
+choked vocal catches	3
+choppy gasping cries	3
+closed-mouth whimper	3
+crying and sniffling	3
+drawn-out whimpering	3
+energetic battle cry	3
+faint tearful exhale	3
+high-pitched wailing	3
+panicked and tearful	3
+pleading and tearful	3
+quick sobbing inhale	3
+rapid staccato cries	3
+shaky sobbing exhale	3
+shaky tearful breath	3
+sharp sobbing inhale	3
+short choked whimper	3
+short nasal whimpers	3
+strained and tearful	3
+strained crying tone	3
+strained crying wail	3
+strained vocal cries	3
+sustained battle cry	3
+tearful and pleading	3
+tearful and strained	3
+tearful and wavering	3
+trailing breathy sob	3
+trembling and choked	3
+wavering breathy cry	3
+wavering crying wail	3
+crying-like delivery	2
+shaky sobbing breath	2
+shaky tearful exhale	2
+shaky tearful inhale	2
+sharp tearful inhale	2
+soft gasping whimper	2
+soft tearful whimper	2
+soft whimpering gasp	2
+soft whimpering moan	2
+soft whimpering sigh	2
+strained breathy cry	2
+trailing breathy cry	2
+high-pitched whimper	1
+shaky sobbing inhale	1
+soft breathy whimper	1
+audible nasal sniff	3
+breathy and tearful	3
+breathy crying tone	3
+brief nasal whimper	3
+choked and guttural	3
+choked and strained	3
+choked breath catch	3
+choked breathy gasp	3
+choked glottal stop	3
+choked tearful gasp	3
+choked vocal bursts	3
+choked with anguish	3
+choked with emotion	3
+choking and gagging	3
+faint nasal whimper	3
+faint shaky whimper	3
+frantic and tearful	3
+frantic crying tone	3
+gasping and sobbing	3
+guttural battle cry	3
+quiet nasal whimper	3
+rapid breathy cries	3
+rapid panting cries	3
+rapid sobbing gasps	3
+rising strained cry	3
+shaky crying inhale	3
+shaky sobbing gasps	3
+shaky tearful gasps	3
+sharp gasping cries	3
+short breathy cries	3
+short gasping cries	3
+short shaky whimper	3
+soft choked whimper	3
+soft nasal whimpers	3
+soft sobbing breath	3
+soft sobbing exhale	3
+soft tearful exhale	3
+soft whimpering sob	3
+strained and choked	3
+strained battle cry	3
+strained crying out	3
+sudden startled cry	3
+sudden strained cry	3
+tearful and breathy	3
+trembling vocal cry	3
+wailing and sobbing	3
+choked sobbing gasp	2
+high-pitched crying	2
+rapid gasping cries	2
+shaky crying exhale	2
+short nasal whimper	2
+sobbing and gasping	2
+abrupt choked gasp	3
+brief choked pause	3
+choked vocal hitch	3
+crying and sobbing	3
+crying and wailing	3
+crying-like strain	3
+faint tearful sigh	3
+frantic crying out	3
+muffled and choked	3
+quick tearful gasp	3
+rapid choked gasps	3
+rapid gasping sobs	3
+shaky gasping sobs	3
+shaky tearful sigh	3
+sharp choked grunt	3
+sharp strained cry	3
+short choked gasps	3
+short choked sound	3
+short sobbing gasp	3
+short strained cry	3
+soft crying exhale	3
+soft shaky whimper	3
+strained nasal cry	3
+sudden choked gasp	3
+tight choked grunt	3
+tight choked sound	3
+wailing in anguish	3
+wailing in despair	3
+wavering vocal cry	3
+wet sobbing inhale	3
+choked vocal catch	2
+crying and gasping	2
+shaky sobbing gasp	2
+sharp sobbing gasp	2
+sharp tearful gasp	2
+short choked grunt	2
+strained vocal cry	2
+high-pitched cries	1
+shaky tearful gasp	1
+soft nasal whimper	1
+breathy vocal cry	3
+choked with grief	3
+fierce battle cry	3
+high-pitched wail	3
+long wavering cry	3
+loud wavering cry	3
+shaky and tearful	3
+shaky breathy sob	3
+sharp breathy cry	3
+sharp crying gasp	3
+sharp gasping sob	3
+short breathy cry	3
+soft sobbing gasp	3
+soft tearful sigh	3
+soft trailing sob	3
+tearful and whiny	3
+wet choking sound	3
+drawn-out whimper	2
+loud strained cry	2
+shaky crying gasp	2
+shaky gasping sob	2
+sharp choked gasp	2
+short choked gasp	2
+choked with sobs	3
+crying-like moan	3
+gasp and whimper	3
+high-pitched sob	3
+loud crying wail	3
+loud wailing cry	3
+raspy battle cry	3
+wet sobbing gasp	3
+crying-like tone	2
+high-pitched cry	1
+cut-off whimper	3
+sharp vocal cry	3
+short vocal cry	3
+sob-like breath	3
+sob-like exhale	3
+wet gasping sob	3
+drawn-out wail	3
+sob-like gasps	3
+sob-like hitch	3
+drawn-out cry	2
+sob-like gasp	2
+cut-off cry	3
+
+## 2語
+
+constricted whimpering	3
+overwhelmed whimpering	3
+tearfully affectionate	3
+breathless whimpering	3
+distressed whimpering	3
+tearfully overwhelmed	3
+flustered whimpering	3
+wailing hysterically	3
+choked vocalizations	2
+trembling whimpering	2
+breathless whimpers	3
+constricted whimper	3
+crying hysterically	3
+embarrassed whimper	3
+panicked whimpering	3
+screaming tearfully	3
+sniffing inhalation	3
+tearfully indignant	3
+wavering whimpering	3
+choked vocalization	2
+strained whimpering	2
+whimpering delivery	2
+breathless whimper	3
+distressed whimper	3
+hysterical wailing	3
+muffled whimpering	3
+sobbing exhalation	3
+squeaky whimpering	3
+stammering whimper	3
+stuttering whimper	3
+tearful exhalation	3
+tearful inhalation	3
+tearfully grateful	3
+tearfully relieved	3
+trembling whimpers	3
+whimpering breaths	3
+sobbing inhalation	2
+tearful whimpering	2
+breathy whimpering	1
+breathless crying	3
+choked inhalation	3
+choked stammering	3
+choked vocalizing	3
+desperate wailing	3
+flustered whimper	3
+overwhelmed cries	3
+quavering whimper	3
+quivering whimper	3
+strained whimpers	3
+stuttered whimper	3
+tearful disbelief	3
+tearful shrieking	3
+tearfully excited	3
+trembling sobbing	3
+tremulous whimper	3
+wailing tearfully	3
+whimpering breath	3
+whimpering inhale	3
+choked whimpering	2
+pained whimpering	2
+tearful screaming	2
+whimpering exhale	2
+trembling whimper	1
+audible sniffing	3
+breathy whimpers	3
+choked screaming	3
+distressed cries	3
+gasping whimpers	3
+panicked wailing	3
+panting whimpers	3
+pleading whimper	3
+squeezed whimper	3
+strained wailing	3
+tearful outburst	3
+tearfully joyful	3
+whimpering gasps	3
+breathless cries	2
+crying-inflected	2
+escalating cries	2
+nasal whimpering	2
+shaky whimpering	2
+slightly tearful	2
+tearful pleading	2
+tearful shouting	2
+wavering whimper	2
+whimpering groan	2
+strained whimper	1
+trailing whimper	1
+audible sniffle	3
+breathless wail	3
+breathy sobbing	3
+choked coughing	3
+choked groaning	3
+choked grunting	3
+choked whimpers	3
+crying delivery	3
+flustered cries	3
+panting whimper	3
+sobbing breaths	3
+sobbing whimper	3
+soft whimpering	3
+squeaky whimper	3
+stifled whimper	3
+strained crying	3
+tearful chuckle	3
+tearful sniffle	3
+tearful sobbing	3
+tearful wailing	3
+tearful whining	3
+tearfully happy	3
+tearfully moved	3
+whimpering sigh	3
+whimpering sobs	3
+choked delivery	2
+muffled whimper	2
+overwhelmed cry	2
+tearful whimper	2
+trembling cries	2
+whimpering moan	2
+breathy whimper	1
+gasping whimper	1
+whimpering gasp	1
+whimpering tone	1
+anguished wail	3
+breathy crying	3
+choked gagging	3
+choked gasping	3
+choked gulping	3
+choked sniffle	3
+choked stammer	3
+choked stutter	3
+crying whimper	3
+desperate wail	3
+distressed cry	3
+escalating cry	3
+frantic crying	3
+guttural cries	3
+hiccuping sobs	3
+lamenting tone	3
+pained whimper	3
+panicked cries	3
+screaming wail	3
+sniffing sound	3
+sobbing scream	3
+staccato cries	3
+startled cries	3
+sustained wail	3
+tearful breath	3
+tearful crying	3
+tearful giggle	3
+tearful relief	3
+tearful scream	3
+tearful shriek	3
+trembling sobs	3
+wailing scream	3
+whimpering cry	3
+breathless cry	2
+choked sobbing	2
+choked whimper	2
+sobbing breath	2
+sobbing exhale	2
+sobbing inhale	2
+tearful exhale	2
+tearful inhale	2
+trembling wail	2
+wavering cries	2
+whimpering sob	2
+strained cries	1
+anguished cry	3
+audible sniff	3
+choked breath	3
+choked exhale	3
+choked groans	3
+choked squeak	3
+crying exhale	3
+crying scream	3
+faint sniffle	3
+flustered cry	3
+hiccuping sob	3
+hitching sobs	3
+panicked wail	3
+panting cries	3
+piercing wail	3
+prolonged cry	3
+quavering cry	3
+quiet sniffle	3
+quiet whimper	3
+screaming cry	3
+shaky sniffle	3
+shaky sobbing	3
+sharp sniffle	3
+shrieking cry	3
+sobbing gasps	3
+squeaky cries	3
+squealing cry	3
+strained wail	3
+sustained cry	3
+tearful cries	3
+tearful gasps	3
+tearful groan	3
+tearful hitch	3
+tearful shout	3
+tearful voice	3
+tearful whine	3
+tight whimper	3
+trailing sobs	3
+trembling sob	3
+tremulous cry	3
+wailing shout	3
+breathy cries	2
+choked grunts	2
+desperate cry	2
+faint whimper	2
+frantic cries	2
+gasping cries	2
+nasal whimper	2
+shaky whimper	2
+short whimper	2
+wavering wail	2
+trembling cry	1
+breathy sobs	3
+breathy wail	3
+choked catch	3
+choked cough	3
+choked cries	3
+choked hitch	3
+choked pause	3
+choked sound	3
+choked voice	3
+crying shout	3
+ecstatic cry	3
+forceful cry	3
+guttural cry	3
+hitching sob	3
+mock-tearful	3
+pained cries	3
+sobbing wail	3
+soft sniffle	3
+squeezed cry	3
+strained sob	3
+tearful moan	3
+tearful plea	3
+tearful wail	3
+wavering sob	3
+choked gasps	2
+choked groan	2
+gasping sobs	2
+panicked cry	2
+piercing cry	2
+pleading cry	2
+startled cry	2
+tearful sigh	2
+tearful tone	2
+trailing sob	2
+choked grunt	1
+sobbing gasp	1
+soft whimper	1
+strained cry	1
+tearful gasp	1
+wavering cry	1
+choked gulp	3
+choked moan	3
+choked sobs	3
+choked yelp	3
+crying moan	3
+crying plea	3
+intense cry	3
+muffled cry	3
+pulsing cry	3
+slurred cry	3
+sobbing cry	3
+squeaky cry	3
+stifled sob	3
+tearful sob	3
+wailing sob	3
+wet sobbing	3
+whining cry	3
+breathy sob	2
+crying gasp	2
+crying tone	2
+crying wail	2
+crying-like	2
+frantic cry	2
+gasping cry	2
+tearful cry	2
+wailing cry	2
+wet sniffle	2
+breathy cry	1
+choked gasp	1
+gasping sob	1
+choked off	3
+choked-off	3
+louder cry	3
+soft sniff	3
+choked cry	2
+pained cry	2
+rising cry	2
+choked sob	1
+crying out	1
+faint sob	3
+nasal cry	3
+quiet sob	3
+shaky cry	3
+short cry	3
+short sob	3
+whiny cry	3
+choked up	2
+shaky sob	2
+sharp cry	2
+loud cry	3
+soft sob	2
+wet sob	3
+
+## 1語
+
+whimpering	1
+lamenting	3
+sniffles	3
+sniffing	2
+choking	3
+weeping	3
+sobbing	2
+wailing	2
+whimper	2
+sniffle	1
+tearful	1
+choked	1
+crying	1
+sniff	2
+sob	2

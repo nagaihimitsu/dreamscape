@@ -1,0 +1,543 @@
+# 体の具合（眠い・疲れ・酔い・痛い・寒い）（519語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+slurred and breathy with wet mouth sounds	3
+
+## 6語
+
+slurred vocalization with wet mouth sounds	3
+slurred with continuous wet mouth sounds	3
+slurred murmur with wet mouth sounds	3
+slurred speech with wet mouth sounds	3
+long breathy yawn and sleepy sigh	3
+soft sleepy hum and breathy sigh	3
+
+## 5語
+
+long breathy sigh of exhaustion	3
+winded inhale and breathy sigh	3
+slurred with wet tongue sounds	2
+sleepy groan and breathy sigh	3
+slurred with wet mouth sounds	2
+long breathy yawn-like sigh	3
+sleepy hum and breathy sigh	3
+weak breathy groan and sigh	3
+long breathy yawn and sigh	3
+long sleepy yawn-like sigh	3
+high-pitched cry of pain	3
+soft sleepy hum and sigh	3
+
+## 4語
+
+exhausted and fondly exasperated	3
+relieved and slightly exhausted	3
+screaming with intense exertion	3
+trembling with exhausted relief	3
+heavily slurred and breathless	3
+screaming with fierce exertion	3
+shouting with intense exertion	3
+exhausted sighing and panting	3
+heavily breathy and exhausted	3
+shouting with fierce exertion	3
+sighing with exhausted relief	3
+slightly strained with effort	3
+strained with physical effort	3
+lightly strained with effort	3
+heavily breathy and slurred	3
+heavily slurred and breathy	3
+heavily slurred and muffled	3
+labored panting and gasping	3
+long breathy exhausted sigh	3
+heavily muffled and slurred	2
+mildly strained with effort	2
+breathy yawn-like delivery	3
+deeply moved and exhausted	3
+high-pitched pained shriek	3
+long sleepy sighing breath	3
+sleepy closed-mouth murmur	3
+soft sleepy vocalized sigh	3
+strained with light effort	3
+with light physical effort	3
+yawn-like sighing delivery	3
+breathy grunt of exertion	3
+exhausted sigh and inhale	3
+labored exhale and inhale	3
+quiet sleepy nasal murmur	3
+quietly hurt and resigned	3
+soft breathy effort sound	3
+strained with mild effort	3
+with mild physical effort	3
+long breathy sleepy sigh	3
+long sleepy breathy sigh	3
+sighing with mild effort	3
+soft sleepy nasal murmur	3
+soft sleepy sighing moan	3
+strained grunt of effort	3
+winded exhale and inhale	3
+breathy grunt of effort	3
+drawn-out sleepy murmur	3
+guttural scream of pain	3
+high-pitched pained cry	3
+labored exhale and gasp	3
+sleepy closed-mouth hum	3
+soft sleepy hummed sigh	3
+speaking through a yawn	3
+breathy sigh of effort	3
+breathy yawn-like sigh	3
+drawn-out sleepy groan	3
+guttural groan of pain	3
+guttural grunt of pain	3
+sleepy sigh and inhale	3
+slurred with vocal fry	3
+winded sigh and inhale	3
+drawn-out sleepy sigh	3
+raspy scream of agony	3
+short grunt of effort	3
+sleepy yawn-like sigh	3
+slurred and drawn-out	3
+soft sleepy nasal hum	3
+tired sigh and inhale	3
+choked grunt of pain	3
+drawn-out sleepy hum	3
+guttural cry of pain	3
+soft grunt of effort	3
+strained cry of pain	3
+soft yawn-like sigh	3
+crying out in pain	3
+sharp cry of pain	3
+
+## 3語
+
+soft effortful vocalization	3
+affectionate and exhausted	3
+faint exhausted exhalation	3
+exhausted and affectionate	2
+exhausted sighing delivery	2
+exhausted yet affectionate	2
+exhausted and overwhelmed	3
+overwhelmed and exhausted	3
+soft exhausted exhalation	3
+trailing exhausted exhale	3
+with slurred articulation	3
+breathless and exhausted	3
+energetic exertion shout	3
+exhausted and breathless	3
+exhausted breathy exhale	3
+exhausted sighing exhale	3
+exhausted vocalized sigh	3
+exhausted yet determined	3
+exhausted yet reassuring	3
+prolonged exhausted sigh	3
+reassuring yet exhausted	3
+rhythmic sleep breathing	3
+slightly strained effort	3
+weak trailing exhalation	3
+disgusted and exhausted	3
+drowsy sighing delivery	3
+exhausted and flustered	3
+exhausted and satisfied	3
+exhausted and trembling	3
+exhausted panting sighs	3
+exhausted sighing groan	3
+exhausted sighing laugh	3
+exhausted yet satisfied	3
+flustered and exhausted	3
+labored panting breaths	3
+pained whimpering groan	3
+satisfied and exhausted	3
+sleepy and affectionate	3
+sleepy sighing delivery	3
+soft effortful delivery	3
+soft labored inhalation	3
+trailing exhausted sigh	3
+weak sighing exhalation	3
+weak breathy exhalation	2
+breathless and slurred	3
+breathy exhausted sigh	3
+cheerful and refreshed	3
+exhausted and grateful	3
+exhausted and intimate	3
+exhausted and pleading	3
+exhausted and strained	3
+exhausted and wavering	3
+exhausted and yearning	3
+exhausted and yielding	3
+exhausted breathy sigh	3
+exhausted sighing moan	3
+faint exhausted exhale	3
+mildly strained effort	3
+pained whimpering moan	3
+relieved and refreshed	3
+shaky exhausted exhale	3
+slurred and breathless	3
+slurred and whimpering	3
+soft sleepy exhalation	3
+winded panting breaths	3
+exhausted and relieved	2
+exhausted sighing tone	2
+exhausted yet relieved	2
+relieved and exhausted	1
+breathy and exhausted	3
+dazed and questioning	3
+exhausted and breathy	3
+exhausted and content	3
+exhausted and pleased	3
+exhausted and teasing	3
+exhausted yet content	3
+exhausted yet playful	3
+exhausted yet teasing	3
+long exhausted exhale	3
+pleased and exhausted	3
+sleepy vocalized sigh	3
+slurred and trembling	3
+soft tired exhalation	3
+strained effort sound	3
+strained pained groan	3
+trembling and slurred	3
+winded sighing breath	3
+exhausted yet pleased	2
+soft exhausted exhale	2
+breathy effort sound	3
+exhausted and tender	3
+exhausted yet gentle	3
+faint exhausted sigh	3
+heavy exhausted sigh	3
+hurt and questioning	3
+light effortful tone	3
+quiet labored inhale	3
+shaky exhausted sigh	3
+sharp exertion grunt	3
+sharp exertion shout	3
+sharp labored inhale	3
+short exertion grunt	3
+sleepy breathy groan	3
+sleepy sighing groan	3
+slurred and pleading	3
+slurred and strained	3
+slurred and wavering	3
+tender and exhausted	3
+tired sighing breath	3
+tired sighing exhale	3
+weak breathy chuckle	3
+weak trailing exhale	3
+strained with effort	2
+breathy and slurred	3
+breathy with effort	3
+dazed and exhausted	3
+dazed and trembling	3
+drowsy sighing tone	3
+exhausted and dazed	3
+faint and exhausted	3
+faint sleepy exhale	3
+faint sleepy murmur	3
+frantic and slurred	3
+high-pitched effort	3
+hurt and vulnerable	3
+quiet sleepy murmur	3
+relieved and winded	3
+sleepy breathy sigh	3
+sleepy nasal murmur	3
+sleepy sighing tone	3
+slightly more alert	3
+slurred and breathy	3
+slurred and frantic	3
+slurred and muffled	3
+soft breathy effort	3
+soft effortful tone	3
+soft labored breath	3
+soft labored inhale	3
+trailing off weakly	3
+weak sighing exhale	3
+weak strained groan	3
+weak trembling sigh	3
+winded and relieved	3
+winded breathy sigh	3
+winded sighing tone	3
+long exhausted sigh	2
+muffled and slurred	2
+soft exhausted sigh	2
+weak breathy exhale	2
+breathy and pained	3
+breathy and winded	3
+dazed and confused	3
+dazed and wavering	3
+exhausted yet fond	3
+faint tired exhale	3
+hurt and indignant	3
+hurt and trembling	3
+long sleepy exhale	3
+quiet effort sound	3
+relieved and tired	3
+screaming in agony	3
+short effort grunt	3
+short tired exhale	3
+sleepy hummed sigh	3
+sleepy nasal groan	3
+soft sleepy breath	3
+soft winded exhale	3
+tired breathy sigh	3
+weak and exhausted	3
+weak and trembling	3
+weak breathy groan	3
+with gentle effort	3
+with slight effort	3
+dazed sighing tone	2
+soft sleepy exhale	2
+soft sleepy murmur	2
+weak trailing sigh	2
+faint sleepy sigh	3
+gentle and sleepy	3
+hurt and pleading	3
+long breathy yawn	3
+long sleepy groan	3
+screaming in pain	3
+sharp pained gasp	3
+shy and exhausted	3
+soft breathy yawn	3
+soft effort grunt	3
+soft effort sound	3
+soft sleepy groan	3
+soft tired exhale	3
+weak and pleading	3
+weak shaky exhale	3
+weak breathy sigh	2
+with light effort	2
+breathy and weak	3
+drawn-out effort	3
+faint sleepy hum	3
+long sleepy yawn	3
+quiet sleepy hum	3
+shocked and hurt	3
+sleepy nasal hum	3
+soft winded sigh	3
+weak airy exhale	3
+weak and breathy	3
+long sleepy sigh	2
+soft sleepy sigh	2
+with mild effort	2
+long tired sigh	3
+short weak gasp	3
+soft tired sigh	3
+yawn-like groan	3
+soft sleepy hum	2
+weak airy sigh	3
+yawn-like sigh	3
+out of breath	2
+
+## 2語
+
+affectionately exhausted	3
+exhausted satisfaction	2
+exhausted contentment	3
+exhausted realization	3
+exhausted exhalation	3
+slurred articulation	3
+slurred vocalization	3
+exhausted disbelief	3
+playfully effortful	3
+playfully exhausted	3
+energetic exertion	3
+labored inhalation	3
+pained exclamation	3
+slightly effortful	3
+slightly shivering	3
+weakly complaining	3
+weakly exasperated	3
+weakly questioning	3
+slightly exhausted	2
+dazed realization	3
+exhausted release	3
+guttural exertion	3
+labored breathing	3
+lightly effortful	3
+playfully exerted	3
+playfully slurred	3
+quietly effortful	3
+sleepily murmured	3
+weakly reassuring	3
+winded inhalation	3
+exhausted chuckle	2
+exhausted panting	2
+exhausted sighing	2
+pained whimpering	2
+sleepily mumbling	2
+weakly protesting	2
+breathy exertion	3
+exhausted breath	3
+exhausted giggle	3
+gently effortful	3
+playfully pained	3
+playfully sleepy	3
+shivering breath	3
+shivering exhale	3
+shivering inhale	3
+sleepily yawning	3
+slightly exerted	3
+slightly slurred	3
+slurred delivery	3
+slurred mumbling	3
+weakly disgusted	3
+weakly indignant	3
+yawning delivery	3
+exhausted exhale	2
+exhausted murmur	2
+exhausted relief	2
+mildly effortful	2
+sleepily mumbled	2
+dazed disbelief	3
+effortful groan	3
+exhausted laugh	3
+exhausted sighs	3
+labored sighing	3
+lightly exerted	3
+nauseated groan	3
+pained groaning	3
+playfully tipsy	3
+playfully tired	3
+slightly drowsy	3
+slightly pained	3
+slightly sleepy	3
+weak exhalation	3
+weakly pleading	3
+weakly scolding	3
+exhausted groan	2
+heavily slurred	2
+labored panting	2
+slightly winded	2
+strained effort	2
+exhausted gasp	3
+exhausted moan	3
+gently exerted	3
+heavily winded	3
+hurt disbelief	3
+labored exhale	3
+pained whimper	3
+quietly pained	3
+shivering gasp	3
+slightly dazed	3
+slightly tipsy	3
+slightly tired	3
+slurred mumble	3
+slurred speech	3
+suddenly alert	3
+weakly defiant	3
+winded chuckle	3
+winded panting	3
+winded sighing	3
+breathy effort	2
+exhausted sigh	2
+exhausted tone	2
+labored breath	2
+labored inhale	2
+mildly exerted	2
+playful effort	2
+slurred murmur	2
+dazed sighing	3
+groggy murmur	3
+mildly pained	3
+pained shriek	3
+sleepy giggle	3
+sleepy murmur	3
+slight effort	3
+slightly hurt	3
+slurred groan	3
+weakened tone	3
+weakly amused	3
+winded breath	3
+winded exhale	3
+drowsy murmur	2
+gentle effort	2
+winded inhale	2
+breathy yawn	3
+dazed murmur	3
+groggy groan	3
+pained cries	3
+pained shout	3
+queasy groan	3
+quiet effort	3
+tired breath	3
+tired exhale	3
+weak chuckle	3
+yawning sigh	3
+yawning tone	3
+labored gasp	2
+light effort	2
+pained groan	2
+pained grunt	2
+quietly hurt	2
+sleepy groan	2
+cute effort	3
+dazed groan	3
+drowsy sigh	3
+drowsy tone	3
+half-asleep	3
+mild effort	3
+mildly hurt	3
+mock-pained	3
+pained gasp	3
+pained moan	3
+pained yelp	3
+sleepy tone	3
+sleepy yawn	3
+slurred cry	3
+soft effort	3
+weak giggle	3
+winded gasp	3
+sleepy sigh	2
+weak exhale	2
+winded sigh	2
+dazed moan	3
+dazed sigh	3
+more alert	3
+sleepy hum	3
+tipsy tone	3
+tired sigh	3
+weak groan	3
+dazed tone	2
+pained cry	2
+weak gasp	3
+weak sigh	2
+yawn-like	2
+
+## 1語
+
+congested	3
+refreshed	3
+weakening	3
+nauseated	2
+shivering	2
+effortful	1
+exhausted	1
+exertive	3
+fatigued	3
+laboured	3
+restless	3
+sleepily	3
+weakened	3
+sluggish	2
+drained	3
+exerted	3
+shivery	3
+labored	2
+yawning	2
+slurred	1
+unwell	3
+queasy	2
+weakly	2
+drowsy	1
+groggy	1
+pained	1
+sleepy	1
+winded	1
+dizzy	3
+alert	2
+frail	2
+tipsy	2
+tired	2
+dazed	1
+yawn	3
+hurt	1
+weak	1
