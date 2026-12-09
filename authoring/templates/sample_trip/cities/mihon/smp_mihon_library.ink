@@ -1,9 +1,10 @@
-// 【任意：特殊戦C】【場所のファイル】見本の図書室（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。見本の図書室と人物は架空。
-// - この1本に、図書室の観光案内と特殊戦C・証拠連結の会話を書く。書き方は朝市の場所のファイル（places/smp_mihon_market.ink）と同じ。
-//   knot の名前＝場面のID。本筋の knot の頭の札は # scene: だけ。1行目は INCLUDE modules.ink、次の行は -> DONE（VAR は書かない）。
-// - 本筋は、地図の出来事と同じIDの場面（特殊戦C）。頭の # observe: mihon_library で観察の欄を開く（段階3c-2）。案内は頭の札のない
-//   普通の knot で、その場面が -> smp_mihon_library_guide -> で呼ぶ（段階3b）。
-// - 特殊戦Cを外すときは、このファイルごと外す（README の「任意の部分」）。
+// 【任意：推理クイズC】【場所のファイル】見本の図書室（cities/<都市ID>/<接頭辞>_<都市ID>_<場所>.ink）。見本の図書室と人物は架空。
+// - この1本に、図書室の観光地の場面（案内・観察・推理クイズC（証拠連結））と、その後の場面を書く。書き方は朝市の場所のファイル
+//   （cities/mihon/smp_mihon_market.ink）と同じ。knot の名前＝場面のID。場面の knot の頭には # scene と書く（種類は書かない）。
+//   1行目は INCLUDE modules.ink、次の行は -> DONE（VAR は書かない）。
+// - 地図の出来事と同じIDの場面（smp_mihon_special_c_library）が、地図から図書室へ行くと始まる。頭の # observe: mihon_library で
+//   観察の欄を開く（段階3c-2）。案内は頭の札のない普通の knot で、その場面が -> smp_mihon_library_guide -> で呼ぶ（段階3b）。
+// - この部分（推理クイズC）を外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE
 
@@ -48,7 +49,7 @@ title: 記録しか信じない司書
 description: 書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。
 :::
 
-// ───── 案内（頭の札のない普通の knot。下の特殊戦Cの場面が最初に呼ぶ。段階3b）。
+// ───── 案内（頭の札のない普通の knot。下の図書室の場面が最初に呼ぶ。段階3b）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
 // - 最初の行の # photo: は、図書室の絵（public/assets/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
 === smp_mihon_library_guide ===
@@ -60,10 +61,10 @@ description: 書かれていないことは起きていない、が口癖。本�
 時計が止まった年の日誌も、ここにあるのかな
 ->->
 
-// ───── 特殊戦C・証拠連結（地図から行く場面。推理の資料は scenes/catalog.json のこの場面の reasoning（kind: "connection"））。
-// - knot の名前は場面のID（地図の出来事と同じ）。書き方は朝市の特殊戦Bと同じで、C には追及がない（reasoning_action は
+// ───── 図書室の場面：推理クイズC・証拠連結（地図から行く場面。推理の資料は scenes/catalog.json のこの場面の reasoning（kind: "connection"））。
+// - knot の名前は場面のID（地図の出来事と同じ）。書き方は朝市の推理クイズBと同じで、C には追及がない（reasoning_action は
 //   いつも "evidence"）。ここでは第2問の後・第3問の前に、資料を2枚組み合わせて示す。
-//   主張は手伝いの knot <バトル>_claim（<バトル> は、この knot の名前）。
+//   主張は手伝いの knot <場面>_claim（<場面> は、この knot の名前）。
 // - 正しい資料（correctClueIds）は異なる2枚で、順不同。1枚だけでは言えないことが2枚で言えるようにする。
 // - 観察できる事実と、そこからの解釈を台詞で区別する。
 === smp_mihon_special_c_library ===
@@ -192,8 +193,8 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 // - -> reasoning -> は、推理クイズで資料を示す所（場面の knot に1回だけ）。資料と正解は、データファイルの "scenes/catalog.json" の
 //   この場面のIDの項目の "reasoning" に書く（kind・caseClueIds・correctClueIds。何問目の後かは、その前のクイズの欄の数で決まる）。
 //   主張は手伝いの knot <場面>_claim（人物の台詞だけが主張になる）、追及（矛盾追及 contradiction だけ）は <場面>_press。
-//   戻ると reasoning_action（"press" か "evidence"）と evidence_result（"success" か "failure"）が読める。書き方は朝市の特殊戦Bと同じ。
-// - 相手の紹介と結果の画面はない。場面は最後の行で終わる。
+//   戻ると reasoning_action（"press" か "evidence"）と evidence_result（"success" か "failure"）が読める。書き方は朝市の推理クイズBと同じ。
+// - 結果の画面はない（どの場面も同じ）。相手の紹介の札 # introduce: も、ここでは使っていない。場面は最後の行で終わる。
 === smp_mihon_library_records ===
 # scene
 # at: scene smp_mihon_special_c_library

@@ -25,7 +25,7 @@ export type NewJourneyOptions = {
   cityNameJa: string;
   /** The ID prefix (authoring.eventPrefix) without its `_`; default: the journey ID. */
   prefix?: string;
-  /** Copy the sample's optional parts too (the reasoning quizzes B and C, encounters with an item). */
+  /** Copy the sample's optional parts too (the README's optional parts: the reasoning quizzes B and C, scenes with an item, …). */
   withOptional?: boolean;
 };
 
@@ -165,6 +165,7 @@ export function scaffoldJourney(
   const fields: Record<string, string> = {
     journeyId: options.journeyId, nameJa: options.nameJa, cityId: options.cityId, cityNameJa: options.cityNameJa,
     prefix: options.prefix, order: String(options.order), files: list,
+    optionalParts: sample.readme.optional.map((part) => part.title).join("、"),
   };
   files.set(CHECKLIST_FILE, Buffer.from(checklistTemplate.replace(/\{\{(\w+)\}\}/gu, (match, key: string) => fields[key] ?? match)));
   return files;
