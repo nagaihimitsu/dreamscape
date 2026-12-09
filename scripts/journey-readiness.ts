@@ -3,7 +3,7 @@ import { z } from "zod";
 import { citySchema, dateCatalogSchema, presentationSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
-import { hasObservation, observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
+import { observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -13,7 +13,7 @@ import { servedFile } from "./public-assets";
 import { cityTransitPath, cityTransitPlan } from "./journey-transit";
 import { inspectCityTransit } from "./transit-ledger";
 import { describeSampleLeftovers, SAMPLE_SETTINGS, sampleLeftovers, type SampleLeftover } from "./sample-journey";
-import { mapSceneIds } from "./place-files";
+import { mapScenes } from "./place-files";
 import { sceneDataCatalogSchema } from "../src/content/scene-schemas";
 
 /** Report from real catalog entries; no additional hand-maintained content list. */
@@ -35,10 +35,10 @@ export type JourneyReadinessInput = {
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
   sampleLeftovers: { folder: string; leftovers: SampleLeftover[] };
   /**
-   * The map events that start a scene (docs/17 stage 2b): a landmark's scene is the plan's main tourism (docs/17 stage 3c-1), another
-   * is neither the plan's main tourism nor its dates.
+   * The map events that start a scene (docs/17 stage 2b), with the observation each opens (`# observe:`): a landmark's scene is the
+   * plan's main tourism (docs/17 stage 3c-1), another is neither the plan's main tourism nor its dates.
    */
-  mapSceneIds?: readonly string[];
+  mapScenes?: readonly { id: string; observe?: string }[];
   /** The scenes with a reasoning quiz (the data files' `scenes`): a landmark's is a special (B, C), not the plan's main tourism. */
   reasoningSceneIds?: readonly string[];
 };
@@ -91,16 +91,22 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       seenPlaceIds.add(place.id);
       if (place.id === settings.hotelPlaceId) checkImage(place.backgroundId, cityIssues, true);
     }
-    // A landmark's scene is its map event (docs/17 stage 3c-1); one with a reasoning quiz is a special (B, C).
-    const landmarkOf = (eventId: string) => input.tourism.landmarks.find((landmark) => landmark.cityId === cityId && landmark.sceneId === eventId);
-    const specialIds = new Set(input.tourism.landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId &&
-      input.reasoningSceneIds?.includes(landmark.sceneId)).map((landmark) => landmark.sceneId!));
+    const mapScene = (eventId: string) => input.mapScenes?.find((item) => item.id === eventId);
+    // A landmark's scene (docs/17 stage 3c-2: no landmark names it): of the scenes the map starts at the landmark's place, the one
+    // that opens its observation (`# observe:`), else the first in the map's order (src/dev/fixture-template.ts landmarkMapScene).
+    const landmarkScene = (landmarkId: string) => {
+      const places = new Set(travel.places.filter((place) => place.landmarkIds?.includes(landmarkId)).map((place) => place.id));
+      const atPlace = travel.events.filter((event) => places.has(event.placeId)).flatMap((event) => mapScene(event.id) ?? []);
+      return (atPlace.find((scene) => scene.observe === landmarkId) ?? atPlace[0])?.id;
+    };
+    const cityLandmarks = input.tourism.landmarks.filter((landmark) => landmark.cityId === cityId);
+    const landmarkOf = (eventId: string) => cityLandmarks.find((landmark) => landmarkScene(landmark.id) === eventId);
+    // A landmark's scene with a reasoning quiz is a special (B, C).
+    const specialIds = new Set(cityLandmarks.flatMap((landmark) => landmarkScene(landmark.id) ?? [])
+      .filter((sceneId) => input.reasoningSceneIds?.includes(sceneId)));
     // The plan's main tourism: the landmarks' scenes but the specials, and a main event still to be written (no scene yet).
     const mainEvents = travel.events.filter((event) => event.category === "main" && !specialIds.has(event.id) &&
-      (!!landmarkOf(event.id) || !input.mapSceneIds?.includes(event.id)));
-    for (const landmark of input.tourism.landmarks.filter((item) => item.cityId === cityId && item.sceneId))
-      if (!travel.events.some((event) => event.category === "main" && event.id === landmark.sceneId))
-        problem(cityIssues, "landmark_event_missing", `観光地の場面の地図の出来事が未登録: ${landmark.sceneId}（${landmark.id}）`);
+      (!!landmarkOf(event.id) || !mapScene(event.id)));
     // The plan's dateCount counts the dates at a destination (normal dates); a special date (confession, reassurance…)
     // has no destination and runs at a place of its city, beside them (Milan's at the canal, India's on the hotel roof).
     const specialDate = (eventId: string) => {
@@ -111,7 +117,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       const planned = plannedCityCounts(trip, cityId)!;
       const expected = category === "main" ? planned.mainTourismCount : planned.dateCount;
       const actual = category === "main" ? mainEvents.length
-        : travel.events.filter((event) => event.category === "date" && !specialDate(event.id) && !input.mapSceneIds?.includes(event.id)).length;
+        : travel.events.filter((event) => event.category === "date" && !specialDate(event.id) && !mapScene(event.id)).length;
       if (actual !== expected)
         problem(cityIssues, "event_count_mismatch", `${cityId} の ${category} は${expected}件必要です（今は${actual}件。数は manifest.json の cityPlan か、cities のその都市の行の mainTourismCount・dateCount で決めます）。`);
     }
@@ -128,13 +134,13 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
         if (!special || !place?.landmarkIds?.includes(special.id))
           problem(eventIssues, "special_place_mismatch", `特殊戦の観光地・地点が不一致: ${event.id}`);
         if (!input.storyExists(event.id)) problem(eventIssues, "quiz_scene_missing", `観光地のクイズの場面が未登録: ${event.id}`);
-      } else if (input.mapSceneIds?.includes(event.id) && !landmarkOf(event.id)) {
-        // A scene the map starts (docs/17 stage 2b; a city's finale): no landmark nor date; its knot is the event's own (mapSceneIds
+      } else if (mapScene(event.id) && !landmarkOf(event.id)) {
+        // A scene the map starts (docs/17 stage 2b; a city's finale): no landmark nor date; its knot is the event's own (mapScenes
         // read it), and content:build checks the scene and the city's clear.
       } else if (event.category === "main") {
-        // The landmark whose scene the event is (docs/17 stage 3c-1).
+        // The landmark whose scene the event is (docs/17 stage 3c-2).
         const landmark = landmarkOf(event.id);
-        if (!landmark) problem(eventIssues, "landmark_scene_missing", `観光地の場面が未登録: ${event.id}（観光地の欄の scene: にこのIDを書き、同じ名前の場面を書きます）`);
+        if (!landmark) problem(eventIssues, "landmark_scene_missing", `観光地の場面が未登録: ${event.id}（観光地の地点の台本に、このIDの場面（# scene）を書きます）`);
         else {
           if (landmark.id !== event.placeId || !place?.landmarkIds?.includes(landmark.id))
             problem(eventIssues, "landmark_owner_mismatch", `観光地・地点の参照が不一致: ${event.placeId}`);
@@ -148,8 +154,9 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
             if (!more || more.isPlaceholder || !input.assetExists(more.path))
               problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}（${assetId}）`);
           }
-          // A landmark without an observation (observation: false, the author's choice per place) needs no clues.
-          if (hasObservation(landmark) && !landmark.clueIds.length) problem(eventIssues, "observations_missing", `観察ポイント・資料が未登録: ${event.placeId}`);
+          // An observation no scene the map starts opens (`# observe:`, the author's choice per place) needs no clues.
+          if (input.mapScenes?.some((scene) => scene.observe === landmark.id) && !landmark.clueIds.length)
+            problem(eventIssues, "observations_missing", `観察ポイント・資料が未登録: ${event.placeId}`);
           for (const clueId of landmark.clueIds) if (!input.tourism.clues.some((clue) => clue.id === clueId && clue.landmarkId === landmark.id))
             problem(eventIssues, "observation_mismatch", `観察ポイントの参照が不一致: ${clueId}`);
         }
@@ -223,7 +230,7 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
   const storyIds = new Set(sources.storyFiles.map((story) => story.id));
   return { trip, cities, sampleLeftovers: journeySampleLeftovers(sources, journeyId),
     reasoningSceneIds: parseCatalog(sources, sceneDataCatalogSchema, "scenes/catalog.json").scenes.flatMap((scene) => (scene.reasoning ? [scene.id] : [])),
-    mapSceneIds: mapSceneIds(cities.flatMap(({ travel }) => travel.events.map((event) => event.id)),
+    mapScenes: mapScenes(cities.flatMap(({ travel }) => travel.events.map((event) => event.id)),
       (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),
     backgrounds: parseCatalog(sources, presentationSchema, "romance/presentation.json").backgrounds,

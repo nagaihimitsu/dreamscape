@@ -516,7 +516,8 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
 
 /**
  * The map events that start a scene (docs/17 stage 2b): their ID is a knot whose head says `# scene` and no `# at:`, read from the
- * place files' sources (for the tools that do not build the scene table: journey:readiness).
+ * place files' sources (for the tools that do not build the scene table: journey:readiness), with the observation it opens
+ * (`# observe:`).
  */
 export function mapScenes(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>):
   { id: string; observe?: string }[] {
