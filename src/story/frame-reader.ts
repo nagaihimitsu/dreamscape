@@ -139,7 +139,6 @@ export interface StoryFrame {
 export interface StoryStep {
   storyState: string;
   frame: StoryFrame;
-  effects: string[];
   /** Whether a new line was read (else the frame keeps the previous text: the story stopped at a choice, a call or its end first). */
   lineRead: boolean;
   /** Read with an origin knot: whether the line's text came from inside that knot (a special battle's claim, stage 5). */
@@ -179,7 +178,6 @@ export const frameCall = (frame: Pick<StoryFrame, "choices"> | null | undefined)
 function readTags(
   tags: readonly string[],
   frame: StoryFrame,
-  events: string[],
   context: TagContext,
 ) {
   const parsed = parseStoryTags(tags, context);
@@ -249,7 +247,6 @@ function readTags(
   if (parsed.localWordIds) frame.localWordIds = [...new Set([...(frame.localWordIds ?? []), ...parsed.localWordIds])];
   if (parsed.termIds) frame.termIds = [...new Set([...(frame.termIds ?? []), ...parsed.termIds])];
   if (parsed.mentionOff) frame.mentionOff = true;
-  events.push(...parsed.effects);
 }
 
 /** What the scene tags put on a frame. */
@@ -341,8 +338,7 @@ export function readStoryFrame(
     choices: [],
     ended: false,
   };
-  const events: string[] = [];
-  readTags(choiceTags, frame, events, context);
+  readTags(choiceTags, frame, context);
   // Ink may emit metadata-only lines. Read those without adding an empty UI step.
   let iterations = 0;
   let lineRead = false;
@@ -352,7 +348,7 @@ export function readStoryFrame(
       throw new Error("シナリオの進行を確認してください。");
     const read = withLineOrigin(story, originKnot, () => story.Continue()?.trim() ?? "");
     const text = read.result;
-    readTags(story.currentTags ?? [], frame, events, context);
+    readTags(story.currentTags ?? [], frame, context);
     if (text) {
       frame.text = text;
       lineRead = true;
@@ -382,7 +378,7 @@ export function readStoryFrame(
   if (frame.choices.some((choice) => choice.call) && frame.choices.length !== 1)
     throw new Error("バトルの呼び口は、ほかの選択肢と一緒に出せません。");
   frame.ended = !story.canContinue && frame.choices.length === 0;
-  return { storyState: story.state.ToJson(), frame, effects: events, lineRead, ...(originKnot ? { inKnot: inKnot ?? false } : {}) };
+  return { storyState: story.state.ToJson(), frame, lineRead, ...(originKnot ? { inKnot: inKnot ?? false } : {}) };
 }
 
 /** Choice tags are presentation/identity metadata. Old choices keep their original shape. */

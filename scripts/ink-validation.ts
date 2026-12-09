@@ -1,8 +1,6 @@
 import { Compiler, CompilerOptions, JsonFileHandler } from "inkjs/compiler/Compiler";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
 
-export const commonDateEffect = /^common_date_(first|second)_(attentive|playful|honest|bold|provocative)$/;
-
 /**
  * The one length check of a scene's Ink (decision 38): a path that reads more than this many
  * lines without reaching a choice or its end stops the build (it loops without end). Scenes

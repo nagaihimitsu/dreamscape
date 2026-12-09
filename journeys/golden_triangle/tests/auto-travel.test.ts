@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { effects, getCityContent, scenes } from "../../../src/content";
+import { getCityContent, scenes } from "../../../src/content";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
 import { clearCity, wrongAnswer } from "../../../src/dev/scenario-builders";
@@ -36,7 +36,7 @@ describe("automatic city transition after the epilogue on the three-city chain, 
     const removeJourney = cleanup;
     cleanup = () => { removeScene(); removeJourney(); };
     let test_delhi = clearCity(fixtureStart("test_delhi"));
-    const memory = effects.find((effect) => effect.memoryId)?.memoryId ?? scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
+    const memory = scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
     if (!memory) throw new Error("Expected a memory fixture");
     test_delhi = validateGameState({ ...test_delhi, playerName: "主人公", heroineName: "ヒロイン", affection: 3, trust: 2, spark: 1,
       memories: [memory], doneSceneIds: [...test_delhi.doneSceneIds, "test_delhi_encounter"],

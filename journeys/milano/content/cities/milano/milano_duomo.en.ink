@@ -291,7 +291,7 @@ description: She crossed the square and stepped into the photo on her own.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_walk_01 ===
 # scene
 # title: A Photo to Find Me In

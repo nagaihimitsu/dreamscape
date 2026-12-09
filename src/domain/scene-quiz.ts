@@ -75,7 +75,6 @@ export function enterSceneCall(active: ActiveScene, scene: SceneEntry): ActiveSc
 
 /** After Ink moved: a line to show, or (no line before it) the call it stops at. */
 export function settleSceneStep(active: ActiveScene, scene: SceneEntry, step: StoryStep): ActiveScene {
-  if (step.effects.length) throw new Error("場面に未対応の効果があります。");
   const moved: ActiveScene = { ...withoutCall(active), storyState: step.storyState, frame: step.frame };
   return !step.lineRead && frameCall(step.frame) ? enterSceneCall(moved, scene) : moved;
 }

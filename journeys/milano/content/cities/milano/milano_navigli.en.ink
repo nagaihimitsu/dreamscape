@@ -10,7 +10,7 @@ description: You stopped before the bridge and chose a pace of your own.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_night_01 ===
 # scene
 # title: Walking Off the Beat
@@ -127,7 +127,7 @@ description: By the stone washing place, you waited for the owner to come back.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_navigli_date_01 ===
 # scene
 # title: Just One Glove

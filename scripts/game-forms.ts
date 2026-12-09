@@ -3,7 +3,7 @@ import type { CatalogKind } from "./content-layout";
 import type { ContentSources } from "./content-sources";
 import { storyStateCatalogSchema } from "../src/content/scene-schemas";
 import {
-  balanceSchema, citySchema, effectCatalogSchema, presentationSchema, progressionSchema,
+  balanceSchema, citySchema, presentationSchema, progressionSchema,
   responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
@@ -26,7 +26,6 @@ export const GAME_CHECKED_CATALOGS = {
   "tourism/catalog.json": tourismCatalogSchema,
   "shop/catalog.json": shopCatalogSchema,
   "romance/progression.json": progressionSchema,
-  "romance/effect_catalog.json": effectCatalogSchema,
   "romance/response_profiles.json": responseProfileCatalogSchema,
   "romance/balance.json": balanceSchema,
   "romance/presentation.json": presentationSchema,

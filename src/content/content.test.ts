@@ -10,7 +10,7 @@ import { listFiles } from "../../scripts/content-sources";
 import { INSERTED_KINDS } from "./scene-schemas";
 import { citySchema } from "./schemas";
 import { parseStoryTags } from "./tags";
-import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
 /** Milan's cafe date (milano_cafe_01): a knot of the roastery's place file. */
@@ -364,23 +364,6 @@ describe("content build acceptance", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/checkedAt[\s\S]*expected string/);
   });
 
-  it("rejects relationship rewards attached to confession outcomes", async () => {
-    // An outcome effect of the romance effect catalog (Milan has none since 2026-11-13: the test adds it).
-    await changeMilanEffects(fixture, (catalog) => {
-      catalog.effects.push({ id: "milano_confession_accepted", affectionDelta: 0, memoryId: "milano_confession_promise", outcome: "accepted" });
-    });
-    for (const field of ["affectionDelta", "trustDelta", "sparkDelta"]) {
-      // One field at a time, the others 0.
-      await changeMilanEffects(fixture, (catalog) => {
-        const accepted = catalog.effects.find((effect) => effect.id === "milano_confession_accepted");
-        for (const other of ["affectionDelta", "trustDelta", "sparkDelta"]) accepted[other] = 0;
-        accepted[field] = 1;
-      });
-      await expect(buildContent(fixture, false)).rejects.toThrow(
-        "Confession outcome cannot award relationship points",
-      );
-    }
-  });
   it("rejects a stage tied to a specific date", async () => {
     await replace(
       "content/romance/progression.json",
@@ -400,7 +383,6 @@ describe("content build acceptance", () => {
 
 describe("safe Ink metadata", () => {
   const context = {
-    effectIds: ["chosen"],
     backgroundIds: ["cafe"],
     emotionIds: ["shy"],
   };
@@ -412,7 +394,6 @@ describe("safe Ink metadata", () => {
           "speaker: heroine",
           "background: cafe",
           "emotion: shy",
-          "effect: chosen",
         ],
         context,
       ),
@@ -420,8 +401,11 @@ describe("safe Ink metadata", () => {
       speaker: "heroine",
       background: "cafe",
       emotion: "shy",
-      effects: ["chosen"],
     });
+  });
+
+  it("stops # effect: (docs/17 stage 4: a choice's tags say what it does)", () => {
+    expect(() => parseStoryTags(["effect: chosen"], context)).toThrow("# effect: はなくなりました");
   });
 
   it("rejects conflicting speaker tags", () => {

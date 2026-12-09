@@ -9,7 +9,7 @@ import type { MiniGameUse } from "../src/minigames/uses";
 // The build's checks of a line's # minigame: (docs/13 3.4): a choice set of the game's outcomes right after its line,
 // each always choosable, 「おまかせ」 that leads on, and any scene the walk reads but a confession date.
 
-const context = { effectIds: [], backgroundIds: [], emotionIds: ["neutral"] };
+const context = { backgroundIds: [], emotionIds: ["neutral"] };
 const top = "INCLUDE modules.ink\n-> DONE\n";
 const outcomes = ["six", "over_wall", "edge", "bowled", "no_swing"];
 const choices = (prefix = "", extra: Record<string, string> = {}) =>

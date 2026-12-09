@@ -10,7 +10,7 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_cafe_01 ===
 # scene
 # title: 冷めてからが本番
@@ -127,7 +127,7 @@ description: 持ち帰りたい香りを選んだ。
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_starbucks_roastery_date_01 ===
 # scene
 # title: 買わないおみやげ

@@ -334,16 +334,3 @@ export function placeKnot(source: string, knot: string): { text: string; without
   return { text: source.slice(start, end), without: source.slice(0, start) + source.slice(blank < 0 ? end : end + 1) };
 }
 
-/** Milan's data file in a fixture, whose `catalogs` may give Milan's effects (`romance/effect_catalog.json`; Milan has none since 2026-11-13). */
-export const MILAN_EFFECTS_FILE = "journeys/milano/content/journey.data.json";
-const EFFECTS_KIND = "romance/effect_catalog.json";
-
-/** Change Milan's effects in a fixture (an empty catalog when Milan has none). */
-export async function changeMilanEffects(fixture: string, change: (catalog: { schemaVersion: number; effects: any[] }) => void): Promise<void> {
-  const file = path.join(fixture, MILAN_EFFECTS_FILE);
-  const catalog = await readCatalogPart(file, EFFECTS_KIND);
-  catalog.schemaVersion ??= 1;
-  catalog.effects ??= [];
-  change(catalog);
-  await writeCatalogPart(file, EFFECTS_KIND, catalog);
-}

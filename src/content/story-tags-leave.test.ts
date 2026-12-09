@@ -6,11 +6,11 @@ import { readStoryFrame, type StoryFrame } from "../story/frame-reader";
 import { storyFrameSchema } from "../story/runtime";
 
 // `# leave: <who>` (2026-11-13 user decision): who goes off the scene's stage at the line (src/components/scene-stage.ts).
-const context = { effectIds: [], backgroundIds: ["street"], emotionIds: ["neutral"], personIds: ["smp_mihon_lili", "smp_mihon_toma"] };
+const context = { backgroundIds: ["street"], emotionIds: ["neutral"], personIds: ["smp_mihon_lili", "smp_mihon_toma"] };
 
 describe("a line's # leave:", () => {
   it("reads the heroine, the enemy and declared people, one tag per figure", () => {
-    expect(parseStoryTags(["speaker: narrator", "leave: smp_mihon_lili"], context)).toEqual({ speaker: "narrator", leave: ["smp_mihon_lili"], effects: [] });
+    expect(parseStoryTags(["speaker: narrator", "leave: smp_mihon_lili"], context)).toEqual({ speaker: "narrator", leave: ["smp_mihon_lili"] });
     expect(parseStoryTags(["leave: heroine", "leave: enemy", "leave: smp_mihon_toma"], context))
       .toMatchObject({ leave: ["heroine", "enemy", "smp_mihon_toma"] });
   });
@@ -23,7 +23,7 @@ describe("a line's # leave:", () => {
   });
 
   it("leaves the person unchecked for a tool that only reads the lines (no people list), but not its form", () => {
-    const reader = { effectIds: [], backgroundIds: [], emotionIds: [] };
+    const reader = { backgroundIds: [], emotionIds: [] };
     expect(parseStoryTags(["leave: any_person"], reader)).toMatchObject({ leave: ["any_person"] });
     expect(() => parseStoryTags(["leave: Any"], reader)).toThrow("Unknown leave: Any");
   });

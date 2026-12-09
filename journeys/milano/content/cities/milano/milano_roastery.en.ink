@@ -10,7 +10,7 @@ description: Watching the roast, you each chose the cup you wanted to drink.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_cafe_01 ===
 # scene
 # title: It Gets Good When It Cools
@@ -127,7 +127,7 @@ description: You chose a scent you wanted to take home.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_starbucks_roastery_date_01 ===
 # scene
 # title: The Souvenir We Didn't Buy

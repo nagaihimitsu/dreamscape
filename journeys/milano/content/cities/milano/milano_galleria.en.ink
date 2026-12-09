@@ -373,7 +373,7 @@ description: She chose to lead the way, the opposite of usual.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_invitation_01 ===
 # scene
 # title: Leading the Way, One Way Only
@@ -451,7 +451,7 @@ description: You chose time together without rushing an answer.
 // デート（本筋）。
 // 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
 // ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_reassurance_01 ===
 # scene
 # title: A Day Without an Answer
@@ -527,7 +527,7 @@ description: You made the way back a little longer.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_city_date_01 ===
 # scene
 # title: Booking the Way Back
@@ -643,7 +643,7 @@ description: You waited for the rain at the edge of the roof.
 :::
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_rain_pause_01 ===
 # scene
 # title: Sheltered Together by the Rain
@@ -712,7 +712,7 @@ People who stopped and people who walked on went their own ways. When she opened
 -> END
 
 // デート（本筋）。
-// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
+// 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === milano_recovery_01 ===
 # scene
 # title: Taking Turns to Speak
