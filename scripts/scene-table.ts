@@ -157,7 +157,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     if (head.observe !== undefined && cityId !== undefined && input.landmarkCity(head.observe) !== cityId)
       throw new Error(`# observe: ${head.observe} names an observation of another city (${label} is a scene of ${cityId})`);
     const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}),
-      ...(head.observe ? { observe: head.observe } : {}) };
+      ...(head.observe ? { observe: head.observe } : {}), ...(head.confession ? { confession: head.confession } : {}) };
     result.push({ head, entry: {
       id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), ...(cityId ? { cityId } : {}),
       story: { storyId: file.storyId, knot: knot.name }, ...(main ? { main: main.main } : {}),
@@ -166,6 +166,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       repeat: head.repeat ?? "once", people: head.people, ...(head.when && inserted ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
       ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}), ...(head.observe ? { observe: head.observe } : {}),
+      ...(head.confession ? { confession: head.confession } : {}),
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });

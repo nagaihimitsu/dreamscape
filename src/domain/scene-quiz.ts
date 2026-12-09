@@ -16,9 +16,15 @@ import type { ActiveScene, SceneAnswer, SceneReasoningState } from "./scene-stat
 // changes the score (decision 35). A scene's observation (`-> observe ->`; docs/17 stage 3a) waits the same way, at the
 // landmark of its `# observe:` (scene.ts goes on from it).
 
-/** The variables of the game a scene's Ink reads (as it starts, and on each step). */
+/**
+ * The variables of the game a scene's Ink reads (as it starts, and on each step). `relationship_tone_after` is the tone now, after a
+ * `# profile:` choice's change too (a date's name for it; docs/17 stage 4a). A `# confession` scene's `confession_result` is passed as
+ * it starts (scene.ts).
+ */
 export function sceneStoryVariables(state: GameState) {
-  return { player_address: getPlayerAddress(state), romance_stage: state.romanceStage, ending_reached: state.endingReached, relationship_tone: relationshipTone(state) };
+  const tone = relationshipTone(state);
+  return { player_address: getPlayerAddress(state), romance_stage: state.romanceStage, ending_reached: state.endingReached,
+    relationship_tone: tone, relationship_tone_after: tone };
 }
 
 /** The variables a scene's Ink holds after the answers passed to it: the last answer's and the right answers so far. */

@@ -23,6 +23,7 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   couple: { couple: true },
   dateSinceRejection: { dateSinceRejection: true },
   rejected: { rejected: true },
+  deferred: { deferred: true },
   datesCompleted: { datesCompleted: { atLeast: 1 } },
   confessionReady: { confessionReady: true },
   normalDateAvailable: { normalDateAvailable: true },

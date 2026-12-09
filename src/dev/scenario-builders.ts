@@ -97,7 +97,7 @@ export function sceneCallStep(state: GameState, options: PlayOptions = {}): Game
   }
   // Its observation (`-> observe ->`; docs/17 stage 3a): 「進む」 (an `# at: observe` scene waiting there starts first).
   if (active.call === "observe")
-    return act(state, (current) => proceedFromObservation(current, current.revision), what, options);
+    return act(state, (current) => proceedFromObservation(current, current.revision, () => rollTickets.positive), what, options);
   if (active.call === "reasoning") {
     const missing = scene.reasoning!.correctClueIds.find((clueId) => !active.reasoning!.selectedClueIds.includes(clueId));
     return missing !== undefined
@@ -326,7 +326,7 @@ function sceneStep(state: GameState, ticket: number): GameState {
     const open = active.frame.choices.filter((item) => getSceneOptionAvailability(state, item.index).available);
     const choice = open.find((item) => !sceneOption(scene, item.optionId)?.then) ?? open[0];
     if (choice)
-      return act(state, (current) => advanceOccasion(chooseScene(current, choice.index, current.revision, () => ticket), () => ticket), "場面の選択");
+      return act(state, (current) => advanceOccasion(chooseScene(current, choice.index, current.revision), () => ticket), "場面の選択");
   }
   return playOccasionStep(state, ticket);
 }
@@ -765,7 +765,7 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
     return validateGameState(next);
   }
   let observing = openLandmarkObservation(state, observedLandmarkOfScene(sceneId)!, ticket);
-  let next = startObservationScene(observing, sceneId, observing.revision);
+  let next = startObservationScene(observing, sceneId, observing.revision, () => ticket);
   // A scene whose condition an earlier scene of the same observation meets (the Galleria's ticket talk after its wish): the
   // observation's scenes before it are played with their first choices, as play meets them, until it starts.
   const atObservation = (current: GameState) => current.activeScene?.call === "observe";
@@ -774,9 +774,9 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
     else {
       const earlier = nextObservationScene(observing);
       if (!earlier || earlier === sceneId) break;
-      observing = playSceneFirstChoice(act(observing, (current) => proceedFromObservation(current, current.revision), "観察の「進む」"), ticket);
+      observing = playSceneFirstChoice(act(observing, (current) => proceedFromObservation(current, current.revision, () => ticket), "観察の「進む」"), ticket);
     }
-    next = atObservation(observing) ? startObservationScene(observing, sceneId, observing.revision) : observing;
+    next = atObservation(observing) ? startObservationScene(observing, sceneId, observing.revision, () => ticket) : observing;
   }
   // The observation reads the rule's `when`; Debug names what is missing.
   if (next.activeScene?.sceneId !== sceneId) throw new Error(unmetRule(observing));
@@ -837,7 +837,7 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
     const called = sceneCallStep(state);
     if (called) return called;
     const choice = active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
-    if (choice) return act(state, (current) => chooseScene(current, choice.index, current.revision, () => ticket), "交流の選択");
+    if (choice) return act(state, (current) => chooseScene(current, choice.index, current.revision), "交流の選択");
     return act(state, (current) => continueAfterScene(current, sceneCanFinish(current) ? finishScene(current, current.revision)
       : advanceScene(current, current.revision), () => ticket), "交流を進める");
   }

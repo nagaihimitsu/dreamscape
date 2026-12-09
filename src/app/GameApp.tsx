@@ -656,7 +656,7 @@ export function GameApp({
             landmarkId={sceneObservationId}
             onDiscover={(id) => game.discoveredClueIds.includes(id) || commit((state) => discoverClue(state, id, game.revision))}
             onNotebook={note.openClues}
-            onProceed={() => commit((state) => proceedFromObservation(state, game.revision))}
+            onProceed={() => commit((state) => proceedFromObservation(state, game.revision, nextRomanceRoll))}
           />
         ) : encounter ? (
           <SceneScreen
@@ -666,7 +666,7 @@ export function GameApp({
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
             view={sceneScreenView(game, encounter)}
-            onChoose={(index) => commit((state) => chooseScene(state, index, game.revision, nextRomanceRoll))}
+            onChoose={(index) => commit((state) => chooseScene(state, index, game.revision))}
             onAdvance={() => {
               commit((state) => continueAfterScene(state, advanceScene(state, game.revision), nextRomanceRoll));
             }}

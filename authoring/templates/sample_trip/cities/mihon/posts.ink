@@ -14,7 +14,7 @@ INCLUDE modules.ink
 === smp_post_mihon_three_seats ===
 # post: heroine
 # images: smp_album_clock_tower
-# when: date smp_mihon_date_tower_square
+# when: done smp_mihon_date_tower_square
 // リリのいいね（コメントした人はいいねにも入るので、この札がなくても同じ。# likes: の書き方の例）。
 # likes: smp_mihon_lili
 # speaker: heroine

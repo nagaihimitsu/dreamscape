@@ -41,7 +41,7 @@ function toChoices(state: GameState): GameState {
 }
 const choose = (state: GameState, optionId: string) => {
   const choice = state.activeScene!.frame.choices.find((item) => item.optionId === optionId)!;
-  return saved(chooseScene(state, choice.index, state.revision, () => 0));
+  return saved(chooseScene(state, choice.index, state.revision));
 };
 /** The clock tower's place scene (`# at: place mihon_clock_tower`, -1): it runs before any scene there, the walk's included. */
 const STALL = "smp_mihon_bookmark_stall";

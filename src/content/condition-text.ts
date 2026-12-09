@@ -25,6 +25,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `couple` (2a) | `couple` |
  * | `date_since_rejection` (no rejection waits: a new ordinary date or a recovery since it; 2026-11-15) | `dateSinceRejection` |
  * | `rejected` (the last confession's answer was a rejection; 2026-11-29) | `rejected` |
+ * | `deferred` (the last confession was deferred, her answer waits; docs/17 stage 4a) | `deferred` |
  * | `dates >= 1` / `dates <= 3` (the completed dates the stages count; 2026-11-15) | `datesCompleted` |
  * | `confession_ready` (a confession would be accepted now; 2026-11-15) | `confessionReady` |
  * | `normal_date_available` (an ordinary date of the city can be started now; 2026-11-15) | `normalDateAvailable` |
@@ -98,6 +99,7 @@ function leafOf(words: string[]): Condition {
     case "couple": return rest.length ? fail("couple") : { couple: true };
     case "date_since_rejection": return rest.length ? fail("date_since_rejection") : { dateSinceRejection: true };
     case "rejected": return rest.length ? fail("rejected") : { rejected: true };
+    case "deferred": return rest.length ? fail("deferred") : { deferred: true };
     case "dates": return { datesCompleted: compared("dates >= N (or <= N)", 0, integer) };
     case "confession_ready": return rest.length ? fail("confession_ready") : { confessionReady: true };
     case "normal_date_available": return rest.length ? fail("normal_date_available") : { normalDateAvailable: true };
@@ -152,7 +154,7 @@ const NAMED: Record<string, string> = {
   snsLiked: "liked",
 };
 const FLAGS: Record<string, string> = {
-  couple: "couple", dateSinceRejection: "date_since_rejection", rejected: "rejected", confessionReady: "confession_ready",
+  couple: "couple", dateSinceRejection: "date_since_rejection", rejected: "rejected", deferred: "deferred", confessionReady: "confession_ready",
   normalDateAvailable: "normal_date_available",
 };
 const RANGES: Record<string, string> = { cityDay: "day", journeyDay: "journey_day", money: "money", romanceStage: "stage", datesCompleted: "dates" };

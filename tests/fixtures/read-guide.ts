@@ -15,7 +15,7 @@ export function readGuide(initial: GameState): GameState {
     if (step > 1000) throw new Error(`the scene ${active.sceneId} does not stop`);
     const call = frameCall(active.frame);
     const choice = call ? undefined : active.frame.choices.find((item) => getSceneOptionAvailability(state, item.index).available);
-    const next = choice ? chooseScene(state, choice.index, state.revision, () => 0) : advanceScene(state, state.revision);
+    const next = choice ? chooseScene(state, choice.index, state.revision) : advanceScene(state, state.revision);
     if (next === state) throw new Error(`the scene ${active.sceneId} does not go on`);
     state = next;
   }

@@ -1,6 +1,6 @@
 # 見本の旅（sample_trip）
 
-開発・テスト専用の、最初から最後まで遊べる最小の旅行編です。架空の「見本の街」（都市ID `mihon`）で、観光案内 → 通常戦（3問）→ デート → 都市フィナーレ（5問）→ エピローグを一通り遊べます。新しい旅行編を作るときの最小の例として、各ファイルの書き方を示します。
+開発・テスト専用の、最初から最後まで遊べる最小の旅行編です。架空の「見本の街」（都市ID `mihon`）で、観光案内 → 通常戦（3問）→ デート → 都市フィナーレ（5問）→ エピローグを一通り遊べます（告白と彼女の返事の場面もあります）。新しい旅行編を作るときの最小の例として、各ファイルの書き方を示します。
 
 - 置き場所は `authoring/templates/sample_trip/` で、`journeys/` には置きません。そのため `npm run dev`・`npm run build`（本番）・公開サイトには含まれません。本番ビルドの検査（`npm run dist:check`）は `sample_trip` の文字列が `dist/` に入るとビルドを失敗にします。
 - 読み込むのは、明示したときだけです。
@@ -34,7 +34,7 @@
 | `cities/mihon/mihon.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）の英語の名前と小話（`nameEn`・`facts`。名前などは時計塔の場所のファイルの欄 `::: destination`） | `destinations[0].nameEn: Invalid input: expected string, received undefined` |
 | `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: observation`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
-| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内（頭の札のない knot）・観光地のクイズの場面（案内を `-> smp_mihon_clock_tower_guide ->` で呼び、`-> observe ->` で観察を出してからクイズ。2026-12-09、段階3b）・都市フィナーレのクイズの場面（同じIDの地図の出来事 `smp_mihon_finale_battle` から行く場面。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地のクイズの場面とフィナーレの場面の頭に、題 `# title:`・地図に出る条件 `# when:`・都市の話の数 `# on_done: count mihon_stories` を書く（2026-12-09、段階3c-1で `::: episode` の欄はなくした）。観光地・観察の手がかり・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
+| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内（頭の札のない knot）・観光地のクイズの場面（案内を `-> smp_mihon_clock_tower_guide ->` で呼び、`-> observe ->` で観察を出してからクイズ。2026-12-09、段階3b）・都市フィナーレのクイズの場面（同じIDの地図の出来事 `smp_mihon_finale_battle` から行く場面。会場が時計塔なので、ここに書く）・デートの場面（地図から行く場面。頭の `# on_done: count dates` で終えたデートとして数え、`# profile:` の噛み合いの選択がある。2026-12-09、段階4a）・告白の場面（頭の `# confession`）と彼女の返事の場面（`# confession: answer`）・時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地のクイズの場面とフィナーレの場面の頭に、題 `# title:`・地図に出る条件 `# when:`・都市の話の数 `# on_done: count mihon_stories` を書く（2026-12-09、段階3c-1で `::: episode` の欄はなくした）。観光地・観察の手がかり・デート先の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower_battle …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア）と、それを開くフィナーレの次の朝の場面（宿の `+2`、`# then: smp_mihon_epilogue`。見本の街のフィナーレの場面は頭に `then:` を書かないので、エピローグを始める必須の道）。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい | `No way to clear city mihon: no scene clears it` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
@@ -88,7 +88,7 @@
 
 観光地の場面のほかの時点（デート・フィナーレ・エピローグ・移動・宿）に置いた場面の例です（統一イベント設計 段階4）。
 
-- デートの前（`at: date`、昼だけ）：ベンチを塗る男の人（英語の3択。手伝うと少しお金を得る）。露店（`at: place`）は「また今度」の後、デートやフィナーレの前にもう一度出ます。
+- デートの前（`at: scene smp_mihon_date_tower_square` の `-1`、昼だけ）：ベンチを塗る男の人（英語の3択。手伝うと少しお金を得る）。露店（`at: place`）は「また今度」の後、デートやフィナーレの前にもう一度出ます。
 - 移動（`at: trip rental_bicycle from mihon_hotel`）：宿から初めて貸し自転車で出るとき、宿を出る前に（借りた後、先にほかの場所から乗ったときは、もう出ない）。
 - 宿（`at: hotel mihon_hotel`）：鐘を聞いた日の眠る前（`-1`）と、時計塔へまだ行っていない朝（`+1`）。
 - エピローグの前（`at: scene smp_mihon_epilogue`）：デートで「もう少し持っていたい」と答えたしおりを、街を出る前に渡すか（`-2`。設計の「街を出る前の砂時計」を見本のしおりで書いたもの）と、露店のリリの見送り（`-1`）。
@@ -142,7 +142,7 @@
 ## 遊び方の流れ
 
 1. 宿から時計塔へ移動し、観光「止まった針の理由」を選ぶ。観光案内を読み、観察ポイントを見て、時計番のトーマと通常戦（3問）。
-2. 都市の最初の観光を終えると、デート「三時までの席」を始められる。
+2. 都市の最初の観光を終えると、デート「三時までの席」を始められる。デートを終えると、時計塔で告白の場面「止まった針の下で」を始められる（返事は、場面を始めたときの関係の値で、成立・保留・断りのどれかに決まる。保留のときは、彼女の返事の場面「三時の返事」が地図に出る）。
 3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cも、訪ねると観光案内と観察のあとに推理クイズが始まる（どれも観光地の場面の中）。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件（時計塔の場所のファイルのフィナーレの場面 `smp_mihon_finale_battle` の頭の `# when:`）に、時計塔・朝市・図書室の3つの場面を `done <場面>` で全部書いている）。
 4. 時計塔で都市フィナーレ「時計を動かす日」（5問）。
 5. エピローグを読んで都市をクリアし、旅が終わる（2都市目はない）。
@@ -153,7 +153,7 @@
 
 - 地点・観光地・デートの行き先：都市IDで始める（`mihon_clock_tower`、`mihon_tower_square`）。観光地の地点IDは観光地IDと同じにする。
 - それ以外のID（場面・クイズ・問題・背景・画像・観察ポイント・デート・品物・交流）と台本のファイル名：接頭辞 `smp_` で始める（場所のファイルは `cities/mihon/smp_mihon_<場所>.ink`、ストーリーIDは `places/smp_mihon_<場所>`）。
-- 地図のイベントのIDは、それが始める場面（観光地のクイズの場面・特殊戦・フィナーレ）かデートのIDと同じにする（2026-12-09、段階3c-1）。
+- 地図のイベントのIDは、それが始める場面（観光地のクイズの場面・特殊戦・フィナーレ・デート・告白）のIDと同じにする（2026-12-09、段階3c-1・4a）。
 - 乗り物のID：旅行編の中だけで使うので、接頭辞 `smp_` を付けない（`rental_bicycle`）。`walk` は使えない（徒歩は最初からある）。セーブデータ（借りた乗り物）に入るので、公開したあとは変えない。見本では、任意の部分を外すときにIDと同じ文字列を消すので、絵の種類の名前（`kind` の `bicycle`）と違うIDにしている。
 
 会話（ストーリー）・クイズ・問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にします（[技術設計の「IDの付け方」](../../../docs/02_TECH_ARCHITECTURE.md#idの付け方) と同じ決まり）。頭は `<接頭辞>_<都市ID>` で、見本では `smp_mihon` です。
@@ -165,7 +165,7 @@
 | 都市フィナーレ | `<頭>_finale_battle`（会場の地点の場所のファイルの knot。同じIDの地図の出来事から行く） | `<頭>_finale_quiz` | `smp_mihon_finale_battle`、`smp_mihon_finale_quiz` |
 | 観光案内 | `<頭>_<観光地>_guide` | なし | `smp_mihon_market_guide` |
 | 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい。場面のIDは変わらない） | なし | `smp_mihon_clock_tower.ink`（`places/smp_mihon_clock_tower`） |
-| デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<行き先・出来事>`。デートの地点の場所のファイルの knot） | なし | `smp_mihon_date_tower_square` |
+| デート・恋愛の出来事 | `<頭>_date_<行き先・出来事>`（デートの地点の場所のファイルの knot。地図から行く場面は、同じIDの地図の出来事から行く） | なし | `smp_mihon_date_tower_square`、告白 `smp_mihon_date_confession`、彼女の返事 `smp_mihon_date_answer` |
 | 道中交流・会話 | `<交流ID>`（`<頭>_<交流>`） | なし | `smp_mihon_bookmark_stall` |
 | 到着・エピローグ | `<頭>_arrival`（到着の時点の場面）・`<頭>_epilogue`（宿の場所のファイルの knot） | なし | `smp_mihon_epilogue` |
 

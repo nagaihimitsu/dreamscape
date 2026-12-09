@@ -25,7 +25,7 @@ function play(state: GameState, ...optionIds: string[]): GameState {
     expect(step).toBeLessThan(60);
     const choices = s.activeScene.frame.choices;
     const choice = choices.find((item) => item.optionId === optionIds[0]);
-    if (choices.length) { optionIds.shift(); s = saved(chooseScene(s, choice!.index, s.revision, () => 0)); continue; }
+    if (choices.length) { optionIds.shift(); s = saved(chooseScene(s, choice!.index, s.revision)); continue; }
     s = readOn(s);
   }
   return s;
@@ -122,9 +122,9 @@ describe("the clock tower's place file at play", () => {
     const affection = s.affection;
     for (let step = 0; !s.activeScene!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = readOn(s); }
     const wave = s.activeScene!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    const chosen = saved(chooseScene(s, wave.index, s.revision, () => 0));
+    const chosen = saved(chooseScene(s, wave.index, s.revision));
     expect(chosen.affection).toBe(affection + 1);
-    expect(chooseScene(chosen, wave.index, s.revision, () => 0)).toBe(chosen);
+    expect(chooseScene(chosen, wave.index, s.revision)).toBe(chosen);
     let end = chosen;
     for (let step = 0; end.activeScene?.sceneId === id; step++) { expect(step).toBeLessThan(40); end = readOn(end); }
     expect(end.completedCityIds).toContain("mihon");
@@ -138,7 +138,7 @@ describe("the clock tower's place file at play", () => {
     // One affection short of stage 2 (a date played, its trust and spark): waving back (affection +1) reaches it.
     s = saved({ ...s, ...relationshipAt.stage2, affection: relationshipAt.stage2.affection - 1, romanceStage: 1, playedDateIds: ["smp_mihon_date_tower_square"] });
     const wave = s.activeScene!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    const chosen = saved(chooseScene(s, wave.index, s.revision, () => 0));
+    const chosen = saved(chooseScene(s, wave.index, s.revision));
     expect(chosen.affection).toBe(relationshipAt.stage2.affection);
     // The epilogue is a scene (docs/17 stage 2c-3b): its relationship changes raise the stage as it ends (finishPlaceScene),
     // like any scene's; every save on the way is a valid one.

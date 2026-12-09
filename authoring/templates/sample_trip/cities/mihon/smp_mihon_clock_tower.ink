@@ -497,12 +497,12 @@ Come back at three. Any three will do.
 -
 -> END
 
-// ───── デートの時点の -1（段階4）：デートの前、昼だけ。行き先の小話（ベンチの向き）を先に言わず、デートに渡す。
+// ───── デートの場面の前（# at: scene の -1）：デートの前、昼だけ。行き先の小話（ベンチの向き）を先に言わず、デートに渡す。
 // 3つ目の選択肢は、お金を得る例（# money: +20）。
 === smp_mihon_date_bench_painter ===
 # scene
 # title: ベンチを塗る人
-# at: date smp_mihon_date_tower_square
+# at: scene smp_mihon_date_tower_square
 # priority: -1
 # when: time day
 # sources: none
@@ -537,27 +537,19 @@ description: ベンチがどれも時計塔を向いている、見本の街の�
 background: smp_bg_mihon_clock_tower
 :::
 
-::: date smp_mihon_date_tower_square
-kind: normal
-title: 三時までの席
-description: 時計塔の広場で、塔を向いたベンチに並んで座る。
-destination: mihon_tower_square
-background: smp_bg_mihon_clock_tower
-choice_count: 2
-effect_count: 2
-:::
-
-// ───── デート（本筋。すぐ上の欄の場面）。地図に出る条件は頭の # when:。
-// 頭の # hint: は、# when: がかなうまで街歩きの札の列に鍵のかかった灰色の札として出す一言（書いた言葉だけが出る。任意）。
-// デートの3択（噛み合いの選択）は、このデートの knot の中（stitch を含む）に置き、# option: と # profile: で書く。
-// 手伝いの knot（頭の札なし）の中の選択は「場面の中の選択」：乱数を使わず、札の効果だけが当たる。
+// ───── デート（段階4a）：地図から行く場面（# at: のない # scene。地図の出来事が同じIDで始める）。地図に出る条件は頭の # when:。
+// 頭の # on_done: count dates で、終えたデートとして数える（関係の段階と告白の閾値の「デートの回数」。条件 count dates >= N で読める）。
+// 噛み合いの選択は、# option: と # profile: で書く（場面を始めたときに引いた乱数で、選んだ言葉が噛み合ったかが決まる。
+// 結果は romance_result で分ける）。# profile: のない選択は、乱数を使わず、札の効果だけが当たる（手伝いの knot の中でも同じ）。
 // 行の札 # stand: は、ヒロインの立ち位置（apart 少し離れて・near いつもの位置・close すぐそば）。次の # stand: まで続く。
 // ここでは、ベンチの端に座る最初の行が apart、お茶の後の誘いが close、立ち上がる行が near。
 // 行の札 # weather: petals は、その行から場面の終わりまで、絵の上に花びらを散らす（場面の頭に書けば最初から。見せ方だけ）。
 === smp_mihon_date_tower_square ===
-# scene: date
+# scene
+# title: 三時までの席
 # when: count mihon_stories >= 1
-# hint: 時計塔の番人と話したあとで
+# on_done: count dates
+# sources: none
 # background: smp_bg_mihon_clock_tower
 # weather: petals
 # speaker: narrator
@@ -663,7 +655,73 @@ effect_count: 2
 }
 -> END
 
-// 手伝いの knot（頭の札なし。デートからだけ呼ぶ）。しおりをまだ持っているときの「場面の中の選択」。
+// ───── 告白（段階4a）：頭の札 # confession の場面。返事は、場面を始めたときの関係の値と旅行編の閾値で決まり（乱数を使わない）、
+// confession_result（accepted・deferred・rejected）で分ける。場面を終えたときに告白の記録になり、後の場面は条件 couple・deferred・
+// rejected で読める。成立したら、場面のあとに「交際開始」が出る。# withhold の選択肢を選ぶと告白しないで終わる（返事は決まらず、
+// 記録は前のまま。この場面は終えたことになる）。告白の場面には # profile: とミニゲームを書けない。
+=== smp_mihon_date_confession ===
+# scene
+# title: 止まった針の下で
+# confession
+# when: done smp_mihon_date_tower_square
+# when: not couple
+# sources: none
+# background: smp_bg_mihon_clock_tower
+# speaker: narrator
+夕方の鐘が鳴りおわっても、時計塔の針は三時を指したままだった。広場には、もう二人しかいない。
+# speaker: heroine
+ねえ、今日はまだ帰りたくないな。……何か言いたそうな顔、してるよ
+* [「好きだ。この街を出ても、隣にいたい」 # option: confess]
+    -> answer
+* [「……ううん、また今度にする」 # option: not_yet]
+    # withhold
+    # speaker: heroine
+    # emotion: smile
+    そっか。じゃあ、その「また今度」も三時の約束にしておくね
+    -> END
+= answer
+{
+- confession_result == "accepted":
+    # speaker: heroine
+    # emotion: shy
+    ……うん。わたしも好き。ちゃんと自分で選んで、ここにいるよ
+- confession_result == "deferred":
+    # speaker: heroine
+    # emotion: serious
+    うれしい。……でも、いいかげんに答えたくないの。少しだけ、待っててくれる？
+- else:
+    # speaker: heroine
+    # emotion: serious
+    言ってくれて、ありがとう。……でも、ごめんね。今のわたしは、旅の仲間でいたい
+}
+-> END
+
+// ───── 彼女の返事（段階4a）：頭の札 # confession: answer の場面。保留のあと（条件 deferred）にだけ地図に出る。返事は accepted か
+// rejected（もう一度の保留にはならない）で、告白と同じく、場面を始めたときの関係の値で決まる。
+=== smp_mihon_date_answer ===
+# scene
+# title: 三時の返事
+# confession: answer
+# when: deferred
+# sources: none
+# background: smp_bg_mihon_clock_tower
+# speaker: narrator
+時計塔の下のベンチで、{heroine_name}が先に待っていた。針は、やっぱり三時を指している。
+# speaker: heroine
+待たせてごめんね。この前の返事、ちゃんとわたしの言葉で言うね
+{
+- confession_result == "accepted":
+    # speaker: heroine
+    # emotion: shy
+    好きだよ。……三時じゃなくても、会いに来て
+- else:
+    # speaker: heroine
+    # emotion: serious
+    たくさん考えたんだ。恋人じゃなくて、旅の仲間でいたい。それが、今のわたしの答え
+}
+-> END
+
+// 手伝いの knot（頭の札なし。デートからだけ呼ぶ）。しおりをまだ持っているときの選択（# profile: なし）。
 === smp_mihon_date_bookmark_aside ===
 # speaker: heroine
 # reaction: heroine,surprised,exclamation

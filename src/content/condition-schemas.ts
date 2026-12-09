@@ -69,9 +69,11 @@ export type LeafValues = {
   dateSinceRejection: true;
   /** The last confession's answer was a rejection (2026-11-29: e.g. a relationship repair offered after one). */
   rejected: true;
+  /** The last confession was deferred and she has not answered yet (返事待ち; docs/17 stage 4a: e.g. her answer's scene). */
+  deferred: true;
   /**
-   * The completed dates the romance stages and the confession count (ordinary dates and up to three recoveries; the whole
-   * journey). Read from the progress only (2026-11-15: e.g. a relationship repair that waits for a first date).
+   * The completed dates the romance stages and the confession count (ordinary dates and up to three recoveries, and the scenes
+   * counted with `# on_done: count dates` (docs/17 stage 4a); the whole journey). Read from the progress only (2026-11-15: e.g. a relationship repair that waits for a first date).
    */
   datesCompleted: { atLeast?: number; atMost?: number };
   /**
@@ -144,6 +146,7 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   couple: z.literal(true),
   dateSinceRejection: z.literal(true),
   rejected: z.literal(true),
+  deferred: z.literal(true),
   datesCompleted: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
   confessionReady: z.literal(true),
   normalDateAvailable: z.literal(true),

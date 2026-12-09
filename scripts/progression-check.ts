@@ -232,7 +232,7 @@ type City = {
 };
 
 /** Leaves of the romance (decision: お答え1). */
-const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected"];
+const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected", "deferred"];
 /** Leaves whose record never turns back once true. */
 const MONOTONE: readonly LeafKind[] = ["cityCompleted",
   "sceneDone", "sceneSeen", "sceneStarted", "datePlayed", "couple", "rented", "clue"];

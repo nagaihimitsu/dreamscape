@@ -284,6 +284,18 @@ export function closeOccasion(state: GameState): GameState {
   return { ...state, occasion: null, travel: trip ? { ...state.travel, minute: trip.endMinute, activeEvent: null } : state.travel };
 }
 
+/**
+ * 「交際開始」 after a `# confession` scene that was accepted (docs/17 stage 4a): the occasion stops at the screen, then goes on (its
+ * steps after the scene, or the scene's then:).
+ */
+export function openRomanceEnding(state: GameState): GameState {
+  return state.occasion ? { ...state, occasion: { ...state.occasion, romanceEnding: true } } : state;
+}
+
+/** A `# confession` scene of the occasion (docs/17 stage 4a): its main scene, or one started in it. */
+const confessionSceneOf = (occasion: Occasion) =>
+  [occasion.sceneId, ...occasion.started].some((id) => !!id && !!sceneById(id)?.confession);
+
 /** The 「交際開始」 screen's 「街歩きへ」 (an action now; the occasion goes on, 3.9 (c)). */
 export function closeRomanceEnding(state: GameState, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   const occasion = state.occasion;
@@ -470,7 +482,8 @@ export function validateOccasionState(state: GameState): void {
         expected?.kind !== occasion.kind) fail();
   }
   if (occasion.ran.some((part) => !occasion.parts.includes(part)) || new Set(occasion.started).size !== occasion.started.length ||
-      (occasion.romanceEnding && !occasion.ran.includes("ending")) ||
+      // 「交際開始」: after the occasion's confession date, or a `# confession` scene of it (docs/17 stage 4a), accepted.
+      (occasion.romanceEnding && (state.confessionStatus !== "accepted" || (!occasion.ran.includes("ending") && !confessionSceneOf(occasion)))) ||
       // The city-name logo: over a scene of a first arrival's moment, after its logo part.
       (occasion.logo && (occasion.kind !== "arrive" || !occasion.ran.includes("logo") || !state.activeScene || !firstArrival(state)))) fail();
   const steps = sequence(occasion);

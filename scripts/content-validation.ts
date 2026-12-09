@@ -814,9 +814,16 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       languageNotes.push({ kind: "data-language", message: `\`# title:\` に日本語がありません：${scene.id}「${scene.title}」。場面の題名として、そのまま出ます（止めません）。` });
     for (const option of scene.options) if (option.profile && scene.kind === "date" && decidesConfession(dateOf(scene) ?? { kind: "normal" }))
       throw new Error(`A ${dateOf(scene)!.kind === "answer" ? "date of her answer" : "confession date"} takes no # profile: (its outcome is never random; B2): ${label}`);
-    // # withhold (告白を見送る; 2026-11-20): only a direct choice of a confession date (its own knot) does not confess.
-    for (const option of scene.options) if (option.withhold && !(scene.kind === "date" && dateOf(scene)?.kind === "confession" && option.knot === scene.story.knot))
-      throw new Error(`# withhold (the choice ${option.id}) goes only on a choice of a confession date's own knot (kind confession): ${label}`);
+    // A confession scene (docs/17 stage 4a): its outcome is never random, so no reaction profile (B2).
+    for (const option of scene.options) if (option.profile && scene.confession)
+      throw new Error(`告白の場面（# confession）の選択肢には # profile: を書けません（返事は関係の値だけで決まり、乱数を使いません）：${label} の ${option.id}` +
+        `（a # confession scene takes no # profile:; B2）。`);
+    // # withhold (告白を見送る; 2026-11-20): only a choice of a confession (a `# confession` scene, docs/17 stage 4a; or a confession
+    // date's own knot) does not confess.
+    for (const option of scene.options) if (option.withhold && scene.confession !== "confess" &&
+        !(scene.kind === "date" && dateOf(scene)?.kind === "confession" && option.knot === scene.story.knot))
+      throw new Error(`# withhold（告白を見送る選択肢 ${option.id}）は、告白の場面（# confession）に書きます：${label}` +
+        `（# withhold goes only on a choice of a # confession scene, or of a confession date's own knot）。`);
   }
   // A date knot's # title: and the date catalog's titleJa (what the map and the records show) are kept equal (DA-5; a note, not stopped).
   for (const scene of placeEntries) if (scene.kind === "date") {
@@ -924,12 +931,27 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       placeDateWalks[date.id] = [...walked.keys()].map((key) => Object.fromEntries(JSON.parse(key) as [string, unknown][]));
       continue;
     }
-    // A city's epilogue (its scene that clears the city, `# on_done: clear`; docs/17 stage 2c-3b) is walked at every
-    // romance stage, before and after 交際開始 (it looks back on the relationship as it is).
-    const contexts = scene.done.clear
-      ? [1, 2, 3, 4].flatMap((stage) => [false, true].map((ending) => ({ romance_stage: stage, ending_reached: ending })))
-      : [{ romance_stage: 1, ending_reached: false }];
+    // The romance variables the game passes a scene (docs/17 stage 4a): it is walked with each value of those its knots read
+    // (the romance stage, before and after 交際開始, the tone, a confession's outcome). A city's epilogue (its scene that clears
+    // the city, `# on_done: clear`; docs/17 stage 2c-3b) is walked at every romance stage, before and after 交際開始.
+    const knotsJson = (JSON.parse(stories[storyId]) as { root: unknown[] }).root.at(-1) as Record<string, unknown>;
+    const reads = (name: string) => scene.knots.some((knot) => JSON.stringify(knotsJson[knot] ?? null).includes(`"VAR?":"${name}"`));
+    if (!scene.confession && reads("confession_result"))
+      sceneWarn(`${label}: confession_result を読んでいますが、# confession のない場面です（告白の返事は # confession の場面にだけ渡り、ほかの場面ではいつも "deferred" です）` +
+        `（confession_result is passed to a # confession scene only）`);
+    const stages = scene.done.clear || reads("romance_stage") ? [1, 2, 3, 4] : [1];
+    const endings = scene.done.clear || reads("ending_reached") ? [false, true] : [false];
+    const tones: readonly (string | undefined)[] = reads("relationship_tone") || reads("relationship_tone_after") ? RELATIONSHIP_TONES : [undefined];
+    const outcomes: readonly (string | undefined)[] = scene.confession === "answer" ? ["accepted", "rejected"]
+      : scene.confession === "confess" ? ["accepted", "deferred", "rejected"] : [undefined];
+    const contexts = stages.flatMap((stage) => endings.flatMap((ending) => tones.flatMap((tone) => outcomes.map((outcome) => ({
+      romance_stage: stage, ending_reached: ending, ...(tone ? { relationship_tone: tone, relationship_tone_after: tone } : {}),
+      ...(outcome ? { confession_result: outcome } : {}) })))));
     if (scene.done.clear) epilogueScenarios += contexts.length;
+    // A confession (docs/17 stage 4a): no mini-game (docs/13 1.4: its walk refuses the tag), and no Ink of its own rolls (its
+    // outcome comes from the relationship alone; AGENTS.md 「恋愛」).
+    if (scene.confession) withContext(label, () => validateNoInkRandom(JSON.stringify(scene.knots.map((knot) => knotsJson[knot] ?? null))));
+    const confessionContext = scene.confession ? { context: { ...base.context, miniGames: "confession" as const } } : {};
     // A scene's quiz and reasoning quiz (docs/17 stage 2): its calls are answered as the game answers them (every path asks its
     // quiz blocks 1..n once each, in order, and meets the reasoning stop after quiz(roundIndex); A16).
     // Its observation (`-> observe ->`; docs/17 stage 3a) returns as it goes on: some path meets it.
@@ -938,9 +960,20 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       ...(scene.observe ? { observe: true } : {}) } } : {};
     // A scene may show any registered background (2026-11-13: the street or station it happens at
     // need not be a place of the map; content-ownership.ts keeps it to the journey's own).
-    for (const variables of contexts) withContext(label, () => walkScene({ ...base, variables: { ...variables, ...(scene.quiz || scene.reasoning ? SCENE_CALL_VARIABLES : {}) },
-      ...calls }));
+    // Contexts that differ only in variables the knots never read walk the same paths: each distinct one is walked once.
+    const walkedContexts = new Set<string>();
+    for (const variables of contexts) {
+      const key = JSON.stringify(Object.entries(variables).filter(([name]) => reads(name)));
+      if (walkedContexts.has(key)) continue;
+      walkedContexts.add(key);
+      withContext(label, () => walkScene({ ...base, ...confessionContext, variables: { ...variables, ...(scene.quiz || scene.reasoning ? SCENE_CALL_VARIABLES : {}) },
+        ...calls }));
+    }
   }
+  // The tone (relationship_tone, relationship_tone_after) is the game's: a place file compares it with the tones' names only
+  // (any scene may read it from docs/17 stage 4a).
+  for (const storyId of new Set(taggedScenes.map((scene) => scene.story.storyId)))
+    withContext(storyLabel(storyId), () => validateRelationshipToneSource(storySources[storyId]));
   // A12: an unconditional then: loop.
   const loopContext: ThenLoopContext = {
     routes: (cityId) => travels.find(({ city: item }) => item.id === cityId)?.travel.routes ?? [],

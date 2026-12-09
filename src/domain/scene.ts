@@ -8,10 +8,11 @@ import { canAccessFreeTime } from "./chapter";
 import { evaluateProgression, type Availability, type GameState } from "./game";
 import type { ActiveScene } from "./scene-state";
 import { enterSceneCall, returnFromSceneCall, sceneStoryVariables as variables, settleSceneStep, validateSceneCalls } from "./scene-quiz";
-import { meets } from "./conditions";
-import { advanceOccasion, commitThen, occasionSteps, planThen } from "./occasion";
+import { completedDateCount, meets } from "./conditions";
+import { advanceOccasion, commitThen, occasionSteps, openRomanceEnding, planThen } from "./occasion";
 import { cityContents } from "../content";
-import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
+import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, drawSceneTickets, insertedDoneReserve, sceneById, sceneOption, sceneTicketIndex, type ChoiceDisplay } from "./scene-effects";
+import { confessionResult, deferralAnswer } from "./date-rules";
 import { itemHeldIn } from "./item-cities";
 import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
@@ -139,16 +140,30 @@ export function getSceneOptionAvailability(state: GameState, index: number): Ava
   return shown.show === "open" ? available : unavailable(shown.show === "grey" ? shown.reason : t("この選択肢は使えません。"));
 }
 
-function beginScene(state: GameState, scene: SceneEntry): GameState {
+/**
+ * The outcome a `# confession` scene fixes as it starts (docs/17 stage 4a): a confession's (accepted, deferred or rejected), or her
+ * answer to a deferral (accepted or rejected), from the relationship and the journey's thresholds alone (never random).
+ */
+const confessionOutcome = (state: GameState, scene: SceneEntry) =>
+  scene.confession === "answer" ? deferralAnswer(state) : scene.confession === "confess" ? confessionResult(state) : undefined;
+
+/**
+ * Start a scene: its reaction tickets are drawn now (one for each `# profile:` option) and a confession's outcome is fixed now,
+ * both saved with it (docs/17 stage 4a), so reading it again changes neither.
+ */
+function beginScene(state: GameState, scene: SceneEntry, nextRoll: () => number): GameState {
   const id = scene.id;
   const storyId = storyOf(scene);
-  const step = beginStory(storyId, state, variables(state), state.memories, state.inventory,
+  const confession = confessionOutcome(state, scene);
+  const tickets = drawSceneTickets(scene, nextRoll);
+  const step = beginStory(storyId, state, { ...variables(state), ...(confession ? { confession_result: confession } : {}) }, state.memories, state.inventory,
     getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state));
   const next = { ...state, revision: state.revision + 1 };
   // A scene that opens on a quiz (no line before it) waits at its question (on an observation: at it).
   return { ...next, activeScene: settleSceneStep({
     sceneId: id, runId: `${id}:${next.revision}`, contentHash: scene.fingerprint,
     storyId, storyHash: storyFingerprint(storyId), storyState: step.storyState, frame: step.frame, chosen: [],
+    ...(tickets.length ? { tickets } : {}), ...(confession ? { confession } : {}),
   }, scene, step) };
 }
 
@@ -192,17 +207,17 @@ export function nextObservationScene(state: GameState): string | undefined {
  * Start a scene met from a scene's observation (`-> observe ->`): the scene waits at its observation (observingScene) until this one
  * ends, then it is open there again.
  */
-export function startObservationScene(state: GameState, id: string, expectedRevision: number): GameState {
+export function startObservationScene(state: GameState, id: string, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   if (state.revision !== expectedRevision || !getObservationSceneAvailability(state, id).available) return state;
   const observer = sceneObserver(state)!;
   const occasion = state.occasion!;
-  return beginMomentScene({ ...state, activeScene: null, observingScene: observer.active, occasion: { ...occasion, started: [...occasion.started, id] } }, id);
+  return beginMomentScene({ ...state, activeScene: null, observingScene: observer.active, occasion: { ...occasion, started: [...occasion.started, id] } }, id, nextRoll);
 }
 
 /** Start the next eligible scene of the observation, once per occasion. */
-export function startNextObservationScene(state: GameState): GameState {
+export function startNextObservationScene(state: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   const id = nextObservationScene(state);
-  return id ? startObservationScene(state, id, state.revision) : state;
+  return id ? startObservationScene(state, id, state.revision, nextRoll) : state;
 }
 
 /** Why an inserted scene can or cannot start now (Debug's candidate table reads the reason). */
@@ -212,9 +227,9 @@ export function momentSceneAvailability(state: GameState, id: string): Availabil
 }
 
 /** Begin an inserted scene of the occasion: its head # then: is decided (paid) at its start. */
-export function beginMomentScene(state: GameState, id: string): GameState {
+export function beginMomentScene(state: GameState, id: string, nextRoll: () => number = secureRomanceRoll): GameState {
   const scene = sceneOf(id);
-  const begun = beginScene(state, scene);
+  const begun = beginScene(state, scene, nextRoll);
   const head = scene.then;
   return head ? commitThen(begun, head, id, insertedDoneReserve(id)) : begun;
 }
@@ -233,9 +248,9 @@ export function sceneLeadsOnward(state: GameState): "observe" | "onward" | false
  * The observation's 「進む」 (a scene's `-> observe ->`; docs/17 stage 3a): the next waiting `# at: observe` scene, else the scene
  * reads on from its call.
  */
-export function proceedFromObservation(state: GameState, expectedRevision: number): GameState {
+export function proceedFromObservation(state: GameState, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
   if (state.revision !== expectedRevision) return state;
-  const next = startNextObservationScene(state);
+  const next = startNextObservationScene(state, nextRoll);
   if (next !== state) return next;
   const observer = sceneObserver(state);
   return observer && !state.occasion?.logo ? returnFromSceneCall(state, observer.active) : state;
@@ -245,23 +260,27 @@ export function proceedFromObservation(state: GameState, expectedRevision: numbe
 export function continueAfterScene(previous: GameState, next: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   if (next === previous) return next;
   // Back at a scene's observation (docs/17 stage 3a): the next waiting scene of it starts (once per occasion).
-  if (previous.observingScene && !next.observingScene && sceneObserver(next)) return startNextObservationScene(next);
+  if (previous.observingScene && !next.observingScene && sceneObserver(next)) return startNextObservationScene(next, nextRoll);
   if (next.activeScene) return next;
   return advanceOccasion(next, nextRoll);
 }
 
-/** A choice's tags apply first (one save), then Ink goes on with the new state (4.4). */
-export function chooseScene(state: GameState, index: number, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {
+/**
+ * A choice's tags apply first (one save), then Ink goes on with the new state (4.4). A `# profile:` choice reads the ticket the scene
+ * drew as it started (docs/17 stage 4a).
+ */
+export function chooseScene(state: GameState, index: number, expectedRevision: number): GameState {
   const active = state.activeScene;
   if (state.revision !== expectedRevision || !active || active.call || frameCall(active.frame) || state.occasion?.logo ||
       !getSceneOptionAvailability(state, index).available) return state;
   const scene = activeSceneEntry(active);
   const choice = active.frame.choices.find((item) => item.index === index)!;
   const option = sceneOption(scene, choice.optionId);
-  const applied = option ? applyChoiceEffects(state, scene.id, option, nextRoll) : { state };
+  const ticket = option?.profile ? active.tickets?.[sceneTicketIndex(scene, option.id)] : undefined;
+  const applied = option ? applyChoiceEffects(state, scene.id, option, ticket) : { state };
   const next = applied.state;
   const profile = "profile" in applied ? applied.profile : undefined;
-  const chosen = [...active.chosen, { optionId: option?.id ?? `_${choice.index}`, ...(profile ? { result: profile.result, roll: profile.roll } : {}) }];
+  const chosen = [...active.chosen, { optionId: option?.id ?? `_${choice.index}`, ...(profile ? { result: profile.result, chance: profile.chance } : {}) }];
   const step = selectStoryChoice(activeStoryId(active), active.storyState, active.frame, index, next.memories, {},
     { ...variables(next), ...(profile ? { romance_result: profile.result } : {}) }, next.inventory, sceneConditionReader(next));
   return { ...next, revision: state.revision + 1, activeScene: settleSceneStep({ ...active, chosen }, scene, step) };
@@ -284,10 +303,14 @@ export function advanceScene(state: GameState, expectedRevision: number): GameSt
   return { ...state, revision: state.revision + 1, activeScene: settleSceneStep(active, scene, step) };
 }
 
-/** Close the scene: seen; done unless a 「また今度」 was chosen, with its # on_done: (A24: in this one save). */
+/**
+ * Close the scene: seen; done unless a 「また今度」 was chosen, with its # on_done: (A24: in this one save). A confession's outcome
+ * (docs/17 stage 4a) is the confession status now, unless a `# withhold` choice was chosen; an acceptance opens 「交際開始」.
+ */
 function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEntry): GameState {
   const chosen = active.chosen.map((item) => sceneOption(scene, item.optionId)).filter((option) => !!option);
   const later = chosen.some((option) => option!.later);
+  const outcome = later || chosen.some((option) => option!.withhold) ? undefined : active.confession;
   const seenSceneIds = state.seenSceneIds.includes(scene.id) ? state.seenSceneIds : [...state.seenSceneIds, scene.id];
   let next: GameState = { ...state, revision: state.revision + 1, activeScene: null, seenSceneIds };
   if (!later) {
@@ -300,7 +323,12 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
     // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
     if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
   }
-  return changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
+  // The confession (a rejection remembers how many dates there were, for `date_since_rejection`; an acceptance is the ending).
+  if (outcome) next = { ...next, confessionStatus: outcome, lastRejectedDateCount: outcome === "rejected" ? completedDateCount(next) : null,
+    recoveryAfterRejection: false, endingReached: next.endingReached || outcome === "accepted" };
+  // The romance stage reads the relationship and the number of dates (`# on_done: count dates`).
+  const progressed = outcome || changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
+  return outcome === "accepted" ? openRomanceEnding(progressed) : progressed;
 }
 
 export function finishScene(state: GameState, expectedRevision: number): GameState {
@@ -409,6 +437,9 @@ function validateRunningScene(state: GameState, active: ActiveScene): SceneEntry
   if (!sceneRunsIn(scene, state.currentCityId)) fail();
   if (active.storyId !== storyOf(scene) || active.storyHash !== storyFingerprint(activeStoryId(active))) fail();
   if (active.chosen.some((item) => !item.optionId.startsWith("_") && !sceneOption(scene, item.optionId))) fail();
+  // Its reaction tickets, one for each `# profile:` option, and a confession's outcome (an answer is never another deferral; stage 4a).
+  if ((active.tickets?.length ?? 0) !== scene.options.filter((option) => option.profile).length || !scene.confession !== !active.confession ||
+      (scene.confession === "answer" && active.confession === "deferred")) fail();
   validateStorySnapshot(activeStoryId(active), active.storyState, active.frame,
     { playerName: state.playerName, heroineName: state.heroineName, choiceCount: active.chosen.length }, state.memories, state.inventory);
   validateSceneCalls(active, scene);
