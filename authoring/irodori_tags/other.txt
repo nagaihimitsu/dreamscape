@@ -1,4 +1,4 @@
-# そのほか（どのまとまりにも当たらない語）（102語）
+# そのほか（どのまとまりにも当たらない語）（89語）
 
 細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
 
@@ -19,13 +19,10 @@ slightly challenging	3
 slightly suspenseful	3
 slightly expressive	3
 slightly mysterious	3
-lightly expressive	3
-lightly persuasive	3
 mildly challenging	3
 slightly expectant	3
 attention-getting	3
 attention-seeking	3
-lightly expectant	3
 seeking attention	3
 mildly interested	2
 challenging tone	3
@@ -33,8 +30,6 @@ mildly expectant	3
 slightly sharper	3
 suspenseful tone	3
 slightly lighter	2
-slightly pointed	2
-lightly pointed	3
 mildly bothered	3
 persuasive tone	3
 mysterious tone	2
@@ -47,19 +42,15 @@ mildly warning	3
 repeated short	3
 second speaker	3
 slightly sharp	3
-mildly pointed	2
 coercive tone	3
 brooding tone	2
 lighter tone	3
 more engaged	3
-pointed tone	3
 pointing out	3
 warning tone	2
 three short	3
 heavy tone	3
-light tone	3
 more fluid	3
-with light	3
 two sharp	3
 with mild	3
 two short	2
@@ -76,7 +67,6 @@ interested	2
 persuasive	2
 expressive	1
 mysterious	1
-pointedly	3
 relatable	3
 emotional	2
 attentive	1
@@ -94,11 +84,9 @@ furtive	3
 sharply	3
 willing	3
 lighter	2
-lightly	2
 sharper	2
 warning	2
 engaged	1
-pointed	1
 higher	2
 urging	2
 brief	3
@@ -107,7 +95,6 @@ suave	3
 clear	2
 manic	2
 heavy	1
-light	1
 sharp	1
 short	1
 dark	3
