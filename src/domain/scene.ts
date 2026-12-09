@@ -292,7 +292,11 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
   let next: GameState = { ...state, revision: state.revision + 1, activeScene: null, seenSceneIds };
   if (!later) {
     const first = !next.doneSceneIds.includes(scene.id);
-    next = applyDoneEffects({ ...next, doneSceneIds: first ? [...next.doneSceneIds, scene.id] : next.doneSceneIds }, scene.id, scene.done);
+    if (first) next = { ...next, doneSceneIds: [...next.doneSceneIds, scene.id] };
+    // Its # on_done: the first time it is done, and every time for a scene repeated always. A scene played once that runs again
+    // (Debug's replay, a then: <scene> back to it) gives nothing twice: no second count, payment or clear (AGENTS.md; a date's
+    // main # on_done: is applied the first time too).
+    if (first || scene.repeat === "always") next = applyDoneEffects(next, scene.id, scene.done);
     // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
     if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
   }

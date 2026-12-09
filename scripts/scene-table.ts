@@ -1,4 +1,4 @@
-import type { Condition } from "../src/content/condition-schemas";
+import { requiredLeaves, type Condition } from "../src/content/condition-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import { INSERTED_KINDS, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption,
   type SceneReasoningData } from "../src/content/scene-schemas";
@@ -565,12 +565,13 @@ export type MomentPlaces = {
   /** Whether a scene clears its city (a city's epilogue, `# on_done: clear`; docs/17 stage 2c-3b): it comes once. */
   clearScene?: (sceneId: string) => boolean;
 };
-export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "later-never-again"; message: string };
+export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "later-never-again" | "never-offered"; message: string };
 
 /**
  * The warnings of 2.5 and 2.6 at the moments (stage 4; the map scenes' too, from docs/17 stage 3c-2): inserted scenes of different files that share a priority at one moment (they run in file
- * name order), a scene repeated always without `# until:` (it runs every time its moment comes), and 「また今度」 at moments that
- * come only once (the epilogue, an arrival, a departure, after a map scene played once). Warnings only.
+ * name order), a scene repeated always without `# until:` (it runs every time its moment comes), 「また今度」 at moments that
+ * come only once (the epilogue, an arrival, a departure, after a map scene played once), and a scene before a map scene played once
+ * that needs that scene started, seen or done (never offered). Warnings only.
  */
 export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlaces): MomentWarning[] {
   const shown = (priority: SceneEntry["priority"]) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
@@ -620,6 +621,20 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
         `can be ended with 「また今度」 (option ${option.id}), but that moment comes only once, so it is never met again (add a moment where it can come back)` }]
       : [];
   });
-  return [...later, ...same, ...repeated];
+  // A scene only before map scenes played once (`# at: scene <it>`, a negative priority) whose # when: needs such a scene started, seen
+  // or done: before that scene's first run it is none of them, and the map never leads to it again (the Milan case of before: an
+  // encounter before its landmark's main part that needed its scene done; docs/17 stage 3c-2).
+  const ownScene = inserted.flatMap((scene): MomentWarning[] => {
+    if (!scene.when || !(typeof scene.priority === "number" && scene.priority < 0) || !scene.at.length) return [];
+    const needed = new Set(requiredLeaves(scene.when).flatMap((leaf) => ("sceneDone" in leaf ? [leaf.sceneDone] : "sceneSeen" in leaf ? [leaf.sceneSeen]
+      : "sceneStarted" in leaf ? [leaf.sceneStarted] : [])));
+    const own = scene.at.flatMap((moment) => ("scene" in moment && needed.has(moment.scene) && places.onceScene?.(moment.scene) ? [moment.scene] : []));
+    return own.length && own.length === scene.at.length
+      ? [{ kind: "never-offered", message: `Scene never offered: ${scene.id} runs only before ${own.join(", ")} (priority ${shown(scene.priority)}), ` +
+        `but its # when: needs ${own.join(", ")} started, seen or done, which comes only with that scene, played once: the map never leads ` +
+        `to it again (read another scene's progress, or place it after the scene with a positive # priority:)` }]
+      : [];
+  });
+  return [...later, ...ownScene, ...same, ...repeated];
 }
 

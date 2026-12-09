@@ -11,8 +11,8 @@ import {
 
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
-  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
-  return validateGameState({ ...state, activeScene: null, occasion: null });
+  // Debug's free time at the Duomo after Milan's clear (a map event opens its scene now, docs/17 stage 3c-2: no running scene to strip).
+  return validateGameState(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
 }
 
 const initial = () => currentFreeTime();

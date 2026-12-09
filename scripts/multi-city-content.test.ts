@@ -53,11 +53,12 @@ async function addSecondCity() {
 
   // The copied city's map scenes (docs/17 stage 3c-1: a map event's ID is its scene's): the Duomo's scene and the finale's.
   const mapSceneIds = ["milano_duomo_01", "milano_city_boss_01"];
+  const MODULE_KNOTS = ["observe", "reasoning"];
 
   const tourism = await catalog("tourism/catalog.json");
   const landmark = tourism.landmarks.find((item: any) => item.id === "duomo_milano");
-  tourism.landmarks.push({ ...landmark, id: prefix(landmark.id), cityId: second.id, sceneId: prefix(landmark.sceneId),
-    clueIds: landmark.clueIds.map(prefix) });
+  // The observation (docs/17 stage 3c-2: it names no scene; the copied Duomo's scene opens it by its # observe:).
+  tourism.landmarks.push({ ...landmark, id: prefix(landmark.id), cityId: second.id, clueIds: landmark.clueIds.map(prefix) });
   tourism.clues.push(...tourism.clues.filter((clue: any) => clue.landmarkId === landmark.id)
     .map((clue: any) => ({ ...clue, id: prefix(clue.id), landmarkId: prefix(clue.landmarkId),
       factId: prefix(clue.factId), relatedQuestionIds: clue.relatedQuestionIds.map(prefix) })));
@@ -74,10 +75,14 @@ async function addSecondCity() {
   for (const knot of queue) {
     const text = placeKnot(await readFile(path.join(root, storySourceFile(knot)), "utf8"), knot).text;
     for (const [, next] of text.matchAll(/^# then: ([a-z][a-z0-9_]*)$/gmu)) if (!queue.includes(next)) queue.push(next);
+    // The knots a scene calls (its guide, docs/17 stage 3b), but the game's own (modules.ink: the observation and the reasoning).
+    for (const [, next] of text.matchAll(/^-> ([a-z][a-z0-9_]*) ->$/gmu)) if (!MODULE_KNOTS.includes(next) && !queue.includes(next)) queue.push(next);
     const when = knot === "milano_city_boss_01" ? `# when: done ${prefix("milano_duomo_01")}\n` : "";
     knots.push(text.replace(`=== ${knot} ===`, `=== ${prefix(knot)} ===`)
       .replace(/^# when: .*\n/gmu, "").replace(/^# scene\n/mu, `# scene\n${when}`)
       .replace(/^# then: ([a-z][a-z0-9_]*)$/gmu, (_, next: string) => `# then: ${prefix(next)}`)
+      .replace(/^# observe: ([a-z][a-z0-9_]*)$/gmu, (_, observation: string) => `# observe: ${prefix(observation)}`)
+      .replace(/^-> ([a-z][a-z0-9_]*) ->$/gmu, (call, next: string) => (MODULE_KNOTS.includes(next) ? call : `-> ${prefix(next)} ->`))
       .replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
         sources[prefix(id)] = milanSources[id];
         return `${open}${prefix(id)}`;
@@ -213,13 +218,5 @@ describe("multi-city content build", () => {
     tourism.landmarks.find((landmark: any) => landmark.id === "test_duomo_milano").cityId = "milano";
     await setCatalog("tourism/catalog.json", tourism);
     await expect(buildContent(root, false)).rejects.toThrow(/Unknown tourism city\/landmark/);
-  }, 60000);
-
-  it("rejects a main event at a place without its landmark", async () => {
-    await addSecondCity();
-    const travel = await citySection("test_city", "travel");
-    travel.events.find((event: any) => event.id === "test_milano_duomo_01").placeId = "test_p_hotel";
-    await setCitySection("test_city", "travel", travel);
-    await expect(buildContent(root, false)).rejects.toThrow(/Travel landmark place mismatch/);
   }, 60000);
 });

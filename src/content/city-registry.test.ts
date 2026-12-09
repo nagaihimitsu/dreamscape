@@ -53,7 +53,8 @@ it("registers India's authored events while keeping estimated route costs explic
     for (const event of travel.events) {
       expect(event.contentStatus).toBeUndefined();
       expect(event.admissionCost ?? 0).toBeGreaterThanOrEqual(0);
-      if (event.id.endsWith("_finale")) finales++;
+      // A finale's map event is its scene's ID (docs/17 stage 3c-1).
+      if (event.id.endsWith("_finale_battle")) finales++;
       else if (event.category === "main") main++;
       else dates++;
     }
