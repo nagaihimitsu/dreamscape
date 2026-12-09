@@ -6,9 +6,10 @@
 
 読むもの: <都市ID>/city-spec.json（調査の担当が書いた地点・出典・写真・観察・ツアー）と <都市ID>/routing.json。
 書くもの（journeys/sri_lanka/ の下。前のものは上書き）:
-  content/manifest.json, content/journey.data.json,
-  content/cities/<都市ID>/<都市ID>.data.json, content/cities/<都市ID>/<都市ID>.ink,
-  authoring/drafts/observation-cards.json
+  content/manifest.json, content/journey.data.json, content/cities/<都市ID>/<都市ID>.data.json,
+  authoring/drafts/observation-cards.json, authoring/date_destinations.md（デートの行き先の下書き）
+地図の出来事に種類（category）は書かず、地点の写真は地点の photoAssetId に書く（docs/17 段階5）。
+デートの行き先は、台本の欄や地点の destinationIds にせず、下書きに書く（docs/17 段階4c）。
 数の出し方は authoring/drafts/README.md の「数の出し方」と、この下の式のとおり。
 """
 import hashlib
@@ -74,6 +75,15 @@ NEWSFIRST_FARE = {
     "claimJa": "2026-03-23の記事。西部州の道路旅客輸送局の議長によると、燃料の値上がりに合わせた一時的な改定で、翌日から三輪タクシーの運賃を、最初の1km Rs 110、2km目からは1kmごとに Rs 90 にする。",
 }
 MODEL_PUBLISHER = "Dreamscape ゲーム編集"
+
+# 出典の種類の書き方（デートの行き先の下書き）。
+CLAIM_JA = {"documented_fact": "記録された事実", "interpretation": "解釈", "legend": "伝説", "hypothesis": "仮説"}
+DESTINATIONS_HEAD = """# デートの行き先の下書き
+
+段階4c（2026-12-09。[場面を1つにする](../../../docs/17_ONE_SCENE.md)）で行き先の欄（`::: destination`）と地点の `destinationIds` をなくしたとき、
+この旅行編の台本とデータファイルから移した下書き。デートは、地図から行く場面（`# at:` のない `# scene`。地図の出来事と同じID）に書く。
+ここの説明はその場面の台本の材料に、出典はデータファイルの場面の出典（`scenes` の `sources`）に使う。地図の予定のデート（`pending_content`）は、地点ごとにデータファイルに残してある。
+"""
 
 
 def fossgis(profile, label, city, count):
@@ -277,9 +287,7 @@ class City:
         for place in self.places:
             entry = {"id": place["id"], "cityId": self.id, "nameJa": place["nameJa"], "nameEn": place["nameEn"],
                      "descriptionJa": place["descriptionJa"], "latitude": place["latitude"], "longitude": place["longitude"],
-                     "backgroundId": f"{PREFIX}_bg_{place['id']}"}
-            if place["role"] == "date":
-                entry["destinationIds"] = [place["id"]]
+                     "backgroundId": f"{PREFIX}_bg_{place['id']}", "photoAssetId": f"{PREFIX}_img_{place['id']}"}
             if place.get("openingWindows"):
                 entry["openingWindows"] = place["openingWindows"]
             if place.get("closedWeekdays"):
@@ -289,8 +297,7 @@ class City:
             entry["sources"] = [coordinate_source(place)] + place["sources"]
             places.append(entry)
             event = place["event"]
-            events.append({"id": self.event_id(place), "cityId": self.id, "placeId": place["id"],
-                           "category": "main" if place["role"] == "main" else "date", "titleJa": event["titleJa"],
+            events.append({"id": self.event_id(place), "cityId": self.id, "placeId": place["id"], "titleJa": event["titleJa"],
                            "activityMinutes": event["activityMinutes"], "contentStatus": "pending_content",
                            "admissionCost": event["admissionCost"]})
         self.travel_places, self.events = places, events
@@ -345,17 +352,19 @@ class City:
         tour = self.build_tour()
         if tour:
             data["tours"] = [tour]
-        data["catalogs"] = {"romance/date_destinations.json": {"schemaVersion": 1, "destinations": [
-            {"id": p["id"], "nameEn": p["nameEn"], "facts": p["facts"]} for p in self.dates]}}
         return data
 
-    def ink(self):
-        lines = [f"// {self.id} の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。", ""]
+    def destination_notes(self):
+        """この都市のデートの行き先の下書き（場面の台本の材料と出典）。"""
+        lines = [f"## {self.spec['nameJa']}（`{self.id}`）", ""]
         for p in self.dates:
             d = p["destination"]
-            lines += [f"::: destination {p['id']}", f"name: {d['nameJa']}", f"description: {d['descriptionJa']}",
-                      f"background: {PREFIX}_bg_{p['id']}", ":::", ""]
-        return "\n".join(lines).rstrip("\n") + "\n"
+            lines += [f"### {d['nameJa']}（{p['nameEn']}）", "", f"- ID：`{p['id']}`", f"- 地点：`{p['id']}`（{p['nameJa']}）",
+                      f"- 背景：`{PREFIX}_bg_{p['id']}`", f"- 説明：{d['descriptionJa']}", "- 出典："]
+            lines += [f"  - {f['publisher']}「{f['title']}」<{f['url']}>（確認 {f['checkedAt']}・{CLAIM_JA[f['claimType']]}）：{f['claimJa']}"
+                      for f in p["facts"]]
+            lines.append("")
+        return lines
 
     # --- 写真・観察 -----------------------------------------------------------
     def assets_and_backgrounds(self):
@@ -424,7 +433,6 @@ def main():
     all_clues, all_images, all_provenance = [], {}, {}
     for city in cities:
         write_json(CONTENT / "cities" / city.id / f"{city.id}.data.json", city.data_file())
-        (CONTENT / "cities" / city.id / f"{city.id}.ink").write_text(city.ink(), encoding="utf-8")
         assets, backgrounds = city.assets_and_backgrounds()
         all_assets += assets
         all_backgrounds.update(backgrounds)
@@ -445,6 +453,9 @@ def main():
     }})
     write_json(JOURNEY_DIR / "authoring" / "drafts" / "observation-cards.json",
                {"schemaVersion": 1, "clues": all_clues, "images": all_images, "provenance": all_provenance})
+    # 都市はIDの順。
+    notes = [DESTINATIONS_HEAD] + [line for city in sorted(cities, key=lambda c: c.id) for line in city.destination_notes()]
+    (JOURNEY_DIR / "authoring" / "date_destinations.md").write_text("\n".join(notes).rstrip("\n") + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

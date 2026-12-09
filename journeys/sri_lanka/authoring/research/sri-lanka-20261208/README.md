@@ -15,7 +15,8 @@
 | ティッサマハーラーマ | 4（うち1つツアー） | 6 | ヤーラ国立公園の1日ジープ・サファリ | 徒歩・トゥクトゥク | [tissamaharama](tissamaharama/README.md) |
 | ゴール | 4（うち1つツアー） | 6 | シンハラージャの日帰り | 徒歩・トゥクトゥク | [galle](galle/README.md) |
 
-- ゲームが読むもの：`journeys/sri_lanka/content/` の `manifest.json`・`journey.data.json`（背景と写真のカタログ）、都市ごとの `cities/<都市ID>/<都市ID>.data.json`（都市・地点・経路・地図の出来事・交通判断台帳・ツアー・品物の欄）と `<都市ID>.ink`（デートの行き先の欄）、写真60枚（`cities/<都市ID>/photos/tourism/sri_lanka/<地点ID>.webp`）。
+- ゲームが読むもの：`journeys/sri_lanka/content/` の `manifest.json`・`journey.data.json`（背景と写真のカタログ）、都市ごとの `cities/<都市ID>/<都市ID>.data.json`（都市・地点（写真 `photoAssetId`）・経路・地図の出来事・交通判断台帳・ツアー・品物の欄）、写真60枚（`cities/<都市ID>/photos/tourism/sri_lanka/<地点ID>.webp`）。
+- デートの行き先の下書き：`authoring/date_destinations.md`（デートの場面の台本の材料と出典。2026-12-09 の[1つの場面](../../../../../docs/17_ONE_SCENE.md)の段階4cで、台本の行き先の欄と地点の `destinationIds` から移した。`assemble.py` もここに書く）。
 - 観察の素材：`authoring/drafts/observation-cards.json`（観察ポイント71。本筋の地点の写真ごとに、写真に写っている物と出典の事実を結んだもの。問題IDはまだ書かない）。
 - 交通判断台帳（地点の組×トゥクトゥク・自転車）：使う 604、使わない（`not_suitable`）176、置かない（`not_applicable`）380。ツアー専用の地点は台帳に入れない。
 
