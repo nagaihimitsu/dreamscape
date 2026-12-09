@@ -1,4 +1,4 @@
-import { getCities, getCityContent, landmarks, scenes, storyState, tourismClues } from "../content";
+import { getCities, getCityContent, scenes, storyState, tourismClues } from "../content";
 import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { sceneWithoutMoment } from "../domain/scene-effects";
@@ -13,7 +13,7 @@ import { clueRecordAllowed } from "../domain/tourism";
 import { getUsableRoutes } from "../domain/transport";
 import { minimumHomeFare } from "../domain/travel-routes";
 import { clockText, debugDayRange, debugRomanceStages, debugTimeRange, type DebugRomanceStage } from "./debug-query";
-import { cityFinaleSceneId, finishMapScene, withClues } from "./scenario-builders";
+import { cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
 
 /**
  * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; 2026-11-16
@@ -88,8 +88,8 @@ export type DebugClueGroup = { cityId: string; nameJa: string; clues: DebugClue[
 
 /**
  * The clues Debug offers for a city (2026-11-18; the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
- * the city's journey that some scene gives in conversation. The save check keeps such a clue without its landmark's visit
- * (clueRecordAllowed with no landmark visited); a clue an observation finds is found by opening the observation, in Debug too.
+ * the city's journey that some scene gives in conversation. The save check keeps such a clue without a scene that opens its
+ * observation (clueRecordAllowed with no scene started); a clue an observation finds is found by opening the observation, in Debug too.
  * Grouped by the city whose scene gives it (the journey's first), in the journey's order, the tourism catalog's order within one.
  */
 export function debugClueGroups(cityId: string): DebugClueGroup[] {
@@ -121,7 +121,7 @@ export function checkDebugClues(cityId: string, ids: readonly string[]): void {
   const clue = tourismClues.find((item) => item.id === refused);
   const journey = getJourneyForCity(cityId)?.nameJa ?? getCityContent(cityId).city.nameJa;
   if (!clue) throw new Error(`手がかり「${refused}」は登録されていません（tourism/catalog.json の clues のID）。`);
-  if (!clueRecordAllowed({ visitedLandmarkIds: [] }, refused))
+  if (!clueRecordAllowed({ seenSceneIds: [], activeScene: null, observingScene: null }, refused))
     throw new Error(`手がかり「${refused}」は場面が渡す手がかりではありません。観察で見つけてください（Debugでも、その観光地の観察を開くと見つかります）。`);
   throw new Error(`手がかり「${refused}」は${journey}の場面が渡す手がかりではありません。`);
 }
@@ -224,7 +224,7 @@ export function debugStories(cityId: string): DebugStory[] {
   const { travel } = getCityContent(cityId);
   const tourOnly = new Set(travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id));
   return cityStoryScenes(cityId).filter((id) => !tourOnly.has(travel.events.find((event) => event.id === id)?.placeId ?? ""))
-    .map((id) => ({ id, nameJa: sceneWithoutMoment(id)?.title ?? landmarks.find((item) => item.sceneId === id)?.nameJa ?? id }));
+    .map((id) => ({ id, nameJa: sceneWithoutMoment(id)?.title ?? landmarkOfMapScene(id)?.nameJa ?? id }));
 }
 
 /** Throws the reason when a scene is not a 話 Debug offers to play for the city (a launch URL's `stories`). */

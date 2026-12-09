@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // イティマード・ウッダウラ廟の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_itimad_tomb
+::: observation agra_itimad_tomb
 name: Itimad-ud-Daulah's Tomb
 description: A white tomb with colored stones set into it, standing on the quiet bank across the river. In the shade of a tree is a former teacher holding a petition.
 image_asset: gt_img_agra_itimad_tomb
-scene: gt_agra_main_itimad_tomb_battle
-observation: false
 clues:
 :::
 

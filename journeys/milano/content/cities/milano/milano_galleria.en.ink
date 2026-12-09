@@ -5,37 +5,36 @@ INCLUDE modules.ink
 // 観光案内、通常戦、道中交流と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
 // 訪問の流れ：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。観察の後の場面は、終わると次の場面か観察へ戻る。
 
-::: landmark galleria_vittorio_emanuele_ii
+::: observation galleria_vittorio_emanuele_ii
 name: Galleria Vittorio Emanuele II
 description: Behind you two, a stranger keeps doing the same movement again and again.
 image_asset: galleria_milano_photo
-scene: milano_galleria_01
 clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
 :::
 
 ::: clue galleria_roof_light
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: Thin lines that divide the sky
 description: The bright surface above is glass, and the frame that divides it is iron. If you look up from the fancy wall decorations, you can see a structure that covers the walkway while letting light in.
 :::
 
 ::: clue galleria_bull_card
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: document
 title: Source: Where the bull comes from
 description: The bull on the floor is the coat of arms of Turin. You cannot see the bull's details in this photo, so it is shown on a source card. There is also a legend that spinning on the bull brings good luck, but it is not a proven fact that it works.
 :::
 
 ::: clue galleria_shopfronts
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: Chairs face the street
 description: There are shops and cafés on both sides of the walkway. You can also see chairs in front of the shops in the photo. Not only shopping, but also time spent watching the city over a drink is part of this street's scenery.
 :::
 
 ::: clue galleria_city_link
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: A path that goes on past the shops
 description: The central walkway does not end at the shop doors. The Galleria is also a covered street that connects Piazza del Duomo and Piazza della Scala. Follow the walkway you see in the photo as a route through the city.

@@ -4,58 +4,57 @@ INCLUDE modules.ink
 // 『最後の晩餐』（旧食堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦と、道中交流。
 
-::: landmark last_supper
+::: observation last_supper
 name: 最後の晩餐
 description: 旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。
 image_asset: last_supper_photo
-scene: milano_last_supper_01
 clues: last_supper_perspective last_supper_apostle_groups last_supper_light last_supper_doorway last_supper_technique_card last_supper_real_windows last_supper_matthew
 :::
 
 ::: clue last_supper_perspective
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: 天井の線をたどる
 description: 天井の奥行きの線を、中央へ延ばしてみよう。遠近法の消失点は、キリスト本人の右のこめかみ付近にある。絵の中の部屋も、その頭部へ視線を集めている。
 :::
 
 ::: clue last_supper_apostle_groups
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: 三人ずつのざわめき
 description: 左端にも三人、その隣にも三人。十二使徒は三人ずつ四組に分かれ、身振りで応じ合う。中央のキリストは両隣から離れて座る。にぎやかな周囲と、静かな中央を見比べてみよう。
 :::
 
 ::: clue last_supper_light
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: 光輪のかわりに
 description: キリストの頭の後ろに、くっきりした輪はない。あるのは中央の窓と明るい空。美術館の解説では、この自然の光が従来の光輪に代わる表現として読まれている。
 :::
 
 ::: clue last_supper_doorway
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: 食卓の下に残る切れ目
 description: 中央の下部は、絵が弧を描いて途切れている。これは十七世紀に厨房へ通じる出入口を広げた跡で、キリストの足元が失われた部分。絵の傷みが、すべて同じ理由で起きたわけではない。
 :::
 
 ::: clue last_supper_technique_card
-landmark: last_supper
+observation: last_supper
 kind: document
 title: 資料：ゆっくり描くための選択
 description: 画像だけでは判別できない制作技法の話。乾いた下地に描く方法なら、時間をかけて細部を直せる。一方、顔料は湿った漆喰に取り込まれず、傷みやすかった。劣化には室内環境も関わる。現在の保存は、空気の管理にも及んでいる。
 :::
 
 ::: clue last_supper_real_windows
-landmark: last_supper
+observation: last_supper
 kind: document
 title: 資料：絵の光は、部屋の窓から
 description: 美術館の解説によると、絵の中の光は、旧食堂の左側にある本物の窓からの光とそろえて描かれている。そのため、絵の食卓が部屋の続きに見える。写真では窓と絵の向きを確かめにくいので、資料で紹介する。
 :::
 
 ::: clue last_supper_matthew
-landmark: last_supper
+observation: last_supper
 kind: document
 title: 資料：腕と顔が、別々の相手へ
 description: 美術館の解説では、マタイは腕をキリストのほうへ伸ばしながら、顔は隣の使徒たちへ向けている。いま聞いた言葉に気づかせようとする姿だと読まれている。作者が書き残した意図ではなく、館の解釈。
@@ -197,7 +196,7 @@ wrong: 壁を移動したり、光なしで描いたりするための選択で�
 === supper_pantomime ===
 # scene
 # title: 広場の無声映画
-# at: visit last_supper
+# at: scene milano_last_supper_01
 # priority: +1
 # person: milano_ida
 # person: milano_last_supper_brother

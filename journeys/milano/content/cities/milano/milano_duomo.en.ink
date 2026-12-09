@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // ドゥオモ（ミラノ大聖堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦、道中交流（バトルの後と散歩のデートの後の「切れた三本目」）とデート。
 
-::: landmark duomo_milano
+::: observation duomo_milano
 name: Milan Cathedral (the Duomo)
 description: In the square, a man making a recording puts a small cloth over his head.
 image_asset: duomo_milano_photo
-scene: milano_duomo_01
 clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
 :::
 
 ::: clue duomo_marble_surface
-landmark: duomo_milano
+observation: duomo_milano
 kind: hotspot
 title: Stone that is not just white
 description: If you compare the stones on the front, even the bright parts have pale colors and lines. Official sources say the cathedral was built with Candoglia marble, which has pink lines. You cannot tell where the stone came from just by looking at the photo, but this is a clue that links the surface you see with the records of the quarry.
 :::
 
 ::: clue duomo_spire_figures
-landmark: duomo_milano
+observation: duomo_milano
 kind: hotspot
 title: There are people on the spires, too
 description: If you zoom in on the tips of the pointed shapes, you can see statues of people standing there. The roof is not just made pointed; each spire has a sculpture built into it. The photo alone cannot tell you when each statue was made, or whether it is the original or a copy.
 :::
 
 ::: clue duomo_marble_waterway
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: The stone traveled over water
 description: The marble was put on boats and carried from the Toce River to Lake Maggiore, then along the Ticino River and the Naviglio Grande into the city. Near the cathedral, there was also a small harbor where the stone was unloaded. The photo of the square does not show any canal, but this was the route that made such a big building possible.
 :::
 
 ::: clue duomo_original_and_copy
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: Another stone takes the same place
 description: The statue of Saint George on the Carelli Spire was replaced with a copy in the 1950s to protect the original, which was damaged in an air raid. The restored original is in the Duomo Museum. You cannot see this spire in the photo of the front, so it is treated as a source. The copy and the original have different jobs: one keeps the look outside, and the other keeps the artwork safe.
 :::
 
 ::: clue duomo_buried_baptistery
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: Source: The baptistery under the square
 description: According to the foundation that runs the cathedral, the remains of an earlier baptistery, San Giovanni alle Fonti, are under the square. It was torn down and buried to build the new cathedral. It is also the place where Ambrose baptized Augustine. It is not in the photo of the square.
 :::
 
 ::: clue duomo_donor_register
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: Source: A list that keeps names
 description: According to the foundation that runs the cathedral, people who give money can leave their names in a paper list and an online list if they wish. Names are not carved into stone or tiles.

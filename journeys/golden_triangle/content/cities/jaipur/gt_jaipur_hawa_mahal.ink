@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ハワー・マハルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-::: landmark jaipur_hawa_mahal
+::: observation jaipur_hawa_mahal
 name: ハワー・マハル
 description: 小窓が無数に並ぶ桃色の宮殿。その下の歩道で、四十年野菜を売り続ける女性がいる。
 image_asset: gt_img_jaipur_hawa_mahal
-scene: gt_jaipur_main_hawa_mahal_battle
-observation: false
 clues:
 :::
 

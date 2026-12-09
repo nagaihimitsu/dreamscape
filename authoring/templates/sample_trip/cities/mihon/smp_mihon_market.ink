@@ -8,30 +8,29 @@
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_market
+::: observation mihon_market
 name: 見本の朝市
 description: パン屋のサラが、街の人は時間を守らないと怒っている。
 image_asset: smp_img_mihon_market
-scene: smp_mihon_special_b_market
 clues: smp_obs_mihon_market_rain smp_obs_mihon_market_timer smp_obs_mihon_market_rows
 :::
 
 ::: clue smp_obs_mihon_market_rain
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: 雨の日の休み
 description: 朝市は雨の日だけ休む。
 :::
 
 ::: clue smp_obs_mihon_market_timer
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: パン屋の砂時計
 description: パン屋は焼き時間を砂時計で計り、パンを一度も焦がしたことがないと言われる。
 :::
 
 ::: clue smp_obs_mihon_market_rows
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: 店の並び
 description: 朝市の店の並びは、何代も同じ順番のまま。

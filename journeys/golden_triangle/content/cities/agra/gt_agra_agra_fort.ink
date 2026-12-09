@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // アーグラ城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_agra_fort
+::: observation agra_agra_fort
 name: アーグラ城
 description: 赤い城壁の奥に、遠くタージを望む八角形の塔。ツアーの一行から、一人だけ動かない老人がいる。
 image_asset: gt_img_agra_agra_fort
-scene: gt_agra_main_agra_fort_battle
-observation: false
 clues:
 :::
 

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // クトゥブ・ミナールの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark delhi_qutb_minar
+::: observation delhi_qutb_minar
 name: Qutb Minar
 description: At the foot of the tower reaching to the sky, in front of the iron pillar inside a fence, a father is measuring the height of the fence.
 image_asset: gt_img_delhi_qutb_minar
-scene: gt_delhi_main_qutb_minar_battle
-observation: false
 clues:
 :::
 

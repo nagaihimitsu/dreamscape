@@ -43,14 +43,12 @@ export type SceneNames = {
 
 /**
  * Where and when a moment of `# at:` happens, in words (an untitled scene's group name). A scene of the journey's scenario
- * (journey.ink: no city; docs/16 stage 4a-2) runs in any city: its `visit any`, hotel and trip name none.
+ * (journey.ink: no city; docs/16 stage 4a-2) runs in any city: its hotel and trip name none.
  */
 function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneNames): string {
-  if (cityId === undefined && "visit" in at && at.visit === "any") return t("観光地で");
   if (cityId === undefined && "hotel" in at) return t("ホテルで");
   if (cityId === undefined && "trip" in at) return t("移動中に");
   cityId ??= "";
-  if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
   if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
   if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
@@ -60,7 +58,7 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
   if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
   if ("scene" in at) return t("「{scene}」で", { scene: names.scene(at.scene) });
-  // At a landmark's observation (docs/17 stage 3a): where it is.
+  // At an observation (docs/17 stage 3a): where it is.
   if ("observe" in at) return t("{place}で", { place: names.landmark(at.observe) });
   return t("{place}で", { place: names.tour(at.tour) });
 }

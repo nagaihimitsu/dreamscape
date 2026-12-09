@@ -514,9 +514,9 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     }
   });
 
-  it("leaves an unknown newer version (v41) unchanged", () => {
+  it("leaves an unknown newer version (v43) unchanged", () => {
     const storage = new MemoryStorage();
-    const raw = JSON.stringify({ ...createGame(), schemaVersion: 41 });
+    const raw = JSON.stringify({ ...createGame(), schemaVersion: 43 });
     storage.setItem(SAVE_KEY, raw);
     expect(loadGame(storage)).toMatchObject({ status: "invalid", kind: "newer", raw });
     expect(saveGame(storage, createGame()).ok).toBe(false);

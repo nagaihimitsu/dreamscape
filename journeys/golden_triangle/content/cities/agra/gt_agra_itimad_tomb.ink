@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // イティマード・ウッダウラ廟の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_itimad_tomb
+::: observation agra_itimad_tomb
 name: イティマード・ウッダウラ廟
 description: 川向こうの静かな岸に建つ、色の石をはめ込んだ白い墓廟。木陰に、請願書を抱えた元教師がいる。
 image_asset: gt_img_agra_itimad_tomb
-scene: gt_agra_main_itimad_tomb_battle
-observation: false
 clues:
 :::
 

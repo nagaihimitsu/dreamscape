@@ -6,37 +6,36 @@
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_library
+::: observation mihon_library
 name: 見本の図書室
 description: 司書のイオが、記録にない言い伝えは信じないと言う。
 image_asset: smp_img_mihon_library
-scene: smp_mihon_special_c_library
 clues: smp_obs_mihon_library_diary smp_obs_mihon_library_letters smp_obs_mihon_library_weather smp_obs_mihon_library_hours
 :::
 
 ::: clue smp_obs_mihon_library_diary
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 町の日誌
 description: 日誌には鐘の修理が何度も書かれているが、時計を直した記録はない。
 :::
 
 ::: clue smp_obs_mihon_library_letters
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 三時の招待状
 description: 『三時に広場で』と書いた古い招待状が、何通も残っている。
 :::
 
 ::: clue smp_obs_mihon_library_weather
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 天気の記録
 description: 時計が止まった年は、雨の多い年だった。
 :::
 
 ::: clue smp_obs_mihon_library_hours
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 閉館の合図
 description: 図書室は今も、司書が手を三度たたいて閉館を知らせる。
@@ -196,7 +195,7 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 // - 相手の紹介と結果の画面はない。場面は最後の行で終わる。
 === smp_mihon_library_records ===
 # scene
-# at: visit mihon_library
+# at: scene smp_mihon_special_c_library
 # priority: +1
 # person: smp_mihon_toma
 # speaker: narrator

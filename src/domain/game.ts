@@ -122,7 +122,6 @@ export function createGame(
     confessionStatus: initial?.confessionStatus ?? "none",
     endingReached: false,
     discoveredClueIds: [],
-    visitedLandmarkIds: [],
     completedCityIds: [],
   };
 }

@@ -2,7 +2,7 @@
  * Which authored city Debug's 仮の場面 (and the unit tests' fictional cities)
  * copy. Development and tests only; pure over the content passed in.
  *
- * A city qualifies when it has every required role: a landmark whose quiz scene (the landmark's `scene:`, without a reasoning
+ * A city qualifies when it has every required role: a landmark whose quiz scene (landmarkMapScene, without a reasoning
  * quiz) is a map event of the city (docs/17 stage 3c-1: the map event has the scene's ID), the place hosting that map event plus
  * a walk route, and its last map scene and its epilogue (lastMapScene: the scene that clears the city; the copies' last scene
  * opens it by its `# then:`).
@@ -100,6 +100,18 @@ export const doneScenesIn = (condition: Condition | undefined): string[] =>
   !condition ? [] : "all" in condition ? condition.all.flatMap(doneScenesIn) : "sceneDone" in condition ? [condition.sceneDone] : [];
 
 /**
+ * A landmark's scene (Debug and tests only; docs/17 stage 3c-2: no landmark names it): of the scenes the map starts (no `# at:`) at
+ * the landmark's place, the one that opens its observation (`# observe:`), else the first in the map's order.
+ */
+export function landmarkMapScene(scenes: readonly SceneEntry[], travel: Pick<CityContent["travel"], "places" | "events">, cityId: string,
+  landmarkId: string): SceneEntry | undefined {
+  const places = new Set(travel.places.filter((place) => place.landmarkIds?.includes(landmarkId)).map((place) => place.id));
+  const mapScenes = travel.events.filter((event) => places.has(event.placeId)).flatMap((event) =>
+    scenes.find((item) => item.id === event.id && item.kind === "scene" && item.cityId === cityId && !item.at.length) ?? []);
+  return mapScenes.find((item) => item.observe === landmarkId) ?? mapScenes[0];
+}
+
+/**
  * A city's last map scene (Debug and tests only; docs/17 stage 3c-1: the game tells no city finale apart) and its epilogue (its
  * scene with `# on_done: clear`): the scene the map starts (a scene without `# at:`, a map event of its ID) after which the epilogue
  * opens — the one whose `# then:` (head or choice) opens it, or that a scene opening it runs at (`# at: scene <it>`) or needs done
@@ -122,14 +134,13 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
   const city = content.cityContents[cityId];
   if (!city || city.city.productionStatus !== "complete") return undefined;
   const { travel } = city;
-  // A landmark's quiz scene: a map scene (no `# at:`) of the city.
-  const sceneOf = (landmark: LandmarkDefinition | undefined) => landmark?.sceneId === undefined ? undefined
-    : content.scenes.find((item) => item.id === landmark.sceneId && item.cityId === cityId && item.at.length === 0);
+  // A landmark's quiz scene: a map scene (no `# at:`) of the city at its place (landmarkMapScene).
+  const sceneOf = (landmark: LandmarkDefinition | undefined) => landmark && landmarkMapScene(content.scenes, travel, cityId, landmark.id);
   const walkRoute = travel.routes.find((item) => item.mode === "walk" && item.fromPlaceId !== item.toPlaceId) ??
     travel.routes.find((item) => item.mode === "walk");
   // The first landmark's quiz scene without a reasoning quiz in the order of the city's map events (the map event has the scene's ID).
   const normal = travel.events.flatMap((event) => {
-    const landmark = content.landmarks.find((item) => item.sceneId === event.id && item.cityId === cityId);
+    const landmark = content.landmarks.find((item) => item.cityId === cityId && sceneOf(item)?.id === event.id);
     const scene = sceneOf(landmark);
     const place = scene && !scene.reasoning ? travel.places.find((item) => item.id === event.placeId) : undefined;
     // A tour-only place (tour stage 2a) is reached only on a tour: the copies need a place the map reaches.

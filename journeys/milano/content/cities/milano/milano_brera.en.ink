@@ -4,72 +4,71 @@ INCLUDE modules.ink
 // ブレラ絵画館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦C、道中交流とデート。
 
-::: landmark brera_case
+::: observation brera_case
 name: Pinacoteca di Brera
 description: At Brera, a costume person and a director are holding the two ends of the same cloth.
 image_asset: brera_courtyard_case_photo
-scene: milano_brera_c01
 clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
 :::
 
 ::: clue brera_original_altar
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Record 1: The Camerino altar
 description: Crivelli's Camerino Altarpiece was first placed on the main altar of the church of San Domenico in Camerino. This painting is not in the photo of the Brera Palace courtyard.
 :::
 
 ::: clue brera_collection_transfer
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Record 2: The boxes that came to Milan
 description: The official guide to the work says the Camerino altarpiece arrived at Brera in 1811. Under Napoleon's government, officials wanted a collection where students could study paintings from many places, and they took works from churches and other places in the Marche.
 :::
 
 ::: clue brera_distributed_panels
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Panels that stayed in different places
 description: The guide to the work explains that the three main panels stayed at Brera, and the three upper pieces changed hands and ended up split between Frankfurt and Bern. You cannot check the details of the panels in the courtyard photo.
 :::
 
 ::: clue brera_collection_origins
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Another collection: How the Pinacoteca began
 description: The Pinacoteca di Brera was officially founded in 1809. Even before that, there was a collection so that the school's students could study artworks. This general history alone does not tell you where each work was first kept.
 :::
 
 ::: clue brera_mantegna_purchase
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Another work: A painting from Rome
 description: The official guide says Bossi found Mantegna's The Dead Christ at an art dealer in Rome, and it came to Brera in 1824. It is a different work from the Camerino altarpiece.
 :::
 
 ::: clue brera_colours
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Inside the painting: the clothes
 description: The museum explains that the colors of the clothes, such as red and green, or blue and white, hint at the flags of Italy and France.
 :::
 
 ::: clue brera_show
-landmark: brera_case
+observation: brera_case
 kind: document
 title: Outside the painting: the first viewers
 description: In 1859, The Kiss was first shown at a Brera exhibition that celebrated the progress of the movement to unite Italy.
 :::
 
 ::: clue brera_view
-landmark: brera_case
+observation: brera_case
 kind: document
 title: A view from another work
 description: In Mantegna's The Dead Christ, the shortened view of the body pulls viewers into the scene.
 :::
 
 ::: clue brera_legacy
-landmark: brera_case
+observation: brera_case
 kind: document
 title: How it joined the collection
 description: The Kiss became part of the Pinacoteca's collection in 1886, left in the will of the person who ordered it. This is a different event from when it was first shown.

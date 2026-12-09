@@ -286,19 +286,18 @@ function entryKeys(table: FieldTable, prefix = ""): string[] {
 
 /**
  * The clues the files `own` accepts provide in the merged tourism catalog: how many are observation-only (no quiz question depends
- * on them, docs/07; not a clue a scene gives, `heard`, nor one of a landmark without an observation, such as a reasoning quiz's case
- * evidence; 2026-11-18) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
+ * on them, docs/07; not a clue a scene gives, `heard`, nor one of an observation no scene opens (`opened`: the scenes' `# observe:`),
+ * such as a reasoning quiz's case evidence; 2026-11-18) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
  */
-function clueCounts(sources: ContentSources, own: (file: string) => boolean, heard: ReadonlySet<string>): { observationOnly: number; conversation: number } {
+function clueCounts(sources: ContentSources, own: (file: string) => boolean, heard: ReadonlySet<string>, opened: ReadonlySet<string>):
+  { observationOnly: number; conversation: number } {
   const catalog = sources.catalogs["tourism/catalog.json"];
   const files = catalog?.provenance.items.clues ?? [];
   const value = isObject(catalog?.value) ? catalog.value : undefined;
   const clues = (Array.isArray(value?.clues) ? value.clues : []).filter((clue, index) => own(files[index] ?? "") && isObject(clue)) as Record<string, unknown>[];
-  const closed = new Set((Array.isArray(value?.landmarks) ? value.landmarks : [])
-    .filter((landmark) => isObject(landmark) && landmark.observation === false).map((landmark) => (landmark as Record<string, unknown>).id));
   return {
     observationOnly: clues.filter((clue) => Array.isArray(clue.relatedQuestionIds) && isObservationOnlyClue({ relatedQuestionIds: clue.relatedQuestionIds }) &&
-      !heard.has(String(clue.id)) && !closed.has(clue.landmarkId)).length,
+      !heard.has(String(clue.id)) && opened.has(String(clue.landmarkId))).length,
     conversation: clues.filter((clue) => heard.has(String(clue.id))).length,
   };
 }
@@ -306,9 +305,9 @@ function clueCounts(sources: ContentSources, own: (file: string) => boolean, hea
 /**
  * What each journey folder provides, in manifest order (zero counts are left
  * out for catalogs). After its clues comes how many of them are observation-only, then how many a scene gives (`heard`: the
- * scenes' `# clue:` and `# on_done: clue`).
+ * scenes' `# clue:` and `# on_done: clue`; `opened`: the observations a scene opens, `# observe:`).
  */
-export function journeyContents(sources: ContentSources, heard: ReadonlySet<string> = new Set()): JourneyContents[] {
+export function journeyContents(sources: ContentSources, heard: ReadonlySet<string> = new Set(), opened: ReadonlySet<string> = new Set()): JourneyContents[] {
   return sources.manifests.map((manifest): JourneyContents => {
     const own = (file: string) => file.startsWith(manifest.directory + path.sep);
     const counts: [string, number][] = [
@@ -325,7 +324,7 @@ export function journeyContents(sources: ContentSources, heard: ReadonlySet<stri
         const count = files.filter(own).length;
         if (count) counts.push([entryLabel(rule.kind, key), count]);
         if (rule.kind !== "tourism/catalog.json" || key !== "clues") continue;
-        const clues = clueCounts(sources, own, heard);
+        const clues = clueCounts(sources, own, heard, opened);
         if (clues.observationOnly) counts.push(["observation-only clues", clues.observationOnly]);
         if (clues.conversation) counts.push(["conversation clues", clues.conversation]);
       }

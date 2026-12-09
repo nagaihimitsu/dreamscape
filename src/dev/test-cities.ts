@@ -80,11 +80,11 @@ export function installTestCity(options: {
       correctClueIds: copied.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!) };
     sceneTable.push({ ...copied, id: sceneId, cityId, ...(then ? { then } : {}), ...(when ? { when } : {}), ...(reasoning ? { reasoning } : {}) });
   };
-  /** A landmark with its quiz scene (its guide and observation are in it: docs/17 stage 3b; the copy observes this landmark) and
-   * its own copies of its clues. */
+  /** A landmark with its quiz scene (its guide and observation are in it: docs/17 stage 3b; the copy observes this landmark, so its
+   * map event is the landmark's: fixture-template.ts landmarkMapScene) and its own copies of its clues. */
   const copyLandmark = (source: LandmarkDefinition, landmarkId: string, scene: SceneEntry, sceneId: string) => {
     const clueIds = new Map<string, string>();
-    const landmark = { ...clone(source), id: landmarkId, cityId, sceneId,
+    const landmark = { ...clone(source), id: landmarkId, cityId,
       clueIds: source.clueIds.map((clueId) => {
         const clue = clone(tourismClues.find((item) => item.id === clueId && item.landmarkId === source.id)!);
         const copyId = `${prefix}_${clueId}`;

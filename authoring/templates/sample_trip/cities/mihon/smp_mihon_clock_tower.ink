@@ -69,23 +69,22 @@ description: 旅人に『時間にいいかげんな街』と言われるのが�
     この街の子だね。言い方が、もう三時
     -> END
 
-::: landmark mihon_clock_tower
+::: observation mihon_clock_tower
 name: 見本の時計塔
 description: 針が三時で止まったままの、見本用の架空の時計塔。
 image_asset: smp_img_mihon_clock_tower
-scene: smp_mihon_main_clock_tower_battle
 clues: smp_obs_mihon_clock_tower_hands smp_obs_mihon_clock_tower_gear
 :::
 
 ::: clue smp_obs_mihon_clock_tower_hands
-landmark: mihon_clock_tower
+observation: mihon_clock_tower
 kind: hotspot
 title: 三時で止まった針
 description: 文字盤の針は三時を指したまま動かない。
 :::
 
 ::: clue smp_obs_mihon_clock_tower_gear
-landmark: mihon_clock_tower
+observation: mihon_clock_tower
 kind: hotspot
 image_asset: smp_img_mihon_clock_tower_face
 title: 歯の欠けた歯車
@@ -429,7 +428,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 === smp_mihon_bookmark_gift ===
 # scene
 # title: しおりを渡す
-# at: visit mihon_clock_tower
+# at: scene smp_mihon_main_clock_tower_battle
 # priority: +1
 # when: item smp_mihon_three_bookmark held
 # sources: none
@@ -463,7 +462,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 // 鐘の銘の行の # size: large（その行の字が大きく出る）。
 === smp_mihon_clock_bell ===
 # scene
-# at: visit mihon_clock_tower
+# at: scene smp_mihon_main_clock_tower_battle
 # priority: +2
 # person: smp_mihon_toma
 # sources: none
@@ -788,7 +787,7 @@ effect_count: 2
 # scene
 # at: hotel mihon_hotel
 # priority: +1
-# when: not visited mihon_clock_tower
+# when: not started smp_mihon_main_clock_tower_battle
 # sources: none
 # background: smp_bg_mihon_hotel
 # speaker: heroine

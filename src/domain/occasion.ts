@@ -1,45 +1,44 @@
 import { t } from "../i18n";
-import { dates, getCityContent, getCityShop, getTour, landmarks } from "../content";
+import { dates, getCityContent, getCityShop, getTour } from "../content";
 import { decidesConfession } from "../content/schemas";
 import { secureRomanceRoll } from "../random/romance-source";
 import { deliverSns } from "./sns";
-import { beginMomentScene, momentSceneAvailability, sceneSchedule, visitedLandmarkOfEvent } from "./scene";
+import { beginMomentScene, momentSceneAvailability } from "./scene";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
 import { eventCity, eventPlace, momentHasScenes, momentSchedule, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
-import { DAY_START, getGameWeekday, moveToPlace, planTravelEvent } from "./travel";
+import { DAY_START, moveToPlace } from "./travel";
 import { isSceneOpen, type GameState } from "./game-state-schema";
 import { leftCityIds } from "./round-trip";
 import type { Occasion, OccasionPart, OccasionThen, OccasionTour, OccasionTrip } from "./occasion-state";
-import { mainPartPayments, mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
+import { mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
 import { sceneById, sceneWithoutMoment } from "./scene-effects";
 import { cheapestOnTimeFare, compareRouteCost } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
-import { getTravelEventDefinition, getTravelHomeRoutes, isCompletedTravelEvent, isTravelEventVisible, reasonJa } from "./travel-game";
+import { getTravelHomeRoutes, reasonJa } from "./travel-game";
 import { type AfterPart, type SceneEntry, type SceneThen } from "../content/scene-schemas";
 import { WALK_MODE_ID } from "../content/transport";
 import { sceneRunsIn } from "../content/journeys";
 import { registerOccasionHooks } from "./occasion-hooks";
 
 /**
- * The moments of the unified event design (stage 3b, 4.1–4.3): every visit, scene and date
- * the map opens runs through one record (state.occasion) and one step function. Opening decides
- * the main group once (a visit: its landmark's scene, with its guide and observation in it, docs/17
- * stage 3b; the visit is recorded right away); advancing starts the next thing in the order — the
- * inserted scenes before the main group (negative priorities), each main part with its `after <part>`
- * scenes, the positive priorities — and closes the occasion (the time window settles) when nothing
- * is left. A scene's `# then:` ends the occasion right after the scene: the move (or the next scene)
- * opens next.
+ * The moments of the unified event design (stage 3b, 4.1–4.3): every scene and date the map opens
+ * runs through one record (state.occasion) and one step function. Opening decides the main group once
+ * (a scene: the scene of the map event's ID, docs/17 stages 2b, 3c-1; the landmarks' visits went in
+ * stage 3c-2); advancing starts the next thing in the order — the inserted scenes before the main group
+ * (negative priorities), each main part with its `after <part>` scenes, the positive priorities — and
+ * closes the occasion (the time window settles) when nothing is left. A scene's `# then:` ends the
+ * occasion right after the scene: the move (or the next scene) opens next.
  *
  * Stage 4 adds the other moments of 2.3, each opened only when a scene runs there (otherwise the
- * game goes on as before): the scenes around a date's and a map scene's main part (`after date`,
- * `after battle`; `place <place>` matches them too), a trip's scenes at the place it leaves (the
+ * game goes on as before): the scenes around a date's and a map scene's main part (`after date`;
+ * `place <place>` matches them too, and a `# then: move` there), a trip's scenes at the place it leaves (the
  * "move" part applies the move afterwards) and the ticket counter's before the entry, the hotel's
  * before and after the night (the "sleep" part; the party is at the hotel at its arrival time first,
  * decision 44), the city's departure (then the next city's arrival) and an arrival
  * (its scenes before the city-name logo, the logo, then its scenes after it in number order: docs/17 1-3).
  * Tour stages 2b and 3 add a running tour's steps: a leg's own moment (its scenes before the move in number order — its
- * narration, the in-car talk —, its move, its scenes after it), and an event step's scenes around its visit.
+ * narration, the in-car talk —, its move, its scenes after it), and an event step's scenes around the scene it opens.
  * Pure: the random source is passed in.
  */
 
@@ -50,35 +49,24 @@ const sceneRunning = (state: Readonly<GameState>) =>
 const withOccasion = (state: GameState, occasion: Occasion | null): GameState => ({ ...state, occasion });
 
 /**
- * What a map event opens: the visit of the landmark whose scene it starts (the map event has the scene's ID; docs/17 stages 2c-2,
- * 3c-1), a scene, or the date it is.
+ * What a map event opens: the scene of its ID (a scene without `# at:`; docs/17 stages 2b, 3c-1), with its `# at: scene` scenes
+ * around it, or the date it is. A running tour's event step opens its scene with that step (tour stage 3: the step's scenes run
+ * around it).
  */
 function occasionOf(state: Readonly<GameState>, eventId: string): Occasion | undefined {
   const base = { eventId, ran: [], at: null, started: [] };
-  const landmarkId = visitedLandmarkOfEvent(eventId);
-  if (landmarkId) return visitOccasion(state, landmarkId, eventId);
-  // A scene without # at: (docs/17 stage 2b): the map event of its ID opens it, with its # at: scene scenes around it.
-  if (sceneWithoutMoment(eventId)) return { ...base, kind: "scene", cityId: state.currentCityId, sceneId: eventId, landmarkId: null, parts: ["scene"] };
+  if (sceneWithoutMoment(eventId)) {
+    const tour = runningTourStep(state, eventId);
+    return { ...base, kind: "scene", cityId: state.currentCityId, sceneId: eventId, parts: ["scene"], ...(tour ? { tour } : {}) };
+  }
   const date = dates.find((item) => item.id === eventId);
   // A confession or her answer may begin the relationship: 「交際開始」 follows it when it does (3.9 (c)).
-  return date ? { ...base, kind: "date", landmarkId: null, parts: decidesConfession(date) ? ["date", "ending"] : ["date"] } : undefined;
-}
-
-/**
- * A landmark's visit: its scene when a map event opened it (its guide and observation are in it; docs/17 stage 3b), else nothing
- * (a then: move's visit). A running tour's event step opens it with that step (tour stage 3: the step's scenes run around the visit).
- */
-function visitOccasion(state: Readonly<GameState>, landmarkId: string, eventId: string | null): Occasion | undefined {
-  const landmark = landmarks.find((item) => item.id === landmarkId);
-  if (!landmark) return undefined;
-  const parts: OccasionPart[] = eventId !== null && landmark.sceneId ? ["scene"] : [];
-  const tour = eventId === null ? undefined : runningTourStep(state, eventId);
-  return { kind: "visit", eventId, landmarkId, parts, ran: [], at: null, started: [], ...(tour ? { tour } : {}) };
+  return date ? { ...base, kind: "date", parts: decidesConfession(date) ? ["date", "ending"] : ["date"] } : undefined;
 }
 
 /**
  * The running tour's step as an occasion names it (tour stages 2b, 3): its leg (no `eventId`), or the event step that opens the
- * visit of `eventId`; undefined when the tour is not at such a step.
+ * scene of `eventId`; undefined when the tour is not at such a step.
  */
 function runningTourStep(state: Readonly<GameState>, eventId?: string): OccasionTour | undefined {
   const record = state.tour;
@@ -87,10 +75,6 @@ function runningTourStep(state: Readonly<GameState>, eventId?: string): Occasion
   const fits = eventId === undefined ? step.kind === "leg" : step.kind === "event" && step.eventId === eventId;
   return fits ? { id: record.tourId, step: step.id } : undefined;
 }
-
-/** Record the visit (3.9 (b)): the landmark was visited once its visit opens with its main part. */
-const recordVisit = (state: GameState, landmarkId: string | null): GameState => !landmarkId || state.visitedLandmarkIds.includes(landmarkId)
-  ? state : { ...state, visitedLandmarkIds: [...state.visitedLandmarkIds, landmarkId] };
 
 /**
  * The trip and ticket steps before a map event's moment (stage 4): the trip's scenes run at the place it
@@ -119,9 +103,7 @@ export function openEventOccasion(state: GameState, eventId: string, nextRoll: (
   if (sceneRunning(state) || state.occasion) return state;
   const own = occasionOf(state, eventId);
   if (!own) return state;
-  const occasion = withPrefix(own, prefix);
-  // The visit is recorded as it opens (3.9 (b)), or on arriving when the trip's move waits.
-  const opened = advanceOccasion(prefix.trip ? withOccasion(state, occasion) : recordVisit(withOccasion(state, occasion), occasion.landmarkId), nextRoll);
+  const opened = advanceOccasion(withOccasion(state, withPrefix(own, prefix)), nextRoll);
   // Nothing of the occasion started (its main part refused): no departure.
   return opened.occasion?.ran.some((part) => part !== "move" && part !== "ticket") || opened.occasion?.started.length || sceneRunning(opened) ? opened : state;
 }
@@ -145,22 +127,22 @@ function sequence(occasion: Occasion): Step[] {
     ...prefix,
     ...schedule.before.map((scene) => ({ scene })),
     ...occasion.parts.filter((part) => part !== "move" && part !== "ticket").flatMap((part): Step[] => [{ part },
-      ...(schedule.afterPart[part as AfterPart | "scene"] ?? []).map((scene) => ({ scene, after: part }))]),
+      ...(schedule.afterPart[part as AfterPart] ?? []).map((scene) => ({ scene, after: part }))]),
     ...schedule.after.map((scene) => ({ scene })),
   ];
 }
 
 /** The city of an occasion (its moments' scenes are of that city). */
 function occasionCity(occasion: Occasion): string | undefined {
-  return occasion.cityId ?? landmarks.find((item) => item.id === occasion.landmarkId)?.cityId ?? eventCity(occasion.eventId);
+  return occasion.cityId ?? eventCity(occasion.eventId);
 }
 
-/** The moment of an occasion other than a visit (stage 4), for its scenes. */
+/** The moment of an occasion (stage 4), for its scenes. */
 export function occasionMoment(occasion: Occasion): Moment | undefined {
   const city = occasionCity(occasion);
   if (!city) return undefined;
   switch (occasion.kind) {
-    case "visit": return undefined;
+    case "place": return occasion.place ? { kind: "place", cityId: city, placeId: occasion.place } : undefined;
     case "date": return occasion.eventId ? { kind: "date", dateId: occasion.eventId, placeId: eventPlace(city, occasion.eventId) } : undefined;
     case "hotel": return { kind: "hotel", cityId: city, placeId: getCityContent(city).travelSettings.hotelPlaceId };
     case "depart": case "arrive": return { kind: occasion.kind, cityId: city };
@@ -170,23 +152,22 @@ export function occasionMoment(occasion: Occasion): Moment | undefined {
   }
 }
 
-/** The scenes of the occasion's own moment: a visit's (encounter.ts places today's catalogs too), or a stage-4 moment's. */
+/**
+ * The scenes of the occasion's own moment; a tour's event step (tour stage 3) runs its own around them (before their negative ones,
+ * after their positive ones).
+ */
 function ownSchedule(occasion: Occasion): MomentSchedule {
-  if (occasion.kind === "visit") {
-    if (!occasion.landmarkId) return { before: [], after: [], afterPart: {} };
-    const visit = sceneSchedule(occasion.landmarkId);
-    // A tour's event step (tour stage 3): its own scenes run around the visit's (before its negative ones, after its positive ones).
-    const tour = occasion.tour ? momentSchedule(tourMoment(occasion.tour)) : { before: [], after: [] };
-    return { before: [...tour.before, ...visit.before], after: [...visit.after, ...tour.after], afterPart: visit.afterPart };
-  }
   const moment = occasionMoment(occasion);
-  return moment ? momentSchedule(moment) : { before: [], after: [], afterPart: {} };
+  const own: MomentSchedule = moment ? momentSchedule(moment) : { before: [], after: [], afterPart: {} };
+  if (!occasion.tour || occasion.kind === "tour") return own;
+  const tour = momentSchedule(tourMoment(occasion.tour));
+  return { before: [...tour.before, ...own.before], after: [...own.after, ...tour.after], afterPart: own.afterPart };
 }
 const keyOf = (step: Step) => ("scene" in step ? step.scene : `main:${step.part}`);
 function nextIndex(steps: readonly Step[], at: string | null, ran: readonly OccasionPart[]): number {
   if (at === null) return 0;
   const key = at;
-  // A scene listed at two moments of the occasion (a trip's and the visit's): it ran at its first slot after the furthest main part that ran.
+  // A scene listed at two moments of the occasion (a trip's and the map event's): it ran at its first slot after the furthest main part that ran.
   const furthest = steps.reduce((last, step, index) => ("part" in step && ran.includes(step.part) ? index : last), -1);
   const slot = steps.findIndex((step, index) => keyOf(step) === key && ("part" in step || index > furthest));
   const index = slot < 0 ? steps.findIndex((step) => keyOf(step) === key) : slot;
@@ -206,12 +187,10 @@ export const momentStepEligible = (state: GameState, sceneId: string): boolean =
 /** Start a main part; undefined when it does not start (the next step is tried). */
 function startPart(state: GameState, part: OccasionPart, nextRoll: () => number): GameState | undefined {
   const occasion = state.occasion!;
-  const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   let started: GameState | undefined;
   if (part === "date" && occasion.eventId) started = startDate(state, occasion.eventId, nextRoll, true);
-  // A scene without # at: (docs/17 stage 2b), or a visit's landmark scene (stage 2c-2): its head # then: is decided as it starts
-  // (beginMomentScene).
-  else if (part === "scene" && (occasion.sceneId ?? landmark?.sceneId)) return beginMomentScene(state, (occasion.sceneId ?? landmark?.sceneId)!);
+  // A scene without # at: (docs/17 stage 2b): its head # then: is decided as it starts (beginMomentScene).
+  else if (part === "scene" && occasion.sceneId) return beginMomentScene(state, occasion.sceneId);
   else if (part === "ending") {
     // 「交際開始」 (3.9 (c)): only when the confession of this date succeeded.
     return state.confessionStatus === "accepted" ? { ...state, occasion: { ...occasion, romanceEnding: true } } : undefined;
@@ -270,18 +249,16 @@ function stepOccasion(state: GameState, nextRoll: () => number): GameState {
   return closeOccasion(state);
 }
 
-/** The trip's move (stage 4): the place, the arrival time and a ride (a rest's walk home counts none, as before); the visit is recorded on arriving. */
+/** The trip's move (stage 4): the place, the arrival time and a ride (a rest's walk home counts none, as before). */
 function applyTrip(state: GameState): GameState {
   const occasion = state.occasion!;
   const trip = occasion.trip;
   if (!trip) return state;
   const moved = trip.to !== trip.from;
   const ride = moved && trip.modeId !== WALK_MODE_ID && occasion.kind !== "hotel";
-  const next: GameState = { ...state, travel: { ...state.travel, ...moveToPlace(state.travel, trip.to), minute: trip.arrivalMinute,
+  return { ...state, travel: { ...state.travel, ...moveToPlace(state.travel, trip.to), minute: trip.arrivalMinute,
     rideCounts: ride ? { ...state.travel.rideCounts, [trip.modeId]: (state.travel.rideCounts[trip.modeId] ?? 0) + 1 } : state.travel.rideCounts },
     occasion: { ...occasion, ...(moved ? { moved: trip.modeId } : {}) } };
-  // (A visit without its main part, a then: move's empty visit, is not recorded: no main part ran there, 3.9 (b).)
-  return recordVisit(next, occasion.kind === "visit" && occasion.eventId !== null ? occasion.landmarkId : null);
 }
 
 /** A tour leg's move (tour stage 2b): the party at the leg's place, its minutes passed; no fare and no ride, as a leg without scenes moves (tour.ts). */
@@ -320,17 +297,6 @@ export function closeRomanceEnding(state: GameState, expectedRevision: number, n
 /** Why a then: cannot be paid (the choice greys out, the inserted scene does not show, a main head does not move). */
 export type ThenPlan = { ok: true; plan: OccasionThen; cost: number } | { ok: "still" } | { ok: false; reason: string };
 
-/** A map event at a place whose main part shows there now (its visit opens with it), if any. */
-function mainEventAt(state: Readonly<GameState>, placeId: string) {
-  return getCityContent(state.currentCityId).travel.events.find((event) => event.placeId === placeId && visitedLandmarkOfEvent(event.id) &&
-    event.contentStatus !== "pending_content" && isTravelEventVisible(state as GameState, event) && !isCompletedTravelEvent(state as GameState, event.id));
-}
-/** The landmark visited at a place (a then: move's visit), if any. */
-function landmarkAt(state: Readonly<GameState>, placeId: string): string | undefined {
-  return getCityContent(state.currentCityId).travel.events.filter((event) => event.placeId === placeId)
-    .map((event) => visitedLandmarkOfEvent(event.id)).find((id) => !!id);
-}
-
 /**
  * The fare home a then: <scene> keeps back (2.3, 4.1; the then: epilogue's before docs/17 stage 2c-3b): a trip whose move has not
  * run is dropped, so the party stays where it is; the cheapest way home from there that arrives in time, at the minute the occasion
@@ -345,35 +311,23 @@ function stayReturnFare(state: Readonly<GameState>): number | "none" | "late" {
 }
 
 /**
- * The time of a `# then: move` (4.2: the same commitment as a map departure): it leaves as this occasion settles. A main part there
- * opens when it passes the map's check (planTravelEvent: arrival before the day's end, the place's and the event's windows, closed
- * weekdays, the way home within the day; the event's time as the map reads it, a retry's included); when it cannot open now, the
- * visit opens without it (`dropped`: an empty visit, decision 20; the then: still moves, 2.3). Either way the party must find a
- * way home in time from there: the fare kept back is the cheapest one, as the save checks it.
+ * The time of a `# then: move` (4.2: the same commitment as a map departure): it leaves as this occasion settles, and opens the
+ * place's moment there (no main part; docs/17 stage 3c-2). The party must find a way home in time from there: the fare kept back is
+ * the cheapest one that arrives in time, as the save checks it.
  */
-function moveTiming(state: Readonly<GameState>, to: string, route: { mode: string; cost: number; minutes: number }, eventId: string | null):
-  { arrival: number; end?: number; fare: number; dropped?: true } | { reason: string } {
+function moveTiming(state: Readonly<GameState>, to: string, route: { minutes: number }): { arrival: number; fare: number } | { reason: string } {
   const start = state.travel.activeEvent?.endMinute ?? state.travel.minute;
   const arrival = start + route.minutes;
   const homes = getTravelHomeRoutes(state as GameState, to).sort(compareRouteCost);
   if (!homes.length) return { reason: t("移動・入場や帰りのための旅行予算が足りません。") };
-  const event = eventId === null ? undefined : getTravelEventDefinition(state as GameState, eventId);
-  const place = getCityContent(state.currentCityId).travel.places.find((item) => item.id === to);
-  if (event && place) {
-    // (Money is checked by planThen; only the time and the windows are read here.)
-    const snapshot = { ...state.travel, minute: start, weekday: getGameWeekday(state.travel.calendar), travelBudget: Number.MAX_SAFE_INTEGER };
-    const outbound = { fromPlaceId: state.travel.currentPlaceId, toPlaceId: to, mode: route.mode, cost: route.cost, minutes: route.minutes };
-    const fit = homes.map((home) => planTravelEvent(snapshot, event, outbound, home, place)).find((plan) => plan.ok);
-    if (fit?.ok) return { arrival, end: fit.endMinute, fare: cheapestOnTimeFare(homes, fit.endMinute) ?? homes[0].cost };
-  }
   const fare = arrival > 24 * 60 + 9 * 60 ? undefined : cheapestOnTimeFare(homes, arrival);
-  return fare === undefined ? { reason: reasonJa.time } : { arrival, fare, ...(event ? { dropped: true as const } : {}) };
+  return fare === undefined ? { reason: reasonJa.time } : { arrival, fare };
 }
 
 /**
  * What a decided `# then:` keeps back until it runs (2.3, 4.4): the fare home from where it leaves the party (as runThen keeps it
- * back), and what it pays there: the main parts of the visit a then: move opens (its fare and admission were paid as it was
- * decided), or what the next scene pays. The scene's later choices spend only what is left (reservations.ts).
+ * back; a then: move's fare was paid as it was decided), and what the next scene pays. The scene's later choices spend only what is
+ * left (reservations.ts).
  */
 export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
   const then = state.occasion?.then;
@@ -383,18 +337,16 @@ export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
     const fare = stayReturnFare(state);
     return { money: (typeof fare === "number" ? fare : state.travel.returnReserve) + Math.max(0, -(sceneById(then.scene)?.done.money ?? 0)) };
   }
-  const timing = moveTiming(state, then.move, { mode: then.modeId, cost: 0, minutes: then.minutes }, then.eventId);
-  const payments = then.eventId ? mainPartPayments(state, then.eventId) : { money: 0 };
-  return { money: ("fare" in timing ? timing.fare : state.travel.returnReserve) + payments.money };
+  const timing = moveTiming(state, then.move, { minutes: then.minutes });
+  return { money: "fare" in timing ? timing.fare : state.travel.returnReserve };
 }
 
 /**
- * The plan of a then: now: the move's fare and the main part's admission and payments there, checked against what is usable
- * after this occasion. `spend`: the money its scene still pays before the then: runs (an inserted scene's `# on_done:`;
+ * The plan of a then: now: the move's fare, checked against what is usable after this occasion. `spend`: the money its scene still pays before the then: runs (an inserted scene's `# on_done:`;
  * a choice's own tags are applied to `state` first); the main part running now adds its first payment (4.1 step 1).
  */
 export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: string, spend: Payment = { money: 0 }): ThenPlan {
-  // A running tour (tour stage 2a) goes on from its visit: no then: leaves it. A booked tour starts the morning after its night:
+  // A running tour (tour stage 2a) goes on from its step: no then: leaves it. A booked tour starts the morning after its night:
   // a then: of the hotel's scenes after waking does not run, so the start is never skipped (A20).
   const tour = state.tour;
   if (tour?.status === "running") return { ok: false, reason: "scene" in then ? t("ツアーの途中では、ほかの場面へ続けられません。") : t("ツアーの途中では移動できません。") };
@@ -422,16 +374,12 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
     (!then.by || route.mode === then.by)).sort((left, right) => (left.mode === WALK_MODE_ID ? -1 : 0) - (right.mode === WALK_MODE_ID ? -1 : 0) || left.cost - right.cost);
   const route = from === then.move ? { mode: then.by ?? WALK_MODE_ID, cost: 0, minutes: 0 } : routes[0];
   if (!route) return { ok: false, reason: t("この移動経路はまだ利用できません。") };
-  const timing = moveTiming(state, then.move, route, mainEventAt(state, then.move)?.id ?? null);
+  const timing = moveTiming(state, then.move, route);
   if ("reason" in timing) return { ok: false, reason: timing.reason };
-  // A main part there that cannot open now (its time, windows or closed day) is not opened: the visit opens without it.
-  const event = "dropped" in timing ? undefined : mainEventAt(state, then.move);
-  const admission = event?.admissionCost ?? 0;
-  const payments = event ? mainPartPayments(state, event.id) : { money: 0 };
-  const cost = route.cost + admission;
-  if (state.travelBudget - paying - cost < Math.max(state.travel.returnReserve, timing.fare + payments.money))
+  const cost = route.cost;
+  if (state.travelBudget - paying - cost < Math.max(state.travel.returnReserve, timing.fare))
     return { ok: false, reason: t("移動・入場や帰りのための旅行予算が足りません。") };
-  return { ok: true, plan: { move: then.move, modeId: route.mode, minutes: route.minutes, eventId: event?.id ?? null, sceneId }, cost };
+  return { ok: true, plan: { move: then.move, modeId: route.mode, minutes: route.minutes, sceneId }, cost };
 }
 
 /** Decide a then: (chosen, or the head of a scene that starts): its move is paid now; it runs when its scene ends. Nothing without an occasion, or when it cannot move. */
@@ -453,34 +401,29 @@ function runThen(state: GameState, nextRoll: () => number): GameState {
     const reserve = stayReturnFare(state);
     const stayed = typeof reserve === "number" ? { ...closed, travel: { ...closed.travel, returnReserve: reserve } } : closed;
     return advanceOccasion(withOccasion(stayed, { kind: "scene", cityId: closed.currentCityId, sceneId: then.scene, eventId: null,
-      landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
+      parts: ["scene"], ran: [], at: null, started: [] }), nextRoll);
   }
   const cityId = closed.currentCityId;
   const arrival = closed.travel.minute + then.minutes;
-  // The fare home kept back as planThen planned it (the cheapest way home in time after the main part there, or on arriving).
-  const timing = moveTiming(closed, then.move, { mode: then.modeId, cost: 0, minutes: then.minutes }, then.eventId);
+  // The fare home kept back as planThen planned it (the cheapest way home in time on arriving).
+  const timing = moveTiming(closed, then.move, { minutes: then.minutes });
   const home = "fare" in timing ? { cost: timing.fare } : getTravelHomeRoutes(closed, then.move).sort(compareRouteCost)[0];
-  const event = then.eventId ? getTravelEventDefinition(closed, then.eventId) : undefined;
-  const landmarkId = event ? visitedLandmarkOfEvent(event.id) : landmarkAt(closed, then.move);
   const trip: OccasionTrip = { from: closed.travel.currentPlaceId, to: then.move, modeId: then.modeId, arrivalMinute: arrival };
-  // The trip's and the ticket counter's scenes (stage 4) run first when any runs there: the move waits for them.
-  const prefix = eventPrefix(closed, event?.id ?? "", trip);
-  const paid: GameState = { ...closed, travel: { ...closed.travel, returnReserve: home?.cost ?? closed.travel.returnReserve,
-    activeEvent: event ? { eventId: event.id, placeId: event.placeId, endMinute: arrival + event.activityMinutes } : null } };
+  // The trip's scenes (stage 4) run first when any runs there: the move waits for them.
+  const prefix = eventPrefix(closed, "", trip);
+  const paid: GameState = { ...closed, travel: { ...closed.travel, returnReserve: home?.cost ?? closed.travel.returnReserve } };
   const rides = then.modeId !== WALK_MODE_ID && then.move !== closed.travel.currentPlaceId
     ? { ...closed.travel.rideCounts, [then.modeId]: (closed.travel.rideCounts[then.modeId] ?? 0) + 1 } : closed.travel.rideCounts;
   const moved: GameState = prefix.trip ? paid : { ...paid, travel: { ...paid.travel, ...moveToPlace(paid.travel, then.move), minute: arrival, rideCounts: rides } };
-  // A place with no landmark (a date's or a scene's only): free time there (decision 20), after the trip's scenes when any runs.
-  const occasion: Occasion | undefined = landmarkId ? visitOccasion(moved, landmarkId, event?.id ?? null)
-    : prefix.trip ? { kind: "visit", cityId, eventId: null, landmarkId: null, parts: [], ran: [], at: null, started: [] } : undefined;
-  if (!occasion) return { ...moved, travel: { ...moved.travel, activeEvent: null } };
-  if (prefix.trip) return advanceOccasion(withOccasion(moved, withPrefix(occasion, prefix)), nextRoll);
-  // A visit without its main part (decision 20) is not recorded: no main part ran there (3.9 (b)).
-  return advanceOccasion(recordVisit(withOccasion(moved, { ...withPrefix(occasion, prefix), moved: then.modeId }), occasion.eventId === null ? null : occasion.landmarkId), nextRoll);
+  // The place's moment (docs/17 stage 3c-2): its `# at: place` scenes, after the trip's when any runs; else free time there (decision 20).
+  const place: Occasion = { kind: "place", cityId, place: then.move, eventId: null, parts: [], ran: [], at: null, started: [] };
+  if (prefix.trip) return advanceOccasion(withOccasion(moved, withPrefix(place, prefix)), nextRoll);
+  if (!momentHasScenes({ kind: "place", cityId, placeId: then.move })) return moved;
+  return advanceOccasion(withOccasion(moved, { ...place, moved: then.modeId }), nextRoll);
 }
 
 /**
- * The moment record of a loaded save (4.5): its shape against the content (its event, landmark,
+ * The moment record of a loaded save (4.5): its shape against the content (its event, place,
  * parts and scenes), its trip window, and that it is at a stop (advancing it changes nothing).
  * Conditions are not checked again (decision 21).
  */
@@ -494,38 +437,37 @@ export function validateOccasionState(state: GameState): void {
       prefix.some((part, index) => occasion.parts[index] !== part) ||
       (occasion.trip && !getCityContent(state.currentCityId).travel.places.some((place) => place.id === occasion.trip!.to)) ||
       (occasion.trip && !occasion.ran.includes("move") && state.travel.currentPlaceId !== occasion.trip.from)) fail();
-  // A tour step's occasion (tour stages 2b, 3): a leg's own, or the visit its event step opened; no other occasion names a tour.
-  const tour = occasion.kind === "tour" ? runningTourStep(state) : occasion.kind === "visit" && occasion.eventId !== null ? runningTourStep(state, occasion.eventId) : undefined;
+  // A tour step's occasion (tour stages 2b, 3): a leg's own, or the scene its event step opened; no other occasion names a tour.
+  const tour = occasion.kind === "tour" ? runningTourStep(state) : occasion.kind === "scene" && occasion.eventId !== null ? runningTourStep(state, occasion.eventId) : undefined;
   if (occasion.tour?.id !== tour?.id || occasion.tour?.step !== tour?.step || (occasion.kind === "tour" && !tour)) fail();
   // A shop's occasion (2026-11-26): the current city's shop, free time's (no tour, no map event), no main part.
-  if ((occasion.kind === "shop") !== !!occasion.shop || (occasion.kind === "scene") !== !!occasion.sceneId) fail();
+  if ((occasion.kind === "shop") !== !!occasion.shop || (occasion.kind === "scene") !== !!occasion.sceneId || (occasion.kind === "place") !== !!occasion.place) fail();
   if (occasion.kind === "scene") {
     // A scene without # at: (docs/17 stage 2b): of this city; opened by its map event (the trip's window is its) or by a then: (no trip).
     const scene = sceneWithoutMoment(occasion.sceneId);
-    if (!scene || !sceneRunsIn(scene, state.currentCityId) || occasion.cityId !== state.currentCityId || occasion.landmarkId !== null ||
+    if (!scene || !sceneRunsIn(scene, state.currentCityId) || occasion.cityId !== state.currentCityId ||
         own.join() !== "scene" || occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) ||
         (occasion.eventId !== null ? occasion.eventId !== scene.id : prefix.length > 0)) fail();
+  } else if (occasion.kind === "place") {
+    // A place a then: move went to (docs/17 stage 3c-2): of this city, no map event nor main part; its trip (when its scenes ran first) goes there.
+    if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || state.travel.activeEvent || own.length > 0 || occasion.ticket ||
+        !getCityContent(state.currentCityId).travel.places.some((place) => place.id === occasion.place) ||
+        (occasion.trip && occasion.trip.to !== occasion.place)) fail();
   } else if (occasion.kind === "shop") {
     if (occasion.cityId !== state.currentCityId || getCityShop(state.currentCityId)?.id !== occasion.shop || occasion.eventId !== null ||
-        occasion.landmarkId !== null || state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
+        state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
         occasion.ticket || occasion.then) fail();
   } else if (occasion.kind === "hotel" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
-    // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event nor landmark.
+    // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event.
     const parts = { hotel: ["move", "sleep"], depart: ["depart"], arrive: ["logo"], tour: ["leg_move"] }[occasion.kind];
-    if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || occasion.landmarkId !== null || state.travel.activeEvent ||
+    if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || state.travel.activeEvent ||
         occasion.parts.join() !== parts.join() || occasion.ticket || (occasion.kind === "hotel") !== !!occasion.trip ||
         (occasion.kind === "hotel" && occasion.trip!.to !== state.travel.hotelPlaceId)) fail();
   } else {
-    const expected = occasion.eventId === null ? undefined : occasionOf({ ...state, visitedLandmarkIds: [] }, occasion.eventId);
-    // A then: move's trip to a place with no landmark (its trip's scenes, then free time there) names its city.
-    const placeOnly = occasion.kind === "visit" && occasion.eventId === null && occasion.landmarkId === null;
-    if ((placeOnly ? occasion.cityId !== state.currentCityId || !occasion.trip || own.length > 0 : occasion.cityId !== undefined) ||
-        occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) || (occasion.eventId !== null && expected?.kind !== occasion.kind) ||
-        (occasion.eventId !== null && expected?.landmarkId !== occasion.landmarkId) || (occasion.eventId === null && own.some((part) => part !== "scene")) ||
-        (occasion.landmarkId !== null && !landmarks.some((landmark) => landmark.id === occasion.landmarkId && landmark.cityId === state.currentCityId)) ||
-        (occasion.landmarkId !== null && !state.visitedLandmarkIds.includes(occasion.landmarkId) && !(occasion.trip && !occasion.ran.includes("move")) &&
-          !(occasion.eventId === null && own.length === 0)))
-      fail();
+    // A date from the map: its map event (the trip's window is its), no city of its own.
+    const expected = occasion.eventId === null ? undefined : occasionOf(state, occasion.eventId);
+    if (occasion.cityId !== undefined || occasion.eventId === null || occasion.eventId !== (state.travel.activeEvent?.eventId ?? null) ||
+        expected?.kind !== occasion.kind) fail();
   }
   if (occasion.ran.some((part) => !occasion.parts.includes(part)) || new Set(occasion.started).size !== occasion.started.length ||
       (occasion.romanceEnding && !occasion.ran.includes("ending")) ||
@@ -554,7 +496,7 @@ export function openOccasion(state: GameState, entry: OccasionEntry, expectedRev
 
 /** A moment's occasion with no map event (the hotel's, the departure's, an arrival's, a tour leg's). */
 const momentOccasion = (kind: "hotel" | "depart" | "arrive" | "tour" | "shop", cityId: string, parts: OccasionPart[], trip?: OccasionTrip): Occasion =>
-  ({ kind, cityId, eventId: null, landmarkId: null, parts, ran: [], at: null, started: [], ...(trip ? { trip } : {}) });
+  ({ kind, cityId, eventId: null, parts, ran: [], at: null, started: [], ...(trip ? { trip } : {}) });
 
 /**
  * The next city's arrival (a new journey's first city: its opening): its moment, when scenes run there (the arrival's conversation is

@@ -1,9 +1,5 @@
-import { cityContents, landmarks, scenes } from "../content";
+import { cityContents, scenes } from "../content";
 import type { GameState } from "./game";
-
-/** A landmark's scene (its sceneId; docs/17 stage 2c-2): its quiz, which its map event (of the scene's ID) starts. */
-export const landmarkScene = (landmarkId: string | null | undefined): string | undefined =>
-  landmarks.find((item) => item.id === landmarkId)?.sceneId;
 
 export function canAccessFreeTime(_state: GameState): boolean {
   // The initial destination is a choice too; no sightseeing stop is mandatory first.

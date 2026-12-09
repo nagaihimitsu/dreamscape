@@ -6,37 +6,36 @@ INCLUDE modules.ink
 // 訪問の流れ（案内・観察・バトルはバトルの場面の中。段階3b）：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。
 // 観察の後の場面は、終わると次の場面か観察へ戻る。
 
-::: landmark galleria_vittorio_emanuele_ii
+::: observation galleria_vittorio_emanuele_ii
 name: ヴィットーリオ・エマヌエーレ2世のガッレリア
 description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
 image_asset: galleria_milano_photo
-scene: milano_galleria_01
 clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
 :::
 
 ::: clue galleria_roof_light
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 空を区切る細い線
 description: 頭上の明るい面はガラス、それを区切る骨組みは鉄。華やかな壁の装飾から視線を上げると、光を取り込みながら通路を覆う構造が見える。
 :::
 
 ::: clue galleria_bull_card
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: document
 title: 資料：雄牛の出身地
 description: 床の雄牛はトリノの紋章。この写真では雄牛の細部は確認できないため、資料カードで紹介する。雄牛の上で回ると幸運が来るという言い伝えもあるが、その効き目が確認された史実ではない。
 :::
 
 ::: clue galleria_shopfronts
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 椅子が道へ向く
 description: 通路の両側には店やカフェ。写真の店先には椅子も見える。買い物だけでなく、一杯を飲みながら街を眺める時間も、この通りの風景に加わっている。
 :::
 
 ::: clue galleria_city_link
-landmark: galleria_vittorio_emanuele_ii
+observation: galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 店の先にも続く道
 description: 中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。

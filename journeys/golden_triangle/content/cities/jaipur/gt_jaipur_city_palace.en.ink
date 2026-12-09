@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // シティ・パレスの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark jaipur_city_palace
+::: observation jaipur_city_palace
 name: City Palace
 description: A royal palace with connected courtyards. In front of a silver jar as tall as a person, a mother and son are arguing.
 image_asset: gt_img_jaipur_city_palace
-scene: gt_jaipur_main_city_palace_battle
-observation: false
 clues:
 :::
 

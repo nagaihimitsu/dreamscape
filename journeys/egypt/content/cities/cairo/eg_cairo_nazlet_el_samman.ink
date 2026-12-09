@@ -12,58 +12,57 @@ INCLUDE modules.ink
 // 推理の資料（caseClueIds）は、はじめの5つ。正しい組は、注文帳の年（2011年、上り1の船体を弟子が縫い直した）と、パン屋の看板の創業の年（2011年）。
 // 書き付けと三度目の読みは、資料に入れない（5つまで）。どちらも、Cの前に答えの向きを指すので、手がかり帳で読めれば足りる。
 
-::: landmark cairo_nazlet_el_samman
+::: observation cairo_nazlet_el_samman
 name: ナズレット・エル＝サンマン
 description: ギザの台地のふもとの町。大スフィンクスの入口の向かいから、家と店と路地が続く。平らな屋根の上に、ピラミッドが近く見える。
 image_asset: eg_img_cairo_giza_pyramids
-observation: false
 clues: eg_clue_cairo_bread_mark eg_clue_cairo_workshop_mark eg_clue_cairo_said_scar eg_clue_cairo_bakery_sign eg_clue_cairo_workshop_ledger eg_clue_cairo_third_reading eg_clue_cairo_receipt
 :::
 
 ::: clue eg_clue_cairo_bread_mark
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: 毎朝のパンの印
 description: カイロの宿に毎朝届く、平たく丸いパン（アエーシ）の焼き印。細い線で描いた舟の舳先と、目が一つ。白い帆の舟の舳先の目と、同じ形。
 :::
 
 ::: clue eg_clue_cairo_workshop_mark
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: 閉じた工房の看板
 description: オールド・カイロの路地の、ナビーラの舟の模型の工房。字は日に焼けて読めないが、端の絵だけが残る。舟の舳先と、目が一つ。ハーゼム「じいちゃんの印だよ。十二艘の舳先にも、全部描いてある」。
 :::
 
 ::: clue eg_clue_cairo_said_scar
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: サイードの手の傷
 description: パンを届けに来るサイードの、親指の付け根から手首へ走る、白い古い傷。「昔のだ」「パンを焼いてて？」「いや。……木を削っていた」。
 :::
 
 ::: clue eg_clue_cairo_bakery_sign
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: ふもとの町のパン屋の看板
 description: 大スフィンクスの入口の向かいの町の、角のパン屋。看板の字は、携帯の訳で「目の舟の、パン」。端に、舟の舳先と目の印。その下に、創業、2011年。
 :::
 
 ::: clue eg_clue_cairo_workshop_ledger
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: 工房の注文帳の一行
 description: ナビーラの工房の、四十年ぶんの注文帳。北行きの夜のホームで、ハーゼムが開いた頁を、彼女が写真に撮った。「2011年。上り1、船体の修理。縫い直し。弟子」。
 :::
 
 ::: clue eg_clue_cairo_third_reading
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: 手紙の三度目の読み
 description: 竜骨の写しの「フルン（窯）」と、なぞなぞの「毎朝」の字の形から読めた、ナビーラの手紙の真ん中の行。「舟の腹から出た金は／毎朝／窯の腹から」。入っている、ではなく、出た、と書いてある。
 :::
 
 ::: clue eg_clue_cairo_receipt
-landmark: cairo_nazlet_el_samman
+observation: cairo_nazlet_el_samman
 kind: document
 title: 上り1の腹の書き付け
 description: 白い帆の舟の、縫いつけた腹の板の下に、四つにたたんで入っていた紙。「確かに預かりました。毎朝、お返しします」。署名の代わりに、舟の舳先と目の絵。日付はない。

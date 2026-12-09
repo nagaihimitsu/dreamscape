@@ -27,30 +27,29 @@ INCLUDE modules.ink
 // 事実の元：クイズの出典（main M1・M5・M6、Statue of Ramesses II の「2006年に汚染と振動を避けて移した」）と、
 //   Wikipedia「Grand Egyptian Museum」（ガラスの屋根の大広間、大階段に60を超える展示、大階段の上からピラミッドが見える、正門の吊り下げオベリスク）。
 
-::: landmark cairo_gem
+::: observation cairo_gem
 name: 大エジプト博物館
 description: ギザのピラミッドの近くの大きな博物館。大階段で、古い修理の跡をめぐって言い合う修復家二人に、手を一本貸す。
 image_asset: eg_img_cairo_gem
-scene: eg_cairo_main_gem_battle
 clues: eg_obs_cairo_gem_triangle eg_obs_cairo_gem_alabaster eg_obs_cairo_gem_entrance
 :::
 
 ::: clue eg_obs_cairo_gem_triangle
-landmark: cairo_gem
+observation: cairo_gem
 kind: hotspot
 title: 大きな三角の屋根
 description: 建物の形は角を落とした三角形。国際設計競技で選ばれたアイルランドの建築家ヘネガン・ペンの設計で、賞金は25万ドルだった。
 :::
 
 ::: clue eg_obs_cairo_gem_alabaster
-landmark: cairo_gem
+observation: cairo_gem
 kind: hotspot
 title: 透ける石の壁
 description: 正面の壁は、光を通すアラバスターの石でできている。博物館の前の広場には、ナツメヤシが植えられている。
 :::
 
 ::: clue eg_obs_cairo_gem_entrance
-landmark: cairo_gem
+observation: cairo_gem
 kind: hotspot
 title: 入口の屋根
 description: 大エジプト博物館は2025年11月1日に全面開館し、11月4日から通常の公開を始めた。11月4日は、ツタンカーメン王の墓が見つかった日。
@@ -455,7 +454,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 // 出典は scenes/catalog.json（Wikipedia「Khufu ship」）。船の長さは「四十メートルを超える」とだけ書く。
 === eg_cairo_gem_hull ===
 # scene
-# at: visit cairo_gem
+# at: scene eg_cairo_main_gem_battle
 # priority: +1
 # when: flag eg_letter_read_1
 # until: done eg_cairo_finale_battle

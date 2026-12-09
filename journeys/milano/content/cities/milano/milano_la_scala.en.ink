@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // スカラ座の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦B、道中交流（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
 
-::: landmark la_scala_case
+::: observation la_scala_case
 name: La Scala
 description: In front of La Scala, there is a chair. It's not for sale, and it's not for sitting.
 image_asset: la_scala_date_photo
-scene: milano_la_scala_b01
 clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
 :::
 
 ::: clue scala_ducal_fire
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: The fire at the theater before it
 description: In 1776, the building lost in a fire was not La Scala but the Teatro Ducale that stood before it. La Scala was built after that. This photo does not show the fire.
 :::
 
 ::: clue scala_air_raid
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: A theater hurt in an air raid
 description: The official theater history says La Scala was badly damaged in an air raid in August 1943. The photo of the building today does not show that damage.
 :::
 
 ::: clue scala_reopening
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: Before the reopening, and the day it reopened
 description: The records say La Scala reopened in May 1946 with a concert. Before that official reopening, at concerts in the war-damaged theater, the audience is said to have sat on ordinary chairs. Read this as a different event from the reopening concert. The date alone cannot tell you why the building had closed.
 :::
 
 ::: clue scala_mobile
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: The chairs on the main floor
 description: In the early days, the chairs on the main floor could be moved. Guests who wanted to sit rented a chair, and the floor was also used for other things, such as balls.
 :::
 
 ::: clue scala_box
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: Inside the boxes
 description: The families who owned the boxes could each choose the decoration inside as they liked.
 :::
 
 ::: clue scala_light
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: Lights for the seats
 description: With electric lights, the seating area became brightly lit. The source does not say how the chairs were fixed.

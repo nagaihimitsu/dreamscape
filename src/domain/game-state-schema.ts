@@ -14,7 +14,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 41;
+export const GAME_STATE_VERSION = 42;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -170,7 +170,6 @@ export const gameStateSchema = z.object({
   confessionStatus: z.enum(["none", "deferred", "rejected", "accepted"]),
   endingReached: z.boolean(),
   discoveredClueIds: uniqueStrings,
-  visitedLandmarkIds: uniqueStrings,
   completedCityIds: uniqueStrings,
   // A round trip's record (行き来できる都市, 2026-11-29, an optional field; src/domain/round-trip.ts): the cities a round trip
   // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).

@@ -8,30 +8,29 @@ INCLUDE modules.ink
 // 1811年の門の話（main C1）は重い話として、冗談や軽口を置かない（その前後に笑いを置かない）。
 // 案内では、彼女にガイドブックを読み上げさせない。アラバスターの理由とオスマン風の形は、図鑑の言葉と観察に任せる。
 
-::: landmark cairo_citadel
+::: observation cairo_citadel
 name: シタデルとムハンマド・アリー・モスク
 description: 丘の上の城塞と、オスマン朝風のモスク。中庭の止まった時計塔の下で、収集家のラシードが、値段を間違えた取引を眺めている。
 image_asset: eg_img_cairo_citadel
-scene: eg_cairo_main_citadel_battle
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
 :::
 
 ::: clue eg_obs_cairo_citadel_clock
-landmark: cairo_citadel
+observation: cairo_citadel
 kind: hotspot
 title: 足場の中の時計塔
 description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ・フィリップが贈ったもの。お返しにエジプトが渡したのは、ルクソール神殿のオベリスクだった。のちにファルーク王が、長く動かなかった時計を直させた。
 :::
 
 ::: clue eg_obs_cairo_citadel_minarets
-landmark: cairo_citadel
+observation: cairo_citadel
 kind: hotspot
 title: 細い鉛筆のようなミナレット
 description: モスクはすべてオスマン朝の形で、イスタンブールのシェフザーデ・モスクやスルタン・アフメト・モスクと同じ配置に倣った。それまでのカイロのマムルーク風とは違う。
 :::
 
 ::: clue eg_obs_cairo_citadel_dome
-landmark: cairo_citadel
+observation: cairo_citadel
 kind: hotspot
 title: 壁の向こうのドーム
 description: 大きな中央のドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。
@@ -363,7 +362,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 === eg_cairo_citadel_karkade ===
 # scene
 # title: 赤い冷たい飲み物
-# at: visit cairo_citadel
+# at: scene eg_cairo_main_citadel_battle
 # priority: +1
 # person: eg_cairo_karkade_seller
 # background: eg_bg_cairo_citadel

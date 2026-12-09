@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // アンベール城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark jaipur_amber_fort
+::: observation jaipur_amber_fort
 name: アンベール城
 description: 丘に沿って城壁が続く城。中庭の隅で、若い画家が極細の筆で城を描いている。
 image_asset: gt_img_jaipur_amber_fort
-scene: gt_jaipur_main_amber_fort_battle
-observation: false
 clues:
 :::
 

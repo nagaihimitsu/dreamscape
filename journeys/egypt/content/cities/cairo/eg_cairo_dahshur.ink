@@ -10,23 +10,22 @@ INCLUDE modules.ink
 // 見学の後の場面（eg_cairo_tour_dahshur.ink の eg_cairo_tour_dahshur_to_car）。
 // 案内とクイズの事実の出典は、クイズ（quizzes/eg_cairo_main_dahshur_quiz.json）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
 
-::: landmark cairo_dahshur
+::: observation cairo_dahshur
 name: ダハシュールの屈折ピラミッド
 description: 砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。
 image_asset: eg_img_cairo_dahshur
-scene: eg_cairo_main_dahshur_battle
 clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing
 :::
 
 ::: clue eg_obs_cairo_dahshur_bend
-landmark: cairo_dahshur
+observation: cairo_dahshur
 kind: hotspot
 title: 折れ目
 description: 斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。
 :::
 
 ::: clue eg_obs_cairo_dahshur_casing
-landmark: cairo_dahshur
+observation: cairo_dahshur
 kind: hotspot
 title: 残った化粧石
 description: 下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。

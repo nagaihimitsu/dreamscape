@@ -9,45 +9,43 @@ INCLUDE modules.ink
 // - 「憎しみはなかった」と言い切らない（研究は迫害を否定していない。少なくとも一部は女王の遺したものを傷つけるためだったとも言う）。
 // - 女王の名が削られた話は使わない。ヌールとワーエルは架空の親子（実在の人の家族にしない）。
 
-::: landmark luxor_hatshepsut
+::: observation luxor_hatshepsut
 name: ハトシェプスト女王葬祭殿
 description: 崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が、女王の像を壊した昔の王さまに怒っている。父親は、本当にそうかな、と言う。
 image_asset: eg_img_luxor_hatshepsut
-scene: eg_luxor_special_c_hatshepsut
-observation: false
 clues: eg_clue_luxor_hatshepsut_break_points eg_clue_luxor_hatshepsut_ritual eg_clue_luxor_hatshepsut_reuse eg_clue_luxor_hatshepsut_found_1920s eg_clue_luxor_hatshepsut_father_amun
 :::
 
 ::: clue eg_clue_luxor_hatshepsut_break_points
-landmark: luxor_hatshepsut
+observation: luxor_hatshepsut
 kind: document
 title: 割れた所
 description: トトメス3世の時代に壊された女王の像は、首・腰・ひざで割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。
 :::
 
 ::: clue eg_clue_luxor_hatshepsut_ritual
-landmark: luxor_hatshepsut
+observation: luxor_hatshepsut
 kind: document
 title: 像の力を止める扱い
 description: エジプト学で、像の「不活性化」と呼ばれる扱いがある。像を、折れやすい所で割って、像の力を止める（働かなくする）。エジプトの歴史を通じて、多くの王の像に行われた。
 :::
 
 ::: clue eg_clue_luxor_hatshepsut_reuse
-landmark: luxor_hatshepsut
+observation: luxor_hatshepsut
 kind: document
 title: 後の時代のかけら
 description: 後の時代、女王の像の多くは、建材や道具として使われた。そのせいで、さらに壊れた。
 :::
 
 ::: clue eg_clue_luxor_hatshepsut_found_1920s
-landmark: luxor_hatshepsut
+observation: luxor_hatshepsut
 kind: document
 title: 1920年代の発掘
 description: 1920年代、この葬祭殿のあるデイル・エル＝バハリの発掘で、ばらばらになった女王の像がたくさん見つかった。
 :::
 
 ::: clue eg_clue_luxor_hatshepsut_father_amun
-landmark: luxor_hatshepsut
+observation: luxor_hatshepsut
 kind: document
 title: 女王の生まれの壁
 description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継ぎに選ばれたうえに、本当の父はアメン神だと語り、自分こそ正しい王だと示している。

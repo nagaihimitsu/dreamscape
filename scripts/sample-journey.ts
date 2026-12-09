@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { isServedJourneyFile, SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { listFiles } from "./content-sources";
-import { blockFieldName, registrationKind, type RegistrationKind } from "./registration-blocks";
+import { registrationKind, specFieldName, type RegistrationKind } from "./registration-blocks";
 
 // The sample journey (authoring/templates/sample_trip/) as data: its README's
 // lists (required files, optional parts), the minimal subset without the
@@ -180,7 +180,7 @@ function withoutBlockIds(block: { kind: RegistrationKind; id: string; lines: str
   const lines: string[] = [];
   for (const line of block.lines) {
     const field = /^(\s*)([a-z_]+):\s*(.*)$/u.exec(line);
-    const type = field && block.kind.fields.find((item) => blockFieldName(item.key) === field[2])?.type;
+    const type = field && block.kind.fields.find((item) => specFieldName(item) === field[2])?.type;
     const value = field?.[3].trim() ?? "";
     if (type === "ids") lines.push(`${field![1]}${field![2]}: ${value.split(/\s+/u).filter((id) => id && !ids.has(id)).join(" ")}`.trimEnd());
     else if (type === "text" && ids.has(value)) return [];

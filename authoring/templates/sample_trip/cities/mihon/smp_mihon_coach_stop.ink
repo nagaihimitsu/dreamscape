@@ -15,30 +15,29 @@
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_coach_stop
+::: observation mihon_coach_stop
 name: 見本の停留所
 description: 時計塔の下にある、乗合馬車の架空の停留所。地図の出来事はなく、街を出る前の推理クイズの手がかりだけを持つ。
 image_asset: smp_img_mihon_clock_tower
-observation: false
 clues: smp_obs_mihon_coach_bell smp_obs_mihon_coach_timetable smp_obs_mihon_coach_trough
 :::
 
 ::: clue smp_obs_mihon_coach_bell
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 夕方の鐘の合図
 description: 乗合馬車は塔の時計ではなく、夕方の鐘を合図に出る。（時計塔の鐘の下で、トーマに聞いた）
 :::
 
 ::: clue smp_obs_mihon_coach_timetable
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 色あせた時刻表
 description: 停留所の時刻表は色あせて、行き先の街の名前しか読めない。
 :::
 
 ::: clue smp_obs_mihon_coach_trough
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 馬の水桶
 description: 停留所の水桶は、毎朝いっぱいに満たされる。

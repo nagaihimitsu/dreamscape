@@ -25,45 +25,43 @@ INCLUDE modules.ink
 //   初演は1871年12月24日）、Wikipedia「Aida」（筋書きは「often attributed to」マリエット、異説あり。カイロの総督の歌劇場で初演。
 //   第4幕の終わりは、ラダメスが暗い地下の部屋に封じられ、そこにアイーダが隠れている。第2幕に行進曲）。返却本の箱・予定表・切符は、ゲームの架空【仮定】。
 
-::: landmark cairo_serapeum
+::: observation cairo_serapeum
 name: セラペウム
 description: サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。
 image_asset: eg_img_cairo_saqqara
-scene: eg_cairo_special_c_serapeum
-observation: false
 clues: eg_clue_cairo_serapeum_flood eg_clue_cairo_serapeum_diary_lent eg_clue_cairo_serapeum_apis eg_clue_cairo_serapeum_coffins eg_clue_cairo_serapeum_mariette_grave
 :::
 
 ::: clue eg_clue_cairo_serapeum_flood
-landmark: cairo_serapeum
+observation: cairo_serapeum
 kind: document
 title: ブーラークの洪水
 description: 1878年、ナイルの水が、ブーラークの博物館にあふれた。マリエットがまだ本にしないまま置いていたメモと絵の多くが、そのとき失われた。
 :::
 
 ::: clue eg_clue_cairo_serapeum_diary_lent
-landmark: cairo_serapeum
+observation: cairo_serapeum
 kind: document
 title: 返されなかった日誌
 description: セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りていった。返されることは、なかった。
 :::
 
 ::: clue eg_clue_cairo_serapeum_apis
-landmark: cairo_serapeum
+observation: cairo_serapeum
 kind: document
 title: アピスの牛
 description: この地下の回廊に葬られたのは、聖なる牛アピス。メンフィスの神プタハの化身とされ、アピスはいつも1頭だけだった。死ぬと手厚く葬られ、次のアピスが探された。
 :::
 
 ::: clue eg_clue_cairo_serapeum_coffins
-landmark: cairo_serapeum
+observation: cairo_serapeum
 kind: document
 title: 石の棺
 description: 回廊の脇の部屋に置かれた石の棺は、ふたを除いても、一つ約40トンある。
 :::
 
 ::: clue eg_clue_cairo_serapeum_mariette_grave
-landmark: cairo_serapeum
+observation: cairo_serapeum
 kind: document
 title: マリエットの墓
 description: マリエットは、生涯をかけて集めた品々のそばに葬られることを望んだ。いまはタハリールのエジプト考古学博物館の庭に眠る。
@@ -142,7 +140,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 何を、探してるんですか
 # speaker: eg_petra
 この回廊を見つけた人の日誌。マリエットという人の。初めてここに入った日に、何を書いたか
-{ cond("visited cairo_egyptian_museum"):
+{ cond("started eg_cairo_special_b_egyptian_museum"):
     # speaker: heroine
     # emotion: surprised
     マリエットさん……。博物館の庭の、お墓の人だ

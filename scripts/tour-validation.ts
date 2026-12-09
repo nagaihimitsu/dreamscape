@@ -48,12 +48,10 @@ export type TourCheckContent = {
    * scene can be played there yet), whose tours may name events still to be written (`pending_content`).
    */
   cities: readonly { id: string; journeyId?: string; travel: TravelCatalog; hotelPlaceId: string; prototype?: boolean }[];
-  /** The landmarks with their scenes (`sceneId`): a landmark's scene is the map event of its visit (docs/17 stage 3c-1). */
-  landmarks: readonly { id: string; sceneId?: string }[];
   /** Journeys published (`status: "available"`; the sample journey aside): their tours keep no placeholder. */
   publishedJourneyIds: ReadonlySet<string>;
-  /** The scene list (generated/scenes.json), for the `# then:` warnings. */
-  scenes: readonly Pick<SceneEntry, "id" | "cityId" | "at" | "priority" | "then" | "options" | "main">[];
+  /** The scene list (generated/scenes.json): the map scenes an event step opens, and the `# then:` warnings. */
+  scenes: readonly Pick<SceneEntry, "id" | "kind" | "cityId" | "at" | "priority" | "then" | "options" | "main">[];
 };
 
 /** A tour's steps with their times from 09:00 at the hotel (the schedule continueTour follows; src/domain/tour.ts). */
@@ -126,10 +124,11 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       if (event.placeId !== place) fail(`行程 ${step.id} の出来事 ${event.id} は、ツアーがいる地点 ${place} ではなく ${event.placeId} の出来事です（Event step away from the tour's place）`);
       if (!isTourOnlyPlace(placeOf(event.placeId)))
         fail(`行程 ${step.id} の出来事 ${event.id} はツアー専用の地点（"access": "tour"）の出来事ではありません（Tour event at a normal place）`);
-      const visit = content.landmarks.some((landmark) => landmark.sceneId === event.id);
+      // A map scene (docs/17 stage 3c-2): the scene without # at: of the event's ID, in the tour's city.
+      const mapScene = content.scenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.cityId === tour.cityId);
       // An event still to be written opens nothing; in a prototype city no tour can run yet (as its map events wait), so it waits too.
-      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || !visit)
-        fail(`行程 ${step.id} の出来事 ${event.id} は、観光地の場面（観光地の scene: が指す場面）にしてください（観光地のない場面・デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
+      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || !mapScene)
+        fail(`行程 ${step.id} の出来事 ${event.id} は、地図から行く場面（同じIDの # at: のない場面）にしてください（デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
       const end = minute + event.activityMinutes;
       timed.push({ index, from: place, to: place, start: minute, end, event });
       if (end > LAST_EVENT_END) fail(`行程 ${step.id} は ${clock(end)} に終わります。地図の出来事は22:00までに終わる必要があります（Tour event ends after 22:00）`);
@@ -196,11 +195,11 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
 
 /**
  * The `# then:` cases a tour skips (A20, tour design §2.6): a hotel scene after the night (`# priority:` +N) with a then: in a city
- * that has a tour does not run its then: on a booked tour's morning; a then: at a tour event step's visit (its inserted scenes and
- * its landmark's quiz scene) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
+ * that has a tour does not run its then: on a booked tour's morning; a then: at a tour event step's map scene (it and its inserted
+ * scenes) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
  * runs. Both only warn: the game refuses the then: and goes on.
  */
-export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "landmarks" | "scenes">): ContentWarning[] {
+export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "scenes">): ContentWarning[] {
   const warnings: ContentWarning[] = [];
   const hasThen = (scene: TourCheckContent["scenes"][number]) => !!scene.then || scene.options.some((option) => !!option.then);
   const tourCities = new Set(content.tours.map((item) => item.tour.cityId));
@@ -213,12 +212,10 @@ export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tour
     for (const step of tour.steps) {
       if (step.kind !== "event") continue;
       const event = travel?.events.find((item) => item.id === step.eventId);
-      const landmark = content.landmarks.find((item) => item.sceneId === step.eventId);
-      const landmarkId = landmark?.id;
-      const atVisit = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (scene.id === landmark?.sceneId ||
-        scene.at.some((moment) => ("visit" in moment && (moment.visit === landmarkId || moment.visit === "any")) || ("place" in moment && moment.place === event?.placeId)));
-      for (const scene of content.scenes.filter((item) => hasThen(item) && atVisit(item)))
-        warnings.push({ kind: "tour-note", message: `Then: during a tour: the scene ${scene.id} at the visit of ${step.eventId} has a then:, and that visit ` +
+      const atEvent = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (scene.id === step.eventId ||
+        scene.at.some((moment) => ("scene" in moment && moment.scene === step.eventId) || ("place" in moment && moment.place === event?.placeId)));
+      for (const scene of content.scenes.filter((item) => hasThen(item) && atEvent(item)))
+        warnings.push({ kind: "tour-note", message: `Then: during a tour: the scene ${scene.id} at the map event ${step.eventId} has a then:, and that event ` +
           `is step ${step.id} of the tour ${tour.id}; while a tour runs the then: is refused (the tour goes on; not stopped)` });
     }
     for (const scene of content.scenes.filter((item) => hasThen(item) && item.at.some((moment) => "tour" in moment && moment.tour === tour.id)))

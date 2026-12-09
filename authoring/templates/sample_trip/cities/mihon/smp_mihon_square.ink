@@ -54,7 +54,7 @@ INCLUDE modules.ink
 ベンチに並んで座ると、時計塔の影が、少しずつ二人の足もとへ伸びてきた。
 # speaker: heroine
 針は動かないのに、影はちゃんと動くんだね
-{ cond("visited mihon_clock_tower"):
+{ cond("started smp_mihon_main_clock_tower_battle"):
     # speaker: heroine
     ねえ、待ってるあいだに、もう一度文字盤を見てみようよ
     -> observe ->

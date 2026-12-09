@@ -7,53 +7,52 @@ INCLUDE modules.ink
 // 本筋は手紙の一度目の読みの後（::: episode の when: flag eg_letter_read_1）。前の晩の値切りは、到着の差しこみ（eg_cairo_hotel.ink の eg_cairo_arrival_stall）。
 // 実在のエル・フィシャウィ・カフェの店員・家族は作らない。カリームは一本入った路地の、別の小さなアフワの給仕（架空）。アドリーと娘も架空。
 
-::: landmark cairo_khan_el_khalili
+::: observation cairo_khan_el_khalili
 name: ハーン・ハリーリ
 description: 屋根のある路地に店が続く古い市場。着いた晩に舟を値切った露店で、売れた舟の行き先を聞く。
 image_asset: eg_img_cairo_khan_el_khalili
-scene: eg_cairo_main_khan_el_khalili_battle
 clues: eg_clue_cairo_adly_ledger eg_clue_cairo_adly_price_tag eg_clue_cairo_adly_shelf eg_obs_cairo_khan_el_khalili_shops eg_obs_cairo_khan_el_khalili_roof eg_obs_cairo_khan_el_khalili_alley
 :::
 
 // ───── 推理クイズBのケース資料（3枚）。正しい資料は帳面（売り先の行は十。十二艘とも売った、とは言えない）。
 // 値札「売約済み」は、売れたと読める（主張を崩さない）。崩れた後で、娘の贈り物の札だと分かる。棚は、主張を支える側の資料。
 ::: clue eg_clue_cairo_adly_ledger
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: document
 title: 露店の帳面
 description: 「ナビーラの工房の舟」の頁。売り先が一行ずつ書いてある。ラシード（四艘）。ダウンタウンの宿の支配人（一艘）。路地のアフワ（一艘）。ルクソールの船長（下りの舟を二艘。「北へ帰る舟は縁起がいい」）。船頭アッバース（一艘。見習いの子に）。値切りの娘さん（一艘）。
 :::
 
 ::: clue eg_clue_cairo_adly_price_tag
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: document
 title: 裏の棚の札
 description: 露店の裏の棚に、古い新聞でくるんだ細長い包みが一つ。紐に、アドリーの字の札が下がっている。「売約済み」。
 :::
 
 ::: clue eg_clue_cairo_adly_shelf
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: document
 title: 店先の棚
 description: 着いた晩には舟が置いてあった店先の真ん中に、今は樹脂のピラミッドが三つ並んでいる。舟は、一艘も見えない。
 :::
 
 ::: clue eg_obs_cairo_khan_el_khalili_shops
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: hotspot
 title: 店先の飾り
 description: 市場の地区には、伝統工芸や土産物を作る職人と工房が多い。
 :::
 
 ::: clue eg_obs_cairo_khan_el_khalili_roof
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: hotspot
 title: 屋根のある路地
 description: 16世紀のはじめ、スルタン・ガウリーは最初の隊商宿を壊して1511年に建て直し、そばに石の門を持つ市場を造った。今もその市場と二つの門が残る。
 :::
 
 ::: clue eg_obs_cairo_khan_el_khalili_alley
-landmark: cairo_khan_el_khalili
+observation: cairo_khan_el_khalili
 kind: hotspot
 title: 路地の奥
 description: 市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。
@@ -570,7 +569,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 === eg_cairo_khan_ahwa ===
 # scene
 # title: 先に着いていた話
-# at: visit cairo_khan_el_khalili
+# at: scene eg_cairo_main_khan_el_khalili_battle
 # priority: +1
 # when: flag eg_letter_read_1
 # until: done eg_cairo_finale_battle

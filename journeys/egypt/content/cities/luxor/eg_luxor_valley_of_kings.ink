@@ -18,7 +18,7 @@ INCLUDE modules.ink
 === eg_luxor_valley_rashid ===
 # scene
 # title: 足は、ただだ
-# at: visit luxor_valley_of_kings
+# at: scene eg_luxor_main_valley_of_kings_battle
 # priority: -1
 # person: eg_rashid
 # background: eg_bg_luxor_valley_of_kings
@@ -110,37 +110,36 @@ INCLUDE modules.ink
 先に行きなさい。わたしは、膝と値段の相談をしてから行く
 -> END
 
-::: landmark luxor_valley_of_kings
+::: observation luxor_valley_of_kings
 name: 王家の谷
 description: ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。
 image_asset: eg_img_luxor_valley_of_kings
-scene: eg_luxor_main_valley_of_kings_battle
 clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_carter_diary
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_tombs
-landmark: luxor_valley_of_kings
+observation: luxor_valley_of_kings
 kind: hotspot
 title: 谷の底の墓の入口
 description: 新王国の第18〜20王朝の王たちが、この乾いた谷の地下の墓に葬られた。墓は60を超え、ほかに未完成のものもある。
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_cliffs
-landmark: luxor_valley_of_kings
+observation: luxor_valley_of_kings
 kind: hotspot
 title: 人里離れた崖
 description: まわりを崖に囲まれた、人里離れた谷。トトメス1世の墓を掘らせた高官イネニは、その仕事を「誰にも見られず、誰にも聞かれず」と記した。
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_entrance
-landmark: luxor_valley_of_kings
+observation: luxor_valley_of_kings
 kind: hotspot
 title: 谷の入口
 description: 谷の入口の券売所には、その日に開いている墓の掲示がある。ふつうの券でいくつかの墓に入れ、特別な墓は別の券が要る。
 :::
 
 ::: clue eg_clue_luxor_carter_diary
-landmark: luxor_valley_of_kings
+observation: luxor_valley_of_kings
 kind: document
 title: その日の日誌の言葉
 description: 1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。

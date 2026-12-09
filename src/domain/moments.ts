@@ -4,14 +4,12 @@ import { INSERTED_KINDS, type AfterPart, type SceneAt, type SceneEntry } from ".
 import { WALK_MODE_ID } from "../content/transport";
 
 /**
- * The moments of the unified event design that are not a landmark's visit (stage 4, 2.3): the
- * place a date or a scene the map starts opens at, the city's departure and an arrival, the
- * hotel's night, a trip by a mode (at the place it leaves) and the ticket counter of an
- * admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
- * priorities before the main part, `after <part>` right after it, the positive ones after the
- * main group; the same priority in written order within a place file, then by file name. Pure:
- * reads the scene list content:build wrote. (A landmark's visit keeps encounter.ts's schedule,
- * which also places today's encounter catalogs.)
+ * The moments of the unified event design (stage 4, 2.3): the place a date or a scene the map starts opens at, and a place a
+ * `# then: move` goes to (docs/17 stage 3c-2), the city's departure and an arrival, the hotel's night, a trip by a mode (at the
+ * place it leaves) and the ticket counter of an admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone
+ * into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
+ * priorities before the main part, `after <part>` right after it, the positive ones after the main group; the same priority in
+ * written order within a place file, then by file name. Pure: reads the scene list content:build wrote.
  */
 export type Moment =
   | { kind: "date"; dateId: string; placeId?: string }
@@ -22,9 +20,11 @@ export type Moment =
   | { kind: "ticket"; cityId: string; placeId: string }
   | { kind: "tour"; tourId: string; stepId: string }
   | { kind: "shop"; shopId: string }
+  /** A place a `# then: move` went to (docs/17 stage 3c-2): its `# at: place` scenes, with no main part. */
+  | { kind: "place"; cityId: string; placeId: string }
   /** A scene without `# at:` the map or a `# then: <scene>` starts (docs/17 stage 2b); `placeId`: its map event's place. */
   | { kind: "scene"; sceneId: string; placeId?: string }
-  /** A landmark's observation, as the player goes on from it (a visit's or a scene's `-> observe ->`; docs/17 stage 3a). */
+  /** An observation, as the player goes on from it (a scene's `-> observe ->`; docs/17 stage 3a). */
   | { kind: "observe"; landmarkId: string };
 
 /**
@@ -42,6 +42,7 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
     case "ticket": return "ticket" in at && at.ticket === moment.placeId;
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
     case "shop": return "shop" in at && at.shop === moment.shopId;
+    case "place": return "place" in at && at.place === moment.placeId;
     case "scene": return ("scene" in at && at.scene === moment.sceneId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
     case "observe": return "observe" in at && at.observe === moment.landmarkId;
   }
@@ -60,8 +61,7 @@ const byFile = (left: SceneEntry, right: SceneEntry) => {
 };
 
 /** The schedule of a moment: the scenes before the main part, after a main part, and after the main group (IDs, in play order). */
-/** (A visit's `after battle` scenes follow its landmark's scene: their part is `scene`; docs/17 stage 2c-2.) */
-export type MomentSchedule = { before: string[]; after: string[]; afterPart: Partial<Record<AfterPart | "scene", string[]>> };
+export type MomentSchedule = { before: string[]; after: string[]; afterPart: Partial<Record<AfterPart, string[]>> };
 export function momentSchedule(moment: Moment): MomentSchedule {
   const own = scenesAt(moment);
   const sided = (sign: 1 | -1) => own.filter((scene) => typeof scene.priority === "number" && Math.sign(scene.priority) === sign)
@@ -75,7 +75,7 @@ export function momentSchedule(moment: Moment): MomentSchedule {
 }
 
 /**
- * The scenes of a landmark's observation (`# at: observe <landmark>`; docs/17 stage 3a), in play order: by priority (smaller
+ * The scenes of an observation (`# at: observe <observation>`; docs/17 stage 3a), in play order: by priority (smaller
  * first; any sign: the observation has no main part), the same priority in written order within a place file, then by file name.
  */
 export function observeScenes(landmarkId: string): string[] {

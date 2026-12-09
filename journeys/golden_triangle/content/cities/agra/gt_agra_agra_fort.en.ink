@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // アーグラ城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_agra_fort
+::: observation agra_agra_fort
 name: Agra Fort
 description: Behind the red walls is an octagonal tower with a view of the Taj in the distance. In a tour group, there is one old man who does not move.
 image_asset: gt_img_agra_agra_fort
-scene: gt_agra_main_agra_fort_battle
-observation: false
 clues:
 :::
 

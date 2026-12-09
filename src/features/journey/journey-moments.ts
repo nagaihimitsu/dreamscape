@@ -37,19 +37,14 @@ const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? city
 
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 
-/** Whether the occasion has run or started its main part: its scene (a visit's: its landmark's scene, with its guide and observation; docs/17 stage 3b). */
+/** Whether the occasion has run or started its main part: its scene. */
 const mainPartBegun = (occasion: NonNullable<GameState["occasion"]>) =>
   occasion.ran.includes("scene") || occasion.at === "main:scene";
 
-/**
- * Whether a 話's own scene has begun (docs/17 stage 2b): its occasion from the map has started or run its scene; a landmark's scene
- * (its map event has the scene's ID; docs/17 stages 2c-2, 3c-1), its landmark's visit one of its parts.
- */
+/** Whether a 話's own scene has begun (docs/17 stage 2b): its occasion from the map (the map event has the scene's ID) has started or run it. */
 function storySceneBegun(state: GameState, sceneId: string): boolean {
   const occasion = state.occasion;
-  if (occasion?.eventId !== sceneId) return false;
-  if (occasion.kind === "visit") return mainPartBegun(occasion);
-  return occasion.kind === "scene" && occasion.sceneId === sceneId && mainPartBegun(occasion);
+  return occasion?.eventId === sceneId && occasion.kind === "scene" && occasion.sceneId === sceneId && mainPartBegun(occasion);
 }
 
 /**
@@ -58,7 +53,7 @@ function storySceneBegun(state: GameState, sceneId: string): boolean {
  * yet: a replay of a done one shows no title. A load or a resumed save is no change, so a scene the save brings back shows none either.
  */
 export function openingStoryId(previous: GameState, next: GameState): string | null {
-  const sceneId = next.occasion?.kind === "scene" ? next.occasion.sceneId : next.occasion?.kind === "visit" ? next.occasion.eventId ?? undefined : undefined;
+  const sceneId = next.occasion?.kind === "scene" ? next.occasion.sceneId : undefined;
   return sceneId && storyScene(sceneId) && !next.doneSceneIds.includes(sceneId) && storySceneBegun(next, sceneId) &&
     !storySceneBegun(previous, sceneId) ? sceneId : null;
 }

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // アンベール城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark jaipur_amber_fort
+::: observation jaipur_amber_fort
 name: Amber Fort
 description: A fort with walls that follow the hill. In a corner of the courtyard, a young painter is drawing the fort with a very fine brush.
 image_asset: gt_img_jaipur_amber_fort
-scene: gt_jaipur_main_amber_fort_battle
-observation: false
 clues:
 :::
 

@@ -55,7 +55,7 @@
           {
             "textJa": "針は三時のままなのに、理由を聞いたら、ちょっと違って見えるね",
             "when": {
-              "landmarkVisited": "mihon_clock_tower"
+              "sceneStarted": "smp_mihon_main_clock_tower_battle"
             }
           },
           "ねえ、あの時計、ずっと三時で止まってるんだって。どうしてだろう？"

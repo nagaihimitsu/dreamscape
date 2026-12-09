@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // スフォルツェスコ城の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦と道中交流（バトルの後の「弦を一本、余らせて」）。
 
-::: landmark castello_sforzesco
+::: observation castello_sforzesco
 name: Sforza Castle
 description: In the castle courtyard, a father is protecting his own nose.
 image_asset: castello_courtyard_photo
-scene: milano_castello_01
 clues: castello_bona_tower castello_public_courtyard castello_sala_asse castello_court_reception castello_pieta_hospital castello_pieta_rework
 :::
 
 ::: clue castello_bona_tower
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: hotspot
 title: A tall tower in the courtyard
 description: In the courtyard photo, a tall tower rises from the brick walls. This is the Tower of Bona of Savoy. Do not judge the castle's history only by its defensive look; think also about its role as a home for the court and, later, as a museum.
 :::
 
 ::: clue castello_public_courtyard
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: hotspot
 title: People walking inside the walls
 description: In the courtyard in the photo, people come and go between the gates and signs. The old castle is now also a place with museums and cultural spaces. Even if the building's outer shape remains, the reasons people visit and the way it is used have changed.
 :::
 
 ::: clue castello_sala_asse
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: Tree shade spreading from the walls to the ceiling
 description: In the Sala delle Asse, a decoration by Leonardo, like an arbor of branches and knotted cords, spreads from the walls to the ceiling. No real trees were planted; it is a painted space. This room is not in the courtyard photo, so you check it on a card based on official sources.
 :::
 
 ::: clue castello_court_reception
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: A painting for welcoming guests
 description: The Sala delle Asse was where the Sforza family welcomed guests and ambassadors. Leonardo, invited by Ludovico, decorated this room, and people met each other here. If you look at what the room was used for, not only what is painted, you can see the link between the court and art.
 :::
 
 ::: clue castello_pieta_hospital
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: Source: What the Pietà room used to be
 description: According to the castle museum, the room where the Rondanini Pietà is shown was once the Spanish Hospital, and sick soldiers were also cared for there. It is not in the courtyard photo.
 :::
 
 ::: clue castello_pieta_rework
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: Source: A statue he kept changing
 description: According to the castle museum, Michelangelo reworked this statue again and again for about the last ten years of his life. In today's display, you can walk around the statue and see it from many sides.
@@ -208,7 +207,7 @@ Each time her father smiled, the girl made the clay eyebrows look sterner. {hero
 === castello_pick ===
 # scene
 # title: One String to Spare
-# at: visit castello_sforzesco
+# at: scene milano_castello_01
 # priority: +1
 # person: milano_tino
 # background: milano_castello

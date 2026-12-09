@@ -97,6 +97,10 @@ export const tourismClueSchema = z
     "Hotspots need a region; document cards must not have one",
   );
 
+/**
+ * An observation (`::: observation <id>`; docs/17 stage 3c-2, the landmark of before: its name stays inside the code): its name,
+ * photos and clues. A scene opens it (`# observe:` and `-> observe ->`); one no scene opens keeps clues a scene gives.
+ */
 export const landmarkSchema = z
   .object({
     id,
@@ -108,18 +112,9 @@ export const landmarkSchema = z
     /**
      * More photos its observation shows after imageAssetId, in this order (2026-11-30): the player turns between them, and a
      * hotspot is on the one its clue names (the clue's imageAssetId). Each is an asset of the catalog, none twice nor the
-     * imageAssetId again, and only where the visit has an observation (content:build checks). Without it, the one photo.
+     * imageAssetId again (content:build checks). Without it, the one photo.
      */
     observationImageAssetIds: uniqueIds.optional(),
-    /**
-     * The landmark's scene (docs/17 stage 2c-2): a `# scene` without `# at:` its visit starts, with its quiz or a special (reasoning)
-     * quiz: a map scene, the map event of its ID (docs/17 stage 3c-1). Its guide and observation are written in it (stage 3b: the guide a plain
-     * knot it calls, `-> <knot> ->`; the observation its `# observe:` and `-> observe ->`). Without it the landmark has none: one that
-     * keeps the clues of a scene's reasoning quiz.
-     */
-    sceneId: id.optional(),
-    /** false: the landmark has no observation (no scene opens one; stage 2b). */
-    observation: z.boolean().optional(),
     clueIds: uniqueIds,
   })
   .strict();
@@ -133,10 +128,7 @@ export const tourismCatalogSchema = z
   })
   .strict();
 
-/** Whether the landmark has an observation (it has unless `observation: false`): a scene opens it with `-> observe ->`. */
-export const hasObservation = (landmark: { observation?: boolean }) => landmark.observation !== false;
-
-/** The photos a visit's observation shows, in order: the landmark's imageAssetId, then its observationImageAssetIds. */
+/** The photos an observation shows, in order: the landmark's imageAssetId, then its observationImageAssetIds. */
 export function observationPhotoIds(landmark: { imageAssetId: string; observationImageAssetIds?: readonly string[] }): string[] {
   return [landmark.imageAssetId, ...(landmark.observationImageAssetIds ?? [])];
 }

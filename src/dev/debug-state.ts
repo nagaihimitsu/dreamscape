@@ -9,7 +9,7 @@ import type { GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
-  atPlace, cityFinaleSceneId, cityStart, completedCity, finishMapScene, isHotelInsert, openEpilogueScene, openLandmarkVisitAt, openQuizScene,
+  atPlace, cityFinaleSceneId, cityStart, completedCity, finishMapScene, isHotelInsert, landmarkOfMapScene, landmarkSceneId, openEpilogueScene, openLandmarkAt, openQuizScene,
   playCityToFinaleResult, cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
@@ -77,21 +77,23 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
   const atTourOnly = (landmarkId: string | null | undefined, eventId?: string) => (!!landmarkId && tourOnly.has(landmarkId)) ||
     (eventId !== undefined && tourOnly.has(travel.events.find((event) => event.id === eventId)?.placeId ?? ""));
   const mark = (target: DebugTarget, tour: boolean): DebugTarget => (tour ? { ...target, ...TOUR_ONLY } : target);
-  // A landmark's visit runs its scene (its guide, observation and quiz; docs/17 stage 3b): one without a scene (one that keeps the
-  // clues of a scene's reasoning quiz, stage 2c-1) is no visit to open.
-  const visited = landmarks.filter((item) => item.cityId === cityId && item.sceneId);
+  // A landmark's scene (its guide, observation and quiz; docs/17 stage 3b), the one its map event opens (landmarkSceneId; stage 3c-2):
+  // a landmark with none at its place (one that keeps the clues of a scene's reasoning quiz, stage 2c-1) is not listed.
+  const visited = landmarks.flatMap((item) => {
+    const sceneId = item.cityId === cityId ? landmarkSceneId(item.id) : undefined;
+    return sceneId ? [{ ...item, sceneId }] : [];
+  });
   // The city's last map scene (its epilogue follows it; scenario-builders.ts cityFinaleSceneId).
   const finale = cityFinaleSceneId(cityId);
   return {
     tourism: visited.map((item) => mark({ id: item.id, name: item.nameJa }, atTourOnly(item.id))),
-    // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks' (`scene:`), opened from their visits, and its last map
+    // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks', opened as their map events open them, and its last map
     // scene, opened from its map event.
     battle: [
-      ...landmarks.filter((item) => item.cityId === cityId && item.sceneId)
-        .map((item) => mark({ id: item.sceneId!, name: sceneById(item.sceneId!)?.title ?? item.nameJa }, atTourOnly(item.id, item.sceneId))),
+      ...visited.map((item) => mark({ id: item.sceneId, name: sceneById(item.sceneId)?.title ?? item.nameJa }, atTourOnly(item.id, item.sceneId))),
       ...(finale ? [mark({ id: finale, name: sceneById(finale)?.title ?? finale }, atTourOnly(undefined, finale))] : []),
     ],
-    // A landmark's visit's scenes (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
+    // The scenes at a landmark's scene or place (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
       .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
     // Ordinary dates, the confession (2026-11-16) and her answer to a deferral, each opened after Debug's records of what it
@@ -248,7 +250,7 @@ export function createDebugState(settings: DebugSettings): GameState {
   const ticket = rollTickets[settings.roll];
   switch (settings.scene) {
     case "free": return openFreeTime(state, settings.id, settings);
-    case "tourism": return openLandmarkVisitAt(state, settings.id);
+    case "tourism": return openLandmarkAt(state, settings.id);
     case "battle": return openQuizScene(state, settings.id, ticket);
     case "encounter": return startDebugInsertedScene(state, settings.id, ticket);
     case "date": return settings.before ? dateBeforeStory(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
@@ -291,7 +293,7 @@ export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
   const cityId = launch.cityId ?? defaultDebugCityId;
   const offered = debugFlagIds(cityId);
   const landmarkId = landmarkOfScene(launch.id);
-  const visit = landmarkId ? sceneById(landmarks.find((item) => item.id === landmarkId)?.sceneId ?? "") : undefined;
+  const visit = landmarkId ? sceneById(landmarkSceneId(landmarkId) ?? "") : undefined;
   const flags = [...new Set([...launch.flags ?? [], ...neededFlags(scenes.find((scene) => scene.id === launch.id)?.when), ...neededFlags(visit?.when)])]
     .filter((id) => offered.includes(id));
   const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, cityId, progress: "initial", stories: [...ids], ...(flags.length ? { flags } : {}) });
@@ -355,7 +357,7 @@ export function debugSceneLocation(settings: DebugSettings, state: GameState): s
     return `${place?.nameJa ?? state.travel.currentPlaceId}（${state.travel.day}日目 ${clockText(state.travel.minute)}）`;
   }
   const landmarkId = settings.scene === "tourism" ? settings.id
-    : settings.scene === "battle" ? landmarks.find((item) => item.sceneId === settings.id)?.id
+    : settings.scene === "battle" ? landmarkOfMapScene(settings.id)?.id
       : settings.scene === "encounter" ? landmarkOfScene(settings.id)
         : undefined;
   const destinationId = settings.scene === "date" ? dates.find((item) => item.id === settings.id)?.destinationId : undefined;

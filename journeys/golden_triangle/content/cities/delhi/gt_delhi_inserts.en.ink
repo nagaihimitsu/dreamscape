@@ -580,30 +580,29 @@ They're both saying the same thing... They went out of their way to tell us, so 
     But... what if it's true? If we miss the train, our Agra hotel and everything else will shift
 - -> END
 
-::: landmark delhi_new_delhi_station
+::: observation delhi_new_delhi_station
 name: New Delhi Railway Station
 description: The station where trains to Agra leave. In front of the station, a kind person tells you that the train is canceled.
 image_asset: gt_img_delhi_station_front
-observation: false
 clues: gt_delhi_clue_station_vest gt_delhi_clue_dubey_announcement gt_delhi_clue_station_office
 :::
 
 ::: clue gt_delhi_clue_station_vest
-landmark: delhi_new_delhi_station
+observation: delhi_new_delhi_station
 kind: document
 title: Name tag, vest and radio
 description: A young man in a white shirt with a name tag, and a man in a reflective vest with a radio. Both look like station staff. In 2022, eleven people pretending to be ticket checkers were caught at New Delhi Railway Station. Many had fake hiring letters and ID cards, and wore a white shirt and black trousers, the same as the ticket checkers often seen on the platforms.
 :::
 
 ::: clue gt_delhi_clue_dubey_announcement
-landmark: delhi_new_delhi_station
+observation: delhi_new_delhi_station
 kind: document
 title: A former announcer's story
 description: “Information about canceled or delayed trains is given through the station's public address system and the station's notice boards. A person who stops customers outside the station and tells them a train is canceled is, as far as I know, not from the station. If you are not sure, please check at a counter inside the station or call 139.” This is what we heard from Mr. Dubey, who made the station announcements for thirty years, at Lodhi Garden.
 :::
 
 ::: clue gt_delhi_clue_station_office
-landmark: delhi_new_delhi_station
+observation: delhi_new_delhi_station
 kind: document
 title: The "government-approved" sign
 description: At the entrance of an alley across the road is a sign in English. Government-approved tourist information office. The arrow points to the back of the alley. According to the safety information of Japan's Ministry of Foreign Affairs, the India Tourism Office does not arrange tours. In 2019, the Delhi Police told private travel agencies not to use the government logo on their signs.

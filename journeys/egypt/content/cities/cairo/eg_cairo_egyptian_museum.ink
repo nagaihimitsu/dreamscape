@@ -28,58 +28,57 @@ INCLUDE modules.ink
 //   58人のうち8人）、sub E1 と Wikipedia「Egyptian Museum」（マリエットの墓、2021年の王のミイラの移送）、ルクソール調査の小話4（出勤簿）。
 // イドリース・ひまわりの種・原稿が消えた件は、ゲームの架空【仮定】。
 
-::: landmark cairo_egyptian_museum
+::: observation cairo_egyptian_museum
 name: エジプト考古学博物館
 description: タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が、青い顔で最終章を広げている。
 image_asset: eg_img_cairo_egyptian_museum
-scene: eg_cairo_special_b_egyptian_museum
 clues: eg_clue_cairo_museum_no_curse_text eg_clue_cairo_museum_corelli_letter eg_clue_cairo_museum_canary eg_clue_cairo_museum_saqqara_curse eg_clue_cairo_museum_mariette_grave eg_obs_cairo_museum_facade eg_obs_cairo_museum_moved_out
 :::
 
 ::: clue eg_clue_cairo_museum_no_curse_text
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: document
 title: 第一章の年表
 description: エドマンドの原稿の束のいちばん下の一枚。1922年11月29日、ツタンカーメンの墓が開かれる。1923年2月16日、カーターが王の眠る部屋を開ける。卿が亡くなる2週間前、小説家コレッリの手紙が雑誌に載る。その後、「王の墓で呪いが見つかった」と書く新聞が出はじめる。1923年4月5日、卿が亡くなる。
 :::
 
 ::: clue eg_clue_cairo_museum_corelli_letter
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: document
 title: 雑誌の切り抜き
 description: 卿が亡くなる2週間前、作家マリー・コレッリが、封じられた墓に入る者には「恐ろしい罰」があるとする古い本を引いた手紙を、ニューヨークの雑誌に載せた。
 :::
 
 ::: clue eg_clue_cairo_museum_canary
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: document
 title: カナリアの噂
 description: カーターの家の鳥かごで、カナリアがコブラにやられた。王の額の飾りと同じコブラだと噂になった（1922年12月22日のニューヨーク・タイムズが伝えた話）。
 :::
 
 ::: clue eg_clue_cairo_museum_saqqara_curse
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: document
 title: 古い墓の呪いの文
 description: 本物の墓の呪いの文は、ごくまれにある。古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にあり、墓を守る神官に向けたものらしい。
 :::
 
 ::: clue eg_clue_cairo_museum_mariette_grave
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: document
 title: 前庭の墓
 description: 博物館の前庭に、博物館のもとを作ったフランス人マリエットの墓がある。生涯をかけて集めた品々のそばに葬られることを望み、1902年に博物館が今の場所へ移ったとき、墓も庭へ移された。
 :::
 
 ::: clue eg_obs_cairo_museum_facade
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: hotspot
 title: 赤い壁と入口のアーチ
 description: 1895年の国際設計競技で、フランスの建築家マルセル・ドゥルニョンの案が選ばれた。館はアッバース・ヒルミー2世のもとで、1902年に開いた。
 :::
 
 ::: clue eg_obs_cairo_museum_moved_out
-landmark: cairo_egyptian_museum
+observation: cairo_egyptian_museum
 kind: hotspot
 title: 王たちが出ていった扉
 description: 2021年4月3日の夜、王18人と女王4人のミイラが、この館から文明博物館へ移った。金色の車22台が、王の治めた順に並んで、約5kmを走った。
