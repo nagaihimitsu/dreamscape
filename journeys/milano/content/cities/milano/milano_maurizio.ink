@@ -17,7 +17,7 @@ title: 別々に見て、ここで会う
 description: サン・マウリツィオ教会の仕切りの両側から、一つずつ色を持ち帰る。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_castello_episode
+when: done milano_castello_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_san_maurizio_sound

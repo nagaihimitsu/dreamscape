@@ -10,7 +10,6 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
 import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { journeySchema } from "../src/content/journey-schemas";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
@@ -67,7 +66,6 @@ const runtimeSchemas = {
   "presentation/own-artwork.json": ownArtworkCatalogSchema,
   // Read by the credits list (src/content/credits.ts); content:build checks it against the served sounds (scripts/sound-files.ts).
   "presentation/sounds.json": soundCatalogSchema,
-  "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
   "romance/balance.json": balanceSchema,
   "romance/date_catalog.json": dateCatalogSchema,

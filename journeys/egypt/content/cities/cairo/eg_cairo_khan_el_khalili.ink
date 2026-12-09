@@ -59,16 +59,6 @@ title: 路地の奥
 description: 市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。
 :::
 
-::: episode eg_cairo_main_khan_el_khalili
-kind: episode
-landmark: cairo_khan_el_khalili
-when: flag eg_letter_read_1
-title: 全部売れる店
-description: 着いた晩に舟を買った露店で、ほかの十一艘の行き先を聞く。
-clear_title: 十艘の行き先
-clear_description: 「十二艘とも売った」はずの帳面に、売り先は十。一艘は娘の誕生日の贈り物に。もう一艘は、はじめから露店に来ていなかった。
-:::
-
 // 観光案内。
 // 市場の下の墓（クイズ1）・宮殿の町（クイズ2）・カフェの客（クイズ3）は言わない。
 // 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（着いた晩に自分も値切ったので、比べて笑う）。
@@ -117,6 +107,8 @@ clear_description: 「十二艘とも売った」はずの帳面に、売り先�
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene
 # title: 全部売れる店
+# when: flag eg_letter_read_1
+# on_done: count cairo_stories
 # on_done: clue eg_clue_cairo_adly_ledger
 # person: eg_adly
 # person: eg_hazem
@@ -573,7 +565,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 // カリームの欲しいもの：ラジオの曲の歌い出しを、客より早く当てること。客の話を短くまとめて返す癖も、そのまま。
 // 本筋の後（# priority: +1）。本筋がまだなら噂の行を出さない（cond。本筋は手紙の一度目の読みの後なので、この場面も同じ条件にした）。
 // 結果の選択肢に関係値は付けない（docs/13 4.4）。おまかせは clean_escape。
-// フィナーレの後（エピローグの前の街歩き）は出さない（# until: episode eg_cairo_finale。サラーハは台地で舟の中を見ているので、
+// フィナーレの後（エピローグの前の街歩き）は出さない（# until: done eg_cairo_finale_battle。サラーハは台地で舟の中を見ているので、
 // ムーサが「金の舟」を追ってくる理由がない。彼女も舟を開けた後。2026-12-07 の点検 G1-01）。
 === eg_cairo_khan_ahwa ===
 # scene
@@ -581,10 +573,10 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # at: visit cairo_khan_el_khalili
 # priority: +1
 # when: flag eg_letter_read_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # person: eg_karim
 # background: eg_bg_cairo_khan_el_khalili
-{ cond("episode eg_cairo_main_khan_el_khalili"):
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
     # speaker: narrator
     ハーゼムは、アドリーの店を出たところで「用事を思い出した」と言って、人ごみに消えた。
 }
@@ -637,7 +629,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 ラジオから、長い前奏が流れはじめた。隣の卓の客が、目を閉じた。
 # speaker: eg_karim
 ウンム・クルスームです。この前奏で、ぼくのほうが一秒早く当てました。……毎月第一木曜の夜に、何時間も歌った人です
-{ cond("episode eg_cairo_main_khan_el_khalili"):
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
     -> eg_cairo_khan_ahwa_rumor ->
 }
 # speaker: narrator

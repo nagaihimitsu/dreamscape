@@ -35,12 +35,10 @@ describe("reasoning quiz content contract", () => {
         expect(question.options.filter((option) => option.id === question.correctOptionId)).toHaveLength(1);
       }
     }
-    // Milan's episodes' quiz scenes have no reasoning round (the Last Supper's is an ordinary three-question quiz).
-    const milanEpisodes = result.journey.episodes.filter((episode) => episode.cityId === "milano" && episode.kind === "episode");
-    for (const episode of milanEpisodes) {
-      const quizScene = scene(result.tourism.landmarks.find((landmark) => landmark.id === episode.landmarkId)!.sceneId!);
-      expect(quizScene.reasoning).toBeUndefined();
-      expect(quizScene.quiz).toHaveLength(3);
+    // Milan's regular stops' scenes have no reasoning round (the Last Supper's is an ordinary three-question quiz).
+    for (const sceneId of ["milano_duomo_01", "milano_galleria_01", "milano_last_supper_01", "milano_castello_01"]) {
+      expect(scene(sceneId).reasoning).toBeUndefined();
+      expect(scene(sceneId).quiz).toHaveLength(3);
     }
   });
 

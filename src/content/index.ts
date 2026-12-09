@@ -1,6 +1,5 @@
 import type { z } from "zod";
 import { type localWordsCatalogSchema, type LocalWord } from "./local-words";
-import { type journeySchema } from "./journey-schemas";
 import type { TourismCatalog } from "./tourism-schemas";
 import type { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
 import { bundledParts, englishLoaders, partLoaders } from "./journey-part-files";
@@ -54,8 +53,6 @@ function withoutJapaneseHelp<T>(data: T): T {
 // development server and the unit tests open every journey at once). Each is the same array or object throughout.
 /** The words of the countries visited, of the journeys loaded (learning/local-words.json; `# local_word:` teaches one). */
 export const localWords: readonly LocalWord[] = trusted<typeof localWordsCatalogSchema>("learning/local-words.json").words;
-export const journeyConfig = trusted<typeof journeySchema>("progression/journey.json");
-export const episodes = journeyConfig.episodes;
 /**
  * The scenes content:build listed (place files, today's encounter catalogs; scene-schemas.ts).
  * content:build checks the file against generatedScenesSchema as it writes it (scripts/content-outputs.ts), and the schema
@@ -345,9 +342,5 @@ export type { LocalWord } from "./local-words";
 export type { GlossaryTerm, ListedTerm } from "./glossary";
 export type { Tour, TourStep, TourLeg, TourEventStep, TourOffer } from "./tour-schemas";
 export type { Outfit, Shop } from "./shop";
-export type {
-  EpisodeDefinition,
-  JourneyConfig,
-} from "./journey-schemas";
 
 export { encounters } from "./encounters";

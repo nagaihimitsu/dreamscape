@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { journeySchema } from "../src/content/journey-schemas";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { balanceSchema, dateCatalogSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
@@ -23,14 +22,13 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   if (!journeys.length) throw new Error(`最後の content:build に旅行編「${journeyId}」がありません。登録されている旅行編: ${catalog.journeys.map((journey) => journey.id).join(", ")}`);
   const scenes = generatedScenesSchema.parse(read("scenes.json"));
   const stories = read("stories.json") as Record<string, string>;
-  const progression = journeySchema.parse(read("content/progression/journey.json"));
   // The items only (the merged catalog keeps the encounters in their authoring form).
   const items = (read("content/encounters/catalog.json") as { items: { id: string; nameJa: string }[] }).items;
   const memoryIds = Object.keys(presentationSchema.parse(read("content/romance/presentation.json")).memories);
   const itemIds = items.map((item) => item.id);
   const balance = balanceSchema.parse(read("content/romance/balance.json"));
   const shared = {
-    tours: tourCatalogSchema.parse(read("tours.json")), episodes: progression.episodes,
+    tours: tourCatalogSchema.parse(read("tours.json")),
     dates: dateCatalogSchema.parse(read("content/romance/date_catalog.json")).dates, romance: progressionSchema.parse(read("content/romance/progression.json")),
     profiles: responseProfileCatalogSchema.parse(read("content/romance/response_profiles.json")).profiles,
     items,

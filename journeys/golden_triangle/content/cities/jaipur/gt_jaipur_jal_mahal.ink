@@ -38,7 +38,7 @@ description: 湖の宮殿を眺めながら、手のひらの模様に隠した�
 === gt_jaipur_date_jal_mahal ===
 # scene: date
 # title: 手のひらに隠した名前
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # on_done: money -340
 { cond("time night"):
@@ -82,7 +82,7 @@ description: 湖の宮殿を眺めながら、手のひらの模様に隠した�
 # voice: gt_jaipur_date_jal_mahal_farhana_009
 いつか、扇風機と鏡のある自分のお店を持つのが夢
 // 結婚式（フィナーレ）の後にも選べるので、式の前と後で入りの言葉を分ける（2026-12-03）。
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
     # voice: gt_jaipur_date_jal_mahal_023
@@ -267,7 +267,7 @@ description: 湖の宮殿を眺めながら、手のひらの模様に隠した�
 # speaker: heroine
 # voice: gt_jaipur_date_jal_mahal_019
 手が使えないと、何にもできないね。やってもらうの、慣れてないから、変な感じ。でも、今日は、ちょっと楽しかった
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_jaipur_date_jal_mahal_022

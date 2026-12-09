@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dates, episodes, progression } from "../content";
+import { dates, progression } from "../content";
 import { LEAF_KINDS, type Condition, type Leaf } from "../content/condition-schemas";
 import { canConfessSuccessfully, completedDateCount, meets } from "./conditions";
 import { createGame, getDateAvailability, type GameState } from "./game";
@@ -7,22 +7,15 @@ import { sleepAtHotel } from "./travel-game";
 
 const base = createGame();
 const at = (minute: number): GameState => ({ ...base, travel: { ...base.travel, minute } });
-/** The new game's city: its ordinary dates, and a state where its episodes are done (an ordinary date opens). */
+/** The new game's city: its ordinary dates, and a state where its first story is counted (`# on_done: count <city>_stories`; an
+ * ordinary date opens). */
 const ordinaryHere = dates.filter((date) => date.kind === "normal" && date.chapterId === base.currentCityId).map((date) => date.id);
-const datesOpen: GameState = { ...base,
-  completedEpisodeIds: episodes.filter((episode) => episode.cityId === base.currentCityId).map((episode) => episode.id) };
+const datesOpen: GameState = { ...base, counts: { [`${base.currentCityId}_stories`]: 1 } };
 /** The confession's thresholds met (romance/progression.json): the relationship values and the ordinary dates it counts. */
 const ready: GameState = { ...base, affection: progression.confession.minAffection, trust: progression.confession.minTrust,
   spark: progression.confession.minSpark, playedDateIds: ordinaryHere.slice(0, progression.confession.minCompletedDates) };
 /** Each leaf: a state where it is true and one where it is false (both from a new game). */
 const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> = {
-  episodeCompleted: [{ episodeCompleted: "e1" }, { ...base, completedEpisodeIds: ["e1"] }, { ...base, completedEpisodeIds: ["e2"] }],
-  episodesCompleted: (() => {
-    const city = episodes[0].cityId;
-    const own = episodes.filter((episode) => episode.cityId === city).map((episode) => episode.id);
-    return [{ episodesCompleted: { city, atLeast: 1 } }, { ...base, completedEpisodeIds: own.slice(0, 1) },
-      { ...base, completedEpisodeIds: episodes.filter((episode) => episode.cityId !== city).map((episode) => episode.id) }];
-  })(),
   cityCompleted: [{ cityCompleted: "c1" }, { ...base, completedCityIds: ["c1"] }, base],
   landmarkVisited: [{ landmarkVisited: "l1" }, { ...base, visitedLandmarkIds: ["l1"] }, base],
   sceneDone: [{ sceneDone: "x1" }, { ...base, doneSceneIds: ["x1"], seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x1"] }],
@@ -170,20 +163,6 @@ describe("meets", () => {
     expect(meets({ ...base, activeScene: { sceneId: "x1" } as unknown as GameState["activeScene"] }, { sceneStarted: "x1" })).toBe(true);
     expect(meets({ ...base, seenSceneIds: ["x1"] }, { sceneStarted: "x1" })).toBe(true);
     expect(meets({ ...base, activeScene: { sceneId: "x2" } as unknown as GameState["activeScene"] }, { sceneStarted: "x1" })).toBe(false);
-  });
-
-  it("counts a city's episodes as the old chapter rule did, for every city", () => {
-    const chapterDone = (state: GameState, cityId: string) =>
-      state.completedEpisodeIds.some((id) => episodes.some((episode) => episode.id === id && episode.cityId === cityId));
-    for (const cityId of new Set(episodes.map((episode) => episode.cityId)))
-      for (const episode of episodes) {
-        const state = { ...base, completedEpisodeIds: [episode.id] };
-        expect(meets(state, { episodesCompleted: { city: cityId, atLeast: 1 } })).toBe(chapterDone(state, cityId));
-      }
-    const city = episodes[0].cityId;
-    const own = episodes.filter((episode) => episode.cityId === city).map((episode) => episode.id);
-    expect(meets({ ...base, completedEpisodeIds: own }, { episodesCompleted: { city, atLeast: own.length } })).toBe(true);
-    expect(meets({ ...base, completedEpisodeIds: own.slice(1) }, { episodesCompleted: { city, atLeast: own.length } })).toBe(false);
   });
 
   it("counts an item ever obtained whatever its status", () => {

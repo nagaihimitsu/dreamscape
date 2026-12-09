@@ -195,7 +195,7 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに
-{ cond("episode eg_luxor_main_valley_of_kings"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも
 - else:

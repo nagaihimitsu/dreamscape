@@ -37,7 +37,7 @@ description: トラックの音の横で、父と息子のあいだの一人分�
 === gt_agra_date_guru_ka_taal ===
 # scene: date
 # title: 寒い国へは、夏だけ
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # background: gt_bg_agra_guru_ka_taal
 # speaker: narrator

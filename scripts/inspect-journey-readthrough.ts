@@ -22,17 +22,17 @@ const presentation = read("content/romance/presentation.json") as { backgrounds:
 const tourism = read("content/tourism/catalog.json") as {
   landmarks: { id: string; cityId: string; nameJa: string; sceneId?: string; observation?: boolean }[];
 };
-// The map events by place: the landmark a visit opens (an episode's, or a special's: its landmark's quiz scene), a date, a city's finale.
-const progressionJson = read("content/progression/journey.json") as { episodes: { id: string; kind: string; cityId: string; landmarkId: string | null }[] };
+// The map events by place: the landmark a visit opens (its scene's map event; docs/17 stage 3c-1), a date, another map scene.
+const scenes = generatedScenesSchema.parse(read("scenes.json")).scenes;
 const dateJson = read("content/romance/date_catalog.json") as { dates: { id: string }[] };
 const events = journey.cities.flatMap((city) => (read(`content/travel/${city.id}.json`) as { events: { id: string; placeId: string }[] }).events.map((event) => {
-  const episode = progressionJson.episodes.find((item) => item.id === event.id);
-  const landmarkId = episode?.kind === "episode" ? episode.landmarkId : tourism.landmarks.find((item) => item.sceneId === event.id)?.id;
-  return { placeId: event.placeId, ...(landmarkId ? { landmarkId } : {}), ...(dateJson.dates.some((item) => item.id === event.id) ? { dateId: event.id } : {}),
-    ...(episode?.kind === "city_finale" ? { finaleCityId: episode.cityId } : {}) };
+  const landmarkId = tourism.landmarks.find((item) => item.sceneId === event.id)?.id;
+  const dateId = dateJson.dates.some((item) => item.id === event.id) ? event.id : undefined;
+  const sceneId = !landmarkId && !dateId && scenes.some((scene) => scene.id === event.id) ? event.id : undefined;
+  return { placeId: event.placeId, ...(landmarkId ? { landmarkId } : {}), ...(dateId ? { dateId } : {}), ...(sceneId ? { sceneId } : {}) };
 }));
 const lines = journeyReadthrough({
-  scenes: generatedScenesSchema.parse(read("scenes.json")).scenes,
+  scenes,
   stories: read("stories.json"),
   landmarks: tourism.landmarks,
   cityIds: journey.cities.map((city) => city.id),

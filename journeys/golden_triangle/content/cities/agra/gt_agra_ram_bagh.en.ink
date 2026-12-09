@@ -37,7 +37,7 @@ description: In the garden of the emperor who cried over melons, a list of compl
 === gt_agra_date_ram_bagh ===
 # scene: date
 # title: The Emperor's List of Complaints
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # on_done: money -80
 # background: gt_bg_agra_ram_bagh

@@ -22,7 +22,7 @@ import { clueRecordedNotice } from "../../src/features/tourism/clue-source";
 
 const RAIN = "smp_obs_mihon_market_rain";
 const MARKET = "mihon_market";
-const TOWER_EVENT = "smp_mihon_main_clock_tower";
+const TOWER_EVENT = "smp_mihon_main_clock_tower_battle";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 const MAP = ["travel", "wait", "rest", "rent", "depart", "read_epilogue"];
 const kept = [...scenes];

@@ -40,7 +40,7 @@ description: 同じ形の部屋の迷路で探し合ったかくれんぼ。廊�
 === gt_jaipur_date_nahargarh_fort ===
 # scene: date
 # title: 同じ形の部屋
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # background: gt_bg_jaipur_nahargarh_fort
 # speaker: narrator

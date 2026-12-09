@@ -17,7 +17,7 @@ import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 import { zodIssues } from "../fixtures/zod-issues";
 
 const BIKE = "rental_bicycle";
-const EPISODE = "smp_mihon_main_clock_tower";
+const EPISODE = "smp_mihon_main_clock_tower_battle";
 const TOWER = "mihon_clock_tower";
 const HOTEL = "mihon_hotel";
 

@@ -298,7 +298,7 @@ title: One Word Before Looking Back
 description: In front of Hayez's The Kiss at Brera, she chooses for herself the words of the one who says goodbye.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_last_supper_episode
+when: done milano_last_supper_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_brera_date

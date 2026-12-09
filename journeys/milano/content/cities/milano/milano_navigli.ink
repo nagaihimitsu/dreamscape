@@ -16,7 +16,7 @@ title: 拍を外して歩く
 description: 夜のナヴィリオで歩く速さが合わない。その理由を彼女から話す。
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_night_landmark
 repeatable: false
@@ -155,7 +155,7 @@ title: 片方だけの手袋
 description: 洗濯屋小路で、落とし物をどう待つかで意見が割れる。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_castello_episode
+when: done milano_castello_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_navigli_date

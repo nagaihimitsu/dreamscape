@@ -298,7 +298,7 @@ title: 振り返る前のひとこと
 description: ブレラの《接吻》を前に、彼女は別れる側の台詞を自分で選ぶ。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_last_supper_episode
+when: done milano_last_supper_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_brera_date

@@ -450,7 +450,7 @@ Reports come from the person themselves
 # images: gt_sns_ramkishan_application
 # where: The desk at home
 # when: done gt_delhi_main_qutb_minar_battle
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 My daughter and I wrote a university application
 
 = heroine

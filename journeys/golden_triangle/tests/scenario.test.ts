@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dates, episodes } from "../../../src/content";
+import { dates, landmarks } from "../../../src/content";
 import { getJourney } from "../../../src/content/journeys";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
-import { startEpisode } from "../../../src/domain/chapter";
 import { advanceCompletedJourneyCity, getNextCity } from "../../../src/domain/city-travel";
 import { isDateUnlockedForTravel } from "../../../src/domain/date-rules";
 import { meets } from "../../../src/domain/conditions";
@@ -14,7 +13,7 @@ import { activeSceneEntry } from "../../../src/domain/scene";
 import { answerSceneQuiz } from "../../../src/domain/scene-quiz";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
-import { cityEpilogueId, correctAnswer, playFinale, sceneCallStep, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { cityEpilogueId, cityFinaleSceneId, correctAnswer, playFinale, sceneCallStep, startMapScene, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 type Save = (state: GameState) => GameState;
 const firstAction = (state: GameState) => applyPlayerAction(state, playerActionChange(listPlayerActions(state)[0], () => 0), () => 0);
@@ -118,22 +117,23 @@ describe("authored Golden Triangle journey", () => {
       if (cityId === "agra") expect(welcomedAlbum.slice(arrivalAlbum.length).map((entry) => entry.imageId)).toContain("gt_album_a006");
       // Only Delhi's arrival gives something when it ends: Kamla's memo (its knot's head # on_done: item).
       expect(welcomedInventory).toEqual({ ...arrivalInventory, ...(cityId === "delhi" ? { gt_delhi_kamla_memo: "held" } : {}) });
-      const main = episodes.filter((episode) => episode.cityId === cityId && episode.kind === "episode").reverse();
+      // The city's landmarks with their scenes (its map events; docs/17 stage 3c-1).
+      const main = landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId).reverse();
       // The six dates at a destination.
       const ownDates = dates.filter((date) => date.chapterId === cityId && date.kind === "normal");
       expect(main).toHaveLength(4);
       expect(ownDates).toHaveLength(6);
       expect(ownDates.every((date) => !isDateUnlockedForTravel(state, date.id))).toBe(true);
       // Reverse the catalog order: sightseeing remains freely ordered.
-      for (const [index, episode] of main.entries()) {
-        state = startEpisode(state, episode.id);
+      for (const [index, landmark] of main.entries()) {
+        state = startMapScene(state, landmark.sceneId!);
         // The landmark's visit: its scene (its guide and quiz in it; docs/17 stage 3b) and the scenes after it.
-        expect(state.occasion?.landmarkId).toBe(episode.landmarkId);
+        expect(state.occasion?.landmarkId).toBe(landmark.id);
         state = playVisit(state, true);
         expect(state.completedCityIds).not.toContain(cityId);
         if (index === 0) {
-          // A date's chapter is completed by any local main episode, not by city completion.
-          expect(meets(state, { episodesCompleted: { city: cityId, atLeast: 1 } })).toBe(true);
+          // The city's dates wait for any one of its stories (a landmark's scene counts it: # on_done: count <city>_stories), not for its clear.
+          expect(meets(state, { count: { name: `${cityId}_stories`, atLeast: 1 } })).toBe(true);
           expect(ownDates.every((date) => isDateUnlockedForTravel(state, date.id))).toBe(true);
           expect(dates.filter((date) => date.chapterId !== cityId).every((date) => !isDateUnlockedForTravel(state, date.id))).toBe(true);
         }
@@ -152,13 +152,13 @@ describe("authored Golden Triangle journey", () => {
         expect(state.playedDateIds).toContain(date.id);
         expect(startDate(state, date.id)).toBe(state);
       }
-      const finale = episodes.find((episode) => episode.cityId === cityId && episode.kind === "city_finale")!;
+      const finale = cityFinaleSceneId(cityId)!;
       // A spent budget must not be reset to the initial grant at the next city. (Set in memory as a new revision, as Debug
       // replaces a state: the save below refuses a changed state of the saved revision as another tab's.)
       state = validateGameState({ ...state, revision: state.revision + 1, travelBudget: state.travelBudget - 111 });
       // The finale (a scene) leads on to the city's epilogue; the journey stays in the city, which the epilogue's end clears.
-      state = checkpoint(playFinale(checkpoint(state), finale.id, { answer: wrongAnswer, after: (next) => checkpoint(next) }));
-      expect(state.doneSceneIds).toContain(finale.sceneId);
+      state = checkpoint(playFinale(checkpoint(state), finale, { answer: wrongAnswer, after: (next) => checkpoint(next) }));
+      expect(state.doneSceneIds).toContain(finale);
       expect(state.currentCityId).toBe(cityId);
       expect(state.activeScene?.sceneId).toBe(cityEpilogueId(cityId));
       expect(state.completedCityIds).not.toContain(cityId);
@@ -177,7 +177,7 @@ describe("authored Golden Triangle journey", () => {
       // Agra's its last night (narration only); Jaipur, the last city, has no departure.
       const departureScenes = cityId === "delhi";
       expect(departed.leaving.occasion?.kind === "depart").toBe(cityId !== "jaipur");
-      const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "playedDateIds"] as const;
+      const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "counts", "completedCityIds", "playedDateIds"] as const;
       // The move itself keeps all of them (the last city does not move: its state is the one it left with); since the clear,
       // only the departure's scenes may change the money and the relationship.
       const moved = cityIndex < journey.cities.length - 1;
@@ -219,20 +219,21 @@ it("finishes the three-city story without any date or optional memory, in altern
       expect(step).toBeLessThan(200);
       state = firstAction(state);
     }
-    const main = episodes.filter((episode) => episode.cityId === city.id && episode.kind === "episode");
+    // The city's landmarks' scenes and its last map scene, the finale's (its map events; docs/17 stage 3c-1).
+    const main = landmarks.filter((landmark) => landmark.cityId === city.id && landmark.sceneId).map((landmark) => landmark.sceneId!);
     const order = [[1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0]][cityIndex];
-    const finale = episodes.find((episode) => episode.cityId === city.id && episode.kind === "city_finale")!;
-    for (const [position, episode] of [...order.map((index) => main[index]), finale].entries()) {
-      if (episode.kind === "city_finale") {
+    const finale = cityFinaleSceneId(city.id)!;
+    for (const [position, sceneId] of [...order.map((index) => main[index]), finale].entries()) {
+      if (sceneId === finale) {
         // A scene: its quiz answered the way the others are (right on every other round), on to its epilogue (below).
         const correctRound = (round: number) => round % 2 === 0;
-        state = roundtrip(playFinale(state, episode.id, { after: roundtrip,
+        state = roundtrip(playFinale(state, sceneId, { after: roundtrip,
           answer: (question, round) => correctRound(round) ? question.correctOptionId
             : question.options.find((answer) => answer.id !== question.correctOptionId)!.id }));
         continue;
       }
       // The landmark's scene (its guide and quiz in it; docs/17 stage 3b) and the scenes after it, back to free time.
-      state = startEpisode(state, episode.id);
+      state = startMapScene(state, sceneId);
       for (let step = 0; isSceneOpen(state); step++) {
         expect(step).toBeLessThan(300);
         const active = state.activeScene;
@@ -255,7 +256,7 @@ it("finishes the three-city story without any date or optional memory, in altern
           // A reasoning quiz's right evidence, on from an explanation, or the first action the screen offers.
           state = roundtrip(sceneCallStep(state) ?? firstAction(state));
       }
-      expect(state.completedEpisodeIds).toContain(episode.id);
+      expect(state.doneSceneIds).toContain(sceneId);
       expect(state.playedDateIds).toEqual([]);
       expect(state.memories).toEqual([]);
       expect(state.endingReached).toBe(false);

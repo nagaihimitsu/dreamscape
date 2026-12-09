@@ -16,7 +16,7 @@ title: Walking Off the Beat
 description: At night in the Navigli, your walking speeds don't match. She tells you why.
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_night_landmark
 repeatable: false
@@ -155,7 +155,7 @@ title: Just One Glove
 description: On Vicolo dei Lavandai, you don't agree on how to wait for someone's lost glove.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_castello_episode
+when: done milano_castello_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_navigli_date

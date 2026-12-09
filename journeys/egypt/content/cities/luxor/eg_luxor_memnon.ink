@@ -43,7 +43,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 === eg_luxor_date_memnon ===
 # scene: date
 # title: 聞こえた人のノート
-# when: episodes luxor >= 1
+# when: count luxor_stories >= 1
 # hint: ルクソールの観光を一つ終えてから
 # person: eg_gamal
 # background: eg_bg_luxor_memnon

@@ -34,7 +34,7 @@
 | `cities/mihon/mihon.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）の英語の名前と小話（`nameEn`・`facts`。名前などは時計塔の場所のファイルの欄 `::: destination`） | `destinations[0].nameEn: Invalid input: expected string, received undefined` |
 | `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
-| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内（頭の札のない knot）・観光地のクイズの場面（案内を `-> smp_mihon_clock_tower_guide ->` で呼び、`-> observe ->` で観察を出してからクイズ。2026-12-09、段階3b）・都市フィナーレのクイズの場面（フィナーレのエピソードの `scene:`。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
+| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内（頭の札のない knot）・観光地のクイズの場面（案内を `-> smp_mihon_clock_tower_guide ->` で呼び、`-> observe ->` で観察を出してからクイズ。2026-12-09、段階3b）・都市フィナーレのクイズの場面（同じIDの地図の出来事 `smp_mihon_finale_battle` から行く場面。会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地のクイズの場面とフィナーレの場面の頭に、題 `# title:`・地図に出る条件 `# when:`・都市の話の数 `# on_done: count mihon_stories` を書く（2026-12-09、段階3c-1で `::: episode` の欄はなくした）。観光地・観察の手がかり・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower_battle …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア）と、それを開くフィナーレの次の朝の場面（宿の `+2`、`# then: smp_mihon_epilogue`。見本の街のフィナーレの場面は頭に `then:` を書かないので、エピローグを始める必須の道）。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい | `No way to clear city mihon: no scene clears it` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
@@ -143,7 +143,7 @@
 
 1. 宿から時計塔へ移動し、観光「止まった針の理由」を選ぶ。観光案内を読み、観察ポイントを見て、時計番のトーマと通常戦（3問）。
 2. 都市の最初の観光を終えると、デート「三時までの席」を始められる。
-3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cも、訪ねると観光案内と観察のあとに推理クイズが始まる（どれも観光地の場面の中）。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件（時計塔の場所のファイルの欄 `::: episode smp_mihon_finale` の `when:`）に、時計塔・朝市・図書室の3つの対決を全部書いている。先に終える観光 `required_episodes:` は書かない）。
+3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cも、訪ねると観光案内と観察のあとに推理クイズが始まる（どれも観光地の場面の中）。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件（時計塔の場所のファイルのフィナーレの場面 `smp_mihon_finale_battle` の頭の `# when:`）に、時計塔・朝市・図書室の3つの場面を `done <場面>` で全部書いている）。
 4. 時計塔で都市フィナーレ「時計を動かす日」（5問）。
 5. エピローグを読んで都市をクリアし、旅が終わる（2都市目はない）。
 
@@ -152,17 +152,17 @@
 ## IDの付け方
 
 - 地点・観光地・デートの行き先：都市IDで始める（`mihon_clock_tower`、`mihon_tower_square`）。観光地の地点IDは観光地IDと同じにする。
-- それ以外のID（エピソード・対決・クイズ・問題・背景・画像・観察ポイント・デート・品物・交流）と台本のファイル名：接頭辞 `smp_` で始める（場所のファイルは `cities/mihon/smp_mihon_<場所>.ink`、ストーリーIDは `places/smp_mihon_<場所>`）。
-- 地図のイベントのIDは、対応するエピソード・特殊戦・デートのIDと同じにする。
+- それ以外のID（場面・クイズ・問題・背景・画像・観察ポイント・デート・品物・交流）と台本のファイル名：接頭辞 `smp_` で始める（場所のファイルは `cities/mihon/smp_mihon_<場所>.ink`、ストーリーIDは `places/smp_mihon_<場所>`）。
+- 地図のイベントのIDは、それが始める場面（観光地のクイズの場面・特殊戦・フィナーレ）かデートのIDと同じにする（2026-12-09、段階3c-1）。
 - 乗り物のID：旅行編の中だけで使うので、接頭辞 `smp_` を付けない（`rental_bicycle`）。`walk` は使えない（徒歩は最初からある）。セーブデータ（借りた乗り物）に入るので、公開したあとは変えない。見本では、任意の部分を外すときにIDと同じ文字列を消すので、絵の種類の名前（`kind` の `bicycle`）と違うIDにしている。
 
 会話（ストーリー）・クイズ・問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にします（[技術設計の「IDの付け方」](../../../docs/02_TECH_ARCHITECTURE.md#idの付け方) と同じ決まり）。頭は `<接頭辞>_<都市ID>` で、見本では `smp_mihon` です。
 
 | 種類 | 場面のID（knot の名前。全旅行編で1つずつ） | クイズID | 見本の例 |
 | --- | --- | --- | --- |
-| 観光地のクイズの場面 | `<頭>_main_<観光地>_battle`（観光地の場所のファイル `<頭>_<観光地>.ink` の knot。観光地の欄の `scene:`。話のIDと別にする） | なし（場面の問い） | `smp_mihon_main_clock_tower_battle` |
+| 観光地のクイズの場面 | `<頭>_main_<観光地>_battle`（観光地の場所のファイル `<頭>_<観光地>.ink` の knot。観光地の欄の `scene:` で、同じIDの地図の出来事から行く） | なし（場面の問い） | `smp_mihon_main_clock_tower_battle` |
 | 特殊戦B・C | `<頭>_special_b_<観光地>`、Cは `special_c`（観光地の欄の `scene:` が指す場面で、同じIDの地図の出来事から行く。手伝いの knot は `<場面>_claim`・`_press`） | なし（場面の問い） | `smp_mihon_special_b_market`、`smp_mihon_special_c_library` |
-| 都市フィナーレ | `<頭>_finale_battle`（会場の地点の場所のファイルの knot） | `<頭>_finale_quiz` | `smp_mihon_finale_battle`、`smp_mihon_finale_quiz` |
+| 都市フィナーレ | `<頭>_finale_battle`（会場の地点の場所のファイルの knot。同じIDの地図の出来事から行く） | `<頭>_finale_quiz` | `smp_mihon_finale_battle`、`smp_mihon_finale_quiz` |
 | 観光案内 | `<頭>_<観光地>_guide` | なし | `smp_mihon_market_guide` |
 | 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい。場面のIDは変わらない） | なし | `smp_mihon_clock_tower.ink`（`places/smp_mihon_clock_tower`） |
 | デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<行き先・出来事>`。デートの地点の場所のファイルの knot） | なし | `smp_mihon_date_tower_square` |
@@ -171,7 +171,7 @@
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`mihon_clock_tower` → `clock_tower`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前（`mihon_tower_square` → `tower_square`）。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語にする。
-- 観光地のクイズの場面の knot の名前は、話（エピソード）のIDと別にする（話のIDは地図の出来事のID。見本：話 `smp_mihon_main_clock_tower`、場面 `smp_mihon_main_clock_tower_battle`）。特殊戦の場面は、地図の出来事と同じID（見本：`smp_mihon_special_b_market`、`smp_mihon_special_c_library`。2026-12-08、[場面を1つにする](../../../docs/17_ONE_SCENE.md)の段階2c-2）。
+- 地図から行く場面（観光地のクイズの場面・特殊戦・フィナーレ）の knot の名前は、その地図の出来事のIDと同じ（見本：`smp_mihon_main_clock_tower_battle`、`smp_mihon_special_b_market`、`smp_mihon_special_c_library`、`smp_mihon_finale_battle`。2026-12-09、[場面を1つにする](../../../docs/17_ONE_SCENE.md)の段階3c-1で、話の欄とそのIDをなくした）。
 
 問題ID ＝ `<頭>_<観光地>_<要点>`。クイズの欄に使う。
 

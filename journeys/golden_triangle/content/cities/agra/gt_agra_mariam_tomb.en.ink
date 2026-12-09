@@ -38,7 +38,7 @@ description: In front of the grave of someone who was called by other names, you
 === gt_agra_date_mariam_tomb ===
 # scene: date
 # title: A Real Name
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # background: gt_bg_agra_mariam_tomb
 # speaker: narrator
@@ -125,7 +125,7 @@ Hey. If after you died, people started calling you by a different name, and ever
         The people who call you. Yeah. Maybe it's enough if there's one person who calls you properly.
     }
 -
-{ cond("episode gt_agra_main_itimad_tomb"):
+{ cond("done gt_agra_main_itimad_tomb_battle"):
     -> vimla_again
 - else:
     -> grandmother

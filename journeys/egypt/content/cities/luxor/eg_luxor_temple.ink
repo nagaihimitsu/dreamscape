@@ -61,7 +61,7 @@ INCLUDE modules.ink
 オベリスク……。あれ、一本だけ？　門の前って、ふつう二本で対になってない？
 # speaker: eg_captain_mahmoud
 片割れは、パリだ。そこまでは、船頭でも知ってる
-{ cond("episode eg_cairo_main_citadel"):
+{ cond("done eg_cairo_main_citadel_battle"):
     # speaker: heroine
     シタデルで、ラシードさんが言ってた。片割れは、ルクソールにもう一本残ってる、って
     # speaker: eg_rashid
@@ -88,17 +88,6 @@ INCLUDE modules.ink
 行こう。船は、ここで待ってる
 -> END
 
-::: episode eg_luxor_finale
-kind: city_finale
-when: episode eg_luxor_main_karnak
-when: episode eg_luxor_main_valley_of_kings
-scene: eg_luxor_finale_battle
-title: 分かる客
-description: 町の真ん中のルクソール神殿の前の岸。マフムード船長は、神殿の話が分かる客にだけ、舟の話をする。ラシードもハーゼムも、下りの舟を目当てに来ている。
-clear_title: 二つそろえて
-clear_description: 神さまも、年に一度、舟に乗ってこの神殿へ来た。分かる客になった二人に、船長は、舟の話をすると言った。
-:::
-
 // ───── ルクソールのフィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 相手はマフムード船長。ラシードとハーゼムは、聞く側に回される（ハーゼムは「案内人は答えを知ってるから、聞いても退屈だ」と黙らされる）。
 // 船長は、神殿の話を川の話に結んで返す（水が引いた岸・同じ水の上を通る舟・神さまも舟で来た）。
@@ -108,6 +97,9 @@ clear_description: 神さまも、年に一度、舟に乗ってこの神殿へ�
 === eg_luxor_finale_battle ===
 # scene
 # title: 分かる客
+# when: done eg_luxor_main_karnak_battle
+# when: done eg_luxor_main_valley_of_kings_battle
+# on_done: count luxor_stories
 # then: eg_luxor_epilogue
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_temple
@@ -190,7 +182,7 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
     # speaker: eg_captain_mahmoud
     フランスだ。ここに立ってたのに、百五十年近く、フランスの物だった。千九百八十一年に、フランスの大統領が手放すまで
 }
-{ cond("episode eg_cairo_main_citadel"):
+{ cond("done eg_cairo_main_citadel_battle"):
     # speaker: eg_rashid
     お返しの時計の話は、シタデルでしたな。三千年の石と、止まった時計。……値段を間違えた取引の見本だ
 - else:
@@ -272,7 +264,7 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 # emotion: serious
 # term: eg_term_thutmose_iv
 ……トトメス4世
-{ cond("episode eg_cairo_main_great_sphinx"):
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     スフィンクスの前で、ラシードさんに聞かれた、夢の碑文の王子さまだ
     # speaker: eg_rashid

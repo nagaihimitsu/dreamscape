@@ -64,7 +64,7 @@ describe("unsaved progress", () => {
     expect(leaving(start, baseline.savedGame)).toEqual(leaves);
 
     // Walking to the Duomo after the save is unsaved play again.
-    const walked = beginTravelEvent(start, "milano_duomo_episode", "walk", start.revision, () => 0);
+    const walked = beginTravelEvent(start, "milano_duomo_01", "walk", start.revision, () => 0);
     expect(walked).not.toBe(start);
     expect(leaving(walked, baseline.savedGame)).toEqual(asks);
     // After ロード the tab holds the saved game again.

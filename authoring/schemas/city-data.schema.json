@@ -70,9 +70,6 @@
         "presentation/sounds.json": {
           "$ref": "./presentation-sounds.schema.json"
         },
-        "progression/journey.json": {
-          "$ref": "./progression-journey.schema.json"
-        },
         "progression/story.json": {
           "$ref": "./progression-story.schema.json"
         },

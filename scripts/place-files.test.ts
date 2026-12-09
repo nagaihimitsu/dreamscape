@@ -135,7 +135,7 @@ describe("place files", () => {
   });
 
   it("reads a date's # hint: (2026-11-13) in a date knot's head, and stops one on another scene", () => {
-    const date = `${top}\n=== smp_x_date ===\n# scene: date\n# when: episodes x >= 1\n# hint: 塔の話を聞いたあとで\n「こんにちは」\n-> END\n`;
+    const date = `${top}\n=== smp_x_date ===\n# scene: date\n# when: count x_stories >= 1\n# hint: 塔の話を聞いたあとで\n「こんにちは」\n-> END\n`;
     const file = readPlaceFile("places/smp_x_tower", date);
     expect(file.source).not.toContain("# hint:");
     expect(readHead(file.knots[0])).toMatchObject({ kind: "date", hint: "塔の話を聞いたあとで" });

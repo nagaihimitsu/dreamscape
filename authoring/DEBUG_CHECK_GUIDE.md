@@ -78,7 +78,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 - 下の「この場面のURL」に、選んでいる設定のURLが出ます。「この場面のURLをコピー」で写せます。作業の報告やPRにこのURLを書くと、読む人が同じ場面をすぐ開けます。
 - 場面を開くと、上に Debug の帯が出ます。「Debug · 通常セーブとは別」、開始地点、「フラグ・時刻・予算・段階・人」（5章）、「場面の選択へ戻る」です。
 
-**場面は、本物のゲームの規則で、その都市まで遊んだ状態から始まります。** 「都市クリア後」は、その都市までをクリアした後の街歩き（インド編では、すぐエピローグになる。9.1）、「旅の開始時」は、その都市に着いて到着の会話を読んだ直後です。ただし、Debug は途中のデート・差し込みの場面・道中交流を流さないので、そこでしかもらえない品物は持っていないことがあります（[docs/10](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。観光地のクイズの後に流れる交流は、「都市クリア後」ではもう流れ終わっているので、Debug が都市の始めからエピソードを順に終えて開き、そのときの設定（「旅の開始時」と終えたエピソード）を場面の確認に出します（2026-12-08）。
+**場面は、本物のゲームの規則で、その都市まで遊んだ状態から始まります。** 「都市クリア後」は、その都市までをクリアした後の街歩き（インド編では、すぐエピローグになる。9.1）、「旅の開始時」は、その都市に着いて到着の会話を読んだ直後です。ただし、Debug は途中のデート・差し込みの場面・道中交流を流さないので、そこでしかもらえない品物は持っていないことがあります（[docs/10](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。観光地のクイズの後に流れる交流は、「都市クリア後」ではもう流れ終わっているので、Debug が都市の始めから話（地図から行く場面）を順に終えて開き、そのときの設定（「旅の開始時」と終えた話）を場面の確認に出します（2026-12-08）。
 
 ## 3. 場面を開く
 
@@ -94,8 +94,8 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 | 旅の開始時のクイズ | `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial` | 都市の最初の状態から |
 | デート | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` | `roll=negative` で失敗寄りの反応 |
 | 道中交流 | `/?debug&city=milano&scene=encounter&target=galleria_fortune` | 遊びと同じ時点で始まり、終わると次の画面へ進む |
-| エピローグ | `/?debug&city=milano&scene=epilogue&target=milano_finale` | `target` は都市フィナーレのID |
-| 次の都市の到着 | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale` | デリーのエピローグを読み進めると、アーグラの到着へ続く |
+| エピローグ | `/?debug&city=milano&scene=epilogue&target=milano_city_boss_01` | `target` は都市の最後の地図の場面（フィナーレの場面）のID |
+| 次の都市の到着 | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale_battle` | デリーのエピローグを読み進めると、アーグラの到着へ続く |
 | ツアー（予約した所） | `/?debug&city=agra&scene=tour&target=gt_agra_tour_fatehpur_sikri` | 都市クリア前に予約するので、進行は「旅の開始時」 |
 | ツアー（見学の途中） | `/?debug&city=agra&scene=tour&target=gt_agra_tour_fatehpur_sikri&step=visit` | `step` は見学の行程のID |
 | 街歩き | `/?debug&city=delhi&scene=free&progress=initial` ✓ | `target` を省くと宿から |
@@ -126,7 +126,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 デートの分かれ道の、もう片方を見る項目もあります（デートだけ）。
 
 - `without=<品物ID>`：持っている品物を持たずに始める（`cond("item … held")` の持っていない側）。例：`/?debug&city=agra&scene=date&target=gt_agra_date_akbar_tomb&without=gt_delhi_rain_attar`
-- `before=<エピソードID>`：そのエピソードを終える前に始める（`cond("episode …")` のまだの側）。例：`/?debug&city=delhi&scene=date&target=gt_delhi_date_lodhi_garden&before=gt_delhi_main_humayun_tomb`
+- `before=<場面ID>`：その話（地図から行く場面。都市の最後の場面を除く）を終える前に始める（`cond("done …")` のまだの側）。例：`/?debug&city=delhi&scene=date&target=gt_delhi_date_lodhi_garden&before=gt_delhi_main_humayun_tomb_battle`
 
 ### 4.2 フラグ（`flags=`）
 
@@ -170,6 +170,13 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 - 例：デリーの街歩きで、モヌに出会ったことにする `/?debug&city=delhi&scene=free&progress=initial&met=gt_monu`
 - 遊んで出会った人と同じではありません。その人の出てくる場面を見たこと・遊んだことにはならないので、場面はそのまま起きます。
 
+### 4.7 終えた話（`stories=`）
+
+`stories=` に、その都市の話（地図から行く場面。観光地の場面と特殊戦。都市の最後の場面＝フィナーレは除く）のIDを `,` で区切って書きます（2026-12-09。前の `episodes=` から変えた。[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3c-1）。旅の進行が「旅の開始時」（`progress=initial`）のときだけ使え、都市の始めから、選んだ話を遊びと同じ決まりで終えてから場面を開きます（案内は飛ばし、クイズは正解、選択肢は最初に選べるもの）。場面の確認では「話を終えたことにする」（たたんだ欄）で選びます。
+
+- 話で得るフラグ・品物・数（`# on_done: count`）・時刻の進みもそのまま残り、その後に選んだ値・フラグ・手がかりが入ります。都市の最後の場面を終えた状態は「都市クリア後」で開きます。
+- 例：デリーで、赤い城の話だけ終えてからデートを開く `/?debug&city=delhi&scene=date&target=gt_delhi_date_lodhi_garden&progress=initial&stories=gt_delhi_main_red_fort_battle`
+
 ## 5. 遊びながら変える
 
 場面を開いた後、上の帯の「フラグ・時刻・予算・段階・人」で、今の Debug のゲームを変えられます。変えるとすぐに効き、次の操作からその状態で進みます（通常のセーブは変わりません）。
@@ -197,7 +204,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 URLで開けないときは「場面を開けませんでした」の画面に、理由と「場面の確認へ」のリンクが出ます。条件が足りないときは、満たしていない部品も並びます。
 
-- 例：`/?debug&city=milano&scene=date&target=milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。解放条件を確認してください。デートの条件を満たしていません：エピソード「五本の指で話す人」を終えた」
+- 例：`/?debug&city=milano&scene=date&target=milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。解放条件を確認してください。デートの条件を満たしていません：数「milano_stories」が1以上（今は0）」
 - 例：ミラノにないクイズを指したとき →「「gt_delhi_main_red_fort_battle」はミラノの「クイズ」にありません。」
 - 場面の確認の「対象」で灰色の対象は、括弧に理由が出ます（「（品物「…」が必要なため開けません）」「（ツアーの場面（scene=tour）から開けます）」）。
 
@@ -213,7 +220,7 @@ Debug のページの上の帯の「候補」を押すと、場面の上に欄�
 
 - 今の時点（観光地の訪問・宿・エピローグなど）の場面の並びと、それぞれの状態（済み・実行中・次の候補・とばす・未到達）と理由、条件の部品ごとの真偽。
 - 今の選択肢の所で、隠れている選択肢と、その偽の部品。
-- 街歩きでは、その都市のエピソード・クイズ・デートの「地図に出る条件」の部品ごとの真偽。
+- 街歩きでは、その都市の地図から行く場面（観光地・フィナーレ）・デートの「地図に出る条件」の部品ごとの真偽。
 
 差し込みの場面が出ないとき、選択肢が出ないときは、まずここを見ます。
 
@@ -270,7 +277,7 @@ Debug のページの上の帯の「候補」を押すと、場面の上に欄�
 
 2026-12-09（[場面を1つにする](../docs/17_ONE_SCENE.md)の段階2c-3b）から、都市クリアはエピローグの場面を終えたときに入ります。Debug の「都市クリア後」は、エピローグまで読んだ状態から始まります。インド編は、エピローグを読むと次の都市へ進む旅行編なので、クリアの前の場面はこの状態では見られません。エピローグそのものは `scene=epilogue` で開きます。
 
-クリアの前の夜の場面を見たいときは、「旅の開始時」から本筋を遊んで進めます。例：デリーの宿の屋上の告白「屋上の、言いたいこと」（`# when: episodes delhi >= 1`・`not couple`・`time night`、段階2から）。2026-11-16 の E2E は次のように開いています。
+クリアの前の夜の場面を見たいときは、「旅の開始時」から本筋を遊んで進めます。例：デリーの宿の屋上の告白「屋上の、言いたいこと」（`# when: count delhi_stories >= 1`・`not couple`・`time night`、段階2から）。2026-11-16 の E2E は次のように開いています。
 
 1. `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial&stage=2` ✓ を開く。
 2. レッド・フォートのクイズを結果まで遊び、「街歩きへ進む」。

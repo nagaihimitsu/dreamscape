@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cityContents, getTour, scenes, tours } from "../content";
 import { journeys } from "../content/journeys";
-import { cityStart, completedCity, finishEpisode, newJourney, openLandmarkScene, playLandmarkScene, sceneCallStep } from "../dev/scenario-builders";
+import { cityStart, completedCity, finishMapScene, newJourney, openLandmarkScene, playLandmarkScene, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
 import { canDepart, getPlayerDeparture } from "./city-travel";
 import { validateGameState, type GameState } from "./game";
@@ -49,12 +49,12 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
 /** The start of the sample city: the arrival read, free time at the hotel at 09:00 on day 1. */
 const start = () => validateGameState(newJourney(testTour.journeyId));
 /**
- * Visit the clock tower first (its episode played, with the bell's scene after it), so the hotel's morning scene (not visited the
+ * Visit the clock tower first (its scene played, with the bell's scene after it), so the hotel's morning scene (not visited the
  * clock tower) does not run, and spend that night: the bell's night scene (the night after the bell, before the sleep) runs then,
  * so no hotel scene runs on the tour's night. Free time at the hotel on day 2.
  */
 const afterClockTower = () => {
-  const visited = finishEpisode(start(), "smp_mihon_main_clock_tower");
+  const visited = finishMapScene(start(), "smp_mihon_main_clock_tower_battle");
   const night = rest(visited);
   expect(night.activeScene?.sceneId).toBe("smp_mihon_hotel_bell_night");
   return playUntil(night, (state) => !state.occasion && !state.activeScene);
@@ -67,7 +67,7 @@ function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): Game
   let state = afterClockTower();
   if (booking) state = book(state);
   state = playLandmarkScene(state, "smp_mihon_special_b_market");
-  state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale")!);
+  state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale_battle")!);
   state = playUntil(state, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
   const choice = state.activeScene!.frame.choices.find((item) => item.optionId === option)!;
   return playUntil(act(state, { kind: "scene_choose", index: choice.index }),

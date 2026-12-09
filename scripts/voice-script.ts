@@ -133,7 +133,7 @@ const CONDITIONS: readonly [RegExp, string][] = [
 ];
 const COND_PARTS: Readonly<Record<string, (name: string) => string>> = {
   flag: (name) => `出来事「${name}」があったとき`, date: (name) => `デート「${name}」を遊んだあと`,
-  seen: (name) => `場面「${name}」を見たあと`, episode: (name) => `「${name}」を終えたあと`,
+  seen: (name) => `場面「${name}」を見たあと`, done: (name) => `「${name}」を終えたあと`,
   item: (name) => `品物「${name}」`,
 };
 const CHANGES_BY_BRANCH: PreviousLine = ["―", "条件で変わる（この前の分かれ道のどれを通ったかによる）"];

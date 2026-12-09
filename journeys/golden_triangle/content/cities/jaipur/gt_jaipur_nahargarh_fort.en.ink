@@ -40,7 +40,7 @@ description: A game of hide-and-seek in a maze of rooms of the same shape. Not t
 === gt_jaipur_date_nahargarh_fort ===
 # scene: date
 # title: Rooms of the Same Shape
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # background: gt_bg_jaipur_nahargarh_fort
 # speaker: narrator

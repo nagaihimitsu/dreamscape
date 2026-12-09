@@ -14,7 +14,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 40;
+export const GAME_STATE_VERSION = 41;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -142,8 +142,8 @@ export const gameStateSchema = z.object({
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   playedDateIds: uniqueStrings,
   // 前回までのあらすじ's subject (2026-11-19; save v33, docs/17 stage 2b): the normal date with a destination or the 話 (a titled
-  // scene the map starts, moments.ts storyScene) finished last after the last episode completed (game.ts finishDate and
-  // scene.ts finishPlaceScene set it, chapter.ts recordEpisodes drops it). Absent: the last episode is the recap's subject.
+  // scene the map starts, moments.ts storyScene) finished last (game.ts finishDate and scene.ts finishPlaceScene set it).
+  // Absent: nothing finished yet to look back on.
   recapId: stableContentId.optional(),
   memories: uniqueStrings,
   // The album (save v22; src/domain/album.ts): the photos the lines' # photo: took, each image once, in the order taken.
@@ -151,7 +151,7 @@ export const gameStateSchema = z.object({
   // 旅の図鑑 (2026-11-13, an optional field of save v23; src/domain/glossary.ts): the terms the lines' # term: named, each
   // once, in the order met. A save written before it has none (nothing met yet); a new game starts it empty.
   glossary: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ言葉が旅の図鑑に2つあります。").optional(),
-  // 旅の記録's times (2026-11-19, an optional field; src/domain/lived-times.ts): when each episode was completed and each
+  // 旅の記録's times (2026-11-19, an optional field; src/domain/lived-times.ts): when each 話 was first done and each
   // date first finished (the city's day and minute), in that order. Absent in a save written before it.
   livedTimes: livedTimesSchema.optional(),
   // When and where each person was first met (2026-11-26, an optional field; src/domain/met-times.ts): the city, its day, the
@@ -171,7 +171,6 @@ export const gameStateSchema = z.object({
   endingReached: z.boolean(),
   discoveredClueIds: uniqueStrings,
   visitedLandmarkIds: uniqueStrings,
-  completedEpisodeIds: uniqueStrings,
   completedCityIds: uniqueStrings,
   // A round trip's record (行き来できる都市, 2026-11-29, an optional field; src/domain/round-trip.ts): the cities a round trip
   // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).

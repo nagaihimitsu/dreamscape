@@ -17,7 +17,7 @@ title: A Name Written in the Air
 description: In front of the neon at Museo del Novecento, the two of you draw a line just before it becomes a letter.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_duomo_episode
+when: done milano_duomo_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_novecento_date

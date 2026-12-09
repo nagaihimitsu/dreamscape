@@ -17,7 +17,7 @@ title: A Secret One Step Wide
 description: At San Satiro church, who gets the moment of noticing it first?
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_duomo_episode
+when: done milano_duomo_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_san_satiro_date

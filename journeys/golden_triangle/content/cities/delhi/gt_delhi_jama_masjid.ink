@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_jama_masjid
-kind: episode
-landmark: delhi_jama_masjid
-title: 雨の匂い一瓶
-description: ジャーマー・マスジドの下の路地で、香油屋の存続を懸けた賭けの客にされる。
-clear_title: 賭けではなく、欲しいから
-clear_description: 雨の匂いの小瓶を、定価で買った。店の行方は賭けではなく、遠くの息子との電話で決まる。
-:::
-
 // 観光案内。
 === gt_delhi_jama_masjid_guide ===
 # background: gt_bg_delhi_jama_masjid
@@ -77,6 +68,7 @@ clear_description: 雨の匂いの小瓶を、定価で買った。店の行方�
 === gt_delhi_main_jama_masjid_battle ===
 # scene
 # title: 雨の匂い一瓶
+# on_done: count delhi_stories
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
 # person: gt_delhi_jama_old_man

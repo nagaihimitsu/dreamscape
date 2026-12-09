@@ -38,7 +38,7 @@ description: 宝の地図の最後のバツ印で飲んだ、濃くて甘いチ�
 === gt_jaipur_date_jaigarh_fort ===
 # scene: date
 # title: 最後のバツ印
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # on_done: money -20
 # background: gt_bg_jaipur_jaigarh_fort
@@ -232,7 +232,7 @@ description: 宝の地図の最後のバツ印で飲んだ、濃くて甘いチ�
 # speaker: narrator
 # photo: gt_album_j055 # photo_caption: 模型のようなアンベール城
 チャイのカップを手に、城壁のふちに立つ。下には、アンベール城と、その前の湖が、模型のように小さく見えた。
-{ cond("episode gt_jaipur_main_amber_fort"):
+{ cond("done gt_jaipur_main_amber_fort_battle"):
     # speaker: narrator
     アンベール城の中庭で、画家のサリームから買った絵にも、あの門が描かれていた。
     # speaker: heroine

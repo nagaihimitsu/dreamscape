@@ -1,5 +1,4 @@
 import { isTourOnlyPlace, type TravelCatalog } from "../src/content/travel-schemas";
-import type { JourneyConfig } from "../src/content/journey-schemas";
 import type { DateDefinition } from "../src/content/schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 
@@ -8,9 +7,9 @@ export function validateTravelContent(
   travel: TravelCatalog,
   settings: { hotelPlaceId: string; storyBackgroundId?: string },
   cityId: string,
-  journey: JourneyConfig,
   dates: DateDefinition[],
-  landmarkIds: readonly string[],
+  /** The city's landmarks, with their scenes (`scene:`; docs/17 stage 3c-1: its map event is at the landmark's place). */
+  landmarks: readonly { id: string; sceneId?: string }[],
   destinationIds: readonly string[],
   backgrounds: Record<string, unknown>,
   options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[];
@@ -31,7 +30,7 @@ export function validateTravelContent(
   for (const place of travel.places) {
     if (!backgrounds[place.backgroundId]) throw new Error(`Unknown travel background: ${place.id}/${place.backgroundId}`);
     for (const landmarkId of place.landmarkIds ?? []) {
-      if (!landmarkIds.includes(landmarkId) || assignedLandmarks.has(landmarkId)) throw new Error(`Unknown or duplicate travel landmark: ${place.id}/${landmarkId}`);
+      if (!landmarks.some((landmark) => landmark.id === landmarkId) || assignedLandmarks.has(landmarkId)) throw new Error(`Unknown or duplicate travel landmark: ${place.id}/${landmarkId}`);
       assignedLandmarks.add(landmarkId);
     }
     for (const destinationId of place.destinationIds ?? []) {
@@ -60,10 +59,9 @@ export function validateTravelContent(
         throw new Error(`Missing usable directed route: ${place.id}/${destination.id}`);
     }
   }
-  const mainIds = new Set(journey.episodes.map((episode) => episode.id));
   const datesById = new Map(dates.map((date) => [date.id, date]));
   const eventIds = new Set(travel.events.map((event) => event.id));
-  for (const id of [...mainIds, ...datesById.keys()]) {
+  for (const id of datesById.keys()) {
     if (!eventIds.has(id)) throw new Error(`Missing travel event: ${id}`);
   }
   for (const event of travel.events) {
@@ -71,7 +69,7 @@ export function validateTravelContent(
     const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
     if (event.contentStatus === "pending_content" && !options.allowPendingContent)
       throw new Error(`Pending travel event in playable city: ${event.id}`);
-    if (event.contentStatus === "pending_content" && !date && !mainIds.has(event.id)) {
+    if (event.contentStatus === "pending_content" && !date && !options.sceneIds?.includes(event.id)) {
       if (event.category === "main") {
         if (!options.plannedLandmarkIds?.includes(place.id))
           throw new Error(`Invalid pending main travel event: ${event.id}`);
@@ -81,22 +79,19 @@ export function validateTravelContent(
       } else throw new Error(`Invalid pending travel event: ${event.id}`);
       continue;
     }
-    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5).
-    if (options.sceneIds?.includes(event.id)) continue;
-    if (date) {
-      if (event.category !== "date")
-        throw new Error(`Travel date category mismatch: ${event.id}`);
-      // Some special/confession events do not have an existing destination ID.
-      if (date.destinationId && !place.destinationIds?.includes(date.destinationId))
-        throw new Error(`Travel date place mismatch: ${event.id}/${date.destinationId}`);
-    } else if (!mainIds.has(event.id) || event.category !== "main") {
-      throw new Error(`Unknown or invalid main travel event: ${event.id}`);
-    } else {
-      const episode = journey.episodes.find((candidate) => candidate.id === event.id);
-      // The city finale deliberately has no landmark; its location is authored in the travel data.
-      const landmarkId = episode?.landmarkId;
-      if (landmarkId && !place.landmarkIds?.includes(landmarkId))
-        throw new Error(`Travel landmark place mismatch: ${event.id}/${landmarkId}`);
+    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5). A landmark's scene
+    // (docs/17 stage 3c-1) is at its landmark's place; another scene's place is authored in the travel data.
+    if (options.sceneIds?.includes(event.id)) {
+      const landmark = landmarks.find((item) => item.sceneId === event.id);
+      if (landmark && !place.landmarkIds?.includes(landmark.id))
+        throw new Error(`Travel landmark place mismatch: ${event.id}/${landmark.id}`);
+      continue;
     }
+    if (!date) throw new Error(`Unknown or invalid main travel event: ${event.id}`);
+    if (event.category !== "date")
+      throw new Error(`Travel date category mismatch: ${event.id}`);
+    // Some special/confession events do not have an existing destination ID.
+    if (date.destinationId && !place.destinationIds?.includes(date.destinationId))
+      throw new Error(`Travel date place mismatch: ${event.id}/${date.destinationId}`);
   }
 }

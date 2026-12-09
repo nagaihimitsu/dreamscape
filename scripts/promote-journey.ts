@@ -37,7 +37,7 @@ const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string
   ...prefix(cityIds, through).map((id) => `${layer}/${cityDataPath(id)}`)];
 /** Catalogs that receive generated definitions, addressed by kind (not by position). */
 const fragmentKinds = {
-  journey: "progression/journey.json", dates: "romance/date_catalog.json",
+  dates: "romance/date_catalog.json",
   tourism: "tourism/catalog.json", effects: "romance/effect_catalog.json", presentation: "romance/presentation.json",
 } as const satisfies Record<string, MergedKind>;
 type FragmentName = keyof typeof fragmentKinds;
@@ -123,9 +123,6 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
       if (!previous) { existing.push(item); ids.add(item.id); }
     }
   };
-  const journey = fragment("journey");
-  merge(journey.episodes, fragments.episodes, "本筋の回", others("journey", "episodes"));
-  write("journey", journey);
   const dates = fragment("dates");
   merge(dates.dates, fragments.dates, "デート", others("dates", "dates"));
   write("dates", dates);
@@ -145,7 +142,7 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
     if (previous === undefined || Object.hasOwn(presentation.memories, id)) presentation.memories[id] = memory;
   }
   write("presentation", presentation);
-  const cityIds = new Set([...fragments.episodes.map((item) => item.cityId), ...fragments.landmarks.map((item) => item.cityId),
+  const cityIds = new Set([...fragments.landmarks.map((item) => item.cityId),
     ...fragments.finaleEvents.map((item) => item.cityId)]);
   for (const cityId of cityIds) {
     const dataFile = `${layer}/${cityDataPath(cityId)}`;

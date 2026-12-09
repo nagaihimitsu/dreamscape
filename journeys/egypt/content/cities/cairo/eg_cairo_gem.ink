@@ -56,15 +56,6 @@ title: 入口の屋根
 description: 大エジプト博物館は2025年11月1日に全面開館し、11月4日から通常の公開を始めた。11月4日は、ツタンカーメン王の墓が見つかった日。
 :::
 
-::: episode eg_cairo_main_gem
-kind: episode
-landmark: cairo_gem
-title: 明かりを持つ人
-description: 大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、手を一本貸す。
-clear_title: 耳を落とすな
-clear_description: 明かりを持つだけのはずが、口を出して人を傷つけた。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは、謝っても返事をしなかった。
-:::
-
 // ───── 観光案内（頭の札のない普通の knot。観光地の場面が最初に呼ぶ。段階3b）。外の広場。
 === eg_cairo_gem_guide ===
 # background: eg_bg_cairo_gem
@@ -99,6 +90,7 @@ clear_description: 明かりを持つだけのはずが、口を出して人を�
 === eg_cairo_main_gem_battle ===
 # scene
 # title: 明かりを持つ人
+# on_done: count cairo_stories
 # person: eg_yahya
 # observe: cairo_gem
 -> eg_cairo_gem_guide ->
@@ -433,7 +425,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 {heroine_name}は、もう一度だけ像の耳を見てから、綱の外へ出た。一段上ってから、振り返らずに、もう一段上った。
 # speaker: narrator
 階段を上りきると、大きなガラスの向こうに、ギザのピラミッドが並んで見えた。
-{ cond("episode eg_cairo_main_great_sphinx"):
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: smile
     スフィンクスのいた台地。ここから見ると、近いね
@@ -466,7 +458,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # at: visit cairo_gem
 # priority: +1
 # when: flag eg_letter_read_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_gem
 # speaker: narrator
 帰る前に、二人は、クフ王の船の展示室に寄った。

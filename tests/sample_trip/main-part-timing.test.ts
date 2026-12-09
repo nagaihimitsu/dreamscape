@@ -3,7 +3,6 @@
 // an item, or here also costs money; a `when` written only in this test (in memory, not in the
 // sample's files) turns false during it, and the visit's main part (the landmark's scene) still opens.
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { episodes } from "../../src/content";
 import { scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { meets, spendableMoney } from "../../src/domain/conditions";
@@ -11,7 +10,6 @@ import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishSc
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
 
-const EPISODE = "smp_mihon_main_clock_tower";
 const STALL = "smp_mihon_bookmark_stall";
 const BOOKMARK = "smp_mihon_three_bookmark";
 const QUIZ = "smp_mihon_main_clock_tower_battle";
@@ -36,7 +34,8 @@ function playStall(state: GameState, optionId: string): GameState {
 }
 
 describe("the sample clock tower's map condition is read once, on departing", () => {
-  const episode = () => episodes.find((item) => item.id === EPISODE)!;
+  // The clock tower's scene, its map event (docs/17 stage 3c-1): its # when: is its map condition.
+  const tower = () => scenes.find((item) => item.id === QUIZ)!;
   // The stall is a knot of the clock tower's place file (stage 3a): its choices' money is in the scene table.
   const stall = () => scenes.find((item) => item.id === STALL)!;
   const costs = new Map<string, number | undefined>();
@@ -45,32 +44,32 @@ describe("the sample clock tower's map condition is read once, on departing", ()
     for (const option of stall().options) costs.set(option.id, option.money);
   });
   afterEach(() => {
-    delete episode().when;
+    delete tower().when;
     for (const option of stall().options) { const money = costs.get(option.id); if (money === undefined) delete option.money; else option.money = money; }
   });
 
   it("opens the landmark's scene after the stall gave the item the when reads as not obtained", () => {
-    episode().when = { not: { item: { id: BOOKMARK, is: "obtained" } } };
+    tower().when = { not: { item: { id: BOOKMARK, is: "obtained" } } };
     const start = restore(createGame("ユウ", "ミオ", { journeyId: "sample_trip" }));
-    expect(getTravelEventAvailability(start, EPISODE, "walk").available).toBe(true);
-    const trip = act(start, (current) => beginTravelEvent(current, EPISODE, "walk", current.revision, () => 0));
+    expect(getTravelEventAvailability(start, QUIZ, "walk").available).toBe(true);
+    const trip = act(start, (current) => beginTravelEvent(current, QUIZ, "walk", current.revision, () => 0));
     expect(trip.activeScene).toMatchObject({ sceneId: STALL });
     const visit = playStall(trip, "ask");
     expect(visit.inventory[BOOKMARK]).toBe("held");
-    expect(meets(visit, episode().when)).toBe(false);
+    expect(meets(visit, tower().when)).toBe(false);
     expect(visit.activeScene).toMatchObject({ sceneId: QUIZ });
   });
 
   it("opens the landmark's scene after the stall spent the money the when needs", () => {
     stall().options.find((option) => option.id === "ask")!.money = -30;
     const start = restore(createGame("ユウ", "ミオ", { journeyId: "sample_trip" }));
-    const trip = act(start, (current) => beginTravelEvent(current, EPISODE, "walk", current.revision, () => 0));
+    const trip = act(start, (current) => beginTravelEvent(current, QUIZ, "walk", current.revision, () => 0));
     // The condition holds on departing (after the fare), and the stall's 30 makes it false.
-    episode().when = { money: { atLeast: spendableMoney(trip) } };
-    expect(getTravelEventAvailability(start, EPISODE, "walk").available).toBe(true);
+    tower().when = { money: { atLeast: spendableMoney(trip) } };
+    expect(getTravelEventAvailability(start, QUIZ, "walk").available).toBe(true);
     const visit = playStall(trip, "ask");
     expect(spendableMoney(visit)).toBe(spendableMoney(trip) - 30);
-    expect(meets(visit, episode().when)).toBe(false);
+    expect(meets(visit, tower().when)).toBe(false);
     expect(visit.activeScene).toMatchObject({ sceneId: QUIZ });
   });
 });

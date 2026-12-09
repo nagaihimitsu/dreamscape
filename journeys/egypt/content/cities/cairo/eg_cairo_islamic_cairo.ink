@@ -93,15 +93,6 @@ title: 屋上の縁
 description: モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。
 :::
 
-::: episode eg_cairo_main_islamic_cairo
-kind: episode
-landmark: cairo_islamic_cairo
-title: スープの門
-description: アズハル・モスクの門の前で、学生の電話の向こうの祖母に、門の名前を話す。
-clear_title: 教わっていた電話
-clear_description: 孫に教わるはずの祖母は、門の話を孫よりよく知っていた。「今日はよく話したね」。電話は、それだけで切れた。
-:::
-
 // 観光案内。
 // 中では彼女が自分から少し距離をあける（# stand: apart。設計 3章）。棺の主・ミナレットの話はクイズで問うので、ここでは言わない。
 === eg_cairo_islamic_cairo_guide ===
@@ -155,6 +146,7 @@ clear_description: 孫に教わるはずの祖母は、門の話を孫よりよ�
 === eg_cairo_main_islamic_cairo_battle ===
 # scene
 # title: スープの門
+# on_done: count cairo_stories
 # person: eg_amal
 # observe: cairo_islamic_cairo
 -> eg_cairo_islamic_cairo_guide ->
@@ -400,7 +392,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 # at: visit cairo_islamic_cairo
 # priority: +1
 # when: flag eg_letter_read_1
-# until: episode eg_cairo_finale
+# until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 帰り道、二人はもう一度、スルタン・ハサン・モスクの高い壁の下を通った。

@@ -38,7 +38,7 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
 === gt_jaipur_date_johari_bazaar ===
 # scene: date
 # title: 欲しいものは、欲しいと
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # on_done: money -500
 # on_done: item gt_jaipur_lac_bangles
@@ -84,7 +84,7 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
     ……カムラさんに、欲しいものは欲しいと言いなさいって、言われたばっかりだったのに
 }
 // 結婚式（フィナーレ）の後にも選べるので、式の前と後で分ける（2026-12-03）。
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: narrator
     この町の結婚式に出てきた、と{heroine_name}が話すと、ナスリーンの目が光った。
 - else:
@@ -107,7 +107,7 @@ description: 自分で選んで、欲しいと言って買った腕輪の、か�
     # voice: gt_jaipur_date_johari_bazaar_005
     そこの『今のところは』の人。今、何か言おうとしたでしょ
 }
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: gt_nasreen
     # voice: gt_jaipur_date_johari_bazaar_nasreen_019
     招待客でも、腕輪は要るのよ。式が済んでも、この町じゃ、次の式がすぐ来るんだから

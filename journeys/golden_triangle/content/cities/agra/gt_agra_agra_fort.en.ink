@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_agra_fort
-kind: episode
-landmark: agra_agra_fort
-title: The Sit-In Colonel
-description: In a tower of Agra Fort, you are named the international observer of a retired colonel's sit-in.
-clear_title: Front-Row Guide
-clear_description: The real reason for the sit-in was a car sickness he could not admit. Keeping his pride, the colonel took the front row and explained the view from the window.
-:::
-
 // 観光案内。
 === gt_agra_agra_fort_guide ===
 # background: gt_bg_agra_agra_fort
@@ -78,6 +69,7 @@ The tour group began to flow toward the exit. Only one old man in a flat cap sat
 === gt_agra_main_agra_fort_battle ===
 # scene
 # title: The Sit-In Colonel
+# on_done: count agra_stories
 # person: gt_agra_fort_old_man
 -> gt_agra_agra_fort_guide ->
 # background: gt_bg_agra_agra_fort

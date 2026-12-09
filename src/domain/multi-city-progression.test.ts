@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cityContents, episodes, presentation, scenes, stories, tagContext } from "../content";
+import { cityContents, presentation, scenes, stories, tagContext } from "../content";
 import { encounters } from "../content/encounters";
-import { getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
 import { isTravelEventUnlocked } from "./travel-game";
 import { getObservationSceneAvailability, nextObservationScene, proceedFromObservation } from "./scene";
 import { meetScene } from "../../tests/fixtures/scene-moment";
@@ -18,12 +17,11 @@ describe("city-specific progression", () => {
   beforeEach(() => { cleanup = installTestCity({ templateCityId: "milano" }); });
   afterEach(() => cleanup());
 
-  it("opens a finale by its own prerequisites, and each city's specials as its own map events", () => {
-    const finale = episodes.find((item) => item.id === "test_finale")!;
+  it("opens a finale by its own # when:, and each city's specials as its own map events", () => {
     const initial = { ...createGame(), currentCityId: "test_city" };
-    expect(isEpisodeUnlocked(initial, finale)).toBe(false);
-    // A finale without when needs its prerequisites only, not the specials (docs/17 stage 2c-2).
-    expect(isEpisodeUnlocked({ ...initial, completedEpisodeIds: ["test_episode"], doneSceneIds: ["test_battle"] }, finale)).toBe(true);
+    expect(isTravelEventUnlocked(initial, "test_final_battle")).toBe(false);
+    // The copied last map scene's # when: needs the landmark's scene only, not the specials.
+    expect(isTravelEventUnlocked({ ...initial, doneSceneIds: ["test_battle"] }, "test_final_battle")).toBe(true);
     // The specials are their landmarks' quiz scenes, map events of their own city only.
     expect(isTravelEventUnlocked(initial, "test_special_b")).toBe(true);
     expect(isTravelEventUnlocked(initial, "test_special_c")).toBe(true);
@@ -33,12 +31,12 @@ describe("city-specific progression", () => {
 
   it("rejects direct access to sightseeing from another city", () => {
     const milan = createGame();
-    expect(getEpisodeAvailability(milan, "test_episode").available).toBe(false);
+    expect(isTravelEventUnlocked(milan, "test_battle")).toBe(false);
     expect(getTourismAvailability(milan, "test_landmark").available).toBe(false);
     const second = { ...milan, currentCityId: "test_city" };
-    expect(getEpisodeAvailability(second, "test_episode").available).toBe(true);
+    expect(isTravelEventUnlocked(second, "test_battle")).toBe(true);
     expect(getTourismAvailability(second, "test_landmark").available).toBe(true);
-    expect(getEpisodeAvailability(second, "milano_duomo_episode").available).toBe(false);
+    expect(isTravelEventUnlocked(second, "milano_duomo_01")).toBe(false);
     expect(getTourismAvailability(second, "duomo_milano").available).toBe(false);
   });
 
@@ -88,9 +86,8 @@ describe("city-specific progression", () => {
       expect(openLandmarkScene(state, "test_battle").activeScene?.frame.background).toBe(backgroundId);
       expect(meetScene(state, "test_encounter").activeScene?.frame.background).toBe(backgroundId);
       // The epilogue, as the finale's scene opens it by its # then: (docs/17 stage 2c-3b), the finale's quiz answered.
-      const beforeFinale = { ...state, completedEpisodeIds: ["test_episode"], visitedLandmarkIds: ["test_landmark"],
-        doneSceneIds: ["test_battle"], seenSceneIds: ["test_battle"] };
-      const epilogue = playFinale(beforeFinale, "test_finale");
+      const beforeFinale = { ...state, visitedLandmarkIds: ["test_landmark"], doneSceneIds: ["test_battle"], seenSceneIds: ["test_battle"] };
+      const epilogue = playFinale(beforeFinale, "test_final_battle");
       expect(epilogue.activeScene?.sceneId).toBe("test_epilogue");
       expect(epilogue.activeScene?.frame.background).toBe(backgroundId);
     } finally {

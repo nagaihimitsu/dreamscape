@@ -36,7 +36,7 @@ const ROLL_HOLD_MS = 350;
 
 
 /**
- * 話の始まりの題名の札: as an episode's first part begins (its guide, observation or battle), its title over the place's
+ * 話の始まりの題名の札: as a 話's scene begins (a titled scene the map starts; docs/17 stage 2b), its title over the place's
  * photo for a moment, like a drama's title card. Over the whole screen (a portal) and over the scene, which waits for
  * it (`data-obstructs-dialogue`: no typing, auto-advance or reading on). It ends by itself (2.4 s), or at once on a tap
  * or Enter, Space or Esc, as the night cards do (useNightCard: the tap that led here and the second tap of a double tap
@@ -52,7 +52,7 @@ export function EpisodeTitle({ card, reduceMotion, onEnd }: { card: StoryTitleCa
     {card.photo && !photoFailed && <img className="episode-title-photo" src={served(card.photo.path)} alt="" decoding="async"
       onError={() => setPhotoFailed(true)} />}
     <div className="episode-title-text" aria-hidden="true">
-      <p className="episode-title-place">{card.finale ? t("{place} · 都市フィナーレ", { place: card.placeJa }) : card.placeJa}</p>
+      <p className="episode-title-place">{card.placeJa}</p>
       <span className="episode-title-rule" />
       <p className="episode-title-name">{card.titleJa}</p>
     </div>
@@ -61,8 +61,8 @@ export function EpisodeTitle({ card, reduceMotion, onEnd }: { card: StoryTitleCa
 }
 
 /**
- * 話の終わりの「完」の判 (2026-11-13 user decision): when an episode has been completed in play, on the screen the player comes
- * back to after it (useJourneyMoments), a round red-brown seal with the episode's title and 「完」 drops onto the middle of the
+ * 話の終わりの「完」の判 (2026-11-13 user decision): when a 話 is first done (or a date first finished) in play, on the screen the player comes
+ * back to after it (useJourneyMoments), a round seal with its title and 「完」 drops onto the middle of the
  * screen with a slight overshoot, holds about a second and fades (1.6 s), and `stamp` sounds as it lands. It takes nothing:
  * taps pass through it (pointer-events: none), the focus stays, nothing waits for it. Its timers start on the next frame, so
  * a stamp a visual covers in the same moment (a rest at the day's end) waits for it unseen and unheard; `onStart` says it has
@@ -84,7 +84,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
     let ended = 0;
     const frame = window.requestAnimationFrame(() => {
       onStartRef.current();
-      landed = window.setTimeout(() => playSe(stamp.finale ? "city_clear" : "stamp"), STAMP_LAND_MS);
+      landed = window.setTimeout(() => playSe("stamp"), STAMP_LAND_MS);
       ended = window.setTimeout(() => onEndRef.current(), STAMP_MS);
     });
     return () => {
@@ -123,8 +123,8 @@ export function DepartureLuggage({ carried, left }: { carried: readonly PackedIt
 /**
  * 前回までのあらすじ: when a resumed game opens on free time or the night screen (the page's start with a save, 「ロード」),
  * the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision: no longer a card at the top):
- * the city at night behind it (NightBackdrop), the city, day and time, the last episode completed (its clear title and
- * record) and that episode's picture in a 3:2 frame (recapPicture, 2026-11-13): its own album photo (the author's
+ * the city at night behind it (NightBackdrop), the city, day and time, the thing finished last (a 話's title, or a date's clear
+ * title and record) and its picture in a 3:2 frame (subjectPicture, 2026-11-13): its own album photo (the author's
  * illustration with its caption, no credit), else its place's photo (the one free time's card shows, in its larger `recap`
  * copy) captioned with the place's name. Under it, her small face and a bubble with her line looking back on the place
  * finished last, when it has one (resumeRecap, 2026-11-19). It shows no credit (2026-11-15 user decision): the header stays

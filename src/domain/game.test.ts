@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { playLandmarkScene } from "../dev/scenario-builders";
 import { landmarkScene } from "./chapter";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
-import { balance, dates, episodes } from "../content";
+import { balance, dates } from "../content";
 import { defaultJourneyId } from "../content/journeys";
 import { beginStory} from "../story/runtime";
 import {
@@ -93,17 +93,16 @@ describe("date rules", () => {
     expect(setNames(read, "大地", "あゆみ", "Daichi")).toBe(read);
     expect(validateGameState(JSON.parse(JSON.stringify(read)))).toEqual(read);
   });
-  it("refuses an episode completion without battle evidence and never repeats it", () => {
-    const initial = createGame();
-    const episode = episodes.find((item) => item.id === "milano_duomo_episode")!;
-    expect(() => validateGameState({ ...initial, completedEpisodeIds: [episode.id] }))
-      .toThrow("観光エピソードのクリア記録が一致しません。");
-    const state = seedCurrentFreeTime(initial);
-    expect(state.completedEpisodeIds).toEqual([episode.id]);
-    // Loading changes nothing, and playing the landmark's quiz scene again records nothing new.
+  it("records a landmark's scene done once and never counts it again", () => {
+    const state = seedCurrentFreeTime(createGame());
+    const sceneId = landmarkScene("duomo_milano")!;
+    expect(state.doneSceneIds).toContain(sceneId);
+    expect(state.counts).toEqual({ milano_stories: 1 });
+    // Loading changes nothing, and playing the landmark's scene again records nothing new.
     expect(validateGameState(JSON.parse(JSON.stringify(state)))).toEqual(state);
-    const replay = playLandmarkScene(state, landmarkScene(episode.landmarkId)!);
-    expect(replay.completedEpisodeIds).toEqual(state.completedEpisodeIds);
+    const replay = playLandmarkScene(state, sceneId);
+    expect(replay.doneSceneIds).toEqual(state.doneSceneIds);
+    expect(replay.counts).toEqual(state.counts);
   });
   it("blocks locked, unknown and repeated starts without mutations", () => {
     const locked = createGame();
@@ -214,9 +213,10 @@ describe("Ink choices and reload boundaries", () => {
     expect(() =>
       validateGameState({ ...state, completedChapters: [state.currentCityId] }),
     ).toThrow(zodIssues({ code: "unrecognized_keys", path: [], keys: ["completedChapters"] }));
+    // v41 (docs/17 stage 3c-1) has no episode records: a story is done as its scene is.
     expect(() =>
       validateGameState({ ...state, completedEpisodeIds: [] }),
-    ).toThrow("完了したクイズと観光エピソードの記録が一致しません。");
+    ).toThrow(zodIssues({ code: "unrecognized_keys", path: [], keys: ["completedEpisodeIds"] }));
     expect(() => validateGameState({ ...state, travelBudget: -1 })).toThrow(zodIssues({ code: "too_small", path: ["travelBudget"] }));
   });
 });

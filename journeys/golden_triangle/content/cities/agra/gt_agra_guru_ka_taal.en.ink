@@ -37,7 +37,7 @@ description: Beside the noise of trucks, the one-person gap between a father and
 === gt_agra_date_guru_ka_taal ===
 # scene: date
 # title: To the Cold Country, Only in Summer
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # background: gt_bg_agra_guru_ka_taal
 # speaker: narrator

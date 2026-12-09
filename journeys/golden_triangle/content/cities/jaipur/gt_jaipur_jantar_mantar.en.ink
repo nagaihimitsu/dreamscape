@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_jantar_mantar
-kind: episode
-landmark: jaipur_jantar_mantar
-title: Calculating the Lucky Hour
-description: In the shadow of the great sundial, an astronomer is protesting to an astrologer.
-clear_title: The Time to Mother, the Content to Herself
-clear_description: It was the astronomer who had read the time wrong. She will submit her thesis at 11:43. The content is hers whatever time she submits it.
-:::
-
 // 観光案内。
 === gt_jaipur_jantar_mantar_guide ===
 # background: gt_bg_jaipur_jantar_mantar
@@ -65,6 +56,7 @@ A young woman in glasses was walking straight toward him.
 === gt_jaipur_main_jantar_mantar_battle ===
 # scene
 # title: Calculating the Lucky Hour
+# on_done: count jaipur_stories
 # person: gt_jaipur_jantar_woman
 -> gt_jaipur_jantar_mantar_guide ->
 # background: gt_bg_jaipur_jantar_mantar

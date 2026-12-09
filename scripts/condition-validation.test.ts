@@ -13,12 +13,11 @@ const content: ConditionContent = {
     { id: "one", cities: [{ id: "gamma" }], transportModes: [] },
   ],
   cities: [{ id: "alpha" }, { id: "beta" }, { id: "gamma" }],
-  episodes: [
-    { id: "alpha_episode", cityId: "alpha", landmarkId: "alpha_tower" },
-    { id: "beta_episode", cityId: "beta", landmarkId: "beta_gate" },
-  ],
-  landmarks: [{ id: "alpha_tower", cityId: "alpha" }, { id: "beta_gate", cityId: "beta" }],
-  encounters: [{ id: "alpha_meeting", cityId: "alpha", landmarkId: "alpha_tower" }],
+  // Each landmark's scene (its map event; docs/17 stage 3c-1), a scene of its city.
+  landmarks: [{ id: "alpha_tower", cityId: "alpha", sceneId: "alpha_tower_scene" }, { id: "beta_gate", cityId: "beta", sceneId: "beta_gate_scene" }],
+  encounters: [{ id: "alpha_meeting", cityId: "alpha", landmarkId: "alpha_tower" }, { id: "alpha_tower_scene", cityId: "alpha" },
+    { id: "beta_gate_scene", cityId: "beta" }],
+  counts: ["stories"],
   items: [{ id: "alpha_key", cityId: "alpha" }, { id: "beta_coin", cityId: "beta" }, { id: "gamma_shell", cityId: "gamma" },
     { id: "alpha_map", cityId: "alpha", carry: "journey" }],
   dates: [{ id: "alpha_date", chapterId: "alpha" }, { id: "beta_date", chapterId: "beta" }],
@@ -30,7 +29,7 @@ const errorsOf = (when: Condition, cityId = "beta") =>
 describe("condition build checks", () => {
   it("accepts conditions that name existing content readable where they are checked", () => {
     const when: Condition = { all: [
-      { episodesCompleted: { city: "beta", atLeast: 1 } }, { episodeCompleted: "alpha_episode" }, { cityCompleted: "alpha" },
+      { count: { name: "stories", atLeast: 1 } }, { sceneDone: "alpha_tower_scene" }, { cityCompleted: "alpha" },
       { landmarkVisited: "alpha_tower" }, { landmarkVisited: "beta_gate" },
       { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
       { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
@@ -47,8 +46,7 @@ describe("condition build checks", () => {
   });
 
   it.each([
-    [{ episodeCompleted: "missing" }, "Unknown episode in a condition of date probe (when): missing"],
-    [{ episodesCompleted: { city: "missing", atLeast: 1 } }, "Unknown city in a condition of date probe (when): missing"],
+    [{ count: { name: "missing", atLeast: 1 } }, "Unknown count (no scene adds to it with # on_done: count) in a condition of date probe (when): missing"],
     [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
     [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
@@ -86,7 +84,7 @@ describe("condition build checks", () => {
     const owners = entryRuleConditionOwners(content, [
       { sceneId: "alpha_meeting", when: { all: [{ landmarkVisited: "alpha_tower" }, { item: { id: "alpha_key", is: "held" } }] } },
       { sceneId: "alpha_meeting" },
-      { sceneId: "missing_meeting", when: { episodeCompleted: "missing" } },
+      { sceneId: "missing_meeting", when: { sceneDone: "missing" } },
     ]);
     expect(owners).toHaveLength(1);
     expect(conditionErrors(content, owners)).toEqual([]);
@@ -170,30 +168,30 @@ describe("condition build warnings", () => {
   const warn = (extra: Partial<ConditionContent>, rules: Parameters<typeof conditionWarnings>[1] = []) =>
     conditionWarnings({ ...content, ...extra }, rules);
 
-  it("warns about an observation-only encounter that needs its own landmark's episode (the Milan case)", () => {
+  it("warns about an observation-only encounter that needs its own landmark's scene done (the Milan case)", () => {
     // (The observation's scenes are `# at: observe` from docs/17 stage 3a; the guide is in the landmark's scene from stage 3b.)
-    const ownEpisode = warn({}, [{ sceneId: "alpha_meeting", priority: -1, when: { episodeCompleted: "alpha_episode" } }]);
-    expect(ownEpisode.map((warning) => warning.kind)).toEqual(["never-offered"]);
-    expect(ownEpisode[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only before the main part of alpha_tower's visit, but its entry rule's when needs episode alpha_episode/);
+    const own = warn({}, [{ sceneId: "alpha_meeting", priority: -1, when: { sceneDone: "alpha_tower_scene" } }]);
+    expect(own.map((warning) => warning.kind)).toEqual(["never-offered"]);
+    expect(own[0].message).toMatch(/^Encounter never offered: alpha_meeting is looked up only before the main part of alpha_tower's visit, but its entry rule's when needs done alpha_tower_scene/);
     // After the visit's main part (a positive priority) it can be met.
-    expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.
     const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta", landmarkId: "beta_gate" }] };
-    expect(warn(twoCityEncounter, [{ sceneId: "beta_meeting", when: { episodeCompleted: "alpha_episode" } }])).toEqual([]);
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { any: [{ episodeCompleted: "alpha_episode" }, { time: "night" }] } }])).toEqual([]);
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { not: { episodeCompleted: "alpha_episode" } } }])).toEqual([]);
+    expect(warn(twoCityEncounter, [{ sceneId: "beta_meeting", when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { any: [{ sceneDone: "alpha_tower_scene" }, { time: "night" }] } }])).toEqual([]);
+    expect(warn({}, [{ sceneId: "alpha_meeting", when: { not: { sceneDone: "alpha_tower_scene" } } }])).toEqual([]);
   });
 
   it("warns about a required part of a later city, but not of an earlier one", () => {
-    const dates = [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ episodesCompleted: { city: "alpha", atLeast: 1 } }, { episodeCompleted: "beta_episode" }] } },
+    const dates = [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ sceneDone: "alpha_tower_scene" }, { sceneDone: "beta_gate_scene" }] } },
       { id: "beta_date", chapterId: "beta", when: { cityCompleted: "alpha" } }];
     expect(warn({ dates })).toEqual([{ kind: "never-offered",
-      message: "Condition never met where it is checked: date alpha_date (when) is read in alpha but needs episode beta_episode of the later city beta" }]);
+      message: "Condition never met where it is checked: date alpha_date (when) is read in alpha but needs scene beta_gate_scene of the later city beta" }]);
     expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { not: { cityCompleted: "beta" } } }] })).toEqual([]);
     // A scene's cond("…") is read in the scene's city like the other conditions (stage 2a).
-    const scene = { label: "the scene encounters/alpha_talk", cityId: "alpha", conditions: [{ field: 'cond("episodes beta >= 1")', condition: { episodesCompleted: { city: "beta", atLeast: 1 } } }] };
+    const scene = { label: "the scene encounters/alpha_talk", cityId: "alpha", conditions: [{ field: 'cond("city beta")', condition: { cityCompleted: "beta" } }] };
     expect(conditionWarnings(content, [], [scene])).toEqual([{ kind: "never-offered", message: "Condition never met where it is checked: " +
-      'the scene encounters/alpha_talk (cond("episodes beta >= 1")) is read in alpha but needs city beta of the later city beta' }]);
+      'the scene encounters/alpha_talk (cond("city beta")) is read in alpha but needs city beta of the later city beta' }]);
     expect(conditionErrors(content, [{ ...scene, conditions: [{ field: "cond", condition: { item: { id: "beta_coin", is: "held" } } }] }])).toEqual([
       "An item of another city is never held in a condition of the scene encounters/alpha_talk (cond): beta_coin belongs to beta, the condition is read in alpha"]);
   });

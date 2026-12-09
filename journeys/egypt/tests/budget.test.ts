@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dates, episodes, getCityContent, landmarks, scenes, tours } from "../../../src/content";
-import { encounters } from "../../../src/content/encounters";
-import { insertedScenes } from "../../../src/domain/scene";
-import { getJourney, journeys } from "../../../src/content/journeys";
-import { isTourOnlyPlace } from "../../../src/content/travel-schemas";
-import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type ProgressionContent } from "../../../scripts/progression-check";
+import { getCityContent } from "../../../src/content";
+import { getJourney } from "../../../src/content/journeys";
+import { requiredCitySpend } from "../../../scripts/progression-check";
+import { runtimeProgressionContent } from "../../../tests/fixtures/progression-content";
 
 // エジプト編's budget (a game value of the city data, 2026-11-29; the balance pass may change it) covers what both cities' finales
 // require at the least (each required main part at its cheapest fares and admission, the tour's Dahshur at its cheapest offer when it is among them), and the
@@ -12,18 +10,7 @@ import { landmarkSceneWhen, mainPaymentsOf, requiredCitySpend, sceneItemsOf, tou
 // when no fare can be paid). Cairo's finale waits for Luxor's clear, so both cities are required.
 
 const journey = getJourney("egypt")!;
-const content: ProgressionContent = {
-  journeys, episodes, landmarks, sceneWhen: landmarkSceneWhen(scenes, landmarks), encounters: insertedScenes(), items: encounters.items, dates,
-  sceneItems: sceneItemsOf(scenes),
-  roundTrips: [{ cityId: "cairo", roundTripCityId: "luxor" }],
-  travel: journey.cities.map((city) => {
-    const { travel, travelSettings } = getCityContent(city.id);
-    return { cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId, initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
-      tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) };
-  }),
-  tours: tours.map(tourProgression),
-  mainPayments: mainPaymentsOf(scenes, { episodes, landmarks }),
-};
+const content = runtimeProgressionContent();
 
 /** The night seats for two, one way (the cheapest fare of eg_cairo_depart.ink and eg_luxor_depart.ink; research B3). */
 const NIGHT_SEATS = 8080;
@@ -33,7 +20,7 @@ describe("エジプト編 budget", () => {
     expect(getCityContent("cairo").city.roundTripCityId).toBe("luxor");
     const spend = Object.fromEntries(journey.cities.map((city) => [city.id, requiredCitySpend(content, city.id)]));
     // Cairo's finale needs the Sphinx and three more of its main parts (its when), the cheapest of them counted.
-    expect(spend.cairo.eventIds).toContain("eg_cairo_main_great_sphinx");
+    expect(spend.cairo.eventIds).toContain("eg_cairo_main_great_sphinx_battle");
     const total = Object.values(spend).reduce((sum, city) => sum + city.money, 0) + 2 * NIGHT_SEATS;
     expect(journey.initialBudget!).toBeGreaterThanOrEqual(total);
     console.log(`エジプト編 required spend: ${journey.cities.map((city) => `${city.id} EGP ${spend[city.id].money}`).join(", ")}; ` +

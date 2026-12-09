@@ -44,7 +44,6 @@ export type BalanceInput = {
   tours: readonly { id: string; cityId: string; titleJa: string; offers: readonly { id: string; sellerJa: string; price: number }[];
     steps: readonly ({ kind: "leg" } | { kind: "event"; eventId: string })[] }[];
   scenes: readonly SceneEntry[];
-  episodes: readonly { id: string; cityId: string }[];
   dates: readonly { id: string; chapterId: string; kind: string; titleJa: string }[];
   romance: { stages: readonly ({ stage: number; minCompletedDates: number } & Record<`min${Capitalize<RelationshipAxis>}`, number>)[];
     confession: { minCompletedDates: number } & Record<`min${Capitalize<RelationshipAxis>}`, number> };

@@ -1,6 +1,6 @@
 // Debug only (the development server, or a production build with Debug mode on): what a condition (src/content/condition-schemas.ts) reads and why
 // it is false. The game itself gives no reason text for a condition (hidden values stay hidden).
-import { dates, episodes, getCities, getOutfit, getTour, landmarks, tourismClues } from "../content";
+import { dates, getCities, getOutfit, getTour, landmarks, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
 import { insertedSceneTitle } from "../domain/scene";
 import { transportLabel } from "../content/transport";
@@ -25,12 +25,10 @@ const bounds = ({ atLeast, atMost }: { atLeast?: number; atMost?: number }) =>
 
 /** One leaf in Japanese (names from the content; the ID when the content lacks it). */
 function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
-  if ("episodeCompleted" in leaf) return `エピソード「${episodes.find((item) => item.id === leaf.episodeCompleted)?.titleJa ?? leaf.episodeCompleted}」を終えた`;
-  if ("episodesCompleted" in leaf) return `${cityName(leaf.episodesCompleted.city)}のエピソードを${leaf.episodesCompleted.atLeast}つ以上終えた`;
   if ("cityCompleted" in leaf) return `${cityName(leaf.cityCompleted)}の旅を終えた`;
   if ("landmarkVisited" in leaf) return `${landmarkName(leaf.landmarkVisited)}を訪れた`;
-  if ("sceneDone" in leaf) return `交流「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
-  if ("sceneSeen" in leaf) return `交流「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
+  if ("sceneDone" in leaf) return `場面「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
+  if ("sceneSeen" in leaf) return `場面「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
   if ("datePlayed" in leaf) return `デート「${dates.find((item) => item.id === leaf.datePlayed)?.titleJa ?? leaf.datePlayed}」を遊んだ`;
   if ("sceneStarted" in leaf) return `場面「${insertedSceneTitle(leaf.sceneStarted)}」が始まった（流れている間も）`;
   if ("item" in leaf) return `品物「${encounters.items.find((item) => item.id === leaf.item.id)?.nameJa ?? leaf.item.id}」${ITEM_STATUS_LABELS[leaf.item.is]}`;
@@ -58,6 +56,8 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("outfit" in leaf) return `服「${getOutfit(leaf.outfit)?.nameJa ?? leaf.outfit}」を持っている`;
   if ("snsComment" in leaf) return `SNSのコメント ${leaf.snsComment} が届いた`;
   if ("snsLiked" in leaf) return `SNSの投稿 ${leaf.snsLiked} にいいねしている`;
+  // A count the scenes add to (`# on_done: count`; the stories of a city are `<city>_stories`, docs/17 stage 3c-1).
+  if ("count" in leaf) return `数「${leaf.count.name}」が${bounds(leaf.count)}（今は${state.counts?.[leaf.count.name] ?? 0}）`;
   return leafKind(leaf);
 }
 

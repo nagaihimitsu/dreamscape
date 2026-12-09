@@ -58,7 +58,7 @@
           {
             "textJa": "前脚の間の石、もとは神殿の扉の上の石だったんだね。……夢って、借りてきた石にも書けるんだ",
             "when": {
-              "episodeCompleted": "eg_cairo_main_great_sphinx"
+              "sceneDone": "eg_cairo_main_great_sphinx_battle"
             }
           },
           "写真でしか見たことない顔に、本物で会えるんだ。前脚の間の石も、ちゃんと見たいな"
@@ -136,7 +136,7 @@
           {
             "textJa": "あの大階段、上から見たピラミッド、よかったな。また上りたいかも",
             "when": {
-              "episodeCompleted": "eg_cairo_main_gem"
+              "sceneDone": "eg_cairo_main_gem_battle"
             }
           },
           "ピラミッドの隣に、新しい大きな博物館。古い物と新しい建物、けんかしないのかな"
@@ -510,7 +510,7 @@
           {
             "textJa": "台地の端から、ふもとの町の屋根が見えたね。毎朝のパンは、あの屋根の下から来るんだ",
             "when": {
-              "episodeCompleted": "eg_cairo_finale"
+              "sceneDone": "eg_cairo_finale_battle"
             }
           },
           "三つのピラミッドの前に立ったら、何を思うんだろう。ちょっと、こわいくらい楽しみ"
@@ -13547,7 +13547,7 @@
     ],
     "events": [
       {
-        "id": "eg_cairo_main_great_sphinx",
+        "id": "eg_cairo_main_great_sphinx_battle",
         "cityId": "cairo",
         "placeId": "cairo_great_sphinx",
         "category": "main",
@@ -13556,7 +13556,7 @@
         "admissionCost": 1400
       },
       {
-        "id": "eg_cairo_main_gem",
+        "id": "eg_cairo_main_gem_battle",
         "cityId": "cairo",
         "placeId": "cairo_gem",
         "category": "main",
@@ -13565,7 +13565,7 @@
         "admissionCost": 3660
       },
       {
-        "id": "eg_cairo_main_saqqara",
+        "id": "eg_cairo_main_saqqara_battle",
         "cityId": "cairo",
         "placeId": "cairo_saqqara",
         "category": "main",
@@ -13574,7 +13574,7 @@
         "admissionCost": 1200
       },
       {
-        "id": "eg_cairo_main_citadel",
+        "id": "eg_cairo_main_citadel_battle",
         "cityId": "cairo",
         "placeId": "cairo_citadel",
         "category": "main",
@@ -13583,7 +13583,7 @@
         "admissionCost": 1100
       },
       {
-        "id": "eg_cairo_main_islamic_cairo",
+        "id": "eg_cairo_main_islamic_cairo_battle",
         "cityId": "cairo",
         "placeId": "cairo_islamic_cairo",
         "category": "main",
@@ -13592,7 +13592,7 @@
         "admissionCost": 440
       },
       {
-        "id": "eg_cairo_main_khan_el_khalili",
+        "id": "eg_cairo_main_khan_el_khalili_battle",
         "cityId": "cairo",
         "placeId": "cairo_khan_el_khalili",
         "category": "main",
@@ -13600,7 +13600,7 @@
         "activityMinutes": 75
       },
       {
-        "id": "eg_cairo_main_coptic_cairo",
+        "id": "eg_cairo_main_coptic_cairo_battle",
         "cityId": "cairo",
         "placeId": "cairo_coptic_cairo",
         "category": "main",
@@ -13616,7 +13616,7 @@
         "activityMinutes": 90
       },
       {
-        "id": "eg_cairo_finale",
+        "id": "eg_cairo_finale_battle",
         "cityId": "cairo",
         "placeId": "cairo_giza_pyramids",
         "category": "main",
@@ -13728,7 +13728,7 @@
         ]
       },
       {
-        "id": "eg_cairo_main_dahshur",
+        "id": "eg_cairo_main_dahshur_battle",
         "cityId": "cairo",
         "placeId": "cairo_dahshur",
         "category": "main",
@@ -21550,7 +21550,7 @@
         {
           "id": "dahshur",
           "kind": "event",
-          "eventId": "eg_cairo_main_dahshur",
+          "eventId": "eg_cairo_main_dahshur_battle",
           "labelJa": "屈折ピラミッドと赤いピラミッド"
         },
         {

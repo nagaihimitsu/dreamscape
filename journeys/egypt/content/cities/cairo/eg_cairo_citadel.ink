@@ -37,16 +37,6 @@ title: 壁の向こうのドーム
 description: 大きな中央のドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。
 :::
 
-::: episode eg_cairo_main_citadel
-kind: episode
-landmark: cairo_citadel
-when: flag eg_letter_read_1
-title: 値段を間違えた取引
-description: シタデルの止まった時計塔の下で、収集家のラシードに会う。舟の話の前に、この場所の話を問われる。
-clear_title: 値引きをしない相手
-clear_description: 四十年、ナビーラは一度もラシードに値引きしなかった。それは、対等の相手への礼儀だったと、彼は言う。
-:::
-
 // 観光案内。
 === eg_cairo_citadel_guide ===
 # background: eg_bg_cairo_citadel
@@ -99,11 +89,13 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 // - 結び：ナビーラは四十年、一度もラシードに値引きしなかった。「値引きは、相手を下に見ることだ」。なぞは、スフィンクスの前で。
 // - 主人公には選択肢を置かない（問いを立てるのは彼女）。
 // - 順で分ける所（2026-12-07 の点検）：スフィンクスの本筋の後に来た道は、なぞなぞを頼まず、結びの「なぞは、スフィンクスの前で」を言わない
-//   （cond("episode eg_cairo_main_great_sphinx")。G1-02）。ルクソールの後は、ラシードが杖をついている（cond("city luxor")。G1-11）。
-//   ギザのフィナーレの後に来た道は、四艘の舟のことをたずねない（cond("episode eg_cairo_finale")。2026-12-08 の二度目の点検 R1-01）。
+//   （cond("done eg_cairo_main_great_sphinx_battle")。G1-02）。ルクソールの後は、ラシードが杖をついている（cond("city luxor")。G1-11）。
+//   ギザのフィナーレの後に来た道は、四艘の舟のことをたずねない（cond("done eg_cairo_finale_battle")。2026-12-08 の二度目の点検 R1-01）。
 === eg_cairo_main_citadel_battle ===
 # scene
 # title: 値段を間違えた取引
+# when: flag eg_letter_read_1
+# on_done: count cairo_stories
 # person: eg_rashid
 # observe: cairo_citadel
 -> eg_cairo_citadel_guide ->
@@ -143,13 +135,13 @@ clear_description: 四十年、ナビーラは一度もラシードに値引き�
 # speaker: narrator
 {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
 {
-- cond("episode eg_cairo_finale"):
+- cond("done eg_cairo_finale_battle"):
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。台地では、ありがとうございました
     # speaker: eg_rashid
     礼を言われる取引は、していない。……舟の話は、もう済んだ
-- cond("episode eg_cairo_main_great_sphinx"):
+- cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: serious
     あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか
@@ -200,7 +192,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 二本で、一対……
 # speaker: narrator
 {heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
-{ cond("episode eg_cairo_finale"):
+{ cond("done eg_cairo_finale_battle"):
     # speaker: heroine
     # emotion: serious
     ……ラシードさんの四艘、ずっと、割らずにいてくれたんですね
@@ -349,7 +341,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 だから、四十年、続いた
 # speaker: narrator
 口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
-{ cond("episode eg_cairo_main_great_sphinx"):
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: eg_rashid
     どこへ行くにも、歩きなさい。歩けば、道の値段が分かる
 - else:

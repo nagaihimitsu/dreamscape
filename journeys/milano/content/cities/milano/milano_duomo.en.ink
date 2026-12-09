@@ -54,15 +54,6 @@ title: Source: A list that keeps names
 description: According to the foundation that runs the cathedral, people who give money can leave their names in a paper list and an online list if they wish. Names are not carved into stone or tiles.
 :::
 
-::: episode milano_duomo_episode
-kind: episode
-landmark: duomo_milano
-title: An Empty Square, Plus One
-description: In the square, a man making a recording puts a small cloth over his head.
-clear_title: The Duomo: Clear
-clear_description: With the sound of a sleeve, you set off across the square.
-:::
-
 ::: person milano_livio
 name: Livio
 title: Seller of Ten-Second Sounds
@@ -93,6 +84,7 @@ Right next to you, someone had an even bigger cloth over their head.
 === milano_duomo_01 ===
 # scene
 # title: An Empty Square, Plus One
+# on_done: count milano_stories
 # person: milano_livio
 # observe: duomo_milano
 -> duomo_milano_guide ->
@@ -227,7 +219,7 @@ The red record button stayed on her phone. She could still press it at the next 
 # title: The Broken Third String
 # at: place p_duomo
 # priority: +1
-# when: episode milano_duomo_episode
+# when: done milano_duomo_01
 # person: milano_nora
 # on_done: item blue_pick
 # background: milano_duomo
@@ -306,7 +298,7 @@ title: A Photo to Find Me In
 description: In Piazza del Duomo, she steps into the corner of a tourist photo on her own.
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_walk_landmark
 repeatable: false

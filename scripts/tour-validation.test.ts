@@ -5,7 +5,8 @@ import type { TravelCatalog } from "../src/content/travel-schemas";
 import { validateTours, type TourCheckContent } from "./tour-validation";
 
 // The tour checks of content:build (tour stage 2a; scripts/tour-validation.ts) on a small fictional city:
-// a hotel, a square with a normal episode, and a fort reached only on a tour (with its episode). Each
+// a hotel, a square with its landmark's scene, and a fort reached only on a tour (with its landmark's scene; a landmark's scene is its
+// map event, docs/17 stage 3c-1), and a last map scene of no landmark (tst_finale). Each
 // error stops the build (one line each); each warning is returned (kind "tour-note").
 
 const root = path.join(path.sep, "virtual", "dreamscape");
@@ -13,7 +14,7 @@ const fact = { publisher: "Example Cabs", title: "Fort trip", url: "https://exam
 const guess = { ...fact, claimType: "hypothesis", claimJa: "ゲーム用の推定。" } as const;
 const leg = (id: string, toPlaceId: string, minutes = 60): Tour["steps"][number] => ({ id, kind: "leg", labelJa: "車で移動", toPlaceId, minutes,
   vehicle: { kind: "car", movingJa: "ツアーの車で移動中" }, estimation: "game_model", sources: [fact, guess] });
-const visit: Tour["steps"][number] = { id: "visit", kind: "event", eventId: "tst_fort_episode" };
+const visit: Tour["steps"][number] = { id: "visit", kind: "event", eventId: "tst_fort_quiz" };
 const tour = (patch: Partial<Tour> = {}): Tour => ({
   schemaVersion: 1, id: "tst_tour_fort", cityId: "tst_city", titleJa: "砦の日帰りツアー", summaryJa: "車で砦へ行きます。",
   steps: [leg("out", "tst_fort"), visit, leg("back", "tst_hotel")],
@@ -28,8 +29,8 @@ const travel = (extra: Partial<TravelCatalog> = {}): TravelCatalog => ({
   places: [place("tst_hotel"), place("tst_square"), place("tst_fort", { access: "tour", openingWindows: [{ start: 540, end: 1020 }] })],
   routes: [{ fromPlaceId: "tst_square", toPlaceId: "tst_hotel", mode: "walk", minutes: 20, cost: 0, sources: [guess] }],
   events: [
-    { id: "tst_fort_episode", cityId: "tst_city", placeId: "tst_fort", category: "main", titleJa: "砦を巡る", activityMinutes: 180, admissionCost: 100 },
-    { id: "tst_square_episode", cityId: "tst_city", placeId: "tst_square", category: "main", titleJa: "広場", activityMinutes: 60 },
+    { id: "tst_fort_quiz", cityId: "tst_city", placeId: "tst_fort", category: "main", titleJa: "砦を巡る", activityMinutes: 180, admissionCost: 100 },
+    { id: "tst_square_quiz", cityId: "tst_city", placeId: "tst_square", category: "main", titleJa: "広場", activityMinutes: 60 },
     { id: "tst_finale", cityId: "tst_city", placeId: "tst_square", category: "main", titleJa: "フィナーレ", activityMinutes: 60 },
   ],
   ...extra,
@@ -38,11 +39,6 @@ const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}
   root,
   tours: tours.map((item) => ({ file: path.join(root, "journeys/trip/content/cities/tst_city/tst_city.data.json"), layer: "trip", tour: item })),
   cities: [{ id: "tst_city", journeyId: "trip", travel: travel(), hotelPlaceId: "tst_hotel" }],
-  episodes: [
-    { id: "tst_fort_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_fort_lm" },
-    { id: "tst_square_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_square_lm" },
-    { id: "tst_finale", kind: "city_finale", cityId: "tst_city", landmarkId: null },
-  ],
   landmarks: [{ id: "tst_fort_lm", sceneId: "tst_fort_quiz" }, { id: "tst_square_lm", sceneId: "tst_square_quiz" }],
   publishedJourneyIds: new Set(["trip"]), scenes: [],
   ...patch,
@@ -66,7 +62,7 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     ["a leg to where the party is", tour({ steps: [leg("stay", "tst_hotel"), leg("out", "tst_fort"), visit, leg("back", "tst_hotel")] }), "Leg to the place it starts from"],
     ["an unknown event", tour({ steps: [leg("out", "tst_fort"), { ...visit, eventId: "tst_none" }, leg("back", "tst_hotel")] }), "Unknown tour event"],
     ["an event away from the tour's place", tour({ steps: [visit, leg("back", "tst_square")] }), "Event step away from the tour's place"],
-    ["an event at a normal place", tour({ steps: [leg("out", "tst_square"), { ...visit, eventId: "tst_square_episode" }, leg("back", "tst_hotel")] }), "Tour event at a normal place"],
+    ["an event at a normal place", tour({ steps: [leg("out", "tst_square"), { ...visit, eventId: "tst_square_quiz" }, leg("back", "tst_hotel")] }), "Tour event at a normal place"],
     ["a finale", tour({ steps: [leg("out", "tst_fort"), { ...visit, eventId: "tst_finale" }, leg("back", "tst_hotel")] }), "Invalid tour event kind"],
     ["an event ending after 22:00", tour({ steps: [leg("out", "tst_fort", 700), visit, leg("back", "tst_hotel")] }), "Tour event ends after 22:00"],
     ["an end after the next morning", tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_hotel", 1300)] }), "Tour ends too late"],
@@ -86,7 +82,7 @@ describe("tour checks of content:build (tour stage 2a)", () => {
 
   it("lets a prototype city's tour name an event still to be written, and stops it in a playable city", () => {
     const pending = (prototype: boolean) => content([tour()], { cities: [{ id: "tst_city", journeyId: "trip", hotelPlaceId: "tst_hotel", prototype,
-      travel: travel({ events: travel().events.map((event) => (event.id === "tst_fort_episode" ? { ...event, contentStatus: "pending_content" as const } : event)) }) }] });
+      travel: travel({ events: travel().events.map((event) => (event.id === "tst_fort_quiz" ? { ...event, contentStatus: "pending_content" as const } : event)) }) }] });
     expect(validateTours(pending(true))).toEqual([]);
     expect(() => validateTours(pending(false))).toThrow("Invalid tour event kind");
   });
@@ -108,8 +104,8 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     ["an offer without a documented fact", [tour({ offers: [{ ...tour().offers[1], sources: [guess] }] })], "Tour offer sources"],
     ["a tour-only place no tour opens", (input) => ({ ...input, cities: input.cities.map((item) => ({ ...item,
       travel: travel({ places: [...travel().places, place("tst_well", { access: "tour" })] }) })) }), "Tour-only place without a tour: tst_city/tst_well"],
-    ["a tour-only event in two tours", [tour(), tour({ id: "tst_tour_fort_again" })], "Tour-only event in more than one tour: tst_city/tst_fort_episode"],
-    ["a tour-only place and event in no tour", [], "Tour-only event in no tour: tst_city/tst_fort_episode"],
+    ["a tour-only event in two tours", [tour(), tour({ id: "tst_tour_fort_again" })], "Tour-only event in more than one tour: tst_city/tst_fort_quiz"],
+    ["a tour-only place and event in no tour", [], "Tour-only event in no tour: tst_city/tst_fort_quiz"],
     ["a then: in a hotel scene after the night", (input) => ({ ...input, scenes: [{ id: "tst_morning", cityId: "tst_city", at: [{ hotel: "any" }], priority: 1,
       then: { move: "tst_square" }, options: [] }] }), "Then: on a booked tour's morning: the hotel scene tst_morning"],
     ["a then: at the visit of a tour's event step", (input) => ({ ...input, scenes: [{ id: "tst_fort_talk", cityId: "tst_city", at: [{ visit: "tst_fort_lm" }], priority: -1,

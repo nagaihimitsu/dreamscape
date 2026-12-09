@@ -112,8 +112,8 @@ export const landmarkSchema = z
      */
     observationImageAssetIds: uniqueIds.optional(),
     /**
-     * The landmark's scene (docs/17 stage 2c-2): a `# scene` without `# at:` its visit starts, with the quiz of its episode or a
-     * special quiz (a map scene of the map event of its ID). Its guide and observation are written in it (stage 3b: the guide a plain
+     * The landmark's scene (docs/17 stage 2c-2): a `# scene` without `# at:` its visit starts, with its quiz or a special (reasoning)
+     * quiz: a map scene, the map event of its ID (docs/17 stage 3c-1). Its guide and observation are written in it (stage 3b: the guide a plain
      * knot it calls, `-> <knot> ->`; the observation its `# observe:` and `-> observe ->`). Without it the landmark has none: one that
      * keeps the clues of a scene's reasoning quiz.
      */

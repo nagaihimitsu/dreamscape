@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import journeyData from "../src/content/generated/content/progression/journey.json";
-import { journeySchema } from "../src/content/journey-schemas";
 import { validateItemContent } from "./item-validation";
 
-const journey = journeySchema.parse(journeyData);
 const item = (id: string, extra: object = {}) => ({ id, cityId: "milano", nameJa: "試験の品", descriptionJa: "試験の品。", ...extra });
-const input = () => ({ items: [item("test_pick")], cityId: "milano", journey, sceneItems: { uses: ["test_pick"], sources: ["test_pick"] } });
+const input = () => ({ items: [item("test_pick")], cityId: "milano", sceneItems: { uses: ["test_pick"], sources: ["test_pick"] } });
 
 describe("item content validation", () => {
   it("accepts an item with its source and its use", () => {

@@ -4,7 +4,6 @@ import { loadGame, saveGame, type StorageLike } from "../persistence";
 import { clearCity, openLandmarkVisitAt, playMomentUntil, withEpilogueRead } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
 import { departToNextCity, getNextCity } from "./city-travel";
-import { getEpisodeAvailability, startEpisode } from "./chapter";
 import { advanceScene, chooseScene, sceneCanFinish, finishScene, proceedFromObservation } from "./scene";
 import { meetScene } from "../../tests/fixtures/scene-moment";
 import { addTestCityScene } from "../../tests/fixtures/test-city-scene";
@@ -14,7 +13,7 @@ import { installTestCity } from "../dev/test-cities";
 import { encounters } from "../content/encounters";
 import { itemUsableIn } from "./item-cities";
 import { choiceDisplay } from "./scene-effects";
-import { beginTravelEvent, waitForTravel } from "./travel-game";
+import { beginTravelEvent, isTravelEventUnlocked, waitForTravel } from "./travel-game";
 
 class MemoryStorage implements StorageLike {
   private readonly values = new Map<string, string>();
@@ -100,7 +99,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(after.inventory.blue_pick).toBe("left_behind");
     expect(after.doneSceneIds).toContain("duomo_string");
     expect(after.seenSceneIds).toEqual(before.seenSceneIds);
-    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "playedDateIds", "tour", "completedTourIds"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "counts", "completedCityIds", "playedDateIds", "tour", "completedTourIds"] as const)
       expect(after[field], field).toEqual(before[field]);
     expect(departToNextCity(after, before.revision)).toBe(after);
     expect(getNextCity(after)).toBeUndefined();
@@ -115,11 +114,11 @@ describe("two registered cities through the real game runtime", () => {
     const loaded = loadGame(storage);
     expect(loaded).toEqual({ status: "loaded", state: after });
 
-    expect(getEpisodeAvailability(after, "milano_duomo_episode").available).toBe(false);
+    expect(isTravelEventUnlocked(after, "milano_duomo_01")).toBe(false);
     expect(getDateAvailability(after, "milano_cafe_01").available).toBe(false);
-    expect(startEpisode(after, "milano_duomo_episode")).toBe(after);
+    expect(beginTravelEvent(after, "milano_duomo_01", "walk", after.revision)).toBe(after);
     expect(startDate(after, "milano_cafe_01", () => 0)).toBe(after);
-    expect(getEpisodeAvailability(after, "test_finale").available).toBe(false);
+    expect(isTravelEventUnlocked(after, "test_final_battle")).toBe(false);
     const date = beginTravelEvent(after, "test_date", "walk", after.revision, () => 0);
     expect(date.activeDate?.dateId).toBe("test_date");
     const dateStorage = new MemoryStorage();
@@ -127,7 +126,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(loadGame(dateStorage)).toEqual({ status: "loaded", state: date });
     expect(departToNextCity(date, date.revision)).toBe(date);
 
-    let cityState = beginTravelEvent(after, "test_episode", "walk", after.revision);
+    let cityState = beginTravelEvent(after, "test_battle", "walk", after.revision);
     // The landmark's scene (its guide, observation and quiz; docs/17 stage 3b).
     expect(cityState.occasion?.landmarkId).toBe("test_landmark");
     expect(cityState.activeScene?.sceneId).toBe("test_battle");
@@ -157,10 +156,10 @@ describe("two registered cities through the real game runtime", () => {
     expect(cityState.activeScene).toMatchObject({ sceneId: "test_battle", call: "observe" });
     expect(validateGameState(cityState)).toEqual(cityState);
     cityState = finishMoment(cityState);
-    expect(cityState.completedEpisodeIds).toContain("test_episode");
-    // The copied finale has no `when:` (its template's names Milan's IDs): it waits for the city's episode only, not for the
-    // specials (docs/17 stage 2c-2: a finale without `when:` does not wait for them).
-    expect(getEpisodeAvailability(cityState, "test_finale").available).toBe(true);
+    expect(cityState.doneSceneIds).toContain("test_battle");
+    // The copied last map scene's `# when:` is the landmark's scene done (its template's names Milan's IDs): it does not wait for
+    // the specials.
+    expect(isTravelEventUnlocked(cityState, "test_final_battle")).toBe(true);
     // Both specials (the reasoning quizzes B and C, copied from Milan), each its landmark's quiz scene from its map event.
     for (const sceneId of ["test_special_b", "test_special_c"]) {
       cityState = beginTravelEvent(cityState, sceneId, "walk", cityState.revision);
@@ -169,7 +168,7 @@ describe("two registered cities through the real game runtime", () => {
       cityState = finishMoment(cityState);
       expect(cityState.doneSceneIds).toContain(sceneId);
     }
-    cityState = beginTravelEvent(cityState, "test_finale", "walk", cityState.revision);
+    cityState = beginTravelEvent(cityState, "test_final_battle", "walk", cityState.revision);
     expect(cityState.activeScene?.sceneId).toBe("test_final_battle");
     cityState = finishMoment(cityState);
     expect(cityState.completedCityIds).toEqual(["milano", "test_city"]);

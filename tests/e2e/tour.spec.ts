@@ -91,7 +91,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   const back = await readSave(page, journeyId);
   expect(back.tour).toBeNull();
   expect(back.completedTourIds).toEqual([tour.id]);
-  expect(back.completedEpisodeIds).toContain("gt_agra_main_fatehpur_sikri");
+  expect(back.doneSceneIds).toContain("gt_agra_main_fatehpur_sikri_battle");
   expect(back.travel).toMatchObject({ currentPlaceId: "agra_hotel_hub", minute: 840, returnReserve: 0 });
   expect(back.travelBudget).toBe(booked.travelBudget);
 });

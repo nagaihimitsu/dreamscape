@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
 import { citySchema, dateSchema, effectSchema, presentationSchema } from "../src/content/schemas";
-import { episodeSchema } from "../src/content/journey-schemas";
 import { landmarkSchema, tourismClueSchema, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelEventSchema } from "../src/content/travel-schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
@@ -14,12 +13,13 @@ import { requireServedFile } from "./public-assets";
 // Narrative metadata belongs to the not-yet-written scenario. No empty string
 // or fictional opponent is promoted to a production catalog.
 const words = z.string().trim().min(1);
-// An episode: its quiz is a scene (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a), whose opponent is a person its Ink registers.
-const episodeText = z.object({ titleJa: words, descriptionJa: words, clearTitleJa: words, clearDescriptionJa: words }).strict();
+// A main map event is its landmark's scene (docs/17 stage 3c-1): the landmark's description here, the scene's title its # title:
+// in the Ink. The finale is a map scene too: its map event's title, place and minutes here.
+const mainText = z.object({ descriptionJa: words }).strict();
 const date = z.object({ titleJa: words, descriptionJa: words, memoryTitleJa: words, memoryDescriptionJa: words }).strict();
 export const journeyNarrativeSchema = z.object({
-  main: z.record(z.string(), episodeText), dates: z.record(z.string(), date),
-  finales: z.record(z.string(), episodeText.extend({ placeId: words, activityMinutes: z.number().int().positive() }).strict()),
+  main: z.record(z.string(), mainText), dates: z.record(z.string(), date),
+  finales: z.record(z.string(), z.object({ titleJa: words, placeId: words, activityMinutes: z.number().int().positive() }).strict()),
 }).strict();
 
 type CityTravel = z.infer<typeof travelCatalogSchema>;
@@ -40,8 +40,9 @@ export const narrativeFinalePlaces = (narrative: z.infer<typeof journeyNarrative
  * Derive every stable ID from the existing authored travel event and place. A scene's address is its knot's name
  * (docs/16 stage 4c-3), written in a place file: a landmark's scene (its guide is a plain knot it calls, its observation its
  * `-> observe ->`; docs/17 stage 3b) in the landmark's, a date in its place's,
- * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue (a scene that clears the city; 2c-3b) in the hotel's. The finale's venue is `finalePlaceIds` (the
- * narrative's placeId), else the finale's registered map event; before either is known its sceneStoryId is null.
+ * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue (a scene that clears the city; 2c-3b) in the hotel's.
+ * A map event's ID is its scene's (docs/17 stage 3c-1). The finale's venue is `finalePlaceIds` (the narrative's placeId), else
+ * the finale's registered map event; before either is known its sceneStoryId is null.
  */
 const profiles = ["attentive", "playful", "honest", "bold", "provocative"] as const;
 export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds = input.cities.map((city) => city.cityId),
@@ -51,14 +52,14 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
     throw new Error("journey:scaffold: --city の都市がこの旅行編にないか、都市の選び方が正しくありません。");
   return input.cities.filter((city) => selectedCityIds.includes(city.cityId)).map((travel) => {
     const head = `${input.eventPrefix}_${travel.cityId}`;
-    const finale = { eventId: `${head}_finale`, sceneId: `${head}_finale_battle` };
+    const finale = { eventId: `${head}_finale_battle`, sceneId: `${head}_finale_battle` };
     const finalePlaceId = finalePlaceIds[travel.cityId] ?? travel.events.find((event) => event.id === finale.eventId)?.placeId;
     return { cityId: travel.cityId,
       // IDs come from the registered main-event namespace, excluding a later
       // finale or special quiz scene (B, C) even when it shares an attraction.
       main: travel.events.filter((event) => event.category === "main" && event.id.startsWith(`${head}_main_`) &&
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
-        eventId: event.id, landmarkId: event.placeId, sceneId: `${event.id}_battle`,
+        eventId: event.id, landmarkId: event.placeId, sceneId: event.id,
       })),
       // The dates at a destination (normal dates); a special date at another place (India's hotel roof) is no scaffold date.
       dates: travel.events.filter((event) => event.category === "date" && event.id.startsWith(`${head}_date_`) &&
@@ -79,7 +80,6 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
  */
 export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative: unknown, selectedCityIds?: string[]) {
   const narrative = journeyNarrativeSchema.parse(rawNarrative);
-  const episodes: z.infer<typeof episodeSchema>[] = [];
   const dates: z.output<typeof dateSchema>[] = [];
   const landmarks: z.infer<typeof landmarkSchema>[] = [];
   const finaleEvents: z.infer<typeof travelEventSchema>[] = [];
@@ -113,13 +113,10 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       const ownClues = input.observations.filter((clue) => clue.landmarkId === place.id).map((clue) => tourismClueSchema.parse(clue));
       if (!ownClues.length) throw new Error(`journey:scaffold: 観光地 ${place.id} の観察ポイントが観察資料にありません。`);
       clues.push(...ownClues);
-      // Its quiz is the landmark's scene (`scene:`), a # scene the author writes in the landmark's place file (docs/17 stage 2c-2).
+      // Its map event is the landmark's scene (`scene:`), a # scene the author writes in the landmark's place file (docs/17 stages 2c-2, 3c-1).
       landmarks.push(landmarkSchema.parse({ id: place.id, cityId: plan.cityId, nameJa: place.nameJa, nameEn: place.nameEn,
         descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id],
         sceneId: item.sceneId, clueIds: ownClues.map((clue) => clue.id) }));
-      episodes.push(episodeSchema.parse({ id: event.id, kind: "episode", cityId: plan.cityId, landmarkId: place.id,
-        requiredEpisodeIds: [], titleJa: script.titleJa,
-        descriptionJa: script.descriptionJa, clearTitleJa: script.clearTitleJa, clearDescriptionJa: script.clearDescriptionJa }));
     }
     for (const item of plan.dates) {
       const event = travel.events.find((entry) => entry.id === item.eventId)!;
@@ -135,19 +132,16 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       }
       dates.push(dateSchema.parse({ id: item.eventId, kind: "normal", chapterId: plan.cityId,
         titleJa: script.titleJa, descriptionJa: script.descriptionJa, storyId: item.storyId,
-        when: { episodesCompleted: { city: plan.cityId, atLeast: 1 } }, destinationId: destination.id, backgroundId: place.backgroundId,
+        when: { any: plan.main.map((main) => ({ sceneDone: main.sceneId })) }, destinationId: destination.id, backgroundId: place.backgroundId,
         choiceCount: 2, effectCount: 2 }));
     }
     const script = narrative.finales[plan.cityId];
     const place = travel.places.find((entry) => entry.id === script.placeId);
     if (!place || !travel.events.some((entry) => entry.placeId === place.id))
       throw new Error(`journey:scaffold: 都市 ${plan.cityId} のフィナーレの placeId には、地図の出来事がある地点を書きます。`);
-    // Its quiz is its scene (`scene:`), a # scene the author writes in the venue's place file (docs/17 stage 2c-3a), whose
-    // # then: opens the epilogue, a # scene with # on_done: clear in the hotel's (`epilogueSceneId`; 2c-3b).
-    episodes.push(episodeSchema.parse({ id: plan.finale.eventId, kind: "city_finale", cityId: plan.cityId, landmarkId: null,
-      sceneId: plan.finale.sceneId, requiredEpisodeIds: plan.main.map((item) => item.eventId),
-      titleJa: script.titleJa, descriptionJa: script.descriptionJa,
-      clearTitleJa: script.clearTitleJa, clearDescriptionJa: script.clearDescriptionJa }));
+    // Its map event is its scene, a # scene the author writes in the venue's place file (docs/17 stages 2c-3a, 3c-1) with
+    // # when: done <each main scene>, whose # then: opens the epilogue, a # scene with # on_done: clear in the hotel's
+    // (`epilogueSceneId`; 2c-3b).
     const destinationEvents = travel.events.filter((event) => event.placeId === place.id);
     const costs = new Set(destinationEvents.map((event) => event.admissionCost ?? 0));
     if (costs.size !== 1) throw new Error(`journey:scaffold: 地点 ${place.id} の出来事の入場料（admissionCost）がそろっていません。`);
@@ -156,7 +150,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       category: "main", titleJa: script.titleJa, activityMinutes: script.activityMinutes,
       ...(admissionCost ? { admissionCost } : {}), contentStatus: "pending_content" }));
   }
-  return { episodes, dates, landmarks, clues, finaleEvents, effects, memories };
+  return { dates, landmarks, clues, finaleEvents, effects, memories };
 }
 
 /** `sources`: the loaded content, when the caller already has it. */

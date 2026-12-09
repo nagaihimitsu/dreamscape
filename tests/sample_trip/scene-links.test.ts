@@ -107,6 +107,11 @@ describe("the count condition and the city-clear tag (docs/17 stage 2b)", () => 
     expect(() => parseConditionText("guide mihon_clock_tower")).toThrow("The condition guide <landmark> is gone");
   });
 
+  it("stops the conditions episode <id> and episodes <city> >= N: a story is its scene, the stories a count (docs/17 stage 3c-1)", () => {
+    expect(() => parseConditionText("episode smp_mihon_clock_tower")).toThrow("The condition episode <episode> is gone: write done <scene>");
+    expect(() => parseConditionText("episodes mihon >= 2")).toThrow("The condition episodes <city> >= N is gone: write count <name> >= N");
+  });
+
   it("clears the scene's city; the save refuses a city cleared by no finale and no scene that clears it", () => {
     const cleared = applyDoneEffects(start, "", { clear: true, counts: ["walks", "walks"] });
     expect(cleared.completedCityIds).toContain("mihon");
@@ -127,7 +132,7 @@ describe("a titled scene the map starts is a 話 (docs/17 stage 2b-2)", () => {
     expect(openingStoryId(start, opened)).toBe(WALK);
     expect(openingStoryId(opened, opened)).toBeNull();
     const card = storyTitleCard(opened, WALK);
-    expect(card).toMatchObject({ id: WALK, titleJa: "広場のひと回り", finale: false });
+    expect(card).toMatchObject({ id: WALK, titleJa: "広場のひと回り" });
     expect(card?.placeJa).toBeTruthy();
     const ending = toChoices(opened);
     const home = finishRunning(choose(ending, "walk_home"));

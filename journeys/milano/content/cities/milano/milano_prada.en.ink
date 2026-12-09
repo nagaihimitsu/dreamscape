@@ -17,7 +17,7 @@ title: Blame It on the Gold
 description: In front of the golden building at Fondazione Prada, you start talking about a bright outfit she once chose herself.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_last_supper_episode
+when: done milano_last_supper_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_fondazione_prada_date

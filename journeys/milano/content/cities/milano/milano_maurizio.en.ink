@@ -17,7 +17,7 @@ title: Look Apart, Meet Here
 description: From the two sides of the wall in San Maurizio church, you each bring back one color.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_castello_episode
+when: done milano_castello_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_san_maurizio_sound

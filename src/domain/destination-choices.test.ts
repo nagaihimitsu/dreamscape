@@ -67,7 +67,7 @@ describe("destination choices", () => {
 
   it("a new Milan journey has the Duomo as one way, the Last Supper with two modes and Castello unavailable (in the longer list)", () => {
     const start = newJourney("milano");
-    expect(getDestinationChoices(start, "p_duomo")!.onlyWay).toEqual({ eventId: "milano_duomo_episode", mode: "walk" });
+    expect(getDestinationChoices(start, "p_duomo")!.onlyWay).toEqual({ eventId: "milano_duomo_01", mode: "walk" });
     expect(getDestinationChoices(start, "p_supper")!.events[0].routes.map((route) => route.route.mode)).toEqual(["walk", "tram"]);
     const castello = getDestinationChoices(start, "p_castello")!;
     expect(castello.available).toBe(false);

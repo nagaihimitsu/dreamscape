@@ -122,7 +122,7 @@ describe("loadContentSources with journey layers", () => {
     city(GT, "delhi", { catalogs: { "encounters/catalog.json": { schemaVersion: 1, items: [DELHI_ITEM] } },
       sources: { gt_q_b_1: [source] }, tours: [{ id: "gt_tour" }] });
     city(GT, "jaipur", { catalogs: { "encounters/catalog.json": { schemaVersion: 1, items: [JAIPUR_ITEM] } }, sources: { gt_q_j_1: [source] } });
-    write(`${GT}/cities/jaipur/gt_jaipur_palace.ink`, quizKnot("gt_jaipur_finale", "gt_q_j_1"));
+    write(`${GT}/cities/jaipur/gt_jaipur_palace.ink`, quizKnot("gt_jaipur_finale_battle", "gt_q_j_1"));
     write(`${GT}/cities/delhi/gt_delhi_fort.ink`, `fort\n${quizKnot("gt_delhi_fort_battle", "gt_q_b_1")}`);
     write(`${GT}/cities/delhi/posts.ink`, "posts");
     write(`${GT}/cities/delhi/notes.md`, "notes");
@@ -171,7 +171,7 @@ describe("loadContentSources with journey layers", () => {
     expect(sources.sceneQuizzes.map((quiz) => [quiz.knot, quiz.questions, displayPath(root, quiz.file)])
       .sort(([a], [b]) => String(a).localeCompare(String(b)))).toEqual([
       ["gt_delhi_fort_battle", [question("gt_q_b_1")], `${GT}/cities/delhi/gt_delhi_fort.ink`],
-      ["gt_jaipur_finale", [question("gt_q_j_1")], `${GT}/cities/jaipur/gt_jaipur_palace.ink`],
+      ["gt_jaipur_finale_battle", [question("gt_q_j_1")], `${GT}/cities/jaipur/gt_jaipur_palace.ink`],
     ]);
     // The Ink of a story calls the quiz where its block stood; its lines keep their numbers.
     const fort = sources.storyFiles.find((story) => story.id === "places/gt_delhi_fort")!;

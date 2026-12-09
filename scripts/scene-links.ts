@@ -2,21 +2,19 @@ import type { SceneEntry } from "../src/content/scene-schemas";
 
 /**
  * The links between scenes of docs/17 stage 2b, checked by content:build: a scene without `# at:` is started from the map (a map
- * event of its ID), by another scene's `# then: <scene>`, by its landmark's visit (a landmark's quiz scene, docs/17 stage 2c-2) or
- * by a city finale's map event (its scene, 2c-3a); a `# then: <scene>` and an `# at: scene <scene>` name such a scene of
- * the same city. Each problem stops the build (a scene nothing starts would never be played; a link to nothing would stall it).
+ * event of its ID; a landmark's scene too, docs/17 stage 3c-1) or by another scene's `# then: <scene>`; a `# then: <scene>` and an
+ * `# at: scene <scene>` name such a scene of the same city. Each problem stops the build (a scene nothing starts would never be
+ * played; a link to nothing would stall it).
  */
 export type SceneLinkInput = {
   scenes: readonly SceneEntry[];
   /** The map events of each city (`travel.events`), by city. */
   mapEvents: ReadonlyMap<string, readonly { id: string }[]>;
-  /** The quiz scenes a main event starts: the landmarks' (`scene:`, started by their visits) and the city finales' (by their map events). */
-  quizSceneIds?: ReadonlySet<string>;
 };
 
 const withoutMoment = (scene: SceneEntry | undefined) => !!scene && scene.kind === "scene" && !scene.at.length;
 
-export function sceneLinkErrors({ scenes, mapEvents, quizSceneIds = new Set() }: SceneLinkInput): string[] {
+export function sceneLinkErrors({ scenes, mapEvents }: SceneLinkInput): string[] {
   const errors: string[] = [];
   const byId = new Map(scenes.map((scene) => [scene.id, scene]));
   const mapCity = new Map([...mapEvents].flatMap(([cityId, events]) => events.map((event) => [event.id, cityId] as const)));
@@ -48,7 +46,7 @@ export function sceneLinkErrors({ scenes, mapEvents, quizSceneIds = new Set() }:
     const city = mapCity.get(scene.id);
     if (city !== undefined && city !== scene.cityId)
       errors.push(`地図の出来事 ${scene.id} は都市 ${city} の地図にありますが、場面は都市 ${scene.cityId} の場面です（a map scene is on its own city's map）。`);
-    if (city === undefined && !thenTargets.has(scene.id) && !quizSceneIds.has(scene.id))
+    if (city === undefined && !thenTargets.has(scene.id))
       errors.push(`場面 ${scene.id} には # at: がなく、地図の出来事（データファイルの travel の events に同じID）も、ほかの場面の # then: ${scene.id} もありません。` +
         "このままでは始まりません（a scene without # at: is started from the map or by a # then: <scene>）。");
   }

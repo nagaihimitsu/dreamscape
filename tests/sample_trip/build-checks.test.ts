@@ -72,7 +72,7 @@ describe("a date's # hint: (2026-11-13)", () => {
     expect(() => validateContent(sampleWith({ "cities/mihon/smp_mihon_market.ink": (text) =>
       text.replace("=== smp_mihon_special_b_market ===\n# scene\n", "=== smp_mihon_special_b_market ===\n# scene\n# hint: 朝市のあとで\n") })))
       .toThrow("# hint: is a date's head tag; smp_mihon_special_b_market is a scene");
-    const withoutWhen = validateContent(sampleWith({ [TOWER]: (text) => text.replace("# when: episodes mihon >= 1\n", "") }));
+    const withoutWhen = validateContent(sampleWith({ [TOWER]: (text) => text.replace("# when: count mihon_stories >= 1\n", "") }));
     expect(withoutWhen.warnings).toContainEqual({ kind: "scene-tag", message: expect.stringContaining(`鍵の札が出ないデートです：${DATE}`) });
   });
 });

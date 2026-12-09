@@ -32,7 +32,7 @@ const withCatalog = (tree: Tree, journeyId: string, kind: string, value: unknown
 };
 /**
  * Two journeys, `trip_a` (available) and `trip_b` (preparing), with one
- * prototype city each, a background and a progression; the core layer holds
+ * prototype city each, a background and a story flag; the core layer holds
  * the shared default background. Just enough for the layer checks and the first catalogs.
  */
 function files(): Tree {
@@ -42,9 +42,7 @@ function files(): Tree {
     journeys[cityFile(id, cityId)] = json({ schemaVersion: 1, city: city(cityId), travel: { cityId, places: [], routes: [], events: [] }, travelSettings: {} });
     journeys[journeyFile(id)] = json({ schemaVersion: 1, catalogs: {
       "romance/presentation.json": { schemaVersion: 1, backgrounds: { [`${id}_bg`]: {} } },
-      "progression/journey.json": { schemaVersion: 1,
-        episodes: [{ id: `${id}_episode`, kind: "episode", cityId, landmarkId: `${id}_landmark`, requiredEpisodeIds: [],
-          titleJa: "見学", descriptionJa: "見学する。", clearTitleJa: "見学完了", clearDescriptionJa: "見学した。" }] },
+      "progression/story.json": { schemaVersion: 1, flags: [{ id: `${id}_flag`, noteJa: "見学した。" }] },
     } });
   }
   return {
@@ -57,11 +55,11 @@ const load = (tree: Tree) => contentSourcesFromTree(contentTreeFromFiles(root, t
 
 /** The error after the layer checks and the first catalogs: this minimal content has no tourism catalog. */
 const NO_TOURISM = "Invalid content in tourism/catalog.json (no content layer provides it)";
-/** trip_a's progression with an episode that has no title. */
-const badProgression = (tree: Tree) => {
-  const progression = JSON.parse(tree[journeyFile("trip_a")]!).catalogs["progression/journey.json"];
-  delete progression.episodes[0].titleJa;
-  return withCatalog(tree, "trip_a", "progression/journey.json", progression);
+/** trip_a's story state with a flag of a field it does not have. */
+const badStoryState = (tree: Tree) => {
+  const story = JSON.parse(tree[journeyFile("trip_a")]!).catalogs["progression/story.json"];
+  story.flags[0].titleJa = "見学";
+  return withCatalog(tree, "trip_a", "progression/story.json", story);
 };
 /** trip_b's city settings naming trip_a's background. */
 const borrowedBackground = (tree: Tree) => withSection(tree, cityFile("trip_b", "b_city"), "travelSettings", { storyBackgroundId: "trip_a_bg" });
@@ -77,7 +75,7 @@ describe("validateContent on sources in memory", () => {
   });
 
   it("names the layer file of an invalid catalog entry", () => {
-    expect(() => validateContent(load(badProgression(files()))))
+    expect(() => validateContent(load(badStoryState(files()))))
       .toThrow(`Invalid content in ${journeyFile("trip_a")}:\n  - `);
   });
 
@@ -131,21 +129,12 @@ describe("validateContent on sources in memory", () => {
     );
   });
 
-  it("requires a city finale for every complete city", () => {
+  it("checks a complete city's clear with the scenes, after the catalogs (docs/17 stage 3c-1: no finale entry of its own)", () => {
     const complete = withSection(files(), cityFile("trip_a", "a_city"), "city", { ...city("a_city"), productionStatus: "complete" });
-    expect(() => validateContent(load(complete))).toThrow(
-      'Complete city has no city finale: journeys/trip_a/content/cities/a_city/a_city.data.json is "complete", but no episode of ' +
-      'progression/journey.json has "kind": "city_finale" and "cityId": "a_city"; add the finale or keep the city "prototype"',
-    );
-    // A finale of another city does not count; the city's own one does.
-    const withFinale = (cityId: string) => {
-      const progression = JSON.parse(complete[journeyFile("trip_a")]!).catalogs["progression/journey.json"];
-      // docs/17 stage 2c-3a: a city finale names its scene instead of a landmark.
-      progression.episodes.push({ ...progression.episodes[0], id: "trip_a_finale", kind: "city_finale", cityId, landmarkId: null, sceneId: "trip_a_finale_scene" });
-      return withCatalog(complete, "trip_a", "progression/journey.json", progression);
-    };
-    expect(() => validateContent(load(withFinale("unknown_city")))).toThrow("Complete city has no city finale");
-    expect(() => validateContent(load(withFinale("a_city")))).toThrow(NO_TOURISM);
+    expect(() => validateContent(load(complete))).toThrow(NO_TOURISM);
+    // The episodes' catalog is gone: a data file that still writes it is refused.
+    expect(() => validateContent(load(withCatalog(files(), "trip_a", "progression/journey.json", { schemaVersion: 1, episodes: [] }))))
+      .toThrow('データファイルの catalogs に知らない種類 "progression/journey.json" があります');
   });
 
   it("refuses a published journey that keeps the sample's sources (example.com), not a preparing one", () => {
@@ -175,7 +164,7 @@ describe("one journey layer with the core layer (selectJourneys)", () => {
   });
 
   it("reports only the selected layers' problems", () => {
-    const sources = load(badProgression(files()));
+    const sources = load(badStoryState(files()));
     expect(() => validateContent(selectJourneys(sources, ["trip_a"]))).toThrow("trip_a/content/journey.data.json");
     expect(() => validateContent(selectJourneys(sources, ["trip_b"]))).toThrow(NO_TOURISM);
   });

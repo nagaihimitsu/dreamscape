@@ -154,7 +154,7 @@ Fourteen people. Now there are relatives in our trip album we don't even know.
 # person: gt_roohi
 # at: hotel delhi_hotel_hub
 # priority: -2
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # when: time night
 # background: gt_bg_delhi_hotel_hub_night
 # tint: off

@@ -47,7 +47,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 === eg_cairo_date_azhar_park ===
 # scene: date
 # title: がれきに一本
-# when: episodes cairo >= 1
+# when: count cairo_stories >= 1
 # hint: 昼、カイロの観光を一つ終えてから
 # person: eg_cairo_azhar_gardener
 # background: eg_bg_cairo_azhar_park
@@ -220,7 +220,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ
 # speaker: eg_cairo_azhar_gardener
 ……だから、がれきの上でも丁寧に植えろと、うるさく言われる
-{ cond("episode eg_cairo_main_khan_el_khalili"):
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
     # speaker: heroine
     # emotion: worried
     ……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って

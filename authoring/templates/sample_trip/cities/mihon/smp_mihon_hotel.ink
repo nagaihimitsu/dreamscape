@@ -69,7 +69,7 @@ INCLUDE modules.ink
 # title: この街の最後の朝
 # at: hotel mihon_hotel
 # priority: +2
-# when: episode smp_mihon_finale
+# when: done smp_mihon_finale_battle
 # when: not done smp_mihon_epilogue
 # then: smp_mihon_epilogue
 # sources: none

@@ -13,7 +13,7 @@ export type RouteStop = { place: TravelPlace; nameJa: string };
  * What the night shows under its line (2026-11-11 user decision; NightScreen, NightRest): today's route on a small map
  * (none when the party stayed at the hotel) and the heroine's line of the night (the city's `nightLinesJa`, the names
  * filled in; none without them). Today's headlines are gone (2026-11-27 user decision: the night screen made again with
- * the SNS's card; an episode's clear title stays in 前回までのあらすじ). Taken from the night's own state: the card and the
+ * the SNS's card; a 話's title stays in 前回までのあらすじ). Taken from the night's own state: the card and the
  * fading night screen, drawn over the next morning, are given the night before the rest.
  */
 export type NightRecap = { route: RouteStop[]; line: string | null; heroineName: string; cityId: string };

@@ -172,7 +172,7 @@ describe("today's route and the night's line", () => {
 
   it("is written by the map's departures and emptied by the night", () => {
     const game = createGame(undefined, undefined, { journeyId: "milano" });
-    const there = beginTravelEvent(game, "milano_duomo_episode", "walk", game.revision);
+    const there = beginTravelEvent(game, "milano_duomo_01", "walk", game.revision);
     expect(there.travel.todayPlaceIds).toEqual([there.travel.currentPlaceId]);
     const late = today(at("p_supper", DAY_END), ["p_duomo", "p_supper"]);
     const way = dayEndRest(late)!;

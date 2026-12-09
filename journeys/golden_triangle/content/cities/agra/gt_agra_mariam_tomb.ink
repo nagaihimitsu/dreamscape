@@ -38,7 +38,7 @@ description: 違う名前で呼ばれ続けた人の墓の前で、お互いの�
 === gt_agra_date_mariam_tomb ===
 # scene: date
 # title: 本当の名前
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: アーグラの観光を一つ終えてから
 # background: gt_bg_agra_mariam_tomb
 # speaker: narrator
@@ -125,7 +125,7 @@ description: 違う名前で呼ばれ続けた人の墓の前で、お互いの�
         呼ぶ人、か。うん。ちゃんと呼んでくれる人が一人いたら、それでいいのかも
     }
 -
-{ cond("episode gt_agra_main_itimad_tomb"):
+{ cond("done gt_agra_main_itimad_tomb_battle"):
     -> vimla_again
 - else:
     -> grandmother

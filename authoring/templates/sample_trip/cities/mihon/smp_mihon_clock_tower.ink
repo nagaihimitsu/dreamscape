@@ -3,8 +3,8 @@
 //   種類（# scene:）と、差し込みの場面なら時点（# at:）と順番（# priority:）を決める。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
-// - 本筋（観光地の場面・都市フィナーレ・デート）は、観光地の欄（::: landmark の scene:）と、カタログ（battles・date_catalog の
-//   storyId）が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
+// - 本筋（観光地の場面・都市フィナーレ・デート）は、地図の出来事（データファイルの travel の events。観光地の場面とフィナーレは、
+//   出来事のIDが場面のID）・観光地の欄（::: landmark の scene:）・デートの欄が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
 //   フィナーレは会場の地点の場所のファイルに、エピローグは宿の場所のファイル（places/smp_mihon_hotel.ink）に書く。
 // - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# money: など）と、頭の # on_done: にだけ書く。
 //   効果のある選択肢には [ ] の中に # option: <ID> を付ける。ゲームが効果を当ててから、選んだ後の文へ進む。
@@ -92,15 +92,6 @@ title: 歯の欠けた歯車
 description: 文字盤の横の小窓から見える歯車は、歯が一つ欠けている。針が三時で止まったのは、この歯のせいだという人もいる。
 :::
 
-::: episode smp_mihon_main_clock_tower
-kind: episode
-landmark: mihon_clock_tower
-title: 止まった針の理由
-description: 時計塔で、時計を直したい時計番のトーマに会う。
-clear_title: いつ来ても三時
-clear_description: 止まった針が、街の約束になっていたと分かった。
-:::
-
 // ───── 0：案内（頭の札のない普通の knot。下の観光地の場面が、最初に -> smp_mihon_clock_tower_guide -> で呼ぶ。段階3b）。# effect は置かない。
 // 行の札 # local_word: smp_mihon_word_trisol は、その行が出たときにその国の言葉を1つ覚える（下の扉の文字の行。learning/local-words.json の語で、ノートの「旅のことば」に並ぶ。その行では、語のカードが台詞と一緒に会話の窓の下に出る）。
 // 行の札 # em_shake: <語> は、その行の最初の<語>を小さく震わせる（ヒロインの「三時？」）。# em: <語> は、その行の最初の<語>を
@@ -154,8 +145,9 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 -> END
 
 // ───── 0：観光地の場面（観光地の scene: が指す場面。訪問で始まる。docs/17 段階2c-2）。最初に案内の knot を呼び、頭の札 # observe: と本文の
-// -> observe -> で観察を出してから、クイズへ進む（段階3b）。頭の札は、題 # title: と
-// 相手 # person:（最初に書く）。場面のIDは話（::: episode）のIDと別にする（話のIDは地図の出来事のID）。頭の札の後に台詞を書き、
+// -> observe -> で観察を出してから、クイズへ進む（段階3b）。頭の札は、題 # title:（地図の札・題名の札・「完」・あらすじに出る）と、
+// 都市の話の数を1つ足す # on_done: count mihon_stories（条件 count mihon_stories >= 1 で読む）と、相手 # person:（最初に書く）。
+// 地図の出来事のIDは、この場面のID（データファイルの travel の events。段階3c-1）。地図に出る条件は # when: に書く。頭の札の後に台詞を書き、
 // クイズの欄（::: quiz <問題ID> 〜 :::）を置いた所でクイズの画面を出す（書いた順に1問目〜3問目。出典はデータファイルの sources に問題IDで書く）。
 // 戻ると quiz_correct（その問いの正誤）と quiz_score（そこまでの正解数）が入る。
 // 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す。結果の画面はない（点数で変わる反応は台詞で書く）。
@@ -167,6 +159,7 @@ clear_description: 止まった針が、街の約束になっていたと分か�
 === smp_mihon_main_clock_tower_battle ===
 # scene
 # title: 止まった針の理由
+# on_done: count mihon_stories
 # person: smp_mihon_toma
 # observe: mihon_clock_tower
 -> smp_mihon_clock_tower_guide ->
@@ -273,20 +266,9 @@ wrong: 鐘は時刻の合図ではなく、街に戻ってきた人がいると�
 }
 -> END
 
-::: episode smp_mihon_finale
-kind: city_finale
-when: done smp_mihon_main_clock_tower_battle
-when: done smp_mihon_special_b_market
-when: done smp_mihon_special_c_library
-scene: smp_mihon_finale_battle
-title: 時計を動かす日
-description: 町長のハンナが、時計を動かす図面を広げている。
-clear_title: 三時の約束
-clear_description: 町長のハンナも子どもの頃の『三時に会おう』を思い出し、時計を動かす図面をひとまず丸めた。
-:::
-
-// ───── 都市フィナーレ（本筋。フィナーレのエピソードの欄の scene: がこの場面を指す）：都市の最後のクイズの場面。3択5問。
-// フィナーレの会場（travel/mihon.json の smp_mihon_finale の地点）が時計塔なので、時計塔の場所のファイルに書く。knot の名前は場面のID。
+// ───── 都市フィナーレ（本筋。地図の出来事 smp_mihon_finale_battle が始める、# at: のない場面）：都市の最後のクイズの場面。3択5問。
+// 地図に出る条件は頭の # when:（ほかの3つのクイズの場面を終えた後）。題・「完」は、ほかの地図から行く場面と同じ（段階3c-1）。
+// フィナーレの会場（travel/mihon.json の smp_mihon_finale_battle の地点）が時計塔なので、時計塔の場所のファイルに書く。knot の名前は場面のID。
 // - 1本の流れ（段階5）：上から流れ、5つのクイズの欄（::: quiz）を置いた所でクイズの画面を出す。戻ると quiz_correct（その問いの正誤）と
 //   quiz_score（そこまでの正解数、0〜5）が入る。結果の画面はない（見本の街は頭に # then: を書かないので、終わると街歩きに戻る。エピローグは街の終わりの場面が開く）。
 // - 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す（ゲームは呼び口の後を新しい場面として出す）。
@@ -296,6 +278,10 @@ clear_description: 町長のハンナも子どもの頃の『三時に会おう�
 === smp_mihon_finale_battle ===
 # scene
 # title: 時計を動かす日
+# when: done smp_mihon_main_clock_tower_battle
+# when: done smp_mihon_special_b_market
+# when: done smp_mihon_special_c_library
+# on_done: count mihon_stories
 # person: smp_mihon_hanna
 # background: smp_bg_mihon_clock_tower
 # speaker: narrator
@@ -568,7 +554,7 @@ effect_count: 2
 // 行の札 # weather: petals は、その行から場面の終わりまで、絵の上に花びらを散らす（場面の頭に書けば最初から。見せ方だけ）。
 === smp_mihon_date_tower_square ===
 # scene: date
-# when: episodes mihon >= 1
+# when: count mihon_stories >= 1
 # hint: 時計塔の番人と話したあとで
 # background: smp_bg_mihon_clock_tower
 # weather: petals

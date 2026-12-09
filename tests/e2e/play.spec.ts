@@ -192,7 +192,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // Nora's scene after the Duomo's quiz scene (「切れた三本目」) comes before free time: its first choice gives her blue pick.
   // Both are done scenes (the quiz is a scene since docs/17 stage 2c-2).
   const free = await ops.toFreeTimeThroughScenes(page);
-  expect(free.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
+  expect(free.counts).toEqual({ milano_stories: 1 });
   expect(free.doneSceneIds).toEqual(["milano_duomo_01", "duomo_string"]);
   expect(free.inventory.blue_pick).toBe("held");
   const cleared = await ops.openRecords(page);
@@ -368,9 +368,9 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   const before = await readSave(page);
   const card = await ops.selectDestination(page, "p_supper");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  const walk = card.getByTestId("travel-mode-milano_last_supper_episode-walk");
-  const tram = card.getByTestId("travel-mode-milano_last_supper_episode-tram");
-  const go = card.getByTestId("travel-go-milano_last_supper_episode");
+  const walk = card.getByTestId("travel-mode-milano_last_supper_01-walk");
+  const tram = card.getByTestId("travel-mode-milano_last_supper_01-tram");
+  const go = card.getByTestId("travel-go-milano_last_supper_01");
   await expect(walk).toBeEnabled();
   await expect(tram).toBeEnabled();
   await expect(tram).toContainText("路面電車");

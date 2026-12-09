@@ -39,7 +39,7 @@ description: 白い花びらの静けさの中で、背中に書かれた五文�
 === gt_delhi_date_lotus_temple ===
 # scene: date
 # title: 背中の字あて
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # background: gt_bg_delhi_lotus_temple
 # speaker: narrator

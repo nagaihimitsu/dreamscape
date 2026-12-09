@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_red_fort
-kind: episode
-landmark: delhi_red_fort
-title: Questions in English
-description: At the Red Fort, a school trip class fires English questions at you.
-clear_title: The Thirty-Ninth Listener
-clear_description: A boy who had not spoken for a year told a story about the last emperor. His teacher said he would be quiet again tomorrow. Still, he had listened.
-:::
-
 ::: person gt_delhi_red_fort_guide
 name: Guide staff
 character: gt_delhi_red_fort_guide
@@ -83,6 +74,7 @@ In front of the bangle shelves, her steps slowed all by themselves. From far awa
 === gt_delhi_main_red_fort_battle ===
 # scene
 # title: Questions in English
+# on_done: count delhi_stories
 # person: gt_nidhi
 -> gt_delhi_red_fort_guide ->
 # background: gt_bg_delhi_red_fort
@@ -356,20 +348,15 @@ I said thirty-eight earlier. But the ones listening were thirty-nine
 At the end of the line heading to the bus, Faiz walked along hugging his notebook. The line he wrote stuck out from the edge of the closed notebook.
 -> END
 
-::: episode gt_delhi_finale
-kind: city_finale
-required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
-scene: gt_delhi_finale_battle
-title: The Street Where the Moon Fell
-description: On the last day in Delhi, Kamla disappears. With a coded map as a clue, you search Old Delhi at night with her grandson Aman.
-clear_title: A Reply After Sixty Years
-clear_description: In the dark fort, Kamla answered her late husband. She scolded her grandson for bringing her, but he sat down beside her and listened to the rest of her story.
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
 # scene
 # title: The Street Where the Moon Fell
+# when: done gt_delhi_main_red_fort_battle
+# when: done gt_delhi_main_qutb_minar_battle
+# when: done gt_delhi_main_humayun_tomb_battle
+# when: done gt_delhi_main_jama_masjid_battle
+# on_done: count delhi_stories
 # then: gt_delhi_epilogue
 # person: gt_aman
 # background: gt_bg_delhi_red_fort

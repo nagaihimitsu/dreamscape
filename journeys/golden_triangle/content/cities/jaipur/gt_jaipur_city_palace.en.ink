@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_city_palace
-kind: episode
-landmark: jaipur_city_palace
-title: Five Kilos of Pickles
-description: At the City Palace, you are made the referee in an argument between a son leaving for Germany and a mother who wants to send him with pickles.
-clear_title: Two Kilos and a Weekly Call
-clear_description: You took neither side, and settled on two kilos and a call every Sunday. Your pay as referee: two hundred grams of lime pickle.
-:::
-
 // 観光案内。
 === gt_jaipur_city_palace_guide ===
 # background: gt_bg_jaipur_city_palace
@@ -67,6 +58,7 @@ The young man held a small scale. A glass jar peeked out of the woman's bag.
 === gt_jaipur_main_city_palace_battle ===
 # scene
 # title: Five Kilos of Pickles
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_sushma_lime_pickle
 # person: gt_jaipur_city_palace_woman
 -> gt_jaipur_city_palace_guide ->

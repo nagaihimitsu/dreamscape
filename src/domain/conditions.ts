@@ -1,4 +1,4 @@
-import { dates, episodes, scenes, storyState } from "../content";
+import { dates, scenes, storyState } from "../content";
 import { usableMoney } from "./reservations";
 import { confessionThresholds } from "./difficulty";
 import { leafKind, type Condition, type Leaf, type LeafKind, type LeafValues } from "../content/condition-schemas";
@@ -55,9 +55,6 @@ const inRange = (value: number, range: { atLeast?: number; atMost?: number }) =>
 
 /** Every leaf's record (a leaf missing here is a type error). */
 const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[K]) => boolean } = {
-  episodeCompleted: (state, id) => state.completedEpisodeIds.includes(id),
-  episodesCompleted: (state, { city, atLeast }) => state.completedEpisodeIds
-    .filter((id) => episodes.some((episode) => episode.id === id && episode.cityId === city)).length >= atLeast,
   cityCompleted: (state, id) => state.completedCityIds.includes(id),
   landmarkVisited: (state, id) => state.visitedLandmarkIds.includes(id),
   sceneDone: (state, id) => state.doneSceneIds.includes(id),

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createGame, validateGameState, type GameState } from "./game";
 import { scenes } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
-import { finishEpisode } from "../dev/scenario-builders";
+import { finishMapScene } from "../dev/scenario-builders";
 import { advanceScene, chooseScene, finishScene, validateSceneState } from "./scene";
 import { sceneOffered, meetScene } from "../../tests/fixtures/scene-moment";
 
@@ -16,7 +16,7 @@ let completedGalleria: GameState | undefined;
 function galleriaReady(): GameState {
   if (!completedGalleria) {
     let state = createGame();
-    for (const id of ["milano_duomo_episode", "milano_galleria_episode"]) state = finishEpisode(state, id);
+    for (const id of ["milano_duomo_01", "milano_galleria_01"]) state = finishMapScene(state, id);
     completedGalleria = validateGameState(state);
   }
   return structuredClone(completedGalleria);

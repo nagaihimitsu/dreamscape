@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_qutb_minar
-kind: episode
-landmark: delhi_qutb_minar
-title: 抱けない柱
-description: クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。
-clear_title: 抱く代わりの話
-clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を、父親は娘に持ち帰った。止めたのに、なぜか叱られた。
-:::
-
 // 観光案内。
 === gt_delhi_qutb_minar_guide ===
 # background: gt_bg_delhi_qutb_minar
@@ -73,6 +64,7 @@ clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を�
 === gt_delhi_main_qutb_minar_battle ===
 # scene
 # title: 抱けない柱
+# on_done: count delhi_stories
 # person: gt_delhi_qutb_man
 -> gt_delhi_qutb_minar_guide ->
 # background: gt_bg_delhi_qutb_minar

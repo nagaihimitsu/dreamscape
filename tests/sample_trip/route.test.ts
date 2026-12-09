@@ -19,10 +19,10 @@ import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailabili
 
 const JOURNEY = "sample_trip";
 const CITY = "mihon";
-const EPISODE = "smp_mihon_main_clock_tower";
+const EPISODE = "smp_mihon_main_clock_tower_battle";
 const QUIZ = "smp_mihon_main_clock_tower_battle";
 const DATE = "smp_mihon_date_tower_square";
-const FINALE = "smp_mihon_finale";
+const FINALE = "smp_mihon_finale_battle";
 
 class MemoryStorage implements StorageLike {
   private readonly values = new Map<string, string>();
@@ -164,7 +164,7 @@ describe("sample journey route", () => {
     const quizStart = s;
     // Its questions, then in the same moment the gift encounter (priority +1, after the main part; its when: the bookmark is held).
     const meeting = playSceneUntil(s, "smp_mihon_bookmark_gift");
-    expect(meeting.completedEpisodeIds).toEqual([EPISODE]);
+    expect(meeting.doneSceneIds).toContain(QUIZ);
     // What a reload can repeat changes nothing twice: played again from the restored start of the quiz scene. (The gift's
     // conversation begins again there: inkjs seeds a new story from the clock, a seed the game never reads.)
     expect(withoutInkSeed(playSceneUntil(restore(quizStart), "smp_mihon_bookmark_gift"))).toEqual(withoutInkSeed(meeting));

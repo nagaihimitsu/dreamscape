@@ -186,7 +186,7 @@ She chose the green one
 # post: gt_tanvi
 # images: gt_sns_tanvi_ring
 # when: date gt_agra_date_chini_rauza
-# when: episode gt_agra_main_taj_mahal
+# when: done gt_agra_main_taj_mahal_battle
 We chose the place together
 
 = heroine
@@ -316,7 +316,7 @@ I copied the girl with the world map
 # images: gt_sns_gurmeet_brampton
 # where: House in Brampton
 # when: date gt_agra_date_guru_ka_taal
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 Recreating Dad's shape in Brampton
 
 = harbans

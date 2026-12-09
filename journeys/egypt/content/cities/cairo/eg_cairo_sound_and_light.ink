@@ -44,7 +44,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # scene: date
 # title: スフィンクスの答え
 # when: time night
-# when: episode eg_cairo_main_great_sphinx
+# when: done eg_cairo_main_great_sphinx_battle
 # person: eg_salma
 # background: eg_bg_cairo_sound_and_light
 # tint: off

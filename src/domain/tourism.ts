@@ -1,13 +1,14 @@
 import { t } from "../i18n";
-import { isEpisodeUnlocked } from "./chapter";
-import { episodes, landmarks, tourismClues, sceneGivenClueIds } from "../content";
+import { landmarks, tourismClues, sceneGivenClueIds } from "../content";
+import { meets } from "./conditions";
 import type { Availability, GameState } from "./game";
 import { sceneById } from "./scene-effects";
 import { advanceRunningOccasion as advanceOccasion } from "./occasion-hooks";
 
 /**
- * Whether the landmark's visit can open now (its scene; docs/17 stage 3b). `mapChecked`: the departure from the map already checked
- * when the visit shows on the map (decision 21), so it is not checked again (stage 2b).
+ * Whether the landmark's visit can open now (its scene; docs/17 stage 3b): outside the map, its scene's `# when:` (the map
+ * condition of its map event, which has the scene's ID). `mapChecked`: the departure from the map already checked when the visit
+ * shows on the map (decision 21), so it is not checked again (stage 2b).
  */
 export function getTourismAvailability(
   state: GameState,
@@ -23,8 +24,8 @@ export function getTourismAvailability(
       available: false,
       reason: t("途中の恋愛会話を終えてから訪ねられます。"),
     };
-  const episode = mapChecked ? undefined : episodes.find((item) => item.landmarkId === landmarkId);
-  if (episode && !isEpisodeUnlocked(state, episode))
+  const sceneId = landmarks.find((item) => item.id === landmarkId)?.sceneId;
+  if (!mapChecked && sceneId && !state.doneSceneIds.includes(sceneId) && !meets(state, sceneById(sceneId)?.when))
     return {
       available: false,
       reason: t("先の観光エピソードを終えると訪ねられます。"),

@@ -41,15 +41,6 @@ title: The same travel book: marble on the garden paths
 description: According to Tavernier, in the garden of the Taj, white and black marble was laid where gravel would be laid in Europe. Black stone was used in the white tomb's garden from the start.
 :::
 
-::: episode gt_agra_main_taj_mahal
-kind: episode
-landmark: agra_taj_mahal
-title: Guard of the Bench
-description: At the famous bench at the Taj Mahal, you are asked to hold a spot for a marriage proposal.
-clear_title: The Ring, Another Time
-clear_description: What the girlfriend disliked was not the Taj, but never being asked. No ring came out. Only the two pretend lovers sat on the famous bench.
-:::
-
 // 観光案内。
 === gt_agra_taj_mahal_guide ===
 # background: gt_bg_agra_taj_mahal
@@ -107,6 +98,7 @@ That man looks more nervous than the building.
 === gt_agra_main_taj_mahal_battle ===
 # scene
 # title: Guard of the Bench
+# on_done: count agra_stories
 # person: gt_nikhil
 -> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
@@ -341,21 +333,16 @@ A little closer than before.
 ...Hey. We sat on the most romantic bench in the world. Just pretending, though.
 -> END
 
-::: episode gt_agra_finale
-kind: city_finale
-required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
-scene: gt_agra_finale_battle
-title: The Best Story
-description: A famous guide introduces you to the crowd as "newlyweds." A reasoning quiz to check where the tearful legend came from, using old records and the soil of this riverbank.
-clear_title: The Story of Who Inherited the Hand
-clear_description: You could say in public that you are not newlyweds. The guide will tell the old legend again tomorrow. But at the end, he says he will add the calligrapher's name and the story of the town outside the south gate.
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
 # scene
 # title: The Best Story
+# when: done gt_agra_main_taj_mahal_battle
+# when: done gt_agra_main_agra_fort_battle
+# when: done gt_agra_main_itimad_tomb_battle
+# when: done gt_agra_main_fatehpur_sikri_battle
+# on_done: count agra_stories
 # then: gt_agra_epilogue
 # on_done: item gt_agra_anwar_petha
 # person: gt_anwar

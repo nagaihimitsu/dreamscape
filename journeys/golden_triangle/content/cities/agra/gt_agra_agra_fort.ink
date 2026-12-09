@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_agra_fort
-kind: episode
-landmark: agra_agra_fort
-title: 大佐の座り込み
-description: アーグラ城の塔で、座り込む退役大佐の国際監視団に任命される。
-clear_title: 最前列の解説係
-clear_description: 座り込みの本当の理由は、言えない車酔い。大佐は見栄を守ったまま、最前列で窓の外の解説を引き受けた。
-:::
-
 // 観光案内。
 === gt_agra_agra_fort_guide ===
 # background: gt_bg_agra_agra_fort
@@ -78,6 +69,7 @@ clear_description: 座り込みの本当の理由は、言えない車酔い。�
 === gt_agra_main_agra_fort_battle ===
 # scene
 # title: 大佐の座り込み
+# on_done: count agra_stories
 # person: gt_agra_fort_old_man
 -> gt_agra_agra_fort_guide ->
 # background: gt_bg_agra_agra_fort

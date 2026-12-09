@@ -14,7 +14,7 @@ background: milano_starbucks_roastery_date
 title: 冷めてからが本番
 description: ロースタリーで彼女の一杯をうらやんだことから、味見の順番を二人で決める。
 min_romance_stage: 1
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_starbucks_roastery_date
 kind: normal
@@ -149,7 +149,7 @@ title: 買わないおみやげ
 description: ロースタリーで、相手の好みを当てる遊びが予想と違う方向へ進む。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_galleria_episode
+when: done milano_galleria_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_starbucks_roastery_date

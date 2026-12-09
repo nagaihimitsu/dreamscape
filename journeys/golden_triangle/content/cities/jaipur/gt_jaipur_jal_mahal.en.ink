@@ -38,7 +38,7 @@ description: Looking at the lake palace, what you hid in the design on your palm
 === gt_jaipur_date_jal_mahal ===
 # scene: date
 # title: The Name Hidden in a Palm
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # on_done: money -340
 { cond("time night"):
@@ -82,7 +82,7 @@ I'm Farhana. Every day on this promenade, I draw on the hands of travelers and l
 # voice: gt_jaipur_date_jal_mahal_farhana_009
 My dream is to have my own shop someday, with a fan and a mirror.
 // 結婚式（フィナーレ）の後にも選べるので、式の前と後で入りの言葉を分ける（2026-12-03）。
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
     # voice: gt_jaipur_date_jal_mahal_023
@@ -267,7 +267,7 @@ At the end of the promenade, the two of you looked at the lake. She still held h
 # speaker: heroine
 # voice: gt_jaipur_date_jal_mahal_019
 When you can't use your hands, you can't do anything. I'm not used to having things done for me, so it feels strange. But today was a little fun.
-{ cond("episode gt_jaipur_finale"):
+{ cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
     # voice: gt_jaipur_date_jal_mahal_022

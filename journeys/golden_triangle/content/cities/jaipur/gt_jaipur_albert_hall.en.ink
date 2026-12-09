@@ -38,7 +38,7 @@ description: The stairs where you went to meet Tutu, and the girl who could say 
 === gt_jaipur_date_albert_hall ===
 # scene: date
 # title: Pigeons Over Mummies
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: After finishing one sight in Jaipur
 # background: gt_bg_jaipur_albert_hall
 # speaker: narrator

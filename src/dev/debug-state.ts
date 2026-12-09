@@ -1,7 +1,7 @@
 import { landmarkOfScene, insertedScenes, insertedSceneTitle, observedLandmarkOfScene, sceneLandmarkId } from "../domain/scene";
 import { observeScenes } from "../domain/moments";
 import { sceneById } from "../domain/scene-effects";
-import { dateDestinations, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
+import { dateDestinations, dates, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { encounters } from "../content/encounters";
@@ -9,12 +9,12 @@ import type { GameState } from "../domain/game";
 import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
-  atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openEpilogueScene, openLandmarkVisitAt, openQuizScene, playCityToFinaleResult,
-  cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
+  atPlace, cityFinaleSceneId, cityStart, completedCity, finishMapScene, isHotelInsert, openEpilogueScene, openLandmarkVisitAt, openQuizScene,
+  playCityToFinaleResult, cityEpilogueId, playFinale, rollTickets, startDateScene, startDebugInsertedScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
-  checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, debugEpisodes, debugFlagIds, withDebugClock, withDebugClues, withDebugEpisodes,
-  withDebugFlags, withDebugMet, withDebugStage,
+  checkDebugClues, checkDebugFlags, checkDebugMet, checkDebugStories, cityStoryScenes, debugFlagIds, debugStories, withDebugClock, withDebugClues,
+  withDebugFlags, withDebugMet, withDebugStage, withDebugStories,
 } from "./debug-edits";
 import type { Condition } from "../content/condition-schemas";
 
@@ -80,15 +80,16 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
   // A landmark's visit runs its scene (its guide, observation and quiz; docs/17 stage 3b): one without a scene (one that keeps the
   // clues of a scene's reasoning quiz, stage 2c-1) is no visit to open.
   const visited = landmarks.filter((item) => item.cityId === cityId && item.sceneId);
+  // The city's last map scene (its epilogue follows it; scenario-builders.ts cityFinaleSceneId).
+  const finale = cityFinaleSceneId(cityId);
   return {
     tourism: visited.map((item) => mark({ id: item.id, name: item.nameJa }, atTourOnly(item.id))),
-    // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks' (`scene:`), opened from their visits, and its finale's,
-    // opened from its map event.
+    // The city's quiz scenes (docs/17 stages 2c-2, 2c-3a): its landmarks' (`scene:`), opened from their visits, and its last map
+    // scene, opened from its map event.
     battle: [
       ...landmarks.filter((item) => item.cityId === cityId && item.sceneId)
         .map((item) => mark({ id: item.sceneId!, name: sceneById(item.sceneId!)?.title ?? item.nameJa }, atTourOnly(item.id, item.sceneId))),
-      ...episodes.filter((item) => item.cityId === cityId && item.kind === "city_finale" && item.sceneId)
-        .map((item) => mark({ id: item.sceneId!, name: item.titleJa }, atTourOnly(undefined, item.id))),
+      ...(finale ? [mark({ id: finale, name: sceneById(finale)?.title ?? finale }, atTourOnly(undefined, finale))] : []),
     ],
     // A landmark's visit's scenes (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
@@ -98,8 +99,7 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     date: dates.filter((item) => (item.kind === "normal" || item.kind === "answer" || item.kind === "confession") &&
       travel.events.some((event) => event.id === item.id))
       .map((item) => mark({ id: item.id, name: item.kind === "confession" ? `${item.titleJa}（告白）` : item.titleJa }, atTourOnly(undefined, item.id))),
-    epilogue: episodes.filter((item) => item.cityId === cityId && item.kind === "city_finale" && cityEpilogueId(cityId))
-      .map((item) => ({ id: item.id, name: `${city.nameJa}のエピローグ` })),
+    epilogue: finale && cityEpilogueId(cityId) ? [{ id: finale, name: `${city.nameJa}のエピローグ` }] : [],
     occasion: visited.map((item) => mark({ id: item.id, name: `${item.nameJa}の時点` }, atTourOnly(item.id))),
     tour: getCityTours(cityId).map((item) => ({ id: item.id, name: item.titleJa })),
     // Free time (the map) at a place of the city, the hotel first (where a day starts).
@@ -141,19 +141,19 @@ export function resolveDebugLaunch(query: DebugQuery): DebugLaunch {
   checkDebugFlags(cityId, query.flags ?? []);
   checkDebugClues(cityId, query.clues ?? []);
   checkDebugMet(cityId, query.met ?? []);
-  checkDebugEpisodes(cityId, query.episodes ?? []);
+  checkDebugStories(cityId, query.stories ?? []);
   const defaults = defaultDebugSettings(cityId);
   // A tour is booked before the city is cleared (a cleared city has played its tour): it starts at the city's start.
   const progress = query.progress ?? (query.scene === "tour" ? "initial" : defaults.progress);
-  if (query.episodes && progress === "completed" && !query.before)
-    throw new Error("episodes は旅の進行が「旅の開始時」（progress=initial）のときに使います。都市クリア後は、どのエピソードも終えています。");
+  if (query.stories && progress === "completed" && !query.before)
+    throw new Error("stories は旅の進行が「旅の開始時」（progress=initial）のときに使います。都市クリア後は、どの話も終えています。");
   return { kind: "scene", settings: { ...defaults, scene: query.scene, id,
     progress, affection: query.affection ?? defaults.affection,
     trust: query.trust ?? defaults.trust, spark: query.spark ?? defaults.spark, roll: query.roll ?? defaults.roll,
     ...(query.from ? { from: query.from } : {}), ...(query.prep ? { prep: query.prep } : {}), ...(query.step ? { step: query.step } : {}),
     ...(query.without ? { without: query.without } : {}), ...(query.before ? { before: query.before } : {}),
     ...(query.day !== undefined ? { day: query.day } : {}), ...(query.time !== undefined ? { time: query.time } : {}),
-    ...(query.episodes ? { episodes: query.episodes } : {}), ...(query.flags ? { flags: query.flags } : {}), ...(query.clues ? { clues: query.clues } : {}),
+    ...(query.stories ? { stories: query.stories } : {}), ...(query.flags ? { flags: query.flags } : {}), ...(query.clues ? { clues: query.clues } : {}),
     ...(query.met ? { met: query.met } : {}), ...(query.stage !== undefined ? { stage: query.stage } : {}) } };
 }
 
@@ -186,26 +186,26 @@ function withoutHeldItems(state: GameState, itemIds: readonly string[]): GameSta
 }
 
 /**
- * A date opened before an episode its story asks about (`before`): Debug's cleared city has done every episode, so that
- * branch (Lodhi Garden's for a player who has not seen Humayun's Tomb) would never open. From the city's start, the city's
- * other episodes (not its finale) are finished one by one, in their order, until the date can start (its own `when`); an
- * episode that cannot be played that way (a tour's stop) is passed over.
+ * A date opened before a 話 its story asks about (`before`): Debug's cleared city has played every 話, so that branch (Lodhi
+ * Garden's for a player who has not seen Humayun's Tomb) would never open. From the city's start, the city's other 話 (not its
+ * last map scene; debug-edits.ts cityStoryScenes) are played one by one, in the map's order, until the date can start (its own
+ * `when`); one that cannot be played that way (a tour's stop) is passed over.
  */
-function dateBeforeEpisode(settings: DebugSettings, before: string, cityId: string): GameState {
-  if (!episodes.some((episode) => episode.id === before && episode.cityId === cityId && episode.kind !== "city_finale"))
-    throw new Error(`before の「${before}」は、${getCityContent(cityId).city.nameJa}のフィナーレでないエピソードではありません。`);
-  if (settings.episodes?.includes(before)) throw new Error(`「${before}」は before（まだ終えていない）と、終えたことにするエピソードの両方に選ばれています。`);
-  const others = episodes.filter((episode) => episode.cityId === cityId && episode.kind !== "city_finale" && episode.id !== before);
+function dateBeforeStory(settings: DebugSettings, before: string, cityId: string): GameState {
+  const stories = cityStoryScenes(cityId);
+  if (!stories.includes(before))
+    throw new Error(`before の「${before}」は、${getCityContent(cityId).city.nameJa}の地図から行く場面（最後の場面を除く）ではありません。`);
+  if (settings.stories?.includes(before)) throw new Error(`「${before}」は before（まだ終えていない）と、終えたことにする話の両方に選ばれています。`);
   let state = cityStart(cityId);
-  for (const next of [...others, null]) {
+  for (const next of [...stories.filter((id) => id !== before), null]) {
     try {
       return startDateScene(prepared(state, settings), settings.id, rollTickets[settings.roll]);
     } catch (error) {
-      // The date's `when` is not met yet: one more episode.
+      // The date's `when` is not met yet: one more 話.
       if (!next) throw new Error(`「${settings.id}」は「${before}」の前には始められません（${error instanceof Error ? error.message : String(error)}）`);
     }
     try {
-      state = finishEpisode(state, next.id);
+      state = finishMapScene(state, next);
     } catch {
       // Not playable from here (a tour's stop, say): the next one.
     }
@@ -214,14 +214,14 @@ function dateBeforeEpisode(settings: DebugSettings, before: string, cityId: stri
 }
 
 /**
- * The scene's starting state from its progress's: with the episodes it finishes (played first), without the items `without` names, with the flags and the clues it adds, at its day and
+ * The scene's starting state from its progress's: with the 話 it plays (played first), without the items `without` names, with the flags and the clues it adds, at its day and
  * time when one is chosen (the party at the hotel, where every scene's opener starts from; free time sets its clock at its
  * own place: openFreeTime), Debug's relationship values, its 恋の段階 when one is chosen (else the progress's own), and
  * the people it has met (last, so they are first met at the scene's day, time and place; free time meets them at its own
  * place and clock: openFreeTime).
  */
 function prepared(state: GameState, settings: DebugSettings): GameState {
-  const played = withDebugEpisodes(state, settings.episodes ?? []);
+  const played = withDebugStories(state, settings.stories ?? []);
   const base = withDebugClues(withDebugFlags(withoutHeldItems(played, settings.without ?? []), settings.flags ?? []), settings.clues ?? []);
   const clocked = settings.scene === "free" || (settings.day === undefined && settings.time === undefined) ? base
     : withDebugClock(atPlace(base, base.travel.hotelPlaceId), { day: settings.day, minute: settings.time });
@@ -251,7 +251,7 @@ export function createDebugState(settings: DebugSettings): GameState {
     case "tourism": return openLandmarkVisitAt(state, settings.id);
     case "battle": return openQuizScene(state, settings.id, ticket);
     case "encounter": return startDebugInsertedScene(state, settings.id, ticket);
-    case "date": return settings.before ? dateBeforeEpisode(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
+    case "date": return settings.before ? dateBeforeStory(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
     case "occasion": return startOccasionScene(state, settings.id, settings.from, settings.prep ?? [], ticket);
     case "hotel": return startHotelInsertScene(state, settings.id, ticket);
     case "tour": {
@@ -273,11 +273,11 @@ function neededFlags(condition: Condition | undefined): string[] {
  * already: the Egyptian museum's and Ibn Tulun's), that a cleared city no longer reaches (its `# until:` the city's
  * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), or that Debug's cleared city has played already (a scene after a
  * landmark's quiz scene, which the city's walk plays as the map does since docs/17 stage 2c-2: the Sphinx's papyrus shop),
- * opened from the city's start with the city's episodes finished one by one, as few as let it start (the same way a date
- * opens before an episode: dateBeforeEpisode). The flags its own `# when:` and its landmark's episode's `when:` need are
+ * opened from the city's start with the city's 話 played one by one, as few as let it start (the same way a date
+ * opens before a 話: dateBeforeStory). The flags its own `# when:` and its landmark's scene's `# when:` need are
  * given too (Debug's 「フラグを得たことにする」: the letter's first reading, which the hotel's first night sets, also puts Khan
- * el-Khalili's and the Sphinx's episodes on the map); an episode not on the map then is passed over.
- * The launch as it is when it starts as it is, or when no number of episodes lets it. 場面の確認 opens a scene that will not
+ * el-Khalili's and the Sphinx's scenes on the map); a 話 not on the map then is passed over.
+ * The launch as it is when it starts as it is, or when no number of 話 lets it. 場面の確認 opens a scene that will not
  * start as chosen with these settings (DebugMode's openScene), and the mini-game room links its uses with them.
  */
 export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
@@ -291,17 +291,17 @@ export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
   const cityId = launch.cityId ?? defaultDebugCityId;
   const offered = debugFlagIds(cityId);
   const landmarkId = landmarkOfScene(launch.id);
-  const visit = landmarkId ? episodes.find((episode) => episode.landmarkId === landmarkId) : undefined;
+  const visit = landmarkId ? sceneById(landmarks.find((item) => item.id === landmarkId)?.sceneId ?? "") : undefined;
   const flags = [...new Set([...launch.flags ?? [], ...neededFlags(scenes.find((scene) => scene.id === launch.id)?.when), ...neededFlags(visit?.when)])]
     .filter((id) => offered.includes(id));
-  const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, cityId, progress: "initial", episodes: [...ids], ...(flags.length ? { flags } : {}) });
+  const initial = (ids: readonly string[]): DebugSettings => ({ ...launch, cityId, progress: "initial", stories: [...ids], ...(flags.length ? { flags } : {}) });
   const finishes = (ids: readonly string[]) => {
-    try { withDebugEpisodes(debugCityState(cityId, "initial"), ids); return true; } catch { return false; }
+    try { withDebugStories(debugCityState(cityId, "initial"), ids); return true; } catch { return false; }
   };
   let found = launch;
   if (!starts(launch)) {
     let chosen: string[] = [];
-    for (const id of [...debugEpisodes(cityId).map((episode) => episode.id), null]) {
+    for (const id of [...debugStories(cityId).map((story) => story.id), null]) {
       const attempt = initial(chosen);
       if (starts(attempt)) { found = attempt; break; }
       if (id !== null && finishes([...chosen, id])) chosen = [...chosen, id];
@@ -314,7 +314,7 @@ export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
 /**
  * 場面の確認's scene for `settings` and the settings it opened with: an encounter (scene=encounter) that the city cleared
  * (progress=completed) will not start, because Debug's cleared city has played it already or no longer reaches it, opens as
- * debugSettingsToReach finds it (from the city's start, with its episodes finished one by one; 2026-12-08, the scenes after
+ * debugSettingsToReach finds it (from the city's start, with its 話 played one by one; 2026-12-08, the scenes after
  * a landmark's quiz scene since docs/17 stage 2c-2: Cairo's papyrus shop). Any other refusal is thrown as it is.
  */
 export function openDebugScene(settings: DebugSettings): { settings: DebugSettings; state: GameState } {
@@ -329,14 +329,14 @@ export function openDebugScene(settings: DebugSettings): { settings: DebugSettin
 }
 
 /**
- * The city's epilogue (scene=epilogue; the scene whose `# on_done: clear` clears the city, docs/17 stage 2c-3b), whatever the
- * progress setting: the city is played from its start to its finale, Debug's settings are applied there, and the finale is
- * played until the epilogue opens (its `# then:`; a city whose epilogue another scene opens later, the sample's, as play
- * reaches it: openEpilogueScene).
+ * The city's epilogue (scene=epilogue, named by the city's last map scene: scenario-builders.ts cityFinaleSceneId; the scene whose
+ * `# on_done: clear` clears the city, docs/17 stage 2c-3b), whatever the progress setting: the city is played from its start to
+ * its last map scene, Debug's settings are applied there, and that scene is played until the epilogue opens (its `# then:`; a
+ * city whose epilogue another scene opens later, the sample's, as play reaches it: openEpilogueScene).
  */
 function epilogueDebugState(cityId: string, settings: DebugSettings): GameState {
-  if (!episodes.some((item) => item.id === settings.id && item.cityId === cityId && item.kind === "city_finale"))
-    throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}のフィナーレではありません。`);
+  if (settings.id !== cityFinaleSceneId(cityId))
+    throw new Error(`「${settings.id}」は${getCityContent(cityId).city.nameJa}の最後の場面ではありません。`);
   return openEpilogueScene(playFinale(prepared(playCityToFinaleResult(cityStart(cityId), { beforeFinale: true }), settings), settings.id));
 }
 

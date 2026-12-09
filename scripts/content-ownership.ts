@@ -15,20 +15,23 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "episode" | "date" | "destination" | "effect"
+  | "city" | "landmark" | "asset" | "clue" | "date" | "destination" | "effect"
   | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
 type Definition = { layer: string; file: string; cityId?: string };
 
-/** Wardrobe scenes and travel events reuse the ID of a date, landmark or episode. */
-const SCENE = ["date", "landmark", "episode"] as const;
-const EVENT = ["episode", "date"] as const;
+/**
+ * Wardrobe scenes reuse the ID of a date or landmark; a travel event is a date's (a scene's map event is checked with the scenes:
+ * scene-links.ts keeps it on its own city's map).
+ */
+const SCENE = ["date", "landmark"] as const;
+const EVENT = ["date"] as const;
 
 const ref = (namespace: Reference["namespace"], field: string, ids: unknown): Reference => ({ namespace, field, ids });
 const fields = (entry: JsonObject, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
 /**
- * What a condition (src/content/condition-schemas.ts) names, field `when.episodeCompleted` and
+ * What a condition (src/content/condition-schemas.ts) names, field `when.landmarkVisited` and
  * so on. A malformed condition names nothing here: its schema error follows with its own message.
  * Transport modes are checked against the journey's manifest by condition-validation.ts.
  */
@@ -64,12 +67,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   },
   "presentation/dialogue-expressions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
-  "progression/journey.json": {
-    episodes: (entry) => [
-      ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]),
-      ...fields(entry, "episode", ["requiredEpisodeIds"]), ...conditionReferences(entry.when, "when"),
-    ],
-  },
   "romance/date_catalog.json": {
     dates: (entry) => [
       ...fields(entry, "city", ["chapterId"]), ...conditionReferences(entry.when, "when"), ...conditionReferences(entry.until, "until"),
@@ -99,7 +96,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "landmarks", "landmark"],
   ["tourism/catalog.json", "assets", "asset"],
   ["tourism/catalog.json", "clues", "clue"],
-  ["progression/journey.json", "episodes", "episode"],
   ["romance/date_catalog.json", "dates", "date"],
   ["romance/date_destinations.json", "destinations", "destination"],
   ["romance/effect_catalog.json", "effects", "effect"],

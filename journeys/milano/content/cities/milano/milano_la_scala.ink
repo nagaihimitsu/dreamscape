@@ -289,7 +289,7 @@ title: 故意のアンコール
 description: スカラ座前で、彼女は子供の頃に言えなかった台詞を練習する。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_galleria_episode
+when: done milano_galleria_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_la_scala_date

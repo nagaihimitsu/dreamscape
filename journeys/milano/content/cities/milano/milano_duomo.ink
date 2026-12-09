@@ -54,15 +54,6 @@ title: 資料：名前を残す名簿
 description: 大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。
 :::
 
-::: episode milano_duomo_episode
-kind: episode
-landmark: duomo_milano
-title: 無人の広場、一名追加
-description: 広場で録音中の男が、小さな布を頭からかぶった。
-clear_title: ドゥオモ編 クリア
-clear_description: 袖の音を持って、広場を歩き出す。
-:::
-
 ::: person milano_livio
 name: リヴィオ
 title: 十秒を売る録音屋
@@ -93,6 +84,7 @@ description: 広場の音を録って売りたい。失敗した音まで消す�
 === milano_duomo_01 ===
 # scene
 # title: 無人の広場、一名追加
+# on_done: count milano_stories
 # person: milano_livio
 # observe: duomo_milano
 -> duomo_milano_guide ->
@@ -227,7 +219,7 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 # title: 切れた三本目
 # at: place p_duomo
 # priority: +1
-# when: episode milano_duomo_episode
+# when: done milano_duomo_01
 # person: milano_nora
 # on_done: item blue_pick
 # background: milano_duomo
@@ -306,7 +298,7 @@ title: わたしを探す一枚
 description: ドゥオモ広場で、観光写真の隅に自分から写り込む。
 min_romance_stage: 1
 min_affection: 0
-when: episodes milano >= 1
+when: count milano_stories >= 1
 reward_only_once: true
 background: milano_walk_landmark
 repeatable: false

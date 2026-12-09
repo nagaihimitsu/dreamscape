@@ -39,7 +39,7 @@ description: At the bottom of the stairs said to have a hundred and eight steps,
 === gt_delhi_date_agrasen_baoli ===
 # scene: date
 # title: A Real Scream
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: After finishing one sight in Delhi
 # background: gt_bg_delhi_agrasen_baoli
 # speaker: narrator

@@ -38,7 +38,7 @@ description: 同じ階段では戻れない井戸のふちで、旅の噂話。�
 === gt_jaipur_date_panna_meena_kund ===
 # scene: date
 # title: 文字どおりの井戸端会議
-# when: episodes jaipur >= 1
+# when: count jaipur_stories >= 1
 # hint: ジャイプールの観光を一つ終えてから
 # background: gt_bg_jaipur_panna_meena_kund
 # speaker: narrator
@@ -137,7 +137,7 @@ description: 同じ階段では戻れない井戸のふちで、旅の噂話。�
     スレーシュさんとミーナさん。もう、笑う会の外でも会ってるよね。絶対。薔薇、毎回違う色にしてる
     # speaker: narrator
     フマユーン廟で会った元調査官と、笑う会で隣にいた、彼の大学の同級生だ。
-- cond("episode gt_delhi_main_humayun_tomb"):
+- cond("done gt_delhi_main_humayun_tomb_battle"):
     # speaker: heroine
     # emotion: teasing
     # voice: gt_jaipur_date_panna_meena_kund_014
@@ -145,7 +145,7 @@ description: 同じ階段では戻れない井戸のふちで、旅の噂話。�
     # speaker: narrator
     フマユーン廟で、姪とその同級生を問い詰めていた元調査官だ。
 }
-{ cond("episode gt_agra_main_taj_mahal"):
+{ cond("done gt_agra_main_taj_mahal_battle"):
     # speaker: heroine
     # voice: gt_jaipur_date_panna_meena_kund_031
     ニキルさんは、結婚式の段取りも三十枚のスライドにしてる

@@ -154,7 +154,7 @@ INCLUDE modules.ink
 # person: gt_roohi
 # at: hotel delhi_hotel_hub
 # priority: -2
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # when: time night
 # background: gt_bg_delhi_hotel_hub_night
 # tint: off

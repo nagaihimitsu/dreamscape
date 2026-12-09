@@ -39,7 +39,7 @@ description: 止まらない屋台の手と、乗り物の名前の「もう十�
 === gt_delhi_date_chandni_chowk ===
 # scene: date
 # title: バス、と言うまで
-# when: episodes delhi >= 1
+# when: count delhi_stories >= 1
 # hint: デリーの観光を一つ終えてから
 # on_done: money -80
 { cond("time night"):

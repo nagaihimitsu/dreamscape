@@ -289,7 +289,7 @@ title: An Encore on Purpose
 description: In front of La Scala, she practices a line she could not say as a child.
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_galleria_episode
+when: done milano_galleria_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_la_scala_date

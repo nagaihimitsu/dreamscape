@@ -38,7 +38,7 @@ description: A test shoot, kneeling as stand-ins in a tomb where a little peeled
 === gt_agra_date_chini_rauza ===
 # scene: date
 # title: The Two Stand-Ins
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 # hint: After finishing one sight in Agra
 # background: gt_bg_agra_chini_rauza
 # speaker: narrator
@@ -211,7 +211,7 @@ T-this is just a stand-in, right? I know. I know it is.
 # speaker: narrator
 # se: car_door
 A car door shut. Two sets of running footsteps.
-{ cond("episode gt_agra_main_taj_mahal"):
+{ cond("done gt_agra_main_taj_mahal_battle"):
     # speaker: narrator
     # together: gt_nikhil gt_tanvi
     A young man dripping with sweat and a woman in a green kurta. The man saw you and stopped.

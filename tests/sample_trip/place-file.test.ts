@@ -67,12 +67,12 @@ describe("the clock tower's place file at play", () => {
 
   it("sets the stall's flag, meets Lili (also with 「また今度」) and reads the named condition", () => {
     const start = cityStart("mihon");
-    const trip = saved(beginTravelEvent(start, "smp_mihon_main_clock_tower", "walk", start.revision, () => 0));
+    const trip = saved(beginTravelEvent(start, "smp_mihon_main_clock_tower_battle", "walk", start.revision, () => 0));
     const putOff = play(trip, "later");
     expect(meets(putOff, { met: "smp_mihon_lili" })).toBe(true);
     expect(meets(putOff, { sceneDone: "smp_mihon_bookmark_stall" })).toBe(false);
     expect(meets(putOff, { flag: "smp_mihon_lili_told_why" })).toBe(false);
-    const again = saved(beginTravelEvent(start, "smp_mihon_main_clock_tower", "walk", start.revision, () => 0));
+    const again = saved(beginTravelEvent(start, "smp_mihon_main_clock_tower_battle", "walk", start.revision, () => 0));
     const told = play(again, "drawn");
     expect(told.storyProgress.flags).toEqual(["smp_mihon_lili_told_why"]);
     expect(told.inventory[BOOKMARK]).toBe("held");

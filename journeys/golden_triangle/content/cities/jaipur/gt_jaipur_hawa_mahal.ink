@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_jaipur_main_hawa_mahal
-kind: episode
-landmark: jaipur_hawa_mahal
-title: 窓から見た私
-description: 四十年窓の下で野菜を売る女性に、上からの眺めを報告してほしいと頼まれる。
-clear_title: 自分の足で入る日
-clear_description: 窓から見た彼女は、通りで一番生きていた。善意の申し出は断られたけれど、いつか自分のお金で上る、と彼女は言った。
-:::
-
 // 観光案内。
 === gt_jaipur_hawa_mahal_guide ===
 # background: gt_bg_jaipur_hawa_mahal
@@ -67,6 +58,7 @@ clear_description: 窓から見た彼女は、通りで一番生きていた。�
 === gt_jaipur_main_hawa_mahal_battle ===
 # scene
 # title: 窓から見た私
+# on_done: count jaipur_stories
 # on_done: item gt_jaipur_gaura_radish
 # person: gt_jaipur_hawa_woman
 -> gt_jaipur_hawa_mahal_guide ->
@@ -328,21 +320,16 @@ wrong: 一般に示される窓の数は953です。年の日数や数珠の玉�
 宿の台所に渡しなさい。明日の朝、あんたの皿に戻ってくるから
 -> END
 
-::: episode gt_jaipur_finale
-kind: city_finale
-required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
-scene: gt_jaipur_finale_battle
-title: 窓の外へ
-description: 旅の最後の夜、花婿の行列。花嫁の家の門の前で、花婿側の代表として問題に答える。
-clear_title: 通りで踊った夜
-clear_description: 大勢の前で答え、通りの真ん中で踊った。六十年、窓から行列を見てきた花嫁の祖母も、杖をついて通りへ出てきた。
-:::
-
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 最後の踊りはミニゲーム「花婿の行列で踊る」（# minigame: baraat_dance）。結果で変わるのは結びの前の数行だけ。
 === gt_jaipur_finale_battle ===
 # scene
 # title: 窓の外へ
+# when: done gt_jaipur_main_amber_fort_battle
+# when: done gt_jaipur_main_hawa_mahal_battle
+# when: done gt_jaipur_main_city_palace_battle
+# when: done gt_jaipur_main_jantar_mantar_battle
+# on_done: count jaipur_stories
 # then: gt_jaipur_epilogue
 # person: gt_kamla
 # background: gt_bg_jaipur_hawa_mahal

@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の行程の場面。7場面。
 // 札の書き方は authoring/CONTENT_GUIDE.md の「ツアー」。手本はインド編の gt_agra_tour_fatehpur_sikri.ink。
-// 見学の行程は dahshur の一つだけ（エピソード eg_cairo_main_dahshur。案内とクイズは eg_cairo_dahshur.ink）。
+// 見学の行程は dahshur の一つだけ（地図の出来事 eg_cairo_main_dahshur_battle。案内とクイズは eg_cairo_dahshur.ink）。
 // メンフィスは見学の行程にせず、行きの区間（out）の後と、次の区間（to_dahshur）の語りで語る（2026-11-29、メインの会話の決定）。
 // 運転手兼ガイドのターレク（31）。カードを持たない古株の社長の会社で、初めて一人で客を案内する。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by <販売>")：
@@ -147,7 +147,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 # term: eg_term_ramesses_ii
 ラムセス2世です。もとは二体で一組の像でした。こちらは、見つかった所の近くで、ずっと横になっている
-{ cond("episode eg_cairo_main_gem"):
+{ cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
     二体で一組……？　じゃあ、もう一体って
@@ -179,7 +179,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 # term: eg_term_thutmose_iv
 アメンヘテプ2世か、トトメス4世の時代に彫られたものだろう、と言われています
-{ cond("episode eg_cairo_main_great_sphinx"):
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
     トトメス4世って……夢の碑文の王子？

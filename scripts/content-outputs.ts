@@ -374,7 +374,6 @@ export const PART_CATALOGS = [
   "presentation/dialogue-expressions.json",
   "presentation/dialogue-reactions.json",
   "presentation/sounds.json",
-  "progression/journey.json",
   "progression/story.json",
   "romance/date_catalog.json",
   "romance/date_destinations.json",

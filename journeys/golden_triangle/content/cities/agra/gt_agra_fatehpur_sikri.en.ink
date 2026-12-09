@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_agra_main_fatehpur_sikri
-kind: episode
-landmark: agra_fatehpur_sikri
-title: A House on the Bridge
-description: A builder collapses after reading the inscription on the great gate, and pushes you to decide his life for him.
-clear_title: The One Who Didn't Decide
-clear_description: He thanked you for not deciding for him. The four o'clock cement mixer came as planned. A reading room will be added at the back of the second floor.
-:::
-
 // 観光案内。
 === gt_agra_fatehpur_sikri_guide ===
 # background: gt_bg_agra_fatehpur_sikri
@@ -70,6 +61,7 @@ A man sat on the same step. He held his phone up to the writing, and his shoulde
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene
 # title: A House on the Bridge
+# on_done: count agra_stories
 # person: gt_agra_fatehpur_man
 -> gt_agra_fatehpur_sikri_guide ->
 # background: gt_bg_agra_fatehpur_sikri

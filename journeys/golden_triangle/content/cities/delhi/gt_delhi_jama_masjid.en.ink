@@ -13,15 +13,6 @@ observation: false
 clues:
 :::
 
-::: episode gt_delhi_main_jama_masjid
-kind: episode
-landmark: delhi_jama_masjid
-title: One Bottle of Rain
-description: In a lane below the Jama Masjid, you become the customer in a bet over whether a perfume shop will survive.
-clear_title: Not a Bet, Because I Want It
-clear_description: You bought the small bottle of rain scent at the full price. The shop's future will not be decided by a bet, but by a phone call with a son far away.
-:::
-
 // 観光案内。
 === gt_delhi_jama_masjid_guide ===
 # background: gt_bg_delhi_jama_masjid
@@ -77,6 +68,7 @@ Can we stop by for a moment? Instead of food, just for the smell.
 === gt_delhi_main_jama_masjid_battle ===
 # scene
 # title: One Bottle of Rain
+# on_done: count delhi_stories
 # on_done: item gt_delhi_rain_attar
 # on_done: money -300
 # person: gt_delhi_jama_old_man

@@ -450,7 +450,7 @@ INCLUDE modules.ink
 # images: gt_sns_ramkishan_application
 # where: 家の机
 # when: done gt_delhi_main_qutb_minar_battle
-# when: episodes agra >= 1
+# when: count agra_stories >= 1
 娘と二人で、大学の願書を書いた
 
 = heroine

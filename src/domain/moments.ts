@@ -1,11 +1,11 @@
-import { dates, episodes, getCityContent, scenes } from "../content";
+import { dates, getCityContent, scenes } from "../content";
 import { sceneRunsIn } from "../content/journeys";
 import { INSERTED_KINDS, type AfterPart, type SceneAt, type SceneEntry } from "../content/scene-schemas";
 import { WALK_MODE_ID } from "../content/transport";
 
 /**
  * The moments of the unified event design that are not a landmark's visit (stage 4, 2.3): the
- * place a date or a finale opens at, the city's departure and an arrival, the
+ * place a date or a scene the map starts opens at, the city's departure and an arrival, the
  * hotel's night, a trip by a mode (at the place it leaves) and the ticket counter of an
  * admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
  * priorities before the main part, `after <part>` right after it, the positive ones after the
@@ -83,7 +83,7 @@ export function observeScenes(landmarkId: string): string[] {
     .sort((left, right) => (left.priority as number) - (right.priority as number) || byFile(left, right)).map((scene) => scene.id);
 }
 
-/** The place a map event happens at (a date's or a finale's), if any. */
+/** The place a map event happens at, if any. */
 export const eventPlace = (cityId: string, eventId: string | null) =>
   eventId === null ? undefined : getCityContent(cityId).travel.events.find((event) => event.id === eventId)?.placeId;
 
@@ -97,10 +97,9 @@ export function storyScene(id: string | null | undefined): SceneEntry | undefine
     ? scene : undefined;
 }
 
-/** The city of a date or a finale, if it is one. */
+/** The city of a date, if it is one. */
 export function eventCity(eventId: string | null): string | undefined {
-  if (eventId === null) return undefined;
-  return dates.find((date) => date.id === eventId)?.chapterId ?? episodes.find((episode) => episode.id === eventId && episode.kind === "city_finale")?.cityId;
+  return eventId === null ? undefined : dates.find((date) => date.id === eventId)?.chapterId;
 }
 
 /** A running tour's step as a moment (tour stages 2b, 3; the occasion's `tour`). */

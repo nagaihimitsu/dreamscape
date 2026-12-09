@@ -17,7 +17,7 @@ title: 一歩ぶんの秘密
 description: サン・サティロ教会で、初めて気づく瞬間を誰のものにするか。
 min_romance_stage: 1
 min_affection: 0
-when: episode milano_duomo_episode
+when: done milano_duomo_01
 allow_after_ending: true
 reward_only_once: true
 background: milano_san_satiro_date
