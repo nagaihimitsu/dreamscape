@@ -124,13 +124,6 @@
               "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
-          "sceneId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "observation": {
-            "type": "boolean"
-          },
           "clueIds": {
             "type": "array",
             "items": {

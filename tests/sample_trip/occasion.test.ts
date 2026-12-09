@@ -23,7 +23,8 @@ import { cityEpilogueId, cityStart } from "../../src/dev/scenario-builders";
 const TOWER = "mihon_clock_tower";
 const EPISODE = "smp_mihon_main_clock_tower_battle";
 const STALL = "smp_mihon_bookmark_stall";
-const DATE = "smp_mihon_date_tower_square";
+/** The date's confession: a map scene with # confession (docs/17 stage 4a). */
+const CONFESSION = "smp_mihon_date_confession";
 /** The city's epilogue: its scene that clears the city. */
 const EPILOGUE = cityEpilogueId("mihon")!;
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
@@ -110,12 +111,15 @@ describe("# then:", () => {
 });
 
 describe("the 「交際開始」 screen and the entries", () => {
-  it("is a saved step of the date's occasion; its 「街歩きへ」 is an action; nothing else starts while it shows", () => {
-    // The screen as the step of a date's occasion (its trip still running; the confession records are left out here).
+  it("is a saved step of the confession scene's occasion; its 「街歩きへ」 is an action; nothing else starts while it shows", () => {
+    // The screen after the accepted `# confession` map scene (its trip still running; the other confession records are left out here).
     const start = cityStart("mihon");
-    const shown: GameState = { ...start,
-      travel: { ...start.travel, currentPlaceId: TOWER, activeEvent: { eventId: DATE, placeId: TOWER, endMinute: start.travel.minute + 60 } },
-      occasion: { kind: "date", eventId: DATE, parts: ["date", "ending"], ran: ["date", "ending"], at: "main:ending", started: [], romanceEnding: true } };
+    const shown: GameState = { ...start, confessionStatus: "accepted", endingReached: true, doneSceneIds: [CONFESSION], seenSceneIds: [CONFESSION],
+      travel: { ...start.travel, currentPlaceId: TOWER, activeEvent: { eventId: CONFESSION, placeId: TOWER, endMinute: start.travel.minute + 60 } },
+      occasion: { kind: "scene", cityId: "mihon", sceneId: CONFESSION, eventId: CONFESSION, parts: ["scene"], ran: ["scene"], at: "main:scene", started: [], romanceEnding: true } };
+    // Only after a `# confession` scene: the screen over another map scene's occasion is no saved state.
+    expect(() => restore({ ...shown, travel: { ...shown.travel, activeEvent: { ...shown.travel.activeEvent!, eventId: EPISODE } },
+      occasion: { ...shown.occasion!, sceneId: EPISODE, eventId: EPISODE } })).toThrow("時点の記録が一致しません。");
     expect(restore(shown)).toEqual(shown);
     expect(screenFor(shown)).toBe("romance_ending");
     expect(listPlayerActions(shown)).toEqual([{ kind: "romance_close" }]);

@@ -9,10 +9,6 @@ type Destination = {
   id: string; cityId: string; backgroundId: string;
   facts: { publisher: string; title: string; url: string; checkedAt: string; claimType: string; claimJa: string }[];
 };
-type DateEntry = {
-  id: string; destinationId?: string;
-  chapterId: string; backgroundId: string; when?: unknown;
-};
 let fixture: string;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-date-destination-"));
@@ -24,8 +20,6 @@ afterEach(async () => { await rm(fixture, { recursive: true, force: true }); });
 // holds the entry, so every edit below makes exactly one defect.
 const editScalaDestination = (change: (destination: Destination, catalog: { destinations: Destination[] }) => void) =>
   changeCatalogEntry<Destination>(fixture, "romance/date_destinations.json", "destinations", "milano_la_scala", change);
-const editScalaDate = (change: (date: DateEntry) => void) =>
-  changeCatalogEntry<DateEntry>(fixture, "romance/date_catalog.json", "dates", "milano_la_scala_date_01", change);
 
 describe("date destination content references", () => {
   it("accepts the three places without making them tourism/battle landmarks", async () => {
@@ -39,20 +33,15 @@ describe("date destination content references", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow("Duplicate date destination ID");
   });
 
-  it("rejects an unknown destination and a city mismatch", async () => {
-    await editScalaDate((date) => { date.destinationId = "missing_destination"; });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown date destination");
-    await editScalaDate((date) => { expect(date.destinationId).toBe("milano_la_scala"); date.chapterId = "unknown_city"; });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Date destination city mismatch");
+  // Stage 4b: the date catalog is gone (a date is a scene), so no date names a destination; the destination itself is still checked.
+  it("rejects a destination of an unknown city", async () => {
+    await editScalaDestination((destination) => { destination.cityId = "unknown_city"; });
+    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown date destination city: milano_la_scala/unknown_city");
   });
 
-  it("rejects an unregistered background and a date/destination background mismatch", async () => {
+  it("rejects an unregistered background", async () => {
     await editScalaDestination((destination) => { destination.backgroundId = "missing_background"; });
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown date destination background");
-    // Back to the repository's destination (its own background), then a date with another background.
-    await editScalaDestination((destination) => { expect(destination.backgroundId).toBe("milano_la_scala_date"); });
-    await editScalaDate((date) => { date.backgroundId = "milano_cafe"; });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Date destination background mismatch");
   });
 
   it("rejects malformed source URL, date and claim classification", async () => {
@@ -62,13 +51,5 @@ describe("date destination content references", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/checkedAt[\s\S]*Invalid ISO date/);
     await editScalaDestination((destination) => { destination.facts[0].claimType = "unknown"; });
     await expect(buildContent(fixture, false)).rejects.toThrow(/claimType[\s\S]*Invalid option/);
-  });
-
-  it("rejects a reference to an unknown scene in the date's condition, and the episode parts that are gone", async () => {
-    await editScalaDate((date) => { date.when = { sceneDone: "missing_scene" }; });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Unknown scene in a condition of date milano_la_scala_date_01 (when): missing_scene");
-    await editScalaDate((date) => { date.when = { episodeCompleted: "milano_duomo_01" }; });
-    await expect(buildContent(fixture, false)).rejects.toThrow('Condition part "episodeCompleted" is gone');
   });
 });

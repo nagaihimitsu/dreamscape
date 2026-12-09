@@ -1,4 +1,4 @@
-import { cityContents, dates, tagContext } from "../content";
+import { cityContents, tagContext } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import type { StoryPhoto } from "../content/tags";
 import type { AlbumPhoto } from "./album-state";
@@ -15,7 +15,7 @@ export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[] };
 
 /**
  * The line on screen and the story it is read from, in the order of the screens (screen.ts): a scene's (an arrival's once its
- * title card has gone, an epilogue's, a tour leg's narration, a landmark's guide in its scene), a date's. Null when no story line
+ * title card has gone, an epilogue's, a tour leg's narration, a landmark's guide in its scene). Null when no story line
  * shows (free time, the observation, 交際開始).
  * The album and 旅の図鑑 (glossary.ts) record from it.
  */
@@ -23,11 +23,6 @@ export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: 
   const screen = screenFor(state);
   // (Under an arrival's city-name logo, its scene's first line is covered: none shows yet.)
   if (screen === "scene") return state.occasion?.logo ? null : { frame: state.activeScene!.frame, storyId: state.activeScene!.storyId };
-  if (screen === "date") {
-    const active = state.activeDate!;
-    const storyId = dates.find((date) => date.id === active.dateId)?.storyId;
-    return storyId ? { frame: active.frame, storyId } : null;
-  }
   return null;
 }
 
@@ -35,7 +30,7 @@ export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: 
  * The state with the photo of the line on screen added to its album: the line's `# photo:` image with its caption,
  * the city, the city's day and the minute of the game clock, the place the party is at (as the header shows them) and
  * the line's story. An image already in the album is never added again (the state comes back unchanged), whether the
- * line is read again, reloaded, replayed (a date played again: a line not read before still takes
+ * line is read again, reloaded, replayed (a scene played again: a line not read before still takes
  * its photo) or resumed from a save; but a photo kept from an earlier journey (`earlier`) is taken again, in its place. Called on the snapshot an action leaves (no revision of its own).
  */
 export function recordAlbumPhoto(state: GameState): GameState {

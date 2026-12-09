@@ -13,7 +13,7 @@ import {
 } from "../../src/domain/scene";
 import { answerSceneQuiz, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "../../src/domain/scene-quiz";
 import { frameCall } from "../../src/story/runtime";
-import { advanceDate, chooseDate, createGame, finishDate, validateGameState, type GameState } from "../../src/domain/game";
+import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { discoverClue } from "../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability } from "../../src/domain/travel-game";
 
@@ -109,15 +109,14 @@ function playSceneUntil(state: GameState, stopAt: string | undefined, ...optionI
   return s;
 }
 
-/** Play the active date, always taking the first choice. */
+/** Play the date scene (a map scene; docs/17 stage 4b), always taking the first choice, until it ends. */
 function playDate(state: GameState): GameState {
   let s = state;
-  for (let step = 0; s.activeDate; step++) {
+  for (let step = 0; s.activeScene?.sceneId === DATE; step++) {
     expect(step, "date stuck").toBeLessThan(60);
-    const frame = s.activeDate.frame;
-    if (frame.choices.length) s = act(s, (current) => chooseDate(current, frame.choices[0].index, current.revision));
-    else if (frame.ended) s = act(s, (current) => finishDate(current, current.revision));
-    else s = act(s, (current) => advanceDate(current, current.revision));
+    const choice = s.activeScene.frame.choices[0];
+    s = act(s, (current) => choice ? chooseScene(current, choice.index, current.revision)
+      : continueAfterScene(current, sceneCanFinish(current) ? finishScene(current, current.revision) : advanceScene(current, current.revision), () => 0));
   }
   return s;
 }
@@ -188,11 +187,15 @@ describe("sample journey route", () => {
     s = begin(s, DATE);
     expect(s.activeScene?.sceneId).toBe("smp_mihon_date_bench_painter");
     const budget = s.travelBudget;
-    s = playScene(s, "help");
+    s = playSceneUntil(s, DATE, "help");
     expect(s.travelBudget).toBe(budget + 20);
-    expect(s.activeDate?.dateId).toBe(DATE);
+    expect(s.activeScene?.sceneId).toBe(DATE);
     s = playDate(s);
-    expect(s.playedDateIds).toEqual([DATE]);
+    // Its # on_done: count dates; the occasion and the trip's window close with it.
+    expect(s.doneSceneIds).toContain(DATE);
+    expect(s.counts?.dates).toBe(1);
+    expect(s).toMatchObject({ activeScene: null, occasion: null });
+    expect(s.travel.activeEvent).toBeNull();
 
     // (Optional part) The special quiz scenes B and C: each scene reads its place's guide and observation first, then its quiz.
     s = begin(s, "smp_mihon_special_b_market");

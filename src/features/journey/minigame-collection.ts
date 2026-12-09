@@ -31,10 +31,9 @@ export function collectionGames(uses: readonly MiniGameUse[], cityOf: (sceneId: 
 }
 
 /**
- * The scene that dresses the figures of its game (SceneDress: her outfit, the person's), as the scene's screen gives it: a
- * date's ID (RomanceScene), else the scene's own
- * (SceneScreen; an arrival or epilogue, which no game is in yet, by its city alone).
+ * The scene that dresses the figures of its game (SceneDress: her outfit, the person's), as the scene's screen gives it: the
+ * scene's own (SceneScreen; an arrival or epilogue, which no game is in yet, by its city alone).
  */
-export function lookSceneId(scene: Pick<SceneEntry, "id" | "main">): string {
-  return scene.main ? scene.main.date : scene.id;
+export function lookSceneId(scene: Pick<SceneEntry, "id">): string {
+  return scene.id;
 }

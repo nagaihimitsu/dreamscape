@@ -12,7 +12,7 @@ import { completedDateCount, meets } from "./conditions";
 import { advanceOccasion, commitThen, occasionSteps, openRomanceEnding, planThen } from "./occasion";
 import { cityContents } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, drawSceneTickets, insertedDoneReserve, sceneById, sceneOption, sceneTicketIndex, type ChoiceDisplay } from "./scene-effects";
-import { confessionResult, deferralAnswer } from "./date-rules";
+import { confessionResult, deferralAnswer } from "./romance-rules";
 import { itemHeldIn } from "./item-cities";
 import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
@@ -42,7 +42,7 @@ const storyOf = (scene: SceneEntry): string => scene.story.knot ?? scene.story.s
 /**
  * The landmark an inserted scene is drawn at (its heading's place and photo; docs/17 stage 3c-2): the observation of the scene it
  * runs at (`# at: scene <scene>`: that scene's `# observe:`), else the first landmark of the place it runs at (`# at: place`), else
- * the observation it runs at (`# at: observe`; stage 3a). A scene at another moment (a date's, the hotel's, a trip's…; stage 4) and a
+ * the observation it runs at (`# at: observe`; stage 3a). A scene at another moment (a map scene's, the hotel's, a trip's…; stage 4) and a
  * journey's scene (it runs in every city of its journey) have none. A city whose content is not loaded (another journey's: a
  * production page loads only the open journey's part, src/content/index.ts loadJourneyContent) has no place here.
  */
@@ -99,7 +99,7 @@ function getSceneEntryAvailability(state: GameState, scene: SceneEntry): Availab
   if (!sceneRunsIn(scene, state.currentCityId)) return unavailable(t("この街の場面ではありません。"));
   if (!meets(state, scene.when)) return unavailable(t("この場所を訪れたあとに出会えます。"));
   if (!canAccessFreeTime(state)) return unavailable(t("旅を進めると始められます。"));
-  if (state.activeScene || state.activeDate)
+  if (state.activeScene)
     return unavailable(t("途中の場面を終えてから始められます。"));
   if (scene.repeat !== "always" && state.doneSceneIds.includes(scene.id)) return unavailable(t("この場面は終えています。"));
   // A head # then: (stage 3b) that cannot be paid keeps the scene from showing (2.3).
@@ -191,7 +191,6 @@ export function getObservationSceneAvailability(state: GameState, id: string): A
   const observer = sceneObserver(state);
   const landmarkId = observer?.landmarkId;
   if (!scene || !observer || !occasion || !sceneRunsIn(scene, state.currentCityId) || !landmarkId || !observesAt(scene, landmarkId) ||
-      state.activeDate ||
       occasion.started.includes(id) || (scene.repeat !== "always" && state.doneSceneIds.includes(id)))
     return unavailable(t("今は話しかけられません。"));
   return getSceneEntryAvailability({ ...state, activeScene: null, observingScene: observer.active }, scene);
@@ -241,7 +240,7 @@ export function sceneLeadsOnward(state: GameState): "observe" | "onward" | false
   // Met from a scene's observation (docs/17 stage 3a): back to it.
   if (state.observingScene && finished.activeScene?.call === "observe") return "observe";
   const after = advanceOccasion(finished, () => 0);
-  return after.activeScene || after.activeDate ? "onward" : false;
+  return after.activeScene ? "onward" : false;
 }
 
 /**
@@ -317,15 +316,14 @@ function finishPlaceScene(state: GameState, active: ActiveScene, scene: SceneEnt
     const first = !next.doneSceneIds.includes(scene.id);
     if (first) next = { ...next, doneSceneIds: [...next.doneSceneIds, scene.id] };
     // Its # on_done: the first time it is done, and every time for a scene repeated always. A scene played once that runs again
-    // (Debug's replay, a then: <scene> back to it) gives nothing twice: no second count, payment or clear (AGENTS.md; a date's
-    // main # on_done: is applied the first time too).
+    // (Debug's replay, a then: <scene> back to it) gives nothing twice: no second count, payment or clear (AGENTS.md).
     if (first || scene.repeat === "always") next = applyDoneEffects(next, scene.id, scene.done);
     // A 話 done for the first time (docs/17 stage 2b) is the thing finished last (前回までのあらすじ) and is timed (lived-times.ts).
     if (first && storyScene(scene.id)) next = withLivedTimes({ ...next, recapId: scene.id }, [scene.id]);
   }
   // The confession (a rejection remembers how many dates there were, for `date_since_rejection`; an acceptance is the ending).
   if (outcome) next = { ...next, confessionStatus: outcome, lastRejectedDateCount: outcome === "rejected" ? completedDateCount(next) : null,
-    recoveryAfterRejection: false, endingReached: next.endingReached || outcome === "accepted" };
+    endingReached: next.endingReached || outcome === "accepted" };
   // The romance stage reads the relationship and the number of dates (`# on_done: count dates`).
   const progressed = outcome || changesRelationship(later ? {} : scene.done, chosen as never) ? evaluateProgression(next) : next;
   return outcome === "accepted" ? openRomanceEnding(progressed) : progressed;
@@ -362,7 +360,7 @@ function validateItemUses(state: GameState): void {
     const running = state.activeScene?.sceneId === tagged.id && state.activeScene.chosen.some((item) => item.optionId === option?.id);
     // (A city epilogue's choice, 2026-11-29: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
     return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (
-      tagged.kind === "date" || state.doneSceneIds.includes(tagged.id) ||
+      state.doneSceneIds.includes(tagged.id) ||
         state.seenSceneIds.includes(tagged.id) || running);
   });
   if (!consistent) throw new Error("品物を渡した・使った記録が一致しません。");
@@ -381,9 +379,9 @@ function validateSceneMoment(state: GameState, scene: SceneEntry, observer: Scen
   // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>.
   if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
-  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, ticket counter, date, finale, hotel, …), after its part when it follows one.
+  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, ticket counter, hotel, …).
   const step = occasionSteps(occasion).find((item) => "scene" in item && item.scene === scene.id);
-  if (occasion.at !== scene.id || !step || ("after" in step && step.after && !occasion.ran.includes(step.after))) fail();
+  if (occasion.at !== scene.id || !step) fail();
 }
 
 /** Reject changed scripts, invalid snapshots and impossible item records. */
@@ -418,7 +416,6 @@ export function validateSceneState(state: GameState): void {
     if (state.observingScene) fail();
     return;
   }
-  if (state.activeDate) fail();
   // The scene waiting at its observation (docs/17 stage 3a) while one met there runs: at its call, the occasion's own.
   const observing = state.observingScene;
   if (observing) {

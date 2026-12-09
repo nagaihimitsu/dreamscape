@@ -1,6 +1,7 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it, vi } from "vitest";
-import { advanceDate, chooseDate, createGame, startDate, validateGameState, type GameState } from "../domain";
+import { createGame, validateGameState, type GameState } from "../domain";
+import { startDate } from "../../tests/fixtures/date-scene";
 import { cityStart, completedCity, playMomentUntil } from "../dev/scenario-builders";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene } from "../domain/scene";
@@ -122,9 +123,10 @@ describe("local save persistence", () => {
 
   it("does not resume or overwrite a current-format date with a different story fingerprint", () => {
     const storage = new MemoryStorage();
+    // A date: a scene the map starts (docs/17 stage 4b).
     const started = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01");
-    expect(started.activeDate).not.toBeNull();
-    const raw = JSON.stringify({ ...started, activeDate: { ...started.activeDate, storyHash: "different-story" } });
+    expect(started.activeScene?.sceneId).toBe("milano_cafe_01");
+    const raw = JSON.stringify({ ...started, activeScene: { ...started.activeScene, storyHash: "different-story" } });
     storage.setItem(SAVE_KEY, raw);
     expect(loadGame(storage)).toMatchObject({ status: "invalid", kind: "corrupt", raw });
     expect(saveGame(storage, createGame()).ok).toBe(false);
@@ -221,21 +223,21 @@ describe("local save persistence", () => {
   });
 });
 
-describe("save format v42 (docs/07: one format per version, no migration)", () => {
+describe("save format v44 (docs/07: one format per version, no migration)", () => {
   // A save as v13 wrote it: the same shape plus the completedChapters record v14 removed.
   const v13Save = () => JSON.stringify({ ...createGame(), schemaVersion: 13, completedChapters: ["milano"] });
 
   it("is the version every new game is written in", () => {
-    expect(SUPPORTED_SAVE_VERSION).toBe(42);
-    expect(createGame().schemaVersion).toBe(42);
+    expect(SUPPORTED_SAVE_VERSION).toBe(44);
+    expect(createGame().schemaVersion).toBe(44);
   });
 
-  it("round-trips a v42 save with a date in progress", () => {
+  it("round-trips a v44 save with a date in progress", () => {
     const storage = new MemoryStorage();
     const state = startDate(seedCurrentFreeTime(createGame("旅人", "小春")), "milano_cafe_01");
-    expect(state.activeDate).not.toBeNull();
+    expect(state.activeScene?.sceneId).toBe("milano_cafe_01");
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42 });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44 });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
   });
 
@@ -248,7 +250,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     expect(moved.travel.todayPlaceIds).toEqual([moved.travel.currentPlaceId]);
     const storage = new MemoryStorage();
     expect(saveGame(storage, moved)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, travel: { todayPlaceIds: moved.travel.todayPlaceIds } });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, travel: { todayPlaceIds: moved.travel.todayPlaceIds } });
     expect(loadGame(storage)).toEqual({ status: "loaded", state: moved });
     // A place of another city, or the same place twice in a row: refused.
     const route = (todayPlaceIds: string[]) => ({ ...fresh, travel: { ...fresh.travel, todayPlaceIds } });
@@ -288,7 +290,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     state = { ...state, travel: { ...state.travel, rideCounts: { tram: 2 } } };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, seenSceneIds: state.seenSceneIds,
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, seenSceneIds: state.seenSceneIds,
       itemUses: state.itemUses, travel: { rideCounts: { tram: 2 } } });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // The shape development builds of v14 wrote before these records, with this version's number: not an old version, unreadable, kept as it is.
@@ -334,7 +336,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     expect(() => validateGameState(moment({ started: [] }))).toThrow("場面の時点の記録が一致しません。");
     expect(() => validateGameState(moment({ sceneId: "milano_duomo_01" }))).toThrow(/一致しません。/u);
     // A step the scene occasion does not have: the occasion's own record refuses it first.
-    expect(() => validateGameState(moment({ at: "main:date" }))).toThrow("時点の記録が一致しません。元のデータは保管されています。");
+    expect(() => validateGameState(moment({ at: "main:sleep" }))).toThrow("時点の記録が一致しません。元のデータは保管されています。");
     // The record's shape is strict: refused by the schema before the moment check.
     expect(() => validateGameState(moment({ detour: { eventId: "milano_duomo_01" } })))
       .toThrow(zodIssues({ code: "unrecognized_keys", path: ["occasion"], keys: ["detour"] }));
@@ -355,7 +357,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     // Another event than the running one (the travel record refuses it first), a step not of this occasion, another part.
     expect(() => validateGameState(with_(stall, { eventId: "smp_mihon_special_b_market" }))).toThrow("旅行の時間枠と進行中の場面が一致しません。");
     expect(() => validateGameState(with_(stall, { at: "main:scene" }))).toThrow("場面の時点の記録が一致しません。");
-    expect(() => validateGameState(with_(stall, { ran: ["date"] }))).toThrow(/一致しません。/u);
+    expect(() => validateGameState(with_(stall, { ran: ["sleep"] }))).toThrow(/一致しません。/u);
     // After the main part (priority +1): the tower's quiz scene played, this encounter the occasion's step.
     // The occasion goes on from the stall to the tower's scene and the scenes after it (docs/17 stage 3c-2): met as it comes.
     const gift = playMomentUntil(finishStall(stall), (current) => current.activeScene?.sceneId === "smp_mihon_bookmark_gift" || !isSceneOpen(current));
@@ -373,7 +375,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     expect(fresh.completedTourIds).toEqual([]);
     const storage = new MemoryStorage();
     expect(saveGame(storage, fresh)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, tour: null, completedTourIds: [] });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, tour: null, completedTourIds: [] });
     expect(loadGame(storage)).toEqual({ status: "loaded", state: fresh });
     // A record of the wrong shape, or of a tour no content has, is refused.
     expect(() => validateGameState({ ...fresh, tour: { status: "planned", tourId: "milano_tour_none", offerId: "web", pricePaid: 0, bookedDay: 1 } }))
@@ -398,7 +400,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     const state: GameState = { ...cityStart("mihon"), glossary: ["smp_term_mihon_sanji_pan"] };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, glossary: ["smp_term_mihon_sanji_pan"] });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, glossary: ["smp_term_mihon_sanji_pan"] });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A save of this version written before 旅の図鑑 (no field): it loads, with nothing met, and saves again as it is.
     const { glossary: _glossary, ...older } = cityStart("mihon");
@@ -419,7 +421,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     const state = createGame("太一", "あゆみ", { journeyId: "golden_triangle", playerNameReading: "たいち" });
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, playerNameReading: "たいち" });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, playerNameReading: "たいち" });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A save of this version written before the field (or without a reading): it loads, and saves again as it is.
     const { playerNameReading: _reading, ...older } = state;
@@ -447,7 +449,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
       placeId: "mihon_clock_tower", storyId: "smp_mihon_date_tower_square" }] };
     const storage = new MemoryStorage();
     expect(saveGame(storage, state)).toEqual({ ok: true });
-    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 42, album: state.album });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, album: state.album });
     expect(loadGame(storage)).toEqual({ status: "loaded", state });
     // A photo this build cannot show (its image gone from the content): unreadable, kept as it is, never overwritten.
     const lost = JSON.stringify({ ...state, album: [{ ...photo, imageId: "smp_album_gone" }] });
@@ -482,7 +484,7 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     expect(backups.map(([, value]) => value)).toEqual([raw]);
   });
 
-  it("reports a v14 to v41 save of any journey as an identified old version and keeps it byte-identical", () => {
+  it("reports a v14 to v43 save of any journey as an identified old version and keeps it byte-identical", () => {
     // v15 switched the Golden Triangle's in-city transport (modes, routes, the Agra inn); v16 is the unified events' stage 3
     // (place files, tag effects, the dates' Ink turn); v17 is stage 5 (a battle as one flow: its Ink turns and the choices it
     // applied); v18 is the tour (its records filled, Fatehpur Sikri reached only on a tour); v19 is one battle form only (the
@@ -497,8 +499,10 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     // quizzes and the finale as scenes, the epilogue as a scene, no battle kind or quiz records); v39 is a scene's observation
     // (docs/17 stage 3a: the observe call and the observing scene); v40 has no visit parts of their own (stage 3b: no activeTourism, no
     // read guides; a visit runs the landmark's scene); v41 has no episode block of its own (stage 3c-1: no completed episodes, a map
-    // event's ID is its scene's); v42 has no visit (stage 3c-2: no visited landmarks; a map event opens its scene's moment): a v14 to
-    // v41 save of every journey is old now (not migrated).
+    // event's ID is its scene's); v42 has no visit (stage 3c-2: no visited landmarks; a map event opens its scene's moment); v43 has a
+    // confession, its reaction tickets and the counted dates in the scenes (stage 4a); v44 has no date of its own (stage 4b-2: no
+    // running date, played dates, unlocked events or recovery records; a date is a scene the map starts): a v14 to v43 save of every
+    // journey is old now (not migrated).
     for (const [journeyId, version] of [["milano", 14], ["golden_triangle", 14], ["milano", 15], ["golden_triangle", 15],
       ["milano", 16], ["golden_triangle", 16], ["milano", 17], ["golden_triangle", 17], ["milano", 18], ["golden_triangle", 18],
       ["milano", 19], ["golden_triangle", 19], ["milano", 20], ["golden_triangle", 20], ["milano", 21], ["golden_triangle", 21],
@@ -508,7 +512,8 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
       ["milano", 31], ["golden_triangle", 31], ["milano", 32], ["golden_triangle", 32], ["milano", 33], ["golden_triangle", 33],
       ["milano", 34], ["golden_triangle", 34], ["milano", 35], ["golden_triangle", 35], ["milano", 36], ["golden_triangle", 36],
       ["milano", 37], ["golden_triangle", 37], ["milano", 38], ["golden_triangle", 38], ["milano", 39], ["golden_triangle", 39],
-      ["milano", 40], ["golden_triangle", 40], ["milano", 41], ["golden_triangle", 41]] as const) {
+      ["milano", 40], ["golden_triangle", 40], ["milano", 41], ["golden_triangle", 41], ["milano", 42], ["golden_triangle", 42],
+      ["milano", 43], ["golden_triangle", 43]] as const) {
       const storage = new MemoryStorage();
       const raw = JSON.stringify({ ...createGame(undefined, undefined, { journeyId }), schemaVersion: version });
       storage.setItem(SAVE_KEY, raw);
@@ -521,9 +526,9 @@ describe("save format v42 (docs/07: one format per version, no migration)", () =
     }
   });
 
-  it("leaves an unknown newer version (v43) unchanged", () => {
+  it("leaves an unknown newer version (v45) unchanged", () => {
     const storage = new MemoryStorage();
-    const raw = JSON.stringify({ ...createGame(), schemaVersion: 43 });
+    const raw = JSON.stringify({ ...createGame(), schemaVersion: 45 });
     storage.setItem(SAVE_KEY, raw);
     expect(loadGame(storage)).toMatchObject({ status: "invalid", kind: "newer", raw });
     expect(saveGame(storage, createGame()).ok).toBe(false);
@@ -557,11 +562,11 @@ describe("multiple tabs sharing a save slot", () => {
   it("rejects conflicting choices at the same revision and retains the first branch", () => {
     const storage = new MemoryStorage();
     let choice = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01");
-    while (!choice.activeDate!.frame.choices.length)
-      choice = advanceDate(choice, choice.revision);
+    while (!choice.activeScene!.frame.choices.length)
+      choice = advanceScene(choice, choice.revision);
     saveGame(storage, choice);
-    const first = chooseDate(choice, 0, choice.revision);
-    const second = chooseDate(choice, 1, choice.revision);
+    const first = chooseScene(choice, choice.activeScene!.frame.choices[0].index, choice.revision);
+    const second = chooseScene(choice, choice.activeScene!.frame.choices[1].index, choice.revision);
     expect(first.revision).toBe(second.revision);
     expect(saveGame(storage, first, choice)).toEqual({ ok: true });
     expect(saveGame(storage, second, choice).ok).toBe(false);
@@ -574,7 +579,7 @@ describe("multiple tabs sharing a save slot", () => {
     const menu = seedCurrentFreeTime(createGame());
     saveGame(storage, menu);
     const first = startDate(menu, "milano_cafe_01");
-    const staleNext = advanceDate(first, first.revision);
+    const staleNext = advanceScene(first, first.revision);
     saveGame(storage, first, menu);
     expect(saveGame(storage, staleNext, menu).ok).toBe(false);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: first });

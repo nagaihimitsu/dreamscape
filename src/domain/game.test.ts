@@ -1,49 +1,51 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
+import { dateOffered, startDate } from "../../tests/fixtures/date-scene";
 import { landmarkSceneId, playLandmarkScene } from "../dev/scenario-builders";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
-import { balance, dates } from "../content";
+import { balance, getCityContent } from "../content";
 import { defaultJourneyId } from "../content/journeys";
 import { beginStory} from "../story/runtime";
 import {
-  advanceDate,
-  chooseDate,
+  completedDateCount,
   createGame,
-  finishDate,
-  getDateAvailability,
-  isEventVisible,
   setNames,
-  startDate,
   validateGameState,
   type GameState,
 } from "./game";
+import { isSceneOpen } from "./game-state-schema";
+import { advanceScene, chooseScene, continueAfterScene, finishScene } from "./scene";
+import { isTravelEventVisible } from "./travel-game";
 
-// The first date of the reference journey (Milan; catalogs follow the title's order, which puts India first).
-const dateId = dates.find((date) => date.chapterId === "milano")!.id;
+// The first date of the reference journey (Milan): the first date event of its map (a scene the map starts; docs/17 stage 4b).
+const dateEvent = getCityContent("milano").travel.events.find((event) => event.category === "date")!;
+const dateId = dateEvent.id;
 function freshDate() {
   return startDate(seedCurrentFreeTime(createGame()), dateId, stableRolls());
 }
 function untilChoice(state: GameState): GameState {
   let steps = 0;
   while (
-    state.activeDate &&
-    !state.activeDate.frame.ended &&
-    state.activeDate.frame.choices.length === 0
+    state.activeScene &&
+    !state.activeScene.frame.ended &&
+    state.activeScene.frame.choices.length === 0
   ) {
     if (++steps > 100) throw new Error("Story did not reach a choice");
-    state = advanceDate(state, state.revision);
+    state = advanceScene(state, state.revision);
   }
   return state;
 }
+/** The date's last line finished: the scene closes and its occasion goes on (here, back to free time). */
+const finish = (state: GameState): GameState => continueAfterScene(state, finishScene(state, state.revision), () => 0);
 function play(state: GameState, selections = [0, 0]): GameState {
   for (const index of selections) {
     state = untilChoice(state);
-    expect(state.activeDate?.frame.choices).toHaveLength(3);
-    state = chooseDate(state, index, state.revision);
+    expect(state.activeScene?.frame.choices).toHaveLength(3);
+    state = chooseScene(state, state.activeScene!.frame.choices[index].index, state.revision);
   }
   state = untilChoice(state);
-  expect(state.activeDate?.frame.ended).toBe(true);
-  return finishDate(state, state.revision);
+  expect(state.activeScene?.frame.ended).toBe(true);
+  return finish(state);
 }
 
 describe("date rules", () => {
@@ -114,19 +116,21 @@ describe("date rules", () => {
   });
   it("uses revision tokens to ignore stale double next/choice/finish clicks", () => {
     const initial = freshDate();
-    const next = advanceDate(initial, initial.revision);
-    expect(advanceDate(next, initial.revision)).toBe(next);
+    const next = advanceScene(initial, initial.revision);
+    expect(advanceScene(next, initial.revision)).toBe(next);
     const choice = untilChoice(next);
-    const selected = chooseDate(choice, 0, choice.revision);
-    expect(chooseDate(selected, 0, choice.revision)).toBe(selected);
-    expect(chooseDate(choice, 99, choice.revision)).toBe(choice);
+    const first = choice.activeScene!.frame.choices[0].index;
+    const selected = chooseScene(choice, first, choice.revision);
+    expect(chooseScene(selected, first, choice.revision)).toBe(selected);
+    expect(chooseScene(choice, 99, choice.revision)).toBe(choice);
     const finished = play(initial);
-    expect(finishDate(finished, finished.revision)).toBe(finished);
+    expect(finishScene(finished, finished.revision)).toBe(finished);
   });
   it("hides and refuses a completed normal date", () => {
     const first = play(freshDate(), [0, 0]);
-    expect(isEventVisible(first, dateId)).toBe(false);
-    expect(getDateAvailability(first, dateId).available).toBe(false);
+    expect(isSceneOpen(first)).toBe(false);
+    expect(isTravelEventVisible(first, dateEvent)).toBe(false);
+    expect(dateOffered(first, dateId)).toBe(false);
     expect(startDate(first, dateId)).toBe(first);
     const restored = validateGameState(JSON.parse(JSON.stringify(first)));
     expect(startDate(restored, dateId)).toBe(restored);
@@ -141,40 +145,38 @@ describe("Ink choices and reload boundaries", () => {
   for (let first = 0; first < 3; first++) {
     for (let second = 0; second < 3; second++) {
       it(`plays route ${first + 1}/${second + 1}, round-tripping every line and choice`, () => {
-        let state = startDate(
-          seedCurrentFreeTime(createGame("主人公試験", "ヒロイン試験")),
-          dateId,
-          stableRolls(),
-        );
+        const seed = seedCurrentFreeTime(createGame("主人公試験", "ヒロイン試験"));
+        let state = startDate(seed, dateId, stableRolls());
+        expect(state.activeScene?.sceneId).toBe(dateId);
         const selected = [first, second];
         const transcript: string[] = [];
-        const resolutions: NonNullable<GameState["activeDate"]>["resolvedChoices"] = [];
+        const resolutions: { optionId: string; affection: number }[] = [];
         let steps = 0;
-        while (state.activeDate) {
+        while (state.activeScene) {
           if (++steps > 100) throw new Error("Story did not finish");
           const before = state;
           state = validateGameState(JSON.parse(JSON.stringify(state)));
           expect(state).toEqual(before);
-          transcript.push(state.activeDate!.frame.text);
-          const active = state.activeDate!;
-          if (active.frame.ended) state = finishDate(state, state.revision);
+          transcript.push(state.activeScene!.frame.text);
+          const active = state.activeScene!;
+          if (active.frame.ended) state = finish(state);
           else if (active.frame.choices.length) {
             expect(active.frame.choices).toHaveLength(3);
-            state = chooseDate(
-              state,
-              selected[active.choiceCount],
-              state.revision,
-            );
-            resolutions.push(state.activeDate!.resolvedChoices.at(-1)!);
-          } else state = advanceDate(state, state.revision);
+            const chosen = chooseScene(state, active.frame.choices[selected[active.chosen.length]].index, state.revision);
+            resolutions.push({ optionId: chosen.activeScene!.chosen.at(-1)!.optionId, affection: chosen.affection - state.affection });
+            state = chosen;
+          } else state = advanceScene(state, state.revision);
         }
-        expect(state.playedDateIds).toEqual([dateId]);
+        expect(isSceneOpen(state)).toBe(false);
+        expect(state.doneSceneIds.filter((id) => !seed.doneSceneIds.includes(id))).toEqual([dateId]);
+        expect(completedDateCount(state)).toBe(1);
         expect(state.memories).toEqual(["sound_memory_cafe_01"]);
         expect(resolutions.map((entry) => entry.optionId)).toEqual([
           firstOptions[first], secondOptions[second],
         ]);
+        // The relationship changed only at the choices (finishing and reloading apply nothing again).
         expect(state.affection).toBe(
-          resolutions.reduce((sum, resolution) => sum + resolution.deltas.affection, 0),
+          resolutions.reduce((sum, resolution) => sum + resolution.affection, 0),
         );
         expect(transcript.join("\n")).not.toHaveLength(0);
       });
@@ -190,25 +192,25 @@ describe("Ink choices and reload boundaries", () => {
     expect(() =>
       validateGameState({
         ...state,
-        activeDate: { ...state.activeDate, storyState: "{}" },
+        activeScene: { ...state.activeScene!, storyState: "{}" },
       }),
     ).toThrow("保存された会話の途中データを読み込めません。");
     expect(() =>
       validateGameState({
         ...state,
-        activeDate: { ...state.activeDate, storyHash: "old" },
+        activeScene: { ...state.activeScene!, storyHash: "old" },
       }),
-    ).toThrow("シナリオが更新されています。以前の途中データはそのまま保管されています。");
+    ).toThrow("場面の保存状態が一致しません。");
     expect(() =>
       validateGameState({
         ...state,
-        activeDate: {
-          ...state.activeDate,
-          frame: { ...state.activeDate!.frame, choices: [] },
+        activeScene: {
+          ...state.activeScene!,
+          frame: { ...state.activeScene!.frame, choices: [] },
         },
       }),
     ).toThrow("保存された選択肢が一致しません。");
-    // v14 derives a date's chapter from the episode records; the v13 field is not part of the format.
+    // v13's chapter record is not part of the format.
     expect(() =>
       validateGameState({ ...state, completedChapters: [state.currentCityId] }),
     ).toThrow(zodIssues({ code: "unrecognized_keys", path: [], keys: ["completedChapters"] }));
@@ -216,6 +218,10 @@ describe("Ink choices and reload boundaries", () => {
     expect(() =>
       validateGameState({ ...state, completedEpisodeIds: [] }),
     ).toThrow(zodIssues({ code: "unrecognized_keys", path: [], keys: ["completedEpisodeIds"] }));
+    // v44 (docs/17 stage 4b-2) has no date records: a date is a scene.
+    expect(() =>
+      validateGameState({ ...state, activeDate: null, playedDateIds: [] }),
+    ).toThrow(zodIssues({ code: "unrecognized_keys", path: [], keys: ["activeDate", "playedDateIds"] }));
     expect(() => validateGameState({ ...state, travelBudget: -1 })).toThrow(zodIssues({ code: "too_small", path: ["travelBudget"] }));
   });
 });

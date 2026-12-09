@@ -1,7 +1,7 @@
 import { tourismClues } from "../content";
 import type { SceneEntry, SceneReasoning } from "../content/scene-schemas";
 import { frameCall, nameVariables, readStoryKnotLines, selectStoryChoice, storyCallAt, storyVariables, type StoryStep } from "../story/runtime";
-import { getPlayerAddress } from "./date-rules";
+import { getPlayerAddress } from "./romance-rules";
 import type { GameState } from "./game";
 import { scoreQuizAnswer } from "./quiz-answer";
 import { relationshipTone } from "./romance-tone-scale";

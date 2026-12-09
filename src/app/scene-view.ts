@@ -96,7 +96,7 @@ export function sceneScreenView(game: GameState, encounter: ActiveSceneOnScreen)
           heroine: !!heroine || (hasEmotion && frame.speaker === "narrator"),
           enemy: !!enemy || (hasEmotion && frame.speaker === "enemy"),
         }),
-        scene: sceneStageOf("scene", encounterPerson?.characterId),
+        scene: sceneStageOf(encounterPerson?.characterId),
         heroine: { emotion: heroine?.expression ?? (frame.speaker === "heroine" || frame.speaker === "narrator" ? frame.emotion : "neutral"), mark: heroine?.mark },
         enemy: { emotion: enemy?.expression ?? (frame.speaker === "enemy" ? frame.emotion : "neutral"), mark: enemy?.mark },
       };

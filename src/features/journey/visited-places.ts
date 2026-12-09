@@ -1,4 +1,4 @@
-import { cityContents, dates, getCityContent, scenes } from "../../content";
+import { cityContents, getCityContent, scenes } from "../../content";
 import { insertedScenes, sceneLandmarkId } from "../../domain/scene";
 import type { GameState } from "../../domain/game";
 
@@ -7,8 +7,7 @@ import type { GameState } from "../../domain/game";
  * only from records the game already keeps (nothing new is saved):
  * - the hotel, the place the party is at, and the places moved to today (`travel.todayPlaceIds`);
  * - the places of the observations a seen scene opens (`# observe:`) or where a seen scene is drawn (`seenSceneIds`);
- * - the places of the dates played: their destination's place (`destinationIds`);
- * - the places of the map events finished there (a date played, a scene seen).
+ * - the places of the map events finished there (a scene seen).
  * In the city's place order.
  */
 export function visitedPlaceIds(game: Readonly<GameState>): string[] {
@@ -39,8 +38,8 @@ export function visitedPlaceIdsIn(game: Readonly<GameState>, cityId: string): st
 /**
  * The places of a city of the journey where something happened, the only ones the saved records keep for every city and
  * day (旅の数字's 「出来事のあった場所」, 2026-11-13; a place only passed through is kept for today only): an observation a
- * seen scene opens, or a seen scene drawn there (docs/17 stage 3c-2: the scenes' records); a date played (its destination's place);
- * a map event finished there (a date played, a scene seen). In the city's place order; none for a city whose content this build
+ * seen scene opens, or a seen scene drawn there (docs/17 stage 3c-2: the scenes' records); a map event finished there (a scene
+ * seen). In the city's place order; none for a city whose content this build
  * lacks.
  */
 export function eventPlaceIdsIn(game: Readonly<GameState>, cityId: string): string[] {
@@ -48,10 +47,7 @@ export function eventPlaceIdsIn(game: Readonly<GameState>, cityId: string): stri
   const { travel } = getCityContent(cityId);
   const landmarkIds = new Set([...scenes.filter((scene) => scene.observe && game.seenSceneIds.includes(scene.id)).map((scene) => scene.observe!),
     ...insertedScenes().filter((scene) => game.seenSceneIds.includes(scene.id)).flatMap((scene) => sceneLandmarkId(scene) ?? [])]);
-  const destinationIds = new Set(dates.filter((date) => date.destinationId && game.playedDateIds.includes(date.id)).map((date) => date.destinationId!));
   // A scene the map starts (docs/17 stage 2b) is played once seen.
-  const eventDone = (eventId: string) => game.playedDateIds.includes(eventId) || game.seenSceneIds.includes(eventId);
-  const placeIds = new Set(travel.events.filter((event) => eventDone(event.id)).map((event) => event.placeId));
-  return travel.places.filter((place) => placeIds.has(place.id) ||
-    place.landmarkIds?.some((id) => landmarkIds.has(id)) || place.destinationIds?.some((id) => destinationIds.has(id))).map((place) => place.id);
+  const placeIds = new Set(travel.events.filter((event) => game.seenSceneIds.includes(event.id)).map((event) => event.placeId));
+  return travel.places.filter((place) => placeIds.has(place.id) || place.landmarkIds?.some((id) => landmarkIds.has(id))).map((place) => place.id);
 }

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
-import { balanceSchema, dateCatalogSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
+import { balanceSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { MIRROR_DIRECTORY } from "./content-layout";
@@ -29,7 +29,7 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   const balance = balanceSchema.parse(read("content/romance/balance.json"));
   const shared = {
     tours: tourCatalogSchema.parse(read("tours.json")),
-    dates: dateCatalogSchema.parse(read("content/romance/date_catalog.json")).dates, romance: progressionSchema.parse(read("content/romance/progression.json")),
+    romance: progressionSchema.parse(read("content/romance/progression.json")),
     profiles: responseProfileCatalogSchema.parse(read("content/romance/response_profiles.json")).profiles,
     items,
     economyLevelNames: Object.fromEntries(Object.entries(balance.difficulty.economy).map(([level, { labelJa }]) => [level, labelJa])),

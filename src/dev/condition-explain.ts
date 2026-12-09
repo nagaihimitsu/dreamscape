@@ -1,11 +1,11 @@
 // Debug only (the development server, or a production build with Debug mode on): what a condition (src/content/condition-schemas.ts) reads and why
 // it is false. The game itself gives no reason text for a condition (hidden values stay hidden).
-import { dates, getCities, getOutfit, getTour, tourismClues } from "../content";
+import { getCities, getOutfit, getTour, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
 import { insertedSceneTitle } from "../domain/scene";
 import { transportLabel } from "../content/transport";
 import { isLeaf, leafKind, type Condition, type Leaf } from "../content/condition-schemas";
-import { completedDateCount, meets } from "../domain/conditions";
+import { meets } from "../domain/conditions";
 import type { GameState } from "../domain/game";
 import { relationshipAxisLabels } from "../domain/relationship-change";
 
@@ -27,7 +27,6 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("cityCompleted" in leaf) return `${cityName(leaf.cityCompleted)}の旅を終えた`;
   if ("sceneDone" in leaf) return `場面「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
   if ("sceneSeen" in leaf) return `場面「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
-  if ("datePlayed" in leaf) return `デート「${dates.find((item) => item.id === leaf.datePlayed)?.titleJa ?? leaf.datePlayed}」を遊んだ`;
   if ("sceneStarted" in leaf) return `場面「${insertedSceneTitle(leaf.sceneStarted)}」が始まった（流れている間も）`;
   if ("item" in leaf) return `品物「${encounters.items.find((item) => item.id === leaf.item.id)?.nameJa ?? leaf.item.id}」${ITEM_STATUS_LABELS[leaf.item.is]}`;
   if ("time" in leaf) return leaf.time === "day" ? "昼（9:00〜18:00）" : "夜（18:00から眠るまで）";
@@ -40,12 +39,10 @@ function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
   if ("money" in leaf) return `使えるお金が${bounds(leaf.money)}`;
   if ("romanceStage" in leaf) return `恋の段階が${bounds(leaf.romanceStage)}（今は${state.romanceStage}）`;
   if ("couple" in leaf) return "交際している";
-  if ("dateSinceRejection" in leaf) return "断られた後に、新しいデートか再交流を終えた（断られていなければ成り立つ）";
+  if ("dateSinceRejection" in leaf) return "断られた後に、数 dates が増えた（断られていなければ成り立つ）";
   if ("rejected" in leaf) return "最後の告白で断られた";
   if ("deferred" in leaf) return "告白の返事を待っている";
-  if ("datesCompleted" in leaf) return `終えたデート（再交流は3回まで）が${bounds(leaf.datesCompleted)}（今は${completedDateCount(state)}）`;
-  if ("confessionReady" in leaf) return "今告白すれば受け入れられる（関係の値と終えたデートの数を読む）";
-  if ("normalDateAvailable" in leaf) return "この都市で、通常デートを今始められる";
+  if ("confessionReady" in leaf) return "今告白すれば受け入れられる（関係の値と数 dates を読む）";
   if ("clue" in leaf) return `手がかり「${tourismClues.find((item) => item.id === leaf.clue)?.titleJa ?? leaf.clue}」を持っている`;
   if ("tourOffer" in leaf) {
     const tour = getTour(leaf.tourOffer.tour);

@@ -68,13 +68,15 @@ test("autosaved progress, a battle question and the text speed are restored afte
 
   // Reloading in the middle of a date returns to the same line (docs/07 acceptance 5, 6).
   await ops.goTo(page, "p_novecento");
-  const date = await playUntil(page, (state) => state.activeDate?.frame.choices.length === 3);
+  const date = await playUntil(page, (state) => state.activeScene?.sceneId === "milano_novecento_date_01" && state.activeScene.frame.choices.length === 3);
   await page.reload();
-  await expect(page.getByTestId("date-choice")).toHaveCount(3);
+  const replies = page.getByTestId("encounter-screen").locator("[data-choice]");
+  await expect(replies).toHaveCount(3);
   expect(await readSave(page)).toEqual(date);
-  await expect(page.getByTestId("date-choice").first()).toContainText(date.activeDate!.frame.choices[0].text);
-  const finished = await playUntil(page, (state) => !state.activeDate);
-  expect(finished.playedDateIds).toEqual(["milano_novecento_date_01"]);
+  await expect(replies.first()).toContainText(date.activeScene!.frame.choices[0].text);
+  const finished = await playUntil(page, (state) => !state.activeScene);
+  expect(finished.doneSceneIds).toContain("milano_novecento_date_01");
+  expect(finished.counts).toMatchObject({ dates: 1 });
 });
 
 // 「Quiz」 (2026-11-18 user decision; src/features/battle/quiz-cutin.ts): a short cut-in over the battle as its flow moves

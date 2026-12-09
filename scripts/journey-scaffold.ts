@@ -2,10 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
-import { citySchema, dateSchema, effectSchema, presentationSchema } from "../src/content/schemas";
+import { citySchema, presentationSchema } from "../src/content/schemas";
 import { landmarkSchema, tourismClueSchema, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelEventSchema } from "../src/content/travel-schemas";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { journeyCatalogOf, loadContentSources, parseCatalog, requireCity } from "./content-sources";
 import { getJourneyAuthoringProfile } from "./journey-authoring";
 import { requireServedFile } from "./public-assets";
@@ -14,11 +13,11 @@ import { requireServedFile } from "./public-assets";
 // or fictional opponent is promoted to a production catalog.
 const words = z.string().trim().min(1);
 // A main map event is its landmark's scene (docs/17 stage 3c-1): the landmark's description here, the scene's title its # title:
-// in the Ink. The finale is a map scene too: its map event's title, place and minutes here.
+// in the Ink. The finale is a map scene too: its map event's title, place and minutes here. A date is a map scene the author
+// writes in its place's file (docs/17 stage 4b): nothing of it here.
 const mainText = z.object({ descriptionJa: words }).strict();
-const date = z.object({ titleJa: words, descriptionJa: words, memoryTitleJa: words, memoryDescriptionJa: words }).strict();
 export const journeyNarrativeSchema = z.object({
-  main: z.record(z.string(), mainText), dates: z.record(z.string(), date),
+  main: z.record(z.string(), mainText),
   finales: z.record(z.string(), z.object({ titleJa: words, placeId: words, activityMinutes: z.number().int().positive() }).strict()),
 }).strict();
 
@@ -29,7 +28,6 @@ export type JourneyScaffoldInput = {
   imageAssetIds: Record<string, string>;
   plannedLandmarks: Record<string, string[]>;
   observations: z.infer<typeof tourismClueSchema>[];
-  destinations: z.infer<typeof dateDestinationsSchema>["destinations"];
 };
 
 /** The places of a narrative's finales (their placeId), by city: the place file of each city's finale. */
@@ -39,12 +37,11 @@ export const narrativeFinalePlaces = (narrative: z.infer<typeof journeyNarrative
 /**
  * Derive every stable ID from the existing authored travel event and place. A scene's address is its knot's name
  * (docs/16 stage 4c-3), written in a place file: a landmark's scene (its guide is a plain knot it calls, its observation its
- * `-> observe ->`; docs/17 stage 3b) in the landmark's, a date in its place's,
+ * `-> observe ->`; docs/17 stage 3b) in the landmark's, a date (a map scene of its event's ID; stage 4b) in its place's,
  * the finale's scene (docs/17 stage 2c-3a) in its venue's and the epilogue (a scene that clears the city; 2c-3b) in the hotel's.
  * A map event's ID is its scene's (docs/17 stage 3c-1). The finale's venue is `finalePlaceIds` (the narrative's placeId), else
  * the finale's registered map event; before either is known its sceneStoryId is null.
  */
-const profiles = ["attentive", "playful", "honest", "bold", "provocative"] as const;
 export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds = input.cities.map((city) => city.cityId),
   finalePlaceIds: Readonly<Record<string, string>> = {}) {
   if (!selectedCityIds.length || new Set(selectedCityIds).size !== selectedCityIds.length ||
@@ -61,13 +58,8 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
         input.plannedLandmarks[travel.cityId]?.includes(event.placeId)).map((event) => ({
         eventId: event.id, landmarkId: event.placeId, sceneId: event.id,
       })),
-      // The dates at a destination (normal dates); a special date at another place (India's hotel roof) is no scaffold date.
-      dates: travel.events.filter((event) => event.category === "date" && event.id.startsWith(`${head}_date_`) &&
-        !!travel.places.find((item) => item.id === event.placeId)?.destinationIds?.includes(event.placeId)).map((event) => ({
-        eventId: event.id, destinationId: event.placeId, storyId: event.id, memoryId: `${event.id}_memory`,
-        effectIds: Object.fromEntries((["first", "second"] as const).map((round) => [round,
-          Object.fromEntries(profiles.map((profile) => [profile, `${event.id}_${round}_${profile}`]))])),
-      })),
+      // The dates: a scene of each date event's ID the author writes in its place's file.
+      dates: travel.events.filter((event) => event.category === "date").map((event) => ({ eventId: event.id, placeId: event.placeId, sceneId: event.id })),
       finale: { ...finale, sceneStoryId: finalePlaceId ? finale.sceneId : null,
         epilogueSceneId: `${head}_epilogue` },
     };
@@ -80,12 +72,9 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
  */
 export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative: unknown, selectedCityIds?: string[]) {
   const narrative = journeyNarrativeSchema.parse(rawNarrative);
-  const dates: z.output<typeof dateSchema>[] = [];
   const landmarks: z.infer<typeof landmarkSchema>[] = [];
   const finaleEvents: z.infer<typeof travelEventSchema>[] = [];
   const clues: z.infer<typeof tourismClueSchema>[] = [];
-  const effects: z.infer<typeof effectSchema>[] = [];
-  const memories: Record<string, { titleJa: string; descriptionJa: string }> = {};
   const requirements = journeyRequirements(input, selectedCityIds, narrativeFinalePlaces(narrative));
   for (const plan of requirements) {
     // Every main event's landmark is planned, once (a planned landmark without a map event, such as one keeping a scene's reasoning clues, is allowed).
@@ -95,18 +84,15 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       throw new Error(`journey:scaffold: 都市 ${plan.cityId} の本筋の観光（地図の main の出来事）が、都市の landmarkIdsPlanned と合いません。`);
   }
   const expectedMain = requirements.flatMap((city) => city.main.map((item) => item.eventId));
-  const expectedDates = requirements.flatMap((city) => city.dates.map((item) => item.eventId));
   const exactKeys = (actual: Record<string, unknown>, expected: string[], name: string) => {
     if (Object.keys(actual).length !== expected.length || expected.some((id) => !Object.hasOwn(actual, id)))
       throw new Error(`journey:scaffold: 脚本の情報の ${name} には、登録した ID をちょうど全部書きます（足りないか余分な ID があります）。`);
   };
   exactKeys(narrative.main, expectedMain, "main");
-  exactKeys(narrative.dates, expectedDates, "dates");
   exactKeys(narrative.finales, requirements.map((item) => item.cityId), "finales");
   for (const plan of requirements) {
     const travel = input.cities.find((city) => city.cityId === plan.cityId)!;
     for (const item of plan.main) {
-      const event = travel.events.find((entry) => entry.id === item.eventId)!;
       const place = travel.places.find((entry) => entry.id === item.landmarkId);
       if (!place) throw new Error(`journey:scaffold: 観光地の地点が travel にありません: ${item.landmarkId}`);
       const script = narrative.main[item.eventId];
@@ -118,23 +104,6 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       landmarks.push(landmarkSchema.parse({ id: place.id, cityId: plan.cityId, nameJa: place.nameJa, nameEn: place.nameEn,
         descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id],
         clueIds: ownClues.map((clue) => clue.id) }));
-    }
-    for (const item of plan.dates) {
-      const event = travel.events.find((entry) => entry.id === item.eventId)!;
-      const place = travel.places.find((entry) => entry.id === event.placeId);
-      const destination = input.destinations.find((entry) => entry.id === item.destinationId && entry.cityId === plan.cityId);
-      if (!place || !destination || !place.destinationIds?.includes(destination.id) || destination.backgroundId !== place.backgroundId)
-        throw new Error(`journey:scaffold: デート先 ${item.destinationId} が、その地点の destinationIds にないか、背景が地点と違います。`);
-      const script = narrative.dates[item.eventId];
-      memories[item.memoryId] = { titleJa: script.memoryTitleJa, descriptionJa: script.memoryDescriptionJa };
-      for (const round of ["first", "second"] as const) for (const profile of profiles) {
-        effects.push(effectSchema.parse({ id: `${item.eventId}_${round}_${profile}`, affectionDelta: 0,
-          responseProfileId: profile, memoryId: item.memoryId }));
-      }
-      dates.push(dateSchema.parse({ id: item.eventId, kind: "normal", chapterId: plan.cityId,
-        titleJa: script.titleJa, descriptionJa: script.descriptionJa, storyId: item.storyId,
-        when: { any: plan.main.map((main) => ({ sceneDone: main.sceneId })) }, destinationId: destination.id, backgroundId: place.backgroundId,
-        choiceCount: 2, effectCount: 2 }));
     }
     const script = narrative.finales[plan.cityId];
     const place = travel.places.find((entry) => entry.id === script.placeId);
@@ -151,7 +120,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       category: "main", titleJa: script.titleJa, activityMinutes: script.activityMinutes,
       ...(admissionCost ? { admissionCost } : {}), contentStatus: "pending_content" }));
   }
-  return { dates, landmarks, clues, finaleEvents, effects, memories };
+  return { landmarks, clues, finaleEvents };
 }
 
 /** `sources`: the loaded content, when the caller already has it. */
@@ -181,7 +150,6 @@ export function loadJourneyScaffold(root: string, journeyId: string, sources = l
     if (hash !== image.sha256) throw new Error(`journey:scaffold: 観光地 ${clue.landmarkId} の画像の中身が、観察資料に記録したもの（SHA-256）と違います。`);
   }
   const observations = observationsFile.clues;
-  const destinations = parseCatalog(sources, dateDestinationsSchema, "romance/date_destinations.json").destinations;
   const { assets } = parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json");
   const { backgrounds } = parseCatalog(sources, presentationSchema, "romance/presentation.json");
   const imageAssetIds: Record<string, string> = {};
@@ -195,5 +163,5 @@ export function loadJourneyScaffold(root: string, journeyId: string, sources = l
     imageAssetIds[landmarkId] = asset.id;
   }
   // The hotel of each city (valid settings): its place file holds the city's epilogue. It is never a finale's place.
-  return { cities, plannedLandmarks, observations, destinations, eventPrefix: profile.eventPrefix, imageAssetIds };
+  return { cities, plannedLandmarks, observations, eventPrefix: profile.eventPrefix, imageAssetIds };
 }

@@ -6,19 +6,21 @@
 // with applyPlayerAction as GameApp's commit applies it. Waiting or resting at the hotel (TravelActions)
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
 // Two routes: wrong answers; correct answers, then the epilogue,
-// every standard date and the three confession outcomes (the dates start directly with startDate).
+// every standard date and the three confession outcomes (the dates, map scenes since docs/17 stage 4b, start directly as their
+// map events open them: tests/fixtures/date-scene.ts).
 // The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) read their guides in their scenes like any sightseeing stop.
 import { describe, expect, it } from "vitest";
-import { dates, getCityContent, landmarks, scenes } from "../../../src/content";
+import { getCityContent, landmarks, scenes } from "../../../src/content";
 import { landmarkOfMapScene, newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
   finishScene, activeSceneEntry, getSceneOptionAvailability,
 } from "../../../src/domain/scene";
-import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
+import { confessionResult, evaluateProgression, validateGameState, type GameState } from "../../../src/domain/game";
 import { getTravelDestinations, getTravelWaitOptions } from "../../../src/domain/travel-destinations";
 import { applyPlayerAction } from "../../../src/domain/player-action";
 import { beginTravelEvent, getTravelEventAvailability, getTravelSleepOptions, sleepAtHotel, waitForTravel } from "../../../src/domain/travel-game";
+import { playDate as playDateScene } from "../../../tests/fixtures/date-scene";
 
 const CITY = "milano";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
@@ -30,6 +32,8 @@ const landmarkScenes = mainEvents.filter((id) => !!landmarkOfMapScene(id));
 const specials = landmarkScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.reasoning));
 // The specials B and C first, then the stops and the finale (the map scene of no landmark).
 const route = [...specials, ...landmarkScenes.filter((id) => !specials.includes(id)), ...mainEvents.filter((id) => !landmarkScenes.includes(id))];
+/** The dates: the map scenes whose map event is a date (docs/17 stage 4b). */
+const dateIds = getCityContent(CITY).travel.events.filter((event) => event.category === "date").map((event) => event.id);
 /** Whether a scene is a quiz: a map scene's (a landmark's, docs/17 stage 2c-2; the finale's, 2c-3a). */
 const isQuizScene = (sceneId: string) => mainEvents.includes(sceneId);
 
@@ -95,23 +99,21 @@ function playMilano(allCorrect: boolean): GameState {
   expect(s.doneSceneIds).toContain("galleria_fortune");
   // (The epilogue is an ordinary scene the route above played to its end: its `# on_done: clear` cleared the city.)
   expect(s.completedCityIds).toContain(CITY);
-  expect(s.playedDateIds).toHaveLength(0);
+  expect(s.doneSceneIds.filter((id) => dateIds.includes(id))).toEqual([]);
+  expect(s.counts?.dates).toBeUndefined();
   return s;
 }
 
 /** Milan's reassurance is offered at night (2026-11-13: her answer follows on a later day). */
 const atNight = (state: GameState): GameState => validateGameState({ ...state, travel: { ...state.travel, minute: 19 * 60 } });
+/**
+ * A date the map offers played to free time (the scenes after it, a 「交際開始」 included), every step saved and restored: its
+ * reaction tickets' reactions positive and their changes' rolls `amount`, its n-th choice the shown choice at `picks[n]`.
+ */
 function playDate(initial: GameState, id: string, amount = 9999, picks = [0, 0]): GameState {
   let n = 0;
-  let s = startDate(initial, id, () => (n++ % 4 === 0 ? 0 : amount));
-  expect(s.activeDate?.dateId).toBe(id);
-  for (let tick = 0; s.activeDate; tick++) {
-    expect(tick, `${id} stuck`).toBeLessThan(100);
-    const frame = s.activeDate.frame;
-    if (frame.choices.length) s = chooseDate(s, frame.choices[picks[s.activeDate.choiceCount] ?? 0].index, s.revision);
-    else if (frame.ended) s = finishDate(s, s.revision);
-    else s = advanceDate(s, s.revision);
-  }
+  const s = playDateScene(initial, id, picks, { nextRoll: () => (n++ % 4 === 0 ? 0 : amount), each: restore });
+  expect(s.doneSceneIds).toContain(id);
   return restore(s);
 }
 
@@ -133,11 +135,13 @@ describe("full Milan route", () => {
     expect(confessionResult(rejectedSeed)).toBe("rejected");
     expect(playDate(rejectedSeed, "milano_confession_01").confessionStatus).toBe("rejected");
 
-    const normal = dates.filter((date) => date.kind === "normal" && date.chapterId === "milano");
+    // The standard dates: the ones counted (`# on_done: count dates`) that are not played again (a recovery is).
+    const normal = dateIds.filter((id) => scenes.some((scene) => scene.id === id && scene.done.counts?.includes("dates") && scene.repeat !== "always"));
     expect(normal).toHaveLength(12);
-    for (const date of [...normal].reverse()) {
-      s = playDate(s, date.id);
+    for (const id of [...normal].reverse()) {
+      s = playDate(s, id);
     }
+    expect(s.counts?.dates).toBe(12);
     expect(confessionResult(s)).toBe("accepted");
     s = playDate(s, "milano_confession_01");
     expect(s.endingReached).toBe(true);

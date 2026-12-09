@@ -1,16 +1,12 @@
 /** In-memory fixtures used only by tests and the development-only Debug entry. */
-import {
-  cityContents, dateDestinations, dates,
-  landmarks, scenes, tourismClues,
-  type LandmarkDefinition,
-} from "../content";
+import { cityContents, landmarks, scenes, tourismClues, type LandmarkDefinition } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { findDebugTemplate, type DebugTemplate, type DebugTemplateContent } from "./fixture-template";
 
 /** The runtime catalogs, as findDebugTemplate reads them. */
 function runtimeContent(): DebugTemplateContent {
-  return { journeys, cityContents, landmarks, tourismClues, scenes, dates, dateDestinations };
+  return { journeys, cityContents, landmarks, tourismClues, scenes };
 }
 
 /** The city the fictional test cities copy (see fixture-template.ts); throws a message for the person. */
@@ -63,7 +59,7 @@ export function installTestCity(options: {
   if (addedCity) owner!.cities.push(addedCity);
   const sizes = {
     landmarks: landmarks.length,
-    dates: dates.length, destinations: dateDestinations.length, clues: tourismClues.length,
+    clues: tourismClues.length,
     scenes: scenes.length,
   };
   // The scene table is read-only for the game; only these fixtures add to it (and take their copies back).
@@ -114,21 +110,16 @@ export function installTestCity(options: {
   copyScene(template.finale.epilogue, id("epilogue"), new Map());
   copyScene(template.finale.scene, id("final_battle"), new Map(), { scene: id("epilogue") }, { sceneDone: id("battle") });
 
-  // Optional: a normal date at the city's place, open from the start (its conditions are not copied).
+  // Optional: a date (a scene the map starts; docs/17 stage 4b) at the city's place, open from the start (its conditions are not copied).
   const date = template.date && (() => {
-    const destination = { ...clone(template.date.destination), id: id("date_destination"), cityId };
-    dateDestinations.push(destination);
-    const { when: _when, until: _until, ...copied } = clone(template.date.date);
-    const entry = { ...copied, id: id("date"), chapterId: cityId, destinationId: destination.id,
-      storyId: template.date.date.storyId };
-    dates.push(entry);
-    return entry;
+    copyScene(template.date.scene, id("date"), new Map());
+    return { id: id("date") };
   })();
 
   // Travel: a hotel and one place hosting every event, both copies of the landmark scene's place.
   const hotel = { ...clone(template.normal.place), id: id("hotel"), cityId, landmarkIds: [], destinationIds: [] };
   const place = { ...clone(template.normal.place), id: id("place"), cityId,
-    landmarkIds: [normalLandmark.id, ...specials.map((item) => item.landmark.id)], destinationIds: date ? [date.destinationId] : [] };
+    landmarkIds: [normalLandmark.id, ...specials.map((item) => item.landmark.id)], destinationIds: [] };
   const routes = [[hotel.id, hotel.id, 0], [hotel.id, place.id, 5], [place.id, hotel.id, 5], [place.id, place.id, 0]].map(([fromPlaceId, toPlaceId, minutes]) => ({
     ...clone(template.walkRoute), fromPlaceId: String(fromPlaceId), toPlaceId: String(toPlaceId), minutes: Number(minutes), cost: 0,
   }));
@@ -153,7 +144,7 @@ export function installTestCity(options: {
     if (originalCity) cityContents[cityId] = originalCity;
     else delete cityContents[cityId];
     landmarks.splice(sizes.landmarks);
-    dates.splice(sizes.dates); dateDestinations.splice(sizes.destinations); tourismClues.splice(sizes.clues);
+    tourismClues.splice(sizes.clues);
     sceneTable.splice(sizes.scenes);
   };
 }

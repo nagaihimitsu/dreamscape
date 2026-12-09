@@ -14,8 +14,6 @@ try {
     const requirements = journeyRequirements(input, selectedCities);
     const narrativeTemplate = {
       main: Object.fromEntries(requirements.flatMap((city) => city.main.map((item) => [item.eventId, { descriptionJa: null }]))),
-      dates: Object.fromEntries(requirements.flatMap((city) => city.dates.map((item) => [item.eventId,
-        { titleJa: null, descriptionJa: null, memoryTitleJa: null, memoryDescriptionJa: null }]))),
       finales: Object.fromEntries(requirements.map((city) => [city.cityId, { titleJa: null, placeId: null, activityMinutes: null }])),
     };
     console.log(JSON.stringify({ requirements, narrativeTemplate }, null, 2));

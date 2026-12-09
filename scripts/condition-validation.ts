@@ -25,8 +25,11 @@ export type ConditionContent = {
   encounters: readonly { id: string; cityId?: string; storyId?: string; repeatable?: boolean;
     options?: readonly { id: string; deferCompletion?: boolean }[] }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
-  /** `kind` (normal when absent) tells the ordinary dates, whose conditions cannot read normalDateAvailable. */
-  dates: readonly { id: string; chapterId: string; kind?: string; when?: Condition; until?: Condition;
+  /**
+   * The scenes the map starts (their map event has their ID; docs/17 stage 2b, the dates among them: stage 4b) with their map
+   * condition (`when`: every `# when:` and none of the `# until:`), read on the map before the trip to them.
+   */
+  mapScenes?: readonly { id: string; cityId: string; when?: Condition;
     /** Its map event ends by 18:00 (endWindows): it starts in the day, whatever the trip (a `time: day` is kept). */
     endsByDayEnd?: boolean }[];
   /** The declared story state (progression/story.json, stage 3a): flags are read in any city; a person belongs to a city. */
@@ -52,23 +55,12 @@ export type ConditionContent = {
 export type ConditionOwner = { label: string; cityId: string; conditions: { field: string; condition: Condition }[] };
 
 const KIND_LABELS: Record<LeafReference["kind"], string> = {
-  city: "city", scene: "scene", date: "date", item: "item", mode: "transport mode",
+  city: "city", scene: "scene", item: "item", mode: "transport mode",
   flag: "flag (progression/story.json)", person: "person (progression/story.json)", condition: "named condition (progression/story.json)",
   clue: "clue (tourism/catalog.json)", tour: "tour or its offer (tours/)", outfit: "outfit (shop/catalog.json)",
   post: "SNS post (cities/<city>/posts.ink)", comment: "SNS comment (cities/<city>/posts.ink)",
   count: "count (no scene adds to it with # on_done: count)",
 };
-
-/** The dates' `when` and `until`, checked in each date's city (its chapterId). */
-export function dateConditionOwners(content: Pick<ConditionContent, "dates">): ConditionOwner[] {
-  return content.dates.map((date) => ({
-    label: `date ${date.id}`, cityId: date.chapterId,
-    conditions: [
-      ...(date.when ? [{ field: "when", condition: date.when }] : []),
-      ...(date.until ? [{ field: "until", condition: date.until }] : []),
-    ],
-  }));
-}
 
 /** The entry rules' `when`, checked in each encounter's city. Rules naming an unknown encounter are refused elsewhere. */
 export function entryRuleConditionOwners(content: Pick<ConditionContent, "encounters">,
@@ -87,7 +79,6 @@ export function referenceCity(content: ConditionContent, reference: LeafReferenc
   switch (reference.kind) {
     case "city": return content.cities.some((item) => item.id === reference.id) ? reference.id : undefined;
     case "scene": return content.encounters.find((item) => item.id === reference.id)?.cityId;
-    case "date": return content.dates.find((item) => item.id === reference.id)?.chapterId;
     case "item": return content.items.find((item) => item.id === reference.id)?.cityId;
     case "person": return content.people?.find((item) => item.id === reference.id)?.cityId;
     case "clue": {
@@ -109,7 +100,6 @@ function exists(content: ConditionContent, reference: LeafReference): boolean {
   switch (reference.kind) {
     case "city": return content.cities.some((item) => item.id === reference.id);
     case "scene": return content.encounters.some((item) => item.id === reference.id);
-    case "date": return content.dates.some((item) => item.id === reference.id);
     case "item": return content.items.some((item) => item.id === reference.id);
     case "mode": return true;
     case "flag": return !!content.flags?.includes(reference.id);
@@ -182,22 +172,6 @@ export function conditionErrors(content: ConditionContent, owners: readonly Cond
 }
 
 /**
- * Ordinary dates (kind normal) whose `when` or `until` reads normalDateAvailable, directly or through a named condition
- * (2026-11-15): whether an ordinary date can be started is read from those same conditions, so the game would read them
- * again without end. The part is for the other dates (a relationship repair), encounters and scenes.
- */
-export function selfReadingDateErrors(content: Pick<ConditionContent, "dates" | "namedConditions">): string[] {
-  const named = content.namedConditions ?? {};
-  const reads = (condition: Condition, seen: ReadonlySet<string>): boolean => conditionLeaves(condition).some((leaf) =>
-    "normalDateAvailable" in leaf || ("condition" in leaf && !seen.has(leaf.condition) && Object.hasOwn(named, leaf.condition) &&
-      reads(named[leaf.condition], new Set([...seen, leaf.condition]))));
-  return dateConditionOwners({ dates: content.dates.filter((date) => (date.kind ?? "normal") === "normal") }).flatMap((owner) =>
-    owner.conditions.filter(({ condition }) => reads(condition, new Set())).map(({ field }) =>
-      `An ordinary date cannot read normal_date_available (normalDateAvailable): ${owner.label} (${field}) would read itself ` +
-      "(an ordinary date can be started only when its own conditions hold); write the part on another kind of date, an encounter or a scene"));
-}
-
-/**
  * Named conditions (progression/story.json `conditions`) that reach themselves through `{ "condition": <name> }`: the game
  * would read them without end, so the build stops them. Each loop is reported once, from its first name in file order.
  */
@@ -223,16 +197,15 @@ export function namedConditionCycleErrors(content: Pick<ConditionContent, "named
   return errors;
 }
 
-/** Throw one error listing every problem of the owners' conditions (and of the ordinary dates that would read themselves). */
+/** Throw one error listing every problem of the owners' conditions (and of the named conditions that read themselves). */
 export function checkConditions(content: ConditionContent, owners: readonly ConditionOwner[]): void {
-  const errors = [...new Set([...conditionErrors(content, owners), ...selfReadingDateErrors(content),
-    ...namedConditionCycleErrors(content)])];
+  const errors = [...new Set([...conditionErrors(content, owners), ...namedConditionCycleErrors(content)])];
   if (errors.length) throw new Error(errors.join("\n"));
 }
 
 /** Warnings of conditions: probable mistakes that break nothing (content:build lists them). */
 export type ConditionWarning = {
-  kind: "never-offered" | "date-condition-trip" | "later-never-again" | "same-priority" | "repeat-without-until" | "unfindable-clue";
+  kind: "never-offered" | "map-condition-trip" | "later-never-again" | "same-priority" | "repeat-without-until" | "unfindable-clue";
   message: string;
 };
 
@@ -284,33 +257,13 @@ function calendarWarnings(content: ConditionContent, owners: readonly ConditionO
   });
 }
 
-/** Dates that wait for each other (required datePlayed in a cycle): none of them can open. */
-function cyclicDateWarnings(content: ConditionContent): ConditionWarning[] {
-  const needs = new Map(content.dates.map((date) => [date.id, date.when ? requiredLeaves(date.when)
-    .flatMap((leaf) => ("datePlayed" in leaf ? [leaf.datePlayed] : [])) : []]));
-  const inCycle = (start: string) => {
-    const seen = new Set<string>();
-    const stack = [...(needs.get(start) ?? [])];
-    while (stack.length) {
-      const id = stack.pop()!;
-      if (id === start) return true;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      stack.push(...(needs.get(id) ?? []));
-    }
-    return false;
-  };
-  return content.dates.filter((date) => inCycle(date.id)).map((date) => ({ kind: "never-offered",
-    message: `Date never offered: ${date.id} waits (datePlayed) for dates that wait for it in turn` }));
-}
-
 /**
- * Time, rides and money change on the way to a date: the map lists the date by the state before the trip, and the date
- * it sets out for starts on arrival without reading it again (its occasion decides it; game.ts startDate `decided`).
+ * Time, rides and money change on the way to a scene the map starts: the map lists it by the state before the trip, and the
+ * scene it sets out for starts on arrival without reading it again (its occasion decides it).
  * Checked 2026-11-23: a day-only date left for just before 18:00 started in the evening.
  */
 /**
- * Whether the trip to a date can turn the leaf true (`toTrue`) or false. The trip only moves the clock on
+ * Whether the trip to a map scene can turn the leaf true (`toTrue`) or false. The trip only moves the clock on
  * within the day (night, from 18:00, lasts until the night's sleep), adds rides and spends money.
  */
 function tripCanTurn(leaf: Leaf, toTrue: boolean, endsByDayEnd: boolean): boolean {
@@ -331,24 +284,22 @@ function tripTurnedLeaves(condition: Condition, fromTrue: boolean, endsByDayEnd:
 }
 
 /**
- * Dates whose condition the trip to them can break: the map reads `when` (true) and `until` (false) before
- * leaving, and the date starts on arrival without reading them again. A `when` that only gets truer on the
- * way (night, rides at least, money at most) or an `until` that only gets falser (day, money at least) is not warned,
- * nor the time of a date whose map event ends by 18:00 (its endWindows).
+ * Map scenes whose map condition the trip to them can break: the map reads it before leaving (its `# when:` true, its
+ * `# until:` false), and the scene starts on arrival without reading it again. A part that only gets truer on the way (night,
+ * rides at least, money at most; an `# until:`'s day, money at least) is not warned, nor the time of a scene whose map event ends
+ * by 18:00 (its endWindows).
  */
-function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
-  const endsByDayEnd = new Set(content.dates.filter((date) => date.endsByDayEnd).map((date) => `date ${date.id}`));
-  return dateConditionOwners(content).flatMap((owner) => owner.conditions.flatMap(({ field, condition }): ConditionWarning[] =>
-    tripTurnedLeaves(condition, field !== "until", endsByDayEnd.has(owner.label)).length
-      ? [{ kind: "date-condition-trip", message: `Date condition read before the trip only: ${owner.label} (${field}) reads time, rides or money, ` +
-        `which the trip to the date can turn (${field === "until" ? "night, rides, money at most" : "day, money at least"}); the map reads it before leaving and ` +
-        `the date starts on arrival without reading it again, so it may start when it no longer holds (limit the time with the event's ` +
-        `startWindows/endWindows or the place's opening windows)` }]
-      : []));
+function mapTripWarnings(content: ConditionContent): ConditionWarning[] {
+  return (content.mapScenes ?? []).flatMap((scene): ConditionWarning[] =>
+    scene.when && tripTurnedLeaves(scene.when, true, !!scene.endsByDayEnd).length
+      ? [{ kind: "map-condition-trip", message: `Map condition read before the trip only: the scene ${scene.id} reads time, rides or money in its ` +
+        "# when: or # until:, which the trip to it can turn; the map reads it before leaving and the scene starts on arrival without reading " +
+        "it again, so it may start when it no longer holds (limit the time with the event's startWindows/endWindows or the place's opening windows)" }]
+      : []);
 }
 
-/** Every warning of the dates', entry rules' and scenes' (`cond("…")`, `sceneOwners`) conditions. */
+/** Every warning of the entry rules', map scenes' and scenes' (`cond("…")`, `sceneOwners`) conditions. */
 export function conditionWarnings(content: ConditionContent, rules: readonly EntryRule[], sceneOwners: readonly ConditionOwner[] = []): ConditionWarning[] {
-  const owners = [...dateConditionOwners(content), ...entryRuleConditionOwners(content, rules), ...sceneOwners];
-  return [...laterCityWarnings(content, owners), ...calendarWarnings(content, owners), ...cyclicDateWarnings(content), ...dateTripWarnings(content)];
+  const owners = [...entryRuleConditionOwners(content, rules), ...sceneOwners];
+  return [...laterCityWarnings(content, owners), ...calendarWarnings(content, owners), ...mapTripWarnings(content)];
 }

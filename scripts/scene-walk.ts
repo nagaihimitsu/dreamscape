@@ -81,7 +81,7 @@ export type SceneWalkInput = {
    * scene's `# person:` with a figure) and the people's figures. With it, a line's `# leave:` that
    * names someone not on the stage there is warned (walkStage).
    */
-  stage?: { kind: SceneKind; enemyFigure?: string; people: StoryStateCatalog["people"] };
+  stage?: { enemyFigure?: string; people: StoryStateCatalog["people"] };
   /** The scene a mini-game use belongs to (its ID and kind, the story file), and where the walk reports each use it meets. */
   scene?: { id: string; kind: SceneKind; storyId: string };
   onMiniGame?: (use: MiniGameUse) => void;
@@ -163,14 +163,12 @@ function gatherStaging(staging: LineStaging, tags: StoryTags): void {
  */
 function walkStage(previous: Stage | undefined, line: { speaker: Speaker; personId?: string; staging: LineStaging },
   stage: NonNullable<SceneWalkInput["stage"]>, scene: StageScene, warn: (problem: string) => void): Stage {
-  const { kind } = stage;
   const { staging, speaker } = line;
-  const talk = kind === "scene";
   const cues = {
-    heroine: staging.heroineReaction || (talk && staging.emotion && speaker === "narrator"),
-    enemy: staging.enemyReaction || (talk && staging.emotion && speaker === "enemy"),
+    heroine: staging.heroineReaction || (staging.emotion && speaker === "narrator"),
+    enemy: staging.enemyReaction || (staging.emotion && speaker === "enemy"),
   };
-  if (staging.together) checkTogether(staging.together, stage.people, scene, kind);
+  if (staging.together) checkTogether(staging.together, stage.people, scene);
   const frame = { speaker, ...(line.personId ? { speakerPersonId: line.personId } : {}),
     ...(staging.phone ? { phone: { side: staging.phone } } : {}), ...(staging.letter ? { letter: { kind: staging.letter } } : {}),
     ...(staging.remembered ? { remembered: true as const } : {}), ...(staging.together ? { together: staging.together } : {}) };
@@ -184,20 +182,17 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
   return stageAfter(previous, stageLine({ ...frame, leave: staging.leave }, stage.people, cues), scene);
 }
 
-const KIND_JA: Record<SceneKind, string> = { scene: "場面", date: "デート" };
-
 /**
  * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (2026-11-15; the tag's form,
  * two or three different IDs of enemy or declared people, is parseStoryTags'): a person without a figure (characterId in
- * progression/story.json people), the enemy where the scene has no figure for `# speaker: enemy` (a date, a
- * scene without a `# person:` with a figure), or two names of the same figure (a person's other name). Japanese first.
+ * progression/story.json people), the enemy where the scene has no figure for `# speaker: enemy` (a scene without a
+ * `# person:` with a figure), or two names of the same figure (a person's other name). Japanese first.
  */
-function checkTogether(together: readonly string[], people: StoryStateCatalog["people"], scene: StageScene, kind: SceneKind): void {
+function checkTogether(together: readonly string[], people: StoryStateCatalog["people"], scene: StageScene): void {
   const figures = together.map((who) => {
     if (who === "enemy") {
       if (!scene.enemyFigure)
-        throw new Error(`# together: の enemy は、この${KIND_JA[kind]}の場面では向かいに立ちません（${kind === "date"
-          ? "デートの enemy には絵がありません" : "場面の頭の # person: に絵のある人がいません"}）。その人の人物ID を書いてください` +
+        throw new Error("# together: の enemy は、この場面では向かいに立ちません（場面の頭の # person: に絵のある人がいません）。その人の人物ID を書いてください" +
           `（# together: enemy: the scene's enemy has no figure here）。`);
       return scene.enemyFigure;
     }
@@ -231,7 +226,7 @@ export function walkScene(walked: SceneWalkInput): number {
   let routes = 0;
   const warned = new Set<string>();
   const warn = (message: string) => { if (!warned.has(message)) { warned.add(message); input.onWarning?.(message); } };
-  const stageScene = input.stage ? sceneStageOf(input.stage.kind, input.stage.enemyFigure) : undefined;
+  const stageScene = input.stage ? sceneStageOf(input.stage.enemyFigure) : undefined;
 
   // Each cond assignment, both reactions of a profiled choice, and each value of the name in Latin letters the story reads.
   const latinValues = latinNameValues(input.compiled);

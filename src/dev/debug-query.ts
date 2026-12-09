@@ -30,7 +30,7 @@ export type DebugSettings = {
   /** A tour (scene=tour; tour stage 2a): the event step to open (its morning played to there); without it, the tour booked. */
   step?: string;
   /**
-   * A date (scene=date): items Debug's state holds that the date starts without, for the branch of a player who never got
+   * A date (scene=date; a scene the map starts, docs/17 stage 4b): items Debug's state holds that the date starts without, for the branch of a player who never got
    * them (a story that asks `cond("item <id> held")`; Debug's 「ミニゲームの見本」 links a use there).
    */
   without?: string[];

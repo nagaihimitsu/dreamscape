@@ -15,13 +15,12 @@ function storyAmbience(play: AmbienceJourneyPlay, game: MusicGame): string | nul
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : null;
   if (game.activeScene) return written(game.activeScene.frame?.ambience, place);
-  if (game.activeDate) return written(game.activeDate.frame?.ambience, place);
   return null;
 }
 
 /**
  * The ambience of what GameApp shows: in a story scene (a scene: an arrival's or a tour leg's among them,
- * sightseeing and its observation, a date) the scene's `# ambience:` (`stop`: silence), else
+ * sightseeing and its observation, a date among them) the scene's `# ambience:` (`stop`: silence), else
  * its place's own track (`play.places` by the place the party is at), else none. None on the title screen, under an
  * opening movie, the end roll, a night's visual, the packing and a ride's visual, on the 「交際開始」 screen, the night
  * screen and free time. `play` null or undefined (no ambience): none. Lowered as the music is (musicDuck: a mini-game's, a `# quiet:` line; a voice's own lowering is the player's).

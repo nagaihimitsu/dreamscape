@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
-import { dates, getCityContent } from "../content";
-import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
+import { getCityContent } from "../content";
+import type { GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
 import { canReturnByDayEnd, DAY_END, getGameWeekday, moveToPlace, planOvernight, planTravelEvent } from "./travel";
 import { compareRouteCost, findTravelHomeRoutes, type HomeRoute } from "./travel-routes";
@@ -53,7 +53,6 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
 function normalAvailability(state: GameState, eventId: string) {
   // A scene (docs/17 stage 2b): its own rules (no other scene running, its # then: and # on_done: payable).
   if (sceneWithoutMoment(eventId)) return momentSceneAvailability(state, eventId);
-  if (dates.some((date) => date.id === eventId)) return getDateAvailability(state, eventId);
   return { available: false, reason: t("行き先が見つかりません。") };
 }
 
@@ -63,30 +62,21 @@ export function isTravelEventUnlocked(state: GameState, eventId: string): boolea
   if (!event || event.contentStatus === "pending_content") return false;
   // A scene (docs/17 stage 2b): its # when: and # until:.
   const scene = sceneWithoutMoment(eventId);
-  if (scene) return meets(state, scene.when);
-  return dates.some((date) => date.id === eventId) && isDateUnlockedForTravel(state, eventId);
+  return !!scene && meets(state, scene.when);
 }
 
-/** Whether a main map event is not played yet: a scene the map starts until it is done (a main date: always). */
+/** Whether a main map event is not played yet: a scene the map starts until it is done. */
 export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.category !== "main") return false;
   // A scene (docs/17 stage 2b) is done once it was played to its end without 「また今度」.
-  if (sceneWithoutMoment(eventId)) return !state.doneSceneIds.includes(eventId);
-  return true;
+  return !!sceneWithoutMoment(eventId) && !state.doneSceneIds.includes(eventId);
 }
 
-/** Played dates and completed main events are not offered for replay, but a date its writer made repeatable
- * (`repeatable`: a recovery conversation; a confession only by the writer's choice, as the journeys' are played once). */
+/** A map event's scene (docs/17 stage 2b) is not offered again once done, unless it repeats (`# repeat: always`). */
 export function isCompletedTravelEvent(state: GameState, eventId: string): boolean {
-  const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
-  if (!event) return false;
-  // A scene (docs/17 stage 2b): done, unless it repeats (# repeat: always).
   const scene = sceneWithoutMoment(eventId);
-  if (scene) return scene.repeat !== "always" && state.doneSceneIds.includes(eventId);
-  if (event.category === "main") return !isUnclearedMainTravelEvent(state, eventId);
-  const date = dates.find((item) => item.id === eventId);
-  return !!date && (date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(eventId);
+  return !!scene && scene.repeat !== "always" && state.doneSceneIds.includes(eventId);
 }
 /**
  * The scenes the current city's map starts that free time's row shows as a locked card with their writer's hint while Debug
@@ -103,10 +93,7 @@ export function hintedLockedScenes(state: GameState): { sceneId: string; hintJa:
 
 /** Visibility is shared by destination selection, map markers and wait shortcuts. */
 export function isTravelEventVisible(state: GameState, event: TravelEvent): boolean {
-  if (isCompletedTravelEvent(state, event.id) || !isTravelEventUnlocked(state, event.id)) return false;
-  const date = dates.find((item) => item.id === event.id);
-  if (!date) return true;
-  return date.kind === "normal" ? !state.playedDateIds.includes(date.id) || isEventVisible(state, date.id) : isEventVisible(state, date.id);
+  return !isCompletedTravelEvent(state, event.id) && isTravelEventUnlocked(state, event.id);
 }
 
 /** Preview and commit use the same return candidates and late-return policy. */
@@ -149,7 +136,7 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
   const returns = getTravelHomeRoutes(state, event.placeId)
     .sort(compareRouteCost);
   // The main parts' payments (their # on_done: money -X; stage 3a) are checked now and kept back during the trip.
-  const payments = mainPartPayments(state, eventId);
+  const payments = mainPartPayments(eventId);
   const current = snapshot(state);
   const planWith = (returnRoute: HomeRoute, travelBudget = current.travelBudget) =>
     planTravelEvent({ ...current, travelBudget }, event, outbound, returnRoute, place);
@@ -209,7 +196,7 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   const reserved = { ...moved, travel: { ...moved.travel,
     activeEvent: { eventId, placeId: event.placeId, endMinute: availability.plan.endMinute } } };
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
-  // the main part, the scene or the date).
+  // the main part, or the scene).
   const opened = openEventOccasion(reserved, eventId, nextRoll, prefix);
   return opened === reserved ? state : opened;
 }
@@ -228,9 +215,7 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   if (previous.occasion || next.occasion) return next;
   const active = previous.travel.activeEvent;
   if (!active || next.travel.activeEvent?.eventId !== active.eventId) return next;
-  const isDate = dates.some((entry) => entry.id === active.eventId);
-  const finished = isDate ? !next.activeDate : !next.activeScene;
-  if (!finished) return next;
+  if (next.activeScene) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }
 

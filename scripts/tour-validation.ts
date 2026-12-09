@@ -51,7 +51,7 @@ export type TourCheckContent = {
   /** Journeys published (`status: "available"`; the sample journey aside): their tours keep no placeholder. */
   publishedJourneyIds: ReadonlySet<string>;
   /** The scene list (generated/scenes.json): the map scenes an event step opens, and the `# then:` warnings. */
-  scenes: readonly Pick<SceneEntry, "id" | "kind" | "cityId" | "at" | "priority" | "then" | "options" | "main">[];
+  scenes: readonly Pick<SceneEntry, "id" | "kind" | "cityId" | "at" | "priority" | "then" | "options">[];
 };
 
 /** A tour's steps with their times from 09:00 at the hotel (the schedule continueTour follows; src/domain/tour.ts). */

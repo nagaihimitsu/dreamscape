@@ -21,7 +21,7 @@ function scenesOf(...knots: [name: string, head: string, body?: string][]): Scen
   const source = top + knots.map(([name, head, body = "x\n-> END\n"]) => `\n=== ${name} ===\n${head}${body}`).join("");
   const file = readPlaceFile("places/smp_x_tour_fort", source);
   const compiled = compileInk(file.source, "places/smp_x_tour_fort.ink", { [MODULES_FILE]: MODULES_INK });
-  return placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", tourStep }).map((item) => item.entry);
+  return placeScenes({ file, compiled, landmarkCity: () => "x", tourStep }).map((item) => item.entry);
 }
 const talk = (step: string, priority: string) => `# scene\n${at(step)}# priority: ${priority}\n`;
 
@@ -44,7 +44,7 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
     ["an unknown tour", [["smp_x_a", "# scene\n# at: tour smp_x_tour_nowhere out\n# priority: -1\n"]], "Unknown tour or tour step in # at: tour smp_x_tour_nowhere step out"],
     ["an unknown step", [["smp_x_a", talk("lunch", "-1")]], "Unknown tour or tour step in # at: tour smp_x_tour_fort step lunch"],
     ["the old narration", [["smp_x_a", `# scene: tour_leg\n${at("out")}`]], "# scene: tour_leg is now a bare # scene with a negative # priority:"],
-    ["the old in-car priority", [["smp_x_a", talk("out", "after leg")]], "# priority: takes a whole number or after <part>"],
+    ["the old in-car priority", [["smp_x_a", talk("out", "after leg")]], "# priority: takes a whole number (smp_x_a): after leg"],
   ];
   it.each(refusals)("refuses %s", (_what, knots, message) => {
     expect(() => scenesOf(...knots)).toThrow(message);

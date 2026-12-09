@@ -1,47 +1,13 @@
-import { dates, getTour, scenes } from "../content";
-import type { SceneEntry, SceneMain } from "../content/scene-schemas";
+import { getTour, scenes } from "../content";
+import type { SceneEntry } from "../content/scene-schemas";
 import type { GameState } from "./game-state-schema";
 import { keptByThen } from "./occasion-hooks";
 
 /**
- * What a main part pays when it is first finished (its `# on_done: money -X`; the unified event
- * design, stage 3a): checked on departing from the map and kept back while its occasion runs, so
- * the occasion's other scenes spend only what is left (A9), and paid when the part is done. The
- * moment record (state.occasion, stage 3b) says which parts are still to come. Pure.
+ * What a scene the map starts pays when it is done (its `# on_done: money -X`; the unified event
+ * design, stage 3a; docs/17 stage 2b): checked on departing from the map and kept back while its occasion runs, so
+ * the occasion's other scenes spend only what is left (A9), and paid when the scene is done. Pure.
  */
-
-const sameMain = (left: SceneMain, right: SceneMain) => JSON.stringify(left) === JSON.stringify(right);
-/**
- * A date written with tags in a place file (stage 3a, decision 4): its choices' effects come from the scene table,
- * found by the date's address (a Debug test city's copy of a date shares its story).
- */
-export const taggedDateScene = (dateId: string): SceneEntry | undefined => {
-  const address = dates.find((item) => item.id === dateId)?.storyId;
-  return scenes.find((scene) => scene.kind === "date" && scene.story.knot !== undefined &&
-    scene.story.knot === address);
-};
-
-/**
- * The tagged scene a story address starts (its knot's name, docs/16 stage 4c-3), when there is one: a Debug test city's
- * copy of a main part shares the address of a place file's knot.
- */
-export const sceneOfAddress = (address: string | undefined): SceneEntry | undefined => address === undefined ? undefined :
-  scenes.find((scene) => scene.story.knot === address);
-
-/** The scene entry of a main part (a place file's knot), when it has tags. */
-export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
-
-/** A main part of a map event, with the scene whose `# on_done:` it pays. */
-type PendingPart = { part: "date"; scene: SceneEntry | undefined };
-
-/**
- * The main parts a map event opens that are not finished yet: a date not played yet (a scene the map starts keeps its own payment
- * back: occasionPayments; docs/17 stage 3c-2).
- */
-function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
-  const date = dates.find((item) => item.id === eventId);
-  return date && !state.playedDateIds.includes(date.id) ? [{ part: "date", scene: mainScene({ date: date.id }) }] : [];
-}
 
 /** A payment of money. */
 export type Payment = { money: number };
@@ -54,14 +20,9 @@ const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefin
   return scene?.kind === "scene" && !scene.at.length ? scene : undefined;
 };
 
-/**
- * The money a map event's main parts will pay when first finished (each part's `# on_done:` that spends); a scene's (docs/17 stage
- * 2b) each time it is done.
- */
-export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
-  const scene = sceneWithoutMoment(eventId);
-  if (scene) return spendOf(scene);
-  return { money: pendingMainParts(state, eventId).reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
+/** The money a map event's scene (docs/17 stage 2b) will pay each time it is done (its `# on_done:` that spends). */
+export function mainPartPayments(eventId: string): Payment {
+  return spendOf(sceneWithoutMoment(eventId));
 }
 /**
  * What a booked or running tour keeps back (tour stage 2a): the payments of its event steps still to come (a running tour's own
@@ -73,7 +34,7 @@ export function tourKeepBack(state: Readonly<GameState>): Payment {
   if (!record || !tour) return NONE;
   return tour.steps.slice(record.status === "running" ? record.step + 1 : 0).reduce((sum, step) => {
     if (step.kind !== "event") return sum;
-    return { money: sum.money + mainPartPayments(state, step.eventId).money };
+    return { money: sum.money + mainPartPayments(step.eventId).money };
   }, NONE);
 }
 
@@ -87,21 +48,7 @@ export function reservedPayments(state: Readonly<GameState>): Payment {
 function occasionPayments(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
   // A scene's occasion (docs/17 stage 2b) keeps its scene's payment back until it starts; then the scene keeps it back itself.
-  if (occasion?.kind === "scene") return occasion.ran.includes("scene") ? NONE : spendOf(sceneWithoutMoment(occasion.sceneId));
-  if (!occasion?.eventId) return NONE;
-  return { money: pendingMainParts(state, occasion.eventId).filter((item) => occasion.parts.includes(item.part))
-    .reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
-}
-
-/**
- * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a date).
- */
-export function runningMainPayment(state: Readonly<GameState>): Payment {
-  const occasion = state.occasion;
-  const part = occasion?.at?.startsWith("main:") ? occasion.at.slice("main:".length) : undefined;
-  if (!occasion || !part) return NONE;
-  return spendOf(occasion.eventId ? pendingMainParts(state, occasion.eventId).find((item) => item.part === part)?.scene : undefined);
+  return occasion?.kind === "scene" && !occasion.ran.includes("scene") ? spendOf(sceneWithoutMoment(occasion.sceneId)) : NONE;
 }
 
 /**
@@ -113,11 +60,11 @@ const observerKeepBack = (state: Readonly<GameState>): number =>
 
 /**
  * The money that can be spent now: the budget less the fare home and the main parts' payments kept back (A9). Once a `# then:`
- * is decided, less what the main part running now still pays (the occasion's other parts will not run) and the larger of
- * today's fare home (kept until the then: runs) and what the then: keeps back. Less what a scene waiting at its observation pays.
+ * is decided, less the larger of today's fare home (kept until the then: runs) and what the then: keeps back (the occasion's other
+ * parts will not run). Less what a scene waiting at its observation pays.
  */
 export function usableMoney(state: Readonly<GameState>): number {
   const keep = keptByThen(state);
-  return (keep ? state.travelBudget - runningMainPayment(state).money - Math.max(state.travel.returnReserve, keep.money) - tourKeepBack(state).money
+  return (keep ? state.travelBudget - Math.max(state.travel.returnReserve, keep.money) - tourKeepBack(state).money
     : state.travelBudget - state.travel.returnReserve - reservedPayments(state).money) - observerKeepBack(state);
 }

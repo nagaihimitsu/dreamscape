@@ -12,12 +12,11 @@
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { dates, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
+import { getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
 import { canDepart, departToNextCity } from "../domain/city-travel";
-import { confessionThresholds } from "../domain/difficulty";
 import {
   activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene, observedLandmarkOfScene,
   getSceneOptionAvailability, insertedScenes, nextObservationScene, proceedFromObservation, sceneLandmarkId, startObservationScene,
@@ -27,7 +26,7 @@ import { sceneById, sceneOption, sceneWithoutMoment } from "../domain/scene-effe
 import { answerSceneQuiz, selectSceneClue, submitSceneEvidence } from "../domain/scene-quiz";
 import { frameCall } from "../story/runtime";
 import { isSceneOpen } from "../domain/game-state-schema";
-import { completedDateCount, createGame, startDate, validateGameState, type GameState } from "../domain/game";
+import { completedDateCount, createGame, validateGameState, type GameState } from "../domain/game";
 import { clueRecordAllowed, openObservationLandmark } from "../domain/tourism";
 import {
   beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, getTravelSleepOptions, isCompletedTravelEvent, isTravelEventUnlocked, sleepAtHotel,
@@ -64,7 +63,7 @@ export interface CityPlayOptions extends PlayOptions {
 /** Names of the player and the heroine for a new game. */
 export type Names = readonly [player: string, heroine: string];
 
-/** Date and encounter reactions use these saved tickets: 0 favours a positive and 9999 a negative reaction. */
+/** Scene reactions use these saved tickets: 0 favours a positive and 9999 a negative reaction. */
 export const rollTickets = { positive: 0, negative: 9999 } as const;
 
 const MAX_STEPS = 400;
@@ -990,14 +989,11 @@ export function startFinaleInsertScene(state: GameState, sceneId: string, ticket
 
 /**
  * Debug's records for a condition a scene needs (its `when:`, or a `cond("…")` its story reads), set directly as Debug sets
- * the relationship: a date played, a flag, a scene seen or completed, the night (the clock moved on to 18:00), the day (the clock set
- * to the morning's 9:00, when it is not day). Any other leaf, and a `not`, is left as it is (the caller names what stays
- * unmet). `any` and `atLeast` take their children in order.
+ * the relationship: a flag, a scene seen or completed, a count reached, the romance stage reached, a confession deferred or
+ * rejected before (withConfessionPlayed), the night (the clock moved on to 18:00), the day (the clock set to the morning's 9:00,
+ * when it is not day). Any other leaf (a relationship value, `confession_ready`), and a `not`, is left as it is (the caller
+ * names what stays unmet). `any` and `atLeast` take their children in order.
  */
-/** The time-of-day parts of a condition that must all hold (`time day|night`, alone or inside `all`). */
-const timeParts = (condition: Condition): Condition[] =>
-  "all" in condition ? condition.all.flatMap(timeParts) : "time" in condition ? [condition] : [];
-
 function withCondition(state: GameState, condition: Condition): GameState {
   if ("all" in condition) return condition.all.reduce(withCondition, state);
   if ("any" in condition) {
@@ -1017,7 +1013,13 @@ function withCondition(state: GameState, condition: Condition): GameState {
   }
   if ("not" in condition || meets(state, condition)) return state;
   const add = (list: readonly string[], id: string) => (list.includes(id) ? [...list] : [...list, id]);
-  if ("datePlayed" in condition) return { ...state, playedDateIds: add(state.playedDateIds, condition.datePlayed) };
+  if ("count" in condition && condition.count.atLeast !== undefined) {
+    const counts = state.counts ?? {};
+    return { ...state, counts: { ...counts, [condition.count.name]: Math.max(counts[condition.count.name] ?? 0, condition.count.atLeast) } };
+  }
+  if ("romanceStage" in condition && condition.romanceStage.atLeast !== undefined)
+    return { ...state, romanceStage: Math.max(state.romanceStage, condition.romanceStage.atLeast) as GameState["romanceStage"] };
+  if ("deferred" in condition || "rejected" in condition) return withConfessionPlayed(state, "deferred" in condition ? "deferred" : "rejected");
   if ("flag" in condition) return { ...state, storyProgress: { ...state.storyProgress, flags: add(state.storyProgress.flags, condition.flag) } };
   if ("sceneSeen" in condition) return { ...state, seenSceneIds: add(state.seenSceneIds, condition.sceneSeen) };
   if ("sceneDone" in condition) return { ...state, seenSceneIds: add(state.seenSceneIds, condition.sceneDone),
@@ -1029,51 +1031,24 @@ function withCondition(state: GameState, condition: Condition): GameState {
   return state;
 }
 
-/**
- * Debug's records for a date that follows a deferral (needsDeferred: her answer, a reassurance), set directly as Debug sets
- * the relationship: the city's confession played and deferred, at the stage it needs, after the ordinary dates a confession counts (the
- * city's first ones recorded as played, as many as are missing), so Debug's relationship values alone decide her answer
- * (deferralAnswer). Then the parts of the date's own `when` Debug can set (withCondition: the reassurance played, the day).
- */
-function withDeferral(state: GameState, date: DateDefinition): GameState {
-  if (state.endingReached) throw new Error("交際エンディングの後は、保留の後の場面を開けません。");
-  const own = dates.filter((item) => item.chapterId === state.currentCityId);
-  const confession = own.find((item) => item.kind === "confession");
-  if (!confession) throw new Error("この都市には告白のデートがないため、保留の後の場面を開けません。");
-  const ordinary = missingCountedDates(state);
-  const deferred: GameState = state.confessionStatus === "deferred" ? state : {
-    ...state, confessionStatus: "deferred", lastRejectedDateCount: null, recoveryAfterRejection: false,
-    romanceStage: Math.max(state.romanceStage, confession.minRomanceStage) as GameState["romanceStage"],
-    playedDateIds: [...new Set([...state.playedDateIds, ...ordinary, confession.id])],
-  };
-  return date.when ? withCondition(deferred, date.when) : deferred;
+/** The city's confession scenes (`# confession`): those a scene that follows one (her answer, a reassurance) looks back on. */
+function confessionScenes(cityId: string) {
+  return scenes.filter((scene) => scene.confession === "confess" && sceneRunsIn(scene, cityId));
 }
 
 /**
- * The current city's first ordinary dates not played yet, as many as a confession still counts (minCompletedDates at the
- * save's level, difficulty.ts confessionThresholds, less the completed ones); `keep` leaves a date out (one its story asks about).
+ * The records of a confession the city played before (Debug's records for a scene that follows one: `deferred`, `rejected`): its
+ * scene done, with the parts of its own `when` Debug can set (the stage, the dates counted), so Debug's relationship values alone
+ * decide her answer (deferralAnswer).
  */
-function missingCountedDates(state: GameState, keep: (dateId: string) => boolean = () => true): string[] {
-  const missing = Math.max(0, confessionThresholds(state).minCompletedDates - completedDateCount(state));
-  return dates.filter((item) => item.chapterId === state.currentCityId && item.kind === "normal" && !state.playedDateIds.includes(item.id) && keep(item.id))
-    .slice(0, missing).map((item) => item.id);
-}
-
-/**
- * Debug's records for a confession date (2026-11-16: to see each of her answers without playing the city's dates first), set
- * directly as Debug sets the relationship: the stage it needs (its minRomanceStage, when the state's is lower) and the ordinary dates a
- * confession counts (missingCountedDates, the dates its story asks about with `cond("date …")` left out), so that Debug's
- * relationship values alone decide her answer (confessionResult: accepted, deferred or rejected, never by chance). Then the parts
- * of the date's own `when` Debug can set (withCondition: the night).
- */
-function withConfession(state: GameState, date: DateDefinition): GameState {
-  if (state.endingReached) throw new Error("交際エンディングの後は、告白のデートを開けません。");
-  const read = scenes.find((scene) => scene.main && "date" in scene.main && scene.main.date === date.id)?.conds ?? [];
-  const asked = (dateId: string) => read.some((text) => new RegExp(`(?:^|\\s)date ${dateId}(?:\\s|$)`, "u").test(text));
-  const ordinary = missingCountedDates(state, (dateId) => !asked(dateId));
-  const ready: GameState = { ...state, romanceStage: Math.max(state.romanceStage, date.minRomanceStage) as GameState["romanceStage"],
-    playedDateIds: [...new Set([...state.playedDateIds, ...ordinary])] };
-  return date.when ? withCondition(ready, date.when) : ready;
+function withConfessionPlayed(state: GameState, status: "deferred" | "rejected"): GameState {
+  if (state.endingReached) throw new Error("交際エンディングの後は、告白の後の場面を開けません。");
+  const confession = confessionScenes(state.currentCityId)[0];
+  if (!confession) throw new Error("この都市には告白の場面（# confession）がないため、告白の後の場面を開けません。");
+  const ready = confession.when ? withCondition(state, confession.when) : state;
+  const add = (list: readonly string[]) => (list.includes(confession.id) ? [...list] : [...list, confession.id]);
+  return { ...ready, confessionStatus: status, lastRejectedDateCount: status === "rejected" ? completedDateCount(ready) : null,
+    seenSceneIds: add(ready.seenSceneIds), doneSceneIds: add(ready.doneSceneIds) };
 }
 
 /**
@@ -1107,25 +1082,21 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 }
 
 /**
- * Start a date at its place with a saved reaction ticket. A date that follows a deferral (her
- * answer) starts after Debug's records of one (withDeferral), a confession after Debug's records of what it needs
- * (withConfession): Debug's relationship values decide her answer.
+ * Open a date (a scene the map starts; docs/17 stage 4b) at its place as its map event opens it, with a saved reaction ticket,
+ * after Debug's records of what its `when` needs (withCondition: the dates counted, the stage, a confession deferred or
+ * rejected before, the day or night…; never a relationship value or `confession_ready`): Debug's relationship values decide a
+ * confession's answer and her answer to a deferral, never by chance.
  */
-export function startDateScene(state: GameState, dateId: string, ticket: number): GameState {
-  const definition = dates.find((item) => item.id === dateId);
-  const ready = definition?.needsDeferred ? withDeferral(state, definition)
-    : definition?.kind === "confession" ? withConfession(state, definition)
-    // An ordinary date whose when asks for a time of day (Luxor's dawn balloon, set off the night before): the clock there.
-    : definition?.when ? timeParts(definition.when).reduce(withCondition, state) : state;
-  const placed = atPlace(ready, scenePlaceId(state.currentCityId, dateId));
-  const next = startDate(placed, dateId, () => ticket);
-  if (!next.activeDate) {
-    // Debug names the unmet parts of the date's when, and an until that has been reached.
-    const date = dates.find((item) => item.id === dateId);
-    const parts = [...(date?.when ? [date.when] : []), ...(date?.until ? [{ not: date.until }] : [])];
-    const unmet = parts.length ? unmetConditionLabels(placed, { all: parts }) : [];
-    throw new Error(`この進行状態ではデートを始められません。解放条件を確認してください。${unmet.length ? `デートの条件を満たしていません：${unmet.join("、")}` : ""}`);
-  }
+export function startDateScene(state: GameState, sceneId: string, ticket: number): GameState {
+  const scene = sceneWithoutMoment(sceneId);
+  if (!scene || !getCityContent(state.currentCityId).travel.events.some((event) => event.id === sceneId))
+    throw new Error(`${sceneId} は${getCityContent(state.currentCityId).city.nameJa}の地図から行く場面ではありません。`);
+  const ready = scene.when ? withCondition(state, scene.when) : state;
+  const placed = validateGameState(atPlace(ready, scenePlaceId(state.currentCityId, sceneId)));
+  const unmet = scene.when ? unmetConditionLabels(placed, scene.when) : [];
+  if (unmet.length) throw new Error(`この進行状態ではデートを始められません。デートの条件を満たしていません：${unmet.join("、")}`);
+  const next = openMapEventScene(placed, sceneId, ticket);
+  if (next === placed) throw new Error(`デート ${sceneId} を始められませんでした（ほかの場面が開いています）。`);
   return validateGameState(next);
 }
 

@@ -34,7 +34,7 @@ import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { cityContents, dates, getCityContent, getTour, scenes, tours } from "../../src/content";
+import { cityContents, getCityContent, getTour, scenes, tours } from "../../src/content";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
 import { canStillClearCity, moneyShortNow, type ProgressionSnapshot } from "../../scripts/progression-check";
@@ -158,11 +158,15 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 const progressionContent = runtimeProgressionContent();
 /** The map scenes (docs/17 stage 3c-1): the stories done are counted among them, the quizzes among those with a quiz. */
 const mapSceneIds = new Set(progressionContent.mapScenes.map((scene) => scene.id));
+/** The dates: the map scenes whose map event is a date (docs/17 stage 4b). */
+const dateSceneIds = new Set(Object.values(cityContents).flatMap(({ travel }) => travel.events)
+  .filter((event) => event.category === "date" && mapSceneIds.has(event.id)).map((event) => event.id));
+const isDate = (id: string) => dateSceneIds.has(id);
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   exact: true, counts: state.counts ?? {}, cities: new Set(state.completedCityIds),
   encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
-  dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
+  items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),
 });
@@ -198,7 +202,7 @@ function record(start: Start, previous: GameState, state: GameState) {
   // A quiz is a map scene's (a landmark's, docs/17 stage 2c-2; a finale's, 2c-3a).
   const sceneId = state.activeScene?.sceneId;
   if (sceneId && mapSceneIds.has(sceneId) && scenes.some((scene) => scene.id === sceneId && scene.quiz)) seen.quizzes.add(sceneId);
-  if (state.activeDate) seen.dates.add(state.activeDate.dateId);
+  if (sceneId && isDate(sceneId)) seen.dates.add(sceneId);
   if (state.activeScene) seen.encounters.add(state.activeScene.sceneId);
   // A rental (rent action) of this step, by city: mode IDs are journey-local.
   added(previous.travel.rentedModeIds, state.travel.rentedModeIds).forEach((id) => seen.rentals.add(`${state.currentCityId}/${id}`));
@@ -329,7 +333,7 @@ function summary(): string {
     const seen = reachedFor(journey.id);
     const cityIds = journey.cities.map((city) => city.id);
     const events = cityIds.flatMap((cityId) => getCityContent(cityId).travel.events);
-    const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
+    const dateIds = events.filter((event) => isDate(event.id)).map((event) => event.id);
     // The map scenes of its cities (docs/17 stage 3c-1), and the quizzes among them (a landmark's or a finale's scene).
     const ownMapScenes = progressionContent.mapScenes.filter((scene) => cityIds.includes(scene.cityId)).map((scene) => scene.id);
     const quizIds = ownMapScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.quiz));

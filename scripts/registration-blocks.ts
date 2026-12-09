@@ -13,8 +13,7 @@
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
 // (`nameJa` → `name`, `clueIds` → `clues`), unless the field names itself (a clue's `observation:`, its `landmarkId`). What the
-// place tells is not written: the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the story of a date:
-// the knot right below the block (only blank lines, comments and other blocks between) with the matching `# scene:`. An
+// place tells is not written: the city of a block in a city's folder (`cityId`). An
 // observation (docs/17 stage 3c-2; the catalog's `landmarks`) is opened by the scenes that name it (`# observe:`): its block
 // names no scene.
 
@@ -51,8 +50,6 @@ export type RegistrationKind = {
   readonly idKey?: string;
   /** The key a block in a city's folder gets the city in. */
   readonly cityKey?: string;
-  /** The key the knot right below the block is, when that knot is this `# scene:`. */
-  readonly scene?: { readonly key: string; readonly kind: string };
   /** The fields a block may write, in the entry's key order. */
   readonly fields: readonly FieldSpec[];
   /** The entry's other keys (written in the data file), in key order: an entry is put together in this order. */
@@ -80,14 +77,6 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     dataKeys: ["sns"],
   },
   { name: "flag", catalog: "progression/story.json", list: "flags", fields: [t("noteJa")], dataKeys: [] },
-  {
-    name: "date", catalog: "romance/date_catalog.json", list: "dates", cityKey: "chapterId", scene: { key: "storyId", kind: "date" },
-    fields: [t("kind"), t("chapterId"), t("titleJa"), t("descriptionJa"), t("clearTitleJa"), t("clearDescriptionJa"), f("minRomanceStage", "number"),
-      t("storyId"), f("when", "when"), f("until", "until"), t("hintJa"), t("destinationId"), f("rewardOnlyOnce", "boolean"), t("backgroundId"),
-      f("minAffection", "number"), f("repeatable", "boolean"), f("recovery", "boolean"), f("needsDeferred", "boolean"),
-      f("choiceCount", "number"), f("effectCount", "number"), f("allowAfterEnding", "boolean")],
-    dataKeys: ["validationContexts"],
-  },
   {
     name: "destination", catalog: "romance/date_destinations.json", list: "destinations", cityKey: "cityId",
     fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("backgroundId")],
@@ -135,6 +124,9 @@ const GONE_KINDS: Readonly<Record<string, string>> = {
     "（どの場面も開かない観察の欄は、手がかりをまとめるだけです）。手がかりの欄の landmark: は observation: と書きます",
   episode: "話の欄（::: episode）はなくなりました（docs/17 段階3c-1）。題は場面の頭の札 # title: に、地図に出る条件は場面の # when: に書きます。" +
     "地図の出来事のIDは場面のIDです（条件は done <場面>）。都市の話の数は、数える場面の頭に # on_done: count <名前> を書き、条件 count <名前> >= N で読みます",
+  date: "デートの欄（::: date）はなくなりました（docs/17 段階4b）。デートは場面（# scene）です。題は # title:、地図に出る条件は # when:・# until:" +
+    "（関係の段階は stage >= 2、返事待ちは deferred、交際の後に出ないものは not couple）、繰り返しは # repeat: always、告白は # confession" +
+    "（彼女の返事は # confession: answer）、デートの回数は # on_done: count dates で書きます。条件は done <場面> です",
 };
 
 /** Why a block of this kind can no longer be written (a kind that is gone), or undefined. */
@@ -151,14 +143,12 @@ export function blockFieldName(key: string): string {
 /** The name a field is written under in a block: its own (`name`), else the one its key gives (blockFieldName). */
 export const specFieldName = (spec: Pick<FieldSpec, "key" | "name">): string => spec.name ?? blockFieldName(spec.key);
 
-/** A block as read: its kind, ID, lines and where it is (the knot right below it, with its `# scene:`). */
+/** A block as read: its kind, ID, lines and where it is. */
 export type RegistrationBlock = {
   kind: string;
   id: string;
   line: number;
   fields: { key: string; value: string; line: number }[];
-  /** The knot right below the block (only blank lines, comments and other blocks between), and its `# scene:`. */
-  below?: { knot: string; scene?: string };
 };
 
 const conditionOf = (value: string, where: string): Condition => {
@@ -235,8 +225,6 @@ export function blockEntry(block: RegistrationBlock, file: string, place: { city
     }
   }
   if (kind.cityKey && place.cityId && entry[kind.cityKey] === undefined) entry[kind.cityKey] = place.cityId;
-  if (kind.scene && entry[kind.scene.key] === undefined && block.below?.scene === kind.scene.kind)
-    entry[kind.scene.key] = block.below.knot;
   return entry;
 }
 
@@ -285,17 +273,17 @@ function fieldLines(spec: FieldSpec, value: unknown): string[] | undefined {
 /**
  * An entry written as a block: its lines (the opening `::: <kind> <id>` and the closing `:::` included) and the rest of
  * the entry, for the data file (the fields a block does not have, and the values it cannot write). What `place` tells is
- * left out: the city of its folder, and the scene of the knot right below the block (`scene`, its knot's name).
+ * left out: the city of its folder.
  */
 export function registrationBlock(kind: RegistrationKind, id: string, entry: Record<string, unknown>,
-  place: { cityId?: string; scene?: string } = {}): { lines: string[]; rest: Record<string, unknown> } {
+  place: { cityId?: string } = {}): { lines: string[]; rest: Record<string, unknown> } {
   const idKey = kind.idKey ?? "id";
   const lines = [`::: ${kind.name} ${id}`];
   const rest: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(entry)) {
     if (key === idKey) continue;
     const spec = kind.fields.find((field) => field.key === key);
-    const told = (key === kind.cityKey && place.cityId !== undefined && value === place.cityId) || (key === kind.scene?.key && place.scene !== undefined && value === place.scene);
+    const told = key === kind.cityKey && place.cityId !== undefined && value === place.cityId;
     const absent = spec?.absent !== undefined && isDeepStrictEqual(value, spec.absent);
     const own = spec && !told && !absent ? fieldLines(spec, value) : undefined;
     if (!spec || (!told && !absent && !own)) rest[key] = value;

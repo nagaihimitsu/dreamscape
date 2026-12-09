@@ -1,42 +1,34 @@
-import { dates, scenes, storyState } from "../content";
+import { scenes, storyState } from "../content";
 import { usableMoney } from "./reservations";
 import { confessionThresholds } from "./difficulty";
 import { leafKind, type Condition, type Leaf, type LeafKind, type LeafValues } from "../content/condition-schemas";
 import type { GameState } from "./game-state-schema";
 import { getGameWeekday, getTimePeriod, NIGHT_START } from "./travel";
-// A part that reads the other dates' availability (normalDateAvailable): date-rules.ts reads `meets` in turn, so the two
-// modules import each other; the part calls it only when judged (never while the modules load).
-import { normalDateAvailable } from "./date-rules";
 
 /**
  * The common condition system's judge: a condition is true or false for a game state,
  * read from the existing records only. It writes nothing and gives
- * no reason text (dates keep their own reason texts; Debug explains a condition,
- * src/dev/condition-explain.ts).
+ * no reason text (Debug explains a condition, src/dev/condition-explain.ts).
  */
 
-/**
- * The dates the romance stages and the confession count: the scenes counted with `# on_done: count dates` (docs/17 stage 4a), and
- * the completed ordinary dates and up to three real recovery conversations of the date catalog.
- */
+/** The dates the romance stages and the confession count: the scenes counted with `# on_done: count dates` (docs/17 stage 4a). */
 export function completedDateCount(state: Readonly<GameState>): number {
-  const ordinary = state.playedDateIds.filter((id) => dates.some((date) => date.id === id && date.kind === "normal")).length;
-  return ordinary + state.completedRecoveryCount + (state.counts?.dates ?? 0);
+  return state.counts?.dates ?? 0;
 }
 
 /**
- * No rejection waits now (the leaf dateSinceRejection): the last confession's answer was not a rejection, or a new
- * ordinary date or a recovery was completed since it. Before 2026-11-15 the game made every confession wait so; now a
- * writer writes it on the confessions that wait (India: Agra's and Jaipur's), and on a recovery that opens during the
- * wait (Milan's).
+ * No rejection waits now (the leaf dateSinceRejection): the last confession's answer was not a rejection, or a date was
+ * counted since it (`# on_done: count dates`: an ordinary date or a recovery). Before 2026-11-15 the game made every
+ * confession wait so; now a writer writes it on the confessions that wait (India: Agra's and Jaipur's), and on a recovery
+ * that opens during the wait (Milan's).
  */
 export function dateSinceRejection(state: Readonly<GameState>): boolean {
   return state.confessionStatus !== "rejected" || state.lastRejectedDateCount === null ||
-    completedDateCount(state) > state.lastRejectedDateCount || state.recoveryAfterRejection;
+    completedDateCount(state) > state.lastRejectedDateCount;
 }
 
 /**
- * A confession would be accepted now (the leaf confessionReady; confessionResult in date-rules.ts reads it too): the
+ * A confession would be accepted now (the leaf confessionReady; confessionResult in romance-rules.ts reads it too): the
  * hidden relationship values and the completed dates meet the confession's thresholds at the save's level of money
  * (difficulty.ts confessionThresholds: the journey's own there, else romance/progression.json's).
  */
@@ -61,7 +53,6 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   cityCompleted: (state, id) => state.completedCityIds.includes(id),
   sceneDone: (state, id) => state.doneSceneIds.includes(id),
   sceneSeen: (state, id) => state.seenSceneIds.includes(id),
-  datePlayed: (state, id) => state.playedDateIds.includes(id),
   // Seen, or on screen now (docs/17 stage 2c-3b; the epilogue's former epilogue_started), or waiting at its observation while a scene
   // met there runs (stage 3b: a landmark's quiz scene observing).
   sceneStarted: (state, id) => state.seenSceneIds.includes(id) || state.activeScene?.sceneId === id || state.observingScene?.sceneId === id,
@@ -84,9 +75,7 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   dateSinceRejection,
   rejected: (state) => state.confessionStatus === "rejected",
   deferred: (state) => state.confessionStatus === "deferred",
-  datesCompleted: (state, range) => inRange(completedDateCount(state), range),
   confessionReady: canConfessSuccessfully,
-  normalDateAvailable: (state) => normalDateAvailable(state),
   flag: (state, id) => state.storyProgress.flags.includes(id),
   // Met: a scene naming the person in # person: was seen (decision 42; seen covers every ending), or Debug records them as met.
   met: (state, id) => scenes.some((scene) => scene.people.includes(id) && state.seenSceneIds.includes(scene.id)) ||

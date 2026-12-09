@@ -1,4 +1,4 @@
-import { cityContents, dates, landmarks, scenes, tourismClues, tours } from "../../src/content";
+import { cityContents, landmarks, scenes, tourismClues, tours } from "../../src/content";
 import { encounters } from "../../src/content/encounters";
 import { journeys } from "../../src/content/journeys";
 import { isTourOnlyPlace } from "../../src/content/travel-schemas";
@@ -26,10 +26,10 @@ export function runtimeProgressionContent(): ProgressionContent {
     journeys, mapScenes, landmarks: landmarks.map((landmark) => ({ id: landmark.id, cityId: landmark.cityId,
       ...(scenes.some((scene) => scene.observe === landmark.id) ? { opened: true } : {}) })), sceneCounts: sceneCountsOf(scenes),
     roundTrips: cities.flatMap(({ city }) => (city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : [])),
-    encounters: insertedScenes(), items: encounters.items, dates,
+    encounters: insertedScenes(), items: encounters.items,
     travel, tours: tours.map(tourProgression), mainPayments: mainPaymentsOf(scenes, mapScenes),
     clearSceneIds: clearScenes.map((scene) => scene.id),
-    clearStarters: clearStartersOf(cityScenes, mapScenes, { travel, dateIds: dates.map((date) => date.id) }),
+    clearStarters: clearStartersOf(cityScenes, mapScenes, { travel }),
     sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   };
 }

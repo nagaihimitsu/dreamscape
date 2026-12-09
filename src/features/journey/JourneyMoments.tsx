@@ -155,7 +155,6 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
       <div className="resume-recap-chapter">
         {recap.chapter.cityJa && <p className="resume-recap-city">{t("{city}で", { city: recap.chapter.cityJa })}</p>}
         <h3><FitText text={recap.chapter.titleJa} /></h3>
-        {recap.chapter.descriptionJa !== undefined && <p>{recap.chapter.descriptionJa}</p>}
       </div>
       {recap.heroine && <HeroineNote className="resume-recap-heroine" label={heroineName} hideLabel text={recap.heroine.textJa} cityId={recap.heroine.cityId} testId="recap-heroine-line" />}
       <p className="sr-only">{NIGHT_TAP_HINT_JA}</p>

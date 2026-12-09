@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
+import { installRepeatableDate } from "../../tests/fixtures/date-scene";
 import { createGame } from "./game";
 import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent, isTravelEventUnlocked, isUnclearedMainTravelEvent, getTravelSleepOptions, sleepAtHotel } from "./travel-game";
 import { getTravelDestinations, getTravelWaitOptions, nearestDestinationId } from "./travel-destinations";
@@ -23,10 +23,10 @@ describe("main travel event completion", () => {
     expect(isUnclearedMainTravelEvent(initial, "milano_duomo_01")).toBe(true);
     expect(isUnclearedMainTravelEvent(initial, "milano_la_scala_b01")).toBe(true);
     expect(isUnclearedMainTravelEvent(initial, "milano_walk_01")).toBe(false);
+    // A date is a scene the map starts (docs/17 stage 4b): done as its scene is.
     const completed = {
       ...initial,
-      doneSceneIds: ["milano_duomo_01", "milano_la_scala_b01"], seenSceneIds: ["milano_duomo_01", "milano_la_scala_b01"],
-      playedDateIds: ["milano_cafe_01"],
+      doneSceneIds: ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"], seenSceneIds: ["milano_duomo_01", "milano_la_scala_b01", "milano_cafe_01"],
     };
     expect(isUnclearedMainTravelEvent(completed, "milano_duomo_01")).toBe(false);
     expect(isUnclearedMainTravelEvent(completed, "milano_la_scala_b01")).toBe(false);
@@ -36,7 +36,7 @@ describe("main travel event completion", () => {
       expect(beginTravelEvent(completed, id, "walk", completed.revision)).toBe(completed);
     }
     // The confession is played once, like the other dates (2026-11-13); a repeatable date (the recovery) stays offered.
-    const played = { ...initial, playedDateIds: ["milano_confession_01", "milano_recovery_01"] };
+    const played = { ...initial, doneSceneIds: ["milano_confession_01", "milano_recovery_01"], seenSceneIds: ["milano_confession_01", "milano_recovery_01"] };
     expect(isCompletedTravelEvent(played, "milano_confession_01")).toBe(true);
     expect(isCompletedTravelEvent(played, "milano_recovery_01")).toBe(false);
     // A confession its writer made repeatable stays offered too.

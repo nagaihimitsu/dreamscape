@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Condition } from "../src/content/condition-schemas";
+import { combineWhenUntil } from "../src/content/condition-text";
 import {
-  checkConditions, conditionErrors, conditionWarnings, dateConditionOwners, entryRuleConditionOwners, namedConditionCycleErrors, selfReadingDateErrors,
-  type ConditionContent,
+  checkConditions, conditionErrors, conditionWarnings, entryRuleConditionOwners, namedConditionCycleErrors,
+  type ConditionContent, type ConditionOwner,
 } from "./condition-validation";
 import { CONTENT_WARNING_LABELS } from "./content-report";
 
@@ -20,18 +21,19 @@ const content: ConditionContent = {
   counts: ["stories"],
   items: [{ id: "alpha_key", cityId: "alpha" }, { id: "beta_coin", cityId: "beta" }, { id: "gamma_shell", cityId: "gamma" },
     { id: "alpha_map", cityId: "alpha", carry: "journey" }],
-  dates: [{ id: "alpha_date", chapterId: "alpha" }, { id: "beta_date", chapterId: "beta" }],
 };
-/** The errors of one condition on a date of `cityId`. */
-const errorsOf = (when: Condition, cityId = "beta") =>
-  conditionErrors(content, dateConditionOwners({ dates: [{ id: "probe", chapterId: cityId, when }] }));
+/** A scene's conditions as the build checks them (content-validation.ts: `the scene <ID>`), read in its city. */
+const sceneOwner = (id: string, cityId: string, conditions: Record<string, Condition>): ConditionOwner =>
+  ({ label: `the scene ${id}`, cityId, conditions: Object.entries(conditions).map(([field, condition]) => ({ field, condition })) });
+/** The errors of one condition on a scene of `cityId`. */
+const errorsOf = (when: Condition, cityId = "beta") => conditionErrors(content, [sceneOwner("probe", cityId, { when })]);
 
 describe("condition build checks", () => {
   it("accepts conditions that name existing content readable where they are checked", () => {
     const when: Condition = { all: [
       { count: { name: "stories", atLeast: 1 } }, { sceneDone: "alpha_tower_scene" }, { cityCompleted: "alpha" },
       { sceneSeen: "alpha_tower_scene" }, { sceneStarted: "beta_gate_scene" },
-      { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
+      { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" },
       { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
       { item: { id: "alpha_key", is: "left_behind" } }, { item: { id: "alpha_key", is: "gifted" } }, { item: { id: "beta_coin", is: "held" } },
@@ -41,27 +43,26 @@ describe("condition build checks", () => {
       { romanceStage: { atLeast: 2 } }, { couple: true },
     ] };
     expect(errorsOf(when)).toEqual([]);
-    expect(() => checkConditions(content, dateConditionOwners({ dates: [{ id: "probe", chapterId: "beta", when, until: { not: when } }] })))
-      .not.toThrow();
+    expect(() => checkConditions(content, [sceneOwner("probe", "beta", { when: combineWhenUntil([when], [when])! })])).not.toThrow();
   });
 
   it.each([
-    [{ count: { name: "missing", atLeast: 1 } }, "Unknown count (no scene adds to it with # on_done: count) in a condition of date probe (when): missing"],
-    [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
-    [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
+    [{ count: { name: "missing", atLeast: 1 } }, "Unknown count (no scene adds to it with # on_done: count) in a condition of the scene probe (when): missing"],
+    [{ cityCompleted: "missing" }, "Unknown city in a condition of the scene probe (when): missing"],
+    [{ sceneSeen: "missing" }, "Unknown scene in a condition of the scene probe (when): missing"],
     // docs/17 stage 2c-3b: the epilogue is a scene; `epilogue <city>` became `done <scene>`, `epilogue_started <city>` became `started <scene>`.
-    [{ sceneDone: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
-    [{ sceneStarted: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
-    [{ datePlayed: "missing" }, "Unknown date in a condition of date probe (when): missing"],
-    [{ item: { id: "missing", is: "obtained" } }, "Unknown item in a condition of date probe (when): missing"],
+    // Stage 4b: a date is a scene; `date <date>` became `done <scene>`.
+    [{ sceneDone: "missing" }, "Unknown scene in a condition of the scene probe (when): missing"],
+    [{ sceneStarted: "missing" }, "Unknown scene in a condition of the scene probe (when): missing"],
+    [{ item: { id: "missing", is: "obtained" } }, "Unknown item in a condition of the scene probe (when): missing"],
   ] as [Condition, string][])("refuses an unknown name: %j", (leaf, message) => {
     expect(errorsOf({ not: { any: [{ time: "day" }, leaf] } })).toEqual([message]);
   });
 
   it("refuses walking and a transport mode the owner's journey does not declare", () => {
-    expect(errorsOf({ rides: { mode: "walk", atLeast: 1 } })[0]).toMatch(/^Walking is not counted or rented in a condition of date probe/);
+    expect(errorsOf({ rides: { mode: "walk", atLeast: 1 } })[0]).toMatch(/^Walking is not counted or rented in a condition of the scene probe/);
     expect(errorsOf({ rented: "tram" }, "gamma")).toEqual([
-      "Undeclared transport mode in a condition of date probe (when): tram (declare it in the journey's transportModes)",
+      "Undeclared transport mode in a condition of the scene probe (when): tram (declare it in the journey's transportModes)",
     ]);
   });
 
@@ -93,10 +94,10 @@ describe("condition build checks", () => {
       .toEqual(["Unknown scene in a condition of the entry rule of encounter alpha_meeting (when): nowhere"]);
   });
 
-  it("checks until as well as when and lists every problem at once", () => {
-    const owners = dateConditionOwners({ dates: [{ id: "probe", chapterId: "beta", when: { cityCompleted: "nowhere" }, until: { datePlayed: "nothing" } }] });
+  it("checks every condition of an owner (its when, a choice's # requires:) and lists every problem at once", () => {
+    const owners = [sceneOwner("probe", "beta", { when: { cityCompleted: "nowhere" }, "# requires: of pick": { sceneDone: "nothing" } })];
     expect(() => checkConditions(content, owners)).toThrow(
-      "Unknown city in a condition of date probe (when): nowhere\nUnknown date in a condition of date probe (until): nothing");
+      "Unknown city in a condition of the scene probe (when): nowhere\nUnknown scene in a condition of the scene probe (# requires: of pick): nothing");
   });
 
   it("refuses named conditions that read each other without end, each loop once; a shared condition is no loop", () => {
@@ -109,24 +110,6 @@ describe("condition build checks", () => {
       start: { condition: "ping" }, ping: { any: [day, { condition: "pong" }] }, pong: { condition: "ping" },
     } })).toEqual([expect.stringMatching(/^Named conditions read each other without end: ping → pong → ping /)]);
     expect(() => checkConditions({ ...content, namedConditions: { self: { condition: "self" } } }, [])).toThrow(/self → self/);
-  });
-
-  it("refuses an ordinary date that reads normal_date_available, also through a named condition: it would read itself (2026-11-15)", () => {
-    const open: Condition = { not: { normalDateAvailable: true } };
-    const named = { namedConditions: { no_date_left: open, still_none: { condition: "no_date_left" } } };
-    // A relationship repair (a special date), an encounter or a scene may read it.
-    expect(selfReadingDateErrors({ ...named, dates: [{ id: "repair", chapterId: "alpha", kind: "special", when: open }] })).toEqual([]);
-    expect(selfReadingDateErrors({ ...named, dates: [{ id: "plain", chapterId: "alpha", kind: "normal", when: { cityDay: { atLeast: 1 } } }] })).toEqual([]);
-    expect(selfReadingDateErrors({ ...named, dates: [{ id: "walk", chapterId: "alpha", when: { all: [{ cityDay: { atLeast: 1 } }, open] } },
-      { id: "cafe", chapterId: "alpha", kind: "normal", until: { condition: "still_none" } }] })).toEqual([
-      expect.stringMatching(/^An ordinary date cannot read normal_date_available \(normalDateAvailable\): date walk \(when\) would read itself/),
-      expect.stringMatching(/^An ordinary date cannot read normal_date_available \(normalDateAvailable\): date cafe \(until\) would read itself/),
-    ]);
-    // Named conditions that name each other are followed once.
-    expect(selfReadingDateErrors({ namedConditions: { a: { condition: "b" }, b: { condition: "a" } },
-      dates: [{ id: "loop", chapterId: "alpha", kind: "normal", when: { condition: "a" } }] })).toEqual([]);
-    expect(() => checkConditions({ ...content, ...named, dates: [{ id: "walk", chapterId: "alpha", kind: "normal", when: open }] }, []))
-      .toThrow(/date walk \(when\) would read itself/);
   });
 });
 
@@ -164,15 +147,21 @@ describe("the condition clue <ID> (2026-11-18)", () => {
 });
 
 describe("condition build warnings", () => {
-  const warn = (extra: Partial<ConditionContent>, rules: Parameters<typeof conditionWarnings>[1] = []) =>
-    conditionWarnings({ ...content, ...extra }, rules);
+  /** The warnings of scenes' conditions, each read in its city. */
+  const warn = (owners: readonly ConditionOwner[]) => conditionWarnings(content, [], owners);
+  /** The warnings of map scenes' map conditions (`# when:` and `# until:`, combined as the build does). */
+  const warnMap = (mapScenes: { id: string; cityId: string; when?: readonly Condition[]; until?: readonly Condition[]; endsByDayEnd?: boolean }[],
+    rules: Parameters<typeof conditionWarnings>[1] = []) =>
+    conditionWarnings({ ...content, mapScenes: mapScenes.map(({ when = [], until = [], ...scene }) => {
+      const combined = combineWhenUntil(when, until);
+      return { ...scene, ...(combined ? { when: combined } : {}) };
+    }) }, rules);
 
   it("warns about a required part of a later city, but not of an earlier one", () => {
-    const dates = [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ sceneDone: "alpha_tower_scene" }, { sceneDone: "beta_gate_scene" }] } },
-      { id: "beta_date", chapterId: "beta", when: { cityCompleted: "alpha" } }];
-    expect(warn({ dates })).toEqual([{ kind: "never-offered",
-      message: "Condition never met where it is checked: date alpha_date (when) is read in alpha but needs scene beta_gate_scene of the later city beta" }]);
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { not: { cityCompleted: "beta" } } }] })).toEqual([]);
+    expect(warn([sceneOwner("alpha_date", "alpha", { when: { all: [{ sceneDone: "alpha_tower_scene" }, { sceneDone: "beta_gate_scene" }] } }),
+      sceneOwner("beta_date", "beta", { when: { cityCompleted: "alpha" } })])).toEqual([{ kind: "never-offered",
+      message: "Condition never met where it is checked: the scene alpha_date (when) is read in alpha but needs scene beta_gate_scene of the later city beta" }]);
+    expect(warn([sceneOwner("alpha_date", "alpha", { when: { not: { cityCompleted: "beta" } } })])).toEqual([]);
     // A scene's cond("…") is read in the scene's city like the other conditions (stage 2a).
     const scene = { label: "the scene encounters/alpha_talk", cityId: "alpha", conditions: [{ field: 'cond("city beta")', condition: { cityCompleted: "beta" } }] };
     expect(conditionWarnings(content, [], [scene])).toEqual([{ kind: "never-offered", message: "Condition never met where it is checked: " +
@@ -181,43 +170,35 @@ describe("condition build warnings", () => {
       "An item of another city is never held in a condition of the scene encounters/alpha_talk (cond): beta_coin belongs to beta, the condition is read in alpha"]);
   });
 
-  it("warns about a calendar part in a journey without a calendar, and about dates that wait for each other", () => {
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { weekday: [5, 6] } }] }).map((warning) => warning.message))
-      .toEqual([expect.stringMatching(/^Calendar condition without a calendar: date alpha_date \(when\) reads journeyDay or weekday, but two has no startWeekday/)]);
-    const calendar = { journeys: [{ ...content.journeys[0], startWeekday: 0 }, content.journeys[1]] };
-    expect(warn({ ...calendar, dates: [{ id: "alpha_date", chapterId: "alpha", when: { journeyDay: { atLeast: 2 } } }] })).toEqual([]);
-    const waiting = warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { datePlayed: "beta_date" } },
-      { id: "beta_date", chapterId: "alpha", when: { all: [{ cityDay: { atLeast: 1 } }, { datePlayed: "alpha_date" }] } }] });
-    expect(waiting.map((warning) => warning.message)).toEqual([
-      "Date never offered: alpha_date waits (datePlayed) for dates that wait for it in turn",
-      "Date never offered: beta_date waits (datePlayed) for dates that wait for it in turn",
-    ]);
+  it("warns about a calendar part in a journey without a calendar", () => {
+    expect(warn([sceneOwner("alpha_date", "alpha", { when: { weekday: [5, 6] } })]).map((warning) => warning.message))
+      .toEqual([expect.stringMatching(/^Calendar condition without a calendar: the scene alpha_date \(when\) reads journeyDay or weekday, but two has no startWeekday/)]);
+    const calendar = { ...content, journeys: [{ ...content.journeys[0], startWeekday: 0 }, content.journeys[1]] };
+    expect(conditionWarnings(calendar, [], [sceneOwner("alpha_date", "alpha", { when: { journeyDay: { atLeast: 2 } } })])).toEqual([]);
   });
 
-  it("warns about a date condition that the trip to the date can break, and not about one the trip only makes truer", () => {
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "day" } },
-      { id: "beta_date", chapterId: "beta", until: { rides: { mode: "tram", atLeast: 3 } } },
-      { id: "gamma_date", chapterId: "alpha", when: { money: { atLeast: 300 } } },
-      { id: "delta_date", chapterId: "alpha", until: { time: "night" } },
-      { id: "epsilon_date", chapterId: "alpha", when: { not: { time: "night" } } }] }).map((warning) => [warning.kind, warning.message.slice(0, 60)]))
-      .toEqual([["date-condition-trip", "Date condition read before the trip only: date alpha_date (w"],
-        ["date-condition-trip", "Date condition read before the trip only: date beta_date (un"],
-        ["date-condition-trip", "Date condition read before the trip only: date gamma_date (w"],
-        ["date-condition-trip", "Date condition read before the trip only: date delta_date (u"],
-        ["date-condition-trip", "Date condition read before the trip only: date epsilon_date "]]);
+  it("warns about a map scene's condition that the trip to the scene can break, and not about one the trip only makes truer (stage 4b)", () => {
+    expect(warnMap([{ id: "alpha_date", cityId: "alpha", when: [{ time: "day" }] },
+      { id: "beta_date", cityId: "beta", until: [{ rides: { mode: "tram", atLeast: 3 } }] },
+      { id: "gamma_date", cityId: "alpha", when: [{ money: { atLeast: 300 } }] },
+      { id: "delta_date", cityId: "alpha", until: [{ time: "night" }] },
+      { id: "epsilon_date", cityId: "alpha", when: [{ not: { time: "night" } }] }]).map((warning) => [warning.kind,
+      warning.message.match(/^Map condition read before the trip only: the scene (\w+) reads time, rides or money in its # when: or # until:/)?.[1]]))
+      .toEqual([["map-condition-trip", "alpha_date"], ["map-condition-trip", "beta_date"], ["map-condition-trip", "gamma_date"],
+        ["map-condition-trip", "delta_date"], ["map-condition-trip", "epsilon_date"]]);
     // Night lasts until the night's sleep, rides only add up and money is only spent on the way: these hold on arrival.
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ time: "night" }, { rides: { mode: "tram", atLeast: 1 } }] } },
-      { id: "beta_date", chapterId: "beta", when: { money: { atMost: 100 } }, until: { any: [{ time: "day" }, { money: { atLeast: 500 } }] } },
-      { id: "gamma_date", chapterId: "alpha", when: { not: { time: "day" } } }] })).toEqual([]);
-    // A date whose map event ends by 18:00 starts in the day whatever the trip.
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "day" }, endsByDayEnd: true }] })).toEqual([]);
+    expect(warnMap([{ id: "alpha_date", cityId: "alpha", when: [{ time: "night" }, { rides: { mode: "tram", atLeast: 1 } }] },
+      { id: "beta_date", cityId: "beta", when: [{ money: { atMost: 100 } }], until: [{ time: "day" }, { money: { atLeast: 500 } }] },
+      { id: "gamma_date", cityId: "alpha", when: [{ not: { time: "day" } }] }, { id: "free", cityId: "alpha" }])).toEqual([]);
+    // A scene whose map event ends by 18:00 starts in the day whatever the trip.
+    expect(warnMap([{ id: "alpha_date", cityId: "alpha", when: [{ time: "day" }], endsByDayEnd: true }])).toEqual([]);
     // Entry rules read the moment's own state: no such warning.
-    expect(warn({}, [{ sceneId: "alpha_meeting", when: { time: "day" } }])).toEqual([]);
+    expect(warnMap([], [{ sceneId: "alpha_meeting", when: { time: "day" } }])).toEqual([]);
   });
 
   it("gives every condition warning kind a label in the build report", () => {
     expect(CONTENT_WARNING_LABELS["never-offered"]).toBe("encounter(s) or date(s) whose condition can never be met where it is checked");
-    expect(CONTENT_WARNING_LABELS["date-condition-trip"]).toBe("date condition(s) reading the time, rides or money, which the trip to the date changes");
+    expect(CONTENT_WARNING_LABELS["map-condition-trip"]).toBe("map condition(s) of scenes reading the time, rides or money, which the trip to the scene changes");
   });
 });
 

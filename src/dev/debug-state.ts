@@ -1,7 +1,7 @@
 import { landmarkOfScene, insertedScenes, insertedSceneTitle, observedLandmarkOfScene, sceneLandmarkId } from "../domain/scene";
 import { observeScenes } from "../domain/moments";
 import { sceneById } from "../domain/scene-effects";
-import { dateDestinations, dates, getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
+import { getCities, getCityContent, getCityTours, getTour, landmarks, scenes, type CityContent } from "../content";
 import type { SceneEntry } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { encounters } from "../content/encounters";
@@ -93,14 +93,15 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
       ...visited.map((item) => mark({ id: item.sceneId, name: sceneById(item.sceneId)?.title ?? item.nameJa }, atTourOnly(item.id, item.sceneId))),
       ...(finale ? [mark({ id: finale, name: sceneById(finale)?.title ?? finale }, atTourOnly(undefined, finale))] : []),
     ],
-    // The scenes at a landmark's scene or place (a scene of another moment, stage 4, runs when its moment opens in play: the date, the hotel…).
+    // The scenes at a landmark's scene or place (a scene of another moment, stage 4, runs when its moment opens in play: the hotel…).
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
       .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
-    // Ordinary dates, the confession (2026-11-16) and her answer to a deferral, each opened after Debug's records of what it
-    // needs (startDateScene).
-    date: dates.filter((item) => (item.kind === "normal" || item.kind === "answer" || item.kind === "confession") &&
-      travel.events.some((event) => event.id === item.id))
-      .map((item) => mark({ id: item.id, name: item.kind === "confession" ? `${item.titleJa}（告白）` : item.titleJa }, atTourOnly(undefined, item.id))),
+    // The dates (the map's date events: scenes the map starts; docs/17 stage 4b), the confession (2026-11-16) and her answer to a
+    // deferral among them, each opened after Debug's records of what it needs (startDateScene).
+    date: travel.events.filter((event) => event.category === "date").flatMap((event) => {
+      const scene = sceneById(event.id);
+      return scene ? [mark({ id: scene.id, name: `${scene.title ?? event.titleJa}${scene.confession === "confess" ? "（告白）" : ""}` }, atTourOnly(undefined, scene.id))] : [];
+    }),
     epilogue: finale && cityEpilogueId(cityId) ? [{ id: finale, name: `${city.nameJa}のエピローグ` }] : [],
     occasion: visited.map((item) => mark({ id: item.id, name: `${item.nameJa}の時点` }, atTourOnly(item.id))),
     tour: getCityTours(cityId).map((item) => ({ id: item.id, name: item.titleJa })),
@@ -342,7 +343,7 @@ function epilogueDebugState(cityId: string, settings: DebugSettings): GameState 
   return openEpilogueScene(playFinale(prepared(playCityToFinaleResult(cityStart(cityId), { beforeFinale: true }), settings), settings.id));
 }
 
-/** Where the scene starts, for the Debug bar: the landmark, the date's destination or the city; a tour with its step (「予約中」 before it starts). */
+/** Where the scene starts, for the Debug bar: the landmark, the date's place or the city; a tour with its step (「予約中」 before it starts). */
 export function debugSceneLocation(settings: DebugSettings, state: GameState): string {
   if (settings.scene === "tour") {
     const tour = getTour(settings.id);
@@ -360,8 +361,9 @@ export function debugSceneLocation(settings: DebugSettings, state: GameState): s
     : settings.scene === "battle" ? landmarkOfMapScene(settings.id)?.id
       : settings.scene === "encounter" ? landmarkOfScene(settings.id)
         : undefined;
-  const destinationId = settings.scene === "date" ? dates.find((item) => item.id === settings.id)?.destinationId : undefined;
+  const { travel } = getCityContent(state.currentCityId);
+  const datePlaceId = settings.scene === "date" ? travel.events.find((event) => event.id === settings.id)?.placeId : undefined;
   return landmarks.find((item) => item.id === landmarkId)?.nameJa ??
-    dateDestinations.find((item) => item.id === destinationId)?.nameJa ??
+    travel.places.find((place) => place.id === datePlaceId)?.nameJa ??
     getCityContent(state.currentCityId).city.nameJa;
 }

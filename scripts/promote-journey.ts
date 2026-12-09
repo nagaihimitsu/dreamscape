@@ -37,8 +37,7 @@ const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string
   ...prefix(cityIds, through).map((id) => `${layer}/${cityDataPath(id)}`)];
 /** Catalogs that receive generated definitions, addressed by kind (not by position). */
 const fragmentKinds = {
-  dates: "romance/date_catalog.json",
-  tourism: "tourism/catalog.json", effects: "romance/effect_catalog.json", presentation: "romance/presentation.json",
+  tourism: "tourism/catalog.json",
 } as const satisfies Record<string, MergedKind>;
 type FragmentName = keyof typeof fragmentKinds;
 /** The fragments are parts of the journey's data file (its catalogs, by kind). */
@@ -123,25 +122,10 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
       if (!previous) { existing.push(item); ids.add(item.id); }
     }
   };
-  const dates = fragment("dates");
-  merge(dates.dates, fragments.dates, "デート", others("dates", "dates"));
-  write("dates", dates);
   const tourism = fragment("tourism");
   merge(tourism.landmarks, fragments.landmarks, "観光地", others("tourism", "landmarks"));
   merge(tourism.clues, fragments.clues, "観察ポイント", others("tourism", "clues"));
   write("tourism", tourism);
-  const effects = fragment("effects");
-  merge(effects.effects, fragments.effects, "効果", others("effects", "effects"));
-  write("effects", effects);
-  const presentation = fragment("presentation");
-  const mergedMemories: Record<string, unknown> = merged[fragmentKinds.presentation]?.memories ?? {};
-  for (const [id, memory] of Object.entries(fragments.memories)) {
-    const previous = Object.hasOwn(presentation.memories, id) ? presentation.memories[id] : mergedMemories[id];
-    if (previous !== undefined && !isDeepStrictEqual(previous, memory))
-      throw new Error(`登録済みの思い出と内容が違います: ${id}（登録済みの内容は journey:release では書き換えません）`);
-    if (previous === undefined || Object.hasOwn(presentation.memories, id)) presentation.memories[id] = memory;
-  }
-  write("presentation", presentation);
   const cityIds = new Set([...fragments.landmarks.map((item) => item.cityId),
     ...fragments.finaleEvents.map((item) => item.cityId)]);
   for (const cityId of cityIds) {

@@ -16,17 +16,17 @@ export const livedTimeSchema = z.object({
 export const livedTimesSchema = z.array(livedTimeSchema)
   .refine((items) => new Set(items.map((item) => item.id)).size === items.length, "同じ体験の時刻が2つあります。");
 
-/** The state with the time now added for each of `ids` that has none yet (a 話 just done, a date just finished). */
+/** The state with the time now added for each of `ids` that has none yet (a 話 just done). */
 export function withLivedTimes(state: GameState, ids: readonly string[]): GameState {
   const known = new Set((state.livedTimes ?? []).map((item) => item.id));
   const added = ids.filter((id) => !known.has(id)).map((id) => ({ id, day: state.travel.day, minute: state.travel.minute }));
   return added.length ? { ...state, livedTimes: [...(state.livedTimes ?? []), ...added] } : state;
 }
 
-/** Each time is of a date played or a 話 done (docs/17 stage 2b) in this save (as the save's other references). */
+/** Each time is of a 話 done (docs/17 stage 2b) in this save (as the save's other references). */
 export function validateLivedTimes(state: GameState): void {
   for (const item of state.livedTimes ?? []) {
-    if (!state.playedDateIds.includes(item.id) && !state.doneSceneIds.includes(item.id))
+    if (!state.doneSceneIds.includes(item.id))
       throw new Error("旅の記録の時刻の参照先が見つかりません。");
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { balance, dates, progression } from "../content";
+import { balance, progression } from "../content";
 import { getJourney } from "../content/journeys";
 import { createGame, validateGameState, type GameState } from "./game";
 import { canConfessSuccessfully } from "./conditions";
@@ -36,9 +36,9 @@ describe("the difficulty's confession", () => {
   const journey = getJourney("golden_triangle")!;
   const at = (economy: "relaxed" | "standard" | "tight", values: Partial<GameState> = {}) => ({
     ...createGame("たいち", "あゆみ", { journeyId: "golden_triangle", difficulty: { economy } }), ...values });
+  // The values and the dates counted (`# on_done: count dates`; docs/17 stage 4b) at a level's thresholds.
   const meeting = (need: { minAffection: number; minTrust: number; minSpark: number; minCompletedDates: number }) => ({
-    affection: need.minAffection, trust: need.minTrust, spark: need.minSpark,
-    playedDateIds: dates.filter((date) => date.kind === "normal" && date.chapterId === "delhi").slice(0, need.minCompletedDates).map((date) => date.id) });
+    affection: need.minAffection, trust: need.minTrust, spark: need.minSpark, counts: { dates: need.minCompletedDates } });
 
   it("reads the journey's thresholds at the save's level, else progression's", () => {
     expect(confessionThresholds(at("relaxed"))).toEqual(journey.economyLevels!.relaxed!.confession);

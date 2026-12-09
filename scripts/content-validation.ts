@@ -23,7 +23,7 @@ import { validateItemContent } from "./item-validation";
 import { dataLanguageWarnings } from "./data-language";
 import { transitLedgerSchema } from "./transit-ledger";
 import { z } from "zod";
-import { checkConditions, conditionWarnings, dateConditionOwners, entryRuleConditionOwners, unfindableClueConditionWarnings, type ConditionContent, type ConditionOwner } from "./condition-validation";
+import { checkConditions, conditionWarnings, entryRuleConditionOwners, unfindableClueConditionWarnings, type ConditionContent, type ConditionOwner } from "./condition-validation";
 import {
   clearStartersOf, mainPaymentsOf, mapScenesOf, progressionErrors, progressionWarnings, sceneCountsOf, sceneItemsOf, tourProgression,
   type ProgressionContent,
@@ -44,8 +44,6 @@ import {
   balanceSchema,
   ECONOMY_LEVELS,
   citySchema,
-  dateCatalogSchema,
-  decidesConfession,
   effectCatalogSchema,
   responseProfileCatalogSchema,
   presentationSchema,
@@ -86,9 +84,8 @@ import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
 import { sceneLinkErrors } from "./scene-links";
-import { checkSceneReferences, insertedSceneSummary, scenesByCity, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, type MainAddresses, type ThenLoopContext } from "./scene-table";
+import { checkSceneReferences, insertedSceneSummary, scenesByCity, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, type ThenLoopContext } from "./scene-table";
 import { sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
-import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
 import { validateQuizEntries } from "./quiz-validation";
 import { validateCityLinks } from "./city-links";
 import { localWordsCatalogSchema } from "../src/content/local-words";
@@ -228,8 +225,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // The place files (stage 3a; every story is one: docs/16 stage 4c-5): read statically here (heads, choices, targets),
   // compiled with the stories below.
   // A scene's address is its knot's name (or knot.stitch; docs/16 stage 4c-3): the story that holds the knot, and the Ink path.
-  const fileOf = (address: string) => storyFileOf(address, sources.knotFiles) ?? "";
-  const splitAddress = (address: string) => ({ storyId: fileOf(address), path: address });
   const placeFiles = new Map<string, PlaceFile>();
   for (const { id, source } of sources.storyFiles) placeFiles.set(id, withContext(storyLabel(id), () => readPlaceFile(id, source)));
   // The declared story state (flags, people, named conditions) and the scene JSON (sources).
@@ -241,54 +236,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const tourism = parseCatalog(tourismCatalogSchema, "tourism/catalog.json");
   // The items (an encounter is a scene of a place file, read from the scene table: the JSON form was removed on 2026-12-07, docs/17 stage 1).
   const encounterCatalog = parseCatalog(encounterCatalogSchema, "encounters/catalog.json");
-  let dates = parseCatalog(dateCatalogSchema, "romance/date_catalog.json").dates;
-  // A date's knot head # when: (and # until:) is its map condition (decision 22): the
-  // build writes it into the same JSON field; writing both stops (A4).
-  const knotWhenOverrides: Partial<Record<CatalogKind, unknown>> = {};
-  {
-    const knotWhen = (address: string) => {
-      const { storyId, path: knotPath } = splitAddress(address);
-      const knot = knotPath && placeFiles.get(storyId)?.knots.find((item) => item.name === knotPath);
-      if (!knot) return undefined;
-      const texts = (key: string) => knot.head.filter((tag) => tag.key === key).map((tag) => tag.value);
-      const read = (text: string, key: string) => withContext(`${storyLabel(storyId)} (${knot.name}) # ${key}: ${text}`, () => parseConditionText(text));
-      const when = texts("when").map((text) => read(text, "when"));
-      const until = texts("until").map((text) => read(text, "until"));
-      return when.length || until.length ? { when, until, label: `${storyLabel(storyId)} (${knot.name})` } : undefined;
-    };
-    const dateValue = structuredClone(sources.catalogs["romance/date_catalog.json"]?.value) as { dates: Record<string, unknown>[] } | undefined;
-    let datesChanged = false;
-    // A date's head # hint: (2026-11-13): a date knot's of a place file; the build writes it into the date's hintJa
-    // (writing both stops, as for when).
-    const headHint = (address: string): { hint: string; label: string } | undefined => {
-      const { storyId, path: knotPath } = splitAddress(address);
-      const hint = knotPath === undefined ? undefined
-        : placeFiles.get(storyId)?.knots.find((item) => item.name === knotPath)?.head.find((tag) => tag.key === "hint")?.value;
-      return hint ? { hint, label: `${storyLabel(storyId)} (${knotPath})` } : undefined;
-    };
-    for (const date of dates) {
-      const hinted = headHint(date.storyId);
-      if (hinted) {
-        if (date.hintJa)
-          throw new Error(`The hint of date ${date.id} is written twice: ${hinted.label} has # hint:, romance/date_catalog.json has hintJa (keep one; A4)`);
-        dates = dates.map((item) => (item.id === date.id ? { ...item, hintJa: hinted.hint } : item));
-        const raw = dateValue?.dates.find((item) => item.id === date.id);
-        if (raw) raw.hintJa = hinted.hint;
-        datesChanged = true;
-      }
-      const head = knotWhen(date.storyId);
-      if (!head) continue;
-      if ((head.when.length && date.when) || (head.until.length && date.until))
-        throw new Error(`The condition of date ${date.id} is written twice: ${head.label} has # when:/# until:, romance/date_catalog.json has when/until (keep one; A4)`);
-      const when = head.when.length ? combineWhenUntil(head.when, []) : date.when;
-      const until = head.until.length ? (head.until.length === 1 ? head.until[0] : { any: head.until }) : date.until;
-      dates = dates.map((item) => (item.id === date.id ? { ...item, ...(when ? { when } : {}), ...(until ? { until } : {}) } : item));
-      const raw = dateValue?.dates.find((item) => item.id === date.id);
-      if (raw) { if (when) raw.when = when; if (until) raw.until = until; }
-      datesChanged = true;
-    }
-    if (datesChanged) knotWhenOverrides["romance/date_catalog.json"] = dateValue;
-  }
   const destinations = parseCatalog(dateDestinationsSchema, "romance/date_destinations.json").destinations;
   const effects = parseCatalog(effectCatalogSchema, "romance/effect_catalog.json").effects;
   const responseProfiles = parseCatalog(responseProfileCatalogSchema, "romance/response_profiles.json").profiles;
@@ -367,7 +314,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   validateBackgroundAssets(publicFiles, presentation.backgrounds, tourism.assets);
   validateBackgroundPlaces(presentation.backgrounds, new Set(travels.flatMap(({ travel }) => travel.places.map((place) => place.id))));
   const wardrobeSceneIds = new Set([
-    ...dates.map((date) => date.id),
+    // A date is a scene the map starts from its date event (docs/17 stage 4b): the event's ID is the scene's.
+    ...travels.flatMap(({ travel }) => travel.events.filter((event) => event.category === "date").map((event) => event.id)),
     ...tourism.landmarks.map((landmark) => landmark.id),
   ]);
   const characterImages = validateCharacters(publicFiles, characters, {
@@ -402,7 +350,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         throw new Error(`お店の服がありません：shop/catalog.json の shops "${shop.id}" の outfitIds "${outfitId}" が outfits にありません（Unknown shop outfit: ${shop.id}/${outfitId}）`);
   }
   const progression = parseCatalog(progressionSchema, "romance/progression.json");
-  unique(dates.map((date) => date.id), "dateId", entryFiles("romance/date_catalog.json", "dates"));
   unique(effects.map((effect) => effect.id), "effectId", entryFiles("romance/effect_catalog.json", "effects"));
   unique(cities.flatMap((item) => item.landmarkIdsPlanned), "landmarkId", cities.flatMap((item, index) => item.landmarkIdsPlanned.map(() => cityFiles[index])));
   unique(tourism.landmarks.map((item) => item.id), "tourism landmark ID", entryFiles("tourism/catalog.json", "landmarks"));
@@ -563,26 +510,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const storySources: Record<string, string> = {};
   // The texts of each story's cond("…") (scene-conditions.ts), checked once the scenes' cities are known.
   const storyConditionTexts: Record<string, string[]> = {};
-  let routes = 0;
   /** The contexts the cities' epilogues were walked with (8 each: every romance stage, before and after 交際開始). */
   let epilogueScenarios = 0;
-  /** The routes walked for each date, by date ID (their sum is routes). */
-  const dateRoutes: Record<string, number> = {};
-  /** A place file's date: the distinct variable sets it was walked with (only the variables its file reads). */
-  const placeDateWalks: Record<string, Record<string, unknown>[]> = {};
-  // Where the catalogs point at a main part (a place file's knot; 3.1).
-  const mains: MainAddresses = [
-    ...dates.map((date) => ({ address: date.storyId, main: { date: date.id }, cityId: date.chapterId, title: date.titleJa, kind: "date" as const })),
-  ];
-  // A main part is a knot of a scenario, named by the knot's name (docs/16 stage 4c-3; a story of one scene in its own
-  // file was removed in 4c-5): no stitch, and a knot some scenario of cities/<city>/ or journey.ink has.
-  for (const main of mains) {
-    if (main.address.includes("."))
-      throw new Error(`A catalog names a scene by its knot's name, without a stitch (docs/16 stage 4c-3): ${main.address} (${JSON.stringify(main.main)})`);
-    if (!fileOf(main.address))
-      throw new Error(`Unknown scene knot: ${main.address} (${JSON.stringify(main.main)}): no scenario of cities/<city>/ or journey.ink has ` +
-        `the knot === ${main.address} === (a catalog names a scene by its knot's name: docs/16 stage 4c-3)`);
-  }
   // A line's # speaker: <person ID> names a person of progression/story.json people (2026-11-11).
   const declaredPeople = new Set(storyStateCatalog.people.map((person) => person.id));
   // Each item's journey (its city's) and its lines' count, for a line's # item_show: and # item_out: (scene-effect-tags.ts).
@@ -658,9 +587,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const sceneWarn = (message: string) => sceneNotes.push({ kind: "scene-tag", message });
   const landmarkCity = (landmarkId: string) => tourism.landmarks.find((landmark) => landmark.id === landmarkId)?.cityId;
   const placeCity = (placeId: string) => travels.find(({ travel }) => travel.places.some((place) => place.id === placeId))?.city.id;
-  // The map events of a place: its dates, and its map scenes (stage 4: `place <place>` runs at them too).
+  // The map events of a place (stage 4: `place <place>` runs at its map scenes, the dates among them).
   const eventsAtPlace = (placeId: string) => travels.flatMap(({ travel }) => travel.events.filter((event) => event.placeId === placeId));
-  const datesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => dates.some((date) => date.id === event.id));
   // The observation a map scene is about (docs/17 stage 3c-2): its `# observe:`, else the first of its map event's place's, as the game
   // names and pictures it (src/domain/scene.ts sceneLandmarkId).
   const knotObservation = (knot: string): string | undefined => {
@@ -701,8 +629,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // A file at a journey folder's root (journey.ink): the journey's own scenario (docs/16 stage 4a-2).
     const scenarioJourneyId = !folderCityId && story && story.layer !== "core" ? story.layer : undefined;
     const read = withContext(storyLabel(file.storyId), () => placeScenes({
-      file, compiled: stories[file.storyId], mains, landmarkCity, placeCity,
-      dateCity: (dateId) => dates.find((date) => date.id === dateId)?.chapterId, cityExists: (cityId) => cities.some((city) => city.id === cityId),
+      file, compiled: stories[file.storyId], landmarkCity, placeCity, cityExists: (cityId) => cities.some((city) => city.id === cityId),
       tourStep, shopCity: (shopId) => shopCatalog.shops.find((shop) => shop.id === shopId)?.cityId, folderCityId, journeyId: scenarioJourneyId,
       sceneQuiz: (knot) => ({ quiz: sceneQuizzes.get(knot)?.questions, reasoning: sceneReasonings.get(knot) }),
     }));
@@ -732,11 +659,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       `（a quiz block goes in a scene's own knot）。`);
   for (const sceneId of sceneReasonings.keys()) if (taggedScenes.some((scene) => scene.id === sceneId && scene.kind !== "scene"))
     throw new Error(`データファイルの "scenes" の ${sceneId} の "reasoning" は、場面（# scene）の推理クイズです。`);
-  // A date scene's catalog date: the one whose address names the scene (its knot name need not be the date ID).
-  const dateOf = (scene: SceneEntry) => {
-    const dateId = scene.main && "date" in scene.main ? scene.main.date : undefined;
-    return dateId === undefined ? undefined : dates.find((date) => date.id === dateId);
-  };
   const itemCities = new Map(encounterCatalog.items.map((item) => [item.id, item.cityId]));
   // An item carried through the journey ("carry": "journey") is held, given and used in its journey's later cities (the item design §2.5).
   const journeyCityPosition = (cityId: string) => {
@@ -797,10 +719,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   for (const scene of taggedScenes) {
     const label = `${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
     withContext(label, () => checkSceneReferences(scene, sceneRefs));
-    if (scene.main && scene.options.some((option) => option.later))
-      throw new Error(`A main part takes no # later (「また今度」; its end is the game's record, A13): ${label}`);
     if (scene.options.some((option) => option.effect))
-      throw new Error(`A place file's date writes its choices with # profile: (and # memory:, # rel:) instead of # effect: (A14): ${label}`);
+      throw new Error(`A scene writes its choices' effects with # rel: (and # profile:, # memory:) instead of # effect: (A14): ${label}`);
     // B4: a production journey's scene (`# scene`) says where its facts come from, or that it states none. A scene with a quiz or a
     // reasoning quiz (docs/17 stage 2c-1) is not asked: its questions' sources (the data file's sources, by
     // question ID) and its clues' carry its facts. A city's epilogue (its scene with # on_done: clear; docs/17 stage 2c-3b) is not
@@ -815,34 +735,14 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       sceneNotes.push({ kind: "scene-tag", message: `鍵の札が出ない場面です：${scene.id} の # hint: は、地図に出る条件（# when:）がないので、どこにも出ません（止めません）。` });
     if (scene.title !== undefined && !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(scene.title))
       languageNotes.push({ kind: "data-language", message: `\`# title:\` に日本語がありません：${scene.id}「${scene.title}」。場面の題名として、そのまま出ます（止めません）。` });
-    for (const option of scene.options) if (option.profile && scene.kind === "date" && decidesConfession(dateOf(scene) ?? { kind: "normal" }))
-      throw new Error(`A ${dateOf(scene)!.kind === "answer" ? "date of her answer" : "confession date"} takes no # profile: (its outcome is never random; B2): ${label}`);
     // A confession scene (docs/17 stage 4a): its outcome is never random, so no reaction profile (B2).
     for (const option of scene.options) if (option.profile && scene.confession)
       throw new Error(`告白の場面（# confession）の選択肢には # profile: を書けません（返事は関係の値だけで決まり、乱数を使いません）：${label} の ${option.id}` +
         `（a # confession scene takes no # profile:; B2）。`);
-    // # withhold (告白を見送る; 2026-11-20): only a choice of a confession (a `# confession` scene, docs/17 stage 4a; or a confession
-    // date's own knot) does not confess.
-    for (const option of scene.options) if (option.withhold && scene.confession !== "confess" &&
-        !(scene.kind === "date" && dateOf(scene)?.kind === "confession" && option.knot === scene.story.knot))
+    // # withhold (告白を見送る; 2026-11-20): only a choice of a confession (a `# confession` scene, docs/17 stage 4a) does not confess.
+    for (const option of scene.options) if (option.withhold && scene.confession !== "confess")
       throw new Error(`# withhold（告白を見送る選択肢 ${option.id}）は、告白の場面（# confession）に書きます：${label}` +
-        `（# withhold goes only on a choice of a # confession scene, or of a confession date's own knot）。`);
-  }
-  // A date knot's # title: and the date catalog's titleJa (what the map and the records show) are kept equal (DA-5; a note, not stopped).
-  for (const scene of placeEntries) if (scene.kind === "date") {
-    const date = dateOf(scene);
-    if (date && scene.title !== date.titleJa)
-      sceneWarn(`${storyLabel(scene.story.storyId)} (${scene.id}${date.id === scene.id ? "" : `, the date ${date.id}`}): # title: 「${scene.title}」 differs from titleJa 「${date.titleJa}」 in romance/date_catalog.json (the map shows titleJa)`);
-  }
-  // A place file's date: its own knot's choices are the romance choices (# profile:), a helper knot's are in-scene choices (no profile; 3.5).
-  for (const scene of placeEntries) if (scene.kind === "date") for (const option of scene.options) {
-    const own = option.knot === scene.story.knot;
-    // A confession's or her answer's own choices are its direct choices (no # profile:, B2; its outcome is confession_result, DA-1).
-    if (own && decidesConfession(dateOf(scene) ?? { kind: "normal" })) continue;
-    if (own && !option.profile)
-      throw new Error(`A romance choice of the date ${scene.id} needs # profile: (the choice ${option.id}); an in-scene choice goes in a helper knot`);
-    if (!own && option.profile)
-      throw new Error(`An in-scene choice of the date ${scene.id} takes no # profile: (the choice ${option.id} in ${option.knot}; no ticket is drawn for it)`);
+        `（# withhold goes only on a choice of a # confession scene）。`);
   }
   for (const item of sceneData.scenes) if (!taggedScenes.some((scene) => scene.id === item.id))
     throw new Error(`scenes/catalog.json names no scene of a place file: ${item.id}`);
@@ -853,14 +753,14 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     .map((scene) => withContext(scene.id, () => insertedSceneSummary(scene)));
   // The observations some scene opens (`# observe:`, `-> observe ->`; docs/17 stages 3a, 3c-2).
   const openedObservations = new Set(placeEntries.flatMap((scene) => (scene.observe ? [scene.observe] : [])));
-  // A2: an observation, place, date, city, mode the moment names exists, and `after <part>` names a part the moment has
-  // (3.3 check 2; place: at least one map event there). Stage 4: the other moments of 2.3.
+  // A2: an observation, place, city, mode the moment names exists (3.3 check 2; place: at least one map scene there). Stage 4: the
+  // other moments of 2.3.
   for (const scene of placeEntries) for (const moment of scene.at) {
     const cityTravel = travels.find(({ city: item }) => item.id === scene.cityId);
     // A journey's scene runs in every city of its journey: a trip's mode is one of any of them.
     const sceneTravels = travels.filter(({ city: item }) => sceneCityIds(scene).includes(item.id));
-    if ("place" in moment && !datesAtPlace(moment.place).length && !scenesAtPlace(moment.place).length)
-      throw new Error(`No date or map scene is at the place of # at: place ${moment.place} (${scene.id}); place runs at their moments and a then: move there (A2)`);
+    if ("place" in moment && !scenesAtPlace(moment.place).length)
+      throw new Error(`No map scene is at the place of # at: place ${moment.place} (${scene.id}); place runs at their moments and a then: move there (A2)`);
     if ("hotel" in moment && moment.hotel !== "any" && cityTravel?.settings.hotelPlaceId !== moment.hotel)
       throw new Error(`# at: hotel ${moment.hotel} names no hotel (${scene.id}): the hotel of ${scene.cityId} is ${cityTravel?.settings.hotelPlaceId} (A2)`);
     if ("trip" in moment && moment.trip !== "walk" && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip)))
@@ -872,8 +772,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     if ("trip" in moment && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip && route.fromPlaceId !== route.toPlaceId &&
         (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to))))
       sceneWarn(`${scene.id}: # at: ${momentText(moment)} never runs (no route by ${moment.trip} joins two places as its from and to say)`);
-    if (scene.priority === "after date" && "place" in moment && !datesAtPlace(moment.place).length)
-      throw new Error(`# priority: after date needs a date at the place: ${scene.id} at place ${moment.place} (A2)`);
     // An observation's moment (docs/17 stage 3a): the observation exists (a scene's `-> observe ->` opens it).
     if ("observe" in moment && !tourism.landmarks.some((item) => item.id === moment.observe))
       throw new Error(`Unknown observation in # at: observe ${moment.observe} (${scene.id}; write its ::: observation block)`);
@@ -891,7 +789,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // 2.5/2.6's warnings at the moments (stage 4; the map scenes' too, docs/17 stage 3c-2): the same priority, a repetition without
   // until, 「また今度」 there. A journey's scene shares each city's moments (scenesByCity); its own warnings come once.
   sceneNotes.push(...uniqueNotes(momentWarnings(scenesByCity(placeEntries, journeyCityIds), {
-    datesAt: (placeId) => datesAtPlace(placeId).map((event) => event.id),
     scenesAt: scenesAtPlace,
     onceScene: (sceneId) => mapScenes.some((scene) => scene.id === sceneId) && placeEntries.some((scene) => scene.id === sceneId && scene.repeat !== "always"),
     clearScene: (sceneId) => placeEntries.some((scene) => scene.id === sceneId && scene.done.clear) })));
@@ -908,32 +805,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       itemIds: encounterCatalog.items.map((item) => item.id), memoryIds: Object.keys(presentation.memories), observe: observeForStory(storyId), onWarning: sceneWarn,
       scene: { id: scene.id, kind: scene.kind, storyId }, onMiniGame,
       // Who stands on its stage (a line's # leave: naming someone not there is warned; 2026-11-13).
-      stage: { kind: scene.kind, enemyFigure: scenePerson(storyStateCatalog.people, scene.people)?.characterId, people: storyStateCatalog.people } };
-    if (scene.kind === "date") {
-      const date = dateOf(scene)!;
-      // A confession (and her answer) is walked with each validation context's outcome (confession_result; DA-1): its own
-      // choice points (no # profile:) are the direct choices its choiceCount counts.
-      const deciding = decidesConfession(date);
-      // Contexts that differ only in variables the file never reads walk the same paths: each distinct one is walked
-      // once and counted for every context (the route total is unchanged).
-      const compiledText = stories[storyId];
-      const walked = new Map<string, number>();
-      for (const seed of date.validationContexts) for (const tone of RELATIONSHIP_TONES) {
-        const variables = { romance_stage: seed.romanceStage, ending_reached: seed.endingReached ?? false,
-          relationship_tone: tone, relationship_tone_before: tone, relationship_tone_after: tone,
-          memory_callback: progression.fallbackMemoryCallbackJa, confession_ready: deciding && seed.confessionReady,
-          confession_result: deciding ? seed.confessionResult ?? (seed.confessionReady ? "accepted" : "deferred") : "deferred" };
-        const key = JSON.stringify(Object.entries(variables).filter(([name]) => compiledText.includes(`"VAR?":"${name}"`)));
-        // No mini-game in a confession date or her answer (docs/13 1.4): its walk refuses the tag.
-        if (!walked.has(key)) walked.set(key, withContext(label, () => walkScene({ ...base,
-          context: { ...base.context, ...(deciding ? { miniGames: "confession" as const } : {}) }, variables,
-          romanceChoices: { knot: scene.story.knot!, count: date.choiceCount } })));
-        routes += walked.get(key)!;
-        dateRoutes[date.id] = (dateRoutes[date.id] ?? 0) + walked.get(key)!;
-      }
-      placeDateWalks[date.id] = [...walked.keys()].map((key) => Object.fromEntries(JSON.parse(key) as [string, unknown][]));
-      continue;
-    }
+      stage: { enemyFigure: scenePerson(storyStateCatalog.people, scene.people)?.characterId, people: storyStateCatalog.people } };
     // The romance variables the game passes a scene (docs/17 stage 4a): it is walked with each value of those its knots read
     // (the romance stage, before and after 交際開始, the tone, a confession's outcome). A city's epilogue (its scene that clears
     // the city, `# on_done: clear`; docs/17 stage 2c-3b) is walked at every romance stage, before and after 交際開始.
@@ -1017,83 +889,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       sceneWarn(`${where}: the choice ${option.id}'s then: ends the moment right after the scene; the steps after it do not run`);
   }
   const generatedScenes = { scenes: taggedScenes };
-  for (const date of dates) {
-    // A date is a knot of a place file (a story of one scene in its own file was removed in docs/16 stage 4c-5).
-    const dateFile = fileOf(date.storyId);
-    if (!Object.hasOwn(stories, dateFile) || !placeEntries.some((scene) => scene.main && "date" in scene.main && scene.main.date === date.id))
-      throw new Error(`Unknown storyId: ${date.storyId}`);
-    // Ink's own rolls in no date's file: a confession's (and her answer's) result comes from the relationship state alone,
-    // never by chance (AGENTS.md 「恋愛」; 2026-11-30: a confession's file was not checked, and its # effect: could follow
-    // a roll); the other dates' reactions roll by the saved game.
-    withContext(`${storyLabel(dateFile)} (date ${date.id})`, () => {
-      validateNoInkRandom(stories[dateFile]);
-      if (date.kind !== "confession" && date.choiceCount > 0) validateRelationshipToneSource(storySources[dateFile]);
-    });
-    if (date.destinationId) {
-      const destination = destinations.find((item) => item.id === date.destinationId);
-      if (!destination)
-        throw new Error(`Unknown date destination: ${date.id}/${date.destinationId}`);
-      if (destination.cityId !== date.chapterId)
-        throw new Error(`Date destination city mismatch: ${date.id}/${date.destinationId}`);
-      if (destination.backgroundId !== date.backgroundId)
-        throw new Error(`Date destination background mismatch: ${date.id}/${date.destinationId}`);
-    }
-    if (!cities.some((item) => item.id === date.chapterId))
-      throw new Error(`Unknown chapter reference: ${date.id}`);
-    if (!presentation.backgrounds[date.backgroundId])
-      throw new Error(`Unknown background: ${date.backgroundId}`);
-    if (
-      date.allowAfterEnding && date.kind !== "normal"
-    )
-      throw new Error(`After-ending date must be normal: ${date.id}`);
-    // A hint (2026-11-13) shows only while the date's when does not hold: without a when, nobody sees it; a date that
-    // also opens on the relationship (or a repair) may close its locked card without opening (both warnings).
-    if (date.hintJa && (!date.when || date.recovery))
-      sceneNotes.push({ kind: "scene-tag", message: `鍵の札が出ないデートです：${date.id} の # hint:（hintJa）は、${date.recovery
-        ? "関係修復のデートには出ません" : "地図に出る条件（# when: か when）がないので、どこにも出ません"}（止めません）。` });
-    else if (date.hintJa && (date.minAffection > 0 || date.minRomanceStage > 1 || date.needsDeferred))
-      sceneNotes.push({ kind: "scene-tag", message: `鍵の札が開かずに消えることがあります：${date.id} は関係の値でも開くので、` +
-        "# when: がかなっても関係が足りなければ、鍵の札が消えてデートは出ません（止めません）。" });
-    // A relationship repair (recovery) shows when its writer's when/until say (2026-11-15: no rule of the game any more);
-    // its kind, repetition, choices and effects are the writer's too. The build stops only an ordinary date marked so: its
-    // one play would count twice toward the completed dates (as an ordinary date, and as a recovery).
-    if (date.recovery && date.kind === "normal")
-      throw new Error(`A relationship repair (recovery) cannot be an ordinary date (kind normal): ${date.id} would count twice ` +
-        "toward the completed dates, as an ordinary date and as a recovery (make it kind special)");
-    if (date.recovery && (!date.repeatable || date.rewardOnlyOnce))
-      sceneNotes.push({ kind: "recovery-date", message: `繰り返して関係を築き直せない関係修復のデートです：${date.id} は、` +
-        (!date.repeatable ? "繰り返さない（repeatable が false）ので、一度遊ぶと出なくなります" : "2回目からは選択の効果を当てない（rewardOnlyOnce が true）ので、繰り返しても関係の値が変わりません") +
-        "。悪い結果が重なったとき、関係を築き直せないままになることがあります（止めません）。" });
-    if (
-      (date.kind === "normal" || date.kind === "special" || date.kind === "reassurance" || date.kind === "answer") &&
-      date.repeatable && !date.recovery
-    )
-      throw new Error(`One-time event is repeatable: ${date.id}`);
-    // Her answer (2026-11-13) answers a deferral (needsDeferred: the schema): a confession of its journey must be able to
-    // defer first, and she answers yes or "not as lovers, for now", never another deferral.
-    if (date.kind === "answer") {
-      if (!dates.some((item) => item.kind === "confession" && journeyOfCityId(item.chapterId) === journeyOfCityId(date.chapterId)))
-        throw new Error(`Her answer ${date.id} answers a deferred confession, but its journey has no confession date`);
-      if (date.validationContexts.some((context) => context.confessionResult === "deferred" || context.confessionResult === undefined))
-        throw new Error(`Her answer ${date.id} is never another deferral: give each validation context confessionResult accepted or rejected`);
-      if (["accepted", "rejected"].some((result) => !date.validationContexts.some((context) => context.confessionResult === result)))
-        throw new Error(`Her answer ${date.id} needs accepted and rejected validation contexts`);
-      // She says yes exactly when the confession would succeed (deferralAnswer): confession_ready and her answer agree.
-      if (date.validationContexts.some((context) => context.confessionReady !== (context.confessionResult === "accepted")))
-        throw new Error(`Her answer ${date.id}: a validation context's confessionReady must be true exactly when its confessionResult is accepted`);
-    }
-    // Rev. 5: the number of romance choices is the date definition's (the walk checks the Ink meets it).
-    if (
-      date.kind === "confession" &&
-      (!date.validationContexts.some((c) => c.confessionReady) ||
-        !date.validationContexts.some((c) => !c.confessionReady))
-    )
-      throw new Error("Confession validation needs both readiness states");
-    if (date.kind === "confession" && ["accepted", "deferred", "rejected"].some((result) =>
-      !date.validationContexts.some((context) => context.confessionResult === result)))
-      throw new Error("Confession validation needs accepted, deferred and rejected contexts");
-    // Its Ink is walked with the scene walk above (its knot, every validation context and tone).
-  }
 
   progression.stages.forEach((stage, index) => {
     if (
@@ -1150,7 +945,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     if (!effect.memoryId && !effect.outcome)
       throw new Error(`Effect has neither memory nor outcome outside recovery: ${effect.id}`);
   }
-  // Conditions of dates and encounter entry rules (scripts/condition-validation.ts): names that exist, readable where checked.
+  // Conditions of map scenes and encounter entry rules (scripts/condition-validation.ts): names that exist, readable where checked.
   const insertedSummaries = insertedEncounters.map((item) => item.encounter);
   const insertedRules = insertedEncounters.map((item) => item.rule);
   // The observations, and whether a scene opens each (docs/17 stage 3c-2).
@@ -1160,10 +955,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // Each encounter with its story file (a scene's address is its knot's name: the file that holds it orders a priority).
     encounters: insertedSummaries.map((encounter) => ({ ...encounter, storyId: storyFileOf(encounter.storyId, sources.knotFiles) ?? encounter.storyId })),
     items: encounterCatalog.items,
-    // A date whose map event must end by 18:00 (every endWindows ends by then) starts in the day whatever the trip.
-    dates: dates.map((date) => {
-      const event = travels.flatMap(({ travel }) => travel.events).find((item) => item.id === date.id);
-      return event?.endWindows?.length && event.endWindows.every((window) => window.end <= NIGHT_START) ? { ...date, endsByDayEnd: true } : date;
+    // A map scene whose map event must end by 18:00 (every endWindows ends by then) starts in the day whatever the trip.
+    mapScenes: mapScenes.map((scene) => {
+      const event = travels.flatMap(({ travel }) => travel.events).find((item) => item.id === scene.id);
+      return event?.endWindows?.length && event.endWindows.every((window) => window.end <= NIGHT_START) ? { ...scene, endsByDayEnd: true } : scene;
     }),
     flags: storyStateCatalog.flags.map((flag) => flag.id), people: storyStateCatalog.people, namedConditions: storyStateCatalog.conditions,
     clues: tourism.clues.map((clue) => {
@@ -1215,7 +1010,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // A journey's scene (no city; docs/16 stage 4a-2) is read in every city: as a named condition's, only the names it reads are checked.
   const taggedSceneOwners: ConditionOwner[] = taggedScenes.map((scene) => ({ label: `the scene ${scene.id}`, cityId: scene.cityId ?? "",
     conditions: sceneConditionsOf(scene).filter((item) => item.field !== "when") }));
-  const conditionOwners = [...dateConditionOwners(conditionContent), ...entryRuleConditionOwners(conditionContent, insertedRules), ...taggedSceneOwners,
+  const conditionOwners = [...entryRuleConditionOwners(conditionContent, insertedRules), ...taggedSceneOwners,
     // Named conditions are checked where they are declared, in no particular city (their parts must exist).
     ...Object.entries(storyStateCatalog.conditions).map(([name, condition]) => ({ label: `the named condition ${name}`, cityId: "", conditions: [{ field: name, condition }] }))];
   // The tours' and their offers' conditions (tour stage 2a), read in the tour's city.
@@ -1255,7 +1050,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     cityIds: cities.filter((city) => city.productionStatus === "complete").map((city) => city.id),
     roundTrips: cities.flatMap((city) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
     encounters: insertedSummaries,
-    items: encounterCatalog.items, dates,
+    items: encounterCatalog.items,
     travel: travels.map(({ city: current, travel, settings }) => ({ cityId: current.id, hotelPlaceId: settings.hotelPlaceId, initialBudget: settings.initialBudget,
       events: travel.events, routes: travel.routes, tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
     tours: tourFiles.map(({ tour }) => tourProgression(tour)), mainPayments,
@@ -1264,8 +1059,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // moments. (A journey's scene takes no then: or clear, so each has its city.)
     clearSceneIds: clearScenes.map((scene) => scene.id),
     clearStarters: clearStartersOf(scenesByCity(generatedScenes.scenes, journeyCityIds), mapScenes, {
-      travel: travels.map(({ city: current, travel }) => ({ cityId: current.id, events: travel.events, routes: travel.routes })),
-      dateIds: dates.map((date) => date.id) }),
+      travel: travels.map(({ city: current, travel }) => ({ cityId: current.id, events: travel.events, routes: travel.routes })) }),
     // The scenes' items (stage 3 tags): what they give, give away or use (the item design §2.5 7–9); and the clues they record.
     sceneItems: sceneItemsOf(generatedScenes.scenes),
     // The clues an observation finds (a condition's clue <ID>; 2026-11-18).
@@ -1306,14 +1100,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // cities unfinished. The city status controls the deferred content gate.
     const isUnpublished = current.productionStatus === "prototype";
     const cityLandmarks = tourism.landmarks.filter((landmark) => landmark.cityId === current.id);
-    const cityDates = dates.filter((date) => date.chapterId === current.id);
     const cityDestinations = destinations.filter((destination) => destination.cityId === current.id);
-    // A pending prototype may defer only its own unwritten story; it may not
-    // reuse an actual event belonging to another city.
-    for (const event of travel.events) {
-      const foreignDate = dates.find((item) => item.id === event.id && item.chapterId !== current.id);
-      if (foreignDate) throw new Error(`Travel event belongs to another city: ${event.id}`);
-    }
     validateItemContent({
       items: encounterCatalog.items.filter((item) => item.cityId === current.id),
       cityId: current.id,
@@ -1324,7 +1111,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         sources: taggedScenes.flatMap((scene) => [...(scene.done.items ?? []), ...scene.options.flatMap((option) => option.items ?? [])]),
       },
     });
-    validateTravelContent(travel, settings, current.id, cityDates,
+    validateTravelContent(travel, settings, current.id,
       cityLandmarks, cityDestinations.map((destination) => destination.id), presentation.backgrounds,
       { allowPendingContent: isUnpublished, plannedLandmarkIds: current.landmarkIdsPlanned,
         rentalModeIds: owner?.transportModes.filter((mode) => mode.rental).map((mode) => mode.id),
@@ -1352,10 +1139,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     storySources,
     /** Every scene's cond("…") texts and their JSON conditions (src/domain/scene-conditions.ts reads them). */
     sceneConditions,
-    routes,
-    dateRoutes,
-    placeDateWalks,
-    dates,
     destinations,
     effects,
     /** Each city's files as the game reads them (generated/content/cities, travel settings and its journey's part). */
@@ -1406,7 +1189,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     },
     /** The generated mirror's catalogs that differ from the merged sources (the place scenes, the knots' map conditions). */
     catalogOverrides: withGameForms(sources, {
-      ...knotWhenOverrides,
       // Checked again with the frames (each inside its canvas), as the game reads it.
       ...(facedCharacters ? { "presentation/characters.json": (characterCatalogSchema.parse(facedCharacters), facedCharacters) } : {}),
     } as Partial<Record<CatalogKind, unknown>>),

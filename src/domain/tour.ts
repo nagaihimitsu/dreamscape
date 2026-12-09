@@ -69,7 +69,7 @@ const isLeg = (step: TourStep): step is TourLeg => step.kind === "leg";
 /** What the tour's event steps from `from` on pay when their main parts are first finished (their `# on_done:`; kept back while booked). */
 export function tourPayments(state: Readonly<GameState>, tour: Tour, from = 0): Payment {
   return { money: eventSteps({ ...tour, steps: tour.steps.slice(from) })
-    .reduce((sum, step) => sum + mainPartPayments(state, step.eventId).money, 0) };
+    .reduce((sum, step) => sum + mainPartPayments(step.eventId).money, 0) };
 }
 
 /**

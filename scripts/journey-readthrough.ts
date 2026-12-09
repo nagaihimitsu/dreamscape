@@ -6,7 +6,7 @@ import { bindMemoryReader } from "../src/story/memory";
 import { latinNameValues } from "./ink-validation";
 
 // journey:readthrough (the unified event design, stage 3a, 3.3): a tool for reading a journey's
-// script, not a build check. For every moment a scene is placed at (stage 4: a map scene, a date, the epilogue, the hotel, a
+// script, not a build check. For every moment a scene is placed at (stage 4: a map scene (a date among them), the epilogue, the hotel, a
 // trip, an observation…; docs/17 stage 3c-2: no landmark visits): the order table of its moment (the inserted
 // scenes before the main part, the main part, those after it) and, for every
 // scene in that order, its lines path by path (each choice taken; every cond("…") read false, then
@@ -17,13 +17,13 @@ export type ReadthroughInput = {
   scenes: GeneratedScenes["scenes"];
   stories: Readonly<Record<string, string>>;
   cityIds: readonly string[];
-  /** The map events by place (stage 4: `place <place>` runs at the dates and the map scenes there). */
+  /** The map events by place (stage 4: `place <place>` runs at the map scenes there). */
   events?: readonly MapEvent[];
   context: TagContext;
   maxPaths?: number;
 };
-/** A map event at a place: the date it is or the scene it starts (docs/17 stages 3c-1, 3c-2). */
-export type MapEvent = { placeId: string; dateId?: string; sceneId?: string };
+/** A map event at a place: the scene it starts (docs/17 stages 3c-1, 3c-2; a date's: 4b). */
+export type MapEvent = { placeId: string; sceneId?: string };
 
 const position = (scene: SceneEntry) =>
   typeof scene.priority === "string" ? scene.priority : typeof scene.priority === "number" ? (scene.priority > 0 ? `+${scene.priority}` : String(scene.priority)) : "0";
@@ -87,17 +87,17 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
   const out: string[] = [];
   const max = input.maxPaths ?? 12;
   const events = input.events ?? [];
-  // Stage 4: the moments of each city (a map scene, a date, the epilogue, the departure, an arrival, the hotel, a trip, a ticket
-  // counter). `place <place>` runs at the dates and the map scenes there: it is listed in their tables.
+  // Stage 4: the moments of each city (a map scene, the epilogue, the departure, an arrival, the hotel, a trip, a ticket
+  // counter). `place <place>` runs at the map scenes there: it is listed in their tables.
   for (const cityId of input.cityIds) {
     const moments = new Map<string, SceneEntry[]>();
     for (const scene of input.scenes.filter((item) => item.cityId === cityId)) for (const at of scene.at) {
       const keys = "place" in at ? events.filter((event) => event.placeId === at.place).flatMap((event) =>
-        event.dateId ? [`date ${event.dateId}`] : event.sceneId ? [`scene ${event.sceneId}`] : [])
+        event.sceneId ? [`scene ${event.sceneId}`] : [])
         : [Object.entries(at).map(([name, value]) => `${name} ${value}`).join(" ")];
       for (const key of keys) if (!moments.get(key)?.includes(scene)) moments.set(key, [...(moments.get(key) ?? []), scene]);
     }
-    const main: Record<string, string> = { date: "〔デート〕（告白なら「交際開始」の画面）", scene: "〔その場面〕", depart: "〔出発：品物を置いていく → 次の都市〕",
+    const main: Record<string, string> = { scene: "〔その場面〕（告白の場面で受け入れられたら「交際開始」の画面）", depart: "〔出発：品物を置いていく → 次の都市〕",
       arrive: "〔ロゴ〕→〔到着の会話〕", hotel: "〔眠る〕", trip: "〔移動〕", ticket: "〔入場〕",
       tour: "〔ツアーの行程：区間は移動の前の場面（番号の順）→ 移動、見学はその場面〕",
       observe: "〔観察の「進む」：場面は番号の順に1つずつ、終わると観察に戻る〕" };

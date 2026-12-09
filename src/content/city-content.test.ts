@@ -8,6 +8,7 @@ import { landmarkSceneId } from "../dev/scenario-builders";
 import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
+import travelData from "./generated/content/travel/milano.json";
 
 type Built = Awaited<ReturnType<typeof buildContent>>;
 /** Milan's finale: its map scene whose `# then:` opens the epilogue, the scene that clears the city (docs/17 stages 2c-3b, 3c-1). */
@@ -117,15 +118,19 @@ describe("Milan city content", () => {
     expect(result.epilogueScenarios).toBeGreaterThan(0);
   });
 
-  it("keeps the city date gated while allowing every unplayed normal date after the relationship ending", async () => {
+  it("keeps the city date gated, and makes every date a map scene the others do not wait for (docs/17 stage 4b)", async () => {
     const result = await buildContent(fixture, false);
-    const date = result.dates.find((item) => item.id === "milano_city_date_01")!;
-    expect(date.when).toEqual({ all: [{ count: { name: "milano_stories", atLeast: 1 } }, { cityCompleted: "milano" }] });
-    expect(date.choiceCount).toBe(2);
-    const normalDates = result.dates.filter((item) => item.kind === "normal");
-    expect(normalDates.length).toBeGreaterThan(1);
-    expect(normalDates.every((item) => item.allowAfterEnding)).toBe(true);
-    // Unlocking ordinary destinations does not require this city-specific date.
-    expect(normalDates.every((item) => !JSON.stringify(item.when ?? {}).includes(`"datePlayed":"${date.id}"`))).toBe(true);
+    const milan = result.scenes.scenes.filter((scene) => scene.cityId === cityData.id);
+    const dateIds = travelData.events.filter((event) => event.category === "date").map((event) => event.id);
+    const date = milan.find((item) => item.id === "milano_city_date_01")!;
+    expect(dateIds).toContain(date.id);
+    expect(date).toMatchObject({ at: [], when: { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { cityCompleted: "milano" }] },
+      done: { counts: ["dates"] } });
+    // Every date's map event starts a scene of its ID without # at:.
+    const dates = milan.filter((scene) => dateIds.includes(scene.id));
+    expect(dates.map((scene) => scene.id).sort()).toEqual([...dateIds].sort());
+    expect(dates.every((scene) => !scene.at.length)).toBe(true);
+    // Unlocking the other dates does not require this city-specific date.
+    expect(dates.every((scene) => !JSON.stringify(scene.when ?? {}).includes(`"sceneDone":"${date.id}"`))).toBe(true);
   });
 });

@@ -14,7 +14,7 @@ import { japaneseText } from "./text-language";
  */
 
 const signed = z.number().int().safe();
-export const SCENE_KINDS = ["scene", "date"] as const;
+export const SCENE_KINDS = ["scene"] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 /** Kinds the game places at a moment (差し込み); the others are main parts (a catalog points at them, or a tour leg's narration). */
 export const INSERTED_KINDS: readonly SceneKind[] = ["scene"];
@@ -24,9 +24,9 @@ export const relationshipDeltaSchema = z.object(Object.fromEntries(RELATIONSHIP_
 export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
 
 /**
- * A moment of `# at:` (2.3). `place <place>`: every map event's moment at that transport place (a scene's or a date's) and a
+ * A moment of `# at:` (2.3). `place <place>`: every map event's moment at that transport place (a scene's) and a
  * `# then: move` there (docs/17 stage 3c-2; the visits of landmarks are gone).
- * Stage 4: `date <date>`, `depart <city>` (opens only when the city has a next
+ * Stage 4: `depart <city>` (opens only when the city has a next
  * city), `arrive <city>` (the first city's is the opening), `hotel` (`any`: the scene's city's hotel) or `hotel <place>`,
  * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it) and `ticket <place>` (the ticket counter
  * of an admission there). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
@@ -36,7 +36,6 @@ export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
  */
 export const sceneAtSchema = z.union([
   z.object({ place: id }).strict(),
-  z.object({ date: id }).strict(),
   z.object({ depart: id }).strict(),
   z.object({ arrive: id }).strict(),
   z.object({ hotel: id }).strict(),
@@ -56,13 +55,6 @@ export const sceneAtSchema = z.union([
   z.object({ observe: id }).strict(),
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
-/**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a date. (A scene the map starts and an arrival's city-name
- * logo are passed by number: their negative scenes come before them, the positive after; docs/17 1-3, stage 2b. `after battle`, a
- * landmark's scene, went with the visits in docs/17 stage 3c-2: a positive number follows a map scene.)
- */
-export const AFTER_PARTS = ["date"] as const;
-export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /**
  * `# then: move <place> [by <mode>]` / `# then: <scene>` (`# then: epilogue` was removed in docs/17 stage 2c-3b: the epilogue is a scene): where the game goes right after the scene ends
@@ -96,14 +88,14 @@ export const sceneOptionSchema = z.object({
   memory: z.array(id).optional(),
   /** `# profile:` (docs/03 「噛み合い」): the reaction profile the choice resolves with. */
   profile: id.optional(),
-  /** Today's date effect (`# effect:`), for the dates not moved to tags. */
+  /** `# effect:`, the dates' former form (gone with the dates, docs/17 stage 4b): content:build stops it (A14). */
   effect: id.optional(),
   /** `# later` (「また今度」): the scene ends seen, not done. */
   later: z.literal(true).optional(),
   /**
-   * `# withhold` (告白を見送る; 2026-11-20 user decision): a choice of a confession that does not confess. The scene (or date)
+   * `# withhold` (告白を見送る; 2026-11-20 user decision): a choice of a confession that does not confess. The scene
    * ends done but decides nothing: the confession status stays as it was. Only a confession takes it: a `# confession` scene
-   * (docs/17 stage 4a), or a confession date's own knot (content:build).
+   * (docs/17 stage 4a; content:build).
    */
   withhold: z.literal(true).optional(),
   /** `# clear` (docs/17 stage 2b): choosing it clears the scene's city (as `# on_done: clear`, but only on this choice). */
@@ -127,10 +119,6 @@ export const sceneDoneSchema = z.object({
   clear: z.literal(true).optional(),
 }).strict();
 export type SceneDone = z.infer<typeof sceneDoneSchema>;
-
-/** Which main part a main scene is (a catalog points at it): a date (the guide is a knot of its landmark's scene from docs/17 stage 3b). */
-export const sceneMainSchema = z.object({ date: id }).strict();
-export type SceneMain = z.infer<typeof sceneMainSchema>;
 
 /**
  * `# confession` / `# confession: answer` (docs/17 stage 4a): the scene decides the confession. Its outcome is fixed from the
@@ -172,11 +160,10 @@ export const sceneEntrySchema = z.object({
   journeyId: id.optional(),
   /** Where the scene starts: its story file and, in a place file, its knot. */
   story: z.object({ storyId: z.string().regex(STORY_FILE_PATTERN), knot: id.optional() }).strict(),
-  main: sceneMainSchema.optional(),
   /** `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them). */
   at: z.array(sceneAtSchema),
-  /** `# priority:` (an inserted scene): a whole number, or after one main part of its moment. */
-  priority: z.union([signed, z.literal("after date")]).optional(),
+  /** `# priority:` (an inserted scene): a whole number. */
+  priority: signed.optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),
