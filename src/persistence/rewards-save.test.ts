@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { landmarks } from "../content";
-import { finishMapScene } from "../dev/scenario-builders";
+import { finishMapScene, landmarkSceneId } from "../dev/scenario-builders";
 import { createGame, type GameState } from "../domain/game";
 import { loadGame, saveGame, SAVE_KEY, type StorageLike } from "./index";
 
@@ -13,7 +13,8 @@ class MemoryStorage implements StorageLike {
 /** The city's first landmark's scene played through. */
 function currentResult(): GameState {
   const start = createGame();
-  const state = finishMapScene(start, landmarks.find((landmark) => landmark.cityId === start.currentCityId && landmark.sceneId)!.sceneId!);
+  const sceneId = landmarks.flatMap((landmark) => (landmark.cityId === start.currentCityId ? landmarkSceneId(landmark.id) ?? [] : []))[0]!;
+  const state = finishMapScene(start, sceneId);
   expect(state.doneSceneIds.length).toBeGreaterThan(0);
   return state;
 }

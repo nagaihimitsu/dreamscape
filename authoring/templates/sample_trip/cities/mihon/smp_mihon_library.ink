@@ -1,42 +1,42 @@
 // 【任意：特殊戦C】【場所のファイル】見本の図書室（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。見本の図書室と人物は架空。
 // - この1本に、図書室の観光案内と特殊戦C・証拠連結の会話を書く。書き方は朝市の場所のファイル（places/smp_mihon_market.ink）と同じ。
 //   knot の名前＝場面のID。本筋の knot の頭の札は # scene: だけ。1行目は INCLUDE modules.ink、次の行は -> DONE（VAR は書かない）。
-// - 本筋は、観光地の欄の scene: が指す場面（特殊戦C）。案内は頭の札のない普通の knot で、その場面が -> smp_mihon_library_guide -> で呼ぶ（段階3b）。
+// - 本筋は、地図の出来事と同じIDの場面（特殊戦C）。頭の # observe: mihon_library で観察の欄を開く（段階3c-2）。案内は頭の札のない
+//   普通の knot で、その場面が -> smp_mihon_library_guide -> で呼ぶ（段階3b）。
 // - 特殊戦Cを外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_library
+::: observation mihon_library
 name: 見本の図書室
 description: 司書のイオが、記録にない言い伝えは信じないと言う。
 image_asset: smp_img_mihon_library
-scene: smp_mihon_special_c_library
 clues: smp_obs_mihon_library_diary smp_obs_mihon_library_letters smp_obs_mihon_library_weather smp_obs_mihon_library_hours
 :::
 
 ::: clue smp_obs_mihon_library_diary
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 町の日誌
 description: 日誌には鐘の修理が何度も書かれているが、時計を直した記録はない。
 :::
 
 ::: clue smp_obs_mihon_library_letters
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 三時の招待状
 description: 『三時に広場で』と書いた古い招待状が、何通も残っている。
 :::
 
 ::: clue smp_obs_mihon_library_weather
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 天気の記録
 description: 時計が止まった年は、雨の多い年だった。
 :::
 
 ::: clue smp_obs_mihon_library_hours
-landmark: mihon_library
+observation: mihon_library
 kind: document
 title: 閉館の合図
 description: 図書室は今も、司書が手を三度たたいて閉館を知らせる。
@@ -196,7 +196,7 @@ wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残�
 // - 相手の紹介と結果の画面はない。場面は最後の行で終わる。
 === smp_mihon_library_records ===
 # scene
-# at: visit mihon_library
+# at: scene smp_mihon_special_c_library
 # priority: +1
 # person: smp_mihon_toma
 # speaker: narrator

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ハワー・マハルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-::: landmark jaipur_hawa_mahal
+::: observation jaipur_hawa_mahal
 name: Hawa Mahal
 description: A pink palace with countless small windows. On the sidewalk below it is a woman who has been selling vegetables for forty years.
 image_asset: gt_img_jaipur_hawa_mahal
-scene: gt_jaipur_main_hawa_mahal_battle
-observation: false
 clues:
 :::
 

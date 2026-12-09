@@ -12,7 +12,7 @@ INCLUDE modules.ink
 // 自分のを巻くと決めた道で eg_cairo_scarf_self（クイズの会話とギザで読む）。
 === eg_cairo_islamic_scarf ===
 # scene
-# at: visit cairo_islamic_cairo
+# at: scene eg_cairo_main_islamic_cairo_battle
 # priority: -1
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
@@ -64,30 +64,29 @@ INCLUDE modules.ink
 二人は、門の下に立った。
 -> END
 
-::: landmark cairo_islamic_cairo
+::: observation cairo_islamic_cairo
 name: イスラーム地区
 description: 城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。
 image_asset: eg_img_cairo_islamic_cairo
-scene: eg_cairo_main_islamic_cairo_battle
 clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
 :::
 
 ::: clue eg_obs_cairo_islamic_cairo_minaret
-landmark: cairo_islamic_cairo
+observation: cairo_islamic_cairo
 kind: hotspot
 title: 高い方のミナレット
 description: ミナレットは4本の計画だった。1361年、工事中の1本が倒れ、下の学校の子どもを含む約300人が亡くなり、残りは建てられなかった。今ある高い方は、マムルーク建築でいちばん高い。
 :::
 
 ::: clue eg_obs_cairo_islamic_cairo_dome
-landmark: cairo_islamic_cairo
+observation: cairo_islamic_cairo
 kind: hotspot
 title: 霊廟のドーム
 description: ドームの下は霊廟。スルタン・ハサンはモスクの完成前に殺され、遺体は見つからなかった。ここに眠るのは、幼い二人の息子。
 :::
 
 ::: clue eg_obs_cairo_islamic_cairo_roofline
-landmark: cairo_islamic_cairo
+observation: cairo_islamic_cairo
 kind: hotspot
 title: 屋上の縁
 description: モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。
@@ -389,7 +388,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 // 事実：ピラミッドは、もとは白くなめらかな化粧石に覆われていた。出典は scenes/catalog.json（Wikipedia「Great Pyramid of Giza」）。
 === eg_cairo_islamic_casing ===
 # scene
-# at: visit cairo_islamic_cairo
+# at: scene eg_cairo_main_islamic_cairo_battle
 # priority: +1
 # when: flag eg_letter_read_1
 # until: done eg_cairo_finale_battle

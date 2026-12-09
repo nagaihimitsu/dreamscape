@@ -95,44 +95,43 @@ INCLUDE modules.ink
 窓の外で、建物が少しずつまばらになっていった。
 -> END
 
-::: landmark cairo_saqqara
+::: observation cairo_saqqara
 name: サッカラ
 description: 階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。
 image_asset: eg_img_cairo_saqqara
-scene: eg_cairo_main_saqqara_battle
 clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_curse eg_clue_cairo_horemheb
 :::
 
 ::: clue eg_obs_cairo_saqqara_six_steps
-landmark: cairo_saqqara
+observation: cairo_saqqara
 kind: hotspot
 title: 六つの段
 description: 階段ピラミッドは台地から6段で立ち上がる。エジプトで最も古い巨大な石の建物とされる。
 :::
 
 ::: clue eg_obs_cairo_saqqara_limestone
-landmark: cairo_saqqara
+observation: cairo_saqqara
 kind: hotspot
 title: むき出しの石積み
 description: それまでの墓は日干しれんがで造られていた。ジェセル王の墓は、石灰岩をたくさん使った最初の建物で、かつては磨いた白い石灰岩で覆われていた。
 :::
 
 ::: clue eg_obs_cairo_saqqara_scaffold
-landmark: cairo_saqqara
+observation: cairo_saqqara
 kind: hotspot
 title: 下の段の足場
 description: この写真の足場は修復のためのもの。修復は2006年に始まり、14年かけて、2020年3月に見学が再開された。
 :::
 
 ::: clue eg_clue_cairo_saqqara_curse
-landmark: cairo_saqqara
+observation: cairo_saqqara
 kind: document
 title: 本物の呪いの文
 description: サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。
 :::
 
 ::: clue eg_clue_cairo_horemheb
-landmark: cairo_saqqara
+observation: cairo_saqqara
 kind: document
 title: 使われなかった将軍の墓
 description: 将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。
@@ -614,7 +613,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 // パン2を見ていれば、サイードの名で一言（毎朝、帰る前に一度だけ振り返る）。出典は scenes/catalog.json（Wikipedia「Pyramid of Djoser」）。
 === eg_cairo_saqqara_serdab ===
 # scene
-# at: visit cairo_saqqara
+# at: scene eg_cairo_main_saqqara_battle
 # priority: +1
 # when: flag eg_letter_read_1
 # until: done eg_cairo_finale_battle

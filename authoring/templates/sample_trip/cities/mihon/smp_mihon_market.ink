@@ -1,37 +1,37 @@
 // 【任意：特殊戦B】【場所のファイル】見本の朝市（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。見本の朝市と人物は架空。
 // - この1本に、朝市の観光案内と特殊戦B・矛盾追及の会話を書く。knot の名前＝場面のID（保存に入る）。knot の行のすぐ下の札（頭の札）
-//   # scene: で種類を決める。本筋の knot には # at:・# priority:・# repeat: を書かない（本筋は観光地の訪問で始まる）。
+//   # scene: で種類を決める。本筋の knot には # at:・# priority:・# repeat: を書かない（本筋は地図から行くと始まる）。
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
-// - 本筋は、観光地の欄の scene: が指す場面（特殊戦B）。案内は頭の札のない普通の knot で、その場面が -> smp_mihon_market_guide -> で呼ぶ（段階3b）。
+// - 本筋は、地図の出来事と同じIDの場面（特殊戦B）。頭の # observe: mihon_market で観察の欄を開く（段階3c-2）。案内は頭の札のない
+//   普通の knot で、その場面が -> smp_mihon_market_guide -> で呼ぶ（段階3b）。
 // - 特殊戦Bを外すときは、このファイルごと外す（README の「任意の部分」）。
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_market
+::: observation mihon_market
 name: 見本の朝市
 description: パン屋のサラが、街の人は時間を守らないと怒っている。
 image_asset: smp_img_mihon_market
-scene: smp_mihon_special_b_market
 clues: smp_obs_mihon_market_rain smp_obs_mihon_market_timer smp_obs_mihon_market_rows
 :::
 
 ::: clue smp_obs_mihon_market_rain
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: 雨の日の休み
 description: 朝市は雨の日だけ休む。
 :::
 
 ::: clue smp_obs_mihon_market_timer
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: パン屋の砂時計
 description: パン屋は焼き時間を砂時計で計り、パンを一度も焦がしたことがないと言われる。
 :::
 
 ::: clue smp_obs_mihon_market_rows
-landmark: mihon_market
+observation: mihon_market
 kind: document
 title: 店の並び
 description: 朝市の店の並びは、何代も同じ順番のまま。
@@ -45,7 +45,7 @@ description: 焼きたてを食べてほしいのに、客は好きな時間に�
 
 // ───── 案内（頭の札のない普通の knot。下の特殊戦Bの場面が最初に呼ぶ。段階3b）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
-// - 観光地（::: landmark mihon_market）の scene: が特殊戦の場面なので、訪ねると特殊戦の場面が始まり、最初にこの案内を読む。
+// - 地図から朝市へ行くと特殊戦の場面が始まり、最初にこの案内を読む。
 // - 最初の行の # photo: は、朝市の絵（public/assets/album/smp_album_market.webp）をアルバムに入れる例（説明の札なし）。
 // - 2行目の # term: は、旅の図鑑の言葉（glossary/terms.json の架空の「三時パン」）の札の例。その言葉が初めて出る行の前に置くと、
 //   その行で会話の窓の下に写真と1行の説明のカードが出て、旅の図鑑に入る（同じセーブでは二度と出ない）。
@@ -63,7 +63,7 @@ description: 焼きたてを食べてほしいのに、客は好きな時間に�
 わ、三時パンのいい匂い。……でもあの人、なんだか怒ってない？
 ->->
 
-// ───── 特殊戦B・矛盾追及（地図から行く場面：地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問で始まる。docs/17 段階2c-2）。
+// ───── 特殊戦B・矛盾追及（地図から行く場面：地図の出来事と同じID。docs/17 段階2c-2、3c-2）。
 // - 頭の札：題 # title:、相手 # person:（最初に書く）。推理の資料と正解は、データファイルの scenes/catalog.json のこの場面の reasoning
 //   （kind: "contradiction"）。1本の流れ：クイズの欄（::: quiz）でクイズ、-> reasoning -> が止まる所（資料を選ぶ画面）。
 //   ここでは第1問の後・第2問の前に止まる。主張は手伝いの knot <バトル>_claim に書き、止まる所の前に -> <バトル>_claim -> で流す

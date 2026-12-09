@@ -248,37 +248,36 @@ INCLUDE modules.ink
 そう言って、ラシードは足を引きずりながら、寝台車の乗り口の方へ歩いていった。
 -> END
 
-::: landmark luxor_station
+::: observation luxor_station
 name: ルクソール駅
 description: ルクソールの東岸の町の、鉄道の駅。カイロへ向かう夜行の列車が、ここから北へ発つ。
 image_asset: eg_img_luxor_corniche
-observation: false
 clues: eg_clue_luxor_hazem_photos eg_clue_luxor_day_train_ticket eg_clue_luxor_salah_ledger eg_clue_luxor_platform_board
 :::
 
 ::: clue eg_clue_luxor_hazem_photos
-landmark: luxor_station
+observation: luxor_station
 kind: document
 title: ハーゼムの携帯の写真
 description: 舟を露店へ持っていく前の晩に、ハーゼムが祖母の工房の作業台で撮った写真。写っている舟は十一艘。腹の板を外して、中の空っぽを見せているのは、そのうちの十艘。
 :::
 
 ::: clue eg_clue_luxor_day_train_ticket
-landmark: luxor_station
+observation: luxor_station
 kind: document
 title: 座席の夜行の切符
 description: ハーゼムがカイロからルクソールまで乗った、座席の夜行の切符。発車は、二人が南行きの列車で発った夜の、少しあと。
 :::
 
 ::: clue eg_clue_luxor_salah_ledger
-landmark: luxor_station
+observation: luxor_station
 kind: document
 title: サラーハの帳面の一頁
 description: ハーゼムの借りの残りと、返す約束の日。約束の日は、今月の末。几帳面な字で、利子の計算まで書いてある。
 :::
 
 ::: clue eg_clue_luxor_platform_board
-landmark: luxor_station
+observation: luxor_station
 kind: document
 title: ホームの案内板
 description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛かっている。どのくらい遅れるかは、書いていない。

@@ -347,9 +347,8 @@ export function parseDone(values: readonly string[]): SceneDone {
   return done;
 }
 
-/** The moments of 2.3 (stage 4 added all but the visits; tour stages 2b and 3 add a tour's steps). */
+/** The moments of 2.3 (stage 4; tour stages 2b and 3 add a tour's steps; the visits went in docs/17 stage 3c-2). */
 const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[] = [
-  { pattern: /^visit\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ visit: match[1] }) },
   { pattern: /^place\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ place: match[1] }) },
   { pattern: /^date\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ date: match[1] }) },
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
@@ -378,13 +377,17 @@ export function parseAt(value: string): SceneAt {
   if (/^finale\s/u.test(value.trim())) throw new Error(`# at: finale <city> is gone: write # at: scene <the finale's scene> (docs/17 stage 2c-3a): ${value}`);
   // docs/17 stage 2c-3b: the epilogue is a scene; the scenes around it are at that scene.
   if (/^epilogue\s/u.test(value.trim())) throw new Error(`# at: epilogue <city> is gone: write # at: scene <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
+  // docs/17 stage 3c-2: a landmark's visit is the scene its map event opens.
+  if (/^visit(\s|$)/u.test(value.trim()))
+    throw new Error(`# at: visit は使えません。地図の出来事が始める場面のまわりは # at: scene <場面>（地図の出来事と同じID）、その場所の出来事どれでもなら ` +
+      `# at: place <場所> と書きます（# at: visit is gone: write # at: scene <scene> or # at: place <place>; docs/17 stage 3c-2）: ${value}`);
   for (const form of AT_FORMS) {
     const match = form.pattern.exec(value.trim());
     if (match) return form.read(match);
   }
-  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, depart <city>, ` +
+  throw new Error(`# at: takes place <place>, date <date>, depart <city>, ` +
     `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop>, scene <scene> ` +
-    `or observe <landmark>: ${value}`);
+    `or observe <observation>: ${value}`);
 }
 
 /**
@@ -393,7 +396,7 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const afters: Record<string, readonly AfterPart[]> = {
-    visit: ["battle"], place: ["battle", "date"], date: ["date"], arrive: [],
+    place: ["date"], date: ["date"], arrive: [],
     depart: [], hotel: [], trip: [], ticket: [], tour: [], shop: [], scene: [], observe: [],
   };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
@@ -402,7 +405,7 @@ export function positionProblem(at: SceneAt, priority: number | `after ${AfterPa
     if (!afters[kind].includes(part)) return `# at: ${name} has no ${priority} (A2; ${afters[kind].length ? `it has ${afters[kind].map((item) => `after ${item}`).join(", ")}` : "write a negative or a positive number"})`;
   }
   if (typeof priority === "number" && priority > 0 && (kind === "trip" || kind === "ticket" || kind === "depart"))
-    return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the visit's)`;
+    return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the map event's)`;
   return undefined;
 }
 
@@ -422,7 +425,7 @@ export type PlaceHead = {
   sources?: "none";
   /** A date's `# hint:` (2026-11-13): its locked card's words in free time while its map condition does not hold. */
   hint?: string;
-  /** `# observe: <landmark>` (docs/17 stage 3a): the landmark whose observation the scene's `-> observe ->` opens. */
+  /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
   observe?: string;
 };
 
@@ -445,7 +448,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   if (written === "arrival")
     throw new Error(`# scene: arrival is now a bare # scene with # at: arrive <city> and a positive # priority: (${knot.name}; docs/17 stage 1-3: the city-name logo comes first)`);
   if (written === "guide")
-    throw new Error(`# scene: guide is gone (${knot.name}; docs/17 stage 3b): a guide is read in its landmark's scene. Make it a plain ` +
+    throw new Error(`# scene: guide is gone (${knot.name}; docs/17 stage 3b): a guide is read in a scene. Make it a plain ` +
       `knot without head tags (its # person: goes to the scene's head) and call it from the scene with -> ${knot.name} ->`);
   // A bare `# scene`: a scene of no other kind (the game places it at its # at:).
   const kind = written || "scene";
@@ -457,10 +460,14 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   if (priorityText !== undefined) {
     // docs/17 stage 3a: the observation's scenes are a moment of their own, in number order.
     if (/^after\s+observe$/u.test(priorityText))
-      throw new Error(`# priority: after observe is gone: write # at: observe <landmark> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
-    // docs/17 stage 3b: the guide is in the landmark's scene, no part of its own.
+      throw new Error(`# priority: after observe is gone: write # at: observe <observation> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
+    // docs/17 stage 3b: the guide is in the scene, no part of its own.
     if (/^after\s+guide$/u.test(priorityText))
-      throw new Error(`# priority: after guide is gone: the guide is read in the landmark's scene; write a negative number, after battle or a positive number (${knot.name}; docs/17 stage 3b)`);
+      throw new Error(`# priority: after guide is gone: the guide is read in the scene; write a negative or a positive number (${knot.name}; docs/17 stage 3b)`);
+    // docs/17 stage 3c-2: a landmark's scene is a map scene: the scenes after it are written by a positive number.
+    if (/^after\s+battle$/u.test(priorityText))
+      throw new Error(`# priority: after battle は使えません。地図の出来事が始める場面のあとは、正の数（# priority: +1）と書きます` +
+        `（# priority: after battle is gone: write a positive number; docs/17 stage 3c-2）(${knot.name})`);
     const after = /^after\s+([a-z]+)$/u.exec(priorityText);
     if (after && (AFTER_PARTS as readonly string[]).includes(after[1])) priority = priorityText as PlaceHead["priority"];
     else if (/^[+-]?[0-9]+$/u.test(priorityText)) {
@@ -509,16 +516,20 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
 
 /**
  * The map events that start a scene (docs/17 stage 2b): their ID is a knot whose head says `# scene` and no `# at:`, read from the
- * place files' sources (for the tools that do not build the scene table: journey:readiness).
+ * place files' sources (for the tools that do not build the scene table: journey:readiness), with the observation it opens
+ * (`# observe:`).
  */
-export function mapSceneIds(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>): string[] {
-  return eventIds.filter((eventId) => {
+export function mapScenes(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>):
+  { id: string; observe?: string }[] {
+  return eventIds.flatMap((eventId) => {
     const storyId = knotFiles.get(eventId);
     const text = storyId === undefined ? undefined : source(storyId);
-    if (storyId === undefined || text === undefined) return false;
+    if (storyId === undefined || text === undefined) return [];
     try {
       const head = readPlaceFile(storyId, text).knots.find((item) => item.name === eventId)?.head ?? [];
-      return head.some((tag) => tag.key === "scene" && tag.value === "") && !head.some((tag) => tag.key === "at");
-    } catch { return false; }
+      if (!head.some((tag) => tag.key === "scene" && tag.value === "") || head.some((tag) => tag.key === "at")) return [];
+      const observe = head.find((tag) => tag.key === "observe")?.value;
+      return [{ id: eventId, ...(observe ? { observe } : {}) }];
+    } catch { return []; }
   });
 }

@@ -4,72 +4,71 @@ INCLUDE modules.ink
 // ブレラ絵画館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦C、道中交流とデート。
 
-::: landmark brera_case
+::: observation brera_case
 name: ブレラ絵画館
 description: ブレラで衣装係と演出家が、同じ布の端を持っている。
 image_asset: brera_courtyard_case_photo
-scene: milano_brera_c01
 clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
 :::
 
 ::: clue brera_original_altar
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 記録１：カメリーノの祭壇
 description: クリヴェッリのカメリーノ祭壇画は、もともとカメリーノのサン・ドメニコ教会の主祭壇に置かれていた。ブレラ宮殿中庭の写真に、この絵は写っていない。
 :::
 
 ::: clue brera_collection_transfer
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 記録２：ミラノへ届いた箱
 description: 公式の作品解説によると、カメリーノの祭壇画は1811年にブレラへ届いた。ナポレオン政権下、委員は各地の絵を学生が学べる収集を目指し、マルケの教会などから作品を徴発した。
 :::
 
 ::: clue brera_distributed_panels
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 別々の場所に残る板絵
 description: 作品解説では、三つの主要画面はブレラに残り、上部の三点は取引を経てフランクフルトとベルンに分かれたと説明される。中庭の写真からは板絵の細部を確かめられない。
 :::
 
 ::: clue brera_collection_origins
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 別の収集：絵画館の始まり
 description: ブレラ絵画館は1809年に正式に設立された。その前にも、学校の学生が作品を学べるよう収集があった。この一般的な沿革だけでは、個別の作品の元の場所はわからない。
 :::
 
 ::: clue brera_mantegna_purchase
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 別の作品：ローマから来た絵
 description: 公式解説によると、マンテーニャの《死せるキリスト》はボッシがローマの美術商のもとで見つけ、1824年にブレラに入った。カメリーノの祭壇画とは別の作品。
 :::
 
 ::: clue brera_colours
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 画面の内側・衣装
 description: 美術館は赤と緑、青と白などの衣装の配色を、イタリアとフランスの旗への暗示と解説している。
 :::
 
 ::: clue brera_show
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 画面の外側・最初の観客
 description: 1859年、統一運動の進展を祝うブレラの展覧会で《接吻》が発表された。
 :::
 
 ::: clue brera_view
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 別作品の視点
 description: マンテーニャ《死せるキリスト》では身体の短縮表現が鑑賞者を場面に引き込む。
 :::
 
 ::: clue brera_legacy
-landmark: brera_case
+observation: brera_case
 kind: document
 title: 収蔵のきっかけ
 description: 《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。

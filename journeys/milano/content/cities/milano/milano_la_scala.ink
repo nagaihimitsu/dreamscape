@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // スカラ座の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦B、道中交流（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
 
-::: landmark la_scala_case
+::: observation la_scala_case
 name: スカラ座
 description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
 image_asset: la_scala_date_photo
-scene: milano_la_scala_b01
 clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
 :::
 
 ::: clue scala_ducal_fire
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 先代劇場の火災
 description: 1776年、火災で失われたのはスカラ座ではなく、その前にあったドゥカーレ劇場。スカラ座はその後に建設された。この写真に火災の様子は写っていない。
 :::
 
 ::: clue scala_air_raid
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 空襲で傷ついた劇場
 description: 公式の劇場史には、1943年8月の空襲でスカラ座が大きな被害を受けたとある。現在の外観の写真は当時の被害を示すものではない。
 :::
 
 ::: clue scala_reopening
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 再開の前と、再開の日
 description: 記録によると、スカラ座は1946年5月に演奏会とともに再開した。その正式な再開より前、戦災を受けた劇場での演奏では、観客が普通の椅子に座ったという。再開の記念公演とは別の出来事として読み分けたい。日付だけでは、建物が閉じた原因までは特定できない。
 :::
 
 ::: clue scala_mobile
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 平土間の椅子
 description: 初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。
 :::
 
 ::: clue scala_box
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 桟敷の内装
 description: 桟敷を所有する家族は、各々の好みで内装を選ぶことができた。
 :::
 
 ::: clue scala_light
-landmark: la_scala_case
+observation: la_scala_case
 kind: document
 title: 客席を照らす灯り
 description: 電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。

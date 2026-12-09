@@ -205,8 +205,8 @@ export async function placeSave(page: Page, journeyId: string, builder: string, 
 
 /**
  * placeSave with a story scene on screen: the journey's new game (scenario-builders' newJourney)
- * with the first landmark that Debug lists in its first city visited (openLandmarkVisitAt: its scene, the guide's lines first;
- * docs/17 stage 3b), at the visit's first line. Returns the saved state. Development server only.
+ * with the scene of the first landmark that Debug lists in its first city opened as its map event opens it (openLandmarkAt: the
+ * guide's lines first; docs/17 stages 3b, 3c-2), at the scene's first line. Returns the saved state. Development server only.
  */
 export async function placeGuideSave(page: Page, journeyId: string): Promise<GameState> {
   const result = await page.evaluate(async ({ journeyId, modules }) => {
@@ -216,9 +216,9 @@ export async function placeGuideSave(page: Page, journeyId: string): Promise<Gam
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
     const start = builders.newJourney(journeyId, ["航", "澪"]);
     const landmark = debugTargets(start.currentCityId).tourism.find((target: { unavailable?: string }) => !target.unavailable);
-    return saveGame(journeyStorage(localStorage, journeyId), builders.openLandmarkVisitAt(start, landmark.id));
+    return saveGame(journeyStorage(localStorage, journeyId), builders.openLandmarkAt(start, landmark.id));
   }, { journeyId, modules: devModules });
-  expect(result, `placing a landmark's visit as the ${journeyId} save`).toEqual({ ok: true });
+  expect(result, `placing a landmark's scene as the ${journeyId} save`).toEqual({ ok: true });
   return readSave(page, journeyId);
 }
 

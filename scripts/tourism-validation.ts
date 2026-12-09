@@ -1,19 +1,17 @@
-import { hasObservation, observationPhotoIds, type LandmarkDefinition, type TourismCatalog } from "../src/content/tourism-schemas";
+import { observationPhotoIds, type LandmarkDefinition, type TourismCatalog } from "../src/content/tourism-schemas";
 import { unique } from "./content-validation-utils";
 
 /**
- * The problem with a landmark's further observation photos (observationImageAssetIds), if any: one not in the catalog's
- * assets, the landmark's own photo again, or photos at a landmark without an observation (observation: false).
+ * The problem with an observation's further photos (observationImageAssetIds), if any: one not in the catalog's assets, or the
+ * observation's own photo again.
  */
 export function observationPhotoProblem(landmark: LandmarkDefinition, catalog: Pick<TourismCatalog, "assets">): string | undefined {
   const more = landmark.observationImageAssetIds;
   if (!more?.length) return undefined;
-  const head = `観光地 ${landmark.id} の観察の写真（observationImageAssetIds）`;
-  if (!hasObservation(landmark))
-    return `${head}は、観察のない観光地（observation: false）には書けません（No observation photos without an observation: ${landmark.id}）`;
+  const head = `観察 ${landmark.id} の写真（observationImageAssetIds）`;
   if (more.includes(landmark.imageAssetId))
-    return `${head}に、観光地の写真（imageAssetId: ${landmark.imageAssetId}）をもう一度書いています。観察の1枚目は imageAssetId なので、2枚目からを書いてください` +
-      `（The landmark's own photo again in its observation photos: ${landmark.id}）`;
+    return `${head}に、観察の写真（imageAssetId: ${landmark.imageAssetId}）をもう一度書いています。観察の1枚目は imageAssetId なので、2枚目からを書いてください` +
+      `（The observation's own photo again in its photos: ${landmark.id}）`;
   const unknown = more.find((assetId) => !catalog.assets.some((asset) => asset.id === assetId));
   if (unknown)
     return `${head}の ${unknown} が、tourism/catalog.json の assets にありません（Unknown observation photo: ${landmark.id}/${unknown}）`;
@@ -21,8 +19,8 @@ export function observationPhotoProblem(landmark: LandmarkDefinition, catalog: P
 }
 
 /**
- * A city's landmarks, their photos and clues. A landmark's guide and observation are in its scene (docs/17 stage 3b), walked as
- * that scene. The image files themselves are checked by checkTourismImages (content-images.ts).
+ * A city's observations (`::: observation`; docs/17 stage 3c-2), their photos and clues. A scene opens an observation (`# observe:`),
+ * walked as that scene. The image files themselves are checked by checkTourismImages (content-images.ts).
  */
 export function validateTourism(
   catalog: TourismCatalog,

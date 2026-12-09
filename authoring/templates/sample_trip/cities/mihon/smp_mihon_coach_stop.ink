@@ -2,8 +2,8 @@
 // - この1本に、時点に置くクイズの場面を書く（docs/17 段階2c-1。前は # scene: battle に # at: を書く「時点のクイズ」だった）。
 //   クイズの場面は、ふつうの場面（# scene）に、相手の # person:、::: quiz の欄（問題）、-> reasoning ->（推理クイズ）を書いたもの。
 //   推理の資料（どの手がかりを出すか・正しい手がかり）は、データファイルの scenes/catalog.json の reasoning に書く。
-// - 観光地 mihon_coach_stop（tourism/catalog.json）は、推理の手がかりを持つだけで、地図の出来事も、案内・観察・クイズもない
-//   （observation: false、battle: を書かない）。
+// - 観察の欄 mihon_coach_stop（::: observation）は、推理の手がかりを持つだけで、開く場面（# observe: mihon_coach_stop）がない。
+//   開く場面のない観察の手がかりは、場面（# clue:・# on_done: clue）でだけ手がかり帳に入る（段階3c-2）。
 // - 頭の # at: scene smp_mihon_epilogue と # priority: -3 で、都市のエピローグの時点の手番として、エピローグの前（-2・-1 の場面より先）に流れる。
 //   ほかの場面と同じく、どの時点にも置け、# then: も書ける。
 // - # when: は、番が来たときに調べる条件。手がかり smp_obs_mihon_coach_bell は、時計塔の鐘の会話で「下から見上げておく」を選ぶと
@@ -15,30 +15,29 @@
 INCLUDE modules.ink
 -> DONE
 
-::: landmark mihon_coach_stop
+::: observation mihon_coach_stop
 name: 見本の停留所
 description: 時計塔の下にある、乗合馬車の架空の停留所。地図の出来事はなく、街を出る前の推理クイズの手がかりだけを持つ。
 image_asset: smp_img_mihon_clock_tower
-observation: false
 clues: smp_obs_mihon_coach_bell smp_obs_mihon_coach_timetable smp_obs_mihon_coach_trough
 :::
 
 ::: clue smp_obs_mihon_coach_bell
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 夕方の鐘の合図
 description: 乗合馬車は塔の時計ではなく、夕方の鐘を合図に出る。（時計塔の鐘の下で、トーマに聞いた）
 :::
 
 ::: clue smp_obs_mihon_coach_timetable
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 色あせた時刻表
 description: 停留所の時刻表は色あせて、行き先の街の名前しか読めない。
 :::
 
 ::: clue smp_obs_mihon_coach_trough
-landmark: mihon_coach_stop
+observation: mihon_coach_stop
 kind: document
 title: 馬の水桶
 description: 停留所の水桶は、毎朝いっぱいに満たされる。

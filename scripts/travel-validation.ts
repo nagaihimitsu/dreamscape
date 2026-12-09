@@ -8,8 +8,8 @@ export function validateTravelContent(
   settings: { hotelPlaceId: string; storyBackgroundId?: string },
   cityId: string,
   dates: DateDefinition[],
-  /** The city's landmarks, with their scenes (`scene:`; docs/17 stage 3c-1: its map event is at the landmark's place). */
-  landmarks: readonly { id: string; sceneId?: string }[],
+  /** The city's observations (`::: observation`): a place lists its own (`landmarkIds`; its picture and name). */
+  landmarks: readonly { id: string }[],
   destinationIds: readonly string[],
   backgrounds: Record<string, unknown>,
   options: { allowPendingContent?: boolean; plannedLandmarkIds?: readonly string[]; rentalModeIds?: readonly string[];
@@ -79,14 +79,9 @@ export function validateTravelContent(
       } else throw new Error(`Invalid pending travel event: ${event.id}`);
       continue;
     }
-    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5). A landmark's scene
-    // (docs/17 stage 3c-1) is at its landmark's place; another scene's place is authored in the travel data.
-    if (options.sceneIds?.includes(event.id)) {
-      const landmark = landmarks.find((item) => item.sceneId === event.id);
-      if (landmark && !place.landmarkIds?.includes(landmark.id))
-        throw new Error(`Travel landmark place mismatch: ${event.id}/${landmark.id}`);
-      continue;
-    }
+    // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5); its place is
+    // authored in the travel data.
+    if (options.sceneIds?.includes(event.id)) continue;
     if (!date) throw new Error(`Unknown or invalid main travel event: ${event.id}`);
     if (event.category !== "date")
       throw new Error(`Travel date category mismatch: ${event.id}`);

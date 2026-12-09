@@ -17,30 +17,29 @@ INCLUDE modules.ink
 //   （新しい習わしが目の前でできる。フラグ eg_luxor_scarab_eight。北行きの寝台でハーゼムが一言読む）。
 // - 願いの中身（彼女の）は誰も言わない（何がかなうとされるかは未確認なので、台詞にしない）。
 
-::: landmark luxor_karnak
+::: observation luxor_karnak
 name: カルナック神殿
 description: ナイルの東岸の、アメン神の大神殿。古代の名はイペト・スウト（いちばん選ばれた場所）。奥に聖なる池がある。
 image_asset: eg_img_luxor_karnak
-scene: eg_luxor_main_karnak_battle
 clues: eg_obs_luxor_karnak_rams eg_obs_luxor_karnak_pylon eg_obs_luxor_karnak_axis
 :::
 
 ::: clue eg_obs_luxor_karnak_rams
-landmark: luxor_karnak
+observation: luxor_karnak
 kind: hotspot
 title: 羊の頭のスフィンクス
 description: 入口の両側に並ぶ羊の頭のスフィンクスは、もとは船着き場から第2塔門へ続く道に並んでいた。今の第1塔門を建てたときに、脇へ移された。
 :::
 
 ::: clue eg_obs_luxor_karnak_pylon
-landmark: luxor_karnak
+observation: luxor_karnak
 kind: hotspot
 title: 未完成の塔門
 description: 今の第1塔門は第30王朝に建て始めたが、最後まで完成しなかった。幅113m、厚さ15m。内側に積まれた日干しれんがが、どう建てたかの手がかりになっている。
 :::
 
 ::: clue eg_obs_luxor_karnak_axis
-landmark: luxor_karnak
+observation: luxor_karnak
 kind: hotspot
 title: 門の奥へ続く道
 description: アメン大神殿は、東西の軸に沿って建つ。けれど例外的に、南北の軸も持っている。

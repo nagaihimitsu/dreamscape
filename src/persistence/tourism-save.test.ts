@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { landmarks, tourismClues } from "../content";
+import { landmarks, sceneGivenClueIds, tourismClues } from "../content";
 import { createGame } from "../domain/game";
-import { discoverClue, openLandmarkVisit } from "../domain/tourism";
+import { discoverClue } from "../domain/tourism";
+import { landmarkSceneId, openLandmarkAt } from "../dev/scenario-builders";
 import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "./index";
 import { readGuide } from "../../tests/fixtures/read-guide";
 
@@ -15,7 +16,7 @@ describe("tourism saves protect inconsistent input", () => {
   it.each([
     "unknown-clue",
     "duplicate-clue",
-    "unvisited-clue",
+    "unopened-clue",
     "unknown-scene",
     "hash",
     "snapshot",
@@ -23,9 +24,9 @@ describe("tourism saves protect inconsistent input", () => {
     "unknown-version",
   ])("retains raw %s data without deleting or overwriting it", (kind) => {
     const landmark = landmarks.find((item) => item.id === "duomo_milano")!;
-    // The visit runs the landmark's scene, its guide and observation in it (docs/17 stage 3b).
-    let state = openLandmarkVisit(createGame(), landmark.id, false);
-    expect(state.activeScene?.sceneId).toBe(landmark.sceneId);
+    // The landmark's map scene, its guide and observation in it (docs/17 stages 3b, 3c-2).
+    let state = openLandmarkAt(createGame(), landmark.id);
+    expect(state.activeScene?.sceneId).toBe(landmarkSceneId(landmark.id));
     if (kind.includes("clue")) {
       state = readGuide(state);
       const clue = tourismClues.find((item) => item.landmarkId === landmark.id)!;
@@ -39,7 +40,9 @@ describe("tourism saves protect inconsistent input", () => {
     if (kind === "unknown-clue") corrupted.discoveredClueIds = ["missing"];
     if (kind === "duplicate-clue")
       corrupted.discoveredClueIds.push(corrupted.discoveredClueIds[0]);
-    if (kind === "unvisited-clue") corrupted.visitedLandmarkIds = [];
+    // A clue of another observation, which no started scene opens and no scene gives.
+    if (kind === "unopened-clue") corrupted.discoveredClueIds = [tourismClues.find((item) => item.landmarkId !== landmark.id &&
+      !sceneGivenClueIds().has(item.id))!.id];
     if (kind === "unknown-scene") active.sceneId = "missing";
     if (kind === "hash") active.contentHash = "outdated";
     if (kind === "snapshot") active.storyState = "{}";

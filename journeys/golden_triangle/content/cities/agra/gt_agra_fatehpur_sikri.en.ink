@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ファテープル・シークリーの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_fatehpur_sikri
+::: observation agra_fatehpur_sikri
 name: Fatehpur Sikri
 description: A red stone city left on a ridge. On the stone steps of the huge gate, a man who read the inscription has collapsed.
 image_asset: gt_img_agra_fatehpur_sikri
-scene: gt_agra_main_fatehpur_sikri_battle
-observation: false
 clues:
 :::
 

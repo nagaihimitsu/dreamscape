@@ -13,7 +13,7 @@ import { activeSceneEntry } from "../../../src/domain/scene";
 import { answerSceneQuiz } from "../../../src/domain/scene-quiz";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
-import { cityEpilogueId, cityFinaleSceneId, correctAnswer, playFinale, sceneCallStep, startMapScene, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { cityEpilogueId, cityFinaleSceneId, correctAnswer, landmarkSceneId, playFinale, sceneCallStep, startMapScene, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 type Save = (state: GameState) => GameState;
 const firstAction = (state: GameState) => applyPlayerAction(state, playerActionChange(listPlayerActions(state)[0], () => 0), () => 0);
@@ -117,8 +117,8 @@ describe("authored Golden Triangle journey", () => {
       if (cityId === "agra") expect(welcomedAlbum.slice(arrivalAlbum.length).map((entry) => entry.imageId)).toContain("gt_album_a006");
       // Only Delhi's arrival gives something when it ends: Kamla's memo (its knot's head # on_done: item).
       expect(welcomedInventory).toEqual({ ...arrivalInventory, ...(cityId === "delhi" ? { gt_delhi_kamla_memo: "held" } : {}) });
-      // The city's landmarks with their scenes (its map events; docs/17 stage 3c-1).
-      const main = landmarks.filter((landmark) => landmark.cityId === cityId && landmark.sceneId).reverse();
+      // The city's landmarks with their scenes (its map events; docs/17 stages 3c-1, 3c-2).
+      const main = landmarks.filter((landmark) => landmark.cityId === cityId && landmarkSceneId(landmark.id)).reverse();
       // The six dates at a destination.
       const ownDates = dates.filter((date) => date.chapterId === cityId && date.kind === "normal");
       expect(main).toHaveLength(4);
@@ -126,9 +126,9 @@ describe("authored Golden Triangle journey", () => {
       expect(ownDates.every((date) => !isDateUnlockedForTravel(state, date.id))).toBe(true);
       // Reverse the catalog order: sightseeing remains freely ordered.
       for (const [index, landmark] of main.entries()) {
-        state = startMapScene(state, landmark.sceneId!);
-        // The landmark's visit: its scene (its guide and quiz in it; docs/17 stage 3b) and the scenes after it.
-        expect(state.occasion?.landmarkId).toBe(landmark.id);
+        state = startMapScene(state, landmarkSceneId(landmark.id)!);
+        // The landmark's scene as its map event opens it (its guide and quiz in it; docs/17 stages 3b, 3c-2) and the scenes after it.
+        expect(state.occasion).toMatchObject({ kind: "scene", sceneId: landmarkSceneId(landmark.id) });
         state = playVisit(state, true);
         expect(state.completedCityIds).not.toContain(cityId);
         if (index === 0) {
@@ -220,7 +220,7 @@ it("finishes the three-city story without any date or optional memory, in altern
       state = firstAction(state);
     }
     // The city's landmarks' scenes and its last map scene, the finale's (its map events; docs/17 stage 3c-1).
-    const main = landmarks.filter((landmark) => landmark.cityId === city.id && landmark.sceneId).map((landmark) => landmark.sceneId!);
+    const main = landmarks.filter((landmark) => landmark.cityId === city.id && landmarkSceneId(landmark.id)).map((landmark) => landmarkSceneId(landmark.id)!);
     const order = [[1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0]][cityIndex];
     const finale = cityFinaleSceneId(city.id)!;
     for (const [position, sceneId] of [...order.map((index) => main[index]), finale].entries()) {

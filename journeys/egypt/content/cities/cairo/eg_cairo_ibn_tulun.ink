@@ -21,44 +21,43 @@ INCLUDE modules.ink
 //   * 突かれた後、彼女は自分で井戸をのぞく。映ったのは自分の顔（笑い）。それを見て、ラナは友だちに電話をかける。
 //   * らせんの塔の会話で、彼女が自分で「上ってみたい」と言い、帰りに今度は二人で井戸をのぞく。
 
-::: landmark cairo_ibn_tulun
+::: observation cairo_ibn_tulun
 name: イブン・トゥールーン・モスク
 description: らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。
 image_asset: eg_img_cairo_ibn_tulun
-scene: eg_cairo_special_c_ibn_tulun
 clues: eg_obs_cairo_ibn_tulun_spiral eg_clue_cairo_ibn_tulun_ark_hill eg_clue_cairo_ibn_tulun_flood_well eg_clue_cairo_ibn_tulun_samarra eg_clue_cairo_ibn_tulun_cretan_house
 :::
 
 ::: clue eg_obs_cairo_ibn_tulun_spiral
-landmark: cairo_ibn_tulun
+observation: cairo_ibn_tulun
 kind: hotspot
 title: 外の螺旋の階段
 description: ミナレットの外側を、階段が螺旋に巻いて上っていく。
 :::
 
 ::: clue eg_clue_cairo_ibn_tulun_ark_hill
-landmark: cairo_ibn_tulun
+observation: cairo_ibn_tulun
 kind: document
 title: 感謝の丘の言い伝え
 description: モスクは「感謝の丘（ゲベル・ヤシュクル）」に建つ。ノアの方舟が流れ着いたのはアララト山ではなく、この丘だと言い伝えられる。
 :::
 
 ::: clue eg_clue_cairo_ibn_tulun_flood_well
-landmark: cairo_ibn_tulun
+observation: cairo_ibn_tulun
 kind: document
 title: 中庭の井戸の言い伝え
 description: 隣の家の伝説では、洪水の最後の水は、この家の中庭の井戸から引いていったとされる。
 :::
 
 ::: clue eg_clue_cairo_ibn_tulun_samarra
-landmark: cairo_ibn_tulun
+observation: cairo_ibn_tulun
 kind: document
 title: サーマッラーの塔
 description: 元のミナレットの外の階段は、イラクのサーマッラーの螺旋のミナレットに倣ったと学者は見る。今の石の塔は、のちの時代の建て直しと考えられている。
 :::
 
 ::: clue eg_clue_cairo_ibn_tulun_cretan_house
-landmark: cairo_ibn_tulun
+observation: cairo_ibn_tulun
 kind: document
 title: クレタの女の家
 description: 隣の家は1545年と1631年の二つの家からなり、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。イギリス人の収集家ガイヤー・アンダーソンが1935年から住んだ。
@@ -107,7 +106,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 ->->
 
 // ───── 推理クイズC（証拠連結）。
-// 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。地図から行く場面（地図の出来事と同じID。観光地の scene: がこの場面を指し、訪問で始まる）。
+// 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。地図から行く場面（地図の出来事と同じID。地図から行くと始まり、頭の # observe: で観察の欄を開く）。
 // 第1問・第2問はモスクの塔の下、第2問の後に隣の家（ガイヤー・アンダーソン博物館）の中庭の井戸へ移って、主張と資料と第3問。
 // 5回目の書き直し（2026-11-30）：婚約（インド編アーグラと重なる）も、動画（インド編デリーの階段井戸と重なる）もやめた。
 // - ラナ（26）の賭け金【仮定】：子どものころからの友だちモナが、今夜の飛行機でシドニーへ働きに出る。先週、「行くの？」と聞かれて、
@@ -398,7 +397,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 === eg_cairo_ibn_tulun_minaret ===
 # scene
 # title: らせんの塔と、井戸
-# at: visit cairo_ibn_tulun
+# at: scene eg_cairo_special_c_ibn_tulun
 # priority: +1
 # when: done eg_cairo_special_c_ibn_tulun
 # sources: none

@@ -4,58 +4,57 @@ INCLUDE modules.ink
 // 『最後の晩餐』（旧食堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦と、道中交流。
 
-::: landmark last_supper
+::: observation last_supper
 name: The Last Supper
 description: In the old refectory, a brother won't speak, and his sister stands up when she sees his hand.
 image_asset: last_supper_photo
-scene: milano_last_supper_01
 clues: last_supper_perspective last_supper_apostle_groups last_supper_light last_supper_doorway last_supper_technique_card last_supper_real_windows last_supper_matthew
 :::
 
 ::: clue last_supper_perspective
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: Follow the ceiling lines
 description: Follow the depth lines of the ceiling toward the center. The vanishing point of the perspective is near Christ's own right temple. The room in the painting also pulls your eyes to his head.
 :::
 
 ::: clue last_supper_apostle_groups
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: A stir in groups of three
 description: Three at the far left, and three more next to them. The twelve apostles are split into four groups of three, and they answer each other with gestures. Christ in the center sits apart from the people on both sides. Compare the busy people around him with the quiet center.
 :::
 
 ::: clue last_supper_light
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: Instead of a halo
 description: There is no clear ring behind Christ's head. There is only the central window and the bright sky. In the museum's guide, this natural light is read as taking the place of the usual halo.
 :::
 
 ::: clue last_supper_doorway
-landmark: last_supper
+observation: last_supper
 kind: hotspot
 title: The gap left under the table
 description: At the bottom center, the painting stops in an arch shape. This is where a doorway to the kitchen was made bigger in the 17th century, and Christ's feet were lost there. Not all the damage to the painting happened for the same reason.
 :::
 
 ::: clue last_supper_technique_card
-landmark: last_supper
+observation: last_supper
 kind: document
 title: Source: Choosing to paint slowly
 description: A story about the painting method that you cannot tell from the image alone. Painting on a dry surface lets the artist take time and fix small details. But the paint did not become part of wet plaster, so it was easily damaged. The conditions in the room also played a part in the damage. Today, protecting the painting also includes controlling the air.
 :::
 
 ::: clue last_supper_real_windows
-landmark: last_supper
+observation: last_supper
 kind: document
 title: Source: The light in the painting comes from the room's windows
 description: The museum's guide says the light in the painting was painted to match the light from the real windows on the left side of the old refectory. Because of this, the table in the painting looks like part of the room. In the photo it is hard to check which way the windows and the painting face, so it is shown as a source.
 :::
 
 ::: clue last_supper_matthew
-landmark: last_supper
+observation: last_supper
 kind: document
 title: Source: Arms and face, toward different people
 description: In the museum's guide, Matthew reaches his arms toward Christ, but turns his face to the apostles next to him. This is read as him trying to make them notice the words they just heard. This is the museum's reading, not an intention the artist wrote down.
@@ -197,7 +196,7 @@ The brother and sister turned the far corner. Just as they went around it, the b
 === supper_pantomime ===
 # scene
 # title: A Silent Movie in the Square
-# at: visit last_supper
+# at: scene milano_last_supper_01
 # priority: +1
 # person: milano_ida
 # person: milano_last_supper_brother

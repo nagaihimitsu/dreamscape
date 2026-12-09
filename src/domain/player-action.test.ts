@@ -5,10 +5,9 @@ import { describe, expect, it } from "vitest";
 import { landmarks, scenes } from "../content";
 import { defaultJourneyId, journeys } from "../content/journeys";
 import {
-  cityFinaleResult, cityStart, clearCity, departFromClearedCity, newJourney, openEpilogueScene, openLandmarkScene, readEpilogue, wrongAnswer,
-  type AnswerPicker,
+  cityFinaleResult, cityStart, clearCity, departFromClearedCity, landmarkOfMapScene, landmarkSceneId, newJourney, openEpilogueScene, openLandmarkScene,
+  readEpilogue, wrongAnswer, type AnswerPicker,
 } from "../dev/scenario-builders";
-import { landmarkScene } from "./chapter";
 import { isJourneyComplete } from "./city-travel";
 import { openOccasion } from "./occasion";
 import { activeSceneEntry } from "./scene";
@@ -61,8 +60,8 @@ describe("the actions a player can take now", () => {
 
   it("a landmark's quiz scene offers its question's three answers", () => {
     const cityId = startCity(defaultJourneyId);
-    const landmark = landmarks.find((item) => item.cityId === cityId && item.sceneId)!;
-    const question = until(openLandmarkScene(newJourney(defaultJourneyId), landmarkScene(landmark.id)!), (state) => state.activeScene?.call === "question");
+    const landmark = landmarks.find((item) => item.cityId === cityId && landmarkSceneId(item.id))!;
+    const question = until(openLandmarkScene(newJourney(defaultJourneyId), landmarkSceneId(landmark.id)!), (state) => state.activeScene?.call === "question");
     expect(listPlayerActions(question)).toEqual([
       { kind: "scene_answer", optionId: "A" }, { kind: "scene_answer", optionId: "B" }, { kind: "scene_answer", optionId: "C" },
     ]);
@@ -70,7 +69,7 @@ describe("the actions a player can take now", () => {
 
   /** The default journey's first city's special of a reasoning kind (a landmark's quiz scene with a reasoning quiz). */
   const special = (kind: "contradiction" | "connection") => scenes.find((scene) => scene.reasoning?.kind === kind &&
-    landmarks.some((landmark) => landmark.sceneId === scene.id && landmark.cityId === startCity(defaultJourneyId)));
+    landmarkOfMapScene(scene.id)?.cityId === startCity(defaultJourneyId));
   it.each(["contradiction", "connection"] as const)("special (%s): the clue book offers the clues the screen lets the player choose, and the evidence once enough are chosen", (kind) => {
     const scene = special(kind);
     expect(scene, `the default journey's first city has a ${kind} special`).toBeDefined();

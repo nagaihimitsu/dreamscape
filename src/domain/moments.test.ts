@@ -89,7 +89,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     addTalk("zz_test_before", "milano", [{ date: "milano_confession_01" }], -1);
     addTalk("zz_test_after_date", "milano", [{ date: "milano_confession_01" }], "after date");
     addTalk("zz_test_after_screen", "milano", [{ date: "milano_confession_01" }], 1);
-    const keys = occasionSteps({ kind: "date", eventId: "milano_confession_01", landmarkId: null, parts: ["date", "ending"], ran: [], at: null, started: [] })
+    const keys = occasionSteps({ kind: "date", eventId: "milano_confession_01", parts: ["date", "ending"], ran: [], at: null, started: [] })
       .map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
     expect(keys).toEqual(["zz_test_before", "main:date", "zz_test_after_date", "main:ending", "zz_test_after_screen"]);
   });
@@ -214,7 +214,7 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
 });
 
 describe("the ticket counter and a trip narrowed by its places (2.3)", () => {
-  it("runs the trip's scene at the place it leaves, the move, the ticket counter's scene after the admission is paid, then the visit", () => {
+  it("runs the trip's scene at the place it leaves, the move, the ticket counter's scene after the admission is paid, then the map scene", () => {
     const start = cityStart("delhi");
     const event = getCityContent("delhi").travel.events.find((item) => item.id === "gt_delhi_main_red_fort_battle")!;
     addTalk("zz_test_trip", "delhi", [{ trip: "walk", to: event.placeId }], -1);
@@ -230,48 +230,27 @@ describe("the ticket counter and a trip narrowed by its places (2.3)", () => {
     expect(counter.occasion?.ran).toEqual(["move"]);
     const visit = playUntil(counter, (state) => !state.activeScene);
     expect(visit.occasion?.ran).toContain("ticket");
-    expect(visit.visitedLandmarkIds.length).toBeGreaterThan(start.visitedLandmarkIds.length);
+    expect(visit.seenSceneIds).toContain(event.id);
   });
 });
 
-describe("a then: move to a main part that cannot open now (4.2, 2.3; the Golden Triangle's opening hours)", () => {
-  it("opens the main part when it fits the day and the place's hours, and the visit without it once the place has closed", () => {
-    // A talk before the Red Fort's main part moves on to the Jama Masjid (16 minutes on foot; open 9:00–17:00, admission 800).
-    addTalk("zz_test_onward", "delhi", [{ visit: "delhi_red_fort" }], -1, 0, { then: { move: "delhi_jama_masjid" } });
-    const play = (minute: number) => {
-      const start = cityStart("delhi");
-      const trip = restore(applyPlayerAction({ ...start, travel: { ...start.travel, minute } },
-        (state) => beginTravelEvent(state, "gt_delhi_main_red_fort_battle", "walk", state.revision, () => 0), () => 0));
-      expect(trip.activeScene?.sceneId).toBe("zz_test_onward");
-      return { trip, moved: playUntil(trip, (state) => state.travel.currentPlaceId === "delhi_jama_masjid" && !state.activeScene) };
-    };
-    // Leaving at 9:00: the Red Fort's time settles at 11:58, the Jama Masjid at 12:14 is open: its main part opens, its admission paid.
-    const early = play(9 * 60);
-    expect(early.trip.occasion?.then).toMatchObject({ eventId: "gt_delhi_main_jama_masjid_battle" });
-    expect(early.moved.occasion).toMatchObject({ eventId: "gt_delhi_main_jama_masjid_battle", landmarkId: "delhi_jama_masjid" });
-    expect(early.moved.travel.activeEvent?.eventId).toBe("gt_delhi_main_jama_masjid_battle");
-    // Leaving at 14:00: the Jama Masjid at 17:14 has closed: the then: still moves, the visit opens without its main part, no admission.
-    const late = play(14 * 60);
-    expect(late.trip.occasion?.then).toMatchObject({ move: "delhi_jama_masjid", eventId: null });
-    expect(late.moved.travel).toMatchObject({ activeEvent: null, minute: 17 * 60 + 14 });
-    expect(late.moved.travelBudget).toBe(late.trip.travelBudget);
-    expect(saveGame(new MemoryStorage(), late.moved).ok).toBe(true);
-  });
-
-  it("does not record a visit without its main part: the landmark's first real visit opens its scene (3.9 (b))", () => {
-    addTalk("zz_test_onward", "delhi", [{ visit: "delhi_red_fort" }], -1, 0, { then: { move: "delhi_jama_masjid" } });
-    addTalk("zz_test_at_jama", "delhi", [{ visit: "delhi_jama_masjid" }], -1);
+describe("a then: move to a place opens the place's moment (docs/17 stage 3c-2)", () => {
+  it("runs the place's # at: place scenes, then free time there: no map scene and no admission; the map's departure opens the scene", () => {
+    // A talk before the Red Fort's scene moves on to the Jama Masjid (16 minutes on foot), where a talk waits at the place.
+    addTalk("zz_test_onward", "delhi", [{ scene: "gt_delhi_main_red_fort_battle" }], -1, 0, { then: { move: "delhi_jama_masjid" } });
+    addTalk("zz_test_at_jama", "delhi", [{ place: "delhi_jama_masjid" }], -1);
     const start = cityStart("delhi");
-    const trip = restore(applyPlayerAction({ ...start, travel: { ...start.travel, minute: 14 * 60 } },
+    const trip = restore(applyPlayerAction({ ...start, travel: { ...start.travel, minute: 9 * 60 } },
       (state) => beginTravelEvent(state, "gt_delhi_main_red_fort_battle", "walk", state.revision, () => 0), () => 0));
-    // The empty visit at the Jama Masjid (closed at 17:14): its scene runs, the landmark not recorded; every step saves.
-    const empty = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_at_jama");
-    expect(empty.occasion).toMatchObject({ kind: "visit", eventId: null, landmarkId: "delhi_jama_masjid", parts: [] });
-    expect(empty.visitedLandmarkIds).not.toContain("delhi_jama_masjid");
-    expect(saveGame(new MemoryStorage(), empty).ok).toBe(true);
-    const free = playUntil(empty, (state) => !state.occasion && !state.activeScene);
-    expect(free.visitedLandmarkIds).not.toContain("delhi_jama_masjid");
-    // The night, then the map's departure there next morning: the first real visit opens the landmark's scene (its guide in it).
+    expect(trip.activeScene?.sceneId).toBe("zz_test_onward");
+    // At the Jama Masjid: the place's moment, no map event (its scene not opened, its admission not paid); every step saves.
+    const there = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_at_jama");
+    expect(there.occasion).toMatchObject({ kind: "place", place: "delhi_jama_masjid", eventId: null, parts: [] });
+    expect(there.travel).toMatchObject({ currentPlaceId: "delhi_jama_masjid", activeEvent: null });
+    expect(saveGame(new MemoryStorage(), there).ok).toBe(true);
+    const free = playUntil(there, (state) => !state.occasion && !state.activeScene);
+    expect(free.seenSceneIds).not.toContain("gt_delhi_main_jama_masjid_battle");
+    // The night, then the map's departure there next morning: the map event opens its scene (its guide in it).
     const morning = playUntil(restore(applyPlayerAction(free, (state) => sleepAtHotel(state, "walk", state.revision, undefined, () => 0), () => 0)),
       (state) => state.travel.day === 2 && !state.occasion);
     const visit = restore(applyPlayerAction(morning, (state) => beginTravelEvent(state, "gt_delhi_main_jama_masjid_battle", "walk", state.revision, () => 0), () => 0));

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // フマユーン廟の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark delhi_humayun_tomb
+::: observation delhi_humayun_tomb
 name: Humayun's Tomb
 description: A garden divided into four by water channels. On the benches in the shade, many pairs sit a little apart.
 image_asset: gt_img_delhi_humayun_tomb
-scene: gt_delhi_main_humayun_tomb_battle
-observation: false
 clues:
 :::
 

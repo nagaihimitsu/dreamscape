@@ -168,7 +168,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
 });
 
 describe("the tour day (tour stage 2a)", () => {
-  it("starts in the night's action, moves by its legs without fare or ride, and opens the visit without admission", () => {
+  it("starts in the night's action, moves by its legs without fare or ride, and opens the map scene without admission", () => {
     install();
     const booked = book(afterClockTower());
     const morning = rest(booked);
@@ -177,10 +177,9 @@ describe("the tour day (tour stage 2a)", () => {
     expect(morning.travelBudget).toBe(booked.travelBudget);
     expect(morning.tour).toEqual({ status: "running", tourId: testTour.tourId, offerId: "hotel_desk", pricePaid: 10, bookedDay: booked.travel.day,
       contentHash: tourFingerprint(getTour(testTour.tourId)!), step: 1 });
-    expect(morning.occasion).toMatchObject({ kind: "visit", eventId: testTour.eventId, landmarkId: testTour.placeId });
-    expect(morning.visitedLandmarkIds).toContain(testTour.placeId);
+    expect(morning.occasion).toMatchObject({ kind: "scene", eventId: testTour.eventId, sceneId: testTour.eventId });
     expect(tourLegsBetween(booked, morning).map((leg) => leg.id)).toEqual(["out"]);
-    // The visit's main part: the landmark's scene (its guide, observation and quiz; docs/17 stage 3b).
+    // The map event's scene: the landmark's (its guide, observation and quiz; docs/17 stages 3b, 3c-2).
     expect(morning.activeScene?.sceneId).toBe(testTour.eventId);
   });
 

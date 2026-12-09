@@ -1,4 +1,4 @@
-import { dates, getTour, landmarks, scenes } from "../content";
+import { dates, getTour, scenes } from "../content";
 import type { SceneEntry, SceneMain } from "../content/scene-schemas";
 import type { GameState } from "./game-state-schema";
 import { keptByThen } from "./occasion-hooks";
@@ -32,22 +32,16 @@ export const sceneOfAddress = (address: string | undefined): SceneEntry | undefi
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
 
 /** A main part of a map event, with the scene whose `# on_done:` it pays. */
-type PendingPart = { part: "scene" | "date"; scene: SceneEntry | undefined };
+type PendingPart = { part: "date"; scene: SceneEntry | undefined };
 
 /**
- * The main parts a map event opens that are not finished yet: the landmark's quiz scene (docs/17 stage 2c-2: its map event has the
- * scene's ID, stage 3c-1; again each time when it repeats; its guide is in it from stage 3b), a date.
+ * The main parts a map event opens that are not finished yet: a date not played yet (a scene the map starts keeps its own payment
+ * back: occasionPayments; docs/17 stage 3c-2).
  */
 function pendingMainParts(state: Readonly<GameState>, eventId: string): PendingPart[] {
   const date = dates.find((item) => item.id === eventId);
-  const parts: PendingPart[] = [];
-  const sceneId = landmarks.find((item) => item.sceneId === eventId)?.sceneId;
-  const quiz = sceneId ? scenes.find((item) => item.id === sceneId) : undefined;
-  if (quiz && (quiz.repeat === "always" || !state.doneSceneIds.includes(quiz.id))) parts.push({ part: "scene", scene: quiz });
-  if (date && !state.playedDateIds.includes(date.id)) parts.push({ part: "date", scene: mainScene({ date: date.id }) });
-  return parts;
+  return date && !state.playedDateIds.includes(date.id) ? [{ part: "date", scene: mainScene({ date: date.id }) }] : [];
 }
-const landmarkSceneIds = () => new Set(landmarks.flatMap((landmark) => (landmark.sceneId ? [landmark.sceneId] : [])));
 
 /** A payment of money. */
 export type Payment = { money: number };
@@ -66,13 +60,12 @@ const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefin
  */
 export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
   const scene = sceneWithoutMoment(eventId);
-  // A special's map event is its landmark's quiz scene: its visit's parts pay.
-  if (scene && !landmarkSceneIds().has(eventId)) return spendOf(scene);
+  if (scene) return spendOf(scene);
   return { money: pendingMainParts(state, eventId).reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
 /**
  * What a booked or running tour keeps back (tour stage 2a): the payments of its event steps still to come (a running tour's own
- * visit is kept back by its occasion), from the booking until each step runs, so the morning's visit can always pay them.
+ * step is kept back by its occasion), from the booking until each step runs, so the morning's steps can always pay them.
  */
 export function tourKeepBack(state: Readonly<GameState>): Payment {
   const record = state.tour;
@@ -96,15 +89,13 @@ function occasionPayments(state: Readonly<GameState>): Payment {
   // A scene's occasion (docs/17 stage 2b) keeps its scene's payment back until it starts; then the scene keeps it back itself.
   if (occasion?.kind === "scene") return occasion.ran.includes("scene") ? NONE : spendOf(sceneWithoutMoment(occasion.sceneId));
   if (!occasion?.eventId) return NONE;
-  // A landmark's quiz scene keeps its payment back itself once it has started (as a scene's occasion's).
-  return { money: pendingMainParts(state, occasion.eventId)
-    .filter((item) => occasion.parts.includes(item.part) && (item.part !== "scene" || !occasion.ran.includes("scene")))
+  return { money: pendingMainParts(state, occasion.eventId).filter((item) => occasion.parts.includes(item.part))
     .reduce((sum, item) => sum + spendOf(item.scene).money, 0) };
 }
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` while it is still to be paid (a landmark's quiz scene, a date).
+ * its `# on_done: money -X` while it is still to be paid (a date).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;

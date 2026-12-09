@@ -131,7 +131,7 @@ export function observationRequests(state: GameState): PreloadRequest[] {
 
 /**
  * What the game state on screen is about to need: a story scene's lines ahead (and, quietly, the free time it ends in);
- * free time's photo cards and the heroine as she stands in this city; a visit's further observation photos
+ * free time's photo cards and the heroine as she stands in this city; an observation's further photos
  * (observationRequests).
  */
 export function gameRequests(state: GameState): PreloadRequest[] {

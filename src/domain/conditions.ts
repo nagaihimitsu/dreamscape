@@ -56,7 +56,6 @@ const inRange = (value: number, range: { atLeast?: number; atMost?: number }) =>
 /** Every leaf's record (a leaf missing here is a type error). */
 const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[K]) => boolean } = {
   cityCompleted: (state, id) => state.completedCityIds.includes(id),
-  landmarkVisited: (state, id) => state.visitedLandmarkIds.includes(id),
   sceneDone: (state, id) => state.doneSceneIds.includes(id),
   sceneSeen: (state, id) => state.seenSceneIds.includes(id),
   datePlayed: (state, id) => state.playedDateIds.includes(id),

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ファテープル・シークリーの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark agra_fatehpur_sikri
+::: observation agra_fatehpur_sikri
 name: ファテープル・シークリー
 description: 尾根の上に残る赤い石の都。巨大な門の石段で、碑文を読んだ男が崩れ落ちている。
 image_asset: gt_img_agra_fatehpur_sikri
-scene: gt_agra_main_fatehpur_sikri_battle
-observation: false
 clues:
 :::
 

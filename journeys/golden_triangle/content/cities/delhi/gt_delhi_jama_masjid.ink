@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ジャーマー・マスジドの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark delhi_jama_masjid
+::: observation delhi_jama_masjid
 name: ジャーマー・マスジド
 description: 長い階段の上の大モスク。階段を下りた路地から、香油の匂いが流れてくる。
 image_asset: gt_img_delhi_jama_masjid
-scene: gt_delhi_main_jama_masjid_battle
-observation: false
 clues:
 :::
 

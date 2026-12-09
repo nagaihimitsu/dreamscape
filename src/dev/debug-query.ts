@@ -179,8 +179,6 @@ function parseValue(key: QueryKey, value: string): string | number {
     return number;
   }
   if (key === "city" || key === "target" || key === "from" || key === "step" || key === "before") {
-    // A moment's target may say its kind (target=visit:<landmark>).
-    if (key === "target" && value.startsWith("visit:")) value = value.slice("visit:".length);
     if (!idPattern.test(value)) throw new Error(`「${key}=${value}」はIDの形ではありません（小文字の英字で始まり、小文字の英数字と _ だけ）。`);
     return value;
   }

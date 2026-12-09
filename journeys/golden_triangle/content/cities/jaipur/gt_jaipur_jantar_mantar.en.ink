@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ジャンタル・マンタルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark jaipur_jantar_mantar
+::: observation jaipur_jantar_mantar
 name: Jantar Mantar
 description: An observatory with huge stone instruments lined up. In the shade of the Great Sundial, an astronomer is pressing an astrologer.
 image_asset: gt_img_jaipur_jantar_mantar
-scene: gt_jaipur_main_jantar_mantar_battle
-observation: false
 clues:
 :::
 

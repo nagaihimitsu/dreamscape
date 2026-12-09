@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // ドゥオモ（ミラノ大聖堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦、道中交流（バトルの後と散歩のデートの後の「切れた三本目」）とデート。
 
-::: landmark duomo_milano
+::: observation duomo_milano
 name: ミラノ大聖堂（ドゥオモ）
 description: 広場で録音中の男が、小さな布を頭からかぶった。
 image_asset: duomo_milano_photo
-scene: milano_duomo_01
 clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
 :::
 
 ::: clue duomo_marble_surface
-landmark: duomo_milano
+observation: duomo_milano
 kind: hotspot
 title: 白一色ではない石の肌
 description: 正面の石を見比べると、明るい部分にも淡い色や筋があります。公式資料によると、建設に使われたのは桃色の筋をもつカンドーリアの大理石。写真から産地を断定するのではなく、見える表面と採石場の記録を結びつける手がかりです。
 :::
 
 ::: clue duomo_spire_figures
-landmark: duomo_milano
+observation: duomo_milano
 kind: hotspot
 title: 尖塔の上にも、人がいる
 description: 尖った輪郭の先を拡大すると、人物像が立っています。建物の屋根をただ尖らせただけではなく、一つずつ彫刻が組み込まれた姿です。写真だけで個々の像の制作年代や、原像か写しかまでは判断できません。
 :::
 
 ::: clue duomo_marble_waterway
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: 石の旅は、水の上を通った
 description: 大理石は船に載せられ、トーチェ川からマッジョーレ湖へ、ティチーノ川とナヴィリオ・グランデを経て街へ運ばれました。大聖堂近くには石材を降ろす船溜まりもありました。広場の写真に水路は写っていませんが、建物の大きさを支えた道です。
 :::
 
 ::: clue duomo_original_and_copy
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: 同じ場所を、別の石が受け継ぐ
 description: カレッリ尖塔の聖ゲオルギウス像は、空襲で損傷した原像を守るため、1950年代に写しへ置き換えられました。修復された原像は大聖堂美術館にあります。この尖塔は正面写真では確認できないため、資料として扱います。写しと原像は、屋外の姿を保つ役割と作品を保存する役割を分けています。
 :::
 
 ::: clue duomo_buried_baptistery
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: 資料：広場の下の洗礼堂
 description: 大聖堂管理財団によると、広場の地下には前の洗礼堂サン・ジョヴァンニ・アッレ・フォンティの跡が残る。新しい大聖堂を建てるために壊され、埋められた。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。広場の写真には写っていない。
 :::
 
 ::: clue duomo_donor_register
-landmark: duomo_milano
+observation: duomo_milano
 kind: document
 title: 資料：名前を残す名簿
 description: 大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。

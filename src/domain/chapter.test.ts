@@ -2,7 +2,7 @@ import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
 import { meets } from "./conditions";
 import { landmarks } from "../content";
-import { finishMapScene, firstCorrect, relationshipAt, withRelationship } from "../dev/scenario-builders";
+import { finishMapScene, firstCorrect, landmarkSceneId, relationshipAt, withRelationship } from "../dev/scenario-builders";
 import {
   createGame,
   validateGameState,
@@ -17,8 +17,9 @@ import { canAccessFreeTime } from "./chapter";
 import { isSceneOpen } from "./game-state-schema";
 import { isTravelEventUnlocked } from "./travel-game";
 
-// The first landmark of the reference journey (Milan; catalogs follow the title's order, which puts India first), and its scene.
-const landmark = landmarks.find((item) => item.cityId === "milano" && item.sceneId)!;
+// The first landmark of the reference journey (Milan; catalogs follow the title's order, which puts India first), and its scene
+// (its map scene; docs/17 stage 3c-2).
+const landmarkScene = landmarks.flatMap((item) => (item.cityId === "milano" ? landmarkSceneId(item.id) ?? [] : []))[0]!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);
@@ -56,9 +57,9 @@ describe("integrated tourism, quiz scenes, and free time", () => {
       expect(canAccessFreeTime(state)).toBe(true);
       // Milan's stories are counted by its map scenes' # on_done: count milano_stories (docs/17 stage 3c-1).
       expect(meets(state, { count: { name: "milano_stories", atLeast: 1 } })).toBe(false);
-      state = playMapScene(state, landmark.sceneId!, score);
-      expect(state.visitedLandmarkIds).toContain(landmark.id);
-      expect(state.doneSceneIds).toContain(landmark.sceneId);
+      state = playMapScene(state, landmarkScene, score);
+      expect(state.seenSceneIds).toContain(landmarkScene);
+      expect(state.doneSceneIds).toContain(landmarkScene);
       expect(meets(state, { count: { name: "milano_stories", atLeast: 1 } })).toBe(true);
       expect(state.completedCityIds).toEqual([]);
       expect(canAccessFreeTime(state)).toBe(true);

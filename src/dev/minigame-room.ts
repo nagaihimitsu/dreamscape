@@ -1,5 +1,5 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { landmarks, sceneConditions, scenes } from "../content";
+import { sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -7,7 +7,7 @@ import { applyPlayerAction, listPlayerActions, playerActionChange } from "../dom
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { cityStoryScenes } from "./debug-edits";
 import { createDebugState, debugCityState, debugSettingsToReach, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
+import { isArrivalInsert, isDepartInsert, isFinaleInsert, isHotelInsert, isShopScene, landmarkOfMapScene, rollTickets, startArrivalInsertScene, startDepartInsertScene, startFinaleInsertScene, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import type { Condition } from "../content/condition-schemas";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
@@ -36,8 +36,8 @@ const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
  */
 export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
-  // A landmark's quiz scene (docs/17 stage 2c-2): Debug's クイズ opens it from its visit.
-  const quiz = !!entry && landmarks.some((landmark) => landmark.sceneId === entry.id);
+  // A landmark's quiz scene (docs/17 stage 2c-2): Debug's クイズ opens it as its map event does (stage 3c-2).
+  const quiz = !!entry && !!landmarkOfMapScene(entry.id);
   const scene = quiz ? "battle" : DEBUG_SCENE[use.kind];
   if (!entry || !scene) return `${use.sceneId}（${use.kind}）はDebugの場面の確認から開けません`;
   if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;

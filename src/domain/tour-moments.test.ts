@@ -7,13 +7,13 @@ import { bookTour, cityStart, playTour } from "../dev/scenario-builders";
 
 // The order of a tour's steps (tour stages 2b, 3) on the Golden Triangle's Fatehpur Sikri day tour, as its writer assumes it:
 // the scenes before the out leg's move in number order (the morning, the narration, the in-car talk; docs/17 stage 1-3) → the move →
-// out +1; the visit's main group, then visit +1 (after the result's 「ツアーを続ける」); the narration and the in-car talk back → the move
+// out +1; the event step's map scene, then the step's +1 (after the result's 「ツアーを続ける」); the narration and the in-car talk back → the move
 // → back +1. And what reads a leg's moment: the legs the transition art draws (once the leg has moved), the leg named until its move,
 // the scene label's tag.
 
 const tourId = "gt_agra_tour_fatehpur_sikri";
 const leg = (step: string, ran: Occasion["ran"] = []): Occasion =>
-  ({ kind: "tour", cityId: "agra", tour: { id: tourId, step }, eventId: null, landmarkId: null, parts: ["leg_move"], ran, at: null, started: [] });
+  ({ kind: "tour", cityId: "agra", tour: { id: tourId, step }, eventId: null, parts: ["leg_move"], ran, at: null, started: [] });
 const running = (step: number) => ({ status: "running" as const, tourId, offerId: "hotel_desk", pricePaid: 3200, bookedDay: 1, contentHash: "x", step });
 
 describe("a tour step's moment (tour stages 2b, 3)", () => {
@@ -25,12 +25,12 @@ describe("a tour step's moment (tour stages 2b, 3)", () => {
       { scene: "gt_agra_tour_back_shared" }, { part: "leg_move" }, { scene: "gt_agra_tour_home" }]);
   });
 
-  it("runs an event step's scenes around its visit's main group", () => {
-    const visit: Occasion = { kind: "visit", tour: { id: tourId, step: "visit" }, eventId: "gt_agra_main_fatehpur_sikri_battle", landmarkId: "agra_fatehpur_sikri",
-      parts: ["scene"], ran: [], at: null, started: [] };
+  it("runs an event step's scenes around its map scene (docs/17 stage 3c-2)", () => {
+    const visit: Occasion = { kind: "scene", cityId: "agra", tour: { id: tourId, step: "visit" }, eventId: "gt_agra_main_fatehpur_sikri_battle",
+      sceneId: "gt_agra_main_fatehpur_sikri_battle", parts: ["scene"], ran: [], at: null, started: [] };
     expect(occasionSteps(visit)).toEqual([{ part: "scene" }, { scene: "gt_agra_tour_guide_palace" },
       { scene: "gt_agra_tour_shared_sandals" }, { scene: "gt_agra_tour_mathri" }, { scene: "gt_agra_tour_mother_door" }]);
-    // The same visit outside a tour has none of them.
+    // The same map scene outside a tour has none of them.
     const { tour: _tour, ...alone } = visit;
     expect(occasionSteps(alone)).toEqual([{ part: "scene" }]);
   });

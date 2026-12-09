@@ -4,51 +4,50 @@ INCLUDE modules.ink
 // スフォルツェスコ城の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦と道中交流（バトルの後の「弦を一本、余らせて」）。
 
-::: landmark castello_sforzesco
+::: observation castello_sforzesco
 name: スフォルツェスコ城
 description: 城の中庭で、父親が自分の鼻をかばっている。
 image_asset: castello_courtyard_photo
-scene: milano_castello_01
 clues: castello_bona_tower castello_public_courtyard castello_sala_asse castello_court_reception castello_pieta_hospital castello_pieta_rework
 :::
 
 ::: clue castello_bona_tower
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: hotspot
 title: 中庭に立つ高い塔
 description: 中庭の写真では、煉瓦の壁から高い塔が突き出している。これはボーナ・ディ・サヴォイアの塔。防御を思わせる姿だけで城の歴史を決めつけず、宮廷の住まいや、後の博物館としての役割も合わせて考えたい。
 :::
 
 ::: clue castello_public_courtyard
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: hotspot
 title: 壁の内側を歩く人たち
 description: 写真の中庭では、人が門や案内表示の間を行き交っている。かつての城は、現在は博物館や文化施設を収める場所でもある。建物の外形が残っていても、訪れる理由や使い方は変わってきた。
 :::
 
 ::: clue castello_sala_asse
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: 壁から天井へ広がる木陰
 description: アッセの間には、レオナルドによる枝や結び紐のあずまやのような装飾が、壁から天井へ広がる。本物の木を植えたのではなく、描かれた空間だ。この室内は中庭の写真には写っていないため、公式資料をもとにしたカードで確認する。
 :::
 
 ::: clue castello_court_reception
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: 客を迎えるための絵
 description: アッセの間は、スフォルツァ家が客や大使を迎える場だった。ルドヴィーコに招かれたレオナルドが装飾した部屋で、人と人が会っていた。絵の題材に加えて部屋の用途を見ると、宮廷と芸術のつながりがわかる。
 :::
 
 ::: clue castello_pieta_hospital
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: 資料：ピエタの部屋の、前の姿
 description: 城の美術館によると、ロンダニーニのピエタが置かれた展示室は、もとはスペイン病院で、病気の兵士もここで療養した。中庭の写真には写っていない。
 :::
 
 ::: clue castello_pieta_rework
-landmark: castello_sforzesco
+observation: castello_sforzesco
 kind: document
 title: 資料：作り変え続けた像
 description: 城の美術館によると、ミケランジェロは晩年の約十年、この像を繰り返し作り変えた。今の展示では、像の周りを歩いて多方向から見られる。
@@ -208,7 +207,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
 === castello_pick ===
 # scene
 # title: 弦を一本、余らせて
-# at: visit castello_sforzesco
+# at: scene milano_castello_01
 # priority: +1
 # person: milano_tino
 # background: milano_castello

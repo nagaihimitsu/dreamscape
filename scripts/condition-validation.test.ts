@@ -13,9 +13,9 @@ const content: ConditionContent = {
     { id: "one", cities: [{ id: "gamma" }], transportModes: [] },
   ],
   cities: [{ id: "alpha" }, { id: "beta" }, { id: "gamma" }],
-  // Each landmark's scene (its map event; docs/17 stage 3c-1), a scene of its city.
-  landmarks: [{ id: "alpha_tower", cityId: "alpha", sceneId: "alpha_tower_scene" }, { id: "beta_gate", cityId: "beta", sceneId: "beta_gate_scene" }],
-  encounters: [{ id: "alpha_meeting", cityId: "alpha", landmarkId: "alpha_tower" }, { id: "alpha_tower_scene", cityId: "alpha" },
+  // The observations (docs/17 stage 3c-2), each opened by a scene of its city.
+  landmarks: [{ id: "alpha_tower", cityId: "alpha", opened: true }, { id: "beta_gate", cityId: "beta", opened: true }],
+  encounters: [{ id: "alpha_meeting", cityId: "alpha" }, { id: "alpha_tower_scene", cityId: "alpha" },
     { id: "beta_gate_scene", cityId: "beta" }],
   counts: ["stories"],
   items: [{ id: "alpha_key", cityId: "alpha" }, { id: "beta_coin", cityId: "beta" }, { id: "gamma_shell", cityId: "gamma" },
@@ -30,7 +30,7 @@ describe("condition build checks", () => {
   it("accepts conditions that name existing content readable where they are checked", () => {
     const when: Condition = { all: [
       { count: { name: "stories", atLeast: 1 } }, { sceneDone: "alpha_tower_scene" }, { cityCompleted: "alpha" },
-      { landmarkVisited: "alpha_tower" }, { landmarkVisited: "beta_gate" },
+      { sceneSeen: "alpha_tower_scene" }, { sceneStarted: "beta_gate_scene" },
       { sceneDone: "alpha_meeting" }, { sceneSeen: "alpha_meeting" }, { datePlayed: "alpha_date" },
       { sceneStarted: "alpha_meeting" }, { rides: { mode: "tram", atLeast: 1 } }, { rented: "tram" },
       // An item of an earlier city: its history is read later; held only in its own city.
@@ -48,7 +48,6 @@ describe("condition build checks", () => {
   it.each([
     [{ count: { name: "missing", atLeast: 1 } }, "Unknown count (no scene adds to it with # on_done: count) in a condition of date probe (when): missing"],
     [{ cityCompleted: "missing" }, "Unknown city in a condition of date probe (when): missing"],
-    [{ landmarkVisited: "missing" }, "Unknown landmark in a condition of date probe (when): missing"],
     [{ sceneSeen: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
     // docs/17 stage 2c-3b: the epilogue is a scene; `epilogue <city>` became `done <scene>`, `epilogue_started <city>` became `started <scene>`.
     [{ sceneDone: "missing" }, "Unknown scene in a condition of date probe (when): missing"],
@@ -82,7 +81,7 @@ describe("condition build checks", () => {
 
   it("checks an entry rule's when in its encounter's city", () => {
     const owners = entryRuleConditionOwners(content, [
-      { sceneId: "alpha_meeting", when: { all: [{ landmarkVisited: "alpha_tower" }, { item: { id: "alpha_key", is: "held" } }] } },
+      { sceneId: "alpha_meeting", when: { all: [{ sceneSeen: "alpha_tower_scene" }, { item: { id: "alpha_key", is: "held" } }] } },
       { sceneId: "alpha_meeting" },
       { sceneId: "missing_meeting", when: { sceneDone: "missing" } },
     ]);
@@ -90,8 +89,8 @@ describe("condition build checks", () => {
     expect(conditionErrors(content, owners)).toEqual([]);
     expect(conditionErrors(content, entryRuleConditionOwners(content, [{ sceneId: "alpha_meeting", when: { item: { id: "beta_coin", is: "held" } } }])))
       .toEqual([expect.stringMatching(/^An item of another city is never held in a condition of the entry rule of encounter alpha_meeting \(when\)/)]);
-    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ sceneId: "alpha_meeting", when: { not: { landmarkVisited: "nowhere" } } }])))
-      .toEqual(["Unknown landmark in a condition of the entry rule of encounter alpha_meeting (when): nowhere"]);
+    expect(conditionErrors(content, entryRuleConditionOwners(content, [{ sceneId: "alpha_meeting", when: { not: { sceneSeen: "nowhere" } } }])))
+      .toEqual(["Unknown scene in a condition of the entry rule of encounter alpha_meeting (when): nowhere"]);
   });
 
   it("checks until as well as when and lists every problem at once", () => {
@@ -158,7 +157,7 @@ describe("the condition clue <ID> (2026-11-18)", () => {
     // An earlier city's observation and a later city's scene: heard later, found earlier.
     const early = { ...content, clues: [{ id: "tower_word", landmarkId: "alpha_tower", heardIn: ["beta"] }] };
     expect(conditionWarnings(early, [], [read("alpha", "tower_word")])).toEqual([]);
-    const closed = { ...early, landmarks: content.landmarks.map((landmark) => (landmark.id === "alpha_tower" ? { ...landmark, observation: false } : landmark)) };
+    const closed = { ...early, landmarks: content.landmarks.map((landmark) => (landmark.id === "alpha_tower" ? { ...landmark, opened: false } : landmark)) };
     expect(conditionWarnings(closed, [], [read("alpha", "tower_word")]).map((warning) => warning.message))
       .toEqual([expect.stringContaining("tower_word of the later city beta")]);
   });
@@ -176,7 +175,7 @@ describe("condition build warnings", () => {
     // After the visit's main part (a positive priority) it can be met.
     expect(warn({}, [{ sceneId: "alpha_meeting", priority: 1, when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
     // Another landmark's progress, or the own one only as one alternative or negated, can be met.
-    const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta", landmarkId: "beta_gate" }] };
+    const twoCityEncounter = { encounters: [...content.encounters, { id: "beta_meeting", cityId: "beta" }] };
     expect(warn(twoCityEncounter, [{ sceneId: "beta_meeting", when: { sceneDone: "alpha_tower_scene" } }])).toEqual([]);
     expect(warn({}, [{ sceneId: "alpha_meeting", when: { any: [{ sceneDone: "alpha_tower_scene" }, { time: "night" }] } }])).toEqual([]);
     expect(warn({}, [{ sceneId: "alpha_meeting", when: { not: { sceneDone: "alpha_tower_scene" } } }])).toEqual([]);

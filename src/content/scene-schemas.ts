@@ -24,17 +24,17 @@ export const relationshipDeltaSchema = z.object(Object.fromEntries(RELATIONSHIP_
 export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
 
 /**
- * A moment of `# at:` (2.3). Stage 3: `visit <landmark>`, `visit any` (any landmark of the scene's city) and
- * `place <place>` (the visits of the landmarks at that transport place, and from stage 4 its dates and finale too: the finale's scene from docs/17 stage 2c-3a).
+ * A moment of `# at:` (2.3). `place <place>`: every map event's moment at that transport place (a scene's or a date's) and a
+ * `# then: move` there (docs/17 stage 3c-2; the visits of landmarks are gone).
  * Stage 4: `date <date>`, `depart <city>` (opens only when the city has a next
  * city), `arrive <city>` (the first city's is the opening), `hotel` (`any`: the scene's city's hotel) or `hotel <place>`,
  * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it) and `ticket <place>` (the ticket counter
  * of an admission there). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
- * the narration and the in-car talk among them, and after it; an event step: before and after its visit). 2026-11-26: `shop <shop>`, a city's shop
- * (shop/catalog.json): its scenes run, in priority order, when the party goes in from free time (no main part).
+ * the narration and the in-car talk among them, and after it; an event step: before and after the scene its map event opens).
+ * 2026-11-26: `shop <shop>`, a city's shop (shop/catalog.json): its scenes run, in priority order, when the party goes in from
+ * free time (no main part).
  */
 export const sceneAtSchema = z.union([
-  z.object({ visit: id }).strict(),
   z.object({ place: id }).strict(),
   z.object({ date: id }).strict(),
   z.object({ depart: id }).strict(),
@@ -50,19 +50,18 @@ export const sceneAtSchema = z.union([
    */
   z.object({ scene: id }).strict(),
   /**
-   * `observe <landmark>` (docs/17 stage 3a): when the player goes on (「進む」) from that landmark's observation, a visit's or a scene's
-   * (`-> observe ->`), in number order; once per occasion, then back to the observation.
+   * `observe <observation>` (docs/17 stage 3a): when the player goes on (「進む」) from that observation (a scene's `-> observe ->`),
+   * in number order; once per occasion, then back to the observation.
    */
   z.object({ observe: id }).strict(),
 ]);
 export type SceneAt = z.infer<typeof sceneAtSchema>;
 /**
- * The main parts an inserted scene may follow (`# priority: after <part>`): a visit's landmark scene (`after battle`: its quiz;
- * docs/17 stage 2c-2) and a date. (An arrival's city-name logo is passed by number: its negative scenes come before it, the positive
- * after; docs/17 1-3. The observation's scenes are `# at: observe <landmark>` from docs/17 stage 3a; the guide is a knot the
- * landmark's scene calls from stage 3b, so `after guide` is gone.)
+ * The main parts an inserted scene may follow (`# priority: after <part>`): a date. (A scene the map starts and an arrival's city-name
+ * logo are passed by number: their negative scenes come before them, the positive after; docs/17 1-3, stage 2b. `after battle`, a
+ * landmark's scene, went with the visits in docs/17 stage 3c-2: a positive number follows a map scene.)
  */
-export const AFTER_PARTS = ["battle", "date"] as const;
+export const AFTER_PARTS = ["date"] as const;
 export type AfterPart = (typeof AFTER_PARTS)[number];
 
 /**
@@ -157,7 +156,7 @@ export const sceneEntrySchema = z.object({
   /** The scene's city: the city its head names, or of the folder it is written in. None for a scene of the journey (`journeyId`). */
   cityId: id.optional(),
   /**
-   * A scene of the journey's own scenario (journey.ink at its content folder's root) that names no city (`visit any`, `hotel any`,
+   * A scene of the journey's own scenario (journey.ink at its content folder's root) that names no city (`hotel any`,
    * a `trip` that names no place): it runs in every city of this journey, as a scene of the city the party is in
    * (docs/16_SCENARIO_FORMAT.md, stage 4a-2). A scene has a city or a journey, never both.
    */
@@ -168,7 +167,7 @@ export const sceneEntrySchema = z.object({
   /** `# at:` (2.3): the moments the scene runs at (several are allowed: it runs at any of them). */
   at: z.array(sceneAtSchema),
   /** `# priority:` (an inserted scene): a whole number, or after one main part of its moment. */
-  priority: z.union([signed, z.literal("after battle"), z.literal("after date")]).optional(),
+  priority: z.union([signed, z.literal("after date")]).optional(),
   /** The scene's place in its file (the same priority runs in written order, then by file name). */
   order: z.number().int().nonnegative(),
   repeat: z.enum(["once", "always"]),
@@ -187,7 +186,7 @@ export const sceneEntrySchema = z.object({
   quiz: z.array(sceneQuestionSchema).min(1).optional(),
   /** Its reasoning quiz (`-> reasoning ->`; sceneReasoningSchema). */
   reasoning: sceneReasoningSchema.optional(),
-  /** `# observe: <landmark>` (docs/17 stage 3a): the landmark whose observation its `-> observe ->` opens. */
+  /** `# observe: <observation>` (docs/17 stage 3a): the observation its `-> observe ->` opens. */
   observe: id.optional(),
   /** The `cond("…")` texts the scene and its helper knots read. */
   conds: z.array(z.string()),
@@ -206,7 +205,7 @@ export type GeneratedScenes = z.infer<typeof generatedScenesSchema>;
 
 /**
  * The clues some scene gives (2026-11-18): a choice's `# clue:` or a head's `# on_done: clue`. One set for every reader:
- * the save check accepts such a clue without its landmark's visit (tourism.ts clueRecordAllowed), and 手がかり帳 shows it as
+ * the save check accepts such a clue without a scene that opens its observation (tourism.ts clueRecordAllowed), and 手がかり帳 shows it as
  * heard in conversation (「会話で聞いた」) rather than observed. A clue's `kind` stays its form (a hotspot or a document card).
  */
 export function sceneGivenClues(list: readonly Pick<SceneEntry, "options" | "done">[]): Set<string> {

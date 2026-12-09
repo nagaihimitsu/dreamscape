@@ -3,13 +3,12 @@ import { stableContentId } from "./stable-id";
 
 /**
  * The moment record (時点の記録; the unified event design, stage 3b, 4.5): the occasion the game is
- * running now — a landmark's visit, a city finale or a date opened from the map, or a visit a
- * `# then: move` opened — with what was decided when it opened (its main group and order) and how
- * far it has gone. Light module (zod only): the save schema reads it.
+ * running now — a scene or a date opened from the map, or a place a `# then: move` went to — with what was
+ * decided when it opened (its main group and order) and how far it has gone. Light module (zod only): the save
+ * schema reads it.
  */
 /**
- * The main steps (本筋の組, 0) of the moments: a visit's landmark scene (its guide and observation in it; docs/17 stage 3b); a date and its
- * 「交際開始」 screen; stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
+ * The main steps (本筋の組, 0) of the moments: a date and its 「交際開始」 screen; stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
  * a map event's moment, the hotel's sleep, the departure (the items left behind,
  * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
  * negative priority, after it by a positive one; docs/17 1-3); tour stages 2b and 3: a tour leg's move ("leg_move": the leg's
@@ -22,12 +21,8 @@ const part = z.enum(OCCASION_PARTS);
 
 /** A `# then:` decided while its scene runs (chosen, or the scene's head at its start): paid then, run when the scene ends. */
 export const occasionThenSchema = z.union([
-  z.object({
-    move: stableContentId, modeId: stableContentId, minutes: z.number().int().nonnegative(),
-    /** The map event whose main part the visit there opens (null: a visit with no main part, decision 20). */
-    eventId: stableContentId.nullable(),
-    sceneId: stableContentId,
-  }).strict(),
+  /** `# then: move <place>`: the place's moment opens there (its `# at: place` scenes, then free time; docs/17 stage 3c-2). */
+  z.object({ move: stableContentId, modeId: stableContentId, minutes: z.number().int().nonnegative(), sceneId: stableContentId }).strict(),
   /** `# then: <scene>` (docs/17 stage 2b): that scene's own occasion opens next (`scene`), here where the party is. */
   z.object({ scene: stableContentId, sceneId: stableContentId }).strict(),
 ]);
@@ -43,7 +38,7 @@ export const occasionTripSchema = z.object({
 }).strict();
 export type OccasionTrip = z.infer<typeof occasionTripSchema>;
 
-export const OCCASION_KINDS = ["visit", "date", "hotel", "depart", "arrive", "tour", "shop", "scene"] as const;
+export const OCCASION_KINDS = ["place", "date", "hotel", "depart", "arrive", "tour", "shop", "scene"] as const;
 
 /** The tour step an occasion runs (tour stages 2b, 3): its `# at: tour <tour> <step>` scenes run around it. */
 export const occasionTourSchema = z.object({ id: stableContentId, step: stableContentId }).strict();
@@ -51,14 +46,14 @@ export type OccasionTour = z.infer<typeof occasionTourSchema>;
 
 export const occasionSchema = z.object({
   /**
-   * A landmark's visit, a date (the map's); stage 4: a rest at the hotel, the city's departure, an
-   * arrival; tour stages 2b, 3: a running tour's leg (its scenes, its narration, its move); 2026-11-26: a city's shop; docs/17 stage
-   * 2b: a scene without `# at:` (`sceneId`), from the map or a `# then: <scene>`.
+   * A date (the map's); stage 4: a rest at the hotel, the city's departure, an arrival; tour stages 2b, 3: a running tour's leg (its
+   * scenes, its narration, its move); 2026-11-26: a city's shop; docs/17 stage 2b: a scene without `# at:` (`sceneId`), from the map
+   * or a `# then: <scene>`; docs/17 stage 3c-2: a place a `# then: move` went to (`place`).
    */
   kind: z.enum(OCCASION_KINDS),
-  /** The city of a hotel's, a departure's, an arrival's or a tour leg's moment (stage 4). */
+  /** The city of the occasion (all but a date's). */
   cityId: stableContentId.optional(),
-  /** A running tour's step (tour stages 2b, 3): a tour leg's own occasion, or the visit of the tour's event step. */
+  /** A running tour's step (tour stages 2b, 3): a tour leg's own occasion, or the scene the tour's event step opened. */
   tour: occasionTourSchema.optional(),
   /** The shop gone into from free time (2026-11-26): its `# at: shop <shop>` scenes run, with no main part. */
   shop: stableContentId.optional(),
@@ -71,11 +66,11 @@ export const occasionSchema = z.object({
   trip: occasionTripSchema.optional(),
   /** The ticket counter's place (stage 4; the "ticket" part is the entry, admission paid on departing). */
   ticket: stableContentId.optional(),
-  /** The map event it opened for (null: a visit a then: move opened without a main part to play). */
+  /** The place a `# then: move` went to (docs/17 stage 3c-2): its `# at: place` scenes run, with no main part. */
+  place: stableContentId.optional(),
+  /** The map event it opened for (null: no map event, e.g. a `# then:`'s). */
   eventId: stableContentId.nullable(),
-  /** A visit's landmark. */
-  landmarkId: stableContentId.nullable(),
-  /** The main group decided when it opened, in its order (a visit: its landmark's scene; a date: the date and, for a confession, the 「交際開始」 screen). */
+  /** The main group decided when it opened, in its order (a scene: it; a date: the date and, for a confession, the 「交際開始」 screen). */
   parts: z.array(part),
   /** The main parts that ran in this occasion (`after <part>` runs only after these). */
   ran: z.array(part),
@@ -84,7 +79,7 @@ export const occasionSchema = z.object({
   /** The inserted scenes started in this occasion (each runs at most once in it). */
   started: z.array(stableContentId),
   then: occasionThenSchema.optional(),
-  /** A then: move opened this visit: the mode it moved by; the travel art plays from this mark (4.7). */
+  /** A then: move opened this place's occasion: the mode it moved by; the travel art plays from this mark (4.7). */
   moved: stableContentId.optional(),
   /** The 「交際開始」 screen is showing (a step of the date's occasion; saved, so a reload shows it again). */
   romanceEnding: z.literal(true).optional(),

@@ -4,38 +4,36 @@ INCLUDE modules.ink
 // タージ・マハルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-::: landmark agra_taj_mahal
+::: observation agra_taj_mahal
 name: Taj Mahal
 description: On the way along the water channel to the white tomb, there is a marble bench where a line forms for souvenir photos.
 image_asset: gt_img_agra_taj_mahal
-scene: gt_agra_main_taj_mahal_battle
-observation: false
 clues: gt_agra_clue_tavernier_tomb gt_agra_clue_moonlight_garden_dig gt_agra_clue_twenty_thousand gt_agra_clue_garden_marble
 :::
 
 ::: clue gt_agra_clue_tavernier_tomb
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: The oldest record: Tavernier
 description: Tavernier, a French jeweler who visited Agra in 1665, wrote this in his travel book. “Shah Jahan began to build his own tomb on the other side of the river, but the plan was cut off by the war with his sons, and the present emperor, Aurangzeb, does not intend to finish it.” The story of the black tomb is said to come from this one sentence. But this record does not have the word "black."
 :::
 
 ::: clue gt_agra_clue_moonlight_garden_dig
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: The soil on this bank: the Mehtab Bagh survey
 description: The Archaeological Survey of India and the Smithsonian in the USA spent seven years studying Mehtab Bagh (the Moonlight Garden) across from the Taj. What they found was not the foundation of a tomb but a garden with a raised octagonal pool. The survey said it was very likely a garden for viewing the Taj and its reflection in the water, and rejected the popular story that it was the planned site of a black marble tomb.
 :::
 
 ::: clue gt_agra_clue_twenty_thousand
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: The same travel book: twenty thousand people and twenty-two years
 description: About the queen's tomb, Tavernier wrote that he saw its construction begin and end with his own eyes, and recorded that twenty thousand people worked without rest for twenty-two years. It is the same number as the "twenty thousand craftsmen" Anwar talks about. But he writes nothing about what happened to those hands afterward.
 :::
 
 ::: clue gt_agra_clue_garden_marble
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: The same travel book: marble on the garden paths
 description: According to Tavernier, in the garden of the Taj, white and black marble was laid where gravel would be laid in Europe. Black stone was used in the white tomb's garden from the start.

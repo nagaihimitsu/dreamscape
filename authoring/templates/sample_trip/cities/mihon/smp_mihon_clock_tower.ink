@@ -4,13 +4,15 @@
 // - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。
 //   Inky で1つの場面を見るときは、-> DONE を -> 見たい knot の名前 に一時的に変え、modules.ink の写しを隣に置く。
 // - 本筋（観光地の場面・都市フィナーレ・デート）は、地図の出来事（データファイルの travel の events。観光地の場面とフィナーレは、
-//   出来事のIDが場面のID）・観光地の欄（::: landmark の scene:）・デートの欄が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
+//   出来事のIDが場面のID）・デートの欄が指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
+//   観光地の場面は、頭の札 # observe: <観察> で観察の欄（::: observation）を開く（段階3c-2）。
 //   フィナーレは会場の地点の場所のファイルに、エピローグは宿の場所のファイル（places/smp_mihon_hotel.ink）に書く。
 // - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# money: など）と、頭の # on_done: にだけ書く。
 //   効果のある選択肢には [ ] の中に # option: <ID> を付ける。ゲームが効果を当ててから、選んだ後の文へ進む。
 // - 観光地の案内・観察・クイズは、観光地の場面1つに書く（段階3b）。案内は頭の札のない普通の knot にして、場面から -> <knot> -> で呼ぶ。
-//   観察は、頭の札 # observe: <観光地> と、本文の -> observe -> を書いた所で出る（順は書いた順）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
-// - 観光地の訪問のほか、デート・エピローグ・移動・宿の時点の場面も書ける（段階4。# at: date・epilogue・trip・hotel など）。
+//   観察は、頭の札 # observe: <観察> と、本文の -> observe -> を書いた所で出る（順は書いた順）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
+// - 地図から行く場面の前後（# at: scene <場面>・# at: place <地点>）のほか、デート・エピローグ・移動・宿の時点の場面も書ける
+//   （段階4。# at: date・epilogue・trip・hotel など）。
 //   都市の終わり（フィナーレの前後と、エピローグを始める時）は places/smp_mihon_city_end.ink。
 // - 差し込みの場面（道中交流・会話）には、本番の旅行編では出典（scenes/catalog.json の sources）か # sources: none（本当の土地の
 //   事実を言わない場面の印）を必ず書く。見本の街は架空なので、どれも # sources: none。
@@ -24,7 +26,8 @@ description: 旅人に『時間にいいかげんな街』と言われるのが�
 :::
 
 // ───── -1：着いてすぐ、本筋の前。しおりの露店（道中交流）。完了すると、三時のしおりを受け取る。
-// # at: place は、この場所の観光地・デート・フィナーレのどの時点でも（段階4）。「また今度」を選ぶと、
+// # at: place は、この地点の地図の出来事（観光地の場面・デート・フィナーレ）のどの時点でも、ここへ移る # then: move の後でも
+// 流れる（段階4、3c-2）。「また今度」を選ぶと、
 // 時計塔広場のデートやフィナーレの前に、もう一度出る（完了するまで）。
 // 行の札の例：しおりを手のひらにのせる行の # item_show:（その行のあいだ、品物の絵と名前を画面の真ん中に見せる。
 // 見せるだけで、品物はこの場面の終わりの # on_done: で手に入る）。
@@ -69,23 +72,22 @@ description: 旅人に『時間にいいかげんな街』と言われるのが�
     この街の子だね。言い方が、もう三時
     -> END
 
-::: landmark mihon_clock_tower
+::: observation mihon_clock_tower
 name: 見本の時計塔
 description: 針が三時で止まったままの、見本用の架空の時計塔。
 image_asset: smp_img_mihon_clock_tower
-scene: smp_mihon_main_clock_tower_battle
 clues: smp_obs_mihon_clock_tower_hands smp_obs_mihon_clock_tower_gear
 :::
 
 ::: clue smp_obs_mihon_clock_tower_hands
-landmark: mihon_clock_tower
+observation: mihon_clock_tower
 kind: hotspot
 title: 三時で止まった針
 description: 文字盤の針は三時を指したまま動かない。
 :::
 
 ::: clue smp_obs_mihon_clock_tower_gear
-landmark: mihon_clock_tower
+observation: mihon_clock_tower
 kind: hotspot
 image_asset: smp_img_mihon_clock_tower_face
 title: 歯の欠けた歯車
@@ -144,7 +146,7 @@ description: 文字盤の横の小窓から見える歯車は、歯が一つ欠�
 近道、教えてもらっちゃった。……ちょっと得した気分
 -> END
 
-// ───── 0：観光地の場面（観光地の scene: が指す場面。訪問で始まる。docs/17 段階2c-2）。最初に案内の knot を呼び、頭の札 # observe: と本文の
+// ───── 0：観光地の場面（地図の出来事と同じIDの場面。地図から行くと始まる。docs/17 段階2c-2、3c-2）。最初に案内の knot を呼び、頭の札 # observe: と本文の
 // -> observe -> で観察を出してから、クイズへ進む（段階3b）。頭の札は、題 # title:（地図の札・題名の札・「完」・あらすじに出る）と、
 // 都市の話の数を1つ足す # on_done: count mihon_stories（条件 count mihon_stories >= 1 で読む）と、相手 # person:（最初に書く）。
 // 地図の出来事のIDは、この場面のID（データファイルの travel の events。段階3c-1）。地図に出る条件は # when: に書く。頭の札の後に台詞を書き、
@@ -429,7 +431,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 === smp_mihon_bookmark_gift ===
 # scene
 # title: しおりを渡す
-# at: visit mihon_clock_tower
+# at: scene smp_mihon_main_clock_tower_battle
 # priority: +1
 # when: item smp_mihon_three_bookmark held
 # sources: none
@@ -463,7 +465,7 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 // 鐘の銘の行の # size: large（その行の字が大きく出る）。
 === smp_mihon_clock_bell ===
 # scene
-# at: visit mihon_clock_tower
+# at: scene smp_mihon_main_clock_tower_battle
 # priority: +2
 # person: smp_mihon_toma
 # sources: none
@@ -788,7 +790,7 @@ effect_count: 2
 # scene
 # at: hotel mihon_hotel
 # priority: +1
-# when: not visited mihon_clock_tower
+# when: not started smp_mihon_main_clock_tower_battle
 # sources: none
 # background: smp_bg_mihon_hotel
 # speaker: heroine

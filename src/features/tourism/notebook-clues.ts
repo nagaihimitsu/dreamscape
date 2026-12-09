@@ -1,7 +1,7 @@
 import { tourismClues, type TourismClue } from "../../content";
 
 export interface NotebookClueScope {
-  /** The landmark whose clues the book reads (a visit's). */
+  /** The observation whose clues the book reads (the open scene's). */
   landmarkId?: string;
   discoveredIds: readonly string[];
   /** The documents listed for reading now (getReadableDocumentIds). */

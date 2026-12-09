@@ -86,7 +86,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 | 見たいもの | URL | メモ |
 | --- | --- | --- |
-| 観光地 | `/?debug&city=milano&scene=tourism&target=duomo_milano` ✓ | `target` は観光地のID。その観光地の場面（案内・観察・クイズ）を訪問として開く（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3b） |
+| 観光地 | `/?debug&city=milano&scene=tourism&target=duomo_milano` ✓ | `target` は観光地（観察）のID。その場所の地図の出来事が始める場面（案内・観察・クイズ）を、地図から行ったときと同じように、その場所で開く（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3b・3c-2。`src/dev/scenario-builders.ts` の `openLandmarkAt`） |
 | クイズ | `/?debug&city=milano&scene=battle&target=milano_duomo_01` | |
 | 推理クイズB（矛盾追及） | `/?debug&city=milano&scene=battle&target=milano_la_scala_b01` | |
 | 推理クイズC（証拠連結） | `/?debug&city=milano&scene=battle&target=milano_brera_c01` | |
@@ -102,7 +102,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 - **旅の最初の都市の到着**は、Debug では開けません（「旅の開始時」は到着を読んだ後から始まるため）。タイトル画面から新しい旅を始めて読みます。
 - ツアーでしか行けない場所（インド編のファテープル・シークリー）の場面は、一覧で灰色になり「ツアーの場面（scene=tour）から開けます」と出ます。ツアーから開きます。
-- **観光地の時点（`scene=occasion`）**は、観光地の訪問を本物の規則で進め、`from=` の場面が始まる所で止めます。`prep=` には、先に流しておく同じ都市の場面を書きます（その場面がくれる品物を持たせるため）。例（`npm run dev:sample` で。見本の編のテスト `tests/sample_trip/occasion.test.ts` が確かめている設定をURLにしたもの）：`/?debug&city=mihon&scene=occasion&target=mihon_clock_tower&progress=initial&from=smp_mihon_clock_gears`
+- **観光地の時点（`scene=occasion`）**は、観光地の場面（その場所の地図の出来事）を本物の規則で進め、`from=` の場面が始まる所で止めます。`prep=` には、先に流しておく同じ都市の場面を書きます（その場面がくれる品物を持たせるため）。例（`npm run dev:sample` で。見本の編のテスト `tests/sample_trip/occasion.test.ts` が確かめている設定をURLにしたもの）：`/?debug&city=mihon&scene=occasion&target=mihon_clock_tower&progress=initial&from=smp_mihon_clock_gears`
 
 **告白・夜の書き出し・宿の場面を、URL一つで開く（2026-11-16）。** 画面を撮るためにコードを一時的に書き換えていた場面です。
 
@@ -218,7 +218,7 @@ URLで開けないときは「場面を開けませんでした」の画面に�
 
 Debug のページの上の帯の「候補」を押すと、場面の上に欄が開き、たたんだ欄「Debug：この時点の候補（…）」と「Debug：SNS」が並びます（遊ぶ人の画面には出ません。場面を押し下げないので、場面は通常の遊びと同じ高さのままです。2026-11-29）。「この時点の候補」を開くと：
 
-- 今の時点（観光地の訪問・宿・エピローグなど）の場面の並びと、それぞれの状態（済み・実行中・次の候補・とばす・未到達）と理由、条件の部品ごとの真偽。
+- 今の時点（観光地の場面・宿・エピローグなど）の場面の並びと、それぞれの状態（済み・実行中・次の候補・とばす・未到達）と理由、条件の部品ごとの真偽。
 - 今の選択肢の所で、隠れている選択肢と、その偽の部品。
 - 街歩きでは、その都市の地図から行く場面（観光地・フィナーレ）・デートの「地図に出る条件」の部品ごとの真偽。
 

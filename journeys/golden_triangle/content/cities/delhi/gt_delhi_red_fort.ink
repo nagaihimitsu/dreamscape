@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // レッド・フォートの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-::: landmark delhi_red_fort
+::: observation delhi_red_fort
 name: レッド・フォート
 description: 城門の奥の古い商店街で、遠足の中学生たちに英語の質問攻めにされる。
 image_asset: gt_img_delhi_red_fort
-scene: gt_delhi_main_red_fort_battle
-observation: false
 clues:
 :::
 

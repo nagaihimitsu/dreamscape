@@ -8,30 +8,29 @@ INCLUDE modules.ink
 // - 聖画を値段で語らない。ゲニザの見つかった年・点数・聖画の古さ・柱の数は台詞に使わない。
 // - 祈る人を笑いにしない。笑いは、金箔を追いかける冒頭だけに置く。
 
-::: landmark cairo_coptic_cairo
+::: observation cairo_coptic_cairo
 name: オールド・カイロのコプト地区
 description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
 image_asset: eg_img_cairo_coptic_cairo
-scene: eg_cairo_main_coptic_cairo_battle
 clues: eg_obs_cairo_coptic_cairo_bell_towers eg_obs_cairo_coptic_cairo_stairs eg_obs_cairo_coptic_cairo_raised_church
 :::
 
 ::: clue eg_obs_cairo_coptic_cairo_bell_towers
-landmark: cairo_coptic_cairo
+observation: cairo_coptic_cairo
 kind: hotspot
 title: 二つの鐘楼
 description: 鐘楼が二つ並ぶ正面は19世紀のもの。通りの鉄の門をくぐり、狭い中庭の先に見える。
 :::
 
 ::: clue eg_obs_cairo_coptic_cairo_stairs
-landmark: cairo_coptic_cairo
+observation: cairo_coptic_cairo
 kind: hotspot
 title: 入口へ上る階段
 description: 教会へは29段の階段を上る。昔の旅人は「階段の教会」と呼んだ。
 :::
 
 ::: clue eg_obs_cairo_coptic_cairo_raised_church
-landmark: cairo_coptic_cairo
+observation: cairo_coptic_cairo
 kind: hotspot
 title: 高い所の教会
 description: 吊り下げ教会の名は、ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから。
@@ -449,7 +448,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 // 方舟の天井の事実は、クイズ2（eg_cairo_coptic_ark_ceiling）の出典と同じ（scenes/catalog.json）。工房・看板・注文帳は架空。
 === eg_cairo_coptic_workshop ===
 # scene
-# at: visit cairo_coptic_cairo
+# at: scene eg_cairo_main_coptic_cairo_battle
 # priority: +1
 # when: flag eg_letter_read_1
 # until: done eg_cairo_finale_battle

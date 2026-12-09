@@ -322,16 +322,16 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
       [{ lines: {}, flags: [""] }, { code: "too_small", path: ["storyProgress", "flags", 0] }],
     ] as const)
       expect(() => validateGameState(story(shape)), JSON.stringify(shape)).toThrow(zodIssues(issue));
-    // An encounter in progress belongs to the moment record (stage 3b): started in it, at its landmark's visit, its
-    // current step (or, met while observing, from the observation of the landmark's scene: the Galleria's wish; docs/17 stage 3b).
+    // An encounter in progress belongs to the moment record (stage 3b): started in it, at its landmark's map scene, its
+    // current step (or, met while observing, from the observation of the landmark's scene: the Galleria's wish; docs/17 stages 3b, 3c-2).
     const meeting = meetScene(completedCity("milano"), "galleria_fortune");
-    expect(meeting.occasion).toMatchObject({ landmarkId: "galleria_vittorio_emanuele_ii", at: "main:scene", started: ["galleria_fortune"] });
+    expect(meeting.occasion).toMatchObject({ kind: "scene", sceneId: "milano_galleria_01", at: "main:scene", started: ["galleria_fortune"] });
     expect(validateGameState(JSON.parse(JSON.stringify(meeting)))).toEqual(meeting);
     const moment = (fields: object) => ({ ...meeting, occasion: { ...meeting.occasion!, ...fields } });
     // No moment at all: the shape of the removed free-time start.
     expect(() => validateGameState({ ...meeting, occasion: null })).toThrow("場面の時点の記録が一致しません。");
     expect(() => validateGameState(moment({ started: [] }))).toThrow("場面の時点の記録が一致しません。");
-    expect(() => validateGameState(moment({ landmarkId: "duomo_milano" }))).toThrow(/一致しません。/u);
+    expect(() => validateGameState(moment({ sceneId: "milano_duomo_01" }))).toThrow(/一致しません。/u);
     expect(() => validateGameState(moment({ at: "main:date" }))).toThrow("場面の時点の記録が一致しません。");
     // The record's shape is strict: refused by the schema before the moment check.
     expect(() => validateGameState(moment({ detour: { eventId: "milano_duomo_01" } })))
@@ -346,10 +346,11 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     };
     // Before the main part (priority -1): the occasion of the trip to the tower's episode, with the map event still running.
     const stall = meetScene(cityStart("mihon"), "smp_mihon_bookmark_stall");
-    expect(stall.occasion).toMatchObject({ eventId: "smp_mihon_main_clock_tower_battle", landmarkId: "mihon_clock_tower", at: "smp_mihon_bookmark_stall", ran: [] });
+    expect(stall.occasion).toMatchObject({ kind: "scene", eventId: "smp_mihon_main_clock_tower_battle", sceneId: "smp_mihon_main_clock_tower_battle",
+      at: "smp_mihon_bookmark_stall", ran: [] });
     resumed(stall);
     const with_ = (state: GameState, fields: object) => ({ ...state, occasion: { ...state.occasion!, ...fields } });
-    // Another event than the running one (the travel record refuses it first), a step not of this visit, another landmark.
+    // Another event than the running one (the travel record refuses it first), a step not of this occasion, another part.
     expect(() => validateGameState(with_(stall, { eventId: "smp_mihon_special_b_market" }))).toThrow("旅行の時間枠と進行中の場面が一致しません。");
     expect(() => validateGameState(with_(stall, { at: "main:scene" }))).toThrow("場面の時点の記録が一致しません。");
     expect(() => validateGameState(with_(stall, { ran: ["date"] }))).toThrow(/一致しません。/u);
@@ -514,9 +515,9 @@ describe("save format v40 (docs/07: one format per version, no migration)", () =
     }
   });
 
-  it("leaves an unknown newer version (v41) unchanged", () => {
+  it("leaves an unknown newer version (v43) unchanged", () => {
     const storage = new MemoryStorage();
-    const raw = JSON.stringify({ ...createGame(), schemaVersion: 41 });
+    const raw = JSON.stringify({ ...createGame(), schemaVersion: 43 });
     storage.setItem(SAVE_KEY, raw);
     expect(loadGame(storage)).toMatchObject({ status: "invalid", kind: "newer", raw });
     expect(saveGame(storage, createGame()).ok).toBe(false);

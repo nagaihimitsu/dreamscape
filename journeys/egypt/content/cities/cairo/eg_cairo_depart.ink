@@ -298,37 +298,36 @@ INCLUDE modules.ink
 ……音、しないね
 -> END
 
-::: landmark cairo_ramses_station
+::: observation cairo_ramses_station
 name: 上エジプト駅のホーム
 description: 南へ向かう夜行が出る、カイロの新しい駅。ラムセス駅前の広場には、1955年から2006年まで、ラムセス2世の巨像が立っていた。
 image_asset: eg_img_cairo_gem
-observation: false
 clues: eg_clue_cairo_ramses_moved_to_protect eg_clue_cairo_ramses_found_memphis eg_clue_cairo_night_trains_bashtil eg_clue_cairo_cairo_station_film
 :::
 
 ::: clue eg_clue_cairo_ramses_moved_to_protect
-landmark: cairo_ramses_station
+observation: cairo_ramses_station
 kind: document
 title: 王の引っ越しの記録
 description: 2006年8月25日、駅前の像は、立てたまま一つの塊で、10時間かけてギザの台地の仮の置き場へ運ばれた。像はそこで修復を受け、2018年、400m先の大エジプト博物館の入口の大広間へ移った。
 :::
 
 ::: clue eg_clue_cairo_ramses_found_memphis
-landmark: cairo_ramses_station
+observation: cairo_ramses_station
 kind: document
 title: メンフィスで見つかった王
 description: 像は1820年、古都メンフィスの近くのミト・ラヒーナで、6つに割れて見つかった。それから何十年も、そこに横たわっていた。
 :::
 
 ::: clue eg_clue_cairo_night_trains_bashtil
-landmark: cairo_ramses_station
+observation: cairo_ramses_station
 kind: document
 title: 寝台列車の乗り場
 description: 南行きの寝台列車は、もうラムセス駅からは出ない。たいていの人は、新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。寝台列車の切符の窓口は、今もラムセス駅にある。
 :::
 
 ::: clue eg_clue_cairo_cairo_station_film
-landmark: cairo_ramses_station
+observation: cairo_ramses_station
 kind: document
 title: 映画『カイロ駅』
 description: 1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。

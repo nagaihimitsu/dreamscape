@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
+import { landmarkSceneId } from "../dev/scenario-builders";
 import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
@@ -31,20 +32,20 @@ describe("Milan city content", () => {
     expect(
       result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id).map((landmark) => landmark.id).sort(),
     ).toEqual([...cityData.landmarkIdsPlanned].sort());
-    // A landmark's scene (docs/17 stages 2c-2, 3c-1): the regular stops have a quiz, the specials a reasoning quiz too.
-    const sceneOf = (sceneId: string) => result.scenes.scenes.find((scene) => scene.id === sceneId)!;
-    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmark.sceneId);
-    const stops = visited.filter((landmark) => !sceneOf(landmark.sceneId!).reasoning);
+    // A landmark's scene (its map scene; docs/17 stages 2c-2, 3c-2): the regular stops have a quiz, the specials a reasoning quiz too.
+    const sceneOf = (landmarkId: string) => result.scenes.scenes.find((scene) => scene.id === landmarkSceneId(landmarkId))!;
+    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmarkSceneId(landmark.id));
+    const stops = visited.filter((landmark) => !sceneOf(landmark.id).reasoning);
     expect(stops.map((landmark) => landmark.id).sort()).toEqual([
       "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    const specialStops = visited.filter((landmark) => sceneOf(landmark.sceneId!).reasoning).map((landmark) => {
-      expect(sceneOf(landmark.sceneId!).quiz).toHaveLength(3);
+    const specialStops = visited.filter((landmark) => sceneOf(landmark.id).reasoning).map((landmark) => {
+      expect(sceneOf(landmark.id).quiz).toHaveLength(3);
       return landmark.id;
     });
     expect(specialStops.sort()).toEqual(["brera_case", "la_scala_case"]);
     const normalQuestions = stops.flatMap((landmark) => {
-      const questions = sceneOf(landmark.sceneId!).quiz ?? [];
+      const questions = sceneOf(landmark.id).quiz ?? [];
       expect(questions).toHaveLength(3);
       // The rewritten quiz set chooses difficulty per question instead of
       // requiring the previous easy/medium/hard sequence for every stop.
@@ -58,8 +59,8 @@ describe("Milan city content", () => {
 
   it("allows the sightseeing stops in any order while the finale waits for every landmark's scene", async () => {
     const result = await buildContent(fixture, false);
-    const sceneIds = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmark.sceneId)
-      .map((landmark) => landmark.sceneId!);
+    const sceneIds = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id)
+      .flatMap((landmark) => landmarkSceneId(landmark.id) ?? []);
     const waitsFor = (when: unknown) => sceneIds.filter((sceneId) => JSON.stringify(when ?? {}).includes(`"sceneDone":"${sceneId}"`));
     for (const sceneId of sceneIds) expect(waitsFor(result.scenes.scenes.find((scene) => scene.id === sceneId)!.when)).toEqual([]);
     expect(waitsFor(milanFinale(result).when).sort()).toEqual([...sceneIds].sort());

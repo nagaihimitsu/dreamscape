@@ -4,19 +4,19 @@
 // fields the block does not write (the numbers and records: sources, regions, English names…). The two make one entry;
 // a field written in both places stops the build.
 //
-//   ::: landmark cairo_citadel
+//   ::: observation cairo_citadel
 //   name: シタデルとムハンマド・アリー・モスク
 //   description: 丘の上の城塞と、オスマン朝風のモスク。
 //   image_asset: eg_img_cairo_citadel
-//   scene: eg_cairo_main_citadel_battle
 //   clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_gate
 //   :::
 //
 // A field's name is its JSON key without `Ja` and `Id` (`Ids` becomes `s`), in lower case with `_`
-// (`nameJa` → `name`, `clueIds` → `clues`). What the place tells is not written:
-// the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the story of a date: the knot right below
-// the block (only blank lines, comments and other blocks between) with the matching `# scene:`. A landmark's guide and
-// observation are in its scene (docs/17 stage 3b): its block writes neither.
+// (`nameJa` → `name`, `clueIds` → `clues`), unless the field names itself (a clue's `observation:`, its `landmarkId`). What the
+// place tells is not written: the city of a block in a city's folder (`cityId`, a date's `chapterId`), and the story of a date:
+// the knot right below the block (only blank lines, comments and other blocks between) with the matching `# scene:`. An
+// observation (docs/17 stage 3c-2; the catalog's `landmarks`) is opened by the scenes that name it (`# observe:`): its block
+// names no scene.
 
 import { isDeepStrictEqual } from "node:util";
 import { combineWhenUntil, conditionText, parseConditionText } from "../src/content/condition-text";
@@ -33,6 +33,8 @@ export type BlockFieldType = "text" | "texts" | "ids" | "number" | "boolean" | "
 type FieldSpec = {
   readonly key: string;
   readonly type: BlockFieldType;
+  /** The field's name in a block when it is not the one its key gives (blockFieldName). */
+  readonly name?: string;
   /** The value a block entry gets when neither the block nor the data file writes the field. */
   readonly absent?: null | readonly [];
 };
@@ -62,13 +64,14 @@ const f = (key: string, type: BlockFieldType, absent?: null | readonly []): Fiel
 
 export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
   {
-    name: "landmark", catalog: "tourism/catalog.json", list: "landmarks", cityKey: "cityId",
-    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), t("sceneId"), f("clueIds", "ids"), f("observation", "boolean")],
+    // An observation (docs/17 stage 3c-2; the landmark of before): its catalog list keeps its name (`landmarks`).
+    name: "observation", catalog: "tourism/catalog.json", list: "landmarks", cityKey: "cityId",
+    fields: [t("cityId"), t("nameJa"), t("descriptionJa"), t("imageAssetId"), f("clueIds", "ids")],
     dataKeys: ["nameEn", "observationImageAssetIds"],
   },
   {
     name: "clue", catalog: "tourism/catalog.json", list: "clues",
-    fields: [t("landmarkId"), t("kind"), t("imageAssetId"), t("titleJa"), t("descriptionJa")],
+    fields: [{ key: "landmarkId", type: "text", name: "observation" }, t("kind"), t("imageAssetId"), t("titleJa"), t("descriptionJa")],
     dataKeys: ["factId", "relatedQuestionIds", "region", "sources"],
   },
   {
@@ -127,6 +130,9 @@ export function registrationKind(name: string): RegistrationKind | undefined {
 
 /** Kinds of block that are gone, and where the author writes their parts now. */
 const GONE_KINDS: Readonly<Record<string, string>> = {
+  landmark: "観光地の欄（::: landmark）は、観察の欄になりました（docs/17 段階3c-2）。::: observation <ID> と書き、name:・description:・" +
+    "image_asset:・clues: を書きます（IDはそのまま）。scene: は書きません（地図の出来事のIDが場面のIDです）。observation: false も要りません" +
+    "（どの場面も開かない観察の欄は、手がかりをまとめるだけです）。手がかりの欄の landmark: は observation: と書きます",
   episode: "話の欄（::: episode）はなくなりました（docs/17 段階3c-1）。題は場面の頭の札 # title: に、地図に出る条件は場面の # when: に書きます。" +
     "地図の出来事のIDは場面のIDです（条件は done <場面>）。都市の話の数は、数える場面の頭に # on_done: count <名前> を書き、条件 count <名前> >= N で読みます",
 };
@@ -141,6 +147,9 @@ export function blockFieldName(key: string): string {
   const base = key.replace(/Ja$/u, "").replace(/Ids$/u, "s").replace(/Id$/u, "");
   return base.replace(/[A-Z]/gu, (letter) => `_${letter.toLowerCase()}`);
 }
+
+/** The name a field is written under in a block: its own (`name`), else the one its key gives (blockFieldName). */
+export const specFieldName = (spec: Pick<FieldSpec, "key" | "name">): string => spec.name ?? blockFieldName(spec.key);
 
 /** A block as read: its kind, ID, lines and where it is (the knot right below it, with its `# scene:`). */
 export type RegistrationBlock = {
@@ -160,10 +169,13 @@ const conditionOf = (value: string, where: string): Condition => {
   }
 };
 
-/** A landmark's fields that went with its visit's parts (docs/17 stage 3b), and where the author writes them now. */
-const GONE_LANDMARK_FIELDS: Readonly<Record<string, string>> = {
-  order: "観察の位置は、観光地の場面の中の -> observe -> の場所で決まります（頭の札 # observe: <観光地> と一緒に書きます）",
-  guide_story: "案内は頭の札のない普通の knot にして、観光地の場面から -> <knot> -> で呼びます",
+/** The fields of a kind that are gone (docs/17 stage 3c-2), and where the author writes them now. */
+const GONE_FIELDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  observation: {
+    scene: "観察の欄は場面を名指しません。地図の出来事は、同じIDの場面を始めます。観察は、場面の頭の # observe: <観察> と本文の -> observe -> で開きます",
+    observation: "observation: false は要りません。どの場面も開かない観察の欄は、手がかりをまとめるだけです",
+  },
+  clue: { landmark: "手がかりの観察は observation: <観察> と書きます" },
 };
 
 /**
@@ -173,11 +185,11 @@ const GONE_LANDMARK_FIELDS: Readonly<Record<string, string>> = {
 export function blockEntry(block: RegistrationBlock, file: string, place: { cityId?: string }): Record<string, unknown> {
   const kind = KINDS.get(block.kind);
   if (!kind) throw new Error(`知らない欄です（::: ${block.kind}）: ${file}:${block.line}`);
-  const byName = new Map(kind.fields.map((field) => [blockFieldName(field.key), field]));
+  const byName = new Map(kind.fields.map((field) => [specFieldName(field), field]));
   const values = new Map<string, { value: string; line: number }[]>();
   for (const field of block.fields) {
-    const gone = block.kind === "landmark" ? GONE_LANDMARK_FIELDS[field.key] : undefined;
-    if (gone) throw new Error(`landmark の欄の「${field.key}:」はなくなりました（docs/17 段階3b）：${gone}: ${file}:${field.line}`);
+    const gone = GONE_FIELDS[block.kind]?.[field.key];
+    if (gone) throw new Error(`${block.kind} の欄の「${field.key}:」はなくなりました（docs/17 段階3c-2）：${gone}: ${file}:${field.line}`);
     if (!byName.has(field.key))
       throw new Error(`${block.kind} の欄に知らない名前「${field.key}」があります（書ける名前：${[...byName.keys()].join("・")}。` +
         `ほかの項目はデータファイルの同じIDの項目に書きます）: ${file}:${field.line}`);
@@ -185,7 +197,7 @@ export function blockEntry(block: RegistrationBlock, file: string, place: { city
   }
   const entry: Record<string, unknown> = {};
   for (const spec of kind.fields) {
-    const name = blockFieldName(spec.key);
+    const name = specFieldName(spec);
     const found = values.get(name) ?? [];
     if (!found.length) continue;
     const repeated = spec.type === "texts" || spec.type === "when" || spec.type === "until";
@@ -238,7 +250,7 @@ export function joinEntry(kind: RegistrationKind, id: string, block: Record<stri
   const idKey = kind.idKey ?? "id";
   if (block && data) for (const key of Object.keys(block))
     if (key in data && key !== idKey)
-      throw new Error(`${kind.name} ${id} の「${blockFieldName(key)}」（${key}）が、台本の欄とデータファイルの両方に書いてあります。` +
+      throw new Error(`${kind.name} ${id} の「${specFieldName(kind.fields.find((spec) => spec.key === key) ?? { key })}」（${key}）が、台本の欄とデータファイルの両方に書いてあります。` +
         `どちらか一方にしてください: ${where}`);
   const joined: Record<string, unknown> = { ...data, ...block };
   if (block) for (const spec of kind.fields) if (spec.absent !== undefined && !(spec.key in joined)) joined[spec.key] = structuredClone(spec.absent);
@@ -251,7 +263,7 @@ export function joinEntry(kind: RegistrationKind, id: string, block: Record<stri
 
 /** A field's lines in a block (`name: value`), or undefined when the block cannot write this value (it stays in the data file). */
 function fieldLines(spec: FieldSpec, value: unknown): string[] | undefined {
-  const name = blockFieldName(spec.key);
+  const name = specFieldName(spec);
   const oneLine = (text: unknown): text is string => typeof text === "string" && text.length > 0 && text === text.trim() && !/[\n\r]/u.test(text);
   switch (spec.type) {
     case "text": return oneLine(value) ? [`${name}: ${value}`] : undefined;

@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // シティ・パレスの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark jaipur_city_palace
+::: observation jaipur_city_palace
 name: シティ・パレス
 description: 中庭が連なる王宮。人の背丈ほどの銀の壺の前で、母と息子が言い争っている。
 image_asset: gt_img_jaipur_city_palace
-scene: gt_jaipur_main_city_palace_battle
-observation: false
 clues:
 :::
 

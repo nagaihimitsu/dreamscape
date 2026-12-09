@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { effects, scenes } from "../content";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
-import { clearCity, openLandmarkVisitAt, playMomentUntil, withEpilogueRead } from "../dev/scenario-builders";
+import { clearCity, openLandmarkAt, playMomentUntil, withEpilogueRead } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
 import { departToNextCity, getNextCity } from "./city-travel";
 import { advanceScene, chooseScene, sceneCanFinish, finishScene, proceedFromObservation } from "./scene";
@@ -81,7 +81,7 @@ describe("two registered cities through the real game runtime", () => {
     const activeMilanDate = startDate(before, "milano_cafe_01", () => 0);
     expect(activeMilanDate.activeDate).not.toBeNull();
     expect(departToNextCity(activeMilanDate, activeMilanDate.revision)).toBe(activeMilanDate);
-    const activeMilanVisit = openLandmarkVisitAt(before, "duomo_milano");
+    const activeMilanVisit = openLandmarkAt(before, "duomo_milano");
     expect(activeMilanVisit.occasion).not.toBeNull();
     expect(departToNextCity(activeMilanVisit, activeMilanVisit.revision)).toBe(activeMilanVisit);
     // (A scene Milan's play-through left: the Galleria's wish, met while observing, any number of times.)
@@ -128,7 +128,7 @@ describe("two registered cities through the real game runtime", () => {
 
     let cityState = beginTravelEvent(after, "test_battle", "walk", after.revision);
     // The landmark's scene (its guide, observation and quiz; docs/17 stage 3b).
-    expect(cityState.occasion?.landmarkId).toBe("test_landmark");
+    expect(cityState.occasion).toMatchObject({ kind: "scene", sceneId: "test_battle" });
     expect(cityState.activeScene?.sceneId).toBe("test_battle");
     expect(cityState.travel.currentPlaceId).toBe("test_place");
     expect(saveGame(storage, cityState, after).ok).toBe(true);
@@ -163,7 +163,7 @@ describe("two registered cities through the real game runtime", () => {
     // Both specials (the reasoning quizzes B and C, copied from Milan), each its landmark's quiz scene from its map event.
     for (const sceneId of ["test_special_b", "test_special_c"]) {
       cityState = beginTravelEvent(cityState, sceneId, "walk", cityState.revision);
-      expect(cityState.occasion?.landmarkId).toBe(`${sceneId}_landmark`);
+      expect(cityState.occasion).toMatchObject({ kind: "scene", sceneId });
       expect(cityState.activeScene?.sceneId).toBe(sceneId);
       cityState = finishMoment(cityState);
       expect(cityState.doneSceneIds).toContain(sceneId);

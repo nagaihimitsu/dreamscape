@@ -11,12 +11,12 @@ import { applyChoiceEffects, applyDoneEffects, sceneById } from "../../src/domai
 import { screenFor } from "../../src/domain/screen";
 import { clueRecordAllowed } from "../../src/domain/tourism";
 import { beginTravelEvent } from "../../src/domain/travel-game";
-import { cityStart, openLandmarkObservation, sceneCallStep } from "../../src/dev/scenario-builders";
+import { cityStart, landmarkSceneId, openLandmarkObservation, sceneCallStep } from "../../src/dev/scenario-builders";
 import { ClueBookPage } from "../../src/features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../../src/features/tourism/clue-source";
 
 // A clue heard in conversation (2026-11-18) on the sample journey (fictional): a choice's # clue: and a head's # on_done: clue
-// record a clue in 手がかり帳 once, the save keeps it without its landmark's visit, the condition clue <ID> reads it, the clue
+// record a clue in 手がかり帳 once, the save keeps it without the scene of its observation, the condition clue <ID> reads it, the clue
 // book says it was heard, and the game says it was recorded. The scene list's effects are patched here as content:build would
 // write them for the tags (the build's reading of the tags: clue-tags-build.test.ts); the Ink stays the sample's own.
 
@@ -65,12 +65,12 @@ const heardAt = (steps: { previous: GameState; next: GameState }[]) =>
   steps.filter(({ previous, next }) => !previous.discoveredClueIds.includes(RAIN) && next.discoveredClueIds.includes(RAIN));
 
 describe("a clue heard in conversation", () => {
-  it("is recorded by a choice's # clue: once, before its landmark's visit, and the save keeps it", () => {
+  it("is recorded by a choice's # clue: once, before its observation's scene, and the save keeps it", () => {
     patch("smp_mihon_clock_bell", onChoice("stay_below", [RAIN]));
     const bellDone = (state: GameState) => state.doneSceneIds.includes("smp_mihon_clock_bell") && !state.activeScene;
     const { state, steps } = visitTower(["stay_below"], bellDone);
     expect(state.discoveredClueIds.filter((id) => id === RAIN)).toHaveLength(1);
-    expect(state.visitedLandmarkIds).not.toContain(MARKET);
+    expect(state.seenSceneIds).not.toContain(landmarkSceneId(MARKET));
     expect(meets(state, { clue: RAIN })).toBe(true);
     // Recorded with the choice itself (the action that chose it), and the game says so outside the observation.
     const [heard] = heardAt(steps);
@@ -97,14 +97,14 @@ describe("a clue heard in conversation", () => {
     expect(applyDoneEffects(state, "smp_mihon_clock_gears", { clues: sceneById("smp_mihon_clock_gears")!.done.clues })).toEqual(state);
   });
 
-  it("is kept by the save check only when a scene gives it or its landmark was visited (clueRecordAllowed)", () => {
+  it("is kept by the save check only when a scene gives it or a scene that opens its observation has started (clueRecordAllowed)", () => {
     const start = cityStart("mihon");
     const withRain: GameState = { ...start, discoveredClueIds: [RAIN] };
-    // No scene gives it and the market was not visited: refused, as before.
+    // No scene gives it and the market's scene has not started: refused, as before.
     expect(clueRecordAllowed(withRain, RAIN)).toBe(false);
     expect(() => restore(withRain)).toThrow("手がかりの発見記録が一致しません。");
-    expect(restore({ ...withRain, visitedLandmarkIds: [MARKET] }).discoveredClueIds).toEqual([RAIN]);
-    // A scene gives it: kept without the visit. An unknown clue is refused either way.
+    expect(restore({ ...withRain, seenSceneIds: [...withRain.seenSceneIds, landmarkSceneId(MARKET)!] }).discoveredClueIds).toEqual([RAIN]);
+    // A scene gives it: kept without the market's scene. An unknown clue is refused either way.
     patch("smp_mihon_clock_bell", onChoice("stay_below", [RAIN]));
     expect(clueRecordAllowed(withRain, RAIN)).toBe(true);
     expect(restore(withRain).discoveredClueIds).toEqual([RAIN]);

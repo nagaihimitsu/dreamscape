@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // ジャーマー・マスジドの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark delhi_jama_masjid
+::: observation delhi_jama_masjid
 name: Jama Masjid
 description: The great mosque at the top of a long flight of stairs. The smell of perfume oil drifts from the alley at the bottom of the stairs.
 image_asset: gt_img_delhi_jama_masjid
-scene: gt_delhi_main_jama_masjid_battle
-observation: false
 clues:
 :::
 

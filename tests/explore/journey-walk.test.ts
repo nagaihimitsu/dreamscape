@@ -34,14 +34,14 @@ import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { cityContents, dates, getCityContent, getTour, landmarks, scenes, tours } from "../../src/content";
+import { cityContents, dates, getCityContent, getTour, scenes, tours } from "../../src/content";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
 import { canStillClearCity, moneyShortNow, type ProgressionSnapshot } from "../../scripts/progression-check";
 import { runtimeProgressionContent } from "../fixtures/progression-content";
 import { activeSceneEntry, insertedScenes } from "../../src/domain/scene";
 import { journeys } from "../../src/content/journeys";
-import { cityStart } from "../../src/dev/scenario-builders";
+import { cityStart, landmarkOfMapScene } from "../../src/dev/scenario-builders";
 import { onlyJourneys } from "../../scripts/journey-pack";
 import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
 import { openOccasion } from "../../src/domain/occasion";
@@ -139,10 +139,10 @@ function weight(state: GameState, action: PlayerAction): number {
     default: return 1;
   }
 }
-/** Whether a tour opens a map scene its city's clear may need (a landmark's scene; docs/17 stage 3c-1). */
+/** Whether a tour opens a map scene its city's clear may need (a landmark's scene; docs/17 stage 3c-2). */
 function tourIsRequired(tourId: string): boolean {
   const tour = getTour(tourId);
-  return !!tour && tour.steps.some((step) => step.kind === "event" && landmarks.some((landmark) => landmark.sceneId === step.eventId));
+  return !!tour && tour.steps.some((step) => step.kind === "event" && !!landmarkOfMapScene(step.eventId));
 }
 function pick(state: GameState, actions: PlayerAction[], next: () => number): PlayerAction {
   const weights = actions.map((action) => weight(state, action));
@@ -160,7 +160,7 @@ const progressionContent = runtimeProgressionContent();
 const mapSceneIds = new Set(progressionContent.mapScenes.map((scene) => scene.id));
 /** The records of a game state, as the progression check reads them. */
 const snapshotOf = (state: GameState): ProgressionSnapshot => ({
-  exact: true, counts: state.counts ?? {}, cities: new Set(state.completedCityIds), landmarks: new Set(state.visitedLandmarkIds),
+  exact: true, counts: state.counts ?? {}, cities: new Set(state.completedCityIds),
   encounters: new Set(state.doneSceneIds), seenEncounters: new Set(state.seenSceneIds),
   dates: new Set(state.playedDateIds), items: state.inventory, clues: new Set(state.discoveredClueIds),
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,

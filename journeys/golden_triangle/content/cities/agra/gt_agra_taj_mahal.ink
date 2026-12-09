@@ -4,38 +4,36 @@ INCLUDE modules.ink
 // タージ・マハルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-::: landmark agra_taj_mahal
+::: observation agra_taj_mahal
 name: タージ・マハル
 description: 白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。
 image_asset: gt_img_agra_taj_mahal
-scene: gt_agra_main_taj_mahal_battle
-observation: false
 clues: gt_agra_clue_tavernier_tomb gt_agra_clue_moonlight_garden_dig gt_agra_clue_twenty_thousand gt_agra_clue_garden_marble
 :::
 
 ::: clue gt_agra_clue_tavernier_tomb
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: いちばん古い記録・タヴェルニエ
 description: 1665年にアーグラを訪れたフランスの宝石商タヴェルニエは、旅行記にこう書いた。「シャー・ジャハーンは川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで計画は途切れ、今のアウラングゼーブ帝は完成させる気がない」。黒い墓の話は、この一文が出どころとされる。ただ、この記録には「黒い」という言葉がない。
 :::
 
 ::: clue gt_agra_clue_moonlight_garden_dig
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: この岸の土・メヘターブ・バーグの調査
 description: タージの対岸のメヘターブ・バーグ（月光の庭）を、インド考古調査局と米国スミソニアンが七年かけて調べた。出てきたのは墓の土台ではなく、一段高い八角形の池を持つ庭だった。調査は、タージとその水に映る姿を眺めるための庭だった可能性が高いとし、黒大理石の墓の予定地という俗説を退けた。
 :::
 
 ::: clue gt_agra_clue_twenty_thousand
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: 同じ旅行記・二万人と二十二年
 description: タヴェルニエは妃の墓について、工事の始まりと完成を自分の目で見たと書き、二十二年のあいだ二万人が休みなく働いたと記した。アンワルの語る「二万の職人」と同じ数だ。ただし、その手のその後については何も書いていない。
 :::
 
 ::: clue gt_agra_clue_garden_marble
-landmark: agra_taj_mahal
+observation: agra_taj_mahal
 kind: document
 title: 同じ旅行記・庭の小道の大理石
 description: タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。

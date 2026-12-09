@@ -29,7 +29,6 @@ export const ITEM_STATUSES = ["obtained", "held", "gifted", "used", "left_behind
 /** The value each leaf takes. */
 export type LeafValues = {
   cityCompleted: string;
-  landmarkVisited: string;
   /** The encounter was finished with another option than 「また今度」. */
   sceneDone: string;
   /** The encounter was finished with any option, 「また今度」 included. */
@@ -126,7 +125,6 @@ export type Condition =
 
 const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   cityCompleted: id,
-  landmarkVisited: id,
   sceneDone: id,
   sceneSeen: id,
   sceneStarted: id,
@@ -271,7 +269,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "city" | "landmark" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+  kind: "city" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
     "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
@@ -280,7 +278,6 @@ export type LeafReference = {
 /** What a leaf names (situational leaves such as time and days name nothing). */
 export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("cityCompleted" in leaf) return { kind: "city", id: leaf.cityCompleted };
-  if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
   if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
   if ("sceneStarted" in leaf) return { kind: "scene", id: leaf.sceneStarted };

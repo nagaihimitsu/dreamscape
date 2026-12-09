@@ -248,7 +248,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(page.getByTestId("dialogue-text")).toHaveText(guideLine!);
   const manual = await readSave(page);
   expect(manual.travel.currentPlaceId).toBe("p_duomo");
-  expect(manual.occasion?.landmarkId).toBe("duomo_milano");
+  expect(manual.occasion).toMatchObject({ kind: "scene", sceneId: "milano_duomo_01" });
 
   // Progress after the manual save is not stored. Switching journeys asks first; やめる keeps this scene.
   await ops.readGuide(page);

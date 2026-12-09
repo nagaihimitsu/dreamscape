@@ -128,7 +128,7 @@ export function sceneScreenView(game: GameState, encounter: ActiveSceneOnScreen)
     choices: encounterChoices(game, activeScene.frame.choices, cityOfScene(currentScene, game)),
     ...(activeScene.frame.minigame ? { minigame: activeScene.frame.minigame } : {}),
     ended: sceneCanFinish(game),
-    // On a running tour (stage 2a) the visit's last scene leads on to the tour's next step; a leg's scenes (stage 3) lead on with
+    // On a running tour (stage 2a) an event step's last scene leads on to the tour's next step; a leg's scenes (stage 3) lead on with
     // the tour. On a booked tour's morning (the hotel's scenes after waking) the last scene leads to the tour's start.
     finishLabel: (game.occasion?.kind === "tour" ? t("ツアーを続ける") : undefined) ??
       ({ observe: t("観光に戻る"), onward: t("先へ進む") } as const)[sceneLeadsOnward(game) || "none" as never] ??

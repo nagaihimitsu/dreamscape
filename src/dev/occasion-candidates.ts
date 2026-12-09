@@ -3,7 +3,7 @@
 // steps with their position, whether each started, runs next or was passed and why, each condition
 // part's truth, the open choice point's hidden choices with their false parts, and the map
 // conditions' parts. It reads the game's own functions (the order and the entry rules the game uses).
-import { dates, getCityContent, landmarks } from "../content";
+import { dates, getCityContent } from "../content";
 import type { Condition } from "../content/condition-schemas";
 import { sceneChoiceDisplay, insertedSceneTitle, momentSceneAvailability, nextObservationScene } from "../domain/scene";
 import { observeScenes } from "../domain/moments";
@@ -38,7 +38,6 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     ...dates.filter((item) => item.chapterId === state.currentCityId && item.when).map((item) => ({ name: item.titleJa, parts: partsOf(state, item.when) })),
   ];
   if (!occasion) return { title: "時点なし（街歩き）", rows: [], hiddenChoices: [], mapConditions };
-  const landmark = landmarks.find((item) => item.id === occasion.landmarkId);
   const rows: CandidateRow[] = [];
   const steps = occasionSteps(occasion);
   const atIndex = occasion.at === null ? -1 : steps.findIndex((step) => ("scene" in step ? step.scene : `main:${step.part}`) === occasion.at);
@@ -81,11 +80,12 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
     return { text: choice.text, parts: (option?.requires ?? []).flatMap((condition) => partsOf(state, condition)).filter((part) => !part.value) };
   }) : [];
   const kindNames = { date: "デート", hotel: "宿", depart: "都市の出発", arrive: "到着", tour: "ツアーの区間", shop: "お店",
-    scene: "場面" } as const;
+    scene: "場面", place: "場所" } as const;
   const tourStep = occasion.tour ? `${occasion.tour.id} ${occasion.tour.step}` : undefined;
+  // A place a `# then: move` went to (docs/17 stage 3c-2), by its name.
+  const placeName = occasion.place && (getCityContent(state.currentCityId).travel.places.find((item) => item.id === occasion.place)?.nameJa ?? occasion.place);
   const title = (occasion.trip ? `移動（${occasion.trip.modeId}：${occasion.trip.from} → ${occasion.trip.to}）→ ` : "") + (occasion.ticket ? "窓口 → " : "") +
-    (occasion.kind === "visit" ? (occasion.landmarkId === null ? "街歩き（観光地なし）" : `観光地：${landmark?.nameJa ?? occasion.landmarkId}${occasion.parts.length ? "" : "（本筋なし）"}` +
-      (tourStep ? `（ツアー：${tourStep}）` : ""))
-      : `${kindNames[occasion.kind]}：${tourStep ?? occasion.shop ?? occasion.sceneId ?? occasion.eventId ?? occasion.cityId}`);
+    (occasion.kind === "tour" ? `${kindNames.tour}：${tourStep}`
+      : `${kindNames[occasion.kind]}：${placeName ?? occasion.shop ?? occasion.sceneId ?? occasion.eventId ?? occasion.cityId}${tourStep ? `（ツアー：${tourStep}）` : ""}`);
   return { title, rows, hiddenChoices, mapConditions };
 }

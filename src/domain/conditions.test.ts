@@ -17,7 +17,6 @@ const ready: GameState = { ...base, affection: progression.confession.minAffecti
 /** Each leaf: a state where it is true and one where it is false (both from a new game). */
 const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> = {
   cityCompleted: [{ cityCompleted: "c1" }, { ...base, completedCityIds: ["c1"] }, base],
-  landmarkVisited: [{ landmarkVisited: "l1" }, { ...base, visitedLandmarkIds: ["l1"] }, base],
   sceneDone: [{ sceneDone: "x1" }, { ...base, doneSceneIds: ["x1"], seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x1"] }],
   sceneSeen: [{ sceneSeen: "x1" }, { ...base, seenSceneIds: ["x1"] }, { ...base, seenSceneIds: ["x2"] }],
   datePlayed: [{ datePlayed: "d1" }, { ...base, playedDateIds: ["d1"] }, base],

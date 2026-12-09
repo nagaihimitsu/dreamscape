@@ -4,12 +4,10 @@ INCLUDE modules.ink
 // クトゥブ・ミナールの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-::: landmark delhi_qutb_minar
+::: observation delhi_qutb_minar
 name: クトゥブ・ミナール
 description: 空へ伸びる塔の足もと、柵に囲まれた鉄の柱の前で、一人の父親が柵の高さを測っている。
 image_asset: gt_img_delhi_qutb_minar
-scene: gt_delhi_main_qutb_minar_battle
-observation: false
 clues:
 :::
 

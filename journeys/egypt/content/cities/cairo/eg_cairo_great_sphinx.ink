@@ -9,44 +9,43 @@ INCLUDE modules.ink
 // スフィンクスがなぞを出すのはギリシアの言い伝え（テーバイのスフィンクス）で、ギザの大スフィンクスの話ではない、とラシード自身が最初に言う。
 // スフィンクスの足もとまで近づけるかは未確認（カイロ README）なので、見物の台から石板が見える、までにした。
 
-::: landmark cairo_great_sphinx
+::: observation cairo_great_sphinx
 name: 大スフィンクス
 description: ギザの台地の東の端に横たわる像。収集家のラシードが、スフィンクスに代わって、ナビーラのなぞを問う。
 image_asset: eg_img_cairo_great_sphinx
-scene: eg_cairo_main_great_sphinx_battle
 clues: eg_obs_cairo_great_sphinx_nose eg_obs_cairo_great_sphinx_beard eg_obs_cairo_great_sphinx_erosion eg_obs_cairo_great_sphinx_khafre_casing eg_clue_cairo_aish
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_nose
-landmark: cairo_great_sphinx
+observation: cairo_great_sphinx
 kind: hotspot
 title: 欠けた鼻
 description: スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡が残る。わざと壊されたらしい。
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_erosion
-landmark: cairo_great_sphinx
+observation: cairo_great_sphinx
 kind: hotspot
 title: 削れた首と胴
 description: 頭は固い石の層から彫られて形が残ったが、胴の中ほどはまわりより柔らかい石なので、風と砂で大きく削れた。同じ一つの岩でも、層ごとに傷み方が違う。
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_khafre_casing
-landmark: cairo_great_sphinx
+observation: cairo_great_sphinx
 kind: hotspot
 title: 頂上の白い化粧石
 description: 後ろのカフラー王のピラミッドは、上の三分の一ほどに、表面を覆っていた化粧石が残る。下の化粧石がいつ剥がされたかは分かっていない。
 :::
 
 ::: clue eg_clue_cairo_aish
-landmark: cairo_great_sphinx
+observation: cairo_great_sphinx
 kind: document
 title: 手紙の最後のなぞ
 description: 「毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。名を呼べば、命と答えるもの」。答えは、アエーシ。エジプトでパンのこと。もとは「暮らし・命」の言葉。――大スフィンクスの前で、ラシードに問われた。ナビーラが四十年前に彼に出して、彼が解けなかったなぞ。
 :::
 
 ::: clue eg_obs_cairo_great_sphinx_beard
-landmark: cairo_great_sphinx
+observation: cairo_great_sphinx
 kind: hotspot
 title: ひげのないあご
 description: あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。
@@ -365,7 +364,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 === eg_cairo_sphinx_papyrus ===
 # scene
 # title: 取り戻された紙
-# at: visit cairo_great_sphinx
+# at: scene eg_cairo_main_great_sphinx_battle
 # priority: +1
 # person: eg_shaimaa
 # background: default_scene
@@ -551,7 +550,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 // 町とパン屋は実在の町の中の架空の店。看板の字は、彼女が携帯の訳で読む。
 === eg_cairo_sphinx_bakery_sign ===
 # scene
-# at: visit cairo_great_sphinx
+# at: scene eg_cairo_main_great_sphinx_battle
 # priority: +2
 # when: flag eg_letter_read_1
 # on_done: clue eg_clue_cairo_bakery_sign

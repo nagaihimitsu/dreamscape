@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getCityContent, landmarks } from "../content";
+import { landmarkSceneId } from "../dev/scenario-builders";
 import { createGame, validateGameState, type GameState } from "./game";
 import { advanceCompletedJourneyCity, departToNextCity } from "./city-travel";
 import { completeArrivalLogo, openOccasion } from "./occasion";
@@ -84,7 +85,7 @@ describe("city arrival conversations (a scene at the arrival's moment, under the
     const original = createGame("旅人", "同行者", { journeyId: "golden_triangle" });
     const state = openOccasion(original, { kind: "arrive" }, original.revision, () => 0);
     expect(state.occasion?.kind).toBe("arrive");
-    const sceneId = landmarks.find((landmark) => landmark.cityId === "delhi" && landmark.sceneId)!.sceneId!;
+    const sceneId = landmarks.flatMap((landmark) => (landmark.cityId === "delhi" ? landmarkSceneId(landmark.id) ?? [] : []))[0]!;
     expect(beginTravelEvent(state, sceneId, "auto_rickshaw", state.revision)).toBe(state);
     expect(waitForTravel(state, 30, state.revision)).toBe(state);
     expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
