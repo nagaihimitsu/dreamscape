@@ -5,8 +5,8 @@ import type { TravelCatalog } from "../src/content/travel-schemas";
 import { validateTours, type TourCheckContent } from "./tour-validation";
 
 // The tour checks of content:build (tour stage 2a; scripts/tour-validation.ts) on a small fictional city:
-// a hotel, a square with its landmark's scene, and a fort reached only on a tour (with its landmark's scene; a landmark's scene is its
-// map event, docs/17 stage 3c-1), and a last map scene of no landmark (tst_finale). Each
+// a hotel, a square with its map scene, and a fort reached only on a tour (with its map scene: a scene without # at: of its map
+// event's ID, docs/17 stage 3c-2), and a last map event with no scene (tst_finale). Each
 // error stops the build (one line each); each warning is returned (kind "tour-note").
 
 const root = path.join(path.sep, "virtual", "dreamscape");
@@ -35,13 +35,15 @@ const travel = (extra: Partial<TravelCatalog> = {}): TravelCatalog => ({
   ],
   ...extra,
 });
+const mapScene = (id: string): TourCheckContent["scenes"][number] => ({ id, kind: "scene", cityId: "tst_city", at: [], priority: 0, options: [] });
+const mapScenes = [mapScene("tst_fort_quiz"), mapScene("tst_square_quiz")];
 const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}): TourCheckContent => ({
   root,
   tours: tours.map((item) => ({ file: path.join(root, "journeys/trip/content/cities/tst_city/tst_city.data.json"), layer: "trip", tour: item })),
   cities: [{ id: "tst_city", journeyId: "trip", travel: travel(), hotelPlaceId: "tst_hotel" }],
-  landmarks: [{ id: "tst_fort_lm", sceneId: "tst_fort_quiz" }, { id: "tst_square_lm", sceneId: "tst_square_quiz" }],
-  publishedJourneyIds: new Set(["trip"]), scenes: [],
+  publishedJourneyIds: new Set(["trip"]),
   ...patch,
+  scenes: [...mapScenes, ...(patch.scenes ?? [])],
 });
 const notes = (input: TourCheckContent) => validateTours(input).map((warning) => warning.message);
 const shown = "journeys/trip/content/cities/tst_city/tst_city.data.json";
@@ -106,12 +108,13 @@ describe("tour checks of content:build (tour stage 2a)", () => {
       travel: travel({ places: [...travel().places, place("tst_well", { access: "tour" })] }) })) }), "Tour-only place without a tour: tst_city/tst_well"],
     ["a tour-only event in two tours", [tour(), tour({ id: "tst_tour_fort_again" })], "Tour-only event in more than one tour: tst_city/tst_fort_quiz"],
     ["a tour-only place and event in no tour", [], "Tour-only event in no tour: tst_city/tst_fort_quiz"],
-    ["a then: in a hotel scene after the night", (input) => ({ ...input, scenes: [{ id: "tst_morning", cityId: "tst_city", at: [{ hotel: "any" }], priority: 1,
-      then: { move: "tst_square" }, options: [] }] }), "Then: on a booked tour's morning: the hotel scene tst_morning"],
-    ["a then: at the visit of a tour's event step", (input) => ({ ...input, scenes: [{ id: "tst_fort_talk", cityId: "tst_city", at: [{ visit: "tst_fort_lm" }], priority: -1,
-      options: [{ id: "go", knot: "tst_fort_talk", then: { scene: "tst_epilogue" } }] }] }), "Then: during a tour: the scene tst_fort_talk"],
-    ["a then: on a tour event's landmark quiz scene", (input) => ({ ...input, scenes: [{ id: "tst_fort_quiz", cityId: "tst_city", at: [],
-      then: { scene: "tst_epilogue" }, options: [] }] }), "Then: during a tour: the scene tst_fort_quiz"],
+    ["a then: in a hotel scene after the night", (input) => ({ ...input, scenes: [...input.scenes, { id: "tst_morning", kind: "scene", cityId: "tst_city",
+      at: [{ hotel: "any" }], priority: 1, then: { move: "tst_square" }, options: [] }] }), "Then: on a booked tour's morning: the hotel scene tst_morning"],
+    ["a then: in a scene at a tour's event step", (input) => ({ ...input, scenes: [...input.scenes, { id: "tst_fort_talk", kind: "scene", cityId: "tst_city",
+      at: [{ scene: "tst_fort_quiz" }], priority: -1, options: [{ id: "go", knot: "tst_fort_talk", then: { scene: "tst_epilogue" } }] }] }),
+      "Then: during a tour: the scene tst_fort_talk"],
+    ["a then: on a tour event's map scene", (input) => ({ ...input, scenes: input.scenes.map((scene) =>
+      (scene.id === "tst_fort_quiz" ? { ...scene, then: { scene: "tst_epilogue" } } : scene)) }), "Then: during a tour: the scene tst_fort_quiz"],
   ])("warns about %s", (_label, change, message) => {
     const input = typeof change === "function" ? change(content()) : content(change);
     expect(notes(input).some((note) => note.includes(message)), notes(input).join("\n")).toBe(true);
@@ -126,8 +129,9 @@ describe("tour checks of content:build (tour stage 2a)", () => {
   });
 
   it("does not warn about a hotel scene before the night or a then: of a city without a tour", () => {
-    const scenes = [{ id: "tst_evening", cityId: "tst_city", at: [{ hotel: "any" }], priority: -1, then: { move: "tst_square" }, options: [] },
-      { id: "tst_other", cityId: "other_city", at: [{ hotel: "any" }], priority: 1, then: { scene: "tst_epilogue" }, options: [] }];
+    const scenes: TourCheckContent["scenes"] = [
+      { id: "tst_evening", kind: "scene", cityId: "tst_city", at: [{ hotel: "any" }], priority: -1, then: { move: "tst_square" }, options: [] },
+      { id: "tst_other", kind: "scene", cityId: "other_city", at: [{ hotel: "any" }], priority: 1, then: { scene: "tst_epilogue" }, options: [] }];
     expect(notes(content([tour()], { scenes }))).toEqual([]);
   });
 });

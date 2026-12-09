@@ -24,7 +24,7 @@ const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = 
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
     ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, itemIds: ["smp_x_card"], memoryIds: [], ...extra });
 };
-const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: visit x\n# priority: +1\n${head}${body}`;
+const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: observe x\n# priority: +1\n${head}${body}`;
 
 describe("the scene walk", () => {
   it("walks every choice with every cond text both ways, and the scene's own effects as it goes", () => {
@@ -113,7 +113,7 @@ describe("the scene walk", () => {
   });
 
   it("counts a date's romance choices on its own knot, not those of a helper knot", () => {
-    const date = `${top}\n=== smp_x_date ===\n# scene\n# at: visit x\n# priority: +1\nhi\n-> smp_x_aside ->\n* [A # option: a]\n    # profile: bold\n    a\n- -> END\n\n` +
+    const date = `${top}\n=== smp_x_date ===\n# scene\n# at: observe x\n# priority: +1\nhi\n-> smp_x_aside ->\n* [A # option: a]\n    # profile: bold\n    a\n- -> END\n\n` +
       "=== smp_x_aside ===\n* [H # option: h]\n    h\n- ->->\n";
     expect(walk(date, { romanceChoices: { knot: "smp_x_date", count: 1 } })).toBe(2);
     expect(() => walk(date, { romanceChoices: { knot: "smp_x_date", count: 2 } })).toThrow("Expected 2 romance choice moments");
@@ -121,13 +121,15 @@ describe("the scene walk", () => {
 });
 
 describe("the then: loop (A12)", () => {
-  it("stops a scene that moves on by its head to a place whose visit runs it again, repeated always without a condition", () => {
-    const { scenes } = scenesOf(`${top}\n=== smp_x_loop ===\n# scene\n# at: visit x_tower\n# priority: -1\n# repeat: always\n# then: move x_tower\nx\n-> END\n`);
-    expect(thenLoopErrors(scenes, (place) => (place === "x_tower" ? ["x_tower"] : []))[0]).toContain("An endless then: loop");
-    expect(thenLoopErrors([{ ...scenes[0], when: { flag: "f" } }], () => ["x_tower"])).toEqual([]);
+  it("stops a scene that moves on by its head to the place it runs at (a then: move opens the place's moment), repeated always without a condition", () => {
+    const file = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_loop ===\n# scene\n# at: place x_tower\n# priority: -1\n# repeat: always\n# then: move x_tower\nx\n-> END\n`);
+    const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
+    const scenes = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
+    expect(thenLoopErrors(scenes)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([{ ...scenes[0], when: { flag: "f" } }])).toEqual([]);
     // With a condition the loop is left only when it turns false: a warning, not a stop (3.3).
-    expect(thenLoopWarnings([{ ...scenes[0], when: { flag: "f" } }], () => ["x_tower"])[0]).toContain("A then: loop left only conditionally");
-    expect(thenLoopWarnings(scenes, () => ["x_tower"])).toEqual([]);
+    expect(thenLoopWarnings([{ ...scenes[0], when: { flag: "f" } }])[0]).toContain("A then: loop left only conditionally");
+    expect(thenLoopWarnings(scenes)).toEqual([]);
   });
 });
 
@@ -153,22 +155,22 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
   it("stops a scene before the night, the departure or the epilogue scene that always moves elsewhere: that step never comes (A12)", () => {
     const away = (at: string, priority = "-1") => ({ ...scenesAt(at, priority, { folderCityId: "x" })[0], repeat: "always" as const, then: { move: "x_tower" } });
     const context = { departs: (city: string) => city === "x" };
-    expect(thenLoopErrors([away("hotel x_hotel")], () => [], context)[0]).toMatch(/An endless then: loop: .*before the night/u);
-    expect(thenLoopErrors([away("depart x")], () => [], context)[0]).toMatch(/before the departure from x/u);
-    expect(thenLoopErrors([away("scene smp_x_end")], () => [], context)[0]).toMatch(/before the scene smp_x_end/u);
+    expect(thenLoopErrors([away("hotel x_hotel")], context)[0]).toMatch(/An endless then: loop: .*before the night/u);
+    expect(thenLoopErrors([away("depart x")], context)[0]).toMatch(/before the departure from x/u);
+    expect(thenLoopErrors([away("scene smp_x_end")], context)[0]).toMatch(/before the scene smp_x_end/u);
     // After the night or the epilogue, a departure that never opens, a once-only scene: no loop.
-    expect(thenLoopErrors([away("hotel x_hotel", "+1"), away("scene smp_x_end", "+1"), { ...away("hotel x_hotel"), repeat: "once" as const }], () => [], context)).toEqual([]);
-    expect(thenLoopErrors([away("depart x")], () => [], { departs: () => false })).toEqual([]);
+    expect(thenLoopErrors([away("hotel x_hotel", "+1"), away("scene smp_x_end", "+1"), { ...away("hotel x_hotel"), repeat: "once" as const }], context)).toEqual([]);
+    expect(thenLoopErrors([away("depart x")], { departs: () => false })).toEqual([]);
     // With a condition, a warning.
-    expect(thenLoopErrors([{ ...away("hotel x_hotel"), when: { flag: "f" } }], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([{ ...away("hotel x_hotel"), when: { flag: "f" } }], () => [], context)[0]).toContain("A then: loop left only conditionally");
+    expect(thenLoopErrors([{ ...away("hotel x_hotel"), when: { flag: "f" } }], context)).toEqual([]);
+    expect(thenLoopWarnings([{ ...away("hotel x_hotel"), when: { flag: "f" } }], context)[0]).toContain("A then: loop left only conditionally");
     // A then: <scene> plays that scene next (the epilogue's, say): no loop.
-    expect(thenLoopErrors([{ ...away("hotel x_hotel"), then: { scene: "smp_x_end" } }], () => [], context)).toEqual([]);
+    expect(thenLoopErrors([{ ...away("hotel x_hotel"), then: { scene: "smp_x_end" } }], context)).toEqual([]);
   });
 
-  it("warns at every moment, not only a visit: the same priority in two files, a repetition without until, 「また今度」 that never comes back (2.5, 2.6)", () => {
-    // The square has a date and a map scene of no landmark played once (the finale's; docs/17 stage 3c-1).
-    const places = { landmarksAt: (place: string) => (place === "x_tower" ? ["x_tower"] : []), datesAt: (place: string) => (place === "x_square" ? ["smp_x_date"] : []),
+  it("warns at every moment: the same priority in two files, a repetition without until, 「また今度」 that never comes back (2.5, 2.6)", () => {
+    // The square has a date and a map scene played once (the finale's; docs/17 stage 3c-1).
+    const places = { datesAt: (place: string) => (place === "x_square" ? ["smp_x_date"] : []),
       scenesAt: (place: string) => (place === "x_square" ? ["smp_x_final"] : []), onceScene: (scene: string) => scene === "smp_x_final",
       clearScene: (scene: string) => scene === "smp_x_end" };
     const at = (moment: string, priority = "-1", file = "places/smp_x_tower") => ({ ...scenesAt(moment, priority, { folderCityId: "x" })[0], story: { storyId: file, knot: "smp_x_moment" } });
@@ -184,10 +186,10 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     const trip = (from: string, file: string, id: string) => ({ ...at("hotel x_hotel", "-1", file), id, at: [{ trip: "walk", from }] });
     expect(kinds([trip("x_hotel", "places/smp_x_tower", "a"), trip("x_gate", "places/smp_x_end", "b")])).toEqual([]);
     expect(kinds([trip("x_hotel", "places/smp_x_tower", "a"), { ...trip("x_hotel", "places/smp_x_end", "b"), at: [{ trip: "walk" }] }])).toEqual(["same-priority"]);
-    // Repeated always: without until it warns; with an until (a not in its when), or at a visit (read there), not.
+    // Repeated always: without until it warns; with an until (a not in its when), or at an observation (once in each occasion), not.
     expect(momentWarnings([{ ...at("hotel x_hotel"), repeat: "always" as const }], places)[0].message).toContain("Repeated scene without until: smp_x_moment");
     expect(kinds([{ ...at("hotel x_hotel"), repeat: "always" as const, when: { not: { flag: "f" } } }])).toEqual([]);
-    expect(kinds([{ ...at("hotel x_hotel"), repeat: "always" as const, at: [{ hotel: "x_hotel" }, { visit: "x_tower" }] }])).toEqual([]);
+    expect(kinds([{ ...at("hotel x_hotel"), repeat: "always" as const, at: [{ observe: "x_tower" }] }])).toEqual([]);
     // 「また今度」 at the epilogue scene (it clears the city), or after a map scene played once (docs/17 stage 3c-1): that moment comes once.
     const later = (moment: string, priority: string) => ({ ...at(moment, priority), options: [{ id: "later", knot: "smp_x_moment", later: true as const }] });
     expect(kinds([later("scene smp_x_end", "-1")])).toEqual(["later-never-again"]);
@@ -210,32 +212,32 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
       ...["x_tower", "x_gate", "x_park", "x_inn", "x_pier", "x_dock"].map((place) => route(place, "x_hotel", "walk"))];
     const context = { routes: () => routes, hotel: () => "x_hotel" };
     // By another mode (the bicycle's scene, a move on foot): its trip never runs it again.
-    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower", by: "walk" })], () => [], context)).toEqual([]);
-    expect(thenLoopErrors([ride("trip x_bike from x_hotel", { move: "x_tower" })], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([ride("trip x_bike from x_hotel", { move: "x_tower" })], () => [], context)).toEqual([]);
+    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower", by: "walk" })], context)).toEqual([]);
+    expect(thenLoopErrors([ride("trip x_bike from x_hotel", { move: "x_tower" })], context)).toEqual([]);
+    expect(thenLoopWarnings([ride("trip x_bike from x_hotel", { move: "x_tower" })], context)).toEqual([]);
     // By its own mode: the trip there runs it again.
-    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower", by: "x_bike" })], () => [], context)[0]).toContain("An endless then: loop");
-    expect(thenLoopErrors([ride("trip x_bike from x_gate", { move: "x_tower" })], () => [], context)[0]).toContain("An endless then: loop");
-    expect(thenLoopErrors([ride("trip walk from x_hotel", { move: "x_tower" })], () => [], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower", by: "x_bike" })], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip x_bike from x_gate", { move: "x_tower" })], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip walk from x_hotel", { move: "x_tower" })], context)[0]).toContain("An endless then: loop");
     // From anywhere: walking from the hotel, but surely the bicycle from the gate, which loops for good.
-    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower" })], () => [], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip x_bike", { move: "x_tower" })], context)[0]).toContain("An endless then: loop");
     // From the park the bicycle is free and the taxi costs 5: whenever the bicycle's scene runs, the bicycle is the cheapest.
-    expect(thenLoopErrors([ride("trip x_bike from x_park", { move: "x_tower" })], () => [], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip x_bike from x_park", { move: "x_tower" })], context)[0]).toContain("An endless then: loop");
     // A free tie goes to the route listed first, as planThen takes it: the bicycle first from the dock loops for good.
-    expect(thenLoopErrors([ride("trip x_bike from x_dock", { move: "x_tower" })], () => [], context)[0]).toContain("An endless then: loop");
+    expect(thenLoopErrors([ride("trip x_bike from x_dock", { move: "x_tower" })], context)[0]).toContain("An endless then: loop");
     // From the pier the taxi is listed first: a rental taxi (or one not known) leaves it to renting, a warning; a plain taxi always
     // wins, so the bicycle's trip never runs it again.
     const pier = ride("trip x_bike from x_pier", { move: "x_tower" });
     for (const rental of [undefined, (_city: string, mode: string) => mode === "x_taxi"]) {
-      expect(thenLoopErrors([pier], () => [], { ...context, rental })).toEqual([]);
-      expect(thenLoopWarnings([pier], () => [], { ...context, rental })[0]).toContain("A then: loop that may not end");
+      expect(thenLoopErrors([pier], { ...context, rental })).toEqual([]);
+      expect(thenLoopWarnings([pier], { ...context, rental })[0]).toContain("A then: loop that may not end");
     }
-    expect(thenLoopWarnings([pier], () => [], { ...context, rental: () => false })).toEqual([]);
+    expect(thenLoopWarnings([pier], { ...context, rental: () => false })).toEqual([]);
     // Each round pays a fare (the inn): a warning.
-    expect(thenLoopErrors([ride("trip x_taxi from x_inn", { move: "x_tower" })], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([ride("trip x_taxi from x_inn", { move: "x_tower" })], () => [], context)[0]).toContain("A then: loop that may not end");
+    expect(thenLoopErrors([ride("trip x_taxi from x_inn", { move: "x_tower" })], context)).toEqual([]);
+    expect(thenLoopWarnings([ride("trip x_taxi from x_inn", { move: "x_tower" })], context)[0]).toContain("A then: loop that may not end");
     // Its trip leaves from the place it moves to, or goes elsewhere: no trip there runs it.
-    expect(thenLoopErrors([ride("trip x_bike from x_tower", { move: "x_tower", by: "x_bike" }), ride("trip x_bike to x_gate", { move: "x_tower", by: "x_bike" })], () => [], context)).toEqual([]);
+    expect(thenLoopErrors([ride("trip x_bike from x_tower", { move: "x_tower", by: "x_bike" }), ride("trip x_bike to x_gate", { move: "x_tower", by: "x_bike" })], context)).toEqual([]);
   });
 
   it("stops a scene that always moves elsewhere before a map scene (also at its place and ticket counter) or on the way home of 「休む」", () => {
@@ -246,33 +248,33 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
       mapScenesAt: (place: string) => (place === "x_square" ? [{ id: "smp_x_final", admission: true }] : []) };
     const away = (at: string, priority = "-1") => ({ ...scenesAt(at, priority, { folderCityId: "x" })[0], repeat: "always" as const, then: { move: "x_gate" } });
     // Before a map scene (# at: scene; docs/17 stages 2b, 3c-1), at its place and at its ticket counter.
-    expect(thenLoopErrors([away("scene smp_x_final")], () => [], context)[0]).toMatch(/An endless then: loop: .*before the scene smp_x_final/u);
-    expect(thenLoopErrors([away("place x_square")], () => [], context)[0]).toMatch(/before the scene smp_x_final/u);
-    expect(thenLoopErrors([away("ticket x_square")], () => [], context)[0]).toMatch(/before the scene smp_x_final/u);
+    expect(thenLoopErrors([away("scene smp_x_final")], context)[0]).toMatch(/An endless then: loop: .*before the scene smp_x_final/u);
+    expect(thenLoopErrors([away("place x_square")], context)[0]).toMatch(/before the scene smp_x_final/u);
+    expect(thenLoopErrors([away("ticket x_square")], context)[0]).toMatch(/before the scene smp_x_final/u);
     // After the map scene, a ticket counter that does not open (no admission), a condition: not stopped.
-    expect(thenLoopErrors([away("scene smp_x_final", "+1")], () => [], context)).toEqual([]);
-    expect(thenLoopErrors([away("ticket x_square")], () => [], { ...context, mapScenesAt: () => [{ id: "smp_x_final", admission: false }] })).toEqual([]);
-    expect(thenLoopErrors([{ ...away("scene smp_x_final"), when: { flag: "f" } }], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([{ ...away("scene smp_x_final"), when: { flag: "f" } }], () => [], context)[0]).toContain("A then: loop left only conditionally");
+    expect(thenLoopErrors([away("scene smp_x_final", "+1")], context)).toEqual([]);
+    expect(thenLoopErrors([away("ticket x_square")], { ...context, mapScenesAt: () => [{ id: "smp_x_final", admission: false }] })).toEqual([]);
+    expect(thenLoopErrors([{ ...away("scene smp_x_final"), when: { flag: "f" } }], context)).toEqual([]);
+    expect(thenLoopWarnings([{ ...away("scene smp_x_final"), when: { flag: "f" } }], context)[0]).toContain("A then: loop left only conditionally");
     // The trip home of 「休む」, read from where the then: move leaves the party (the next 「休む」 leaves there): on foot (a walk home
     // from the gate), or by the only way home there for no fare (the boat from the pier).
-    expect(thenLoopErrors([ride("trip walk to x_hotel", { move: "x_gate" })], () => [], context)[0]).toMatch(/before the night \(on the way home of 「休む」\)/u);
-    expect(thenLoopErrors([{ ...ride("trip x_boat to x_hotel", { move: "x_pier" }), id: "boat" }], () => [], context)[0]).toMatch(/boat .*before the night/u);
+    expect(thenLoopErrors([ride("trip walk to x_hotel", { move: "x_gate" })], context)[0]).toMatch(/before the night \(on the way home of 「休む」\)/u);
+    expect(thenLoopErrors([{ ...ride("trip x_boat to x_hotel", { move: "x_pier" }), id: "boat" }], context)[0]).toMatch(/boat .*before the night/u);
     // Not from there: a scene whose from is elsewhere, a mode that is no way home there (the taxi, the bicycle from the gate).
-    expect(thenLoopWarnings([ride("trip walk from x_tower to x_hotel", { move: "x_gate" }), ride("trip x_bike to x_hotel", { move: "x_gate" })], () => [], context)).toEqual([]);
-    expect(thenLoopErrors([ride("trip x_taxi", { move: "x_gate" })], () => [], context)).toEqual([]);
+    expect(thenLoopWarnings([ride("trip walk from x_tower to x_hotel", { move: "x_gate" }), ride("trip x_bike to x_hotel", { move: "x_gate" })], context)).toEqual([]);
+    expect(thenLoopErrors([ride("trip x_taxi", { move: "x_gate" })], context)).toEqual([]);
     // The only way home there charges a fare (the boat from the isle): each round pays it, a warning. A move to the hotel: nothing.
-    expect(thenLoopErrors([ride("trip x_boat", { move: "x_isle" })], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([ride("trip x_boat", { move: "x_isle" })], () => [], context)[0]).toContain("A then: loop that may not end");
+    expect(thenLoopErrors([ride("trip x_boat", { move: "x_isle" })], context)).toEqual([]);
+    expect(thenLoopWarnings([ride("trip x_boat", { move: "x_isle" })], context)[0]).toContain("A then: loop that may not end");
     // Walking home: a free plain way home faster than the walk (a tram, 2 minutes against 5) is open to everyone: a warning; a
     // rental one, or a slower one, leaves the walk the way home: a stop.
     const tram = [...routes, route("x_gate", "x_hotel", "x_tram", 0, 2)];
     const walkHome = ride("trip walk to x_hotel", { move: "x_gate" });
-    expect(thenLoopErrors([walkHome], () => [], { ...context, routes: () => tram, rental: () => false })).toEqual([]);
-    expect(thenLoopWarnings([walkHome], () => [], { ...context, routes: () => tram, rental: () => false })[0]).toContain("A then: loop that may not end");
-    expect(thenLoopErrors([walkHome], () => [], { ...context, routes: () => tram, rental: (_city: string, mode: string) => mode === "x_tram" })).toHaveLength(1);
-    expect(thenLoopErrors([walkHome], () => [], { ...context, routes: () => [...routes, route("x_gate", "x_hotel", "x_tram", 0, 9)], rental: () => false })).toHaveLength(1);
-    expect(thenLoopWarnings([ride("trip walk to x_hotel", { move: "x_hotel" })], () => [], context)).toEqual([]);
+    expect(thenLoopErrors([walkHome], { ...context, routes: () => tram, rental: () => false })).toEqual([]);
+    expect(thenLoopWarnings([walkHome], { ...context, routes: () => tram, rental: () => false })[0]).toContain("A then: loop that may not end");
+    expect(thenLoopErrors([walkHome], { ...context, routes: () => tram, rental: (_city: string, mode: string) => mode === "x_tram" })).toHaveLength(1);
+    expect(thenLoopErrors([walkHome], { ...context, routes: () => [...routes, route("x_gate", "x_hotel", "x_tram", 0, 9)], rental: () => false })).toHaveLength(1);
+    expect(thenLoopWarnings([ride("trip walk to x_hotel", { move: "x_hotel" })], context)).toEqual([]);
   });
 
   it("follows the night of 「休む」 across scenes that move the party between each other's places (each alone would not loop)", () => {
@@ -280,16 +282,16 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     const context = { routes: () => routes, hotel: () => "x_hotel" };
     const gate = { ...ride("trip walk from x_gate to x_hotel", { move: "x_park" }), id: "from_gate" };
     const park = { ...ride("trip walk from x_park to x_hotel", { move: "x_gate" }), id: "from_park" };
-    expect(thenLoopErrors([gate], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([gate], () => [], context)).toEqual([]);
+    expect(thenLoopErrors([gate], context)).toEqual([]);
+    expect(thenLoopWarnings([gate], context)).toEqual([]);
     // Together: from the gate to the park, from the park to the gate, … the night never comes.
-    expect(thenLoopErrors([gate, park], () => [], context)).toHaveLength(2);
+    expect(thenLoopErrors([gate, park], context)).toHaveLength(2);
     // One of them with a condition: the cycle may end, a warning for both.
     const careful = { ...park, when: { flag: "f" } };
-    expect(thenLoopErrors([gate, careful], () => [], context)).toEqual([]);
-    expect(thenLoopWarnings([gate, careful], () => [], context)).toHaveLength(2);
+    expect(thenLoopErrors([gate, careful], context)).toEqual([]);
+    expect(thenLoopWarnings([gate, careful], context)).toHaveLength(2);
     // A chain that ends at a place where no such scene runs: the night comes there.
     const tower = { ...ride("trip walk from x_park to x_hotel", { move: "x_tower" }), id: "to_tower" };
-    expect(thenLoopWarnings([gate, tower], () => [], context)).toEqual([]);
+    expect(thenLoopWarnings([gate, tower], context)).toEqual([]);
   });
 });

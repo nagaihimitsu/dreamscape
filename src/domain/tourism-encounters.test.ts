@@ -6,7 +6,7 @@ import { advanceScene, chooseScene, observedLandmarkOfScene, insertedScenes, con
 const quizScenes = ["milano_duomo_01", "milano_galleria_01", "milano_last_supper_01", "milano_castello_01", "milano_la_scala_b01", "milano_brera_c01"];
 
 function visit(landmarkId: string): GameState {
-  const state = { ...createGame(), visitedLandmarkIds: [landmarkId], counts: { milano_stories: 4 },
+  const state = { ...createGame(), counts: { milano_stories: 4 },
     inventory: { blue_pick: "held" as const, galleria_ticket: "held" as const },
     // The landmarks' scenes played (the four stops', the specials B and C) and the wish done: its ticket talk follows it.
     doneSceneIds: [...quizScenes, "galleria_fortune"], seenSceneIds: [...quizScenes, "galleria_fortune"],

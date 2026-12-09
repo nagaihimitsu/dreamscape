@@ -68,7 +68,7 @@ export const tourismAssets = tourism.assets;
 export const tourismClues = tourism.clues;
 /**
  * The clues a scene gives (`# clue:`, `# on_done: clue`; 2026-11-18), read from the scene list each time (the unit tests
- * add scenes to it): the save check accepts them without their landmark's visit, and 手がかり帳 shows them as heard.
+ * add scenes to it): the save check accepts them without a scene that opens their observation, and 手がかり帳 shows them as heard.
  */
 export const sceneGivenClueIds = (): ReadonlySet<string> => sceneGivenClues(scenes);
 // City files, including each unpublished prototype, are the single registration source: a city, its travel file (places,

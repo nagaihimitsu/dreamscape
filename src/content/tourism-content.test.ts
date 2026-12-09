@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
+import { landmarkSceneId } from "../dev/scenario-builders";
 import { changeCatalogEntry, placeKnot, prepareContentFixture, replaceFixtureFile, sceneStory, storySourceFile } from "./test-fixtures";
 import catalogData from "./generated/content/tourism/catalog.json";
 import type { TourismCatalog } from "./tourism-schemas";
@@ -58,7 +59,7 @@ describe("tourism content contract", () => {
     ]);
     // The landmark's scene, started at its knot as the game starts it, reads its guide first (-> last_supper_guide ->) and stops at
     // its observation (-> observe ->: the call's choice).
-    const knot = result.tourism.landmarks.find((landmark) => landmark.id === landmarkId)!.sceneId!;
+    const knot = landmarkSceneId(landmarkId)!;
     const story = new Story(sceneStory(result, knot));
     story.ChoosePathString(knot);
     story.variablesState.$("heroine_name", "紫乃");
@@ -159,7 +160,6 @@ describe("tourism content contract", () => {
     for (const [field, message] of [
       ["cityId", "Unknown tourism city/landmark"],
       ["imageAssetId", "Unknown tourism imageAssetId: last_supper"],
-      ["sceneId", "A landmark's scene: names a # scene without # at: of its city: last_supper names missing"],
     ] as const) {
       await changeEntry("landmarks", landmarkId, (landmark) => {
         landmark[field] = "missing";

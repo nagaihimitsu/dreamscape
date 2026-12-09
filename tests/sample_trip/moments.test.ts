@@ -4,7 +4,7 @@ import { getJourney } from "../../src/content/journeys";
 import { sceneChoiceDisplay } from "../../src/domain/scene";
 import { isJourneyComplete } from "../../src/domain/city-travel";
 import { dateChoiceDisplay, validateGameState, type GameState } from "../../src/domain/game";
-import { occasionSteps, planThen } from "../../src/domain/occasion";
+import { occasionSteps } from "../../src/domain/occasion";
 import type { Occasion } from "../../src/domain/occasion-state";
 import type { SceneAt, SceneThen } from "../../src/content/scene-schemas";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../../src/domain/player-action";
@@ -18,7 +18,7 @@ import { runningMainPayment, usableMoney } from "../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../src/persistence";
 
 // Stage 4 of the unified event design (2.3, 3.4 H/I, 3.5, 3.6, 3.9 (c)(d), 4.2–4.8) on the sample journey (fictional):
-// the moments other than a landmark's visit, each with its first script — the date's (the stall by place, the bench
+// the moments other than a map scene's, each with its first script — the date's (the stall by place, the bench
 // painter), the finale's (the sweets, the square after it), the epilogue's (the bookmark before leaving, Lili's
 // farewell), a trip's (the first bicycle ride), the hotel's (before the night, after it, the last morning) — played with
 // the game's own actions, saved and restored at every step. The data is changed in memory for a test and restored.
@@ -81,18 +81,19 @@ describe("the order of a stage-4 moment (4.3)", () => {
     const base = { ran: [], at: null, started: [] };
     // The date: the stall (place, -1, written first in its file), the painter (-1), the date. The finale: the sweets
     // (-1, places/smp_mihon_city_end sorts before places/smp_mihon_clock_tower), the stall (place), the finale's scene, +1.
-    expect(keys({ ...base, kind: "date", eventId: DATE, landmarkId: null, parts: ["date"] })).toEqual(["smp_mihon_bookmark_stall", PAINTER, "main:date"]);
-    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: "smp_mihon_finale_battle", eventId: FINALE, landmarkId: null, parts: ["scene"] }))
+    expect(keys({ ...base, kind: "date", eventId: DATE, parts: ["date"] })).toEqual(["smp_mihon_bookmark_stall", PAINTER, "main:date"]);
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: "smp_mihon_finale_battle", eventId: FINALE, parts: ["scene"] }))
       .toEqual(["smp_mihon_finale_sweets", "smp_mihon_bookmark_stall", "main:scene", "smp_mihon_after_finale"]);
     // The hotel: the trip home's scenes, the move, before the night, the night, after it (+1, then the last morning +2).
     const trip = { from: "mihon_hotel", to: TOWER, modeId: "rental_bicycle", arrivalMinute: 543 };
-    expect(keys({ ...base, kind: "hotel", cityId: "mihon", eventId: null, landmarkId: null, parts: ["move", "sleep"], trip: { ...trip, from: TOWER, to: "mihon_hotel" } }))
+    expect(keys({ ...base, kind: "hotel", cityId: "mihon", eventId: null, parts: ["move", "sleep"], trip: { ...trip, from: TOWER, to: "mihon_hotel" } }))
       .toEqual(["main:move", "smp_mihon_hotel_bell_night", "main:sleep", "smp_mihon_hotel_morning", "smp_mihon_last_morning"]);
     // The epilogue: the coach stop's quiz scene (-3), the bookmark (-2), Lili (-1).
-    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: EPILOGUE, eventId: EPILOGUE, landmarkId: null, parts: ["scene"] }))
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: EPILOGUE, eventId: EPILOGUE, parts: ["scene"] }))
       .toEqual(["smp_mihon_special_b_coach", "smp_mihon_bookmark_before_leaving", "smp_mihon_lili_seeoff", "main:scene"]);
-    // A trip before a visit: its scenes at the place it leaves (`from mihon_hotel`), the move, then the visit's own.
-    expect(keys({ ...base, kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts: ["move", "scene"], trip }))
+    // A trip before a map scene: its scenes at the place it leaves (`from mihon_hotel`), the move, then the scene's own (docs/17
+    // stage 3c-2: the map event opens its scene).
+    expect(keys({ ...base, kind: "scene", cityId: "mihon", sceneId: EPISODE, eventId: EPISODE, parts: ["move", "scene"], trip }))
       .toEqual(["smp_mihon_first_bicycle", "main:move", "smp_mihon_bookmark_stall", "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
   });
 });
@@ -481,27 +482,22 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(helped.occasion?.then).toMatchObject({ move: MARKET });
   });
 
-  it("checks a then: move's time like a map departure: a main part that cannot fit opens no more; the visit opens without it (4.2, 2.3)", () => {
-    // The way home of 「休む」 from the market: a once-only scene whose 「このままで行こう」 moves on to the library (its special
-    // quiz scene, 40 minutes; the walk there 6, home from there 7). 「直してもらおうか」 costs 50 (greyed with 40).
+  it("checks a then: move's time like a map departure: the way home by 21:00; the place's moment opens, no map scene (4.2, 2.3; docs/17 stage 3c-2)", () => {
+    // The way home of 「休む」 from the market: a once-only scene whose 「このままで行こう」 moves on to the library (the walk there 6,
+    // home from there 7). 「直してもらおうか」 costs 50 (greyed with 40).
     firstRide([{ trip: "walk", to: "mihon_hotel" }], { move: "mihon_library" });
     const ready = afterTower();
     const restAt = (minute: number) => untilChoice(restore(applyPlayerAction(at({ ...ready, travelBudget: 40 }, MARKET, minute),
       (current) => sleepAtHotel(current, "walk", current.revision, undefined, () => 0), () => 0)));
-    // 20:00: the library's quiz scene fits the day (20:06–20:46, home by 20:53): it opens.
-    const early = restAt(20 * 60);
-    expect(shownChoice(early, "as_is")).toEqual({ show: "open" });
-    const visit = playUntil(early, (state) => state.travel.currentPlaceId === "mihon_library" && !state.activeScene, ["as_is"]);
-    expect(visit.occasion).toMatchObject({ eventId: "smp_mihon_special_c_library" });
-    expect(visit.travel.activeEvent?.endMinute).toBe(20 * 60 + 46);
-    expect(saveGame(new MemoryStorage(), visit).ok).toBe(true);
-    // 20:15 to 21:30: the quiz scene would end past the day: the then: still moves, and the library's visit opens without it.
-    for (const minute of [20 * 60 + 15, 20 * 60 + 30, 21 * 60, 21 * 60 + 10, 21 * 60 + 30]) {
-      const late = restAt(minute);
-      expect(shownChoice(late, "as_is"), String(minute)).toEqual({ show: "open" });
-      const moved = playUntil(late, (state) => state.travel.currentPlaceId === "mihon_library" && !state.activeScene, ["as_is"]);
+    // 20:00 to 21:30: the then: moves; no scene waits at the library (`# at: place`), so it is free time there: the library's
+    // special (its map scene) does not open, no time window runs.
+    for (const minute of [20 * 60, 20 * 60 + 15, 20 * 60 + 30, 21 * 60, 21 * 60 + 10, 21 * 60 + 30]) {
+      const early = restAt(minute);
+      expect(shownChoice(early, "as_is"), String(minute)).toEqual({ show: "open" });
+      const moved = playUntil(early, (state) => state.travel.currentPlaceId === "mihon_library" && !state.activeScene, ["as_is"]);
+      expect(moved.occasion).toBeNull();
       expect(moved.travel).toMatchObject({ activeEvent: null, minute: minute + 6 });
-      expect(moved.doneSceneIds).not.toContain("smp_mihon_special_c_library");
+      expect(moved.seenSceneIds).not.toContain("smp_mihon_special_c_library");
       expect(saveGame(new MemoryStorage(), moved).ok).toBe(true);
     }
     // 20:48 to 20:53: arriving at 20:54–20:59, no way home reaches the hotel by 21:00 (the save's rule before 21:00): it cannot be
@@ -514,18 +510,6 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     }
     // Just outside it, the choice is open again (20:47: home by 21:00; 20:54: arriving after 21:00, the late way home).
     for (const minute of [20 * 60 + 47, 20 * 60 + 54]) expect(shownChoice(restAt(minute), "as_is"), String(minute)).toEqual({ show: "open" });
-  });
-
-  it("reads a retry's shorter time at the place a then: move goes to, as the map does (its scene done, repeated always)", () => {
-    // In memory: the tower's scene repeated always (# repeat: always) and played (the map then gives it its retry time, 15 minutes).
-    const played = afterTower();
-    patch(scene(EPISODE), { repeat: "always" });
-    const retry = at(played, MARKET, 20 * 60);
-    // 20:04 at the tower, 15 minutes (not 60), home by 20:24: its main part opens.
-    expect(planThen(retry, { move: TOWER }, "x")).toMatchObject({ ok: true, plan: { eventId: EPISODE } });
-    // Not a retry (its scene not done): 60 minutes would end at 21:04: the visit opens without it.
-    expect(planThen({ ...played, doneSceneIds: played.doneSceneIds.filter((id) => id !== EPISODE), travel: { ...retry.travel } }, { move: TOWER }, "x"))
-      .toMatchObject({ ok: true, plan: { eventId: null } });
   });
 
   it("a head then: takes what the head's money floor guaranteed: the dead choice point the build now stops (A10)", () => {
@@ -560,11 +544,11 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(reason(cityStart("mihon"))).toEqual({ show: "grey", reason: "ここからホテルへ帰る経路がありません。" });
   });
 
-  it("a scene placed at a trip and at the visit runs the move once when it runs at the visit (one ride)", () => {
-    patch(scene("smp_mihon_first_bicycle"), { at: [{ trip: BIKE, from: "mihon_hotel" }, { visit: TOWER }] });
-    patch(scene("smp_mihon_first_bicycle"), { when: { landmarkVisited: TOWER } });
+  it("a scene placed at a trip and at the map scene runs the move once when it runs at the map scene (one ride)", () => {
+    patch(scene("smp_mihon_first_bicycle"), { at: [{ trip: BIKE, from: "mihon_hotel" }, { scene: EPISODE }] });
+    patch(scene("smp_mihon_first_bicycle"), { when: { sceneSeen: "smp_mihon_bookmark_stall" } });
     const trip = depart(rented(cityStart("mihon")), EPISODE, BIKE);
-    // Not yet visited at the trip: the stall first (same file, written first), then the ride's scene at the visit's -1.
+    // The stall not yet seen at the trip: the stall first (same file, written first), then the ride's scene at the scene's -1.
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_bookmark_stall");
     const ride = playUntil(trip, (state) => state.activeScene?.sceneId === "smp_mihon_first_bicycle");
     expect(ride.occasion?.ran).toEqual(["move"]);
@@ -574,13 +558,13 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(visit.travel.currentPlaceId).toBe(TOWER);
   });
 
-  it("a then: move to a place with no landmark runs the trip's scenes first, then the move and its ride, then free time there", () => {
+  it("a then: move runs the trip's scenes first, then the move and its ride, then the place's moment (free time at the hotel)", () => {
     firstRide([{ trip: BIKE, from: TOWER }]);
     const stall = scene("smp_mihon_bookmark_stall");
     patch(stall, { options: stall.options.map((option) => option.id === "drawn" ? { ...option, then: { move: "mihon_hotel", by: BIKE } } : option) });
     const trip = depart(rented(cityStart("mihon")), EPISODE);
     const ride = playUntil(trip, (state) => state.activeScene?.sceneId === "smp_mihon_first_bicycle", ["drawn"]);
-    expect(ride.occasion).toMatchObject({ kind: "visit", cityId: "mihon", eventId: null, landmarkId: null, parts: ["move"], ran: [] });
+    expect(ride.occasion).toMatchObject({ kind: "place", cityId: "mihon", place: "mihon_hotel", eventId: null, parts: ["move"], ran: [] });
     expect(ride.travel).toMatchObject({ currentPlaceId: TOWER, rideCounts: {} });
     expect(restore(ride)).toEqual(ride);
     const home = playUntil(ride, free, ["as_is"]);

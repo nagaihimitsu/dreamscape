@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { landmarks, scenes } from "../../src/content";
+import { scenes } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { insertedScenes } from "../../src/domain/scene";
 import type { SceneEntry } from "../../src/content/scene-schemas";
@@ -15,8 +15,8 @@ import { createDebugState } from "../../src/dev/debug-state";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
 import { cityEpilogueId, cityStart } from "../../src/dev/scenario-builders";
 
-// The moment record (the unified event design, stage 3b; 4.8): the order of a visit's steps, the visit recorded as it
-// opens in any order, # then: move / <scene>, the author-started epilogue, the 「交際開始」 screen as a step, the entries
+// The moment record (the unified event design, stage 3b; 4.8): the order of a map scene's steps (docs/17 stage 3c-2: a map event
+// opens its scene), # then: move / <scene>, the author-started epilogue, the 「交際開始」 screen as a step, the entries
 // refusing while a scene is open, and Debug's candidate table and 「場面から始める」. On the sample journey (fictional),
 // with its data changed in memory for a test and restored after it.
 
@@ -27,7 +27,6 @@ const DATE = "smp_mihon_date_tower_square";
 /** The city's epilogue: its scene that clears the city. */
 const EPILOGUE = cityEpilogueId("mihon")!;
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
-const tower = () => landmarks.find((item) => item.id === TOWER)!;
 const scene = (id: string) => scenes.find((item) => item.id === id)!;
 const undo: (() => void)[] = [];
 afterEach(() => { while (undo.length) undo.pop()!(); });
@@ -56,47 +55,41 @@ beforeAll(() => {
   if (!getJourney("sample_trip")) throw new Error("見本の旅（sample_trip）が生成物にありません。npm run content:build -- --with-sample を実行してください。");
 });
 
-describe("the moment record of a visit", () => {
-  it("orders the steps: negative, the landmark's scene with its after scenes (the observation's run from it: # at: observe), then positive", () => {
-    const occasion = (parts: Occasion["parts"]): Occasion => ({ kind: "visit", eventId: EPISODE, landmarkId: TOWER, parts, ran: [], at: null, started: [] });
+describe("the moment record of a map scene", () => {
+  it("orders the steps: negative (the place's and the scene's), the scene (the observation's run from it: # at: observe), then positive", () => {
+    const occasion = (parts: Occasion["parts"]): Occasion => ({ kind: "scene", cityId: "mihon", sceneId: EPISODE, eventId: EPISODE, parts, ran: [], at: null,
+      started: [] });
     const keys = (parts: Occasion["parts"]) => occasionSteps(occasion(parts)).map((step) => ("scene" in step ? step.scene : `main:${step.part}`));
     expect(keys(["scene"])).toEqual([STALL, "main:scene", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
-    // A talk after the quiz scene (in memory; `after battle` names it): right after it, before the positive numbers.
-    const list = scenes as SceneEntry[];
-    const copy = { ...list.find((item) => item.id === "smp_mihon_clock_bell")!, id: "smp_test_after_battle", priority: "after battle" as const };
-    list.push(copy);
-    undo.push(() => list.splice(list.indexOf(copy), 1));
-    expect(keys(["scene"])).toEqual([STALL, "main:scene", "smp_test_after_battle", "smp_mihon_bookmark_gift", "smp_mihon_clock_bell"]);
   });
 
-  it("records the visit as it opens, and runs the landmark's scene as its one main part, its guide and observation in it (docs/17 stage 3b)", () => {
+  it("opens the landmark's scene from its map event as its one main part, its guide and observation in it (docs/17 stages 3b, 3c-2)", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     expect(trip.activeScene?.sceneId).toBe(STALL);
-    expect(trip.visitedLandmarkIds).toContain(TOWER);
-    expect(trip.occasion).toMatchObject({ parts: ["scene"], at: STALL });
-    const quiz = playUntil(trip, (state) => state.activeScene?.sceneId === tower().sceneId);
+    expect(trip.occasion).toMatchObject({ kind: "scene", sceneId: EPISODE, parts: ["scene"], at: STALL });
+    const quiz = playUntil(trip, (state) => state.activeScene?.sceneId === EPISODE);
     expect(quiz.occasion?.ran).toEqual(["scene"]);
     // Its observation (`-> observe ->`) is a stop of the same scene.
     const observing = playUntil(quiz, (state) => state.activeScene?.call === "observe");
-    expect(observing.activeScene?.sceneId).toBe(tower().sceneId);
+    expect(observing.activeScene?.sceneId).toBe(EPISODE);
     expect(observing.occasion?.ran).toEqual(["scene"]);
   });
 });
 
 describe("# then:", () => {
-  it("moves right after the scene that carries it: the visit's other steps do not run, the move's visit opens, the time settles once", () => {
+  it("moves right after the scene that carries it: the map scene's other steps do not run, the place's moment opens there, the time settles once", () => {
     patch(scene(STALL), { then: { move: "mihon_market" } });
     const trip = depart(cityStart("mihon"), EPISODE);
     const end = trip.travel.activeEvent!.endMinute;
-    expect(trip.occasion?.then).toMatchObject({ move: "mihon_market", eventId: "smp_mihon_special_b_market" });
-    const moved = playUntil(trip, (state) => state.occasion?.eventId === "smp_mihon_special_b_market");
-    // The tower's scene (its guide among it) never ran; the market's visit (its special shows on the map) opened from the move.
-    expect(moved.seenSceneIds).not.toContain(tower().sceneId);
-    expect(moved.travel.currentPlaceId).toBe("mihon_market");
-    expect(moved.occasion).toMatchObject({ eventId: "smp_mihon_special_b_market", landmarkId: "mihon_market", moved: "walk" });
+    expect(trip.occasion?.then).toMatchObject({ move: "mihon_market" });
+    // No scene waits at the market (`# at: place mihon_market`): its moment is free time there (docs/17 stage 3c-2).
+    const moved = playUntil(trip, (state) => state.travel.currentPlaceId === "mihon_market" && !isSceneOpen(state));
+    // The tower's scene (its guide among it) never ran, nor the market's map scene (its special still waits on the map).
+    expect(moved.seenSceneIds).not.toContain(EPISODE);
+    expect(moved.seenSceneIds).not.toContain("smp_mihon_special_b_market");
+    expect(moved.travel.activeEvent).toBeNull();
     expect(moved.travel.minute).toBe(end + 4);
-    expect(moved.activeScene).not.toBeNull();
-    // A reload resumes at the same step and the move is not paid or made again.
+    // A reload resumes at the same place and the move is not paid or made again.
     expect(restore(moved)).toEqual(moved);
   });
 
@@ -122,7 +115,7 @@ describe("the 「交際開始」 screen and the entries", () => {
     const start = cityStart("mihon");
     const shown: GameState = { ...start,
       travel: { ...start.travel, currentPlaceId: TOWER, activeEvent: { eventId: DATE, placeId: TOWER, endMinute: start.travel.minute + 60 } },
-      occasion: { kind: "date", eventId: DATE, landmarkId: null, parts: ["date", "ending"], ran: ["date", "ending"], at: "main:ending", started: [], romanceEnding: true } };
+      occasion: { kind: "date", eventId: DATE, parts: ["date", "ending"], ran: ["date", "ending"], at: "main:ending", started: [], romanceEnding: true } };
     expect(restore(shown)).toEqual(shown);
     expect(screenFor(shown)).toBe("romance_ending");
     expect(listPlayerActions(shown)).toEqual([{ kind: "romance_close" }]);
@@ -149,7 +142,7 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
     expect(table.rows.find((row) => row.position === "+1")?.reason).toBeTruthy();
   });
 
-  it("opens a visit and plays it with the real functions up to the scene named by from", () => {
+  it("opens the landmark's scene and plays it with the real functions up to the scene named by from", () => {
     const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "smp_mihon_clock_gears" });
     expect(state.activeScene?.sceneId).toBe("smp_mihon_clock_gears");

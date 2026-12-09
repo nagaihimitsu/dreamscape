@@ -6,7 +6,7 @@ import type { GameChange } from "./useGameSession";
 import type { sceneOnScreen } from "./scene-on-screen";
 
 /**
- * 手がかり帳's page of 「ノート」 over the scene on screen (GameApp, while the scene offers it: clueBookOffered): a visit's
+ * 手がかり帳's page of 「ノート」 over the scene on screen (GameApp, while the scene offers it: clueBookOffered): an observation's
  * clues, and a reasoning quiz's case file whose clues are chosen there; its documents read are saved actions (`commit`).
  */
 export function sceneClueBook(game: GameState, scene: ReturnType<typeof sceneOnScreen>, commit: (change: GameChange) => boolean): ClueBookProps {

@@ -10,14 +10,18 @@ import {
   validateGameState,
   type GameState,
 } from "./game";
-import { discoverClue, getTourismAvailability, openLandmarkVisit, openObservationLandmark } from "./tourism";
+import { discoverClue, openObservationLandmark } from "./tourism";
 import { advanceScene, chooseScene, getSceneOptionAvailability, proceedFromObservation } from "./scene";
 import { frameCall } from "../story/frame-reader";
 import { readGuide } from "../../tests/fixtures/read-guide";
+import { landmarkSceneId, openLandmarkAt, startMapScene } from "../dev/scenario-builders";
+import { getTravelEventAvailability } from "./travel-game";
 
 // The first landmark of the reference journey (Milan; catalogs follow the title's order, which puts India first).
 const firstLandmark = () => landmarks.find((landmark) => landmark.cityId === "milano")!;
 const landmarkId = () => firstLandmark().id;
+/** The landmark's scene: its map scene, which opens its observation (docs/17 stage 3c-2). */
+const sceneId = () => landmarkSceneId(landmarkId())!;
 const clues = () =>
   tourismClues.filter((item) => item.landmarkId === landmarkId());
 function reload(state: GameState) {
@@ -45,9 +49,9 @@ function romance(state: GameState) {
     endingReached: state.endingReached,
   };
 }
-/** The landmark's visit opened and its scene read to its observation (docs/17 stage 3b: the guide and observation are in it). */
+/** The landmark's scene opened as its map event opens it, read to its observation (docs/17 stage 3b: the guide and observation are in it). */
 function explore(initial = createGame()) {
-  return readGuide(openLandmarkVisit(initial, landmarkId(), false));
+  return readGuide(openLandmarkAt(initial, landmarkId()));
 }
 /** One step of the open scene as a player reads it: its first open choice, else its next line. */
 function readStep(state: GameState): GameState {
@@ -59,8 +63,8 @@ function readStep(state: GameState): GameState {
 describe("optional tourism and discoveries", () => {
   it("reads the guide in the landmark's scene and resumes every line without altering romance", () => {
     const before = createGame("航", "澪");
-    let state = openLandmarkVisit(before, landmarkId(), false);
-    expect(state.activeScene?.sceneId).toBe(firstLandmark().sceneId);
+    let state = openLandmarkAt(before, landmarkId());
+    expect(state.activeScene?.sceneId).toBe(sceneId());
     const lines: string[] = [];
     for (let n = 0; !state.activeScene!.call && n < 60; n++) {
       state = reload(state);
@@ -72,11 +76,11 @@ describe("optional tourism and discoveries", () => {
     expect(lines.length).toBeGreaterThan(1);
     expect(lines.join("\n")).toMatch(/[ぁ-んァ-ヶ一-龠]/);
     expect(openObservationLandmark(state)).toBe(landmarkId());
-    expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
+    expect(state.seenSceneIds).toEqual([sceneId()]);
     expect(romance(state)).toEqual(romance(before));
     expect(reload(state)).toEqual(state);
-    // A visit runs once at a time.
-    expect(openLandmarkVisit(state, landmarkId(), false)).toBe(state);
+    // A scene runs once at a time.
+    expect(startMapScene(state, sceneId())).toBe(state);
   });
 
   it("never forces observations before the quiz: 「進む」 reads the scene on without a clue", () => {
@@ -85,7 +89,7 @@ describe("optional tourism and discoveries", () => {
     expect(state).not.toBe(before);
     expect(openObservationLandmark(state)).toBeUndefined();
     expect(state.discoveredClueIds).toEqual([]);
-    expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
+    expect(state.seenSceneIds).toEqual([sceneId()]);
     expect(romance(state)).toEqual(romance(before));
     expect(proceedFromObservation(state, before.revision)).toBe(state);
     expect(reload(state)).toEqual(state);
@@ -110,13 +114,13 @@ describe("optional tourism and discoveries", () => {
     expect(reload(state).discoveredClueIds).toHaveLength(clues().length);
   });
 
-  it("rejects unknown, stale, guide-time and out-of-visit discoveries", () => {
+  it("rejects unknown, stale, guide-time and out-of-scene discoveries", () => {
     const initial = createGame();
-    expect(openLandmarkVisit(initial, "missing", false)).toBe(initial);
+    expect(startMapScene(initial, "missing")).toBe(initial);
     expect(discoverClue(initial, clues()[0].id, initial.revision)).toBe(
       initial,
     );
-    let state = openLandmarkVisit(initial, landmarkId(), false);
+    let state = openLandmarkAt(initial, landmarkId());
     expect(discoverClue(state, clues()[0].id, state.revision)).toBe(state);
     state = readGuide(state);
     expect(discoverClue(state, "missing", state.revision)).toBe(state);
@@ -124,7 +128,7 @@ describe("optional tourism and discoveries", () => {
     expect(proceedFromObservation(state, state.revision - 1)).toBe(state);
   });
 
-  it("blocks overlapping romance, names and quiz results while allowing visits after the romance ending", () => {
+  it("blocks overlapping romance, names and quiz results while allowing sightseeing after the romance ending", () => {
     const fresh = explore();
     expect(openObservationLandmark(fresh)).toBe(landmarkId());
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
@@ -132,10 +136,10 @@ describe("optional tourism and discoveries", () => {
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     const dating = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01", () => 0);
     expect(dating.activeDate).not.toBeNull();
-    expect(getTourismAvailability(dating, landmarkId()).available).toBe(false);
-    expect(openLandmarkVisit(dating, landmarkId(), false)).toBe(dating);
+    expect(getTravelEventAvailability(dating, sceneId(), "walk").available).toBe(false);
+    expect(startMapScene(dating, sceneId())).toBe(dating);
     const ended = currentEnding();
-    expect(getTourismAvailability(ended, landmarkId()).available).toBe(true);
+    expect(getTravelEventAvailability(ended, sceneId(), "walk").available).toBe(true);
     expect(explore(ended).endingReached).toBe(true);
   });
 });

@@ -57,7 +57,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   // The car's narration: a scene of the leg before its move (docs/17 stage 1-3), named by the leg.
   await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_tour_out_leg", { source });
   await expect(ops.sceneHeading(page)).toContainText("ファテープル・シークリー");
-  // The visit: the landmark's scene, its guide's lines first (docs/17 stage 3b).
+  // The event step: the landmark's map scene, its guide's lines first (docs/17 stages 3b, 3c-2).
   await playUntil(page, (state) => state.activeScene?.sceneId === "gt_agra_main_fatehpur_sikri_battle", { source });
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(ops.sceneHeading(page)).toContainText("ツアー・見学");

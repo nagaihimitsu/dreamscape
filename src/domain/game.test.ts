@@ -1,7 +1,6 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
-import { playLandmarkScene } from "../dev/scenario-builders";
-import { landmarkScene } from "./chapter";
+import { landmarkSceneId, playLandmarkScene } from "../dev/scenario-builders";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
 import { balance, dates } from "../content";
 import { defaultJourneyId } from "../content/journeys";
@@ -95,7 +94,7 @@ describe("date rules", () => {
   });
   it("records a landmark's scene done once and never counts it again", () => {
     const state = seedCurrentFreeTime(createGame());
-    const sceneId = landmarkScene("duomo_milano")!;
+    const sceneId = landmarkSceneId("duomo_milano")!;
     expect(state.doneSceneIds).toContain(sceneId);
     expect(state.counts).toEqual({ milano_stories: 1 });
     // Loading changes nothing, and playing the landmark's scene again records nothing new.

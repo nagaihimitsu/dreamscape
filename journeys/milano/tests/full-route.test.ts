@@ -10,7 +10,7 @@
 // The specials B and C (their landmarks' quiz scenes; docs/17 stage 2c-2) read their guides in their scenes like any sightseeing stop.
 import { describe, expect, it } from "vitest";
 import { dates, getCityContent, landmarks, scenes } from "../../../src/content";
-import { newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
+import { landmarkOfMapScene, newJourney, relationshipAt, sceneCallStep, withRelationship, type PlayOptions } from "../../../src/dev/scenario-builders";
 import {
   advanceScene, chooseScene, continueAfterScene, sceneCanFinish,
   finishScene, activeSceneEntry, getSceneOptionAvailability,
@@ -25,8 +25,8 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 const roll = () => 0;
 
 const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.category === "main").map((event) => event.id);
-// The landmarks' scenes among the map events (docs/17 stage 3c-1), and the specials among them: the ones with a reasoning quiz.
-const landmarkScenes = mainEvents.filter((id) => landmarks.some((landmark) => landmark.sceneId === id));
+// The landmarks' scenes among the map events (docs/17 stages 3c-1, 3c-2), and the specials among them: the ones with a reasoning quiz.
+const landmarkScenes = mainEvents.filter((id) => !!landmarkOfMapScene(id));
 const specials = landmarkScenes.filter((id) => scenes.some((scene) => scene.id === id && scene.reasoning));
 // The specials B and C first, then the stops and the finale (the map scene of no landmark).
 const route = [...specials, ...landmarkScenes.filter((id) => !specials.includes(id)), ...mainEvents.filter((id) => !landmarkScenes.includes(id))];
@@ -87,8 +87,8 @@ function playMilano(allCorrect: boolean): GameState {
   expect(quizzesSeen).toHaveLength(7);
   expect(quizzesSeen.slice(0, specials.length)).toEqual(specials);
   for (const sceneId of specials) {
-    // The special's scene is its landmark's visit, like any sightseeing stop (its guide and observation in it; docs/17 stage 3b).
-    expect(s.visitedLandmarkIds).toContain(landmarks.find((landmark) => landmark.sceneId === sceneId)!.id);
+    // The special's scene is its landmark's, like any sightseeing stop (its guide and observation in it; docs/17 stage 3b).
+    expect(landmarkOfMapScene(sceneId)).toBeDefined();
     expect(s.doneSceneIds).toContain(sceneId);
   }
   // The Galleria's observation (in its scene, before its quiz) runs its fortune-teller encounter, even after wrong answers.

@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
+import { landmarkSceneId } from "../dev/scenario-builders";
 import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
@@ -36,12 +37,14 @@ describe("integrated journey content contract", () => {
   it("connects four landmarks' scenes, two specials and a finale scene that opens the epilogue", async () => {
     const result = await buildContent(fixture, false);
     const sceneOf = (sceneId: string) => result.scenes.scenes.find((scene) => scene.id === sceneId)!;
-    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmark.sceneId);
-    expect(visited.filter((landmark) => !sceneOf(landmark.sceneId!).reasoning).map((landmark) => landmark.id).sort()).toEqual([
+    // Each landmark's scene: its map scene (docs/17 stage 3c-2).
+    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id)
+      .flatMap((landmark) => { const sceneId = landmarkSceneId(landmark.id); return sceneId ? [{ id: landmark.id, sceneId }] : []; });
+    expect(visited.filter((landmark) => !sceneOf(landmark.sceneId).reasoning).map((landmark) => landmark.id).sort()).toEqual([
       "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    // Milan's specials: its landmarks whose scenes have a reasoning quiz (map scenes as every landmark's; docs/17 stages 2c-2, 3c-1).
-    expect(visited.filter((landmark) => sceneOf(landmark.sceneId!).reasoning).map((landmark) => landmark.sceneId).sort())
+    // Milan's specials: its landmarks whose scenes have a reasoning quiz (map scenes as every landmark's; docs/17 stages 2c-2, 3c-2).
+    expect(visited.filter((landmark) => sceneOf(landmark.sceneId).reasoning).map((landmark) => landmark.sceneId).sort())
       .toEqual(["milano_brera_c01", "milano_la_scala_b01"]);
     // The finale is a map scene of no landmark: its # when: names the four stops and the two specials, and its # then: opens the
     // city's epilogue (the scene that clears the city).

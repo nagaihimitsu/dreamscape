@@ -4,7 +4,7 @@
 // counts, items and the romance; a played finale whose condition later turns false; the map condition checked
 // once, on departing (decision 21).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { landmarks, scenes } from "../content";
+import { scenes } from "../content";
 import { installTestCity } from "../dev/test-cities";
 import { playMomentUntil } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
@@ -15,14 +15,12 @@ import { createGame, validateGameState, type GameState } from "./game";
 import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventUnlocked, isTravelEventVisible, startTravelEventScene } from "./travel-game";
 import { cityContents } from "../content";
 
-const LANDMARK = "test_landmark";
 /** The last map scene, whose then: opens the epilogue that clears the city (docs/17 stages 2c-3b, 3c-1). */
 const FINALE = "test_final_battle";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
-const landmark = () => landmarks.find((item) => item.id === LANDMARK)!;
-/** The landmark's scene (its `scene:`; docs/17 stage 2c-2), its map event (stage 3c-1). */
+/** The landmark's scene: its map scene, which opens its observation (`# observe:`; docs/17 stages 2c-2, 3c-2). */
 const QUIZ = "test_battle";
-/** Play the running visit to its end: the quiz scene with correct answers and first choices, and the scenes after it. */
+/** Play the running map scene to its end: the quiz scene with correct answers and first choices, and the scenes after it. */
 const playVisit = (state: GameState) => playMomentUntil(state, (current) => !isSceneOpen(current));
 const scene = (id: string) => scenes.find((item) => item.id === id)!;
 const event = (id: string) => cityContents.test_city.travel.events.find((item) => item.id === id)!;
@@ -44,10 +42,10 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   });
   afterEach(() => cleanup());
 
-  it("starts the landmark's scene on arrival (its guide and observation are in it), and records the visit", () => {
+  it("starts the landmark's scene on arrival (its guide and observation are in it)", () => {
     const arrived = depart(atTestCity(), QUIZ);
     expect(arrived.activeScene?.sceneId).toBe(QUIZ);
-    expect(meets(arrived, { landmarkVisited: LANDMARK })).toBe(true);
+    expect(meets(arrived, { sceneStarted: QUIZ })).toBe(true);
     const done = playVisit(arrived);
     expect(done.doneSceneIds).toContain(QUIZ);
   });

@@ -31,7 +31,7 @@ const EVENT = ["date"] as const;
 const ref = (namespace: Reference["namespace"], field: string, ids: unknown): Reference => ({ namespace, field, ids });
 const fields = (entry: JsonObject, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
 /**
- * What a condition (src/content/condition-schemas.ts) names, field `when.landmarkVisited` and
+ * What a condition (src/content/condition-schemas.ts) names, field `when.sceneDone` and
  * so on. A malformed condition names nothing here: its schema error follows with its own message.
  * Transport modes are checked against the journey's manifest by condition-validation.ts.
  */

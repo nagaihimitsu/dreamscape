@@ -113,10 +113,11 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       const ownClues = input.observations.filter((clue) => clue.landmarkId === place.id).map((clue) => tourismClueSchema.parse(clue));
       if (!ownClues.length) throw new Error(`journey:scaffold: 観光地 ${place.id} の観察ポイントが観察資料にありません。`);
       clues.push(...ownClues);
-      // Its map event is the landmark's scene (`scene:`), a # scene the author writes in the landmark's place file (docs/17 stages 2c-2, 3c-1).
+      // Its map event is the landmark's scene, a # scene of the event's ID the author writes in the landmark's place file, which opens
+      // this observation (`# observe:`; docs/17 stages 2c-2, 3c-1, 3c-2).
       landmarks.push(landmarkSchema.parse({ id: place.id, cityId: plan.cityId, nameJa: place.nameJa, nameEn: place.nameEn,
         descriptionJa: script.descriptionJa, imageAssetId: input.imageAssetIds[place.id],
-        sceneId: item.sceneId, clueIds: ownClues.map((clue) => clue.id) }));
+        clueIds: ownClues.map((clue) => clue.id) }));
     }
     for (const item of plan.dates) {
       const event = travel.events.find((entry) => entry.id === item.eventId)!;

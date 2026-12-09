@@ -3,6 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
+import { landmarkOfMapScene } from "../dev/scenario-builders";
 import { prepareContentFixture, sceneStory } from "./test-fixtures";
 
 // The reasoning quizzes (推理クイズ B, C). Milan's two specials are their landmarks' quiz scenes (docs/17 stage 2c-2).
@@ -20,7 +21,7 @@ describe("reasoning quiz content contract", () => {
   it("keeps Milan's specials as its landmarks' quiz scenes (B at La Scala, C at Brera) and the episodes' quizzes plain", async () => {
     const result = await buildContent(fixture, false);
     const scene = (id: string) => result.scenes.scenes.find((item) => item.id === id)!;
-    const landmarkOf = (sceneId: string) => result.tourism.landmarks.find((landmark) => landmark.sceneId === sceneId)!;
+    const landmarkOf = (sceneId: string) => result.tourism.landmarks.find((landmark) => landmark.id === landmarkOfMapScene(sceneId)?.id)!;
     expect(landmarkOf("milano_la_scala_b01").id).toBe("la_scala_case");
     expect(scene("milano_la_scala_b01").reasoning).toMatchObject({ kind: "contradiction", correctClueIds: ["scala_mobile"] });
     expect(landmarkOf("milano_brera_c01").id).toBe("brera_case");

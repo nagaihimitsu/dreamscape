@@ -7,21 +7,21 @@ import {
 
 // The progression check (unified event design stage 2b, 3.3 check 9 and its warnings) on small
 // fictional content: one city, "town", with four map scenes (docs/17 stage 3c-1): three landmarks' scenes (sc_a, and the specials
-// sp_b and sp_c) and the finale's scene fin, whose # then: opens the epilogue that clears the city; and one date.
+// sp_b and sp_c; sc_a and sp_b open their observations lm_a and lm_b, sp_c opens none: docs/17 stage 3c-2) and the finale's scene
+// fin, whose # then: opens the epilogue that clears the city; and one date.
 
 function town(finale: { when?: Condition } = {}, extra: Partial<ProgressionContent> = {}): ProgressionContent {
   return {
     journeys: [{ id: "trip", cities: [{ id: "town" }], initialBudget: 120 }],
     mapScenes: [
-      { id: "sc_a", cityId: "town", landmarkId: "lm_a" }, { id: "sp_b", cityId: "town", landmarkId: "lm_b" },
-      { id: "sp_c", cityId: "town", landmarkId: "lm_c" }, { id: "fin", cityId: "town", ...(finale.when ? { when: finale.when } : {}) },
+      { id: "sc_a", cityId: "town" }, { id: "sp_b", cityId: "town" },
+      { id: "sp_c", cityId: "town" }, { id: "fin", cityId: "town", ...(finale.when ? { when: finale.when } : {}) },
     ],
-    landmarks: [
-      { id: "lm_a", cityId: "town", sceneId: "sc_a" }, { id: "lm_b", cityId: "town", sceneId: "sp_b" },
-      { id: "lm_c", cityId: "town", observation: false, sceneId: "sp_c" },
-    ],
+    landmarks: [{ id: "lm_a", cityId: "town", opened: true }, { id: "lm_b", cityId: "town", opened: true }, { id: "lm_c", cityId: "town" }],
     encounters: [{ id: "en_gift", cityId: "town" }],
-    sceneItems: [{ sceneId: "en_gift", cityId: "town", gives: ["key"], spends: ["key"], at: [{ visit: "lm_a" }] }],
+    sceneItems: [{ sceneId: "en_gift", cityId: "town", gives: ["key"], spends: ["key"], at: [{ scene: "sc_a" }] },
+      { sceneId: "sc_a", cityId: "town", gives: [], spends: [], observe: "lm_a", at: [] },
+      { sceneId: "sp_b", cityId: "town", gives: [], spends: [], observe: "lm_b", at: [] }],
     items: [{ id: "key", cityId: "town" }],
     dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
     travel: [{ cityId: "town", hotelPlaceId: "hotel", initialBudget: 120,
@@ -177,15 +177,15 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
   // "town" is the journey's last city: its epilogue must be able to start.
   it("stops a city whose clear scenes can never come, and passes one that can", () => {
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "fin", cityId: "town", mapSceneId: "fin" }] }))).toEqual([]);
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"] }] }))).toEqual([]);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", afterSceneIds: ["sc_a"] }] }))).toEqual([]);
     // Around a map scene (its # at: scene, the map scenes of its # at: place): once that scene can be played.
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_fin", cityId: "town", afterSceneIds: ["fin"] }] }))).toEqual([]);
     expect(progressionErrors(withWhen(town({}, { clearStarters: [{ sceneId: "talk_fin", cityId: "town", afterSceneIds: ["fin"] }] }), "fin", never)))
       .toHaveLength(1);
-    // Its condition can never be met, or its visit is never reached.
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: never }] }))[0])
+    // Its condition can never be met, or the scene it runs at is never played.
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", afterSceneIds: ["sc_a"], when: never }] }))[0])
       .toMatch(/^No way to clear city town: .*talk_a/);
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] }] }))).toHaveLength(1);
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_x", cityId: "town", afterSceneIds: ["sc_nowhere"] }] }))).toHaveLength(1);
   });
 
   it("reads a stage-4 starter by its moment: an arrival's scene by its condition at the city's start, a date's", () => {
@@ -202,10 +202,10 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
   it("stops a city the player leaves by choice too (a city is left only after its clear), and warns where some plays lose it", () => {
     const twoCities = (starter: NonNullable<ProgressionContent["clearStarters"]>[number]) => town({}, {
       journeys: [{ id: "trip", cities: [{ id: "town" }, { id: "later" }], initialBudget: 120, cityTransition: "manual" }], clearStarters: [starter] });
-    const never = twoCities({ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] });
+    const never = twoCities({ sceneId: "talk_x", cityId: "town", afterSceneIds: ["sc_nowhere"] });
     expect(progressionErrors(never)[0]).toMatch(/^No way to clear city town: .*the city is left only after its clear \(A19\)$/);
     // Reached only while an item is still held (it can be given away for good).
-    const fragile = town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { item: { id: "key", is: "held" } } }] });
+    const fragile = town({}, { clearStarters: [{ sceneId: "talk_a", cityId: "town", afterSceneIds: ["sc_a"], when: { item: { id: "key", is: "held" } } }] });
     expect(progressionErrors(fragile)).toEqual([]);
     expect(kinds(fragile)).toContain("clear-unreachable");
     expect(kinds(town({}, { clearStarters: [{ sceneId: "fin", cityId: "town", mapSceneId: "fin" }] }))).not.toContain("clear-unreachable");
@@ -245,10 +245,10 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(keyFrom({}, "sp_b")).toEqual([]);
     expect(keyFrom({}, "fin")).toHaveLength(1);
     expect(keyFrom({}, "epilogue")).toHaveLength(1);
-    // An inserted scene: at a visit whose landmark the city reaches, at the hotel; around the city's own finale or epilogue scene
+    // An inserted scene: around a map scene the city reaches, at the hotel; around the city's own finale or epilogue scene
     // (# at: scene; docs/17 stages 2c-3a, 2c-3b), or at its departure: never in time.
-    expect(keyFrom({ at: [{ visit: "lm_a" }] })).toEqual([]);
-    expect(keyFrom({ at: [{ visit: "lm_without_event" }] })).toHaveLength(1);
+    expect(keyFrom({ at: [{ scene: "sc_a" }] })).toEqual([]);
+    expect(keyFrom({ at: [{ scene: "sc_without_event" }] })).toHaveLength(1);
     expect(keyFrom({ at: [{ hotel: "hotel" }] })).toEqual([]);
     for (const moment of [{ scene: "fin" }, { scene: "epilogue" }, { depart: "town" }] as Record<string, string>[])
       expect(keyFrom({ at: [moment] })[0], JSON.stringify(moment)).toMatch(/^No way to clear city town: /);
@@ -256,7 +256,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(keyFrom({ at: [{ place: "pf" }] })).toHaveLength(1);
     expect(keyFrom({ at: [{ place: "pd" }] })).toEqual([]);
     // Any of its moments gives it.
-    expect(keyFrom({ at: [{ scene: "fin" }, { visit: "lm_a" }] })).toEqual([]);
+    expect(keyFrom({ at: [{ scene: "fin" }, { scene: "sc_a" }] })).toEqual([]);
     // The inserted scene's encounter (same ID) does not give it at any time.
     const insertedEncounter = town({ when: keyHeld }, { encounters: [{ id: "giver", cityId: "town" }],
       sceneItems: [scene("giver", "town", ["key"], { at: [{ scene: "fin" }] })] });
@@ -292,8 +292,8 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     // A landmark's scene's item (its guide is in it, docs/17 stage 3b): a start at town has played it on the main path.
     const base = town({ when: held });
     const oldVisit = (sceneItems: Scene[]) => carried(held, {
-      sceneItems, mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old", landmarkId: "lm_old" }],
-      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", sceneId: "sc_old" }],
+      sceneItems, mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old" }],
+      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
     });
     expect(kinds(oldVisit([scene("sc_old", "old", ["memo"], {})]))).not.toContain("earlier-item-start");
     // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity). The epilogue is a
@@ -382,11 +382,12 @@ describe("check 10: an event at a tour-only place (tour stage 2a)", () => {
 
 describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an observation finds", () => {
   const now = (change: Partial<ProgressionSnapshot>): ProgressionSnapshot => ({ ...startSnapshot(), exact: true, ...change });
-  // lm_b has an observation (sp_b is its quiz), lm_c has none (observation: false).
+  // lm_b's observation is opened (sp_b, its quiz, opens it), lm_c's by no scene.
   const clues = [{ id: "clue_b", landmarkId: "lm_b" }, { id: "clue_c", landmarkId: "lm_c" }];
   type Scene = Parameters<typeof sceneItemsOf>[0][number];
-  const scene = (change: Partial<Scene>): Scene => ({ id: "tk", cityId: "town", at: [{ visit: "lm_a" }], done: {}, options: [], ...change });
-  const heardBy = (...list: Scene[]) => ({ clues, sceneItems: sceneItemsOf(list) });
+  const scene = (change: Partial<Scene>): Scene => ({ id: "tk", cityId: "town", at: [{ scene: "sc_a" }], done: {}, options: [], ...change });
+  // The observers of town (sc_a, sp_b) stay with the scenes that give clues.
+  const heardBy = (...list: Scene[]) => ({ clues, sceneItems: [...town().sceneItems!.filter((item) => item.observe), ...sceneItemsOf(list)] });
   const reading = (id: string, extra: Partial<ProgressionContent> = {}) => town({ when: { clue: id } }, { clues, ...extra });
 
   it("stops a finale that reads a clue nothing records, and passes one an observation finds or a scene gives before the finale", () => {
@@ -405,7 +406,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
   it("lists a scene's clues with its repetition (sceneItemsOf), and only scenes that give an item or a clue", () => {
     expect(sceneItemsOf([scene({ repeat: "always", options: [{ clues: ["clue_c"] }, { clues: ["clue_c", "clue_b"] }], done: { clues: ["clue_b"] } }),
       scene({ id: "plain" })])).toEqual([{ sceneId: "tk", cityId: "town", gives: [], spends: [], clues: ["clue_b", "clue_c"], choiceClues: ["clue_c", "clue_b"],
-      repeat: "always", at: [{ visit: "lm_a" }] }]);
+      repeat: "always", at: [{ scene: "sc_a" }] }]);
   });
 
   it("from the real records (the walk): a clue recorded stays; a scene played once and done without it gives it no more", () => {
@@ -422,7 +423,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(canStillClearCity(quiz, "town", now({}))).toBe(true);
     expect(canStillClearCity(quiz, "town", now({ encounters: new Set(["sp_b"]) }))).toBe(false);
     // An observation is never counted as over.
-    expect(canStillClearCity(reading("clue_b"), "town", now({ landmarks: new Set(["lm_b"]), encounters: new Set(["sp_b"]) }))).toBe(true);
+    expect(canStillClearCity(reading("clue_b"), "town", now({ encounters: new Set(["sp_b"]) }))).toBe(true);
   });
 
   it("from the real records: a date played once gives no more, unless it is played again with its choices' tags (repeatable, not reward-only-once)", () => {
@@ -462,8 +463,8 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     const base = town({ when: { clue: "clue_c" } });
     const earlier = (given: Scene) => reading("clue_c", {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120 }],
-      mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old", landmarkId: "lm_old" }],
-      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old", sceneId: "sc_old" }],
+      mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old" }],
+      landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
       dates: [...base.dates, { id: "old_dt", chapterId: "old", kind: "normal" }],
       ...heardBy(given),
     });

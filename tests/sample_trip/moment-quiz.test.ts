@@ -6,7 +6,8 @@ import { validateGameState, type GameState } from "../../src/domain/game";
 import { advanceOccasion, momentStepAvailability, openOccasion } from "../../src/domain/occasion";
 import { screenFor } from "../../src/domain/screen";
 import {
-  cityEpilogueId, cityFinaleResult, cityStart, completedCity, departFromClearedCity, openEpilogueScene, playMomentUntil, readEpilogue, withClues,
+  cityEpilogueId, cityFinaleResult, cityStart, completedCity, departFromClearedCity, landmarkSceneId, openEpilogueScene, playMomentUntil, readEpilogue,
+  withClues,
 } from "../../src/dev/scenario-builders";
 import { createDebugState, debugTargets, resolveDebugLaunch } from "../../src/dev/debug-state";
 import { checkDebugClues, debugClueGroups, debugClueIds, withDebugClues } from "../../src/dev/debug-edits";
@@ -73,7 +74,7 @@ function cleared(clue: boolean): GameState {
  * event, so the map's opener does not open it.)
  */
 const toEpilogue = (state: GameState) => restore(advanceOccasion({ ...state, revision: state.revision + 1, occasion: {
-  kind: "scene", cityId: state.currentCityId, sceneId: EPILOGUE, eventId: null, landmarkId: null, parts: ["scene"], ran: [], at: null, started: [] } }, () => 0));
+  kind: "scene", cityId: state.currentCityId, sceneId: EPILOGUE, eventId: null, parts: ["scene"], ran: [], at: null, started: [] } }, () => 0));
 /** The moment played on until the quiz scene has ended and the epilogue itself is open. */
 const pastQuiz = (state: GameState) => playMomentUntil(state, (current) => current.activeScene?.sceneId === EPILOGUE);
 
@@ -177,17 +178,17 @@ describe("the scenario builders with a quiz scene at a moment (3.12)", () => {
     expect(ended.completedCityIds).toContain("mihon");
   });
 
-  it("withClues records a clue a scene gives (once), and refuses one that only an observation finds before its visit", () => {
+  it("withClues records a clue a scene gives (once), and refuses one that only an observation finds before its scene", () => {
     const start = cityStart("mihon");
     const heard = withClues(start, [BELL, BELL]);
     expect(heard.discoveredClueIds.filter((id) => id === BELL)).toEqual([BELL]);
     expect(withClues(heard, [BELL])).toBe(heard);
     expect(withClues(start, [])).toBe(start);
-    expect(start.visitedLandmarkIds).not.toContain("mihon_clock_tower");
+    expect(start.seenSceneIds).not.toContain(landmarkSceneId("mihon_clock_tower"));
     expect(() => withClues(start, ["smp_obs_mihon_clock_tower_hands"]))
       .toThrow("手がかり「smp_obs_mihon_clock_tower_hands」は、この状態では手がかり帳に記録できません");
     expect(() => withClues(start, ["zz_no_such_clue"])).toThrow("手がかり「zz_no_such_clue」は、この状態では手がかり帳に記録できません");
-    // A visited landmark's clue is kept by the save check (its observation finds it there).
+    // The clue of an observation whose scene has started is kept by the save check (the observation finds it there).
     const visited = completedCity("mihon");
     expect(withClues(visited, ["smp_obs_mihon_clock_tower_hands"]).discoveredClueIds).toContain("smp_obs_mihon_clock_tower_hands");
   });

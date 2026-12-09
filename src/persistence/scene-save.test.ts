@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDebugState, openDebugScene, type DebugSettings } from "../dev/debug-state";
 import { advanceScene, chooseScene } from "../domain/scene";
 import { setNames, startDate } from "../domain/game";
-import { getTourismAvailability } from "../domain/tourism";
+import { landmarkSceneId, startMapScene } from "../dev/scenario-builders";
 import { loadGame, saveGame, type StorageLike } from ".";
 
 class MemoryStorage implements StorageLike {
@@ -35,7 +35,7 @@ describe("encounter save protection", () => {
 
   it("blocks other activity while an encounter is active", () => {
     const state = createDebugState(initial);
-    expect(getTourismAvailability(state, "galleria_vittorio_emanuele_ii").available).toBe(false);
+    expect(startMapScene(state, landmarkSceneId("galleria_vittorio_emanuele_ii")!)).toBe(state);
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     expect(setNames(state, "name", "name")).toBe(state);
   });

@@ -53,7 +53,7 @@ describe("check 9: a then: <the epilogue> at a stage-4 moment (3.3, 3.9 (d); doc
     expect(() => validateContent(sampleWith(onlyStarter(talk("arrive mihon"))))).not.toThrow();
     // The arrival comes once, as the city starts: a condition that only later play makes true never holds there.
     expect(() => validateContent(sampleWith(
-      onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n"))))).toThrow(NO_WAY);
+      onlyStarter(talk("arrive mihon", "# when: seen smp_mihon_main_clock_tower_battle\n"))))).toThrow(NO_WAY);
   });
 });
 

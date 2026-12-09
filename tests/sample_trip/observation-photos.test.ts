@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { landmarks, tourismAssets, tourismClues } from "../../src/content";
 import { clueImageAssetId, observationPhotoIds } from "../../src/content/tourism-schemas";
 import { sceneOnScreen } from "../../src/app/scene-on-screen";
-import { cityStart, openLandmarkObservation, openLandmarkVisitAt, playMomentUntil, withClues } from "../../src/dev/scenario-builders";
+import { cityStart, openLandmarkAt, openLandmarkObservation, playMomentUntil, withClues } from "../../src/dev/scenario-builders";
 import { ClueImage } from "../../src/features/tourism/ClueImage";
 import { ObservationViewer } from "../../src/features/tourism/ObservationViewer";
 import { observationRequests } from "../../src/media/preload-ahead";
@@ -27,9 +27,9 @@ describe("the clock tower's observation photos", () => {
     expect(clueImageAssetId(tourismClues.find((clue) => clue.id === "smp_obs_mihon_clock_tower_hands")!, tower)).toBe(tower.imageAssetId);
   });
 
-  it("are fetched beforehand during the visit: soon while observed, idle while the landmark's scene reads its guide", () => {
+  it("are fetched beforehand during the landmark's scene: soon while observed, idle while the landmark's scene reads its guide", () => {
     // The landmark's scene (# observe: mihon_clock_tower; docs/17 stage 3b) at its first line, after the stall before it.
-    const guide = playMomentUntil(openLandmarkVisitAt(cityStart("mihon"), TOWER), (state) => state.activeScene?.sceneId === "smp_mihon_main_clock_tower_battle");
+    const guide = playMomentUntil(openLandmarkAt(cityStart("mihon"), TOWER), (state) => state.activeScene?.sceneId === "smp_mihon_main_clock_tower_battle");
     expect(observationRequests(guide)).toEqual([{ kind: "image", key: pathOf(FACE), priority: "idle" }]);
     expect(observationRequests(openLandmarkObservation(cityStart("mihon"), TOWER))).toEqual([{ kind: "image", key: pathOf(FACE), priority: "soon" }]);
     expect(observationRequests(cityStart("mihon"))).toEqual([]);
