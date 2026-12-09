@@ -6,15 +6,13 @@
  * quiz) is a map event of the city (docs/17 stage 3c-1: the map event has the scene's ID), the place hosting that map event plus
  * a walk route, and its last map scene and its epilogue (lastMapScene: the scene that clears the city; the copies' last scene
  * opens it by its `# then:`).
- * The optional roles (reasoning quizzes B and C: a landmark whose scene has its reasoning quiz, a normal
- * date) are copied when the city has them and are listed as missing
+ * The optional roles (reasoning quizzes B and C: a landmark whose scene has its reasoning quiz, a date: a scene the map
+ * starts from a date event, not a confession; docs/17 stage 4b) are copied when the city has them and are listed as missing
  * otherwise. Candidates: the sample journey when it is loaded (npm run
  * dev:sample, unit tests), then the available city missing the fewest optional
  * roles (the first in manifest order on a tie).
  */
-import type {
-  CityContent, DateDefinition, DateDestination, LandmarkDefinition, TourismClue,
-} from "../content";
+import type { CityContent, LandmarkDefinition, TourismClue } from "../content";
 import type { Condition } from "../content/condition-schemas";
 import type { SceneEntry } from "../content/scene-schemas";
 import type { Journey } from "../content/journey-catalog";
@@ -30,8 +28,6 @@ export type DebugTemplateContent = {
   landmarks: readonly LandmarkDefinition[];
   tourismClues: readonly TourismClue[];
   scenes: readonly SceneEntry[];
-  dates: readonly DateDefinition[];
-  dateDestinations: readonly DateDestination[];
 };
 
 export type OptionalTemplateRole = "special_b" | "special_c" | "date";
@@ -51,7 +47,7 @@ export type DebugTemplate = {
   finale: { scene: SceneEntry; epilogue: SceneEntry };
   special_b?: TemplateSpecial;
   special_c?: TemplateSpecial;
-  date?: { date: DateDefinition; destination: DateDestination };
+  date?: { scene: SceneEntry };
   /** Optional roles this city does not have, in the order of optionalTemplateRoles. */
   missing: OptionalTemplateRole[];
   /** For the Debug screen: what the 仮の場面 lack, or "" when nothing is missing. */
@@ -160,10 +156,9 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
     const kind = format === "B" ? "contradiction" : "connection";
     return scene?.reasoning?.kind === kind && ownClues(scene.reasoning.caseClueIds) ? [{ scene, landmark }] : [];
   })[0];
-  const date = content.dates.flatMap((entry) => {
-    const destination = entry.kind === "normal" && travel.events.some((event) => event.id === entry.id && event.category === "date")
-      ? content.dateDestinations.find((item) => item.id === entry.destinationId && item.cityId === cityId) : undefined;
-    return destination ? [{ date: entry, destination }] : [];
+  const date = travel.events.flatMap((event) => {
+    const scene = event.category === "date" ? content.scenes.find((item) => item.id === event.id && !item.at.length && !item.confession) : undefined;
+    return scene ? [{ scene }] : [];
   })[0];
 
   const roles = { special_b: special("B"), special_c: special("C"), date };

@@ -8,7 +8,7 @@ import {
 // The progression check (unified event design stage 2b, 3.3 check 9 and its warnings) on small
 // fictional content: one city, "town", with four map scenes (docs/17 stage 3c-1): three landmarks' scenes (sc_a, and the specials
 // sp_b and sp_c; sc_a and sp_b open their observations lm_a and lm_b, sp_c opens none: docs/17 stage 3c-2) and the finale's scene
-// fin, whose # then: opens the epilogue that clears the city; and one date.
+// fin, whose # then: opens the epilogue that clears the city; and one date, dt (a map scene like the others, docs/17 stage 4b).
 
 function town(finale: { when?: Condition } = {}, extra: Partial<ProgressionContent> = {}): ProgressionContent {
   return {
@@ -16,6 +16,7 @@ function town(finale: { when?: Condition } = {}, extra: Partial<ProgressionConte
     mapScenes: [
       { id: "sc_a", cityId: "town" }, { id: "sp_b", cityId: "town" },
       { id: "sp_c", cityId: "town" }, { id: "fin", cityId: "town", ...(finale.when ? { when: finale.when } : {}) },
+      { id: "dt", cityId: "town" },
     ],
     landmarks: [{ id: "lm_a", cityId: "town", opened: true }, { id: "lm_b", cityId: "town", opened: true }, { id: "lm_c", cityId: "town" }],
     encounters: [{ id: "en_gift", cityId: "town" }],
@@ -23,7 +24,6 @@ function town(finale: { when?: Condition } = {}, extra: Partial<ProgressionConte
       { sceneId: "sc_a", cityId: "town", gives: [], spends: [], observe: "lm_a", at: [] },
       { sceneId: "sp_b", cityId: "town", gives: [], spends: [], observe: "lm_b", at: [] }],
     items: [{ id: "key", cityId: "town" }],
-    dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
     travel: [{ cityId: "town", hotelPlaceId: "hotel", initialBudget: 120,
       events: [{ id: "sc_a", placeId: "pa", admissionCost: 10 }, { id: "sp_b", placeId: "pb" }, { id: "sp_c", placeId: "pc" },
         { id: "fin", placeId: "pf" }, { id: "dt", placeId: "pd" }],
@@ -38,6 +38,16 @@ const kinds = (content: ProgressionContent) => progressionWarnings(content).map(
 /** The content with another `# when:` for a map scene. */
 const withWhen = (content: ProgressionContent, sceneId: string, when: Condition): ProgressionContent =>
   ({ ...content, mapScenes: content.mapScenes.map((scene) => (scene.id === sceneId ? { ...scene, when } : scene)) });
+/** The content without the date dt (a town of quizzes only). */
+const withoutDate = (content: ProgressionContent): ProgressionContent =>
+  ({ ...content, mapScenes: content.mapScenes.filter((scene) => scene.id !== "dt") });
+/** The date dt adds to the count of dates (`# on_done: count dates`, docs/17 stage 4a), shown on the map while `when` holds. */
+const countedDate = (content: ProgressionContent, when?: Condition): ProgressionContent => ({
+  ...(when ? withWhen(content, "dt", when) : content),
+  sceneCounts: [...(content.sceneCounts ?? []), { sceneId: "dt", cityId: "town", names: ["dates"] }],
+});
+/** A romance part: the stage the date waits for (`# when: stage >= 2`). */
+const stageTwo: Condition = { romanceStage: { atLeast: 2 } };
 /** A condition that never holds in town (another city's clear, never before town in the journey). */
 const never: Condition = { cityCompleted: "nowhere" };
 
@@ -99,21 +109,28 @@ describe("check 9's warnings", () => {
   it("warns of a city cleared only through the romance, not when a quiz way is left", () => {
     expect(kinds(town({ when: { couple: true } }))).toContain("romance-only-city");
     expect(kinds(town({ when: { any: [{ sceneDone: "sp_c" }, { couple: true }] } }))).not.toContain("romance-only-city");
-    // 2026-11-15: the completed dates and a confession that would succeed are romance parts too; an ordinary date to start is not.
-    for (const when of [{ datesCompleted: { atLeast: 1 } }, { confessionReady: true }] as Condition[]) {
+    // 2026-11-15: a confession that would succeed is a romance part too; so are a deferred answer and the stage.
+    for (const when of [{ confessionReady: true }, { deferred: true }, stageTwo] as Condition[]) {
       expect(kinds(town({ when })), JSON.stringify(when)).toContain("romance-only-city");
       expect(progressionErrors(town({ when }))).toEqual([]);
     }
-    expect(kinds(town({ when: { normalDateAvailable: true } }))).not.toContain("romance-only-city");
-    expect(kinds(town({ when: { not: { normalDateAvailable: true } } }))).not.toContain("romance-only-city");
+    // Stage 4b: the dates played are a count (`count dates >= N`) the date scenes add to: romance only when the dates wait for the romance.
+    const dates: Condition = { count: { name: "dates", atLeast: 1 } };
+    expect(progressionErrors(countedDate(town({ when: dates })))).toEqual([]);
+    expect(kinds(countedDate(town({ when: dates })))).not.toContain("romance-only-city");
+    expect(kinds(countedDate(town({ when: dates }), stageTwo))).toContain("romance-only-city");
+    expect(progressionErrors(countedDate(town({ when: dates }), stageTwo))).toEqual([]);
+    // No scene adds to it: never.
+    expect(progressionErrors(town({ when: dates }))[0]).toMatch(/^No way to clear city town/);
   });
 
   it("warns of a clear that may never come again, not when another way is left", () => {
     for (const when of [{ money: { atLeast: 50 } }, { item: { id: "key", is: "held" } }, { not: { couple: true } }, { not: { sceneDone: "sc_a" } },
-      // 2026-11-15: an ordinary date to start is gone once they are played; dates done only rise.
-      { normalDateAvailable: true }, { datesCompleted: { atMost: 1 } }, { not: { datesCompleted: { atLeast: 2 } } }] as Condition[])
-      expect(kinds(town({ when })), JSON.stringify(when)).toContain("clear-unreachable");
-    expect(kinds(town({ when: { all: [{ sceneDone: "sp_b" }, { datesCompleted: { atLeast: 1 } }] } }))).not.toContain("clear-unreachable");
+      // 2026-11-15, stage 4b: the dates played (a count) only rise.
+      { count: { name: "dates", atMost: 1 } }, { not: { count: { name: "dates", atLeast: 2 } } }] as Condition[])
+      expect(kinds(countedDate(town({ when }))), JSON.stringify(when)).toContain("clear-unreachable");
+    expect(kinds(countedDate(town({ when: { all: [{ sceneDone: "sp_b" }, { count: { name: "dates", atLeast: 1 } }] } }))))
+      .not.toContain("clear-unreachable");
     expect(kinds(town({ when: { any: [{ money: { atLeast: 50 } }, { sceneDone: "sp_b" }] } }))).not.toContain("clear-unreachable");
   });
 
@@ -128,7 +145,7 @@ describe("check 9's warnings", () => {
   });
 
   it("warns of a map scene left after the epilogue in a journey that moves on after it", () => {
-    const content = town({ when: { atLeast: { count: 2, of: [{ sceneDone: "sc_a" }, { sceneDone: "sp_b" }, { sceneDone: "sp_c" }] } } });
+    const content = withoutDate(town({ when: { atLeast: { count: 2, of: [{ sceneDone: "sc_a" }, { sceneDone: "sp_b" }, { sceneDone: "sp_c" }] } } }));
     expect(kinds(content)).not.toContain("battle-after-epilogue");
     const moving = { ...content, journeys: [{ ...content.journeys[0], cityTransition: "after_epilogue" as const }] };
     expect(kinds(moving).filter((kind) => kind === "battle-after-epilogue")).toHaveLength(3);
@@ -138,13 +155,8 @@ describe("check 9's warnings", () => {
     expect(kinds(withWhen(moving, "fin", { sceneDone: "sc_a" })).filter((kind) => kind === "battle-after-epilogue")).toHaveLength(2);
   });
 
-  it("warns of a date that never opens", () => {
-    const content = town({}, { dates: [{ id: "dt", chapterId: "town", kind: "normal", when: { count: { name: "stories", atLeast: 9 } } }] });
-    expect(kinds(content)).toContain("never-offered");
-  });
-
   it("warns when the budget may not cover the map scenes the clear needs after the other events", () => {
-    // The finale needs sc_a (20 + 10 + 20); the date costs 60 at its cheapest: 120 - 60 >= 50, 90 - 60 < 50.
+    // The finale needs sc_a (20 + 10 + 20); the date (a map scene the clear does not need) costs 60 at its cheapest: 120 - 60 >= 50, 90 - 60 < 50.
     const content = town({ when: { sceneDone: "sc_a" } });
     expect(kinds(content)).toEqual([]);
     const poor = { ...content, journeys: [{ ...content.journeys[0], initialBudget: 90 }] };
@@ -194,7 +206,10 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_arrive", cityId: "town", atArrival: true, when: { sceneDone: "sc_a" } }] })))
       .toHaveLength(1);
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_any", cityId: "town", anytime: true, when: { sceneDone: "sc_a" } }] }))).toEqual([]);
-    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", dateIds: ["dt"] }] }))).toEqual([]);
+    // Around a date (# at: scene dt; stage 4b: a date is a map scene): once the date can be played.
+    expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", afterSceneIds: ["dt"] }] }))).toEqual([]);
+    expect(progressionErrors(withWhen(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", afterSceneIds: ["dt"] }] }), "dt", never)))
+      .toHaveLength(1);
     // A starter with no moment that opens (a ticket counter without admission, a departure): never.
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
   });
@@ -215,7 +230,7 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
 describe("check 9 and items carried through the journey (the item design §2.5 7–9)", () => {
   // A two-city journey: "old" before "town"; the memo is old's item, carried through the journey ("carry": "journey").
   type Scene = NonNullable<ProgressionContent["sceneItems"]>[number];
-  const scene = (sceneId: string, cityId: string, gives: string[], where: Pick<Scene, "main" | "at">, spends: string[] = []): Scene =>
+  const scene = (sceneId: string, cityId: string, gives: string[], where: Pick<Scene, "at">, spends: string[] = []): Scene =>
     ({ sceneId, cityId, gives, spends, ...where });
   const arrival = scene("old_arrival", "old", ["memo"], { at: [{ arrive: "old" }] });
   const carried = (when: Condition, items: Partial<ProgressionContent> = {}) => town({ when }, {
@@ -238,12 +253,13 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(carried(held, { sceneItems: [scene("sc_never", "old", ["memo"], {})], mapScenes: neverShown }))).toHaveLength(1);
   });
 
-  it("7: holds a scene's item back until its main part or its moment comes", () => {
+  it("7: holds a scene's item back until its map scene or its moment comes", () => {
     // The city's epilogue is the scene "epilogue" (it clears town; docs/17 stage 2c-3b).
-    const keyFrom = (where: Pick<Scene, "main" | "at">, sceneId = "giver") =>
+    const keyFrom = (where: Pick<Scene, "at">, sceneId = "giver") =>
       progressionErrors(town({ when: keyHeld }, { encounters: [], sceneItems: [scene(sceneId, "town", ["key"], where)], clearSceneIds: ["epilogue"] }));
-    // A map scene gives once it is played; the finale's scene (docs/17 stage 2c-3a) and the epilogue: never in time.
+    // A map scene gives once it is played (a date too: stage 4b); the finale's scene (docs/17 stage 2c-3a) and the epilogue: never in time.
     expect(keyFrom({}, "sp_b")).toEqual([]);
+    expect(keyFrom({}, "dt")).toEqual([]);
     expect(keyFrom({}, "fin")).toHaveLength(1);
     expect(keyFrom({}, "epilogue")).toHaveLength(1);
     // An inserted scene: around a map scene the city reaches, at the hotel; around the city's own finale or epilogue scene
@@ -255,7 +271,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(keyFrom({ at: [{ hotel: "hotel" }] })).toEqual([]);
     for (const moment of [{ scene: "fin" }, { scene: "epilogue" }, { depart: "town" }] as Record<string, string>[])
       expect(keyFrom({ at: [moment] })[0], JSON.stringify(moment)).toMatch(/^No way to clear city town: /);
-    // A place's scene runs at its events: the finale's place waits for the finale's scene; the date's place, for the date.
+    // A place's scene runs at its map scenes: the finale's place waits for the finale's scene; the date's place, for the date.
     expect(keyFrom({ at: [{ place: "pf" }] })).toHaveLength(1);
     expect(keyFrom({ at: [{ place: "pd" }] })).toEqual([]);
     // Any of its moments gives it.
@@ -266,14 +282,20 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(insertedEncounter)).toHaveLength(1);
   });
 
-  it("9 (dates): an item only a date gives needs the romance", () => {
-    for (const where of [{ main: { date: "dt" } }, { at: [{ date: "dt" }] }] as Pick<Scene, "main" | "at">[]) {
-      const content = town({ when: keyHeld }, { encounters: [], sceneItems: [scene("dt_scene", "town", ["key"], where)] });
+  it("9 (dates): an item only a date gives needs the romance when the date waits for it (stage 4b: a date is a map scene)", () => {
+    for (const where of [{}, { at: [{ scene: "dt" }] }] as Pick<Scene, "at">[]) {
+      const sceneId = where.at ? "dt_photo" : "dt";
+      const content = town({ when: keyHeld }, { encounters: [], sceneItems: [scene(sceneId, "town", ["key"], where)] });
       expect(progressionErrors(content), JSON.stringify(where)).toEqual([]);
-      expect(kinds(content), JSON.stringify(where)).toContain("romance-only-city");
+      expect(kinds(content), JSON.stringify(where)).not.toContain("romance-only-city");
+      expect(kinds(withWhen(content, "dt", stageTwo)), JSON.stringify(where)).toContain("romance-only-city");
+      expect(progressionErrors(withWhen(content, "dt", stageTwo)), JSON.stringify(where)).toEqual([]);
     }
     // A carried item an earlier city's date gives: the later city too.
-    expect(kinds(carried(held, { sceneItems: [scene("old_date", "old", ["memo"], { main: { date: "old_dt" } })] }))).toContain("romance-only-city");
+    const oldDate = (gives: Scene) => carried(held, { sceneItems: [gives],
+      mapScenes: [...town({ when: held }).mapScenes, { id: "old_dt", cityId: "old", when: stageTwo }] });
+    expect(kinds(oldDate(scene("old_dt", "old", ["memo"], {})))).toContain("romance-only-city");
+    expect(kinds(oldDate(scene("old_photo", "old", ["memo"], { at: [{ scene: "old_dt" }] })))).toContain("romance-only-city");
     expect(kinds(carried(held))).not.toContain("romance-only-city");
   });
 
@@ -289,11 +311,14 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
   it("9: warns when a city's clear needs an earlier city's item that only an optional scene there gives, unless another way is left", () => {
     // An arrival's or battle's item (here old's arrival): a start at town has played it.
     expect(kinds(carried(held))).not.toContain("earlier-item-start");
-    const fromDate = carried(held, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] });
-    expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/^City town needs an item from an earlier city that only an optional date, inserted scene or encounter there gives: its clear .*only with memo; .*main path only/);
-    // A landmark's scene's item (its guide is in it, docs/17 stage 3b): a start at town has played it on the main path.
+    // A scene around an earlier city's date (# at: scene old_dt; stage 4b: a date is a map scene of old).
     const base = town({ when: held });
+    const datedOld = (sceneItems: Scene[], when: Condition = held) => carried(when, { sceneItems,
+      mapScenes: [...town({ when }).mapScenes, { id: "old_dt", cityId: "old" }] });
+    const fromDate = datedOld([scene("old_photo", "old", ["memo"], { at: [{ scene: "old_dt" }] })]);
+    expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
+      .toMatch(/^City town needs an item from an earlier city that only an optional inserted scene or encounter there gives: its clear .*only with memo; .*main path only/);
+    // A landmark's scene's item (its guide is in it, docs/17 stage 3b): a start at town has played it on the main path.
     const oldVisit = (sceneItems: Scene[]) => carried(held, {
       sceneItems, mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old" }],
       landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
@@ -311,7 +336,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(kinds(oldEpilogue(cityTransition)), cityTransition).not.toContain("earlier-item-start");
     // The history of an earlier city's ordinary item that no main scene gives.
     expect(kinds(carried({ item: { id: "letter", is: "gifted" } }))).toContain("earlier-item-start");
-    expect(kinds(carried({ any: [held, { sceneDone: "sp_b" }] }, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] })))
+    expect(kinds(datedOld([scene("old_photo", "old", ["memo"], { at: [{ scene: "old_dt" }] })], { any: [held, { sceneDone: "sp_b" }] })))
       .not.toContain("earlier-item-start");
     expect(kinds(carried(keyHeld))).not.toContain("earlier-item-start");
   });
@@ -326,7 +351,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(canStillClearCity(giveHere, "town", now({ memo: "used" }))).toBe(false);
   });
 
-  it("reads the scene list content:build makes (sceneItemsOf): main parts and moments", () => {
+  it("reads the scene list content:build makes (sceneItemsOf): the scenes' moments", () => {
     const listed = sceneItemsOf([
       { id: "a_arrival", cityId: "old", at: [{ arrive: "old" }], done: { items: ["memo"] }, options: [] },
       { id: "talk", cityId: "old", at: [{ scene: "old_finale" }], done: {}, options: [{ give: { item: "memo" } }, { use: "letter" }, {}] },
@@ -429,21 +454,13 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(canStillClearCity(reading("clue_b"), "town", now({ encounters: new Set(["sp_b"]) }))).toBe(true);
   });
 
-  it("from the real records: a date played once gives no more, unless it is played again with its choices' tags (repeatable, not reward-only-once)", () => {
-    const dated = (date: Partial<ProgressionContent["dates"][number]>, where: Partial<Scene>) => reading("clue_c", {
-      ...heardBy(scene({ id: "dt_scene", main: { date: "dt_sp" }, at: [], ...where })),
-      dates: [{ id: "dt", chapterId: "town", kind: "normal" }, { id: "dt_sp", chapterId: "town", kind: "special", ...date }],
-    });
-    const played = now({ dates: new Set(["dt_sp"]) });
-    const byChoice = { options: [{ clues: ["clue_c"] }, {}] };
-    expect(canStillClearCity(dated({}, byChoice), "town", now({}))).toBe(true);
-    expect(canStillClearCity(dated({}, byChoice), "town", played)).toBe(false);
-    // Played again and no replay (game.ts startDate): its choice may still give it.
-    expect(canStillClearCity(dated({ repeatable: true, rewardOnlyOnce: false }, byChoice), "town", played)).toBe(true);
-    // A replay (reward only once) applies no tag; an ordinary date is never played again; # on_done: gives on the first play only.
-    expect(canStillClearCity(dated({ repeatable: true, rewardOnlyOnce: true }, byChoice), "town", played)).toBe(false);
-    expect(canStillClearCity(dated({ kind: "normal", repeatable: true, rewardOnlyOnce: false }, byChoice), "town", played)).toBe(false);
-    expect(canStillClearCity(dated({ repeatable: true, rewardOnlyOnce: false }, { done: { clues: ["clue_c"] } }), "town", played)).toBe(false);
+  it("from the real records: a date (a map scene, stage 4b) played once gives no more; one repeated always comes again", () => {
+    const dated = (repeat?: "always") => reading("clue_c", heardBy(scene({ id: "dt", at: [], ...(repeat ? { repeat } : {}), options: [{ clues: ["clue_c"] }, {}] })));
+    expect(canStillClearCity(dated(), "town", now({}))).toBe(true);
+    expect(canStillClearCity(dated(), "town", now({ encounters: new Set(["dt"]) }))).toBe(false);
+    expect(canStillClearCity(dated("always"), "town", now({ encounters: new Set(["dt"]) }))).toBe(true);
+    // A date that never shows on the map gives nothing.
+    expect(canStillClearCity(withWhen(dated(), "dt", never), "town", now({}))).toBe(false);
   });
 
   it("reads a clue an earlier city's scene gives as unknown from the city's start, and fixed in the real records", () => {
@@ -462,20 +479,20 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(progressionErrors(later)).toHaveLength(1);
   });
 
-  it("reads an earlier city's clue as its source comes there: only an optional date's warns (romance only, a later-city start), a quiz's does not", () => {
+  it("reads an earlier city's clue as its source comes there: only an optional scene's warns (romance only, a later-city start), a quiz's does not", () => {
     const base = town({ when: { clue: "clue_c" } });
-    const earlier = (given: Scene) => reading("clue_c", {
+    const earlier = (given: Scene, extra: Partial<ProgressionContent> = {}) => reading("clue_c", {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120 }],
-      mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old" }],
+      mapScenes: [...base.mapScenes, { id: "sc_old", cityId: "old" }, { id: "old_dt", cityId: "old", when: stageTwo }],
       landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
-      dates: [...base.dates, { id: "old_dt", chapterId: "old", kind: "normal" }],
-      ...heardBy(given),
+      ...heardBy(given), ...extra,
     });
-    const fromDate = earlier(scene({ id: "old_dt_scene", cityId: "old", main: { date: "old_dt" }, at: [], done: { clues: ["clue_c"] } }));
+    // A scene around a date of old (# at: scene old_dt) that waits for the romance stage (stage 4b: the date is a map scene of old).
+    const fromDate = earlier(scene({ id: "old_dt_talk", cityId: "old", at: [{ scene: "old_dt" }], done: { clues: ["clue_c"] } }));
     expect(progressionErrors(fromDate)).toEqual([]);
     expect(kinds(fromDate)).toEqual(expect.arrayContaining(["romance-only-city", "earlier-item-start"]));
     expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene or encounter there gives: .*only with clue_c; .*may lack the clue/);
+      .toMatch(/^City town needs a clue from an earlier city that only an optional inserted scene or encounter there gives: .*only with clue_c; .*may lack the clue/);
     // The earlier city's landmark scene gives it: on every way, and on a later-city start's main path.
     const fromBattle = earlier(scene({ id: "sc_old", cityId: "old", at: [], options: [{ clues: ["clue_c"] }] }));
     expect(progressionErrors(fromBattle)).toEqual([]);

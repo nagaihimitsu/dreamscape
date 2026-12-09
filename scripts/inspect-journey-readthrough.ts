@@ -19,13 +19,11 @@ const read = (file: string) => JSON.parse(readFileSync(path.join(generated, file
 const journey = (read("content/journeys/catalog.json") as { journeys: { id: string; cities: { id: string }[] }[] }).journeys.find((item) => item.id === journeyId);
 if (!journey) throw new Error(`Unknown journey in the last content:build: ${journeyId}`);
 const presentation = read("content/romance/presentation.json") as { backgrounds: Record<string, { imageAssetId?: string }>; emotions: Record<string, unknown> };
-// The map events by place: a date, a scene the map starts (docs/17 stages 3c-1, 3c-2).
+// The map events by place: the scene each starts (docs/17 stages 3c-1, 3c-2; a date's: 4b).
 const scenes = generatedScenesSchema.parse(read("scenes.json")).scenes;
-const dateJson = read("content/romance/date_catalog.json") as { dates: { id: string }[] };
 const events = journey.cities.flatMap((city) => (read(`content/travel/${city.id}.json`) as { events: { id: string; placeId: string }[] }).events.map((event) => {
-  const dateId = dateJson.dates.some((item) => item.id === event.id) ? event.id : undefined;
-  const sceneId = !dateId && scenes.some((scene) => scene.id === event.id) ? event.id : undefined;
-  return { placeId: event.placeId, ...(dateId ? { dateId } : {}), ...(sceneId ? { sceneId } : {}) };
+  const sceneId = scenes.some((scene) => scene.id === event.id) ? event.id : undefined;
+  return { placeId: event.placeId, ...(sceneId ? { sceneId } : {}) };
 }));
 const lines = journeyReadthrough({
   scenes,

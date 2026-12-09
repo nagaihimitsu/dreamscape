@@ -59,7 +59,6 @@ export type QuizBlock = { knot: string | undefined; line: number; question: Bloc
 const OPEN = /^(\s*):::\s*quiz(?:\s+(\S+))?\s*$/u;
 /** Any other block: a registration (`::: <kind> <id>`, scripts/registration-blocks.ts). */
 const OTHER_OPEN = /^\s*:::\s*([a-z_]+)(?:\s+(\S+))?\s*$/u;
-const SCENE_TAG = /#\s*scene:\s*([a-z_]+)/u;
 const CLOSE = /^\s*:::\s*$/u;
 const KNOT = /^\s*={2,}\s*(?:function\s+)?([A-Za-z_][\w]*)/u;
 /** A call of the game's quiz written by hand: the blocks are its only form (docs/16 stage 4b-2). */
@@ -74,7 +73,7 @@ export function readScenarioBlocks(text: string, file: string): { source: string
   const lines = text.split("\n");
   const out: string[] = [];
   const blocks: QuizBlock[] = [];
-  const registrations: { block: RegistrationBlock; end: number }[] = [];
+  const registrations: RegistrationBlock[] = [];
   const counts = new Map<string, number>();
   let knot: string | undefined;
   let inComment = false;
@@ -105,7 +104,7 @@ export function readScenarioBlocks(text: string, file: string): { source: string
       }
       if (!other[2]) throw new Error(`欄にIDがありません（::: ${other[1]} <ID>）: ${where}`);
       const { fields, end } = blockFields(lines, index, file, `${other[1]} ${other[2]}`);
-      registrations.push({ block: { kind: other[1], id: other[2], line: index + 1, fields }, end });
+      registrations.push({ kind: other[1], id: other[2], line: index + 1, fields });
       for (let blank = index; blank <= end; blank += 1) out.push("");
       index = end;
       continue;
@@ -120,17 +119,7 @@ export function readScenarioBlocks(text: string, file: string): { source: string
     for (let blank = index + 1; blank <= end; blank += 1) out.push("");
     index = end;
   }
-  // The knot right below a registration block: only blank lines, comments and other blocks (blank in `out`) between.
-  for (const { block, end } of registrations) {
-    let next = end + 1;
-    while (next < out.length && (!out[next].trim() || out[next].trim().startsWith("//"))) next += 1;
-    const knot = next < out.length ? KNOT.exec(out[next])?.[1] : undefined;
-    if (!knot) continue;
-    let scene: string | undefined;
-    for (let tag = next + 1; tag < out.length && out[tag].trim().startsWith("#") && !scene; tag += 1) scene = SCENE_TAG.exec(out[tag])?.[1];
-    block.below = { knot, ...(scene ? { scene } : {}) };
-  }
-  return { source: out.join("\n"), blocks, registrations: registrations.map((item) => item.block) };
+  return { source: out.join("\n"), blocks, registrations };
 }
 
 /** A block's `name: value` lines, from the line after its opening line (`start`) to its closing `:::` (`end`). */

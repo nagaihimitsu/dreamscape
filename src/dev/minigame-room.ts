@@ -1,5 +1,5 @@
 import { gameCatalog } from "../content/game-catalogs";
-import { sceneConditions, scenes } from "../content";
+import { getCityContent, sceneConditions, scenes } from "../content";
 import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -25,12 +25,12 @@ export const miniGameUses: readonly MiniGameUse[] = gameCatalog<readonly MiniGam
 
 /** The Debug scene each scene kind opens through (an arrival and a tour leg open with their city's start). */
 const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
-  date: "date", scene: "encounter",
+  scene: "encounter",
 };
 
 /**
- * How Debug opens a use's scene: its city and the Debug target of its main part (the date, a landmark's quiz scene (its guide
- * and observation are in it; docs/17 stage 3b), the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
+ * How Debug opens a use's scene: its city and the Debug target of its scene (a date: a scene a date event of the map starts,
+ * docs/17 stage 4b; a landmark's quiz scene (its guide and observation are in it; docs/17 stage 3b); the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
  * of the hotel's moment opens in 場面の確認 (scene=hotel, 2026-11-16) the first time only, while a use may be on a branch of a
  * later night (its own `seen`), so it is not linked.
  */
@@ -38,7 +38,8 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
   // A landmark's quiz scene (docs/17 stage 2c-2): Debug's クイズ opens it as its map event does (stage 3c-2).
   const quiz = !!entry && !!landmarkOfMapScene(entry.id);
-  const scene = quiz ? "battle" : DEBUG_SCENE[use.kind];
+  const date = !!entry && getCityContent(sceneFirstCity(entry)).travel.events.some((event) => event.id === entry.id && event.category === "date");
+  const scene = quiz ? "battle" : date ? "date" : DEBUG_SCENE[use.kind];
   if (!entry || !scene) return `${use.sceneId}（${use.kind}）はDebugの場面の確認から開けません`;
   if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;
   if (isHotelInsert(entry.id))
@@ -46,7 +47,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   if (isArrivalInsert(entry.id)) return `${use.sceneId}：都市に着いた時点の場面です。新しい旅で、その都市に着いたときに流れます`;
   if (isDepartInsert(entry.id)) return `${use.sceneId}：都市を発つ時点の場面です。地図の「出発」で流れます`;
   if (isFinaleInsert(entry.id)) return `${use.sceneId}：都市の最後の場面かその後のエピローグ、またはその時点の場面です。最後の場面を遊ぶと流れます`;
-  const target = !entry.main || quiz ? entry.id : entry.main.date;
+  const target = entry.id;
   const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
   const launch: DebugSettings = { ...defaultDebugSettings(sceneFirstCity(entry)), scene, id: target };
@@ -86,9 +87,9 @@ const REACH_LIMIT = 3000;
  */
 function firstReaching(starts: readonly GameState[], tagText: string): number {
   const roll = () => 0;
-  const active = (state: GameState) => state.activeScene ?? state.activeDate;
+  const active = (state: GameState) => state.activeScene;
   // The scene a state shows: the walk stays in the one it opened.
-  const sceneOf = (state: GameState) => JSON.stringify([state.activeScene?.sceneId, state.activeDate?.dateId]);
+  const sceneOf = (state: GameState) => state.activeScene?.sceneId ?? "";
   const walks = starts.map((start) => ({ scene: sceneOf(start), waiting: [start], seen: new Set<string>() }));
   for (let step = 0; step < REACH_LIMIT && walks.some((walk) => walk.waiting.length); step++) {
     const index = step % walks.length;
@@ -150,7 +151,7 @@ export function hotelInsertBranches(sceneId: string): string[][] {
  */
 function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
   if (settings.scene !== "date") return [];
-  const read = scenes.find((scene) => scene.main && "date" in scene.main && scene.main.date === settings.id)?.conds ?? [];
+  const read = scenes.find((scene) => scene.id === settings.id)?.conds ?? [];
   const items = read.map((text) => /^item (\S+) held$/u.exec(text)?.[1]).filter((id): id is string => !!id);
   if (!items.length) return [];
   const base = debugCityState(settings.cityId ?? "", settings.progress);
@@ -166,7 +167,7 @@ function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
 function dateBeforeStories(settings: DebugSettings): DebugSettings[] {
   if (settings.scene !== "date" || !settings.cityId) return [];
   const stories = cityStoryScenes(settings.cityId);
-  const read = scenes.find((scene) => scene.main && "date" in scene.main && scene.main.date === settings.id)?.conds ?? [];
+  const read = scenes.find((scene) => scene.id === settings.id)?.conds ?? [];
   return read.map((text) => /^done (\S+)$/u.exec(text)?.[1]).filter((id): id is string => !!id && stories.includes(id))
     .map((before) => ({ ...settings, progress: "initial" as const, before }));
 }

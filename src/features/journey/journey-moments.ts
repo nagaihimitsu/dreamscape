@@ -1,4 +1,4 @@
-import { cityContents, dates, encounters, getAlbumImage, type DateDefinition } from "../../content";
+import { cityContents, encounters, getAlbumImage } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -80,31 +80,18 @@ export function storyTitleCard(game: GameState, id: string): StoryTitleCard | nu
 // ── 話の終わりの「完」の判 ───────────────────────────────────────────────────────────
 
 /**
- * The date this change finished for the first time (2026-11-20 user decision: a date is stamped as a 話 is), or null:
- * a date with a destination, as 旅の記録 keeps (travel-log.ts). playedDateIds only grows on a date's first finish
- * (game.ts), so a replay finishes nothing new.
- */
-export function completedDateId(previous: Pick<GameState, "playedDateIds">, next: Pick<GameState, "playedDateIds">): string | null {
-  return next.playedDateIds.filter((id) => !previous.playedDateIds.includes(id) && stampedDate(id)).at(-1) ?? null;
-}
-
-/**
- * The 話 (docs/17 stage 2b) this change first finished, or null: doneSceneIds only grows on a scene's first finish (scene.ts), so a
- * repeat finishes nothing new.
+ * The 話 (docs/17 stage 2b; a date is one too, stage 4b) this change first finished, or null: doneSceneIds only grows on a
+ * scene's first finish (scene.ts), so a repeat finishes nothing new.
  */
 export function completedStorySceneId(previous: Pick<GameState, "doneSceneIds">, next: Pick<GameState, "doneSceneIds">): string | null {
   return next.doneSceneIds.filter((id) => !previous.doneSceneIds.includes(id) && storyScene(id)).at(-1) ?? null;
 }
 
-function stampedDate(id: string): DateDefinition | undefined {
-  return dates.find((date) => date.id === id && date.destinationId);
-}
-
-/** The stamp of a finished date or a done 話 (`id`): its title (the names filled in), stamped with 「完」. */
+/** The stamp of a done 話 (`id`): its title (the names filled in), stamped with 「完」. */
 export type ChapterStampCard = { id: string; titleJa: string };
 
 export function chapterStampOf(game: Pick<GameState, "playerName" | "heroineName">, id: string): ChapterStampCard | null {
-  const titleJa = stampedDate(id)?.titleJa ?? storyScene(id)?.title;
+  const titleJa = storyScene(id)?.title;
   return titleJa === undefined ? null : { id, titleJa: withNames(titleJa, game) };
 }
 
@@ -126,31 +113,21 @@ function photoViews(album: readonly AlbumPhoto[], currentCityId: string): Moment
 }
 
 /**
- * The recap's picture (2026-11-13 user decision: it belongs to the same story as the text): an album photo of the 話 or date
+ * The recap's picture (2026-11-13 user decision: it belongs to the same story as the text): an album photo of the 話
  * (the author's illustration with its caption, else its place's name; no credit), or the photo of its place with
  * the place's name, as its reduced and cropped `recap` copy (840×560, sharp at 3×; content:build makes one for each
- * 話's place and each date destination's), and the photo's credit (`credit`).
+ * 話's place), and the photo's credit (`credit`).
  */
 export type RecapPicture = { path: string; altJa: string; captionJa: string; credit?: TourismAsset };
 
 /**
- * What the recap looks back on (2026-11-19 user decision: dates too; docs/17 stage 2b: 話): the thing finished last, a normal
- * date with a destination or a 話 (save `recapId`), with the place it happened at (a date's destination's place, or the 話's
- * place on the map) and that place's city. None before either is finished.
+ * What the recap looks back on (docs/17 stage 2b: 話, a date included): the 話 finished last (save `recapId`), with its place
+ * on the map and that place's city (storyScenePlace). None before one is finished.
  */
-export type RecapSubject = { kind: "date"; date: DateDefinition } | { kind: "scene"; scene: SceneEntry };
+export type RecapSubject = SceneEntry;
 
 function recapSubject(game: Pick<GameState, "recapId">): RecapSubject | null {
-  const date = dates.find((item) => item.id === game.recapId && item.destinationId);
-  if (date) return { kind: "date", date };
-  const scene = storyScene(game.recapId);
-  return scene ? { kind: "scene", scene } : null;
-}
-
-function subjectPlace(subject: RecapSubject): { cityId: string; place: TravelPlace } | null {
-  if (subject.kind === "scene") return storyScenePlace(subject.scene);
-  const places = Object.values(cityContents).flatMap((city) => city.travel.places.map((place) => ({ cityId: city.travel.cityId, place })));
-  return places.find(({ place }) => place.destinationIds?.includes(subject.date.destinationId!)) ?? null;
+  return storyScene(game.recapId) ?? null;
 }
 
 /**
@@ -158,14 +135,14 @@ function subjectPlace(subject: RecapSubject): { cityId: string; place: TravelPla
  * time's card shows for its place (getPlacePhoto) in its larger `recap` copy, with its credit; else none (a place without a
  * photo, or with only a placeholder).
  */
-/** The stories a recap subject's own photos are taken in: a 話's knot, a date's story. */
+/** The stories a recap subject's own photos are taken in: the 話's knot. */
 export function subjectStoryIds(subject: RecapSubject): string[] {
-  return subject.kind === "scene" ? [subject.scene.story.knot ?? subject.scene.story.storyId] : [subject.date.storyId];
+  return [subject.story.knot ?? subject.story.storyId];
 }
 
 /** The photo of a recap subject's place (free time's card photo, its larger `recap` copy, with its credit), or null. */
 export function subjectPlacePicture(subject: RecapSubject): RecapPicture | null {
-  const found = subjectPlace(subject);
+  const found = storyScenePlace(subject);
   const asset = found ? getPlacePhoto(found.cityId, found.place.id) : null;
   return found && asset ? { path: derivedImagePath(asset, "recap"), altJa: asset.altJa, captionJa: found.place.nameJa, credit: asset } : null;
 }
@@ -178,30 +155,28 @@ function subjectPicture(game: Pick<GameState, "album" | "currentCityId">, subjec
 }
 
 /**
- * The recap of a resumed game: where and when the party is, the thing finished last (recapSubject: a 話's title, or a date's
- * clear title and record, else its title and description; the names filled in; the city it was in when that is not the city
- * now), its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
+ * The recap of a resumed game: where and when the party is, the 話 finished last (recapSubject: its title, the names filled in;
+ * the city it was in when that is not the city now), its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
  * holds now). Null before anything is finished: there is nothing to recap yet (the header shows the place and time).
  */
 export type ResumeRecap = {
   cityJa: string;
   whenJa: string;
   /** A 話 has no record under its title (docs/17 stage 2b: its scene has a title only). */
-  chapter: { titleJa: string; descriptionJa?: string; cityJa?: string };
+  chapter: { titleJa: string; cityJa?: string };
   photo?: RecapPicture;
   /** Her few words looking back, with the city of the place for her face's costume. */
   heroine?: { textJa: string; cityId: string };
 };
 
 /**
- * A thing finished, looked back on (前回までのあらすじ): a 話's title (docs/17 stage 3c-1: its title only), or a date's clear title
- * and record, else the date's title and description (the names filled in); the city it was in, its place's
+ * A 話 finished, looked back on (前回までのあらすじ): its title (docs/17 stage 3c-1: its title only; the names filled in); the
+ * city it was in, its place's
  * name, its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
  * holds now).
  */
 export type LookBack = {
   titleJa: string;
-  descriptionJa?: string;
   cityId?: string;
   placeJa?: string;
   photo?: RecapPicture;
@@ -209,14 +184,12 @@ export type LookBack = {
 };
 
 export function lookBackOf(game: GameState, subject: RecapSubject): LookBack {
-  const found = subjectPlace(subject);
-  const cityId = subject.kind === "scene" ? subject.scene.cityId : found?.cityId;
-  const [titleJa, descriptionJa]: [string, string | undefined] = subject.kind === "scene" ? [subject.scene.title!, undefined]
-    : [subject.date.clearTitleJa ?? subject.date.titleJa, subject.date.clearDescriptionJa ?? subject.date.descriptionJa];
+  const found = storyScenePlace(subject);
+  const cityId = subject.cityId;
   const photo = subjectPicture(game, subject);
   const line = found ? itemLines(game, found.place.recapLinesJa)?.[0] : undefined;
   return {
-    titleJa: withNames(titleJa, game), ...(descriptionJa !== undefined ? { descriptionJa: withNames(descriptionJa, game) } : {}),
+    titleJa: withNames(subject.title!, game),
     ...(cityId ? { cityId } : {}),
     ...(found ? { placeJa: found.place.nameJa } : {}),
     ...(photo ? { photo } : {}),
@@ -232,7 +205,7 @@ export function resumeRecap(game: GameState): ResumeRecap | null {
     cityJa: cityNameJa(game.currentCityId),
     whenJa: t("{day}日目 {time}", { day: game.travel.day, time: formatTravelTime(game.travel.minute) }),
     chapter: {
-      titleJa: look.titleJa, ...(look.descriptionJa !== undefined ? { descriptionJa: look.descriptionJa } : {}),
+      titleJa: look.titleJa,
       ...(look.cityId && look.cityId !== game.currentCityId ? { cityJa: cityNameJa(look.cityId) } : {}),
     },
     ...(look.photo ? { photo: look.photo } : {}),

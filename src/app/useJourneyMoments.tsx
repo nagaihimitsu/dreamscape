@@ -4,7 +4,7 @@ import { focusSceneHeading } from "../components/scene-focus";
 import type { GameState } from "../domain/game";
 import { ChapterStamp, EndRollDialog, EpisodeTitle, PackingScene, ResumeRecapCard } from "../features/journey/JourneyMoments";
 import {
-  chapterStampOf, clearedCityId, completedDateId, completedStorySceneId, endRollOf, journeyEnded, openingStoryId, packingOf, resumeRecap,
+  chapterStampOf, clearedCityId, completedStorySceneId, endRollOf, journeyEnded, openingStoryId, packingOf, resumeRecap,
   storyTitleCard, type Packing,
 } from "../features/journey/journey-moments";
 import { journeyNumbers } from "../features/journey/journey-numbers";
@@ -20,7 +20,7 @@ const RECAP_SCREENS = /^(free|night):/u;
  * never brings one back (no save format change for them):
  * - the title card of a 話 whose scene began, after any ride's or night's art (`effectPlaying`) and the packing;
  *   while it waits a hidden mark keeps the scene from reading on (`data-obstructs-dialogue`);
- * - the stamp 「完」 of a 話 first done (2026-11-13) or of a date first finished (2026-11-20), once no
+ * - the stamp 「完」 of a 話 first done (2026-11-13; a date is one: 2026-11-20), once no
  *   ride's or night's art, packing or title card covers it; it takes nothing, and one covered after it began is not replayed;
  * - city_clear as a city is cleared (docs/17 stage 3c-1);
  * - the packing of a departure, which GameApp shows in place of the screen (the next city's arrival waits for it);
@@ -69,7 +69,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
     if (packed) setPacking(packed);
     if (journeyEnded(previous, next)) setEndRoll(true);
     if (clearedCityId(previous, next)) playSe("city_clear");
-    const completed = completedDateId(previous, next) ?? completedStorySceneId(previous, next);
+    const completed = completedStorySceneId(previous, next);
     if (completed) {
       stampStarted.current = false;
       setStampId(completed);

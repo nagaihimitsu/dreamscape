@@ -1,14 +1,15 @@
 import { describe, expect, it, onTestFinished } from "vitest";
-import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
-import { dates } from "../content";
+import { dateOffered, installRepeatableDate, playDate, startDate } from "../../tests/fixtures/date-scene";
+import { getCityContent, scenes } from "../content";
+import type { SceneEntry } from "../content/scene-schemas";
 import { relationshipAt } from "../dev/scenario-builders";
 import type { Condition } from "../content/condition-schemas";
 import { createDebugState } from "../dev/debug-state";
 import { dateSinceRejection } from "./conditions";
-import {
-  advanceDate, canConfessSuccessfully, chooseDate, completedDateCount, finishDate,
-  getDateAvailability, isEventVisible, startDate, validateGameState, type GameState,
-} from "./game";
+import { canConfessSuccessfully, completedDateCount, validateGameState, type GameState } from "./game";
+import { advanceScene, chooseScene, momentSceneAvailability } from "./scene";
+import { sceneById } from "./scene-effects";
+import { isTravelEventVisible } from "./travel-game";
 
 
 /** Generate a valid history via the current game rules. */
@@ -20,31 +21,43 @@ function currentFreeTime(): GameState {
 const recoveryId = "milano_recovery_01";
 const confessionId = "milano_confession_01";
 
-/** Milan's ordinary dates. */
-const ordinaryDates = dates.filter((date) => date.kind === "normal" && date.chapterId === "milano").map((date) => date.id);
+/** Milan's dates on its map (docs/17 stage 4b: scenes the map starts). */
+const milanDates = getCityContent("milano").travel.events.filter((event) => event.category === "date").map((event) => event.id);
+/** Milan's ordinary dates: counted as dates (`# on_done: count dates`), played once (not the recovery). */
+const ordinaryDates = milanDates.filter((id) => sceneById(id)!.done.counts?.includes("dates") && sceneById(id)!.repeat !== "always");
+
+/** Dates recorded as played: seen and done, those written with `# on_done: count dates` counted. */
+function withPlayed(state: GameState, ids: readonly string[]): GameState {
+  const counted = ids.filter((id) => sceneById(id)!.done.counts?.includes("dates")).length;
+  return { ...state, seenSceneIds: [...state.seenSceneIds, ...ids], doneSceneIds: [...state.doneSceneIds, ...ids],
+    counts: { ...state.counts, dates: completedDateCount(state) + counted } };
+}
 
 /** Milan's confession played and refused after `before` ordinary dates; low relationships model unfortunate choices. */
 function rejected(before: readonly string[] = ordinaryDates.slice(0, 1)): GameState {
-  const base: GameState = { ...currentFreeTime(), affection: -8, trust: -8, spark: -8, playedDateIds: [...before] };
-  return validateGameState({ ...base, playedDateIds: [...before, confessionId], confessionStatus: "rejected",
-    lastRejectedDateCount: completedDateCount(base) });
+  const base = withPlayed({ ...currentFreeTime(), affection: -8, trust: -8, spark: -8 }, before);
+  return validateGameState({ ...withPlayed(base, [confessionId]), confessionStatus: "rejected", lastRejectedDateCount: completedDateCount(base) });
 }
 
 /** Refused, then one more ordinary date finished: Milan's recovery shows (2026-11-29). */
 function afterRejection(): GameState {
-  const state = rejected();
-  return validateGameState({ ...state, playedDateIds: [...state.playedDateIds, ordinaryDates[1]] });
+  return validateGameState(withPlayed(rejected(), [ordinaryDates[1]]));
 }
 
-/** Tests only: the catalog's date with another `when`; the returned function puts the catalog's own back. */
-function withWhen(dateId: string, when: Condition | undefined): () => void {
-  const definition = dates.find((date) => date.id === dateId)!;
-  const original = definition.when;
-  definition.when = when;
-  return () => { definition.when = original; };
+/** Tests only: the date's scene with another `when`; the returned function puts the content's own back. */
+function withWhen(sceneId: string, when: Condition | undefined): () => void {
+  const list = scenes as SceneEntry[];
+  const index = list.findIndex((scene) => scene.id === sceneId);
+  const original = list[index];
+  const { when: _own, ...rest } = original;
+  list[index] = when ? { ...rest, when } : rest;
+  return () => { list[index] = original; };
 }
 
-const ordinaryAvailable = (state: GameState) => dates.some((date) => date.kind === "normal" && getDateAvailability(state, date.id).available);
+const event = (id: string) => getCityContent("milano").travel.events.find((item) => item.id === id)!;
+/** On the map now: its map event shown (its `# when:`, not done unless it repeats). */
+const visible = (state: GameState, id: string) => isTravelEventVisible(state, event(id));
+const ordinaryAvailable = (state: GameState) => ordinaryDates.some((id) => dateOffered(state, id));
 
 /**
  * Milan's recovery as its writer means it (2026-11-29 user decision, written in its when): after a refused confession,
@@ -54,43 +67,23 @@ function milanRule(state: GameState): boolean {
   return !state.endingReached && state.confessionStatus === "rejected" && dateSinceRejection(state);
 }
 
-function toChoice(state: GameState): GameState {
-  for (let i = 0; i < 50 && state.activeDate && !state.activeDate.frame.choices.length && !state.activeDate.frame.ended; i++)
-    state = advanceDate(state, state.revision);
-  return state;
-}
-
-function toEnd(state: GameState): GameState {
-  for (let i = 0; i < 50 && state.activeDate && !state.activeDate.frame.ended; i++) {
-    if (state.activeDate.frame.choices.length) throw new Error("Unexpected additional choice");
-    state = advanceDate(state, state.revision);
-  }
-  expect(state.activeDate?.frame.ended).toBe(true);
-  return state;
-}
-
+/** A date played through with its one choice (`choice`, under the reaction ticket `roll`), saved and restored. */
 function complete(state: GameState, dateId: string, choice = 0, roll = 0): GameState {
-  state = startDate(state, dateId, () => roll);
-  expect(state.activeDate?.dateId).toBe(dateId);
-  state = toChoice(state);
-  expect(state.activeDate?.frame.choices).toHaveLength(3);
-  state = chooseDate(state, choice, state.revision);
-  state = toEnd(state);
-  return finishDate(state, state.revision);
+  return validateGameState(JSON.parse(JSON.stringify(playDate(state, dateId, [choice], { nextRoll: () => roll }))));
 }
 
 describe("Milan's relationship recovery after a refused confession (2026-11-29)", () => {
   it("appears once a date is finished after a rejection, and not before it nor without one", () => {
     const free = currentFreeTime();
-    expect(isEventVisible(free, recoveryId)).toBe(false);
-    expect(isEventVisible({ ...free, playedDateIds: ordinaryDates.slice(0, 2) }, recoveryId)).toBe(false);
+    expect(visible(free, recoveryId)).toBe(false);
+    expect(visible(withPlayed(free, ordinaryDates.slice(0, 2)), recoveryId)).toBe(false);
     const refused = rejected();
-    expect(isEventVisible(refused, recoveryId)).toBe(false);
-    expect(getDateAvailability(refused, recoveryId).available).toBe(false);
+    expect(visible(refused, recoveryId)).toBe(false);
+    expect(momentSceneAvailability(refused, recoveryId).available).toBe(false);
     const after = afterRejection();
     expect(ordinaryAvailable(after)).toBe(true);
-    expect(isEventVisible(after, recoveryId)).toBe(true);
-    expect(getDateAvailability(after, recoveryId)).toEqual({ available: true, reason: "" });
+    expect(visible(after, recoveryId)).toBe(true);
+    expect(momentSceneAvailability(after, recoveryId)).toEqual({ available: true, reason: "" });
   });
 
   it("shows Milan's recovery exactly when its rule says", () => {
@@ -99,16 +92,15 @@ describe("Milan's relationship recovery after a refused confession (2026-11-29)"
     for (const played of [[], ordinaryDates.slice(0, 1), ordinaryDates.slice(0, 2), ordinaryDates])
       for (const values of [{ affection: -8, trust: -8, spark: -8 }, { affection: 10, trust: 10, spark: 10 }])
         for (const answer of ["none", "rejected", "repaired", "dated", "accepted"] as const) {
-          let state: GameState = { ...currentFreeTime(), ...values, playedDateIds: [...played] };
-          if (answer !== "none") state = { ...state, playedDateIds: [...played, confessionId],
+          let state: GameState = withPlayed({ ...currentFreeTime(), ...values }, played);
+          if (answer !== "none") state = { ...withPlayed(state, [confessionId]),
             confessionStatus: answer === "accepted" ? "accepted" : "rejected", endingReached: answer === "accepted",
             lastRejectedDateCount: answer === "accepted" ? null : completedDateCount(state) };
-          if (answer === "repaired")
-            state = { ...state, playedDateIds: [...state.playedDateIds, recoveryId], completedRecoveryCount: 1, recoveryAfterRejection: true };
+          if (answer === "repaired") state = withPlayed(state, [recoveryId]);
           const next = ordinaryDates.find((id) => !played.includes(id));
-          if (answer === "dated" && next) state = { ...state, playedDateIds: [...state.playedDateIds, next] };
+          if (answer === "dated" && next) state = withPlayed(state, [next]);
           const expected = milanRule(state);
-          expect({ visible: isEventVisible(state, recoveryId), available: getDateAvailability(state, recoveryId).available },
+          expect({ visible: visible(state, recoveryId), available: momentSceneAvailability(state, recoveryId).available },
             JSON.stringify({ played: played.length, values, answer })).toEqual({ visible: expected, available: expected });
           shown += expected ? 1 : 0;
           states++;
@@ -124,70 +116,70 @@ describe("Milan's relationship recovery after a refused confession (2026-11-29)"
     const free = currentFreeTime();
     expect(ordinaryAvailable(free)).toBe(true);
     expect(completedDateCount(free)).toBe(0);
-    expect(isEventVisible(free, recoveryId)).toBe(true);
-    expect(getDateAvailability(free, recoveryId)).toEqual({ available: true, reason: "" });
+    expect(visible(free, recoveryId)).toBe(true);
+    expect(momentSceneAvailability(free, recoveryId)).toEqual({ available: true, reason: "" });
     // A relationship that is settled, too.
-    const settled = { ...free, ...relationshipAt.accepted, playedDateIds: ["milano_cafe_01", "milano_walk_01", "milano_night_01"] };
+    const settled = withPlayed({ ...free, ...relationshipAt.accepted }, ["milano_cafe_01", "milano_walk_01", "milano_night_01"]);
     expect(canConfessSuccessfully(settled)).toBe(true);
-    expect(isEventVisible(settled, recoveryId)).toBe(true);
-    // What every special date keeps: after the ending it closes.
-    const ended: GameState = { ...settled, confessionStatus: "accepted", endingReached: true, playedDateIds: [...settled.playedDateIds, confessionId] };
-    expect(isEventVisible(ended, recoveryId)).toBe(false);
-    expect(getDateAvailability(ended, recoveryId)).toEqual({ available: false, reason: "ふたりの物語は、交際エンディングを迎えました。" });
-    // It plays and counts as a recovery as before.
+    expect(visible(settled, recoveryId)).toBe(true);
+    // Not even the ending closes it (docs/17 stage 4b: a date the couple no longer has is written `# when: not couple`).
+    const ended: GameState = { ...withPlayed(settled, [confessionId]), confessionStatus: "accepted", endingReached: true };
+    expect(visible(ended, recoveryId)).toBe(true);
+    // It plays and counts as a date, and is offered again (`# repeat: always`).
     const played = complete(free, recoveryId, 0, 0);
-    expect(played.completedRecoveryCount).toBe(1);
-    expect(isEventVisible(played, recoveryId)).toBe(true);
+    expect(completedDateCount(played)).toBe(1);
+    expect(played.doneSceneIds).toContain(recoveryId);
+    expect(visible(played, recoveryId)).toBe(true);
   });
 
   it("lets a hurt relationship recover repeatedly without granting memories", () => {
     let state = afterRejection();
     const originalMemories = [...state.memories];
     const ordinaryCount = completedDateCount(state);
-    // Each completed conversation is genuine. Experience is capped at three, while further plays remain possible.
+    // Each completed conversation is genuine and counts as a date (docs/17 stage 4b: no cap of three recoveries).
     for (let i = 0; i < 4; i++) {
       state = complete(state, recoveryId, 0, 0);
       expect(state.memories).toEqual(originalMemories);
-      expect(state.playedDateIds.filter((id) => id === recoveryId)).toHaveLength(1);
-      expect(state.completedRecoveryCount).toBe(Math.min(i + 1, 3));
-      expect(completedDateCount(state)).toBe(ordinaryCount + Math.min(i + 1, 3));
-      state = validateGameState(JSON.parse(JSON.stringify(state)));
+      expect(state.doneSceneIds.filter((id) => id === recoveryId)).toHaveLength(1);
+      expect(completedDateCount(state)).toBe(ordinaryCount + i + 1);
     }
     expect(state.affection).toBeGreaterThan(-8);
     expect(state.trust).toBeGreaterThan(-8);
-    expect(getDateAvailability(state, recoveryId).available).toBe(true);
+    expect(dateOffered(state, recoveryId)).toBe(true);
   });
 
   it("allows retrying after a negative roll without redrawing during reload", () => {
     let state = startDate(afterRejection(), recoveryId, () => 9999);
-    state = toChoice(state);
+    expect(state.activeScene?.sceneId).toBe(recoveryId);
+    for (let i = 0; i < 50 && !state.activeScene!.frame.choices.length; i++) state = advanceScene(state, state.revision);
     const beforeChoice = validateGameState(JSON.parse(JSON.stringify(state)));
-    const result = chooseDate(beforeChoice, 0, beforeChoice.revision);
-    expect(result.activeDate?.resolvedChoices[0]?.result).toBe("negative");
-    expect(chooseDate(result, 0, beforeChoice.revision)).toBe(result);
+    const result = chooseScene(beforeChoice, beforeChoice.activeScene!.frame.choices[0].index, beforeChoice.revision);
+    expect(result.activeScene?.chosen[0]?.result).toBe("negative");
+    expect(chooseScene(result, 0, beforeChoice.revision)).toBe(result);
     const restored = validateGameState(JSON.parse(JSON.stringify(result)));
-    expect(restored.activeDate?.resolvedChoices).toEqual(result.activeDate?.resolvedChoices);
-    state = toEnd(restored);
-    state = finishDate(state, state.revision);
-    expect(getDateAvailability(state, recoveryId).available).toBe(true);
+    expect(restored.activeScene?.chosen).toEqual(result.activeScene?.chosen);
+    expect(restored.activeScene?.tickets).toEqual(beforeChoice.activeScene?.tickets);
+    state = playDate(afterRejection(), recoveryId, [0], { nextRoll: () => 9999 });
+    expect(state.doneSceneIds).toContain(recoveryId);
+    expect(dateOffered(state, recoveryId)).toBe(true);
   });
 
   it("waits for a new ordinary date after a rejection; then the recovery and a confession that waits both open", () => {
     // Milan's confession made repeatable for the test with the wait its writer would write (# when: date_since_rejection).
     onTestFinished(installRepeatableDate(confessionId, { waitsAfterRejection: true }));
-    let state: GameState = { ...currentFreeTime(), playedDateIds: ordinaryDates.slice(0, 3), romanceStage: 2, affection: 0, trust: 0, spark: 0 };
+    let state: GameState = { ...withPlayed(currentFreeTime(), ordinaryDates.slice(0, 3)), romanceStage: 2, affection: 0, trust: 0, spark: 0 };
     state = complete(state, confessionId);
     expect(state.confessionStatus).toBe("rejected");
-    expect(getDateAvailability(state, confessionId).available).toBe(false);
-    expect(getDateAvailability(state, recoveryId).available).toBe(false);
-    // A new ordinary date finished (recorded as played: completedDateCount reads the played dates).
-    const next = ordinaryDates.find((id) => !state.playedDateIds.includes(id))!;
-    state = validateGameState({ ...state, playedDateIds: [...state.playedDateIds, next] });
-    expect(getDateAvailability(state, recoveryId).available).toBe(true);
-    expect(getDateAvailability(state, confessionId).available).toBe(true);
-    state = validateGameState(JSON.parse(JSON.stringify(state)));
+    expect(dateOffered(state, confessionId)).toBe(false);
+    expect(dateOffered(state, recoveryId)).toBe(false);
+    // A new ordinary date finished (recorded as played: completedDateCount reads the dates counted).
+    const next = ordinaryDates.find((id) => !state.doneSceneIds.includes(id))!;
+    state = validateGameState(withPlayed(state, [next]));
+    expect(dateOffered(state, recoveryId)).toBe(true);
+    expect(dateOffered(state, confessionId)).toBe(true);
+    const counted = completedDateCount(state);
     state = complete(state, recoveryId, 0, 0);
-    expect(state.completedRecoveryCount).toBe(1);
-    expect(getDateAvailability(state, recoveryId).available).toBe(true);
+    expect(completedDateCount(state)).toBe(counted + 1);
+    expect(dateOffered(state, recoveryId)).toBe(true);
   });
 });

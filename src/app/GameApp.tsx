@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import {
   albumImages,
   balance,
-  dates,
   getCityContent,
 } from "../content";
 import { defaultJourneyId, getJourney, getJourneyForCity, journeys } from "../content/journeys";
@@ -17,12 +16,7 @@ import { JapaneseTapContext } from "../components/japanese-tap";
 import { getPlayerDeparture, isJourneyComplete } from "../domain/city-travel";
 import { closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
 import { screenFor } from "../domain/screen";
-import {
-  advanceDate,
-  chooseDate,
-  finishDate,
-  setNames,
-} from "../domain/game";
+import { setNames, type GameState } from "../domain/game";
 import { useGameSession } from "./useGameSession";
 import { titleSaveActions } from "./save-recovery";
 import { LazyDialog } from "../components/LazyDialog";
@@ -68,8 +62,6 @@ import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
 import { advanceScene, chooseScene, finishScene, proceedFromObservation, continueAfterScene } from "../domain/scene";
-import { dateChoiceDisplay, type GameState } from "../domain/game";
-import { shownSceneChoices } from "./scene-choices";
 import "../features/journey/journey.css";
 import { discoverClue, openObservationLandmark } from "../domain/tourism";
 
@@ -178,7 +170,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
+  const { SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -414,11 +406,11 @@ export function GameApp({
     moments.restart(true);
     playGuide.arm(false);
     introTiming.current = null;
-    // A load can bring back the same date run (the same scene key): its earlier change is not shown again, nor its photo card.
+    // A load can bring back the same scene run (the same scene key): its earlier change is not shown again, nor its photo card.
     setShownChange(null);
     photos.clear();
     // A load replaces the screen under the finger like a scene start, also when the same scene
-    // comes back (a date or encounter is a new instance: sceneEpoch): the second tap of a
+    // comes back (a scene is a new instance: sceneEpoch): the second tap of a
     // double tap on 「ロード」 or 「ロードする」 must not read the restored line on.
     holdTaps();
     setSceneEpoch((epoch) => epoch + 1);
@@ -462,12 +454,11 @@ export function GameApp({
     debugAccess.current = { game: getCurrent, replace: replaceForDebug };
     return () => { debugAccess.current = null; };
   });
-  const active = game?.activeDate;
-  // The 「交際開始」 screen is a step of the date's occasion (stage 3b, 3.9 (c)): saved, so a reload shows it again.
+  // The 「交際開始」 screen, after a `# confession` scene she accepts (docs/17 stage 4a): saved, so a reload shows it again.
   const showRomanceEnding = !!game && screenFor(game) === "romance_ending";
   // A scene's observation (`-> observe ->`; docs/17 stage 3a) shows on a screen of its own: the observation, no dialogue window.
   const sceneObservationId = game?.activeScene ? openObservationLandmark(game) : undefined;
-  const conversationActive = !!(active || (game?.activeScene && !sceneObservationId));
+  const conversationActive = !!(game?.activeScene && !sceneObservationId);
   // 「写真の札」 and the print of a photo shown large (usePhotoNotice.ts).
   const photos = usePhotoNotice({ game, lineFrame, covered: momentCovers, conversation: conversationActive, replaced: replacedGame });
   // A line's item card (# item_show:, ItemShowLayer) and its way into the header's bag as the line goes: 「…を手に入れました」
@@ -480,10 +471,9 @@ export function GameApp({
   const itemOutLeave = useItemShowLeave(lineItemOutId, game?.inventory, replacedGame);
   const mobilePlayActive = conversationActive;
   const mobileObservationActive = !!sceneObservationId;
-  const idle = game && !game.activeDate && !game.activeScene;
+  const idle = game && !game.activeScene;
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
-  const frame = active?.frame;
   // What the mini-games are given, in the story and in ミニゲーム集 (useMiniGameEnvironment.tsx).
   const miniGames = useMiniGameEnvironment({ game, auto: displaySettings.value.miniGameAuto, reduceMotion: displaySettings.value.reduceMotion,
     debug: debugMarks, commit, nextRomanceRoll });
@@ -528,10 +518,8 @@ export function GameApp({
     focusSceneHeading(main.current);
   }, [screen]);
   useEffect(() => {
-    if (active?.dateId || showRomanceEnding)
-      document.getElementById("main")?.scrollIntoView({ block: "start" });
-  }, [active?.dateId, showRomanceEnding]);
-  const currentDate = dates.find((date) => date.id === active?.dateId);
+    if (showRomanceEnding) document.getElementById("main")?.scrollIntoView({ block: "start" });
+  }, [showRomanceEnding]);
   // What the story scene on screen is, its photo and background (scene-on-screen.ts).
   const scene = sceneOnScreen(game, !!moments.packingScene);
   const { encounter } = scene;
@@ -679,28 +667,6 @@ export function GameApp({
             onSubmitEvidence={() => commit((state) => submitSceneEvidence(state, game.revision))}
             onNotebook={cluesOffered ? note.openClues : undefined}
           />
-        ) : active && frame ? (
-          <RomanceScene
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={`${active.dateId}-${sceneEpoch}`}
-            game={game}
-            date={currentDate}
-            speed={speed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onSelect={(index, revision) =>
-              commit((state) => chooseDate(state, index, revision))
-            }
-            choices={shownSceneChoices(frame.choices, (index) => dateChoiceDisplay(game, index))}
-            onAdvance={() => {
-              commit((state) => advanceDate(state, game.revision));
-            }}
-            onFinish={() => {
-              // A confession that succeeded shows 「交際開始」 next: a step of the date's occasion (saved; 3.9 (c)).
-              if (commit((state) => finishDate(state, game.revision)))
-                document.getElementById("main")?.scrollIntoView({ block: "start" });
-            }}
-          />
         ) : showRomanceEnding ? (
           <RomanceEnding game={game} backgroundId={currentTravelPlace?.backgroundId}
             onClose={() => commit((state) => closeRomanceEnding(state, game.revision, nextRomanceRoll))} />
@@ -789,7 +755,7 @@ export function GameApp({
         <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
       </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeScene ? null : {
+        names={game.activeScene ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());

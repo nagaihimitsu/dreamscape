@@ -1,18 +1,17 @@
-import { dates, getCityContent, scenes } from "../content";
+import { getCityContent, scenes } from "../content";
 import { sceneRunsIn } from "../content/journeys";
-import { INSERTED_KINDS, type AfterPart, type SceneAt, type SceneEntry } from "../content/scene-schemas";
+import { INSERTED_KINDS, type SceneAt, type SceneEntry } from "../content/scene-schemas";
 import { WALK_MODE_ID } from "../content/transport";
 
 /**
- * The moments of the unified event design (stage 4, 2.3): the place a date or a scene the map starts opens at, and a place a
+ * The moments of the unified event design (stage 4, 2.3): the place a scene the map starts opens at, and a place a
  * `# then: move` goes to (docs/17 stage 3c-2), the city's departure and an arrival, the hotel's night, a trip by a mode (at the
  * place it leaves) and the ticket counter of an admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone
  * into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
- * priorities before the main part, `after <part>` right after it, the positive ones after the main group; the same priority in
+ * priorities before the main part, the positive ones after the main group; the same priority in
  * written order within a place file, then by file name. Pure: reads the scene list content:build wrote.
  */
 export type Moment =
-  | { kind: "date"; dateId: string; placeId?: string }
   | { kind: "depart"; cityId: string }
   | { kind: "arrive"; cityId: string }
   | { kind: "hotel"; cityId: string; placeId: string }
@@ -33,7 +32,6 @@ export type Moment =
  */
 export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "cityId" | "journeyId">): boolean {
   switch (moment.kind) {
-    case "date": return ("date" in at && at.date === moment.dateId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
     case "depart": return "depart" in at && at.depart === moment.cityId;
     case "arrive": return "arrive" in at && at.arrive === moment.cityId;
     case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneRunsIn(scene, moment.cityId) : at.hotel === moment.placeId);
@@ -60,18 +58,13 @@ const byFile = (left: SceneEntry, right: SceneEntry) => {
   return a < b ? -1 : a > b ? 1 : left.order - right.order;
 };
 
-/** The schedule of a moment: the scenes before the main part, after a main part, and after the main group (IDs, in play order). */
-export type MomentSchedule = { before: string[]; after: string[]; afterPart: Partial<Record<AfterPart, string[]>> };
+/** The schedule of a moment: the scenes before the main part and after the main group (IDs, in play order). */
+export type MomentSchedule = { before: string[]; after: string[] };
 export function momentSchedule(moment: Moment): MomentSchedule {
   const own = scenesAt(moment);
-  const sided = (sign: 1 | -1) => own.filter((scene) => typeof scene.priority === "number" && Math.sign(scene.priority) === sign)
-    .sort((left, right) => (left.priority as number) - (right.priority as number) || byFile(left, right)).map((scene) => scene.id);
-  const afterPart: MomentSchedule["afterPart"] = {};
-  for (const scene of [...own].sort(byFile)) if (typeof scene.priority === "string") {
-    const part = scene.priority.slice("after ".length) as AfterPart;
-    (afterPart[part] ??= []).push(scene.id);
-  }
-  return { before: sided(-1), after: sided(1), afterPart };
+  const sided = (sign: 1 | -1) => own.filter((scene) => scene.priority !== undefined && Math.sign(scene.priority) === sign)
+    .sort((left, right) => left.priority! - right.priority! || byFile(left, right)).map((scene) => scene.id);
+  return { before: sided(-1), after: sided(1) };
 }
 
 /**
@@ -95,11 +88,6 @@ export function storyScene(id: string | null | undefined): SceneEntry | undefine
   const scene = id ? scenes.find((item) => item.id === id) : undefined;
   return scene?.kind === "scene" && !scene.at.length && scene.title && scene.cityId && eventPlace(scene.cityId, scene.id) !== undefined
     ? scene : undefined;
-}
-
-/** The city of a date, if it is one. */
-export function eventCity(eventId: string | null): string | undefined {
-  return eventId === null ? undefined : dates.find((date) => date.id === eventId)?.chapterId;
 }
 
 /** A running tour's step as a moment (tour stages 2b, 3; the occasion's `tour`). */

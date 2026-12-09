@@ -1,4 +1,4 @@
-import { cityContents, dates, getTour, landmarks, scenes } from "../../content";
+import { cityContents, getTour, landmarks, scenes } from "../../content";
 import type { SceneNames } from "./music-room";
 
 /**
@@ -9,7 +9,6 @@ export const SCENE_NAMES: SceneNames = {
   city: (cityId) => cityContents[cityId]?.city.nameJa ?? cityId,
   landmark: (landmarkId) => landmarks.find((landmark) => landmark.id === landmarkId)?.nameJa ?? landmarkId,
   place: (cityId, placeId) => cityContents[cityId]?.travel.places.find((place) => place.id === placeId)?.nameJa ?? placeId,
-  date: (dateId) => dates.find((date) => date.id === dateId)?.titleJa ?? dateId,
   tour: (tourId) => getTour(tourId)?.titleJa ?? tourId,
   scene: (sceneId) => scenes.find((scene) => scene.id === sceneId)?.title ?? sceneId,
 };

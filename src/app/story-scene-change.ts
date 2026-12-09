@@ -1,9 +1,9 @@
 /**
  * When a story scene starts or ends, a new screen appears under the finger.
- * A scene ends when a date finishes, a scene gives way to its observation
- * or a scene ends; it starts when a destination opens a date or a scene. The second tap of a quick double tap
+ * A scene ends when it gives way to its observation or ends; it starts when a
+ * destination opens it. The second tap of a quick double tap
  * on the line, the picture or the button that did it would press whatever is
- * there now: a control of the next screen (start another date,
+ * there now: a control of the next screen (start another scene,
  * answer a question) or the new scene's first line, read on
  * before it is seen. So GameApp holds taps for a moment then (holdTaps,
  * src/components/tap-hold.ts; AGENTS.md 選択肢の誤タップ防止; a quiz's answer
@@ -15,18 +15,16 @@
 export interface SceneState {
   /** `call` "observe": the scene waits at its observation (`-> observe ->`; docs/17 stage 3a), no story scene on screen. */
   activeScene: { runId: string; call?: string } | null;
-  activeDate: { runId: string } | null;
 }
 
 /**
  * The story scene (a scene with the dialogue window) on screen, named so that
- * another scene has another name, or null. Follows GameApp's order of screens:
- * a scene, the date last.
+ * another scene has another name, or null.
  */
 export function storySceneOnScreen(state: SceneState | null): string | null {
   if (!state) return null;
-  if (state.activeScene) return state.activeScene.call === "observe" ? null : `encounter:${state.activeScene.runId}`;
-  return state.activeDate ? `date:${state.activeDate.runId}` : null;
+  if (!state.activeScene) return null;
+  return state.activeScene.call === "observe" ? null : `encounter:${state.activeScene.runId}`;
 }
 
 /**
@@ -48,7 +46,7 @@ export interface ScreenState extends SceneState {
 /**
  * The screen on show, named so that a new screen has a new name (UI redesign §3.7 E: a lost
  * focus goes to the new screen's heading, free time opens at the top). A scene a load brings
- * back is a new screen (`sceneEpoch`, as the date and encounter are rebuilt); a scene
+ * back is a new screen (`sceneEpoch`, as the scene is rebuilt); a scene
  * and its observation are two screens; an arrival's title card is one
  * screen and its talk the next (the window, with its heading, is inert under the card).
  */
@@ -56,7 +54,6 @@ export function screenOnShow(state: ScreenState | null, view: { sceneEpoch: numb
   if (!state) return "title";
   const epoch = view.sceneEpoch;
   if (state.activeScene) return `encounter:${state.activeScene.runId}:${epoch}${state.occasion?.logo ? ":card" : ""}${state.activeScene.call === "observe" ? ":observe" : ""}`;
-  if (state.activeDate) return `date:${state.activeDate.runId}:${epoch}`;
   if (state.endingReached && view.showRomanceEnding) return "romance-ending";
   return `free:${state.currentCityId}`;
 }

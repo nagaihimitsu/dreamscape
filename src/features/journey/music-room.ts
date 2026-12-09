@@ -35,7 +35,6 @@ export type SceneNames = {
   city: (cityId: string) => string;
   landmark: (landmarkId: string) => string;
   place: (cityId: string, placeId: string) => string;
-  date: (dateId: string) => string;
   tour: (tourId: string) => string;
   /** A scene's title (`# title:`), for the scenes around it (`# at: scene`; docs/17 stage 2b). */
   scene: (sceneId: string) => string;
@@ -50,7 +49,6 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if (cityId === undefined && "trip" in at) return t("移動中に");
   cityId ??= "";
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
-  if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
   if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
   if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });
   if ("hotel" in at) return t("{city}のホテルで", { city: names.city(cityId) });
@@ -64,17 +62,12 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
 }
 
 /**
- * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a date's title); another scene with a title on its own under
+ * Where the room's voice list puts a completed scene (2026-11-13 user decision): a scene with a title on its own under
  * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
- * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
+ * content alone.
  */
-export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
-  const main = scene.main;
-  if (main) {
-    return { key: scene.id, labelJa: names.date(main.date) };
-  }
+export function sceneGroup(scene: Pick<RoomScene, "id" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
   if (scene.title) return { key: scene.id, labelJa: scene.title };
   const at = scene.at[0];
   // The name says the city and the place or moment, so the scenes it names together are one group (a tour's legs and steps too).
@@ -134,11 +127,10 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
- * them, the lines of the knots it calls included. A date's ID (RomanceScene), an inserted
- * scene's ID (SceneScreen).
+ * them, the lines of the knots it calls included: the scene's ID (SceneScreen).
  */
-export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main">): string {
-  return scene.kind === "date" && scene.main ? scene.main.date : scene.id;
+export function readStoryKey(scene: Pick<RoomScene, "id">): string {
+  return scene.id;
 }
 
 /**

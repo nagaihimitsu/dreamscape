@@ -46,6 +46,7 @@
                   "enum": [
                     "documented_fact",
                     "interpretation",
+                    "hypothesis",
                     "legend"
                   ]
                 },

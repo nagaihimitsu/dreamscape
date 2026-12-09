@@ -56,7 +56,7 @@ function leastCost(state: GameState, event: TravelEvent, from: string): number {
   const there = routes.filter((route) => route.fromPlaceId === from && route.toPlaceId === event.placeId).map((route) => route.cost);
   const back = findTravelHomeRoutes(routes, event.placeId, state.travel.hotelPlaceId).map((route) => route.cost);
   if (!there.length || !back.length) return Infinity;
-  return Math.min(...there) + (event.admissionCost ?? 0) + Math.min(...back) + mainPartPayments(state, event.id).money;
+  return Math.min(...there) + (event.admissionCost ?? 0) + Math.min(...back) + mainPartPayments(event.id).money;
 }
 
 /** Whether a scene of the city (`# money: +N`, `# on_done: money +N`) may still pay the party. */

@@ -1,5 +1,4 @@
 import { isTourOnlyPlace, type TravelCatalog } from "../src/content/travel-schemas";
-import type { DateDefinition } from "../src/content/schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 
 /** Check the city's authored destinations against the existing game catalogs. */
@@ -7,7 +6,6 @@ export function validateTravelContent(
   travel: TravelCatalog,
   settings: { hotelPlaceId: string; storyBackgroundId?: string },
   cityId: string,
-  dates: DateDefinition[],
   /** The city's observations (`::: observation`): a place lists its own (`landmarkIds`; its picture and name). */
   landmarks: readonly { id: string }[],
   destinationIds: readonly string[],
@@ -59,17 +57,11 @@ export function validateTravelContent(
         throw new Error(`Missing usable directed route: ${place.id}/${destination.id}`);
     }
   }
-  const datesById = new Map(dates.map((date) => [date.id, date]));
-  const eventIds = new Set(travel.events.map((event) => event.id));
-  for (const id of datesById.keys()) {
-    if (!eventIds.has(id)) throw new Error(`Missing travel event: ${id}`);
-  }
   for (const event of travel.events) {
-    const date = datesById.get(event.id);
     const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
     if (event.contentStatus === "pending_content" && !options.allowPendingContent)
       throw new Error(`Pending travel event in playable city: ${event.id}`);
-    if (event.contentStatus === "pending_content" && !date && !options.sceneIds?.includes(event.id)) {
+    if (event.contentStatus === "pending_content" && !options.sceneIds?.includes(event.id)) {
       if (event.category === "main") {
         if (!options.plannedLandmarkIds?.includes(place.id))
           throw new Error(`Invalid pending main travel event: ${event.id}`);
@@ -81,12 +73,6 @@ export function validateTravelContent(
     }
     // A scene the map starts (docs/17 stage 2b): either mark, until the map's marks become one (docs/17 stage 5); its place is
     // authored in the travel data.
-    if (options.sceneIds?.includes(event.id)) continue;
-    if (!date) throw new Error(`Unknown or invalid main travel event: ${event.id}`);
-    if (event.category !== "date")
-      throw new Error(`Travel date category mismatch: ${event.id}`);
-    // Some special/confession events do not have an existing destination ID.
-    if (date.destinationId && !place.destinationIds?.includes(date.destinationId))
-      throw new Error(`Travel date place mismatch: ${event.id}/${date.destinationId}`);
+    if (!options.sceneIds?.includes(event.id)) throw new Error(`Travel event without its scene (a # scene knot of its ID with no # at:): ${event.id}`);
   }
 }

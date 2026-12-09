@@ -15,18 +15,17 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "date" | "destination" | "effect"
+  | "city" | "landmark" | "asset" | "clue" | "destination" | "effect"
   | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
 type Definition = { layer: string; file: string; cityId?: string };
 
 /**
- * Wardrobe scenes reuse the ID of a date or landmark; a travel event is a date's (a scene's map event is checked with the scenes:
- * scene-links.ts keeps it on its own city's map).
+ * Wardrobe scenes reuse the ID of a landmark (a scene's ID is checked with the scenes; a scene's map event too: scene-links.ts
+ * keeps it on its own city's map).
  */
-const SCENE = ["date", "landmark"] as const;
-const EVENT = ["date"] as const;
+const SCENE = ["landmark"] as const;
 
 const ref = (namespace: Reference["namespace"], field: string, ids: unknown): Reference => ({ namespace, field, ids });
 const fields = (entry: JsonObject, namespace: Namespace, names: string[]) => names.map((name) => ref(namespace, name, entry[name]));
@@ -67,14 +66,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   },
   "presentation/dialogue-expressions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
-  "romance/date_catalog.json": {
-    dates: (entry) => [
-      ...fields(entry, "city", ["chapterId"]), ...conditionReferences(entry.when, "when"), ...conditionReferences(entry.until, "until"),
-      ...fields(entry, "story", ["storyId"]), ...fields(entry, "background", ["backgroundId"]),
-      ...fields(entry, "destination", ["destinationId"]),
-      ...objectList(entry.validationContexts).flatMap((context) => fields(context, "memory", ["memoryId", "memoryIds"])),
-    ],
-  },
   "romance/date_destinations.json": {
     destinations: (entry) => [...fields(entry, "city", ["cityId"]), ...fields(entry, "background", ["backgroundId"])],
   },
@@ -96,7 +87,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "landmarks", "landmark"],
   ["tourism/catalog.json", "assets", "asset"],
   ["tourism/catalog.json", "clues", "clue"],
-  ["romance/date_catalog.json", "dates", "date"],
   ["romance/date_destinations.json", "destinations", "destination"],
   ["romance/effect_catalog.json", "effects", "effect"],
   ["encounters/catalog.json", "items", "item"],
@@ -323,7 +313,7 @@ export function checkContentOwnership(sources: ContentSources): void {
         ...objectList(place.recapLinesJa).flatMap((line) => conditionReferences(line.when, "recapLinesJa[].when")),
       ]);
     for (const event of objectList(travel.events))
-      checkReferences(city.file, `travel.events["${String(event.id)}"]`, [...fields(event, "city", ["cityId"]), ref(EVENT, "id", event.id)]);
+      checkReferences(city.file, `travel.events["${String(event.id)}"]`, fields(event, "city", ["cityId"]));
   }
   // Images are served from the data's own journey (its photos folders) or the root public/ (core data: the root one only).
   const servedOwner = (file: string) => servingJourney(sources, file);
@@ -343,7 +333,7 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const tour of sources.tourFiles)
     if (isObject(tour.data))
       checkReferences(tour.file, "", [...fields(tour.data, "city", ["cityId"]),
-        ...objectList(tour.data.steps).map((step) => ref(EVENT, "steps[].eventId", step.eventId)), ...conditionReferences(tour.data.when, "when"),
+        ...conditionReferences(tour.data.when, "when"),
         ...objectList(tour.data.offers).flatMap((offer) => conditionReferences(offer.when, "offers[].when"))]);
 
   if (errors.length) throw new Error([...new Set(errors)].join("\n"));

@@ -204,7 +204,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 URLで開けないときは「場面を開けませんでした」の画面に、理由と「場面の確認へ」のリンクが出ます。条件が足りないときは、満たしていない部品も並びます。
 
-- 例：`/?debug&city=milano&scene=date&target=milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。解放条件を確認してください。デートの条件を満たしていません：数「milano_stories」が1以上（今は0）」
+- 例：`/?debug&city=milano&scene=date&target=milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。デートの条件を満たしていません：数「milano_stories」が1以上（今は0）」
 - 例：ミラノにないクイズを指したとき →「「gt_delhi_main_red_fort_battle」はミラノの「クイズ」にありません。」
 - 場面の確認の「対象」で灰色の対象は、括弧に理由が出ます（「（品物「…」が必要なため開けません）」「（ツアーの場面（scene=tour）から開けます）」）。
 

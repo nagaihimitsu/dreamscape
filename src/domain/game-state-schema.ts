@@ -1,10 +1,8 @@
 import { z } from "zod";
 import { occasionSchema } from "./occasion-state";
 import { balance } from "../content";
-import { responseProfileSchema } from "../content/schemas";
-import { storyFrameSchema } from "../story/runtime";
 import { DAY_END, TODAY_PLACES_MAX } from "./travel";
-import { activeSceneSchema, romanceTicketSchema } from "./scene-state";
+import { activeSceneSchema } from "./scene-state";
 import { stableContentId } from "./stable-id";
 import { albumSchema } from "./album-state";
 import { livedTimesSchema } from "./lived-times";
@@ -14,7 +12,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 43;
+export const GAME_STATE_VERSION = 44;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -27,49 +25,6 @@ export const nameSchema = z.string().trim().min(1).max(balance.maxNameLength);
 export const nameReadingSchema = z.string().max(balance.maxNameLength * MAX_KANA_PER_CHARACTER)
   .refine((text) => kanaReading(text) !== null, "名前の読みは、かなだけで書きます。")
   .transform((text) => kanaReading(text)!);
-const relationshipValuesSchema = z.object({
-  affection: z.number().int(), trust: z.number().int(), spark: z.number().int(),
-}).strict();
-const romanceRollTicketSchema = romanceTicketSchema;
-const resolvedChoiceSchema = z.object({
-  choiceIndex: z.number().int().nonnegative(),
-  /** Today's date effect (`# effect:`), or the option of a date written with tags (`# option:` and `# profile:`; stage 3a). */
-  effectId: z.string().min(1).optional(),
-  optionId: z.string().min(1).optional(),
-  before: relationshipValuesSchema,
-  result: z.enum(["positive", "negative"]),
-  chance: z.number().min(0).max(100),
-  deltas: relationshipValuesSchema,
-}).strict();
-const responseSnapshotSchema = z.object({
-  profiles: z.array(responseProfileSchema).min(1),
-  effectProfiles: z.record(stableContentId, stableContentId),
-}).strict().refine(({ profiles, effectProfiles }) => {
-  const ids = new Set(profiles.map((profile) => profile.id));
-  return ids.size === profiles.length && Object.values(effectProfiles).every((id) => ids.has(id));
-}, "保存された恋愛リアクション設定が不正です。");
-const activeDateSchema = z.object({
-  dateId: z.string(),
-  runId: z.string(),
-  replay: z.boolean(),
-  storyState: z.string().min(1),
-  storyHash: z.string(),
-  frame: storyFrameSchema,
-  /** The romance choices made (the random tickets used; the date's choiceCount at its end). */
-  choiceCount: z.number().int().nonnegative(),
-  /** Every choice passed to Ink, the in-scene choices of helper knots included (the saved Ink's turn; stage 3a). */
-  turnCount: z.number().int().nonnegative(),
-  step: z.number().int().positive(),
-  appliedEffectIds: uniqueStrings,
-  pendingOutcome: z.enum(["accepted", "deferred", "rejected"]).nullable(),
-  /** A confession date's `# withhold` choice was chosen (2026-11-20): the date ends without deciding the confession. */
-  confessionWithheld: z.literal(true).optional(),
-  // Confession conversations use fixed effects; other events use saved random tickets.
-  resolutionMode: z.enum(["fixed", "random_v1"]),
-  randomPlan: z.array(romanceRollTicketSchema),
-  resolvedChoices: z.array(resolvedChoiceSchema),
-  responseSnapshot: responseSnapshotSchema.nullable(),
-}).strict();
 const travelStateSchema = z.object({
   currentPlaceId: stableContentId,
   hotelPlaceId: stableContentId,
@@ -135,9 +90,8 @@ export const gameStateSchema = z.object({
   language: z.literal("en").optional(),
   affection: z.number().int(),
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-  playedDateIds: uniqueStrings,
-  // 前回までのあらすじ's subject (2026-11-19; save v33, docs/17 stage 2b): the normal date with a destination or the 話 (a titled
-  // scene the map starts, moments.ts storyScene) finished last (game.ts finishDate and scene.ts finishPlaceScene set it).
+  // 前回までのあらすじ's subject (2026-11-19; save v33, docs/17 stage 2b): the 話 (a titled scene the map starts, moments.ts
+  // storyScene) finished last (scene.ts finishPlaceScene sets it).
   // Absent: nothing finished yet to look back on.
   recapId: stableContentId.optional(),
   memories: uniqueStrings,
@@ -160,8 +114,6 @@ export const gameStateSchema = z.object({
   // The SNS (2026-11-26, an optional field; src/domain/sns.ts): the posts and comments that arrived, each with its night, and
   // the posts the player likes. Absent in a save written before it: nothing has arrived, nothing is liked.
   sns: snsStateSchema.optional(),
-  activeDate: activeDateSchema.nullable(),
-  unlockedEventIds: uniqueStrings,
   confessionStatus: z.enum(["none", "deferred", "rejected", "accepted"]),
   endingReached: z.boolean(),
   discoveredClueIds: uniqueStrings,
@@ -172,8 +124,6 @@ export const gameStateSchema = z.object({
   trust: z.number().int(),
   spark: z.number().int(),
   lastRejectedDateCount: z.number().int().nonnegative().nullable(),
-  recoveryAfterRejection: z.boolean(),
-  completedRecoveryCount: z.number().int().min(0).max(3),
   travelBudget: z.number().int().nonnegative().safe(),
   // The heroine's outfits (2026-11-20, optional fields of save v23; src/domain/outfits.ts): those bought at a shop of the
   // journey (shop/catalog.json outfit IDs, in the order bought), kept for the rest of the journey, and the one she wears
@@ -197,7 +147,7 @@ export const gameStateSchema = z.object({
   // The scene waiting at its observation (`-> observe ->`; docs/17 stage 3a, save v39) while a `# at: observe` scene met from it
   // runs (activeScene): it comes back, at its observation, when that one ends.
   observingScene: activeSceneSchema.nullable(),
-  // The moment record (stage 3b): the visit, finale or date running now, with its main group and position.
+  // The moment record (stage 3b): the visit or finale running now, with its main group and position.
   occasion: occasionSchema.nullable(),
   // The tour system's records (tour stage 2a, save v18; src/domain/tour.ts): the tour booked or running (its offer and the price
   // paid; running: the fingerprint of its steps and the step it is at: an event step, or from save v20 a leg whose moment runs), and
@@ -208,9 +158,8 @@ export const gameStateSchema = z.object({
   travel: travelStateSchema,
 }).strict();
 export type GameState = z.infer<typeof gameStateSchema>;
-export type ActiveDate = NonNullable<GameState["activeDate"]>;
 
-/** A scene is in progress: a map event, a date, a scene or a moment. */
+/** A scene is in progress: a map event, a scene or a moment. */
 export function hasActiveScene(state: GameState): boolean {
   return !!(state.travel.activeEvent || isSceneOpen(state));
 }
@@ -220,6 +169,6 @@ export function hasActiveScene(state: GameState): boolean {
  * starts something by itself (the automatic departure after a cleared city, the entries of 4.2)
  * does nothing while this holds.
  */
-export function isSceneOpen(state: Pick<GameState, "activeDate" | "activeScene" | "occasion">): boolean {
-  return !!(state.activeDate || state.activeScene || state.occasion);
+export function isSceneOpen(state: Pick<GameState, "activeScene" | "occasion">): boolean {
+  return !!(state.activeScene || state.occasion);
 }

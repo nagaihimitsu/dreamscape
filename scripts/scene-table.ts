@@ -1,7 +1,6 @@
 import { requiredLeaves, type Condition } from "../src/content/condition-schemas";
 import { fnvHash } from "../src/content/fingerprint";
-import { INSERTED_KINDS, type SceneAt, type SceneEntry, type SceneKind, type SceneMain, type SceneOption,
-  type SceneReasoningData } from "../src/content/scene-schemas";
+import { INSERTED_KINDS, type SceneAt, type SceneEntry, type SceneOption, type SceneReasoningData } from "../src/content/scene-schemas";
 import type { SceneQuestion } from "../src/content/schemas";
 import { choiceOption, moduleCalls, readHead, reachableKnots, withoutComments, type PlaceFile, type PlaceHead, type PlaceKnot } from "./place-files";
 import type { ContentWarning } from "./content-report";
@@ -9,9 +8,6 @@ import type { ContentWarning } from "./content-report";
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
 // place files with their option tables.
 // Pure: the caller passes the read place files and the parsed catalogs.
-
-/** Where the catalogs point at a main part: the address (a place file's knot) of each date. */
-export type MainAddresses = { address: string; main: SceneMain; cityId: string; title: string; kind: SceneKind }[];
 
 /** The fingerprint of a place-file scene: the file's declarations, the scene's knots and the scene's data (not its head). */
 export function placeFingerprint(compiled: string, knots: readonly string[], data: unknown): string {
@@ -24,13 +20,10 @@ export function placeFingerprint(compiled: string, knots: readonly string[], dat
 export type PlaceTableInput = {
   file: PlaceFile;
   compiled: string;
-  mains: MainAddresses;
   /** The city of each observation (`::: observation`; `# observe:`, `# at: observe`). */
   landmarkCity: (landmarkId: string) => string | undefined;
   /** The city of a transport place (`# at: place <place>`, `hotel <place>`, `ticket <place>`, `trip … from/to <place>`). */
   placeCity?: (placeId: string) => string | undefined;
-  /** The city of a date (`# at: date <date>`). */
-  dateCity?: (dateId: string) => string | undefined;
   /** Whether a city exists (`# at: epilogue|depart|arrive <city>`). */
   cityExists?: (cityId: string) => boolean;
   /** A tour's step (`# at: tour <tour> <step>`; tour stages 2b, 3): its tour's city and whether it is a leg or an event step. */
@@ -108,7 +101,6 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     const head = readHead(knot);
     if (!head) return;
     const label = `${file.storyId} (${knot.name})`;
-    const address = knot.name;
     const reached = reachableKnots(file, knot.name);
     const options: SceneOption[] = [];
     for (const item of reached) for (const choice of item.choices) {
@@ -118,55 +110,39 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
         throw new Error(`The option ID ${option.id} is written twice in the scene ${label} (with the knots it calls): one ID per choice (the save names it)`);
       options.push(option);
     }
-    const inserted = INSERTED_KINDS.includes(head.kind);
-    const main = input.mains.find((item) => item.address === address);
-    if (inserted) {
-      // A scene without # at: (docs/17 stage 2b) is started from the map (a map event of its ID) or by another scene's # then: <scene>
-      // (the build checks one of them starts it: scene-links.ts); it has no moment, so no priority either.
-      if (!head.at.length && head.priority !== undefined)
-        throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
-          `（# priority: needs # at:）。`);
-      if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1 or +1)`);
-      // A scene met from an observation goes back to it (docs/17 stage 3a): a then: would leave the observation behind.
-      if (head.at.some((moment) => "observe" in moment) && (head.then || options.some((option) => option.then)))
-        throw new Error(`A scene at # at: observe takes no # then: (${label}): it goes back to the observation it was met from (docs/17 stage 3a)`);
-      if (main) throw new Error(`The ${head.kind} ${label} is also the main part ${JSON.stringify(main.main)} of a catalog; a catalog points at a date knot`);
-    } else {
-      for (const key of ["at", "priority", "repeat"] as const) if (knot.head.some((tag) => tag.key === key))
-        throw new Error(`A main part's knot takes no # ${key}: (${label}): the catalog points at it, its order and repetition are the game's (A5)`);
-      if (!main) throw new Error(`No catalog points at the ${head.kind} ${label}: write its address ${address} in the catalog (a date's storyId)`);
-      if (main.kind !== head.kind) throw new Error(`The catalog points at ${label} as a ${main.kind}, its head says # scene: ${head.kind}`);
-      if ((head.whenTexts.length || head.untilTexts.length) && head.kind !== "date")
-        throw new Error(`Only a date's knot takes # when: and # until: as its map condition (${label}); ` +
-          "a # scene with # at: reads its # when: and # until: when its turn comes instead");
-    }
-    // An inserted scene's city: its moments' (bare hotel and a trip without places: the city of the file's other scenes, settled below).
-    const cities = inserted ? [...new Set(head.at.map((moment) => momentCity(input, moment, label)).filter((city): city is string => !!city))] : [main!.cityId];
+    // A scene without # at: (docs/17 stage 2b) is started from the map (a map event of its ID) or by another scene's # then: <scene>
+    // (the build checks one of them starts it: scene-links.ts); it has no moment, so no priority either.
+    if (!head.at.length && head.priority !== undefined)
+      throw new Error(`# priority: は # at: と一緒に書きます：${label} には # at: がありません（地図から行く場面と # then: で続く場面に順はありません）` +
+        `（# priority: needs # at:）。`);
+    if (head.at.length && head.priority === undefined) throw new Error(`The scene ${label} needs # priority: (-1 or +1)`);
+    // A scene met from an observation goes back to it (docs/17 stage 3a): a then: would leave the observation behind.
+    if (head.at.some((moment) => "observe" in moment) && (head.then || options.some((option) => option.then)))
+      throw new Error(`A scene at # at: observe takes no # then: (${label}): it goes back to the observation it was met from (docs/17 stage 3a)`);
+    // A scene's city: its moments' (bare hotel and a trip without places: the city of the file's other scenes, settled below).
+    const cities = [...new Set(head.at.map((moment) => momentCity(input, moment, label)).filter((city): city is string => !!city))];
     if (cities.length > 1) throw new Error(`The moments of ${label} are in different cities (${cities.join(", ")}); one scene belongs to one city`);
     const cityId: string | undefined = cities[0];
     // The helper knots, then the calls of modules.ink (a scene's -> quiz(n) -> and -> reasoning ->, stage 5).
     const knots = [...reached.map((item) => item.name), ...moduleCalls(file, reached)];
     const conds = [...new Set(reached.flatMap((item) => item.conds))];
-    // A scene's quiz and reasoning quiz (docs/17 stage 2): only a `# scene`.
+    // A scene's quiz and reasoning quiz (docs/17 stage 2).
     const extra = input.sceneQuiz?.(knot.name) ?? {};
-    if ((extra.quiz || extra.reasoning) && head.kind !== "scene")
-      throw new Error(`クイズの欄と推理クイズは、場面（# scene）に書きます：${label} は # scene: ${head.kind} です` +
-        `（a quiz block or a reasoning quiz in a ${head.kind}）。`);
-    const reasoning = head.kind === "scene" ? sceneReasoning(file, knot, reached, extra.reasoning, label) : undefined;
+    const reasoning = sceneReasoning(file, knot, reached, extra.reasoning, label);
     sceneObservation(file, reached, head, label, input.landmarkCity);
     if (head.observe !== undefined && cityId !== undefined && input.landmarkCity(head.observe) !== cityId)
       throw new Error(`# observe: ${head.observe} names an observation of another city (${label} is a scene of ${cityId})`);
     const data = { options, done: head.done, people: head.people, kind: head.kind, ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}),
       ...(head.observe ? { observe: head.observe } : {}), ...(head.confession ? { confession: head.confession } : {}) };
     result.push({ head, entry: {
-      id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), ...(cityId ? { cityId } : {}),
-      story: { storyId: file.storyId, knot: knot.name }, ...(main ? { main: main.main } : {}),
-      at: inserted ? head.at : [],
-      ...(inserted ? { priority: head.priority } : {}), order,
-      repeat: head.repeat ?? "once", people: head.people, ...(head.when && inserted ? { when: head.when } : {}),
+      id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : {}), ...(cityId ? { cityId } : {}),
+      story: { storyId: file.storyId, knot: knot.name },
+      at: head.at,
+      ...(head.priority !== undefined ? { priority: head.priority } : {}), order,
+      repeat: head.repeat ?? "once", people: head.people, ...(head.when ? { when: head.when } : {}),
       options, done: head.done, ...(head.then ? { then: head.then } : {}), ...(head.sources ? { sources: head.sources } : {}),
       ...(extra.quiz ? { quiz: extra.quiz } : {}), ...(reasoning ? { reasoning } : {}), ...(head.observe ? { observe: head.observe } : {}),
-      ...(head.confession ? { confession: head.confession } : {}), ...(head.hint && head.kind === "scene" ? { hint: head.hint } : {}),
+      ...(head.confession ? { confession: head.confession } : {}), ...(head.hint ? { hint: head.hint } : {}),
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data),
     } });
   });
@@ -224,7 +200,7 @@ export function scenePlacementWarnings(entries: readonly SceneEntry[], file: str
 
 /**
  * The city of a moment (null: it names none, a bare `hotel`, a trip without places, `scene <scene>`); throws for an
- * unknown observation, place, date or city (A2).
+ * unknown observation, place or city (A2).
  */
 function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): string | null {
   const known = (city: string | undefined, what: string) => {
@@ -234,7 +210,6 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
   if ("place" in moment) return known(input.placeCity?.(moment.place), "place");
   if ("ticket" in moment) return known(input.placeCity?.(moment.ticket), "place");
   if ("hotel" in moment) return moment.hotel === "any" ? null : known(input.placeCity?.(moment.hotel), "place");
-  if ("date" in moment) return known(input.dateCity?.(moment.date), "date");
   if ("trip" in moment) {
     const cities = [moment.from, moment.to].filter((place): place is string => !!place).map((place) => known(input.placeCity?.(place), "place"));
     if (new Set(cities).size > 1) throw new Error(`# at: trip from and to are places of different cities (${label})`);
@@ -556,9 +531,8 @@ export function thenLoopWarnings(scenes: readonly SceneEntry[], context: ThenLoo
   });
 }
 
-/** What the warnings of the stage-4 moments read of the journey: the dates and map scenes at a place. */
+/** What the warnings of the stage-4 moments read of the journey: the map scenes at a place. */
 export type MomentPlaces = {
-  datesAt: (placeId: string) => readonly string[];
   /** The map scenes at the place: a place's scene runs at their moments, as a scene `# at: scene <it>` does. */
   scenesAt: (placeId: string) => readonly string[];
   /** Whether a scene is a map scene played once (no `# repeat: always`; docs/17 stage 3c-1): once done, it never comes again. */
@@ -576,10 +550,9 @@ export type MomentWarning = { kind: "same-priority" | "repeat-without-until" | "
  */
 export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlaces): MomentWarning[] {
   const shown = (priority: SceneEntry["priority"]) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
-  /** The moments an `at` names here (`place` names the dates and the map scenes there). */
+  /** The moments an `at` names here (`place` names the map scenes there, the dates among them). */
   const keysOf = (scene: SceneEntry, moment: SceneAt): { key: string; from?: string; to?: string }[] => {
-    if ("place" in moment)
-      return [...places.datesAt(moment.place).map((id) => ({ key: `date ${id}` })), ...places.scenesAt(moment.place).map((id) => ({ key: momentText({ scene: id }) }))];
+    if ("place" in moment) return places.scenesAt(moment.place).map((id) => ({ key: momentText({ scene: id }) }));
     if ("hotel" in moment) return [{ key: `hotel ${scene.cityId}` }];
     if ("trip" in moment) return [{ key: `trip ${moment.trip} in ${scene.cityId}`, from: moment.from, to: moment.to }];
     return [{ key: momentText(moment) }];
@@ -613,7 +586,7 @@ export function momentWarnings(scenes: readonly SceneEntry[], places: MomentPlac
   const once = (scene: SceneEntry, moment: SceneAt) => "arrive" in moment || "depart" in moment || "tour" in moment ||
     ("scene" in moment && !!places.clearScene?.(moment.scene)) ||
     ((("scene" in moment && !!places.onceScene?.(moment.scene)) ||
-      ("place" in moment && !places.datesAt(moment.place).length && onceScenesAt(moment.place))) &&
+      ("place" in moment && onceScenesAt(moment.place))) &&
       afterMain(scene));
   const later = inserted.flatMap((scene): MomentWarning[] => {
     const option = scene.options.find((item) => item.later);

@@ -23,10 +23,10 @@ import { isObservationOnlyClue } from "../src/content/tourism-schemas";
 // warnings as counts (details with --verbose) and one line per journey.
 
 export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | "unused-public-file" | "id-prefix" | "unused-transport-mode" | "tourism-photo" | "portrait"
-  | "transit-walk-missing" | "transit-route-unsourced" | "never-offered" | "date-condition-trip"
+  | "transit-walk-missing" | "transit-route-unsourced" | "never-offered" | "map-condition-trip"
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
   | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
-  | "scene-tag" | "recovery-date" | "clear-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
+  | "scene-tag" | "clear-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
   | "ambience" | "voice-changed" | "glossary" | "opening-movie"
   | "english" | "scene-placement";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
@@ -37,7 +37,6 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "tour-note": "tour note(s) (schedule windows, offer places, sources, then: on a tour day)",
   "scene-tag": "scene tag note(s) (place files and choice tags)",
   "scene-placement": "scene(s) written in another city's folder or in the journey's scenario (docs/16_SCENARIO_FORMAT.md)",
-  "recovery-date": "relationship repair date(s) whose repeats cannot rebuild the relationship (not repeatable, or rewardOnlyOnce)",
   "clear-unreachable": "city(ies) whose clear may never come in some plays (money spent, an item given, a scene or date under not; no other way)",
   "then-loop": "then: loop(s) left only when a condition turns false",
   "unknown-file": "unknown file(s) in journey folders",
@@ -48,8 +47,8 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "portrait": "portrait(s) served lossless, to make light (npm run images:optimize)",
   "transit-walk-missing": "city(ies) with a transit ledger and direction(s) without a walking route",
   "transit-route-unsourced": "city transport mode(s) with route(s) lacking a game-model estimate or a documented fact",
-  "never-offered": "encounter(s) or date(s) whose condition can never be met where it is checked",
-  "date-condition-trip": "date condition(s) reading the time, rides or money, which the trip to the date changes",
+  "never-offered": "scene(s) whose condition can never be met where it is checked",
+  "map-condition-trip": "map condition(s) of scenes reading the time, rides or money, which the trip to the scene changes",
   "later-never-again": "encounter(s) whose 「また今度」 leads to no later moment",
   "same-priority": "group(s) of encounters sharing a priority at one moment (run in file-name order)",
   "repeat-without-until": "repeated encounter(s) without # until:",
@@ -175,7 +174,6 @@ const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["presentation/music.json", "tracks", "id"],
   ["presentation/ambience.json", "tracks", "id"],
   ["presentation/sounds.json", "sounds", "id"],
-  ["romance/date_catalog.json", "dates", "id"],
   ["romance/date_destinations.json", "destinations", "place"],
   ["romance/effect_catalog.json", "effects", "id"],
   ["tourism/catalog.json", "assets", "id"],

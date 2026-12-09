@@ -43,7 +43,6 @@ function activeSceneOnScreen(game: GameState | null) {
  * `packing`: the departure's packing shows in place of the screen.
  */
 export function sceneOnScreen(game: GameState | null, packing: boolean) {
-  const active = game?.activeDate;
   const encounter = activeSceneOnScreen(game);
   // A scene's observation (`-> observe ->`; docs/17 stage 3a): its landmark, while it is open.
   const sceneObserved = game?.activeScene ? openObservationLandmark(game) : undefined;
@@ -55,18 +54,14 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // The registered photo behind the story scene on screen (in the order of the screens GameApp shows), whose credits
   // ≡メニュー's 「画面の出典」 opens: a scene shows no 出典 of its own (user decision 2026-11-11).
   const photoOf = (id: string | undefined) => (id ? tourismAssets.find((asset) => asset.id === id) : undefined);
-  const backdropPhoto = (backgroundId: string) => photoOf(presentation.backgrounds[backgroundId]?.imageAssetId);
   // The sources of the quiz explanation on screen, listed there too (2026-11-20: the explanation shows none of its own).
   const explanationSources = sceneQuestion?.sources;
   // (A scene's observation shows its photo's credits itself.)
-  const scenePhoto = !game ? undefined
-    : encounter ? (sceneObserved ? undefined : encounter.image ?? encounter.backdrop?.asset)
-    : active ? backdropPhoto(active.frame.background) : undefined;
+  const scenePhoto = !game || !encounter ? undefined : sceneObserved ? undefined : encounter.image ?? encounter.backdrop?.asset;
   // The background the story scene on screen draws its picture from (in the order of the screens): the header's
   // place plate names where it is, if it says (hudPlaceName). None where a landmark's photo shows: the party is there.
-  const sceneBackgroundId = !game || packing ? undefined
-    : encounter ? (encounter.image || sceneObserved ? undefined : encounter.active.frame.background)
-    : active?.frame.background;
+  const sceneBackgroundId = !game || packing || !encounter || encounter.image || sceneObserved ? undefined
+    : encounter.active.frame.background;
   // A reasoning quiz's case file in the clue book.
   const caseClueIds = sceneReasoning?.rule.caseClueIds;
   // ≡メニュー's 「画面の出典」 (2026-11-20 user decision): the sources of what the screen's clue book shows, where it opens (an

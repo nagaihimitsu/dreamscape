@@ -1,11 +1,10 @@
 import { useEffect } from "react";
-import { dates, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
+import { getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
 import { getPlacePhoto } from "../content/place-photo";
 import { characterPicture } from "../components/character-catalog";
-import { activeDateStoryId } from "../domain/date-rules";
 import { activeSceneEntry, cityOfScene, sceneLandmarkId } from "../domain/scene";
 import { createGame, type GameState } from "../domain/game";
 import { openOccasion } from "../domain/occasion";
@@ -76,10 +75,7 @@ function sceneStoryOf(state: GameState): SceneStory | null {
         look: { sceneId: definition.id, cityId: cityOfScene(definition, state), enemyFigure: person?.characterId ?? "enemy",
           ...landmarkPhoto(sceneLandmarkId(definition)) } };
     }
-    const date = state.activeDate;
-    const definition = date && dates.find((item) => item.id === date.dateId);
-    return date && definition ? { storyId: activeDateStoryId(definition, date), storyState: date.storyState, frame: date.frame,
-      look: { sceneId: date.dateId, cityId: state.currentCityId } } : null;
+    return null;
   } catch {
     return null;
   }

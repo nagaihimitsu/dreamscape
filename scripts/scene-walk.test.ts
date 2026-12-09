@@ -16,7 +16,7 @@ const top = "INCLUDE modules.ink\n-> DONE\n";
 function scenesOf(source: string): { compiled: string; scenes: SceneEntry[] } {
   const file = readPlaceFile("places/smp_x_tower", source);
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-  const scenes = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
+  const scenes = placeScenes({ file, compiled, landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
   return { compiled, scenes };
 }
 const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}) => {
@@ -126,7 +126,7 @@ describe("the then: loop (A12)", () => {
   it("stops a scene that moves on by its head to the place it runs at (a then: move opens the place's moment), repeated always without a condition", () => {
     const file = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_loop ===\n# scene\n# at: place x_tower\n# priority: -1\n# repeat: always\n# then: move x_tower\nx\n-> END\n`);
     const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-    const scenes = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
+    const scenes = placeScenes({ file, compiled, landmarkCity: () => "x", placeCity: () => "x" }).map((item) => item.entry);
     expect(thenLoopErrors(scenes)[0]).toContain("An endless then: loop");
     expect(thenLoopErrors([{ ...scenes[0], when: { flag: "f" } }])).toEqual([]);
     // With a condition the loop is left only when it turns false: a warning, not a stop (3.3).
@@ -139,14 +139,16 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
   const scenesAt = (at: string, priority = "-1", input: Partial<Parameters<typeof placeScenes>[0]> = {}) => {
     const file = readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_moment ===\n# scene\n# at: ${at}\n# priority: ${priority}\nx\n-> END\n`);
     const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-    return placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", placeCity: (place) => (place.startsWith("x_") ? "x" : undefined),
-      dateCity: (date) => (date === "smp_x_date" ? "x" : undefined), cityExists: (city) => city === "x", ...input }).map((item) => item.entry);
+    return placeScenes({ file, compiled, landmarkCity: () => "x", placeCity: (place) => (place.startsWith("x_") ? "x" : undefined),
+      cityExists: (city) => city === "x", ...input }).map((item) => item.entry);
   };
-  it("gives each scene its moments' city, and stops at a date, a place or a city it does not know (A2)", () => {
-    expect(scenesAt("date smp_x_date", "after date")[0]).toMatchObject({ cityId: "x", at: [{ date: "smp_x_date" }], priority: "after date" });
+  it("gives each scene its moments' city, and stops at a place or a city it does not know (A2)", () => {
+    expect(scenesAt("place x_square", "+1")[0]).toMatchObject({ cityId: "x", at: [{ place: "x_square" }], priority: 1 });
     expect(scenesAt("hotel x_hotel")[0].cityId).toBe("x");
     expect(scenesAt("trip walk from x_hotel to x_tower")[0].at).toEqual([{ trip: "walk", from: "x_hotel", to: "x_tower" }]);
-    expect(() => scenesAt("date smp_y_date")).toThrow("Unknown date in # at: date smp_y_date");
+    // docs/17 stage 4b: a date is a scene the map starts; the scenes around it are at that scene, after it by a positive number.
+    expect(() => scenesAt("date smp_x_date")).toThrow("# at: date は使えません");
+    expect(() => scenesAt("scene smp_x_date", "after date")).toThrow("# priority: after date は使えません");
     expect(() => scenesAt("ticket y_gate")).toThrow("Unknown place in # at: ticket y_gate");
     expect(() => scenesAt("depart y")).toThrow("Unknown city in # at: depart y");
     // A bare hotel or a trip without places names no city: the city of the folder that holds the file; outside a city folder, it stops.
@@ -171,16 +173,17 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
   });
 
   it("warns at every moment: the same priority in two files, a repetition without until, 「また今度」 that never comes back (2.5, 2.6)", () => {
-    // The square has a date and a map scene played once (the finale's; docs/17 stage 3c-1).
-    const places = { datesAt: (place: string) => (place === "x_square" ? ["smp_x_date"] : []),
-      scenesAt: (place: string) => (place === "x_square" ? ["smp_x_final"] : []), onceScene: (scene: string) => scene === "smp_x_final",
+    // The square has a map scene played once (the finale's; docs/17 stage 3c-1) and a date (a map scene too: stage 4b).
+    const places = {
+      scenesAt: (place: string) => (place === "x_square" ? ["smp_x_final", "smp_x_date"] : []), onceScene: (scene: string) => scene === "smp_x_final",
       clearScene: (scene: string) => scene === "smp_x_end" };
     const at = (moment: string, priority = "-1", file = "places/smp_x_tower") => ({ ...scenesAt(moment, priority, { folderCityId: "x" })[0], story: { storyId: file, knot: "smp_x_moment" } });
     const kinds = (scenes: ReturnType<typeof at>[]) => momentWarnings(scenes, places).map((warning) => warning.kind);
-    // The hotel's -1 in two files; the date's -1 by date and by its place; a trip's from two places never meet.
+    // The hotel's -1 in two files; the date's -1 by its scene and by its place; a trip's from two places never meet.
     const hotel = momentWarnings([{ ...at("hotel x_hotel"), id: "a" }, { ...at("hotel x_hotel", "-1", "places/smp_x_end"), id: "b" }], places);
     expect(hotel).toEqual([{ kind: "same-priority", message: expect.stringMatching(/^Scenes share a priority: a, b have priority -1 at hotel x; .*places\/smp_x_tower, places\/smp_x_end/u) }]);
-    expect(kinds([{ ...at("date smp_x_date"), id: "a" }, { ...at("place x_square", "-1", "places/smp_x_end"), id: "b" }])).toEqual(["same-priority"]);
+    expect(momentWarnings([{ ...at("scene smp_x_date"), id: "a" }, { ...at("place x_square", "-1", "places/smp_x_end"), id: "b" }], places)).toEqual([
+      { kind: "same-priority", message: expect.stringMatching(/^Scenes share a priority: a, b have priority -1 at scene smp_x_date; /u) }]);
     // A map scene's place and the scene (# at: scene; docs/17 stage 3c-1) are one moment.
     expect(momentWarnings([{ ...at("scene smp_x_final"), id: "a" }, { ...at("place x_square", "-1", "places/smp_x_end"), id: "b" }], places)).toEqual([
       { kind: "same-priority", message: expect.stringMatching(/^Scenes share a priority: a, b have priority -1 at scene smp_x_final; /u) }]);

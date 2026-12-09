@@ -1,9 +1,7 @@
 import { cityContents, scenes, storyState } from "../content";
 import { getJourneyForCity } from "../content/journeys";
-import { INSERTED_KINDS } from "../content/scene-schemas";
 import type { GameState } from "./game-state-schema";
 import type { MetTime } from "./met-times";
-import { sceneCompleted } from "./scene-completed";
 
 // The people met on the journey (2026-11-11 user decision; widened 2026-11-13), from the records the game keeps, never a
 // relationship value; 旅の記録's 「出会った人」 (src/features/journey/met-people.ts) lists them. And the record of when and
@@ -21,7 +19,7 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  * The people met so far, in the order 旅の記録 meets them (not yet grouped by city):
  * - the people of progression/story.json named in the `# person:` of a scene the player has completed (sceneCompleted):
  *   a city's arrival once past it, a bare `# scene` seen (the `met` rule of conditions.ts; a quiz's partner is its scene's
- *   `# person:`; a landmark's guide is in its scene), a date played.
+ *   `# person:`; a landmark's guide is in its scene; a date is a scene too).
  * In a city's order: the arrival's people, then those of the talks and encounters in the order seen and the other scenes'. One
  * entry a person (the same name in the same city is the same person). Each has the writer's few words: the person's
  * description, else their role (the names set not yet filled in).
@@ -47,9 +45,7 @@ export function metPeople(game: Readonly<GameState>): MetEntry[] {
       for (const person of scene.people.flatMap((id) => storyState.people.filter((item) => item.id === id)))
         add({ id: person.id, cityId: person.cityId, nameJa: person.nameJa, ...words(person.descriptionJa, person.titleJa), ...portrait(person.characterId) });
   };
-  addPeopleOf(game.seenSceneIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId && INSERTED_KINDS.includes(scene.kind))));
-  const other = scenes.filter((scene) => !INSERTED_KINDS.includes(scene.kind) && sceneCompleted(scene, game));
-  addPeopleOf(other);
+  addPeopleOf(game.seenSceneIds.flatMap((sceneId) => scenes.filter((scene) => scene.id === sceneId)));
   // Debug's (GameState.debugMetIds), last, in the order Debug recorded them.
   if (game.debugMetIds?.length) {
     const meetable = meetableEntries(cityIds);

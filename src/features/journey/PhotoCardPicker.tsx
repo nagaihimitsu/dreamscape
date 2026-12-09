@@ -35,7 +35,7 @@ function centreItem(scroller: HTMLElement, item: HTMLElement, behavior: ScrollBe
 /** Whether one of the place's events has been played (a card names it; the maps' 「行った場所」 reads more: visited-places.ts). */
 function placeVisited(game: GameState, placeId: string): boolean {
   return getCityContent(game.currentCityId).travel.events.some((event) => event.placeId === placeId &&
-    (game.playedDateIds.includes(event.id) || game.seenSceneIds.includes(event.id)));
+    game.seenSceneIds.includes(event.id));
 }
 
 /**

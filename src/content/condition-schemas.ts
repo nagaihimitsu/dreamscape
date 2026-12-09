@@ -38,7 +38,6 @@ export type LeafValues = {
    * stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it shows from its start; 2026-11-15).
    */
   sceneStarted: string;
-  datePlayed: string;
   /** `obtained`: the item was ever obtained; the other statuses: its current status. */
   item: { id: string; is: (typeof ITEM_STATUSES)[number] };
   /** `day` 9:00–17:59; `night` from 18:00 until the party sleeps (a rest at 21:00 or a late return counts as night). */
@@ -62,8 +61,8 @@ export type LeafValues = {
   /** The confession was accepted (the two are a couple). Stage 2a. */
   couple: true;
   /**
-   * No rejection waits: the last confession's answer was not a rejection, or a new ordinary date or a recovery was
-   * completed since it (true when she never said no). Read from the progress only, no relationship value
+   * No rejection waits: the last confession's answer was not a rejection, or a date was counted since it (`# on_done: count
+   * dates`; true when she never said no). Read from the progress only, no relationship value
    * (2026-11-15: a writer writes it on a confession that waits after a rejection; the game no longer makes every one wait).
    */
   dateSinceRejection: true;
@@ -72,22 +71,10 @@ export type LeafValues = {
   /** The last confession was deferred and she has not answered yet (返事待ち; docs/17 stage 4a: e.g. her answer's scene). */
   deferred: true;
   /**
-   * The completed dates the romance stages and the confession count (ordinary dates and up to three recoveries, and the scenes
-   * counted with `# on_done: count dates` (docs/17 stage 4a); the whole journey). Read from the progress only (2026-11-15: e.g. a relationship repair that waits for a first date).
-   */
-  datesCompleted: { atLeast?: number; atMost?: number };
-  /**
    * A confession would be accepted now (romance/progression.json's confession thresholds): it reads the hidden
    * relationship values and the completed dates, never shown to the player (2026-11-15: e.g. a relationship repair).
    */
   confessionReady: true;
-  /**
-   * An ordinary date (kind normal) of the current city can be started now: open by its conditions, not played
-   * (the trip and the opening hours are not counted; false while another scene is running). A normal date's own
-   * conditions cannot read it (content:build stops: it would read itself). 2026-11-15: e.g. a relationship repair shown
-   * only when no ordinary date is left.
-   */
-  normalDateAvailable: true;
   /** A story flag (progression/story.json) was set by a scene's `# set:`; flags never clear. Stage 3a. */
   flag: string;
   /** A scene with the person in its `# person:` was seen (any ending, 「また今度」 included; decision 42). Stage 3a. */
@@ -130,7 +117,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   sceneDone: id,
   sceneSeen: id,
   sceneStarted: id,
-  datePlayed: id,
   item: z.object({ id, is: z.enum(ITEM_STATUSES) }).strict(),
   time: z.enum(["day", "night"]),
   cityDay: range,
@@ -147,9 +133,7 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   dateSinceRejection: z.literal(true),
   rejected: z.literal(true),
   deferred: z.literal(true),
-  datesCompleted: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
   confessionReady: z.literal(true),
-  normalDateAvailable: z.literal(true),
   flag: id,
   met: id,
   condition: id,
@@ -168,6 +152,9 @@ const LATER_PARTS: Record<string, number> = {};
 const GONE_PARTS: Record<string, string> = {
   episodeCompleted: "write sceneDone with the scene the map event starts (its ID is the scene's ID; docs/17 stage 3c-1)",
   episodesCompleted: "write count { name, atLeast }, and # on_done: count <name> in the head of each scene it counts (docs/17 stage 3c-1)",
+  datePlayed: "write sceneDone with the date's scene (a date is a scene; docs/17 stage 4b)",
+  datesCompleted: "write count { name: dates, atLeast } (the scenes with # on_done: count dates; docs/17 stage 4b)",
+  normalDateAvailable: "write the scenes' own conditions (a date is a scene; docs/17 stage 4b)",
 };
 
 type Issue = { message: string; path: (string | number)[] };
@@ -272,7 +259,7 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "city" | "scene" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+  kind: "city" | "scene" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
     "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
@@ -284,7 +271,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
   if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
   if ("sceneStarted" in leaf) return { kind: "scene", id: leaf.sceneStarted };
-  if ("datePlayed" in leaf) return { kind: "date", id: leaf.datePlayed };
   if ("item" in leaf) return { kind: "item", id: leaf.item.id };
   if ("rides" in leaf) return { kind: "mode", id: leaf.rides.mode };
   if ("rented" in leaf) return { kind: "mode", id: leaf.rented };

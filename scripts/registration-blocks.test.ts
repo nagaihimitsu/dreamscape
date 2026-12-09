@@ -13,7 +13,7 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
       .toEqual(["enemy_name", "required_episodes", "image_asset", "clues", "min_romance_stage"]);
   });
 
-  it("reads a block into its entry, with the city of its folder, and notes the knot right below it", () => {
+  it("reads a block into its entry, with the city of its folder", () => {
     const text = [
       "::: observation cairo_citadel",
       "name: シタデル",
@@ -31,8 +31,8 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
     const { source, registrations } = story(text);
     // The blocks leave blank lines: Ink's line numbers stay the file's.
     expect(source.split("\n").slice(0, 8).every((line) => line === "")).toBe(true);
-    expect(registrations.map((block) => block.below)).toEqual([{ knot: "eg_cairo_citadel_battle" }, { knot: "eg_cairo_citadel_battle" }]);
-    // An observation names no scene (docs/17 stage 3c-2): the knot below it is only noted.
+    expect(registrations.map((block) => [block.kind, block.id])).toEqual([["observation", "cairo_citadel"], ["clue", "eg_a"]]);
+    // An observation names no scene (docs/17 stage 3c-2).
     expect(entryOf(text)).toEqual({ cityId: "cairo", nameJa: "シタデル", clueIds: ["eg_a", "eg_b"] });
     expect(entryOf(text, 1)).toEqual({ landmarkId: "cairo_citadel" });
   });
@@ -49,20 +49,9 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
         .toThrow(`知らない名前「${field.split(":")[0]}」`);
   });
 
-  it("reads numbers, conditions and text lists, and takes no scene from a knot of another kind", () => {
-    const text = [
-      "::: date eg_cairo_date_x",
-      "title: 川の上",
-      "min_affection: 2",
-      "when: done eg_cairo_main_a",
-      "when: not flag eg_x",
-      "until: city cairo",
-      ":::",
-      "=== eg_cairo_date_x ===",
-      "# scene",
-    ].join("\n");
-    expect(entryOf(text)).toEqual({ chapterId: "cairo", titleJa: "川の上", minAffection: 2,
-      when: { all: [{ sceneDone: "eg_cairo_main_a" }, { not: { flag: "eg_x" } }] }, until: { cityCompleted: "cairo" } });
+  it("reads numbers, ID lists and text lists", () => {
+    // Stage 4b: the date block (the one with conditions and a scene from the knot below) is gone.
+    expect(entryOf("::: outfit eg_hat\ncostume: hat\nprice: 300\nterms: eg_a eg_b\n:::\n")).toEqual({ costume: "hat", price: 300, termIds: ["eg_a", "eg_b"] });
     expect(entryOf("::: item eg_x\nlines: 一行目\nlines: 二行目\n:::\n")).toEqual({ cityId: "cairo", linesJa: ["一行目", "二行目"] });
     expect(entryOf("::: term eg_t\nmentions:\n:::\n")).toEqual({ mentionsJa: [] });
   });
@@ -72,7 +61,9 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
     // The episode block is gone (docs/17 stage 3c-1): its title is the scene's # title:, its map condition the scene's # when:.
     expect(() => story("::: episode eg_x\ntitle: 話\n:::\n")).toThrow("話の欄（::: episode）はなくなりました（docs/17 段階3c-1）");
     expect(() => entryOf("::: observation x\nphoto: a\n:::\n")).toThrow("知らない名前「photo」");
-    expect(() => entryOf("::: date x\nmin_affection: two\n:::\n")).toThrow("「min_affection:」は数です");
+    // The date block is gone (docs/17 stage 4b): a date is a scene.
+    expect(() => story("::: date eg_d\ntitle: 川\n:::\n")).toThrow("デートの欄（::: date）はなくなりました（docs/17 段階4b）");
+    expect(() => entryOf("::: outfit x\nprice: two\n:::\n")).toThrow("「price:」は数です");
     expect(() => entryOf("::: observation x\nname: a\nname: b\n:::\n")).toThrow("「name:」が2つあります");
     expect(() => story("::: observation x\nname: a\n")).toThrow("「:::」で閉じていません");
   });
@@ -85,15 +76,19 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
   });
 
   it("writes an entry as a block that reads back into it, the rest for the data file", () => {
-    const kind = registrationKind("date")!;
-    const entry = { id: "eg_d", kind: "normal", chapterId: "cairo", titleJa: "川", storyId: "eg_d", minAffection: 0,
-      when: { all: [{ sceneDone: "eg_e" }, { not: { couple: true } }] }, validationContexts: [{ romanceStage: 1, confessionReady: false }] };
-    const { lines, rest } = registrationBlock(kind, "eg_d", entry, { cityId: "cairo", scene: "eg_d" });
-    expect(lines).toEqual(["::: date eg_d", "kind: normal", "title: 川", "min_affection: 0", "when: done eg_e", "when: not couple", ":::"]);
-    expect(rest).toEqual({ id: "eg_d", validationContexts: entry.validationContexts });
-    const read = entryOf([...lines, "=== eg_d ===", "# scene: date"].join("\n"));
-    const { validationContexts: _contexts, id: _id, ...own } = entry;
-    expect(read).toEqual({ ...own, storyId: "eg_d" });
+    // An item (stage 4b: the date block that was the example is gone): the city of its folder is told, a value a line cannot hold
+    // (a description of two lines) and a key the block does not have stay in the data file.
+    const kind = registrationKind("item")!;
+    const entry = { id: "eg_key", cityId: "cairo", nameJa: "鍵", descriptionJa: "二行の\n説明", linesJa: ["古い鍵だ", "まだ回る"], carry: "journey", extra: 1 };
+    const { lines, rest } = registrationBlock(kind, "eg_key", entry, { cityId: "cairo" });
+    expect(lines).toEqual(["::: item eg_key", "name: 鍵", "lines: 古い鍵だ", "lines: まだ回る", "carry: journey", ":::"]);
+    expect(rest).toEqual({ id: "eg_key", descriptionJa: "二行の\n説明", extra: 1 });
+    const { id: _id, descriptionJa: _description, extra: _extra, ...own } = entry;
+    expect(entryOf([...lines, "=== eg_key_scene ===", "# scene"].join("\n"))).toEqual(own);
+    // Numbers and IDs; nothing left for the data file.
+    const outfit = registrationBlock(registrationKind("outfit")!, "eg_hat", { id: "eg_hat", costume: "hat", price: 300, termIds: ["eg_a", "eg_b"] });
+    expect(outfit).toEqual({ lines: ["::: outfit eg_hat", "costume: hat", "price: 300", "terms: eg_a eg_b", ":::"], rest: {} });
+    expect(entryOf([...outfit.lines, "=== eg_hat_scene ===", "# scene"].join("\n"))).toEqual({ costume: "hat", price: 300, termIds: ["eg_a", "eg_b"] });
   });
 
   it("writes a condition as text only when the text reads back into it", () => {

@@ -1,4 +1,4 @@
-import type { SceneKind, StoryStateCatalog } from "../content/scene-schemas";
+import type { StoryStateCatalog } from "../content/scene-schemas";
 import { speakingPerson } from "../domain/scene-person";
 import type { Speaker, StoryFrame } from "../story/frame-reader";
 
@@ -40,8 +40,6 @@ export type StageExit = "heroine" | StagePerson;
 
 /** What a scene's stage has apart from its lines. */
 export type StageScene = {
-  /** The heroine stands from the scene's start (a date, a guide); else from her first line or cue (a scene). */
-  heroineFromStart?: boolean;
   /** The figure of `# speaker: enemy`: the scene's `# person:` (scenePerson). Without one, the enemy speaks off stage. */
   enemyFigure?: string;
   /** Without an enemyFigure: who stands for the enemy at their cued lines only (an encounter's stranger: the generic figure). */
@@ -74,17 +72,11 @@ export type OppositePlace = (typeof OPPOSITE_PLACES)[number];
 export type StageFocus = { heroine?: PortraitFocus } & { [place in OppositePlace]?: PortraitFocus };
 
 /**
- * A scene's stage by its kind (the screens' and content:build's one rule; 2026-11-13): the heroine from the start but in
- * a scene a bare `# scene` writes; opposite her, `enemyFigure` for `# speaker: enemy` (the scene's `# person:` with a figure), in such a scene without one the generic stranger at the enemy's cued
- * lines. A date puts no one there for `enemy` (its `# speaker: enemy` sends a person off).
+ * A scene's stage (2026-11-13): the heroine from her first line or cue; opposite her, `enemyFigure` for `# speaker: enemy`
+ * (the scene's `# person:` with a figure), in a scene without one the generic stranger at the enemy's cued lines.
  */
-export function sceneStageOf(kind: SceneKind, enemyFigure?: string): StageScene {
-  switch (kind) {
-    case "scene":
-      return enemyFigure ? { enemyFigure } : { enemyStandIn: "enemy" };
-    case "date":
-      return { heroineFromStart: true };
-  }
+export function sceneStageOf(enemyFigure?: string): StageScene {
+  return enemyFigure ? { enemyFigure } : { enemyStandIn: "enemy" };
 }
 
 /** Who a `# together:` names opposite her: the enemy, or a person's figure (none for a person without one, who never stands there). */
@@ -146,7 +138,7 @@ export function stageLine(
 export function stageAfter(previous: Stage | undefined, line: StageLine, scene: StageScene): Stage {
   if (line.together?.length || previous?.together) return togetherAfter(previous, line, scene);
   const said = !line.read;
-  const heroine = (!previous && !!scene.heroineFromStart) || !!previous?.heroine || (said && line.speaker === "heroine") || !!line.heroineCue;
+  const heroine = !!previous?.heroine || (said && line.speaker === "heroine") || !!line.heroineCue;
   let opposite = previous?.opposite?.standIn ? undefined : previous?.opposite;
   if (said && line.speaker === "person" && line.personFigure) opposite = { figure: line.personFigure };
   else if ((said && line.speaker === "enemy") || line.enemyCue)
@@ -179,7 +171,7 @@ const names = (who: StagePerson, figure: StageFigure, scene: StageScene): boolea
  */
 function togetherAfter(previous: Stage | undefined, line: StageLine, scene: StageScene): Stage {
   const said = !line.read;
-  const heroine = (!previous && !!scene.heroineFromStart) || !!previous?.heroine || (said && line.speaker === "heroine") || !!line.heroineCue;
+  const heroine = !!previous?.heroine || (said && line.speaker === "heroine") || !!line.heroineCue;
   let standing = standingOpposite(previous).filter((figure) => !figure.standIn);
   let places: TogetherPlaces = previous?.together?.places ?? 2;
   let recent = previous?.together?.recent ?? [];

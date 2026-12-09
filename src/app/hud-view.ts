@@ -5,13 +5,12 @@ type Frame = Pick<StoryFrame, "choices" | "quiet">;
 /** The parts of the game state that say which screen is on show and whether it waits for the player's choice. */
 export interface HudState {
   activeScene: { frame: Frame; call?: string } | null;
-  activeDate: { frame: Frame } | null;
 }
 
 /**
  * What the header shows (user decision 2026-11-11, after playing on an iPhone).
  * - "talk": a story scene that the header lies over (an encounter, an arrival, a tour
- *   leg's narration, a landmark's scene, a date) while nothing waits for the player's
+ *   leg's narration, a landmark's scene) while nothing waits for the player's
  *   choice. The header shows the place and time and the same row of keys as free time (2026-11-29 user decision: the
  *   held items and 「服」 too), not the budget; the place and time fade away after a while (2026-11-25 user decision;
  *   journey-hud.css).
@@ -34,9 +33,8 @@ export function hudView(state: HudState | null): HudView {
  * The frame whose line the story scene on screen shows, in sceneWaits' order (the observation and a scene's quiz
  * show none): its `# quiet:` here.
  */
-function lineOnScreen({ activeScene: encounter, activeDate: date }: HudState): Frame | null {
-  if (encounter) return encounter.call ? null : encounter.frame;
-  return date?.frame ?? null;
+function lineOnScreen({ activeScene: encounter }: HudState): Frame | null {
+  return encounter && !encounter.call ? encounter.frame : null;
 }
 
 /** A frame that waits for one of its choices (a scene's call to its quiz or reasoning is no choice). */
@@ -44,12 +42,12 @@ const choosing = (frame: Frame | null) => !!frame?.choices.length && !frameCall(
 
 /**
  * Whether the story scene on screen waits for the player's choice, or null when no story scene is
- * on screen. Follows GameApp's order of screens: a scene, a date.
+ * on screen.
  */
-function sceneWaits({ activeScene: encounter, activeDate: date }: HudState): boolean | null {
+function sceneWaits({ activeScene: encounter }: HudState): boolean | null {
   // A scene's quiz question and reasoning quiz wait like a choice (docs/17 stage 2); its answer's explanation does not. Its
   // observation (`-> observe ->`; stage 3a) is no scene.
   if (encounter?.call === "observe") return null;
-  if (encounter) return encounter.call === "question" || encounter.call === "reasoning" || (!encounter.call && choosing(encounter.frame));
-  return date ? choosing(date.frame) : null;
+  if (!encounter) return null;
+  return encounter.call === "question" || encounter.call === "reasoning" || (!encounter.call && choosing(encounter.frame));
 }

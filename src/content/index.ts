@@ -22,7 +22,6 @@ import { type sceneConditionsSchema } from "./condition-schemas";
 import {
   type progressionSchema,
   type citySchema,
-  type dateCatalogSchema,
   type effectCatalogSchema,
   type responseProfileCatalogSchema,
   type presentationSchema,
@@ -132,7 +131,6 @@ export function getOutfit(outfitId: string): Outfit | undefined {
   return shopCatalog.outfits.find((outfit) => outfit.id === outfitId);
 }
 export const progression = trusted<typeof progressionSchema>("romance/progression.json");
-export const dates = trusted<typeof dateCatalogSchema>("romance/date_catalog.json").dates;
 export const dateDestinations = trusted<typeof dateDestinationsSchema>("romance/date_destinations.json").destinations;
 export const effects = trusted<typeof effectCatalogSchema>("romance/effect_catalog.json").effects;
 // The core layer gives this catalog whole (no journey has a part of it): read from the generated mirror.
@@ -327,7 +325,6 @@ function refreshTagContext(): void {
 addBundledParts();
 export type {
   QuizQuestion,
-  DateDefinition,
   EffectDefinition,
 } from "./schemas";
 export type {

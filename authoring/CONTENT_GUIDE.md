@@ -8,13 +8,12 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 
 会話の編集元は、各旅行編フォルダの都市のフォルダ `journeys/<旅行編ID>/content/cities/<都市>/` の `.ink` ファイルです（都市を名指さない場面は、旅行編の台本 `content/journey.ink` に書けます。旅行編のどの都市でも、その時点が来れば起きます。`# then:` と品物を渡すことは書けず、贈る・使う品物は旅の間持ち歩く品物だけです。[シナリオの書き方の「4a-2 で作ったもの」](../docs/16_SCENARIO_FORMAT.md#4a-2-で作ったもの2026-12-04)）。場所のファイルのストーリーIDは `places/<ファイル名>` です（都市のフォルダ名は入りません）。場面のID（カタログや欄が場面を指す名前）は、その knot の名前です。knot の名前は全旅行編で1つずつにします（同じ名前の knot が2つあると、`content:build` が両方のファイルを示して止めます。[台本の形の「4c-3 で作ったもの」](../docs/16_SCENARIO_FORMAT.md#4c-3-で作ったもの2026-12-04)）。札が名指す都市と違うフォルダに書いた場面は、`content:build` が注意（`scene-placement`）で知らせます。旅行編の `stories/` の下に `.ink` を置くと、`content:build` が止めます（1つの場面だけのファイル `stories/<種類>/<名前>.ink` の形は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくしました）。台詞と選択肢は React に埋め込まず、Ink に置きます。たとえばミラノのデートは [`cities/milano/milano_roastery.ink`](../journeys/milano/content/cities/milano/milano_roastery.ink) の knot `milano_cafe_01` にあります（告白のデートは [`cities/milano/milano_darsena.ink`](../journeys/milano/content/cities/milano/milano_darsena.ink) の knot `milano_confession_01`）。インド編の置き場所は[制作記録の編集元一覧](../journeys/golden_triangle/authoring/drafts/scenario/README.md#編集元)にあります。
 
-下の表の `<旅行編>` は `journeys/<旅行編ID>/content/`（例：`journeys/milano/content/`）、`<共通>` は `content/` 直下の共通データです。`<旅行編>/romance/date_catalog.json` のように書いたカタログは、ファイルではなく、データファイルの `catalogs` の中に、この名前をキーにして書きます（中身の形は同じ）。観光地・デート・人物・品物・旅のことばなど、下の「[登録の欄](#登録の欄2026-12-04)」の種類の項目は、台本の `::: <種類> <ID>` の欄に書きます（出典・英語の名前など欄に書けない項目だけ、データファイルの `catalogs` の同じIDの項目に）。データファイルに書く項目のうち、1つの都市の項目はその都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` に、どの都市にも属さない項目（人物の絵・写真の台帳・背景・音・名前の付いた条件など）は旅行編の `journey.data.json` に書きます（2026-12-04、[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」。どちらに書いても読めます）。都市のデータ（都市・地点と移動・ツアー・クイズの出典）は、都市のフォルダの `cities/<都市ID>/<都市ID>.data.json` に書きます（欄の決まりは[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」）。どのファイルを共通データと旅行編のどちらに置けるか、どう統合するかは[技術設計の「統合の規則」](../docs/02_TECH_ARCHITECTURE.md#統合の規則)にあります。
+下の表の `<旅行編>` は `journeys/<旅行編ID>/content/`（例：`journeys/milano/content/`）、`<共通>` は `content/` 直下の共通データです。`<旅行編>/tourism/catalog.json` のように書いたカタログは、ファイルではなく、データファイルの `catalogs` の中に、この名前をキーにして書きます（中身の形は同じ）。観察・人物・品物・旅のことばなど、下の「[登録の欄](#登録の欄2026-12-04)」の種類の項目は、台本の `::: <種類> <ID>` の欄に書きます（出典・英語の名前など欄に書けない項目だけ、データファイルの `catalogs` の同じIDの項目に）。データファイルに書く項目のうち、1つの都市の項目はその都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` に、どの都市にも属さない項目（人物の絵・写真の台帳・背景・音・名前の付いた条件など）は旅行編の `journey.data.json` に書きます（2026-12-04、[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」。どちらに書いても読めます）。都市のデータ（都市・地点と移動・ツアー・クイズの出典）は、都市のフォルダの `cities/<都市ID>/<都市ID>.data.json` に書きます（欄の決まりは[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」）。どのファイルを共通データと旅行編のどちらに置けるか、どう統合するかは[技術設計の「統合の規則」](../docs/02_TECH_ARCHITECTURE.md#統合の規則)にあります。
 
 | 編集するファイル | 内容 |
 | --- | --- |
 | `<旅行編>/cities/<都市>/*.ink` | 場所のファイル：その場所の場面（観光案内・バトルの相手の台詞と正誤の反応と結末・デート・道中交流と会話（都市に着いた時点の到着の会話も）・エピローグ（宿のファイル）・ツアー）を knot ごとに書く。会話・選択肢・リアクション・札 |
-| デートの knot のすぐ上の `::: date` の欄（検証の文脈 `validationContexts` だけはデータファイルの `romance/date_catalog.json`） | 種別、表示文、開く条件・履歴、選択の回数・検証の文脈 |
-| `<旅行編>/romance/effect_catalog.json` | 関係の値の差分、思い出ID、告白の結果（accepted/deferred）。共通のデート効果は `<共通>`。Inkの `# effect:` が使う（ミラノ編・インド編は持たず、デートを選択肢の札で書く） |
+| `<旅行編>/romance/effect_catalog.json` | 前のデートの効果の表（共通は `<共通>`）。2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b-2 でデートの仕組みがなくなり、ゲームは読みません（Ink の `# effect:` は `content:build` が止めます。選択の効果は選択肢の札 `# rel:`・`# profile:`・`# memory:` で書きます） |
 | `<共通>/romance/progression.json` | 4段階の閾値・必要な履歴・敬称、告白が成立する条件（思い出の引用は `<旅行編>`） |
 | `<旅行編>/romance/presentation.json` | 背景（思い出は `::: memory` の欄）。表情・エンディングの文章と既定背景は `<共通>` |
 | `<共通>/romance/balance.json` | 名前の既定値・名前の長さ・難易度の段階（`difficulty`） |
@@ -38,7 +37,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 
 ## 登録の欄（2026-12-04）
 
-観光地・クイズの相手・デート・人物・品物などの登録（カタログの項目）は、台本の中に `::: <種類> <ID>` の欄で書きます（[台本の形](../docs/16_SCENARIO_FORMAT.md)の段階4c-2）。欄は `:::` だけの行で閉じ、中は1行に1つ「名前: 値」。ビルドが欄を取り出してカタログの項目にし、Ink としては読みません（クイズの欄 `::: quiz` と同じ）。
+観察・行き先・人物・品物などの登録（カタログの項目）は、台本の中に `::: <種類> <ID>` の欄で書きます（[台本の形](../docs/16_SCENARIO_FORMAT.md)の段階4c-2）。欄は `:::` だけの行で閉じ、中は1行に1つ「名前: 値」。ビルドが欄を取り出してカタログの項目にし、Ink としては読みません（クイズの欄 `::: quiz` と同じ）。
 
 ```
 ::: observation cairo_citadel
@@ -62,10 +61,10 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 -> END
 ```
 
-- **置く所**：その場面の knot のすぐ上（観察は案内の knot か観光地の場面の knot、デートはその knot）。場面のない登録（人物・品物・現地の言葉など）は、都市の台本 `cities/<都市>/<都市>.ink` に、どの都市にも属さない登録（旅のことば・フラグなど）は `journey.ink` に書きます（都市の台本に書いてもよい）。欄とコメントだけの台本は、場所のファイルの最初の2行（`INCLUDE modules.ink`・`-> DONE`）を書きません。
+- **置く所**：その場面の knot のすぐ上（観察は案内の knot か観光地の場面の knot、行き先はデートの場面の knot）。場面のない登録（人物・品物・現地の言葉など）は、都市の台本 `cities/<都市>/<都市>.ink` に、どの都市にも属さない登録（旅のことば・フラグなど）は `journey.ink` に書きます（都市の台本に書いてもよい）。欄とコメントだけの台本は、場所のファイルの最初の2行（`INCLUDE modules.ink`・`-> DONE`）を書きません。
 - **名前**：JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`clueIds` → `clues`）。
 - **値**：文は1行。文の並び（`lines`・`mentions`）は1行ずつ同じ名前をくり返す（名前だけの1行は空の並び）。IDの並び（`clues` など）は空白で区切って1行（名前だけなら空の並び）。数、`true`・`false`。条件（`when`・`until`）は `# when:` と同じ書き方で1行ずつ（`when` はすべて、`until` はどれか）。
-- **書かなくてよいもの**：都市のフォルダの台本の欄の都市（`city`、デートの `chapter`）と、すぐ下の knot の場面（間は空の行・コメント・ほかの欄だけ）：デート（`story`。`# scene: date`）。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe: <観察>` で観察の欄を開きます（案内と観察はその場面の中。下の「観光地の場面の案内と観察」。2026-12-09 の段階3c-2 で、観光地の欄 `::: landmark` を観察の欄にし、`scene:` と `observation: false` をなくしました。書くと `content:build` が新しい形を示して止まります）。
+- **書かなくてよいもの**：都市のフォルダの台本の欄の都市（`city`）。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe: <観察>` で観察の欄を開きます（案内と観察はその場面の中。下の「観光地の場面の案内と観察」。2026-12-09 の段階3c-2 で、観光地の欄 `::: landmark` を観察の欄にし、`scene:` と `observation: false` をなくしました。書くと `content:build` が新しい形を示して止まります）。
 - **データファイルに書くもの**：欄に書けない項目（下の表の右の列：出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの `catalogs` の同じIDの項目に書きます。2つで1つの項目になり、同じ項目を両方に書くと `content:build` が止まります。条件つきの行（`linesJa` の `{ "textJa", "when" }`）や、条件の `any` のように欄で書けない値も、データファイルに書きます。
 - **並び**：項目は、データファイルの項目、続いて台本に書いた順（都市ごと、ファイル名の順）に並びます。データファイルにもある項目は、データファイルの場所です。
 
@@ -77,7 +76,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | （なくした：`episode`） | （`progression/journey.json` は 2026-12-09 の段階3c-1でなくした） | 話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDを場面のIDにする（前回までのあらすじは題だけで、`clear_title`・`clear_description`・`description` はない） | — | — |
 | `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description`・`quote` | city（都市のフォルダから） | `sns` |
 | `flag` | `progression/story.json` の `flags` | `note` | — | — |
-| `date` | `romance/date_catalog.json` の `dates` | `kind`・`chapter`・`title`・`description`・`clear_title`・`clear_description`・`min_romance_stage`・`story`・`when`・`until`・`hint`・`destination`・`reward_only_once`・`background`・`min_affection`・`repeatable`・`recovery`・`needs_deferred`・`choice_count`・`effect_count`・`allow_after_ending` | chapter（都市のフォルダから）、story（すぐ下の # scene: date の knot から） | `validationContexts` |
+| （なくした：`date`） | （`romance/date_catalog.json` は 2026-12-09 の段階4b-1でなくした） | デートは地図から行く場面で、題は `# title:`、地図に出る条件は `# when:`・`# until:`、告白は `# confession`、デートの回数は `# on_done: count dates` に書く（下の「[デートを追加する](#デートを追加する)」。段階4b-2 から、欄を書くと `content:build` が場面の書き方を示して止める） | — | — |
 | `destination` | `romance/date_destinations.json` の `destinations` | `city`・`name`・`description`・`background` | city（都市のフォルダから） | `nameEn`・`facts` |
 | `memory` | `romance/presentation.json` の `memories` | `title`・`description` | — | — |
 | `item` | `encounters/catalog.json` の `items` | `city`・`name`・`description`・`icon_path`・`lines`・`carry` | city（都市のフォルダから） | — |
@@ -357,24 +356,17 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 - 品物は都市の台本 `cities/<都市>/<都市>.ink` の `::: item` の欄で登録し、くれる場面（`# on_done: item <品物>` など）を書きます。手本は見本の編のしおりの露店と、しおりを渡す場面（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall`・`smp_mihon_bookmark_gift`）です。
 - クイズとくじのある道中交流のカタログの形（`encounters/catalog.json` の `encounters` の項目）は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 で書けなくなり、2026-12-07に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1で、読むコードごとなくしました（どの旅行編も使っていませんでした）。2026-12-08 の段階1-2a で、ゲームは場面の表を直接読むようになり、`encounters/catalog.json` の `encounters` の欄と `encounters/entry-rules.json` のファイルもなくなりました（書くと `content:build` が知らない欄・ファイルとして止めます）。
 
-## 簡単な通常デートを追加する
+## デートを追加する
 
-デートの会話は、デートで行く場所の場所のファイルに knot を1つ足して書きます。knot の名前はデートID（`<頭>_date_<行き先・出来事>`）です。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
+デートは、デートで行く地点の場所のファイルに書く、地図から行く場面（`# at:` のない `# scene`）です。knot の名前（場面のID）は地図の出来事のIDと同じで、ふつう `<頭>_date_<行き先・出来事>` にします（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b で、デートの欄 `::: date` とデートの種類 `# scene: date` をなくしました。書くと `content:build` が、この書き方を示して止めます）。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
 
 ```ink
-::: date smp_mihon_date_tower_square
-kind: normal
-title: 三時までの席
-description: 時計塔の広場で、塔を向いたベンチに並んで座る。
-destination: mihon_tower_square
-background: smp_bg_mihon_clock_tower
-choice_count: 2
-effect_count: 2
-:::
-
 === smp_mihon_date_tower_square ===
-# scene: date
+# scene
+# title: 三時までの席
 # when: count mihon_stories >= 1
+# on_done: count dates
+# sources: none
 # background: smp_bg_mihon_clock_tower
 # speaker: heroine
 ここ、空いてます。三時までの席だけど、いい？
@@ -398,11 +390,9 @@ effect_count: 2
 -> END
 ```
 
-- 登録：knot のすぐ上の `::: date <デートID>` の欄（上の「登録の欄」。都市と場面は書かない）。
-- 頭の札：`# scene: date`。地図に出る条件は頭の `# when:` か、デートの欄の `when:` のどちらか一方に書きます（両方に書くと止まります）。任意で `# hint:`（Debugモードで、鍵のかかった札に出す一言）。
-- 選択：デートの欄の `choice_count` の回数（ふつう2回）、選択肢（ふつう3つ。数は自由）を書きます。噛み合いの選択には `# option:` と `# profile:`（`content/romance/response_profiles.json` の `attentive`・`playful`・`honest`・`bold`・`provocative`）を付け、返事を `romance_result` の `positive`・`negative` で書き分けます。決まった増減は `# rel:` です。書き方は下の「[恋愛とInk](#恋愛とink)」にあります。
+- 頭の札：`# scene`、題 `# title:`、地図に出る条件 `# when:`・`# until:`（[条件の書き方](#条件の書き方)）、繰り返して遊べるなら `# repeat: always`、デートとして数えるなら `# on_done: count dates`、出典（`# sources: none` か、データファイルの `scenes` の `sources`）、背景 `# background:`。任意で `# hint:`（Debugモードで、鍵のかかった札に出す一言）。
+- 選択：選択の数・選択肢の数は自由です（ふつう2回の選択で、選択肢は3つ）。噛み合いの選択には `# option:` と `# profile:`（`content/romance/response_profiles.json` の `attentive`・`playful`・`honest`・`bold`・`provocative`）を付け、返事を `romance_result` の `positive`・`negative` で書き分けます。決まった増減は `# rel:` です。書き方は下の「[恋愛とInk](#恋愛とink)」にあります。
 - 登録するもの：
-  - デートの欄（上の例）：`kind: normal`、`title`、`description`、`destination`、`background`、`choice_count`・`effect_count`（[通常デートのデータ](#通常デートのデータ)）。ID は knot の名前と同じにします。
   - 都市のデータファイルの `travel` の `events`：同じIDで、`placeId`（行く地点）、`category: "date"`、`titleJa`、`activityMinutes`。
   - 行き先（`::: destination` の欄と、データファイルの `romance/date_destinations.json` の英語の名前と事実）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
 - 実在の旅行編の例：ミラノ編の `cities/milano/milano_roastery.ink` の `milano_cafe_01`、インド編の `cities/delhi/gt_delhi_lodhi_garden.ink`。
@@ -421,13 +411,13 @@ effect_count: 2
 | 3択（観光地のクイズ3問・フィナーレ5問。日本語だけ） | `cities/mihon/smp_mihon_clock_tower.ink` の観光地のクイズの場面 `smp_mihon_main_clock_tower_battle` のクイズの欄（`::: quiz smp_mihon_clock_tower_q1` など）と、`cities/mihon/mihon.data.json` の `sources` | クイズの場面かフィナーレの knot のクイズの欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（か `journey.data.json`）の `sources`（問題IDごと） |
 | 相手と観光地のクイズ、矛盾追及、証拠連結 | 地図の出来事と同じIDの観光地の場面（頭の `# observe:` で観察の欄を開く。相手は `# person:`。特殊戦は `smp_mihon_market.ink`・`smp_mihon_library.ink` の場面）と、フィナーレの場面（同じIDの地図の出来事から行く `smp_mihon_finale_battle`）、`cities/mihon/mihon.data.json` の `scenes/catalog.json`（場面の推理クイズの資料 `reasoning`） | 場面と、`<旅行編>/cities/<都市>/<都市>.data.json` の `scenes/catalog.json`（`reasoning`） |
 | 敵の会話                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower_battle`（観光地のクイズの場面）・`smp_mihon_finale_battle`, `cities/mihon/smp_mihon_market.ink` の `smp_mihon_special_b_market`, `cities/mihon/smp_mihon_library.ink` の `smp_mihon_special_c_library`（場所のファイルの knot） | `<旅行編>/cities/<都市>/` |
-| デート、行き先、背景           | `cities/mihon/smp_mihon_clock_tower.ink` の `::: destination`・`::: date` の欄（デートの knot のすぐ上）, `cities/mihon/mihon.data.json` の `romance/date_destinations.json`（英語の名前と事実）, `journey.data.json` の `romance/presentation.json`（背景） | デートの knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（行き先の `nameEn`・`facts`）、`<旅行編>/journey.data.json` の `romance/presentation.json`（背景） |
-| デートの会話                   | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`（場所のファイルの knot） | `<旅行編>/cities/<都市>/` |
+| デート、行き先、背景           | `cities/mihon/smp_mihon_clock_tower.ink` の `::: destination` の欄（デートの場面の knot のすぐ上）, `cities/mihon/mihon.data.json` の `romance/date_destinations.json`（英語の名前と事実）, `journey.data.json` の `romance/presentation.json`（背景） | デートの場面の knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（行き先の `nameEn`・`facts`）、`<旅行編>/journey.data.json` の `romance/presentation.json`（背景） |
+| デートの会話                   | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`（地図から行く場面）、告白 `smp_mihon_date_confession`、彼女の返事 `smp_mihon_date_answer` | `<旅行編>/cities/<都市>/` |
 | 観光案内                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_clock_tower_guide`、`cities/mihon/smp_mihon_market.ink` の `smp_mihon_market_guide` | `<旅行編>/cities/<都市>/` |
 | 都市・順路                     | `cities/mihon/mihon.data.json` の `city`, 地図から行く場面の頭の札（`# title:`・`# when:`・`# on_done: count mihon_stories`） | `<旅行編>/cities/<都市>/<都市>.data.json` の `city` と、場面の頭の札 |
 | 道中交流と品物                 | `cities/mihon/mihon.ink` の `::: item`・`::: person`・`::: word` の欄, `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall` | 都市の台本 `<旅行編>/cities/<都市>/<都市>.ink` の欄, `<旅行編>/cities/<都市>/` |
 
-デート専用の効果と思い出（`romance/effect_catalog.json` の固有effect、思い出の欄 `::: memory`）は見本にありません。効果の項目は共通の `content/romance/effect_catalog.json` を参考にします。選択肢の札（`# profile:`・`# memory:`）で書くデートは、インド編の場所のファイル（例：`cities/delhi/gt_delhi_lodhi_garden.ink`。思い出の欄は `# memory:` を書いた knot のすぐ上）を参考にします（インド編に `effect_catalog.json` はありません）。
+思い出の欄 `::: memory` は見本にありません。選択肢の札（`# profile:`・`# memory:`）で書くデートは、インド編の場所のファイル（例：`cities/delhi/gt_delhi_lodhi_garden.ink`。思い出の欄は `# memory:` を書いた knot のすぐ上）を参考にします。
 
 JSONにはコメントを入れず、カンマ、引用符、配列の括弧を保ちます。`schemaVersion` はデータ形式の版で、個々のコンテンツIDとは別です。編集前に対象ファイルを複製し、既存内容を消さずに追加してください。表示名は変更できますが、公開済みIDはセーブ・他データの参照に使うため変更しないでください。新しいIDは英小文字で始め、英小文字・数字・`_` を使います。IDはすべての旅行編で共有する一つの名前空間にあるため、新しい旅行編では `manifest.json` の `authoring.eventPrefix` と同じ接頭辞（例：`gt_`、`uz_`）を付けます（地点IDは都市IDを接頭辞にします。付け忘れは `content:build` が警告し、1つの旅行編だけを公開するパックを作る `npm run journey:pack` は止めます）。場面のID（カタログの `storyId` など。欄では、すぐ下の knot なら書かなくてよい）は knot の名前（例：`gt_delhi_red_fort_guide`）で、knot の名前は全旅行編で1つずつにします。台本のファイルのID（ストーリーID）は `places/<ファイル名>`（都市のフォルダ名も旅行編フォルダ名も入りません）なので、ファイル名にも接頭辞を付けて重ならないようにします（同じ名前の台本ファイルが旅行編の中に2つあると止まります）。会話・クイズ・問題の名前（「頭 ＋ 役割 ＋ 場所・話題」）は [技術設計の「IDの付け方」](../docs/02_TECH_ARCHITECTURE.md#idの付け方) にあります。共通データ（`content/` 直下）には都市・移動・Ink・クイズや旅行編専用のカタログを置けません。
 
@@ -792,14 +782,14 @@ B/Cの `reasoning`（欄に書けないので、都市のデータファイル�
 
 ### 告白の場面・噛み合い・デートの回数（2026-12-09）
 
-[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4a で作った書き方です。見本の編の `cities/mihon/smp_mihon_clock_tower.ink`（デート `smp_mihon_date_tower_square`、告白 `smp_mihon_date_confession`、彼女の返事 `smp_mihon_date_answer`）が手本です。今の旅行編のデート（`::: date` の欄）は、段階4bでこの形へ移します。
+[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4a で作った書き方です。見本の編の `cities/mihon/smp_mihon_clock_tower.ink`（デート `smp_mihon_date_tower_square`、告白 `smp_mihon_date_confession`、彼女の返事 `smp_mihon_date_answer`）が手本です。2026-12-09 の段階4b で、旅行編のデートもこの形にし、デートの欄 `::: date` をなくしました。
 
 - **告白の場面**：場面の頭に `# confession` を書くと、その場面が告白になります。返事は、場面を始めたときの関係の値と、旅行編の告白の閾値（`romance/progression.json`）で決まり（乱数は使いません）、Ink に `confession_result`（`accepted` 成立・`deferred` 保留・`rejected` 断り）で渡ります。返事の分かれ道は、この値で書きます。場面を終えたときに告白の記録になり、後の場面は条件 `couple`（交際）・`deferred`（返事待ち）・`rejected`（断られた）で読めます。成立したときは、場面のあとに「交際開始」の画面が出ます（場面の頭や選択肢の `# then:` は、その画面の後に続きます）。
 - **彼女の返事**：`# confession: answer` は、保留の後の彼女の返事の場面です。返事は `accepted` か `rejected` で、もう一度の保留にはなりません（ふつうは `# when: deferred` を書き、返事待ちの間だけ出します）。
 - **告白を見送る**：告白の場面（`# confession`）の選択肢に `# withhold` を書くと、それを選んだときは告白しないで終わります（返事は決まらず、告白の記録は前のまま。場面は終えたことになります）。
 - **告白の場面に書けないもの**：噛み合いの `# profile:` と、ミニゲーム（返事を乱数で変えないため）。Ink の `RANDOM` とかき混ぜ `{~…}` も、告白の場面の knot には書けません。どれも `content:build` が止めます。決まった増減（`# rel:`）・思い出（`# memory:`）・フラグ（`# set:`）は書けます。
 - **噛み合い**：`# profile: <特性>` の選択肢は、どの場面にも書けます。場面を始めたときに、その場面の `# profile:` の選択肢の数だけ乱数を引いて保存し、選んだときにそれで噛み合ったか（`romance_result` が `positive` か `negative`）と関係の値の増減が決まります（読み直し・再読込で引き直しません）。後の行は `romance_result` と、選んだ後の空気 `relationship_tone_after` で分けられます。
-- **デートの回数**：場面の頭に `# on_done: count dates` を書くと、場面を終えるたびに、終えたデートとして数えます。関係の段階（`romance/progression.json` の `minCompletedDates`）と告白の閾値の「デートの回数」と、条件 `date_since_rejection` は、この数も読みます。条件では `count dates >= N` で読めます。
+- **デートの回数**：場面の頭に `# on_done: count dates` を書くと、場面を終えるたびに、終えたデートとして数えます。関係の段階（`romance/progression.json` の `minCompletedDates`）と告白の閾値の「デートの回数」と、条件 `date_since_rejection` は、この数を読みます。条件では `count dates >= N` で読めます（段階4b-2 で条件 `dates >= N` はなくなり、書くと `content:build` が `count dates >= N` を示して止めます）。
 - **ビルドが場面を歩く値**：場面の knot が読む恋愛の変数（`romance_stage`・`ending_reached`・`relationship_tone`・`relationship_tone_after`・告白の場面の `confession_result`）は、その値ごとに全部の道を歩いて確かめます。`# confession` のない場面で `confession_result` を読むと、いつも `"deferred"` なので注意に出ます。
 
 ## 恋愛とInk
@@ -810,43 +800,51 @@ B/Cの `reasoning`（欄に書けないので、都市のデータファイル�
 
 1. 行き先を `::: destination <行き先ID>` の欄（安定したID、日本語の名称 `name`、短い `description`、`background`。デートの欄の隣に。デートのない行き先は都市の台本 `cities/<都市>/<都市>.ink` に）で登録し、英語の名称 `nameEn` と事実 `facts` を、その都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `romance/date_destinations.json` の同じIDの項目に書きます（上の「登録の欄」）。事実ごとに `publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa` を記録し、実際に資料の該当箇所を確認してください。事実・解釈・仮説・伝説は既存の観光資料と同じ区分を使います。
 2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/`（どの都市とも決めない写真は旅行編の `photos/tourism/`）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
-3. 通常デートの欄（`::: date`）に `destination` と開く条件 `when`（か knot の頭の `# when:`。どちらか一方）を書きます。デートの都市と行き先の都市（どちらも欄を置いた都市のフォルダで決まります）、双方の背景IDを一致させます。観光地の場面の後に開放する通常デートでは、`when` にその場面だけを書けます（例：`when: done milano_galleria_01`）。交際後も同じ短編を遊べる場合は `allow_after_ending: true` を書きます。
-4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択をデートの欄の `choice_count` の回数（ふつう2回）書き（選択肢はふつう3つ。数は自由）、選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `::: memory <思い出ID>` の欄（`title`・`description`。`# memory:` を書いた knot のすぐ上）で登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
+3. デートの場面（上の「[デートを追加する](#デートを追加する)」）を、行き先の地点の場所のファイルに書き、地図に出る条件を頭の `# when:` に書きます。行き先の欄はデートの場面の knot のすぐ上に置き、場面の `# background:` は行き先の背景にそろえます。観光地の場面の後に開くデートでは、`# when:` にその場面だけを書けます（例：`# when: done milano_galleria_01`）。交際の後には出さないデートには `# when: not couple` を書きます（書かなければ、交際の後も遊べます）。
+4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択（ふつう2回。選択肢はふつう3つ。数は自由）の選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `::: memory <思い出ID>` の欄（`title`・`description`。`# memory:` を書いた knot のすぐ上）で登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
 5. `npm run content:check` でIDの重複、都市・場面・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。
 
 ### 関係の空気を会話へ反映する
 
 新しい確率リアクション付き恋愛Inkは `relationship_tone`、`relationship_tone_before`、`relationship_tone_after` を文字列変数として宣言します。使用できる値は `reserved`、`strained`、`comfortable`、`guarded_attraction`、`warm`、`romantic_tension` です。冒頭では `relationship_tone`、選択の反応では `romance_result` と `relationship_tone_after` を使えます。数値や閾値をInkに書かず、共通本文を中心に少数の違いを作ります。内容検証で分岐とIDを確認し、文章と人物らしさは人間がレビューしてください。
 
-### 通常デートのデータ
+### デートの場面の決まり
 
-デートは、デートの knot のすぐ上の `::: date <デートID>` の欄に書きます（上の「登録の欄」。まとめた後のカタログでは `romance/date_catalog.json` の `dates`）。欄のIDと `title`、`description`、`background` はイベント、表示文、背景です（章 `chapter` と脚本 `story` は、欄を置いた都市のフォルダとすぐ下の knot で決まるので書きません）。`kind` は通常なら `normal`。`min_romance_stage`、`min_affection` と開く条件 `when` は開始条件で、`destination` と閉じる条件 `until` は必要な場合のみ（`when`・`until` は `# when:` と同じ書き方で1行ずつ。部品は[条件の書き方](#条件の書き方)）。通常デートも、ほかのデートを遊んだことを開く条件（`when`）にできます。条件を書かない通常デートは順不同で、最初に選んでも成立させます。期間限定イベントには `until` で終了条件を指定できます（例：`until: episode milano_last_supper_episode`。一度地図に出た特別な出来事も、`until` が真になると閉じます）。`repeatable` は同じデートをもう一度遊べるかで、制作者がデートごとに決めます。通常デートは `false`、関係修復のデート（`recovery`）はふつう `true` です（下の「関係修復のデート」）。告白も、ほかのデートと同じく返事にかかわらず1回で思い出になるのが基本で、`false` にします（2026-11-13。ミラノ編・インド編の告白はどれも `false`。インド編は都市ごとに告白のデートがあるので、保留・拒否の後は後の都市の告白で告白し直せます）。`true` にした告白は、保留の後も拒否の後も、そのデートの条件がそろえばもう一度選べます。拒否の後に、新しい通常デートか再交流を終えるまで告白を待たせるかは、制作者がデートごとに決めます（2026-11-15）。待たせる告白には、開く条件に部品 `date_since_rejection`（JSON は `{ "dateSinceRejection": true }`。[条件の書き方](#条件の書き方)）を書きます。後の都市の告白も、繰り返せる告白も同じです（例：インド編のアーグラとジャイプールの告白の頭の `# when: date_since_rejection`。インド編のデリーには告白のデートを置きません。2026-11-20）。書かない告白は、断られた直後でも、ほかの条件がそろえば選べます。`reward_only_once` は効果の重複防止、`needs_deferred` は告白保留後の条件、`choice_count` / `effect_count` は各経路の選択・効果回数です。検証の文脈 `validationContexts` だけは欄に書けないので、都市のデータファイルの `romance/date_catalog.json` の同じIDの項目に書きます。
+デートは、ほかの場面と同じ頭の札で決めます（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b。前のデートの欄の決まりは、旅行編の台本では次の札になっています）。
 
-関係修復のデート（`recovery: true`、2026-11-15）：悪い結果が重なっても関係を築き直せる短い場面です。置くかは旅行編ごとに決めます（ミラノ編の `milano_recovery_01`。インド編にはありません）。**いつ地図に出るかも、ほかのデートと同じく `when`・`until` に書きます**（2026-11-15のユーザー判断。ゲームは決まりをかけず、条件を書かなければ、ほかの条件がそろう間いつでも出ます）。ミラノ編は、告白を断られた後にデートを1回終えたら出るように、次のように書いています（2026-11-29のユーザー判断。前は「通常デートを今始められない」ときに出していたが、APがなくなって通常デートを全部遊び終えるまで出なくなったため改めた）。
+- **地図に出る条件**：`# when:`（どれも真のとき）と `# until:`（どれかが真になると閉じる）。条件を書かないデートは、順不同でいつでも出ます。関係の段階は `stage >= 2`、親しさの下限は `rel affection >= N`、ほかのデートを遊んだことは `done <場面>`、交際の後に出さないデートは `not couple`、返事待ちの間だけ出すデートは `deferred` です（部品は[条件の書き方](#条件の書き方)）。
+- **繰り返し**：`# repeat: always` を書くと、同じデートをもう一度遊べます（書かなければ1回）。選択の効果は、遊ぶたびに書いたとおり当たります。
+- **デートの回数**：`# on_done: count dates`（上の「告白の場面・噛み合い・デートの回数」）。関係の段階と告白の閾値の「デートの回数」と、条件 `date_since_rejection` が読みます。告白と彼女の返事の場面には、ふつう書きません。
+- **告白**：`# confession`。告白も、ほかのデートと同じく返事にかかわらず1回で終えるのが基本です（ミラノ編・インド編の告白はどれも繰り返しません。インド編は都市ごとに告白の場面があるので、保留・拒否の後は後の都市の告白で告白し直せます）。拒否の後に、新しくデートを1回終えるまで告白を待たせるかは、制作者が告白ごとに決めます（2026-11-15）。待たせる告白には `# when: date_since_rejection` を書きます（例：インド編のアーグラとジャイプールの告白。インド編のデリーには告白の場面を置きません。2026-11-20）。書かない告白は、断られた直後でも、ほかの条件がそろえば選べます。
+
+関係修復のデート（2026-11-15）：悪い結果が重なっても関係を築き直せる短い場面です。置くかは旅行編ごとに決めます（ミラノ編の `milano_recovery_01`。インド編にはありません）。**いつ地図に出るかも、ほかのデートと同じく頭の条件に書きます**（2026-11-15のユーザー判断。ゲームは決まりをかけず、条件を書かなければ、ほかの条件がそろう間いつでも出ます）。ミラノ編は、告白を断られた後にデートを1回終えたら出るように、次のように書いています（2026-11-29のユーザー判断）。
 
 ```
-when: count milano_stories >= 1
-when: rejected
-when: date_since_rejection
+# when: count milano_stories >= 1
+# when: rejected
+# when: date_since_rejection
+# when: not couple
+# repeat: always
+# on_done: count dates
 ```
 
-上から、ミラノの話を1つ終えた（話の場面の頭の `# on_done: count milano_stories` が数える）・最後の告白で断られた・断られた後に新しい通常デートか再交流を終えた、です（部品は[条件の書き方](#条件の書き方)）。`when: not normal_date_available` の1行を足すと、通常デートを選べる間の理由の文は「今は別のひとときを選べます。」になります。関係修復のデートは、一度地図に出ても「出た」と記録しないので、`when` が偽になると地図から消えます。終えた回は3回までデートの数（恋の段階と告白の条件）に数え、断られた後に終えると `date_since_rejection` が真になります。通常デート（`kind` が `normal`）には付けられません（1回の完了が通常デートと再交流の2回に数えられるので、`content:build` が止めます）。選択の数・効果は自由です。繰り返さない（`repeatable` が `false`）か、2回目から選択の効果を当てない（`reward_only_once` が `true`）と、関係を築き直せないままになることがあるので、`content:build` が注意に出します（止めません）。
+上から、ミラノの話を1つ終えた（話の場面の頭の `# on_done: count milano_stories` が数える）・最後の告白で断られた・断られた後にデートを1回終えた・交際していない、繰り返して遊べる、終えるとデートとして数える、です。終えるたびにデートの回数（恋の段階と告白の条件）に数えます（段階4b-2 で、前の3回までの上限はなくしました）。
 
-彼女の返事（`kind: answer`、2026-11-13）：保留の後に告白し直す場面がない所（最後の都市や1都市の旅行編）に、彼女から返事をする場面を置けます。主人公はもう一度告白せず、彼女が誘って先に話します。デートの欄に `needs_deferred: true` が要り（保留中にだけ出ます）、いつ出るかは `when`（knot の頭の `# when:` でも）に書きます。保留の後に一緒の時間を置いてください（例：インド編の `cities/jaipur/gt_jaipur_hotel_hub_dates.ink` の `gt_jaipur_date_answer` は、夜にしか出ない告白の後の `# when: time day` で次の日以降の昼。ミラノ編の `cities/milano/milano_darsena.ink` の `milano_answer_01` は、夜にだけ出る「今日は返事をしない日」を遊んだ後の昼）。返事は、場面を始めたときの関係の状態から、告白が成立する条件を満たせば `accepted`、満たさなければ `rejected` で、Inkには告白と同じ `confession_result` で渡します（`deferred` にはなりません）。告白と同じく、`# profile:` とミニゲームは書けず、knot の中の選択の回数が `choice_count` です。`validationContexts` は `confessionResult` に `accepted` と `rejected` の両方を書き（`deferred` は書けません）、`confessionReady` は `accepted` のときだけ `true` にします。成立すると、告白の成立と同じく「交際開始」の画面と交際エンディングになります（思い出は、その道の選択肢の `# memory:` で残します）。返事が出ると、「待って」の後のデートと彼女の返事は地図から消えます。`content:build` は、`needs_deferred` がない、旅行編に告白のデートがない、検証の文脈が合わないときに止めます。Debugの「デート」からも開けます（保留を記録した状態から始まり、Debugの関係値が返事を決めます）。
+彼女の返事（2026-11-13）：保留の後に告白し直す場面がない所（最後の都市や1都市の旅行編）に、彼女から返事をする場面を置けます。頭に `# confession: answer` を書き、ふつう `# when: deferred` で返事待ちの間だけ出します。主人公はもう一度告白せず、彼女が誘って先に話します。保留の後に一緒の時間を置いてください（例：インド編の `cities/jaipur/gt_jaipur_hotel_hub_dates.ink` の `gt_jaipur_date_answer` は、夜にしか出ない告白の後の `# when: time day` で次の日以降の昼。ミラノ編の `cities/milano/milano_darsena.ink` の `milano_answer_01` は、夜にだけ出る「今日は返事をしない日」を遊んだ後の昼）。返事は、場面を始めたときの関係の状態から、告白が成立する条件を満たせば `accepted`、満たさなければ `rejected` で、Inkには告白と同じ `confession_result` で渡します（`deferred` にはなりません）。告白と同じく、`# profile:` とミニゲームは書けません。成立すると、告白の成立と同じく「交際開始」の画面と交際エンディングになります（思い出は、その道の選択肢の `# memory:` で残します）。Debugの「デート」からも開けます（Debugの関係値が返事を決めます）。
 
-新しい通常デートは、Inkとデートの欄、都市のデータファイルの `travel` の `events`・効果を足すだけで、行き先の一覧と会話の画面に出ます。行き先に出る地点名・イベント名・説明もJSONにあり、Reactにイベントごとの文言を足す必要はありません。`kind` は `normal` / `special` / `confession` / `reassurance` / `answer` です。通常は `choice_count: 2`、無料のイベントは必要に応じて0〜2回の選択にできます。`effect_count` は各経路で期待する効果の数です。`validationContexts` には、関係の段階、告白の結果、引用する `memoryId`、交際の状態を書き、その文脈ごとに全分岐を検証します。告白は成立・保留・拒否の文脈をすべて書きます。通常デートは文脈ごとに9経路（3択×2回）、選択の機会が1回のイベントは文脈ごとに3経路です。
+新しいデートは、場面と、都市のデータファイルの `travel` の `events` を足すだけで、地図と会話の画面に出ます。地点名・出来事の名前もデータにあり、Reactにデートごとの文言を足す必要はありません。`content:build` は、場面が読む恋愛の変数（関係の段階・交際・空気・告白の返事）の値ごとに全部の道を歩いて確かめます。
 
 次の目標の札（任意、2026-11-13。2026-12-09 から場面の札）：地図から行く場面（`# at:` のない場面）の頭に `# hint: <一言>` を書くと、Debugモードがオンの間だけ、その場面の地図に出る条件（`# when:`・`# until:`）がかなうまで、街歩きの札の列の行き先の後ろに、鍵のかかった灰色の札としてその一言が出ます（制作者の確認用。選んでも出発できず、新しい札の演出もしません。読み上げは「まだ行けません：<一言>」）。**遊ぶ人には出ません**（2026-11-13のユーザー判断）：まだ行けない行き先は列に並ばず、開いたときに新しい札として加わります。出るのは書いた一言だけで、いつ・なぜ開くかはゲームが足しません。札を書かなくても、遊ぶ人に見えるものは同じです（例：インド編の `gt_delhi_india_gate.ink` の頭の `# hint: デリーの観光を一つ終えてから`）。一言が空のとき、`# at:` のある場面に書いたときは `content:build` が止めます。地図に出る条件のない場面の札（出ません）は注意に出ます。
 
 `effect_catalog.json` の各 `id` と任意の `memoryId` はInkの `# effect:` に対応します。新しい台本では、選択肢の札（`# profile:`・`# memory:`・`# rel:`）で同じことを直接書けます（ビルドが選択肢ごとの表にします。ミラノ編・インド編のデートは場所のファイル（`cities/<都市>/` の `.ink`）の札で書いています。例：`cities/delhi/gt_delhi_lodhi_garden.ink`、告白は `cities/milano/milano_darsena.ink` の `milano_confession_01`）。告白を除く恋愛選択には `responseProfileId` を指定し、`content/romance/response_profiles.json` のリスク特性から選びます。`responseProfileId` を指定した選択の関係値は確率判定で決まり、固定の `affectionDelta`・`trustDelta`・`sparkDelta` は使われません。`affectionDelta` は `0` とし、`trustDelta`・`sparkDelta` は書きません。台詞と選択の性格に合うプロフィールを選び、全段階をレビューしてください。思い出は `::: memory <思い出ID>` の欄に `title`・`description` を書いて登録します（`# memory:` を書いた knot のすぐ上）。Stage・告白条件は `progression.json` で管理し、特定デートIDを条件にしません。
 
-Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受け取ります（`player_address` は関係の段階に応じた敬称つきの呼び方）。`player_name_latin` は主人公の名前のローマ字です（2026-11-16。ひらがな・カタカナの名前はヘボン式で、長音は書かず、「ん」はいつも n（たいち→Taichi、ゆうき→Yuki、じゅんぺい→Junpei）。ローマ字で入れた名前はそのまま。漢字の名前は、タイトルや「ゲームの設定」で名前を入れたときに打ったかなの読みから作ります（2026-11-17。読みの欄は画面に出さず、入力中にかなを拾います。読みが名前に合わない・拾えなかった（貼り付け・予測変換、変換した字を消して打ち直したときなど）ときは空の文字列）。旅先で名前を英語の文字で書く場面に使い、空のときの書き方も分かれ道で書きます（`{ player_name_latin != "": … - else: … }`。例：インド編の `cities/jaipur/gt_jaipur_inserts.ink` の `found`）。録音した声の行には書けません。恋愛の場面では、`romance_stage`、過去の思い出を引く `memory_callback`、告白が成立する状態かを示す `confession_ready` も使えます。段階・告白の条件の計算はTypeScriptが行い、Inkには結果だけを渡します。`# speaker: narrator` / `heroine` / `player` / `enemy` / 登録した人物のID（[Inkで会話と演出を作る](#inkで会話と演出を作る)）、`# background: 登録済みID`、`# emotion: 登録済みID` を使い、本文はふつう日本語で書きます（英語の台詞や選択肢も書けます。ビルドは止めません）。デートの `* [選択肢]` と各分岐直後の札（`# option:` と `# profile:`）、`->` の合流例は見本の場所のファイル `cities/mihon/smp_mihon_clock_tower.ink` のデート `smp_mihon_date_tower_square` を参照。通常デートは3択を2回、各選択肢のすぐ次の行に `# profile:` を1つ置き、`romance_result` の positive と negative それぞれで異なる人物らしい反応を書きます（`romance_result` と `affection_delta`・`trust_delta`・`spark_delta` は `modules.ink` が宣言します）。確率計算と乱数はInkに書きません（デートのファイルの `RANDOM`・`SEED_RANDOM`・`LIST_RANDOM` とかき混ぜ `{~…}` は `content:build` が止めます。順に出す `{…|…}`・`{&…|…}`・`{!…}` は書けます）。告白は確定的な別契約です（場所のファイルの告白は `# profile:` も結果の `# effect:` も書かず、始めたときにゲームが関係状態から決めた `confession_result` で返事を分けます。デートの knot の中の選択の回数が `choice_count` です。例：インド編の `cities/agra/gt_agra_hotel_hub_dates.ink`）。告白のデートの knot の選択肢には、告白しない選択肢を置けます（選択肢のすぐ次の行に `# withhold`。2026-11-20）。選ぶと返事は決まらず、告白の記録はデートの前のままで、デートは遊んだことになります（繰り返さない告白なら、その都市ではもう告白できません）。告白のデートの knot の選択肢にだけ書け、ほかに書くと `content:build` が止めます。告白したかを後で読むときは、告白する選択肢に `# set:` でフラグを立てます（例：インド編の `gt_agra_confessed`）。彼女から先に告白する場面も、告白のデートとして書けます（例：`cities/jaipur/gt_jaipur_hotel_hub_dates.ink` の `gt_jaipur_date_her_confession`）。案内とバトルには恋愛effectを置きません。バトルの会話は1本の流れで書きます（[対決の会話を1本の流れで書く](#対決の会話を1本の流れで書く段階5)。クイズの欄でクイズを出し、戻ると `quiz_correct`・`battle_score` で分岐する）。場所のファイル（`cities/<都市>/`）では、変数はゲームが用意する `modules.ink` が宣言するので、`VAR` を書きません。案内にも選択肢と効果の札を書けます（読み直しでは当てない）。特殊戦の主張（`<バトル>_claim`）・追及（`<バトル>_press`）・証拠成功／失敗（`evidence_result` の分かれ道）の例は見本の `cities/mihon/smp_mihon_market.ink`（B）と `cities/mihon/smp_mihon_library.ink`（C）にあります。
+Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受け取ります（`player_address` は関係の段階に応じた敬称つきの呼び方）。`player_name_latin` は主人公の名前のローマ字です（2026-11-16。ひらがな・カタカナの名前はヘボン式で、長音は書かず、「ん」はいつも n（たいち→Taichi、ゆうき→Yuki、じゅんぺい→Junpei）。ローマ字で入れた名前はそのまま。漢字の名前は、タイトルや「ゲームの設定」で名前を入れたときに打ったかなの読みから作ります（2026-11-17。読みの欄は画面に出さず、入力中にかなを拾います。読みが名前に合わない・拾えなかった（貼り付け・予測変換、変換した字を消して打ち直したときなど）ときは空の文字列）。旅先で名前を英語の文字で書く場面に使い、空のときの書き方も分かれ道で書きます（`{ player_name_latin != "": … - else: … }`。例：インド編の `cities/jaipur/gt_jaipur_inserts.ink` の `found`）。録音した声の行には書けません。恋愛の場面では、`romance_stage`、過去の思い出を引く `memory_callback`、告白が成立する状態かを示す `confession_ready` も使えます。段階・告白の条件の計算はTypeScriptが行い、Inkには結果だけを渡します。`# speaker: narrator` / `heroine` / `player` / `enemy` / 登録した人物のID（[Inkで会話と演出を作る](#inkで会話と演出を作る)）、`# background: 登録済みID`、`# emotion: 登録済みID` を使い、本文はふつう日本語で書きます（英語の台詞や選択肢も書けます。ビルドは止めません）。デートの `* [選択肢]` と各分岐直後の札（`# option:` と `# profile:`）、`->` の合流例は見本の場所のファイル `cities/mihon/smp_mihon_clock_tower.ink` のデート `smp_mihon_date_tower_square` を参照。通常デートは3択を2回、各選択肢のすぐ次の行に `# profile:` を1つ置き、`romance_result` の positive と negative それぞれで異なる人物らしい反応を書きます（`romance_result` と `affection_delta`・`trust_delta`・`spark_delta` は `modules.ink` が宣言します）。確率計算と乱数はInkに書きません（告白の場面の knot の `RANDOM`・`SEED_RANDOM`・`LIST_RANDOM` とかき混ぜ `{~…}` は `content:build` が止めます。順に出す `{…|…}`・`{&…|…}`・`{!…}` は書けます）。告白は確定的な別契約です（場所のファイルの告白は `# profile:` も結果の `# effect:` も書かず、始めたときにゲームが関係状態から決めた `confession_result` で返事を分けます。例：インド編の `cities/agra/gt_agra_hotel_hub_dates.ink`）。告白のデートの knot の選択肢には、告白しない選択肢を置けます（選択肢のすぐ次の行に `# withhold`。2026-11-20）。選ぶと返事は決まらず、告白の記録はデートの前のままで、デートは遊んだことになります（繰り返さない告白なら、その都市ではもう告白できません）。告白の場面（`# confession`）の選択肢にだけ書け、ほかに書くと `content:build` が止めます。告白したかを後で読むときは、告白する選択肢に `# set:` でフラグを立てます（例：インド編の `gt_agra_confessed`）。彼女から先に告白する場面も、告白のデートとして書けます（例：`cities/jaipur/gt_jaipur_hotel_hub_dates.ink` の `gt_jaipur_date_her_confession`）。案内とバトルには恋愛effectを置きません。バトルの会話は1本の流れで書きます（[対決の会話を1本の流れで書く](#対決の会話を1本の流れで書く段階5)。クイズの欄でクイズを出し、戻ると `quiz_correct`・`battle_score` で分岐する）。場所のファイル（`cities/<都市>/`）では、変数はゲームが用意する `modules.ink` が宣言するので、`VAR` を書きません。案内にも選択肢と効果の札を書けます（読み直しでは当てない）。特殊戦の主張（`<バトル>_claim`）・追及（`<バトル>_press`）・証拠成功／失敗（`evidence_result` の分かれ道）の例は見本の `cities/mihon/smp_mihon_market.ink`（B）と `cities/mihon/smp_mihon_library.ink`（C）にあります。
 
 会話中の無言リアクションは、通常はInkの `# reaction:` で指定します。脚本を変えずに演出を付けるときは、各旅行編の `presentation/dialogue-reactions.json` に外から指定することもできます（今はどの旅行編も使っていません）。外部指定では固定台詞の完全一致が必要で、変数を含む行には指定できません。脚本を更新した場合、参照先の消えた旧指定は検証時に警告されます。
 
 漫符IDは `question`、`exclamation`、`interrobang`、`anger`、`sweat`、`blush`、`gloom`、`dizzy`、`music`、`heart`、`sparkle`、`sleep`、`sigh` です。`exasperated` は呆れの表情で、画像が未登録の衣装では同じ衣装の `neutral` を使います。演出は対象人物が表示されている間だけ現れ、ゲームの進行や保存には影響しません。台詞ごとに機械的に付けず、必要な瞬間を選んでください。
 
-順不同のデートで過去の出来事を参照する場合、Inkで `EXTERNAL has_memory(memory_id)` を宣言し、`has_memory("登録済みmemoryId")` を使います。引数は固定の登録済みIDだけで、任意コードを実行せず状態も変更しません。基本本文は思い出がなくても成立させ、`validationContexts` の `memoryIds` で思い出あり・なしの両方を検証します。`romance_stage` と `ending_reached` に応じた反応、告白の `confession_result` も各文脈を登録してください。
+順不同のデートなどで過去の出来事を参照する場合、Inkで `EXTERNAL has_memory(memory_id)` を宣言し、`has_memory("登録済みmemoryId")` を使います。引数は固定の登録済みIDだけで、任意コードを実行せず状態も変更しません。基本本文は思い出がなくても成立させます（`content:build` は思い出のない道を歩きます）。`romance_stage` と `ending_reached` に応じた反応、告白の `confession_result` は、`content:build` が値ごとに歩いて確かめます（2026-12-09 の段階4b-2 で、デートの検証の文脈 `validationContexts` はなくしました）。
 
 ### ミニゲーム（任意、2026-11-13）
 
@@ -886,20 +884,20 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 - 結果は遊び方（押した時刻など）だけで決まり、乱数は使いません。点数や値段などの数は物語に渡しません。値段の交渉のような場面は、値段の段を結果にして（例：`buy_map`・`fair_map`・`decline_map`）、選択肢ごとに `# money:` を書きます。
 - 結果の選択肢には、その場で選べることが保証される札なら何でも書けます。ゲームは持ち物に関係なく結果を選ぶので、`# requires:`・品物を渡す・使う・`# money:` の支払いは、場面の頭の `# when:` か、そこへ来る道の上で真と読んだ `cond("…")` で保証します（その道で先に払った・渡した分は引かれます）。`# then: move` は保証されません。
 - ただし、ゲームが「代わりの結果」を持つ結果は、保証しなくても書けます。その結果の選択肢を今選べないとき（お金が足りないなど）、遊びは代わりの結果を取ります（それも選べなければ、その代わりへ。おまかせも Debug の結果のボタンも同じ）。例：ラージューの地図の値段 `raju_haggle`（`cities/jaipur/gt_jaipur_jaigarh_fort.ink`）は、決めた値段を払います（`buy_map` ₹50・`fair_map` ₹40・`haggle_map` ₹30、`decline_map` は払わない）。払えない値段は次に安い値段に、どれも払えなければ「買わない」になります。どの結果が代わりを持つかは、Debug の部屋の「選べないことにする」に出ます。代わりの結果をたどって、いつも選べる結果に届かないときは `content:build` が止めます。
-- 関係値はゲームが動かしません。動かすのは、作者が結果の選択肢に書いた札（`# profile:`・`# rel:`）だけです。デートの knot の選択肢の組の代わりなら、どれにも `# profile:` が要ります（噛み合い。`choice_count` に数えます）。結果は腕前でなく「どう遊んだか」という態度にすると公平です。場面の中のゲーム（手伝いの knot・差し込み・案内・バトル）には、ふつう `# rel:` を書きません（書くなら結果ごとに別の軸にし、どれか1つが得にならないようにします。ビルドでは止めず、台本の点検で見ます）。失敗の結果も、面白いか意味のある場面にします。
+- 関係値はゲームが動かしません。動かすのは、作者が結果の選択肢に書いた札（`# profile:`・`# rel:`）だけです。噛み合いの選択肢の組の代わりなら、どれにも `# profile:` を付けます。結果は腕前でなく「どう遊んだか」という態度にすると公平です。場面の中のゲーム（手伝いの knot・差し込み・案内・バトル）には、ふつう `# rel:` を書きません（書くなら結果ごとに別の軸にし、どれか1つが得にならないようにします。ビルドでは止めず、台本の点検で見ます）。失敗の結果も、面白いか意味のある場面にします。
 - 「また今度」（`# later`）を書ける場面なら、結果の選択肢にも書けます。おまかせの結果を `# later` の選択肢にすると、おまかせではその場面がいつまでも終わらないので、`content:build` が注意を出します。
 - 遊び方は、ゲームが決めた流れで全てのゲームが同じです：説明のカード（題・何をどうするか・手の絵・長さ）→（練習 →「次は本番！」）→ 3・2・1・スタート → 遊び → 「そこまで！」→ 結果のカード（★はゲームによって出ます。表示だけで、物語には渡りません）→「次へ」（何もしなければ2.5秒で進みます）で結果の選択肢を選びます。結果のカードのヒロインの一言は、ゲームの定義に書いてあり、すぐ後の物語の台詞と重ならない短い一言です（どの分かれ道とも食い違わないように）。
 - セーブに新しいものは増えません（選択肢の所で保存され、ゲームの途中で読み込み直すと、ゲームを最初から遊びます）。遊んでいる間に別のタブへ移ると、時間で進むゲームは止まり、戻ると「続ける」が出ます。「中断する」（Esc）で、何も選ばずに開始のボタンへ戻れます。Debugモードがオンの間は、開始のボタンの下に結果ごとのボタンが出ます。
 
-書けない所：告白のデート（その knot と手伝いの knot。気持ちの答えが腕前や運で決まったように見えないように。告白の前後の差し込みの場面 `# at: date <告白>` には書けます）、クイズの問い・推理の資料を選ぶ所とその呼び口（クイズの欄・`-> reasoning ->` のすぐ前）、カタログの道中交流（テストだけが使う形）、特殊戦の主張・追及の手伝いの knot。
+書けない所：告白の場面（`# confession` の場面の knot と手伝いの knot。気持ちの答えが腕前や運で決まったように見えないように。告白の前後の場面 `# at: scene <告白>` には書けます）、クイズの問い・推理の資料を選ぶ所とその呼び口（クイズの欄・`-> reasoning ->` のすぐ前）、カタログの道中交流（テストだけが使う形）、特殊戦の主張・追及の手伝いの knot。
 
-次のときは `content:build` が止めます：ないゲーム（ゲームの一覧を出します）、結果に無い `auto`、`prefix` の形の誤り、知らないキー・同じキーが2回・値の無いキー・ゲームの引数に合わない値（そのキーの説明を出します）、無い背景や絵・その旅行編のものでない絵・人物の枠に jpg、選択肢に `# minigame:` を書いた、行の後に別の行が続いたり場面が終わったりして選択肢がすぐ来ない、選択肢が結果と1つずつ合わない（足りない・余分・`# option:` のない選択肢）、結果の選択肢が選べないことがあり、ゲームの代わりの結果をたどっても、いつも選べる結果に届かない、書けない所に書いた（告白のデートは理由を言います）、おまかせの結果をたどると、ほかの選択肢の組を通らずに同じゲームへ戻る（おまかせで進めなくなります）。
+次のときは `content:build` が止めます：ないゲーム（ゲームの一覧を出します）、結果に無い `auto`、`prefix` の形の誤り、知らないキー・同じキーが2回・値の無いキー・ゲームの引数に合わない値（そのキーの説明を出します）、無い背景や絵・その旅行編のものでない絵・人物の枠に jpg、選択肢に `# minigame:` を書いた、行の後に別の行が続いたり場面が終わったりして選択肢がすぐ来ない、選択肢が結果と1つずつ合わない（足りない・余分・`# option:` のない選択肢）、結果の選択肢が選べないことがあり、ゲームの代わりの結果をたどっても、いつも選べる結果に届かない、書けない所に書いた（告白の場面は理由を言います）、おまかせの結果をたどると、ほかの選択肢の組を通らずに同じゲームへ戻る（おまかせで進めなくなります）。
 
 例：インド編のメヘターブ・バーグのデート（`cities/agra/gt_agra_mehtab_bagh.ink`）。最後の一球の結果がデートの2回目の噛み合いで、振らなかったとき（`no_swing`）は、ソニアの「もう一球」の後、手伝いの knot `gt_agra_mehtab_bagh_another_ball`（`prefix again`、場面の中の選択）でもう一度だけ打ちます。噛み合いは1回の打席で1回だけです。新しいゲームを作る人の手順は [13 ミニゲームの仕組み](../docs/13_MINIGAMES.md#7-ゲームを足す手順作る人へ) にあります。
 
 ## 条件の書き方
 
-デートの開く条件 `when`・閉じる条件 `until`（デートの欄）と、道中交流の頭の札 `# when:`・`# until:` は、共通条件管理システムの同じ部品で書きます。ゲームは条件を1つの関数（`src/domain/conditions.ts` の `meets`）で判定し、条件が真になっても何も記録しません。条件を書かなければ「条件なし」です。下の表の部品は、どれも使えます。地図に出る条件（エピソード・特殊戦の欄の `when`）と、場面のInkの頭の札 `# when:`・`# until:`・`# requires:` も同じ部品です。登録の欄と頭の札では、部品を文字で1行に1つ書きます（例：`when: episode milano_galleria_episode`。欄の `when` はすべて、`until` はどれか。書ける文字は下の「場面の中の分岐」）。JSON（データファイル）では下の表の形で書きます。場面のInkの中では、同じ部品を文字で書いた `cond("…")` で分岐できます（下の「場面の中の分岐」）。
+場面（デートも）の頭の札 `# when:`・`# until:` は、共通条件管理システムの同じ部品で書きます。ゲームは条件を1つの関数（`src/domain/conditions.ts` の `meets`）で判定し、条件が真になっても何も記録しません。条件を書かなければ「条件なし」です。下の表の部品は、どれも使えます。地図に出る条件（エピソード・特殊戦の欄の `when`）と、場面のInkの頭の札 `# when:`・`# until:`・`# requires:` も同じ部品です。登録の欄と頭の札では、部品を文字で1行に1つ書きます（例：`when: episode milano_galleria_episode`。欄の `when` はすべて、`until` はどれか。書ける文字は下の「場面の中の分岐」）。JSON（データファイル）では下の表の形で書きます。場面のInkの中では、同じ部品を文字で書いた `cond("…")` で分岐できます（下の「場面の中の分岐」）。
 
 条件は、キーが1つだけのオブジェクトです。組み合わせは入れ子にできます。
 
@@ -918,7 +916,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 | （なくした：観光地を訪れた） | `landmarkVisited`（`visited <観光地>`）は2026-12-09（段階3c-2）でなくした。観光地へ行ったかは、地図の出来事が始める観光地の場面で `{ "sceneStarted": "<場面ID>" }`（`started <場面>`）か `{ "sceneSeen": "<場面ID>" }`（`seen <場面>`）と書く（書くと `content:build` がこの書き方を示して止まる） | — |
 | 場面を終えた | `{ "sceneDone": "<場面ID>" }` | 「また今度」以外で終えた場面（`# scene`） |
 | 場面を見た | `{ "sceneSeen": "<場面ID>" }` | どの選択肢でも最後まで見た場面（「また今度」も） |
-| デートを遊んだ | `{ "datePlayed": "<デートID>" }` | 遊んだデート |
+| （なくした：デートを遊んだ） | `datePlayed`（`date <デート>`）は2026-12-09（段階4b-2）でなくした。デートは場面なので、`{ "sceneDone": "<場面ID>" }`（`done <場面>`）で読む | — |
 | 場面が始まった | `{ "sceneStarted": "<場面ID>" }` | その場面を見ている間と、見た後（2026-12-09、段階2c-3b。なくした「エピローグが始まった」`epilogueStarted` の代わりに、エピローグの場面を書く。例：カムラのメモの6行目は `started gt_jaipur_epilogue`）。「エピローグを読んだ」`epilogueViewed` もなくし、`done <エピローグの場面>` で書く（終えると都市クリアなので `city <都市>` でもほぼ同じ） |
 | 品物 | `{ "item": { "id": "<品物ID>", "is": "held" } }` | 品物の状態（下の表） |
 | 時間帯 | `{ "time": "day" }`・`{ "time": "night" }` | `day` は9:00〜18:00、`night` は18:00から眠るまで（21:00の一日の終わりに休むときの、宿へ向かう移動と宿の「眠る前」の場面も夜） |
@@ -932,12 +930,12 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 | 使えるお金 | `{ "money": { "atLeast": 300 } }` | 旅行予算から帰りの交通費の取り置きを引いた額（`atMost` も） |
 | 恋の段階 | `{ "romanceStage": { "atLeast": 2 } }` | 今の段階（1〜4。`atMost` も） |
 | 交際している | `{ "couple": true }` | 告白が成立した |
-| 断られた後にデートをした | `{ "dateSinceRejection": true }` | 告白を断られてから、新しい通常デートか再交流を終えた。断られていないとき（最後の返事が断りでないとき）も真。関係値は読まない（2026-11-15。拒否の後に待たせる告白に書く） |
+| 断られた後にデートをした | `{ "dateSinceRejection": true }` | 告白を断られてから、`# on_done: count dates` を書いた場面を1つ以上終えた。断られていないとき（最後の返事が断りでないとき）も真。関係値は読まない（2026-11-15。拒否の後に待たせる告白に書く） |
 | 断られた | `{ "rejected": true }` | 最後の告白の返事が断りだった（2026-11-29）。告白し直して保留・成立になれば、成り立たなくなる |
 | 返事待ち | `{ "deferred": true }` | 最後の告白が保留で、彼女の返事がまだ（2026-12-09、段階4a。彼女の返事の場面 `# confession: answer` などに） |
-| 終えたデートの数 | `{ "datesCompleted": { "atLeast": 1 } }` | 旅全体で終えた通常デートと、再交流（3回まで）と、`# on_done: count dates` を書いた場面を終えた数（2026-12-09、段階4a）。恋の段階と告白が数えるのと同じ数（`atMost` も。0 も書ける）。関係値は読まない（2026-11-15） |
+| （なくした：終えたデートの数） | `datesCompleted`（`dates >= N`）は2026-12-09（段階4b-2）でなくした。`{ "count": { "name": "dates", "atLeast": 1 } }`（`count dates >= 1`）で読む（`# on_done: count dates` を書いた場面を終えた数。恋の段階と告白が数えるのと同じ数） | — |
 | 今告白すれば受け入れられる | `{ "confessionReady": true }` | 関係の値（親しさ・信頼・恋愛の意識）と終えたデートの数が、`romance/progression.json` の告白の条件を満たす。**隠れた関係値を読む**部品で、プレイヤーには値も、条件が満たされたかも見せない（2026-11-15。関係修復のデートなどに） |
-| 通常デートを今始められる | `{ "normalDateAvailable": true }` | この都市の通常デート（`kind` が `normal`）のどれかを今始められる：条件がそろい、まだ遊んでいない（移動・営業時間は数えない。ほかの場面の途中は偽）。通常デートの条件には書けない（自分を読み続けるので、`content:build` が止める）（2026-11-15。関係修復のデートなどに） |
+| （なくした：通常デートを今始められる） | `normalDateAvailable`（`normal_date_available`）は2026-12-09（段階4b-2）でなくした。デートは場面なので、それぞれの場面の条件を書く | — |
 | フラグ | `{ "flag": "<フラグID>" }` | 場面の `set:`・`on_done: set` で立てたフラグ（`::: flag` の欄で宣言する。どの都市でも読める） |
 | 会った | `{ "met": "<人物ID>" }` | 頭の `# person:` にその人の名前がある場面を見た（人物の欄 `::: person`） |
 | 名前付きの条件 | `{ "condition": "<名前>" }` | `progression/story.json` の `conditions` に名前を付けて書いた条件 |
@@ -956,12 +954,12 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 | `used` | 使った | どこでも |
 | `left_behind` | 都市を出るときに置いてきた | 同じ旅の、品物の都市より後の都市の条件だけ（品物の都市の中では決して真にならないので、ビルドが止める）。持ち歩く品物は置いていかないので、どこでもビルドが止める |
 
-例（期間限定の特別な出来事。ガッレリアの場面を終えてから、最後の晩餐の場面を終えるまで）。デートの欄では：
+例（期間限定の特別な出来事。ガッレリアの場面を終えてから、最後の晩餐の場面を終えるまで）。場面の頭の札では：
 
 ```
-when: count milano_stories >= 1
-when: done milano_galleria_01
-until: done milano_last_supper_01
+# when: count milano_stories >= 1
+# when: done milano_galleria_01
+# until: done milano_last_supper_01
 ```
 
 同じ条件を JSON で書くと：
@@ -971,10 +969,10 @@ until: done milano_last_supper_01
 "until": { "sceneDone": "milano_last_supper_01" }
 ```
 
-- デートは `when` が真で、`until` が偽で、恋愛の欄（`min_romance_stage`・`min_affection`・`needs_deferred`）を満たすときに開きます。一度地図に出た特別な出来事も、`until` が真になると閉じます（`needsDeferred` のデートは、保留が終わると閉じます）。始めた後のデートは、セーブを読み込み直しても条件を調べ直しません。
-- デートが開かない理由の文は今のままの順です（`when` のすぐ下の部品で、都市のクリア → 話（地図から行く場面）→ `until` → 断られた後の待ち（`dateSinceRejection`。「新しいひとときを過ごしてから、もう一度話せます。」） → 通常デートを選べる（`not normalDateAvailable`。「今は別のひとときを選べます。」） → そのほか）。ゲームは条件の中身や関係値を理由に出しません。Debugだけが、満たしていない部品を表示します。
+- 地図から行く場面（デートも）は、`# when:` がどれも真で、`# until:` がどれも偽のときに地図に出ます。一度地図に出た場面も、`# until:` が真になると閉じます。始めた後の場面は、セーブを読み込み直しても条件を調べ直しません。
+- 条件を満たさない場面は地図に出ず、ゲームは条件の中身や関係値を理由に出しません。Debugだけが、満たしていない部品を表示します（2026-12-09 の段階4b-2 で、デートが開かない理由の文はなくしました）。
 - 道中交流を置く時点は、Inkの頭の札 `# at:`・`# priority:` で書きます（[場面の時点と順番](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)）。
-- `npm run content:build` が止めるのは、形の誤り、存在しないID、旅行編が宣言していない乗り物（徒歩も数えない）、読める場所でない品物の `held`・`left_behind`、入手元のない品物、通常デートの条件（名前付きの条件の中も）の `normalDateAvailable`、互いを読み合って輪になる名前付きの条件（判定が終わらなくなる）です。止めずに注意として知らせるのは、決して満たされない条件（`never-offered`：観察だけで調べる交流が自分の観光地のエピソードやバトルを条件にしている、同じ旅の後の都市の進行を前の都市で読む、暦のない旅の `journeyDay`・`weekday`、互いを待つデート）と、行き先へ向かう移動で崩れうるデートの条件（`date-condition-trip`：地図は出かける前の状態で読み、着いた後は読み直さずに始まるので、着く頃には条件が成り立っていないことがある。例：昼だけのデートに夕方に出ると、夜に始まる。移動は時計を進め、乗った回数を足し、お金を減らすだけなので、`when` の昼（`time: day`）・お金の下限（`money` の `atLeast`）と、`until` の夜・乗った回数・お金の上限だけを知らせる。夜は眠るまで続くので、`when` の夜は知らせない（2026-11-29）。出来事の `endWindows` がどれも18:00までに終わるデートの時間帯も知らせない。時間や曜日で限るデートは、出来事の時間窓 `startWindows`・`endWindows` と、行き先の `openingWindows`・`closedWeekdays` で書けます。例：ジャイプールの返事のデート `gt_jaipur_date_answer` の `endWindows`（18:00までに終わる））です。
+- `npm run content:build` が止めるのは、形の誤り、存在しないID、旅行編が宣言していない乗り物（徒歩も数えない）、読める場所でない品物の `held`・`left_behind`、入手元のない品物、なくした部品（`date`・`dates`・`normal_date_available`。今の書き方を示します）、互いを読み合って輪になる名前付きの条件（判定が終わらなくなる）です。止めずに注意として知らせるのは、決して満たされない条件（`never-offered`：観察だけで調べる交流が自分の観光地のエピソードやバトルを条件にしている、同じ旅の後の都市の進行を前の都市で読む、暦のない旅の `journeyDay`・`weekday`）と、行き先へ向かう移動で崩れうる地図の条件（`map-condition-trip`：地図は出かける前の状態で読み、着いた後は読み直さずに始まるので、着く頃には条件が成り立っていないことがある。例：昼だけの場面に夕方に出ると、夜に始まる。移動は時計を進め、乗った回数を足し、お金を減らすだけなので、`when` の昼（`time: day`）・お金の下限（`money` の `atLeast`）と、`until` の夜・乗った回数・お金の上限だけを知らせる。夜は眠るまで続くので、`when` の夜は知らせない（2026-11-29）。出来事の `endWindows` がどれも18:00までに終わる場面の時間帯も知らせない。時間や曜日で限る場面は、出来事の時間窓 `startWindows`・`endWindows` と、行き先の `openingWindows`・`closedWeekdays` で書けます。例：ジャイプールの返事のデート `gt_jaipur_date_answer` の `endWindows`（18:00までに終わる））です。
 
 ### 場面の中の分岐
 
@@ -992,7 +990,7 @@ until: done milano_last_supper_01
 ```
 
 - `cond` の宣言（`EXTERNAL cond(text)`）と、Inkyで下書きを見るための代わりの関数（いつも偽）は、場所のファイルの1行目の `INCLUDE modules.ink`（`src/story/modules.ink`）にあるので、場面には書きません。代わりの関数はInkyだけが使い、ゲームは本当の値を渡します（宣言を自分で書いた1つの場面だけのファイルの形は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくしました）。
-- 書ける文字：`item <品物> held`（`obtained`・`gifted`・`used`・`left_behind`）、`seen <交流>`・`done <交流>`、`city <都市>`、`count <名前> >= 1`（`<=` も）、`date <デート>`・`started <場面>`、`time day`・`time night`、`day >= 2`（`<=` も）、`journey_day >= 5`、`weekday 5,6`、`rides <乗り物> >= 1`・`rented <乗り物>`、`rel affection >= 3`（`trust`・`spark`、`<=` も）、`money >= 300`（`<=` も）、`stage >= 2`（`<=` も）、`couple`、`date_since_rejection`、`rejected`、`deferred`、`dates >= 1`（`<=` も）、`confession_ready`、`normal_date_available`、`flag <フラグ>`、`met <人物>`、`condition <名前>`、`clue <手がかり>`、`tour <ツアー> by <販売>`、`outfit <服>`、`count <名前> >= 2`（`<=` も）、`comment <投稿>.<コメント>`（SNS のコメントが届いた）・`liked <投稿>`（主人公が SNS の投稿にいいねしている。[SNS の仕様](SNS_PLAN.md)）。それぞれ上の表の部品と同じ意味です。
+- 書ける文字：`item <品物> held`（`obtained`・`gifted`・`used`・`left_behind`）、`seen <交流>`・`done <交流>`、`city <都市>`、`count <名前> >= 1`（`<=` も）、`started <場面>`、`time day`・`time night`、`day >= 2`（`<=` も）、`journey_day >= 5`、`weekday 5,6`、`rides <乗り物> >= 1`・`rented <乗り物>`、`rel affection >= 3`（`trust`・`spark`、`<=` も）、`money >= 300`（`<=` も）、`stage >= 2`（`<=` も）、`couple`、`date_since_rejection`、`rejected`、`deferred`、`confession_ready`、`flag <フラグ>`、`met <人物>`、`condition <名前>`、`clue <手がかり>`、`tour <ツアー> by <販売>`、`outfit <服>`、`count <名前> >= 2`（`<=` も）、`comment <投稿>.<コメント>`（SNS のコメントが届いた）・`liked <投稿>`（主人公が SNS の投稿にいいねしている。[SNS の仕様](SNS_PLAN.md)）。それぞれ上の表の部品と同じ意味です。
 - 引数は、引用符で囲んだ文字だけです（変数や式は書けません）。
 - `npm run content:build` は、`cond` の文字を頭の札と同じ読み方で条件にし、ほかの条件と同じ検査（形・存在しない名前・品物の都市など）をして、誤りがあれば止めます。そのうえで、代表の組み合わせ（全部偽・全部真・1つだけ真）で、全部の道が最後まで進むかを確かめます。全部の組み合わせは確かめません。
 - 選択肢を選んだ直後の行の `cond` は、その選択肢の効果（品物を渡した・関係の値が変わった など）の後の状態を読みます。
@@ -1032,14 +1030,13 @@ until: done milano_last_supper_01
 
 | 書き方 | 時点 | 負の数（前） | 途中 | 正の数（後） |
 |---|---|---|---|---|
-| `date <デート>` | デート | デートの前 | `after date`：デートの後、「交際開始」の画面の前 | 画面の後（画面がなければデートの後） |
 | `depart <都市>` | 都市の出発（次の都市があるときだけ） | 品物を置いていく前（まだ渡せる・使える） | — | なし（次の都市の `arrive` の負の数に書く） |
 | `arrive <都市>` | 到着（最初の都市ではオープニング） | 都市の名前の絵（ロゴ）の前 | — | ロゴの後。到着の会話は `# priority: +1` に書き、その後の場面は `+2` から（2026-12-08、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3。都市に初めて着いたときだけロゴが出ます） |
 | `trip <乗り物>`（`walk` も。`from <場所>`・`to <場所>` で絞れる） | 移動 | 出発する場所で、動く前 | — | なし（行き先の時点の負の数に書く） |
 | `ticket <場所>` | 窓口（入場料のある行き先だけ） | 入場料を払った後、入る前 | — | なし |
 | `hotel`・`hotel <場所>` | 宿（「休む」） | 眠る前（宿に着いた時刻で読む） | — | 起きた後 |
 | `tour <ツアー> <行程>` | 参加中のツアーの行程（下の「ツアー」） | 区間：出発の前（語り・車の中の交流もここに番号の順で書く）／見学：観光地の場面の前 | — | 区間：着いた後／見学：結果の「ツアーを続ける」の後 |
-| `scene <場面>` | `# at:` のない場面（地図から行く場面と、`# then: <場面>` で続く場面。2026-12-08。都市フィナーレの場面とエピローグの場面もこれで、`finale <都市>`・`epilogue <都市>` は 2026-12-09 になくした。フィナーレの場面は頭の `# then: <エピローグの場面>` でエピローグへ続くので、フィナーレの後の場面は `scene <エピローグの場面>` の負の数に書く） | その場面の前 | — | その場面の後 |
+| `scene <場面>` | `# at:` のない場面（地図から行く場面と、`# then: <場面>` で続く場面。2026-12-08。都市フィナーレの場面とエピローグの場面もこれで、`finale <都市>`・`epilogue <都市>` は 2026-12-09 になくした。フィナーレの場面は頭の `# then: <エピローグの場面>` でエピローグへ続くので、フィナーレの後の場面は `scene <エピローグの場面>` の負の数に書く。デートと告白もこれで、`date <デート>` と `# priority: after date` は 2026-12-09 の段階4b-2 でなくした） | その場面の前 | — | その場面の後（告白が成立したときは「交際開始」の画面の後） |
 | `shop <店>` | 街歩きのお店の「店に入る」（下の「お店と服」。2026-11-26） | 本筋はなく、負の数・正の数の小さい順に流れる | — | （同じ） |
 | `observe <観察>` | 観察で「進む」を押したとき（場面の中の観察。2026-12-08。下の「[場面の中の観察](#場面の中の観察2026-12-08)」） | 本筋はなく、数の小さい順に流れ、終わると観察に戻る（同じ数はビルドの順） | — | （同じ） |
 

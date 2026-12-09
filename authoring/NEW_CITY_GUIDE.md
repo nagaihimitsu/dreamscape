@@ -85,7 +85,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | クイズ（観光地3問・フィナーレ5問） | クイズの場面（観光地の場面かフィナーレの場面）のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
 | 名前で話す人 | 都市の台本 `<旅行編>/cities/<都市ID>/<都市ID>.ink` の `::: person` の欄（SNS の `sns` は都市のデータファイルの `progression/story.json`） | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink`（同じフォルダの中なら、いくつに分けてもよい） | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
-| デート・行き先・思い出 | デートの knot のすぐ上の `::: date`・`::: destination` の欄、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。行き先の `nameEn`・`facts` とデートの `validationContexts` は都市のデータファイル | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
+| デート・行き先・思い出 | デートの場面（地図の出来事と同じIDの knot）、そのすぐ上の `::: destination` の欄、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。行き先の `nameEn`・`facts` は都市のデータファイル | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
 | 推理クイズB・C | 地図の出来事と同じIDの場面。推理の資料 `reasoning` は都市のデータファイルの `scenes/catalog.json` | 仕上げ（物語に合うときだけ） |
 | 道中交流・差し込みの場面の出典 | 場所のファイルの knot、データファイルの `scenes/catalog.json` | 仕上げ |
 | 品物 | 都市の台本 `<都市ID>.ink` の `::: item` の欄（条件つきの行のある `linesJa` は都市のデータファイルの `encounters/catalog.json`） | 仕上げ |
@@ -306,7 +306,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 目的：都市のすべての場面を、遊べる会話にする。
 - 前に要るもの：手順6（背景・地点・出来事のID）、手順7、手順8。対決の会話の完成にはクイズ（手順9）の問いの数が要る。
-- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。場面のIDは knot の名前（全旅行編で1つずつ）。登録の欄（`::: observation`・`::: person`・`::: date` など）は、その場面の knot のすぐ上に書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)）。
+- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。場面のIDは knot の名前（全旅行編で1つずつ）。登録の欄（`::: observation`・`::: person`・`::: destination` など）は、その場面の knot のすぐ上に書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)）。
 
 | 場面 | 置く場所のファイル | 頭の札と要点 |
 | --- | --- | --- |
@@ -316,11 +316,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 推理クイズB・C | その観光地（話のない観光地） | 観光地のクイズと同じ場面に `-> reasoning ->`。主張は `<場面>_claim`、追及は `<場面>_press`。地図に出る条件は `# when:` |
 | 時点に置くクイズの場面 | 時点の場所（駅前など） | 場面（`# scene`）の頭に相手の `# person:` と `# at:`・`# priority:`、任意の `# title:`・`# when:`・`# until:`・`# repeat:`・`# then:`。knot の中にクイズの欄と `-> reasoning ->`。`# when:` は番が来たときの条件。場面が終わると時点の次の手番へ続く（[CONTENT_GUIDE の「クイズの場面を時点に置く」](CONTENT_GUIDE.md#クイズの場面を時点に置く)） |
 | フィナーレ | 会場の地点（knot のIDは地図の出来事のID） | `# scene`（`# at:` は書かない）と相手の `# person:`、頭の `# then: <エピローグの場面>`（終えたらエピローグが続けて開く）。クイズの欄を5つ。前に流す場面は `# at: scene <フィナーレの場面>` の負の数、後の場面は `# at: scene <エピローグの場面>` の負の数に書く（2026-12-09） |
-| デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
-| 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
-| 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。デートの欄に `needs_deferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
+| デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可。knot は地図の出来事と同じID） | `# scene`（`# at:` は書かない）、`# title:`、地図に出る条件 `# when:`・`# until:`、デートとして数える `# on_done: count dates`。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。`# effect:` は書かない（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b。`::: date` の欄と `# scene: date` はなくした）。任意で `# hint:` |
+| 告白 | 同上 | 頭に `# confession`。`# profile:` とミニゲームは書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
+| 彼女の返事 | 同上 | 保留の後に告白し直せない都市に置く。頭に `# confession: answer` と `# when: deferred`。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
 | 道中交流・会話 | その場所 | `# scene`。`# at:`・`# priority:`（どちらも必須）、任意の `# title:`・`# when:`・`# until:`・`# repeat:`。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
-| ほかの時点の場面 | その場所 | `# at:` に `date`・`scene`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
+| ほかの時点の場面 | その場所 | `# at:` に `scene`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
 | エピローグ | 宿（`<頭>_epilogue`） | `# scene` と頭の `# on_done: clear`（終えると都市クリア）。フィナーレの場面の頭の `# then:` にこの knot の名前を書く（2026-12-09） |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |
 

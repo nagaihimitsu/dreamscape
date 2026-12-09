@@ -13,7 +13,6 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `seen <scene>` / `done <scene>` (a scene a bare `# scene` writes) | `sceneSeen` / `sceneDone` |
  * | `started <scene>` (the scene on screen or seen; docs/17 stage 2c-3b, for the epilogue's `epilogue_started`) | `sceneStarted` |
  * | `city <city>` | `cityCompleted` |
- * | `date <date>` | `datePlayed` |
  * | `time day` / `time night` | `time` |
  * | `day >= 2` / `day <= 3` | `cityDay` |
  * | `journey_day >= 5` / `journey_day <= 7` | `journeyDay` |
@@ -23,12 +22,10 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `money >= 300` / `money <= 0` (2a) | `money` |
  * | `stage >= 2` / `stage <= 3` (2a) | `romanceStage` |
  * | `couple` (2a) | `couple` |
- * | `date_since_rejection` (no rejection waits: a new ordinary date or a recovery since it; 2026-11-15) | `dateSinceRejection` |
+ * | `date_since_rejection` (no rejection waits: a date counted since it; 2026-11-15) | `dateSinceRejection` |
  * | `rejected` (the last confession's answer was a rejection; 2026-11-29) | `rejected` |
  * | `deferred` (the last confession was deferred, her answer waits; docs/17 stage 4a) | `deferred` |
- * | `dates >= 1` / `dates <= 3` (the completed dates the stages count; 2026-11-15) | `datesCompleted` |
  * | `confession_ready` (a confession would be accepted now; 2026-11-15) | `confessionReady` |
- * | `normal_date_available` (an ordinary date of the city can be started now; 2026-11-15) | `normalDateAvailable` |
  * | `flag <flag>` (3a) | `flag` |
  * | `met <person>` (3a) | `met` |
  * | `condition <name>` (3a) | `condition` |
@@ -77,7 +74,8 @@ function leafOf(words: string[]): Condition {
     case "episodes": throw new Error("The condition episodes <city> >= N is gone: write count <name> >= N, and # on_done: count <name> " +
       "in the head of each scene it counts (the stories of a city: count <city>_stories; docs/17 stage 3c-1)");
     case "city": return { cityCompleted: one("city <city>") };
-    case "date": return { datePlayed: one("date <date>") };
+    // The dates are scenes from docs/17 stage 4b: a date is done as its scene is, and the dates are a count.
+    case "date": throw new Error("The condition date <date> is gone: write done <scene> (a date is a scene; docs/17 stage 4b)");
     case "rented": return { rented: one("rented <mode>") };
     case "time": {
       const period = one("time day|night");
@@ -100,9 +98,10 @@ function leafOf(words: string[]): Condition {
     case "date_since_rejection": return rest.length ? fail("date_since_rejection") : { dateSinceRejection: true };
     case "rejected": return rest.length ? fail("rejected") : { rejected: true };
     case "deferred": return rest.length ? fail("deferred") : { deferred: true };
-    case "dates": return { datesCompleted: compared("dates >= N (or <= N)", 0, integer) };
+    case "dates": throw new Error("The condition dates >= N is gone: write count dates >= N (the scenes with # on_done: count dates; docs/17 stage 4b)");
     case "confession_ready": return rest.length ? fail("confession_ready") : { confessionReady: true };
-    case "normal_date_available": return rest.length ? fail("normal_date_available") : { normalDateAvailable: true };
+    case "normal_date_available": throw new Error("The condition normal_date_available is gone: write the scenes' own conditions " +
+      "(a date is a scene; docs/17 stage 4b)");
     case "flag": return { flag: one("flag <flag>") };
     case "met": return { met: one("met <person>") };
     case "condition": return { condition: one("condition <name>") };
@@ -149,15 +148,14 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
 
 const NAMED: Record<string, string> = {
   sceneSeen: "seen", sceneDone: "done", sceneStarted: "started",
-  cityCompleted: "city", datePlayed: "date",
+  cityCompleted: "city",
   rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
   snsLiked: "liked",
 };
 const FLAGS: Record<string, string> = {
   couple: "couple", dateSinceRejection: "date_since_rejection", rejected: "rejected", deferred: "deferred", confessionReady: "confession_ready",
-  normalDateAvailable: "normal_date_available",
 };
-const RANGES: Record<string, string> = { cityDay: "day", journeyDay: "journey_day", money: "money", romanceStage: "stage", datesCompleted: "dates" };
+const RANGES: Record<string, string> = { cityDay: "day", journeyDay: "journey_day", money: "money", romanceStage: "stage" };
 const range = (value: { atLeast?: number; atMost?: number }) => (value.atLeast !== undefined ? `>= ${value.atLeast}` : `<= ${value.atMost}`);
 
 /**

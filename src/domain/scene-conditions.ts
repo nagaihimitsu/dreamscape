@@ -1,4 +1,4 @@
-import { dates, sceneConditions, scenes } from "../content";
+import { sceneConditions, scenes } from "../content";
 import { knotOf, storyFileOf } from "../content/story-address";
 import { meets } from "./conditions";
 import type { GameState } from "./game-state-schema";
@@ -21,14 +21,9 @@ export function sceneConditionReader(state: Readonly<GameState>): ConditionReade
   };
 }
 
-/**
- * The story of the scene on screen, or null: the order of GameApp's screens (a scene, the date last; story-scene-change.ts). For Debug mode only:
- * it reads the content by ID, without the fingerprint checks of the scenes' own functions.
- */
+/** The story of the scene on screen, or null (for Debug mode). */
 export function activeSceneStoryId(state: Readonly<GameState>): string | null {
-  if (state.activeScene) return state.activeScene.storyId;
-  const date = state.activeDate;
-  return date ? dates.find((item) => item.id === date.dateId)?.storyId ?? null : null;
+  return state.activeScene?.storyId ?? null;
 }
 
 /** Each `cond("…")` text of the story, with whether it holds in `state` (for Debug mode; empty for a story without any). */

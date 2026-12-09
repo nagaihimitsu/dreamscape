@@ -2,100 +2,10 @@ import { ECONOMY_LEVELS, type EconomyLevel } from "./difficulty-names";
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { confessionThresholdsSchema } from "./journey-catalog";
-import { conditionSchema } from "./condition-schemas";
-import { storyAddressSchema } from "./story-address";
 import { imageRegionSchema } from "./tourism-schemas";
 
 const text = z.string().trim().min(1);
 const version = z.literal(1);
-/** The fields and values of a date validation context, whatever their order. */
-const validationContextKey = (context: object) =>
-  JSON.stringify(Object.entries(context).sort(([a], [b]) => a.localeCompare(b)));
-
-export const dateSchema = z
-  .object({
-    id,
-    /**
-     * `answer` (2026-11-13): her answer to a deferred confession, where she speaks first (needsDeferred). Like a
-     * confession, its outcome is fixed when it starts from the relationship state (decidesConfession), but never a deferral.
-     */
-    kind: z.enum(["normal", "special", "confession", "reassurance", "answer"]).default("normal"),
-    chapterId: id,
-    titleJa: text,
-    descriptionJa: text.default("ふたりで旅先を訪ねます。"),
-    /**
-     * After the date (2026-11-19 user decision): 前回までのあらすじ shows them
-     * when this date was the thing finished last (save `recapId`). `{player_name}`・`{heroine_name}` take the names
-     * set. Optional: without them the recap shows `titleJa` and `descriptionJa`.
-     */
-    clearTitleJa: text.optional(),
-    clearDescriptionJa: text.optional(),
-    minRomanceStage: z.number().int().min(1).max(4).default(1),
-    storyId: storyAddressSchema,
-    /** When the date opens (src/content/condition-schemas.ts); without it the date has no progress condition. */
-    when: conditionSchema.optional(),
-    /** When the date is over for good, even if it was unlocked: a true `until` closes it. */
-    until: conditionSchema.optional(),
-    /**
-     * The writer's hint (2026-11-13; also a date knot's head `# hint:`): while `when` does
-     * not hold yet and Debug mode is on, free time's row shows the date as a locked card with these words (date-rules.ts
-     * hintedLockedDates; players never see it: the date joins the row once it opens).
-     */
-    hintJa: text.optional(),
-    destinationId: id.optional(),
-    allowAfterEnding: z.boolean().optional(),
-    rewardOnlyOnce: z.boolean().default(true),
-    backgroundId: id,
-    minAffection: z.number().int().nonnegative().default(0),
-    repeatable: z.boolean().default(false),
-    recovery: z.boolean().optional(),
-    needsDeferred: z.boolean().default(false),
-    choiceCount: z.number().int().min(0).default(2),
-    effectCount: z.number().int().min(0).default(2),
-    validationContexts: z
-      .array(
-        z
-          .object({
-            romanceStage: z.number().int().min(1).max(4),
-            confessionReady: z.boolean(),
-            confessionResult: z.enum(["accepted", "deferred", "rejected"]).optional(),
-            memoryId: id.optional(),
-            memoryIds: z.array(id).optional(),
-            endingReached: z.boolean().optional(),
-          })
-          .strict(),
-      )
-      .min(1)
-      // Each context is validated in full; a repeated one only costs build time.
-      .refine(
-        (contexts) => new Set(contexts.map(validationContextKey)).size === contexts.length,
-        "Duplicate validation context",
-      )
-      .default([{ romanceStage: 1, confessionReady: false }]),
-  })
-  .strict()
-  .transform((date) => ({
-    ...date,
-    allowAfterEnding: date.allowAfterEnding ?? (date.kind === "normal"),
-  }))
-  .refine(
-    (date) => date.kind === "normal" || !date.destinationId,
-    "Destinations are for normal dates",
-  )
-  .refine(
-    (date) => date.kind !== "answer" || date.needsDeferred,
-    "Her answer (kind answer) answers a deferral: it needs needsDeferred: true",
-  );
-
-/**
- * The dates whose outcome is the confession status, fixed when they start from the relationship state (never random, no
- * `# profile:`, the 「交際開始」 screen after an acceptance): a confession, and her answer to a deferred one (`answer`).
- */
-export const decidesConfession = (date: { kind: string }): boolean => date.kind === "confession" || date.kind === "answer";
-
-export const dateCatalogSchema = z
-  .object({ schemaVersion: version, dates: z.array(dateSchema) })
-  .strict();
 export const effectSchema = z
   .object({
     id,
@@ -241,7 +151,6 @@ export const presentationSchema = z
   })
   .strict();
 
-export type DateDefinition = z.infer<typeof dateSchema>;
 export type EffectDefinition = z.infer<typeof effectSchema>;
 export type Presentation = z.infer<typeof presentationSchema>;
 

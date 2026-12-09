@@ -5,8 +5,6 @@ import { dateDestinationSchema, dateDestinationsSchema } from "../src/content/da
 import {
   balanceSchema,
   citySchema,
-  dateCatalogSchema,
-  dateSchema,
   effectCatalogSchema,
   effectSchema,
   responseProfileSchema,
@@ -33,8 +31,6 @@ import { loadContentSources, parseCatalog } from "./content-sources";
 import { errorText } from "./cli-error";
 
 const schemas = {
-  date: dateSchema,
-  "date-catalog": dateCatalogSchema,
   "date-destination": dateDestinationSchema,
   "date-destinations": dateDestinationsSchema,
   effect: effectSchema,
@@ -55,7 +51,6 @@ export type ContentType = keyof typeof schemas | "ink" | "data";
 /** The schema type of each catalog kind a data file's `catalogs` may give and this tool knows. */
 const CATALOG_TYPES: Partial<Record<MergedKind, keyof typeof schemas>> = {
   "tourism/catalog.json": "tourism-catalog",
-  "romance/date_catalog.json": "date-catalog",
   "romance/date_destinations.json": "date-destinations",
   "romance/effect_catalog.json": "effect-catalog",
   "romance/response_profiles.json": "response-profiles",

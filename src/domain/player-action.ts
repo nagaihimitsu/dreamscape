@@ -12,7 +12,7 @@ import {
 } from "./scene";
 import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
 import { frameCall } from "../story/runtime";
-import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
+import type { GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
 import { discoverClue, getDiscoverableClueIds } from "./tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "./travel-destinations";
@@ -86,17 +86,13 @@ export type PlayerAction =
   | { kind: "scene_evidence_submit" }
   // A line's # minigame: in any of those scenes (ChoicePoint, docs/13 1.5): played, its outcome takes its choice.
   | { kind: "minigame"; outcome: string }
-  // Dates: RomanceScene.
-  | { kind: "date_choose"; index: number }
-  | { kind: "date_next" }
-  | { kind: "date_finish" }
-  // The 「交際開始」 screen (a step of the date's occasion, 3.9 (c)).
+  // The 「交際開始」 screen (after a `# confession` scene the heroine accepts).
   | { kind: "romance_close" };
 
 /**
  * What the player can do now: every enabled control of the screen this state shows, built from
  * the same availability rules the screens use (GameApp picks the screen by the same order:
- * scene, date, free time). Used by the exploration tests;
+ * scene, free time). Used by the exploration tests;
  * when a screen gains or changes a control, change this list with it. Free time at the day's end
  * (21:00 or later, getDayEnd) offers what its night screen does: the night actions open now and
  * the rest by its one way home (alone when there is none: the game then rests by itself).
@@ -115,12 +111,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
       return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
         .map((choice) => ({ kind: "scene_choose", index: choice.index }));
     return [sceneCanFinish(state) ? { kind: "scene_finish" } : { kind: "scene_next" }];
-  }
-  const date = state.activeDate;
-  if (date) {
-    if (date.frame.choices.length) return played ?? date.frame.choices.filter((choice) => dateChoiceDisplay(state, choice.index).show === "open")
-      .map((choice) => ({ kind: "date_choose", index: choice.index }));
-    return [date.frame.ended ? { kind: "date_finish" } : { kind: "date_next" }];
   }
   const dayEnd = getDayEnd(state);
   if (dayEnd) return [...dayEnd.actions.flatMap((action) => nightPlayerActions(state, action)),
@@ -150,12 +140,11 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  scene: "scene_choose", date: "date_choose",
+  scene: "scene_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
   scene: (state, index) => getSceneOptionAvailability(state, index).available,
-  date: (state, index) => dateChoiceDisplay(state, index).show === "open",
 } as const satisfies Record<MiniGameScene, (state: GameState, index: number) => boolean>;
 
 /**
@@ -243,9 +232,6 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
         const choice = miniGameOutcomeChoice(state, action.outcome);
         return choice ? playerActionChange({ kind: CHOOSE_ACTION[choice.scene], index: choice.index }, nextRoll)(state) : state;
       }
-      case "date_choose": return chooseDate(state, action.index, revision);
-      case "date_next": return advanceDate(state, revision);
-      case "date_finish": return finishDate(state, revision);
       case "romance_close": return closeRomanceEnding(state, revision, nextRoll);
     }
   };

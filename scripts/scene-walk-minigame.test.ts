@@ -19,7 +19,7 @@ function walk(body: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}
   const source = `${top}\n=== smp_x_date ===\n# scene\n# at: scene x\n# priority: +1\n${body}`;
   const file = readPlaceFile("places/smp_x_tower", source);
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-  const scene = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x", folderCityId: "x" })[0].entry;
+  const scene = placeScenes({ file, compiled, landmarkCity: () => "x", folderCityId: "x" })[0].entry;
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
     ...(scene.when ? { when: scene.when } : {}), itemIds: [], memoryIds: [], ...extra });
 }
@@ -139,7 +139,7 @@ describe("a line's # minigame: in the scene walk", () => {
     const people = [{ id: "smp_x_toma", cityId: "x", nameJa: "トーマ", characterId: "smp_x_toma_art" }];
     const uses: MiniGameUse[] = [];
     walk(`# speaker: smp_x_toma\nBowl to me.\n# minigame: cricket_batting auto edge\n# speaker: narrator\nBowl.\n${choices()}- -> END\n`, {
-      context: { ...context, personIds: ["smp_x_toma"] }, stage: { kind: "scene", people },
+      context: { ...context, personIds: ["smp_x_toma"] }, stage: { people },
       scene: { id: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
     expect(uses[0]?.person).toBe("smp_x_toma_art");
   });

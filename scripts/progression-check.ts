@@ -61,11 +61,6 @@ export type ProgressionContent = {
    */
   clues?: readonly { id: string; landmarkId: string }[];
   /**
-   * `repeatable` and `rewardOnlyOnce` (romance/date_catalog.json): a date that can be played again (a special date, repeatable)
-   * and is not a replay then (not reward-only-once) applies its choices' tags again (game.ts), its clues among them.
-   */
-  dates: readonly { id: string; chapterId: string; kind: string; when?: Condition; repeatable?: boolean; rewardOnlyOnce?: boolean }[];
-  /**
    * Each city's travel: the hotel, the map events' places and admissions, the routes' fares, the starting budget, and the
    * tour-only places (`access: "tour"`, tour stage 2a), whose events only a tour reaches.
    */
@@ -84,8 +79,8 @@ export type ProgressionContent = {
   clearSceneIds?: readonly string[];
   /**
    * The scenes a city's clear comes from (docs/17 stage 2c-3b): one that clears it, or one whose `# then:` (head or choice) goes on
-   * to such a scene (a map scene to the epilogue): a map scene (`mapSceneId`: its ID), or an inserted scene with its `when` at its
-   * dates, or around map scenes (`afterSceneIds`: its `# at: scene`, the map scenes of its `# at: place`).
+   * to such a scene (a map scene to the epilogue): a map scene (`mapSceneId`: its ID), or an inserted scene with its `when` around
+   * map scenes (`afterSceneIds`: its `# at: scene`, the map scenes of its `# at: place`).
    */
   clearStarters?: readonly ClearStarter[];
 };
@@ -96,7 +91,7 @@ export type MapScene = { id: string; cityId: string; when?: Condition };
 export type SceneCount = { sceneId: string; cityId?: string; names: readonly string[]; repeat?: "once" | "always" };
 /** A scene a city's clear comes from (ProgressionContent.clearStarters). */
 export type ClearStarter = { sceneId: string; cityId: string; mapSceneId?: string; afterSceneIds?: readonly string[];
-  dateIds?: readonly string[]; when?: Condition;
+  when?: Condition;
   /**
    * Stage 4: at the city's arrival (once, as the city starts: `when` read at the start), or at a moment that comes again whenever
    * the player rests, travels or enters (`anytime`).
@@ -114,13 +109,12 @@ export function mapScenesOf(scenes: readonly { id: string; kind: string; cityId?
     .map((scene) => ({ id: scene.id, cityId: scene.cityId!, ...(scene.when ? { when: scene.when } : {}) }));
 }
 
-/** What clearStartersOf reads of the journeys: each city's map events and routes, the dates' IDs. */
+/** What clearStartersOf reads of the journeys: each city's map events and routes. */
 export type ClearPlaces = {
   travel: readonly { cityId: string; events: readonly { id: string; placeId: string; admissionCost?: number }[];
     routes: readonly { fromPlaceId: string; toPlaceId: string; mode: string }[] }[];
-  dateIds: readonly string[];
 };
-type StarterScene = { id: string; cityId: string; at: readonly Readonly<Record<string, string>>[]; main?: Readonly<Record<string, string>>;
+type StarterScene = { id: string; cityId: string; at: readonly Readonly<Record<string, string>>[];
   when?: Condition; then?: { scene: string } | { move: string }; options: readonly { then?: { scene: string } | { move: string }; clear?: boolean }[];
   done: { clear?: boolean } };
 
@@ -145,14 +139,11 @@ export function clearStartersOf(scenes: readonly StarterScene[], mapScenes: read
       ("trip" in moment && routes.some((route) => route.fromPlaceId !== route.toPlaceId && route.mode === moment.trip &&
         (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to))) ||
       ("ticket" in moment && eventsAt(moment.ticket).some((event) => (event.admissionCost ?? 0) > 0));
-    const dateIds = [...(scene.main?.date ? [scene.main.date] : []), ...scene.at.flatMap((moment) => "date" in moment ? [moment.date]
-      : "place" in moment ? eventsAt(moment.place).filter((event) => places.dateIds.includes(event.id)).map((event) => event.id) : [])];
     // Around map scenes (docs/17 stage 2b): its # at: scene, and the map scenes of its # at: place.
     const afterSceneIds = [...new Set(scene.at.flatMap((moment) => "scene" in moment ? (mapScenes.some((item) => item.id === moment.scene) ? [moment.scene] : [])
       : "place" in moment ? scenesAt(moment.place) : []))];
     return { sceneId: scene.id, cityId: scene.cityId,
       ...(!scene.at.length && mapScenes.some((item) => item.id === scene.id) ? { mapSceneId: scene.id } : {}),
-      ...(dateIds.length ? { dateIds } : {}),
       ...(afterSceneIds.length ? { afterSceneIds } : {}),
       // Stage 4: at an arrival (once, as the city starts), or at a moment that comes again.
       ...(scene.at.some((moment) => "arrive" in moment) ? { atArrival: true } : {}),
@@ -168,19 +159,18 @@ export function sceneCountsOf(scenes: readonly { id: string; cityId?: string; re
 }
 
 /**
- * A scene that gives, gives away or uses items, gives clues or opens an observation: a main scene (`main`: its main part) or an
- * inserted scene (`at`: the moments it runs at, from its `# at:`). `sceneId` is the scene's ID (an inserted scene's encounter has
- * the same ID). `clues` (2026-11-18): the clues its `# clue:` choices and `# on_done: clue` record, `choiceClues` those of its choices
- * (a date played again may give them again; its `# on_done:` only once); `repeat`: an inserted scene's `# repeat:` (a scene
- * played once gives nothing more once it is done); `observe`: the observation its `-> observe ->` opens (docs/17 stage 3a).
+ * A scene that gives, gives away or uses items, gives clues or opens an observation (`at`: the moments it runs at, from its
+ * `# at:`; none: the map or a `# then:` starts it). `sceneId` is the scene's ID. `clues` (2026-11-18): the clues its `# clue:`
+ * choices and `# on_done: clue` record, `choiceClues` those of its choices; `repeat`: its `# repeat:` (a scene played once gives
+ * nothing more once it is done); `observe`: the observation its `-> observe ->` opens (docs/17 stage 3a).
  */
 /** A scene's items and clues; a journey's scene (journey.ink, no city; docs/16 stage 4a-2) is counted in no city's check. */
 export type SceneItems = { sceneId: string; cityId?: string; gives: readonly string[]; spends: readonly string[]; clues?: readonly string[];
-  choiceClues?: readonly string[]; repeat?: "once" | "always"; main?: Readonly<Record<string, string>>; at?: readonly Readonly<Record<string, string>>[];
+  choiceClues?: readonly string[]; repeat?: "once" | "always"; at?: readonly Readonly<Record<string, string>>[];
   observe?: string };
 
 /** The scenes' items and clues as the check reads them (ProgressionContent.sceneItems), from the scene list content:build makes. */
-export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; repeat?: "once" | "always"; main?: Record<string, string>; at: readonly Record<string, string>[];
+export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; repeat?: "once" | "always"; at: readonly Record<string, string>[];
   done: { items?: readonly string[]; use?: readonly string[]; clues?: readonly string[] }; observe?: string;
   options: readonly { give?: { item: string }; use?: string; items?: readonly string[]; clues?: readonly string[] }[] }[]): SceneItems[] {
   const choiceCluesOf = (scene: (typeof scenes)[number]) => [...new Set(scene.options.flatMap((option) => option.clues ?? []))];
@@ -195,7 +185,7 @@ export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; rep
       return { sceneId: scene.id, cityId: scene.cityId, gives: givesOf(scene),
         spends: [...(scene.done.use ?? []), ...scene.options.flatMap((option) => [option.give?.item, option.use].filter((id): id is string => !!id))],
         ...(clues.length ? { clues } : {}), ...(choiceClues.length ? { choiceClues } : {}), ...(scene.repeat ? { repeat: scene.repeat } : {}),
-        ...(scene.observe ? { observe: scene.observe } : {}), ...(scene.main ? { main: scene.main } : { at: scene.at }) };
+        ...(scene.observe ? { observe: scene.observe } : {}), at: scene.at };
     });
 }
 
@@ -208,7 +198,7 @@ export type ProgressionSnapshot = {
   exact: boolean;
   cities: ReadonlySet<string>;
   /** The scenes done (doneSceneIds) and seen (seenSceneIds). */
-  encounters: ReadonlySet<string>; seenEncounters: ReadonlySet<string>; dates: ReadonlySet<string>;
+  encounters: ReadonlySet<string>; seenEncounters: ReadonlySet<string>;
   items: Readonly<Record<string, string>>;
   /** The counts the scenes added to (`# on_done: count`). */
   counts: Readonly<Record<string, number>>;
@@ -232,10 +222,10 @@ type City = {
 };
 
 /** Leaves of the romance (decision: お答え1). */
-const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected", "deferred"];
+const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "confessionReady", "rejected", "deferred"];
 /** Leaves whose record never turns back once true. */
 const MONOTONE: readonly LeafKind[] = ["cityCompleted",
-  "sceneDone", "sceneSeen", "sceneStarted", "datePlayed", "couple", "rented", "clue"];
+  "sceneDone", "sceneSeen", "sceneStarted", "couple", "rented", "clue"];
 
 /** How a run of the check reads some leaves (the warnings' "what if" runs). */
 type Mode = {
@@ -250,40 +240,28 @@ type Mode = {
 };
 
 /**
- * A source of an item and what it waits for: a map scene played (`mapSceneId`), the city's clear (the epilogue,
- * a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog encounter). `mainPath`: a
+ * A source of an item and what it waits for: a map scene played (`mapSceneId`; a date among them), the city's clear (the
+ * epilogue, a departure's scenes); none: always there (an arrival, a hotel, a trip, a catalog encounter). `mainPath`: a
  * scene a Debug or walk start at a later city plays (the arrival's, a map scene, the epilogue: a city is cleared by it, and left only
  * after the clear).
  */
-type ItemSource = { mapSceneId?: string; afterClear?: boolean; dateId?: string; mainPath?: boolean };
+type ItemSource = { mapSceneId?: string; afterClear?: boolean; mainPath?: boolean };
 /**
  * A source of a clue (2026-11-18): when it comes, as an item's, and whether it is over in the real records of an exact
  * snapshot (`over`: a scene played once and done, a main part already played; an observation is never counted as over).
  */
 type ClueSource = ItemSource & { over?: (now: ProgressionSnapshot) => boolean };
 
-/**
- * Whether a scene that gives `clueId` has given it for the last time, by the records of an exact snapshot. A date played once is
- * over, unless it can be played again and is no replay then (a repeatable special date not reward-only-once, game.ts) while one
- * of its choices gives the clue: a choice's tags apply on each such play (its `# on_done:` only on the first).
- */
-function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: string, clueId: string): (now: ProgressionSnapshot) => boolean {
-  const main = scene.main;
-  if (main?.date) {
-    const date = content.dates.find((item) => item.id === main.date);
-    const again = !!date && date.kind !== "normal" && !!date.repeatable && !date.rewardOnlyOnce && !!scene.choiceClues?.includes(clueId);
-    return (now) => !again && now.dates.has(main.date);
-  }
+/** Whether a scene that gives a clue has given it for the last time, by the records of an exact snapshot: played once and done. */
+function sceneOver(scene: SceneItems): (now: ProgressionSnapshot) => boolean {
   return (now) => (scene.repeat ?? "once") === "once" && now.encounters.has(scene.sceneId);
 }
 
 /**
- * The sources of a scene's items: one per main part, or one per moment the inserted scene runs at (any of them gives it). `seen`:
- * the scenes already followed (an observation's scenes run as the scenes that open it run).
+ * The sources of a scene's items: one per moment the scene runs at (any of them gives it). `seen`: the scenes already followed (an
+ * observation's scenes run as the scenes that open it run).
  */
 function sceneSources(content: ProgressionContent, scene: SceneItems, seen: ReadonlySet<string> = new Set()): ItemSource[] {
-  const main = scene.main;
-  if (main) return [{ dateId: main.date }];
   // A map scene (docs/17 stage 3c-1) comes once it is played; a city's epilogue (a clear scene, 2c-3b) with the clear, and a
   // later-city start reads it (a city is left only after its clear); another scene without # at: (docs/17 stage 2b): a
   // # then: <scene> starts it as the city is played.
@@ -293,15 +271,13 @@ function sceneSources(content: ProgressionContent, scene: SceneItems, seen: Read
   return (scene.at ?? []).flatMap((moment): ItemSource[] => {
     // An observation (docs/17 stage 3a): as the scenes that open it run.
     if ("observe" in moment) return observerSources(content, moment.observe, new Set([...seen, scene.sceneId]));
-    if ("date" in moment) return [{ dateId: moment.date }];
     if ("depart" in moment) return [{ afterClear: true }];
     // Around another scene (docs/17 stage 2b): a map scene's once it is played, the epilogue's with the clear.
     if ("scene" in moment) return [mapSceneOf(content, moment.scene) ? { mapSceneId: moment.scene } : clearScene(content, moment.scene) ? { afterClear: true } : {}];
     if ("place" in moment) {
-      // A place's scene runs at its dates and its map scenes (stage 4).
+      // A place's scene runs at its map scenes (stage 4; the dates among them).
       const events = travel?.events.filter((event) => event.placeId === moment.place) ?? [];
       const sources = events.flatMap((event): ItemSource[] => {
-        if (content.dates.some((date) => date.id === event.id)) return [{ dateId: event.id }];
         const map = mapSceneOf(content, event.id);
         return map ? [{ mapSceneId: map.id }] : [];
       });
@@ -386,7 +362,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
   const clueSources = new Map<string, ClueSource[]>();
   const addClueSource = (clueId: string, source: ClueSource) => clueSources.set(clueId, [...(clueSources.get(clueId) ?? []), source]);
   for (const scene of scenes) for (const id of scene.clues ?? []) for (const source of sceneSources(content, scene))
-    addClueSource(id, { ...source, over: sceneOver(content, scene, cityId, id) });
+    addClueSource(id, { ...source, over: sceneOver(scene) });
   for (const clue of content.clues ?? []) {
     if (content.landmarks.find((item) => item.id === clue.landmarkId)?.cityId !== cityId) continue;
     for (const source of observerSources(content, clue.landmarkId)) addClueSource(clue.id, source);
@@ -430,12 +406,10 @@ function judgeLeaf(content: ProgressionContent, city: City, now: ProgressionSnap
   if (!mode.fragile) return truth;
   // The parts that may turn false for good (3.3 「二度と満たされなくなるおそれ」).
   if (MONOTONE.includes(kind) || ("romanceStage" in leaf && leaf.romanceStage.atLeast !== undefined) ||
-      ("datesCompleted" in leaf && leaf.datesCompleted.atLeast !== undefined) || ("count" in leaf && leaf.count.atMost === undefined)) return { ...truth, canFalse: false };
-  // An ordinary date that can be started (normalDateAvailable) is gone for good once the city's dates are played.
+      ("count" in leaf && leaf.count.atMost === undefined)) return { ...truth, canFalse: false };
   if (("money" in leaf && leaf.money.atLeast !== undefined) || ("item" in leaf && leaf.item.is === "held" && spentOnTheWay(content, city, leaf.item.id)) ||
       ("cityDay" in leaf && leaf.cityDay.atMost !== undefined) || ("journeyDay" in leaf && leaf.journeyDay.atMost !== undefined) ||
-      ("romanceStage" in leaf && leaf.romanceStage.atMost !== undefined) || ("datesCompleted" in leaf && leaf.datesCompleted.atMost !== undefined) ||
-      ("count" in leaf && leaf.count.atMost !== undefined) || "normalDateAvailable" in leaf)
+      ("romanceStage" in leaf && leaf.romanceStage.atMost !== undefined) || ("count" in leaf && leaf.count.atMost !== undefined))
     return { ...truth, canTrue: false };
   return truth;
 }
@@ -448,20 +422,20 @@ function fact(content: ProgressionContent, city: City, now: ProgressionSnapshot,
   return { canTrue: cameBefore(content, factCity, city) || isNow, canFalse: !isNow };
 }
 
-/** Whether a source comes in the reach: it needs no main part, or its map scene or the clear is reached (a date: some day). */
-const comes = (reach: Reach, source: ItemSource, mode: Mode) =>
-  (!source.mapSceneId || reach.scenes.has(source.mapSceneId)) && (!source.afterClear || reach.clear) && (!source.dateId || !mode.noRomance);
+/** Whether a source comes in the reach: it needs no map scene, or its map scene or the clear is reached. */
+const comes = (reach: Reach, source: ItemSource) =>
+  (!source.mapSceneId || reach.scenes.has(source.mapSceneId)) && (!source.afterClear || reach.clear);
 /** Whether a source of the item comes in the reach. */
-const sourceReached = (city: City, reach: Reach, itemId: string, mode: Mode = {}) => (city.itemSources.get(itemId) ?? []).some((source) => comes(reach, source, mode));
+const sourceReached = (city: City, reach: Reach, itemId: string) => (city.itemSources.get(itemId) ?? []).some((source) => comes(reach, source));
 
 /**
  * Whether the clue can still be recorded (2026-11-18): a source in the city that comes in the reach (in an exact snapshot, one
  * not over yet), or, from a city's start, a source in an earlier city of the journey that comes there, playing that city from
- * its start in the same mode (without the romance: no date; a Debug or walk start at this city: only its main path, as an
+ * its start in the same mode (without the romance: no romance part true; a Debug or walk start at this city: only its main path, as an
  * item's; earlierSourceReachable). A clue no scene gives and no observation finds is never recorded.
  */
 function clueMayCome(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, clueId: string, mode: Mode): boolean {
-  if ((city.clueSources.get(clueId) ?? []).some((source) => comes(reach, source, mode) && !(now.exact && source.over?.(now)))) return true;
+  if ((city.clueSources.get(clueId) ?? []).some((source) => comes(reach, source) && !(now.exact && source.over?.(now)))) return true;
   if (now.exact || !city.journeyId) return false;
   return earlierClueSources(content, city).some(({ cityId }) => earlierClueReachable(content, cityId, clueId, mode));
 }
@@ -477,7 +451,7 @@ function earlierClueReachable(content: ProgressionContent, cityId: string, clueI
   if (!sources.length) return false;
   const earlierMode: Mode = mode.noRomance ? { noRomance: true } : {};
   const reach = reachCity(content, city, startSnapshot(), earlierMode);
-  return sources.some((source) => comes(reach, source, earlierMode) && (!mode.noEarlierItems || !!source.mainPath));
+  return sources.some((source) => comes(reach, source) && (!mode.noEarlierItems || !!source.mainPath));
 }
 
 /** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival's, a map scene, the epilogue (the item design §2.5 9). */
@@ -506,7 +480,7 @@ function spentOnTheWay(content: ProgressionContent, city: City, itemId: string):
 function earlierSourceReachable(content: ProgressionContent, cityId: string, itemId: string, mode: Mode): boolean {
   const city = cityModel(content, cityId);
   const earlierMode: Mode = mode.noRomance ? { noRomance: true } : {};
-  return sourceReached(city, reachCity(content, city, startSnapshot(), earlierMode), itemId, earlierMode);
+  return sourceReached(city, reachCity(content, city, startSnapshot(), earlierMode), itemId);
 }
 
 function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, leaf: Leaf, mode: Mode = {}): Truth {
@@ -528,14 +502,12 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     return { canTrue: (atLeast === undefined || most >= atLeast) && (atMost === undefined || have <= atMost),
       canFalse: (atLeast !== undefined && have < atLeast) || (atMost !== undefined && most > atMost) };
   }
-  if ("datePlayed" in leaf)
-    return fact(content, city, now, content.dates.find((item) => item.id === leaf.datePlayed)?.chapterId, now.dates.has(leaf.datePlayed), true);
   if ("item" in leaf) {
     const { id, is } = leaf.item;
     const status = now.items[id];
     const itemCity = content.items.find((item) => item.id === id)?.cityId;
     // Started here (a Debug or walk start), the earlier cities were played along their main path: an item only an optional
-    // date, inserted scene or encounter gives there has no records.
+    // inserted scene or encounter gives there has no records.
     if (mode.noEarlierItems && itemCity !== undefined && itemCity !== city.id && journeyOf(content, itemCity)?.id === city.journeyId &&
         orderOf(content, itemCity) < city.order && !onMainPath(content, itemCity, id)) return { canTrue: false, canFalse: true };
     const carried = carriedFromEarlier(content, city, id);
@@ -548,8 +520,8 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     if (carried && now.exact && (is === "gifted" || is === "used"))
       return { canTrue: status === is || (status === "held" && city.itemSpends.has(id)), canFalse: status !== is };
     if (itemCity !== city.id) return now.exact ? { canTrue: status === is || (is === "obtained" && !!status), canFalse: !(status === is || (is === "obtained" && !!status)) } : both;
-    const obtainable = !status && sourceReached(city, reach, id, mode);
-    if (is === "obtained") return { canTrue: !!status || sourceReached(city, reach, id, mode), canFalse: !status };
+    const obtainable = !status && sourceReached(city, reach, id);
+    if (is === "obtained") return { canTrue: !!status || sourceReached(city, reach, id), canFalse: !status };
     if (is === "held") return { canTrue: status === "held" || obtainable, canFalse: true };
     if (is === "left_behind") return { canTrue: status === is, canFalse: status !== is };
     return { canTrue: status === is || ((status === "held" || obtainable) && city.itemSpends.has(id)), canFalse: status !== is };
@@ -569,22 +541,20 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     canFalse: leaf.romanceStage.atLeast === undefined || now.romanceStage < leaf.romanceStage.atLeast };
   if ("couple" in leaf) return { canTrue: true, canFalse: !now.couple };
   if ("rented" in leaf) return both;
-  // time, weekday, rides, relationship, a rejection (rejected) and the wait after it (dateSinceRejection), the completed dates (datesCompleted;
-  // the snapshot keeps no count), a confession that would succeed (confessionReady), an ordinary date that can be started
-  // (normalDateAvailable): they come round, or either way (3.3 check 9).
+  // time, weekday, rides, relationship, a rejection (rejected) and the wait after it (dateSinceRejection), a confession that would
+  // succeed (confessionReady): they come round, or either way (3.3 check 9).
   return both;
 }
 
 /**
  * How much the scenes that may still come can add to the count (Infinity: one that repeats always): the city's map scenes in the
- * reach not done yet, its other scenes and a journey's (some day), a date's (without the romance: none), and an earlier city's
+ * reach not done yet, its other scenes and a journey's (some day), and an earlier city's
  * (from a city's start; in an exact snapshot, only the round trip's other city, where the party may still go).
  */
 function countMayAdd(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, name: string, mode: Mode): number {
   let more = 0;
   for (const scene of (content.sceneCounts ?? []).filter((item) => item.names.includes(name))) {
-    const comes = content.dates.some((date) => date.id === scene.sceneId) ? !mode.noRomance
-      : scene.cityId === city.id ? !mapSceneOf(content, scene.sceneId) || reach.scenes.has(scene.sceneId)
+    const comes = scene.cityId === city.id ? !mapSceneOf(content, scene.sceneId) || reach.scenes.has(scene.sceneId)
       : scene.cityId === undefined ? true
       : now.exact ? roundTripPartner(content, city.id) === scene.cityId : cameBefore(content, scene.cityId, city);
     if (!comes) continue;
@@ -623,7 +593,7 @@ function reachCity(content: ProgressionContent, city: City, now: ProgressionSnap
 export function startSnapshot(): ProgressionSnapshot {
   const none = new Set<string>();
   return { exact: false, cities: none, encounters: none, seenEncounters: none,
-    dates: none, items: {}, counts: {}, clues: none, couple: false, romanceStage: 1, cityDay: 1, money: 0 };
+    items: {}, counts: {}, clues: none, couple: false, romanceStage: 1, cityDay: 1, money: 0 };
 }
 
 /** Whether the city's clear can still come (or the city is cleared) from the snapshot. */
@@ -640,18 +610,15 @@ const checkedCities = (content: ProgressionContent) =>
 
 /**
  * Whether a scene the city's clear comes from can come in the reach (docs/17 stage 2c-3b): a map scene played, or, with its condition
- * true some day, a map scene it runs around played, its date (not without the romance) or a moment that comes
- * again; at the arrival, with its condition true as the city starts.
+ * true some day, a map scene it runs around played or a moment that comes again; at the arrival, with its condition true as the city starts.
  */
 function starterComes(content: ProgressionContent, city: City, now: ProgressionSnapshot, reach: Reach, mode: Mode, starter: ClearStarter): boolean {
-  const dateWhen = (dateId: string) => content.dates.find((date) => date.id === dateId)?.when;
   const when = (condition: Condition | undefined) => !condition || judge(content, city, now, reach, mode, condition).canTrue;
   const nothing: Reach = { scenes: new Set(), clear: false };
   const atStart = (condition: Condition | undefined) => !condition || judge(content, city, startSnapshot(), nothing, mode, condition).canTrue;
   return (starter.mapSceneId !== undefined && reach.scenes.has(starter.mapSceneId)) ||
     (!!starter.atArrival && atStart(starter.when)) ||
-    ((!!starter.anytime || (starter.afterSceneIds ?? []).some((id) => reach.scenes.has(id))) && when(starter.when)) ||
-    (!mode.noRomance && (starter.dateIds ?? []).some((id) => when(dateWhen(id))) && when(starter.when));
+    ((!!starter.anytime || (starter.afterSceneIds ?? []).some((id) => reach.scenes.has(id))) && when(starter.when));
 }
 /** Check 9's errors: a city whose clear can never come, however well the player plays. */
 export function progressionErrors(content: ProgressionContent): string[] {
@@ -711,7 +678,7 @@ function neededFor(content: ProgressionContent, city: City, anchors: readonly Ma
     for (const leaf of requiredLeaves(condition)) {
       if ("count" in leaf && leaf.count.atLeast !== undefined) {
         const counters = (content.sceneCounts ?? []).filter((scene) => scene.names.includes(leaf.count.name));
-        // The scenes that add to it for nothing here: one not on this city's map (an inserted scene, a date, another city's).
+        // The scenes that add to it for nothing here: one not on this city's map (an inserted scene, another city's).
         const free = counters.filter((scene) => !city.events.some((event) => event.id === scene.sceneId));
         if (free.some((scene) => scene.repeat === "always")) continue;
         const mapped = city.events.filter((event) => event.id !== owner && counters.some((scene) => scene.sceneId === event.id));
@@ -782,16 +749,14 @@ function moneyWarnings(content: ProgressionContent): ProgressionWarning[] {
     for (const { id: cityId } of journey.cities) {
       if (!checkedCities(content).includes(cityId)) continue;
       const city = cityModel(content, cityId);
-      const travel = content.travel.find((item) => item.cityId === cityId);
       const costOf = eventCost(content, cityId);
       const cost = (event: MainEvent) => costOf(event.id);
       const required = requiredEvents(content, city, cost);
-      const optional = [...city.events.filter((event) => !required.includes(event)).map(cost),
-        ...content.dates.filter((date) => date.chapterId === cityId).map((date) => tripCost(travel, date.id))].reduce((sum, value) => sum + value, 0);
+      const optional = city.events.filter((event) => !required.includes(event)).map(cost).reduce((sum, value) => sum + value, 0);
       const needed = required.reduce((sum, event) => sum + cost(event), 0);
       const left = money - optional - needed;
       if (left < 0)
-        return [{ kind: "money-shortfall", message: `Money may run short in city ${cityId}: playing the dates and the other events first, each at its cheapest ` +
+        return [{ kind: "money-shortfall", message: `Money may run short in city ${cityId}: playing the other map scenes first (the dates among them), each at its cheapest ` +
           `(fares, admissions, a tour's cheapest offer, the map scenes' payments and the fare back; lodging not counted), leaves ${money - optional}, ` +
           `and the map scenes the clear needs (${required.map((event) => event.id).join(", ")}) cost at least ${needed}: ${-left} short` +
           ` (not stopped: the budget is set when balancing the finished scenario)` }];
@@ -818,7 +783,7 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
     if (!reachCity(content, city, start, { fragile: true }).clear)
       warnings.push({ kind: "clear-unreachable", message: `The clear of city ${cityId} may become impossible in some plays: the scenes it comes from ` +
         `(or a map scene they need) come only while a part holds that can turn false for good (money spent, an item given or used — an item carried ` +
-        `through the journey also by a choice in an earlier city —, a scene played or a date or the couple under not, a day limit), and no other way is left` });
+        `through the journey also by a choice in an earlier city —, a scene played or the couple under not, a day limit), and no other way is left` });
     if (!reachCity(content, city, start, { noEarlierItems: true }).clear) {
       const conditions = [...city.events.map((event) => event.condition), ...startersOf(content, cityId).map((starter) => starter.when)];
       const leaves = conditions.flatMap((condition) => (condition ? conditionLeaves(condition) : []));
@@ -832,7 +797,7 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
         earlierClueSources(content, city).some(({ sources }) => sources.has(id)) &&
         !earlierClueSources(content, city).some(({ cityId: earlier }) => earlierClueReachable(content, earlier, id, { noEarlierItems: true }))))];
       const what = items.length && clues.length ? "an item and a clue" : clues.length ? "a clue" : "an item";
-      warnings.push({ kind: "earlier-item-start", message: `City ${cityId} needs ${what} from an earlier city that only an optional date, inserted scene ` +
+      warnings.push({ kind: "earlier-item-start", message: `City ${cityId} needs ${what} from an earlier city that only an optional inserted scene ` +
         `or encounter there gives: its clear (or a map scene it needs) comes only with ` +
         `${[...items, ...clues].join(", ")}; a play started at ${cityId} (Debug, the exploration walk's start of a later city) has played the earlier cities along their ` +
         `main path only (arrival, map scenes, epilogue), so it may lack ` +
@@ -840,23 +805,13 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
     }
     if (!reachCity(content, city, start, { noRomance: true }).clear)
       warnings.push({ kind: "romance-only-city", message: `City ${cityId} can be cleared only through the romance: without the romance values ` +
-        `(the couple, dates, the stage, the relationship values) its clear never comes, so a player who plays no dates cannot clear it` });
+        `(the couple, the stage, the relationship values, the confession) its clear never comes, so a player who stays out of the romance cannot clear it` });
     if (journeyOf(content, cityId)?.cityTransition === "after_epilogue")
       for (const event of city.events)
         if (reachCity(content, city, start, { without: new Set([event.id]) }).clear)
           warnings.push({ kind: "battle-after-epilogue", message: `Map scene left after the epilogue: in city ${cityId}, the clear can come before ` +
             `${event.id} is played; the journey moves on after the epilogue, so that scene may never be played (let the # when: of the scene the ` +
             `epilogue follows wait for it)` });
-    const laterCities = new Set(journeyOf(content, cityId)?.cities.slice(city.order + 1).map((item) => item.id) ?? []);
-    for (const date of content.dates.filter((item) => item.chapterId === cityId && item.when)) {
-      const later = conditionLeaves(date.when!).some((leaf) => {
-        const named = "cityCompleted" in leaf ? leaf.cityCompleted
-          : "datePlayed" in leaf ? content.dates.find((item) => item.id === leaf.datePlayed)?.chapterId : undefined;
-        return !!named && laterCities.has(named);
-      });
-      if (!later && !judge(content, city, start, reach, {}, date.when!).canTrue)
-        warnings.push({ kind: "never-offered", message: `Date never offered: the condition (when) of date ${date.id} can never be met, however city ${cityId} is played` });
-    }
   }
   const closed = new Set(content.landmarks.filter((item) => !item.opened).map((item) => item.id));
   for (const { landmarkId, clueIds: listed } of landmarkClues.filter((item) => closed.has(item.landmarkId))) {

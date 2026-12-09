@@ -3,19 +3,19 @@ import { stableContentId } from "./stable-id";
 
 /**
  * The moment record (時点の記録; the unified event design, stage 3b, 4.5): the occasion the game is
- * running now — a scene or a date opened from the map, or a place a `# then: move` went to — with what was
+ * running now — a scene opened from the map, or a place a `# then: move` went to — with what was
  * decided when it opened (its main group and order) and how far it has gone. Light module (zod only): the save
  * schema reads it.
  */
 /**
- * The main steps (本筋の組, 0) of the moments: a date and its 「交際開始」 screen; stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
+ * The main steps (本筋の組, 0) of the moments: stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
  * a map event's moment, the hotel's sleep, the departure (the items left behind,
  * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
  * negative priority, after it by a positive one; docs/17 1-3); tour stages 2b and 3: a tour leg's move ("leg_move": the leg's
  * place and minutes; its scenes, the leg's narration among them, come before it); docs/17 stage 2b: a scene without `# at:` the map
  * or a `# then: <scene>` starts ("scene": its `# at: scene` scenes come before it by a negative priority, after it by a positive one).
  */
-export const OCCASION_PARTS = ["date", "ending", "move", "ticket", "sleep", "depart", "logo", "leg_move", "scene"] as const;
+export const OCCASION_PARTS = ["move", "ticket", "sleep", "depart", "logo", "leg_move", "scene"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 
@@ -38,7 +38,7 @@ export const occasionTripSchema = z.object({
 }).strict();
 export type OccasionTrip = z.infer<typeof occasionTripSchema>;
 
-export const OCCASION_KINDS = ["place", "date", "hotel", "depart", "arrive", "tour", "shop", "scene"] as const;
+export const OCCASION_KINDS = ["place", "hotel", "depart", "arrive", "tour", "shop", "scene"] as const;
 
 /** The tour step an occasion runs (tour stages 2b, 3): its `# at: tour <tour> <step>` scenes run around it. */
 export const occasionTourSchema = z.object({ id: stableContentId, step: stableContentId }).strict();
@@ -46,12 +46,12 @@ export type OccasionTour = z.infer<typeof occasionTourSchema>;
 
 export const occasionSchema = z.object({
   /**
-   * A date (the map's); stage 4: a rest at the hotel, the city's departure, an arrival; tour stages 2b, 3: a running tour's leg (its
+   * Stage 4: a rest at the hotel, the city's departure, an arrival; tour stages 2b, 3: a running tour's leg (its
    * scenes, its narration, its move); 2026-11-26: a city's shop; docs/17 stage 2b: a scene without `# at:` (`sceneId`), from the map
    * or a `# then: <scene>`; docs/17 stage 3c-2: a place a `# then: move` went to (`place`).
    */
   kind: z.enum(OCCASION_KINDS),
-  /** The city of the occasion (all but a date's). */
+  /** The city of the occasion. */
   cityId: stableContentId.optional(),
   /** A running tour's step (tour stages 2b, 3): a tour leg's own occasion, or the scene the tour's event step opened. */
   tour: occasionTourSchema.optional(),
@@ -70,9 +70,9 @@ export const occasionSchema = z.object({
   place: stableContentId.optional(),
   /** The map event it opened for (null: no map event, e.g. a `# then:`'s). */
   eventId: stableContentId.nullable(),
-  /** The main group decided when it opened, in its order (a scene: it; a date: the date and, for a confession, the 「交際開始」 screen). */
+  /** The main group decided when it opened, in its order (a scene: it). */
   parts: z.array(part),
-  /** The main parts that ran in this occasion (`after <part>` runs only after these). */
+  /** The main parts that ran in this occasion. */
   ran: z.array(part),
   /** The last step started: an inserted scene's ID, or `main:<part>`. */
   at: z.string().min(1).nullable(),
@@ -81,7 +81,7 @@ export const occasionSchema = z.object({
   then: occasionThenSchema.optional(),
   /** A then: move opened this place's occasion: the mode it moved by; the travel art plays from this mark (4.7). */
   moved: stableContentId.optional(),
-  /** The 「交際開始」 screen is showing (a step of the date's occasion; saved, so a reload shows it again). */
+  /** The 「交際開始」 screen is showing (after a `# confession` scene accepted; saved, so a reload shows it again). */
   romanceEnding: z.literal(true).optional(),
   /**
    * An arrival's city-name logo shows over the scene its "logo" part was followed by (a city reached for the first time; docs/17
