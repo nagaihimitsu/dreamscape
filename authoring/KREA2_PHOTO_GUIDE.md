@@ -2,6 +2,7 @@
 
 アルバムの写真と SNS の写真を、画像を作る AI（Krea 2）で作るときの、プロンプト（英文）の書き方と、頼み方・受け取り方の手引きです。インド編の作り直し（02〜09）で分かったことを、2026-11-27 にまとめ直しました。アルバムと SNS の Krea 2 の依頼は、この手引きに従って書きます。
 
+- アルバムの写真にする場面（どの行を絵にするか）は、プロンプトの前に [アルバムの写真にする場面の選び方](ALBUM_SCENES_GUIDE.md) で選びます。
 - 人に描いてもらう絵（立ち絵・ミニゲームの絵など）の依頼書は [発注マニュアルの5章](ORDERING_MANUAL.md#5-絵の依頼書) です。この手引きは、ユーザーが ComfyUI で Krea 2 を回して作る写真だけを扱います。
 - 人物の外見の英文は、旅行編ごとの `journeys/<旅行編ID>/authoring/album-photos/00_characters.txt` にあります（インド編は[こちら](../journeys/golden_triangle/authoring/album-photos/00_characters.txt)）。
 - これまでの生成の記録と原因の調べは [album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md) と [08_strategy_krea2.md](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
