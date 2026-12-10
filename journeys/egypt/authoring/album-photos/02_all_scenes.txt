@@ -2,8 +2,7 @@
 作成: 2026-12-10 ／ 件数: カイロ603・ルクソール201（計804）
 インド編の一覧（journeys/golden_triangle/authoring/album-photos/01_all_scenes.txt）と同じやり方で、台本を全部読んで洗い出した。
 選択肢・関係の段階・寄り道・ミニゲームの結果次第で見られない場面も含む。
-計画の48枚（journeys/egypt/authoring/drafts/remake_20261207/PHOTOS.md）は「計画:」の行つきで含む（その ID の絵を、この場面で作る。前のプロンプト 01_album_krea2.txt は、消した「顔を描かない」決まりで書いたので使わない）。
-絵には、インド編と同じく、ヒロインの顔も主人公も写す（authoring/ALBUM_SCENES_GUIDE.md の8章）。
+計画の48枚（journeys/egypt/authoring/drafts/remake_20261207/PHOTOS.md）は「計画:」の行つきで含む。
 ID: C=カイロ、L=ルクソール。行番号は作成日（2026-12-10）の台本のもの。
 「撮る行」は、台本に `# photo:` を付ける行の案（分かれ道ごとに別の行なら「／」で全部）。
 
