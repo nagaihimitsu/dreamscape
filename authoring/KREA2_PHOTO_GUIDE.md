@@ -2,8 +2,8 @@
 
 アルバムの写真と SNS の写真を、画像を作る AI（Krea 2）で作るときの、プロンプト（英文）の書き方と、頼み方・受け取り方の手引きです。インド編の作り直し（02〜09）で分かったことを、2026-11-27 にまとめ直しました。アルバムと SNS の Krea 2 の依頼は、この手引きに従って書きます。
 
-- アルバムの写真にする場面（どの行を絵にするか）は、プロンプトの前に [アルバムの写真にする場面の選び方](ALBUM_SCENES_GUIDE.md) で選びます。
-- アルバムの写真には、どの旅行編でも、ヒロインの顔も主人公（クオッカ）も写します。「顔を描かない」「主人公を写さない」のような決まりを作りません（2026-12-10 のユーザー判断。[場面の選び方の8章](ALBUM_SCENES_GUIDE.md#8-描き方の決まりどの旅行編も同じ)）。
+- インド編・エジプト編で、アルバムの写真にする場面（どの行を絵にするか）を選んだやり方は [アルバムの写真にする場面の選び方](ALBUM_SCENES_GUIDE.md) にあります。
+- エジプト編のアルバムの写真にあった「主人公を写さない・ヒロインの顔を正面から描かない」決まりは、ユーザーに聞かずに作られたもので、2026-12-10 にユーザー判断で消しました（[場面の選び方の8章](ALBUM_SCENES_GUIDE.md#8-消した決まり2026-12-10)）。
 - 人に描いてもらう絵（立ち絵・ミニゲームの絵など）の依頼書は [発注マニュアルの5章](ORDERING_MANUAL.md#5-絵の依頼書) です。この手引きは、ユーザーが ComfyUI で Krea 2 を回して作る写真だけを扱います。
 - 人物の外見の英文は、旅行編ごとの `journeys/<旅行編ID>/authoring/album-photos/00_characters.txt` にあります（インド編は[こちら](../journeys/golden_triangle/authoring/album-photos/00_characters.txt)）。
 - これまでの生成の記録と原因の調べは [album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md) と [08_strategy_krea2.md](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
