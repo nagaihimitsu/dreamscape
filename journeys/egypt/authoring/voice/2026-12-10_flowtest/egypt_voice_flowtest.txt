@@ -1,0 +1,240 @@
+エジプト編　ヒロインの声のタグの聞き比べ（三度目。形で外してから、意味のぴったりな語を1つ選ぶ。Irodori-TTS v5-Small-MF）
+
+作成：2026-12-10
+聞き比べる行：20行（2026-12-09_tagtest・2026-12-09_shapetest と同じ行。ゲームには入れません）
+
+入力のタグの選び方を、もう一度試しました（試し。発注マニュアルはまだ直していない）。
+  今（2026-12-09_mf の台本）：区切りごとに、気持ちの名前を細かい言い方で書いた。
+  形（2026-12-09_shapetest の新）：区切りごとに、音の形の語を書き、気持ちの語と「,」で並べた。
+  新：区切りごとに、
+      1. 目当ての形（抑揚・長さ・速さ・強調・大きさ・動き）を決め、形が合わない語（逆の形・隣と同じ形になる語）を外す。
+      2. 残った語から、その区切りの気持ちに意味がいちばんぴったりな語を、タグの一覧の全部（tier は問わない）から1つ選ぶ。
+      3. 選んだ語で足りない形を、範囲のタグ（<slow>・<fast>・<soft>・<whisper>・<forceful>・<emphasis>）で補う。
+      [ ] の中は1つの語だけにし、「,」で並べない（1つのタグをしっかり効かせる）。音のタグ（息・笑い）は別に置く。
+      形の変わらない所は区切らない。
+  箱の「区切りの目当て」に、区切りごとの形と意味を書いた（入れない欄）。
+
+タグの語の数：新 67語（どれも「,」なし。tier 1 が6・tier 2 が34・tier 3 が27）。どれもタグの一覧の語。
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 作り方
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+・モデル：Aratako/Irodori-TTS-v5-Small-MF（蒸留版）。ステップ数は既定のまま（4）。
+・声：参照音声 5本（合わせて約35秒）。2026-12-09_mf/egypt_voice_guide.txt の「1. 声の設定」と同じもの。Voice caption は使わない。
+    gt_jaipur_city_palace_guide_002・gt_agra_hotel_vinod_003・gt_agra_itimad_tomb_guide_003・gt_agra_finale_009・gt_delhi_date_lodhi_garden_001
+・1行ごとに「入力（今）」「入力（形）」「入力（新）」の3つを作る（今と形を前に作ってあれば、新だけでよい）。演技（Style caption）と参照音声は同じにして、違うのはタグだけにする。
+・「演技：」を Style caption に、「入力（…）：」を本文（text）に、そのまま入れる。「区切りの目当て」は入れない。
+・候補をいくつか作るときは、どれも同じ数だけ作る。
+・ファイル名：<ID>_now.wav・<ID>_shape.wav・<ID>_new.wav（候補が2つ目からは <ID>_new_2.wav のように番号を足す）。
+・「台詞：」は字幕の字。入力の「かみとしも」「いちぎょう」「がわ」などは読みのかなで、どれも同じ。
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 聞くところ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+・区切りごとに、言い方がはっきり変わっているか（「区切りの目当て」の形が出ているか）。
+・区切りごとの気持ちの細かさが、声に出ているか（「区切りの目当て」の意味）。
+・1つの語だけのタグ（新）は、語を並べたタグ（形）より、よく効いているか。
+・音のタグ（息・ため息・笑い・息をのむ）が、その場所で鳴っているか。
+・崩れていないか：タグを読み上げる、言葉が抜ける・くり返す、ヒロインの声でなくなる、大げさすぎる。
+・tier 3 の語は、効き方がぶれることがある。候補1つだけで決めない。
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 聞き比べる20行
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[eg_cairo_date_azhar_park_038]　アズハル公園（がれきに一本）
+  前の行（地の文）：穴のふちに並んでしゃがみ、石の下に指をかけた。
+  台詞：いち、にの……さん！
+  演技：力をこめる前の掛け声。数えながらためて、最後の一声で力を入れる。
+  入力（今）：[rhythmic countdown, with light physical effort]いち、にの……[quick sharp inhale]<forceful>[strained with physical effort]さん！</forceful>
+  入力（形）：[slow and deliberate, deliberately syllable by syllable]いち、にの……[quick breathy intake]<forceful>[abruptly loud, clipped shout]さん！</forceful>
+  区切りの目当て（形／意味。入れない）：①いち、にの……：ゆっくり・ためる／数えながら力をためる　②さん！：短く・強く張る（forceful）／力を入れる
+  入力（新）：[measured countdown]いち、にの……[soft preparatory breath]<forceful>[strained effort]さん！</forceful>
+
+[eg_cairo_hotel_first_night_009]　カイロの宿（宿の場面）
+  この行が出るのは：主人公が『売ってもいいんじゃない？』と言った後
+  前の行（ヒロイン）：……わたしの舟だよ
+  台詞：一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて
+  演技：相手の気持ちをやわらかく認めてから、後半は迷いなく、まっすぐに言い切る。
+  入力（今）：[warm and appreciative, sincere and gentle]一緒に考えてくれるのは、うれしい。[soft inhale][sincere and resolute, gently firm]でも、決めるのは、わたしにさせて
+  入力（形）：[measured conversational tone, gentle rising inflection]一緒に考えてくれるのは、うれしい。[brief deliberate pause][slightly lower and firmer, deliberately enunciating each syllable]でも、<emphasis>決めるのは</emphasis>、わたしにさせて
+  区切りの目当て（形／意味。入れない）：①一緒に…うれしい：抑揚あり・控えめ／やわらかく感謝する　②でも、…させて：平坦・言い切る・「わたしに」を強める／静かな決意
+  入力（新）：[gently appreciative]一緒に考えてくれるのは、うれしい。[calmly resolute]でも、決めるのは、<emphasis>わたしに</emphasis>させて
+
+[eg_cairo_special_b_egyptian_museum_025]　エジプト考古学博物館（呪いの最終章）
+  この行が出るのは：ルクソールの王家の谷で、ツタンカーメンの墓に入っていたとき（2行で1組）
+  前の行（エドマンド）：……その後、何も起きていないか。靴の中は
+  台詞：暑かったです。それと、帰りにマンゴーのジュースを飲みました。おいしかった
+  演技：口元が笑っている、のんびりした話し方。最後の一言は思い出して、うれしそうに。
+  入力（今）：[with a warm smiling tone, relaxed and contented]暑かったです。それと、帰りにマンゴーのジュースを飲みました。[soft pleased hum][fondly reminiscent]おいしかった
+  入力（形）：[deadpan tone, matter-of-fact reply]暑かったです。[casual and matter-of-fact]それと、帰りにマンゴーのジュースを飲みました。[soft pleased hum][drawing out the first syllable, warmly reminiscent]おいしかった
+  区切りの目当て（形／意味。入れない）：①暑かったです：平坦・短め・軽く流す／そっけなく報告する　②それと、…飲みました：少し急ぐ・流れる／ついでに付け足す　③おいしかった：伸ばす・ゆっくり（slow）／思い出して味わう
+  入力（新）：[dryly matter-of-fact]暑かったです。[offhand]それと、帰りにマンゴーのジュースを飲みました。[savoring]<slow>おいしかった</slow>
+
+[eg_cairo_date_tower_039]　カイロタワー（小銭の塔）
+  この行が出るのは：二人の間が、少しぎこちないとき（[eg_cairo_date_tower_040] とどちらか1つ）
+  前の行（地の文）：彼女は、その向かいに、すとんと座った。
+  台詞：あの、さっきの続きですけど。勘定は、やっぱりわたしが払います。何を言われても
+  演技：笑みを消して、ていねいに、でもきっぱり言い切る。少し距離のある話し方。
+  入力（今）：[polite and formal, slightly guarded]あの、さっきの続きですけど。[polite yet firm, solemn and quietly resolute]勘定は、やっぱりわたしが払います。[firm and insistent]何を言われても
+  入力（形）：[measured conversational tone, polite and matter-of-fact]あの、さっきの続きですけど。[slightly lower and firmer, deliberately enunciating each syllable]勘定は、やっぱり<emphasis>わたしが</emphasis>払います。[clipped tone, firm and matter-of-fact]何を言われても
+  区切りの目当て（形／意味。入れない）：①あの、…けど：落ち着いて・控えめ／ていねいに距離を置く　②勘定は、…何を言われても：強く押す・言い切る・「わたしが」を強める／ていねいだが譲らない（②の後半は形が同じなので区切らない）
+  入力（新）：[reserved]あの、さっきの続きですけど。[politely firm]勘定は、やっぱり<emphasis>わたしが</emphasis>払います。何を言われても
+
+[eg_cairo_epilogue_028]　カイロの宿（エピローグ）
+  この行が出るのは：恋人になっているとき（[eg_cairo_epilogue_030]・[eg_cairo_epilogue_034]・[eg_cairo_epilogue_035] とどれか1つ）
+  前の行（―）：条件で変わる（この前の分かれ道のどれを通ったかによる）
+  台詞：焼きたて、半分こしよう。……恋人っぽいこと、一回やってみたかったの
+  演技：照れくさそうに誘い、間を置いて、はにかみながら打ち明ける。少し早口に。
+  入力（今）：[shyly inviting, sweetly and playfully]焼きたて、半分こしよう。……[soft bashful giggle][affectionate and bashful, slightly flustered and hurried]恋人っぽいこと、一回やってみたかったの
+  入力（形）：[playful upward inflection]焼きたて、半分こしよう。……[soft bashful giggle][rushed, trailing off into a near-whisper]恋人っぽいこと、一回やってみたかったの
+  区切りの目当て（形／意味。入れない）：①焼きたて、…しよう：抑揚あり・語尾が上がる／照れくさそうに誘う　②恋人っぽいこと、…の：少し急ぐ（fast）・小声／はにかんで打ち明ける
+  入力（新）：[coy and inviting]焼きたて、半分こしよう。……[sheepish giggle]<fast>[bashful]恋人っぽいこと、一回やってみたかったの</fast>
+
+[eg_cairo_date_nmec_003]　国立エジプト文明博物館（静かな部屋の笑い声）
+  この行が出るのは：二人がだいぶ親しくなっているとき（関係の段階3以上）
+  前の行（ヒロイン）：像じゃなくて、本人。……ちょっと、緊張する
+  台詞：怖くなったら、袖をつかむかも。先に言っておくね
+  演技：緊張をごまかすように、いたずらっぽく言う。後半は甘えるように、軽く。
+  入力（今）：[playfully nervous, coy and gently teasing]怖くなったら、袖をつかむかも。[breathy nervous giggle][coyly affectionate]先に言っておくね
+  入力（形）：[slightly rushed, playful rising inflection]怖くなったら、袖をつかむかも。[breathy nervous giggle][lightly playful inflection, drawing out the final syllable]先に言っておくね
+  区切りの目当て（形／意味。入れない）：①怖くなったら、…かも：少し急ぐ・抑揚あり／緊張をいたずらでごまかす　②先に言っておくね：伸ばす・軽く／甘える
+  入力（新）：[playfully nervous]怖くなったら、袖をつかむかも。[nervous giggle][coyly drawn out]先に言っておくね
+
+[eg_cairo_tour_dahshur_out_leg_004]　ダハシュールへのツアー（ツアー）
+  この行が出るのは：北行きの寝台のクイズはまだで、おばあさんの手紙を一度読んだ後（[eg_cairo_tour_dahshur_out_leg_005]・[eg_cairo_tour_dahshur_out_leg_002] とどちらか1つ）
+  前の行（ターレク）：カード四番。メンフィスは、上エジプトと下エジプトの、境目の町でした
+  台詞：上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？
+  演技：聞き返してから、はっと気づき、考えをつなげて確かめるように問いかける。
+  入力（今）：[puzzled questioning tone]かみとしも？　……[sharp breathy gasp of realization][perking up with sudden realization]あ、待って。[piecing things together, thinking aloud]上る舟は、南へ行くんだった。[curious questioning tone]じゃあ、南がかみ？
+  入力（形）：[questioning with a sharp rising pitch]かみとしも？　……[sharp breathy gasp of realization][clipped exclamation of realization]あ、待って。[slow and deliberate, thinking aloud]上る舟は、南へ行くんだった。[drawn-out with rising questioning intonation]じゃあ、南がかみ？
+  区切りの目当て（形／意味。入れない）：①かみとしも？：語尾が上がる／戸惑って聞き返す　②あ、待って：短く・息をのむ／はっと気づく　③上る舟は、…だった：ゆっくり（slow）・平坦／考えをつなぐ　④じゃあ、南がかみ？：語尾が上がる・伸ばす／おそるおそる確かめる
+  入力（新）：[puzzled questioning tone]かみとしも？　……[sharp breathy gasp of realization][sudden bright realization]あ、待って。<slow>[thinking aloud]上る舟は、南へ行くんだった。</slow>[tentative questioning tone]じゃあ、南がかみ？
+
+[eg_luxor_cloth_shop_haggle_001]　ルクソールの布の店（白いガラベーヤの値段）
+  前の行（布屋の主人）：六百グラム。……九百
+  台詞：九百……。きれいだけど、白は汚しそうで、ちょっとこわい
+  演技：値段に少しひるみ、迷いながら小さめの声で話す。ためらいがちに。
+  入力（今）：[quiet hesitant intake of breath][slightly hesitant conversational tone]九百……。[wistful and admiring]きれいだけど、[quietly apprehensive, mildly worried]白は汚しそうで、ちょっとこわい
+  入力（形）：[quiet hesitant intake of breath][flat tone, trailing off]九百……。[slightly slower, gentle rising inflection]きれいだけど、[slightly rushed, trailing off into a near-whisper]白は汚しそうで、ちょっとこわい
+  区切りの目当て（形／意味。入れない）：①九百……：平坦・消えていく／値段にひるむ　②きれいだけど：抑揚あり・ゆっくり／見とれる　③白は…こわい：小声（soft）・少し急ぐ／尻込みする
+  入力（新）：[quiet hesitant intake of breath][slightly daunted]九百……。[wistful and admiring]きれいだけど、<soft>[timidly]白は汚しそうで、ちょっとこわい</soft>
+
+[eg_cairo_khan_ahwa_rumor_002]　ハーン・ハリーリ
+  前の行（隣の卓の客）：腹に、金の延べ棒が三本だそうだな
+  台詞：入ってません！　振っても、音もしないし……たぶん、入ってないです
+  演技：あわてて強く打ち消し、すぐに自信がなくなって、声が小さくなる。
+  入力（今）：[flustered and bashfully defensive, flustered and protesting]入ってません！　振っても、[trailing off uncertainly]音もしないし……[quietly uncertain]たぶん、入ってないです
+  入力（形）：<forceful>[abruptly loud, flustered and emphatic]入ってません！</forceful>　[slightly slower]振っても、音もしないし……[trailing off into a near-whisper, slightly deflated]たぶん、入ってないです
+  区切りの目当て（形／意味。入れない）：①入ってません！：強く張る（forceful）・短め／あわてて打ち消す　②振っても、…しないし……：ゆっくり・だんだん弱く／自信がなくなっていく　③たぶん、…です：小声・軽く流す／弱々しく打ち消す
+  入力（新）：<forceful>[flustered protest]入ってません！</forceful>　[trailing off uncertainly]振っても、音もしないし……[weakly protesting]たぶん、入ってないです
+
+[eg_cairo_depart_first_night_010]　カイロの駅と夜行列車（出発）
+  この行が出るのは：主人公が黙って、彼女の手の中の舟を見た後（[eg_cairo_depart_first_night_007]・[eg_cairo_depart_first_night_009] とどれか1つ）
+  前の行（地の文）：乗り場の番線を告げる放送が、頭の上を流れていった。【ヒロインの名前】が、こちらを見た。
+  台詞：……見ないで。手が、ちょっと震えてるの
+  演技：小声で、照れくさそうに打ち明ける。緊張を隠しきれず、ごまかすように少し笑う。
+  入力（今）：<soft>[quiet shy giggle][shy and playful, slightly embarrassed]……見ないで。[voice trembling slightly]手が、ちょっと震えてるの</soft>
+  入力（形）：<soft>[quiet shy giggle][clipped, slightly rushed]……見ないで。[slow and deliberate, voice trembling slightly]手が、ちょっと震えてるの</soft>
+  区切りの目当て（形／意味。入れない）：①……見ないで：短め・小声（soft）／照れて止める　②手が、…震えてるの：ゆっくり（slow）・声がふるえる／緊張を打ち明ける
+  入力（新）：<soft>[sheepish giggle][bashfully protesting]……見ないで。<slow>[trembling slightly]手が、ちょっと震えてるの</slow></soft>
+
+[eg_cairo_special_b_ramses_station_016]　カイロの駅と夜行列車（駅を見捨てた王）
+  前の行（ムスタファ）：それから、記者さんのお名前を。記事の下に載る、お名前を
+  台詞：な、名前……！　えっと、その……と、匿名で
+  演技：思わず声が出て、言葉を失う。あわてて言葉を探し、最後は小声で、ごまかすように。
+  入力（今）：[panicked gasp and stammer][flustered and stammering]な、名前……！　[searching for words]えっと、その……[with a slight initial stutter, slightly evasive]と、匿名で
+  入力（形）：[sharp gasp][abruptly loud, stuttering on the first syllable]な、名前……！　[slowing down, halting syllable by syllable]えっと、その……[with a slight initial stutter, fading into a breathy near-whisper]と、匿名で
+  区切りの目当て（形／意味。入れない）：①な、名前……！：つかえる・少し張る／動揺する　②えっと、その……：ゆっくり・言いかけて切る／言葉を探す　③と、匿名で：小声（soft）・消えていく／ごまかす
+  入力（新）：[sharp nervous gasp][nervous stammer]な、名前……！　[searching for words]えっと、その……<soft>[evasive]と、匿名で</soft>
+
+[eg_cairo_date_nile_felucca_013]　ナイルのファルーカ（行きは風、帰りは川）
+  この行が出るのは：二人の仲が近いとき（段階3以上。[eg_cairo_date_nile_felucca_015] とどちらか1つ。[eg_cairo_date_nile_felucca_036] が続く）
+  前の行（地の文）：三度目の「ヤッラ」は、短くて、明るかった。
+  台詞：ヤッラ。……ヤッラ？　ヤッラ！
+  演技：三通りの言い方を順に楽しげにまねる。一つ目は落ち着いて、二つ目は頼むように、三つ目は短く明るく、笑いながら。
+  入力（今）：[mock-serious tone]ヤッラ。……[playfully mimicking a pleading tone]ヤッラ？　[laughing brightly]ヤッラ！
+  入力（形）：[flat monotone]ヤッラ。……[drawn-out with rising questioning intonation]<slow>ヤッラ？</slow>　[soft breathy giggle][clipped with a sharp rising pitch, laughing lightly through speech]<fast>ヤッラ！</fast>
+  区切りの目当て（形／意味。入れない）：①ヤッラ。：一本調子・短め・軽く流す／落ち着いてまねる　②ヤッラ？：伸ばす・ゆっくり（slow）・語尾が上がる／頼むようにまねる　③ヤッラ！：ごく短く・強く・弾む／笑って明るく
+  入力（新）：[deadpan]ヤッラ。……<slow>[mock-pleading]ヤッラ？</slow>　[soft breathy giggle][bright exclamation]ヤッラ！
+
+[eg_luxor_date_memnon_041]　メムノンの巨像（聞こえた人のノート）
+  この行が出るのは：それ以外のとき（[eg_luxor_date_memnon_040] とどちらか1つ）
+  前の行（ガマール）：一行か、二行か。……二人連れは、一行で書く者が多い
+  台詞：い、一行……？　ガマールさん、ノートのことになると、急に踏みこんでくるんですね
+  演技：真っ赤になって言葉につまり、後半は照れ隠しに、少し早口でつっこむ。
+  入力（今）：[slightly stuttering on the first syllable, flustered and embarrassed]い、いちぎょう……？　[quick flustered intake of breath][flustered and playfully defensive, flustered and rushed]ガマールさん、ノートのことになると、急に踏みこんでくるんですね
+  入力（形）：[stuttering on the first syllable, drawn-out rising inflection]い、いちぎょう……？　[quick breathy intake][rapid-fire, flustered and rushed]<fast>ガマールさん、ノートのことになると、急に踏みこんでくるんですね</fast>
+  区切りの目当て（形／意味。入れない）：①い、いちぎょう……？：つかえる・語尾が上がる／信じられず真っ赤になる　②ガマールさん、…んですね：急ぐ（fast）・抑揚あり／照れ隠しにつっこむ
+  入力（新）：[stammering in disbelief]い、いちぎょう……？　[quick nervous inhale]<fast>[playfully chiding]ガマールさん、ノートのことになると、急に踏みこんでくるんですね</fast>
+
+[eg_luxor_special_b_deir_el_medina_010]　デイル・エル＝メディーナ（一礼で終わる劇）
+  この行が出るのは：みんなで声を合わせる所で、主人公だけが黙っていたとき（[eg_luxor_special_b_deir_el_medina_007]・[eg_luxor_special_b_deir_el_medina_008]・[eg_luxor_special_b_deir_el_medina_009] とどれか1つ）
+  前の行（ハーリド）：一人、黙ってる！　見張りのスパイだ！
+  台詞：……見張りの側だと思われてる
+  演技：苦笑いしながら、困ったように小声でつぶやく。ため息まじりに。
+  入力（今）：<soft>[breathy sigh of exasperation][wry chuckle][exasperated mutter, wryly understated]……見張りのがわだと思われてる</soft>
+  入力（形）：<soft>[breathy sigh of exasperation][deadpan aside, flat monotone]……見張りのがわだと思われてる[wry chuckle]</soft>
+  区切りの目当て（形／意味。入れない）：①（1つ）：小声（soft）・平坦・軽く流す／苦笑いしてあきらめる
+  入力（新）：<soft>[soft resigned exhale][wryly resigned]……見張りのがわだと思われてる[wry chuckle]</soft>
+
+[eg_cairo_date_confession_045]　ナイルのファルーカ（行きは風、帰りは）
+  この行が出るのは：告白が実る道（[eg_cairo_date_confession_044] の後）
+  前の行（ヒロイン）：……ううん。舟の話じゃなくて
+  台詞：あなたが好き。たとえ話でごまかさないで、ちゃんと、わたしから言いたかった
+  演技：飾らず、まっすぐに。最初の一言は静かに、はっきりと。後半は緊張を少し残しながらも、迷わず言い切る。
+  入力（今）：[soft emotional intake of breath][quietly confessional, sincere and tender]あなたが好き。[earnest and slightly trembling, earnest and quietly determined]たとえ話でごまかさないで、ちゃんと、わたしから言いたかった
+  入力（形）：[soft emotional intake of breath][slow and deliberate, deliberately enunciating each syllable]あなたが好き。[brief deliberate pause][slightly rushed, voice trembling slightly]たとえ話でごまかさないで、[slightly lower and firmer]ちゃんと、<emphasis>わたしから</emphasis>言いたかった
+  区切りの目当て（形／意味。入れない）：①あなたが好き。：ゆっくり（slow）・小声・はっきり／飾らず打ち明ける　②たとえ話で…ないで、：少し急ぐ／緊張が残る　③ちゃんと、…言いたかった：言い切る・「わたしから」を強める／迷わず言い切る
+  入力（新）：[soft nervous inhale]<slow>[confessional]あなたが好き。</slow>[slightly nervous]たとえ話でごまかさないで、[gently resolute]ちゃんと、<emphasis>わたしから</emphasis>言いたかった
+
+[eg_cairo_hazem_swap_003]　カイロの宿
+  前の行（地の文）：戸口で、ハーゼムの足が止まっていた。振り返らない背中。
+  台詞：……今の、少し悲しかった
+  演技：笑みを消し、声を落として、静かに、ゆっくり打ち明ける。責めずに、悲しさだけを伝える。
+  入力（今）：<soft>[slow gentle exhalation][quietly hurt, subdued sadness]……今の、少し悲しかった</soft>
+  入力（形）：<soft>[slow gentle exhalation][slowing down, flat tone]……今の、[brief deliberate pause][trailing off into a near-whisper]少し悲しかった</soft>
+  区切りの目当て（形／意味。入れない）：①（1つ）：小声（soft）・ゆっくり（slow）・消えていく／責めずに悲しさだけを伝える（形の変わる所がないので区切らない）
+  入力（新）：<soft>[slow gentle exhalation]<slow>[quietly hurt]……今の、少し悲しかった</slow></soft>
+
+[eg_cairo_date_answer_026]　カイロの宿（光の朝を）
+  この行が出るのは：主人公が『好きだ。ずっと、言いたかった』と返した後（[eg_cairo_date_answer_027]・[eg_cairo_date_answer_011] とどれか1つ）
+  前の行（地の文）：屋根の下で、クラクションが一つ鳴った。彼女は笑わずに、こちらを見たまま待っている。パンが、手の中で少し冷めはじめていた。
+  台詞：知ってた。……うそ、知らなかった。ずっと、だったんだ。待たせたの、わたしだけじゃなかったんだね
+  演技：照れ隠しに強がり、すぐに打ち消す。言葉につまりながら、最後は胸がいっぱいになったように、やさしく。
+  入力（今）：<soft>[feigning nonchalance, flustered and playful]知ってた。……[soft emotional gasp][flustered and embarrassed]うそ、知らなかった。[breathy and deeply moved]ずっと、だったんだ。[deeply moved and tender, trembling with tender emotion]待たせたの、わたしだけじゃなかったんだね</soft>
+  入力（形）：[deadpan tone, clipped]知ってた。……[soft emotional gasp][rushed, abruptly self-correcting]うそ、知らなかった。[slowing down, halting syllable by syllable]ずっと、だったんだ。<soft>[slow and deliberate, voice trembling slightly]待たせたの、わたしだけじゃなかったんだね</soft>
+  区切りの目当て（形／意味。入れない）：①知ってた。：平坦・短め・軽く流す／強がる　②うそ、知らなかった。：少し急ぐ・言い直す／すぐ打ち消す　③ずっと、だったんだ。：ゆっくり・つかえる／胸がいっぱい　④待たせたの、…んだね：小声（soft）・抑揚あり／ほっとして、やさしく
+  入力（新）：[feigning nonchalance]知ってた。……[soft emotional gasp][flustered self-correction]うそ、知らなかった。[choked up]ずっと、だったんだ。<soft>[relieved and tender]待たせたの、わたしだけじゃなかったんだね</soft>
+
+[eg_cairo_saqqara_guide_006]　サッカラ（観光案内）
+  前の行（地の文）：【ヒロインの名前】は背伸びをして、片方の穴に目を当てた。
+  台詞：わっ……！　誰か座ってる。目が、合った
+  演技：思わず声が出て、驚いたまま、息をつめて短く話す。最後は声をひそめる。
+  入力（今）：[startled gasp-like exclamation]わっ……！　[shocked and breathless]誰か座ってる。[dropping to a near-whisper, breathless awe]目が、合った
+  入力（形）：[sharp gasp][abruptly loud, clipped exclamation]わっ……！　[quick, clipped]誰か座ってる。<whisper>[slowing down, halting syllable by syllable]目が、合った</whisper>
+  区切りの目当て（形／意味。入れない）：①わっ……！：ごく短く・張る／驚く　②誰か座ってる。：短め・少し急ぐ／息をつめて信じられない　③目が、合った：ささやき（whisper）・ゆっくり／畏れる
+  入力（新）：[sharp gasp][startled exclamation]わっ……！　[tense disbelief]誰か座ってる。<whisper>[breathless awe]目が、合った</whisper>
+
+[eg_cairo_arrival_stall_008]　カイロの宿（到着）
+  前の行（地の文）：アドリーが、舟を古い新聞で包もうとした。【ヒロインの名前】は、首を振って、そのまま両手で受け取った。
+  台詞：……買えた。わたし、自分で値切って買えた
+  演技：信じられないように息をついてから、じわじわとうれしさがこみ上げる。声が弾む。
+  入力（今）：[long breathy sigh of amazement][in quiet disbelief]……買えた。[building excitement, proud and excited]わたし、自分で値切って買えた
+  入力（形）：[long breathy sigh of amazement][flat tone, slow]……買えた。[building in pitch and intensity, quickening]わたし、自分で値切って<emphasis>買えた</emphasis>
+  区切りの目当て（形／意味。入れない）：①……買えた。：ゆっくり・平坦／信じられない　②わたし、…買えた：だんだん強く・弾む・「買えた」を強める／うれしさがこみ上げる
+  入力（新）：[long breathy sigh of amazement][in quiet disbelief]……買えた。[building excitement]わたし、自分で値切って<emphasis>買えた</emphasis>
+
+[eg_cairo_main_gem_battle_021]　大エジプト博物館（明かりを持つ人）
+  前の行（地の文）：ヤヒヤが、明かりの向きを少し変えた。【ヒロインの名前】は紙挟みを胸に抱えたまま、つま先で伸び上がって、茶色い筋をのぞいた。
+  台詞：……指の跡。親指、かな。途中で、すべってる
+  演技：何かに気づいて息をのみ、のぞきこみながら小声でつぶやく。確かめるように、ゆっくり。
+  入力（今）：[soft breathy gasp of realization][hushed and breathless, curious and observant]……指の跡。[quietly focused, gently seeking confirmation]親指、かな。[quietly confirming]途中で、すべってる
+  入力（形）：[soft breathy gasp of realization]<soft>[slow and deliberate, flat tone]……指の跡。[gentle rising inflection]親指、かな。[slowing down, deliberately separated syllables]途中で、すべってる</soft>
+  区切りの目当て（形／意味。入れない）：①……指の跡。：小声（soft）・ゆっくり・平坦／気づく　②親指、かな。：語尾が上がる／推し量る　③途中で、すべってる：ゆっくり・落ち着いて／確かめるように見る
+  入力（新）：[soft breathy gasp of realization]<soft>[hushed realization]……指の跡。[speculative]親指、かな。[quietly observant]途中で、すべってる</soft>
