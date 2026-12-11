@@ -21,6 +21,7 @@ carry: journey
 ::: person eg_captain_mahmoud
 name: マフムード
 call: 船長
+character: eg_captain_mahmoud
 title: ファルーカの船長
 description: ルクソールの東岸のファルーカの船長。「北へ帰る舟は縁起がいい」と、帆を下ろした舟の模型を二艘、船に飾っている。話が長い。舟の扱いは確か。
 :::
@@ -28,30 +29,35 @@ description: ルクソールの東岸のファルーカの船長。「北へ帰�
 ::: person eg_hasan
 name: ハサン
 call: 作業着の男
+character: eg_hasan
 title: 王家の谷の墓の番
 description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
 :::
 
 ::: person eg_manar
 name: マナール
+character: eg_manar
 title: 熱気球の操縦士
 description: 確認を声に出して数える操縦士。娘に「空は大丈夫」と言えるように。
 :::
 
 ::: person eg_luxor_beard_seller
 name: 土産物屋
+character: eg_luxor_beard_seller
 title: 坂の下の土産物屋
 description: ハトシェプスト女王葬祭殿の坂の下で、紐の付いた付けひげを売っている。売り込みの口上が長い。
 :::
 
 ::: person eg_luxor_cloth_seller
 name: 布屋の主人
+character: eg_luxor_cloth_seller
 title: 市場の布屋
 description: ルクソールの市場の布屋。値段より先に、布の重さを言う。
 :::
 
 ::: person eg_wael
 name: ワーエル
+character: eg_wael
 title: 娘と旅する銀行員
 description: アレクサンドリアの銀行員。娘と英語のクイズを出し合って旅をしている。問題文を二回読んでから答える。娘の四十二問目は、最後まで聞いた。
 quote: 「さて、問題」
@@ -60,12 +66,14 @@ quote: 「さて、問題」
 ::: person eg_nour
 name: ヌール
 call: 女の子
+character: eg_nour
 title: ワーエルの娘
 description: 九歳。父と英語のクイズを出し合いながら旅をしている。問題の途中で答えるので、速いが、よく外す。女王の像を見上げて「考えとく」と言った。
 :::
 
 ::: person eg_rasha
 name: ラシャ
+character: eg_rasha
 title: 西岸の村の素人劇団の座長
 description: 職人の村の跡で、村の劇団の稽古をつけていた座長。客に向ける声と、役者に向ける声が違う。役者たちに座り込まれた。
 call: 座長らしい女の人
@@ -74,6 +82,7 @@ quote: 「はい、そこで一礼！」
 
 ::: person eg_khaled
 name: ハーリド
+character: eg_khaled
 title: ラシャの息子
 description: 十歳。村の劇団の小道具の係。村の図書室の本を、母より先に読んでしまう。
 call: 男の子
@@ -87,6 +96,7 @@ title: 村の素人劇団の役者たち
 ::: person eg_gamal
 name: ガマール
 call: 茶売りの老人
+character: eg_gamal
 title: ノートを持つ茶売り
 description: メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかをノートに書かせる。
 :::

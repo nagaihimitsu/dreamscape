@@ -1,6 +1,716 @@
 {
   "schemaVersion": 1,
   "catalogs": {
+    "presentation/characters.json": {
+      "schemaVersion": 1,
+      "characters": [
+        {
+          "id": "eg_hazem",
+          "imagePath": "assets/characters/eg_hazem/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_rashid",
+          "imagePath": "assets/characters/eg_rashid/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.98,
+          "variants": []
+        },
+        {
+          "id": "eg_said_baker",
+          "imagePath": "assets/characters/eg_said_baker/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_salah",
+          "imagePath": "assets/characters/eg_salah/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_musa",
+          "imagePath": "assets/characters/eg_musa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_adly",
+          "imagePath": "assets/characters/eg_adly/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_felucca_boy",
+          "imagePath": "assets/characters/eg_cairo_felucca_boy/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.75,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_hotel_manager",
+          "imagePath": "assets/characters/eg_cairo_hotel_manager/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_demiana",
+          "imagePath": "assets/characters/eg_demiana/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_rana",
+          "imagePath": "assets/characters/eg_rana/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_yahya",
+          "imagePath": "assets/characters/eg_yahya/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_edmund",
+          "imagePath": "assets/characters/eg_edmund/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_samir",
+          "imagePath": "assets/characters/eg_samir/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_citadel_guard",
+          "imagePath": "assets/characters/eg_cairo_citadel_guard/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_amal",
+          "imagePath": "assets/characters/eg_amal/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.95,
+          "variants": []
+        },
+        {
+          "id": "eg_karim",
+          "imagePath": "assets/characters/eg_karim/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_ahwa_regular",
+          "imagePath": "assets/characters/eg_cairo_ahwa_regular/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_hanan",
+          "imagePath": "assets/characters/eg_hanan/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.94,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_tailor",
+          "imagePath": "assets/characters/eg_cairo_tailor/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.94,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_azhar_gardener",
+          "imagePath": "assets/characters/eg_cairo_azhar_gardener/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_karkade_seller",
+          "imagePath": "assets/characters/eg_cairo_karkade_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_fanous_seller",
+          "imagePath": "assets/characters/eg_cairo_fanous_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_shaimaa",
+          "imagePath": "assets/characters/eg_shaimaa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_mustafa",
+          "imagePath": "assets/characters/eg_mustafa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_hatem",
+          "imagePath": "assets/characters/eg_hatem/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_saqqara_shirt_man",
+          "imagePath": "assets/characters/eg_cairo_saqqara_shirt_man/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_saqqara_girl",
+          "imagePath": "assets/characters/eg_cairo_saqqara_girl/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.71,
+          "variants": []
+        },
+        {
+          "id": "eg_ashraf",
+          "imagePath": "assets/characters/eg_ashraf/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_tarek",
+          "imagePath": "assets/characters/eg_tarek/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_abbas",
+          "imagePath": "assets/characters/eg_abbas/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_petra",
+          "imagePath": "assets/characters/eg_petra/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_museum_gardener",
+          "imagePath": "assets/characters/eg_cairo_museum_gardener/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_munir",
+          "imagePath": "assets/characters/eg_munir/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.94,
+          "variants": []
+        },
+        {
+          "id": "eg_hadeel",
+          "imagePath": "assets/characters/eg_hadeel/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_salma",
+          "imagePath": "assets/characters/eg_salma/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.68,
+          "variants": []
+        },
+        {
+          "id": "eg_salma_grandfather",
+          "imagePath": "assets/characters/eg_salma_grandfather/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_raafat",
+          "imagePath": "assets/characters/eg_raafat/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_captain_mahmoud",
+          "imagePath": "assets/characters/eg_captain_mahmoud/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_hasan",
+          "imagePath": "assets/characters/eg_hasan/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_manar",
+          "imagePath": "assets/characters/eg_manar/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_luxor_beard_seller",
+          "imagePath": "assets/characters/eg_luxor_beard_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_luxor_cloth_seller",
+          "imagePath": "assets/characters/eg_luxor_cloth_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_wael",
+          "imagePath": "assets/characters/eg_wael/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_nour",
+          "imagePath": "assets/characters/eg_nour/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.73,
+          "variants": []
+        },
+        {
+          "id": "eg_rasha",
+          "imagePath": "assets/characters/eg_rasha/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_khaled",
+          "imagePath": "assets/characters/eg_khaled/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.75,
+          "variants": []
+        },
+        {
+          "id": "eg_gamal",
+          "imagePath": "assets/characters/eg_gamal/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        }
+      ]
+    },
     "presentation/ambience.json": {
       "schemaVersion": 1,
       "sources": [
@@ -436,6 +1146,293 @@
           "luxor_deir_el_medina": "eg_ancient_ruins"
         }
       }
+    },
+    "presentation/own-artwork.json": {
+      "schemaVersion": 1,
+      "artworks": [
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーゼムの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hazem/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラシードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rashid/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サイードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_said_baker/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サラーハの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salah/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムーサの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_musa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アドリーの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_adly/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヤーシーンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_felucca_boy/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、支配人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_hotel_manager/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、デミアナの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_demiana/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラナの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rana/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヤヒヤの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_yahya/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、エドマンドの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_edmund/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サミールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_samir/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、警備の老人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_citadel_guard/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アマルの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_amal/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、カリームの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_karim/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、隣の卓の客の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_ahwa_regular/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハナーンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hanan/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、仕立て屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_tailor/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、庭師の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_azhar_gardener/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、カルカデ売りの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_karkade_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ランタン屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_fanous_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、シャイマーの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_shaimaa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムスタファの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_mustafa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーテムの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hatem/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、Tシャツの男の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_saqqara_shirt_man/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、女の子の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_saqqara_girl/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アシュラフの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_ashraf/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ターレクの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_tarek/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アッバースの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_abbas/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ペトラの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_petra/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、イドリースの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_museum_gardener/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムニールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_munir/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハディールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hadeel/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サルマの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salma/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サルマのおじいさんの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salma_grandfather/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラアファトの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_raafat/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、マフムードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_captain_mahmoud/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハサンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hasan/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、マナールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_manar/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、土産物屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_luxor_beard_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、布屋の主人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_luxor_cloth_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ワーエルの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_wael/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヌールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_nour/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラシャの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rasha/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーリドの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_khaled/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ガマールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_gamal/neutral.webp"
+          ]
+        }
+      ]
     },
     "presentation/sounds.json": {
       "schemaVersion": 1,
