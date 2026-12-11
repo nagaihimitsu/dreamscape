@@ -49,7 +49,7 @@
 > 下書きの台本の点検 `journey:scenario` は 2026-11-29 に消しました（[自動で回す作業の一覧](../../../../../authoring/AUTO_BACKLOG.md) の「点検を消した（4回目）」）。今の確認は `content:build`（場面・分岐・参照の検査）と探索テスト（`test:walk`）で、選び方は [開発時の確認](../../../../../docs/10_DEVELOPMENT_CHECKS.md)。以下は当時の記録です。
 
 ```sh
-npm run journey:scenario -- --journey golden_triangle --directory journeys/golden_triangle/authoring/drafts/scenario
+npm run journey:scenario -- --journey golden_triangle --directory journeys/golden_triangle/authoring/drafts/scenario  # 2026-11-29 に消した（今はない）
 npm run journey:readiness -- --journey golden_triangle
 npm run verify
 npm run test:e2e
@@ -57,7 +57,7 @@ npm run test:e2e
 
 1行目は、都市ごとにも `--city` なしでも通る（2026-11-14 に確かめた）。その日に、アーグラとジャイプールの `narrative.json`（都市別とまとめたもの）のフィナーレの `placeId` を、2026-11-07 の改稿で移した今の会場（`agra_taj_mahal`・`jaipur_hawa_mahal`）に直した。2026-11-16 に、三都市のフィナーレの題・説明・クリアの題と説明・相手の名前と肩書きと説明の文も、今のゲームの文（`progression/journey.json` の都市フィナーレと `battles/catalog.json` の都市フィナーレのバトル。説明は、会場の名前のあるバトルの方）の写しに替えた（都市別とまとめたもの）。フィナーレの外（`main`・`dates`）は旧稿のまま。
 
-脚本検査は、案内・バトル・デート・エピローグがどれも場所のファイルの knot なので公開済みとして数え（結果の `placeKnots`）、この検査では読み直さない。その選択肢と関係の分岐、通常戦・都市ボスの正誤と得点、エピローグは `content:build` が場面として通しで確かめる。到着会話3本の効果・選択肢・背景所属と、公開判定も既存コンテンツ検査で行う。
+当時の脚本検査（`journey:scenario`。2026-11-29 に消した）は、案内・バトル・デート・エピローグがどれも場所のファイルの knot なので公開済みとして数え（結果の `placeKnots`）、この検査では読み直さない。その選択肢と関係の分岐、通常戦・都市ボスの正誤と得点、エピローグは `content:build` が場面として通しで確かめる。到着会話3本の効果・選択肢・背景所属と、公開判定も既存コンテンツ検査で行う。
 
 執筆担当とは別のエージェントによる編集レビューでは、6本のボス・エピローグ、18デートの全選択枝、クイズと台詞の対応を通読。都市間の人物紹介、未選択の台詞への依存、同名の別人物、撮影禁止区域の扱い、川の対岸と正面の取り違え、似た導入の重複を修正した。登場人物の意見や恋愛の好みは史実やクイズの正解と区別する。
 

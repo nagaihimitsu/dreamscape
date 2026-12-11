@@ -109,7 +109,7 @@
 | 本番ビルドの段 | `npm run test:e2e:prod`（先に `npm run build` を実行して生成物を書き直すため、開発サーバーのE2Eと同時に実行しない。「オフラインで遊ぶ」のテストは、その `dist/` を配る自分のサーバーをテストごとに空いたポートで立てる） |
 | WebKitでの `@smoke` | `npm run test:e2e:webkit`（WebKitを入れた環境だけ。`npx playwright install webkit` が必要） |
 | 1ファイル・1件 | `npx playwright test tests/e2e/play.spec.ts`、`npx playwright test -g "読めないセーブ"` |
-| 別の版のChromiumで実行 | `DREAMSCAPE_CHROMIUM=<Chromiumの実行ファイルの絶対パス> npx playwright test`（入れてあるブラウザが別のPlaywrightの版のものの手元用。クラウドの作業環境（Claude Code on the web）では、入っているブラウザの版が合わないが、付けなくても、CIでなく、その版のブラウザがなく `/opt/pw-browsers/chromium` があるときは、それを自動で使う。設定すると、Chromiumを使う設定（`playwright.config.ts` とそれを使う本番ビルド・見本の編・探索の設定、`playwright.screens.config.ts`）がそのファイルで起動する。WebKitの設定は使わない。CIでは設定せず、Playwrightが入れたブラウザを使う） |
+| 別の版のChromiumで実行 | `DREAMSCAPE_CHROMIUM=<Chromiumの実行ファイルの絶対パス> npx playwright test`（入れてあるブラウザが別のPlaywrightの版のものの手元用。クラウドの作業環境（Claude Code on the web）では、入っているブラウザの版が合わないが、付けなくても、CIでなく、その版のブラウザがなく `/opt/pw-browsers/chromium` があるときは、それを自動で使う。設定すると、Chromiumを使う設定（`playwright.config.ts` とそれを使う本番ビルドの設定 `playwright.prod.config.ts`）がそのファイルで起動する。WebKitの設定は使わない。CIでは設定せず、Playwrightが入れたブラウザを使う） |
 
 
 「オフラインで遊ぶ」のテスト（`offline.spec.ts`）は、本番ビルドの段のサーバー（4174番、サイトの根）を使わず、テストごとに自分のサーバーを立てる（`tests/e2e/dist-server.ts`。ビルド済みの `dist/` を `vite preview` で、GitHub Pagesと同じサブパス `/dreamscape/` に配る。ポートはシステムが空いているものを選ぶので、並列のワーカーや同時に動くほかの実行とぶつからない。使えるポートが決まっている機械では、環境変数 `DREAMSCAPE_DIST_PORTS=4320-4329` のように範囲を渡すと、その中から選ぶ）。
@@ -402,7 +402,7 @@ GitHub Actionsは次のワークフローを実行する。同じイベントで
 | --- | --- | --- |
 | PR（作成・push） | `ci.yml`「Content, types and production build」 | `npm run build`（コンテンツの検証・生成、型検査、本番ビルド、`dist/` の検査）。PRで動くのはこれだけ |
 | `main` へのpush | `pages.yml` | `npm run build` の後にGitHub Pagesへ公開する。ビルドに公開の番号（`DREAMSCAPE_RELEASE`＝ワークフローの実行番号）を渡す：「オフラインで遊ぶ」で旅行編を入れた端末は番号の小さい版を使わないので、前の版へ戻すときは新しい実行で公開する（古い実行のやり直しは番号が変わらず、その端末に届かない。`pages.yml` の名前を変えたり作り直したりすると実行番号が1に戻るので、しない。[技術設計](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)。`scripts/offline-list-build.test.ts` がこの設定を確かめる） |
-| 手動だけ（workflow_dispatch） | `ci.yml`「Unit tests (1/3)」〜「Unit tests」、`e2e.yml`（E2Eの4つの段と画面一覧）、`e2e-webkit.yml`（WebKit） | 単体テスト・E2E・探索は、確認したいときにActionsから手で動かす（2026-11-10 のユーザー判断。費用を抑えるため、自動では動かさない。週1回の実行もしない） |
+| 手動だけ（workflow_dispatch） | `ci.yml`「Unit tests (1/3)」〜「Unit tests」、`e2e.yml`（E2Eの2つの段）、`e2e-webkit.yml`（WebKit） | 単体テスト・E2E・探索は、確認したいときにActionsから手で動かす（2026-11-10 のユーザー判断。費用を抑えるため、自動では動かさない。週1回の実行もしない） |
 | 手動（Actions画面の「Run workflow」） | 4つのワークフロー | それぞれ上と同じ内容 |
 
 - 単体テストを3つに分けたのは待ち時間のため。2026年11月の計測（2コアのランナー）で、1つのジョブでは `npm test` が約408秒（ジョブ全体で約7分20秒）かかり、PRの確認で最も遅かった。手元の2ワーカー・空のキャッシュでの計測（全体で約402秒とCIに近い）では、3つに分けると各ジョブはコンテンツの生成を含めて約114〜184秒になる（インド編の全面改稿を取り込んだ後の再計測。取り込み前は約117〜186秒）。どのファイルをどのジョブが実行するかは Vitest がファイルのパスのハッシュで決め、ファイルの数をそろえるだけで時間はそろえない（長いファイルが同じジョブに集まるとそのジョブが遅くなる）。各ジョブは自分で `npm ci` とコンテンツの生成を行う。手元の `npm test`・`npm run verify` は分けずに1回で全件を実行する。失敗したテストは、そのファイルを指定して手元で確かめる（`npx vitest run <ファイル>`。同じジョブの組み合わせで動かすなら `npm test -- --shard=<番号>/3`）。分ける数を変えるときは `ci.yml` の `matrix.shard` の一覧（1から順に）だけを変える。ジョブ名と `--shard` の分母はその数（`strategy.job-total`）に従う。

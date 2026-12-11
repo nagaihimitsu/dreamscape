@@ -59,9 +59,6 @@ npm run journey:release -- --check --journey uzbekistan --through tashkent --nar
 
 未登録のInkを `journeys/<旅行編ID>/content/cities/<都市ID>/` へ入れると、公開用の検証契約がないためビルドは失敗します。脚本だけを先に仕上げるときは `journeys/<旅行編ID>/authoring/drafts/scenario/<都市ID>/` に、本番の都市のフォルダ（`content/cities/<都市ID>/`）と同じ名前で場所のファイルを保存します（`<接頭辞>_<地点>.ink`。その場所の knot をまとめて書く。knot の名前は requirements の場面のID）。各都市に `narrative.json`、scenario直下に各都市を結合した `narrative.json` を置きます。
 
-
-この検査は、場所のファイルを `content:build` と同じく読み、計画の knot を場面として通しで歩きます。ファイルと knot の対応、頭の札、都市内の背景、デートの `# profile:` と思い出、3択の全経路、関係段階と反応、場面のクイズの全部の正誤（クイズを第1問から順に1回ずつ呼ぶか）を確認します。場所のファイルが `INCLUDE modules.ink` と `-> DONE` で始まらないときは止まります。計画にない knot（差し込みの場面など）は、この検査では歩きません（移した後に `content:build` が確かめます）。デートの選択肢でのみ返答する脚本を想定し、主人公の直接台詞（`# speaker: player`）があると注意を出します（止めません）。仮クイズや公開カタログは作りません。成功は脚本の契約検証であり、公開準備完了を意味しません。
-
 クイズを用意したら、各都市の下書きの場所のファイルを `journeys/<旅行編ID>/content/cities/<都市ID>/` へ**移動**し、既存の `journey:release --check` で実コンテンツ全体を検証します。以後のInkの正本は旅行編フォルダの `cities/<都市ID>/` だけです。同じ場面を下書きと本番の両方に置かないでください（下書きを確かめる道具は2026-11-29になくしたので、二重管理は自動では見つかりません）。本番の場所のファイル（`cities/<都市ID>/`）の場面は、`content:build` が通しで確かめます。初期登録入力として残す `narrative.json` は公開後の自動同期元ではありません。公開後の定義変更は台本の登録の欄と、データファイル（都市のデータファイル・`journey.data.json`）を編集します。旅の公開可否は引き続き既存の統合検証で判定します。
 
 ## 都市に到着したときの会話
