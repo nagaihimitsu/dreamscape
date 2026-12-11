@@ -171,7 +171,7 @@ function PhotoViewer({ viewing, onClose }: { viewing: Viewing; onClose: () => vo
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [photos.length]);
-  return <Modal labelledBy="album-photo-title" className="album-photo-viewer" onClose={onClose} closeOnBackdrop>
+  return <Modal labelledBy="album-photo-title" className="album-photo-viewer is-wide" onClose={onClose} closeOnBackdrop>
     <ModalTitle id="album-photo-title" onClose={onClose}>{photo.titleJa}</ModalTitle>
     <div ref={frame} className="photo-viewer-frame" data-turn={turn === 1 ? "next" : turn === -1 ? "prev" : undefined} {...swipe}>
       <img key={photo.imageId} src={served(photo.path)} alt={photo.altJa} className={photo.missed ? "is-missed" : undefined}

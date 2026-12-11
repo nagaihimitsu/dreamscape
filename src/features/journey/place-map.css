@@ -83,11 +83,7 @@
    the map (sticky at its top), the legend, 「地点を名前で探す」 and the 「選んだ行き先」 slot, and in free time the bar of the
    selection pinned at its foot (its way and 「行く」 or 「休む」: always in reach, 2026-11-14 the UI audit). */
 dialog.modal.travel-map-modal {
-  --modal-pad-top: var(--ds-space-3);
-  --modal-pad-inline: var(--ds-space-3);
-  width: min(var(--ds-width), calc(100% - var(--ds-space-6)));
-  max-height: calc(100dvh - var(--ds-space-6));
-  padding: var(--ds-space-3);
+  /* The wide dialog (.is-wide); only its body scrolls. */
   overflow: hidden;
 }
 dialog.modal.travel-map-modal[open] { display: flex; flex-direction: column; }

@@ -4,21 +4,16 @@
   --notebook-case-image-ground: var(--ds-gray-2);
 }
 dialog.modal.clue-notebook {
-  display: flex;
-  flex-direction: column;
-  width: min(var(--ds-width), calc(100vw - var(--ds-space-6)));
-  max-width: var(--ds-width);
-  height: min(880px, 94dvh);
-  max-height: 94dvh;
-  padding: 0;
-  overflow: hidden;
+  /* The wide dialog of rows (.is-wide.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css
+     .modal). */
+  height: 880px;
 }
 /* The notebook's title bar (ModalTitle): a fixed row of the notebook's column. */
 .clue-notebook .cluebook-header {
   position: static;
   flex-shrink: 0;
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-6);
+  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
 }
 .clue-notebook .cluebook-header h2 {
   font-size: var(--ds-text-heading);
@@ -27,7 +22,7 @@ dialog.modal.clue-notebook {
 }
 .case-context {
   flex-shrink: 0;
-  padding: var(--ds-space-2) var(--ds-space-6);
+  padding: var(--ds-space-2) var(--ds-space-4);
   background: var(--ds-surface-chosen);
   border-bottom: var(--ds-edge-thin) solid var(--ds-line);
   max-height: 28dvh;
@@ -50,7 +45,7 @@ dialog.modal.clue-notebook {
 .clue-notebook .cluebook-body {
   flex: 1;
   min-height: 100px;
-  padding: var(--ds-space-2) var(--ds-space-6) var(--ds-space-4);
+  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -177,7 +172,7 @@ dialog.modal.clue-notebook {
 .clue-image-unavailable { margin: var(--ds-space-1) 0 0; font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
 .case-footer {
   flex-shrink: 0;
-  padding: var(--ds-space-2) var(--ds-space-6) max(var(--ds-space-2), var(--ds-safe-bottom));
+  padding: var(--ds-space-2) var(--ds-space-4) max(var(--ds-space-2), var(--ds-safe-bottom));
   background: var(--ds-surface);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
 }
@@ -200,6 +195,7 @@ dialog.modal.clue-notebook {
   padding: var(--ds-space-2) var(--ds-space-4);
 }
 @media (max-width: 480px) {
+  /* On a phone the clue book is a sheet from the screen's foot. */
   dialog.modal.clue-notebook {
     width: 100%;
     max-width: 100%;
@@ -207,13 +203,6 @@ dialog.modal.clue-notebook {
     max-height: 96dvh;
     margin: auto 0 0;
     border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
-  }
-  .clue-notebook .cluebook-header,
-  .case-context,
-  .clue-notebook .cluebook-body,
-  .case-footer {
-    padding-left: var(--ds-space-4);
-    padding-right: var(--ds-space-4);
   }
   .clue-notebook .cluebook-body { padding-bottom: var(--ds-space-1); }
 }

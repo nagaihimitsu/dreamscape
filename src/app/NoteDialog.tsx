@@ -45,7 +45,7 @@ export function NoteDialog({ pages, tab, onTab, learnedWords = [], glossary, clu
   const shown: NoteTab = pages.includes(tab) ? tab : pages[0];
   const clues = shown === "clues" ? clueBook : undefined;
   const frame = shown === "glossary" ? "glossary-modal"
-    : clues ? `clue-notebook${clues.reasoning ? " case-notebook" : ""}` : "words-note";
+    : clues ? `clue-notebook is-wide is-framed${clues.reasoning ? " case-notebook" : ""}` : "words-note";
   return <Modal labelledBy="note-title" className={`${frame} note-dialog`} onClose={onClose} settlePresses closeOnBackdrop>
     <ModalTitle id="note-title" className={clues ? "cluebook-header" : undefined}
       eyebrow={clues && clueBookPlace(clues)} onClose={onClose}

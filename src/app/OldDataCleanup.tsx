@@ -101,7 +101,7 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
   // the list; nothing is removed. ConfirmActionButton's wait covers a quick tap that does reach 「消去する」. After a
   // result, 「選んだデータを消去する」 waits too (footSettling). The list closes from its title bar's 「× 閉じる」 (or Esc);
   // the confirmation, like every confirmation, has only its two answers (Esc goes back to the list).
-  return <Modal labelledBy="old-data-title" className="old-data" onClose={confirming ? back : onClose}>
+  return <Modal labelledBy="old-data-title" className="old-data is-framed" onClose={confirming ? back : onClose}>
     {confirming
       ? <ModalTitle id="old-data-title" headingRef={heading}>{t("選んだ保存データを消去しますか？")}</ModalTitle>
       : <ModalTitle id="old-data-title" headingRef={heading} onClose={onClose}>{t("古い保存データの整理")}</ModalTitle>}

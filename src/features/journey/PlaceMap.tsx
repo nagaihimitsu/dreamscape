@@ -277,7 +277,7 @@ export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onF
   const { city } = getCityContent(game.currentCityId);
   const ownMapRef = useRef<L.Map | null>(null);
   const bar = selection?.bar ?? null;
-  return <Modal labelledBy="travel-map-expanded-title" className="travel-map-modal" onClose={onClose} closeOnBackdrop>
+  return <Modal labelledBy="travel-map-expanded-title" className="travel-map-modal is-wide" onClose={onClose} closeOnBackdrop>
     <ModalTitle id="travel-map-expanded-title" onClose={onClose}>{t("{city}の地図", { city: city.nameJa })}</ModalTitle>
     <div className="travel-map-modal-body">
       <div className="travel-map-modal-map">

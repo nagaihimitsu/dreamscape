@@ -292,7 +292,7 @@ export function EndRollDialog({ roll, numbers, reduceMotion, onClose }: {
     if (ended && document.activeElement === toggleButton.current) closeButton.current?.focus({ preventScroll: true });
   }, [ended]);
   const toggle = () => { if (!ended) setPlaying((value) => !value); };
-  return <Modal labelledBy="end-roll-title" className={`end-roll${still ? " is-still" : ""}`} onClose={onClose} settlePresses>
+  return <Modal labelledBy="end-roll-title" className={`end-roll is-full${still ? " is-still" : ""}`} onClose={onClose} settlePresses>
     <div className="end-roll-sky" aria-hidden="true" />
     <div ref={scroller} className="end-roll-scroller" tabIndex={0} role="region" aria-labelledby="end-roll-title" data-testid="end-roll"
       onClick={(event) => {
