@@ -43,49 +43,38 @@ Among them sat a woman with a row of low stools.
 In her hand was a thin cone, like a piping bag.
 # speaker: gt_farhana
 # unnamed
-# voice: gt_jaipur_date_jal_mahal_farhana_001
 You can't go inside that palace. If you're only looking, your hands are free, right?
 # speaker: gt_farhana
 # unnamed
 # local_word: gt_jaipur_word_mehndi
 # term: gt_term_mehndi
-# voice: gt_jaipur_date_jal_mahal_farhana_002
 How about mehndi? A pattern drawn on the hand with henna. It stays for about two weeks.
 # speaker: gt_farhana
 # cutin: name
-# voice: gt_jaipur_date_jal_mahal_farhana_008
 I'm Farhana. Every day on this promenade, I draw on the hands of travelers and local girls.
 # speaker: gt_farhana
-# voice: gt_jaipur_date_jal_mahal_farhana_009
 My dream is to have my own shop someday, with a fan and a mirror.
 // 結婚式（フィナーレ）の後にも選べるので、式の前と後で入りの言葉を分ける（2026-12-03）。
 { cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
-    # voice: gt_jaipur_date_jal_mahal_023
     Wow, so pretty! I went to a wedding in this city. I couldn't stop looking at the bride's hands. Could you draw some on me?
     # speaker: gt_farhana
     # term: gt_term_mehndi_name
-    # voice: gt_jaipur_date_jal_mahal_farhana_013
     If you saw the bride's hands, you know already. The back of the hand and the palm, both.
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
-    # voice: gt_jaipur_date_jal_mahal_021
     Wow, it's beautiful! I've been invited to a wedding in this town. Could you draw one for me?
     # speaker: gt_farhana
     # term: gt_term_mehndi_name
-    # voice: gt_jaipur_date_jal_mahal_farhana_010
     For a wedding, both the back of the hand and the palm.
 }
 # speaker: gt_farhana
-# voice: gt_jaipur_date_jal_mahal_farhana_011
 ...In a bride's hands, we hide the groom's name inside the pattern.
 # speaker: gt_farhana
-# voice: gt_jaipur_date_jal_mahal_farhana_012
 On the wedding night, the groom has to find it. If he can't, everyone teases him.
 # speaker: gt_farhana
-# voice: gt_jaipur_date_jal_mahal_farhana_005
 # photo: gt_album_j057 # photo_caption: The Mehndi Artist on the Promenade # photo_with: gt_farhana
 Would you hide something too?
 * [“Hide my name.” # option: hide_my_name]
@@ -95,11 +84,9 @@ Would you hide something too?
     { romance_result == "negative":
         # speaker: heroine
         # emotion: surprised_big
-        # voice: gt_jaipur_date_jal_mahal_002
         R-really? Doing that in front of people is not fair.
         # speaker: heroine
         # reaction: heroine,shy,blush
-        # voice: gt_jaipur_date_jal_mahal_003
         ...But okay. Not because I can't say no. Because I decided it's okay.
         # speaker: narrator
         # emotion: shy
@@ -108,11 +95,9 @@ Would you hide something too?
     - else:
         # speaker: heroine
         # emotion: surprised_big
-        # voice: gt_jaipur_date_jal_mahal_004
         What?! That's the bride's thing...
         # speaker: heroine
         # reaction: heroine,teasing,blush
-        # voice: gt_jaipur_date_jal_mahal_005
         # photo: gt_album_j059 # photo_caption: Turning Red to the Ears, Holding Out a Hand # photo_with: gt_farhana
         ...Okay. But only if you find it yourself. If you can't, I'll never let you forget it.
     }
@@ -123,19 +108,16 @@ Would you hide something too?
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_jal_mahal_006
         Me? That's sudden... No, I've decided. Farhana, come closer.
     - else:
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_jaipur_date_jal_mahal_007
         Me? Then come closer, Farhana.
     }
     # speaker: narrator
     # photo: gt_album_j058 # photo_caption: A Whispered Secret # photo_with: gt_farhana
     She whispered something, and Farhana's eyes went round. Then she laughed, as if she couldn't help it.
     # speaker: heroine
-    # voice: gt_jaipur_date_jal_mahal_008
     It's a secret. Even if you ask, I won't tell.
 * [“Don't hide a name. Just the pattern.” # option: pattern_only]
     # profile: honest
@@ -143,16 +125,13 @@ Would you hide something too?
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_jal_mahal_009
         ...I see. Yes, the pattern alone is pretty too.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_jal_mahal_010
         Yes. The pattern alone is enough. Pretty is the best, after all.
     }
     # speaker: gt_farhana
-    # voice: gt_jaipur_date_jal_mahal_farhana_006
     What a waste. ...Well, fine. It's the customer's choice.
     # speaker: narrator
     Even as she said so, the tip of Farhana's cone stayed oddly long in the middle of the palm.
@@ -162,11 +141,9 @@ From the tip of the cone, dark brown paste came out in thin lines. Petals. Vines
 # speaker: narrator
 From wrist to fingertips, sure lines filled her hand in no time.
 # speaker: heroine
-# voice: gt_jaipur_date_jal_mahal_011
 # photo: gt_album_j060 # photo_caption: Not My Own Hand # photo_with: gt_farhana
 Amazing. There was no sketch first. My palm is slowly becoming someone else's hand.
 # speaker: gt_farhana
-# voice: gt_jaipur_date_jal_mahal_farhana_007
 Don't touch anything for a while. When it dries, don't wash it with water. Rub it off with your fingers. At first it's orange. After a night, it gets darker.
 # speaker: narrator
 When it was finished, she held both hands up in front of her chest and could not move.
@@ -176,7 +153,6 @@ Right then, the smell of roasted corn passed under her nose.
 It was grilled over charcoal and rubbed with salt, lime, and chili.
 # speaker: heroine
 # emotion: exasperated
-# voice: gt_jaipur_date_jal_mahal_012
 # photo: gt_album_j061 # photo_caption: I Want to Eat It. But I Can't Use My Hands.
 I want to eat it. It's what I want most right now. But I can't use my hands.
 # speaker: narrator
@@ -186,12 +162,10 @@ You paid Farhana, bought one at the stall, and came back. Her eyes would not lea
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,shy,sweat
-        # voice: gt_jaipur_date_jal_mahal_013
         P-people are watching... Just one bite. Just one.
     - else:
         # speaker: heroine
         # emotion: shy
-        # voice: gt_jaipur_date_jal_mahal_014
         ...Thank you. It's a bit embarrassing not to be able to eat by myself. Being fed by someone is probably the first time since I was a child.
     }
     # speaker: narrator
@@ -203,7 +177,6 @@ You paid Farhana, bought one at the stall, and came back. Her eyes would not lea
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_jaipur_date_jal_mahal_015
         Really, stop it now. If I move my hand, the pattern will smear.
         # speaker: narrator
         # emotion: exasperated
@@ -212,7 +185,6 @@ You paid Farhana, bought one at the stall, and came back. Her eyes would not lea
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,anger
-        # voice: gt_jaipur_date_jal_mahal_016
         Mean! When my hands dry, you'd better remember this.
         # speaker: narrator
         # emotion: teasing
@@ -224,12 +196,10 @@ You paid Farhana, bought one at the stall, and came back. Her eyes would not lea
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,gloom
-        # voice: gt_jaipur_date_jal_mahal_017
         That's terrible. Really terrible.
     - else:
         # speaker: heroine
         # reaction: heroine,exasperated,gloom
-        # voice: gt_jaipur_date_jal_mahal_018
         Terrible... That was the worst thing on this trip. Hehe, but you look like you're enjoying it.
     }
     # speaker: narrator
@@ -242,17 +212,14 @@ You paid Farhana, bought one at the stall, and came back. Her eyes would not lea
 # photo: gt_album_j064 # photo_caption: Looking at the Lake With Half-Dry Hands
 At the end of the promenade, the two of you looked at the lake. She still held her half-dry hands up in front of her chest.
 # speaker: heroine
-# voice: gt_jaipur_date_jal_mahal_019
 When you can't use your hands, you can't do anything. I'm not used to having things done for me, so it feels strange. But today was a little fun.
 { cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_jal_mahal_022
     I didn't make it in time for the wedding. I wonder if this pattern will last until I go back to Japan. I hope it does.
 - else:
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_jal_mahal_020
     I wonder if this pattern will last until the night of the wedding. I hope it does.
 }
 -> END

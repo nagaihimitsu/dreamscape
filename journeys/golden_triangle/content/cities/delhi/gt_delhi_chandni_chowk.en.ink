@@ -40,7 +40,6 @@ description: The hands of the stall that never stop, and the "enough" in the nam
 There was a stall with a crowd. Everyone held a small bowl made of pressed leaves, standing in a half circle in front of the man at the stall.
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-# voice: gt_delhi_date_chandni_chowk_001
 Look. Those people eat the round things in one bite. Is there water inside?
 # speaker: narrator
 # term: gt_term_golgappa
@@ -48,13 +47,11 @@ Golgappa. The man poked a hole with his thumb, filled it with a little potato, a
 # speaker: narrator
 Then he placed them in the customers' bowls, one by one.
 # speaker: heroine
-# voice: gt_delhi_date_chandni_chowk_002
 I want to try. Just one. No, one plate.
 # speaker: narrator
 The moment she got her bowl, the first one was placed in it. She made up her mind and put the whole thing in her mouth.
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
-# voice: gt_delhi_date_chandni_chowk_003
 # photo: gt_album_d044 # photo_caption: The first one: “It broke in my mouth!” # photo_with: gt_delhi_chandni_vendor
 Sour, spicy, yummy! It broke in my mouth!
 # speaker: narrator
@@ -68,7 +65,6 @@ The fourth. The fifth. With teary eyes, she kept nodding and smiling politely. H
 A man standing next to her said something short.
 # speaker: gt_delhi_chandni_customer
 # local_word: gt_delhi_word_bas
-# voice: gt_delhi_date_chandni_chowk_delhi_chandni_customer_001
 Bas.
 # speaker: narrator
 # leave: gt_delhi_chandni_customer
@@ -105,13 +101,11 @@ With every one he placed, his hand got faster. The customers around you started 
         # speaker: narrator
         You nodded. It sounds like “bus,” but here it means “enough.” She swallowed, took a breath, and said it to the man at the stall.
         # speaker: heroine
-        # voice: gt_delhi_date_chandni_chowk_006
         B-bas...
         # speaker: narrator
         It was too small, so another one came. The second time, his hand finally stopped.
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        # voice: gt_delhi_date_chandni_chowk_007
         ...I said the right word, but my voice wasn't enough.
     - else:
         # speaker: narrator
@@ -119,13 +113,11 @@ With every one he placed, his hand got faster. The customers around you started 
         # speaker: narrator
         You nodded. It sounds like “bus,” but here it means “enough.” She swallowed, took a breath, and said it to the man at the stall.
         # speaker: heroine
-        # voice: gt_delhi_date_chandni_chowk_008
         B-Bas!
         # speaker: narrator
         The man's hand stopped right away. Then, for the first time, he looked at her face and grinned.
         # speaker: heroine
         # reaction: heroine,happy,sparkle
-        # voice: gt_delhi_date_chandni_chowk_009
         It stopped! It stopped for a word that sounds like “bus”! Maybe this is a word I want to take back to Japan.
     }
 * [Golgappa contest: you said “bas” first. # option: you_first]
@@ -139,14 +131,12 @@ With every one he placed, his hand got faster. The customers around you started 
         The man's hand stopped. She somehow swallowed the last one, took a sip of water, and looked at you.
         # speaker: heroine
         # reaction: heroine,exasperated,anger
-        # voice: gt_delhi_date_chandni_chowk_004
         ...That was my line. It's a little annoying to be stopped by someone else.
     - else:
         # speaker: narrator
         The man's hand stopped. She somehow swallowed the last one, took a sip of water, and looked at you.
         # speaker: heroine
         # reaction: heroine,exasperated,sigh
-        # voice: gt_delhi_date_chandni_chowk_005
         You saved me. You saved me, but. Next time, I'll say it myself.
     }
 * [Golgappa contest: it piled up in your bowl, and you choked. # option: choke]
@@ -164,12 +154,10 @@ With every one he placed, his hand got faster. The customers around you started 
     }
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    # voice: gt_delhi_chandni_chowk_duel_002
     # photo: gt_album_d048 # photo_caption: “Bas for this person too!” # photo_with: gt_delhi_chandni_vendor
     Bas! Bas for this person too!
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: gt_delhi_chandni_chowk_duel_003
     Can I say I won the contest? ...Here, water. Drink slowly.
 * [Golgappa contest: you kept eating longer than she did. # option: outlast]
     # profile: provocative
@@ -190,13 +178,11 @@ With every one he placed, his hand got faster. The customers around you started 
     }
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: gt_delhi_chandni_chowk_duel_004
     I lost... But that's not the face of a winner. You're all red, and you even have tears.
 -
 # speaker: narrator
 The man at the stall held up one finger.
 # speaker: gt_delhi_chandni_vendor
-# voice: gt_delhi_date_chandni_chowk_delhi_chandni_vendor_001
 One last one. A bonus.
 # speaker: narrator
 He put the last one in {heroine_name}'s bowl.
@@ -204,7 +190,6 @@ He put the last one in {heroine_name}'s bowl.
 It had the most green water of the day.
 # speaker: heroine
 # emotion: worried
-# voice: gt_delhi_date_chandni_chowk_012
 ...I want to eat it. I want to, but I might be full. But he gave it to me.
 # speaker: narrator
 # photo: gt_album_d050 # photo_caption: Comparing the last one three times each # photo_with: gt_delhi_chandni_vendor
@@ -218,14 +203,12 @@ She looked three times at the one in the bowl, and three times at your face.
         You pulled the bowl toward you and popped it in at once. The sourest taste of the day shot up to the back of your nose.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_delhi_date_chandni_chowk_013
         Ah. That was mine! I really wanted to eat it.
     - else:
         # speaker: narrator
         You pulled the bowl toward you and popped it in at once. The sourest taste of the day shot up to the back of your nose.
         # speaker: heroine
         # reaction: heroine,teasing,music
-        # voice: gt_delhi_date_chandni_chowk_014
         Hey, that's not fair. Heh, you're crying. Thanks for taking my share. That's probably a taste you'll really regret.
     }
 * [“You look like you want it,” you said, letting her have it. # option: give_her_last]
@@ -235,12 +218,10 @@ She looked three times at the one in the bowl, and three times at your face.
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_delhi_date_chandni_chowk_015
         Don't decide by my face. I do want it, but it's a little annoying when you decide before I say it.
     - else:
         # speaker: heroine
         # reaction: heroine,shy,blush
-        # voice: gt_delhi_date_chandni_chowk_016
         You noticed? Then I'll take it. I think the last one is always the most delicious.
     }
     # speaker: narrator
@@ -252,17 +233,14 @@ She looked three times at the one in the bowl, and three times at your face.
     # set: gt_delhi_said_bas
     { romance_result == "negative":
         # speaker: heroine
-        # voice: gt_delhi_date_chandni_chowk_017
         Bas!
         # speaker: narrator
         Your voices didn't match. She was half a beat early, and your voice chased after.
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        # voice: gt_delhi_date_chandni_chowk_018
         ...We were off. I was a little early.
     - else:
         # speaker: heroine
-        # voice: gt_delhi_date_chandni_chowk_019
         Bas!
         # speaker: narrator
         Your voice matched hers exactly.
@@ -273,7 +251,6 @@ She looked three times at the one in the bowl, and three times at your face.
     In its place, he gave her a dry one, not dipped in water. It was only sprinkled with salt and spices.
     # speaker: heroine
     # reaction: heroine,happy,sparkle
-    # voice: gt_delhi_date_chandni_chowk_020
     # photo: gt_album_d052 # photo_caption: A no-water bonus of the bonus # photo_with: gt_delhi_chandni_vendor
     A no-water bonus of the bonus. I said no, and I still got something. It pays to speak up.
 -
@@ -281,11 +258,9 @@ She looked three times at the one in the bowl, and three times at your face.
 # leave: gt_delhi_chandni_vendor
 When you left the alley, the flow of people pushed you, and your shoulders bumped. She kept breathing out, as if to cool the spice in her mouth.
 # speaker: heroine
-# voice: gt_delhi_date_chandni_chowk_021
 I don't think we can do this whole street in one day. There are more people than shops.
 # speaker: heroine
 # emotion: smile
-# voice: gt_delhi_date_chandni_chowk_022
 # photo: gt_album_d053 # photo_caption: Shoulders bump in the flow of people
 Hey. Say the word we learned today. No, not the vehicle. Heh.
 { cond("flag gt_delhi_golgappa_sick"):

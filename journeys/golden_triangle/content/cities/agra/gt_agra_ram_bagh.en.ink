@@ -26,7 +26,6 @@ A raised stone path divided the garden into four, and a dry water channel ran st
 # term: gt_term_babur
 It is one of the oldest Mughal gardens in India. They say Babur, who began the empire, had it made.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_001
 It's the first emperor's garden, and it's so quiet. There aren't even a tenth as many people as at the Taj.
 # speaker: narrator
 # term: gt_term_baburnama
@@ -39,38 +38,31 @@ No good horses. No good meat. No grapes or melons. No ice or cold water.
 No good bread in the markets. No baths to soak in hot water. No schools. No candles or candlesticks.
 # speaker: heroine
 # emotion: surprised_big
-# voice: gt_agra_date_ram_bagh_002
 # photo: gt_album_a087 # photo_caption: “All complaints?!”
 All complaints?! That's not what a man who just won a country should write.
 # speaker: narrator
 There is also a story that he cut a melon sent from Kabul and cried. His body was first buried in this garden, and later carried to Kabul.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_003
 He came from more than a thousand kilometers away and just complained about the country he reached. An emperor who cries over a melon. But I kind of get it.
 # speaker: heroine
 # emotion: teasing
-# voice: gt_agra_date_ram_bagh_004
 Hey. Why don't we write one too? A list of complaints about India. Like the emperor.
 # speaker: narrator
 She opened the back cover of the guidebook and took the cap off her pen.
 -> gt_agra_ram_bagh_complaints ->
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_005
 # photo: gt_album_a088 # photo_caption: The complaint list on the back cover
 Can I go first? When you ask for directions, everyone tells you, even if they don't know. And everyone points a different way.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_006
 And also...
 # speaker: narrator
 # emotion: smile
 The pen stopped there. She looked toward the dry channel and smiled a little.
 # speaker: heroine
 # emotion: worried
-# voice: gt_agra_date_ram_bagh_007
 # photo: gt_album_a089 # photo_caption: A dream about salmon onigiri
 Actually, last night I dreamed about a convenience store onigiri. Salmon. Even the part where you peel the wrapper in three steps was in the dream.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_008
 It's a trip I wanted to take myself, and I still think about going home. That's not fair, is it? I'm having fun. I'm having so much fun.
 * [“I want miso soup, too.” # option: miss_miso]
     # profile: honest
@@ -78,16 +70,13 @@ It's a trip I wanted to take myself, and I still think about going home. That's 
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_ram_bagh_009
         You too? Oh. I feel like I lost a little, as if I was the only one whining.
     - else:
         # speaker: heroine
         # reaction: heroine,surprised,sparkle
-        # voice: gt_agra_date_ram_bagh_010
         Really? Good. It wasn't only me.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_agra_date_ram_bagh_011
         Miso soup and onigiri. When we get home, that's a whole set meal.
     }
 * [“Wanting to go home and wanting to be here can both be true.” # option: both_true]
@@ -96,11 +85,9 @@ It's a trip I wanted to take myself, and I still think about going home. That's 
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_agra_date_ram_bagh_012
         ...I'm happy you say that. But it feels like you tied it up too neatly.
     - else:
         # speaker: heroine
-        # voice: gt_agra_date_ram_bagh_013
         ...Yeah. Both are true. I don't have to choose one.
     }
 * [“Then let's flip that list over.” # option: flip_list]
@@ -109,12 +96,10 @@ It's a trip I wanted to take myself, and I still think about going home. That's 
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_ram_bagh_014
         I was being a little serious just now. But okay. Let's flip it.
     - else:
         # speaker: heroine
         # emotion: surprised
-        # voice: gt_agra_date_ram_bagh_015
         Flip it? Oh, I get it. Let's try.
     }
 -
@@ -124,31 +109,25 @@ After that, you kept adding to it together, and the back cover filled up with co
 # photo: gt_album_a090 # photo_caption: When you flip the complaints
 Then you read it again from the top. This time, you turned each one into something you would miss after going home.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_030
 Without the car horns, it might be too quiet to sleep. And chai isn't sold at convenience stores in Japan.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_031
 A country where, if you ask for directions, a whole crowd of strangers thinks about it together. Probably only here.
 # speaker: heroine
 # emotion: smile
-# voice: gt_agra_date_ram_bagh_017
 If you flip a complaint over, it becomes something you miss.
 # speaker: narrator
 Even Babur had things he praised in this country. One was the cool wind in the rainy season.
 {
 - cond("item gt_delhi_rain_attar held"):
     # speaker: heroine
-    # voice: gt_agra_date_ram_bagh_018
     Rain. The thing I bought in the alley was the smell of rain, too. The emperor and I have the same taste.
 - cond("flag gt_agra_rain_on_lawn"):
     # speaker: narrator
     The little bottle of rain smell you bought in Delhi was stolen by a monkey at Akbar's Tomb and broke on the lawn.
     # speaker: heroine
-    # voice: gt_agra_date_ram_bagh_019
     Rain. My rain already fell on the deer's lawn, thanks to the monkey. But so we did have the same taste as the emperor.
 - else:
     # speaker: heroine
-    # voice: gt_agra_date_ram_bagh_020
     A man who complained about everything praised the rain. That's kind of cute.
 }
 # speaker: narrator
@@ -160,14 +139,11 @@ Three plastic chairs and a big pot of steam.
 You ordered instant Maggi noodles and two chai.
 The owner who brought the noodles looked back and forth between you and grinned.
 # speaker: gt_agra_ram_bagh_tea_master
-# voice: gt_agra_date_ram_bagh_agra_ram_bagh_tea_master_001
 You're Samir's guests, aren't you? From the room with the swans. In this town, that honeymoon couple is famous.
 # speaker: heroine
 # reaction: heroine,surprised_big,sweat
-# voice: gt_agra_date_ram_bagh_021
 H-how do you know?! And we're not newlyweds!
 # speaker: gt_agra_ram_bagh_tea_master
-# voice: gt_agra_date_ram_bagh_agra_ram_bagh_tea_master_002
 # photo: gt_album_a091 # photo_caption: Gossip boils faster than noodles # photo_with: gt_agra_ram_bagh_tea_master
 Because Samir tells everyone he meets. In this town, gossip boils faster than noodles.
 * [“We're not newlyweds.” # option: not_newlyweds]
@@ -175,15 +151,12 @@ Because Samir tells everyone he meets. In this town, gossip boils faster than no
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_ram_bagh_022
         ...You don't have to deny it that firmly. I mean, it's true.
     - else:
         # speaker: gt_agra_ram_bagh_tea_master
-        # voice: gt_agra_date_ram_bagh_agra_ram_bagh_tea_master_003
         Everyone says that at first.
         # speaker: heroine
         # reaction: heroine,exasperated,gloom
-        # voice: gt_agra_date_ram_bagh_023
         That's what Samir said... Is everyone in this town connected?
     }
 * [“We're not newlyweds. ...Not yet.” # option: for_now]
@@ -192,7 +165,6 @@ Because Samir tells everyone he meets. In this town, gossip boils faster than no
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_agra_date_ram_bagh_024
         ...You say a joke like that here? The shop owner will take it seriously.
         # speaker: narrator
         # leave: gt_agra_ram_bagh_tea_master
@@ -200,7 +172,6 @@ Because Samir tells everyone he meets. In this town, gossip boils faster than no
     - else:
         # speaker: heroine
         # reaction: heroine,shy_deep,blush
-        # voice: gt_agra_date_ram_bagh_025
         ...What does “not yet” mean?
         # speaker: narrator
         # emotion: shy
@@ -214,27 +185,22 @@ Because Samir tells everyone he meets. In this town, gossip boils faster than no
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_agra_date_ram_bagh_026
         Don't brush it off. ...If you don't deny it properly, it's a problem for me.
     - else:
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_ram_bagh_027
         Don't brush it off. Deny it properly. No, I'll do it. We're not newlyweds!
         # speaker: gt_agra_ram_bagh_tea_master
-        # voice: gt_agra_date_ram_bagh_agra_ram_bagh_tea_master_004
         Yes, yes.
     }
 -
 # speaker: narrator
 The Maggi was unlike any instant noodles in Japan. The spices were strong, and it was a little sweet.
 # speaker: heroine
-# voice: gt_agra_date_ram_bagh_028
 # photo: gt_album_a093 # photo_caption: Not a Japanese taste, but nostalgic
 It's nothing like Japanese food, but somehow, it feels a little nostalgic.
 # speaker: heroine
 # emotion: smile
-# voice: gt_agra_date_ram_bagh_029
 When we get home, I'll miss this too, won't I? One more thing to miss. That makes me a little happy.
 -> END
 
@@ -244,18 +210,15 @@ When we get home, I'll miss this too, won't I? One more thing to miss. That make
     # rel: affection +1
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: gt_agra_ram_bagh_complaints_001
     Strong from the first one. And horns that answer horns.
 * [“The chai is sweet whatever you order.” # option: list_sweet_chai]
     # rel: spark +1
     # speaker: heroine
     # reaction: heroine,teasing,question
-    # voice: gt_agra_ram_bagh_complaints_002
     But you drink all of it every time. So do I.
 * [“Nothing ever comes on time.” # option: list_late]
     # rel: trust +1
     # speaker: heroine
     # reaction: heroine,exasperated,sigh
-    # voice: gt_agra_ram_bagh_complaints_003
     Right. Our train, the autos, even the water we ordered just now.
 - ->->
