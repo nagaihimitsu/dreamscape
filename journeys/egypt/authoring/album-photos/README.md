@@ -99,6 +99,27 @@
 - `L-049`（自然の峰）：`a single natural pyramid-shaped peak` の `pyramid` が、エジプトの場面では石積みのピラミッドを呼んだ。山の名（エル・クルン）も、岩の山だと分かる形（崩れた岩・谷筋・がれ場）も書いていない。種だけでは直らない。案：`pyramid` の語を外し、`the summit of el-Qurn, a natural mountain of rough, crumbling golden-brown limestone rising to a single craggy point, with broken ledges, dark gullies and long slopes of loose scree` のように、名前と岩の形で書く。
 - `L-168`（帆を下ろした舟）：二艘の舟の文がほとんど同じ長さと語で、一艘目の「帆を上げた」が二艘目に移った（二艘目は、帆を上げたうえに、巻いた帆の束も付いている）。帆を下ろした舟だけ二艘の `L-004` は、うまく出ている。種だけでは直らない。案：二艘を左右に分けて書き、帆を下ろした舟を先に、違いの所から書く（`a short bare mast standing upright, its white sail wrapped tightly around a long yard lowered flat along the hull`）。二艘目は、同じ船体の句を繰り返さずに短くする。
 
+### 05：59枚の作り直しの依頼（2026-12-11）
+
+ユーザーの言葉：
+
+- 「C265,C265b,C267もやはり髪のところは少し変なので合わせて直したい(髪の指定を入れた上で、髪を覆う布の文を入れた方がいいかもしれない)」
+- 「バッグがダメなのは C286,311,359,400,474,509,012,026,028,066,068,088,100〜もっとたくさんありました、数えきれません。バッグが映ってるのは全て再生成します」
+- 「バッグ(ウエストポーチ)のプロンプトは、fanny packが良いようですね。斜め掛けさせるにはどうするかな」
+
+59枚のどれにもバッグが写っている（身につける・置く）ので、59枚全部を [05_album_krea2_redo.txt](05_album_krea2_redo.txt) にした。ファイル名は前と同じ（届いたら差し替える。台本の札は変えない）。もとは 04 の文で、変えた所は下のとおり。
+
+- バッグ（ユーザーの「fanny pack」と、斜め掛けの書き方はこちらの案）：
+  - 身につける（44件）：`a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest`。立ち絵のとおり、左の肩から斜めに下ろし、胸の右に袋。`sling` は、縦長のポーチや片掛けのリュックになった絵が多かったので使わない。
+  - 置く（14件。座る絵の手引きの 5.2 のまま）：`her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on …`。04 で置いていた14件（`C-026`・`C-028`・`C-166`・`C-177`・`C-311`・`C-474`・`C-509`・`C-509b`・`C-518`・`C-532`・`C-563`・`L-014`・`L-168`・`L-168b`）は、14件とも別の種類の鞄（リュック・四角い鞄）になっていた。置く形でまた違う鞄になるなら、座る絵も身につけたままにする（位置がずれるのはよい、というユーザーの決まりの内）のがよいと思う。決めるのはユーザー。
+  - `L-201`：台本は「胸のバッグから舟を出して」なので、身につけて口を開けた形にした（04 は膝の上でふたを開ける形で、ふたのある鞄になった）。
+  - `C-515`：うつ伏せで胸が見えないので、バッグを書いていない。
+- 布の絵（`C-265`・`C-265b`・`C-267`・`C-267b`）：ユーザーの言葉のとおり、髪の決まった文（あごまでのボブ）の後に、布の文を続けた。
+- 7枚（`C-267b`・`C-359`・`C-372`・`C-515`・`L-049`・`L-080`・`L-168`）は、上の「作り直しのプロンプトの見直し」の案で書き直した。`L-075` の付けひげ（`a slim braided black false beard at her chin`）は、ひげが出て髪も変わらなかったので、そのままにした。
+- 否定の語・`sling`・`braided`（`L-075` のほかに）がないこと、バッグを1度だけ書いたことを、機械で確かめた。
+
+まだ直していない所：04 のほかの項目（ほかの人物が写る絵）、手引きの 5.2 の決まった文、`00_characters.txt` の布の文は、前のバッグの文と、髪のない布の文のまま。新しいバッグの文で斜め掛けの fanny pack が出るのを確かめてから、同じに直す（こちらの案）。
+
 ## 04 の依頼ファイル（2026-12-11）
 
 ユーザーの依頼「では依頼書を書いてください」。書く前に聞いて、ユーザーが決めたこと：
