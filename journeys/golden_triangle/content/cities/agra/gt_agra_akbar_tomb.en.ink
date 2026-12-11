@@ -2,11 +2,12 @@ INCLUDE modules.ink
 -> DONE
 
 // アクバル廟のデート（二人きり。ほかに出るのは猿とブラックバックと、番人が少し。噛み合いの選択は2回）。
-// デリーで買った雨の匂いの小瓶（gt_delhi_rain_attar）を持っていれば、猿が盗むのはそれ。
+// 猿が盗むのは、デリーで買った雨の匂いの小瓶（gt_delhi_rain_attar）。デリーを終えるのに要るジャマー・マスジドの場面が
+// 必ず渡すので、ここでは必ず持っている。持っていないときのサングラスの道は、遊びでは起きないので消した（2026-12-12、作者の判断）。
+// cond("item gt_delhi_rain_attar held") は残す：ミニゲームの結果（弾いた・届かなかった）が小瓶を使うことの保証（docs/13 4.2）。
 // 猿への応じ方（取引・追う・待つ）は手伝いの knot の選択（関係値はここ）。どれでも最後に猿が盗んだ物を落とし、
-// ミニゲーム「猿の落とし物」（# minigame: monkey_catch、手伝いの knot gt_agra_akbar_tomb_monkey_catch_*）で受け止める。
+// ミニゲーム「猿の落とし物」（# minigame: monkey_catch、手伝いの knot gt_agra_akbar_tomb_monkey_catch_attar）で受け止める。
 // 小瓶を受け止められなければ（fumbled・missed）瓶が割れて小瓶は「使った」になり、芝生に雨の匂いの場面になる。
-// サングラスは、受け止めても落としても無事に戻る。
 
 ::: memory gt_agra_date_akbar_tomb_memory
 title: A Deal With a Monkey
@@ -85,12 +86,10 @@ Deer! At a king's tomb! Look at those horns, all twisted. How do they grow like 
 You were watching the blackbuck. Then it happened.
 { cond("item gt_delhi_rain_attar held"):
     -> gt_agra_akbar_tomb_monkey_attar ->
-- else:
-    -> gt_agra_akbar_tomb_monkey_glasses ->
+    # speaker: narrator
+    # leave: gt_agra_akbar_guard
+    When the guard went back toward the gate, she opened the English guide to the tomb on her phone. You looked at the screen together.
 }
-# speaker: narrator
-# leave: gt_agra_akbar_guard
-When the guard went back toward the gate, she opened the English guide to the tomb on her phone. You looked at the screen together.
 // 案内の英文と訳（2026-11-15のユーザー判断「英語の原文を出し、下に日本語の訳を添える」）。読めなかったことは
 // 「伝えられている」に留める（出典はデータファイルのこの場面の sources。「毎日」は The Tribune の
 // B.N. Goswamy の記事が引くアブル・ファズルの「daily」。『アーイーニ・アクバリー』の原典は開いていない）。
@@ -300,83 +299,4 @@ The small bottle fell from the wall... or almost did, then went back into the mo
     # set: gt_agra_rain_on_lawn
     # speaker: narrator
     The bottle brushed past your outstretched hand and fell.
-- ->->
-
-// 【3】手伝いの knot：サングラスを盗まれたとき（噛み合いでない選択）
-=== gt_agra_akbar_tomb_monkey_glasses ===
-# speaker: narrator
-# photo: gt_album_a074 # photo_caption: Sunglasses gone from my head
-Squinting in the glare, she tried to pull down the sunglasses on top of her head. Her hand grabbed only air.
-# se: snatch
-# term: gt_term_monkey
-A monkey was climbing the gate wall with the sunglasses in one hand, looking down at you.
-# speaker: heroine
-# reaction: heroine,surprised_big,interrobang
-# shake: window
-# voice: gt_agra_akbar_tomb_monkey_glasses_001
-Hey! Were those on my head just now?! I didn't feel a thing!
-# speaker: narrator
-# se: whistle
-A whistle blew, and a young guard came running. He looked up at the monkey and sighed.
-# speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_001
-Don't chase it. You have to make a deal. Trade it a drink and it will drop the bag.
-# speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_002
-# term: gt_term_vrindavan_monkeys
-The monkeys in a town called Vrindavan are famous. They steal glasses and trade them for juice. The one here is still an apprentice.
-* [Buy a juice box at the stall and offer a trade # option: glasses_trade]
-    # money: -20
-    # rel: trust +1
-    # speaker: narrator
-    When you held the juice box high, the monkey chewed on the sunglasses' arm and kept comparing them with the juice.
-    # speaker: narrator
-    Soon it let go.
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-    # speaker: heroine
-    # emotion: teasing
-    # voice: gt_agra_akbar_tomb_monkey_glasses_002
-    # photo: gt_album_a076 # photo_caption: Sunglasses with teeth marks
-    There are teeth marks. But I can still wear them. They're a souvenir now.
-* [Run after it to the foot of the wall # option: glasses_chase]
-    # rel: spark +1
-    # speaker: narrator
-    When you ran to the foot of the wall, the monkey escaped higher, and there it put the sunglasses on its own face.
-    # speaker: heroine
-    # reaction: heroine,teasing_big,music
-    # voice: gt_agra_akbar_tomb_monkey_glasses_003
-    They suit it. Ha ha, what do I do, they really suit it.
-    # speaker: narrator
-    # emotion: teasing_big
-    # photo: gt_album_a075 # photo_caption: A monkey that looks great in sunglasses
-    As she laughed and took a photo, the monkey looked up at the sky through the sunglasses, tilted its head, took them off, and tossed them up.
-    # speaker: narrator
-    It seems they were darker than it expected.
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-* [“Let's wait. The monkey needs time to think, too.” # option: glasses_wait]
-    # rel: affection +1
-    # speaker: narrator
-    While you waited, the monkey turned the sunglasses over, then back, chewed one arm, and let go as if it had lost interest.
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-    # speaker: heroine
-    # emotion: smile
-    # voice: gt_agra_akbar_tomb_monkey_glasses_004
-    It came back when we waited. Waiting was cheaper than a trade.
-- ->->
-
-// 【3】手伝いの knot：猿が落としたサングラスを受け止める（噛み合いでない、場面の中の選択。小瓶と同じミニゲームを
-// prefix glasses で。結果の選択肢に関係値は付けない）。どの結果でも、サングラスは無事に戻る。
-=== gt_agra_akbar_tomb_monkey_catch_glasses ===
-# speaker: narrator
-# minigame: monkey_catch prefix glasses thing glasses auto caught art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.glasses gt_mg_monkey_glasses art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
-The sunglasses fell from the wall... or almost did, then went back into the monkey's hand. It was teasing you. Your hands went out before you could think.
-* [Catch the falling sunglasses with both hands # option: glasses_caught]
-    # speaker: narrator
-    The sunglasses dropped neatly into your hands.
-* [Almost catch it, but flick it with your fingertips # option: glasses_fumbled]
-    # speaker: narrator
-    The sunglasses bounced once off your fingertips, spun around, and clinked on the stone path. When you picked them up, the lenses were not broken.
-* [Your hand didn't reach it # option: glasses_missed]
-    # speaker: narrator
-    The sunglasses brushed past your hand and fell on the stone path. When you picked them up, the lenses were not broken.
 - ->->
