@@ -8,7 +8,7 @@
 
 ## 済み（2026-11-29、見本）
 
-- 仕組み：言語の選択（タイトル）、画面の言葉の表、物語の英語のコンパイルと検査、データの英語の表、セーブの言語、日本語の補助を出さない、声なし、クイズの英語は A2・B1・B2。
+- 仕組み：言語の選択（タイトル）、画面の言葉の表、物語の英語のコンパイルと検査、データの英語の表、セーブの言語、日本語の補助を出さない、声なし、クイズの英語は A2・B1・B2（2026-12-04 に英語の段階をなくし、今の英語版のクイズは A2 だけ）。
 - 共通データ：`content/en/romance/`（難しさの段階の名前と説明、既定の名前 Taichi・Ayumi、表情の名前、エンディングの文、呼び方の「さん」は英語で出さない）。
 - インド編：旅行編と都市の名前・乗り物・オープニングの出典（`en/manifest.json`）、デリーの紹介（`en/cities/delhi.json`）、デリーの地図の地点名と観光の題（`en/travel/delhi.json` の一部）、旅の最初の場面「到着・手の彫刻」（`en/stories/places/gt_delhi_inserts.json` の `gt_delhi_arrive_hands`）、レッド・フォートの案内（`en/stories/places/gt_delhi_red_fort.json` の `gt_delhi_red_fort_guide`）とクイズのヒント・解説・出典（`en/quizzes/gt_delhi_main_red_fort_quiz.json`）。
 

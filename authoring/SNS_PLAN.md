@@ -115,10 +115,10 @@ Debugモードの間だけ、投稿ごとに「届いた投稿・コメント・
 - 英語の一言やコメントには訳を添える（書き方は作るときに今の対訳の仕組みに合わせる）。
 
 ```ink
-=== post_gt_india_gate ===
+=== gt_post_delhi_india_gate ===
 # post: heroine
 # images: gt_album_d054 gt_album_d056 gt_album_d060
-# when: date gt_delhi_date_india_gate
+# when: done gt_delhi_date_india_gate
 # speaker: heroine
 十二人家族に、一日だけ入りました
 

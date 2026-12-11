@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // サッカラのセラペウム（聖なる牛アピスの地下の墓）の場所のファイル（拡張の単位 U3、2026-11-30）。
-// 観光案内・推理クイズC（証拠連結。相手ペトラ）。観察はない（写真が届くまで。tourism/catalog.json の observation: false）。
+// 観光案内・推理クイズC（証拠連結。相手ペトラ）。観察はない（写真が届くまで。場面の頭に # observe: を書かない。下の ::: observation の欄は手がかりをまとめるだけ）。
 // 設計：journeys/egypt/authoring/drafts/EXPANSION_DESIGN.md 2.2（主題「書いたのに、残らなかった記録」）。
 // 2026-11-30 に作り直した（REWRITE_20261130.md 4章。反転の型 13「物の来歴が分かって、意味がひっくり返る」）。
 // 事実の元：Wikipedia「Serapeum of Saqqara」「Auguste Mariette」「Aida」、観光・考古省 egymonuments.gov.eg「Saqqara」（2026-11-30 に開いた）。
