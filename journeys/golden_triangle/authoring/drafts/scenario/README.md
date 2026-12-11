@@ -46,7 +46,7 @@
 
 ## 検証（当時の記録）
 
-> 下書きの台本の点検 `journey:scenario` は 2026-11-29 に消しました（[自動で回す作業の一覧](../../../../../authoring/AUTO_BACKLOG.md) の「点検を消した（4回目）」）。今の確認は `content:build`（場面・分岐・参照の検査）と探索テスト（`test:walk`）で、選び方は [開発時の確認](../../../../../docs/10_DEVELOPMENT_CHECKS.md)。以下は当時の記録です。
+> 下書きの台本の点検 `journey:scenario` は 2026-11-29 に消しました（[自動で回す作業の一覧](../../../../../docs/history/AUTO_BACKLOG.md) の「点検を消した（4回目）」）。今の確認は `content:build`（場面・分岐・参照の検査）と探索テスト（`test:walk`）で、選び方は [開発時の確認](../../../../../docs/10_DEVELOPMENT_CHECKS.md)。以下は当時の記録です。
 
 ```sh
 npm run journey:scenario -- --journey golden_triangle --directory journeys/golden_triangle/authoring/drafts/scenario

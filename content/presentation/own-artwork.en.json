@@ -25,7 +25,7 @@
       ]
     },
     {
-      "noteJa": "Moving standing portrait of the heroine (parts for mesh-avatar). The layers for each outfit are in the outfit's folder; the face, blinks and mouth shared by all outfits are in assets/characters/heroine/face/. The light WebP version of the drawn art (twice the detail) is what is served; the original lossless art is in the same place under authoring/characters/heroine/. Made from the original portrait and the closed eyes, half-closed eyes and mouths drawn by the author. How it was made: authoring/LIVE_PORTRAIT_TRIAL.md",
+      "noteJa": "Moving standing portrait of the heroine (parts for mesh-avatar). The layers for each outfit are in the outfit's folder; the face, blinks and mouth shared by all outfits are in assets/characters/heroine/face/. The light WebP version of the drawn art (twice the detail) is what is served; the original lossless art is in the same place under authoring/characters/heroine/. Made from the original portrait and the closed eyes, half-closed eyes and mouths drawn by the author. How it was made: docs/history/LIVE_PORTRAIT_TRIAL.md",
       "paths": [
         "assets/characters/heroine/default_01/standing_01/avatar/built/base.webp",
         "assets/characters/heroine/default_01/standing_01/avatar/built/eye0_ball.webp",

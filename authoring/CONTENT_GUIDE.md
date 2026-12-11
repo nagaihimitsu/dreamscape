@@ -1190,7 +1190,7 @@ character: smp_mihon_lili
 
 - 上の `expressions` の絵は、そのまま必要です。動く立ち絵が使えないとき（「演出を短縮する」・端末の「視差効果を減らす」、WebGL が使えない、読み込めない）と、読み込みが終わるまでは、今までどおり表情の絵が出ます。
 - 衣装のフォルダ（`avatar.json`・`rig.json`・`built/` の絵）と共通の顔のフォルダのファイルがそろっているか、顔の名前が表情IDかを `content:check` が確かめます。フォルダの絵も1枚ずつ `own-artwork.json` に書きます。描く絵は静止画と同じく軽い WebP で配信し、劣化のない元の絵（PNG）は `authoring/` の同じ場所に置きます（2026-11-29。`npm run images:optimize` が WebP を作る。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
-- 衣装を足すときは [着替えの作り方](COSTUME_GUIDE.md)（衣装の絵1枚から、1つのコマンドで静止画と動く立ち絵まで作る）。仕組みは [動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md)、試したこと・やめたことは [動く立ち絵の試作](LIVE_PORTRAIT_TRIAL.md) にあります。動かす部品は mesh-avatar 0.8.0 を Dreamscape 用に少し直したもので、`vendor/` に置いています。
+- 衣装を足すときは [着替えの作り方](COSTUME_GUIDE.md)（衣装の絵1枚から、1つのコマンドで静止画と動く立ち絵まで作る）。仕組みは [動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md)、試したこと・やめたことは [動く立ち絵の試作](../docs/history/LIVE_PORTRAIT_TRIAL.md) にあります。動かす部品は mesh-avatar 0.8.0 を Dreamscape 用に少し直したもので、`vendor/` に置いています。
 
 ### 配置・衣装・表情の指定
 
