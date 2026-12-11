@@ -64,8 +64,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
     "wardrobe.cities": (_, key) => [ref("city", "city ID", key)],
     "wardrobe.scenes": (_, key) => [ref(SCENE, "scene ID", key)],
   },
-  "presentation/dialogue-expressions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
-  "presentation/dialogue-reactions.json": { entries: (entry) => fields(entry, "story", ["storyId"]) },
   "romance/presentation.json": { backgrounds: (entry) => [...fields(entry, "asset", ["imageAssetId"]), ...fields(entry, "place", ["placeId"])] },
   "tourism/catalog.json": {
     landmarks: (entry) => [

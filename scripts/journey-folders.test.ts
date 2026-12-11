@@ -5,8 +5,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { characterCatalogSchema } from "../src/content/character-assets";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { glossaryCatalogSchema } from "../src/content/glossary";
@@ -57,8 +55,6 @@ const runtimeSchemas = {
   // Read by content:build only (scripts/ambience-files.ts writes what the game reads: generated/ambience.json); each layer's play by layer.
   "presentation/ambience.json": mergedTrackCatalogSchema,
   "presentation/characters.json": characterCatalogSchema,
-  "presentation/dialogue-expressions.json": dialogueExpressionCatalogSchema,
-  "presentation/dialogue-reactions.json": dialogueReactionCatalogSchema,
   // Read by content:build only (scripts/music-files.ts writes what the game reads: generated/music.json); each layer's play by layer.
   "presentation/music.json": mergedTrackCatalogSchema,
   // Not imported by the game: content:build checks the served images against it (scripts/image-rights.ts).

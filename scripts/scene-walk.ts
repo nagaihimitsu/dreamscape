@@ -15,7 +15,6 @@ import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { condWalk } from "./scene-conditions";
-import type { DialogueObserver } from "./dialogue-line-validation";
 
 // The full-branch walk of one scene (the unified event design, stage 3a, 3.3 check 6), for the
 // scenes of the place files (each a knot; a story of one scene in its own file was removed in docs/16 stage 4c-5).
@@ -67,7 +66,6 @@ export type SceneWalkInput = {
   done?: SceneDone;
   itemIds: readonly string[];
   memoryIds: readonly string[];
-  observe?: DialogueObserver;
   /** Romance choice points: the knot whose choice points are counted (a date's own knot) and how many each path must meet (A14). */
   romanceChoices?: { knot: string; count: number };
   /**
@@ -156,8 +154,7 @@ function gatherStaging(staging: LineStaging, tags: StoryTags): void {
  * who does not stand there at the line (with the line's own comings: they may say the line they leave on). The cues are
  * the ones the screens read from the line's tags: her reaction (which brings her back after her `# leave:` in a scene
  * that has her from the start), the enemy's, and in a
- * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A reaction keyed by its text
- * in presentation/dialogue-reactions.json is not read here. A line's `# together:` (2026-11-15; three 2026-11-20) must
+ * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A line's `# together:` (2026-11-15; three 2026-11-20) must
  * name two or three people who stand there: it stops the build for a person without a figure, the enemy where the scene
  * has none for them, and two names of one figure (checkTogether).
  */
@@ -280,7 +277,6 @@ export function walkScene(walked: SceneWalkInput): number {
       const metadata = parseStoryTags(choiceTags, input.context);
       let speaker = metadata.speaker ?? path.speaker;
       let personId = metadata.speaker ? metadata.speakerPersonId : path.personId;
-      let explicitEmotion = metadata.emotion !== undefined;
       let lines = 0;
       // Who stands on the stage, line by line (a choice's tags belong to the line after it, as the frame reads them).
       let stage = path.stage;
@@ -296,13 +292,11 @@ export function walkScene(walked: SceneWalkInput): number {
           speaker = tags.speaker;
           personId = tags.speakerPersonId;
         }
-        if (tags.emotion !== undefined) explicitEmotion = true;
         gatherStaging(staging, tags);
         if (text && game?.line) throw new Error(`# minigame: ${game.tag.id} in ${input.label} is on the line "${game.line}", but the line "${text}" comes ` +
           `after it: write # minigame: on the line right before the choice set it plays`);
         if (tags.minigame) game = { tag: tags.minigame, line: text };
         else if (text && game) game.line = text;
-        if (text) { input.observe?.(text, speaker, explicitEmotion); explicitEmotion = false; }
         if (text && input.stage && stageScene) {
           const shown = text.length > 30 ? `${text.slice(0, 30)}…` : text;
           try {

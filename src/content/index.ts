@@ -9,8 +9,6 @@ import { addEnglishText, inEnglish, localizeContent } from "../i18n";
 import { type tourCatalogSchema, type Tour } from "./tour-schemas";
 import { type shopCatalogSchema, type Outfit, type Shop } from "./shop";
 import responseProfileData from "./generated/content/romance/response_profiles.json";
-import { type dialogueReactionCatalogSchema } from "./dialogue-reactions";
-import { type dialogueExpressionCatalogSchema } from "./dialogue-expressions";
 import { sceneGivenClues, type storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
 import type { SnsData } from "./sns";
 import type { AlbumImage } from "./album-images";
@@ -133,8 +131,6 @@ export const progression = trusted<typeof progressionSchema>("romance/progressio
 export const responseProfiles = (responseProfileData as unknown as z.output<typeof responseProfileCatalogSchema>).profiles;
 export { balance } from "./balance";
 export const presentation = trusted<typeof presentationSchema>("romance/presentation.json");
-export const dialogueReactions = trusted<typeof dialogueReactionCatalogSchema>("presentation/dialogue-reactions.json");
-export const dialogueExpressions = trusted<typeof dialogueExpressionCatalogSchema>("presentation/dialogue-expressions.json");
 /** The compiled stories of the journeys whose content is loaded, by story ID. */
 export const stories: Record<string, string> = Object.create(null);
 

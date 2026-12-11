@@ -87,7 +87,6 @@ tests/sample_trip/            # 見本の編の単体テスト
 | `glossary/terms.json` | `terms` を連結（任意。旅の図鑑。下の「旅の図鑑」） |
 | `learning/local-words.json` | `words` を連結（任意。旅のことば） |
 | `presentation/characters.json` | `characters` を連結、`wardrobe.cities`・`wardrobe.scenes` をキーごとに統合。`expressionIds`・`wardrobe.regions`・`wardrobe.countries` は共通データのみ |
-| `presentation/dialogue-expressions.json`・`dialogue-reactions.json` | `entries` を連結 |
 | `presentation/music.json`・`ambience.json` | `sources`・`tracks` を連結。どこで何を流すか（`play`）は、統合せずに層ごとに分けて持つ（共通データの分と、各旅行編の分。下の「UX/スマホ」の音楽・環境音） |
 | `presentation/sounds.json` | `sources`・`sounds` を連結（効果音） |
 | `presentation/own-artwork.json` | `artworks` を連結。ただし各層の一覧は、その層が配信する画像（直下の `public/`、旅行編の写真の置き場）だけを扱う（下の「画像の出典と自作の絵」）。どの層にもなければエラー（共通データが持つ） |
