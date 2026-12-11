@@ -1,6 +1,6 @@
 name: CI
 
-# Pull requests check only the build. The unit tests run by hand
+# Pull requests check the build and React's hooks rules (eslint). The unit tests run by hand
 # (workflow_dispatch), as do the E2E workflows (e2e.yml, e2e-webkit.yml).
 on:
   pull_request:
@@ -30,6 +30,9 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      # eslint: React's hooks rules only (eslint.config.js); warnings do not fail. About 15 s.
+      - name: Check React hooks rules
+        run: npm run lint
       # content:build, typecheck, vite build, then the check that dist holds
       # no Debug or test code (scripts/check-dist.ts).
       - name: Build content, check types and build for production
