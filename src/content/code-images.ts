@@ -18,7 +18,7 @@ export function reactionMarkImage(mark: ReactionMark): string {
 }
 
 /** The reduced copies of tourism photos that content:build writes (scripts/derived-images.ts). */
-/** `thumb`: a square copy of an album or SNS picture, for the grids of 旅の記録 (2026-11-27). */
+/** `thumb`: a square copy of an album or SNS picture, for the grids of 旅の記録 (2026-11-27), and of a 旅の図鑑 term's photo, for its grid (2026-12-11). */
 /** `title`: a lighter copy of a journey's title art (titleImageFile, 2026-12-02). */
 export type DerivedImageKind = "card" | "backdrop" | "recap" | "thumb" | "title";
 
