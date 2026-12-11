@@ -433,6 +433,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
     彼女は少し笑おうとして、うまくいかなかった。
 -
 # speaker: narrator
+# photo: eg_album_c345 # photo_caption: 拭こうとして、やめた金
 彼女は舟を胸のバッグに戻し、人さし指の金を見た。拭こうとして、やめた。
 # speaker: heroine
 # emotion: serious

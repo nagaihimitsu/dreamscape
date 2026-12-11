@@ -60,6 +60,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # speaker: narrator
 西岸の乾いた平地を進むと、道が崖に突き当たった。
 # speaker: narrator
+# photo: eg_album_l056 # photo_caption: 崖を背にした段
 切り立った茶色の崖の前に、白い神殿が段になって重なっている。真ん中を、長い坂がまっすぐ上っていく。
 # speaker: heroine
 # emotion: surprised
@@ -493,9 +494,11 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 ほんとだ。着けてる
 { cond("flag eg_luxor_beard_dare"):
     # speaker: narrator
+    # photo: eg_album_l075 # photo_caption: 像と同じに、腕を組む
     彼女は、ひげを着けたまま、像と同じように腕を組んだ。
 - else:
     # speaker: narrator
+    # photo: eg_album_l075 # photo_caption: 像と同じに、腕を組む
     彼女は、像と同じように腕を組み、手の中のひげを、そっとあごに当てた。
 }
 # speaker: narrator
@@ -542,6 +545,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         買った人が、本当に着けて下りてきた。……初めてだ
     }
     # speaker: narrator
+    # photo: eg_album_l080 # photo_caption: ひげの先がグラスに
     角の売店で、冷たいカルカデを二つ買った。彼女はひげのまま飲もうとして、ひげの先をグラスに浸した。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
@@ -614,12 +618,14 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 -
 { romance_stage >= 3:
     # speaker: narrator
+    # photo: eg_album_l085 # photo_caption: 冷たいグラスと、振り返る葬祭殿
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
     王の命令、一つ目は、かなった。……二つ目は、まだ考えてない。ひげなしでも言えるようなのにする
 - else:
     # speaker: narrator
+    # photo: eg_album_l085 # photo_caption: 冷たいグラスと、振り返る葬祭殿
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile

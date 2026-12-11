@@ -566,6 +566,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # emotion: surprised
 ……あ
 # speaker: narrator
+# photo: eg_album_c062 # photo_caption: 看板の端の目
 看板のいちばん端に、細い線で描いた、舟の舳先。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine

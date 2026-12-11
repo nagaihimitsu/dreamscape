@@ -36,6 +36,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # tint: off
 # speaker: narrator
 # se: eg_balloon_burner
+# photo: eg_album_l120 # photo_caption: 暗い原っぱの火
 川を渡った先の暗い原っぱで、ごうっと火が鳴った。炎の明かりに、横たわった気球の布が浮かび上がる。
 # speaker: narrator
 あちこちで火が鳴り、しぼんだ気球が、地面に寝そべったまま、少しずつふくらんでいく。
@@ -114,6 +115,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 川の向こうは、生きる人の側。日は西に沈んで、向こうから生まれ直す。昔の人は、そう考えた
 # speaker: narrator
 # pause: 800
+# photo: eg_album_l125 # photo_caption: 生まれた
 地平のふちから、日が顔を出した。ナイルが、一本の光る線になった。
 # speaker: heroine
 # emotion: surprised
@@ -140,6 +142,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 数えるのって、怖がってるからじゃなくて、大事にしてるからなんだ
 -> eg_luxor_balloon_spotting ->
 # speaker: narrator
+# photo: eg_album_l128 # photo_caption: 指でつまめそうなほど
 下では、神殿も、谷も、畑のあいだの道も、指でつまめそうなほど小さくなっていた。
 # speaker: heroine
 一度に見ると、全部小さいね。わたしたちが歩いた所も

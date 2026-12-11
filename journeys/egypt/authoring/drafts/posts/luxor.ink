@@ -33,7 +33,7 @@ INCLUDE modules.ink
 // ハーゼムの後のコメントは、カルナックで会った後。下りの舟の場所は、フィナーレまで知らない（神殿の前で「下りの舟、ここ？」）。
 === eg_post_luxor_arrival ===
 # post: heroine
-# images: eg_album_l13
+# images: eg_album_l004
 # likes: eg_salah
 帆を下ろした舟が、屋根に二艘
 
@@ -55,7 +55,7 @@ INCLUDE modules.ink
 // 一言の「目がない」は、好物の言い回しと掛けた。
 === eg_post_luxor_bread ===
 # post: heroine
-# images: eg_album_l14
+# images: eg_album_l014
 # when: seen eg_luxor_hotel_first_morning
 # when: seen eg_cairo_bread_1
 # likes: eg_salah
@@ -92,13 +92,13 @@ INCLUDE modules.ink
 # speaker: heroine
 なりません
 
-// ルクソール神殿のフィナーレと、竜骨の写し（フルン）。写真：一本だけのオベリスク（l06）・神殿の上のモスク（l07）・竜骨をこする鉛筆（l15）。
+// ルクソール神殿のフィナーレと、竜骨の写し（フルン）。写真：一本だけのオベリスク（l06）・神殿の上のモスク（l142。夜でない道だけ）・竜骨をこする鉛筆（l15）。
 // 下りの舟をどうしたかで、船長のコメントを書き分ける（# one_of: captain）。
 // 買った・譲られた道では、彼女が持っている。二艘並べて残した道では、船長が屋根の縁に結び直した。
 // ラシードの後のコメントは、北行きのホームで寝台を買った後（「わたしの手帳は、一枚足りなくなった」）。
 === eg_post_luxor_temple ===
 # post: heroine
-# images: eg_album_l06 eg_album_l07 eg_album_l15
+# images: eg_album_l06 eg_album_l142 eg_album_l15
 # when: episode eg_luxor_finale
 二つそろえて、一つの字
 
@@ -130,7 +130,7 @@ INCLUDE modules.ink
 // 船長の後のコメントは、交際が始まった後（カイロに戻ってから）。「北へ帰る舟は縁起がいい」の人が、二人をからかう。
 === eg_post_luxor_balloon ===
 # post: heroine
-# images: eg_album_l09
+# images: eg_album_l125
 # when: date eg_luxor_date_balloon
 # likes: eg_manar
 怖かった。で、きれいだった

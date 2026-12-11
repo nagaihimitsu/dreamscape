@@ -249,6 +249,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 -
 // ムニールの「一年くらいは、自慢できる」を受けて、彼女が自分の一枚にする。
 # speaker: narrator
+# photo: eg_album_c474 # photo_caption: 一年分の自慢
 彼女は、ムニールの一枚を窓の灯りにかざした。
 # speaker: heroine
 # emotion: smile

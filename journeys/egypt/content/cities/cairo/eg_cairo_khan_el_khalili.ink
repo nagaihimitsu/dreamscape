@@ -68,6 +68,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
+# photo: eg_album_c286 # photo_caption: すき間なく続く店
 屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
@@ -637,6 +638,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # emotion: surprised
 ……あ
 # speaker: narrator
+# photo: eg_album_c311 # photo_caption: 梁から下がる、下りの舟
 梁から、細い紐で、木の舟が一艘下がっていた。手のひらほどの大きさ。帆は、下ろしてたたんである。舳先に、目。
 # speaker: heroine
 下りの舟だ。……帆を下ろした、北へ帰る舟
