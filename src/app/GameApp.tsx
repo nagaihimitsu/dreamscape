@@ -602,7 +602,7 @@ export function GameApp({
           conditions={storyScene && game ? sceneConditionTruths(game) : []} />}
         {debugPanel && game && debugMarks && <DebugPanelSheet>{debugPanel(game)}</DebugPanelSheet>}
         {notice && (
-          <div className="notice" role="status">
+          <div className="notice ds-glass ds-card" role="status">
             {notice}
             <button className="text-button" onClick={() => setNotice("")}>
               {t("閉じる")}

@@ -53,7 +53,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
         imagePosition={art.artwork ? art.artwork.imagePosition : titleBackdrop.imagePosition}
         caption={art.artwork?.captionJa ?? titleBackdrop.captionJa} tint={art.tint.color ?? undefined} />
     </div>
-    <section className="paper intro">
+    <section className="paper intro ds-glass ds-card">
       <p className="eyebrow">{t("旅のはじまり")}</p>
       <h1>
         {t("予定のない午後を、")}
@@ -66,7 +66,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
         {t("そのあとは、ふたりで街歩き。")}
       </p>
       {problem && (
-        <div className="notice warning" role="alert">
+        <div className="notice warning ds-glass ds-card" role="alert">
           <strong>{loaded?.status === "invalid" && loaded.kind === "newer"
             ? t("新しいバージョンの保存データです")
             : t("保存データを読み込めませんでした")}</strong>

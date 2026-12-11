@@ -354,59 +354,6 @@ body {
   --canal-scene-ground: var(--ds-gray-5);
 }
 
-/* The glass surfaces over a scene (--ds-glass-*; 2026-11-25 user decision: every screen in the one immersive look): free
-   time's cards over the city, a quiz's panels over its place (its question, explanation and reasoning, its result's card),
-   every dialog, the menu's panels, the title's and 交際開始's cards, 前回までのあらすじ (and the night's: night-rest.css).
-   On them a card's, a row's and a press's ground, the chosen ground, the lines, a field's ground and a disabled press
-   are the glass's own, so the scene shows on through them too. */
-.photo-menu .place-card,
-.photo-free-time .photo-menu-note,
-.photo-free-time .free-time-extras,
-.photo-free-time .photo-menu .travel-rentals,
-.battle-screen[data-phase="reasoning"] .battle-paper,
-.modal,
-.hud-menu-panel,
-.held-item-detail,
-.intro-art + .paper.intro,
-.paper.ending,
-.item-out-card {
-  --ds-surface: var(--ds-glass-press);
-  --ds-surface-chosen: var(--ds-glass-chosen);
-  --ds-line: var(--ds-glass-line);
-  --ds-field: var(--ds-glass-press);
-  --ds-disabled-bg: var(--ds-glass-disabled);
-  color: var(--ds-ink);
-}
-/* A pane that does not scroll: the glass is its ::before, so its feathered edge never fades the words or a focus ring. (A
-   pane that scrolls, the quiz's panel, is the glass itself: battle.css.) */
-.photo-menu .place-card,
-.photo-free-time .photo-menu-note,
-.photo-free-time .free-time-extras,
-.photo-free-time .photo-menu .travel-rentals {
-  position: relative;
-  isolation: isolate;
-  border: 0;
-  border-radius: var(--ds-radius-large);
-  background: none;
-  box-shadow: none;
-}
-:is(.photo-menu .place-card, .photo-free-time .photo-menu-note, .photo-free-time .free-time-extras,
-  .photo-free-time .photo-menu .travel-rentals)::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(0px - var(--ds-glass-bleed));
-  border-radius: var(--ds-radius-large);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  /* The talk's window's edge (conversation.css): the same bleed, corner and eased fade. */
-  -webkit-mask-image: var(--ds-glass-mask);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--ds-glass-mask);
-  mask-composite: intersect;
-  pointer-events: none;
-}
 @layer ds-base {
   button,
   input,
@@ -526,7 +473,7 @@ h3 {
   /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
      mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
      light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
-     (the glass surfaces above). */
+     (.ds-glass, below). */
   .secondary {
     width: 100%;
     background: var(--ds-surface);
@@ -538,18 +485,15 @@ h3 {
     box-shadow: var(--ds-press-shadow);
   }
   /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
-     a pane of the light glass (--ds-glass-*) over the place it opens on, which shows on behind it, softened and a little
-     dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What lies
-     in a dialog takes the glass's colours (the glass surfaces' rule, above). A dialog of its own look (the end
+     a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
+     little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
+     lies in a dialog takes the glass's colours. A dialog of its own look (the end
      roll's night, a mini-game's stage) sets its own frame over this. A dialog sets its padding through --modal-pad-top /
      --modal-pad-inline, so the title bar can reach its edges. Every dialog keeps 12 px of the scene beside it on a phone
      (2026-11-14), so its rounded corners never touch the screen's edge. */
   .modal {
     --modal-pad-top: var(--ds-space-8);
     --modal-pad-inline: var(--ds-space-8);
-    background: var(--ds-glass-bg);
-    -webkit-backdrop-filter: var(--ds-glass-blur);
-    backdrop-filter: var(--ds-glass-blur);
     padding: var(--modal-pad-top) var(--modal-pad-inline);
     border: 0;
     border-radius: var(--ds-radius-large);
@@ -599,6 +543,34 @@ h3 {
     font-size: var(--ds-text-body);
     line-height: var(--ds-leading-body);
     overflow-wrap: anywhere;
+  }
+  /* A notice with its mark (an item's, a photo's card) at its start: the mark nearer the edge than the words. */
+  .ds-toast.has-mark { padding-inline-start: var(--ds-space-2); }
+  /* A pane that does not scroll, over the scene: the glass is its ::before, reaching --ds-glass-bleed past its box and
+     melting into the scene along an eased curve as the talk's window's edge (conversation.css), so its feathered edge never
+     fades the words or a focus ring. (A pane that scrolls, the quiz's panel, is the glass itself.) */
+  .ds-pane.is-feathered {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .ds-pane.is-feathered::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(0px - var(--ds-glass-bleed));
+    border-radius: var(--ds-radius-large);
+    background: var(--ds-glass-bg);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+    -webkit-mask-image: var(--ds-glass-mask);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--ds-glass-mask);
+    mask-composite: intersect;
+    pointer-events: none;
   }
   /* A square tool to press, its mark large: a page's ‹ ›, a picture's arrows, the map's + and −. */
   .ds-icon-button {
@@ -822,14 +794,17 @@ h3 {
 .intro {
   padding-top: var(--ds-space-8);
 }
-/* The title card (UI redesign stage 2.2): light ground with its hairline, rising over the
-   journey's title art with rounded top corners; its width and padding are the page's. */
+/* The title card (UI redesign stage 2.2), rising over the journey's title art with rounded top corners; its width and
+   padding are the page's. Over the art it is a card of the glass (.ds-glass.ds-card, TitleScreen); without it (a page
+   that only says the journey cannot open yet), the light ground with its hairline. */
 .paper.intro {
   position: relative;
+  border-radius: var(--ds-radius-pane);
+}
+.paper.intro:not(.ds-glass) {
   color: var(--ds-ink);
   background: var(--ds-surface);
   border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
   box-shadow: var(--ds-shadow);
 }
 .intro-art + .paper.intro {
@@ -840,8 +815,8 @@ h3 {
   transform: translateY(-16px);
 }
 @media (max-width: 700px) {
+  .paper.intro:not(.ds-glass) { border-width: var(--ds-edge-thin) 0 0; }
   .paper.intro {
-    border-width: var(--ds-edge-thin) 0 0;
     border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
   }
 }
@@ -1081,16 +1056,9 @@ footer span {
   font-size: var(--ds-text-note);
   margin-bottom: var(--ds-space-6);
 }
-/* A notice (a session's word, a save that cannot be opened): a pane of the glass over the place (2026-11-25: every
-   screen in the one immersive look), its ink the glass's. */
+/* A notice (a session's word, a save that cannot be opened): a card of the glass over the place (.ds-glass.ds-card;
+   2026-11-25: every screen in the one immersive look). */
 .notice {
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  color: var(--ds-ink);
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-shadow);
-  padding: var(--ds-space-4) var(--ds-space-6);
   font-size: var(--ds-text-note);
   overflow-wrap: anywhere;
 }
@@ -1622,23 +1590,17 @@ img { -webkit-user-drag: none; }
   padding: var(--ds-space-2) var(--ds-space-4) 0;
   pointer-events: none;
 }
-/* 交際開始 (UI redesign stage 2.4): the title card's light ground over the place's picture. */
+/* 交際開始 (UI redesign stage 2.4): the title's card of glass (.ds-glass.ds-card, RomanceEnding) over the place's picture. */
 .ending {
   padding-top: var(--ds-space-8);
 }
 .paper.ending {
   position: relative;
   margin-top: -16px;
-  color: var(--ds-ink);
-  background: var(--ds-surface);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-shadow);
 }
 /* The title and 交際開始 over their place's picture (2026-11-25 user decision: every screen in the one immersive look). The
    picture fills the screen behind the page (its band keeps its place and height, and its caption stays on it), the
-   header's words lie on a shade over it, and the card is a pane of the glass, what lies on it pointing at the glass's
-   colours. The picture's own place is written on its element (CanalScene), so it is overruled here, for these two only. */
+   header's words lie on a shade over it, and the card is a card of the glass (.ds-glass.ds-card). The picture's own place is written on its element (CanalScene), so it is overruled here, for these two only. */
 .app-shell:has(.intro-art + .paper.intro, .canal-scene + .paper.ending) {
   isolation: isolate;
   border-color: transparent;
@@ -1661,23 +1623,12 @@ img { -webkit-user-drag: none; }
   color: var(--ds-on-dark);
 }
 .app-shell:has(.intro-art .scene-artwork) > .masthead :is(.brand, .brand span, .edition) { color: var(--ds-on-dark); }
-.intro-art + .paper.intro,
-.paper.ending {
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  border-color: transparent;
-  box-shadow: var(--ds-shadow);
-}
 /* The picture's caption stays clear of the card's rounded top. */
 .canal-scene:has(+ .paper.ending) .scene-stamp {
   transform: translateY(-16px);
 }
 @media (max-width: 700px) {
-  .paper.ending {
-    border-width: var(--ds-edge-thin) 0 0;
-    border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
-  }
+  .paper.ending { border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0; }
 }
 .ending h1 {
   font-size: var(--ds-text-heading);

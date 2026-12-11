@@ -511,7 +511,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
 
   return (
     <div className="choices minigame-ready" data-testid="minigame" data-game={tag.id}>
-      <div className="minigame-card" data-brief={brief || undefined} data-testid="minigame-card">
+      <div className="minigame-card ds-glass ds-card" data-brief={brief || undefined} data-testid="minigame-card">
         {definition.controls && auto === null && <HandDemo kind={definition.controls} still={still} />}
         <div className="minigame-card-text">
           {!brief && <p className="minigame-card-title">{definition.titleJa}

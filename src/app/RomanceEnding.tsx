@@ -18,7 +18,7 @@ export function RomanceEnding({ game, backgroundId, onClose }: {
   return (
     <>
       <CanalScene backgroundId={backgroundId} />
-      <section className="paper ending" data-testid="romance-ending">
+      <section className="paper ending ds-glass ds-card" data-testid="romance-ending">
         <p className="eyebrow">{t("交際開始")}</p>
         <h1 tabIndex={-1}><FitText text={presentation.ending.titleJa} /></h1>
         <p className="ending-names">

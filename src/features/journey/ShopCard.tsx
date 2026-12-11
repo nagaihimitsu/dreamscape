@@ -55,7 +55,7 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
   const boughtOutfit = choices.find((choice) => choice.outfit.id === bought && choice.owned)?.outfit;
   // Her words about what was just bought, else her words about the shop (none: no note).
   const line = boughtOutfit ? boughtOutfit.boughtLineJa : shop.heroineLineJa;
-  return <section className="place-card shop-card" data-testid="shop-card" aria-labelledby={`${id}-name`}>
+  return <section className="place-card shop-card ds-glass ds-pane is-feathered" data-testid="shop-card" aria-labelledby={`${id}-name`}>
     <h2 id={`${id}-name`} className={heading ? "place-card-name" : "sr-only"}><FitText text={shop.nameJa} /></h2>
     <p className="place-card-hook">{shop.descriptionJa}</p>
     {/* A new note when something is bought, so it comes in again (place-card-heroine). */}

@@ -98,7 +98,7 @@ export function Modal({
   return (
     <dialog
       ref={dialog}
-      className={`modal ${className}`.trim()}
+      className={`modal ds-glass ${className}`.trim()}
       aria-labelledby={labelledBy}
       data-settling={settling ? "" : undefined}
       onKeyDown={(event) => {

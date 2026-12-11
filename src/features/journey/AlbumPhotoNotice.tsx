@@ -38,7 +38,7 @@ export function AlbumPhotoNotice({ notice }: { notice: AlbumPhotoNoticeState | n
     <div className="album-photo-notice-region" role="status" data-testid="album-photo-notice">
       {notice?.flown && <p key={notice.id} className="sr-only">{t("写真に残しました：{caption}", { caption: notice.photo.caption ?? ALBUM_IMAGE_ALT_JA })}</p>}
       {notice && !notice.flown && (
-        <div key={notice.id} className="album-photo-notice" data-from-large={notice.fromLarge || undefined}
+        <div key={notice.id} className="album-photo-notice ds-glass ds-toast has-mark" data-from-large={notice.fromLarge || undefined}
           style={{ "--album-notice-ms": `${duration}ms` } as CSSProperties}>
           {image && <img className="album-photo-notice-picture" src={served(image.path)} alt="" decoding="async" />}
           <p className="album-photo-notice-text">

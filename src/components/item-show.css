@@ -31,15 +31,8 @@
   width: max-content;
   min-width: 140px;
   max-width: min(100%, 260px);
-  padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-3);
   overflow: hidden;
-  border: 0;
-  border-radius: var(--ds-radius-large);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: var(--ds-shadow);
-  color: var(--ds-ink);
+  /* A pane of the glass (.ds-glass.ds-pane), as the item taken out (item-out.css). */
   animation: ds-pop-in var(--motion-scene) var(--ease-out) both;
 }
 /* The picture: an SVG as large as the card allows (up to 160 px, less on a short or narrow screen); a picture of pixels

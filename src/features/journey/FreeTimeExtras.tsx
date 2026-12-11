@@ -15,7 +15,7 @@ export function FreeTimeExtras({ game, nextCityName, onDepart }: {
   // A round trip never starts by itself (getPlayerDeparture).
   const afterTour = after && { ...after, automatic: after.automatic && !getRoundTripCity(game) };
   if (!nextCityName && !afterTour) return null;
-  return <div className="free-time-extras">
+  return <div className="free-time-extras ds-glass ds-pane is-feathered">
     {nextCityName && <button type="button" className="secondary" onClick={onDepart}>{t("{city}へ出発", { city: nextCityName })}</button>}
     {afterTour && <p className="free-time-tour-wait" data-testid="tour-departure-wait">
       {afterTour.automatic

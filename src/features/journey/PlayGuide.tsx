@@ -182,7 +182,7 @@ export function PlayGuide({ kind, game, noteLabel, reduceMotion, onClose }: {
       {shape.holes.map((hole, index) => <rect key={index} className="play-guide-ring" x={hole.x} y={hole.y} width={hole.width} height={hole.height} rx={hole.radius} />)}
     </svg>
     {finger && <span key={page} className="play-guide-finger" data-motion={motion} style={finger} aria-hidden="true" />}
-    <div className="play-guide-card">
+    <div className="play-guide-card ds-glass ds-pane is-feathered">
       <div className="play-guide-head">
         <h2 id={titleId}>{playGuideTitle(page)}</h2>
         <CloseButton onClose={close} label={t("操作の案内を閉じる")} className="play-guide-close" testId="play-guide-close" />

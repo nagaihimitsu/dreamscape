@@ -1,5 +1,5 @@
 /* B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」). Every text sits on its own ground over the background: the photo
-   cards' mats, and the light glass of the cards under them (styles.css's glass surfaces, 2026-11-25); pressables on the
+   cards' mats, and the light glass of the cards under them (.ds-glass, 2026-11-25); pressables on the
    glass keep the redesign's shape (a 1.5-px dark edge, 12-px corners), display-only pills have no edge, and no card has
    a thick accent line on its left (AGENTS.md). */
 
@@ -60,12 +60,10 @@
   .free-time-tint { transition: none; }
 }
 .photo-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+/* A line in place of the row (.ds-glass.ds-pane.is-feathered), kept close as a note's. */
 .photo-menu-note {
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow-small);
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
@@ -542,24 +540,19 @@
 .photo-cards.is-list .place-card { margin-top: var(--ds-space-2); }
 
 /* The card under the row: a place's introduction, 「待機」's waits, 「ホテルに戻る」's 休む or the tour. On the page it is
-   glass over the city (styles.css's glass surfaces); in the expanded map's dialog, light ground. */
+   a pane of glass over the city (.ds-glass.ds-pane.is-feathered); in the expanded map's dialog it lies bare on the
+   dialog's glass (place-map.css). */
 .place-card {
   display: grid;
   gap: var(--ds-space-2);
   margin: 0;
-  padding: var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow);
   touch-action: manipulation;
 }
 /* On the glass under the row (2026-11-27 user requests: one UI with the talk's window): the window's room round its
    words, and as much under the card's last part (its small map, its chips) as over its first words, whose line keeps
    half its leading above them (the description's). */
 .photo-menu .place-card {
-  padding: var(--ds-glass-padding) var(--ds-glass-padding) calc(var(--ds-glass-padding) + var(--ds-text-note) * (var(--ds-leading-body) - 1) / 2);
+  padding-bottom: calc(var(--ds-glass-padding) + var(--ds-text-note) * (var(--ds-leading-body) - 1) / 2);
 }
 .place-card .place-card-name {
   display: flex;

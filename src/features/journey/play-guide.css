@@ -81,32 +81,13 @@
   .play-guide .play-guide-finger { animation: none; opacity: 1; }
 }
 
-/* The page's words on the light glass, at the foot, as wide as a card at most. */
+/* The page's words on the light glass (.ds-glass.ds-pane.is-feathered), at the foot, as wide as a card at most. */
 .play-guide-card {
-  position: relative;
-  isolation: isolate;
   width: 100%;
   max-width: var(--ds-width-narrow);
   margin: 0 auto;
-  padding: var(--ds-glass-padding);
-  color: var(--ds-ink);
   text-shadow: none;
   animation: ds-rise-in var(--motion-fast) var(--ease-out);
-}
-.play-guide-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(0px - var(--ds-glass-bleed));
-  border-radius: var(--ds-radius-large);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  -webkit-mask-image: var(--ds-glass-mask);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--ds-glass-mask);
-  mask-composite: intersect;
-  pointer-events: none;
 }
 .play-guide-head,
 .play-guide-foot {
