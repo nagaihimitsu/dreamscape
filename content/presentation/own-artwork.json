@@ -25,7 +25,7 @@
       ]
     },
     {
-      "noteJa": "ヒロインの動く立ち絵（mesh-avatar の部品。衣装ごとの層は衣装のフォルダ、全衣装で共通の顔・まばたき・口は assets/characters/heroine/face/。配信するのは描く絵の軽い版の WebP（2倍の細かさ。元の可逆の絵は authoring/characters/heroine/ の同じ場所）。元の立ち絵と、作者が描いた閉じ目・半目・口から作ったもの。作り方は authoring/LIVE_PORTRAIT_TRIAL.md）",
+      "noteJa": "ヒロインの動く立ち絵（mesh-avatar の部品。衣装ごとの層は衣装のフォルダ、全衣装で共通の顔・まばたき・口は assets/characters/heroine/face/。配信するのは描く絵の軽い版の WebP（2倍の細かさ。元の可逆の絵は authoring/characters/heroine/ の同じ場所）。元の立ち絵と、作者が描いた閉じ目・半目・口から作ったもの。作り方は docs/history/LIVE_PORTRAIT_TRIAL.md）",
       "paths": [
         "assets/characters/heroine/default_01/standing_01/avatar/built/base.webp",
         "assets/characters/heroine/default_01/standing_01/avatar/built/eye0_ball.webp",

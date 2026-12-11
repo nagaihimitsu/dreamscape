@@ -26,7 +26,6 @@
 - [04 観光とクイズ](docs/04_TOURISM_QUIZ.md)：観光と観察、場面の中のクイズ、推理クイズ、英語版のクイズ。
 - [02 技術設計](docs/02_TECH_ARCHITECTURE.md)：フォルダ構成、データの統合、生成時の検査、IDの付け方、場面の時点、画面の仕組み。
 - [07 データ契約・検証・テスト](docs/07_DATA_AND_TESTS.md)：安定したID、保存の仕組み、セーブの版、受け入れテスト。
-- [05 ロードマップ](docs/05_ROADMAP.md)：最初の計画のフェーズと受け入れ条件（記録）。
 - [06 文章の規格](docs/06_WRITING_STANDARDS.md)：人物・恋愛の選択肢・場面の点検の決まり。
 - [09 キャラクターバイブル](docs/09_HEROINE_CHARACTER_BIBLE.md)：ヒロインの人物像。ヒロインの台詞を書く前に読む。
 
@@ -41,7 +40,6 @@
 - [17 場面を1つにする](docs/17_ONE_SCENE.md)：デート・観光地・クイズ・道中交流などの場面の種類をなくし、どれも同じ1つの場面にする計画と作る順。
 - [08 公式資料](docs/08_REFERENCES.md)：使っている版と公式資料、史実の確かめ先。
 - [UI_RULES.md](UI_RULES.md)：画面の作り方。
-- [UI監査記録](docs/UI_AUDIT_2026_10.md)：2026年10月の画面の点検の記録。
 - [不具合を調べる手順](authoring/BUG_HUNT_GUIDE.md)：報告を受けたときと、CIだけで落ちるときに調べる順番。
 - [計ってから速く・軽くする](authoring/MEASURE_FIRST_GUIDE.md)：読み込み・生成・画像を、同じ条件で計ってから直すやり方。
 - [画面を作り直す進め方](authoring/UI_REDESIGN_GUIDE.md)：今の画面を一覧にして測り、小さな直しから入れて、実機で見るまでの順番。
@@ -57,7 +55,6 @@
 - [アルバムの写真にする場面の選び方](authoring/ALBUM_SCENES_GUIDE.md)：インド編・エジプト編で、台本を全部読んで写真に残すべき場面の一覧を作ったやり方の記録（一覧の形・撮る行・番号・AI の担当に分けて読んだとき）。
 - [Krea 2 で写真を作るやり方](authoring/KREA2_PHOTO_GUIDE.md)：アルバム・SNS の写真の Krea 2 用プロンプトの書き方（決まった画風の文と外見文、否定を書かない、画角、表情）と、依頼ファイルの形・点検。
 - [人物の声の作り方](authoring/CHARACTER_VOICE_GUIDE.md)：ヒロイン以外の人物の声の配役（10の特徴・モデルの選び方・権利・声の高さ）と、依頼書の作り方・受け取り方。
-- [外の書き手とのやりとり](authoring/WRITER_HANDOFF_GUIDE.md)：書き手に説明書を渡す前の試し書きと、受け取った原稿の点検のしかた。
 - [調べものの落とし穴集](authoring/RESEARCH_PITFALLS.md)：事実・出典・道のり・写真を調べるときに実際に引っかかった所と、防ぐ習慣。
 - [書いた場面をDebugで確かめる](authoring/DEBUG_CHECK_GUIDE.md)：書いた場面を、ゲームの中ですぐ見る手順。
 - [AIと決めごとを進める型](authoring/DECISION_GUIDE.md)：AIがユーザーに聞く・自分で決める・書き残すときの型。
@@ -73,6 +70,18 @@
 - [見本の編](authoring/templates/sample_trip/README.md)：遊べる最小の旅行編（開発・テスト専用の架空の街）。
 - [新しい旅行編のチェックリストの元](authoring/templates/journey-new-checklist.md)：`journey:new` が書く `CHECKLIST.md` の元。
 - [旅行編のフォルダ](journeys/README.md)：1つの旅行編のファイル（ゲームが読むもの・下書き・調査記録・その編だけの道具とテスト）をまとめるフォルダの決まり。
+
+### 記録（[docs/history/](docs/history/)）
+
+役目を終えた計画・点検・試しの記録です。
+
+- [05 ロードマップ](docs/history/05_ROADMAP.md)：最初の計画のフェーズと受け入れ条件。
+- [UI監査記録](docs/history/UI_AUDIT_2026_10.md)：2026年10月の画面の点検の記録。
+- [外の書き手とのやりとり](docs/history/WRITER_HANDOFF_GUIDE.md)：2026年11月に外の書き手へ説明書を渡したときの試し書きと、原稿の点検のしかた。
+- [自動で回す作業の一覧](docs/history/AUTO_BACKLOG.md)：2026-11-29〜11-30 の、確認を挟まずに直し続けた試しの一覧と結果。
+- [動く立ち絵の試作](docs/history/LIVE_PORTRAIT_TRIAL.md)：動く立ち絵の仕組みを決めるまでの検討と試作。
+- [セーブの版ごとに変えたこと](docs/history/SAVE_VERSIONS.md)：セーブの版 v14〜v44 で変えたこと。
+- [クリケットの直し R1〜R13](docs/history/MINIGAMES_CRICKET_REWORK.md)：ミニゲームの仕組みを作ったときの直しの計画（2026-11-13 に入れ終えた）。
 
 ## 起動
 
