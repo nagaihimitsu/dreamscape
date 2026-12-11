@@ -4,6 +4,7 @@
 
 - インド編：ユーザーが台本を全部読み、写真に残すべき場面を書き出した一覧 [01_all_scenes.txt](../journeys/golden_triangle/authoring/album-photos/01_all_scenes.txt)（2026-11-23。417件）を作り、そこから絵を作りました。
 - エジプト編：2026-12-10 のユーザーの依頼「エジプト編にアルバムの写真をつけるシーンを選定してください。やり方はgithubにあります」で、インド編の一覧と同じ形の一覧 [02_all_scenes.txt](../journeys/egypt/authoring/album-photos/02_all_scenes.txt) を作りました（804件）。
+  2026-12-11 のユーザーの依頼「インド編と同じくらいの400件ほどに絞る」「似たような場面は少なくする」で、371件に絞りました（[03_selected_scenes.txt](../journeys/egypt/authoring/album-photos/03_selected_scenes.txt)。11章）。
 - この手引きは、2つの旅行編でしたことだけを書きます。ユーザーが言っていないことを、決まりとして書きません（8章）。
 - プロンプトの書き方は [Krea 2 で写真を作るやり方](KREA2_PHOTO_GUIDE.md)、人に描いてもらうときの依頼書は [発注マニュアルの5章](ORDERING_MANUAL.md#5-絵の依頼書)、台本の札（`# photo:`・`# photo_caption:`・`# photo_show: small`・`# photo_with:`）は [コンテンツ制作ガイドの「写真の札」](CONTENT_GUIDE.md) です。
 
@@ -19,6 +20,7 @@
 - [8. 消した決まり（2026-12-10）](#8-消した決まり2026-12-10)
 - [9. 絵を入れたやり方（インド編）](#9-絵を入れたやり方インド編)
 - [10. これまでの例](#10-これまでの例)
+- [11. 一覧を絞ったやり方（エジプト編）](#11-一覧を絞ったやり方エジプト編)
 
 ## 1. 流れ（インド編）
 
@@ -111,4 +113,13 @@
 | 旅行編 | 一覧 | 件数 | その後 |
 | --- | --- | --- | --- |
 | インド編 | [01_all_scenes.txt](../journeys/golden_triangle/authoring/album-photos/01_all_scenes.txt)（2026-11-23。ユーザーが作った） | デリー133・アーグラ145・ジャイプール139（計417） | 417件を Krea 2 で作り、作り直しを重ねて、ゲームに400枚（作り直しが決まっていて作られなかった17件は、2026-12-02 に札を外した）。記録は [album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md) |
-| エジプト編 | [02_all_scenes.txt](../journeys/egypt/authoring/album-photos/02_all_scenes.txt)（2026-12-10。5人の担当に分けて作った） | カイロ603・ルクソール201（計804） | 前の計画の48枚（[PHOTOS.md](../journeys/egypt/authoring/drafts/remake_20261207/PHOTOS.md)）を「計画:」で含む。48枚のプロンプト [01_album_krea2.txt](../journeys/egypt/authoring/album-photos/01_album_krea2.txt) は、8章の消した決まりで書いたもの |
+| エジプト編 | [02_all_scenes.txt](../journeys/egypt/authoring/album-photos/02_all_scenes.txt)（2026-12-10。5人の担当に分けて作った） | カイロ603・ルクソール201（計804） | 前の計画の48枚（[PHOTOS.md](../journeys/egypt/authoring/drafts/remake_20261207/PHOTOS.md)）を「計画:」で含む。48枚のプロンプト [01_album_krea2.txt](../journeys/egypt/authoring/album-photos/01_album_krea2.txt) は、8章の消した決まりで書いたもの。2026-12-11 に371件に絞った（[03_selected_scenes.txt](../journeys/egypt/authoring/album-photos/03_selected_scenes.txt)、11章） |
+
+## 11. 一覧を絞ったやり方（エジプト編）
+
+2026-12-11 のユーザーの依頼「インド編と同じくらいの400件ほどに絞る」「似たような場面は少なくする」「絞る前にどんなシーンを残すべきか　絵として強い、土地特有のものを説明している　など考える」で、804件を371件にしました。細かい記録は [album-photos/README.md](../journeys/egypt/authoring/album-photos/README.md) の「03_selected_scenes.txt」の節です。
+
+- 見方は、ユーザーが挙げた3つ（絵として強い・土地特有のものを説明している・似たような場面は少なくする）です。AIが考えて足した見方（旅の山場・人物のその人らしい1枚・旅の流れが追えること）は、ユーザーの言葉ではなく、3つで決めきれないときだけ使いました。
+- 4人の担当（AI）に範囲を分けて判定させ（範囲のほぼ半分を残し、「境目」と「惜しい」の印を付ける）、まとめる側で範囲をまたいで似た場面を見比べました。
+- 400件より29件少ない371件になりました。似た場面の2枚目を戻さないと、400件にならなかったためです。
+- 絞った一覧は 02 の項目をそのまま写し、ID は付け直していません。残したわけの「わけ」の行を足し、終わりに落とした項目とわけを書きました。
