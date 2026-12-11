@@ -19,12 +19,7 @@
   min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-1);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font: inherit;
+  /* The square tool to press (.ds-icon-button), its word small under the mark. */
   font-size: var(--ds-text-small);
   font-weight: var(--ds-weight-bold);
   line-height: 1;
@@ -160,5 +155,3 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
 @media (max-height: 500px) and (orientation: landscape) {
   dialog.modal.travel-map-modal .travel-map-frame { height: max(120px, 36dvh); }
 }
-/* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.travel-map-expand:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }

@@ -359,7 +359,7 @@ export function PlaceMap({ game, events, selection, children }: Props & {
     <div className="travel-map" data-testid="travel-map" ref={blockRef}>
       <div className="travel-map-preview">
         <MapCanvas game={game} places={places} selectedId={selectedId} onMarker={press("page")} onFocusEnd={api?.focusEnd} mapRef={mapRef} onTilesFailed={() => setTilesFailed(true)} />
-        <button type="button" className="travel-map-expand" data-testid="map-expand" aria-label={t("地図を大きく見る")} onClick={openExpanded}>
+        <button type="button" className="ds-icon-button travel-map-expand" data-testid="map-expand" aria-label={t("地図を大きく見る")} onClick={openExpanded}>
           <Icon name="map" /><span>{t("大きく")}</span>
         </button>
       </div>

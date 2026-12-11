@@ -2,36 +2,12 @@
    close grid (no side accents). Every pressable is 44 px. */
 .travel-log .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .travel-log-empty { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
-.travel-log-axes {
-  display: flex;
-  margin: 0 0 var(--ds-space-3);
-  padding: var(--ds-space-1);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface-chosen);
-}
-.travel-log-axes button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  flex: 1 1 0;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: transparent;
-  color: var(--ds-ink-muted);
-  font-size: var(--ds-text-body);
-  justify-content: center;
-}
-.travel-log-axes button[aria-pressed="true"] {
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-weight: var(--ds-weight-bold);
-  box-shadow: var(--ds-shadow-small);
-}
+/* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (2026-12-12: one form of
+   switch; it was a grey groove with the shown one raised white). */
+.travel-log-axes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-3); }
+.travel-log-axes button { position: relative; }
 .travel-log-count { font-size: var(--ds-text-small); font-weight: var(--ds-weight-regular); color: var(--ds-ink-muted); }
+.travel-log-axes [aria-pressed="true"] .travel-log-count { color: inherit; }
 /* A tab's dot (something new there): at the top right of its word, in the SNS's red. */
 .travel-log-axes .fx-dot { position: static; align-self: flex-start; margin: var(--ds-space-2) 0 0 -2px; background: var(--ds-ink-muted); box-shadow: none; }
 /* A journey without an SNS: 「写真」 is the log's one page, under a small heading. */
@@ -70,28 +46,7 @@
 .travel-log-grid .is-missed img { filter: grayscale(1); opacity: var(--ds-opacity-dim); }
 .photo-viewer-frame img.is-missed { filter: grayscale(1); }
 .album-meta { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); overflow-wrap: anywhere; }
-/* 「‹」「›」 (2026-11-29: one form of turning a page; its name is for screen readers). */
-.album-page-button {
-  flex: none;
-  min-width: var(--ds-press-small);
-  min-height: var(--ds-press-small);
-  padding: 0;
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-heading);
-  line-height: 1;
-}
-.album-page-button:hover:enabled { background: var(--ds-surface-chosen); }
-.album-page-button:disabled {
-  opacity: 1;
-  border-color: transparent;
-  background: var(--ds-disabled-bg);
-  color: var(--ds-disabled-ink);
-  box-shadow: none;
-}
+/* 「‹」「›」 (2026-11-29: one form of turning a page; its name is for screen readers): the square tool (.ds-icon-button). */
 .album-page-count { flex: 1 1 auto; min-width: 3em; font-size: var(--ds-text-note); color: var(--ds-ink-muted); text-align: center; }
 /* The photo opened larger (the wide dialog, .is-wide): the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
    picture's own shape (2026-11-13 user decision: no empty band around a wide picture on a phone held upright), as wide as

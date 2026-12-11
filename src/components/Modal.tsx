@@ -12,7 +12,7 @@ import { t } from "../i18n";
  */
 export function CloseButton({ onClose, label, className = "", testId }: { onClose: () => void; label?: string; className?: string; testId?: string }) {
   return (
-    <button type="button" className={`modal-close ${className}`.trim()} aria-label={label} data-testid={testId} onClick={() => {
+    <button type="button" className={`secondary modal-close ${className}`.trim()} aria-label={label} data-testid={testId} onClick={() => {
       holdTaps();
       onClose();
     }}>

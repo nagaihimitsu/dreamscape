@@ -29,9 +29,6 @@ dialog.offline-play {
   margin-top: 0;
   grid-auto-rows: minmax(56px, auto);
 }
-.offline-answers .modal-answers > .primary {
-  border-radius: var(--ds-radius-control);
-}
 /* A row: a journey (or the kept journeys' newer build) under its heading, its state line, its buttons. */
 .offline-row {
   padding: var(--ds-space-3) 0;
@@ -91,12 +88,7 @@ dialog.offline-play h2:focus {
   margin-top: var(--ds-space-2);
 }
 .offline-actions > .secondary,
-.offline-row > .offline-reload {
-  width: auto;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-}
+.offline-row > .offline-reload { width: auto; }
 .offline-row > .offline-reload {
   margin-top: var(--ds-space-2);
 }

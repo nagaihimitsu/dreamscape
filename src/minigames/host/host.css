@@ -62,8 +62,6 @@
 .minigame-ready .minigame-start {
   justify-content: center;
   gap: var(--ds-space-2);
-  min-height: var(--ds-press-large);
-  border-radius: var(--ds-radius-pane);
   font-size: var(--ds-text-large);
   font-weight: var(--ds-weight-bold);
 }
@@ -399,7 +397,7 @@
 /* 「次へ」 said by its arrow alone keeps the arrow at its right (.primary.arrow-only). */
 .minigame-result-actions > .arrow-only { justify-content: flex-end; }
 /* On the glass 「次へ」 is the talk's press of smoked glass (.primary), もう一回 a pane of the glass with a fine edge. */
-.minigame-result-actions > .primary { flex-grow: 1.4; border-radius: var(--ds-radius-pane); font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); }
+.minigame-result-actions > .primary { flex-grow: 1.4; font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); }
 .minigame-result-actions > .secondary {
   border: 0;
   border-radius: var(--ds-radius-pane);
