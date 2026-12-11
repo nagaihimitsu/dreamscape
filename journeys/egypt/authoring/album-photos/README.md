@@ -4,12 +4,39 @@
 
 | ファイル | 中身 |
 | --- | --- |
-| `00_characters.txt` | 人物の外見の英文（47人）と呼び名。ヒロインのエジプトの服5着の英文も頭にある。立ち絵はまだないので、立ち絵のプロンプト（[2026-12-07-characters-krea2.txt](../art-requests/2026-12-07-characters-krea2.txt)）の外見の文を写した。立ち絵が届いたら、絵を見て直す |
+| `00_characters.txt` | 人物の外見の英文（47人）と呼び名。ヒロインのエジプトの服5着の英文も頭にある。立ち絵のプロンプト（[2026-12-07-characters-krea2.txt](../art-requests/2026-12-07-characters-krea2.txt)）の外見の文を写し、2026-12-11 に届いた立ち絵と見比べて8人の文を直した（下の「06」） |
 | `01_album_krea2.txt` | アルバムの写真48枚のプロンプト（2026-12-10 に消した「顔を描かない・主人公を写さない」決まりで書いた。下の「顔を描かない決まりを消した」） |
 | `02_all_scenes.txt` | アルバムの写真に残すべき場面の一覧 804件（カイロ603・ルクソール201）。インド編の `01_all_scenes.txt` と同じ形で、台本を全部読んで書き出した（[場面の選び方](../../../../authoring/ALBUM_SCENES_GUIDE.md)）。計画の48枚は「計画:」の行つき |
 | `03_selected_scenes.txt` | `02_all_scenes.txt` から絞った、アルバムの写真にする場面 371件（カイロ276・ルクソール95）。各項目は 02 のままで、残したわけの「わけ」の行を足した。終わりに、落とした433件とそのわけ（下の「03_selected_scenes.txt」） |
 | `04_album_krea2_cairo.txt`・`04_album_krea2_luxor.txt` | `03_selected_scenes.txt` の371件の Krea 2 の依頼ファイル（カイロ276枚・ルクソール95枚）と、分かれ道のほかの道の絵32枚（カイロ29枚・ルクソール3枚）。計403枚。ファイル名は一覧の番号（`C-001` → `eg_album_c001`。ほかの道の絵は `C-264b` → `eg_album_c264b`）。下の「04 の依頼ファイル」「分かれ道の絵を分けた」 |
 | `04_album_krea2_notes.tsv` | 04 の各項目に使った部品・写る人と位置・服（外見の文の種類）・迷った所。依頼ファイルには書かない説明 |
+| `05_album_krea2_redo.txt` | ヒロインだけの59枚の作り直しの依頼（下の「05」） |
+| `06_album_krea2_others.txt`・`06_album_krea2_others_quokka.txt` | ほかの人物が写る絵の依頼。クオッカの写らない230枚と、クオッカも写る33枚（下の「06」） |
+
+## 06：ほかの人物が写る絵の依頼（2026-12-11）
+
+ユーザーの言葉「他の人物の画像が決まりましたので　クオッカ以外の、他の人物の映った依頼書プロンプトをください」。下の「04 の点検と直し」の「ほかの人物が写る絵は、立ち絵が届いてから作る」の続き。
+
+- ファイル：「クオッカ以外の」は、クオッカの写る絵を除く意味にも、クオッカでない人物の意味にも読めたので、2つに分けた（こちらの判断）。
+  - [06_album_krea2_others.txt](06_album_krea2_others.txt)：ほかの人物が写り、クオッカは写らない230枚。
+  - [06_album_krea2_others_quokka.txt](06_album_krea2_others_quokka.txt)：ほかの人物とクオッカが写る33枚。
+- 範囲：04 の項目のうち、`00_characters.txt` の人物の外見の文がある255枚（371件のうちの239件と、分かれ道のほかの道の絵の16枚）と、名前のない人を場面の文で書いた8枚（`C-229`・`C-264`・`C-264b`・`C-287`・`C-288`・`C-356`・`C-388`・`L-076`。8枚とも、まだどの依頼でも回していない）。群衆や通行人が奥にいるだけの絵（`C-189`・`C-242`・`L-019`・`L-034`・`L-095`・`L-176` など）は入れていない。ファイル名は 04 と同じ。
+- 04 から変えた所（ほかは 04 のまま）：
+  - ほかの人物の外見の文：47人の立ち絵（`authoring/characters/<人物ID>/neutral.png`）を外見の文と並べて見て、絵と違った8人の文を絵に合わせた。`00_characters.txt` も同じに直した。
+    - ハーゼム：上着の色 `sand-coloured` → `olive-khaki`。
+    - ラシード：ネクタイ `muted dark brown` → `muted olive-brown`。
+    - 船長マフムード：帽子 `a dull off-white peaked captain's cap slightly yellowed with sweat` → `a dull off-white captain's cap with a black peak, slightly yellowed with sweat`（つばが黒い）。
+    - エドマンド：髪 `ear-length brown hair` → `jaw-length wavy brown hair`、眼鏡 `thin silver-rimmed glasses pushed up onto his forehead` → `thin silver-rimmed glasses`（絵は目に掛けている。台本に額の眼鏡の行はない）。
+    - マナール：上着 `a waist-length thick olive work jacket … a grey long-sleeved top underneath` → `a thick olive padded work vest … worn over a grey long-sleeved top`（絵は袖のないベスト）、終わりに `brown leather work gloves`。
+    - 警備の老人：ひげ `a thick grey moustache` → `a thick white moustache`。
+    - カリーム：`a short grey apron tied at the waist` を足した。
+    - サミール：蝶ネクタイ `dark grey` → `black`。
+  - 立ち絵にあって、外見の文に足さなかった物：手に持つ物（手引きの5.4）と、身につけた鞄（ハーゼムのカーキの肩掛けの布鞄・アマルのリュック・Tシャツの男のリュック・女の子の水筒）。ヒロインのバッグと混ざるおそれがあるため（こちらの判断）。もとから外見の文にあるラナの肩掛けの鞄・ハーテムの布の鞄・ヌールのリュックは、そのまま。
+  - ヒロインのバッグ：下の「05」と同じ文にした。身につける絵は斜め掛けの fanny pack の文、座って置く絵は `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on …`。
+  - 布の絵（スカーフの道）：下の「05」と同じく、髪の文（あごまでのボブ）の後に布の文。
+- 機械で確かめたこと：263枚そろう。直した8人の文が、その人の写る項目に入っている。ヒロインの写る224枚で、バッグの文は1度だけ。前のバッグの文（`sling bag`）は0件。否定の語は0件。
+- まだ直していないもの：手引きの 5.2 の決まった文と、`00_characters.txt` のヒロインの服の文のバッグは、前の文のまま（下の「05」と同じ）。杖のラシードの立ち絵はまだ届いていないが、杖は 04 のとおり決め手の文に書いてある。
+- 届いたら見る所：ハーゼムの上着の色、エドマンドの眼鏡（目に掛けているか）、マナールのベスト。
 
 ## 届いた絵：ヒロインだけの59枚（2026-12-11）
 
