@@ -6,16 +6,16 @@
   --battle-screen-ground: var(--ds-gray-3);
   --battle-screen-ground-2: var(--ds-gray-2);
   --battle-paper-ground: var(--ds-light);
-  --battle-answer-effect-ground: #1f3a2b40;
-  --battle-answer-effect-incorrect-ground: #4f29362b;
+  --battle-answer-effect-ground: color-mix(in srgb, var(--ds-right-ink) 32%, transparent);
+  --battle-answer-effect-incorrect-ground: color-mix(in srgb, var(--ds-wrong-ink) 16%, transparent);
   --battle-answer-effect-stamp-ink: var(--ds-light);
   --battle-answer-effect-stamp-shade: color-mix(in srgb, var(--ds-light) 70%, transparent);
   --battle-answer-effect-stamp-shade-2: color-mix(in srgb, var(--ds-gray-1) 50%, transparent);
   --battle-answer-effect-rays-shade: #26382e80;
   --battle-answer-effect-stamp-shade-3: color-mix(in srgb, var(--ds-gray-1) 32%, transparent);
-  --battle-answer-effect-perfect-ground: #31594133;
-  --battle-answer-effect-stamp-ground: #367559;
-  --battle-answer-effect-stamp-ground-2: #194330;
+  --battle-answer-effect-perfect-ground: color-mix(in srgb, var(--ds-right-ink) 16%, transparent);
+  --battle-answer-effect-stamp-ground: var(--ds-right-ink);
+  --battle-answer-effect-stamp-ground-2: color-mix(in srgb, var(--ds-shade) 32%, transparent);
   --battle-answer-effect-stamp-shade-4: color-mix(in srgb, var(--ds-light) 88%, transparent);
   --battle-answer-effect-stamp-shade-5: color-mix(in srgb, var(--ds-light) 50%, transparent);
   --battle-answer-effect-stamp-shade-6: color-mix(in srgb, var(--ds-gray-1) 32%, transparent);
@@ -234,7 +234,7 @@
 /* Presentation only: the answer has already been saved.  This layer never
    intercepts input and naturally disappears without an animation callback. */
 .battle-talk .answer-effect {
-  --effect-ink: #245a42;
+  --effect-ink: var(--ds-right-ink);
   --effect-bright: var(--ds-light);
   position: absolute;
   z-index: var(--ds-layer-answer-effect);
@@ -247,8 +247,8 @@
   animation: answer-effect-visibility var(--motion-slow) var(--ease-out) both;
 }
 .battle-talk .answer-effect-incorrect {
-  --effect-ink: #853941;
-  --effect-bright: #f2ad84;
+  --effect-ink: var(--ds-wrong-ink);
+  --effect-bright: var(--ds-wrong-ground);
   background: radial-gradient(circle, var(--battle-answer-effect-incorrect-ground), transparent 70%);
 }
 .battle-talk .answer-effect-stamp {
@@ -312,7 +312,7 @@
 .battle-talk .answer-effect-rays i:nth-child(8) { --ray-angle: 315deg; }
 .battle-talk .answer-effect-incorrect .answer-effect-rays i:nth-child(even) { opacity: 0; }
 .battle-talk .answer-effect-perfect {
-  --effect-ink: #23543e;
+  --effect-ink: var(--ds-right-ink);
   --effect-bright: var(--ds-light);
   background: radial-gradient(circle, var(--battle-answer-effect-perfect-ground), transparent 65%);
   animation-duration: var(--motion-long);
@@ -321,7 +321,7 @@
   position: relative;
   width: min(48vw, 180px);
   border-width: var(--ds-edge-thick);
-  background: linear-gradient(145deg, var(--battle-answer-effect-stamp-ground), var(--battle-answer-effect-stamp-ground-2));
+  background: linear-gradient(145deg, transparent, var(--battle-answer-effect-stamp-ground-2)), var(--battle-answer-effect-stamp-ground);
   box-shadow: 0 0 0 var(--ds-edge-thick) var(--battle-answer-effect-stamp-shade-4), var(--ds-shadow);
 }
 .battle-talk .answer-effect-perfect-title {
