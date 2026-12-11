@@ -81,6 +81,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: eg_gamal
 あそこ。左の足を見てごらん。昔の人は、ノートじゃなくて、石に書いた
 # speaker: narrator
+# photo: eg_album_l109 # photo_caption: 足に、字がある
 {heroine_name}は、お茶のグラスを持ったまま、道を渡っていった。巨像の足もとの近くまで行って、背伸びをする。
 # speaker: heroine
 # reaction: heroine,surprised,sparkle

@@ -35,6 +35,7 @@ INCLUDE modules.ink
 # emotion: surprised
 ……ねえ。あれ
 # speaker: narrator
+# photo: eg_album_l004 # photo_caption: 屋根の二艘
 船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
 # speaker: narrator
 どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
@@ -171,6 +172,7 @@ INCLUDE modules.ink
 # speaker: heroine
 日が沈むほうに、お墓。……昔の人は、毎晩、お日さまが向こうの岸へ帰っていくのを見てたんだね
 # speaker: narrator
+# photo: eg_album_l014 # photo_caption: 印のないパン
 籠に、平たく丸いパンが積んであった。{heroine_name}は一枚取って、表を見て、裏を見て、また表に返した。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
@@ -236,9 +238,11 @@ INCLUDE modules.ink
     テーブルの上に、白い帆の舟と、帆を下ろした舟が、並んでいる。舳先の目が、同じ向きを見ていた。
     # speaker: heroine
     # emotion: smile
+    # photo: eg_album_l168 # photo_caption: 同じ向きを見る舳先の目
     並べると、ほんとに一組だね。……行く舟と、帰る舟
 - else:
     # speaker: narrator
+    # photo: eg_album_l168b # photo_caption: 川のほうを見る舳先の目
     テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
 }
 # speaker: eg_hazem

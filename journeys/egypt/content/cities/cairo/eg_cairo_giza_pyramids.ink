@@ -362,6 +362,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: narrator
 彼女は舟を膝にのせ、腹の板の縫い目を探した。細い縄が、板の継ぎ目を小さく何度もくぐっている。端の結び目は、帆の綱と同じ結び方だった。
 # speaker: narrator
+# photo: eg_album_c563 # photo_caption: 刃物を使わずに、結び目に指を
 結び目に、指をかけた。刃物は使わなかった。
 * [ほどけていく縄を、受け取って巻いていく # option: wind_rope]
     # rel: trust +1

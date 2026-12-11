@@ -90,6 +90,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 # reaction: heroine,surprised,sweat
 ……あつっ
 # speaker: narrator
+# photo: eg_album_c359 # photo_caption: 焼けた石を、跳ねて渡る
 日を吸った石は、入口のあたりより、ずっと熱かったらしい。それでも彼女は引き返さず、爪先立ちで、跳ねるように中庭を渡っていく。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -321,6 +322,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: narrator
 言い終えると、{heroine_name}は井戸の縁へ二歩進み、両手を縁について、まっすぐ中をのぞきこんだ。
 # speaker: narrator
+# photo: eg_album_c372 # photo_caption: 井戸の底に、困った顔
 暗い水の、ずっと下。丸い空の切れはしと、そこに乗った顔が一つ。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat

@@ -857,6 +857,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     食事の後、{heroine_name}が鞄から小さなランタンを出した。ハーン・ハリーリで買った、電池のファヌースだ。
     # speaker: narrator
+    # photo: eg_album_c509 # photo_caption: 部屋が、ちょっとだけ市場
     スイッチを入れると、色ガラスの模様が、個室の天井に散らばった。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
@@ -871,6 +872,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ……夜行バスの修学旅行、思い出しちゃう
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
+    # photo: eg_album_c509b # photo_caption: 膝の上だけ、市場
     彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -1025,6 +1027,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # reaction: heroine,teasing,music
 上、わたしね。はしごって、一回登ってみたかったの
 # speaker: narrator
+# photo: eg_album_c515 # photo_caption: 上の段から、顔だけ
 彼女は上の段に上がって、顔だけ出した。
 { cond("stage >= 3"):
     # speaker: heroine
@@ -1094,6 +1097,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     寝顔、見ないでね。……おやすみなさい
 }
 # speaker: narrator
+# photo: eg_album_c518 # photo_caption: 窓に頭をあずけて
 彼女は帽子を脱いで膝にのせ、窓に頭をあずけた。暗い窓に、ときどき、小さな駅の灯りが流れていった。
 -> END
 

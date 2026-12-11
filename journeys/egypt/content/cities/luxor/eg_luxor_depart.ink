@@ -587,6 +587,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # ambience: eg_amb_night_train
 やがて、列車が動きだす。窓の外を、ルクソールの灯りが、うしろへ流れていく。
 # speaker: narrator
+# photo: eg_album_l201 # photo_caption: 縫い目を灯りにかざす
 {heroine_name}が、胸のバッグから舟を出して、腹の縫い目を灯りにかざした。
 # speaker: heroine
 十五年前に、わたしの舟を縫った人。……どんな手をしてたんだろう

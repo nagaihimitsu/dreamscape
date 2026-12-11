@@ -239,6 +239,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 かもしれない、です
 # speaker: narrator
+# photo: eg_album_c166 # photo_caption: 緑が消えて、砂の台地
 やがて、道の片側から緑が消えた。西に、砂の台地が続いている。
 # speaker: eg_tarek
 カード二十番。ダハシュールは、長いあいだ軍の土地で、旅行者は入れませんでした。開いたのは、一九九六年です

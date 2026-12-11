@@ -70,11 +70,13 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 # speaker: narrator
 西岸の丘のあいだの、小さな谷間に、村の跡があった。
 # speaker: narrator
+# photo: eg_album_l086 # photo_caption: 壁一枚の家々
 腰ほどの高さの壁が、細い道の両側に、ぎっしりと並んでいる。石の土台の上に、日干し煉瓦を積んだ壁だ。
 # speaker: heroine
 # emotion: surprised
 屋根はないけど、ちゃんと家の形だね。ここが台所で、ここが……寝る部屋かな
 # speaker: narrator
+# photo: eg_album_l087 # photo_caption: 指を広げて、二つ分
 彼女は壁の切れ目から一軒の中をのぞきこみ、それから、隣の家との間の壁を手のひらで測った。指を広げて、二つ分。
 # speaker: heroine
 # emotion: serious

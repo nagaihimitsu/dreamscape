@@ -153,6 +153,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 === eg_luxor_valley_of_kings_guide ===
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
+# photo: eg_album_l046 # photo_caption: 白い谷
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
 # speaker: heroine
 王さまたちの谷。ピラミッドじゃなくて、岩の中のお墓なんだって
@@ -191,6 +192,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 # speaker: narrator
 ツタンカーメン王の墓は、思っていたより、ずっと小さかった。
 # speaker: narrator
+# photo: eg_album_l048 # photo_caption: 小さな王の小さな墓
 短い通路を下りると、すぐに玄室に着く。絵が描かれているのは、この部屋の壁だけだ。
 # speaker: narrator
 若くして王になり、九年ほどで亡くなった王の墓。この狭さに、五千点ほどの品が詰まっていた。
@@ -203,6 +205,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 
 = peak
 # speaker: narrator
+# photo: eg_album_l049 # photo_caption: 谷の上の峰
 谷の上に、ピラミッドのような形の峰が、ひとつそびえていた。
 # speaker: heroine
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
@@ -396,6 +399,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: eg_rashid
 そういう話は、たいてい、本当だ。値札がついていないからな
 # speaker: narrator
+# photo: eg_album_l055 # photo_caption: 峰を見上げ、舟を押さえる
 {heroine_name}は谷の上の峰を見上げ、それから、胸のバッグの上から、舟を押さえた。
 # speaker: heroine
 # emotion: serious

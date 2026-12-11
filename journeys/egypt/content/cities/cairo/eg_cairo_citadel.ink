@@ -42,11 +42,13 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # speaker: narrator
 城塞へ上る坂は、思ったより長かった。振り返るたびに、町の屋根が少しずつ低くなる。
 # speaker: narrator
+# photo: eg_album_c240 # photo_caption: 鉛筆みたいな塔
 丘の上のいちばん高い所に、丸屋根と、細い二本の塔のモスクが立っている。
 # speaker: heroine
 # emotion: surprised
 塔、鉛筆みたい。……ねえ、来る途中に見たモスクと、形が違わない？
 # speaker: narrator
+# photo: eg_album_c241 # photo_caption: 靴を胸に抱えて、つま先立ち
 靴は入口で脱ぐ。{heroine_name}は脱いだ靴を胸に抱えて、つま先立ちで敷物の上を進んだ。
 # speaker: narrator
 # term: eg_term_alabaster
@@ -58,6 +60,7 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 この石、わざと使わせたんだって。弱ってた国の石の仕事を、立て直すために
 # speaker: narrator
 # term: eg_term_muhammad_ali
+# photo: eg_album_c243 # photo_caption: 青銅の透かしの柵
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
 # speaker: heroine
 # emotion: teasing
@@ -70,6 +73,7 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # emotion: surprised
 あれ、時計だよね。モスクに、時計塔？
 # speaker: narrator
+# photo: eg_album_c245 # photo_caption: 止まったままの針
 足場の隙間から、大きな文字盤が見えた。針は、さっきから同じ所を指したままだった。
 # speaker: heroine
 止まってる……。いつから、あの時刻のままなんだろう
@@ -386,6 +390,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     # speaker: eg_cairo_karkade_seller
     それにね、結婚のお祝いのときは、これで乾杯するんだ
 * [何でできているんですか。 # option: made_of]
+    # set: eg_cairo_karkade_paper_cup
     # speaker: eg_cairo_karkade_seller
     ハイビスカスの花から作るんだ。氷で冷やしてね
     # speaker: narrator
@@ -409,8 +414,16 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # speaker: heroine
 # emotion: smile
 乾杯の色、なんだね
-# speaker: narrator
-彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+// 写真は、透明なコップ（eg_album_c262）と紙コップ（eg_album_c262b）で分ける。行の文は同じ。
+{ cond("flag eg_cairo_karkade_paper_cup"):
+    # speaker: narrator
+    # photo: eg_album_c262b # photo_caption: 乾杯の色
+    彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c262 # photo_caption: 乾杯の色
+    彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+}
 # speaker: heroine
 # emotion: shy
 ……ううん。何でもない。おいしいね、って言おうとしただけ

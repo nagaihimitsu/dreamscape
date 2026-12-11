@@ -245,6 +245,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         # speaker: eg_cairo_tailor
         運び賃だ。ハナーンのつけでな
         # speaker: narrator
+        # photo: eg_album_c400 # photo_caption: 運び手の印
         彼女は一本を自分の手首に巻いて、もう一本をこちらに差し出した。
         # speaker: heroine
         # reaction: heroine,teasing,music

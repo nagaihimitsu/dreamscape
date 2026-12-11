@@ -143,6 +143,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # speaker: narrator
 台地の上は、砂と石の色しかなかった。その中に、長い石の壁が続いている。
 # speaker: narrator
+# photo: eg_album_c098 # photo_caption: 十四の閉じた扉
 壁には縦の溝が並び、ところどころに、閉じた扉が彫ってある。
 # speaker: heroine
 扉、いっぱいあるね。……どこから入るんだろう
@@ -154,6 +155,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # speaker: narrator
 入口の細い通路を抜けると、石の柱が二列に並ぶ廊下になった。
 # speaker: narrator
+# photo: eg_album_c099 # photo_caption: 草と木のふりをした石
 柱は、束ねた葦の形に彫ってある。見上げると、天井の石は丸太の形だった。
 # speaker: heroine
 石なのに、草と木のふりをしてる
@@ -161,6 +163,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # emotion: serious
 石で建てるのに、まだ慣れてなかったのかな。それとも、慣れた形のまま建てたかったのかな
 # speaker: narrator
+# photo: eg_album_c100 # photo_caption: 最初は、階段だった
 廊下の先で、空が開けた。中庭の向こうに、六つの段を重ねたピラミッドが立っている。
 # speaker: heroine
 # reaction: heroine,happy,sparkle

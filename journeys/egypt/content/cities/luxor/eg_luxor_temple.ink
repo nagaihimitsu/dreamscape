@@ -82,6 +82,7 @@ INCLUDE modules.ink
     空はもう暗い。神殿の壁だけが、下から照らされて、明るく浮かんでいた。
 - else:
     # speaker: narrator
+    # photo: eg_album_l142 # photo_caption: 神殿の上のモスク
     石の壁に、塔の影がくっきり落ちている。
 }
 # speaker: eg_captain_mahmoud

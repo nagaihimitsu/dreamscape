@@ -96,8 +96,16 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 // 中では彼女が自分から少し距離をあける（# stand: apart。設計 3章）。棺の主・ミナレットの話はクイズで問うので、ここでは言わない。
 === eg_cairo_islamic_cairo_guide ===
 # background: eg_bg_cairo_islamic_cairo
-# speaker: narrator
-入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
+// 写真は、自分の水色の布の道（eg_album_c265・c267）と借りた灰色の布の道（eg_album_c265b・c267b）で分ける。行の文は同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    # photo: eg_album_c265 # photo_caption: 三十八メートルの門
+    入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c265b # photo_caption: 三十八メートルの門
+    入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
+}
 # speaker: heroine
 # emotion: surprised
 門だけで、ビルみたい……
@@ -112,8 +120,15 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 奥の大きな丸屋根の下に、木の柵で囲まれた棺があった。そばには、大人の背丈ほどもある木の書見台。
 # speaker: heroine
 この棺の人のために、こんなに大きな建物を……？
-# speaker: narrator
-彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    # photo: eg_album_c267 # photo_caption: 丸屋根の下の棺
+    彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c267b # photo_caption: 丸屋根の下の棺
+    彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
+}
 # speaker: narrator
 # term: eg_term_sultan_hasan
 建て始めたのは1356年。このモスクを建てさせたスルタンの名を取って、スルタン・ハサン・モスクと呼ばれている。

@@ -49,6 +49,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 女の子は、スフィンクスから目を離さない。片方の手を、ぎゅっと握りしめたまま。
 # speaker: narrator
+# photo: eg_album_c177 # photo_caption: 語らされるスフィンクス
 光が一筋、スフィンクスの顔に当たった。客席のざわめきが、すっと引いていく。
 # speaker: narrator
 低い声が、台地いっぱいに響いた。スフィンクスが、三人の王の話を語りはじめる。

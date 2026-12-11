@@ -69,6 +69,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # term: eg_term_obelisk
 正門の前には、一本のオベリスクが、台の上に少し浮かせて据えてあった。
 # speaker: narrator
+# photo: eg_album_c066 # photo_caption: 三千年ぶんの石の、おなか
 {heroine_name}は台の脇にしゃがみこみ、首をかしげて、下をのぞいた。
 # speaker: heroine
 # emotion: smile
@@ -100,6 +101,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 入口の大広間は、ガラスの屋根から光が落ちて、外と変わらないほど明るかった。
 # speaker: narrator
 # term: eg_term_ramesses_ii
+# photo: eg_album_c068 # photo_caption: 三階建てほどの王
 その真ん中に、石の王が立っている。ラムセス2世。見上げると、首の後ろが痛くなる高さだ。
 # speaker: heroine
 # emotion: surprised_big
@@ -423,6 +425,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: narrator
 {heroine_name}は、もう一度だけ像の耳を見てから、綱の外へ出た。一段上ってから、振り返らずに、もう一段上った。
 # speaker: narrator
+# photo: eg_album_c085 # photo_caption: 階段のてっぺんの窓
 階段を上りきると、大きなガラスの向こうに、ギザのピラミッドが並んで見えた。
 { cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
@@ -473,6 +476,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: narrator
 {heroine_name}は、胸のバッグから白い帆の舟を出して、手のひらの上で、そっと裏返した。
 # speaker: narrator
+# photo: eg_album_c088 # photo_caption: 舟のおなかの縫い目
 舟の腹の真ん中を、舳先から艫まで、細い線が一本走っている。目をこらすと、それは線ではなかった。髪の毛ほどの縄が、小さな縫い目を並べていた。
 { cond("done eg_luxor_special_b_train"):
     # speaker: heroine

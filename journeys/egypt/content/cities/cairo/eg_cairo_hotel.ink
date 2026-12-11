@@ -205,6 +205,7 @@ INCLUDE modules.ink
 # speaker: narrator
 アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、少しだけ動いた。
 # speaker: narrator
+# photo: eg_album_c012 # photo_caption: 初めて値切った舟
 {heroine_name}は、舟をランタンの下にかざして、携帯で一枚撮った。指が、もう何か打っている。
 # speaker: heroine
 # emotion: shy
@@ -427,6 +428,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムが帰った後、ロビーには扇風機の音だけが戻った。
 # speaker: narrator
+# photo: eg_album_c026 # photo_caption: 耳の横で振る舟
 {heroine_name}は長椅子で、膝の上の舟を、そっと耳の横で振った。
 # speaker: heroine
 # emotion: serious
@@ -485,6 +487,7 @@ INCLUDE modules.ink
 # emotion: surprised
 ……あ。この印
 # speaker: narrator
+# photo: eg_album_c028 # photo_caption: 朝のパンに、舟の目
 細い線で描いた、舟の舳先。その先に、目が一つ。
 # speaker: heroine
 目がある。……わたしの舟にも、舳先に目が描いてあるよね
@@ -753,6 +756,7 @@ INCLUDE modules.ink
 # speaker: narrator
 彼は指を折って窯の種類を数えた。三本目で、何も気づかずに、次の指へ行った。
 # speaker: narrator
+# photo: eg_album_c532 # photo_caption: 灯りの消えた食堂の、パンの台
 {heroine_name}は、黙って食堂のほうを見ていた。灯りの消えた食堂の、朝にパンの籠が置かれる台を。
 # speaker: heroine
 ……毎朝、窯の腹から
@@ -1125,6 +1129,7 @@ description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持っ�
 # background: eg_bg_cairo_hotel_rooftop
 # bgm: morning
 # speaker: narrator
+# photo: eg_album_c597 # photo_caption: 洗濯物の横で
 宿の屋上には、干した敷布と、古いアンテナと、白い日ざしがあった。
 # speaker: narrator
 # term: eg_term_minaret
