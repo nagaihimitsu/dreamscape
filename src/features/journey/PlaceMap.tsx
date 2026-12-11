@@ -149,6 +149,10 @@ function LeafletMapCanvas({ L, game, places, selectedId, onMarker, onFocusEnd, m
   useEffect(() => {
     const group = markersRef.current;
     if (!group) return;
+    // The marker that has the focus (a keyboard press whose selection has no enabled button to take it) is drawn again
+    // below; its new element takes the focus back, so it does not fall to the page's start when the old one is removed.
+    const active = document.activeElement;
+    const refocusId = active instanceof HTMLElement && container.current?.contains(active) ? active.dataset.placeId ?? null : null;
     group.clearLayers();
     // The places the party has been to (visited-places.ts): a stamp on their mark, 「行った場所」 in their name.
     const visitedIds = visitedPlaceIds(game);
@@ -171,7 +175,9 @@ function LeafletMapCanvas({ L, game, places, selectedId, onMarker, onFocusEnd, m
         // The name is the label only: no `title` tooltip repeating it beside the marker.
         element.setAttribute("aria-label", selected ? t("{label}、選択中", { label }) : label);
         element.dataset.testid = `map-marker-${place.id}`;
+        element.dataset.placeId = place.id;
         if (selected) element.dataset.selected = "true";
+        if (place.id === refocusId) element.focus({ preventScroll: true });
         // Enter selects on keydown (and cancels Leaflet's own keypress → click); Space selects on keyup,
         // so focus moves to the row only after the key is released (§3.5 「Keyboard」).
         element.addEventListener("keydown", (key) => {
