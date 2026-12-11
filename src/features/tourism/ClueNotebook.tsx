@@ -87,7 +87,7 @@ export function ClueBookPage({
         <div className="clue-navigation" aria-label={t("手がかりの切り替え")}>
           <button
             type="button"
-            className="clue-page-button"
+            className="clue-page-button ds-icon-button"
             disabled={currentIndex === 0}
             aria-label={t("前の手がかり")}
             onClick={() => {
@@ -113,7 +113,7 @@ export function ClueBookPage({
           </label>
           <button
             type="button"
-            className="clue-page-button"
+            className="clue-page-button ds-icon-button"
             disabled={currentIndex >= clues.length - 1}
             aria-label={t("次の手がかり")}
             onClick={() => {
@@ -175,7 +175,7 @@ export function ClueBookPage({
                 {currentSelected ? (reasoning.selectionEnabled ? t("✓ 選択中 · 外す") : t("✓ 提示した証拠")) : t("この証拠を選ぶ")}
               </button>
             )}
-            <button className="primary" data-testid="case-return" onClick={onClose}>{t("推理に戻る")}</button>
+            <button className="primary is-compact" data-testid="case-return" onClick={onClose}>{t("推理に戻る")}</button>
           </div>
         </footer>
       )}

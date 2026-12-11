@@ -1,29 +1,11 @@
-/* 「ノート」 (NoteDialog.tsx): its pages side by side under the title, the one shown the smoked glass (aria-pressed). */
+/* 「ノート」 (NoteDialog.tsx): its pages side by side under the title, tabs (.ds-tab), the one shown the smoked glass. */
 .note-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
-.note-tabs button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font: inherit;
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-}
-.note-tabs button[aria-pressed="true"] { border-color: transparent; background: var(--ds-action-fill); color: var(--ds-action-ink); box-shadow: var(--ds-action-shadow); text-shadow: var(--ds-action-text-shadow); }
+.note-tabs button { position: relative; }
 /* A page's dot (fx.css) at its button's top right, in the muted ink on the light ground (a page shown has none). */
 .note-tabs .fx-dot { top: var(--ds-space-2); left: auto; right: var(--ds-space-2); background: var(--ds-ink-muted); box-shadow: 0 0 0 var(--ds-edge) var(--ds-surface); }
 /* 旅のことば's page (2026-11-20): the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
 .words-note .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .words-note > .fine-print { margin: 0 0 var(--ds-space-2); }
-/* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.note-tabs button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 /* 手がかり帳's page (2026-11-29): the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
    sides and stay above the clue that scrolls. */
 .clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-4) var(--ds-space-2); }

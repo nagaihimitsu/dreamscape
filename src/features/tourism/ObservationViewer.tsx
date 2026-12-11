@@ -383,6 +383,7 @@ export function ObservationViewer({
       <div className="observation-controls" aria-label={t("画像の拡大と縮小")}>
         <button
           type="button"
+          className="ds-icon-button"
           data-testid="zoom-out"
           aria-label={t("画像を縮小")}
           disabled={view.scale <= MIN_SCALE}
@@ -393,6 +394,7 @@ export function ObservationViewer({
         <output aria-label={t("画像の倍率")}>{t("{scale}倍", { scale: view.scale.toFixed(1) })}</output>
         <button
           type="button"
+          className="ds-icon-button"
           data-testid="zoom-in"
           aria-label={t("画像を拡大")}
           disabled={view.scale >= MAX_SCALE}
@@ -403,7 +405,7 @@ export function ObservationViewer({
         <button
           type="button"
           data-testid="zoom-reset"
-          className="observation-reset"
+          className="ds-icon-button observation-reset"
           aria-label={t("画像全体を見る")}
           onClick={() => updateView(INITIAL_VIEW)}
         >
@@ -414,7 +416,7 @@ export function ObservationViewer({
         <button
           type="button"
           data-testid="toggle-markers"
-          className="observation-marker-toggle"
+          className="secondary observation-marker-toggle"
           aria-pressed={!markersVisible}
           onClick={() => setMarkersVisible((visible) => !visible)}
         >
