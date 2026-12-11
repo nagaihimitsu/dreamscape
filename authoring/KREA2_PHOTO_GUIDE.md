@@ -6,6 +6,7 @@
 - エジプト編のアルバムの写真にあった「主人公を写さない・ヒロインの顔を正面から描かない」決まりは、ユーザーに聞かずに作られたもので、2026-12-10 にユーザー判断で消しました（[場面の選び方の8章](ALBUM_SCENES_GUIDE.md#8-消した決まり2026-12-10)）。
 - 人に描いてもらう絵（立ち絵・ミニゲームの絵など）の依頼書は [発注マニュアルの5章](ORDERING_MANUAL.md#5-絵の依頼書) です。この手引きは、ユーザーが ComfyUI で Krea 2 を回して作る写真だけを扱います。
 - 人物の外見の英文は、旅行編ごとの `journeys/<旅行編ID>/authoring/album-photos/00_characters.txt` にあります（インド編は[こちら](../journeys/golden_triangle/authoring/album-photos/00_characters.txt)）。
+- 写真の決め手・画角・光を、ポーズ・アングル・光などの部品の組み合わせで考えるやり方と、部品の英文の案は11章です（2026-12-11 のユーザーの言葉「このような考え方をしてもらいたいです」）。
 - これまでの生成の記録と原因の調べは [album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md) と [08_strategy_krea2.md](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
 
 ## 0. 外見の文と絵柄の文を縮めない（2026-12-02 の失敗）
@@ -30,6 +31,7 @@
 - [8. 依頼ファイルの形](#8-依頼ファイルの形)
 - [9. 届いたら点検すること](#9-届いたら点検すること)
 - [10. 画風の確かめ（試作3枚）](#10-画風の確かめ試作3枚)
+- [11. 部品を組み合わせる（2026-12-11）](#11-部品を組み合わせる2026-12-11)
 
 ## 1. 画風が変わった原因（2026-11-27）
 
@@ -354,3 +356,173 @@ Detailed modern anime illustration with rich soft shading, fine detailed hair st
 ```text
 Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two figures from the waist up on the back seat of a moving car, seen from the side at seat level. On the left, the young woman has dozed off: her head has dropped onto the quokka's shoulder, her cap has slid down over her eyes, her mouth hangs slightly open, and her hands lie limp in her lap as her whole body leans slack against him. On the right, the quokka sits bolt upright and frozen stiff, cheeks flushed pink, eyes round, holding his breath. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. Through the car window, flat dusty North Indian fields and flat-roofed village houses slide past. Soft late-afternoon light.
 ```
+
+## 11. 部品を組み合わせる（2026-12-11）
+
+2026-12-11、エジプト編のアルバムの依頼書を作る話の中で、ユーザーが、ほかの人が作ったプロンプトの参考文（ポーズ・アングル・距離・光・手と目線の54の部品）を送り、こう言いました。「例えば㉗テーブル越し＋㊻頬杖＋㊵窓の光のような使い方をすれば、向かいの席の1枚になります」「このような考え方をしてもらいたいです」。
+
+- 考え方：写真の決め手を、部品（アングルと距離、立つ・座る形、手と目線、光）の組み合わせで考える。部品は4章の順の入る所に置く（アングルと距離は3、立つ・座る形と手と目線は4、光は7）。
+- 部品は場面に合わせて選び、場面に合わせて変える（11.4 の例では、夜の場面なので㊵の窓の光を街の灯りにした）。
+- 下の表の「参考文」は、ユーザーが送った文をそのまま写したもの（SDXL 系のタグの書き方。△は参考文の作者が「強めても効きにくかったもの」と書いた印）。「Krea 2 の文（案）」は、担当（AI）が参考文と調べた資料（11.5）から書いた案で、**まだ Krea 2 で試していない**。「インド編」の欄は、インド編の生成の記録（[album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md)）に、その形が出た・出なかったと書いてある絵。
+
+### 11.1 参考文を Krea 2 で使うときに違う所
+
+- タグでなく文で書く。Krea 2 の公式の手引きは文を勧める（"We recommend users to use natural language prompts"。[krea-ai/krea-2 の prompting.md](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md)）。この手引きの書き方も文（2章の10）。
+- 重みの書き方（`(kneeling:1.3)` など）は、Krea 2 に効くか確かめていない。案の文には書いていない。
+- 負のプロンプトは効かない（3章。cfg 1.0）。⑮の負のプロンプトは使えないので、欲しい形を肯定で書いた。
+- 参考文の部品の終わりの `looking at viewer`・`smile` などは、目線と表情の部品として分けた（11.2 の「目線」と6.3）。
+- これまでの生成で困った語は、案の文に入れていない：`close-up`（㉘㉙。同じ人がもう1人出た。6.2）、`smile`（立ち絵の顔に戻りやすい。6.3）、`blush`・目を閉じる・片目の形（出にくかった。6.3）。
+- カメラの位置は、人で書かず、カメラの高さ・角度・距離で書く（7章。「座った人の目の高さ」と書くと、その人の膝や背中が写った）。㉗はこの書き方にした。
+- 参考文の `cowboy shot`（太ももから上）と㉚胸から上は、6.2 の画角（全身・腰から上・膝から上）にない。
+
+### 11.2 部品の表
+
+文の `her` は、ほかの人物の部品にするときは `his` などに替える。`<呼び名>` には4章の呼び名を入れる。
+
+**立つ（4 決め手。画角は3）**
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 01 コントラポスト | `contrapposto,standing,full body,weight on one leg,looking at viewer,light smile` | `stands with her weight on one leg, the other knee bent and relaxed, her hips tilted to one side` | 全身 |
+| 02 見返り | `looking back,from behind,cowboy shot,looking at viewer,smile` | `stands with her back to the camera and looks back over her shoulder` | |
+| 03 伸び | `stretching,arms up,closed eyes,full body,standing,smile` | `stretches both arms high above her head with her fingers laced, rising onto her toes` | 全身。目を閉じる形は入れていない |
+| 04 腰に手 | `hands on own hips,standing,cowboy shot,confident,smile` | `stands with both hands on her hips, her chest pushed out` | 出た（J-093） |
+| 05 後ろ手 | `arms behind back,standing,cowboy shot,looking at viewer,smile` | `stands with her hands clasped behind her back, leaning slightly forward` | |
+| 06 前かがみ | `leaning forward,hands on own knees,cowboy shot,looking at viewer,smile` | `leans forward with both hands on her knees` | 膝が写る画角 |
+| 07 腕組み | `crossed arms,standing,cowboy shot,pout,looking at viewer` | `stands with her arms folded across her chest` | 出た（A-016・A-077）。むくれ顔は6.3 |
+| 08 歩く | `walking,full body,looking at viewer,smile` | `walks toward the camera mid-stride, one foot lifted off the ground` | 全身 |
+| 09 片足立ち | `standing on one leg,full body,leg up,arms spread out,smile` | `balances on one leg with the other knee raised and both arms spread out to the sides` | 全身 |
+
+**座る・寝る（4 決め手。画角は3）**
+
+座る絵はバッグの書き方が変わる（5.2「座る絵」）。
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 10 体育座り | `hugging own legs,sitting,full body,on floor,looking at viewer` | `sits on the ground hugging her knees to her chest` | 出た（D-088）・出なかった（A-129） |
+| 11 正座 | `seiza,sitting,full body,on floor,hands on own lap,looking at viewer` | `kneels in seiza, sitting back on her heels with her hands resting on her thighs` | |
+| 12 女の子座り | `wariza,sitting,on floor,full body,looking at viewer,smile` | `sits on the floor with her legs folded out to either side of her hips` | |
+| 13 足を組んで座る | `sitting,on chair,crossed legs,full body,looking at viewer` | `sits on a chair with one leg crossed over the other` | |
+| 14 しゃがむ | `squatting,full body,hands on own knees,looking at viewer,smile` | `crouches low with her hands on her knees` | 出た（D-107・J-044） |
+| 15 ひざ立ち | `(kneeling:1.3),(standing on knees:1.2),upright,full body,on floor,looking at viewer`（ネガティブに `seiza,sitting on heels,wariza`） | `kneels upright on both knees, her back and thighs held straight` | 参考文は負のプロンプトで正座・女の子座りを抑えた。案は太ももが立つ形を肯定で書いた |
+| 16 うつ伏せ | `lying on stomach,on bed,head rest,feet up,full body,looking at viewer,smile`（背景：`bedroom,white bed sheet`） | `lies on her stomach on a bed, propped up on her elbows with her chin in her hands, her feet raised and crossed in the air` | |
+| 17 仰向け | `lying on back,on bed,from above,hair spread out,upper body,looking at viewer,smile`（背景：`white bed sheet`） | `lies on her back with her hair spread out around her head`（3に `seen from directly above`） | |
+| 18 横向きに寝る | `lying on side,on bed,full body,looking at viewer,smile`（背景：`bedroom,white bed sheet`） | `lies on her side on a bed, her head resting on her bent arm` | 眠る形は出にくかった（6.3） |
+
+**アングル（3 人数と画角）**
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 19 ローアングル | `from below,cowboy shot,looking down at viewer,smile` | `seen from a low camera angle about fifty centimetres above the ground, looking up at her` | 見下ろす目線は11.2の「目線」 |
+| 20 ハイアングル | `from above,looking up at viewer,full body,standing,smile` | `seen from a high camera angle, looking down at her from about two metres above` | |
+| 21 ダッチアングル | `(dutch angle:1.6),tilted frame,cowboy shot,looking at viewer,smile` | `The camera is tilted about fifteen degrees, so the horizon runs diagonally across the frame.` | 7章の傾きの書き方と同じ形 |
+| 22 真横 | `from side,profile,cowboy shot,standing` | `seen exactly from the side, her face in profile` | |
+| 23 後ろ姿 | `from behind,facing away,cowboy shot,standing` | `seen from directly behind, her back to the camera` | 出た（J-113）・出なかった（D-033） |
+| 24 一人称視点 | `pov,reaching towards viewer,outstretched hand,upper body,smile,looking at viewer` | `First-person view: she reaches one hand out toward the camera` | 7章の `First-person view` |
+| 25 真正面 | `straight-on,looking at viewer,upper body,symmetry,light smile` | `seen straight on from the front at eye level, the frame symmetrical` | |
+| 26 斜め45度 | `three-quarter view,upper body,looking at viewer,smile` | `seen from a three-quarter angle, her body turned about forty-five degrees away from the camera` | |
+| 27 テーブル越し△ | `pov across table,sitting,table,cup,looking at viewer,smile`（背景：`cafe,indoors`） | `seen across a small table from a camera at table height about one metre away` | 人で書かずカメラの高さと距離で（7章）。店は6 場所に |
+
+**距離・構図（3 人数と画角）**
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 28 顔のアップ | `(close-up:1.4),(face focus:1.2),portrait,looking at viewer,smile`（先頭の `black socks,brown loafers` を外す） | 腰から上で作って、後で切り抜く（6.2） | `close-up` は使わない（6.2） |
+| 29 目のアップ | `(extreme close-up:1.4),(eye focus:1.3),face,looking at viewer`（出た画像の目の周りを切り出し） | 同じ（6.2） | 同じ |
+| 30 胸から上 | `(upper body:1.4),portrait,looking at viewer,smile` | `seen from the chest up` | 腰から上より近い。近い画角ほど同じ人がもう1人出やすかった（6.2） |
+| 31 太ももから上 | `cowboy shot,standing,looking at viewer,smile` | `seen from the mid-thigh up` | 6.2 にない画角 |
+| 32 全身 | `full body,standing,looking at viewer,smile` | `full figure, head to toe` | 6.2 と同じ |
+| 33 引き | `wide shot,very wide shot,full body,standing,park,trees,looking at viewer`（背景：`outdoors,park`） | `a wide shot, her full figure small in the frame with <場所> all around her` | |
+| 34 手前を大きく | `foreshortening,pointing at viewer,upper body,smile,looking at viewer` | `she points straight at the camera, her hand and forearm looming large in the foreground` | |
+| 35 前ボケ | `(blurry foreground:1.4),(depth of field:1.2),(flowers in foreground:1.3),upper body,looking at viewer,smile`（先頭の `black socks,brown loafers` を外す）（背景：`outdoors,garden`） | `seen past out-of-focus flowers in the foreground, with a shallow depth of field` | 手前のぼけは物で書く。手前に大きくぼけた人が出た（6.2。D-053・D-096） |
+| 36 魚眼 | `(fisheye:1.4),distorted,full body,from above,looking at viewer,smile` | `seen through a fisheye lens from above, the edges of the frame curving outward` | |
+
+**光（7 光）**
+
+画風の文（5.1）の「日が当たる・当たらない」を、光の部品と合わせる。
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 37 リムライト△ | `(rim lighting:1.4),(backlighting:1.2),glowing edges,dark background,upper body,looking at viewer`（背景：`dark background`） | `Strong light from behind outlines her hair and shoulders with a thin bright rim against a dark background.` | |
+| 38 逆光 | `backlighting,sunlight,upper body,looking at viewer,smile`（背景：`outdoors`） | `The sun is behind her, glowing through the edges of her hair, and her face falls into soft shade.` | |
+| 39 夕日 | `sunset,orange sky,upper body,looking at viewer,smile`（背景：`outdoors`） | `The low orange sun of late afternoon lights her from the side, and the sky behind glows orange.` | |
+| 40 窓の光 | `sunlight through window,window,upper body,looking at viewer,smile`（背景：`indoors,room`） | `Daylight from a window on the left falls across her face and shoulders.` | 格子窓の光の模様が出た（A-034） |
+| 41 明暗くっきり | `chiaroscuro,dramatic lighting,upper body,looking at viewer`（背景：`dark background`） | `A single hard light from one side leaves half the scene in deep shadow, a strong chiaroscuro.` | |
+| 42 やわらかい光 | `soft lighting,upper body,looking at viewer,smile` | `Soft, diffused light with gentle shadows.` | |
+| 43 木もれ日 | `dappled sunlight,upper body,looking at viewer,smile`（背景：`outdoors,forest`） | `Dappled sunlight falls through the leaves overhead, scattering small patches of light over her.` | |
+| 44 ネオン | `neon lights,night,upper body,looking at viewer`（背景：`city,night`） | `At night, coloured neon tubes cast their light on her face.` | 看板は字が出やすい（6.4）ので、光る管と書いた |
+| 45 スポットライト | `spotlight,stage,upper body,looking at viewer`（背景：`dark background,stage`） | `A single spotlight from above lights her on a dark stage.` | |
+
+**手と目線（4 決め手）**
+
+| 部品 | 参考文 | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 46 頬杖 | `head rest,elbow on table,sitting,table,upper body,looking at viewer,smile` | `rests her chin in one hand, her elbow on the table` | 出た（J-114） |
+| 47 しーっ | `index finger raised,finger to mouth,shushing,upper body,looking at viewer,wink` | `raises her index finger to her lips` | 片目の形（wink）は入れていない（6.3） |
+| 48 ピース | `v,peace sign,upper body,looking at viewer,smile` | `holds up a peace sign with one hand` | |
+| 49 手を振る | `waving,upper body,looking at viewer,smile,open mouth` | `waves one hand high above her shoulder` | 出た（A-056・A-064） |
+| 50 髪を触る | `hand in own hair,adjusting hair,upper body,looking at viewer` | `tucks a strand of hair behind her ear with one hand` | |
+| 51 口元を隠す | `covering mouth,hand over own mouth,blush,upper body,looking at viewer` | `covers her mouth with one hand` | 出た（A-099・D-085・J-071）・出なかった（D-068）。赤面は入れていない（6.3） |
+| 52 目をそらす | `looking away,blush,upper body` | `turns her eyes away to the side` | 照れは6.3の替え方 |
+| 53 見上げる | `(looking up:1.4),(eyes looking up:1.2),upper body,from above,smile` | `looks up with her chin raised`（3に `seen from above`） | 出た（A-052） |
+| 54 首をかしげる | `head tilt,upper body,looking at viewer,light smile` | `tilts her head to one side` | |
+
+**目線（4 決め手。参考文の部品の終わりから分けたもの）**
+
+| 部品 | 参考文の語 | Krea 2 の文（案） |
+| --- | --- | --- |
+| カメラを見る | `looking at viewer` | `looks straight into the camera` |
+| カメラを見下ろす | `looking down at viewer`（19） | `looks down into the camera` |
+| カメラを見上げる | `looking up at viewer`（20） | `looks up into the camera` |
+| よそを見る | `looking away`（52） | `looks away to the side` |
+| 相手を見る | — | `looks at the <呼び名>` |
+
+**2人以上（4 決め手。参考文にはない。[Danbooru の姿勢の一覧](https://danbooru.donmai.us/wiki_pages/tag_group:posture)の「2人以上の姿勢」と[仕草の一覧](https://danbooru.donmai.us/wiki_pages/tag_group:gestures)から）**
+
+3人以上の画角は6.2。
+
+| 部品 | タグ | Krea 2 の文（案） | 注意・インド編 |
+| --- | --- | --- | --- |
+| 向かい合う | `face-to-face` | `stand face to face, looking at each other` | 出た（D-107 しゃがんで向き合う、J-050 鼻先を突き合わせる） |
+| 目が合う | `eye contact` | `look into each other's eyes` | |
+| 肩を並べる | `shoulder-to-shoulder` | `stand shoulder to shoulder, side by side` | クオッカと並ぶときは5.3 |
+| 背中合わせ | `back-to-back` | `stand back to back` | |
+| 手をつなぐ | `holding hands` | `hold hands` | 出た（D-053・J-129） |
+| 額を寄せる | `forehead-to-forehead` | `lean in until their foreheads almost touch` | かがんで額が近い距離が出た（A-096） |
+| 腕を組んで歩く | `locked arms` | `walk arm in arm` | |
+| 相手を指さす | `pointing at another` | `points at the <呼び名>` | 指さす形は出た（D-024・J-084・J-106） |
+| 手招き | `beckoning` | `beckons the <呼び名> with one hand` | 出た（D-083） |
+| 帽子に手 | `hat tip` | `touches the brim of her cap` | 照れの替え方として出た（D-063・J-085。6.3） |
+
+### 11.3 組み合わせ方の助言（調べた資料から）
+
+- 光は、光の元・向き・やわらかさを書く（FLUX の公式の手引き "Describe the light source, its direction, and whether it is soft or harsh"）。この手引きの7の光の1文と同じ。
+- 画角の語は1つにし、詰め込まない（FLUX の公式のカメラの語の手引き "Start with one framing term, one movement term, and one clear subject action"・"Too many camera instructions in a single sentence usually make the shot less readable"）。6.2 の「画角を1つだけ」と同じ。
+- AI は正面の顔の絵で多く学んでいるので、アングルを書いても正面の寄りになりやすい、と書く記事がある（[ai-rise](https://ai-rise.net/column/image-generation-camera-angle-prompt/)）。
+- FLUX の手引きの「30〜80語がよい」は Krea 2 に当てはめない（0章）。
+
+### 11.4 例：C-471「おかえり、わたしたちのお茶」
+
+エジプト編の [03_selected_scenes.txt](../journeys/egypt/authoring/album-photos/03_selected_scenes.txt) の C-471（カイロタワーの回る食堂。夜のデート）に、ユーザーの例の㉗＋㊻＋㊵を当てた案。夜なので、㊵の窓の光を街の灯りに替えた。これも試していない。
+
+| 部品 | 入る所 | 文の案 |
+| --- | --- | --- |
+| ㉗テーブル越し | 3 人数と画角 | `Two figures from the waist up, seen across a small round table from a camera at table height about one metre away.` |
+| ㊻頬杖 | 4 決め手 | `On the left, the young woman rests her chin in her right hand, her elbow on the table, …` |
+| ㊵窓の光 → 夜の窓 | 7 光 | `The glow of the city lights through the tall window beside the table falls softly across her cheek.` |
+
+### 11.5 調べた資料（2026-12-11）
+
+Krea 2 向けに部品を文で書き、試した結果まで付けた一覧は見つからなかった。
+
+| 資料 | 中身 |
+| --- | --- |
+| [krea-ai/krea-2 の prompting.md](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md)（Krea の公式） | 語の一覧はなく、例文が約25本。文で書くことを勧め、長く詳しいほどよいと書く。例文の言い方：`high-angle perspective`・`tightly framed medium shot`・`shallow depth of field`・`soft directional studio lighting`・`bright high-key lighting`・`looking over her bare shoulder to the right`・`one hand outstretched mid-dance towards the camera` |
+| [fal.ai の Krea 2 の手引き](https://fal.ai/learn/tools/krea-2-prompting-guide)（fal の記事） | 例文。`low-angle`・`wide angle`・`contrapposto pose`・`dramatic rim lighting`・`closed eyes and head tilted back` |
+| [FLUX の語の一覧](https://docs.bfl.ai/guides/prompting_unified_reference)（Black Forest Labs の公式） | 光の語と効き目（golden hour・blue hour・overcast・Rembrandt・split・chiaroscuro・backlit / rim・practical lighting・diffused・harsh direct）、構図の語（三分割・手前と奥の重ね・low angle・high angle・Dutch angle・左右対称・余白）、レンズの長さの効き目 |
+| [FLUX のカメラの語](https://docs.bfl.ai/guides/prompting_video_camera_terms)（同） | 動画向けのカメラの語の分け方（画角・アングル・構図・焦点・光・POV など）と、11.3 の助言 |
+| [Danbooru の構図の一覧](https://danbooru.donmai.us/wiki_pages/tag_group:image_composition)・[姿勢の一覧](https://danbooru.donmai.us/wiki_pages/tag_group:posture)・[仕草の一覧](https://danbooru.donmai.us/wiki_pages/tag_group:gestures) | 参考文の語の元。アングル・画角・遠近、座る・ひざまずく・頬杖、2人以上の姿勢、片手・両手の仕草。タグの形 |
+| [Learn Prompting の画角の名前](https://learnprompting.org/docs/image_prompting/shot_type) | two-shot・over-the-shoulder・POV・reaction・insert など、名前だけ |
+| GitHub の部品集 | [avaray/stable-diffusion-simple-wildcards](https://github.com/avaray/stable-diffusion-simple-wildcards)（`lighting.txt` など。写真向け。使用条件の記載なし）、[chriscsc/sd-wildcards](https://github.com/chriscsc/sd-wildcards)（ChatGPT で作った部品集）、[dream-textures の prompt_engineering.py](https://github.com/carson-katri/dream-textures/blob/main/prompt_engineering.py)（画角・位置・カメラ・光を別の部品にして組み立てる。中身は読んでいない）。どれもタグの形 |
+| [atlabs の42の構図](https://www.atlabs.ai/ja/blog/42-映画的-ai-構図-プロンプト-ガイド) | 画角と光の例。ポーズの部品はない |
+| [Civitai の Krea 2 の記事](https://civitai.com/articles/33736) | 読めなかった（403） |
