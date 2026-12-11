@@ -32,6 +32,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run content:watch` | 生成を1回行い、その後は `content/`・`journeys/<旅行編ID>/content/`・`public/` のファイル（Ink・JSON・画像）を保存するたびに生成し直す（`-- --with-sample` で見本の編も含めて監視）。失敗しても監視を続け、生成物は前回のまま。Ctrl+C で終了 |
 | `npm run dev:watch` | `content:watch` と開発サーバーを一緒に起動し、保存した Ink・JSON・画像を開いている画面へ反映する。開発サーバーは最初に生成に成功してから起動する（`npm run dev` と同じ）。Ctrl+C で両方を終了（`-- --with-sample` で見本の編も） |
 | `npm run typecheck` | 型検査（`tsc --noEmit`）。生成物を読むので、空のチェックアウトでは先に `npm run content:check` |
+| `npm run lint` | `src/` の React のフックの決まりの検査（eslint。`eslint.config.js`）。フックの呼び方の誤り（`rules-of-hooks`）は失敗、依存の書き漏れ（`exhaustive-deps`）は警告で、警告では止まらない。PRのCIでも動く（約15秒） |
 | `npm run test:quick` | コンテンツを生成してから速い組の単体テスト（日常の確認。全件は `npm test`・`verify`。[テストの組](10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)） |
 | `npm test` | コンテンツを生成してから全単体テスト |
 | `npm run test:with-sample -- [vitest の引数]` | 見本の編を含めて生成し、引数を `vitest run` に渡して単体テストを流し、最後に見本なしで生成し直す（テストが失敗しても、Ctrl+C で止めても戻す。終了コードは vitest のもの）。見本の編を前提とするテストを絞って流すときに使う（例：`npm run test:with-sample -- tests/sample_trip/`）。`npm test`・`test:quick` は、前の生成で入れた見本を残したまま終わる（毎回見本なしに戻すと1回約18秒長くなるため、このままにする。2026-11-16 のユーザー判断） |
@@ -98,7 +99,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 ## 公開（GitHub Pages）
 
 - 公開先：https://nagaihimitsu.github.io/dreamscape/
-- `.github/workflows/pages.yml` が、`main` へのpushで本番ビルド（コンテンツの検証・型検査・`dist/` の検査を含む）を行い、成功した `dist/` をGitHub Pagesへ公開します。PRでは `ci.yml` の本番ビルドだけが動きます。単体テスト・E2E・探索は手動（Actionsから実行）だけです（[CI](10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
+- `.github/workflows/pages.yml` が、`main` へのpushで本番ビルド（コンテンツの検証・型検査・`dist/` の検査を含む）を行い、成功した `dist/` をGitHub Pagesへ公開します。PRでは `ci.yml` の本番ビルドとフックの検査（`npm run lint`）だけが動きます。単体テスト・E2E・探索は手動（Actionsから実行）だけです（[CI](10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
 - 初めてのときだけ、リポジトリの **Settings → Pages → Build and deployment → Source: GitHub Actions** を選びます。設定の後は、Actionsの「Deploy to GitHub Pages」から手で実行することもできます。公開の設定とデプロイには、GitHub側の権限が要ります。
 - 公開のたびに、ビルドに公開の番号が入ります（`DREAMSCAPE_RELEASE`。`pages.yml` がワークフローの実行番号を渡します。手元のビルドは0）。「オフラインで遊ぶ」で旅行編を端末に入れた人は、番号の小さい版を受け取りません。前の版に戻すときは、古い実行のやり直し（Re-run）ではなく、取り消しのコミットを `main` に入れるか、手動実行で新しく公開してください。`pages.yml` は名前を変えず、作り直さないでください：実行番号はワークフローのファイルごとに数えるので1に戻り、旅行編を入れた端末は、番号が前の値を超えるまで何も言わずに前の版のままになります（名前を変えず作り直さなければ、番号に手を入れることはありません。どうしても名前を変えるか作り直すときだけ、前のファイルの最後の実行番号を、ビルドの前の手順で足します。GitHub Actions の式では足し算ができないので、シェルで計算します。最後の番号が412なら `- run: echo "DREAMSCAPE_RELEASE=$(( ${{ github.run_number }} + 412 ))" >> "$GITHUB_ENV"` とし、ビルドの手順の `env` から `DREAMSCAPE_RELEASE` を外します）（[技術設計の「オフラインで遊ぶ」](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)）。
 - 旅行編の「公開中」（`manifest.json` の `status: "available"`）は、このソースでのビルドの登録状態です。サイトに出すには、別にGitHub Pagesへのデプロイが要ります。

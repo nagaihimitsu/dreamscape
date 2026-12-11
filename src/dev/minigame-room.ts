@@ -61,11 +61,11 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
  */
 export function miniGameUseUrl(use: MiniGameUse): { url: string } | { reason: string } {
   const launch = miniGameUseLaunch(use);
-  return typeof launch === "string" ? { reason: launch } : { url: debugQueryString(settingsQuery("real", useBranch(use, launch))) };
+  return typeof launch === "string" ? { reason: launch } : { url: debugQueryString(settingsQuery("real", branchReaching(use, launch))) };
 }
 
 const branches = new Map<string, DebugSettings>();
-function useBranch(use: MiniGameUse, launch: DebugSettings): DebugSettings {
+function branchReaching(use: MiniGameUse, launch: DebugSettings): DebugSettings {
   const key = miniGameUseKey(use);
   const known = branches.get(key);
   if (known) return known;

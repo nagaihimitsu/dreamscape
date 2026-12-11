@@ -89,7 +89,6 @@ export function SnsView({ game, newIds, openPostId, numbers, reduceMotion, onLik
       const opener = openers.current.pop();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pages.length]);
   // Opened on a post (the night's card): its card at the top of the view.
   useLayoutEffect(() => {

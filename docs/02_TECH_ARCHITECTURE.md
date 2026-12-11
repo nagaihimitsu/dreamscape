@@ -61,7 +61,7 @@ tests/e2e/                    # E2E（Playwright）。段ごとのタグ（gate�
 tests/explore/                # 全旅行編を種付きで歩くゲーム関数の層の探索（単体テストの content の組。npm test に含まれる。docs/10「探索テスト」）
 tests/fixtures/               # 単体テスト用の保存データと状態（ゲームには含めない）
 tests/sample_trip/            # 見本の編の単体テスト
-.github/workflows/            # CI（ci.yml。PRは本番ビルドだけ）、手動のE2E（e2e.yml・e2e-webkit.yml）と GitHub Pages への公開（pages.yml）
+.github/workflows/            # CI（ci.yml。PRは本番ビルドとフックの検査だけ）、手動のE2E（e2e.yml・e2e-webkit.yml）と GitHub Pages への公開（pages.yml）
 ```
 
 コマンドの一覧は[開発の手引き](12_DEVELOPMENT.md#コマンド)にある。
