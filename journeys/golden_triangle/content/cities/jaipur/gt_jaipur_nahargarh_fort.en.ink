@@ -32,7 +32,6 @@ They say a spirit named Nahar Singh Bhomia lived here and got in the way of the 
 # speaker: narrator
 When a shrine was built for him inside the fort, the spirit grew calm, and the fort came to be called by his name.
 # speaker: heroine
-# voice: gt_jaipur_date_nahargarh_fort_001
 So the work went on once they greeted the ghost properly. It's a scary story, but kind of polite.
 # speaker: narrator
 # term: gt_term_madhavendra_bhawan
@@ -41,7 +40,6 @@ Deep in the fort stood a two-story palace. Madhavendra Bhawan.
 The rooms of the king and queens were divided into nine sections around a courtyard.
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: gt_jaipur_date_nahargarh_fort_002
 # photo: gt_album_j074 # photo_caption: The Same Room, Again and Again
 The same room, again and again... I think I'd lose track of where I am right away.
 # speaker: narrator
@@ -53,7 +51,6 @@ It is said that the king used them to go to any queen's room without the other q
 She looked down the corridor, then back at you. Her eyes shone a little mischievously.
 # speaker: heroine
 # emotion: teasing
-# voice: gt_jaipur_date_nahargarh_fort_003
 # photo: gt_album_j075 # photo_caption: “Let's play hide-and-seek.”
 Hey, let's play hide-and-seek. I'll hide. Count to a hundred, then come find me. Count properly!
 # speaker: narrator
@@ -77,7 +74,6 @@ You could not even tell which queen's room you were standing in front of.
         The third time you called, she finally came out from behind a door.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_jaipur_date_nahargarh_fort_004
         I felt like if I came out when you called, I'd lose. The game would be over, right?
     - else:
         # speaker: narrator
@@ -87,7 +83,6 @@ You could not even tell which queen's room you were standing in front of.
         The third time you called, a door close by opened and she ran to you, laughing.
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # voice: gt_jaipur_date_nahargarh_fort_005
         Hehe, when someone calls me, I want to come out. That's a sneaky way to search. But a happy way.
     }
 * [Hide-and-seek: you found her by opening the doors one by one # option: door_by_door]
@@ -101,7 +96,6 @@ You could not even tell which queen's room you were standing in front of.
         At some door, you found her leaning on the wall, looking tired of waiting.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_jaipur_date_nahargarh_fort_021
         Slow... I've been waiting the whole time. I almost came out halfway.
     - else:
         # speaker: narrator
@@ -112,11 +106,9 @@ You could not even tell which queen's room you were standing in front of.
         At some door, she turned around from looking at a painting on the wall.
         # speaker: heroine
         # reaction: heroine,surprised,blush
-        # voice: gt_jaipur_date_nahargarh_fort_007
         Oh... you found me. Did you open every single door?
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_nahargarh_fort_022
         You really looked for me. Even though it took so long.
     }
 * [Hide-and-seek: you found her at the first door you opened # option: door_quick]
@@ -128,11 +120,9 @@ You could not even tell which queen's room you were standing in front of.
         When you opened the door, she was already there. Just as she was about to crouch by the wall, your eyes met.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_jaipur_date_nahargarh_fort_023
         ...Too fast. Did you really count to a hundred?
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_nahargarh_fort_031
         I only took a little peek. In hide-and-seek, I'd like you to search a bit more.
     - else:
         # speaker: narrator
@@ -141,15 +131,12 @@ You could not even tell which queen's room you were standing in front of.
         When you opened the door, she was already there. She was standing in front of a painting on the wall, holding her breath.
         # speaker: heroine
         # reaction: heroine,surprised_big,interrobang
-        # voice: gt_jaipur_date_nahargarh_fort_025
         What, already?
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_jaipur_date_nahargarh_fort_032
         Not fair. We just started, and the game is already over. ...Did you see me peek?
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_nahargarh_fort_027
         Next it's my turn to search. I'll find you right away, so get ready.
     }
 * [Hide-and-seek: you waited in the middle of the corridor # option: just_wait]
@@ -162,7 +149,6 @@ You could not even tell which queen's room you were standing in front of.
         You waited without moving. A long time passed. At last, she quietly peeked out from a corner of the corridor.
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_nahargarh_fort_009
         ...You're not going to look for me? I've been waiting all this time. ...I was a little lonely.
     - else:
         # speaker: narrator
@@ -171,11 +157,9 @@ You could not even tell which queen's room you were standing in front of.
         You waited without moving. A long time passed. At last, she quietly peeked out from a corner of the corridor. She looked a little upset.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_jaipur_date_nahargarh_fort_033
         You're not going to look for me? In hide-and-seek, the fun isn't in hiding. It's in being found.
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_jaipur_date_nahargarh_fort_034
         Please remember that.
     }
 -
@@ -183,23 +167,19 @@ You could not even tell which queen's room you were standing in front of.
 # stand: near
 You walked side by side down the corridor. Behind every door you passed, there was the same room. They say a queen lived in each one.
 # speaker: heroine
-# voice: gt_jaipur_date_nahargarh_fort_030
 They say the king could go to anyone's room without the others knowing. Convenient, but a lonely building.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_nahargarh_fort_012
 Was the one who was visited just listening to the sounds in the corridor and waiting, thinking, “Is it my door tonight?”
 * [“If it were me, I wouldn't use the corridor.” # option: no_corridor]
     # profile: bold
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_nahargarh_fort_013
         ...Do you really mean that? It's easy to say cool things.
     - else:
         # speaker: heroine
         # reaction: heroine,surprised,blush
-        # voice: gt_jaipur_date_nahargarh_fort_014
         ...I see. Yes. I'd like that better too.
     }
 * [“Maybe the one waiting enjoyed it, too.” # option: waiting_fun]
@@ -207,11 +187,9 @@ Was the one who was visited just listening to the sounds in the corridor and wai
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_nahargarh_fort_015
         ...I can't think so. Just waiting is pretty painful.
     - else:
         # speaker: heroine
-        # voice: gt_jaipur_date_nahargarh_fort_016
         Do you think so? ...I hope so. Me, I'd probably hate just waiting.
     }
 * [“What would you want me to do?” # option: ask_what_she_wants]
@@ -219,31 +197,25 @@ Was the one who was visited just listening to the sounds in the corridor and wai
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,surprised,sweat
-        # voice: gt_jaipur_date_nahargarh_fort_017
         ...You ask so seriously, all of a sudden. Let me think a little.
     - else:
         # speaker: heroine
-        # voice: gt_jaipur_date_nahargarh_fort_018
         Me?
     }
 -
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_nahargarh_fort_035
 # photo: gt_album_j080 # photo_caption: I Want You to Come Through the Front
 I'd want you to come from the front, even if people see. Not through the corridor, but through the courtyard.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_nahargarh_fort_036
 ...And I want to go to you, too. Not just wait.
 # speaker: narrator
 When you came out on the palace roof, you could see the whole town. Pink roofs, white temple towers, the light of the far-off lake.
 # speaker: heroine
 # emotion: smile
 # photo: gt_album_j081 # photo_caption: The Whole Town From the Roof
-# voice: gt_jaipur_date_nahargarh_fort_037
 Oh, look. Around there is probably our hotel.
 # speaker: heroine
-# voice: gt_jaipur_date_nahargarh_fort_038
 From this height, the streets where I kept getting lost really are a grid.
 -> END

@@ -18,13 +18,11 @@ clues:
 Amber Fort clung to the slope of a hill. Its honey-colored walls ran on along the ridge, as far as you could see.
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-# voice: gt_jaipur_amber_fort_guide_001
 # photo: gt_album_j006 # photo_caption: Walls Along the Ridge
 The walls keep going up the mountain behind the fort. ...Like the Great Wall of China.
 # speaker: narrator
 At the top of the slope, you came out into a big courtyard. Beyond it, you could see a gate decorated with bright paintings. It was the gate to the king's private palace.
 # speaker: heroine
-# voice: gt_jaipur_amber_fort_guide_002
 # photo: gt_album_j007 # photo_caption: A Gate Too Pretty to Walk Through
 A gate is something you walk through. But when it's decorated this much, it feels like a waste to walk through.
 # speaker: narrator
@@ -35,20 +33,17 @@ A young man had pinned paper to a board and was painting with a very fine brush.
 On a piece of paper the size of a palm, the whole fort was there.
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-# voice: gt_jaipur_amber_fort_guide_003
 # photo: gt_album_j008 # photo_caption: A Brush Thin as an Eyelash # photo_with: gt_saleem
 Wow... even the patterns on the gate are painted. This brush is as thin as an eyelash.
 # speaker: narrator
 The painter did not look up. He only said “hand-painted” and the price. {heroine_name} started to open her wallet, then stopped.
 # speaker: heroine
 # emotion: neutral
-# voice: gt_jaipur_amber_fort_guide_004
 ...It's not a souvenir. It's not for someone else. I want it for myself.
 # speaker: narrator
 She said it as if telling herself, then paid. The painter wrapped the painting in thin paper and nodded once.
 # speaker: heroine
 # reaction: heroine,smile,music
-# voice: gt_jaipur_amber_fort_guide_005
 # photo: gt_album_j009 # photo_caption: A First Purchase for Myself # photo_with: gt_saleem
 This might be the first time on this trip I've bought something for myself. ...My heart was beating a little.
 # speaker: narrator
@@ -76,31 +71,25 @@ In front of the souvenir shop by the gate, {heroine_name} put her hand on the pa
 That same painting was lined up in the shop, thirty copies. The same picture. The same colors. A third of the price. Printed on glossy paper.
 # speaker: heroine
 # reaction: heroine,surprised,gloom
-# voice: gt_jaipur_main_amber_fort_001
 ...The same picture. He said it was hand-painted.
 # speaker: narrator
 Her feet had already taken her back to the stall in the courtyard. The painter kept moving his brush without looking up.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_main_amber_fort_002
 Excuse me. You said that painting was hand-painted, right? The shop over there had many of the same one.
 # speaker: narrator
 The shopkeepers at the other stalls glanced over. The painter's brush stopped.
 # speaker: enemy
 # introduce: gt_saleem
-# voice: gt_jaipur_main_amber_fort_battle_saleem_001
 ...I'm Saleem. I've been painting in this courtyard for eight years.
 # speaker: narrator
 He slowly raised his face. He did not shout. That made his voice colder.
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_002
 Which one do you think copied which?
 # speaker: heroine
 # reaction: heroine,worried,sweat
-# voice: gt_jaipur_main_amber_fort_003
 That's... well...
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_003
 You don't need to answer. It's written on your face. ...Bring one from over there. Put them side by side. Some things only a person who has seen the real place can paint.
 # speaker: narrator
 {heroine_name} went and bought a printed one, then put the two side by side. The first thing that caught the eye was the bright gate to the king's palace. The figure painted above it was different in the two pictures.
@@ -120,13 +109,11 @@ wrong: What is painted above the gate is Ganesha. Ganesh Pol means the gate of G
 # background: gt_bg_jaipur_amber_fort
 { quiz_correct:
     # speaker: heroine
-    # voice: gt_jaipur_main_amber_fort_004
     # term: gt_term_ganesha
     # photo: gt_album_j011 # photo_caption: Side by Side # photo_with: gt_saleem
     Saleem's painting has Ganesha. ...Like the name of the gate. The one over there has a peacock.
 - else:
     # speaker: enemy
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_004
     # term: gt_term_ganesha
     # photo: gt_album_j011 # photo_caption: Side by Side # photo_with: gt_saleem
     It's Ganesha. Ganesh Pol, the Gate of Ganesha. You can tell by reading the name. The other one has a peacock.
@@ -135,25 +122,20 @@ wrong: What is painted above the gate is Ganesha. Ganesh Pol means the gate of G
 # term: gt_term_ganesh_pol
 The owner of the souvenir shop heard the noise and came over. He was a man with a big belly and a gold chain around his neck.
 # speaker: gt_jaipur_amber_shopkeeper
-# voice: gt_jaipur_main_amber_fort_battle_jaipur_amber_shopkeeper_001
 What are you accusing us of? Ours is the original. Our artist painted it, and we printed it.
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_005
 What is the artist's name?
 # speaker: narrator
 The shopkeeper did not answer and changed the subject. Saleem was no longer looking at him. He pointed to the next place with the end of his brush.
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_006
 The Mirror Hall. Look at the ceiling.
 # speaker: narrator
 In both pictures, the Mirror Hall deep in the fort was painted in the corner, all the way up to the ceiling.
 # speaker: narrator
 On the printed one, the ceiling had gold stars. On Saleem's painting, the ceiling was filled with a mass of tiny dots.
 # speaker: heroine
-# voice: gt_jaipur_main_amber_fort_005
 ...Saleem, how many days did this take you to paint?
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_007
 # photo: gt_album_j012 # photo_caption: Four Days in the Mirror Hall # photo_with: gt_saleem
 I sat in the Mirror Hall for four days. The guards learned my face.
 
@@ -173,12 +155,10 @@ wrong: What covers the walls and ceiling is thousands of tiny mirrors. It is not
 { quiz_correct:
     # speaker: heroine
     # em: mirrors
-    # voice: gt_jaipur_main_amber_fort_006
     Thousands of tiny mirrors. That's why you painted dots. ...They're not stars. They're mirrors.
 - else:
     # speaker: enemy
     # em: mirrors
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_008
     Mirrors. Thousands of small mirrors. They look like stars because the photo was blurry. That's proof he never saw the real place.
 }
 # speaker: narrator
@@ -188,15 +168,12 @@ wrong: What covers the walls and ceiling is thousands of tiny mirrors. It is not
 It was you who had doubted him.
 # speaker: heroine
 # emotion: worried
-# voice: gt_jaipur_main_amber_fort_007
 I...
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_009
 Not yet. Last, read the sign over there.
 # speaker: narrator
 Under the printed picture, an English caption was printed. It said the fort was built by the king who founded Jaipur.
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_010
 I don't write captions on my paintings. If I write, I write what is true.
 
 ::: quiz gt_jaipur_amber_who_built
@@ -214,16 +191,13 @@ wrong: The fort was built by Man Singh I in 1592, long before the city of Jaipur
 # background: gt_bg_jaipur_amber_fort
 { quiz_correct:
     # speaker: heroine
-    # voice: gt_jaipur_main_amber_fort_008
     # term: gt_term_man_singh
     The one who built the fort was Man Singh I. That was long before Jaipur existed. The caption over there mixes up two kings.
 - else:
     # speaker: enemy
     # term: gt_term_man_singh
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_017
     Man Singh I had the fort built. That is more than a hundred years before Jaipur.
     # speaker: enemy
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_018
     They got the king wrong. ...Whoever painted it has never even been here.
 }
 # speaker: narrator
@@ -233,18 +207,14 @@ Before you noticed, the souvenir shop owner was gone. The other shopkeepers were
 {heroine_name} turned to Saleem and bowed deeply.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_main_amber_fort_009
 I'm sorry. I doubted you without checking. In front of everyone.
 # speaker: enemy
-# voice: gt_jaipur_main_amber_fort_battle_saleem_012
 I accept your apology. ...But what you said out loud here just now can't be taken back.
 # speaker: heroine
-# voice: gt_jaipur_main_amber_fort_010
 ...Yes. So to take it back, I'll go and raise my voice one more time.
 # speaker: narrator
 She stood in front of the souvenir shop. To the tourists picking up the printed pictures, she said in a clear voice:
 # speaker: heroine
-# voice: gt_jaipur_main_amber_fort_011
 # photo: gt_album_j014 # photo_caption: One More Time, Out Loud
 The real painting is at the stall at the back of the courtyard. The person who painted it is still there.
 # speaker: narrator
@@ -254,26 +224,21 @@ When {heroine_name} came back to the stall, Saleem had stopped his brush and was
 {
 - quiz_score == 3:
     # speaker: enemy
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_013
     You told them all apart. ...A painter's eye. Doubting me was also because you have an eye for seeing. You only turned it the wrong way.
 - quiz_score == 2:
     # speaker: enemy
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_014
     You told two apart. I told you the last one. That's fine. Trying to look matters more.
 - else:
     # speaker: enemy
-    # voice: gt_jaipur_main_amber_fort_battle_saleem_015
     I told you most of them. But in the end, you were the one who spoke up.
 }
 # speaker: narrator
 Saleem took his painting from {heroine_name}'s hand and turned it over. With a thin brush, he wrote his name.
 # speaker: enemy
 # item_show: gt_jaipur_salim_miniature
-# voice: gt_jaipur_main_amber_fort_battle_saleem_016
 I write my name only when I can say it's my work. ...This one is yours.
 # speaker: heroine
 # reaction: heroine,smile,sparkle
-# voice: gt_jaipur_main_amber_fort_012
 # photo: gt_album_j015 # photo_caption: A Name on the Back # photo_with: gt_saleem
 ...It's the first painting I bought for myself. I'll remember that I doubted you, too, together with it.
 -> END

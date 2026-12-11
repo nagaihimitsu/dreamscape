@@ -34,11 +34,9 @@ People of any religion can enter. There are no set rituals, no sermons, no music
 At the end, he raised one finger in front of his lips.
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: gt_delhi_date_lotus_temple_001
 So I can't talk. I might be bad at this. When I think of something, I want to say it right away.
 # speaker: heroine
 # emotion: teasing
-# voice: gt_delhi_date_lotus_temple_002
 # photo: gt_album_d065 # photo_caption: “If you make me laugh in there, I'll be mad”
 I'll tell you first. If you make me laugh in there, I'll be mad.
 # speaker: narrator
@@ -125,21 +123,17 @@ You got your shoes back and came to the pool around the building. Only then did 
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # stand: near
-# voice: gt_delhi_date_lotus_temple_003
 # photo: gt_album_d070 # photo_caption: “Haah! I can talk!”
 Haah! I can talk! That was amazing. There was nothing there, and I could keep looking forever.
 # speaker: heroine
-# voice: gt_delhi_date_lotus_temple_004
 But when I was quiet, my head got really loud. The more I tried not to think, the more I thought. That was training.
 { cond("flag gt_delhi_lotus_made_her_laugh"):
     # speaker: heroine
     # emotion: exasperated
-    # voice: gt_delhi_date_lotus_temple_005
     And. I told you not to make me laugh, didn't I? That “me too,” I'll never forget it.
 }
 # speaker: heroine
 # emotion: teasing
-# voice: gt_delhi_date_lotus_temple_006
 # photo: gt_album_d071 # photo_caption: “...So. Could you read the last one?”
 ...So. Could you read the last one?
 * [“I could read it. ...But it's a secret.” # option: bluff_read]
@@ -147,18 +141,15 @@ But when I was quiet, my head got really loud. The more I tried not to think, th
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,shy_deep,sweat
-        # voice: gt_delhi_date_lotus_temple_019
         What... really? ...That's not fair, saying it like that.
         # speaker: narrator
         She turned her face toward the pool. All you could see was her red ear.
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # voice: gt_delhi_date_lotus_temple_020
         You're lying. Someone who could really read it wouldn't look so proud.
         # speaker: heroine
         # emotion: shy
-        # voice: gt_delhi_date_lotus_temple_021
         ...Good. If you really could read it, I would have run away from here.
     }
 * [“The word after “bored”?” # option: guess_tease]
@@ -166,16 +157,13 @@ But when I was quiet, my head got really loud. The more I tried not to think, th
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_delhi_date_lotus_temple_022
         ...No. I didn't write it as a joke.
     - else:
         # speaker: heroine
         # reaction: heroine,teasing,music
-        # voice: gt_delhi_date_lotus_temple_023
         Heh. No, it wasn't.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_delhi_date_lotus_temple_024
         Being a continuation, that's a little right. ...I won't tell you the answer yet.
     }
 * [“I couldn't read it.” # option: couldnt_read]
@@ -184,18 +172,14 @@ But when I was quiet, my head got really loud. The more I tried not to think, th
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_delhi_date_lotus_temple_013
         ...I see. I wrote it so slowly, though.
         # speaker: heroine
-        # voice: gt_delhi_date_lotus_temple_014
         No, it's okay. Someday, I'll say it properly with my voice. Not on your back.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_delhi_date_lotus_temple_015
         I see. ...Then it's fine. If you couldn't read it, maybe that's better.
         # speaker: heroine
-        # voice: gt_delhi_date_lotus_temple_016
         If I said it out loud, it felt like it might become real, so I wrote it on your back. Someday, I'll say it properly with my voice. Not on your back.
     }
 -
@@ -203,10 +187,8 @@ But when I was quiet, my head got really loud. The more I tried not to think, th
 # photo: gt_album_d072 # photo_caption: Another petal reflected in the pool
 Another white petal was reflected on the surface of the pool. She looked at it for a while, then fixed the heel of her shoe.
 # speaker: heroine
-# voice: gt_delhi_date_lotus_temple_017
 They say you can pray for anything here, or not pray at all. Instead of praying, I wrote letters.
 # speaker: heroine
 # reaction: heroine,teasing,music
-# voice: gt_delhi_date_lotus_temple_018
 Nobody got angry, so it's safe. Right?
 -> END
