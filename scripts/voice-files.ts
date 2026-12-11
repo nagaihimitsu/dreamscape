@@ -86,7 +86,7 @@ const voiceTagWhere = (id: string, line: number, knot?: string) => `${knot ? `kn
  * {player_name}, {player_name_latin}, {player_address} or {heroine_name} (2026-11-13 user decision): the player sets the
  * names (the Latin name and the address are made from the protagonist's), so no recording can say them. The one
  * exception (2026-11-17 author decision 「「……」まで録る」): a clip recorded up to the name, which `untilName` (voice ID →
- * what the clip says: recorded.json's `spoken`, voice-records.ts partialRecordings) has with a text that says no name;
+ * what the clip says: recorded.json's `spoken`, content-sources.ts spokenUpToName) has with a text that says no name;
  * the name is then only in the subtitle. Japanese first, English after.
  */
 export function checkVoiceTags(source: string, journeyId: string, voices: readonly VoiceFile[], voiceFolder: string,

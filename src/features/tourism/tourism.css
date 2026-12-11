@@ -14,17 +14,6 @@
   font-size: var(--ds-text-note);
   min-height: var(--ds-press);
 }
-.battle-notebook {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: flex-end;
-  margin: -12px 0 var(--ds-space-6);
-  padding: var(--ds-space-2) 0;
-  background: var(--ds-surface);
-  border-bottom: var(--ds-edge-thin) solid var(--ds-line);
-}
 .tourism-observation {
   padding: 0 var(--ds-space-6);
 }
@@ -103,30 +92,6 @@
 .clue-sources a {
   display: inline-block;
   padding: var(--ds-space-2) 0;
-}
-.document-cards {
-  margin-top: var(--ds-space-8);
-}
-.document-cards h2 {
-  font-size: var(--ds-text-heading);
-  margin-bottom: var(--ds-space-1);
-}
-.document-card {
-  display: grid;
-  gap: var(--ds-space-1);
-  width: 100%;
-  text-align: left;
-  padding: var(--ds-space-4);
-  margin-top: var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  color: var(--ds-here);
-  font-size: var(--ds-text-body);
-}
-.document-card small {
-  font-size: var(--ds-text-small);
-  color: var(--ds-ink-muted);
 }
 .tourism-credits {
   margin: var(--ds-space-6) var(--ds-space-8) 0;
@@ -301,27 +266,6 @@
     margin-top: var(--ds-space-1);
     font-size: var(--ds-text-note);
     line-height: var(--ds-leading-body);
-  }
-
-  .mobile-observation-active .document-cards {
-    margin-top: var(--ds-space-3);
-  }
-  .mobile-observation-active .document-cards h2 {
-    font-size: var(--ds-text-large);
-    margin-bottom: var(--ds-space-1);
-  }
-  .mobile-observation-active .document-cards .fine-print {
-    margin: 0;
-    line-height: var(--ds-leading-body);
-  }
-  .mobile-observation-active .document-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ds-space-2);
-    min-height: var(--ds-press-small);
-    margin-top: var(--ds-space-2);
-    padding: var(--ds-space-2) var(--ds-space-2);
   }
 }
 

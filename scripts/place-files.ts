@@ -16,11 +16,6 @@ import { EFFECT_TAG_GONE } from "../src/content/tags";
 
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe", "confession"] as const;
 export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
-/**
- * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
- * tour's file, `places/<tourId>`, holds the scenes of its steps).
- */
-export const PLACE_KINDS: readonly SceneKind[] = ["scene"];
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 

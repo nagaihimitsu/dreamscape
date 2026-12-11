@@ -63,16 +63,7 @@ export type SceneFrames = {
   occasion?: { logo?: true } | null;
 };
 
-/**
- * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows; none outside a story
- * scene, and none while an
- * arrival's title card covers its first line.
- */
-export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] {
-  return lineFrameOnScreen(state)?.localWordIds ?? [];
-}
-
-/** The frame of the line on screen whose words lineWordsOnScreen reads (null outside a story scene). */
+/** The frame of the line on screen whose `# local_word:` words show (null outside a story scene, and while an arrival's title card covers its first line). */
 export function lineFrameOnScreen(state: SceneFrames | null): FrameWords {
   if (!state) return null;
   return state.activeScene && !state.occasion?.logo ? state.activeScene.frame : null;

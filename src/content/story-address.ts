@@ -11,8 +11,6 @@ export const STORY_FILE_PATTERN = /^[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)+$/u;
 export const STORY_ADDRESS_PATTERN = /^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)?$/u;
 /** A catalog's story field: a knot's name (or knot.stitch). */
 export const storyAddressSchema = z.string().regex(STORY_ADDRESS_PATTERN);
-/** The folder of the place files' story IDs (`places/<file name>`; 3.1). */
-export const PLACE_FOLDER = "places";
 
 /** The knot an address starts in (its name before a stitch). */
 export const knotOf = (address: string): string => address.split(".")[0];

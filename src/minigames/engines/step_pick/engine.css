@@ -31,7 +31,7 @@
 }
 .mg-engine-step-pick .mg-step-pick-push { font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
 .mg-engine-step-pick .mg-step-pick-take { font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); }
-.mg-engine-step-pick .mg-step-pick-take-detail { font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); font-variant-numeric: tabular-nums; }
+.mg-engine-step-pick .mg-step-pick-take-detail { font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 .mg-engine-step-pick .mg-step-pick-buttons > .mg-step-pick-leave { min-height: var(--ds-press); font-size: var(--ds-text-body); }
 /* Not pressable now (the play is decided, or the take button has nothing to take): a dashed outline, not a filled button. */
 .mg-engine-step-pick .mg-step-pick-buttons > button[aria-disabled="true"] {

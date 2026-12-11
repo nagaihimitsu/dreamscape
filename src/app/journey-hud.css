@@ -270,8 +270,8 @@
 .journey-hud .held-item-detail { animation: hud-menu-in var(--motion-short) var(--ease-out); }
 
 /* A change the player sees (JourneyHud's useSeenChange; display only, the new value shows
-   and is read from the start): a budget that rises grows for a moment in the
-   selected marker's yellow, one that falls dips; a new held item pops the button's
+   and is read from the start): a budget that rises grows for a moment in
+   white, one that falls dips; a new held item pops the button's
    picture, not the button. Each plays once per change. */
 .hud-wallet [data-cue] {
   transform-origin: 100% 50%;

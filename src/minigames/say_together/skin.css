@@ -52,7 +52,7 @@
 .mg-say-together[data-still] .mg-say-together-her-body { transition: none; transform: none; }
 /* Her breath before the last word: her shoulders rise a little (not with less motion: her bubble's 「すっ」 says it). */
 .mg-say-together-her[data-breath] .mg-say-together-her-body { transform: translateY(-1.4%) scaleY(1.01); transition-duration: 200ms; }
-.mg-say-together-breath { display: inline-block; margin-left: var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); font-style: italic; }
+.mg-say-together-breath { display: inline-block; margin-left: var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
 /* Her held syllable (ディヤーーン): the word a little wider as it grows. */
 .mg-say-together-word[data-held] { letter-spacing: var(--ds-tracking-2); }
 /* The bubbles: white, a name, the words; on the beat together both glow white with a thicker dark edge (not colour alone). */

@@ -145,7 +145,7 @@ dialog.modal.clue-notebook {
   left: var(--ds-space-1);
   z-index: 1;
   padding: var(--ds-space-1) var(--ds-space-2);
-  color: white;
+  color: var(--ds-light);
   background: var(--notebook-case-image-placeholder-ground);
   font-size: var(--ds-text-small);
 }
@@ -170,7 +170,7 @@ dialog.modal.clue-notebook {
   padding: var(--ds-space-1) var(--ds-space-2);
   border-radius: var(--ds-radius-pill);
   background: var(--notebook-case-image-placeholder-ground);
-  color: white;
+  color: var(--ds-light);
   font-size: var(--ds-text-small);
 }
 .case-image .fine-print,

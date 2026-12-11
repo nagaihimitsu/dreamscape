@@ -39,7 +39,7 @@
   line-height: var(--ds-leading-body);
 }
 .mg-boat-haggle-tags small { color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); }
-.mg-boat-haggle-price { font-size: var(--ds-text-large); font-variant-numeric: tabular-nums; }
+.mg-boat-haggle-price { font-size: var(--ds-text-large); }
 .mg-boat-haggle-tags li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
 .mg-boat-haggle-tags li[data-state="passed"] .mg-boat-haggle-price,
 .mg-boat-haggle-tags li[data-state="gone"] .mg-boat-haggle-price { text-decoration: line-through 2px var(--boat-haggle-strike-line); }
@@ -119,7 +119,7 @@
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
   overflow-wrap: anywhere;
-  animation: mg-boat-haggle-say 200ms var(--ease-out, ease-out) both;
+  animation: mg-boat-haggle-say 200ms var(--ease-out) both;
 }
 .mg-boat-haggle-bubble { top: 25%; right: 4%; max-width: min(58%, 250px); }
 .mg-boat-haggle-line { top: 40%; left: 4%; max-width: min(50%, 210px); font-weight: var(--ds-weight-medium); }

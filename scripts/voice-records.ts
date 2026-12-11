@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { displayPath, spokenUpToName } from "./content-sources";
+import { displayPath } from "./content-sources";
 import { authoringFolder } from "./journey-authoring";
 import { JOURNEYS_DIRECTORY } from "./content-layout";
 import { voiceCastSchema, type VoiceCast } from "./voice-cast";
@@ -72,19 +72,9 @@ export function readRecordedClips(root: string, journeyId: string): RecordedClip
 }
 
 /**
- * The clips of the journeys recorded up to a name the player sets: voice ID → what each says (recorded.json `spoken`),
- * for content:build's name rule (voice-files.ts checkVoiceTags). A recorded.json it cannot read gives none (content:build
- * names it in the error of a voiced line with a name, and warns about it otherwise: voice-changes.ts voiceRecordWarnings).
- * The same reader as the content tree's (content-sources.ts spokenUpToName).
- */
-export function partialRecordings(root: string, journeyIds: readonly string[]): ReadonlyMap<string, string> {
-  return spokenUpToName(root, journeyIds);
-}
-
-/**
  * Copy each journey's recorded.json from the project `from` to a copy of it at `to` (same place), for a staged or test
  * copy of content/ that content:build checks there: a clip recorded up to a name the player sets passes only with its
- * record (partialRecordings). A journey without one is passed over.
+ * record (content-sources.ts spokenUpToName). A journey without one is passed over.
  */
 export function copyVoiceRecords(from: string, to: string): void {
   const journeys = path.join(from, JOURNEYS_DIRECTORY);
