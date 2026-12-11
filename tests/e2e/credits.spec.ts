@@ -7,7 +7,7 @@ import { journeyFilesShip } from "../../src/content/journey-catalog";
 // from dist/third-party-licenses.json.
 type CatalogAsset = { id: string; sourceUrl: string };
 const duomo = () => {
-  const asset = generated<{ assets: CatalogAsset[] }>("tourism/catalog.json").assets.find((item) => item.id === "duomo_milano_photo")!;
+  const asset = generated<{ assets: CatalogAsset[] }>("tourism/catalog.json").assets.find((item) => item.id === "mi_milano_duomo_photo")!;
   const fileName = decodeURIComponent(new URL(asset.sourceUrl).pathname.replace("/wiki/File:", "")).replaceAll("_", " ");
   return { asset, fileName };
 };

@@ -17,8 +17,8 @@
         {
           "noteJa": "Dreamscape のために作った品物のイラスト（自作の絵）",
           "paths": [
-            "assets/items/blue_pick.webp",
-            "assets/items/galleria_ticket.webp"
+            "assets/items/mi_milano_blue_pick.webp",
+            "assets/items/mi_milano_galleria_ticket.webp"
           ]
         }
       ]
@@ -26,126 +26,126 @@
     "romance/presentation.json": {
       "schemaVersion": 1,
       "backgrounds": {
-        "milano_cafe": {
+        "mi_milano_cafe": {
           "nameJa": "運河沿いのカフェ",
           "captionJa": "ミラノ ／ 予定のない午後"
         },
-        "milano_walk": {
+        "mi_milano_walk": {
           "nameJa": "夕暮れの散歩道",
           "captionJa": "ミラノ ／ 日暮れの寄り道"
         },
-        "milano_night": {
+        "mi_milano_night": {
           "nameJa": "灯りの見える岸辺",
           "captionJa": "ミラノ ／ 窓に灯りがともる頃"
         },
-        "milano_refectory": {
+        "mi_milano_refectory": {
           "nameJa": "『最後の晩餐』のある食堂",
           "captionJa": "ミラノ ／ サンタ・マリア・デッレ・グラツィエ"
         },
-        "milano_duomo": {
+        "mi_milano_duomo": {
           "nameJa": "ドゥオモの広場",
           "captionJa": "ミラノ ／ 石の輪郭を見上げて"
         },
-        "milano_galleria": {
+        "mi_milano_galleria": {
           "nameJa": "ガッレリアの通り",
           "captionJa": "ミラノ ／ 屋根の下の街角"
         },
-        "milano_castello": {
+        "mi_milano_castello": {
           "nameJa": "スフォルツェスコ城の中庭",
           "captionJa": "ミラノ ／ 壁の内側に残る時間"
         },
-        "milano_finale": {
+        "mi_milano_finale": {
           "nameJa": "ミラノの街角",
           "captionJa": "ミラノ ／ 四つの場所を巡ったあと"
         },
-        "milano_city_date": {
+        "mi_milano_city_date": {
           "nameJa": "ガッレリアからの帰り道",
           "captionJa": "ミラノ ／ メモに残した余白"
         },
-        "milano_la_scala_date": {
+        "mi_milano_la_scala_date": {
           "nameJa": "開演前のことば",
           "captionJa": "ミラノ ／ 開演前のことば",
           "fallback": "neutral",
-          "imageAssetId": "la_scala_date_photo"
+          "imageAssetId": "mi_milano_la_scala_date_photo"
         },
-        "milano_brera_date": {
+        "mi_milano_brera_date": {
           "nameJa": "一枚の絵、違う視線",
           "captionJa": "ミラノ ／ 一枚の絵、違う視線",
           "fallback": "neutral",
-          "imageAssetId": "brera_date_photo"
+          "imageAssetId": "mi_milano_brera_date_photo"
         },
-        "milano_navigli_date": {
+        "mi_milano_navigli_date": {
           "nameJa": "決めない寄り道",
           "captionJa": "ミラノ ／ 決めない寄り道",
           "fallback": "neutral",
-          "imageAssetId": "navigli_date_photo"
+          "imageAssetId": "mi_milano_navigli_date_photo"
         },
-        "milano_san_satiro_date": {
+        "mi_milano_san_satiro_date": {
           "nameJa": "見える距離",
           "captionJa": "ミラノ ／ 見える距離",
           "fallback": "neutral",
-          "imageAssetId": "san_satiro_date_photo"
+          "imageAssetId": "mi_milano_san_satiro_date_photo"
         },
-        "milano_starbucks_roastery_date": {
+        "mi_milano_starbucks_roastery_date": {
           "nameJa": "遠くまで届く香り",
           "captionJa": "ミラノ ／ 遠くまで届く香り",
           "fallback": "neutral",
-          "imageAssetId": "roastery_exterior_date_photo"
+          "imageAssetId": "mi_milano_roastery_exterior_date_photo"
         },
-        "milano_fondazione_prada_date": {
+        "mi_milano_fondazione_prada_date": {
           "nameJa": "古い建物、新しい見方",
           "captionJa": "ミラノ ／ 古い建物、新しい見方",
           "fallback": "neutral"
         },
-        "milano_rain_pause": {
+        "mi_milano_rain_pause": {
           "nameJa": "ガッレリアの雨宿り",
           "captionJa": "ミラノ ／ 雨が通り過ぎるまで",
           "fallback": "neutral",
-          "imageAssetId": "galleria_milano_photo"
+          "imageAssetId": "mi_milano_galleria_photo"
         },
-        "milano_cafe_landmark": {
+        "mi_milano_cafe_landmark": {
           "nameJa": "ナヴィリオ運河のカフェ",
           "captionJa": "ミラノ ／ ナヴィリオ・グランデ",
           "fallback": "neutral",
-          "imageAssetId": "navigli_date_photo"
+          "imageAssetId": "mi_milano_navigli_date_photo"
         },
-        "milano_walk_landmark": {
+        "mi_milano_walk_landmark": {
           "nameJa": "ドゥオモ広場",
           "captionJa": "ミラノ ／ 大聖堂の広場",
           "fallback": "neutral",
-          "imageAssetId": "duomo_milano_photo"
+          "imageAssetId": "mi_milano_duomo_photo"
         },
-        "milano_night_landmark": {
+        "mi_milano_night_landmark": {
           "nameJa": "ナヴィリオの夜景",
           "captionJa": "ミラノ ／ 運河の灯り",
           "fallback": "neutral",
-          "imageAssetId": "navigli_night_date_photo"
+          "imageAssetId": "mi_milano_navigli_night_date_photo"
         },
-        "milano_city_date_landmark": {
+        "mi_milano_city_date_landmark": {
           "nameJa": "ガッレリアの帰り道",
           "captionJa": "ミラノ ／ 屋根の下の通り",
           "fallback": "neutral",
-          "imageAssetId": "galleria_milano_photo"
+          "imageAssetId": "mi_milano_galleria_photo"
         },
-        "milano_brera_case": {
+        "mi_milano_brera_case": {
           "nameJa": "ブレラ宮殿の中庭",
           "captionJa": "ミラノ ／ ブレラ絵画館",
           "fallback": "neutral",
-          "imageAssetId": "brera_courtyard_case_photo"
+          "imageAssetId": "mi_milano_brera_courtyard_case_photo"
         },
-        "milano_novecento_date": {
+        "mi_milano_novecento_date": {
           "nameJa": "ノヴェチェント美術館",
           "captionJa": "ミラノ ／ ノヴェチェント美術館",
           "fallback": "neutral",
-          "imageAssetId": "novecento_window_photo"
+          "imageAssetId": "mi_milano_novecento_window_photo"
         },
-        "milano_darsena_finale": {
+        "mi_milano_darsena_finale": {
           "nameJa": "ダルセナ",
           "captionJa": "ミラノ ／ ナヴィリオ地区・ダルセナ",
           "fallback": "neutral",
-          "imageAssetId": "darsena_finale_photo"
+          "imageAssetId": "mi_milano_darsena_finale_photo"
         },
-        "milano_san_maurizio_sound": {
+        "mi_milano_san_maurizio_sound": {
           "nameJa": "サン・マウリツィオ教会",
           "captionJa": "ミラノ ／ サン・マウリツィオ教会",
           "fallback": "neutral"
@@ -156,7 +156,7 @@
       "schemaVersion": 1,
       "assets": [
         {
-          "id": "darsena_finale_photo",
+          "id": "mi_milano_darsena_finale_photo",
           "path": "assets/tourism/dates/darsena.webp",
           "width": 1600,
           "height": 1200,
@@ -170,7 +170,7 @@
           "checkedAt": "2026-11-01"
         },
         {
-          "id": "novecento_window_photo",
+          "id": "mi_milano_novecento_window_photo",
           "path": "assets/tourism/dates/novecento.webp",
           "width": 1600,
           "height": 1067,
@@ -184,7 +184,7 @@
           "checkedAt": "2026-11-01"
         },
         {
-          "id": "last_supper_photo",
+          "id": "mi_milano_last_supper_photo",
           "path": "assets/tourism/last-supper.webp",
           "width": 2560,
           "height": 1422,
@@ -198,7 +198,7 @@
           "checkedAt": "2026-10-30"
         },
         {
-          "id": "duomo_milano_photo",
+          "id": "mi_milano_duomo_photo",
           "path": "assets/tourism/duomo-milano.webp",
           "width": 2560,
           "height": 2224,
@@ -212,7 +212,7 @@
           "checkedAt": "2026-10-30"
         },
         {
-          "id": "galleria_milano_photo",
+          "id": "mi_milano_galleria_photo",
           "path": "assets/tourism/galleria-milano.webp",
           "width": 2200,
           "height": 1641,
@@ -226,7 +226,7 @@
           "checkedAt": "2026-10-30"
         },
         {
-          "id": "castello_courtyard_photo",
+          "id": "mi_milano_castello_courtyard_photo",
           "path": "assets/tourism/castello-sforzesco.webp",
           "width": 2400,
           "height": 1539,
@@ -240,7 +240,7 @@
           "checkedAt": "2026-10-30"
         },
         {
-          "id": "la_scala_date_photo",
+          "id": "mi_milano_la_scala_date_photo",
           "path": "assets/tourism/dates/la_scala.webp",
           "width": 1600,
           "height": 1025,
@@ -254,7 +254,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "navigli_date_photo",
+          "id": "mi_milano_navigli_date_photo",
           "path": "assets/tourism/dates/navigli.webp",
           "width": 1600,
           "height": 1066,
@@ -268,7 +268,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "san_satiro_date_photo",
+          "id": "mi_milano_san_satiro_date_photo",
           "path": "assets/tourism/dates/san_satiro.webp",
           "width": 1600,
           "height": 1066,
@@ -282,7 +282,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "navigli_night_date_photo",
+          "id": "mi_milano_navigli_night_date_photo",
           "path": "assets/tourism/dates/navigli_night.webp",
           "width": 1600,
           "height": 911,
@@ -296,7 +296,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "brera_date_photo",
+          "id": "mi_milano_brera_date_photo",
           "path": "assets/tourism/dates/brera.webp",
           "width": 1242,
           "height": 1600,
@@ -310,7 +310,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "roastery_exterior_date_photo",
+          "id": "mi_milano_roastery_exterior_date_photo",
           "path": "assets/tourism/dates/palazzo_broggi.webp",
           "width": 1600,
           "height": 1200,
@@ -324,7 +324,7 @@
           "checkedAt": "2026-10-31"
         },
         {
-          "id": "brera_courtyard_case_photo",
+          "id": "mi_milano_brera_courtyard_case_photo",
           "path": "assets/tourism/brera-courtyard.webp",
           "width": 1920,
           "height": 1440,

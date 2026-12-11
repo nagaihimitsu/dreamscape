@@ -1,6 +1,6 @@
 # ミラノ編のオープニングムービーの元
 
-「旅をはじめる」を押したときに流れる15秒の動画（`journeys/milano/content/public/assets/movies/milano_opening.mp4`）を作った元のファイルです。ゲームはこのフォルダを読み込みません。
+「旅をはじめる」を押したときに流れる15秒の動画（`journeys/milano/content/public/assets/movies/mi_opening.mp4`）を作った元のファイルです。ゲームはこのフォルダを読み込みません。
 
 - 2026-11-30 にゲームに入れました（`manifest.json` の `openingMovie`。写真7枚と音楽1曲を `credits` に書いた）。ゲームの動画は、下の「作り直す」の命令で作ったもの（CRF 25.5、3,907,885 バイト。線と写真が全編で動くので、インド編の上限 2.99MB には収めず 3.99MB 以下にした。sha256 は `sources.json` の `movieFile`）。
 - 案は「消失点」（2026-11-30。ユーザーの依頼「写真を取り入れつつ、他とは違うアプローチ」）。インド編は紙の地図に線を引き、エジプト編は夜の灯りの上を飛んだ。ミラノ編は、**ルネサンスの画家が部屋を描くやり方そのもの**で1本を作る。画面の線は、最初のコマから最後のコマまで、すべて画面の1点に集まる。その点は、終わりに『最後の晩餐』の消失点（キリストの右のこめかみ）だったと分かる。
@@ -20,7 +20,7 @@
 | 12.05–15.0 | 題名 | カメラは止まりかけ、絵の下のすりガラスの板に「Dreamscape」「旅の余白」「芸術と天才の街」「ミラノ編」。13.05 秒にガラスを光が横切る |
 
 - 写真は、どれも「奥へ向かう線」の見える物を選んだ：正面から見たドゥオモ、ガラスの天井が一点へ伸びるガッレリア、遠近法で奥行きを描いたサン・サティロの祭壇（ブラマンテの偽の後陣）、一点に消えていく運河。
-- 消失点の場所：写真（2560×1422px）の天井の梁の線を計算で延ばして交わる所を探し、(1280, 718) にした（明るい梁の線が最もそろう点。`movie.js` の `PAINT`）。美術館の公式の解説（[A powerful theatrical machine](https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/)。ゲームの観察 `last_supper_perspective` の出典）は、消失点をキリストの右のこめかみ付近とする。画面の2行目は、この出典の言うことだけを書いている。
+- 消失点の場所：写真（2560×1422px）の天井の梁の線を計算で延ばして交わる所を探し、(1280, 718) にした（明るい梁の線が最もそろう点。`movie.js` の `PAINT`）。美術館の公式の解説（[A powerful theatrical machine](https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/)。ゲームの観察 `mi_milano_last_supper_perspective` の出典）は、消失点をキリストの右のこめかみ付近とする。画面の2行目は、この出典の言うことだけを書いている。
 - 広間は、絵と同じ幅・高さで、絵の消失点を通る軸に沿って延びる（`HALL`）。カメラは軸の上を進むので、軸に平行な線は、どれも画面の (360, 520) に集まる。止まったとき、絵は画面の幅の約1.9倍の大きさ（キリストの頭が画面の真ん中）。
 - ゲームの「スキップ」の場所（画面の右上）には、大事な物を置いていません（`?guide=1` で枠を出せます）。
 
@@ -32,7 +32,7 @@
 
 ## 作り直す
 
-リポジトリのいちばん上で、次の命令を実行します。できた動画を確かめてから、自分で `journeys/milano/content/public/assets/movies/milano_opening.mp4` に写し、`npm run content:build` を実行します。
+リポジトリのいちばん上で、次の命令を実行します。できた動画を確かめてから、自分で `journeys/milano/content/public/assets/movies/mi_opening.mp4` に写し、`npm run content:build` を実行します。
 
 ```
 node journeys/milano/authoring/movies/opening/src/render.mjs --max-samples 8 --step 3 --crf 22 --max-bytes 3990000
@@ -40,7 +40,7 @@ node journeys/milano/authoring/movies/opening/src/render.mjs --max-samples 8 --s
 
 1. `src/` を 127.0.0.1 で配り（フォントと写真を http で読むため）、`index.html` を Playwright の Chromium で開く（720×1280、倍率1）。インターネットは使いません。
 2. 時間を 1/30 秒ずつ進めて、450コマを `out/frames/` に保存する。動きの速いコマは、シャッターの間の何枚かを重ねて、動きのぶれを付ける。
-3. ffmpeg で `out/milano_opening.mp4` を作る。音楽は `music/segment.flac`（ゲームの音楽と同じ約 -20 LUFS にしてあるので、`--gain` は 0）。
+3. ffmpeg で `out/mi_opening.mp4` を作る。音楽は `music/segment.flac`（ゲームの音楽と同じ約 -20 LUFS にしてあるので、`--gain` は 0）。
 4. 長さとファイルの大きさを表示する。
 
 ほかの指定（`--frames-only`・`--encode-only`・`--from`・`--to`・`--shutter`）は、エジプト編の README と同じです。`src/index.html` をブラウザで見るときは、`src/` を http で配ってください（例：`npx http-server journeys/milano/authoring/movies/opening/src`）。再生ボタンとつまみで、音楽つきで見られます。

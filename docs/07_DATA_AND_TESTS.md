@@ -1,7 +1,7 @@
 # 07 データ契約・検証・テスト
 
 ## 必要な安定ID
-`chapterId`、`dateId`、`storyId`、`memoryId`、`quizId`、`factId`、`choiceEffectId` は文字列で永続的に一意。乗り物のID（`transportModes[].id`）は旅行編の中で一意で、同じく変えない。道中交流のIDと、品物を渡す・使う選択肢のID（Inkの `# option:`）、ツアー・その行程・販売のIDも保存データに入るので変えない（[共通条件管理システムの記録](#共通条件管理システムの記録)）。画面に出す日本語名は後から変えられるがIDは変えない。品物の `carry` も、公開後は変えない（変えると、その品物を持つ途中のセーブが読めなくなることがある）。例外として、セーブ版 v14 で一度だけIDを名前の決まりにそろえて改名した（[セーブの版](#セーブの版)）。以後は変えない。
+`chapterId`、`dateId`、`storyId`、`memoryId`、`quizId`、`factId`、`choiceEffectId` は文字列で永続的に一意。乗り物のID（`transportModes[].id`）は旅行編の中で一意で、同じく変えない。道中交流のIDと、品物を渡す・使う選択肢のID（Inkの `# option:`）、ツアー・その行程・販売のIDも保存データに入るので変えない（[共通条件管理システムの記録](#共通条件管理システムの記録)）。画面に出す日本語名は後から変えられるがIDは変えない。品物の `carry` も、公開後は変えない（変えると、その品物を持つ途中のセーブが読めなくなることがある）。例外として、セーブ版 v14 で一度だけIDを名前の決まりにそろえて改名し、2026-12-11 にミラノ編のIDに接頭辞 `mi_` を付けた（[セーブの版](#セーブの版)）。以後は変えない。
 
 ## 旅行編フォルダのデータ契約
 - 旅行編は `journeys/<journeyId>/content/manifest.json` で登録し、都市・移動・Ink・クイズ・カタログを `content/` 直下の共通データと同じ相対パスで置く。統合規則・生成物・予約された名前・追加手順は [技術設計](02_TECH_ARCHITECTURE.md#統合の規則) を参照する。
@@ -30,7 +30,7 @@
 - 保存の形と版は変えない（`discoveredClueIds` に入るだけ）。
 
 ## シナリオ編集
-- Inkは文章と選択肢を担当。`# speaker: heroine`、`# speaker: narrator`、`# background: milano_cafe` のようなタグを採用する。
+- Inkは文章と選択肢を担当。`# speaker: heroine`、`# speaker: narrator`、`# background: mi_milano_cafe` のようなタグを採用する。
 - `effect:` タグは許可済みイベントの識別子。任意の式やJavaScriptを埋め込まない。
 - `#` タグの取り扱いはInk公式の`currentTags`/choice tags仕様に従い、本文の行に一度だけ適用する。
 - 選択が決まった直後に状態を保存。再開時にinkjsのstate JSONを復元し、選択前か選択後かの境界を失わない。
@@ -120,7 +120,8 @@
 - v42 で変えたこと（2026-12-09。[場面を1つにする](17_ONE_SCENE.md)の段階3c-2）：観光地の訪問をなくし、地図の出来事は同じIDの場面の時点（`occasion` の種類 `scene`）を開くようにした。時点の記録の種類 `visit` と、その観光地の欄（`landmarkId`）をなくした。`# then: move` で移った先の時点は、新しい種類 `place`（移った地点 `place`。その地点の `# at: place` の場面を流す。本筋の組はない）。行った観光地の記録 `visitedLandmarkIds` をなくした（条件 `visited` は `started <場面>`・`seen <場面>` へ）。手がかりの記録（`discoveredClueIds`）の検査は、その手がかりの観察を開く場面が始まった（`seenSceneIds`・`activeScene`・`observingScene`）か、場面がくれる手がかりかで確かめる。v41 のセーブは、もうない `visitedLandmarkIds` を持つので、古い版として残す（移行しない）。
 - v43 で変えたこと（2026-12-09。[場面を1つにする](17_ONE_SCENE.md)の段階4a）：告白・噛み合い・デートの回数を、どの場面にも書ける部品にした。途中の場面 `activeScene` に、場面を始めたときに引いた噛み合いの乱数 `tickets` と、決めた告白の返事 `confession` を足した。v42 のセーブは、途中の場面の形が違うので、古い版として残す（移行しない）。
 - v44 で変えたこと（2026-12-09。[場面を1つにする](17_ONE_SCENE.md)の段階4b-2）：デートの仕組みをなくした（デートは地図から行く場面）。途中のデート `activeDate`、したデートの記録 `playedDateIds`、一度出たデートの記録 `unlockedEventIds`、再交流の記録 `completedRecoveryCount`・`recoveryAfterRejection` をなくした。デートの回数は数 `counts` の `dates`（`# on_done: count dates`）だけで読む。条件 `datePlayed`・`datesCompleted`・`normalDateAvailable` もなくした。v43 のセーブは、もうない項目を持つので、古い版として残す（移行しない）。
-- IDの改名は v14 での一度だけとし、以後は変えない。乗り物のID（`transportModes[].id`）も保存データに入るので変えない。
+- 版は上げずに（2026-12-11、ユーザー判断「変えて下さい。セーブよりも統一優先」）：ミラノ編のIDを、ほかの旅行編と同じ接頭辞の形にした（`manifest.json` の `authoring.eventPrefix` は `mi`。地点 `p_duomo` → `milano_duomo`、観光地（観察）`duomo_milano` → `milano_duomo`、場面・地図の出来事・クイズの問題・人物・品物・フラグ・手がかり・事実・背景・思い出・画像 `milano_…`・`duomo_…` など → `mi_milano_…`、思い出 `sound_memory_…` → `mi_milano_memory_…`、場所のファイル `milano_<場所>.ink` → `mi_milano_<場所>.ink`（ストーリーID `places/mi_milano_<場所>`）、品物の絵 `assets/items/<品物ID>.webp`、オープニングの動画 `assets/movies/mi_opening.mp4`。[IDの名前空間](02_TECH_ARCHITECTURE.md#ストーリーidとidの名前空間)）。保存の形は変わらないので、版は上げない（上げると、ほかの旅行編のセーブまで古い版になる）。改名の前に作ったミラノ編のセーブ・旅の思い出は、どれも知らない地点（`p_hotel` など）を持つので、読み込みの検査で「読み込めない」（`kind: "corrupt"`）として残る（上書き・削除しない。新しく始めるときは今までどおり退避する）。既読の記録は場面の住所が変わったので、ミラノ編の台詞はもう一度未読になる。ほかの旅行編のセーブは変わらない。
+- IDの改名は v14 と上のミラノ編の接頭辞（2026-12-11）だけとし、以後は変えない。乗り物のID（`transportModes[].id`）も保存データに入るので変えない。
 - 公開中の旅行編で、交通費を上げる・経路をなくすときは、保存済みの帰りの交通費の確保（`returnReserve`）や移動中の状態が合わなくなることがあるため、セーブの版を上げる。料金の出典に有効期限があるもの（ミラノの路線データは2026年11月30日まで、ウズベキスタンのタクシー料金表は2026年11月10日まで）は、公開の前に確かめ直す。
 - 既読の記録（`dreamscape.journey.<旅行編ID>.read-lines.v1`、`{ "schemaVersion": 1, "ids": [...] }`。2026-11-11のユーザー判断）：この端末で最後まで表示した台詞の印（場面のIDと台詞の文の短いハッシュ。`src/components/read-skip.ts`）を古い順に最大8000件持ち、超えたら古いものから消す。設定「未読の台詞も高速送りする」（はじめからオン）をオフにすると、高速送りはまだ読んでいない台詞で止まる。ゲームセーブとは別の端末ごとの記録で、版を上げない。「保存データの消去」でセーブと一緒に消える（2026-11-11のユーザー判断。消去の後はページを読み込み直すので、そのタブの記録も残らない）。読めない・知らない形の記録は上書きせず、そのタブの中だけで覚える（保存領域が使えなくても読み進められる）。Debugの遊びは自分のメモリの中の記録だけを使い、通常の記録を読み書きしない。
 - 前の旅から引き継ぐもの（2026-11-19のユーザー判断）：「もう一度この旅を」で始め直した旅は、アルバムの写真と旅の図鑑を前の旅から引き継ぐ（`src/domain/carry-over.ts`）。版は上げない（前の旅のクイズ `pastBattleIds` は英語ノートが読んでいたもので、v26 でなくした）。
@@ -166,8 +167,8 @@
   "spark": 0,
   "romanceStage": 1,
   "confessionStatus": "none",
-  "seenSceneIds": ["milano_duomo_01", "duomo_string"],
-  "doneSceneIds": ["milano_duomo_01", "duomo_string"],
+  "seenSceneIds": ["mi_milano_duomo_01", "mi_milano_duomo_string"],
+  "doneSceneIds": ["mi_milano_duomo_01", "mi_milano_duomo_string"],
   "counts": { "milano_stories": 1 },
   "memories": [],
   "album": [],
@@ -176,8 +177,8 @@
   "storyProgress": { "lines": {}, "flags": [] },
   "occasion": null,
   "travel": {
-    "currentPlaceId": "p_hotel",
-    "hotelPlaceId": "p_hotel",
+    "currentPlaceId": "milano_hotel",
+    "hotelPlaceId": "milano_hotel",
     "day": 1,
     "minute": 540,
     "returnReserve": 0,

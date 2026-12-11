@@ -44,7 +44,7 @@ describe("the rest at the day's end", () => {
   });
 
   it("away from the hotel after 21:00 takes the cheapest way home 「休む」 offers (then the quickest), not a quicker paid one", () => {
-    const late = at("p_supper", DAY_END + 30);
+    const late = at("milano_supper", DAY_END + 30);
     const offered = getTravelSleepOptions(late).flatMap((option) => (option.plan.ok ? [option.route] : []));
     const way = dayEndRest(late);
     expect(way).not.toBeNull();
@@ -60,7 +60,7 @@ describe("the rest at the day's end", () => {
 
   it("is not taken while a trip's scene is open", () => {
     const late = at(hotel, DAY_END);
-    expect(dayEndRest({ ...late, travel: { ...late.travel, activeEvent: { eventId: "milano_cafe_01", placeId: hotel, endMinute: DAY_END } } })).toBeNull();
+    expect(dayEndRest({ ...late, travel: { ...late.travel, activeEvent: { eventId: "mi_milano_cafe_01", placeId: hotel, endMinute: DAY_END } } })).toBeNull();
   });
 
   it("is not taken when 「休む」 offers no way it can take: free time shows as before", () => {
@@ -105,7 +105,7 @@ describe("the last wait of the evening", () => {
   });
 
   it("away from the inn is refused when it would pass 21:00, as before", () => {
-    const away = at("p_duomo", evening);
+    const away = at("milano_duomo", evening);
     expect(travelWaitEnd(away, 30)).toBeNull();
     expect(getTravelWaitOptions(away)).toEqual([{ minutes: 30, until: null, available: false }]);
     expect(waitForTravel(away, 30, away.revision)).toBe(away);
@@ -155,26 +155,26 @@ describe("today's route and the night's line", () => {
 
   it("records a move to another place, once, and keeps the latest places within its size", () => {
     const start = { currentPlaceId: hotel, todayPlaceIds: [] };
-    expect(moveToPlace(start, "p_duomo")).toEqual({ currentPlaceId: "p_duomo", todayPlaceIds: ["p_duomo"] });
+    expect(moveToPlace(start, "milano_duomo")).toEqual({ currentPlaceId: "milano_duomo", todayPlaceIds: ["milano_duomo"] });
     // Staying where the party is (an event at its place) is no move.
     expect(moveToPlace(start, hotel)).toEqual({ currentPlaceId: hotel, todayPlaceIds: [] });
-    expect(moveToPlace({ currentPlaceId: "p_duomo", todayPlaceIds: ["p_duomo"] }, "p_galleria").todayPlaceIds).toEqual(["p_duomo", "p_galleria"]);
+    expect(moveToPlace({ currentPlaceId: "milano_duomo", todayPlaceIds: ["milano_duomo"] }, "milano_galleria").todayPlaceIds).toEqual(["milano_duomo", "milano_galleria"]);
     // Back to a place met earlier is a stop again; never the same place twice in a row (the party placed elsewhere by Debug).
-    expect(moveToPlace({ currentPlaceId: "p_galleria", todayPlaceIds: ["p_duomo", "p_galleria"] }, "p_duomo").todayPlaceIds)
-      .toEqual(["p_duomo", "p_galleria", "p_duomo"]);
-    expect(moveToPlace({ currentPlaceId: "p_scala", todayPlaceIds: ["p_duomo"] }, "p_duomo").todayPlaceIds).toEqual(["p_duomo"]);
-    const full = Array.from({ length: TODAY_PLACES_MAX }, (_, index) => (index % 2 ? "p_duomo" : "p_galleria"));
-    const next = moveToPlace({ currentPlaceId: "p_duomo", todayPlaceIds: full }, "p_scala").todayPlaceIds;
+    expect(moveToPlace({ currentPlaceId: "milano_galleria", todayPlaceIds: ["milano_duomo", "milano_galleria"] }, "milano_duomo").todayPlaceIds)
+      .toEqual(["milano_duomo", "milano_galleria", "milano_duomo"]);
+    expect(moveToPlace({ currentPlaceId: "milano_scala", todayPlaceIds: ["milano_duomo"] }, "milano_duomo").todayPlaceIds).toEqual(["milano_duomo"]);
+    const full = Array.from({ length: TODAY_PLACES_MAX }, (_, index) => (index % 2 ? "milano_duomo" : "milano_galleria"));
+    const next = moveToPlace({ currentPlaceId: "milano_duomo", todayPlaceIds: full }, "milano_scala").todayPlaceIds;
     expect(next).toHaveLength(TODAY_PLACES_MAX);
-    expect(next.at(-1)).toBe("p_scala");
+    expect(next.at(-1)).toBe("milano_scala");
     expect(next[0]).toBe(full[1]);
   });
 
   it("is written by the map's departures and emptied by the night", () => {
     const game = createGame(undefined, undefined, { journeyId: "milano" });
-    const there = beginTravelEvent(game, "milano_duomo_01", "walk", game.revision);
+    const there = beginTravelEvent(game, "mi_milano_duomo_01", "walk", game.revision);
     expect(there.travel.todayPlaceIds).toEqual([there.travel.currentPlaceId]);
-    const late = today(at("p_supper", DAY_END), ["p_duomo", "p_supper"]);
+    const late = today(at("milano_supper", DAY_END), ["milano_duomo", "milano_supper"]);
     const way = dayEndRest(late)!;
     const morning = sleepAtHotel(late, way.mode, late.revision, way.viaPlaceId ?? null);
     expect(morning.travel).toMatchObject({ day: 2, currentPlaceId: hotel, todayPlaceIds: [] });
@@ -191,8 +191,8 @@ describe("today's route and the night's line", () => {
   it("starts at the hotel, then the places in order, a place twice in a row once; none when the party stayed in", () => {
     const game = createGame(undefined, undefined, { journeyId: "milano" });
     expect(todayRoute(game)).toEqual([]);
-    expect(todayRoute(today(game, ["p_duomo", "p_galleria"]))).toEqual([hotel, "p_duomo", "p_galleria"]);
-    expect(todayRoute(today(game, ["p_duomo", hotel]))).toEqual([hotel, "p_duomo", hotel]);
+    expect(todayRoute(today(game, ["milano_duomo", "milano_galleria"]))).toEqual([hotel, "milano_duomo", "milano_galleria"]);
+    expect(todayRoute(today(game, ["milano_duomo", hotel]))).toEqual([hotel, "milano_duomo", hotel]);
     expect(todayRoute(today(game, [hotel]))).toEqual([]);
   });
 

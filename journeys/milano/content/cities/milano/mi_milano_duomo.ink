@@ -4,64 +4,64 @@ INCLUDE modules.ink
 // ドゥオモ（ミラノ大聖堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦、道中交流（バトルの後と散歩のデートの後の「切れた三本目」）とデート。
 
-::: observation duomo_milano
+::: observation milano_duomo
 name: ミラノ大聖堂（ドゥオモ）
 description: 広場で録音中の男が、小さな布を頭からかぶった。
-image_asset: duomo_milano_photo
-clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
+image_asset: mi_milano_duomo_photo
+clues: mi_milano_duomo_marble_surface mi_milano_duomo_spire_figures mi_milano_duomo_marble_waterway mi_milano_duomo_original_and_copy mi_milano_duomo_buried_baptistery mi_milano_duomo_donor_register
 :::
 
-::: clue duomo_marble_surface
-observation: duomo_milano
+::: clue mi_milano_duomo_marble_surface
+observation: milano_duomo
 kind: hotspot
 title: 白一色ではない石の肌
 description: 正面の石を見比べると、明るい部分にも淡い色や筋があります。公式資料によると、建設に使われたのは桃色の筋をもつカンドーリアの大理石。写真から産地を断定するのではなく、見える表面と採石場の記録を結びつける手がかりです。
 :::
 
-::: clue duomo_spire_figures
-observation: duomo_milano
+::: clue mi_milano_duomo_spire_figures
+observation: milano_duomo
 kind: hotspot
 title: 尖塔の上にも、人がいる
 description: 尖った輪郭の先を拡大すると、人物像が立っています。建物の屋根をただ尖らせただけではなく、一つずつ彫刻が組み込まれた姿です。写真だけで個々の像の制作年代や、原像か写しかまでは判断できません。
 :::
 
-::: clue duomo_marble_waterway
-observation: duomo_milano
+::: clue mi_milano_duomo_marble_waterway
+observation: milano_duomo
 kind: document
 title: 石の旅は、水の上を通った
 description: 大理石は船に載せられ、トーチェ川からマッジョーレ湖へ、ティチーノ川とナヴィリオ・グランデを経て街へ運ばれました。大聖堂近くには石材を降ろす船溜まりもありました。広場の写真に水路は写っていませんが、建物の大きさを支えた道です。
 :::
 
-::: clue duomo_original_and_copy
-observation: duomo_milano
+::: clue mi_milano_duomo_original_and_copy
+observation: milano_duomo
 kind: document
 title: 同じ場所を、別の石が受け継ぐ
 description: カレッリ尖塔の聖ゲオルギウス像は、空襲で損傷した原像を守るため、1950年代に写しへ置き換えられました。修復された原像は大聖堂美術館にあります。この尖塔は正面写真では確認できないため、資料として扱います。写しと原像は、屋外の姿を保つ役割と作品を保存する役割を分けています。
 :::
 
-::: clue duomo_buried_baptistery
-observation: duomo_milano
+::: clue mi_milano_duomo_buried_baptistery
+observation: milano_duomo
 kind: document
 title: 資料：広場の下の洗礼堂
 description: 大聖堂管理財団によると、広場の地下には前の洗礼堂サン・ジョヴァンニ・アッレ・フォンティの跡が残る。新しい大聖堂を建てるために壊され、埋められた。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。広場の写真には写っていない。
 :::
 
-::: clue duomo_donor_register
-observation: duomo_milano
+::: clue mi_milano_duomo_donor_register
+observation: milano_duomo
 kind: document
 title: 資料：名前を残す名簿
 description: 大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。
 :::
 
-::: person milano_livio
+::: person mi_milano_livio
 name: リヴィオ
 title: 十秒を売る録音屋
 description: 広場の音を録って売りたい。失敗した音まで消す癖がある。
 :::
 
 // 観光案内。
-=== duomo_milano_guide ===
-# background: milano_duomo
+=== mi_milano_duomo_guide ===
+# background: mi_milano_duomo
 # speaker: narrator
 ドゥオモ広場に出ると、{heroine_name}はスマホを縦にかまえた。画面には、大聖堂のてっぺんまできれいに入っている。
 # speaker: heroine
@@ -80,37 +80,37 @@ description: 広場の音を録って売りたい。失敗した音まで消す�
 ->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
-=== milano_duomo_01 ===
+=== mi_milano_duomo_01 ===
 # scene
 # title: 無人の広場、一名追加
 # on_done: count milano_stories
-# person: milano_livio
-# observe: duomo_milano
--> duomo_milano_guide ->
+# person: mi_milano_livio
+# observe: milano_duomo
+-> mi_milano_duomo_guide ->
 -> observe ->
-# background: milano_duomo
+# background: mi_milano_duomo
 # speaker: narrator
 布の下から棒つきのマイクだけが出ている。先端が彼女の袖を追った。
-# speaker: milano_livio
-# introduce: milano_livio
+# speaker: mi_milano_livio
+# introduce: mi_milano_livio
 # reaction: heroine,surprised,question
 悪いが、あと十秒だけここを無人にしてくれ
 # speaker: heroine
 じゃあ、まずあなたが出ないと
 # speaker: narrator
 布が持ち上がった。中から出てきた男の鼻に、布目がついていた。
-# speaker: milano_livio
+# speaker: mi_milano_livio
 リヴィオ。録音の注文がね、「ミラノの広場、人の気配なし」。注文した奴は、ここに来たことがない
 # speaker: player
 何時から待ってるんです？
-# speaker: milano_livio
+# speaker: mi_milano_livio
 鳩しかいない朝から。あいつらの羽音を消したら、今度は俺の腹が鳴った
 # speaker: narrator
 彼女は、地下へ下りる見学の入口を指さした。
 # speaker: heroine
 わたし、あそこも見てきます。広場って、上だけじゃなさそう
 
-::: quiz milano_duomo_q1
+::: quiz mi_milano_duomo_q1
 difficulty: easy
 question: 以前この場所にあった礼拝施設は、なぜ埋められましたか。
 answer: 冬の洪水から守るため。
@@ -122,7 +122,7 @@ right: 広場の地下の洗礼堂は、新しい大聖堂を建てるために�
 wrong: 治水も定期市も、施設が挙げる解体の目的とは異なる。 広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 地下にも先客がいましたね
@@ -132,14 +132,14 @@ wrong: 治水も定期市も、施設が挙げる解体の目的とは異なる�
 }
 # speaker: heroine
 空っぽの場所が先にあったと思ってた。ここを空けるために、誰かの建物を片づけたんですね
-# speaker: milano_livio
+# speaker: mi_milano_livio
 わざわざ下まで行くのか。足音、録ってもいいか？
 # speaker: heroine
 わたしの分だけなら。後ろの人の分は、その人に聞いて
 # speaker: narrator
 二人は見学の入口から、地下へ下りた。
 
-::: quiz milano_duomo_q2
+::: quiz mi_milano_duomo_q2
 difficulty: medium
 question: 広場の下に残る水盤では、かつて何が行われましたか。
 answer: 人々が洗礼を受けた。
@@ -151,7 +151,7 @@ right: サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。�
 wrong: 洗濯場でも石材の試験設備でもなく、中央に洗礼用の水盤が残る。 サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 あの形で、水に入る人を迎えたんですね
@@ -163,12 +163,12 @@ wrong: 洗濯場でも石材の試験設備でもなく、中央に洗礼用の�
 二人が戻ると、リヴィオはマイクを地面に近づけていた。自分の靴が鳴るので、片足を上げている。
 # speaker: player
 片方は、まだ地面にありますよ
-# speaker: milano_livio
+# speaker: mi_milano_livio
 両方上げる値段は、もらってない
 # speaker: heroine
 誰の足音か分からなくなっても、誰かがここに来たことは残りますね
 
-::: quiz milano_duomo_q3
+::: quiz mi_milano_duomo_q3
 difficulty: easy
 question: 現在、寄付者がドゥオモの歴史に名前を残せる方法はどれですか。
 answer: 新しい入口に名を付ける。
@@ -180,7 +180,7 @@ right: 寄付者は希望すれば、紙とオンラインの名簿に名前を�
 wrong: 入口の命名と屋根への署名は、公式が案内するこの登録方法には含まれない。 寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 名簿の名前は、石には見えない支えですね
@@ -194,48 +194,48 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 探されている母親は、こちらのすぐ後ろにいた。彼女が先に気づいた。
 # speaker: heroine
 あ、こっちだよ！
-# speaker: milano_livio
+# speaker: mi_milano_livio
 ……九秒半
 # speaker: narrator
 男は停止ボタンを押した。子が母親に追いつくまで、もう一度は押さなかった。
-# speaker: milano_livio
+# speaker: mi_milano_livio
 注文主には人のいない夜を売る。いまのは俺の放送に取っておく。今の声、使っても？
 # speaker: heroine
 いまのは、あの子に言ったので
-# speaker: milano_livio
+# speaker: mi_milano_livio
 了解。なら俺の腹から録り直しだ
 # speaker: narrator
 彼女のスマホには、赤い録音ボタンが残った。押すのは、次の場所でも間に合う。
 -> END
 
-// 道中交流「切れた三本目」（knot の名前 duomo_string が交流のID）。
-// ドゥオモの場所（p_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（milano_walk_01）の後。ドゥオモを終えた後だけ。
-// 完了すると青いピックをもらう（# on_done: item blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
-// ピックの行き先：城でピックのないティノにもう会っていれば（flag milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
+// 道中交流「切れた三本目」（knot の名前 mi_milano_duomo_string が交流のID）。
+// ドゥオモの場所（milano_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（mi_milano_walk_01）の後。ドゥオモを終えた後だけ。
+// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
+// ピックの行き先：城でピックのないティノにもう会っていれば（flag mi_milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
 // 尖塔の上に人物像が立つことは scenes/catalog.json の出典。リヴィオの話には頼らない（デートの後にも読める）。
-=== duomo_string ===
+=== mi_milano_duomo_string ===
 # scene
 # title: 切れた三本目
-# at: place p_duomo
+# at: place milano_duomo
 # priority: +1
-# when: done milano_duomo_01
-# person: milano_nora
-# on_done: item blue_pick
-# background: milano_duomo
+# when: done mi_milano_duomo_01
+# person: mi_milano_nora
+# on_done: item mi_milano_blue_pick
+# background: mi_milano_duomo
 # speaker: narrator
 大聖堂の正面の脇で、ギターを抱えた女が弦を張り替えていた。開いたケースは空っぽで、足を止める客もいない。
-# speaker: milano_nora
+# speaker: mi_milano_nora
 # cutin: name
 客はいるよ。上に
 # speaker: narrator
 女が顎で示した先、尖った塔のてっぺんに、石の人が立っている。あっちの塔にも、こっちの塔にも。
-# speaker: milano_nora
+# speaker: mi_milano_nora
 ノラ。毎日あの人たちに向かって弾いてる。一度も帰らない客なんて、ほかにいないからね
 # speaker: heroine
 ほんとだ……。下から見ると、みんなで聴いてくれてるみたい
 # speaker: narrator
 鈍い音がして、三本目の弦が跳ねた。ノラは予備の袋を歯で開けようとして、袋ごと石畳に落とした。
-# speaker: milano_nora
+# speaker: mi_milano_nora
 拾うの、私が先だとギターも一緒に落ちる。悪いけど、片方だけ手、貸してくれる？
 # speaker: heroine
 わたし、ギターのほうを持ちます。……思ったより、軽くない
@@ -243,7 +243,7 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 * [ほどけた弦を押さえます。 # option: coil]
     # speaker: narrator
     丸まる弦を押さえると、ノラの両手が空いた。新しい弦を張り終えると、ケースの隅から青いピックを二枚出した。
-    -> duomo_string_pick
+    -> mi_milano_duomo_string_pick
 
 * [袋を拾います。 # option: case]
     # speaker: narrator
@@ -254,29 +254,29 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
     ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。
     # speaker: narrator
     それから、二枚のピックのうち一枚をこちらへ押し戻した。
-    -> duomo_string_pick
+    -> mi_milano_duomo_string_pick
 
 * [少し場所を空けます。 # option: leave]
     # later
     # speaker: narrator
     {heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     場所も助かる。また弾いてるときにね
     # speaker: heroine
     今度ここを通ったら、弦が戻ったか聴いてみよう
     -> END
 
-=== duomo_string_pick ===
-# speaker: milano_nora
-# item_show: blue_pick
+=== mi_milano_duomo_string_pick ===
+# speaker: mi_milano_nora
+# item_show: mi_milano_blue_pick
 一枚どうぞ。予備が、誰かの本番になる日もあるから
-{ cond("flag milano_tino_needs_pick"):
+{ cond("flag mi_milano_tino_needs_pick"):
     # speaker: heroine
     あ……城の中庭で、親指で弾いてた子がいた。ケースに、これと同じ形の跡があったの
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     ティノだ。あの子、ダルセナの岸でもよく弾いてる。会えたら渡して。私からって言わなくていい
 - else:
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     城の中庭で小さいギターを弾いてる子がいたら、その子に。いなけりゃ、あなたの
     # speaker: heroine
     渡すかどうかは、会ってから決めようか
@@ -285,19 +285,19 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 張り替えた弦が鳴った。塔の上の客は、今日も一人も帰らなかった。
 -> END
 
-::: memory sound_memory_walk_01
+::: memory mi_milano_memory_walk_01
 title: わたしを探す一枚
 description: 広場を渡って自分から写真に入った。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_walk_01 ===
+=== mi_milano_walk_01 ===
 # scene
 # title: わたしを探す一枚
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_walk_landmark
+# background: mi_milano_walk_landmark
 # speaker: narrator
 ドゥオモ広場で、彼女がカメラを差し出した。自分はポーズを取らず、広場の人の流れに混じるつもりらしい。
 # speaker: heroine
@@ -361,7 +361,7 @@ description: 広場を渡って自分から写真に入った。
 
 * [「こっちを見た理由を聞く」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         そこまで理由がある顔してた？　たまたまかもよ
@@ -373,7 +373,7 @@ description: 広場を渡って自分から写真に入った。
 
 * [「次は交代して探して」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         今日は撮る係をお休みしたいの。もう少しだけ
@@ -385,7 +385,7 @@ description: 広場を渡って自分から写真に入った。
 
 * [「この一枚を送っていい？」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         先に二人で見よう。送るかは、ちょっと考えさせて

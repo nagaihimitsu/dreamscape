@@ -44,35 +44,35 @@ describe("Milan travel data references", () => {
   });
 
   it("accepts a paid return in place of a missing walk and reserves its fare", () => {
-    const original = travel.routes.find((route) => route.fromPlaceId === "p_duomo" && route.toPlaceId === "p_hotel" && route.mode === "walk")!;
+    const original = travel.routes.find((route) => route.fromPlaceId === "milano_duomo" && route.toPlaceId === "milano_hotel" && route.mode === "walk")!;
     const taxi = { ...original, mode: "taxi" as const, cost: 10 };
     const routes = travel.routes.filter((route) => route !== original).concat(taxi);
     expect(() => validate({ ...travel, routes })).not.toThrow();
-    const event = travel.events.find((candidate) => candidate.placeId === "p_duomo")!;
+    const event = travel.events.find((candidate) => candidate.placeId === "milano_duomo")!;
     const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
-    const outbound = routes.find((route) => route.fromPlaceId === "p_hotel" && route.toPlaceId === "p_duomo" && route.mode === "walk")!;
-    const state = { day: 1, minute: 9 * 60, currentPlaceId: "p_hotel", hotelPlaceId: "p_hotel", travelBudget: 9 };
+    const outbound = routes.find((route) => route.fromPlaceId === "milano_hotel" && route.toPlaceId === "milano_duomo" && route.mode === "walk")!;
+    const state = { day: 1, minute: 9 * 60, currentPlaceId: "milano_hotel", hotelPlaceId: "milano_hotel", travelBudget: 9 };
     expect(planTravelEvent(state, event, outbound, taxi, place)).toEqual({ ok: false, reason: "budget" });
     expect(planTravelEvent({ ...state, travelBudget: 10 }, event, outbound, taxi, place).ok).toBe(true);
   });
 
   it("requires a usable route in each direction without inventing a reverse route", () => {
-    const routes = travel.routes.filter((route) => !(route.fromPlaceId === "p_duomo" && route.toPlaceId === "p_hotel" && route.mode === "walk"));
-    expect(() => validate({ ...travel, routes })).toThrow(/Missing usable directed route: p_duomo\/p_hotel/);
-    const walk = travel.routes.find((route) => route.fromPlaceId === "p_duomo" && route.toPlaceId === "p_hotel" && route.mode === "walk")!;
+    const routes = travel.routes.filter((route) => !(route.fromPlaceId === "milano_duomo" && route.toPlaceId === "milano_hotel" && route.mode === "walk"));
+    expect(() => validate({ ...travel, routes })).toThrow(/Missing usable directed route: milano_duomo\/milano_hotel/);
+    const walk = travel.routes.find((route) => route.fromPlaceId === "milano_duomo" && route.toPlaceId === "milano_hotel" && route.mode === "walk")!;
     expect(() => validate({ ...travel, routes: [...routes, { ...walk, mode: "taxi", cost: 10, minutes: 12 * 60 }] }))
-      .toThrow(/Missing usable directed route: p_duomo\/p_hotel/);
+      .toThrow(/Missing usable directed route: milano_duomo\/milano_hotel/);
     // A rental mode is an extra way: a pair reached only by it is missing for a party that has not rented.
     const rentalOnly = [...routes, { ...walk, mode: "rental_bicycle", minutes: 5 }];
     expect(() => validateTravelContent({ ...travel, routes: rentalOnly }, { hotelPlaceId: settings.hotelPlaceId }, "milano",
-      landmarks, backgrounds, { rentalModeIds: ["rental_bicycle"], sceneIds })).toThrow(/Missing usable directed route: p_duomo\/p_hotel/);
+      landmarks, backgrounds, { rentalModeIds: ["rental_bicycle"], sceneIds })).toThrow(/Missing usable directed route: milano_duomo\/milano_hotel/);
     expect(() => validateTravelContent({ ...travel, routes: rentalOnly }, { hotelPlaceId: settings.hotelPlaceId }, "milano",
       landmarks, backgrounds, { sceneIds })).not.toThrow();
   });
 
   it("requires the free zero-time route for events at the current place", () => {
-    const routes = travel.routes.filter((route) => !(route.fromPlaceId === "p_hotel" && route.toPlaceId === "p_hotel"));
-    expect(() => validate({ ...travel, routes })).toThrow(/Missing same-place route: p_hotel/);
+    const routes = travel.routes.filter((route) => !(route.fromPlaceId === "milano_hotel" && route.toPlaceId === "milano_hotel"));
+    expect(() => validate({ ...travel, routes })).toThrow(/Missing same-place route: milano_hotel/);
   });
 
   it("allows explicitly pending city content only in an unpublished prototype", () => {
@@ -87,7 +87,7 @@ describe("Milan travel data references", () => {
   });
 
   it("rejects a map event without its scene (a date's too: stage 4b), wrong background or hotel", () => {
-    const date = travel.events.find((event) => event.id === "milano_walk_01")!;
+    const date = travel.events.find((event) => event.id === "mi_milano_walk_01")!;
     expect(sceneIds).toContain(date.id);
     expect(() => validateTravelContent(travel, { hotelPlaceId: settings.hotelPlaceId }, "milano", landmarks, backgrounds,
       { sceneIds: sceneIds.filter((id) => id !== date.id) })).toThrow(`Travel event without its scene (a # scene knot of its ID with no # at:): ${date.id}`);

@@ -19,7 +19,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // tap on a line still being written completes it without changing the save,
   // the second tap goes on to the next line.
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   // The talk's tools (at the scene's lower left, DialogueControls) hold the harmless 「隠す」 as in every scene.
   await expect(page.getByRole("group", { name: "会話の操作" }).getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
@@ -193,8 +193,8 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // Both are done scenes (the quiz is a scene since docs/17 stage 2c-2).
   const free = await ops.toFreeTimeThroughScenes(page);
   expect(free.counts).toEqual({ milano_stories: 1 });
-  expect(free.doneSceneIds).toEqual(["milano_duomo_01", "duomo_string"]);
-  expect(free.inventory.blue_pick).toBe("held");
+  expect(free.doneSceneIds).toEqual(["mi_milano_duomo_01", "mi_milano_duomo_string"]);
+  expect(free.inventory.mi_milano_blue_pick).toBe("held");
   const cleared = await ops.openRecords(page);
   // 旅の記録 of a journey without posts is its 「写真」 alone (2026-11-27: 「体験」 made the SNS).
   await expect(cleared.getByRole("heading", { name: /^写真/u })).toBeVisible();
@@ -207,15 +207,15 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   // readers in the row) then starts it once; a tap landing on the travel transition that opens does not
   // read the date's first line on unseen: the transition takes taps while it shows (H22), and taps are
   // held for a moment when a story scene starts (lines appear whole here, as with 文字送り「一括表示」).
-  const novecentoCard = await ops.selectDestination(page, "p_novecento");
+  const novecentoCard = await ops.selectDestination(page, "milano_novecento");
   await expect(novecentoCard).toHaveAttribute("data-armed", "true");
   const beforeDate = await readSave(page);
-  await ops.doubleTap(page, await ops.centerOf(ops.destination(page, "p_novecento")));
-  await expect(page.getByTestId("travel-menu").getByTestId("travel-place-p_novecento")).toHaveAttribute("data-selected", "true");
+  await ops.doubleTap(page, await ops.centerOf(ops.destination(page, "milano_novecento")));
+  await expect(page.getByTestId("travel-menu").getByTestId("travel-place-milano_novecento")).toHaveAttribute("data-selected", "true");
   expect((await readSave(page)).revision, "a double tap on the chosen card does not depart").toBe(beforeDate.revision);
   await ops.holdClock(page);
   await ops.pressGo(ops.wayButton(novecentoCard));
-  await expect.poll(async () => (await readSave(page)).activeScene?.sceneId).toBe("milano_novecento_date_01");
+  await expect.poll(async () => (await readSave(page)).activeScene?.sceneId).toBe("mi_milano_novecento_date_01");
   const started = await readSave(page);
   expect(started.revision).toBe(beforeDate.revision + 1);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
@@ -335,7 +335,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
   await ops.settled(page);
   expect(await readSave(page)).toEqual(finished);
   // Its # on_done: count dates.
-  expect(finished.doneSceneIds).toContain("milano_novecento_date_01");
+  expect(finished.doneSceneIds).toContain("mi_milano_novecento_date_01");
   expect(finished.counts).toMatchObject({ dates: 1 });
   expect(finished.memories.length).toBeGreaterThan(0);
   expectNoActiveScene(finished);
@@ -350,7 +350,7 @@ test("a new Milan journey walks to the Duomo, plays its scene (guide, observatio
 // (each line is a new element: the focus fell to the page, and every line needed a Tab first).
 test("Enter on a line reads on, and the next line keeps the keyboard", { tag: tier.gate }, async ({ page }) => {
   await ops.startJourney(page);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   const line = page.getByTestId("dialogue-text");
   await expect(line).toHaveAttribute("data-ready", "true");
@@ -369,11 +369,11 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   await page.clock.install();
   await ops.startJourney(page, "milano");
   const before = await readSave(page);
-  const card = await ops.selectDestination(page, "p_supper");
+  const card = await ops.selectDestination(page, "milano_supper");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  const walk = card.getByTestId("travel-mode-milano_last_supper_01-walk");
-  const tram = card.getByTestId("travel-mode-milano_last_supper_01-tram");
-  const go = card.getByTestId("travel-go-milano_last_supper_01");
+  const walk = card.getByTestId("travel-mode-mi_milano_last_supper_01-walk");
+  const tram = card.getByTestId("travel-mode-mi_milano_last_supper_01-tram");
+  const go = card.getByTestId("travel-go-mi_milano_last_supper_01");
   await expect(walk).toBeEnabled();
   await expect(tram).toBeEnabled();
   await expect(tram).toContainText("路面電車");
@@ -400,7 +400,7 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   await expect(transition.locator(".is-tram svg")).toHaveCount(1);
   const arrived = await readSave(page);
   expect(arrived.revision).toBe(before.revision + 1);
-  expect(arrived.travel).toMatchObject({ currentPlaceId: "p_supper", minute: before.travel.minute + 18 });
+  expect(arrived.travel).toMatchObject({ currentPlaceId: "milano_supper", minute: before.travel.minute + 18 });
   expect(arrived.travelBudget).toBe(before.travelBudget - 5);
   await page.clock.resume();
   await expect(transition).toHaveCount(0);

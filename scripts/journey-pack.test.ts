@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { JOURNEYS_WITHOUT_PREFIX, onlyJourneys, packProblems } from "./journey-pack";
+import { onlyJourneys, packProblems } from "./journey-pack";
 
 // npm run journey:pack (編パック計画の段階2e): which journeys can become a pack, and which journeys its tests take.
 
@@ -15,11 +15,12 @@ describe("what stops a pack", () => {
     expect(packProblems({ journeyId: "kyoto", manifest: { ...ready, status: "preparing" }, unprefixed: [] })).toEqual([expect.stringContaining("「京都編」は準備中です")]);
   });
 
-  it("asks every journey but those from before the prefix for its prefix, and its IDs to carry it", () => {
+  it("asks every journey for its prefix, and its IDs to carry it", () => {
     expect(packProblems({ journeyId: "kyoto", manifest: { nameJa: "京都編", status: "available" }, unprefixed: [] }))
       .toEqual([expect.stringContaining("authoring.eventPrefix")]);
-    expect(JOURNEYS_WITHOUT_PREFIX).toEqual(["milano"]);
-    expect(packProblems({ journeyId: "milano", manifest: { nameJa: "ミラノ編", status: "available" }, unprefixed: [] })).toEqual([]);
+    // Milan has had its prefix (mi) since 2026-12-11; no journey goes without one.
+    expect(packProblems({ journeyId: "milano", manifest: { nameJa: "ミラノ編", status: "available" }, unprefixed: [] }))
+      .toEqual([expect.stringContaining("authoring.eventPrefix")]);
     const ids = Array.from({ length: 12 }, (_, index) => `ID without the journey prefix: id_${index}`);
     const [problem] = packProblems({ journeyId: "kyoto", manifest: ready, unprefixed: ids });
     expect(problem).toContain("12 件");

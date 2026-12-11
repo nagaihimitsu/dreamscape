@@ -9,14 +9,14 @@ import { sceneOffered, meetScene } from "../../tests/fixtures/scene-moment";
 // An inserted scene of a place file (the Galleria's wish, met in its first observation after the Duomo and the Galleria). The
 // catalog form with a quiz, a lottery and catalog options was removed (docs/17 stage 1); a scene's tags are tested with the
 // sample journey (tests/sample_trip/place-file.test.ts, condition-records.test.ts).
-const WISH = "galleria_fortune";
+const WISH = "mi_milano_galleria_fortune";
 
 let completedGalleria: GameState | undefined;
 /** Reach Galleria using the current journey rather than a historical save. */
 function galleriaReady(): GameState {
   if (!completedGalleria) {
     let state = createGame();
-    for (const id of ["milano_duomo_01", "milano_galleria_01"]) state = finishMapScene(state, id);
+    for (const id of ["mi_milano_duomo_01", "mi_milano_galleria_01"]) state = finishMapScene(state, id);
     completedGalleria = validateGameState(state);
   }
   return structuredClone(completedGalleria);
@@ -55,7 +55,7 @@ describe("travel encounters (a place file's scene)", () => {
     const ended = untilEnd(restored(chosen));
     const done = restored(finishScene(ended, ended.revision));
     // Met while observing (# at: observe), it goes back to the Galleria's scene at its observation (docs/17 stage 3a).
-    expect(done.activeScene).toMatchObject({ sceneId: "milano_galleria_01", call: "observe" });
+    expect(done.activeScene).toMatchObject({ sceneId: "mi_milano_galleria_01", call: "observe" });
     expect(done.seenSceneIds).toContain(WISH);
     expect(done.doneSceneIds).toContain(WISH);
     expect(finishScene(done, ended.revision)).toBe(done);

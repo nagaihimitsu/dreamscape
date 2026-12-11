@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // ノヴェチェント美術館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_novecento_date_01
+::: memory mi_milano_memory_novecento_date_01
 title: A Name Written in the Air
 description: The last stroke stopped in midair.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_novecento_date_01 ===
+=== mi_milano_novecento_date_01 ===
 # scene
 # title: A Name Written in the Air
-# when: done milano_duomo_01
+# when: done mi_milano_duomo_01
 # on_done: count dates
-# background: milano_novecento_date
+# background: mi_milano_novecento_date
 # speaker: narrator
 Museo del Novecento. She had been following Fontana's neon lines with her eyes. Then she drew a small curve in the air with her finger.
 # speaker: heroine
@@ -79,7 +79,7 @@ It's really my own name. If I write it all, it feels like I'm drawing on the wal
 
 * [“My hand is free, if you want.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         That's a bit too close. I want to write somewhere a little bigger.
@@ -92,7 +92,7 @@ It's really my own name. If I write it all, it feels like I'm drawing on the wal
 
 * [“I'll remember just the last stroke.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         That alone could be anyone's name. Maybe today I'll just say my name out loud.
@@ -104,7 +104,7 @@ It's really my own name. If I write it all, it feels like I'm drawing on the wal
 
 * [“Disappearing is part of the art.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         It's embarrassing when you call it “art” so fast. I just want to play.

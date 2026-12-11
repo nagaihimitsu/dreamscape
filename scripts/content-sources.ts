@@ -885,7 +885,7 @@ export function cityLayer(sources: ContentSources, cityId: string): ContentLayer
   return journeyLayer(sources, journeys[0].id);
 }
 
-/** Root-relative posix path for messages, e.g. `journeys/milano/content/cities/milano/milano_darsena.ink`. */
+/** Root-relative posix path for messages, e.g. `journeys/milano/content/cities/milano/mi_milano_darsena.ink`. */
 export function displayPath(root: string, file: string): string {
   return toPosix(path.relative(root, file));
 }

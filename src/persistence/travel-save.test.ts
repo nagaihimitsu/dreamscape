@@ -27,29 +27,29 @@ describe("travel save and concurrency", () => {
   it("rejects a mode without a route here, or one the journey does not declare, without charging or moving", () => {
     const state = createGame();
     for (const mode of ["tram", "bus"]) {
-      expect(milanoTravelCatalog.routes.some((route) => route.fromPlaceId === "p_hotel" && route.toPlaceId === "p_duomo" && route.mode === mode)).toBe(false);
-      expect(getTravelEventAvailability(state, "milano_duomo_01", mode)).toEqual({ available: false, reason: "この移動経路はまだ利用できません。" });
-      expect(beginTravelEvent(state, "milano_duomo_01", mode, state.revision)).toBe(state);
+      expect(milanoTravelCatalog.routes.some((route) => route.fromPlaceId === "milano_hotel" && route.toPlaceId === "milano_duomo" && route.mode === mode)).toBe(false);
+      expect(getTravelEventAvailability(state, "mi_milano_duomo_01", mode)).toEqual({ available: false, reason: "この移動経路はまだ利用できません。" });
+      expect(beginTravelEvent(state, "mi_milano_duomo_01", mode, state.revision)).toBe(state);
     }
   });
 
   it("resumes a reserved scene without consuming the route twice and settles its time once", () => {
     const storage = new MemoryStorage();
     const initial = createGame();
-    const started = beginTravelEvent(initial, "milano_duomo_01", "walk", initial.revision);
-    const route = milanoTravelCatalog.routes.find((item) => item.fromPlaceId === "p_hotel" && item.toPlaceId === "p_duomo" && item.mode === "walk")!;
-    expect(started.travel.currentPlaceId).toBe("p_duomo");
+    const started = beginTravelEvent(initial, "mi_milano_duomo_01", "walk", initial.revision);
+    const route = milanoTravelCatalog.routes.find((item) => item.fromPlaceId === "milano_hotel" && item.toPlaceId === "milano_duomo" && item.mode === "walk")!;
+    expect(started.travel.currentPlaceId).toBe("milano_duomo");
     expect(started.travel.minute).toBe(initial.travel.minute + route.minutes);
     expect(started.travelBudget).toBe(initial.travelBudget - route.cost);
-    expect(started.travel.activeEvent?.eventId).toBe("milano_duomo_01");
+    expect(started.travel.activeEvent?.eventId).toBe("mi_milano_duomo_01");
     expect(saveGame(storage, initial).ok).toBe(true);
     expect(saveGame(storage, started, initial).ok).toBe(true);
     const loaded = loadGame(storage);
     expect(loaded.status).toBe("loaded");
     if (loaded.status !== "loaded") throw new Error("travel save did not load");
     expect(loaded.state).toEqual(started);
-    expect(beginTravelEvent(loaded.state, "milano_duomo_01", "walk", initial.revision)).toBe(loaded.state);
-    expect(beginTravelEvent(loaded.state, "milano_duomo_01", "walk", loaded.state.revision)).toBe(loaded.state);
+    expect(beginTravelEvent(loaded.state, "mi_milano_duomo_01", "walk", initial.revision)).toBe(loaded.state);
+    expect(beginTravelEvent(loaded.state, "mi_milano_duomo_01", "walk", loaded.state.revision)).toBe(loaded.state);
     const endMinute = loaded.state.travel.activeEvent!.endMinute;
     const completed = completeMainEvent(loaded.state);
     expect(completed.travel.minute).toBe(endMinute);
@@ -62,10 +62,10 @@ describe("travel save and concurrency", () => {
   it("keeps the first committed travel branch when a second tab uses a stale snapshot", () => {
     const storage = new MemoryStorage();
     const initial = createGame();
-    const first = beginTravelEvent(initial, "milano_duomo_01", "walk", initial.revision);
-    const second = beginTravelEvent(initial, "milano_galleria_01", "walk", initial.revision);
-    expect(first.travel.activeEvent?.eventId).toBe("milano_duomo_01");
-    expect(second.travel.activeEvent?.eventId).toBe("milano_galleria_01");
+    const first = beginTravelEvent(initial, "mi_milano_duomo_01", "walk", initial.revision);
+    const second = beginTravelEvent(initial, "mi_milano_galleria_01", "walk", initial.revision);
+    expect(first.travel.activeEvent?.eventId).toBe("mi_milano_duomo_01");
+    expect(second.travel.activeEvent?.eventId).toBe("mi_milano_galleria_01");
     expect(saveGame(storage, initial).ok).toBe(true);
     expect(saveGame(storage, first, initial).ok).toBe(true);
     const committed = storage.getItem(SAVE_KEY);
@@ -79,7 +79,7 @@ describe("travel save and concurrency", () => {
     (kind) => {
       const storage = new MemoryStorage();
       const initial = createGame();
-      const state = structuredClone(beginTravelEvent(initial, "milano_duomo_01", "walk", initial.revision));
+      const state = structuredClone(beginTravelEvent(initial, "mi_milano_duomo_01", "walk", initial.revision));
       if (kind === "unknown-place") state.travel.currentPlaceId = "missing_place";
       if (kind === "unknown-event") state.travel.activeEvent!.eventId = "missing_event";
       if (kind === "wrong-scene") state.activeScene = null;
@@ -95,24 +95,24 @@ describe("travel save and concurrency", () => {
   it("starts the date once and preserves the same active date after reload", () => {
     const storage = new MemoryStorage();
     const initial = createGame();
-    const tourist = beginTravelEvent(initial, "milano_duomo_01", "walk", initial.revision);
+    const tourist = beginTravelEvent(initial, "mi_milano_duomo_01", "walk", initial.revision);
     const menu = completeMainEvent(tourist);
-    expect(getTravelEventAvailability(menu, "milano_san_satiro_date_01", "walk").available).toBe(true);
-    const date = beginTravelEvent(menu, "milano_san_satiro_date_01", "walk", menu.revision, () => 1);
-    expect(date.activeScene?.sceneId).toBe("milano_san_satiro_date_01");
-    expect(date.occasion).toMatchObject({ kind: "scene", sceneId: "milano_san_satiro_date_01", eventId: "milano_san_satiro_date_01" });
+    expect(getTravelEventAvailability(menu, "mi_milano_san_satiro_date_01", "walk").available).toBe(true);
+    const date = beginTravelEvent(menu, "mi_milano_san_satiro_date_01", "walk", menu.revision, () => 1);
+    expect(date.activeScene?.sceneId).toBe("mi_milano_san_satiro_date_01");
+    expect(date.occasion).toMatchObject({ kind: "scene", sceneId: "mi_milano_san_satiro_date_01", eventId: "mi_milano_san_satiro_date_01" });
     expect(saveGame(storage, menu).ok).toBe(true);
     expect(saveGame(storage, date, menu).ok).toBe(true);
     const loaded = loadGame(storage);
     expect(loaded.status).toBe("loaded");
     if (loaded.status !== "loaded") throw new Error("date save did not load");
     expect(loaded.state).toEqual(date);
-    expect(beginTravelEvent(loaded.state, "milano_san_satiro_date_01", "walk", menu.revision)).toBe(loaded.state);
+    expect(beginTravelEvent(loaded.state, "mi_milano_san_satiro_date_01", "walk", menu.revision)).toBe(loaded.state);
   });
 
   it("allows a free walk and basic lodging with zero budget", () => {
     const initial = createGame();
-    const state = { ...initial, travelBudget: 0, travel: { ...initial.travel, currentPlaceId: "p_duomo", minute: 21 * 60 } };
+    const state = { ...initial, travelBudget: 0, travel: { ...initial.travel, currentPlaceId: "milano_duomo", minute: 21 * 60 } };
     const slept = sleepAtHotel(state, "walk", state.revision);
     expect(slept.travel).toMatchObject({ currentPlaceId: state.travel.hotelPlaceId, day: 2, minute: 9 * 60 });
     expect(slept.travelBudget).toBe(0);
@@ -128,21 +128,21 @@ describe("travel save and concurrency", () => {
   });
 
   it("reserves an actual two-leg paid return when walking would be too late, reloads and pays once", () => {
-    const homeRoutes = getTravelHomeRoutes(createGame(), "p_prada");
+    const homeRoutes = getTravelHomeRoutes(createGame(), "milano_prada");
     // Prada → hotel: walking 46 minutes, tram 24 direct, taxi direct, and a taxi to the Duomo then a short walk (cheaper than the direct taxi).
-    const viaTaxi = homeRoutes.find((route) => route.mode === "taxi" && route.viaPlaceId === "p_duomo")!;
+    const viaTaxi = homeRoutes.find((route) => route.mode === "taxi" && route.viaPlaceId === "milano_duomo")!;
     const directTaxi = homeRoutes.find((route) => route.mode === "taxi" && route.viaPlaceId === undefined)!;
     const tram = homeRoutes.find((route) => route.mode === "tram")!;
     const walk = homeRoutes.find((route) => route.mode === "walk")!;
-    const firstLeg = milanoTravelCatalog.routes.find((route) => route.fromPlaceId === "p_prada" && route.toPlaceId === "p_duomo" && route.mode === "taxi")!;
-    const secondLeg = milanoTravelCatalog.routes.find((route) => route.fromPlaceId === "p_duomo" && route.toPlaceId === "p_hotel" && route.mode === "walk")!;
+    const firstLeg = milanoTravelCatalog.routes.find((route) => route.fromPlaceId === "milano_prada" && route.toPlaceId === "milano_duomo" && route.mode === "taxi")!;
+    const secondLeg = milanoTravelCatalog.routes.find((route) => route.fromPlaceId === "milano_duomo" && route.toPlaceId === "milano_hotel" && route.mode === "walk")!;
     expect(viaTaxi.minutes).toBe(firstLeg.minutes + secondLeg.minutes);
     expect(viaTaxi.cost).toBe(firstLeg.cost + secondLeg.cost);
     expect(viaTaxi.cost).toBeLessThan(directTaxi.cost);
 
     const initial = createGame();
     // 20:25 after waiting: walking and the tram arrive after 21:00, the direct taxi costs more than the budget.
-    const atPrada = { ...initial, travelBudget: viaTaxi.cost, travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 19 * 60 + 55 } };
+    const atPrada = { ...initial, travelBudget: viaTaxi.cost, travel: { ...initial.travel, currentPlaceId: "milano_prada", minute: 19 * 60 + 55 } };
     const reserved = waitForTravel(atPrada, 30, atPrada.revision);
     expect(reserved).not.toBe(atPrada);
     expect(reserved.travel.minute + walk.minutes).toBeGreaterThan(21 * 60);
@@ -163,7 +163,7 @@ describe("travel save and concurrency", () => {
     expect(loaded.state).toEqual(reserved);
     const slept = sleepAtHotel(loaded.state, "taxi", loaded.state.revision);
     expect(slept.travelBudget).toBe(0);
-    expect(slept.travel).toMatchObject({ currentPlaceId: "p_hotel", day: 2, minute: 540, returnReserve: 0 });
+    expect(slept.travel).toMatchObject({ currentPlaceId: "milano_hotel", day: 2, minute: 540, returnReserve: 0 });
     expect(sleepAtHotel(slept, "taxi", loaded.state.revision)).toBe(slept);
     expect(saveGame(storage, slept, loaded.state).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: slept });
@@ -172,7 +172,7 @@ describe("travel save and concurrency", () => {
   it("protects a save whose fare reserve was reduced below the required return fare", () => {
     const initial = createGame();
     const atPrada = { ...initial, travelBudget: 5,
-      travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 19 * 60 + 50 } };
+      travel: { ...initial.travel, currentPlaceId: "milano_prada", minute: 19 * 60 + 50 } };
     const reserved = waitForTravel(atPrada, 30, atPrada.revision);
     expect(reserved.travel.returnReserve).toBeGreaterThan(0);
     const storage = new MemoryStorage();
@@ -186,7 +186,7 @@ describe("travel save and concurrency", () => {
   it("disallows a late return when an affordable on-time route exists", () => {
     const initial = createGame();
     const state = { ...initial, travelBudget: 5,
-      travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 20 * 60 + 20, returnReserve: 5 } };
+      travel: { ...initial.travel, currentPlaceId: "milano_prada", minute: 20 * 60 + 20, returnReserve: 5 } };
     expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
     expect(sleepAtHotel(state, "tram", state.revision).travel.day).toBe(2);
   });

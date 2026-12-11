@@ -15,11 +15,11 @@ import { isTravelEventVisible } from "./travel-game";
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
   // Debug's free time at the Duomo after Milan's clear (a map event opens its scene now, docs/17 stage 3c-2: no running scene to strip).
-  return validateGameState(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
+  return validateGameState(createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
 }
 
-const recoveryId = "milano_recovery_01";
-const confessionId = "milano_confession_01";
+const recoveryId = "mi_milano_recovery_01";
+const confessionId = "mi_milano_confession_01";
 
 /** Milan's dates on its map (docs/17 stage 4b: scenes the map starts). */
 const milanDates = cityDateSceneIds("milano");
@@ -119,7 +119,7 @@ describe("Milan's relationship recovery after a refused confession (2026-11-29)"
     expect(visible(free, recoveryId)).toBe(true);
     expect(momentSceneAvailability(free, recoveryId)).toEqual({ available: true, reason: "" });
     // A relationship that is settled, too.
-    const settled = withPlayed({ ...free, ...relationshipAt.accepted }, ["milano_cafe_01", "milano_walk_01", "milano_night_01"]);
+    const settled = withPlayed({ ...free, ...relationshipAt.accepted }, ["mi_milano_cafe_01", "mi_milano_walk_01", "mi_milano_night_01"]);
     expect(canConfessSuccessfully(settled)).toBe(true);
     expect(visible(settled, recoveryId)).toBe(true);
     // Not even the ending closes it (docs/17 stage 4b: a date the couple no longer has is written `# when: not couple`).

@@ -219,7 +219,7 @@ export function createJourney(root: string, options: NewJourneyOptions): Created
     if (authoring?.eventPrefix === prefix)
       throw new Error(`IDの接頭辞「${prefix}」は旅行編「${manifest.id}」が使っています（${displayPath(root, manifest.file)} の authoring.eventPrefix）。--prefix で別の接頭辞を指定してください。`);
   }
-  // Also the ID families of journeys that declare no prefix (e.g. Milano's milano_…) and of the shared data.
+  // Also the ID families that no prefix declares: places (a city ID, e.g. milano_duomo), the shared data.
   const family = idWithPrefix(sources, prefix);
   if (family)
     throw new Error(`IDの接頭辞「${prefix}」で始まるIDがすでにあります（${family.where} の「${family.id}」）。--prefix で別の接頭辞を指定してください。`);

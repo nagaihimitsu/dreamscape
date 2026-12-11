@@ -88,25 +88,25 @@ describe("a confession's moment with the 「交際開始」 screen (3.9 (c))", (
   /** Milan after its first sightseeing and a date, with the values a confession needs: the confession, departed to from the map. */
   function confessionDate(then: SceneThen): GameState {
     // The confession's head then: (as its knot would write it; here in memory, on the real knot of the Darsena's place file).
-    const existing = (scenes as SceneEntry[]).find((scene) => scene.id === "milano_confession_01")!;
+    const existing = (scenes as SceneEntry[]).find((scene) => scene.id === "mi_milano_confession_01")!;
     const before = existing.then;
     existing.then = then;
     undo.push(() => { existing.then = before; });
     // Debug's free time at the Duomo after Milan's clear (a map event opens its scene, docs/17 stage 3c-2: no running scene to strip).
-    let state = restore(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", ...relationshipAt.accepted, roll: "positive" }));
+    let state = restore(createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", ...relationshipAt.accepted, roll: "positive" }));
     // The confession needs three dates done (romance/progression.json).
-    for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) state = restore(playDate(state, dateId));
-    const trip = restore(applyPlayerAction(state, (current) => beginTravelEvent(current, "milano_confession_01", "walk", current.revision, () => 0), () => 0));
-    expect(trip.occasion).toMatchObject({ kind: "scene", sceneId: "milano_confession_01", parts: ["scene"],
+    for (const dateId of ["mi_milano_cafe_01", "mi_milano_brera_date_01", "mi_milano_la_scala_date_01"]) state = restore(playDate(state, dateId));
+    const trip = restore(applyPlayerAction(state, (current) => beginTravelEvent(current, "mi_milano_confession_01", "walk", current.revision, () => 0), () => 0));
+    expect(trip.occasion).toMatchObject({ kind: "scene", sceneId: "mi_milano_confession_01", parts: ["scene"],
       then: "move" in then ? { move: then.move } : { scene: then.scene } });
     return trip;
   }
 
   it("shows the screen before a then: of the accepted confession date; its 「街歩きへ」 then moves on, and a reload keeps the screen", () => {
-    const trip = confessionDate({ move: "p_duomo" });
+    const trip = confessionDate({ move: "milano_duomo" });
     const screen = playUntil(trip, (state) => state.occasion?.romanceEnding === true);
     expect(screen.confessionStatus).toBe("accepted");
-    expect(screen.occasion).toMatchObject({ at: "main:scene", ran: ["scene"], then: { move: "p_duomo" } });
+    expect(screen.occasion).toMatchObject({ at: "main:scene", ran: ["scene"], then: { move: "milano_duomo" } });
     expect(screenFor(screen)).toBe("romance_ending");
     expect(resultExitLabel(screen)).toBeUndefined();
     const storage = new MemoryStorage();
@@ -114,7 +114,7 @@ describe("a confession's moment with the 「交際開始」 screen (3.9 (c))", (
     expect(loadGame(storage)).toEqual({ status: "loaded", state: screen });
     const moved = restore(closeRomanceEnding(screen, screen.revision, () => 0));
     expect(moved.occasion?.romanceEnding).toBeUndefined();
-    expect(moved.travel.currentPlaceId).toBe("p_duomo");
+    expect(moved.travel.currentPlaceId).toBe("milano_duomo");
   });
 
   it("shows the screen before a then: <epilogue scene> of the accepted confession date; its 「街歩きへ」 then opens the epilogue", () => {

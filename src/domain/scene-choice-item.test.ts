@@ -5,7 +5,7 @@ import { applyChoiceEffects, choiceDisplay } from "./scene-effects";
 // A choice's `# item: <item ID>` (2026-11-27): the item is held from the choice on, as a scene's `# on_done: item` gives it;
 // an item recorded already (held, given, used, left behind) stays as it is, so a second time never gives it twice.
 
-const ITEM = "galleria_ticket";
+const ITEM = "mi_milano_galleria_ticket";
 const option = { id: "take", knot: "x_talk", items: [ITEM] };
 
 describe("a choice's # item:", () => {

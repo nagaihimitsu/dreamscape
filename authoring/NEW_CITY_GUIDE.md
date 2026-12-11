@@ -473,7 +473,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：`npm run content:build`（ファイルがないと止まる。CC BY・CC0・パブリックドメインでないライセンス、名前とページの食い違い、`credits` がないことは注意が出る）。E2E は `ops.beginJourney` がムービーを飛ばす。実機で音が出るか見る（ブラウザが音を拒むと消音で流れ、「音を出す」が出る）。
 - インド編では：`assets/movies/gt_opening.mp4`（15秒。#108）。写真8枚と音楽1曲を `credits` に書いている。コードで作った動画で、元のファイルと作り直し方は [movies/opening/](../journeys/golden_triangle/authoring/movies/opening/README.md)。
 - エジプト編では：`assets/movies/eg_opening.mp4`（15秒。#490 で元を作り、写真がそろってから入れた）。写真7枚と音楽1曲を `credits` に書いている。インド編と同じくコードで作り、今のデザインの決まり（白と灰色、すりガラス）に合わせた。夜のナイルの灯りは写真ではなく計算で描き、全編を立体のカメラで飛ぶ（光の立体のピラミッドも建つ。4.27MB）。元のファイルは [movies/opening/](../journeys/egypt/authoring/movies/opening/README.md)。
-- ミラノ編では：`assets/movies/milano_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](../journeys/milano/authoring/movies/opening/README.md)。
+- ミラノ編では：`assets/movies/mi_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](../journeys/milano/authoring/movies/opening/README.md)。
 
 ### 手順21. バランスを調整する
 

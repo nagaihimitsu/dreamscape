@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // サン・マウリツィオ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_maurizio_date_sound
+::: memory mi_milano_memory_maurizio_date_sound
 title: 別々に見て、ここで会う
 description: 仕切りの両側を見て、色を一つずつ持ち寄った。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_maurizio_date_sound ===
+=== mi_milano_maurizio_date_sound ===
 # scene
 # title: 別々に見て、ここで会う
-# when: done milano_castello_01
+# when: done mi_milano_castello_01
 # on_done: count dates
-# background: milano_san_maurizio_sound
+# background: mi_milano_san_maurizio_sound
 # speaker: narrator
 サン・マウリツィオ教会の内部は壁で二つに分かれている。
 # speaker: narrator
@@ -82,7 +82,7 @@ description: 仕切りの両側を見て、色を一つずつ持ち寄った。
 
 * [「じゃあ二色とも聞く」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         混ぜる前の色は戻せないな。今覚えてるほうだけでもいい？
@@ -95,7 +95,7 @@ description: 仕切りの両側を見て、色を一つずつ持ち寄った。
 
 * [「僕は待ってる間の色にする」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         それはずるい。あなたが絵を見て選んだのを聞きたかった
@@ -107,7 +107,7 @@ description: 仕切りの両側を見て、色を一つずつ持ち寄った。
 
 * [「次は二人で同じ青を探そう」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         今日だけは違うまま帰ろうよ。わたしの青、もう少し貸さないでおく

@@ -37,7 +37,7 @@
     "captionJa": "ミラノ ／ ドゥオモ"
   },
   "openingMovie": {
-    "videoPath": "assets/movies/milano_opening.mp4",
+    "videoPath": "assets/movies/mi_opening.mp4",
     "credits": [
       {
         "useJa": "写真：ドゥオモ（ミラノ大聖堂）の正面",
@@ -121,5 +121,10 @@
         "changesJa": "曲の頭（最初の音の直前の0.98秒）から15秒を切り出し、終わりの1.2秒を小さくして消した。音の大きさをゲームの音楽にそろえ（約 -20 LUFS）、AAC に変換。"
       }
     ]
+  },
+  "authoring": {
+    "eventPrefix": "mi",
+    "observationFile": "journeys/milano/authoring/drafts/observation-cards.json",
+    "imageDirectory": "assets/tourism"
   }
 }

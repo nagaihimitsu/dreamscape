@@ -22,12 +22,12 @@ describe("reasoning quiz content contract", () => {
     const result = await buildContent(fixture, false);
     const scene = (id: string) => result.scenes.scenes.find((item) => item.id === id)!;
     const landmarkOf = (sceneId: string) => result.tourism.landmarks.find((landmark) => landmark.id === landmarkOfMapScene(sceneId)?.id)!;
-    expect(landmarkOf("milano_la_scala_b01").id).toBe("la_scala_case");
-    expect(scene("milano_la_scala_b01").reasoning).toMatchObject({ kind: "contradiction", correctClueIds: ["scala_mobile"] });
-    expect(landmarkOf("milano_brera_c01").id).toBe("brera_case");
-    expect(scene("milano_brera_c01").reasoning?.kind).toBe("connection");
-    expect(new Set(scene("milano_brera_c01").reasoning!.correctClueIds)).toEqual(new Set(["brera_colours", "brera_show"]));
-    for (const id of ["milano_la_scala_b01", "milano_brera_c01"]) {
+    expect(landmarkOf("mi_milano_la_scala_b01").id).toBe("milano_la_scala_case");
+    expect(scene("mi_milano_la_scala_b01").reasoning).toMatchObject({ kind: "contradiction", correctClueIds: ["mi_milano_scala_mobile"] });
+    expect(landmarkOf("mi_milano_brera_c01").id).toBe("milano_brera_case");
+    expect(scene("mi_milano_brera_c01").reasoning?.kind).toBe("connection");
+    expect(new Set(scene("mi_milano_brera_c01").reasoning!.correctClueIds)).toEqual(new Set(["mi_milano_brera_colours", "mi_milano_brera_show"]));
+    for (const id of ["mi_milano_la_scala_b01", "mi_milano_brera_c01"]) {
       const { quiz, reasoning } = scene(id);
       expect(quiz).toHaveLength(3);
       expect(reasoning!.correctClueIds.every((clue) => reasoning!.caseClueIds.includes(clue))).toBe(true);
@@ -37,7 +37,7 @@ describe("reasoning quiz content contract", () => {
       }
     }
     // Milan's regular stops' scenes have no reasoning round (the Last Supper's is an ordinary three-question quiz).
-    for (const sceneId of ["milano_duomo_01", "milano_galleria_01", "milano_last_supper_01", "milano_castello_01"]) {
+    for (const sceneId of ["mi_milano_duomo_01", "mi_milano_galleria_01", "mi_milano_last_supper_01", "mi_milano_castello_01"]) {
       expect(scene(sceneId).reasoning).toBeUndefined();
       expect(scene(sceneId).quiz).toHaveLength(3);
     }
@@ -45,7 +45,7 @@ describe("reasoning quiz content contract", () => {
 
   it("keeps C's combined conclusion an interpretation, and no line of the scene gives the choice away", async () => {
     const result = await buildContent(fixture, false);
-    const brera = result.scenes.scenes.find((scene) => scene.id === "milano_brera_c01")!;
+    const brera = result.scenes.scenes.find((scene) => scene.id === "mi_milano_brera_c01")!;
     const conclusion = brera.quiz![brera.reasoning!.roundIndex];
     expect(conclusion.sources?.some((source) => source.claimType === "interpretation")).toBe(true);
     expect(sceneStory(result, brera.story.knot ?? brera.id)).not.toMatch(/[A-C]が正解|正解は[A-C]/);
