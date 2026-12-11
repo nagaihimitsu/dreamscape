@@ -2,11 +2,12 @@ INCLUDE modules.ink
 -> DONE
 
 // アクバル廟のデート（二人きり。ほかに出るのは猿とブラックバックと、番人が少し。噛み合いの選択は2回）。
-// デリーで買った雨の匂いの小瓶（gt_delhi_rain_attar）を持っていれば、猿が盗むのはそれ。
+// 猿が盗むのは、デリーで買った雨の匂いの小瓶（gt_delhi_rain_attar）。デリーを終えるのに要るジャマー・マスジドの場面が
+// 必ず渡すので、ここでは必ず持っている。持っていないときのサングラスの道は、遊びでは起きないので消した（2026-12-12、作者の判断）。
+// cond("item gt_delhi_rain_attar held") は残す：ミニゲームの結果（弾いた・届かなかった）が小瓶を使うことの保証（docs/13 4.2）。
 // 猿への応じ方（取引・追う・待つ）は手伝いの knot の選択（関係値はここ）。どれでも最後に猿が盗んだ物を落とし、
-// ミニゲーム「猿の落とし物」（# minigame: monkey_catch、手伝いの knot gt_agra_akbar_tomb_monkey_catch_*）で受け止める。
+// ミニゲーム「猿の落とし物」（# minigame: monkey_catch、手伝いの knot gt_agra_akbar_tomb_monkey_catch_attar）で受け止める。
 // 小瓶を受け止められなければ（fumbled・missed）瓶が割れて小瓶は「使った」になり、芝生に雨の匂いの場面になる。
-// サングラスは、受け止めても落としても無事に戻る。
 
 ::: memory gt_agra_date_akbar_tomb_memory
 title: 猿との取引
@@ -85,12 +86,10 @@ description: ブラックバックの芝生と、見習いの猿との一騒動�
 ブラックバックに気を取られていた、そのときだった。
 { cond("item gt_delhi_rain_attar held"):
     -> gt_agra_akbar_tomb_monkey_attar ->
-- else:
-    -> gt_agra_akbar_tomb_monkey_glasses ->
+    # speaker: narrator
+    # leave: gt_agra_akbar_guard
+    番人が門の方へ戻っていくと、彼女はスマートフォンで廟の英語の案内を開いた。二人で、画面をのぞきこむ。
 }
-# speaker: narrator
-# leave: gt_agra_akbar_guard
-番人が門の方へ戻っていくと、彼女はスマートフォンで廟の英語の案内を開いた。二人で、画面をのぞきこむ。
 // 案内の英文と訳（2026-11-15のユーザー判断「英語の原文を出し、下に日本語の訳を添える」）。読めなかったことは
 // 「伝えられている」に留める（出典はデータファイルのこの場面の sources。「毎日」は The Tribune の
 // B.N. Goswamy の記事が引くアブル・ファズルの「daily」。『アーイーニ・アクバリー』の原典は開いていない）。
@@ -300,83 +299,4 @@ Many handwritten books were collected at his court.
     # set: gt_agra_rain_on_lawn
     # speaker: narrator
     伸ばした手の先をかすめて、小瓶は落ちていった。
-- ->->
-
-// 【3】手伝いの knot：サングラスを盗まれたとき（噛み合いでない選択）
-=== gt_agra_akbar_tomb_monkey_glasses ===
-# speaker: narrator
-# photo: gt_album_a074 # photo_caption: 頭の上から消えたサングラス
-まぶしさに目を細めて、彼女が頭の上のサングラスを下ろそうとした。その手が、空を切った。
-# se: snatch
-# term: gt_term_monkey
-猿が一匹、門の壁をするすると登り、サングラスを片手に、こちらを見下ろしている。
-# speaker: heroine
-# reaction: heroine,surprised_big,interrobang
-# shake: window
-# voice: gt_agra_akbar_tomb_monkey_glasses_001
-あっ！　今の、わたしの頭の上から！？　気配、全然なかった！
-# speaker: narrator
-# se: whistle
-笛の音がして、若い番人が走ってきた。猿を見上げて、ため息をつく。
-# speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_001
-追いかけちゃだめです。取引しないと。何か飲み物と交換すれば、落としてくれます
-# speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_002
-# term: gt_term_vrindavan_monkeys
-ヴリンダーヴァンって町の猿は、眼鏡を盗んでジュースと交換するので有名なんですよ。ここのは、まだ見習いですけど
-* [売店でパックのジュースを買って、交換を申し込む # option: glasses_trade]
-    # money: -20
-    # rel: trust +1
-    # speaker: narrator
-    パックを高く掲げてみせると、猿はサングラスのつるをかじりながら、ジュースと何度も見比べた。
-    # speaker: narrator
-    やがて、ぱっと手を離した。
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-    # speaker: heroine
-    # emotion: teasing
-    # voice: gt_agra_akbar_tomb_monkey_glasses_002
-    # photo: gt_album_a076 # photo_caption: 歯形つきのサングラス
-    歯形がついてる。でも、かけられる。記念になっちゃった
-* [壁の下まで追いかける # option: glasses_chase]
-    # rel: spark +1
-    # speaker: narrator
-    壁の下まで走ると、猿はさらに上へ逃げ、そこで、サングラスを自分の顔にかけた。
-    # speaker: heroine
-    # reaction: heroine,teasing_big,music
-    # voice: gt_agra_akbar_tomb_monkey_glasses_003
-    似合ってる。ふふっ、どうしよう、すごく似合ってる
-    # speaker: narrator
-    # emotion: teasing_big
-    # photo: gt_album_a075 # photo_caption: サングラスがすごく似合う猿
-    彼女が笑いながら写真を撮ると、猿はサングラス越しに空を見上げて首をかしげ、それを外して、ぽいと放り上げた。
-    # speaker: narrator
-    思ったより暗かったらしい。
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-* [「待とう。猿にも、考える時間がいる」 # option: glasses_wait]
-    # rel: affection +1
-    # speaker: narrator
-    待っていると、猿はサングラスを裏返し、表に返し、つるを一本かじってから、興味をなくしたように手を離した。
-    -> gt_agra_akbar_tomb_monkey_catch_glasses ->
-    # speaker: heroine
-    # emotion: smile
-    # voice: gt_agra_akbar_tomb_monkey_glasses_004
-    待ったら返ってきた。取引より、待つ方が安かったね
-- ->->
-
-// 【3】手伝いの knot：猿が落としたサングラスを受け止める（噛み合いでない、場面の中の選択。小瓶と同じミニゲームを
-// prefix glasses で。結果の選択肢に関係値は付けない）。どの結果でも、サングラスは無事に戻る。
-=== gt_agra_akbar_tomb_monkey_catch_glasses ===
-# speaker: narrator
-# minigame: monkey_catch prefix glasses thing glasses auto caught art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.glasses gt_mg_monkey_glasses art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
-サングラスが、壁の上から落ち――かけて、猿の手に戻った。からかっている。考えるより先に、両手が出ていた。
-* [落ちてきたサングラスを、両手で受け止めた # option: glasses_caught]
-    # speaker: narrator
-    両手の中に、サングラスがすとんと収まった。
-* [受け止めかけて、指先で弾いた # option: glasses_fumbled]
-    # speaker: narrator
-    指先で一度跳ねたサングラスは、くるりと回って、石の通路で、からんと鳴った。拾い上げると、レンズは割れていなかった。
-* [手が届かなかった # option: glasses_missed]
-    # speaker: narrator
-    サングラスは手の先をかすめて、石の通路に落ちた。拾い上げると、レンズは割れていなかった。
 - ->->

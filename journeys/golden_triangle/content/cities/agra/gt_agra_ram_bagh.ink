@@ -146,10 +146,6 @@ description: メロンで泣いた皇帝の庭で、裏返した不満リスト�
     # speaker: heroine
     # voice: gt_agra_date_ram_bagh_019
     雨か。わたしの雨は、猿のせいで、もう鹿の芝生に降っちゃったけど。皇帝と、好みは合ってたんだね
-- else:
-    # speaker: heroine
-    # voice: gt_agra_date_ram_bagh_020
-    文句ばっかりの人が、雨は褒めたんだ。ちょっと、かわいいね
 }
 # speaker: narrator
 # term: gt_term_maggi
