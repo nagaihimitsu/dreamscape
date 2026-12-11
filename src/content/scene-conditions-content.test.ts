@@ -11,7 +11,7 @@ import repositoryConditions from "./generated/scene-conditions.json";
 // other conditions where the scene is played, walked true and false, and listed for the game.
 let fixture: string;
 // The Milan epilogue: a knot of the Darsena's place file, whose modules.ink declares cond.
-const epilogueFile = "places/milano_darsena";
+const epilogueFile = "places/mi_milano_darsena";
 const epilogue = storySourceFile(epilogueFile);
 const line = "放送が終わったダルセナで、彼女は左の掌を開いた。さっきの網目はもう消えている。";
 

@@ -4,64 +4,64 @@ INCLUDE modules.ink
 // スカラ座の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦B、道中交流（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
 
-::: observation la_scala_case
+::: observation milano_la_scala_case
 name: スカラ座
 description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
-image_asset: la_scala_date_photo
-clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
+image_asset: mi_milano_la_scala_date_photo
+clues: mi_milano_scala_ducal_fire mi_milano_scala_air_raid mi_milano_scala_reopening mi_milano_scala_mobile mi_milano_scala_box mi_milano_scala_light
 :::
 
-::: clue scala_ducal_fire
-observation: la_scala_case
+::: clue mi_milano_scala_ducal_fire
+observation: milano_la_scala_case
 kind: document
 title: 先代劇場の火災
 description: 1776年、火災で失われたのはスカラ座ではなく、その前にあったドゥカーレ劇場。スカラ座はその後に建設された。この写真に火災の様子は写っていない。
 :::
 
-::: clue scala_air_raid
-observation: la_scala_case
+::: clue mi_milano_scala_air_raid
+observation: milano_la_scala_case
 kind: document
 title: 空襲で傷ついた劇場
 description: 公式の劇場史には、1943年8月の空襲でスカラ座が大きな被害を受けたとある。現在の外観の写真は当時の被害を示すものではない。
 :::
 
-::: clue scala_reopening
-observation: la_scala_case
+::: clue mi_milano_scala_reopening
+observation: milano_la_scala_case
 kind: document
 title: 再開の前と、再開の日
 description: 記録によると、スカラ座は1946年5月に演奏会とともに再開した。その正式な再開より前、戦災を受けた劇場での演奏では、観客が普通の椅子に座ったという。再開の記念公演とは別の出来事として読み分けたい。日付だけでは、建物が閉じた原因までは特定できない。
 :::
 
-::: clue scala_mobile
-observation: la_scala_case
+::: clue mi_milano_scala_mobile
+observation: milano_la_scala_case
 kind: document
 title: 平土間の椅子
 description: 初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。
 :::
 
-::: clue scala_box
-observation: la_scala_case
+::: clue mi_milano_scala_box
+observation: milano_la_scala_case
 kind: document
 title: 桟敷の内装
 description: 桟敷を所有する家族は、各々の好みで内装を選ぶことができた。
 :::
 
-::: clue scala_light
-observation: la_scala_case
+::: clue mi_milano_scala_light
+observation: milano_la_scala_case
 kind: document
 title: 客席を照らす灯り
 description: 電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。
 :::
 
-::: person milano_ada
+::: person mi_milano_ada
 name: アダ
 title: 捨てる日の椅子職人
 description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。
 :::
 
 // 観光案内。
-=== la_scala_case_guide ===
-# background: milano_la_scala_date
+=== mi_milano_la_scala_case_guide ===
+# background: mi_milano_la_scala_date
 # speaker: narrator
 スカラ座の前で、女が椅子を一脚持ち上げている。通りかかった男が腰掛けようとした寸前だった。
 # speaker: narrator
@@ -70,27 +70,27 @@ description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残し�
 座らせてもらえない椅子。劇場の外にもあるんですね
 ->->
 
-// ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
-=== milano_la_scala_b01 ===
+// ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot mi_milano_la_scala_b01_claim、mi_milano_la_scala_b01_press（knot の名前＋_claim・_press）。
+=== mi_milano_la_scala_b01 ===
 # scene
 # title: 椅子にも身元がある
-# person: milano_ada
-# observe: la_scala_case
--> la_scala_case_guide ->
+# person: mi_milano_ada
+# observe: milano_la_scala_case
+-> mi_milano_la_scala_case_guide ->
 -> observe ->
-# background: milano_la_scala_date
-# speaker: milano_ada
-# introduce: milano_ada
+# background: mi_milano_la_scala_date
+# speaker: mi_milano_ada
+# introduce: mi_milano_ada
 祖母の椅子を片づけに来た。家族の話じゃ「スカラ座の平土間にあった」。買い手は鼻で笑った
 # speaker: narrator
 椅子を裏返すと、薄緑の塗料が桟に垂れている。祖母が台所を塗った年と同じ色だという。
 # speaker: heroine
 劇場の椅子だと分かったら、売れるんですか？
-# speaker: milano_ada
+# speaker: mi_milano_ada
 # reaction: heroine,worried
 高くなる。……そしたら、捨てない口実ができる。持って帰るのに、口実ひとつ要る家なの
 
-::: quiz milano_la_scala_b_q1
+::: quiz mi_milano_la_scala_b_q1
 difficulty: easy
 question: 初期のスカラ座で、家族は所有する桟敷席をどう扱えましたか。
 answer: 好みに合わせて飾る。
@@ -102,43 +102,43 @@ right: 桟敷を所有する家族は内装を自分好みにでき、貸した�
 wrong: 内装の自由から公演の指揮者や楽屋の管理権は導けない。 桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。
 :::
 
-# background: milano_la_scala_date
+# background: mi_milano_la_scala_date
 { quiz_correct:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 客席の壁紙にまで持ち主の好みがあったのね
 - else:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 桟敷は借りるだけだと思ってた。持ち主が好きなふうに飾れたのね
 }
 # speaker: narrator
 アダは椅子の足を手のひらで払った。縁には、何度も持ち上げられた跡がある。
-# speaker: milano_ada
+# speaker: mi_milano_ada
 祖母はここにあったと言う。買い手は、そんなことは絶対にないと言う。どっちかが嘘をついたのかな
 # speaker: player
 「絶対」のほうから調べてみよう
--> milano_la_scala_b01_claim ->
-# background: milano_la_scala_date
+-> mi_milano_la_scala_b01_claim ->
+# background: mi_milano_la_scala_date
 # speaker: heroine
 触って分かるのはこの椅子のことだけ。他の椅子も全部そうかは、記録を開きましょう
 - (stop)
 -> reasoning ->
 { reasoning_action == "press":
-    -> milano_la_scala_b01_press ->
+    -> mi_milano_la_scala_b01_press ->
     -> stop
 }
 { evidence_result == "failure":
-    # background: milano_la_scala_date
-    # speaker: milano_ada
+    # background: mi_milano_la_scala_date
+    # speaker: mi_milano_ada
     面白い。でも私が知りたいのは、平土間の床から椅子を動かせたかどうか。別の場所の話じゃ、買い手には通じない
     -> stop
 }
-# background: milano_la_scala_date
+# background: mi_milano_la_scala_date
 # speaker: heroine
 平土間では椅子を借りて座った、しかも動かせた。買い手の理由は崩れます
 # speaker: heroine
 ただ、この一脚がそこから来た証明はまだありません
 
-::: quiz milano_la_scala_b_q2
+::: quiz mi_milano_la_scala_b_q2
 difficulty: medium
 question: 平土間の席はいつも固定されていた、という主張を疑わせる記録はどれですか。
 answer: 家族が各自の桟敷を飾った。
@@ -150,15 +150,15 @@ right: 初期の平土間の椅子は可動式で、座る客が借りた。こ�
 wrong: 桟敷の所有と客席の照明はどちらも史実だが、平土間の椅子を動かせたかは示さない。 初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。
 :::
 
-# background: milano_la_scala_date
+# background: mi_milano_la_scala_date
 { quiz_correct:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 違う時代の座り方が一つ見えた
 - else:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 買い手は平土間の椅子を知らなかった。動かして、客に貸してたのよ
 }
-# speaker: milano_ada
+# speaker: mi_milano_ada
 動かせた椅子が、うちまで動いてきた。そこをつないでくれる人がいればね
 # speaker: heroine
 # emotion: serious
@@ -166,7 +166,7 @@ wrong: 桟敷の所有と客席の照明はどちらも史実だが、平土間�
 # speaker: narrator
 アダの手から、椅子を拭いていた布が落ちた。{heroine_name}が拾って、椅子の上に置いた。
 
-::: quiz milano_la_scala_b_q3
+::: quiz mi_milano_la_scala_b_q3
 difficulty: easy
 question: 劇場が本格的に再開する前、人々は廃墟で何をしましたか。
 answer: 桟敷を競売にかけた。
@@ -178,71 +178,71 @@ right: 戦災後、正式再開に先立つ演奏では、観客が普通の椅�
 wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する記述ではない。 戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。
 :::
 
-# background: milano_la_scala_date
+# background: mi_milano_la_scala_date
 { quiz_correct:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 席を持ち寄ってでも、演奏を聴きたかったのね
 - else:
-# speaker: milano_ada
+# speaker: mi_milano_ada
 正式な再開を待てない人がいたのね。瓦礫の中、普通の椅子で演奏を聴いた
 }
 # speaker: narrator
 アダは買い手に電話をかけた。
-# speaker: milano_ada
+# speaker: mi_milano_ada
 劇場の椅子だとは保証しません。はい。……じゃあ取りやめで
 # speaker: narrator
 切って、ようやく腰掛けた。背もたれの値札が揺れた。
 # speaker: narrator
 椅子は、アダの膝の高さにぴったりだった。
-# speaker: milano_ada
+# speaker: mi_milano_ada
 子どもの頃ね、足が床につかないから、ばあちゃんがあの桟に板を渡した。いま見たら、傷が両方にある
 # speaker: heroine
 値札、どうします？
-# speaker: milano_ada
+# speaker: mi_milano_ada
 取る。家で文句が出たら、今度は私が座ってるところをどかしてもらう
 -> END
 
-=== milano_la_scala_b01_claim ===
-# background: milano_la_scala_date
-# speaker: milano_ada
+=== mi_milano_la_scala_b01_claim ===
+# background: mi_milano_la_scala_date
+# speaker: mi_milano_ada
 買い手の言い分はこう。「スカラ座の平土間の席は昔から全部固定。家に持って帰れた椅子なんてあるはずない」
 ->->
 
-=== milano_la_scala_b01_press ===
-# background: milano_la_scala_date
+=== mi_milano_la_scala_b01_press ===
+# background: mi_milano_la_scala_date
 # speaker: heroine
 この椅子の来歴じゃなくて、「昔から全部」の部分ですね。どの客席のどんな記録なら確かめられるかな
 ->->
 
-// 道中交流「喉飴を噛む人」（knot の名前 scala_mint が交流のID）。
-// スカラ座の場所（p_scala）の本筋の後（# priority: +1）：スカラ座の推理クイズ（特殊戦B）の結果を閉じた後と、スカラ座のデートの後。特殊戦を遊んだ後だけ。
+// 道中交流「喉飴を噛む人」（knot の名前 mi_milano_scala_mint が交流のID）。
+// スカラ座の場所（milano_scala）の本筋の後（# priority: +1）：スカラ座の推理クイズ（特殊戦B）の結果を閉じた後と、スカラ座のデートの後。特殊戦を遊んだ後だけ。
 // 「飴は遠慮する」は「また今度」で、スカラ座のデートの後にまた会える。小袋は2ユーロ。
 // 前の劇場が焼け、その桟敷の持ち主たちが新しい劇場の建設費を出したことは scenes/catalog.json の出典。推理クイズの答え（桟敷の内装・平土間の椅子・瓦礫の中の演奏）には触れない。
 // デートの後にも読めるように、アダの椅子の件を前提にしない。
-=== scala_mint ===
+=== mi_milano_scala_mint ===
 # scene
 # title: 喉飴を噛む人
-# at: place p_scala
+# at: place milano_scala
 # priority: +1
-# when: done milano_la_scala_b01
-# person: milano_la_scala_candy_seller
-# background: milano_la_scala_date
+# when: done mi_milano_la_scala_b01
+# person: mi_milano_la_scala_candy_seller
+# background: mi_milano_la_scala_date
 # speaker: narrator
 スカラ座の前の柵のそばで、年配の客が二人、喉飴をなめながら、袋を挟んで言い合っている。
-# speaker: milano_la_scala_regular_man
+# speaker: mi_milano_la_scala_regular_man
 うちの祖父さんは桟敷を持ってた。だから俺は、この劇場の半分は身内みたいなもんだ
-# speaker: milano_la_scala_regular_woman
+# speaker: mi_milano_la_scala_regular_woman
 桟敷なら、うちの祖母だって。あなたのところは、もっと上の階でしょう
-# speaker: milano_la_scala_candy_seller
+# speaker: mi_milano_la_scala_candy_seller
 # cutin: name
 開演前の名物よ。この二人、毎回これで喉を使うの。だから飴が売れる。小袋なら二ユーロ
 # speaker: heroine
 桟敷の話なら……この劇場って、前の劇場が火事で焼けたあと、そこの桟敷の持ち主たちがお金を出して建てたんですよね
 # speaker: narrator
 二人が同時に彼女を見た。
-# speaker: milano_la_scala_regular_man
+# speaker: mi_milano_la_scala_regular_man
 ……つまり、祖父さんの前の代から身内ってことだな
-# speaker: milano_la_scala_regular_woman
+# speaker: mi_milano_la_scala_regular_woman
 建てたのは、うちの祖母の、そのまた祖母よ
 # speaker: heroine
 # emotion: teasing
@@ -257,7 +257,7 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     -> END
 
 * [いつもは、どっちが最後に言い返すの？ # option: ask]
-    # speaker: milano_la_scala_candy_seller
+    # speaker: mi_milano_la_scala_candy_seller
     私。口論が長いと、開演前にもう一袋売れるの
     # speaker: narrator
     客がそろって袋を握りしめた。
@@ -269,25 +269,25 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     # later
     # speaker: narrator
     菓子売りは、こちらを指さした。
-    # speaker: milano_la_scala_candy_seller
+    # speaker: mi_milano_la_scala_candy_seller
     あんたたちも、たまにはこの人を見習って黙ってみたら
     # speaker: narrator
     二人は同時に抗議した。飴が頬の同じ側でふくらんだ。
     -> END
 
-::: memory sound_memory_la_scala_date_01
+::: memory mi_milano_memory_la_scala_date_01
 title: 故意のアンコール
 description: 自分の番を最後まで待った。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_la_scala_date_01 ===
+=== mi_milano_la_scala_date_01 ===
 # scene
 # title: 故意のアンコール
-# when: done milano_galleria_01
+# when: done mi_milano_galleria_01
 # on_done: count dates
-# background: milano_la_scala_date
+# background: mi_milano_la_scala_date
 # speaker: narrator
 スカラ座前の広場で彼女が一礼した。拍手をすると手で制される。
 # speaker: heroine
@@ -353,7 +353,7 @@ description: 自分の番を最後まで待った。
 
 * [「もう半歩、前の席」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_la_scala_date_01
+    # memory: mi_milano_memory_la_scala_date_01
     { romance_result == "negative":
         # speaker: heroine
         そこだと顔まで全部見える。今はこのくらいで
@@ -365,7 +365,7 @@ description: 自分の番を最後まで待った。
 
 * [「あなたが見える最後列」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_la_scala_date_01
+    # memory: mi_milano_memory_la_scala_date_01
     { romance_result == "negative":
         # speaker: heroine
         そんなに下がらなくていいよ。今度は普通の声で話したい
@@ -377,7 +377,7 @@ description: 自分の番を最後まで待った。
 
 * [「僕が舞台、そっちが客席」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_la_scala_date_01
+    # memory: mi_milano_memory_la_scala_date_01
     { romance_result == "negative":
         # speaker: heroine
         もう一本だけ、わたしが役者でいたい。いい？

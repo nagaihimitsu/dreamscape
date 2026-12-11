@@ -5,50 +5,50 @@ INCLUDE modules.ink
 // 観光案内、通常戦、道中交流と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
 // 訪問の流れ：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。観察の後の場面は、終わると次の場面か観察へ戻る。
 
-::: observation galleria_vittorio_emanuele_ii
+::: observation milano_galleria_vittorio_emanuele_ii
 name: Galleria Vittorio Emanuele II
 description: Behind you two, a stranger keeps doing the same movement again and again.
-image_asset: galleria_milano_photo
-clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
+image_asset: mi_milano_galleria_photo
+clues: mi_milano_galleria_roof_light mi_milano_galleria_bull_card mi_milano_galleria_shopfronts mi_milano_galleria_city_link
 :::
 
-::: clue galleria_roof_light
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_roof_light
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: Thin lines that divide the sky
 description: The bright surface above is glass, and the frame that divides it is iron. If you look up from the fancy wall decorations, you can see a structure that covers the walkway while letting light in.
 :::
 
-::: clue galleria_bull_card
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_bull_card
+observation: milano_galleria_vittorio_emanuele_ii
 kind: document
 title: Source: Where the bull comes from
 description: The bull on the floor is the coat of arms of Turin. You cannot see the bull's details in this photo, so it is shown on a source card. There is also a legend that spinning on the bull brings good luck, but it is not a proven fact that it works.
 :::
 
-::: clue galleria_shopfronts
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_shopfronts
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: Chairs face the street
 description: There are shops and cafés on both sides of the walkway. You can also see chairs in front of the shops in the photo. Not only shopping, but also time spent watching the city over a drink is part of this street's scenery.
 :::
 
-::: clue galleria_city_link
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_city_link
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: A path that goes on past the shops
 description: The central walkway does not end at the shop doors. The Galleria is also a covered street that connects Piazza del Duomo and Piazza della Scala. Follow the walkway you see in the photo as a route through the city.
 :::
 
-::: person milano_sandro
+::: person mi_milano_sandro
 name: Sandro
 title: Ad Man Who Borrows Smiles
 description: He takes product photos with the Galleria behind them. He puts his next order before the people walking by.
 :::
 
 // 観光案内。
-=== galleria_vittorio_emanuele_ii_guide ===
-# background: milano_galleria
+=== mi_milano_galleria_vittorio_emanuele_ii_guide ===
+# background: mi_milano_galleria
 # speaker: narrator
 Footsteps echoed again and again under the glass roof of the Galleria. While {heroine_name} recorded ten seconds, you even held your breath.
 # speaker: heroine
@@ -63,17 +63,17 @@ That wasn't me rewinding it, right?
 ->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
-=== milano_galleria_01 ===
+=== mi_milano_galleria_01 ===
 # scene
 # title: Excuse Me, You're in the Shot
 # on_done: count milano_stories
-# person: milano_sandro
-# observe: galleria_vittorio_emanuele_ii
--> galleria_vittorio_emanuele_ii_guide ->
+# person: mi_milano_sandro
+# observe: milano_galleria_vittorio_emanuele_ii
+-> mi_milano_galleria_vittorio_emanuele_ii_guide ->
 -> observe ->
-# background: milano_galleria
-# speaker: milano_sandro
-# introduce: milano_sandro
+# background: mi_milano_galleria
+# speaker: mi_milano_sandro
+# introduce: mi_milano_sandro
 # reaction: heroine,serious
 Stay like that, just like that. Now smile at me like we just met.
 # speaker: heroine
@@ -82,14 +82,14 @@ We did just meet.
 The man took a perfume bottle from the case at his feet, held it up in front of your two faces, and checked his screen.
 # speaker: narrator
 The woman with the red bag was already on her third trip back and forth.
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 A bottle alone doesn't sell. Put a couple behind it, and people want to know what happens next.
 # speaker: player
 Who said you could film us?
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 If you walk through the Galleria, it's hard not to end up in the background.
 
-::: quiz milano_galleria_q1
+::: quiz mi_milano_galleria_q1
 difficulty: easy
 question: You can walk under the roof of the arcade. From where to where?
 answer: From the castle to the old port.
@@ -101,7 +101,7 @@ right: The Galleria connects the cathedral side and the La Scala side. Even if y
 wrong: The castle and the port, or Brera and the old refectory, are not the two ends of this passage. The Galleria connects the cathedral side and the La Scala side. Even if you don't need the shops, there's a reason to walk through here.
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 The two exits are for different things, but the path is the same until halfway.
@@ -111,7 +111,7 @@ The people who went straight ahead maybe weren't shopping. Maybe they were going
 }
 # speaker: heroine
 Sure, if you wait on a street people walk through, they'll be in your video. But this person's face isn't your product.
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 # reaction: heroine,worried
 There's a recorder in your hand too, you know.
 # speaker: narrator
@@ -120,7 +120,7 @@ Her thumb stopped. When she played it back, it even had the woman with the bag, 
 # emotion: serious
 ...You're right. I'll delete this myself.
 
-::: quiz milano_galleria_q2
+::: quiz mi_milano_galleria_q2
 difficulty: medium
 question: Why do people say the Galleria is the city's living room?
 answer: People meet and spend time there.
@@ -132,7 +132,7 @@ right: It is part of city life, a place to stand and chat, take a walk, and enjo
 wrong: Thinking of an art room from the word “drawing,” or saying the shops only sold furniture, can't explain the nickname. It is part of city life, a place to stand and chat, take a walk, and enjoy a meal.
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 So even if you don't sit down, this place can be someone's living room.
@@ -142,18 +142,18 @@ When I see those two chatting on their feet, I think I understand why people cal
 }
 # speaker: narrator
 She pressed delete, and this time she stood in front of the lens.
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 Nice face. Now hold the perfume, just like that.
 # speaker: heroine
 No, I won't. Show me what you're filming right now.
 # speaker: narrator
 Sandro held the screen against his chest and pointed his chin at the mosaic on the floor. On the bull, someone was spinning on one heel again.
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 That's next. “The Lucky Scent of Milan.” A spinning person and this city's bull. No need to explain, right?
-# speaker: milano_galleria_bag_woman
+# speaker: mi_milano_galleria_bag_woman
 That bull... is it really Milan's bull?
 
-::: quiz milano_galleria_bull_city
+::: quiz mi_milano_galleria_bull_city
 difficulty: easy
 question: The Galleria has a mosaic of a bull on the floor. Which city does the bull show?
 answer: Milan.
@@ -165,7 +165,7 @@ right: The bull is the symbol of Turin. On a floor in Milan, people gather on th
 wrong: The floor is in Milan. The bull on it stands for Turin, not Venice.
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 In the middle of Milan, everyone was spinning on Turin's bull.
@@ -175,15 +175,15 @@ People here make wishes on another city's sign. I like things like that.
 # speaker: heroine
 Even on a floor in Milan, the bull is Turin's sign. It wasn't “this city's bull” after all.
 }
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 ...I have to rewrite the copy. “Another city's luck” won't sell perfume.
 # speaker: narrator
 The woman with the bag put her hand on the edge of the hidden screen.
-# speaker: milano_galleria_bag_woman
+# speaker: mi_milano_galleria_bag_woman
 Show me too.
 # speaker: narrator
 With three people around his screen, the man deleted the takes with you two in them. The woman with the bag didn't leave until she got paid for her part.
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 Next time I'll use dolls. They're cheaper by the hour.
 # speaker: narrator
 The man took the bottle out of the case again and held it in front of his own face.
@@ -195,25 +195,25 @@ Your hand stopped when you were deleting it.
 Yeah. Because it was a nice sound. That was the part I hated most.
 -> END
 
-// 道中交流「回らない願掛け」（knot の名前 galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
+// 道中交流「回らない願掛け」（knot の名前 mi_milano_galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
 // ガッレリアの観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
 // 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
-=== galleria_fortune ===
+=== mi_milano_galleria_fortune ===
 # scene
 # title: A Wish Without a Spin
-# at: observe galleria_vittorio_emanuele_ii
+# at: observe milano_galleria_vittorio_emanuele_ii
 # priority: +1
 # repeat: always
-# person: milano_galleria_boy
-# person: milano_galleria_mother
-# background: milano_galleria
+# person: mi_milano_galleria_boy
+# person: mi_milano_galleria_mother
+# background: mi_milano_galleria
 # speaker: narrator
 On the floor in the middle of the Galleria, in front of the bull mosaic, a boy was taking off his shoes. His mother held his shoulder while he stood on one foot.
-# speaker: milano_galleria_boy
+# speaker: mi_milano_galleria_boy
 # cutin: name
 If you spin on your heel, good things happen, right? I just bought these shoes yesterday. It would be bad if only my shoes got lucky.
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 # cutin: name
 That's the old story. You spin once on your heel, on the bull. But nobody has checked if it works.
 # speaker: heroine
@@ -222,21 +222,21 @@ I kind of want to try spinning... But isn't spinning in socks scary?
 * [I'll keep count for you. # option: believe]
     # speaker: narrator
     The boy put his shoes back on, spun just once on his heel, and clapped for himself.
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     Just one. The rest is for me tomorrow.
     # speaker: heroine
     Nice. Luck you don't use up all at once.
     -> END
 
 * [I'd rather make my own luck. # option: doubt]
-    # speaker: milano_galleria_mother
+    # speaker: mi_milano_galleria_mother
     Then step back one step, so he doesn't fall. There, one good thing done already.
     # speaker: heroine
     That one step was some pretty good luck.
     -> END
 
 * [I'll leave the bull in peace. # option: leave]
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     The bull needs a break too, right?
     # speaker: narrator
     The boy tied his shoes again and gave his turn to the person behind him.
@@ -244,57 +244,57 @@ I kind of want to try spinning... But isn't spinning in socks scary?
     ...Honestly, I wanted to spin a little too. Next time we come, then.
     -> END
 
-// 会話「券を一枚」（knot の名前 milano_galleria_ticket_gift）。願掛けを終えた後、同じ観察から「進む」で始まる。
+// 会話「券を一枚」（knot の名前 mi_milano_galleria_ticket_gift）。願掛けを終えた後、同じ観察から「進む」で始まる。
 // 少年の母親が、リナの紋章室の展示券をくれる（くじではなく、子どもの相手をしてくれた人へのお礼。どの選択肢の後でも同じ）。
-// 券はバトルの後の「リナの紋章室」（galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
-=== milano_galleria_ticket_gift ===
+// 券はバトルの後の「リナの紋章室」（mi_milano_galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
+=== mi_milano_galleria_ticket_gift ===
 # scene
-# at: observe galleria_vittorio_emanuele_ii
+# at: observe milano_galleria_vittorio_emanuele_ii
 # priority: +2
-# when: done galleria_fortune
-# person: milano_galleria_mother
-# on_done: item galleria_ticket
+# when: done mi_milano_galleria_fortune
+# person: mi_milano_galleria_mother
+# on_done: item mi_milano_galleria_ticket
 # sources: none
-# background: milano_galleria
+# background: mi_milano_galleria
 # speaker: narrator
 By a pillar, the boy's mother took a long, thin piece of paper out of her wallet.
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 This is a ticket for Lina's Crest Room. It's a little stall with a hand press for prints. She gave me a few for people who spend time with my boy.
 # speaker: heroine
 But we were just talking about shoes?
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 With strangers, he only talks about shoes. If you listen to the end, that's plenty.
 # speaker: narrator
-# item_show: galleria_ticket
+# item_show: mi_milano_galleria_ticket
 The ticket you got had just one notch cut in its corner.
 -> END
 
-// 道中交流「リナの紋章室」（knot の名前 galleria_print が交流のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
-// ガッレリアの場所（p_galleria）の本筋の後（# priority: +1）：ガッレリアのバトルの結果を閉じた後と、ガッレリアのデートの後に始まる。願掛けを見た後だけ。
+// 道中交流「リナの紋章室」（knot の名前 mi_milano_galleria_print が交流のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
+// ガッレリアの場所（milano_galleria）の本筋の後（# priority: +1）：ガッレリアのバトルの結果を閉じた後と、ガッレリアのデートの後に始まる。願掛けを見た後だけ。
 // 券（願掛けの後の会話でもらう）を持っていれば、刷る版を選ぶ：雄牛・屋根・列の少年に譲る（くじの代わりの「候補から選ぶ」。どれも正誤はない）。
 // 券がなければ（今の版のセーブで願掛けを終えた人も）、見本を見るか、4ユーロで実演。どちらの道にも「また今度」があり、同じ場所の後の時点（デートの後）にまた会える。
 // リナの出店はゲームの中の作り物（本文で実在の店と思わせない）。雄牛がトリノの紋章であること、屋根が鉄とガラスであることは scenes/catalog.json の出典。
 // バトルの直後でもデートの後でも読めるように、直前の出来事を前提にしない。
-=== galleria_print ===
+=== mi_milano_galleria_print ===
 # scene
 # title: Lina's Crest Room
-# at: place p_galleria
+# at: place milano_galleria
 # priority: +1
-# when: seen galleria_fortune
-# person: milano_rina
-# background: milano_galleria
+# when: seen mi_milano_galleria_fortune
+# person: mi_milano_rina
+# background: mi_milano_galleria
 # speaker: narrator
 Behind a pillar stood one folding table. Next to a hand-turned press, fresh prints hung from clothespins, swaying a little.
-# speaker: milano_rina
+# speaker: mi_milano_rina
 # cutin: name
 Welcome to the Crest Room. Well, it's a “room” with just this one table.
 # speaker: narrator
 One of the hanging prints showed the same bull as the floor mosaic.
-# speaker: milano_rina
+# speaker: mi_milano_rina
 The bull on the floor is Turin's crest. Another city's bull, right in the middle of Milan. I love printing things like that.
-{ cond("item galleria_ticket held"):
-    # speaker: milano_rina
-    # item_out: galleria_ticket
+{ cond("item mi_milano_galleria_ticket held"):
+    # speaker: mi_milano_rina
+    # item_out: mi_milano_galleria_ticket
     Want to use that ticket? Instead of cutting a notch, I'll print you one sheet from any plate you like.
     # speaker: narrator
     There were two plates on the table. Next to the bull, there was a plate of thin lines in a grid. Iron ribs divided the glass into squares. It was the same shape as the roof above.
@@ -305,12 +305,12 @@ The bull on the floor is Turin's crest. Another city's bull, right in the middle
     # speaker: narrator
     At the very end of it was the boy who took off his shoes at the bull. He had no ticket, and he was standing on his toes.
 - else:
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     Looking at the samples is free. A live print is four euros. Until the paper comes out, don't make a face like you already know what I printed.
 }
 
 * [The bull, please. # option: bull]
-    # use: galleria_ticket
+    # use: mi_milano_galleria_ticket
     # speaker: narrator
     Half a turn of the handle. When the paper came off, the bull's belly was the darkest part.
     # speaker: heroine
@@ -318,7 +318,7 @@ The bull on the floor is Turin's crest. Another city's bull, right in the middle
     -> END
 
 * [The roof, please. # option: roof]
-    # use: galleria_ticket
+    # use: mi_milano_galleria_ticket
     # speaker: narrator
     Thin lines crossed on the fresh print. When Lina held it up to the light, only the spaces between the lines shone white.
     # speaker: heroine
@@ -327,31 +327,31 @@ The bull on the floor is Turin's crest. Another city's bull, right in the middle
     -> END
 
 * [Let the boy print his own. # option: boy]
-    # give: galleria_ticket milano_galleria_boy
+    # give: mi_milano_galleria_ticket mi_milano_galleria_boy
     # speaker: narrator
     The boy took the ticket with both hands and hung on the handle with his whole body. The bull that came out had one faded horn.
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     This one's mine. I only spun once, after all.
     # speaker: heroine
     I wanted one too... but you can't print a face like that, right?
     -> END
 
 * [Can we look at the sample? # option: sample]
-    # requires: not item galleria_ticket held
+    # requires: not item mi_milano_galleria_ticket held
     # speaker: narrator
     The sample showed three of the same bull in a row. Only the one at the end had Lina's fingerprint on it.
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     That one almost sold first. I kind of wanted to ask where they planned to hang my fingerprint.
     # speaker: heroine
     I looked at that one first too.
     -> END
 
 * [Show us a fresh print, please. # option: pay]
-    # requires: not item galleria_ticket held
+    # requires: not item mi_milano_galleria_ticket held
     # money: -4
     # speaker: narrator
     Lina put a thin layer of color on the plate. The bull that came out was missing ink on one horn.
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     A missing horn is part of the show. I won't charge for the second one.
     # speaker: narrator
     The second bull had both horns.
@@ -367,21 +367,21 @@ The bull on the floor is Turin's crest. Another city's bull, right in the middle
     If we'd shaken hands with her, we'd have a great souvenir.
     -> END
 
-::: memory sound_memory_invitation_01
+::: memory mi_milano_memory_invitation_01
 title: Leading the Way, One Way Only
 description: She chose to lead the way, the opposite of usual.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_invitation_01 ===
+=== mi_milano_invitation_01 ===
 # scene
 # title: Leading the Way, One Way Only
 # when: count milano_stories >= 1
 # when: stage >= 2
 # when: not couple
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 In the middle of the Galleria, she stepped in front of you. She reached out, and stopped just before touching your sleeve.
 # speaker: heroine
@@ -397,7 +397,7 @@ On her own, she made her steps shorter, so she wouldn't lose you.
 
 * [“I'll stay one step behind.” # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         If you're that close, it's like a school trip. Just stay where I can see you.
@@ -409,7 +409,7 @@ On her own, she made her steps shorter, so she wouldn't lose you.
 
 * [“Where I can see your face from the side.” # option: first_bold]
     # profile: bold
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         Look at where we're going, not at my face. Watch which way I choose.
@@ -422,7 +422,7 @@ On her own, she made her steps shorter, so she wouldn't lose you.
 
 * [“Only one question until we get there.” # option: first_playful]
     # profile: playful
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         I want to hear your questions. I'm in front, but we're walking together.
@@ -443,16 +443,16 @@ She didn't choose a shop. She chose a spot between the pillars, where you first 
 I wanted to be the one waiting here today.
 -> END
 
-::: memory sound_memory_reassurance_01
+::: memory mi_milano_memory_reassurance_01
 title: A Day Without an Answer
 description: You chose time together without rushing an answer.
 :::
 
 // デート（本筋）。
 // 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
-// ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
+// ダルセナで彼女から返事をする（mi_milano_darsena.ink の mi_milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_reassurance_01 ===
+=== mi_milano_reassurance_01 ===
 # scene
 # title: A Day Without an Answer
 # when: count milano_stories >= 1
@@ -460,7 +460,7 @@ description: You chose time together without rushing an answer.
 # when: stage >= 2
 # when: deferred
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 The crowd in the Galleria opened up, and a space two pillars wide appeared in front of you two. She stopped in the middle of it.
 # speaker: narrator
@@ -478,7 +478,7 @@ She looked at you beside her, then began to talk in a voice only you two could h
 
 * [“Then let's talk about dinner.” # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         It's hard to switch so fast. Let's walk side by side a little longer.
@@ -490,7 +490,7 @@ She looked at you beside her, then began to talk in a voice only you two could h
 
 * [Tell her I'm bad at waiting. # option: first_honest]
     # profile: honest
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         Today, those words sounded a little like you were rushing me. Please give me time.
@@ -502,7 +502,7 @@ She looked at you beside her, then began to talk in a voice only you two could h
 
 * [“Can I fail at normal talk first?” # option: first_playful]
     # profile: playful
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         You don't have to try to be funny. Just being next to me is enough.
@@ -521,20 +521,20 @@ Your two pairs of shoes, still with no answer, walked on to one more pillar.
 At the next pillar, she asked, “What did you eat yesterday?” Today, she really waited for just that answer.
 -> END
 
-::: memory sound_memory_city_date_01
+::: memory mi_milano_memory_city_date_01
 title: Booking the Way Back
 description: You made the way back a little longer.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_city_date_01 ===
+=== mi_milano_city_date_01 ===
 # scene
 # title: Booking the Way Back
 # when: count milano_stories >= 1
 # when: city milano
 # on_done: count dates
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 The Galleria links two squares. In the middle of it, she didn't turn right or left. She turned back the way you came.
 # speaker: heroine
@@ -594,7 +594,7 @@ After the trip, I want to meet on a day with no reason. I want a place like this
 
 * [“I'll make up a reason.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         I said we don't need one. Even without a reason, I want to see you.
@@ -606,7 +606,7 @@ After the trip, I want to meet on a day with no reason. I want a place like this
 
 * [“Let's meet at the nearest station.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         It's a little early to decide that. But I'm happy you asked.
@@ -618,7 +618,7 @@ After the trip, I want to meet on a day with no reason. I want a place like this
 
 * [“I'll come if you say you want to see me.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         It's lonely if it's always me. Let's do half and half.
@@ -637,22 +637,22 @@ She looked at the two of you in the shop glass, then started walking.
 This time she really turned toward home. The two in the glass turned at almost the same time.
 -> END
 
-::: memory sound_memory_rain_pause_01
+::: memory mi_milano_memory_rain_pause_01
 title: Sheltered Together by the Rain
 description: You waited for the rain at the edge of the roof.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_rain_pause_01 ===
+=== mi_milano_rain_pause_01 ===
 # scene
 # title: Sheltered Together by the Rain
 # when: count milano_stories >= 1
-# when: done milano_galleria_01
+# when: done mi_milano_galleria_01
 # when: not couple
-# until: done milano_last_supper_01
+# until: done mi_milano_last_supper_01
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 At the end of the Galleria, rain was falling only outside the glass roof. She took out her umbrella, but just before opening it, she held the handle again.
 # speaker: heroine
@@ -668,7 +668,7 @@ She moved the closed umbrella to her hand farther from you. The hand between you
 
 * [“I'll hold your umbrella for a minute.” # option: first_playful]
     # profile: playful
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         I won't open it, even if you don't hold it. I decided that myself.
@@ -680,7 +680,7 @@ She moved the closed umbrella to her hand farther from you. The hand between you
 
 * [“I want to stay here a bit longer.” # option: first_honest]
     # profile: honest
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         Let's walk before the rain gets heavy. Not forever, okay?
@@ -692,7 +692,7 @@ She moved the closed umbrella to her hand farther from you. The hand between you
 
 * [“Which sound on the roof do you like?” # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         Today I'd rather just listen, not compare.
@@ -713,7 +713,7 @@ People who stopped and people who walked on went their own ways. When she opened
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_recovery_01 ===
+=== mi_milano_recovery_01 ===
 # scene
 # title: Taking Turns to Speak
 # when: count milano_stories >= 1
@@ -723,7 +723,7 @@ People who stopped and people who walked on went their own ways. When she opened
 # repeat: always
 # on_done: count dates
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 At the edge of the Galleria, she stepped out of the flow of people. In a shop window, you two stood with a small gap between you.
 # speaker: narrator

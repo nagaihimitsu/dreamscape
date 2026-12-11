@@ -35,15 +35,15 @@ describe("a round trip between two cities", () => {
   it("goes there at any time, keeps every item and the days, and comes back without a second arrival", () => {
     const start = freeTime(createGame());
     // Milan's pick (an item of Milan, not carried through the journey) held before leaving.
-    const holding = reloaded({ ...start, inventory: { blue_pick: "held" }, doneSceneIds: ["duomo_string"], seenSceneIds: ["duomo_string"] });
+    const holding = reloaded({ ...start, inventory: { mi_milano_blue_pick: "held" }, doneSceneIds: ["mi_milano_duomo_string"], seenSceneIds: ["mi_milano_duomo_string"] });
     expect(getPlayerDeparture(holding)?.city.id).toBe("test_city");
 
     const there = travel(holding);
     expect(there.currentCityId).toBe("test_city");
     expect(there.leftCityIds).toEqual(["milano"]);
-    expect(there.inventory.blue_pick).toBe("held");
-    expect(itemHeldIn(there, "blue_pick", "test_city")).toBe(true);
-    expect(itemUsableIn(there, "blue_pick", "test_city")).toBe(false);
+    expect(there.inventory.mi_milano_blue_pick).toBe("held");
+    expect(itemHeldIn(there, "mi_milano_blue_pick", "test_city")).toBe(true);
+    expect(itemUsableIn(there, "mi_milano_blue_pick", "test_city")).toBe(false);
     // The two cities count their days on: the next morning is day 2, not day 1 again.
     expect(there.travel).toMatchObject({ day: holding.travel.day + 1, minute: 540, hotelPlaceId: "test_hotel" });
     expect(cityReached(there, "milano")).toBe(true);
@@ -56,8 +56,8 @@ describe("a round trip between two cities", () => {
     const back = travel(away);
     expect(back.currentCityId).toBe("milano");
     expect(back.leftCityIds).toEqual(["milano", "test_city"]);
-    expect(back.inventory.blue_pick).toBe("held");
-    expect(itemUsableIn(back, "blue_pick", "milano")).toBe(true);
+    expect(back.inventory.mi_milano_blue_pick).toBe("held");
+    expect(itemUsableIn(back, "mi_milano_blue_pick", "milano")).toBe(true);
     expect(back.travel.day).toBe(holding.travel.day + 2);
 
     // And again: no logo there the second time (the city was left before).

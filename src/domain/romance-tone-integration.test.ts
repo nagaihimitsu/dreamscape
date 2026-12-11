@@ -12,7 +12,7 @@ import { deriveRelationshipTone } from "./romance-tone";
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
   // Debug's free time at the Duomo after Milan's clear (a map event opens its scene now, docs/17 stage 3c-2: no running scene to strip).
-  return validateGameState(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
+  return validateGameState(createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
 }
 
 /** The running date's Ink story (its knot's compiled story), at its saved state. */
@@ -38,8 +38,8 @@ describe("relationship tone in an active date", () => {
   it("starts with current values, updates after the first choice and survives reload through the second", () => {
     const initial = { ...currentFreeTime(), affection: 0, trust: 0, spark: 2 };
     expect(deriveRelationshipTone(initial)).toBe("reserved");
-    let state = startDate(initial, "milano_novecento_date_01", () => 0);
-    expect(state.activeScene?.sceneId).toBe("milano_novecento_date_01");
+    let state = startDate(initial, "mi_milano_novecento_date_01", () => 0);
+    expect(state.activeScene?.sceneId).toBe("mi_milano_novecento_date_01");
     expect(storyVariables(state).$("relationship_tone")).toBe("reserved");
     state = nextChoice(state);
     state = choose(state, 2);
@@ -56,7 +56,7 @@ describe("relationship tone in an active date", () => {
   });
 
   it("rederives a previously saved tone from relationship values without rejecting the Ink snapshot", () => {
-    const state = startDate(currentFreeTime(), "milano_novecento_date_01", () => 0);
+    const state = startDate(currentFreeTime(), "mi_milano_novecento_date_01", () => 0);
     const active = state.activeScene!;
     const story = runningStory(state);
     // Simulate a future change to tone thresholds: the already displayed frame

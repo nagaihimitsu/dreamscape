@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // サン・サティロ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_san_satiro_date_01
+::: memory mi_milano_memory_san_satiro_date_01
 title: A Secret One Step Wide
 description: The two of you swapped places.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_san_satiro_date_01 ===
+=== mi_milano_san_satiro_date_01 ===
 # scene
 # title: A Secret One Step Wide
-# when: done milano_duomo_01
+# when: done mi_milano_duomo_01
 # on_done: count dates
-# background: milano_san_satiro_date
+# background: mi_milano_san_satiro_date
 # speaker: narrator
 San Satiro church. She looked deep behind the altar, said “Huh?”, and quickly covered her mouth.
 # speaker: heroine
@@ -75,7 +75,7 @@ If you could go back to before you knew the secret, what would you look at this 
 
 * [“The moment you covered your mouth.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         Look at the building properly today, too. I asked you here because I wanted to see it together.
@@ -87,7 +87,7 @@ If you could go back to before you knew the secret, what would you look at this 
 
 * [“Get fooled again, from the front.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         The strange feeling after you know is fun too. I want to keep that.
@@ -99,7 +99,7 @@ If you could go back to before you knew the secret, what would you look at this 
 
 * [“Let's look on our own first, then talk.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         Next time I want you next to me. I want to see that face of yours again, too.

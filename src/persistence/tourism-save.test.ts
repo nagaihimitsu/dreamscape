@@ -23,7 +23,7 @@ describe("tourism saves protect inconsistent input", () => {
     "frame",
     "unknown-version",
   ])("retains raw %s data without deleting or overwriting it", (kind) => {
-    const landmark = landmarks.find((item) => item.id === "duomo_milano")!;
+    const landmark = landmarks.find((item) => item.id === "milano_duomo")!;
     // The landmark's map scene, its guide and observation in it (docs/17 stages 3b, 3c-2).
     let state = openLandmarkAt(createGame(), landmark.id);
     expect(state.activeScene?.sceneId).toBe(landmarkSceneId(landmark.id));

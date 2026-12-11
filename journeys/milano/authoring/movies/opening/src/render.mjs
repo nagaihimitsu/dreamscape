@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Renders the Milano opening movie (out/milano_opening.mp4; journeys/milano/content/public/assets/movies/milano_opening.mp4 in the game) from index.html.
+/* Renders the Milano opening movie (out/mi_opening.mp4; journeys/milano/content/public/assets/movies/mi_opening.mp4 in the game) from index.html.
    Made from the Egypt movie's render.mjs (journeys/egypt/authoring/movies/opening/src/render.mjs), itself made from the India one.
 
    One command does everything (from the repository root; README.md beside src/ tells more):
@@ -11,9 +11,9 @@
       (one capture at a time; frames in which things move fast are the blend of several captures inside
       the frame's shutter time, which gives motion blur),
    3. runs ffmpeg: H.264 (libx264, yuv420p, +faststart) with music/segment.flac as AAC 128k, and writes
-      out/milano_opening.mp4, raising the CRF until the file is no larger than --max-bytes,
+      out/mi_opening.mp4, raising the CRF until the file is no larger than --max-bytes,
    4. prints the duration and size.
-   out/ (beside src/) is not kept in Git. Copy out/milano_opening.mp4 into the game by hand once it is checked.
+   out/ (beside src/) is not kept in Git. Copy out/mi_opening.mp4 into the game by hand once it is checked.
 
    Options:
        --shutter 0.5        part of the frame interval the shutter is open (0 = no motion blur, one capture per frame)
@@ -42,7 +42,7 @@ const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);                                   // the folder of this movie (beside src/)
 const FRAMES_DIR = path.join(ROOT, "out", "frames");
-const MOVIE = path.join(ROOT, "out", "milano_opening.mp4");
+const MOVIE = path.join(ROOT, "out", "mi_opening.mp4");
 const MUSIC = path.join(ROOT, "music", "segment.flac");   // Brandenburg Concerto No. 4, I, 0.98-15.98 s (README.md)
 const W = 720, H = 1280;
 

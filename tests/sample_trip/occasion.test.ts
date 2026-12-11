@@ -153,7 +153,7 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
     expect(state.activeScene?.sceneId).toBe("smp_mihon_clock_gears");
     expect(state.seenSceneIds).toContain(STALL);
     expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
-      roll: "positive", from: "duomo_string" })).toThrow("場面 duomo_string はこの時点で始まりませんでした。");
+      roll: "positive", from: "mi_milano_duomo_string" })).toThrow("場面 mi_milano_duomo_string はこの時点で始まりませんでした。");
   });
 
   // The item design §2.7: Debug starts a city without the earlier cities' items, and prep= plays only the city's own scenes.
@@ -167,10 +167,10 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
 
   it("names an item of another city that keeps the scene from, and suggests no other city's scene that gives it", () => {
     // A stand-in for a later city's scene that needs an earlier city's item: here the gears talk needs Milan's pick
-    // (Milan's duomo_string gives it, but prep= plays only this city's scenes).
+    // (Milan's mi_milano_duomo_string gives it, but prep= plays only this city's scenes).
     const rule = scenes.find((item) => item.id === "smp_mihon_clock_gears")! as { when?: unknown };
     const before = rule.when;
-    rule.when = { item: { id: "blue_pick", is: "held" } };
+    rule.when = { item: { id: "mi_milano_blue_pick", is: "held" } };
     try {
       let message = "";
       try {
@@ -179,9 +179,9 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
         message = (error as Error).message;
       }
       expect(message).toBe("場面 smp_mihon_clock_gears はこの時点で始まりませんでした。偽の部品：品物「青いピック」を持っている。" +
-        "ミラノの品物 blue_pick を持っていることが要ります（Debug は前の都市を本筋（到着・クイズ（観光地の場面。案内と観察を含む）・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ）に沿って遊んでから始まるので、" +
+        "ミラノの品物 mi_milano_blue_pick を持っていることが要ります（Debug は前の都市を本筋（到着・クイズ（観光地の場面。案内と観察を含む）・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ）に沿って遊んでから始まるので、" +
         "デート・差し込み・道中交流でしかもらえない品物や、選択肢で渡した・使った記録はないことがあります。prep= は同じ都市の場面だけを流します）。");
-      expect(message).not.toMatch(/品物をくれる場面|duomo_string/u);
+      expect(message).not.toMatch(/品物をくれる場面|mi_milano_duomo_string/u);
     } finally {
       if (before === undefined) delete rule.when; else rule.when = before;
     }

@@ -8,8 +8,8 @@ import type { SceneEntry } from "../../src/content/scene-schemas";
  * observation (`# at: observe`; docs/17 stage 3a). `gives`: an item of the test city its `# on_done: item` gives (registered here too). Returns its removal.
  */
 export function addTestCityScene({ gives, ...extra }: Partial<SceneEntry> & { gives?: string } = {}): () => void {
-  const source = scenes.find((scene) => scene.id === "galleria_fortune");
-  if (!source) throw new Error("Milan's galleria_fortune is not loaded");
+  const source = scenes.find((scene) => scene.id === "mi_milano_galleria_fortune");
+  if (!source) throw new Error("Milan's mi_milano_galleria_fortune is not loaded");
   const entry: SceneEntry = { ...structuredClone(source), id: "test_encounter", cityId: "test_city", at: [{ observe: "test_landmark" }],
     priority: 1, repeat: "once", done: gives ? { items: [gives] } : {}, ...extra };
   const item = gives ? { id: gives, cityId: entry.cityId!, nameJa: "試験の品", descriptionJa: "テスト用の品。" } : undefined;

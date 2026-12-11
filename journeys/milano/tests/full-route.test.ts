@@ -97,7 +97,7 @@ function playMilano(allCorrect: boolean): GameState {
     expect(s.doneSceneIds).toContain(sceneId);
   }
   // The Galleria's observation (in its scene, before its quiz) runs its fortune-teller encounter, even after wrong answers.
-  expect(s.doneSceneIds).toContain("galleria_fortune");
+  expect(s.doneSceneIds).toContain("mi_milano_galleria_fortune");
   // (The epilogue is an ordinary scene the route above played to its end: its `# on_done: clear` cleared the city.)
   expect(s.completedCityIds).toContain(CITY);
   expect(s.doneSceneIds.filter((id) => dateIds.includes(id))).toEqual([]);
@@ -126,15 +126,15 @@ describe("full Milan route", () => {
   it("clears the city from the map with correct answers, plays every standard date and reaches each confession outcome", () => {
     let s = playMilano(true);
     // At a deferral's values (2026-11-29: the values grow over more dates than one).
-    const early = withRelationship(playDate(s, "milano_cafe_01", 5000), relationshipAt.deferred);
+    const early = withRelationship(playDate(s, "mi_milano_cafe_01", 5000), relationshipAt.deferred);
     expect(confessionResult(early)).toBe("deferred");
-    const postponed = playDate(early, "milano_confession_01");
+    const postponed = playDate(early, "mi_milano_confession_01");
     expect(postponed.confessionStatus).toBe("deferred");
-    expect(playDate(atNight(postponed), "milano_reassurance_01").endingReached).toBe(false);
+    expect(playDate(atNight(postponed), "mi_milano_reassurance_01").endingReached).toBe(false);
     // Stage 2's values open the confession, below a deferral's (2026-11-29).
-    const rejectedSeed = evaluateProgression(withRelationship(playDate(s, "milano_san_satiro_date_01", 0, [0, 2]), relationshipAt.stage2));
+    const rejectedSeed = evaluateProgression(withRelationship(playDate(s, "mi_milano_san_satiro_date_01", 0, [0, 2]), relationshipAt.stage2));
     expect(confessionResult(rejectedSeed)).toBe("rejected");
-    expect(playDate(rejectedSeed, "milano_confession_01").confessionStatus).toBe("rejected");
+    expect(playDate(rejectedSeed, "mi_milano_confession_01").confessionStatus).toBe("rejected");
 
     // The standard dates: the ones counted (`# on_done: count dates`) that are not played again (a recovery is).
     const normal = dateIds.filter((id) => scenes.some((scene) => scene.id === id && scene.done.counts?.includes("dates") && scene.repeat !== "always"));
@@ -144,7 +144,7 @@ describe("full Milan route", () => {
     }
     expect(s.counts?.dates).toBe(12);
     expect(confessionResult(s)).toBe("accepted");
-    s = playDate(s, "milano_confession_01");
+    s = playDate(s, "mi_milano_confession_01");
     expect(s.endingReached).toBe(true);
   });
 });

@@ -16,7 +16,7 @@ test("autosaved progress, a battle question and the text speed are restored afte
   await ops.startJourney(page, "milano", ["", ""]);
   const balance = generated<{ defaultPlayerName: string; defaultHeroineName: string }>("romance/balance.json");
   expect(await readSave(page)).toMatchObject({ playerName: balance.defaultPlayerName, heroineName: balance.defaultHeroineName });
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await ops.readGuideToQuiz(page);
 
   // docs/07 acceptance 5 and 「将来のテスト」 (battle save): reloading on a question
@@ -30,7 +30,7 @@ test("autosaved progress, a battle question and the text speed are restored afte
   // Through Nora's scene after the Duomo's quiz scene, to free time.
   await ops.toFreeTimeThroughScenes(page);
   const progress = await readSave(page);
-  expect(progress.doneSceneIds).toContain("milano_duomo_01");
+  expect(progress.doneSceneIds).toContain("mi_milano_duomo_01");
 
   // The text speed (the presentation settings) is kept as chosen. Milan has no 「ノート」 in the header (no page of it yet).
   await expect(page.getByTestId("hud-note")).toHaveCount(0);
@@ -67,15 +67,15 @@ test("autosaved progress, a battle question and the text speed are restored afte
   await expect(recap).toHaveCount(0);
 
   // Reloading in the middle of a date returns to the same line (docs/07 acceptance 5, 6).
-  await ops.goTo(page, "p_novecento");
-  const date = await playUntil(page, (state) => state.activeScene?.sceneId === "milano_novecento_date_01" && state.activeScene.frame.choices.length === 3);
+  await ops.goTo(page, "milano_novecento");
+  const date = await playUntil(page, (state) => state.activeScene?.sceneId === "mi_milano_novecento_date_01" && state.activeScene.frame.choices.length === 3);
   await page.reload();
   const replies = page.getByTestId("encounter-screen").locator("[data-choice]");
   await expect(replies).toHaveCount(3);
   expect(await readSave(page)).toEqual(date);
   await expect(replies.first()).toContainText(date.activeScene!.frame.choices[0].text);
   const finished = await playUntil(page, (state) => !state.activeScene);
-  expect(finished.doneSceneIds).toContain("milano_novecento_date_01");
+  expect(finished.doneSceneIds).toContain("mi_milano_novecento_date_01");
   expect(finished.counts).toMatchObject({ dates: 1 });
 });
 
@@ -90,7 +90,7 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
   test.setTimeout(120_000);
   await page.clock.install();
   await ops.startJourney(page, "milano");
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await ops.readGuideToQuiz(page);
   // The talk's line before the first quiz call: a tap on it reads on to the question (docs/17 stage 2c-4: the quiz is the scene's).
   const talk = await playUntil(page, (state) => !!state.activeScene && !state.activeScene.call && !state.activeScene.answers?.length &&
@@ -185,7 +185,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await ops.closeDialog(saveLoad);
   await ops.openMenu(page);
   await expect(item("画面の出典")).toBeFocused();
-  await ops.tapAt(page, await ops.centerOf(await ops.destination(page, "p_duomo")));
+  await ops.tapAt(page, await ops.centerOf(await ops.destination(page, "milano_duomo")));
   await expect(panel).toBeHidden();
   await expect(gear).toBeFocused();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
@@ -224,7 +224,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await ops.setAutoSave(page, false);
   const initial = await readSave(page);
 
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   // The Duomo's scene, its guide's lines first (docs/17 stage 3b).
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   expect(await readSave(page)).toEqual(initial);
@@ -252,8 +252,8 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expect(page.getByTestId("dialogue-text")).toHaveText(guideLine!);
   const manual = await readSave(page);
-  expect(manual.travel.currentPlaceId).toBe("p_duomo");
-  expect(manual.occasion).toMatchObject({ kind: "scene", sceneId: "milano_duomo_01" });
+  expect(manual.travel.currentPlaceId).toBe("milano_duomo");
+  expect(manual.occasion).toMatchObject({ kind: "scene", sceneId: "mi_milano_duomo_01" });
 
   // Progress after the manual save is not stored. Switching journeys asks first; やめる keeps this scene.
   await ops.readGuide(page);
@@ -316,7 +316,7 @@ test("セーブ・ロード saves into the slot chosen and loads another slot's 
   expect(JSON.parse((await allStorage(page))[slot2]!)).toEqual(played);
 
   // Over a save there, it asks first; やめる writes nothing.
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   dialog = await ops.openSaveLoad(page, "save");
   await expect(dialog.getByTestId("save-slot-1")).toContainText("遊んでいる枠");
   await dialog.getByTestId("save-slot-2").getByRole("button", { name: /にセーブ$/u }).click();
@@ -351,7 +351,7 @@ test("a quick double tap on 「切り替える」 does not read on the other jou
   const placed = await placeGuideSave(page, other!.id);
   // With manual saving and a move not yet saved, switching asks first, with its 「切り替える」.
   await ops.setAutoSave(page, false);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await ops.settled(page);
   const saveLoad = await ops.openSaveLoad(page);
@@ -865,7 +865,7 @@ test("a save that cannot be written is reported, the game stays usable and the l
   await page.evaluate(() => { (window as unknown as { failSaveWrites?: boolean }).failSaveWrites = true; });
 
   const notice = page.getByRole("status").filter({ hasText: "保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" });
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(notice).toBeVisible();
   await expect(page.getByTestId("encounter-screen")).toHaveCount(0);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
@@ -873,14 +873,14 @@ test("a save that cannot be written is reported, the game stays usable and the l
   // The notice closes and the same action can be tried again.
   await notice.getByRole("button", { name: "閉じる" }).click();
   await expect(notice).toHaveCount(0);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(notice).toBeVisible();
   expect(await readSave(page)).toEqual(good);
 
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(good);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   expect((await readSave(page)).revision).toBeGreaterThan(good.revision);
 });

@@ -110,7 +110,7 @@ describe("condition records of the sample journey's encounters (seenSceneIds, it
     // Seen: a completed encounter missing, an unknown one, one of a city the journey has not completed.
     expect(() => validateGameState(seen([STALL, GEARS, TOWER_QUIZ]))).toThrow(seenMessage);
     expect(() => validateGameState(seen([STALL, GEARS, TOWER_QUIZ, GIFT, "smp_mihon_no_such_encounter"]))).toThrow(seenMessage);
-    expect(() => validateGameState(seen([STALL, GEARS, TOWER_QUIZ, GIFT, "duomo_string"]))).toThrow(seenMessage);
+    expect(() => validateGameState(seen([STALL, GEARS, TOWER_QUIZ, GIFT, "mi_milano_duomo_string"]))).toThrow(seenMessage);
     expect(() => validateGameState(seen([STALL, GEARS, TOWER_QUIZ, GIFT, GIFT]))).toThrow(zodIssues({ code: "custom", path: ["seenSceneIds"] }));
     // Item uses: missing, naming an option that does not give the item, another encounter, an unknown option or encounter,
     // or a use of an item that was not given away.

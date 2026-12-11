@@ -51,8 +51,8 @@ describe("integrated tourism, quiz scenes, and free time", () => {
       expect(state.completedCityIds).toEqual([]);
       expect(canAccessFreeTime(state)).toBe(true);
       expect(isSceneOpen(state)).toBe(false);
-      state = startDate(state, "milano_cafe_01");
-      expect(state.activeScene?.sceneId).toBe("milano_cafe_01");
+      state = startDate(state, "mi_milano_cafe_01");
+      expect(state.activeScene?.sceneId).toBe("mi_milano_cafe_01");
       reload(state);
     },
   );
@@ -60,33 +60,33 @@ describe("integrated tourism, quiz scenes, and free time", () => {
   it("continues a zero-score journey after rejection, deferral and eventual acceptance", () => {
     // The repeat mechanism, on Milan's confession made repeatable for the test with the wait after a rejection its writer
     // would write (# when: date_since_rejection; the journey's own is played once).
-    onTestFinished(installRepeatableDate("milano_confession_01", { waitsAfterRejection: true }));
-    let state = playMapScene(createGame(), "milano_last_supper_01", 0);
+    onTestFinished(installRepeatableDate("mi_milano_confession_01", { waitsAfterRejection: true }));
+    let state = playMapScene(createGame(), "mi_milano_last_supper_01", 0);
     // One date opens the conversation, not a guaranteed success.
     // The values stand for each step's relationship (2026-11-29: they grow over more dates than these).
-    state = playDate(state, "milano_cafe_01", [0, 2], lowAffectionRolls());
+    state = playDate(state, "mi_milano_cafe_01", [0, 2], lowAffectionRolls());
     state = evaluateProgression(withRelationship(state, relationshipAt.stage2));
-    state = playDate(state, "milano_confession_01", [0]);
+    state = playDate(state, "mi_milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("rejected");
     expect(state.endingReached).toBe(false);
-    expect(startDate(state, "milano_confession_01")).toBe(state);
+    expect(startDate(state, "mi_milano_confession_01")).toBe(state);
     expect(canAccessFreeTime(state)).toBe(true);
 
     // Another independently chosen date permits a retry. A stronger bond can
     // still require more time: the second attempt is deferred, not accepted.
-    state = playDate(state, "milano_brera_date_01", [0, 0], lowAffectionRolls());
+    state = playDate(state, "mi_milano_brera_date_01", [0, 0], lowAffectionRolls());
     state = evaluateProgression(withRelationship(state, relationshipAt.deferred));
-    state = playDate(state, "milano_confession_01", [0]);
+    state = playDate(state, "mi_milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("deferred");
 
-    state = playDate(state, "milano_walk_01", [0, 0]);
+    state = playDate(state, "mi_milano_walk_01", [0, 0]);
     state = evaluateProgression(withRelationship(state, relationshipAt.accepted));
-    state = playDate(state, "milano_confession_01", [0]);
+    state = playDate(state, "mi_milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("accepted");
     expect(state.endingReached).toBe(true);
     expect(state.completedCityIds).toEqual([]);
-    expect(state.seenSceneIds).not.toContain("milano_invitation_01");
-    expect(state.seenSceneIds).not.toContain("milano_night_01");
+    expect(state.seenSceneIds).not.toContain("mi_milano_invitation_01");
+    expect(state.seenSceneIds).not.toContain("mi_milano_night_01");
   });
 });
 
@@ -107,7 +107,7 @@ function lowAffectionRolls() {
 describe("the city finale's scene", () => {
   it("is not on the map until its # when: is met (its map condition; docs/17 stage 3c-1)", () => {
     // Milan's finale also waits for its specials (its # when:); Delhi (Golden Triangle) has none.
-    expect(isTravelEventUnlocked(createGame(), "milano_city_boss_01")).toBe(false);
+    expect(isTravelEventUnlocked(createGame(), "mi_milano_city_boss_01")).toBe(false);
     expect(isTravelEventUnlocked(createGame("旅人", "同行者", { journeyId: "golden_triangle" }), "gt_delhi_finale_battle")).toBe(false);
   });
 });

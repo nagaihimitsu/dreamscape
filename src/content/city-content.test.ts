@@ -38,13 +38,13 @@ describe("Milan city content", () => {
     const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmarkSceneId(landmark.id));
     const stops = visited.filter((landmark) => !sceneOf(landmark.id).reasoning);
     expect(stops.map((landmark) => landmark.id).sort()).toEqual([
-      "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
+      "milano_castello_sforzesco", "milano_duomo", "milano_galleria_vittorio_emanuele_ii", "milano_last_supper",
     ]);
     const specialStops = visited.filter((landmark) => sceneOf(landmark.id).reasoning).map((landmark) => {
       expect(sceneOf(landmark.id).quiz).toHaveLength(3);
       return landmark.id;
     });
-    expect(specialStops.sort()).toEqual(["brera_case", "la_scala_case"]);
+    expect(specialStops.sort()).toEqual(["milano_brera_case", "milano_la_scala_case"]);
     const normalQuestions = stops.flatMap((landmark) => {
       const questions = sceneOf(landmark.id).quiz ?? [];
       expect(questions).toHaveLength(3);
@@ -97,7 +97,7 @@ describe("Milan city content", () => {
 
   it("accepts an English line and a long epilogue (no length limit by kind: decisions 28 and 38), and stops an endless loop", async () => {
     // Milan's epilogue: a knot of the Darsena's place file.
-    const file = path.join(fixture, storySourceFile("places/milano_darsena"));
+    const file = path.join(fixture, storySourceFile("places/mi_milano_darsena"));
     const original = await readFile(file, "utf8");
     const line = "放送が終わったダルセナで、彼女は左の掌を開いた。さっきの網目はもう消えている。";
     expect(original.split(line)).toHaveLength(2);
@@ -122,7 +122,7 @@ describe("Milan city content", () => {
     const result = await buildContent(fixture, false);
     const milan = result.scenes.scenes.filter((scene) => scene.cityId === cityData.id);
     const dateIds = cityDateSceneIds(cityData.id);
-    const date = milan.find((item) => item.id === "milano_city_date_01")!;
+    const date = milan.find((item) => item.id === "mi_milano_city_date_01")!;
     expect(dateIds).toContain(date.id);
     expect(date).toMatchObject({ at: [], when: { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { cityCompleted: "milano" }] },
       done: { counts: ["dates"] } });

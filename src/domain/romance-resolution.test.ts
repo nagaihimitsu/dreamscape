@@ -13,7 +13,7 @@ class Storage implements StorageLike {
 }
 function currentFreeTime(): GameState {
   // Debug's free time at the Duomo after Milan's clear (a map event opens its scene now, docs/17 stage 3c-2: no running scene to strip).
-  return validateGameState(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
+  return validateGameState(createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
 }
 function choice(state: GameState): GameState {
   for (let n = 0; n < 100 && state.activeScene && !state.activeScene.frame.choices.length && !state.activeScene.frame.ended; n++)
@@ -24,7 +24,7 @@ function choice(state: GameState): GameState {
 const choose = (state: GameState, index: number, revision = state.revision) =>
   chooseScene(state, state.activeScene!.frame.choices[index].index, revision);
 
-const CAFE = "milano_cafe_01";
+const CAFE = "mi_milano_cafe_01";
 /** The cafe's reaction choices (`# profile:`): the date draws one ticket of four numbers for each as it starts (docs/17 stage 4a). */
 const cafeProfiles = sceneById(CAFE)!.options.filter((option) => option.profile).length;
 
@@ -56,7 +56,7 @@ describe("persisted romance choice resolutions", () => {
     expect(first.activeScene?.chosen[0].result).toBe("positive");
     expect(first.memories).toEqual(ready.memories); // This first-choice effect does not award a memory.
     const completed = playDate(validateGameState(JSON.parse(JSON.stringify(first))), CAFE);
-    expect(completed.memories).toEqual(["sound_memory_cafe_01"]);
+    expect(completed.memories).toEqual(["mi_milano_memory_cafe_01"]);
     expect(calls).toBe(4 * cafeProfiles);
     expect(validateGameState(JSON.parse(JSON.stringify(first)))).toEqual(first);
   });
@@ -106,8 +106,8 @@ describe("persisted romance choice resolutions", () => {
     const initial = { ...currentFreeTime(), affection: 10, trust: 10, spark: 10 };
     const eligible = playDate(initial, CAFE);
     let calls = 0;
-    const started = startDate(eligible, "milano_confession_01", () => { calls++; return 0; });
-    expect(started.activeScene?.sceneId).toBe("milano_confession_01");
+    const started = startDate(eligible, "mi_milano_confession_01", () => { calls++; return 0; });
+    expect(started.activeScene?.sceneId).toBe("mi_milano_confession_01");
     expect(started.activeScene?.tickets).toBeUndefined();
     expect(calls).toBe(0);
   });

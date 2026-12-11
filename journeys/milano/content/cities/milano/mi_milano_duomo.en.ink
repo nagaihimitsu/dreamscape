@@ -4,64 +4,64 @@ INCLUDE modules.ink
 // ドゥオモ（ミラノ大聖堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦、道中交流（バトルの後と散歩のデートの後の「切れた三本目」）とデート。
 
-::: observation duomo_milano
+::: observation milano_duomo
 name: Milan Cathedral (the Duomo)
 description: In the square, a man making a recording puts a small cloth over his head.
-image_asset: duomo_milano_photo
-clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
+image_asset: mi_milano_duomo_photo
+clues: mi_milano_duomo_marble_surface mi_milano_duomo_spire_figures mi_milano_duomo_marble_waterway mi_milano_duomo_original_and_copy mi_milano_duomo_buried_baptistery mi_milano_duomo_donor_register
 :::
 
-::: clue duomo_marble_surface
-observation: duomo_milano
+::: clue mi_milano_duomo_marble_surface
+observation: milano_duomo
 kind: hotspot
 title: Stone that is not just white
 description: If you compare the stones on the front, even the bright parts have pale colors and lines. Official sources say the cathedral was built with Candoglia marble, which has pink lines. You cannot tell where the stone came from just by looking at the photo, but this is a clue that links the surface you see with the records of the quarry.
 :::
 
-::: clue duomo_spire_figures
-observation: duomo_milano
+::: clue mi_milano_duomo_spire_figures
+observation: milano_duomo
 kind: hotspot
 title: There are people on the spires, too
 description: If you zoom in on the tips of the pointed shapes, you can see statues of people standing there. The roof is not just made pointed; each spire has a sculpture built into it. The photo alone cannot tell you when each statue was made, or whether it is the original or a copy.
 :::
 
-::: clue duomo_marble_waterway
-observation: duomo_milano
+::: clue mi_milano_duomo_marble_waterway
+observation: milano_duomo
 kind: document
 title: The stone traveled over water
 description: The marble was put on boats and carried from the Toce River to Lake Maggiore, then along the Ticino River and the Naviglio Grande into the city. Near the cathedral, there was also a small harbor where the stone was unloaded. The photo of the square does not show any canal, but this was the route that made such a big building possible.
 :::
 
-::: clue duomo_original_and_copy
-observation: duomo_milano
+::: clue mi_milano_duomo_original_and_copy
+observation: milano_duomo
 kind: document
 title: Another stone takes the same place
 description: The statue of Saint George on the Carelli Spire was replaced with a copy in the 1950s to protect the original, which was damaged in an air raid. The restored original is in the Duomo Museum. You cannot see this spire in the photo of the front, so it is treated as a source. The copy and the original have different jobs: one keeps the look outside, and the other keeps the artwork safe.
 :::
 
-::: clue duomo_buried_baptistery
-observation: duomo_milano
+::: clue mi_milano_duomo_buried_baptistery
+observation: milano_duomo
 kind: document
 title: Source: The baptistery under the square
 description: According to the foundation that runs the cathedral, the remains of an earlier baptistery, San Giovanni alle Fonti, are under the square. It was torn down and buried to build the new cathedral. It is also the place where Ambrose baptized Augustine. It is not in the photo of the square.
 :::
 
-::: clue duomo_donor_register
-observation: duomo_milano
+::: clue mi_milano_duomo_donor_register
+observation: milano_duomo
 kind: document
 title: Source: A list that keeps names
 description: According to the foundation that runs the cathedral, people who give money can leave their names in a paper list and an online list if they wish. Names are not carved into stone or tiles.
 :::
 
-::: person milano_livio
+::: person mi_milano_livio
 name: Livio
 title: Seller of Ten-Second Sounds
 description: He wants to record the sounds of the square and sell them. He has a habit of deleting even the sounds that went wrong.
 :::
 
 // 観光案内。
-=== duomo_milano_guide ===
-# background: milano_duomo
+=== mi_milano_duomo_guide ===
+# background: mi_milano_duomo
 # speaker: narrator
 When you came out onto Piazza del Duomo, {heroine_name} held up her phone. The whole cathedral fit nicely on the screen, all the way to the top.
 # speaker: heroine
@@ -80,37 +80,37 @@ Right next to you, someone had an even bigger cloth over their head.
 ->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
-=== milano_duomo_01 ===
+=== mi_milano_duomo_01 ===
 # scene
 # title: An Empty Square, Plus One
 # on_done: count milano_stories
-# person: milano_livio
-# observe: duomo_milano
--> duomo_milano_guide ->
+# person: mi_milano_livio
+# observe: milano_duomo
+-> mi_milano_duomo_guide ->
 -> observe ->
-# background: milano_duomo
+# background: mi_milano_duomo
 # speaker: narrator
 Only a microphone on a pole stuck out from under the cloth. Its tip followed her sleeve.
-# speaker: milano_livio
-# introduce: milano_livio
+# speaker: mi_milano_livio
+# introduce: mi_milano_livio
 # reaction: heroine,surprised,question
 Sorry, but please leave this place empty for ten more seconds.
 # speaker: heroine
 Then you have to leave first.
 # speaker: narrator
 The cloth lifted. The man who came out had the pattern of the cloth pressed into his nose.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 I'm Livio. My order for a recording says, “A square in Milan, no sign of people.” The guy who ordered it has never been here.
 # speaker: player
 How long have you been waiting?
-# speaker: milano_livio
+# speaker: mi_milano_livio
 Since the morning, when there were only pigeons. I took out the sound of their wings, and then my stomach started growling.
 # speaker: narrator
 She pointed at the entrance where visitors go underground.
 # speaker: heroine
 I'll go look down there too. I don't think a square is only on top.
 
-::: quiz milano_duomo_q1
+::: quiz mi_milano_duomo_q1
 difficulty: easy
 question: Why did people put the older church buildings here under the ground?
 answer: To keep them safe from water in winter.
@@ -122,7 +122,7 @@ right: The baptistery under the square was pulled down and buried to build the n
 wrong: Stopping floods and holding markets are not the reasons the site gives for pulling it down. The baptistery under the square was pulled down and buried to build the new cathedral.
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 Someone was here before us, even underground.
@@ -132,14 +132,14 @@ So under this church too, there's a history of a place being cleared for it.
 }
 # speaker: heroine
 I thought the empty space was here first. They cleared away someone's building to make room here.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 You're going all the way down? Can I record your footsteps?
 # speaker: heroine
 Only mine. For the person behind me, ask them.
 # speaker: narrator
 The two of you went down under the ground through the visitors' entrance.
 
-::: quiz milano_duomo_q2
+::: quiz mi_milano_duomo_q2
 difficulty: medium
 question: What did people do long ago in the pool under the square?
 answer: People were baptised there.
@@ -151,7 +151,7 @@ right: San Giovanni alle Fonti is a baptistery. It is also where Ambrose baptise
 wrong: It was not a place to wash clothes or to test stone. A pool for baptism is still in the middle. San Giovanni alle Fonti is a baptistery. It is also where Ambrose baptised Augustine.
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 So that shape welcomed people stepping into the water.
@@ -163,12 +163,12 @@ I thought it was a place for washing, but it was a basin for baptism. For someon
 When you two came back, Livio was holding the mic close to the ground. His own shoes made noise, so he was lifting one foot.
 # speaker: player
 Your other foot is still on the ground.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 Nobody paid me to lift both.
 # speaker: heroine
 Even if we can't tell whose footsteps they are, the fact that someone came here stays.
 
-::: quiz milano_duomo_q3
+::: quiz mi_milano_duomo_q3
 difficulty: easy
 question: Today, how can a person who gives money put their name in the history of the Duomo?
 answer: By giving a name to a new door.
@@ -180,7 +180,7 @@ right: If they want, people who give money can have their names put on a list, o
 wrong: Naming an entrance and signing the roof are not part of this list that the official site explains. If they want, people who give money can have their names put on a list, on paper and online.
 :::
 
-# background: milano_duomo
+# background: mi_milano_duomo
 { quiz_correct:
 # speaker: heroine
 The names in that book hold this place up, even if you can't see them in the stone.
@@ -194,48 +194,48 @@ When the ten seconds were almost done, a small child at the edge of the square w
 The mother the child was looking for was right behind you. She noticed first.
 # speaker: heroine
 Oh, over here!
-# speaker: milano_livio
+# speaker: mi_milano_livio
 ...Nine and a half seconds.
 # speaker: narrator
 The man pressed stop. He didn't press record again until the child reached the mother.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 I'll sell my client a night with no people. That one I'll keep for my own show. Can I use your voice from just now?
 # speaker: heroine
 I said that to the child, so...
-# speaker: milano_livio
+# speaker: mi_milano_livio
 Got it. Then I'll record again, starting with my stomach.
 # speaker: narrator
 The red record button stayed on her phone. She could still press it at the next place.
 -> END
 
-// 道中交流「切れた三本目」（knot の名前 duomo_string が交流のID）。
-// ドゥオモの場所（p_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（milano_walk_01）の後。ドゥオモを終えた後だけ。
-// 完了すると青いピックをもらう（# on_done: item blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
-// ピックの行き先：城でピックのないティノにもう会っていれば（flag milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
+// 道中交流「切れた三本目」（knot の名前 mi_milano_duomo_string が交流のID）。
+// ドゥオモの場所（milano_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（mi_milano_walk_01）の後。ドゥオモを終えた後だけ。
+// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
+// ピックの行き先：城でピックのないティノにもう会っていれば（flag mi_milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
 // 尖塔の上に人物像が立つことは scenes/catalog.json の出典。リヴィオの話には頼らない（デートの後にも読める）。
-=== duomo_string ===
+=== mi_milano_duomo_string ===
 # scene
 # title: The Broken Third String
-# at: place p_duomo
+# at: place milano_duomo
 # priority: +1
-# when: done milano_duomo_01
-# person: milano_nora
-# on_done: item blue_pick
-# background: milano_duomo
+# when: done mi_milano_duomo_01
+# person: mi_milano_nora
+# on_done: item mi_milano_blue_pick
+# background: mi_milano_duomo
 # speaker: narrator
 By the front of the cathedral, a woman holding a guitar was changing a string. Her open case was empty, and no one stopped to listen.
-# speaker: milano_nora
+# speaker: mi_milano_nora
 # cutin: name
 I have listeners. Up there.
 # speaker: narrator
 She pointed with her chin. At the top of the sharp spires stood people made of stone. On that spire, and on this one too.
-# speaker: milano_nora
+# speaker: mi_milano_nora
 I'm Nora. Every day I play for them. Where else can you find listeners who never go home?
 # speaker: heroine
 It's true... From down here, it looks like they're all listening.
 # speaker: narrator
 There was a dull sound, and the third string snapped. Nora tried to open the packet of spare strings with her teeth and dropped the whole thing on the stones.
-# speaker: milano_nora
+# speaker: mi_milano_nora
 If I pick it up first, the guitar falls too. Sorry, could you lend me one hand?
 # speaker: heroine
 I'll hold the guitar. ...It's not as light as I thought.
@@ -243,7 +243,7 @@ I'll hold the guitar. ...It's not as light as I thought.
 * [I'll hold the loose string. # option: coil]
     # speaker: narrator
     When you held down the curling string, Nora had both hands free. She put on the new string, then took two blue picks from the corner of her case.
-    -> duomo_string_pick
+    -> mi_milano_duomo_string_pick
 
 * [Let me pick up the packet. # option: case]
     # speaker: narrator
@@ -254,29 +254,29 @@ I'll hold the guitar. ...It's not as light as I thought.
     Nora took a new string from the bag, put it on, and played it once.
     # speaker: narrator
     Then she pushed one of the two picks back to you.
-    -> duomo_string_pick
+    -> mi_milano_duomo_string_pick
 
 * [I'll give you some room. # option: leave]
     # later
     # speaker: narrator
     When {heroine_name} gave the guitar back, Nora laid it in its case and finally had both hands free.
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     The space helps too. Come back while I'm playing.
     # speaker: heroine
     Next time we pass here, let's listen and see if the string is back.
     -> END
 
-=== duomo_string_pick ===
-# speaker: milano_nora
-# item_show: blue_pick
+=== mi_milano_duomo_string_pick ===
+# speaker: mi_milano_nora
+# item_show: mi_milano_blue_pick
 Take one. Some days, a spare is what someone really needs.
-{ cond("flag milano_tino_needs_pick"):
+{ cond("flag mi_milano_tino_needs_pick"):
     # speaker: heroine
     Oh... In the castle courtyard, there was a kid playing with his thumb. His case had a mark the same shape as this.
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     That's Tino. He often plays on the bank of the Darsena too. If you see him, give it to him. You don't have to say it's from me.
 - else:
-    # speaker: milano_nora
+    # speaker: mi_milano_nora
     If you see a kid playing a small guitar in the castle courtyard, give it to him. If not, it's yours.
     # speaker: heroine
     Let's decide if we give it when we meet him.
@@ -285,19 +285,19 @@ Take one. Some days, a spare is what someone really needs.
 The new string rang out. Today again, not one of the listeners on the spires went home.
 -> END
 
-::: memory sound_memory_walk_01
+::: memory mi_milano_memory_walk_01
 title: A Photo to Find Me In
 description: She crossed the square and stepped into the photo on her own.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_walk_01 ===
+=== mi_milano_walk_01 ===
 # scene
 # title: A Photo to Find Me In
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_walk_landmark
+# background: mi_milano_walk_landmark
 # speaker: narrator
 In Piazza del Duomo, she held out her camera. She didn't plan to pose. It seemed she wanted to mix into the crowd in the square.
 # speaker: heroine
@@ -361,7 +361,7 @@ Oops. I looked at the camera, so it's just a normal souvenir photo.
 
 * [Ask why she looked this way. # option: second_honest]
     # profile: honest
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         Did I look like I had a reason? Maybe it just happened.
@@ -373,7 +373,7 @@ Oops. I looked at the camera, so it's just a normal souvenir photo.
 
 * [“Next time, switch and find me.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         Today I want a break from being the one with the camera. Just a little longer.
@@ -385,7 +385,7 @@ Oops. I looked at the camera, so it's just a normal souvenir photo.
 
 * [“Can I send you this one?” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_walk_01
+    # memory: mi_milano_memory_walk_01
     { romance_result == "negative":
         # speaker: heroine
         Let's look at it together first. Let me think about sending it.

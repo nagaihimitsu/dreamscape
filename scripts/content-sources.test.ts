@@ -133,7 +133,7 @@ describe("loadContentSources with journey layers", () => {
     write(`${GT}/public/assets/se/gt_bell.mp3`, "sound");
     write(`${GT}/README.md`, "notes");
     city(MILANO, "milano");
-    write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
+    write(`${MILANO}/cities/milano/mi_milano_cafe.ink`, "cafe");
   });
   const JAIPUR_ITEM = { id: "jaipur_item", cityId: "jaipur" };
   const DELHI_ITEM = { id: "delhi_item", cityId: "delhi" };
@@ -183,9 +183,9 @@ describe("loadContentSources with journey layers", () => {
       ["places/gt_delhi_fort", "golden_triangle", "delhi"],
       ["places/gt_jaipur_palace", "golden_triangle", "jaipur"],
       ["places/gt_opening", "golden_triangle", undefined],
-      ["places/milano_cafe", "milano", "milano"],
+      ["places/mi_milano_cafe", "milano", "milano"],
     ]);
-    expect(storyFile(sources, "places/milano_cafe")).toBe(path.join(root, `${MILANO}/cities/milano/milano_cafe.ink`));
+    expect(storyFile(sources, "places/mi_milano_cafe")).toBe(path.join(root, `${MILANO}/cities/milano/mi_milano_cafe.ink`));
     expect(storyFile(sources, "places/missing")).toBeUndefined();
     expect(sources.postFiles!.map((posts) => [posts.cityId, posts.source])).toEqual([["delhi", "posts"]]);
     // A journey's images are served from its photos folders at assets/<path inside>, its sounds from its public/ (docs/16 stage 4c-4).
