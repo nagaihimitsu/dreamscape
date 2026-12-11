@@ -16,7 +16,9 @@ import { requireServedFile } from "./public-assets";
 // recap shows when the 話 took no album photo (journey-moments.ts
 // subjectPicture: sharp on a 3× phone at its 280 px); and a square `thumb`
 // (2026-11-27) of every album and SNS picture, which 旅の記録's grids read
-// (the 「写真」 grid, the SNS's person pages). content:build
+// (the 「写真」 grid, the SNS's person pages), and (2026-12-11) of every 旅の図鑑
+// term's photo, which 旅の図鑑's grid reads (GlossaryPage.tsx; the opened
+// entry keeps the photo whole). content:build
 // makes them after the content is valid and serves them from the generated
 // public folder only (content-outputs.ts); they never enter content/ or git.
 // The copies are kept in a cache (node_modules/.cache) keyed by the SHA-256 of the source file and the settings
@@ -31,7 +33,10 @@ export const DERIVED_IMAGE_SETTINGS = {
   backdrop: { width: 1280, height: 1280, fit: "inside", withoutEnlargement: true, quality: 60 },
   /** An 840×560 cover crop: the recap's 3:2 frame (160 px wide, 280 px on a 320-px phone) at 3× (target ≤ 80 KiB). */
   recap: { width: 840, height: 560, fit: "cover", withoutEnlargement: false, quality: 60 },
-  /** A 256×256 cover crop: an album or SNS picture in 旅の記録's grids (5 to 7 a row, about 70 px on a phone) at 3× (2026-11-27; target ≤ 16 KiB). */
+  /**
+   * A 256×256 cover crop: an album or SNS picture in 旅の記録's grids (5 to 7 a row, about 70 px on a phone) at 3× (2026-11-27;
+   * target ≤ 16 KiB), and a 旅の図鑑 term's photo in its grid (76 to 100 px tiles; 2026-12-11).
+   */
   thumb: { width: 256, height: 256, fit: "cover", withoutEnlargement: false, quality: 60 },
   /**
    * A journey's title art, at most 1080 px high (and 1920 wide), never enlarged (2026-12-02 user decision: lighter title
@@ -63,7 +68,8 @@ export type DerivedImage = {
 /**
  * Every copy the game can ask for: a card per place photo, a backdrop per
  * city backdrop, a recap per photo of a place where a 話 is on the map
- * (`storyPlaceIds`), once per served path. `journeyOf` maps an asset ID to
+ * (`storyPlaceIds`), a thumb per album or SNS picture and per 旅の図鑑 term's
+ * photo, a title per journey's title art, once per served path. `journeyOf` maps an asset ID to
  * the journey that provides it (image-rights.ts imageJourneyIndex).
  */
 export function derivedImageList(input: {
@@ -82,6 +88,8 @@ export function derivedImageList(input: {
   publicFiles: ReadonlyMap<string, string>;
   /** The album's and the SNS's pictures (their IDs are one namespace: sns-posts.ts), each made a `thumb`. */
   pictures?: readonly { id: string; path: string; journeyId: string }[];
+  /** 旅の図鑑's terms (generated/glossary.json): the tourism photo of each (`imageId`) made a `thumb` for 旅の図鑑's grid. */
+  terms?: readonly { imageId: string }[];
   /** Each journey's title art (its manifest's `titleArt.imagePath`), made a `title` (titleImageFile). */
   titles?: readonly { journeyId: string; path: string }[];
 }): DerivedImage[] {
@@ -92,6 +100,9 @@ export function derivedImageList(input: {
     if (!journeyId) throw new Error(`Tourism image without a journey: ${asset.id}`);
     const served = derivedImageFile(journeyId, asset.id, kind);
     if (!images.has(served)) images.set(served, { path: served, kind, assetId: asset.id, source: requireServedFile(input.publicFiles, asset.path) });
+    // A tourism photo's `thumb` shares its folder and name with the album's and the SNS's pictures: one ID, one picture.
+    else if (images.get(served)!.source !== requireServedFile(input.publicFiles, asset.path))
+      throw new Error(`Two pictures would share the reduced copy ${served}: give the tourism image ${asset.id} another ID`);
   };
   for (const { city, places, storyPlaceIds, settings = {}, shop } of input.cities) {
     for (const place of places) add(choosePlacePhoto(input.assets, place), "card");
@@ -105,6 +116,9 @@ export function derivedImageList(input: {
     const served = derivedImageFile(picture.journeyId, picture.id, "thumb");
     if (!images.has(served)) images.set(served, { path: served, kind: "thumb", assetId: picture.id, source: requireServedFile(input.publicFiles, picture.path) });
   }
+  // 旅の図鑑's grid (after the pictures, so a tourism photo whose ID an album or SNS picture already has is caught above).
+  const assetById = new Map(input.assets.map((asset) => [asset.id, asset]));
+  for (const term of input.terms ?? []) add(assetById.get(term.imageId) ?? null, "thumb");
   for (const title of input.titles ?? []) {
     const served = titleImageFile(title.journeyId);
     images.set(served, { path: served, kind: "title", assetId: title.journeyId, source: requireServedFile(input.publicFiles, title.path) });
