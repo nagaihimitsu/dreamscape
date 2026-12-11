@@ -1,16 +1,12 @@
 /* 「セーブの枠」 (SaveSlots.tsx): one row per slot, told apart by its number and background, never a thick left line. */
 .save-slots { list-style: none; margin: var(--ds-space-2) 0 var(--ds-space-3); padding: 0; display: grid; gap: var(--ds-space-2); }
+/* A slot: a list's row (.ds-row), two lines tall. */
 .save-slot {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--ds-space-2);
   min-height: var(--ds-press-large);
-  padding: var(--ds-space-2) var(--ds-space-2);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
 }
 .save-slot.playing { background: var(--ds-surface-chosen); }
 .save-slot-number { display: grid; gap: var(--ds-space-1); min-width: 5.6em; font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); color: var(--ds-ink-muted); white-space: nowrap; }

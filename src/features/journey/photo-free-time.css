@@ -241,15 +241,8 @@
 .photo-card-ghost .photo-card-plain { background: none; color: var(--ds-ink); }
 .photo-cards:not(.is-list) .photo-card-plain { padding-bottom: var(--ds-space-6); }
 .photo-cards:not(.is-list) .photo-card.is-locked .photo-card-name { color: var(--ds-ink-muted); }
-/* The marks over the photo are smoked glass: 訪問済み at the top left (clear of the name), the current place, 「おすすめ」
+/* The marks over the photo (.ds-chip.is-dark): 訪問済み at the top left (clear of the name), the current place, 「おすすめ」
    or 「最寄り」 at the top right. */
-.photo-cards:not(.is-list) .photo-card-chip,
-.photo-card-ghost .photo-card-chip {
-  background: var(--ds-smoke);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  box-shadow: var(--ds-smoke-edge);
-}
 .photo-cards:not(.is-list) .photo-card-chip.is-top,
 .photo-card-ghost .photo-card-chip.is-top { top: var(--ds-space-2); right: var(--ds-space-2); }
 .photo-cards:not(.is-list) .photo-card-chip.is-bottom,
@@ -322,17 +315,11 @@
   color: var(--ds-disabled-ink);
   font-size: var(--ds-text-body);
 }
-/* Status over the photo: display-only pills on a solid ground. */
+/* Status over the photo: display-only chips of smoked glass (.ds-chip.is-dark). A block, so a long word ends in … */
 .photo-card-chip {
   position: absolute;
+  display: block;
   max-width: calc(100% - var(--ds-space-2));
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-smoke);
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -571,27 +558,13 @@
 .place-card-event + .place-card-event { padding-top: var(--ds-space-2); border-top: var(--ds-edge-thin) solid var(--ds-line); }
 .place-card-event-title { margin: 0; font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* A place with several events: which one the swipe up (or 「行く」) takes, ● the chosen one; a press only chooses it
-   (its ways show under it). */
+   (its ways show under it). A list's row (.ds-row), the chosen one the row's chosen look. */
 .place-card-event-choice {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  width: 100%;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-2);
-  border: var(--ds-edge-thin) solid var(--ds-field-edge);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font: inherit;
-  font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
-  text-align: left;
-  cursor: pointer;
 }
-.place-card-event-choice[aria-pressed="true"] { background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-ink); }
 .place-card-event-choice > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .place-card-event-mark { flex: none; font-size: var(--ds-text-small); }
 .place-card-event-meta { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
