@@ -55,12 +55,6 @@
         "presentation/characters.json": {
           "$ref": "./presentation-characters.schema.json"
         },
-        "presentation/dialogue-expressions.json": {
-          "$ref": "./presentation-dialogue-expressions.schema.json"
-        },
-        "presentation/dialogue-reactions.json": {
-          "$ref": "./presentation-dialogue-reactions.schema.json"
-        },
         "presentation/music.json": {
           "$ref": "./presentation-music.schema.json"
         },

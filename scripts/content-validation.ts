@@ -30,13 +30,10 @@ import {
 import { parseSceneConditions, readSceneConditions } from "./scene-conditions";
 import type { Condition } from "../src/content/condition-schemas";
 import { validateBackgroundAssets, validateBackgroundPlaces, validateCharacters } from "./presentation-validation";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { validateMemoryReferences } from "../src/story/memory";
 import { validateItemReferences } from "../src/story/items";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
 import { NIGHT_START } from "../src/domain/travel";
-import { createDialogueExpressionValidator, createDialogueReactionValidator, type DialogueObserver } from "./dialogue-line-validation";
 import {
   sceneQuestionSchema,
   balanceSchema,
@@ -530,24 +527,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     stories[id] = compileInk(source, file, { [MODULES_FILE]: MODULES_INK });
     storySources[id] = source;
   }
-  const expressionCatalog = parseCatalog(dialogueExpressionCatalogSchema, "presentation/dialogue-expressions.json");
-  const expressionValidator = createDialogueExpressionValidator(
-    expressionCatalog,
-    storySources,
-    Object.keys(stories),
-    context.emotionIds.filter((id) => characters.expressionIds?.includes(id) ?? true),
-  );
-  const reactionCatalog = parseCatalog(dialogueReactionCatalogSchema, "presentation/dialogue-reactions.json");
-  const reactionValidator = createDialogueReactionValidator(
-    reactionCatalog, storySources, Object.keys(stories),
-    context.emotionIds.filter((id) => characters.expressionIds?.includes(id) ?? true),
-    characters.characters.map((character) => character.id),
-  );
-  const observeForStory = (storyId: string): DialogueObserver =>
-    (text, speaker) => {
-      expressionValidator.observe(storyId, text, speaker);
-      reactionValidator.observe(storyId, text, speaker);
-    };
   // Tours (tour design stage 2a): their shape here (the scene table reads their steps: `# at: tour <tour> <step>`); their rules
   // against the cities below (validateTours).
   const tourFiles = parseTourFiles(sources);
@@ -778,7 +757,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const label = `${storyLabel(storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
     const base = { compiled: stories[storyId], start: scene.story.knot, label, context: sceneContext(), conds: scene.conds,
       options: scene.options, ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done,
-      itemIds: encounterCatalog.items.map((item) => item.id), memoryIds: Object.keys(presentation.memories), observe: observeForStory(storyId), onWarning: sceneWarn,
+      itemIds: encounterCatalog.items.map((item) => item.id), memoryIds: Object.keys(presentation.memories), onWarning: sceneWarn,
       scene: { id: scene.id, kind: scene.kind, storyId }, onMiniGame,
       // Who stands on its stage (a line's # leave: naming someone not there is warned; 2026-11-13).
       stage: { enemyFigure: scenePerson(storyStateCatalog.people, scene.people)?.characterId, people: storyStateCatalog.people } };
@@ -1068,8 +1047,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         // docs/17 stage 2b: a map event of a scene without # at: starts that scene (scene-links.ts checks the rest).
         sceneIds: taggedScenes.filter((scene) => scene.kind === "scene" && !scene.at.length && scene.cityId === current.id).map((scene) => scene.id) });
   }
-  expressionValidator.finish();
-  reactionValidator.finish();
   // The journeys' parts and the cities' files as the game reads them (game-forms.ts journeyPartForms).
   const partForms = journeyPartForms({
     // A photo taken in a journey's scene (journey.ink) is placed in its journey's first city.

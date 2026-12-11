@@ -5,33 +5,20 @@ import { CONTENT_WARNING_LABELS, formatJourneyContents, type ContentWarningKind 
 import { formatEnglishReport } from "./english-build";
 import { uiEnglishReport } from "./ui-english";
 
-// Warnings (stale dialogue annotations after Ink edits, and the content
-// warnings of content-report.ts) stay visible as counts and offer their
-// details on demand, without burying errors under the same list on every
-// successful build.
+// The content warnings of content-report.ts stay visible as counts and offer
+// their details on demand, without burying errors under the same list on
+// every successful build.
 const verbose = process.argv.includes("--verbose");
-/** The line the content pipeline logs for a stale dialogue annotation (counted, its details on --verbose). */
-const STALE_DIALOGUE_LINE = /^Stale dialogue (expression|reaction) \(/u;
 // --with-sample adds the sample journey (development and tests only; see
 // SAMPLE_JOURNEY_DIRECTORY). Production builds never pass it.
 const withSample = process.argv.includes("--with-sample");
 const details = "details: npm run content:build -- --verbose";
-const staleWarnings: string[] = [];
 const warn = console.warn;
-console.warn = (...args: unknown[]) => {
-  if (typeof args[0] === "string" && STALE_DIALOGUE_LINE.test(args[0])) {
-    staleWarnings.push(args[0]);
-    if (verbose) warn(...args);
-    return;
-  }
-  warn(...args);
-};
 
 try {
   const result = await buildContent(process.cwd(), true, {
     ...(withSample ? { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] } : {}),
   });
-  if (staleWarnings.length && !verbose) warn(`${staleWarnings.length} stale dialogue annotation(s); ${details}`);
   if (verbose) result.warnings.forEach((warning) => warn(warning.message));
   else if (result.warnings.length) {
     const counts = new Map<ContentWarningKind, number>();
@@ -55,10 +42,7 @@ try {
   if (result.derivedImages) console.log(`Derived photo copies: ${result.derivedImages.count} (${result.derivedImages.made} encoded, the rest from the cache in node_modules/.cache/dreamscape/derived-images)`);
   if (withSample) console.log(`Sample journey included from ${SAMPLE_JOURNEY_DIRECTORY} (development and tests only; npm run content:build without --with-sample removes it)`);
 } catch (error) {
-  if (!verbose) staleWarnings.forEach((message) => warn(message));
   // A content problem: its message and causes. The stack trace only with --verbose, or for a mistake in the code.
   console.error(verbose || codeError(error) ? error : errorText(error));
   process.exitCode = 1;
-} finally {
-  console.warn = warn;
 }

@@ -33,7 +33,6 @@ const concat = { mode: "concat" } as const;
 const record = { mode: "record" } as const;
 const core = { mode: "core" } as const;
 const layers = { mode: "layers" } as const;
-const entries = { schemaVersion: same, entries: concat };
 
 export const CATALOG_RULES = [
   // The items (registered in Ink's `::: item` blocks; the encounters are the scene table's inserted scenes, docs/17 stage 1-2).
@@ -54,8 +53,6 @@ export const CATALOG_RULES = [
   // The ambience (環境音) of each layer's public/assets/ambience/, where it comes from, and a journey's places' own tracks
   // (`play`, by layer; 2026-11-13; scripts/ambience-files.ts).
   { kind: "presentation/ambience.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
-  { kind: "presentation/dialogue-expressions.json", fields: entries },
-  { kind: "presentation/dialogue-reactions.json", fields: entries },
   // The background music of each layer's public/assets/bgm/, where it comes from, and which track plays where (`play`:
   // the core layer's every usual track, a journey's its own over them; 2026-11-12; scripts/music-files.ts).
   { kind: "presentation/music.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
