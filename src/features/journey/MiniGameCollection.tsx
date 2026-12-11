@@ -81,7 +81,7 @@ export function MiniGameCollection({ game, play, onClose }: { game: GameState; p
       {play.auto && <p className="fine-print" data-testid="minigame-collection-auto">{t("「ゲームの設定」の「ミニゲームをおまかせにする」がオンなので、どのゲームもおまかせで進みます。")}</p>}
       {entries.length ? <ul className="minigame-collection-list">
         {entries.map((entry) => <li key={entry.definition.id}>
-          <button type="button" className="minigame-collection-item" data-testid={`minigame-collection-open-${entry.definition.id}`}
+          <button type="button" className="ds-row minigame-collection-item" data-testid={`minigame-collection-open-${entry.definition.id}`}
             onClick={() => setPlaying(entry)}>
             <span className="minigame-collection-name">{entry.definition.titleJa}
               {entry.definition.durationSec ? <span className="minigame-collection-length">{t("約{seconds}秒", { seconds: entry.definition.durationSec })}</span> : null}</span>

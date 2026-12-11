@@ -40,14 +40,14 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
             const photo = photoOf(term);
             return <li key={term.id}>
               {isMet || revealAll
-                ? <button type="button" className="glossary-card" data-testid={`glossary-card-${term.id}`} data-met={isMet || undefined}
+                ? <button type="button" className="ds-row glossary-card" data-testid={`glossary-card-${term.id}`} data-met={isMet || undefined}
                   onClick={() => setOpened({ term, met: isMet })}>
                   <span className="glossary-card-photo">{photo && <img src={served(photo.path)} alt="" loading="lazy" decoding="async" />}</span>
                   <span className="glossary-card-name">{term.nameJa}</span>
                   {isNew && <><span className="glossary-card-new" aria-hidden="true">NEW</span><span className="sr-only">{t("、新しい言葉")}</span></>}
                   {!isMet && <span className="glossary-card-unmet">{t("未入手")}</span>}
                 </button>
-                : <div className="glossary-card glossary-card-empty" data-testid={`glossary-card-${term.id}`}>
+                : <div className="ds-row glossary-card glossary-card-empty" data-testid={`glossary-card-${term.id}`}>
                   <span className="glossary-card-photo" aria-hidden="true">{t("？")}</span>
                   <span className="sr-only">{t("まだ出会っていない言葉")}</span>
                 </div>}

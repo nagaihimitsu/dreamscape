@@ -173,7 +173,7 @@ function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
     definition.admissionCost ? t("入場料 {cost}", { cost: formatMoneyForCity(game.currentCityId, definition.admissionCost) }) : null,
   ].filter((part) => part !== null).join(" · ");
   return <div className="place-card-event" data-testid={`place-event-${event.id}`} data-chosen={several && chosen ? "true" : undefined}>
-    {several && <button type="button" className="place-card-event-choice" data-testid={`event-choice-${event.id}`} aria-pressed={chosen}
+    {several && <button type="button" className="ds-row place-card-event-choice" data-testid={`event-choice-${event.id}`} aria-pressed={chosen}
       onKeyDown={ignoreRepeat} onClick={onChoose}>
       <span className="place-card-event-mark" aria-hidden="true">{chosen ? "●" : "○"}</span><span>{withNames(event.titleJa, game)}</span>
     </button>}

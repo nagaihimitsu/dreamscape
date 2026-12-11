@@ -55,7 +55,7 @@ function SlotList({ summaries, current, action }: { summaries: SlotSummary[]; cu
       const line = slotLine(summary);
       const playing = summary.slot === current;
       const button = action(summary, line);
-      return <li key={summary.slot} className={playing ? "save-slot playing" : "save-slot"} data-testid={`save-slot-${summary.slot}`}>
+      return <li key={summary.slot} className={playing ? "ds-row save-slot playing" : "ds-row save-slot"} data-testid={`save-slot-${summary.slot}`}>
         <span className="save-slot-number">{t("セーブ{slot}", { slot: summary.slot })}{playing && <span className="save-slot-mark">{t("遊んでいる枠")}</span>}</span>
         <span className="save-slot-text">
           <strong>{line.title}</strong>

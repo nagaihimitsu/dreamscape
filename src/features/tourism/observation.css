@@ -193,16 +193,7 @@
   gap: var(--ds-space-2);
   pointer-events: none;
 }
-/* Over the photo (§2.4): the place as a display-only pill, 手がかり帳 as a dark pressable. */
-.observation-location {
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-smoke);
-  color: var(--ds-on-dark);
-  box-shadow: var(--ds-shadow-small);
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-body);
-}
+/* Over the photo (§2.4): the place as a display-only chip (.ds-chip.is-dark), 手がかり帳 as a dark pressable. */
 /* The place's name gives way (it wraps) before 手がかり帳, which keeps its word on one line (2026-11-14, the phone UI
    audit: 「手がか／り帳」 under a long name). */
 .observation-location { min-width: 0; overflow-wrap: anywhere; }

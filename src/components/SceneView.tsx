@@ -105,7 +105,7 @@ export function SceneView({ compact = false, fallback, image, imagePosition, cap
       )}
       {image && <SceneArtwork path={image} position={imagePosition} />}
       {tint && <span className="canal-scene-tint" style={{ backgroundColor: tint }} />}
-      <span className="scene-stamp" data-testid="scene-stamp">
+      <span className="ds-chip is-dark scene-stamp" data-testid="scene-stamp">
         {caption}
       </span>
     </div>
