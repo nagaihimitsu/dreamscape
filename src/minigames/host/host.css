@@ -22,20 +22,14 @@
 }
 /* The instruction card (2026-11-27 user remark on an iPhone: its words in two small separate pills, 練習 an outline
    lost on the people behind it, the start an opaque slate block, all hard to read and out of the scene): one pane of the
-   talk's light glass, as the window under it, with the hand, the title and length, and the goal in the talk's reading size.
+   talk's light glass (.ds-glass.ds-card), as the window under it, with the hand, the title and length, and the goal in the
+   talk's reading size.
    One line after the game's first play in the session. */
 .choices.minigame-ready > .minigame-card {
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
   margin: 0 0 var(--ds-space-2);
-  padding: var(--ds-space-3) var(--ds-space-4);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: var(--ds-shadow);
-  color: var(--ds-ink);
 }
 .minigame-card-text { display: grid; gap: var(--ds-space-1); min-width: 0; }
 /* Its words lie on the card's glass, not on pills of their own (conversation-choices.css gives a talk's loose words one). */
@@ -349,16 +343,8 @@
   gap: var(--ds-space-1);
   max-width: var(--ds-width-narrow);
   margin: 0 auto;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  /* The talk's light glass (2026-11-27 user decision: no longer a near-opaque slate card edged in gold): the place shows
-     on behind it, softened; its blur keeps the dead controls under it from being read. */
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: var(--ds-shadow);
-  color: var(--ds-ink);
+  /* A card of the talk's light glass (.ds-glass.ds-card; 2026-11-27 user decision: no longer a near-opaque slate card edged
+     in gold): the place shows on behind it, softened; its blur keeps the dead controls under it from being read. */
   text-align: center;
   animation: minigame-result-in 220ms var(--ease-out) both;
 }

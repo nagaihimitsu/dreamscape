@@ -135,7 +135,7 @@ export function LineCards() {
   return (
     <div className="line-cards" role="status" data-testid="line-cards">
       {compact && shown.map(({ card, content }) => <span key={`${card.kind}-${card.id}`} className="sr-only">{content.mark}：{content.name}。{content.line}</span>)}
-      {large && <button key={`${large.card.kind}-${large.card.id}`} type="button" className="line-card" data-kind={large.card.kind}
+      {large && <button key={`${large.card.kind}-${large.card.id}`} type="button" className="line-card ds-glass ds-card" data-kind={large.card.kind}
         data-testid="line-card" data-from={from ?? undefined} onClick={open} onPointerDown={down} onPointerUp={up}
         onPointerCancel={() => { press.current = null; }}>
         {large.content.photo && <img className="line-card-photo" src={served(large.content.photo.path)}
@@ -186,7 +186,7 @@ export function LineTabs({ hidden = false }: { hidden?: boolean }) {
   const mentionIds = new Set(named.map((item) => `${item.card.kind}-${item.card.id}`));
   return <div className="line-tabs" data-testid="line-tabs" inert={hidden || undefined} aria-hidden={hidden || undefined}>
     {tabs.map(({ card, content, folded }) => (
-      <button key={`${card.kind}-${card.id}`} type="button" className="line-tab" data-kind={card.kind} data-folded={folded || undefined}
+      <button key={`${card.kind}-${card.id}`} type="button" className="line-tab ds-glass" data-kind={card.kind} data-folded={folded || undefined}
         data-testid={folded ? "line-card-tab" : mentionIds.has(`${card.kind}-${card.id}`) ? "line-mention" : "line-card-tab"} aria-label={`${content.mark}：${content.name}`} onClick={() => onOpen?.(card)}>
         <Icon name={content.icon} />
         <span className="line-tab-name">{content.name}</span>

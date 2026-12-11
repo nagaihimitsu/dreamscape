@@ -58,15 +58,7 @@
   /* Before HeldItems measures where the detail starts (the header at the screen's top). */
   max-height: calc(100dvh - 100% - var(--ds-space-4));
   overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-4);
-  /* A pane of the glass over the scene (2026-11-25), as ≡メニュー's panel; its colours: styles.css, the glass surfaces. */
-  color: var(--ds-ink);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-shadow);
+  /* A card of the glass over the scene (.ds-glass.ds-card; 2026-11-25), as ≡メニュー's panel. */
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);

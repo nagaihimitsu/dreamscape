@@ -194,7 +194,7 @@ export function SceneScreen({ view, speed, reduceMotion, autoAdvanceEnabled = fa
       </div>
       <WeatherLayer weather={view.staging?.weather} />
       {heading}
-      <section ref={readingArea} className="paper battle-paper" aria-label={t("推理クイズ")} aria-hidden={coveredByCutIn || undefined}
+      <section ref={readingArea} className="paper battle-paper ds-glass" aria-label={t("推理クイズ")} aria-hidden={coveredByCutIn || undefined}
         inert={coveredByCutIn || undefined}>
         <ReasoningPanel view={view.reasoning} onPress={onPress} onSubmit={onSubmitEvidence} onNotebook={onNotebook} />
       </section>

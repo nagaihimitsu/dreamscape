@@ -56,7 +56,7 @@ export function ItemGainNotice({ inventory, replaced, hold }: { inventory: GameS
   return (
     <div className="item-gain-notice-region" role="status" data-testid="item-gain-notice">
       {shown && (
-        <p key={shown.key} className="item-gain-notice">
+        <p key={shown.key} className="item-gain-notice ds-glass ds-toast has-mark">
           <img src={served(shown.iconPath)} alt="" />
           <span>{t("{name}を手に入れました", { name: shown.name })}</span>
         </p>

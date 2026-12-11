@@ -73,7 +73,7 @@ function ItemShowCard({ card, quiet, aboveHeads }: { card: ItemCard; quiet: bool
     return () => window.removeEventListener("resize", measure);
   }, [card.id, aboveHeads]);
   return <div className="item-show-layer" ref={layer} aria-hidden="true" data-testid="item-show">
-    <div className="item-show-card" ref={ref}>
+    <div className="item-show-card ds-glass ds-pane" ref={ref}>
       <span className="item-show-gleam" />
       <CardBody card={card} />
     </div>
@@ -90,7 +90,7 @@ export function ItemShowFlight({ itemId, toBag }: { itemId: string; toBag: boole
   if (!card) return null;
   const box: Box = shownCard?.itemId === itemId ? shownCard.box
     : { left: window.innerWidth / 2 - 80, top: window.innerHeight * 0.3, width: 160, height: 200 };
-  return <CardFlight box={box} toBag={toBag} className="item-show-card item-show-leaving"><CardBody card={card} /></CardFlight>;
+  return <CardFlight box={box} toBag={toBag} className="item-show-card ds-glass ds-pane item-show-leaving"><CardBody card={card} /></CardFlight>;
 }
 
 /** The box of the header's bag (its held items' button), where a card flies in and a `# item_out:` card comes from. */

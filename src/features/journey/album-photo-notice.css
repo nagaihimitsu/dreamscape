@@ -11,15 +11,7 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  max-width: min(100%, var(--ds-card-narrow));
-  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-2) var(--ds-space-2);
-  /* The same pill of glass as the header's notices (hud-effects.css; 2026-11-29: one form of notice). */
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow);
+  /* The same notice of glass as the header's (.ds-glass.ds-toast.has-mark; 2026-11-29: one form of notice). */
   animation: album-photo-notice var(--album-notice-ms, var(--notice-long)) var(--ease-out) both;
 }
 @keyframes album-photo-notice {
