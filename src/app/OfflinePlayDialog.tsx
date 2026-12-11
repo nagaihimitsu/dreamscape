@@ -125,7 +125,7 @@ export function OfflinePlayDialog({ onClose, journeys }: { onClose: () => void; 
     if (stepRow !== null) toList({ target: "line", row: stepRow });
   }
 
-  return <Modal labelledBy="offline-title" className="offline-play" onClose={confirm ? back : onClose} settlePresses>
+  return <Modal labelledBy="offline-title" className="offline-play is-framed" onClose={confirm ? back : onClose} settlePresses>
     {confirm
       ? <ModalTitle id="offline-title" headingRef={heading}>{confirm.title}</ModalTitle>
       : <ModalTitle id="offline-title" headingRef={heading} onClose={onClose} closeTestId="offline-close">{t("オフラインで遊ぶ")}</ModalTitle>}
