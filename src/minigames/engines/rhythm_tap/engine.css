@@ -92,7 +92,7 @@
   border-width: var(--ds-edge-heavy);
   border-color: var(--ds-game-mark);
   background: color-mix(in srgb, var(--ds-game-mark) 50%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--ds-game-mark) 100%, transparent);
+  box-shadow: 0 0 14px var(--ds-game-mark);
 }
 .mg-engine-rhythm-tap .mg-rhythm-tap-mark {
   left: 110%;

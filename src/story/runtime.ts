@@ -249,15 +249,6 @@ export function continueStory(
   return readFrame(story, previous, [], undefined, originKnot);
 }
 
-/** The next line a saved story reads, without changing it: whether there is one before a choice or the end, and whether it comes from `knot`. */
-export function peekStoryLine(storyId: string, saved: string, memoryIds: readonly string[], inventory: Readonly<Record<string, ItemStatus>>,
-  conditions: StoryConditionReader | undefined, knot: string): { line: boolean; inKnot: boolean } {
-  const story = runtime(storyId, saved, memoryIds, inventory, conditions);
-  if (!story.canContinue) return { line: false, inKnot: false };
-  const step = readFrame(story, undefined, [], undefined, knot);
-  return { line: step.lineRead, inKnot: step.lineRead && !!step.inKnot };
-}
-
 /** How far peekStory reads: the lines ahead, and after each choice it stops at (at most `choices` of them) its first lines. */
 export type PeekReach = { lines: number; choices: number; choiceLines: number };
 

@@ -32,7 +32,7 @@
   line-height: var(--ds-leading-body);
 }
 .mg-galabeya-haggle-tags small { color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); }
-.mg-galabeya-haggle-price { font-size: var(--ds-text-large); font-variant-numeric: tabular-nums; }
+.mg-galabeya-haggle-price { font-size: var(--ds-text-large); }
 .mg-galabeya-haggle-tags li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
 .mg-galabeya-haggle-tags li[data-state="passed"] .mg-galabeya-haggle-price { text-decoration: line-through 2px var(--galabeya-haggle-strike-line); }
 .mg-galabeya-haggle-tags li[data-state="coming"] { opacity: var(--ds-opacity-faint); }
@@ -118,7 +118,7 @@
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
   overflow-wrap: anywhere;
-  animation: mg-galabeya-haggle-say 200ms var(--ease-out, ease-out) both;
+  animation: mg-galabeya-haggle-say 200ms var(--ease-out) both;
 }
 @keyframes mg-galabeya-haggle-say { from { opacity: 0; transform: translateY(4px); } }
 .mg-galabeya-haggle[data-still] .mg-galabeya-haggle-bubble { animation: none; }

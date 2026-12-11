@@ -59,11 +59,6 @@ export function madeAudioContext(): AudioContext | undefined {
   return context;
 }
 
-/** Whether a part wants the page's audio (its setting is on: wantAudio). */
-export function audioWanted(): boolean {
-  return wanting.size > 0;
-}
-
 /** Hears every change of the page's audio state (running, suspended, Safari's interrupted, closed). */
 export function onAudioStateChange(listener: (state: AudioContextState) => void): void {
   stateListeners.add(listener);

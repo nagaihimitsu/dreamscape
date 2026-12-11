@@ -1,9 +1,7 @@
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
   --time-passage-sun-ground: #ffd873;
-  --time-passage-sun-shade: #ffd87388;
   --time-passage-moon-ground: var(--ds-gray-6);
-  --time-passage-moon-shade: color-mix(in srgb, var(--ds-gray-6) 32%, transparent);
   --time-passage-moon-ground-2: var(--ds-gray-2);
   --time-passage-horizon-ground: #506d5d;
   --time-passage-sky-ground: #bddbe1;

@@ -1,4 +1,4 @@
-/* The city's shop's card under free time's row (ShopCard.tsx; 2026-11-20): the place card's paper, then each outfit it
+/* The city's shop's card under free time's row (ShopCard.tsx; 2026-11-20): the place card's glass, then each outfit it
    sells as a row: the heroine's small standing picture in it beside its name, description, price and 「買う」 (or
    「着てみる」 / 「着ています」 once bought). */
 .shop-outfits { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 0; padding: 0; list-style: none; }
@@ -10,7 +10,7 @@
   padding-top: var(--ds-space-2);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
 }
-/* The whole figure (the picture is 2:3), on a soft paper ground so a white outfit still has an edge. */
+/* The whole figure (the picture is 2:3), on the chosen ground so a white outfit still has an edge. */
 .shop-outfit-figure {
   display: block;
   width: 64px;
