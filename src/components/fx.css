@@ -62,11 +62,6 @@
 .reduce-motion .fx-sparkle-sweep,
 .reduce-motion .fx-star { display: none; }
 .reduce-motion .fx-sparkle { animation: fx-glow var(--motion-slow) var(--ease-out) both; }
-@media (prefers-reduced-motion: reduce) {
-  .fx-sparkle-sweep,
-  .fx-star { display: none; }
-  .fx-sparkle { animation: fx-glow var(--motion-slow) var(--ease-out) both; }
-}
 
 /* Something new (a held item not looked at, a clue or an English-note entry): a small dot at the button's top left
    corner, clear of its icon and of the bag's count; white with a dark ring, 8:1 or more on the dark

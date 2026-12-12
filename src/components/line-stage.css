@@ -300,10 +300,3 @@
 .reduce-motion .vn-scene > .weather-layer { transition: none; }
 .reduce-motion .recall-layer img,
 .reduce-motion [data-quiet] > .vn-background::after { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .vn-scene::before,
-  .vn-scene > .vn-background,
-  .vn-scene > .weather-layer { transition: none; }
-  .recall-layer img,
-  [data-quiet] > .vn-background::after { animation: none; }
-}

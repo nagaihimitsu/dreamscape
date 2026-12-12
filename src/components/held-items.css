@@ -154,7 +154,3 @@
 }
 .reduce-motion .held-item-button [data-spent] { animation: none; }
 .reduce-motion .held-item-ghost { animation-name: held-item-ghost-fade; animation-duration: var(--motion-scene); }
-@media (prefers-reduced-motion: reduce) {
-  .held-item-button [data-spent] { animation: none; }
-  .held-item-ghost { animation-name: held-item-ghost-fade; animation-duration: var(--motion-scene); }
-}
