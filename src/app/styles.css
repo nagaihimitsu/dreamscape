@@ -1,4 +1,10 @@
 /* The web font (Noto Sans JP) is linked from index.html, which starts loading it at once. */
+/* Two cascade layers, below every rule written without one (docs/14 「共通の部品」, 2026-12-12): the elements' plain
+   defaults (ds-base), then the shared parts (ds-parts: .primary, .secondary, .modal and the ds-* classes). A rule without a
+   layer, as every screen's stylesheet is, always wins over both, whatever the order the stylesheets load in, so a screen
+   places and lays out a part without restating how it looks. (A part's states, :hover, :disabled and [data-settling],
+   stay outside the layers, beside the focus ring, so they keep winning over a screen's look as before.) */
+@layer ds-base, ds-parts;
 :root {
   font-family: var(--ds-font-sans);
   color: var(--ds-ink);
@@ -401,10 +407,19 @@ body {
   mask-composite: intersect;
   pointer-events: none;
 }
-button,
-input,
-select {
-  font: inherit;
+@layer ds-base {
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+  button {
+    min-height: var(--ds-press);
+    border: 0;
+  }
+  a {
+    color: inherit;
+  }
 }
 button,
 a,
@@ -450,13 +465,6 @@ h1[tabindex="-1"]:focus-visible:not([data-quiet-focus]) {
   outline-offset: var(--ds-focus-offset);
   box-shadow: var(--ds-focus-halo);
 }
-button {
-  min-height: var(--ds-press);
-  border: 0;
-}
-a {
-  color: inherit;
-}
 h1,
 h2,
 h3,
@@ -481,6 +489,221 @@ h2 {
 h3 {
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-medium);
+}
+/* The shared parts (docs/14 「共通の部品」; 2026-12-12 user decision: 「基本的な画面UIのCSSは、基本的に統一したい。似たような画面なのに
+   少し異なる数値などがあるのはあり得ない」). A screen's pane, press, row, chip and field is one of these classes, and its own
+   stylesheet says only where it stands and how its pieces are laid out. They sit in the ds-parts layer, so a screen's rule
+   always wins over them whatever the stylesheets' order; their states (:hover, :disabled, [data-settling]) are written
+   outside the layers, below, as the focus ring is. */
+@layer ds-parts {
+  /* Primary pressable (§2.3): a pane of smoked glass with a white hairline, the same press as a talk's choice
+     (--ds-action, 2026-11-25 user decision). It was an opaque slate rectangle; over a scene it cut the place off as a form's
+     part (2026-11-27 user remark on the mini-game's start on an iPhone), so every primary press is now the glass. Its white
+     words keep 6:1 or more over any picture and on the light ground (its show-through counted at white). */
+  .primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+    background: var(--ds-action-fill);
+    color: var(--ds-action-ink);
+    border-radius: var(--ds-radius-pane);
+    box-shadow: var(--ds-action-shadow);
+    text-shadow: var(--ds-action-text-shadow);
+    -webkit-backdrop-filter: var(--ds-smoke-blur);
+    backdrop-filter: var(--ds-smoke-blur);
+    padding: var(--ds-space-4) var(--ds-space-6);
+    min-height: var(--ds-press-large);
+    width: 100%;
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
+    text-align: left;
+    transition: filter var(--motion-fast) var(--ease-out), translate var(--motion-fast) var(--ease-out);
+  }
+  /* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
+     arrow at the right, where a worded button has it. */
+  .primary.arrow-only { justify-content: flex-end; }
+  /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
+     mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
+     light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
+     (the glass surfaces above). */
+  .secondary {
+    width: 100%;
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    margin-top: var(--ds-space-3);
+    font-size: var(--ds-text-body);
+    border: var(--ds-edge) solid transparent;
+    border-radius: var(--ds-radius-pane);
+    box-shadow: var(--ds-press-shadow);
+  }
+  /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
+     a pane of the light glass (--ds-glass-*) over the place it opens on, which shows on behind it, softened and a little
+     dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What lies
+     in a dialog takes the glass's colours (the glass surfaces' rule, above). A dialog of its own look (the end
+     roll's night, a mini-game's stage) sets its own frame over this. A dialog sets its padding through --modal-pad-top /
+     --modal-pad-inline, so the title bar can reach its edges. Every dialog keeps 12 px of the scene beside it on a phone
+     (2026-11-14), so its rounded corners never touch the screen's edge. */
+  .modal {
+    --modal-pad-top: var(--ds-space-8);
+    --modal-pad-inline: var(--ds-space-8);
+    background: var(--ds-glass-bg);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+    padding: var(--modal-pad-top) var(--modal-pad-inline);
+    border: 0;
+    border-radius: var(--ds-radius-large);
+    max-width: min(var(--ds-card), calc(100% - var(--ds-space-6)));
+    width: 100%;
+    max-height: 90dvh;
+    overflow: auto;
+    box-shadow: var(--ds-shadow);
+  }
+
+  /* The light frosted glass, the look alone (2026-11-25 user decision: every pane over a scene in the one immersive look):
+     88% white over the blurred scene, the glass's ink. On it a card's, a row's and a press's ground, the chosen ground, the
+     lines, a field's ground and a disabled press are the glass's own, so the scene shows on through them too. Its shape is
+     one of the three below (or the part's own, as a round mark's). */
+  .ds-glass {
+    --ds-surface: var(--ds-glass-press);
+    --ds-surface-chosen: var(--ds-glass-chosen);
+    --ds-line: var(--ds-glass-line);
+    --ds-field: var(--ds-glass-press);
+    --ds-disabled-bg: var(--ds-glass-disabled);
+    background: var(--ds-glass-bg);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+    color: var(--ds-ink);
+  }
+  /* A pane of glass to read: a dialog's size of corner, the talk's window's room. */
+  .ds-pane {
+    padding: var(--ds-glass-padding);
+    border: 0;
+    border-radius: var(--ds-radius-large);
+    box-shadow: var(--ds-shadow);
+  }
+  /* A card of glass: an item's or an outfit's detail, the menu's list, a mini-game's card and result. */
+  .ds-card {
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border: 0;
+    border-radius: var(--ds-radius-pane);
+    box-shadow: var(--ds-shadow);
+  }
+  /* A notice under the header (an item, a clue, a photo's card, a save): a card one line high, a phone's card wide. */
+  .ds-toast {
+    max-width: min(100%, var(--ds-card-narrow));
+    padding: var(--ds-space-2) var(--ds-space-4);
+    border: 0;
+    border-radius: var(--ds-radius-pane);
+    box-shadow: var(--ds-shadow);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
+    overflow-wrap: anywhere;
+  }
+  /* A square tool to press, its mark large: a page's ‹ ›, a picture's arrows, the map's + and −. */
+  .ds-icon-button {
+    flex: none;
+    min-width: var(--ds-press-small);
+    min-height: var(--ds-press-small);
+    padding: 0;
+    border: var(--ds-edge) solid transparent;
+    border-radius: var(--ds-radius-pane);
+    background: var(--ds-surface);
+    box-shadow: var(--ds-press-shadow);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-heading);
+    line-height: 1;
+  }
+  /* One of a few ways to look at a thing (a tab, a switch): the light press, and the chosen one the dark glass of a primary
+     press, as a talk's choice (docs/14 「ガラスの面」). */
+  .ds-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    min-height: var(--ds-press-small);
+    margin: 0;
+    padding: var(--ds-space-1) var(--ds-space-3);
+    border: var(--ds-edge) solid transparent;
+    border-radius: var(--ds-radius-pane);
+    background: var(--ds-surface);
+    box-shadow: var(--ds-press-shadow);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-bold);
+    line-height: var(--ds-leading-tight);
+  }
+  .ds-tab:is([aria-pressed="true"], [aria-selected="true"]) {
+    border-color: transparent;
+    background: var(--ds-action-fill);
+    color: var(--ds-action-ink);
+    box-shadow: var(--ds-action-shadow);
+    text-shadow: var(--ds-action-text-shadow);
+  }
+  /* A row to press in a dialog's list (a save, a game, a word, a case): the field's ground and edge (docs/14 「色」); the
+     chosen one the chosen ground with the ink's edge. */
+  .ds-row {
+    display: block;
+    width: 100%;
+    min-height: var(--ds-press-small);
+    margin: 0;
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: var(--ds-edge-thin) solid var(--ds-field-edge);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-field);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
+    text-align: left;
+  }
+  .ds-row:is([aria-pressed="true"], [aria-current="true"]) {
+    background: var(--ds-surface-chosen);
+    box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink);
+  }
+  /* A small round label (a kind, a count, a place over a photo): the light one, and the smoked one over a picture. */
+  .ds-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    padding: var(--ds-space-1) var(--ds-space-2);
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-small);
+    font-weight: var(--ds-weight-bold);
+    line-height: var(--ds-leading-tight);
+  }
+  .ds-chip.is-dark {
+    background: var(--ds-smoke);
+    -webkit-backdrop-filter: var(--ds-smoke-blur);
+    backdrop-filter: var(--ds-smoke-blur);
+    box-shadow: var(--ds-smoke-edge);
+    color: var(--ds-on-dark);
+  }
+  /* A text field or a select: the field's ground and edge, 48 px, its words 16 px (so iPhone does not zoom in). */
+  .ds-field {
+    min-height: var(--ds-press);
+    padding: var(--ds-space-2) var(--ds-space-4);
+    border: var(--ds-edge-thin) solid var(--ds-field-edge);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-field);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-body);
+  }
+}
+/* The parts' states: under the pointer a light press takes the chosen ground; one that cannot be pressed now is flat
+   (docs/14 「押せない物の形」). */
+:is(.ds-icon-button, .ds-tab, .ds-row):hover:enabled:not(:where([data-settling], [aria-pressed="true"], [aria-selected="true"])) {
+  background: var(--ds-surface-chosen);
+}
+:is(.ds-icon-button, .ds-tab, .ds-row):disabled,
+:is(.ds-icon-button, .ds-tab, .ds-row)[data-settling] {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--ds-disabled-bg);
+  color: var(--ds-disabled-ink);
+  box-shadow: none;
+  text-shadow: none;
 }
 .app-shell {
   max-width: var(--ds-width-wide);
@@ -523,7 +746,7 @@ h3 {
 .records-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-4); }
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .records-extras > .secondary { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-2); }
-.records-kept { width: 100%; min-height: var(--ds-press-small); margin: 0 0 var(--ds-space-4); }
+.records-kept { width: 100%; min-height: var(--ds-press-small); margin: var(--ds-space-3) 0 var(--ds-space-4); }
 
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
@@ -649,33 +872,6 @@ h3 {
   color: var(--ds-ink);
   font-size: var(--ds-text-body);
 }
-/* Primary pressable (§2.3): a pane of smoked glass with a white hairline, the same press as a talk's choice
-   (--ds-action, 2026-11-25 user decision). It was an opaque slate rectangle; over a scene it cut the place off as a form's
-   part (2026-11-27 user remark on the mini-game's start on an iPhone), so every primary press is now the glass. Its white
-   words keep 6:1 or more over any picture and on the light ground (its show-through counted at white). */
-.primary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-3);
-  background: var(--ds-action-fill);
-  color: var(--ds-action-ink);
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-action-shadow);
-  text-shadow: var(--ds-action-text-shadow);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  padding: var(--ds-space-4) var(--ds-space-6);
-  min-height: var(--ds-press-large);
-  width: 100%;
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-body);
-  text-align: left;
-  transition: filter var(--motion-fast) var(--ease-out), translate var(--motion-fast) var(--ease-out);
-}
-/* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
-   arrow at the right, where a worded button has it. */
-.primary.arrow-only { justify-content: flex-end; }
 .primary:hover:enabled:not(:where([data-settling])) {
   filter: var(--ds-hover-filter);
 }
@@ -932,28 +1128,6 @@ footer span {
 .warning p {
   margin-top: var(--ds-space-2);
 }
-/* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
-   a pane of the light glass (--ds-glass-*) over the place it opens on, which shows on behind it, softened and a little
-   dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What lies
-   in a dialog takes the glass's colours (the glass surfaces' rule, above). A dialog of its own look (the end
-   roll's night, a mini-game's stage) sets its own frame over this. A dialog sets its padding through --modal-pad-top /
-   --modal-pad-inline, so the title bar can reach its edges. Every dialog keeps 12 px of the scene beside it on a phone
-   (2026-11-14), so its rounded corners never touch the screen's edge. */
-.modal {
-  --modal-pad-top: var(--ds-space-8);
-  --modal-pad-inline: var(--ds-space-8);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  padding: var(--modal-pad-top) var(--modal-pad-inline);
-  border: 0;
-  border-radius: var(--ds-radius-large);
-  max-width: min(var(--ds-card), calc(100% - var(--ds-space-6)));
-  width: 100%;
-  max-height: 90dvh;
-  overflow: auto;
-  box-shadow: var(--ds-shadow);
-}
 /* Opened under the finger (Modal's settlePresses): no press reaches it for a moment. */
 .modal[data-settling] { pointer-events: none; }
 .modal h2 {
@@ -1179,20 +1353,6 @@ dialog.modal .offline-summary {
   line-height: var(--ds-leading-body);
 }
 .settings-creator .debug-mode-setting { margin-top: var(--ds-space-1); }
-/* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
-   mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
-   light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
-   (the glass surfaces above). */
-.secondary {
-  width: 100%;
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  margin-top: var(--ds-space-3);
-  font-size: var(--ds-text-body);
-  border: var(--ds-edge) solid transparent;
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-press-shadow);
-}
 .secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-surface-chosen); }
 /* Disabled (§2.1): its own ground and ink, no edge and no shadow; the reason stays in the text beside it. Every light pane
    to press (--ds-press-shadow) that cannot be pressed looks the same (2026-11-27 user request: one UI). */
