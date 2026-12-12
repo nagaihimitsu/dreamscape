@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // プラダ財団の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_fondazione_prada_date_01
+::: memory mi_milano_memory_fondazione_prada_date_01
 title: Blame It on the Gold
 description: In front of the golden walls, you talked about the clothes she wants to wear.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_fondazione_prada_date_01 ===
+=== mi_milano_fondazione_prada_date_01 ===
 # scene
 # title: Blame It on the Gold
-# when: done milano_last_supper_01
+# when: done mi_milano_last_supper_01
 # on_done: count dates
-# background: milano_fondazione_prada_date
+# background: mi_milano_fondazione_prada_date
 # speaker: narrator
 Fondazione Prada is in an old distillery. In front of the golden building, she took off her jacket, then put it right back on.
 # speaker: heroine
@@ -77,7 +77,7 @@ The days I want to stand out and the days I don't want to be seen can come on th
 
 * [Stand next to her and stand out together. # option: second_bold]
     # profile: bold
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         Today I'll try standing alone. Don't take a picture yet, okay?
@@ -89,7 +89,7 @@ The days I want to stand out and the days I don't want to be seen can come on th
 
 * [“I'll only look at the parts I want to see.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         It would be even better if you asked what I want to show you, too.
@@ -101,7 +101,7 @@ The days I want to stand out and the days I don't want to be seen can come on th
 
 * [“I'd start wearing it in the evening.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         Hiding it at night feels a little unfair, too. If I wear it, I want a sunny day.

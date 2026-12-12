@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // ナヴィリオ地区の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_night_01
+::: memory mi_milano_memory_night_01
 title: 拍を外して歩く
 description: 橋の手前で足を止め、自分たちの速さを選んだ。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_night_01 ===
+=== mi_milano_night_01 ===
 # scene
 # title: 拍を外して歩く
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_night_landmark
+# background: mi_milano_night_landmark
 # speaker: narrator
 ナヴィリオの夜。向こう岸の声が水を越えてくる。隣の足音だけ、ときどき半拍遅れる。
 # speaker: heroine
@@ -78,7 +78,7 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 
 * [「少しそう思った」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         少し、か。……疲れてはいないよ。今は、橋から水を見たいだけ
@@ -90,7 +90,7 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 
 * [「早く帰りたくなかった？」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         気持ちまで先回りしないで。言いたくなったら自分で言うね
@@ -102,7 +102,7 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 
 * [「腰掛けて、答えを待つ」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         座らずに、そばで立っててくれる？　今そこで灯りが切れそう
@@ -121,19 +121,19 @@ description: 橋の手前で足を止め、自分たちの速さを選んだ。
 橋を下りて、二人は違う速さで同じ角を曲がった。
 -> END
 
-::: memory sound_memory_navigli_date_01
+::: memory mi_milano_memory_navigli_date_01
 title: 片方だけの手袋
 description: 石の洗い場の前で、持ち主が戻るのを待った。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_navigli_date_01 ===
+=== mi_milano_navigli_date_01 ===
 # scene
 # title: 片方だけの手袋
-# when: done milano_castello_01
+# when: done mi_milano_castello_01
 # on_done: count dates
-# background: milano_navigli_date
+# background: mi_milano_navigli_date
 # speaker: narrator
 洗濯屋小路の石の洗い場の近くに、子どもの赤い手袋が落ちていた。拾った彼女が、しゃがんだまま止まる。
 # speaker: heroine
@@ -194,7 +194,7 @@ description: 石の洗い場の前で、持ち主が戻るのを待った。
 
 * [「その目線、貸して」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         真似して転ばないで。濡れてない場所で見よう
@@ -206,7 +206,7 @@ description: 石の洗い場の前で、持ち主が戻るのを待った。
 
 * [「待ててよかった」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         もう少し待ちたかったな。手袋じゃなくて、この景色に
@@ -218,7 +218,7 @@ description: 石の洗い場の前で、持ち主が戻るのを待った。
 
 * [「先に立って手を貸す」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         大丈夫、自分で立てる。隣が空いてたほうが立ちやすいよ

@@ -2,40 +2,40 @@ INCLUDE modules.ink
 -> DONE
 
 // ダルセナ（都市フィナーレの会場）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 都市フィナーレ（travel/milano.json の milano_city_boss_01 の地点 p_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
+// 都市フィナーレ（travel/milano.json の mi_milano_city_boss_01 の地点 milano_darsena）の前の「ダルセナの一音」、フィナーレ、告白のデートと「待って」の後の彼女の返事
 // （どちらも地図の出来事がダルセナにある）と、エピローグ。
 
-// 道中交流「ダルセナの一音」（knot の名前 milano_darsena_tino）。都市フィナーレの前（# at: finale milano、# priority: -1）。
-// 城でピックを持たずにティノに会い（flag milano_tino_needs_pick）、その後ドゥオモでノラの青いピックをもらって、まだ持っているときだけ起こる。
+// 道中交流「ダルセナの一音」（knot の名前 mi_milano_darsena_tino）。都市フィナーレの前（# at: finale milano、# priority: -1）。
+// 城でピックを持たずにティノに会い（flag mi_milano_tino_needs_pick）、その後ドゥオモでノラの青いピックをもらって、まだ持っているときだけ起こる。
 // 城を先に回ったときの小さな回収。渡す・持っておくのどちらでも完了する。
 // リヴィオは出さない。フィナーレのクイズの題材（港・大理石・洗い場・椅子・人数の制限）には触れない。土地の事実は言わない（# sources: none）。
-=== milano_darsena_tino ===
+=== mi_milano_darsena_tino ===
 # scene
 # title: One Note at the Darsena
-# at: scene milano_city_boss_01
+# at: scene mi_milano_city_boss_01
 # priority: -1
-# when: flag milano_tino_needs_pick
-# when: item blue_pick held
-# person: milano_tino
+# when: flag mi_milano_tino_needs_pick
+# when: item mi_milano_blue_pick held
+# person: mi_milano_tino
 # sources: none
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 # speaker: narrator
 Halfway down the steps by the water sat a boy with a small guitar on his knees. It was Tino from the castle courtyard. He was playing with his thumb again today.
-# speaker: milano_tino
+# speaker: mi_milano_tino
 Oh, you're the castle people. ...There's the sound of water here, so nobody notices when I make a mistake.
 # speaker: narrator
 In your pocket, the corner of the blue pick touched your finger.
 # speaker: narrator
 When you took it out, {heroine_name} leaned in to look.
 # speaker: heroine
-# item_out: blue_pick
+# item_out: mi_milano_blue_pick
 Hey, look at this. It's the same shape as the mark in that case.
 
 * [Here, this is yours. # option: give]
-    # give: blue_pick milano_tino
+    # give: mi_milano_blue_pick mi_milano_tino
     # speaker: narrator
     Tino held the pick in his fingertips and played just one string. The sound went out across the water.
-    # speaker: milano_tino
+    # speaker: mi_milano_tino
     ...It goes a little farther than my thumb.
     # speaker: heroine
     I'm so glad we got to hear that first note.
@@ -49,37 +49,37 @@ Hey, look at this. It's the same shape as the mark in that case.
     -> END
 
 // ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
-=== milano_city_boss_01 ===
+=== mi_milano_city_boss_01 ===
 # scene
 # title: Who Gets These Ten Seconds?
-# when: done milano_duomo_01
-# when: done milano_galleria_01
-# when: done milano_last_supper_01
-# when: done milano_castello_01
-# when: done milano_brera_c01
-# when: done milano_la_scala_b01
+# when: done mi_milano_duomo_01
+# when: done mi_milano_galleria_01
+# when: done mi_milano_last_supper_01
+# when: done mi_milano_castello_01
+# when: done mi_milano_brera_c01
+# when: done mi_milano_la_scala_b01
 # on_done: count milano_stories
-# then: milano_epilogue
-# person: milano_livio
-# background: milano_darsena_finale
+# then: mi_milano_epilogue
+# person: mi_milano_livio
+# background: mi_milano_darsena_finale
 # speaker: narrator
 On the bank of the Darsena stood a folding chair and a small transmitter. Livio sat in the chair with bread crumbs on his lap and raised one hand.
 # speaker: narrator
 It was the man who recorded sounds under a cloth in Piazza del Duomo.
-# speaker: milano_livio
-# introduce: milano_livio
+# speaker: mi_milano_livio
+# introduce: mi_milano_livio
 # reaction: heroine,surprised
 One slot just opened up. Ten seconds. What would you play for people who don't know Milan?
 # speaker: heroine
 Can I ask something first? Who is listening, and where?
-# speaker: milano_livio
+# speaker: mi_milano_livio
 A small internet radio show. One person on the way home from work, one person making dinner. The rest, I don't know. We drop in on strangers' dinners.
 # speaker: player
 Then maybe no growling stomach sounds.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 I saved that one for the morning show.
 
-::: quiz milano_finale_q1
+::: quiz mi_milano_finale_q1
 difficulty: easy
 question: What did the Darsena give Milan before people started to go there for evening walks?
 answer: A place for opera outside.
@@ -91,7 +91,7 @@ right: The Darsena, where two canals meet, is the old port. Today people gather 
 wrong: A stage or a pool for baptism doesn't explain what this water was really for. The Darsena, where two canals meet, is the old port. Today people gather here in the evening.
 :::
 
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
 So long ago, people waited by the water for boats and their loads.
@@ -101,12 +101,12 @@ That walking path used to be a port. The people waiting on the bank had another 
 }
 # speaker: narrator
 Bicycle bells mixed with footsteps along the bank. Livio pointed his mic at the water.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 With just the water, I can't record what this place was used for.
 # speaker: heroine
 Even the square had people underground. Your first ten seconds only looked up, didn't they?
 
-::: quiz milano_finale_q2
+::: quiz mi_milano_finale_q2
 difficulty: medium
 question: What did boats carry on the canals to the place where they built the Duomo?
 answer: Marble for the cathedral.
@@ -118,7 +118,7 @@ right: Marble for building the cathedral came through these canals to the center
 wrong: The sources don't talk about iron frames or theatre chairs. Marble for building the cathedral came through these canals to the center of the city.
 :::
 
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
 Stone traveled too, from here to that square.
@@ -128,12 +128,12 @@ The boats carried stone for the cathedral. The water here took the weight of tha
 }
 # speaker: heroine
 I'd love to hear the voices of the people unloading, if you had them on tape.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 I can't say a sound is there when it isn't. But if you say it, the listeners can imagine it.
 # speaker: narrator
 He held out the mic, but she didn't take it yet.
 
-::: quiz milano_finale_q3
+::: quiz mi_milano_finale_q3
 difficulty: easy
 question: Why can only a small number of people go into the old dining hall at one time?
 answer: So there is space for the friars to eat there today.
@@ -145,7 +145,7 @@ right: To keep the painting safe and still let people see it, the number of visi
 wrong: The reason is not the number of seats at a table still in use, or people looking in from the street. To keep the painting safe and still let people see it, the number of visitors and their time inside are limited.
 :::
 
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
 Even the short viewing time had a reason. It protects the painting.
@@ -157,10 +157,10 @@ They take people in for a short time each to protect the painting. Those three s
 She listened, alone, to the three seconds she recorded after leaving the old refectory. She didn't delete them or give them to anyone. She put her phone back in her bag.
 # speaker: heroine
 Keeping a sound and letting people hear it are different things, aren't they?
-# speaker: milano_livio
+# speaker: mi_milano_livio
 Too bad for a radio guy. But it belongs to you.
 
-::: quiz milano_finale_q4
+::: quiz mi_milano_finale_q4
 difficulty: medium
 question: In the early years of La Scala, why could people dance on the floor in front of the stage?
 answer: The boxes could go down onto the stage.
@@ -172,7 +172,7 @@ right: Because the seats on the main floor could be moved, the floor was also us
 wrong: Nothing says the boxes moved up and down, or that music was played outside. Because the seats on the main floor could be moved, the floor was also used for things other than shows, like dances.
 :::
 
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
 Clear the floor, and the listeners turn into dancers.
@@ -187,13 +187,13 @@ She sat down and lightly tapped the leg of the folding chair with her finger.
 # speaker: heroine
 # emotion: smile
 Can I talk about this on the live show?
-# speaker: milano_livio
+# speaker: mi_milano_livio
 # reaction: heroine,teasing
 Chair talk is fine. Bread talk, and you pay me a sponsor fee.
 # speaker: narrator
 She burst out laughing. The switch wasn't on yet.
 
-::: quiz milano_finale_q5
+::: quiz mi_milano_finale_q5
 difficulty: easy
 question: In Vicolo dei Lavandai, what can you still see from the work people did there?
 answer: A stone tub for washing clothes.
@@ -205,7 +205,7 @@ right: You can still see the stone basins where people washed clothes for work.
 wrong: It's not a table for cutting stone or a place to sell boat tickets. You can still see the stone basins where people washed clothes for work.
 :::
 
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
 In the sound of the water, I feel like I can see the hands of the people who worked here.
@@ -219,37 +219,37 @@ Livio's fingers went down: three, two, one. She turned to the water and held the
 I'm at the Darsena in Milan. Next to me is someone who walked all the way here with me. ...Please listen, just for a little while.
 # speaker: narrator
 The rest of the ten seconds was the sound of water hitting the bank. Livio put his hand down. No one spoke right away.
-# speaker: milano_livio
+# speaker: mi_milano_livio
 If it were me, I'd have put a song in that gap.
 # speaker: heroine
 I know. That's why today, I was the one holding it.
 # speaker: narrator
 When she gave the mic back, there was a net pattern on her palm from holding it.
 { quiz_score >= 3:
-# speaker: milano_livio
+# speaker: mi_milano_livio
 You name the show.
 # speaker: heroine
 “Ten Seconds of Milan.” Next time, can I just be a listener?
 - else:
-# speaker: milano_livio
+# speaker: mi_milano_livio
 Will you listen to my show again? Sometimes I get the place wrong.
 # speaker: heroine
 Then I'll write in to the show. Without my name.
 }
 -> END
 
-::: memory milano_confession_promise
+::: memory mi_milano_confession_promise
 title: Halfway Across
 description: Halfway across a bridge in the Navigli, she turned to you. Before you reached the other side, you put your feelings into words.
 :::
 
-// デート（本筋）「橋の途中で、こちらを向く」。romance/date_catalog.json の milano_confession_01 の storyId がこの knot を指す（地図の出来事はダルセナ、場面はナヴィリオの橋）。
+// デート（本筋）「橋の途中で、こちらを向く」。romance/date_catalog.json の mi_milano_confession_01 の storyId がこの knot を指す（地図の出来事はダルセナ、場面はナヴィリオの橋）。
 // 2026-11-13 に 1場面1ファイル（stories/dates/milano_date_confession.ink）から移した。
 // 告白のデートでは噛み合いの札（# profile:）と関係値の札を書かない。返事は、デートを始めたときにゲームが関係状態から決めた confession_result で分ける。
 // 告白のデートは、ほかのデートと同じく1回だけ（2026-11-13。返事にかかわらず思い出になり、保留・拒否の後も同じ告白をもう一度選べない）。
-// 「待って」の後は、ガッレリアの「今日は返事をしない日」の次の日以降に、彼女から返事をする（下の milano_answer_01）。
-// どの選択肢でも思い出 milano_confession_promise（橋の途中で告白したこと）を残す。マウリツィオ教会のデートを遊んでいれば、待ち合わせの話を一言足す。
-=== milano_confession_01 ===
+// 「待って」の後は、ガッレリアの「今日は返事をしない日」の次の日以降に、彼女から返事をする（下の mi_milano_answer_01）。
+// どの選択肢でも思い出 mi_milano_confession_promise（橋の途中で告白したこと）を残す。マウリツィオ教会のデートを遊んでいれば、待ち合わせの話を一言足す。
+=== mi_milano_confession_01 ===
 # scene
 # title: Halfway Across, She Turns to You
 # confession
@@ -257,27 +257,27 @@ description: Halfway across a bridge in the Navigli, she turned to you. Before y
 # when: stage >= 2
 # when: not couple
 # sources: none
-# background: milano_night_landmark
+# background: mi_milano_night_landmark
 # speaker: narrator
 Even before you stepped onto the bridge, you had opened your mouth a few times, then closed it again.
 # speaker: narrator
 Halfway up the bridge over the Navigli, she stopped first. She wasn't looking at the canal. She was looking at you.
 # speaker: heroine
 You were about to say something, right? I want to hear it before we get across.
-{ cond("done milano_maurizio_date_sound"):
+{ cond("done mi_milano_maurizio_date_sound"):
     # speaker: heroine
     I thought so at San Maurizio too, when we looked around on our own and met up again. I really like meeting up with you.
 }
 * [“I want to keep seeing you, as a couple.” # option: as_lovers]
-    # memory: milano_confession_promise
+    # memory: mi_milano_confession_promise
     # speaker: narrator
     She took a breath and let go of the railing.
 * [“I like you. How do you feel?” # option: ask_her_heart]
-    # memory: milano_confession_promise
+    # memory: mi_milano_confession_promise
     # speaker: narrator
     She nodded just once. It was a small move that said she had heard the question.
 * [“I want you in my plans after we go home. Will you go out with me?” # option: after_the_trip]
-    # memory: milano_confession_promise
+    # memory: mi_milano_confession_promise
     # speaker: narrator
     The crowd in front of you thinned out. She didn't start to cross. She stayed where she was.
 -
@@ -315,33 +315,33 @@ You were about to say something, right? I want to hear it before we get across.
 }
 -> END
 
-::: memory milano_answer_memory
+::: memory mi_milano_answer_memory
 title: A Rope Pulled from the Shore
 description: In front of a street sign at the Darsena, she gave you her answer in her own words.
 :::
 
 // デート「今日は返事をする日」：「待って」の後の、彼女の返事（kind: answer。2026-11-13 のユーザー判断「彼女から返事をする場面を足す」）。
-// romance/date_catalog.json の milano_answer_01 の storyId がこの knot を指す（地図の出来事はダルセナ）。
+// romance/date_catalog.json の mi_milano_answer_01 の storyId がこの knot を指す（地図の出来事はダルセナ）。
 // ミラノ編は1都市で、告白のデートは1回なので、「待って」の後に告白し直す場面がない。そこで、彼女から返事をする（主人公はもう一度告白しない）。
-// 地図に出るのは、「待って」と言われ（JSON の needsDeferred）、ガッレリアの「今日は返事をしない日」（milano_reassurance_01）を遊んだ後の昼
+// 地図に出るのは、「待って」と言われ（JSON の needsDeferred）、ガッレリアの「今日は返事をしない日」（mi_milano_reassurance_01）を遊んだ後の昼
 // （JSON の when）。「今日は返事をしない日」は夜だけ出るので、返事は早くてもその次の日になる（「今日はしない」と言った日には言わない）。
 // エピローグの前でも後でも出る（エピローグは街歩きか夜の画面から読むので、先に休めば必ず間に合う）。
 // 返事は、デートを始めたときの関係の値で決まる（confession_result：告白が成立する条件を満たせば accepted、満たさなければ rejected。
 // 乱数では決めず、もう一度「待って」にもならない）。噛み合いの札（# profile:）と関係値の札は書かない。
-// 選択は、返事を聞いた後の主人公の返し（1回。choiceCount）。交際が始まる道だけ、思い出 milano_answer_memory を残す。
+// 選択は、返事を聞いた後の主人公の返し（1回。choiceCount）。交際が始まる道だけ、思い出 mi_milano_answer_memory を残す。
 // 場所：ダルセナから運河沿いに延びる通り Alzaia Naviglio Grande の入口。alzaia は「水路で舟を岸から引く綱」と「その引き道」
 // （Treccani「alzaia」）。市内の区間は、昔は舟を綱で上流へ引いた二本の引き道に沿う（italia.it「Naviglio Grande」ドイツ語版）。どちらも2026-11-13に確認。
 // 港・大理石・洗い場はフィナーレのクイズの答えなので、ここでは言わない。フィナーレの後なら、ラジオの十秒を一言。
-=== milano_answer_01 ===
+=== mi_milano_answer_01 ===
 # scene
 # title: The Day for an Answer
 # confession: answer
-# when: done milano_reassurance_01
+# when: done mi_milano_reassurance_01
 # when: time day
 # when: stage >= 2
 # when: deferred
 # sources: none
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 # speaker: narrator
 At midday, the sky was in the water of the Darsena. A few people sat here and there on the steps by the water.
 She stopped at the start of the street along the canal and pointed at the sign on the corner.
@@ -357,7 +357,7 @@ I didn't want to be carried along. I wanted to pull myself there.
 # speaker: heroine
 # reaction: heroine,teasing
 ...Okay, that was me trying to sound cool. But I really did feel that way.
-{ cond("done milano_city_boss_01"):
+{ cond("done mi_milano_city_boss_01"):
     # speaker: heroine
     When I talked on the radio for ten seconds, I think I understood. When you really use your voice, it's yours.
 }
@@ -379,17 +379,17 @@ I want to go out with you. As a couple. I want to see you after we go home, too.
 # reaction: heroine,teasing
 If it were the moment, it wouldn't take this long, right? This is an answer I pulled here myself.
 * [“I'm glad I waited.” # option: worth_waiting]
-    # memory: milano_answer_memory
+    # memory: mi_milano_answer_memory
     # speaker: heroine
     # emotion: smile
     It's funny for me to say it, since I made you wait... but I'm glad I waited too. I found my own words.
 * [“Let's plan tomorrow together.” # option: plan_tomorrow]
-    # memory: milano_answer_memory
+    # memory: mi_milano_answer_memory
     # speaker: heroine
     # emotion: smile
     Okay. I'll pick tomorrow's breakfast. The next one is yours. We take turns.
 * [“Say it one more time.” # option: say_again]
-    # memory: milano_answer_memory
+    # memory: mi_milano_answer_memory
     # speaker: heroine
     # reaction: heroine,teasing
     I wanted you to remember it the first time. ...I want to go out with you. There. I should have recorded that, huh?
@@ -424,11 +424,11 @@ The sky in the water shook a little in the wind, then went still again.
 -> END
 
 // エピローグ。フィナーレの場面の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。放送の後のダルセナ。
-=== milano_epilogue ===
+=== mi_milano_epilogue ===
 # scene
 # on_done: clear
 # bgm: touching_moments_four
-# background: milano_darsena_finale
+# background: mi_milano_darsena_finale
 # speaker: narrator
 At the Darsena, after the show, she opened her left hand. The net pattern on her palm was gone now.
 # speaker: player
