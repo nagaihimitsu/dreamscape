@@ -132,22 +132,15 @@ export function useTravelSelection(game: GameState, handlers: {
     if (job.scope === "dialog") {
       const slot = document.querySelector<HTMLElement>('[data-testid="map-selection"]');
       if (job.scroll === "reveal") slot?.scrollIntoView({ block: "nearest", ...instant });
-      if (job.kind === "keyboard" && job.source === "marker") slot?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+      // A greyed 「行く」/「休む」 (a place not reachable now) or no bar (the current place without events) cannot take the
+      // focus: it stays on the marker (PlaceMap.tsx keeps it there when the markers are drawn again).
+      if (job.kind === "keyboard" && job.source === "marker") slot?.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
       return;
     }
     const hub = document.querySelector<HTMLElement>(".free-time-hub");
     if (!hub) return;
-    if (job.target.kind === "sleep") {
-      if (job.kind === "keyboard" && job.source === "marker") hub.querySelector<HTMLElement>(".travel-sleep-toggle")?.focus({ preventScroll: true });
-      if (job.scroll !== "stick") return;
-      // 休む lets the map stick first when the band's content needs the room (the band is fixed: nothing moves under the finger).
-      const content = hub.querySelector<HTMLElement>(".travel-band-sleep");
-      const map = hub.querySelector<HTMLElement>(".travel-map");
-      if (!content || !map || hub.dataset.mapSticky !== "true" || content.scrollHeight <= content.clientHeight + 1) return;
-      const top = map.getBoundingClientRect().top - parseFloat(getComputedStyle(map).top || "0");
-      if (top > 1) window.scrollBy({ top, ...instant });
-      return;
-    }
+    // 休む has no row of its own on the page (the old bottom band and its panel are gone).
+    if (job.target.kind === "sleep") return;
     const row = hub.querySelector<HTMLElement>(`[data-testid="travel-place-${job.target.placeId}"]`);
     if (!row) return;
     // The pressed row stays where it was when a selected row above it collapsed.
@@ -155,15 +148,7 @@ export function useTravelSelection(game: GameState, handlers: {
       const moved = row.getBoundingClientRect().top - job.anchor;
       if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, ...instant });
     }
-    if (job.scroll === "strip") {
-      const button = row.querySelector<HTMLElement>(".travel-destination-button");
-      const band = hub.querySelector<HTMLElement>('[data-testid="travel-actions"]');
-      const under = button && band ? button.getBoundingClientRect().bottom - band.getBoundingClientRect().top : 0;
-      if (under > 0) window.scrollBy({ top: Math.min(under, 42), ...instant });
-    } else if (job.scroll === "reveal") {
-      row.scrollIntoView({ block: "nearest", ...instant });
-    }
-    if (job.kind === "keyboard" && job.source === "marker") row.querySelector<HTMLElement>(".travel-destination-button")?.focus({ preventScroll: true });
+    if (job.scroll === "reveal") row.scrollIntoView({ block: "nearest", ...instant });
   });
 
   const press = (kind: PressKind) => ({ kind, now: now() });

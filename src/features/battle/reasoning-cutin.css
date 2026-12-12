@@ -8,7 +8,6 @@
   --reasoning-cutin-contradiction-ground-2: var(--ds-gray-1);
   --reasoning-cutin-impact-edge: var(--ds-light);
   --reasoning-cutin-impact-shade: color-mix(in srgb, var(--ds-light) 8%, transparent);
-  --reasoning-cutin-impact-shade-2: color-mix(in srgb, var(--ds-light) 32%, transparent);
   --reasoning-cutin-impact-ground: color-mix(in srgb, var(--ds-light) 50%, transparent);
   --reasoning-cutin-impact-ink: var(--ds-light);
   --reasoning-cutin-card-edge: var(--ds-gray-5);

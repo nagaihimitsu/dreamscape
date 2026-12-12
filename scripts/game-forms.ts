@@ -12,8 +12,6 @@ import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { shopCatalogSchema } from "../src/content/shop";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 
 /**
  * The catalogs the game reads at its start (src/content/index.ts), which the generated mirror holds as their schemas give
@@ -29,8 +27,6 @@ export const GAME_CHECKED_CATALOGS = {
   "romance/response_profiles.json": responseProfileCatalogSchema,
   "romance/balance.json": balanceSchema,
   "romance/presentation.json": presentationSchema,
-  "presentation/dialogue-expressions.json": dialogueExpressionCatalogSchema,
-  "presentation/dialogue-reactions.json": dialogueReactionCatalogSchema,
 } as const satisfies Partial<Record<CatalogKind, z.ZodType>>;
 
 /** JSON with each object's keys in order (the same value whatever order a schema gives its keys in). */

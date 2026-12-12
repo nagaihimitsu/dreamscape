@@ -195,23 +195,3 @@ export function quizBlockTexts(question: BlockQuestion): string[] {
     question.correctExplanationJa, question.heroineCorrectJa, question.incorrectExplanationJa, question.revealCaptionJa]
     .filter((text): text is string => text !== undefined);
 }
-
-/** A question written as its block (the form readScenarioBlocks reads), each line with `indent` before it. */
-export function quizBlockLines(question: BlockQuestion, indent = ""): string[] {
-  const region = question.revealRegion;
-  const rows: [string, string | undefined][] = [
-    ["difficulty", question.difficulty],
-    ["question", question.questionJa],
-    ...question.options.map((option): [string, string] => ["answer", option.textJa]),
-    ["correct", String(OPTION_IDS.indexOf(question.correctOptionId) + 1)],
-    ["hint", question.hintJa],
-    ["heroine_hint", question.hintHeroineJa],
-    ["right", question.correctExplanationJa],
-    ["heroine_right", question.heroineCorrectJa],
-    ["wrong", question.incorrectExplanationJa],
-    ["reveal", region && `${region.x} ${region.y} ${region.width} ${region.height}`],
-    ["reveal_photo", question.revealImageAssetId],
-    ["reveal_caption", question.revealCaptionJa],
-  ];
-  return [`${indent}::: quiz ${question.id}`, ...rows.flatMap(([key, value]) => value === undefined ? [] : [`${indent}${key}: ${value}`]), `${indent}:::`];
-}

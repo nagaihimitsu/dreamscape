@@ -151,7 +151,7 @@
 /* The next stroke's way: a pale arrow with a dark edge (readable on the dough and the board). Its shaft is a fuse: the
    bright part burns down from the head while the window lasts (the spent part stays a thin dark line); with his hand
    coming the whole arrow fades (and his hand shows: not by the fuse alone). */
-.mg-roti-rolling-arrow .mg-roti-rolling-arrow-fuse { stroke: color-mix(in srgb, var(--ds-on-dark) 100%, transparent); stroke-width: 0.022; stroke-linecap: round; }
+.mg-roti-rolling-arrow .mg-roti-rolling-arrow-fuse { stroke: var(--ds-on-dark); stroke-width: 0.022; stroke-linecap: round; }
 .mg-roti-rolling-arrow .mg-roti-rolling-arrow-spent { stroke: color-mix(in srgb, var(--ds-shade) 50%, transparent); stroke-width: 0.01; stroke-linecap: round; stroke-dasharray: 0.014 0.01; }
 .mg-roti-rolling-arrow path { fill: color-mix(in srgb, var(--ds-on-dark) 88%, transparent); stroke: var(--roti-rolling-board-face-line); stroke-width: 0.006; stroke-linejoin: round; }
 .mg-roti-rolling-arrow { transition: opacity 120ms ease-out; }
