@@ -19,7 +19,6 @@ clues:
 {heroine_name} looked up at Qutb Minar, and her hat slipped off backward. She put it back, but her face was still turned to the sky.
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-# voice: gt_delhi_qutb_minar_guide_001
 It's so tall...! Up close, the tower's surface is covered with carved letters.
 # speaker: narrator
 # term: gt_term_red_sandstone
@@ -29,21 +28,18 @@ Between bands of red sandstone, bands of writing wound upward.
 Families lined up with their backs to the tower, and somebody kept shouting every time, “Step back a little more.”
 # speaker: heroine
 # reaction: heroine,exasperated,dizzy
-# voice: gt_delhi_qutb_minar_guide_002
 # photo: gt_album_d016 # photo_caption: “Tall things are unfair”
 My neck hurts. Tall things are unfair. They take all of your eyes.
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 2
 She took the scrap of cardboard out of her guidebook. The second line.
 # speaker: heroine
-# voice: gt_delhi_qutb_minar_guide_003
 An iron pillar... Oh, maybe that one. The black pillar near the tower.
 # speaker: narrator
 # term: gt_term_iron_pillar
 In the courtyard at the foot of the tower stood a blackish iron pillar. It was several times a person's height. Its base was surrounded by a low fence.
 # speaker: heroine
 # emotion: neutral
-# voice: gt_delhi_qutb_minar_guide_004
 # term: gt_term_pillar_hug
 “Can't hug it anymore” means that people could hug it long ago. ...I wonder if Kamla ever hugged it. With someone.
 # speaker: narrator
@@ -54,7 +50,6 @@ She seemed to imagine it, and she laughed a little to herself.
 Then she noticed a man in front of the fence, moving his hands as if measuring something, and tilted her head.
 # speaker: heroine
 # reaction: heroine,worried,question
-# voice: gt_delhi_qutb_minar_guide_005
 ...Isn't that man measuring the height of the fence?
 ->->
 
@@ -79,38 +74,30 @@ The next moment, one of his legs went over the fence.
 Before she could think, {heroine_name}'s hand had grabbed the strap of his backpack.
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-# voice: gt_delhi_main_qutb_minar_001
 N-no, please don't!
 # speaker: gt_delhi_qutb_man
 # unnamed
 # reaction: enemy,sweat
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_001
 Please let go. It will take thirty seconds. I just put my back against it and wrap my arms around.
 # speaker: narrator
 Standing on one leg on the fence, the man said his name.
 # speaker: enemy
 # introduce: gt_delhi_qutb_man
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_002
 I'm Ramkishan. I came by night bus from a town in Uttar Pradesh.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_003
 # term: gt_term_pillar_hug
 My grandfather hugged this pillar before his wedding. My father, before his job interview. Next month, my daughter takes her high school exams.
 # speaker: heroine
-# voice: gt_delhi_main_qutb_minar_002
 Did your daughter ask you to?
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_004
 On the phone. “Dad, if you go to Delhi, hug the iron pillar for me.” ...I promised.
 # speaker: narrator
 The man's weight pulled on the hand holding the strap. If she let go, he would be inside the fence.
 # speaker: heroine
 # emotion: serious
-# voice: gt_delhi_main_qutb_minar_003
 I think there's a reason for the fence. If you get thrown out, the promise won't matter anymore.
 # speaker: enemy
 # reaction: enemy,anger
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_005
 A reason? I know it. There are people who don't like it when poor people's wishes come true.
 # speaker: narrator
 It had the shape of a joke, but his eyes weren't laughing.
@@ -132,26 +119,21 @@ wrong: It is not sinking, and it does not belong to anyone. So many people touch
     # speaker: narrator
     After hearing {heroine_name}'s answer, Ramkishan let the strength go from his shoulders. The leg over the fence slowly came back to the outside.
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_006
     ...I know. I knew it, and I just said it. Too many people touch it, and it gets damaged.
 - else:
     # speaker: narrator
     Ramkishan shook his head and brought the leg that was over the fence back outside.
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_007
     No. It's because too many people touch it, and it gets damaged. ...I know that. I knew it, and I took it out on you.
 }
 # speaker: narrator
 He pulled a ballpoint pen from his breast pocket and spun it. It was a handy habit.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_008
 I'm a science teacher. Every year I talk about this pillar in class. The students always ask, “Is it magic?”
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: gt_delhi_main_qutb_minar_004
 You were a teacher?
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_009
 So I'll ask you too. After sixteen hundred years in the rain, why doesn't it rust?
 # speaker: narrator
 # photo: gt_album_d019 # photo_caption: The tip of the pen points at you # photo_with: gt_delhi_qutb_man
@@ -173,33 +155,26 @@ wrong: It is not yearly painting or a replacement with a modern metal. The phosp
 { quiz_correct:
     # speaker: enemy
     # reaction: enemy,music
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_010
     Pass. Faster than my students. ...It's not magic. It's about the material and how it was made.
 - else:
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_011
     Close. The answer is the phosphorus in the iron. A thin film forms on the surface and stops the rust. It's not magic.
 }
 # speaker: heroine
-# voice: gt_delhi_main_qutb_minar_005
 Then why do you want to hug it? You don't believe it grants wishes.
 # speaker: narrator
 Ramkishan was silent for a while and put the pen back in his breast pocket.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_022
 I told my daughter it isn't magic. When she was nine.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_023
 Then last month she called me, crying. “Dad, please hug it for me.”
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_013
 She asked me for something science can't answer. A father is weaker than a science teacher.
 # speaker: narrator
 # se: whistle
 A whistle blew in the distance. The guard was looking this way. Ramkishan stepped back from the fence and raised both hands.
 # speaker: heroine
 # emotion: worried
-# voice: gt_delhi_main_qutb_minar_006
 Isn't there something we can do instead of hugging it...
 # speaker: narrator
 # photo: gt_album_d020 # photo_caption: Following the small letters on the board with a finger
@@ -221,59 +196,47 @@ wrong: It was not here from the start. Research says it was first set up near Ud
 { quiz_correct:
     # speaker: heroine
     # reaction: heroine,smile,sparkle
-    # voice: gt_delhi_main_qutb_minar_007
     This pillar wasn't born here, was it? It was carried from hills far away, and it has stood for hundreds of years in a town it didn't know.
 - else:
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_014
     No. It first came from hills in central India. It was carried hundreds of kilometers and set up in a strange town.
 }
 # speaker: narrator
 Ramkishan looked up at the pillar. It was a different face from when he had tried to hug it.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_015
 ...My daughter says she wants to apply to a university in Delhi next year. I'm against it. I say it's too far.
 # speaker: heroine
-# voice: gt_delhi_main_qutb_minar_008
 So your daughter isn't the only one who's afraid of exams.
 # speaker: enemy
 # reaction: enemy,sweat
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_016
 You say terrible things. ...And the worst part is that you're right.
 {
 - quiz_score == 3:
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_017
     You're the first traveler to answer all three. Next year, may I tell your story in class? I'll keep your name secret.
 - quiz_score == 2:
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_018
     Two right. That's above my students' average. Though the average is low.
 - else:
     # speaker: enemy
-    # voice: gt_delhi_main_qutb_minar_battle_ramkishan_019
     Don't worry about the score. At first, I thought this pillar was magic too.
 }
 # speaker: narrator
 # photo: gt_album_d021 # photo_caption: One photo from outside the fence, facing front # photo_with: gt_delhi_qutb_man
 He took one photo of the pillar's inscription with his smartphone. From outside the fence, facing front, not with his back.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_020
 I won't hug it. Instead, I'll take home the story of this pillar's journey. The story of iron that was carried far away and could still stand firm.
 # speaker: narrator
 He started to walk away, then turned back. With a teacher's face, he pointed straight at {heroine_name}.
 # speaker: enemy
-# voice: gt_delhi_main_qutb_minar_battle_ramkishan_021
 And. Suddenly grabbing a stranger's backpack is dangerous. Don't do it next time.
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: gt_delhi_main_qutb_minar_009
 I stopped him, and I still got scolded...
 # speaker: narrator
 # leave: enemy
 # photo: gt_album_d022 # photo_caption: I stopped him, and I got scolded
 The man's back disappeared into the crowd. {heroine_name} looked at her palm. The weight of the strap was still there.
 # speaker: heroine
-# voice: gt_delhi_main_qutb_minar_010
 ...I think this is the first time I've ever grabbed someone's bag.
 -> END
