@@ -29,6 +29,7 @@ INCLUDE modules.ink
     # speaker: heroine
     うん……そうだね。今日は、借りる
     # speaker: narrator
+    # photo: eg_album_c264b # photo_caption: 洗いざらしの灰色の布
     係の人の布は、洗いざらしの灰色だった。彼女はそれを頭にかけ、端を肩へ回した。
     # speaker: heroine
     # emotion: smile
@@ -51,6 +52,7 @@ INCLUDE modules.ink
 
 = own
 # speaker: narrator
+# photo: eg_album_c264 # photo_caption: 薄い水色の布
 鞄の底から出てきたのは、薄い水色の布だった。彼女は髪を覆い、端を首に回して、もう一度回した。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -168,6 +170,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 # speaker: narrator
 アズハル・モスクの正面の門の前に、低い石の段がある。
 # speaker: narrator
+# photo: eg_album_c271 # photo_caption: 段の端で電話する学生
 段の端に、リュックを抱えた若い女性が座って、携帯を耳に当てていた。
 # speaker: eg_amal
 # unnamed
@@ -199,6 +202,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
     # speaker: eg_amal
     失礼ですが、布が少し……。端を、ここで一度折ると、落ちにくくなります
     # speaker: narrator
+    # photo: eg_album_c273 # photo_caption: 一度だけ折り返した布の端
     アマルの指が、水色の布の端を一度だけ折り返した。そこから先は、彼女の手に任せた。
     # speaker: heroine
     # emotion: worried
@@ -210,6 +214,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
     ……ううん。これでいい
 - else:
     # speaker: eg_amal
+    # photo: eg_album_c273b # photo_caption: 一度だけ折り返した布の端
     入口でお借りになった布ですね。端を、こちらへ回すと落ちにくいです
     # speaker: heroine
     # emotion: worried
@@ -244,15 +249,31 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
     # speaker: eg_amal
     学生たちが、この門の外で頭を剃ってもらったから、床屋の門なんです
 }
-# speaker: heroine
-# emotion: happy
-床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
+// 写真は、自分の水色の布の道（eg_album_c274・c275）と借りた灰色の布の道（eg_album_c274b・c275b）で分ける。行の文は同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: heroine
+    # emotion: happy
+    # photo: eg_album_c274 # photo_caption: 床屋の門
+    床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
+- else:
+    # speaker: heroine
+    # emotion: happy
+    # photo: eg_album_c274b # photo_caption: 床屋の門
+    床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
+}
 # speaker: eg_amal
 ほかにも、スープの門というのがあって——
 # speaker: eg_amal_grandmother
 スープの門なら、米のスープだよ。学生にふるまったんだ
-# speaker: narrator
-アマルの口が、開いたまま止まった。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    # photo: eg_album_c275 # photo_caption: 開いたまま止まった口
+    アマルの口が、開いたまま止まった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c275b # photo_caption: 開いたまま止まった口
+    アマルの口が、開いたまま止まった。
+}
 # speaker: eg_amal
 ……おばあちゃん、なんで知ってるの
 # speaker: eg_amal_grandmother
@@ -386,9 +407,18 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
     # speaker: eg_amal
     大丈夫です。わたしも、入学したころは、門の名前ひとつ知りませんでした
 }
-# speaker: narrator
-# leave: enemy
-アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
+// 写真は、自分の水色の布の道（eg_album_c281）と借りた灰色の布の道（eg_album_c281b）で分ける。行の文は同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c281 # photo_caption: 背中で揺れるリュック
+    アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
+- else:
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c281b # photo_caption: 背中で揺れるリュック
+    アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
+}
 # speaker: heroine
 # emotion: smile
 おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた

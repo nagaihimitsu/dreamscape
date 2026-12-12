@@ -52,6 +52,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: narrator
 艫のほうで、ぱしゃん、と水の音がした。
 # speaker: narrator
+# photo: eg_album_c403 # photo_caption: 紐の先の小さな舟
 十歳くらいの男の子が、船べりから身を乗り出している。手に持った紐の先で、小さな木の舟が、波に揺れていた。帆をたたんだ舟だった。
 # speaker: eg_cairo_felucca_boy
 # unnamed
@@ -60,6 +61,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 見習いのヤーシーンだ。口より手が早い。……手より口が早い日もある
 { cond("flag eg_letter_read_1"):
     # speaker: narrator
+    # photo: eg_album_c404 # photo_caption: 舳先に、目
     {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。
     # speaker: heroine
     # emotion: surprised
@@ -81,6 +83,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 - else:
     # speaker: heroine
     # emotion: surprised
+    # photo: eg_album_c404 # photo_caption: 舳先に、目
     あ、わたしの舟と、そっくり。舳先に、目があって
     # speaker: eg_cairo_felucca_boy
     # cutin: name
@@ -104,6 +107,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # reaction: heroine,surprised,question
 流れに逆らって、進むんですか？
 # speaker: eg_abbas
+# photo: eg_album_c406 # photo_caption: 行きと帰りを、両方くれる
 流れは南から北へ。風は北から南へ。ナイルは、行きと帰りを、両方くれる
 # speaker: eg_abbas
 昔の人は、墓に舟の模型を二つ入れた。帆を張った舟と、帆をたたんで漕ぐ舟。上る舟と、下る舟だ
@@ -138,9 +142,11 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         # reaction: heroine,surprised,sweat
         わっ、重い……。見てるだけ？　ちょっとくらい、手伝ってくれてもいいのに
         # speaker: narrator
+        # photo: eg_album_c408b # photo_caption: 柄の端に、指を一本
         アッバースが、後ろから柄の端に指を一本だけ添えた。船首が、すっと戻る。
     - else:
         # speaker: narrator
+        # photo: eg_album_c408 # photo_caption: 舵の柄を両手で
         彼女は両手で柄を握り、川上をにらんだ。船首が、少しずつまっすぐになっていく。
         # speaker: heroine
         # emotion: happy
@@ -205,6 +211,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     言い方は、三つある。さあ、と、頼むよ、と、急げ。……女房は、三つ目しか使わない
 }
 # speaker: narrator
+# photo: eg_album_c414 # photo_caption: 船べりの色の層
 アッバースは、船べりの木を手のひらでなでた。何度も塗り直した跡が、色の層になっている。それから、ずっと南のほうへ顎を向けた。
 # speaker: eg_abbas
 この風が続けば、どこまで上れると思う？
@@ -303,6 +310,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     風の日に、また来な。……それを聞いてから、決める
 }
 # speaker: narrator
+# photo: eg_album_c420 # photo_caption: 南を向いたまま
 いつ南へ行くのか、行かないのか、彼は言わなかった。畳んだ帆の下で、船は南を向いたまま、小さく揺れていた。
 -> END
 

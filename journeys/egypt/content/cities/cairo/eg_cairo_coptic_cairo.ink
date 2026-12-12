@@ -102,6 +102,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # speaker: narrator
 入口の脇の、日の当たる壁ぎわに、低い腰掛けが一つ。若い女性が膝に板をのせ、身をかがめている。
 # speaker: narrator
+# photo: eg_album_c328 # photo_caption: 地の半分だけ金色の聖画
 板に描かれた聖人の後ろで、地の半分だけが、金色に光っていた。
 # speaker: heroine
 # emotion: surprised
@@ -109,6 +110,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # speaker: narrator
 感嘆の息が、まっすぐ板にかかった。
 # speaker: narrator
+# photo: eg_album_c329 # photo_caption: 階段の下へ舞う金
 金の一枚が、ふわりと浮いた。日の光の中を、ひらひらと階段の下へ舞っていく。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -181,6 +183,7 @@ wrong: 教会が乗っているのは杭や古い教会ではなく、ローマ�
 # speaker: narrator
 {heroine_name}は言われたとおり、上を見た。見上げたまま、口が開いた。
 # speaker: narrator
+# photo: eg_album_c333 # photo_caption: 肋骨のような天井
 木の天井が、ゆるい弧を描いて、両側へ下りていく。板と板の継ぎ目が、肋骨のように並んでいた。
 # speaker: eg_demiana
 ……この天井、何に似せて造ったと思う？
@@ -214,6 +217,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: narrator
 {heroine_name}は携帯を出して、天井を一枚撮った。もう一枚。少し向きを変えて、もう一枚。
 # speaker: narrator
+# photo: eg_album_c335 # photo_caption: 金と金を見比べる
 デミアナは古い聖画の前に立ち、自分の板を、その横にかざした。金と金を見比べる目は、真剣だった。
 # speaker: eg_demiana
 父はね、筆を洗いながら、この教会の話をするの。いつも同じ節で
@@ -259,6 +263,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: narrator
 女性の肩が、びくりと跳ねた。
 # speaker: narrator
+# photo: eg_album_c337 # photo_caption: 燭台に残された一本
 女性は黒い布で顔の横を覆い、祈りの途中のまま立ち上がった。燭台に、火のついたろうそくを一本残して。
 # speaker: narrator
 こちらを見ないまま、扉の外へ出ていった。
@@ -278,6 +283,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # emotion: serious
 ……よくないです
 # speaker: narrator
+# photo: eg_album_c338 # photo_caption: ごみ箱からも消す
 彼女はデミアナに画面を向けたまま、写真を消した。それから、ごみ箱を開いて、そこからも消した。
 # speaker: narrator
 何も残っていない画面を、デミアナに見せた。
@@ -398,6 +404,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # emotion: serious
 これ……手が、写ってたの。聞いてくる
 # speaker: narrator
+# photo: eg_album_c343 # photo_caption: 階段の半ばで掲げた携帯
 返事を待たずに、彼女は立ち上がって、階段を上りはじめた。半分まで上った所で止まり、踊り場のデミアナに向かって、携帯を掲げた。
 # speaker: heroine
 デミアナさん。これ、手が写ってます。消したほうが、いいですか
@@ -459,6 +466,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: narrator
 教会の通りを出て、路地を二つ曲がった。{heroine_name}は、さっきから人さし指の先の金ばかり見ている。三つ目で、たぶん曲がる方を間違えた。
 # speaker: narrator
+# photo: eg_album_c347 # photo_caption: シャッターの前の段の背中
 シャッターの下りた小さな店の前の段に、見覚えのある背中が座っていた。膝の上に、紐でくくった古い冊子の束。
 { cond("done eg_luxor_special_b_train"):
     # speaker: narrator
@@ -614,6 +622,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: narrator
 後ろで、小さな男の子が母親の手を引いて、路線図の前に割りこんできた。男の子は、{heroine_name}の指の先をじっと見て、自分も人さし指を丸に置いた。
 # speaker: narrator
+# photo: eg_album_c356 # photo_caption: 男の子の指のほうが速い
 二本の指が、並んで、一つずつ丸をたどっていく。男の子のほうが、少し速い。
 # speaker: heroine
 # emotion: teasing

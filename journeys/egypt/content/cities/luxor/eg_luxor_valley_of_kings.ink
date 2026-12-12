@@ -23,6 +23,7 @@ INCLUDE modules.ink
 # person: eg_rashid
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
+# photo: eg_album_l040 # photo_caption: 膝まで白い埃
 谷の入口の日よけの下に、白い口ひげの老人が座りこんでいた。ハンカチで額を押さえている。
 # speaker: narrator
 靴は、膝の高さまで白い埃をかぶっていた。
@@ -54,6 +55,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 この人に、掘った者たちの話を聞こうとした。谷のことなら彼だ、と村で言われた。……ところが、さっきから、このとおりだ
 # speaker: narrator
+# photo: eg_album_l042 # photo_caption: 鉛筆の先をなめる男
 作業着の男は、記録簿に数字を一つ書いて、鉛筆の先をなめた。
 * [「お仕事中に、ごめんなさい」 # option: sorry]
     # speaker: heroine
@@ -96,6 +98,7 @@ INCLUDE modules.ink
 # cutin: name
 ハサン。墓の番だ。仕事に戻る。……話すなら、谷の中で
 # speaker: narrator
+# photo: eg_album_l044 # photo_caption: 話すなら、谷の中で
 それだけ言うと、ハサンは谷の奥へ歩いていった。
 # speaker: eg_rashid
 聞いたかね。谷の中で、だそうだ
@@ -227,6 +230,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 -> eg_luxor_valley_of_kings_guide ->
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
+# photo: eg_album_l050 # photo_caption: 同じ墓の、同じ数字
 墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、記録簿に写している。
 # speaker: narrator
 数字を一つ写すたびに、鉛筆の先をなめる。急ぐ様子は少しもない。
@@ -353,6 +357,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: eg_rashid
 そういうものだ
 # speaker: narrator
+# photo: eg_album_l053 # photo_caption: 傘の先で、砂を一度
 ラシードは、杖がわりの傘の先で、足もとの砂を一度だけつついた。
 # speaker: eg_rashid
 ナビーラの工房の舟も、彫ったのは亭主だった。だが、傷んだのを直していたのは、若い弟子だ

@@ -167,6 +167,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 緊張すると、手が動くんだ。ばあちゃんの字は、怒ってる時の字だったから
 # speaker: narrator
+# photo: eg_album_c481 # photo_caption: ホームの灯りの下の、にじんだ手紙
 ホームの灯りの下で、にじまなかった字だけが、ぽつりぽつりと残っていた。
 # speaker: narrator
 # letter: letter
@@ -205,6 +206,7 @@ INCLUDE modules.ink
 # speaker: narrator
 階段の下から、ゆっくりした足音が上がってきた。
 # speaker: narrator
+# photo: eg_album_c483 # photo_caption: 歩いてきた老人の額の汗
 白い口ひげの老人だった。仕立てのいい背広に、白く埃をかぶった靴。額に、汗が光っている。
 # speaker: eg_rashid
 # unnamed
@@ -270,6 +272,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 知りたければ、ギザへ来なさい。スフィンクスの前でなら、問うてもいい。……あそこでは、なぞで決めるのが筋だ
 # speaker: narrator
+# photo: eg_album_c488 # photo_caption: スーツケースの陰に隠れる友だち
 そのとき、ハーゼムが急に、{heroine_name}のスーツケースの陰にしゃがんだ。
 # speaker: narrator
 ホームを、きちんと髪を分けた男が歩いてくる。わきに、分厚い帳面。乗客の顔を、一人ずつ確かめるように見ている。
@@ -386,6 +389,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 # speaker: narrator
 柱のそばに、新聞の束を小脇に抱えた老人が立っていた。
 # speaker: narrator
+# photo: eg_album_c491 # photo_caption: 旗のように開いた一部
 束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
 # speaker: eg_mustafa
 # unnamed
@@ -430,6 +434,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 # unnamed
 二度おっしゃった。いよいよ、本物だ
 # speaker: narrator
+# photo: eg_album_c495 # photo_caption: ペンの先をなめるまね
 {heroine_name}は口を閉じ、手帳を見下ろし、ペンの先を、ちょっとなめるまねをした。
 # speaker: heroine
 # emotion: serious
@@ -497,6 +502,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 # speaker: eg_mustafa
 1955年。……わたくしが生まれる、二年前か
 # speaker: narrator
+# photo: eg_album_c497 # photo_caption: 数えた指を、ゆっくり握る
 ムスタファは指を折って数え、その指を、ゆっくり握った。
 # speaker: eg_mustafa
 ずっと、ではなかったのですな。王は、わたくしより、ほんの少し先に来ただけだ
@@ -573,6 +579,7 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 # speaker: eg_mustafa
 看板に、そこまでする人は、おりませんな
 # speaker: eg_mustafa
+# photo: eg_album_c499 # photo_caption: 見出しは『王、避難す』
 記者さん。記事にするなら、見出しは『王、避難す』で。『見捨てる』は、取り消しだ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -778,6 +785,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_hazem
 四十年、この調子なんだって。ばあちゃんが言ってた
 # speaker: narrator
+# photo: eg_album_c503 # photo_caption: 「これ、預かって」
 ハーゼムは、握っていた封筒を、{heroine_name}の前に差し出した。
 # speaker: eg_hazem
 これ、預かって。ぼく、なくしそうだから
@@ -796,6 +804,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # se: whistle
 笛が鳴った。
 # speaker: eg_hazem
+# photo: eg_album_c504 # photo_caption: 笛と、「ルクソールで会おう！」
 ルクソールで会おう！　カイロ一の案内人は、ルクソールでも一番だから！
 # speaker: eg_rashid
 それは、ルクソールの案内人が決めることだ
@@ -805,6 +814,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 列車が動きだした。
 { cond("done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
+    # photo: eg_album_c505 # photo_caption: 窓へ投げこまれた夕刊
     ホームの端で、新聞の束を抱えた背中が、列車と並んで歩きだした。ムスタファが、いちばん上の一部を、手首だけで二つに折る。
     # speaker: narrator
     # item_show: eg_cairo_ticket_stub
@@ -842,6 +852,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # cutin: name
 乗務員のサミールです。夕食をお持ちしました。ノックは二回。三回のときは、急ぎの用です
 # speaker: narrator
+# photo: eg_album_c508 # photo_caption: 寝台車で晩ごはん
 盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
 # speaker: heroine
 # reaction: heroine,happy,music
@@ -974,6 +985,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: narrator
 彼女は自分で立ち上がり、通路をのぞいた。
 # speaker: narrator
+# photo: eg_album_c514 # photo_caption: 一歩、後ろへ跳んだ若い男
 ひょろりとした若い男が立っていた。目が合うと、一歩、後ろへ跳んだ。
 { cond("seen eg_cairo_khan_ahwa"):
     # speaker: eg_musa
@@ -1285,6 +1297,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     あ、パン屋さん！
 }
 # speaker: narrator
+# photo: eg_album_c525 # photo_caption: 黙って手にのせた一枚
 男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine

@@ -45,6 +45,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
     明るいときに会いに行った顔なのに。暗いと、ちょっと偉そう
 }
 # speaker: narrator
+# photo: eg_album_c176 # photo_caption: 握りしめた手と、舟をこぐ祖父
 隣の席では、七つくらいの女の子が、膝をそろえて座っていた。その向こうで、おじいさんが腕を組み、もう舟をこいでいる。
 # speaker: narrator
 女の子は、スフィンクスから目を離さない。片方の手を、ぎゅっと握りしめたまま。
@@ -64,6 +65,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # unnamed
 すみませーん！
 # speaker: narrator
+# photo: eg_album_c179 # photo_caption: しつもん、あります！
 隣の女の子が立ち上がって、スフィンクスに向かって、英語で叫んだ。
 # speaker: eg_salma
 # unnamed
@@ -148,6 +150,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 -
 // 代わりに答える。彼女の声は「低く、遅く、短い」。スフィンクスの前のラシードの問いの声に「似ていた」とだけ書く。
 # speaker: narrator
+# photo: eg_album_c184 # photo_caption: 座席の後ろの低い声
 {heroine_name}は、サルマの座席の後ろへ、そっと顔を寄せた。サルマからは見えない高さで。
 # speaker: heroine
 # emotion: serious
@@ -167,6 +170,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: heroine
 毎晩。だから、夜になると、光に探してもらっている
 # speaker: narrator
+# photo: eg_album_c186 # photo_caption: 光に、探してもらっている
 ちょうどそのとき、白い光が、ピラミッドの斜面を端から端へ、なめるように走った。
 # speaker: eg_salma
 ……ほんとだ。探してる！
@@ -191,6 +195,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 語りは終わりに近づき、三つのピラミッドが、いっせいに光の中に浮かんだ。客席のどこかで、息をのむ音がした。
 # speaker: narrator
+# photo: eg_album_c190 # photo_caption: 静けさのまんなかの、いびき
 その静けさのまんなかで、サルマのおじいさんが、盛大にいびきをかいた。
 # speaker: narrator
 今度は、後ろの列からも、こらえきれない笑いがもれた。にらんでいた人まで、口を押さえて下を向いている。
@@ -206,6 +211,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: eg_salma_grandfather
 そうか。わしが小さいころは、何も言ってくれなかったがな
 # speaker: narrator
+# photo: eg_album_c192 # photo_caption: スフィンクスに大きく手を振る
 サルマはおじいさんの手を引いて、出口のほうへ歩きだした。途中で一度だけ振り返り、スフィンクスに大きく手を振った。
 # speaker: narrator
 こちらには、振らなかった。{heroine_name}は少しだけ残念そうに、それから、満足そうに笑った。

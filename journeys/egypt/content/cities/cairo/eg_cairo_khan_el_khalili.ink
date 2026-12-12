@@ -74,6 +74,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # emotion: surprised
 あの晩とは、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
 # speaker: narrator
+# photo: eg_album_c287 # photo_caption: 真鍮の皿を叩く槌
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
 # local_word: eg_cairo_word_kam
@@ -81,6 +82,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 返ってきた値段に、旅行者は首を振った。そのまま、すたすたと歩き出す。
 # speaker: narrator
+# photo: eg_album_c288 # photo_caption: 七歩目で振り返る旅行者
 三歩、五歩。後ろから、さっきより安い値段が追いかけてくる。七歩目で、旅行者はくるりと振り返った。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -118,6 +120,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 あの晩の露店は、あらためて見ると、ずいぶん小さかった。
 # speaker: narrator
+# photo: eg_album_c289 # photo_caption: 舟のあった場所に、樹脂のピラミッド
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: narrator
 露店の前で、ハーゼムが先に待っていた。
@@ -150,6 +153,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: eg_adly
 客の名前は、売り物じゃない
 # speaker: narrator
+# photo: eg_album_c290 # photo_caption: 娘の宿題を、こちらへ
 アドリーは、膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。
 # speaker: eg_adly
 # introduce: eg_adly
@@ -232,6 +236,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: heroine
 誰に、ですか
 # speaker: narrator
+# photo: eg_album_c295 # photo_caption: 代金は、ほっぺたに一回
 アドリーは、しばらく黙っていた。それから、問題集の表紙を、指でとんとんと叩いた。
 # speaker: eg_adly
 ……娘だ。来週、十になる。あの子は、店先のあの白い帆の舟ばかり見てた
@@ -283,6 +288,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # reaction: heroine,surprised_big,exclamation
 ハーゼムさん……！
 # speaker: narrator
+# photo: eg_album_c297 # photo_caption: 口をふさいだ両手
 {heroine_name}が彼の口を両手でふさいだときには、もう遅かった。向かいの屋台で、ランタンを磨いていた売り子が、ゆっくり振り返った。
 # speaker: eg_cairo_fanous_seller
 ……金の舟、だってさ
@@ -355,6 +361,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 アドリーは問題集を閉じ、裏の棚から、あの細長い包みを下ろした。新聞の端を、少しだけめくる。
 # speaker: narrator
+# photo: eg_album_c299 # photo_caption: 新聞の端からのぞく白い帆
 白い帆がのぞいた。舳先に、目。帆の綱は、帆に描いてあるだけだった。
 # speaker: heroine
 # emotion: smile
@@ -476,6 +483,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # se: switch_clunk
     売り子は小さなランタンの底のスイッチを入れて、屋台の陰にかざした。
     # speaker: narrator
+    # photo: eg_album_c305 # photo_caption: 頬の上の模様
     色ガラスの模様が、屋台の板壁と、彼女の頬にまで広がった。
     # speaker: eg_cairo_fanous_seller
     電池だから、火は使わない。どこで灯しても大丈夫だ
@@ -490,6 +498,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # se: switch_clunk
     売り子は同じ模様の小さなランタンを出し、底のスイッチを入れた。
     # speaker: narrator
+    # photo: eg_album_c305 # photo_caption: 頬の上の模様
     赤と青の模様が、屋台の板壁と、彼女の頬にまで広がった。
     # speaker: heroine
     # emotion: smile
@@ -523,6 +532,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 言葉より、灯したほうが早い。見ていきな
 # speaker: narrator
 # se: switch_clunk
+# photo: eg_album_c303 # photo_caption: 板壁に浮かぶ白い模様
 売り子は、手近なランタンのスイッチを次々に入れた。路地の板壁に、白い模様がいくつも浮かぶ。
 # speaker: heroine
 # emotion: happy
@@ -626,6 +636,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     カリームは、水のグラスを二つ置いた。
 -
 # speaker: narrator
+# photo: eg_album_c309 # photo_caption: 長い前奏に目を閉じる客
 ラジオから、長い前奏が流れはじめた。隣の卓の客が、目を閉じた。
 # speaker: eg_karim
 ウンム・クルスームです。この前奏で、ぼくのほうが一秒早く当てました。……毎月第一木曜の夜に、何時間も歌った人です
@@ -659,6 +670,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 路地の入口に、若い男が立っていた。
 # speaker: narrator
+# photo: eg_album_c313 # photo_caption: 膝の上で止まった目
 息が少し上がっている。目が、アフワの中を一つずつ確かめて、{heroine_name}の膝の上で止まった。
 # speaker: eg_musa
 # unnamed
