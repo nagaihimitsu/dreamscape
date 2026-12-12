@@ -166,13 +166,3 @@
 .reduce-motion .photo-show-flash { display: none; }
 .reduce-motion .photo-print.photo-print-leaving,
 .reduce-motion .photo-print.photo-print-leaving[data-mode="fly"] { animation: item-show-fade-only var(--motion-scene) var(--ease-out) both; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-show-layer,
-  .photo-print,
-  [data-taken] > .photo-print,
-  .photo-print img,
-  [data-taken] > .photo-print img { animation: none; }
-  .photo-show-flash { display: none; }
-  .photo-print.photo-print-leaving,
-  .photo-print.photo-print-leaving[data-mode="fly"] { animation: item-show-fade-only var(--motion-scene) var(--ease-out) both; }
-}

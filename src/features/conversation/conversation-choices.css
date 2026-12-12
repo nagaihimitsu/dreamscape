@@ -32,7 +32,7 @@
   from { opacity: 1; transform: translateX(0); }
   to { opacity: 0; transform: translateX(20px); }
 }
-@media (prefers-reduced-motion: reduce) { .vn-choice-exit { display: none; } }
+.reduce-motion .vn-choice-exit { display: none; }
 
 /* The choices (2026-11-25 user decision): above the window, which stays as it was and keeps the line they answer, they
    float over the scene as panes of smoked glass with a white hairline (--ds-action),

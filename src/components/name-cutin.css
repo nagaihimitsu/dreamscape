@@ -43,6 +43,3 @@
   line-height: var(--ds-leading-body);
 }
 :is(.reduce-motion, [data-reduce-motion="true"]) .name-cutin { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .name-cutin { animation: none; }
-}

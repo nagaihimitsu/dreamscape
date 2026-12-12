@@ -1,7 +1,7 @@
 /* 操作の案内 (PlayGuide.tsx): the screen dimmed but for what the page names, a white ring round each, a
    finger showing the way over the chosen card, and a pane of the light glass at the foot with the page's words. The
-   motion stops under the game's 「演出を短縮する」 (.is-reduced, read once) and under prefers-reduced-motion: the finger
-   then rests on the card. */
+   motion stops under reduced motion (the system's setting or 「演出を短縮する」: .is-reduced, read once, and the page's
+   .reduce-motion): the finger then rests on the card. */
 
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」): the dimmed screen, darker than
    behind a dialog so that what the page names stands out; the finger's white disc and its faint ring. */
@@ -75,11 +75,9 @@
   20%, 45% { opacity: 1; transform: scale(1); }
   70%, 100% { opacity: 0; transform: scale(1.4); }
 }
-.play-guide.is-reduced .play-guide-finger { animation: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .play-guide { animation: none; }
-  .play-guide .play-guide-finger { animation: none; opacity: 1; }
-}
+.reduce-motion .play-guide { animation: none; }
+.play-guide.is-reduced .play-guide-finger,
+.reduce-motion .play-guide .play-guide-finger { animation: none; opacity: 1; }
 
 /* The page's words on the light glass (.ds-glass.ds-pane.is-feathered), at the foot, as wide as a card at most. */
 .play-guide-card {
@@ -149,7 +147,5 @@
 .play-guide-tools.is-row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
 /* The way on, its arrow alone, at the foot's right beside the page's count. */
 .play-guide-next { width: auto; min-width: var(--ds-size-5); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-4); }
-.play-guide.is-reduced .play-guide-card { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .play-guide-card { animation: none; }
-}
+.play-guide.is-reduced .play-guide-card,
+.reduce-motion .play-guide-card { animation: none; }

@@ -52,7 +52,6 @@
   transition: translate var(--motion-short) var(--ease-out);
 }
 .reduce-motion .vn-window-head > .speaker { transition: none; }
-@media (prefers-reduced-motion: reduce) { .vn-window-head > .speaker { transition: none; } }
 /* A remembered line's 「回想」 beside the name (`# remembered`), and a battle question's 「Quiz」 beside the
    opponent's (its options are scored, a talk's choices never are): a small outlined label in the band's own
    colours, unfilled and flat, so it reads as part of the name, not as a button (it takes no tap of its own: a tap on

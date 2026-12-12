@@ -144,9 +144,6 @@
    its three selectors, as here): the writing keeps a faint steady sheen in the lamp's light instead, fainter than the
    glint, so that its look still tells it from the pattern. */
 :is([data-still], .reduce-motion) .mg-mehndi-hidden-name-writing { filter: drop-shadow(0 0 1.2px var(--mehndi-hidden-name-x-shadow-08)) brightness(1.22); }
-@media (prefers-reduced-motion: reduce) {
-  .mg-mehndi-hidden-name-writing { filter: drop-shadow(0 0 1.2px var(--mehndi-hidden-name-x-shadow-08)) brightness(1.22); }
-}
 /* Found: the pool opens over the whole palm and the writing glows (twice, then stays lit). */
 .mg-mehndi-hidden-name[data-ending="found"] .mg-mehndi-hidden-name-palm { --mehndi-lamp-r: 90cqw !important; transition: --mehndi-lamp-r 700ms ease-out; }
 .mg-mehndi-hidden-name[data-ending="found"] .mg-mehndi-hidden-name-writing {

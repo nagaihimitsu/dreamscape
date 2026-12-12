@@ -138,10 +138,3 @@
 .reduce-motion .vn-character[data-stand],
 .reduce-motion .vn-character[data-stand][data-stepping] { transition: none; }
 .reduce-motion .vn-character[data-stand].is-speaking { scale: var(--stand-scale); }
-@media (prefers-reduced-motion: reduce) {
-  .vn-character { transition: none; animation: none; }
-  .vn-character > :is(img, svg) { animation: none; }
-  .vn-character.is-speaking { scale: none; }
-  .vn-character[data-stand], .vn-character[data-stand][data-stepping] { transition: none; }
-  .vn-character[data-stand].is-speaking { scale: var(--stand-scale); }
-}

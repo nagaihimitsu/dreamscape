@@ -138,10 +138,3 @@
 .reduce-motion .item-show-picture::before { animation: none; opacity: var(--ds-opacity-dim); }
 .reduce-motion .item-show-card.item-show-leaving,
 .reduce-motion .item-show-card.item-show-leaving[data-mode="fly"] { animation: item-show-fade-only var(--motion-scene) var(--ease-out) both; }
-@media (prefers-reduced-motion: reduce) {
-  .item-show-card { animation-name: ds-fade-in; }
-  .item-show-gleam { display: none; }
-  .item-show-picture::before { animation: none; opacity: var(--ds-opacity-dim); }
-  .item-show-card.item-show-leaving,
-  .item-show-card.item-show-leaving[data-mode="fly"] { animation: item-show-fade-only var(--motion-scene) var(--ease-out) both; }
-}

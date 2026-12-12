@@ -75,9 +75,6 @@
 @keyframes photo-viewer-in-next { from { transform: translateX(56px); opacity: 0; } }
 @keyframes photo-viewer-in-prev { from { transform: translateX(-56px); opacity: 0; } }
 .reduce-motion .photo-viewer-frame img { transition: none; animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-viewer-frame img { transition: none; animation: none; }
-}
 .album-photo-viewer > .album-meta { margin: var(--ds-space-2) 0 var(--ds-space-2); }
 @media (orientation: landscape) and (max-height: 500px) {
   .photo-viewer-frame img { max-height: 52dvh; }

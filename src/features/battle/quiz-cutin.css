@@ -56,7 +56,3 @@
 .quiz-cutin[data-reduce-motion] *,
 .reduce-motion .quiz-cutin,
 .reduce-motion .quiz-cutin * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .quiz-cutin,
-  .quiz-cutin * { animation: none !important; }
-}

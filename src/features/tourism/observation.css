@@ -117,10 +117,6 @@
 }
 .reduce-motion .observation-hotspot.is-new > span,
 .reduce-motion .observation-hotspot:not(.is-found)::before { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .observation-hotspot.is-new > span,
-  .observation-hotspot:not(.is-found)::before { animation: none; }
-}
 .observation-controls {
   display: flex;
   align-items: center;
@@ -295,6 +291,3 @@
 @keyframes observation-photo-in-next { from { translate: 56px 0; opacity: 0; } }
 @keyframes observation-photo-in-prev { from { translate: -56px 0; opacity: 0; } }
 .reduce-motion .observation-image { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .observation-image { animation: none; }
-}

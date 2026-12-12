@@ -56,9 +56,6 @@
   transition: background-color calc(2 * var(--motion-scene)) var(--ease-out);
 }
 .reduce-motion .free-time-tint { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .free-time-tint { transition: none; }
-}
 .photo-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); }
 /* A line in place of the row (.ds-glass.ds-pane.is-feathered), kept close as a note's. */
 .photo-menu-note {
@@ -378,11 +375,6 @@
   72% { translate: 0 -2px; }
 }
 .photo-cards.is-list .photo-card-cue { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-card-cue::before, .photo-card-cue::after { opacity: var(--ds-opacity-strong); animation: none; }
-  .photo-card-cue::after { top: 1px; }
-  .photo-cards:not(.is-list) .photo-card[data-cue] { animation: none; }
-}
 .reduce-motion .photo-card-cue::before,
 .reduce-motion .photo-card-cue::after { opacity: var(--ds-opacity-strong); animation: none; }
 .reduce-motion .photo-card-cue::after { top: 1px; }
@@ -410,11 +402,6 @@
 @keyframes photo-card-cue-blink {
   0% { opacity: 0.15; }
   50% { opacity: 0.9; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-cards:not(.is-list) .photo-card[data-cue][data-nudge]:not(.photo-card-ghost) { animation: none; }
-  .photo-card[data-cue][data-nudge] .photo-card-cue::before,
-  .photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-blink var(--motion-short) steps(1) 2; }
 }
 .reduce-motion .photo-cards:not(.is-list) .photo-card[data-cue][data-nudge]:not(.photo-card-ghost) { animation: none; }
 .reduce-motion .photo-card[data-cue][data-nudge] .photo-card-cue::before,
@@ -508,10 +495,6 @@
   50% { opacity: 1; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ds-hairline) 95%, transparent)); }
   100% { opacity: 1; filter: drop-shadow(0 0 0 transparent); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .photo-cards > li[data-joining],
-  .photo-cards.is-list > li[data-joining] { animation-name: photo-card-join-still; }
-}
 .reduce-motion .photo-cards > li[data-joining],
 .reduce-motion .photo-cards.is-list > li[data-joining] { animation-name: photo-card-join-still; }
 
@@ -601,14 +584,8 @@
   to { visibility: visible; opacity: 0; transform: scale(1.12, 1.15); }
 }
 .reduce-motion .photo-card-mist { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-card-mist { display: none; }
-}
 .place-card .place-card-heroine { margin: 0; animation: ds-rise-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .place-card .place-card-heroine { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .place-card .place-card-heroine { animation: none; }
-}
 .place-card-note { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
 .place-card .fine-print { margin: 0 var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
 
