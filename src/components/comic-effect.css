@@ -126,9 +126,6 @@
 
 /* After the per-mark rules: the same weight, so these win. */
 .vn-character .comic-effect.is-reduced[data-effect] img { animation: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .vn-character .comic-effect[data-effect] img { animation: none; opacity: 1; }
-}
 
 @media (orientation: landscape) and (max-height: 500px) {
   .comic-effect { top: 0; width: min(var(--ds-space-6), 7dvh); }

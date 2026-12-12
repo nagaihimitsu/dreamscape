@@ -30,9 +30,6 @@
    a press at once); choosing another clue changes it in place. */
 .observation-detail { animation: ds-fade-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .observation-detail { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .observation-detail { animation: none; }
-}
 
 .observation-detail .clue-heading {
   display: flex;

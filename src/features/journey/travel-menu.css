@@ -57,9 +57,6 @@
   60%, to { opacity: 0; transform: scale(1.7); }
 }
 .reduce-motion .travel-map-marker.is-here::before { animation: none; opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .travel-map-marker.is-here::before { animation: none; opacity: 0; }
-}
 /* A place the party has been to (「行った場所」, visited-places.ts; 2026-11-11 user decision): its mark with
    a stamp (a tick in a dark circle) at its lower right, so it differs from a plain mark by its shape, not by colour
    alone. The selected marker's dark disc and white glyph (later rules) still win; the stamp stays on it. */

@@ -423,7 +423,7 @@ describe("the design's rules", () => {
   // or 「演出を短縮する」; a part that follows it as it changes uses its useMotionReduced: 2026-12-13), and no picture says
   // draggable (main.tsx keeps every picture still).
   it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {
-    const wrong = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
+    const wrong: string[] = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       const found: string[] = [];
       if (text.includes("prefers-reduced-motion")) found.push(`${path}: prefers-reduced-motion (motionReduced, useMotionReduced)`);
@@ -431,6 +431,9 @@ describe("the design's rules", () => {
       if (!/press-keys\.ts$/.test(path) && /key === "Enter" \|\| \w+\.key === " "|key === " " \|\| \w+\.key === "Enter"/.test(text)) found.push(`${path}: Enter or Space (press-keys.ts isPressKey)`);
       return found;
     });
+    // 2026-12-13「全部止める」: the system's setting and 「演出を短縮する」 share one mark, .reduce-motion on <html>, so a
+    // stylesheet writes only that; a second @media copy can lose to it on specificity and stop less.
+    for (const path of STYLESHEETS) if (read(path).includes("prefers-reduced-motion")) wrong.push(`${path}: prefers-reduced-motion (.reduce-motion)`);
     expect(wrong).toEqual([]);
   });
 
