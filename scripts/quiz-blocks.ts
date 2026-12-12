@@ -16,7 +16,7 @@
 //   wrong: エジプトが渡したのは…
 //   :::
 
-import { goneBlockKind, REGISTRATION_KINDS, registrationKind, type RegistrationBlock } from "./registration-blocks";
+import { REGISTRATION_KINDS, registrationKind, type RegistrationBlock } from "./registration-blocks";
 
 /** A question's fields, in the order a block is written (`answer` three times, the options A, B and C). */
 export const QUIZ_BLOCK_FIELDS = [
@@ -94,8 +94,6 @@ export function readScenarioBlocks(text: string, file: string): { source: string
       if (QUIZ_CALL.test(code))
         throw new Error(`クイズは台本の「::: quiz <問題ID>」の欄で書きます。\`-> quiz(n) ->\` は書けません（ビルドが欄から作ります）: ${where}`);
       const other = OTHER_OPEN.exec(raw);
-      const gone = other ? goneBlockKind(other[1]) : undefined;
-      if (gone) throw new Error(`${gone}: ${where}`);
       if (/^\s*:::/u.test(raw) && !(other && registrationKind(other[1])))
         throw new Error(`知らない欄です（書ける欄：${["quiz", ...REGISTRATION_KINDS.map((kind) => kind.name)].join("・")}）: ${where}`);
       if (!other) {

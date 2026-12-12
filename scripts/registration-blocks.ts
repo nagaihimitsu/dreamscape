@@ -112,25 +112,6 @@ export function registrationKind(name: string): RegistrationKind | undefined {
   return KINDS.get(name);
 }
 
-/** Kinds of block that are gone, and where the author writes their parts now. */
-const GONE_KINDS: Readonly<Record<string, string>> = {
-  landmark: "観光地の欄（::: landmark）は、観察の欄になりました（docs/17 段階3c-2）。::: observation <ID> と書き、name:・description:・" +
-    "image_asset:・clues: を書きます（IDはそのまま）。scene: は書きません（地図の出来事のIDが場面のIDです）。observation: false も要りません" +
-    "（どの場面も開かない観察の欄は、手がかりをまとめるだけです）。手がかりの欄の landmark: は observation: と書きます",
-  episode: "話の欄（::: episode）はなくなりました（docs/17 段階3c-1）。題は場面の頭の札 # title: に、地図に出る条件は場面の # when: に書きます。" +
-    "地図の出来事のIDは場面のIDです（条件は done <場面>）。都市の話の数は、数える場面の頭に # on_done: count <名前> を書き、条件 count <名前> >= N で読みます",
-  date: "デートの欄（::: date）はなくなりました（docs/17 段階4b）。デートは場面（# scene）です。題は # title:、地図に出る条件は # when:・# until:" +
-    "（関係の段階は stage >= 2、返事待ちは deferred、交際の後に出ないものは not couple）、繰り返しは # repeat: always、告白は # confession" +
-    "（彼女の返事は # confession: answer）、デートの回数は # on_done: count dates で書きます。条件は done <場面> です",
-  destination: "行き先の欄（::: destination）はなくなりました（docs/17 段階4c）。デートの場所は地図の出来事の地点で、背景は場面の頭の札 # background:、" +
-    "その場所の事実と出典は、データファイルの場面の出典（scenes の sources）に書きます",
-};
-
-/** Why a block of this kind can no longer be written (a kind that is gone), or undefined. */
-export function goneBlockKind(name: string): string | undefined {
-  return GONE_KINDS[name];
-}
-
 /** A field's name in a block: its key without `Ja` and `Id` (`Ids` → `s`), in lower case with `_`. */
 export function blockFieldName(key: string): string {
   const base = key.replace(/Ja$/u, "").replace(/Ids$/u, "s").replace(/Id$/u, "");
@@ -156,15 +137,6 @@ const conditionOf = (value: string, where: string): Condition => {
   }
 };
 
-/** The fields of a kind that are gone (docs/17 stage 3c-2), and where the author writes them now. */
-const GONE_FIELDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  observation: {
-    scene: "観察の欄は場面を名指しません。地図の出来事は、同じIDの場面を始めます。観察は、場面の頭の # observe: <観察> と本文の -> observe -> で開きます",
-    observation: "observation: false は要りません。どの場面も開かない観察の欄は、手がかりをまとめるだけです",
-  },
-  clue: { landmark: "手がかりの観察は observation: <観察> と書きます" },
-};
-
 /**
  * The entry a block writes (only its own fields, with what its place tells: the city of `cityId` and the address of the
  * scene below it, its knot's name: docs/16 stage 4c-3), its keys in the kind's order. `cityId`: the city of the block's folder.
@@ -175,8 +147,6 @@ export function blockEntry(block: RegistrationBlock, file: string, place: { city
   const byName = new Map(kind.fields.map((field) => [specFieldName(field), field]));
   const values = new Map<string, { value: string; line: number }[]>();
   for (const field of block.fields) {
-    const gone = GONE_FIELDS[block.kind]?.[field.key];
-    if (gone) throw new Error(`${block.kind} の欄の「${field.key}:」はなくなりました（docs/17 段階3c-2）：${gone}: ${file}:${field.line}`);
     if (!byName.has(field.key))
       throw new Error(`${block.kind} の欄に知らない名前「${field.key}」があります（書ける名前：${[...byName.keys()].join("・")}。` +
         `ほかの項目はデータファイルの同じIDの項目に書きます）: ${file}:${field.line}`);

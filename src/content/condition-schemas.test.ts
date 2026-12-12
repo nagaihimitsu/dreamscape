@@ -57,16 +57,6 @@ describe("condition schema", () => {
     expect(conditionIssues({ all: [EXAMPLES.time, { met: "X" }] })[0].path).toEqual(["all", 1, "met"]);
   });
 
-  it("names the part that replaces a part that is gone (docs/17 stages 3c-1, 4b)", () => {
-    expect(messages({ not: { episodeCompleted: "x" } })).toEqual([expect.stringMatching(/^Condition part "episodeCompleted" is gone: write sceneDone/)]);
-    // Stage 4b: a date is a scene; the dates played are a count.
-    expect(messages({ datePlayed: "a_date" })).toEqual([expect.stringMatching(/^Condition part "datePlayed" is gone: write sceneDone with the date's scene/)]);
-    expect(messages({ all: [EXAMPLES.time, { datesCompleted: { atLeast: 1 } }] })).toEqual([
-      expect.stringMatching(/^Condition part "datesCompleted" is gone: write count \{ name: dates, atLeast \}/)]);
-    expect(conditionIssues({ all: [EXAMPLES.time, { datesCompleted: { atLeast: 1 } }] })[0].path).toEqual(["all", 1, "datesCompleted"]);
-    expect(messages({ normalDateAvailable: true })).toEqual([expect.stringMatching(/^Condition part "normalDateAvailable" is gone: write the scenes' own conditions/)]);
-  });
-
   it("refuses nodes without exactly one key, empty lists and out-of-range counts", () => {
     for (const value of [{}, { sceneDone: "a", cityCompleted: "b" }, [], "x", null])
       expect(messages(value)).toEqual(["A condition node has exactly one key"]);

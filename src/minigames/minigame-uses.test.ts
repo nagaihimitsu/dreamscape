@@ -117,12 +117,6 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
   return { met, greyed };
 }
 
-// Uses no valid state reaches, kept in the story (2026-12-08, the user's decision): Akbar's Tomb's sunglasses run only for a
-// player without Delhi's rain attar, but Jama Masjid's quiz scene, which Delhi's clear needs, always gives it (`# on_done:
-// item`), and since docs/17 stage 2c-2 the save check holds a done scene's items, so not even Debug builds a state without it.
-const UNREACHABLE_KNOTS = new Set(["gt_agra_akbar_tomb_monkey_catch_glasses"]);
-const reachable = (use: MiniGameUse) => !UNREACHABLE_KNOTS.has(use.knot ?? "");
-
 describe("every mini-game use with every outcome (the generated uses list)", () => {
   it("lists the uses content:build's walk met", () => {
     expect(Array.isArray(usesJson)).toBe(true);
@@ -138,7 +132,7 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
 
   // Debug's 「ミニゲームの見本」 links each use it can open (not a scene of the hotel's moment, which 場面の確認 opens the first time only) to its
   // scene on the use's own branch: a date without a held item where only that reaches it, or before an episode.
-  const linked = uses.filter((use) => reachable(use) && typeof miniGameUseLaunch(use) !== "string");
+  const linked = uses.filter((use) => typeof miniGameUseLaunch(use) !== "string");
   it.each(linked.map((use) => [`${use.sceneId} ${use.knot ?? ""}${use.prefix ? ` prefix ${use.prefix}` : ""}`, use] as const))(
     "links %s from Debug's room to a scene that reaches it", (_, use) => {
       const opened = miniGameUseUrl(use);
@@ -181,7 +175,7 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
       .map((outcome) => `${miniGameTagText(tagOf(use))}: ${outcome.id}`));
     expect(paying.filter((outcome) => !greyed.has(outcome)), "outcomes that pay, never met greyed").toEqual([]);
     // A use not met is hidden behind a condition Debug's start lacks (see above).
-    const missing = sceneUses.filter((use) => reachable(use) && !met.has(miniGameTagText(tagOf(use))));
+    const missing = sceneUses.filter((use) => !met.has(miniGameTagText(tagOf(use))));
     expect(missing.map((use) => `${use.knot ?? use.storyId}: # minigame: ${miniGameTagText(tagOf(use))}`), "uses the walk did not reach").toEqual([]);
   });
 });

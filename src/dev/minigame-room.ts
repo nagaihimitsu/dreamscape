@@ -56,7 +56,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
 /**
  * The Debug launch URL (`?debug&…`) that opens a use's scene on the use's own branch, or why it cannot be opened: 場面の確認's
  * settings, or for a date whose story asks whether an item is held or a 話 is done, the settings without the item
- * or before the 話 when only those reach the use (Akbar's Tomb's sunglasses, Lodhi Garden's 「一緒に言おう」:
+ * or before the 話 when only those reach the use (Lodhi Garden's 「一緒に言おう」:
  * dateBranches, which the content test walks too).
  */
 export function miniGameUseUrl(use: MiniGameUse): { url: string } | { reason: string } {
@@ -146,7 +146,8 @@ export function hotelInsertBranches(sceneId: string): string[][] {
  * A date whose story reads whether an item is held (`cond("item <id> held")`), opened again without each such item
  * Debug's state holds (the settings' `without`): Debug's cleared city holds every item met on the way, so the branch for a
  * player who never got it is walked and linked too. A state the save check refuses is left out (dateBranches): an item a
- * done scene gives is held (Delhi's rain attar, so Akbar's Tomb's sunglasses are reached by no state, 2026-12-08).
+ * done scene gives is held (Delhi's rain attar: Akbar's Tomb read it for its sunglasses, which no state reached, so they
+ * were taken out of the story, 2026-12-12).
  */
 function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
   if (settings.scene !== "date") return [];
