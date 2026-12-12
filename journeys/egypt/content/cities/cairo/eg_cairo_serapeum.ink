@@ -118,6 +118,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # voice: eg_cairo_special_c_serapeum_001
 あの……よかったら
 # speaker: narrator
+# photo: eg_album_c128 # photo_caption: 頼まれる前の灯り
 {heroine_name}は携帯の灯りをつけて、女性の手もとへ向けた。頼まれる前だった。
 # speaker: eg_petra
 # introduce: eg_petra
@@ -180,6 +181,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # speaker: eg_petra
 ……旅に持ってくるものじゃないけれど、図書館に置いてくるのも違う気がして
 # speaker: narrator
+# photo: eg_album_c130 # photo_caption: 返ってきた本に挟まっていた物
 中には、紙がぎっしり立ててあった。しおり代わりのバスの切符。古本屋の領収書。誰かの買い物の控え。押し花が一つ。どれも、挟んだ人の名前は書いていない。
 # speaker: narrator
 いちばん手前の一枚を、ペトラは灯りの下に出した。誰かの手書きの、旅の予定表だった。
@@ -318,6 +320,7 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 # speaker: narrator
 箱を抱え直したペトラのあとについて、回廊の奥へ歩いた。
 # speaker: narrator
+# photo: eg_album_c135 # photo_caption: 一つの石の棺
 天井の高い通路が、まっすぐ続いている。両脇に部屋が並び、その一つに、大きな石の棺が置かれていた。
 # speaker: heroine
 # emotion: surprised
@@ -414,6 +417,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 アイーダ。第二幕の、行進曲
 # speaker: narrator
+# photo: eg_album_c138 # photo_caption: 予定表と、石の棺と
 言ってから、ペトラは箱から予定表を抜き出した。それから、目の前の石の棺を見た。それから、また予定表を見た。
 # speaker: eg_petra
 ……アイーダの筋書きを、最初に書いたのが誰か、知ってる？
@@ -432,6 +436,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # voice: eg_cairo_special_c_serapeum_023
 ……ここ、みたい
 # speaker: narrator
+# photo: eg_album_c139 # photo_caption: 消せるように、薄く
 ペトラは答えなかった。予定表を棺の縁に置き、鉛筆を出した。消せるように、薄く。
 # speaker: narrator
 三本の線の横に、小さな字で、一行。
@@ -441,6 +446,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 推定。……出典にはならない。でも、目録の備考には書ける
 # speaker: narrator
+# photo: eg_album_c140 # photo_caption: イダさんじゃなくて、アイーダ
 ペトラは箱の中から、すれた切符を抜き出した。……IDA。灯りに近づけると、その前に、もう一文字ぶんの、かすれた跡があった。
 # speaker: eg_petra
 A。……イダさんじゃなくて、アイーダ
@@ -468,6 +474,7 @@ A。……イダさんじゃなくて、アイーダ
 出典は、ないわ。だから、聞きに行くの
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_c143 # photo_caption: 口笛の主に聞きに行く
 ペトラは灯りの礼を言い、箱を脇に抱え直して、回廊の奥へ歩いていった。足音と、口笛の主に何か問いかける声が、石の壁に長く残った。
 # speaker: narrator
 マリエットの日誌は、今も戻っていない。

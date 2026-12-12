@@ -73,6 +73,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # speaker: narrator
 今そこにあるのは、分厚い眼鏡の老紳士が一人でお茶を飲んでいる卓だった。
 # speaker: narrator
+# photo: eg_album_c454 # photo_caption: 知らない人の向かいに、すとん
 彼女は、その向かいに、すとんと座った。
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
@@ -122,6 +123,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # speaker: eg_munir
 ……と、言われている。本当かどうかは、誰も知らない。わたしは、本当だと思うほうが楽しいね
 # speaker: narrator
+# photo: eg_album_c457 # photo_caption: 向こう岸へ、グラスを掲げる
 窓が、ちょうど川の向こう岸を向いた。ムニールはお茶のグラスを持ち上げて、向こう岸へ、軽く掲げてみせた。
 # speaker: eg_munir
 ここを通るたびに、こうする。子どものころから、毎回だ

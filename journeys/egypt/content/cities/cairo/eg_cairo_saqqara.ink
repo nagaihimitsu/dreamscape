@@ -42,6 +42,7 @@ INCLUDE modules.ink
 * [ありがとう。ぜひ。 # option: taameya_yes]
     # item: eg_cairo_taameya
     # speaker: narrator
+    # photo: eg_album_c094 # photo_caption: 運転手さんの昼ごはん
     薄いパンに、揚げた豆の団子と野菜がはさんである。{heroine_name}は両手で受け取って、ひと口かじった。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
@@ -55,6 +56,7 @@ INCLUDE modules.ink
     # speaker: eg_ashraf
     そうか。じゃあ、俺が食べる
     # speaker: narrator
+    # photo: eg_album_c095 # photo_caption: 片手で食べる運転手
     アシュラフは片手でハンドルを切りながら、片手で器用に食べはじめた。
     # speaker: heroine
     # emotion: worried
@@ -72,6 +74,7 @@ INCLUDE modules.ink
     説明より、食べた方が早い。一つは今、一つは後で
     # speaker: heroine
     # emotion: happy
+    # photo: eg_album_c094 # photo_caption: 運転手さんの昼ごはん
     # voice: eg_cairo_trip_saqqara_taxi_004
     じゃあ、いただきます。……そら豆って、こんなに香ばしくなるんだ
 -
@@ -93,6 +96,7 @@ INCLUDE modules.ink
 # speaker: eg_ashraf
 俺の道だ。あいつは、俺の横に乗って覚えただけだ
 # speaker: narrator
+# photo: eg_album_c097 # photo_caption: バックミラーの中の顔
 言いながら、口の端が、どうしても上がってしまうらしかった。バックミラーの中の顔は、怒っている人の顔ではなかった。
 # speaker: eg_ashraf
 ヤッラ。この話は、ここまでだ
@@ -238,6 +242,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # unnamed
 来ないで！　……影が
 # speaker: narrator
+# photo: eg_album_c103 # photo_caption: 来ないで！　……影が
 男は倒れたまま、片腕だけを上げてこちらを止めた。顔の前に画板。耳に鉛筆が二本。
 # speaker: narrator
 寝そべって、壁のいちばん低い所の彫りを、真横から見上げていたのだった。
@@ -294,6 +299,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # speaker: eg_hatem
 ……小さい声で言います。そのまま、伝えてください。そのまま、ですよ
 # speaker: narrator
+# photo: eg_album_c105 # photo_caption: ペットボトルの旗
 {heroine_name}は鞄から水のペットボトルを出して、頭の上に高く掲げた。旗のつもりらしい。壁の角から三歩だけ離れた所に立つ。
 # speaker: heroine
 # voice: eg_cairo_main_saqqara_battle_027
@@ -371,6 +377,7 @@ Tシャツの男の後ろから、娘らしい女の子が顔を出していた�
 # speaker: eg_cairo_saqqara_girl
 ねえ、あっちの小さい建物、なんで、開かないドアばっかりなの？
 # speaker: narrator
+# photo: eg_album_c110 # photo_caption: 開かないドアの礼拝堂
 女の子が指さしたのは、ピラミッドの東の中庭だった。小さな礼拝堂が並び、どの壁にも扉が彫ってあるのに、入る口が一つもない。
 # speaker: eg_hatem
 あれは、まず前提として、古王国の王権というものの——
@@ -402,6 +409,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
     # voice: eg_cairo_main_saqqara_battle_033
     それにね、ここの職人さんは、誰も見に来ない所を、いちばん丁寧に作ったの
     # speaker: narrator
+    # photo: eg_album_c111 # photo_caption: 帽子を取って、扉を見直す
     団体が、しんとした。Tシャツの男が、帽子を取って、礼拝堂の扉を見直した。
 - else:
     # speaker: eg_cairo_saqqara_girl
@@ -429,6 +437,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
 # voice: eg_cairo_main_saqqara_battle_035
 あ……。離しておくはずが、連れてきちゃった
 # speaker: narrator
+# photo: eg_album_c113 # photo_caption: 十人に見下ろされる
 腹ばいのハーテムを、十人が見下ろした。ハーテムは画板を抱えたまま、動けなくなった。
 # speaker: eg_cairo_saqqara_shirt_man
 # term: eg_term_tutankhamun
@@ -486,6 +495,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # speaker: eg_hatem
 ……らしい、です。そう考えられている、です。解釈です
 # speaker: narrator
+# photo: eg_album_c115 # photo_caption: 掃除当番の呪い！
 誰も聞いていなかった。Tシャツの男は周壁の前で、ほうきで掃く真似をしながら、仲間に写真を撮らせている。
 # speaker: narrator
 ハーテムは画板を膝に伏せて、空を見上げた。
@@ -548,6 +558,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     伝言より、わたしの叫び声のほうが多かった
 }
 # speaker: narrator
+# photo: eg_album_c119 # photo_caption: 光、なくなっちゃった
 周壁の彫りの影は、もう浅くなっていた。扉の縁が、平らな石に戻っていく。
 # speaker: eg_hatem
 # reaction: enemy,sigh
@@ -605,6 +616,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     # voice: eg_cairo_main_saqqara_battle_047
     タクシーの運転手さんの、おすそわけの、おすそわけです。……光のおわびも、少し
     # speaker: narrator
+    # photo: eg_album_c123 # photo_caption: おすそわけの、おすそわけ
     ハーテムは乾いたパンをポケットに戻し、画板を膝にのせたまま、ひと口で半分を食べた。
     # speaker: eg_hatem
     おわびとしては、足りません。……昼ごはんとしては、足ります

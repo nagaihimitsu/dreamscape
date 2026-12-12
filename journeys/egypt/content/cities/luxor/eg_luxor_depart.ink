@@ -199,12 +199,14 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_luxor_station
 # speaker: narrator
+# photo: eg_album_l180 # photo_caption: 杖と、白い布の足首
 列車を待つ間に駅舎へ戻ると、切符の窓口の前に、杖をついた白い口ひげの老人がいた。
 # speaker: narrator
 右の足首に、白い布がぐるぐる巻いてある。
 # speaker: eg_rashid
 寝台を、一つ。カイロまで
 # speaker: narrator
+# photo: eg_album_l181 # photo_caption: 言わなくていい。払う
 窓口の係が値段を言いかけると、ラシードは手のひらを上げて止めた。
 # speaker: eg_rashid
 言わなくていい。払う
@@ -231,6 +233,7 @@ INCLUDE modules.ink
     七回で願いが叶う。……では、八回目は、何の分だ
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # photo: eg_album_l183 # photo_caption: 八回目は、おまけ
     # voice: eg_luxor_depart_rashid_003
     ……お、おまけです
     # speaker: eg_rashid
@@ -337,6 +340,7 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 # background: eg_bg_luxor_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
+# photo: eg_album_l186 # photo_caption: ぼくは、ここにいない
 ホームの灯りの下で、ハーゼムが、柱の陰から陰へ移っていた。肩に、ふくらんだ布の鞄をかけている。
 # speaker: eg_hazem
 # introduce: eg_hazem
@@ -473,6 +477,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: narrator
 ハーゼムは長いこと黙っていた。それから、肩の鞄をおろして、口の紐をほどいた。
 # speaker: narrator
+# photo: eg_album_l192 # photo_caption: 鞄の中の上り6
 古い布にくるまれて、白い帆を上げた舟が一艘、出てきた。帆の端に、小さな繕いの跡がある。
 # speaker: eg_hazem
 上り6。……ばあちゃんが、いちばん好きだった舟
@@ -529,6 +534,7 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 # speaker: eg_salah
 注文帳は、売れる物には入りません。……拝見だけ、いたします
 # speaker: narrator
+# photo: eg_album_l196 # photo_caption: 縫い直し。弟子
 {heroine_name}が頁を繰った。注文の名前と、舟の名前と、値段。その間に、一行だけ、修理の行があった。
 # speaker: heroine
 # emotion: serious
@@ -627,6 +633,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # se: old_bell
 遠くで、鐘が鳴った。北へ向かう寝台の列車が、ようやくホームに入ってきた。
 # speaker: narrator
+# photo: eg_album_l199 # photo_caption: 同じ寝台車の乗り口へ
 サラーハが先に立ち、ハーゼムが布の包みを抱えて、そのあとに続いた。二人は、同じ寝台車の乗り口に消えた。
 # speaker: narrator
 # ambience: eg_amb_night_train

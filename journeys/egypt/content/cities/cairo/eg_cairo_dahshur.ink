@@ -37,6 +37,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 # speaker: narrator
 車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ立っている。
 # speaker: narrator
+# photo: eg_album_c147 # photo_caption: 肩をすくめたピラミッド
 下の方は急な坂。途中から、角度がふっとゆるくなる。肩をすくめたような形だった。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -61,6 +62,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
     北のサッカラに、もっと古い、階段のピラミッドがあります。スネフェル王は、あれに負けないものを、と考えたそうです
 }
 # speaker: narrator
+# photo: eg_album_c149 # photo_caption: なめらかな化粧石
 近づくと、下の方の表面は、思ったよりなめらかだった。白っぽい石が、まだ多く残っている。
 # speaker: eg_tarek
 # term: eg_term_casing_stone
@@ -97,6 +99,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 -> eg_cairo_dahshur_guide ->
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
+# photo: eg_album_c151 # photo_caption: 扇のように広げたカード
 ピラミッドの影の端で、ターレクは輪ゴムを外し、カードの束を扇のように広げた。
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
@@ -167,6 +170,7 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
     王は、満足しませんでした。でも、壊しもしなかった
 }
 # speaker: narrator
+# photo: eg_album_c152 # photo_caption: 折れた方と、まっすぐな方
 ターレクが北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
 # speaker: eg_tarek
 赤いピラミッドです。初めから、こちらの上の部分と同じ、ゆるい角度で積んだ
@@ -219,6 +223,7 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 # speaker: eg_tarek
 わたしは、社長の言い間違いを全部聞いてから、三十七枚、書きました。……それでも
 # speaker: narrator
+# photo: eg_album_c155 # photo_caption: 胸に押しこんだ束
 そこで、言葉が切れた。ターレクは束に輪ゴムを掛け直し、上着の胸に押しこんだ。
 # speaker: eg_tarek
 ……問題は、ここまでです。少し、歩いてきてください。車で待っています

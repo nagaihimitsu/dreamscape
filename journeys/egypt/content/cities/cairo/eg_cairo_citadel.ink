@@ -109,11 +109,17 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # observe: cairo_citadel
 -> eg_cairo_citadel_guide ->
 # background: eg_bg_cairo_citadel
-# speaker: narrator
-時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+// 写真は、ルクソールより前に来た道（eg_album_c246）とルクソールの後に来た道（杖。eg_album_c246b）で分ける。最初の行の文は同じ。
 { cond("city luxor"):
     # speaker: narrator
+    # photo: eg_album_c246b # photo_caption: 時計塔の下でパンをちぎる老人
+    時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+    # speaker: narrator
     ベンチの端に、杖が一本、立てかけてある。右の足首には、まだ白い布が巻いてあった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c246 # photo_caption: 時計塔の下でパンをちぎる老人
+    時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
 }
 # speaker: heroine
 # emotion: surprised
@@ -235,8 +241,16 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 ……あのハーゼムなら、やりかねんがね
 # speaker: narrator
 ラシードについて、城壁の上の見晴らしの台へ回った。眼下に、カイロの屋根が、霞の果てまで続いていた。
-# speaker: narrator
-城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+// 写真は、ルクソールより前に来た道（eg_album_c252）とルクソールの後に来た道（杖。eg_album_c252b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c252b # photo_caption: 高い壁にはさまれた細い道
+    城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c252 # photo_caption: 高い壁にはさまれた細い道
+    城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+}
 # speaker: narrator
 ラシードは、そこで足を止めた。
 # speaker: eg_rashid
@@ -278,12 +292,14 @@ wrong: 長たちは、称号や贈り物を受け取って帰ったのでも、�
 # speaker: narrator
 しばらく、誰も、細い坂から目を離さなかった。
 # speaker: narrator
+# photo: eg_album_c254 # photo_caption: 折りたたみの椅子の警備の老人
 見晴らしの台の端に、紺の制服の老人が、折りたたみの椅子を出して座っていた。足もとに、湯気の立つお茶のコップと、小さなラジオ。
 # speaker: narrator
 老人は、こちらの視線に気づくと、椅子から立ち上がった。外国の客を見つけた顔だった。
 # speaker: eg_cairo_citadel_guard
 外国の人。この城には、もっとすごい話がある。あの坂でな、一人だけ、助かった男がいるんだ
 # speaker: narrator
+# photo: eg_album_c255 # photo_caption: 見えない手綱
 老人はお茶のコップを地面に置いた。両手で、見えない手綱を握る。
 # speaker: eg_cairo_citadel_guard
 どうやって逃げたと思う？
@@ -372,9 +388,18 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     # speaker: eg_rashid
     なぞは、スフィンクスの前で出す。……来るときは、歩いてきなさい。歩けば、道の値段が分かる
 }
-# speaker: narrator
-# leave: enemy
-ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+// 写真は、ルクソールより前に来た道（eg_album_c259）とルクソールの後に来た道（杖。eg_album_c259b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c259b # photo_caption: 「五十！」に首を振って
+    ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+- else:
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c259 # photo_caption: 「五十！」に首を振って
+    ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+}
 # speaker: heroine
 # emotion: smile
 # voice: eg_cairo_main_citadel_battle_024
@@ -393,6 +418,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # person: eg_cairo_karkade_seller
 # background: eg_bg_cairo_citadel
 # speaker: narrator
+# photo: eg_album_c260 # photo_caption: 赤い水の大きなガラスの壺
 城塞の坂を下りきった道ばたに、赤い水をなみなみと入れた、大きなガラスの壺の屋台が出ていた。
 # speaker: eg_cairo_karkade_seller
 # local_word: eg_cairo_word_karkade

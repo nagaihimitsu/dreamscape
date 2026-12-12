@@ -112,6 +112,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # background: eg_bg_luxor_hatshepsut
 # bgm: eg_expeditionary
 # speaker: narrator
+# photo: eg_album_l057 # photo_caption: 腕を組んだ九歳
 中段のテラスに着くと、柱の陰で、女の子が腕を組んで立っていた。その前で、ポロシャツの男の人が、案内書を両手で持っている。
 # speaker: eg_nour
 # unnamed
@@ -198,6 +199,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 }
 # speaker: narrator
 # term: eg_term_punt
+# photo: eg_album_l060 # photo_caption: プントへ向かう船の壁
 ヌールが柱廊の壁へ駆けていった。舟と、見たことのない家と、人と動物が彫られている。
 # speaker: eg_nour
 こんな遠くまで船を出した女王さまを、次の王さまは、ばらばらにしたんだよ
@@ -295,6 +297,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
     答えの頁がなかったら、わたしも同じでした
 }
 # speaker: narrator
+# photo: eg_album_l064 # photo_caption: 四十二問目
 ヌールが、案内書を父の手から取った。開かずに、表紙を胸に当てる。
 # speaker: eg_nour
 四十二問目。……答えの頁、ない問題
@@ -313,6 +316,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 # speaker: eg_wael
 ……その答えは、パパにも、まだ分からない。ヌールは、どう思う？
 # speaker: narrator
+# photo: eg_album_l066 # photo_caption: ……考えとく
 ヌールは、上の段を見上げた。柱の前に、女王の像が並んでいる。
 # speaker: eg_nour
 ……考えとく
@@ -320,6 +324,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 じゃあ、四十二問目は、まだ途中。答えは、急がない
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_l067 # photo_caption: 父に合わせて、ゆっくり
 二人の声が、坂の下へ遠ざかっていった。今度は、ヌールが父に合わせて、ゆっくり歩いていた。
 # speaker: heroine
 # voice: eg_luxor_special_c_hatshepsut_007
@@ -385,6 +390,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 # on_done: count dates
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
+# photo: eg_album_l069 # photo_caption: 籠いっぱいのファラオのひげ
 坂の下に、土産物の店が並んでいた。いちばん手前の店先に、籠が一つ。紐の付いた、細く編んだ黒いひげが、何本も入っている。
 # speaker: eg_luxor_beard_seller
 ファラオのひげ、どう。着ければ、十秒で王さま
@@ -438,6 +444,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_033
         押すんだ……。押されると、逆に照れちゃうんだけど
         # speaker: narrator
+        # photo: eg_album_l071 # photo_caption: ひげの紐を、自分で耳に
         そう言いながら、彼女はひげの紐を耳にかけた。少し、曲がった。
         # speaker: eg_luxor_beard_seller
         いい！　曲がってるのが、本物っぽい
@@ -447,6 +454,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_034
         言ったね？　じゃあ、やる。言い出したの、わたしだし
         # speaker: narrator
+        # photo: eg_album_l071 # photo_caption: ひげの紐を、自分で耳に
         彼女はひげの紐を自分で耳にかけ、あごの下で、きゅっと位置を直した。
     }
 * [「着けて上るのはやめて、ひげは買おう」 # option: first_made]
@@ -480,6 +488,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_037
         聞かれると、迷う……。止めてくれるかと思ったのに
         # speaker: narrator
+        # photo: eg_album_l071 # photo_caption: ひげの紐を、自分で耳に
         そう言いながら、彼女はひげの紐を耳にかけた。言ってしまった分は、引っこめないらしい。主人が、指を一本立てて笑った。
     - else:
         # speaker: heroine
@@ -490,6 +499,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_039
         言っちゃった
         # speaker: narrator
+        # photo: eg_album_l071 # photo_caption: ひげの紐を、自分で耳に
         彼女は自分でひげの紐を耳にかけた。主人が、指を一本立てて笑った。
     }
 -
@@ -534,6 +544,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     彼女は、像と同じように腕を組み、手の中のひげを、そっとあごに当てた。
 }
 # speaker: narrator
+# photo: eg_album_l076 # photo_caption: あごをつまむ年配の女の人
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
 { cond("done eg_luxor_special_c_hatshepsut"):
     # speaker: narrator

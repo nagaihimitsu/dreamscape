@@ -55,6 +55,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # unnamed
 お茶。それから、ノート
 # speaker: narrator
+# photo: eg_album_l107 # photo_caption: お茶と、ノート
 老人は、お茶のグラスとノートを、同じくらい大事なもののように差し出した。
 # speaker: eg_gamal
 # cutin: name
@@ -124,6 +125,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: narrator
 すぐ近くで、澄んだ、軽く打つような音がした。
 # speaker: narrator
+# photo: eg_album_l111 # photo_caption: ……カン。
 目を開けると、{heroine_name}が、何もしていないような顔で、お茶のグラスとスプーンを持っていた。
 # speaker: heroine
 # emotion: teasing
@@ -299,6 +301,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: eg_gamal
 ……スプーン、と書いたのか
 # speaker: narrator
+# photo: eg_album_l118 # photo_caption: 初めて声を立てて笑う
 彼は、初めて声を立てて笑った。最初のページを開いて、「聞こえなかった」の数に、線を一本足す。
 # speaker: eg_gamal
 いい行だ。ストラボンより、正直だ

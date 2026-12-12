@@ -41,6 +41,7 @@ terms: eg_term_galabeya
 # person: eg_hanan
 # background: eg_bg_cairo_muizz_street
 # speaker: narrator
+# photo: eg_album_c318 # photo_caption: 間口いっぱいの長い服
 ムイッズ通りから一本入った脇道に、布の店がある。間口いっぱいに、色とりどりの長い服が吊るしてあった。
 { cond("done eg_cairo_date_muizz_street"):
     # speaker: eg_hanan
@@ -79,6 +80,7 @@ terms: eg_term_galabeya
 # speaker: narrator
 ハナーンは壁から二着を外して、台に並べた。
 # speaker: narrator
+# photo: eg_album_c319 # photo_caption: 台に並べた二着
 一着は、首回りと袖に、細かい刺繍がある。もう一着は刺繍が少なく、肩から下がゆったりしている。
 # speaker: eg_hanan
 この刺繍は、機械じゃないわよ。針目を見れば分かる
@@ -128,6 +130,7 @@ terms: eg_term_galabeya
     -> second_embroidered
 }
 # speaker: narrator
+# photo: eg_album_c320 # photo_caption: 鏡の前の二着
 彼女は二着を順に体に当てて、鏡の前に立った。
 # speaker: heroine
 # voice: eg_cairo_cloth_shop_mirror_001

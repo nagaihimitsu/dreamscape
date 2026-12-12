@@ -100,6 +100,7 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # term: eg_term_scarab
 スカラベのまわりの列は、まだ黙って回りつづけていた。
 # speaker: narrator
+# photo: eg_album_l020 # photo_caption: 一人だけ、声に出して数える
 その列の中に、一人だけ、声に出して数えている男がいた。
 # speaker: eg_hazem
 ……よん。ご。……あれ、今のは五？　四？
@@ -203,6 +204,7 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
 古い石に、新しい願いを載せたって、石は怒らない。……次だ
 # speaker: narrator
 # term: eg_term_obelisk
+# photo: eg_album_l024 # photo_caption: 空を刺す石
 柱のあいだを抜けると、空を刺すような石の柱が立っていた。オベリスクだ。
 # speaker: eg_hazem
 ハトシェプスト女王のオベリスク。この神殿で、いちばん高い
@@ -242,6 +244,7 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 # speaker: eg_hazem
 消したい人が囲ったのか、消されたくない人が囲ったのか。……どっちにしても、まだ立ってる
 # speaker: narrator
+# photo: eg_album_l025 # photo_caption: 包まれて、まだ立ってる
 {heroine_name}は、オベリスクの根もとを包む石の前まで歩いていって、手を後ろに組んだまま、見上げた。
 # speaker: heroine
 # emotion: serious
@@ -289,6 +292,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # voice: eg_luxor_main_karnak_battle_034
 何もない、って言われると、かえって何か入ってそうに見えちゃいますね
 # speaker: narrator
+# photo: eg_album_l029 # photo_caption: 何もない所に、いちばんたくさん
 ハーゼムは、すぐには答えなかった。乾いた地面を、靴の先で一度だけ蹴った。
 # speaker: eg_hazem
 ……空っぽは、空っぽだよ。たいていは
@@ -304,6 +308,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     三つとも、知らなかった！　……知らなかったらあげない約束だったけど、あげる。宣伝だから
 }
 # speaker: narrator
+# photo: eg_album_l031 # photo_caption: 書き直した名刺
 ハーゼムが差し出した名刺は、手書きの「カイロ一の」に、線が一本引いてあった。
 # speaker: narrator
 その上に、「ルクソール一の」と書き足してあった。
@@ -418,6 +423,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # speaker: narrator
     彼女は口をとがらせて、もう一周した。八回目。
     # speaker: narrator
+    # photo: eg_album_l036 # photo_caption: 八回まわる習わしが、今できる
     近くで見ていた家族連れの父親が、子どもたちに何か言った。子どもたちも、八回まわりはじめた。
     # speaker: narrator
     次に来た二人連れも、八回まわった。

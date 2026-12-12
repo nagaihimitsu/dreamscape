@@ -48,6 +48,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # speaker: eg_manar
 一、燃料。二、風
 # speaker: narrator
+# photo: eg_album_l121 # photo_caption: 数える操縦士
 マナールは燃料の筒を一本ずつ叩いて回り、それから指を一本立てて、暗い空にかざした。
 # speaker: eg_manar
 三、あなたたちの顔色。……そちらの方、少し青い
@@ -115,6 +116,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 四、全員乗った。……上がります
 # speaker: narrator
 # se: eg_balloon_burner
+# photo: eg_album_l124 # photo_caption: 暗い空に浮かぶ気球たち
 火が鳴るたびに、地面が少しずつ遠くなる。気がつくと、ほかの気球も、暗い空に浮かんでいた。
 # speaker: narrator
 東の空のふちが、白くなりはじめた。
@@ -201,6 +203,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
     }
 -
 # speaker: narrator
+# photo: eg_album_l129 # photo_caption: 畑の真ん中に降りる
 気球は、畑の真ん中にゆっくり降りた。地上の人たちが走ってきて、かごの縁を押さえる。
 # speaker: eg_manar
 五、全員、無事。……おしまい

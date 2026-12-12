@@ -72,7 +72,7 @@ INCLUDE modules.ink
 // そうでない道では、ハーゼムの数は九か十（当てにならない）。
 === eg_post_luxor_karnak ===
 # post: heroine
-# images: eg_album_l02 eg_album_l03
+# images: eg_album_l02 eg_album_l024
 # when: episode eg_luxor_main_karnak
 七回まわると、願いが叶うんだって
 
@@ -92,13 +92,13 @@ INCLUDE modules.ink
 # speaker: heroine
 なりません
 
-// ルクソール神殿のフィナーレと、竜骨の写し（フルン）。写真：一本だけのオベリスク（l06）・神殿の上のモスク（l142。夜でない道だけ）・竜骨をこする鉛筆（l15）。
+// ルクソール神殿のフィナーレと、竜骨の写し（フルン）。写真：一本だけのオベリスク（l140）・神殿の上のモスク（l142。夜でない道だけ）・竜骨をこする鉛筆（l158）。
 // 下りの舟をどうしたかで、船長のコメントを書き分ける（# one_of: captain）。
 // 買った・譲られた道では、彼女が持っている。二艘並べて残した道では、船長が屋根の縁に結び直した。
 // ラシードの後のコメントは、北行きのホームで寝台を買った後（「わたしの手帳は、一枚足りなくなった」）。
 === eg_post_luxor_temple ===
 # post: heroine
-# images: eg_album_l06 eg_album_l142 eg_album_l15
+# images: eg_album_l140 eg_album_l142 eg_album_l158
 # when: episode eg_luxor_finale
 二つそろえて、一つの字
 

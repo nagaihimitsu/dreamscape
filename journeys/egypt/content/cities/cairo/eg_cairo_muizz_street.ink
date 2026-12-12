@@ -262,6 +262,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         ハナーンのつけにしておけ
         # speaker: heroine
         # emotion: exasperated
+        # photo: eg_album_c400b # photo_caption: ハナーンのつけ
         # voice: eg_cairo_date_muizz_street_053
         それ、ぜったい払ってもらえないやつ……
     - else:

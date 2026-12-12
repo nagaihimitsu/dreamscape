@@ -98,6 +98,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # photo: eg_album_c198 # photo_caption: 胸像に囲まれた墓
 前庭には細長い池があり、その脇の庭に、学者たちの胸像がずらりと並んでいた。胸像に囲まれて、墓がひとつ据えられている。
 # speaker: narrator
+# photo: eg_album_c199 # photo_caption: 墓の縁を掃くほうき
 墓の石の縁を、ほうきを持った年配の男が、端から端まで掃いていた。飴の包み紙を一枚つまみ上げ、腰の袋に入れる。
 # speaker: heroine
 # emotion: surprised
@@ -147,6 +148,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 -> eg_cairo_egyptian_museum_guide ->
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
+# photo: eg_album_c201 # photo_caption: ボールペンを剣のように
 声をかけると、男は跳ねるように振り向いた。手にしたボールペンを、短い剣のように構えている。
 # speaker: eg_edmund
 # introduce: eg_edmund
@@ -393,6 +395,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # voice: eg_cairo_special_b_egyptian_museum_033
 あっ、だめです！　それ……！
 # speaker: narrator
+# photo: eg_album_c207 # photo_caption: ぴんと張った最終章
 {heroine_name}は思わず、束の反対の端をつかんだ。原稿が、二人の間でぴんと張った。
 # speaker: eg_cairo_museum_gardener
 # unnamed
@@ -411,6 +414,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: narrator
 年配の男の腕は、細いのに、びくともしなかった。三千年分の墓の掃除をしてきたような腕だった。
 # speaker: narrator
+# photo: eg_album_c208 # photo_caption: 湯気のグラスを三つ
 そこへ、エドマンドが戻ってきた。両手に、湯気の立つ小さなグラスを三つ。
 # speaker: eg_edmund
 ……何を、している
@@ -426,6 +430,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: narrator
 掃除係の男は、黙って上着のポケットに手を入れ、紙を丸めた三角の小袋を一つ出した。
 # speaker: narrator
+# photo: eg_album_c209 # photo_caption: ひまわりの種の三角の小袋
 中には、殻つきのひまわりの種が詰まっている。袋の外側に、見覚えのある太い字が、斜めに読めた。
 # speaker: narrator
 # letter: note
@@ -443,6 +448,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: narrator
 エドマンドが、ぷっと噴き出した。
 # speaker: narrator
+# photo: eg_album_c211 # photo_caption: 腰を折って笑う作家
 一度噴き出すと止まらなくなったらしい。グラスの茶をこぼさないよう、腰を折って、声を上げて笑った。掃除係の男は、わけが分からないという顔で、それを見ていた。
 # speaker: eg_edmund
 わたしの書いた中で、いちばん役に立った頁だ。少なくとも、種がこぼれない
@@ -483,8 +489,10 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: eg_cairo_museum_gardener
 イドリース。……綴りは、こう
 # speaker: narrator
+# photo: eg_album_c214 # photo_caption: 二つの文字で書いた名前
 イドリースは、エドマンドの手帳を取って、自分で名前を書いた。アラビア文字と、ぎこちないローマ字と、両方で。
 # speaker: narrator
+# photo: eg_album_c215 # photo_caption: 題に二本の線
 エドマンドは原稿のいちばん上の一枚を抜き、表題の『ツタンカーメンの呪い』に、ボールペンで二本の線を引いた。下に、小さく「題、未定」と書く。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -539,6 +547,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 締め切りは、呪いより怖いが……まあ、遅れるのも予定のうちだ。寝台車の乗務員が、そう言っていた
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_c218 # photo_caption: 墓に帽子を持ち上げて
 エドマンドは原稿を小脇に抱え直し、マリエットの墓に、帽子を持ち上げる仕草だけして、門の方へ歩いていった。
 # speaker: narrator
 墓の縁には、もう一枚の紙も残っていなかった。

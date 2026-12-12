@@ -30,6 +30,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
+# photo: eg_album_c156 # photo_caption: 白い車の横の、背の高い男
 宿の前に、白い車が一台止まっていた。その横に、背の高い男がまっすぐ立っている。
 # speaker: narrator
 手には、輪ゴムでまとめた分厚いカードの束。
@@ -151,6 +152,7 @@ INCLUDE modules.ink
     料金に入っていない分を、……少しだけなら
 }
 # speaker: narrator
+# photo: eg_album_c162 # photo_caption: 寝ている王
 屋根の下に、石の王が一人、仰向けに横たわっていた。足の先から頭まで、歩いて何歩もかかる。
 # speaker: eg_tarek
 # term: eg_term_ramesses_ii
@@ -184,6 +186,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 おかげで、ここにいられます。……これは、カードにありません。社長に聞いた話です
 # speaker: narrator
+# photo: eg_album_c163 # photo_caption: アラバスターのスフィンクス
 庭の奥に、白っぽい石のスフィンクスがいた。顔はおだやかで、前足をそろえている。
 # speaker: eg_tarek
 # term: eg_term_alabaster
@@ -283,6 +286,7 @@ INCLUDE modules.ink
 # person: eg_tarek
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
+# photo: eg_album_c168 # photo_caption: 振り返る赤いピラミッド
 車へ戻る道で、{heroine_name}は何度も北を振り返った。赤いピラミッドが、砂の向こうで低く光っている。
 # speaker: heroine
 # voice: eg_cairo_tour_dahshur_to_car_001
@@ -385,6 +389,7 @@ INCLUDE modules.ink
     遅くないです。わたしたち、まだ車の中にいるもん
 }
 # speaker: narrator
+# photo: eg_album_c172 # photo_caption: ダッシュボードに伏せた一枚
 ターレクは前を向いたまま、少しだけ笑った。それから、膝の上の束から一枚を抜いて、ダッシュボードに伏せた。
 -> END
 

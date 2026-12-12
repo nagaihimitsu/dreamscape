@@ -40,6 +40,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
 # speaker: narrator
 市場の奥へ入ると、布屋は店というより、布の棚でできた細い通路だった。
 # speaker: narrator
+# photo: eg_album_l130 # photo_caption: 六百グラム
 天井まで積んだ反物のあいだで、白いひげの主人が、一枚の布を両手にのせていた。重さを確かめるように、少し上げ下げする。
 # speaker: eg_luxor_cloth_seller
 六百グラム
@@ -61,6 +62,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
 # speaker: eg_luxor_cloth_seller
 いいよ。ただ、女の人は、たいてい色のを選ぶ
 # speaker: narrator
+# photo: eg_album_l131 # photo_caption: 白の上に、白の刺繍
 主人が広げた白い綿の首回りに、同じ白い糸で、細かな刺繍が入っていた。光に向けたときだけ、模様が浮かぶ。
 # speaker: heroine
 # emotion: happy
@@ -102,6 +104,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # speaker: eg_luxor_cloth_seller
     値切らないのか。……なら、たたみ方を教えよう
     # speaker: narrator
+    # photo: eg_album_l132 # photo_caption: 見えるように、たたむ
     主人は袖を内側へ折り、すそを三つに折って、刺繍の首回りがいちばん上に来るようにたたんだ。
     # speaker: eg_luxor_cloth_seller
     刺繍を内側にしまうと、しわになる。見せるために縫ったものは、見えるようにしまう
