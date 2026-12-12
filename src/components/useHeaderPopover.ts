@@ -39,7 +39,6 @@ export function useHeaderPopover(available: boolean, onOpen?: () => void) {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown, true);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
 
   useLayoutEffect(() => {

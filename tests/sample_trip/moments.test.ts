@@ -287,7 +287,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     firstRide([{ trip: BIKE, from: MARKET }], { scene: EPILOGUE });
     const bike = rented(cityStart("mihon"));
     const trip = restore(applyPlayerAction(at({ ...bike, travel: { ...bike.travel, returnReserve: 10 } }, MARKET, 15 * 60),
-      (current) => sleepAtHotel(current, BIKE, current.revision, undefined, () => 0), () => 0));
+      (current) => sleepAtHotel(current, BIKE, current.revision, null, () => 0), () => 0));
     expect(trip.activeScene?.sceneId).toBe("smp_mihon_first_bicycle");
     expect(trip.travel.returnReserve).toBe(0);
     const epilogue = playUntil(trip, onEpilogue, ["as_is"]);
@@ -499,7 +499,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     firstRide([{ trip: "walk", to: "mihon_hotel" }], { move: "mihon_library" });
     const ready = afterTower();
     const restAt = (minute: number) => untilChoice(restore(applyPlayerAction(at({ ...ready, travelBudget: 40 }, MARKET, minute),
-      (current) => sleepAtHotel(current, "walk", current.revision, undefined, () => 0), () => 0)));
+      (current) => sleepAtHotel(current, "walk", current.revision, null, () => 0), () => 0)));
     // 20:00 to 21:30: the then: moves; no scene waits at the library (`# at: place`), so it is free time there: the library's
     // special (its map scene) does not open, no time window runs.
     for (const minute of [20 * 60, 20 * 60 + 15, 20 * 60 + 30, 21 * 60, 21 * 60 + 10, 21 * 60 + 30]) {
