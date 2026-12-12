@@ -5,7 +5,7 @@
 //   ヴィムラーは、会う前に届くかもしれない投稿では # when: done gt_agra_main_itimad_tomb_battle を付ける。
 // - ヒロインの投稿は5つ：到着（白鳥）・アーグラ城（監視団）・フィナーレ（五十人の前で）は誰でも通る。ラーム・バーグ・アクバル廟はデートの後。
 // - 二人がしたことへの反応：ラーム・バーグの「今のところは」（flag gt_agra_said_for_now）、アクバル廟で猿に取られた物
-//   （雨の匂いの小瓶が芝生で割れた・取り返した・サングラス）。どれも # one_of: で書き分ける。
+//   （雨の匂いの小瓶が芝生で割れた・取り返した）。どれも # one_of: で書き分ける。
 // - 関係の変化は、到着の投稿のサミールの後のコメント（# when: couple）。アーグラかジャイプールで交際が始まった夜に届く。
 // - 出会った人の投稿は、クイズの相手（ニキル・ドゥッガル・ヴィムラー・ムケーシュ・アンワル）、二つ以上の場面に出る人（タンヴィ・サミール・ヴィノード）、
 //   都市をまたぐ人（デリーのハルバンス）に1つずつ。写真は新しく描く絵（gt_sns_*。依頼は scratchpad の sns-agra-photos.md）。
@@ -108,10 +108,10 @@ INCLUDE modules.ink
 # speaker: heroine
 全部、確かめ済みです
 
-// アクバル廟のデート：猿に取られた物。カムラのコメントの返事を、雨の匂いの小瓶が芝生で割れたか・取り返したか・サングラスだったかで書き分ける。
+// アクバル廟のデート：猿に取られた物。カムラのコメントの返事を、雨の匂いの小瓶が芝生で割れたか・取り返したかで書き分ける。
 === gt_post_agra_akbar_tomb ===
 # post: heroine
-# images: gt_album_a067 gt_album_a069 gt_album_a070 gt_album_a072 gt_album_a073 gt_album_a074 gt_album_a075 gt_album_a076 gt_album_a079
+# images: gt_album_a067 gt_album_a069 gt_album_a070 gt_album_a072 gt_album_a073 gt_album_a079
 # when: done gt_agra_date_akbar_tomb
 # likes: gt_agra_akbar_guard
 見習いの猿に、やられました
@@ -134,15 +134,6 @@ INCLUDE modules.ink
 何を取られたんだい。
 # speaker: heroine
 雨です。ちゃんと取り返しました
-
-= kamla_glasses
-# one_of: kamla
-# when: not flag gt_agra_rain_on_lawn
-# when: not item gt_delhi_rain_attar held
-# speaker: gt_kamla
-何を取られたんだい。
-# speaker: heroine
-サングラス。お目が高い猿でした
 
 // ───── 出会った人の投稿
 
