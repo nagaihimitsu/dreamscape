@@ -108,7 +108,7 @@
   text-shadow: none;
 }
 
-/* The hand (HandDemo.tsx): 52 px, 36 in the one-line card; one round in 2.4 s; still at the press with less motion. */
+/* The hand (HandDemo.tsx): 52 px, 36 in the one-line card; one round in 2.4 s (--present-medium); still at the press with less motion. */
 .minigame-hand { flex: none; width: 52px; height: 52px; overflow: hidden; }
 .minigame-card[data-brief] .minigame-hand { width: 36px; height: 36px; }
 .minigame-hand-finger { fill: var(--host-minigame-hand-finger-fill); stroke: var(--host-minigame-hand-finger-line); stroke-width: 2; stroke-linejoin: round; transform: translate(-2px, 4px); }
@@ -125,18 +125,18 @@
 .minigame-hand[data-kind="drag"] .minigame-hand-finger { transform: translate(6px, 0); }
 .minigame-hand[data-kind="timing"] .minigame-hand-finger,
 .minigame-hand[data-kind="rhythm"] .minigame-hand-finger { transform: translate(-2px, 10px); }
-.minigame-hand:not([data-still]) .minigame-hand-finger { animation: 2.4s ease-in-out infinite; }
+.minigame-hand:not([data-still]) .minigame-hand-finger { animation: var(--present-medium) ease-in-out infinite; }
 .minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-finger { animation-name: minigame-hand-tap; }
-.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-button { animation: minigame-hand-press 2.4s infinite; }
-.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-ripple { animation: minigame-hand-ripple 2.4s infinite; }
+.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-button { animation: minigame-hand-press var(--present-medium) infinite; }
+.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-ripple { animation: minigame-hand-ripple var(--present-medium) infinite; }
 .minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-finger { animation-name: minigame-hand-seek; }
-.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-spot-hit { animation: minigame-hand-found 2.4s infinite; }
+.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-spot-hit { animation: minigame-hand-found var(--present-medium) infinite; }
 .minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-finger { animation-name: minigame-hand-drag; animation-timing-function: linear; }
-.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-trail { animation: minigame-hand-trail 2.4s linear infinite; }
+.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-trail { animation: minigame-hand-trail var(--present-medium) linear infinite; }
 .minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-finger { animation-name: minigame-hand-time; }
-.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-needle { animation: minigame-hand-needle 2.4s linear infinite; }
+.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-needle { animation: minigame-hand-needle var(--present-medium) linear infinite; }
 .minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-finger { animation: minigame-hand-beat-tap 0.6s ease-in-out infinite; }
-.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-beat { animation: minigame-hand-beat 2.4s infinite; }
+.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-beat { animation: minigame-hand-beat var(--present-medium) infinite; }
 @keyframes minigame-hand-tap { 0%, 30%, 62%, 100% { transform: translate(-2px, 12px); } 45%, 52% { transform: translate(-2px, 4px); } }
 @keyframes minigame-hand-press { 0%, 44%, 56%, 100% { transform: scale(1); } 48%, 52% { transform: scale(0.88); } }
 @keyframes minigame-hand-ripple { 0%, 46% { opacity: 0; transform: scale(1); } 50% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.6); } }
@@ -176,7 +176,7 @@
   color: var(--ds-on-dark);
   /* The scene's picture (or the use's bg) stays behind the field; the bottom darkens under the controls. */
   background: linear-gradient(to bottom, color-mix(in srgb, var(--ds-shade) 20%, transparent), color-mix(in srgb, var(--ds-shade) 15%, transparent) 45%, color-mix(in srgb, var(--ds-shade) 88%, transparent));
-  animation: minigame-in var(--motion-fast, 180ms) var(--ease-out, ease-out);
+  animation: minigame-in var(--motion-fast) var(--ease-out, ease-out);
   outline: none;
 }
 @keyframes minigame-in { from { opacity: 0; } }
@@ -273,7 +273,7 @@
   text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line), 0 4px 10px color-mix(in srgb, var(--ds-shade) 50%, transparent);
   transform: translateY(-50%);
 }
-.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-count-in 120ms var(--ease-out, ease-out) both; }
+.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-count-in var(--motion-instant) var(--ease-out, ease-out) both; }
 .minigame-layer .minigame-count[data-phase="go"] { color: var(--ds-light); font-size: var(--minigame-go-size); }
 @keyframes minigame-count-in { from { opacity: 0.4; transform: translateY(-50%) scale(1.3); } }
 /* The finish word (「そこまで！」): 40 px for 0.5 s as the play ends. */
@@ -390,7 +390,7 @@
 .minigame-result-head:empty { display: none; }
 /* ★ one by one (120 ms apart), ★3 bigger; an unearned one dim and outlined (not told by colour alone). */
 .minigame-stars { display: flex; align-items: flex-end; gap: var(--ds-space-1); font-size: var(--ds-text-heading); line-height: 1; }
-.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-star-in 200ms var(--ease-out, ease-out) both; }
+.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-star-in var(--motion-fast) var(--ease-out, ease-out) both; }
 .minigame-star[data-on] { color: var(--host-minigame-burst-ring-edge); -webkit-text-stroke: 1.5px var(--host-minigame-hand-finger-line); }
 .minigame-star[data-big] { font-size: var(--minigame-big-star-size); }
 @keyframes minigame-star-in { from { opacity: 0; transform: scale(1.6); } }

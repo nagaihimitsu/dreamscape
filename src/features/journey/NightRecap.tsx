@@ -5,7 +5,6 @@ import { GRAY } from "../../components/greys";
 import { escapeHtml, OSM_TILES } from "./PlaceMap";
 import { whenLaidOut } from "./when-laid-out";
 import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop } from "./night-recap";
-import "../battle/battle.css";
 import "./night-rest.css";
 import { t } from "../../i18n";
 
