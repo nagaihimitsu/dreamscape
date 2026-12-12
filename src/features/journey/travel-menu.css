@@ -60,9 +60,9 @@
 @media (prefers-reduced-motion: reduce) {
   .travel-map-marker.is-here::before { animation: none; opacity: 0; }
 }
-/* A place the party has been to (「行った場所」, visited-places.ts; 2026-11-11 user decision): its mark on a warm paper
-   mark with a stamp (a tick in a dark ink circle) at its lower right, so it differs from a plain mark by its shape, not
-   by colour alone. The selected marker's dark disc and yellow mark (later rules) still win; the stamp stays on it. */
+/* A place the party has been to (「行った場所」, visited-places.ts; 2026-11-11 user decision): its mark with
+   a stamp (a tick in a dark circle) at its lower right, so it differs from a plain mark by its shape, not by colour
+   alone. The selected marker's dark disc and white glyph (later rules) still win; the stamp stays on it. */
 .travel-map-marker.is-visited { position: relative; }
 .travel-map-marker.is-visited::after {
   content: "✓";
@@ -112,90 +112,7 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   box-shadow: var(--ds-shadow-small);
 }
 
-/* The list card (§3.6): 「近くの行き先」, the rows and 「ほかの行き先を見る」. */
-
-.travel-destination { border-bottom: var(--ds-edge-thin) solid var(--ds-line); }
-
-/* One button for the whole row: photo, category words, name, route line, reason. */
-.travel-destination-button {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ds-space-2);
-  width: 100%;
-  min-height: var(--ds-press-large);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-1);
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.travel-destination-button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: inset 0 0 0 var(--ds-edge-thick) var(--ds-dark); }
-
-/* 「おすすめ」: display only, a pill without an edge (§2.3). */
-
-/* F17: a ribbon summary (pressable: a chevron). */
-
-/* The bottom band (§3.4 item 7): opaque, fixed to the screen's bottom, under the
-   header (z 20) and ≡メニュー's dismiss layer (z 19), over the stuck map (z 3). */
-.travel-band {
-  position: fixed;
-  z-index: var(--ds-layer-band);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-2) + var(--ds-safe-bottom));
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow-up);
-  touch-action: manipulation;
-}
-
-.travel-band .travel-wait summary,
-.travel-band .travel-sleep-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-4);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font: inherit;
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-  cursor: pointer;
-}
-.travel-band .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }
-.travel-band .travel-wait summary { list-style: none; }
-.travel-band .travel-wait summary::-webkit-details-marker { display: none; }
-
-.travel-band .travel-wait[open] summary { background: var(--ds-surface-chosen); }
-/* The open 待機 menu rises above the band (the band is its containing block). */
-
-/* It rises out of the band as ≡メニュー's panel comes down out of the header (journey-hud.css), its waits after it. */
-
-@keyframes travel-band-rise {
-  /* The sides and top open wide at the end so the pane's shadow is not cut off. */
-  from { opacity: 0; transform: translateY(14px); clip-path: inset(100% -40px 0 -40px); }
-  35% { opacity: 1; }
-  to { opacity: 1; transform: none; clip-path: inset(-40px); }
-}
-.reduce-motion .travel-band .travel-band-sleep { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .travel-band .travel-wait-actions,
-  .travel-band .travel-wait-actions > *,
-  .travel-band .travel-band-sleep { animation: none; }
-}
-
-/* The selected marker (U21): the same glyph in yellow on a dark 40-px disc with a white
+/* The selected marker (U21): the same glyph in white on a dark 44-px disc with a white
    ring, slightly enlarged, the current place's green ring outside the disc, the name above it
    (display only: taps go through to the markers under it). */
 .travel-map-marker.is-selected {
@@ -233,14 +150,6 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 }
 .travel-map-marker-wrap:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); border-radius: 50%; box-shadow: var(--ds-focus-halo); }
 
-/* The selected row (§3.6): a dark edge all round the row and the chosen ground, then the hint strip (or
-   its choices) inside it. No mark before its name (2026-11-13 user decision, like the cards).
-   Drawn inside the row (no border or margin), so selecting a row never moves what is under the finger. */
-.travel-destination.is-selected { border-radius: var(--ds-radius-control); background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow); }
-
-/* Inline choices (§3.6): the header with ×, then the events or the modes. */
-.travel-band-sleep { touch-action: manipulation; }
-
 .travel-routes { display: grid; gap: var(--ds-space-2); }
 .travel-route {
   display: flex;
@@ -269,26 +178,3 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 .travel-route:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 .travel-route:disabled .travel-route-cost { color: var(--ds-disabled-ink); }
 .travel-route:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); box-shadow: var(--ds-focus-halo); }
-
-/* 休む's ways home (§3.4 item 7): the band grows upward (the panel sits on its top edge,
-   so the band's measured height stays the row's); its height ends at the map block. */
-.travel-band-sleep {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  right: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--ds-space-2) var(--ds-space-4) 0;
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow-up);
-  /* It rises out of the band as 待機's menu does (above). */
-  animation: travel-band-rise var(--motion-short) var(--ease-out);
-}
-
-.travel-band .travel-sleep-toggle.is-selected { border-width: var(--ds-edge); background: var(--ds-surface-chosen); }
-
-/* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.travel-band .travel-sleep-toggle:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
-
