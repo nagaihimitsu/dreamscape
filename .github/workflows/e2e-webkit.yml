@@ -23,6 +23,18 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v5
+        with:
+          # Everything but the originals of the character pictures (authoring/characters/ and each journey's
+          # authoring/characters/: the lossless PNGs of the standing pictures and the hand-run tools beside them, about
+          # 410 MB of the about 990 MB tree). The build and the tests never read them: the game serves the WebP copies
+          # in public/ and the journeys' content/, which `npm run images:optimize`, run by hand, makes from them. With
+          # sparse-checkout, actions/checkout fetches with --filter=blob:none, so the left-out files are not downloaded.
+          # The same lines stand in every workflow (docs/10_DEVELOPMENT_CHECKS.md「CI（GitHub Actions）」).
+          sparse-checkout: |
+            /*
+            !/authoring/characters/
+            !/journeys/*/authoring/characters/
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
