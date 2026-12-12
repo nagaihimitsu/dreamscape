@@ -1,6 +1,6 @@
 /* The journey's moments (JourneyMoments.tsx, 2026-11-11): the title card, the recap of a resumed game, the packing and the
-   credit roll. Every animation stops under the game's 「演出を短縮する」 (.is-reduced / .is-still, read once by each moment)
-   and under prefers-reduced-motion. No card has a side accent line; parts are told apart by headings and grounds. */
+   credit roll. Every animation stops under reduced motion (the system's setting or 「演出を短縮する」): .is-reduced / .is-still,
+   read once by each moment, and the page's .reduce-motion. No card has a side accent line; parts are told apart by headings and grounds. */
 
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
@@ -90,10 +90,8 @@
   0%, 10% { opacity: 0; transform: translateY(12px); }
   34%, 100% { opacity: 1; transform: none; }
 }
-.episode-title-card.is-reduced, .episode-title-card.is-reduced .episode-title-photo, .episode-title-card.is-reduced .episode-title-text { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .episode-title-card, .episode-title-photo, .episode-title-text { animation: none; }
-}
+.episode-title-card.is-reduced, .episode-title-card.is-reduced .episode-title-photo, .episode-title-card.is-reduced .episode-title-text,
+.reduce-motion .episode-title-card, .reduce-motion .episode-title-photo, .reduce-motion .episode-title-text { animation: none; }
 
 /* ── 前回までのあらすじ ── a night card (night-rest.css .night-card, 2026-11-29 user decision: as 「ホテルで休みました。」) on the
    night colour with the city at night behind it (NightBackdrop), the record in white words in the middle. */
@@ -193,10 +191,8 @@
 .packing-items img { flex: none; width: var(--ds-size-4); height: var(--ds-size-4); }
 .packing-next { margin-top: var(--ds-space-2); font-family: var(--ds-font-sans); font-size: var(--ds-text-large); letter-spacing: var(--ds-tracking-2); }
 @keyframes packing-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
-.packing-scene.is-reduced, .packing-scene.is-reduced .packing-items li { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .packing-scene, .packing-items li { animation: none; }
-}
+.packing-scene.is-reduced, .packing-scene.is-reduced .packing-items li,
+.reduce-motion .packing-scene, .reduce-motion .packing-items li { animation: none; }
 
 /* ── 出発の確認の品物 ── (DepartureLuggage, 2026-11-13) in the departure's dialog: each part told by its small heading, the
    items as icon and name in a wrapping row; what stays behind dimmed a little, as in the packing. No side accent. */
@@ -257,9 +253,6 @@
 }
 @keyframes chapter-stamp-fade { 0% { opacity: 0; } 15%, 78% { opacity: 1; } 100% { opacity: 0; } }
 .chapter-stamp.is-reduced .chapter-stamp-seal, .reduce-motion .chapter-stamp-seal { animation-name: chapter-stamp-fade; animation-timing-function: var(--ease-out); }
-@media (prefers-reduced-motion: reduce) {
-  .chapter-stamp-seal { animation-name: chapter-stamp-fade; animation-timing-function: var(--ease-out); }
-}
 
 /* ── 旅の終わりのエンドロール ── a dialog over the whole screen under a night sky (a deep blue with a faint glow above and a
    few still stars); the roll scrolls in its own area and fades out at its top and foot, the bar with 「止める・続ける」 and
@@ -439,9 +432,6 @@ dialog.modal.end-roll[open] { display: flex; flex-direction: column; }
 @keyframes end-roll-rise {
   from { opacity: 0; transform: translateY(28px); filter: blur(3px); }
   to { opacity: 1; transform: none; filter: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .end-roll .end-roll-photos figure { animation: none; }
 }
 .end-roll-last { display: grid; justify-items: center; gap: var(--ds-space-4); margin-top: 36dvh; }
 .end-roll.is-still .end-roll-last { margin-top: var(--ds-space-8); }

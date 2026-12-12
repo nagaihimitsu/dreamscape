@@ -51,10 +51,7 @@
 }
 .album-photo-notice-label { font-size: var(--ds-text-small); color: var(--ds-ink-muted); }
 .album-photo-notice-caption { font-size: var(--ds-text-note); }
-/* Under reduced motion and 「演出を短縮する」 (the app shell's .reduce-motion; Debug's 音と演出の見本 puts it on its
-   stage) it comes and goes without moving. */
-.reduce-motion .album-photo-notice { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .album-photo-notice,
-  .album-photo-notice[data-from-large] { animation: none; }
-}
+/* Under reduced motion (the system's setting or 「演出を短縮する」: the page's .reduce-motion; Debug's 音と演出の見本 puts
+   it on its stage) it comes and goes without moving. */
+.reduce-motion .album-photo-notice,
+.reduce-motion .album-photo-notice[data-from-large] { animation: none; }

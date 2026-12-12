@@ -56,9 +56,6 @@
   to { opacity: 0; transform: scale(1.7); }
 }
 .reduce-motion .vn-window-restore-hint::after { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .vn-window-restore-hint::after { animation: none; }
-}
 .vn-window-restore:focus-visible .vn-window-restore-hint {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: 0;

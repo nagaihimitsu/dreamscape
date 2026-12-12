@@ -154,9 +154,6 @@
 @keyframes reasoning-copy-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 .reasoning-cutin[data-reduce-motion] *,
 .reduce-motion .reasoning-cutin * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .reasoning-cutin * { animation: none !important; }
-}
 @media (orientation: landscape) and (max-height: 500px) {
   .reasoning-cutin { gap: var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-4); }
   .reasoning-cutin-visual { height: 70px; }

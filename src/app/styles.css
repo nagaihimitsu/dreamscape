@@ -784,9 +784,6 @@ h3 {
 .scene-artwork[data-entering]:not([data-loaded]) { opacity: 0; }
 .scene-artwork[data-entering][data-loaded] { animation: ds-fade-in var(--motion-scene) var(--ease-out); }
 .reduce-motion .scene-artwork[data-entering][data-loaded] { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .scene-artwork[data-entering][data-loaded] { animation: none; }
-}
 /* The title art's colour of the time of day (CanalScene `tint`, 2026-11-13; time-of-day.ts titleArtTint): one still layer over
    the picture and under its caption, so the caption pill and the title card's text beside it keep their contrast. */
 .canal-scene-tint { position: absolute; inset: 0; pointer-events: none; }
@@ -1061,9 +1058,6 @@ footer span {
 .choices > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
 .choices > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
 .reduce-motion .choices > * { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .choices > * { animation: none; }
-}
 .paused {
   padding-top: var(--ds-space-4);
 }
@@ -1087,9 +1081,6 @@ footer span {
   animation: ds-drop-in var(--motion-fast) var(--ease-out);
 }
 .reduce-motion .app-shell > main > .notice { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .app-shell > main > .notice { animation: none; }
-}
 @media (max-width: 600px) {
   .app-shell > main > .notice {
     display: flex;
@@ -1545,11 +1536,6 @@ dialog.modal[open]::backdrop {
 .reduce-motion dialog.modal[open],
 .reduce-motion dialog.modal[open]::backdrop,
 .reduce-motion dialog.modal[open] > * { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  dialog.modal[open],
-  dialog.modal[open]::backdrop,
-  dialog.modal[open] > * { animation: none; }
-}
 
 /* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
 img { -webkit-user-drag: none; }
