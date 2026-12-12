@@ -149,7 +149,7 @@ describe("meets", () => {
       expect(meets(at(minute), { time: "night" })).toBe(false);
     }
     const late = at(21 * 60);
-    const slept = sleepAtHotel(late, "walk", late.revision);
+    const slept = sleepAtHotel(late, "walk", late.revision, null);
     expect(slept.travel.minute).toBe(9 * 60);
     expect(meets(slept, { time: "night" })).toBe(false);
     expect(meets(slept, { time: "day" })).toBe(true);

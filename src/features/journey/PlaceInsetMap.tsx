@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type * as L from "leaflet";
 import { useLeaflet, type Leaflet } from "./leaflet";
 import type { TravelPlace } from "../../content/travel-schemas";
-import { escapeHtml, MARK_GLYPH, OSM_TILES } from "./PlaceMap";
+import { escapeHtml, MARK_GLYPH } from "./PlaceMap";
+import { stillMap } from "./still-map";
 import { motionReduced } from "../../components/reduced-motion";
 import { whenLaidOut } from "./when-laid-out";
 import "./place-map.css";
@@ -72,14 +73,8 @@ function LeafletInsetMap({ L, here, there, name, visited = [], onView }: InsetPr
     if (!frame) return;
     // zoomSnap 0: the view fits the two marks exactly. On whole zoom steps it could come out up to twice as far,
     // and two places far apart drew their marks over each other in the 136-px frame (2026-11-29, Delhi at 320 px).
-    const map = L.map(frame, { zoomSnap: 0, zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false, keyboard: false });
-    map.attributionControl.setPrefix(false);
     // Tiles and marks are pictures only: the credit's link stays the one thing a reader can reach.
-    map.getPane("mapPane")?.setAttribute("aria-hidden", "true");
-    let errors = 0;
-    L.tileLayer(OSM_TILES.url, { maxZoom: 19, attribution: OSM_TILES.attribution }).on("tileerror", () => {
-      if (++errors === 2) setTilesFailed(true);
-    }).addTo(map);
+    const { map, remove } = stillMap(L, frame, { map: { zoomSnap: 0 }, credit: { onTilesFailed: () => setTilesFailed(true) }, watchSize: true });
     marks.current = L.layerGroup().addTo(map);
     // Leaflet ends every view change with moveend, an animated one at its end. On the first view the marks are put
     // on the map only after it (the map's whenReady), so they are read a frame later, where they will stay.
@@ -89,14 +84,9 @@ function LeafletInsetMap({ L, here, there, name, visited = [], onView }: InsetPr
       frameId = requestAnimationFrame(() => onViewRef.current?.());
     });
     mapRef.current = map;
-    const resized = new ResizeObserver(() => map.invalidateSize());
-    resized.observe(frame);
     return () => {
       cancelAnimationFrame(frameId);
-      resized.disconnect();
-      map.remove();
-      // As PlaceMap: a zoom animation's timer that remove() leaves running would move the removed panes.
-      (map as unknown as { _animatingZoom?: boolean })._animatingZoom = false;
+      remove();
       mapRef.current = null;
       marks.current = null;
       viewed.current = false;

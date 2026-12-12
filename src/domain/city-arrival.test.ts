@@ -88,7 +88,7 @@ describe("city arrival conversations (a scene at the arrival's moment, under the
     const sceneId = landmarks.flatMap((landmark) => (landmark.cityId === "delhi" ? landmarkSceneId(landmark.id) ?? [] : []))[0]!;
     expect(beginTravelEvent(state, sceneId, "auto_rickshaw", state.revision)).toBe(state);
     expect(waitForTravel(state, 30, state.revision)).toBe(state);
-    expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
+    expect(sleepAtHotel(state, "walk", state.revision, null)).toBe(state);
     expect(departToNextCity(state, state.revision)).toBe(state);
   });
 
