@@ -77,33 +77,33 @@ export const gameStateSchema = z.object({
   revision: z.number().int().nonnegative(),
   playerName: nameSchema,
   heroineName: nameSchema,
-  // The reading of the player's name in hiragana (2026-11-17, an optional field of save v23), captured while it was typed
+  // The reading of the player's name in hiragana (an optional field of save v23), captured while it was typed
   // (src/features/journey/useNameReading.ts): the Jaipur mehndi draws a kanji name in Latin letters from it
   // (src/domain/name-romaji.ts). Left out: not known, or not needed (a kana or Latin name has its own Latin form).
   playerNameReading: nameReadingSchema.optional(),
-  // The difficulty (2026-11-19, an optional field of save v23; src/domain/difficulty.ts): chosen when the journey starts.
+  // The difficulty (an optional field of save v23; src/domain/difficulty.ts): chosen when the journey starts.
   // A save written before it has none and plays at the default (ふつう and ふつう).
   difficulty: difficultySchema.optional(),
-  // The language the journey is played in (2026-11-29, an optional field of save v24; src/i18n): "en" for a journey begun in
+  // The language the journey is played in (an optional field of save v24; src/i18n): "en" for a journey begun in
   // English. Absent: Japanese. The save opens only in its own language (src/persistence/index.ts loadGame): its scenes
   // in progress are that language's stories.
   language: z.literal("en").optional(),
   affection: z.number().int(),
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-  // 前回までのあらすじ's subject (2026-11-19; save v33, docs/17 stage 2b): the 話 (a titled scene the map starts, moments.ts
+  // 前回までのあらすじ's subject (save v33, docs/17 stage 2b): the 話 (a titled scene the map starts, moments.ts
   // storyScene) finished last (scene.ts finishPlaceScene sets it).
   // Absent: nothing finished yet to look back on.
   recapId: stableContentId.optional(),
   memories: uniqueStrings,
   // The album (save v22; src/domain/album.ts): the photos the lines' # photo: took, each image once, in the order taken.
   album: albumSchema,
-  // 旅の図鑑 (2026-11-13, an optional field of save v23; src/domain/glossary.ts): the terms the lines' # term: named, each
+  // 旅の図鑑 (an optional field of save v23; src/domain/glossary.ts): the terms the lines' # term: named, each
   // once, in the order met. A save written before it has none (nothing met yet); a new game starts it empty.
   glossary: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ言葉が旅の図鑑に2つあります。").optional(),
-  // 旅の記録's times (2026-11-19, an optional field; src/domain/lived-times.ts): when each 話 was first done and each
+  // 旅の記録's times (an optional field; src/domain/lived-times.ts): when each 話 was first done and each
   // date first finished (the city's day and minute), in that order. Absent in a save written before it.
   livedTimes: livedTimesSchema.optional(),
-  // When and where each person was first met (2026-11-26, an optional field; src/domain/met-times.ts): the city, its day, the
+  // When and where each person was first met (an optional field; src/domain/met-times.ts): the city, its day, the
   // minute and the place, in the order met. Absent in a save written before it (the people it had met stay without a time).
   metTimes: metTimesSchema.optional(),
   // Debug only (2026-11-27 user request 「デバッグモードで、出会った人を設定したい」; src/dev/debug-edits.ts setDebugMet): the
@@ -111,21 +111,21 @@ export const gameStateSchema = z.object({
   // (metPeople) and the condition `met` read them besides the play's own records. Play never writes it; Debug plays in its own
   // memory storage, so it never reaches a normal save.
   debugMetIds: z.array(z.string()).refine((items) => new Set(items).size === items.length, "同じ人が2回あります。").optional(),
-  // The SNS (2026-11-26, an optional field; src/domain/sns.ts): the posts and comments that arrived, each with its night, and
+  // The SNS (an optional field; src/domain/sns.ts): the posts and comments that arrived, each with its night, and
   // the posts the player likes. Absent in a save written before it: nothing has arrived, nothing is liked.
   sns: snsStateSchema.optional(),
   confessionStatus: z.enum(["none", "deferred", "rejected", "accepted"]),
   endingReached: z.boolean(),
   discoveredClueIds: uniqueStrings,
   completedCityIds: uniqueStrings,
-  // A round trip's record (行き来できる都市, 2026-11-29, an optional field; src/domain/round-trip.ts): the cities a round trip
+  // A round trip's record (行き来できる都市, an optional field; src/domain/round-trip.ts): the cities a round trip
   // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).
   leftCityIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ都市が2つあります。").optional(),
   trust: z.number().int(),
   spark: z.number().int(),
   lastRejectedDateCount: z.number().int().nonnegative().nullable(),
   travelBudget: z.number().int().nonnegative().safe(),
-  // The heroine's outfits (2026-11-20, optional fields of save v23; src/domain/outfits.ts): those bought at a shop of the
+  // The heroine's outfits (optional fields of save v23; src/domain/outfits.ts): those bought at a shop of the
   // journey (shop/catalog.json outfit IDs, in the order bought), kept for the rest of the journey, and the one she wears
   // (one of them; absent: 普段の服, the outfit the scene, the city or the region gives her). A save written before has neither.
   outfits: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ服が2つあります。").optional(),

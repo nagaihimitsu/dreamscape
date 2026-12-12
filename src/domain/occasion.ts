@@ -425,7 +425,7 @@ export function validateOccasionState(state: GameState): void {
   // A tour step's occasion (tour stages 2b, 3): a leg's own, or the scene its event step opened; no other occasion names a tour.
   const tour = occasion.kind === "tour" ? runningTourStep(state) : occasion.kind === "scene" && occasion.eventId !== null ? runningTourStep(state, occasion.eventId) : undefined;
   if (occasion.tour?.id !== tour?.id || occasion.tour?.step !== tour?.step || (occasion.kind === "tour" && !tour)) fail();
-  // A shop's occasion (2026-11-26): the current city's shop, free time's (no tour, no map event), no main part.
+  // A shop's occasion: the current city's shop, free time's (no tour, no map event), no main part.
   if ((occasion.kind === "shop") !== !!occasion.shop || (occasion.kind === "scene") !== !!occasion.sceneId || (occasion.kind === "place") !== !!occasion.place) fail();
   if (occasion.kind === "scene") {
     // A scene without # at: (docs/17 stage 2b): of this city; opened by its map event (the trip's window is its) or by a then: (no trip).
@@ -538,7 +538,7 @@ export function openTourLeg(state: GameState, tourId: string, legId: string, nex
   return advanceOccasion({ ...state, occasion: { ...momentOccasion("tour", cityId, ["leg_move"]), tour: { id: tourId, step: legId } } }, nextRoll);
 }
 
-/** The shop's scenes that can run now, in order (2026-11-26: free time's 「店に入る」 shows while one does). */
+/** The shop's scenes that can run now, in order (free time's 「店に入る」 shows while one does). */
 export function shopScenesNow(state: GameState): string[] {
   const shop = getCityShop(state.currentCityId);
   if (!shop || sceneRunning(state) || state.occasion || state.tour?.status === "running" || state.travel.activeEvent) return [];
@@ -547,7 +547,7 @@ export function shopScenesNow(state: GameState): string[] {
 }
 
 /**
- * Go into the city's shop from free time (2026-11-26): its `# at: shop <shop>` scenes run in priority order (no main part, no game
+ * Go into the city's shop from free time: its `# at: shop <shop>` scenes run in priority order (no main part, no game
  * time passes), and free time comes back after the last. Unchanged when none can run now.
  */
 export function enterShop(state: GameState, expectedRevision: number, nextRoll: () => number = secureRomanceRoll): GameState {

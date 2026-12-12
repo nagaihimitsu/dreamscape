@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 // Layout of the content layers and the rules that merge them.
 //
 // Layers: the core layer is `content/`; the `content/` folder of every journey
-// folder `journeys/<journeyId>/` (2026-12-04: one folder holds all of a journey's
+// folder `journeys/<journeyId>/` (one folder holds all of a journey's
 // files) is a journey layer, registered by its `manifest.json`, with its scenarios
 // and data files by city (`cities/<city>/`) and for the whole journey (its root;
 // docs/16_SCENARIO_FORMAT.md). The core layer keeps its catalogs at their kinds' paths.
@@ -155,7 +155,7 @@ export type ContentFileType =
    * `places/<journeyId>_journey`, given by content-sources.ts).
    */
   | { type: "story"; id: string; cityId?: string }
-  /** `cities/<city>/posts.ink`: the SNS's posts of a city (2026-11-26, scripts/sns-posts.ts). */
+  /** `cities/<city>/posts.ink`: the SNS's posts of a city (scripts/sns-posts.ts). */
   | { type: "posts"; cityId: string }
   /**
    * `<name>.en.ink`, `<name>.en.json`: the English of the source file beside it (`<name>.ink`, `<name>.json`; the English

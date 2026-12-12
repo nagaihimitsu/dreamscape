@@ -27,7 +27,7 @@ export const SNS_LINE_TAGS = ["speaker", "translation"] as const;
 /** The effect tags of the scenes: a comment changes nothing in the game (authoring/SNS_PLAN.md 「作らないもの」). */
 const EFFECT_TAGS = ["give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "then", "requires", "on_done"];
 
-/** How many comments on one post, and how many later ones, make the build warn (2026-11-26: reading should not tire). */
+/** How many comments on one post, and how many later ones, make the build warn (reading should not tire). */
 export const SNS_COMMENT_WARNING = 4;
 export const SNS_LATER_WARNING = 2;
 
@@ -262,7 +262,7 @@ export function checkPost(read: ReadPost, context: PostsContext): SnsPost {
 }
 
 /**
- * A past post (`# past: <いつ>`, 2026-11-27): a person's post from before the two met, read on their page once met and always
+ * A past post (`# past: <いつ>`): a person's post from before the two met, read on their page once met and always
  * the same. Throws for the heroine's, a condition (its own, a comment's or a `# likes:` one), a later or one-of comment, the
  * heroine's word in a comment (she had not met them), or a `# past:` that is no Japanese.
  */
@@ -282,8 +282,8 @@ function checkPast(read: ReadPost, author: string, past: Tag, parts: Pick<SnsPos
 }
 
 /**
- * Whether a condition may hold at night, when the SNS checks what arrives (src/domain/sns.ts deliverSns; 2026-11-27, the
- * missed note of authoring/SNS_PLAN.md): three-valued, with `time` known (night) and every other leaf unknown. False only
+ * Whether a condition may hold at night, when the SNS checks what arrives (src/domain/sns.ts deliverSns; a note of
+ * authoring/SNS_PLAN.md): three-valued, with `time` known (night) and every other leaf unknown. False only
  * when it can never hold then (`time day`, `not time night`, within all/any/not/atLeast).
  */
 export function mayHoldAtNight(condition: Condition | undefined): boolean {
@@ -354,7 +354,7 @@ const PHOTO_LINE = /#\s*photo\s*:\s*([^#]*)/u;
 const PHOTO_WITH = /#\s*photo_with\s*:\s*([^#]*)/u;
 
 /**
- * The people a story's photos show (`# photo_with: <人物ID> …` on the source line of its `# photo:`; 2026-11-26), read
+ * The people a story's photos show (`# photo_with: <人物ID> …` on the source line of its `# photo:`), read
  * statically as the album tags are (album-images.ts): album image → people, in the order written. Throws for a
  * `# photo_with:` on a line without `# photo:`, an empty one, or a person progression/story.json does not declare.
  */

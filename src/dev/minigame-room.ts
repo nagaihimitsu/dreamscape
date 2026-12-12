@@ -30,7 +30,7 @@ const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
 
 /**
  * How Debug opens a use's scene: its city and the Debug target of its scene (a date: a scene of the map's dates, cityDateSceneIds; a landmark's quiz scene (its guide and observation are in it; docs/17 stage 3b); the encounter), with 場面の確認's defaults; or why it cannot (a message). A scene
- * of the hotel's moment opens in 場面の確認 (scene=hotel, 2026-11-16) the first time only, while a use may be on a branch of a
+ * of the hotel's moment opens in 場面の確認 (scene=hotel) the first time only, while a use may be on a branch of a
  * later night (its own `seen`), so it is not linked.
  */
 export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
@@ -146,8 +146,7 @@ export function hotelInsertBranches(sceneId: string): string[][] {
  * A date whose story reads whether an item is held (`cond("item <id> held")`), opened again without each such item
  * Debug's state holds (the settings' `without`): Debug's cleared city holds every item met on the way, so the branch for a
  * player who never got it is walked and linked too. A state the save check refuses is left out (dateBranches): an item a
- * done scene gives is held (Delhi's rain attar: Akbar's Tomb read it for its sunglasses, which no state reached, so they
- * were taken out of the story, 2026-12-12).
+ * done scene gives is held (e.g. Delhi's rain attar).
  */
 function dateWithoutHeldItems(settings: DebugSettings): DebugSettings[] {
   if (settings.scene !== "date") return [];
@@ -185,7 +184,7 @@ function dateBranches(settings: DebugSettings): { settings: DebugSettings; state
 
 /**
  * The money to spend a scene's own `# when:` guarantees when it opens (its `money` at least, alone or inside `all`; docs/13
- * 4.2: a payment the head's condition guarantees is always choosable, Egypt's boat at the stall, 2026-12-07); 0 when it
+ * 4.2: a payment the head's condition guarantees is always choosable, Egypt's boat at the stall); 0 when it
  * guarantees none.
  */
 export function sceneGuaranteedMoney(sceneId: string): number {
