@@ -410,7 +410,7 @@ function shapeOf(value: unknown): string {
   return JSON.stringify(strip(value));
 }
 
-/** The key of a text in the game's table of English (src/i18n/content-text.ts reads it the same way). */
+/** The key of a text in the game's table of English (src/i18n/english-text.ts englishTextKey reads it the same way). */
 export const textKey = (japanese: string) => fnvHash(japanese);
 
 /** How much of a file is in English: its texts, and those with English. */

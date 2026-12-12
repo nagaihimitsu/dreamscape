@@ -396,7 +396,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
   - その場所の事実と出典（データファイルの `scenes/catalog.json` の、場面のIDの項目の `sources`）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
 - 実在の旅行編の例：ミラノ編の `cities/milano/milano_roastery.ink` の `milano_cafe_01`、インド編の `cities/delhi/gt_delhi_lodhi_garden.ink`。
 
-公開済みInkを編集・差し替えると途中セーブの指紋が変わり、過去のセーブや途中の会話が再開できなくなる場合があります。開発中は誤字修正や改稿のたびに旧セーブ再開用の旧稿を保存する必要はありません。現在のゲームが使っている脚本・データは誤って削除しないでください。安全に読めないデータは勝手に消さず、利用者が案内に従って消去し、最初から始められます。古い外部演出の行や脚本がなくなった場合は警告されます。`npm run content:check` は差分だけでなく全コンテンツの参照と分岐を検証し、ゲーム用データを生成します。
+公開済みInkを編集・差し替えると途中セーブの指紋が変わり、過去のセーブや途中の会話が再開できなくなる場合があります。開発中は誤字修正や改稿のたびに旧セーブ再開用の旧稿を保存する必要はありません。現在のゲームが使っている脚本・データは誤って削除しないでください。安全に読めないデータは勝手に消さず、利用者が案内に従って消去し、最初から始められます。古い外部演出の行や脚本がなくなった場合は警告されます。`npm run content:build` は差分だけでなく全コンテンツの参照と分岐を検証し、ゲーム用データを生成します。
 
 ## 見本の編（雛形）
 
@@ -801,7 +801,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/`（どの都市とも決めない写真は旅行編の `photos/tourism/`）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
 3. デートの場面（上の「[デートを追加する](#デートを追加する)」）を、デートの地点の場所のファイルに書き、地図に出る条件を頭の `# when:`、背景を頭の `# background:` に書きます。観光地の場面の後に開くデートでは、`# when:` にその場面だけを書けます（例：`# when: done milano_galleria_01`）。交際の後には出さないデートには `# when: not couple` を書きます（書かなければ、交際の後も遊べます）。
 4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択（ふつう2回。選択肢はふつう3つ。数は自由）の選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `::: memory <思い出ID>` の欄（`title`・`description`。`# memory:` を書いた knot のすぐ上）で登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
-5. `npm run content:check` でIDの重複、都市・場面・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。
+5. `npm run content:build` でIDの重複、都市・場面・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。
 
 ### 関係の空気を会話へ反映する
 
@@ -1074,7 +1074,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 会話の選択（選択肢の数は自由。ふつうは3つ）は日本語で書き、費用や品物の受け渡しは、選択肢の札（安定した `# option:` のIDと `# money:`・`# give:` など）と頭の `# on_done:` に書きます（上の「[時点に会話の場面を足す](#時点に会話の場面を足す)」）。選択後の会話はどの枝も完走させます。返答に正誤を付けません（クイズとくじのある交流のカタログの形は、2026-12-07になくしました）。事実・伝承・創作を混同せず、出典の該当箇所を確認してください。
 
-場面のInkから以前の品物を参照する場合は `EXTERNAL has_item_status(id, status)` を宣言し、例えば `has_item_status("blue_pick", "gifted")` のように登録済みIDと `held`・`gifted`・`used` の固定文字列を使います。状態の変更はゲーム側だけが行います。この参照はどの場面のInkでも使えます。`npm run content:check` は重複ID、参照、選択肢と分岐、出典の形式、アイテム参照を検証します。既存の場面のInkを改稿した場合、過去の途中セーブを再開できなくなることがあります。
+場面のInkから以前の品物を参照する場合は `EXTERNAL has_item_status(id, status)` を宣言し、例えば `has_item_status("blue_pick", "gifted")` のように登録済みIDと `held`・`gifted`・`used` の固定文字列を使います。状態の変更はゲーム側だけが行います。この参照はどの場面のInkでも使えます。`npm run content:build` は重複ID、参照、選択肢と分岐、出典の形式、アイテム参照を検証します。既存の場面のInkを改稿した場合、過去の途中セーブを再開できなくなることがあります。
 
 都市（都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `city`）の `id`、`countryCode`、`nameJa`、`themeJa`、`landmarkIdsPlanned`、`productionStatus` は都市と場所の識別、表示、予定と状態。順路は、地図から行く場面（`# at:` のない場面と同じIDの地図の出来事。観光地の場面・推理クイズの場面・都市フィナーレの場面・デート）の頭の札で書きます（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3c-1で `::: episode` の欄はなくしました。書くと `content:build` が止めます）。地図から行く場面に題 `# title:` を書くと「話」になり、初めて始めたときに場所の写真の上に大きく出る題名の札と、初めて終えたときの「完」の判、セーブから再開したときの「前回までのあらすじ」（最後に終えた話。デートも話）に、その題が出ます（`{player_name}`・`{heroine_name}` は名前に変わります。あらすじは題だけで、文はありません：2026-12-09のユーザー判断「題だけにする」。旅の終わりのエンドロールには、2026-11-20から題も出会った人も出さず、都市ごとの写真だけを並べます）。都市フィナーレも、ほかの話と同じ題名の札と「完」の判が付きます（2026-12-09のユーザー判断「区別をなくす」）。フィナーレの場面の頭の `# then: <エピローグの場面>` で、終えたときにエピローグの場面が続けて開き、都市クリアは、エピローグの場面の `# on_done: clear` で、エピローグを終えたときです（都市クリアの音もそのとき鳴ります）。
 
@@ -1179,17 +1179,17 @@ character: smp_mihon_lili
 ### 基本の衣装・表情の画像を足す
 
 1. 背景を透過した全身の絵を、可逆のPNGで用意します。白背景の参照画像は正式な立ち絵とは別に管理し、拡張子だけを変えて登録しないでください。ヒロインの `standing_01` は **2048×3072px** を共通のキャンバスにしています（2026-11-29。動く立ち絵の骨組みは 1024×1536px のままで、その2倍。1024×1536px で描いてもらった絵は、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) の `--originals` でアニメ絵向けのAI超解像にかけて2倍にします。普通の拡大は細かさが増えないので使いません。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。同じ衣装・ポーズの差分は、人物の位置とキャンバスをそろえ、画像ごとに切り抜きません。この元の絵は配信しない制作資料に、配信のパスの `assets/` より下と同じ場所で置きます（例 `authoring/characters/heroine/default_01/standing_01/neutral.png`。今の12表情の元の絵もここにあります）。
-2. 配信するパス `public/assets/characters/heroine/default_01/standing_01/neutral.webp` を、`characters.json` の `heroine` → `costumes` → `default_01` → `poses` → `standing_01` の `expressions` に `"neutral": "assets/characters/heroine/default_01/standing_01/neutral.webp"` と登録します。パスは `public/` からの相対パスで、配信するのは WebP です。Dreamscape のために作った絵なので、同じパスを [`content/presentation/own-artwork.json`](../content/presentation/own-artwork.json) の立ち絵の `paths` にも1行足します（足さないと `npm run content:check` が「出典のない画像」で止まります。自作の絵は出典の一覧に載せません。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
+2. 配信するパス `public/assets/characters/heroine/default_01/standing_01/neutral.webp` を、`characters.json` の `heroine` → `costumes` → `default_01` → `poses` → `standing_01` の `expressions` に `"neutral": "assets/characters/heroine/default_01/standing_01/neutral.webp"` と登録します。パスは `public/` からの相対パスで、配信するのは WebP です。Dreamscape のために作った絵なので、同じパスを [`content/presentation/own-artwork.json`](../content/presentation/own-artwork.json) の立ち絵の `paths` にも1行足します（足さないと `npm run content:build` が「出典のない画像」で止まります。自作の絵は出典の一覧に載せません。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
 3. `npm run images:optimize -- --write` を実行すると、元の絵から配信用の軽い版（非可逆の WebP 品質85。透明度は元の絵のまま）を `public/assets/…` に作ります。2026-11-13のユーザー判断「軽い版を配る」：可逆の WebP より約8割小さく、遅い回線でも最初の場面の立ち絵が早く出て、スマートフォンの大きさでは違いが見えません。元の絵を描き直したときも同じコマンドで作り直します（変わった絵だけ書き換えます）。可逆の WebP を直接置いたときは、コマンドがそれを元の絵として制作資料にPNGで残してから軽い版にします。可逆の WebP や PNG のまま配信していると、`content:build` が注意で知らせます。
 4. 表情IDは `neutral`、`smile`、`happy`、`shy`、`shy_deep`、`surprised`、`surprised_big`、`worried`、`serious`、`teasing`、`teasing_big`、`exasperated` です。差分が届いたら `expressions` に1枚ずつ足し、届いていないファイルは登録しません。**動く立ち絵のある衣装・ポーズ（`avatar`）に表情を足すときは、動く立ち絵の顔 `face_<表情ID>.png` も必ず足します**（足さないと、動く立ち絵ではその表情が出ず、元の顔のまま話します。手順は [動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md#2-表情を足すとき)）。`neutral` だけでもその衣装が使われ、登録のない表情は同じ衣装・ポーズの `neutral` が出ます。表情の指定には Ink の `# emotion:` を使います。
-5. `npm run content:check` を実行します。登録したファイルがあること、実際の形式・寸法・透過の画素、表情や衣装の参照を確かめます。背景がきれいに切り抜けているか、透過の縁の質までは確かめないので、下のプレビューで目で確かめてください。衣装が届いていないときは基本の素材を使い、画像を読み込めなくても会話は続きます。
+5. `npm run content:build` を実行します。登録したファイルがあること、実際の形式・寸法・透過の画素、表情や衣装の参照を確かめます。背景がきれいに切り抜けているか、透過の縁の質までは確かめないので、下のプレビューで目で確かめてください。衣装が届いていないときは基本の素材を使い、画像を読み込めなくても会話は続きます。
 
 ### 動く立ち絵
 
 衣装・ポーズに動く立ち絵（mesh-avatar のフォルダ）があると、その衣装のときは立ち絵が呼吸・まばたきし、髪や身体がわずかに揺れ、`# emotion:` の表情に変わり、声のある台詞を話す間は声に合わせて口が動きます（2026-11-19のユーザー判断。今は基本の衣装 `default_01` の `standing_01` だけ）。`characters.json` の同じポーズに、衣装ごとのフォルダ `"avatar": "assets/characters/heroine/default_01/standing_01/avatar/"` と、全衣装で共通の顔のフォルダ `"avatarFace": "assets/characters/heroine/face/standing_01/"` を、`public/` からのパス（最後に `/`）で書きます。表情ごとの顔は、共通の顔のフォルダの `face_<表情ID>.png` です（`neutral` は元の顔）。頭（顔・髪・帽子）を同じに描いた衣装は、この顔を共通に使えるので、衣装の絵1枚から動く立ち絵と12表情の静止画を作れます（2026-11-20のユーザー判断。[動く立ち絵の作り方の「衣装を足すとき」](LIVE_PORTRAIT_GUIDE.md#3-衣装を足すとき顔は共通)）。**表情を足すときは `face_<表情ID>.png` も必ず足します**。顔のない表情は、動く立ち絵では元の顔のまま話し、表情の静止画には切り替わりません。
 
 - 上の `expressions` の絵は、そのまま必要です。動く立ち絵が使えないとき（「演出を短縮する」・端末の「視差効果を減らす」、WebGL が使えない、読み込めない）と、読み込みが終わるまでは、今までどおり表情の絵が出ます。
-- 衣装のフォルダ（`avatar.json`・`rig.json`・`built/` の絵）と共通の顔のフォルダのファイルがそろっているか、顔の名前が表情IDかを `content:check` が確かめます。フォルダの絵も1枚ずつ `own-artwork.json` に書きます。描く絵は静止画と同じく軽い WebP で配信し、劣化のない元の絵（PNG）は `authoring/` の同じ場所に置きます（2026-11-29。`npm run images:optimize` が WebP を作る。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
+- 衣装のフォルダ（`avatar.json`・`rig.json`・`built/` の絵）と共通の顔のフォルダのファイルがそろっているか、顔の名前が表情IDかを `content:build` が確かめます。フォルダの絵も1枚ずつ `own-artwork.json` に書きます。描く絵は静止画と同じく軽い WebP で配信し、劣化のない元の絵（PNG）は `authoring/` の同じ場所に置きます（2026-11-29。`npm run images:optimize` が WebP を作る。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
 - 衣装を足すときは [着替えの作り方](COSTUME_GUIDE.md)（衣装の絵1枚から、1つのコマンドで静止画と動く立ち絵まで作る）。仕組みは [動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md)、試したこと・やめたことは [動く立ち絵の試作](LIVE_PORTRAIT_TRIAL.md) にあります。動かす部品は mesh-avatar 0.8.0 を Dreamscape 用に少し直したもので、`vendor/` に置いています。
 
 ### 配置・衣装・表情の指定
@@ -1198,7 +1198,7 @@ character: smp_mihon_lili
 - ヒロインの衣装を足して着替えさせる手順は [着替えの作り方](COSTUME_GUIDE.md) にまとめています。
 - ヒロインでない人物の服を場面で替えるときは（2026-12-02）、その人の `variants` に衣装の名前を付けた絵（`{ "costume": "jaipur_wedding", "imagePath": "assets/characters/gt_kamla/jaipur.webp" }`）を足し、`sceneCostumes` に場面のIDとその衣装（`{ "gt_jaipur_finale_battle": "jaipur_wedding", "gt_jaipur_epilogue": "jaipur_wedding" }`）を書きます。書いた場面でだけその絵になり、ほかの場面は今までの絵のままです。キーはヒロインの `wardrobe.scenes` と同じで、場面のID（どの場面でも）です（2026-12-03 からどの画面でも効きます。向かいに立つ絵、ミニゲームの場の絵、ミニゲーム集の舞台も同じ服）。場面の途中で着替えさせる札はないので、着替える前の姿を見せたくない場面では、着替えた後に初めて出すように書きます（ジャイプールのフィナーレのカムラは、最初の `# leave: enemy` で下がっていて、「桃色のサリーが跳ねた」の次の台詞で初めて出ます）。衣装の名前は `variants` のどれかと同じでないと `content:build` が止めます。
 - `heroine` の `defaultCostume` と `defaultPose` が、地域に属さない基本の衣装とポーズです。`wardrobe` の `cities`・`countries`・`regions` で、都市・国・地域ごとの標準の衣装を指定できます。今の `milano` → `IT` → `south_europe` → `south_europe_01` の設定は残していますが、南欧の衣装は届いていないので、今は基本の衣装を出します。優先の順は、`scenes`、都市、国、地域の標準の衣装、基本の衣装、仮の素材です。`scenes` のキーには場面のIDを使い、たとえば `"milano_cafe_01": { "costume": "south_europe_01", "pose": "standing_01" }` と書きます。届いていない衣装から、表情だけが別の衣装に切り替わることはありません。
-- すでにある台詞に表情を付けるときは、各旅行編の `presentation/dialogue-expressions.json`（今はどの旅行編も使っていません）に `storyId`・`speaker`・`text`・`emotion` を書けます。名前などの変数を含まない Ink の原文の1行を、完全に一致させて登録します。台詞に `emotion` の札があればそちらを使い、同じ行に重ねて指定しません。`npm run content:check` は、登録した検証の文脈の分岐で、話者と台詞があるか、表情IDと札がぶつからないかを確かめます。脚本を変えたときは、検証していない分岐も含めて、表情と札の対応を編集者が確かめてください。表情の指定は見た目だけで、保存した会話の位置や関係の値は変えません。Ink そのものを書き直すと、途中のセーブの指紋が変わる点に気をつけてください。
+- すでにある台詞に表情を付けるときは、各旅行編の `presentation/dialogue-expressions.json`（今はどの旅行編も使っていません）に `storyId`・`speaker`・`text`・`emotion` を書けます。名前などの変数を含まない Ink の原文の1行を、完全に一致させて登録します。台詞に `emotion` の札があればそちらを使い、同じ行に重ねて指定しません。`npm run content:build` は、登録した検証の文脈の分岐で、話者と台詞があるか、表情IDと札がぶつからないかを確かめます。脚本を変えたときは、検証していない分岐も含めて、表情と札の対応を編集者が確かめてください。表情の指定は見た目だけで、保存した会話の位置や関係の値は変えません。Ink そのものを書き直すと、途中のセーブの指紋が変わる点に気をつけてください。
 
 ### お店と服
 
@@ -1208,7 +1208,7 @@ character: smp_mihon_lili
 2. 服の欄 `::: outfit <服ID>`（衣装 `costume`・名前 `name`・説明 `description`・値段 `price`・買ったときの彼女の一言 `bought_line`）を、それを売る店の欄の隣に書きます（上の「登録の欄」）。値段は旅行編の通貨の整数です。
    - 伝統衣装や地域の衣装なら、任意の `terms` に旅の図鑑の言葉の ID を空白で区切って並べます（2026-11-21。2026-11-25 から複数）。服そのものの言葉と、服の説明 `description` に出てくる言葉（例：木版プリントのクルタ → クルタと木版プリント、翡翠色のアナルカリ → アナルカリ・チュリダール・ドゥパッター）を書きます（ユーザーの言葉：「クルタを買ったときに、クルタと木版プリントの両方が登録されればいい」）。買ったときに、まだ図鑑にない言葉だけが書いた順に入り、言葉の小窓が続けて出ます（もう図鑑にあれば何もしません）。言葉は上の「旅の図鑑の言葉」の手順で、同じ旅行編の言葉の欄（`::: term`）に分類 `clothing`（衣装）で足し、写真はゲームの絵ではなく、出典つきの実写の写真にします。例はインド編の青いサリー（`gt_term_saree`）・紺のサルワール・カミーズ（`gt_term_salwar_kameez`）・翡翠色のアナルカリ（`gt_term_anarkali`）。物語の行の札で入る言葉を服にもつないでよい（クルタ・ドゥパッター。先に物語で出会っていれば、買っても何もしない）。
 3. お店の欄 `::: shop <店ID>`（札の名前 `name`・紹介 `description`・彼女の一言 `heroine_line`（任意）・売る服 `outfits`・札の写真 `photo_asset`（任意））を、店の台本の最初の knot のすぐ上に書きます（場面のない店は都市の台本 `cities/<都市>/<都市>.ink` に。都市は置いたフォルダから決まります）。1都市に1軒までで、お店の札は街歩きの写真札の列の右端に出ます。同じ服を何都市で売ってもかまいません（買えるのは1回）。
-4. `npm run content:check` で確かめます（知らない衣装・絵のない衣装・都市、1都市に2軒、旅の図鑑にない言葉の ID などで止まります）。
+4. `npm run content:build` で確かめます（知らない衣装・絵のない衣装・都市、1都市に2軒、旅の図鑑にない言葉の ID などで止まります）。
 
 **店主と話して買うお店（任意、2026-11-26）**：お店の場面を書くと、そのお店は「話して買う店」になります。
 
@@ -1244,7 +1244,7 @@ npm run content:inspect -- authoring/templates/sample_trip/cities/mihon/mihon.da
 npm run content:inspect -- authoring/templates/sample_trip/cities/mihon/smp_mihon_hotel.ink
 ```
 
-単体検証はJSONの構文・指定形式とInkのコンパイルを調べます。参照先、Inkタグ、分岐の全文脈は単体では検証しません。正式データの変更後に `npm run content:check` を実行すると、全コンテンツの構造・参照を検証し、ゲーム用のデータを生成します。生成ファイルを書き換えずに全体を確認したい場合は、代わりに `npm run content:inspect -- --all` を利用できます。`npm run test:saves` はコンテンツ生成後に保存関連の単体テスト（`src/persistence/`）を実行します。過去のセーブの更新後の再開を保証するものではありません。
+単体検証はJSONの構文・指定形式とInkのコンパイルを調べます。参照先、Inkタグ、分岐の全文脈は単体では検証しません。正式データの変更後に `npm run content:build` を実行すると、全コンテンツの構造・参照を検証し、ゲーム用のデータを生成します。生成ファイルを書き換えずに全体を確認したい場合は、代わりに `npm run content:inspect -- --all` を利用できます。`npm run test:saves` はコンテンツ生成後に保存関連の単体テスト（`src/persistence/`）を実行します。過去のセーブの更新後の再開を保証するものではありません。
 
 普段は変更内容と影響範囲に応じて、必要な型検査・対象テスト・実画面確認を選びます。全単体テストと全E2Eを毎回実行する必要はありません。公開前や大きな変更時の全体確認は [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md) を参照してください。失敗したらエラーで示されたファイル、ID、フィールドを直して再実行します。Inkやクイズの途中再開は内容の指紋を使うため、改稿で読めなくなったデータを勝手に削除しないでください。
 
