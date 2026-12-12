@@ -37,12 +37,6 @@
   50% { translate: -0.8px 0.4px; }
   75% { translate: 0.5px 0.8px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dialogue-em,
-  .dialogue-em-shake-char {
-    animation: none !important;
-  }
-}
 .reduce-motion .dialogue-em,
 .reduce-motion .dialogue-em-shake-char {
   animation: none !important;
