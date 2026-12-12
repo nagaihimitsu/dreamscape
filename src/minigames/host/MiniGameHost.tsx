@@ -1,5 +1,5 @@
 import { isPressKey } from "../../components/press-keys";
-import { systemMotionReduced } from "../../components/reduced-motion";
+import { useMotionReduced } from "../../components/reduced-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from "react";
 import { createPortal } from "react-dom";
 import { playSe, playSound, preloadSound } from "../../audio/sound-effects";
@@ -55,7 +55,6 @@ type Ended = {
 };
 type Reaction = { key: number; kind: MiniGameReaction; lineJa?: string };
 
-const prefersLessMotion = systemMotionReduced;
 
 /** The games played in this session (the page's life, never saved): their instruction card is one line from then on. */
 const playedThisSession = new Set<string>();
@@ -103,7 +102,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   const timers = useRef<number[]>([]);
   const latest = useRef(environment);
   latest.current = environment;
-  const still = environment.reduceMotion || prefersLessMotion();
+  const still = useMotionReduced(environment.reduceMotion);
   const names = environment.names;
   // The outcomes whose choices can be taken now; one that cannot takes its declared fallback (docs/13 4.2), おまかせ's too.
   const allOutcomes = useMemo(() => definition?.outcomes.map((outcome) => outcome.id) ?? [], [definition]);

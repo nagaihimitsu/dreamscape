@@ -24,6 +24,7 @@ import { offlineTitleHint, offlineTitleStatus } from "./offline-summary";
 import type { KeyedStorage } from "../persistence/old-data";
 import { CanalScene } from "../components/CanalScene";
 import { secureRomanceRoll } from "../random/romance-source";
+import { useGameMotionSetting } from "../components/reduced-motion";
 import { usePresentationSettings } from "../components/usePresentationSettings";
 import { useVoiceRate } from "../components/useVoice";
 import { usePreloadAhead } from "../media/preload-ahead";
@@ -151,6 +152,8 @@ export function GameApp({
   // Only Debug (src/dev/DebugMode.tsx) passes `debug`, on the dev server and, with Debug mode on, in production.
   const isDebug = debug;
   const displaySettings = usePresentationSettings(storage);
+  // 「演出を短縮する」 reduces motion on the whole page (the root's .reduce-motion), as the system's setting does (2026-12-13).
+  useGameMotionSetting(displaySettings.value.reduceMotion);
   // The lines this device has read in this journey (read-skip.ts): 高速送り stops at one not read before. In this storage,
   // so a Debug session keeps its own record in its isolated memory and never reads or writes the normal one.
   const readLines = useReadLines(storage, displaySettings.value.skipUnread);
@@ -543,7 +546,7 @@ export function GameApp({
     <PhotoShowContext.Provider value={photos.photoShowCue}>
     <LineCardsContext.Provider value={lineCards.cue}>
     <div
-      className={`app-shell${displaySettings.value.reduceMotion ? " reduce-motion" : ""}${conversationActive ? " conversation-active" : ""}${mobilePlayActive ? " mobile-play-active" : ""}${mobileObservationActive ? " mobile-observation-active" : ""}${freeTimeShown ? " free-time-active" : ""}${nightScreen || nightLeaving ? " night-active" : ""}`}
+      className={`app-shell${conversationActive ? " conversation-active" : ""}${mobilePlayActive ? " mobile-play-active" : ""}${mobileObservationActive ? " mobile-observation-active" : ""}${freeTimeShown ? " free-time-active" : ""}${nightScreen || nightLeaving ? " night-active" : ""}`}
     >
       <header className="masthead">
         <a href="#main" className="brand">

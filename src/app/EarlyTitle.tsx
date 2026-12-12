@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useGameMotionSetting } from "../components/reduced-motion";
 import { usePresentationSettings } from "../components/usePresentationSettings";
 import { getJourney } from "../content/journeys";
 import { DEFAULT_DIFFICULTY, type Difficulty } from "../domain/difficulty-levels";
@@ -53,6 +54,8 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
   const [request, setRequest] = useState<TitleDraft["request"]>();
   const reading = useNameReading();
   const settings = usePresentationSettings(storage);
+  // 「演出を短縮する」 reduces motion on the whole page (the root's .reduce-motion), as the system's setting does.
+  useGameMotionSetting(settings.value.reduceMotion);
   const [tint] = useState(() => titleArtTint(new Date().getHours()));
   const main = useRef<HTMLElement>(null);
   // A name being composed (its IME) waits for its end, and a press under way (a finger down) for its release: the game's
@@ -93,7 +96,7 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
     setRequest("begin");
   }
   const journey = getJourney(journeyId);
-  return <div className={`app-shell${settings.value.reduceMotion ? " reduce-motion" : ""}`}>
+  return <div className="app-shell">
     <header className="masthead">
       <a href="#main" className="brand">
         Dreamscape<span>{t("旅の余白")}</span>

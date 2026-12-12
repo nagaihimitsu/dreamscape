@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { MOTION } from "./motion";
-import { systemMotionReduced } from "./reduced-motion";
+import { motionReduced } from "./reduced-motion";
 
 /**
  * The words of a choice just taken, leaving the scene (conversation-choices.css .vn-choice-exit; a date's since
@@ -11,7 +11,7 @@ import { systemMotionReduced } from "./reduced-motion";
 export function useLeavingChoice(reduceMotion: boolean) {
   const [leaving, setLeaving] = useState<{ text: string; key: number } | null>(null);
   const leave = useCallback((text: string) => {
-    if (reduceMotion || document.hidden || systemMotionReduced()) return;
+    if (motionReduced(reduceMotion) || document.hidden) return;
     setLeaving((last) => ({ text, key: (last?.key ?? 0) + 1 }));
   }, [reduceMotion]);
   const gone = useCallback(() => setLeaving(null), []);

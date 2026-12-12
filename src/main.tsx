@@ -4,6 +4,7 @@ import App from "./app/App";
 import { browserStorage } from "./app/app-storage";
 import { readDebugMode } from "./app/debug-mode";
 import { registerServiceWorker } from "./app/service-worker";
+import { watchReducedMotion } from "./components/reduced-motion";
 import "./app/styles.css";
 import { language, t } from "./i18n";
 
@@ -28,6 +29,9 @@ const showCharacterPreview = debugAllowed && query.has("character-preview");
 // draggable={false}): a drag on a photo moves its card or turns the page; styles.css's img rule does the same in Safari.
 // The page's language is the one played (src/i18n): screen readers and the fonts' line breaking follow it.
 document.documentElement.lang = language;
+// Reduced motion is one state, the page's root's `.reduce-motion` (src/components/reduced-motion.ts; 2026-12-13): on from
+// the start when the system's setting is, before any screen comes, on every page (the game, Debug, the asset preview).
+watchReducedMotion();
 document.addEventListener("dragstart", (event) => {
   if (event.target instanceof HTMLImageElement) event.preventDefault();
 });

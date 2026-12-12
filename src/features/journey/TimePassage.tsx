@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { playSe } from "../../audio/sound-effects";
+import { useMotionReduced } from "../../components/reduced-motion";
 import { useNightCard } from "./NightRest";
 import "./time-passage.css";
 import { MOTION, PRESENT } from "../../components/motion";
@@ -18,7 +19,8 @@ const PASSAGE_REDUCED_MS = MOTION.slow;
 export function TimePassage({ onEnd, reduceMotion }: { onEnd: () => void; reduceMotion: boolean }) {
   useEffect(() => playSe("time_passage"), []);
   const { end } = useNightCard({ reduceMotion, ms: PASSAGE_MS, reducedMs: PASSAGE_REDUCED_MS, onEnd });
-  return createPortal(<div className={`time-passage${reduceMotion ? " is-reduced" : ""}`} data-testid="time-passage" aria-hidden="true"
+  const reduced = useMotionReduced(reduceMotion);
+  return createPortal(<div className={`time-passage${reduced ? " is-reduced" : ""}`} data-testid="time-passage" aria-hidden="true"
     onClick={end} onAnimationEnd={(event) => { if (event.target === event.currentTarget) end(); }}>
     <div className="time-passage-sky">
       <span className="time-passage-label">{t("次の日")}</span>

@@ -1,5 +1,5 @@
-import { systemMotionReduced } from "../../components/reduced-motion";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useMotionReduced } from "../../components/reduced-motion";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { TransportMode } from "../../content/transport";
 import { PassingScenery, railKinds, sceneryPace, TransportIllustration } from "./transport-art";
@@ -43,16 +43,7 @@ export function TravelTransition({ mode, route, held = false, reduceMotion = fal
 }) {
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
-  const [systemReduced, setSystemReduced] = useState(systemMotionReduced);
-  useEffect(() => {
-    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!query) return;
-    const update = () => setSystemReduced(query.matches);
-    update();
-    query.addEventListener?.("change", update);
-    return () => query.removeEventListener?.("change", update);
-  }, []);
-  const reduced = reduceMotion || systemReduced;
+  const reduced = useMotionReduced(reduceMotion);
   // The ride's sound as it comes: the mode's own (its manifest `se`), else its kind's (travel_walk on foot).
   useEffect(() => {
     if (mode.se) playSound(mode.se);

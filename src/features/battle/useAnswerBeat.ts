@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { systemMotionReduced } from "../../components/reduced-motion";
+import { useMotionReduced } from "../../components/reduced-motion";
 import { DOUBLE_TAP_WINDOW_MS, isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
 import { playSe } from "../../audio/sound-effects";
@@ -27,6 +27,8 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
   special: boolean;
   reduceMotion: boolean;
 }) {
+  // Reduced motion: the system's setting or 「演出を短縮する」 (one state), followed as it changes.
+  const reduced = useMotionReduced(reduceMotion);
   // Only animate an answer saved in this mounted screen.
   const [animatedAnswer, setAnimatedAnswer] = useState<string | null>(null);
   // When this screen last saved an answer; a tap right after it is the answer's double tap.
@@ -60,29 +62,23 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
   }, [feedback, answer, animatedAnswer, answerKey, perfect, holding]);
   useEffect(() => {
     if (!effectAnswer) return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!feedback || effectAnswer !== answerKey || reduceMotion || document.hidden || media.matches) {
+    if (!feedback || effectAnswer !== answerKey || reduced || document.hidden) {
       setEffectAnswer(null);
       return;
     }
     const dismiss = () => setEffectAnswer(null);
     const timer = window.setTimeout(dismiss, perfect ? 1300 : 900);
     const onVisibility = () => { if (document.hidden) dismiss(); };
-    const onMotionChange = () => { if (media.matches) dismiss(); };
     document.addEventListener("pointerdown", dismiss, true);
     document.addEventListener("keydown", dismiss, true);
     document.addEventListener("visibilitychange", onVisibility);
-    if (media.addEventListener) media.addEventListener("change", onMotionChange);
-    else media.addListener(onMotionChange);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("pointerdown", dismiss, true);
       document.removeEventListener("keydown", dismiss, true);
       document.removeEventListener("visibilitychange", onVisibility);
-      if (media.removeEventListener) media.removeEventListener("change", onMotionChange);
-      else media.removeListener(onMotionChange);
     };
-  }, [feedback, answerKey, effectAnswer, perfect, reduceMotion]);
+  }, [feedback, answerKey, effectAnswer, perfect, reduced]);
   useEffect(() => {
     // The explanation is not on the page while its right answer is held (it comes, and is focused, after).
     if (!feedback || holding) return;
@@ -96,7 +92,7 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
       if (explanation && explanation.getBoundingClientRect().top > window.innerHeight - 48) explanation.scrollIntoView({ block: "nearest" });
     };
     // A newly saved answer gets a short beat; restored frames, hidden tabs and reduced motion never wait for it.
-    if (animatedAnswer !== answerKey || reduceMotion || document.hidden || systemMotionReduced()) {
+    if (animatedAnswer !== answerKey || reduced || document.hidden) {
       focusFeedback();
       return;
     }
@@ -118,7 +114,7 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
       document.removeEventListener("keydown", cancel, true);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [feedback, answerKey, animatedAnswer, reduceMotion, holding]);
+  }, [feedback, answerKey, animatedAnswer, reduced, holding]);
   return {
     holding,
     /** The answer was saved in this screen (its explanation and options animate). */
@@ -133,7 +129,7 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
       answeredAt.current = performance.now();
       setSettling(true);
       setAnimatedAnswer(key);
-      const moving = !reduceMotion && !document.hidden && !systemMotionReduced();
+      const moving = !reduced && !document.hidden;
       const beat = answerBeat({ right, moving, special });
       if (beat === "hold") setHeldAnswer(key);
       else if (beat === "glow") setGlowAnswer(key);
