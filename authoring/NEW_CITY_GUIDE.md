@@ -5,7 +5,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - ここに書いたコマンド・項目・ファイルは、2026-11-14 のリポジトリにあるものです（コマンドと検査の決まりは、この日にコードと照らした）。まだないものは「まだ仕組みがない」と書きます。
 - 決まりの元は [AGENTS.md](../AGENTS.md) です。この手引きと食い違うときは AGENTS.md に従います。
 - 手順と並べて読む手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（手順3〜5）、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)（手順10b）、[発注マニュアル](ORDERING_MANUAL.md)（手順13〜15・18）、[人物の声の作り方](CHARACTER_VOICE_GUIDE.md)（手順18）、[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)（手順10〜22）。AI と進めるときは [AIと決めごとを進める型](DECISION_GUIDE.md) と [AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md) も。
-- 手順の途中で使う手引き：[旅の数字の決め方](NUMBERS_GUIDE.md)（手順3・11・21）、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)（手順16。新しい札が欲しくなったとき）、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)（手順5・17）、[ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)（手順19）、[外の書き手とのやりとり](WRITER_HANDOFF_GUIDE.md)（手順10・10b。書き手に説明書を渡すときと、原稿を受け取ったとき）、[不具合を調べる手順](BUG_HUNT_GUIDE.md)（手順22。テストやCIで落ちたとき）。新しい仕組みや表現を調べて作るときは [「調べて → 方法を決めて → 作る」の進め方](RESEARCH_TO_BUILD_GUIDE.md)。
+- 手順の途中で使う手引き：[旅の数字の決め方](NUMBERS_GUIDE.md)（手順3・11・21）、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)（手順16。新しい札が欲しくなったとき）、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)（手順5・17）、[ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)（手順19）、[外の書き手とのやりとり](../docs/history/WRITER_HANDOFF_GUIDE.md)（手順10・10b。書き手に説明書を渡すときと、原稿を受け取ったとき）、[不具合を調べる手順](BUG_HUNT_GUIDE.md)（手順22。テストやCIで落ちたとき）。新しい仕組みや表現を調べて作るときは [「調べて → 方法を決めて → 作る」の進め方](RESEARCH_TO_BUILD_GUIDE.md)。
 - 例はインド・ゴールデントライアングル編です（旅行編ID `golden_triangle`、接頭辞 `gt`、デリー・アーグラ・ジャイプール）。ファイルの書き方の手本は、架空の街の[見本の編](templates/sample_trip/README.md)です。
 
 この文書での書き方：
@@ -472,8 +472,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 守る決まり：映像・音楽の権利を確かめる。ムービーの中の写真・音楽などは、`openingMovie.credits` に1件ずつ書く（何か・作品の名前・作者・ライセンスとそのページ・確かめた日・元の作品のページ・作者が求めるクレジット・ムービーのために変えたところ）。「出典・権利の一覧」の「オープニングムービー」に出る。素材は自作・CC0・パブリックドメイン・CC BY のものを使う（ほかのライセンスは注意が出る）。作り直せるように、元のファイルを `<制作資料>/movies/` に残す。場合A（都市を足す）では作らない。代わりに到着の場面（`# at: arrive <都市ID>` と到着の会話）を作る。
 - 確かめ方と終わりの目安：`npm run content:build`（ファイルがないと止まる。CC BY・CC0・パブリックドメインでないライセンス、名前とページの食い違い、`credits` がないことは注意が出る）。E2E は `ops.beginJourney` がムービーを飛ばす。実機で音が出るか見る（ブラウザが音を拒むと消音で流れ、「音を出す」が出る）。
 - インド編では：`assets/movies/gt_opening.mp4`（15秒。#108）。写真8枚と音楽1曲を `credits` に書いている。コードで作った動画で、元のファイルと作り直し方は [movies/opening/](../journeys/golden_triangle/authoring/movies/opening/README.md)。
-- エジプト編では：`assets/movies/eg_opening.mp4`（15秒。#490 で元を作り、写真がそろってから入れた）。写真7枚と音楽1曲を `credits` に書いている。インド編と同じくコードで作り、今のデザインの決まり（白と灰色、すりガラス）に合わせた。夜のナイルの灯りは写真ではなく計算で描き、全編を立体のカメラで飛ぶ（光の立体のピラミッドも建つ。4.27MB）。元のファイルは [movies/opening/](../journeys/egypt/authoring/movies/opening/README.md)。
-- ミラノ編では：`assets/movies/milano_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](../journeys/milano/authoring/movies/opening/README.md)。
+- エジプト編では：`assets/movies/eg_opening.mp4`（15秒。#490 で元を作り、写真がそろってから入れた）。写真7枚と音楽1曲を `credits` に書いている。インド編と同じくコードで作り、今のデザインの決まり（白と灰色、すりガラス）に合わせた。夜のナイルの灯りは写真ではなく計算で描き、全編を立体のカメラで飛ぶ（光の立体のピラミッドと神殿も建つ。4.32MB）。元のファイルは [movies/opening/](../journeys/egypt/authoring/movies/opening/README.md)。
+- ミラノ編では：`assets/movies/mi_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](../journeys/milano/authoring/movies/opening/README.md)。
 
 ### 手順21. バランスを調整する
 

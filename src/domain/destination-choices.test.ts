@@ -58,21 +58,21 @@ describe("destination choices", () => {
   it("Milan cleared has, from the hotel, a place with two one-route events and one where an unavailable event sits beside a two-mode event", () => {
     const state = atPlace(completedCity("milano"), getCityContent("milano").travelSettings.hotelPlaceId);
     checkState(state);
-    const roastery = getDestinationChoices(state, "p_roastery")!;
+    const roastery = getDestinationChoices(state, "milano_roastery")!;
     expect(roastery.events.length).toBe(2);
     expect(roastery.events.every((event) => event.available && event.routes.length === 1)).toBe(true);
-    const navigli = getDestinationChoices(state, "p_navigli")!;
+    const navigli = getDestinationChoices(state, "milano_navigli")!;
     expect(navigli.events.some((event) => !event.available)).toBe(true);
     expect(navigli.events.some((event) => event.available && event.routes.length >= 2)).toBe(true);
   }, 60_000);
 
   it("a new Milan journey has the Duomo as one way, the Last Supper with two modes and Castello unavailable (in the longer list)", () => {
     const start = newJourney("milano");
-    expect(getDestinationChoices(start, "p_duomo")!.onlyWay).toEqual({ eventId: "milano_duomo_01", mode: "walk" });
-    expect(getDestinationChoices(start, "p_supper")!.events[0].routes.map((route) => route.route.mode)).toEqual(["walk", "tram"]);
-    const castello = getDestinationChoices(start, "p_castello")!;
+    expect(getDestinationChoices(start, "milano_duomo")!.onlyWay).toEqual({ eventId: "mi_milano_duomo_01", mode: "walk" });
+    expect(getDestinationChoices(start, "milano_supper")!.events[0].routes.map((route) => route.route.mode)).toEqual(["walk", "tram"]);
+    const castello = getDestinationChoices(start, "milano_castello")!;
     expect(castello.available).toBe(false);
-    expect(getTravelDestinations(start).other.map((place) => place.id)).toContain("p_castello");
+    expect(getTravelDestinations(start).other.map((place) => place.id)).toContain("milano_castello");
     expect(getTravelSleepChoices(start).onlyWay).toMatchObject({ mode: "walk" });
   });
 });

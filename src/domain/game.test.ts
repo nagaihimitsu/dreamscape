@@ -96,7 +96,7 @@ describe("date rules", () => {
   });
   it("records a landmark's scene done once and never counts it again", () => {
     const state = seedCurrentFreeTime(createGame());
-    const sceneId = landmarkSceneId("duomo_milano")!;
+    const sceneId = landmarkSceneId("milano_duomo")!;
     expect(state.doneSceneIds).toContain(sceneId);
     expect(state.counts).toEqual({ milano_stories: 1 });
     // Loading changes nothing, and playing the landmark's scene again records nothing new.
@@ -170,7 +170,7 @@ describe("Ink choices and reload boundaries", () => {
         expect(isSceneOpen(state)).toBe(false);
         expect(state.doneSceneIds.filter((id) => !seed.doneSceneIds.includes(id))).toEqual([dateId]);
         expect(completedDateCount(state)).toBe(1);
-        expect(state.memories).toEqual(["sound_memory_cafe_01"]);
+        expect(state.memories).toEqual(["mi_milano_memory_cafe_01"]);
         expect(resolutions.map((entry) => entry.optionId)).toEqual([
           firstOptions[first], secondOptions[second],
         ]);
@@ -183,7 +183,7 @@ describe("Ink choices and reload boundaries", () => {
     }
   }
   it("keeps names as plain Ink text in the Duomo guide", () => {
-    const storyId = "duomo_milano_guide";
+    const storyId = "mi_milano_duomo_guide";
     expect(beginStory(storyId, { playerName: "旅人", heroineName: "{heroine_name}" }).frame.text).toContain("{heroine_name}");
     expect(beginStory(storyId, { playerName: "旅人", heroineName: "<img src=x>" }).frame.text).toContain("<img src=x>");
   });

@@ -86,15 +86,15 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 | 見たいもの | URL | メモ |
 | --- | --- | --- |
-| 観光地 | `/?debug&city=milano&scene=tourism&target=duomo_milano` ✓ | `target` は観光地（観察）のID。その場所の地図の出来事が始める場面（案内・観察・クイズ）を、地図から行ったときと同じように、その場所で開く（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3b・3c-2。`src/dev/scenario-builders.ts` の `openLandmarkAt`） |
-| クイズ | `/?debug&city=milano&scene=battle&target=milano_duomo_01` | |
-| 推理クイズB（矛盾追及） | `/?debug&city=milano&scene=battle&target=milano_la_scala_b01` | |
-| 推理クイズC（証拠連結） | `/?debug&city=milano&scene=battle&target=milano_brera_c01` | |
-| 都市フィナーレ | `/?debug&city=milano&scene=battle&target=milano_city_boss_01` | |
+| 観光地 | `/?debug&city=milano&scene=tourism&target=milano_duomo` ✓ | `target` は観光地（観察）のID。その場所の地図の出来事が始める場面（案内・観察・クイズ）を、地図から行ったときと同じように、その場所で開く（2026-12-09、[場面を1つにする](../docs/17_ONE_SCENE.md)の段階3b・3c-2。`src/dev/scenario-builders.ts` の `openLandmarkAt`） |
+| クイズ | `/?debug&city=milano&scene=battle&target=mi_milano_duomo_01` | |
+| 推理クイズB（矛盾追及） | `/?debug&city=milano&scene=battle&target=mi_milano_la_scala_b01` | |
+| 推理クイズC（証拠連結） | `/?debug&city=milano&scene=battle&target=mi_milano_brera_c01` | |
+| 都市フィナーレ | `/?debug&city=milano&scene=battle&target=mi_milano_city_boss_01` | |
 | 旅の開始時のクイズ | `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial` | 都市の最初の状態から |
-| デート | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` | `roll=negative` で失敗寄りの反応 |
-| 人物との交流 | `/?debug&city=milano&scene=encounter&target=galleria_fortune` | 遊びと同じ時点で始まり、終わると次の画面へ進む |
-| エピローグ | `/?debug&city=milano&scene=epilogue&target=milano_city_boss_01` | `target` は都市の最後の地図の場面（フィナーレの場面）のID |
+| デート | `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=positive` | `roll=negative` で失敗寄りの反応 |
+| 人物との交流 | `/?debug&city=milano&scene=encounter&target=mi_milano_galleria_fortune` | 遊びと同じ時点で始まり、終わると次の画面へ進む |
+| エピローグ | `/?debug&city=milano&scene=epilogue&target=mi_milano_city_boss_01` | `target` は都市の最後の地図の場面（フィナーレの場面）のID |
 | 次の都市の到着 | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale_battle` | デリーのエピローグを読み進めると、アーグラの到着へ続く |
 | ツアー（予約した所） | `/?debug&city=agra&scene=tour&target=gt_agra_tour_fatehpur_sikri` | 都市クリア前に予約するので、進行は「旅の開始時」 |
 | ツアー（見学の途中） | `/?debug&city=agra&scene=tour&target=gt_agra_tour_fatehpur_sikri&step=visit` | `step` は見学の行程のID |
@@ -121,7 +121,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 | `affection`・`trust`・`spark` | -20〜20（親しさ・信頼・恋愛の意識） | 0 |
 | `roll` | `positive`（成功寄り）、`negative`（失敗寄り） | `positive` |
 
-例：失敗寄りのデート `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=negative`
+例：失敗寄りのデート `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=negative`
 
 デートの分かれ道の、もう片方を見る項目もあります（デートだけ）。
 
@@ -144,7 +144,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 - `day=` は、その都市の滞在の何日目か（1〜30）。曜日も一緒に動きます。
 - `time=`・`day=` は、ほかの場面（`scene=map` 以外）でも使えます。宿でその日時にしてから場面を開きます（場面の確認では「場面を始める日時」、宿の場面では「休む日時」）。
 - 場面の確認では、「朝 9:00」「昼 12:00」「夕方 17:00」「夜 19:00」のボタンか、時刻と日を入れます（空欄は旅の進行のまま。多くは1日目 9:00）。
-- 例：ミラノの夜の街歩き（夜だけのデートが始められる）`/?debug&city=milano&scene=free&time=19:00`。フラグと一緒に：`/?debug&city=milano&scene=free&time=19:00&flags=milano_tino_needs_pick` ✓
+- 例：ミラノの夜の街歩き（夜だけのデートが始められる）`/?debug&city=milano&scene=free&time=19:00`。フラグと一緒に：`/?debug&city=milano&scene=free&time=19:00&flags=mi_milano_tino_needs_pick` ✓
 
 ### 4.4 恋の段階（`stage=`）
 
@@ -204,7 +204,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 URLで開けないときは「場面を開けませんでした」の画面に、理由と「場面の確認へ」のリンクが出ます。条件が足りないときは、満たしていない部品も並びます。
 
-- 例：`/?debug&city=milano&scene=date&target=milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。デートの条件を満たしていません：数「milano_stories」が1以上（今は0）」
+- 例：`/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&progress=initial` ✓ →「この進行状態ではデートを始められません。デートの条件を満たしていません：数「milano_stories」が1以上（今は0）」
 - 例：ミラノにないクイズを指したとき →「「gt_delhi_main_red_fort_battle」はミラノの「クイズ」にありません。」
 - 場面の確認の「対象」で灰色の対象は、括弧に理由が出ます（「（品物「…」が必要なため開けません）」「（ツアーの場面（scene=tour）から開けます）」）。
 

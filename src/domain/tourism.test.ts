@@ -31,7 +31,7 @@ function reload(state: GameState) {
 }
 function currentEnding(): GameState {
   return validateGameState({ ...createGame(), endingReached: true, confessionStatus: "accepted",
-    seenSceneIds: ["milano_confession_01"], doneSceneIds: ["milano_confession_01"] });
+    seenSceneIds: ["mi_milano_confession_01"], doneSceneIds: ["mi_milano_confession_01"] });
 }
 function romance(state: GameState) {
   return {
@@ -134,11 +134,11 @@ describe("optional tourism and discoveries", () => {
     expect(openObservationLandmark(fresh)).toBe(landmarkId());
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
-    expect(beginTravelEvent(state, "milano_cafe_01", "walk", state.revision, () => 0)).toBe(state);
+    expect(beginTravelEvent(state, "mi_milano_cafe_01", "walk", state.revision, () => 0)).toBe(state);
     const free = seedCurrentFreeTime(createGame());
     // A date (a scene the map starts; docs/17 stage 4b) in progress.
-    const dating = beginTravelEvent(free, "milano_cafe_01", "walk", free.revision, () => 0);
-    expect(dating.activeScene?.sceneId).toBe("milano_cafe_01");
+    const dating = beginTravelEvent(free, "mi_milano_cafe_01", "walk", free.revision, () => 0);
+    expect(dating.activeScene?.sceneId).toBe("mi_milano_cafe_01");
     expect(getTravelEventAvailability(dating, sceneId(), "walk").available).toBe(false);
     expect(startMapScene(dating, sceneId())).toBe(dating);
     const ended = currentEnding();

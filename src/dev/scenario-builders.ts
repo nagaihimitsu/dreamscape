@@ -581,7 +581,7 @@ const stageValues = (number: number): Values => {
 };
 /**
  * Relationship values at the thresholds of romance/progression.json (the common confession, ふつう): stage 2's, a
- * confession's deferral (stage 3's affection and trust: date-rules.ts confessionResult), its acceptance, and none.
+ * confession's deferral (stage 3's affection and trust: romance-rules.ts confessionResult), its acceptance, and none.
  * For Debug's presets and the tests, so that they follow the data when its scale is tuned.
  */
 export const relationshipAt = {
