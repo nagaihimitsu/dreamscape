@@ -117,11 +117,6 @@ export function feluccaTrapJa(plan: FeluccaPlan, tapMs: number): string | null {
 /** A haul this long after the boat shows (and up to this long after its wake reached the hull) fell for the wake. */
 const WAKE_NAMED_MS = 600;
 
-/** Whether a haul was far too early (an early miss: at a fake-out or long before the gust): Abbas takes the rope. */
-export function feluccaTaken(plan: FeluccaPlan, tapMs: number | null): boolean {
-  return tapMs !== null && tapMs < plan.gust.arrive - plan.tuning.nearEarlyMs;
-}
-
 /**
  * Practice's gust (the tag's `warmup`): one plain patch that teaches the haul and nothing of the real river's fake-outs.
  * A short calm (hauls do not count), then a patch comes straight across at one pace and arrives; the windows are wider

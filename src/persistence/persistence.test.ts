@@ -596,6 +596,37 @@ describe("multiple tabs sharing a save slot", () => {
     expect(loadGame(storage)).toEqual({ status: "loaded", state: completed });
   });
 
+  it("still compares by content when the slot holds this tab's snapshot written in another layout", () => {
+    const storage = new MemoryStorage();
+    const initial = createGame();
+    expect(saveGame(storage, initial)).toEqual({ ok: true });
+    // The same game as another writer might lay it out: equal by content, not by text.
+    storage.setItem(SAVE_KEY, JSON.stringify(JSON.parse(storage.getItem(SAVE_KEY)!), null, 2));
+    const completed = seedCurrentFreeTime(initial);
+    expect(saveGame(storage, completed, initial)).toEqual({ ok: true });
+    expect(loadGame(storage)).toEqual({ status: "loaded", state: completed });
+  });
+
+  it("notices another tab's newer save that replaced this tab's own, even right after this tab saved", () => {
+    const storage = new MemoryStorage();
+    const menu = seedCurrentFreeTime(createGame());
+    expect(saveGame(storage, menu)).toEqual({ ok: true });
+    const otherTab = startDate(menu, "milano_cafe_01");
+    storage.setItem(SAVE_KEY, JSON.stringify(otherTab));
+    const mine = { ...menu, revision: otherTab.revision + 1 };
+    expect(saveGame(storage, mine, menu)).toMatchObject({ ok: false, message: expect.stringContaining("別のタブ") });
+    expect(loadGame(storage)).toEqual({ status: "loaded", state: otherTab });
+  });
+
+  it("keeps protecting an unreadable slot that replaced this tab's own save", () => {
+    const storage = new MemoryStorage();
+    const initial = createGame();
+    expect(saveGame(storage, initial)).toEqual({ ok: true });
+    storage.setItem(SAVE_KEY, "{broken");
+    expect(saveGame(storage, seedCurrentFreeTime(initial), initial)).toMatchObject({ ok: false });
+    expect(storage.getItem(SAVE_KEY)).toBe("{broken");
+  });
+
   it("does not silently recreate a slot removed since the previous snapshot", () => {
     const storage = new MemoryStorage();
     const initial = createGame();

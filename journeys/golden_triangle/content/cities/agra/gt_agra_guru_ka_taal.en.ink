@@ -30,7 +30,6 @@ There is a story about the ninth Guru, Tegh Bahadur.
 # speaker: narrator
 They say he came here, walked up to Emperor Aurangzeb himself, and was arrested.
 # speaker: heroine
-# voice: gt_agra_date_guru_ka_taal_001
 The road noise is loud. But when you face the pond, it gets a little quieter.
 # speaker: narrator
 # term: gt_term_langar
@@ -39,12 +38,10 @@ You had just taken a plate of steaming dal in the dining hall of the gurdwara.
     # speaker: narrator
     From the end of a long mat in the back, a familiar loud voice came flying.
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_001
     # photo: gt_album_a104 # photo_caption: “Aren't you the world-map girl!” # photo_with: gt_harbans
     World map! Aren't you the world-map girl!
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
-    # voice: gt_agra_date_guru_ka_taal_002
     Harbans! Why are you in Agra?
     # speaker: narrator
     He was the old man who had rolled roti dough with you at Bangla Sahib in Delhi.
@@ -59,7 +56,6 @@ You had just taken a plate of steaming dal in the dining hall of the gurdwara.
     He seemed to find the two young foreigners interesting.
     # speaker: gt_harbans
     # cutin: name
-    # voice: gt_agra_date_guru_ka_taal_harbans_002
     I'm Harbans Singh. Forty years I drove trucks all over this country.
 }
 # speaker: narrator
@@ -68,34 +64,27 @@ Next to Harbans sat a man in his forties, with the same nose and the same wide s
 # speaker: narrator
 Between the two of them was a gap, just big enough for one person.
 # speaker: gt_harbans
-# voice: gt_agra_date_guru_ka_taal_harbans_003
 This is my son, Gurmeet. He came from Canada. He wants to take me back with him.
 # speaker: narrator
 Gurmeet gave a small nod, without looking at his father.
 # speaker: gt_gurmeet
 # cutin: name
-# voice: gt_agra_date_guru_ka_taal_gurmeet_001
 I run a trucking company in Brampton, Canada.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_002
 My father kept saying he wanted to show me his old road. All the way along this highway from Delhi. ...We argued three times in the car.
 # speaker: gt_harbans
-# voice: gt_agra_date_guru_ka_taal_harbans_004
 Four times.
 # speaker: narrator
 After that, both of them were quiet. Only the plates of dal slowly grew cold.
 After a while, Harbans tugged at her sleeve.
 # speaker: gt_harbans
-# voice: gt_agra_date_guru_ka_taal_harbans_005
 Tell him for me. I'm not going to a cold country.
 # speaker: narrator
 From the other side, Gurmeet spoke in a low voice.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_003
 Tell my father for me. Stop being so stubborn.
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: gt_agra_date_guru_ka_taal_003
 ...They're sitting right next to each other.
 * [Signal with your eyes, “You decide.” # option: leave_it_to_her]
     # profile: attentive
@@ -103,12 +92,10 @@ Tell my father for me. Stop being so stubborn.
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_agra_date_guru_ka_taal_004
         Huh, me, alone? ...Okay, I'll try.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_agra_date_guru_ka_taal_005
         Okay. Leave it to me. I might be a little good at this.
     }
 * [Take chai to Gurmeet # option: tea_for_gurmeet]
@@ -119,7 +106,6 @@ Tell my father for me. Stop being so stubborn.
         You put down the steaming clay cup, but Gurmeet didn't touch it. From his father's side came the sound of a snort.
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_guru_ka_taal_006
         ...Um, please drink it before it gets cold.
     - else:
         # speaker: narrator
@@ -139,46 +125,36 @@ Tell my father for me. Stop being so stubborn.
 -
 # speaker: heroine
 # emotion: serious
-# voice: gt_agra_date_guru_ka_taal_007
 I'm sorry. I can't carry messages.
 # speaker: heroine
 # photo: gt_album_a107 # photo_caption: “What are you afraid of?” # photo_with: gt_harbans gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_018
 If I tell it, it won't be your own words anymore.
 # speaker: heroine
-# voice: gt_agra_date_guru_ka_taal_019
 ...Instead, can I ask each of you one thing? What are you afraid of?
 # speaker: narrator
 They both looked at her at the same time. They weren't angry. It was more like nobody had ever asked them that before.
 { cond("flag gt_delhi_harbans_fear_told"):
     # speaker: heroine
-    # voice: gt_agra_date_guru_ka_taal_009
     Harbans, can you say what you told me in Delhi by yourself?
     # speaker: narrator
     Harbans looked at his plate of dal for a while. Then, without looking at his son, he began to speak.
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_012
     ...If I go there, I'll become a man who carries nothing.
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_013
     For forty years, I carried things. I don't want my son to see me not carrying.
     # speaker: narrator
     For the first time, Gurmeet turned toward his father. It seemed he had never heard this before.
 - else:
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_014
     ...If I go there, I'll become a man who carries nothing.
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_015
     For forty years, I carried things. I don't want my son to see me not carrying.
     # speaker: narrator
     For the first time, Gurmeet turned toward his father.
 }
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_004
 I... I'm afraid of the phone ringing. If it rings in the middle of the night, it might be about my father. At ten thousand kilometers away, I can't get there in time, whatever happens.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_005
 You don't have to carry anything. If you're alive, that's enough.
 # speaker: narrator
 # se: truck_horn
@@ -188,16 +164,12 @@ Outside the dining hall window, a truck passed with a long honk.
 Harbans listened in silence until the sound faded away.
 # speaker: gt_harbans
 # pause: 900
-# voice: gt_agra_date_guru_ka_taal_harbans_008
 ...Not in winter. The roads are white.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_006
 Then summer. In summer, the roads aren't white. Just three months. You can ride in the passenger seat of my truck.
 # speaker: gt_harbans
-# voice: gt_agra_date_guru_ka_taal_harbans_009
 I don't like the passenger seat.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_007
 ...Then you can be the car washer.
 # speaker: narrator
 Harbans snorted. Then he closed the gap on the mat himself.
@@ -208,14 +180,11 @@ Harbans snorted. Then he closed the gap on the mat himself.
     You, sitting in the gap, got squeezed between them and couldn't move. She saw that and burst out laughing.
 }
 # speaker: gt_harbans
-# voice: gt_agra_date_guru_ka_taal_harbans_010
 Only summer. To the cold country, only in summer. ...And if the chai there is weak, I'm coming straight home.
 # speaker: gt_gurmeet
-# voice: gt_agra_date_guru_ka_taal_gurmeet_008
 I'll look for strong chai. In Brampton there are plenty of Punjabi shops.
 { cond("done gt_delhi_date_bangla_sahib"):
     # speaker: gt_harbans
-    # voice: gt_agra_date_guru_ka_taal_harbans_011
     World-map girl. Someday I'll bake you a roti shaped like the map of Canada. ...Probably it'll turn out to be another country again.
     // 次の行は else の行と同じ文。どちらでも、父と息子の2人とも下ろす（together の札で並んで立っている）。文を直すときは両方。
     # speaker: narrator
@@ -232,19 +201,16 @@ I'll look for strong chai. In Brampton there are plenty of Punjabi shops.
 # photo: gt_album_a109 # photo_caption: The bottom of four hundred years of rain
 The deep stone bottom had held four hundred years of rain. Beyond the road, trucks were still running as always.
 # speaker: heroine
-# voice: gt_agra_date_guru_ka_taal_010
 I didn't take either side, did I? ...Maybe I just couldn't.
 * [“I think that was fine.” # option: it_was_right]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_agra_date_guru_ka_taal_011
         You think? ...Maybe the truth is I just couldn't do anything.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_agra_date_guru_ka_taal_012
         Yeah. I'm glad I didn't carry messages. Even if it's the same words, it reaches better when you say it with your own mouth.
     }
 * [“Honestly, I was a little on his son's side.” # option: honest_side]
@@ -252,12 +218,10 @@ I didn't take either side, did I? ...Maybe I just couldn't.
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_agra_date_guru_ka_taal_013
         Really? ...I think I was on his father's side. I understand not wanting to show yourself as someone who carries nothing.
     - else:
         # speaker: heroine
         # emotion: surprised
-        # voice: gt_agra_date_guru_ka_taal_014
         Really? Actually, me too. What he said about being afraid of the phone ringing was almost unfairly true.
     }
 * [“Next summer, let's go to Brampton and help wash the trucks.” # option: go_wash_trucks]
@@ -265,18 +229,15 @@ I didn't take either side, did I? ...Maybe I just couldn't.
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        # voice: gt_agra_date_guru_ka_taal_015
         ...I was just having a serious moment.
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # voice: gt_agra_date_guru_ka_taal_016
         # photo: gt_album_a110 # photo_caption: The car washer's assistant's assistant
         Ha ha, the car washer's assistant's assistant? Harbans will definitely butt in. Even about how to hold the hose.
     }
 -
 # speaker: heroine
 # emotion: smile
-# voice: gt_agra_date_guru_ka_taal_017
 If they're sitting next to each other, even more so. Not by message, but in their own words.
 -> END
