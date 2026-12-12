@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
-import { SE_VOLUME } from "../../audio/se-rules";
+import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
 import type { MiniGamePlayProps } from "../contract";
-import { searchPlay, type SearchFieldProps, type SearchSkin } from "../engines/search/EnginePlay";
+import { searchPlayWithWarmup, type SearchFieldProps } from "../engines/search/EnginePlay";
 import { searchFieldMs } from "../engines/search/engine";
-import { useMiniGameKit } from "../host/kit";
+import { searchRaceSkin, useSearchRace, type SearchRaceWords } from "../engines/search/RaceField";
 import {
   BALLOON_ROUNDS, BALLOON_TARGETS, BALLOON_WARMUP_SPOTS, BALLOON_WARMUP_TARGET, balloonActive, balloonGameFor, balloonRulesFor,
   balloonWarmup, type BalloonOutcome, type BalloonParams, type BalloonSpot, type BalloonTuning,
@@ -19,31 +18,22 @@ import "./skin.css";
 // runs out, she says 「あ……もしかして」 (she is about to find it). The round over drifts away with its ring as the next comes.
 // The practice (`warmup`) is four other balloons below, the striped one to find; she says nothing.
 
-/** How long the round just over stays on show, drifting away, with its find's ring (ms). */
-const RECENT_MS = 700;
-/** Her warning this long before her own time runs out. */
-const WARN_BEFORE_MS = 1500;
-/** The find's stop between rounds (the last round's find ends the game: the host's finish comes over it). */
-const FIND_STOP_MS = 80;
-
-/** What she says as a round comes, as she is about to find it, and as she does. */
-const ROUND_CALL_JA = ["像、どこだ？", "次は、崖の下の神殿！", "最後。手を振ってる子！"] as const;
-const WARN_JA = "あ……もしかして";
-const HER_FIND_JA = "見っけ！";
-/** What she says when the player found it first. */
-const YOUR_FIND_JA = ["えっ、早い！", "また先に……！", "ずるい、目がいい！"] as const;
-/** Her word for each wrong one looked at: what it is. */
 const WRONG_JA: Readonly<Record<string, string>> = {
   palms: "それ、ヤシの木。二本だけど", haystacks: "干し草だよ。座ってはいないね", huts: "おうちだね", cows: "牛だよ。こっち見てる",
   buses: "それは、ツアーの車", ledges: "それは崖の岩", ruin: "崩れた石だね。もっとまっすぐなの", block: "新しい建物みたい",
   parking: "駐車場。車がいっぱい", farmer: "鍬を振り上げただけ", basket: "荷物を押さえてるだけだよ", shade: "まぶしいだけみたい",
   donkey: "ロバに乗ってる人", sitting: "座ってる子。手は振ってない",
 };
+/** What she says as a round comes, as she finds it, when the player found it first, and for each wrong one (what it is). */
+const WORDS: SearchRaceWords = {
+  roundCallJa: ["像、どこだ？", "次は、崖の下の神殿！", "最後。手を振ってる子！"],
+  herFindJa: "見っけ！",
+  yourFindJa: ["えっ、早い！", "また先に……！", "ずるい、目がいい！"],
+  wrongJa: (id) => WRONG_JA[id],
+};
 
 const HINTS_JA = ["並んで座る二つの巨像を探して押す", "崖の下の、三段のテラスの神殿を探して押す", "気球に両手を振っている子を探して押す"] as const;
 const WARMUP_HINT_JA = "縞の気球を探して押す";
-
-const SOUNDS = { found: "clue_new", look: "ui_tap" } as const;
 
 /** The ground under each round: the fields, or the cliff and the desert under it. */
 function Ground({ kind }: { kind: "fields" | "cliff" | "sky" }) {
@@ -177,175 +167,58 @@ function Balloon({ kind }: { kind: string }) {
   );
 }
 
-type Ring = "wrong" | "found" | "pointed" | null;
-interface Recent { round: number; found: boolean; at: number }
-
-const balloonFieldFor = (tuning: BalloonTuning) => function BalloonField({ params, setup, view, live, search, active, frames, still, sound, vibrate }: SearchFieldProps<BalloonParams, BalloonOutcome>) {
+const balloonFieldFor = (tuning: BalloonTuning) => function BalloonField(props: SearchFieldProps<BalloonParams, BalloonOutcome>) {
+  const { params, frames } = props;
   const warmup = balloonWarmup(params);
   const rounds: readonly (readonly BalloonSpot[])[] = warmup ? [BALLOON_WARMUP_SPOTS] : BALLOON_ROUNDS;
   const targets: readonly number[] = warmup ? [BALLOON_WARMUP_TARGET] : BALLOON_TARGETS;
-  const round = Math.min(view.round, rounds.length - 1);
-  const ending = view.ending;
-  const kit = useMiniGameKit();
-  const kitRef = useRef(kit);
-  kitRef.current = kit;
-  const play = useRef({ sound, vibrate });
-  play.current = { sound, vibrate };
-  const fieldRef = useRef<HTMLDivElement>(null);
+  const race = useSearchRace(props, { warmup, rounds, targets, words: WORDS });
   const people = useRef(new Map<string, HTMLElement>());
-  const latestView = useRef(view);
-  latestView.current = view;
-  const [recent, setRecent] = useState<Recent | null>(null);
+  const latestView = useRef(props.view);
+  latestView.current = props.view;
 
-  // Her words as a round comes and before her own time runs out; round 3's people lifting their arms.
+  // Round 3's people lifting their arms.
   useEffect(() => {
-    let called = -1;
-    let warned = -1;
+    if (warmup) return undefined;
     return frames((ms) => {
       const shown = latestView.current;
-      if (shown.ending || warmup) return;
+      if (shown.ending || shown.round !== 2) return;
       const t = searchFieldMs(shown, ms);
-      const index = shown.round;
-      if (called !== index && t >= 150) {
-        called = index;
-        kitRef.current.react("tease", ROUND_CALL_JA[index]);
-      }
-      const limit = setup.rounds[index]?.limitMs;
-      if (limit !== undefined && warned !== index && t >= limit - WARN_BEFORE_MS) {
-        warned = index;
-        kitRef.current.react("surprise", WARN_JA);
-      }
-      if (index === 2) for (const [id, element] of people.current) element.toggleAttribute("data-active", balloonActive(id, t, tuning));
+      for (const [id, element] of people.current) element.toggleAttribute("data-active", balloonActive(id, t, tuning));
     });
-  }, [frames, setup, warmup]);
-
-  // A look: a soft tap and her word for what it is; a find, the chime, a ring and stars; her find, a tap and 「見っけ！」.
-  const roundsOver = useRef(0);
-  useEffect(() => {
-    const last = view.last;
-    const over = view.done.length > roundsOver.current;
-    roundsOver.current = view.done.length;
-    if (!last) return;
-    const index = view.done.length - 1;
-    if (over && !view.done[index].found) {
-      play.current.sound(SOUNDS.look, { volume: SE_VOLUME.normal });
-      if (!warmup) kitRef.current.react("cheer", HER_FIND_JA, { over: true });
-      return;
-    }
-    if (!("spot" in last.action)) return;
-    if (over) {
-      play.current.sound(SOUNDS.found);
-      play.current.vibrate("clue");
-      if (!warmup) kitRef.current.react("surprise", YOUR_FIND_JA[Math.min(index, YOUR_FIND_JA.length - 1)]);
-      return;
-    }
-    play.current.sound(SOUNDS.look);
-    const spot = rounds[round]?.[last.action.spot];
-    if (!warmup && spot && WRONG_JA[spot.id]) kitRef.current.react("tease", WRONG_JA[spot.id]);
-  }, [view.last]); // each action once
-
-  // A round over: its find (or her pointing) shown a moment, drifting away under the next round.
-  useEffect(() => {
-    const count = view.done.length;
-    if (!count || !view.last) return undefined;
-    const at = view.last.at;
-    setRecent({ round: count - 1, found: view.done[count - 1].found, at });
-    const field = fieldRef.current;
-    const page = field?.ownerDocument;
-    if (count < setup.rounds.length && field && page && (!page.activeElement || page.activeElement === page.body))
-      field.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true });
-    return frames((ms) => { if (ms - at >= RECENT_MS) setRecent((current) => (current?.at === at ? null : current)); });
-  }, [view.done.length]); // each round over once
-
-  // The find's juice, once its ring is drawn: the ring and stars from it (a short stop between rounds).
-  useEffect(() => {
-    if (!recent?.found) return;
-    const found = fieldRef.current?.querySelector<HTMLElement>(`[data-scene="${recent.round}"] [data-target]`) ?? null;
-    kitRef.current.juice.burst(found, "ring");
-    if (recent.round < setup.rounds.length - 1) {
-      kitRef.current.juice.hitStop(FIND_STOP_MS, found);
-      kitRef.current.juice.burst(found, "star", 0.8);
-    }
-  }, [recent?.at]);
-
-  const ringOf = (roundIndex: number, index: number): Ring => {
-    if (roundIndex === round && !view.done[roundIndex] && index !== targets[roundIndex] && view.searched.includes(index)) return "wrong";
-    const over = view.done[roundIndex];
-    if (over && index === targets[roundIndex]) return over.found ? "found" : "pointed";
-    return null;
-  };
+  }, [frames, warmup]);
 
   const scene = (roundIndex: number, leaving: boolean) => {
-    const interactive = !leaving && roundIndex === round;
+    const interactive = !leaving && roundIndex === race.round;
     const ground = warmup ? "sky" : roundIndex === 1 ? "cliff" : "fields";
     return (
-      <div key={`${roundIndex}-${leaving ? "out" : "in"}`} className="mg-balloon-spotting-scene" data-scene={roundIndex} data-leaving={leaving || undefined}
-        data-entering={!leaving && roundIndex > 0 && recent?.round === roundIndex - 1 ? true : undefined} aria-hidden={leaving || undefined}>
+      <div key={`${roundIndex}-${leaving ? "out" : "in"}`} className="mg-balloon-spotting-scene" {...race.sceneMarks(roundIndex, leaving)}>
         <Ground kind={ground} />
-        {rounds[roundIndex].map((spot, index) => {
-          const ring = ringOf(roundIndex, index);
-          const style = { left: `${spot.x}%`, top: `${spot.y}%` } as CSSProperties;
-          const marks = { "data-ring": ring ?? undefined, "data-target": index === targets[roundIndex] || undefined, "data-spot": spot.id };
-          const ref = !warmup && roundIndex === 2 ? (element: HTMLElement | null) => { if (element) people.current.set(spot.id, element); else people.current.delete(spot.id); } : undefined;
-          const drawing = <><Figure id={spot.id} /><span className="mg-balloon-spotting-ring" /></>;
-          if (!interactive) return <span key={spot.id} ref={ref} className="mg-balloon-spotting-spot mg-play-object" style={style} {...marks}>{drawing}</span>;
-          const searched = ring === "wrong";
-          return (
-            <button key={spot.id} type="button" ref={ref} className="mg-balloon-spotting-spot mg-play-object" style={style} {...marks}
-              data-testid={`minigame-spot-${index}`} data-first={index === 0 || undefined}
-              aria-disabled={!live || searched || undefined} aria-label={`${spot.labelJa}${searched ? "：違った" : ""}`}
-              onClick={(event) => {
-                if (live && !searched) search(index);
-                else if (live) kit.juice.denied(event.currentTarget);
-              }}>
-              {drawing}
-            </button>
-          );
-        })}
+        {rounds[roundIndex].map((spot, index) => race.spot({
+          roundIndex, index, id: spot.id, labelJa: spot.labelJa, className: "mg-balloon-spotting-spot mg-play-object",
+          style: { left: `${spot.x}%`, top: `${spot.y}%` }, interactive,
+          spotRef: !warmup && roundIndex === 2 ? (element) => { if (element) people.current.set(spot.id, element); else people.current.delete(spot.id); } : undefined,
+          children: <><Figure id={spot.id} /><span className="mg-balloon-spotting-ring" /></>,
+        }))}
       </div>
     );
   };
 
-  const leavingRound = !still && recent && recent.round < round && !ending ? recent.round : null;
   return (
-    <div className="mg-balloon-spotting" ref={fieldRef} data-round={round + 1} data-still={still || undefined} onPointerDown={() => active()}>
-      <div className="mg-balloon-spotting-view">
-        {leavingRound !== null && scene(leavingRound, true)}
-        {scene(round, false)}
-      </div>
+    <div className="mg-balloon-spotting" {...race.root}>
+      <div className="mg-balloon-spotting-view">{race.scenes(scene)}</div>
       <span className="mg-balloon-spotting-basket" aria-hidden="true" />
     </div>
   );
 };
 
-/** The top band: which of the three rounds. */
-const status = (view: { round: number; total: number }) => `${Math.min(view.round + 1, view.total)}/${view.total}`;
-
-/** The balloon as a search skin for a tuning (Debug's room retunes it): its game, rules, words and field. */
-export const balloonSkinFor = (tuning: BalloonTuning): SearchSkin<BalloonParams, BalloonOutcome> => ({
-  game: balloonGameFor(tuning),
-  rules: balloonRulesFor(tuning),
-  hintJa: (view) => HINTS_JA[Math.min(view.round, HINTS_JA.length - 1)],
-  buttons: [{ id: "ask", labelJa: "どこ？", hintJa: "いま探しているものがどこか、彼女に見つけてもらいます（その一つは、彼女が先に見つけたことになります）。", tone: "secondary" }],
-  autoJa: "おまかせで探しています",
-  endDelayMs: (_, still) => (still ? 700 : 1300),
-  statusJa: (view) => status(view),
-  Field: balloonFieldFor(tuning),
-});
-
-/** The practice's look as a search skin: the same game and field (they read `warmup`), its own hint, a shorter hold. */
-export const balloonWarmupSkinFor = (tuning: BalloonTuning, skin = balloonSkinFor(tuning)): SearchSkin<BalloonParams, BalloonOutcome> => ({
-  ...skin,
-  hintJa: WARMUP_HINT_JA,
-  endDelayMs: (_, still) => (still ? 500 : 800),
-});
-
 /** The balloon's play for a tuning: the three rounds, or the practice's look when the params say `warmup`. */
 export function balloonPlayFor(tuning: BalloonTuning): ComponentType<MiniGamePlayProps<BalloonParams, BalloonOutcome>> {
-  const skin = balloonSkinFor(tuning);
-  const Look = searchPlay(skin);
-  const Warmup = searchPlay(balloonWarmupSkinFor(tuning, skin));
-  return function BalloonPlay(props: MiniGamePlayProps<BalloonParams, BalloonOutcome>) {
-    return balloonWarmup(props.params) ? <Warmup {...props} /> : <Look {...props} />;
-  };
+  return searchPlayWithWarmup(searchRaceSkin({
+    game: balloonGameFor(tuning),
+    rules: balloonRulesFor(tuning),
+    hintsJa: HINTS_JA,
+    askJa: "いま探しているものがどこか、彼女に見つけてもらいます（その一つは、彼女が先に見つけたことになります）。",
+    Field: balloonFieldFor(tuning),
+  }), WARMUP_HINT_JA, balloonWarmup);
 }

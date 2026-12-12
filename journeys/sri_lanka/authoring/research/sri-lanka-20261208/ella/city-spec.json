@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": 1,
+  "cityId": "ella",
+  "nameJa": "エラ",
+  "nameEn": "Ella",
+  "themeJa": "茶畑の谷を列車が渡る高原の村",
+  "countryCode": "LK",
+  "checkedAt": "2026-12-08",
+  "transitSources": {
+    "tuk_tuk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Ella",
+        "url": "https://en.wikivoyage.org/wiki/Ella",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Get around」は、三輪タクシー（トゥクトゥク）がたくさんあると書く。ネットで頼める配車もある。"
+      }
+    ],
+    "walk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Ella",
+        "url": "https://en.wikivoyage.org/wiki/Ella",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「See」は、町からナイン・アーチ・ブリッジまで歩いて45分、リトル・アダムズ・ピークの小道まで大きな道を20分、エラ・ロックまで片道約2時間と、歩く時間を書く。"
+      }
+    ],
+    "bicycle": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Ella",
+        "url": "https://en.wikivoyage.org/wiki/Ella",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Get around」は、いちばんよいのはスクーターを借りることだと書き、貸し自転車の案内はない。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ella, Sri Lanka",
+        "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "エラは海抜1,041mの町で、まわりは雲霧林と茶畑におおわれた丘。"
+      }
+    ]
+  },
+  "hotel": {
+    "id": "ella_hotel",
+    "nameJa": "エラの宿",
+    "nameEn": "Ella Hotel",
+    "latitude": 6.8738,
+    "longitude": 81.0485,
+    "noteJa": "架空の宿。点は町の真ん中、エラ駅の南、大きな通り（エラ・ロード）の辺り（宿の多い所）。",
+    "sources": [
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "エラの宿（架空）",
+        "url": "https://en.wikivoyage.org/wiki/Ella",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "宿は架空。点は町の真ん中のパッティヤクンブラで、Wikivoyage の町の点（6.8736, 81.0490）の近く。"
+      },
+      {
+        "publisher": "Wikivoyage",
+        "title": "Ella",
+        "url": "https://en.wikivoyage.org/wiki/Ella",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "町の真ん中の通り（エラ・ロード）には店と小さなホテルとレストランが多い。大きな通りから1〜2本入ると静かだと書く。町には安いゲストハウスがあちこちにある。"
+      }
+    ]
+  },
+  "rental": null,
+  "places": [
+    {
+      "id": "ella_nine_arch_bridge",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ナイン・アーチ・ブリッジ",
+      "nameEn": "Nine Arch Bridge",
+      "latitude": 6.876954,
+      "longitude": 81.0614563,
+      "coordinateNoteJa": "OpenStreetMap の node 6708885485（Nine Arch Bridge viewpoint）。橋の西のはしを見下ろす見晴らし場所で、橋の上ではない。",
+      "descriptionJa": "エラとデモダラの間の谷にかかる、九つのアーチの鉄道橋。1919年に完成し、「空の橋」とも呼ばれる。列車が渡る時間に合わせて多くの人が集まる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1050
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ナイン・アーチ・ブリッジを訪ねる",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Nine Arch Bridge",
+          "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ナイン・アーチ・ブリッジはエラ駅とデモダラ駅の間にある鉄道の高架橋で、1919年に完成した。長さ約91m（300フィート）、高さ約24m（80フィート）、アーチは9つ。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ナイン・アーチ・ブリッジは町の東にある石の橋で、無料。町から歩いて45分（パッサラ通りから左へ下りる）。線路の上を駅から歩くこともできるが、列車の音に気をつける。朝早いほうが空いている。10時〜13時の間に列車が4本ほど通る。"
+        },
+        {
+          "publisher": "Ceylon Taxi",
+          "title": "Ella Day Tours from Rs 15,000 per Car",
+          "url": "https://ceylontaxi.lk/ella-day-tours/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ナイン・アーチ・ブリッジを列車が通る時間は日によって変わるので、運転手がその日に確かめると書く。ナイン・アーチ・ブリッジ、リトル・アダムズ・ピーク、ラーワナの滝は無料で、紅茶工場の見学は少しお金がかかる。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 6708885485（Nine Arch Bridge viewpoint）",
+          "url": "https://www.openstreetmap.org/node/6708885485",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は見晴らし場所（tourism=viewpoint）。橋（way 1427156317）のすぐ北西。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ナイン・アーチ・ブリッジ（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。橋はいつでも見られるが、茶畑と森の小道を歩いて下りる所なので、明るいうちの 9:00〜17:30 に訪ね始めるとした。いる時間 60 分（列車を待つ時間を含む）。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "木の茂った谷に、曲がった石の橋がかかる。高い柱の間に半円のアーチが並び、橋の上を線路が通る。下の斜面には畑と小さな小屋がある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dr.S.Rajivraja／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ナイン・アーチ・ブリッジ（2016年）"
+      },
+      "observations": [
+        {
+          "titleJa": "並んだアーチ",
+          "descriptionJa": "高い柱の間に、半円のアーチがいくつも並ぶ。左のはしは木に隠れている。橋のアーチは九つで、長さ約91m、高さ約24m。",
+          "region": {
+            "x": 0.17,
+            "y": 0.2,
+            "width": 0.66,
+            "height": 0.49
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nine Arch Bridge",
+              "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "ナイン・アーチ・ブリッジはエラ駅とデモダラ駅の間にある鉄道の高架橋で、1919年に完成した。長さ約91m（300フィート）、高さ約24m（80フィート）、アーチは9つ。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどの、黒っぽい柱と明るい色のアーチの内側が交互に並ぶ所。"
+        },
+        {
+          "titleJa": "曲がりながら渡る線路",
+          "descriptionJa": "橋の上の線路は大きく弧を描き、左手前で画面の下へ曲がっていく。橋は、9度の急な曲がりと急な坂に合わせて設計された。",
+          "region": {
+            "x": 0.01,
+            "y": 0.33,
+            "width": 0.42,
+            "height": 0.26
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nine Arch Bridge",
+              "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "橋は、9度の急な曲がりと急な坂に合わせて設計された。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の左の、橋の上を曲がって走る2本のレールと、左下へ続く線路。"
+        },
+        {
+          "titleJa": "橋の下の畑と小屋",
+          "descriptionJa": "橋のすぐ下の斜面に、うねの並ぶ畑と、トタン屋根の小さな小屋がある。",
+          "region": {
+            "x": 0.25,
+            "y": 0.63,
+            "width": 0.5,
+            "height": 0.37
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の下の中ほどの、茶色いうねの並ぶ斜面と、その左上の灰色の屋根の小屋。"
+        }
+      ]
+    },
+    {
+      "id": "ella_little_adams_peak",
+      "role": "main",
+      "access": "map",
+      "nameJa": "リトル・アダムズ・ピーク",
+      "nameEn": "Little Adam's Peak",
+      "latitude": 6.86505,
+      "longitude": 81.0630167,
+      "coordinateNoteJa": "OpenStreetMap の node 1105822211（Little Adam's Peak、山の頂上）。上り口ではなく頂上の点。",
+      "descriptionJa": "町の南東にある、ピラミッドのような形の高さ1,141mの山。茶畑を抜けて上り、頂上の尾根からエラ・ロックや谷を見わたせる。比べるとやさしい山歩き。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "リトル・アダムズ・ピークに登る",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "リトル・アダムズ・ピークは町の東にある、比べるとやさしい山歩き。大きな道を20分歩いて小道に入り、茶畑を横切ってから最後の上りになる。エラ・ロックとラーワナの滝がよく見え、北の向こうにニューバーグ紅茶農園が見える。混む時期は人が多い。上り口の近くにジップラインがある。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ella, Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "リトル・アダムズ・ピーク（プンチ・シュリー・パーダヤ）は、町の南東にある高さ1,141mのピラミッドの形の丘。大きなアダムズ・ピークにちなんで名づけられた。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 1105822211（Little Adam's Peak）",
+          "url": "https://www.openstreetmap.org/node/1105822211",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は山の頂上（natural=peak）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "リトル・アダムズ・ピーク（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。山はいつでも上れるが、明るいうちに下りられるよう 9:00〜17:00 に訪ね始めるとした。点は頂上なので、いる時間 60 分は、小道の上り下りの残りと頂上で休む時間。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1000,
+        "altJa": "草におおわれた、とがった山の尾根。頂上に小さな人影と木があり、左の谷の斜面には家々が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Bcd4e6／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、上の空を 240px 切り取って 1920×1200px にし。1600×1000px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ リトル・アダムズ・ピーク（2018年）"
+      },
+      "observations": [
+        {
+          "titleJa": "頂上の尾根の人影",
+          "descriptionJa": "とがった尾根の上に、小さな人影と木が見える。頂上は細い尾根になっていて、人が並んで景色を見ている。",
+          "region": {
+            "x": 0.59,
+            "y": 0.31,
+            "width": 0.26,
+            "height": 0.11
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右上の、尾根のいちばん高い所の小さな人の形と、丸い木。"
+        },
+        {
+          "titleJa": "尾根へ続く小道",
+          "descriptionJa": "右の斜面に、尾根へ上る小道が細く見え、何人かが歩いている。",
+          "region": {
+            "x": 0.77,
+            "y": 0.34,
+            "width": 0.22,
+            "height": 0.22
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の右の、草の斜面を斜めに通る白っぽい筋と、その上の小さな人の形。"
+        },
+        {
+          "titleJa": "谷に広がる家々",
+          "descriptionJa": "左の谷の斜面に、木々の間に家や道が点々と並ぶ。町は海抜1,041mの、雲霧林と茶畑の丘に囲まれた所にある。",
+          "region": {
+            "x": 0.18,
+            "y": 0.38,
+            "width": 0.33,
+            "height": 0.17
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ella, Sri Lanka",
+              "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "エラはウバ州バドゥッラ県の小さな町で、海抜1,041m。まわりの丘は雲霧林と茶畑におおわれている。「エラ・ギャップ」から南の平野を見わたせる。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の左の中ほどの、緑の斜面に散らばる白い屋根と道。"
+        }
+      ]
+    },
+    {
+      "id": "ella_halpewatte",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ウバ・ハルペワッテ紅茶工場",
+      "nameEn": "Uva Halpewatte Tea Factory",
+      "latitude": 6.8895645,
+      "longitude": 81.0347674,
+      "coordinateNoteJa": "OpenStreetMap の node 5306203490（Uva Halpewatte Tea Factory、見学の入口の辺り）。工場の建物（way 332874379）の東のはし。町の北西、直線で約2.3km（Trawell は駅から約5kmと書く）。",
+      "descriptionJa": "町の北西の丘にある、今も動いている紅茶工場。案内つきの見学で、摘んだ葉が紅茶になるまでの作り方を見て、最後に紅茶を飲みくらべる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 930
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ハルペワッテ紅茶工場を見学する",
+        "activityMinutes": 60,
+        "admissionCost": 6000
+      },
+      "sources": [
+        {
+          "publisher": "Halpé Tea（公式）",
+          "title": "Uva Halpewatte Tea Factory Tour-Ella",
+          "url": "https://www.halpetea.com/halpeteatour.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラのウバ・ハルペワッテ紅茶工場で、紅茶の作り方を見せるツアーをしている。工場ツアーは1人 3,000 ルピーで、動いている工場の案内、紅茶の飲みくらべ、工場の紅茶の店と喫茶室が入る。ツアーの時間は 8:00〜16:30。"
+        },
+        {
+          "publisher": "Halpé Tea（公式）",
+          "title": "Halpé Tea - Factory Fresh",
+          "url": "https://www.halpetea.com/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "「1971年からの家族の会社」と書く。"
+        },
+        {
+          "publisher": "Trawell.in",
+          "title": "Uva Halpewatte Tea Factory, Ella - Timings, Entry Fee, History & Artifacts",
+          "url": "https://trawell.in/sri-lanka/ella/uva-halpewatte-tea-factory",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラ駅から約5km。ウバ地方で大きな紅茶工場の一つで、年に150万kgの紅茶を作る。工場はイギリスの時代の1940年代までさかのぼる。案内つきの見学は40分〜1時間で、紅茶の種類と作り方の短い話から始まり、飲みくらべで終わる。時間は 8:00〜16:00。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 5306203490（Uva Halpewatte Tea Factory）",
+          "url": "https://www.openstreetmap.org/node/5306203490",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は見どころ（tourism=attraction）の Uva Halpewatte Tea Factory。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ハルペワッテ紅茶工場（ゲームの値）",
+          "url": "https://www.halpetea.com/halpeteatour.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。ツアーの時間 8:00〜16:30 に終わるように、訪ね始めは 9:00〜15:30 とした。いる時間 60 分（見学40分〜1時間と店）。入場料は工場ツアー 3,000 ルピー×2人＝6,000 ルピー。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "丘の斜面いっぱいに、低く刈りそろえた茶の木が段になって並び、ところどころに細い木が立つ。紅茶工場の建物は写っていない。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+        "licenseName": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "creditJa": "写真：dronepicr（Flickr）／Wikimedia Commons／CC BY 2.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ハルペワッテ紅茶工場（参考写真：エラの近くの茶畑、2016年）"
+      },
+      "observations": [
+        {
+          "titleJa": "斜面に並ぶ茶の木の列",
+          "descriptionJa": "丘の斜面に、腰の高さほどに刈りそろえた茶の木が、横に何段も列になって並ぶ（参考写真で、工場の茶畑ではない）。工場の見学では、摘みたての葉が紅茶になるまでの道のりを見せる。",
+          "region": {
+            "x": 0.4,
+            "y": 0.24,
+            "width": 0.38,
+            "height": 0.34
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "参考写真。ハルペワッテ紅茶工場の写真は Wikimedia Commons に見つからなかった。この写真の Flickr の位置情報はエラの町の南西（6.8699, 81.0437）で、工場の茶畑ではない。"
+            },
+            {
+              "publisher": "Halpé Tea（公式）",
+              "title": "Uva Halpewatte Tea Factory Tour-Ella",
+              "url": "https://www.halpetea.com/halpeteatour.html",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "エラのウバ・ハルペワッテ紅茶工場で、紅茶の作り方を見せるツアーをしている。工場ツアーは1人 3,000 ルピーで、動いている工場の案内、紅茶の飲みくらべ、工場の紅茶の店と喫茶室が入る。ツアーの時間は 8:00〜16:30。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどの、横に波打つ濃い緑の帯がいくつも重なる所。"
+        },
+        {
+          "titleJa": "茶畑の中に立つ細い木",
+          "descriptionJa": "茶の木の列の間に、細い幹の木がところどころに立っている。手前の木の幹には白い小さな札がついている。",
+          "region": {
+            "x": 0.33,
+            "y": 0.24,
+            "width": 0.2,
+            "height": 0.58
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の中ほどの左寄りの、上から下へのびる細い灰色の幹と、下のほうの白い札。"
+        }
+      ]
+    },
+    {
+      "id": "ella_horton_plains",
+      "role": "main",
+      "access": "tour",
+      "nameJa": "ホートン・プレインズ国立公園",
+      "nameEn": "Horton Plains National Park",
+      "latitude": 6.8017914,
+      "longitude": 80.8065843,
+      "coordinateNoteJa": "OpenStreetMap の node 8666424739（Horton Plains Visitor Center）。ファー・インの案内所で、ワールズ・エンドへの輪の道はここから始まる。崖（ワールズ・エンド、Wikipedia の点は約6.783, 80.793）ではない。",
+      "descriptionJa": "海抜2,100〜2,300mの草原と雲霧林の国立公園。世界遺産「スリランカの中央高地」の一部。約9kmの輪の道で、870mの崖ワールズ・エンドとベイカーの滝を巡る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 840
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ホートン・プレインズのワールズ・エンドを巡る",
+        "activityMinutes": 240,
+        "admissionCost": 23900
+      },
+      "sources": [
+        {
+          "publisher": "Amazing Lanka",
+          "title": "Horton Plains National Park",
+          "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "外国人の大人は1人25ドル、外国人のグループ料金は車1台10ドルで、合計に18%の税がかかる（2022年に決まった値で2026年も同じ）。車の入場料は別に300ルピー。国立公園は毎日 6:00〜18:00 に開き、券売り場は 6:00〜16:00、車は18:00までに出る。"
+        },
+        {
+          "publisher": "Sri Lanka View",
+          "title": "Horton Plains National Park World's End, Location, Ticket Price, Information",
+          "url": "https://www.srilankaview.com/horton_plains.htm",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "国立公園は毎日 6:00〜18:00 に開き、パッティポラとオヒヤの入口の券売り場は 6:00〜16:00。ミニ・ワールズ・エンド、ワールズ・エンド、ベイカーの滝へ歩けるのは 6:00〜14:00 だけで、霧で道が分かりにくくなるため。輪の道は約9kmで、3〜3.5時間かかる。道は、トーマス・ファーが建てた宿で今は案内所のファー・インから始まる。"
+        },
+        {
+          "publisher": "Amazing Lanka",
+          "title": "Horton Plains National Park",
+          "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ワールズ・エンドは輪の道の入口から約4km、ベイカーの滝は約3.3km。輪の道は1周約9.4kmで、どちら回りでも歩ける。霧に包まれることが多く、ワールズ・エンドは「昼前から昼過ぎ」に行くのがよいと書く。案内人なしで決まった道を歩ける、スリランカでただ一つの国立公園。バンダーラウェラかヌワラエリヤから車で約1時間半。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Horton Plains National Park",
+          "url": "https://en.wikipedia.org/wiki/Horton_Plains_National_Park",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1988年に国立公園になった（1969年から野生生物の保護区）。海抜2,100〜2,300mの山の草原と雲霧林。ワールズ・エンドは870mの切り立った崖。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Central Highlands of Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/Central_Highlands_of_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "世界遺産「スリランカの中央高地」（2010年）は、ピーク・ウィルダネス保護区、ホートン・プレインズ国立公園、ナックルズ保全林の3つからなる。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 8666424739（Horton Plains Visitor Center）",
+          "url": "https://www.openstreetmap.org/node/8666424739",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は案内所（office）の Horton Plains Visitor Center。すぐ北東に駐車場（way 461736144）がある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ホートン・プレインズ（ゲームの値）",
+          "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。輪の道に入れるのは 14:00 まで（Sri Lanka View）なので、訪ね始めは 9:00〜14:00。いる時間 240 分（約9kmの輪の道3〜3.5時間と、券・案内所）。入場料は（25ドル×2人＋グループ料金10ドル）×1.18＝70.80ドル×333ルピー＝23,576 ルピーに、車の入場料 300 ルピーを足して 23,876 ルピー、100ルピー単位に切り上げて 23,900 ルピー。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1063,
+        "altJa": "崖の上から見下ろした深い谷。左の山の斜面に白い雲がかかり、谷の底に小さな家々、右手前に崖のふちの岩とシダがある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+        "licenseName": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditJa": "写真：gωen（Flickr）／Wikimedia Commons／CC BY-SA 2.0",
+        "modificationJa": "Wikimedia Commons の 1920×1275px の縮小版を保存し、1600×1063px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ホートン・プレインズのワールズ・エンドからの眺め（2014年）"
+      },
+      "observations": [
+        {
+          "titleJa": "崖のふちに張り出した岩",
+          "descriptionJa": "右手前の、草とシダにおおわれた崖のふちから、灰色の岩が谷の上に張り出している。ワールズ・エンドは高さ約870mの切り立った崖。",
+          "region": {
+            "x": 0.82,
+            "y": 0.44,
+            "width": 0.14,
+            "height": 0.22
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:World's_End_precipice.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Horton Plains National Park",
+              "url": "https://en.wikipedia.org/wiki/Horton_Plains_National_Park",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "ワールズ・エンドは、約870m切り立った崖。"
+            },
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:World's_End_precipice.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "写真の説明に、ホートン・プレインズ国立公園のワールズ・エンドの崖からの眺めで、中央州とサバラガムワ州の境を見ていると書かれている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右の、緑の草の下に見える四角っぽい灰色の岩。"
+        },
+        {
+          "titleJa": "谷の底の家々",
+          "descriptionJa": "はるか下の谷の底に、家の屋根や細い道が小さく見える。晴れた日には、崖から南へ81km先のインド洋まで見えることがある。",
+          "region": {
+            "x": 0.48,
+            "y": 0.61,
+            "width": 0.2,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:World's_End_precipice.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "World's End, Sri Lanka",
+              "url": "https://en.wikipedia.org/wiki/World's_End,_Sri_Lanka",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "晴れた日には、南へ81km先のインド洋が見える。1km離れた所に、高さ約300mの小さな崖「ミニ・ワールズ・エンド」がある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどの下の、緑の谷底に散らばる白い屋根と、曲がった細い道。"
+        },
+        {
+          "titleJa": "斜面にかかる白い雲",
+          "descriptionJa": "左の山の斜面の、崖より低い所に白い雲がかかっている。崖は霧に包まれることが多く、霧のために輪の道を歩けるのは 14:00 までと決まっている。",
+          "region": {
+            "x": 0.0,
+            "y": 0.28,
+            "width": 0.33,
+            "height": 0.3
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:World's_End_precipice.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Amazing Lanka",
+              "title": "Horton Plains National Park",
+              "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "ワールズ・エンドは輪の道の入口から約4km、ベイカーの滝は約3.3km。輪の道は1周約9.4kmで、どちら回りでも歩ける。霧に包まれることが多く、ワールズ・エンドは「昼前から昼過ぎ」に行くのがよいと書く。案内人なしで決まった道を歩ける、スリランカでただ一つの国立公園。バンダーラウェラかヌワラエリヤから車で約1時間半。"
+            },
+            {
+              "publisher": "Sri Lanka View",
+              "title": "Horton Plains National Park World's End, Location, Ticket Price, Information",
+              "url": "https://www.srilankaview.com/horton_plains.htm",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "国立公園は毎日 6:00〜18:00 に開き、パッティポラとオヒヤの入口の券売り場は 6:00〜16:00。ミニ・ワールズ・エンド、ワールズ・エンド、ベイカーの滝へ歩けるのは 6:00〜14:00 だけで、霧で道が分かりにくくなるため。輪の道は約9kmで、3〜3.5時間かかる。道は、トーマス・ファーが建てた宿で今は案内所のファー・インから始まる。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の左の、緑の山肌の前に浮かぶ白いかたまり。"
+        }
+      ]
+    },
+    {
+      "id": "ella_station",
+      "role": "date",
+      "access": "map",
+      "nameJa": "エラ駅",
+      "nameEn": "Ella Railway Station",
+      "latitude": 6.876147,
+      "longitude": 81.0474878,
+      "coordinateNoteJa": "OpenStreetMap の node 9552182535（Ella Railway Station）。駅のホームの辺り。",
+      "descriptionJa": "1918年に開いた、山の中の線路の小さな駅。ホームは一つで、本線を走るすべての列車が止まる。",
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "エラ駅のホームで列車を待つ",
+        "activityMinutes": 30,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ella, Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラ駅は本線の75番目の駅で、コロンボから271.03km。ホームは一つで、本線のすべての列車が止まる。1918年7月に開いた。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラ駅はかわいらしい小さな駅。2025年11〜12月のサイクロン「ディトワ」で鉄道が壊れ、2026年2月の時点で、バドゥッラとエラからの列車はナヌ・オヤ（ヌワラエリヤの近く）までしか走らないと書く。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 9552182535（Ella Railway Station）",
+          "url": "https://www.openstreetmap.org/node/9552182535",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は駅（railway=station）の Ella Railway Station。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "エラ駅（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。駅はいつでも入れるとして、時間の決まりは置かない。いる時間 30 分。入場料なし（切符代は入れていない）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1065,
+        "altJa": "トタン屋根のホームに、シンハラ語・タミル語・英語で「ELLA」と書いた駅名の札がかかる。ホームで人が待ち、右に線路と草地、古い貨車が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ella_railway_station.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1278px の縮小版を保存し、1600×1065px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ エラ駅（2014年）"
+      },
+      "destination": {
+        "nameJa": "エラ駅",
+        "descriptionJa": "町の真ん中にある、ホームが一つの山の駅。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ella, Sri Lanka",
+          "url": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "町の名前のエラ（ඇල්ල）は、シンハラ語で「滝」という意味。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "コロンボからキャンディを通ってエラへ行く列車は9〜10時間かかり、景色がとてもよい。予約席は32日前から売られ、すぐに売り切れると書く。"
+        }
+      ]
+    },
+    {
+      "id": "ella_ravana_falls",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ラーワナの滝",
+      "nameEn": "Ravana Falls (Ravana Ella)",
+      "latitude": 6.8408548,
+      "longitude": 81.0545278,
+      "coordinateNoteJa": "OpenStreetMap の node 44280965（Rawana Ella Falls、滝）。エラ・ギャップを下る大きな道のわき、町の南、直線で約3.7km。近くのジップラインの点ではない。",
+      "descriptionJa": "町の南、エラ・ギャップを下る道のわきにある、高さ約25mの幅の広い滝。雨の季節は水が多く、乾いた季節は少なくなる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1050
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ラーワナの滝を見上げる",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ラーワナの滝は、エラ・ギャップを南へ下る道の約5km先にある。雨のときや雨の後はとくにみごと。バスが多く、約50ルピー。道ばたでラングールというサルの家族によく会うと書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "高さ約25mの滝で、国でいちばん幅の広い滝の一つ。ラーワナ・エラ野生生物保護区の中にあり、エラ駅から約6km。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 44280965（Rawana Ella Falls）",
+          "url": "https://www.openstreetmap.org/node/44280965",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は滝（waterway=waterfall）の Rawana Ella Falls。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ラーワナの滝（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。道ばたの滝はいつでも見られるが、明るいうちに見るとして 9:00〜17:30 に訪ね始めるとした。いる時間 45 分。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 900,
+        "altJa": "黒っぽい岩の崖を、白い水が何段にも分かれて流れ落ちる。手前は大きな岩のころがる川原、両側は草と木。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rawana_Ella_Falls_(23343682506).jpg",
+        "licenseName": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "creditJa": "写真：Ankur Panchbudhe（Flickr）／Wikimedia Commons／CC BY 2.0",
+        "modificationJa": "Wikimedia Commons の 1920×1080px の縮小版を保存し、1600×900px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ラーワナの滝（2015年）"
+      },
+      "destination": {
+        "nameJa": "ラーワナの滝",
+        "descriptionJa": "エラ・ギャップの道のわきにある、幅の広い高さ約25mの滝。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "雨の季節には、滝はしおれかけたビンロウの花のような形になると言われる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、ランカの王ラーワナがシーター姫をさらい、この滝の奥の洞窟に隠した。ラーマ王子の妃が、この滝の水がたまった池で水浴びをしたとも言われる。"
+        }
+      ]
+    },
+    {
+      "id": "ella_rock",
+      "role": "date",
+      "access": "map",
+      "nameJa": "エラ・ロック",
+      "nameEn": "Ella Rock",
+      "latitude": 6.8550355,
+      "longitude": 81.0523841,
+      "coordinateNoteJa": "OpenStreetMap の node 4683720698（Ella Rock、山の頂上）。上り口ではなく頂上の点で、町の南約2km。",
+      "descriptionJa": "町の南にそびえる岩山。線路の上と茶畑を歩いて上る、リトル・アダムズ・ピークより大変な山歩きで、頂上からまわりの山や谷を広く見わたせる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 840
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "エラ・ロックに上って谷を見下ろす",
+        "activityMinutes": 90,
+        "admissionCost": 1860
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラ・ロックはリトル・アダムズ・ピークより大変な山歩き。線路の上（最初の1.5km）と茶畑を通って片道約2時間で、景色がすばらしい。外国人は 930 ルピー（2024年の記事）。OpenStreetMap をもとにした地図のアプリで「Footpath to Ella Rock」の道をたどるとよいと書く。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 4683720698（Ella Rock）",
+          "url": "https://www.openstreetmap.org/node/4683720698",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は山の頂上（natural=peak）の Ella Rock。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "エラ・ロック（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。片道約2時間の山歩きで、暗くなる前に下りられるよう訪ね始めは 9:00〜14:00 とした。点は頂上なので、いる時間 90 分は、坂を上る分の遅れと頂上で休む時間。入場料は 930 ルピー×2人＝1,860 ルピー。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "右に、灰色の岩はだの見える緑の岩山がそびえる。左には山が重なり、谷の斜面を細い道が曲がって通る。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Abishek Palraj／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ エラ・ロック（2017年）"
+      },
+      "destination": {
+        "nameJa": "エラ・ロック",
+        "descriptionJa": "町の南にある岩山で、片道約2時間の山歩きの先に広い眺めがある。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "エラ・ロックのふもとの人たちは、ときどき山へ上る道を消して新しい道を作る。ガイドブックを見て歩く旅行者が道に迷うと、地元の人が現れて案内を申し出る、と書く。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "最初の1.5kmは線路の上を歩くので、列車の音に気をつける（列車はゆっくり走る）と書く。"
+        }
+      ]
+    },
+    {
+      "id": "ella_demodara",
+      "role": "date",
+      "access": "map",
+      "nameJa": "デモダラ駅のループ",
+      "nameEn": "Demodara Railway Station (Demodara Loop)",
+      "latitude": 6.9029776,
+      "longitude": 81.0629151,
+      "coordinateNoteJa": "OpenStreetMap の node 12628683312（Demodera、駅の止まる所）。駅のホームの辺りで、町の北北東、直線で約3.6km。",
+      "descriptionJa": "線路が丘を輪の形に回り、トンネルで自分の下をくぐる「デモダラ・ループ」で知られる駅。トンネルは駅のちょうど真下を通る。",
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "デモダラ駅で線路の輪とトンネルを見る",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Demodara railway station",
+          "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "デモダラ駅は本線の76番目の駅で、コロンボから277.71km、海抜912.5m。線路は輪を描いて自分の下をくぐり、駅の真下のトンネルから出てくる。輪は約900m、トンネルは320m。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "バドゥッラへの線路は、デモダラの村で360度の輪を描いてから自分の上を通ると書く。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 12628683312（Demodera）",
+          "url": "https://www.openstreetmap.org/node/12628683312",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は駅の止まる所（railway=stop）の Demodera。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "デモダラ駅（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。駅はいつでも入れるとして、時間の決まりは置かない。いる時間 45 分。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "緑の斜面の下の鉄の橋を、赤い客車を引いた緑の機関車が曲がりながら渡ってくる。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_approaches_Demodara_railway_station.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：AntanO／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ デモダラ駅の近くの鉄の橋（2015年）"
+      },
+      "destination": {
+        "nameJa": "デモダラ駅",
+        "descriptionJa": "線路が輪を描き、駅の真下をトンネルでくぐる山の駅。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Demodara railway station",
+          "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "輪の形の線路は、駅がトンネルのちょうど真上にある、世界でただ一つのループと言われる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Demodara railway station",
+          "url": "https://en.wikipedia.org/wiki/Demodara_railway_station",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、技師のウィマラスレンドラは、茶園の監督（カンガーニ）が頭のターバンをほどいて巻き直すのを見て、輪の線路を思いついた。"
+        }
+      ]
+    },
+    {
+      "id": "ella_dowa",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ドーワ寺院",
+      "nameEn": "Dhowa Rock Temple (Dowa Raja Maha Viharaya)",
+      "latitude": 6.8562524,
+      "longitude": 81.0222394,
+      "coordinateNoteJa": "OpenStreetMap の way 185848137（Dhowa Rajamaha Viharaya）の真ん中。バドゥッラ〜バンダーラウェラの道のわき、町の南西、直線で約3.5km。",
+      "descriptionJa": "岩の寺。2000年より前に建ったと言われ、岩の壁に彫りかけのまま残った高さ約11mの仏像と、壁画のある洞窟の堂がある。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1050
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ドーワ寺院で彫りかけの大仏を見る",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dhowa rock temple",
+          "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "バドゥッラ〜バンダーラウェラの道沿いのドーワの村の隣にある岩の寺で、バンダーラウェラの北約7.5km。紀元前1世紀にワラガンバ王が建てたと信じられ、2000年より古い。1996年に考古学の保護遺跡になった。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "「See」の欄にドーワ寺院（Dhowa Temple）が載っている。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 185848137（Dhowa Rajamaha Viharaya）",
+          "url": "https://www.openstreetmap.org/way/185848137",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は寺（amenity=place_of_worship）の Dhowa Rajamaha Viharaya。すぐ近くに仏像の点（node 5043309649）がある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ドーワ寺院（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。開いている時間と入場料を書いたページは見つからなかったので、明るいうちの 9:00〜17:30 に訪ね始めるとし、入場料は 0 にした。いる時間 45 分。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "灰色の岩の壁に、大きな仏像の顔と体が彫られている。右手前に木の幹と葉、緑の大きなジャックフルーツの実が下がる。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dowa_Rajamaha_Viharaya_2017-10-24_(20).jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ドーワ寺院の岩の仏像（2017年）"
+      },
+      "destination": {
+        "nameJa": "ドーワ寺院",
+        "descriptionJa": "岩の壁に彫りかけの大きな仏像が残る、古い岩の寺。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dhowa rock temple",
+          "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "岩の壁の仏像は高さ約11m（36フィート）で、彫りかけのまま残っている。大乗仏教の彫刻の例とされる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dhowa rock temple",
+          "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "洞窟の中の堂の入口の両側には守り神の像が立ち、一つは口に象を、もう一つは口に牛をくわえている。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dhowa rock temple",
+          "url": "https://en.wikipedia.org/wiki/Dhowa_rock_temple",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "ワラガンバ王が、南インドの軍に都アヌラーダプラを取られてウバ地方に逃れていたときに建てた寺の一つと信じられている。"
+        }
+      ]
+    },
+    {
+      "id": "ella_ravana_cave",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ラーワナの洞窟",
+      "nameEn": "Ravana Cave (Ravana Ella Cave)",
+      "latitude": 6.8643793,
+      "longitude": 81.0485407,
+      "coordinateNoteJa": "OpenStreetMap の node 2714473160（Rawana Ella Cave、洞窟の入口）。町の南約1km、ラーワナ・エラ寺の上の崖。エラ・ロックの近くの「Ravana's Cave」の点（node 1743021603）ではない。",
+      "descriptionJa": "町の南の崖にある洞窟。ラーワナ王がシーター姫を隠したという言い伝えがあり、2万5000年前に人が住んだ跡も見つかった。下の寺から長い石段を上る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "石段を上ってラーワナの洞窟に入る",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ラーワナ・エラの洞窟は、海抜1,370mの崖のふもとにある。バンダーラウェラから約11km。掘ってみると、2万5000年前に人が住んでいた跡が見つかった。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Ella",
+          "url": "https://en.wikivoyage.org/wiki/Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "ラーワナの滝へ下る道の途中に小さな寺があり、その上の洞窟に、言い伝えではシーター姫が閉じこめられていたと書く。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 2714473160（Rawana Ella Cave）",
+          "url": "https://www.openstreetmap.org/node/2714473160",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は洞窟の入口（natural=cave_entrance）。すぐ東に Rawanna Ella Temple（node 3399861826）がある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ラーワナの洞窟（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。開いている時間と入場料を書いた、読めるページは見つからなかった。明るいうちに石段を上り下りできるよう 9:00〜17:00 に訪ね始めるとし、入場料は 0 にした。いる時間 60 分（石段の上り下りを含む）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1068,
+        "altJa": "洞窟の中から入口のほうを見た眺め。黒い岩の天井の下に、外の明るい緑がのぞく。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ravana_Cave_2023-05-04.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Alexey Komarov／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1282px の縮小版を保存し、1600×1068px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "エラ ／ ラーワナの洞窟（2023年）"
+      },
+      "destination": {
+        "nameJa": "ラーワナの洞窟",
+        "descriptionJa": "町の南の崖にある、ラーワナ王の言い伝えの洞窟。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "言い伝えでは、ランカの王ラーワナが、妹の鼻を切られた仕返しにシーター姫をさらい、洞窟に隠した。記事は、ラーマーヤナの話は神話で、確かめられた歴史ではないと書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ravana Ella",
+          "url": "https://en.wikipedia.org/wiki/Ravana_Ella",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "洞窟は海抜1,370mの崖のふもとにあり、2万5000年前に人が住んでいた跡が見つかった。"
+        }
+      ]
+    }
+  ],
+  "tour": {
+    "id": "lk_ella_tour_horton_plains",
+    "titleJa": "ホートン・プレインズ国立公園への車のツアー",
+    "summaryJa": "宿から車でホートン・プレインズへ行き、ワールズ・エンドとベイカーの滝を巡る輪の道を歩いて、宿へ戻る。車と運転手、2人分の公園の入場券と車の入場料が入る。",
+    "steps": [
+      {
+        "id": "out",
+        "kind": "leg",
+        "labelJa": "車でホートン・プレインズへ",
+        "toPlaceId": "ella_horton_plains",
+        "minutes": 120,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "Ceylon Taxi",
+            "title": "Ella Day Tours from Rs 15,000 per Car",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "エラからのホートン・プレインズの日帰りツアーは8〜9時間・87km。朝のほうが晴れているので、4時にエラを出て、6時に公園の門に着き、約9kmの輪の道を歩く。エラに戻るのは13時ごろ。車代はセダン（3人まで）で 23,500 ルピー。入場券は入らず、公園の券は1人25ドルと18%の税、車の料金が少しかかる。"
+          },
+          {
+            "publisher": "Amazing Lanka",
+            "title": "Horton Plains National Park",
+            "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "ホートン・プレインズへは、バンダーラウェラかヌワラエリヤから車で約1時間半。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "エラからホートン・プレインズへの車の時間（ゲームの値）",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ゲームの値。Ceylon Taxi のツアーは4時に出て6時に門に着く（約2時間）。Amazing Lanka はエラの手前のバンダーラウェラから約1時間半と書く。FOSSGIS の車の経路（OpenStreetMap）は宿の点から案内所まで48.3km・61分と出たが、山の細い道なので短すぎると考え、120分にした。"
+          }
+        ]
+      },
+      {
+        "id": "visit",
+        "kind": "event",
+        "eventId": "lk_ella_main_horton_plains"
+      },
+      {
+        "id": "back",
+        "kind": "leg",
+        "labelJa": "車で宿へ",
+        "toPlaceId": "ella_hotel",
+        "minutes": 120,
+        "vehicle": {
+          "kind": "car",
+          "movingJa": "ツアーの車で移動中"
+        },
+        "estimation": "game_model",
+        "sources": [
+          {
+            "publisher": "Ceylon Taxi",
+            "title": "Ella Day Tours from Rs 15,000 per Car",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "エラからのホートン・プレインズの日帰りツアーは8〜9時間・87km。朝のほうが晴れているので、4時にエラを出て、6時に公園の門に着き、約9kmの輪の道を歩く。エラに戻るのは13時ごろ。車代はセダン（3人まで）で 23,500 ルピー。入場券は入らず、公園の券は1人25ドルと18%の税、車の料金が少しかかる。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ホートン・プレインズからエラへの車の時間（ゲームの値）",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ゲームの値。行きと同じ120分。9:00に宿を出て11:00に着き、240分歩いて15:00に出ると、17:00に宿に戻る。"
+          }
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "id": "web",
+        "channel": "web",
+        "sellerJa": "配車サイト",
+        "summaryJa": "配車サイトで運転手つきの車を1日借り、公園の券は門で買う。",
+        "price": 47400,
+        "sources": [
+          {
+            "publisher": "Ceylon Taxi",
+            "title": "Ella Day Tours from Rs 15,000 per Car",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "エラからのホートン・プレインズの日帰りツアーは8〜9時間・87km。朝のほうが晴れているので、4時にエラを出て、6時に公園の門に着き、約9kmの輪の道を歩く。エラに戻るのは13時ごろ。車代はセダン（3人まで）で 23,500 ルピー。入場券は入らず、公園の券は1人25ドルと18%の税、車の料金が少しかかる。"
+          },
+          {
+            "publisher": "Amazing Lanka",
+            "title": "Horton Plains National Park",
+            "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "外国人の大人は1人25ドル、外国人のグループ料金は車1台10ドルで、合計に18%の税がかかる（2022年に決まった値で2026年も同じ）。車の入場料は別に300ルピー。国立公園は毎日 6:00〜18:00 に開き、券売り場は 6:00〜16:00、車は18:00までに出る。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "配車サイトのツアーの値段（ゲームの値）",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ゲームの値。Ceylon Taxi のセダンの車代 23,500 ルピーに、2人分の公園の券と車の入場料 23,900 ルピーを足して 47,400 ルピー。"
+          }
+        ]
+      },
+      {
+        "id": "hotel_desk",
+        "channel": "desk",
+        "sellerJa": "ホテルのフロント",
+        "summaryJa": "宿のフロントで、運転手つきの車と公園の券をまとめて頼む。",
+        "placeIds": [
+          "ella_hotel"
+        ],
+        "price": 50000,
+        "sources": [
+          {
+            "publisher": "Ceylon Taxi",
+            "title": "Ella Day Tours from Rs 15,000 per Car",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "エラからのホートン・プレインズの日帰りツアーは8〜9時間・87km。朝のほうが晴れているので、4時にエラを出て、6時に公園の門に着き、約9kmの輪の道を歩く。エラに戻るのは13時ごろ。車代はセダン（3人まで）で 23,500 ルピー。入場券は入らず、公園の券は1人25ドルと18%の税、車の料金が少しかかる。"
+          },
+          {
+            "publisher": "Amazing Lanka",
+            "title": "Horton Plains National Park",
+            "url": "https://amazinglanka.com/wp/horton-plains-national-park/",
+            "checkedAt": "2026-12-08",
+            "claimType": "documented_fact",
+            "claimJa": "外国人の大人は1人25ドル、外国人のグループ料金は車1台10ドルで、合計に18%の税がかかる（2022年に決まった値で2026年も同じ）。車の入場料は別に300ルピー。国立公園は毎日 6:00〜18:00 に開き、券売り場は 6:00〜16:00、車は18:00までに出る。"
+          },
+          {
+            "publisher": "Dreamscape ゲーム編集",
+            "title": "ホテルのフロントのツアーの値段（ゲームの値）",
+            "url": "https://ceylontaxi.lk/ella-day-tours/",
+            "checkedAt": "2026-12-08",
+            "claimType": "hypothesis",
+            "claimJa": "ゲームの値。配車サイトの 47,400 ルピーに、宿が手配する分として約5%を足し、1,000ルピー単位に切り上げて 50,000 ルピー。宿で頼むツアーの値段を書いたページは見つからなかった。"
+          }
+        ]
+      }
+    ]
+  }
+}

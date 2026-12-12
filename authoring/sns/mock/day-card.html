@@ -90,7 +90,7 @@
     const el = document.createElement("section");
     el.innerHTML = `<div class="day"><span>${day.title}</span><span class="rule"></span><button class="met" aria-label="この日に会った人">${day.met.map((f) => `<img src="img/face_${f}.jpg" alt="">`).join("")}<span class="chev">›</span></button></div>
       <div class="viewport"><div class="strip">${slides.map((s) => { const post = day.posts[s.p]; return `
-        <figure class="print"><div class="photo"><img src="../../../content/journeys/golden_triangle/public/assets/album/${s.id}.webp" alt="">
+        <figure class="print"><div class="photo"><img src="../../../journeys/golden_triangle/content/public/assets/album/${s.id}.webp" alt="">
           <span class="who"><img class="face" src="img/face_heroine.jpg" alt="">あゆみ</span>
           <span class="where">${post.where}</span></div>
           <figcaption class="says">${post.says}</figcaption></figure>`; }).join("")}</div>

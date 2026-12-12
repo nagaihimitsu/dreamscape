@@ -75,7 +75,7 @@
    see-through, with a soft shadow that keeps them seen over a light picture, on no ground of their own; each still a
    44-px press. A faint round ground shows under the finger or the focus, and under 高速送り while it runs. Their words
    are their names for screen readers and voice control (dialogue-tool-word). The row is the scene's own (a child of
-   .vn-scene or .battle-screen, after the talk); the window keeps --vn-controls-row above the scene's foot for it. */
+   .vn-scene, after the talk); the window keeps --vn-controls-row above the scene's foot for it. */
 .dialogue-controls {
   position: absolute;
   z-index: 2;

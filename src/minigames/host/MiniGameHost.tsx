@@ -440,12 +440,10 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
 
   const kit = useMemo<MiniGameKit>(() => ({ juice, react, practice: !!run?.practice, still, end, decided }), [juice, react, run?.practice, still, end, decided]);
   // Her figure on the field follows her reactions (the line's own face before any: docs/13, group2 H4).
-  const heroineEmotion = emotion ?? cast.heroine.emotion;
-  const { sceneId, cityId } = cast.heroine;
-  const heroine = useMemo(() => <CharacterFigure characterId="heroine" emotion={heroineEmotion} sceneId={sceneId} cityId={cityId} />,
-    [heroineEmotion, sceneId, cityId]);
+  const heroineEmotion = emotion ?? cast.heroineEmotion;
+  const heroine = useMemo(() => <CharacterFigure characterId="heroine" emotion={heroineEmotion} />, [heroineEmotion]);
   const playCast = useMemo<MiniGameCast>(() => ({ heroine, ...(cast.person ? { person: cast.person } : {}) }), [heroine, cast.person]);
-  const face = (kind: MiniGameReaction) => <CharacterFace characterId="heroine" emotion={REACTION_EMOTION[kind]} sceneId={sceneId} cityId={cityId} />;
+  const face = (kind: MiniGameReaction) => <CharacterFace characterId="heroine" emotion={REACTION_EMOTION[kind]} />;
 
   if (!definition) return null;
   const outcomeOf = (outcome: string) => definition.outcomes.find((item) => item.id === outcome);

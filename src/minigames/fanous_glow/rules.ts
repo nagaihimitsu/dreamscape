@@ -1,5 +1,6 @@
-import type { MiniGameRating, MiniGameRules } from "../contract";
-import { searchEnding, searchRules, type SearchEnding, type SearchGame, type SearchRecord, type SearchSetup } from "../engines/search/engine";
+import type { MiniGameRules } from "../contract";
+import type { SearchEnding, SearchGame, SearchRecord, SearchSetup } from "../engines/search/engine";
+import { SEARCH_RACE_ASK, searchRaceRules, searchRaceSetup } from "../engines/search/race";
 
 // The lantern stall's pattern game (docs/13 2.4): a search skin of two rounds. In a Khan el-Khalili lane the seller has lit
 // his lanterns, and the pierced windows throw their patterns on the board wall behind. The heroine asks about one of them
@@ -100,23 +101,12 @@ export function fanousFairness(tuning: FanousTuning): string[] {
   return problems;
 }
 
-const ASK = "ask";
-
-export const fanousSetupFor = (tuning: FanousTuning) => (params: FanousParams): SearchSetup => ({
-  rounds: fanousWarmup(params)
-    ? [{ spots: FANOUS_WARMUP_SPOTS.length, targets: [FANOUS_WARMUP_TARGET], limitMs: FANOUS_WARMUP_MS }]
-    : [
-      { spots: FANOUS_ROUND_1.length, targets: [FANOUS_TARGETS[0]], limitMs: Math.max(1, Math.round(tuning.herMs1)) },
-      { spots: FANOUS_ROUND_2.length, targets: [FANOUS_TARGETS[1]], limitMs: Math.max(1, Math.round(tuning.herMs2)) },
-    ],
-  // A wrong one is only a look: the player looks at the next.
-  wrongLimit: null,
-  buttons: [{ id: ASK, presses: 1, ends: "round" }],
-  timeLimitMs: null,
-  // Her own time runs every round: doing nothing is waiting for her.
-  idleMs: null,
-  idleEnds: "round",
-});
+export const fanousSetupFor = (tuning: FanousTuning) => (params: FanousParams): SearchSetup => searchRaceSetup(fanousWarmup(params)
+  ? [{ spots: FANOUS_WARMUP_SPOTS.length, target: FANOUS_WARMUP_TARGET, limitMs: FANOUS_WARMUP_MS }]
+  : [
+    { spots: FANOUS_ROUND_1.length, target: FANOUS_TARGETS[0], limitMs: tuning.herMs1 },
+    { spots: FANOUS_ROUND_2.length, target: FANOUS_TARGETS[1], limitMs: tuning.herMs2 },
+  ]);
 
 /** The wrong looks from which both finds are `found_slow`. */
 export const FANOUS_SLOW_LOOKS = 2;
@@ -134,31 +124,11 @@ export const fanousGameFor = (tuning: FanousTuning): SearchGame<FanousParams, Fa
     switch (outcome) {
       case "found": return { kind: "found", misses: 0 };
       case "found_slow": return { kind: "found", misses: FANOUS_SLOW_LOOKS };
-      case "pointed": return { kind: "button", button: ASK };
+      case "pointed": return { kind: "button", button: SEARCH_RACE_ASK };
     }
   },
 });
 
-/**
- * How the game went (the result card's ★ only; never saved, never Ink), in step with the outcome: both found with no
- * wrong look within the time ★3, both found ★2, one found ★1, none not rated.
- */
-export function fanousRating(record: SearchRecord, params: FanousParams, tuning: FanousTuning): MiniGameRating | null {
-  const setup = fanousSetupFor(tuning)(params);
-  const ending = searchEnding(record, setup);
-  const rounds = setup.rounds.length;
-  const helped = ending.kind === "found" || ending.kind === "helped" ? ending.helped : rounds;
-  const found = rounds - helped;
-  if (found <= 0) return null;
-  if (found < rounds) return { stars: 1, scoreJa: `${rounds}つのうち${found}つ、先に見つけた` };
-  const endMs = typeof record?.endMs === "number" && Number.isFinite(record.endMs) ? record.endMs : null;
-  const seconds = endMs === null ? null : `${(Math.ceil(endMs / 100) / 10).toFixed(1)}秒`;
-  if (ending.misses === 0 && endMs !== null && endMs <= tuning.starMs) return { stars: 3, ...(seconds ? { scoreJa: `${seconds}で全部` } : {}) };
-  const looked = ending.misses > 0 ? `・見間違い ${ending.misses}` : "";
-  return { stars: 2, ...(seconds ? { scoreJa: `${seconds}${looked}（★3は見間違いなしで${(tuning.starMs / 1000).toFixed(1)}秒まで）` } : {}) };
-}
-
-export function fanousRulesFor(tuning: FanousTuning): MiniGameRules<FanousParams, FanousOutcome, SearchRecord> {
-  return { ...searchRules(fanousGameFor(tuning)), rate: (record, params) => fanousRating(record, params, tuning) };
-}
+export const fanousRulesFor = (tuning: FanousTuning): MiniGameRules<FanousParams, FanousOutcome, SearchRecord> =>
+  searchRaceRules(fanousGameFor(tuning), tuning.starMs);
 export const fanousRules = fanousRulesFor(FANOUS_TUNING);

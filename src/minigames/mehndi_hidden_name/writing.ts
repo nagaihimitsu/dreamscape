@@ -1,6 +1,6 @@
 // The player's name as the mehndi's writing (docs/13 2.10). The user's decisions: 2026-11-16 (案A: no Japanese letters in
 // the pattern, the name in Latin letters in a hand of its own) and 2026-11-17 (「フォントはFasol SPにしましょう」). The hand
-// (the name's, and that of the decorations made of its letters: marks.ts) is Fasol SP Demo by Sasha Pavljenko, bundled
+// (the name's) is Fasol SP Demo by Sasha Pavljenko, bundled
 // with the game as the unmodified file fonts/FasolSPDemo.otf under its demo licence (fonts/LICENSE-FasolSP.txt). skin.css
 // declares it for the letters A–Z, a–z and the space only (its unicode-range): the demo draws an advert ("GET FULL FONT")
 // in place of digits and punctuation, and a letter with marks (é, ø) without its marks, so a hyphen, an apostrophe or a

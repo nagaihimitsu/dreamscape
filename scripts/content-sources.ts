@@ -1,23 +1,42 @@
 import type { PostsSource } from "./sns-posts";
+import { readScenarioBlocks, type QuizBlock } from "./quiz-blocks";
+import { blockEntry, joinEntry, registrationKind, REGISTRATION_KINDS, type RegistrationKind } from "./registration-blocks";
+import { knotNamesOf } from "./place-files";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema, type JourneyCatalog } from "../src/content/journey-catalog";
+import { isObject } from "../src/content/json-object";
 import { localIssuePath, mergeCatalog, sourceFileOf, type CatalogSource, type MergedCatalog } from "./catalog-merge";
 import { schemaIssueLines, schemaIssues, type SchemaIssue } from "./content-validation-utils";
 import {
   absentCatalog,
   CATALOG_RULES,
+  CITY_DATA_SECTIONS,
   classifyContentFile,
   compareLayerFiles,
   CONTENT_DIRECTORY,
   coreLayerDirectory,
+  defaultSchemaVersion,
+  DATA_SECTIONS,
+  JOURNEY_AUTHORING_DIRECTORY,
   JOURNEY_CATALOG_KIND,
+  JOURNEY_SCENARIO_FILE,
+  CITIES_DIRECTORY,
+  isImageFile,
+  PHOTO_FOLDERS_EN,
+  PHOTO_FOLDERS_JA,
+  PHOTOS_DIRECTORY,
+  photoServedPath,
+  scenarioStoryId,
+  JOURNEY_CONTENT_DIRECTORY,
+  journeyContentPath,
   JOURNEYS_DIRECTORY,
   journeysDirectory,
   MANIFEST_FILE,
   MANIFEST_ONLY_KEYS,
   toPosix,
   type CatalogKind,
+  type DataSection,
   type LayerType,
 } from "./content-layout";
 
@@ -31,33 +50,41 @@ export type ContentLayer = { id: string; type: LayerType; directory: string };
 /** A journey folder's `manifest.json` (unvalidated apart from id, order and schemaVersion). */
 export type JourneyManifest = { id: string; order: number; directory: string; file: string; data: Record<string, unknown> };
 /**
- * A city file and the travel files next to it in the same layer: their paths,
- * their parsed (unvalidated) JSON and their bytes, which the generated mirror
- * copies unchanged.
+ * A city of a journey: its data file (`cities/<city>/<city>.data.json`) and the parsed (unvalidated) sections of it the
+ * city needs: the city (`city`), its map (`travel`), its hotel and budget settings (`travelSettings`) and its transit ledger
+ * (`transit`, undefined when the city has none; it never reaches the game).
  */
-export type CitySource = {
-  id: string; layer: string;
-  file: string; travelFile: string; settingsFile: string;
-  /** Where the city's transit ledger is (or belongs): `travel/<city>-transit.json` of its layer. */
-  transitFile: string;
-  data: unknown; travel: unknown; settings: unknown;
-  /** The parsed transit ledger, or undefined when the city has none (it never reaches the game). */
-  transit: unknown;
-  bytes: { city: Buffer; travel: Buffer; settings: Buffer };
+export type CitySource = { id: string; layer: string; file: string; data: unknown; travel: unknown; settings: unknown; transit: unknown };
+/**
+ * An Ink file: `text` as written, `source` the Ink of it (its blocks read out: scripts/quiz-blocks.ts), `quizBlocks`
+ * the questions of its quiz blocks and `registrations` the catalog entries of its registration blocks (only the fields the
+ * blocks write: scripts/registration-blocks.ts); `cityId`: the city whose folder holds it (none: the journey folder's root
+ * or the core layer).
+ */
+export type StorySource = {
+  id: string; file: string; layer: string; source: string; text: string; quizBlocks: QuizBlock[]; registrations: RegistrationEntry[]; cityId?: string;
 };
-/** An Ink file and its text. */
-export type StorySource = { id: string; file: string; layer: string; source: string };
-/** A quiz file and its parsed (unvalidated) JSON. */
-/** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
-export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
-export type QuizSource = { file: string; layer: string; example: boolean; data: unknown };
-/** A tour file (`tours/<id>.json` of a journey folder; tour design stage 2a), its file name's ID and its parsed (unvalidated) JSON. */
+/** A registration block's entry (its own fields), `line` the block's first line in the story. */
+export type RegistrationEntry = { kind: RegistrationKind; id: string; line: number; entry: Record<string, unknown> };
+/**
+ * An English file (`<name>.en.ink`, `<name>.en.json`): the English of the layer's source file `source` beside it (a path
+ * relative to the layer), as written (`text`; docs/16 stage 4d, scripts/english.ts).
+ */
+export type EnglishSource = { file: string; layer: string; source: string; text: string };
+/**
+ * A scene's quiz (docs/17 stage 2): the quiz blocks of a knot (content:build checks that it is a `# scene` knot), in order,
+ * each with its sources (parsed, unvalidated JSON of the question schema).
+ */
+export type SceneQuizSource = { file: string; layer: string; knot: string; line: number; questions: unknown[] };
+/** A tour of a city's data file (`tours`; tour design stage 2a), its ID and its parsed (unvalidated) JSON. */
 export type TourSource = { file: string; layer: string; id: string; data: unknown };
+/** A data file of a journey (journey.data.json or a city's), parsed: its sections (DATA_SECTIONS). */
+export type DataFileSource = { file: string; layer: string; cityId?: string; data: Record<string, unknown> };
 
 /**
  * The content files of a repository as read from disk: every file below
  * `content/` and `public/` (dot entries skipped), keyed by its posix path
- * relative to `root` (e.g. `content/journeys/milano/manifest.json`), with the
+ * relative to `root` (e.g. `journeys/milano/content/manifest.json`), with the
  * bytes of each data file (`.json` and `.ink` outside the journeys' `public/`
  * folders) and null for the files that are only listed (images, notes).
  */
@@ -65,18 +92,19 @@ export type ContentTree = {
   root: string;
   /**
    * Journey folder names (= journey IDs), sorted: every folder directly below
-   * `content/journeys/` (dot folders skipped) and every extra journey folder.
+   * `journeys/` that has a `content/` folder (dot folders skipped) and every
+   * extra journey folder.
    */
   journeyFolders: string[];
   /**
-   * Extra journey folders outside `content/journeys/` (ContentLoadOptions):
+   * Extra journey folders outside `journeys/` (ContentLoadOptions):
    * journey ID → the folder's posix path relative to `root`.
    */
   extraJourneyFolders?: Readonly<Record<string, string>>;
   files: ReadonlyMap<string, Buffer | null>;
   /**
    * The voices recorded up to a name the player sets (2026-11-17): voice ID → what each says, from each journey's
-   * authoring/journeys/<journeyId>/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
+   * journeys/<journeyId>/authoring/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
    * voice's `# voice:` stand on a line with a name (voice-files.ts checkVoiceTags). Read with the tree, so a check of
    * the tree (and of a tree changed in memory) has it; a copy of content/ without these files has none.
    */
@@ -87,9 +115,9 @@ export type ContentTree = {
 
 export type ContentLoadOptions = {
   /**
-   * Journey folders outside `content/journeys/` that are loaded as journey
+   * Journey folders outside `journeys/` that are loaded as journey
    * layers too (paths relative to `root`, or absolute, inside `root` but not
-   * inside `content/`; the folder name is the journey ID). Only explicit
+   * inside `content/` or `journeys/`; the folder name is the journey ID). Only explicit
    * callers pass them: `content:build --with-sample` passes the sample journey
    * (SAMPLE_JOURNEY_DIRECTORY); the authoring tools never do.
    */
@@ -109,15 +137,21 @@ export type ContentSources = {
   catalogs: Partial<Record<CatalogKind, MergedCatalog>>;
   cities: CitySource[];
   storyFiles: StorySource[];
-  /** The SNS's posts files (`stories/posts/<city>.ink` of a journey folder; scripts/sns-posts.ts). Absent: none. */
+  /** The SNS's posts files (`cities/<city>/posts.ink` of a journey folder; scripts/sns-posts.ts). Absent: none. */
   postFiles?: PostsSource[];
-  quizFiles: QuizSource[];
+  /** The scenes' quizzes (docs/17 stage 2): the quiz blocks of each knot. */
+  sceneQuizzes: SceneQuizSource[];
+  /** Each knot's story ID (docs/16 stage 4c-3): a scene's address is its knot's name, one in all the stories read. */
+  knotFiles: ReadonlyMap<string, string>;
   tourFiles: TourSource[];
-  /** The English files (`en/**` of each layer; scripts/english.ts). Absent: none. */
+  /** The English files (`<name>.en.ink`, `<name>.en.json` beside their source files; scripts/english.ts). Absent: none. */
   englishFiles?: EnglishSource[];
-  /** Static file roots served by the game: root `public/`, then each journey's `public/` that has files. */
-  publicRoots: string[];
-  /** Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file, in root order. */
+  /** The journeys' data files, in the order their parts of a catalog join (layer, then the journey's before its cities' in manifest order). */
+  dataFiles: DataFileSource[];
+  /**
+   * Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file. The root `public/`'s first, then each
+   * journey's (its `public/` and its photos folders, docs/16 stage 4c-4), in layer order; a layer's in the order of their paths.
+   */
   publicFiles: ReadonlyMap<string, string>;
   /** What was read; selectJourneys assembles a part of it again. */
   tree: ContentTree;
@@ -126,7 +160,7 @@ export type ContentSources = {
 type LayerFile = { layer: ContentLayer; layerIndex: number; relative: string; file: string; bytes: Buffer | null };
 
 const CONTENT_PREFIX = `${CONTENT_DIRECTORY}/`;
-const JOURNEYS_PREFIX = `${CONTENT_DIRECTORY}/${JOURNEYS_DIRECTORY}/`;
+const JOURNEYS_PREFIX = `${JOURNEYS_DIRECTORY}/`;
 const PUBLIC_PREFIX = "public/";
 
 function parseJson(file: string, bytes: Buffer): unknown {
@@ -147,39 +181,38 @@ export function listFiles(directory: string, skipDirectory: (relative: string) =
   });
 }
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-/** The posix folder of a journey of `tree`, relative to its root (`content/journeys/<id>` or an extra folder). */
+/** The posix folder of a journey's content layer in `tree`, relative to its root (`journeys/<id>/content` or an extra folder). */
 export function journeyFolderPath(tree: Pick<ContentTree, "extraJourneyFolders">, journeyId: string): string {
-  return tree.extraJourneyFolders?.[journeyId] ?? `${JOURNEYS_PREFIX}${journeyId}`;
+  return tree.extraJourneyFolders?.[journeyId] ?? journeyContentPath(journeyId);
 }
 
 /**
- * The journey folder a tree path lies in (`content/journeys/<id>/…` or an
- * extra journey folder) and the path relative to that folder, if any.
+ * The journey whose content layer a tree path lies in (`journeys/<id>/content/…`
+ * or an extra journey folder) and the path relative to that layer, if any.
  */
 export function journeyFileOf(tree: Pick<ContentTree, "extraJourneyFolders">, treePath: string): { journey: string; relative: string } | undefined {
   if (treePath.startsWith(JOURNEYS_PREFIX)) {
     const rest = treePath.slice(JOURNEYS_PREFIX.length);
     const slash = rest.indexOf("/");
-    return slash > 0 ? { journey: rest.slice(0, slash), relative: rest.slice(slash + 1) } : undefined;
+    const layer = `${JOURNEY_CONTENT_DIRECTORY}/`;
+    return slash > 0 && rest.startsWith(layer, slash + 1) && rest.length > slash + 1 + layer.length
+      ? { journey: rest.slice(0, slash), relative: rest.slice(slash + 1 + layer.length) } : undefined;
   }
   for (const [journey, folder] of Object.entries(tree.extraJourneyFolders ?? {}))
     if (treePath.startsWith(`${folder}/`)) return { journey, relative: treePath.slice(folder.length + 1) };
   return undefined;
 }
 
-/** Data files are read; images (a journey's `public/`) and notes are only listed. `relative` is the path inside its journey folder. */
+/** Data files are read; a journey's served files (its `public/`, its photos) and notes are only listed. `relative` is the path inside its journey folder. */
 function isDataFile(treePath: string, journey: { relative: string } | undefined): boolean {
   if (!treePath.endsWith(".json") && !treePath.endsWith(".ink")) return false;
-  return !journey || !journey.relative.startsWith(PUBLIC_PREFIX);
+  return !journey || (!journey.relative.startsWith(PUBLIC_PREFIX) && photoServedPath(journey.relative) === undefined);
 }
 
 /**
  * The extra journey folders of `root` (ContentLoadOptions) as journey ID →
  * posix path relative to `root`. Each must be an existing folder inside
- * `root`, outside `content/`, named like no other journey folder.
+ * `root`, outside `content/` and `journeys/`, named like no other journey folder.
  */
 function resolveExtraJourneyFolders(root: string, directories: readonly string[], journeyFolders: readonly string[]): Record<string, string> {
   const folders: Record<string, string> = {};
@@ -187,10 +220,11 @@ function resolveExtraJourneyFolders(root: string, directories: readonly string[]
     const absolute = path.resolve(root, directory);
     const relative = toPosix(path.relative(root, absolute));
     const id = path.basename(absolute);
-    if (!relative || relative.startsWith("../") || relative === ".." || path.isAbsolute(relative) || relative === CONTENT_DIRECTORY || relative.startsWith(CONTENT_PREFIX))
-      throw new Error(`Extra journey folder must lie inside ${root} and outside content/: ${directory}`);
+    if (!relative || relative.startsWith("../") || relative === ".." || path.isAbsolute(relative) || relative === CONTENT_DIRECTORY || relative.startsWith(CONTENT_PREFIX) ||
+      relative === JOURNEYS_DIRECTORY || relative.startsWith(JOURNEYS_PREFIX))
+      throw new Error(`Extra journey folder must lie inside ${root} and outside content/ and journeys/: ${directory}`);
     if (!existsSync(absolute) || !statSync(absolute).isDirectory()) throw new Error(`Missing extra journey folder: ${absolute}`);
-    const other = journeyFolders.includes(id) ? `${JOURNEYS_PREFIX}${id}` : folders[id];
+    const other = journeyFolders.includes(id) ? journeyContentPath(id) : folders[id];
     if (other) throw new Error(`Journey folder ${id} exists twice: ${other} and ${relative}`);
     folders[id] = relative;
   }
@@ -198,18 +232,40 @@ function resolveExtraJourneyFolders(root: string, directories: readonly string[]
 }
 
 /**
- * Read the content of `root` from disk: every file below `content/` and
- * `public/` and in the extra journey folders, data files with their bytes.
+ * The journey folders of `root`, by ID, sorted: the folders below `journeys/`
+ * (dot folders skipped) that have a `content/` folder. One with only drafts
+ * (`authoring/`) is not a journey yet.
+ */
+export function journeyFolderIds(root: string): string[] {
+  const journeys = journeysDirectory(root);
+  if (!existsSync(journeys)) return [];
+  return readdirSync(journeys, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") &&
+      statSync(path.join(journeys, entry.name, JOURNEY_CONTENT_DIRECTORY), { throwIfNoEntry: false })?.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+/**
+ * What content:build reads below `root`, relative to it: the core layer
+ * (`content`), each journey's content layer (`journeys/<journeyId>/content`)
+ * and the shared `public`. The tools that build in a staging copy
+ * (journey:release) copy these and fingerprint them.
+ */
+export function contentInputFolders(root: string): string[] {
+  return [CONTENT_DIRECTORY, ...journeyFolderIds(root).map(journeyContentPath), "public"];
+}
+
+/**
+ * Read the content of `root` from disk: every file below `content/`, each
+ * journey's `journeys/<id>/content/` and `public/` and in the extra journey
+ * folders, data files with their bytes. The journey folders are those of
+ * journeyFolderIds.
  * With `scope` "manifests" only the journey folders and their manifests are
  * read (for readJourneyManifests).
  */
 export function readContentTree(root: string, scope: "all" | "manifests" = "all", options: ContentLoadOptions = {}): ContentTree {
-  const journeys = journeysDirectory(root);
-  const contentFolders = existsSync(journeys)
-    ? readdirSync(journeys, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
-      .map((entry) => entry.name)
-    : [];
+  const contentFolders = journeyFolderIds(root);
   const extra = resolveExtraJourneyFolders(root, options.extraJourneyDirectories ?? [], contentFolders);
   const tree = {
     root,
@@ -228,6 +284,7 @@ export function readContentTree(root: string, scope: "all" | "manifests" = "all"
   const voiceRecords = voiceRecordsOf(root, tree.journeyFolders);
   const add = (treePath: string) => files.set(treePath, isDataFile(treePath, journeyFileOf(tree, treePath)) ? readFileSync(path.join(root, treePath)) : null);
   for (const relative of listFiles(coreLayerDirectory(root))) add(`${CONTENT_PREFIX}${relative}`);
+  for (const id of contentFolders) for (const relative of listFiles(path.join(root, journeyContentPath(id)))) add(`${journeyContentPath(id)}/${relative}`);
   for (const folder of Object.values(extra)) for (const relative of listFiles(path.join(root, folder))) add(`${folder}/${relative}`);
   const shared = path.join(root, "public");
   if (existsSync(shared)) for (const relative of listFiles(shared)) files.set(`${PUBLIC_PREFIX}${relative}`, null);
@@ -236,7 +293,7 @@ export function readContentTree(root: string, scope: "all" | "manifests" = "all"
 }
 
 /** A journey's recorded.json (voice-records.ts: voiceRecordsFolder + RECORDED_FILE). */
-export const recordedVoicesFile = (journeyId: string) => `authoring/journeys/${journeyId}/voice/recorded.json`;
+export const recordedVoicesFile = (journeyId: string) => `${JOURNEYS_DIRECTORY}/${journeyId}/${JOURNEY_AUTHORING_DIRECTORY}/voice/recorded.json`;
 
 /**
  * What the journeys' recorded.json files (voice-records.ts) say about the voices recorded up to a name the player sets:
@@ -323,7 +380,7 @@ function manifestsFromTree(tree: ContentTree): JourneyManifest[] {
 }
 
 /**
- * Every journey folder below `content/journeys/` (and every extra journey
+ * Every journey of `journeys/` (its `content/` folder, and every extra journey
  * folder of `options`) with its `manifest.json`, sorted by the manifest
  * `order` (reads only the manifests).
  */
@@ -345,7 +402,7 @@ export function journeyCatalogFromManifests(manifests: readonly JourneyManifest[
 /** Without any journey folder there is nothing to play; name the file that registers one. */
 export function requireJourneyManifests(manifests: readonly JourneyManifest[]): void {
   if (!manifests.length)
-    throw new Error("旅行編が登録されていません: content/journeys/<旅行編ID>/manifest.json を追加してください（No journey folder with a manifest.json below content/journeys/）。");
+    throw new Error("旅行編が登録されていません: journeys/<旅行編ID>/content/manifest.json を追加してください（No journey folder with a content/manifest.json below journeys/）。");
 }
 
 /** The validated journey catalog of loaded sources (generated from the journey manifests). */
@@ -361,8 +418,8 @@ export function readJourneyCatalog(root: string): JourneyCatalog {
 }
 
 /**
- * Content layers: the core layer (`content/` without the journey folders),
- * then every journey folder (below `content/journeys/` and the extra ones)
+ * Content layers: the core layer (`content/`), then every journey's content
+ * layer (`journeys/<journeyId>/content/` and the extra journey folders)
  * in manifest order.
  */
 export function contentLayers(root: string, manifests = readJourneyManifests(root)): ContentLayer[] {
@@ -402,121 +459,283 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   const bytesOf = (item: LayerFile): Buffer => item.bytes ?? Buffer.alloc(0);
 
   const catalogFiles = new Map<CatalogKind, LayerFile[]>();
-  const cityFiles: (LayerFile & { id: string })[] = [];
-  const travelFiles: (LayerFile & { cityId: string })[] = [];
+  const dataFiles: DataFileSource[] = [];
   const stories: StorySource[] = [];
   const postFiles: PostsSource[] = [];
   const storyFileById = new Map<string, string>();
-  const quizzes: (LayerFile & { example: boolean })[] = [];
-  const tours: (LayerFile & { id: string })[] = [];
   const englishFiles: EnglishSource[] = [];
+  // Each journey's served files (its public/ and its photos folders) as served path → file.
+  const servedByLayer = new Map<string, [string, string][]>();
   for (const item of files) {
     const type = classifyContentFile(item.relative, item.layer.type);
     if (type.type === "unknown") {
       const hint = item.layer.type === "core" && item.relative === JOURNEY_CATALOG_KIND
-        ? " (journeys are registered by content/journeys/<journeyId>/manifest.json)" : "";
+        ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)"
+        // An image has one place: the photos folders (docs/16 stage 4c-4); they hold images only.
+        : item.layer.type === "journey" && photoServedPath(item.relative) !== undefined
+          ? `（photos/ には画像だけを置きます。音・声・動画は public/assets/ に置いてください。Only images go in a photos folder）`
+          : item.layer.type === "journey" && item.relative.startsWith("public/assets/") && isImageFile(item.relative)
+            ? `（旅行編の画像は ${PHOTO_FOLDERS_JA} に置きます（docs/16_SCENARIO_FORMAT.md の段階4c-4）。` +
+              `public/${item.relative.slice(PUBLIC_PREFIX.length)} なら ${PHOTOS_DIRECTORY}/${item.relative.slice("public/assets/".length)} に。` +
+              `サイトのアドレスは同じです。A journey's images go in ${PHOTO_FOLDERS_EN}）`
+        // A story of one scene in its own file (stories/<folder>/<name>.ink) was removed in docs/16 stage 4c-5.
+        : item.layer.type === "journey" && item.relative.startsWith("stories/") && item.relative.endsWith(".ink")
+          ? `（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。` +
+            `場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）`
+          // The English lists of en/ became copies beside their source files in docs/16 stage 4d.
+          : item.relative.startsWith("en/")
+            ? `（英語の訳は、元のファイルの隣の英語の写し（cities/<都市>/<名前>.en.ink・<名前>.data.en.json など）に書きます` +
+              `（docs/16_SCENARIO_FORMAT.md の段階4d）。en/ のフォルダは読みません。The English is a copy beside its source file）`
+            : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
-    if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
-    else if (type.type === "city") cityFiles.push({ ...item, id: type.id });
-    else if (type.type === "travel") travelFiles.push({ ...item, cityId: type.cityId });
-    else if (type.type === "quiz") quizzes.push({ ...item, example: type.example });
-    else if (type.type === "tour") tours.push({ ...item, id: type.id });
-    else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
+    if (type.type === "public" || type.type === "photo")
+      servedByLayer.set(item.layer.id, [...(servedByLayer.get(item.layer.id) ?? []),
+        [type.type === "photo" ? type.servedPath : item.relative.slice(PUBLIC_PREFIX.length), item.file]]);
+    else if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
+    else if (type.type === "data") dataFiles.push(readDataFile(item, type.cityId));
+    else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, text: bytesOf(item).toString("utf8") });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
     else if (type.type === "story") {
+      // The journey's scenario journey.ink: every journey may have one, so its story ID names the journey (docs/16 stage 4c-2).
+      if (item.layer.type === "journey" && item.relative === JOURNEY_SCENARIO_FILE) type.id = scenarioStoryId(`${item.layer.id}_journey`);
       const previous = storyFileById.get(type.id);
-      if (previous) throw new Error(`Duplicate story ID ${type.id}: ${previous} and ${item.file}`);
+      if (previous) throw new Error(`同じ名前の台本が2つあります（Duplicate story ID ${type.id}）: ${previous} と ${item.file}。台本のファイル名は旅行編の中で1つずつにしてください。`);
       storyFileById.set(type.id, item.file);
-      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
+      const text = bytesOf(item).toString("utf8");
+      const shown = displayPath(root, item.file);
+      const { source, blocks, registrations } = readScenarioBlocks(text, shown);
+      const entries = registrations.map((block): RegistrationEntry => ({ kind: registrationKind(block.kind)!, id: block.id, line: block.line,
+        entry: blockEntry(block, shown, { cityId: type.cityId }) }));
+      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source, text, quizBlocks: blocks, registrations: entries,
+        ...(type.cityId ? { cityId: type.cityId } : {}) });
     }
   }
+  // A layer's data files: the journey's first, then its cities' in its manifest's order (the order their parts of a catalog join in).
+  const cityOrder = new Map(manifests.flatMap((manifest) =>
+    (Array.isArray(manifest.data.cities) ? manifest.data.cities as { id?: unknown }[] : []).map((city, index) => [`${manifest.id}:${String(city.id)}`, index] as const)));
+  const dataOrder = (item: DataFileSource) => item.cityId === undefined ? -1 : cityOrder.get(`${item.layer}:${item.cityId}`) ?? Number.MAX_SAFE_INTEGER;
+  dataFiles.sort((a, b) => layerIndex.get(a.layer)! - layerIndex.get(b.layer)! || dataOrder(a) - dataOrder(b) ||
+    (a.cityId ?? "").localeCompare(b.cityId ?? ""));
 
   const catalogs: Partial<Record<CatalogKind, MergedCatalog>> = { [JOURNEY_CATALOG_KIND]: journeyCatalogFromManifests(manifests) };
+  const blocks = registrationsByLayer(root, stories);
   for (const rule of CATALOG_RULES) {
-    // Layer order (core first), not path order, decides the merge order.
-    const sources: CatalogSource[] = (catalogFiles.get(rule.kind) ?? [])
-      .sort((a, b) => a.layerIndex - b.layerIndex)
-      .map((item) => ({ file: item.file, core: item.layer.type === "core", layer: item.layer.id, data: parseJson(item.file, bytesOf(item)) }));
+    // Layer order (core first), not path order, decides the merge order. A journey's registration blocks join its data
+    // files' entries of the same ID; the others follow the data file of their city (the journey's for journey.ink's), story by story.
+    const kinds = REGISTRATION_KINDS.filter((kind) => kind.catalog === rule.kind);
+    const sources: CatalogSource[] = [
+      ...(catalogFiles.get(rule.kind) ?? []).sort((a, b) => a.layerIndex - b.layerIndex)
+        .map((item) => ({ file: item.file, core: item.layer.type === "core", layer: item.layer.id, data: parseJson(item.file, bytesOf(item)) })),
+      ...dataFiles.flatMap((item, index) => {
+        const part = (item.data.catalogs as Record<string, unknown> | undefined)?.[rule.kind];
+        const own = part === undefined ? [] : [{ file: item.file, core: false, layer: item.layer, data: joinBlocks(part, kinds, blocks.get(item.layer), item.file) }];
+        // The stories after this data file: those of its city (of the journey's root for the journey's file), and after
+        // the layer's last data file, those of the cities without one.
+        const last = dataFiles[index + 1]?.layer !== item.layer;
+        return [...own, ...storyParts(kinds, item.layer, blocks.get(item.layer), (cityId) => cityId === item.cityId || (last && !dataFiles.some((other) =>
+          other.layer === item.layer && other.cityId === cityId)))];
+      }),
+      ...[...blocks.keys()].filter((layer) => !dataFiles.some((item) => item.layer === layer))
+        .flatMap((layer) => storyParts(kinds, layer, blocks.get(layer), () => true)),
+    ];
     const absent = sources.length ? undefined : absentCatalog(rule.kind);
     const merged = absent ? { value: absent, provenance: { files: [], items: {}, keys: {}, values: {} } } : mergeCatalog(rule, sources);
+    if (merged && kinds.length && isObject(merged.value) && merged.value.schemaVersion === undefined)
+      merged.value = { schemaVersion: defaultSchemaVersion(rule.kind), ...merged.value };
+    // A catalog made of blocks only has its other lists empty.
+    if (merged && kinds.length && isObject(merged.value))
+      for (const [key, value] of Object.entries(absentCatalog(rule.kind) ?? {})) if (!(key in merged.value)) merged.value[key] = value;
     if (merged) catalogs[rule.kind] = merged;
   }
+  for (const layerBlocks of blocks.values()) for (const block of layerBlocks) if (!block.used)
+    throw new Error(`Registration block not joined: ${block.kind.name} ${block.id}`);
 
-  const cityLayers = new Map<string, LayerFile>();
-  for (const item of cityFiles) {
-    const previous = cityLayers.get(item.id);
-    if (previous) throw new Error(`Duplicate city file: ${previous.file} and ${item.file}`);
-    cityLayers.set(item.id, item);
-  }
-  // Missing files are named with what to add (Japanese first, like the missing-manifest message).
-  // travel/<city>.json is the city's 移動データ, travel/<city>-settings.json its 移動の設定, in every message.
-  const travelLabel = (file: string) => file.endsWith("-settings.json") ? "移動の設定" : file.endsWith("-transit.json") ? "交通判断台帳" : "移動データ";
-  for (const item of travelFiles) {
-    const city = cityLayers.get(item.cityId);
-    if (city?.layer === item.layer) continue;
-    const label = travelLabel(item.file);
-    throw new Error(city
-      ? `都市 ${item.cityId} の${label} ${item.file} は、都市ファイル ${city.file} と同じ旅行編フォルダの travel/ に置いてください` +
-        "（Travel file without a city in the same layer）。"
-      : `都市ファイル ${path.join(item.layer.directory, "cities", `${item.cityId}.json`)} がありません。${item.file} は都市 ${item.cityId} の${label}です。` +
-        `都市ファイルを追加するか、この${label}を消してください（Travel file without a city in the same layer）。`);
-  }
-
-  // JSON of quizzes, then of every city with its travel settings and travel files.
-  const quizFiles = quizzes.map((item): QuizSource =>
-    ({ file: item.file, layer: item.layer.id, example: item.example, data: parseJson(item.file, bytesOf(item)) }));
-  const tourFiles = tours.map((item): TourSource => ({ file: item.file, layer: item.layer.id, id: item.id, data: parseJson(item.file, bytesOf(item)) }));
-  /** A travel file every city file needs next to it; missing, the error says which file to add and what it holds. */
-  const readTravel = (city: LayerFile & { id: string }, file: string, settings: boolean): Buffer => {
-    const bytes = tree.files.get(toPosix(path.relative(root, file)));
-    if (bytes) return bytes;
-    const [holds, english] = settings
-      ? ["宿の地点・宿泊費・再挑戦の間隔", "Missing travel settings file"]
-      : ["地点・経路・地図のイベント", "Missing travel file"];
-    throw new Error(`${travelLabel(file)} ${file} がありません。都市 ${city.id}（${city.file}）の${holds}を書くファイルです（${english} of city ${city.id}）。`);
-  };
-  const cities = cityFiles.map((item): CitySource => {
-    const travel = path.join(item.layer.directory, "travel");
-    const travelFile = path.join(travel, `${item.id}.json`);
-    const settingsFile = path.join(travel, `${item.id}-settings.json`);
-    const city = bytesOf(item);
-    const data = parseJson(item.file, city);
-    const settingsBytes = readTravel(item, settingsFile, true);
-    const settings = parseJson(settingsFile, settingsBytes);
-    const travelBytes = readTravel(item, travelFile, false);
-    const transitFile = path.join(travel, `${item.id}-transit.json`);
-    const transitBytes = tree.files.get(toPosix(path.relative(root, transitFile)));
-    return {
-      id: item.id, layer: item.layer.id, file: item.file, travelFile, settingsFile, transitFile,
-      data, travel: parseJson(travelFile, travelBytes), settings,
-      transit: transitBytes ? parseJson(transitFile, transitBytes) : undefined,
-      bytes: { city, travel: travelBytes, settings: settingsBytes },
-    };
-  });
-
-  const publicDirectories = [path.join(root, "public"), ...layers
-    .filter((layer) => layer.type === "journey")
-    .map((layer) => path.join(layer.directory, "public"))];
-  const publicFiles = new Map<string, string>();
-  const servedRoots = new Set<string>([publicDirectories[0]]);
-  for (const directory of publicDirectories) {
-    const prefix = `${toPosix(path.relative(root, directory))}/`;
-    const served = [...tree.files.keys()].filter((treePath) => treePath.startsWith(prefix)).sort();
-    for (const treePath of served) {
-      const relative = treePath.slice(prefix.length);
-      const file = path.join(root, treePath);
-      const previous = publicFiles.get(relative);
-      if (previous) throw duplicatePublicFileError(root, relative, [previous, file]);
-      publicFiles.set(relative, file);
-      servedRoots.add(directory);
+  const cities: CitySource[] = [];
+  const tourFiles: TourSource[] = [];
+  for (const item of dataFiles) {
+    const { cityId, data, file, layer } = item;
+    if (cityId === undefined) continue;
+    cities.push({ id: cityId, layer, file, data: data.city, travel: data.travel, settings: data.travelSettings, transit: data.transit });
+    for (const tour of (data.tours as unknown[] | undefined) ?? []) {
+      const id = isObject(tour) && typeof tour.id === "string" ? tour.id : undefined;
+      if (!id) throw new Error(`ツアーに id がありません（Tour without an id）: ${file} の tours`);
+      tourFiles.push({ file, layer, id, data: tour });
     }
   }
+  // Each knot's story: a knot's name is its scene's address (docs/16 stage 4c-3), so it is one in all the stories read.
+  const knotFiles = new Map<string, string>();
+  const knotFile = new Map<string, string>();
+  for (const story of stories)
+    for (const knot of knotNamesOf(story.source)) {
+      const previous = knotFile.get(knot);
+      if (previous !== undefined)
+        throw new Error(`同じ名前の knot が2つあります（Duplicate knot ${knot}）: ${displayPath(root, previous)}${previous === story.file ? "" : ` と ${displayPath(root, story.file)}`}。` +
+          "knot の名前は場面のIDなので、旅行編をまたいでも1つずつにしてください。");
+      knotFile.set(knot, story.file);
+      knotFiles.set(knot, story.id);
+    }
+  const sceneQuizzes = sceneQuizzesOf(root, stories, dataFiles);
+  // Whichever file holds them, the stories, cities and tours are listed by ID (then layer).
+  const byId = <T,>(idOf: (item: T) => string, layerOf: (item: T) => string) => (a: T, b: T) =>
+    idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : layerIndex.get(layerOf(a))! - layerIndex.get(layerOf(b))!;
+  stories.sort(byId((item) => item.id, (item) => item.layer));
+  cities.sort(byId((item) => item.id, (item) => item.layer));
+  for (const [index, city] of cities.entries()) if (index && cities[index - 1].id === city.id)
+    throw new Error(`同じ都市の都市フォルダが2つあります（Duplicate city ${city.id}）: ${cities[index - 1].file} と ${city.file}。都市は1つの旅行編にだけ置いてください。`);
+  tourFiles.sort(byId((item) => item.id, (item) => item.layer));
 
-  return {
-    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, tourFiles, englishFiles,
-    publicRoots: publicDirectories.filter((directory) => servedRoots.has(directory)), publicFiles, tree,
-  };
+  // The served files: the root public/'s, then each journey's, a layer's in the order of their served paths.
+  const rootServed = [...tree.files.keys()].filter((treePath) => treePath.startsWith(PUBLIC_PREFIX))
+    .map((treePath): [string, string] => [treePath.slice(PUBLIC_PREFIX.length), path.join(root, treePath)]);
+  const publicFiles = new Map<string, string>();
+  for (const served of [rootServed, ...layers.map((layer) => servedByLayer.get(layer.id) ?? [])])
+    for (const [assetPath, file] of served.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+      const previous = publicFiles.get(assetPath);
+      if (previous) throw duplicatePublicFileError(root, assetPath, [previous, file]);
+      publicFiles.set(assetPath, file);
+    }
+
+  return { root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, sceneQuizzes, knotFiles, tourFiles, englishFiles, dataFiles, publicFiles, tree };
+}
+
+/**
+ * The scenes' quizzes (docs/17 stage 2): a knot's quiz blocks in order are its scene's quiz (content:build checks that the knot
+ * is a `# scene`), each with the sources a data file of its journey gives under the question's ID (`sources`). Stops at a quiz
+ * block before the file's first knot, a question without sources, sources of no question and a question's sources given twice.
+ */
+function sceneQuizzesOf(root: string, stories: readonly StorySource[], dataFiles: readonly DataFileSource[]): SceneQuizSource[] {
+  const sources = new Map<string, { file: string; questionId: string; list: unknown }>();
+  for (const item of dataFiles)
+    for (const [questionId, list] of Object.entries((item.data.sources as Record<string, unknown> | undefined) ?? {})) {
+      const key = `${item.layer}:${questionId}`;
+      const previous = sources.get(key);
+      if (previous) throw new Error(`問題 ${questionId} の出典が2か所にあります（Duplicate sources）: ${displayPath(root, previous.file)} と ${displayPath(root, item.file)} の "sources"`);
+      sources.set(key, { file: item.file, questionId, list });
+    }
+  const sourced = new Set<string>();
+  const sceneQuizzes: SceneQuizSource[] = [];
+  const sourcedQuestions = (story: StorySource, blocks: readonly QuizBlock[]) => blocks.map((block) => {
+    const { question, line } = block;
+    const key = `${story.layer}:${question.id}`;
+    const found = sources.get(key);
+    if (!found) throw new Error(`問題 ${question.id} の出典がありません。旅行編か都市のデータファイルの "sources" に、問題IDで書いてください` +
+      `（Missing sources）: ${displayPath(root, story.file)}:${line}`);
+    sourced.add(key);
+    return { ...question, sources: found.list };
+  });
+  for (const story of stories) {
+    const block = story.quizBlocks.find((item) => !item.knot);
+    if (block) throw new Error(`クイズの欄は、場面（# scene）の knot の中に書きます。この欄は台本の頭（最初の knot の前）にあります` +
+      `（Quiz block outside a knot）: ${displayPath(root, story.file)}:${block.line}`);
+    for (const knot of new Set(story.quizBlocks.map((item) => item.knot!))) {
+      const blocks = story.quizBlocks.filter((item) => item.knot === knot);
+      sceneQuizzes.push({ file: story.file, layer: story.layer, knot, line: blocks[0].line, questions: sourcedQuestions(story, blocks) });
+    }
+  }
+  for (const [key, found] of sources) if (!sourced.has(key))
+    throw new Error(`"sources" の ${found.questionId} に当たるクイズの問題（::: quiz ${found.questionId}）がありません（Sources of no question）: ${displayPath(root, found.file)}`);
+  return sceneQuizzes;
+}
+
+const SECTION_LABELS: Readonly<Record<string, string>> = { city: "都市", travel: "地点・経路・地図のイベント", travelSettings: "宿の地点・宿泊費・再挑戦の間隔" };
+const CATALOG_KINDS: ReadonlySet<string> = new Set(CATALOG_RULES.map((rule) => rule.kind));
+
+/** Read a data file (docs/16_SCENARIO_FORMAT.md): its sections are checked for their kind (object, list); their contents by the content pipeline. */
+/** A registration block of a layer: its entry, its story's file and city, and whether a catalog part has taken it yet. */
+type LayerBlock = RegistrationEntry & { file: string; cityId?: string; used: boolean };
+
+/**
+ * A file of registration blocks and comments only (cities/<city>/<city>.ink, journey.ink; docs/16 stage 4c-2): it has no
+ * scene, and the game gets no story of it.
+ */
+export const isBlocksOnly = (story: Pick<StorySource, "registrations" | "source">): boolean =>
+  story.registrations.length > 0 && story.source.split("\n").every((line) => !line.trim() || /^\s*\/\//u.test(line));
+
+/** The registration blocks of each journey layer, in story order; stops at an ID written in two blocks of a kind. */
+function registrationsByLayer(root: string, stories: readonly StorySource[]): Map<string, LayerBlock[]> {
+  const found = new Map<string, LayerBlock[]>();
+  const seen = new Map<string, string>();
+  for (const story of stories) for (const item of story.registrations) {
+    const where = `${displayPath(root, story.file)}:${item.line}`;
+    const key = `${story.layer}:${item.kind.name}:${item.id}`;
+    const previous = seen.get(key);
+    if (previous) throw new Error(`同じIDの ${item.kind.name} の欄が2つあります（${item.id}）: ${previous} と ${where}`);
+    seen.set(key, where);
+    found.set(story.layer, [...(found.get(story.layer) ?? []), { ...item, file: story.file, ...(story.cityId ? { cityId: story.cityId } : {}), used: false }]);
+  }
+  return found;
+}
+
+/** A data file's part of a catalog, each entry of a registration kind joined with the block of its ID (if any). */
+function joinBlocks(part: unknown, kinds: readonly RegistrationKind[], blocks: readonly LayerBlock[] | undefined, file: string): unknown {
+  if (!kinds.length || !blocks?.length || !isObject(part)) return part;
+  const joined: Record<string, unknown> = { ...part };
+  for (const kind of kinds) {
+    const value = part[kind.list];
+    const blockOf = (id: string) => {
+      const block = blocks.find((item) => item.kind === kind && item.id === id && !item.used);
+      if (block) block.used = true;
+      return block;
+    };
+    const where = (block: LayerBlock) => `${file} / ${block.file}:${block.line}`;
+    if (kind.record && isObject(value))
+      joined[kind.list] = Object.fromEntries(Object.entries(value).map(([id, entry]) => {
+        const block = blockOf(id);
+        return [id, block ? joinEntry(kind, id, block.entry, isObject(entry) ? entry : {}, where(block)) : entry];
+      }));
+    else if (Array.isArray(value))
+      joined[kind.list] = value.map((entry) => {
+        const id = isObject(entry) ? entry[kind.idKey ?? "id"] : undefined;
+        const block = typeof id === "string" ? blockOf(id) : undefined;
+        return block && isObject(entry) ? joinEntry(kind, block.id, block.entry, entry, where(block)) : entry;
+      });
+  }
+  return joined;
+}
+
+/** The catalog parts of the blocks not joined yet whose story's city `takes` (a story at the journey's root: undefined), one per story. */
+function storyParts(kinds: readonly RegistrationKind[], layer: string, blocks: readonly LayerBlock[] | undefined,
+  takes: (cityId: string | undefined) => boolean): CatalogSource[] {
+  const parts: CatalogSource[] = [];
+  for (const block of blocks ?? []) {
+    if (block.used || !kinds.includes(block.kind) || !takes(block.cityId)) continue;
+    block.used = true;
+    let part = parts.at(-1);
+    if (!part || part.file !== block.file) parts.push(part = { file: block.file, core: false, layer, data: {} });
+    const data = part.data as Record<string, unknown>;
+    const entry = joinEntry(block.kind, block.id, block.entry, undefined, block.file);
+    if (block.kind.record) data[block.kind.list] = { ...(data[block.kind.list] as Record<string, unknown> | undefined), [block.id]: entry };
+    else data[block.kind.list] = [...((data[block.kind.list] as unknown[] | undefined) ?? []), entry];
+  }
+  return parts;
+}
+
+function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSource {
+  const data = parseJson(item.file, item.bytes ?? Buffer.alloc(0));
+  const where = `${item.file}${cityId ? `（都市 ${cityId} のデータファイル）` : "（旅行編のデータファイル）"}`;
+  if (!isObject(data)) throw new Error(`Expected a JSON object in ${item.file}`);
+  if (data.schemaVersion !== 1) throw new Error(`データファイルの schemaVersion は 1 にしてください（Unsupported data file schemaVersion）: ${where}`);
+  for (const [key, value] of Object.entries(data)) {
+    if (!(DATA_SECTIONS as readonly string[]).includes(key))
+      throw new Error(`データファイルに知らない欄 "${key}" があります（Unknown data file section）: ${where}。欄は ${DATA_SECTIONS.join("・")} です。`);
+    if (!cityId && CITY_DATA_SECTIONS.has(key as DataSection))
+      throw new Error(`"${key}" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${where}`);
+    if (key === "tours" && !Array.isArray(value))
+      throw new Error(`データファイルの "${key}" は一覧（[…]）にしてください（Expected a list）: ${where}`);
+    if (key === "sources" && (!isObject(value) || Object.values(value).some((list) => !Array.isArray(list))))
+      throw new Error(`データファイルの "sources" は、問題IDごとの出典の一覧（{ "<問題ID>": [ … ] }）にしてください（Expected sources by question ID）: ${where}`);
+    if (key === "catalogs") {
+      if (!isObject(value)) throw new Error(`データファイルの "catalogs" はオブジェクトにしてください（Expected an object）: ${where}`);
+      for (const kind of Object.keys(value))
+        if (!CATALOG_KINDS.has(kind)) throw new Error(`データファイルの catalogs に知らない種類 "${kind}" があります（Unknown catalog kind）: ${where}`);
+    }
+  }
+  if (cityId) for (const section of ["city", "travel", "travelSettings"] as const)
+    if (!isObject(data[section]))
+      throw new Error(`都市 ${cityId} のデータファイル ${item.file} に "${section}"（${SECTION_LABELS[section]}）がありません` +
+        `（Missing ${section} in the city's data file）。`);
+  return { file: item.file, layer: item.layer.id, ...(cityId ? { cityId } : {}), data };
 }
 
 /**
@@ -543,17 +762,38 @@ export function selectJourneys(sources: ContentSources, journeyIds: readonly str
   });
 }
 
-/** Two public folders serve the same URL path: the game would serve only one of them. */
+/** Two files are served at the same URL path (two public or photos folders): the game would serve only one of them. */
 export function duplicatePublicFileError(root: string, assetPath: string, files: readonly string[]): Error {
-  return new Error(`Public file ${assetPath} exists in more than one public folder: ${files.map((file) => displayPath(root, file)).join(" and ")}`);
+  return new Error(`同じアドレス ${assetPath} で出すファイルが2つあります：${files.map((file) => displayPath(root, file)).join(" と ")}。` +
+    `どちらかの名前か置き場を変えてください（Public file ${assetPath} is served by more than one file）。`);
 }
 
-/** Static file roots served by the game: root `public/`, then each journey layer's existing `public/`. */
-export function publicRoots(root: string, layers: readonly ContentLayer[] = contentLayers(root)): string[] {
-  return [path.join(root, "public"), ...layers
-    .filter((layer) => layer.type === "journey")
-    .map((layer) => path.join(layer.directory, "public"))
-    .filter((directory) => existsSync(directory))];
+/**
+ * A folder the game serves: its file `<directory>/<x>` at `<prefix><x>` (the root `public/` and a journey's `public/`:
+ * no prefix; a journey's photos folders, docs/16 stage 4c-4: `assets/`).
+ */
+export type ServedFolder = { directory: string; prefix: string };
+
+/**
+ * The folders the game serves, on disk: the root `public/`, then each journey layer's existing `public/`, `photos/` and
+ * `cities/<city>/photos/` (for the tools that look a file up on disk; content:build lists the served files: publicFiles).
+ */
+export function servedFolders(root: string, layers: readonly ContentLayer[] = contentLayers(root)): ServedFolder[] {
+  return [{ directory: path.join(root, "public"), prefix: "" }, ...layers.filter((layer) => layer.type === "journey").flatMap((layer) => {
+    const cities = path.join(layer.directory, CITIES_DIRECTORY);
+    const cityIds = existsSync(cities)
+      ? readdirSync(cities, { withFileTypes: true }).filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).map((entry) => entry.name).sort()
+      : [];
+    return [{ directory: path.join(layer.directory, "public"), prefix: "" },
+      ...[layer.directory, ...cityIds.map((cityId) => path.join(cities, cityId))]
+        .map((folder) => ({ directory: path.join(folder, PHOTOS_DIRECTORY), prefix: "assets/" }))]
+      .filter((folder) => existsSync(folder.directory));
+  })];
+}
+
+/** The journey layer that serves `file` (an absolute path from publicFiles: its `public/` or a photos folder); undefined for the root `public/`. */
+export function servingJourney(sources: Pick<ContentSources, "layers">, file: string): ContentLayer | undefined {
+  return sources.layers.find((layer) => layer.type === "journey" && file.startsWith(layer.directory + path.sep));
 }
 
 /**
@@ -598,10 +838,21 @@ function invalidContent(label: string, issues: readonly SchemaIssue[], error: un
     : `Invalid content in ${label}: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-/** The city's files (city plus travel files in the same layer), or a clear error when no layer has them. */
+/**
+ * The part of the catalog `kind` that `file` gives (a file of the merged catalog's provenance): the core layer's catalog
+ * file, or the `catalogs` part of a journey's data file. Undefined when the file gives none.
+ */
+export function catalogPartOf(sources: Pick<ContentSources, "root" | "tree" | "dataFiles">, kind: CatalogKind, file: string): unknown {
+  const dataFile = sources.dataFiles.find((item) => item.file === file);
+  if (dataFile) return (dataFile.data.catalogs as Record<string, unknown> | undefined)?.[kind];
+  const bytes = sources.tree.files.get(toPosix(path.relative(sources.root, file)));
+  return bytes ? JSON.parse(bytes.toString("utf8")) as unknown : undefined;
+}
+
+/** The city's data file, or a clear error when no journey has it. */
 export function requireCity(sources: ContentSources, cityId: string): CitySource {
   const city = sources.cities.find((item) => item.id === cityId);
-  if (!city) throw new Error(`Missing content file: cities/${cityId}.json (no content layer provides it)`);
+  if (!city) throw new Error(`都市 ${cityId} のデータファイル cities/${cityId}/${cityId}.data.json がありません（Missing city data file; no journey provides it）。`);
   return city;
 }
 
@@ -634,7 +885,7 @@ export function cityLayer(sources: ContentSources, cityId: string): ContentLayer
   return journeyLayer(sources, journeys[0].id);
 }
 
-/** Root-relative posix path for messages, e.g. `content/journeys/milano/stories/dates/milano_date_confession.ink`. */
+/** Root-relative posix path for messages, e.g. `journeys/milano/content/cities/milano/milano_darsena.ink`. */
 export function displayPath(root: string, file: string): string {
   return toPosix(path.relative(root, file));
 }

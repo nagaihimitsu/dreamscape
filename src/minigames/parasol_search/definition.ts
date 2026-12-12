@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
 import { t } from "../../i18n";
+import {
+  CANOPY_ART_JA, CHILD_ART_JA, CUSTOMER_ART_JA, PARASOL_CANOPY_ART, PARASOL_CHILD_ART, PARASOL_CUSTOMER_ART, PARASOL_STALL_ART, STALL_ART_JA,
+} from "./art";
 
 /**
  * `parasol_search` (a skin of `search`): Hawa Mahal's upper floor, a lattice window over the old city's street. Looking
@@ -78,6 +81,20 @@ export const parasolSearch = defineMiniGame({
   art: [],
   artSlots: [
     { id: "street", kind: "backdrop", labelJa: "格子の窓から真下に見下ろす旧市街の通り（上から、向かいの店先・歩道・車道・手前の歩道。傘・屋台・人・子どもはゲームが描くので描かない。窓はおよそ 4:5 の縦長で、横長の絵は左右が切れる）" },
+    // The street's things from above (2026-12-02: the parts sheets ⑥〜⑨). Each slot left empty keeps the drawn one.
+    ...PARASOL_CANOPY_ART.map((kind) => ({ id: `canopy_${kind}`, kind: "sprite" as const, labelJa: `${CANOPY_ART_JA[kind]}を真上から（8本の骨の丸い傘だけ。背景は透明、正方形の絵いっぱい）` })),
+    ...PARASOL_STALL_ART.map((ware) => ({ id: `stall_${ware}`, kind: "sprite" as const, labelJa: `${STALL_ART_JA[ware]}の屋台の布と品を真上から（横長、左右2つの山。背景は透明）` })),
+    { id: "seller", kind: "sprite", labelJa: "ガウラを真上から、あぐらで座る（赤いサリーの端を白髪にかける。背景は透明、正方形に近い）" },
+    { id: "handover", kind: "sprite", labelJa: "トマトを持って上へ伸ばすガウラの腕を真上から（手が上の端、赤いサリーの袖が下の端。背景は透明、細長い縦）" },
+    { id: "vendor_man", kind: "sprite", labelJa: "あぐらで座る男の売り手を真上から（白いクルタ。背景は透明、正方形に近い）" },
+    { id: "vendor_woman", kind: "sprite", labelJa: "あぐらで座る女の売り手を真上から（緑のサリー。背景は透明、正方形に近い）" },
+    ...PARASOL_CUSTOMER_ART.map((name) => ({ id: `customer_${name}`, kind: "sprite" as const,
+      labelJa: `${CUSTOMER_ART_JA[name]}（高い窓から見下ろした全身、頭が上。300×250 の絵に、体の真ん中を横の中央、足を下の端から4pxに置く。対の2枚は同じ置き方で、腕だけが違う。背景は透明）` })),
+    ...PARASOL_CHILD_ART.map((name) => ({ id: `child_${name}`, kind: "sprite" as const,
+      labelJa: `${CHILD_ART_JA[name]}（真上から見た後ろ姿、両腕を上の端へ伸ばす。180×230 の絵に、体の真ん中を横の中央、頭を下の端から4pxに置く。背景は透明）` })),
+    { id: "jali", kind: "backdrop", labelJa: "窓の周りの石の格子（ジャーリー）の、並べて継ぎ目の出ない四角（六角の穴が横4つ・縦4段。穴は白く光る）" },
+    { id: "arch", kind: "sprite", labelJa: "窓の上のアーチ（桃色の砂岩、下の縁が花形の連なり。開いた所は透明。およそ 3:1 で、ゲームが窓の幅に伸ばす）" },
+    { id: "sill", kind: "sprite", labelJa: "窓台（桃色の砂岩の横長の板の真ん中。ゲームが窓の幅に伸ばす）" },
   ],
   load: () => import("./play"),
 });

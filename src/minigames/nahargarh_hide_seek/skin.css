@@ -189,6 +189,15 @@
 .mg-nahargarh-hide-seek-fingers > i { display: block; width: 13px; height: 7px; border: var(--ds-edge-thin) solid var(--nahargarh-hide-seek-fingers-edge); border-radius: var(--ds-radius-pill) var(--ds-radius-control) var(--ds-radius-control) var(--ds-radius-pill); background: var(--nahargarh-hide-seek-fingers-ground); }
 .mg-nahargarh-hide-seek-bay[data-peek="peek"] .mg-nahargarh-hide-seek-fingers { opacity: 1; }
 [data-still] .mg-nahargarh-hide-seek-leaf, [data-still] .mg-nahargarh-hide-seek-fingers { transition: none; }
+/* The use's leaf (art.door): the picture fills each leaf (the doorway's arch cuts its top), the left one turned over so its
+   ring sits by the seam; its own ring stands for the drawn handle, which stays only to rattle the picture as a hint. */
+.mg-nahargarh-hide-seek-leaf[data-art] { background: none; }
+.mg-nahargarh-hide-seek-leaf[data-art] > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.mg-nahargarh-hide-seek-leaf-left[data-art] > img { scale: -1 1; }
+.mg-nahargarh-hide-seek-leaf[data-art] > .mg-nahargarh-hide-seek-handle { visibility: hidden; }
+.mg-nahargarh-hide-seek-leaf[data-art]:has(> [data-nudge]) > img { animation: mg-nahargarh-hide-seek-rattle 300ms linear both; }
+/* The use's fingers (art.fingers): the door edge's line in the picture on the leaf's edge. */
+.mg-nahargarh-hide-seek-fingers[data-art] { top: 40%; left: calc(50% + 50% * 0.38); display: block; height: 22%; width: auto; translate: -46% 0; }
 /* Her gasp through the wall of the room next to hers, on her side. */
 .mg-nahargarh-hide-seek-gasp {
   position: absolute;
@@ -240,6 +249,21 @@
   width: 34%;
   animation: mg-nahargarh-hide-seek-pigeon 900ms cubic-bezier(0.4, 0, 0.7, 1) 150ms both;
 }
+/* The use's pigeon (art.pigeon_up, art.pigeon_down): flies the drawn one's way, its wings in turn. */
+.mg-nahargarh-hide-seek-event[data-event="pigeon"] > .mg-nahargarh-hide-seek-pigeon {
+  position: absolute;
+  right: 12%;
+  top: 14%;
+  width: 30%;
+  aspect-ratio: 240 / 300;
+  animation: mg-nahargarh-hide-seek-pigeon 900ms cubic-bezier(0.4, 0, 0.7, 1) 150ms both;
+}
+.mg-nahargarh-hide-seek-pigeon > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mg-nahargarh-hide-seek-pigeon-down { opacity: 0; animation: mg-nahargarh-hide-seek-wing-b 120ms steps(1) infinite; }
+.mg-nahargarh-hide-seek-pigeon-up:has(+ .mg-nahargarh-hide-seek-pigeon-down) { animation: mg-nahargarh-hide-seek-wing-a 120ms steps(1) infinite; }
+@keyframes mg-nahargarh-hide-seek-wing-a { 50% { opacity: 0; } }
+@keyframes mg-nahargarh-hide-seek-wing-b { 50% { opacity: 1; } }
+[data-still] .mg-nahargarh-hide-seek-pigeon > img { animation: none; }
 @keyframes mg-nahargarh-hide-seek-pigeon { from { transform: translate(-90%, 180%) rotate(18deg); } 70% { opacity: 1; } to { opacity: 0; transform: translate(40%, -60%) rotate(-10deg); } }
 /* Toward her door on the left: the whole flight mirrored. */
 .mg-nahargarh-hide-seek-event[data-event="pigeon"][data-toward="left"] { transform: scaleX(-1); }
@@ -262,6 +286,9 @@
   100% { transform: skewX(calc(var(--toward) * 9deg)); }
 }
 [data-still] .mg-nahargarh-hide-seek-event[data-event="curtain"] > i { transform: skewX(calc(var(--toward) * 9deg)); }
+/* The use's curtain (art.curtain): the picture in the drawn cloth's place, swaying the same way. */
+.mg-nahargarh-hide-seek-event[data-event="curtain"] > i[data-art] { border-radius: 0; background: none; }
+.mg-nahargarh-hide-seek-event[data-event="curtain"] > i[data-art] > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 /* Footprints in the dust across the floor toward her side, coming one by one as the light falls on them. */
 .mg-nahargarh-hide-seek-event[data-event="steps"] > svg { position: absolute; left: 8%; right: 8%; bottom: 6%; width: 84%; }
 .mg-nahargarh-hide-seek-event[data-event="steps"] ellipse { animation: mg-nahargarh-hide-seek-step 900ms ease-out both; }

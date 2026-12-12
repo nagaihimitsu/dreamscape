@@ -39,7 +39,5 @@
     "minTrust": 16,
     "minSpark": 14,
     "minCompletedDates": 3
-  },
-  "memoryCallbacks": [],
-  "fallbackMemoryCallbackJa": "一緒に歩いて、言葉を交わした時間"
+  }
 }

@@ -1,5 +1,6 @@
 import { readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { flagValues } from "./cli-args";
 import { errorText } from "./cli-error";
 import { displayPath, loadContentSources } from "./content-sources";
 import { readVoiceHistory, voiceRecordsFolder, writeRecordedClips } from "./voice-records";
@@ -12,13 +13,7 @@ import { HEROINE_VOICE, voiceScript, voiceScriptInput } from "./voice-script";
 // Exits 1 when a clip is refused (the others are still tagged and recorded).
 const usage = "使い方: npm run voice:tag -- --journey 旅行編ID --from 届いた声のフォルダ";
 try {
-  const args = process.argv.slice(2);
-  const options: Record<string, string> = {};
-  for (let index = 0; index < args.length; index += 2) {
-    const [flag, value] = [args[index], args[index + 1]];
-    if ((flag !== "--journey" && flag !== "--from") || !value || value.startsWith("--") || options[flag]) throw new Error(usage);
-    options[flag] = value;
-  }
+  const options = flagValues(process.argv.slice(2), ["--journey", "--from"], usage);
   const journeyId = options["--journey"];
   const from = options["--from"];
   if (!journeyId || !from) throw new Error(usage);
@@ -33,7 +28,7 @@ try {
   const files = [...new Set(plan.tag.map((line) => line.file))];
   for (const file of files) {
     const story = sources.storyFiles.find((item) => item.layer === journeyId && `${item.id}.ink` === file)!;
-    writeFileSync(story.file, insertVoiceTags(story.source, plan.tag.filter((line) => line.file === file)));
+    writeFileSync(story.file, insertVoiceTags(story.text, plan.tag.filter((line) => line.file === file)));
   }
   const recordedFile = plan.record.length ? writeRecordedClips(root, journeyId, new Map([...history.recorded, ...plan.record])) : undefined;
   const refused = [...delivered.refused, ...plan.refused];

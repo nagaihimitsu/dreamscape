@@ -28,6 +28,13 @@
         "preparing"
       ]
     },
+    "english": {
+      "type": "string",
+      "enum": [
+        "available",
+        "preparing"
+      ]
+    },
     "cities": {
       "minItems": 1,
       "type": "array",

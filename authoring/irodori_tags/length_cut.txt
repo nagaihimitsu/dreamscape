@@ -1,0 +1,395 @@
+# 長さ・切り方（伸ばす・短く切る・途切れる・消える）（371語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+rising pitch with an abrupt glottal cutoff	3
+rising pitch with an abrupt glottal stop	3
+trailing off into a breathy near-whisper	3
+trailing off with a soft breathy release	3
+drawn-out with a soft breathy release	3
+with a drawn-out initial nasal sound	3
+
+## 6語
+
+drawn-out breathy exclamation of realization	3
+drawn-out with rising questioning intonation	3
+slightly stuttering on the first syllable	3
+stuttering slightly on the first syllable	3
+rising sharply and cutting off abruptly	3
+elongated vowel with slight vocal fry	3
+elongated with a soft breathy release	3
+playfully drawn-out with rising pitch	3
+drawn-out tone of sudden realization	3
+drawn-out with rising wavering pitch	3
+trailing into a breathy near-whisper	3
+trailing off into a breathy whisper	3
+fading into a breathy near-whisper	3
+fading into a fragile near-whisper	3
+teasing tone with drawn-out vowels	3
+trailing off with slight vocal fry	3
+with a drawn-out initial consonant	3
+calling out with drawn-out vowels	3
+clipped with a sharp rising pitch	3
+coyly drawn-out with rising pitch	3
+with a drawn-out initial sibilant	3
+drawn out with a breathy release	3
+drawn-out with a breathy release	3
+trailing off into a near-whisper	2
+drawn-out with slight vocal fry	3
+drawn-out with heavy vocal fry	3
+with a drawn-out nasal onset	3
+
+## 5語
+
+deliberately segmented syllable by syllable	3
+deliberate syllable-by-syllable delivery	3
+staccato syllable-by-syllable delivery	3
+halting syllable-by-syllable delivery	3
+playfully elongated with rising pitch	3
+clipped exclamation of mild surprise	3
+drawn-out exclamation of realization	3
+drawn-out breathy hesitation sound	3
+drawn-out high-pitched exclamation	3
+teasing tone with elongated vowels	3
+calling out with elongated vowels	3
+drawn-out creaky hesitation sound	3
+with a prolonged initial sibilant	3
+drawn-out with pleasant surprise	3
+drawn-out with rising intonation	3
+elongated with a breathy release	3
+stuttering on the first syllable	3
+with an elongated first syllable	3
+elongated with slight vocal fry	3
+sing-song with elongated vowels	3
+soft drawn-out hesitation sound	3
+trailing into a breathy whisper	3
+with an elongated opening vowel	3
+drawing out the final syllable	3
+drawing out the first syllable	3
+drawn-out and slightly breathy	3
+drawn-out syllable by syllable	3
+elongated vowel with vocal fry	3
+mildly surprised and drawn-out	3
+breathy with drawn-out vowels	3
+drawling with heavy vocal fry	3
+drawn-out tone of realization	3
+drawn-out with wavering pitch	3
+fading into a breathy whisper	3
+heavily breathy and drawn-out	3
+with an elongated final vowel	3
+drawn-out with mild surprise	3
+trailing into a near-whisper	2
+drawn out with rising pitch	3
+trailing off into a whisper	3
+drawing out the final vowel	2
+drawn-out with rising pitch	2
+trailing off with vocal fry	2
+drawing out the first word	3
+high-pitched and drawn-out	3
+fading into a near-whisper	2
+short cut-off vocal sound	3
+fading to a near-whisper	3
+with a drawn-out opening	3
+drawn out with vocal fry	2
+drawn-out with vocal fry	1
+drawn-out and sing-song	3
+drawn-out cat-like meow	3
+drawn-out cat-like tone	3
+with a drawn-out ending	3
+trailing off at the end	2
+
+## 4語
+
+deliberately enunciating each syllable	3
+clipped exclamation of realization	3
+deliberately syllable by syllable	3
+prolonging the initial consonant	3
+deliberate syllable-by-syllable	3
+elongated vowel while thinking	3
+breathy drawn-out exclamation	3
+breathy with elongated vowels	3
+drawn-out breathy exclamation	3
+drawn-out breathy realization	3
+elongating the first syllable	3
+with heavily elongated vowels	3
+drawn-out breathy hesitation	3
+drawn-out contemplative tone	3
+drawn-out rising exclamation	3
+halting syllable by syllable	3
+sustained high-pitched shout	3
+drawn-out and contemplative	3
+drawn-out creaky hesitation	3
+drawn-out hesitation filler	3
+drawn-out rising inflection	3
+drawn-out rising intonation	3
+elongated with rising pitch	3
+escalating into a prolonged	3
+escalating into a sustained	3
+rapid staccato vocal bursts	3
+drawn-out hesitation sound	3
+drawn-out nasal hesitation	3
+drawn-out questioning tone	3
+drawn-out vowel hesitation	3
+elongating the final vowel	3
+drawn-out 'uh' hesitation	3
+drawn-out hesitant murmur	3
+drawn-out thinking filler	3
+elongating the first word	3
+short clipped vocal sound	3
+drawn-out character voice	2
+drawn-out breathy murmur	3
+drawn-out thinking sound	3
+drawn-out wavering vowel	3
+elongated with vocal fry	2
+drawling with vocal fry	3
+drawn-out and intrigued	3
+drawn-out and trembling	3
+drawn-out sleepy murmur	3
+drawn-out thinking tone	3
+rising into a sustained	3
+trailing into vocal fry	3
+trembling and drawn-out	3
+trailing into a whisper	2
+cheerful and drawn-out	3
+drawing out the ending	3
+drawing out the phrase	3
+drawing out the vowels	3
+drawn-out and pleading	3
+drawn-out calling tone	3
+drawn-out filler vowel	3
+drawn-out nasal murmur	3
+drawn-out rising pitch	3
+drawn-out teasing tone	3
+drawn-out vocal filler	3
+drawn-out vowel filler	3
+pleading and drawn-out	3
+strained and drawn-out	3
+wavering and drawn-out	3
+drawn-out and wavering	2
+breathy and drawn out	3
+drawing out the words	3
+drawn-out and curious	3
+drawn-out and playful	3
+drawn-out and teasing	3
+drawn-out cooing tone	3
+drawn-out final vowel	3
+drawn-out nasal onset	3
+fading into a whisper	3
+mocking and drawn-out	3
+playful and drawn-out	3
+slurred and drawn-out	3
+teasing and drawn-out	3
+breathy and drawn-out	2
+drawing out the vowel	2
+drawn-out and breathy	2
+drawn-out rising tone	2
+with drawn-out vowels	2
+drawing out the word	2
+cut-off vocal sound	3
+drawn-out sing-song	3
+drawn-out and airy	3
+smug and drawn-out	3
+coy and drawn-out	3
+low and drawn-out	3
+
+## 3語
+
+deliberately separated syllables	3
+trailing off contemplatively	3
+elongated hesitation filler	3
+breathless staccato bursts	3
+elongated hesitation sound	3
+elongated vowel hesitation	3
+trailing off suspensefully	3
+elongated thinking filler	3
+trailing off thoughtfully	3
+abruptly self-correcting	3
+drawling character voice	3
+drawn-out acknowledgment	3
+elongated final syllable	3
+separating each syllable	3
+slightly elongated vowel	3
+trailing off expectantly	3
+trailing off tentatively	3
+trailing off uncertainly	3
+trailing off hesitantly	2
+dramatically drawn out	3
+dramatically drawn-out	3
+drawn-out exasperation	3
+elongated filler sound	3
+elongated filler vowel	3
+elongated vowel filler	3
+elongating final vowel	3
+expressively drawn out	3
+trailing off wistfully	3
+trailing off breathily	2
+abrupt glottal cutoff	3
+drawn-out affirmation	3
+elongated and breathy	3
+high-pitched staccato	3
+rapid staccato bursts	3
+slightly trailing off	3
+staccato vocal bursts	3
+drawn-out exclamation	2
+drawn-out realization	2
+elongated final vowel	2
+trailing off slightly	2
+with elongated vowels	2
+abruptly cutting off	3
+breathy trailing off	3
+cheerfully drawn out	3
+cutting off abruptly	3
+drawn-out hesitation	3
+elongating the vowel	3
+quietly trailing off	3
+syllable-by-syllable	3
+syllable by syllable	2
+abrupt glottal stop	3
+breathily drawn-out	3
+choppy vocal bursts	3
+clipped nasal sound	3
+clipped vocal catch	3
+drawn-out agreement	3
+drawn-out disbelief	3
+drawn-out syllables	3
+elongating the word	3
+gently trailing off	3
+softly trailing off	3
+sustained flat tone	3
+teasingly drawn out	3
+teasingly drawn-out	3
+trailing off gently	3
+trailing off softly	3
+trailing off weakly	3
+playfully drawn out	2
+playfully drawn-out	1
+drawing out vowels	3
+drawn-out greeting	3
+drawn-out shushing	3
+drawn-out sibilant	3
+shyly trailing off	3
+slightly drawn out	2
+slightly drawn-out	2
+breathy trail-off	3
+drawn-out protest	3
+heavily drawn-out	3
+sweetly drawn out	3
+sweetly drawn-out	3
+drawn-out cooing	3
+drawn-out effort	3
+drawn-out filler	3
+drawn-out reveal	3
+fondly drawn out	3
+fondly drawn-out	3
+gently drawn out	3
+softly drawn-out	3
+warmly drawn out	3
+warmly drawn-out	3
+abruptly cut off	2
+cut off abruptly	2
+drawn-out ending	2
+drawn-out murmur	2
+gently drawn-out	2
+cut off sharply	3
+drawn-out cheer	3
+drawn-out growl	3
+drawn-out shout	3
+drawn-out voice	3
+sharply cut off	3
+coyly drawn out	2
+coyly drawn-out	2
+drawn-out vowel	2
+drawn-out plea	3
+drawn-out tone	3
+drawn-out call	2
+drawn-out cue	3
+
+## 2語
+
+clipped acknowledgment	3
+deliberately segmented	3
+dramatically elongated	3
+expressively elongated	3
+elongated exclamation	3
+elongated realization	3
+cheerfully elongated	3
+clipped exclamation	3
+clipped realization	3
+separated syllables	3
+playfully elongated	1
+elongated greeting	3
+playfully staccato	3
+prolonged shushing	3
+prolonged sibilant	3
+slightly lingering	3
+slightly suspended	3
+sustained shushing	3
+slightly elongated	2
+abruptly startled	3
+abruptly stopping	3
+heavily elongated	3
+playfully clipped	3
+rhythmic staccato	3
+elongating vowels	2
+abruptly clipped	3
+abruptly muffled	3
+elongated ending	3
+elongated vowels	3
+elongating vowel	3
+gently elongated	3
+slightly clipped	3
+warmly elongated	3
+elongated filler	2
+coyly elongated	3
+elongated shout	3
+staccato bursts	3
+unfinished tone	3
+elongated vowel	2
+lingering pause	2
+clipped ending	3
+gravelly drawl	3
+lingering tone	3
+rapid staccato	3
+abrupt cutoff	3
+abruptly loud	3
+breathy drawl	3
+clipped shout	3
+drawling tone	3
+clipped tone	3
+trailing off	1
+abrupt stop	3
+cutting off	3
+raspy drawl	3
+fading out	3
+spaced out	3
+spaced-out	3
+drawn out	1
+drawn-out	1
+cut off	2
+cut-off	2
+
+## 1語
+
+fragmented	3
+percussive	3
+unfinished	3
+segmented	3
+separated	3
+suspended	3
+elongated	1
+lingering	1
+prolonged	1
+sustained	1
+dragging	3
+trailing	3
+drawling	2
+staccato	2
+shorter	3
+clipped	1
+longer	3
+abrupt	2
+choppy	2
+fading	2
+curt	2

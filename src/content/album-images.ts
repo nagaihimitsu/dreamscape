@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { servedFileId } from "./served-file";
 
 // The album's illustrations (2026-11-11 user decision): artwork the author makes for Dreamscape, one file each at a
-// journey's `public/assets/album/<ID>.<webp|png|jpg|jpeg>`, served at `assets/album/<file>`. The file name without its
+// journey's `photos/album/<ID>.<webp|png|jpg|jpeg>` (or its city's `cities/<city>/photos/album/`), served at `assets/album/<file>`. The file name without its
 // extension is the ID a line's `# photo:` and `# recall:` name. Nothing registers them, and no source, licence or credit
 // is asked for or shown. content:build checks and lists them (scripts/album-images.ts) into
 // src/content/generated/album-images.json (for the tools and the tests) and into each journey's part, which src/content/index.ts reads.
@@ -17,13 +18,7 @@ export const ALBUM_IMAGE_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;
  * or undefined for any other path.
  */
 export function albumImageIdOf(assetPath: string): string | undefined {
-  const prefix = `${ALBUM_IMAGE_FOLDER}/`;
-  if (!assetPath.startsWith(prefix)) return undefined;
-  const name = assetPath.slice(prefix.length);
-  const dot = name.lastIndexOf(".");
-  const id = name.slice(0, dot);
-  const extension = name.slice(dot + 1);
-  return dot > 0 && ALBUM_IMAGE_ID.test(id) && (ALBUM_IMAGE_EXTENSIONS as readonly string[]).includes(extension) ? id : undefined;
+  return servedFileId(assetPath, ALBUM_IMAGE_FOLDER, ALBUM_IMAGE_EXTENSIONS, ALBUM_IMAGE_ID);
 }
 
 /**

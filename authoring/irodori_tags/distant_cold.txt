@@ -1,0 +1,302 @@
+# よそよそしい・冷たい・気まずい・そっけない（281語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+clipped with a sharp rising pitch	3
+
+## 5語
+
+clipped exclamation of mild surprise	3
+
+## 4語
+
+clipped exclamation of realization	3
+detached system announcement tone	3
+detached system-announcement tone	3
+curious and playfully suspicious	3
+coldly contemptuous and breathy	3
+reluctant closed-mouth murmur	3
+clipped closed-mouth sound	3
+reluctant closed-mouth hum	3
+brief reluctant nasal hum	3
+drawn-out reluctant groan	3
+short clipped vocal sound	3
+soft reluctant nasal hum	3
+coldly matter-of-fact	3
+
+## 3語
+
+suspicious and confrontational	3
+suspicious and contemplative	3
+brief dismissive exhalation	3
+short dismissive exhalation	3
+detached announcement tone	3
+dismissive and exasperated	3
+exasperated and dismissive	3
+nonchalant character voice	3
+short clipped vocalization	3
+suspicious and exasperated	3
+suspicious character voice	3
+dismissive character voice	2
+soft dismissive exhalation	2
+dismissive breathy exhale	3
+reluctant character voice	3
+breathy dismissive scoff	3
+dismissive breathy scoff	3
+flustered and suspicious	3
+slightly dismissive tone	3
+awkward breathy chuckle	3
+breathy awkward chuckle	3
+brief dismissive exhale	3
+detached reporting tone	3
+flustered and reluctant	3
+quiet dismissive exhale	3
+short dismissive exhale	3
+detached narrative tone	2
+defiant and dismissive	3
+haughty and dismissive	3
+reluctant and resigned	3
+reluctant sighing tone	3
+serious and suspicious	3
+sharp dismissive scoff	3
+suspicious and teasing	3
+deadpan narrative tone	2
+dismissive nasal scoff	2
+soft dismissive exhale	2
+blunt character voice	3
+casual and dismissive	3
+casual and nonchalant	3
+cold and contemptuous	3
+dismissive nasal huff	3
+reluctant and breathy	3
+reluctant nasal groan	3
+tense and suspicious	3
+wary character voice	3
+weary and dismissive	3
+clipped nasal sound	3
+clipped vocal catch	3
+cold and disdainful	3
+cold and dismissive	3
+cool and dismissive	3
+firm and dismissive	3
+flat narrative tone	3
+reluctant nasal hum	3
+short clipped grunt	3
+sustained flat tone	3
+wary and suspicious	3
+wary narrative tone	3
+weary and reluctant	3
+low and dismissive	3
+short clipped gasp	3
+soft reluctant hum	3
+calm and detached	3
+cold and composed	3
+cold and detached	3
+cool and composed	3
+serious and wary	3
+wary and baffled	3
+hushed and wary	3
+low and guarded	3
+
+## 2語
+
+clipped acknowledgment	3
+coldly confrontational	3
+reluctantly permissive	3
+suspicious realization	3
+feigning indifference	3
+reluctantly compliant	3
+reluctantly forgiving	3
+reluctantly impressed	3
+reluctantly indulgent	3
+reluctantly accepting	2
+reluctantly conceding	2
+clipped vocalization	3
+coldly authoritative	3
+coolly condescending	3
+mildly uncomfortable	3
+playfully nonchalant	3
+reluctant acceptance	3
+reluctant concession	3
+reluctantly obliging	3
+reluctantly yielding	3
+teasingly dismissive	3
+teasingly suspicious	3
+coldly condescending	2
+playfully dismissive	2
+playfully suspicious	2
+casually dismissive	3
+clipped exclamation	3
+clipped realization	3
+coldly disappointed	3
+coldly disapproving	3
+playfully flattered	3
+politely dismissive	3
+reluctant agreement	3
+reluctantly pleased	3
+slightly suspicious	3
+coldly contemptuous	2
+playfully reluctant	2
+slightly dismissive	2
+awkwardly cheerful	3
+coldly calculating	3
+coldly exasperated	3
+coldly questioning	3
+coldly reproachful	3
+coldly threatening	3
+quietly dismissive	3
+detached narration	2
+lightly dismissive	2
+quietly suspicious	2
+slightly reluctant	2
+calmly dismissive	3
+calmly suspicious	3
+coldly accusatory	3
+coldly analytical	3
+coldly commanding	3
+coldly displeased	3
+coldly judgmental	3
+coldly suspicious	3
+coolly disdainful	3
+deadpan narration	3
+dismissive exhale	3
+dismissive mutter	3
+firmly dismissive	3
+playfully clipped	3
+playfully deadpan	3
+playfully evasive	3
+politely detached	3
+quietly reluctant	3
+slightly detached	3
+softly dismissive	3
+coldly determined	2
+coldly disdainful	2
+coldly dismissive	2
+coolly dismissive	2
+gently dismissive	2
+mildly dismissive	2
+mildly suspicious	2
+abruptly clipped	3
+awkwardly amused	3
+awkwardly polite	3
+breathy monotone	3
+coldly assertive	3
+coldly confident	3
+coldly indignant	3
+coldly irritated	3
+coldly resentful	3
+coldly satisfied	3
+coldly skeptical	3
+coolly skeptical	3
+coyly dismissive	3
+dismissive scoff	3
+dismissive voice	3
+dryly dismissive	3
+gently reluctant	3
+quietly detached	3
+reluctant murmur	3
+robotic monotone	3
+slightly awkward	3
+slightly clipped	3
+slightly deadpan	3
+slightly evasive	3
+slightly guarded	3
+wary realization	3
+wryly dismissive	3
+wryly suspicious	3
+coldly disgusted	2
+mildly reluctant	2
+awkward chuckle	3
+calmly detached	3
+coldly decisive	3
+coldly detached	3
+coldly menacing	3
+coldly resigned	3
+coolly composed	3
+coolly detached	3
+coyly reluctant	3
+mechanical tone	3
+nonchalant tone	3
+playfully aloof	3
+playfully blunt	3
+reluctant groan	3
+wryly reluctant	3
+coldly composed	2
+coldly resolute	2
+dismissive tone	2
+suspicious tone	2
+awkward giggle	3
+clipped ending	3
+coldly annoyed	3
+coldly mocking	3
+coldly serious	3
+coldly teasing	3
+coldly warning	3
+flat narration	3
+mildly guarded	3
+reluctant tone	3
+slightly aloof	3
+wary narration	3
+wryly detached	3
+awkward laugh	3
+clinical tone	3
+clipped grunt	3
+clipped shout	3
+coldly polite	3
+deadpan aside	3
+detached tone	3
+flat monotone	3
+listless tone	3
+reluctant hum	3
+slightly wary	3
+coldly amused	2
+clipped gasp	3
+clipped tone	3
+guarded tone	3
+quietly wary	3
+coldly angry	2
+deadpan tone	2
+robotic tone	2
+coldly calm	3
+blunt tone	3
+stoic tone	3
+flat tone	2
+wary tone	2
+
+## 1語
+
+unenthusiastic	3
+uncomfortable	3
+uninterested	3
+emotionless	3
+mechanical	3
+unbothered	2
+dismissive	1
+nonchalant	1
+suspicious	1
+flattered	2
+reluctant	1
+clinical	3
+listless	2
+monotone	2
+detached	1
+offhand	3
+robotic	3
+awkward	2
+evasive	2
+clipped	1
+deadpan	1
+guarded	1
+coldly	3
+cooler	3
+hollow	3
+blunt	2
+stoic	2
+aloof	1
+cool	2
+curt	2
+flat	2
+cold	1
+wary	1

@@ -1,54 +1,32 @@
-import { landmarks } from "../content";
 import { isJourneyComplete } from "../domain/city-travel";
 import { runningTour } from "../domain/tour";
-import { getCurrentEpisode } from "../domain/chapter";
+import { storyScene } from "../domain/moments";
 import type { GameState } from "../domain/game";
+import { withNames } from "../features/romance/names";
 
 import { t } from "../i18n";
 /**
- * The line under the header that says where the journey is (旅の進行): the episode, visit or quiz on screen, and what kind
- * of moment it is. `reasoning`: a reasoning quiz is on screen, at `landmarkId`; `idle`: no scene is open (free time), where
- * the next story battle (getNextStoryBattle) names it; `cityJa`: the city the party is in.
+ * The line under the header that says where the journey is (旅の進行): the 話 on screen (a titled scene the map starts; docs/17
+ * stage 2b), else the city, and what kind of moment it is. `cityJa`: the city the party is in.
  */
-export function JourneyStage({ game, cityJa, reasoning, landmarkId, idle, nextStoryBattle }: {
+export function JourneyStage({ game, cityJa }: {
   game: GameState;
   cityJa: string;
-  reasoning: boolean;
-  landmarkId: string | null | undefined;
-  idle: boolean;
-  nextStoryBattle: { titleJa: string } | null;
 }) {
+  const story = storyScene(game.occasion?.kind === "scene" ? game.occasion.sceneId : game.occasion?.eventId) ?? storyScene(game.activeScene?.sceneId);
   return (
     <div className="journey-stage" aria-label={t("旅の進行")}>
       <span>
-        {game.activeEpilogue?.kind === "arrival" ? t("{city}に到着", { city: cityJa })
-          : game.activeEpilogue?.kind === "tour_leg" ? runningTour(game)?.titleJa ?? t("ツアー") : reasoning
-          ? t("{place} · 推理クイズ", { place: landmarks.find((item) => item.id === landmarkId)?.nameJa ?? "" })
-          : idle && nextStoryBattle
-            ? nextStoryBattle.titleJa
-          : game.completedCityIds.includes(game.currentCityId) &&
-              !game.activeBattle &&
-              !game.activeTourism &&
-              !game.activeEpilogue
+        {game.occasion?.kind === "arrive" && game.activeScene ? t("{city}に到着", { city: cityJa })
+          : game.occasion?.kind === "tour" && game.activeScene ? runningTour(game)?.titleJa ?? t("ツアー")
+          : game.completedCityIds.includes(game.currentCityId)
             ? t("{city} · 都市クリア", { city: cityJa })
-            : getCurrentEpisode(game).titleJa}
+            : story ? withNames(story.title!, game) : cityJa}
       </span>
       <span>
-        {game.activeEpilogue
-          ? game.activeEpilogue.kind === "arrival" ? t("旅のはじまり") : game.activeEpilogue.kind === "tour_leg" ? t("ツアーの移動") : t("都市エピローグ")
-          : game.activeTourism
-            ? game.activeTourism.phase === "guide"
-              ? t("観光案内")
-              : t("自由な観察")
-            : game.activeBattle
-              ? game.activeBattle.phase === "result"
-                ? reasoning
-                  ? t("推理の結果")
-                  : t("旅の一区切り")
-                : reasoning
-                  ? t("証拠で考える")
-                  : t("クイズ")
-              : isJourneyComplete(game) ? t("旅の思い出") : t("ふたりの街歩き")}
+        {game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
+          : game.occasion?.kind === "tour" && game.activeScene ? t("ツアーの移動")
+          : isJourneyComplete(game) ? t("旅の思い出") : t("ふたりの街歩き")}
       </span>
     </div>
   );

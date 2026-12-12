@@ -1,0 +1,160 @@
+# 抑揚（上がる・下がる・平坦・一本調子・節をつける）（136語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+rising pitch with an abrupt glottal cutoff	3
+rising pitch with an abrupt glottal stop	3
+
+## 6語
+
+drawn-out with rising questioning intonation	3
+rising sharply and cutting off abruptly	3
+playfully drawn-out with rising pitch	3
+questioning with a sharp rising pitch	3
+drawn-out with rising wavering pitch	3
+rising pitch with a breathy release	3
+confused with a sharp rising pitch	3
+clipped with a sharp rising pitch	3
+coyly drawn-out with rising pitch	3
+
+## 5語
+
+mildly surprised with rising intonation	3
+playfully elongated with rising pitch	3
+mildly surprised with rising pitch	3
+questioning tone with rising pitch	3
+drawn-out with rising intonation	3
+sing-song with elongated vowels	3
+with a sharp rising inflection	3
+with a sharp upward inflection	3
+rising in pitch and intensity	3
+drawn out with rising pitch	3
+with a sharply rising pitch	3
+drawn-out with rising pitch	2
+rising into a high-pitched	3
+with a sharp rising pitch	3
+drawn-out and sing-song	3
+
+## 4語
+
+with rising questioning intonation	3
+high-pitched rising exclamation	3
+questioning with rising pitch	3
+sharp rising questioning tone	3
+drawn-out rising exclamation	3
+playful baby-talk inflection	3
+drawn-out rising inflection	3
+drawn-out rising intonation	3
+elongated with rising pitch	3
+energetic with rising pitch	3
+rising pitch and intensity	3
+breathy with rising pitch	3
+sing-song character voice	3
+high-pitched rising tone	3
+rhythmic sing-song chant	3
+with a rising inflection	3
+rising into a sustained	3
+rising sharply in pitch	2
+breathy sing-song tone	3
+drawn-out rising pitch	3
+high-pitched sing-song	3
+playful sing-song tone	3
+rising into a strained	3
+rising into a wavering	3
+sing-song calling tone	3
+teasing sing-song tone	3
+cutesy sing-song tone	3
+sing-song calling out	3
+drawn-out rising tone	2
+drawn-out sing-song	3
+rising into a loud	3
+
+## 3語
+
+questioning upward inflection	3
+rising questioning inflection	3
+rising questioning intonation	3
+breathy rising exclamation	3
+lightly playful inflection	3
+higher-pitched inflection	3
+playful rising inflection	3
+playful upward inflection	3
+gentle rising inflection	3
+incredulous rising tone	3
+sharp rising inflection	3
+sharp upward inflection	3
+rising questioning tone	2
+playfully rising pitch	3
+with rising intonation	3
+deadpan narrative tone	2
+baby-talk inflection	3
+sharply rising pitch	2
+flat narrative tone	3
+playful rising tone	3
+playfully sing-song	3
+rising in intensity	3
+rising teasing tone	3
+sustained flat tone	3
+breathy rising tone	2
+rhythmic sing-song	3
+sing-song greeting	3
+sharp rising pitch	2
+breathy sing-song	3
+playful sing-song	3
+sharp rising tone	3
+sing-song cadence	3
+sing-song teasing	3
+teasing sing-song	3
+sing-song cooing	3
+sing-song chant	3
+rising in pitch	2
+sing-song call	3
+sing-song tone	2
+
+## 2語
+
+questioning inflection	3
+questioning intonation	2
+playfully inflected	3
+playful inflection	3
+rising exclamation	3
+bouncy inflection	3
+deadpan narration	3
+playfully deadpan	3
+rising inflection	2
+rising intonation	2
+breathy monotone	3
+playfully rising	3
+rhythmic cadence	3
+rising disbelief	3
+robotic monotone	3
+slightly deadpan	3
+rising intensity	2
+bouncy cadence	3
+flat narration	3
+rising sharply	3
+rising urgency	3
+sharply rising	2
+deadpan aside	3
+flat monotone	3
+gently rising	3
+coyly rising	3
+rising anger	3
+rising panic	3
+rising shout	3
+deadpan tone	2
+rising pitch	1
+rising lilt	3
+rising tone	2
+flat tone	2
+sing-song	1
+
+## 1語
+
+monotone	2
+lilting	3
+deadpan	1
+rising	2
+flat	2

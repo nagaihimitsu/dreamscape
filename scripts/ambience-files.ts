@@ -1,13 +1,13 @@
 import path from "node:path";
 import {
-  AMBIENCE_DEFAULT, AMBIENCE_FOLDER, AMBIENCE_STOP, ambienceIdOf, ambiencePath, ambiencePlaySchema, mergeAmbiencePlay,
-  mergedAmbienceCatalogSchema, type AmbienceData, type AmbiencePlay,
+  AMBIENCE_DEFAULT, AMBIENCE_FOLDER, AMBIENCE_STOP, ambienceIdOf, ambiencePath, ambiencePlaySchema, mergeAmbiencePlay, type AmbienceData, type AmbiencePlay,
 } from "../src/content/ambience";
+import { isObject } from "../src/content/json-object";
 import { RESERVED_TRACK_IDS } from "../src/content/music";
-import { SOUND_ID, type SoundSource } from "../src/content/sounds";
+import { mergedTrackCatalogSchema, SOUND_ID, type SoundSource } from "../src/content/sounds";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import type { ContentWarning } from "./content-report";
-import { audioTagsOf, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
+import { audioTagsOf, journeyPlaceIds, playIssuesText, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
 
 // content:build's ambience (環境音, 2026-11-13; src/content/ambience.ts): each layer's presentation/ambience.json against
 // the MP3 files of its public/assets/ambience/ (the same checks as the sound effects and the music: sound-files.ts
@@ -32,15 +32,6 @@ export type AmbienceRegistry = {
   journeys: Map<string, AmbiencePlay>;
 };
 
-type Entry = Record<string, unknown>;
-const isObject = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value);
-const list = (value: unknown): Entry[] => (Array.isArray(value) ? value.filter(isObject) : []);
-
-/** The issues of a zod parse as one line: `play.places.x: …; play.other: …`. */
-function issuesText(issues: readonly { path: readonly PropertyKey[]; message: string }[]): string {
-  return issues.map((issue) => `${["play", ...issue.path.map(String)].join(".")}: ${issue.message}`).join("; ");
-}
-
 /**
  * Why the content of the layer `layerId` cannot play the ambience track `id` (`where` names the tag or key), or null:
  * the ID is not one, or it names neither a shared track (the core layer's) nor one of that journey's own (a journey
@@ -58,13 +49,6 @@ export function ambienceUseProblem(id: string, layerId: string, tracks: readonly
       `音を public/${AMBIENCE_FOLDER}/<ID>.mp3 に置いて一覧に登録してください（Unknown ambience track: ${id}）。`;
 }
 
-/** The place IDs of a journey's cities (`places[].id` of its travel/<city>.json files). */
-function journeyPlaceIds(sources: Pick<ContentSources, "cities">, journeyId: string): Set<string> {
-  return new Set(sources.cities.filter((city) => city.layer === journeyId)
-    .flatMap((city) => list(isObject(city.travel) ? city.travel.places : undefined).map((place) => place.id))
-    .filter((id): id is string => typeof id === "string"));
-}
-
 const EMPTY = { schemaVersion: 1 as const, sources: [], tracks: [], play: undefined };
 
 /**
@@ -78,7 +62,7 @@ const EMPTY = { schemaVersion: 1 as const, sources: [], tracks: [], play: undefi
  */
 export function ambienceRegistry(sources: Pick<ContentSources, "root" | "layers" | "catalogs" | "publicFiles" | "cities">): AmbienceRegistry {
   const merged = sources.catalogs[AMBIENCE_KIND];
-  const catalog = merged ? parseCatalog(sources, mergedAmbienceCatalogSchema, AMBIENCE_KIND) : EMPTY;
+  const catalog = merged ? parseCatalog(sources, mergedTrackCatalogSchema, AMBIENCE_KIND) : EMPTY;
   const show = (file: string) => displayPath(sources.root, file);
   const errors: string[] = [];
   const tracks = registerListedAudio(sources, AMBIENCE_FILES, { sources: catalog.sources, entries: catalog.tracks },
@@ -100,7 +84,7 @@ export function ambienceRegistry(sources: Pick<ContentSources, "root" | "layers"
       errors.push(`places は旅行編の一覧にだけ書けます：${show(file)} の play.places。地点ごとの環境音は、その旅行編の ${AMBIENCE_KIND} に書いてください` +
         "（places in the shared ambience list）。");
     else if (!parsed.success)
-      errors.push(`共通の環境音の一覧の play が正しくありません：${show(file)}（${issuesText(parsed.error.issues)}）。共通の一覧には play を書きません` +
+      errors.push(`共通の環境音の一覧の play が正しくありません：${show(file)}（${playIssuesText(parsed.error.issues)}）。共通の一覧には play を書きません` +
         "（Invalid play in the shared ambience list）。");
     else root = parsed.data;
   }
@@ -111,14 +95,14 @@ export function ambienceRegistry(sources: Pick<ContentSources, "root" | "layers"
     const file = playFiles[layer.id] ?? path.join(layer.directory, AMBIENCE_KIND);
     const parsed = ambiencePlaySchema.safeParse(plays[layer.id]);
     if (!parsed.success) {
-      errors.push(`旅行編の環境音の一覧の play が正しくありません：${show(file)}（${issuesText(parsed.error.issues)}）。地点ごとの環境音（places）を、地点 ID と環境音の ID で書いてください` +
+      errors.push(`旅行編の環境音の一覧の play が正しくありません：${show(file)}（${playIssuesText(parsed.error.issues)}）。地点ごとの環境音（places）を、地点 ID と環境音の ID で書いてください` +
         "（Invalid play in a journey's ambience list）。");
       continue;
     }
     const placeIds = journeyPlaceIds(sources, layer.id);
     for (const [placeId, id] of Object.entries(parsed.data.places ?? {})) {
       if (!placeIds.has(placeId))
-        errors.push(`地点がありません：${show(file)} の play.places "${placeId}" は、旅行編 ${layer.id} の都市の travel/<都市ID>.json の places にありません` +
+        errors.push(`地点がありません：${show(file)} の play.places "${placeId}" は、旅行編 ${layer.id} の都市のデータファイルの travel の places にありません` +
           `（Unknown place in play.places: ${placeId}）。`);
       const problem = ambienceUseProblem(id, layer.id, tracks, `${show(file)} の play.places.${placeId} "${id}"`);
       if (problem) errors.push(problem);

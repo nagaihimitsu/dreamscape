@@ -1,0 +1,2040 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "presentation/characters.json": {
+      "schemaVersion": 1,
+      "characters": [
+        {
+          "id": "eg_hazem",
+          "imagePath": "assets/characters/eg_hazem/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_rashid",
+          "imagePath": "assets/characters/eg_rashid/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.98,
+          "variants": []
+        },
+        {
+          "id": "eg_said_baker",
+          "imagePath": "assets/characters/eg_said_baker/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_salah",
+          "imagePath": "assets/characters/eg_salah/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_musa",
+          "imagePath": "assets/characters/eg_musa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_adly",
+          "imagePath": "assets/characters/eg_adly/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_felucca_boy",
+          "imagePath": "assets/characters/eg_cairo_felucca_boy/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.75,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_hotel_manager",
+          "imagePath": "assets/characters/eg_cairo_hotel_manager/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_demiana",
+          "imagePath": "assets/characters/eg_demiana/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_rana",
+          "imagePath": "assets/characters/eg_rana/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_yahya",
+          "imagePath": "assets/characters/eg_yahya/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_edmund",
+          "imagePath": "assets/characters/eg_edmund/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_samir",
+          "imagePath": "assets/characters/eg_samir/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_citadel_guard",
+          "imagePath": "assets/characters/eg_cairo_citadel_guard/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.98,
+          "variants": []
+        },
+        {
+          "id": "eg_amal",
+          "imagePath": "assets/characters/eg_amal/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.95,
+          "variants": []
+        },
+        {
+          "id": "eg_karim",
+          "imagePath": "assets/characters/eg_karim/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_ahwa_regular",
+          "imagePath": "assets/characters/eg_cairo_ahwa_regular/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.98,
+          "variants": []
+        },
+        {
+          "id": "eg_hanan",
+          "imagePath": "assets/characters/eg_hanan/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.95,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_tailor",
+          "imagePath": "assets/characters/eg_cairo_tailor/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.94,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_azhar_gardener",
+          "imagePath": "assets/characters/eg_cairo_azhar_gardener/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_karkade_seller",
+          "imagePath": "assets/characters/eg_cairo_karkade_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_fanous_seller",
+          "imagePath": "assets/characters/eg_cairo_fanous_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "variants": []
+        },
+        {
+          "id": "eg_shaimaa",
+          "imagePath": "assets/characters/eg_shaimaa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_mustafa",
+          "imagePath": "assets/characters/eg_mustafa/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_hatem",
+          "imagePath": "assets/characters/eg_hatem/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_saqqara_shirt_man",
+          "imagePath": "assets/characters/eg_cairo_saqqara_shirt_man/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_saqqara_girl",
+          "imagePath": "assets/characters/eg_cairo_saqqara_girl/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.71,
+          "variants": []
+        },
+        {
+          "id": "eg_ashraf",
+          "imagePath": "assets/characters/eg_ashraf/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_tarek",
+          "imagePath": "assets/characters/eg_tarek/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.06,
+          "variants": []
+        },
+        {
+          "id": "eg_abbas",
+          "imagePath": "assets/characters/eg_abbas/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.02,
+          "variants": []
+        },
+        {
+          "id": "eg_petra",
+          "imagePath": "assets/characters/eg_petra/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_cairo_museum_gardener",
+          "imagePath": "assets/characters/eg_cairo_museum_gardener/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.98,
+          "variants": []
+        },
+        {
+          "id": "eg_munir",
+          "imagePath": "assets/characters/eg_munir/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.94,
+          "variants": []
+        },
+        {
+          "id": "eg_hadeel",
+          "imagePath": "assets/characters/eg_hadeel/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_salma",
+          "imagePath": "assets/characters/eg_salma/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.75,
+          "variants": []
+        },
+        {
+          "id": "eg_salma_grandfather",
+          "imagePath": "assets/characters/eg_salma_grandfather/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_raafat",
+          "imagePath": "assets/characters/eg_raafat/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_captain_mahmoud",
+          "imagePath": "assets/characters/eg_captain_mahmoud/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_hasan",
+          "imagePath": "assets/characters/eg_hasan/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_manar",
+          "imagePath": "assets/characters/eg_manar/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_luxor_beard_seller",
+          "imagePath": "assets/characters/eg_luxor_beard_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_luxor_cloth_seller",
+          "imagePath": "assets/characters/eg_luxor_cloth_seller/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "variants": []
+        },
+        {
+          "id": "eg_wael",
+          "imagePath": "assets/characters/eg_wael/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 1.04,
+          "variants": []
+        },
+        {
+          "id": "eg_nour",
+          "imagePath": "assets/characters/eg_nour/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.73,
+          "variants": []
+        },
+        {
+          "id": "eg_rasha",
+          "imagePath": "assets/characters/eg_rasha/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.97,
+          "variants": []
+        },
+        {
+          "id": "eg_khaled",
+          "imagePath": "assets/characters/eg_khaled/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.75,
+          "variants": []
+        },
+        {
+          "id": "eg_gamal",
+          "imagePath": "assets/characters/eg_gamal/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "figureScale": 0.96,
+          "variants": []
+        }
+      ]
+    },
+    "presentation/ambience.json": {
+      "schemaVersion": 1,
+      "sources": [
+        {
+          "id": "aporee_13522_rehnig",
+          "titleJa": "Tahrir Square, Al-Qahira, Ägypten - Tahrir Square",
+          "author": "Robert Rehnig",
+          "license": "CC BY 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_13522_15774",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"Tahrir Square, Al-Qahira, Ägypten - Tahrir Square\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13522_15774. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+        },
+        {
+          "id": "aporee_13529_rehnig",
+          "titleJa": "Ismailia, Qasr an Nile, Al-Qahira, Ägypten - Tahrir Square Traffic",
+          "author": "Robert Rehnig",
+          "license": "CC BY 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_13529_15781",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"Ismailia, Qasr an Nile, Al-Qahira, Ägypten - Tahrir Square Traffic\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13529_15781. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+        },
+        {
+          "id": "aporee_13530_rehnig",
+          "titleJa": "Ghayt Al Adah, Abdeen, Al-Qahira, Ägypten - Kobri Al Azhar Traffic Jam",
+          "author": "Robert Rehnig",
+          "license": "CC BY 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_13530_15782",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"Ghayt Al Adah, Abdeen, Al-Qahira, Ägypten - Kobri Al Azhar Traffic Jam\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13530_15782. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+        },
+        {
+          "id": "aporee_12477_arckibuz",
+          "titleJa": "LA BAIGNOIRE DES AGITÉS/Walk sound on Sayeda Zainab Cairo",
+          "author": "arckibuz",
+          "license": "CC BY-SA 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_12477_14581",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"LA BAIGNOIRE DES AGITÉS/Walk sound on Sayeda Zainab Cairo\" by arckibuz, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12477_14581. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。この加工版も CC BY-SA 3.0 で提供します。"
+        },
+        {
+          "id": "aporee_13434_hennig",
+          "titleJa": "Al-Qahira, Ägypten - wind & stones",
+          "author": "ludger hennig, Robert Rehnig and the soundArtWorkShop participants (GUC activityWeek 2012)",
+          "license": "CC BY 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_13434_15684",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"Al-Qahira, Ägypten - wind & stones\" by ludger hennig, Robert Rehnig and the soundArtWorkShop participants (GUC activityWeek 2012), licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13434_15684. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+        },
+        {
+          "id": "aporee_26343_manoufaivre",
+          "titleJa": "Al Bab Al Gadid WA Mansha, Qism Moharram Bek, Alexandria Governorate, Égypte - Départ intérieur train",
+          "author": "manoufaivre",
+          "license": "CC BY 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://archive.org/details/aporee_26343_30432",
+          "site": "Internet Archive (radio aporee ::: maps)",
+          "creditJa": "\"Al Bab Al Gadid WA Mansha, Qism Moharram Bek, Alexandria Governorate, Égypte - Départ intérieur train\" by manoufaivre, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_26343_30432. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+        }
+      ],
+      "tracks": [
+        {
+          "id": "eg_amb_tahrir_square",
+          "useJa": "カイロのタハリール広場の夜の人通り（エジプト考古学博物館の前）",
+          "sources": [
+            "aporee_13522_rehnig"
+          ],
+          "fromJa": "カイロのタハリール広場で2012年4月30日の夜（21時30分ごろ）に録った録音の2分6秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。1分50秒〜2分ごろの救急車のサイレンと大きな音を避けた区間を選んだ。"
+        },
+        {
+          "id": "eg_amb_tahrir_traffic",
+          "useJa": "カイロの中心街の夜の車の往来とクラクション",
+          "sources": [
+            "aporee_13529_rehnig"
+          ],
+          "fromJa": "カイロのタハリール広場の車の流れを夜（21時15分ごろ）に録った録音の1分26秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整えた。頭の10〜20秒と終わりの大きなクラクションを避けた区間を選んだ。"
+        },
+        {
+          "id": "eg_amb_taxi_traffic",
+          "useJa": "カイロの渋滞の中のタクシーの車内（エンジン・クラクション・すり抜けるバイク）",
+          "sources": [
+            "aporee_13530_rehnig"
+          ],
+          "fromJa": "カイロのアズハル通りの高架（コブリ・アズハル）の渋滞で、タクシーの中から2012年5月1日の昼（13時30分ごろ）に録った録音の1分1秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。頭の30秒にある特に大きなクラクションを避けた。"
+        },
+        {
+          "id": "eg_amb_old_street",
+          "useJa": "カイロの旧市街の路地の人の声と物音",
+          "sources": [
+            "aporee_12477_arckibuz"
+          ],
+          "fromJa": "カイロのサイイダ・ザイナブ地区の路地を歩きながら録った録音の37秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、100Hz以下と14kHz以上を弱め、-24 LUFSに整えた。録ったのはハーン・ハリーリやムイッズ通りではなく、その南のサイイダ・ザイナブ地区。持続する歌や呼びかけの声（礼拝の呼びかけを含む）が入っていない区間を、音の高さの分析で選んだ（耳では確かめていない）。"
+        },
+        {
+          "id": "eg_amb_desert_wind",
+          "useJa": "砂漠の縁の乾いた風",
+          "sources": [
+            "aporee_13434_hennig"
+          ],
+          "fromJa": "カイロ東の、砂漠を開いた新しい街ニューカイロ（カイロ・ドイツ大学のあたり。録音の位置は標高約300m）で2012年5月に録った風と石の録音の2分40秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、70Hz以下と14kHz以上を弱め、低い風のうなりを少し抑え（150Hzあたりを約6dB下げた）、-24 LUFSに整え、強い風の頭を少し抑えた。録ったのはギザやルクソールではない。石を打つような鋭い音のない区間を選んだ。"
+        },
+        {
+          "id": "eg_amb_night_train",
+          "useJa": "走るエジプトの列車の車内（レールの継ぎ目・ディーゼルの音）",
+          "sources": [
+            "aporee_26343_manoufaivre"
+          ],
+          "fromJa": "アレクサンドリアを出るディーゼル列車の車内で2001年4月に録った録音の2分55秒から60秒（走り出した後）を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、60Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。録ったのは昼の列車で、カイロ〜ルクソールの夜行の寝台列車ではない。"
+        }
+      ],
+      "play": {
+        "places": {
+          "cairo_great_sphinx": "eg_amb_desert_wind",
+          "cairo_gem": "amb_crowd_outdoor",
+          "cairo_saqqara": "eg_amb_desert_wind",
+          "cairo_serapeum": "eg_amb_desert_wind",
+          "cairo_citadel": "amb_wind",
+          "cairo_islamic_cairo": "eg_amb_old_street",
+          "cairo_khan_el_khalili": "eg_amb_old_street",
+          "cairo_coptic_cairo": "amb_birds_park",
+          "cairo_giza_pyramids": "eg_amb_desert_wind",
+          "cairo_nile_felucca": "amb_wind",
+          "cairo_azhar_park": "amb_birds_park",
+          "cairo_tower": "amb_wind",
+          "cairo_muizz_street": "eg_amb_old_street",
+          "cairo_sound_and_light": "eg_amb_desert_wind",
+          "cairo_ibn_tulun": "amb_wind",
+          "cairo_egyptian_museum": "eg_amb_tahrir_square",
+          "cairo_dahshur": "eg_amb_desert_wind",
+          "cairo_memphis": "amb_birds_park",
+          "luxor_karnak": "amb_crowd_outdoor",
+          "luxor_valley_of_kings": "eg_amb_desert_wind",
+          "luxor_temple": "amb_crowd_outdoor",
+          "luxor_hatshepsut": "eg_amb_desert_wind",
+          "luxor_memnon": "amb_wind",
+          "luxor_balloon": "amb_wind",
+          "luxor_deir_el_medina": "eg_amb_desert_wind"
+        }
+      }
+    },
+    "presentation/music.json": {
+      "schemaVersion": 1,
+      "sources": [
+        {
+          "id": "incompetech_ave_marimba",
+          "titleJa": "Ave Marimba",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700024",
+          "site": "incompetech.com",
+          "creditJa": "\"Ave Marimba\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_old_road",
+          "titleJa": "Old Road",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100725",
+          "site": "incompetech.com",
+          "creditJa": "\"Old Road\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_tabuk",
+          "titleJa": "Tabuk",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100818",
+          "site": "incompetech.com",
+          "creditJa": "\"Tabuk\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_ibn_al_noor",
+          "titleJa": "Ibn Al-Noor",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100706",
+          "site": "incompetech.com",
+          "creditJa": "\"Ibn Al-Noor\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_temple_of_the_manes",
+          "titleJa": "Temple of the Manes",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100053",
+          "site": "incompetech.com",
+          "creditJa": "\"Temple of the Manes\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_teller_of_the_tales",
+          "titleJa": "Teller of the Tales",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400020",
+          "site": "incompetech.com",
+          "creditJa": "\"Teller of the Tales\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_desert_city_eg",
+          "titleJa": "Desert City",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100564",
+          "site": "incompetech.com",
+          "creditJa": "\"Desert City\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "oga_egyptian_meditation",
+          "titleJa": "Egyptian meditation music",
+          "author": "brandon75689",
+          "license": "CC0 1.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://opengameart.org/content/egyptian-meditation-music",
+          "site": "OpenGameArt.org"
+        },
+        {
+          "id": "oga_temple_of_the_mystics",
+          "titleJa": "Temple of the Mystics",
+          "author": "jdagenet (Jason Dagenet)",
+          "license": "CC BY-SA 3.0",
+          "checkedAt": "2026-11-29",
+          "url": "https://opengameart.org/content/temple-of-the-mystics",
+          "site": "OpenGameArt.org",
+          "creditJa": "\"Temple of the Mystics\" by jdagenet (Jason Dagenet), OpenGameArt.org https://opengameart.org/content/temple-of-the-mystics, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/. Dreamscape では前後の無音を切り、MP3にして音の大きさを整えて使用。この加工版も CC BY-SA 3.0 で提供します。"
+        },
+        {
+          "id": "incompetech_ossuary_5_rest",
+          "titleJa": "Ossuary 5 - Rest",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-30",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500047",
+          "site": "incompetech.com",
+          "creditJa": "\"Ossuary 5 - Rest\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_unanswered_questions",
+          "titleJa": "Unanswered Questions",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-30",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200025",
+          "site": "incompetech.com",
+          "creditJa": "\"Unanswered Questions\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_drums_of_the_deep",
+          "titleJa": "Drums of the Deep",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-30",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400021",
+          "site": "incompetech.com",
+          "creditJa": "\"Drums of the Deep\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "incompetech_expeditionary",
+          "titleJa": "Expeditionary",
+          "author": "Kevin MacLeod",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-30",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100436",
+          "site": "incompetech.com",
+          "creditJa": "\"Expeditionary\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "id": "oga_ancient_ruins",
+          "titleJa": "Ancient Ruins",
+          "author": "tcarisland",
+          "license": "CC BY 4.0",
+          "checkedAt": "2026-11-30",
+          "url": "https://opengameart.org/content/ancient-ruins-1",
+          "site": "OpenGameArt.org",
+          "creditJa": "\"Ancient Ruins\" by tcarisland (OpenGameArt.org https://opengameart.org/content/ancient-ruins-1) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/. Dreamscape では頭から2分を切り出して終わりを小さくし、MP3にして音の大きさを整えて使用。"
+        }
+      ],
+      "tracks": [
+        {
+          "id": "eg_ave_marimba",
+          "useJa": "エジプトの観光地の場面のいつもの曲。ナイルのファルーカ・アズハル公園・カイロタワー",
+          "sources": [
+            "incompetech_ave_marimba"
+          ],
+          "fromJa": "Ave Marimba.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_old_road",
+          "useJa": "エジプトの都市への到着、イスラーム地区・ハーン・ハリーリ・ムイッズ通り",
+          "sources": [
+            "incompetech_old_road"
+          ],
+          "fromJa": "Old Road.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_tabuk",
+          "useJa": "大スフィンクス、ギザの三大ピラミッド、ダハシュールの屈折ピラミッド",
+          "sources": [
+            "incompetech_tabuk"
+          ],
+          "fromJa": "Tabuk.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_ibn_al_noor",
+          "useJa": "タハリールのエジプト考古学博物館",
+          "sources": [
+            "incompetech_ibn_al_noor"
+          ],
+          "fromJa": "Ibn Al-Noor.mp3 の頭から2分（終わりの4秒を小さく）。3分目から重く激しくなるので、その手前で切った。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_temple_of_the_manes",
+          "useJa": "サッカラ、メンフィス、カルナック神殿",
+          "sources": [
+            "incompetech_temple_of_the_manes"
+          ],
+          "fromJa": "Temple of the Manes.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_teller_of_the_tales",
+          "useJa": "シタデル、オールド・カイロのコプト地区、イブン・トゥールーン・モスク",
+          "sources": [
+            "incompetech_teller_of_the_tales"
+          ],
+          "fromJa": "Teller of the Tales.mp3 の頭から3分（終わりの4秒を小さく）。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_desert_city",
+          "useJa": "ルクソール神殿、熱気球の発着場（オープニングムービーの曲。ムービーの後すぐには流さず、ルクソールで戻ってくる）",
+          "sources": [
+            "incompetech_desert_city_eg"
+          ],
+          "fromJa": "Desert City.mp3 の全体（くり返し用に作られた曲なので切らない）。ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_egyptian_meditation",
+          "useJa": "ピラミッドの音と光のショー、メムノンの巨像",
+          "sources": [
+            "oga_egyptian_meditation"
+          ],
+          "fromJa": "v312.ogg の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_temple_of_the_mystics",
+          "useJa": "大エジプト博物館、国立エジプト文明博物館、ハトシェプスト女王葬祭殿",
+          "sources": [
+            "oga_temple_of_the_mystics"
+          ],
+          "fromJa": "Temple of the Mystics.wav の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_ossuary_rest",
+          "useJa": "サッカラのセラペウム（聖なる牛アピスの地下の回廊と石の棺）",
+          "sources": [
+            "incompetech_ossuary_5_rest"
+          ],
+          "fromJa": "Ossuary 5 - Rest.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_unanswered_questions",
+          "useJa": "南行きの初めての出発で、上エジプト駅のホームの推理クイズ（新聞売りのムスタファ）",
+          "sources": [
+            "incompetech_unanswered_questions"
+          ],
+          "fromJa": "Unanswered Questions.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_drums_of_the_deep",
+          "useJa": "王家の谷",
+          "sources": [
+            "incompetech_drums_of_the_deep"
+          ],
+          "fromJa": "Drums of the Deep.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_expeditionary",
+          "useJa": "ハトシェプスト女王葬祭殿の推理クイズ（割れた女王の像）",
+          "sources": [
+            "incompetech_expeditionary"
+          ],
+          "fromJa": "Expeditionary.mp3 の全体。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        },
+        {
+          "id": "eg_ancient_ruins",
+          "useJa": "デイル・エル＝メディーナ（王の墓を造った職人の村の跡）",
+          "sources": [
+            "oga_ancient_ruins"
+          ],
+          "fromJa": "ancient_ruins.mp3 の頭から2分（終わりの4秒を小さく）。2分10秒ごろから音が大きくなっていくので、その手前で切った。前後の無音を切り、ほかの曲と音の大きさをそろえた"
+        }
+      ],
+      "play": {
+        "place": "eg_ave_marimba",
+        "arrival": "eg_old_road",
+        "places": {
+          "cairo_hotel": "late_night_radio",
+          "cairo_great_sphinx": "eg_tabuk",
+          "cairo_gem": "eg_temple_of_the_mystics",
+          "cairo_saqqara": "eg_temple_of_the_manes",
+          "cairo_serapeum": "eg_ossuary_rest",
+          "cairo_citadel": "eg_teller_of_the_tales",
+          "cairo_islamic_cairo": "eg_old_road",
+          "cairo_khan_el_khalili": "eg_old_road",
+          "cairo_coptic_cairo": "eg_teller_of_the_tales",
+          "cairo_giza_pyramids": "eg_tabuk",
+          "cairo_nile_felucca": "eg_ave_marimba",
+          "cairo_azhar_park": "eg_ave_marimba",
+          "cairo_tower": "eg_ave_marimba",
+          "cairo_muizz_street": "eg_old_road",
+          "cairo_nmec": "eg_temple_of_the_mystics",
+          "cairo_sound_and_light": "eg_egyptian_meditation",
+          "cairo_ibn_tulun": "eg_teller_of_the_tales",
+          "cairo_egyptian_museum": "eg_ibn_al_noor",
+          "cairo_dahshur": "eg_tabuk",
+          "cairo_memphis": "eg_temple_of_the_manes",
+          "luxor_hotel": "late_night_radio",
+          "luxor_karnak": "eg_temple_of_the_manes",
+          "luxor_valley_of_kings": "eg_drums_of_the_deep",
+          "luxor_temple": "eg_desert_city",
+          "luxor_hatshepsut": "eg_temple_of_the_mystics",
+          "luxor_memnon": "eg_egyptian_meditation",
+          "luxor_balloon": "eg_desert_city",
+          "luxor_deir_el_medina": "eg_ancient_ruins"
+        }
+      }
+    },
+    "presentation/own-artwork.json": {
+      "schemaVersion": 1,
+      "artworks": [
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーゼムの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hazem/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラシードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rashid/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サイードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_said_baker/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サラーハの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salah/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムーサの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_musa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アドリーの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_adly/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヤーシーンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_felucca_boy/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、支配人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_hotel_manager/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、デミアナの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_demiana/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラナの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rana/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヤヒヤの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_yahya/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、エドマンドの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_edmund/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サミールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_samir/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、警備の老人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_citadel_guard/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アマルの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_amal/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、カリームの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_karim/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、隣の卓の客の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_ahwa_regular/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハナーンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hanan/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、仕立て屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_tailor/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、庭師の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_azhar_gardener/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、カルカデ売りの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_karkade_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ランタン屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_fanous_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、シャイマーの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_shaimaa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムスタファの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_mustafa/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーテムの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hatem/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、Tシャツの男の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_saqqara_shirt_man/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、女の子の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_saqqara_girl/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アシュラフの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_ashraf/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ターレクの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_tarek/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、アッバースの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_abbas/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ペトラの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_petra/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、イドリースの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_cairo_museum_gardener/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ムニールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_munir/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハディールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hadeel/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サルマの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salma/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、サルマのおじいさんの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_salma_grandfather/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラアファトの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_raafat/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、マフムードの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_captain_mahmoud/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハサンの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_hasan/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、マナールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_manar/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、土産物屋の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_luxor_beard_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、布屋の主人の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_luxor_cloth_seller/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ワーエルの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_wael/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ヌールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_nour/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ラシャの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_rasha/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ハーリドの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_khaled/neutral.webp"
+          ]
+        },
+        {
+          "noteJa": "Dreamscape のために作者が描いた、ガマールの立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/eg_gamal/neutral.webp"
+          ]
+        }
+      ]
+    },
+    "presentation/sounds.json": {
+      "schemaVersion": 1,
+      "sources": [
+        {
+          "id": "eg_dreamscape_synth",
+          "titleJa": "Dreamscape のために合成した音",
+          "author": "Dreamscape",
+          "license": "own",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "eg_balloon_burner",
+          "useJa": "熱気球のバーナーの炎がごうっと鳴る",
+          "sources": [
+            "eg_dreamscape_synth"
+          ],
+          "fromJa": "低いうなりと中ほどの音域の轟きと細かいノイズを重ね、ゆらぎを付けて合成（2.6秒。立ち上がり0.12秒、終わりの0.7秒を小さく）"
+        }
+      ]
+    },
+    "progression/story.json": {
+      "schemaVersion": 1,
+      "conditions": {
+        "eg_cairo_cloth_all_owned": {
+          "all": [
+            {
+              "outfit": "eg_galabeya_embroidered"
+            },
+            {
+              "outfit": "eg_galabeya_loose"
+            }
+          ]
+        },
+        "eg_cairo_answer_waiting": {
+          "all": [
+            {
+              "flag": "eg_cairo_answer_ready"
+            },
+            {
+              "not": {
+                "sceneDone": "eg_cairo_date_answer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "eg_bg_cairo_hotel": {
+          "nameJa": "カイロの宿",
+          "captionJa": "カイロ・ギザ ／ 滞在先（ナイルの近くのダウンタウンの眺めを用いたイメージ）",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_tower"
+        },
+        "eg_bg_cairo_great_sphinx": {
+          "nameJa": "大スフィンクス",
+          "captionJa": "カイロ・ギザ ／ 大スフィンクス",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_great_sphinx"
+        },
+        "eg_bg_cairo_gem": {
+          "nameJa": "大エジプト博物館",
+          "captionJa": "カイロ・ギザ ／ 大エジプト博物館",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_gem"
+        },
+        "eg_bg_cairo_saqqara": {
+          "nameJa": "サッカラ",
+          "captionJa": "カイロ・ギザ ／ サッカラ",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_saqqara"
+        },
+        "eg_bg_cairo_citadel": {
+          "nameJa": "シタデルとムハンマド・アリー・モスク",
+          "captionJa": "カイロ・ギザ ／ シタデルとムハンマド・アリー・モスク",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_citadel"
+        },
+        "eg_bg_cairo_islamic_cairo": {
+          "nameJa": "イスラーム地区",
+          "captionJa": "カイロ・ギザ ／ イスラーム地区",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_islamic_cairo"
+        },
+        "eg_bg_cairo_khan_el_khalili": {
+          "nameJa": "ハーン・ハリーリ",
+          "captionJa": "カイロ・ギザ ／ ハーン・ハリーリ",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_khan_el_khalili"
+        },
+        "eg_bg_cairo_coptic_cairo": {
+          "nameJa": "オールド・カイロのコプト地区",
+          "captionJa": "カイロ・ギザ ／ オールド・カイロのコプト地区",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_coptic_cairo"
+        },
+        "eg_bg_cairo_giza_pyramids": {
+          "nameJa": "ギザの三大ピラミッド",
+          "captionJa": "カイロ・ギザ ／ ギザの三大ピラミッド",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_giza_pyramids"
+        },
+        "eg_bg_cairo_nile_felucca": {
+          "nameJa": "ナイルのファルーカ",
+          "captionJa": "カイロ・ギザ ／ ナイルのファルーカ",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_nile_felucca"
+        },
+        "eg_bg_cairo_azhar_park": {
+          "nameJa": "アズハル公園",
+          "captionJa": "カイロ・ギザ ／ アズハル公園",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_azhar_park"
+        },
+        "eg_bg_cairo_tower": {
+          "nameJa": "カイロタワー",
+          "captionJa": "カイロ・ギザ ／ カイロタワー",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_tower"
+        },
+        "eg_bg_cairo_muizz_street": {
+          "nameJa": "ムイッズ通り",
+          "captionJa": "カイロ・ギザ ／ ムイッズ通り",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_muizz_street"
+        },
+        "eg_bg_cairo_nmec": {
+          "nameJa": "国立エジプト文明博物館",
+          "captionJa": "カイロ・ギザ ／ 国立エジプト文明博物館",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_nmec"
+        },
+        "eg_bg_cairo_sound_and_light": {
+          "nameJa": "ピラミッドの音と光のショー",
+          "captionJa": "カイロ・ギザ ／ ピラミッドの音と光のショー",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_sound_and_light"
+        },
+        "eg_bg_cairo_ibn_tulun": {
+          "nameJa": "イブン・トゥールーン・モスク",
+          "captionJa": "カイロ・ギザ ／ イブン・トゥールーン・モスク",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_ibn_tulun"
+        },
+        "eg_bg_cairo_egyptian_museum": {
+          "nameJa": "エジプト考古学博物館",
+          "captionJa": "カイロ・ギザ ／ エジプト考古学博物館",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_egyptian_museum"
+        },
+        "eg_bg_cairo_serapeum": {
+          "nameJa": "セラペウム",
+          "captionJa": "カイロ・ギザ ／ サッカラのセラペウム",
+          "fallback": "neutral",
+          "placeJa": "セラペウム"
+        },
+        "eg_bg_cairo_dahshur": {
+          "nameJa": "ダハシュールの屈折ピラミッド",
+          "captionJa": "カイロ・ギザ ／ ダハシュールの屈折ピラミッド",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_dahshur"
+        },
+        "eg_bg_cairo_memphis": {
+          "nameJa": "メンフィス",
+          "captionJa": "カイロ・ギザ ／ メンフィス",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_cairo_memphis"
+        },
+        "eg_bg_luxor_hotel": {
+          "nameJa": "ルクソールの宿",
+          "captionJa": "ルクソール ／ 滞在先（東岸のナイル河岸を用いたイメージ）",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_corniche"
+        },
+        "eg_bg_luxor_cloth_shop": {
+          "nameJa": "市場の布屋",
+          "captionJa": "ルクソール ／ 市場の布屋",
+          "fallback": "neutral",
+          "placeJa": "市場の布屋"
+        },
+        "eg_bg_luxor_station": {
+          "nameJa": "ルクソール駅",
+          "captionJa": "ルクソール ／ ルクソール駅",
+          "fallback": "neutral",
+          "placeJa": "ルクソール駅"
+        },
+        "eg_bg_luxor_karnak": {
+          "nameJa": "カルナック神殿",
+          "captionJa": "ルクソール ／ カルナック神殿",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_karnak"
+        },
+        "eg_bg_luxor_valley_of_kings": {
+          "nameJa": "王家の谷",
+          "captionJa": "ルクソール ／ 王家の谷",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_valley_of_kings"
+        },
+        "eg_bg_luxor_temple": {
+          "nameJa": "ルクソール神殿",
+          "captionJa": "ルクソール ／ ルクソール神殿",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_temple"
+        },
+        "eg_bg_luxor_hatshepsut": {
+          "nameJa": "ハトシェプスト女王葬祭殿",
+          "captionJa": "ルクソール ／ ハトシェプスト女王葬祭殿",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_hatshepsut"
+        },
+        "eg_bg_luxor_memnon": {
+          "nameJa": "メムノンの巨像",
+          "captionJa": "ルクソール ／ メムノンの巨像",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_memnon"
+        },
+        "eg_bg_luxor_balloon": {
+          "nameJa": "熱気球の発着場",
+          "captionJa": "ルクソール ／ 熱気球の発着場",
+          "fallback": "neutral",
+          "imageAssetId": "eg_img_luxor_balloon"
+        },
+        "eg_bg_cairo_hotel_rooftop": {
+          "nameJa": "カイロの宿の屋上",
+          "captionJa": "カイロ・ギザ ／ カイロの宿の屋上",
+          "fallback": "neutral",
+          "placeId": "cairo_hotel"
+        },
+        "eg_bg_cairo_station": {
+          "nameJa": "上エジプト駅",
+          "captionJa": "カイロ・ギザ ／ 上エジプト駅（バシュティール）のホーム",
+          "fallback": "neutral"
+        },
+        "eg_bg_cairo_night_train": {
+          "nameJa": "南行きの夜行列車",
+          "captionJa": "カイロ・ギザ ／ ルクソールへ向かう夜行列車",
+          "fallback": "neutral"
+        },
+        "eg_bg_luxor_deir_el_medina": {
+          "nameJa": "デイル・エル＝メディーナ",
+          "captionJa": "ルクソール ／ デイル・エル＝メディーナ（職人の村）",
+          "fallback": "neutral"
+        }
+      }
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "eg_img_cairo_great_sphinx",
+          "path": "assets/tourism/egypt/cairo_great_sphinx.webp",
+          "width": 1920,
+          "height": 1453,
+          "altJa": "大スフィンクスの顔を正面から見る。鼻が欠けている。後ろにカフラー王のピラミッドがそびえる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sphinx_and_Pyramid_of_Khafre.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：kallerna／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1453px縮小版を使用。元画像は2900×2195px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_gem",
+          "path": "assets/tourism/egypt/cairo_gem.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "大エジプト博物館の正面。三角の模様の大きな壁と、入口の長い屋根。手前を来館者が歩いている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Facade.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Slyronit／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は5712×4284px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_saqqara",
+          "path": "assets/tourism/egypt/cairo_saqqara.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "サッカラのジェセル王の階段ピラミッド。下の段に修復の足場が組まれている（2010年の写真）。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser_2010.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：Wknight94 talk／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は4272×2848px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_citadel",
+          "path": "assets/tourism/egypt/cairo_citadel.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "シタデルの中のムハンマド・アリー・モスクの壁と2本の細いミナレット、足場に囲まれた時計塔。手前に人の後ろ姿。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_Pasha_Mosque_and_Mauseloum_-_Cairo_Citadel_20190604_124942.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Ashashyou／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は3968×2976px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_islamic_cairo",
+          "path": "assets/tourism/egypt/cairo_islamic_cairo.webp",
+          "width": 1920,
+          "height": 1309,
+          "altJa": "夕方の光を受けるスルタン・ハサン・モスク。大きなドームと、高さの違う2本のミナレット。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrassa_of_Sultan_Hassan.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：Mohammed Moussa／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1309px縮小版を使用。元画像は3672×2504px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_khan_el_khalili",
+          "path": "assets/tourism/egypt/cairo_khan_el_khalili.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "ハーン・ハリーリの屋根のある市場の路地。両側の店に服や飾りが並び、奥へ灯りが続く。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercado_de_Khan_el-Khalili,_El_Cairo,_Egipto3.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3888×2592px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_coptic_cairo",
+          "path": "assets/tourism/egypt/cairo_coptic_cairo.webp",
+          "width": 1920,
+          "height": 1080,
+          "altJa": "吊り下げ教会の二つの鐘楼のある正面と、入口へ上る階段。手前の路地に人の姿。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Hanging_Church_(Cairo)_-_01.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Ovedc／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1080px縮小版を使用。元画像は5312×2988px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_giza_pyramids",
+          "path": "assets/tourism/egypt/cairo_giza_pyramids.webp",
+          "width": 1600,
+          "height": 1063,
+          "altJa": "ギザの台地に並ぶ三大ピラミッドと、手前の小さな王妃のピラミッド。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "creditJa": "写真：Ricardo Liberato／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1276px縮小版を使用。元画像は4372×2906px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 2.0で提供します。さらに縦横比を保って1600×1063pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 2.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_nile_felucca",
+          "path": "assets/tourism/egypt/cairo_nile_felucca.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "ナイル川を走る三隻のファルーカ。白い三角の帆の向こうに川岸の町並み。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:FELUCCA_NILE_TRIP_(2).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Myousry6666／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は5315×3543px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_azhar_park",
+          "path": "assets/tourism/egypt/cairo_azhar_park.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "夕暮れのアズハル公園の丘。遠くに城塞のモスクとミナレットの影が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Azhar_Sunset.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Waynemowery／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は5310×3983px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_tower",
+          "path": "assets/tourism/egypt/cairo_tower.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "カイロタワーの上から見たナイルと街。中州の緑の向こうに高い建物が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "creditJa": "写真：David Berkowitz／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は4000×3000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_muizz_street",
+          "path": "assets/tourism/egypt/cairo_muizz_street.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ムイッズ通り。木の格子窓の張り出した古い建物のあいだを人が歩き、奥に門の塔が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic-cairo-street.jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "creditJa": "写真：Joonas Plaan from Tallinn, Estonia／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は3648×2736px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_nmec",
+          "path": "assets/tourism/egypt/cairo_nmec.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "国立エジプト文明博物館の展示室。ガラスケースに古代の副葬品が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Egyptian_Civilization_(NMEC)_31.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Rowyda elshaer／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は4000×3000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_sound_and_light",
+          "path": "assets/tourism/egypt/cairo_sound_and_light.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "夜の音と光のショー。青い光で照らされた大スフィンクスの顔。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Son_et_lumi%C3%A8re_sound_and_light_show_at_Giza_4.JPG",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：MusikAnimal／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は6000×4000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_ibn_tulun",
+          "path": "assets/tourism/egypt/cairo_ibn_tulun.webp",
+          "width": 1600,
+          "height": 1045,
+          "altJa": "イブン・トゥールーン・モスクの中庭。中央のドームの泉亭と、奥の螺旋の階段の付いたミナレット。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg",
+          "licenseName": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "creditJa": "写真：Berthold Werner／Wikimedia Commons／CC BY 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1254px縮小版を使用。元画像は3641×2378px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1045pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_egyptian_museum",
+          "path": "assets/tourism/egypt/cairo_egyptian_museum.webp",
+          "width": 1600,
+          "height": 1102,
+          "altJa": "タハリールのエジプト考古学博物館の赤い正面と、アーチの入口。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Egyptian_Museum,_Tahrir_Square,_Cairo,_Egypt1.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1322px縮小版を使用。元画像は3426×2359px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1102pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_dahshur",
+          "path": "assets/tourism/egypt/cairo_dahshur.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "砂漠の中に立つダハシュールの屈折ピラミッド。途中で斜面の角度が変わっている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bent_Pyramid_of_Snofru.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Darer101／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は4608×3072px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_cairo_memphis",
+          "path": "assets/tourism/egypt/cairo_memphis.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "メンフィスの博物館の中に横たわる、ラムセス2世の大きな石像。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memphis,_Pharaoh_Rameses_II,_Ancient_Egypt.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_karnak",
+          "path": "assets/tourism/egypt/luxor_karnak.webp",
+          "width": 1920,
+          "height": 1282,
+          "altJa": "カルナック神殿の入口。羊の頭のスフィンクスが両側に並び、奥に大きな塔門が立つ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_12.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Hamerani／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1282px縮小版を使用。元画像は5861×3913px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_valley_of_kings",
+          "path": "assets/tourism/egypt/luxor_valley_of_kings.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "上から見下ろした王家の谷。乾いた谷の底に道と墓の入口の屋根が並び、人が歩いている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thebes,_Luxor,_Egypt,_Valley_of_the_Kings_from_above.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_temple",
+          "path": "assets/tourism/egypt/luxor_temple.webp",
+          "width": 1600,
+          "height": 991,
+          "altJa": "ルクソール神殿の塔門と、前に1本だけ残るオベリスク、ラムセス2世の像。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo_de_Luxor,_Luxor,_Egipto,_2022-04-01,_DD_02.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1189px縮小版を使用。元画像は6528×4043px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×991pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut",
+          "path": "assets/tourism/egypt/luxor_hatshepsut.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "崖の前に段々に建つハトシェプスト女王葬祭殿と、中央の長い坂道。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_memnon",
+          "path": "assets/tourism/egypt/luxor_memnon.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "西岸の野に座る、メムノンの2体の巨像。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosos_de_Memn%C3%B3n,_Luxor,_Egipto,_2022-04-03,_DD_135.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は6870×4580px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_balloon",
+          "path": "assets/tourism/egypt/luxor_balloon.webp",
+          "width": 1600,
+          "height": 1063,
+          "altJa": "夜明けの空に浮かぶ熱気球の影と、低い太陽。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "creditJa": "写真：Marcosleal／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1275px縮小版を使用。元画像は4288×2848px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1063pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "id": "eg_img_luxor_corniche",
+          "path": "assets/tourism/egypt/luxor_corniche.webp",
+          "width": 1600,
+          "height": 713,
+          "altJa": "ルクソール東岸のナイル河岸の遊歩道（コルニーシュ）。川沿いの道と並木の向こうにナイルが広がる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_New_Corniche_R03.jpg",
+          "licenseName": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "creditJa": "写真：Marc Ryckaert／Wikimedia Commons／CC BY 3.0",
+          "modificationJa": "Wikimedia Commons配信の1920×856px縮小版を使用。元画像は5125×2286px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。架空の宿の背景として、宿のある河岸のイメージに用いています。さらに縦横比を保って1600×713pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-30"
+        }
+      ]
+    }
+  }
+}

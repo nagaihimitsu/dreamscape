@@ -1,39 +1,29 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { sceneDataCatalogSchema, storyStateCatalogSchema } from "../src/content/scene-schemas";
-import { soundCatalogSchema } from "../src/content/sounds";
-import { mergedMusicCatalogSchema } from "../src/content/music";
-import { mergedAmbienceCatalogSchema } from "../src/content/ambience";
+import { mergedTrackCatalogSchema, soundCatalogSchema } from "../src/content/sounds";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { characterCatalogSchema } from "../src/content/character-assets";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules";
-import { normalizeEncounterCatalog } from "../src/content/encounter-schemas";
+import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { journeySchema } from "../src/content/journey-schemas";
-import { learningDetailsSchema } from "../src/content/learning-details";
-import { learningCatalogSchema } from "../src/content/learning-schema";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
 import {
-  balanceSchema, battleCatalogSchema, citySchema, dateCatalogSchema, effectCatalogSchema,
+  balanceSchema, citySchema,
   presentationSchema, progressionSchema, responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { prepareContentFixture } from "../src/content/test-fixtures";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { wordMeaningsSchema } from "../src/content/word-meanings";
-import { GENERATED_PUBLIC_DIRECTORY, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
+import { GENERATED_PUBLIC_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { buildContent } from "./content-pipeline";
-import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests } from "./content-sources";
+import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests, isBlocksOnly, servedFolders } from "./content-sources";
 
-// Acceptance tests of the journey-folder layout: a journey is one folder below
-// content/journeys/, so adding, renaming or removing a folder is all it takes
+// Acceptance tests of the journey-folder layout: a journey's content is the
+// content/ folder of its folder journeys/<journeyId>/, so adding, renaming or removing a folder is all it takes
 // (plus `npm run content:build`). Every test works on a temporary copy of the
 // repository's content of its own, so a test that times out halfway (under a
 // heavy load) cannot leave the next test a half-changed copy.
@@ -57,33 +47,22 @@ const journeyIds = () => (mirror("journeys/catalog.json").journeys as { id: stri
 
 /** The schemas the game parses each generated catalog with (src/content/*.ts). */
 const runtimeSchemas = {
-  "battles/catalog.json": battleCatalogSchema,
-  "encounters/catalog.json": { parse: (value: unknown) => normalizeEncounterCatalog(value, mirror("tourism/catalog.json").landmarks) },
-  "encounters/entry-rules.json": encounterEntryRulesSchema,
+  "encounters/catalog.json": encounterCatalogSchema,
   // Read by content:build only (scripts/glossary-terms.ts writes what the game reads: generated/glossary.json).
   "glossary/terms.json": glossaryCatalogSchema,
   "journeys/catalog.json": journeyCatalogSchema,
-  "learning/details.json": learningDetailsSchema,
   "learning/local-words.json": localWordsCatalogSchema,
-  "learning/translations.json": learningCatalogSchema,
-  "learning/word-meanings.json": wordMeaningsSchema,
   // Read by content:build only (scripts/ambience-files.ts writes what the game reads: generated/ambience.json); each layer's play by layer.
-  "presentation/ambience.json": mergedAmbienceCatalogSchema,
+  "presentation/ambience.json": mergedTrackCatalogSchema,
   "presentation/characters.json": characterCatalogSchema,
-  "presentation/dialogue-expressions.json": dialogueExpressionCatalogSchema,
-  "presentation/dialogue-reactions.json": dialogueReactionCatalogSchema,
   // Read by content:build only (scripts/music-files.ts writes what the game reads: generated/music.json); each layer's play by layer.
-  "presentation/music.json": mergedMusicCatalogSchema,
+  "presentation/music.json": mergedTrackCatalogSchema,
   // Not imported by the game: content:build checks the served images against it (scripts/image-rights.ts).
   "presentation/own-artwork.json": ownArtworkCatalogSchema,
   // Read by the credits list (src/content/credits.ts); content:build checks it against the served sounds (scripts/sound-files.ts).
   "presentation/sounds.json": soundCatalogSchema,
-  "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
   "romance/balance.json": balanceSchema,
-  "romance/date_catalog.json": dateCatalogSchema,
-  "romance/date_destinations.json": dateDestinationsSchema,
-  "romance/effect_catalog.json": effectCatalogSchema,
   "romance/presentation.json": presentationSchema,
   "romance/progression.json": progressionSchema,
   "romance/response_profiles.json": responseProfileCatalogSchema,
@@ -103,13 +82,14 @@ function parseMirror(): string[] {
   return cityIds;
 }
 
-/** Every image of a journey folder's public/ is (or is no longer) served from the assembled folder. */
+/** Every served file of a journey folder (its public/ and photos folders) is (or is no longer) served from the assembled folder. */
 function expectAssembledImages(journeyFolder: string, served = true) {
-  const files = listFiles(path.join(journeyFolder, "public"));
+  const files = servedFolders(root, [{ id: "journey", type: "journey", directory: journeyFolder }]).slice(1)
+    .flatMap(({ directory, prefix }) => listFiles(directory).map((relative) => [prefix + relative, path.join(directory, relative)] as const));
   expect(files.length).toBeGreaterThan(0);
-  for (const relative of files) {
-    const target = path.join(root, GENERATED_PUBLIC_DIRECTORY, relative);
-    if (served) expect(statSync(target).size).toBe(statSync(path.join(journeyFolder, "public", relative)).size);
+  for (const [assetPath, file] of files) {
+    const target = path.join(root, GENERATED_PUBLIC_DIRECTORY, assetPath);
+    if (served) expect(statSync(target).size).toBe(statSync(file).size);
     else expect(existsSync(target)).toBe(false);
   }
 }
@@ -120,21 +100,22 @@ describe("journey folders", () => {
     const clone = journeyDirectory(root, "gt_clone");
     const manifestFile = path.join(source, "manifest.json");
     const original = readFileSync(manifestFile, "utf8");
-    const originalStory = readFileSync(path.join(source, "progression/story.json"), "utf8");
-    const storyFile = path.join(clone, "progression/story.json");
-    // The folder name and the manifest ID are the journey's identity; its authoring files move with it.
-    renameSync(source, clone);
-    renameSync(path.join(root, "authoring/journeys/golden_triangle"), path.join(root, "authoring/journeys/gt_clone"));
+    // The journey's flags, people and heroine's SNS: the progression/story.json part of its data file.
+    const originalStory = readFileSync(path.join(source, JOURNEY_DATA_FILE), "utf8");
+    const storyFile = path.join(clone, JOURNEY_DATA_FILE);
+    // The folder name and the manifest ID are the journey's identity; its authoring files move with the folder.
+    renameSync(path.dirname(source), path.dirname(clone));
     try {
       const renamed = original.replace('"id": "golden_triangle"', '"id": "gt_clone"');
       writeFileSync(path.join(clone, "manifest.json"), renamed);
-      await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below authoring/journeys/gt_clone/");
-      writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("authoring/journeys/golden_triangle/", "authoring/journeys/gt_clone/"));
+      await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below journeys/gt_clone/authoring/");
+      writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("journeys/golden_triangle/authoring/", "journeys/gt_clone/authoring/"));
       // The heroine's SNS (progression/story.json heroineSns) is written under its journey's ID too.
-      const story = JSON.parse(originalStory);
-      if (story.heroineSns?.golden_triangle) {
+      const data = JSON.parse(originalStory);
+      const story = data.catalogs?.["progression/story.json"];
+      if (story?.heroineSns?.golden_triangle) {
         story.heroineSns = { gt_clone: story.heroineSns.golden_triangle };
-        writeFileSync(storyFile, JSON.stringify(story, null, 2));
+        writeFileSync(storyFile, JSON.stringify(data, null, 2));
       }
       await expect(buildContent(root)).resolves.toBeDefined();
 
@@ -143,13 +124,9 @@ describe("journey folders", () => {
       expect(journeyIds().find((item) => item.id === "gt_clone")?.status).toBe("available");
 
       const repositorySources = loadContentSources(repository);
-      const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle").map((story) => story.id);
-      const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle" && !quiz.example)
-        .map((quiz) => readJson(quiz.file).id as string);
+      const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle" && !isBlocksOnly(story)).map((story) => story.id);
       expect(storyIds.length).toBeGreaterThan(0);
-      expect(quizIds.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(storyIds));
-      expect(Object.keys(generated("quizzes.json"))).toEqual(expect.arrayContaining(quizIds));
 
       const cityIds = parseMirror();
       const gt = readJson(path.join(clone, "manifest.json")).cities.map((city: { id: string }) => city.id);
@@ -158,8 +135,7 @@ describe("journey folders", () => {
     } finally {
       writeFileSync(path.join(clone, "manifest.json"), original);
       writeFileSync(storyFile, originalStory);
-      renameSync(clone, source);
-      renameSync(path.join(root, "authoring/journeys/gt_clone"), path.join(root, "authoring/journeys/golden_triangle"));
+      renameSync(path.dirname(clone), path.dirname(source));
     }
   });
 
@@ -175,8 +151,8 @@ describe("journey folders", () => {
       expect(journeyIds()).toEqual([...repositoryJourneys.map(({ id, status }) => ({ id, status })), { id: SAMPLE_JOURNEY_ID, status: "available" }]
         .map((journey) => expect.objectContaining(journey)));
       expect(parseMirror()).toContain("mihon");
-      expect(mirror("romance/date_destinations.json").destinations.map((item: { id: string }) => item.id)).toContain("mihon_tower_square");
-      const sampleStories = loadContentSources(root).storyFiles.filter((story) => story.layer === SAMPLE_JOURNEY_ID).map((story) => story.id);
+      expect(mirror("scenes/catalog.json").scenes.map((item: { id: string }) => item.id)).toContain("smp_mihon_library_records");
+      const sampleStories = loadContentSources(root).storyFiles.filter((story) => story.layer === SAMPLE_JOURNEY_ID && !isBlocksOnly(story)).map((story) => story.id);
       expect(sampleStories.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(sampleStories));
       expectAssembledImages(target);
@@ -194,56 +170,8 @@ describe("journey folders", () => {
     }
   });
 
-  it("merges the English-note details of two journey folders, each question opening its own story", async () => {
-    // Test data (never shipped): one Golden Triangle question gets details and a learning story of its own.
-    const folder = journeyDirectory(root, "golden_triangle");
-    const detailsFile = path.join(folder, "learning/details.json");
-    const storyFolder = path.join(folder, "stories/learning");
-    mkdirSync(storyFolder);
-    writeFileSync(path.join(storyFolder, "gt_english.ink"), [
-      'VAR player_name = ""', 'VAR heroine_name = ""', 'VAR topic = ""', "# speaker: heroine", "{",
-      '- topic == "gt_which_subject":', "    「世話をした人、Whoが主語だね。」", "    「だからdidは置かずに、looked afterがすぐ続くよ。」",
-      "- else:", "    「この英文のまとまりを一緒に見よう。」", "}", "-> END", "",
-    ].join("\n"));
-    const details = { schemaVersion: 1, questions: { gt_agra_fort_jahanara_care: {
-      storyId: "learning/gt_english",
-      summaryJa: "主語はWho。主語を尋ねる疑問文なのでdidは置かず、過去形のlooked afterが続く。",
-      segments: [{ textEn: "Who looked after Shah Jahan", meaningJa: "誰がシャー・ジャハーンの世話をしたか" }],
-      topics: [{
-        id: "gt_which_subject", category: "grammar", titleJa: "なぜdidがない？",
-        explanationJa: "主語はWho。主語を尋ねる疑問文なのでdidは置かず、過去形のlooked afterが続く。",
-        targetEn: "Who looked after Shah Jahan", exampleEn: "Who opened the window?", exampleJa: "誰が窓を開けましたか。",
-        sourceUrl: "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions", checkedAt: "2026-11-02",
-      }],
-    } } };
-    writeFileSync(detailsFile, JSON.stringify(details));
-    try {
-      await expect(buildContent(root)).resolves.toBeDefined();
-      const merged = learningDetailsSchema.parse(mirror("learning/details.json"));
-      expect(Object.entries(merged.questions).map(([id, detail]) => [id, detail.storyId])).toEqual([
-        // The journeys in manifest order: India, then Milan.
-        ["gt_agra_fort_jahanara_care", "learning/gt_english"],
-        ["milano_last_supper_q1", "learning/milano_english"],
-        ["milano_last_supper_q2", "learning/milano_english"],
-        ["milano_last_supper_q3", "learning/milano_english"],
-      ]);
-      expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(["learning/milano_english", "learning/gt_english"]));
-
-      // A question without its story stops the build, naming only that journey's file.
-      delete (details.questions.gt_agra_fort_jahanara_care as { storyId?: string }).storyId;
-      writeFileSync(detailsFile, JSON.stringify(details));
-      const error = await buildContent(root, false).then(() => undefined, (caught: Error) => caught);
-      expect(error?.message.startsWith(`Invalid content in ${path.relative(root, detailsFile)}:\n  - questions.gt_agra_fort_jahanara_care.storyId: `)).toBe(true);
-      expect((error?.cause as { issues: { path: PropertyKey[] }[] }).issues.map((issue) => issue.path))
-        .toEqual([["questions", "gt_agra_fort_jahanara_care", "storyId"]]);
-    } finally {
-      rmSync(detailsFile, { force: true });
-      rmSync(storyFolder, { recursive: true, force: true });
-    }
-  });
-
   // Every journey folder can be left out: catalogs only one journey provides
-  // (e.g. Milan's encounters or English-note details) become empty.
+  // (e.g. Milan's encounters) become empty.
   it.each(readJourneyManifests(repository).map((item) => item.id))("still builds and parses without %s", async (journeyId) => {
     const folder = journeyDirectory(root, journeyId);
     const aside = path.join(root, `removed-${journeyId}`);

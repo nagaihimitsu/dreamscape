@@ -4,6 +4,7 @@ import path from "node:path";
 import { z } from "zod";
 import { observationPhotoIds, type TourismAsset } from "../src/content/tourism-schemas";
 import type { ContentWarning } from "./content-report";
+import { photoPlaceOf } from "./content-layout";
 import { displayPath, type ContentSources, type JourneyManifest } from "./content-sources";
 import { authoringFolder, authoringProfileOf } from "./journey-authoring";
 import { requireServedFile, servedFile } from "./public-assets";
@@ -208,8 +209,8 @@ export type Portrait = {
 
 /**
  * Where the lossless original of a served portrait lives: the same path below `assets/` in the authoring folder of
- * the layer (authoring/ for the shared layer, authoring/journeys/<journeyId>/ for a journey), as a PNG. For example
- * golden_triangle's assets/characters/gt_kamla/neutral.webp → authoring/journeys/golden_triangle/characters/gt_kamla/neutral.png.
+ * the layer (authoring/ for the shared layer, journeys/<journeyId>/authoring/ for a journey), as a PNG. For example
+ * golden_triangle's assets/characters/gt_kamla/neutral.webp → journeys/golden_triangle/authoring/characters/gt_kamla/neutral.png.
  */
 export function portraitOriginalOf(assetPath: string, journeyId: string | undefined): string {
   const below = assetPath.replace(/^assets\//u, "");
@@ -259,7 +260,9 @@ export function portraitsOf(sources: ContentSources, catalog: CharacterPictures)
       seen.add(assetPath);
       return [{
         assetPath, journeyId: manifest?.id,
-        file: servedFile(sources.publicFiles, assetPath) ?? path.join(manifest?.directory ?? sources.root, "public", assetPath),
+        // Not served yet: where its journey's photos (or the root public/) would serve it.
+        file: servedFile(sources.publicFiles, assetPath) ??
+          (manifest ? path.join(manifest.directory, photoPlaceOf(assetPath)) : path.join(sources.root, "public", assetPath)),
         original: path.join(sources.root, portraitOriginalOf(assetPath, manifest?.id)),
         sample: catalogFile.startsWith(templates),
       }];

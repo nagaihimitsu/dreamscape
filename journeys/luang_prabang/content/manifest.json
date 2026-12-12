@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "order": 40,
+  "id": "luang_prabang",
+  "nameJa": "ルアンパパーン編",
+  "status": "preparing",
+  "cities": [
+    {
+      "id": "luang_prabang",
+      "nameJa": "ルアンパパーン"
+    }
+  ],
+  "currency": {
+    "code": "LAK",
+    "symbol": "₭",
+    "unitJa": "キープ",
+    "unit": "whole"
+  },
+  "initialBudget": 15000000,
+  "startWeekday": 0,
+  "initialState": {
+    "affection": 0,
+    "trust": 0,
+    "spark": 0,
+    "romanceStage": 1,
+    "confessionStatus": "none"
+  },
+  "cityPlan": {
+    "lodgingCost": 0,
+    "mainTourismCount": 4,
+    "dateCount": 6
+  },
+  "farePartySize": 2,
+  "intercityModes": [],
+  "transportModes": [
+    {
+      "id": "tuk_tuk",
+      "nameJa": "トゥクトゥク",
+      "movingJa": "トゥクトゥクで移動中",
+      "kind": "three_wheeler"
+    },
+    {
+      "id": "bicycle",
+      "nameJa": "自転車",
+      "movingJa": "自転車で移動中",
+      "kind": "bicycle",
+      "rental": true
+    }
+  ],
+  "authoring": {
+    "eventPrefix": "lpb",
+    "observationFile": "journeys/luang_prabang/authoring/drafts/observation-cards.json",
+    "imageDirectory": "assets/tourism/luang_prabang"
+  }
+}

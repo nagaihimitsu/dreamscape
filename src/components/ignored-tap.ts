@@ -4,7 +4,7 @@ import { MOTION } from "./motion";
 
 // 押したのに何も起きない、をなくす (2026-11-13 user decision): where the game ignores a tap on purpose for a moment (the
 // taps held as a scene starts, ends or is loaded and as the journey is switched: tap-hold.ts; the second tap of a double
-// tap on a scene: useSceneTap; on an answer: BattleScreen), the ignored tap answers with a faint ring at its point.
+// tap on a scene: useSceneTap; on an answer: useAnswerBeat), the ignored tap answers with a faint ring at its point.
 // Presentation only: never a control, never the focus, never the game. Read aloud by nothing (aria-hidden).
 
 /** How long the ring shows (ignored-tap.css runs its animation as long). */

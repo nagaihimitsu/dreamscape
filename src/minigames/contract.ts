@@ -105,7 +105,7 @@ export interface MiniGameJuice {
 
 /**
  * A picture of a skin that a use may take from its journey (`art.<slot> <imageId>`; 2026-11-13 user decision: 「背景はあった方が
- * 盛り上がる」): a file of the journey's public/assets/minigames/, listed in its own-artwork.json. Without it, the skin draws
+ * 盛り上がる」): a file of the journey's photos/minigames/ (or a city's), listed in its own-artwork.json. Without it, the skin draws
  * its CSS look. `backdrop`: a picture behind the field (any image type); `sprite`: a figure on the field (webp or png,
  * transparent around it).
  */
@@ -232,19 +232,16 @@ export type MiniGameTuning = Readonly<Record<string, number>>;
 export interface MiniGameModule<Params = unknown, Outcome extends string = string> {
   Play: ComponentType<MiniGamePlayProps<Params, Outcome>>;
   // The record's type is the game's own: the host only passes it between the play and the rules.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rules: MiniGameRules<Params, Outcome, any>;
   /** The game's tuning (optional): Debug's room shows each number and plays `retune` of the edited ones. */
   tuning?: MiniGameTuning;
   /** The same play and rules with another tuning (Debug's room only; never in a story). */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   retune?(tuning: any): Pick<MiniGameModule<Params, Outcome>, "Play" | "rules">;
   /**
    * Why a tuning would make the play unfair on a phone (its engine's fairness checks of what `retune` builds from it:
    * windows narrower than a tap's lag, a beat inside the start's guard…); none: fair. Debug's room lists them as the
    * numbers change.
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   fairness?(tuning: any): readonly string[];
 }
 
@@ -312,7 +309,6 @@ export interface MiniGameDefinition<Params = unknown, Outcome extends string = s
 }
 
 /** A definition of any game, as the registry holds them (its params and outcomes are the game's own). */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyMiniGameDefinition = MiniGameDefinition<any, any>;
 
 /** Writes a game's definition (the identity: it gives the outcome IDs their type). */

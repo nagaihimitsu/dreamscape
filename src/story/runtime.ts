@@ -2,7 +2,7 @@ import { Story } from "inkjs";
 import { SimpleJson } from "inkjs/engine/SimpleJson";
 import { z } from "zod";
 import { presentation, scenes, stories, tagContext } from "../content";
-import { splitStoryAddress, storyFileOf } from "../content/story-address";
+import { knotOf, storyFileOf } from "../content/story-address";
 import { fnvHash } from "../content/fingerprint";
 import {
   CUTIN_KINDS, ITEM_ID, LEAVE_WHO, LETTER_KINDS, LINE_PAUSE_MS, parseStoryTags, PHONE_SIDES, PHOTO_SHOWS, QUIET_SPANS, SCENE_SHAKE_SIZES, STAND_POSITIONS, STORY_CALLS,
@@ -83,6 +83,8 @@ export const storyFrameSchema = z
     quiet: z.enum(QUIET_SPANS).optional(),
     stand: z.enum(STAND_POSITIONS).optional(),
     cutin: z.enum(CUTIN_KINDS).optional(),
+    // `# introduce:` (docs/17 stage 2c): the person the line introduces.
+    introduce: imageIdSchema.optional(),
     // `# leave:` (2026-11-13): who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
     leave: z.array(imageIdSchema).min(1).optional(),
     // `# together:` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
@@ -117,7 +119,6 @@ export const storyFrameSchema = z
             index: z.number().int().nonnegative(),
             text: z.string().min(1),
             optionId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
-            translationJa: z.string().min(1).optional(),
             call: z.enum(STORY_CALLS).optional(),
           })
           .strict(),
@@ -129,22 +130,15 @@ export type { StoryStep } from "./frame-reader";
 export { frameCall } from "./frame-reader";
 
 /**
- * Detect incompatible in-progress saves instead of loading old pointers into edited Ink. A story
- * file's fingerprint is its compiled text's; a place file's knot has the scene's own (the file's
- * declarations, the scene's knots and data, content:build scene-table.ts), so editing another
- * scene of the file keeps a save inside this one.
+ * Detect incompatible in-progress saves instead of loading old pointers into edited Ink. A scene's
+ * fingerprint is its own (its file's declarations, the scene's knots and data, content:build
+ * scene-table.ts), so editing another scene of the file keeps a save inside this one. A knot the
+ * scene table does not list (a catalog encounter's story: the tests' own) has its file's.
  */
 export function storyFingerprint(address: string): string {
-  const { storyId, path } = splitStoryAddress(address);
-  const source = stories[storyId];
+  const source = stories[storyFileOf(address) ?? ""];
   if (!source) throw new Error("シナリオが見つかりません。");
-  if (path !== undefined) {
-    const knot = path.split(".")[0];
-    const scene = scenes.find((item) => item.story.storyId === storyId && item.story.knot === knot);
-    if (!scene) throw new Error("シナリオが見つかりません。");
-    return scene.fingerprint;
-  }
-  return fnvHash(source);
+  return scenes.find((item) => item.story.knot === knotOf(address))?.fingerprint ?? fnvHash(source);
 }
 
 /**
@@ -174,7 +168,7 @@ function compiledStory(file: string): Record<string, unknown> {
 
 function runtime(address: string, saved?: string, memoryIds: readonly string[] = [], inventory: Readonly<Record<string, ItemStatus>> = {},
   conditions: StoryConditionReader = noConditions): Story {
-  const story = new Story(compiledStory(storyFileOf(address)));
+  const story = new Story(compiledStory(storyFileOf(address) ?? ""));
   bindMemoryReader(story, memoryIds, Object.keys(presentation.memories));
   bindItemReader(story, inventory, encounters.items.map((item) => item.id));
   // Read-only and the same for the same state, so Ink may read it ahead (like has_memory).
@@ -234,9 +228,8 @@ export function beginStory(
   story.variablesState.$("heroine_name", heroine_name);
   // The Latin name only where the story declares it (modules.ink does; a learning story's own VARs may not).
   setOptionalVariables(story, { player_name_latin, ...variables });
-  // A place file's scene starts at its knot; its file's top runs nothing.
-  const path = splitStoryAddress(storyId).path;
-  if (path !== undefined) story.ChoosePathString(path);
+  // A scene starts at its knot (or the knot's stitch: its address); its file's top runs nothing.
+  story.ChoosePathString(storyId);
   return readFrame(story, undefined, [], initialBackground, originKnot);
 }
 
@@ -254,15 +247,6 @@ export function continueStory(
   setOptionalVariables(story, optionalVariables);
   if (!story.canContinue) throw new Error("会話を進められません。");
   return readFrame(story, previous, [], undefined, originKnot);
-}
-
-/** The next line a saved story reads, without changing it: whether there is one before a choice or the end, and whether it comes from `knot`. */
-export function peekStoryLine(storyId: string, saved: string, memoryIds: readonly string[], inventory: Readonly<Record<string, ItemStatus>>,
-  conditions: StoryConditionReader | undefined, knot: string): { line: boolean; inKnot: boolean } {
-  const story = runtime(storyId, saved, memoryIds, inventory, conditions);
-  if (!story.canContinue) return { line: false, inKnot: false };
-  const step = readFrame(story, undefined, [], undefined, knot);
-  return { line: step.lineRead, inKnot: step.lineRead && !!step.inKnot };
 }
 
 /** How far peekStory reads: the lines ahead, and after each choice it stops at (at most `choices` of them) its first lines. */
@@ -341,7 +325,7 @@ export function selectStoryChoice(
   /** The background of a fresh frame (no `previous`). */
   initialBackground = DEFAULT_BACKGROUND_ID,
   originKnot?: string,
-  /** The sticky parts of a fresh frame (no `previous`): a battle's `# bgm:`, `# weather:`, `# tint:` and `# ambience:` kept over its call. */
+  /** The sticky parts of a fresh frame (no `previous`): `# bgm:`, `# weather:`, `# tint:` and `# ambience:` kept over a call. */
   initialSticky?: FrameSticky,
 ): StoryStep {
   const story = runtime(storyId, saved, memoryIds, inventory, conditions);
@@ -377,9 +361,7 @@ export function readStoryKnotLines(
     if (!/tunnel onwards/u.test(message)) throw new Error(message);
     ended = true;
   };
-  const path = splitStoryAddress(address).path;
-  if (path === undefined) throw new Error("手伝いの knot の住所ではありません。");
-  story.ChoosePathString(path);
+  story.ChoosePathString(address);
   const lines: { text: string; speaker: Speaker }[] = [];
   let speaker: Speaker = "narrator";
   for (let count = 0; story.canContinue && !ended; count++) {
@@ -430,6 +412,7 @@ export function validateStorySnapshot(
     // A person's line names a declared person (and only a person's line names one).
     (frame.speaker === "person") !== (frame.speakerPersonId !== undefined) ||
     (frame.speakerPersonId !== undefined && !tagContext.personIds.includes(frame.speakerPersonId)) ||
+    (frame.introduce !== undefined && !tagContext.personIds.includes(frame.introduce)) ||
     // An unnamed line is a person's with a call (as parseStoryTags reads `# unnamed`).
     (frame.unnamed !== undefined && !tagContext.calledPersonIds.includes(frame.speakerPersonId ?? "")) ||
     // Who leaves the stage at the line: the heroine, the scene's enemy or a declared person (as parseStoryTags reads `# leave:`).
@@ -449,9 +432,8 @@ export function validateStorySnapshot(
     if (story.variablesState.$(name) !== value)
       throw new Error("保存された会話の条件が一致しません。");
   }
-  // Ink starts at turn -1 and increments once for each ChooseChoiceIndex call (and once for the knot a place file's scene starts at).
-  const started = splitStoryAddress(storyId).path !== undefined ? 1 : 0;
-  if (story.state.currentTurnIndex + 1 !== expected.choiceCount + started)
+  // Ink starts at turn -1 and increments once for the knot the scene starts at and once for each ChooseChoiceIndex call.
+  if (story.state.currentTurnIndex + 1 !== expected.choiceCount + 1)
     throw new Error("保存された選択回数が一致しません。");
   const choices = storyChoices(story);
   if (JSON.stringify(choices) !== JSON.stringify(frame.choices))

@@ -1,11 +1,10 @@
 import { createGame, type GameState } from "../../src/domain/game";
-import { finishEpisode } from "../../src/dev/scenario-builders";
+import { finishMapScene } from "../../src/dev/scenario-builders";
 
 /**
- * Milan free time reached with the real rules: read the Duomo guide and win
- * its battle. This completes the Duomo episode (the first Milan episode, which
- * the `when` of Milan's ordinary dates asks for).
+ * Milan free time reached with the real rules: play the Duomo's scene (its guide and quiz). This counts Milan's first story
+ * (`# on_done: count milano_stories`, which the `when` of Milan's ordinary dates asks for; docs/17 stage 3c-1).
  */
 export function seedCurrentFreeTime(initial: GameState = createGame()): GameState {
-  return finishEpisode(initial, "milano_duomo_episode");
+  return finishMapScene(initial, "milano_duomo_01");
 }

@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { japaneseText as japanese } from "./text-language";
-import { storyAddressSchema } from "./story-address";
 
 const text = z.string().trim().min(1);
 const https = z.url({ protocol: /^https$/ });
@@ -15,7 +14,7 @@ const uniqueIds = z
 /**
  * A part of an image: its top-left corner (`x`, `y`) and its size (`width`, `height`) as fractions (0–1) of the
  * image's width and height, inside the image (`outside` is the message when it is not). An observation hotspot's
- * region and a battle question's reveal (revealRegion) use it.
+ * region and a quiz question's reveal (revealRegion) use it.
  */
 export const imageRegionSchema = (outside: string) => z
   .object({
@@ -78,9 +77,7 @@ export const tourismClueSchema = z
     /**
      * Questions of a quiz of the same landmark whose question, correct answer
      * or explanation needs what this clue shows (checked by content:build; no
-     * screen or rule reads it). Only a special battle's save fingerprint hashes
-     * its evidence clues whole (battle.ts hashBattle), so changing an evidence
-     * clue's links makes that battle's mid-battle save non-resumable. An empty
+     * screen or rule reads it). An empty
      * list is deliberate: an observation-only clue (観察だけの手がかり) that no
      * question depends on. See docs/07 「観察だけの手がかり」.
      */
@@ -100,6 +97,10 @@ export const tourismClueSchema = z
     "Hotspots need a region; document cards must not have one",
   );
 
+/**
+ * An observation (`::: observation <id>`; docs/17 stage 3c-2, the landmark of before: its name stays inside the code): its name,
+ * photos and clues. A scene opens it (`# observe:` and `-> observe ->`); one no scene opens keeps clues a scene gives.
+ */
 export const landmarkSchema = z
   .object({
     id,
@@ -111,20 +112,9 @@ export const landmarkSchema = z
     /**
      * More photos its observation shows after imageAssetId, in this order (2026-11-30): the player turns between them, and a
      * hotspot is on the one its clue names (the clue's imageAssetId). Each is an asset of the catalog, none twice nor the
-     * imageAssetId again, and only where the visit has an observation (content:build checks). Without it, the one photo.
+     * imageAssetId again (content:build checks). Without it, the one photo.
      */
     observationImageAssetIds: uniqueIds.optional(),
-    /** The landmark's guide (Ink); without it the visit has no guide (stage 2b, decision 26). */
-    guideStoryId: storyAddressSchema.optional(),
-    battleId: id,
-    /** false: the visit has no observation (stage 2b). Without a guide either, the battle starts on arrival. */
-    observation: z.boolean().optional(),
-    /**
-     * The order of the visit's main parts (stage 3b, 3.9 (b)): each part the landmark has, once
-     * (`guide` with a guideStoryId, `observe` unless observation is false, and `battle`); content:build
-     * checks it. Without it: guide, observe, battle.
-     */
-    order: z.array(z.enum(["guide", "observe", "battle"])).min(1).optional(),
     clueIds: uniqueIds,
   })
   .strict();
@@ -138,28 +128,7 @@ export const tourismCatalogSchema = z
   })
   .strict();
 
-/** Whether a visit of the landmark has an observation (it has unless `observation: false`). */
-export const hasObservation = (landmark: { observation?: boolean }) => landmark.observation !== false;
-export type VisitPart = "guide" | "observe" | "battle";
-/** The main parts a visit of the landmark has, in its order (`order`, else guide, observe, battle). */
-export function landmarkParts(landmark: { guideStoryId?: string; observation?: boolean; order?: readonly VisitPart[] }): VisitPart[] {
-  const has = (part: VisitPart) => part === "battle" || (part === "guide" ? !!landmark.guideStoryId : hasObservation(landmark));
-  return (landmark.order ?? ["guide", "observe", "battle"]).filter(has);
-}
-/** The problem with a landmark's `order`, if any: a part it does not have, one it has left out, or one written twice (A2). */
-export function landmarkOrderError(landmark: { id: string; guideStoryId?: string; observation?: boolean; order?: readonly VisitPart[] }): string | undefined {
-  if (!landmark.order) return undefined;
-  const has = (part: VisitPart) => part === "battle" || (part === "guide" ? !!landmark.guideStoryId : hasObservation(landmark));
-  const parts: VisitPart[] = ["guide", "observe", "battle"];
-  const missing = parts.filter((part) => has(part) && !landmark.order!.includes(part));
-  const extra = landmark.order.filter((part) => !has(part));
-  const twice = landmark.order.filter((part, index) => landmark.order!.indexOf(part) !== index);
-  if (!missing.length && !extra.length && !twice.length) return undefined;
-  return `The order of ${landmark.id} lists each part the landmark has once (guide with a guideStoryId, observe unless observation is false, battle)` +
-    `${missing.length ? `; missing: ${missing.join(", ")}` : ""}${extra.length ? `; not at this landmark: ${extra.join(", ")}` : ""}${twice.length ? `; twice: ${twice.join(", ")}` : ""}`;
-}
-
-/** The photos a visit's observation shows, in order: the landmark's imageAssetId, then its observationImageAssetIds. */
+/** The photos an observation shows, in order: the landmark's imageAssetId, then its observationImageAssetIds. */
 export function observationPhotoIds(landmark: { imageAssetId: string; observationImageAssetIds?: readonly string[] }): string[] {
   return [landmark.imageAssetId, ...(landmark.observationImageAssetIds ?? [])];
 }

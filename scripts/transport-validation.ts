@@ -14,7 +14,7 @@ export const MAX_TRANSPORT_MODES = 2;
 
 /** A journey's transport facts the checks need: its declared modes. */
 export type JourneyTransport = { journey: Pick<Journey, "id" | "transportModes">;
-  /** The journey's manifest as content:build read it (default: content/journeys/<id>/manifest.json). */
+  /** The journey's manifest as content:build read it (default: journeys/<id>/content/manifest.json). */
   manifestFile?: string };
 const manifestOf = (transport: JourneyTransport) => transport.manifestFile ?? journeyManifestPath(transport.journey.id);
 

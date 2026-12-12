@@ -1,9 +1,7 @@
 import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
-import { dates, episodes, getCityContent } from "../content";
-import { getBattleAvailability, startBattle } from "./battle";
-import { getEpisodeAvailability, isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
-import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";
+import { getCityContent } from "../content";
+import type { GameState } from "./game";
 import { eventPrefix, openEventOccasion, openHotel } from "./occasion";
 import { canReturnByDayEnd, DAY_END, getGameWeekday, moveToPlace, planOvernight, planTravelEvent } from "./travel";
 import { compareRouteCost, findTravelHomeRoutes, type HomeRoute } from "./travel-routes";
@@ -11,7 +9,9 @@ import type { TravelEvent, TravelRoute } from "../content/travel-schemas";
 import { getTransportMode, WALK_MODE_ID } from "../content/transport";
 import { getUsableRoutes, isTransportModeUsable, rentalReason } from "./transport";
 import { hasActiveScene } from "./game-state-schema";
-import { battlePlayed } from "./conditions";
+import { meets } from "./conditions";
+import { sceneWithoutMoment } from "./scene-effects";
+import { momentSceneAvailability } from "./scene";
 import { deliverSns } from "./sns";
 
 /** `walk` or a transport mode ID declared by the journey (src/content/transport.ts). */
@@ -43,55 +43,58 @@ export function getTravelEventDefinition(state: GameState, eventId: string) {
   const { travel, travelSettings } = getCityContent(state.currentCityId);
   const event = travel.events.find((item) => item.id === eventId);
   if (!event) return undefined;
-  const episode = episodes.find((item) => item.id === event.id);
-  const isRetry = episode
-    ? battlePlayed(state, episode.battleId)
-    : event.category === "main" && battlePlayed(state, event.id);
+  // A scene the map starts again after it was done (`# repeat: always`) takes the city's retry time (docs/17 stage 5: any map event).
+  const isRetry = state.doneSceneIds.includes(event.id);
   return {
     ...event,
     activityMinutes: isRetry ? travelSettings.retryMinutes : event.activityMinutes,
   };
 }
 function normalAvailability(state: GameState, eventId: string) {
-  if (episodes.some((episode) => episode.id === eventId)) return getEpisodeAvailability(state, eventId);
-  if (dates.some((date) => date.id === eventId)) return getDateAvailability(state, eventId);
-  return getBattleAvailability(state, eventId);
+  // A scene (docs/17 stage 2b): its own rules (no other scene running, its # then: and # on_done: payable).
+  if (sceneWithoutMoment(eventId)) return momentSceneAvailability(state, eventId);
+  return { available: false, reason: t("行き先が見つかりません。") };
 }
 
 /** Only permanent progression gates determine whether a destination is revealed. */
 export function isTravelEventUnlocked(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
   if (!event || event.contentStatus === "pending_content") return false;
-  const episode = episodes.find((item) => item.id === eventId);
-  if (episode) return isEpisodeUnlocked(state, episode);
-  if (dates.some((date) => date.id === eventId)) return isDateUnlockedForTravel(state, eventId);
-  return isStoryBattleUnlocked(state, eventId);
+  // A scene (docs/17 stage 2b): its # when: and # until:.
+  const scene = sceneWithoutMoment(eventId);
+  return !!scene && meets(state, scene.when);
 }
 
-/** Match the existing progression rules for episodes, finale and special battles. */
-export function isUnclearedMainTravelEvent(state: GameState, eventId: string): boolean {
+/**
+ * Whether a map event is not played yet: a scene the map starts until it is done (played to its end without 「また今度」).
+ * Every map event alike (docs/17 stage 5: no story or date kind).
+ */
+export function isUnplayedTravelEvent(state: GameState, eventId: string): boolean {
   const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
-  if (!event || event.category !== "main") return false;
-  if (episodes.some((episode) => episode.id === eventId))
-    return !state.completedEpisodeIds.includes(eventId);
-  return !battlePlayed(state, eventId);
+  return !!event && !!sceneWithoutMoment(eventId) && !state.doneSceneIds.includes(eventId);
 }
 
-/** Played dates and completed main events are not offered for replay, but a date its writer made repeatable
- * (`repeatable`: a recovery conversation; a confession only by the writer's choice, as the journeys' are played once). */
+/** A map event's scene (docs/17 stage 2b) is not offered again once done, unless it repeats (`# repeat: always`). */
 export function isCompletedTravelEvent(state: GameState, eventId: string): boolean {
-  const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
-  if (!event) return false;
-  if (event.category === "main") return !isUnclearedMainTravelEvent(state, eventId);
-  const date = dates.find((item) => item.id === eventId);
-  return !!date && (date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(eventId);
+  const scene = sceneWithoutMoment(eventId);
+  return !!scene && scene.repeat !== "always" && state.doneSceneIds.includes(eventId);
 }
+/**
+ * The scenes the current city's map starts that free time's row shows as a locked card with their writer's hint while Debug
+ * mode is on (`# hint:`, 2026-11-13; a scene's from docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
+ * scene with a hint whose map condition (`# when:` / `# until:`) does not hold now, and that is not done (unless it repeats).
+ */
+export function hintedLockedScenes(state: GameState): { sceneId: string; hintJa: string }[] {
+  return getCityContent(state.currentCityId).travel.events.flatMap((event) => {
+    const scene = sceneWithoutMoment(event.id);
+    return scene?.hint && scene.when && event.contentStatus !== "pending_content" && !meets(state, scene.when) &&
+      !isCompletedTravelEvent(state, event.id) ? [{ sceneId: scene.id, hintJa: scene.hint }] : [];
+  });
+}
+
 /** Visibility is shared by destination selection, map markers and wait shortcuts. */
 export function isTravelEventVisible(state: GameState, event: TravelEvent): boolean {
-  if (isCompletedTravelEvent(state, event.id) || !isTravelEventUnlocked(state, event.id)) return false;
-  const date = dates.find((item) => item.id === event.id);
-  if (!date) return true;
-  return date.kind === "normal" ? !state.playedDateIds.includes(date.id) || isEventVisible(state, date.id) : isEventVisible(state, date.id);
+  return !isCompletedTravelEvent(state, event.id) && isTravelEventUnlocked(state, event.id);
 }
 
 /** Preview and commit use the same return candidates and late-return policy. */
@@ -134,7 +137,7 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
   const returns = getTravelHomeRoutes(state, event.placeId)
     .sort(compareRouteCost);
   // The main parts' payments (their # on_done: money -X; stage 3a) are checked now and kept back during the trip.
-  const payments = mainPartPayments(state, eventId);
+  const payments = mainPartPayments(eventId);
   const current = snapshot(state);
   const planWith = (returnRoute: HomeRoute, travelBudget = current.travelBudget) =>
     planTravelEvent({ ...current, travelBudget }, event, outbound, returnRoute, place);
@@ -177,7 +180,7 @@ function blockedWaysReasonJa(blocked: readonly BlockedWay[]): string {
 }
 
 /** Commit the departure and scene start together. */
-export function beginTravelEvent(state: GameState, eventId: string, mode: TravelMode, expectedRevision: number, nextRoll?: () => number, replayBattleId?: string): GameState {
+export function beginTravelEvent(state: GameState, eventId: string, mode: TravelMode, expectedRevision: number, nextRoll?: () => number): GameState {
   if (state.revision !== expectedRevision) return state;
   const availability = getTravelEventAvailability(state, eventId, mode);
   const event = getTravelEventDefinition(state, eventId);
@@ -187,24 +190,16 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
     ? { ...state.travel.rideCounts, [mode]: (state.travel.rideCounts[mode] ?? 0) + 1 } : state.travel.rideCounts;
   // The trip's and the ticket counter's scenes (stage 4) run first when any runs there: the trip's at the place it
   // leaves, so the party moves after them (the occasion's "move" part); fare and admission are paid now either way.
-  const prefix = replayBattleId ? {} : eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
+  const prefix = eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
   const moved = { ...state, travelBudget: availability.plan.remainingBudget + tourKeepBack(state).money,
     travel: { ...state.travel, returnReserve: availability.plan.returnReserve, returnDeadline: DAY_END,
       ...(prefix.trip ? {} : { ...moveToPlace(state.travel, event.placeId), minute: availability.plan.arrivalMinute, rideCounts: rides }) } };
-  const episode = episodes.find((item) => item.id === eventId);
-  if (replayBattleId && (!episode || episode.battleId !== replayBattleId || !battlePlayed(state, replayBattleId))) return state;
   const reserved = { ...moved, travel: { ...moved.travel,
     activeEvent: { eventId, placeId: event.placeId, endMinute: availability.plan.endMinute } } };
-  // A replayed battle starts by itself (no occasion; its time window settles at its result as before).
-  if (replayBattleId) {
-    const started = startBattle(reserved, replayBattleId);
-    return started === reserved ? state : started;
-  }
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
-  // the main part, the guide, the observation, the battle or the date).
-  const cleared = reserved.activeBattle?.phase === "result" ? { ...reserved, activeBattle: null } : reserved;
-  const opened = openEventOccasion(cleared, eventId, nextRoll, prefix);
-  return opened === cleared ? state : opened;
+  // the main part, or the scene).
+  const opened = openEventOccasion(reserved, eventId, nextRoll, prefix);
+  return opened === reserved ? state : opened;
 }
 
 /**
@@ -221,14 +216,7 @@ export function finishTravelEventIfComplete(previous: GameState, next: GameState
   if (previous.occasion || next.occasion) return next;
   const active = previous.travel.activeEvent;
   if (!active || next.travel.activeEvent?.eventId !== active.eventId) return next;
-  const episode = episodes.find((entry) => entry.id === active.eventId);
-  const isDate = dates.some((entry) => entry.id === active.eventId);
-  const finished = isDate ? !next.activeDate
-    : episode ? (next.activeBattle?.battleId === episode.battleId && next.activeBattle.phase === "result") ||
-      (!next.activeTourism && !next.activeBattle && !next.activeEncounter)
-    : (next.activeBattle?.battleId === active.eventId && next.activeBattle.phase === "result") ||
-      (!next.activeBattle && !next.activeTourism && !next.activeEncounter);
-  if (!finished) return next;
+  if (next.activeScene) return next;
   return { ...next, travel: { ...next.travel, minute: active.endMinute, activeEvent: null } };
 }
 
@@ -256,12 +244,11 @@ export function waitForTravel(state: GameState, minutes: number, expectedRevisio
   return { ...state, revision: state.revision + 1, travel: { ...state.travel, minute: end, returnReserve: home.cost, returnDeadline: DAY_END } };
 }
 
-/** `viaPlaceId`: undefined selects a feasible route for legacy callers; null
- * selects the direct route; a place ID selects that exact connection. */
-export function sleepAtHotel(night: GameState, mode: TravelMode, expectedRevision: number, viaPlaceId?: string | null, nextRoll?: () => number): GameState {
+/** `viaPlaceId`: null selects the direct route; a place ID selects that exact connection. */
+export function sleepAtHotel(night: GameState, mode: TravelMode, expectedRevision: number, viaPlaceId: string | null, nextRoll?: () => number): GameState {
   if (night.revision !== expectedRevision || hasActiveScene(night)) return night;
   const plan = getTravelSleepOptions(night)
-    .filter(({ route }) => route.mode === mode && (viaPlaceId === undefined || (route.viaPlaceId ?? null) === viaPlaceId))
+    .filter(({ route }) => route.mode === mode && (route.viaPlaceId ?? null) === viaPlaceId)
     .map((option) => option.plan).find((item) => item.ok);
   if (!plan || !plan.ok) return night;
   if (night.travel.calendar && !Number.isSafeInteger(night.travel.calendar.journeyDay + 1)) return night;
@@ -274,6 +261,6 @@ export function sleepAtHotel(night: GameState, mode: TravelMode, expectedRevisio
   if (hotel) return hotel;
   return { ...state, revision: state.revision + 1, travelBudget: budget,
     // The next day starts at the hotel with an empty route and no headlines.
-    travel: { ...state.travel, currentPlaceId: state.travel.hotelPlaceId, todayPlaceIds: [], todayEpisodeIds: [], day: plan.nextDay, minute: plan.nextMinute, returnReserve: 0, returnDeadline: DAY_END,
+    travel: { ...state.travel, currentPlaceId: state.travel.hotelPlaceId, todayPlaceIds: [], day: plan.nextDay, minute: plan.nextMinute, returnReserve: 0, returnDeadline: DAY_END,
       ...(state.travel.calendar ? { calendar: { ...state.travel.calendar, journeyDay: state.travel.calendar.journeyDay + 1 } } : {}) } };
 }

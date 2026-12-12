@@ -87,6 +87,10 @@
 .mg-roti-rolling-tava[data-hot]::before { opacity: 1; animation: mg-roti-rolling-hot 700ms ease-in-out infinite alternate; }
 .mg-roti-rolling-tava[data-hot][data-still]::before { animation: none; }
 @keyframes mg-roti-rolling-hot { from { opacity: 0.65; } to { opacity: 1; } }
+/* The use's tava (art.tava) in place of the drawn disc: in the hot windows it reddens over the glow. */
+.mg-roti-rolling-tava[data-art]::after { display: none; }
+.mg-roti-rolling-tava > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter 200ms ease-out; }
+.mg-roti-rolling-tava[data-hot] > img { filter: sepia(1) saturate(3) hue-rotate(-25deg) brightness(0.85); }
 /* Harbans looking on from the far corner: his head and shoulders (the standing picture's top), a word beside him. */
 .mg-roti-rolling-harbans { position: absolute; top: 0; right: 0; width: 30%; max-width: 150px; height: 26%; }
 .mg-roti-rolling-harbans-figure {
@@ -147,7 +151,7 @@
 /* The next stroke's way: a pale arrow with a dark edge (readable on the dough and the board). Its shaft is a fuse: the
    bright part burns down from the head while the window lasts (the spent part stays a thin dark line); with his hand
    coming the whole arrow fades (and his hand shows: not by the fuse alone). */
-.mg-roti-rolling-arrow .mg-roti-rolling-arrow-fuse { stroke: color-mix(in srgb, var(--ds-on-dark) 100%, transparent); stroke-width: 0.022; stroke-linecap: round; }
+.mg-roti-rolling-arrow .mg-roti-rolling-arrow-fuse { stroke: var(--ds-on-dark); stroke-width: 0.022; stroke-linecap: round; }
 .mg-roti-rolling-arrow .mg-roti-rolling-arrow-spent { stroke: color-mix(in srgb, var(--ds-shade) 50%, transparent); stroke-width: 0.01; stroke-linecap: round; stroke-dasharray: 0.014 0.01; }
 .mg-roti-rolling-arrow path { fill: color-mix(in srgb, var(--ds-on-dark) 88%, transparent); stroke: var(--roti-rolling-board-face-line); stroke-width: 0.006; stroke-linejoin: round; }
 .mg-roti-rolling-arrow { transition: opacity 120ms ease-out; }

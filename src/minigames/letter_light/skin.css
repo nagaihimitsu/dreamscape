@@ -1,0 +1,127 @@
+/* The letter against the lamp (Skin.tsx): the sleeper's compartment at night, the berth lamp at the top swaying with the
+   train, the letter held up to it (a pane of pale frosted glass with grey lines of writing), its washed patches as buttons,
+   and the lamp's light crossing it. In the light the pen's grooves stand out and glint; the rings say a look (dashed), a find
+   (white) and her find (dotted). What was read is shown under the letter as words of the screen. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --letter-light-cabin-ground: #2a2b2e;
+  --letter-light-cabin-ground-2: #18191b;
+  --letter-light-berth-ground: #3c3e42;
+  --letter-light-lamp-ground: #d8d9dc;
+  --letter-light-lamp-edge: #55575c;
+  --letter-light-lamp-glow: rgba(255, 255, 255, 0.85);
+  --letter-light-sheet-ground: rgba(236, 237, 239, 0.86);
+  --letter-light-sheet-edge: rgba(255, 255, 255, 0.7);
+  --letter-light-writing-line: rgba(70, 72, 77, 0.5);
+  --letter-light-stain-ring: rgba(110, 112, 118, 0.28);
+  --letter-light-pool-ground: rgba(255, 255, 255, 0.55);
+  --letter-light-wash-ground: rgba(160, 162, 168, 0.4);
+  --letter-light-tea-ring: rgba(96, 98, 104, 0.7);
+  --letter-light-blot-ground: rgba(110, 112, 118, 0.45);
+  --letter-light-crease-line: rgba(120, 122, 128, 0.55);
+  --letter-light-through-line: rgba(84, 86, 92, 0.6);
+  --letter-light-groove-hidden: rgba(150, 152, 158, 0.18);
+  --letter-light-glint-glow: rgba(255, 255, 255, 0.9);
+  --letter-light-mark-line: #2a2b2f;
+}
+.mg-letter-light { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--ds-night); }
+/* The compartment: dark, the berth's edge at the bottom. */
+.mg-letter-light-cabin {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 88%, var(--letter-light-berth-ground) 88%), linear-gradient(to bottom, var(--letter-light-cabin-ground), var(--letter-light-cabin-ground-2));
+}
+/* The berth lamp: a small shade on its cord at the top, swaying (its place is set each frame). */
+.mg-letter-light-lamp {
+  position: absolute;
+  z-index: 2;
+  top: 2%;
+  left: 50%;
+  width: 9%;
+  height: 6%;
+  border: var(--ds-edge-thin) solid var(--letter-light-lamp-edge);
+  border-radius: var(--ds-radius-pill) var(--ds-radius-pill) var(--ds-radius-control) var(--ds-radius-control);
+  background: var(--letter-light-lamp-ground);
+  box-shadow: 0 6px 16px var(--letter-light-lamp-glow);
+  transform: translateX(-50%);
+}
+/* The letter: a pane of pale frosted glass with lines of writing (grey strokes, no letters) and a big faint tea ring. */
+.mg-letter-light-sheet {
+  position: absolute;
+  inset: 12% 7% 14%;
+  overflow: hidden;
+  border: var(--ds-edge-thin) solid var(--letter-light-sheet-edge);
+  border-radius: var(--ds-radius-pane);
+  background: var(--letter-light-sheet-ground);
+  box-shadow: var(--ds-shadow);
+}
+.mg-letter-light-writing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mg-letter-light-writing path { fill: none; stroke: var(--letter-light-writing-line); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mg-letter-light-stain { position: absolute; right: 8%; top: 6%; width: 30%; aspect-ratio: 1; border: var(--ds-edge-thick) solid var(--letter-light-stain-ring); border-radius: 50%; }
+/* The lamp's light on the letter: a soft pool that crosses it with the lamp (its place is set each frame). */
+.mg-letter-light-pool {
+  position: absolute;
+  z-index: 1;
+  top: 10%;
+  bottom: 12%;
+  left: 50%;
+  width: 28%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--letter-light-pool-ground), transparent 100%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.mg-letter-light-view { position: absolute; z-index: 2; inset: 0; }
+.mg-letter-light-scene { position: absolute; inset: 0; animation: mg-letter-light-come 300ms ease-out both; }
+.mg-letter-light-scene[data-leaving] { animation: mg-letter-light-away 700ms ease-in both; pointer-events: none; }
+@keyframes mg-letter-light-come { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mg-letter-light-away { from { opacity: 1; } to { opacity: 0; } }
+.mg-letter-light[data-still] .mg-letter-light-scene { animation: none; }
+
+/* A patch: a button the size of a thumb or more (18% of the field's width, 48px at the least). */
+.mg-letter-light-spot {
+  position: absolute;
+  width: max(48px, 18cqw);
+  aspect-ratio: 60 / 40;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mg-letter-light-spot:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); }
+.mg-letter-light-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-letter-light-wash { fill: var(--letter-light-wash-ground); }
+.mg-letter-light-tea { fill: none; stroke: var(--letter-light-tea-ring); stroke-width: 2.2; }
+.mg-letter-light-blot { fill: var(--letter-light-blot-ground); }
+.mg-letter-light-crease { fill: none; stroke: var(--letter-light-crease-line); stroke-width: 1.2; }
+.mg-letter-light-through { fill: none; stroke: var(--letter-light-through-line); stroke-width: 2; stroke-linecap: round; }
+.mg-letter-light-groove { fill: none; stroke: var(--letter-light-groove-hidden); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--motion-fast) var(--ease-out); }
+/* In the light: the grooves stand out as short dark strokes with a white glint along them, the crease as one long line; a
+   tea ring, a blotch and the back's writing do not change. A find keeps its grooves standing out. */
+.mg-letter-light-spot[data-lit] .mg-letter-light-groove, .mg-letter-light-spot[data-ring="found"] .mg-letter-light-groove,
+.mg-letter-light-spot[data-ring="pointed"] .mg-letter-light-groove { stroke: var(--letter-light-mark-line); filter: drop-shadow(0 0 2px var(--letter-light-glint-glow)); }
+.mg-letter-light-spot[data-lit] .mg-letter-light-crease { stroke: var(--letter-light-mark-line); stroke-width: 1.8; filter: drop-shadow(0 0 2px var(--letter-light-glint-glow)); }
+.mg-letter-light[data-still] .mg-letter-light-groove { transition: none; }
+/* The rings. */
+.mg-letter-light-ring { position: absolute; inset: -6%; border-radius: var(--ds-radius-control); pointer-events: none; }
+.mg-letter-light-spot[data-ring="wrong"] .mg-letter-light-ring { border: var(--ds-edge-thick) dashed var(--ds-ink); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-light); }
+.mg-letter-light-spot[data-ring="wrong"] .mg-letter-light-figure { opacity: var(--ds-opacity-soft); }
+.mg-letter-light-spot[data-ring="found"] .mg-letter-light-ring { border: var(--ds-edge-heavy) solid var(--ds-ink); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-light), 0 0 12px var(--ds-game-mark); }
+.mg-letter-light-spot[data-ring="pointed"] .mg-letter-light-ring { border: var(--ds-edge-heavy) dotted var(--ds-ink); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-light); }
+
+/* What was read: the words under the letter, on glass. */
+.mg-letter-light-read { position: absolute; z-index: 3; left: 4%; right: 4%; bottom: 2%; display: flex; flex-wrap: wrap; gap: var(--ds-space-2); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.mg-letter-light-read li {
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  animation: ds-pop-in var(--motion-short) var(--ease-out) both;
+}
+.mg-letter-light[data-still] .mg-letter-light-read li { animation: none; }

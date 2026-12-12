@@ -1,0 +1,197 @@
+# 音：間・沈黙（173語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 7語
+
+rising pitch with an abrupt glottal stop	3
+
+## 6語
+
+audible breath and brief vocalized hesitation	3
+breathy sigh and soft vocalized hesitation	3
+soft inhale and brief vocalized hesitation	3
+shaky gasp and brief vocalized hesitation	3
+
+## 5語
+
+soft breathy vocalization of hesitation	3
+breathy gasp and vocalized hesitation	3
+breathy sigh and vocalized hesitation	3
+soft vocalized hesitation and inhale	3
+long drawn-out vocalized hesitation	3
+short gasp and vocalized hesitation	3
+drawn-out breathy hesitation sound	3
+drawn-out creaky hesitation groan	3
+drawn-out creaky hesitation sound	3
+long breathy exhalation and pause	3
+brief pause and soft inhalation	3
+long pause with shaky breathing	3
+soft drawn-out hesitation sound	3
+long pause with soft breathing	3
+brief pause and soft inhale	3
+long pause with soft breath	3
+long pause with soft inhale	3
+
+## 4語
+
+short flustered vocalized hesitation	3
+short breathy vocalized hesitation	3
+short nervous vocalized hesitation	3
+soft breathy vocalized hesitation	2
+short shaky vocalized hesitation	3
+short tense vocalized hesitation	3
+short soft vocalized hesitation	3
+soft nasalized hesitation sound	3
+brief low vocalized hesitation	3
+quiet breathy hesitation sound	3
+short breathy hesitation sound	3
+drawn-out vocalized hesitation	2
+soft breathy hesitation sound	2
+breathy exhalation and pause	3
+brief nasal hesitation sound	3
+drawn-out breathy hesitation	3
+short nasal hesitation sound	3
+brief soft hesitation sound	3
+drawn-out creaky hesitation	3
+drawn-out hesitation filler	3
+brief low hesitation sound	3
+brief nasal hesitation hum	3
+drawn-out hesitation groan	3
+drawn-out hesitation sound	3
+drawn-out nasal hesitation	3
+drawn-out vowel hesitation	3
+brief mid-word hesitation	3
+drawn-out 'uh' hesitation	3
+breathy exhale and pause	3
+breathy sigh and pause	3
+
+## 3語
+
+elongated vocalized hesitation	3
+flustered vocalized hesitation	3
+strained vocalized hesitation	3
+breathy vocalized hesitation	3
+nervous vocalized hesitation	3
+elongated hesitation filler	3
+brief consonant hesitation	3
+brief nasalized hesitation	3
+brief stuttered hesitation	3
+elongated hesitation sound	3
+elongated vowel hesitation	3
+faint vocalized hesitation	3
+quiet vocalized hesitation	3
+shaky vocalized hesitation	3
+short nasalized hesitation	3
+slight sibilant hesitation	3
+short vocalized hesitation	2
+brief vocalized hesitation	1
+brief contemplative pause	3
+brief sibilant hesitation	3
+short contemplative pause	3
+slight breathy hesitation	3
+soft nasalized hesitation	3
+tiny vocalized hesitation	3
+soft vocalized hesitation	2
+brief breathy hesitation	3
+low vocalized hesitation	3
+quiet breathy hesitation	3
+shaky breathy hesitation	3
+short breathy hesitation	3
+brief hesitation filler	3
+brief hummed hesitation	3
+brief suspenseful pause	3
+creaky hesitation sound	3
+slight nasal hesitation	3
+slight vocal hesitation	3
+tiny breathy hesitation	3
+soft breathy hesitation	2
+brief breathless pause	3
+brief deliberate pause	3
+brief hesitation pause	3
+brief hesitation sound	3
+brief reflective pause	3
+brief thoughtful pause	3
+long suspenseful pause	3
+short deliberate pause	3
+short hesitation sound	3
+short nasal hesitation	3
+short thoughtful pause	3
+short vocal hesitation	3
+soft hesitation filler	3
+soft hesitation murmur	3
+soft hummed hesitation	3
+brief nasal hesitation	2
+brief vocal hesitation	2
+brief 'uh' hesitation	3
+holding back laughter	3
+soft nasal hesitation	3
+soft vocal hesitation	3
+tiny vocal hesitation	3
+soft hesitation sound	2
+brief hesitation hum	3
+brief strained pause	3
+brief thinking pause	3
+drawn-out hesitation	3
+short hesitant pause	3
+slight breathy pause	3
+strained vocal break	3
+brief hesitant pause	2
+short dramatic pause	2
+brief dramatic pause	1
+abrupt glottal stop	3
+choked glottal stop	3
+long hesitant pause	3
+soft hesitation hum	3
+brief breathy pause	2
+long dramatic pause	2
+short breathy pause	1
+brief choked pause	3
+brief glottal hold	3
+brief glottal stop	3
+long breathy pause	3
+sharp glottal stop	3
+soft breathy pause	3
+brief shaky pause	3
+brief tense pause	2
+short tense pause	2
+brief held pause	3
+long tense pause	2
+
+## 2語
+
+stuttered hesitation	3
+vocalized hesitation	2
+contemplative pause	3
+wavering hesitation	3
+breathy hesitation	3
+abruptly stopping	3
+creaky hesitation	3
+hesitation filler	3
+suspenseful pause	3
+slight hesitation	2
+hesitation sound	3
+reflective pause	2
+thoughtful pause	2
+brief hesitation	1
+deliberate pause	1
+hesitation 'uh'	3
+lingering pause	2
+hesitant pause	2
+dramatic pause	1
+breathy pause	3
+choked pause	3
+gentle pause	3
+slight pause	2
+abrupt stop	3
+quiet pause	3
+tense pause	2
+brief pause	1
+short pause	1
+long pause	1
+
+## 1語
+
+hesitation	3
+lulling	3
+pause	1

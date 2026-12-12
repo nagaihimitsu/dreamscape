@@ -1,0 +1,1215 @@
+ヒロイン1人のアルバム写真の作り直し（113枚）の Krea 2 用プロンプト
+作成: 2026-11-29 ／ デリー32・アーグラ44・ジャイプール37（A 68枚・B 45枚）
+書き方: authoring/KREA2_PHOTO_GUIDE.md（2026-11-29。ヒロインの文の髪とバッグを立ち絵に合わせて直した版）のとおり。
+生成の設定: 手引きの3章のとおり（1344×896、batch_size 2。★の項目は 4。★は34件）。filename_prefix は各項目のファイル名。
+送るもの: 良いほうだけ（決めかねたものは両方）。zip は25MBくらいまで。
+
+元: 12_heroine_redo_list.md（作り直す理由）と 02_heroine_only_krea2.txt（場面）。
+優先: A は作り直す、B はできれば（姿勢のせいでバッグが下がる絵など）。B の多くは、バッグが下がらないように姿勢を少し変えた（各項目の「注意」）。
+回す前に: 試作（11）を待たずに、作り直しの全部（14_redo_all_krea2_<都市>.txt）と SNS の写真と一緒に回す（2026-11-29 のユーザー判断「試作じゃなくて全部出せ！一気に出した方がいい！」）。ユーザーが作るヒロインの LoRA（authoring/characters/heroine/lora/2026-11-29-album-lora.txt の50枚）を使うときは、トリガーの語を各 prompt の頭（画風の文の前）に足す。
+届いたら: WebP（品質80）にして journeys/golden_triangle/content/public/assets/album/<ファイル名>.webp と差し替える（札は変えない）。点検は手引きの9章。
+
+################################################################
+
+デリー（32枚）
+
+[D-008] お城の中に商店街、「見るだけです」
+  ファイル名: gt_album_d008
+  優先: A
+  場面: レッド・フォートの天井のある古い商店街で、腕輪の棚の前にヒロインの足が遅くなる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前に下がる
+  前の絵: gt_album_d008
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, in a vaulted arcade inside the Red Fort. She has slowed to a stop before a shelf of glass bangles, hands clasped behind her back, body half turned to walk on while her wide, sparkling eyes stay on the bangles, lips pressed together as if holding herself back. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Chhatta Chowk, the covered bazaar inside Delhi's Red Fort, has red sandstone arches under a vaulted ceiling and tiny shop alcoves crammed with colorful glass bangles and embroidered pouches; a few passers-by in the background. Daylight spills in through the far archway, and warm glints sparkle on the glass bangles.
+
+[D-022] ★止めたのに、叱られた
+  ファイル名: gt_album_d022
+  優先: A
+  場面: 教師に叱られたあと、ヒロインが自分の手のひらを見つめる。肩紐の重さがまだ残っている。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大写しで腹の前に大きい、場面：手のひらを見つめない（07 の点検）
+  前の絵: gt_album_d022
+  注意: 07 の書き方（手のひらを顔の前に近づける）でも、頬のそばに手を当ててこちらを見る絵になったので、左手で右の手首を持ち、胸の前で上に向けた右の手のひらを、うつむいてのぞき込む形に替えた。前の絵は大写しだったので腰から上にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in the Qutb complex in Delhi. Her head is bowed and her eyes are fixed on her own right hand, held open palm-up in front of her chest, her left hand holding the right wrist as if inspecting it, the corners of her mouth twitching in an awkward half-laugh, eyebrows raised, a small sweat drop on her temple. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, the slender dark Iron Pillar stands inside a low railing in a stone courtyard, and the tall fluted red sandstone Qutb Minar rises in the distance; a few passers-by far in the background. Bright afternoon sunlight on pale old stone.
+
+[D-032] 借りた上着「似合ってる？」
+  ファイル名: gt_album_d032
+  優先: A
+  場面: ジャーマー・マスジドの門で靴を預け、借りた薄い上着を羽織って袖の長さを確かめる。
+  服: いつもの服の上に門で借りた薄い上着（裸足）
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_d032
+  注意: 服を替えた（借りた上着）。裸足は決め手の文に書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, at the top of the steps of the Jama Masjid. She stands barefoot on the warm stone with both arms held straight out to her sides, glancing down along one long loose sleeve and then up at the camera, eyebrows raised, head tilted, lips parted as if asking a question. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a thin loose borrowed long-sleeved overgarment draped over her long white A-line dress with a band collar, a light grey pleated underskirt peeking out below the hem, and a small slim black crossbody sling bag worn high across her chest. Behind her towers a red sandstone gateway of the Jama Masjid in Delhi with a tall arched opening, and white marble onion domes show beyond it; a few passers-by in the background. Strong midday sunlight on warm red stone under a pale blue sky.
+
+[D-033] 中庭の端から、旧市街が全部見える
+  ファイル名: gt_album_d033
+  優先: A
+  場面: 裸足で中庭の端に立ち、屋根・洗濯物・給水タンク・旋回する鳩の群れの旧市街を見下ろす。
+  服: いつもの服の上に借りた薄い上着（裸足）
+  画角: 全身（斜め後ろから）
+  直す所: バッグ：腰の横
+  前の絵: gt_album_d033
+  注意: 服を替えた（借りた上着。D-032 と同じ文）。裸足は決め手の文に書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, seen from behind at a three-quarter angle at the edge of a mosque courtyard. She stands barefoot at the very edge of the courtyard, one hand shading her eyes, her face turned in three-quarter profile, lips parted in wonder as she looks down over Old Delhi. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a thin loose borrowed long-sleeved overgarment draped over her long white A-line dress with a band collar, a light grey pleated underskirt peeking out below the hem, and a small slim black crossbody sling bag worn high across her chest. Below her spread the crowded flat rooftops of Old Delhi with laundry on lines, round water tanks and a wheeling flock of grey pigeons, and behind her the tall minarets of the Jama Masjid, striped in red sandstone and white marble, rise above the vast red sandstone courtyard. Hot bright midday sunlight under a pale blue sky.
+
+[D-034] ★底の見えた鍋を一つずつのぞく
+  ファイル名: gt_album_d034
+  優先: A
+  場面: 階段の下の通りで、朝ごはんのニハーリーに出遅れたヒロインが本気で悔しがり、鍋をのぞき込む。
+  服: いつもの服
+  画角: 腰から上（少し上から）
+  直す所: バッグ：前かがみで腹の前・大きい、場面：悔しがらない（07 の点検）
+  前の絵: gt_album_d034
+  注意: 悔しがる顔はこれまで4回とも穏やかな顔に戻ったので、両手で頭を抱えて空の鍋を見下ろす瞬間に替えた。前かがみをやめ、鍋を腰の高さの台に置いて、立ったまま見下ろす形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, from a slightly high angle, at a street food stall below the Jama Masjid. She stands upright in front of a row of three large dented metal pots on a low stall counter, both hands clutching the sides of her head, shoulders slumped, eyebrows tilted up in dismay, lower lip pushed out in a wobbly pout, staring down into the nearest pot, which is scraped down to a thin brown smear at the bottom. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The pot lids lean against the counter, smoke from grilled meat drifts along the street, and the long red sandstone steps and gate of the Jama Masjid rise behind her; a few passers-by in the background. Hazy late-morning sunlight.
+
+[D-036] 手首にひと筋の薔薇のアタル
+  ファイル名: gt_album_d036
+  優先: A
+  場面: 色とりどりの香油の小瓶が並ぶ棚の前で、手首につけた薔薇のアタルを嗅いで目を輝かせる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腰の横
+  前の絵: gt_album_d036
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up inside a tiny attar shop in Old Delhi. She lifts her inner wrist to her nose, breathing in a thin line of rose oil, her eyes shining wide above her wrist, eyebrows lifted, shoulders raised with delight. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Old wooden shelves behind her hold dozens of small cut-glass vials of amber, rose-pink and green oils glowing like jewels, in a narrow old shop in a lane below the Jama Masjid. A shaft of daylight from the lane falls across the warm dim interior.
+
+[D-040] ミッティの小瓶を手に取る
+  ファイル名: gt_album_d040
+  優先: A
+  場面: 柱時計が残り数分を指すなか、ヒロインがミッティの小瓶を手に取り、真剣に「これを買います」。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腹の前に大きく下がる
+  前の絵: gt_album_d040
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up inside a tiny attar shop in Old Delhi. She holds up a small clear glass vial of earthy brown oil between two fingers at eye level, her face calm and serious, lips set in a firm line, eyes steady on the vial as she makes up her mind. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, an old wooden pendulum clock hangs on the wall beside shelves of small colorful glass vials. Warm lamplight mixed with a shaft of daylight from the lane.
+
+[D-044] ★一つ目「口の中で、割れた！」
+  ファイル名: gt_album_d044
+  優先: A
+  場面: 葉っぱの器を手に、ゴルガッパを丸ごと口に入れたヒロインが目を丸くする。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大きく腹の前、場面：口に入れていない（07 の点検）
+  前の絵: gt_album_d044
+  注意: 口に入れた後のふくらんだ頬はこれまで出なかったので、丸ごと口へ押し込む途中の瞬間に替えた。屋台の人は書かない（07 では手が大きく出た）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at a golgappa stall in Chandni Chowk. With her right hand she pushes a whole round golgappa into her wide-open mouth, the crisp puri half inside her lips, her eyes wide open and eyebrows shot up at the sour, spicy burst, while her left hand holds a small leaf bowl at chest height. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Beside her, the stall's steel counter holds a basket of small round crisp puris and a pot of green tangy water under a tangle of black electric wires and bare yellow bulbs; a few passers-by far down the lane in the background. Warm late-afternoon sunlight slants into the narrow lane.
+
+[D-045] ★涙目で、律儀にうなずく
+  ファイル名: gt_album_d045
+  優先: A
+  場面: 飲み込む前に次が置かれ、口いっぱいで何も言えず、涙目のまま律儀に笑ってうなずく。
+  服: いつもの服
+  画角: 全身
+  直す所: 同じ彼女が2人以上
+  前の絵: gt_album_d045
+  注意: 前の絵は腰から上で同じ彼女が3人横に並んだので、全身にして真ん中に1人立たせた。口いっぱいの顔は出にくいので、手の甲を口に当ててうなずく形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, standing in the center of the frame at a golgappa stall in Chandni Chowk. Her cheeks bulge round with food, the back of her left hand pressed to her lips and tears beading at the corners of her eyes from the spice, as she dips her head in a polite little nod and holds out a leaf bowl in her right hand with one more round golgappa just set in it. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The stall's steel counter holds a basket of round crisp puris and a pot of green water under tangled black wires and bare yellow bulbs; a few passers-by in the background. Warm late-afternoon sunlight slants into the narrow lane.
+
+[D-050] ★最後の一つを三回ずつ見比べる
+  ファイル名: gt_album_d050
+  優先: A
+  場面: 「最後の一つ。おまけだ」。緑の水がたっぷり入った一つと、こちらの顔を、三回ずつ見比べる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大きく腹の前、絵柄：写実寄りの顔・濃い塗り（ユーザーの指摘）
+  前の絵: gt_album_d050
+  注意: 迷う顔は 07 でも弱かったので、器をこちらへ半分だけ差し出しかけた腕の形を足した。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at a golgappa stall in Chandni Chowk. She holds a leaf bowl with a single golgappa brimming with green water, her arm half stretched toward the camera as if torn between offering it and keeping it, her eyes looking up at the camera, eyebrows knitted and tilted up, lips pressed into a tight wavering line, a small sweat drop on her cheek. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The stall's basket of round crisp puris and pot of green water sit beside her, and the old Delhi lane behind her is strung with tangled black wires and bare yellow bulbs; a few passers-by far down the lane in the background. Warm late-afternoon sunlight slants into the narrow lane.
+
+[D-051] 勝った人の顔で、空の器
+  ファイル名: gt_album_d051
+  優先: A
+  場面: 譲られた最後の一つを目を閉じて味わい、勝った人の顔で空の器を見せる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大きく腹の前
+  前の絵: gt_album_d051
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at a golgappa stall in Chandni Chowk. She holds an empty leaf bowl up toward the camera at arm's length, chin raised high, eyes half-lidded with smug pride, a wide triumphant grin showing her teeth, cheeks still slightly round from the last bite. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The stall's basket of round crisp puris and pot of green water sit at the edge of the frame under tangled black wires and bare yellow bulbs; a few passers-by far down the lane in the background. Warm late-afternoon sunlight slants into the narrow lane.
+
+[D-068] ★両手で口を押さえて、涙目でにらむ
+  ファイル名: gt_album_d068
+  優先: A
+  場面: 背中に「じぶんも」と書き返され、声を出さずに笑う彼女が両手で口を押さえてこちらをにらむ。
+  服: いつもの服（素足。足は写らない）
+  画角: 腰から上
+  直す所: バッグ：胸の下・大きい、場面：口を押さえていない（07 の点検）
+  前の絵: gt_album_d068
+  注意: ベンチに座る形では、4回とも手がベンチの上に戻ったので、座ることを書かず、両手で口を押さえる手と顔だけに絞った（ベンチは奥に並べる）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up inside the prayer hall of the Lotus Temple. Both of her hands are clamped tightly over her mouth and nose, one palm pressed over the other, elbows tucked in, shoulders hunched and shaking with held-in laughter, and above her fingers her teary eyes narrow into a sideways glare at the camera, eyebrows angled down, cheeks flushed. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Rows of wooden benches fill the hushed white prayer hall of the Lotus Temple in New Delhi behind her, under a high white ceiling of overlapping petal-shaped ribs. Soft daylight filters down through the gaps between the petals onto the white interior.
+
+[D-077] ★「きゃ、きゃー……？」
+  ファイル名: gt_album_d077
+  優先: A
+  場面: 底の井戸の柵の前で本番。疑問形の悲鳴。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：胴の下に下がる、場面：戸惑い顔でない（07 の点検）
+  前の絵: gt_album_d077
+  注意: 疑問形の悲鳴の戸惑い顔は4回とも出なかったので、両手のひらを上に向けて肩をすくめる「質問」の仕草に替えた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at the bottom of a deep stone stepwell. She turns to the camera with a big questioning shrug, both palms turned up at shoulder height, shoulders lifted to her ears, head tilted to one side, one eyebrow raised higher than the other, mouth in a small round o, a big sweat drop on her temple. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, a metal railing rings the round dark mouth of the dried well at the bottom of Agrasen ki Baoli in New Delhi, and rough grey-brown stone walls with tiers of arched niches tower around her up to a thin strip of sky. A pale shaft of sunlight falls from far above into the cool grey shadow.
+
+[D-078] ★鳩が顔の前に、本物の悲鳴
+  ファイル名: gt_album_d078
+  優先: A
+  場面: すぐ横のくぼみから鳩が羽音ごと顔の前に飛び出し、本物の悲鳴を上げる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大写しで腹の前に大きい、場面：悲鳴でなく小さく驚く（07 の点検）
+  前の絵: gt_album_d078
+  注意: 前の絵は小さく驚く顔だったので、上体を大きく後ろへ反らし、両腕を頭の上へ振り上げる形にした。前の絵は大写しだったので腰から上にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at the bottom of a deep stone stepwell. A grey pigeon bursts out of an arched stone niche beside her and flaps right in front of her face, wings spread wide in a blur, and she jerks backward with a scream, upper body tilted far back, both arms flung up high with fingers spread, eyes squeezed shut into tight curved lines, mouth stretched open as wide as it goes, her cap knocked askew. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The rough grey-brown stone walls of Agrasen ki Baoli in New Delhi, with tiers of arched niches, tower around her up to a thin strip of bright sky. A pale shaft of sunlight falls from far above into the cool grey shadow, catching a few drifting feathers.
+
+[D-082] 橙色の布、「ずっとそれっぽい」
+  ファイル名: gt_album_d082
+  優先: A
+  場面: 金色の丸屋根の下、橙色の布を頭に結んだヒロインが、こちらの布を見てこらえきれずに笑う。
+  服: いつもの服、帽子の代わりに橙色の布で頭を覆う（素足。足は写らない）
+  画角: 腰から上
+  直す所: バッグ：腰の前・大きい
+  前の絵: gt_album_d082
+  注意: 服を替えた（帽子の代わりに橙色の布）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at the entrance of Gurdwara Bangla Sahib. She laughs with her eyes squeezed into happy curves, one hand pressed to her mouth to hold the laugh in and the other reaching toward the camera as if to straighten a loose head cloth. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a bright orange cloth tied neatly over her head, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her rise the white marble walls of Gurdwara Bangla Sahib in New Delhi and its gleaming golden onion dome; a few passers-by with orange head cloths in the background. Bright midday sunlight on white marble and gold.
+
+[D-086] 自分の地図が、手のひらに戻る
+  ファイル名: gt_album_d086
+  優先: A
+  場面: 食事の広間で両手をお椀にして差し出すと、インドの形のローティーが落ちてくる。
+  服: いつもの服、橙色の布で頭を覆う（素足。足は写らない）
+  画角: 腰から上（床に座る）
+  直す所: バッグ：腰の横・大きい
+  前の絵: gt_album_d086
+  注意: 服を替えた（帽子の代わりに橙色の布）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting cross-legged on a long floor mat in the langar dining hall of Gurdwara Bangla Sahib. She holds up a lopsided round flatbread in both cupped hands at chest height, its uneven outline shaped like the map of India, her eyes wide and sparkling with surprised joy, mouth open in a delighted gasp. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a bright orange cloth tied neatly over her head, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Long rows of narrow floor mats recede behind her in the simple hall, with rows of seated diners far in the background. Soft daylight from the hall's tall windows.
+
+[D-088] 金色の丸屋根を映す池
+  ファイル名: gt_album_d088
+  優先: A
+  場面: 大きな池が金色の丸屋根を逆さに映す。白い回廊に腰を下ろし「今日、何か運べたのかな」。
+  服: いつもの服、橙色の布で頭を覆う（素足）
+  画角: 全身（座る）
+  直す所: バッグ：腰の前
+  前の絵: gt_album_d088
+  注意: 服を替えた（帽子の代わりに橙色の布）。裸足は決め手の文に書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, sitting beside a large pool at Gurdwara Bangla Sahib. She sits barefoot on the white marble walkway at the edge of the water, knees drawn up and arms wrapped loosely around them, gazing at the reflection with a soft, thoughtful look, lips gently closed. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a bright orange cloth tied neatly over her head, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, a light grey pleated underskirt peeking out below the hem, and a small slim black crossbody sling bag worn high across her chest. The large sacred pool of Gurdwara Bangla Sahib in New Delhi mirrors the white gurdwara and its golden onion dome upside down in calm water, with a white marble colonnade along the far side. Soft late-afternoon sunlight on cool white marble.
+
+[D-105] 毛布にくるまって、弱々しく笑う
+  ファイル名: gt_album_d105
+  優先: A
+  場面: 腹を壊した翌朝、毛布にくるまって扉にもたれ、親子のやりとりを聞きながら弱々しく笑う。
+  服: 毛布にくるまる（中はいつもの服の白いワンピース。帽子なし）
+  画角: 腰から上
+  直す所: 髪：長く波打つ・明るい
+  前の絵: gt_album_d105
+  注意: 服を替えた（毛布。帽子なし）。前の文の「髪が少し乱れる」は、髪の形が崩れるもとになるので外した。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in a guesthouse corridor in Delhi. She leans one shoulder against the half-open wooden door of her room, a small steaming bowl of kitchari held in both hands, eyes soft and tired, head tilted toward voices down the corridor, with a faint, weak smile. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a thick soft blanket wrapped around her shoulders over her long white A-line dress with a band collar. The narrow guesthouse corridor has pale walls and a row of wooden doors. Gentle morning sunlight streams down the corridor.
+
+[D-129] ホームのベンチで、少し震える手
+  ファイル名: gt_album_d129
+  優先: A
+  場面: ニューデリー駅のホームのベンチに座りこみ、大きく息を吐く。手が少し震えている。
+  服: いつもの服
+  画角: 腰から上（座る）
+  直す所: 絵柄：写実寄りの顔・二色の髪（ユーザーの指摘）
+  前の絵: gt_album_d129
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting on a bench on a platform of New Delhi railway station. She sits slumped with her shoulders dropped, letting out a long breath through pursed lips, eyes cast down at her hands, which rest on her knees with the fingers trembling slightly, eyebrows drawn together and tilted up. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A long blue-and-red train waits beside the platform under a high steel roof; a few passers-by in the background. Hazy daylight filters in under the platform roof.
+
+[D-131] 宿の主人からの伝言
+  ファイル名: gt_album_d131
+  優先: A
+  場面: ホームで、携帯に届いたルーヒーの作文の結果を読み、目を輝かせて笑う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腰の前
+  前の絵: gt_album_d131
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on a busy platform of New Delhi railway station. She looks up from the phone held at her chest, its back toward the camera, with sparkling eyes and a delighted open smile, eyebrows lifted, as if sharing good news. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A waiting blue-and-red train stretches along the platform behind her; a few passers-by in the background. Warm hazy morning sunlight.
+
+[D-020] 案内板の小さな文字を指でたどる
+  ファイル名: gt_album_d020
+  優先: B
+  場面: 柱がどこから来たのか、ヒロインが案内板の前へ回り込み、指でたどって読む。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_d020
+  注意: 前かがみをやめ、案内板を肩の高さにして、立ったまま指でたどる形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in the Qutb complex in Delhi. She stands upright beside a weathered dark bronze information plaque on a stone stand at her shoulder height, tracing its surface with her index finger, brows drawn together in serious concentration, lips pressed together. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, slightly out of focus, the slender dark Iron Pillar stands inside a low railing, and the tall fluted red sandstone Qutb Minar rises in the distance beyond old grey stone colonnades. Midday sunlight with soft shadows from the colonnade.
+
+[D-024] 三本目の木陰を数える
+  ファイル名: gt_album_d024
+  優先: B
+  場面: メモを手に「一、二、三」と木を数えるヒロイン。木陰には少し離れて座る二人組がいくつも。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘より下
+  前の絵: gt_album_d024
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, in the garden of Humayun's Tomb. She holds a torn scrap of brown cardboard in one hand and points along a row of shade trees with the other, counting them, lips parted mid-count, eyes curious and bright. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Under the trees in the background, a few young pairs sit on distant benches, each pair a little apart, and the red sandstone and white marble Humayun's Tomb with its large white marble dome rises at the edge of the frame beyond green lawns and straight stone water channels. Dappled shade and warm sunlight.
+
+[D-035] 路地の奥から、甘い匂い
+  ファイル名: gt_album_d035
+  優先: B
+  場面: 花のような木のような少し煙たい匂いに、ヒロインが細い路地の奥をのぞく。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘の高さ・大きい
+  前の絵: gt_album_d035
+  注意: 前に乗り出す形をやめ、立ったまま顔を上げてにおいを嗅ぐ形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, at the mouth of a narrow lane in Old Delhi. She stands upright with her chin lifted, sniffing the air, one hand wafting the scent toward her nose, and glances back at the camera with eyebrows raised in hope, eyes bright with curiosity. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The very narrow old lane near the Jama Masjid runs deep into shade between weathered walls under hanging wires, and a faint wisp of fragrant smoke drifts out from deep inside it. Warm late-morning sunlight at the mouth of the lane.
+
+[D-043] 電線の毛糸玉の下の路地
+  ファイル名: gt_album_d043
+  優先: B
+  場面: 頭上で電線が黒い毛糸玉のように絡まり、大鍋の油が鳴るチャンドニー・チョークの路地（夜は裸電球）。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_d043
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman in full figure, head to toe at eye level, in a narrow lane of Chandni Chowk in the evening. She stands looking straight up, mouth open in awe, at a huge black tangle of overhead electric wires knotted like a ball of yarn, while a large vat of oil sizzles at a stall beside her. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The narrow old lane of Chandni Chowk in Old Delhi is lined with small shop fronts with metal shutters; a few passers-by in the background. Evening, lit by bare yellow light bulbs, with a warm glow and deep shadows.
+
+[D-052] 水なしの、おまけのおまけ
+  ファイル名: gt_album_d052
+  優先: B
+  場面: 二人で「バス！」と言ったら、塩と香辛料だけの乾いた一つをもらえた。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_d052
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at a golgappa stall in Chandni Chowk. She holds up a single dry crisp golgappa dusted with salt and spice between her fingertips, showing it to the camera with sparkling eyes and a happy, slightly mischievous grin. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The stall's basket of round crisp puris sits beside her under tangled black wires and bare yellow bulbs; a few passers-by far down the lane in the background. Warm late-afternoon sunlight slants into the narrow lane.
+
+[D-066] 素足で白い階段を上る
+  ファイル名: gt_album_d066
+  優先: B
+  場面: 靴を預け、素足でロータス寺院の白い階段を上る。
+  服: いつもの服（素足）
+  画角: 全身（少し後ろ下から）
+  直す所: 髪：毛先の明るさが強い
+  前の絵: gt_album_d066
+  注意: 素足を決め手の文に書き、全身の文から「black flat sandals」を外した（服を替える形。サンダルと素足がぶつかるため）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, seen from slightly behind and below on the steps of the Lotus Temple. She climbs the wide white steps barefoot, one hand lifting the hem of her dress, and glances back over her shoulder at the camera with soft, quiet eyes and lips gently closed. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, and a small slim black crossbody sling bag worn high across her chest. Above her, the tall white marble petals of the Lotus Temple in New Delhi curve up into the sky over wide white steps and terraces. Clean, bright, quiet sunlight on white marble.
+
+[D-072] 池に映る、もう一枚の花びら
+  ファイル名: gt_album_d072
+  優先: B
+  場面: 水面に映る白い花びらを眺めてから、靴のかかとを直す。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：前かがみで腹の前に下がる
+  前の絵: gt_album_d072
+  注意: 前かがみをやめ、上体を起こしたまま片足を後ろに上げ、手を後ろに回してかかとを直す形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, at the edge of a pool around the Lotus Temple. She balances on one foot with her upper body upright, the other foot lifted behind her, reaching back with one hand to hook the heel strap of her sandal, while her eyes rest on the reflection of a white marble petal in the calm water with a soft, thoughtful look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The shallow pale blue pools around the Lotus Temple in New Delhi mirror its tall white marble petals. Gentle morning sunlight and a quiet mood.
+
+[D-073] ビルの谷間に口を開けた階段井戸
+  ファイル名: gt_album_d073
+  優先: B
+  場面: ガラス張りのビルに囲まれた路地の奥、石の階段がまっすぐ地下へ下りていく。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘より下
+  前の絵: gt_album_d073
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, at the top of a long stone stepwell in New Delhi. She stands on the top step with one hand on the stone edge, looking down the long flight with wide, awed eyes and lips parted. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Agrasen ki Baoli is a long narrow stepwell of rough grey-brown stone whose straight flight of steps descends deep underground between walls with several tiers of arched niches, and modern glass office buildings rise above its far end. Bright sunlight from the open sky above, with cool shadow below.
+
+[D-095] 胸に薔薇の老人と、別々の門
+  ファイル名: gt_album_d095
+  優先: B
+  場面: 胸に薔薇の老人とサリーの女性が別々の門から出ていくのを見て、ヒロインが目を細める。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_d095
+  注意: 前かがみをやめ、立ったまま顔だけこちらへ向け、口の横に手を当てる形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on the lawn of Lodhi Garden. She stands upright and turns her head toward the camera with narrowed, delighted eyes and raised eyebrows, one hand held beside her mouth as if whispering a secret. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Far behind her, an old stone domed tomb sits on the green lawn, and two small figures in the distance, an elderly man and a woman in a pale saree, walk off in opposite directions toward two different gates. Warm morning sunlight under tall trees.
+
+[D-098] 十四人の刷り上がり写真
+  ファイル名: gt_album_d098
+  優先: B
+  場面: 刷り上がった写真を手に「旅のアルバムに、知らない親戚が増えちゃった」と微笑む。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘より下
+  前の絵: gt_album_d098
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on the lawn before India Gate. She holds a small freshly printed instant photograph in both hands at chest height, its picture a soft colorful blur of many tiny figures, and smiles warmly at the camera with soft eyes. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her stands India Gate in New Delhi, the tall pale sandstone memorial arch, above wide green lawns; a few passers-by in the background. Golden late-afternoon sunlight.
+
+[D-132] 薔薇の絵を貼った集合写真／自主申告の知らせ
+  ファイル名: gt_album_d132
+  優先: B
+  場面: ホームで、笑う会の連絡に届いたスレーシュの知らせを見て、携帯を手に笑う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_d132
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, standing beside a train on a platform of New Delhi railway station. She holds her phone close at her chest, its back toward the camera, and laughs with narrowed, teasing eyes, one hand at her mouth. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A long blue-and-red train waits beside her, and a few porters in red shirts move along the platform in the background. Bright, warm daylight under the high platform roof.
+
+[D-133] 発車のベル、流れていく赤いシャツ
+  ファイル名: gt_album_d133
+  優先: B
+  場面: アーグラ行きの列車の窓辺。窓の外を赤いシャツが流れていく。「ちょっとだけ押し返せるようになった」。
+  服: いつもの服
+  画角: 腰から上（座る）
+  直す所: バッグ：座って腹の上
+  前の絵: gt_album_d133
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting by the window of an Indian train pulling out of New Delhi station. She rests her chin on one hand and looks out through the glass with soft, steady eyes, the corners of her mouth lifted in quiet pride. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Outside the window, the platform slides past, and blurred porters in red shirts streak by. Warm afternoon sunlight falls across her face through the window.
+
+################################################################
+
+アーグラ（44枚）
+
+[A-020] 兄弟みたいな赤い城壁
+  ファイル名: gt_album_a020
+  優先: A
+  場面: デリーの赤い城より分厚く見えるアーグラ城の赤い城壁と坂道。
+  服: いつもの服
+  画角: 全身
+  直す所: 髪：波打って広がる
+  前の絵: gt_album_a020
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe at eye level, on the entrance ramp of Agra Fort. She walks up the sloping stone ramp, looking up at the walls with a curious, pleased face, one hand raised to shade her eyes. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Massive red sandstone walls with crenellated tops tower on both sides of the ramp, and ahead stands a tall red sandstone gateway with arched openings and small domed kiosks on top. Strong warm sunlight on the red stone, cool blue shadows in the passage.
+
+[A-021] ★ボトルを狙う猿
+  ファイル名: gt_album_a021
+  優先: A
+  場面: 城壁の上の猿が水のボトルをじっと見ており、彼女はボトルをしまって目をそらす。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_a021
+  注意: ボトルをしまう先（バッグ）を書かず、両手で背中に隠す形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, below the ramparts of Agra Fort, seen from a slightly low angle. She quickly hides a plastic water bottle behind her back with both hands, eyes turned deliberately away to the side, lips pressed together, a sweat drop on her temple. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. On top of the red sandstone wall above her, a line of rhesus monkeys walks along the crenellations, and one monkey sits still, staring straight down at her. Hot bright sunlight, the red stone glowing against a blue sky.
+
+[A-033] 絵の具じゃない、石の花
+  ファイル名: gt_album_a033
+  優先: A
+  場面: 白い墓廟の壁一面に、色の石をはめ込んだ花や瓶の模様。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 髪：強く波打つ
+  前の絵: gt_album_a033
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up beside a white marble wall of the Tomb of Itimad-ud-Daulah in Agra. She stands close to the wall in three-quarter profile, eyes wide and shining with wonder, lips parted, one fingertip hovering just above the inlaid stone. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The white marble wall is covered edge to edge in inlay of amber, brown, green and black stone: wine vases, cypress trees, flower sprays and geometric borders. Bright soft daylight reflecting off the white marble.
+
+[A-034] 石なのに、レースみたい
+  ファイル名: gt_album_a034
+  優先: A
+  場面: 石の格子窓を通った光が床に模様を作る。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_a034
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, inside the Tomb of Itimad-ud-Daulah in Agra. She takes a small, careful step forward, looking down in quiet awe at lace-like patterns of light spread across the marble floor around her feet. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The light pours in through a finely pierced white marble jali screen window carved in geometric star patterns, and the dim interior walls are inlaid with colored stone flowers. Warm beams of sunlight crossing the dusty air.
+
+[A-035] 通称、ベビー・タージ
+  ファイル名: gt_album_a035
+  優先: A
+  場面: ガイドブックで通称を見つけ、「かわいい名前」と笑う。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の横
+  前の絵: gt_album_a035
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, in the garden of the Tomb of Itimad-ud-Daulah in Agra. She holds a small open book with a dark-green cover in one hand and looks up from it toward the camera with a bright, delighted smile, as if she has just found a cute nickname. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her, on a red sandstone platform, stands the small white marble tomb with four short octagonal corner towers and walls patterned in colored inlay, framed by paved walkways, lawns and trees. Clear bright morning light.
+
+[A-049] ★尾根の上に、町が丸ごと
+  ファイル名: gt_album_a049
+  優先: A
+  場面: 畑の中の道の先、尾根の上に赤い石の町が丸ごと載っている。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腹の前
+  前の絵: gt_album_a049
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, on a dusty road among flat farm fields near Agra. She has turned back toward the camera with eyes wide open, eyebrows shot up and mouth open in a round O, one arm stretched out pointing behind her at the ridge. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. On a long low ridge ahead sits an entire red sandstone city, Fatehpur Sikri: walls, palace pavilions, domed kiosks and the giant gateway Buland Darwaza with its huge arch. Light dust in the air, hazy warm sunlight.
+
+[A-051] ★門って、登るものだった
+  ファイル名: gt_album_a051
+  優先: A
+  場面: 見上げるほど高いアーチと、延々と続く急な石段に目を回す。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：縦にぶら下がる
+  前の絵: gt_album_a051
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the foot of a long, steep flight of stone steps, seen from a low angle. She tilts her head far back to look up and sways a little backward, one hand holding her cap on and the other pressed to her forehead, eyes wide, mouth hanging open in dismay. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The steps climb steeply up to the enormous Buland Darwaza of Fatehpur Sikri, a colossal red sandstone gateway with white marble trim, a huge recessed arch and a row of small domed kiosks along its top. Pale dusty sky, strong warm sunlight on the red stone.
+
+[A-061] 屋上から突き出た鉄の棒
+  ファイル名: gt_album_a061
+  優先: A
+  場面: 帰りの車の窓に額を寄せ、家々の屋上の鉄の棒を一軒ずつ目で追う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：写実寄りの顔・二色の髪
+  前の絵: gt_album_a061
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in the back seat of a car, from the other end of the seat. She leans her forehead against the side window glass, eyes following something outside with a soft, thoughtful look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Outside the window, half-built brick and concrete houses line a rural Indian highway, steel reinforcing bars sticking straight up from their flat rooftops as if waiting for another floor. Bright noon sunlight outside, soft even light inside the car falling on her face.
+
+[A-063] ★窓ガラスに、こつん
+  ファイル名: gt_album_a063
+  優先: A
+  場面: うとうとした彼女の頭が、窓ガラスにこつんと当たる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大写しで腹の前に大きい、場面：眠っていない（07 の点検）
+  前の絵: gt_album_a063
+  注意: 眠る顔（4回出なかった）を、帽子が目の上までずり落ち、頭が窓ガラスにもたれ、手が膝にだらりとする形に替えた（目を見せない。手引き6.3）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in the back seat of a car, from the other end of the seat. She has dozed off: her head has tipped sideways against the side window glass, her cap has slid down over her eyes, her mouth hangs slightly open, and both hands lie limp in her lap. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Outside the window, fields and dusty roadside trees blur past, and a small charm of one lemon and a few green chilies on a thread hangs from the rear-view mirror. Pale, drowsy afternoon light.
+
+[A-069] ★「わたしの雨！」
+  ファイル名: gt_album_a069
+  優先: A
+  場面: 猿が布袋を片手に門の壁の上から見下ろし、彼女が叫ぶ。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の横に下がる、場面：慌てる顔でない（07 の点検）
+  前の絵: gt_album_a069
+  注意: 07 で目を輝かせた顔に戻ったので、眉を寄せて八の字にし、つま先立ちで両手を伸ばす体の形で慌てを出した。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the foot of the gateway of Akbar's Tomb in Sikandra, seen from a low angle. She jumps up on tiptoe with both arms stretched toward the top of the wall, fingers spread to grab, eyebrows drawn together and tilted up, eyes wide, mouth wide open mid-shout, her cap knocked askew. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. On top of the wall, a monkey sits holding a small cream cloth pouch with a drawstring, calmly looking down at her. The massive red sandstone gateway is decorated with bold white marble inlay patterns and has white minarets at its corners. Hot bright sun, blue sky.
+
+[A-074] ★頭の上から消えたサングラス
+  ファイル名: gt_album_a074
+  優先: A
+  場面: 頭の上のサングラスを下ろそうとした手が空を切り、壁の上の猿がサングラスを持って見下ろす。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：縦にぶら下がる
+  前の絵: gt_album_a074
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the foot of the gateway of Akbar's Tomb in Sikandra. She freezes mid-step with one hand patting the top of her cap where her sunglasses used to rest, eyes wide open, eyebrows shot up, mouth open in a round O. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Up on the red sandstone gateway wall, inlaid with white marble patterns, a monkey sits holding a pair of dark sunglasses and peers down at her. Dazzling midday sun.
+
+[A-081] 「自分が違う名前で呼ばれるようになったら」
+  ファイル名: gt_album_a081
+  優先: A
+  場面: 赤い砂岩の四角い墓廟を前に、真剣な顔でこちらに問いかける。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腰の前
+  前の絵: gt_album_a081
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on a quiet lawn in Sikandra, Agra. She turns to look straight at the camera with a serious, searching face, eyebrows level, lips slightly parted as if asking a question, hands loosely clasped in front of her. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her stands the Tomb of Mariam-uz-Zamani, a square, two-story red sandstone building with rows of arched openings and small rooftop kiosks, on green grass with shady trees. Calm, soft midday light.
+
+[A-087] ★「全部、文句！？」
+  ファイル名: gt_album_a087
+  優先: A
+  場面: ガイドブックのバーブルの「この国にないもの」一覧に目を丸くする。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：写実寄りの顔・くすんだ色
+  前の絵: gt_album_a087
+  注意: 07 で直った形（腰から上・本から頭を引く驚き顔）のまま書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting on the edge of a raised stone walkway in the Ram Bagh garden in Agra. She holds a small open book with a dark-green cover close in both hands and jerks her head back from the page in comic shock: eyes huge and round, eyebrows shot up high, mouth dropped wide open, a sweat drop on her temple. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Around her, dry stone water channels, old trees and a weathered sandstone pavilion of the old Mughal riverside garden. Bright warm sunlight, clear vivid colors.
+
+[A-094] 島のように残るタイルの色
+  ファイル名: gt_album_a094
+  優先: A
+  場面: 剥がれ落ちた壁に青と緑と黄色のタイルが島のように残る墓廟を見上げる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の横
+  前の絵: gt_album_a094
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the end of a narrow lane on the east bank of the Yamuna in Agra. She looks up with dreamy curiosity, head tilted back a little, hands joined behind her back. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Before her rises Chini ka Rauza, a squarish old tomb with a low rounded dome and a tall arched entrance; its weathered brown plaster walls are dotted with surviving patches of glazed tiles in blue, green and yellow, like small islands. Soft hazy afternoon light.
+
+[A-097] ★空っぽの指輪の箱、膝をつく代役
+  ファイル名: gt_album_a097
+  優先: A
+  場面: 膝をついたこちらを、どこを見ればいいか分からない顔で見下ろす彼女。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の横
+  前の絵: gt_album_a097
+  注意: 赤くなって目が泳ぐ顔を、顔をそむけて両手で帽子のつばを引き下げる形に替えた（手引き6.3の照れ）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, seen from a low angle as if from someone kneeling on the stone floor. She stands looking down toward the camera, then turns her face half aside and pulls the brim of her cap down with both hands, eyes darting sideways as if searching for somewhere to look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. She stands under the tall arched entrance of Chini ka Rauza in Agra, framed by faded patches of blue and green glazed tiles on weathered plaster. Warm afternoon light, with a soft silver glow of bounced light falling on her.
+
+[A-109] 四百年分の雨の底
+  ファイル名: gt_album_a109
+  優先: A
+  場面: 食堂を出て貯水池のふちに立ち、深い石の底をのぞく。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腹の前
+  前の絵: gt_album_a109
+  注意: 前の文の「バッグのひもを持つ手」は書かず、手を後ろで組む形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the edge of the deep stone reservoir of Guru ka Taal in Agra. She stands at the rim looking down into the depths with a reflective, slightly unsure face, lips pressed together, hands loosely clasped behind her back. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The square reservoir drops in many stepped red sandstone tiers to a shadowed floor far below, a carved red sandstone tower rises at its corner, and far behind, trucks stream along the highway. Soft afternoon light.
+
+[A-113] 「わたし、やりたい。投げる方」
+  ファイル名: gt_album_a113
+  優先: A
+  場面: テープを巻いたでこぼこのボールを見つめ、真剣な顔で言う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腰の前
+  前の絵: gt_album_a113
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on a dry dirt field near the Yamuna in Agra. She holds a lumpy cricket ball wrapped in layers of tape in both hands in front of her and looks straight at the camera with determined, slightly nervous eyes, lips pressed together, eyebrows set firm. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, a mud-brick garden wall and, far across the river, the white dome of the Taj Mahal in dusty air. Warm dusty afternoon sunlight.
+
+[A-123] タージに背を向けて座る
+  ファイル名: gt_album_a123
+  優先: A
+  場面: 夜の屋上で、ドームに背を向け、洗濯物と貯水タンクの側の縁に腰を下ろす。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：濃い塗り（夜の屋上）
+  前の絵: gt_album_a123
+  注意: 濃い塗りを避けるため、光の文で顔に明かりを当て、夜の色を明るく澄んだ色にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on the low parapet of a guesthouse rooftop in Agra at night. She has turned her back on the view and sits on the side among laundry lines and a plastic water tank, looking toward the camera with a calm, slightly shy face, hands resting on the parapet beside her. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Far behind her back, over dark rooftops, the white dome of the Taj Mahal glows faintly. Soft pale moonlight and warm light from the stairwell lamp evenly lighting her face, the night colors kept light and clear.
+
+[A-126] 背中に隠れたドーム
+  ファイル名: gt_album_a126
+  優先: A
+  場面: 断ったあと縁から立ち上がり、肩の向こうのドームが背中に隠れる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：胸の下・大きい、絵柄：写実寄りの顔・濃い塗り（ユーザーの指摘）
+  前の絵: gt_album_a126
+  注意: 07 で直った形のまま、"Taj Mahal" の名と dome の語を外し、肩の両わきのミナレットの先だけを書いた（名前を書くと建物全体が描かれる）。濃い塗りを避けるため、光の文で夜の色を明るくした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up on a guesthouse rooftop in Agra at night, from a slightly low camera. She has just stood up from the parapet and stands in the center, facing the camera with an earnest, gentle face, eyebrows soft, lips parted as if asking something, eyes a little moist. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, the far skyline is a row of low, flat, dark rooftops; a faint white glow rises directly behind her head and shoulders, and the thin white tips of two slender minarets peek out beside her shoulders, one on each side, the monument itself hidden behind her body. Laundry stirs on a line in the night breeze. Soft pale moonlight and warm lamplight on her face, the night colors kept light and clear.
+
+[A-129] 二人とも言いそびれた夜
+  ファイル名: gt_album_a129
+  優先: A
+  場面: 洗濯物が風にふくらんでしぼむ。膝を抱えてくすっと笑う。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の横
+  前の絵: gt_album_a129
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman in full figure, head to toe, on a guesthouse rooftop in Agra at night. She sits on the low parapet hugging her knees, giggling softly with her eyes narrowed and one shoulder raised, as the night breeze passes. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Beside her, a white shirt on a laundry line puffs up in the wind; far behind, the white dome of the Taj Mahal is a faint pale shape over dark roofs. Gentle moonlight and warm lamplight, cool night air, the night colors kept light and clear.
+
+[A-133] ★結んだ唇、カムラの言葉
+  ファイル名: gt_album_a133
+  優先: A
+  場面: 笑いと拍手の中で唇を結び、問いを口にする決意をする。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大きい
+  前の絵: gt_album_a133
+  注意: 07 で直った形のまま、観客は書かない（遠くと書いても近くに並び、祝われているように見えたため）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in front of the great gate of the Taj Mahal complex in Agra. Her lips are pressed into a thin straight line, her jaw set, her eyebrows firm and level, and her eyes lift from downcast to resolute; her fists are lightly clenched at her sides. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her rises the Darwaza-i-Rauza, a tall red sandstone gateway with white marble inlay, a large pointed central arch and a row of small white domed kiosks along its top, standing over an open sunlit square. Bright midday light.
+
+[A-144] 結婚式の日付を、指でなぞる
+  ファイル名: gt_album_a144
+  優先: A
+  場面: 鞄から結婚式の案内を取り出し、ジャイプールの式の日付を指でなぞる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：腹の前
+  前の絵: gt_album_a144
+  注意: 案内を取り出す鞄は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on a guesthouse rooftop in Agra at night. She holds a folded wedding invitation card decorated with red and gold floral patterns in one hand, tracing it with a fingertip, and lifts her eyes toward the camera with a hopeful, determined look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A paper sweet box rests beside her, and over dark rooftops behind her the white dome of the Taj Mahal glows faintly. Warm lamplight and soft moonlight, the night colors kept light and clear.
+
+[A-145] 半分に割った最後の一切れ
+  ファイル名: gt_album_a145
+  優先: A
+  場面: ペーターの最後の一切れを半分に割り、片方をこちらへ差し出す。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：写実寄りの顔・二色の髪
+  前の絵: gt_album_a145
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on a guesthouse rooftop in Agra at night. She holds out half of a translucent pale-green square of petha, a candied winter-melon sweet, toward the camera in one hand, keeping the other half in her other hand, her eyes soft and her head tilted slightly. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A paper sweet box sits beside her, and behind her, over dark Agra rooftops, the white dome of the Taj Mahal glimmers faintly under a starry deep-blue sky. Soft warm lamplight on her face, the night colors kept light and clear.
+
+[A-004] グラスに浮かべた花びら
+  ファイル名: gt_album_a004
+  優先: B
+  場面: 捨てかけた薔薇の花びらを洗面所のグラスに浮かべ、窓辺に置く。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_a004
+  注意: 前かがみを、背を伸ばして立つ形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at the window of a small guesthouse room in Agra. Standing upright, she gently sets a clear glass of water with floating red rose petals on the whitewashed windowsill in front of her, her face soft and a little apologetic, eyes on the petals. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, a white bed still holds a faint trail of rose petals, and the room has whitewashed walls and a simple wooden window frame. Warm late-afternoon sunlight through the window.
+
+[A-005] 屋根の向こうにのぞく白いドーム
+  ファイル名: gt_album_a005
+  優先: B
+  場面: 家々の屋根の向こうにタージ・マハルのドームの先が少しだけ見え、窓辺の彼女がそわそわと見つめる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_a005
+  注意: 07 のとおり "Taj Mahal" の名を外した（名前を書くと建物全体が描かれる）。窓から乗り出す前かがみを、背を伸ばして立つ形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at an open window of an old guesthouse in Agra, in three-quarter profile from inside the room. She stands upright at the window, fingertips fidgeting on the sill, eyes wide and shining, gazing eagerly at a tiny white dome tip far away. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Beyond the window, a dense jumble of old houses, flat rooftops, water tanks and tangled wires fills the view to the horizon; just above the farthest rooftop, a tiny white onion-shaped dome tip with a small golden finial peeks out, about the size of her fingernail at this distance. Hazy golden afternoon light, soft sky.
+
+[A-010] 水路に揺れる逆さのタージ
+  ファイル名: gt_album_a010
+  優先: B
+  場面: 建物まで続く水路の水面に、もう一つのタージが逆さに揺れている。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：しゃがんで腰の横
+  前の絵: gt_album_a010
+  注意: しゃがむ姿を、ふちに立って見下ろす形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the edge of the long reflecting pool in the Taj Mahal garden. She stands at the stone rim of the pool and looks down with a delighted, curious face at the upside-down white mausoleum rippling on the water. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The straight channel runs ahead between rows of cypress trees and lawns to the Taj Mahal, its white marble dome and four minarets rising far ahead at the end, mirrored upside down in the water. Bright clear late-morning light, blue sky in the water.
+
+[A-011] 二人組ばかりのベンチの列
+  ファイル名: gt_album_a011
+  優先: B
+  場面: 白い大理石のベンチの前に記念写真の列。「並んでる人、ほとんど二人組」。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_a011
+  注意: 前かがみを、背を伸ばして振り返る形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, beside the reflecting pool of the Taj Mahal garden. She stands upright and glances back over her shoulder at the camera with an amused look, head tilted, eyebrows raised, as if she has just noticed something funny. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her, midway along the pool, the white marble viewing bench stands before the Taj Mahal, with a long queue of couples in the background waiting their turn for photos; the white marble dome and four minarets glow far ahead. Bright midday sun.
+
+[A-023] テラスから見える小さなタージ
+  ファイル名: gt_album_a023
+  優先: B
+  場面: 白い宮殿のテラスから、川の向こうに小さく白いドームが見える。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘より下
+  前の絵: gt_album_a023
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up on a white marble terrace of Agra Fort. She stands at the marble parapet with one arm pointing into the distance and turns back toward the camera with shining eyes, lips parted in delight. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Across the wide, shallow Yamuna River and flat green banks, the Taj Mahal appears small and white on the horizon, its dome and minarets softened by haze. Bright afternoon light.
+
+[A-024] 八角形の塔、皇帝の最後の年月
+  ファイル名: gt_album_a024
+  優先: B
+  場面: 川に面した八角形の塔の欄干から、遠くのタージを見つめ、幽閉された皇帝の気持ちを想う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_a024
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up inside the Musamman Burj, the octagonal white marble tower of Agra Fort. She rests her hands on a carved marble railing and gazes into the distance with a pensive, quiet face, eyebrows slightly drawn together, lips closed. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Slender marble pillars and cusped arches around her are inlaid with delicate flowers of colored stone; through the arches, the hazy Taj Mahal sits small across the Yamuna, and a few visitors look out from the far end of the balcony in the background. Soft, slightly melancholy afternoon light.
+
+[A-045] HORN OK PLEASE
+  ファイル名: gt_album_a045
+  優先: B
+  場面: 前を走るトラックの荷台の後ろの色とりどりの絵を、窓から身を乗り出して見る彼女。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腰の横
+  前の絵: gt_album_a045
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in the back seat of a car on a straight highway west of Agra. She leans toward the open side window with a curious, questioning look, eyes fixed on the back of a truck driving just ahead in the next lane. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The truck's tailgate is painted in bright colors with flowers, a pair of big eyes, stripes and swinging tassels, and green fields open between roadside buildings. Bright dusty midday sunlight.
+
+[A-052] アーチの真下、文字の帯
+  ファイル名: gt_album_a052
+  優先: B
+  場面: やっとたどり着いたアーチの真下で、石に刻まれた流れる文字の帯を見上げる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘より下
+  前の絵: gt_album_a052
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the top of the steps directly under the great arch of the Buland Darwaza in Fatehpur Sikri, seen from a slightly low angle. Slightly out of breath, she stands straight with her head tilted far back, gazing up with a serious, respectful face, lips parted. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The red sandstone surface of the arch above her is framed by long bands of white marble inlaid with flowing black ornamental curves. Warm light at the edge of the arch, cool shade inside.
+
+[A-056] ★「橋を渡るな、とは書いてないです」
+  ファイル名: gt_album_a056
+  優先: B
+  場面: 石段の上で言葉を選んで話し、言ってから赤くなって慌てる彼女。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腹の横
+  前の絵: gt_album_a056
+  注意: 赤くなる顔は出にくいので、胸の前で両手を振って打ち消す形にした（手引き6.3）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting on the high stone steps beneath the Buland Darwaza of Fatehpur Sikri. She has just spoken earnestly and now waves both hands fast in front of her chest in flustered denial, eyes wide, mouth open mid-word, a sweat drop on her cheek. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Below and behind her, the red sandstone city spreads across the ridge with its pavilions and domed kiosks, and a few visitors climb the steps in the background. Hazy warm afternoon sunlight.
+
+[A-068] ★まつ毛の長い一頭
+  ファイル名: gt_album_a068
+  優先: B
+  場面: そっと近づくと一頭だけが逃げずに残り、角の筋まで見える距離に。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：しゃがんで腰の横
+  前の絵: gt_album_a068
+  注意: しゃがむ姿を、背を伸ばして片膝をつく形にした。口を押さえる手（D-068 で4回出なかった）を、あごの前で両手を握る形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, on the lawn at Akbar's Tomb in Sikandra. She kneels on one knee with her back straight, face to face at a short distance with a single male blackbuck antelope, eyes wide, eyebrows raised, both hands clasped tight in front of her chin, holding her breath. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The blackbuck has dark ringed spiral horns, a white belly and long-lashed eyes; the rest of the herd grazes far behind near the red sandstone mausoleum with its white marble kiosks. Soft warm morning light.
+
+[A-093] 日本の味じゃないのに、懐かしい
+  ファイル名: gt_album_a093
+  優先: B
+  場面: 道の向かいの茶屋で、香辛料の効いたマギーをすする。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腹の上
+  前の絵: gt_album_a093
+  注意: 目を閉じる顔は出にくいので、目をやわらげる形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up, sitting on a plastic chair at a tiny roadside tea stall in Agra. She slurps a forkful of orange, spice-tinted instant noodles from a steel bowl held up near her chin, cheeks full, eyes softened with quiet contentment. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. On the small table before her stand a clay cup of milky chai and two boiled eggs; behind her, a large steaming pot, a tarp awning and a dusty street. Warm late-afternoon light.
+
+[A-102] 落ちなかった青いタイル
+  ファイル名: gt_album_a102
+  優先: B
+  場面: 帰りぎわ、雨と日差しに耐えて残った一枚の青いタイルの前で立ち止まる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_a102
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in profile beside the weathered wall of Chini ka Rauza in Agra. She has stopped and gazes at a single surviving glazed tile of deep blue at her eye level, her eyes softened, a quiet, thoughtful face. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The tile sits among crumbling brown plaster and brick, with small traces of green and yellow tile nearby. Low golden late-afternoon sun grazing the wall.
+
+[A-110] ★洗車係の、助手の助手
+  ファイル名: gt_album_a110
+  優先: B
+  場面: 「ホースの持ち方から」と笑い転げる彼女。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_a110
+  注意: 前かがみの大笑いにせず、体を起こしたまま笑う形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up beside the old stone reservoir of Guru ka Taal in Agra. She laughs out loud with her eyes crinkled shut and mouth wide open, one hand on her stomach and the other held out in front of her as if gripping a garden hose. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, the stepped red sandstone reservoir, its carved sandstone tower and the white gurdwara with golden domes. Warm, bright afternoon light.
+
+[A-111] 塀の外のクリケット、対岸のタージ
+  ファイル名: gt_album_a111
+  優先: B
+  場面: 乾いた空き地で子どもたちがクリケット、川の対岸に白いドーム。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘の高さ・大きい
+  前の絵: gt_album_a111
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, at the edge of a dusty village field outside the wall of the Mehtab Bagh garden in Agra. She turns toward the camera with shining eyes and points at the field. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. In the distance, a few children play cricket on the dry dirt with three stacked bricks as stumps; behind them runs the long garden wall, and across the Yamuna River the white Taj Mahal floats on the far bank. Dusty golden air, warm late-afternoon sun.
+
+[A-117] ★最後の一球、塀を越えてアウト
+  ファイル名: gt_album_a117
+  優先: B
+  場面: 打球が庭の塀を越え、「打てたのに負けてる！」と笑い転げる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：前かがみで腹の前
+  前の絵: gt_album_a117
+  注意: 前かがみの大笑いを、のけぞって笑う形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman in full figure, head to toe, in a dusty field beside the Mehtab Bagh garden wall in Agra. She throws her head back laughing, eyes crinkled shut, mouth wide open, one hand on her stomach and the other pointing up at a taped cricket ball arcing high over the garden wall. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. In the distance, a few children raise their arms in the dusty field, and across the river the white Taj Mahal glows on the far bank. Warm late-afternoon light.
+
+[A-124] ★背中の字は『まだいたい』
+  ファイル名: gt_album_a124
+  優先: B
+  場面: 「背中じゃなくて、声で言うって約束したから。……はい、言った」と照れる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腹の上
+  前の絵: gt_album_a124
+  注意: 照れて赤くなる顔を、顔をそむけて手のひらで顔の下半分を隠す形に替えた（手引き6.3）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on the low parapet of a guesthouse rooftop in Agra at night. She has just said something brave and now turns her face aside, hiding the lower half of her face behind one palm, eyes glancing down, her other hand pressed to her chest. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Laundry sways on a line behind her, and over the dark Agra rooftops the white dome of the Taj Mahal glimmers pale. Soft moonlight and warm lamplight, the night colors kept light and clear.
+
+[A-125] ★タージに背を向けた告白
+  ファイル名: gt_album_a125
+  優先: B
+  場面: 「……うん。わたしも、好き」。そのあと「顔、すごいことになってる」と笑う。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って肘の高さ
+  前の絵: gt_album_a125
+  注意: 赤くなった自分の顔は出にくいので、片手で頬を隠す形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on the low parapet of a guesthouse rooftop in Agra at night. She looks up at the camera with a teasing, tender smile and laughs softly, pointing one finger at the camera while her other hand half covers her own cheek. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her back, over dark rooftops, the white dome of the Taj Mahal glows faintly, and a laundry line and a water tank stand beside her. Soft moonlight and warm lamplight, the night colors kept light and clear.
+
+[A-128] ★白鳥と寝る話
+  ファイル名: gt_album_a128
+  優先: B
+  場面: 背中の方のドームを親指で指し、まだ部屋にいる白鳥の話をして「笑っていいよ」。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腹の上
+  前の絵: gt_album_a128
+  注意: 照れ笑い（苦笑い）を、手引き6.3の「気まずい」の形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on the low parapet of a guesthouse rooftop in Agra at night. She points back over her shoulder with one thumb and rubs the back of her neck with the other hand, lips pressed together, eyes glancing aside, a sweat drop on her temple, as if confessing something silly. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, over dark Agra rooftops, the white dome of the Taj Mahal glows faintly, and laundry lines and a water tank frame the scene. Soft moonlight and warm lamplight, the night colors kept light and clear.
+
+[A-130] チャイが冷めるまで
+  ファイル名: gt_album_a130
+  優先: B
+  場面: 素焼きのカップを二つ持って待つ。湯気が二本、ドームの方へ流れる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_a130
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up on a guesthouse rooftop in Agra at night. She stands holding two small terracotta cups of chai, one held slightly out toward the camera, with a quiet, earnest, gentle face. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Two thin ribbons of steam drift from the cups toward the faint white dome of the Taj Mahal far behind her over dark rooftops, and a water tank and a laundry line stand nearby. Warm stairwell light mixing with soft moonlight, the night colors kept light and clear.
+
+[A-142] ただの白い寝台
+  ファイル名: gt_album_a142
+  優先: B
+  場面: 白鳥も花びらの道も消えた部屋。窓辺のグラスにだけ花びらが残る。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_a142
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman in full figure, head to toe, standing in the doorway of a simple guesthouse room in Agra. She looks at a neatly made white bed with smooth sheets, her face relieved yet a little lonely, eyebrows soft, lips slightly parted. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. On the windowsill, a single glass of water still holds a few floating red rose petals, and the room has whitewashed walls. Soft evening light from the window.
+
+[A-143] 屋上のペーター
+  ファイル名: gt_album_a143
+  優先: B
+  場面: 菓子の箱を開けると半透明の四角い砂糖漬け。暗い屋根の向こうにタージ。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腹の上に大きい
+  前の絵: gt_album_a143
+  注意: 目を閉じる顔は出にくいので、かじった菓子を目の前に掲げて目を丸くする形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up, sitting on a guesthouse rooftop in Agra at night. With an open paper sweet box in her lap, she holds up a translucent pale-green square of petha with a bite taken out of it and looks at it with eyes wide and eyebrows raised in happy surprise. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Beyond dark rows of Agra rooftops, the white dome of the Taj Mahal floats dimly. Warm lamplight on her face and soft moonlight, the night colors kept light and clear.
+
+################################################################
+
+ジャイプール（37枚）
+
+[J-005] 今度は、わたしからも
+  ファイル名: gt_album_j005
+  優先: A
+  場面: 見たい所を数えてから「今度は、行きたい所、わたしからも言うね」とほほえむ。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_j005
+  注意: 手帳とペン（字が出やすい）をやめ、指で見たい所を数える姿にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, in the lobby of a guesthouse in Jaipur. She stands facing the camera with one hand raised, three fingers folded down as she counts off the places she wants to see, and gives a soft, determined smile, chin lifted a little, as if making a quiet promise. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The lobby belongs to an old haveli in Jaipur's walled city, with pink-washed walls, carved sandstone arches, a patterned tiled floor and brass lamps hanging from the ceiling. Warm early evening lamplight mixed with the last soft daylight from the arched doorway.
+
+[J-009] 自分のための、初めての買い物
+  ファイル名: gt_album_j009
+  優先: A
+  場面: 自分のために買った細密画の薄紙の包みを抱えて、少しどきどきしている。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_j009
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, in a courtyard of a hilltop fort in Jaipur. She hugs a small flat package wrapped in thin white tissue paper with both arms, shoulders lifted toward her ears, cheeks faintly flushed, eyes bright and glancing at the camera, lips pressed into a small excited curve. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The courtyard of Amber Fort is enclosed by honey-colored sandstone walls with rows of scalloped arches, small domed pavilions on the rooftops and a geometric garden in the center. Warm golden midday sunlight.
+
+[J-010] ★店先に並ぶ、三十枚の同じ絵
+  ファイル名: gt_album_j010
+  優先: A
+  場面: 買ったばかりの絵と同じ印刷が土産物屋に何十枚も並び、鞄に手を当てたまま沈む。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_j010
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, in front of a small souvenir shop at a hilltop fort in Jaipur. She stands frozen before the shop front, turned three-quarters toward the camera: shoulders drooped, head hung, eyes cast down at the rows of pictures, lips pressed into a thin wobbly line, one hand pressed flat against her chest. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The shop sits beside a honey-colored sandstone gateway of Amber Fort, and its front is covered in rows of identical small glossy framed pictures of the fort, all the same painting in the same colors. Bright midday sunlight, a soft gloomy shadow falling across her face.
+
+[J-016] ★空を測る、石の道具
+  ファイル名: gt_album_j016
+  優先: A
+  場面: ジャンタル・マンタルの巨大な石の観測器のあいだで、自分より大きい道具に驚く。
+  服: いつもの服
+  画角: 全身
+  直す所: 髪：強く波打つ
+  前の絵: gt_album_j016
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, among giant stone instruments in Jaipur, small beside them. She has stopped mid-step and leans back to look up at a huge staircase towering above her: eyes wide open, eyebrows shot up, mouth open in a round O, one hand lifted to the brim of her cap. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Around her stand the astronomical instruments of Jantar Mantar, built of ochre-yellow plastered stone: a giant triangular wall with a long straight staircase climbing toward the sky, sunken hemispherical bowls lined with white marble scales, and tilted curved walls. Strong clear sunlight, calm still air, pale blue sky.
+
+[J-030] ★新聞紙にくるんだ大根
+  ファイル名: gt_album_j030
+  優先: A
+  場面: お礼にもらった新聞紙包みの大根を抱えて「ホテルで、どうしよう……」。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_j030
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, on a sidewalk in Jaipur's old city. She cradles a long white radish wrapped in grey newspaper in both arms like a baby, its green leaves sticking out the top, and looks down at it with a troubled face: eyebrows tilted up, lips pressed together, a sweat drop on her temple. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her rises the pink sandstone facade of Hawa Mahal, a tall honeycomb of small latticed windows and tiny domed balconies, and a vegetable stall cloth with okra and tomatoes lies on the sidewalk at the edge of the frame. Early afternoon sunlight.
+
+[J-033] ★銀の壺は、お風呂？
+  ファイル名: gt_album_j033
+  優先: A
+  場面: シティ・パレスの人の背丈ほどもある銀の壺の前で足が止まる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：縦にぶら下がる
+  前の絵: gt_album_j033
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, in an open palace hall in Jaipur. She stands between two enormous polished silver urns with narrow necks, taller than she is, and stares up at them: eyes wide open, eyebrows shot up, mouth open in a round O, both hands raised wide apart as if measuring their size. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The hall of the City Palace has a white marble floor, pink sandstone scalloped arches and cream walls. Bright daylight from the open arches gleams on the silver.
+
+[J-042] ★「やだ、肩に！」
+  ファイル名: gt_album_j042
+  優先: A
+  場面: 撒いた穀物で鳩が押し寄せ、肩に乗られて慌てる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：大きく腹の前、場面：慌てる顔でない（07 の点検）
+  前の絵: gt_album_j042
+  注意: 慌てる顔が4回とも出なかったので、体ごとのけぞって両腕を上げ、片足を引く瞬間に替えた（顔は目をつぶって叫ぶ形のまま）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, in a museum plaza in Jaipur. A grey pigeon has landed on her left shoulder, and she flinches away from it with her whole body: upper body leaning hard to the right, shoulders hunched up to her ears, both arms flung up beside her head with fingers spread, one foot lifted mid-step backward, eyes squeezed shut, mouth wide open in a yelp. Dozens of grey pigeons crowd around her feet pecking at scattered grain. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her stands the Albert Hall Museum, an Indo-Saracenic palace-like building of pale buff sandstone with many small white domes, rooftop chhatri pavilions, slender corner towers and long arched galleries, with a few passers-by in the background. Bright daylight, grey feathers in the air.
+
+[J-048] ミイラより、鳩の方が怖い
+  ファイル名: gt_album_j048
+  優先: A
+  場面: 博物館を出て、まだ広場を埋める鳩を見ながら「やっぱり鳩の方が怖いかも」。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：縦にぶら下がる
+  前の絵: gt_album_j048
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, on the front steps of a museum in Jaipur. She stands with one hand gripping her other elbow, shoulders drawn in, glancing sideways at dozens of grey pigeons covering the plaza below the steps with a wry, uneasy look, one eyebrow raised and lips pulled to one side. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her rises the Albert Hall Museum, an Indo-Saracenic palace-like building of pale buff sandstone with tall scalloped arches, many small white domes, rooftop chhatri pavilions and slender corner towers, with a few passers-by in the background. Soft afternoon sunlight, a few pigeons taking off.
+
+[J-055] 模型のようなアンベール城
+  ファイル名: gt_album_j055
+  優先: A
+  場面: チャイのカップを手にジャイガル城の城壁のふちに立ち、眼下の小さなアンベール城を見る。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：腰の前
+  前の絵: gt_album_j055
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, at the edge of fort ramparts on a ridge above Jaipur. She stands at the low parapet, turned three-quarters toward the camera, holding a small unglazed clay cup of chai in both hands, and gazes down at the valley with a calm, faraway look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The ramparts of Jaigarh Fort are reddish-ochre sandstone with crenellations; far below, the honey-colored Amber Fort and the lake in front of it look as small as a model, with long fort walls winding over the green hills. Warm late-afternoon sunlight and gentle haze.
+
+[J-061] 食べたい。でも、手が使えない
+  ファイル名: gt_album_j061
+  優先: A
+  場面: 描きたてのメヘンディの両手を胸の前に上げたまま、焼きとうもろこしの匂いに動けない。
+  服: いつもの服（両手に描きたてのメヘンディ）
+  画角: 全身
+  直す所: 絵柄：写実寄りの顔・くすんだ色
+  前の絵: gt_album_j061
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, on a lakeside promenade in Jaipur. She holds both hands frozen up in front of her chest, fingers spread, her palms and the backs of her hands covered in fresh dark-brown henna patterns of petals and vines, and turns her head longingly toward a small roasted corn cart with glowing charcoal and curling smoke at the edge of the frame: eyebrows tilted up, lips pushed out, leaning toward it while her hands stay raised. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her, Jal Mahal, a low honey-colored palace with small domed corner pavilions, sits in the middle of Man Sagar Lake with green hills beyond. Clear golden late-afternoon sunlight.
+
+[J-062] ★手が使えない彼女に、焼きとうもろこし
+  ファイル名: gt_album_j062
+  優先: A
+  場面: 口もとに差し出された焼きとうもろこしを一口かじって目を細める。
+  服: いつもの服（両手に描きたてのメヘンディ）
+  画角: 腰から上
+  直す所: バッグ：前かがみで腹の前、絵柄：写実寄りの顔・濃い塗り（ユーザーの指摘）
+  前の絵: gt_album_j062
+  注意: 前かがみをやめ、まっすぐ立って串の先を口の高さにした（とうもろこしは今の絵と同じ、下から伸びる串）。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up by a lake in Jaipur. She stands upright and takes a bite of a charcoal-roasted corn cob rubbed with lime and chili, stuck on a long thin wooden skewer that rises from the bottom edge of the frame up to her mouth, her eyes narrowed into happy crescents, while both her hands, covered in fresh dark-brown henna patterns, stay raised beside her shoulders with fingers spread. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her, Jal Mahal, a low honey-colored palace with small domed corner pavilions, sits in the middle of Man Sagar Lake with green hills beyond. Clear golden late-afternoon sunlight.
+
+[J-073] 碁盤の目の旧市街
+  ファイル名: gt_album_j073
+  優先: A
+  場面: ナハルガル城の城壁の端から、碁盤の目の桃色の旧市街を見下ろす。
+  服: いつもの服
+  画角: 全身
+  直す所: 髪：風で広がる
+  前の絵: gt_album_j073
+  注意: 髪が風で広がらないよう、風の語を外した。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, at the edge of fort walls on a ridge above Jaipur. She stands at the crenellated parapet, turned three-quarters toward the camera, one hand shading her eyes, looking out over the city below with raised eyebrows and an amused, wondering look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The walls of Nahargarh Fort are ochre sandstone with rounded crenellations; far below spreads Jaipur's pink old city, laid out in a neat grid of straight streets, with hazy hills on the horizon. Clear bright afternoon sunlight, calm still air.
+
+[J-077] ★壁の絵の前で、振り向く
+  ファイル名: gt_album_j077
+  優先: A
+  場面: 扉を一つずつ開けた先で、壁の絵を見ていた彼女が振り向く。
+  服: いつもの服
+  画角: 全身
+  直す所: 髪：波打って広がる
+  前の絵: gt_album_j077
+  注意: 頬を赤らめる所は出にくいので外し、振り向いて目を見開く形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, through an open wooden door into a small chamber of a hilltop palace in Jaipur. She stands facing a painted wall and has just turned her head over her shoulder toward the camera: eyes wide, eyebrows raised, lips parted in surprise, one hand still lifted toward the painting. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The small chamber of Madhavendra Bhawan in Nahargarh Fort has cream plastered walls covered in faded floral frescoes of vines and flowers in soft red and green, and an arched niche. A shaft of sunlight from a small window falls across the floor.
+
+[J-078] ★息を止めて立っていた
+  ファイル名: gt_album_j078
+  優先: A
+  場面: 開けてすぐの扉の向こうで、壁の絵の前に息を止めて立っている。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：大写しで大きい、場面：息を止める顔でない（07 の点検）
+  前の絵: gt_album_j078
+  注意: 頬をふくらませて息を止める顔が3回とも出なかったので、壁に背中をつけて両手で口を押さえる瞬間に替えた。大写しをやめ全身にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, through a wooden door that has just swung open into a cream chamber of a hilltop palace in Jaipur. She stands right inside, one step from the door, her back pressed flat against a painted wall, both hands clapped over her mouth, shoulders raised stiffly, eyes wide and round in shock, stiff as a statue. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The wall of this chamber in Nahargarh Fort is covered in colorful painted frescoes of flowers and vines, between cream plastered walls. Soft sunlight falls in from a small arched window.
+
+[J-083] 井戸のふちの日陰で、井戸端会議
+  ファイル名: gt_album_j083
+  優先: A
+  場面: 井戸のふちの日陰に腰を下ろし、「井戸端会議、しよう」と誘う。
+  服: いつもの服
+  画角: 全身
+  直す所: 絵柄：写実寄りの顔・二色の髪・濃い塗り
+  前の絵: gt_album_j083
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, sitting on the edge of a stepwell in Jaipur. She sits in a patch of shade with her knees together, leaning toward the camera with a mischievous grin, one finger raised beside her face as if about to share a juicy rumor. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The Panna Meena ka Kund stepwell is a deep square well of honey-yellow sandstone whose walls are covered in crisscrossing staircases descending in a geometric zigzag pattern to green water at the bottom, with small domed pavilions at its corners. Warm afternoon sunlight, soft clear shade.
+
+[J-084] 斜めの階段を伝って、鳩が一羽
+  ファイル名: gt_album_j084
+  優先: A
+  場面: 井戸の底から鳩が一羽、斜めの階段を伝って飛び上がる。
+  服: いつもの服
+  画角: 全身
+  直す所: 絵柄：濃い塗り・二色の髪
+  前の絵: gt_album_j084
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, sitting on the edge of a stepwell in Jaipur. She turns her head to follow a single grey pigeon flying up along the diagonal staircases from the bottom of the well, pointing after it with one hand, eyes bright and lips parted in quiet delight. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The Panna Meena ka Kund stepwell is a deep square well of honey-yellow sandstone whose walls are covered in crisscrossing staircases descending in a geometric zigzag pattern to green water at the bottom. Soft golden afternoon sunlight on the sandstone steps, gentle shade below.
+
+[J-093] 見つけたけど、読めない
+  ファイル名: gt_album_j093
+  優先: A
+  場面: 孔雀の羽の付け根の読めない文字を見つけられ、「ふふ、セーフ」と笑う。
+  服: いつもの服（手のひらにメヘンディ）
+  画角: 全身
+  直す所: 同じ彼女が2人以上
+  前の絵: gt_album_j093
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, in the center of a guesthouse courtyard in Jaipur at night. She has just pulled her henna-patterned right hand back against her chest, hiding the palm, and laughs with a big mischievous grin, eyes bright with relief, her left hand on her hip. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The courtyard of the old haveli has carved sandstone arches, pink-washed walls and potted plants, with brass lanterns hanging from the arches. Night, warm lantern glow falling evenly on her.
+
+[J-094] 自信満々に、違う所を
+  ファイル名: gt_album_j094
+  優先: A
+  場面: 違う所を指されたのを、くすっと笑ってからかう。
+  服: いつもの服（手のひらにメヘンディ）
+  画角: 腰から上
+  直す所: 絵柄：写実寄りの顔・二色の髪
+  前の絵: gt_album_j094
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up sitting in a guesthouse courtyard in Jaipur at night. She holds out her open left palm, covered in orange-brown henna patterns of petals and vines, tracing the pattern with one finger of her other hand, and looks at the camera with a teasing grin, eyebrows raised, holding back a laugh. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The courtyard of the old haveli has carved sandstone arches and pink-washed walls, and a brass lantern hangs just above her. Night, soft warm lamplight falling evenly on her face and hair.
+
+[J-096] ★読み上げられた名前
+  ファイル名: gt_album_j096
+  優先: A
+  場面: 隠した名前を読み上げられ、帳場の前で短い沈黙。ゆっくり手のひらを閉じる。
+  服: いつもの服（手のひらに赤茶色に濃くなったメヘンディ）
+  画角: 腰から上
+  直す所: バッグ：腹の前
+  前の絵: gt_album_j096
+  注意: 赤くなって照れる顔は出にくいので、顔をそむけて、閉じた手をもう片方の手で包んで胸に当てる瞬間に替えた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at the wooden front desk of a guesthouse in Jaipur in the morning. She has slowly closed her right hand, its deep reddish-brown henna patterns half hidden, and holds the fist against her chest with her other hand cupped over it, her face turned away to the side, chin tucked, eyes cast down, lips pressed together. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The front desk is polished dark wood with a small brass bell, set before carved wooden panels of the old haveli. Soft morning sunlight falls in through a carved wooden window.
+
+[J-098] 楽隊の鳴る、夜の屋上
+  ファイル名: gt_album_j098
+  優先: A
+  場面: 橙色ににじむ夜の旧市街を背に、遠くの楽隊の音に耳をすます。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 髪：毛先がはっきり橙色
+  前の絵: gt_album_j098
+  注意: 毛先が橙色にならないよう、彼女を照らす光を屋上の白い電球にし、橙色の灯りは遠くの町だけにした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up at the parapet of a guesthouse rooftop in Jaipur at night. She rests her forearms on the parapet and turns her head toward the distant sound of a wedding band, one hand cupped behind her ear, eyes half closed, lips softly parted. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The rooftop has a low smooth pink-washed parapet with a string of small white bulbs along it; far below, the old city glows soft orange under its streetlights, with tiny lights on distant rooftops. Night under a clear deep blue sky, the soft white bulbs lighting her face and hair evenly.
+
+[J-102] 半音ずれたラッパ
+  ファイル名: gt_album_j102
+  優先: A
+  場面: 手すりにもたれ直して楽隊の方を見て、「ずれても、鳴らした方がいいんだよ」。
+  服: いつもの服
+  画角: 全身
+  直す所: 絵柄：写実寄りの顔・二色の髪
+  前の絵: gt_album_j102
+  注意: 髪が二色にならないよう、彼女を照らす光を屋上の白い電球にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, on a guesthouse rooftop in Jaipur at night. She leans back against the low parapet with both elbows resting on it, her face turned toward a wedding band playing far away in the streets, her eyes sliding sideways to the camera in a sly, knowing look, one eyebrow raised. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The rooftop has a smooth pink-washed parapet with a string of small white bulbs along it, and beyond it the old city spreads out with warm lights in its windows. Night under a clear deep blue sky, the soft white bulbs lighting her face and hair evenly.
+
+[J-104] チャイ、二つ
+  ファイル名: gt_album_j104
+  優先: A
+  場面: 夜の屋上で、湯気の立つ素焼きのカップを二つ持って待っている。
+  服: いつもの服
+  画角: 全身
+  直す所: 絵柄：濃い塗り（夜の屋上）
+  前の絵: gt_album_j104
+  注意: 塗りが濃くならないよう、屋上の壁をなめらかにし、彼女を照らす光を白い電球にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, on a guesthouse rooftop in Jaipur at night. She stands holding two small unglazed clay cups of chai, two thin trails of steam rising side by side, and holds one out toward the camera at arm's length with a calm, earnest gaze. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The rooftop has clean pink-washed walls and a smooth parapet with a string of small white bulbs along it; beyond it, the old city of Jaipur spreads out with warm lights in its windows and small domes on the skyline. Early night under a clear deep blue sky, the soft white bulbs lighting her face and dress evenly.
+
+[J-109] 先に言われた屋上
+  ファイル名: gt_album_j109
+  優先: A
+  場面: 「最初の一個は、わたしが決めちゃったけど」と笑う。遠くで楽隊が大きく鳴る。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：濃い塗り・二色の髪
+  前の絵: gt_album_j109
+  注意: 塗りが濃く髪が二色にならないよう、彼女を照らす光を屋上の白い電球にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up on a guesthouse rooftop in Jaipur at night. She tilts her head and laughs at the camera with a radiant, teasing smile, eyes crinkled with happiness, both hands clasped behind her back. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Behind her runs a smooth pink-washed parapet with a string of small white bulbs, and far beyond it the lights of a wedding procession sparkle in the streets of the old city, with a few stars in the sky. Night under a clear deep blue sky, the soft white bulbs lighting her face and hair evenly.
+
+[J-114] 白い封筒と、一ルピー
+  ファイル名: gt_album_j114
+  優先: A
+  場面: 最後の日の朝、宿の中庭のテーブルで、祝儀袋に何を包むか悩む。
+  服: いつもの服
+  画角: 腰から上
+  直す所: 絵柄：写実寄りの顔・二色の髪
+  前の絵: gt_album_j114
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up sitting at a small table in a guesthouse courtyard in Jaipur in the morning. She rests her chin in one hand and holds a single small silver coin between the fingers of the other, looking down at a white envelope lying on the table, with knitted eyebrows and lips pressed together in worried thought. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The courtyard of the old haveli has pink-washed walls, carved arches and potted plants, and a small glass of tea stands on the table. Fresh soft morning sunlight.
+
+[J-115] 手首に一滴、デリーの雨
+  ファイル名: gt_album_j115
+  優先: A
+  場面: アッタルの小瓶の栓を抜き、手首にほんの一滴だけのせる。
+  服: いつもの服
+  画角: 全身
+  直す所: 同じ彼女が2人以上
+  前の絵: gt_album_j115
+  注意: 同じ彼女が2人出たので全身にし、手首に一滴のせる所と香りをかぐ所のうち、かぐ瞬間1つにした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, standing in a guesthouse courtyard in Jaipur in the morning. She holds a tiny glass perfume vial with its stopper out in one hand and lifts the inside of her other wrist to her nose, her face tilted down over it, eyelids lowered, savoring the scent. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The courtyard of the old haveli has pink-washed walls, carved sandstone arches and potted plants. Gentle morning sunlight.
+
+[J-001] 町じゅうがピンク
+  ファイル名: gt_album_j001
+  優先: B
+  場面: 到着した宿の窓辺で、くすんだ桃色の町並みに目を輝かせる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_j001
+  注意: 窓辺にもたれる前かがみをやめ、まっすぐ立って窓枠に手を置く姿にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up at an open window of a guesthouse in Jaipur's walled old city, turned three-quarters toward the camera. She stands upright with both hands resting on the window sill, looking out with shining eyes and lips parted in delight. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. Outside the window, the walls, the houses across the street and an arched city gate are all washed in a dusty terracotta pink, with small domed rooftop pavilions. Warm late-afternoon sunlight.
+
+[J-017] 帽子のつばと、くっきりした影
+  ファイル名: gt_album_j017
+  優先: B
+  場面: 強い日差しに帽子のつばを下げ、地面の濃い影に目を細める。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：前かがみで腹の前
+  前の絵: gt_album_j017
+  注意: 前かがみをやめ、まっすぐ立って目だけを足もとの影に落とす姿にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, on the sunlit paving of an old observatory in Jaipur. She stands straight, pulling the brim of her cap down with one hand, and squints down at the pale paving beside her feet, where her own sharp dark shadow falls next to a long crisp shadow. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her rises a curved ochre-yellow stone instrument of Jantar Mantar with white marble scales and a small staircase, casting that long shadow. Harsh bright noon sunlight, high-contrast shadows, pale blue sky.
+
+[J-019] 目盛りが、すごく細かい
+  ファイル名: gt_album_j019
+  優先: B
+  場面: 大日時計の斜面の端に刻まれた細かな目盛りに顔を寄せる。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_j019
+  注意: 前かがみをやめ、目の高さの目盛りに立ったまま顔を寄せる姿にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, beside a giant sundial in Jaipur. She stands upright where one curved quadrant edged with white marble rises to her eye level, her face brought close to its finely engraved scale lines, eyes wide and impressed, lips rounded in a small gasp. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The Samrat Yantra of Jantar Mantar is a towering wall-shaped right triangle of ochre-yellow stone, with a long straight staircase running up its sloping edge toward the sky. Bright late-morning sunlight.
+
+[J-027] 格子の小窓から見下ろす、古い日傘
+  ファイル名: gt_album_j027
+  優先: B
+  場面: 上の階の格子の小窓に顔を寄せ、真下の通りの古い日傘を見下ろす。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：前かがみで腰の前
+  前の絵: gt_album_j027
+  注意: 前かがみをやめ、目の高さの小窓にまっすぐ立って顔を寄せる姿にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in a narrow upper passage of a pink palace in Jaipur, turned three-quarters toward the camera. She stands upright with her face close to a small latticed window at her eye level, gazing down through it with a quiet, tender look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The narrow passage of Hawa Mahal has pink sandstone walls, and far below in the street, tiny rickshaws, a cow, a few passers-by and an old faded parasol over a vegetable stall can be glimpsed. Bright midday sunlight casting small lattice-shaped patterns of light across her cheek.
+
+[J-039] 審判の報酬、ライムの漬物
+  ファイル名: gt_album_j039
+  優先: B
+  場面: 握らされたライムの漬物の小瓶を手に「わたしにも、重量制限が……」。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_j039
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in a palace courtyard in Jaipur. She holds up a small glass jar of yellow-green lime pickle in both hands at chin height, eyebrows tilted up helplessly, a sweat drop on her temple, lips pulled into a wobbly line. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The courtyard of the City Palace has cream and pink walls with carved columns, scalloped arches and white trim. Warm afternoon sunlight.
+
+[J-064] 乾きかけた両手で、湖を眺める
+  ファイル名: gt_album_j064
+  優先: B
+  場面: 乾きかけたメヘンディの両手を胸の前に上げたまま、遊歩道のはずれで湖を眺める。
+  服: いつもの服（両手にメヘンディ）
+  画角: 全身
+  直す所: バッグ：肘の高さ
+  前の絵: gt_album_j064
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, at the quiet end of a lakeside promenade in Jaipur, standing in the right third of the frame, seen from the side. Both of her hands, decorated with drying dark reddish-brown henna, are still lifted before her chest, and she gazes across the water with a gentle, contented look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Jal Mahal, a low honey-colored palace with small domed corner pavilions, sits in the middle of Man Sagar Lake with green hills beyond. Soft dusk light after sunset, a pastel sky reflected on the lake.
+
+[J-085] ★「一組だもん」
+  ファイル名: gt_album_j085
+  優先: B
+  場面: 「みんな、もう二人で一組だと思ってる」に、井戸のふちで照れながらこちらを見る。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：座って腰の横
+  前の絵: gt_album_j085
+  注意: 照れて赤くなる顔は出にくいので、顔をそむけて両手で帽子のつばを引き下げ、つばの下からのぞく瞬間に替えた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, sitting on the edge of a stepwell in Jaipur. She sits with her knees together, turns her face aside and pulls the brim of her cap down with both hands, peeking at the camera from under it, her shoulders lifted shyly. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The Panna Meena ka Kund stepwell is a deep square well of honey-yellow sandstone whose walls are covered in crisscrossing staircases descending in a geometric zigzag pattern to green water at the bottom. Warm late-afternoon sunlight.
+
+[J-088] ガウラさんの大根が、パンになった
+  ファイル名: gt_album_j088
+  優先: B
+  場面: 宿の中庭の朝食で、ムーリー・パラーターをダヒーにつけて「おいしい！」。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：座って腰の横
+  前の絵: gt_album_j088
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up sitting at a small breakfast table in a guesthouse courtyard in Jaipur. She holds a torn piece of golden, crisp flatbread stuffed with shredded white radish, just dipped in a small clay bowl of white yogurt, her eyes wide and shining, mouth open mid-exclamation, her other hand pressed to her cheek. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The courtyard of the old haveli has pink-washed walls, carved arches and potted plants, and a steel plate with more stuffed flatbread sits on the table. Fresh morning sunlight.
+
+[J-090] ランプの下、差し出された手のひら
+  ファイル名: gt_album_j090
+  優先: B
+  場面: 夜の宿の中庭のランプの下、オレンジ色のメヘンディの手のひらを差し出して「探して」。
+  服: いつもの服（手のひらにメヘンディ）
+  画角: 腰から上
+  直す所: バッグ：大写しで腹の前
+  前の絵: gt_album_j090
+  注意: 大写しをやめ、腰から上にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen from the waist up in a guesthouse courtyard in Jaipur at night. She holds her open right palm out toward the camera, covered in bright orange henna patterns of petals, vines and a peacock feather, and looks over it with a teasing grin, eyes narrowed, one eyebrow raised, daring the viewer to search. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. A warm brass lantern hangs above her from a carved sandstone arch, with pink-washed walls and potted plants in soft shadow. Night, soft warm lamplight falling evenly on her face.
+
+[J-126] 迷いのない手
+  ファイル名: gt_album_j126
+  優先: B
+  場面: 振り返って、行列の端に残っていたこちらへ手を伸ばす。「一緒に！」
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：斜めの画角で腹の前
+  前の絵: gt_album_j126
+  注意: 斜めの画角をやめ、目の高さの全身にした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman seen in full figure, head to toe at eye level, on a festive night street in Jaipur. She turns back toward the camera mid-dance and reaches one hand straight out to the viewer, laughing with her mouth wide open and eyes sparkling, her dress swinging. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. Behind her towers the floodlit pink sandstone facade of Hawa Mahal, a tall honeycomb of small latticed windows and tiny domed balconies, and a wedding procession dances in the background under strings of lights, with marigold petals falling through the air. Night, warm floodlight and string lights.
+
+[J-137] アーグラの分は、空いている
+  ファイル名: gt_album_j137
+  優先: B
+  場面: 翌朝の中庭で、六行が書かれた段ボールの切れ端を見つめる。
+  服: いつもの服
+  画角: 腰から上
+  直す所: バッグ：大写しで腹の前
+  前の絵: gt_album_j137
+  注意: 大写しをやめ、腰から上にした。段ボールは字が出ないよう裏をこちらに向けた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen from the waist up in a guesthouse courtyard in Jaipur in the morning. She holds a small torn piece of brown cardboard in both hands in front of her, its brown back toward the camera, and gazes down at it with a quiet, moved look, eyes soft and lips gently closed. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest. The courtyard of the old haveli has pink-washed walls, carved arches and potted plants, and a packed grey suitcase stands at the edge of the frame. Soft morning sunlight.
+
+[J-139] 一番軽くて、一番大事なもの
+  ファイル名: gt_album_j139
+  優先: B
+  場面: 段ボールの切れ端をガイドブックの一番前に挟み直し、鞄の口を閉める。
+  服: いつもの服
+  画角: 全身
+  直す所: バッグ：座って腹の上
+  前の絵: gt_album_j139
+  注意: 「鞄」は彼女のバッグと混ざらないよう、ベンチの横のスーツケースにした。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman seen in full figure, head to toe at eye level, sitting on a wooden bench in a guesthouse courtyard in Jaipur in the morning. She gently slips a thick guidebook with a faded teal cover, a scrap of brown cardboard tucked inside its front, into the open front pocket of a small grey suitcase standing beside the bench, with a calm, satisfied look. The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals. The courtyard of the old haveli has pink-washed walls, carved sandstone arches and potted plants. Bright morning sunlight.

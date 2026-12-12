@@ -1,0 +1,23 @@
+/*
+ * Debug's 旅行予算 (DebugBudget.tsx; Debug mode only): ≡メニュー's 「旅行予算を足す（Debug）」 and the Debug bar's
+ * 「フラグ・時刻・予算・段階・人」 (src/dev/DebugStateTools.tsx, whose other parts share these rules: its notes, sections,
+ * error line and the clock's exact form). Loaded with DebugBudget.tsx (never by the title page).
+ */
+:root {
+  --debug-budget-edit-error-ground: #f6dede;
+  --debug-budget-edit-error-ink: #6b1f1f;
+}
+.debug-note { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
+.debug-edit-dialog { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); }
+.debug-edit-error { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--debug-budget-edit-error-ground); color: var(--debug-budget-edit-error-ink); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.debug-edit-error:empty { margin: 0; padding: 0; }
+.debug-edit-section { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; }
+.debug-edit-section h3 { margin: 0; font-size: var(--ds-text-large); }
+.debug-edit-section > p { margin: 0; font-size: var(--ds-text-body); }
+.debug-clock-exact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ds-space-2); align-items: end; }
+.debug-clock-exact label { display: grid; gap: var(--ds-space-1); font-size: var(--ds-text-note); }
+.debug-clock-exact input { width: 100%; min-width: 0; min-height: var(--ds-press-small); padding: var(--ds-space-2); font-size: var(--ds-text-body); }
+.debug-clock-exact button { grid-column: 1 / -1; min-height: var(--ds-press-small); margin-top: 0; }
+/* 旅行予算 (2026-12-01): one field, so the field takes the row. */
+.debug-budget-exact { grid-template-columns: minmax(0, 1fr); }
+.debug-budget-add { min-height: var(--ds-press-small); margin-top: 0; }

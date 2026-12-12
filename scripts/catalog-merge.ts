@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { isObject } from "../src/content/json-object";
 import type { CatalogRule, FieldTable } from "./content-layout";
 
 /** One layer's copy of a catalog file (`layer`: its layer's ID, for a key each layer keeps apart; `core` when left out). */
@@ -10,20 +11,20 @@ export type CatalogSource = { file: string; core: boolean; layer?: string; data:
  * - keys: the file of every key of a merged record;
  * - values: the file whose value was used for a single value (same/core).
  * A key each layer keeps apart (layers) records its files under keys too, by layer ID.
+ * - equalKeys: the further files of a record key that more than one file gives with the same value (equalDuplicates),
+ *   in layer order: each of their layers has the key too (scripts/catalog-split.ts gives it to each).
  */
 export type CatalogProvenance = {
   files: string[];
   items: Record<string, string[]>;
   keys: Record<string, Record<string, string>>;
   values: Record<string, string>;
+  equalKeys?: Record<string, Record<string, string[]>>;
 };
 
 export type MergedCatalog = { value: unknown; provenance: CatalogProvenance };
 
 type ObjectSource = { file: string; core: boolean; layer?: string; data: Record<string, unknown> };
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const show = (value: unknown) => JSON.stringify(value);
 
@@ -90,7 +91,10 @@ function mergeFields(
         if (!isObject(value)) throw new Error(`Expected an object for "${name}" in ${source.file}`);
         for (const [entryKey, entry] of Object.entries(value)) {
           if (merged.has(entryKey)) {
-            if (rule.equalDuplicates && isDeepStrictEqual(merged.get(entryKey), entry)) continue;
+            if (rule.equalDuplicates && isDeepStrictEqual(merged.get(entryKey), entry)) {
+              ((provenance.equalKeys ??= {})[name] ??= {})[entryKey] = [...(provenance.equalKeys[name]?.[entryKey] ?? []), source.file];
+              continue;
+            }
             throw new Error(`Duplicate key "${name}.${entryKey}" in ${kind}: ${owners[entryKey]} and ${source.file}`);
           }
           merged.set(entryKey, entry);
@@ -105,6 +109,8 @@ function mergeFields(
       const owners: Record<string, string> = Object.create(null);
       for (const source of present) {
         const layer = source.core ? "core" : source.layer ?? source.file;
+        // A layer gives one value: two files of a journey (its data files) cannot both set it.
+        if (Object.hasOwn(owners, layer)) throw new Error(`"${name}" of ${kind} is set twice in one layer: ${owners[layer]} and ${source.file}`);
         byLayer[layer] = source.data[key];
         owners[layer] = source.file;
       }
@@ -123,7 +129,7 @@ function mergeFields(
 }
 
 /**
- * The file an error at `issuePath` (e.g. a zod issue path `["battles", 3, "id"]`)
+ * The file an error at `issuePath` (e.g. a zod issue path `["dates", 3, "id"]`)
  * comes from, or undefined when the merged value has no single source there.
  */
 export function sourceFileOf(provenance: CatalogProvenance, issuePath: readonly PropertyKey[]): string | undefined {
@@ -142,8 +148,8 @@ export function sourceFileOf(provenance: CatalogProvenance, issuePath: readonly 
 /**
  * `issuePath` (a path in the merged value) as a path inside the file it comes
  * from: the index of a concatenated array becomes the element's index in its
- * own file (`["battles", 9, "id"]` → `["battles", 0, "id"]` for the first
- * battle of a journey's file). Record keys and other paths stay as they are.
+ * own file (`["dates", 9, "id"]` → `["dates", 0, "id"]` for the first
+ * date of a journey's file). Record keys and other paths stay as they are.
  */
 export function localIssuePath(provenance: CatalogProvenance, issuePath: readonly PropertyKey[]): PropertyKey[] {
   const local = [...issuePath];

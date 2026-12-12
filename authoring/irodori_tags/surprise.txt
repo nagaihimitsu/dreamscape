@@ -1,0 +1,427 @@
+# 驚き・あっけにとられる（400語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 8語
+
+sharp startled gasp and short high-pitched exclamation	3
+
+## 7語
+
+startled gasp and strained high-pitched vocalization	3
+short startled vocalized gasp and breathy exhale	3
+sharp startled gasp and high-pitched yelp	3
+
+## 6語
+
+sharp startled gasp and breathy exhalation	3
+short startled breathy gasp and exhalation	3
+short startled gasp and breathy exhalation	3
+short startled gasp and breathy exhale	3
+soft breathy gasp of pleasant surprise	3
+high-pitched wavering shriek of shock	3
+
+## 5語
+
+breathy exclamation of pleasant surprise	3
+mildly surprised with rising intonation	3
+startled gasp and strained vocalization	3
+soft breathy vocalization of surprise	3
+startled gasp and choked vocalization	3
+breathy exclamation of mild surprise	3
+clipped exclamation of mild surprise	3
+startled gasp and tense vocalization	3
+mildly surprised with rising pitch	3
+breathy gasp of pleasant surprise	3
+short startled closed-mouth grunt	3
+sudden high-pitched startled gasp	3
+sudden high-pitched startled yelp	2
+drawn-out with pleasant surprise	3
+sharp high-pitched startled gasp	3
+short high-pitched startled gasp	3
+sudden high-pitched startled cry	3
+high-pitched squeak of surprise	3
+quick startled intake of breath	3
+long breathy sigh of amazement	3
+mildly surprised and drawn-out	3
+sharp breathy gasp of surprise	3
+short breathy gasp of surprise	3
+startled gasp and breathy sigh	3
+startled gasp and shaky exhale	3
+rising into a startled squeak	3
+soft breathy gasp of surprise	3
+drawn-out with mild surprise	3
+sharp breathy gasp of shock	3
+
+## 4語
+
+short surprised questioning vocalization	3
+pleasantly surprised character voice	3
+short breathy startled vocalization	3
+short startled breathy vocalization	3
+high-pitched surprised exclamation	3
+mildly surprised and contemplative	3
+startled closed-mouth vocalization	3
+cheerful and pleasantly surprised	3
+high-pitched startled exclamation	3
+mildly surprised questioning tone	3
+excited and pleasantly surprised	3
+mildly surprised and questioning	3
+mildly surprised character voice	3
+short soft startled vocalization	3
+short surprised vocalized intake	3
+surprised and slightly flustered	3
+breathy exclamation of surprise	3
+curious and playfully surprised	3
+mildly surprised and reflective	3
+playfully surprised and teasing	3
+curious and slightly surprised	3
+mildly surprised and concerned	3
+mildly surprised and flustered	3
+mildly surprised and impressed	3
+short surprised vocalized gasp	3
+shrieking in shocked disbelief	3
+startled gasp-like exclamation	3
+mildly surprised and intrigued	2
+high-pitched squeaky surprise	3
+high-pitched surprised squeak	3
+mildly surprised and hesitant	3
+mildly surprised and relieved	3
+short startled vocalized gasp	3
+shrieked in shocked disbelief	3
+gently surprised and curious	3
+high-pitched startled scream	3
+mildly surprised and breathy	3
+mildly surprised and teasing	3
+short breathy startled grunt	3
+startled high-pitched shriek	3
+startled high-pitched squeak	3
+startled high-pitched squeal	3
+curious and mildly surprised	2
+high-pitched startled shriek	2
+high-pitched startled squeak	2
+high-pitched startled squeal	2
+mildly surprised and curious	2
+high-pitched shocked shriek	3
+high-pitched shocked squeak	3
+high-pitched shocked squeal	3
+mildly surprised and amused	3
+short startled breathy gasp	3
+short surprised vocal catch	3
+shrieking in panicked shock	3
+startled closed-mouth grunt	3
+startled gasp-like delivery	3
+short breathy startled gasp	2
+high-pitched startled gasp	3
+screaming in shocked panic	3
+short startled nasal grunt	3
+short startled vocal catch	3
+shrieked in panicked shock	3
+shrieking in shocked panic	3
+startled high-pitched gasp	3
+startled high-pitched yelp	3
+high-pitched startled yelp	2
+breathy gasp of amazement	3
+high-pitched startled cry	3
+shrieked in shocked panic	3
+breathy gasp of surprise	2
+sharp gasp of surprise	3
+soft gasp of surprise	3
+sharp gasp of shock	3
+
+## 3語
+
+pleasantly surprised exclamation	3
+breathy surprised exclamation	3
+startled breathy vocalization	3
+mildly surprised exclamation	3
+mildly surprised realization	2
+short surprised vocalization	2
+incredulous and exasperated	3
+incredulous character voice	3
+shocked and confrontational	3
+short surprised exclamation	3
+soft surprised vocalization	3
+exasperated and incredulous	2
+short startled vocalization	2
+astonished and incredulous	3
+astonished character voice	3
+soft startled vocalization	3
+surprised and disbelieving	3
+surprised questioning tone	3
+flustered and incredulous	3
+incredulous and indignant	3
+surprised and inquisitive	3
+surprised character voice	3
+surprised and incredulous	2
+surprised and questioning	2
+astonished and flustered	3
+shocked and disbelieving	3
+startled character voice	3
+surprised and bewildered	3
+trembling with amazement	3
+trembling with disbelief	2
+alarmed character voice	3
+amazed and enthusiastic	3
+baffled and incredulous	3
+flustered and surprised	3
+incredulous rising tone	3
+shocked and exasperated	3
+shocked character voice	3
+stammering in disbelief	3
+startled vocalized gasp	3
+surprised and concerned	3
+surprised and delighted	3
+surprised and impressed	3
+surprised and tentative	3
+shocked and incredulous	2
+surprised and flustered	2
+astonished and excited	3
+breathy surprised gasp	3
+excited and astonished	3
+high-pitched disbelief	3
+shocked and bewildered	3
+shocked and breathless	3
+shocked and distressed	3
+startled and flustered	3
+startled breathy gasps	3
+surprised and animated	3
+surprised and confused	3
+surprised and relieved	3
+surprised breathy gasp	3
+trembling in disbelief	3
+surprised and hesitant	2
+breathless and amazed	3
+breathy startled gasp	3
+curious and surprised	3
+dismayed sighing tone	3
+excited and surprised	3
+flustered and shocked	3
+mildly surprised tone	3
+quick startled inhale	3
+shocked and disgusted	3
+shocked and sorrowful	3
+shocked and trembling	3
+short surprised grunt	3
+shouting in disbelief	3
+startled and confused	3
+startled sighing tone	3
+startled vocal bursts	3
+surprised and excited	3
+surprised and hopeful	3
+surprised and puzzled	3
+shocked and flustered	2
+shocked and indignant	2
+startled breathy gasp	2
+surprised and breathy	2
+surprised and curious	2
+amazed and delighted	3
+amazed and flustered	3
+flustered and amazed	3
+in stunned disbelief	3
+in subdued disbelief	3
+sharp startled grunt	3
+sharp surprised gasp	3
+shocked and panicked	3
+shocked and strained	3
+startled vocal catch	3
+sudden mild surprise	3
+sudden startled gasp	3
+sudden startled yelp	3
+surprised and amused	3
+surprised and urgent	3
+trembling with shock	3
+quick surprised gasp	2
+short startled grunt	2
+short surprised gasp	2
+cheerful and amazed	3
+drawn-out disbelief	3
+quiet startled gasp	3
+sharp startled yelp	3
+shocked and alarmed	3
+shocked and anxious	3
+shocked and excited	3
+shocked and frantic	3
+soft stunned exhale	3
+soft surprised gasp	3
+sudden startled cry	3
+surprised and eager	3
+amazed sighing tone	2
+sharp startled gasp	2
+shocked and breathy	2
+short startled gasp	2
+quick startled gasp	1
+alarmed and urgent	3
+amazed and excited	3
+amazed and teasing	3
+curious and amazed	3
+in quiet amazement	3
+screaming in shock	3
+sharp shocked gasp	3
+tiny startled gasp	3
+urgent and alarmed	3
+with mild surprise	3
+excited and amazed	2
+in quiet disbelief	2
+shocked and urgent	2
+soft startled gasp	2
+shocked and tense	3
+shouting in shock	3
+shocked and hurt	3
+
+## 2語
+
+incredulous exclamation	3
+startled vocalizations	3
+exasperated disbelief	3
+overwhelmed disbelief	3
+questioning disbelief	3
+startled vocalization	3
+surprised exclamation	3
+teasingly incredulous	3
+playfully incredulous	2
+surprised realization	2
+astonished disbelief	3
+breathless amazement	3
+breathless disbelief	3
+dismayed realization	3
+incredulous shouting	3
+quietly disbelieving	3
+startled realization	3
+slightly incredulous	2
+startled exclamation	2
+pleasantly surprised	1
+breathlessly amazed	3
+exhausted disbelief	3
+flustered amazement	3
+flustered disbelief	3
+lightly incredulous	3
+shocked exclamation	3
+stunned realization	3
+tentative disbelief	3
+trembling disbelief	3
+quietly incredulous	2
+shocked realization	2
+playfully surprised	1
+amazed exclamation	3
+delighted surprise	3
+gently incredulous	3
+gravelly disbelief	3
+hesitant disbelief	3
+playfully dismayed	3
+playfully startled	3
+strained disbelief	3
+suddenly surprised	3
+wavering disbelief	3
+brightly surprised	2
+mildly incredulous	2
+quietly astonished	2
+slightly surprised	2
+abruptly startled	3
+bemused disbelief	3
+breathy amazement	3
+briefly surprised	3
+dryly incredulous	3
+excited disbelief	3
+feigning surprise	3
+fragile disbelief	3
+hopeful disbelief	3
+incredulous growl	3
+incredulous shout	3
+lightly surprised	3
+mildly astonished	3
+mocking disbelief	3
+playfully shocked	3
+serious disbelief	3
+slightly startled	3
+subdued disbelief	3
+suddenly startled	3
+sweetly surprised	3
+tearful disbelief	3
+teasing disbelief	3
+wryly incredulous	3
+breathy disbelief	2
+quietly surprised	2
+shocked disbelief	2
+stunned disbelief	2
+alarmed shouting	3
+bitter disbelief	3
+breathy surprise	3
+feigned surprise	3
+incredulous tone	3
+mock-incredulous	3
+playfully amazed	3
+quietly dismayed	3
+quietly startled	3
+rising disbelief	3
+shocked shouting	3
+somber disbelief	3
+startled gasping	3
+urgent disbelief	3
+amused disbelief	2
+gently surprised	2
+hushed disbelief	2
+softly surprised	2
+warmly surprised	2
+mildly surprised	1
+amused surprise	3
+coyly surprised	3
+dazed disbelief	3
+mildly dismayed	3
+mildly startled	3
+quiet amazement	3
+quietly shocked	3
+shyly surprised	3
+slightly amazed	3
+startled scream	3
+startled shriek	3
+startled squeak	3
+startled squeal	3
+weary disbelief	3
+wryly surprised	3
+quiet disbelief	2
+quietly stunned	2
+tense disbelief	2
+dismayed groan	3
+hurt disbelief	3
+mock-surprised	3
+startled cries	3
+startled gasps	3
+startled grunt	3
+startled shout	3
+surprised tone	3
+quietly amazed	2
+surprised gasp	2
+gently amazed	3
+mild surprise	3
+mildly amazed	3
+mock surprise	3
+shocked shout	3
+softly amazed	3
+startled sigh	3
+startled tone	3
+warmly amazed	3
+alarmed shout	2
+startled yelp	2
+startled gasp	1
+in disbelief	3
+mock-shocked	3
+shocked gasp	3
+startled cry	2
+amazed sigh	3
+amazed tone	3
+taken aback	2
+
+## 1語
+
+disbelieving	1
+incredulous	1
+astonished	1
+surprised	1
+appalled	3
+dismayed	2
+startled	1
+alarmed	1
+shocked	1
+stunned	1
+amazed	1

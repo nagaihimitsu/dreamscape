@@ -91,9 +91,9 @@ const useCompact = () => useMedia(LINE_CARDS_COMPACT_QUERY);
  * right (LineTabs). A term's photo small beside its name (with its reading or other name) and its line (two lines at
  * most; its whole entry opens on a press); a word's script, its reading and its meaning. A mark tells which (a lens for
  * 旅の図鑑, a book for 旅のことば; their names for readers). A button: a press opens the entry larger (`onOpen`), the line
- * waiting under it; a press elsewhere reads on. Put in the window (its last child, `.vn-window` or the battle's
- * `.battle-window`), it hangs under it. A flick on the card (TOUCH.flickPx; 2026-11-29 user decisions: sideways, then
- * up and down too, up being the way to bring up what waits at the lower right) turns to the next of the line's items
+ * waiting under it; a press elsewhere reads on. Put in the window (its last child, `.vn-window`), it hangs under it. A
+ * flick on the card (TOUCH.flickPx; 2026-11-29 user decisions: sideways, then up and down too, up being the way to bring
+ * up what waits at the lower right) turns to the next of the line's items
  * (turnItems: its cards, then the names met before that wait at the lower right; up or to the left the next, down or to
  * the right the one before), which comes in from the side the finger went to, and the turn by the reading time stops for that line (GameApp); the flick opens nothing. Small dots in its
  * upper right corner, one an item, say which shows. A status region, always there, so readers hear each card as it comes; on a screen too low for a card

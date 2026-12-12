@@ -9,7 +9,7 @@ import { transportKinds } from "./transport-schemas";
  * A tour of a city (tour design stage 2a; `tours/<tourId>.json` of a journey folder): a fixed
  * itinerary the party joins the morning after booking it. Its steps run in order from the hotel at
  * 09:00: a leg moves the party and passes time (no fare, no ride counted), an event step opens a
- * map event's visit without fare or admission (the tour's price includes them). Offers sell the
+ * map event's scene without fare or admission (the tour's price includes them). Offers sell the
  * same tour through different channels (a website, a desk, an introduction), each at its own price.
  * The tour ID and the step and offer IDs are saved (a booked or running tour, the tours finished),
  * so they never change once the journey is public. Light module (zod only).

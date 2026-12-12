@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import {
   albumImages,
   balance,
-  dates,
   getCityContent,
 } from "../content";
 import { defaultJourneyId, getJourney, getJourneyForCity, journeys } from "../content/journeys";
@@ -15,15 +14,9 @@ import { buyOutfit, wearOutfit, wornCostume } from "../domain/outfits";
 import { WornCostumeContext } from "../components/worn-costume";
 import { JapaneseTapContext } from "../components/japanese-tap";
 import { getPlayerDeparture, isJourneyComplete } from "../domain/city-travel";
-import { closeRomanceEnding, enterShop, openOccasion } from "../domain/occasion";
-import { resultExitLabel, screenFor } from "../domain/screen";
-import {
-  advanceDate,
-  chooseDate,
-  finishDate,
-  setNames,
-  setEnglishLevel,
-} from "../domain/game";
+import { closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion } from "../domain/occasion";
+import { screenFor } from "../domain/screen";
+import { setNames, type GameState } from "../domain/game";
 import { useGameSession } from "./useGameSession";
 import { titleSaveActions } from "./save-recovery";
 import { LazyDialog } from "../components/LazyDialog";
@@ -44,8 +37,7 @@ import { sceneAmbience } from "../audio/scene-ambience";
 import { useReadLines } from "../components/useReadLines";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import { MiniGameProvider } from "../minigames/host/MiniGameProvider";
-import { useLearning } from "../features/learning/useLearning";
-import { ENGLISH_NOTE_SHOWN, NOTE_PAGE_NAMES, NoteDialog, noteName } from "./NoteDialog";
+import { NOTE_PAGE_NAMES, NoteDialog, noteName } from "./NoteDialog";
 import { useLocalWords } from "../features/learning/useLocalWords";
 import { lineFrameOnScreen } from "../features/learning/local-words";
 import type { SeenCards } from "../features/journey/photo-cards";
@@ -60,39 +52,18 @@ import { JourneyMemoriesScreen } from "../features/journey/JourneyMemories";
 import { loadJourneyMemory, type MemoryLoad } from "../persistence";
 import { titleArtTint } from "../features/journey/time-of-day";
 import { LineCardsContext } from "../components/LineCards";
-import { DEFAULT_DIFFICULTY, difficultyOf, isJapaneseOnly, type Difficulty } from "../domain/difficulty";
+import { DEFAULT_DIFFICULTY, difficultyOf, type Difficulty } from "../domain/difficulty";
 import { useNameReading } from "../features/journey/useNameReading";
 import { nameOrDefault } from "../domain/player-names";
 import { useTravelEffects } from "./useTravelEffects";
 import { useJourneyMoments } from "./useJourneyMoments";
+import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { advanceEncounter, chooseEncounter, answerEncounterQuiz, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
-import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
-import { dateChoiceDisplay, type GameState } from "../domain/game";
-import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
-import { shownSceneChoices } from "./scene-choices";
-import { advanceCityEpilogue, completeArrivalLogo } from "../domain/epilogue";
-import {
-  getBattleResultExits,
-  getNextEpisode,
-  getNextStoryBattle,
-} from "../domain/chapter";
+import { advanceScene, chooseScene, finishScene, proceedFromObservation, continueAfterScene } from "../domain/scene";
 import "../features/journey/journey.css";
-import {
-  advanceTourismGuide,
-  discoverClue,
-  replayTourismGuide,
-} from "../domain/tourism";
-import {
-  advanceBattle,
-  answerBattle,
-  pressBattleClaim,
-  submitBattleEvidence,
-  battleChoiceDisplay,
-  chooseBattle,
-} from "../domain/battle";
+import { discoverClue, openObservationLandmark } from "../domain/tourism";
 
 import { browserStorage, type AppProps, type SaveSlots } from "./app-storage";
 import { SaveSlotList } from "../features/journey/SaveSlots";
@@ -124,7 +95,8 @@ import { RecordsDialogs, useRecords } from "./RecordsDialogs";
 import { usePhotoNotice } from "./usePhotoNotice";
 import { useMiniGameEnvironment } from "./useMiniGameEnvironment";
 import { clueBookOffered, sceneOnScreen } from "./scene-on-screen";
-import { encounterScreenView } from "./encounter-view";
+import { sceneScreenView } from "./scene-view";
+import { answerSceneQuiz, pressSceneClaim, submitSceneEvidence } from "../domain/scene-quiz";
 import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
 import { sceneClueBook } from "./scene-clue-book";
@@ -138,6 +110,8 @@ const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 const DebugVoiceRate = lazy(() => import("./DebugVoiceRate"));
 /** Debug's 撮影の形 (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const DebugShotSetting = lazy(() => import("./DebugShotSetting"));
+/** Debug's 旅行予算を足す (Debug mode on in normal play only): its own chunk, loaded when ≡メニュー opens it (scripts/dist-guard.ts). */
+const DebugBudgetDialog = lazy(() => import("./DebugBudget"));
 // Dialogs opened from a button, each its own file, loaded when first opened (the title page and the scenes do not need
 // them; LazyDialog shows nothing while one loads and says so if it cannot be loaded). 旅の記録's are in RecordsDialogs.tsx,
 // 「古い保存データの整理」 in SaveLoadDialogs.tsx.
@@ -180,8 +154,8 @@ export function GameApp({
   // The lines this device has read in this journey (read-skip.ts): 高速送り stops at one not read before. In this storage,
   // so a Debug session keeps its own record in its isolated memory and never reads or writes the normal one.
   const readLines = useReadLines(storage, displaySettings.value.skipUnread);
-  // The sounds, the voices, the vibration and reading aloud as ≡メニュー sets them (useSettingsEffects.ts).
-  const { readAloudAvailable, readAloud, autoReadAloud, vibrationAvailable } = useSettingsEffects(displaySettings.value);
+  // The sounds, the voices and the vibration as ≡メニュー sets them (useSettingsEffects.ts).
+  const { vibrationAvailable } = useSettingsEffects(displaySettings.value);
   // This device's Debug-mode switch (journeyStorage passes its key through unscoped).
   const debugMode = useDebugMode(storage);
   // Debug's 台詞の声の速さ (debug-mode.ts): this device's Debug preference, so read from the device's storage in a
@@ -196,7 +170,7 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
-  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, EncounterScreen, EpilogueScreen } = screenViews();
+  const { SceneObservationScreen, FreeTimeHub, SceneScreen } = screenViews();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
 
   // The travel art of a then: move (set once useTravelEffects is ready below).
@@ -230,8 +204,6 @@ export function GameApp({
     if (change) setShownChange({ scene: changeScreenKey(next), change });
   });
   const { game, loaded, invalid, notice, setNotice, commit, getCurrent } = session;
-  // 「日本語のみ」 (the difficulty's English, 2026-11-19): a quiz shows its Japanese translation only, so nothing of it is read aloud.
-  const englishOff = !!game && isJapaneseOnly(game);
   // The background loading (src/media/preload-ahead.ts): after each saved change, the pictures and voices of the lines
   // ahead; on the title, the new journey's arrival; nothing while the opening movie streams.
   usePreloadAhead(game, journeyId, !!opening || !journeyReady);
@@ -266,6 +238,7 @@ export function GameApp({
     freeTimeReturn.current = nextFreeTimeReturn(freeTimeReturn.current, game, journeyId, debugOn);
   }, [game, journeyId, debugOn]);
   const [confirmReturn, setConfirmReturn] = useState(false);
+  const [debugBudget, setDebugBudget] = useState(false);
   // The second tap of a double tap that starts or ends a story scene must not press the next
   // screen or read the new scene on (story-scene-change.ts).
   const storyScene = storySceneOnScreen(game);
@@ -275,7 +248,6 @@ export function GameApp({
     shownStoryScene.current = storyScene;
   }, [storyScene]);
   const titleActions = titleSaveActions(loaded);
-  const learning = useLearning(game, storage, !isDebug);
   // The episode's title card (waiting or on screen) or a ride's or night's art covers the screen (set below, before paint, from
   // useJourneyMoments and useTravelEffects): what the scene under it brings of its own (旅の図鑑's card, a large photo, the
   // notices under the header) waits until it has gone (2026-11-25 user request: nothing shows before the title has shown).
@@ -286,7 +258,7 @@ export function GameApp({
   const lineFrame = lineFrameOnScreen(game);
   const learnedWords = useLocalWords(storage, lineFrame);
   // What the player has looked at during this play, and the dots of what is new (useSeenMarks.ts).
-  const seen = useSeenMarks({ game, learning, learnedWords: learnedWords.learned });
+  const seen = useSeenMarks({ game, learnedWords: learnedWords.learned });
   // The cards and tabs of the line on screen (useLineCards.ts).
   const lineCards = useLineCards({ game, lineFrame, covered: momentCovers, learnedWords, see: seen.see, showToast: session.showToast });
   const { travelToEvent, returnToHotel, restAtDayEnd, playMove, playing: travelEffectPlaying, nightLeaving, nightLeavingClock, riding, nightVisual, effects: travelEffects } = useTravelEffects({
@@ -298,7 +270,7 @@ export function GameApp({
   // 「ノート」 (useNote.ts): its page, none while it is closed.
   // 手がかり帳 is its page while the scene on screen offers it (2026-11-29).
   const cluesOffered = clueBookOffered(game);
-  const note = useNote({ game, journeyId, learning, learnedWords: learnedWords.learned, seen, clues: cluesOffered });
+  const note = useNote({ game, journeyId, learnedWords: learnedWords.learned, seen, clues: cluesOffered });
   const [confirmDeparture, setConfirmDeparture] = useState(false);
   const [settings, setSettings] = useState(false);
   // 「セーブ・ロード」 and the ways out of the game it holds (useSaveLoad.ts).
@@ -331,12 +303,13 @@ export function GameApp({
   const [screenCreditsOpen, setScreenCreditsOpen] = useState(false);
   const [sceneEpoch, setSceneEpoch] = useState(0);
   const speed = displaySettings.value.dialogueSpeed;
-  const setSpeed = (next: number) => displaySettings.update({ dialogueSpeed: next });
   // The title starts with empty fields (the default names are their placeholders); 設定 fills in the current names.
   const [player, setPlayer] = useState(initialTitle?.player ?? game?.playerName ?? "");
   const [heroine, setHeroine] = useState(initialTitle?.heroine ?? game?.heroineName ?? "");
   // The title's difficulty for a new journey (2026-11-19).
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTitle?.difficulty ?? DEFAULT_DIFFICULTY);
+  // The title's 「操作の案内を見る」 (2026-11-30): unchecked at first, for whoever wants it.
+  const [guideWanted, setGuideWanted] = useState(initialTitle?.guide ?? false);
   // The reading of the player's name, captured as it is typed in the title's and the settings' forms (nothing shows it).
   const titleReading = useNameReading(initialTitle?.reading);
   const settingsReading = useNameReading(game?.playerNameReading);
@@ -350,6 +323,7 @@ export function GameApp({
     const playerName = nameOrDefault(player, balance.defaultPlayerName);
     const heroineName = nameOrDefault(heroine, balance.defaultHeroineName);
     const reading = titleReading.read(playerName);
+    playGuide.arm(guideWanted);
     // A journey with an opening movie plays it first (not in Debug); the game starts when it ends, so its first scene
     // (the arrival's title, its sounds) is not run under the movie.
     const movie = isDebug ? undefined : getJourney(journeyId)?.openingMovie;
@@ -410,6 +384,7 @@ export function GameApp({
     if (!game) return;
     playSe("ui_confirm");
     setConfirmAgain(null);
+    playGuide.arm(false);
     const movie = isDebug ? undefined : getJourney(journeyId)?.openingMovie;
     introTiming.current = debugOn ? startIntroTiming(performance.now(), !!movie) : null;
     const again = { memory };
@@ -429,12 +404,13 @@ export function GameApp({
     forgetNight();
     // The moments waiting belonged to the play before; the loaded game shows its recap. So did Debug's measure.
     moments.restart(true);
+    playGuide.arm(false);
     introTiming.current = null;
-    // A load can bring back the same date run (the same scene key): its earlier change is not shown again, nor its photo card.
+    // A load can bring back the same scene run (the same scene key): its earlier change is not shown again, nor its photo card.
     setShownChange(null);
     photos.clear();
     // A load replaces the screen under the finger like a scene start, also when the same scene
-    // comes back (a date, battle or encounter is a new instance: sceneEpoch): the second tap of a
+    // comes back (a scene is a new instance: sceneEpoch): the second tap of a
     // double tap on 「ロード」 or 「ロードする」 must not read the restored line on.
     holdTaps();
     setSceneEpoch((epoch) => epoch + 1);
@@ -478,16 +454,11 @@ export function GameApp({
     debugAccess.current = { game: getCurrent, replace: replaceForDebug };
     return () => { debugAccess.current = null; };
   });
-  const active = game?.activeDate;
-  // The 「交際開始」 screen is a step of the date's occasion (stage 3b, 3.9 (c)): saved, so a reload shows it again.
+  // The 「交際開始」 screen, after a `# confession` scene she accepts (docs/17 stage 4a): saved, so a reload shows it again.
   const showRomanceEnding = !!game && screenFor(game) === "romance_ending";
-  const conversationActive = !!(
-    active ||
-    game?.activeEncounter ||
-    game?.activeEpilogue ||
-    game?.activeTourism?.phase === "guide" ||
-    (!game?.activeTourism && game?.activeBattle?.phase === "dialogue")
-  );
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a) shows on a screen of its own: the observation, no dialogue window.
+  const sceneObservationId = game?.activeScene ? openObservationLandmark(game) : undefined;
+  const conversationActive = !!(game?.activeScene && !sceneObservationId);
   // 「写真の札」 and the print of a photo shown large (usePhotoNotice.ts).
   const photos = usePhotoNotice({ game, lineFrame, covered: momentCovers, conversation: conversationActive, replaced: replacedGame });
   // A line's item card (# item_show:, ItemShowLayer) and its way into the header's bag as the line goes: 「…を手に入れました」
@@ -498,22 +469,11 @@ export function GameApp({
   // item on the next line keeps its card); the notices wait for it too.
   const lineItemOutId = lineFrameOnScreen(game)?.itemOut?.itemId;
   const itemOutLeave = useItemShowLeave(lineItemOutId, game?.inventory, replacedGame);
-  const mobilePlayActive = !!(
-    conversationActive || (!game?.activeTourism && game?.activeBattle)
-  );
-  const mobileObservationActive = game?.activeTourism?.phase === "exploring";
-  const idle =
-    game &&
-    !game.activeDate &&
-    !game.activeEncounter &&
-    !game.activeBattle &&
-    !game.activeTourism &&
-    !game.activeEpilogue;
+  const mobilePlayActive = conversationActive;
+  const mobileObservationActive = !!sceneObservationId;
+  const idle = game && !game.activeScene;
   // Free time on show (its photos are in ≡メニュー's 「画面の出典」: creditPhotos below).
   const freeTimeShown = !!idle && !showRomanceEnding && !nightScreen;
-  const nextEpisode = game ? getNextEpisode(game) : null;
-  const nextStoryBattle = game ? getNextStoryBattle(game) : null;
-  const frame = active?.frame;
   // What the mini-games are given, in the story and in ミニゲーム集 (useMiniGameEnvironment.tsx).
   const miniGames = useMiniGameEnvironment({ game, auto: displaySettings.value.miniGameAuto, reduceMotion: displaySettings.value.reduceMotion,
     debug: debugMarks, commit, nextRomanceRoll });
@@ -527,6 +487,9 @@ export function GameApp({
   momentsRef.current = moments.committed;
   // Before paint, so a card or notice of the scene under the title card or the art never shows for a frame (momentCovers).
   const covers = moments.titleHolding || travelEffectPlaying;
+  // 操作の案内 over the first free time of a journey started with it, once nothing covers that screen (usePlayGuide).
+  const playGuide = usePlayGuide({ game, noteLabel: note.pages.length ? noteName(note.pages) : null,
+    covered: covers || !!moments.packingScene || !!moments.recapCard || !!opening, reduceMotion: displaySettings.value.reduceMotion });
   useLayoutEffect(() => setMomentCovers(covers), [covers]);
   // ≡メニュー's 「画面の出典」: the photos free time shows (the cards' and a backdrop photo's) and, in free time or on the night
   // screen, the recap card's place photo while it shows (2026-11-15: the card shows no credit of its own).
@@ -555,13 +518,11 @@ export function GameApp({
     focusSceneHeading(main.current);
   }, [screen]);
   useEffect(() => {
-    if (active?.dateId || showRomanceEnding)
-      document.getElementById("main")?.scrollIntoView({ block: "start" });
-  }, [active?.dateId, showRomanceEnding]);
-  const currentDate = dates.find((date) => date.id === active?.dateId);
+    if (showRomanceEnding) document.getElementById("main")?.scrollIntoView({ block: "start" });
+  }, [showRomanceEnding]);
   // What the story scene on screen is, its photo and background (scene-on-screen.ts).
   const scene = sceneOnScreen(game, !!moments.packingScene);
-  const { encounter, reasoningRule, currentLandmarkId } = scene;
+  const { encounter } = scene;
   const currentCity = game ? getCityContent(game.currentCityId) : undefined;
   // Before the trip starts, the heading names the selected journey's first city.
   const editionCityName = currentCity?.city.nameJa ?? getJourney(journeyId)?.cities[0].nameJa;
@@ -569,7 +530,6 @@ export function GameApp({
     ? currentCity!.travel.places.find((place) => place.id === game.travel.currentPlaceId)
     : undefined;
   const departure = game ? getPlayerDeparture(game) : undefined;
-  const resultExits = game ? getBattleResultExits(game) : { epilogue: false, leave: false };
   /** 「服」's or the shop's change of clothes (outfits.ts wearOutfit): in free time only, with a short sound once she has changed. */
   function wear(outfitId: string | null): boolean {
     const changed = commit((state) => wearOutfit(state, outfitId, state.revision));
@@ -596,7 +556,6 @@ export function GameApp({
         clock={nightLeavingClock}
         place={currentTravelPlace}
         sceneBackgroundId={scene.sceneBackgroundId}
-        scenePlaceJa={scene.scenePlaceJa}
         view={hudView(game)}
         onRecords={() => records.openRecords()}
         onNote={note.pages.length ? note.open : undefined}
@@ -631,9 +590,9 @@ export function GameApp({
         }}
         onWearOutfit={wear}
         onReturnToFreeTime={debugMarks && canReturnToFreeTime(freeTimeReturn.current, game, journeyId, debugOn) ? () => setConfirmReturn(true) : undefined}
+        onDebugBudget={debugMarks && !isDebug ? () => setDebugBudget(true) : undefined}
       />}
-      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} reasoning={!!reasoningRule} landmarkId={currentLandmarkId}
-        idle={!!idle} nextStoryBattle={nextStoryBattle} />}
+      {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} />}
       {/* A tap on main's own margin beside a narrow story scene reads on (scene-tap.ts). The screens' 手がかり帳 buttons
           read their marks from NotebookCueContext. */}
       <NotebookCueContext.Provider value={notebookCue}>
@@ -642,11 +601,6 @@ export function GameApp({
         {debugMarks && <RelationshipChangeNote change={game && shownChange && shownChange.scene === changeScreenKey(game) ? shownChange.change : null}
           conditions={storyScene && game ? sceneConditionTruths(game) : []} />}
         {debugPanel && game && debugMarks && <DebugPanelSheet>{debugPanel(game)}</DebugPanelSheet>}
-        {learning.error && (
-          <div className="notice" role="status">
-            {learning.error}
-          </div>
-        )}
         {notice && (
           <div className="notice" role="status">
             {notice}
@@ -656,6 +610,7 @@ export function GameApp({
           </div>
         )}
         {moments.recapCard}
+        {playGuide.guide}
         {/* Only where a line can take a photo: a story scene of a build with album images. Its status region stays mounted
             through the scene, so a new notice is announced. */}
         {conversationActive && albumImages.length > 0 && (
@@ -680,140 +635,37 @@ export function GameApp({
             // (before, a valid save read as unreadable, and the list reads them once).
             saveSlots={saves && journeyReady && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
             start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
-              difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
+              difficulty, onDifficulty: setDifficulty, journeyId, guide: guideWanted, onGuide: setGuideWanted, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
-        ) : moments.packingScene ? moments.packingScene : encounter ? (
-          <EncounterScreen
+        ) : moments.packingScene ? moments.packingScene : encounter && sceneObservationId ? (
+          <SceneObservationScreen
+            key={`${encounter.active.runId}-observe-${sceneEpoch}`}
+            game={game}
+            landmarkId={sceneObservationId}
+            onDiscover={(id) => game.discoveredClueIds.includes(id) || commit((state) => discoverClue(state, id, game.revision))}
+            onNotebook={note.openClues}
+            onProceed={() => commit((state) => proceedFromObservation(state, game.revision, nextRomanceRoll))}
+          />
+        ) : encounter ? (
+          <SceneScreen
             autoAdvanceEnabled={displaySettings.value.autoAdvance}
             readSkip={readLines}
             key={`${encounter.active.runId}-${sceneEpoch}`}
-            learning={learning}
-            englishOff={englishOff}
             speed={speed}
             reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
-            view={encounterScreenView(game, encounter)}
-            onChoose={(index) => commit((state) => chooseEncounter(state, index, game.revision, nextRomanceRoll))}
-            onAnswer={(index) => commit((state) => answerEncounterQuiz(state, encounter.definition.quiz!.question.options[index].id, game.revision))}
+            view={sceneScreenView(game, encounter)}
+            onChoose={(index) => commit((state) => chooseScene(state, index, game.revision))}
             onAdvance={() => {
-              commit((state) => continueTourismEncounters(state, advanceEncounter(state, game.revision), nextRomanceRoll));
+              commit((state) => continueAfterScene(state, advanceScene(state, game.revision), nextRomanceRoll));
             }}
             onFinish={() => {
-              commit((state) => continueTourismEncounters(state, finishEncounter(state, game.revision), nextRomanceRoll));
+              commit((state) => continueAfterScene(state, finishScene(state, game.revision), nextRomanceRoll));
             }}
-          />
-        ) : game.activeEpilogue ? (
-          <EpilogueScreen
-            key={`${game.currentCityId}:${game.activeEpilogue.kind ?? "ending"}:${game.activeEpilogue.episodeId}`}
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            game={game}
-            speed={speed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
             onLogoComplete={() => commit((state) => completeArrivalLogo(state, game.revision))}
-            onAdvance={() =>
-              commit((state) => advanceCityEpilogue(state, game.revision))
-            }
-            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index), learning.data.alwaysTranslate)}
-            onChoose={(index) => commit((state) => chooseCityEpilogue(state, index, game.revision, nextRomanceRoll))}
-          />
-        ) : game.activeTourism ? (
-          <TourismScreen
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={game.activeTourism.landmarkId}
-            game={game}
-            speed={speed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onSpeed={setSpeed}
-            onAdvance={() =>
-              commit((state) => advanceTourismGuide(state, game.revision))
-            }
-            onReplayGuide={() =>
-              commit((state) => replayTourismGuide(state, game.revision))
-            }
-            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index), learning.data.alwaysTranslate)}
-            onChooseGuide={(index) => commit((state) => chooseTourismGuide(state, index, game.revision, nextRomanceRoll))}
-            onDiscover={(id) =>
-              game.discoveredClueIds.includes(id) ||
-              commit((state) => discoverClue(state, id, game.revision))
-            }
-            onNotebook={note.openClues}
-            onBattle={() =>
-              commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))
-            }
-          />
-        ) : game.activeBattle ? (
-          <BattleScreen
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={`${game.activeBattle.runId}-${sceneEpoch}`}
-            reduceMotion={displaySettings.value.reduceMotion}
-            readAloud={readAloud && !englishOff}
-            autoReadAloud={autoReadAloud && !englishOff}
-            englishOff={englishOff}
-            introHeld={moments.titleHolding}
-            learning={learning}
-            onEnglish={ENGLISH_NOTE_SHOWN ? note.openEnglish : undefined}
-            game={game}
-            speed={speed}
-            onSpeed={setSpeed}
-            onNotebook={
-              cluesOffered ? note.openClues : undefined
-            }
-            onAdvance={() =>
-              commit((state) => advanceBattle(state, game.revision))
-            }
-            choices={shownSceneChoices(game.activeBattle.phase === "dialogue" ? game.activeBattle.frame?.choices.filter((choice) => !choice.call) ?? [] : [],
-              (index) => battleChoiceDisplay(game, index), learning.data.alwaysTranslate)}
-            onChoose={(index) => commit((state) => chooseBattle(state, index, game.revision, nextRomanceRoll))}
-            onAnswer={(id) =>
-              commit((state) => answerBattle(state, id, game.revision))
-            }
-            onPress={() =>
-              commit((state) => pressBattleClaim(state, game.revision))
-            }
-            onSubmitEvidence={() =>
-              commit((state) => submitBattleEvidence(state, game.revision))
-            }
-            onNextEpisode={undefined}
-            nextIsFinale={nextEpisode?.kind === "city_finale"}
-            nextStoryBattle={nextStoryBattle ?? undefined}
-            onNextStoryBattle={undefined}
-            onEpilogue={
-              resultExits.epilogue
-                ? () => commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))
-                : undefined
-            }
-            // The battle's head then: epilogue (stage 3b): leaving the result goes to the epilogue (4.7).
-            leaveLabel={resultExitLabel(game)}
-            onLeave={resultExits.leave ? () => {
-              commit((state) => leaveBattleToFreeTime(state, game.revision, nextRomanceRoll));
-            } : undefined}
-          />
-        ) : active && frame ? (
-          <RomanceScene
-            autoAdvanceEnabled={displaySettings.value.autoAdvance}
-            readSkip={readLines}
-            key={`${active.dateId}-${sceneEpoch}`}
-            game={game}
-            date={currentDate}
-            speed={speed}
-            onSpeed={setSpeed}
-            reduceMotion={displaySettings.value.reduceMotion}
-            onSelect={(index, revision) =>
-              commit((state) => chooseDate(state, index, revision))
-            }
-            choiceDisplay={(index) => dateChoiceDisplay(game, index)}
-            onAdvance={() => {
-              commit((state) => advanceDate(state, game.revision));
-            }}
-            onFinish={() => {
-              // A confession that succeeded shows 「交際開始」 next: a step of the date's occasion (saved; 3.9 (c)).
-              if (commit((state) => finishDate(state, game.revision)))
-                document.getElementById("main")?.scrollIntoView({ block: "start" });
-            }}
+            onAnswer={(id) => commit((state) => answerSceneQuiz(state, id, game.revision))}
+            onPress={() => commit((state) => pressSceneClaim(state, game.revision))}
+            onSubmitEvidence={() => commit((state) => submitSceneEvidence(state, game.revision))}
+            onNotebook={cluesOffered ? note.openClues : undefined}
           />
         ) : showRomanceEnding ? (
           <RomanceEnding game={game} backgroundId={currentTravelPlace?.backgroundId}
@@ -836,10 +688,7 @@ export function GameApp({
             onOpenSns={(postId) => records.openRecords(postId)}
             reduceMotion={displaySettings.value.reduceMotion}
             onAction={(kind) => {
-              if (kind === "read_epilogue") {
-                if (commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))) playSe("ui_confirm");
-              }
-              else if (kind === "depart") setConfirmDeparture(true);
+              if (kind === "depart") setConfirmDeparture(true);
               else restAtDayEnd(dayEnd.way, game.revision, { by: "night_screen", buttons: nightButtons(game, dayEnd.actions, departure?.city.nameJa) });
             }}
             onBookTour={(tourId, offerId) => commit((state) => bookTour(state, tourId, offerId, game.revision))}
@@ -848,7 +697,6 @@ export function GameApp({
         ) : (
           <FreeTimeHub
             game={game}
-            onEpilogue={() => commit((state) => openOccasion(state, { kind: "epilogue" }, game.revision, nextRomanceRoll))}
             onTravelEvent={(id, mode) => travelToEvent(id, mode, game.revision)}
             onRent={(modeId) => commit((state) => rentTransport(state, modeId, game.revision))}
             onBookTour={(tourId, offerId) => commit((state) => bookTour(state, tourId, offerId, game.revision))}
@@ -892,9 +740,9 @@ export function GameApp({
         clues={scene.screenClues} onAllCredits={() => setCreditsOpen(true)}
         onClose={() => setScreenCreditsOpen(false)} />}
       {note.tab && game && note.pages.length > 0 && <NoteDialog pages={note.pages} tab={note.tab} onTab={note.openPage}
-        game={game} learning={learning} learnedWords={learnedWords.learned} readAloud={readAloud}
+        learnedWords={learnedWords.learned}
         glossary={note.glossary && { ...note.glossary, revealAll: debugMarks }}
-        clueBook={cluesOffered ? sceneClueBook(game, scene, commit, note.close) : undefined}
+        clueBook={cluesOffered ? sceneClueBook(game, scene, commit) : undefined}
         newPages={note.newPages} onClose={note.close} />}
       <SaveLoadDialogs saveLoad={saveLoad} session={session} saves={saves} storage={storage} journeyId={journeyId} isDebug={isDebug}
         onSwitchJourney={onSwitchJourney} displaySettings={displaySettings} offline={offline} oldDataStorage={oldDataStorage} loadSavedGame={loadSavedGame} />
@@ -903,9 +751,11 @@ export function GameApp({
         action="戻る" settlePresses onCancel={() => setConfirmReturn(false)} onAction={returnToFreeTime}>
         <p>この出来事で変わったことは、すべて元に戻ります。</p>
       </ConfirmDialog>}
-      {settings && game && <SettingsDialog game={game} display={displaySettings} learning={learning}
-        readAloudAvailable={readAloudAvailable} vibrationAvailable={vibrationAvailable}
-        names={active || game.activeEncounter || game.activeBattle || game.activeTourism || game.activeEpilogue ? null : {
+      {debugBudget && game && debugOn && <Suspense fallback={null}>
+        <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
+      </Suspense>}
+      {settings && game && <SettingsDialog game={game} display={displaySettings} vibrationAvailable={vibrationAvailable}
+        names={game.activeScene ? null : {
           player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: settingsReading.ref,
           onSave: () => {
             const reading = settingsReading.read(player.trim());
@@ -913,7 +763,6 @@ export function GameApp({
             setSettings(false);
           },
         }}
-        onEnglishLevel={(level) => commit((state) => setEnglishLevel(state, level))}
         creator={!isDebug || debugOn ? { open: debugOn, children: <>
           {!isDebug && <DebugModeSetting debugMode={debugMode} />}
           {/* 撮影の形 (Debug mode only), loaded when shown. */}

@@ -1,12 +1,12 @@
 import type { z } from "zod";
+import { isObject } from "../src/content/json-object";
 import { inLanguage, type FieldLanguage } from "../src/content/text-language";
 import type { ContentWarning } from "./content-report";
 
-// The content:build warning `data-language` (decision 32 of the unified event design): a data
-// field marked Japanese (the `…Ja` fields) without Japanese, or a quiz's English field that is
-// not English. Nothing stops: the screens show the text as it is. The fields are the ones the
-// schemas mark (src/content/text-language.ts), found by walking a value with its schema, so the
-// list of fields lives only in the schemas. Light module.
+// The content:build warning `data-language` (decision 32 of the unified event design): a data field marked Japanese (the
+// `…Ja` fields) without Japanese. Nothing stops: the screens show the text as it is. The fields are the ones the schemas
+// mark (src/content/text-language.ts), found by walking a value with its schema, so the list of fields lives only in the
+// schemas. Light module.
 
 type Schema = z.core.$ZodType;
 type Found = { path: string; value: string; language: FieldLanguage };
@@ -15,7 +15,6 @@ const languageOf = (schema: Schema): FieldLanguage | undefined => {
   const meta = (schema as { meta?: () => unknown }).meta?.() as { language?: unknown } | undefined;
   return meta?.language === "ja" || meta?.language === "en" ? meta.language : undefined;
 };
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const join = (path: string, key: string | number) => (typeof key === "number" ? `${path}[${key}]` : path ? `${path}.${key}` : key);
 
 /** Every marked text field of `value` read by `schema` whose text is not in the field's language. */
@@ -61,12 +60,7 @@ export function dataLanguageWarnings(schema: Schema, value: unknown, file: strin
     const where = `${typeof file === "string" ? file : file(path)} の ${path}「${start(text)}」`;
     return { kind: "data-language", message: language === "ja"
       ? `日本語の欄に日本語がありません：${where}。画面はこの欄を日本語の文として出します（止めません）。`
-      : `クイズの英語の欄が英文になっていません：${where}。クイズの画面と英語ノートは、この欄を英文として扱います（止めません）。` };
+      : `英語の欄が英文になっていません：${where}。この欄は英文として扱います（止めません）。` };
   });
 }
 
-/** The `data-language` warning of an encounter choice's `# translation:` without Japanese. */
-export function translationLanguageWarning(storyId: string, choiceText: string, translation: string): ContentWarning | undefined {
-  return inLanguage(translation, "ja") ? undefined : { kind: "data-language",
-    message: `\`# translation:\` に日本語がありません：${storyId} の選択肢「${start(choiceText)}」。選択肢の訳として、そのまま出ます（止めません）。` };
-}

@@ -48,7 +48,7 @@
 
 1回だけ行います。
 
-- [uv](https://docs.astral.sh/uv/)（Python を動かす）と Node.js 22.17 以上。
+- [uv](https://docs.astral.sh/uv/)（Python を動かす）と Node.js（[開発の準備](../docs/12_DEVELOPMENT.md#準備と起動)と同じ 22・24・26 以上。22 は 22.17 以上）。
 - Mesh Avatar Studio（層を作る道具）：
 
   ```sh
@@ -98,7 +98,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 
 ## 7. 着る場面を書く
 
-`characters.json` の `wardrobe` に書きます。優先の順は、**場面 → 都市 → 国 → 地域の標準の衣装 → 基本の衣装**です。旅行編の場面・都市は、その旅行編の `content/journeys/<旅行編ID>/presentation/characters.json` に書けます（ミラノ編はここに `wardrobe.cities` がある）。
+`characters.json` の `wardrobe` に書きます。優先の順は、**場面 → 都市 → 国 → 地域の標準の衣装 → 基本の衣装**です。旅行編の場面・都市は、その旅行編の `journeys/<旅行編ID>/content/presentation/characters.json` に書けます（ミラノ編はここに `wardrobe.cities` がある）。
 
 ```json
 "wardrobe": {
@@ -107,11 +107,11 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 }
 ```
 
-- `scenes` のキー：デートID・バトルID・観光地ID・都市エピローグのエピソードID。その場面の間だけ着ます。
+- `scenes` のキー：場面のID（どの場面でも。デートも、エピローグも）。その場面の間だけ着ます。
 - `cities` のキー：都市ID。`country` に国のコード（インド編は `IN`）を書きます。
 - 国ごと・地域ごとの標準は、共通の `content/presentation/characters.json` の `countries`・`regions` に書きます。
 - 衣装の絵が届いていない（`neutral` がない）衣装を書くと、基本の衣装が出ます。
-- 遊ぶ人が選んで着る服にするときは、`wardrobe` の代わりに（または一緒に）旅行編の `shop/catalog.json` で街歩きのお店に並べます（[コンテンツ制作ガイドの「お店と服」](CONTENT_GUIDE.md#お店と服)）。遊ぶ人が選んだ服は、`scenes` より下、都市・国・地域より上です。
+- 遊ぶ人が選んで着る服にするときは、`wardrobe` の代わりに（または一緒に）旅行編の `journey.data.json` の `shop/catalog.json`（`catalogs` の中）で街歩きのお店に並べます（[コンテンツ制作ガイドの「お店と服」](CONTENT_GUIDE.md#お店と服)）。遊ぶ人が選んだ服は、`scenes` より下、都市・国・地域より上です。
 - 吹き出しの横の小さな丸い顔（耳打ち・街歩きやあらすじの一言）のための絵は要りません。着ている衣装の絵から、動く立ち絵の目の位置に合わせて自動で切り抜きます（[動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md)）。
 
 ## 8. ゲームに入れる

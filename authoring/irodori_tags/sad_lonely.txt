@@ -1,0 +1,1078 @@
+# 悲しみ・さびしさ・なつかしさ・傷つく（1051語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 9語
+
+wavering high-pitched cry trailing into a breathy exhale	3
+
+## 7語
+
+rapid high-pitched panting and strained cries	3
+rapid panting and high-pitched strained cries	3
+rapid panting and strained high-pitched cries	3
+repeated high-pitched breathy cries and gasps	3
+escalating into a high-pitched trembling cry	3
+escalating into a sustained high-pitched cry	3
+rapid gasping and high-pitched breathy cries	3
+rapid panting and high-pitched breathy cries	3
+strained high-pitched cry and breathy exhale	3
+escalating into a high-pitched wavering cry	3
+escalating into a strained high-pitched cry	3
+escalating into a wavering high-pitched cry	3
+high-pitched strained cry and rapid panting	3
+high-pitched wavering cry and rapid panting	3
+rapid high-pitched gasps and strained cries	3
+strained high-pitched cry and rapid panting	3
+sustained high-pitched cry and sharp inhale	3
+high-pitched breathy cry and rapid panting	3
+high-pitched wavering cry and sharp inhale	3
+rapid breathy gasps and high-pitched cries	3
+rapid gasps and high-pitched breathy cries	3
+rapid high-pitched breathy cries and gasps	3
+rapid high-pitched gasps and breathy cries	3
+prolonged high-pitched cry and sharp gasp	3
+sustained high-pitched cry and sharp gasp	3
+high-pitched strained cry and sharp gasp	3
+high-pitched wavering cry and sharp gasp	3
+rising into a sustained high-pitched cry	3
+sharp gasp and high-pitched strained cry	3
+sharp gasp and trailing high-pitched cry	3
+strained high-pitched cry and sharp gasp	3
+wavering high-pitched cry and sharp gasp	3
+drawn-out wavering cry and sharp inhale	3
+high-pitched breathy cry and sharp gasp	3
+rising into a high-pitched wavering cry	3
+rising into a strained high-pitched cry	3
+rising into a wavering high-pitched cry	3
+sharp gasp and high-pitched breathy cry	3
+drawn-out wavering cry and sharp gasp	3
+high-pitched vocal cry and sharp gasp	3
+sharp gasp and high-pitched vocal cry	3
+crying out in a sustained high pitch	3
+loud high-pitched cry and sharp gasp	3
+crying out in a strained high pitch	3
+crying out in a wavering high pitch	3
+drawn-out high-pitched cry and gasp	3
+crying out in a high-pitched wail	3
+
+## 6語
+
+escalating high-pitched cries and gasps	3
+high-pitched gasping and strained cries	3
+high-pitched panting and strained cries	3
+prolonged wavering cry and sharp inhale	3
+strained high-pitched cries and panting	3
+frantic gasping and high-pitched cries	3
+high-pitched breathy cries and panting	3
+panting and high-pitched breathy cries	3
+sustained high-pitched cry and panting	3
+high-pitched gasps and strained cries	3
+high-pitched strained cries and gasps	3
+high-pitched strained cry and panting	3
+high-pitched wavering cries and gasps	3
+high-pitched wavering cry in falsetto	3
+prolonged wavering cry and sharp gasp	3
+repeated high-pitched cries and gasps	3
+repeated high-pitched gasps and cries	3
+strained high-pitched cries and gasps	3
+strained high-pitched cry and panting	3
+trailing high-pitched cries and gasps	3
+wavering high-pitched cries and gasps	3
+high-pitched breathy cry and panting	3
+high-pitched breathy gasps and cries	3
+high-pitched cries and heavy panting	3
+high-pitched cries and rapid gasping	3
+high-pitched cries and rapid panting	3
+high-pitched gasps and breathy cries	3
+rapid gasping and high-pitched cries	3
+high-pitched breathy cries and gasps	2
+rapid panting and high-pitched cries	2
+drawn-out high-pitched wavering cry	3
+drawn-out wavering high-pitched cry	3
+high-pitched strained cry and gasps	3
+high-pitched trembling cry and gasp	3
+prolonged high-pitched cry and gasp	3
+sharp gasp and trailing breathy cry	3
+strained high-pitched cry and gasps	3
+sustained high-pitched cry and gasp	3
+high-pitched breathy cry and gasps	3
+high-pitched cries and rapid gasps	3
+high-pitched cry and rapid panting	3
+high-pitched gasp and strained cry	3
+high-pitched wavering cry and gasp	3
+rapid gasps and high-pitched cries	3
+rapid high-pitched cries and gasps	3
+rapid high-pitched gasps and cries	3
+sharp gasps and high-pitched cries	3
+trailing high-pitched cry and gasp	3
+wavering high-pitched cry and gasp	3
+escalating into a high-pitched cry	2
+high-pitched strained cry and gasp	2
+strained high-pitched cry and gasp	2
+crying out with a trembling voice	3
+drawn-out breathy cry and panting	3
+high-pitched cry and sharp inhale	3
+high-pitched gasp and breathy cry	3
+sharp gasp and strained vocal cry	3
+strained vocal cry and sharp gasp	3
+high-pitched breathy cry and gasp	2
+crying out with a wavering voice	3
+high-pitched cry and rapid gasps	3
+drawn-out wavering cry and gasp	3
+high-pitched vocal cry and gasp	3
+sharp high-pitched cry and gasp	3
+sharp high-pitched gasp and cry	3
+high-pitched cry and sharp gasp	2
+sharp gasp and high-pitched cry	2
+drawn-out breathy cry and gasp	3
+loud high-pitched cry and gasp	3
+rising into a high-pitched cry	2
+crying out in a high-pitched	3
+rising to a high-pitched cry	3
+crying out in a high pitch	3
+sharp gasp and cut-off cry	3
+
+## 5語
+
+prolonged high-pitched trembling cry	3
+prolonged trembling high-pitched cry	3
+sustained high-pitched trembling cry	3
+sustained trembling high-pitched cry	3
+prolonged high-pitched strained cry	3
+sustained high-pitched falsetto cry	3
+sustained high-pitched strained cry	3
+prolonged high-pitched wavering cry	2
+prolonged wavering high-pitched cry	2
+sustained high-pitched wavering cry	2
+sustained wavering high-pitched cry	2
+breathless cries and rapid panting	3
+escalating into high-pitched cries	3
+high-pitched strained wavering cry	3
+high-pitched trembling breathy cry	3
+high-pitched wavering falsetto cry	3
+prolonged high-pitched breathy cry	3
+prolonged high-pitched wailing cry	3
+sustained high-pitched breathy cry	3
+sustained high-pitched muffled cry	3
+sustained high-pitched wailing cry	3
+high-pitched breathy falsetto cry	3
+high-pitched wavering breathy cry	3
+rapid staccato high-pitched cries	3
+trailing high-pitched breathy cry	3
+crying out with trembling strain	3
+high-pitched sobbing and gasping	3
+rapid gasping and strained cries	3
+rapid high-pitched breathy cries	3
+rapid high-pitched gasping cries	3
+rapid high-pitched panting cries	3
+rapid panting and strained cries	3
+repeated breathy cries and gasps	3
+strained cries and rapid panting	3
+sudden high-pitched startled cry	3
+sudden high-pitched strained cry	3
+tearful whimper and shaky inhale	3
+trailing breathy cries and gasps	3
+breathy cries and rapid panting	3
+crying out with wavering strain	3
+high-pitched crying and moaning	3
+high-pitched crying and panting	3
+high-pitched gasping and crying	3
+high-pitched panting and crying	3
+loud sustained high-pitched cry	3
+prolonged wavering cry and gasp	3
+rapid panting and breathy cries	3
+rapid panting and gasping cries	3
+high-pitched crying and gasping	2
+escalating into a strained cry	3
+high-pitched cries and panting	3
+long high-pitched wavering cry	3
+long wavering high-pitched cry	3
+loud high-pitched strained cry	3
+loud high-pitched wavering cry	3
+loud strained high-pitched cry	3
+loud wavering high-pitched cry	3
+rapid gasps and strained cries	3
+rapid staccato cries and gasps	3
+rapid staccato gasps and cries	3
+shaky tearful gasp and whimper	3
+strained cry and rapid panting	3
+strained vocal cries and gasps	3
+strained vocal cry and panting	3
+tearful whimper and shaky gasp	3
+wavering cry and rapid panting	3
+rapid breathy cries and gasps	3
+rapid breathy gasps and cries	3
+rapid gasps and breathy cries	3
+sharp gasps and breathy cries	3
+strained breathy cry and gasp	3
+strained cry and sharp inhale	3
+trailing breathy cry and gasp	3
+wavering breathy cry and gasp	3
+wavering cry and sharp inhale	3
+high-pitched cries and moans	3
+high-pitched cry and panting	3
+high-pitched gasps and cries	3
+sudden loud high-pitched cry	3
+high-pitched cries and gasps	2
+choked sob and shaky inhale	3
+rapid gasps and short cries	3
+wavering cry and sharp gasp	3
+sharp gasp and strained cry	2
+strained cry and sharp gasp	2
+strained vocal cry and gasp	2
+choked sob and wet sniffle	3
+crying out with a wavering	3
+high-pitched cry and gasps	3
+rising into a strained cry	3
+rising into a wavering cry	3
+shaky gasp and breathy sob	3
+wet sniffle and choked sob	3
+drawn-out high-pitched cry	2
+sharp gasp and breathy cry	2
+choked cry and sharp gasp	3
+choked sob and shaky gasp	3
+choked sob and sharp gasp	3
+high-pitched gasp and cry	3
+shaky gasp and choked sob	3
+wet sniffle and shaky sob	3
+high-pitched cry and gasp	2
+crying out in a strained	3
+high-pitched cry of pain	3
+sharp gasp and brief cry	3
+sharp gasp and short cry	3
+on the verge of tears	3
+crying out in a high	3
+
+## 4語
+
+gently melancholic narrative tone	3
+mildly disappointed and teasing	3
+slightly wistful narrative tone	3
+mock-disappointed sighing tone	3
+quietly sorrowful and resigned	3
+screaming in desperate anguish	3
+slightly somber narrative tone	3
+tearful whimpering and gasping	3
+breathless high-pitched cries	3
+gently wistful narrative tone	3
+high-pitched breathless cries	3
+mildly wistful narrative tone	3
+stuttering high-pitched cries	3
+escalating high-pitched cries	2
+breathless cries and panting	3
+breathy and slightly tearful	3
+choked sobbing and sniffling	3
+earnest and slightly wistful	3
+high-pitched squeaking cries	3
+high-pitched trembling cries	3
+rapid staccato panting cries	3
+screaming in furious anguish	3
+slightly tearful and breathy	3
+strained high-pitched crying	3
+trembling high-pitched cries	3
+wistful and self-deprecating	3
+high-pitched crying delivery	2
+rapid staccato gasping cries	2
+breathless high-pitched cry	3
+escalating high-pitched cry	3
+frantic gasping and sobbing	3
+high-pitched breathless cry	3
+high-pitched crying whimper	3
+high-pitched distressed cry	3
+high-pitched staccato cries	3
+high-pitched wavering cries	3
+high-pitched whimpering sob	3
+staccato high-pitched cries	3
+tearful whimper and sniffle	3
+high-pitched strained cries	2
+high-pitched whimpering cry	2
+strained high-pitched cries	2
+wavering high-pitched cries	2
+breathless cries and gasps	3
+breathless gasps and cries	3
+breathy high-pitched cries	3
+choked sobbing and gasping	3
+crying and sobbing heavily	3
+earnest and gently wistful	3
+frantic gasping and crying	3
+frantic high-pitched cries	3
+gently teasing and wistful	3
+high-pitched pained shriek	3
+high-pitched screaming cry	3
+high-pitched squeaking cry	3
+high-pitched sustained cry	3
+high-pitched vocalized cry	3
+strained cries and panting	3
+wistful and gently teasing	3
+high-pitched breathy cries	2
+high-pitched panting cries	2
+high-pitched squealing cry	2
+high-pitched trembling cry	2
+prolonged high-pitched cry	2
+trembling high-pitched cry	2
+high-pitched gasping cries	1
+sustained high-pitched cry	1
+breathy cries and panting	3
+drawn-out tearful whimper	3
+high-pitched falsetto cry	3
+high-pitched panicked cry	3
+high-pitched sobbing gasp	3
+high-pitched squeezed cry	3
+high-pitched startled cry	3
+high-pitched trailing cry	3
+long breathy wistful sigh	3
+piercing high-pitched cry	3
+quietly hurt and resigned	3
+shaky sobbing and gasping	3
+trailing high-pitched cry	3
+trembling cries and gasps	3
+high-pitched strained cry	1
+high-pitched wavering cry	1
+strained high-pitched cry	1
+wavering high-pitched cry	1
+breathy high-pitched cry	3
+deeply moved and tearful	3
+drawn-out whimpering cry	3
+drawn-out whimpering sob	3
+frantic high-pitched cry	3
+high-pitched crying gasp	3
+high-pitched crying moan	3
+high-pitched crying wail	3
+high-pitched gasping sob	3
+high-pitched muffled cry	3
+high-pitched tearful cry	3
+high-pitched vocal cries	3
+quietly sad and resigned	3
+rapid high-pitched cries	3
+sharp high-pitched cries	3
+sobbing gasp and whimper	3
+strained cries and moans	3
+strained cry and panting	3
+strained gasps and cries	3
+tearful gasp and whimper	3
+tearful whimper and gasp	3
+wavering cries and gasps	3
+wavering cry and panting	3
+high-pitched gasping cry	2
+high-pitched squeaky cry	2
+high-pitched wailing cry	2
+strained cries and gasps	2
+high-pitched breathy cry	1
+high-pitched crying tone	1
+breathy gasps and cries	3
+choked high-pitched cry	3
+crying gasp and whimper	3
+drawn-out tearful whine	3
+frantic cries and gasps	3
+guttural scream of pain	3
+high-pitched battle cry	3
+high-pitched choked cry	3
+high-pitched pained cry	3
+loud high-pitched cries	3
+rising high-pitched cry	3
+sobbing exhale and gasp	3
+strained and crying out	3
+tearful exhale and gasp	3
+trailing sobs and gasps	3
+wet sobbing and gasping	3
+breathy cries and gasps	2
+drawn-out trembling cry	2
+high-pitched crying out	2
+sudden high-pitched cry	2
+choked cries and gasps	3
+choked sob and sniffle	3
+drawn-out tearful wail	3
+gasping and crying out	3
+guttural groan of pain	3
+guttural grunt of pain	3
+high-pitched nasal cry	3
+short high-pitched cry	3
+strained cry and gasps	3
+drawn-out strained cry	2
+drawn-out wavering cry	2
+high-pitched vocal cry	2
+sharp high-pitched cry	2
+choked sobs and gasps	3
+crying out in anguish	3
+drawn-out crying moan	3
+drawn-out crying wail	3
+drawn-out wailing cry	3
+rapid gasps and cries	3
+sharp gasps and cries	3
+trailing sob and gasp	3
+wavering cry and gasp	3
+drawn-out breathy cry	2
+loud high-pitched cry	2
+strained cry and gasp	2
+breathy cry and gasp	3
+breathy sob and gasp	3
+choked grunt of pain	3
+guttural cry of pain	3
+shaky inhale and sob	3
+stifled sob and gasp	3
+strained cry of pain	3
+tearful gasp and sob	3
+choked cry and gasp	3
+wet sniffle and sob	3
+choked sob and gasp	2
+crying out in pain	3
+shaky gasp and sob	3
+shaky sob and gasp	3
+sharp cry and gasp	3
+sharp gasp and cry	3
+sharp gasp and sob	3
+sharp cry of pain	3
+wet sob and gasp	3
+
+## 3語
+
+reminiscent conversational tone	3
+reminiscent storytelling tone	3
+gently melancholic narration	3
+reminiscent character voice	3
+nostalgic and affectionate	3
+reminiscent narrative tone	3
+melancholic narrative tone	2
+breathless staccato cries	3
+disappointed sighing tone	3
+escalating strained cries	3
+tearful whimpering inhale	3
+wistful poetic recitation	3
+wistful storytelling tone	3
+affectionate and wistful	3
+breathless panting cries	3
+escalating breathy cries	3
+gently wistful narration	3
+melancholic and resigned	3
+nostalgic narrative tone	3
+regretful narrative tone	3
+shaky sobbing inhalation	3
+shaky tearful inhalation	3
+tearful whimpering groan	3
+trailing tearful whimper	3
+wistful and affectionate	3
+wistful and disappointed	3
+wistful sighing delivery	3
+with mild disappointment	3
+breathless gasping cries	2
+anguished and trembling	3
+melancholic and breathy	3
+overwhelmed and tearful	3
+overwhelmed crying tone	3
+pained whimpering groan	3
+prolonged trembling cry	3
+screaming through tears	3
+strained whimpering cry	3
+sustained trembling cry	3
+tearful whimpering gasp	3
+tearful whimpering moan	3
+trailing sobbing exhale	3
+trailing tearful exhale	3
+wistful and melancholic	3
+wistful character voice	3
+breathless crying tone	3
+breathy and remorseful	3
+breathy sobbing exhale	3
+breathy staccato cries	3
+crying out desperately	3
+earnest and remorseful	3
+exhausted and yearning	3
+flustered and yearning	3
+frantic staccato cries	3
+laughing through tears	3
+pained whimpering moan	3
+pouty and disappointed	3
+prolonged strained cry	3
+regretful and dejected	3
+regretful and hesitant	3
+regretful and resigned	3
+remorseful and breathy	3
+remorseful and earnest	3
+sobbing and whimpering	3
+staccato gasping cries	3
+strained crying exhale	3
+strained gasping cries	3
+strained panting cries	3
+sustained strained cry	3
+tearful and breathless	3
+tearful and frustrated	3
+trailing breathy cries	3
+trailing off wistfully	3
+trembling with anguish	3
+trembling with despair	3
+vulnerable and wistful	3
+wavering sustained cry	3
+weary and disappointed	3
+wistful and vulnerable	3
+prolonged wavering cry	2
+sustained wavering cry	2
+wistful narrative tone	2
+breathy and regretful	3
+breathy and sorrowful	3
+breathy gasping cries	3
+breathy panting cries	3
+choked hiccuping sobs	3
+choked sobbing breath	3
+choked sobbing inhale	3
+crying and whimpering	3
+deflated sighing tone	3
+desperate and tearful	3
+earnest and regretful	3
+earnest and sorrowful	3
+faint tearful whimper	3
+flustered and tearful	3
+frantic panting cries	3
+piercing falsetto cry	3
+regretful and earnest	3
+regretful and subdued	3
+regretful and wistful	3
+shaky sobbing breaths	3
+shaky tearful whimper	3
+shocked and sorrowful	3
+sobbing and sniffling	3
+solemn and remorseful	3
+sorrowful and breathy	3
+strained falsetto cry	3
+strained pained groan	3
+strained wavering cry	3
+tearful and desperate	3
+tearful and indignant	3
+tearful and trembling	3
+tearful hiccuping sob	3
+trailing sobbing gasp	3
+trailing tearful sigh	3
+trembling and tearful	3
+trembling breathy cry	3
+wailing through tears	3
+wavering falsetto cry	3
+wavering strained cry	3
+wistful and regretful	3
+wistful and uncertain	3
+frantic gasping cries	2
+regretful and breathy	2
+somber narrative tone	1
+admiring and wistful	3
+breathy and dejected	3
+breathy and yearning	3
+breathy falsetto cry	3
+breathy sobbing gasp	3
+cheerful and wistful	3
+choked hiccuping sob	3
+choked sobbing gasps	3
+choppy gasping cries	3
+crying and sniffling	3
+earnest and yearning	3
+energetic battle cry	3
+faint tearful exhale	3
+gently and wistfully	3
+hurt and questioning	3
+hushed and regretful	3
+nostalgic and tender	3
+panicked and tearful	3
+pleading and tearful	3
+quick sobbing inhale	3
+rapid staccato cries	3
+relieved and wistful	3
+screaming in anguish	3
+shaky sobbing exhale	3
+shaky tearful breath	3
+sharp sobbing inhale	3
+soft defeated exhale	3
+soft deflated breath	3
+soft deflated exhale	3
+solemn and regretful	3
+strained and tearful	3
+strained crying tone	3
+strained crying wail	3
+strained vocal cries	3
+sustained battle cry	3
+tearful and pleading	3
+tearful and strained	3
+tearful and wavering	3
+trailing breathy sob	3
+trembling with grief	3
+wavering breathy cry	3
+wavering crying wail	3
+wistful and admiring	3
+wistful and hesitant	3
+wistful and resigned	3
+wistful sighing tone	3
+crying-like delivery	2
+shaky sobbing breath	2
+shaky tearful exhale	2
+shaky tearful inhale	2
+sharp tearful inhale	2
+soft tearful whimper	2
+strained breathy cry	2
+trailing breathy cry	2
+shaky sobbing inhale	1
+breathy and tearful	3
+breathy crying tone	3
+choked tearful gasp	3
+choked with anguish	3
+frantic and tearful	3
+frantic crying tone	3
+gasping and sobbing	3
+guttural battle cry	3
+hopeful and wistful	3
+hurt and vulnerable	3
+rapid breathy cries	3
+rapid panting cries	3
+rapid sobbing gasps	3
+regretful and weary	3
+rising strained cry	3
+shaky crying inhale	3
+shaky sobbing gasps	3
+shaky tearful gasps	3
+sharp gasping cries	3
+short breathy cries	3
+short gasping cries	3
+soft sobbing breath	3
+soft sobbing exhale	3
+soft tearful exhale	3
+soft whimpering sob	3
+strained battle cry	3
+strained crying out	3
+sudden startled cry	3
+sudden strained cry	3
+tearful and breathy	3
+tender and yearning	3
+trembling vocal cry	3
+wailing and sobbing	3
+weary and regretful	3
+wistful and earnest	3
+wistful and envious	3
+wistful and hopeful	3
+wistful and longing	3
+choked sobbing gasp	2
+earnest and wistful	2
+high-pitched crying	2
+rapid gasping cries	2
+shaky crying exhale	2
+sobbing and gasping	2
+wistful and breathy	2
+breathy and pained	3
+crying and sobbing	3
+crying and wailing	3
+crying-like strain	3
+earnest and somber	3
+faint tearful sigh	3
+frantic crying out	3
+gentle and wistful	3
+hurt and indignant	3
+hurt and trembling	3
+quick tearful gasp	3
+rapid gasping sobs	3
+shaky gasping sobs	3
+shaky tearful sigh	3
+sharp strained cry	3
+short sobbing gasp	3
+short strained cry	3
+soft crying exhale	3
+soft defeated sigh	3
+soft deflated sigh	3
+strained nasal cry	3
+tender and wistful	3
+wailing in anguish	3
+wailing in despair	3
+warm and nostalgic	3
+wavering vocal cry	3
+wet sobbing inhale	3
+wistful and dreamy	3
+wistful and gentle	3
+crying and gasping	2
+shaky sobbing gasp	2
+sharp sobbing gasp	2
+sharp tearful gasp	2
+strained vocal cry	2
+wistful and tender	2
+high-pitched cries	1
+shaky tearful gasp	1
+breathy vocal cry	3
+choked with grief	3
+fierce battle cry	3
+hurt and pleading	3
+hushed and somber	3
+long wavering cry	3
+loud wavering cry	3
+screaming in pain	3
+shaky and tearful	3
+shaky breathy sob	3
+sharp breathy cry	3
+sharp crying gasp	3
+sharp gasping sob	3
+sharp pained gasp	3
+short breathy cry	3
+soft sobbing gasp	3
+soft tearful sigh	3
+soft trailing sob	3
+soft wistful sigh	3
+tearful and whiny	3
+weary and wistful	3
+loud strained cry	2
+shaky crying gasp	2
+shaky gasping sob	2
+choked with sobs	3
+coy and yearning	3
+crying-like moan	3
+fond and wistful	3
+high-pitched sob	3
+loud crying wail	3
+loud wailing cry	3
+raspy battle cry	3
+shocked and hurt	3
+wet sobbing gasp	3
+wistful and fond	3
+crying-like tone	2
+high-pitched cry	1
+sharp vocal cry	3
+short vocal cry	3
+sob-like breath	3
+sob-like exhale	3
+wet gasping sob	3
+sob-like gasps	3
+sob-like hitch	3
+drawn-out cry	2
+sob-like gasp	2
+cut-off cry	3
+
+## 2語
+
+dramatically disappointed	3
+reminiscent storytelling	3
+feigned disappointment	3
+tearfully affectionate	3
+teasingly disappointed	3
+playfully disappointed	2
+bitterly disappointed	3
+tearfully overwhelmed	3
+melancholic narration	2
+slightly disappointed	2
+quietly disappointed	2
+slightly melancholic	2
+anguished screaming	3
+coldly disappointed	3
+crying hysterically	3
+mock disappointment	3
+nostalgic narration	3
+playfully regretful	3
+regretful narration	3
+screaming tearfully	3
+softly disappointed	3
+tearfully indignant	3
+wistful realization	3
+gently disappointed	2
+quietly melancholic	2
+mildly disappointed	1
+anguished shouting	3
+coyly disappointed	3
+disappointed groan	3
+fondly reminiscent	3
+gently reminiscent	3
+pained exclamation	3
+playfully defeated	3
+quietly remorseful	3
+slightly plaintive	3
+sobbing exhalation	3
+somber realization	3
+tearful exhalation	3
+tearful inhalation	3
+tearfully grateful	3
+tearfully relieved	3
+warmly reminiscent	3
+wryly disappointed	3
+gently melancholic	2
+slightly regretful	2
+sobbing inhalation	2
+tearful whimpering	2
+breathless crying	3
+disappointed tone	3
+mock-disappointed	3
+overwhelmed cries	3
+playfully longing	3
+playfully wistful	3
+quietly anguished	3
+quietly sorrowful	3
+slightly dejected	3
+tearful disbelief	3
+tearful shrieking	3
+tearfully excited	3
+trembling sobbing	3
+wailing tearfully	3
+wryly reminiscent	3
+pained whimpering	2
+quietly regretful	2
+slightly deflated	2
+tearful screaming	2
+wistful narration	2
+anguished scream	3
+distressed cries	3
+gently nostalgic	3
+gently regretful	3
+playfully pained	3
+quietly downcast	3
+somber disbelief	3
+tearful outburst	3
+tearfully joyful	3
+breathless cries	2
+crying-inflected	2
+escalating cries	2
+fondly nostalgic	2
+mildly regretful	2
+reminiscent tone	2
+slightly tearful	2
+tearful pleading	2
+tearful shouting	2
+warmly nostalgic	2
+slightly wistful	1
+somber narration	1
+anguished shout	3
+breathy sobbing	3
+crying delivery	3
+flustered cries	3
+mildly dejected	3
+pained groaning	3
+quietly wistful	3
+slightly pained	3
+slightly rueful	3
+slightly somber	3
+sobbing breaths	3
+sobbing whimper	3
+strained crying	3
+subdued sadness	3
+tearful chuckle	3
+tearful sniffle	3
+tearful sobbing	3
+tearful wailing	3
+tearful whining	3
+tearfully happy	3
+tearfully moved	3
+whimpering sobs	3
+wistful chuckle	3
+wryly regretful	3
+overwhelmed cry	2
+tearful whimper	2
+trembling cries	2
+anguished wail	3
+breathy crying	3
+crying whimper	3
+deflated groan	3
+distressed cry	3
+escalating cry	3
+fondly wistful	3
+frantic crying	3
+gently pitying	3
+grief-stricken	3
+guttural cries	3
+hiccuping sobs	3
+hurt disbelief	3
+pained whimper	3
+panicked cries	3
+plaintive tone	3
+quietly pained	3
+quietly somber	3
+regretful tone	3
+sobbing scream	3
+softly wistful	3
+staccato cries	3
+startled cries	3
+subtly wistful	3
+tearful breath	3
+tearful crying	3
+tearful giggle	3
+tearful relief	3
+tearful scream	3
+tearful shriek	3
+trembling sobs	3
+warmly wistful	3
+whimpering cry	3
+wistful murmur	3
+breathless cry	2
+choked sobbing	2
+gently wistful	2
+mildly wistful	2
+nostalgic tone	2
+sobbing breath	2
+sobbing exhale	2
+sobbing inhale	2
+tearful exhale	2
+tearful inhale	2
+wavering cries	2
+whimpering sob	2
+strained cries	1
+anguished cry	3
+crying exhale	3
+crying scream	3
+deflated sigh	3
+deflated tone	3
+flustered cry	3
+hiccuping sob	3
+hitching sobs	3
+listless tone	3
+mildly pained	3
+pained shriek	3
+panting cries	3
+prolonged cry	3
+quavering cry	3
+screaming cry	3
+shaky sobbing	3
+shrieking cry	3
+slightly hurt	3
+sobbing gasps	3
+somber murmur	3
+squeaky cries	3
+squealing cry	3
+subtly somber	3
+sustained cry	3
+tearful cries	3
+tearful gasps	3
+tearful groan	3
+tearful hitch	3
+tearful shout	3
+tearful voice	3
+tearful whine	3
+trailing sobs	3
+trembling sob	3
+tremulous cry	3
+yearning tone	3
+breathy cries	2
+desperate cry	2
+frantic cries	2
+gasping cries	2
+trembling cry	1
+breathy sobs	3
+choked cries	3
+crying shout	3
+ecstatic cry	3
+forceful cry	3
+guilt-ridden	3
+guttural cry	3
+hitching sob	3
+longing tone	3
+mock-tearful	3
+mocking pity	3
+pained cries	3
+pained shout	3
+self-pitying	3
+slightly sad	3
+sobbing wail	3
+squeezed cry	3
+strained sob	3
+tearful moan	3
+tearful plea	3
+tearful wail	3
+wavering sob	3
+wistful sigh	3
+gasping sobs	2
+pained groan	2
+pained grunt	2
+panicked cry	2
+piercing cry	2
+pleading cry	2
+quietly hurt	2
+startled cry	2
+tearful sigh	2
+tearful tone	2
+trailing sob	2
+wistful tone	2
+sobbing gasp	1
+strained cry	1
+tearful gasp	1
+wavering cry	1
+choked sobs	3
+crying moan	3
+crying plea	3
+intense cry	3
+mildly hurt	3
+mock-pained	3
+muffled cry	3
+pained gasp	3
+pained moan	3
+pained yelp	3
+pulsing cry	3
+quietly sad	3
+slurred cry	3
+sobbing cry	3
+squeaky cry	3
+stifled sob	3
+tearful sob	3
+wailing sob	3
+wet sobbing	3
+whining cry	3
+breathy sob	2
+crying gasp	2
+crying tone	2
+crying wail	2
+crying-like	2
+frantic cry	2
+gasping cry	2
+somber tone	2
+tearful cry	2
+wailing cry	2
+breathy cry	1
+gasping sob	1
+louder cry	3
+choked cry	2
+pained cry	2
+rising cry	2
+choked sob	1
+crying out	1
+faint sob	3
+nasal cry	3
+quiet sob	3
+shaky cry	3
+short cry	3
+short sob	3
+whiny cry	3
+shaky sob	2
+sharp cry	2
+loud cry	3
+mock-sad	3
+soft sob	2
+wet sob	3
+
+## 1語
+
+disillusioned	3
+underwhelmed	3
+disappointed	1
+bittersweet	3
+discouraged	3
+heartbroken	3
+melancholic	1
+reminiscent	1
+despondent	3
+despairing	2
+remorseful	1
+plaintive	2
+wistfully	2
+anguished	1
+nostalgic	1
+regretful	1
+sorrowful	1
+downcast	3
+drooping	3
+poignant	3
+defeated	2
+listless	2
+deflated	1
+dejected	1
+yearning	1
+drained	3
+weeping	3
+longing	2
+pitying	2
+sobbing	2
+tearful	1
+wistful	1
+hollow	3
+rueful	3
+guilty	2
+lonely	2
+crying	1
+pained	1
+somber	1
+hurt	1
+sad	2
+sob	2

@@ -4,30 +4,18 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { compileInk } from "../../scripts/ink-validation";
-import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
-import { validateEpilogue } from "../../scripts/epilogue-validation";
-import { validateJourney } from "../../scripts/journey-validation";
-import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
-import { journeySchema } from "./journey-schemas";
-import { splitStoryAddress } from "./story-address";
-import { tourismCatalogSchema } from "./tourism-schemas";
-import { getCities } from ".";
+import { cityDateSceneIds, landmarkSceneId } from "../dev/scenario-builders";
+import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
-import journeyData from "./generated/content/progression/journey.json";
-import battleData from "./generated/content/battles/catalog.json";
 import cityData from "./generated/content/cities/milano.json";
-import tourismData from "./generated/content/tourism/catalog.json";
+import travelData from "./generated/content/travel/milano.json";
 
-function milanJourney() {
-  const journey = journeySchema.parse(journeyData);
-  journey.episodes = journey.episodes.filter((episode) => episode.cityId === cityData.id);
-  const landmarkIds = new Set(cityData.landmarkIdsPlanned);
-  journey.storyBattles = journey.storyBattles.filter((entry) => {
-    const battle = battleData.battles.find((battle) => battle.id === entry.battleId);
-    return !!battle?.landmarkId && landmarkIds.has(battle.landmarkId);
-  });
-  return journey;
+type Built = Awaited<ReturnType<typeof buildContent>>;
+/** Milan's finale: its map scene whose `# then:` opens the epilogue, the scene that clears the city (docs/17 stages 2c-3b, 3c-1). */
+function milanFinale(result: Built) {
+  const milan = result.scenes.scenes.filter((scene) => scene.cityId === cityData.id);
+  const epilogue = milan.find((scene) => scene.done.clear)!;
+  return milan.find((scene) => scene.then && "scene" in scene.then && scene.then.scene === epilogue.id)!;
 }
 
 let fixture: string;
@@ -45,29 +33,20 @@ describe("Milan city content", () => {
     expect(
       result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id).map((landmark) => landmark.id).sort(),
     ).toEqual([...cityData.landmarkIdsPlanned].sort());
-    const stops = result.journey.episodes.filter(
-      (episode) => episode.cityId === cityData.id && episode.kind !== "city_finale",
-    );
-    expect(stops).toHaveLength(4);
-    expect(stops.map((episode) => episode.landmarkId)).toEqual([
-      "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper", "castello_sforzesco",
+    // A landmark's scene (its map scene; docs/17 stages 2c-2, 3c-2): the regular stops have a quiz, the specials a reasoning quiz too.
+    const sceneOf = (landmarkId: string) => result.scenes.scenes.find((scene) => scene.id === landmarkSceneId(landmarkId))!;
+    const visited = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id && landmarkSceneId(landmark.id));
+    const stops = visited.filter((landmark) => !sceneOf(landmark.id).reasoning);
+    expect(stops.map((landmark) => landmark.id).sort()).toEqual([
+      "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
-    // Milan's special battles only: other journeys (e.g. one made by journey:new --with-optional) have their own.
-    const specialStops = result.journey.storyBattles.flatMap((entry) => {
-      const battle = result.battles.find((item) => item.id === entry.battleId)!;
-      if (result.tourism.landmarks.find((landmark) => landmark.id === battle.landmarkId)?.cityId !== cityData.id) return [];
-      expect(battle.reasoning).toBeDefined();
-      expect(result.quizzes[battle.quizId].questions).toHaveLength(3);
-      return battle.landmarkId;
+    const specialStops = visited.filter((landmark) => sceneOf(landmark.id).reasoning).map((landmark) => {
+      expect(sceneOf(landmark.id).quiz).toHaveLength(3);
+      return landmark.id;
     });
-    expect(specialStops).toEqual(["la_scala_case", "brera_case"]);
-    expect(new Set([...stops.map((episode) => episode.landmarkId), ...specialStops]).size).toBe(6);
-    const normalQuestions = stops.flatMap((episode) => {
-      const battle = result.battles.find(
-        (item) => item.id === episode.battleId,
-      )!;
-      expect(battle.reasoning).toBeUndefined();
-      const questions = result.quizzes[battle.quizId].questions;
+    expect(specialStops.sort()).toEqual(["brera_case", "la_scala_case"]);
+    const normalQuestions = stops.flatMap((landmark) => {
+      const questions = sceneOf(landmark.id).quiz ?? [];
       expect(questions).toHaveLength(3);
       // The rewritten quiz set chooses difficulty per question instead of
       // requiring the previous easy/medium/hard sequence for every stop.
@@ -75,85 +54,24 @@ describe("Milan city content", () => {
       return questions;
     });
     expect(normalQuestions).toHaveLength(12);
-    const finale = result.battles.find(
-      (battle) => battle.cityId === cityData.id && battle.scope === "city_finale",
-    )!;
-    expect(finale.landmarkId).toBeNull();
-    expect(finale.cityId).toBe("milano");
-    expect(result.quizzes[finale.quizId].questions).toHaveLength(5);
-    expect(
-      result.tourism.landmarks.some(
-        (landmark) => landmark.battleId === finale.id,
-      ),
-    ).toBe(false);
-    expect(result.battleScenarios).toBeGreaterThan(129);
+    // The finale's quiz is its scene (docs/17 stage 2c-3a).
+    expect(milanFinale(result).quiz).toHaveLength(5);
   });
 
-  it("allows five questions and no landmark only for a city finale", async () => {
+  it("allows the sightseeing stops in any order while the finale waits for every landmark's scene", async () => {
     const result = await buildContent(fixture, false);
-    const boss = result.battles.find(
-      (battle) => battle.cityId === cityData.id && battle.scope === "city_finale",
-    )!;
-    const quiz = result.quizzes[boss.quizId];
-    expect(() => quizSchema.parse({ ...quiz, scope: undefined })).toThrow("A normal quiz needs three questions; a city finale needs five");
-    expect(() =>
-      quizSchema.parse({ ...quiz, questions: quiz.questions.slice(0, 3) }),
-    ).toThrow("A normal quiz needs three questions; a city finale needs five");
-    expect(() =>
-      battleSchema.parse({ ...boss, landmarkId: "last_supper" }),
-    ).toThrow("Only a city finale has no landmark; it names its city");
-    const ordinary = result.battles.find((battle) => battle.landmarkId !== null)!;
-    expect(() =>
-      battleSchema.parse({ ...ordinary, landmarkId: null }),
-    ).toThrow("Only a city finale has no landmark; it names its city");
-  });
-
-  it("rejects a finale quiz from another city", async () => {
-    await changeCatalogEntry(fixture, "battles/catalog.json", "battles", "milano_city_boss_01", (finale: { scope?: string; cityId?: string }) => {
-      expect(finale.scope).toBe("city_finale");
-      finale.cityId = "unknown_city";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "City finale quiz mismatch",
-    );
-  });
-
-  it("allows the sightseeing stops in any order while requiring all four for the finale", () => {
-    const check = (journey: ReturnType<typeof journeySchema.parse>) => validateJourney(
-      journey,
-      cityData,
-      tourismCatalogSchema.parse(tourismData).landmarks,
-      battleCatalogSchema.parse(battleData).battles,
-    );
-    const journey = milanJourney();
-    const stops = journey.episodes.filter((episode) => episode.kind !== "city_finale");
-    expect(stops).toHaveLength(4);
-    expect(stops.every((episode) => episode.requiredEpisodeIds.length === 0)).toBe(true);
-    expect(() => check(journey)).not.toThrow();
-    const valid = milanJourney();
-    valid.episodes.at(-1)!.requiredEpisodeIds = [valid.episodes.at(-2)!.id];
-    expect(() => check(valid)).toThrow(
-      "require every sightseeing episode",
-    );
-  });
-
-  it("rejects a circular route", async () => {
-    await changeCatalogEntry(fixture, "progression/journey.json", "episodes", "milano_galleria_episode", (episode: { requiredEpisodeIds: string[] }) => {
-      episode.requiredEpisodeIds = ["milano_last_supper_episode"];
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "unordered episode prerequisite",
-    );
+    const sceneIds = result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id)
+      .flatMap((landmark) => landmarkSceneId(landmark.id) ?? []);
+    const waitsFor = (when: unknown) => sceneIds.filter((sceneId) => JSON.stringify(when ?? {}).includes(`"sceneDone":"${sceneId}"`));
+    for (const sceneId of sceneIds) expect(waitsFor(result.scenes.scenes.find((scene) => scene.id === sceneId)!.when)).toEqual([]);
+    expect(waitsFor(milanFinale(result).when).sort()).toEqual([...sceneIds].sort());
   });
 
   it("validates different relationship-aware epilogues without making anyone a couple", async () => {
     const result = await buildContent(fixture, false);
-    const finale = result.journey.episodes.find(
-      (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
-    )!;
-    const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length +
-      getCities().filter((city) => city.arrivalStoryId).length;
-    expect(result.epilogueScenarios).toBe(8 * cityConversations);
+    // The epilogue is a scene of the city: the one with `# on_done: clear`, which the finale's scene opens by its head's then:.
+    const epilogues = result.scenes.scenes.filter((scene) => scene.done.clear);
+    expect(result.epilogueScenarios).toBe(8 * epilogues.length);
     const versions: string[] = [];
     for (const [stage, dating] of [
       [1, false],
@@ -161,12 +79,12 @@ describe("Milan city content", () => {
       [4, true],
     ] as const) {
       // The epilogue is a knot of the finale's place file: its file's story, started at the knot as the game starts it.
-      const { storyId, path: knot } = splitStoryAddress(finale.epilogueStoryId!);
-      const story = new Story(result.stories[storyId]);
+      const knot = epilogues.find((scene) => scene.cityId === cityData.id)!.story.knot!;
+      const story = new Story(sceneStory(result, knot));
       // The Darsena's file calls cond("…") in the confession (the game binds it for every scene); the epilogue's
       // versions depend on the relationship only, so the epilogue itself never asks it.
       story.BindExternalFunction("cond", (text: unknown) => { throw new Error(`The epilogue reads cond("${String(text)}")`); }, true);
-      if (knot !== undefined) story.ChoosePathString(knot);
+      story.ChoosePathString(knot);
       story.variablesState.$("romance_stage", stage);
       story.variablesState.$("ending_reached", dating);
       const lines: string[] = [];
@@ -177,29 +95,19 @@ describe("Milan city content", () => {
     expect(new Set(versions).size).toBe(3);
   });
 
-  const epilogueInk = (body: string) => compileInk(
-    [
-      'VAR player_name = "名前"',
-      'VAR heroine_name = "名前"',
-      'VAR player_address = "名前さん"',
-      "VAR romance_stage = 1",
-      "VAR ending_reached = false",
-      body,
-    ].join("\n"),
-  );
-  const epilogueContext = { effectIds: ["forbidden"], backgroundIds: [], emotionIds: [] };
-
-  it.each([
-    ["# effect: forbidden\n不正な効果。\n-> END", "cannot grant"],
-    ["* [交際する]\n    自動的に進める。\n    -> END", "linear conversation"],
+  it("accepts an English line and a long epilogue (no length limit by kind: decisions 28 and 38), and stops an endless loop", async () => {
+    // Milan's epilogue: a knot of the Darsena's place file.
+    const file = path.join(fixture, storySourceFile("places/milano_darsena"));
+    const original = await readFile(file, "utf8");
+    const line = "放送が終わったダルセナで、彼女は左の掌を開いた。さっきの網目はもう消えている。";
+    expect(original.split(line)).toHaveLength(2);
+    const long = Array.from({ length: 120 }, (_, index) => `長いエピローグの${index + 1}行目。`).join("\n");
+    await writeFile(file, original.replace(line, `${line}\nOnly English.\n${long}`));
+    await expect(buildContent(fixture, false)).resolves.toBeDefined();
     // A loop with no choice and no end (decision 38): the one length check left.
-    ["- (again)\n輪の中の一行。\n-> again", "Story reads more than 1000 lines without a choice or an end"],
-  ])(
-    "forbids epilogue effects, choices and endless loops: %s",
-    (body, message) => {
-      expect(() => validateEpilogue(epilogueInk(body), epilogueContext)).toThrow(message);
-    },
-  );
+    await writeFile(file, original.replace(line, `${line}\n- (again)\n輪の中の一行。\n-> again`));
+    await expect(buildContent(fixture, false)).rejects.toThrow("Story reads more than 1000 lines without a choice or an end");
+  }, 120000);
 
   it("accepts the protagonist's and an opponent's lines in a city arrival (decision 36)", async () => {
     // India's Delhi arrival is the first knot of the hotel's place file (GT-3a).
@@ -210,21 +118,19 @@ describe("Milan city content", () => {
     expect(result.epilogueScenarios).toBeGreaterThan(0);
   });
 
-  it("accepts an English epilogue line and a long epilogue (no length limit by kind: decisions 28 and 38)", () => {
-    expect(validateEpilogue(epilogueInk("Only English.\n-> END"), epilogueContext)).toBeGreaterThan(0);
-    const long = Array.from({ length: 120 }, (_, index) => `長いエピローグの${index + 1}行目。`).join("\n");
-    expect(validateEpilogue(epilogueInk(`${long}\n-> END`), epilogueContext)).toBeGreaterThan(0);
-  });
-
-  it("keeps the city date gated while allowing every unplayed normal date after the relationship ending", async () => {
+  it("keeps the city date gated, and makes every date a map scene the others do not wait for (docs/17 stage 4b)", async () => {
     const result = await buildContent(fixture, false);
-    const date = result.dates.find((item) => item.id === "milano_city_date_01")!;
-    expect(date.when).toEqual({ all: [{ episodesCompleted: { city: "milano", atLeast: 1 } }, { cityCompleted: "milano" }] });
-    expect(date.choiceCount).toBe(2);
-    const normalDates = result.dates.filter((item) => item.kind === "normal");
-    expect(normalDates.length).toBeGreaterThan(1);
-    expect(normalDates.every((item) => item.allowAfterEnding)).toBe(true);
-    // Unlocking ordinary destinations does not require this city-specific date.
-    expect(normalDates.every((item) => !JSON.stringify(item.when ?? {}).includes(`"datePlayed":"${date.id}"`))).toBe(true);
+    const milan = result.scenes.scenes.filter((scene) => scene.cityId === cityData.id);
+    const dateIds = cityDateSceneIds(cityData.id);
+    const date = milan.find((item) => item.id === "milano_city_date_01")!;
+    expect(dateIds).toContain(date.id);
+    expect(date).toMatchObject({ at: [], when: { all: [{ count: { name: "milano_stories", atLeast: 1 } }, { cityCompleted: "milano" }] },
+      done: { counts: ["dates"] } });
+    // Every date's map event starts a scene of its ID without # at:.
+    const dates = milan.filter((scene) => dateIds.includes(scene.id));
+    expect(dates.map((scene) => scene.id).sort()).toEqual([...dateIds].sort());
+    expect(dates.every((scene) => !scene.at.length)).toBe(true);
+    // Unlocking the other dates does not require this city-specific date.
+    expect(dates.every((scene) => !JSON.stringify(scene.when ?? {}).includes(`"sceneDone":"${date.id}"`))).toBe(true);
   });
 });

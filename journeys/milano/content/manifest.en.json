@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "order": 20,
+  "id": "milano",
+  "nameJa": "Milan",
+  "status": "available",
+  "english": "available",
+  "cities": [
+    {
+      "id": "milano",
+      "nameJa": "Milan"
+    }
+  ],
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "unitJa": "euros",
+    "unit": "whole"
+  },
+  "intercityModes": [],
+  "transportModes": [
+    {
+      "id": "tram",
+      "nameJa": "Tram",
+      "movingJa": "Riding the tram",
+      "kind": "tram"
+    },
+    {
+      "id": "taxi",
+      "nameJa": "Taxi",
+      "movingJa": "In a taxi",
+      "kind": "car"
+    }
+  ],
+  "titleArt": {
+    "imagePath": "assets/tourism/duomo-milano.webp",
+    "captionJa": "Milan / The Duomo"
+  },
+  "openingMovie": {
+    "videoPath": "assets/movies/milano_opening.mp4",
+    "credits": [
+      {
+        "useJa": "写真：ドゥオモ（ミラノ大聖堂）の正面",
+        "titleJa": "Milan Cathedral, Façade, 2025.jpg",
+        "author": "Julian Lupyan",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral,_Fa%C3%A7ade,_2025.jpg",
+        "changesJa": "Wikimedia Commons の 1920×1291px 版の下を少し切り（縦0〜1280px）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：ガッレリア・ヴィットーリオ・エマヌエーレ2世",
+        "titleJa": "Galleria Vittorio Emanuele II, Milan, interior.jpg",
+        "author": "Gerda Arendt",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II,_Milan,_interior.jpg",
+        "changesJa": "ゲームの観光写真（2200×1641px）の左右の端（店の名前）と下を切り（横6〜94%、縦0〜88.5%）、1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：スカラ座",
+        "titleJa": "Exterior Teatro Alla Scala high quality 01.jpg",
+        "author": "John Picken",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
+        "changesJa": "ゲームの観光写真（1600×1025px）の左右を少し切り（横2〜98%）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：スフォルツェスコ城",
+        "titleJa": "Veduta del Castello Sforzesco di Milano.jpg",
+        "author": "Meri Valenti (TCI)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Veduta_del_Castello_Sforzesco_di_Milano.jpg",
+        "changesJa": "Wikimedia Commons の 1920×1440px 版の上下を切り（縦86〜1366px）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：サンタ・マリア・プレッソ・サン・サティロ教会の内部",
+        "titleJa": "Santa Maria presso San Satiro (Milan) - Interior (1).jpg",
+        "author": "Radosław Botev",
+        "license": "CC BY 3.0 PL",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_presso_San_Satiro_(Milan)_-_Interior_(1).jpg",
+        "changesJa": "Wikimedia Commons の 1920×1440px 版を 1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：ナヴィリオ・グランデ",
+        "titleJa": "Naviglio Grande.jpg",
+        "author": "Wynyard",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Naviglio_Grande.jpg",
+        "changesJa": "Wikimedia Commons の 1920×1370px 版の下を切り（縦0〜1280px）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：レオナルド・ダ・ヴィンチ『最後の晩餐』",
+        "titleJa": "Last Supper by Leonardo da Vinci.jpg",
+        "author": "レオナルド・ダ・ヴィンチ（写真：Paris Orlando）",
+        "license": "パブリックドメイン（Public Domain Mark 1.0 / PD-Art）",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://commons.wikimedia.org/wiki/File:Last_Supper_by_Leonardo_da_Vinci.jpg",
+        "changesJa": "ゲームの観光写真（2560×1422px）を 2000×1111px に縮小。動画では、広間の突き当たりの壁として遠近法で描き、白から浮かび上がらせている。消失点（天井の梁の線が交わる所。写真の 1280, 718px）の上に光の点と輪を重ねる。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "音楽",
+        "titleJa": "Brandenburg Concerto No. 4 in G, Movement I (Allegro), BWV 1049",
+        "author": "Kevin MacLeod",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedAt": "2026-11-30",
+        "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100303",
+        "creditJa": "\"Brandenburg Concerto No. 4 in G, Movement I (Allegro), BWV 1049\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+        "changesJa": "曲の頭（最初の音の直前の0.98秒）から15秒を切り出し、終わりの1.2秒を小さくして消した。音の大きさをゲームの音楽にそろえ（約 -20 LUFS）、AAC に変換。"
+      }
+    ]
+  }
+}

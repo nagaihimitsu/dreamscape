@@ -39,13 +39,13 @@ export type BalanceInput = {
   /** The journey's cities in travel order: their travel catalog and settings (the first city's initialBudget: a journey without its own). */
   cities: readonly { cityId: string; initialBudget: number; hotelPlaceId: string; lodgingCost: number; rentals?: readonly { modeId: string; cost: number }[];
     places: readonly { id: string; nameJa: string; access?: "tour" }[];
-    events: readonly { id: string; placeId: string; category: "main" | "date"; titleJa: string; admissionCost?: number }[];
-    routes: readonly { fromPlaceId: string; toPlaceId: string; mode: string; cost: number }[] }[];
+    events: readonly { id: string; placeId: string; titleJa: string; admissionCost?: number }[];
+    routes: readonly { fromPlaceId: string; toPlaceId: string; mode: string; cost: number }[];
+    /** The map events this report calls dates (src/content/map-scene-roles.ts dateMapSceneIds); the others are the main parts. */
+    dateIds: readonly string[] }[];
   tours: readonly { id: string; cityId: string; titleJa: string; offers: readonly { id: string; sellerJa: string; price: number }[];
     steps: readonly ({ kind: "leg" } | { kind: "event"; eventId: string })[] }[];
   scenes: readonly SceneEntry[];
-  episodes: readonly { id: string; cityId: string }[];
-  dates: readonly { id: string; chapterId: string; kind: string; titleJa: string }[];
   romance: { stages: readonly ({ stage: number; minCompletedDates: number } & Record<`min${Capitalize<RelationshipAxis>}`, number>)[];
     confession: { minCompletedDates: number } & Record<`min${Capitalize<RelationshipAxis>}`, number> };
   profiles: readonly BalanceProfile[];
@@ -61,7 +61,7 @@ export type SceneGroup = "main" | "date" | "special_date" | "inserted";
  */
 export type SceneBalance = { scene: SceneEntry; group: SceneGroup; money: Range; rel: AxisRanges; expected: AxisRanges; paths: number; truncated: boolean };
 /** A map event's visit from the hotel and back: its admission and the fares (cheapest, dearest), or a tour's offers. */
-export type EventBalance = { id: string; titleJa: string; category: "main" | "date"; dateKind?: string; placeId: string; admission: number;
+export type EventBalance = { id: string; titleJa: string; date: boolean; confession?: boolean; placeId: string; admission: number;
   trip?: Range; tour?: { id: string; titleJa: string; first: boolean; offers: readonly { id: string; sellerJa: string; price: number }[] }; cost: Range };
 export type CityBalance = {
   cityId: string; nameJa: string;
@@ -72,6 +72,7 @@ export type CityBalance = {
   rel: { main: AxisRanges; inserted: AxisRanges; dates: AxisRanges; specialDates: AxisRanges };
   /** The expected change of the main parts, inserted scenes and normal dates (SceneBalance's `expected`). */
   expected: AxisRanges;
+  /** The city's scenes that count a date (`# on_done: count dates`; the count the romance stages and the confession read). */
   normalDates: number;
   /** After this city: without dates (main parts and inserted scenes), with every normal date, and that one's expected change. */
   cumulative: { withoutDates: AxisRanges; withDates: AxisRanges; expected: AxisRanges; dates: number; spend: Range };
@@ -181,13 +182,15 @@ const paid = (money: Range): Range => range(-money.max, -money.min);
 
 function cityBalance(input: BalanceInput, city: BalanceInput["cities"][number]): Omit<CityBalance, "cumulative"> {
   const nameJa = input.journey.cities.find((item) => item.id === city.cityId)?.nameJa ?? city.cityId;
-  const dateOf = (id: string) => input.dates.find((date) => date.id === id);
+  const cityScenes = input.scenes.filter((scene) => scene.cityId === city.cityId);
+  // A map scene is its map event's (docs/17 stage 2b): a date's is a date, a confession scene's a special one (stage 4b).
+  const confessionAt = (id: string) => !!cityScenes.find((scene) => scene.id === id)?.confession;
   const events = city.events.map((event): EventBalance => {
     const place = city.places.find((item) => item.id === event.placeId);
     const tour = input.tours.find((item) => item.cityId === city.cityId && item.steps.some((step) => step.kind === "event" && step.eventId === event.id));
-    const date = event.category === "date" ? dateOf(event.id) : undefined;
-    const base = { id: event.id, titleJa: event.titleJa, category: event.category, placeId: event.placeId, admission: event.admissionCost ?? 0,
-      ...(date && date.kind !== "normal" ? { dateKind: date.kind } : {}) };
+    const date = city.dateIds.includes(event.id);
+    const base = { id: event.id, titleJa: event.titleJa, date, placeId: event.placeId, admission: event.admissionCost ?? 0,
+      ...(date && confessionAt(event.id) ? { confession: true } : {}) };
     if (place?.access === "tour" && tour) {
       // A tour's price includes its admissions and rides: counted once, at its first event step.
       const first = tour.steps.find((step): step is { kind: "event"; eventId: string } => step.kind === "event")?.eventId === event.id;
@@ -198,24 +201,22 @@ function cityBalance(input: BalanceInput, city: BalanceInput["cities"][number]):
     const trip = hotelRoundTrip(city, event.placeId);
     return { ...base, ...(trip ? { trip } : {}), cost: add(range(base.admission), trip ?? range(0)) };
   });
-  const groupOf = (scene: SceneEntry): SceneGroup => scene.kind === "date"
-    ? (dateOf(scene.main && "date" in scene.main ? scene.main.date : "")?.kind ?? "normal") === "normal" ? "date" : "special_date"
-    : scene.kind === "talk" || scene.kind === "encounter" || scene.kind === "tour_leg" ? "inserted" : "main";
-  const scenes = input.scenes.filter((scene) => scene.cityId === city.cityId).map((scene) => sceneBalance(scene, groupOf(scene), input));
+  const groupOf = (scene: SceneEntry): SceneGroup => !events.some((event) => event.id === scene.id) ? "inserted"
+    : city.dateIds.includes(scene.id) ? (scene.confession ? "special_date" : "date") : "main";
+  const scenes = cityScenes.map((scene) => sceneBalance(scene, groupOf(scene), input));
   const scenesOf = (...groups: SceneGroup[]) => scenes.filter((scene) => groups.includes(scene.group));
   const spendOf = (items: readonly SceneBalance[]) => sum(items.map((item) => paid(item.money)));
-  const mainVisits = sum(events.filter((event) => event.category === "main").map((event) => event.cost));
-  const dateVisits = sum(events.filter((event) => event.category === "date").map((event) => event.cost));
+  const mainVisits = sum(events.filter((event) => !event.date).map((event) => event.cost));
+  const dateVisits = sum(events.filter((event) => event.date).map((event) => event.cost));
   const spend = { mainVisits, dateVisits, mainScenes: spendOf(scenesOf("main")), dateScenes: spendOf(scenesOf("date", "special_date")), inserted: spendOf(scenesOf("inserted")),
     rentals: range(0, (city.rentals ?? []).reduce((total, rental) => total + rental.cost, 0)) };
   const total = sum(Object.values(spend));
-  const cityDates = input.dates.filter((date) => date.chapterId === city.cityId);
   const relOf = (...groups: SceneGroup[]) => sumAxes(scenesOf(...groups).map((item) => item.rel));
   return {
     cityId: city.cityId, nameJa, events, scenes, spend: { ...spend, total },
     rel: { main: relOf("main"), inserted: relOf("inserted"), dates: relOf("date"), specialDates: relOf("special_date") },
     expected: sumAxes(scenesOf("main", "inserted", "date").map((item) => item.expected)),
-    normalDates: cityDates.filter((date) => date.kind === "normal").length,
+    normalDates: cityScenes.filter((scene) => scene.done.counts?.includes("dates")).length,
   };
 }
 
@@ -315,9 +316,9 @@ export function formatJourneyBalance(input: BalanceInput, report: JourneyBalance
 
   for (const city of report.cities) {
     out.push(`## ${city.nameJa}（${city.cityId}）`, "");
-    out.push(`### 訪問（travel/${city.cityId}.json、tours/）`, "");
+    out.push(`### 訪問（cities/${city.cityId}/${city.cityId}.data.json の travel・tours）`, "");
     table(["イベント", "種類", "入場料", "往復の運賃", "ツアー", "訪問の計"], city.events.map((event) => [
-      `${event.titleJa}（${event.id}）`, event.category === "main" ? "本筋" : event.dateKind ? `デート（${event.dateKind}）` : "デート",
+      `${event.titleJa}（${event.id}）`, !event.date ? "本筋" : event.confession ? "デート（告白）" : "デート",
       money(event.admission), event.tour ? "（ツアー）" : event.trip ? moneyRange(event.trip) : "経路なし",
       event.tour ? `${event.tour.id}：${event.tour.offers.map((offer) => `${offer.sellerJa} ${money(offer.price)}`).join("、")}${event.tour.first ? "" : "（最初の見学で数える）"}` : "",
       moneyRange(event.cost)]));

@@ -88,11 +88,11 @@ export function offlineEntryMark(snapshot: OfflineSnapshot): string | null {
 
 /**
  * The title's line under the journey choice: only without a network, on a device that keeps a journey, when the chosen
- * one is not kept (its code opens, its pictures and sounds do not).
+ * one is not kept (its pack is not kept either since 編パック計画の段階2d: it does not open).
  */
 export function offlineTitleHint(snapshot: OfflineSnapshot, online: boolean, journeyId: string): string | null {
   return !online && snapshot.installed.length > 0 && !snapshot.installed.includes(journeyId)
-    ? t("この旅行編は端末に入っていないため、通信がないと絵や音が出ません。") : null;
+    ? t("この旅行編は端末に入っていないため、通信がないと遊べません。") : null;
 }
 
 /** The short word under the header for what happened to a journey's loading while the player was elsewhere in the game. */

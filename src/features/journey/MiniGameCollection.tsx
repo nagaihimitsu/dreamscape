@@ -1,10 +1,11 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { scenes, tagContext } from "../../content";
-import usesJson from "../../content/generated/minigame-uses.json";
+import { gameCatalog } from "../../content/game-catalogs";
 import { getJourneyForCity } from "../../content/journeys";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { Modal, ModalTitle } from "../../components/Modal";
+import { SceneDress } from "../../components/scene-dress";
 import { holdTaps } from "../../components/tap-hold";
 import type { GameState } from "../../domain/game";
 import { playerLatinName } from "../../domain/name-romaji";
@@ -12,21 +13,21 @@ import type { AnyMiniGameDefinition } from "../../minigames/contract";
 import { ChoicePoint, type MiniGameStageCast } from "../../minigames/host/ChoicePoint";
 import { MiniGameProvider, MiniGameSlot, type MiniGameEnvironment } from "../../minigames/host/MiniGameProvider";
 import { miniGameDefinition } from "../../minigames/registry";
-import { miniGameUseListSchema, miniGameUseTag, type MiniGameUse } from "../../minigames/uses";
+import { miniGameUseTag, type MiniGameUse } from "../../minigames/uses";
 import { withNames } from "../romance/names";
 import { collectionGames, lookSceneId } from "./minigame-collection";
 import { sceneGroup } from "./music-room";
 import { SCENE_NAMES } from "./scene-names";
-import "../romance/romance-scene.css";
-import "./encounter.css";
+import "../../components/stage-cast.css";
+import "../conversation/conversation.css";
 import "./minigame-collection.css";
 import { t } from "../../i18n";
 
-/** content:build's list of where the stories play each game (scripts/scene-walk.ts); unreadable, the collection is empty. */
-const USES: readonly MiniGameUse[] = (() => {
-  const parsed = miniGameUseListSchema.safeParse(usesJson as unknown);
-  return parsed.success ? parsed.data : [];
-})();
+/**
+ * content:build's list of where the stories play each game (scripts/scene-walk.ts), of the journeys loaded
+ * (src/content/game-catalogs.ts; written in its schema's form).
+ */
+const USES = gameCatalog<readonly MiniGameUse[]>("minigame-uses.json");
 
 /** The stages opened in this page's life: each play's looks (its seed) differ from the last one's, never its outcome. */
 let stagesOpened = 0;
@@ -57,11 +58,17 @@ export function MiniGameCollection({ game, play, onClose }: { game: GameState; p
     const journey = getJourneyForCity(game.currentCityId);
     const cityIds = journey?.cities.map((city) => city.id) ?? [game.currentCityId];
     const sceneOf = (sceneId: string) => scenes.find((scene) => scene.id === sceneId);
-    return collectionGames(USES, (sceneId) => sceneOf(sceneId)?.cityId, cityIds).flatMap(({ use, cityId }) => {
+    // A scene of the journey's scenario (journey.ink; docs/16 stage 4a-2) runs in any city: listed first, named without a city.
+    const cityOf = (sceneId: string) => {
+      const scene = sceneOf(sceneId);
+      return scene?.cityId ?? (scene?.journeyId !== undefined && scene.journeyId === journey?.id ? cityIds[0] : undefined);
+    };
+    return collectionGames(USES, cityOf, cityIds).flatMap(({ use, cityId }) => {
       const definition = miniGameDefinition(use.game);
       const scene = sceneOf(use.sceneId);
       if (!definition || !scene) return [];
-      const whereJa = t("{city}・{place}", { city: SCENE_NAMES.city(cityId), place: withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game) });
+      const placeJa = withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game);
+      const whereJa = scene.cityId === undefined ? placeJa : t("{city}・{place}", { city: SCENE_NAMES.city(cityId), place: placeJa });
       return [{ definition, use, cityId, whereJa, lookSceneId: lookSceneId(scene) }];
     });
   }, [game]);
@@ -119,33 +126,36 @@ function MiniGameStage({ entry, game, play, onClose }: { entry: Entry; game: Gam
   }), [game.playerName, game.heroineName, game.playerNameReading, play.auto, play.reduceMotion, play.onQuiet, play.onMusic, onClose, revision]);
   const tag = useMemo(() => miniGameUseTag(use), [use]);
   const cast = useMemo<MiniGameStageCast>(() => ({
-    heroine: { emotion: "neutral", sceneId: entry.lookSceneId, cityId: entry.cityId },
+    heroineEmotion: "neutral",
     ...(use.person ? { person: <CharacterFigure characterId={use.person} /> } : {}),
-  }), [entry.lookSceneId, entry.cityId, use.person]);
+  }), [use.person]);
   // Esc in a play is the host's (中断する where it can be left): the stage stays.
   const escape = () => {
     if (!scene.current?.querySelector(".minigame-layer")) onClose();
   };
   // Opened under the finger on the list: a moment with no press (the start waits for its own guard too).
   return <Modal labelledBy={titleId} onClose={escape} className="minigame-collection-stage" settlePresses>
-    <MiniGameProvider value={environment}>
-      <div ref={scene} className="vn-scene minigame-collection-scene" data-testid="minigame-collection-stage" data-game={definition.id}>
-        <div className="vn-background">{use.bg ? <CanalScene backgroundId={use.bg} /> : null}</div>
-        {/* She stands on the stage, and the person opposite her beside her, as in the story before the game (the encounter's
-            two slots). */}
-        <div className={`vn-character-layer${use.person ? " encounter-character-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
-          <div className={use.person ? "encounter-character-slot encounter-character-heroine" : undefined}>
-            <CharacterPortrait characterId="heroine" sceneId={entry.lookSceneId} cityId={entry.cityId} />
+    {/* Dressed as in the scene the game is in (lookSceneId). */}
+    <SceneDress sceneId={entry.lookSceneId} cityId={entry.cityId}>
+      <MiniGameProvider value={environment}>
+        <div ref={scene} className="vn-scene minigame-collection-scene" data-testid="minigame-collection-stage" data-game={definition.id}>
+          <div className="vn-background">{use.bg ? <CanalScene backgroundId={use.bg} /> : null}</div>
+          {/* She stands on the stage, and the person opposite her beside her, as in the story before the game (the encounter's
+              two slots). */}
+          <div className={`vn-character-layer${use.person ? " vn-cast-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
+            <div className={use.person ? "vn-cast-slot vn-cast-heroine" : undefined}>
+              <CharacterPortrait characterId="heroine" />
+            </div>
+            {use.person && <div className="vn-cast-slot vn-cast-opposite"><CharacterPortrait characterId={use.person} /></div>}
           </div>
-          {use.person && <div className="encounter-character-slot encounter-character-enemy"><CharacterPortrait characterId={use.person} /></div>}
+          <ModalTitle id={titleId} onClose={onClose} className="minigame-collection-band">{definition.titleJa}</ModalTitle>
+          <div className="minigame-collection-window">
+            <p className="minigame-collection-from">{entry.whereJa}</p>
+            <ChoicePoint minigame={tag} ready cast={cast} />
+          </div>
+          <MiniGameSlot />
         </div>
-        <ModalTitle id={titleId} onClose={onClose} className="minigame-collection-band">{definition.titleJa}</ModalTitle>
-        <div className="minigame-collection-window">
-          <p className="minigame-collection-from">{entry.whereJa}</p>
-          <ChoicePoint minigame={tag} ready cast={cast} />
-        </div>
-        <MiniGameSlot />
-      </div>
-    </MiniGameProvider>
+      </MiniGameProvider>
+    </SceneDress>
   </Modal>;
 }

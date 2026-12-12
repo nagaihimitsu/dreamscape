@@ -13,7 +13,6 @@ export const NIGHT_REST_BUTTON_JA = t("休む");
 /** A night action's button on the night screen (the same flow as its control in free time). */
 export function nightActionLabelJa(action: NightAction, about: { nextCityNameJa?: string }): string {
   switch (action) {
-    case "read_epilogue": return t("エピローグを読む");
     case "depart": return t("{city}へ出発", { city: about.nextCityNameJa ?? t("次の街") });
     case "book_tour": return t("ツアーを見る");
     case "cancel_tour": return t("ツアーの予約を取り消す");

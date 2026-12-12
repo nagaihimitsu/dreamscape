@@ -1,6 +1,7 @@
 import { tourSchema, type Tour, type TourLeg } from "../src/content/tour-schemas";
 import { isTourOnlyPlace, type TravelCatalog, type TravelEvent } from "../src/content/travel-schemas";
 import { conditionLeaves, type Condition } from "../src/content/condition-schemas";
+import { isObject } from "../src/content/json-object";
 import type { SceneEntry } from "../src/content/scene-schemas";
 import { DAY_END, DAY_START } from "../src/domain/travel";
 import { displayPath, type ContentSources } from "./content-sources";
@@ -14,8 +15,6 @@ import type { ContentWarning } from "./content-report";
 // time the save cannot hold, an end with no way home, a published placeholder); the rest are
 // warnings (windows, the 21:00 return, desk places, the source mix, the `# then:` cases).
 
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
-
 /** The latest saved minute (game-state-schema.ts travel.minute) and the latest end of a map event's window (activeEvent.endMinute). */
 const LAST_MINUTE = 1980;
 const LAST_EVENT_END = 1320;
@@ -24,18 +23,15 @@ const LAST_EVENT_END = 1320;
 export type TourFile = { file: string; layer: string; tour: Tour };
 
 /**
- * Every tour file, parsed strictly (`schemaVersion: 1`), named after its ID (`tours/<id>.json`),
+ * Every tour (a city data file's `tours`), parsed strictly (`schemaVersion: 1`),
  * each ID once across the journeys. Throws the first problem, naming the file.
  */
 export function parseTourFiles(sources: Pick<ContentSources, "root" | "tourFiles">): TourFile[] {
   const seen = new Map<string, string>();
   return sources.tourFiles.map(({ file, layer, id, data }) => {
     const shown = displayPath(sources.root, file);
-    if (isObject(data) && typeof data.id === "string" && data.id !== id)
-      throw new Error(`ツアーのファイル名がツアーIDと違います（Tour file name differs from its id）: ${shown} のIDは ${JSON.stringify(data.id)} です。` +
-        `ファイル名を ${data.id}.json にしてください。`);
     const parsed = tourSchema.safeParse(data);
-    if (!parsed.success) throw new Error(`Invalid tour ${shown}:\n${schemaIssueLines(parsed.error.issues)}`, { cause: parsed.error });
+    if (!parsed.success) throw new Error(`Invalid tour ${id} in ${shown}:\n${schemaIssueLines(parsed.error.issues)}`, { cause: parsed.error });
     const previous = seen.get(parsed.data.id);
     if (previous) throw new Error(`Duplicate tour ID ${parsed.data.id}: ${previous} and ${shown}`);
     seen.set(parsed.data.id, shown);
@@ -52,14 +48,10 @@ export type TourCheckContent = {
    * scene can be played there yet), whose tours may name events still to be written (`pending_content`).
    */
   cities: readonly { id: string; journeyId?: string; travel: TravelCatalog; hotelPlaceId: string; prototype?: boolean }[];
-  episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId: string }[];
-  /** The special battles (B, C) by battle ID. */
-  storyBattleIds: readonly string[];
-  battles: readonly { id: string; landmarkId: string | null }[];
   /** Journeys published (`status: "available"`; the sample journey aside): their tours keep no placeholder. */
   publishedJourneyIds: ReadonlySet<string>;
-  /** The scene list (generated/scenes.json), for the `# then:` warnings. */
-  scenes: readonly Pick<SceneEntry, "id" | "cityId" | "at" | "priority" | "then" | "options" | "main">[];
+  /** The scene list (generated/scenes.json): the map scenes an event step opens, and the `# then:` warnings. */
+  scenes: readonly Pick<SceneEntry, "id" | "kind" | "cityId" | "at" | "priority" | "then" | "options">[];
 };
 
 /** A tour's steps with their times from 09:00 at the hotel (the schedule continueTour follows; src/domain/tour.ts). */
@@ -76,7 +68,7 @@ function placeholders(value: unknown, at = ""): string[] {
 
 /** Whether a condition names a seen (or finished) encounter or scene: an introduction comes from meeting someone (decision 9). */
 const namesSeenScene = (condition: Condition | undefined) => !!condition &&
-  conditionLeaves(condition).some((leaf) => "encounterSeen" in leaf || "encounterCompleted" in leaf);
+  conditionLeaves(condition).some((leaf) => "sceneSeen" in leaf || "sceneDone" in leaf);
 
 const sourceMix = (sources: readonly { claimType: string }[]) =>
   sources.some((source) => source.claimType === "documented_fact") && sources.some((source) => source.claimType === "hypothesis");
@@ -93,7 +85,8 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
   /** The places a tour's leg goes to (a tour-only place may be a stop on the way, told by its legs' scenes; 2026-11-29). */
   const legPlaces = new Set(content.tours.flatMap(({ tour }) => tour.steps.flatMap((step) => (step.kind === "leg" ? [`${tour.cityId}/${step.toPlaceId}`] : []))));
   for (const { file, layer, tour } of content.tours) {
-    const shown = displayPath(content.root, file);
+    // The tour and its data file (a city's data file holds all its tours).
+    const shown = `${tour.id}（${displayPath(content.root, file)} の tours）`;
     const fail = (message: string) => errors.push(`${message}: ${shown}`);
     const city = content.cities.find((item) => item.id === tour.cityId);
     if (!city) { fail(`ツアーの都市 ${tour.cityId} がありません（Unknown tour city）`); continue; }
@@ -131,11 +124,11 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       if (event.placeId !== place) fail(`行程 ${step.id} の出来事 ${event.id} は、ツアーがいる地点 ${place} ではなく ${event.placeId} の出来事です（Event step away from the tour's place）`);
       if (!isTourOnlyPlace(placeOf(event.placeId)))
         fail(`行程 ${step.id} の出来事 ${event.id} はツアー専用の地点（"access": "tour"）の出来事ではありません（Tour event at a normal place）`);
-      const episode = content.episodes.find((item) => item.id === event.id);
-      const special = content.storyBattleIds.includes(event.id);
+      // A map scene (docs/17 stage 3c-2): the scene without # at: of the event's ID, in the tour's city.
+      const mapScene = content.scenes.some((scene) => scene.id === event.id && scene.kind === "scene" && !scene.at.length && scene.cityId === tour.cityId);
       // An event still to be written opens nothing; in a prototype city no tour can run yet (as its map events wait), so it waits too.
-      if (event.contentStatus === "pending_content" ? !city.prototype : event.category !== "main" || (episode ? episode.kind !== "episode" : !special))
-        fail(`行程 ${step.id} の出来事 ${event.id} は、観光地のエピソードか特殊戦にしてください（都市フィナーレ・デート・制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
+      if (event.contentStatus === "pending_content" ? !city.prototype : !mapScene)
+        fail(`行程 ${step.id} の出来事 ${event.id} は、地図から行く場面（同じIDの # at: のない場面）にしてください（制作中の出来事はツアーで開けません）（Invalid tour event kind）`);
       const end = minute + event.activityMinutes;
       timed.push({ index, from: place, to: place, start: minute, end, event });
       if (end > LAST_EVENT_END) fail(`行程 ${step.id} は ${clock(end)} に終わります。地図の出来事は22:00までに終わる必要があります（Tour event ends after 22:00）`);
@@ -176,7 +169,7 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       }
       if (offer.channel === "introduced" && !namesSeenScene(offer.when))
         warn(`Introduced tour offer without its introduction: ${shown} offer ${offer.id} is "introduced" but its when names no seen scene ` +
-          "(encounterSeen or encounterCompleted; decision 9; not stopped)");
+          "(sceneSeen or sceneDone; decision 9; not stopped)");
       if (!sourceMix(offer.sources))
         warn(`Tour offer sources: ${shown} offer ${offer.id} has no documented_fact or no hypothesis source (a price is a game value ` +
           "built from documented prices; not stopped)");
@@ -202,15 +195,15 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
 
 /**
  * The `# then:` cases a tour skips (A20, tour design §2.6): a hotel scene after the night (`# priority:` +N) with a then: in a city
- * that has a tour does not run its then: on a booked tour's morning; a then: at a tour event step's visit (its inserted scenes and
- * its guide's and battle's heads) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
+ * that has a tour does not run its then: on a booked tour's morning; a then: at a tour event step's map scene (it and its inserted
+ * scenes) or at a tour's step itself (`# at: tour <tour> <step>`, tour stages 2b, 3) never runs while the tour
  * runs. Both only warn: the game refuses the then: and goes on.
  */
-export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "episodes" | "battles" | "scenes">): ContentWarning[] {
+export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tours" | "cities" | "scenes">): ContentWarning[] {
   const warnings: ContentWarning[] = [];
   const hasThen = (scene: TourCheckContent["scenes"][number]) => !!scene.then || scene.options.some((option) => !!option.then);
   const tourCities = new Set(content.tours.map((item) => item.tour.cityId));
-  for (const scene of content.scenes.filter((item) => tourCities.has(item.cityId) && hasThen(item)))
+  for (const scene of content.scenes.filter((item) => item.cityId !== undefined && tourCities.has(item.cityId) && hasThen(item)))
     if (scene.at.some((moment) => "hotel" in moment) && typeof scene.priority === "number" && scene.priority > 0)
       warnings.push({ kind: "tour-note", message: `Then: on a booked tour's morning: the hotel scene ${scene.id} (after the night) has a then:, ` +
         `and ${scene.cityId} has a tour; on the morning a booked tour starts the then: does not run (A20; not stopped)` });
@@ -219,14 +212,10 @@ export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tour
     for (const step of tour.steps) {
       if (step.kind !== "event") continue;
       const event = travel?.events.find((item) => item.id === step.eventId);
-      const episode = content.episodes.find((item) => item.id === step.eventId);
-      const battleId = episode?.battleId ?? step.eventId;
-      const landmarkId = episode?.landmarkId ?? content.battles.find((item) => item.id === battleId)?.landmarkId ?? undefined;
-      const atVisit = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (
-        scene.at.some((moment) => ("visit" in moment && (moment.visit === landmarkId || moment.visit === "any")) || ("place" in moment && moment.place === event?.placeId)) ||
-        (!!scene.main && (("guide" in scene.main && scene.main.guide === landmarkId) || ("battle" in scene.main && scene.main.battle === battleId))));
-      for (const scene of content.scenes.filter((item) => hasThen(item) && atVisit(item)))
-        warnings.push({ kind: "tour-note", message: `Then: during a tour: the scene ${scene.id} at the visit of ${step.eventId} has a then:, and that visit ` +
+      const atEvent = (scene: TourCheckContent["scenes"][number]) => scene.cityId === tour.cityId && (scene.id === step.eventId ||
+        scene.at.some((moment) => ("scene" in moment && moment.scene === step.eventId) || ("place" in moment && moment.place === event?.placeId)));
+      for (const scene of content.scenes.filter((item) => hasThen(item) && atEvent(item)))
+        warnings.push({ kind: "tour-note", message: `Then: during a tour: the scene ${scene.id} at the map event ${step.eventId} has a then:, and that event ` +
           `is step ${step.id} of the tour ${tour.id}; while a tour runs the then: is refused (the tour goes on; not stopped)` });
     }
     for (const scene of content.scenes.filter((item) => hasThen(item) && item.at.some((moment) => "tour" in moment && moment.tour === tour.id)))

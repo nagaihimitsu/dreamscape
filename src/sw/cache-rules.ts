@@ -8,6 +8,7 @@
  */
 // With its extension: vite.config.ts loads this module through scripts/service-worker-build.ts (Vite's native config loader asks for it).
 import { DOWNLOAD_PARAM } from "../offline/state.ts";
+import { PACK_PATH } from "../content/pack-paths.ts";
 
 export type CacheRule =
   /**
@@ -15,9 +16,12 @@ export type CacheRule =
    * and the page's own requests for the files 「オフラインで遊ぶ」 keeps (DOWNLOAD_PARAM: always the network, never kept here).
    */
   | "pass"
-  /** The page (index.html, any query), the manifest, the licence list, the icons: the network first, so a new version shows; the last copy when offline. */
+  /** The page (index.html, any query), the manifest, the licence list, the icons, the list of the journeys: the network first, so a new version shows; the last copy when offline. */
   | "network-first"
-  /** A built file named after its content (`assets/<name>-<hash>.<ext>`, Vite's output): it never changes, so the cache first. */
+  /**
+   * A built file named after its content (`assets/<name>-<hash>.<ext>`, Vite's output; a journey's pack,
+   * `journeys/<journeyId>/pack-<hash>.json`): it never changes, so the cache first.
+   */
   | "code"
   /** A served picture, sound or font (`assets/…`): the cache first, until a build changes any of them (the media cache's version). */
   | "media";
@@ -31,18 +35,19 @@ const MOVIE_FILE = /\.(?:mp4|webm|mov)$/iu;
 export function fileRule(path: string): CacheRule {
   if (path === "" || path === "index.html") return "network-first";
   if (MOVIE_FILE.test(path)) return "pass";
-  if (BUILT_FILE.test(path)) return "code";
+  if (BUILT_FILE.test(path) || PACK_PATH.test(path)) return "code";
   if (MEDIA_FILE.test(path)) return "media";
   return "network-first";
 }
 
 /**
  * Whether a path under the scope is one of the game's own: a file beside index.html (the page, the manifest, the
- * icons, the lists) or one under assets/. The game may share its folder with the other pages of a site (placed at the
- * site's root, 2026-11-29): their pages and their files in other folders are none of the worker's.
+ * icons, the lists), one under assets/ or one under journeys/ (the journeys' list and packs, src/content/pack-paths.ts).
+ * The game may share its folder with the other pages of a site (placed at the site's root, 2026-11-29): their pages
+ * and their files in other folders are none of the worker's.
  */
 export function ownPath(path: string): boolean {
-  return !path.includes("/") || path.startsWith("assets/");
+  return !path.includes("/") || path.startsWith("assets/") || path.startsWith("journeys/");
 }
 
 /** What the worker needs to know of a request. */
@@ -75,9 +80,26 @@ export function cacheKey(request: RequestFacts, scope: string): string {
   return url.href;
 }
 
-/** The caches of a version of the game's files: the pages', the built files' and the media's (each version a hash). */
-export function cacheNames(versions: { code: string; media: string }): Record<Exclude<CacheRule, "pass">, string> {
-  return { "network-first": "dreamscape-pages", code: `dreamscape-code-${versions.code}`, media: `dreamscape-media-${versions.media}` };
+/**
+ * The caches of a version of the game's files: the pages', the built files' and the media's. Each version is a hash:
+ * the code's and the engine's media (`code`, `media`) are the worker's own (the build writes them into sw.js); the
+ * journeys' media (`journeysMedia`) is the list of the journeys' (journeysMediaOf), which a journey published alone
+ * changes without a new worker (編パック計画の段階2d): null until the worker has read it.
+ */
+export function cacheNames(versions: { code: string; media: string; journeysMedia: string | null }): Record<Exclude<CacheRule, "pass">, string> {
+  return {
+    "network-first": "dreamscape-pages",
+    code: `dreamscape-code-${versions.code}`,
+    media: `dreamscape-media-${versions.media}-${versions.journeysMedia ?? "none"}`,
+  };
+}
+
+const VERSION = /^[0-9a-f]{16}$/u;
+
+/** The version of the journeys' media a list of the journeys (parsed JSON) names (its `media`), or null. */
+export function journeysMediaOf(value: unknown): string | null {
+  const media = typeof value === "object" && value !== null ? (value as { media?: unknown }).media : undefined;
+  return typeof media === "string" && VERSION.test(media) ? media : null;
 }
 
 /** Whether a cache is the worker's own but not one of `current` (an older version's, removed when a new worker starts). */

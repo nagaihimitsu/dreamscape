@@ -34,7 +34,7 @@ export function validateBackgroundAssets(
 export function validateBackgroundPlaces(backgrounds: Presentation["backgrounds"], placeIds: ReadonlySet<string>): void {
   for (const [backgroundId, background] of Object.entries(backgrounds))
     if (background.placeId && !placeIds.has(background.placeId))
-      throw new Error(`Unknown background place: ${backgroundId}/${background.placeId} (placeId names a place of travel/<cityId>.json; ` +
+      throw new Error(`Unknown background place: ${backgroundId}/${background.placeId} (placeId names a place of a city's travel, cities/<cityId>/<cityId>.data.json; ` +
         "for a place not on the map write placeJa)");
 }
 
@@ -52,14 +52,9 @@ export function validateCharacters(
   references: {
     cities: readonly { id: string; countryCode: string }[];
     emotions: Presentation["emotions"];
-    battleIds: ReadonlySet<string>;
     sceneIds: ReadonlySet<string>;
   },
 ): CharacterImage[] {
-  for (const battleId of Object.keys(characters.battleCharacters ?? {})) {
-    if (!references.battleIds.has(battleId))
-      throw new Error(`Unknown battle ID in character assignment: ${battleId}`);
-  }
   for (const required of ["heroine", "enemy"]) {
     if (!characters.characters.some((character) => character.id === required))
       throw new Error(`Unknown required character ID: ${required}`);

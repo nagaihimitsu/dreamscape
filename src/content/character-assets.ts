@@ -53,6 +53,9 @@ const characterSchema = z.object({
   // smaller, feet where they were (character-portrait.css). Every screen that shows the character follows it.
   figureScale: z.number().min(0.5).max(1.2).optional(),
   variants: z.array(variantSchema),
+  // What someone other than the heroine wears in a scene (2026-12-02): the scene's ID → a costume one of their
+  // variants names (Kamla's pink saree in the Jaipur epilogue). Unlisted scenes keep their first picture.
+  sceneCostumes: z.record(id, id).optional(),
   costumes: z.array(costumeSchema).optional(),
   // The basic outfit belongs to the character, not to a geographical region.
   defaultCostume: id.optional(),
@@ -67,10 +70,9 @@ const wardrobeSchema = z.object({
 export const characterCatalogSchema = z.object({
   schemaVersion: z.literal(1),
   characters: z.array(characterSchema).min(1),
-  battleCharacters: z.record(id, id).optional(),
   expressionIds: z.array(id).min(1).optional(),
   wardrobe: wardrobeSchema.optional(),
-}).strict().superRefine(({ characters, battleCharacters, expressionIds, wardrobe }, context) => {
+}).strict().superRefine(({ characters, expressionIds, wardrobe }, context) => {
   const ids = new Set<string>();
   for (const character of characters) {
     if (ids.has(character.id)) context.addIssue({ code: "custom", message: `Duplicate character ID: ${character.id}` });
@@ -80,6 +82,10 @@ export const characterCatalogSchema = z.object({
       const key = [variant.emotion ?? "", variant.costume ?? "", variant.pose ?? ""].join("/");
       if (selectors.has(key)) context.addIssue({ code: "custom", message: `Duplicate character variant: ${character.id} ${key}` });
       selectors.add(key);
+    }
+    for (const [scene, costume] of Object.entries(character.sceneCostumes ?? {})) {
+      if (!character.variants.some((variant) => variant.costume === costume))
+        context.addIssue({ code: "custom", message: `Unknown scene costume: ${character.id} ${scene}/${costume}` });
     }
     const costumeIds = new Set<string>();
     for (const costume of character.costumes ?? []) {
@@ -104,9 +110,6 @@ export const characterCatalogSchema = z.object({
     }
   }
   if (expressionIds && new Set(expressionIds).size !== expressionIds.length) context.addIssue({ code: "custom", message: "Duplicate expression ID" });
-  for (const [battleId, characterId] of Object.entries(battleCharacters ?? {})) {
-    if (!ids.has(characterId)) context.addIssue({ code: "custom", message: `Unknown character ID for battle ${battleId}: ${characterId}` });
-  }
   if (wardrobe) {
     const heroineCostumes = characters.find((character) => character.id === "heroine")?.costumes ?? [];
     const checkCostume = (costume: string | undefined, pose: string | undefined, source: string) => {
@@ -147,7 +150,10 @@ export type CostumeContext = {
  * country's, then the region's.
  */
 export function resolveCharacterCostume(character: CharacterAsset, wardrobe: Wardrobe | undefined, context: CostumeContext): CharacterSelection {
-  if (character.id !== "heroine") return { costume: context.costume, pose: context.pose };
+  if (character.id !== "heroine") {
+    const sceneCostume = context.sceneId ? character.sceneCostumes?.[context.sceneId] : undefined;
+    return { costume: context.costume ?? sceneCostume, pose: context.pose };
+  }
   const scene = context.sceneId ? wardrobe?.scenes[context.sceneId] : undefined;
   const city = context.cityId ? wardrobe?.cities[context.cityId] : undefined;
   const countryKey = context.countryId ?? city?.country;
@@ -169,11 +175,6 @@ export function resolveCharacterCostume(character: CharacterAsset, wardrobe: War
     ? base?.poses.find((item) => item.id === character.defaultPose)
     : base?.poses[0];
   return base && basePose?.expressions.neutral ? { costume: base.id, pose: basePose.id } : {};
-}
-
-/** Unregistered mappings keep the existing battle-specific fallback artwork. */
-export function battleCharacterId(battleCharacters: Record<string, string> | undefined, battleId: string): string {
-  return battleCharacters && Object.hasOwn(battleCharacters, battleId) ? battleCharacters[battleId] : "enemy";
 }
 
 /** Use the selected pose's neutral before falling back to the existing placeholder. */

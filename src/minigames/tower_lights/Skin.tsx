@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
-import { SE_VOLUME } from "../../audio/se-rules";
+import { useEffect, useRef, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import type { MiniGamePlayProps } from "../contract";
-import { searchPlay, type SearchFieldProps, type SearchSkin } from "../engines/search/EnginePlay";
+import { searchPlayWithWarmup, type SearchFieldProps } from "../engines/search/EnginePlay";
 import { searchFieldMs } from "../engines/search/engine";
-import { useMiniGameKit } from "../host/kit";
+import { searchRaceSkin, useSearchRace, type SearchRaceWords } from "../engines/search/RaceField";
 import {
   TOWER_DRIFTERS, TOWER_ROUNDS, TOWER_TARGETS, TOWER_WARMUP_SPOTS, TOWER_WARMUP_TARGET, towerBlinkOn, towerGameFor, towerHaze, towerRulesFor,
   towerWarmup, type TowerOutcome, type TowerParams, type TowerSpot, type TowerTuning,
@@ -21,30 +20,21 @@ import "./skin.css";
 // lanes), a train stands lit on another (square windows), a third has lamps and no cars; the find is the road bridge across
 // the river with cars on it. The practice (`warmup`) is four boats on the river, the one blinking to find; she says nothing.
 
-/** How long the round just over stays on show, drifting away, with its find's ring (ms). */
-const RECENT_MS = 700;
-/** Her warning this long before her own time runs out. */
-const WARN_BEFORE_MS = 1500;
-/** The find's stop between rounds (the last round's find ends the game: the host's finish comes over it). */
-const FIND_STOP_MS = 80;
-
-/** What she says as a round comes, as she is about to find it, and as she does. */
-const ROUND_CALL_JA = ["動いて、ちかちかするの！", "丘の上の、塔が二本のやつ！", "川をまたぐ、車が流れる橋！"] as const;
-const WARN_JA = "あ……もしかして";
-const HER_FIND_JA = "見つけた！";
-/** What she says when the player found it first. */
-const YOUR_FIND_JA = ["うそ、早い！", "また先に……！", "夜でも目がいいの？"] as const;
-/** Her word for each wrong one looked at: what it is. */
 const WRONG_JA: Readonly<Record<string, string>> = {
   moored: "それは止まってる船。ちかちかもしない", ferry: "動いてるけど、ちかちかしてない", buoy: "ちかちかしてるけど、動かないね", felucca: "それは帆の船。ちかちかしない",
   block: "それは新しいビル。塔がない", minaret_one: "塔は一本だけだよ", dome: "丸い屋根だけ。塔がないね", hotel: "窓の灯りが並んでるだけ",
   riverside: "川ぞいの道。またいでない", rail: "電車みたい。止まってる", lamps: "灯りだけ並んでる。車がいない", flyover: "川までいかない道だよ",
 };
+/** What she says as a round comes, as she finds it, when the player found it first, and for each wrong one (what it is). */
+const WORDS: SearchRaceWords = {
+  roundCallJa: ["動いて、ちかちかするの！", "丘の上の、塔が二本のやつ！", "川をまたぐ、車が流れる橋！"],
+  herFindJa: "見つけた！",
+  yourFindJa: ["うそ、早い！", "また先に……！", "夜でも目がいいの？"],
+  wrongJa: (id) => WRONG_JA[id],
+};
 
 const HINTS_JA = ["動きながら、ちかちか光る灯りを探して押す", "丘の上の、塔が二本ある明かりを探して押す", "川をまたいで、車が流れる橋を探して押す"] as const;
 const WARMUP_HINT_JA = "ちかちかする灯りを探して押す";
-
-const SOUNDS = { found: "clue_new", look: "ui_tap" } as const;
 
 /** Points of light from a fixed seed (the same city every time): `count` dots in a box of the field (percent). */
 function dots(seed: number, count: number, x0: number, x1: number, y0: number, y1: number): { x: number; y: number; s: number }[] {
@@ -151,191 +141,70 @@ function Line({ children }: { children: ReactNode }) {
   return <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="mg-tower-lights-figure mg-tower-lights-line" aria-hidden="true" focusable="false">{children}</svg>;
 }
 
-type Ring = "wrong" | "found" | "pointed" | null;
-interface Recent { round: number; found: boolean; at: number }
-
-const towerFieldFor = (tuning: TowerTuning) => function TowerField({ params, setup, view, live, search, active, frames, still, sound, vibrate }: SearchFieldProps<TowerParams, TowerOutcome>) {
+const towerFieldFor = (tuning: TowerTuning) => function TowerField(props: SearchFieldProps<TowerParams, TowerOutcome>) {
+  const { params, frames } = props;
   const warmup = towerWarmup(params);
   const rounds: readonly (readonly TowerSpot[])[] = warmup ? [TOWER_WARMUP_SPOTS] : TOWER_ROUNDS;
   const targets: readonly number[] = warmup ? [TOWER_WARMUP_TARGET] : TOWER_TARGETS;
-  const round = Math.min(view.round, rounds.length - 1);
-  const ending = view.ending;
-  const kit = useMiniGameKit();
-  const kitRef = useRef(kit);
-  kitRef.current = kit;
-  const play = useRef({ sound, vibrate });
-  play.current = { sound, vibrate };
-  const fieldRef = useRef<HTMLDivElement>(null);
+  const race = useSearchRace(props, { warmup, rounds, targets, words: WORDS });
+  const fieldRef = race.root.ref;
   const haze = useRef<HTMLSpanElement>(null);
-  const latestView = useRef(view);
-  latestView.current = view;
-  const [recent, setRecent] = useState<Recent | null>(null);
+  const latestView = useRef(props.view);
+  latestView.current = props.view;
 
-  // Her words as a round comes and before her own time runs out; the blinking lights on and off; round 2's haze coming and going.
+  // The blinking lights on and off; round 2's haze coming and going.
   useEffect(() => {
-    let called = -1;
-    let warned = -1;
     let blinking: boolean | null = null;
     return frames((ms) => {
       const shown = latestView.current;
       const t = searchFieldMs(shown, ms);
-      const index = shown.round;
       const on = towerBlinkOn(t, tuning);
       if (on !== blinking) {
         blinking = on;
         for (const lamp of fieldRef.current?.querySelectorAll("[data-blink]") ?? []) lamp.toggleAttribute("data-on", on);
       }
-      if (!warmup && !shown.ending) {
-        if (called !== index && t >= 150) {
-          called = index;
-          kitRef.current.react("tease", ROUND_CALL_JA[index]);
-        }
-        const limit = setup.rounds[index]?.limitMs;
-        if (limit !== undefined && warned !== index && t >= limit - WARN_BEFORE_MS) {
-          warned = index;
-          kitRef.current.react("surprise", WARN_JA);
-        }
-      }
-      if (haze.current) haze.current.style.opacity = `${index === 1 && !shown.done[1] ? towerHaze(t, tuning) : 0}`;
+      if (haze.current) haze.current.style.opacity = `${shown.round === 1 && !shown.done[1] ? towerHaze(t, tuning) : 0}`;
     });
-  }, [frames, setup, warmup]);
-
-  // A look: a soft tap and her word for what it is; a find, the chime, a ring and stars; her find, a tap and her word.
-  const roundsOver = useRef(0);
-  useEffect(() => {
-    const last = view.last;
-    const over = view.done.length > roundsOver.current;
-    roundsOver.current = view.done.length;
-    if (!last) return;
-    const index = view.done.length - 1;
-    if (over && !view.done[index].found) {
-      play.current.sound(SOUNDS.look, { volume: SE_VOLUME.normal });
-      if (!warmup) kitRef.current.react("cheer", HER_FIND_JA, { over: true });
-      return;
-    }
-    if (!("spot" in last.action)) return;
-    if (over) {
-      play.current.sound(SOUNDS.found);
-      play.current.vibrate("clue");
-      if (!warmup) kitRef.current.react("surprise", YOUR_FIND_JA[Math.min(index, YOUR_FIND_JA.length - 1)]);
-      return;
-    }
-    play.current.sound(SOUNDS.look);
-    const spot = rounds[round]?.[last.action.spot];
-    if (!warmup && spot && WRONG_JA[spot.id]) kitRef.current.react("tease", WRONG_JA[spot.id]);
-  }, [view.last]); // each action once
-
-  // A round over: its find (or her pointing) shown a moment, drifting away as the next comes.
-  useEffect(() => {
-    const count = view.done.length;
-    if (!count || !view.last) return undefined;
-    const at = view.last.at;
-    setRecent({ round: count - 1, found: view.done[count - 1].found, at });
-    const field = fieldRef.current;
-    const page = field?.ownerDocument;
-    if (count < setup.rounds.length && field && page && (!page.activeElement || page.activeElement === page.body))
-      field.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true });
-    return frames((ms) => { if (ms - at >= RECENT_MS) setRecent((current) => (current?.at === at ? null : current)); });
-  }, [view.done.length]); // each round over once
-
-  // The find's juice, once its ring is drawn: the ring and stars from it (a short stop between rounds).
-  useEffect(() => {
-    if (!recent?.found) return;
-    const found = fieldRef.current?.querySelector<HTMLElement>(`[data-scene="${recent.round}"] [data-target]`) ?? null;
-    kitRef.current.juice.burst(found, "ring");
-    if (recent.round < setup.rounds.length - 1) {
-      kitRef.current.juice.hitStop(FIND_STOP_MS, found);
-      kitRef.current.juice.burst(found, "star", 0.8);
-    }
-  }, [recent?.at]);
-
-  const ringOf = (roundIndex: number, index: number): Ring => {
-    if (roundIndex === round && !view.done[roundIndex] && index !== targets[roundIndex] && view.searched.includes(index)) return "wrong";
-    const over = view.done[roundIndex];
-    if (over && index === targets[roundIndex]) return over.found ? "found" : "pointed";
-    return null;
-  };
+  }, [frames]);
 
   const scene = (roundIndex: number, leaving: boolean) => {
-    const interactive = !leaving && roundIndex === round;
+    const interactive = !leaving && roundIndex === race.round;
     const ground = warmup ? "river" : roundIndex === 1 ? "hill" : roundIndex === 2 ? "bridges" : "river";
     return (
-      <div key={`${roundIndex}-${leaving ? "out" : "in"}`} className="mg-tower-lights-scene" data-scene={roundIndex} data-leaving={leaving || undefined}
-        data-entering={!leaving && roundIndex > 0 && recent?.round === roundIndex - 1 ? true : undefined} aria-hidden={leaving || undefined}>
+      <div key={`${roundIndex}-${leaving ? "out" : "in"}`} className="mg-tower-lights-scene" {...race.sceneMarks(roundIndex, leaving)}>
         <Ground kind={ground} />
         {rounds[roundIndex].map((spot, index) => {
-          const ring = ringOf(roundIndex, index);
           const wide = spot.w !== undefined && spot.h !== undefined;
           const style = {
             left: `${spot.x}%`, top: `${spot.y}%`,
             ...(wide ? { width: `max(44px, ${spot.w}cqw)`, height: `max(44px, ${spot.h}cqw)`, aspectRatio: "auto" } : {}),
           } as CSSProperties;
-          const marks = {
-            "data-ring": ring ?? undefined, "data-target": index === targets[roundIndex] || undefined, "data-spot": spot.id,
-            "data-drift": !warmup && roundIndex === 0 && TOWER_DRIFTERS.includes(spot.id) ? true : undefined,
-            "data-line": wide || undefined,
-          };
-          const drawing = <><Figure id={spot.id} /><span className="mg-tower-lights-ring" /></>;
-          if (!interactive) return <span key={spot.id} className="mg-tower-lights-spot mg-play-object" style={style} {...marks}>{drawing}</span>;
-          const searched = ring === "wrong";
-          return (
-            <button key={spot.id} type="button" className="mg-tower-lights-spot mg-play-object" style={style} {...marks}
-              data-testid={`minigame-spot-${index}`} data-first={index === 0 || undefined}
-              aria-disabled={!live || searched || undefined} aria-label={`${spot.labelJa}${searched ? "：違った" : ""}`}
-              onClick={(event) => {
-                if (live && !searched) search(index);
-                else if (live) kit.juice.denied(event.currentTarget);
-              }}>
-              {drawing}
-            </button>
-          );
+          return race.spot({
+            roundIndex, index, id: spot.id, labelJa: spot.labelJa, className: "mg-tower-lights-spot mg-play-object", style, interactive,
+            marks: { "data-drift": !warmup && roundIndex === 0 && TOWER_DRIFTERS.includes(spot.id) ? true : undefined, "data-line": wide || undefined },
+            children: <><Figure id={spot.id} /><span className="mg-tower-lights-ring" /></>,
+          });
         })}
         {!warmup && roundIndex === 1 && <span className="mg-tower-lights-haze" ref={interactive ? haze : undefined} />}
       </div>
     );
   };
 
-  const leavingRound = !still && recent && recent.round < round && !ending ? recent.round : null;
   const clocks = { "--tower-lights-drift": `${tuning.driftMs}ms`, "--tower-lights-flow": `${tuning.flowMs}ms` } as CSSProperties;
   return (
-    <div className="mg-tower-lights" ref={fieldRef} style={clocks} data-round={round + 1} data-still={still || undefined} onPointerDown={() => active()}>
-      <div className="mg-tower-lights-view">
-        {leavingRound !== null && scene(leavingRound, true)}
-        {scene(round, false)}
-      </div>
+    <div className="mg-tower-lights" {...race.root} style={clocks}>
+      <div className="mg-tower-lights-view">{race.scenes(scene)}</div>
     </div>
   );
 };
 
-/** The top band: which of the three rounds. */
-const status = (view: { round: number; total: number }) => `${Math.min(view.round + 1, view.total)}/${view.total}`;
-
-/** The night view as a search skin for a tuning (Debug's room retunes it): its game, rules, words and field. */
-export const towerSkinFor = (tuning: TowerTuning): SearchSkin<TowerParams, TowerOutcome> => ({
-  game: towerGameFor(tuning),
-  rules: towerRulesFor(tuning),
-  hintJa: (view) => HINTS_JA[Math.min(view.round, HINTS_JA.length - 1)],
-  buttons: [{ id: "ask", labelJa: "どこ？", hintJa: "いま探している灯りがどこか、彼女に見つけてもらいます（その一つは、彼女が先に見つけたことになります）。", tone: "secondary" }],
-  autoJa: "おまかせで探しています",
-  endDelayMs: (_, still) => (still ? 700 : 1300),
-  statusJa: (view) => status(view),
-  Field: towerFieldFor(tuning),
-});
-
-/** The practice's look as a search skin: the same game and field (they read `warmup`), its own hint, a shorter hold. */
-export const towerWarmupSkinFor = (tuning: TowerTuning, skin = towerSkinFor(tuning)): SearchSkin<TowerParams, TowerOutcome> => ({
-  ...skin,
-  hintJa: WARMUP_HINT_JA,
-  endDelayMs: (_, still) => (still ? 500 : 800),
-});
-
 /** The tower's play for a tuning: the three rounds, or the practice's look when the params say `warmup`. */
 export function towerPlayFor(tuning: TowerTuning): ComponentType<MiniGamePlayProps<TowerParams, TowerOutcome>> {
-  const skin = towerSkinFor(tuning);
-  const Look = searchPlay(skin);
-  const Warmup = searchPlay(towerWarmupSkinFor(tuning, skin));
-  return function TowerPlay(props: MiniGamePlayProps<TowerParams, TowerOutcome>) {
-    return towerWarmup(props.params) ? <Warmup {...props} /> : <Look {...props} />;
-  };
+  return searchPlayWithWarmup(searchRaceSkin({
+    game: towerGameFor(tuning),
+    rules: towerRulesFor(tuning),
+    hintsJa: HINTS_JA,
+    askJa: "いま探している灯りがどこか、彼女に見つけてもらいます（その一つは、彼女が先に見つけたことになります）。",
+    Field: towerFieldFor(tuning),
+  }), WARMUP_HINT_JA, towerWarmup);
 }
-

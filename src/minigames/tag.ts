@@ -20,7 +20,7 @@ export interface MiniGameTag {
   /** `bg <backgroundId>`: the picture behind the play (a background `# background:` may name); else the scene's own. */
   bg?: string;
   /**
-   * `art.<slot> <imageId>`: the skin's pictures from the journey: a mini-game picture (public/assets/minigames/<imageId>.*),
+   * `art.<slot> <imageId>`: the skin's pictures from the journey: a mini-game picture (photos/minigames/<imageId>.*),
    * or in a backdrop slot a tourism photo (its catalog asset ID; miniGameArtPath).
    */
   art?: Readonly<Record<string, string>>;
@@ -93,7 +93,7 @@ export function parseMiniGameTag(value: string, context: Partial<TagContext> = {
   const definition = id && Object.hasOwn(games, id) ? games[id] : undefined;
   if (!id || !definition)
     throw new Error(`Unknown minigame: ${id ?? ""} (write ${FORM}; games: ${Object.values(games).map((game) => `${game.id}（${game.titleJa}）`).join(", ")})`);
-  const fullContext = { effectIds: [], backgroundIds: [], emotionIds: [], ...context } as TagContext;
+  const fullContext = { backgroundIds: [], emotionIds: [], ...context } as TagContext;
   const keys = miniGameParamKeys(definition, fullContext);
   const keyHelp = () => [
     ...keys.filter((item) => item.key !== MINI_GAME_PRACTICE_KEY).map((item) => `${item.key}: ${item.descriptionJa}`),
@@ -135,11 +135,11 @@ export function parseMiniGameTag(value: string, context: Partial<TagContext> = {
       const path = context.miniGameArt?.[word];
       const photo = path === undefined ? context.miniGamePhotos?.[word] : undefined;
       if ((context.miniGameArt || context.miniGamePhotos) && path === undefined && photo === undefined)
-        throw new Error(`Unknown minigame art: ${key} ${word} (an image public/assets/minigames/${word}.<webp|png|jpg|jpeg> of the scene's journey, ` +
+        throw new Error(`Unknown minigame art: ${key} ${word} (an image photos/minigames/${word}.<webp|png|jpg|jpeg> of the scene's journey, ` +
           `listed in its presentation/own-artwork.json; a backdrop slot may also name a photo of its tourism/catalog.json assets)`);
       if (photo !== undefined && declared.kind === "sprite")
         throw new Error(`The minigame art ${word} of ${key} is a tourism photo: art.${slot} is a figure on the field, so a webp or png with a ` +
-          `transparent background in public/assets/minigames/ (a photo fills a backdrop slot only)`);
+          `transparent background in photos/minigames/ (a photo fills a backdrop slot only)`);
       if (path !== undefined && declared.kind === "sprite" && !MINI_GAME_ART_SPRITE_EXTENSIONS.some((extension) => path.toLowerCase().endsWith(`.${extension}`)))
         throw new Error(`The minigame art ${word} of ${key} is ${path}: art.${slot} is a figure on the field, so a webp or png with a transparent background`);
       art[slot] = word;

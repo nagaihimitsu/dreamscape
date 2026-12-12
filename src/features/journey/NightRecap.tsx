@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useLeaflet } from "./leaflet";
 import { HeroineNote } from "../battle/HeroineNote";
 import { GRAY } from "../../components/greys";
-import { escapeHtml, OSM_TILES } from "./PlaceMap";
+import { escapeHtml } from "./PlaceMap";
+import { stillMap } from "./still-map";
 import { whenLaidOut } from "./when-laid-out";
-import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop, type TodayWord } from "./night-recap";
+import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop } from "./night-recap";
 import "../battle/battle.css";
 import "./night-rest.css";
 import { t } from "../../i18n";
@@ -37,18 +38,10 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
     const frame = container.current;
     const stops = routeRef.current;
     if (!L || !frame || stops.length < 2) return;
-    const map = L.map(frame, { zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false, keyboard: false });
-    map.attributionControl.setPrefix(false);
     // Tiles, line and marks are pictures only (the list under the map says the way).
-    map.getPane("mapPane")?.setAttribute("aria-hidden", "true");
-    let errors = 0;
-    L.tileLayer(OSM_TILES.url, { maxZoom: 19, attribution: OSM_TILES.attribution }).on("tileerror", () => {
-      if (++errors === 2) setTilesFailed(true);
-    }).addTo(map);
+    const { map, remove } = stillMap(L, frame, { credit: { onTilesFailed: () => setTilesFailed(true) }, watchSize: true });
     const points = stops.map((stop) => L.latLng(stop.place.latitude, stop.place.longitude));
     L.polyline(points, { className: "today-route-line", color: GRAY[1], weight: 3, opacity: 0.9, dashArray: "1 8", lineCap: "round", interactive: false }).addTo(map);
-    const resized = new ResizeObserver(() => map.invalidateSize());
-    resized.observe(frame);
     // The view needs the frame's size (a frame or so later when it has none yet); the marks need the view (where they fall).
     const cancel = whenLaidOut(frame, () => {
       map.invalidateSize();
@@ -76,10 +69,7 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
     });
     return () => {
       cancel();
-      resized.disconnect();
-      map.remove();
-      // As PlaceMap: a zoom animation's timer that remove() leaves running would move the removed panes.
-      (map as unknown as { _animatingZoom?: boolean })._animatingZoom = false;
+      remove();
     };
   }, [L, routeKey]);
   return <figure className="today-route" data-testid="today-route">
@@ -90,18 +80,6 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
       {route.map((stop, index) => <li key={index}><span className="today-route-number" aria-hidden="true">{index + 1}</span>{stop.nameJa}</li>)}
     </ol>
   </figure>;
-}
-
-/**
- * 今日の一語 (2026-11-13 user decision): one English word or phrase met today and its meaning there (todayWord), a small plain
- * line at the end of the night screen. Display only, read in the screen's order (no live region).
- */
-export function TodayWordLine({ word }: { word: TodayWord }) {
-  return <p className="today-word" data-testid="today-word">
-    <span className="today-word-label">{t("今日の一語")}<span className="sr-only">{t("：")}</span></span>
-    <span className="today-word-en" lang="en">{word.word}</span>
-    <span className="today-word-meaning">{word.meaningJa}</span>
-  </p>;
 }
 
 /** Under the night's line: the heroine's line of the night (when written), then today's route (when the party went out). */

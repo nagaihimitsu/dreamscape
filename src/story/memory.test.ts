@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Story } from "inkjs";
-import { compileInk, validateStory } from "../../scripts/ink-validation";
+import { compileInk } from "../../scripts/ink-validation";
 import { bindMemoryReader, validateMemoryReferences } from "./memory";
 
 const script = `EXTERNAL has_memory(memory_id)
@@ -39,12 +39,5 @@ describe("Ink memory reference", () => {
     const story = new Story(compileInk(script));
     bindMemoryReader(story, ["brera_memory"], []);
     expect(() => story.Continue()).toThrow(/Unknown memory ID/);
-  });
-
-  it("validates complete Ink paths with both the recalled and absent context", () => {
-    const compiled = compileInk(script);
-    const contract = { choiceCount: 0, effectCount: 0, kind: "special" } as const;
-    for (const available of [[], ["brera_memory"]])
-      expect(validateStory(compiled, { effectIds: [], backgroundIds: [], emotionIds: [] }, contract, {}, [], undefined, { available, known: ["brera_memory"] })).toBe(1);
   });
 });

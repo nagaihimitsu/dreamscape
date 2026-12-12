@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { listSha, OFFLINE_LIST_FILE, PAGE_FILE, readOfflineList, UNLISTED_FILES, type OfflineList } from "./list";
+import {
+  joinOfflineLists, JOURNEYS_LIST_FILE, listSha, OFFLINE_LIST_FILE, PAGE_FILE, readEngineList, readIndexOffline, readJourneyList, readOfflineList, UNLISTED_FILES,
+  type EngineList, type OfflineList,
+} from "./list";
 
 // The list of 「オフラインで遊ぶ」 (user request 2026-11-17): the page and the worker read it strictly, so a list that
 // is not one (a captive portal's page, a later format, a damaged copy) never decides what a device keeps or opens.
@@ -76,5 +79,51 @@ describe("the offline list's reader", () => {
     expect(listSha("0123456789abcdef".repeat(4))).toBe("0123456789abcdef");
     expect(OFFLINE_LIST_FILE).toBe("offline-files.json");
     expect(UNLISTED_FILES).toEqual(["sw.js", "offline-files.json"]);
+  });
+});
+
+// 編パック計画の段階2d: the site serves the list in parts, which the page joins into the list above.
+describe("the site's parts of the list", () => {
+  const engine = (): EngineList => ({ schemaVersion: 2, build: sha("e"), release: 12, entry: "assets/index-WvJOQTlj.js", files: valid().shared });
+  const index = { journeys: [{ id: "milano", status: "available" }, { id: "trip_b", status: "preparing" }, { id: "golden_triangle", status: "available" }, { id: "egypt", status: "available" }],
+    release: 13, engine: sha("e"), offline: { milano: `offline-${sha("a")}.json`, trip_b: `offline-${sha("d")}.json`, golden_triangle: `offline-${sha("f")}.json` } };
+
+  it("reads the engine's list, and a whole list of before as it was", () => {
+    expect(readEngineList(JSON.parse(JSON.stringify(engine())))).toEqual(engine());
+    expect(readEngineList(JSON.parse(JSON.stringify(valid())))).toEqual(valid());
+    expect(readEngineList({ ...engine(), schemaVersion: 3 })).toBe("newer");
+    for (const change of [{ files: [] }, { entry: "assets/other.js" }, { build: "today" }, { release: -1 }, { files: [...engine().files, engine().files[0]] }])
+      expect(readEngineList({ ...engine(), ...change }), JSON.stringify(change)).toBe("malformed");
+  });
+
+  it("reads a journey's list: its own files and what every device takes of it, none twice", () => {
+    const list = { schemaVersion: 1, files: [["journeys/milano/pack-0123456789abcdef.json", 10, sha("9")]], shared: [["journeys/milano/credits-0123456789abcdef.json", 5, sha("c")]] };
+    expect(readJourneyList(list)).toEqual(list);
+    expect(readJourneyList({ ...list, schemaVersion: 2 })).toBe("newer");
+    expect(readJourneyList({ ...list, shared: list.files })).toBe("malformed");
+    expect(readJourneyList({ schemaVersion: 1, files: [] })).toBe("malformed");
+  });
+
+  it("reads what the list of the journeys tells: the playable journeys with a list, in the catalog's order", () => {
+    expect(readIndexOffline(index)).toEqual({ release: 13, engine: sha("e"), playable: ["milano", "golden_triangle"], lists: index.offline });
+    for (const change of [{ offline: undefined }, { engine: "today" }, { release: "13" }, { journeys: {} }, { offline: { milano: "list.json" } }, { offline: { "../x": `offline-${sha("a")}.json` } }])
+      expect(readIndexOffline({ ...index, ...change }), JSON.stringify(change)).toBe("malformed");
+  });
+
+  it("joins them: the list of the journeys and the playable journeys' credits with the engine's files, the higher release", () => {
+    const indexFile: [string, number, string] = [JOURNEYS_LIST_FILE, 900, sha("8")];
+    const credits: [string, number, string] = ["journeys/milano/credits-0123456789abcdef.json", 5, sha("c")];
+    const offline = readIndexOffline(index);
+    if (offline === "malformed") throw new Error("unread");
+    const journeys = { milano: { schemaVersion: 1 as const, files: valid().journeys.milano, shared: [credits] }, golden_triangle: { schemaVersion: 1 as const, files: [], shared: [] } };
+    const joined = joinOfflineLists(engine(), { file: indexFile, offline }, journeys);
+    expect(joined).toEqual({
+      ...valid(), build: `${sha("e").slice(0, 8)}${sha("8").slice(0, 8)}`, release: 13,
+      shared: [...valid().shared, indexFile, credits].sort((left, right) => (left[0] < right[0] ? -1 : 1)),
+    });
+    expect(joinOfflineLists({ ...engine(), release: 20 }, { file: indexFile, offline }, journeys)).toMatchObject({ release: 20 });
+    // A playable journey's list missing, or a file in two lists: no list.
+    expect(joinOfflineLists(engine(), { file: indexFile, offline }, { milano: journeys.milano })).toBe("malformed");
+    expect(joinOfflineLists(engine(), { file: indexFile, offline }, { ...journeys, golden_triangle: { ...journeys.golden_triangle, shared: [credits] } })).toBe("malformed");
   });
 });

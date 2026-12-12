@@ -1,0 +1,1061 @@
+# からかい・いたずら・すまし顔（1040語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 6語
+
+playfully drawn-out with rising pitch	3
+teasing tone with drawn-out vowels	3
+coyly drawn-out with rising pitch	3
+
+## 5語
+
+playfully elongated with rising pitch	3
+playfully mimicking a pleading tone	3
+playfully mimicking a scolding tone	3
+teasing tone with elongated vowels	3
+playfully whiny and drawn-out	3
+
+## 4語
+
+playfully exasperated character voice	3
+reassuring and playfully affectionate	3
+enthusiastic and playfully assertive	3
+flustered and playfully exasperated	3
+affectionate and playfully teasing	3
+cheerful and playfully inquisitive	3
+cheerful and playfully instructive	3
+playfully exasperated sighing tone	3
+reassuring and playfully confident	3
+reassuring and playfully insistent	3
+relieved and playfully exasperated	3
+cheerful and playfully determined	3
+cheerful and playfully persuasive	3
+cheerful and playfully reassuring	3
+confident and playfully assertive	3
+curious and playfully inquisitive	3
+curious and playfully speculative	3
+flustered and playfully defensive	3
+flustered and playfully indignant	3
+playfully exasperated and teasing	3
+playfully teasing character voice	3
+stylized throat-clearing delivery	3
+cheerful and playfully assertive	3
+cheerful and playfully confident	3
+cheerful and playfully defensive	3
+cheerful and playfully insistent	3
+confident and playfully boastful	3
+curious and playfully suspicious	3
+flustered and playfully scolding	3
+playfully haughty and theatrical	3
+reassuring and playfully teasing	3
+affectionate and gently teasing	3
+confident and playfully haughty	3
+curious and playfully concerned	3
+curious and playfully expectant	3
+curious and playfully skeptical	3
+curious and playfully surprised	3
+excited and playfully insistent	3
+gently teasing and affectionate	3
+haughty and playfully indignant	3
+high-pitched mischievous giggle	3
+mildly disappointed and teasing	3
+playfully haughty and assertive	3
+playfully haughty and confident	3
+playfully indignant and teasing	3
+playfully surprised and teasing	3
+playfully whiny and exasperated	3
+slightly playful narrative tone	3
+cheerful and playfully curious	3
+cheerful and playfully haughty	3
+cheerful and playfully teasing	3
+gently teasing and sympathetic	3
+gently teasing character voice	3
+haughty and playfully arrogant	3
+mildly exasperated and teasing	3
+mock-disappointed sighing tone	3
+playfully haughty and animated	3
+reassuring and lightly playful	3
+reassuring and lightly teasing	3
+sympathetic and gently teasing	3
+teasing and mildly exasperated	3
+teasing and quietly commanding	3
+composed and slightly teasing	3
+coy and playfully exasperated	3
+curious and playfully probing	3
+curious and playfully puzzled	3
+curious and playfully teasing	3
+eager and playfully impatient	3
+eager and playfully insistent	3
+gently teasing and reassuring	3
+high-pitched mocking laughter	3
+mock-sympathetic sighing tone	3
+playfully bossy and energetic	3
+playfully haughty and breathy	3
+playfully haughty and curious	3
+playfully haughty and teasing	3
+playfully smug and theatrical	3
+playfully teasing and breathy	3
+reassuring and gently teasing	3
+slightly smug character voice	3
+stylized throat-clearing tone	3
+cheerful and playfully bossy	3
+cheerful and playfully proud	3
+confident and playfully smug	3
+coy and playfully apologetic	3
+eager and playfully pleading	3
+gently teasing and concerned	3
+mildly surprised and teasing	3
+playful baby-talk inflection	3
+playfully haughty and amused	3
+playfully smug and confident	3
+playfully smug and energetic	3
+playfully whiny and pleading	3
+proud and playfully boastful	3
+teasing and mock-sympathetic	3
+teasing and quietly menacing	3
+cheerful and playfully firm	3
+cheerful and playfully smug	3
+composed and gently teasing	3
+coy and playfully defensive	3
+high-pitched mocking giggle	3
+high-pitched playful giggle	3
+high-pitched playful squeak	3
+high-pitched playful squeal	3
+high-pitched teasing giggle	3
+higher-pitched teasing tone	3
+playfully bossy and teasing	3
+playfully pouting and whiny	3
+playfully smug and animated	3
+playfully smug and cheerful	3
+playfully sulky and breathy	3
+playfully sulky and teasing	3
+playfully whiny and breathy	3
+playfully whiny and pouting	3
+proud and playfully haughty	3
+relieved and gently teasing	3
+gentle and slightly teasing	2
+intimate and gently teasing	2
+coy and playfully pleading	3
+coy and slightly flustered	3
+curious and gently playful	3
+curious and gently teasing	3
+gently chiding and teasing	3
+gently teasing and breathy	3
+gently teasing and curious	3
+gently teasing and wistful	3
+high-pitched mocking laugh	3
+knowing and gently teasing	3
+playfully smug and breathy	3
+pleased and gently teasing	3
+wistful and gently teasing	3
+playfully smug and teasing	2
+coy and playfully pouting	3
+coy and playfully teasing	3
+cute voiced kissing sound	3
+playfully coy and breathy	3
+smug closed-mouth chuckle	3
+high-pitched cute squeak	3
+high-pitched cutesy tone	3
+low breathy smug chuckle	3
+playful closed-mouth hum	3
+playfully smug and proud	3
+proud and playfully smug	3
+playfully matter-of-fact	2
+calm and gently teasing	3
+coy and gently pleading	3
+coy and playfully sulky	3
+fond and gently teasing	3
+smug and self-satisfied	3
+warm and gently teasing	3
+coy and gently chiding	3
+coy and gently teasing	3
+drawn-out teasing tone	3
+playful baby-talk tone	3
+playful sing-song tone	3
+teasing baby-talk tone	3
+teasing sing-song tone	3
+cutesy baby-talk tone	3
+cutesy sing-song tone	3
+drawn-out and playful	3
+drawn-out and teasing	3
+drawn-out playful hum	3
+drawn-out teasing hum	3
+mocking and drawn-out	3
+playful and drawn-out	3
+teasing and drawn-out	3
+coy and mildly sulky	3
+cutesy cat-like tone	3
+cute cat-like meow	3
+cute cat-like tone	3
+smug and drawn-out	3
+coy and drawn-out	3
+
+## 3語
+
+playfully dramatic narration	3
+exaggerated character voice	3
+knowing conversational tone	3
+playfully seeking agreement	3
+breathy mischievous giggle	3
+calculating narrative tone	3
+lightly playful inflection	3
+playfully aggressive shout	3
+playfully self-deprecating	3
+sudden playful realization	3
+swaggering character voice	3
+mocking and condescending	3
+playful rising inflection	3
+playful storytelling tone	3
+playful upward inflection	3
+playfully self-correcting	3
+teasing and condescending	3
+condescending and teasing	2
+affectionate and playful	3
+contemptuous and mocking	3
+contemptuous and teasing	3
+coyly and affectionately	3
+enthusiastic and playful	3
+playful and enthusiastic	3
+playful questioning tone	3
+playfully self-conscious	3
+playfully self-satisfied	3
+stylized throat clearing	3
+taunting character voice	3
+teasing and affectionate	3
+teasing and contemptuous	3
+affectionate and teasing	2
+playful and affectionate	2
+breathy mocking chuckle	3
+encouraging and playful	3
+exasperated and teasing	3
+gossipy character voice	3
+innocent childlike tone	3
+knowing character voice	3
+mocking and exasperated	3
+mocking character voice	3
+playful and encouraging	3
+playful and mischievous	3
+soft mischievous giggle	3
+teasing and exasperated	3
+playful character voice	2
+teasing character voice	2
+breathless and teasing	3
+breathy mocking giggle	3
+breathy teasing giggle	3
+commanding and teasing	3
+cutesy character voice	3
+knowing narrative tone	3
+mock-serious narration	3
+playful and determined	3
+playful and reassuring	3
+playful breathy giggle	3
+playful narrative tone	3
+playfully high-pitched	3
+playfully rising pitch	3
+playfully self-assured	3
+playfully teasing tone	3
+reassuring and teasing	3
+smug and condescending	3
+suspicious and teasing	3
+teasing and breathless	3
+teasing and commanding	3
+reassuring and playful	2
+breathy mocking laugh	3
+breathy mocking scoff	3
+calling out playfully	3
+confident and teasing	3
+cute questioning tone	3
+exhausted and teasing	3
+exhausted yet playful	3
+exhausted yet teasing	3
+flustered and playful	3
+impressed and teasing	3
+indulgent and teasing	3
+intrigued and teasing	3
+playful and confident	3
+playful and energetic	3
+playful and insistent	3
+playful nasal chuckle	3
+playfully calling out	3
+satisfied and teasing	3
+short mocking chuckle	3
+slightly gossipy tone	3
+slightly playful tone	3
+slightly teasing tone	3
+stylized throat clear	3
+sweetly and playfully	3
+teasing and confident	3
+teasing and flustered	3
+teasing and insistent	3
+confident and playful	2
+flustered and teasing	2
+affectionate and coy	3
+boastful and playful	3
+breathy smug chuckle	3
+composed and teasing	3
+coy and confidential	3
+coyly and intimately	3
+curious and innocent	3
+cute character voice	3
+intimate and playful	3
+light playful giggle	3
+lightly teasing tone	3
+playful and animated	3
+playful and boastful	3
+playful and cheerful	3
+playful and intimate	3
+playful and inviting	3
+playful and rhythmic	3
+playful biting sound	3
+playful calling tone	3
+playful half-whisper	3
+playful quoting tone	3
+playful sighing tone	3
+relieved and playful	3
+rhythmic and playful	3
+rhythmic and teasing	3
+short mocking giggle	3
+short playful giggle	3
+smug breathy chuckle	3
+smug character voice	3
+soft mocking chuckle	3
+teasing and animated	3
+teasing and composed	3
+teasing and intimate	3
+teasing and menacing	3
+teasing and pleading	3
+teasing sighing tone	3
+cheerful and teasing	2
+coy and affectionate	2
+teasing half-whisper	2
+cheerful and playful	1
+intimate and teasing	1
+breathy and playful	3
+breathy smug giggle	3
+cheerful and cutesy	3
+coy and questioning	3
+coyly amused giggle	3
+coyly and breathily	3
+curious and teasing	3
+cute breathy giggle	3
+excited and teasing	3
+gently teasing tone	3
+haughty and teasing	3
+knowing and teasing	3
+languid and teasing	3
+mildly gossipy tone	3
+playful and coaxing	3
+playful and curious	3
+playful and excited	3
+playful calling out	3
+playful cooing tone	3
+playful rising tone	3
+playfully sing-song	3
+pleased and playful	3
+rising teasing tone	3
+sharp mocking scoff	3
+smug and theatrical	3
+soft playful giggle	3
+soft teasing giggle	3
+teasing and coaxing	3
+teasing and curious	3
+teasing and haughty	3
+teasing and playful	3
+teasingly drawn out	3
+teasingly drawn-out	3
+breathy and teasing	2
+curious and playful	2
+excited and playful	2
+playful and breathy	2
+playful and teasing	2
+playfully drawn out	2
+pleased and teasing	2
+teasing and breathy	2
+playfully drawn-out	1
+amazed and teasing	3
+breathy smug scoff	3
+bright and playful	3
+coy and apologetic	3
+cutesy cooing tone	3
+gentle and knowing	3
+gentle and playful	3
+mock-pleading tone	3
+mock-scolding tone	3
+playful and amused	3
+playful and bouncy	3
+playful and lively	3
+playful and upbeat	3
+playful rising hum	3
+quiet smug chuckle	3
+short smug chuckle	3
+slightly smug tone	3
+smug and confident	3
+smug and satisfied	3
+smug nasal chuckle	3
+teasing and amused	3
+teasing and lively	3
+tender and teasing	3
+upbeat and playful	3
+amused and teasing	2
+gentle and teasing	1
+brief playful hum	3
+cheerful and smug	3
+coy and confiding	3
+coy and expectant	3
+coy and indulgent	3
+coy and secretive	3
+coy and trembling	3
+coy nasal chuckle	3
+flustered and coy	3
+mock-quoting tone	3
+mock-serious tone	3
+playful and eager	3
+playful and proud	3
+playful baby-talk	3
+playful nasal hum	3
+playful sing-song	3
+proud and playful	3
+short cute giggle	3
+short smug exhale	3
+short smug giggle	3
+sing-song teasing	3
+smug and boastful	3
+smug and cheerful	3
+soft smug chuckle	3
+teasing sing-song	3
+weary and teasing	3
+coy and flustered	2
+eager and playful	2
+calm and knowing	3
+calm and teasing	3
+coy and alluring	3
+coy and hesitant	3
+coy and wavering	3
+coy and yearning	3
+coy half-whisper	3
+cutesy baby-talk	3
+fond and teasing	3
+haughty and smug	3
+intimate and coy	3
+playful and smug	3
+smug and mocking	3
+smug and playful	3
+smug nasal scoff	3
+soft playful hum	3
+soft smug exhale	3
+soft smug giggle	3
+teasing and fond	3
+teasing and smug	3
+warm and playful	3
+warm and teasing	3
+coy and inviting	2
+coy and pleading	2
+smug and teasing	2
+coy and intimate	1
+breathy and coy	3
+coy and curious	3
+coy and languid	3
+curious and coy	3
+low and teasing	3
+playful and coy	3
+pleased and coy	3
+shy and playful	3
+teasing and coy	3
+coy and breathy	2
+coy and playful	2
+coy and pleased	2
+coyly drawn out	2
+coyly drawn-out	2
+coy and teasing	1
+coy and cutesy	3
+smug and proud	3
+smug nasal hum	3
+coy and amused	2
+
+## 2語
+
+playfully confrontational	3
+teasingly confrontational	3
+playfully conspiratorial	2
+playfully authoritative	3
+playfully contemplative	3
+playfully understanding	3
+teasingly authoritative	3
+teasingly condescending	3
+playfully condescending	2
+affectionately teasing	3
+feigned disappointment	3
+innocently questioning	3
+playfully anticipatory	3
+playfully appreciative	3
+playfully apprehensive	3
+playfully dissatisfied	3
+playfully enthusiastic	3
+teasingly affectionate	3
+teasingly disappointed	3
+playfully affectionate	2
+playfully disappointed	2
+feigning indifference	3
+mockingly exasperated	3
+mockingly sympathetic	3
+playfully competitive	3
+playfully deferential	3
+playfully domineering	3
+playfully embarrassed	3
+playfully explanatory	3
+playfully instructive	3
+playfully intimidated	3
+playfully mischievous	3
+playfully overwhelmed	3
+playfully patronizing	3
+playfully provocative	3
+playfully reproachful	3
+playfully suspenseful	3
+teasingly admonishing	3
+teasingly encouraging	3
+teasingly incredulous	3
+teasingly inquisitive	3
+teasingly questioning	3
+teasingly reproachful	3
+teasingly sympathetic	3
+teasingly threatening	3
+playfully admonishing	2
+playfully challenging	2
+playfully complaining	2
+playfully encouraging	2
+playfully exaggerated	2
+playfully incredulous	2
+playfully questioning	2
+playfully speculative	2
+playfully sympathetic	2
+playfully threatening	2
+teasingly exasperated	2
+playfully exasperated	1
+playfully inquisitive	1
+feigning nonchalance	3
+mischievous giggling	3
+playful storytelling	3
+playfully bewildered	3
+playfully cautionary	3
+playfully conflicted	3
+playfully corrective	3
+playfully deliberate	3
+playfully distressed	3
+playfully emphasized	3
+playfully expressive	3
+playfully frightened	3
+playfully frustrated	3
+playfully indecisive	3
+playfully judgmental	3
+playfully mysterious	3
+playfully nonchalant	3
+playfully reflective	3
+playfully theatrical	3
+playfully triumphant	3
+slightly mischievous	3
+smugly condescending	3
+teasingly accusatory	3
+teasingly disdainful	3
+teasingly dismissive	3
+teasingly possessive	3
+teasingly reassuring	3
+teasingly suspicious	3
+playfully accusatory	2
+playfully aggressive	2
+playfully apologetic	2
+playfully determined	2
+playfully dismissive	2
+playfully persuasive	2
+playfully possessive	2
+playfully protesting	2
+playfully reassuring	2
+playfully suggestive	2
+playfully suspicious	2
+teasingly commanding	2
+playfully commanding	1
+exaggeratedly sweet	3
+knowing realization	3
+mischievous chuckle	3
+mock disappointment	3
+mockingly disgusted	3
+playful exclamation	3
+playfully agreeable	3
+playfully approving	3
+playfully attentive	3
+playfully compliant	3
+playfully conceding	3
+playfully confiding	3
+playfully delighted	3
+playfully effortful	3
+playfully energetic	3
+playfully exhausted	3
+playfully flattered	3
+playfully imperious	3
+playfully inflected	3
+playfully lecturing	3
+playfully observant	3
+playfully placating	3
+playfully prompting	3
+playfully realizing	3
+playfully regretful	3
+playfully satisfied	3
+playfully seductive	3
+playfully uncertain	3
+playfully welcoming	3
+playfully wondering	3
+quietly calculating	3
+teasing realization	3
+teasingly assertive	3
+teasingly concerned	3
+teasingly confident	3
+teasingly disgusted	3
+teasingly impatient	3
+teasingly impressed	3
+teasingly indignant	3
+teasingly indulgent	3
+teasingly insistent	3
+teasingly skeptical	3
+playful realization	2
+playfully assertive	2
+playfully concerned	2
+playfully confident	2
+playfully demanding	2
+playfully disgusted	2
+playfully expectant	2
+playfully flustered	2
+playfully impatient	2
+playfully impressed	2
+playfully indulgent	2
+playfully intrigued	2
+playfully mimicking	2
+playfully pondering	2
+playfully reluctant	2
+playfully secretive	2
+playfully skeptical	2
+playfully defensive	1
+playfully elongated	1
+playfully indignant	1
+playfully insistent	1
+playfully surprised	1
+coldly calculating	3
+coyly affectionate	3
+coyly disappointed	3
+feigning confusion	3
+feigning ignorance	3
+innocently puzzled	3
+menacingly playful	3
+playful inflection	3
+playfully accusing	3
+playfully admiring	3
+playfully arrogant	3
+playfully cautious	3
+playfully cheerful	3
+playfully coddling	3
+playfully composed	3
+playfully critical	3
+playfully decisive	3
+playfully defeated	3
+playfully dismayed	3
+playfully dominant	3
+playfully doubtful	3
+playfully forceful	3
+playfully innocent	3
+playfully intimate	3
+playfully offended	3
+playfully panicked	3
+playfully petulant	3
+playfully praising	3
+playfully relieved	3
+playfully resolute	3
+playfully shouting	3
+playfully sinister	3
+playfully soothing	3
+playfully staccato	3
+playfully startled	3
+playfully stubborn	3
+playfully taunting	3
+playfully troubled	3
+teasingly composed	3
+teasingly critical	3
+teasingly dominant	3
+teasingly emphatic	3
+teasingly intimate	3
+teasingly menacing	3
+teasingly scolding	3
+feigning innocence	2
+mischievous giggle	2
+playfully animated	2
+playfully boastful	2
+playfully dramatic	2
+playfully emphatic	2
+playfully hesitant	2
+playfully inviting	2
+playfully menacing	2
+playfully pleading	2
+playfully resigned	2
+playfully rhythmic	2
+playfully scheming	2
+playfully sheepish	2
+playfully squeezed	2
+playfully strained	2
+playfully scolding	1
+coyly complaining	3
+coyly inquisitive	3
+feigned confusion	3
+feigned innocence	3
+feigning surprise	3
+mimicking panting	3
+mock-disappointed	3
+mock-enthusiastic	3
+mocking amusement	3
+mocking disbelief	3
+playful narration	3
+playfully anxious	3
+playfully breathy	3
+playfully clipped	3
+playfully deadpan	3
+playfully earnest	3
+playfully enacted	3
+playfully evasive	3
+playfully exerted	3
+playfully fearful	3
+playfully gossipy	3
+playfully hopeful	3
+playfully intense	3
+playfully knowing	3
+playfully longing	3
+playfully muffled	3
+playfully nervous	3
+playfully ominous	3
+playfully pleased	3
+playfully pointed	3
+playfully shocked	3
+playfully slurred	3
+playfully wistful	3
+playfully worried	3
+teasing disbelief	3
+teasingly annoyed	3
+teasingly chiding	3
+teasingly curious	3
+teasingly haughty	3
+teasingly ominous	3
+teasingly pleased	3
+teasingly pointed	3
+teasingly probing	3
+teasingly warning	3
+coyly exasperated	2
+coyly questioning	2
+playfully annoyed	2
+playfully bashful	2
+playfully coaxing	2
+playfully defiant	2
+playfully envious	2
+playfully excited	2
+playfully haughty	2
+playfully mocking	2
+playfully probing	2
+playfully puzzled	2
+playfully quoting	2
+playfully serious	2
+playfully warning	2
+playfully whining	2
+playfully chiding	1
+playfully curious	1
+playfully pouting	1
+playfully teasing	1
+coyly apologetic	3
+coyly dismissive	3
+coyly persuasive	3
+coyly reassuring	3
+cute exclamation	3
+feigned surprise	3
+knowingly amused	3
+mischievous tone	3
+mock-incredulous	3
+mock-threatening	3
+mocking laughter	3
+mocking sympathy	3
+mockingly polite	3
+playful laughter	3
+playful shouting	3
+playfully amazed	3
+playfully candid	3
+playfully caring	3
+playfully casual	3
+playfully cheeky	3
+playfully cooing	3
+playfully cutesy	3
+playfully direct	3
+playfully fierce	3
+playfully formal	3
+playfully hushed	3
+playfully modest	3
+playfully pained	3
+playfully polite	3
+playfully punchy	3
+playfully rising	3
+playfully sleepy	3
+playfully tender	3
+playfully upbeat	3
+playfully urging	3
+quietly scheming	3
+scheming chuckle	3
+slightly gossipy	3
+slightly knowing	3
+slightly mocking	3
+smugly confident	3
+smugly satisfied	3
+teasingly amused	3
+teasingly gentle	3
+teasingly polite	3
+calculating tone	2
+coyly protesting	2
+mock-exasperated	2
+mock-sympathetic	2
+playful giggling	2
+playfully amused	2
+playfully bouncy	2
+playfully doting	2
+playfully musing	2
+playfully urgent	2
+slightly playful	2
+slightly teasing	1
+bratty shouting	3
+coquettish tone	3
+coyly defensive	3
+coyly elongated	3
+coyly expectant	3
+coyly flustered	3
+coyly indulgent	3
+coyly insistent	3
+coyly reluctant	3
+coyly surprised	3
+feigned concern	3
+lightly knowing	3
+lightly mocking	3
+menacingly smug	3
+mock-aggressive	3
+mocking chuckle	3
+mocking disgust	3
+mockingly sweet	3
+playful chuckle	3
+playfully aloof	3
+playfully angry	3
+playfully blunt	3
+playfully bored	3
+playfully brisk	3
+playfully crisp	3
+playfully eerie	3
+playfully gruff	3
+playfully needy	3
+playfully pouty	3
+playfully rough	3
+playfully sweet	3
+playfully tipsy	3
+playfully tired	3
+playfully weary	3
+quietly knowing	3
+quietly mocking	3
+quietly playful	3
+slightly cheeky	3
+smugly cheerful	3
+smugly menacing	3
+swaggering tone	3
+sweetly playful	3
+teasingly stern	3
+teasingly sulky	3
+lightly playful	2
+mock-apologetic	2
+playfully bossy	2
+playfully eager	2
+playfully proud	2
+playfully stern	2
+playfully sulky	2
+quietly teasing	2
+sweetly teasing	2
+teasing chuckle	2
+lightly teasing	1
+playfully whiny	1
+calmly knowing	3
+calmly teasing	3
+coldly mocking	3
+coldly teasing	3
+coyly giggling	3
+coyly hesitant	3
+coyly inviting	3
+coyly resigned	3
+coyly scolding	3
+darkly playful	3
+darkly teasing	3
+firmly teasing	3
+gently knowing	3
+knowingly smug	3
+mildly gossipy	3
+mildly knowing	3
+mildly playful	3
+mock-concerned	3
+mock-disgusted	3
+mock-indignant	3
+mock-surprised	3
+mocking giggle	3
+playfully fond	3
+smug chuckling	3
+smugly playful	3
+smugly pleased	3
+smugly teasing	3
+sneering growl	3
+softly teasing	3
+subtly teasing	3
+taunting growl	3
+taunting shout	3
+teasing murmur	3
+teasingly firm	3
+teasingly smug	3
+warmly knowing	3
+warmly playful	3
+coyly pleading	2
+fondly teasing	2
+gently playful	2
+mildly teasing	2
+mimicking tone	2
+playful effort	2
+playfully firm	2
+teasing giggle	2
+warmly teasing	2
+gently teasing	1
+playful giggle	1
+playfully smug	1
+coyly chiding	3
+coyly excited	3
+coyly playful	3
+coyly pleased	3
+coyly pouting	3
+coyly whining	3
+dryly teasing	3
+innocent tone	3
+mock surprise	3
+mock-cheerful	3
+mock-innocent	3
+mock-offended	3
+mock-panicked	3
+mock-resigned	3
+mocking growl	3
+mocking laugh	3
+mocking scoff	3
+mocking shout	3
+playful aside	3
+playful laugh	3
+playful shout	3
+playfully shy	3
+playfully wry	3
+shyly playful	3
+shyly teasing	3
+smugly amused	3
+sneering tone	3
+taunting tone	3
+teasing laugh	3
+teasing voice	3
+wryly knowing	3
+wryly playful	3
+coyly curious	2
+coyly teasing	2
+mock-dramatic	2
+mock-pleading	2
+mock-scolding	2
+playfully coy	2
+scheming tone	2
+wryly teasing	2
+slightly smug	1
+coy giggling	3
+coyly rising	3
+mock disgust	3
+mock-annoyed	3
+mock-earnest	3
+mock-fearful	3
+mock-shocked	3
+mock-tearful	3
+mocking pity	3
+playful gasp	3
+slightly sly	3
+slyly amused	3
+teasing sigh	3
+coyly amused	2
+gossipy tone	2
+lightly smug	2
+mock-serious	2
+mocking tone	2
+quietly smug	2
+slightly coy	2
+smug chuckle	2
+knowing tone	1
+playful tone	1
+teasing tone	1
+cheeky tone	3
+coy chuckle	3
+coyly proud	3
+coyly sulky	3
+coyly whiny	3
+cute effort	3
+gently smug	3
+mildly smug	3
+mock-formal	3
+mock-heroic	3
+mock-pained	3
+mock-polite	3
+mock-solemn	3
+mock-urgent	3
+playful hum	3
+smug giggle	3
+subtly smug	3
+teasing hum	3
+bratty tone	2
+cutesy tone	1
+cocky tone	3
+mock-angry	3
+mock-gruff	3
+mock-stern	3
+mock-sweet	3
+mock-whiny	3
+smug laugh	3
+smug scoff	3
+coy giggle	2
+cute tone	2
+smug tone	2
+mock-sad	3
+coy tone	2
+
+## 1語
+
+exaggerated	2
+calculating	1
+mischievous	1
+calculated	3
+coquettish	2
+swaggering	2
+teasingly	3
+mimicking	2
+playfully	2
+derisive	3
+gloating	3
+stylized	3
+innocent	2
+scheming	2
+sneering	2
+taunting	1
+gossipy	2
+knowing	1
+mocking	1
+playful	1
+teasing	1
+smugly	3
+bratty	2
+cheeky	2
+cutesy	1
+sassy	3
+cocky	2
+coyly	1
+cute	2
+smug	1
+sly	2
+coy	1

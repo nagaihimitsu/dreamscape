@@ -37,7 +37,7 @@ import type { SessionToast } from "./useGameSession";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import "./journey-hud.css";
 import "./hud-effects.css";
-import { MOTION } from "../components/motion";
+import { MOTION, NOTICE } from "../components/motion";
 import { focusQuietly } from "../components/scene-focus";
 
 import { t } from "../i18n";
@@ -85,6 +85,8 @@ type MenuActions = {
   onSettings: () => void;
   /** 移動画面に戻る（Debug）: only while Debug mode offers it (src/app/free-time-return.ts). */
   onReturnToFreeTime?: () => void;
+  /** 旅行予算を足す（Debug）: normal play with Debug mode on only (src/app/DebugBudget.tsx). */
+  onDebugBudget?: () => void;
 };
 
 const noop = () => undefined;
@@ -109,7 +111,7 @@ const noop = () => undefined;
  * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them.
  * A photo's print flies into 「旅の記録」 (over a quiet line, which hides the header, it fades where it was).
  */
-export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
+export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
   itemFlight = null, itemOutFlight = null, photoFlight = null, toast = null, clueNotice = null, onClueNoticeDone, clock, onWearOutfit, ...actions }: {
   game: GameState; place: TravelPlace | undefined; view: HudView;
   /** 「服」's choice (2026-11-20; outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
@@ -124,8 +126,6 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
    * photo shows): when it says where it is (`placeId`/`placeJa`), the place plate names that place (hudPlaceName).
    */
   sceneBackgroundId?: string;
-  /** Where the story scene on screen is when the party did not go there on the map (a moment quiz's landmark): the plate's name if its background names no place. */
-  scenePlaceJa?: string;
   /** Counts the times a load (or Debug's return) put another game in place (GameApp): what it brings has no cue. */
   replaced?: number;
   /** The held items the player has looked at in the open detail during this play (GameApp's memory, seen-marks.ts). */
@@ -155,6 +155,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   photoFlight?: PrintFlight | null;
 } & MenuActions) {
   const measured = useMeasuredHeight("--hud-h");
+  const [awake, wake] = useAwake();
   const shownClock = clock ?? game.travel;
   const weekday = getGameWeekday(shownClock.calendar);
   const money = formatMoneyForCity(game.currentCityId, game.travelBudget);
@@ -210,11 +211,12 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   // In a tour's car (its leg's narration begun, the move not yet) the leg's label, not the place left behind; while the
   // scene shows a background that says where it is (a station, the hotel's alley in a finale), that place.
   const backdrop = sceneBackgroundId === undefined ? undefined : presentation.backgrounds[sceneBackgroundId];
-  const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop, sceneJa: scenePlaceJa },
+  const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop },
     backdrop?.placeId ? mapCities() : []);
   return (
     // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
-    <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
+    <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} data-awake={awake || undefined}
+      ref={measured} onMouseDown={keepFocusOffControls} onPointerDown={wake}>
       <div className="hud-status">
         {/* A new place shows its plate again in a talk, where it fades after a while (journey-hud.css). Words only, no
             marks before them (2026-11-25 user decision: the header as blended as it can be). */}
@@ -241,7 +243,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
           newIds={newItemIds} onSeen={() => onItemsSeen?.(items.map((item) => item.id))} />
         <nav className="hud-tools" aria-label={t("旅の操作")}>
           <span id={HUD_SCREEN_TOOL_ID} className="hud-screen-tool" />
-          <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} />
+          <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} onDebugBudget={actions.onDebugBudget} />
         </nav>
       </div>
       {/* One notice under the header at a time: the session's word first, then the clue's, then 「…を手に入れました」. */}
@@ -352,6 +354,22 @@ function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam
  * is, as on a page's plain text, instead of dropping it to the page: the open
  * ≡メニュー panel then gives it back to its button (HudMenu).
  */
+/**
+ * Over a talk the keys stand faint (journey-hud.css; 2026-12-03 user decision: the immersion first): a tap anywhere on
+ * the header brings them out clear for a while (NOTICE.long), each tap from its start again; then they step back.
+ */
+function useAwake(): [boolean, () => void] {
+  const [taps, setTaps] = useState(0);
+  const [awake, setAwake] = useState(false);
+  useEffect(() => {
+    if (!taps) return;
+    setAwake(true);
+    const timer = window.setTimeout(() => setAwake(false), NOTICE.long);
+    return () => window.clearTimeout(timer);
+  }, [taps]);
+  return [awake, () => setTaps((count) => count + 1)];
+}
+
 function keepFocusOffControls(event: { target: EventTarget; preventDefault: () => void }) {
   if (event.target instanceof Element && !event.target.closest("button, a, input, select, summary, [tabindex]")) event.preventDefault();
 }
@@ -371,7 +389,7 @@ function keepFocusOffControls(event: { target: EventTarget; preventDefault: () =
  * tap of a double tap presses nothing that lay under it; 画面の出典 opens its dialog at once (the second tap lands
  * inside the dialog).
  */
-function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuActions, "onScreenCredits" | "onSettings" | "onReturnToFreeTime">) {
+function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime, onDebugBudget }: Pick<MenuActions, "onScreenCredits" | "onSettings" | "onReturnToFreeTime" | "onDebugBudget">) {
   const [open, setOpen] = useState(false);
   const group = useRef<HTMLDivElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
@@ -450,6 +468,7 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuA
         <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}
         {onReturnToFreeTime && <button type="button" onClick={choose(onReturnToFreeTime)}><Icon name="map" />移動画面に戻る（Debug）</button>}
+        {onDebugBudget && <button type="button" data-testid="hud-debug-budget" onClick={choose(onDebugBudget)}><Icon name="coin" />旅行予算を足す（Debug）</button>}
       </div>
       {open && <DismissLayer owner={group.current} onClose={(focusWasInside) => {
         setOpen(false);

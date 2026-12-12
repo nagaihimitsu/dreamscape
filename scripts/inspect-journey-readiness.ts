@@ -24,7 +24,7 @@ else {
     console.log(`\n${namedJa(input.trip.cities.find((entry) => entry.id === city.cityId) ?? { id: city.cityId })}: ${city.events.length} 候補`);
     for (const issue of city.issues) console.log(`  - ${issue.detail}`);
     for (const event of city.events) {
-      console.log(`  ${event.id} (${event.category}): ${event.issues.length ? event.issues.map((issue) => issue.code).join(", ") : "参照あり"}`);
+      console.log(`  ${event.id}: ${event.issues.length ? event.issues.map((issue) => issue.code).join(", ") : "参照あり"}`);
     }
   }
 }

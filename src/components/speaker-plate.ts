@@ -39,19 +39,25 @@ export const REMEMBERED_MARK = t("回想");
 export const loggedSpeaker = (plate: { name: string; remembered?: boolean }): string =>
   plate.remembered ? t("{name}（{mark}）", { name: plate.name, mark: REMEMBERED_MARK }) : plate.name;
 
-/** A name plate's text (NameCutInPlate): the role over the name, and a battle opponent's quote when written. */
+/** A name plate's text (NameCutInPlate): the role over the name, and a battle opponent's or an introduced person's quote when written. */
 export type NameCutIn = { titleJa?: string; nameJa: string; quoteJa?: string };
 
 /**
  * The name plate a line's `# cutin: name` shows (2026-11-11 user decision): a person's (`# speaker: <person ID>`) `titleJa`
  * and `nameJa` (progression/story.json people), or for `# speaker: enemy` the one opposite on this screen (`enemy`: a
- * battle's opponent, a scene's `# person:`), when there is one. None for a line without the tag.
+ * battle's opponent, a scene's `# person:`), when there is one. A line's `# introduce: <person ID>` (相手の紹介; docs/17
+ * stage 2c) shows that person's role, name and few words (`quoteJa`). None for a line without either tag.
  */
 export function nameCutIn(
-  frame: Pick<StoryFrame, "speaker" | "speakerPersonId" | "cutin">,
+  frame: Pick<StoryFrame, "speaker" | "speakerPersonId" | "cutin" | "introduce">,
   enemy: NameCutIn | undefined,
   people: StoryStateCatalog["people"],
 ): NameCutIn | undefined {
+  if (frame.introduce) {
+    const introduced = people.find((item) => item.id === frame.introduce);
+    return introduced && { nameJa: introduced.nameJa, ...(introduced.titleJa ? { titleJa: introduced.titleJa } : {}),
+      ...(introduced.quoteJa ? { quoteJa: introduced.quoteJa } : {}) };
+  }
   if (frame.cutin !== "name") return undefined;
   if (frame.speaker === "enemy") return enemy;
   const person = frame.speaker === "person" ? people.find((item) => item.id === frame.speakerPersonId) : undefined;

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "cityId": "kandy",
+  "nameJa": "キャンディ",
+  "nameEn": "Kandy",
+  "themeJa": "仏歯を守る湖のほとりの古都",
+  "countryCode": "LK",
+  "checkedAt": "2026-12-08",
+  "transitSources": {
+    "tuk_tuk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Kandy",
+        "url": "https://en.wikivoyage.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Get around」は、三輪タクシー（トゥクトゥク）が安く町を回れる乗り物で、ほぼ一晩中走っていると書く。値段の交渉が要り、駅の客引きに気をつけるようにとも書く。"
+      }
+    ],
+    "walk": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Kandy",
+        "url": "https://en.wikivoyage.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Get around」は、町の中心は広くないので、湖のまわりの寺や店を歩いて見るのもよいと書く。"
+      }
+    ],
+    "bicycle": [
+      {
+        "publisher": "Wikivoyage",
+        "title": "Kandy",
+        "url": "https://en.wikivoyage.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Get around」に挙がる乗り物は三輪タクシー・徒歩・郊外のバスで、貸し自転車の案内はない。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Kandy",
+        "url": "https://en.wikipedia.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "キャンディはキャンディ高原の丘の中にある町で、ナックルズ山脈やハンタナ山脈などの山に囲まれ、海抜は約500m。"
+      }
+    ]
+  },
+  "hotel": {
+    "id": "kandy_hotel",
+    "nameJa": "キャンディの宿",
+    "nameEn": "Kandy Hotel",
+    "latitude": 7.2878,
+    "longitude": 80.6448,
+    "noteJa": "架空の宿。点はキャンディ湖の南東、タルワッタのダルマダーサ・ウィーララトナ通りの辺り（湖の南と東は宿の多い所）。",
+    "sources": [
+      {
+        "publisher": "Dreamscape ゲーム編集",
+        "title": "キャンディの宿（架空）",
+        "url": "https://en.wikivoyage.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "hypothesis",
+        "claimJa": "宿は架空。点は湖の南東のタルワッタ。OpenStreetMap の逆引きで、点の近く（約100m）にゲストハウスがあることを確かめた。"
+      },
+      {
+        "publisher": "Wikivoyage",
+        "title": "Kandy",
+        "url": "https://en.wikivoyage.org/wiki/Kandy",
+        "checkedAt": "2026-12-08",
+        "claimType": "documented_fact",
+        "claimJa": "「Sleep」は、湖の南と東に安いゲストハウスが多く、どれも町の中心から歩いてすぐだと書く。"
+      }
+    ]
+  },
+  "rental": null,
+  "places": [
+    {
+      "id": "kandy_temple_of_tooth",
+      "role": "main",
+      "access": "map",
+      "nameJa": "仏歯寺",
+      "nameEn": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
+      "latitude": 7.2936148,
+      "longitude": 80.6413453,
+      "coordinateNoteJa": "OpenStreetMap の way 191377765（Sri Dalada Maligawa）の真ん中。寺の建物の辺りで、入口の門ではない。",
+      "descriptionJa": "釈迦の歯（仏歯）をまつる寺。キャンディ王国の王宮の隣に建ち、今の二階建ての仏歯堂は18世紀前半の王が建てた。毎日、朝と夕方に儀式がある。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1110
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "仏歯寺を訪ねる",
+        "activityMinutes": 90,
+        "admissionCost": 6000
+      },
+      "sources": [
+        {
+          "publisher": "Sri Dalada Maligawa（公式）",
+          "title": "Most frequent questions & answers",
+          "url": "https://sridaladamaligawa.lk/faq/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "外国人（その他の国）の入場券は 3,000 ルピー（南アジア地域協力連合の国とタイ・ミャンマーは 2,500 ルピー）。券でダラダー博物館・世界仏教博物館・象の博物館なども見られる。寺は毎日 5:30〜20:00 に開く。儀式は 5:30〜7:00・9:30〜11:00・18:30〜20:00。短いズボンや袖のない服では入れず、はき物は預ける。"
+        },
+        {
+          "publisher": "Sri Dalada Maligawa（公式）",
+          "title": "Sri Dalada Maligawa History",
+          "url": "https://sridaladamaligawa.lk/sri-dalada-maligawa-history/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "仏歯は、キッシリメーワン王（在位301〜328）の時代に、カリンガ国のヘーママーラー王女とダンタ王子が島に運んだ。キャンディの今の二階建ての仏歯堂は、ナレーンドラシンハ王（在位1707〜1739）が建て、八角形の建物（パッティリップワ）はスリー・ウィクラマ・ラージャシンハ王（在位1798〜1815）が建てた。寺の南は湖、東はウダワッタケレの森。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 191377765（Sri Dalada Maligawa）",
+          "url": "https://www.openstreetmap.org/way/191377765",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は寺（amenity=place_of_worship）の Sri Dalada Maligawa の建物。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "仏歯寺（ゲームの値）",
+          "url": "https://sridaladamaligawa.lk/faq/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。訪ね始めは 9:00〜18:30（閉まる 20:00 の 90 分前まで）。いる時間 90 分。入場料は外国人 3,000 ルピー×2人＝6,000 ルピー。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "白い壁と白い土台の上に、赤い八角形の屋根の建物が立つ。後ろに灰色の屋根の寺の建物と小さな金色の屋根、奥に木の茂った丘。手前の道を人が歩いている。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：මියුරු සංකල්ප（Msankalpa）／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ 仏歯寺（2013年）"
+      },
+      "observations": [
+        {
+          "titleJa": "赤い屋根の八角形の建物",
+          "descriptionJa": "白い段の土台の上に、赤い瓦の八角形の屋根をのせた建物が立つ。この八角形の建物（パッティリップワ）は、はじめは王が楽しみに使い、今は寺の図書室になっている。",
+          "region": {
+            "x": 0.4,
+            "y": 0.32,
+            "width": 0.27,
+            "height": 0.43
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Temple of the Tooth",
+              "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "八角形のパッティリップワと堀は、スリー・ウィクラマ・ラージャシンハ王の時代に加えられた。はじめは王が楽しみのために使い、のちに仏歯にささげられ、今は寺の図書室がある。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどの、赤い瓦の屋根と柱の並ぶ上の階、白い段の土台。"
+        },
+        {
+          "titleJa": "奥の金色の屋根",
+          "descriptionJa": "灰色の屋根の向こうに、小さな金色の屋根がのぞく。仏歯をまつる本堂の上の金の天蓋は、1987年に作られた。",
+          "region": {
+            "x": 0.35,
+            "y": 0.27,
+            "width": 0.12,
+            "height": 0.11
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Temple of the Tooth",
+              "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "本堂の上の金の天蓋と、寺を囲む金のさくは、1987年に当時の首相プレーマダーサが作らせた。仏歯は宝石をはめた7つの金の入れ物に納められている。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "八角形の建物の左上、灰色の大きな屋根の上に見える金色のとがった屋根。"
+        },
+        {
+          "titleJa": "穴のあいた白い壁",
+          "descriptionJa": "寺の前を、上が波のような形の白い壁が囲み、小さな穴が並んでいる。堀に沿うこの壁は「水の波の壁」と呼ばれ、穴はやし油の灯をともすためのもの。",
+          "region": {
+            "x": 0.72,
+            "y": 0.65,
+            "width": 0.27,
+            "height": 0.14
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Temple of the Tooth",
+              "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "堀と湖に沿うれんがの壁は「水の波の壁」と呼ばれ、壁の穴はやし油の灯をともすために作られた。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右の、旗のさおの前後に続く白い壁の、波の形の上の部分と並んだ穴。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_peradeniya",
+      "role": "main",
+      "access": "map",
+      "nameJa": "ペラデニヤ植物園",
+      "nameEn": "Royal Botanic Gardens, Peradeniya",
+      "latitude": 7.2681964,
+      "longitude": 80.5966448,
+      "coordinateNoteJa": "OpenStreetMap の node 2087460715（peradeniya botanical garden の門）。植物園の南の正門の辺りで、キャンディの町の中心から西へ車で約7km。",
+      "descriptionJa": "1821年にできた王立の植物園。広さ147エーカー（約59ヘクタール）に4000種を超える植物があり、大きな芝生の上のベンジャミンの木やヤシの並木で知られる。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ペラデニヤ植物園を歩いて巡る",
+        "activityMinutes": 150,
+        "admissionCost": 7080
+      },
+      "sources": [
+        {
+          "publisher": "Department of National Botanic Gardens（公式）",
+          "title": "Royal Botanic Gardens, Peradeniya",
+          "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "毎日 7:30〜18:00 に開き、券を売るのは 7:30〜17:00。外国人の大人は 3,540 ルピー。1821年にでき、広さ147エーカー、4000種を超える植物がある。キャンディの町の西、約5.5km、海抜460m。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Royal Botanic Gardens, Peradeniya",
+          "url": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1821年にアレクサンダー・ムーンが植物園のもとを作り、1843年に正式に植物園になった（公式のページは「1821年にできた」と書く）。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 2087460715（peradeniya botanical garden）",
+          "url": "https://www.openstreetmap.org/node/2087460715",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は植物園の敷地（relation 6776379）の南の端の門。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ペラデニヤ植物園（ゲームの値）",
+          "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。訪ね始めは 9:00〜17:00（券の販売が終わる時刻まで）。いる時間 150 分。入場料は 3,540 ルピー×2人＝7,080 ルピー（ルピーで決まった値なので切り上げない）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1064,
+        "altJa": "広い芝生の真ん中に、傘を開いたような形の大きな木が一本広がる。枝の下に細い幹が何本も並び、右の奥には山が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+        "licenseName": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "creditJa": "写真：Wouter Hagens／Wikimedia Commons／パブリックドメイン",
+        "modificationJa": "Wikimedia Commons の 1920×1277px の縮小版を保存し、1600×1064px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の写真は作者がパブリックドメインにしている。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ ペラデニヤ植物園の大きなベンジャミンの木（2006年）"
+      },
+      "observations": [
+        {
+          "titleJa": "傘のような大きな木",
+          "descriptionJa": "広い芝生の真ん中に、低く丸く広がる大きな木がある。公式の案内は、大芝生の真ん中のベンジャミンの木（ジャワイチジク）を「生きた大きな傘」と呼ぶ。",
+          "region": {
+            "x": 0.07,
+            "y": 0.39,
+            "width": 0.76,
+            "height": 0.49
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ficus_benjamina_A.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Department of National Botanic Gardens（公式）",
+              "title": "Royal Botanic Gardens, Peradeniya",
+              "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "モニュメント通りの近くに大芝生があり、真ん中のジャワイチジク（ベンジャミンの木）が、生きた大きな傘のように芝生をおおう。"
+            },
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "File:Ficus_benjamina_A.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "写真の説明に、ペラデニヤの植物園のとても大きなベンジャミンの木だと書かれている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどから下の、丸い形に広がる濃い緑の木のかたまり。"
+        },
+        {
+          "titleJa": "枝の下の細い幹",
+          "descriptionJa": "大きく広がった枝の下に、細い幹のようなものが何本も立ち並び、木の下は日陰の空間になっている。",
+          "region": {
+            "x": 0.16,
+            "y": 0.79,
+            "width": 0.64,
+            "height": 0.11
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ficus_benjamina_A.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "木のかたまりの下のふちに、縦に並ぶ細い幹と、その奥の暗い日陰。"
+        },
+        {
+          "titleJa": "奥の山並み",
+          "descriptionJa": "右の奥に、木におおわれた山が横に続いている。植物園は海抜460mの所にあり、まわりを山に囲まれている。",
+          "region": {
+            "x": 0.76,
+            "y": 0.42,
+            "width": 0.24,
+            "height": 0.11
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Ficus_benjamina_A.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Department of National Botanic Gardens（公式）",
+              "title": "Royal Botanic Gardens, Peradeniya",
+              "url": "https://en.botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "毎日 7:30〜18:00 に開き、券を売るのは 7:30〜17:00。外国人の大人は 3,540 ルピー。1821年にでき、広さ147エーカー、4000種を超える植物がある。キャンディの町の西、約5.5km、海抜460m。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右の、空と木々の間に見える青っぽい山の線。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_tea_museum",
+      "role": "main",
+      "access": "map",
+      "nameJa": "セイロン紅茶博物館",
+      "nameEn": "Ceylon Tea Museum",
+      "latitude": 7.2686376,
+      "longitude": 80.6326564,
+      "coordinateNoteJa": "OpenStreetMap の node 3276843504（Ceylon Tea Museum）。町の南のハンタナの丘の、博物館の建物。",
+      "descriptionJa": "1925年に建った紅茶工場を直し、2001年に開いた博物館。古い機械や紅茶の歴史を見せ、いちばん上の階は紅茶の喫茶室。キャンディの町から約3km。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 900
+        }
+      ],
+      "closedWeekdays": [
+        0
+      ],
+      "event": {
+        "titleJa": "セイロン紅茶博物館を見学する",
+        "activityMinutes": 60,
+        "admissionCost": 2000
+      },
+      "sources": [
+        {
+          "publisher": "Ceylon Tea Museum（公式）",
+          "title": "The Museum",
+          "url": "https://www.ceylonteamuseum.com/the-museum.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ハンタナにあり、キャンディの町から3km。開館は火〜金 8:30〜16:00、土日 8:00〜17:00。祝日と満月の日（ポーヤ）も開き、月曜は休み。外国人の大人 1,000 ルピー。建物は4つの階に分かれ、古い機械、図書室、紅茶の売り場があり、いちばん上は紅茶の喫茶室。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ceylon Tea Museum",
+          "url": "https://en.wikipedia.org/wiki/Ceylon_Tea_Museum",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "博物館は1925年に建ったハンタナ紅茶工場の建物を使う。4階建ての工場は10年以上使われていなかったが、紅茶局などが直し、2001年12月1日に博物館として開いた。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 3276843504（Ceylon Tea Museum）",
+          "url": "https://www.openstreetmap.org/node/3276843504",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は博物館（tourism=museum）の Ceylon Tea Museum。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "セイロン紅茶博物館（ゲームの値）",
+          "url": "https://www.ceylonteamuseum.com/the-museum.html",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。訪ね始めは 9:00〜15:00（平日に閉まる 16:00 の 60 分前まで。土日はもっと遅くまで開くが、ゲームでは毎日同じにした）。月曜は休み。いる時間 60 分。入場料は 1,000 ルピー×2人＝2,000 ルピー。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 916,
+        "altJa": "波形の金属板でおおわれた、窓の多い高い建物。左に入口の低い建物があり、前に三輪タクシーが止まっている。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+        "licenseName": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditJa": "写真：calflier001／Wikimedia Commons／CC BY-SA 2.0",
+        "modificationJa": "Wikimedia Commons の 1920×1099px の縮小版を保存し、1600×916px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ セイロン紅茶博物館（2013年）"
+      },
+      "observations": [
+        {
+          "titleJa": "窓の多い高い建物",
+          "descriptionJa": "波形の金属板でおおわれた高い建物に、白い枠の窓がいくつも並ぶ。博物館は、1925年に建った紅茶工場の建物をそのまま使っている。",
+          "region": {
+            "x": 0.79,
+            "y": 0.01,
+            "width": 0.18,
+            "height": 0.69
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ceylon Tea Museum",
+              "url": "https://en.wikipedia.org/wiki/Ceylon_Tea_Museum",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "博物館は1925年に建ったハンタナ紅茶工場の建物を使う。4階建ての工場は10年以上使われていなかったが、紅茶局などが直し、2001年12月1日に博物館として開いた。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の右の、とがった屋根の塔のような部分と、上下に並ぶ窓。"
+        },
+        {
+          "titleJa": "入口のある低い建物",
+          "descriptionJa": "左の低い建物の前に柱の並ぶひさしがあり、ここが入口になっている。",
+          "region": {
+            "x": 0.04,
+            "y": 0.47,
+            "width": 0.35,
+            "height": 0.36
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の左の、丸い窓のある三角の屋根と、その下のひさし・赤い戸。"
+        },
+        {
+          "titleJa": "建物の前の三輪タクシー",
+          "descriptionJa": "入口の前に、三輪タクシー（トゥクトゥク）が一台止まっている。",
+          "region": {
+            "x": 0.135,
+            "y": 0.77,
+            "width": 0.135,
+            "height": 0.15
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "入口の前の植え込みの間に見える、黒い屋根の三輪の車。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_lake",
+      "role": "main",
+      "access": "map",
+      "nameJa": "キャンディ湖",
+      "nameEn": "Kandy Lake",
+      "latitude": 7.28995,
+      "longitude": 80.6423,
+      "coordinateNoteJa": "湖の南の岸の道（サンガラージャ通り、OpenStreetMap の way 415328750）の上の点。仏歯寺の向かい側。湖の水の真ん中ではない。",
+      "descriptionJa": "1807年に最後のキャンディ王が田んぼをせき止めて造った人工の湖。まわりは約3.2kmで、雲の形の白い壁（ワラクル・ビャンマ）が岸の一部を囲む。",
+      "event": {
+        "titleJa": "キャンディ湖のまわりを歩く",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "closedWeekdays": [],
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "仏歯寺の前の田んぼ（ティゴルウェラ）を、スリー・ウィクラマ・ラージャシンハ王が1807年に湖にした。まわりは 3.21km。雲のような形の白い壁はワラクル・ビャンマと呼ばれ、湖の半分ほどを囲むが、王がイギリスに町を取られる前に仕上がらなかった。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 415328750（Sangaraja Mawatha）",
+          "url": "https://www.openstreetmap.org/way/415328750",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は湖（relation 8161133）の南の岸を通る道の上。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キャンディ湖（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。湖の岸の道はいつでも歩けるとして、時間の決まりは置かない。いる時間 60 分（まわり約3.2kmを歩く値）。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "丘の上から見た湖。水に張り出した白い建物は足場とシートでおおわれ、岸には三角の穴が並ぶ白い壁が続く。奥に金色の屋根と赤い八角形の屋根が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ キャンディ湖（2016年。湖の建物は工事中）"
+      },
+      "observations": [
+        {
+          "titleJa": "水に張り出した白い建物",
+          "descriptionJa": "湖の岸から水の上に張り出した白い建物がある。写真では足場とシートにおおわれている。王妃たちの水浴びの館（ウルパンゲ）で、イギリスの時代に階が足されて図書館になり、今は警察の詰め所。",
+          "region": {
+            "x": 0.42,
+            "y": 0.49,
+            "width": 0.38,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Kandy Lake",
+              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "ウルパンゲ（王妃の水浴びの館）は一部が湖の水の中に建つ。王の妃たちが水浴びに使い、イギリスが町を取った後に階を足して図書館にした。今は警察の詰め所。"
+            },
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "Wikimedia Commons の写真の分類に「Queen's Bath, Kandy」があることを確かめた。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の中ほどの、灰色の屋根と足場におおわれた白い建物。"
+        },
+        {
+          "titleJa": "三角の穴が並ぶ白い壁",
+          "descriptionJa": "岸に沿って、上がでこぼこした白い壁が続き、三角の穴が並んでいる。雲の壁（ワラクル・ビャンマ）と呼ばれ、穴は祭りの日に油の灯をともすためのもの。",
+          "region": {
+            "x": 0.0,
+            "y": 0.67,
+            "width": 0.42,
+            "height": 0.07
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Kandy Lake",
+              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "湖の半分ほどを囲む雲の壁（ワラクル・ビャンマ）の三角の穴は、昔、祭りの日に油の灯をともすのに使われた。壁は仕上がらないまま残っている。"
+            }
+          ],
+          "reliability": "high",
+          "visualEvidenceJa": "写真の左の、水ぎわを横に走る白い壁と、その上の三角の形。"
+        },
+        {
+          "titleJa": "湖の向こうの金色の屋根",
+          "descriptionJa": "湖の向こうの建物の間に、金色の屋根が光っている。湖は仏歯寺のすぐ隣に造られた。",
+          "region": {
+            "x": 0.48,
+            "y": 0.21,
+            "width": 0.22,
+            "height": 0.17
+          },
+          "sources": [
+            {
+              "publisher": "Dreamscape photo review / Wikimedia Commons",
+              "title": "File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+              "checkedAt": "2026-12-08",
+              "claimType": "interpretation",
+              "claimJa": "同梱写真を目視し、記載した形・配置・色の見える範囲を確認。写真から年代や現在の状態を断定しない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Kandy Lake",
+              "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+              "checkedAt": "2026-12-08",
+              "claimType": "documented_fact",
+              "claimJa": "仏歯寺の前の田んぼ（ティゴルウェラ）を、スリー・ウィクラマ・ラージャシンハ王が1807年に湖にした。まわりは 3.21km。雲のような形の白い壁はワラクル・ビャンマと呼ばれ、湖の半分ほどを囲むが、王がイギリスに町を取られる前に仕上がらなかった。"
+            }
+          ],
+          "reliability": "medium",
+          "visualEvidenceJa": "写真の上の中ほどの、黄色い柱に支えられた金色の屋根。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_udawattakele",
+      "role": "date",
+      "access": "map",
+      "nameJa": "ウダワッタケレの森",
+      "nameEn": "Udawattakele Forest Reserve",
+      "latitude": 7.2988835,
+      "longitude": 80.6402146,
+      "coordinateNoteJa": "Wikivoyage の地点。森の西の入口（タポーワナ僧院の近く）へ上る、アップランズの道の上。仏歯寺の近くの「出口だけ」の門ではない。",
+      "descriptionJa": "仏歯寺の裏の丘に広がる森の保護区。王の時代は人が入れない王家の森だった。サルや鳥が多く、池のそばや尾根を歩く道がある。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 990
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "ウダワッタケレの森の小道を歩く",
+        "activityMinutes": 90,
+        "admissionCost": 1300
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ウダワッタケレの森は 7:00〜18:00 に開き、外国人の入場料は 650 ルピー。サルが多く、静かな池がある。雨の後はヒルが多いので長ズボンがよいと書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Udawattakele Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "広さ104ヘクタール。旅行者の入口は森の西側、タポーワナ僧院の隣で、仏歯寺から歩いて15〜20分。外国人の入場料は 570 ルピーと書く（Wikivoyage の値と違う）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ウダワッタケレの森（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。訪ね始めは 9:00〜16:30（閉まる 18:00 の 90 分前まで）。いる時間 90 分。入場料は Wikivoyage の 650 ルピー×2人＝1,300 ルピー（Wikipedia の 570 ルピーより高いほうにした）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "森の入口の門。木の板に、シンハラ語と英語・タミル語で「ROYAL FOREST PARK - UDAWATTAKELE」と書かれ、門の奥は木々の茂った道。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udawattakele_kandy_2017-10-20_(1).jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ ウダワッタケレの森の入口（2017年）"
+      },
+      "destination": {
+        "nameJa": "ウダワッタケレの森",
+        "descriptionJa": "仏歯寺の裏の丘にある、昔は王家の森だった保護区。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Udawattakele Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "名前のもとの「ウダ・ワサラ・ワッタ」は「王宮の上の庭」という意味。王の時代は人が入れない森で、「タハンチ・ケレ（入ってはいけない森）」と呼ばれた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Udawattakele Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "森の中の道「レディー・ホートンの道」は、1834年にホートン総督が妻のために造らせた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Udawattakele Forest Reserve",
+          "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "仲のよすぎる未婚のカップルは森に入れないと書かれている（出典は2009年の新聞）。王家の池に沿った木陰の「恋人の道」が、いちばん人気の散歩道だとも書く。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_arthurs_seat",
+      "role": "date",
+      "access": "map",
+      "nameJa": "アーサーズ・シート",
+      "nameEn": "Arthur's Seat Viewpoint",
+      "latitude": 7.2890117,
+      "longitude": 80.6399363,
+      "coordinateNoteJa": "OpenStreetMap の node 4157023134（Arthur’s Seat、展望台）。湖の南の丘の上、ラージャピヒッラ通りの辺り。",
+      "descriptionJa": "湖の南の丘の上にある展望台。キャンディの町と人工の湖、湖の向こうの仏歯寺を見わたせる。",
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "アーサーズ・シートから湖と町を見下ろす",
+        "activityMinutes": 30,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "アーサーズ・シートの展望台は湖の南にあり、キャンディの町と人工の湖を広く見わたせる。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 4157023134（Arthur’s Seat）",
+          "url": "https://www.openstreetmap.org/node/4157023134",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は展望台（tourism=viewpoint）の Arthur’s Seat。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "アーサーズ・シート（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。道ばたの展望台なので時間の決まりは置かない。いる時間 30 分。入場料なし。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "太い木の幹に「ARTHUR'S SEAT」と書いた板が打ちつけてある。その向こうに湖と、湖の岸の町や白い建物、緑の丘が見える。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arthur's_Seat,_Kandy.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：AntanO／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ アーサーズ・シート（2015年）"
+      },
+      "destination": {
+        "nameJa": "アーサーズ・シート",
+        "descriptionJa": "湖の南の丘にある、町と湖を見わたす展望台。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "湖は「キリ・ムフダ（乳の海）」とも呼ばれる。田んぼの真ん中にあった同じ名前の池から名づけられた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "湖の真ん中の小さな島（ディヤティラカ・マンダパヤ）は、はじめ王妃や宮廷の女性が休む夏の家で、のちにイギリスが弾薬の倉庫にした。島と宮殿は秘密のトンネルでつながっていたという言い伝えもある。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_dance",
+      "role": "date",
+      "access": "map",
+      "nameJa": "キャンディアン・ダンスの会場（キャンディ芸術協会）",
+      "nameEn": "Kandyan Art Association & Cultural Centre (Kandyan dance show)",
+      "latitude": 7.2920379,
+      "longitude": 80.6424098,
+      "coordinateNoteJa": "OpenStreetMap の node 6370311683（Kandyan Art Association、劇場）。湖の北の岸、サンガラージャ通り72番。",
+      "descriptionJa": "湖の北の岸にあるキャンディ芸術協会の会館。毎日夕方に、太鼓と踊り、火の上を歩く技を見せるキャンディアン・ダンスの舞台がある。",
+      "openingWindows": [
+        {
+          "start": 990,
+          "end": 1020
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "キャンディアン・ダンスの舞台を見る",
+        "activityMinutes": 90,
+        "admissionCost": 4000
+      },
+      "sources": [
+        {
+          "publisher": "MySL Travel",
+          "title": "Kandyan Cultural Dance Show",
+          "url": "https://mysltravel.com/?p=37278",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "キャンディの舞台は毎日夕方 17:00 に始まり、約75分。休みの日はない。YMBA／キャンディ芸術協会と赤十字の会場は 2,000 ルピー。15〜20分前に着くようにと書く。最後に火の上を歩く技がある。キャンディ芸術協会の会場は湖の近く（2026年3月に更新と書かれた旅行会社のページ）。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "キャンディアン・ダンスは、湖の近くのキャンディ文化センターなど、いくつもの会場で見られる。2024年の値で1枚 2,000〜3,500 ルピー、舞台は約1時間。キャンディ芸術協会はサンガラージャ通り72番にある。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "node 6370311683（Kandyan Art Association）",
+          "url": "https://www.openstreetmap.org/node/6370311683",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は劇場（amenity=theatre）の Kandyan Art Association。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キャンディアン・ダンス（ゲームの値）",
+          "url": "https://mysltravel.com/?p=37278",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。舞台は 17:00 に始まるので、着くのは 16:30〜17:00 の間にした。いる時間 90 分（早めに着いて座る時間と約75分の舞台）。入場料は 2,000 ルピー×2人＝4,000 ルピー。会場と時刻は旅行会社のページの値で、会場の公式のページは見つからなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Minnette de Silva（版 oldid=1381285144）",
+          "url": "https://en.wikipedia.org/w/index.php?title=Minnette_de_Silva&oldid=1381285144",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "建築家ミネット・デ・シルヴァは、1982年から故郷キャンディで「キャンディ芸術協会と百年記念文化センター」の設計に取り組んだ。キャンディ風の平たい瓦の屋根を何段も重ね、門・中庭・あずまやのほか、踊りと音楽のための場（ランガハラ）を持つ。仏歯寺と、高僧の住むマルワッタ寺の近くにある。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "キャンディ芸術協会の会館の中。木の椅子が客席いっぱいに並び、白い柱が高い木組みの屋根を支える。奥の上に二階の席の手すりが回る。人は写っていない。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandyan_Cultural_Centre-Minette_de_Silva_16.02.2022.jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：JanManu／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ キャンディ芸術協会の会館（舞台の前の客席。2022年）"
+      },
+      "destination": {
+        "nameJa": "キャンディ芸術協会の会館",
+        "descriptionJa": "湖のほとりで、毎日夕方にキャンディアン・ダンスの舞台を見せる会館。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandyan dance",
+          "url": "https://en.wikipedia.org/wiki/Kandyan_dance",
+          "checkedAt": "2026-12-08",
+          "claimType": "legend",
+          "claimJa": "いちばん知られた「ウェス」の踊りは、コホンバ・カンカリヤという清めの儀式から生まれ、もとは男だけが踊った。ウェスの衣装、とくに頭飾りは神聖なものとされる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandyan dance",
+          "url": "https://en.wikipedia.org/wiki/Kandyan_dance",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ウェスの踊り手が、儀式の寺の外のペラヘラ祭りで踊るようになったのは、19世紀の終わりごろから。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_market",
+      "role": "date",
+      "access": "map",
+      "nameJa": "キャンディ中央市場",
+      "nameEn": "Kandy Municipal Central Market",
+      "latitude": 7.2919955,
+      "longitude": 80.6341533,
+      "coordinateNoteJa": "OpenStreetMap の way 1077650796（Kandy Municipal Market）の真ん中。湖の西、町の中心。",
+      "descriptionJa": "町の中心にある公営の市場。食べ物や香辛料、薬草の飲み物、手工芸品、布などを売り、公営なので値段は一つと案内されている。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 975
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "中央市場で香辛料や果物の店を見て回る",
+        "activityMinutes": 45,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "中央市場は食べ物・香辛料・薬草の飲み物・手工芸品・布などを売り、地元の人向けで、公営なので値段は一つと書く。開いている時間は「月〜金 8:00〜17:00」と書く（2014年の記事）。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 1077650796（Kandy Municipal Market）",
+          "url": "https://www.openstreetmap.org/way/1077650796",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は市場（amenity=marketplace）の Kandy Municipal Market。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "キャンディ中央市場（ゲームの値）",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。訪ね始めは 9:00〜16:15（17:00 の 45 分前まで）。Wikivoyage の「月〜金」は2014年の古い記事で確かめられなかったので、休みの曜日は置かなかった。いる時間 45 分。入場料なし（買い物の代金は入れていない）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1200,
+        "altJa": "二階建ての白い建物が中庭を囲み、一階と二階に店が並ぶ。中庭には芝生と花と、水をためた四角い池がある。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandy-Marché_couvert_(1).jpg",
+        "licenseName": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditJa": "写真：Ji-Elle／Wikimedia Commons／CC BY-SA 3.0",
+        "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ 中央市場（2013年）"
+      },
+      "destination": {
+        "nameJa": "キャンディ中央市場",
+        "descriptionJa": "町の中心にある、香辛料や食べ物、布などを売る公営の市場。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "市場には、カルダモン、シナモン、ナツメグ、唐辛子、こしょう、ウコン、よい香りのバニラなどの香辛料が並ぶ。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "市場のまわりには道ばたの靴直しが多く、腕がよく、早くて安いと書く。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_garrison_cemetery",
+      "role": "date",
+      "access": "map",
+      "nameJa": "英国駐屯地墓地",
+      "nameEn": "British Garrison Cemetery",
+      "latitude": 7.2928801,
+      "longitude": 80.6433808,
+      "coordinateNoteJa": "OpenStreetMap の way 191380993（墓地の敷地）の真ん中。仏歯寺の東、国立博物館の下。",
+      "descriptionJa": "イギリスがキャンディ王国を取った直後の1817年にできた墓地。1873年まで使われ、植民地時代のイギリスの兵士や役人などが眠る。",
+      "openingWindows": [
+        {
+          "start": 540,
+          "end": 990
+        }
+      ],
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "英国駐屯地墓地の古い墓碑を見て歩く",
+        "activityMinutes": 40,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "英国駐屯地墓地は入場無料で、国立博物館の下にある。植民地時代に亡くなったイギリスの兵士などが眠り、管理人がいくつかの墓碑の話を聞かせてくれると書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "British Garrison Cemetery",
+          "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "1817年にでき、町の中に葬ることが禁じられた1873年に閉じた。最後に葬られたのは1951年のアニー・フリッツ。1998年に直され、仏歯寺の土地にある。2011年に保護される遺跡になった。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 191380993（Friends of the British Garrison Cemetery Museum）",
+          "url": "https://www.openstreetmap.org/way/191380993",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点は墓地（landuse=cemetery）の敷地。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "英国駐屯地墓地（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。開いている時間を書いたページは見つからなかったので、昼の 9:00〜16:30 に訪ね始められるとした。いる時間 40 分。入場無料。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "芝生の上に、石の箱のような古い墓や、細い柱の形の墓碑、とがった塔の形の墓碑が並ぶ。奥は木々と家。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garrison_Cemetery,_Kandy_(2).jpg",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ 英国駐屯地墓地（2016年）"
+      },
+      "destination": {
+        "nameJa": "英国駐屯地墓地",
+        "descriptionJa": "仏歯寺の近くにある、植民地時代のイギリス人の墓地。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "British Garrison Cemetery",
+          "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ジョン・スポッティスウッド・ロバートソン（1823〜1856）が眠る。セイロンで野生の象に殺されたと記録された7人目で、最後のヨーロッパ人。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "British Garrison Cemetery",
+          "url": "https://en.wikipedia.org/wiki/British_Garrison_Cemetery",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "キャンディ王国をイギリスに渡す1815年のキャンディ条約を書いたジョン・ドイリー（1774〜1824）もここに眠る。2013年11月には、イギリスのチャールズ皇太子（今のチャールズ3世）が墓を訪ねた。"
+        }
+      ]
+    },
+    {
+      "id": "kandy_queens_hotel",
+      "role": "date",
+      "access": "map",
+      "nameJa": "クイーンズ・ホテル",
+      "nameEn": "Queen's Hotel",
+      "latitude": 7.2934779,
+      "longitude": 80.6382964,
+      "coordinateNoteJa": "OpenStreetMap の way 966305223（Queen's Hotel の建物）の真ん中。湖の北西のはし、仏歯寺の西。",
+      "descriptionJa": "湖の北西のはしにある古いホテル。もとは最後のキャンディ王の時代の屋敷で、イギリスの総督の館などを経て、1869年からクイーンズ・ホテルになった。",
+      "closedWeekdays": [],
+      "event": {
+        "titleJa": "クイーンズ・ホテルのラウンジでひと休みする",
+        "activityMinutes": 60,
+        "admissionCost": 0
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "クイーンズ・ホテルはキャンディでいちばん古いホテルの一つで、仏歯寺と湖のそばの町の真ん中にある。ペラヘラ祭りの行列を見るのによい場所だと書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Queen's Hotel, Kandy",
+          "url": "https://en.wikipedia.org/wiki/Queen's_Hotel,_Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "もとは、スリー・ウィクラマ・ラージャシンハ王の命で建築家デーウェーンドラ・ムーラーチャーリヤが設計した屋敷（ドゥッラウェー・ワラウワ）。1815年の後にイギリスの総督の館になり、兵舎や宿などを経て、1869年にクイーンズ・ホテルの名になった。"
+        },
+        {
+          "publisher": "OpenStreetMap / Nominatim",
+          "title": "way 966305223（Queen's Hotel）",
+          "url": "https://www.openstreetmap.org/way/966305223",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "点はホテル（tourism=hotel）の Queen's Hotel の建物。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "クイーンズ・ホテル（ゲームの値）",
+          "url": "https://en.wikipedia.org/wiki/Queen's_Hotel,_Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "hypothesis",
+          "claimJa": "ゲームの値。ホテルのラウンジは誰でも入れる所として、時間の決まりは置かない。いる時間 60 分。入場料なし（飲み物などの代金は入れていない）。"
+        }
+      ],
+      "photo": {
+        "width": 1600,
+        "height": 1067,
+        "altJa": "白い古いホテルの角に、丸い屋根の塔があり、旗が立つ。バルコニーの並ぶ建物の前の道を、緑の三輪タクシーが走る。",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:QUEENS_HOTEL_KANDY_LAKE_SRI_LANKA_JAN_2013_(8492713344).jpg",
+        "licenseName": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditJa": "写真：calflier001（Flickr）／Wikimedia Commons／CC BY-SA 2.0",
+        "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+        "checkedAt": "2026-12-08",
+        "captionJa": "キャンディ ／ クイーンズ・ホテル（2013年）"
+      },
+      "destination": {
+        "nameJa": "クイーンズ・ホテル",
+        "descriptionJa": "湖のほとりにある、植民地時代から続く古いホテル。"
+      },
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Queen's Hotel, Kandy",
+          "url": "https://en.wikipedia.org/wiki/Queen's_Hotel,_Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ホテルのラウンジ・バーは、マウントバッテン卿の名前がついている。卿は第二次世界大戦のとき、キャンディに置かれた東南アジア司令部の最高司令官で、このホテルによく来た。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Kandy",
+          "url": "https://en.wikivoyage.org/wiki/Kandy",
+          "checkedAt": "2026-12-08",
+          "claimType": "documented_fact",
+          "claimJa": "ペラヘラ祭りのときは、クイーンズ・ホテルで行列を見る席を買える（およそ40ドル）と書く。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Kandy Lake",
+          "url": "https://en.wikipedia.org/wiki/Kandy_Lake",
+          "checkedAt": "2026-12-08",
+          "claimType": "interpretation",
+          "claimJa": "湖を造ったのも、王の建築家デーウェーンドラ・ムーラーチャーリヤだと考えられている（ホテルのもとの屋敷を設計した人と同じ名前）。"
+        }
+      ]
+    }
+  ],
+  "tour": null
+}

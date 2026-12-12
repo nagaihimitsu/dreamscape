@@ -1,5 +1,6 @@
 import { appendFileSync } from "node:fs";
-import { allStorage, expect, expectNoDebugCode, generated, imageJourneys, journeyCatalog, ops, test, tier, withheldFiles } from "./helpers";
+import { allStorage, expect, expectNoDebugCode, generated, imageJourneys, isPackPath, journeyCatalog, ops, test, tier, withheldFiles } from "./helpers";
+import { titleImageFile } from "../../src/content/code-images";
 import { journeyFilesShip } from "../../src/content/journey-catalog";
 
 // AGENTS.md 「データ・セーブ・品質」, docs/07 acceptance 1 and 12: every registered
@@ -39,7 +40,7 @@ test("the title screen opens every registered journey without writing a save, an
       const art = page.getByTestId("title-art");
       await expect(art.getByTestId("scene-stamp")).toHaveText(entry.titleArt?.captionJa ?? "旅の余白 ／ 予定のない午後");
       await expect(art.locator("img")).toHaveCount(entry.titleArt ? 1 : 0);
-      if (entry.titleArt) await expect(art.locator("img")).toHaveAttribute("src", new RegExp(`${entry.titleArt.imagePath}$`));
+      if (entry.titleArt) await expect(art.locator("img")).toHaveAttribute("src", new RegExp(`${titleImageFile(entry.id)}$`));
       else await expect(art.locator("[data-fallback]")).toHaveAttribute("data-fallback", "neutral");
     }
     await expect(selector).toBeFocused();
@@ -79,7 +80,9 @@ test("with Debug mode off, the production build ignores ?debug and ?character-pr
   const requested: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.origin === new URL(baseURL!).origin && ["script", "stylesheet"].includes(request.resourceType())) requested.push(url.pathname);
+    // The game's scripts and stylesheets, and the journeys' packs (plain files it fetches).
+    if (url.origin === new URL(baseURL!).origin && (["script", "stylesheet"].includes(request.resourceType()) || isPackPath(url.pathname)))
+      requested.push(url.pathname);
   });
   for (const query of ["?debug", "?character-preview", "?debug&city=milano&scene=battle"]) {
     await page.goto(`/${query}`);
@@ -90,12 +93,12 @@ test("with Debug mode off, the production build ignores ?debug and ?character-pr
     await expect(page.getByText("場面の確認")).toHaveCount(0);
   }
   expect(await page.evaluate(() => "__dreamscapeDebug" in window)).toBe(false);
-  // The files index.html loads at once (eagerFiles), the game's and the opening journey's part: no Debug code in any (Debug's lazy
+  // The files index.html loads at once (eagerFiles), the game's and the opening journey's pack: no Debug code in any (Debug's lazy
   // chunks, whatever their names, are never requested), and no other journey's part.
   expect(requested.length).toBeGreaterThan(0);
   const opening = journeyCatalog().journeys.find((journey) => journey.status === "available")!.id;
-  // The part comes once the title is on screen (a title without a save does not wait for it: JourneyContentGate).
-  await expect.poll(() => requested.some((path) => path.includes(`/${opening}-`))).toBe(true);
+  // The pack comes once the title is on screen (a title without a save does not wait for it: JourneyContentGate).
+  await expect.poll(() => requested.some((path) => path.includes(`/journeys/${opening}/pack-`))).toBe(true);
   expect(await expectNoDebugCode(page, requested)).toEqual([opening]);
   // The icons are real images here (the dev server would answer a missing file with its page).
   const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) =>
@@ -129,18 +132,19 @@ test("the production build serves no photo or other file of a journey players ca
 });
 
 // 2026-11-29: a slot without a save shows its title before its journey's content (its part) is in; a journey started
-// meanwhile says 「読み込み中…」 on its button and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
+// meanwhile (its opening movie skipped) says 「読み込み中…」 on its button and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
 // service worker would serve the part past the page's route, so this page has none.
 test.describe(() => {
 test.use({ serviceWorkers: "block" });
 test("a first visit sees the title before its journey's content is in, and a journey started meanwhile begins as it comes", { tag: tier.prod }, async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/assets/milano-*.js", async (route) => { await held; await route.continue(); });
+  await page.route("**/journeys/milano/pack-*.json", async (route) => { await held; await route.continue(); });
   await page.goto("/");
   await ops.chooseJourney(page, "milano");
   await ops.fillNames(page);
   await ops.startButton(page).click();
+  await ops.skipOpeningMovie(page);
   await expect(ops.startButton(page)).toHaveText("読み込み中…");
   await expect(ops.startButton(page)).toBeDisabled();
   release();
@@ -162,6 +166,7 @@ test("a first visit's title shows before the game's files, and what is entered t
   await ops.startButton(page).click();
   await expect(ops.startButton(page)).toHaveText("読み込み中…");
   release();
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("journey-context")).toBeVisible();
   expect(await ops.readTravelers(page)).toBe("航 と 澪");
 });
@@ -179,6 +184,7 @@ test("the title before the game hands its press to that game only, and another s
   await ops.fillNames(page, ["航", "澪"]);
   await ops.startButton(page).click();
   releaseGame();
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("journey-context")).toBeVisible();
   let dialog = await ops.openSaveLoad(page, "save");
   await dialog.getByTestId("save-slot-2").getByRole("button", { name: /にセーブ$/u }).click();
@@ -190,7 +196,7 @@ test("the title before the game hands its press to that game only, and another s
   // The page opens again on セーブ3 (still empty): セーブ2 is listed once the content is in.
   let releasePart = () => {};
   const partHeld = new Promise<void>((resolve) => { releasePart = resolve; });
-  await page.route("**/assets/milano-*.js", async (route) => { await partHeld; await route.continue(); });
+  await page.route("**/journeys/milano/pack-*.json", async (route) => { await partHeld; await route.continue(); });
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
   await expect(page.getByTestId("save-slot-2")).toHaveCount(0);

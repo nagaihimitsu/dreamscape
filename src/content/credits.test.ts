@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THIRD_PARTY_LICENSES_PATH } from "../../scripts/dist-guard";
 import imageJourneyData from "./generated/image-journeys.json";
+import { loadCreditsData } from "./credits-data";
 import {
   commonsFileTitle,
   FONT_CREDIT,
@@ -15,6 +16,8 @@ import {
   photoCredits,
   THIRD_PARTY_LICENSES_FILE,
   voiceCredits,
+  musicCredits,
+  soundCredits,
 } from "./credits";
 import { tourismAssets } from "./index";
 import { journeys } from "./journeys";
@@ -161,9 +164,9 @@ describe("the voices' credits (2026-11-13)", () => {
 
   it("credits each model of the other Golden Triangle characters' voices once (2026-11-17), with the form its terms ask for", () => {
     const others = voiceCredits().filter((item) => item.journeyId === "golden_triangle").slice(1);
-    expect(others).toHaveLength(59);
+    expect(others).toHaveLength(62);
     expect(new Set(others.map((item) => item.url)).size).toBe(others.length);
-    expect(others.filter((item) => item.titleJa.startsWith("VOICEVOX "))).toHaveLength(24);
+    expect(others.filter((item) => item.titleJa.startsWith("VOICEVOX "))).toHaveLength(26);
     for (const item of others.filter((credit) => credit.titleJa.startsWith("VOICEVOX ")))
       expect(item.creditJa).toMatch(/^VOICEVOX[: ]/u);
     expect(others).toContainEqual(expect.objectContaining({ useJa: "カムラの声", titleJa: "VOICEVOX の音声ライブラリ「中部つるぎ」",
@@ -221,9 +224,10 @@ describe("the opening movies' credits (2026-11-17)", () => {
 });
 
 describe("the generated content", () => {
-  it("credits every served tourism photo once, under the journey that provides it", () => {
+  it("credits every served tourism photo once, under the journey that provides it", async () => {
+    const data = await loadCreditsData();
     const index = imageJourneyIndexSchema.parse(imageJourneyData).journeys;
-    const groups = photoCredits();
+    const groups = photoCredits(data);
     const listed = groups.flatMap((group) => group.kinds.flatMap((kind) => kind.credits.map((credit) => credit.asset.id)));
     expect([...listed].sort()).toEqual(tourismAssets.map((item) => item.id).sort());
     for (const group of groups) {
@@ -237,13 +241,24 @@ describe("the generated content", () => {
       expect(credit.sourceLinkJa, credit.asset.id).toMatch(/^元の画像：\S/u);
   });
 
-  it("lists in a production build only the photos it serves: none of a journey players cannot open yet (2026-11-16)", () => {
-    const development = photoCredits(false);
-    const production = photoCredits(true);
+  it("lists in a production build only the photos it serves: none of a journey players cannot open yet (2026-11-16)", async () => {
+    const data = await loadCreditsData();
+    const development = photoCredits(data, false);
+    const production = photoCredits(data, true);
     expect(production.map((group) => group.journeyId))
       .toEqual(development.filter((group) => journeyFilesShip(journeys.find((journey) => journey.id === group.journeyId)!)).map((group) => group.journeyId));
     expect(production.some((group) => group.preparing)).toBe(false);
     // The vitest run is not a production build: the list there is the development server's.
-    expect(photoCredits()).toEqual(development);
+    expect(photoCredits(data)).toEqual(development);
+  });
+
+  it("lists the sources of the core layer and of every journey's part, and fetches a production build's only of the journeys it serves", async () => {
+    const all = await loadCreditsData(false);
+    expect(Object.keys(all.journeys)).toEqual(journeys.map((journey) => journey.id));
+    expect(Object.keys((await loadCreditsData(true)).journeys)).toEqual(journeys.filter(journeyFilesShip).map((journey) => journey.id));
+    // A source in two layers is the same work: listed once.
+    for (const credits of [soundCredits(all), musicCredits(all)])
+      expect(new Set(credits.map((credit) => credit.source.id)).size).toBe(credits.length);
+    expect(musicCredits(all).length).toBeGreaterThan(0);
   });
 });

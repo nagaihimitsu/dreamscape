@@ -18,7 +18,7 @@ const FIXTURE: SnsData = {
   photoWith: { smp_album_clock_tower: [TOMA] },
   posts: [
     { id: P1, journeyId: "sample_trip", cityId: "mihon", author: "heroine", imageIds: ["smp_album_clock_tower", "smp_album_market"],
-      when: { datePlayed: DATE }, line: line("heroine", "{player_name}と、三時のお茶"), likes: [{ personId: TOMA }, { personId: LILI, when: { flag: "smp_mihon_lili_told_why" } }],
+      when: { sceneDone: DATE }, line: line("heroine", "{player_name}と、三時のお茶"), likes: [{ personId: TOMA }, { personId: LILI, when: { flag: "smp_mihon_lili_told_why" } }],
       comments: [
         { id: "lili", lines: [line(LILI, "その席、わたしが拭いたの"), line("heroine", "ありがとう")] },
         { id: "toma_a", oneOf: "toma", when: { flag: "smp_mihon_bookmark_to_heroine" }, lines: [line(TOMA, "しおり、似合ってた")] },
@@ -56,8 +56,10 @@ const at = (day: number, minute: number, extra: (state: GameState) => Partial<Ga
   ...state, ...extra(state), revision: state.revision + 1, travel: { ...state.travel, currentPlaceId: state.travel.hotelPlaceId, day, minute },
 });
 const photo = (state: GameState, imageId: string) =>
-  ({ imageId, cityId: "mihon", day: state.travel.day, minute: state.travel.minute, placeId: "mihon_clock_tower", storyId: `places/smp_mihon_clock_tower.${DATE}` });
-const datePlayed = (state: GameState): Partial<GameState> => ({ playedDateIds: [DATE], album: [photo(state, "smp_album_clock_tower")] });
+  ({ imageId, cityId: "mihon", day: state.travel.day, minute: state.travel.minute, placeId: "mihon_clock_tower", storyId: DATE });
+/** The date (a scene the map starts; docs/17 stage 4b) played: seen and done. */
+const played = (state: GameState): Partial<GameState> => ({ seenSceneIds: [...state.seenSceneIds, DATE], doneSceneIds: [...state.doneSceneIds, DATE] });
+const datePlayed = (state: GameState): Partial<GameState> => ({ ...played(state), album: [photo(state, "smp_album_clock_tower")] });
 const flags = (...ids: string[]) => (state: GameState): Partial<GameState> => ({ storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...ids] } });
 
 describe("the SNS", () => {
@@ -91,10 +93,15 @@ describe("the SNS", () => {
 
   it("brings no heroine's post without a photo taken, nor a post of a city not reached, nor anything twice", () => {
     const start = cityStart("mihon");
-    const noPhoto = restore(applyPlayerAction(start, at(1, 21 * 60, () => ({ playedDateIds: [DATE] }))));
+    const noPhoto = restore(applyPlayerAction(start, at(1, 21 * 60, played)));
     expect(noPhoto.sns?.posts).toEqual([]);
     const night = restore(applyPlayerAction(start, at(1, 21 * 60, datePlayed)));
     expect(deliverSns(night)).toBe(night);
+    // A photo kept from an earlier journey (「もう一度この旅を」) is in the album but brings no post (2026-12-02).
+    const kept = restore(applyPlayerAction(start, at(1, 21 * 60, (state) => ({
+      ...played(state), album: [{ ...photo(state, "smp_album_clock_tower"), earlier: true as const }] }))));
+    expect(kept.sns?.posts).toEqual([]);
+    expect(kept.album).toHaveLength(1);
     // A like of a post that has not come, or with a stale revision, changes nothing.
     expect(toggleSnsLike(noPhoto, P1, noPhoto.revision)).toBe(noPhoto);
     expect(toggleSnsLike(night, P1, night.revision - 1)).toBe(night);
@@ -104,7 +111,7 @@ describe("the SNS", () => {
     const { sleepAtHotel } = await import("./travel-game");
     const evening = restore(applyPlayerAction(cityStart("mihon"), at(1, 19 * 60, datePlayed)));
     expect(evening.sns?.posts).toEqual([]);
-    const rested = sleepAtHotel(evening, "walk", evening.revision);
+    const rested = sleepAtHotel(evening, "walk", evening.revision, null);
     expect(rested.sns?.posts.map((post) => [post.id, post.day, post.minute])).toEqual([[P1, 1, 19 * 60]]);
   });
 
@@ -139,7 +146,9 @@ describe("the SNS", () => {
     expect(tea.author).toMatchObject({ id: "heroine", nameJa: "澪", characterId: "heroine" });
     expect(tea.photos).toEqual([expect.objectContaining({ imageId: "smp_album_clock_tower", path: expect.any(String), album: expect.objectContaining({ day: 1 }) })]);
     expect(tea.comments.map((comment) => [comment.writer.id, comment.lines.length, comment.arrived?.day])).toEqual([[LILI, 2, 1], [TOMA, 1, 1], [LILI, 1, 1], [TOMA, 1, 2]]);
-    expect(tea.likers.map((face) => face.id)).toEqual([LILI, TOMA]);
+    // The protagonist's face first while the player likes it (2026-11-30).
+    expect(tea.likers.map((face) => face.id)).toEqual(["player", LILI, TOMA]);
+    expect(tea.likers[0]).toMatchObject({ nameJa: "航", picture: expect.stringContaining("protagonist") });
     expect(tea.liked).toBe(true);
     expect(days[0].posts[0].photos[0].placeNameJa).toEqual(expect.any(String));
     const page = snsPersonPage(second, TOMA)!;

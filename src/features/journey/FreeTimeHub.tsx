@@ -6,7 +6,6 @@ import "./free-time-hub.css";
 
 export type FreeTimeHubProps = {
   game: GameState;
-  onEpilogue: (id: string) => void;
   onTravelEvent: (id: string, mode: TravelRoute["mode"]) => void;
   onRent: (modeId: string) => boolean;
   onBookTour: (tourId: string, offerId: string) => boolean;

@@ -24,12 +24,12 @@ test("an observation with several photos turns to the second and finds the point
   const pathOf = (id: string) => tourism.assets.find((asset) => asset.id === id)!.path;
 
   await page.goto("/");
-  // State shortcut (lane 2 in docs/10): the landmark's city started, its guide opened and read to the observation.
+  // State shortcut (lane 2 in docs/10): the landmark's city started, its scene opened and read to the observation (docs/17 stage 3b).
   const result = await page.evaluate(async ({ journeyId, cityId, landmarkId, modules }) => {
     const builders = await import(/* @vite-ignore */ modules.builders);
     const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
-    const observing = builders.readGuide(builders.openTourismScene(builders.cityStart(cityId, ["航", "澪"]), landmarkId));
+    const observing = builders.openLandmarkObservation(builders.cityStart(cityId, ["航", "澪"]), landmarkId);
     return saveGame(journeyStorage(localStorage, journeyId), observing);
   }, { journeyId, cityId: landmark.cityId, landmarkId: landmark.id, modules: devModules });
   expect(result).toEqual({ ok: true });

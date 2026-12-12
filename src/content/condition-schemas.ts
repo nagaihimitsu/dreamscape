@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
+import { isObject } from "./json-object";
 
 /**
  * Conditions (the common condition system): JSON written by authors in date catalogs
- * (`when`/`until`) and encounter entry rules (`when`), and made by content:build from the
+ * (`when`/`until`), and made by content:build from the
  * text of Ink's head tags and of a scene's `cond("…")` (condition-text.ts), judged only by
  * `meets` (src/domain/conditions.ts). Light module (zod only): the runtime parses
  * the generated catalogs with it.
@@ -27,24 +28,16 @@ export const ITEM_STATUSES = ["obtained", "held", "gifted", "used", "left_behind
 
 /** The value each leaf takes. */
 export type LeafValues = {
-  /** The episode is in completedEpisodeIds. */
-  episodeCompleted: string;
-  /** At least `atLeast` episodes (the finale included) of the city are completed. */
-  episodesCompleted: { city: string; atLeast: number };
   cityCompleted: string;
-  /** The battle has a record with at least one attempt (won or lost). */
-  battlePlayed: string;
-  landmarkVisited: string;
-  /** The landmark's guide was read to its end (completedGuideIds). */
-  guideRead: string;
   /** The encounter was finished with another option than 「また今度」. */
-  encounterCompleted: string;
+  sceneDone: string;
   /** The encounter was finished with any option, 「また今度」 included. */
-  encounterSeen: string;
-  datePlayed: string;
-  epilogueViewed: string;
-  /** The city's epilogue is being read now or was read (2026-11-15: a line written in the epilogue shows from its start). */
-  epilogueStarted: string;
+  sceneSeen: string;
+  /**
+   * The scene is running now (or waiting at its observation while a scene met there runs; docs/17 stage 3b) or was seen (docs/17
+   * stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it shows from its start; 2026-11-15).
+   */
+  sceneStarted: string;
   /** `obtained`: the item was ever obtained; the other statuses: its current status. */
   item: { id: string; is: (typeof ITEM_STATUSES)[number] };
   /** `day` 9:00–17:59; `night` from 18:00 until the party sleeps (a rest at 21:00 or a late return counts as night). */
@@ -59,8 +52,6 @@ export type LeafValues = {
   rides: { mode: string; atLeast: number };
   /** The mode was rented in the current city. */
   rented: string;
-  /** At least `atLeast` battles of the city were played (won or lost; the city finale's battle is not counted). Stage 2a. */
-  battlesPlayed: { city: string; atLeast: number };
   /** A hidden relationship value (docs/03): written by the author, never shown to the player. Stage 2a. */
   relationship: { axis: (typeof RELATIONSHIP_AXES)[number]; atLeast?: number; atMost?: number };
   /** The money that can be spent: the travel budget less the fare home kept back (travel.returnReserve). Stage 2a. */
@@ -70,30 +61,20 @@ export type LeafValues = {
   /** The confession was accepted (the two are a couple). Stage 2a. */
   couple: true;
   /**
-   * No rejection waits: the last confession's answer was not a rejection, or a new ordinary date or a recovery was
-   * completed since it (true when she never said no). Read from the progress only, no relationship value
+   * No rejection waits: the last confession's answer was not a rejection, or a date was counted since it (`# on_done: count
+   * dates`; true when she never said no). Read from the progress only, no relationship value
    * (2026-11-15: a writer writes it on a confession that waits after a rejection; the game no longer makes every one wait).
    */
   dateSinceRejection: true;
   /** The last confession's answer was a rejection (2026-11-29: e.g. a relationship repair offered after one). */
   rejected: true;
-  /**
-   * The completed dates the romance stages and the confession count (ordinary dates and up to three recoveries; the whole
-   * journey). Read from the progress only (2026-11-15: e.g. a relationship repair that waits for a first date).
-   */
-  datesCompleted: { atLeast?: number; atMost?: number };
+  /** The last confession was deferred and she has not answered yet (返事待ち; docs/17 stage 4a: e.g. her answer's scene). */
+  deferred: true;
   /**
    * A confession would be accepted now (romance/progression.json's confession thresholds): it reads the hidden
    * relationship values and the completed dates, never shown to the player (2026-11-15: e.g. a relationship repair).
    */
   confessionReady: true;
-  /**
-   * An ordinary date (kind normal) of the current city can be started now: open by its conditions, not played
-   * (the trip and the opening hours are not counted; false while another scene is running). A normal date's own
-   * conditions cannot read it (content:build stops: it would read itself). 2026-11-15: e.g. a relationship repair shown
-   * only when no ordinary date is left.
-   */
-  normalDateAvailable: true;
   /** A story flag (progression/story.json) was set by a scene's `# set:`; flags never clear. Stage 3a. */
   flag: string;
   /** A scene with the person in its `# person:` was seen (any ending, 「また今度」 included; decision 42). Stage 3a. */
@@ -112,10 +93,15 @@ export type LeafValues = {
   tourOffer: { tour: string; offer: string };
   /** The party owns the outfit (shop/catalog.json; bought at a shop or got in a scene's `# outfit:`; 2026-11-26). */
   outfit: string;
-  /** The SNS comment `<post>.<comment>` (stories/posts/; 2026-11-26) has arrived. Arrived comments stay. */
+  /** The SNS comment `<post>.<comment>` (cities/<city>/posts.ink; 2026-11-26) has arrived. Arrived comments stay. */
   snsComment: string;
   /** The player likes the SNS post now (2026-11-26): read when the condition is read; a like taken back later changes nothing already done. */
   snsLiked: string;
+  /**
+   * A count the scenes add to (`# on_done: count <name>`; docs/17 stage 2b): how many times the scenes that add to it were done
+   * (0 before any was).
+   */
+  count: { name: string; atLeast?: number; atMost?: number };
 };
 export type LeafKind = keyof LeafValues;
 export type Leaf = { [K in LeafKind]: { [P in K]: LeafValues[K] } }[LeafKind];
@@ -127,17 +113,10 @@ export type Condition =
   | Leaf;
 
 const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
-  episodeCompleted: id,
-  episodesCompleted: z.object({ city: id, atLeast: positive }).strict(),
   cityCompleted: id,
-  battlePlayed: id,
-  landmarkVisited: id,
-  guideRead: id,
-  encounterCompleted: id,
-  encounterSeen: id,
-  datePlayed: id,
-  epilogueViewed: id,
-  epilogueStarted: id,
+  sceneDone: id,
+  sceneSeen: id,
+  sceneStarted: id,
   item: z.object({ id, is: z.enum(ITEM_STATUSES) }).strict(),
   time: z.enum(["day", "night"]),
   cityDay: range,
@@ -146,7 +125,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
     .refine((days) => new Set(days).size === days.length, "A weekday is listed twice"),
   rides: z.object({ mode: id, atLeast: positive }).strict(),
   rented: id,
-  battlesPlayed: z.object({ city: id, atLeast: positive }).strict(),
   // Relationship values may be negative; money may be 0.
   relationship: ordered(z.object({ axis: z.enum(RELATIONSHIP_AXES), atLeast: z.number().int().optional(), atMost: z.number().int().optional() }).strict()),
   money: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
@@ -154,9 +132,8 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   couple: z.literal(true),
   dateSinceRejection: z.literal(true),
   rejected: z.literal(true),
-  datesCompleted: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
+  deferred: z.literal(true),
   confessionReady: z.literal(true),
-  normalDateAvailable: z.literal(true),
   flag: id,
   met: id,
   condition: id,
@@ -165,15 +142,20 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   outfit: id,
   snsComment: z.string().regex(/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/u),
   snsLiked: id,
+  count: ordered(z.object({ name: id, atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
 };
 export const LEAF_KINDS = Object.keys(LEAF_VALUE_SCHEMAS) as LeafKind[];
 const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
-/** Parts planned for later stages of the condition system (docs: the unified event design's condition table); none now. */
-const LATER_PARTS: Record<string, number> = {};
+/** Parts that are gone, with what is written instead. */
+const GONE_PARTS: Record<string, string> = {
+  episodeCompleted: "write sceneDone with the scene the map event starts (its ID is the scene's ID; docs/17 stage 3c-1)",
+  episodesCompleted: "write count { name, atLeast }, and # on_done: count <name> in the head of each scene it counts (docs/17 stage 3c-1)",
+  datePlayed: "write sceneDone with the date's scene (a date is a scene; docs/17 stage 4b)",
+  datesCompleted: "write count { name: dates, atLeast } (the scenes with # on_done: count dates; docs/17 stage 4b)",
+  normalDateAvailable: "write the scenes' own conditions (a date is a scene; docs/17 stage 4b)",
+};
 
 type Issue = { message: string; path: (string | number)[] };
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 function checkList(value: unknown, path: (string | number)[], issues: Issue[]): void {
   if (!Array.isArray(value) || value.length === 0) {
@@ -207,9 +189,7 @@ function checkCondition(value: unknown, path: (string | number)[], issues: Issue
   }
   if (!(key in LEAF_VALUE_SCHEMAS)) {
     issues.push({
-      message: key in LATER_PARTS
-        ? `Condition part "${key}" is not available yet (stage ${LATER_PARTS[key]})`
-        : `Unknown condition part: ${key}`,
+      message: key in GONE_PARTS ? `Condition part "${key}" is gone: ${GONE_PARTS[key]}` : `Unknown condition part: ${key}`,
       path: at,
     });
     return;
@@ -275,29 +255,21 @@ export function requiredLeaves(condition: Condition): Leaf[] {
 }
 
 export type LeafReference = {
-  kind: "episode" | "city" | "battle" | "landmark" | "encounter" | "date" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
-    "tour" | "outfit" | "post" | "comment";
+  kind: "city" | "scene" | "item" | "mode" | "flag" | "person" | "condition" | "clue" |
+    "tour" | "outfit" | "post" | "comment" | "count";
   id: string;
   /** A tour's offer (`tourOffer`). */
   offer?: string;
 };
 /** What a leaf names (situational leaves such as time and days name nothing). */
 export function leafReference(leaf: Leaf): LeafReference | undefined {
-  if ("episodeCompleted" in leaf) return { kind: "episode", id: leaf.episodeCompleted };
-  if ("episodesCompleted" in leaf) return { kind: "city", id: leaf.episodesCompleted.city };
   if ("cityCompleted" in leaf) return { kind: "city", id: leaf.cityCompleted };
-  if ("battlePlayed" in leaf) return { kind: "battle", id: leaf.battlePlayed };
-  if ("landmarkVisited" in leaf) return { kind: "landmark", id: leaf.landmarkVisited };
-  if ("guideRead" in leaf) return { kind: "landmark", id: leaf.guideRead };
-  if ("encounterCompleted" in leaf) return { kind: "encounter", id: leaf.encounterCompleted };
-  if ("encounterSeen" in leaf) return { kind: "encounter", id: leaf.encounterSeen };
-  if ("datePlayed" in leaf) return { kind: "date", id: leaf.datePlayed };
-  if ("epilogueViewed" in leaf) return { kind: "city", id: leaf.epilogueViewed };
-  if ("epilogueStarted" in leaf) return { kind: "city", id: leaf.epilogueStarted };
+  if ("sceneDone" in leaf) return { kind: "scene", id: leaf.sceneDone };
+  if ("sceneSeen" in leaf) return { kind: "scene", id: leaf.sceneSeen };
+  if ("sceneStarted" in leaf) return { kind: "scene", id: leaf.sceneStarted };
   if ("item" in leaf) return { kind: "item", id: leaf.item.id };
   if ("rides" in leaf) return { kind: "mode", id: leaf.rides.mode };
   if ("rented" in leaf) return { kind: "mode", id: leaf.rented };
-  if ("battlesPlayed" in leaf) return { kind: "city", id: leaf.battlesPlayed.city };
   if ("flag" in leaf) return { kind: "flag", id: leaf.flag };
   if ("met" in leaf) return { kind: "person", id: leaf.met };
   if ("condition" in leaf) return { kind: "condition", id: leaf.condition };
@@ -306,5 +278,6 @@ export function leafReference(leaf: Leaf): LeafReference | undefined {
   if ("outfit" in leaf) return { kind: "outfit", id: leaf.outfit };
   if ("snsComment" in leaf) return { kind: "comment", id: leaf.snsComment };
   if ("snsLiked" in leaf) return { kind: "post", id: leaf.snsLiked };
+  if ("count" in leaf) return { kind: "count", id: leaf.count.name };
   return undefined;
 }

@@ -1,4 +1,4 @@
-import { AUDIO_GESTURES, audioContext } from "./audio-context";
+import { audioContext, gestureListener } from "./audio-context";
 import { playElement, silenceUrl } from "./loop-player";
 
 // The voice element (2026-11-13, for Debug's speed of the voices: voice-rate.ts). A voice played faster or slower keeps
@@ -19,7 +19,7 @@ let unlocked = false;
 let inUse = false;
 /** Counts its loads: a load that another one replaced does not play. */
 let loads = 0;
-let gestureListening = false;
+const listenForGesture = gestureListener(onGesture);
 
 /** The voice element on the page's AudioContext, made once (null where it cannot be: the voices then stay at 1×). */
 export function voiceElement(audio: AudioContext): VoiceElement | null {
@@ -137,13 +137,4 @@ function onGesture() {
     listenForGesture(false);
     if (!inUse) voice.element.pause();
   }, () => undefined);
-}
-
-function listenForGesture(on: boolean) {
-  if (on === gestureListening || typeof document === "undefined") return;
-  gestureListening = on;
-  for (const type of AUDIO_GESTURES) {
-    if (on) document.addEventListener(type, onGesture, true);
-    else document.removeEventListener(type, onGesture, true);
-  }
 }

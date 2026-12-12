@@ -2,7 +2,6 @@ import { readLineId } from "../../components/read-skip";
 import type { MusicPlay } from "../../content/music";
 import type { SceneAudio } from "../../content/scene-audio";
 import type { SceneAt } from "../../content/scene-schemas";
-import { knotAddress } from "../../content/story-address";
 import type { RoomScene } from "../../domain/scene-completed";
 import { t } from "../../i18n";
 
@@ -15,11 +14,11 @@ import { t } from "../../i18n";
 
 export { sceneCompleted, type RoomGame, type RoomScene } from "../../domain/scene-completed";
 
-/** The story addresses a scene's lines come from: its knot and the knots it calls (a place file), or its one-scene file. */
+/** The story addresses a scene's lines come from: its knot and the knots it calls (a place file), or its story (a catalog encounter). */
 export function sceneAddresses(scene: Pick<RoomScene, "story" | "knots">): string[] {
   const { storyId, knot } = scene.story;
   if (knot === undefined) return [storyId];
-  return [...new Set([knot, ...scene.knots])].map((name) => `${storyId}.${name}`);
+  return [...new Set([knot, ...scene.knots])];
 }
 
 /** A track of the room: its ID and what it is for (the credits' words). */
@@ -36,48 +35,43 @@ export type SceneNames = {
   city: (cityId: string) => string;
   landmark: (landmarkId: string) => string;
   place: (cityId: string, placeId: string) => string;
-  battle: (battleId: string) => string;
-  date: (dateId: string) => string;
   tour: (tourId: string) => string;
+  /** A scene's title (`# title:`), for the scenes around it (`# at: scene`; docs/17 stage 2b). */
+  scene: (sceneId: string) => string;
 };
 
-/** Where and when a moment of `# at:` happens, in words (an untitled scene's group name). */
-function momentLabelJa(at: SceneAt, cityId: string, names: SceneNames): string {
-  if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
+/**
+ * Where and when a moment of `# at:` happens, in words (an untitled scene's group name). A scene of the journey's scenario
+ * (journey.ink: no city; docs/16 stage 4a-2) runs in any city: its hotel and trip name none.
+ */
+function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneNames): string {
+  if (cityId === undefined && "hotel" in at) return t("ホテルで");
+  if (cityId === undefined && "trip" in at) return t("移動中に");
+  cityId ??= "";
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
-  if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
-  if ("finale" in at) return t("{city}のフィナーレで", { city: names.city(at.finale) });
-  if ("epilogue" in at) return t("{city}のエピローグで", { city: names.city(at.epilogue) });
   if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
   if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });
   if ("hotel" in at) return t("{city}のホテルで", { city: names.city(cityId) });
   if ("trip" in at) return t("{city}の移動中に", { city: names.city(cityId) });
   if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
   if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
+  if ("scene" in at) return t("「{scene}」で", { scene: names.scene(at.scene) });
+  // At an observation (docs/17 stage 3a): where it is.
+  if ("observe" in at) return t("{place}で", { place: names.landmark(at.observe) });
   return t("{place}で", { place: names.tour(at.tour) });
 }
 
 /**
- * Where the room's voice list puts a completed scene (2026-11-13 user decision): a main part on its own, named by what it
- * is (a guide, a battle's or a date's title, a city's epilogue or arrival); another scene with a title on its own under
- * it; an untitled scene (a talk at the hotel, before a departure, a tour leg …) together with the untitled scenes of the
+ * Where the room's voice list puts a completed scene (2026-11-13 user decision): a scene with a title on its own under
+ * it; an untitled scene (a talk at the hotel, an arrival's, before a departure, a tour leg …) together with the untitled scenes of the
  * same moment, named by where and when they happen (its first `# at:`: 「デリーの宿で」, 「デリーを発つ日」), from the
- * content alone. The scene table titles a main part by its place or city only, so that title is not used for one.
+ * content alone.
  */
-export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
-  const main = scene.main;
-  if (main) {
-    const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
-      : "battle" in main ? names.battle(main.battle)
-      : "date" in main ? names.date(main.date)
-      : "epilogue" in main ? t("{city}のエピローグ", { city: names.city(main.epilogue) })
-      : t("{city}に到着", { city: names.city(main.arrival) });
-    return { key: scene.id, labelJa };
-  }
+export function sceneGroup(scene: Pick<RoomScene, "id" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
   if (scene.title) return { key: scene.id, labelJa: scene.title };
   const at = scene.at[0];
   // The name says the city and the place or moment, so the scenes it names together are one group (a tour's legs and steps too).
-  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : t("{city}で", { city: names.city(scene.cityId) });
+  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : t("{city}で", { city: names.city(scene.cityId ?? "") });
   return { key: `at:${labelJa}`, labelJa };
 }
 
@@ -133,17 +127,10 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
 
 /**
  * The story a scene's lines are read under in read-skip's record (readLineId's first part): the one its screen gives
- * them, the lines of the knots it calls included. A date's ID (RomanceScene), a battle's ID (BattleScreen), an inserted
- * scene's ID (EncounterScreen); else its story address: a guide (TourismScreen: the landmark's guideStoryId), an
- * epilogue, an arrival, a tour's leg (EpilogueScreen: activeEpilogueStoryId).
+ * them, the lines of the knots it calls included: the scene's ID (SceneScreen).
  */
-export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "story">): string {
-  if (scene.kind === "talk" || scene.kind === "encounter") return scene.id;
-  const main = scene.main;
-  if (main && "date" in main) return main.date;
-  if (main && "battle" in main) return main.battle;
-  const { storyId, knot } = scene.story;
-  return knot === undefined ? storyId : knotAddress(storyId, knot);
+export function readStoryKey(scene: Pick<RoomScene, "id">): string {
+  return scene.id;
 }
 
 /**

@@ -1,15 +1,8 @@
 import { z } from "zod";
-import imageJourneyData from "./generated/image-journeys.json";
-import soundData from "./generated/content/presentation/sounds.json";
-import musicData from "./generated/music.json";
-import ambienceData from "./generated/ambience.json";
-import { landmarks, presentation, tourismAssets } from "./index";
 import { journeyFilesShip, type Journey, type OpeningMovieCredit } from "./journey-catalog";
 import { journeys } from "./journeys";
 import { observationPhotoIds, type LandmarkDefinition, type TourismAsset } from "./tourism-schemas";
-import { soundCatalogSchema, type SoundEntry, type SoundSource } from "./sounds";
-import { musicDataSchema } from "./music";
-import { ambienceDataSchema } from "./ambience";
+import type { SoundEntry, SoundSource } from "./sounds";
 
 import { t } from "../i18n";
 // The data of the credits list (「出典とライセンス」): the photos grouped by
@@ -135,16 +128,43 @@ export const imageJourneyIndexSchema = z.object({
   journeys: z.record(z.string().min(1), z.array(z.string().min(1))),
 }).strict();
 
+/** Sources, and what the sounds or tracks made from them are for (the uses of groupSoundCredits). */
+export type SourceUses = { sources: readonly SoundSource[]; sounds: readonly Pick<SoundEntry, "useJa" | "sources">[] };
+
 /**
- * The photo credits of the generated content (every served tourism photo), for the credits list. A production build
+ * What content:build writes for the credits list of one layer (scripts/content-outputs.ts creditsData): the core layer's
+ * (src/content/generated/credits.json) and each journey's (generated/journey-credits/<journeyId>.json; a file of its pack
+ * in a production build): the photos and the journey that gives them, the names of the places they show, and the sound
+ * effects', the music's and the ambience's sources and uses.
+ */
+export type CreditsPart = {
+  assets: readonly TourismAsset[];
+  landmarks: readonly Pick<LandmarkDefinition, "nameJa" | "imageAssetId" | "observationImageAssetIds">[];
+  backgrounds: Readonly<Record<string, { nameJa: string; imageAssetId?: string }>>;
+  imageJourneys: Readonly<Record<string, readonly string[]>>;
+  sounds: SourceUses;
+  music: SourceUses;
+  ambience: SourceUses;
+};
+
+/** What the credits list shows (src/content/credits-data.ts loadCreditsData): the core layer's part and the journeys'. */
+export type CreditsData = { shared: CreditsPart; journeys: Readonly<Record<string, CreditsPart>> };
+
+/** The parts of `data`: the core layer's first, then the journeys' in catalog order. */
+function creditParts(data: CreditsData): CreditsPart[] {
+  return [data.shared, ...journeys.flatMap((journey) => (Object.hasOwn(data.journeys, journey.id) ? [data.journeys[journey.id]] : []))];
+}
+
+/**
+ * The photo credits of `data` (every served tourism photo), for the credits list. A production build
  * (`production`) serves no file of a journey players cannot open yet (journeyFilesShip; scripts/withheld-files.ts),
  * so the list leaves its photos out; the development server serves and lists them.
  */
-export function photoCredits(production: boolean = import.meta.env.PROD): JourneyPhotoCredits[] {
-  const credits = groupPhotoCredits({
-    journeys, tourismAssets, landmarks, backgrounds: presentation.backgrounds,
-    imageJourneys: imageJourneyIndexSchema.parse(imageJourneyData).journeys,
-  });
+export function photoCredits(data: CreditsData, production: boolean = import.meta.env.PROD): JourneyPhotoCredits[] {
+  const credits = creditParts(data).flatMap((part) => groupPhotoCredits({
+    journeys: journeys.filter((journey) => Object.hasOwn(part.imageJourneys, journey.id)),
+    tourismAssets: part.assets, landmarks: part.landmarks, backgrounds: part.backgrounds, imageJourneys: part.imageJourneys,
+  }));
   const shipped = new Set(journeys.filter(journeyFilesShip).map((journey) => journey.id));
   return production ? credits.filter((journey) => shipped.has(journey.journeyId)) : credits;
 }
@@ -178,21 +198,25 @@ export function groupSoundCredits(catalog: { sources: readonly SoundSource[]; so
   return [...credits.values()].filter((credit) => credit.usesJa.length > 0);
 }
 
-/** The sound effects' sources of the generated content (every layer's presentation/sounds.json), for the credits list. */
-export function soundCredits(): SoundCredit[] {
-  return groupSoundCredits(soundCatalogSchema.parse(soundData));
+/** The sources of `kind` of every part of `data`, in order (the core layer's first), for groupSoundCredits. */
+function joinedUses(data: CreditsData, kind: "sounds" | "music" | "ambience"): SourceUses {
+  const parts = creditParts(data);
+  return { sources: parts.flatMap((part) => part[kind].sources), sounds: parts.flatMap((part) => part[kind].sounds) };
 }
 
-/** The music's sources (every layer's presentation/music.json, generated/music.json), for the credits list: its tracks' uses. */
-export function musicCredits(): SoundCredit[] {
-  const music = musicDataSchema.parse(musicData);
-  return groupSoundCredits({ sources: music.sources, sounds: music.tracks });
+/** The sound effects' sources of `data` (every layer's presentation/sounds.json), for the credits list. */
+export function soundCredits(data: CreditsData): SoundCredit[] {
+  return groupSoundCredits(joinedUses(data, "sounds"));
 }
 
-/** The ambience's sources (every layer's presentation/ambience.json, generated/ambience.json), for the credits list: its tracks' uses. */
-export function ambienceCredits(): SoundCredit[] {
-  const ambience = ambienceDataSchema.parse(ambienceData);
-  return groupSoundCredits({ sources: ambience.sources, sounds: ambience.tracks });
+/** The music's sources of `data` (every layer's presentation/music.json), for the credits list: its tracks' uses. */
+export function musicCredits(data: CreditsData): SoundCredit[] {
+  return groupSoundCredits(joinedUses(data, "music"));
+}
+
+/** The ambience's sources of `data` (every layer's presentation/ambience.json), for the credits list: its tracks' uses. */
+export function ambienceCredits(data: CreditsData): SoundCredit[] {
+  return groupSoundCredits(joinedUses(data, "ambience"));
 }
 
 /** Where a journey's line voices come from (its manifest's `voiceCredits`, 2026-11-13), under the journey's name. */

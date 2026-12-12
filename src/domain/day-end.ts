@@ -1,5 +1,4 @@
 import { getPlayerDeparture } from "./city-travel";
-import { canReadCityEpilogue } from "./epilogue";
 import type { GameState } from "./game";
 import { hasActiveScene } from "./game-state-schema";
 import { getTourOffers } from "./tour";
@@ -11,7 +10,7 @@ import { compareRouteCost, type HomeRoute } from "./travel-routes";
  * The day's end (21:00; docs/02 「一日の終わり」). Free time at DAY_END or later offers nothing but these and the rest: travel,
  * waiting and renting end at 21:00 (planTravel, waitForTravel, getRentalOffers). In the night screen's order.
  */
-export type NightAction = "read_epilogue" | "depart" | "book_tour" | "cancel_tour";
+export type NightAction = "depart" | "book_tour" | "cancel_tour";
 
 /**
  * The rest at the day's end: in free time at DAY_END (21:00) or later, with no scene, moment or trip open, the way home that
@@ -38,12 +37,11 @@ export function getDayEnd(state: GameState): DayEnd | null {
   const way = dayEndRest(state);
   if (!way) return null;
   const open: Record<NightAction, boolean> = {
-    read_epilogue: canReadCityEpilogue(state),
     depart: !!getPlayerDeparture(state),
     book_tour: getTourOffers(state).some((choice) => choice.available),
     cancel_tour: state.tour?.status === "booked",
   };
-  const order: NightAction[] = ["read_epilogue", "depart", "book_tour", "cancel_tour"];
+  const order: NightAction[] = ["depart", "book_tour", "cancel_tour"];
   return { way, actions: order.filter((action) => open[action]) };
 }
 
@@ -58,7 +56,7 @@ export function todayRoute(state: Pick<GameState, "travel">): string[] {
 }
 
 /**
- * The heroine's line under the night's map: one of the city's optional `nightLinesJa` (travel/<city>.json), chosen by
+ * The heroine's line under the night's map: one of the city's optional `nightLinesJa` (the city's travel), chosen by
  * the day (day 1 the first line, then each in turn, round again after the last). Null when the city has none.
  */
 export function nightLineJa(lines: readonly string[] | undefined, day: number): string | null {

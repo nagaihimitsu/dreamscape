@@ -4,7 +4,6 @@
   --night-rest-sky-shade: color-mix(in srgb, var(--ds-gray-6) 32%, transparent);
   --night-rest-moon-fill: var(--ds-gray-6);
   --night-rest-star-fill: var(--ds-light);
-  --night-rest-night-screen-rest-shade: color-mix(in srgb, var(--ds-gray-6) 16%, transparent);
   --night-rest-night-screen-rest-ground: var(--ds-gray-6);
 }
 .night-rest {
@@ -253,7 +252,7 @@
   font-weight: var(--ds-weight-bold);
   line-height: 1;
 }
-/* A mark on the map: the stop numbers in the selected marker's yellow on its dark disc; the day's last place ringed in the
+/* A mark on the map: the stop numbers in white on the selected marker's dark disc; the day's last place ringed in the
    current place's green, as on the travel map. */
 .today-route-mark-wrap { background: transparent; border: 0; }
 .today-route-mark {
@@ -321,23 +320,6 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
 }
 .night-sns-first b { font-weight: var(--ds-weight-bold); }
 .night-sns + .night-recap { margin-top: var(--ds-space-4); }
-/* 今日の一語 (TodayWordLine, 2026-11-13): a small plain line at the night screen's end, its label as the route's title, the
-   English word, its meaning beside it (--ds-on-dark about 16:1, the muted label about 13:1). */
-.today-word {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 var(--ds-space-2);
-  width: 100%;
-  margin: var(--ds-space-4) 0 0;
-  color: var(--ds-on-dark);
-  line-height: var(--ds-leading-body);
-  text-align: center;
-}
-.today-word-label { flex-basis: 100%; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
-.today-word-en { font-family: var(--ds-font-sans); font-size: var(--ds-text-large); letter-spacing: var(--ds-tracking-1); overflow-wrap: anywhere; }
-.today-word-meaning { font-size: var(--ds-text-note); overflow-wrap: anywhere; }
 /* A short landscape phone: the card (which cannot scroll) leaves its moon out to keep the route and line whole. */
 @media (max-height: 500px) {
   .night-rest.has-recap .night-rest-sky { display: none; }
@@ -367,8 +349,6 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
   user-select: none;
   animation: ds-fade-in var(--motion-slow) var(--ease-out) both;
 }
-/* A card with buttons of its own (a result with two ways on): only they are pressed. */
-.night-card.has-actions { cursor: auto; }
 /* Centred in the room under the header; from its top when it does not fit (auto margins). */
 .night-card-content {
   margin: auto;

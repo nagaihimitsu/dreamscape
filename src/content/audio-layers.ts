@@ -4,8 +4,9 @@ import { VOICE_ID } from "./voice-files";
 
 // Which layer (the shared one, `core`, or a journey) provides each registered sound effect, background-music track and
 // ambience track, and each journey's voices (2026-11-13 user request). content:build writes it to
-// src/content/generated/audio-layers.json (scripts/audio-layers.ts); only Debug's 「音と演出の見本」 reads it
-// (src/dev/EffectsRoom.tsx), to list every sound by its layer. The game itself never reads it.
+// src/content/generated/audio-layers.json (scripts/audio-layers.ts) and splits it into the parts, each journey's entry
+// into its own (src/content/catalog-rules.ts GENERATED_FILE_RULES); only Debug's 「音と演出の見本」 reads it
+// (src/dev/EffectsRoom.tsx, once Debug has loaded every journey), to list every sound by its layer. The game itself never reads it.
 
 /** The ID of the shared layer (scripts/content-sources.ts contentLayers). */
 export const CORE_LAYER_ID = "core";

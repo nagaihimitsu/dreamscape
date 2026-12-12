@@ -12,6 +12,8 @@ import { t } from "../i18n";
 /** What the title shown before the game (EarlyTitle) hands to the game's own title: its fields and a press waiting. */
 export type TitleDraft = {
   player: string; heroine: string; difficulty: Difficulty;
+  /** 「操作の案内を見る」 as checked. */
+  guide: boolean;
   /** The reading captured for the player's name as typed (useNameReading.ts), carried on with it. */
   reading?: string;
   difficultyOpen: boolean;
@@ -34,7 +36,7 @@ function focusSelector(element: Element | null): string | undefined {
 /**
  * The title of a journey without a save, shown before the game's files are in (2026-11-30: on a slow phone the title
  * waited about 4 s for them after the first screen). The same title (TitleScreen.tsx) with what needs no game: the
- * journey's choice, the names, the difficulty and the start. Once `ready`, it hands what was entered to the game's title
+ * journey's choice, the names, the difficulty, 「操作の案内を見る」 and the start. Once `ready`, it hands what was entered to the game's title
  * (GameApp `initialTitle`), which replaces it with the keyboard on the same control (a text field's caret where it was);
  * a name being composed in its IME waits for the composition's end, and a press under way for its release. 「旅をはじめる」 says 「読み込み中…」 on its button until the game
  * begins the journey; 「出典・権利の一覧」 opens as the game comes. The way into 「オフラインで遊ぶ」 comes with the game, and so
@@ -47,6 +49,7 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
   const [player, setPlayer] = useState("");
   const [heroine, setHeroine] = useState("");
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
+  const [guide, setGuide] = useState(false);
   const [request, setRequest] = useState<TitleDraft["request"]>();
   const reading = useNameReading();
   const settings = usePresentationSettings(storage);
@@ -80,7 +83,7 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
     const field = inside && focused instanceof HTMLInputElement ? focused : null;
     const selector = inside ? focusSelector(focused) : undefined;
     onHandOver({
-      player, heroine, difficulty, reading: reading.read(player.trim()), request,
+      player, heroine, difficulty, guide, reading: reading.read(player.trim()), request,
       difficultyOpen: !!shell?.querySelector<HTMLDetailsElement>("details.difficulty-fields")?.open,
       ...(selector ? { focus: { selector, start: field?.selectionStart, end: field?.selectionEnd } } : {}),
     });
@@ -105,7 +108,7 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
           onFocusRestored={selectorFocus.onFocusRestored} />}
         start={{ action: request === "begin" ? "disabled" : "shown", waiting: request === "begin", player, heroine,
           onPlayer: setPlayer, onHeroine: setHeroine, playerRef: reading.ref, difficulty, onDifficulty: setDifficulty, journeyId,
-          onBegin: begin }}
+          guide, onGuide: setGuide, onBegin: begin }}
         autoSave={settings.value.autoSave} onCredits={() => setRequest((pressed) => pressed ?? "credits")} />
     </main>
     <footer>

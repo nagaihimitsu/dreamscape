@@ -1,0 +1,333 @@
+# ていねい・かしこまる・控えめ（315語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 5語
+
+polite and matter-of-fact	3
+
+## 4語
+
+professional broadcast announcer tone	3
+apologetic and slightly flustered	3
+polished broadcast announcer tone	3
+slightly flustered and apologetic	3
+earnest and slightly apologetic	3
+welcoming customer-service tone	3
+cheerful customer-service tone	3
+composed customer-service tone	3
+polished radio announcer tone	3
+polite and slightly flustered	3
+coy and playfully apologetic	3
+polite and slightly hesitant	3
+polite customer-service tone	3
+polite and gently concerned	3
+polite higher-pitched voice	3
+polished radio host tone	3
+polished radio-host tone	3
+polite sign-off tone	3
+
+## 3語
+
+professional broadcast announcement	3
+polished instructional narration	3
+professional broadcast narration	3
+polished broadcast announcement	3
+polished explanatory narration	3
+professional presentation tone	3
+polished commercial narration	3
+polished commercial voiceover	3
+professional explanatory tone	3
+professional newsreading tone	2
+polished broadcast narration	2
+apologetic and affectionate	3
+polished instructional tone	3
+polished title announcement	3
+deferential character voice	2
+professional broadcast tone	2
+apologetic character voice	3
+cautionary character voice	3
+polished announcement tone	3
+polished broadcast hosting	3
+polished presentation tone	3
+polite conversational tone	2
+cautionary narrative tone	3
+composed formal narration	3
+formal instructional tone	3
+measured formal narration	3
+polished explanatory tone	3
+polished newsreading tone	3
+polite informational tone	3
+respectful narrative tone	3
+polite instructional tone	2
+apologetic and concerned	3
+apologetic and trembling	3
+cautious character voice	3
+composed tactical report	3
+formal announcement tone	3
+formal presentation tone	3
+polished commercial tone	3
+polite presentation tone	3
+slightly apologetic tone	3
+apologetic and flustered	2
+flustered and apologetic	2
+polite announcement tone	2
+apologetic and hesitant	3
+apologetic and pleading	3
+apologetic and sheepish	3
+apologetic sighing tone	3
+cautious narrative tone	3
+cheerful and respectful	3
+earnest and deferential	3
+formal explanatory tone	3
+hesitant and apologetic	3
+measured formal reading	3
+polished announcer tone	3
+polite and appreciative	3
+sheepish and apologetic	3
+formal newsreading tone	2
+polished broadcast tone	2
+polished narrative tone	2
+polite explanatory tone	2
+polite questioning tone	2
+apologetic and bashful	3
+apologetic and earnest	3
+apologetic and hurried	3
+breathy and apologetic	3
+cautious and concerned	3
+composed tactical tone	3
+dutiful reporting tone	3
+earnest and apologetic	3
+earnest and cautionary	3
+formal character voice	3
+gentle and deferential	3
+hurried and apologetic	3
+polite and deferential	3
+polite and inquisitive	3
+serious and cautionary	3
+solemn and deferential	3
+apologetic and breathy	2
+earnest and respectful	2
+polite character voice	2
+apologetic and gentle	3
+apologetic and polite	3
+apologetic and tender	3
+apologetic and urgent	3
+earnest advisory tone	3
+earnest and dignified	3
+gentle and apologetic	3
+polished hosting tone	3
+polite and apologetic	3
+polite and reassuring	3
+polite broadcast tone	3
+polite character tone	3
+polite reporting tone	3
+reassuring and polite	3
+solemn and respectful	3
+formal narrative tone	2
+formal reporting tone	2
+polite narrative tone	2
+apologetic and weary	3
+calling out politely	3
+cautious and earnest	3
+cheerful and helpful	3
+earnest and cautious	3
+flustered and polite	3
+polite advisory tone	3
+polite and attentive	3
+polite and concerned	3
+polite and tentative	3
+polite and welcoming	3
+serious and cautious	3
+slightly formal tone	3
+solemn and dignified	3
+apologetic and warm	3
+cheerful and modest	3
+composed and polite	3
+earnest and dutiful	3
+earnest and helpful	3
+formal reading tone	3
+hushed and cautious	3
+polite and friendly	3
+polite and grateful	3
+polite and hesitant	3
+polite and inviting	3
+polite hosting tone	3
+polite quoting tone	3
+polite reading tone	3
+cheerful and polite	2
+polite and cheerful	2
+polite and composed	2
+apologetic and shy	3
+coy and apologetic	3
+curious and polite	3
+earnest and formal	3
+earnest and modest	3
+poised and refined	3
+polished host tone	3
+polite and breathy	3
+polite and sincere	3
+polite quoted tone	3
+solemn and dutiful	3
+earnest and polite	2
+polite and curious	2
+polite and earnest	2
+bright and polite	3
+eager and dutiful	3
+eager and helpful	3
+gentle and polite	3
+polite and bright	3
+polite and formal	3
+solemn and formal	3
+polite and gentle	2
+eager and polite	3
+polite and eager	3
+polite host tone	3
+calm and polite	3
+polite and firm	3
+polite and warm	3
+polite sign-off	3
+polite yet firm	3
+warm and polite	2
+
+## 2語
+
+cautiously inquisitive	3
+professional narration	2
+playfully deferential	3
+reluctantly compliant	3
+sheepishly apologetic	3
+carefully enunciated	3
+cautionary narration	3
+earnestly apologetic	3
+playfully cautionary	3
+politely questioning	3
+reluctantly obliging	3
+playfully apologetic	2
+politely inquisitive	2
+dignified narration	3
+formal announcement	3
+playfully compliant	3
+politely apologetic	3
+politely dismissive	3
+slightly cautionary	3
+slightly apologetic	2
+addressing someone	3
+cautious narration	3
+cautiously hopeful	3
+formal declaration	3
+lightly apologetic	3
+lightly cautionary	3
+playfully cautious	3
+polite questioning	3
+politely concerned	3
+politely insistent	3
+politely skeptical	3
+quietly apologetic	3
+quietly cautionary	3
+sweetly apologetic	3
+polished narration	2
+apologetic murmur	3
+deeply apologetic	3
+formal recitation	3
+menacingly polite	3
+mildly cautionary	3
+politely detached	3
+politely pleading	3
+professional tone	3
+quietly compliant	3
+reading carefully	3
+slightly cautious	3
+softly apologetic	3
+warmly apologetic	3
+gently apologetic	2
+gently cautionary	2
+mildly apologetic	2
+awkwardly polite	3
+coyly apologetic	3
+mockingly polite	3
+playfully formal	3
+playfully modest	3
+playfully polite	3
+polite narration	3
+politely probing	3
+shyly apologetic	3
+teasingly polite	3
+wryly apologetic	3
+wryly cautionary	3
+deferential tone	2
+formal narration	2
+polite curiosity	2
+politely curious	2
+apologetic tone	3
+gently advisory	3
+polite dialogue	3
+polite greeting	3
+procedural tone	3
+respectful tone	3
+slightly formal	3
+submissive tone	3
+cautionary tone	2
+gently advising	2
+mock-apologetic	2
+compliant tone	3
+formal reading	3
+polite concern	3
+polite refusal	3
+polite request	3
+sweetly polite	3
+wryly cautious	3
+polite inquiry	2
+advisory tone	3
+cautious tone	3
+coldly polite	3
+gently polite	3
+politely firm	3
+tactical tone	3
+warmly polite	3
+dutiful tone	3
+helpful tone	3
+polite voice	3
+refined tone	3
+shyly polite	3
+wryly polite	3
+mock-formal	3
+mock-polite	3
+modest tone	3
+formal tone	2
+polite tone	2
+
+## 1語
+
+apologetically	3
+businesslike	3
+professional	2
+deferential	1
+cautiously	3
+hospitable	3
+cautionary	2
+submissive	2
+apologetic	1
+respectful	1
+courteous	3
+compliant	2
+dignified	2
+advising	3
+graceful	3
+obliging	3
+advisory	2
+polished	2
+politely	2
+reserved	2
+cautious	1
+careful	3
+dutiful	2
+helpful	2
+refined	2
+meekly	3
+demure	2
+humble	2
+modest	2
+formal	1
+polite	1
+meek	2

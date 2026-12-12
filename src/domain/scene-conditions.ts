@@ -1,5 +1,5 @@
-import { battles, dates, episodes, getCityContent, landmarks, sceneConditions, scenes } from "../content";
-import { splitStoryAddress } from "../content/story-address";
+import { sceneConditions, scenes } from "../content";
+import { knotOf, storyFileOf } from "../content/story-address";
 import { meets } from "./conditions";
 import type { GameState } from "./game-state-schema";
 
@@ -21,37 +21,17 @@ export function sceneConditionReader(state: Readonly<GameState>): ConditionReade
   };
 }
 
-/**
- * The story of the scene on screen, or null: the order of GameApp's screens (an encounter over the
- * epilogue, the guide and the battle's talk, the date last; story-scene-change.ts). For Debug mode only:
- * it reads the content by ID, without the fingerprint checks of the scenes' own functions.
- */
+/** The story of the scene on screen, or null (for Debug mode). */
 export function activeSceneStoryId(state: Readonly<GameState>): string | null {
-  if (state.activeEncounter) return state.activeEncounter.storyId;
-  const epilogue = state.activeEpilogue;
-  if (epilogue?.kind === "tour_leg") {
-    // A tour leg's narration (tour stage 2b): its scene's knot.
-    const scene = scenes.find((item) => item.id === epilogue.episodeId);
-    return scene?.story.knot ? `${scene.story.storyId}.${scene.story.knot}` : null;
-  }
-  if (epilogue) {
-    const episode = episodes.find((item) => item.id === epilogue.episodeId);
-    return (epilogue.kind === "arrival" ? episode && getCityContent(episode.cityId).city.arrivalStoryId : episode?.epilogueStoryId) ?? null;
-  }
-  const tourism = state.activeTourism;
-  if (tourism) return tourism.phase === "guide" ? landmarks.find((item) => item.id === tourism.landmarkId)?.guideStoryId ?? null : null;
-  const battle = state.activeBattle;
-  if (battle) return battle.phase === "dialogue" ? battles.find((item) => item.id === battle.battleId)?.storyId ?? null : null;
-  const date = state.activeDate;
-  return date ? dates.find((item) => item.id === date.dateId)?.storyId ?? null : null;
+  return state.activeScene?.storyId ?? null;
 }
 
 /** Each `cond("…")` text of the story, with whether it holds in `state` (for Debug mode; empty for a story without any). */
 export function sceneConditionTruths(state: Readonly<GameState>, storyId = activeSceneStoryId(state)): { text: string; met: boolean }[] {
   if (!storyId) return [];
-  // A place file's scene reads the texts of its own knots (generated/scenes.json), not the whole file's.
-  const { storyId: file, path } = splitStoryAddress(storyId);
-  const scene = path === undefined ? undefined : scenes.find((item) => item.story.storyId === file && item.story.knot === path.split(".")[0]);
+  // A scene reads the texts of its own knots (generated/scenes.json), not the whole file's.
+  const scene = scenes.find((item) => item.story.knot === knotOf(storyId));
+  const file = storyFileOf(storyId) ?? "";
   const texts = scene ? scene.conds : Object.hasOwn(sceneConditions.stories, file) ? sceneConditions.stories[file] : [];
   const read = sceneConditionReader(state);
   return texts.map((text) => ({ text, met: read(text) }));

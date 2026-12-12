@@ -1,0 +1,185 @@
+/* The rooftop chase's field (Skin.tsx): the roofs of Khan el-Khalili at dusk, from the side. A dusk sky with the city's
+   outline, the roofs in a band at the bottom scrolling to the left with their gaps, the lantern-lit alley in the last gap,
+   the two runners on the roof and Musa behind them. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --rooftop-chase-sky-ground: #c9cacd;
+  --rooftop-chase-sky-ground-2: #8e9095;
+  --rooftop-chase-skyline-ground: rgba(70, 72, 77, 0.55);
+  --rooftop-chase-roof-ground: #a3a5aa;
+  --rooftop-chase-roof-edge: #5c5e63;
+  --rooftop-chase-roof-line: rgba(60, 62, 67, 0.35);
+  --rooftop-chase-gap-ground: #2e2f33;
+  --rooftop-chase-alley-ground: #1f2023;
+  --rooftop-chase-lantern-ground: #f6f6f2;
+  --rooftop-chase-lantern-glow: rgba(246, 246, 242, 0.55);
+  --rooftop-chase-line-ground: #ffffff;
+  --rooftop-chase-dish-ground: #d8d9dc;
+  --rooftop-chase-dish-edge: #55575c;
+  --rooftop-chase-glint-glow: #ffffff;
+  --rooftop-chase-tank-ground: #7a7c81;
+  --rooftop-chase-tank-edge: #45474c;
+  --rooftop-chase-laundry-ground: #f4f4f5;
+  --rooftop-chase-laundry-edge: #8d8f95;
+  --rooftop-chase-pole-ground: #55575c;
+  --rooftop-chase-figure-ground: #5d5f64;
+  --rooftop-chase-figure-line: #3c3e43;
+  --rooftop-chase-musa-ground: #8d8f95;
+  --rooftop-chase-boat-hull: #8a8c91;
+  --rooftop-chase-boat-sail: #ffffff;
+  --rooftop-chase-boat-line: #45474c;
+  --rooftop-chase-door-ground: #4a4c51;
+  --rooftop-chase-door-hole: #1c1d20;
+}
+.mg-rooftop-chase { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.mg-rooftop-chase-sky { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--rooftop-chase-sky-ground-2), var(--rooftop-chase-sky-ground)); }
+/* The city's outline far off: domes and two minarets, still. */
+.mg-rooftop-chase-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30%;
+  height: 26%;
+  background:
+    radial-gradient(ellipse 9% 40% at 20% 100%, var(--rooftop-chase-skyline-ground) 98%, transparent 100%),
+    radial-gradient(ellipse 7% 30% at 64% 100%, var(--rooftop-chase-skyline-ground) 98%, transparent 100%),
+    linear-gradient(var(--rooftop-chase-skyline-ground), var(--rooftop-chase-skyline-ground)) 40% 100% / 1.6% 92% no-repeat,
+    linear-gradient(var(--rooftop-chase-skyline-ground), var(--rooftop-chase-skyline-ground)) 80% 100% / 1.6% 78% no-repeat,
+    linear-gradient(var(--rooftop-chase-skyline-ground), var(--rooftop-chase-skyline-ground)) 0 100% / 100% 30% no-repeat;
+}
+
+/* The world that scrolls: the roofs, the gaps and what stands on the roofs (placed in percent of the field's width). */
+.mg-rooftop-chase-world { position: absolute; inset: 0; will-change: transform; }
+.mg-rooftop-chase-roof {
+  position: absolute;
+  bottom: 0;
+  height: 30%;
+  border-top: var(--ds-edge-thick) solid var(--rooftop-chase-roof-edge);
+  background: repeating-linear-gradient(to bottom, var(--rooftop-chase-roof-line) 0 1px, transparent 1px 22%), var(--rooftop-chase-roof-ground);
+}
+.mg-rooftop-chase-gap, .mg-rooftop-chase-alley { position: absolute; bottom: 0; height: 30%; background: var(--rooftop-chase-gap-ground); }
+.mg-rooftop-chase-alley { overflow: hidden; background: linear-gradient(to bottom, var(--rooftop-chase-gap-ground), var(--rooftop-chase-alley-ground)); }
+/* The lanterns strung across the alley below: rows of small lights with a glow. */
+.mg-rooftop-chase-lanterns {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 12%;
+  background: radial-gradient(circle at 50% 50%, var(--rooftop-chase-lantern-ground) 26%, var(--rooftop-chase-lantern-glow) 40%, transparent 70%) 0 0 / 25% 100% repeat-x;
+}
+.mg-rooftop-chase-lanterns-low { top: 52%; background-position: 12% 0; }
+/* The edge: a dashed white line where the front foot must be (it brightens as the edge comes). */
+.mg-rooftop-chase-line { position: absolute; bottom: 0; width: 0; height: 34%; border-left: var(--ds-edge-thick) dashed var(--rooftop-chase-line-ground); opacity: var(--ds-opacity-soft); }
+/* The dish on its roof: a round dish on a stand, that flashes (a white ring and glow) for a moment. */
+.mg-rooftop-chase-dish {
+  position: absolute;
+  bottom: 30%;
+  width: 6%;
+  aspect-ratio: 1;
+  border: var(--ds-edge) solid var(--rooftop-chase-dish-edge);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--rooftop-chase-dish-ground);
+  transform: rotate(-30deg) translateY(-30%);
+}
+.mg-rooftop-chase-dish[data-glint] { box-shadow: 0 0 0 var(--ds-edge-thick) var(--rooftop-chase-glint-glow), 0 0 18px var(--rooftop-chase-glint-glow); }
+/* The water tank: a grey drum standing on the roof (no gap under it). */
+.mg-rooftop-chase-tank {
+  position: absolute;
+  bottom: 30%;
+  width: 10%;
+  height: 16%;
+  border: var(--ds-edge) solid var(--rooftop-chase-tank-edge);
+  border-radius: var(--ds-radius-control);
+  background: linear-gradient(to right, var(--rooftop-chase-tank-edge), var(--rooftop-chase-tank-ground) 30%, var(--rooftop-chase-tank-ground) 70%, var(--rooftop-chase-tank-edge));
+}
+/* The laundry line: two poles, the line between them at head height, three pieces of cloth hanging from it. */
+.mg-rooftop-chase-laundry {
+  position: absolute;
+  bottom: 30%;
+  width: 20%;
+  height: 34%;
+  border-left: var(--ds-edge-thick) solid var(--rooftop-chase-pole-ground);
+  border-right: var(--ds-edge-thick) solid var(--rooftop-chase-pole-ground);
+  background: linear-gradient(var(--rooftop-chase-pole-ground), var(--rooftop-chase-pole-ground)) 0 6% / 100% 2px no-repeat;
+}
+.mg-rooftop-chase-laundry > span {
+  position: absolute;
+  top: 7%;
+  width: 22%;
+  height: 34%;
+  border: var(--ds-edge-thin) solid var(--rooftop-chase-laundry-edge);
+  border-radius: 0 0 var(--ds-radius-control) var(--ds-radius-control);
+  background: var(--rooftop-chase-laundry-ground);
+}
+.mg-rooftop-chase-laundry > span:nth-child(1) { left: 8%; }
+.mg-rooftop-chase-laundry > span:nth-child(2) { left: 39%; height: 42%; }
+.mg-rooftop-chase-laundry > span:nth-child(3) { left: 70%; }
+
+/* The runners: the heroine (with the boat under her arm) behind, the player in front, the front foot at the edge's line. */
+.mg-rooftop-chase-runners { position: absolute; z-index: 2; left: 20%; bottom: 30%; display: flex; align-items: flex-end; width: 14%; height: 30%; transition: transform var(--motion-short) var(--ease-out), opacity var(--motion-short) var(--ease-out); }
+.mg-rooftop-chase-heroine { position: relative; display: block; flex: 1 1 0; height: 100%; }
+.mg-rooftop-chase-heroine > img, .mg-rooftop-chase-heroine > svg:first-child { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-rooftop-chase-boat { position: absolute; left: 20%; bottom: 34%; width: 70%; height: auto; }
+.mg-rooftop-chase-boat-hull { fill: var(--rooftop-chase-boat-hull); stroke: var(--rooftop-chase-boat-line); stroke-width: 1.2; }
+.mg-rooftop-chase-boat-mast { fill: none; stroke: var(--rooftop-chase-boat-line); stroke-width: 1.4; }
+.mg-rooftop-chase-boat-sail { fill: var(--rooftop-chase-boat-sail); stroke: var(--rooftop-chase-boat-line); stroke-width: 1; }
+.mg-rooftop-chase-figure { display: block; flex: 1 1 0; height: 92%; }
+.mg-rooftop-chase-figure-head { fill: var(--rooftop-chase-figure-ground); }
+.mg-rooftop-chase-figure-limb { fill: none; stroke: var(--rooftop-chase-figure-line); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.mg-rooftop-chase-figure-musa .mg-rooftop-chase-figure-head { fill: var(--rooftop-chase-musa-ground); }
+/* Running: a bob; ducking under the laundry; teetering at the edge; across: landed, or scrambling at the far edge. */
+.mg-rooftop-chase[data-pose="run"] .mg-rooftop-chase-runners > * { animation: mg-rooftop-chase-bob 280ms ease-in-out infinite alternate; }
+.mg-rooftop-chase[data-duck] .mg-rooftop-chase-runners { transform: scaleY(0.78); transform-origin: 50% 100%; }
+.mg-rooftop-chase[data-pose="teeter"] .mg-rooftop-chase-runners { animation: mg-rooftop-chase-teeter 360ms ease-in-out infinite alternate; transform-origin: 70% 100%; }
+.mg-rooftop-chase[data-pose="scramble"] .mg-rooftop-chase-runners { transform: rotate(8deg); transform-origin: 90% 100%; }
+.mg-rooftop-chase[data-pose="pulled"] .mg-rooftop-chase-runners { transform: translateX(-60%); opacity: 0; }
+@keyframes mg-rooftop-chase-bob { from { transform: translateY(0); } to { transform: translateY(-4%); } }
+@keyframes mg-rooftop-chase-teeter { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+
+/* Musa: behind them on the left (his picture, or a grey runner), with his words over him. */
+.mg-rooftop-chase-musa { position: absolute; z-index: 1; bottom: 30%; left: -12%; display: block; width: 10%; height: 28%; }
+.mg-rooftop-chase-musa > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-rooftop-chase-musa .mg-rooftop-chase-figure { width: 100%; height: 100%; }
+.mg-rooftop-chase-say {
+  position: absolute;
+  z-index: 3;
+  top: 16%;
+  left: 4%;
+  max-width: 60%;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  animation: ds-fade-in var(--motion-fast) var(--ease-out) both;
+}
+
+/* The stair door she spots: a small stairwell box on the roof, its door open (shown when she pulls the player through). */
+.mg-rooftop-chase-door {
+  position: absolute;
+  z-index: 1;
+  left: 8%;
+  bottom: 30%;
+  width: 11%;
+  height: 24%;
+  border: var(--ds-edge) solid var(--rooftop-chase-tank-edge);
+  border-radius: var(--ds-radius-control) var(--ds-radius-control) 0 0;
+  background: linear-gradient(var(--rooftop-chase-door-hole), var(--rooftop-chase-door-hole)) 50% 100% / 56% 78% no-repeat, var(--rooftop-chase-door-ground);
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+.mg-rooftop-chase-door[data-open] { opacity: 1; }
+
+/* Less motion: no bob, teeter or slide (the roofs still scroll: they are the play). */
+.mg-rooftop-chase[data-still] .mg-rooftop-chase-runners, .mg-rooftop-chase[data-still] .mg-rooftop-chase-runners > * { animation: none; transition: none; }
+.mg-rooftop-chase[data-still] .mg-rooftop-chase-say, .mg-rooftop-chase[data-still] .mg-rooftop-chase-door { animation: none; transition: none; }
+
+@container (max-height: 300px) {
+  .mg-rooftop-chase-skyline { display: none; }
+  .mg-rooftop-chase-say { top: 4%; }
+}

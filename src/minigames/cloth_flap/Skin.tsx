@@ -17,6 +17,8 @@ import { t } from "../../i18n";
 // stairs picture's steps stay under her feet on every screen. With the use's art (`art.stairs`, `art.walker`) the drawn
 // stairs and figure give way to those pictures; a far-wall picture (`art.wall`, e.g. a photo) takes the drawn wall's place
 // only, the stairs drawn over it.
+// The cloth, the player's fists, the pigeon and the boy have their pictures too (`art.cloth_spread`, `art.cloth_folded`,
+// `art.fist`, `art.pigeon_up` with `art.pigeon_down` for its wingbeat, `art.boy`).
 //
 // Her walk is the judgement drawn: she stands on the gold step exactly through the perfect window. So a perfect flap
 // always finds her on it, an early one before (up the stairs, frozen, reaching, bobbing, or in the leap's air), a late one
@@ -273,8 +275,9 @@ function SpreadCloth() {
   );
 }
 
-/** One of the player's hands, holding a corner of the cloth (the right one mirrored). */
-function Fist({ side }: { side: "left" | "right" }) {
+/** One of the player's hands, holding a corner of the cloth (the right one mirrored), or the use's picture of the left one. */
+function Fist({ side, art }: { side: "left" | "right"; art?: string }) {
+  if (art) return <img className="mg-cloth-flap-fist" data-side={side} data-art src={art} alt="" />;
   return (
     <svg viewBox="0 0 24 22" className="mg-cloth-flap-fist" data-side={side} aria-hidden="true">
       <g transform={side === "right" ? "translate(24 0) scale(-1 1)" : undefined} fill="#e9c9a8" stroke="#5a3a24" strokeWidth="1.6" strokeLinejoin="round">
@@ -450,14 +453,22 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
             {mark && <span className="mg-cloth-flap-bubble" data-tell={react ? undefined : pose}>{mark}</span>}
             {react === "scream" && <span className="mg-cloth-flap-shriek" data-turned={turned || undefined}>{t("きゃっ！")}</span>}
           </span>
-          <span className="mg-cloth-flap-boy mg-play-object" ref={boy} data-startled={boyStartled || undefined}><BoyFigure /></span>
+          <span className="mg-cloth-flap-boy mg-play-object" ref={boy} data-startled={boyStartled || undefined} data-art={art.boy ? true : undefined}>
+            {art.boy ? <img className="mg-cloth-flap-boy-figure" src={art.boy} alt="" /> : <BoyFigure />}
+          </span>
           <span className="mg-cloth-flap-arch" />
           <span className="mg-cloth-flap-cloth mg-play-object" ref={cloth} data-open={open || undefined}>
-            {open ? <SpreadCloth /> : <span className="mg-cloth-flap-cloth-folded" />}
-            <Fist side="left" />
-            <Fist side="right" />
+            {open ? art.cloth_spread ? <img className="mg-cloth-flap-cloth-spread" data-art src={art.cloth_spread} alt="" /> : <SpreadCloth />
+              : art.cloth_folded ? <img className="mg-cloth-flap-cloth-folded" data-art src={art.cloth_folded} alt="" /> : <span className="mg-cloth-flap-cloth-folded" />}
+            <Fist side="left" art={art.fist} />
+            <Fist side="right" art={art.fist} />
           </span>
-          <span className="mg-cloth-flap-pigeon mg-play-object" ref={pigeon}><Pigeon /></span>
+          <span className="mg-cloth-flap-pigeon mg-play-object" ref={pigeon} data-art={art.pigeon_up ? true : undefined}>
+            {art.pigeon_up ? <>
+              <img className="mg-cloth-flap-pigeon-up" src={art.pigeon_up} alt="" />
+              {art.pigeon_down && <img className="mg-cloth-flap-pigeon-down" src={art.pigeon_down} alt="" />}
+            </> : <Pigeon />}
+          </span>
         </span>
       </div>
     );

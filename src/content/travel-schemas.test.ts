@@ -19,8 +19,8 @@ function catalog() {
     ],
     routes: [{ fromPlaceId: "hotel", toPlaceId: "museum", mode: "walk", minutes: 12, cost: 0, sources: [source] }],
     events: [
-      { id: "main_visit", cityId: "sample_city", placeId: "museum", category: "main", titleJa: "見学", activityMinutes: 60 },
-      { id: "date_visit", cityId: "sample_city", placeId: "museum", category: "date", titleJa: "デート", activityMinutes: 90 },
+      { id: "main_visit", cityId: "sample_city", placeId: "museum", titleJa: "見学", activityMinutes: 60 },
+      { id: "date_visit", cityId: "sample_city", placeId: "museum", titleJa: "デート", activityMinutes: 90 },
     ],
   };
 }

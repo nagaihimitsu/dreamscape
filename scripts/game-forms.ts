@@ -3,22 +3,15 @@ import type { CatalogKind } from "./content-layout";
 import type { ContentSources } from "./content-sources";
 import { storyStateCatalogSchema } from "../src/content/scene-schemas";
 import {
-  balanceSchema, battleCatalogSchema, citySchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
-  quizSchema, responseProfileCatalogSchema,
+  balanceSchema, citySchema, presentationSchema, progressionSchema,
+  responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { learningCatalogSchema } from "../src/content/learning-schema";
 import { albumImageSchema } from "../src/content/album-images";
 import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
-import { wordMeaningsSchema } from "../src/content/word-meanings";
-import { learningDetailsSchema } from "../src/content/learning-details";
 import { localWordsCatalogSchema } from "../src/content/local-words";
-import { journeySchema } from "../src/content/journey-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
-import { dateDestinationsSchema } from "../src/content/date-destinations";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
 
 /**
  * The catalogs the game reads at its start (src/content/index.ts), which the generated mirror holds as their schemas give
@@ -26,25 +19,14 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
  * the title's start).
  */
 export const GAME_CHECKED_CATALOGS = {
-  "learning/word-meanings.json": wordMeaningsSchema,
-  "learning/details.json": learningDetailsSchema,
   "learning/local-words.json": localWordsCatalogSchema,
-  // In the journeys' parts (journeyParts), each question's translation with its journey.
-  "learning/translations.json": learningCatalogSchema,
-  "battles/catalog.json": battleCatalogSchema,
-  "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
   "tourism/catalog.json": tourismCatalogSchema,
   "shop/catalog.json": shopCatalogSchema,
   "romance/progression.json": progressionSchema,
-  "romance/date_catalog.json": dateCatalogSchema,
-  "romance/date_destinations.json": dateDestinationsSchema,
-  "romance/effect_catalog.json": effectCatalogSchema,
   "romance/response_profiles.json": responseProfileCatalogSchema,
   "romance/balance.json": balanceSchema,
   "romance/presentation.json": presentationSchema,
-  "presentation/dialogue-expressions.json": dialogueExpressionCatalogSchema,
-  "presentation/dialogue-reactions.json": dialogueReactionCatalogSchema,
 } as const satisfies Partial<Record<CatalogKind, z.ZodType>>;
 
 /** JSON with each object's keys in order (the same value whatever order a schema gives its keys in). */
@@ -88,15 +70,14 @@ export type CityForm = { city: unknown; travel: unknown; settings: unknown };
 
 /**
  * What the journeys' parts and the cities' files hold, as their schemas give them (gameForm), so the game reads a journey's
- * part without checking it again when it arrives (src/content/index.ts addJourneyPart, registerCity): the quizzes, the
+ * part without checking it again when it arrives (src/content/index.ts addJourneyPart, registerCity): the
  * album images, the SNS and each city's three files.
  */
 export function journeyPartForms(input: {
-  quizzes: Readonly<Record<string, unknown>>; albumImages: readonly unknown[]; sns: unknown;
+  albumImages: readonly unknown[]; sns: unknown;
   cities: readonly { city: { id: string }; travel: unknown; settings: unknown }[];
 }) {
   return {
-    quizzes: Object.fromEntries(Object.entries(input.quizzes).map(([id, quiz]) => [id, gameForm(quizSchema, quiz, `quiz ${id}`)])),
     albumImages: gameForm(albumImageSchema.array(), input.albumImages, "album images"),
     sns: gameForm(snsDataSchema, input.sns, "sns"),
     cities: Object.fromEntries(input.cities.map(({ city, travel, settings }): [string, CityForm] => [city.id, {

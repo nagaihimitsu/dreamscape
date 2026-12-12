@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import audioLayersJson from "../content/generated/audio-layers.json";
-import soundCatalogJson from "../content/generated/content/presentation/sounds.json";
-import musicJson from "../content/generated/music.json";
-import ambienceJson from "../content/generated/ambience.json";
-import { audioLayersSchema } from "../content/audio-layers";
+import { gameCatalog } from "../content/game-catalogs";
+import { audioLayersSchema, CORE_LAYER_ID } from "../content/audio-layers";
 import { soundCatalogSchema } from "../content/sounds";
 import { musicDataSchema } from "../content/music";
 import { ambienceDataSchema } from "../content/ambience";
-import { albumImages, cityContents, episodes, getCities, getCityContent, getCityStoryBackground, presentation } from "../content";
+import { albumImages, cityContents, getCities, getCityContent, getCityStoryBackground, presentation } from "../content";
 import { encounters } from "../content/encounters";
-import { getJourney, getJourneyForCity } from "../content/journeys";
+import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { getTransportModes, type TransportMode } from "../content/transport";
 import { SCENE_SHAKE_SIZES, WEATHER_KINDS, type ItemOutTag, type SceneShakeSize, type WeatherKind } from "../content/tags";
 import { holdSceneCues, playSe, playSound, useSoundEffectSettings } from "../audio/sound-effects";
@@ -24,6 +21,7 @@ import { useDebugVoiceRate } from "../app/debug-mode";
 import DebugVoiceRate from "../app/DebugVoiceRate";
 import { CanalScene } from "../components/CanalScene";
 import { CharacterPortrait } from "../components/CharacterPortrait";
+import { SceneDress } from "../components/scene-dress";
 import { SceneTint, WeatherLayer } from "../components/SceneAtmosphere";
 import { ItemShowLayer } from "../components/ItemShow";
 import { ItemOutLayer, itemOutCard } from "../components/ItemOut";
@@ -38,13 +36,15 @@ import { rideRoute, type RideRoute } from "../features/journey/ride-map";
 import { sceneTimeTint } from "../features/journey/time-of-day";
 import type { GameState } from "../domain/game";
 import { heldItemIds } from "../domain/item-changes";
+import { storyScene } from "../domain/moments";
 import { cityStart } from "./scenario-builders";
 import { defaultDebugCityId } from "./debug-state";
 import {
   ambiencePlaces, audioGroups, backgroundChoices, budgetStep, filterVoiceGroups, itemToGain, itemToGive, layerLabelJa,
   missingSystemSounds, ROOM_TINTS, roomSound, voiceGroups, type RoomAudioEntry, type RoomAudioGroup, type RoomTintId,
 } from "./effects-room";
-import "../features/romance/romance-scene.css";
+import "../components/stage-cast.css";
+import "../features/conversation/conversation.css";
 import "./effects-room.css";
 
 // Debug's 「音と演出の見本」 (2026-11-13 user request): every registered sound, track, ambience track and voice to hear, and
@@ -55,11 +55,15 @@ import "./effects-room.css";
 // by the scene builders and never saved. Everything it plays stops as it closes. Only Debug's speed of the voices is
 // this device's (src/app/debug-mode.ts, the same value as ≡メニュー's Debug part), as the voices are auditioned here.
 
-const parsedLayers = audioLayersSchema.safeParse(audioLayersJson);
-const LAYERS = parsedLayers.success ? parsedLayers.data.layers : [];
-const parsedSounds = soundCatalogSchema.safeParse(soundCatalogJson);
-const parsedMusic = musicDataSchema.safeParse(musicJson);
-const parsedAmbience = ambienceDataSchema.safeParse(ambienceJson);
+// The lists as the game holds them once Debug has loaded every journey (src/main.tsx loadAllJourneyContent): the shared
+// part's with every journey's part added, so the game's own files name no journey (編パック計画の段階2e).
+const parsedLayers = audioLayersSchema.safeParse(gameCatalog("audio-layers.json"));
+/** The journeys' parts come in as they load: the layers in their order again, the shared one first. */
+const layerRank = (layerId: string) => (layerId === CORE_LAYER_ID ? -1 : journeys.findIndex((journey) => journey.id === layerId));
+const LAYERS = parsedLayers.success ? [...parsedLayers.data.layers].sort((left, right) => layerRank(left.id) - layerRank(right.id)) : [];
+const parsedSounds = soundCatalogSchema.safeParse(gameCatalog("presentation/sounds.json"));
+const parsedMusic = musicDataSchema.safeParse(gameCatalog("music.json"));
+const parsedAmbience = ambienceDataSchema.safeParse(gameCatalog("ambience.json"));
 /** Which list could not be read (the room then lists what it can). */
 const LIST_PROBLEMS = [
   !parsedLayers.success && "音の層の一覧（audio-layers.json）",
@@ -464,7 +468,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
   const place = content?.travel.places.find((item) => item.id === game?.travel.currentPlaceId);
   const otherPlaceId = content?.travel.places.find((item) => item.id !== hotelPlaceId)?.id;
   const route = game ? rideRoute(game, hotelPlaceId, otherPlaceId) : undefined;
-  const firstEpisode = episodes.find((episode) => episode.cityId === cityId);
+  // The city's first 話 on its map (a titled scene the map starts; docs/17 stage 2b), for the stamp's sample.
+  const firstStory = content?.travel.events.find((event) => storyScene(event.id))?.id;
   const journeyId = getJourneyForCity(cityId)?.id;
   const albumImage = albumImages.find((image) => image.journeyId === journeyId) ?? albumImages[0];
   const tint = ROOM_TINTS.find((item) => item.id === tintId) ?? ROOM_TINTS[1];
@@ -521,7 +526,7 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
           <ItemShowLayer itemId={itemShow} />
           <ItemOutLayer card={game ? itemOutCard(game, itemOut) : undefined} />
           <div className="vn-character-layer">
-            {portrait && <CharacterPortrait characterId="heroine" cityId={cityId} />}
+            {portrait && <SceneDress cityId={cityId}><CharacterPortrait characterId="heroine" /></SceneDress>}
           </div>
           <div className="vn-dialogue effects-room-window" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}>
             <div className="vn-window">
@@ -663,8 +668,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
 
     <h3>画面の演出</h3>
     <div className="effects-room-chips">
-      <button type="button" className="effects-room-chip" disabled={!firstEpisode || !game} onClick={() => {
-        const card = firstEpisode && game ? chapterStampOf(game, firstEpisode.id) : null;
+      <button type="button" className="effects-room-chip" disabled={!firstStory || !game} onClick={() => {
+        const card = firstStory && game ? chapterStampOf(game, firstStory) : null;
         if (card) setStamp((last) => ({ key: (last?.key ?? 0) + 1, card }));
       }}>話の終わりの「完」の判</button>
       <button type="button" className="effects-room-chip" disabled={!albumImage || !hotelPlaceId} onClick={() => showPhoto(false)}>写真の札</button>
@@ -682,7 +687,6 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
     <h3>ゲームの中で見るもの</h3>
     <ul className="effects-room-elsewhere">
       <li>新しい行き先の札が列に加わる動き：街歩きの写真の札の列で、物語が開いた行き先（when: がかなったデート・夜だけの場面・ツアー）が初めて並んだとき。</li>
-      <li>夜の「今日の一語」：その日にエピソードを終えた夜の画面のいちばん下。</li>
       <li>出発の確認の品物：「{"{都市}"}へ出発」の確認（持っていく品物・置いていく品物）。</li>
       <li>タイトル画面の時間帯の色：タイトル画面の絵（端末の時刻で決まる）。</li>
     </ul>

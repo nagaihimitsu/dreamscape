@@ -1,4 +1,4 @@
-import { battles, cityContents, dates, encounters, episodes, getAlbumImage, landmarks, presentation, tourismAssets, type DateDefinition, type EpisodeDefinition } from "../../content";
+import { cityContents, encounters, getAlbumImage } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -9,14 +9,15 @@ import { isJourneyComplete } from "../../domain/city-travel";
 import { isCarriedItem } from "../../domain/item-cities";
 import { itemLines } from "../../domain/item-lines";
 import type { GameState } from "../../domain/game";
-import { eventPlace } from "../../domain/moments";
+import { eventPlace, storyScene } from "../../domain/moments";
+import type { SceneEntry } from "../../content/scene-schemas";
 import { withNames } from "../romance/names";
 import { albumPages, type AlbumContent, type AlbumPhotoView } from "./album-pages";
 import { formatTravelTime } from "./travel-time";
 import { t } from "../../i18n";
 
-// The journey's moments (2026-11-11 user decision) as pure rules, apart from their screens: the title card when an
-// episode begins, the recap when a saved game is resumed, the packing when the party leaves a city and the credit roll
+// The journey's moments (2026-11-11 user decision) as pure rules, apart from their screens: the title card when a
+// 話 begins, the recap when a saved game is resumed, the packing when the party leaves a city and the credit roll
 // at the end of a journey. Each reads the game (and the generated content) only; none writes anything or shows a
 // relationship value.
 
@@ -36,79 +37,70 @@ const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? city
 
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 
-/** The parts of a visit or a finale that are the episode itself (its guide, observation and battle). */
-const EPISODE_PARTS: readonly string[] = ["guide", "observe", "battle"];
+/** Whether the occasion has run or started its main part: its scene. */
+const mainPartBegun = (occasion: NonNullable<GameState["occasion"]>) =>
+  occasion.ran.includes("scene") || occasion.at === "main:scene";
 
-/**
- * Whether the episode's own part has begun in this state: its occasion (the map's visit or finale) has run or started
- * one of its main parts, or (an episode started without an occasion) its guide, observation or battle is open.
- */
-function episodeBegun(state: GameState, episode: EpisodeDefinition): boolean {
+/** Whether a 話's own scene has begun (docs/17 stage 2b): its occasion from the map (the map event has the scene's ID) has started or run it. */
+function storySceneBegun(state: GameState, sceneId: string): boolean {
   const occasion = state.occasion;
-  if (occasion?.eventId === episode.id && (occasion.ran.some((part) => EPISODE_PARTS.includes(part)) ||
-      occasion.at?.startsWith("main:") || occasion.at === "left:observe")) return true;
-  return state.activeBattle?.battleId === episode.battleId ||
-    (episode.landmarkId !== null && state.activeTourism?.landmarkId === episode.landmarkId);
+  return occasion?.eventId === sceneId && occasion.kind === "scene" && occasion.sceneId === sceneId && mainPartBegun(occasion);
 }
 
 /**
- * The episode (a landmark's main episode or a city finale) whose first part began with this change (`previous` to
- * `next`): its guide, observation or battle opened, before which only the trip's, the ticket counter's and the inserted
- * scenes ran. Only an episode not completed yet: a replay or a retry of a completed one shows no title. A load or a
- * resumed save is no change, so a scene the save brings back shows none either.
+ * The 話 (a titled scene the map starts, storyScene; docs/17 stage 2b) whose first part began with this change (`previous` to
+ * `next`): its scene opened, before which only the trip's, the ticket counter's and the inserted scenes ran. Only one not done
+ * yet: a replay of a done one shows no title. A load or a resumed save is no change, so a scene the save brings back shows none either.
  */
-export function openingEpisodeId(previous: GameState, next: GameState): string | null {
-  return episodes.find((episode) => episode.cityId === next.currentCityId && !next.completedEpisodeIds.includes(episode.id) &&
-    episodeBegun(next, episode) && !episodeBegun(previous, episode))?.id ?? null;
+export function openingStoryId(previous: GameState, next: GameState): string | null {
+  const sceneId = next.occasion?.kind === "scene" ? next.occasion.sceneId : undefined;
+  return sceneId && storyScene(sceneId) && !next.doneSceneIds.includes(sceneId) && storySceneBegun(next, sceneId) &&
+    !storySceneBegun(previous, sceneId) ? sceneId : null;
 }
 
-/** The title card of an episode: its title (the names filled in), where it is (the landmark, or the city of a finale) and its photo. */
-export type EpisodeTitleCard = { episodeId: string; titleJa: string; placeJa: string; finale: boolean; photo?: TourismAsset };
+/** The title card of a 話: its title (the names filled in), its map place's name (else its city's) and its photo. */
+export type StoryTitleCard = { id: string; titleJa: string; placeJa: string; photo?: TourismAsset };
 
-export function episodeTitleCard(game: GameState, episodeId: string): EpisodeTitleCard | null {
-  const episode = episodes.find((item) => item.id === episodeId);
-  if (!episode) return null;
-  const landmark = landmarks.find((item) => item.id === episode.landmarkId);
-  const battle = battles.find((item) => item.id === episode.battleId);
-  // The photo the episode's first screen shows: the landmark's, or the finale battle's background photo.
-  const assetId = landmark?.imageAssetId ?? (battle ? presentation.backgrounds[battle.backgroundId]?.imageAssetId : undefined);
-  const photo = tourismAssets.find((asset) => asset.id === assetId);
-  return {
-    episodeId, titleJa: withNames(episode.titleJa, game), placeJa: landmark?.nameJa ?? cityNameJa(episode.cityId),
-    finale: episode.kind === "city_finale", ...(photo ? { photo } : {}),
-  };
+/** A 話's map place (its map event's place in its city). */
+function storyScenePlace(scene: SceneEntry): { cityId: string; place: TravelPlace } | null {
+  const cityId = scene.cityId!;
+  const placeId = eventPlace(cityId, scene.id);
+  const place = cityContents[cityId]?.travel.places.find((item) => item.id === placeId);
+  return place ? { cityId, place } : null;
+}
+
+export function storyTitleCard(game: GameState, id: string): StoryTitleCard | null {
+  const scene = storyScene(id);
+  if (!scene) return null;
+  const found = storyScenePlace(scene);
+  const photo = found ? getPlacePhoto(found.cityId, found.place.id) : null;
+  return { id, titleJa: withNames(scene.title!, game), placeJa: found?.place.nameJa ?? cityNameJa(scene.cityId!), ...(photo ? { photo } : {}) };
 }
 
 // ── 話の終わりの「完」の判 ───────────────────────────────────────────────────────────
 
 /**
- * The episode this change completed (`previous` to `next`; the last one when several were, as a finale recorded with the
- * stop before it), or null. completedEpisodeIds only grows as episodes are completed (chapter.ts recordEpisodes): a replay
- * or a retry of a completed episode completes nothing, and a load or a new game is no change.
+ * The 話 (docs/17 stage 2b; a date is one too, stage 4b) this change first finished, or null: doneSceneIds only grows on a
+ * scene's first finish (scene.ts), so a repeat finishes nothing new.
  */
-export function completedEpisodeId(previous: Pick<GameState, "completedEpisodeIds">, next: Pick<GameState, "completedEpisodeIds">): string | null {
-  return next.completedEpisodeIds.filter((id) => !previous.completedEpisodeIds.includes(id) && episodes.some((episode) => episode.id === id)).at(-1) ?? null;
+export function completedStorySceneId(previous: Pick<GameState, "doneSceneIds">, next: Pick<GameState, "doneSceneIds">): string | null {
+  return next.doneSceneIds.filter((id) => !previous.doneSceneIds.includes(id) && storyScene(id)).at(-1) ?? null;
 }
 
-/**
- * The date this change finished for the first time (2026-11-20 user decision: a date is stamped as an episode is), or null:
- * a date with a destination, as 旅の記録 keeps (travel-log.ts). playedDateIds only grows on a date's first finish
- * (game.ts), so a replay finishes nothing new.
- */
-export function completedDateId(previous: Pick<GameState, "playedDateIds">, next: Pick<GameState, "playedDateIds">): string | null {
-  return next.playedDateIds.filter((id) => !previous.playedDateIds.includes(id) && stampedDate(id)).at(-1) ?? null;
-}
-
-function stampedDate(id: string): DateDefinition | undefined {
-  return dates.find((date) => date.id === id && date.destinationId);
-}
-
-/** The stamp of a completed episode or a finished date (`id`): its title (the names filled in), stamped with 「完」. */
+/** The stamp of a done 話 (`id`): its title (the names filled in), stamped with 「完」. */
 export type ChapterStampCard = { id: string; titleJa: string };
 
 export function chapterStampOf(game: Pick<GameState, "playerName" | "heroineName">, id: string): ChapterStampCard | null {
-  const titleJa = episodes.find((item) => item.id === id)?.titleJa ?? stampedDate(id)?.titleJa;
+  const titleJa = storyScene(id)?.title;
   return titleJa === undefined ? null : { id, titleJa: withNames(titleJa, game) };
+}
+
+/**
+ * The city this change cleared (completedCityIds only grows, as a scene's clear tag applies: docs/17 stage 2b), or null:
+ * city_clear sounds then (docs/17 stage 3c-1: no finale of its own).
+ */
+export function clearedCityId(previous: Pick<GameState, "completedCityIds">, next: Pick<GameState, "completedCityIds">): string | null {
+  return next.completedCityIds.find((id) => !previous.completedCityIds.includes(id)) ?? null;
 }
 
 // ── 前回までのあらすじ ───────────────────────────────────────────────────────────────
@@ -121,60 +113,36 @@ function photoViews(album: readonly AlbumPhoto[], currentCityId: string): Moment
 }
 
 /**
- * The recap's picture (2026-11-13 user decision: it belongs to the same story as the text): an album photo of the episode
- * (the author's illustration with its caption, else its place's name; no credit), or the photo of the episode's place with
+ * The recap's picture (2026-11-13 user decision: it belongs to the same story as the text): an album photo of the 話
+ * (the author's illustration with its caption, else its place's name; no credit), or the photo of its place with
  * the place's name, as its reduced and cropped `recap` copy (840×560, sharp at 3×; content:build makes one for each
- * episode's place), and the photo's credit (`credit`).
+ * 話's place), and the photo's credit (`credit`).
  */
 export type RecapPicture = { path: string; altJa: string; captionJa: string; credit?: TourismAsset };
 
 /**
- * The stories an episode's own parts are read from, as the album records a photo's story (album.ts lineOnScreen): its
- * landmark's guide (the observation has no line), its battle and, for a city finale, its epilogue. A date's, an
- * encounter's or an inserted scene's story is never one, even at the same place or in the same place file (the Red Fort's
- * file holds both its own battle and Delhi's finale).
+ * What the recap looks back on (docs/17 stage 2b: 話, a date included): the 話 finished last (save `recapId`), with its place
+ * on the map and that place's city (storyScenePlace). None before one is finished.
  */
-function episodeStoryIds(episode: EpisodeDefinition): string[] {
-  const guide = landmarks.find((item) => item.id === episode.landmarkId)?.guideStoryId;
-  const battle = battles.find((item) => item.id === episode.battleId)?.storyId;
-  return [guide, battle, episode.epilogueStoryId].filter((id) => id !== undefined);
+export type RecapSubject = SceneEntry;
+
+function recapSubject(game: Pick<GameState, "recapId">): RecapSubject | null {
+  return storyScene(game.recapId) ?? null;
 }
 
 /**
- * What the recap looks back on (2026-11-19 user decision: dates too): the thing finished last, a normal date with a
- * destination finished after the last episode (save `recapDateId`), else the last episode completed; with the place it
- * happened at (a date's destination's place, or the episode's place on the map; content:build checks that each episode
- * has its map event) and that place's city.
+ * The picture of the recap's subject: the latest album photo taken in its own story (subjectStoryIds); else the photo free
+ * time's card shows for its place (getPlacePhoto) in its larger `recap` copy, with its credit; else none (a place without a
+ * photo, or with only a placeholder).
  */
-export type RecapSubject = { kind: "episode"; episode: EpisodeDefinition } | { kind: "date"; date: DateDefinition };
-
-function recapSubject(game: Pick<GameState, "recapDateId" | "completedEpisodeIds">): RecapSubject | null {
-  const date = dates.find((item) => item.id === game.recapDateId && item.destinationId);
-  if (date) return { kind: "date", date };
-  const episode = episodes.find((item) => item.id === game.completedEpisodeIds.at(-1));
-  return episode ? { kind: "episode", episode } : null;
-}
-
-function subjectPlace(subject: RecapSubject): { cityId: string; place: TravelPlace } | null {
-  const places = Object.values(cityContents).flatMap((city) => city.travel.places.map((place) => ({ cityId: city.travel.cityId, place })));
-  if (subject.kind === "date") return places.find(({ place }) => place.destinationIds?.includes(subject.date.destinationId!)) ?? null;
-  const { episode } = subject;
-  return places.find(({ cityId, place }) => cityId === episode.cityId && place.id === eventPlace(episode.cityId, episode.id)) ?? null;
-}
-
-/**
- * The picture of the recap's subject: the latest album photo taken in its own story (an episode's parts, episodeStoryIds;
- * a date's story); else the photo free time's card shows for its place (getPlacePhoto) in its larger `recap` copy, with
- * its credit; else none (a place without a photo, or with only a placeholder).
- */
-/** The stories a recap subject's own photos are taken in: an episode's parts (episodeStoryIds), a date's story. */
+/** The stories a recap subject's own photos are taken in: the 話's knot. */
 export function subjectStoryIds(subject: RecapSubject): string[] {
-  return subject.kind === "date" ? [subject.date.storyId] : episodeStoryIds(subject.episode);
+  return [subject.story.knot ?? subject.story.storyId];
 }
 
 /** The photo of a recap subject's place (free time's card photo, its larger `recap` copy, with its credit), or null. */
 export function subjectPlacePicture(subject: RecapSubject): RecapPicture | null {
-  const found = subjectPlace(subject);
+  const found = storyScenePlace(subject);
   const asset = found ? getPlacePhoto(found.cityId, found.place.id) : null;
   return found && asset ? { path: derivedImagePath(asset, "recap"), altJa: asset.altJa, captionJa: found.place.nameJa, credit: asset } : null;
 }
@@ -186,35 +154,29 @@ function subjectPicture(game: Pick<GameState, "album" | "currentCityId">, subjec
   return subjectPlacePicture(subject);
 }
 
-/** The picture of an episode in the recap (subjectPicture). */
-export function recapPicture(game: Pick<GameState, "album" | "currentCityId">, episode: EpisodeDefinition): RecapPicture | null {
-  return subjectPicture(game, { kind: "episode", episode });
-}
-
 /**
- * The recap of a resumed game: where and when the party is, the thing finished last (recapSubject: an episode's clear
- * title and record, or a date's (its clear title and record, else its title and description); the names filled in; the city it was in when that is not the city
- * now), its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
+ * The recap of a resumed game: where and when the party is, the 話 finished last (recapSubject: its title, the names filled in;
+ * the city it was in when that is not the city now), its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
  * holds now). Null before anything is finished: there is nothing to recap yet (the header shows the place and time).
  */
 export type ResumeRecap = {
   cityJa: string;
   whenJa: string;
-  chapter: { titleJa: string; descriptionJa: string; cityJa?: string };
+  /** A 話 has no record under its title (docs/17 stage 2b: its scene has a title only). */
+  chapter: { titleJa: string; cityJa?: string };
   photo?: RecapPicture;
   /** Her few words looking back, with the city of the place for her face's costume. */
   heroine?: { textJa: string; cityId: string };
 };
 
 /**
- * A thing finished, looked back on (前回までのあらすじ): its clear title and record (an
- * episode's, or a date's, else the date's title and description; the names filled in), the city it was in, its place's
+ * A 話 finished, looked back on (前回までのあらすじ): its title (docs/17 stage 3c-1: its title only; the names filled in); the
+ * city it was in, its place's
  * name, its picture (subjectPicture) and her line looking back on its place (the first of the place's `recapLinesJa` that
  * holds now).
  */
 export type LookBack = {
   titleJa: string;
-  descriptionJa: string;
   cityId?: string;
   placeJa?: string;
   photo?: RecapPicture;
@@ -222,14 +184,12 @@ export type LookBack = {
 };
 
 export function lookBackOf(game: GameState, subject: RecapSubject): LookBack {
-  const found = subjectPlace(subject);
-  const cityId = subject.kind === "episode" ? subject.episode.cityId : found?.cityId;
-  const [titleJa, descriptionJa] = subject.kind === "episode"
-    ? [subject.episode.clearTitleJa, subject.episode.clearDescriptionJa] : [subject.date.clearTitleJa ?? subject.date.titleJa, subject.date.clearDescriptionJa ?? subject.date.descriptionJa];
+  const found = storyScenePlace(subject);
+  const cityId = subject.cityId;
   const photo = subjectPicture(game, subject);
   const line = found ? itemLines(game, found.place.recapLinesJa)?.[0] : undefined;
   return {
-    titleJa: withNames(titleJa, game), descriptionJa: withNames(descriptionJa, game),
+    titleJa: withNames(subject.title!, game),
     ...(cityId ? { cityId } : {}),
     ...(found ? { placeJa: found.place.nameJa } : {}),
     ...(photo ? { photo } : {}),
@@ -245,7 +205,7 @@ export function resumeRecap(game: GameState): ResumeRecap | null {
     cityJa: cityNameJa(game.currentCityId),
     whenJa: t("{day}日目 {time}", { day: game.travel.day, time: formatTravelTime(game.travel.minute) }),
     chapter: {
-      titleJa: look.titleJa, descriptionJa: look.descriptionJa,
+      titleJa: look.titleJa,
       ...(look.cityId && look.cityId !== game.currentCityId ? { cityJa: cityNameJa(look.cityId) } : {}),
     },
     ...(look.photo ? { photo: look.photo } : {}),
@@ -290,7 +250,7 @@ export function packingOf(previous: GameState, next: GameState): Packing | null 
 
 // ── 旅の終わりのエンドロール ─────────────────────────────────────────────────────────
 
-/** This change ended the journey: its last city cleared and that city's epilogue read (isJourneyComplete turned true). */
+/** This change ended the journey: its last city cleared (its epilogue's `# on_done: clear`; isJourneyComplete turned true). */
 export const journeyEnded = (previous: GameState, next: GameState) => !isJourneyComplete(previous) && isJourneyComplete(next);
 
 /** A city of the credit roll: its name and the album's photos taken there (2026-11-20 user decision: no clear titles or people met). */

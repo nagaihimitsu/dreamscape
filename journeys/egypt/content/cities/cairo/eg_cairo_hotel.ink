@@ -1,0 +1,1357 @@
+INCLUDE modules.ink
+-> DONE
+
+// カイロの宿の場所のファイル：到着（旅のオープニング）と、その続きの夜のハーン・ハリーリの露店（到着の時点の差しこみ）、
+// 宿の場面（眠る前の最初の夜＝手紙の一度目の読み、起きた後のサイードのパン）、告白の答えを待つ後の朝・エピローグ・彼女の返事のデート。
+// 出発（南行きの寝台列車）とカイロへ戻った朝は eg_cairo_depart.ink。
+// 設計：journeys/egypt/authoring/drafts/remake_20261207/DESIGN.md（6章「カイロ（行き）」）と SCENE_PLAN.md（2章・7章）。
+// 宿・宿の支配人・ハーゼム・ラシード・サイード・サラーハ・アドリーは架空。
+// 【書き直し中（2026-12-07）】告白の答えを待つ後の朝・エピローグ・彼女の返事のデートは、2026-11-30 の稿のまま（SCENE_PLAN.md 11章の3で書き直す）。
+
+// ───── 到着。カイロに着いた時点の場面（# at: arrive cairo・# priority: +1。都市の名前の絵の後に出る）。旅の最初の場面で、必ず通る。
+// 1日目の前の晩（ゲームの時計は、到着の後の9:00から）。空港からの道 → 宿の前で、ハーゼムが「カイロ一の案内人」を名乗る
+// → 夜のハーン・ハリーリへ誘われる。露店と値切りは、続きの差しこみ eg_cairo_arrival_stall（払えることを頭の when で保証する）。
+// ハーゼムは、まだ祖母の手紙を知らない（手紙が見つかるのは1日目。宿の最初の夜に駆けこむ）。
+// 行き来の決まり（ルクソールへは夜の寝台で一晩、いつでも戻れる）を、ここで一度だけ渡す。
+// 主人公の3択はどれも正解にしない。どれでも、行くと決めるのは彼女（段階1→2の小さな一歩）。
+=== eg_cairo_arrival ===
+# scene
+# at: arrive cairo
+# priority: +1
+# person: eg_hazem
+# background: eg_bg_cairo_hotel
+# ambience: eg_amb_tahrir_traffic
+# speaker: narrator
+# se: car_horn
+空港からのタクシーは、最後の角までクラクションを鳴らしていた。
+# speaker: narrator
+ダウンタウンの古い宿。ビルとビルの間に、夕方の桃色が細く残っている。
+# speaker: narrator
+車を降りると、宿の入口の段に、アイロンのきいたシャツの青年が座っていた。立ち上がるより先に、もう名刺を差し出している。
+# speaker: eg_hazem
+# unnamed
+# local_word: eg_cairo_word_ahlan_wa_sahlan
+アハラン・ワ・サハラン！　ようこそ、カイロへ。荷物は二つ？　……二つ。いい旅の数だ
+# speaker: heroine
+# reaction: heroine,surprised,question
+# voice: eg_cairo_arrival_005
+あ……こんばんは
+# speaker: eg_hazem
+# cutin: name
+ハーゼム。カイロ一の案内人。名刺をどうぞ
+# speaker: narrator
+# photo: eg_album_c002 # photo_caption: 手書きの「カイロ一の」
+名刺には、英語とアラビア語で「ハーゼム観光　代表」。その上に、ボールペンで「カイロ一の」と書き足してある。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_arrival_006
+……「カイロ一」は、手書きなんですね
+# speaker: eg_hazem
+今日の名刺はね。昨日のは忘れて。明日のは、まだ刷ってない
+# speaker: narrator
+宿の扉が開いて、黒い上着の男が顔を出した。胸の札に「支配人」。
+# speaker: eg_cairo_hotel_manager
+ハーゼムさん。当館の玄関で、ご商売は……
+# speaker: eg_hazem
+商売じゃない。歓迎だよ。お客さんが最初に会うカイロの顔が、ぼくなら、カイロは得をする
+# speaker: eg_cairo_hotel_manager
+# cutin: name
+……お客さま、ようこそお越しくださいました。お部屋のご用意はできております。この方のことは、どうぞお気になさらず
+# speaker: narrator
+支配人は二人の荷物を受け取り、ハーゼムには目を合わせずに、中へ運んでいった。慣れた手つきだった。
+# speaker: eg_hazem
+今夜は、ハーン・ハリーリ。カイロの最初の夜は、あそこって決まってる。夜中まで灯りがついてる市場だ
+# speaker: eg_hazem
+案内の代金は、今夜はただ。明日から、お気持ちで
+# speaker: eg_hazem
+それから、ルクソールも案内できるよ。夜の寝台列車で、ひと晩
+# speaker: eg_hazem
+行って、また戻ってこられる。カイロとルクソールは、行ったり来たりが正しい旅だ
+# speaker: narrator
+{heroine_name}が、名刺とハーゼムの顔を見比べて、それから、こちらを見た。
+* [「……怪しくない？」と小声で聞く # option: suspicious]
+    # speaker: heroine
+    # emotion: teasing
+    # voice: eg_cairo_arrival_007
+    ……ちょっと思った。カイロ一が手書きだし
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_arrival_008
+    でも、夜の市場は見たいな。人の多い所だけ、なら。疲れたら、すぐ帰るって言うね
+    -> go
+* [「行ってみようか」 # option: lets_go]
+    # speaker: heroine
+    # reaction: heroine,happy,music
+    # voice: eg_cairo_arrival_009
+    うん。……ふふ、着いたばっかりなのに
+    # speaker: heroine
+    # voice: eg_cairo_arrival_010
+    でも、疲れたら、すぐ帰るって言うね。わたし、言うときは言うから
+    -> go
+* [黙って、彼女の答えを待つ # option: her_call]
+    # speaker: heroine
+    # emotion: shy
+    # voice: eg_cairo_arrival_011
+    わたしが決めるの？　……じゃあ、行きたい
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_arrival_012
+    夜の市場、写真でしか見たことないの。ずっと、行ってみたかった
+    -> go
+= go
+# speaker: eg_hazem
+決まり。タクシーは呼ばない。カイロの道は、歩いた人のものだ
+# speaker: narrator
+三十分後、結局タクシーに乗った。ハーゼムは運転手と、道の選び方について最後まで言い争っていた。
+-> END
+
+// ───── 【到着の時点・差しこみ】夜のハーン・ハリーリ、アドリーの露店（設計 6章「到着」、直した所1）。
+// 到着の会話の後（# priority: +2）。最初の都市の到着は一度だけ（頭の札は一度きり）。
+// 店先の一艘（上り1）にだけ、本物の縄の帆の綱。いちばん出来のよい舟だから、アドリーが店先に飾っていた。
+// ヒロインがそれに気づく（ほかの人が通り過ぎる細部に気づく目：バイブル 08「言葉選びの特色」）。
+// アドリーはハーゼムを名前で呼び、ハーゼムは目をそらす（先月、彼が十二艘をアドリーに売った。宿の最初の夜に分かる）。
+// アドリーの「これで十二艘、全部売れた」は、ハーン・ハリーリの推理クイズBで崩れる言い分の種（本当は娘の贈り物に一艘、取ってある）。
+// 生まれて初めての値切り：ミニゲーム boat_haggle（step_pick）。結果で払う額が変わる（300・400・350。ゲーム用の仮定）。
+// 結果の選択肢はいつも払える：頭の # when: money >= 400（最初の都市の到着なので、旅の初めの予算がある）。
+// 写真を載せる（彼女の失敗が筋を動かす：この写真で、ラシードとサラーハに見つかる）。
+=== eg_cairo_arrival_stall ===
+# scene
+# at: arrive cairo
+# priority: +2
+# when: money >= 400
+# person: eg_adly
+# background: eg_bg_cairo_khan_el_khalili
+# ambience: eg_amb_old_street
+# speaker: narrator
+# photo: eg_album_c004 # photo_caption: 何百ものランタンの天井
+夜のハーン・ハリーリは、昼より明るかった。色ガラスのランタンが、路地の天井から何百も下がっている。
+# speaker: narrator
+真鍮を打つ音。カルダモンの匂いのコーヒー。ハーゼムは歩きながら、ずっと何か説明している。半分は、たぶん本当だ。
+# speaker: heroine
+# emotion: happy
+# voice: eg_cairo_arrival_stall_001
+ねえ、見て。ランタンの影が、足もとで全部ちがう模様になってる
+# speaker: eg_hazem
+それは、ぼくが説明しようとしてたとこ
+# speaker: heroine
+# emotion: teasing
+# voice: eg_cairo_arrival_stall_002
+ふふ。じゃあ、先に言っちゃった
+# speaker: narrator
+角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベ。店の奥の椅子から、太った男が手を上げた。
+# speaker: eg_adly
+# cutin: name
+いらっしゃい。うちは、全部売れる店だ。毎晩、棚が空っぽになる。……おや、ハーゼムじゃないか。今夜は客連れか
+# speaker: eg_hazem
+……仕事中だよ、アドリー
+# speaker: narrator
+# photo: eg_album_c005 # photo_caption: 露店の主と、そっぽを向く案内人
+ハーゼムは、隣の店のランタンを急に熱心に見はじめた。
+# speaker: narrator
+{heroine_name}は、店先の真ん中で足を止めていた。
+# speaker: narrator
+樹脂のピラミッドの間に、一艘だけ、木の舟が置いてある。手のひらに乗るくらいの大きさで、白い帆を高く上げている。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_arrival_002
+あ……
+# speaker: heroine
+# voice: eg_cairo_arrival_stall_003
+見て。この舟だけ、帆の綱が本物の縄で結んである
+# speaker: narrator
+# photo: eg_album_c007 # photo_caption: 本物の縄と、舳先の目
+言われて見ると、ほかの土産の舟は、綱が帆に描いてあるだけだった。この一艘は、髪の毛ほどの細い縄が、帆柱から舳先へ、きちんと張ってある。結び目まで、小さい。
+# speaker: heroine
+# voice: eg_cairo_arrival_stall_004
+それに、舳先に目が描いてある。……こっちを見てるみたい
+# speaker: eg_adly
+お目が高い。それは、ある工房の手彫りでね。その工房の舟で、いちばんの出来だ。だから、店先に置いてる
+# speaker: eg_adly
+# local_word: eg_cairo_word_kam
+カーム？　いくら、って顔だ。……六百ポンド
+# speaker: narrator
+{heroine_name}が舟を手に取り、それから、こちらに小声で言った。
+# speaker: heroine
+# emotion: worried
+# voice: eg_cairo_arrival_stall_005
+……ねえ。値切るのって、失礼じゃないのかな
+# speaker: eg_hazem
+値切らないほうが失礼。ここじゃ、値段は会話だよ。黙って払う客は、話しかけても返事をしない客と同じ
+# speaker: narrator
+ハーゼムはそれだけ言って、また隣のランタンの方を向いた。舟の方は、見ない。
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_arrival_stall_006
+……やってみたい
+# speaker: heroine
+# voice: eg_cairo_arrival_stall_007
+怖いけど。わたし、値切ったこと、一回もないの。……隣で、アドリーさんの顔、見ててくれる？
+# speaker: narrator
+# minigame: boat_haggle auto rope_deal
+アドリーは腕を組み、目を細めた。視線が、ときどき、舟の帆の結び目へ行く。
+* [値切り：アドリーが結び目を見た時に、彼女が本物の縄の話をした。三百まで下がった # option: rope_deal]
+    # money: -300
+    # item: eg_cairo_up_boat
+    # set: eg_cairo_haggled
+    # speaker: eg_adly
+    縄に気づく客には、負けるしかない。……三百。おれの負けだ
+    -> bought
+* [値切り：何度か空振りしたが、二人で粘って四百まで下げた # option: ground_deal]
+    # money: -400
+    # item: eg_cairo_up_boat
+    # set: eg_cairo_haggled
+    # speaker: eg_adly
+    粘るねえ。……四百。それ以下は、舟が泣く
+    -> bought
+* [値切り：任せると、彼女が一人で、小さな声のまま三百五十まで下げた # option: her_own_deal]
+    # money: -350
+    # item: eg_cairo_up_boat
+    # set: eg_cairo_haggled
+    # speaker: eg_adly
+    ……三百五十。小さい声のほうが、値切りは効くんだ。覚えときな
+    -> bought
+= bought
+# speaker: eg_adly
+# local_word: eg_cairo_word_khalas
+ハラース。決まりだ
+# speaker: narrator
+# item_show: eg_cairo_up_boat
+アドリーが、舟を古い新聞で包もうとした。{heroine_name}は、首を振って、そのまま両手で受け取った。
+# speaker: heroine
+# reaction: heroine,happy,sparkle
+# voice: eg_cairo_arrival_stall_008
+……買えた。わたし、自分で値切って買えた
+# speaker: eg_adly
+その工房の舟は、それが最後の一艘だ。これで、十二艘とも売れた。……うちは、全部売れる店だからな
+# speaker: narrator
+アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、少しだけ動いた。
+# speaker: narrator
+# photo: eg_album_c012 # photo_caption: 初めて値切った舟
+{heroine_name}は、舟をランタンの下にかざして、携帯で一枚撮った。指が、もう何か打っている。
+# speaker: heroine
+# emotion: shy
+# voice: eg_cairo_arrival_stall_009
+載せちゃった。「初めて値切った舟」。……記念だから
+# speaker: narrator
+宿へ戻る道で、ハーゼムは珍しく黙っていた。宿の入口の段で、ようやく振り返る。
+# speaker: eg_hazem
+いい舟を選んだね。……いい目だ。ほんとに
+# speaker: eg_hazem
+明日も来る。案内がいる時は、いつでも。名刺の電話番号は、今日の名刺のが正しい
+# speaker: narrator
+彼が帰った後も、{heroine_name}は部屋の灯りの下で、舟の帆の結び目を、しばらく指でなぞっていた。
+-> END
+
+// ───── 【宿・眠る前】最初の夜。手紙の一度目の読み（設計 5章「手紙の三度の読み」の1、6章「宿の最初の夜」）。
+// 初めて宿で休む夜に一度だけ。先にルクソールへ発ったときは、出発の時点の駅の版（eg_cairo_depart.ink の eg_cairo_depart_first_night）
+// が代わりに流れる（どちらかを一度だけ。同じフラグ eg_letter_read_1 を立てる）。
+// 意図：①ハーゼムの知らせ（祖母ナビーラが先週亡くなり、今日、工房で孫あての手紙が見つかった。お茶で半分読めない）
+//       ②一度目の読み「金は／舟の腹／十二」 ③十二艘は先月ハーゼムがアドリーに売った ④ヒロインの写真を見たラシードの十倍の値と、
+//       彼女の「売りません」 ⑤ロビーの上り4をめぐるラシードと支配人の押し問答 ⑥手紙の最後の行はナビーラのなぞなぞの癖で、
+//       答えを知るのはラシード（「スフィンクスの前でなら」：大スフィンクスの対決の種） ⑦帳面の男（サラーハ）がのぞく。
+// 主人公の3択（ラシードの十倍の値）はどれも正解にしない。「売ってもいいのでは」には、彼女が自分で決めると返す（設計 10章）。
+// 時刻の札は付けない（休めば、その晩の場面として書く）。手紙の品物は、ここでは渡さない（ハーゼムが持っている。南行きの寝台で預かる）。
+=== eg_cairo_hotel_first_night ===
+# scene
+# at: hotel cairo_hotel
+# priority: -1
+# when: not flag eg_letter_read_1
+# on_done: set eg_letter_read_1
+# person: eg_hazem
+# person: eg_rashid
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+宿のロビーは、天井の扇風機がゆっくり回る音しかしなかった。
+# speaker: narrator
+帳場の後ろの棚に、木の舟が一艘飾ってある。白い帆を上げた舟。{heroine_name}が、自分の舟と見比べて、首をかしげた。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_hotel_first_night_019
+……あれ。あの舟も、舳先に目がある
+# speaker: narrator
+そのとき、宿の扉が勢いよく開いた。
+# speaker: eg_hazem
+# se: footsteps_run
+いた！　……よかった、まだ起きてた
+# speaker: narrator
+# photo: eg_album_c015 # photo_caption: しみの広がった封筒
+ハーゼムだった。シャツのアイロンは、朝の名残しかない。手に、茶色いしみの広がった封筒を握っている。
+# speaker: eg_hazem
+ばあちゃんが……ナビーラばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
+# speaker: heroine
+# emotion: worried
+# voice: eg_cairo_hotel_first_night_002
+……お祖母さまが。ごめんなさい、知らなくて
+# speaker: eg_hazem
+いいんだ。いい年だった。九十一。最後まで、口が悪かった
+# speaker: narrator
+ハーゼムは長椅子に座り、封筒から便せんを一枚出した。半分以上が、薄い茶色ににじんでいる。
+# speaker: eg_hazem
+読んでる途中で、お茶をこぼした。……ぼくが
+# speaker: heroine
+# emotion: teasing
+# voice: eg_cairo_hotel_first_night_003
+……読んでる途中で
+# speaker: eg_hazem
+緊張すると、手が動くんだ。ばあちゃんの字は、怒ってる時の字だったから
+# speaker: narrator
+# photo: eg_album_c017 # photo_caption: お茶をこぼした手紙
+便せんの上で、にじまなかった字だけが、ぽつりぽつりと残っていた。
+# speaker: narrator
+# letter: letter
+金は
+# letter: letter
+舟の腹
+# letter: letter
+十二
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_hotel_first_night_004
+金は、舟の腹……十二
+# speaker: eg_hazem
+じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘彫った。上りの舟と下りの舟、二つで一組の、六組
+# speaker: eg_hazem
+昔の墓には、そういう舟を二つ一組で入れたんだって
+# speaker: eg_hazem
+帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
+{ cond("done eg_cairo_date_nile_felucca"):
+    # speaker: heroine
+    # emotion: surprised
+    # voice: eg_cairo_hotel_first_night_005
+    ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
+}
+# speaker: eg_hazem
+ばあちゃんは、その十二艘を工房に飾ってた。四十年。一艘も売らなかった
+# speaker: heroine
+# voice: eg_cairo_hotel_first_night_006
+飾ってた……のに
+# speaker: eg_hazem
+先月、ぼくが売った。十二艘とも。……借金があって
+# speaker: narrator
+{heroine_name}の目が、膝の上の自分の舟へ落ちた。それから、ハーゼムの顔へ戻った。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_hotel_first_night_007
+アドリーさんのお店に……？
+# speaker: eg_hazem
+ばあちゃんは、止めなかった。「舟は運ぶためにある。飾るためじゃない」って。いつもの、口の悪い言い方で
+# speaker: eg_hazem
+金が舟の腹に入ってたなんて、知ってたら……
+# speaker: narrator
+ハーゼムは、彼女の舟を見た。見ないようにしていたものを、とうとう見た、という顔だった。
+# speaker: narrator
+彼女の両手が、舟を少しだけ胸の方へ引き寄せた。
+# speaker: narrator
+宿の扉が、もう一度開いた。今度は、静かに。
+# speaker: narrator
+# photo: eg_album_c019 # photo_caption: 靴だけ埃をかぶった老人
+白い口ひげの老人が入ってきた。仕立てのいい背広。けれど靴だけが、白く埃をかぶっている。
+# speaker: eg_rashid
+# unnamed
+夜分に失礼。この宿に、舟の写真を載せたお嬢さんがいると聞いた。……見つけた
+# speaker: eg_hazem
+# reaction: heroine,surprised,sweat
+ラシードさん……
+# speaker: eg_rashid
+# cutin: name
+ラシードだ。手仕事の模型を集めている。ナビーラの工房の客を、四十年やった
+# speaker: eg_rashid
+その舟の綱を、写真で見た。あの人の亡くなったご主人の結び方だ。間違いない
+# speaker: eg_rashid
+十二艘のうち、わたしはもう四艘、持っている。アドリーの店で買った。……その一艘を、譲っていただきたい。払った値の、十倍で
+# speaker: eg_hazem
+二十倍！　……と言いたいが、いまは持ち合わせがない！
+# speaker: eg_rashid
+君には聞いていない
+# speaker: narrator
+ラシードは、{heroine_name}だけを見ていた。答えを急かす顔ではない。値段を言い終えた人の顔だった。
+# speaker: narrator
+彼女が、こちらを見た。
+* [「売ってもいいんじゃない？」 # option: suggest_sale]
+    # set: eg_cairo_suggested_sale
+    # speaker: heroine
+    # emotion: serious
+    # voice: eg_cairo_hotel_first_night_008
+    ……わたしの舟だよ
+    # speaker: heroine
+    # voice: eg_cairo_hotel_first_night_009
+    一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて
+    -> refuse
+* [「君の舟だよ」 # option: her_boat]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_hotel_first_night_010
+    うん。……ありがとう。言ってもらえると、言いやすい
+    -> refuse
+* [黙って、彼女の手の中の舟を見る # option: look_at_boat]
+    # speaker: heroine
+    # emotion: shy
+    # voice: eg_cairo_hotel_first_night_011
+    ……見ないで。手が、ちょっと震えてるの
+    -> refuse
+= refuse
+# speaker: heroine
+# emotion: serious
+# photo: eg_album_c022 # photo_caption: 「売りません」
+# voice: eg_cairo_hotel_first_night_012
+売りません
+# speaker: heroine
+# voice: eg_cairo_hotel_first_night_013
+初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても
+# speaker: narrator
+ラシードは、怒らなかった。むしろ、少し満足そうにうなずいた。
+# speaker: eg_rashid
+値段とは、約束だ。約束より一ポンドでも高いなら、わたしは歩く。……今夜は、売り手がいない。それだけのことだ
+# speaker: narrator
+そう言うと、彼は帳場の後ろの棚へ向き直った。白い帆の舟へ。
+# speaker: eg_rashid
+支配人。あの舟は、いくらかね
+# speaker: eg_cairo_hotel_manager
+あれは、当館の飾りでございます。売り物では
+# speaker: eg_rashid
+先月、アドリーの店で、きみが買った舟だ。わたしは、きみが払った値に二割を足そう。それが、正しい値段だ
+# speaker: eg_cairo_hotel_manager
+ですから、売り物では……
+# speaker: eg_rashid
+では、三割
+# speaker: eg_hazem
+四割で、ぼくが仲介を
+# speaker: eg_cairo_hotel_manager
+# reaction: heroine,exasperated,sweat
+お客さま。当館のロビーは、競りの会場ではございません
+# speaker: narrator
+支配人の声は、ほとんど泣きそうだった。ラシードは、それ以上は言わなかった。棚の舟を、長いこと見ているだけだった。
+# speaker: narrator
+ハーゼムが、便せんのいちばん下を指さした。にじんだ茶色の中に、短い行が一つ。字の形だけが、うっすら残っている。
+# speaker: eg_hazem
+最後の行が、どうしても読めない
+# speaker: eg_rashid
+……見せなさい
+# speaker: narrator
+# photo: eg_album_c024 # photo_caption: 灯りにかざした最後の行
+ラシードは便せんを灯りにかざし、すぐに下ろした。口ひげの下で、何かが笑った。
+# speaker: eg_rashid
+読めなくていい。これは、あの人のなぞなぞの書き方だ。四十年前、わたしに出して、わたしが、とうとう解けなかったなぞだ
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_hotel_first_night_014
+なぞなぞ……？　答え、知ってるんですか
+# speaker: eg_rashid
+問いは覚えている。答えは、あの人が教えずに逝った
+# speaker: eg_rashid
+知りたければ、ギザへ来なさい。スフィンクスの前でなら、問うてもいい。……あそこでは、なぞで決めるのが筋だ
+# speaker: narrator
+ラシードは軽く帽子に手をやり、扉へ向かった。タクシーを呼びましょうか、と支配人が言うと、「歩く」とだけ答えた。
+# speaker: narrator
+扉が閉まる前に、入れ替わりに、誰かが外からのぞきこんだ。
+# speaker: narrator
+きちんと分けた髪。わきに、分厚い帳面を抱えた男。
+# speaker: eg_salah
+# unnamed
+夜分に、どうも。……こちらに、ハーゼムさんは、お見えではありませんか
+# speaker: narrator
+# photo: eg_album_c025 # photo_caption: 柱の陰のハーゼム
+ハーゼムは、いつの間にか柱の陰にいた。支配人が、ほんの一瞬だけ柱の方を見て、それから首を振った。
+# speaker: eg_cairo_hotel_manager
+さあ。存じません
+# speaker: eg_salah
+# unnamed
+そうですか。……また、参ります
+# speaker: narrator
+帳面の男は、丁寧に頭を下げて出ていった。足音が遠くなるまで、ハーゼムは柱の陰から出てこなかった。
+# speaker: heroine
+# emotion: worried
+# voice: eg_cairo_hotel_first_night_015
+……今の人は？
+# speaker: eg_hazem
+友だち。……たぶん、カイロでいちばん熱心な
+# speaker: eg_hazem
+……それより。十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
+# speaker: narrator
+ハーゼムが帰った後、ロビーには扇風機の音だけが戻った。
+# speaker: narrator
+# photo: eg_album_c026 # photo_caption: 耳の横で振る舟
+{heroine_name}は長椅子で、膝の上の舟を、そっと耳の横で振った。
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_hotel_first_night_016
+……音、しないね
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_hotel_first_night_020
+十二艘のうちの、一艘。……ほかの舟たちは、今どこにいるんだろう
+# speaker: heroine
+# voice: eg_cairo_hotel_first_night_021
+わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
+# speaker: heroine
+# voice: eg_cairo_hotel_first_night_018
+どっちでもいいや。きれいなのは、ほんとだから
+-> END
+
+// ───── 【宿・起きた後】サイードのパン（毎朝ひとつずつ、5回）。
+// 設計 6章「宿の朝」。どれも短い。毎朝、ギザのふもとから自転車でダウンタウンの宿々へパンを届ける。
+// 種明かしの手がかりを一つずつ積む（どれも、言い切らない）：パンの印（舳先の目）・ギザのふもと・手の傷・印は昔の仕事場の印・結び目。
+// サイードはナビーラとの約束（孫が自分で働き出すまで黙っている）を守るので、自分からは何も話さない。ヒロインが話しかけ続ける。
+// パン1・3は、会話の手がかり（推理クイズCの資料 eg_clue_cairo_bread_mark・eg_clue_cairo_said_scar。Cの場所の記録 cairo_nazlet_el_samman の資料）を
+// # on_done: clue で渡す。パン5の「ほどくのは、自分で決めてから」は、ギザで彼女が舟を開ける時の言葉の種。
+// 並びは小さい優先度から調べるので、+2（パン5）から+6（パン1）の順に「前の一つを見たか」を見て、一朝に一つだけ流れる。
+// 告白の返事を待つ朝（+1 の書き置き。サイードが届ける）から、屋上の返事のデートまでは、パンを出さない（名前付きの条件 eg_cairo_answer_waiting。
+// 彼女は屋上で待っていて、食堂にいないため。2026-12-07）。
+// フィナーレの後（エピローグの前の街歩き）も、パンを出さない（# until: done eg_cairo_finale_battle。サイードはフィナーレで名乗り、
+// 師匠の口ぐせで弟子と分かり、彼女は舟の結び目をほどくので、名乗り直し・「木を削っていた」・「ほどくな」が食い違う。2026-12-07 の点検 G1-04）。
+// 名乗りはパン2（# cutin: name）。それまでのサイードの行は、どれも # unnamed（呼び名「パン売りの男」）。
+=== eg_cairo_bread_1 ===
+# scene
+# at: hotel cairo_hotel
+# priority: +6
+# when: not condition eg_cairo_answer_waiting
+# until: done eg_cairo_finale_battle
+# on_done: clue eg_clue_cairo_bread_mark
+# person: eg_said_baker
+# background: eg_bg_cairo_hotel
+# ambience: eg_amb_tahrir_traffic
+# speaker: narrator
+朝の食堂に、焼きたての匂いが入ってきた。
+# speaker: narrator
+# photo: eg_album_c027 # photo_caption: 自転車の荷台のパンの山
+戸口で、日焼けした男が、自転車の荷台から大きな籠を下ろしている。籠の中は、平たく丸いパンの山だった。
+# speaker: eg_said_baker
+# unnamed
+# local_word: eg_cairo_word_sabah_el_kheir
+サバーフ・イル＝ヘール
+# speaker: heroine
+# local_word: eg_cairo_word_sabah_el_nour
+# emotion: smile
+# voice: eg_cairo_bread_1_001
+え、えっと……サバーフ・インヌール？
+# speaker: narrator
+男は、返事が返ってきたことに少し驚いた顔をして、それから、籠のいちばん上の一枚を彼女の皿に置いた。
+# speaker: eg_said_baker
+# unnamed
+焼きたては、熱いうちに。冷めたら、それはもう昨日のパンだ
+# speaker: narrator
+パンは、指で押すと、ふくらんだ中の空気が抜けた。表に、小さな焼き印が押してある。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_bread_1_002
+……あ。この印
+# speaker: narrator
+# photo: eg_album_c028 # photo_caption: 朝のパンに、舟の目
+細い線で描いた、舟の舳先。その先に、目が一つ。
+# speaker: heroine
+# voice: eg_cairo_bread_1_003
+目がある。……わたしの舟にも、舳先に目が描いてあるよね
+# speaker: narrator
+振り返ると、男はもう自転車にまたがっていた。籠はまだ、半分以上残っている。次の宿へ行くのだろう。
+# speaker: heroine
+# emotion: happy
+# voice: eg_cairo_bread_1_004
+……おいしい。外がぱりっとして、中が、空っぽで
+# speaker: heroine
+# emotion: teasing
+# voice: eg_cairo_bread_1_005
+空っぽなのが、おいしいって、変かな
+-> END
+
+=== eg_cairo_bread_2 ===
+# scene
+# sources: none
+# at: hotel cairo_hotel
+# priority: +5
+# when: not condition eg_cairo_answer_waiting
+# when: seen eg_cairo_bread_1
+# until: done eg_cairo_finale_battle
+# person: eg_said_baker
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+今朝も、同じ時間に、同じ自転車のベルが鳴った。
+# speaker: narrator
+{heroine_name}は、今日は戸口で待っていた。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_bread_2_001
+おはようございます。……あの、このパン、どこのパンですか
+# speaker: eg_said_baker
+# unnamed
+ギザだ
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_bread_2_002
+ギザ……ピラミッドの？
+# speaker: eg_said_baker
+# unnamed
+ふもとの町だ。毎朝、焼いて、積んで、来る
+# speaker: heroine
+# voice: eg_cairo_bread_2_003
+自転車で？　……遠くないですか
+# speaker: eg_said_baker
+# unnamed
+遠い。だから、早く起きる
+# speaker: heroine
+# voice: eg_cairo_bread_2_004
+このパン、なんていう名前ですか
+# speaker: eg_said_baker
+# unnamed
+# local_word: eg_cairo_word_aish
+アエーシ
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_bread_2_005
+アエーシ。……覚えた
+# speaker: narrator
+それで話は終わりだ、という顔で、男は籠を下ろした。けれど、立ち去る前に、彼女の方へ振り返った。
+# speaker: eg_said_baker
+# cutin: name
+サイードだ
+# speaker: heroine
+# emotion: happy
+# voice: eg_cairo_bread_2_006
+サイードさん
+# speaker: narrator
+{heroine_name}も、名乗った。サイードはうなずいただけだった。それでも、この前より一枚多く、彼女の皿にパンを置いていった。
+-> END
+
+=== eg_cairo_bread_3 ===
+# scene
+# sources: none
+# at: hotel cairo_hotel
+# priority: +4
+# when: not condition eg_cairo_answer_waiting
+# when: seen eg_cairo_bread_2
+# until: done eg_cairo_finale_battle
+# on_done: clue eg_clue_cairo_said_scar
+# person: eg_said_baker
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+サイードが、宿の分のパンを紙に包んでいる。指の動きが速い。
+# speaker: narrator
+# photo: eg_album_c032 # photo_caption: 親指から手首への白い線
+{heroine_name}が、その手を見ていた。親指の付け根から手首へ、白い古い線が一本走っている。
+# speaker: heroine
+# emotion: worried
+# voice: eg_cairo_bread_3_001
+その傷……痛くないですか
+# speaker: eg_said_baker
+昔のだ
+# speaker: heroine
+# voice: eg_cairo_bread_3_002
+パンを焼いてて？
+# speaker: eg_said_baker
+いや。……木を削っていた
+# speaker: narrator
+サイードはそれ以上言わずに、紙の端を折りこんだ。折り目が、定規を当てたようにまっすぐだった。
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_bread_3_003
+……木を
+# speaker: narrator
+自転車が角を曲がって見えなくなってから、{heroine_name}は、自分の舟の舳先を、指でそっとなでた。
+-> END
+
+=== eg_cairo_bread_4 ===
+# scene
+# sources: none
+# at: hotel cairo_hotel
+# priority: +3
+# when: not condition eg_cairo_answer_waiting
+# when: seen eg_cairo_bread_3
+# until: done eg_cairo_finale_battle
+# person: eg_said_baker
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+今朝のパンにも、舳先の目の印があった。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_bread_4_001
+サイードさん。この印、目ですよね。なんの印ですか
+# speaker: eg_said_baker
+昔の仕事場の印だ
+# speaker: heroine
+# voice: eg_cairo_bread_4_002
+パン屋さんの前の？
+# speaker: eg_said_baker
+……もう、ない仕事場の
+# speaker: narrator
+サイードは、少しだけ黙った。それから、籠のパンを一枚取って、印を指さした。
+# speaker: eg_said_baker
+舟の目だ。舟が、道を間違えないように
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_bread_4_003
+パンにも、道があるんですか
+# speaker: eg_said_baker
+ある。窯から、口まで
+# speaker: narrator
+それが冗談だったのかどうか、{heroine_name}には分からなかった。サイードは、もう自転車のベルを鳴らしていた。
+-> END
+
+=== eg_cairo_bread_5 ===
+# scene
+# sources: none
+# at: hotel cairo_hotel
+# priority: +2
+# when: not condition eg_cairo_answer_waiting
+# when: seen eg_cairo_bread_4
+# until: done eg_cairo_finale_battle
+# person: eg_said_baker
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+{heroine_name}は、今朝は舟を持って食堂に下りてきた。置いていくと、誰かが来そうな気がする、と言って。
+# speaker: narrator
+籠を下ろしたサイードの手が、途中で止まった。
+# speaker: narrator
+彼は、舟を見ていた。長いこと。帆の綱の、小さな結び目を。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_bread_5_001
+……サイードさん？
+# speaker: eg_said_baker
+いい結び目だ
+# speaker: narrator
+# photo: eg_album_c035 # photo_caption: 触れそうになった指
+サイードは、舟には触れなかった。触れそうになった指を、パンの籠の縁へ戻した。
+# speaker: eg_said_baker
+この結び目は、ほどくな
+# speaker: eg_said_baker
+ほどくときは、自分で決めてからにしろ。誰かに言われてじゃなく
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_bread_5_002
+……はい
+# speaker: narrator
+返事をしてから、{heroine_name}は、自分がなぜ「はい」と言ったのか、考えているようだった。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_bread_5_003
+変なの。パン屋さんに、舟のことで、まじめな返事しちゃった
+-> END
+
+// ───── 【宿・眠る前】ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていない夜（一度だけ。SCENE_PLAN 2章）。
+// 三度目の読みには、竜骨の写しの「フルン（窯）」と、なぞなぞの答えの両方が要る。彼女が最後の一行の話をして、スフィンクスの前のラシードを思い出させる。
+=== eg_cairo_hotel_riddle_hint ===
+# scene
+# at: hotel cairo_hotel
+# priority: -2
+# when: city luxor
+# when: not clue eg_clue_cairo_aish
+# sources: none
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+ロビーの長椅子で、{heroine_name}は手紙を灯りの下に広げていた。横に、手帳にはさんだ竜骨の写し。
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_hotel_riddle_hint_005
+まだ読めない、真ん中あたりの行。……にじんだ字の形が、竜骨の彫りに似てる気がするの。フルン。窯
+# speaker: heroine
+# voice: eg_cairo_hotel_riddle_hint_002
+でも、その前の言葉が読めない。いちばん下の、なぞなぞの行と同じ字に見えるんだけど
+# speaker: narrator
+便せんのいちばん下。ナビーラのなぞなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_hotel_riddle_hint_006
+なぞを覚えてるのは、ラシードさんだけ。……スフィンクスの前でなら問うてもいい、って言ってたよね
+# speaker: heroine
+# voice: eg_cairo_hotel_riddle_hint_004
+行ってみよう、ギザへ。なぞなぞが解けたら、この行も、きっと読める
+-> END
+
+// ───── 【宿・眠る前】手紙の三度目の読み（DESIGN 5章「手紙の三度の読み」の3、6章「宿の夜」）。
+// ルクソールのクリア（竜骨の写し）と、スフィンクスのなぞなぞ（答えの手がかり eg_clue_cairo_aish）の両方の後に、一度だけ。
+// 読み方：竜骨の写しの彫りを、にじんだ字の横に並べると「フルン（窯）」と重なる。その前の字は、なぞなぞの行の最初の言葉「毎朝」と同じ書き方。
+// 一度つながると、残りが読める：「舟の腹から出た金は／毎朝／窯の腹から」。「入っている」ではなく「出た」。
+// ハーゼムは窯の種類を数え、三つ目に「パン」を言っても気づかない。彼女は灯りの消えた食堂を見る（推理クイズCの前に答えを言わない）。
+// ハーゼムの目が上り1へ行く（次の朝のすり替えの前触れ）。主人公の3択は、どれも彼女の判断を代わりに決めない。
+=== eg_cairo_third_reading ===
+# scene
+# at: hotel cairo_hotel
+# priority: -1
+# when: city luxor
+# when: clue eg_clue_cairo_aish
+# when: not flag eg_letter_read_3
+# on_done: set eg_letter_read_3
+# on_done: clue eg_clue_cairo_third_reading
+# person: eg_hazem
+# sources: none
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+ロビーの扇風機の下で、{heroine_name}は手紙を広げていた。左に、竜骨の写し。右に、手帳に書き写したなぞなぞ。
+# speaker: narrator
+裏口の戸が、細く開いた。
+# speaker: eg_hazem
+……サラーハは？　いない？　よし
+# speaker: eg_hazem
+読めた？　ねえ、読めた？　ぼくの手紙
+# speaker: heroine
+# emotion: teasing
+# voice: eg_cairo_third_reading_001
+預けたの、ハーゼムさんだよ。なくしそうだからって
+# speaker: eg_hazem
+なくしそうだった。現に、二回なくしかけた
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_third_reading_002
+見てて
+# speaker: narrator
+# photo: eg_album_c529 # photo_caption: 写しと、にじんだ字
+彼女は竜骨の写しを、便せんの真ん中の行の横に並べた。茶色いにじみの中に、字の形だけが残っている所。
+# speaker: narrator
+写しの彫りと、にじんだ字。線の曲がり方が、ぴたりと重なった。
+# speaker: heroine
+# voice: eg_cairo_third_reading_003
+フルン。……窯
+# speaker: eg_hazem
+また窯だ
+# speaker: heroine
+# voice: eg_cairo_third_reading_004
+それから、その前の字。いちばん下の、なぞなぞの行と同じ書き方なの
+# speaker: narrator
+毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。スフィンクスの前でラシードが唱えた、なぞの最初の言葉。
+# speaker: narrator
+ナビーラの字の「毎朝」は、なぞの行と、真ん中の行と、二か所にあった。
+# speaker: heroine
+# voice: eg_cairo_third_reading_005
+……毎朝
+# speaker: narrator
+一度つながると、残りの字は、もう読めた。
+# speaker: narrator
+# letter: letter
+舟の腹から出た金は
+# letter: letter
+毎朝
+# letter: letter
+窯の腹から
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_third_reading_006
+舟の腹から、出た金は。毎朝、窯の腹から
+# speaker: eg_hazem
+出た？
+# speaker: narrator
+# photo: eg_album_c530 # photo_caption: 「出た？」便せんをつかむ両手
+ハーゼムが、便せんを両手でつかんだ。
+# speaker: eg_hazem
+「出た」って書いてある？　入ってる、じゃなくて？　……誰かが、もう出したってことか
+# speaker: eg_hazem
+それに、窯ってなんだよ。焼き物の窯？　ガラスの窯？　パンの窯？　カイロに窯がいくつあると思ってるんだ、ばあちゃん
+# speaker: narrator
+彼は指を折って窯の種類を数えた。三本目で、何も気づかずに、次の指へ行った。
+# speaker: narrator
+# photo: eg_album_c532 # photo_caption: 灯りの消えた食堂の、パンの台
+{heroine_name}は、黙って食堂のほうを見ていた。灯りの消えた食堂の、朝にパンの籠が置かれる台を。
+# speaker: heroine
+# voice: eg_cairo_third_reading_007
+……毎朝、窯の腹から
+# speaker: eg_hazem
+待てよ。上り1は、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
+# speaker: narrator
+ハーゼムの目が、彼女の膝の上の舟へ行った。それから、すぐにそれた。
+# speaker: eg_hazem
+……なんでもない。今のは、なんでもない
+* [「開けるかどうかは、彼女が決める」と言う # option: her_decision]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_third_reading_008
+    うん。……ありがとう。今日は、まだ決めない
+* [「本当は、何を探してるんだ」とハーゼムに聞く # option: ask_hazem]
+    # speaker: eg_hazem
+    金だよ。……金に決まってる。今月の末までに
+    # speaker: narrator
+    言い切った声が、少しだけ細かった。
+* [彼女が手紙をたたむのを、手伝う # option: fold_letter]
+    # rel: affection +1
+    # speaker: heroine
+    # voice: eg_cairo_third_reading_009
+    ありがと。……ハーゼムさん、これ、もう少し、わたしが預かってていい？
+    # speaker: eg_hazem
+    いいよ。ぼくが持つと、また、お茶をこぼす
+-
+# speaker: narrator
+# photo: eg_album_c535 # photo_caption: 裏口で、一度だけ振り返る
+ハーゼムは、来たときと同じ裏口から帰っていった。戸が閉まる前に、一度だけ振り返った。舟のほうを。
+# speaker: heroine
+# emotion: worried
+# voice: eg_cairo_third_reading_010
+今の顔。……ちょっと、いやな感じがした
+# speaker: heroine
+# voice: eg_cairo_third_reading_012
+ううん。疲れてるだけだよね。サラーハさんに返す約束、今月の末だもん
+-> END
+
+// ───── 【宿・起きた後】ハーゼムのすり替え（DESIGN 6章、SCENE_PLAN 2章・7章）。三度目の読みの次の朝（+7。パンの朝の後）。
+// 借金に追われたハーゼムが、茶をこぼした騒ぎの間に、上り1を偽の舟とすり替える。彼女は帆の綱の結び目で見抜く（偽の舟は固結び。
+// 舳先の目は、ゆうべハーゼムが描いたばかりで、絵の具が指に移る）。「今の、少し悲しかった」（バイブル「傷ついたとき」）。
+// それでも、謝る機会を彼に自分から渡す。主人公の受け方（彼女に任せる／一緒に待つ／ハーゼムに怒る）は、どれでも話が進み、
+// フラグ（eg_cairo_swap_her_call・_together・_angry）をエピローグのハーゼムの一言が読む。
+// 終わりに、支配人がラシードの伝言を渡す（ギザのフィナーレの入口。フィナーレの地図の条件はこの場面を見たこと）。
+=== eg_cairo_hazem_swap ===
+# scene
+# at: hotel cairo_hotel
+# priority: +7
+# when: flag eg_letter_read_3
+# person: eg_hazem
+# person: eg_cairo_hotel_manager
+# sources: none
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+朝の食堂の、窓際の席。{heroine_name}は、パンの皿の横に、白い帆の舟を置いていた。
+# speaker: narrator
+そこへ、ハーゼムが来た。シャツに、アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた。
+# speaker: eg_hazem
+おはよう！　朝ごはん、おごらせて。……宿代に入ってるのは知ってる。気持ちの上で
+# speaker: heroine
+# emotion: teasing
+# voice: eg_cairo_hazem_swap_001
+気持ちの上で、ごちそうさま
+# speaker: narrator
+ハーゼムは向かいに座ってシャイを頼み、届いたグラスを、すぐに倒した。
+# speaker: eg_hazem
+わっ……ごめん！　手が……
+# speaker: narrator
+# photo: eg_album_c537 # photo_caption: 「拭く、拭く」
+熱い茶が、卓の上に広がった。{heroine_name}が布巾を取りに立ち、ハーゼムが「拭く、拭く」と卓に覆いかぶさる。
+# speaker: narrator
+騒ぎは、一分もかからずに片づいた。
+# speaker: eg_hazem
+じゃ、ぼく、今日は急ぐから！　ほんとに、ごめん
+# speaker: narrator
+ハーゼムは、来たときより早く、戸口へ向かった。
+# speaker: narrator
+{heroine_name}が席に戻って、舟を手に取った。帆の綱を、いつものように指でなぞる。
+# speaker: narrator
+指が、止まった。
+# speaker: heroine
+# emotion: surprised
+# voice: eg_cairo_hazem_swap_002
+……結び目が、違う
+# speaker: narrator
+帆の綱の端が、ただの固結びだった。舳先の目をなでた指先に、乾ききっていない黒い絵の具が、うっすら移っている。
+# speaker: narrator
+戸口で、ハーゼムの足が止まっていた。振り返らない背中。
+# speaker: heroine
+# emotion: serious
+# quiet: line
+# voice: eg_cairo_hazem_swap_003
+……今の、少し悲しかった
+# speaker: narrator
+彼女は、こちらを見た。それから、戸口の背中を見た。
+* [「どうするかは、君が決めて」 # option: her_call]
+    # set: eg_cairo_swap_her_call
+    # rel: trust +1
+    # speaker: heroine
+    # voice: eg_cairo_hazem_swap_004
+    うん。……ありがとう
+    # speaker: heroine
+    # voice: eg_cairo_hazem_swap_005
+    ハーゼムさん。返して、って言う前に。……ハーゼムさんから、言うことない？
+* [彼女の隣に立って、一緒に戸口を見る # option: together]
+    # set: eg_cairo_swap_together
+    # rel: affection +1
+    # speaker: narrator
+    並んで立つと、彼女の肩から、少しだけ力が抜けた。
+    # speaker: heroine
+    # voice: eg_cairo_hazem_swap_006
+    ハーゼムさん。……わたしたち、待ってるから。ハーゼムさんの口から、聞きたい
+* [「ハーゼム、返せ」と声を上げる # option: angry]
+    # set: eg_cairo_swap_angry
+    # speaker: narrator
+    思ったより大きな声が出た。食堂の客が、何人かこちらを見た。
+    # speaker: heroine
+    # emotion: serious
+    # voice: eg_cairo_hazem_swap_007
+    待って。……怒ってくれて、ありがとう。でも、先に、ハーゼムさんの口から聞きたいの
+    # speaker: heroine
+    # voice: eg_cairo_hazem_swap_008
+    ハーゼムさん。返して、って言う前に。……言うこと、ない？
+-
+# speaker: narrator
+ハーゼムが、ゆっくり振り返った。上着の内側から、白い帆の舟を出す。結び目の正しい、本物の舟。
+# speaker: eg_hazem
+……ごめん
+# speaker: eg_hazem
+ハーン・ハリーリの土産物屋で、似たのを買った。目は、ゆうべ、ぼくが描いた。……絵の具、まだ乾いてなかったんだ
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_hazem_swap_009
+どうして
+# speaker: eg_hazem
+今月の末なんだ。サラーハとの約束の日。……上り1の腹だけ、ぼくには、ほどけなかった
+# speaker: eg_hazem
+開けて、金があれば助かる。なかったら、それでおしまいにできる
+# speaker: eg_hazem
+きみに頼めばよかった。頼んで、断られるのが、こわかった
+# speaker: narrator
+# photo: eg_album_c542 # photo_caption: 卓に戻った本物
+ハーゼムは、本物の舟を卓の上に置いた。彼女の手の届く所に、そっと。
+# speaker: eg_hazem
+ばあちゃんが、なんでこの一艘だけ縫いつけたのか、知りたかったんだ。……金のためだけじゃなくて、たぶん
+# speaker: narrator
+{heroine_name}は舟を取って、結び目を確かめた。それから、偽の舟を、ハーゼムの手に返した。
+# speaker: heroine
+# voice: eg_cairo_hazem_swap_010
+これは、ハーゼムさんの。目、上手に描けてるよ。……乾くまで、触らないほうがいいけど
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_hazem_swap_011
+開けるかどうかは、わたしが決める。……でも、開けるときは、ハーゼムさんにも、そばにいてほしい
+# speaker: eg_hazem
+……うん
+# speaker: narrator
+支配人が、たたんだ紙を一枚持って、食堂の戸口に立っていた。騒ぎが終わるのを、待っていたらしい。
+# speaker: eg_cairo_hotel_manager
+ラシード様から、ご伝言でございます。今朝、歩いてお見えになりまして
+# speaker: narrator
+# letter: note
+ギザの台地の端で、集めた舟をすべて並べる。
+# letter: note
+開けるなら、全部の前で。
+# letter: note
+ラシード
+# speaker: eg_cairo_hotel_manager
+それから……当館の舟を、一晩、お貸しすることになりました。……一晩だけで、ございます
+# speaker: narrator
+# photo: eg_album_c544 # photo_caption: 「一晩だけで、ございます」
+支配人の声は、やはり、少し泣きそうだった。
+-> END
+
+// ───── 【宿・起きた後】告白のデート（ナイルのファルーカ）で「少しだけ、待ってて」と言われた後、宿で一度眠った朝。
+// 彼女の返事のデート（このファイルの最後）を開けるフラグ eg_cairo_answer_ready を立てる。
+// 保留は、告白のデートを終えたのに、交際も断りもない状態として読む（返事の後は、交際か断りのどちらかになる）。
+// 彼女の三行の書き置きを、パンを届けるサイードが皿にのせていく（「預かった。……渡した」）。
+// パン2の前（名を聞く前）なら、サイードは呼び名で話す（# unnamed）。
+=== eg_cairo_hotel_morning_after_deferral ===
+# scene
+# at: hotel cairo_hotel
+# priority: +1
+# when: done eg_cairo_date_confession
+# when: not couple
+# when: not rejected
+# on_done: set eg_cairo_answer_ready
+# person: eg_said_baker
+# sources: none
+# background: eg_bg_cairo_hotel
+# bgm: morning
+# speaker: narrator
+朝の食堂に降りると、皿の上に、焼きたてのパンが一枚と、たたんだ紙が一枚のっていた。
+# speaker: narrator
+戸口で、自転車の荷台に籠を戻す背中が見えた。
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: eg_said_baker
+    お連れさんから、預かった。……渡した
+- else:
+    # speaker: eg_said_baker
+    # unnamed
+    お連れさんから、預かった。……渡した
+}
+# speaker: narrator
+紙には、彼女の字が三行。
+# speaker: narrator
+# letter: note
+話したいことがある。
+# letter: note
+屋上で。
+# letter: note
+わたしから言う。
+# speaker: narrator
+川の上で、彼女は「少しだけ、待ってて」と言っていた。
+-> END
+
+// エピローグ。progression/journey.json のカイロのフィナーレの epilogueStoryId がこの knot を指す。読むと旅が終わる（宿の場所のファイルに置く決まり）。
+// 推理クイズC（ナズレット・エル＝サンマンのファイル、epilogue の -1）の後の、同じ夜明け。場所は、ふもとの町のパン屋の前（DESIGN 6章「エピローグ」）。
+// ハーゼムの泣き笑い（「ばあちゃん、全部わかってて売らせたんだ」）、サイードの「明日の朝四時に来い」、ラシードが言い値どおりにパンを買う、
+// サラーハの「返済の予定：毎朝のパンの売り上げから」と最初の一枚。すり替えの朝の主人公の受け方（フラグ3つ）で、ハーゼムの一言が変わる。
+// 終わりは、彼女が空の舟を縫い直し、サイードが最後の結び目を直す。ハーゼムは、カイロ一の道の知識で、パンを届けに行く。
+// 関係の状態で、二人の最後の言葉を分ける：交際・断られた・返事を待っている（告白のデートの後）・告白していない。
+// 交際の道で下り舟を持っていれば、二艘を並べる。お金の支払いは書かない。
+// 背景はピラミッドの写真を借りる（パン屋の前の背景は、段4の依頼書で頼む）。
+=== eg_cairo_epilogue ===
+# scene
+# on_done: clear
+# person: eg_said_baker
+# person: eg_hazem
+# person: eg_rashid
+# person: eg_salah
+# background: eg_bg_cairo_giza_pyramids
+# bgm: inner_light
+# tint: off
+# speaker: narrator
+東の空が、白くなりはじめた。ピラミッドの肌に、最初の光が当たる。
+# speaker: narrator
+パン屋の台に、焼きたてのパンが積まれていく。一枚ずつ、舳先の目。
+# speaker: narrator
+ハーゼムは、窯の前に立ったまま、まだ動けずにいた。
+# speaker: eg_hazem
+……ばあちゃん、全部わかってて売らせたんだ
+# speaker: eg_hazem
+金がもう舟にないって、知ってた。手紙を読めば、ぼくがカイロじゅうを、ルクソールまで走り回るって
+# speaker: eg_hazem
+走り回って、最後に、ここへ来るって
+# speaker: eg_hazem
+売るなら、腹を見てからにしなさい。舟大工の孫でしょう。……いつもの小言だと思ってた
+# speaker: eg_hazem
+開けたんだよ、ちゃんと。十艘も。……答えの入ってた一艘だけ、ほどけなかった
+# speaker: narrator
+# photo: eg_album_c584 # photo_caption: 窯の前の泣き笑い
+笑っているのか、泣いているのか、分からない声だった。たぶん、両方だった。
+# speaker: eg_hazem
+口が悪いんだよ。最後まで。……働きなさいって、ふつうに書けばいいのに
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_epilogue_024
+ふつうに書いてあったら、ハーゼムさん、読んだ？
+# speaker: eg_hazem
+……お茶、こぼしてた。たぶん、最初の行で
+{
+- cond("flag eg_cairo_swap_angry"):
+    # speaker: eg_hazem
+    あの朝、怒鳴ってもらって、よかった。……怒鳴られなかったら、ここに来る前に、もう一回、何かやってた
+- cond("flag eg_cairo_swap_together"):
+    # speaker: eg_hazem
+    あの朝、二人そろって待っててくれたろ。……謝るのを待ってもらったの、生まれて初めてだった
+- else:
+    # speaker: eg_hazem
+    あの朝、先に言わせてくれたろ。……返してって言われる前に。あれがなかったら、今日、ここで顔を上げてない
+}
+# speaker: narrator
+サイードが、へらの先で、窯の横の粉の袋を指した。
+# speaker: eg_said_baker
+明日の朝、四時に来い
+# speaker: eg_hazem
+……え
+# speaker: eg_said_baker
+粉をふるうところからだ。遅れたら、昨日のパンだ
+# speaker: eg_hazem
+四時……。ぼく、四時って、寝る時間だと思ってた
+# speaker: narrator
+ラシードが、杖をついたまま、台の前に出た。
+# speaker: eg_rashid
+一枚、いくらだ
+# speaker: narrator
+# photo: eg_album_c587 # photo_caption: 言い値どおりの一枚
+サイードが値を言った。ラシードは、言われた値を、そのまま台に置いた。一ポンドも引かず、一ポンドも足さずに。
+# speaker: eg_rashid
+値段とは、約束だ。……この店の値段は、正しい
+# speaker: eg_rashid
+ナビーラ。きみのなぞなぞは、四十年かかった。……答えは、毎朝ここで焼けていたのか
+# speaker: narrator
+サラーハが、帳面を開いた。ハーゼムの頁。几帳面な字の、いちばん下の空いた行に、ペンを当てる。
+# speaker: eg_salah
+返済の予定を、書き直します
+# speaker: narrator
+# letter: note
+返済の予定：毎朝のパンの売り上げから。
+# speaker: eg_salah
+わたしの帳面に載るのは、借りた物だけです。働いて返すと決めた方の名前は、消しません
+# speaker: narrator
+# photo: eg_album_c589 # photo_caption: 最初の売り上げ
+サラーハは財布を出し、台の上の、今朝の最初の一枚を買った。
+# speaker: eg_salah
+最初の売り上げです。……帳面に、書いておきます
+# speaker: narrator
+{heroine_name}は、パン屋の戸口の段に座って、空になった舟の腹を縫い直していた。ほどいた縄を、もとの穴に、一目ずつ。
+# speaker: narrator
+# photo: eg_album_c591 # photo_caption: 粉のついた手が直す、最後の結び目
+最後の結び目で、指が迷った。サイードが、粉のついた手で、その結び目を一つだけ直した。帆の綱と、同じ結び方に。
+# speaker: eg_said_baker
+舟は、運ぶためにある。……おかみさんの口ぐせだ
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_epilogue_025
+はい。だから、運びます。空っぽでも。……ここまでのことが、全部入ってるから
+# speaker: eg_said_baker
+届けに行く。……道を知ってる者がいると、助かる
+# speaker: eg_hazem
+道？　道なら、カイロ一だ
+# speaker: narrator
+# photo: eg_album_c592 # photo_caption: 名刺を持たずに、自転車で
+ハーゼムは籠を一つ抱えて、店の脇の古い自転車にまたがり、サイードの後を追っていった。名刺は、持っていなかった。
+# speaker: narrator
+ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。
+# speaker: narrator
+戸口の段に、二人が残った。焼きたての一枚が、{heroine_name}の膝の上で湯気を立てている。
+{
+- ending_reached:
+    { cond("item eg_luxor_down_boat held"):
+        # speaker: heroine
+        # emotion: shy
+        # voice: eg_cairo_epilogue_026
+        ねえ。あなたの舟も、出して
+        # speaker: narrator
+        # item_show: eg_luxor_down_boat
+        段の上に、二艘が並んだ。帆を上げた舟と、帆を下ろした舟。
+        # speaker: heroine
+        # voice: eg_cairo_epilogue_027
+        行って、帰ってこられる。……今度は、たとえ話じゃなくて、ほんとに
+    }
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    # voice: eg_cairo_epilogue_028
+    焼きたて、半分こしよう。……恋人っぽいこと、一回やってみたかったの
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_epilogue_029
+    冷めたら、昨日のパンなんだって。だから、今、食べよう
+- cond("rejected"):
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_epilogue_030
+    わたしたち、旅の連れだったね。最後まで、いい連れでした
+    # speaker: heroine
+    # voice: eg_cairo_epilogue_031
+    焼きたて、半分こ。……連れの分
+- cond("done eg_cairo_date_confession"):
+    # speaker: heroine
+    # emotion: serious
+    # voice: eg_cairo_epilogue_034
+    返事、まだだったね。……もう少しだけ。言う場所は、もう決めてあるの。ちゃんと、わたしから
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_epilogue_032
+    その前に、焼きたて。冷めたら、昨日のパンだから
+- else:
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_epilogue_035
+    この旅は、ずっと舟に連れていってもらったね。次の旅は、行き先から、わたしが決める
+    # speaker: heroine
+    # voice: eg_cairo_epilogue_033
+    ……まずは、焼きたてを半分こ。決めるのは、それから
+}
+# speaker: narrator
+ピラミッドの上に、日が昇った。
+# speaker: narrator
+路地の向こうで、自転車のベルが二つ、少しずれて鳴った。
+-> END
+
+::: memory eg_cairo_date_answer_memory
+title: 光の朝を
+description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持って、たとえ話をやめた彼女が、声で言った返事。
+:::
+
+// 彼女の返事（kind: answer。needsDeferred）。告白のデート（ナイルのファルーカ、eg_cairo_nile_felucca.ink の eg_cairo_date_confession）で
+// 「少しだけ、待ってて」と言われ、宿で一度眠った朝から（eg_cairo_answer_ready）、昼のうち。場所は宿の屋上。
+// 返事は、場面を始めたときの関係の状態で決まる（confession_result：accepted か rejected。もう一度の保留にはならない）。乱数で決めない。
+// 川の上では舟のたとえ話で言いかけてやめた。ここでは、たとえ話をやめて、声で言う。
+// 「サバーフ・イル＝ヘール」は、パン1（サイードの朝のあいさつ）を見ていれば「返事、覚えてる？」で受ける。
+// 選択は、返事の後の主人公の返し（1回。choiceCount）。成立の道だけ思い出を残す。
+=== eg_cairo_date_answer ===
+# scene
+# title: 光の朝を
+# confession: answer
+# when: flag eg_cairo_answer_ready
+# when: time day
+# when: stage >= 2
+# when: deferred
+# sources: none
+# background: eg_bg_cairo_hotel_rooftop
+# bgm: morning
+# speaker: narrator
+# photo: eg_album_c597 # photo_caption: 洗濯物の横で
+宿の屋上には、干した敷布と、古いアンテナと、白い日ざしがあった。
+# speaker: narrator
+# term: eg_term_minaret
+手すりのそばで、{heroine_name}が先に待っていた。両手に、パンを一枚ずつ。屋根の向こうに、ミナレットが何本も立っている。
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_date_answer_001
+サバーフ・イル＝ヘール
+{ cond("seen eg_cairo_bread_1"):
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    # voice: eg_cairo_date_answer_002
+    返事、覚えてる？　光の朝を、ってやつ
+- else:
+    # speaker: heroine
+    # voice: eg_cairo_date_answer_020
+    おはよう、って意味。返すときは、サバーフ・インヌール。光の朝を、だって
+}
+# speaker: heroine
+# voice: eg_cairo_date_answer_021
+はい、一枚。……半分こじゃなくて、一人一枚。今日は、そういう気分
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_date_answer_022
+川の上では、待ってって言ったよね。待たせて、ごめん
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+# voice: eg_cairo_date_answer_023
+川の上だと、舟のたとえ話ばっかりになりそうで。だから、洗濯物の横にしたの
+{ confession_result == "accepted":
+    -> yes
+- else:
+    -> not_now
+}
+
+= yes
+# speaker: heroine
+# quiet: scene
+# voice: eg_cairo_date_answer_024
+たとえ話、なしで言うね
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_date_answer_025
+好き。……あなたの隣で、この先も旅をしたい
+# speaker: narrator
+屋根の下で、クラクションが一つ鳴った。彼女は笑わずに、こちらを見たまま待っている。パンが、手の中で少し冷めはじめていた。
+* [「好きだ。ずっと、言いたかった」 # option: say_it_back]
+    # memory: eg_cairo_date_answer_memory
+    # speaker: heroine
+    # reaction: heroine,shy_deep,heart
+    # voice: eg_cairo_date_answer_026
+    知ってた。……うそ、知らなかった。ずっと、だったんだ。待たせたの、わたしだけじゃなかったんだね
+* [「もう一回、言って」 # option: once_more]
+    # memory: eg_cairo_date_answer_memory
+    # speaker: heroine
+    # reaction: heroine,teasing_big,music
+    # voice: eg_cairo_date_answer_027
+    だめ。……うそ。好き。はい、二回目。三回目は、あなたが先に言ってから
+* [黙って、うなずく # option: nod]
+    # memory: eg_cairo_date_answer_memory
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    # voice: eg_cairo_date_answer_011
+    うなずくだけ？　……ふふ、いいよ。顔に全部、書いてある
+-
+# speaker: heroine
+# emotion: smile
+# voice: eg_cairo_date_answer_033
+……パン、冷めちゃった。冷めたら昨日のパンだって、パン屋さんに怒られちゃう
+-> END
+
+= not_now
+# speaker: heroine
+# quiet: scene
+# voice: eg_cairo_date_answer_029
+一晩、考えたの。……ちゃんと考えた
+# speaker: heroine
+# emotion: serious
+# voice: eg_cairo_date_answer_030
+好きって言えば、きれいに終わる。でも、それは、わたしの本当の続きじゃなかった
+# speaker: heroine
+# voice: eg_cairo_date_answer_015
+恋人としては、今は、一緒にいられない。これが、わたしの答え
+# speaker: narrator
+彼女は目をそらさなかった。屋根の向こうで、ミナレットの影が、少しずつ向きを変えていく。
+# speaker: heroine
+# voice: eg_cairo_date_answer_016
+この旅で隣にいてくれたのは、本当にうれしかった。それは、答えとは別に、ちゃんと本当
+* [「言ってくれて、ありがとう」 # option: thank_her]
+    # speaker: heroine
+    # voice: eg_cairo_date_answer_031
+    うん。……ここに来るまで、階段、三回くらい引き返したんだ
+* [「パン、冷めないうちに食べよう」 # option: eat_bread]
+    # speaker: heroine
+    # emotion: smile
+    # voice: eg_cairo_date_answer_032
+    うん。……そう言ってくれるの、助かる。冷めたら、昨日のパンだもんね
+* [「残りの旅も、いつもどおりで」 # option: as_usual]
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_date_answer_019
+    それ、わたしが言おうと思ってたのに。……うん。いつもどおり、朝のシャイから
+-
+# speaker: narrator
+下の通りで、パンを積んだ自転車が、ベルを鳴らして通っていった。
+-> END

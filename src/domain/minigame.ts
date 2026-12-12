@@ -7,7 +7,7 @@ import { miniGameChoice, type MiniGameTag } from "../minigames/tag";
 // the scene's kind to its choice). Light module (the state's types and the tag reader only): the E2E helper reads it.
 
 /** The scene a choice point is in, as the player's actions name its choice (player-action.ts). */
-export type MiniGameScene = "encounter" | "epilogue" | "guide" | "battle" | "date";
+export type MiniGameScene = "scene";
 
 export interface OpenMiniGame {
   scene: MiniGameScene;
@@ -17,29 +17,14 @@ export interface OpenMiniGame {
 
 /**
  * The `# minigame:` of the choice point on screen (the screen order of screenFor; listPlayerActions offers the game's
- * outcomes there): an encounter's story, an arrival's (after its title card), an epilogue's or a tour leg's line, a
- * guide's, a battle's conversation stopped at its choices (not a quiz's or reasoning's call), a date's. Null elsewhere.
+ * outcomes there): a scene's line (an arrival's after its title card; an epilogue's; a landmark's guide in its scene). Null
+ * elsewhere.
  */
 export function openMiniGame(state: GameState): OpenMiniGame | null {
   const open = (scene: MiniGameScene, frame: { minigame?: MiniGameTag; choices: OpenMiniGame["choices"] } | null | undefined): OpenMiniGame | null =>
     frame?.minigame && frame.choices.length ? { scene, tag: frame.minigame, choices: frame.choices } : null;
   switch (screenFor(state)) {
-    case "encounter": {
-      const encounter = state.activeEncounter!;
-      return encounter.phase === "story" || encounter.phase === "outcome" ? open("encounter", encounter.frame) : null;
-    }
-    case "epilogue": {
-      const epilogue = state.activeEpilogue!;
-      return epilogue.kind === "arrival" && !epilogue.logoComplete ? null : open("epilogue", epilogue.frame);
-    }
-    case "tourism":
-      return state.activeTourism!.phase === "guide" ? open("guide", state.activeTourism!.frame) : null;
-    case "battle": {
-      const battle = state.activeBattle!;
-      return battle.phase === "dialogue" && battle.frame && !battle.frame.choices.some((choice) => choice.call) ? open("battle", battle.frame) : null;
-    }
-    case "date":
-      return open("date", state.activeDate!.frame);
+    case "scene": return state.occasion?.logo ? null : open("scene", state.activeScene!.frame);
     default:
       return null;
   }

@@ -166,17 +166,6 @@
   background: var(--ds-surface-chosen);
   box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-dark-2), var(--ds-shadow);
 }
-/* What the place holds, at a glance and without words (photo-cards.ts cardKinds; the card under the row names it):
-   the story's dark grey (its tag's), a date's mid grey (its tag's), both split on the diagonal (2026-11-28: white and grey
-   only; the tag's word tells them apart). The tour and 「ホテルに戻る」 keep the light ground. On every fill the name is
-   white: 13:1 on the dark grey, 7:1 on the mid grey. */
-.photo-card.is-story { background: var(--ds-dark-2); }
-.photo-card.is-date { background: var(--ds-ink-muted); }
-.photo-card.is-both { background: linear-gradient(135deg, var(--ds-dark-2) 50%, var(--ds-ink-muted) 50%); }
-.photo-card:is(.is-story, .is-date, .is-both) { color: var(--ds-on-dark); }
-.photo-card:is(.is-story, .is-date, .is-both)[aria-current="true"] {
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow);
-}
 /* Over the city (2026-11-25 user decision) the cards lie on the street as prints: no dark edge (its line would draw a
    form over the picture), a shadow cast on the picture under them, and the chosen one held up in a soft white light
    (its edge stays drawn inside: the dark on the light ground, white on a fill). */
@@ -187,9 +176,8 @@
 /* In the row each card is the photo itself (2026-11-25 user decisions, after free time on an iPhone: the slate band of
    the name under the photo was a form's part laid over the city; then, the immersion before the colours decided
    earlier): the photo fills the card, with no frame or fill of what the place holds, and the name lies on the photo's
-   foot over a shade, in white (8:1 or more on the shade's foot), the swipe's cue under it. What the place holds shows
-   as a small mark on the photo's corner (a book for the story, a heart for a date; the card under the row names it).
-   The chosen card is held up in a thin white ring and a soft white light (it is also the largest: never the colour
+   foot over a shade, in white (8:1 or more on the shade's foot), the swipe's cue under it (no mark of a story or a date:
+   docs/17 stage 5). The chosen card is held up in a thin white ring and a soft white light (it is also the largest: never the colour
    alone). A card without a photo (待機, the tour, the shop, a place without one, a date not open yet) is a pane of the
    light glass, the scene blurred through it, with its mark. */
 .photo-cards:not(.is-list) .photo-card,
@@ -255,25 +243,10 @@
 .photo-card-ghost .photo-card-plain { background: none; color: var(--ds-ink); }
 .photo-cards:not(.is-list) .photo-card-plain { padding-bottom: var(--ds-space-6); }
 .photo-cards:not(.is-list) .photo-card.is-locked .photo-card-name { color: var(--ds-ink-muted); }
-/* The marks over the photo are smoked glass: what the place holds and 訪問済み at the top left (clear of the name), the
-   current place, 「おすすめ」 or 「最寄り」 at the top right. */
-.photo-card-kind {
-  position: absolute;
-  top: var(--ds-space-2);
-  left: var(--ds-space-2);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-1);
-  height: var(--photo-card-mark);
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  color: var(--ds-on-dark);
-}
-.photo-card-kind .icon { width: var(--ds-icon-small); height: var(--ds-icon-small); }
-.photo-cards:not(.is-list) > li > .photo-card .photo-card-kind { opacity: var(--card-text); }
-.photo-cards:not(.is-list) :is(.photo-card-chip, .photo-card-kind),
-.photo-card-ghost :is(.photo-card-chip, .photo-card-kind),
-.photo-cards.is-list .photo-card-kind {
+/* The marks over the photo are smoked glass: 訪問済み at the top left (clear of the name), the current place, 「おすすめ」
+   or 「最寄り」 at the top right. */
+.photo-cards:not(.is-list) .photo-card-chip,
+.photo-card-ghost .photo-card-chip {
   background: var(--ds-smoke);
   -webkit-backdrop-filter: var(--ds-smoke-blur);
   backdrop-filter: var(--ds-smoke-blur);
@@ -283,10 +256,6 @@
 .photo-card-ghost .photo-card-chip.is-top { top: var(--ds-space-2); right: var(--ds-space-2); }
 .photo-cards:not(.is-list) .photo-card-chip.is-bottom,
 .photo-card-ghost .photo-card-chip.is-bottom { top: var(--ds-space-2); bottom: auto; left: var(--ds-space-2); line-height: var(--photo-card-mark); }
-.photo-cards:not(.is-list) .photo-card-kind ~ .photo-card-chip.is-bottom,
-.photo-card-ghost .photo-card-kind ~ .photo-card-chip.is-bottom { left: 34px; }
-.photo-cards:not(.is-list) .photo-card-kind.is-both ~ .photo-card-chip.is-bottom,
-.photo-card-ghost .photo-card-kind.is-both ~ .photo-card-chip.is-bottom { left: 49px; }
 .photo-cards:not(.is-list) .photo-card-chip.is-top,
 .photo-card-ghost .photo-card-chip.is-top { line-height: var(--photo-card-mark); }
 /* The list (short screens, large text, sideways): rows of the light glass, the photo at their left with its marks. */
@@ -309,9 +278,6 @@
 }
 .photo-cards .photo-card:not(.is-locked)[aria-current="true"] {
   box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-dark-2), var(--ds-shadow-large), 0 0 26px color-mix(in srgb, var(--ds-light) 32%, transparent);
-}
-.photo-cards .photo-card:is(.is-story, .is-date, .is-both)[aria-current="true"] {
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow-large), 0 0 26px color-mix(in srgb, var(--ds-light) 32%, transparent);
 }
 .photo-card-photo {
   position: relative;
@@ -338,8 +304,6 @@
 .photo-card.is-unavailable .photo-card-photo > img,
 .photo-card.is-unavailable .photo-card-plain { opacity: var(--ds-opacity-soft); }
 .photo-card.is-unavailable .photo-card-name { color: var(--ds-ink-muted); }
-/* On a fill: 9.6:1 on the dark grey, 5:1 or more on the mid grey. */
-.photo-card:is(.is-story, .is-date, .is-both).is-unavailable .photo-card-name { color: var(--ds-on-dark-muted); }
 /* A date not open yet (2026-11-13, # hint:): a grey silhouette with a dashed edge and a lock, its name the writer's hint
    in two lines at most (the card under the row shows it whole). Nothing on it departs. */
 .photo-card.is-locked {
@@ -635,25 +599,9 @@
   cursor: pointer;
 }
 .place-card-event-choice[aria-pressed="true"] { background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-ink); }
-.place-card-event-choice .place-card-tag { margin-right: 0; }
 .place-card-event-choice > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .place-card-event-mark { flex: none; font-size: var(--ds-text-small); }
 .place-card-event-meta { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-/* What an event is, before its title or its time: a display-only pill whose word says it (「ストーリー」, 「デート」), on
-   the smoked glass for both (2026-11-25 user decision: the immersion before the colours decided earlier). */
-.place-card-tag {
-  display: inline-block;
-  margin-right: var(--ds-space-2);
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-smoke);
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
-  white-space: nowrap;
-  vertical-align: 1px;
-}
 .place-card-hook { font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* The heroine's few words about the chosen place (HeroineNote, its heroineLinesJa; 2026-11-11 user decision): in the
    card's flow, so it covers nothing and a drag that starts on it moves the row or lifts the card as anywhere else

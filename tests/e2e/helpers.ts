@@ -33,6 +33,9 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
   return [...parts];
 }
 
+/** A journey's pack (編パック計画の段階2b, src/content/pack-paths.ts): a plain file the game fetches when the journey opens. */
+export const isPackPath = (pathname: string): boolean => /\/journeys\/[a-z][a-z0-9_]*\/pack-[0-9a-f]{16}\.json$/u.test(pathname);
+
 /**
  * Tiers (docs/10「E2Eの段」): each test names the tiers it runs in, and every
  * tier is its own CI job. A test without one of these tags runs nowhere,
@@ -44,7 +47,7 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
  */
 export const tier = { gate: "@gate", prod: "@prod", smoke: "@smoke" } as const;
 
-/** Keys the game writes (saves, backups, English notes, presentation settings). */
+/** Keys the game writes (saves, backups, the journeys' records, presentation settings). */
 const gameKeyPrefix = "dreamscape.";
 
 /**
@@ -178,7 +181,7 @@ export const devModules = {
   content: "/src/content/index.ts",
   journeys: "/src/content/journeys.ts",
   encounters: "/src/content/encounters.ts",
-  encounter: "/src/domain/encounter.ts",
+  scene: "/src/domain/scene.ts",
   debugState: "/src/dev/debug-state.ts",
   game: "/src/domain/game.ts",
   cityTravel: "/src/domain/city-travel.ts",
@@ -202,8 +205,8 @@ export async function placeSave(page: Page, journeyId: string, builder: string, 
 
 /**
  * placeSave with a story scene on screen: the journey's new game (scenario-builders' newJourney)
- * with the first sightseeing guide that Debug lists in its first city opened (openTourismScene),
- * at the guide's first line. Returns the saved state. Development server only.
+ * with the scene of the first landmark that Debug lists in its first city opened as its map event opens it (openLandmarkAt: the
+ * guide's lines first; docs/17 stages 3b, 3c-2), at the scene's first line. Returns the saved state. Development server only.
  */
 export async function placeGuideSave(page: Page, journeyId: string): Promise<GameState> {
   const result = await page.evaluate(async ({ journeyId, modules }) => {
@@ -212,10 +215,10 @@ export async function placeGuideSave(page: Page, journeyId: string): Promise<Gam
     const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
     const start = builders.newJourney(journeyId, ["航", "澪"]);
-    const guide = debugTargets(start.currentCityId).tourism.find((target: { unavailable?: string }) => !target.unavailable);
-    return saveGame(journeyStorage(localStorage, journeyId), builders.openTourismScene(start, guide.id));
+    const landmark = debugTargets(start.currentCityId).tourism.find((target: { unavailable?: string }) => !target.unavailable);
+    return saveGame(journeyStorage(localStorage, journeyId), builders.openLandmarkAt(start, landmark.id));
   }, { journeyId, modules: devModules });
-  expect(result, `placing a sightseeing guide as the ${journeyId} save`).toEqual({ ok: true });
+  expect(result, `placing a landmark's scene as the ${journeyId} save`).toEqual({ ok: true });
   return readSave(page, journeyId);
 }
 
@@ -260,6 +263,13 @@ export const ops = {
     await expect.poll(async () => await movie.isVisible() || !(await start.count()), { timeout: 30_000 }).toBe(true);
     if (await movie.isVisible().catch(() => false))
       await page.getByTestId("opening-movie-skip").click().catch(() => undefined);
+  },
+  /**
+   * After 「旅をはじめる」 on a journey with an opening movie (manifest openingMovie): skip the movie, as a player may. A browser
+   * that cannot play it ends it by itself, so it may be gone already; what the test expects next tells.
+   */
+  async skipOpeningMovie(page: Page) {
+    await page.getByTestId("opening-movie-skip").click({ timeout: 10_000 }).catch(() => undefined);
   },
   /** Title screen: the start button, whatever it says (「旅をはじめる」, or 「元のデータを退避して／残して新しく始める」 over an unreadable save). */
   startButton(page: Page): Locator {
@@ -673,63 +683,43 @@ export const ops = {
     await expect(page.getByTestId("travel-tour-booked")).toBeVisible();
   },
   /**
-   * Read the open sightseeing guide to its end as a player does, from the screen alone (also with the autosave off): its
-   * first choice at each choice, a tap on each line, the button on its last line.
+   * Read the landmark's scene on screen (its guide's lines; docs/17 stage 3b) as a player does, from the screen alone (also with
+   * the autosave off), until its observation shows: its first choice at each choice, a tap on each line.
    */
   async readGuide(page: Page) {
-    const guide = page.getByTestId("tourism-guide");
+    const observation = page.getByTestId("scene-observation");
     const line = page.getByTestId("dialogue-text");
-    const choice = page.getByTestId("guide-choice");
-    const end = page.getByTestId("tourism-advance");
-    for (let step = 0; await guide.count(); step++) {
-      if (step > 300) throw new Error("The guide did not end within 300 taps");
-      if (await choice.count()) await choice.first().click();
-      else if (await end.isVisible()) await end.click();
-      else {
+    const choice = page.locator('[data-choice="A"]');
+    for (let step = 0; !(await observation.count()); step++) {
+      if (step > 300) throw new Error("The observation did not open within 300 taps");
+      if (await choice.count()) {
+        await expect(choice).toBeEnabled();
+        await ops.pressChoice(choice);
+      } else {
         await expect(line).toHaveAttribute("data-ready", "true");
         const text = await line.textContent();
         await line.click();
-        // The next line (or a choice, the last line's button, the guide's end) before the next tap.
-        await expect.poll(async () => !(await guide.count()) || await choice.count() > 0 || await end.isVisible() ||
+        // The next line (or a choice, the observation) before the next tap.
+        await expect.poll(async () => await observation.count() > 0 || await choice.count() > 0 ||
           await line.textContent() !== text).toBe(true);
         continue;
       }
       await ops.settled(page);
     }
   },
-  /** Read a sightseeing guide to its end (ops.readGuide) and go on from its observation to the landmark's battle. */
-  async readGuideToBattle(page: Page) {
+  /** Read a landmark's scene to its observation (ops.readGuide) and go on from there to the scene's quiz talk. */
+  async readGuideToQuiz(page: Page) {
     await ops.readGuide(page);
     await page.getByRole("button", { name: "進む", exact: true }).click();
   },
   /**
-   * The result's 「街歩きへ進む」, then the scenes that follow the battle (Milan's 「切れた三本目」 after the Duomo's),
-   * played with their first choices, back to the travel menu. Returns the saved state there.
+   * The scene on screen and the scenes that follow it (Milan's 「切れた三本目」 after the Duomo's quiz scene), played with
+   * their first choices, back to the travel menu. Returns the saved state there.
    */
   async toFreeTimeThroughScenes(page: Page): Promise<GameState> {
-    await ops.leaveResult(page, "街歩きへ進む");
-    const state = await playUntil(page, (current) => !current.activeEncounter && !current.occasion);
+    const state = await playUntil(page, (current) => !current.activeScene && !current.occasion);
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     return state;
-  },
-  /**
-   * A quiz's result's way on (BattleResult, 2026-11-29): its button when the result offers several, else a tap on the
-   * result (its one way, named for screen readers in the result's words).
-   */
-  async leaveResult(page: Page, way: string | RegExp) {
-    const result = page.getByTestId("battle-result");
-    await expect(result).toBeVisible();
-    const button = result.getByRole("button", { name: way, exact: typeof way === "string" });
-    if (await button.count()) await button.click();
-    else {
-      await expect(result).toContainText(way);
-      await ops.settled(page);
-      await result.click();
-    }
-  },
-  async toEpilogue(page: Page) {
-    await ops.leaveResult(page, "エピローグへ進む");
-    await expect(page.getByTestId("city-epilogue-screen")).toBeVisible();
   },
   /**
    * A story scene: a point on its picture above the dialogue window, where no control is
@@ -759,7 +749,7 @@ export const ops = {
       await showsAt(page, point, '[data-testid="scene-picture"]');
   },
   /**
-   * The heading of a sightseeing guide, a battle, a date or an encounter (level 1: the landmark, the battle's
+   * The heading of a battle, a date or an encounter (level 1: the battle's
    * title for a city finale, the date's destination, the encounter's place, after a running tour's tag), for
    * screen readers only: over a conversation the header shows where the couple are (user decision 2026-11-11).
    */
@@ -767,7 +757,7 @@ export const ops = {
     return page.getByTestId("scene-heading");
   },
   /**
-   * A point in a gap of the dialogue window's tool row (「隠す」or the guide's 「閉じる」, 「ログ」,
+   * A point in a gap of the dialogue window's tool row (「隠す」, 「ログ」,
    * 「高速送り」), between two of its buttons: a near miss, which never reads on.
    */
   async dialogueToolsGap(page: Page): Promise<{ x: number; y: number }> {
@@ -973,16 +963,16 @@ async function chooseInCard(card: Locator, placeId: string, { eventId, mode = "w
 export type Pick = (state: GameState) => string;
 const firstOption: Pick = () => "A";
 
-const nextButtons = ["tourism-advance", "battle-advance", "epilogue-advance", "arrival-advance", "encounter-advance", "date-finish"]
+const nextButtons = ["battle-advance", "encounter-advance"]
   .map((id) => `[data-testid="${id}"]`).join(", ");
 
 /** One player action in the current scene: answer, choose, or tap the line or its next button. */
 async function act(page: Page, state: GameState, pick: Pick) {
   // Right after an answer, a reply or a scene's end, taps are ignored for a moment (the second tap of a double tap).
   await ops.settled(page);
-  const date = state.activeDate;
-  const encounter = state.activeEncounter;
-  if (state.activeBattle?.phase === "question") return ops.pressChoice(page.getByTestId(`answer-${pick(state)}`));
+  const encounter = state.activeScene;
+  // An arrival's city-name logo over its scene finishes by itself and saves its completion.
+  if (state.occasion?.logo) return;
   // A line's # minigame: in any scene (docs/13 6.4) shows its start in place of the choices. Started, a tap on the play
   // after the start's double-tap guard ends it: with ≡メニュー's おまかせ on (a play-through test writes it in the presentation
   // settings' key) it skips to the tag's auto outcome; otherwise the game's field takes the tap (the cricket swings) and
@@ -994,24 +984,17 @@ async function act(page: Page, state: GameState, pick: Pick) {
     await page.waitForTimeout(MINI_GAME_START_GUARD_MS + 50);
     return play.click();
   }
-  if (date?.frame.choices.length) return page.getByTestId("date-choice").first().click();
-  // A guide's, an arrival's or an epilogue's Japanese choices (stage 3a): the first shown one.
-  if (state.activeTourism?.phase === "guide" && state.activeTourism.frame?.choices.length) return page.getByTestId("guide-choice").first().click();
-  if (state.activeEpilogue?.frame.choices.length) return page.getByTestId("epilogue-choice").first().click();
-  // A battle's conversation choices (stage 5; its quiz and reasoning calls are not shown as choices).
-  if (state.activeBattle?.phase === "dialogue" && state.activeBattle.frame?.choices.some((choice) => !choice.call))
-    return page.getByTestId("battle-choice").first().click();
+  // A scene's observation (`-> observe ->`; docs/17 stage 3b: a landmark's, in its scene): 「進む」.
+  if (encounter?.call === "observe") return page.getByTestId("observation-proceed").click();
   if (encounter && !(await page.locator(nextButtons).filter({ visible: true }).count())) {
     const choose = page.locator(`[data-choice="${pick(state)}"]`);
-    // The replies take a press only a moment after the line is whole (EncounterScreen's choiceReady): a press before
+    // The replies take a press only a moment after the line is whole (SceneScreen's choiceReady): a press before
     // that is lost, and nothing is saved.
     if (await choose.count()) {
       await expect(choose).toBeEnabled();
       return ops.pressChoice(choose);
     }
   }
-  // The arrival logo finishes by itself and saves its completion.
-  if (state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete) return;
   const next = page.locator(nextButtons).filter({ visible: true });
   if (await next.count()) return next.first().click();
   // During a line's pause (# pause:) or its typing, a tap only shows the whole line and saves nothing: the line is let
@@ -1049,6 +1032,6 @@ export async function playUntil(page: Page, done: (state: GameState) => boolean,
 /** No scene is open: the player is back on the travel menu. */
 export function expectNoActiveScene(state: GameState) {
   expect(state).toMatchObject({
-    activeTourism: null, activeBattle: null, activeDate: null, activeEncounter: null, activeEpilogue: null, occasion: null,
+    activeScene: null, observingScene: null, occasion: null,
   });
 }

@@ -1,9 +1,10 @@
-import { episodes, getCities, getCityContent, landmarks, scenes, storyState, tourismClues } from "../content";
+import { getCities, getCityContent, scenes, storyState, tourismClues } from "../content";
 import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
-import { getEpisodeAvailability } from "../domain/chapter";
+import { sceneWithoutMoment } from "../domain/scene-effects";
+import { isTravelEventUnlocked } from "../domain/travel-game";
 import { formatMoneyForCity } from "../content/currency";
-import { getJourneyForCity } from "../content/journeys";
+import { getJourneyForCity, sceneFirstCity } from "../content/journeys";
 import { validateGameState, type GameState } from "../domain/game";
 import { hasActiveScene } from "../domain/game-state-schema";
 import { journeyCityIds, meetableEntries, metPersonIds, recordMetTimes } from "../domain/met-people";
@@ -12,7 +13,7 @@ import { clueRecordAllowed } from "../domain/tourism";
 import { getUsableRoutes } from "../domain/transport";
 import { minimumHomeFare } from "../domain/travel-routes";
 import { clockText, debugDayRange, debugRomanceStages, debugTimeRange, type DebugRomanceStage } from "./debug-query";
-import { finishEpisode, withClues } from "./scenario-builders";
+import { cityDateSceneIds, cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
 
 /**
  * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; 2026-11-16
@@ -46,7 +47,7 @@ export function debugFlagGroups(cityId: string): DebugFlagGroup[] {
   const groups = new Map<string | null, DebugFlag[]>([...journeyCities.map((id) => [id, []] as [string, DebugFlag[]]), [null, []]]);
   const citiesOf = new Map<string, Set<string>>();
   for (const scene of scenes) for (const flag of flagsNamedBy(scene))
-    citiesOf.set(flag, (citiesOf.get(flag) ?? new Set()).add(scene.cityId));
+    citiesOf.set(flag, (citiesOf.get(flag) ?? new Set()).add(sceneFirstCity(scene)));
   for (const flag of storyState.flags) {
     const cities = citiesOf.get(flag.id);
     const home = cities ? journeyCities.find((id) => cities.has(id)) : null;
@@ -87,8 +88,8 @@ export type DebugClueGroup = { cityId: string; nameJa: string; clues: DebugClue[
 
 /**
  * The clues Debug offers for a city (2026-11-18; the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
- * the city's journey that some scene gives in conversation. The save check keeps such a clue without its landmark's visit
- * (clueRecordAllowed with no landmark visited); a clue an observation finds is found by opening the observation, in Debug too.
+ * the city's journey that some scene gives in conversation. The save check keeps such a clue without a scene that opens its
+ * observation (clueRecordAllowed with no scene started); a clue an observation finds is found by opening the observation, in Debug too.
  * Grouped by the city whose scene gives it (the journey's first), in the journey's order, the tourism catalog's order within one.
  */
 export function debugClueGroups(cityId: string): DebugClueGroup[] {
@@ -96,7 +97,7 @@ export function debugClueGroups(cityId: string): DebugClueGroup[] {
   const groups = new Map<string, DebugClue[]>(journeyCities.map((id) => [id, []]));
   // The cities whose scenes give each clue (sceneGivenClueIds, by city).
   const givers = new Map<string, Set<string>>();
-  for (const scene of scenes) for (const id of sceneGivenClues([scene])) givers.set(id, (givers.get(id) ?? new Set()).add(scene.cityId));
+  for (const scene of scenes) for (const id of sceneGivenClues([scene])) givers.set(id, (givers.get(id) ?? new Set()).add(sceneFirstCity(scene)));
   for (const clue of tourismClues) {
     const cities = givers.get(clue.id);
     const home = cities && journeyCities.find((id) => cities.has(id));
@@ -120,7 +121,7 @@ export function checkDebugClues(cityId: string, ids: readonly string[]): void {
   const clue = tourismClues.find((item) => item.id === refused);
   const journey = getJourneyForCity(cityId)?.nameJa ?? getCityContent(cityId).city.nameJa;
   if (!clue) throw new Error(`手がかり「${refused}」は登録されていません（tourism/catalog.json の clues のID）。`);
-  if (!clueRecordAllowed({ visitedLandmarkIds: [] }, refused))
+  if (!clueRecordAllowed({ seenSceneIds: [], activeScene: null, observingScene: null }, refused))
     throw new Error(`手がかり「${refused}」は場面が渡す手がかりではありません。観察で見つけてください（Debugでも、その観光地の観察を開くと見つかります）。`);
   throw new Error(`手がかり「${refused}」は${journey}の場面が渡す手がかりではありません。`);
 }
@@ -158,7 +159,7 @@ export function checkDebugMet(cityId: string, ids: readonly string[]): void {
   const refused = ids.find((id) => !offered.has(id));
   if (refused === undefined) return;
   const journey = getJourneyForCity(cityId)?.nameJa ?? getCityContent(cityId).city.nameJa;
-  throw new Error(`「${refused}」は${journey}で出会える人ではありません（その旅行編の都市の progression/story.json の people のID、または名前のある人物のいないクイズの相手の quiz:<クイズのID>。場面の確認の「出会ったことにする」に一覧があります）。`);
+  throw new Error(`「${refused}」は${journey}で出会える人ではありません（その旅行編の都市の progression/story.json の people のID。場面の確認の「出会ったことにする」に一覧があります）。`);
 }
 
 /** The people met in play (the save's own records), without those Debug recorded (GameState.debugMetIds). */
@@ -201,54 +202,63 @@ export function setDebugMet(state: GameState, id: string, met: boolean): GameSta
   return validateGameState(still ? next : { ...next, metTimes: (next.metTimes ?? []).filter((item) => item.id !== id) });
 }
 
-/** An episode of a city (not its finale) Debug can record as finished, with its landmark's name. */
-export type DebugEpisode = { id: string; nameJa: string };
+/** A 話 of a city Debug can record as played: a scene the map starts (its ID), with its title (else its landmark's name). */
+export type DebugStory = { id: string; nameJa: string };
 
 /**
- * The episodes Debug offers to finish for a city (2026-11-25 user request 「〇〇のエピソードを終えた状態を得る」; the scene picker's
- * 「エピソードを終えたことにする」, a launch URL's `episodes`): the city's episodes in their order, without its finale (finishing it
- * clears the city: 旅の進行「都市クリア後」) and without those at a tour-only place (played on their tour: scene=tour).
+ * The city's main scenes the map starts (docs/17 stage 3c-1: the map event has the scene's ID), in the map's order: not its dates
+ * (scenario-builders.ts cityDateSceneIds) nor its last (cityFinaleSceneId: playing it leads to the city clear, 旅の進行「都市クリア後」).
  */
-export function debugEpisodes(cityId: string): DebugEpisode[] {
-  const { travel } = getCityContent(cityId);
-  const tourOnly = new Set(travel.places.filter((place) => isTourOnlyPlace(place)).flatMap((place) => [place.id, ...(place.landmarkIds ?? [])]));
-  return episodes.filter((episode) => episode.cityId === cityId && episode.kind !== "city_finale" && !(episode.landmarkId && tourOnly.has(episode.landmarkId)))
-    .map((episode) => ({ id: episode.id, nameJa: landmarks.find((item) => item.id === episode.landmarkId)?.nameJa ?? episode.id }));
+export function cityStoryScenes(cityId: string): string[] {
+  const finale = cityFinaleSceneId(cityId);
+  const dates = cityDateSceneIds(cityId);
+  return getCityContent(cityId).travel.events
+    .filter((event) => !dates.includes(event.id) && event.id !== finale && sceneWithoutMoment(event.id)).map((event) => event.id);
 }
 
-/** Throws the reason when an episode is not one Debug offers to finish for the city (a launch URL's `episodes`). */
-export function checkDebugEpisodes(cityId: string, ids: readonly string[]): void {
+/**
+ * The 話 Debug offers to play for a city (2026-11-25 user request 「〇〇のエピソードを終えた状態を得る」; the scene picker's
+ * 「話を終えたことにする」, a launch URL's `stories`): cityStoryScenes, without those at a tour-only place (played on their tour:
+ * scene=tour).
+ */
+export function debugStories(cityId: string): DebugStory[] {
+  const { travel } = getCityContent(cityId);
+  const tourOnly = new Set(travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id));
+  return cityStoryScenes(cityId).filter((id) => !tourOnly.has(travel.events.find((event) => event.id === id)?.placeId ?? ""))
+    .map((id) => ({ id, nameJa: sceneWithoutMoment(id)?.title ?? landmarkOfMapScene(id)?.nameJa ?? id }));
+}
+
+/** Throws the reason when a scene is not a 話 Debug offers to play for the city (a launch URL's `stories`). */
+export function checkDebugStories(cityId: string, ids: readonly string[]): void {
   if (!ids.length) return;
-  const offered = debugEpisodes(cityId).map((episode) => episode.id);
+  const offered = debugStories(cityId).map((story) => story.id);
   const refused = ids.find((id) => !offered.includes(id));
   if (refused === undefined) return;
   const city = getCityContent(cityId).city.nameJa;
-  const episode = episodes.find((item) => item.id === refused);
-  if (episode?.cityId === cityId && episode.kind === "city_finale")
-    throw new Error(`エピソード「${refused}」は${city}のフィナーレです。フィナーレを終えた状態は、旅の進行を「都市クリア後」にして開きます。`);
-  if (episode?.cityId === cityId)
-    throw new Error(`エピソード「${refused}」はツアーで訪ねる場所のエピソードです。ツアーの場面（scene=tour）から遊んでください。`);
-  throw new Error(`エピソード「${refused}」は${city}のエピソードではありません（progression/journey.json の episodes のID）。`);
+  if (refused === cityFinaleSceneId(cityId))
+    throw new Error(`場面「${refused}」は${city}の最後の場面です。その後の状態は、旅の進行を「都市クリア後」にして開きます。`);
+  if (cityStoryScenes(cityId).includes(refused))
+    throw new Error(`場面「${refused}」はツアーで訪ねる場所の場面です。ツアーの場面（scene=tour）から遊んでください。`);
+  throw new Error(`場面「${refused}」は${city}の地図から行く場面ではありません（データファイルの travel の events にある、場面のID）。`);
 }
 
 /**
- * The state with these episodes of the current city finished, as a player finishes them (finishEpisode: the guide skipped, the quiz
- * answered right, each choice the first open one, the scenes after it played), one by one in the city's order; one already finished
- * is passed over. Only from free time (a scene's starting state); an episode that cannot start yet says why.
+ * The state with these 話 of the current city played, as a player plays them (finishMapScene: the guide skipped, the quiz
+ * answered right, each choice the first open one, the scenes after it played), one by one in the map's order; one already done
+ * is passed over. Only from free time (a scene's starting state); a scene that cannot start yet says why.
  */
-export function withDebugEpisodes(state: GameState, ids: readonly string[]): GameState {
+export function withDebugStories(state: GameState, ids: readonly string[]): GameState {
   if (!ids.length) return state;
-  checkDebugEpisodes(state.currentCityId, ids);
+  checkDebugStories(state.currentCityId, ids);
   let next = state;
-  for (const episode of debugEpisodes(state.currentCityId)) {
-    if (!ids.includes(episode.id) || next.completedEpisodeIds.includes(episode.id)) continue;
-    const availability = getEpisodeAvailability(next, episode.id);
-    if (!availability.available)
-      throw new Error(`エピソード「${episode.nameJa}」（${episode.id}）を終えたことにできません：${availability.reason}`);
+  for (const story of debugStories(state.currentCityId)) {
+    if (!ids.includes(story.id) || next.doneSceneIds.includes(story.id)) continue;
+    if (!isTravelEventUnlocked(next, story.id))
+      throw new Error(`話「${story.nameJa}」（${story.id}）を終えたことにできません：まだ地図に出ていません（場面の # when:）。`);
     try {
-      next = finishEpisode(next, episode.id);
+      next = finishMapScene(next, story.id);
     } catch (error) {
-      throw new Error(`エピソード「${episode.nameJa}」（${episode.id}）を終えたことにできません：${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(`話「${story.nameJa}」（${story.id}）を終えたことにできません：${error instanceof Error ? error.message : String(error)}`);
     }
   }
   return next;
@@ -321,5 +331,5 @@ export function withDebugClock(state: GameState, clock: { day?: number; minute?:
   const newDay = day !== travel.day;
   return validateGameState({ ...state, travel: { ...travel, day, minute, returnReserve: fare,
     ...(travel.calendar ? { calendar: { ...travel.calendar, journeyDay: travel.calendar.cityStartJourneyDay + day - 1 } } : {}),
-    ...(newDay ? { todayPlaceIds: [], todayEpisodeIds: [] } : {}) } });
+    ...(newDay ? { todayPlaceIds: [] } : {}) } });
 }

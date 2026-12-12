@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { flagValues } from "./cli-args";
 import { errorText } from "./cli-error";
 import { loadContentSources } from "./content-sources";
 import { castEntries, checkVoiceCast, ENGINES, formatCastRequest, requestLines, uncastVoices, VOICE_ENGINES } from "./voice-cast";
@@ -10,10 +11,10 @@ import { formatVoiceScript, HEROINE_VOICE, heroineLines, voiceScript, voiceScrip
 // (voice-script.ts), read from content/ as it is now (no content:build needed). Writes heroine_lines.txt (the heroine's
 // lines, for the people who make her voice) and entries.json (every spoken line as data, which voice:changes compares)
 // into the folder, by default artifacts/voice/<journeyId>/ (not committed). With the journey's cast of the other voices
-// (authoring/journeys/<journeyId>/voice/cast.json, 2026-11-17), it also writes the request of each engine (Aibishub.txt,
+// (journeys/<journeyId>/authoring/voice/cast.json, 2026-11-17), it also writes the request of each engine (Aibishub.txt,
 // voicevox.txt: voice-cast.ts), and entries.json holds only the lines requested: the heroine's and the cast voices'
 // (an uncast voice's lines stay out and keep provisional IDs; a line requested up to a name has `spoken`). A script
-// that is sent is kept in authoring/journeys/<journeyId>/voice/<date>/ (voice-records.ts); its IDs stay those of the
+// that is sent is kept in journeys/<journeyId>/authoring/voice/<date>/ (voice-records.ts); its IDs stay those of the
 // scripts sent before.
 const usage = "使い方: npm run voice:script -- --journey 旅行編ID [--out 書き出すフォルダ]";
 
@@ -24,13 +25,7 @@ function today(): string {
 }
 
 try {
-  const args = process.argv.slice(2);
-  const options: Record<string, string> = {};
-  for (let index = 0; index < args.length; index += 2) {
-    const [flag, value] = [args[index], args[index + 1]];
-    if ((flag !== "--journey" && flag !== "--out") || !value || value.startsWith("--") || options[flag]) throw new Error(usage);
-    options[flag] = value;
-  }
+  const options = flagValues(process.argv.slice(2), ["--journey", "--out"], usage);
   const journeyId = options["--journey"];
   if (!journeyId) throw new Error(usage);
   const root = process.cwd();

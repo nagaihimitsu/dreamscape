@@ -11,7 +11,7 @@
  * No DOM and no browser global: every effect comes in through DownloadEnv, so the unit test runs it against fakes.
  */
 import { fontFileUrls, isFontKey } from "./fonts";
-import { listSha, OFFLINE_LIST_FILE, readOfflineList, type OfflineFile, type OfflineList } from "./list";
+import { listSha, OFFLINE_LIST_FILE, readOfflineList, readSiteLists, type OfflineFile, type OfflineList } from "./list";
 import { bytesOf, classifyList, garbageKeys, keptFiles, missingFiles, partialJourneys, referencedKeys, runFiles, type RunKind } from "./plan";
 import {
   completeTarget, DOWNLOAD_PARAM, fileType, fileUrl, listKey, OFFLINE_CACHE, OFFLINE_LOCK, offlineKey, readOfflineState, removeJourney, repin, startTarget,
@@ -252,20 +252,31 @@ export async function runPool<T>(items: readonly T[], concurrency: number, work:
  */
 export type ListAnswer = { kind: "list"; list: OfflineList } | { kind: "gone" } | { kind: "unknown" } | { kind: "offline" };
 
-/** Ask the site for its list (the network decides: an unchanged list costs a few bytes). The worker leaves the request alone. */
+/** An answer that is not the site's file nor its "none" (a redirect to a network's sign-in page, an error page). */
+class NotTheSite extends Error {}
+
+/**
+ * Ask the site for its list (the network decides: an unchanged list costs a few bytes): the engine's, the list of the
+ * journeys and the playable journeys' lists, joined (src/offline/list.ts readSiteLists). The worker leaves the requests alone.
+ */
 export async function fetchList(env: DownloadEnv, scope: string, signal?: AbortSignal): Promise<ListAnswer> {
   const attempt = new AbortController();
   const onAbort = () => attempt.abort();
   signal?.addEventListener("abort", onAbort, { once: true });
   const timer = env.setTimeout(() => attempt.abort(), LIST_TIMEOUT_MS);
   try {
-    const response = await env.fetch(`${fileUrl(scope, OFFLINE_LIST_FILE)}?${DOWNLOAD_PARAM}=list`, { cache: "no-cache", signal: attempt.signal });
-    if (response.status === 404 && own(response)) return { kind: "gone" };
-    if (response.status !== 200 || !own(response)) return { kind: "unknown" };
-    const list = readOfflineList(await response.json().catch(() => undefined));
-    return list === "newer" ? { kind: "gone" } : list === "malformed" ? { kind: "unknown" } : { kind: "list", list };
-  } catch {
-    return { kind: "offline" };
+    const read = await readSiteLists({
+      read: async (path) => {
+        const response = await env.fetch(`${fileUrl(scope, path)}?${DOWNLOAD_PARAM}=list`, { cache: "no-cache", signal: attempt.signal });
+        if (response.status === 404 && own(response)) return undefined;
+        if (response.status !== 200 || !own(response)) throw new NotTheSite();
+        return new Uint8Array(await response.arrayBuffer());
+      },
+      digest: (bytes) => env.digest(bytes),
+    });
+    return read.kind === "none" || read.kind === "newer" ? { kind: "gone" } : read.kind === "malformed" ? { kind: "unknown" } : { kind: "list", list: read.lists.list };
+  } catch (error) {
+    return error instanceof NotTheSite ? { kind: "unknown" } : { kind: "offline" };
   } finally {
     env.clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);

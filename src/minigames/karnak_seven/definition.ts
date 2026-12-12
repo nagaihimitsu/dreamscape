@@ -3,7 +3,7 @@ import { defineMiniGame } from "../contract";
 
 /**
  * `karnak_seven` (a skin of `rhythm_tap`): the Karnak sacred lake's scarab, counted in silence. She walks round the stone
- * scarab seven times (she has decided to; the story's flag is set before this), the player stands at the lake's edge and
+ * scarab seven times (she has decided to, after the player's question), the player stands at the lake's edge and
  * counts her laps without a word, and so does she, on her fingers. Only the count is played: what she wishes is never said.
  *
  * One tap each time she passes in front of the scarab's head (a dashed ring on the ground that flashes as she passes).
@@ -15,8 +15,8 @@ import { defineMiniGame } from "../contract";
  *
  * `counted_seven` (all seven laps met and not one tap more) and `miscounted` (any other count: one too many, one too few, or
  * none). The story's lines follow at once (the heroine stops and turns round); only the line before them says whether the
- * player's count and her seventh finger agree. The result never touches the relationship (docs/13 4.4), never the flag
- * `eg_luxor_scarab_walked`, never what she wished for.
+ * player's count and her seventh finger agree. The result never touches the relationship (docs/13 4.4), never what she
+ * wished for; only the story's `miscounted` line (she walks an eighth lap) sets the flag `eg_luxor_scarab_eight`.
  *
  * Accessibility: 「数える」 is 64px at the bottom (thumb reach), Space and Enter count; the lane's marks show her laps. The
  * rounds, the gate's flash and the figures all say it (not colour alone); with less motion the gate does not flash

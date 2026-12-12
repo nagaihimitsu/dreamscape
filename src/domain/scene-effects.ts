@@ -8,7 +8,7 @@ import { itemUsableIn } from "./item-cities";
 import type { GameState } from "./game-state-schema";
 import { usableMoney } from "./reservations";
 import { decideThen, thenPlanOf } from "./occasion-hooks";
-import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
+import { createRomanceRollPlan, resolveRomanceChoice, type RomanceRollTicket } from "./romance-random";
 import { meetTerms } from "./glossary";
 
 /**
@@ -22,8 +22,14 @@ import { meetTerms } from "./glossary";
 
 /** A scene by its ID (scenes.json). */
 export const sceneById = (id: string): SceneEntry | undefined => scenes.find((scene) => scene.id === id);
-/** A place file's scene (its effects come from its tags; today's catalogs keep their own fields). */
-export const placeSceneById = (id: string): SceneEntry | undefined => scenes.find((scene) => scene.id === id && scene.origin === "place");
+/**
+ * A scene without `# at:` (docs/17 stage 2b): it has no moment of its own; the map starts it (a map event of its ID) or another
+ * scene's `# then: <scene>`.
+ */
+export const sceneWithoutMoment = (id: string | null | undefined): SceneEntry | undefined => {
+  const scene = id ? sceneById(id) : undefined;
+  return scene?.kind === "scene" && !scene.at.length ? scene : undefined;
+};
 export const sceneOption = (scene: SceneEntry | undefined, optionId: string | undefined): SceneOption | undefined =>
   optionId === undefined ? undefined : scene?.options.find((option) => option.id === optionId);
 
@@ -31,7 +37,7 @@ export const sceneOption = (scene: SceneEntry | undefined, optionId: string | un
 export const doneReserve = (done: SceneDone | undefined) => ({ money: Math.max(0, -(done?.money ?? 0)) });
 /** An inserted place scene's reserve (a main part's first payment is the occasion's: reservations.ts runningMainPayment). */
 export const insertedDoneReserve = (sceneId: string) => {
-  const scene = placeSceneById(sceneId);
+  const scene = sceneById(sceneId);
   return doneReserve(scene && INSERTED_KINDS.includes(scene.kind) ? scene.done : undefined);
 };
 
@@ -73,8 +79,8 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
   return { show: "open" };
 }
 
-/** The romance result of a `# profile:` choice (decision 39), with the roll it drew. */
-export type ProfileResult = { profileId: string; result: "positive" | "negative"; roll: number };
+/** The romance result of a `# profile:` choice (decision 39), with its chance in percent. */
+export type ProfileResult = { profileId: string; result: "positive" | "negative"; chance: number };
 
 const addRelationship = (state: GameState, rel: SceneOption["rel"]): GameState =>
   rel ? { ...state, affection: state.affection + (rel.affection ?? 0), trust: state.trust + (rel.trust ?? 0), spark: state.spark + (rel.spark ?? 0) } : state;
@@ -94,6 +100,22 @@ const addFlags = (state: GameState, flags: readonly string[] | undefined): GameS
 const addClues = (state: GameState, clues: readonly string[] | undefined): GameState => {
   const added = [...new Set(clues ?? [])].filter((id) => !state.discoveredClueIds.includes(id));
   return added.length ? { ...state, discoveredClueIds: [...state.discoveredClueIds, ...added] } : state;
+};
+
+/** `# on_done: count <name>` (docs/17 stage 2b): one more for each name (a name written twice adds two). */
+const addCounts = (state: GameState, names: readonly string[] | undefined): GameState => {
+  if (!names?.length) return state;
+  const counts = { ...state.counts };
+  for (const name of names) counts[name] = (counts[name] ?? 0) + 1;
+  return { ...state, counts };
+};
+/**
+ * `# on_done: clear` and a choice's `# clear` (docs/17 stage 2b): the scene's city is cleared (a scene of the journey's scenario:
+ * the city the party is in). A city cleared already stays as it is.
+ */
+const clearSceneCity = (state: GameState, sceneId: string): GameState => {
+  const cityId = sceneById(sceneId)?.cityId ?? state.currentCityId;
+  return state.completedCityIds.includes(cityId) ? state : { ...state, completedCityIds: [...state.completedCityIds, cityId] };
 };
 
 /**
@@ -118,18 +140,29 @@ function applyChoiceTags(state: GameState, option: SceneOption, sceneId = ""): G
   for (const [item, status] of [[option.give?.item, "gifted"], [option.use, "used"]] as const) {
     if (!item) continue;
     if (next.inventory[item] !== "held") throw new Error("必要な品物を持っていません。");
-    next = { ...next, inventory: { ...next.inventory, [item]: status }, itemUses: { ...next.itemUses, [item]: { encounterId: sceneId, optionId: option.id } } };
+    next = { ...next, inventory: { ...next.inventory, [item]: status }, itemUses: { ...next.itemUses, [item]: { sceneId: sceneId, optionId: option.id } } };
   }
-  return next;
+  return option.clear ? clearSceneCity(next, sceneId) : next;
 }
+
+/**
+ * The reaction tickets a scene draws as it starts (docs/17 stage 4a): one for each of its `# profile:` options, in the order the
+ * scene table lists them (sceneTicketIndex). Saved with the running scene, so reading it again draws nothing anew.
+ */
+export function drawSceneTickets(scene: Pick<SceneEntry, "options">, nextRoll: () => number = secureRomanceRoll): RomanceRollTicket[] {
+  return createRomanceRollPlan(scene.options.filter((option) => option.profile).length, nextRoll);
+}
+/** Which of a scene's tickets a `# profile:` option reads: its place among the scene's profile options. */
+export const sceneTicketIndex = (scene: Pick<SceneEntry, "options">, optionId: string): number =>
+  scene.options.filter((option) => option.profile).findIndex((option) => option.id === optionId);
 
 /**
  * Apply a choice's tags, before the choice is passed to Ink: money, relationship, flags, clues,
  * memories, the item given or used (recorded in itemUses with the scene and option), and the
- * reaction profile (one roll drawn now; decision 39).
+ * reaction profile, resolved by the ticket the scene drew as it started (decision 39; docs/17 stage 4a).
  */
 export function applyChoiceEffects(state: GameState, sceneId: string, option: SceneOption,
-  nextRoll: () => number = secureRomanceRoll): { state: GameState; profile?: ProfileResult } {
+  ticket?: RomanceRollTicket): { state: GameState; profile?: ProfileResult } {
   let next = applyChoiceTags(state, option, sceneId);
   // A # then: is decided (its move paid) with the choice; it runs when the scene ends (stage 3b, 4.1), after an inserted
   // scene's # on_done: is paid (unless 「また今度」).
@@ -137,10 +170,10 @@ export function applyChoiceEffects(state: GameState, sceneId: string, option: Sc
   if (!option.profile) return { state: next };
   const found = responseProfiles.find((profile) => profile.id === option.profile);
   if (!found) throw new Error("交流のリアクション設定が見つかりません。");
-  const [ticket] = createRomanceRollPlan(1, nextRoll);
+  if (!ticket) throw new Error("恋愛リアクションの乱数が見つかりません。");
   const resolution = resolveRomanceChoice(responseProfileSchema.parse(found), next, ticket);
   next = addRelationship(next, resolution.deltas);
-  return { state: next, profile: { profileId: found.id, result: resolution.result, roll: ticket.reaction } };
+  return { state: next, profile: { profileId: found.id, result: resolution.result, chance: resolution.chance } };
 }
 
 /**
@@ -152,13 +185,18 @@ export function applyDoneEffects(state: GameState, sceneId: string, done: SceneD
   let next = state;
   for (const item of done.items ?? []) if (!(item in next.inventory)) next = { ...next, inventory: { ...next.inventory, [item]: "held" } };
   for (const item of done.use ?? []) if (next.inventory[item] === "held")
-    next = { ...next, inventory: { ...next.inventory, [item]: "used" }, itemUses: { ...next.itemUses, [item]: { encounterId: sceneId } } };
+    next = { ...next, inventory: { ...next.inventory, [item]: "used" }, itemUses: { ...next.itemUses, [item]: { sceneId: sceneId } } };
   next = addFlags(next, done.set);
   next = addClues(next, done.clues);
   next = addRelationship(next, done.rel);
+  next = addCounts(next, done.counts);
+  if (done.clear) next = clearSceneCity(next, sceneId);
   return applyMoney(next, done.money);
 }
 
-/** Whether a scene's done effects change the relationship (the romance progress is evaluated again then). */
+/**
+ * Whether a scene's done effects change the relationship or the number of dates (`# on_done: count dates`; docs/17 stage 4a): the
+ * romance progress is evaluated again then.
+ */
 export const changesRelationship = (done: SceneDone, options: readonly SceneOption[] = []) =>
-  !!done.rel || options.some((option) => option.rel || option.profile);
+  !!done.rel || !!done.counts?.includes("dates") || options.some((option) => option.rel || option.profile);

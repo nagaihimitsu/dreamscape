@@ -1,22 +1,21 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
-import { advanceDate, chooseDate, createGame, finishDate, startDate, type GameState } from "../domain";
+import { playDate, startDate } from "../../tests/fixtures/date-scene";
+import { createGame, type GameState } from "../domain";
+import { advanceScene } from "../domain/scene";
 import { parseGameState } from "./index";
-import { zodIssues } from "../../tests/fixtures/zod-issues";
 
+/** Milan's cafe date (a scene the map starts; docs/17 stage 4b), just started. */
 function started(): GameState {
   return startDate(seedCurrentFreeTime(createGame("晴", "灯")), "milano_cafe_01");
 }
 
-/** Read the open date on (the first option at each choice) until it ends or `stop` holds. */
-function readDate(initial: GameState, stop: (state: GameState) => boolean = () => false): GameState {
+/** Read the open scene on to its first choice. */
+function toChoice(initial: GameState): GameState {
   let state = initial;
-  for (let step = 0; state.activeDate && !stop(state); step++) {
-    expect(step, "the date did not get there").toBeLessThan(200);
-    const active = state.activeDate;
-    state = active.frame.ended ? finishDate(state, state.revision)
-      : active.frame.choices.length ? chooseDate(state, 0, state.revision)
-        : advanceDate(state, state.revision);
+  for (let step = 0; state.activeScene && !state.activeScene.frame.choices.length; step++) {
+    expect(step, "the scene did not get there").toBeLessThan(200);
+    state = advanceScene(state, state.revision);
   }
   return state;
 }
@@ -24,6 +23,7 @@ function readDate(initial: GameState, stop: (state: GameState) => boolean = () =
 describe("saved story consistency", () => {
   it("rejects altered names without rewriting the story snapshot", () => {
     const state = started();
+    expect(state.activeScene?.sceneId).toBe("milano_cafe_01");
     expect(() =>
       parseGameState(JSON.stringify({ ...state, heroineName: "別の名前" })),
     ).toThrow("保存された名前が一致しません。");
@@ -36,50 +36,48 @@ describe("saved story consistency", () => {
     "rejects an undefined %s in the persisted frame",
     (property) => {
       const state = started();
-      const frame = { ...state.activeDate!.frame, [property]: "unregistered" };
+      const frame = { ...state.activeScene!.frame, [property]: "unregistered" };
       expect(() =>
         parseGameState(
           JSON.stringify({
             ...state,
-            activeDate: { ...state.activeDate, frame },
+            activeScene: { ...state.activeScene, frame },
           }),
         ),
       ).toThrow("保存された場面の情報が一致しません。");
     },
   );
 
-  it("rejects a saved choice counter that disagrees with the resolved romance choices", () => {
+  it("rejects saved reaction tickets that disagree with the date's # profile: choices", () => {
+    // One ticket for each # profile: option, drawn as the date started (docs/17 stage 4a).
     const state = started();
-    expect(() =>
-      parseGameState(
-        JSON.stringify({
-          ...state,
-          activeDate: { ...state.activeDate, choiceCount: 1 },
-        }),
-      ),
-    ).toThrow("恋愛リアクションの進行記録が一致しません。");
+    const tickets = state.activeScene!.tickets!;
+    expect(tickets.length).toBeGreaterThan(0);
+    for (const changed of [tickets.slice(1), [...tickets, tickets[0]]])
+      expect(() =>
+        parseGameState(JSON.stringify({ ...state, activeScene: { ...state.activeScene, tickets: changed } })),
+      ).toThrow("場面の保存状態が一致しません。");
   });
 
-  it("rejects a saved choice counter that disagrees with the conversation's Ink turn", () => {
-    // A confession keeps no resolved romance choices (resolutionMode "fixed"), so only the Ink turn can tell.
+  it("rejects a saved choice record that disagrees with the conversation's Ink turn, and a confession without its outcome", () => {
     // The cafe date's reactions use a fixed middle ticket, with which it reaches romance stage 2 and opens the confession.
-    const afterCafe = readDate(startDate(seedCurrentFreeTime(createGame("晴", "灯")), "milano_cafe_01", () => 5000));
+    const afterCafe = playDate(seedCurrentFreeTime(createGame("晴", "灯")), "milano_cafe_01", [], { nextRoll: () => 5000 });
     expect(afterCafe.romanceStage).toBe(2);
-    const confession = readDate(startDate(afterCafe, "milano_confession_01"), (state) => state.activeDate!.frame.choices.length > 0);
-    expect(confession.activeDate).toMatchObject({ dateId: "milano_confession_01", resolutionMode: "fixed", choiceCount: 0, resolvedChoices: [] });
+    // A confession draws no reaction ticket; its outcome is fixed as it starts, from the relationship (docs/17 stage 4a).
+    const confession = toChoice(startDate(afterCafe, "milano_confession_01"));
+    expect(confession.activeScene).toMatchObject({ sceneId: "milano_confession_01", confession: "rejected", chosen: [] });
+    expect(confession.activeScene?.tickets).toBeUndefined();
     expect(parseGameState(JSON.stringify(confession))).toEqual(confession);
     expect(() =>
       parseGameState(
         JSON.stringify({
           ...confession,
-          activeDate: { ...confession.activeDate, choiceCount: 1 },
+          activeScene: { ...confession.activeScene, chosen: [{ optionId: "as_lovers" }] },
         }),
       ),
     ).toThrow("保存された選択回数が一致しません。");
-    // v14 renamed the confession's mode; the v13 name is not part of the format.
-    expect(() =>
-      parseGameState(JSON.stringify({ ...confession, activeDate: { ...confession.activeDate, resolutionMode: "legacy_fixed" } })),
-    ).toThrow(zodIssues({ code: "invalid_value", path: ["activeDate", "resolutionMode"] }));
+    const { confession: _outcome, ...withoutOutcome } = confession.activeScene!;
+    expect(() => parseGameState(JSON.stringify({ ...confession, activeScene: withoutOutcome }))).toThrow("場面の保存状態が一致しません。");
   });
 
   it("keeps unmodified snapshots loadable", () => {

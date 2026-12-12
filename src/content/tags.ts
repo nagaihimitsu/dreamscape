@@ -5,7 +5,6 @@ import { TERM_ID } from "./glossary";
 import { parseMiniGameTag, type MiniGameTag } from "../minigames/tag";
 
 export interface TagContext {
-  effectIds: string[];
   backgroundIds: string[];
   emotionIds: string[];
   /** The album images a line's `# photo:` and `# recall:` may name (album-images.ts); absent: none. */
@@ -79,6 +78,11 @@ export interface StoryTags {
   /** `# cutin: name`: the speaker's name plate over the scene for a moment (the line it is written on only). */
   cutin?: CutInKind;
   /**
+   * `# introduce: <person ID>` (相手の紹介; docs/17 stage 2c): the person's introduction over the scene for a moment, as a
+   * name plate with their role, name and few words (`titleJa`・`nameJa`・`quoteJa` of progression/story.json people).
+   */
+  introduce?: string;
+  /**
    * `# remembered` (2026-11-16 user decision; no value): words the line's speaker said before, heard again in someone's
    * head (the line it is written on only). Written with its `# speaker:` (a person, enemy or the heroine).
    */
@@ -113,7 +117,6 @@ export interface StoryTags {
   ambience?: string;
   /** `# minigame: <game> [auto <outcome>] [prefix <word>] [bg …] [art.<slot> …] [<key> <value>]…`: the choice set right after the line is played (src/minigames/tag.ts). */
   minigame?: MiniGameTag;
-  effects: string[];
 }
 
 /**
@@ -242,7 +245,7 @@ function readSceneTag(key: SceneTagKey, value: string, result: StoryTags): void 
 
 /**
  * The photo a line takes into the album when it is read (src/domain/album.ts): `# photo: <imageId>`, an album image
- * (the author's illustration at a journey's public/assets/album/<imageId>.<ext>, album-images.ts; never credited),
+ * (the author's illustration at a journey's photos/album/<imageId>.<ext>, album-images.ts; never credited),
  * with an optional `# photo_caption: <text>` among the same line's tags. The picture shows large over the scene while
  * the line is on screen (LineStage's PhotoShowLayer; the default since 2026-11-25, `# photo_show: large` says the same);
  * `# photo_show: small` keeps it to the small card under the header, the writer's choice for a line that should not
@@ -306,8 +309,11 @@ function readDelivery(key: "pause" | "shake" | "size", value: string, delivery: 
   return { ...delivery, large: true };
 }
 
-/** What a battle's call choice asks the game for (modules.ink: `-> quiz(n) ->`, `-> reasoning ->`; stage 5). */
-export const STORY_CALLS = ["quiz", "reasoning"] as const;
+/**
+ * What a scene's call choice asks the game for (modules.ink: `-> quiz(n) ->`, `-> reasoning ->`; stage 5; `-> observe ->`, the
+ * observation of the scene's `# observe:` landmark, docs/17 stage 3a).
+ */
+export const STORY_CALLS = ["quiz", "reasoning", "observe"] as const;
 export type StoryCall = (typeof STORY_CALLS)[number];
 
 /**
@@ -344,12 +350,16 @@ function checkUnnamed(tags: StoryTags, context: TagContext): void {
       `書いてください（# unnamed: ${tags.speakerPersonId} has no callJa）。`);
 }
 
+/** Why `# effect:` stops (docs/17 stage 4: the date effect catalog is gone); a choice's tags say what it does. */
+export const EFFECT_TAG_GONE = "# effect: はなくなりました（2026-12-09、docs/17 段階4）。選択の効果は、選択肢の札 # rel:・# profile:・# memory: などで書きます" +
+  "（# effect: was removed with the date effect catalog）。";
+
 /** Interpret Ink's official currentTags/choice.tags output, never Ink source. */
 export function parseStoryTags(
   tags: readonly string[],
   context: TagContext,
 ): StoryTags {
-  const result: StoryTags = { effects: [] };
+  const result: StoryTags = {};
   let caption: string | undefined;
   let show: PhotoShow | undefined;
   for (const tag of tags) {
@@ -387,11 +397,8 @@ export function parseStoryTags(
       throw new Error(`# unnamed には値を書きません。# unnamed だけを1行に書いてください（# unnamed takes no value: ${tag}）。`);
     if (separator < 1 || !value) throw new Error(`Invalid story tag: ${tag}`);
     if (key === "effect") {
-      if (!context.effectIds.includes(value))
-        throw new Error(`Unknown effect: ${value}`);
-      if (result.effects.includes(value))
-        throw new Error(`Duplicate effect tag: ${value}`);
-      result.effects.push(value);
+      // The date effect catalog was removed with the dates (docs/17 stage 4).
+      throw new Error(EFFECT_TAG_GONE);
     } else if (key === "speaker") {
       const reserved = (RESERVED_SPEAKERS as readonly string[]).includes(value);
       if (!reserved && (!/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value))))
@@ -409,6 +416,11 @@ export function parseStoryTags(
         throw new Error(`Unknown leave: ${value} (heroine, enemy, or a person of progression/story.json people; the narrator and the player never stand on the stage)`);
       if (result.leave?.includes(value)) throw new Error(`Duplicate leave tag: ${value}`);
       result.leave = [...(result.leave ?? []), value];
+    } else if (key === "introduce") {
+      if (RESERVED_SPEAKERS.includes(value as never) || !/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value)))
+        throw new Error(`# introduce: ${value}：紹介できるのは人物の欄（::: person）で登録した人です（introduce a person of progression/story.json people）。`);
+      if (result.introduce) throw new Error(`1つの行に # introduce: が2つあります：${value}。1つにしてください（Duplicate introduce tag）。`);
+      result.introduce = value;
     } else if (key === "together") {
       const names = readTogether(value, context.personIds);
       if (result.together) throw new Error(`1つの行に # together: が2つあります：${value}。1つにしてください（Duplicate together tag）。`);
@@ -481,7 +493,7 @@ export function parseStoryTags(
       result.delivery = readDelivery(key, value, result.delivery ?? {});
     } else if (key === "photo") {
       if (!context.photoIds?.includes(value))
-        throw new Error(`Unknown photo image: ${value} (name an album image: the file name of public/assets/album/<ID>.webp, .png, .jpg or .jpeg of the story's journey)`);
+        throw new Error(`Unknown photo image: ${value} (name an album image: the file name of photos/album/<ID>.webp, .png, .jpg or .jpeg of the story's journey)`);
       if (result.photo) throw new Error("Duplicate photo tag");
       result.photo = { imageId: value };
     } else if (key === "photo_caption") {
@@ -500,7 +512,7 @@ export function parseStoryTags(
           throw new Error(`Unknown person in photo_with: ${personId} (a person of progression/story.json people)`);
     } else if (key === "recall") {
       if (!context.photoIds?.includes(value))
-        throw new Error(`Unknown recall image: ${value} (name an album image, as # photo: does: the file name of public/assets/album/<ID>.webp, .png, .jpg or .jpeg)`);
+        throw new Error(`Unknown recall image: ${value} (name an album image, as # photo: does: the file name of photos/album/<ID>.webp, .png, .jpg or .jpeg)`);
       if (result.recall) throw new Error("Duplicate recall tag");
       result.recall = value;
     } else if (key === "voice") {
@@ -560,9 +572,9 @@ export function parseStoryTags(
         throw new Error(`# minigame: ${value}: no mini-game in a confession date or her answer to a deferral: her answer must never look decided by skill or luck ` +
           "(docs/13 1.4); write it in a scene before or after it (# at: date <the confession>)");
       if (context.miniGames === false)
-        throw new Error(`# minigame: ${value}: a mini-game runs at a choice set of a scene written in a place file (stories/places/: a date, ` +
+        throw new Error(`# minigame: ${value}: a mini-game runs at a choice set of a scene written in a place file (a scenario of cities/<city>/ or journey.ink: a date, ` +
           "a talk or encounter, a guide, an arrival, an epilogue, a tour leg or a battle's talk, in its knot or a helper knot it calls), " +
-          "not in a catalog encounter, a one-scene date, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
+          "not in a catalog encounter, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
       if (result.minigame) throw new Error("Duplicate minigame tag");
       result.minigame = parseMiniGameTag(value, context);
     } else if (key === "ap") {
@@ -586,6 +598,10 @@ export function parseStoryTags(
     throw new Error("# cutin: name shows the speaker's name: write # speaker: enemy or # speaker: <person ID> on the same line");
   if (result.cutin && (result.phone || result.letter))
     throw new Error("# cutin: name is for a line said in the scene, not a phone message or a letter");
+  if (result.introduce && result.cutin)
+    throw new Error("# introduce: と # cutin: name は同じ行に書けません。紹介の札が名札を兼ねます（# introduce: with # cutin: name）。");
+  if (result.introduce && (result.phone || result.letter))
+    throw new Error("# introduce: は場面の中で会う人の紹介です。携帯（# phone:）と手紙（# letter:）の行には書けません（# introduce: is not for a phone message or a letter）。");
   if (result.remembered) checkRemembered(result);
   if (result.unnamed) checkUnnamed(result, context);
   if (result.itemShow && result.itemOut)

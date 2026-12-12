@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cityContents, getTour, scenes, tours } from "../content";
 import { journeys } from "../content/journeys";
-import { cityStart, completedCity, finishEpisode, newJourney, playBattleToResult } from "../dev/scenario-builders";
+import { cityStart, completedCity, finishMapScene, newJourney, openLandmarkScene, playLandmarkScene, sceneCallStep } from "../dev/scenario-builders";
 import { installTourTestCity, testTour } from "../dev/test-tours";
-import { startBattle } from "./battle";
-import { leaveBattleResult } from "./chapter";
 import { canDepart, getPlayerDeparture } from "./city-travel";
 import { validateGameState, type GameState } from "./game";
 import { planThen } from "./occasion";
@@ -33,16 +31,16 @@ function act(state: GameState, action: PlayerAction): GameState {
 const offered = (state: GameState, kind: PlayerAction["kind"]) => listPlayerActions(state).filter((action) => action.kind === kind);
 const book = (state: GameState, offerId: string = testTour.desk.id) => act(state, { kind: "book_tour", tourId: testTour.tourId, offerId });
 const rest = (state: GameState) => act(state, offered(state, "rest")[0]);
-/** Play the open scenes until `done` holds: guides closed, observations left, battles won, encounters with their first choice. */
+/** Play the open scenes until `done` holds: observations left, quizzes answered right, encounters with their first choice. */
 function playUntil(initial: GameState, done: (state: GameState) => boolean): GameState {
   let state = initial;
   for (let step = 0; !done(state); step++) {
     expect(step, "the scene did not reach its end").toBeLessThan(300);
-    if (state.activeBattle && state.activeBattle.phase !== "result") { state = playBattleToResult(state); continue; }
+    const called = sceneCallStep(state);
+    if (called) { state = validateGameState(called); continue; }
     const actions = listPlayerActions(state);
     const first = (...kinds: PlayerAction["kind"][]) => kinds.map((kind) => actions.find((action) => action.kind === kind)).find(Boolean);
-    const action = first("guide_choose", "guide_next", "observation_next", "encounter_answer", "encounter_choose", "encounter_finish",
-      "encounter_next", "battle_leave", "epilogue_choose", "epilogue_next");
+    const action = first("observation_next", "scene_choose", "scene_finish", "scene_next");
     expect(action, `no action to go on with: ${actions.map((item) => item.kind).join(", ")}`).toBeDefined();
     state = act(state, action!);
   }
@@ -50,21 +48,30 @@ function playUntil(initial: GameState, done: (state: GameState) => boolean): Gam
 }
 /** The start of the sample city: the arrival read, free time at the hotel at 09:00 on day 1. */
 const start = () => validateGameState(newJourney(testTour.journeyId));
-/** Visit the clock tower first (its episode played), so the hotel's morning scene (not visited the clock tower) does not run. */
-const afterClockTower = () => finishEpisode(start(), "smp_mihon_main_clock_tower");
+/**
+ * Visit the clock tower first (its scene played, with the bell's scene after it), so the hotel's morning scene (not visited the
+ * clock tower) does not run, and spend that night: the bell's night scene (the night after the bell, before the sleep) runs then,
+ * so no hotel scene runs on the tour's night. Free time at the hotel on day 2.
+ */
+const afterClockTower = () => {
+  const visited = finishMapScene(start(), "smp_mihon_main_clock_tower_battle");
+  const night = rest(visited);
+  expect(night.activeScene?.sceneId).toBe("smp_mihon_hotel_bell_night");
+  return playUntil(night, (state) => !state.occasion && !state.activeScene);
+};
 /**
  * The sample city's finale played without the tour (the clock tower, special B, the finale from the map), up to the scene after its
  * result: `to_epilogue` reads the epilogue (its then:), `stay` stays in the city. `booking` books first, at the hotel desk.
  */
 function clearWithoutTour(option: "to_epilogue" | "stay", booking = false): GameState {
-  let state = finishEpisode(start(), "smp_mihon_main_clock_tower");
+  let state = afterClockTower();
   if (booking) state = book(state);
-  state = playUntil(playBattleToResult(validateGameState(startBattle(state, "smp_mihon_special_b_market"))), (current) => !current.activeBattle && !current.occasion);
-  state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale")!);
-  state = playUntil(state, (current) => current.activeEncounter?.encounterId === "smp_mihon_after_finale");
-  const choice = state.activeEncounter!.frame.choices.find((item) => item.optionId === option)!;
-  return playUntil(act(state, { kind: "encounter_choose", index: choice.index }),
-    (current) => !current.occasion && !current.activeEpilogue && !current.activeEncounter);
+  state = playLandmarkScene(state, "smp_mihon_special_b_market");
+  state = act(state, offered(state, "travel").find((action) => action.kind === "travel" && action.eventId === "smp_mihon_finale_battle")!);
+  state = playUntil(state, (current) => current.activeScene?.sceneId === "smp_mihon_after_finale");
+  const choice = state.activeScene!.frame.choices.find((item) => item.optionId === option)!;
+  return playUntil(act(state, { kind: "scene_choose", index: choice.index }),
+    (current) => !current.occasion && !current.activeScene);
 }
 
 describe("tour offers and booking (tour stage 2a)", () => {
@@ -78,7 +85,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
       { kind: "book_tour", tourId: testTour.tourId, offerId: "web" }]);
     // Away from the hotel only the website sells it.
     const away = act(state, { kind: "travel", eventId: "smp_mihon_special_b_market", mode: "walk" });
-    const atMarket = playUntil(away, (current) => !current.activeTourism && !current.activeBattle && !current.activeEncounter && !current.occasion);
+    const atMarket = playUntil(away, (current) => !current.activeScene && !current.occasion);
     expect(atMarket.travel.currentPlaceId).toBe("mihon_market");
     expect(getTourOffers(atMarket).map((choice) => choice.offer.id)).toEqual(["web"]);
   });
@@ -86,12 +93,11 @@ describe("tour offers and booking (tour stage 2a)", () => {
   it("lists nothing during a scene, with a tour booked, after it is finished, or while its event is locked or done", () => {
     install();
     const state = start();
-    expect(getTourOffers(validateGameState(startBattle(state, "smp_mihon_special_b_market")))).toEqual([]);
+    expect(getTourOffers(openLandmarkScene(state, "smp_mihon_special_b_market"))).toEqual([]);
     expect(getTourOffers(book(state))).toEqual([]);
     expect(getTourOffers({ ...state, completedTourIds: [testTour.tourId] })).toEqual([]);
-    // The event step's battle played outside a tour (a builder or Debug state): the tour is not offered.
-    const played = playBattleToResult(validateGameState(startBattle(state, testTour.eventId)));
-    expect(getTourOffers(leaveBattleResult(played, played.revision))).toEqual([]);
+    // The event step's quiz scene played outside a tour (a builder or Debug state): the tour is not offered.
+    expect(getTourOffers(playLandmarkScene(state, testTour.eventId))).toEqual([]);
     // A condition of the tour or of an offer.
     const tour = getTour(testTour.tourId)!;
     tour.when = { cityCompleted: testTour.cityId };
@@ -140,11 +146,10 @@ describe("tour offers and booking (tour stage 2a)", () => {
 
   it("keeps back the event steps' main-part payments from the booking on (the morning's visit can always pay them)", () => {
     install();
-    // The library battle pays 30 when first finished (its knot's # on_done: money -30, patched in: the battle's own scene in
-    // the sample's place file, the one the game reads for the battle).
+    // The library's quiz scene pays 30 when first finished (its knot's # on_done: money -30, patched in).
     const list = scenes as typeof scenes[number][];
-    const index = list.findIndex((scene) => scene.main && "battle" in scene.main && scene.main.battle === testTour.eventId);
-    if (index < 0) throw new Error(`Expected the scene of battle ${testTour.eventId}`);
+    const index = list.findIndex((scene) => scene.id === testTour.eventId);
+    if (index < 0) throw new Error(`Expected the quiz scene ${testTour.eventId}`);
     const original = list[index];
     list[index] = { ...structuredClone(original), done: { money: -30 } };
     try {
@@ -163,7 +168,7 @@ describe("tour offers and booking (tour stage 2a)", () => {
 });
 
 describe("the tour day (tour stage 2a)", () => {
-  it("starts in the night's action, moves by its legs without fare or ride, and opens the visit without admission", () => {
+  it("starts in the night's action, moves by its legs without fare or ride, and opens the map scene without admission", () => {
     install();
     const booked = book(afterClockTower());
     const morning = rest(booked);
@@ -172,23 +177,24 @@ describe("the tour day (tour stage 2a)", () => {
     expect(morning.travelBudget).toBe(booked.travelBudget);
     expect(morning.tour).toEqual({ status: "running", tourId: testTour.tourId, offerId: "hotel_desk", pricePaid: 10, bookedDay: booked.travel.day,
       contentHash: tourFingerprint(getTour(testTour.tourId)!), step: 1 });
-    expect(morning.occasion).toMatchObject({ kind: "visit", eventId: testTour.eventId, landmarkId: testTour.placeId });
-    expect(morning.visitedLandmarkIds).toContain(testTour.placeId);
+    expect(morning.occasion).toMatchObject({ kind: "scene", eventId: testTour.eventId, sceneId: testTour.eventId });
     expect(tourLegsBetween(booked, morning).map((leg) => leg.id)).toEqual(["out"]);
-    expect(morning.activeTourism?.phase).toBe("guide");
+    // The map event's scene: the landmark's (its guide, observation and quiz; docs/17 stages 3b, 3c-2).
+    expect(morning.activeScene?.sceneId).toBe(testTour.eventId);
   });
 
-  it("goes back to the hotel after the visit: 「ツアーを続ける」, the back leg, the end at the schedule's last minute", () => {
+  it("goes back to the hotel after the visit: the back leg, the end at the schedule's last minute", () => {
     install();
     const morning = rest(book(afterClockTower()));
-    const result = playUntil(morning, (state) => state.activeBattle?.phase === "result");
-    expect(resultExitLabel(result)).toBe("ツアーを続ける");
-    const back = act(result, offered(result, "battle_leave")[0]);
+    // A result screen on the tour (the 「交際開始」 screen) names its exit 「ツアーを続ける」.
+    expect(resultExitLabel(morning)).toBe("ツアーを続ける");
+    // The visit's quiz scene ends with its last line; the tour goes on to its back leg.
+    const back = playUntil(morning, (state) => state.tour === null);
     expect(back.tour).toBeNull();
     expect(back.completedTourIds).toEqual([testTour.tourId]);
     expect(back.travel).toMatchObject({ currentPlaceId: testTour.hotelPlaceId, minute: tourSchedule(getTour(testTour.tourId)!).at(-1)!.end, returnReserve: 0, activeEvent: null });
     expect(back.occasion).toBeNull();
-    expect(tourLegsBetween(result, back).map((leg) => leg.id)).toEqual(["back"]);
+    expect(tourLegsBetween(morning, back).map((leg) => leg.id)).toEqual(["back"]);
     // The tour is not offered again.
     expect(getTourOffers(back)).toEqual([]);
   });
@@ -208,7 +214,7 @@ describe("the tour day (tour stage 2a)", () => {
     const booked = book(start());
     const morning = rest(booked);
     // 見本の街's morning scene (not visited the clock tower yet) runs first: the tour is still booked, the day is the next one.
-    expect(morning.activeEncounter?.encounterId).toBe("smp_mihon_hotel_morning");
+    expect(morning.activeScene?.sceneId).toBe("smp_mihon_hotel_morning");
     expect(morning.tour).toMatchObject({ status: "booked", bookedDay: booked.travel.day });
     expect(morning.travel.day).toBe(booked.travel.day + 1);
     expect(continueTour(morning, roll)).toBe(morning);
@@ -218,18 +224,18 @@ describe("the tour day (tour stage 2a)", () => {
     expect(started.occasion?.eventId).toBe(testTour.eventId);
   });
 
-  it("does not run a then: of the hotel's scenes on the booked morning (A20) and refuses both then: forms during the tour", () => {
+  it("does not run a then: of the hotel's scenes on the booked morning (A20) and refuses both then: forms (a move, a scene) during the tour", () => {
     install({ required: false });
-    // The city cleared without the tour, its epilogue still to come: the last morning's scene (+2, then: epilogue) waits for the night.
+    // The finale played without the tour, its epilogue still to come: the last morning's scene (+2, then: the epilogue) waits for the night.
     const state = clearWithoutTour("stay");
-    expect(state.completedCityIds).toContain(testTour.cityId);
+    expect(state.completedCityIds).not.toContain(testTour.cityId);
     // At the clock tower after the finale: the website sells it (the desk is at the hotel).
     const morning = rest(book(state, "web"));
-    expect(morning.activeEncounter?.encounterId).toBe("smp_mihon_last_morning");
-    expect(planThen(morning, { epilogue: true }, "smp_mihon_last_morning")).toEqual({ ok: "still" });
+    expect(morning.activeScene?.sceneId).toBe("smp_mihon_last_morning");
+    expect(planThen(morning, { scene: "smp_mihon_epilogue" }, "smp_mihon_last_morning")).toEqual({ ok: "still" });
     const toured = playUntil(morning, (current) => current.tour?.status === "running");
-    expect(toured.activeEpilogue).toBeNull();
-    expect(planThen(toured, { epilogue: true }, "x")).toEqual({ ok: false, reason: "ツアーの途中ではエピローグに進めません。" });
+    expect(toured.activeScene?.sceneId).not.toBe("smp_mihon_epilogue");
+    expect(planThen(toured, { scene: "smp_mihon_epilogue" }, "x")).toEqual({ ok: false, reason: "ツアーの途中では、ほかの場面へ続けられません。" });
     expect(planThen(toured, { move: testTour.hotelPlaceId }, "x")).toEqual({ ok: false, reason: "ツアーの途中では移動できません。" });
   });
 
@@ -264,13 +270,12 @@ describe("the departure waits for a booked or running tour (tour stage 2a)", () 
   it("a journey that moves on after the epilogue waits in free time and departs in the action that ends the tour", () => {
     install({ required: false, nextCity: true, cityTransition: "after_epilogue" });
     const waiting = clearedWithBooking();
-    expect(waiting.viewedEpilogueCityIds).toContain(testTour.cityId);
+    expect(waiting.completedCityIds).toContain(testTour.cityId);
     expect(waiting.currentCityId).toBe(testTour.cityId);
     expect(canDepart(waiting)).toBe(false);
     const morning = rest(waiting);
     expect(morning.tour?.status).toBe("running");
-    const result = playUntil(morning, (state) => state.activeBattle?.phase === "result");
-    const left = act(result, offered(result, "battle_leave")[0]);
+    const left = playUntil(morning, (state) => state.tour === null);
     expect(left.currentCityId).toBe("test_city");
     expect(left.completedTourIds).toEqual([testTour.tourId]);
     expect(left.tour).toBeNull();

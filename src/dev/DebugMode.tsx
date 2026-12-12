@@ -12,7 +12,7 @@ import {
   type DebugDataMode, type DebugQuery,
 } from "./debug-query";
 import {
-  createDebugState, debugSceneLocation, debugTargets, defaultDebugCityId, defaultDebugSettings, firstDebugTarget, resolveDebugLaunch,
+  debugSceneLocation, debugTargets, defaultDebugCityId, defaultDebugSettings, firstDebugTarget, openDebugScene, resolveDebugLaunch,
   type DebugScene, type DebugSettings,
 } from "./debug-state";
 import { rollTickets } from "./scenario-builders";
@@ -22,8 +22,8 @@ import { OccasionCandidatesView } from "./OccasionCandidatesView";
 import { SnsDebugView } from "./SnsDebugView";
 import { EffectsRoom } from "./EffectsRoom";
 import { MiniGameRoom } from "./MiniGameRoom";
-import { debugClueGroups, debugClueIds, debugEpisodes, debugFlagGroups, debugFlagIds, debugPersonGroups } from "./debug-edits";
-import { DebugClockFields, DebugClueChooser, DebugEditDialog, DebugEpisodeChooser, DebugFlagChooser, DebugMetChooser, DebugStageField } from "./DebugStateTools";
+import { debugClueGroups, debugClueIds, debugFlagGroups, debugFlagIds, debugPersonGroups, debugStories } from "./debug-edits";
+import { DebugClockFields, DebugClueChooser, DebugEditDialog, DebugFlagChooser, DebugMetChooser, DebugStageField, DebugStoryChooser } from "./DebugStateTools";
 import "./debug-mode.css";
 
 type MemoryStorage = { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void };
@@ -63,9 +63,9 @@ export default function DebugMode() {
   const flagGroups = useMemo(() => debugFlagGroups(cityId), [cityId, dataMode]);
   const clueGroups = useMemo(() => debugClueGroups(cityId), [cityId, dataMode]);
   const personGroups = useMemo(() => debugPersonGroups(cityId), [cityId, dataMode]);
-  const cityEpisodes = useMemo(() => debugEpisodes(cityId), [cityId, dataMode]);
+  const cityStories = useMemo(() => debugStories(cityId), [cityId, dataMode]);
   const [session, setSession] = useState<Session | null>(null);
-  // The Debug bar's 「フラグ・時刻・段階・人」 (DebugEditDialog) and its way into the running game (GameApp sets it).
+  // The Debug bar's 「フラグ・時刻・予算・段階・人」 (DebugEditDialog) and its way into the running game (GameApp sets it).
   const [editing, setEditing] = useState(false);
   const [panelsOpen, setPanelsOpen] = useState(false);
   const gameAccess = useRef<DebugGameAccess | null>(null);
@@ -110,23 +110,26 @@ export default function DebugMode() {
   function update(next: DebugSettings) {
     // A tour's step (scene=tour; only a launch URL sets it) belongs to that tour: another scene or tour drops it. The flags,
     // clues and people chosen belong to the city's journey (another city keeps those of its journey); the day and time, to any scene.
-    // The episodes finished first belong to the city, from the journey's start (a cleared city has finished them all).
-    const { step: _step, episodes, ...rest } = next;
-    const keepEpisodes = !!episodes?.length && next.cityId === settings.cityId && next.progress === "initial";
+    // The 話 played first belong to the city, from the journey's start (a cleared city has played them all).
+    const { step: _step, stories, ...rest } = next;
+    const keepStories = !!stories?.length && next.cityId === settings.cityId && next.progress === "initial";
     const keepStep = !next.step || (next.scene === "tour" && next.id === settings.id && next.cityId === settings.cityId);
     const offered = next.flags?.length && next.cityId !== settings.cityId ? debugFlagIds(next.cityId ?? defaultDebugCityId) : null;
     const offeredClues = next.clues?.length && next.cityId !== settings.cityId ? debugClueIds(next.cityId ?? defaultDebugCityId) : null;
     const offeredPeople = next.met?.length && next.cityId !== settings.cityId
       ? debugPersonGroups(next.cityId ?? defaultDebugCityId).flatMap((group) => group.people.map((person) => person.id)) : null;
-    setSettings({ ...rest, ...(keepStep && next.step ? { step: next.step } : {}), ...(keepEpisodes ? { episodes } : {}),
+    setSettings({ ...rest, ...(keepStep && next.step ? { step: next.step } : {}), ...(keepStories ? { stories } : {}),
       ...(offered ? { flags: next.flags!.filter((flag) => offered.includes(flag)) } : {}),
       ...(offeredClues ? { clues: next.clues!.filter((clue) => offeredClues.includes(clue)) } : {}),
       ...(offeredPeople ? { met: next.met!.filter((person) => offeredPeople.includes(person)) } : {}) });
     setCopyMessage("");
   }
-  /** Open `next` (a prototype city's map, else its scene in fresh memory storage); throws a message. */
-  function openScene(mode: DebugDataMode, next: DebugSettings) {
-    const target = next.cityId ?? defaultDebugCityId;
+  /**
+   * Open `chosen` (a prototype city's map, else its scene in fresh memory storage; an encounter the cleared city will not
+   * start, with the settings that start it, shown in the panel: openDebugScene); throws a message.
+   */
+  function openScene(mode: DebugDataMode, chosen: DebugSettings) {
+    const target = chosen.cityId ?? defaultDebugCityId;
     const city = getCityContent(target).city;
     if (city.productionStatus === "prototype") {
       const search = debugQueryString(mapQuery(mode, target));
@@ -134,7 +137,8 @@ export default function DebugMode() {
       showInAddressBar(search);
       return;
     }
-    const state = createDebugState(next);
+    const { settings: next, state } = openDebugScene(chosen);
+    if (next !== chosen) setSettings(next);
     const storage = newStorage();
     const result = saveGame(storage, state);
     if (!result.ok) throw new Error(result.message);
@@ -224,7 +228,7 @@ export default function DebugMode() {
       {!shot.on && <header className="debug-session-bar">
         <div><strong>Debug · 通常セーブとは別</strong><span data-testid="debug-place">開始地点: {session.info.location}</span></div>
         <button type="button" aria-expanded={panelsOpen} aria-controls={DEBUG_PANEL_SLOT} onClick={() => setPanelsOpen(!panelsOpen)}><span className="debug-bar-keep">候補</span></button>
-        <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">段階・人</span></button>
+        <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">予算・段階・人</span></button>
         <button type="button" onClick={backToSettings}><span className="debug-bar-keep">場面の選択へ</span><wbr /><span className="debug-bar-keep">戻る</span></button>
       </header>}
       {!shot.on && <div id={DEBUG_PANEL_SLOT} className="debug-panel-sheet" hidden={!panelsOpen} />}
@@ -301,8 +305,8 @@ export default function DebugMode() {
             <option value="positive">成功寄り（抽選値 0）</option><option value="negative">失敗寄り（抽選値 9999）</option>
           </select>
         </label>
-        {settings.progress === "initial" && <DebugEpisodeChooser episodes={cityEpisodes} cityNameJa={getCityContent(cityId).city.nameJa}
-          chosen={settings.episodes ?? []} onChange={(episodes) => update({ ...settings, episodes })} />}
+        {settings.progress === "initial" && <DebugStoryChooser stories={cityStories} cityNameJa={getCityContent(cityId).city.nameJa}
+          chosen={settings.stories ?? []} onChange={(stories) => update({ ...settings, stories })} />}
         <DebugFlagChooser groups={flagGroups} cityId={cityId} chosen={settings.flags ?? []} onChange={(flags) => update({ ...settings, flags })} />
         <DebugClueChooser groups={clueGroups} cityId={cityId} chosen={settings.clues ?? []} onChange={(clues) => update({ ...settings, clues })} />
         <DebugMetChooser groups={personGroups} cityId={cityId} chosen={settings.met ?? []} onChange={(met) => update({ ...settings, met })} />

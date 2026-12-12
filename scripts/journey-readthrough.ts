@@ -1,16 +1,14 @@
 import { storyFrom } from "./ink-story";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
-import { knotAddress } from "../src/content/story-address";
-import { landmarkParts, type VisitPart } from "../src/content/tourism-schemas";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
 import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
 import { latinNameValues } from "./ink-validation";
 
 // journey:readthrough (the unified event design, stage 3a, 3.3): a tool for reading a journey's
-// script, not a build check. For every landmark visit (and, stage 4, every other moment a scene is
-// placed at: a date, the finale, the epilogue, the hotel, a trip…): the order table of its moment (the inserted
-// scenes before the main part, the main part, those while observing, those after it) and, for every
+// script, not a build check. For every moment a scene is placed at (stage 4: a map scene (a date among them), the epilogue, the hotel, a
+// trip, an observation…; docs/17 stage 3c-2: no landmark visits): the order table of its moment (the inserted
+// scenes before the main part, the main part, those after it) and, for every
 // scene in that order, its lines path by path (each choice taken; every cond("…") read false, then
 // true; at most `maxPaths` paths a scene), so a reader can follow a play order and find what one
 // scene says that another contradicts. Pure: it reads the generated scene list and stories.
@@ -18,29 +16,17 @@ import { latinNameValues } from "./ink-validation";
 export type ReadthroughInput = {
   scenes: GeneratedScenes["scenes"];
   stories: Readonly<Record<string, string>>;
-  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string; observation?: boolean; order?: readonly VisitPart[] }[];
   cityIds: readonly string[];
-  /** The map events by place (stage 4: `place <place>` runs at the visits, the dates and the finale there). */
+  /** The map events by place (stage 4: `place <place>` runs at the map scenes there). */
   events?: readonly MapEvent[];
   context: TagContext;
   maxPaths?: number;
 };
-/** A map event at a place: the landmark its visit opens, the date it is or the city whose finale it is. */
-export type MapEvent = { placeId: string; landmarkId?: string; dateId?: string; finaleCityId?: string };
+/** A map event at a place: the scene it starts (docs/17 stages 3c-1, 3c-2; a date's: 4b). */
+export type MapEvent = { placeId: string; sceneId?: string };
 
 const position = (scene: SceneEntry) =>
   typeof scene.priority === "string" ? scene.priority : typeof scene.priority === "number" ? (scene.priority > 0 ? `+${scene.priority}` : String(scene.priority)) : "0";
-
-/**
- * The order of a landmark's visit: negative, then while observing, then positive (the same priority: file, then written order).
- * `visit any` (pass the scenes of the landmark's city) and `place <place>` of the landmark's place (`events`) run there too.
- */
-export function visitTable(scenes: readonly SceneEntry[], landmarkId: string, events: readonly MapEvent[] = []): SceneEntry[] {
-  const own = scenes.filter((scene) => scene.at.some((moment) => "visit" in moment ? moment.visit === landmarkId || moment.visit === "any"
-    : "place" in moment && events.some((event) => event.placeId === moment.place && event.landmarkId === landmarkId)));
-  const rank = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority : 0);
-  return [...own].sort((left, right) => rank(left) - rank(right) || (left.story.storyId < right.story.storyId ? -1 : left.story.storyId > right.story.storyId ? 1 : left.order - right.order));
-}
 
 /**
  * A scene's lines, path by path (choices labelled), with every cond text false and then true, and for each value of the
@@ -101,47 +87,20 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
   const out: string[] = [];
   const max = input.maxPaths ?? 12;
   const events = input.events ?? [];
-  for (const cityId of input.cityIds) for (const landmark of input.landmarks.filter((item) => item.cityId === cityId)) {
-    const order = visitTable(input.scenes.filter((scene) => scene.cityId === cityId), landmark.id, events);
-    out.push(`${landmark.nameJa}  visit ${landmark.id}`);
-    const show = (scene: SceneEntry) => out.push(`  ${position(scene).padStart(13)}  ${scene.id}  ${scene.kind}` +
-      `${scene.when ? `  when: ${JSON.stringify(scene.when)}` : ""}${scene.repeat === "always" ? "  repeat: always" : ""}`);
-    for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority < 0)) show(scene);
-    // The main parts the landmark has, in its order (tourism catalog `order`, `observation: false`).
-    for (const part of landmarkParts(landmark)) {
-      if (part === "guide") out.push(`              0  〔案内〕${landmark.guideStoryId}  初めての訪問だけ`);
-      if (part === "observe") {
-        out.push("              0  〔観察〕「進む」まで止まる");
-        for (const scene of order.filter((item) => item.priority === "after observe")) show(scene);
-      }
-      if (part === "battle") out.push(`              0  〔バトル〕${landmark.battleId}`);
-    }
-    for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
-    out.push(`  本筋の前に流れうる差し込みの場面：${order.filter((item) => typeof item.priority === "number" && item.priority < 0).length}`, "");
-    for (const scene of order) {
-      const compiled = input.stories[scene.story.storyId];
-      if (!compiled) continue;
-      out.push(`  ── ${scene.id}（${scene.story.knot ? knotAddress(scene.story.storyId, scene.story.knot) : scene.story.storyId}）`);
-      scenePaths(scene, compiled, input.context, max).forEach((path, index) => {
-        out.push(`    〔道 ${index + 1}〕`, ...path.map((line) => `      ${line}`));
-      });
-      out.push("");
-    }
-  }
-  // Stage 4: the other moments of each city (a date, the finale, the epilogue, the departure, an arrival, the hotel, a trip, a ticket counter).
-  // `place <place>` runs at the visits (above), the dates and the finale there: it is listed in their tables.
+  // Stage 4: the moments of each city (a map scene, the epilogue, the departure, an arrival, the hotel, a trip, a ticket
+  // counter). `place <place>` runs at the map scenes there: it is listed in their tables.
   for (const cityId of input.cityIds) {
     const moments = new Map<string, SceneEntry[]>();
     for (const scene of input.scenes.filter((item) => item.cityId === cityId)) for (const at of scene.at) {
-      if ("visit" in at) continue;
       const keys = "place" in at ? events.filter((event) => event.placeId === at.place).flatMap((event) =>
-        event.dateId ? [`date ${event.dateId}`] : event.finaleCityId === cityId ? [`finale ${cityId}`] : [])
+        event.sceneId ? [`scene ${event.sceneId}`] : [])
         : [Object.entries(at).map(([name, value]) => `${name} ${value}`).join(" ")];
       for (const key of keys) if (!moments.get(key)?.includes(scene)) moments.set(key, [...(moments.get(key) ?? []), scene]);
     }
-    const main: Record<string, string> = { date: "〔デート〕（告白なら「交際開始」の画面）", finale: "〔フィナーレのバトル〕", epilogue: "〔エピローグ〕", depart: "〔出発：品物を置いていく → 次の都市〕",
+    const main: Record<string, string> = { scene: "〔その場面〕（告白の場面で受け入れられたら「交際開始」の画面）", depart: "〔出発：品物を置いていく → 次の都市〕",
       arrive: "〔ロゴ〕→〔到着の会話〕", hotel: "〔眠る〕", trip: "〔移動〕", ticket: "〔入場〕",
-      tour: "〔ツアーの行程：区間は語り（tour_leg）→ after leg → 移動、見学は訪問〕" };
+      tour: "〔ツアーの行程：区間は移動の前の場面（番号の順）→ 移動、見学はその場面〕",
+      observe: "〔観察の「進む」：場面は番号の順に1つずつ、終わると観察に戻る〕" };
     for (const [key, own] of moments) {
       const rank = (scene: SceneEntry) => (typeof scene.priority === "number" ? scene.priority : 0);
       const order = [...own].sort((left, right) => rank(left) - rank(right) || (left.story.storyId < right.story.storyId ? -1 : left.story.storyId > right.story.storyId ? 1 : left.order - right.order));
@@ -149,7 +108,10 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
       const show = (scene: SceneEntry) => out.push(`  ${position(scene).padStart(13)}  ${scene.id}  ${scene.kind}` +
         `${scene.when ? `  when: ${JSON.stringify(scene.when)}` : ""}${scene.then ? `  then: ${JSON.stringify(scene.then)}` : ""}${scene.repeat === "always" ? "  repeat: always" : ""}`);
       for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority < 0)) show(scene);
-      out.push(`              0  ${main[key.split(" ")[0]] ?? ""}`);
+      // A scene the map starts that opens an observation (`# observe:`; docs/17 stage 3a): the scenes met there are in its table.
+      const observes = key.startsWith("scene ") ? input.scenes.find((scene) => scene.id === key.slice("scene ".length))?.observe : undefined;
+      out.push(`              0  ${main[key.split(" ")[0]] ?? ""}` +
+        `${observes ? `（観察：-> observe -> で「進む」まで止まる。そこで起きる場面は observe ${observes} の表）` : ""}`);
       for (const scene of order.filter((item) => item.priority === undefined)) show(scene);
       for (const scene of order.filter((item) => typeof item.priority === "string")) show(scene);
       for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
@@ -157,7 +119,7 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
       for (const scene of order) {
         const compiled = input.stories[scene.story.storyId];
         if (!compiled) continue;
-        out.push(`  ── ${scene.id}（${scene.story.knot ? knotAddress(scene.story.storyId, scene.story.knot) : scene.story.storyId}）`);
+        out.push(`  ── ${scene.id}（${scene.story.knot ?? scene.story.storyId}）`);
         scenePaths(scene, compiled, input.context, max).forEach((path, index) => out.push(`    〔道 ${index + 1}〕`, ...path.map((line) => `      ${line}`)));
         out.push("");
       }

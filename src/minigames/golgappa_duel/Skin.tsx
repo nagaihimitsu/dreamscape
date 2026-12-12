@@ -20,8 +20,8 @@ import { inEnglish, t } from "../../i18n";
 // goes down (the sour water gets to her); at her 12th she bluffs beside her face (her palm half up, 「バ……」, then
 // 「なんてね」 as she thumps her chest: no flag on the lane, no dark ring); one golgappa before her 14th she says she is
 // about to stop; her raised palm and 「バス！」 come beside her face after it (the lane's flag meets its ring then); the
-// onlookers count aloud from the 10th. With the use's art (`art.stall`, `art.heroine`, `art.bowl`, `art.puri`) those
-// pictures take the drawn ones' places. The practice (rules.ts golgappaWarmup) is the same stall with the vendor serving
+// onlookers count aloud from the 10th. With the use's art (`art.stall`, `art.heroine`, `art.bowl`, `art.puri`, and the
+// vendor's `art.hand_hold` with its golgappa and `art.hand_open` without) those pictures take the drawn ones' places. The practice (rules.ts golgappaWarmup) is the same stall with the vendor serving
 // the player alone: her bowl stays empty and uncounted, no choke gauge, no 「バス」 or flag, and it just ends (no cough, no
 // stars: the host's 「次は本番！」 follows).
 
@@ -268,8 +268,11 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
         <span className="mg-golgappa-duel-her" data-art={art.heroine ? true : undefined} data-eating={herBowl || undefined} data-thump={bluff === 2 || undefined}>
           {art.heroine ? <img src={art.heroine} alt="" /> : cast.heroine}
         </span>
-        <span className="mg-golgappa-duel-hand mg-play-object" ref={hand}>
-          <span className="mg-golgappa-duel-held"><Puri art={art.puri} /></span>
+        <span className="mg-golgappa-duel-hand mg-play-object" ref={hand} data-art={art.hand_hold ? true : undefined}>
+          {art.hand_hold ? <>
+            <img className="mg-golgappa-duel-hand-hold" src={art.hand_hold} alt="" />
+            <img className="mg-golgappa-duel-hand-open" src={art.hand_open ?? art.hand_hold} alt="" />
+          </> : <span className="mg-golgappa-duel-held"><Puri art={art.puri} /></span>}
         </span>
         <span className="mg-golgappa-duel-bowl mg-golgappa-duel-bowl-her mg-play-object" style={{ left: `${HER.x}%`, top: `${HER.y}%` }}>
           {art.bowl ? <img src={art.bowl} alt="" /> : <span className="mg-golgappa-duel-bowl-drawn" />}

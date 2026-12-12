@@ -4,12 +4,12 @@ import { MiniGameHost } from "./MiniGameHost";
 import { useMiniGameContext } from "./MiniGameProvider";
 
 /**
- * Who stands on the scene's stage, as a screen gives it (docs/13 1.5): the heroine's look on the line (its emotion, the
- * scene's outfit: CharacterFigure's sceneId and cityId) and the person speaking. The host draws her from it, her face
- * following her reactions while the game plays (react).
+ * Who stands on the scene's stage, as a screen gives it (docs/13 1.5): the heroine's face on the line and the person
+ * speaking. The host draws her with it in the scene's outfit (SceneDress), her face following her reactions while the
+ * game plays (react).
  */
 export interface MiniGameStageCast {
-  heroine: { emotion?: string; sceneId?: string; cityId?: string };
+  heroineEmotion?: string;
   person?: ReactNode;
 }
 

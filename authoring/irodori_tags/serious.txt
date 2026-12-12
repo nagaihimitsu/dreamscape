@@ -1,0 +1,698 @@
+# 真剣・決意・まっすぐ（680語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 5語
+
+gravelly with heavy vocal fry	3
+earnest and matter-of-fact	3
+putting on a brave front	3
+firm and matter-of-fact	3
+
+## 4語
+
+screaming with fierce determination	3
+shouting with urgent determination	3
+shouting with fierce determination	2
+cheerful and playfully determined	3
+shouted with fierce determination	3
+slightly gravelly character voice	3
+gravelly elderly character voice	3
+earnest and slightly exasperated	2
+earnest and slightly apologetic	3
+earnest and slightly breathless	3
+slightly serious narrative tone	3
+earnest and gently encouraging	3
+earnest and mildly exasperated	3
+earnest and quietly determined	3
+earnest and slightly concerned	3
+earnest and slightly indignant	3
+earnest and slightly tentative	3
+earnest and slightly trembling	3
+gravelly older character voice	3
+quietly serious narrative tone	3
+returning to serious narration	3
+slightly flustered and earnest	3
+earnest and slightly defensive	2
+earnest and slightly flustered	2
+earnest and gently persuasive	3
+earnest and gently reassuring	3
+earnest and slightly hesitant	3
+earnest and slightly sheepish	3
+earnest and slightly strained	3
+earnest and slightly troubled	3
+solemn and quietly determined	3
+earnest and gently concerned	3
+earnest and gently insistent	3
+earnest and slightly anxious	3
+earnest and slightly bashful	3
+earnest and slightly breathy	3
+earnest and slightly hurried	3
+earnest and slightly nervous	3
+earnest and slightly wistful	3
+slightly lower and weightier	3
+cheerful and playfully firm	3
+earnest and deeply grateful	3
+earnest and gently pleading	3
+earnest and slightly urgent	3
+slightly hushed and weighty	3
+solemn and quietly resigned	3
+solemn and quietly resolute	3
+earnest and gently breathy	3
+earnest and gently chiding	3
+earnest and gently wistful	3
+earnest and slightly pouty	3
+earnest and slightly weary	3
+slightly hushed and grave	3
+slightly lower and firmer	3
+drawn-out gravelly groan	3
+earnest and deeply moved	3
+earnest and slightly shy	3
+gravelly with vocal fry	3
+grimly matter-of-fact	3
+
+## 3語
+
+earnestly and affectionately	3
+determined and enthusiastic	3
+earnest corporate narration	3
+earnest conversational tone	2
+enthusiastic and determined	2
+candid conversational tone	3
+determined character voice	3
+direct conversational tone	3
+earnest and conversational	3
+earnest instructional tone	3
+gravelly storytelling tone	3
+serious dramatic narration	3
+breathless and determined	3
+determined narrative tone	3
+earnest and authoritative	3
+earnest storytelling tone	3
+earnestly and tentatively	3
+fiercely determined shout	3
+passionate and determined	3
+reassuring and determined	3
+serious and contemplative	3
+controlled narrative tone	2
+affectionate and earnest	3
+confident and determined	3
+decisive character voice	3
+determined and energetic	3
+earnest and appreciative	3
+earnest questioning tone	3
+earnestly and cheerfully	3
+earnestly and intimately	3
+energetic and determined	3
+enthusiastic and earnest	3
+exhausted yet determined	3
+flustered and determined	3
+gravelly theatrical tone	3
+resolute character voice	3
+serious explanatory tone	3
+serious newsreading tone	3
+serious questioning tone	3
+solemn and contemplative	3
+with quiet determination	3
+earnest and affectionate	2
+earnest and enthusiastic	2
+earnest explanatory tone	2
+gravelly character voice	2
+solemn and authoritative	2
+composed and determined	3
+direct questioning tone	3
+earnest and deferential	3
+earnest and explanatory	3
+earnest and inquisitive	3
+earnest and instructive	3
+earnest and questioning	3
+earnest and reproachful	3
+earnest and sympathetic	3
+gravelly narrative tone	3
+resolute narrative tone	3
+spirited and determined	3
+stern and authoritative	3
+strained and determined	3
+weighty character voice	3
+cheerful and determined	2
+earnest and encouraging	2
+earnest character voice	2
+earnestly and breathily	2
+serious character voice	2
+apologetic and earnest	3
+breathy and determined	3
+confident and resolute	3
+direct character voice	3
+earnest and analytical	3
+earnest and apologetic	3
+earnest and breathless	3
+earnest and cautionary	3
+earnest and conflicted	3
+earnest and deliberate	3
+earnest and empathetic	3
+earnest and expressive	3
+earnest and frustrated	3
+earnest and passionate	3
+earnest and remorseful	3
+earnest and supportive	3
+earnest and theatrical	3
+earnest broadcast tone	3
+earnest reporting tone	3
+earnestly and tenderly	3
+firm and authoritative	3
+firmer character voice	3
+haughty and determined	3
+mock-serious narration	3
+passionate and earnest	3
+playful and determined	3
+remorseful and earnest	3
+serious and cautionary	3
+serious and commanding	3
+serious and deliberate	3
+serious and suspicious	3
+serious reporting tone	3
+sincere narrative tone	3
+solemn and deferential	3
+solemn and reproachful	3
+solemn character voice	3
+with sincere gratitude	3
+earnest and persuasive	2
+earnest and reassuring	2
+earnest and reflective	2
+earnest and respectful	2
+earnest and thoughtful	2
+earnest and vulnerable	2
+excited and determined	2
+focused narrative tone	2
+reassuring and earnest	2
+serious and determined	2
+earnest and determined	1
+earnest narrative tone	1
+serious narrative tone	1
+assertive and earnest	3
+bright and determined	3
+calling out earnestly	3
+cheerful and decisive	3
+composed and resolute	3
+confident and earnest	3
+defensive and earnest	3
+direct character tone	3
+earnest advisory tone	3
+earnest and assertive	3
+earnest and confident	3
+earnest and defensive	3
+earnest and desperate	3
+earnest and dignified	3
+earnest and energetic	3
+earnest and heartfelt	3
+earnest and impressed	3
+earnest and indignant	3
+earnest and perplexed	3
+earnest and regretful	3
+earnest and sorrowful	3
+earnest and trembling	3
+fierce and determined	3
+firmer narrative tone	3
+grave character voice	3
+hushed and determined	3
+regretful and earnest	3
+serious and concerned	3
+serious and skeptical	3
+slightly more serious	3
+solemn and deliberate	3
+solemn and determined	3
+solemn and reassuring	3
+solemn and reflective	3
+solemn and remorseful	3
+solemn and respectful	3
+solemn and restrained	3
+solemn and theatrical	3
+stern character voice	3
+strained and gravelly	3
+upbeat and determined	3
+earnest and concerned	2
+earnest and flustered	2
+earnest and insistent	2
+earnest and tentative	2
+flustered and earnest	2
+solemn and commanding	2
+solemn narrative tone	2
+urgent and determined	2
+admiring and earnest	3
+brisk and determined	3
+cautious and earnest	3
+earnest and cautious	3
+earnest and dramatic	3
+earnest and emphatic	3
+earnest and friendly	3
+earnest and grateful	3
+earnest and hesitant	3
+earnest and intimate	3
+earnest and measured	3
+earnest and relieved	3
+earnest and resigned	3
+earnest and reverent	3
+earnest and spirited	3
+earnest and strained	3
+earnest and troubled	3
+earnest and yearning	3
+earnest boyish voice	3
+earnestly and gently	3
+firm character voice	3
+proud and determined	3
+relieved and earnest	3
+relieved and sincere	3
+serious and cautious	3
+serious and composed	3
+serious and resolute	3
+serious warning tone	3
+sincere and grateful	3
+sincere and resolute	3
+slightly firmer tone	3
+slightly more direct	3
+solemn and dignified	3
+solemn and regretful	3
+stern and commanding	3
+tense and determined	3
+cheerful and earnest	2
+eager and determined	2
+earnest and admiring	2
+earnest and animated	2
+earnest and composed	2
+earnest and pleading	2
+earnest and resolute	2
+grave narrative tone	2
+earnest and cheerful	1
+anxious and earnest	3
+breathy and earnest	3
+bright and decisive	3
+calm and determined	3
+earnest and anxious	3
+earnest and bashful	3
+earnest and curious	3
+earnest and devoted	3
+earnest and dutiful	3
+earnest and focused	3
+earnest and helpful	3
+earnest and hurried	3
+earnest and pointed	3
+earnest and puzzled	3
+earnest and serious	3
+earnest and sincere	3
+earnest and worried	3
+earnest boyish tone	3
+earnestly and shyly	3
+excited and earnest	3
+firm and commanding	3
+firm and determined	3
+firm and dismissive	3
+firm and reassuring	3
+firm narrative tone	3
+grim narrative tone	3
+hopeful and earnest	3
+hushed and resolute	3
+serious and earnest	3
+serious and probing	3
+sincere and breathy	3
+sincere and earnest	3
+solemn and dramatic	3
+solemn and measured	3
+solemn and reverent	3
+stern and indignant	3
+upbeat and decisive	3
+urgent and resolute	3
+wistful and earnest	3
+worried and earnest	3
+curious and earnest	2
+earnest and hopeful	2
+earnest and wistful	2
+hushed and gravelly	2
+solemn and composed	2
+solemn and resigned	2
+solemn and resolute	2
+earnest and breathy	1
+bright and earnest	3
+brisk and decisive	3
+calling out firmly	3
+earnest and bright	3
+earnest and caring	3
+earnest and formal	3
+earnest and lively	3
+earnest and modest	3
+earnest and poised	3
+earnest and solemn	3
+earnest and somber	3
+firm and assertive	3
+firm and insistent	3
+gentle and earnest	3
+hushed and earnest	3
+hushed and serious	3
+low and controlled	3
+low gravelly groan	3
+low gravelly growl	3
+polite and sincere	3
+serious and urgent	3
+sincere and gentle	3
+sincere and tender	3
+solemn and dutiful	3
+solemn and subdued	3
+solemn and weighty	3
+stern and resolute	3
+stern warning tone	3
+tense and resolute	3
+urgent and earnest	3
+with quiet resolve	3
+earnest and gentle	2
+earnest and polite	2
+earnest and tender	2
+earnest and urgent	2
+polite and earnest	2
+solemn and breathy	2
+solemn and earnest	2
+calm and decisive	3
+calm and resolute	3
+deep and gravelly	3
+earnest and brisk	3
+earnest and proud	3
+earnest and sweet	3
+earnest and tense	3
+firm and composed	3
+firm and decisive	3
+firm warning tone	3
+low gravelly tone	3
+mock-serious tone	3
+proud and earnest	3
+serious and tense	3
+solemn and formal	3
+solemn and gentle	3
+solemn and hushed	3
+solemn and tender	3
+weary and earnest	3
+eager and earnest	2
+earnest and eager	2
+firm and resolute	2
+calm and earnest	3
+calm and serious	3
+calm and sincere	3
+earnest and calm	3
+firm and earnest	3
+firm and serious	3
+hushed and grave	3
+low and resolute	3
+low gravelly hum	3
+serious and firm	3
+serious and wary	3
+solemn and stern	3
+solemn and weary	3
+warm and earnest	3
+earnest and firm	2
+earnest and warm	2
+low and gravelly	2
+solemn and grave	2
+warm and sincere	2
+earnest and shy	3
+grave and tense	3
+hushed and firm	3
+hushed and grim	3
+low and serious	3
+low and weighty	3
+polite and firm	3
+polite yet firm	3
+shy and earnest	3
+calm and firm	3
+low and firm	3
+
+## 2語
+
+breathless determination	3
+desperate determination	3
+building determination	3
+earnestly enthusiastic	3
+strained determination	3
+breathy determination	3
+cheerfully determined	3
+earnestly admonishing	3
+earnestly encouraging	3
+earnestly explanatory	3
+earnestly reproachful	3
+gravelly storytelling	3
+earnestly inquisitive	2
+earnestly questioning	2
+determined narration	3
+earnest storytelling	3
+earnestly apologetic	3
+earnestly determined	3
+earnestly persuasive	3
+earnestly protesting	3
+fierce determination	3
+gravelly exclamation	3
+gravelly realization	3
+grimly contemplative	3
+hushed determination	3
+controlled narration	2
+earnestly reassuring	2
+playfully determined	2
+brightly determined	3
+building conviction	3
+determined shouting	3
+earnest questioning	3
+earnest realization	3
+earnestly defensive	3
+earnestly impressed	3
+earnestly indignant	3
+earnestly perplexed	3
+gravelly excitement	3
+serious realization	3
+weary determination	3
+earnestly concerned	2
+earnestly insistent	2
+fiercely determined	2
+determined callout	3
+earnest commentary	3
+earnestly admiring	3
+earnestly emphatic	3
+earnestly grateful	3
+earnestly resolute	3
+earnestly scolding	3
+firmly admonishing	3
+firmly encouraging	3
+gravelly disbelief	3
+gravelly intensity	3
+playfully decisive	3
+playfully resolute	3
+quietly conclusive	3
+quietly confirming	3
+resolute narration	3
+sincerely grateful	3
+slightly weightier	3
+solemn realization	3
+earnestly pleading	2
+gravelly narration	2
+quietly determined	1
+earnestly chiding	3
+earnestly curious	3
+earnestly hopeful	3
+earnestly puzzled	3
+firmly commanding	3
+firmly dismissive	3
+firmly reassuring	3
+gently confirming	3
+grave realization	3
+gravelly laughter	3
+grimly analytical	3
+grimly determined	3
+grimly reflective	3
+playfully earnest	3
+serious disbelief	3
+sincere gratitude	3
+slightly gravelly	3
+softly determined	3
+warmly determined	3
+weighty narration	3
+calmly determined	2
+coldly determined	2
+earnest narration	2
+firmly determined	2
+focused narration	2
+gently determined	2
+gravelly shouting	2
+playfully serious	2
+serious narration	1
+building resolve	3
+firm realization	3
+firmly assertive	3
+firmly convinced	3
+firmly directive	3
+firmly insistent	3
+grim realization	3
+grimly satisfied	3
+lightly resolute	3
+menacing resolve	3
+playfully candid	3
+playfully direct	3
+quietly decisive	3
+shyly determined	3
+slightly serious	3
+slightly weighty	3
+wryly determined	3
+determined shout	2
+gently directive	2
+quietly resolved	2
+solemn narration	2
+quietly resolute	1
+breathy resolve	3
+calmly decisive	3
+calmly resolved	3
+coldly decisive	3
+conclusive tone	3
+confirming tone	3
+determined tone	3
+firmly scolding	3
+gently decisive	3
+gently resolved	3
+gravelly murmur	3
+gravelly mutter	3
+gravelly strain	3
+gravely serious	3
+grimly composed	3
+grimly resigned	3
+grimly resolute	3
+quietly devoted	3
+quietly focused	3
+quietly sincere	3
+quietly weighty	3
+serious warning	3
+softly resolute	3
+sweetly earnest	3
+teasingly stern	3
+warmly resolute	3
+warmly resolved	3
+calmly resolute	2
+coldly resolute	2
+firmly resolute	2
+firmly resolved	2
+gently resolute	2
+playfully stern	2
+quietly earnest	2
+quietly serious	2
+grave narration	1
+slightly firmer	1
+calmly serious	3
+coldly serious	3
+direct address	3
+directive tone	3
+firmly chiding	3
+firmly teasing	3
+gravelly drawl	3
+gravelly groan	3
+gravelly laugh	3
+gravelly voice	3
+grim narration	3
+grimly serious	3
+hushed resolve	3
+mildly earnest	3
+quietly candid	3
+quietly solemn	3
+slightly grave	3
+softly earnest	3
+subtly serious	3
+teasingly firm	3
+warmly earnest	3
+warmly sincere	3
+weightier tone	3
+wryly resolute	3
+gently earnest	2
+gently serious	2
+gravelly growl	2
+gravelly shout	2
+playfully firm	2
+slightly stern	2
+clinical tone	3
+decisive tone	3
+earnest voice	3
+gently candid	3
+grave concern	3
+gravelly roar	3
+grimly amused	3
+more decisive	3
+more resolute	3
+politely firm	3
+quiet resolve	3
+quietly grave	3
+quietly stern	3
+self-directed	3
+slightly firm	3
+stern warning	3
+wryly serious	3
+resolute tone	2
+shyly earnest	2
+gravelly tone	1
+devoted tone	3
+firm warning	3
+mock-earnest	3
+wryly candid	3
+earnest tone	2
+mildly stern	2
+mock-serious	2
+quietly firm	2
+weighty tone	2
+serious tone	1
+calmly firm	3
+candid tone	3
+direct tone	3
+firmer tone	3
+mildly firm	3
+mock-solemn	3
+softly firm	3
+gently firm	2
+more direct	2
+solemn tone	2
+mock-stern	3
+stern tone	3
+grave tone	1
+firm tone	2
+grim tone	2
+
+## 1語
+
+impassioned	3
+clarifying	3
+definitive	3
+evaluative	3
+methodical	3
+resolutely	3
+unyielding	3
+conclusive	2
+confirming	2
+controlled	2
+purposeful	2
+determined	1
+sincerely	3
+directive	2
+heartfelt	2
+earnestly	1
+clinical	3
+solemnly	3
+resolved	2
+decisive	1
+gravelly	1
+resolute	1
+devoted	2
+fervent	2
+weighty	2
+earnest	1
+focused	1
+serious	1
+sincere	1
+grimly	3
+intent	3
+candid	2
+direct	1
+firmer	1
+firmly	1
+solemn	1
+grave	1
+stern	1
+bold	3
+firm	1
+grim	1

@@ -1,7 +1,7 @@
-import { encounters, getCityContent, scenes } from "../content";
+import { getCityContent, scenes } from "../content";
+import { sceneRunsIn } from "../content/journeys";
 import type { TravelEvent } from "../content/travel-schemas";
 import { getPlayerDeparture } from "./city-travel";
-import { canReadCityEpilogue } from "./epilogue";
 import { hasActiveScene, type GameState } from "./game-state-schema";
 import { mainPartPayments } from "./reservations";
 import { getTourOffers } from "./tour";
@@ -17,12 +17,12 @@ import { findTravelHomeRoutes } from "./travel-routes";
  *   money pays for none of it at its cheapest: from here, or from the inn after resting by the cheapest way home (the night's
  *   lodging paid): the cheapest fare there, its admission, the cheapest way back and its main parts' payments (rental routes
  *   counted as if rented); a tour at its price, the lodging and its steps' payments;
- * - nothing else is left to do: no scene open, no tour booked or running, no departure to the next city, no epilogue to read;
+ * - nothing else is left to do: no scene open, no tour booked or running, no departure to the next city;
  * - no scene or encounter of the city that can still run would pay the party money.
  * Time and opening hours are left out: they change by waiting or resting, money does not. Pure.
  */
 export function isBudgetDeadEnd(state: GameState): boolean {
-  if (hasActiveScene(state) || state.tour !== null || getPlayerDeparture(state) || canReadCityEpilogue(state) || moneyMayCome(state)) return false;
+  if (hasActiveScene(state) || state.tour !== null || getPlayerDeparture(state) || moneyMayCome(state)) return false;
   const { travel } = getCityContent(state.currentCityId);
   const later = laterStates(state);
   const spots = [{ state, money: state.travelBudget }, ...afterRest(state, later.at(-1)!)];
@@ -56,14 +56,12 @@ function leastCost(state: GameState, event: TravelEvent, from: string): number {
   const there = routes.filter((route) => route.fromPlaceId === from && route.toPlaceId === event.placeId).map((route) => route.cost);
   const back = findTravelHomeRoutes(routes, event.placeId, state.travel.hotelPlaceId).map((route) => route.cost);
   if (!there.length || !back.length) return Infinity;
-  return Math.min(...there) + (event.admissionCost ?? 0) + Math.min(...back) + mainPartPayments(state, event.id).money;
+  return Math.min(...there) + (event.admissionCost ?? 0) + Math.min(...back) + mainPartPayments(event.id).money;
 }
 
-/** Whether a scene (`# money: +N`, `# on_done: money +N`) or an encounter (its completion money) of the city may still pay the party. */
+/** Whether a scene of the city (`# money: +N`, `# on_done: money +N`) may still pay the party. */
 function moneyMayCome(state: GameState): boolean {
   const city = state.currentCityId;
-  return scenes.some((scene) => scene.cityId === city && (scene.repeat === "always" || !state.seenEncounterIds.includes(scene.id)) &&
-      ((scene.done.money ?? 0) > 0 || scene.options.some((option) => (option.money ?? 0) > 0))) ||
-    encounters.encounters.some((item) => item.cityId === city && (item.completionMoney ?? 0) > 0 &&
-      (!!item.repeatable || !state.completedEncounterIds.includes(item.id)));
+  return scenes.some((scene) => sceneRunsIn(scene, city) && (scene.repeat === "always" || !state.seenSceneIds.includes(scene.id)) &&
+      ((scene.done.money ?? 0) > 0 || scene.options.some((option) => (option.money ?? 0) > 0)));
 }

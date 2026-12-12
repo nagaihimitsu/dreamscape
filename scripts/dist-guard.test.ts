@@ -11,10 +11,10 @@ import {
   JOURNEY_PART_MARKER, journeyPartsIn, lazyDebugMarkers, miniGameMarkers, THIRD_PARTY_LICENSES_PATH, type DistFile,
 } from "./dist-guard";
 import { MINI_GAME_ENGINES, MINI_GAME_IDS } from "../src/minigames/registry";
-import { OFFLINE_LIST_FILE, type OfflineList } from "../src/offline/list";
+import { JOURNEYS_LIST_FILE, OFFLINE_LIST_FILE, readSiteLists, type EngineList, type JourneyList } from "../src/offline/list";
 import { SAMPLE_JOURNEY_ID } from "./content-layout";
 import { playableJourneys } from "./journey-parts-build";
-import { builtFile, offlineList, type BuiltFile } from "./offline-list-build";
+import { builtFile, offlineLists, sha256Hex, withOfflineLists, type BuiltFile } from "./offline-list-build";
 import { runtimeImports } from "./test-sets";
 import { readWithheldFiles, withheldPaths } from "./withheld-files";
 
@@ -23,12 +23,24 @@ import { readWithheldFiles, withheldPaths } from "./withheld-files";
 // generated content (the journey catalog and the withheld files: npm run content:build).
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-/** A small build's files as the offline list reads them, and the list the build would write for it (no journey owns a file). */
+/** A small build's files as the offline lists read them. */
 const builtFiles = (build: readonly DistFile[]): BuiltFile[] => build.map((file) => builtFile(file.path, Buffer.from(file.text ?? "")));
-const listOf = (build: readonly DistFile[], playable: readonly string[]): OfflineList => offlineList({
-  files: builtFiles(build), indexHtml: build.find((file) => file.path === "index.html")?.text ?? "",
-  owners: { schemaVersion: 1, journeys: Object.fromEntries(playable.map((id) => [id, []])) }, playable, release: 0,
-});
+/**
+ * The lists the build writes for a small build (no journey owns a file; the list of the journeys names `playable` as
+ * players' journeys), as files: each journey's list, the list of the journeys, and the engine's list (`engine` gives
+ * another one).
+ */
+const listFilesOf = (build: readonly DistFile[], playable: readonly string[], engine: (made: EngineList) => unknown = (made) => made): DistFile[] => {
+  const lists = offlineLists({
+    files: builtFiles(build), indexHtml: build.find((file) => file.path === "index.html")?.text ?? "",
+    owners: { schemaVersion: 1, journeys: Object.fromEntries(playable.map((id) => [id, []])) }, catalog: playable, playable, release: 0,
+  });
+  return [
+    ...Object.values(lists.journeys).map(({ path: file, text }) => ({ path: file, text })),
+    { path: JOURNEYS_LIST_FILE, text: withOfflineLists(JSON.stringify({ journeys: playable.map((id) => ({ id, status: "available" })) }), lists, "0".repeat(16)) },
+    { path: OFFLINE_LIST_FILE, text: JSON.stringify(engine(lists.engine)) },
+  ];
+};
 
 const cleanBuild: DistFile[] = [
   { path: "index.html", text: '<script type="module" src="./assets/index-abc.js"></script>' },
@@ -178,8 +190,8 @@ describe("production build guard", () => {
   it("checks every built file for test-only code and the title page's files for Debug code", () => {
     expect(checkDist(checkedBuild)).toEqual({
       devOnly: [], titleFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], missing: [], onTitle: [], miniGamesOnTitle: [],
-      gameFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], inGame: [], journeyPartsOnTitle: [], mixedJourneyParts: [],
-      withheld: [],
+      gameFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], inGame: [], journeyPartsOnTitle: [], journeyPartsInCode: [],
+      mixedJourneyParts: [], withheld: [],
     });
     // The lazy Debug chunk is searched for the test hook and the sample journey like every other file.
     expect(checkDist(hookAndSampleInDebug).devOnly.map(({ path, marker }) => [path, marker.text])).toEqual([
@@ -195,21 +207,22 @@ describe("production build guard", () => {
     expect(checkDist(checkedBuild.filter((file) => file.path !== "index.html")).missing).toEqual(["index.html"]);
   });
 
-  // A build split as the real one: the entry imports a shared chunk, loads a journey's part, a dialog and Debug lazily;
-  // the dialog imports a chunk of its own, and Debug a chunk only it uses.
+  // A build split as the real one: the entry imports a shared chunk, loads a chunk, a dialog and Debug lazily; the dialog
+  // imports a chunk of its own, and Debug a chunk only it uses. A journey's part is its pack, a plain file.
   const splitHtml = '<script type="module" src="./assets/index-abc.js"></script><link rel="modulepreload" href="./assets/shared-s1.js"><link rel="stylesheet" href="./assets/index-abc.css">';
   const splitBuild: DistFile[] = [
     { path: "index.html", text: splitHtml },
     { path: "assets/index-abc.js", text: 'import{a}from"./shared-s1.js";const m=()=>import(`./milano-m1.js`),c=()=>import("./CreditsDialog-c1.js"),d=()=>Y(()=>import("./DebugMode-x1.js"),__vite__mapDeps([0,1]));const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./DebugMode-x1.js","./debug-only-o1.js"])))=>i.map(i=>d[i])' },
     { path: "assets/index-abc.css", text: ".travel-menu{display:grid}" },
     { path: "assets/shared-s1.js", text: "export const a=1" },
-    { path: "assets/milano-m1.js", text: 'var e={marker:"dreamscape-journey-part:milano",journeyId:"milano",stories:{}};export{e as default}' },
+    { path: "assets/milano-m1.js", text: "export const m=1" },
     { path: "assets/CreditsDialog-c1.js", text: 'import "./credits-data-k1.js";export const C=1' },
     { path: "assets/CreditsDialog-c2.css", text: ".credits{display:grid}" },
     { path: "assets/credits-data-k1.js", text: "export const k=1" },
     { path: "assets/DebugMode-x1.js", text: 'import"./debug-only-o1.js";jsx("main",{className:"debug-panel"})' },
     { path: "assets/DebugMode-x2.css", text: ".debug-panel{display:grid}" },
     { path: "assets/debug-only-o1.js", text: 'throw Error("仮の場面の元になる都市がありません。")' },
+    { path: "journeys/milano/pack-0123456789abcdef.json", text: '{"marker":"dreamscape-journey-part:milano","journeyId":"milano","stories":{}}' },
   ];
 
   it("follows the title's imports to every file the game loads with Debug mode off, stopping at Debug's own modules", () => {
@@ -248,97 +261,140 @@ describe("production build guard", () => {
     expect(describeWithheld("dist", many)).toContain("- assets/b/9.webp（trip_b）\n- ほか 2 件");
   });
 
-  describe("the list of 「オフラインで遊ぶ」 (2026-11-17)", () => {
-    // A build as the real one: the page, its files, a journey's own picture and voice, the worker and the list.
+  describe("the lists of 「オフラインで遊ぶ」 (2026-11-17; split 編パック計画の段階2d)", () => {
+    // A build as the real one: the page, its files, a journey's own picture and voice, the journeys' packs (a preparing
+    // one's too), the worker and the lists.
     const playable = ["trip", "trip_two"];
+    const journeysText = JSON.stringify({ journeys: [{ id: "trip", status: "available" }, { id: "trip_b", status: "preparing" }, { id: "trip_two", status: "available" }] });
     const offlineBuild: DistFile[] = [
       ...checkedBuild,
       { path: "assets/tourism/trip/tower.webp", text: "tower" },
       { path: "assets/voice/trip_two/line_001.mp3", text: "voice" },
+      { path: "journeys/trip/pack-0123456789abcdef.json", text: "part of trip" },
+      { path: "journeys/trip/credits-0123456789abcdef.json", text: "credits of trip" },
+      { path: "journeys/trip_two/pack-0123456789abcdef.json", text: "part of trip_two" },
+      { path: "journeys/trip_b/pack-0123456789abcdef.json", text: "part of trip_b" },
       { path: "sw.js", text: "self.addEventListener" },
     ];
-    const made = offlineList({
-      files: builtFiles(offlineBuild), indexHtml: checkedHtml, playable, release: 3,
-      owners: { schemaVersion: 1, journeys: { trip: ["assets/tourism/trip/tower.webp"], trip_two: ["assets/voice/trip_two/line_001.mp3"], trip_b: [] } },
-    });
-    const problems = (change: (list: OfflineList) => unknown = (list) => list, extra: Partial<Parameters<typeof checkOfflineList>[0]> = {}) => {
-      const text = JSON.stringify(change(JSON.parse(JSON.stringify(made)) as OfflineList));
-      return checkOfflineList({ files: builtFiles([...offlineBuild, { path: OFFLINE_LIST_FILE, text }]), listText: text, indexHtml: checkedHtml, playable, ...extra });
+    const owners = { schemaVersion: 1 as const, journeys: { trip: ["assets/tourism/trip/tower.webp"], trip_two: ["assets/voice/trip_two/line_001.mp3"], trip_b: [] } };
+    const made = (build: readonly DistFile[] = offlineBuild) =>
+      offlineLists({ files: builtFiles(build), indexHtml: checkedHtml, catalog: ["trip", "trip_b", "trip_two"], playable, release: 3, owners });
+    /** The texts of the build's files with its lists, as the service worker's plugin writes them. */
+    const written = (build: readonly DistFile[] = offlineBuild): Map<string, string> => {
+      const lists = made(build);
+      const texts = new Map(build.map((file) => [file.path, file.text ?? ""]));
+      for (const { path: file, text } of Object.values(lists.journeys)) texts.set(file, text);
+      texts.set(JOURNEYS_LIST_FILE, withOfflineLists(journeysText, lists, "0".repeat(16)));
+      texts.set(OFFLINE_LIST_FILE, JSON.stringify(lists.engine));
+      return texts;
+    };
+    /** Change a journey's list as a build that wrote another would have: under its new name, which the list of the journeys names. */
+    const editJourney = (texts: Map<string, string>, journeyId: string, change: (list: JourneyList) => unknown) => {
+      const index = JSON.parse(texts.get(JOURNEYS_LIST_FILE)!) as { offline: Record<string, string> };
+      const old = `journeys/${journeyId}/${index.offline[journeyId]}`;
+      const text = JSON.stringify(change(JSON.parse(texts.get(old)!) as JourneyList));
+      texts.delete(old);
+      index.offline[journeyId] = `offline-${builtFile("", Buffer.from(text)).sha256.slice(0, 16)}.json`;
+      texts.set(`journeys/${journeyId}/${index.offline[journeyId]}`, text);
+      texts.set(JOURNEYS_LIST_FILE, JSON.stringify(index));
+    };
+    const editEngine = (texts: Map<string, string>, change: (list: EngineList) => unknown) =>
+      texts.set(OFFLINE_LIST_FILE, JSON.stringify(change(JSON.parse(texts.get(OFFLINE_LIST_FILE)!) as EngineList)));
+    /** The problems the dist check finds in the build's files (`edit` changes them first; `files`: the build's, else those texts). */
+    const problems = async (edit: (texts: Map<string, string>) => void = () => undefined, extra: Partial<Parameters<typeof checkOfflineList>[0]> = {}) => {
+      const texts = written();
+      edit(texts);
+      const lists = await readSiteLists({ read: async (file) => (texts.has(file) ? new Uint8Array(Buffer.from(texts.get(file)!)) : undefined), digest: sha256Hex }, { all: true });
+      const files = builtFiles([...texts].map(([file, text]) => ({ path: file, text })));
+      return checkOfflineList({ files, lists, indexHtml: checkedHtml, playable, ...extra });
     };
     const sha = "0".repeat(16);
 
-    it("passes the list the build writes: every file of the build once, but the worker and the list", () => {
-      expect(problems()).toEqual([]);
-      expect(made.journeys.trip).toHaveLength(1);
-      expect([...made.shared, ...Object.values(made.journeys).flat()].map(([file]) => file).sort())
-        .toEqual(offlineBuild.map((file) => file.path).filter((file) => file !== "sw.js").sort());
+    it("passes the lists the build writes: every file of the build once, but the worker and the engine's list", async () => {
+      expect(await problems()).toEqual([]);
+      expect(made().journeys.trip.list.files).toHaveLength(2);
     });
 
-    it("fails without a list, on text that is no JSON and on JSON that is no list", () => {
-      expect(checkOfflineList({ files: builtFiles(offlineBuild), listText: null, indexHtml: checkedHtml, playable }))
+    it("fails without the engine's list, and on parts that are no lists, are missing or do not go together", async () => {
+      expect(await problems((texts) => texts.delete(OFFLINE_LIST_FILE)))
         .toEqual(["offline-files.json がありません。vite.config.ts の plugins に serviceWorkerPlugin があるかを確認してください（scripts/service-worker-build.ts が書き出します）。"]);
-      expect(checkOfflineList({ files: builtFiles(offlineBuild), listText: "<!doctype html>", indexHtml: checkedHtml, playable })).toEqual(["offline-files.json を JSON として読めません。"]);
-      for (const change of [() => [], (list: OfflineList) => ({ ...list, schemaVersion: 2 }), (list: OfflineList) => ({ ...list, build: "today" })])
-        expect(problems(change)).toEqual(["offline-files.json の形が違います（ページとサービスワーカーが読める一覧ではありません）。"]);
+      for (const text of ["<!doctype html>", "[]", JSON.stringify({ schemaVersion: 2, build: "today" })])
+        expect(await problems((texts) => texts.set(OFFLINE_LIST_FILE, text)), text).toEqual(["offline-files.json の形が違います（ページとサービスワーカーが読める一覧ではありません）。"]);
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, schemaVersion: 3 })))).toEqual(["offline-files.json の形が、このソースの読める形より新しくなっています。"]);
+      expect(await problems((texts) => texts.delete(JOURNEYS_LIST_FILE))).toEqual(["journeys/index.json がありません。"]);
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, build: sha })))).toEqual(["journeys/index.json が、offline-files.json と別のビルドのものです。"]);
+      const tripList = `journeys/trip/${(JSON.parse(written().get(JOURNEYS_LIST_FILE)!) as { offline: Record<string, string> }).offline.trip}`;
+      expect(await problems((texts) => texts.delete(tripList))).toEqual([`${tripList} がありません。`]);
+      expect(await problems((texts) => texts.set(tripList, `${texts.get(tripList)} `))).toEqual([`${tripList} の中身が、名前のハッシュと違います。`]);
+      expect(await problems((texts) => editJourney(texts, "trip", () => ({ files: [] })))).toEqual([expect.stringMatching(/^journeys\/trip\/offline-[0-9a-f]{16}\.json の形が違います/u)]);
     });
 
-    it("fails on a listed file the build lacks, and on one whose size or hash differs", () => {
-      expect(problems((list) => ({ ...list, shared: [...list.shared, ["assets/gone-a1b2c3d4.js", 4, sha]] }))).toEqual(["assets/gone-a1b2c3d4.js（共通）がビルドにありません。"]);
-      const withFile = (file: [string, number, string]) => (list: OfflineList) => ({ ...list, journeys: { ...list.journeys, trip: [file] } });
-      const [tower, bytes, hash] = made.journeys.trip[0];
-      expect(problems(withFile([tower, bytes + 1, hash]))).toEqual(["assets/tourism/trip/tower.webp（trip）の大きさかハッシュが、ビルドのファイルと違います。"]);
-      expect(problems(withFile([tower, bytes, sha]))).toEqual(["assets/tourism/trip/tower.webp（trip）の大きさかハッシュが、ビルドのファイルと違います。"]);
-      // The files as they are in the build decide: one changed after the list was written is found.
-      const later = builtFiles(offlineBuild.map((file) => file.path === tower ? { ...file, text: "tower, edited" } : file));
-      expect(checkOfflineList({ files: later, listText: JSON.stringify(made), indexHtml: checkedHtml, playable }))
-        .toEqual(["assets/tourism/trip/tower.webp（trip）の大きさかハッシュが、ビルドのファイルと違います。"]);
+    it("fails on a listed file the build lacks, and on one whose size or hash differs", async () => {
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, files: [...list.files, ["assets/gone-a1b2c3d4.js", 4, sha]] }))))
+        .toEqual(["assets/gone-a1b2c3d4.js がビルドにありません。"]);
+      const [tower, bytes, hash] = made().journeys.trip.list.files.find(([file]) => file === "assets/tourism/trip/tower.webp")!;
+      const withTower = (entry: [string, number, string]) => (texts: Map<string, string>) =>
+        editJourney(texts, "trip", (list) => ({ ...list, files: list.files.map((file) => (file[0] === tower ? entry : file)) }));
+      expect(await problems(withTower([tower, bytes + 1, hash]))).toEqual(["assets/tourism/trip/tower.webp の大きさかハッシュが、ビルドのファイルと違います。"]);
+      expect(await problems(withTower([tower, bytes, sha]))).toEqual(["assets/tourism/trip/tower.webp の大きさかハッシュが、ビルドのファイルと違います。"]);
+      // The files as they are in the build decide: one changed after the lists were written is found.
+      expect(await problems((texts) => texts.set(tower, "tower, edited"))).toEqual(["assets/tourism/trip/tower.webp の大きさかハッシュが、ビルドのファイルと違います。"]);
     });
 
-    it("fails on a file of the build in no group, in two groups, and on the worker or the list in a group", () => {
-      expect(problems((list) => ({ ...list, journeys: { ...list.journeys, trip_two: [] } }))).toEqual(["assets/voice/trip_two/line_001.mp3 がどの組にも入っていません。"]);
-      expect(problems((list) => ({ ...list, journeys: { ...list.journeys, trip_two: [...list.journeys.trip_two, ...list.journeys.trip] } })))
-        .toEqual(["offline-files.json に同じファイルが2回あります: assets/tourism/trip/tower.webp"]);
-      expect(problems((list) => ({ ...list, shared: [...list.shared, list.shared[0]] }))).toEqual([`offline-files.json に同じファイルが2回あります: ${made.shared[0][0]}`]);
+    it("fails on a file of the build in no list, in two lists, and on the worker in a list", async () => {
+      expect(await problems((texts) => editJourney(texts, "trip_two", (list) => ({ ...list, files: list.files.filter(([file]) => !file.startsWith("assets/")) }))))
+        .toEqual(["assets/voice/trip_two/line_001.mp3 がどの一覧にも入っていません。"]);
+      const tower = made().journeys.trip.list.files.find(([file]) => file === "assets/tourism/trip/tower.webp")!;
+      expect(await problems((texts) => editJourney(texts, "trip_two", (list) => ({ ...list, files: [...list.files, tower] }))))
+        .toEqual(["一覧に同じファイルが2回あります: assets/tourism/trip/tower.webp"]);
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, files: [...list.files, list.files[0]] })))).toEqual(["offline-files.json の形が違います（ページとサービスワーカーが読める一覧ではありません）。"]);
       const worker = builtFile("sw.js", Buffer.from("self.addEventListener"));
-      expect(problems((list) => ({ ...list, shared: [...list.shared, ["sw.js", worker.bytes, worker.sha256.slice(0, 16)]] }))).toEqual(["sw.js は一覧に入れないファイルです。"]);
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, files: [...list.files, ["sw.js", worker.bytes, worker.sha256.slice(0, 16)]] }))))
+        .toEqual(["sw.js は一覧に入れないファイルです。"]);
     });
 
-    it("fails on a file of a journey that does not ship and on the sample journey's", () => {
+    it("fails on a file of a journey that does not ship and on the sample journey's", async () => {
       const withheld = new Map([["assets/tourism/trip/tower.webp", "trip"]]);
-      expect(problems(undefined, { withheld })).toEqual(["assets/tourism/trip/tower.webp は、まだ遊べない旅行編（trip）の配信ファイルです。"]);
+      expect(await problems(undefined, { withheld })).toEqual(["assets/tourism/trip/tower.webp は、まだ遊べない旅行編（trip）の配信ファイルです。"]);
       const sample = { path: "assets/tourism/sample_trip/mihon_market.png", text: "market" };
-      const withSample = offlineList({ files: builtFiles([...offlineBuild, sample]), indexHtml: checkedHtml, playable, release: 3,
-        owners: { schemaVersion: 1, journeys: { trip: ["assets/tourism/trip/tower.webp"], trip_two: ["assets/voice/trip_two/line_001.mp3"] } } });
-      expect(checkOfflineList({ files: builtFiles([...offlineBuild, sample]), listText: JSON.stringify(withSample), indexHtml: checkedHtml, playable }))
+      const texts = written([...offlineBuild, sample]);
+      const lists = await readSiteLists({ read: async (file) => (texts.has(file) ? new Uint8Array(Buffer.from(texts.get(file)!)) : undefined), digest: sha256Hex }, { all: true });
+      expect(checkOfflineList({ files: builtFiles([...texts].map(([file, text]) => ({ path: file, text }))), lists, indexHtml: checkedHtml, playable }))
         .toEqual(["assets/tourism/sample_trip/mihon_market.png は、見本の旅行編（sample_trip）のファイルです。"]);
     });
 
-    it("fails when the entry script is not the page's, and when the groups are not the journeys players can open", () => {
-      expect(problems((list) => ({ ...list, entry: "assets/DebugMode-x1.js" }))).toEqual(["最初のスクリプト（entry: assets/DebugMode-x1.js）が index.html のもの（assets/index-abc.js）と違います。"]);
-      expect(problems(undefined, { playable: ["trip"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip）と違います。"]);
-      expect(problems(undefined, { playable: ["trip_two", "trip"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip_two・trip）と違います。"]);
-      expect(problems(undefined, { playable: ["trip", "trip_two", "trip_new"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip・trip_two・trip_new）と違います。"]);
+    it("fails when the entry script is not the page's, and when the journeys are not those players can open", async () => {
+      expect(await problems((texts) => editEngine(texts, (list) => ({ ...list, entry: "assets/DebugMode-x1.js" }))))
+        .toEqual(["最初のスクリプト（entry: assets/DebugMode-x1.js）が index.html のもの（assets/index-abc.js）と違います。"]);
+      expect(await problems(undefined, { playable: ["trip"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip）と違います。"]);
+      expect(await problems(undefined, { playable: ["trip_two", "trip"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip_two・trip）と違います。"]);
+      expect(await problems(undefined, { playable: ["trip", "trip_two", "trip_new"] })).toEqual(["旅行編の組（trip・trip_two）が、遊べる旅行編（trip・trip_two・trip_new）と違います。"]);
     });
 
     it("reports the first ten problems, the count of the rest and where the list comes from", () => {
-      const report = describeOfflineList("dist", Array.from({ length: 12 }, (_, index) => `assets/${index}.webp がどの組にも入っていません。`));
-      expect(report).toContain("本番ビルド（dist）の、端末に入れるファイルの一覧（offline-files.json。「オフラインで遊ぶ」が読みます）に問題があります。\n- assets/0.webp がどの組にも入っていません。");
-      expect(report).toContain("- assets/9.webp がどの組にも入っていません。\n- ほか 2 件\n");
+      const report = describeOfflineList("dist", Array.from({ length: 12 }, (_, index) => `assets/${index}.webp がどの一覧にも入っていません。`));
+      expect(report).toContain("本番ビルド（dist）の、端末に入れるファイルの一覧（offline-files.json。「オフラインで遊ぶ」が読みます）に問題があります。\n- assets/0.webp がどの一覧にも入っていません。");
+      expect(report).toContain("- assets/9.webp がどの一覧にも入っていません。\n- ほか 2 件\n");
       expect(report).toContain("scripts/service-worker-build.ts");
     });
   });
 
-  it("keeps each journey's part of the content in a file of its own, off the title page", () => {
+  it("keeps each journey's part of the content in its pack, a file of its own, out of the game's scripts", () => {
+    const pack = "journeys/milano/pack-0123456789abcdef.json";
     expect(journeyPartsIn('{marker:"dreamscape-journey-part:milano"}')).toEqual(["milano"]);
     expect(journeyPartsIn('{marker:"dreamscape-core-part"}')).toEqual([]);
     expect(checkDist(splitBuild).journeyPartsOnTitle).toEqual([]);
+    expect(checkDist(splitBuild).journeyPartsInCode).toEqual([]);
     expect(checkDist(splitBuild).mixedJourneyParts).toEqual([]);
-    // A part imported statically by the title, and two parts in one file.
+    // A part imported statically by the title, one imported by a later script, and two parts in one file.
     const onTitle = withText(splitBuild, "assets/shared-s1.js", 'var g={marker:"dreamscape-journey-part:golden_triangle"}');
     expect(checkDist(onTitle).journeyPartsOnTitle).toEqual([{ path: "assets/shared-s1.js", journeyIds: ["golden_triangle"] }]);
-    const mixed = withText(splitBuild, "assets/milano-m1.js", 'var g={marker:"dreamscape-journey-part:golden_triangle"}');
-    expect(checkDist(mixed).mixedJourneyParts).toEqual([{ path: "assets/milano-m1.js", journeyIds: ["milano", "golden_triangle"] }]);
+    const inCode = withText(splitBuild, "assets/milano-m1.js", 'var e={marker:"dreamscape-journey-part:milano"}');
+    expect(checkDist(inCode).journeyPartsInCode).toEqual([{ path: "assets/milano-m1.js", journeyIds: ["milano"] }]);
+    const mixed = withText(splitBuild, pack, '{"marker":"dreamscape-journey-part:golden_triangle"}');
+    expect(checkDist(mixed).mixedJourneyParts).toEqual([{ path: pack, journeyIds: ["milano", "golden_triangle"] }]);
     expect(describeJourneyParts("dist", checkDist(onTitle))).toContain("- タイトル画面で読み込む assets/shared-s1.js に golden_triangle のデータ");
+    expect(describeJourneyParts("dist", checkDist(inCode))).toContain("- ゲームのスクリプト assets/milano-m1.js に milano のデータ");
     // content:build writes the marker into every journey's part, and the game's code never names it.
     expect(read("scripts/content-outputs.ts")).toContain("`${JOURNEY_PART_MARKER}${journeyId}`");
     expect(productionSources().filter((file) => read(file).includes(JOURNEY_PART_MARKER))).toEqual([]);
@@ -361,15 +417,11 @@ describe("production build guard", () => {
     // checkout's, which the command reads from the generated catalog); `list` gives another one, or none (null).
     // Without the sample journey, which never ships (`npm test` builds the generated content with it).
     const playable = playableJourneys(root).filter((id) => id !== SAMPLE_JOURNEY_ID);
-    const check = (build: DistFile[], list?: ((made: OfflineList) => unknown) | null) => {
+    const check = (build: DistFile[], list?: ((made: EngineList) => unknown) | null) => {
       rmSync(folder, { recursive: true, force: true });
-      for (const file of build) {
+      for (const file of [...build, ...(list === null ? [] : listFilesOf(build, playable, list))]) {
         mkdirSync(path.dirname(path.join(folder, file.path)), { recursive: true });
         writeFileSync(path.join(folder, file.path), file.text ?? "");
-      }
-      if (list !== null) {
-        const made = listOf(build, playable);
-        writeFileSync(path.join(folder, OFFLINE_LIST_FILE), JSON.stringify(list ? list(made) : made));
       }
       return spawnSync(process.execPath, ["--import", tsx, path.join(root, "scripts/check-dist.ts"), folder], { cwd: root, encoding: "utf8" });
     };
@@ -379,17 +431,17 @@ describe("production build guard", () => {
       // The clean build passes every check, the licence check included, and prints what a device takes in.
       const clean = check(checkedBuild);
       expect(clean.status, clean.stderr).toBe(0);
-      expect(clean.stdout).toContain(`の検査: テスト専用のコードとデータは含まれていません（${checkedBuild.length + 1} ファイル）。`);
-      expect(clean.stdout).toContain(`端末に入れるファイルの一覧（${OFFLINE_LIST_FILE}）は、ビルドのファイルと合っています。\n端末に入れる大きさ（オフラインで遊ぶ）: 共通 `);
+      expect(clean.stdout).toContain(`の検査: テスト専用のコードとデータは含まれていません（${checkedBuild.length + listFilesOf(checkedBuild, playable).length} ファイル）。`);
+      expect(clean.stdout).toContain(`端末に入れるファイルの一覧（${OFFLINE_LIST_FILE} と旅行編ごとの一覧）は、ビルドのファイルと合っています。\n端末に入れる大きさ（オフラインで遊ぶ）: 共通 `);
       for (const journeyId of playable) expect(clean.stdout).toContain(`\n- ${journeyId}: 0.0 MB（0 ファイル）。最初の旅行編なら共通と合わせて `);
       // Without the offline list, or with one that does not match the files (a file changed after the build), it
       // fails at the list's check, before the licence check.
       const unlisted = check(checkedBuild, null);
       expect(unlisted.status, unlisted.stdout).toBe(1);
       expect(unlisted.stderr).toContain(`端末に入れるファイルの一覧（${OFFLINE_LIST_FILE}。「オフラインで遊ぶ」が読みます）に問題があります。\n- ${OFFLINE_LIST_FILE} がありません。`);
-      const stale = check(checkedBuild, (made) => ({ ...made, shared: made.shared.map(([file, bytes, sha]) => file === "assets/index-abc.css" ? [file, bytes + 1, sha] : [file, bytes, sha]) }));
+      const stale = check(checkedBuild, (made) => ({ ...made, files: made.files.map(([file, bytes, sha]) => file === "assets/index-abc.css" ? [file, bytes + 1, sha] : [file, bytes, sha]) }));
       expect(stale.status, stale.stdout).toBe(1);
-      expect(stale.stderr).toContain("- assets/index-abc.css（共通）の大きさかハッシュが、ビルドのファイルと違います。");
+      expect(stale.stderr).toContain("- assets/index-abc.css の大きさかハッシュが、ビルドのファイルと違います。");
       expect(stale.stderr).not.toContain("ライセンス一覧に問題があります");
       // Each leak fails at its own check (the licence list is the same valid one).
       const hook = check(hookAndSampleInDebug);
@@ -494,9 +546,9 @@ describe("Debug's code in the game's sources", () => {
   });
 
   it("shipped as Debug, imports no tests and no in-memory test fixtures", () => {
-    // src/dev/ ships as Debug's lazy chunks (not its unit tests). The dist markers tests/fixtures/ and
-    // tests/journeys/ only match source-map paths, which the build does not write, so this scan is what
-    // keeps such an import out.
+    // src/dev/ ships as Debug's lazy chunks (not its unit tests). The dist marker tests/fixtures/ only
+    // matches source-map paths, which the build does not write (and a journey's own tests/ folder has no
+    // marker), so this scan is what keeps such an import out.
     // Every file of src/dev/ and its subfolders, as productionSources() reads src/.
     const shipped = readdirSync(path.join(root, "src/dev"), { recursive: true, encoding: "utf8" })
       .map((file) => `src/dev/${file.split(path.sep).join("/")}`)

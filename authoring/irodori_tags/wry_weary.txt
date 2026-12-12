@@ -1,0 +1,812 @@
+# あきれ・苦笑い・皮肉・うんざり（788語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 9語
+
+weary closed-mouth hum trailing into a breathy sigh	3
+weary closed-mouth hum fading into a breathy sigh	3
+
+## 6語
+
+long breathy sigh of fond exasperation	3
+weary moan trailing into an exhale	3
+weary moan trailing into a sigh	3
+trailing off with a weary sigh	3
+
+## 5語
+
+drawn-out exasperated sighing tone	3
+long breathy sigh of exasperation	3
+long breathy sigh of resignation	3
+weary closed-mouth sighing hum	3
+weary groan and breathy sigh	3
+weary sigh and breath intake	3
+long weary sigh and inhale	3
+
+## 4語
+
+playfully exasperated character voice	3
+slightly exasperated character voice	3
+flustered and playfully exasperated	3
+slightly exasperated narrative tone	3
+mildly exasperated character voice	3
+playfully exasperated sighing tone	3
+reassuring and lightly exasperated	3
+relieved and playfully exasperated	3
+mildly exasperated narrative tone	3
+playfully exasperated and teasing	3
+reassuring and mildly exasperated	3
+screaming in furious exasperation	3
+wryly exasperated character voice	3
+exhausted and fondly exasperated	3
+flustered and mildly exasperated	3
+wryly exasperated narrative tone	3
+earnest and slightly exasperated	2
+coldly contemptuous and breathy	3
+curious and playfully skeptical	3
+mildly exasperated and resigned	3
+playfully whiny and exasperated	3
+quietly resigned narrative tone	3
+soft exasperated breath release	3
+wryly reflective narrative tone	3
+bemused and mildly exasperated	3
+curious and slightly skeptical	3
+earnest and mildly exasperated	3
+mildly exasperated and teasing	3
+mildly resigned narrative tone	3
+quietly sorrowful and resigned	3
+slightly weary character voice	3
+teasing and mildly exasperated	3
+wryly observant narrative tone	3
+wryly resigned character voice	3
+coy and playfully exasperated	3
+reluctant closed-mouth murmur	3
+short exasperated nasal groan	3
+short exasperated nasal grunt	3
+slightly weary narrative tone	3
+wryly resigned narrative tone	3
+long breathy exasperated sigh	2
+breathy sigh of exasperation	3
+exasperated and wryly amused	3
+mildly exasperated and pouty	3
+weary and fondly exasperated	3
+wryly amused character voice	2
+brief exasperated nasal hum	3
+drawn-out exasperated groan	3
+exasperated sigh and inhale	3
+long weary sighing delivery	3
+mildly weary narrative tone	3
+quietly bitter and resigned	3
+relieved and slightly weary	3
+short exasperated nasal hum	3
+slightly dry narrative tone	3
+solemn and quietly resigned	3
+wryly amused narrative tone	3
+slightly wry narrative tone	2
+drawn-out exasperated sigh	3
+earnest and slightly weary	3
+lightly wry narrative tone	3
+reluctant closed-mouth hum	3
+slightly weary and breathy	3
+brief reluctant nasal hum	3
+drawn-out reluctant groan	3
+gently wry narrative tone	3
+long weary sighing breath	3
+long weary sighing exhale	3
+long weary vocalized sigh	3
+quietly hurt and resigned	3
+short breathy nasal scoff	3
+sighing with weary relief	3
+weary sigh and inhalation	3
+mildly wry narrative tone	2
+long weary sighing groan	3
+quietly sad and resigned	3
+soft reluctant nasal hum	3
+weary and wryly resigned	3
+weary closed-mouth groan	3
+long weary breathy sigh	3
+weary exhale and inhale	3
+long breathy weary sigh	2
+weary and wryly amused	3
+weary closed-mouth hum	3
+drawn-out weary groan	3
+weary groan-like sigh	3
+weary sigh and breath	3
+weary sigh and inhale	2
+drawn-out weary sigh	3
+dryly matter-of-fact	3
+soft weary nasal hum	3
+weary groan and sigh	3
+wryly matter-of-fact	2
+
+## 3語
+
+slightly exasperated narration	3
+condescending and exasperated	3
+contemptuous character voice	3
+exasperated sighing delivery	3
+mildly exasperated narration	3
+brief dismissive exhalation	3
+exasperated and complaining	3
+exasperated breathy release	3
+incredulous and exasperated	3
+incredulous character voice	3
+short dismissive exhalation	3
+soft exasperated exhalation	3
+wryly exasperated narration	3
+exasperated and incredulous	2
+exasperated character voice	2
+astonished and incredulous	3
+bewildered and exasperated	3
+breathless and exasperated	3
+disgusted and contemptuous	3
+dismissive and exasperated	3
+exasperated and disdainful	3
+exasperated and dismissive	3
+exasperated and theatrical	3
+exasperated breathy exhale	3
+exasperated narrative tone	3
+exasperated sighing breath	3
+exasperated sighing exhale	3
+exasperated vocalized sigh	3
+frustrated and exasperated	3
+nonchalant character voice	3
+skeptical questioning tone	3
+suspicious and exasperated	3
+wryly expressive narration	3
+wryly reflective narration	3
+dismissive character voice	2
+soft dismissive exhalation	2
+breathy exasperated groan	3
+breathy scoffing delivery	3
+defensive and exasperated	3
+disgusted and exasperated	3
+dismissive breathy exhale	3
+exasperated and concerned	3
+exasperated and defensive	3
+exasperated and indignant	3
+exasperated and insistent	3
+exasperated and skeptical	3
+exasperated sighing groan	3
+exasperated sighing onset	3
+flustered and incredulous	3
+impatient and exasperated	3
+incredulous and indignant	3
+indignant and exasperated	3
+reluctant character voice	3
+resigned sighing delivery	3
+skeptical and questioning	3
+skeptical character voice	3
+slightly exasperated tone	3
+wryly observant narration	3
+exasperated and flustered	2
+flustered and exasperated	2
+surprised and incredulous	2
+breathy dismissive scoff	3
+breathy exasperated sigh	3
+breathy scoffing chuckle	3
+brief exasperated exhale	3
+contemptuous and breathy	3
+contemptuous and haughty	3
+contemptuous and mocking	3
+contemptuous and teasing	3
+dismissive breathy scoff	3
+exasperated and animated	3
+exasperated and pleading	3
+exasperated and resigned	3
+exasperated and scolding	3
+exasperated breathy sigh	3
+haughty and contemptuous	3
+melancholic and resigned	3
+pleading and exasperated	3
+resigned character voice	3
+sharp exasperated exhale	3
+short exasperated breath	3
+shouting in exasperation	3
+skeptical narrative tone	3
+slightly dismissive tone	3
+slightly weary narration	3
+soft resigned exhalation	3
+teasing and contemptuous	3
+weary breathy exhalation	3
+weary sighing exhalation	3
+wryly dramatic narration	3
+wryly resigned narration	3
+exasperated sighing tone	2
+short exasperated exhale	2
+baffled and exasperated	3
+baffled and incredulous	3
+bemused and exasperated	3
+breathy and exasperated	3
+breathy scoffing exhale	3
+brief dismissive exhale	3
+cynical character voice	3
+defiant and exasperated	3
+disgusted and exhausted	3
+exasperated and annoyed	3
+exasperated and baffled	3
+exasperated and breathy	3
+exasperated and chiding	3
+exasperated and teasing	3
+exasperated boyish tone	3
+exasperated nasal groan	3
+flustered and disgusted	3
+flustered and reluctant	3
+haughty and exasperated	3
+incredulous rising tone	3
+mildly exasperated tone	3
+mocking and exasperated	3
+quiet dismissive exhale	3
+shocked and exasperated	3
+short dismissive exhale	3
+short exasperated groan	3
+slightly skeptical tone	3
+teasing and exasperated	3
+vulnerable and resigned	3
+resigned narrative tone	2
+shocked and incredulous	2
+soft exasperated breath	2
+soft exasperated exhale	1
+angry and contemptuous	3
+breathy scoffing laugh	3
+defiant and dismissive	3
+disgusted sighing tone	3
+drawn-out exasperation	3
+exasperated and amused	3
+exasperated and urgent	3
+exasperated nasal sigh	3
+faint weary exhalation	3
+flustered and resigned	3
+haughty and disdainful	3
+haughty and dismissive	3
+quiet weary exhalation	3
+regretful and resigned	3
+reluctant and resigned	3
+reluctant sighing tone	3
+seething with contempt	3
+sharp dismissive scoff	3
+slightly resigned tone	3
+slightly wry narration	3
+trembling with disgust	3
+urgent and exasperated	3
+weary and affectionate	3
+weary and disappointed	3
+with mild exasperation	3
+with quiet resignation	3
+wryly amused narration	3
+deadpan narrative tone	2
+dismissive nasal scoff	2
+short exasperated sigh	2
+soft dismissive exhale	2
+weary sighing delivery	2
+wryly self-deprecating	2
+breathy mocking scoff	3
+breathy scoffing tone	3
+brief scoffing exhale	3
+casual and dismissive	3
+casual and nonchalant	3
+cold and contemptuous	3
+disgusted and annoyed	3
+dismissive nasal huff	3
+exasperated and weary	3
+exasperated and whiny	3
+exasperated nasal hum	3
+lightly wry narration	3
+long exasperated sigh	3
+quiet resigned breath	3
+quiet resigned exhale	3
+reluctant and breathy	3
+reluctant nasal groan	3
+resigned sighing tone	3
+serious and skeptical	3
+shocked and disgusted	3
+short scoffing breath	3
+short scoffing exhale	3
+soft weary inhalation	3
+weary and sympathetic	3
+weary character voice	3
+whiny and exasperated	3
+wryly self-correcting	3
+soft exasperated sigh	2
+soft weary exhalation	2
+weary and exasperated	2
+apologetic and weary	3
+breathy amused scoff	3
+breathy and resigned	3
+earnest and resigned	3
+exasperated yet fond	3
+mildly wry narration	3
+prolonged weary sigh	3
+soft resigned breath	3
+soft scoffing exhale	3
+subdued and resigned	3
+weary and disdainful	3
+weary and dismissive	3
+weary and frustrated	3
+weary breathy exhale	3
+weary vocalized sigh	3
+weary yet reassuring	3
+wistful and resigned	3
+wryly self-conscious	3
+soft resigned exhale	2
+weary narrative tone	2
+weary sighing breath	2
+weary sighing exhale	2
+bitter and resigned	3
+cold and disdainful	3
+cold and dismissive	3
+cool and dismissive	3
+disgusted and weary	3
+dry breathy chuckle	3
+firm and dismissive	3
+flat narrative tone	3
+gentle and resigned	3
+haughty nasal scoff	3
+hushed and resigned	3
+quiet breathy scoff	3
+quiet resigned sigh	3
+regretful and weary	3
+reluctant nasal hum	3
+resigned and tender	3
+sharp breathy scoff	3
+sharp mocking scoff	3
+short breathy scoff	3
+slightly weary tone	3
+soft wry exhalation	3
+sustained flat tone	3
+tender and resigned	3
+weary and concerned	3
+weary and disgusted	3
+weary and indulgent	3
+weary and perplexed	3
+weary and regretful	3
+weary and reluctant	3
+weary breathy groan	3
+weary sighing groan	3
+wry and exasperated	3
+wry character voice	3
+wryly resigned tone	3
+breathy nasal scoff	2
+solemn and resigned	2
+breathy smug scoff	3
+brief weary exhale	3
+dry narrative tone	3
+low and dismissive	3
+soft reluctant hum	3
+soft resigned sigh	3
+weary and pleading	3
+weary and relieved	3
+weary and strained	3
+weary and troubled	3
+weary sighing moan	3
+weary yet relieved	3
+wry narrative tone	3
+wryly self-assured	3
+faint weary exhale	2
+quiet weary exhale	2
+relieved and weary	2
+short weary exhale	2
+soft breathy scoff	2
+weary and resigned	2
+weary breathy sigh	2
+weary sighing tone	2
+breathy and weary	3
+brief nasal scoff	3
+calm and resigned	3
+long weary exhale	3
+quiet nasal scoff	3
+sharp nasal scoff	3
+short nasal scoff	3
+slightly wry tone	3
+soft weary breath	3
+soft weary inhale	3
+weary and earnest	3
+weary and teasing	3
+weary and wistful	3
+weary hummed sigh	3
+weary nasal groan	3
+weary sighing hum	3
+wryly amused tone	3
+weary and breathy	2
+weary voiced sigh	2
+soft weary exhale	1
+faint weary sigh	3
+gentle and weary	3
+heavy weary sigh	3
+hushed and weary	3
+long weary groan	3
+quiet weary sigh	3
+smug nasal scoff	3
+soft nasal scoff	3
+soft weary groan	3
+solemn and weary	3
+weary and bitter	3
+weary and gentle	3
+weary and tender	3
+wry and resigned	3
+wryly self-aware	3
+world-weary tone	2
+low weary groan	3
+soft wry exhale	3
+weary and whiny	3
+weary nasal hum	3
+long weary sigh	2
+soft weary sigh	2
+soft weary hum	3
+
+## 2語
+
+affectionately exasperated	2
+dramatically exasperated	3
+theatrically exasperated	3
+exasperated exclamation	3
+incredulous exclamation	3
+reluctantly permissive	3
+contemptuous shouting	3
+exasperated amusement	3
+exasperated disbelief	3
+exasperated narration	3
+mockingly exasperated	3
+reluctantly compliant	3
+reluctantly forgiving	3
+reluctantly impressed	3
+reluctantly indulgent	3
+teasingly incredulous	3
+playfully incredulous	2
+reluctantly accepting	2
+reluctantly conceding	2
+teasingly exasperated	2
+playfully exasperated	1
+exasperated outburst	3
+exasperated scolding	3
+grudgingly impressed	3
+incredulous shouting	3
+playfully nonchalant	3
+quietly contemptuous	3
+reluctant acceptance	3
+reluctant concession	3
+reluctantly obliging	3
+reluctantly yielding	3
+resigned realization	3
+teasingly disdainful	3
+teasingly dismissive	3
+exasperated shouting	2
+playfully dismissive	2
+slightly incredulous	2
+wryly conversational	2
+slightly exasperated	1
+amused exasperation	3
+casually dismissive	3
+contemptuous mutter	3
+exasperated protest	3
+gruffly exasperated	3
+lightly incredulous	3
+mockingly disgusted	3
+playfully conceding	3
+playfully flattered	3
+politely dismissive	3
+reluctant agreement	3
+reluctantly pleased	3
+resigned acceptance	3
+slightly disdainful	3
+teasingly disgusted	3
+teasingly skeptical	3
+weary determination	3
+wryly contemplative	3
+wryly understanding	3
+coldly contemptuous	2
+lightly exasperated	2
+playfully disgusted	2
+playfully reluctant	2
+playfully skeptical	2
+quietly exasperated	2
+quietly incredulous	2
+slightly dismissive	2
+calmly exasperated	3
+coldly exasperated	3
+disgusted shouting	3
+exasperated breath	3
+exasperated exhale	3
+exasperated murmur	3
+exasperated mutter	3
+gently incredulous	3
+mildly unimpressed	3
+politely skeptical	3
+quietly dismissive	3
+resigned narration	3
+slightly disgusted	3
+softly exasperated	3
+warmly exasperated	3
+weakly exasperated	3
+weary exasperation	3
+wryly affectionate	3
+wryly appreciative	3
+wryly apprehensive	3
+wryly disappointed	3
+contemptuous growl	2
+lightly dismissive	2
+mildly incredulous	2
+playfully resigned	2
+quietly disdainful	2
+slightly reluctant	2
+slightly skeptical	2
+fondly exasperated	1
+gently exasperated	1
+mildly exasperated	1
+bitterly resigned	3
+calmly dismissive	3
+contemptuous tone	3
+coolly disdainful	3
+deadpan narration	3
+dismissive exhale	3
+dismissive mutter	3
+dryly incredulous	3
+dryly questioning	3
+dryly understated	3
+exasperated voice	3
+firmly dismissive	3
+incredulous growl	3
+incredulous shout	3
+lightly skeptical	3
+mildly disdainful	3
+playfully deadpan	3
+quietly conceding	3
+quietly disgusted	3
+quietly reluctant	3
+scornful shouting	3
+slightly sardonic	3
+softly dismissive	3
+tenderly resigned	3
+weary frustration	3
+weary realization	3
+wryly complaining	3
+wryly encouraging	3
+wryly incredulous	3
+wryly reminiscent	3
+wryly speculative	3
+wryly understated	3
+coldly disdainful	2
+coldly dismissive	2
+coolly dismissive	2
+coyly exasperated	2
+dryly exasperated	2
+exasperated groan	2
+exasperated shout	2
+gently dismissive	2
+mildly dismissive	2
+quietly skeptical	2
+slightly resigned	2
+wryly questioning	2
+wryly sympathetic	2
+wryly exasperated	1
+breathy monotone	3
+breathy scoffing	3
+calmly skeptical	3
+coldly skeptical	3
+coolly skeptical	3
+coyly dismissive	3
+dismissive scoff	3
+dismissive voice	3
+dryly dismissive	3
+dryly reflective	3
+gently conceding	3
+gently reluctant	3
+gently skeptical	3
+incredulous tone	3
+lightly resigned	3
+mildly conceding	3
+mock-incredulous	3
+reluctant murmur	3
+robotic monotone	3
+scoffing chuckle	3
+slightly cynical	3
+slightly deadpan	3
+unimpressed tone	3
+weakly disgusted	3
+weary exhalation	3
+wryly analytical	3
+wryly apologetic	3
+wryly bewildered	3
+wryly cautionary	3
+wryly determined	3
+wryly dismissive	3
+wryly expressive	3
+wryly reassuring	3
+wryly suspicious	3
+wryly theatrical	3
+coldly disgusted	2
+exasperated sigh	2
+exasperated tone	2
+mildly disgusted	2
+mildly reluctant	2
+mildly skeptical	2
+mock-exasperated	2
+weary inhalation	2
+wryly reflective	2
+quietly resigned	1
+coldly resigned	3
+coyly reluctant	3
+disdainful tone	3
+disgusted groan	3
+dryly observant	3
+dryly skeptical	3
+grimly resigned	3
+mocking disgust	3
+nonchalant tone	3
+playfully bored	3
+playfully weary	3
+quietly cynical	3
+reluctant groan	3
+resigned murmur	3
+scoffing exhale	3
+softly resigned	3
+subtly resigned	3
+warmly resigned	3
+weary agreement	3
+weary disbelief	3
+weary narration	3
+wry realization	3
+wryly agreeable	3
+wryly approving	3
+wryly assertive	3
+wryly conceding	3
+wryly concerned	3
+wryly confident	3
+wryly defensive	3
+wryly indulgent	3
+wryly narrative	3
+wryly pragmatic	3
+wryly realizing	3
+wryly regretful	3
+wryly reluctant	3
+wryly satisfied	3
+wryly surprised	3
+calmly resigned	2
+dismissive tone	2
+fondly resigned	2
+mildly resigned	2
+wryly accepting	2
+wryly impressed	2
+wryly observant	2
+wryly skeptical	2
+gently resigned	1
+conceding tone	3
+coyly resigned	3
+disgusted tone	3
+dryly critical	3
+dryly resigned	3
+flat narration	3
+mildly cynical	3
+mock-disgusted	3
+reluctant tone	3
+sneering growl	3
+weary fondness	3
+wryly admiring	3
+wryly animated	3
+wryly cautious	3
+wryly composed	3
+wryly critical	3
+wryly detached	3
+wryly dramatic	3
+wryly emphatic	3
+wryly hesitant	3
+wryly pleading	3
+wryly relieved	3
+wryly resolute	3
+wryly sheepish	3
+wryly troubled	3
+skeptical tone	2
+slightly weary	1
+wryly resigned	1
+deadpan aside	3
+dryly bemused	3
+dryly teasing	3
+flat monotone	3
+haughty scoff	3
+mock-resigned	3
+mocking scoff	3
+playfully wry	3
+quietly weary	3
+reluctant hum	3
+resigned sigh	3
+sardonic tone	3
+skeptical hum	3
+sneering tone	3
+weary chuckle	3
+weary concern	3
+weary sighing	3
+wry narration	3
+wryly chiding	3
+wryly curious	3
+wryly hopeful	3
+wryly knowing	3
+wryly playful	3
+wryly serious	3
+wryly warning	3
+breathy scoff	2
+resigned tone	2
+wryly bemused	2
+wryly teasing	2
+amused scoff	3
+gently weary	3
+mildly bored	3
+mock disgust	3
+subtly weary	3
+weary breath	3
+weary inhale	3
+wryly candid	3
+wryly casual	3
+wryly polite	3
+cynical tone	2
+deadpan tone	2
+dryly amused	2
+mildly weary	2
+slightly dry	2
+weary exhale	2
+weary murmur	2
+weary relief	2
+wryly musing	2
+slightly wry	1
+wryly amused	1
+nasal scoff	3
+quietly wry	3
+sharp scoff	3
+weary voice	3
+wry chuckle	3
+wryly weary	3
+lightly wry	2
+weary groan	2
+world-weary	2
+bored tone	3
+smug scoff	3
+subtly wry	3
+weary moan	3
+wryly fond	3
+gently wry	2
+mildly wry	2
+weary tone	2
+weary sigh	1
+weary hum	3
+flat tone	2
+dry tone	3
+wry tone	3
+fed up	3
+
+## 1語
+
+unenthusiastic	3
+underwhelmed	3
+contemptuous	1
+unimpressed	2
+exasperated	1
+incredulous	1
+concessive	2
+unbothered	2
+disdainful	1
+dismissive	1
+nonchalant	1
+conceding	2
+flattered	2
+sarcastic	2
+disgusted	1
+reluctant	1
+skeptical	1
+derisive	3
+grudging	3
+monotone	2
+sardonic	2
+scoffing	2
+scornful	2
+sneering	2
+resigned	1
+offhand	3
+cynical	1
+deadpan	1
+dryly	3
+bored	2
+wryly	2
+weary	1
+flat	2
+dry	1
+wry	1

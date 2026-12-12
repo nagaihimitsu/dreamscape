@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType } from "react";
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
+import { useFrameDraws } from "../frame-draws";
 import {
   stepPickCounted, stepPickEnding, stepPickRoutine, stepPickStanding, stepPickStretchAt,
   type StepPickEnding, type StepPickMood, type StepPickPushResult, type StepPickRecord, type StepPickTuning,
@@ -111,7 +112,7 @@ export function stepPickPlay<Params, Outcome extends string>(skin: StepPickSkin<
     /** Where the play stands (with moods: its routine began at `since`). */
     const standing = useRef({ step: 0, landed: 0, since: 0 });
     const decided = useRef<{ outcome: Outcome } | null>(null);
-    const draws = useRef(new Set<(ms: number) => void>());
+    const { frames, drawAll } = useFrameDraws<number>();
     const latest = useRef(props);
     latest.current = props;
     const latestView = useRef(view);
@@ -176,14 +177,10 @@ export function stepPickPlay<Params, Outcome extends string>(skin: StepPickSkin<
             latest.current.status(text);
           }
         }
-        for (const draw of draws.current) draw(ms);
+        drawAll(ms);
       });
     }, [clock, autoRecord, decide, push, finish]);
 
-    const frames = useCallback((draw: (ms: number) => void) => {
-      draws.current.add(draw);
-      return () => { draws.current.delete(draw); };
-    }, []);
     const live = auto === null && view.ending === null;
     const canTake = live && takeOpen(view.step);
     const detail = skin.takeDetailJa?.(view.step, available);

@@ -1,21 +1,20 @@
-import { getActiveBattleContent, getBattleObservationLandmarkId, advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, canSubmitBattleEvidence, canToggleReasoningClue, chooseBattle, pressBattleClaim, selectReasoningClue, submitBattleEvidence } from "./battle";
-import { getBattleResultExits } from "./chapter";
 import { advanceCompletedJourneyCity, getPlayerDeparture, isJourneyComplete } from "./city-travel";
 import { deliverSns } from "./sns";
 import { recordAlbumPhoto } from "./album";
 import { recordGlossaryTerms } from "./glossary";
 import { metPersonIds, recordMetTimes } from "./met-people";
-import { advanceOccasion, closeRomanceEnding, enterShop, openOccasion, shopScenesNow } from "./occasion";
+import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion, shopScenesNow } from "./occasion";
 import { screenFor } from "./screen";
 import { secureRomanceRoll } from "../random/romance-source";
 import {
-  advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish, finishEncounter, leaveBattleToFreeTime,
-  getActiveEncounterDefinition, getEncounterOptionAvailability, proceedFromTourism,
-} from "./encounter";
-import { advanceCityEpilogue, canReadCityEpilogue, chooseCityEpilogue, completeArrivalLogo, epilogueChoiceDisplay } from "./epilogue";
-import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, type GameState } from "./game";
+  activeSceneEntry, advanceScene, chooseScene, continueAfterScene, sceneCanFinish, finishScene,
+  getSceneOptionAvailability, proceedFromObservation,
+} from "./scene";
+import { answerSceneQuiz, canSubmitSceneEvidence, canToggleSceneClue, pressSceneClaim, selectSceneClue, submitSceneEvidence } from "./scene-quiz";
+import { frameCall } from "../story/runtime";
+import type { GameState } from "./game";
 import { getDayEnd, type NightAction } from "./day-end";
-import { openTourism, advanceTourismGuide, chooseTourismGuide, discoverClue, getDiscoverableClueIds, guideChoiceDisplay, landmarkHasGuide, replayTourismGuide } from "./tourism";
+import { discoverClue, getDiscoverableClueIds } from "./tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "./travel-destinations";
 import { miniGameOutcomeChoice, openMiniGame, type MiniGameScene } from "./minigame";
 import { miniGameDefinition } from "../minigames/registry";
@@ -59,7 +58,7 @@ export function applyPlayerAction(previous: GameState, change: (state: GameState
  */
 export type PlayerAction =
   // Free time (FreeTimeHub: PhotoCardFreeTime): PlaceCard's ways (TravelRentals: 借りる; TravelTours: 予約する・予約を取り消す),
-  // StayCard and the wait card (待機・休む), FreeTimeExtras (出発), CityProgress.
+  // StayCard and the wait card (待機・休む), FreeTimeExtras (出発).
   | { kind: "travel"; eventId: string; mode: TravelMode }
   | { kind: "rent"; modeId: string }
   | { kind: "book_tour"; tourId: string; offerId: string }
@@ -71,45 +70,29 @@ export type PlayerAction =
   | { kind: "wait"; minutes: number }
   | { kind: "rest"; mode: TravelMode; viaPlaceId: string | null }
   | { kind: "depart" }
-  | { kind: "read_epilogue" }
-  // Arrival and city epilogue: EpilogueScreen (the arrival logo ends by itself).
+  // An arrival's city-name logo over its scene (SceneScreen; it ends by itself).
   | { kind: "arrival_logo" }
-  | { kind: "epilogue_next" }
-  | { kind: "epilogue_choose"; index: number }
-  // Sightseeing: TourismScreen, ObservationViewer, the clue book's 「資料を読む」.
-  | { kind: "guide_next" }
-  | { kind: "guide_choose"; index: number }
-  | { kind: "guide_again" }
+  // A scene's observation (SceneObservationScreen): ObservationViewer, the clue book's 「資料を読む」, 「進む」.
   | { kind: "discover"; clueId: string }
   | { kind: "observation_next" }
-  // Place encounters: EncounterScreen.
-  | { kind: "encounter_choose"; index: number }
-  | { kind: "encounter_answer"; optionId: string }
-  | { kind: "encounter_next" }
-  | { kind: "encounter_finish" }
-  // Battles: BattleScreen, ReasoningPanel, the clue book (evidence, 「観光に戻って調べる」).
-  | { kind: "battle_next" }
-  | { kind: "battle_choose"; index: number }
-  | { kind: "battle_answer"; optionId: string }
-  | { kind: "battle_press" }
-  | { kind: "evidence_toggle"; clueId: string }
-  | { kind: "evidence_submit" }
-  | { kind: "battle_observe"; landmarkId: string }
-  | { kind: "battle_epilogue" }
-  | { kind: "battle_leave" }
+  // Place encounters: SceneScreen.
+  | { kind: "scene_choose"; index: number }
+  | { kind: "scene_next" }
+  | { kind: "scene_finish" }
+  // A scene's quiz and reasoning quiz (docs/17 stage 2; its explanation goes on with scene_next).
+  | { kind: "scene_answer"; optionId: string }
+  | { kind: "scene_press" }
+  | { kind: "scene_evidence_toggle"; clueId: string }
+  | { kind: "scene_evidence_submit" }
   // A line's # minigame: in any of those scenes (ChoicePoint, docs/13 1.5): played, its outcome takes its choice.
   | { kind: "minigame"; outcome: string }
-  // Dates: RomanceScene.
-  | { kind: "date_choose"; index: number }
-  | { kind: "date_next" }
-  | { kind: "date_finish" }
-  // The 「交際開始」 screen (a step of the date's occasion, 3.9 (c)).
+  // The 「交際開始」 screen (after a `# confession` scene the heroine accepts).
   | { kind: "romance_close" };
 
 /**
  * What the player can do now: every enabled control of the screen this state shows, built from
  * the same availability rules the screens use (GameApp picks the screen by the same order:
- * encounter, epilogue, sightseeing, battle, date, free time). Used by the exploration tests;
+ * scene, free time). Used by the exploration tests;
  * when a screen gains or changes a control, change this list with it. Free time at the day's end
  * (21:00 or later, getDayEnd) offers what its night screen does: the night actions open now and
  * the rest by its one way home (alone when there is none: the game then rests by itself).
@@ -119,71 +102,15 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
   // A line's # minigame: shows its start in place of the choices: what the player can end it with is its outcomes.
   const played = miniGameActions(state);
   if (screen === "romance_ending") return [{ kind: "romance_close" }];
-  const encounter = screen === "encounter" ? state.activeEncounter : null;
+  const encounter = screen === "scene" ? state.activeScene : null;
   if (encounter) {
-    if (encounter.phase === "quiz")
-      return getActiveEncounterDefinition(encounter).quiz!.question.options.map((option) => ({ kind: "encounter_answer", optionId: option.id }));
-    if (encounter.phase === "feedback") return [{ kind: "encounter_next" }];
+    if (state.occasion?.logo) return [{ kind: "arrival_logo" }];
+    const called = sceneCallActions(state);
+    if (called) return called;
     if (encounter.frame.choices.length)
-      return played ?? encounter.frame.choices.filter((choice) => getEncounterOptionAvailability(state, choice.index).available)
-        .map((choice) => ({ kind: "encounter_choose", index: choice.index }));
-    return [encounterCanFinish(state) ? { kind: "encounter_finish" } : { kind: "encounter_next" }];
-  }
-  const epilogue = state.activeEpilogue;
-  if (epilogue) {
-    if (epilogue.kind === "arrival" && !epilogue.logoComplete) return [{ kind: "arrival_logo" }];
-    if (epilogue.frame.choices.length)
-      return played ?? epilogue.frame.choices.filter((choice) => epilogueChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "epilogue_choose", index: choice.index }));
-    return [{ kind: "epilogue_next" }];
-  }
-  const tourism = state.activeTourism;
-  if (tourism) {
-    if (tourism.phase === "guide" && tourism.frame?.choices.length)
-      return played ?? tourism.frame.choices.filter((choice) => guideChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "guide_choose", index: choice.index }));
-    if (tourism.phase === "guide") return [{ kind: "guide_next" }];
-    return [
-      { kind: "observation_next" }, ...(landmarkHasGuide(tourism.landmarkId) ? [{ kind: "guide_again" as const }] : []),
-      ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId })),
-    ];
-  }
-  const battle = state.activeBattle;
-  if (battle) {
-    const observe = getBattleObservationLandmarkId(state);
-    const back: PlayerAction[] = observe ? [{ kind: "battle_observe", landmarkId: observe }] : [];
-    // A flow battle's conversation may stop at its choices (stage 5).
-    if (battle.phase === "dialogue" && battleDialogueStop(battle) === "choices")
-      return [...played ?? battle.frame!.choices.filter((choice) => battleChoiceDisplay(state, choice.index).show === "open")
-        .map((choice) => ({ kind: "battle_choose" as const, index: choice.index })), ...back];
-    if (battle.phase === "dialogue" || battle.phase === "feedback") return [{ kind: "battle_next" }, ...back];
-    if (battle.phase === "question") {
-      const { quiz } = getActiveBattleContent(battle);
-      return [
-        ...quiz.questions[battle.roundIndex].options.map((option) => ({ kind: "battle_answer" as const, optionId: option.id })),
-        ...back,
-      ];
-    }
-    if (battle.phase === "reasoning") {
-      const rule = getActiveBattleContent(battle).battle.reasoning!;
-      return [
-        ...rule.caseClueIds.filter((clueId) => canToggleReasoningClue(state, clueId)).map((clueId) => ({ kind: "evidence_toggle" as const, clueId })),
-        ...(rule.kind === "contradiction" ? [{ kind: "battle_press" as const }] : []),
-        ...(canSubmitBattleEvidence(state) ? [{ kind: "evidence_submit" as const }] : []),
-      ];
-    }
-    const exits = getBattleResultExits(state);
-    return [
-      ...(exits.epilogue ? [{ kind: "battle_epilogue" as const }] : []),
-      ...(exits.leave ? [{ kind: "battle_leave" as const }] : []),
-      ...back,
-    ];
-  }
-  const date = state.activeDate;
-  if (date) {
-    if (date.frame.choices.length) return played ?? date.frame.choices.filter((choice) => dateChoiceDisplay(state, choice.index).show === "open")
-      .map((choice) => ({ kind: "date_choose", index: choice.index }));
-    return [date.frame.ended ? { kind: "date_finish" } : { kind: "date_next" }];
+      return played ?? encounter.frame.choices.filter((choice) => getSceneOptionAvailability(state, choice.index).available)
+        .map((choice) => ({ kind: "scene_choose", index: choice.index }));
+    return [sceneCanFinish(state) ? { kind: "scene_finish" } : { kind: "scene_next" }];
   }
   const dayEnd = getDayEnd(state);
   if (dayEnd) return [...dayEnd.actions.flatMap((action) => nightPlayerActions(state, action)),
@@ -192,7 +119,6 @@ export function listPlayerActions(state: GameState): PlayerAction[] {
     ...getTravelDestinations(state).candidates.flatMap((event) => event.routes
       .filter((route) => getTravelEventAvailability(state, event.id, route.mode).available)
       .map((route) => ({ kind: "travel" as const, eventId: event.id, mode: route.mode }))),
-    ...(canReadCityEpilogue(state) ? [{ kind: "read_epilogue" as const }] : []),
     ...(getPlayerDeparture(state) ? [{ kind: "depart" as const }] : []),
     ...getTravelWaitOptions(state).filter((option) => option.available).map((option) => ({ kind: "wait" as const, minutes: option.minutes })),
     ...getRentalOffers(state).filter((choice) => choice.available).map((choice) => ({ kind: "rent" as const, modeId: choice.offer.modeId })),
@@ -214,21 +140,43 @@ function miniGameActions(state: GameState): PlayerAction[] | null {
 
 /** The choice button of each scene (the one table from a scene's kind to its choice; docs/13 1.5). */
 const CHOOSE_ACTION = {
-  encounter: "encounter_choose", epilogue: "epilogue_choose", guide: "guide_choose", battle: "battle_choose", date: "date_choose",
+  scene: "scene_choose",
 } as const satisfies Record<MiniGameScene, PlayerAction["kind"]>;
 /** Whether each scene's choice button can be pressed now (the same rules as its screen's button). */
 const CHOICE_OPEN = {
-  encounter: (state, index) => getEncounterOptionAvailability(state, index).available,
-  epilogue: (state, index) => epilogueChoiceDisplay(state, index).show === "open",
-  guide: (state, index) => guideChoiceDisplay(state, index).show === "open",
-  battle: (state, index) => battleChoiceDisplay(state, index).show === "open",
-  date: (state, index) => dateChoiceDisplay(state, index).show === "open",
+  scene: (state, index) => getSceneOptionAvailability(state, index).available,
 } as const satisfies Record<MiniGameScene, (state: GameState, index: number) => boolean>;
 
 /**
  * The outcomes of the mini-game open on screen (openMiniGame) whose choices can be taken now, in the game's order: its
  * play ends on one of them (a play that ends on another takes its declared fallback; fallback.ts, docs/13 4.2). Null: none open.
  */
+/**
+ * The controls of the open scene at a quiz's or the reasoning quiz's call (docs/17 stage 2), as SceneScreen shows them: the
+ * question's answers, the explanation's 「次へ」 (and the line before a call), the clues to choose, 追及 (B) and the evidence; at its
+ * observation (stage 3a), the observation's (SceneObservationScreen).
+ */
+function sceneCallActions(state: GameState): PlayerAction[] | null {
+  const active = state.activeScene;
+  if (!active || (!active.call && !frameCall(active.frame))) return null;
+  if (active.call === "question") {
+    const question = activeSceneEntry(active).quiz?.[active.answers?.length ?? 0];
+    return question?.options.map((option) => ({ kind: "scene_answer" as const, optionId: option.id })) ?? [];
+  }
+  // A scene's observation (`-> observe ->`; docs/17 stage 3a): 「進む」 and what it lets the player find.
+  if (active.call === "observe")
+    return [{ kind: "observation_next" }, ...getDiscoverableClueIds(state).map((clueId) => ({ kind: "discover" as const, clueId }))];
+  if (active.call === "reasoning") {
+    const rule = activeSceneEntry(active).reasoning!;
+    return [
+      ...rule.caseClueIds.filter((clueId) => canToggleSceneClue(state, clueId)).map((clueId) => ({ kind: "scene_evidence_toggle" as const, clueId })),
+      ...(rule.kind === "contradiction" ? [{ kind: "scene_press" as const }] : []),
+      ...(canSubmitSceneEvidence(state) ? [{ kind: "scene_evidence_submit" as const }] : []),
+    ];
+  }
+  return [{ kind: "scene_next" }];
+}
+
 export function miniGameAvailableOutcomes(state: GameState): string[] | null {
   const game = openMiniGame(state);
   const definition = game && miniGameDefinition(game.tag.id);
@@ -270,34 +218,20 @@ export function playerActionChange(action: PlayerAction, nextRoll: () => number)
       case "wear_outfit": return wearOutfit(state, action.outfitId, revision);
       case "rest": return sleepAtHotel(state, action.mode, revision, action.viaPlaceId, nextRoll);
       case "depart": return openOccasion(state, { kind: "depart" }, revision, nextRoll);
-      case "read_epilogue": case "battle_epilogue": return openOccasion(state, { kind: "epilogue" }, revision, nextRoll);
       case "arrival_logo": return completeArrivalLogo(state, revision);
-      case "epilogue_next": return advanceCityEpilogue(state, revision);
-      case "epilogue_choose": return chooseCityEpilogue(state, action.index, revision, nextRoll);
-      case "guide_next": return advanceTourismGuide(state, revision);
-      case "guide_choose": return chooseTourismGuide(state, action.index, revision, nextRoll);
-      case "guide_again": return replayTourismGuide(state, revision);
       case "discover": return discoverClue(state, action.clueId, revision);
-      case "observation_next": return proceedFromTourism(state, revision, nextRoll);
-      case "encounter_choose": return chooseEncounter(state, action.index, revision, nextRoll);
-      case "encounter_answer": return answerEncounterQuiz(state, action.optionId, revision);
-      case "encounter_next": return continueTourismEncounters(state, advanceEncounter(state, revision), nextRoll);
-      case "encounter_finish": return continueTourismEncounters(state, finishEncounter(state, revision), nextRoll);
-      case "battle_next": return advanceBattle(state, revision);
-      case "battle_choose": return chooseBattle(state, action.index, revision, nextRoll);
-      case "battle_answer": return answerBattle(state, action.optionId, revision);
-      case "battle_press": return pressBattleClaim(state, revision);
-      case "evidence_toggle": return selectReasoningClue(state, action.clueId, revision);
-      case "evidence_submit": return submitBattleEvidence(state, revision);
-      case "battle_observe": return openTourism(state, action.landmarkId);
-      case "battle_leave": return leaveBattleToFreeTime(state, revision, nextRoll);
+      case "observation_next": return proceedFromObservation(state, revision, nextRoll);
+      case "scene_choose": return chooseScene(state, action.index, revision);
+      case "scene_next": return continueAfterScene(state, advanceScene(state, revision), nextRoll);
+      case "scene_finish": return continueAfterScene(state, finishScene(state, revision), nextRoll);
+      case "scene_answer": return answerSceneQuiz(state, action.optionId, revision);
+      case "scene_press": return pressSceneClaim(state, revision);
+      case "scene_evidence_toggle": return selectSceneClue(state, action.clueId, revision);
+      case "scene_evidence_submit": return submitSceneEvidence(state, revision);
       case "minigame": {
         const choice = miniGameOutcomeChoice(state, action.outcome);
         return choice ? playerActionChange({ kind: CHOOSE_ACTION[choice.scene], index: choice.index }, nextRoll)(state) : state;
       }
-      case "date_choose": return chooseDate(state, action.index, revision);
-      case "date_next": return advanceDate(state, revision);
-      case "date_finish": return finishDate(state, revision);
       case "romance_close": return closeRomanceEnding(state, revision, nextRoll);
     }
   };

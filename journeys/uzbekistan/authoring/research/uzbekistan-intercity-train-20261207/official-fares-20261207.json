@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "noteJa": "ウズベキスタン鉄道の公式の切符サイト（eticket.railway.uz は eticket.uzrailpass.uz へ移る）が画面の検索で使う一覧（POST /api/v3/handbook/trains/list）を、2026-12-07 に5つの乗車日で引いた結果の写し。運賃は1人分の片道（UZS）。空席のない列車・まだ売っていない列車は運賃が出ない（classes が空）。空席の数は日々変わるので写していない。ゲームのデータではない。",
+  "checkedAt": "2026-12-07",
+  "travelDates": [
+    "2026-12-21",
+    "2026-12-24",
+    "2026-12-26",
+    "2027-01-18",
+    "2027-01-29"
+  ],
+  "classCodesJa": {
+    "2Е": "座席の2等（Afrosiyob・Jaloliddin Manguberdi の Economy）",
+    "1С": "座席の1等（Afrosiyob の Business。Sharq の 1C）",
+    "1В": "Sharq の 1B（広い1等）",
+    "2В": "座席の2等（Sharq・Nasaf）",
+    "3П": "開放の寝台（プラツカルト）",
+    "2К": "4人の寝台の個室（クペ）",
+    "1Л": "2人の寝台の個室（SV・ルクス）"
+  },
+  "legs": [
+    {
+      "id": "tashkent_samarkand",
+      "query": {
+        "from": "TASHKENT 2900000",
+        "to": "SAMARKAND 2900700"
+      },
+      "trains": [
+        {
+          "number": "764Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Karshi",
+          "departs": "06:33",
+          "arrives": "08:46",
+          "timeOnWay": "02:13",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "752Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "06:55",
+          "arrives": "09:14",
+          "timeOnWay": "02:19",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "766Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "07:30",
+          "arrives": "09:43",
+          "timeOnWay": "02:13",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 455000,
+            "2Е": 311000
+          }
+        },
+        {
+          "number": "768Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Samarkand",
+          "departs": "07:55",
+          "arrives": "10:14",
+          "timeOnWay": "02:19",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 455000,
+            "2Е": 311000
+          }
+        },
+        {
+          "number": "770Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "08:20",
+          "arrives": "10:50",
+          "timeOnWay": "02:30",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 455000,
+            "2Е": 311000
+          }
+        },
+        {
+          "number": "716Ф",
+          "brand": "Nasaf",
+          "from": "Tashkent North",
+          "to": "Karshi",
+          "departs": "08:25",
+          "arrives": "11:34",
+          "timeOnWay": "03:09",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "2В": 200060
+          }
+        },
+        {
+          "number": "710Ф",
+          "brand": "Sharq",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "08:45",
+          "arrives": "11:55",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1В": 566450,
+            "1С": 300560,
+            "2В": 200060
+          }
+        },
+        {
+          "number": "754Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "10:45",
+          "arrives": "12:58",
+          "timeOnWay": "02:13",
+          "runsOn": [
+            "2026-12-24",
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "054Ф",
+          "brand": "Express",
+          "from": "Tashkent south",
+          "to": "Kungrad",
+          "departs": "16:00",
+          "arrives": "20:12",
+          "timeOnWay": "04:12",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 320060,
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "150Ф",
+          "brand": "Passenger",
+          "from": "Tashkent",
+          "to": "Astrakhan",
+          "departs": "18:00",
+          "arrives": "22:05",
+          "timeOnWay": "04:05",
+          "runsOn": [
+            "2026-12-24"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "772Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Вukhara",
+          "departs": "19:48",
+          "arrives": "22:13",
+          "timeOnWay": "02:25",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "712Ф",
+          "brand": "Sharq",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "20:32",
+          "arrives": "23:42",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 300560,
+            "2В": 200060
+          }
+        },
+        {
+          "number": "082Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Sariosiyo",
+          "departs": "21:12",
+          "arrives": "01:07",
+          "timeOnWay": "03:55",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 320060,
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "080Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Termez",
+          "departs": "21:13",
+          "arrives": "01:07",
+          "timeOnWay": "03:54",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 320060,
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "058З",
+          "brand": "Passenger",
+          "from": "Toshkent south",
+          "to": "Shavat",
+          "departs": "21:45",
+          "arrives": "01:39",
+          "timeOnWay": "03:54",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2027-01-18"
+          ],
+          "classes": {
+            "1Л": 320060,
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "056Ч",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "21:45",
+          "arrives": "01:39",
+          "timeOnWay": "03:54",
+          "runsOn": [
+            "2026-12-26",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 320060,
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "076Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "22:41",
+          "arrives": "02:35",
+          "timeOnWay": "03:54",
+          "runsOn": [
+            "2026-12-26",
+            "2027-01-29"
+          ],
+          "classes": {
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "125Ф",
+          "brand": "Passenger",
+          "from": "Andijan",
+          "to": "Khiva",
+          "departs": "22:42",
+          "arrives": "02:35",
+          "timeOnWay": "03:53",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "2К": 188820,
+            "3П": 142980
+          }
+        },
+        {
+          "number": "072Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Alat",
+          "departs": "22:42",
+          "arrives": "02:35",
+          "timeOnWay": "03:53",
+          "runsOn": [
+            "2026-12-24"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "125Ч",
+          "brand": "Passenger",
+          "from": "Andijan 1",
+          "to": "Urgench",
+          "departs": "22:42",
+          "arrives": "02:35",
+          "timeOnWay": "03:53",
+          "runsOn": [
+            "2026-12-24"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "127Ф",
+          "brand": "Passenger",
+          "from": "Andijan 1",
+          "to": "Kungrad",
+          "departs": "23:15",
+          "arrives": "03:00",
+          "timeOnWay": "03:45",
+          "runsOn": [
+            "2026-12-26"
+          ],
+          "classes": {}
+        }
+      ]
+    },
+    {
+      "id": "samarkand_bukhara",
+      "query": {
+        "from": "SAMARKAND 2900700",
+        "to": "BUKHARA 2900800"
+      },
+      "trains": [
+        {
+          "number": "712Ф",
+          "brand": "Sharq",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "00:02",
+          "arrives": "02:29",
+          "timeOnWay": "02:27",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 251240,
+            "2В": 169810
+          }
+        },
+        {
+          "number": "058З",
+          "brand": "Passenger",
+          "from": "Toshkent south",
+          "to": "Shavat",
+          "departs": "01:58",
+          "arrives": "05:03",
+          "timeOnWay": "03:05",
+          "runsOn": [
+            "2026-12-21",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 275500,
+            "2К": 166320,
+            "3П": 129190
+          }
+        },
+        {
+          "number": "056Ч",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "01:58",
+          "arrives": "05:03",
+          "timeOnWay": "03:05",
+          "runsOn": [
+            "2026-12-24",
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "072Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Alat",
+          "departs": "02:58",
+          "arrives": "06:08",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-21",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 275500,
+            "2К": 166320,
+            "3П": 129190
+          }
+        },
+        {
+          "number": "125Ч",
+          "brand": "Passenger",
+          "from": "Andijan 1",
+          "to": "Urgench",
+          "departs": "02:58",
+          "arrives": "06:08",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "2К": 166320,
+            "3П": 129190
+          }
+        },
+        {
+          "number": "076Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "02:58",
+          "arrives": "06:08",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "125Ф",
+          "brand": "Passenger",
+          "from": "Andijan",
+          "to": "Khiva",
+          "departs": "02:58",
+          "arrives": "06:08",
+          "timeOnWay": "03:10",
+          "runsOn": [
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "127Ф",
+          "brand": "Passenger",
+          "from": "Andijan 1",
+          "to": "Kungrad",
+          "departs": "03:42",
+          "arrives": "06:50",
+          "timeOnWay": "03:08",
+          "runsOn": [
+            "2026-12-24"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "752Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "09:24",
+          "arrives": "10:54",
+          "timeOnWay": "01:30",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "766Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "09:53",
+          "arrives": "11:39",
+          "timeOnWay": "01:46",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 332000,
+            "2Е": 225000
+          }
+        },
+        {
+          "number": "768Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Samarkand",
+          "departs": "10:24",
+          "arrives": "12:08",
+          "timeOnWay": "01:44",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 332000,
+            "2Е": 225000
+          }
+        },
+        {
+          "number": "710Ф",
+          "brand": "Sharq",
+          "from": "Tashkent North",
+          "to": "Bukhara",
+          "departs": "12:13",
+          "arrives": "14:31",
+          "timeOnWay": "02:18",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1В": 468750,
+            "1С": 251240,
+            "2В": 169810
+          }
+        },
+        {
+          "number": "754Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "13:13",
+          "arrives": "14:43",
+          "timeOnWay": "01:30",
+          "runsOn": [
+            "2026-12-24",
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "054Ф",
+          "brand": "Express",
+          "from": "Tashkent south",
+          "to": "Kungrad",
+          "departs": "20:30",
+          "arrives": "23:07",
+          "timeOnWay": "02:37",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1Л": 275500,
+            "2К": 166320,
+            "3П": 129190
+          }
+        },
+        {
+          "number": "772Ф",
+          "brand": "Afrosiyob",
+          "from": "Tashkent North",
+          "to": "Вukhara",
+          "departs": "22:23",
+          "arrives": "00:00",
+          "timeOnWay": "01:37",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 332000,
+            "2Е": 225000
+          }
+        },
+        {
+          "number": "150Ф",
+          "brand": "Passenger",
+          "from": "Tashkent",
+          "to": "Astrakhan",
+          "departs": "22:35",
+          "arrives": "02:05",
+          "timeOnWay": "03:30",
+          "runsOn": [
+            "2026-12-24"
+          ],
+          "classes": {}
+        }
+      ]
+    },
+    {
+      "id": "bukhara_khiva",
+      "query": {
+        "from": "BUKHARA 2900800",
+        "to": "KHIVA 2900172"
+      },
+      "trains": [
+        {
+          "number": "056Ч",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "05:30",
+          "arrives": "12:42",
+          "timeOnWay": "07:12",
+          "runsOn": [
+            "2026-12-24",
+            "2026-12-26"
+          ],
+          "classes": {
+            "1Л": 364390,
+            "2К": 210660
+          }
+        },
+        {
+          "number": "076Ф",
+          "brand": "Passenger",
+          "from": "Tashkent south",
+          "to": "Khiva",
+          "departs": "06:32",
+          "arrives": "13:25",
+          "timeOnWay": "06:53",
+          "runsOn": [
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "125Ф",
+          "brand": "Passenger",
+          "from": "Andijan",
+          "to": "Khiva",
+          "departs": "06:32",
+          "arrives": "13:25",
+          "timeOnWay": "06:53",
+          "runsOn": [
+            "2026-12-26"
+          ],
+          "classes": {}
+        },
+        {
+          "number": "752Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "11:14",
+          "arrives": "14:58",
+          "timeOnWay": "03:44",
+          "runsOn": [
+            "2026-12-21",
+            "2026-12-24",
+            "2026-12-26",
+            "2027-01-18",
+            "2027-01-29"
+          ],
+          "classes": {
+            "1С": 490000,
+            "2Е": 332000
+          }
+        },
+        {
+          "number": "754Ж",
+          "brand": "Jaloliddin Manguberdi",
+          "from": "Tashkent North",
+          "to": "Khiva",
+          "departs": "15:03",
+          "arrives": "18:42",
+          "timeOnWay": "03:39",
+          "runsOn": [
+            "2026-12-24",
+            "2026-12-26"
+          ],
+          "classes": {}
+        }
+      ]
+    }
+  ]
+}

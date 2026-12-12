@@ -1,115 +1,11 @@
-import { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel } from "./difficulty-names";
+import { ECONOMY_LEVELS, type EconomyLevel } from "./difficulty-names";
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { confessionThresholdsSchema } from "./journey-catalog";
-import { conditionSchema } from "./condition-schemas";
-import { storyAddressSchema } from "./story-address";
 import { imageRegionSchema } from "./tourism-schemas";
 
 const text = z.string().trim().min(1);
 const version = z.literal(1);
-/** The fields and values of a date validation context, whatever their order. */
-const validationContextKey = (context: object) =>
-  JSON.stringify(Object.entries(context).sort(([a], [b]) => a.localeCompare(b)));
-
-export const dateSchema = z
-  .object({
-    id,
-    /**
-     * `answer` (2026-11-13): her answer to a deferred confession, where she speaks first (needsDeferred). Like a
-     * confession, its outcome is fixed when it starts from the relationship state (decidesConfession), but never a deferral.
-     */
-    kind: z.enum(["normal", "special", "confession", "reassurance", "answer"]).default("normal"),
-    chapterId: id,
-    titleJa: text,
-    descriptionJa: text.default("ふたりで旅先を訪ねます。"),
-    /**
-     * After the date (2026-11-19 user decision), like an episode's clear title and record: 前回までのあらすじ shows them
-     * when this date was the thing finished last (save `recapDateId`). `{player_name}`・`{heroine_name}` take the names
-     * set. Optional: without them the recap shows `titleJa` and `descriptionJa`.
-     */
-    clearTitleJa: text.optional(),
-    clearDescriptionJa: text.optional(),
-    minRomanceStage: z.number().int().min(1).max(4).default(1),
-    storyId: storyAddressSchema,
-    /** When the date opens (src/content/condition-schemas.ts); without it the date has no progress condition. */
-    when: conditionSchema.optional(),
-    /** When the date is over for good, even if it was unlocked: a true `until` closes it. */
-    until: conditionSchema.optional(),
-    /**
-     * The writer's hint (2026-11-13; also a date knot's or a one-scene date file's head `# hint:`): while `when` does
-     * not hold yet and Debug mode is on, free time's row shows the date as a locked card with these words (date-rules.ts
-     * hintedLockedDates; players never see it: the date joins the row once it opens).
-     */
-    hintJa: text.optional(),
-    destinationId: id.optional(),
-    allowAfterEnding: z.boolean().optional(),
-    rewardOnlyOnce: z.boolean().default(true),
-    backgroundId: id,
-    minAffection: z.number().int().nonnegative().default(0),
-    repeatable: z.boolean().default(false),
-    recovery: z.boolean().optional(),
-    needsDeferred: z.boolean().default(false),
-    choiceCount: z.number().int().min(0).default(2),
-    effectCount: z.number().int().min(0).default(2),
-    validationContexts: z
-      .array(
-        z
-          .object({
-            romanceStage: z.number().int().min(1).max(4),
-            confessionReady: z.boolean(),
-            confessionResult: z.enum(["accepted", "deferred", "rejected"]).optional(),
-            memoryId: id.optional(),
-            memoryIds: z.array(id).optional(),
-            endingReached: z.boolean().optional(),
-          })
-          .strict(),
-      )
-      .min(1)
-      // Each context is validated in full; a repeated one only costs build time.
-      .refine(
-        (contexts) => new Set(contexts.map(validationContextKey)).size === contexts.length,
-        "Duplicate validation context",
-      )
-      .default([{ romanceStage: 1, confessionReady: false }]),
-  })
-  .strict()
-  .transform((date) => ({
-    ...date,
-    allowAfterEnding: date.allowAfterEnding ?? (date.kind === "normal"),
-  }))
-  .refine(
-    (date) => date.kind === "normal" || !date.destinationId,
-    "Destinations are for normal dates",
-  )
-  .refine(
-    (date) => date.kind !== "answer" || date.needsDeferred,
-    "Her answer (kind answer) answers a deferral: it needs needsDeferred: true",
-  );
-
-/**
- * The dates whose outcome is the confession status, fixed when they start from the relationship state (never random, no
- * `# profile:`, the 「交際開始」 screen after an acceptance): a confession, and her answer to a deferred one (`answer`).
- */
-export const decidesConfession = (date: { kind: string }): boolean => date.kind === "confession" || date.kind === "answer";
-
-export const dateCatalogSchema = z
-  .object({ schemaVersion: version, dates: z.array(dateSchema).min(1) })
-  .strict();
-export const effectSchema = z
-  .object({
-    id,
-    affectionDelta: z.number().int(),
-    trustDelta: z.number().int().optional(),
-    sparkDelta: z.number().int().optional(),
-    responseProfileId: id.optional(),
-    memoryId: id.optional(),
-    outcome: z.enum(["accepted", "deferred", "rejected"]).optional(),
-  })
-  .strict();
-export const effectCatalogSchema = z
-  .object({ schemaVersion: version, effects: z.array(effectSchema).min(1) })
-  .strict();
 
 const deltaRangeSchema = z.tuple([z.number().int(), z.number().int()])
   .refine(([min, max]) => min <= max, "Delta range minimum exceeds maximum");
@@ -152,8 +48,6 @@ export const citySchema = z
     countryCode: z.string().length(2),
     nameJa: text,
     themeJa: text,
-    /** A one-scene file (`arrivals/<city>`) or a place file's arrival knot (`places/<file>.<knot>`; stage 3). */
-    arrivalStoryId: storyAddressSchema.optional(),
     landmarkIdsPlanned: z.array(id),
     productionStatus: z.enum(["prototype", "complete"]),
     /**
@@ -164,7 +58,7 @@ export const citySchema = z
     backdropAssetId: id.optional(),
     /**
      * Or the free-time backdrop as artwork made for Dreamscape: the served path
-     * of an image in the same journey's public/ folder that its
+     * of an image of the same journey (its photos folders) that its
      * presentation/own-artwork.json lists (content:build checks both, and that a
      * city names backdropAssetId or backdropImagePath, not both). Shown as it is.
      */
@@ -183,12 +77,10 @@ export const citySchema = z
   })
   .strict();
 /**
- * The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money is. What the player
- * chooses for the quizzes' English (2026-11-19 user decision): 「日本語のみ」 (`japanese`, the default: a quiz shows its
- * question and options in their Japanese translation only, with no English) or a level of the English. In their own file
- * (difficulty-names.ts), which the title reads before the game's files.
+ * The levels of the difficulty (2026-11-19): how tight money is. In their own file (difficulty-names.ts), which the title
+ * reads before the game's files. (The quizzes' English levels went with the Japanese-only quizzes: docs/16 stage 4b.)
  */
-export { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel };
+export { ECONOMY_LEVELS, type EconomyLevel };
 const difficultyLabel = z.object({ labelJa: text, descriptionJa: text }).strict();
 const economyLevel = difficultyLabel.extend({
   /** The share of the journey's starting budget (rounded down); the tightest level still covers the main story at its cheapest. */
@@ -200,12 +92,8 @@ export const balanceSchema = z
     defaultPlayerName: text,
     defaultHeroineName: text,
     maxNameLength: z.number().int().min(1).max(100),
-    /**
-     * The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): the English of the quizzes (a question's text at
-     * each level, battleQuestionSchema `levels`) and how tight money is, chosen apart when a journey starts.
-     */
+    /** The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): how tight money is, chosen when a journey starts. */
     difficulty: z.object({
-      english: z.object({ japanese: difficultyLabel, A2: difficultyLabel, B1: difficultyLabel, B2: difficultyLabel }).strict(),
       economy: z.object({ relaxed: economyLevel, standard: economyLevel, tight: economyLevel }).strict(),
     }).strict(),
   })
@@ -249,44 +137,6 @@ export const presentationSchema = z
   })
   .strict();
 
-// An example quiz (quizzes/*.example.json) is checked as data only and never played.
-export const quizExampleSchema = z
-  .object({
-    schemaVersion: version,
-    id,
-    landmarkId: id,
-    englishLevel: z.enum(["A2", "B1", "B2"]),
-    productionStatus: z.literal("example_not_for_publication_without_review"),
-    source: z.object({ publisher: text, url: z.string().url() }).strict(),
-    questions: z
-      .array(
-        z
-          .object({
-            id,
-            questionEn: text,
-            options: z
-              .array(z.object({ id: text, textEn: text }).strict())
-              .length(3),
-            correctOptionId: text,
-            vocabularyJa: z.array(
-              z.object({ word: text, meaning: text }).strict(),
-            ),
-            hintJa: text,
-            explanationJa: text,
-            historicalClaimType: z.enum([
-              "documented_fact",
-              "interpretation",
-              "legend",
-            ]),
-          })
-          .strict(),
-      )
-      .min(1),
-  })
-  .strict();
-
-export type DateDefinition = z.infer<typeof dateSchema>;
-export type EffectDefinition = z.infer<typeof effectSchema>;
 export type Presentation = z.infer<typeof presentationSchema>;
 
 export const progressionSchema = z
@@ -308,215 +158,79 @@ export const progressionSchema = z
       .length(4),
     /** The confession's thresholds; a journey may set its own at a level of money (manifest `economyLevels`). */
     confession: confessionThresholdsSchema,
-    // May be empty: a date without a matching callback uses fallbackMemoryCallbackJa.
-    memoryCallbacks: z.array(z.object({ memoryId: id, textJa: text }).strict()),
-    fallbackMemoryCallbackJa: text,
   })
   .strict();
 
 // The language of these fields is a content:build warning, not a schema rule (text-language.ts).
-export { englishText, japaneseText } from "./text-language";
-import { englishText, japaneseText } from "./text-language";
+export { japaneseText } from "./text-language";
+import { japaneseText } from "./text-language";
 
-const uniqueEvidenceIds = z
-  .array(id)
-  .refine(
-    (ids) => new Set(ids).size === ids.length,
-    "Evidence IDs must be unique",
-  );
-// The battle's Ink writes the proof's lines: the claim in the helper knot <battle>_claim (the press in <battle>_press), the
-// rest after `-> reasoning ->` by reasoning_action and evidence_result.
-// roundIndex: the question the proof leads to (a normal quiz has 3, a city finale 5; content:build checks it against the quiz).
-const reasoningFields = {
-  roundIndex: z.number().int().min(0).max(4),
-  caseClueIds: uniqueEvidenceIds.min(3).max(5),
-};
-
-/** One exceptional round; the conclusion is still an ordinary English three-choice quiz. */
-export const battleReasoningSchema = z
-  .discriminatedUnion("kind", [
-    z
-      .object({
-        ...reasoningFields,
-        kind: z.literal("contradiction"),
-        correctClueIds: uniqueEvidenceIds.length(1),
-      })
-      .strict(),
-    z
-      .object({
-        ...reasoningFields,
-        kind: z.literal("connection"),
-        correctClueIds: uniqueEvidenceIds.length(2),
-      })
-      .strict(),
-  ])
-  .refine(
-    (reasoning) =>
-      reasoning.correctClueIds.every((id) =>
-        reasoning.caseClueIds.includes(id),
-      ),
-    "Correct evidence must be available in the case materials",
-  );
-
-export const battleSchema = z
+/**
+ * A quiz's question (docs/16 stage 4b, 2026-12-04 user decision): in Japanese only. The English version shows its English
+ * (the journey's English table, en/; a question without it shows in Japanese).
+ */
+/** A source of a quiz question's explanation (a data file's `sources` lists a question's under its ID; docs/16 stage 4b-2). */
+export const quizSourceSchema = z
   .object({
-    id,
-    titleJa: japaneseText,
-    descriptionJa: japaneseText,
-    landmarkId: id.nullable(),
-    scope: z.literal("city_finale").optional(),
-    cityId: id.optional(),
-    enemyNameJa: japaneseText,
-    enemyTitleJa: japaneseText,
-    enemyDescriptionJa: japaneseText,
-    /** A one-line quote of the opponent's on the name plate a normal battle opens with (shown as written). */
-    enemyQuoteJa: japaneseText.optional(),
-    storyId: storyAddressSchema,
-    quizId: id,
-    backgroundId: id,
-    portrait: z
-      .enum(["porter", "fortune", "archivist", "conductor", "abstract"])
-      .optional(),
-    // Deliberately no default: an omitted format is an ordinary A battle, and its
-    // definition (and content fingerprint) stays exactly as authored.
-    format: z.enum(["A", "B", "C"]).optional(),
-    reasoning: battleReasoningSchema.optional(),
-  })
-  .strict()
-  .refine((battle) => {
-    if ((battle.format ?? "A") === "A") return battle.reasoning === undefined;
-    return (
-      battle.reasoning?.kind ===
-      (battle.format === "B" ? "contradiction" : "connection")
-    );
-  }, "Battle format and reasoning kind must agree")
-  .refine(
-    (battle) =>
-      battle.scope === "city_finale"
-        ? battle.landmarkId === null && !!battle.cityId
-        : battle.landmarkId !== null && battle.cityId === undefined,
-    "Only a city finale has no landmark; it names its city",
-  );
-
-export const battleCatalogSchema = z
-  .object({
-    schemaVersion: version,
-    battles: z.array(battleSchema).min(1),
+    publisher: text,
+    title: text,
+    url: z.url({ protocol: /^https$/ }),
+    checkedAt: z.iso.date(),
+    claimType: z.enum(["documented_fact", "interpretation", "legend"]),
+    claimJa: japaneseText,
   })
   .strict();
+/** A question's sources: one or more. */
+export const quizSourcesSchema = z.array(quizSourceSchema).min(1);
 
 export const quizQuestionSchema = z
   .object({
     id,
-    questionEn: englishText,
+    questionJa: japaneseText,
     options: z
       .array(
         z
           .object({
             id: z.enum(["A", "B", "C"]),
-            textEn: englishText,
+            textJa: japaneseText,
           })
           .strict(),
       )
       .length(3),
     correctOptionId: z.enum(["A", "B", "C"]),
-    vocabularyJa: z.array(
-      z.object({ word: text, meaning: japaneseText }).strict(),
-    ),
     hintJa: japaneseText,
     correctExplanationJa: japaneseText,
     incorrectExplanationJa: japaneseText,
-    sources: z
-      .array(
-        z
-          .object({
-            publisher: text,
-            title: text,
-            url: z.url({ protocol: /^https$/ }),
-            checkedAt: z.iso.date(),
-            claimType: z.enum(["documented_fact", "interpretation", "legend"]),
-            claimJa: japaneseText,
-          })
-          .strict(),
-      )
-      .min(1),
+    sources: quizSourcesSchema,
     difficulty: z.enum(["easy", "medium", "hard"]),
   })
   .strict();
 
-/** A question's English at another level (battleQuestionSchema `levels`). */
-const questionLevelSchema = z.object({
-  questionEn: englishText,
-  options: z.array(z.object({ id: z.enum(["A", "B", "C"]), textEn: englishText }).strict()).length(3),
-  /** The words shown for it (none: the question's own vocabularyJa). */
-  vocabularyJa: z.array(z.object({ word: text, meaning: japaneseText }).strict()).optional(),
-}).strict();
-
 /**
- * A battle's question: the heroine's optional lines by its quiz card and the optional reveal on the landmark
- * photo under its explanation (an encounter's quiz has no hint button and no explanation card, so its question
- * has none of them).
+ * A scene quiz's question (a `::: quiz` block; docs/17 stage 2): the heroine's optional lines by its quiz card and the optional
+ * reveal on the landmark photo under its explanation.
  */
-export const battleQuestionSchema = quizQuestionSchema.extend({
+export const sceneQuestionSchema = quizQuestionSchema.extend({
   /** The hint in her own words, shown in place of hintJa as her whisper. */
   hintHeroineJa: japaneseText.optional(),
   /** Her short line beside the explanation of a right answer. */
   heroineCorrectJa: japaneseText.optional(),
   /**
-   * A part of the battle's landmark photo that the answer's feedback zooms toward and outlines (fractions of the
-   * photo, as an observation hotspot's region). content:build checks that the battle has a landmark photo.
+   * A part of a landmark photo that the answer's feedback zooms toward and outlines (fractions of the photo, as an
+   * observation hotspot's region; the photo is reveal_photo:'s, else the landmark's). content:build checks the photo.
    */
   revealRegion: imageRegionSchema(
-    "写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています。x + width と y + height を1以下にしてください" +
+    "写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています。x + 幅 と y + 高さ を1以下にしてください" +
     "（Reveal region exceeds image bounds）",
   ).optional(),
   /**
-   * The photo of the reveal (2026-11-30): one of the battle's landmark's observation photos (its imageAssetId and
+   * The photo of the reveal (2026-11-30): one of a landmark's observation photos (its imageAssetId and
    * observationImageAssetIds; content:build checks it), only with a revealRegion. Without it, the landmark's imageAssetId.
    */
   revealImageAssetId: id.optional(),
   /** A one-line caption under the reveal (shown only with a revealRegion). */
   revealCaptionJa: japaneseText.optional(),
-  /**
-   * The question's English at other levels of the difficulty (2026-11-19; src/content/english-levels.ts): the question and
-   * its options (and their words) written again for A2, B1 or B2, never at the quiz's own englishLevel. The options keep
-   * their marks and the answer; the hint, the explanations and the reveal stay as written. A level without one asks the
-   * quiz's own English. Each needs its translation (learning/translations.json, `<question ID>@<level>`).
-   */
-  levels: z.object({ A2: questionLevelSchema.optional(), B1: questionLevelSchema.optional(), B2: questionLevelSchema.optional() })
-    .strict().optional(),
 });
 
-export const quizSchema = z
-  .object({
-    schemaVersion: version,
-    id,
-    landmarkId: id.nullable(),
-    scope: z.literal("city_finale").optional(),
-    cityId: id.optional(),
-    englishLevel: z.enum(["A2", "B1", "B2"]),
-    questions: z.array(battleQuestionSchema).min(3).max(5),
-  })
-  .strict()
-  .refine(
-    (quiz) =>
-      quiz.scope === "city_finale"
-        ? quiz.landmarkId === null &&
-          !!quiz.cityId &&
-          quiz.questions.length === 5
-        : quiz.landmarkId !== null &&
-          quiz.cityId === undefined &&
-          quiz.questions.length === 3,
-    "A normal quiz needs three questions; a city finale needs five",
-  )
-  .refine(
-    (quiz) => quiz.questions.every((question) => !question.levels?.[quiz.englishLevel] &&
-      Object.values(question.levels ?? {}).every((level) => level &&
-        level.options.map((option) => option.id).join() === question.options.map((option) => option.id).join())),
-    "A question's other level is not the quiz's own englishLevel and keeps its options' marks in order (問題の別の英語の段階は、クイズの englishLevel と別の段階にし、選択肢の記号を同じ順に書きます)",
-  );
-
-export type BattleDefinition = z.infer<typeof battleSchema>;
-export type BattleReasoning = z.infer<typeof battleReasoningSchema>;
-export type QuizDefinition = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
+export type SceneQuestion = z.infer<typeof sceneQuestionSchema>;

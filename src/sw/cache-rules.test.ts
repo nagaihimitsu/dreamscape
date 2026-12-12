@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cacheKey, cacheNames, cacheRule, fileRule, ownPath, staleCache } from "./cache-rules";
+import { cacheKey, cacheNames, cacheRule, fileRule, journeysMediaOf, ownPath, staleCache } from "./cache-rules";
 
 // The service worker's rules (2026-11-13): which request it answers how, on GitHub Pages' sub-path.
 const scope = "https://example.github.io/dreamscape/";
@@ -20,6 +20,10 @@ describe("service worker cache rules", () => {
     expect(get("./assets/leaflet-library-9SJOxb-Y.js")).toBe("code");
     expect(get("./assets/index-iQZgONSX.css")).toBe("code");
     expect(get("./assets/milano-CIROYwq3.js")).toBe("code");
+    // A journey's pack, its credits and its English (編パック計画の段階2b・2c): named after their content.
+    expect(get("./journeys/milano/pack-0123456789abcdef.json")).toBe("code");
+    expect(get("./journeys/milano/credits-0123456789abcdef.json")).toBe("code");
+    expect(get("./journeys/milano/english-0123456789abcdef.json")).toBe("code");
     expect(get("./assets/derived/milano/duomo_milano_photo.card.webp")).toBe("media");
     expect(get("./assets/tourism/india/agra_taj_mahal.webp")).toBe("media");
     expect(get("./assets/voice/golden_triangle/gt_line_001.mp3")).toBe("media");
@@ -30,8 +34,10 @@ describe("service worker cache rules", () => {
   });
 
   it("asks the network first for the other files of the site (an update shows at once)", () => {
-    for (const file of ["manifest.webmanifest", "third-party-licenses.json", "favicon-32.png", "icon-192.png", "sw.js"])
+    for (const file of ["manifest.webmanifest", "third-party-licenses.json", "favicon-32.png", "icon-192.png", "sw.js", "journeys/index.json"])
       expect(get(`./${file}`), file).toBe("network-first");
+    // A file of a journey's folder that is not a pack named after its content.
+    expect(get("./journeys/milano/pack.json")).toBe("network-first");
   });
 
   it("leaves to the browser what it must not keep: other sites, other paths, writes, ranges and movies", () => {
@@ -60,6 +66,7 @@ describe("service worker cache rules", () => {
     expect(get("./manifest.webmanifest", { mode: "navigate" })).toBe("pass");
     expect(ownPath("assets/se/ui_tap.mp3")).toBe(true);
     expect(ownPath("icon-192.png")).toBe(true);
+    expect(ownPath("journeys/index.json")).toBe(true);
     expect(ownPath("blog/index.html")).toBe(false);
   });
 
@@ -76,15 +83,24 @@ describe("service worker cache rules", () => {
   });
 
   it("names its caches by version and removes only its own older ones", () => {
-    const names = cacheNames({ code: "c1", media: "m1" });
-    expect(names).toEqual({ "network-first": "dreamscape-pages", code: "dreamscape-code-c1", media: "dreamscape-media-m1" });
+    const names = cacheNames({ code: "c1", media: "m1", journeysMedia: "j1" });
+    expect(names).toEqual({ "network-first": "dreamscape-pages", code: "dreamscape-code-c1", media: "dreamscape-media-m1-j1" });
+    // Before the worker has read the journeys' media version.
+    expect(cacheNames({ code: "c1", media: "m1", journeysMedia: null }).media).toBe("dreamscape-media-m1-none");
     const current = Object.values(names);
     expect(staleCache("dreamscape-code-c0", current)).toBe(true);
     expect(staleCache("dreamscape-code-c1", current)).toBe(false);
-    expect(staleCache("dreamscape-media-m0", current)).toBe(true);
+    expect(staleCache("dreamscape-media-m0-j1", current)).toBe(true);
+    expect(staleCache("dreamscape-media-m1-j0", current)).toBe(true);
+    expect(staleCache("dreamscape-media-m1", current)).toBe(true);
     expect(staleCache("dreamscape-pages", current)).toBe(false);
     expect(staleCache("another-app-cache", current)).toBe(false);
     // What 「オフラインで遊ぶ」 keeps is in a cache of its own, which no version's start removes.
     expect(staleCache("dreamscape.offline", current)).toBe(false);
+  });
+
+  it("reads the journeys' media version from the list of the journeys (編パック計画の段階2d)", () => {
+    expect(journeysMediaOf({ journeys: [], media: "0123456789abcdef" })).toBe("0123456789abcdef");
+    for (const value of [{ journeys: [] }, { media: "today" }, { media: 1 }, null, "0123456789abcdef", []]) expect(journeysMediaOf(value), JSON.stringify(value)).toBeNull();
   });
 });

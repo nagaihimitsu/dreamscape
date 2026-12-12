@@ -26,12 +26,9 @@ type MusicFrame = { bgm?: string; ambience?: string; quiet?: string } | null;
 /** The parts of the game state the music reads (GameState has them). */
 export type MusicGame = {
   travel: { minute: number; currentPlaceId: string };
-  activeEncounter: { phase: string; frame: MusicFrame } | null;
-  activeEpilogue: { kind?: string; logoComplete?: boolean; frame: MusicFrame } | null;
-  activeTourism: { phase: string; frame: MusicFrame } | null;
-  /** A battle without a frame (a call's question, its result) keeps its frame's `# bgm:` and `# ambience:` (src/domain/battle.ts). */
-  activeBattle: { phase: string; frame: MusicFrame; bgm?: string; ambience?: string } | null;
-  activeDate: { frame: MusicFrame } | null;
+  activeScene: { frame: MusicFrame } | null;
+  /** The moment running: an arrival's scenes play the arrival's track; its city-name logo covers its scene's first line. */
+  occasion?: { kind: string; logo?: true } | null;
 };
 
 /** What GameApp shows besides the game state: its overlays and the screens it decides itself. */
@@ -70,23 +67,9 @@ export function freeTimePeriod(minute: number): FreeTimePeriod {
   return "night";
 }
 
-/** The battle's `# bgm:`: its frame's, or the one it keeps while it has no frame. */
-const battleBgm = (battle: NonNullable<MusicGame["activeBattle"]>): string | undefined => (battle.frame ? battle.frame.bgm : battle.bgm);
-
 /** The line on screen (as lineFrameOnScreen of local-words.ts): the scene shown, none under an arrival's title or outside a story. */
 function lineOnScreen(game: MusicGame): MusicFrame {
-  return game.activeEncounter ? game.activeEncounter.frame
-    : game.activeEpilogue ? (game.activeEpilogue.kind === "arrival" && !game.activeEpilogue.logoComplete ? null : game.activeEpilogue.frame)
-      : game.activeTourism ? (game.activeTourism.phase === "guide" ? game.activeTourism.frame : null)
-        : game.activeBattle ? (game.activeBattle.phase === "dialogue" ? game.activeBattle.frame : null)
-          : game.activeDate?.frame ?? null;
-}
-
-/** A quiz's question part is on screen: a battle in any phase but its conversation, an encounter's question and its answer. */
-function quizOnScreen(game: MusicGame): boolean {
-  if (game.activeEncounter) return game.activeEncounter.phase === "quiz" || game.activeEncounter.phase === "feedback";
-  if (game.activeEpilogue || game.activeTourism) return false;
-  return !!game.activeBattle && game.activeBattle.phase !== "dialogue";
+  return game.activeScene && !game.occasion?.logo ? game.activeScene.frame : null;
 }
 
 /** The scene's track: its `# bgm:` (`stop`: silence), else `usual`. */
@@ -96,19 +79,8 @@ const written = (bgm: string | undefined, usual: string): string | null => (bgm 
 function screenTrack(play: MusicPlay, screen: MusicScreen, game: MusicGame): string | null | undefined {
   const placeId = game.travel.currentPlaceId;
   const place = Object.hasOwn(play.places, placeId) ? play.places[placeId] : play.place;
-  if (game.activeEncounter) return written(game.activeEncounter.frame?.bgm, place);
-  if (game.activeEpilogue) {
-    const { kind } = game.activeEpilogue;
-    // A tour leg's narration is a ride between places, not a farewell: the place's track.
-    return written(game.activeEpilogue.frame?.bgm, kind === "arrival" ? play.arrival : kind === "tour_leg" ? place : play.epilogue);
-  }
-  if (game.activeTourism) {
-    // The guide is the tourism's scene; an observation opened from a battle keeps the battle's music.
-    const bgm = game.activeTourism.phase === "guide" ? game.activeTourism.frame?.bgm : game.activeBattle ? battleBgm(game.activeBattle) : undefined;
-    return written(bgm, place);
-  }
-  if (game.activeBattle) return written(battleBgm(game.activeBattle), place);
-  if (game.activeDate) return written(game.activeDate.frame?.bgm, place);
+  // A scene at a city's arrival (`# at: arrive <city>`; its conversation among them) plays the arrival's track.
+  if (game.activeScene) return written(game.activeScene.frame?.bgm, game.occasion?.kind === "arrive" ? play.arrival : place);
   if (screen.romanceEnding) return undefined;
   if (screen.nightScreen) return play.night;
   return play.freeTime[freeTimePeriod(game.travel.minute)];
@@ -116,11 +88,11 @@ function screenTrack(play: MusicPlay, screen: MusicScreen, game: MusicGame): str
 
 /**
  * The music of what GameApp shows, in its order: silence under an opening movie, the title screen (`title`), the end roll (`endRoll`), a night's visual
- * (`night`), the packing (kept), the story screens (an encounter, an arrival or epilogue, sightseeing, a battle, a
- * date: the scene's `# bgm:`, else the place's track or the screen's usual one), the 「交際開始」 screen (kept), the
+ * (`night`), the packing (kept), the story screens (a scene, sightseeing, a
+ * date among them: the scene's `# bgm:`, else the place's track or the screen's usual one), the 「交際開始」 screen (kept), the
  * night screen (`night`) and free time (by the game clock). `play` null or undefined (no music list): silence.
- * Lowered under a ride's visual (`travel`), else while a quiz's question part is on screen (`quiz`; a writer's track
- * too), else on a `# quiet:` line (`quiet`).
+ * Lowered under a ride's visual (`travel`), else while a mini-game asks it (`minigame`), else on a `# quiet:` line
+ * (`quiet`).
  */
 export function sceneMusic(play: MusicPlay | null | undefined, screen: MusicScreen): SceneMusic {
   const { game } = screen;
@@ -137,8 +109,9 @@ export function sceneMusic(play: MusicPlay | null | undefined, screen: MusicScre
 
 /**
  * How the screen lowers what plays (the music, the ambience: scene-ambience.ts): under a ride's visual (`travel`), else
- * while a quiz's question part is on screen (`quiz`), else on a `# quiet:` line (`quiet`).
+ * while a mini-game asks it (`minigame`), else on a `# quiet:` line (`quiet`). No screen asks `quiz` since the battle
+ * screen went (docs/17 stage 2c-4): a scene's quiz keeps its scene's music as it is.
  */
 export function musicDuck(screen: Pick<MusicScreen, "riding" | "miniGameQuiet">, game: MusicGame): MusicDuck {
-  return screen.riding ? "travel" : screen.miniGameQuiet ? "minigame" : quizOnScreen(game) ? "quiz" : lineOnScreen(game)?.quiet ? "quiet" : "none";
+  return screen.riding ? "travel" : screen.miniGameQuiet ? "minigame" : lineOnScreen(game)?.quiet ? "quiet" : "none";
 }

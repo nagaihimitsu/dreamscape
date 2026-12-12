@@ -11,8 +11,8 @@ import { MINI_GAME_IDS, MINI_GAMES } from "../minigames/registry";
 import { miniGameParamKeys, type MiniGameTag } from "../minigames/tag";
 import type { MiniGameModule } from "../minigames/contract";
 import type { MiniGameUse } from "../minigames/uses";
-import { miniGameUses, miniGameUseUrl, usesProblem } from "./minigame-room";
-import "../features/romance/romance-scene.css";
+import { miniGameUses, miniGameUseUrl } from "./minigame-room";
+import "../features/conversation/conversation.css";
 import "./minigame-room.css";
 
 // Debug's 「ミニゲームの見本」 (docs/13 6.6): every registered game, its outcomes, keys, art slots and uses, and a stage to
@@ -158,7 +158,7 @@ export function MiniGameRoom({ onClose }: { onClose: () => void }) {
           <div className="vn-background"><CanalScene /></div>
           <div className="minigame-room-window paper">
             <p className="minigame-room-line">（ここまでの台詞のあと、選択肢の代わりにゲームが始まります）</p>
-            <ChoicePoint key={round} minigame={tag} ready cast={{ heroine: { emotion: "neutral" } }} />
+            <ChoicePoint key={round} minigame={tag} ready cast={{ heroineEmotion: "neutral" }} />
           </div>
           <MiniGameSlot />
         </div>
@@ -254,7 +254,6 @@ export function MiniGameRoom({ onClose }: { onClose: () => void }) {
         結果のカードの「もう一回」ですぐやり直せ、調整の値は次の1回から変えて試せます。
         セーブ・クイズと旅のことばの記録・ゲームの設定・ゲームの進行は何も変えません。書き方は authoring/CONTENT_GUIDE.md の「ミニゲーム」にあります。
       </p>
-      {usesProblem && <p className="minigame-room-off" role="alert">使っている場面の一覧（minigame-uses.json）を読めませんでした。npm run content:build で作り直してください。</p>}
       {MINI_GAME_IDS.map((id) => {
         const game = MINI_GAMES[id];
         const keys = miniGameParamKeys(game, tagContext);

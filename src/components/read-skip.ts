@@ -1,5 +1,6 @@
 import { fnvHash } from "../content/fingerprint";
 import { READ_LINES_KEY, type StorageLike } from "../persistence";
+import { openIdList, writeIdList } from "../persistence/id-list";
 
 /**
  * Read-skip (既読スキップ; 2026-11-11 user decision). This device remembers which lines it has shown in full, per
@@ -31,26 +32,6 @@ export function stopsFastForward({ fast, readBefore, skipUnread }: { fast: boole
   return fast && readBefore === false && !skipUnread;
 }
 
-/** The lines of a stored record, oldest first; null for a text this build does not read (kept as it is). */
-export function parseReadLines(raw: string | null): string[] | null {
-  if (raw === null) return [];
-  try {
-    const data: unknown = JSON.parse(raw);
-    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-    const { schemaVersion, ids, ...other } = data as Record<string, unknown>;
-    if (schemaVersion !== 1 || Object.keys(other).length || !Array.isArray(ids) ||
-        !ids.every((id): id is string => typeof id === "string" && LINE_ID.test(id))) return null;
-    return ids;
-  } catch {
-    return null;
-  }
-}
-
-/** The stored text of a record. */
-export function serializeReadLines(ids: readonly string[]): string {
-  return JSON.stringify({ schemaVersion: 1, ids });
-}
-
 /** A new line read: added last, the oldest dropped beyond `cap` (returned in `dropped`). The caller adds each line once. */
 export function addReadLine(ids: readonly string[], id: string, cap = READ_LINES_CAP): { ids: string[]; dropped: string[] } {
   const next = [...ids, id];
@@ -67,14 +48,8 @@ export type ReadRecord = { ids: string[]; read: Set<string>; writable: boolean }
  * read, gives an empty record kept in memory only (never written over the stored one).
  */
 export function openReadLines(storage: StorageLike): ReadRecord {
-  let raw: string | null;
-  try {
-    raw = storage.getItem(READ_LINES_KEY);
-  } catch {
-    return { ids: [], read: new Set(), writable: false };
-  }
-  const ids = parseReadLines(raw);
-  return ids ? { ids, read: new Set(ids), writable: true } : { ids: [], read: new Set(), writable: false };
+  const { ids, writable } = openIdList(storage, READ_LINES_KEY, LINE_ID);
+  return { ids, read: new Set(ids), writable };
 }
 
 /** Remember a line shown in full (once) and write the record; a failed write keeps it in memory and stops no reading. */
@@ -84,12 +59,7 @@ export function markLineRead(storage: StorageLike, record: ReadRecord, id: strin
   record.ids = ids;
   record.read.add(id);
   for (const old of dropped) if (!ids.includes(old)) record.read.delete(old);
-  if (!record.writable) return;
-  try {
-    storage.setItem(READ_LINES_KEY, serializeReadLines(ids));
-  } catch {
-    // Full or blocked storage: the record stays in this tab's memory.
-  }
+  writeIdList(storage, READ_LINES_KEY, ids, record.writable);
 }
 
 /** What fast-forward reads (useAutoAdvance): the device's record and the reader's choice. */

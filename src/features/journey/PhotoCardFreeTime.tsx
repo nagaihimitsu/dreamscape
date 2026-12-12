@@ -7,7 +7,7 @@ import { isBudgetDeadEnd } from "../../domain/budget-dead-end";
 import type { GameState } from "../../domain/game";
 import { getTourOffers } from "../../domain/tour";
 import { getTravelWaitOptions } from "../../domain/travel-destinations";
-import { CityProgress } from "./CityProgress";
+import { hintedLockedScenes } from "../../domain/travel-game";
 import type { FreeTimeHubProps } from "./FreeTimeHub";
 import { FreeTimeBackdrop } from "./FreeTimeBackdrop";
 import { FreeTimeExtras } from "./FreeTimeExtras";
@@ -17,7 +17,6 @@ import { PhotoCardPicker, rowCardName } from "./PhotoCardPicker";
 import { LockedCard, PlaceCard, PlaceGoBar, sleepWayJa, StayCard, StayGoBar, TourCard, WaitCard } from "./PlaceCard";
 import { HeldStateProvider } from "./held-state";
 import { Announce, mapPlaces, PlaceMapDialog } from "./PlaceMap";
-import { hintedLockedDates } from "../../domain/date-rules";
 import {
   cardOfTarget, cardTarget, chooseArrangement, chooseSleepWay, chooseWait, defaultCardIndex, departureOf, joinedCardsJa, lockedCardJa, newCardIds, NO_PLAN,
   photoCardAnnouncement, photoCardEntries, refusalJa, refusalNoteJa, refusalReasonsJa, rowCards, shopChosenJa, sleepRefusalJa, sleepRefusalReasonsJa, syncRow, takesSwipe,
@@ -52,7 +51,7 @@ import { t } from "../../i18n";
  * shared selection (useTravelSelection) travels and rests through the same handlers.
  */
 export function PhotoCardFreeTime({
-  game, onEpilogue, onTravelEvent, onRent, onBookTour, onCancelTour, onTravelWait, onTravelSleep, onBuyOutfit, onWearOutfit,
+  game, onTravelEvent, onRent, onBookTour, onCancelTour, onTravelWait, onTravelSleep, onBuyOutfit, onWearOutfit,
   onEnterShop, nextCityName, onDepart, seenCards, debug = false,
 }: FreeTimeHubProps) {
   const { city } = getCityContent(game.currentCityId);
@@ -98,19 +97,19 @@ export function PhotoCardFreeTime({
   const planOf = (placeId: string) => plans.get(placeId) ?? NO_PLAN;
   const changePlan = (placeId: string, change: Partial<DeparturePlan>) =>
     setPlans((previous) => new Map(previous).set(placeId, { ...(previous.get(placeId) ?? NO_PLAN), ...change }));
-  const { current, nearby, other, candidates, recommendedMainId, nearestId } = api.destinations;
+  const { current, nearby, other, candidates, recommendedId, nearestId } = api.destinations;
   const places = useMemo(() => [...nearby, ...other], [nearby, other]);
   const tour = getTourOffers(game).length > 0 || game.tour?.status === "booked";
   // The city's shop (2026-11-20): its card at the right end of the row; a talking shop's swipe up goes in while one of its
   // scenes can run (2026-11-28).
   const shopName = currentShop(game)?.nameJa ?? null;
   const shopEnters = shopScenesNow(game).length > 0;
-  // The dates not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
-  // places', never chosen to go (players never see them: a date joins the row as a new card once it opens).
-  const locked = useMemo(() => (debug ? hintedLockedDates(game) : []), [game, debug]);
-  const lockedKey = locked.map((date) => `${date.dateId}:${date.hintJa}`).join("\n");
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // The map's scenes not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
+  // places', never chosen to go (players never see them: a scene joins the row as a new card once it opens).
+  const locked = useMemo(() => (debug ? hintedLockedScenes(game) : []), [game, debug]);
+  const lockedKey = locked.map((scene) => `${scene.sceneId}:${scene.hintJa}`).join("\n");
   const cards = useMemo(() => rowCards(photoCardEntries(places, api.choices),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     { tour, shop: shopName === null ? null : { nameJa: shopName, enters: shopEnters }, locked, debug }), [places, api.choices, tour, shopName, shopEnters, lockedKey, debug]);
   const joining = useJoiningCards(game, cards, seenCards, (fresh) => {
     // The row turns to the first new card (quietly, as the screen's own choice), and the live region names them all.
@@ -253,7 +252,6 @@ export function PhotoCardFreeTime({
         <Icon name="map" /><span className="hud-tool-word">{t("地図")}</span>
       </button>
     </HudScreenTool>
-    <CityProgress game={game} onEpilogue={onEpilogue} />
 
     <section className="photo-menu" aria-label={t("{city}の行き先", { city: city.nameJa })} data-testid="travel-menu">
       {/* 「待機」 is named only while one of its waits can be made (late in the evening none can). Out of money for good in this
@@ -267,7 +265,7 @@ export function PhotoCardFreeTime({
             places, and turning the phone moves it between them (held-state.tsx). */}
         <HeldStateProvider chosenId={chosen.id}>
           <PhotoCardPicker game={game} cards={cards} chosenId={chosen.id} onChoose={chooseCard} arrangement={arrangement}
-            recommendedId={recommendedMainId} nearestId={nearestId} card={cardOf(chosen)} swipe={swipeFor(chosen)} joining={joining} />
+            recommendedId={recommendedId} nearestId={nearestId} card={cardOf(chosen)} swipe={swipeFor(chosen)} joining={joining} />
         </HeldStateProvider>
       </div>
       <TravelRentals game={game} onRent={onRent} />
@@ -350,7 +348,7 @@ function useJoiningCards(game: GameState, cards: readonly RowCard[], seenCards: 
 /** A hidden middle card with a two-line name and its swipe cue: its height (larger text included) chooses row or list. */
 function CardProbe() {
   return <div className="photo-card-probe" aria-hidden="true">
-    <span className="photo-card is-story">
+    <span className="photo-card">
       <span className="photo-card-photo" />
       <span className="photo-card-text">
         <span className="photo-card-name">行き先の<br />名前</span>

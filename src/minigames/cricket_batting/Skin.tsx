@@ -16,7 +16,8 @@ import { t } from "../../i18n";
 // needle follows only the real ball (it waits through the bouncer). Practice's warm-up (the `warmup` key) draws one
 // slow, straight ball after a shorter run-up: no bouncer, no call, no change at the bounce, the ball let go into the
 // bricks; her face at its end is a plain one (pleased at a hit, a little surprised otherwise). With the use's art
-// (`art.pitch`, `art.bowler`) the drawn pitch and the heroine's standing picture give way to those pictures.
+// (`art.pitch`, `art.bowler`) the drawn pitch and the heroine's standing picture give way to those pictures, and with
+// `art.kid1`…`art.kid4` (and their `_cheer` pictures), `art.bat`, `art.ball` and `art.brick` the drawn children and things.
 //
 // The host's flow (docs/13 2.6): the field ends the play itself at the moment that tells it (the bat meeting the ball, or
 // the bricks falling after a miss or no swing), with the swing's time as the record (the host rates it for ★) and the
@@ -173,6 +174,8 @@ const WARMUP_FACE: Readonly<Record<CricketOutcome, "cheer" | "oops">> = { six: "
  */
 type Side = "batter" | "bowler";
 const KIDS: Readonly<Record<Side, readonly ("short" | "tail" | "cap")[]>> = { batter: ["short", "tail"], bowler: ["cap", "tail"] };
+/** The use's pictures of the same children (art slots `kid1`…`kid4` standing, `<kid>_cheer` jumping), in KIDS's order. */
+const KID_SLOTS: Readonly<Record<Side, readonly string[]>> = { batter: ["kid1", "kid2"], bowler: ["kid3", "kid4"] };
 function Kid({ hair }: { hair: "short" | "tail" | "cap" }) {
   return (
     <svg viewBox="0 0 30 56" className="mg-cricket-batting-kid" aria-hidden="true">
@@ -342,7 +345,11 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
         <span className="mg-cricket-batting-pitch" />
         {(["batter", "bowler"] as const).map((side) => (
           <span key={side} className="mg-cricket-batting-kids" data-side={side} data-cheer={cheer === side || undefined}>
-            {KIDS[side].map((hair, index) => <Kid key={index} hair={hair} />)}
+            {KIDS[side].map((hair, index) => {
+              const slot = KID_SLOTS[side][index];
+              const picture = cheer === side ? art[`${slot}_cheer`] ?? art[slot] : art[slot];
+              return picture ? <img key={index} className="mg-cricket-batting-kid" data-art src={picture} alt="" /> : <Kid key={index} hair={hair} />;
+            })}
           </span>
         ))}
         {called && <span className="mg-cricket-batting-call">{DEAD_CALL_JA}</span>}
@@ -354,9 +361,11 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
         <span className="mg-cricket-batting-bricks mg-cricket-batting-bricks-far"><span /><span /><span /></span>
         <span className="mg-cricket-batting-shadow" ref={shadow} />
         <span className="mg-cricket-batting-crease mg-cricket-batting-crease-near" />
-        <span ref={bricks} className="mg-cricket-batting-bricks mg-cricket-batting-bricks-near mg-play-object" data-down={bricksDown || undefined}><span /><span /><span /></span>
-        <span className="mg-cricket-batting-ball mg-play-object" ref={ball} />
-        <span ref={bat} className="mg-cricket-batting-bat mg-play-object" data-swung={swung || undefined} />
+        <span ref={bricks} className="mg-cricket-batting-bricks mg-cricket-batting-bricks-near mg-play-object" data-down={bricksDown || undefined} data-art={art.brick ? true : undefined}>
+          {[0, 1, 2].map((index) => <span key={index}>{art.brick && <img src={art.brick} alt="" />}</span>)}
+        </span>
+        <span className="mg-cricket-batting-ball mg-play-object" ref={ball} data-art={art.ball ? true : undefined}>{art.ball && <img src={art.ball} alt="" />}</span>
+        <span ref={bat} className="mg-cricket-batting-bat mg-play-object" data-swung={swung || undefined} data-art={art.bat ? true : undefined}>{art.bat && <img src={art.bat} alt="" />}</span>
       </div>
     );
   }

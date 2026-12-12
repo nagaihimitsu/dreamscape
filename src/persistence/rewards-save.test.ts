@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { playBattleToResult } from "../dev/scenario-builders";
+import { landmarks } from "../content";
+import { finishMapScene, landmarkSceneId } from "../dev/scenario-builders";
 import { createGame, type GameState } from "../domain/game";
-import { startEpisode } from "../domain/chapter";
-import { startTourismBattle } from "../domain/tourism";
 import { loadGame, saveGame, SAVE_KEY, type StorageLike } from "./index";
 
 class MemoryStorage implements StorageLike {
@@ -11,20 +10,22 @@ class MemoryStorage implements StorageLike {
   setItem(key: string, value: string) { this.values.set(key, value); }
 }
 
+/** The city's first landmark's scene played through. */
 function currentResult(): GameState {
-  let state = startEpisode(createGame());
-  state = playBattleToResult(startTourismBattle(state, state.revision));
-  expect(state.activeBattle?.phase).toBe("result");
+  const start = createGame();
+  const sceneId = landmarks.flatMap((landmark) => (landmark.cityId === start.currentCityId ? landmarkSceneId(landmark.id) ?? [] : []))[0]!;
+  const state = finishMapScene(start, sceneId);
+  expect(state.doneSceneIds.length).toBeGreaterThan(0);
   return state;
 }
 
 describe("journey saves protect inconsistent input", () => {
-  it.each(["city", "episode", "version"])(
+  it.each(["city", "scene", "version"])(
     "preserves raw %s data without overwriting it", (kind) => {
       const state = currentResult();
       const corrupted = { ...structuredClone(state), schemaVersion: Number(state.schemaVersion) };
       if (kind === "city") corrupted.completedCityIds = ["milano"];
-      if (kind === "episode") corrupted.completedEpisodeIds = [];
+      if (kind === "scene") corrupted.seenSceneIds = [];
       if (kind === "version") corrupted.schemaVersion = 999;
       const raw = JSON.stringify(corrupted);
       const storage = new MemoryStorage();

@@ -1,6 +1,5 @@
 import path from "node:path";
 import { z } from "zod";
-import { isPlaceStory } from "../src/content/story-address";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import { taggedLines, tagsOf, tagStart } from "./line-tag-text";
 import { withoutComments } from "./place-files";
@@ -15,9 +14,8 @@ import { PLAYER_SET_NAMES, voiceFilesOf } from "./voice-files";
 // Every speaker (2026-11-17 user request: voices for the other people too): the heroine and each `# speaker:` but the
 // narrator and the player. Each line says who voices it (`voice`): `heroine`, else a character: a person's
 // `characterId` (progression/story.json people; several person IDs of one character share it), else the person ID;
-// `enemy` is who the game puts opposite (speaker-plate.ts): in a battle its opponent (presentation/characters.json
-// battleCharacters by the battle's ID, else the declared person of the battle's city with its opponent's name, else the
-// battle's ID), elsewhere the scene's `# person:` (scene-person.ts: the first with a characterId, else the first).
+// `enemy` is who the game puts opposite (speaker-plate.ts): the scene's `# person:` (scene-person.ts: the first with a
+// characterId, else the first).
 // The IDs are stable (2026-11-13): a line with a `# voice:` keeps that ID (a recording is never renumbered); a line
 // whose text is as it was last sent for the same voice keeps the ID it was sent with (the scripts kept in authoring/,
 // newest first, matched as voice:changes does: matchSameLines); any other line gets the next number of its knot and
@@ -50,11 +48,11 @@ export type VoiceLine = {
   /** Its Ink file, relative to the journey's stories/. */
   file: string;
   knot: string;
-  /** Its scene's `# title:` (a battle's catalog title), else the kind of scene and the knot. */
+  /** Its scene's `# title:`, else the kind of scene and the knot. */
   title: string;
   /** Its `# speaker:` as written (`heroine`, `enemy` or a person ID). */
   speaker: string;
-  /** Who voices it: HEROINE_VOICE, else the character (a person's characterId, else the person ID; a battle's ID). */
+  /** Who voices it: HEROINE_VOICE, else the character (a person's characterId, else the person ID). */
   voice: string;
   /** The name its plate shows (ヒロイン for the heroine). */
   speakerJa: string;
@@ -66,18 +64,12 @@ export type VoiceScriptInput = {
   nameJa: string;
   /** The journey's cities in order: the script goes city by city (a file's city is in its name, `gt_delhi_…`). */
   cities: readonly { id: string; nameJa: string }[];
-  /** The journey's stories folder as messages show it (`content/journeys/<id>/stories/`). */
+  /** The journey's content folder as messages show it (`journeys/<id>/content/`): its scenarios are below it. */
   storiesPath: string;
-  /** The journey's Ink files: their story IDs (path below stories/ without `.ink`) and sources. */
-  stories: readonly { storyId: string; source: string }[];
+  /** The journey's Ink files: their story IDs (`places/<file name>`), sources and paths as messages show them. */
+  stories: readonly { storyId: string; source: string; path?: string }[];
   /** Person ID → name and character (progression/story.json people). */
   people: ReadonlyMap<string, { nameJa: string; characterId?: string }>;
-  /**
-   * Battle story address (`places/<file>.<knot>`, or a one-scene file's story ID) → its ID, title and opponent, and the
-   * opponent's character (presentation/characters.json battleCharacters, by the battle's ID; else the declared person of
-   * the battle's city with the opponent's name).
-   */
-  battles: ReadonlyMap<string, { id: string; titleJa?: string; enemyNameJa?: string; characterId?: string }>;
   /** The scripts sent, newest first (voice-records.ts). */
   scripts: readonly SentVoiceScript[];
   /** The IDs of the recorded-text file (voice-records.ts): a line without a `# voice:` never takes one. */
@@ -119,7 +111,7 @@ const MARKS: Readonly<Record<string, string>> = {
 const STANDS: Readonly<Record<string, string>> = { close: "すぐそばに寄る", apart: "少し離れる", near: "いつもの位置" };
 /** A scene without a `# title:`: its kind from its knot's name (the first part found), else 「場面」. */
 const SCENE_KINDS: readonly [string, string][] = [
-  ["_arrival", "到着"], ["_epilogue", "エピローグ"], ["_guide", "観光案内"], ["_finale", "都市フィナーレ"],
+  ["_arrival", "到着"], ["_epilogue", "エピローグ"], ["_finale", "都市フィナーレ"],
   ["_main_", "メイン観光のクイズ"], ["_hotel_", "宿の場面"], ["_depart", "出発"], ["_arrive", "到着のあと"],
   ["_tour_", "ツアー"], ["_confession_lead", "告白の前置き"],
 ];
@@ -141,8 +133,8 @@ const CONDITIONS: readonly [RegExp, string][] = [
 ];
 const COND_PARTS: Readonly<Record<string, (name: string) => string>> = {
   flag: (name) => `出来事「${name}」があったとき`, date: (name) => `デート「${name}」を遊んだあと`,
-  seen: (name) => `場面「${name}」を見たあと`, episode: (name) => `「${name}」を終えたあと`,
-  battle: (name) => `クイズ「${name}」を遊んだあと`, item: (name) => `品物「${name}」`,
+  seen: (name) => `場面「${name}」を見たあと`, done: (name) => `「${name}」を終えたあと`,
+  item: (name) => `品物「${name}」`,
 };
 const CHANGES_BY_BRANCH: PreviousLine = ["―", "条件で変わる（この前の分かれ道のどれを通ったかによる）"];
 const CHANGES_BY_CHOICE: PreviousLine = ["―", "主人公が選んだあと（どの選択肢を選んだかで変わる）"];
@@ -190,7 +182,7 @@ const TARGET = /(?:->|<-)\s*([A-Za-z_][A-Za-z0-9_]*)/gu;
 /**
  * Each knot of a source ("" for the lines before the first) with its `# person:`s and the scene it belongs to: itself
  * when it has a `# scene:`, else the first scene of the file (then the file's head) that diverts to it, through knots
- * without a scene (a battle's `-> <knot> ->` tunnel speaks with the battle's opponent).
+ * without a scene.
  */
 function knotScenes(source: string): Map<string, { persons: string[]; scene?: string }> {
   const knots = new Map<string, { scene: boolean; persons: string[]; targets: string[] }>([["", { scene: false, persons: [], targets: [] }]]);
@@ -223,7 +215,7 @@ function knotScenes(source: string): Map<string, { persons: string[]; scene?: st
 }
 
 /** The spoken lines of one Ink file, in written order, and the lines left out per voice. */
-function readStory(storyId: string, source: string, input: VoiceScriptInput): { drafts: Draft[]; skipped: Map<string, number> } {
+function readStory(storyId: string, source: string, input: VoiceScriptInput, shown = `${input.storiesPath}${storyId}.ink`): { drafts: Draft[]; skipped: Map<string, number> } {
   const file = `${storyId}.ink`;
   // The `# voice:` of each line of text (line-tag-text.ts: on its line, or on a line of its own before it).
   const voiced = new Map<number, string>();
@@ -234,9 +226,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
   const skipped = new Map<string, number>();
   let section = "";
   let knot = path.posix.basename(storyId);
-  let address = storyId;
-  let title = input.battles.get(storyId)?.titleJa;
-  let person: string | undefined;
+  let title: string | undefined;
   let speaker = "narrator";
   let tags = new Map<string, string>();
   // The line's `# reaction:`s by whom they are for (heroine, enemy).
@@ -249,16 +239,14 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
   let menuPrev: PreviousLine | null = null;
   let prev: PreviousLine | null = null;
   const counter = new Map<string, number>();
+  // The name a line's speaker shows as the line before another: an `enemy` is the one who voices it (whoSpeaks).
   const speakerName = (id: string) => id === "heroine" ? "ヒロイン" : id === "player" ? "主人公" : id === "narrator" ? "地の文"
-    : id === "enemy" ? person || input.battles.get(address)?.enemyNameJa || "相手" : input.people.get(id)?.nameJa ?? id;
+    : id === "enemy" ? whoSpeaks(id)?.speakerJa ?? "相手" : input.people.get(id)?.nameJa ?? id;
   // Who voices a line of `id` here, and the name its plate shows; undefined for an `enemy` no one stands for.
   const whoSpeaks = (id: string): Pick<VoiceLine, "voice" | "speakerJa"> | undefined => {
     if (id === "heroine") return { voice: HEROINE_VOICE, speakerJa: "ヒロイン" };
     if (id !== "enemy") return { voice: input.people.get(id)?.characterId ?? id, speakerJa: input.people.get(id)?.nameJa ?? id };
     const scene = scenes.get(section);
-    const battle = (scene?.scene ? input.battles.get(`${storyId}.${scene.scene}`) : undefined) ?? input.battles.get(`${storyId}.${section}`)
-      ?? input.battles.get(storyId);
-    if (battle) return { voice: battle.characterId ?? battle.id, speakerJa: battle.enemyNameJa ?? "相手" };
     const persons = scene?.persons.length ? scene.persons : scenes.get(scene?.scene ?? "")?.persons ?? [];
     const named = persons.find((item) => input.people.get(item)?.characterId) ?? persons[0];
     return named === undefined ? undefined
@@ -273,9 +261,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
     if (head) {
       knot = head[1];
       section = knot;
-      address = `${storyId}.${knot}`;
-      title = input.battles.get(address)?.titleJa;
-      person = undefined;
+      title = undefined;
       speaker = "narrator";
       tags = new Map();
       reactions = new Map();
@@ -295,8 +281,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
       for (const tag of tagsOf(line)) {
         if (tag.key === "speaker") speaker = tag.value;
         else if (tag.key === "title") title = tag.value;
-        else if (tag.key === "person") person = input.people.get(tag.value)?.nameJa ?? tag.value;
-        else {
+        else if (tag.key !== "person") {
           tags.set(tag.key, tag.value);
           if (tag.key === "reaction") reactions.set(tag.value.split(",")[0].trim(), tag.value);
         }
@@ -354,9 +339,9 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
     if (speaker !== "narrator" && speaker !== "player") {
       const who = whoSpeaks(speaker);
       if (tags.has("phone") || tags.has("letter")) skipped.set(who?.voice ?? speaker, (skipped.get(who?.voice ?? speaker) ?? 0) + 1);
-      else if (!who) throw new Error(`「# speaker: enemy」の声の主が分かりません：${input.storiesPath}${file} の${index + 1}行目（knot ${knot}）。` +
+      else if (!who) throw new Error(`「# speaker: enemy」の声の主が分かりません：${shown} の${index + 1}行目（knot ${knot}）。` +
         "バトルの場面ではなく、場面の頭に # person: もありません。場面の頭に # person: <人物ID> を書いてください" +
-        `（Cannot tell who voices # speaker: enemy at ${file}:${index + 1}: not a battle's scene and no # person:）。`);
+        `（Cannot tell who voices # speaker: enemy at ${file}:${index + 1}: no # person:）。`);
       else {
         const key = `${who.voice}\0${knot}`;
         const number = (counter.get(key) ?? 0) + 1;
@@ -481,19 +466,19 @@ function settleIds(drafts: readonly Draft[], input: VoiceScriptInput): string[] 
   });
 }
 
-/** The voice script of a journey: its spoken lines city by city (the journey's order), place files first, then by file name. */
+/** The voice script of a journey: its spoken lines city by city (the journey's order), then by file name. */
 export function voiceScript(input: VoiceScriptInput): VoiceScript {
   const cityIds = input.cities.map((city) => city.id);
   const rank = (storyId: string) => {
     const city = cityIds.indexOf(cityOfFile(storyId, cityIds));
-    return [city < 0 ? cityIds.length : city, isPlaceStory(storyId) ? 0 : 1] as const;
+    return city < 0 ? cityIds.length : city;
   };
   const stories = [...input.stories].sort((left, right) => {
     const [a, b] = [rank(left.storyId), rank(right.storyId)];
     const [nameA, nameB] = [`${path.posix.basename(left.storyId)}.ink`, `${path.posix.basename(right.storyId)}.ink`];
-    return a[0] - b[0] || a[1] - b[1] || (nameA < nameB ? -1 : nameA > nameB ? 1 : left.storyId < right.storyId ? -1 : 1);
+    return a - b || (nameA < nameB ? -1 : nameA > nameB ? 1 : left.storyId < right.storyId ? -1 : 1);
   });
-  const read = stories.map((story) => readStory(story.storyId, story.source, input));
+  const read = stories.map((story) => readStory(story.storyId, story.source, input, story.path));
   const drafts = read.flatMap((item) => item.drafts);
   const ids = settleIds(drafts, input);
   const skipped = new Map<string, number>();
@@ -513,7 +498,7 @@ export const heroineLines = (script: Pick<VoiceScript, "lines">) => script.lines
 
 /**
  * A voice's own name: what the plate shows on its lines in the character's own name (`# speaker: <its ID>`), else on its
- * lines as the one opposite (`enemy`: a battle's opponent, a scene's person), else on its first line (a person's other
+ * lines as the one opposite (`enemy`: a scene's person), else on its first line (a person's other
  * ID, such as 男 before the name is told); the voice itself when it has no line.
  */
 export function voiceNameJa(lines: readonly Pick<VoiceLine, "voice" | "speaker" | "speakerJa">[], voice: string): string {
@@ -562,26 +547,7 @@ export function formatVoiceScript(script: VoiceScript, date: string): string {
 // What the script reads of the loaded content: loosely, so a field another tool checks does not stop it.
 const peopleSchema = z.object({ people: z.array(z.object({ id: z.string(), nameJa: z.string(), characterId: z.string().optional(),
   cityId: z.string().optional() })).default([]) });
-const battlesSchema = z.object({ battles: z.array(z.object({ id: z.string(), storyId: z.string(), titleJa: z.string().optional(),
-  enemyNameJa: z.string().optional(), cityId: z.string().optional() })) });
-const charactersSchema = z.object({ battleCharacters: z.record(z.string(), z.string()).optional() });
 const manifestSchema = z.object({ nameJa: z.string(), cities: z.array(z.object({ id: z.string(), nameJa: z.string() })) });
-
-/**
- * Who voices a quiz's partner: the character its portrait assignment names (presentation/characters.json
- * battleCharacters), else the one declared person of the quiz's city (its `cityId`, else its story file's city) with the
- * partner's name, as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one voice);
- * undefined when neither says (the battle's own ID voices them).
- */
-export function battlePartner(battle: { id: string; storyId: string; enemyNameJa?: string; cityId?: string },
-  battleCharacters: Readonly<Record<string, string>>,
-  people: readonly { id: string; nameJa: string; characterId?: string; cityId?: string }[], cityIds: readonly string[]): string | undefined {
-  if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
-  if (battle.enemyNameJa === undefined) return undefined;
-  const cityId = battle.cityId ?? cityOfFile(battle.storyId.split(".")[0], cityIds);
-  const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
-  return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
-}
 
 /**
  * What voiceScript reads of a journey of the loaded sources, with the scripts sent and the recorded IDs
@@ -592,24 +558,15 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   const manifest = sources.manifests.find((item) => item.id === journeyId);
   const layer = sources.layers.find((item) => item.type === "journey" && item.id === journeyId);
   if (!manifest || !layer)
-    throw new Error(`旅行編がありません：${journeyId}（content/journeys/ のフォルダ名を書いてください。Unknown journey: ${journeyId}）`);
+    throw new Error(`旅行編がありません：${journeyId}（journeys/ のフォルダ名を書いてください。Unknown journey: ${journeyId}）`);
   const { nameJa, cities } = manifestSchema.parse(manifest.data);
-  const stories = sources.storyFiles.filter((story) => story.layer === journeyId).map((story) => ({ storyId: story.id, source: story.source }));
+  const stories = sources.storyFiles.filter((story) => story.layer === journeyId)
+    .map((story) => ({ storyId: story.id, source: story.source, path: displayPath(sources.root, story.file) }));
   const people = sources.catalogs["progression/story.json"] ? parseCatalog(sources, peopleSchema, "progression/story.json").people : [];
-  const battles = sources.catalogs["battles/catalog.json"] ? parseCatalog(sources, battlesSchema, "battles/catalog.json").battles : [];
-  const battleCharacters = sources.catalogs["presentation/characters.json"]
-    ? parseCatalog(sources, charactersSchema, "presentation/characters.json").battleCharacters ?? {} : {};
-  const cityIds = cities.map((city) => city.id);
   return {
     journeyId, nameJa, cities, stories,
-    storiesPath: `${displayPath(sources.root, path.join(layer.directory, "stories"))}/`,
+    storiesPath: `${displayPath(sources.root, layer.directory)}/`,
     people: new Map(people.map(({ id, nameJa: name, characterId }) => [id, { nameJa: name, ...(characterId ? { characterId } : {}) }])),
-    battles: new Map(battles.map((battle) => {
-      const { id, storyId, titleJa, enemyNameJa } = battle;
-      const characterId = battlePartner(battle, battleCharacters, people, cityIds);
-      return [storyId, { id, ...(titleJa !== undefined ? { titleJa } : {}), ...(enemyNameJa !== undefined ? { enemyNameJa } : {}),
-        ...(characterId !== undefined ? { characterId } : {}) }];
-    })),
     scripts: history.scripts,
     recorded: new Set(history.recorded.keys()),
     voiceFiles: new Set(voiceFilesOf(sources).filter((voice) => voice.journeyId === journeyId).map((voice) => voice.id)),

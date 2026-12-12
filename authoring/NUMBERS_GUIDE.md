@@ -34,21 +34,21 @@
 
 ## 2. 数字のありか
 
-パスは旅行編のフォルダ `content/journeys/<旅行編ID>/` からです。
+パスは旅行編のフォルダ `journeys/<旅行編ID>/content/` からです。
 
 | 数字 | 書く所 | メモ |
 | --- | --- | --- |
-| 旅の予算 | `manifest.json` の `initialBudget` と、最初の都市の `travel/<都市ID>-settings.json` の `initialBudget` | 旅全体で1つの残高。インド編は2か所とも `38000`、ほかの都市の設定は `0`（ミラノは都市の設定 `milano-settings.json` だけ） |
+| 旅の予算 | `manifest.json` の `initialBudget` と、最初の都市のデータファイルの `travelSettings` の `initialBudget` | 旅全体で1つの残高。インド編は2か所とも `38000`、ほかの都市の設定は `0`（ミラノは都市の設定 `travelSettings` だけ） |
 | 宿泊費 | `manifest.json` の `cityPlan.lodgingCost` と、都市の設定の `lodgingCost` | 2つは同じ値にする |
 | 運賃の人数 | `manifest.json` の `farePartySize` | インド編・ウズベキスタン編は2 |
 | 乗り物 | `manifest.json` の `transportModes` | 徒歩のほかに2つまで |
-| 移動の分と運賃 | `travel/<都市ID>.json` の `routes` の `minutes`・`cost` | 片道。運賃は `farePartySize` 人分 |
+| 移動の分と運賃 | 都市のデータファイルの `travel` の `routes` の `minutes`・`cost` | 片道。運賃は `farePartySize` 人分 |
 | 入場料 | 同じファイルの `events` の `admissionCost` | 2人分 |
-| 判断と出典 | `travel/<都市ID>-transit.json`（交通判断台帳） | 地点の組×乗り物ごとに、状態・確認日・理由 |
+| 判断と出典 | 都市のデータファイルの `transit`（交通判断台帳） | 地点の組×乗り物ごとに、状態・確認日・理由 |
 | 借りる乗り物の料金 | 都市の設定の `rentals` | 滞在中の分の目安 |
-| ツアーの値段 | `tours/<ツアーID>.json` の `offers[].price` | 全員分。入場料を含む |
+| ツアーの値段 | 都市のデータファイルの `tours` の `offers[].price` | 全員分。入場料を含む |
 | 場面のお金 | Ink の `# money:`・`# on_done: money` | |
-| 計算のもと | `authoring/journeys/<旅行編ID>/research/` | 式・道具・元の表 |
+| 計算のもと | `journeys/<旅行編ID>/authoring/research/` | 式・道具・元の表 |
 
 形と検査は [技術設計の乗り物と交通判断台帳](../docs/02_TECH_ARCHITECTURE.md#乗り物と交通判断台帳)、書き方は [コンテンツ制作ガイドの都市内の移動](CONTENT_GUIDE.md#都市内の移動乗り物) と [ツアー](CONTENT_GUIDE.md#ツアー決まった行程の日帰り) にあります。
 
@@ -64,7 +64,7 @@
 - 停留所から歩く分
 - 平日（2026-11-10）と日曜（2026-11-08）を数え、長いほうを切り上げる
 
-例：ドゥオモ → プラダ財団（24番）は平日31.3分・日曜34.3分なので、35分です（[`MILANO_TRANSPORT.csv`](journeys/milano/research/travel/MILANO_TRANSPORT.csv)）。
+例：ドゥオモ → プラダ財団（24番）は平日31.3分・日曜34.3分なので、35分です（[`MILANO_TRANSPORT.csv`](../journeys/milano/authoring/research/travel/MILANO_TRANSPORT.csv)）。
 
 なぜ時刻表データか。旅行サイトの「約◯分」は、どこから測ったか分かりません。時刻表データなら、同じ式で全部の組を数えられ、後で同じ答えをもう一度出せます。
 
@@ -98,7 +98,7 @@
 
 なぜ余白を足すか。経路計算は、道の上の点から測ります。地点の代表点（建物の真ん中など）は道から離れています。その差を足さないと短く出ます。道具ごとの歩く速さは違うので、全部の組を同じ分速75mに直します。
 
-ミラノは別の道具です。OpenSidewalkMap の歩行グラフで最短距離を出し、両端の吸い付けの距離を足し、分速75mで割って切り上げます（違う地点は最低1分。[ミラノの徒歩経路の計算](journeys/milano/research/travel/MILANO_ROUTE_METHOD.md)）。
+ミラノは別の道具です。OpenSidewalkMap の歩行グラフで最短距離を出し、両端の吸い付けの距離を足し、分速75mで割って切り上げます（違う地点は最低1分。[ミラノの徒歩経路の計算](../journeys/milano/authoring/research/travel/MILANO_ROUTE_METHOD.md)）。
 
 **残っている仮の徒歩**：インド編の徒歩の経路（違う地点どうし）104本のうち、経路計算で出したのは上の4本だけです。ほかの100本は、直線距離に迂回の係数を掛けた仮の値です（出典の題は "Prototype pedestrian movement, not measured OSM walking road"。2026-11-16 にデータで数えた）。インド編では徒歩15分以内の組を「徒歩だけ」にするので、直すと選べる乗り物まで変わることがあります。2026-11-16 にユーザーに伝え、答えは「問題ありません」でした。今のまま使います。
 
@@ -127,13 +127,13 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 - オートの時間：探して料金を決める5分（仮定）＋道路距離÷時速20.8km（2025年のニューデリーの朝夕の平均。車全体の統計）。アーグラとジャイプールは、10kmを超える部分を時速40km（仮定）。
 - 地下鉄：デリーは経路案内のページの普通運賃（平日）×2人、アーグラは駅の数ごとの運賃（1駅₹10、2駅₹15、3〜6駅₹20）×2人。時間は、駅まで歩く分＋入場・検査・待ちの10分（仮定）＋乗車＋駅から歩く分。
 
-表と出典の全部は [インド編の都市内の交通の調査記録](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md) にあります。
+表と出典の全部は [インド編の都市内の交通の調査記録](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md) にあります。
 
 ### 4.3 タクシーの式1（ミラノ）
 
 ミラノのタクシーはメーター制です。ロンバルディア州の共通の料金（平日昼）から、式にしました（式1）。初乗り €4.10 ＋ 1km €1.32 ＋ 混雑で延びた時間1分 約€0.575 を、2人で1台として切り上げます。時間は、車をつかまえる5分＋渋滞なしの時間の2倍（切り上げ）です。
 
-どの式にするか（問い Q4）は、返事がないうちに調べもののおすすめ（式1）を仮に入れ、そう知らせました。2026-11-08 に作者が確かめて決まりました（[ミラノの調査記録](journeys/milano/research/travel/README.md)）。式の値は後から戻せるので、仮に進めてよい例です（[決め方の手引き 8章](DECISION_GUIDE.md#8-話の糸を落とさない)）。
+どの式にするか（問い Q4）は、返事がないうちに調べもののおすすめ（式1）を仮に入れ、そう知らせました。2026-11-08 に作者が確かめて決まりました（[ミラノの調査記録](../journeys/milano/authoring/research/travel/README.md)）。式の値は後から戻せるので、仮に進めてよい例です（[決め方の手引き 8章](DECISION_GUIDE.md#8-話の糸を落とさない)）。
 
 ### 4.4 人数と単位をそろえる
 
@@ -174,7 +174,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 **防ぐ習慣**
 
 - 期限は、出典の `claimJa` に資料の言葉のまま書く。期限を書く専用の欄はありません。
-- 公開の前に、期限のある出典を探す。例：`grep -rn 'まで有効\|11月30日の分' content/journeys/*/travel/`
+- 公開の前に、期限のある出典を探す。例：`grep -rn 'まで有効\|11月30日の分' journeys/*/content/travel/`
 - 読み直したら `checkedAt` を新しくする。値が変わったら、運賃を数え直す（[落とし穴集の6.1](RESEARCH_PITFALLS.md#61-読んだ日と読み直した日)）。
 
 ### 5.4 作者の現地確認も出典になる
@@ -185,7 +185,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 
 > 確認済み。日中は通れますと回答した。夜は出店のため通れないが、歩道を押して通れた。ゲームなので夜も通れることにして良い。
 
-この答えを [確認メモ](journeys/luang_prabang/research/field-check-2026-07/README.md) に書き、`documented_fact`（発行元「Dreamscape 作者の現地確認」）として引きました。事実（夜は通れない）と、ゲームの割り切り（夜も通れる）は分けて書き、割り切りは台帳の理由に置きました。メモにない道は「未確認」と書いて作者に聞きます。
+この答えを [確認メモ](../journeys/luang_prabang/authoring/research/field-check-2026-07/README.md) に書き、`documented_fact`（発行元「Dreamscape 作者の現地確認」）として引きました。事実（夜は通れない）と、ゲームの割り切り（夜も通れる）は分けて書き、割り切りは台帳の理由に置きました。メモにない道は「未確認」と書いて作者に聞きます。
 
 ## 6. 予算を決める
 
@@ -239,7 +239,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 ### 6.4 決めた額をテストで守る
 
 - どの旅行編も：`scripts/journey-budget.test.ts` が、公開中の全部の旅行編で「いちばん安く回れば本筋を最後まで遊べる」を確かめます（[AGENTS.md の第一原則](../AGENTS.md#目的と第一原則)）。
-- インド編：`tests/journeys/golden_triangle/budget.test.ts` の2つ目のテストが、決めた線の両側を見ます。いちばん安い回り方は予算以内、いちばん高い回り方は予算を超える。値段が変わってどちらかが崩れたら、線を考え直す合図です。
+- インド編：`journeys/golden_triangle/tests/budget.test.ts` の2つ目のテストが、決めた線の両側を見ます。いちばん安い回り方は予算以内、いちばん高い回り方は予算を超える。値段が変わってどちらかが崩れたら、線を考え直す合図です。
 - ウズベキスタン編：公開するときに、インド編の `budget.test.ts` と同じく、いちばん安い回り方で最後まで遊べることを確かめるテストを足します（準備中の旅行編の細部のテストは、2026-11-29 に点検を減らしたときに外しました）。
 - テストは `balance:report` と同じ数え方（`scripts/journey-balance-input.ts` の `balanceInputs`）を使います。#124 でこの形にしたので、表の数とテストの数が食い違いません。
 - テストが本当に守っているかは、予算を少し下げて落ちるのを見て確かめます。ウズベキスタンでは、開始の額を119,000スム下げると、いちばん高い回り方のテストだけが落ちました（2026-11-08）。
@@ -251,11 +251,14 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 - インド：遊び方の説明（[11 遊び方](../docs/11_HOW_TO_PLAY.md)）と下書きの README に、何ができる額かを書きました。
 - 余りが小さいと、すぐ崩れます。インド編の案A の余り₹771 は、タージ・マハル（₹2,200）への2回目の入場1回で足りなくなる額でした。
 
-### 6.6 足りなくなるのは遊びの結果。ただし安く回れば終わりまで
+### 6.6 クリアにお金を関わらせない
 
 [AGENTS.md の第一原則](../AGENTS.md#目的と第一原則)：
 
-> お金を使いすぎて旅を続けられなくなるのは、壊れているのではなく遊びの結果とする。ただし、いちばん安く回れば本筋を最後まで遊べることは、テストで守る。
+> 旅のクリアにお金は関わらせず、お金が足りずに旅を続けられなくなる作りにはしない（2026-12-03のユーザー判断「途中で続行不可能になるのは面白くない」。まず、開始の旅行予算を日本円で10万円ほどに高くした）。いちばん安く回れば本筋を最後まで遊べることは、テストで守る。
+
+- 2026-12-03 の開始の旅行予算（日本円で10万円ほど）：インド ₹60,000、ミラノ €600、ウズベキスタン soʻm 8,000,000、ルアンパパーン ₭15,000,000。エジプト E£75,000 は、もともと10万円より多いので変えていない。
+- スリランカ（2026-12-08、準備中）：Rs 600,000（約29万円。2026-12-04 の中央銀行の値で1円 ≒ Rs 2.07）。外国人の遺跡の入場料がドル建てで高く、10万円（約 Rs 207,000）では本筋だけでも足りない（`balance:report` で本筋だけ Rs 363,390〜387,340）。線は「全部をいちばん高く遊び、都市の間をすべて車で動いても（約 Rs 120,000）足りる」。全部をいちばん高く遊ぶと Rs 144,920 残り、都市の間を全部車にしても約 Rs 25,000 残る。いちばん安く遊ぶと Rs 198,530 残る（[設計メモ](../journeys/sri_lanka/authoring/drafts/README.md#予算)）。
 
 - お金が尽きてその街でできることがなくなると、街歩きの画面が知らせます（2026-11-13 のユーザー判断。`src/domain/budget-dead-end.ts`、[11 遊び方](../docs/11_HOW_TO_PLAY.md)）。
 - `content:build` の注意「お金で詰むおそれ」だけに頼らない。この注意は、いちばん安い運賃で、場面の中の支払いを数えずに下限を見ます。₹30,000 のとき、ジャイプールで進めなくなる遊び方があったのに、注意は出ませんでした（2026-11-13 に確かめた）。表とテストで見ます。
@@ -266,7 +269,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 
 **起きたこと**：ウズベキスタンの予算を 4,000,000 から 3,000,000 にしたとき（2026-11-08）、`4000000`・`4_000_000`・`4,000,000`・`400万` を探しました（`node_modules`・`dist`・生成物を除く）。8ファイルの10か所が見つかり、全部直しました（データの2ファイル。都市の設定は `initialBudget` と注記（今は「旅行開始資金300万スム」）の2か所。テスト3ファイル、README、調査の記録2ファイル）。
 
-インド編の ₹38,000 は、今（2026-11-16）、データ4つ（`manifest.json`、`travel/delhi-settings.json`、下書きの2つ）、文書（`docs/11_HOW_TO_PLAY.md`、`authoring/FUTURE_CITIES.md`、この手引き、新しい都市の手引き、下書きの README）、テストのコメント2つにあります。
+インド編の ₹38,000 は、今（2026-11-16）、データ4つ（`manifest.json`、デリーの `travelSettings`、下書きの2つ）、文書（`docs/11_HOW_TO_PLAY.md`、`authoring/FUTURE_CITIES.md`、この手引き、新しい都市の手引き、下書きの README）、テストのコメント2つにあります。
 
 ```sh
 grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated --exclude-dir=.git \
@@ -304,7 +307,7 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
 - □ ツアーの値段と場面の支払いも見直した（インド編のツアー₹3,200・₹3,500 は「バランス調整で見直す」、2026-11-10）
 - □ 決めた額と線を、番号と日付で書き残した
 - □ いちばん安く回れば本筋を最後まで遊べる（`scripts/journey-budget.test.ts` が通る）
-- □ 決めた線を `tests/journeys/<旅行編ID>/` のテストにした。予算を少し下げて、落ちるのを見た
+- □ 決めた線を `journeys/<旅行編ID>/tests/` のテストにした。予算を少し下げて、落ちるのを見た
 - □ 残る額を、調査の記録・遊び方の説明・テストのコメントに書いた
 - □ 予算の書き方の違いを全部探して直した（JSON 2か所、下書き、`docs/11_HOW_TO_PLAY.md`、`authoring/FUTURE_CITIES.md` など）
 - □ 公開中の旅行編で運賃を上げた・経路をなくしたなら、セーブの版を上げた
@@ -319,9 +322,9 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
 
 ## 9. 参考
 
-- データ：`content/journeys/<旅行編ID>/manifest.json`、`travel/`、`tours/`
-- テスト：`scripts/journey-budget.test.ts`、`tests/journeys/golden_triangle/budget.test.ts`
+- データ：`journeys/<旅行編ID>/content/manifest.json`、都市のデータファイル（`travel`・`tours`）
+- テスト：`scripts/journey-budget.test.ts`、`journeys/golden_triangle/tests/budget.test.ts`
 - 道具：`scripts/inspect-journey-balance.ts`（`npm run balance:report`）、`scripts/journey-balance.ts`、`npm run journey:transit -- --journey <旅行編ID>`
-- 調査の記録：[インド編の都市内の交通](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md)、[ミラノの交通](journeys/milano/research/travel/README.md)、[ミラノの徒歩経路の計算](journeys/milano/research/travel/MILANO_ROUTE_METHOD.md)、[ルアンパパーンの確認メモ](journeys/luang_prabang/research/field-check-2026-07/README.md)、[ウズベキスタンの調査](journeys/uzbekistan/research/uzbekistan-20261104/README.md)
+- 調査の記録：[インド編の都市内の交通](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)、[ミラノの交通](../journeys/milano/authoring/research/travel/README.md)、[ミラノの徒歩経路の計算](../journeys/milano/authoring/research/travel/MILANO_ROUTE_METHOD.md)、[ルアンパパーンの確認メモ](../journeys/luang_prabang/authoring/research/field-check-2026-07/README.md)、[ウズベキスタンの調査](../journeys/uzbekistan/authoring/research/uzbekistan-20261104/README.md)
 - コミット：#15（1a2329a 乗り物の仕組み）、#17（30ee3c0 ウズベキスタンの予算）、#22（399d179 インド編の交通の切り替え）、#41（ツアーとファテープル・シークリー）、#123（392c74f `balance:report`）、#124（4ff9f96 ₹38,000）
 - ほかの手引き：[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[コンテンツ制作ガイド](CONTENT_GUIDE.md)

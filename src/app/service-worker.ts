@@ -17,7 +17,7 @@ export function registerServiceWorker({ offline }: { offline: boolean }): void {
   const unserved = !workers.controller;
   // Looked at before the page has loaded: a page that must be opened anew is so as early as can be.
   const reopening = reopenKeptBuild();
-  window.addEventListener("load", () => {
+  const register = () => {
     void reopening.then((leaving) => (leaving ? undefined : workers.register("./sw.js").then(async (registration) => {
       // A newer version, installed during an earlier visit, waits while pages of the older one are open: this page has
       // just started, and if it is that version's own page (the same entry script), the new worker takes over now
@@ -30,7 +30,11 @@ export function registerServiceWorker({ offline }: { offline: boolean }): void {
       // (each request at that moment may start it again).
       if (offline) void taken.then(() => startOfflineCheck());
     }))).catch(() => undefined);
-  }, { once: true });
+  };
+  // The game's code runs once the list of the journeys is in (src/content/journey-index.ts), which may be after the page
+  // has loaded: then at once.
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 }
 
 /** This page's entry script (index.html's module script), as an address. */

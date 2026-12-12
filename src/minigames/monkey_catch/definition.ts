@@ -77,7 +77,18 @@ export const monkeyCatch = defineMiniGame({
   art: [],
   artSlots: [
     { id: "wall", kind: "backdrop", labelJa: "真下から見上げた廟の門の壁の上の端と空（赤い砂岩に白い石の模様、壁の上の端は場の上から約26%）" },
-    { id: "monkey", kind: "sprite", labelJa: "壁の上の端に座り、片手を前へ突き出した灰色がかった猿の全身（手の中は空、背景は透明）" },
+    // The monkey's pictures share one frame: its outstretched hand at (20%, 50%) of the top 100:120 of the picture, its
+    // seat on the wall's edge at 83% of it; the tail may hang below (the picture is as wide as the frame, taller is fine).
+    { id: "monkey", kind: "sprite", labelJa: "壁の上の端に座り、片手を前へ突き出した灰色がかった猿の全身（手は軽く握る、手の中は空、背景は透明）" },
+    { id: "monkey_open", kind: "sprite", labelJa: "同じ猿が、突き出した手を開いて放した姿（monkey と同じ枠）" },
+    { id: "monkey_laugh", kind: "sprite", labelJa: "同じ猿が、のけぞって笑う姿（monkey と同じ枠。座る所をそろえる）" },
+    { id: "monkey_peer", kind: "sprite", labelJa: "同じ猿が、身を乗り出して下をのぞく姿（monkey と同じ枠。座る所をそろえる）" },
+    { id: "ledge", kind: "sprite", labelJa: "壁の途中の、彫った赤い砂岩の出っ張り（横に長い帯、背景は透明）" },
+    { id: "bottle", kind: "sprite", labelJa: "落ちてくる香水の小瓶（立てて、背景は透明）" },
+    { id: "glasses", kind: "sprite", labelJa: "落ちてくるサングラス（正面から、背景は透明）" },
+    { id: "shell", kind: "sprite", labelJa: "猿が落とす落花生の殻（背景は透明）" },
+    { id: "hand_left", kind: "sprite", labelJa: "主人公の左手、手のひらを上に開いて受ける形（袖口まで、背景は透明）" },
+    { id: "hand_right", kind: "sprite", labelJa: "主人公の右手、手のひらを上に開いて受ける形（袖口まで、背景は透明）" },
   ],
   load: () => import("./play"),
 });

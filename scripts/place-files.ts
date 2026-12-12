@@ -1,8 +1,8 @@
 import type { Condition } from "../src/content/condition-schemas";
 import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
-import { splitStoryAddress } from "../src/content/story-address";
 import { RELATIONSHIP_AXES } from "../src/content/condition-schemas";
-import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
+import { type RelationshipDelta, type SceneAt, type SceneConfession, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
+import { EFFECT_TAG_GONE } from "../src/content/tags";
 
 // The place files and the tags of scenes (the unified event design, stage 3a, 3.1): one Ink file
 // holds every scene of a place, each a knot whose head tags (the tag lines right below the knot
@@ -12,18 +12,10 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 // a tag inside a branch the walk does not take is read too), blanks the head tags (the line
 // numbers stay) and compiles the file with the game's modules.ink.
 //
-// The choices' effect tags (3.1 「選択肢の札」) are read the same way in the one-scene files that
-// may have choices (guides, arrivals, epilogues): readFileChoices.
-//
 // Light module (no content loading): unit tests use it directly.
 
-export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
-export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold"] as const;
-/**
- * Kinds a place file may hold (a hotel's place file may hold its city's arrival and epilogue knots; their moments' talks may be in any place
- * file; a tour's file, `places/<tourId>`, holds its legs' narrations, `tour_leg`).
- */
-export const PLACE_KINDS: readonly SceneKind[] = ["talk", "encounter", "guide", "battle", "date", "arrival", "epilogue", "tour_leg"];
+export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe", "confession"] as const;
+export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /** The game's include line and the line after it (the file's top runs nothing). */
 export const PLACE_TOP = ["INCLUDE modules.ink", "-> DONE"] as const;
 
@@ -32,10 +24,6 @@ export type PlaceChoice = {
   line: number;
   knot: string;
   optionId?: string;
-  translated: boolean;
-  /** The choice's text before its tags and its `# translation:` (for the data-language warning). */
-  text?: string;
-  translation?: string;
   /** The effect tags on the tag lines right after the choice. */
   tags: Tag[];
 };
@@ -80,9 +68,18 @@ function condTexts(line: string): string[] {
   return [...line.matchAll(/\bcond\s*\(\s*"([^"\\]*)"\s*\)/gu)].map((match) => match[1]);
 }
 
+/** The knots a story's Ink declares (not its functions), in written order: the scenes' addresses (docs/16 stage 4c-3). */
+export function knotNamesOf(source: string): string[] {
+  return withoutComments(source).split("\n").flatMap((line) => {
+    const knot = KNOT_LINE.exec(line);
+    return knot && !knot[1] ? [knot[2]] : [];
+  });
+}
+
 /**
  * Read a place file: its top, its knots with their heads, choices, targets and conds. Returns the
- * source with the head tags blanked (what content:build compiles). Throws, with the line, for a
+ * source with the head tags blanked (what content:build compiles); a file with nothing but comments (and registration
+ * blocks, blanked before) has no knot. Throws, with the line, for a
  * file that does not start with the two lines, a VAR, a head tag outside a head (`# then:` may
  * also follow a choice), an effect tag on a line that does not follow a choice (A7), and a
  * stitch right after a head.
@@ -92,6 +89,8 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
   const code = withoutComments(raw).split("\n");
   const at = (index: number) => `line ${index + 1}`;
   const meaningful = code.map((line, index) => ({ line: line.trim(), index })).filter((item) => item.line);
+  // A file of registration blocks only (cities/<city>/<city>.ink, journey.ink; docs/16 stage 4c-2): no scene, no top.
+  if (!meaningful.length) return { storyId, knots: [], source: raw };
   if (meaningful[0]?.line !== PLACE_TOP[0] || meaningful[1]?.line !== PLACE_TOP[1])
     throw new Error(`A place file starts with the two lines "${PLACE_TOP[0]}" and "${PLACE_TOP[1]}" (the game starts each scene's knot by name; ` +
       `to preview one in Inky, change -> DONE to -> <knot> for a moment)`);
@@ -125,7 +124,9 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
         if (heads.length !== tags.length) throw new Error(`Write each head tag on its own line (${at(index)}): ${line.trim()}`);
         for (const tag of tags) {
           if (/[{}]/u.test(tag.value)) throw new Error(`A head tag is plain text, without {…} (${at(index)}): # ${tag.key}: ${tag.value}`);
-          if (!tag.value) throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
+          // A bare `# scene` heads a scene of no other kind (docs/17 stage 1-2b), a bare `# confession` a confession (stage 4a); every
+          // other head tag has a value.
+          if (!tag.value && tag.key !== "scene" && tag.key !== "confession") throw new Error(`Empty head tag (${at(index)}): # ${tag.key}:`);
         }
         current.head.push(...heads);
         kept[index] = "";
@@ -140,6 +141,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
       if (misplaced) {
         if (isHeadKey(misplaced.key) && misplaced.key !== "then")
           throw new Error(`Head tag outside the head (${at(index)}): write # ${misplaced.key}: right below the knot line (=== ${current.name} ===)`);
+        if (misplaced.key === "effect") throw new Error(`${EFFECT_TAG_GONE} (${at(index)})`);
         throw new Error(`An effect tag follows a choice (${at(index)}): # ${misplaced.key}${misplaced.value ? `: ${misplaced.value}` : ""} ` +
           `is on an ordinary line of ${current.name}; write it on the line right after a choice, or as # on_done: in the knot's head (A7)`);
       }
@@ -149,8 +151,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
     openChoice = undefined;
     const stitch = STITCH_LINE.exec(line);
     if (stitch) {
-      if (afterHead) throw new Error(`A stitch right after the head of ${current.name} (${at(index)}): write the scene's first line before = ${stitch[1]} ` +
-        `(a battle: the head, then -> DONE, then its stitches)`);
+      if (afterHead) throw new Error(`A stitch right after the head of ${current.name} (${at(index)}): write the scene's first line before = ${stitch[1]}`);
       current.stitches.push(stitch[1]);
       continue;
     }
@@ -164,22 +165,25 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
       const option = /#\s*option\s*:\s*([^#\]]+)/u.exec(bracket)?.[1].trim();
       if (bracket.includes("#")) for (const tag of tagsOf(`#${bracket.slice(bracket.indexOf("#") + 1)}`, index + 1))
         if (isEffectKey(tag.key)) throw new Error(`Write a choice's effect tags on the line after the choice, not inside [ ] (${at(index)}): # ${tag.key}`);
-      openChoice = { line: index + 1, knot: current.name, ...(option ? { optionId: option } : {}), translated: /#\s*translation\s*:/u.test(bracket), ...choiceTexts(bracket), tags: [] };
+      openChoice = { line: index + 1, knot: current.name, ...(option ? { optionId: option } : {}), tags: [] };
       current.choices.push(openChoice);
     }
   }
   return { storyId, knots, source: kept.join("\n") };
 }
 
-/** The knots of the game's modules.ink a scene may call (a battle's calls, stage 5): `-> quiz(n) ->`, `-> reasoning ->`. */
-export const MODULE_KNOTS = ["quiz", "reasoning"] as const;
+/**
+ * The knots of the game's modules.ink a scene may call (a scene's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`,
+ * `-> observe ->` (its `# observe:` landmark's observation; docs/17 stage 3a).
+ */
+export const MODULE_KNOTS = ["quiz", "reasoning", "observe"] as const;
 
-/** Whether a story file includes the game's modules.ink (a place file, or a one-scene battle; stage 5). */
+/** Whether a story file includes the game's modules.ink (a place file does; stage 5). */
 export const includesModules = (source: string) => /^\s*INCLUDE\s+modules\.ink\s*$/mu.test(withoutComments(source));
 
 /**
  * Where a target goes from a knot: another knot, inside the knot (its stitch, label, a stitch's label), the end, a knot
- * of modules.ink (a battle's call), or nowhere known.
+ * of modules.ink (a scene's call), or nowhere known.
  */
 export function resolveTarget(file: Pick<PlaceFile, "knots">, from: PlaceKnot, target: string): { knot: string } | { module: string } | "inside" | "end" | undefined {
   if (target === "DONE" || target === "END") return "end";
@@ -245,19 +249,18 @@ export function parseRelationship(value: string, into: RelationshipDelta = {}): 
   return result;
 }
 
-/** `move <place> [by <mode>]` or `epilogue`. */
-/** A choice's English text and its `# translation:`, from its bracket. */
-function choiceTexts(bracket: string): { text?: string; translation?: string } {
-  const translation = /#\s*translation\s*:\s*([^#]+)/u.exec(bracket)?.[1].trim();
-  return translation ? { text: bracket.split("#")[0].trim(), translation } : {};
-}
-
+/**
+ * `move <place> [by <mode>]`, or a scene's ID (docs/17 stage 2b: on to that scene). `epilogue` is gone (docs/17 stage 2c-3b: the
+ * epilogue is a scene; write its ID).
+ */
 export function parseThen(value: string): SceneThen {
   const words = value.trim().split(/\s+/u);
-  if (words.length === 1 && words[0] === "epilogue") return { epilogue: true };
+  if (words.length === 1 && words[0] === "epilogue")
+    throw new Error(`# then: epilogue is gone: write # then: <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
   if (words[0] === "move" && /^[a-z][a-z0-9_]*$/u.test(words[1] ?? "") && (words.length === 2 || (words.length === 4 && words[2] === "by" && /^[a-z][a-z0-9_]*$/u.test(words[3]))))
     return { move: words[1], ...(words[3] ? { by: words[3] } : {}) };
-  throw new Error(`# then: takes move <place>, move <place> by <mode> or epilogue: ${value}`);
+  if (words.length === 1 && words[0] !== "move" && /^[a-z][a-z0-9_]*$/u.test(words[0])) return { scene: words[0] };
+  throw new Error(`# then: takes move <place>, move <place> by <mode> or a scene's ID: ${value}`);
 }
 
 const condition = (text: string, tag: string): Condition => {
@@ -271,7 +274,7 @@ const ident = (value: string, what: string) => {
 
 /** The effects of one choice's tags (3.1 「選択肢の札」). */
 export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
-  const option: SceneOption = { id: choice.optionId ?? "", knot: choice.knot, ...(choice.translated ? { translated: true as const } : {}) };
+  const option: SceneOption = { id: choice.optionId ?? "", knot: choice.knot };
   for (const tag of choice.tags) {
     const where = `(line ${tag.line})`;
     switch (tag.key) {
@@ -295,9 +298,11 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "item": option.items = [...(option.items ?? []), ident(tag.value, "# item:")]; break;
       case "memory": option.memory = [...(option.memory ?? []), ident(tag.value, "# memory:")]; break;
       case "profile": if (option.profile) throw new Error(`One # profile: per choice ${where}`); option.profile = ident(tag.value, "# profile:"); break;
-      case "effect": if (option.effect) throw new Error(`One # effect: per choice ${where}`); option.effect = ident(tag.value, "# effect:"); break;
+      case "effect": throw new Error(`${EFFECT_TAG_GONE} ${where}`);
       case "later": if (tag.value) throw new Error(`# later takes no value ${where}`); option.later = true; break;
       case "withhold": if (tag.value) throw new Error(`# withhold takes no value ${where}`); option.withhold = true; break;
+      // The scene's city is cleared with the choice (docs/17 stage 2b).
+      case "clear": if (tag.value) throw new Error(`# clear takes no value ${where}`); option.clear = true; break;
       case "then": if (option.then) throw new Error(`One # then: per choice ${where}`); option.then = parseThen(tag.value); break;
     }
   }
@@ -326,27 +331,31 @@ export function parseDone(values: readonly string[]): SceneDone {
     else if (part === "clue") done.clues = [...(done.clues ?? []), one()];
     else if (part === "rel") done.rel = parseRelationship(rest.join(" "), done.rel);
     else if (part === "money") done.money = (done.money ?? 0) + signedInteger(rest.join(" "), "# on_done: money");
+    // docs/17 stage 2b: a count the conditions read (count <name> >= N), and the city cleared.
+    else if (part === "count") done.counts = [...(done.counts ?? []), one()];
+    else if (part === "clear") {
+      if (rest.length) throw new Error(`# on_done: clear takes no value: ${value}`);
+      done.clear = true;
+    }
     else if (part === "ap" || part === "reward")
       throw new Error(`# on_done: ${part} は使えません。APとその報酬はゲームからなくなりました（2026-11-29）: ${value}`);
-    else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel or money)`);
+    else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel, money, count or clear)`);
   }
   if (done.money === 0) delete done.money;
   return done;
 }
 
-/** The moments of 2.3 (stage 4 added all but the visits; tour stages 2b and 3 add a tour's steps). */
+/** The moments of 2.3 (stage 4; tour stages 2b and 3 add a tour's steps; the visits went in docs/17 stage 3c-2). */
 const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[] = [
-  { pattern: /^visit\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ visit: match[1] }) },
   { pattern: /^place\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ place: match[1] }) },
-  { pattern: /^date\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ date: match[1] }) },
-  { pattern: /^finale\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ finale: match[1] }) },
-  { pattern: /^epilogue\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ epilogue: match[1] }) },
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
   { pattern: /^arrive\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ arrive: match[1] }) },
   { pattern: /^hotel(?:\s+([a-z][a-z0-9_]*))?$/u, read: (match) => ({ hotel: match[1] ?? "any" }) },
   { pattern: /^ticket\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ ticket: match[1] }) },
   { pattern: /^tour\s+([a-z][a-z0-9_]*)\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ tour: match[1], step: match[2] }) },
   { pattern: /^shop\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ shop: match[1] }) },
+  { pattern: /^scene\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ scene: match[1] }) },
+  { pattern: /^observe\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ observe: match[1] }) },
   { pattern: /^trip\s+([a-z][a-z0-9_]*)((?:\s+(?:from|to)\s+[a-z][a-z0-9_]*)*)$/u, read: (match) => {
     const words = match[2].trim().split(/\s+/u).filter(Boolean);
     const at: SceneAt = { trip: match[1] };
@@ -361,31 +370,33 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
 
 /** One `# at:` value (2.3). */
 export function parseAt(value: string): SceneAt {
+  // docs/17 stage 2c-3a: the finale is a scene; the scenes around it are at that scene.
+  if (/^finale\s/u.test(value.trim())) throw new Error(`# at: finale <city> is gone: write # at: scene <the finale's scene> (docs/17 stage 2c-3a): ${value}`);
+  // docs/17 stage 2c-3b: the epilogue is a scene; the scenes around it are at that scene.
+  if (/^epilogue\s/u.test(value.trim())) throw new Error(`# at: epilogue <city> is gone: write # at: scene <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
+  // docs/17 stage 4b: a date is a scene the map starts; the scenes around it are at that scene.
+  if (/^date\s/u.test(value.trim()))
+    throw new Error(`# at: date は使えません。デートは地図から行く場面なので、そのまわりは # at: scene <デートの場面> と書きます` +
+      `（# at: date is gone: write # at: scene <the date's scene>; docs/17 stage 4b）: ${value}`);
+  // docs/17 stage 3c-2: a landmark's visit is the scene its map event opens.
+  if (/^visit(\s|$)/u.test(value.trim()))
+    throw new Error(`# at: visit は使えません。地図の出来事が始める場面のまわりは # at: scene <場面>（地図の出来事と同じID）、その場所の出来事どれでもなら ` +
+      `# at: place <場所> と書きます（# at: visit is gone: write # at: scene <scene> or # at: place <place>; docs/17 stage 3c-2）: ${value}`);
   for (const form of AT_FORMS) {
     const match = form.pattern.exec(value.trim());
     if (match) return form.read(match);
   }
-  throw new Error(`# at: takes visit <landmark>, visit any, place <place>, date <date>, finale <city>, epilogue <city>, depart <city>, ` +
-    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step> or shop <shop>: ${value}`);
+  throw new Error(`# at: takes place <place>, depart <city>, ` +
+    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop>, scene <scene> ` +
+    `or observe <observation>: ${value}`);
 }
 
-/**
- * The positions each moment has (2.3): which `after <part>`, and whether it has a positive side. A2: a position the moment lacks stops.
- * A tour step's `after leg` is a leg's only (the scene table knows the step's kind).
- */
-export function positionProblem(at: SceneAt, priority: number | `after ${AfterPart}` | undefined): string | undefined {
+/** The positions each moment has (2.3): whether it has a positive side. A2: a position the moment lacks stops. */
+export function positionProblem(at: SceneAt, priority: number | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
-  const afters: Record<string, readonly AfterPart[]> = {
-    visit: ["guide", "observe", "battle"], place: ["guide", "observe", "battle", "date"], date: ["date"], finale: ["battle"], arrive: ["logo"],
-    epilogue: [], depart: [], hotel: [], trip: [], ticket: [], tour: ["leg"], shop: [],
-  };
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
-  if (typeof priority === "string") {
-    const part = priority.slice("after ".length) as AfterPart;
-    if (!afters[kind].includes(part)) return `# at: ${name} has no ${priority} (A2; ${afters[kind].length ? `it has ${afters[kind].map((item) => `after ${item}`).join(", ")}` : "write a negative or a positive number"})`;
-  }
-  if (typeof priority === "number" && priority > 0 && (kind === "trip" || kind === "ticket" || kind === "depart"))
-    return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the visit's)`;
+  if (priority !== undefined && priority > 0 && (kind === "trip" || kind === "ticket" || kind === "depart"))
+    return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the map event's)`;
   return undefined;
 }
 
@@ -394,7 +405,7 @@ export type PlaceHead = {
   kind: SceneKind;
   title?: string;
   at: SceneAt[];
-  priority?: number | `after ${AfterPart}`;
+  priority?: number;
   when?: Condition;
   whenTexts: string[];
   untilTexts: string[];
@@ -403,8 +414,12 @@ export type PlaceHead = {
   done: SceneDone;
   then?: SceneThen;
   sources?: "none";
-  /** A date's `# hint:` (2026-11-13): its locked card's words in free time while its map condition does not hold. */
+  /** `# hint:` (2026-11-13; docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
   hint?: string;
+  /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
+  observe?: string;
+  /** `# confession` / `# confession: answer` (docs/17 stage 4a): the scene decides the confession. */
+  confession?: SceneConfession;
 };
 
 /** Read a knot's head tags; throws for a value of the wrong form and for a position its moment lacks (A2, positionProblem). */
@@ -416,21 +431,47 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     if (found.length > 1) throw new Error(`Write # ${key}: once in the head of ${knot.name}`);
     return found[0];
   };
-  const kind = single("scene");
-  if (!kind) throw new Error(`The head of ${knot.name} needs # scene: (${PLACE_KINDS.join(", ")}); a knot without a head is a helper knot`);
-  if (!(PLACE_KINDS as readonly string[]).includes(kind))
-    throw new Error(`# scene: ${kind} is not available in a place file (${PLACE_KINDS.join(", ")})`);
+  const written = single("scene");
+  if (written === undefined) throw new Error(`The head of ${knot.name} needs # scene; a knot without a head is a helper knot`);
+  if (written === "talk" || written === "encounter")
+    throw new Error(`# scene: ${written} is now a bare # scene (${knot.name}; docs/17 stage 1-2b)`);
+  if (written === "tour_leg")
+    throw new Error(`# scene: tour_leg is now a bare # scene with a negative # priority: (${knot.name}; docs/17 stage 1-3: the scenes before a leg's move run in number order)`);
+  if (written === "arrival")
+    throw new Error(`# scene: arrival is now a bare # scene with # at: arrive <city> and a positive # priority: (${knot.name}; docs/17 stage 1-3: the city-name logo comes first)`);
+  if (written === "guide")
+    throw new Error(`# scene: guide is gone (${knot.name}; docs/17 stage 3b): a guide is read in a scene. Make it a plain ` +
+      `knot without head tags (its # person: goes to the scene's head) and call it from the scene with -> ${knot.name} ->`);
+  // docs/17 stage 4b: a date is a scene the map starts (its map event has the scene's ID).
+  if (written === "date")
+    throw new Error(`# scene: date は使えません。デートは # scene と書き、# when:・# until:・# hint:・# on_done: count dates などの札で書きます` +
+      `（# scene: date is gone: a date is a bare # scene the map starts; docs/17 stage 4b）(${knot.name})`);
+  // A bare `# scene` (the game places it at its # at:, or the map starts it).
+  if (written !== "") throw new Error(`# scene: ${written} is not available in a place file (write a bare # scene) (${knot.name})`);
+  const kind: SceneKind = "scene";
   const at = values("at").map((value) => parseAt(value));
   const priorityText = single("priority");
   let priority: PlaceHead["priority"];
   if (priorityText !== undefined) {
-    const after = /^after\s+([a-z]+)$/u.exec(priorityText);
-    if (after && (AFTER_PARTS as readonly string[]).includes(after[1])) priority = priorityText as PlaceHead["priority"];
-    else if (/^[+-]?[0-9]+$/u.test(priorityText)) {
+    // docs/17 stage 3a: the observation's scenes are a moment of their own, in number order.
+    if (/^after\s+observe$/u.test(priorityText))
+      throw new Error(`# priority: after observe is gone: write # at: observe <observation> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
+    // docs/17 stage 3b: the guide is in the scene, no part of its own.
+    if (/^after\s+guide$/u.test(priorityText))
+      throw new Error(`# priority: after guide is gone: the guide is read in the scene; write a negative or a positive number (${knot.name}; docs/17 stage 3b)`);
+    // docs/17 stage 3c-2: a landmark's scene is a map scene: the scenes after it are written by a positive number.
+    if (/^after\s+battle$/u.test(priorityText))
+      throw new Error(`# priority: after battle は使えません。地図の出来事が始める場面のあとは、正の数（# priority: +1）と書きます` +
+        `（# priority: after battle is gone: write a positive number; docs/17 stage 3c-2）(${knot.name})`);
+    // docs/17 stage 4b: a date is a scene the map starts: the scenes after it are written by a positive number.
+    if (/^after\s+date$/u.test(priorityText))
+      throw new Error(`# priority: after date は使えません。デートの場面のあとは、# at: scene <デートの場面> と正の数（# priority: +1）で書きます` +
+        `（# priority: after date is gone; docs/17 stage 4b）(${knot.name})`);
+    if (/^[+-]?[0-9]+$/u.test(priorityText)) {
       priority = Number(priorityText);
       if (priority === 0) throw new Error(`# priority: 0 is the main part itself (${knot.name}); write a negative or a positive number`);
       if (!Number.isSafeInteger(priority)) throw new Error(`# priority: ${priorityText} is too large`);
-    } else throw new Error(`# priority: takes a whole number or after <part> (${AFTER_PARTS.join(", ")}) (${knot.name}): ${priorityText}`);
+    } else throw new Error(`# priority: takes a whole number (${knot.name}): ${priorityText}`);
   }
   for (const moment of at) {
     const problem = positionProblem(moment, priority);
@@ -445,11 +486,27 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   if (sources !== undefined && sources !== "none") throw new Error(`# sources: takes none (list a scene's sources in scenes/catalog.json): ${sources}`);
   const then = single("then");
   const hint = single("hint");
-  if (hint !== undefined && kind !== "date")
-    throw new Error(`# hint: は、デートの頭の札です：${knot.name} は # scene: ${kind} です。デートの knot に書いてください` +
-      `（# hint: is a date's head tag; ${knot.name} is a ${kind}）。`);
+  const observe = single("observe");
+  if (observe !== undefined) {
+    ident(observe, "# observe:");
+    if (at.some((moment) => "observe" in moment))
+      throw new Error(`# observe: and # at: observe in one head (${knot.name}): a scene met from an observation opens none of its own (docs/17 stage 3a)`);
+  }
+  // `# confession` (a confession) and `# confession: answer` (her answer to a deferral; docs/17 stage 4a): a scene's.
+  const confessionText = single("confession");
+  let confession: SceneConfession | undefined;
+  if (confessionText !== undefined) {
+    if (confessionText !== "" && confessionText !== "answer")
+      throw new Error(`# confession は、何も付けないか（告白）、answer（彼女の返事）と書きます：${knot.name} の # confession: ${confessionText}` +
+        `（# confession, or # confession: answer）。`);
+    confession = confessionText === "answer" ? "answer" : "confess";
+  }
+  // `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
+  if (hint !== undefined && at.length > 0)
+    throw new Error(`# hint: は、地図から行く場面（# at: のない # scene）の頭の札です：${knot.name} は # at: のある場面です` +
+      `（# hint: is the head tag of a scene the map starts）。`);
   return {
-    kind: kind as SceneKind,
+    kind,
     ...(single("title") ? { title: single("title") } : {}),
     at, ...(priority !== undefined ? { priority } : {}),
     ...(when ? { when } : {}), whenTexts, untilTexts,
@@ -459,81 +516,30 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     ...(then ? { then: parseThen(then) } : {}),
     ...(sources ? { sources } : {}),
     ...(hint ? { hint } : {}),
+    ...(observe ? { observe } : {}),
+    ...(confession ? { confession } : {}),
   };
 }
 
 /**
- * The head of a one-scene file of a main part (arrival, guide, battle, epilogue, date; 3.1): the
- * `# on_done:`, `# then:` and (a date's, 2026-11-13) `# hint:` lines after the VAR lines and before the first
- * other line. Returns the source with them blanked (the story compiles as before) and their values.
+ * The map events that start a scene (docs/17 stage 2b): their ID is a knot whose head says `# scene` and no `# at:`, read from the
+ * place files' sources (for the tools that do not build the scene table: journey:readiness), with the observation it opens
+ * (`# observe:`) and whether it is a confession scene (`# confession`; docs/17 stage 4a).
  */
-export function readMainFileHead(source: string): { source: string; onDone: string[]; then?: string; hint?: string } {
-  const lines = source.split("\n");
-  const code = withoutComments(source).split("\n");
-  let index = 0;
-  while (index < code.length && /^\s*(?:$|(?:VAR|CONST|INCLUDE|EXTERNAL)\s)/u.test(code[index])) index++;
-  const onDone: string[] = [];
-  let then: string | undefined;
-  let hint: string | undefined;
-  for (; index < code.length && TAG_LINE.test(code[index]); index++) {
-    const tags = tagsOf(code[index], index + 1);
-    const heads = tags.filter((tag) => tag.key === "on_done" || tag.key === "then" || tag.key === "hint");
-    if (!heads.length) continue;
-    if (heads.length !== tags.length) throw new Error(`Write # on_done:, # then: and # hint: on their own lines (line ${index + 1})`);
-    for (const tag of heads) {
-      if (tag.key === "on_done") onDone.push(tag.value);
-      else if (tag.key === "hint") {
-        if (hint !== undefined) throw new Error("Write # hint: once at the top of the file");
-        if (!tag.value) throw new Error(`# hint: の一言がありません（${index + 1}行目）。# hint: <一言> と書いてください（Empty head tag: # hint:）。`);
-        hint = tag.value;
-      } else if (then !== undefined) throw new Error("Write # then: once at the top of the file");
-      else then = tag.value;
-    }
-    lines[index] = "";
-  }
-  return { source: lines.join("\n"), onDone, ...(then !== undefined ? { then } : {}), ...(hint !== undefined ? { hint } : {}) };
-}
-
-/**
- * The choices of a one-scene file and their effect tags (guides, arrivals and epilogues may have
- * choices from stage 3a). Read with the place-file reader's rules, as one knot named after the file.
- */
-export function readFileChoices(storyId: string, source: string): PlaceChoice[] {
-  const code = withoutComments(source).split("\n");
-  const knot = storyId.split("/").at(-1)!;
-  const choices: PlaceChoice[] = [];
-  let open: PlaceChoice | undefined;
-  code.forEach((line, index) => {
-    if (!line.trim()) return;
-    if (TAG_LINE.test(line)) {
-      const tags = tagsOf(line, index + 1);
-      if (open) for (const tag of tags) if (isEffectKey(tag.key)) open.tags.push(tag);
-      else if (tags.some((tag) => isEffectKey(tag.key) && tag.key !== "effect" && tag.key !== "then"))
-        throw new Error(`An effect tag follows a choice (line ${index + 1}): write it on the line right after a choice (A7)`);
-      return;
-    }
-    open = undefined;
-    if (CHOICE_LINE.test(line) && !/^\s*-/u.test(line)) {
-      const bracket = /\[([^\]]*)\]/u.exec(line)?.[1] ?? "";
-      const option = /#\s*option\s*:\s*([^#\]]+)/u.exec(bracket)?.[1].trim();
-      open = { line: index + 1, knot, ...(option ? { optionId: option } : {}), translated: /#\s*translation\s*:/u.test(bracket), ...choiceTexts(bracket), tags: [] };
-      choices.push(open);
-    }
+export function mapScenes(eventIds: readonly string[], source: (storyId: string) => string | undefined, knotFiles: ReadonlyMap<string, string>):
+  { id: string; observe?: string; confession?: boolean; countsDates?: boolean }[] {
+  return eventIds.flatMap((eventId) => {
+    const storyId = knotFiles.get(eventId);
+    const text = storyId === undefined ? undefined : source(storyId);
+    if (storyId === undefined || text === undefined) return [];
+    try {
+      const head = readPlaceFile(storyId, text).knots.find((item) => item.name === eventId)?.head ?? [];
+      if (!head.some((tag) => tag.key === "scene" && tag.value === "") || head.some((tag) => tag.key === "at")) return [];
+      const observe = head.find((tag) => tag.key === "observe")?.value;
+      const confession = head.some((tag) => tag.key === "confession");
+      // `# on_done: count dates`: a date the romance stages and the confession count (docs/17 stage 4a).
+      const countsDates = !!parseDone(head.filter((tag) => tag.key === "on_done").map((tag) => tag.value)).counts?.includes("dates");
+      return [{ id: eventId, ...(observe ? { observe } : {}), ...(confession ? { confession } : {}), ...(countsDates ? { countsDates } : {}) }];
+    } catch { return []; }
   });
-  return choices;
-}
-
-/**
- * The battles of a catalog whose knot head says `# at:` (moment quizzes, 時点のクイズ; 2026-11-18), read from the place files' sources
- * (`source`: a story file's Ink). For the tools that do not build the scene table (journey:readiness); content:build
- * checks the rest of their head. A file that is not a place file has none.
- */
-export function momentQuizBattleIds(battles: readonly { id: string; storyId: string }[], source: (storyId: string) => string | undefined): string[] {
-  return battles.filter((battle) => {
-    const { storyId, path: knot } = splitStoryAddress(battle.storyId);
-    const text = knot === undefined ? undefined : source(storyId);
-    if (text === undefined) return false;
-    try { return !!readPlaceFile(storyId, text).knots.find((item) => item.name === knot)?.head.some((tag) => tag.key === "at"); }
-    catch { return false; }
-  }).map((battle) => battle.id);
 }

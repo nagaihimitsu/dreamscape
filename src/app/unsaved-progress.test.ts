@@ -3,7 +3,7 @@
 // page ask before discarding play that the last save does not hold.
 import { describe, expect, it } from "vitest";
 import { createGame, type GameState } from "../domain/game";
-import { startCityArrival } from "../domain/epilogue";
+import { openOccasion } from "../domain/occasion";
 import { beginTravelEvent } from "../domain/travel-game";
 import { loadGame } from "../persistence";
 import { journeyStorage } from "../persistence/journey-storage";
@@ -21,7 +21,7 @@ function memorySlot() {
 
 function newGame(): GameState {
   const initial = createGame("航", "澪", { journeyId: "milano" });
-  return startCityArrival(initial, initial.revision);
+  return openOccasion(initial, { kind: "arrive" }, initial.revision);
 }
 
 /** What each way of leaving does for this tab's game and last save. */
@@ -64,7 +64,7 @@ describe("unsaved progress", () => {
     expect(leaving(start, baseline.savedGame)).toEqual(leaves);
 
     // Walking to the Duomo after the save is unsaved play again.
-    const walked = beginTravelEvent(start, "milano_duomo_episode", "walk", start.revision, () => 0);
+    const walked = beginTravelEvent(start, "milano_duomo_01", "walk", start.revision, () => 0);
     expect(walked).not.toBe(start);
     expect(leaving(walked, baseline.savedGame)).toEqual(asks);
     // After ロード the tab holds the saved game again.

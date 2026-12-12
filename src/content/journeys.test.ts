@@ -10,8 +10,8 @@ describe("journey catalog", () => {
     expect(india.cities.map((city) => city.id)).toEqual(["delhi", "agra", "jaipur"]);
     expect(india.currency.code).toBe("INR");
     // The balance pass's amount (user decision 2026-11-13): everything fits at the cheapest fares, not at the dearest
-    // (tests/journeys/golden_triangle/budget.test.ts).
-    expect(india.initialBudget).toBe(38_000);
+    // (journeys/golden_triangle/tests/budget.test.ts).
+    expect(india.initialBudget).toBe(60_000);
     expect(india.cityPlan).toEqual({ lodgingCost: 0, mainTourismCount: 4, dateCount: 6 });
     expect(india.initialState).toMatchObject({ affection: 0, trust: 0, spark: 0, romanceStage: 1, confessionStatus: "none" });
     expect(getJourneyForCity("milano")?.currency.code).toBe("EUR");
@@ -48,6 +48,7 @@ describe("journey catalog", () => {
     expect(journeys.filter((journey) => journey.titleArt).map((journey) => [journey.id, journey.titleArt])).toEqual([
       ["golden_triangle", { imagePath: "assets/tourism/india/agra_taj_mahal.webp", captionJa: "アーグラ ／ タージ・マハル" }],
       ["milano", { imagePath: "assets/tourism/duomo-milano.webp", captionJa: "ミラノ ／ ドゥオモ" }],
+      ["egypt", { imagePath: "assets/tourism/egypt/cairo_giza_pyramids.webp", captionJa: "ギザ ／ 三大ピラミッド" }],
     ]);
     expect(withArt({ imagePath: "assets/title/milano.webp", captionJa: "ミラノ ／ 運河の午後" }).success).toBe(true);
     expect(withArt({ imagePath: "assets/title/milano.jpg", captionJa: "ミラノ", imagePosition: { x: 70, y: 40 } }).success).toBe(true);

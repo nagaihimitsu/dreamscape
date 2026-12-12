@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { flagValues } from "./cli-args";
 import { errorText } from "./cli-error";
 import { formatJourneyBalance, journeyBalance } from "./journey-balance";
 import { balanceInputs } from "./journey-balance-input";
@@ -10,13 +11,7 @@ import { balanceInputs } from "./journey-balance-input";
 // (journey-balance.ts); it checks nothing. Markdown on the standard output, or into the --out file.
 const usage = "使い方: npm run balance:report -- [--journey 旅行編ID] [--out 書き出すファイル]（先に npm run content:build）";
 try {
-  const args = process.argv.slice(2);
-  const options: Record<string, string> = {};
-  for (let index = 0; index < args.length; index += 2) {
-    const [flag, value] = [args[index], args[index + 1]];
-    if ((flag !== "--journey" && flag !== "--out") || !value || value.startsWith("--") || options[flag]) throw new Error(usage);
-    options[flag] = value;
-  }
+  const options = flagValues(process.argv.slice(2), ["--journey", "--out"], usage);
   const lines = balanceInputs(process.cwd(), options["--journey"]).flatMap((input) => [...formatJourneyBalance(input, journeyBalance(input)), ""]);
   const text = lines.join("\n");
   if (options["--out"]) {

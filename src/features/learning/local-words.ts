@@ -1,6 +1,7 @@
 import { t } from "../../i18n";
 import { cityContents, localWords as catalogWords, type LocalWord } from "../../content";
 import { LOCAL_WORDS_KEY, type StorageLike } from "../../persistence";
+import { openIdList, writeIdList } from "../../persistence/id-list";
 import { getJourneyForCity } from "../../content/journeys";
 
 /**
@@ -14,26 +15,6 @@ import { getJourneyForCity } from "../../content/journeys";
  */
 
 const WORD_ID = /^[a-z][a-z0-9_]*$/u;
-
-/** The words of a stored record, in the order learned; null for a text this build does not read (kept as it is). */
-export function parseLearnedWords(raw: string | null): string[] | null {
-  if (raw === null) return [];
-  try {
-    const data: unknown = JSON.parse(raw);
-    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-    const { schemaVersion, ids, ...other } = data as Record<string, unknown>;
-    if (schemaVersion !== 1 || Object.keys(other).length || !Array.isArray(ids) ||
-        !ids.every((id): id is string => typeof id === "string" && WORD_ID.test(id)) || new Set(ids).size !== ids.length) return null;
-    return ids;
-  } catch {
-    return null;
-  }
-}
-
-/** The stored text of a record. */
-export function serializeLearnedWords(ids: readonly string[]): string {
-  return JSON.stringify({ schemaVersion: 1, ids });
-}
 
 /** The record after learning `ids`: the new ones added last, in their order; the same array when every one was known. */
 export function learnWords(learned: readonly string[], ids: readonly string[]): readonly string[] {
@@ -56,14 +37,7 @@ export type LearnedWords = { ids: readonly string[]; writable: boolean };
  * only (never written over the stored one).
  */
 export function openLearnedWords(storage: StorageLike): LearnedWords {
-  let raw: string | null;
-  try {
-    raw = storage.getItem(LOCAL_WORDS_KEY);
-  } catch {
-    return { ids: [], writable: false };
-  }
-  const ids = parseLearnedWords(raw);
-  return ids ? { ids, writable: true } : { ids: [], writable: false };
+  return openIdList(storage, LOCAL_WORDS_KEY, WORD_ID, true);
 }
 
 /**
@@ -76,13 +50,7 @@ export function rememberWords(storage: StorageLike, record: LearnedWords, ids: r
   if (next === record.ids) return [];
   const added = next.slice(record.ids.length);
   record.ids = next;
-  if (record.writable) {
-    try {
-      storage.setItem(LOCAL_WORDS_KEY, serializeLearnedWords(next));
-    } catch {
-      // Full or blocked storage: the words stay in this tab's memory.
-    }
-  }
+  writeIdList(storage, LOCAL_WORDS_KEY, next, record.writable);
   return added;
 }
 
@@ -90,30 +58,15 @@ type FrameWords = { text?: string; mentionOff?: true; localWordIds?: readonly st
   itemOut?: { itemId: string; line?: number } } | null;
 /** The parts of the game state that hold the story scenes' lines. */
 export type SceneFrames = {
-  activeEncounter: { frame: FrameWords } | null;
-  activeEpilogue: { frame: FrameWords; kind?: string; logoComplete?: boolean } | null;
-  activeTourism: { phase: string; frame: FrameWords } | null;
-  activeBattle: { phase: string; frame: FrameWords } | null;
-  activeDate: { frame: FrameWords } | null;
+  activeScene: { frame: FrameWords } | null;
+  /** An arrival's city-name logo over the scene (occasion.logo). */
+  occasion?: { logo?: true } | null;
 };
 
-/**
- * The `# local_word:` words of the line on screen: the frame of the story scene GameApp shows (an encounter over the
- * epilogue, the sightseeing guide, the battle's talk, the date last); none outside a story scene, and none while an
- * arrival's title card covers its first line.
- */
-export function lineWordsOnScreen(state: SceneFrames | null): readonly string[] {
-  return lineFrameOnScreen(state)?.localWordIds ?? [];
-}
-
-/** The frame of the line on screen whose words lineWordsOnScreen reads (null outside a story scene). */
+/** The frame of the line on screen whose `# local_word:` words show (null outside a story scene, and while an arrival's title card covers its first line). */
 export function lineFrameOnScreen(state: SceneFrames | null): FrameWords {
   if (!state) return null;
-  return state.activeEncounter ? state.activeEncounter.frame
-    : state.activeEpilogue ? (state.activeEpilogue.kind === "arrival" && !state.activeEpilogue.logoComplete ? null : state.activeEpilogue.frame)
-      : state.activeTourism ? (state.activeTourism.phase === "guide" ? state.activeTourism.frame : null)
-        : state.activeBattle ? (state.activeBattle.phase === "dialogue" ? state.activeBattle.frame : null)
-          : state.activeDate?.frame ?? null;
+  return state.activeScene && !state.occasion?.logo ? state.activeScene.frame : null;
 }
 
 /** Whether the journey has words of the country: one of the catalog belongs to a city of the journey (旅のことば's page). */

@@ -1,52 +1,12 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
-import { englishText, japaneseText, quizQuestionSchema } from "./schemas";
-import { storyAddressSchema } from "./story-address";
+import { japaneseText } from "./schemas";
 import { conditionSchema } from "./condition-schemas";
 
-const storyId = storyAddressSchema;
-const money = z.number().int().nonnegative().safe();
-const optionSchema = z.object({
-  id,
-  // Older saves still refer to catalogs containing choice text. New catalogs
-  // take the displayed English from Ink instead.
-  textEn: englishText.optional(),
-  translationJa: japaneseText.optional(),
-  /** In whole units of the journey's currency (manifest currency). */
-  cost: money.optional(),
-  requiresItemId: id.optional(),
-  consumeItemId: id.optional(),
-  giftItemId: id.optional(),
-  responseProfileId: id.optional(),
-  deferCompletion: z.boolean().optional(),
-}).strict();
-const encounterSchema = z.object({
-  id,
-  cityId: id,
-  /** The landmark whose visit it is met at (a place file's scene at another moment, stage 4: none). */
-  landmarkId: id.optional(),
-  titleJa: japaneseText,
-  descriptionJa: japaneseText,
-  storyId,
-  // One option per choice of the story, in any number (decision 41); a place file's talk may have none (stage 3a).
-  options: z.array(optionSchema),
-  repeatable: z.boolean().optional(),
-  completionMoney: money.optional(),
-  completionItemId: id.optional(),
-  sources: z.array(quizQuestionSchema.shape.sources.element),
-  quiz: z.object({
-    question: quizQuestionSchema,
-    translations: z.object({
-      questionJa: japaneseText,
-      options: z.object({ A: japaneseText, B: japaneseText, C: japaneseText }).strict(),
-    }).strict(),
-    chancePercent: z.number().int().min(0).max(100),
-    rewardItemId: id,
-    wonStoryId: storyId,
-    lostStoryId: storyId,
-    alreadyStoryId: storyId,
-  }).strict().optional(),
-}).strict();
+/**
+ * The item catalog (`encounters/catalog.json`: the items registered in Ink's `::: item` blocks). Its encounters are no longer
+ * listed: an encounter is an inserted scene of the scene table (scenes.json; docs/17 stage 1-2), which the game reads directly.
+ */
 export const encounterCatalogSchema = z.object({
   schemaVersion: z.literal(1),
   items: z.array(z.object({
@@ -65,30 +25,5 @@ export const encounterCatalogSchema = z.object({
     /** Icon among the held items (a served file such as assets/items/x.svg); a generic icon otherwise. */
     iconPath: z.string().regex(/^assets\/(?!.*(?:^|\/)\.\.(?:\/|$))[a-zA-Z0-9_./-]+\.(?:png|webp|svg)$/).optional(),
   }).strict()),
-  encounters: z.array(encounterSchema),
 }).strict();
-const encounterInputSchema = encounterSchema.extend({
-  cityId: id.optional(),
-  descriptionJa: japaneseText.optional(),
-  sources: quizQuestionSchema.shape.sources.optional(),
-  options: z.array(optionSchema).optional(),
-});
-/** Author-facing catalog: plain three-choice encounters need no rule boilerplate (other counts list their options). */
-export const encounterCatalogInputSchema = encounterCatalogSchema.extend({
-  encounters: z.array(encounterInputSchema),
-});
-export function normalizeEncounterCatalog(
-  value: unknown,
-  landmarks: readonly { id: string; cityId: string }[],
-): EncounterCatalog {
-  const input = encounterCatalogInputSchema.parse(value);
-  return encounterCatalogSchema.parse({ ...input, encounters: input.encounters.map((event) => ({
-    ...event,
-    cityId: event.cityId ?? landmarks.find((landmark) => landmark.id === event.landmarkId)?.cityId,
-    descriptionJa: event.descriptionJa ?? event.titleJa,
-    sources: event.sources ?? [],
-    options: event.options ?? [1, 2, 3].map((index) => ({ id: `choice_${index}` })),
-  })) });
-}
 export type EncounterCatalog = z.infer<typeof encounterCatalogSchema>;
-export type EncounterDefinition = z.infer<typeof encounterSchema>;

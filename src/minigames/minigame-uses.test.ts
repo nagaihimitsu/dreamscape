@@ -3,7 +3,7 @@ import usesJson from "../content/generated/minigame-uses.json";
 import { scenes, tagContext } from "../content";
 import { parseDebugQuery } from "../dev/debug-query";
 import { createDebugState, resolveDebugLaunch } from "../dev/debug-state";
-import { miniGameShortPurseStates, miniGameUseLaunch, miniGameUseOpening, miniGameUseStates, miniGameUseUrl } from "../dev/minigame-room";
+import { miniGameShortPurseStates, miniGameUseLaunch, miniGameUseOpening, miniGameUseStates, miniGameUseUrl, sceneGuaranteedMoney } from "../dev/minigame-room";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, miniGameAvailableOutcomes, playerActionChange, type PlayerAction } from "../domain/player-action";
 import { screenFor } from "../domain/screen";
@@ -29,27 +29,38 @@ const tagOf = (use: MiniGameUse): MiniGameTag => miniGameUseTag(use);
 /** The scene on screen (its kind and ID): the walk stays in the scene it opened. */
 function sceneOn(state: GameState): string {
   const screen = screenFor(state);
-  const id = state.activeEncounter?.encounterId ?? state.activeEpilogue?.episodeId ?? state.activeTourism?.landmarkId ??
-    state.activeBattle?.battleId ?? state.activeDate?.dateId ?? "";
+  const id = state.activeScene?.sceneId ?? "";
   return `${screen}:${id}`;
 }
 /**
  * Where the scene's story is (its Ink state and line, and its phase: a quiz's question and its feedback hold the same line;
- * and a battle's score: the feedback after a right and a wrong answer hold the same line too, and the story after it may
- * branch on the score), to walk each place once.
+ * and its answers as Ink reads them, their count, the right ones and whether the last was right (quiz_score, quiz_correct;
+ * scene-quiz.ts quizVariables): the feedback after a right and a wrong answer hold the same line too, and the story after it
+ * may branch on them; which wrong option was taken is not read), to walk each place once.
  */
 function placeOf(state: GameState): string {
-  const active = state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate;
-  const frame = active && "frame" in active ? active.frame : null;
-  const phase = active && "phase" in active ? active.phase : "";
-  const score = active && "score" in active ? active.score : "";
+  const active = state.activeScene;
+  const frame = active?.frame ?? null;
+  const phase = state.activeScene?.call ?? "";
+  const answers = state.activeScene?.answers ?? [];
+  const score = `${answers.length}/${answers.filter((answer) => answer.correct).length}/${answers.at(-1)?.correct ?? ""}`;
   // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
-  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's).
-  const story = state.activeBattle?.phase === "reasoning" ? JSON.stringify(state.activeBattle.reasoning)
-    : active && "storyState" in active ? active.storyState : "";
+  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's). The
+  // loop is the scene's own Ink since docs/17 stage 2 (its `(stop)` gather), so from its first stop on, the lines of the loop
+  // and after it are the same place whichever way the loop went: Ink's counts (visits and turns) are left out there.
+  const reasoning = state.activeScene?.reasoning;
+  const story = state.activeScene?.call === "reasoning" ? JSON.stringify(reasoning)
+    : reasoning && state.activeScene ? `${JSON.stringify(reasoning)}|${withoutInkCounts(state.activeScene.storyState)}`
+    : active?.storyState ?? "";
   return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
-const frameOf = (state: GameState) => JSON.stringify((state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
+/** An Ink state without its visit counts and turns (where the story is, its variables and choices stay). */
+function withoutInkCounts(storyState: string | null): string {
+  if (!storyState) return "";
+  const { visitCounts: _visits, turnIndices: _turns, turnIdx: _turn, ...rest } = JSON.parse(storyState) as Record<string, unknown>;
+  return JSON.stringify(rest);
+}
+const frameOf = (state: GameState) => JSON.stringify(state.activeScene?.frame ?? null);
 
 function memoryStorage(): StorageLike {
   const values = new Map<string, string>();
@@ -81,8 +92,7 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
       // a play may end on falls back to one of them (docs/13 4.2).
       const definition = MINI_GAMES[game.tag.id];
       const available = miniGameAvailableOutcomes(state)!;
-      // (A battle's conversation at a landmark with an observation also has the way back to it: not a choice of the game.)
-      expect(actions.filter((action) => action.kind !== "battle_observe"), text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
+      expect(actions, text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
       for (const outcome of definition.outcomes) {
         expect(available, `${text}: ${outcome.id} falls back to an available outcome`).toContain(availableOutcome(definition, outcome.id, available));
         if (!available.includes(outcome.id)) greyed.add(`${text}: ${outcome.id}`);
@@ -107,6 +117,12 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
   return { met, greyed };
 }
 
+// Uses no valid state reaches, kept in the story (2026-12-08, the user's decision): Akbar's Tomb's sunglasses run only for a
+// player without Delhi's rain attar, but Jama Masjid's quiz scene, which Delhi's clear needs, always gives it (`# on_done:
+// item`), and since docs/17 stage 2c-2 the save check holds a done scene's items, so not even Debug builds a state without it.
+const UNREACHABLE_KNOTS = new Set(["gt_agra_akbar_tomb_monkey_catch_glasses"]);
+const reachable = (use: MiniGameUse) => !UNREACHABLE_KNOTS.has(use.knot ?? "");
+
 describe("every mini-game use with every outcome (the generated uses list)", () => {
   it("lists the uses content:build's walk met", () => {
     expect(Array.isArray(usesJson)).toBe(true);
@@ -121,8 +137,8 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
     });
 
   // Debug's 「ミニゲームの見本」 links each use it can open (not a scene of the hotel's moment, which 場面の確認 opens the first time only) to its
-  // scene on the use's own branch: a date without a held item where only that reaches it (Akbar's Tomb's sunglasses).
-  const linked = uses.filter((use) => typeof miniGameUseLaunch(use) !== "string");
+  // scene on the use's own branch: a date without a held item where only that reaches it, or before an episode.
+  const linked = uses.filter((use) => reachable(use) && typeof miniGameUseLaunch(use) !== "string");
   it.each(linked.map((use) => [`${use.sceneId} ${use.knot ?? ""}${use.prefix ? ` prefix ${use.prefix}` : ""}`, use] as const))(
     "links %s from Debug's room to a scene that reaches it", (_, use) => {
       const opened = miniGameUseUrl(use);
@@ -156,14 +172,16 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
         }
       }
     }
-    // Each outcome that pays was met greyed, and its fallback taken (the short purses reach every payment).
+    // Each outcome that pays was met greyed, and its fallback taken (the short purses reach every payment), but for a
+    // payment the scene's own `# when: money` guarantees (it is never greyed: docs/13 4.2).
     const options = scenes.find((scene) => scene.id === sceneId)?.options ?? [];
+    const guaranteed = sceneGuaranteedMoney(sceneId);
     const paying = sceneUses.flatMap((use) => MINI_GAMES[use.game].outcomes
-      .filter((outcome) => (options.find((option) => option.id === miniGameOptionId(use, outcome.id))?.money ?? 0) < 0)
+      .filter((outcome) => -(options.find((option) => option.id === miniGameOptionId(use, outcome.id))?.money ?? 0) > guaranteed)
       .map((outcome) => `${miniGameTagText(tagOf(use))}: ${outcome.id}`));
     expect(paying.filter((outcome) => !greyed.has(outcome)), "outcomes that pay, never met greyed").toEqual([]);
     // A use not met is hidden behind a condition Debug's start lacks (see above).
-    const missing = sceneUses.filter((use) => !met.has(miniGameTagText(tagOf(use))));
+    const missing = sceneUses.filter((use) => reachable(use) && !met.has(miniGameTagText(tagOf(use))));
     expect(missing.map((use) => `${use.knot ?? use.storyId}: # minigame: ${miniGameTagText(tagOf(use))}`), "uses the walk did not reach").toEqual([]);
   });
 });

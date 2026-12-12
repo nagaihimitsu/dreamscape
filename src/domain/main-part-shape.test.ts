@@ -1,30 +1,28 @@
 // The shape of a landmark's main part (unified event design stage 2b, 3.9 (a)(b), 4.8 「本筋の形の試験」),
-// on a fictional test city (installTestCity): a landmark without a guide, without an observation, or
-// with neither (the battle starts on arrival); map conditions (`when`) of all / any / atLeast, money,
-// items and the romance; a played finale whose condition later turns false; the map condition checked
+// on a fictional test city (installTestCity): the landmark's scene starts on arrival, its guide and observation in it (docs/17
+// stages 2c-2, 3b); map conditions (`when`) of all / any / atLeast, money,
+// counts, items and the romance; a played finale whose condition later turns false; the map condition checked
 // once, on departing (decision 21).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { episodes, journeyConfig, landmarks } from "../content";
+import { scenes } from "../content";
 import { installTestCity } from "../dev/test-cities";
-import { playBattleToResult, readGuide } from "../dev/scenario-builders";
+import { playMomentUntil } from "../dev/scenario-builders";
+import { readGuide } from "../../tests/fixtures/read-guide";
 import type { Condition } from "../content/condition-schemas";
-import { getBattleObservationLandmarkId } from "./battle";
-import { isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
+import { isSceneOpen } from "./game-state-schema";
 import { meets } from "./conditions";
-import { proceedFromTourism } from "./encounter";
 import { createGame, validateGameState, type GameState } from "./game";
-import { listPlayerActions } from "./player-action";
-import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventVisible, startTravelEventScene } from "./travel-game";
+import { beginTravelEvent, finishTravelEventIfComplete, getTravelEventAvailability, isTravelEventUnlocked, isTravelEventVisible, startTravelEventScene } from "./travel-game";
 import { cityContents } from "../content";
-import { encounters } from "../content/encounters";
 
-const EPISODE = "test_episode";
-const LANDMARK = "test_landmark";
-const FINALE = "test_finale";
-const record = (battleId: string) => ({ battleId, attempts: 1, firstScore: 0, bestScore: 0, lastScore: 0 });
+/** The last map scene, whose then: opens the epilogue that clears the city (docs/17 stages 2c-3b, 3c-1). */
+const FINALE = "test_final_battle";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
-const landmark = () => landmarks.find((item) => item.id === LANDMARK)!;
-const episode = (id: string) => episodes.find((item) => item.id === id)!;
+/** The landmark's scene: its map scene, which opens its observation (`# observe:`; docs/17 stages 2c-2, 3c-2). */
+const QUIZ = "test_battle";
+/** Play the running map scene to its end: the quiz scene with correct answers and first choices, and the scenes after it. */
+const playVisit = (state: GameState) => playMomentUntil(state, (current) => !isSceneOpen(current));
+const scene = (id: string) => scenes.find((item) => item.id === id)!;
 const event = (id: string) => cityContents.test_city.travel.events.find((item) => item.id === id)!;
 
 /** A new game standing at the test city's hotel. */
@@ -41,66 +39,33 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   let cleanup: () => void;
   beforeEach(() => {
     cleanup = installTestCity();
-    // The copied encounter met while observing the test landmark is not part of these tests.
-    const copied = encounters.encounters.findIndex((item) => item.id === "test_encounter");
-    if (copied >= 0) encounters.encounters.splice(copied, 1);
   });
   afterEach(() => cleanup());
 
-  it("opens the observation at once at a landmark without a guide, records the visit, and offers no guide", () => {
-    delete landmark().guideStoryId;
-    const visit = depart(atTestCity(), EPISODE);
-    expect(visit.activeTourism).toMatchObject({ landmarkId: LANDMARK, phase: "exploring", storyState: null, frame: null });
-    expect(meets(visit, { landmarkVisited: LANDMARK })).toBe(true);
-    expect(listPlayerActions(visit).map((action) => action.kind)).not.toContain("guide_again");
-    const battle = restore(proceedFromTourism(visit, visit.revision, () => 0));
-    const result = playBattleToResult(battle);
-    expect(result.completedGuideIds).toEqual([]);
+  it("starts the landmark's scene on arrival (its guide and observation are in it)", () => {
+    const arrived = depart(atTestCity(), QUIZ);
+    expect(arrived.activeScene?.sceneId).toBe(QUIZ);
+    expect(meets(arrived, { sceneStarted: QUIZ })).toBe(true);
+    const done = playVisit(arrived);
+    expect(done.doneSceneIds).toContain(QUIZ);
   });
 
-  it("goes from the guide straight to the battle at a landmark without an observation", () => {
-    landmark().observation = false;
-    const visit = depart(atTestCity(), EPISODE);
-    expect(visit.activeTourism?.phase).toBe("guide");
-    const battle = restore(readGuide(visit));
-    expect(battle.activeTourism).toBeNull();
-    expect(battle.activeBattle?.battleId).toBe(episode(EPISODE).battleId);
-    expect(battle.completedGuideIds).toEqual([LANDMARK]);
-    expect(meets(battle, { landmarkVisited: LANDMARK })).toBe(true);
-    // No observation to return to from the battle.
-    expect(getBattleObservationLandmarkId(battle)).toBeNull();
-    expect(listPlayerActions(battle).map((action) => action.kind)).not.toContain("battle_observe");
-  });
-
-  it("starts the battle on arrival at a landmark with neither, and records the visit", () => {
-    delete landmark().guideStoryId;
-    landmark().observation = false;
-    const arrived = depart(atTestCity(), EPISODE);
-    expect(arrived.activeTourism).toBeNull();
-    expect(arrived.activeBattle).toMatchObject({ battleId: episode(EPISODE).battleId, phase: "dialogue" });
-    expect(meets(arrived, { landmarkVisited: LANDMARK })).toBe(true);
-    const result = playBattleToResult(arrived);
-    expect(result.completedEpisodeIds).toContain(EPISODE);
-  });
-
-  it("reads all, any and atLeast, money, items and the romance in a finale's when; without when the current rule holds", () => {
-    const finale = episode(FINALE);
+  it("reads all, any and atLeast, money, counts, items and the romance in a finale's when", () => {
+    const finale = scene(FINALE);
     const base = atTestCity();
-    const specials = journeyConfig.storyBattles.filter((battle) => battle.battleId.startsWith("test_special")).map((battle) => battle.battleId);
-    // The current rule: the required episode and every special battle of the city.
-    expect(isEpisodeUnlocked(base, finale)).toBe(false);
-    const allPlayed = { ...base, completedEpisodeIds: [EPISODE], battleRecords: [record(episode(EPISODE).battleId), ...specials.map(record)] };
-    expect(isEpisodeUnlocked(allPlayed, finale)).toBe(true);
-    finale.requiredEpisodeIds = [];
+    // The specials: a landmark's scene that is its own map event (docs/17 stage 2c-2).
+    const specials = scenes.filter((item) => item.id.startsWith("test_special")).map((item) => item.id);
+    // The copy's own when: the landmark's scene done (the specials are not required unless its when names them).
+    expect(isTravelEventUnlocked(base, FINALE)).toBe(false);
+    expect(isTravelEventUnlocked({ ...base, doneSceneIds: [QUIZ] }, FINALE)).toBe(true);
     const cases: [Condition, Partial<GameState>, boolean][] = [
-      [{ all: [{ battlePlayed: episode(EPISODE).battleId }, { battlePlayed: specials[0] }] }, { battleRecords: [record(specials[0])] }, false],
-      [{ all: [{ battlePlayed: episode(EPISODE).battleId }, { battlePlayed: specials[0] }] }, { battleRecords: [record(specials[0]), record(episode(EPISODE).battleId)] }, true],
-      [{ any: [{ battlesPlayed: { city: "test_city", atLeast: 2 } }, { money: { atLeast: 3000 } }] }, { travelBudget: 3000 }, true],
-      [{ any: [{ battlesPlayed: { city: "test_city", atLeast: 2 } }, { money: { atLeast: 3000 } }] }, { travelBudget: 2999 }, false],
-      [{ atLeast: { count: 2, of: specials.map((id) => ({ battlePlayed: id })).concat({ battlePlayed: episode(EPISODE).battleId }) } },
-        { battleRecords: [record(specials[0])] }, false],
-      [{ atLeast: { count: 2, of: specials.map((id) => ({ battlePlayed: id })).concat({ battlePlayed: episode(EPISODE).battleId }) } },
-        { battleRecords: [record(specials[0]), record(episode(EPISODE).battleId)] }, true],
+      [{ all: [{ sceneDone: QUIZ }, { sceneDone: specials[0] }] }, { doneSceneIds: [specials[0]] }, false],
+      [{ all: [{ sceneDone: QUIZ }, { sceneDone: specials[0] }] }, { doneSceneIds: [specials[0], QUIZ] }, true],
+      [{ any: [{ count: { name: "test_stories", atLeast: 2 } }, { money: { atLeast: 3000 } }] }, { travelBudget: 3000 }, true],
+      [{ any: [{ count: { name: "test_stories", atLeast: 2 } }, { money: { atLeast: 3000 } }] }, { travelBudget: 2999 }, false],
+      [{ atLeast: { count: 2, of: [...specials, QUIZ].map((id) => ({ sceneDone: id })) } }, { doneSceneIds: [specials[0]] }, false],
+      [{ atLeast: { count: 2, of: [...specials, QUIZ].map((id) => ({ sceneDone: id })) } }, { doneSceneIds: [specials[0], QUIZ] }, true],
+      [{ count: { name: "test_stories", atLeast: 2 } }, { counts: { test_stories: 2 } }, true],
       [{ item: { id: "test_item", is: "held" } }, { inventory: { test_item: "held" } }, true],
       [{ item: { id: "test_item", is: "held" } }, { inventory: { test_item: "gifted" } }, false],
       [{ couple: true }, { confessionStatus: "accepted" }, true],
@@ -110,48 +75,46 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     ];
     for (const [when, change, expected] of cases) {
       finale.when = when;
-      expect(isEpisodeUnlocked({ ...base, ...change }, finale), JSON.stringify(when)).toBe(expected);
+      expect(isTravelEventUnlocked({ ...base, ...change }, FINALE), JSON.stringify(when)).toBe(expected);
     }
-    // A special battle's when is read the same way.
-    const special = journeyConfig.storyBattles.find((battle) => battle.battleId === specials[0])!;
+    // A special's map condition is its scene's # when:, read the same way.
+    const special = scene(specials[0]);
     special.when = { money: { atLeast: 500 } };
-    expect(isStoryBattleUnlocked({ ...base, travelBudget: 499 }, specials[0])).toBe(false);
-    expect(isStoryBattleUnlocked({ ...base, travelBudget: 500 }, specials[0])).toBe(true);
+    expect(isTravelEventUnlocked({ ...base, travelBudget: 499 }, specials[0])).toBe(false);
+    expect(isTravelEventUnlocked({ ...base, travelBudget: 500 }, specials[0])).toBe(true);
   });
 
   it("records a finale and loads the save although its when turned false after it was played (4.2)", () => {
-    const finale = episode(FINALE);
-    finale.requiredEpisodeIds = [];
+    const finale = scene(FINALE);
     finale.when = { money: { atLeast: 50 } };
     const rich = atTestCity();
     expect(isTravelEventVisible(rich, event(FINALE))).toBe(true);
-    const result = playBattleToResult(depart(rich, FINALE));
+    const result = playVisit(depart(rich, FINALE));
     expect(result.completedCityIds).toContain("test_city");
     // Spending afterwards makes the condition false; the records stay and the save still loads.
     const spent = restore({ ...result, travelBudget: 10 });
     expect(meets(spent, finale.when)).toBe(false);
-    expect(spent.completedEpisodeIds).toContain(FINALE);
+    expect(spent.doneSceneIds).toContain(FINALE);
   });
 
   it("checks the map condition once, on departing: money spent before the main part or while observing does not refuse it (decision 21)", () => {
-    const normal = episode(EPISODE);
+    const normal = scene(QUIZ);
     normal.when = { money: { atLeast: 50 } };
     const start = { ...atTestCity(), travelBudget: 60 };
-    expect(getTravelEventAvailability(start, EPISODE, "walk").available).toBe(true);
-    // The state of a trip after an encounter before the main part spent 20 (activeEncounter.trip goes on here).
+    expect(getTravelEventAvailability(start, QUIZ, "walk").available).toBe(true);
+    // The state of a trip after an encounter before the main part spent 20 (activeScene.trip goes on here).
     const departed = { ...start, revision: start.revision + 1, travelBudget: 40,
-      travel: { ...start.travel, currentPlaceId: event(EPISODE).placeId, activeEvent: { eventId: EPISODE, placeId: event(EPISODE).placeId, endMinute: start.travel.minute + 30 } } };
+      travel: { ...start.travel, currentPlaceId: event(QUIZ).placeId, activeEvent: { eventId: QUIZ, placeId: event(QUIZ).placeId, endMinute: start.travel.minute + 30 } } };
     expect(meets(departed, normal.when)).toBe(false);
-    expect(getTravelEventAvailability({ ...departed, travel: { ...departed.travel, activeEvent: null } }, EPISODE, "walk").available).toBe(false);
-    const opened = restore(startTravelEventScene(departed, EPISODE, () => 0));
-    expect(opened.activeTourism?.landmarkId).toBe(LANDMARK);
-    // While observing (as an encounter after observe would), money spent does not refuse the way on to the battle either.
+    expect(getTravelEventAvailability({ ...departed, travel: { ...departed.travel, activeEvent: null } }, QUIZ, "walk").available).toBe(false);
+    const opened = restore(startTravelEventScene(departed, QUIZ, () => 0));
+    expect(opened.activeScene?.sceneId).toBe(QUIZ);
+    // While its scene reads on (its guide, its observation and the scenes met there, # at: observe), money spent does not refuse
+    // the rest of the visit either.
     normal.when = { money: { atLeast: 30 } };
-    const observing = restore(readGuide(opened));
-    expect(observing.activeTourism?.phase).toBe("exploring");
-    const spent = restore({ ...observing, revision: observing.revision + 1, travelBudget: 20 });
+    const reading = restore(readGuide(opened));
+    const spent = restore({ ...reading, revision: reading.revision + 1, travelBudget: 20 });
     expect(meets(spent, normal.when)).toBe(false);
-    const battle = restore(proceedFromTourism(spent, spent.revision, () => 0));
-    expect(battle.activeBattle?.battleId).toBe(normal.battleId);
+    expect(playVisit(spent).doneSceneIds).toContain(QUIZ);
   });
 });

@@ -1,0 +1,659 @@
+# 音：鼻歌・歌・口笛・あいづち（626語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 10語
+
+wet sucking and lip-smacking sounds with soft breathy hums	3
+wet sucking and slurping mouth sounds with soft nasal hums	3
+drawn-out closed-mouth hum trailing into a breathy exhale	3
+wet sucking and lip-smacking sounds with soft nasal hums	3
+
+## 9語
+
+wet sucking and slurping sounds with muffled nasal hums	3
+wet slurping and sucking sounds with soft nasal hums	3
+wet sucking and slurping sounds with soft nasal hums	3
+weary closed-mouth hum trailing into a breathy sigh	3
+wet kissing and sucking sounds with soft nasal hums	3
+wet sucking and lip-smacking sounds with nasal hums	3
+weary closed-mouth hum fading into a breathy sigh	3
+wet mouth and sucking sounds with soft nasal hums	3
+
+## 8語
+
+wet sucking and slurping sounds with muffled hums	3
+wet sucking and slurping sounds with nasal hums	3
+wet mouth sounds and soft closed-mouth hums	3
+soft closed-mouth hum and wet mouth sounds	3
+wet mouth sounds and soft closed-mouth hum	3
+soft closed-mouth hum and wet mouth sound	3
+wet slurping sound with a soft nasal hum	3
+wet mouth sounds and a soft nasal hum	3
+
+## 7語
+
+drawn-out questioning hum with rising pitch	3
+muffled nasal hums and wet sucking sounds	3
+soft closed-mouth hum and breathy exhale	3
+wet kissing sounds and soft breathy hums	3
+high-pitched nasal hum and breathy sigh	3
+muffled nasal hums and wet mouth sounds	3
+wet mouth sounds and breathy nasal hums	3
+wet mouth sounds and muffled nasal hums	3
+muffled nasal hum and wet mouth sounds	3
+soft closed-mouth hum and breathy sigh	3
+soft closed-mouth hum and quick inhale	3
+wet kissing sounds and soft nasal hums	3
+wet mouth sounds and soft breathy hums	3
+wet sucking sound and soft breathy hum	3
+wet sucking sounds and soft nasal hums	3
+muffled nasal hum and wet mouth sound	3
+soft breathy hum and wet mouth sounds	3
+soft nasal hum and wet kissing sounds	3
+soft nasal hum and wet sucking sounds	3
+wet kissing sounds and soft nasal hum	3
+wet mouth sound and muffled nasal hum	3
+wet mouth sounds and soft breathy hum	3
+wet sucking sounds and soft nasal hum	3
+drawn-out nasal hum and breathy sigh	3
+soft breathy hum and wet mouth sound	3
+soft nasal hum and wet kissing sound	3
+soft nasal hums and wet mouth sounds	3
+wet kissing sound and soft nasal hum	3
+wet mouth sound and soft breathy hum	3
+wet mouth sounds and brief nasal hum	3
+wet sucking sound and soft nasal hum	3
+wet mouth sounds and soft nasal hums	2
+soft hum and wet lip-smacking sound	3
+wet mouth sound and brief nasal hum	3
+soft nasal hum and wet mouth sounds	2
+wet mouth sounds and soft nasal hum	2
+soft nasal hum and wet mouth sound	2
+wet mouth sound and soft nasal hum	2
+soft nasal hum and wet lip smack	3
+soft nasal hum and wet lip sound	3
+wet lip smack and soft nasal hum	3
+wet mouth sounds and a soft hum	3
+
+## 6語
+
+soft questioning hum and breathy exhale	3
+soft questioning hum with rising pitch	3
+soft breathy closed-mouth sighing hum	3
+soft nasal hum and breathy inhalation	3
+breathy sigh and soft vocalized hum	3
+soft contented hum and breathy sigh	3
+soft vocalized hum and breathy sigh	3
+wet sucking sounds and breathy hums	3
+wet sucking sounds and muffled hums	3
+soft breathy sigh and hesitant hum	3
+soft hesitant hum and breathy sigh	3
+soft nasal hum and breathy chuckle	3
+wet sucking sounds and breathy hum	3
+muffled hums and wet mouth sounds	3
+soft breathy nasal hum and exhale	3
+soft nasal hum and breathy giggle	3
+soft nasal hum and breathy inhale	3
+wet mouth sounds and breathy hums	3
+wet sucking sound and breathy hum	3
+wet sucking sounds and nasal hums	3
+soft nasal hum and breathy exhale	2
+wet mouth sounds and muffled hums	2
+breathy hum trailing into a sigh	3
+soft breathy sigh and gentle hum	3
+soft closed-mouth hum and breath	3
+soft closed-mouth hum and inhale	3
+soft sleepy hum and breathy sigh	3
+wet kissing sounds and soft hums	3
+wet mouth sounds and breathy hum	3
+wet mouth sounds and muffled hum	3
+wet slurping sound and nasal hum	3
+wet sucking sounds and nasal hum	3
+breathy gasp and soft nasal hum	3
+breathy sigh and soft nasal hum	3
+nasal hums and wet mouth sounds	3
+soft breathy nasal hum and sigh	3
+soft breathy sigh and brief hum	3
+soft breathy sigh and faint hum	3
+soft breathy sigh and nasal hum	3
+soft breathy sigh and quiet hum	3
+soft drawn-out closed-mouth hum	3
+soft hum and wet kissing sounds	3
+soft nasal hum and breathy gasp	3
+soft nasal hum and quick breath	3
+soft nasal hum and quick inhale	3
+wet kissing sound and nasal hum	3
+wet kissing sounds and soft hum	3
+wet mouth sound and breathy hum	3
+wet mouth sound and muffled hum	3
+wet sucking sound and nasal hum	3
+wet sucking sounds and soft hum	3
+soft nasal hum and breathy sigh	2
+wet mouth sounds and nasal hums	2
+drawn-out breathy hum and sigh	3
+long breathy sigh and soft hum	3
+nasal hum and wet mouth sounds	3
+soft hum and wet kissing sound	3
+wet kissing sound and soft hum	3
+wet mouth sounds and nasal hum	3
+wet mouth sounds and soft hums	3
+wet sucking sound and soft hum	3
+nasal hum and wet mouth sound	3
+soft hum and wet mouth sounds	3
+soft nasal hum and quick gasp	3
+wet mouth sound and brief hum	3
+wet mouth sound and nasal hum	2
+wet mouth sounds and soft hum	2
+soft hum and wet mouth sound	3
+wet mouth sound and soft hum	2
+soft hum and wet lip smack	3
+soft hum and wet lip sound	3
+
+## 5語
+
+drawn-out breathy contemplative hum	3
+low contemplative closed-mouth hum	3
+questioning hum with rising pitch	3
+drawn-out rising questioning hum	3
+long drawn-out contemplative hum	3
+soft drawn-out contemplative hum	3
+sustained high-pitched nasal hum	3
+breathy exhalation and soft hum	3
+sing-song with elongated vowels	3
+soft hesitant closed-mouth hum	3
+weary closed-mouth sighing hum	3
+breathy sigh and hesitant hum	3
+drawn-out breathy hummed sigh	3
+drawn-out breathy sighing hum	3
+soft vocalized hum and inhale	3
+soft breathy closed-mouth hum	2
+short high-pitched nasal hum	3
+soft hesitant hum and breath	3
+soft hum and breathy chuckle	3
+breathy exhale and soft hum	3
+breathy giggle and soft hum	3
+drawn-out breathy nasal hum	3
+long drawn-out thinking hum	3
+sleepy hum and breathy sigh	3
+soft breathy exhale and hum	3
+soft breathy giggle and hum	3
+soft breathy hum and inhale	3
+soft closed-mouth nasal hum	3
+soft high-pitched nasal hum	3
+soft hum and breathy exhale	3
+soft hum and breathy giggle	3
+soft hum and breathy inhale	3
+soft breathy hum and exhale	2
+soft drawn-out thinking hum	2
+breathy gasp and nasal hum	3
+breathy moan and nasal hum	3
+breathy sigh and faint hum	3
+breathy sigh and nasal hum	3
+brief low closed-mouth hum	3
+low drawn-out thinking hum	3
+soft drawn-out breathy hum	3
+soft hum and gentle inhale	3
+drawn-out closed-mouth hum	2
+breathy gasp and soft hum	3
+soft breathy moan and hum	3
+soft hum and breathy gasp	3
+soft hum and quick inhale	3
+soft nasal hum and exhale	3
+soft nasal hum and giggle	3
+breathy sigh and soft hum	2
+soft breathy hum and sigh	2
+soft breathy sigh and hum	2
+soft hum and breathy sigh	2
+soft nasal hum and breath	2
+soft nasal hum and inhale	2
+soft sleepy hum and sigh	3
+soft drawn-out nasal hum	2
+drawn-out and sing-song	3
+soft nasal hum and gasp	3
+soft nasal hum and sigh	3
+
+## 4語
+
+prolonged breathy contemplative hum	3
+singing melodically and breathily	3
+closed-mouth affirmative grunt	3
+closed-mouth contemplative hum	3
+contemplative closed-mouth hum	3
+long breathy contemplative hum	3
+affirmative closed-mouth hum	3
+closed-mouth affirmative hum	3
+closed-mouth hummed delivery	3
+closed-mouth questioning hum	3
+high-pitched questioning hum	3
+short rising questioning hum	3
+singing gently and breathily	3
+singing softly and breathily	3
+sustained wavering nasal hum	3
+questioning closed-mouth hum	2
+soft breathy questioning hum	2
+brief exasperated nasal hum	3
+drawn-out hesitation filler	3
+short exasperated nasal hum	3
+thoughtful closed-mouth hum	3
+soft rising questioning hum	2
+drawn-out contemplative hum	1
+brief nasal hesitation hum	3
+drawn-out appreciative hum	3
+drawn-out vocalized filler	3
+lingering closed-mouth hum	3
+reluctant closed-mouth hum	3
+satisfied closed-mouth hum	3
+soft questioning nasal hum	3
+sustained closed-mouth hum	3
+brief flustered nasal hum	3
+brief reluctant nasal hum	3
+closed-mouth chewing hums	3
+drawn-out affirmative hum	3
+drawn-out thinking filler	3
+hesitant closed-mouth hum	3
+short flustered nasal hum	3
+sing-song character voice	3
+soft breathy filler sound	3
+strained closed-mouth hum	3
+wavering closed-mouth hum	3
+drawn-out questioning hum	2
+brief hesitant nasal hum	3
+brief nasal thinking hum	3
+drawn-out thoughtful hum	3
+long breathy hummed sigh	3
+long breathy sighing hum	3
+muffled closed-mouth hum	3
+pensive closed-mouth hum	3
+playful closed-mouth hum	3
+rhythmic sing-song chant	3
+soft lingering nasal hum	3
+soft reluctant nasal hum	3
+breathy closed-mouth hum	2
+soft breathy hummed sigh	2
+soft breathy sighing hum	2
+closed-mouth nasal hums	3
+drawn-out contented hum	3
+drawn-out pondering hum	3
+drawn-out satisfied hum	3
+gentle closed-mouth hum	3
+long wavering nasal hum	3
+rising closed-mouth hum	3
+sleepy closed-mouth hum	3
+soft sleepy hummed sigh	3
+soft strained nasal hum	3
+soft trailing nasal hum	3
+soft wavering nasal hum	3
+soft hesitant nasal hum	2
+breathy sing-song tone	3
+closed-mouth nasal hum	3
+drawn-out filler vowel	3
+drawn-out hesitant hum	3
+drawn-out vocal filler	3
+drawn-out vowel filler	3
+drawn-out wavering hum	3
+high-pitched nasal hum	3
+high-pitched sing-song	3
+playful sing-song tone	3
+short closed-mouth hum	3
+sing-song calling tone	3
+soft closed-mouth hums	3
+teasing sing-song tone	3
+tense closed-mouth hum	3
+weary closed-mouth hum	3
+brief closed-mouth hum	2
+drawn-out thinking hum	2
+faint closed-mouth hum	2
+quiet closed-mouth hum	2
+soft breathy nasal hum	2
+brief pouty nasal hum	3
+brief tense nasal hum	3
+cutesy sing-song tone	3
+drawn-out hummed sigh	3
+drawn-out playful hum	3
+drawn-out pouting hum	3
+drawn-out sighing hum	3
+drawn-out teasing hum	3
+short pouty nasal hum	3
+short tense nasal hum	3
+sing-song calling out	3
+soft high-pitched hum	3
+soft sleepy nasal hum	3
+tiny closed-mouth hum	3
+drawn-out breathy hum	2
+soft closed-mouth hum	1
+breathy gasp and hum	3
+breathy hum and sigh	3
+brief soft nasal hum	3
+drawn-out creaky hum	3
+drawn-out sleepy hum	3
+low closed-mouth hum	3
+short soft nasal hum	3
+soft pouty nasal hum	3
+soft weary nasal hum	3
+breathy sigh and hum	2
+drawn-out rising hum	2
+drawn-out sing-song	3
+soft hum and breath	3
+drawn-out nasal hum	2
+soft hum and inhale	2
+drawn-out soft hum	3
+soft drawn-out hum	2
+drawn-out low hum	3
+
+## 3語
+
+slightly breathy acknowledgment	3
+slightly breathy affirmation	3
+elongated hesitation filler	3
+playfully seeking agreement	3
+sustained contemplative hum	3
+prolonged contemplative hum	2
+elongated vocalized filler	3
+wavering contemplative hum	3
+agreeable character voice	3
+elongated thinking filler	3
+breathy contemplative hum	2
+drawn-out acknowledgment	3
+gently seeking agreement	3
+quiet affirmative murmur	3
+breathy affirmative hum	3
+breathy hummed delivery	3
+breathy melodic humming	3
+brief affirmative grunt	3
+brief contemplative hum	3
+brief hesitation filler	3
+brief hummed hesitation	3
+curious questioning hum	3
+quiet affirmative grunt	3
+quiet contemplative hum	3
+short affirmative grunt	3
+short contemplative hum	3
+soft affirmative murmur	3
+breathy questioning hum	2
+bouncy affirmative hum	3
+breathy hummed chuckle	3
+breathy thoughtful hum	3
+brief vocalized filler	3
+cheerful and agreeable	3
+deep contemplative hum	3
+elongated filler sound	3
+elongated filler vowel	3
+elongated thinking hum	3
+elongated vowel filler	3
+gentle affirmative hum	3
+gentle questioning hum	3
+long contemplative hum	3
+prolonged hesitant hum	3
+prolonged wavering hum	3
+questioning rising hum	3
+short vocalized filler	3
+soft affirmative grunt	3
+soft hesitation filler	3
+soft hummed hesitation	3
+sustained thinking hum	3
+sustained wavering hum	3
+prolonged thinking hum	2
+rising questioning hum	2
+soft contemplative hum	2
+breathy pondering hum	3
+brief affirmative hum	3
+chant-like recitation	3
+drawn-out affirmation	3
+exasperated nasal hum	3
+hesitant filler sound	3
+low affirmative grunt	3
+prolonged breathy hum	3
+questioning nasal hum	3
+quiet affirmative hum	3
+short affirmative hum	3
+short preparatory hum	3
+soft introductory hum	3
+wavering thinking hum	3
+low contemplative hum	2
+short questioning hum	2
+soft affectionate hum	2
+breathy thinking hum	3
+brief hesitation hum	3
+brief thoughtful hum	3
+closed-mouth humming	3
+quiet thoughtful hum	3
+soft preparatory hum	3
+sustained gentle hum	3
+soft affirmative hum	2
+soft questioning hum	1
+breathy hummed sigh	3
+breathy sighing hum	3
+brief nasalized hum	3
+creaky thinking hum	3
+drawn-out agreement	3
+elongated nasal hum	3
+faint contented hum	3
+flustered nasal hum	3
+lingering nasal hum	3
+low affirmative hum	3
+playfully sing-song	3
+prolonged nasal hum	3
+quiet contented hum	3
+quiet lingering hum	3
+reluctant nasal hum	3
+short nasalized hum	3
+soft hesitation hum	3
+soft hummed chuckle	3
+soft reassuring hum	3
+strained nasal hums	3
+sustained nasal hum	3
+soft thoughtful hum	2
+breathy rising hum	3
+brief strained hum	3
+brief vocal filler	3
+curious rising hum	3
+faint hesitant hum	3
+faint strained hum	3
+faint trailing hum	3
+low thoughtful hum	3
+muffled nasal hums	3
+playful rising hum	3
+quiet hesitant hum	3
+quiet thinking hum	3
+rhythmic sing-song	3
+short hesitant hum	3
+short thinking hum	3
+sing-song greeting	3
+sleepy hummed sigh	3
+soft nasalized hum	3
+soft reluctant hum	3
+soft satisfied hum	3
+soft sustained hum	3
+soft trembling hum	3
+sustained soft hum	3
+trailing nasal hum	3
+warm and agreeable	3
+wavering nasal hum	3
+brief hesitant hum	2
+brief thinking hum	2
+hesitant nasal hum	2
+soft contented hum	2
+soft lingering hum	2
+soft vocalized hum	2
+strained nasal hum	2
+breathy sing-song	3
+brief 'uh' filler	3
+brief playful hum	3
+drawn-out humming	3
+faint breathy hum	3
+long wavering hum	3
+low vocalized hum	3
+muffled nasal hum	3
+playful nasal hum	3
+playful sing-song	3
+quiet breathy hum	3
+sing-song cadence	3
+sing-song humming	3
+sing-song teasing	3
+soft breathy hums	3
+soft strained hum	3
+soft trailing hum	3
+soft wavering hum	3
+teasing sing-song	3
+tiny hesitant hum	3
+weary hummed sigh	3
+weary sighing hum	3
+breathy nasal hum	2
+soft hesitant hum	2
+soft thinking hum	1
+drawn-out filler	3
+faint sleepy hum	3
+long breathy hum	3
+low gravelly hum	3
+low thinking hum	3
+quiet sleepy hum	3
+rising nasal hum	3
+sing-song cooing	3
+sleepy nasal hum	3
+soft hummed moan	3
+soft playful hum	3
+soft pleased hum	3
+closed-mouth hum	2
+soft hummed sigh	2
+soft sighing hum	2
+soft breathy hum	1
+brief tense hum	3
+low breathy hum	3
+pouty nasal hum	3
+sing-song chant	3
+soft nasal hums	3
+soft rising hum	3
+tense nasal hum	3
+weary nasal hum	3
+brief nasal hum	2
+faint nasal hum	2
+quiet nasal hum	2
+short nasal hum	2
+soft sleepy hum	2
+brief soft hum	3
+faint soft hum	3
+low creaky hum	3
+short soft hum	3
+sing-song call	3
+smug nasal hum	3
+soft brief hum	3
+soft weary hum	3
+sing-song tone	2
+soft nasal hum	1
+brief low hum	3
+low nasal hum	3
+quiet low hum	3
+drawn-out hum	2
+soft low hum	3
+
+## 2語
+
+breathy acknowledgment	3
+clipped acknowledgment	3
+enthusiastic agreement	3
+casual acknowledgment	3
+quietly acknowledging	3
+brief acknowledgment	3
+thoughtful agreement	3
+breathy affirmative	3
+playfully agreeable	3
+quietly affirmative	3
+reluctant agreement	3
+sighing affirmation	3
+breathy affirmation	2
+calmly affirmative	3
+emphatic agreement	3
+hummed affirmation	3
+low acknowledgment	3
+warmly affirmative	3
+affirmative grunt	3
+breathy agreement	3
+hesitation filler	3
+quiet affirmation	3
+quietly affirming	3
+quietly agreeable	3
+rhythmic chanting	3
+sighing agreement	3
+contemplative hum	2
+seeking agreement	2
+affectionate hum	3
+affirmative tone	3
+calmly agreeable	3
+casual agreement	3
+gentle agreement	3
+gently agreeable	3
+melodic negation	3
+quietly agreeing	3
+vocalized filler	3
+warmly affirming	3
+elongated filler	2
+warmly agreeable	2
+affirmative hum	3
+breathy humming	3
+gently agreeing	3
+hesitant filler	3
+melodic humming	3
+warmly agreeing	3
+weary agreement	3
+wryly agreeable	3
+questioning hum	2
+agreeable tone	3
+rhythmic chant	3
+thoughtful hum	2
+contented hum	3
+delighted hum	3
+intrigued hum	3
+lingering hum	3
+pondering hum	3
+reluctant hum	3
+satisfied hum	3
+skeptical hum	3
+sustained hum	3
+nodding tone	3
+strained hum	3
+hesitant hum	2
+thinking hum	2
+wavering hum	2
+curious hum	3
+melodic hum	3
+muffled hum	3
+pensive hum	3
+playful hum	3
+pleased hum	3
+sighing hum	3
+teasing hum	3
+breathy hum	2
+amused hum	3
+chant-like	3
+creaky hum	3
+gentle hum	3
+nasal hums	3
+sleepy hum	3
+rising hum	2
+brief hum	3
+faint hum	3
+short hum	3
+tense hum	3
+weary hum	3
+nasal hum	2
+quiet hum	2
+sing-song	1
+soft hum	1
+low hum	2
+
+## 1語
+
+acknowledging	3
+melodramatic	2
+affirmative	2
+humiliated	3
+affirming	2
+agreeable	1
+agreeing	2
+humming	3
+nodding	3
+melodic	2
+hummed	3
+humble	2
+hum	3

@@ -1,12 +1,11 @@
-import { battles, cityContents, scenes, storyState } from "../../content";
-import { battleCityId } from "../../domain/chapter";
+import { cityContents, scenes, storyState } from "../../content";
 import type { GameState } from "../../domain/game";
 import { journeyCityIds, metPeople } from "../../domain/met-people";
 import { withNames } from "../romance/names";
 
 /**
  * One person met, as 旅の記録 lists them: the name and the writer's few words (optional). `characterId`: the person's
- * portrait (story.json `characterId`, or the quiz's partner in characters.json), when there is one.
+ * portrait (story.json `characterId`), when there is one.
  */
 export type MetPerson = { id: string; nameJa: string; descriptionJa?: string; characterId?: string };
 /** The people met in one city. */
@@ -14,12 +13,11 @@ export type MetPeopleGroup = { cityId: string; cityNameJa: string; people: MetPe
 
 /**
  * Whether the current journey has anyone to meet: a person of its cities (progression/story.json `people`) named in a
- * scene's `# person:`, or a quiz of its cities (each has its partner).
+ * scene's `# person:`.
  */
 export function declaresPeople(game: Readonly<GameState>): boolean {
   const cityIds = journeyCityIds(game);
-  return storyState.people.some((person) => cityIds.includes(person.cityId) && scenes.some((scene) => scene.people.includes(person.id))) ||
-    battles.some((battle) => cityIds.includes(battleCityId(battle.id) ?? ""));
+  return storyState.people.some((person) => cityIds.includes(person.cityId) && scenes.some((scene) => scene.people.includes(person.id)));
 }
 
 /**

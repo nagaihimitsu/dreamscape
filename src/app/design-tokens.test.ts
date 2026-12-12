@@ -333,7 +333,7 @@ describe("the design's rules", () => {
   });
 
   it("changes a layout in the code at the stylesheets' screen sizes", () => {
-    const queries = ["src/features/tourism/TourismScreen.tsx", "src/features/journey/free-time-layout.ts"]
+    const queries = ["src/features/tourism/LandmarkObservation.tsx", "src/features/journey/free-time-layout.ts"]
       .flatMap((path) => [...readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").matchAll(/"(\([^"]*(?:max|min)-(?:width|height)[^"]*)"/g)].map(([, query]) => query));
     expect(queries.length).toBeGreaterThan(0);
     expect(queries.flatMap(breakpointErrors)).toEqual([]);
@@ -396,7 +396,7 @@ describe("the design's rules", () => {
   });
 
   // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, a right
-  // answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
+  // answer's ○ (✓ is done, found or chosen), a place's one mark in PLACE_MARK (●; docs/17 stage 5: no ◆ ♥ ◇ ♡ for its kinds).
   it("names each thing on the screen one way", () => {
     const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");

@@ -14,7 +14,7 @@ import { t } from "../../i18n";
 export type AlbumCity = { id: string; nameJa: string; hotelPlaceId: string; places: readonly { id: string; nameJa: string }[] };
 /**
  * What the pages are made from: the journey's cities in order, and the served path of the album image an ID names
- * (the author's illustration at public/assets/album/; src/content/album-images.ts), or null when the build has none.
+ * (the author's illustration at photos/album/; src/content/album-images.ts), or null when the build has none.
  */
 export type AlbumContent = { cities: readonly AlbumCity[]; imagePathOf: (imageId: string) => string | null };
 /**

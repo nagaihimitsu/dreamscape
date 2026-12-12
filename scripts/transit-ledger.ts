@@ -10,14 +10,14 @@ import { schemaIssueLines } from "./content-validation-utils";
 
 type TourismSource = z.infer<typeof tourismSourceSchema>;
 
-// The per-city transit ledger `travel/<cityId>-transit.json`, next to the
+// The per-city transit ledger (the `transit` section of the city's data file `cities/<cityId>/<cityId>.data.json`), next to the
 // city's routes in its journey folder: for every ordered pair of places and
 // every transport mode the journey declares (walking is the routes' own game
 // model and is not a ledger subject), one decision with its status, the date
 // it was checked, a Japanese reason and its sources. A route of a declared
 // mode exists exactly when its decision is `available`. content:build checks
 // the ledger against the routes (transport-validation.ts); `inconclusive`
-// builds but is not ready for release (journey:transit, city:bundle apply).
+// builds but is not ready for release (journey:transit).
 
 /**
  * available: a route of this mode exists. not_suitable: the service exists

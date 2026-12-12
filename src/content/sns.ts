@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { conditionSchema } from "./condition-schemas";
 import { contentId as id } from "./content-id";
+import { servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
 // SNS (旅の記録's 「SNS」, 2026-11-26 user decisions; authoring/SNS_PLAN.md): the posts content:build reads from each journey's
-// `stories/posts/<city>.ink` (scripts/sns-posts.ts) into src/content/generated/sns.json and each journey's part. A knot is one post, a stitch one
+// `cities/<city>/posts.ink` (scripts/sns-posts.ts) into src/content/generated/sns.json and each journey's part. A knot is one post, a stitch one
 // comment; they are never played as scenes. What has arrived, and the player's likes, are the save's (src/domain/sns.ts).
 // Light module (zod only): the runtime parses each journey part's SNS with it.
 
@@ -16,16 +17,13 @@ export const SNS_IMAGE_ID = /^[a-z0-9_]+$/u;
 
 /** The ID of a served path that names an SNS picture (`assets/sns/<ID>.<webp|png|jpg|jpeg>`, directly in the folder). */
 export function snsImageIdOf(assetPath: string): string | undefined {
-  const prefix = `${SNS_IMAGE_FOLDER}/`;
-  if (!assetPath.startsWith(prefix)) return undefined;
-  const name = assetPath.slice(prefix.length);
-  const dot = name.lastIndexOf(".");
-  const imageId = name.slice(0, dot);
-  return dot > 0 && SNS_IMAGE_ID.test(imageId) && (SNS_IMAGE_EXTENSIONS as readonly string[]).includes(name.slice(dot + 1)) ? imageId : undefined;
+  return servedFileId(assetPath, SNS_IMAGE_FOLDER, SNS_IMAGE_EXTENSIONS, SNS_IMAGE_ID);
 }
 
 /** Who writes on the SNS: the heroine, or a person of progression/story.json people (with a portrait, not hidden). */
 export const SNS_HEROINE = "heroine";
+/** The protagonist on the SNS: never a writer, only a face among those who like a post (their like). */
+export const SNS_PLAYER = "player";
 
 /**
  * One line: who says it (`heroine` or a person's ID) and the text, the names set still as `{heroine_name}`・`{player_name}`;

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "presentation/characters.json": {
+      "schemaVersion": 1,
+      "characters": [
+        {
+          "id": "smp_mihon_lili",
+          "imagePath": "assets/characters/smp_mihon_lili/neutral.webp",
+          "placement": {
+            "x": 50,
+            "bottom": 0,
+            "width": 80,
+            "height": 62,
+            "scale": 1.4,
+            "originX": 50,
+            "originY": 0
+          },
+          "variants": []
+        }
+      ]
+    },
+    "presentation/own-artwork.json": {
+      "schemaVersion": 1,
+      "artworks": [
+        {
+          "noteJa": "見本の旅（架空）のために、図形と「見本」の字だけで描いた、リリの仮の立ち絵（自作の絵）",
+          "paths": [
+            "assets/characters/smp_mihon_lili/neutral.webp"
+          ]
+        }
+      ]
+    },
+    "progression/story.json": {
+      "schemaVersion": 1,
+      "conditions": {
+        "smp_mihon_lili_heard": {
+          "all": [
+            {
+              "met": "smp_mihon_lili"
+            },
+            {
+              "flag": "smp_mihon_lili_told_why"
+            }
+          ]
+        }
+      }
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "smp_bg_mihon_hotel": {
+          "nameJa": "見本の宿",
+          "captionJa": "見本の街 ／ 宿",
+          "fallback": "neutral"
+        },
+        "smp_bg_mihon_clock_tower": {
+          "nameJa": "見本の時計塔",
+          "captionJa": "見本の街 ／ 時計塔の広場",
+          "fallback": "neutral",
+          "imageAssetId": "smp_img_mihon_clock_tower"
+        },
+        "smp_bg_mihon_market": {
+          "nameJa": "見本の朝市",
+          "captionJa": "見本の街 ／ 朝市",
+          "fallback": "neutral",
+          "imageAssetId": "smp_img_mihon_market"
+        },
+        "smp_bg_mihon_library": {
+          "nameJa": "見本の図書室",
+          "captionJa": "見本の街 ／ 図書室",
+          "fallback": "neutral",
+          "imageAssetId": "smp_img_mihon_library"
+        }
+      }
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "smp_img_mihon_clock_tower",
+          "path": "assets/tourism/sample_trip/mihon_clock_tower.png",
+          "width": 240,
+          "height": 160,
+          "altJa": "見本の時計塔を描いた簡単な絵。文字盤の針は三時を指している。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://example.com/dreamscape-sample",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+          "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+          "checkedAt": "2026-11-06"
+        },
+        {
+          "id": "smp_img_mihon_clock_tower_face",
+          "path": "assets/tourism/sample_trip/mihon_clock_tower_face.png",
+          "width": 240,
+          "height": 160,
+          "altJa": "見本の時計塔の文字盤と、その横の小窓から見える歯車を近くで描いた簡単な絵。歯車の歯が一つ欠けている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://example.com/dreamscape-sample",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+          "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+          "checkedAt": "2026-11-06"
+        },
+        {
+          "id": "smp_img_mihon_market",
+          "path": "assets/tourism/sample_trip/mihon_market.png",
+          "width": 240,
+          "height": 160,
+          "altJa": "見本の朝市を描いた簡単な絵。色違いの屋根の店が三軒並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://example.com/dreamscape-sample",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+          "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+          "checkedAt": "2026-11-06"
+        },
+        {
+          "id": "smp_img_mihon_library",
+          "path": "assets/tourism/sample_trip/mihon_library.png",
+          "width": 240,
+          "height": 160,
+          "altJa": "見本の図書室を描いた簡単な絵。色とりどりの本が棚に並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://example.com/dreamscape-sample",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+          "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+          "checkedAt": "2026-11-06"
+        },
+        {
+          "id": "smp_img_mihon_sanji_pan",
+          "path": "assets/tourism/sample_trip/mihon_sanji_pan.png",
+          "width": 240,
+          "height": 160,
+          "altJa": "見本の街の架空のパン「三時パン」を描いた簡単な絵。丸いパンの表に、三時を指す時計の針が焼きつけてある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://example.com/dreamscape-sample",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+          "modificationJa": "旅の図鑑の見本用に図形だけで描いたPNG。写真や実在の食べ物はもとにしていない。",
+          "checkedAt": "2026-11-13"
+        }
+      ]
+    }
+  }
+}

@@ -69,7 +69,7 @@ const isLeg = (step: TourStep): step is TourLeg => step.kind === "leg";
 /** What the tour's event steps from `from` on pay when their main parts are first finished (their `# on_done:`; kept back while booked). */
 export function tourPayments(state: Readonly<GameState>, tour: Tour, from = 0): Payment {
   return { money: eventSteps({ ...tour, steps: tour.steps.slice(from) })
-    .reduce((sum, step) => sum + mainPartPayments(state, step.eventId).money, 0) };
+    .reduce((sum, step) => sum + mainPartPayments(step.eventId).money, 0) };
 }
 
 /**
@@ -129,17 +129,18 @@ export function cancelTourBooking(state: GameState, expectedRevision: number): G
   return { ...state, revision: state.revision + 1, travelBudget: state.travelBudget + record.pricePaid, tour: null };
 }
 
-/** The scene label's tag while a tour runs: 「ツアー・見学」 at its visit (guide, battle, scenes), 「ツアー」 at a leg's scenes (tour stage 3). */
+/** The scene label's tag while a tour runs: 「ツアー・見学」 at its visit (its landmark's scene and the scenes around it), 「ツアー」 at a leg's scenes (tour stage 3). */
 export const tourSceneBadge = (state: Pick<GameState, "tour" | "occasion">): string | undefined =>
   (state.tour?.status !== "running" ? undefined : state.occasion?.kind === "tour" ? t("ツアー") : t("ツアー・見学"));
 
 /**
- * The leg the party is riding (tour stages 2b, 3): its narration has begun and its move has not happened yet (the narration and the
- * in-car encounter); its label names the screen there.
+ * The leg whose moment runs (tour stages 2b, 3; docs/17 stage 1-3): its move has not happened yet. Its scenes before the move (the
+ * narration and the in-car talk) are read in the car: its label names the screen there, unless a scene's background says where it
+ * is (travel-labels.ts hudPlaceName; a morning at the hotel).
  */
 export function tourLegUnderway(state: Pick<GameState, "occasion">): TourLeg | undefined {
   const occasion = state.occasion;
-  if (occasion?.kind !== "tour" || !occasion.tour || !occasion.ran.includes("leg") || occasion.ran.includes("leg_move")) return undefined;
+  if (occasion?.kind !== "tour" || !occasion.tour || occasion.ran.includes("leg_move")) return undefined;
   const tour = occasion.tour;
   const step = getTour(tour.id)?.steps.find((item) => item.id === tour.step);
   return step?.kind === "leg" ? step : undefined;
@@ -264,11 +265,11 @@ export function validateTourState(state: GameState): void {
     const from = record.step > 0 ? schedule[record.step - 1].placeId : travel.hotelPlaceId;
     if (travel.day !== record.bookedDay + 1 || occasion?.kind !== "tour" || occasion.tour?.step !== item.step.id ||
         travel.currentPlaceId !== (moved ? item.placeId : from) || travel.minute !== (moved ? item.end : item.start) ||
-        travel.activeEvent || travel.returnReserve !== 0 || (state.activeEpilogue && state.activeEpilogue.kind !== "tour_leg")) fail();
+        travel.activeEvent || travel.returnReserve !== 0) fail();
     return;
   }
   if (travel.day !== record.bookedDay + 1 || !item || item.step.kind !== "event" || travel.currentPlaceId !== item.placeId ||
       state.occasion?.eventId !== item.step.eventId || state.occasion.trip || state.occasion.ticket ||
       travel.activeEvent?.eventId !== item.step.eventId || travel.activeEvent.placeId !== item.placeId || travel.activeEvent.endMinute !== item.end ||
-      travel.minute < item.start || travel.minute > item.end || travel.returnReserve !== 0 || state.activeEpilogue) fail();
+      travel.minute < item.start || travel.minute > item.end || travel.returnReserve !== 0) fail();
 }

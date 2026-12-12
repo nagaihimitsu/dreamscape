@@ -1,0 +1,1245 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "lk_bg_anuradhapura_sri_maha_bodhi": {
+          "nameJa": "スリー・マハー菩提樹",
+          "captionJa": "アヌラーダプラ ／ スリー・マハー菩提樹",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_sri_maha_bodhi"
+        },
+        "lk_bg_anuradhapura_ruwanwelisaya": {
+          "nameJa": "ルワンウェリ・サーヤ",
+          "captionJa": "アヌラーダプラ ／ ルワンウェリ・サーヤ（2009年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_ruwanwelisaya"
+        },
+        "lk_bg_anuradhapura_abhayagiri": {
+          "nameJa": "アバヤギリ大塔",
+          "captionJa": "アヌラーダプラ ／ アバヤギリ大塔",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_abhayagiri"
+        },
+        "lk_bg_anuradhapura_mihintale": {
+          "nameJa": "ミヒンタレー",
+          "captionJa": "アヌラーダプラ ／ ミヒンタレー",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_mihintale"
+        },
+        "lk_bg_anuradhapura_isurumuniya": {
+          "nameJa": "イスルムニヤ精舎",
+          "captionJa": "アヌラーダプラ ／ イスルムニヤ精舎",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_isurumuniya"
+        },
+        "lk_bg_anuradhapura_ranmasu_uyana": {
+          "nameJa": "ランマス・ウヤナ",
+          "captionJa": "アヌラーダプラ ／ ランマス・ウヤナ（岩のゾウの彫刻）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_ranmasu_uyana"
+        },
+        "lk_bg_anuradhapura_tissa_wewa": {
+          "nameJa": "ティッサ・ウェワ",
+          "captionJa": "アヌラーダプラ ／ ティッサ・ウェワ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_tissa_wewa"
+        },
+        "lk_bg_anuradhapura_kuttam_pokuna": {
+          "nameJa": "クッタム・ポクナ（双子の池）",
+          "captionJa": "アヌラーダプラ ／ クッタム・ポクナ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_kuttam_pokuna"
+        },
+        "lk_bg_anuradhapura_jetavanaramaya": {
+          "nameJa": "ジェータワナ・ラーマヤ",
+          "captionJa": "アヌラーダプラ ／ ジェータワナ・ラーマヤ（2009年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_jetavanaramaya"
+        },
+        "lk_bg_anuradhapura_thuparamaya": {
+          "nameJa": "トゥーパーラーマ",
+          "captionJa": "アヌラーダプラ ／ トゥーパーラーマ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_anuradhapura_thuparamaya"
+        },
+        "lk_bg_anuradhapura_hotel": {
+          "nameJa": "アヌラーダプラの宿",
+          "captionJa": "アヌラーダプラ ／ 架空の宿",
+          "fallback": "neutral"
+        },
+        "lk_bg_sigiriya_rock": {
+          "nameJa": "シーギリヤ・ロック",
+          "captionJa": "シーギリヤ ／ シーギリヤ・ロック（2006年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_rock"
+        },
+        "lk_bg_sigiriya_pidurangala": {
+          "nameJa": "ピドゥランガラ",
+          "captionJa": "シーギリヤ ／ ピドゥランガラから見たシーギリヤ・ロック",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_pidurangala"
+        },
+        "lk_bg_sigiriya_dambulla": {
+          "nameJa": "ダンブッラ石窟寺院",
+          "captionJa": "シーギリヤ ／ ダンブッラ石窟寺院",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_dambulla"
+        },
+        "lk_bg_sigiriya_polonnaruwa": {
+          "nameJa": "ポロンナルワ",
+          "captionJa": "シーギリヤ ／ ポロンナルワ（ワタダーゲ）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_polonnaruwa"
+        },
+        "lk_bg_sigiriya_kandalama": {
+          "nameJa": "カンダラマ・ウェワ",
+          "captionJa": "シーギリヤ ／ カンダラマ・ウェワ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_kandalama"
+        },
+        "lk_bg_sigiriya_popham": {
+          "nameJa": "ポファム植物園",
+          "captionJa": "シーギリヤ ／ ポファム植物園の木",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_popham"
+        },
+        "lk_bg_sigiriya_ibbankatuwa": {
+          "nameJa": "イッバンカトゥワの巨石の墓",
+          "captionJa": "シーギリヤ ／ イッバンカトゥワの巨石の墓",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_ibbankatuwa"
+        },
+        "lk_bg_sigiriya_kaludiya_pokuna": {
+          "nameJa": "カルディヤ・ポクナ",
+          "captionJa": "シーギリヤ ／ カルディヤ・ポクナ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_kaludiya_pokuna"
+        },
+        "lk_bg_sigiriya_water_garden": {
+          "nameJa": "シーギリヤの水の庭園",
+          "captionJa": "シーギリヤ ／ 水の庭園",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_water_garden"
+        },
+        "lk_bg_sigiriya_golden_temple": {
+          "nameJa": "ダンブッラの黄金寺院",
+          "captionJa": "シーギリヤ ／ ダンブッラの黄金寺院",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_sigiriya_golden_temple"
+        },
+        "lk_bg_sigiriya_hotel": {
+          "nameJa": "シーギリヤの宿",
+          "captionJa": "シーギリヤ ／ 架空の宿",
+          "fallback": "neutral"
+        },
+        "lk_bg_kandy_temple_of_tooth": {
+          "nameJa": "仏歯寺",
+          "captionJa": "キャンディ ／ 仏歯寺（2013年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_temple_of_tooth"
+        },
+        "lk_bg_kandy_peradeniya": {
+          "nameJa": "ペラデニヤ植物園",
+          "captionJa": "キャンディ ／ ペラデニヤ植物園の大きなベンジャミンの木（2006年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_peradeniya"
+        },
+        "lk_bg_kandy_tea_museum": {
+          "nameJa": "セイロン紅茶博物館",
+          "captionJa": "キャンディ ／ セイロン紅茶博物館（2013年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_tea_museum"
+        },
+        "lk_bg_kandy_lake": {
+          "nameJa": "キャンディ湖",
+          "captionJa": "キャンディ ／ キャンディ湖（2016年。湖の建物は工事中）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_lake"
+        },
+        "lk_bg_kandy_udawattakele": {
+          "nameJa": "ウダワッタケレの森",
+          "captionJa": "キャンディ ／ ウダワッタケレの森の入口（2017年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_udawattakele"
+        },
+        "lk_bg_kandy_arthurs_seat": {
+          "nameJa": "アーサーズ・シート",
+          "captionJa": "キャンディ ／ アーサーズ・シート（2015年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_arthurs_seat"
+        },
+        "lk_bg_kandy_dance": {
+          "nameJa": "キャンディアン・ダンスの会場（キャンディ芸術協会）",
+          "captionJa": "キャンディ ／ キャンディ芸術協会の会館（舞台の前の客席。2022年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_dance"
+        },
+        "lk_bg_kandy_market": {
+          "nameJa": "キャンディ中央市場",
+          "captionJa": "キャンディ ／ 中央市場（2013年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_market"
+        },
+        "lk_bg_kandy_garrison_cemetery": {
+          "nameJa": "英国駐屯地墓地",
+          "captionJa": "キャンディ ／ 英国駐屯地墓地（2016年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_garrison_cemetery"
+        },
+        "lk_bg_kandy_queens_hotel": {
+          "nameJa": "クイーンズ・ホテル",
+          "captionJa": "キャンディ ／ クイーンズ・ホテル（2013年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_kandy_queens_hotel"
+        },
+        "lk_bg_kandy_hotel": {
+          "nameJa": "キャンディの宿",
+          "captionJa": "キャンディ ／ 架空の宿",
+          "fallback": "neutral"
+        },
+        "lk_bg_ella_nine_arch_bridge": {
+          "nameJa": "ナイン・アーチ・ブリッジ",
+          "captionJa": "エラ ／ ナイン・アーチ・ブリッジ（2016年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_nine_arch_bridge"
+        },
+        "lk_bg_ella_little_adams_peak": {
+          "nameJa": "リトル・アダムズ・ピーク",
+          "captionJa": "エラ ／ リトル・アダムズ・ピーク（2018年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_little_adams_peak"
+        },
+        "lk_bg_ella_halpewatte": {
+          "nameJa": "ウバ・ハルペワッテ紅茶工場",
+          "captionJa": "エラ ／ ハルペワッテ紅茶工場（参考写真：エラの近くの茶畑、2016年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_halpewatte"
+        },
+        "lk_bg_ella_horton_plains": {
+          "nameJa": "ホートン・プレインズ国立公園",
+          "captionJa": "エラ ／ ホートン・プレインズのワールズ・エンドからの眺め（2014年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_horton_plains"
+        },
+        "lk_bg_ella_station": {
+          "nameJa": "エラ駅",
+          "captionJa": "エラ ／ エラ駅（2014年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_station"
+        },
+        "lk_bg_ella_ravana_falls": {
+          "nameJa": "ラーワナの滝",
+          "captionJa": "エラ ／ ラーワナの滝（2015年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_ravana_falls"
+        },
+        "lk_bg_ella_rock": {
+          "nameJa": "エラ・ロック",
+          "captionJa": "エラ ／ エラ・ロック（2017年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_rock"
+        },
+        "lk_bg_ella_demodara": {
+          "nameJa": "デモダラ駅のループ",
+          "captionJa": "エラ ／ デモダラ駅の近くの鉄の橋（2015年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_demodara"
+        },
+        "lk_bg_ella_dowa": {
+          "nameJa": "ドーワ寺院",
+          "captionJa": "エラ ／ ドーワ寺院の岩の仏像（2017年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_dowa"
+        },
+        "lk_bg_ella_ravana_cave": {
+          "nameJa": "ラーワナの洞窟",
+          "captionJa": "エラ ／ ラーワナの洞窟（2023年）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_ella_ravana_cave"
+        },
+        "lk_bg_ella_hotel": {
+          "nameJa": "エラの宿",
+          "captionJa": "エラ ／ 架空の宿",
+          "fallback": "neutral"
+        },
+        "lk_bg_tissamaharama_yala": {
+          "nameJa": "ヤーラ国立公園",
+          "captionJa": "ヤーラ国立公園 ／ サファリのジープ",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_yala"
+        },
+        "lk_bg_tissamaharama_dagoba": {
+          "nameJa": "ティッサマハーラーマ大塔",
+          "captionJa": "ティッサマハーラーマ ／ ティッサマハーラーマ大塔",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_dagoba"
+        },
+        "lk_bg_tissamaharama_kataragama": {
+          "nameJa": "カタラガマ神殿",
+          "captionJa": "カタラガマ ／ カタラガマ神殿",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_kataragama"
+        },
+        "lk_bg_tissamaharama_kirinda": {
+          "nameJa": "キリンダ寺院",
+          "captionJa": "キリンダ ／ キリンダ寺院",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_kirinda"
+        },
+        "lk_bg_tissamaharama_tissa_wewa": {
+          "nameJa": "ティッサ湖",
+          "captionJa": "ティッサマハーラーマ ／ ティッサ湖",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_tissa_wewa"
+        },
+        "lk_bg_tissamaharama_yatala": {
+          "nameJa": "ヤタラ仏塔",
+          "captionJa": "ティッサマハーラーマ ／ ヤタラ仏塔",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_yatala"
+        },
+        "lk_bg_tissamaharama_kiri_vehera": {
+          "nameJa": "キリ・ヴェヘラ",
+          "captionJa": "カタラガマ ／ キリ・ヴェヘラへの参道",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_kiri_vehera"
+        },
+        "lk_bg_tissamaharama_menik_ganga": {
+          "nameJa": "メニック川",
+          "captionJa": "カタラガマ ／ メニック川",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_menik_ganga"
+        },
+        "lk_bg_tissamaharama_weerawila_wewa": {
+          "nameJa": "ウィーラウィラ湖",
+          "captionJa": "ティッサマハーラーマ ／ ウィーラウィラ湖",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_weerawila_wewa"
+        },
+        "lk_bg_tissamaharama_kirinda_beach": {
+          "nameJa": "キリンダの浜",
+          "captionJa": "キリンダ ／ キリンダの浜",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_tissamaharama_kirinda_beach"
+        },
+        "lk_bg_tissamaharama_hotel": {
+          "nameJa": "ティッサマハーラーマの宿",
+          "captionJa": "ティッサマハーラーマ ／ 架空の宿",
+          "fallback": "neutral"
+        },
+        "lk_bg_galle_ramparts": {
+          "nameJa": "ゴール砦の城壁",
+          "captionJa": "ゴール ／ 月の稜堡と時計塔",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_ramparts"
+        },
+        "lk_bg_galle_dutch_church": {
+          "nameJa": "オランダ改革派教会",
+          "captionJa": "ゴール ／ オランダ改革派教会",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_dutch_church"
+        },
+        "lk_bg_galle_maritime_museum": {
+          "nameJa": "国立海洋考古学博物館",
+          "captionJa": "ゴール ／ 国立海洋考古学博物館",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_maritime_museum"
+        },
+        "lk_bg_galle_sinharaja": {
+          "nameJa": "シンハラージャ森林保護区",
+          "captionJa": "シンハラージャ森林保護区 ／ 森の小道",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_sinharaja"
+        },
+        "lk_bg_galle_lighthouse": {
+          "nameJa": "ゴール灯台",
+          "captionJa": "ゴール ／ ゴール灯台",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_lighthouse"
+        },
+        "lk_bg_galle_flag_rock": {
+          "nameJa": "フラッグ・ロック",
+          "captionJa": "ゴール ／ フラッグ・ロック",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_flag_rock"
+        },
+        "lk_bg_galle_pedlar_street": {
+          "nameJa": "ペドラー通り",
+          "captionJa": "ゴール ／ ペドラー通り",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_pedlar_street"
+        },
+        "lk_bg_galle_old_dutch_hospital": {
+          "nameJa": "旧オランダ病院",
+          "captionJa": "ゴール ／ 旧オランダ病院（2013年、店になる前）",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_old_dutch_hospital"
+        },
+        "lk_bg_galle_peace_pagoda": {
+          "nameJa": "ルマッサラの平和塔",
+          "captionJa": "ウナワトゥナ ／ ルマッサラの平和塔",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_peace_pagoda"
+        },
+        "lk_bg_galle_unawatuna": {
+          "nameJa": "ウナワトゥナの浜",
+          "captionJa": "ウナワトゥナ ／ ウナワトゥナの浜",
+          "fallback": "neutral",
+          "imageAssetId": "lk_img_galle_unawatuna"
+        },
+        "lk_bg_galle_hotel": {
+          "nameJa": "ゴールの宿",
+          "captionJa": "ゴール ／ 架空の宿",
+          "fallback": "neutral"
+        }
+      }
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "lk_img_anuradhapura_sri_maha_bodhi",
+          "path": "assets/tourism/sri_lanka/anuradhapura_sri_maha_bodhi.webp",
+          "width": 1600,
+          "height": 1141,
+          "altJa": "大きな菩提樹の枝が空いっぱいに広がる。右に石を積んだ壁、壁の奥に金色の柵と仏教の旗が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Maha_Bodhi,_Anuradhapura.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Hirushini Dematagoda／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4847×3456px）の幅1920pxの縮小版を保存し、1600×1141px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_ruwanwelisaya",
+          "path": "assets/tourism/sri_lanka/anuradhapura_ruwanwelisaya.webp",
+          "width": 1600,
+          "height": 960,
+          "altJa": "雲の多い空の下の、白くて大きな丸い仏塔。土台のまわりの壁に象の像が並び、前に小さな白い塔がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Saya_1.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：KennyOMG／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（5000×3000px）の幅1920pxの縮小版を保存し、1600×960px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_abhayagiri",
+          "path": "assets/tourism/sri_lanka/anuradhapura_abhayagiri.webp",
+          "width": 1600,
+          "height": 883,
+          "altJa": "れんが色の大きな丸い仏塔。手前に古い石の柱が何本も立ち、左に小さな白いほこらがある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abhayagiri_Dagoba_in_Anuradhapura,_Sri_Lanka.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "creditJa": "写真：Nicolas Chadeville／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（5254×2898px）の幅1920pxの縮小版を保存し、1600×883px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC BY 4.0。変換した画像も同じ条件で使う。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_mihintale",
+          "path": "assets/tourism/sri_lanka/anuradhapura_mihintale.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "高い所から見下ろした景色。左下に柱に囲まれた白い小さな仏塔、右の岩の上に白い大きな座った仏像、遠くに平らな森が広がる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock_view.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Rambukwelladk／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（2048×1536px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_isurumuniya",
+          "path": "assets/tourism/sri_lanka/anuradhapura_isurumuniya.webp",
+          "width": 1600,
+          "height": 1063,
+          "altJa": "大きな黒っぽい岩に寄りそって建つ赤い屋根のお堂と石の階段。左に白い仏塔と赤い屋根の建物、右のすそに水面が少し見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isurumuniya_Rock_Temple_(1).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：PIERRE ANDRE LECLERCQ／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4912×3264px）の幅1920pxの縮小版を保存し、1600×1063px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_ranmasu_uyana",
+          "path": "assets/tourism/sri_lanka/anuradhapura_ranmasu_uyana.webp",
+          "width": 1600,
+          "height": 950,
+          "altJa": "岩の面に彫られた2頭のゾウ。左のゾウは鼻を丸め、右のゾウは鼻を高く上げている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_carving_at_Ranmasu_Uyana.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Udeshika Jayapali／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（5000×2968px）の幅1920pxの縮小版を保存し、1600×950px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_tissa_wewa",
+          "path": "assets/tourism/sri_lanka/anuradhapura_tissa_wewa.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "青い湖の向こうに石を積んだ岸と木々があり、木の上に白い仏塔の尖塔がのぞいている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thisa_lake_and_Ruwanwelisaya.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Udeshika Jayapali／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（5000×3333px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_kuttam_pokuna",
+          "path": "assets/tourism/sri_lanka/anuradhapura_kuttam_pokuna.webp",
+          "width": 1600,
+          "height": 1065,
+          "altJa": "石で四角く造られた深い池。段が水面まで下り、手前の縁に壺の形の飾りがある。奥に大きな木々。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Twin_ponds_(Kuttam_Pokuna).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Kondephy／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4400×2928px）の幅1920pxの縮小版を保存し、1600×1065px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_jetavanaramaya",
+          "path": "assets/tourism/sri_lanka/anuradhapura_jetavanaramaya.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "曇り空の下の、黒ずんだれんがの大きな丸い仏塔。上に四角い台と尖塔の根元があり、下の石の広場に人が小さく見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anuradhapura,_Jetavanaramaya_Dagoba_(6501713131).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "写真：Arian Zwegers／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4272×2848px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC BY 2.0。変換した画像も同じ条件で使う。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_anuradhapura_thuparamaya",
+          "path": "assets/tourism/sri_lanka/anuradhapura_thuparamaya.webp",
+          "width": 1600,
+          "height": 1139,
+          "altJa": "夕方の空の下の、つり鐘の形の白い仏塔。まわりに細い石の柱が立ち、手前に石の段と広場がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thuparamaya_Stupa.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Nipuna Gamage／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4357×3102px）の幅1920pxの縮小版を保存し、1600×1139px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_rock",
+          "path": "assets/tourism/sri_lanka/sigiriya_rock.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "緑の庭園の中をまっすぐ延びる道の先に、上が平らな大きな赤茶色の岩がそびえる。岩のすその近くに、横に長いだいだい色の帯がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Bernard Gagnon／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_pidurangala",
+          "path": "assets/tourism/sri_lanka/sigiriya_pidurangala.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "ピドゥランガラの上から見たシーギリヤ・ロック。深い森の上に、上が平らな赤茶色の岩がそびえ、遠くに青い山並みが見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Gayomiw／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（6000×4000px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_dambulla",
+          "path": "assets/tourism/sri_lanka/sigiriya_dambulla.webp",
+          "width": 1600,
+          "height": 1128,
+          "altJa": "大きな岩が屋根のように張り出した下に、白い建物と、上に飾りのある白い門が並ぶ。門の両側の柱にライオンの浮き彫りがある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_Dambulla_cave_temple_3.jpg",
+          "licenseName": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Dudva／Wikimedia Commons／CC0",
+          "modificationJa": "Wikimedia Commons の元の画像（4005×2823px）の幅1920pxの縮小版を保存し、1600×1128px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC0（著作権を放棄した画像）。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_polonnaruwa",
+          "path": "assets/tourism/sri_lanka/sigiriya_polonnaruwa.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "青空の下の、れんがの円い壁と石の柱の古い建物。下の段に彫刻の帯と石の柵があり、手前に低い石の基壇が続く。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vatadage_de_Polonnaruwa_-_Visi%C3%B3_general.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "creditJa": "写真：Josep Renalias／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4032×3024px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の画像は CC BY 4.0。変換した画像も同じ条件で使う。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_kandalama",
+          "path": "assets/tourism/sri_lanka/sigiriya_kandalama.webp",
+          "width": 1600,
+          "height": 900,
+          "altJa": "くもり空の下の広い湖。水の中から枯れた木の幹が何本も立ち、向こう岸の森の後ろに大きな山が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandalama_Lake.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Manoj Samarakoon／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（4608×2592px）の幅1920pxの縮小版を保存し、1600×900px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_popham",
+          "path": "assets/tourism/sri_lanka/sigiriya_popham.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ごつごつした灰色の木の幹が手前に大きく写り、その奥に赤土の小道と森の木々が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falconeria_insignis_at_Pophum's_Arboretum,_Dambulla.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Gihan Jayaweera／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の元の画像（3264×2448px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_ibbankatuwa",
+          "path": "assets/tourism/sri_lanka/sigiriya_ibbankatuwa.webp",
+          "width": 1360,
+          "height": 1000,
+          "altJa": "草地に、平らな石の板を箱の形に組んだ古い墓が並ぶ。ふたの石がのったままのものもある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibban_Katuwa,_Sri_Lanka_0021.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、手前に立つ人が写らないように、左の約3割と上下を切り抜いた（1920px版の左から560px・上から180pxの所から 1360×1000px）。WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_kaludiya_pokuna",
+          "path": "assets/tourism/sri_lanka/sigiriya_kaludiya_pokuna.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "森に囲まれた静かな池。水面に小さな水草が浮かび、手前にハート形の葉の枝が垂れている。奥の岸に赤茶色の岩がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_pond_as_it_is_called_gave_name_kaludiya_pokuna.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Gihan Jayaweera／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の元の画像（3522×2348px）の幅1920pxの縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_water_garden",
+          "path": "assets/tourism/sri_lanka/sigiriya_water_garden.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "まっすぐな土の道の両側に、れんがで囲んだ四角い池の跡と芝生が、左右そろった形で奥へ並ぶ。奥は森。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_0206.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_sigiriya_golden_temple",
+          "path": "assets/tourism/sri_lanka/sigiriya_golden_temple.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "青空の下、建物の上に座る大きな金色の仏像。建物の正面は、大きく口をあけた顔の形の入口で、赤い階段が上がっている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dambulla_01.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Bernard Gagnon／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の元の画像（2592×1944px）の幅1920pxの縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。切り抜きなし。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_temple_of_tooth",
+          "path": "assets/tourism/sri_lanka/kandy_temple_of_tooth.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "白い壁と白い土台の上に、赤い八角形の屋根の建物が立つ。後ろに灰色の屋根の寺の建物と小さな金色の屋根、奥に木の茂った丘。手前の道を人が歩いている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：මියුරු සංකල්ප（Msankalpa）／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_peradeniya",
+          "path": "assets/tourism/sri_lanka/kandy_peradeniya.webp",
+          "width": 1600,
+          "height": 1064,
+          "altJa": "広い芝生の真ん中に、傘を開いたような形の大きな木が一本広がる。枝の下に細い幹が何本も並び、右の奥には山が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_A.jpg",
+          "licenseName": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "creditJa": "写真：Wouter Hagens／Wikimedia Commons／パブリックドメイン",
+          "modificationJa": "Wikimedia Commons の 1920×1277px の縮小版を保存し、1600×1064px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。元の写真は作者がパブリックドメインにしている。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_tea_museum",
+          "path": "assets/tourism/sri_lanka/kandy_tea_museum.webp",
+          "width": 1600,
+          "height": 916,
+          "altJa": "波形の金属板でおおわれた、窓の多い高い建物。左に入口の低い建物があり、前に三輪タクシーが止まっている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:KANDY_TEA_MUSEUM_KANDY_TOWN_SRI_LANKA_JAN_2013_(8583226551).jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "creditJa": "写真：calflier001／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons の 1920×1099px の縮小版を保存し、1600×916px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_lake",
+          "path": "assets/tourism/sri_lanka/kandy_lake.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "丘の上から見た湖。水に張り出した白い建物は足場とシートでおおわれ、岸には三角の穴が並ぶ白い壁が続く。奥に金色の屋根と赤い八角形の屋根が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_-_Temple_of_the_Tooth.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_udawattakele",
+          "path": "assets/tourism/sri_lanka/kandy_udawattakele.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "森の入口の門。木の板に、シンハラ語と英語・タミル語で「ROYAL FOREST PARK - UDAWATTAKELE」と書かれ、門の奥は木々の茂った道。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udawattakele_kandy_2017-10-20_(1).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_arthurs_seat",
+          "path": "assets/tourism/sri_lanka/kandy_arthurs_seat.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "太い木の幹に「ARTHUR'S SEAT」と書いた板が打ちつけてある。その向こうに湖と、湖の岸の町や白い建物、緑の丘が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arthur's_Seat,_Kandy.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：AntanO／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_dance",
+          "path": "assets/tourism/sri_lanka/kandy_dance.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "キャンディ芸術協会の会館の中。木の椅子が客席いっぱいに並び、白い柱が高い木組みの屋根を支える。奥の上に二階の席の手すりが回る。人は写っていない。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandyan_Cultural_Centre-Minette_de_Silva_16.02.2022.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：JanManu／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_market",
+          "path": "assets/tourism/sri_lanka/kandy_market.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "二階建ての白い建物が中庭を囲み、一階と二階に店が並ぶ。中庭には芝生と花と、水をためた四角い池がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandy-Marché_couvert_(1).jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Ji-Elle／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_garrison_cemetery",
+          "path": "assets/tourism/sri_lanka/kandy_garrison_cemetery.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "芝生の上に、石の箱のような古い墓や、細い柱の形の墓碑、とがった塔の形の墓碑が並ぶ。奥は木々と家。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garrison_Cemetery,_Kandy_(2).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_kandy_queens_hotel",
+          "path": "assets/tourism/sri_lanka/kandy_queens_hotel.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "白い古いホテルの角に、丸い屋根の塔があり、旗が立つ。バルコニーの並ぶ建物の前の道を、緑の三輪タクシーが走る。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:QUEENS_HOTEL_KANDY_LAKE_SRI_LANKA_JAN_2013_(8492713344).jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "creditJa": "写真：calflier001（Flickr）／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_nine_arch_bridge",
+          "path": "assets/tourism/sri_lanka/ella_nine_arch_bridge.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "木の茂った谷に、曲がった石の橋がかかる。高い柱の間に半円のアーチが並び、橋の上を線路が通る。下の斜面には畑と小さな小屋がある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge,_Demodara_Ella.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dr.S.Rajivraja／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_little_adams_peak",
+          "path": "assets/tourism/sri_lanka/ella_little_adams_peak.webp",
+          "width": 1600,
+          "height": 1000,
+          "altJa": "草におおわれた、とがった山の尾根。頂上に小さな人影と木があり、左の谷の斜面には家々が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_Adam's_Peak,_Ella,_Sri_Lanka.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Bcd4e6／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、上の空を 240px 切り取って 1920×1200px にし。1600×1000px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_halpewatte",
+          "path": "assets/tourism/sri_lanka/ella_halpewatte.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "丘の斜面いっぱいに、低く刈りそろえた茶の木が段になって並び、ところどころに細い木が立つ。紅茶工場の建物は写っていない。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceylon_Tee_Sri_Lanka_(29446719583).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "写真：dronepicr（Flickr）／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_horton_plains",
+          "path": "assets/tourism/sri_lanka/ella_horton_plains.webp",
+          "width": 1600,
+          "height": 1063,
+          "altJa": "崖の上から見下ろした深い谷。左の山の斜面に白い雲がかかり、谷の底に小さな家々、右手前に崖のふちの岩とシダがある。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:World's_End_precipice.jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "creditJa": "写真：gωen（Flickr）／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons の 1920×1275px の縮小版を保存し、1600×1063px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_station",
+          "path": "assets/tourism/sri_lanka/ella_station.webp",
+          "width": 1600,
+          "height": 1065,
+          "altJa": "トタン屋根のホームに、シンハラ語・タミル語・英語で「ELLA」と書いた駅名の札がかかる。ホームで人が待ち、右に線路と草地、古い貨車が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ella_railway_station.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1278px の縮小版を保存し、1600×1065px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_ravana_falls",
+          "path": "assets/tourism/sri_lanka/ella_ravana_falls.webp",
+          "width": 1600,
+          "height": 900,
+          "altJa": "黒っぽい岩の崖を、白い水が何段にも分かれて流れ落ちる。手前は大きな岩のころがる川原、両側は草と木。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rawana_Ella_Falls_(23343682506).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "写真：Ankur Panchbudhe（Flickr）／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons の 1920×1080px の縮小版を保存し、1600×900px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_rock",
+          "path": "assets/tourism/sri_lanka/ella_rock.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "右に、灰色の岩はだの見える緑の岩山がそびえる。左には山が重なり、谷の斜面を細い道が曲がって通る。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Abishek Palraj／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_demodara",
+          "path": "assets/tourism/sri_lanka/ella_demodara.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "緑の斜面の下の鉄の橋を、赤い客車を引いた緑の機関車が曲がりながら渡ってくる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_approaches_Demodara_railway_station.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：AntanO／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1280px の縮小版を保存し、1600×1067px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_dowa",
+          "path": "assets/tourism/sri_lanka/ella_dowa.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "灰色の岩の壁に、大きな仏像の顔と体が彫られている。右手前に木の幹と葉、緑の大きなジャックフルーツの実が下がる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dowa_Rajamaha_Viharaya_2017-10-24_(20).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1440px の縮小版を保存し、1600×1200px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_ella_ravana_cave",
+          "path": "assets/tourism/sri_lanka/ella_ravana_cave.webp",
+          "width": 1600,
+          "height": 1068,
+          "altJa": "洞窟の中から入口のほうを見た眺め。黒い岩の天井の下に、外の明るい緑がのぞく。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ravana_Cave_2023-05-04.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Alexey Komarov／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の 1920×1282px の縮小版を保存し、1600×1068px に縮めて WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_yala",
+          "path": "assets/tourism/sri_lanka/tissamaharama_yala.webp",
+          "width": 1600,
+          "height": 1065,
+          "altJa": "森の中の赤土の道を、屋根つきのサファリ・ジープが何台も列になって進む。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4592×3056px）の縮小版をもとに、1600×1065px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_dagoba",
+          "path": "assets/tourism/sri_lanka/tissamaharama_dagoba.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "手前の田畑と木々の向こうに、白い大きな仏塔がそびえる。右に電波塔が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Dagoba,_0648.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（2592×1944px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_kataragama",
+          "path": "assets/tourism/sri_lanka/tissamaharama_kataragama.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "砂の境内に、オレンジ色の花飾りを下げたお堂が建つ。手前に真ちゅうの灯明台、右に大きな鐘。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "creditJa": "写真：Ghostface Buddha／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons の原本（3264×2448px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 2.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_kirinda",
+          "path": "assets/tourism/sri_lanka/tissamaharama_kirinda.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "青い空の下、茶色い大きな岩の上に白い仏塔が建ち、参拝の人が小さく立つ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirinda_temple_.Srilanka.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Sarala Gamage／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（5524×3683px）の縮小版をもとに、1600×1067px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_tissa_wewa",
+          "path": "assets/tourism/sri_lanka/tissamaharama_tissa_wewa.webp",
+          "width": 1600,
+          "height": 900,
+          "altJa": "静かな湖の水の中に、枝を大きく広げた木が立ち、水面に姿が映る。遠くに低い山。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thissa_Lake_තිසා_වැව,_Thissamaharama,_Southern_Province,_Sri_Lanka.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Yashaswin Dineth Bamunusingha／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（6000×3374px）の縮小版をもとに、1600×900px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_yatala",
+          "path": "assets/tourism/sri_lanka/tissamaharama_yatala.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "道ばたの木々の間に、灰色がかった丸い仏塔が建つ。塔の下を低いれんがの壁が囲む。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tissamaharama_dagoba.jpg",
+          "licenseName": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "creditJa": "写真：Krankman／Wikimedia Commons／CC BY 3.0",
+          "modificationJa": "Wikimedia Commons の原本（2560×1920px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_kiri_vehera",
+          "path": "assets/tourism/sri_lanka/tissamaharama_kiri_vehera.webp",
+          "width": 1600,
+          "height": 1071,
+          "altJa": "並木の間をまっすぐな砂の参道がのび、仏旗の色の飾りの門がいくつも続く。奥に白い仏塔が小さく見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kataragama_path_towards_Kiri_Vehera.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Adbar／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の原本（3872×2592px）の縮小版をもとに、1600×1071px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_menik_ganga",
+          "path": "assets/tourism/sri_lanka/tissamaharama_menik_ganga.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "木々の間からさす光の下、浅い川の水が白く波立って流れる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Menik_Ganga_Kataragama_sun_rise.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：SVeezh／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4032×3024px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_weerawila_wewa",
+          "path": "assets/tourism/sri_lanka/tissamaharama_weerawila_wewa.webp",
+          "width": 1600,
+          "height": 1183,
+          "altJa": "青空と白い雲が静かな湖の水面に映り、向こう岸の森の上に低い山並みが並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weerawila_Tank.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Chamara Rathnaweera／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（3949×2918px）の縮小版をもとに、1600×1183px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_tissamaharama_kirinda_beach",
+          "path": "assets/tourism/sri_lanka/tissamaharama_kirinda_beach.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "茶色い大きな岩の上から見た青い海。白い波が寄せ、右の奥へ砂浜と岩の海岸が続く。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirinda_Beach.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Medika92／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4032×3024px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_ramparts",
+          "path": "assets/tourism/sri_lanka/galle_ramparts.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "石を積んだ厚い城壁の角に、四角い石の時計塔が立つ。城壁の外に芝生と海が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(3).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4896×3672px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_dutch_church",
+          "path": "assets/tourism/sri_lanka/galle_dutch_church.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "うず巻きの飾りのある白い切妻と赤い瓦の屋根の教会。まわりを波形の白い塀が囲む。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Groote_Kirk_(exterior),_Galle_Fort_0729.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Michael Gunther／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（2592×1944px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_maritime_museum",
+          "path": "assets/tourism/sri_lanka/galle_maritime_museum.webp",
+          "width": 1600,
+          "height": 1071,
+          "altJa": "黄土色のしっくい壁の長い2階建ての建物。瓦屋根の小さな玄関と、黒い木の扉や雨戸が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maritime_Museum_Galle.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "creditJa": "写真：Philip Nalangan／Wikimedia Commons／CC BY 4.0",
+          "modificationJa": "Wikimedia Commons の原本（3872×2592px）の縮小版をもとに、1600×1071px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_sinharaja",
+          "path": "assets/tourism/sri_lanka/galle_sinharaja.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "高い木々とシダの茂る森の中を、落ち葉の積もった赤土の小道が奥へ続く。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinharaja_Forest_trail.JPG",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Saqib Qayyum／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の原本（4000×3000px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_lighthouse",
+          "path": "assets/tourism/sri_lanka/galle_lighthouse.webp",
+          "width": 1600,
+          "height": 950,
+          "altJa": "青空の下、ヤシの木にはさまれて白っぽい円柱の灯台が立つ。左に石の城壁と黄色い小さな建物。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_galle_2017-10-28_(16).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Z thomas／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4896×3672px）の縮小版をもとに、下の約2割（手前のバイク・三輪タクシー・人）を切り落とした。1600×950px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_flag_rock",
+          "path": "assets/tourism/sri_lanka/galle_flag_rock.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "夕暮れの海に突き出した城壁の上に、人々の影が並ぶ。手前の浅い海に岩と細い棒が立つ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_bastion.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Dan arndt／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（3936×2624px）の縮小版をもとに、1600×1067px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_pedlar_street",
+          "path": "assets/tourism/sri_lanka/galle_pedlar_street.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "砦の中の細い通りに、アーチの柱廊のある黄色い建物と、白い飾りのついた家が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_buildings_in_Galle_Fort_(7567626330).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "写真：shankar s.／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons の原本（3648×2736px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_old_dutch_hospital",
+          "path": "assets/tourism/sri_lanka/galle_old_dutch_hospital.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "白い2階建ての長い建物。1階はアーチの柱廊、2階は木の手すりのベランダが奥まで続く。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle-Old_Dutch_Hospital_Building.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Ji-Elle／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Wikimedia Commons の原本（4320×3240px）の縮小版をもとに、1600×1200px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 3.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_peace_pagoda",
+          "path": "assets/tourism/sri_lanka/galle_peace_pagoda.webp",
+          "width": 1600,
+          "height": 778,
+          "altJa": "夕方の曇り空を背に、白い丸い仏塔と細い尖塔が影のように浮かぶ。右に丸い枠につるした鐘。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_peace_pagoda_in_Rumassala,Unawatuna.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：MHFAfra／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（5664×2752px）の縮小版をもとに、1600×778px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "id": "lk_img_galle_unawatuna",
+          "path": "assets/tourism/sri_lanka/galle_unawatuna.webp",
+          "width": 1600,
+          "height": 1065,
+          "altJa": "白い波の寄せる弓なりの砂浜。浜沿いにヤシの木と店が並び、奥の岬に白い仏塔が小さく見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unawatuna_Beach.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Kondephy／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons の原本（4261×2836px）の縮小版をもとに、1600×1065px に縮小して WebP（品質80）に変換。描き足し・AI生成・色の変更なし。画面では端が切れることがある。変換した画像も CC BY-SA 4.0 で提供する。",
+          "checkedAt": "2026-12-08"
+        }
+      ]
+    }
+  }
+}

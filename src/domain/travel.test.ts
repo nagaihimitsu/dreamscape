@@ -1,20 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { getDirection, getGameWeekday, getTimePeriod, groupDestinationEvents, planOvernight, planTravel, planTravelEvent, selectNearbyDestinations } from "./travel";
 
-const date = (id: string, walkMinutes: number) => ({ id, placeId: id, category: "date" as const, walkMinutes, available: true, unclearedMain: false });
-const main = (id: string, walkMinutes: number) => ({ id, placeId: id, category: "main" as const, walkMinutes, available: true, unclearedMain: true });
-const select = (events: Array<ReturnType<typeof date> | ReturnType<typeof main>>) => selectNearbyDestinations(groupDestinationEvents(events));
+// A place whose scene has been played and one whose scene has not: the map tells no other kind apart (docs/17 stage 5).
+const played = (id: string, walkMinutes: number) => ({ id, placeId: id, walkMinutes, available: true, unplayed: false });
+const fresh = (id: string, walkMinutes: number) => ({ id, placeId: id, walkMinutes, available: true, unplayed: true });
+const select = (events: Array<ReturnType<typeof played> | ReturnType<typeof fresh>>) => selectNearbyDestinations(groupDestinationEvents(events));
 
 describe("travel destination selection", () => {
-  it("keeps the five nearest when a main destination is already among them", () => {
-    const input = [date("a", 1), main("b", 2), date("c", 3), date("d", 4), date("e", 5), main("f", 6)];
+  it("keeps the five nearest when a place with an unplayed scene is already among them", () => {
+    const input = [played("a", 1), fresh("b", 2), played("c", 3), played("d", 4), played("e", 5), fresh("f", 6)];
     const result = select([...input].reverse());
     expect(result.nearby.map((x) => x.id)).toEqual(["a", "b", "c", "d", "e"]);
     expect(result.other.map((x) => x.id)).toEqual(["f"]);
   });
 
-  it("replaces only the fifth date with the closest available main and retains the date in other", () => {
-    const input = [date("a", 1), date("b", 2), date("c", 3), date("d", 4), date("e", 5), date("f", 6), main("far", 10), main("nearest-main", 8)];
+  it("replaces only the fifth place with the closest available unplayed one and retains it in other", () => {
+    const input = [played("a", 1), played("b", 2), played("c", 3), played("d", 4), played("e", 5), played("f", 6), fresh("far", 10), fresh("nearest-main", 8)];
     const original = [...input];
     const result = select(input);
     expect(result.nearby.map((x) => x.id)).toEqual(["a", "b", "c", "d", "nearest-main"]);
@@ -23,60 +24,60 @@ describe("travel destination selection", () => {
     expect(result.nearby[4]?.walkMinutes).toBe(8);
   });
 
-  it("does not invent entries or require a main when none is available", () => {
-    expect(select([date("c", 3), date("a", 1), date("b", 2)]).nearby.map((x) => x.id)).toEqual(["a", "b", "c"]);
-    const onlyDates = Array.from({ length: 6 }, (_, index) => date(`date-${index}`, index));
+  it("does not invent entries or require an unplayed scene when none is available", () => {
+    expect(select([played("c", 3), played("a", 1), played("b", 2)]).nearby.map((x) => x.id)).toEqual(["a", "b", "c"]);
+    const onlyDates = Array.from({ length: 6 }, (_, index) => played(`date-${index}`, index));
     const result = select(onlyDates);
     expect(result.nearby).toHaveLength(5);
     expect(result.other.map((x) => x.id)).toEqual(["date-5"]);
   });
 
   it("orders ties deterministically without rounding away different travel times", () => {
-    const a = date("a", 1.04), b = date("b", 1.04), c = date("c", 1.03);
+    const a = played("a", 1.04), b = played("b", 1.04), c = played("c", 1.03);
     const ids = (items: typeof a[]) => select(items).nearby.map((x) => x.id);
     expect(ids([b, a, c])).toEqual(["c", "a", "b"]);
     expect(ids([a, c, b])).toEqual(["c", "a", "b"]);
   });
 
-  it("treats completed main events as revisitable but not as the guarantee", () => {
-    const completed = { ...main("cleared", 1), unclearedMain: false };
-    const result = select([completed, date("b", 2), date("c", 3), date("d", 4), date("e", 5), main("uncleared", 8)]);
+  it("treats played events as revisitable but not as the guarantee", () => {
+    const completed = { ...fresh("cleared", 1), unplayed: false };
+    const result = select([completed, played("b", 2), played("c", 3), played("d", 4), played("e", 5), fresh("uncleared", 8)]);
     expect(result.nearby.map((x) => x.id)).toEqual(["cleared", "b", "c", "d", "uncleared"]);
     expect(result.other.map((x) => x.id)).toEqual(["e"]);
-    expect(result.recommendedMainId).toBe("uncleared");
+    expect(result.recommendedId).toBe("uncleared");
   });
 
-  it("groups events at the same place and counts only an available uncleared main", () => {
+  it("groups events at the same place and counts only an available unplayed one", () => {
     const events = [
-      { ...main("art_main", 2), placeId: "art", available: false },
-      { ...date("art_date", 2), placeId: "art" },
-      date("b", 3), date("c", 4), date("d", 5), date("e", 6), main("far", 10),
+      { ...fresh("art_main", 2), placeId: "art", available: false },
+      { ...played("art_date", 2), placeId: "art" },
+      played("b", 3), played("c", 4), played("d", 5), played("e", 6), fresh("far", 10),
     ];
     const result = select(events);
     expect(result.nearby.map((place) => place.id)).toEqual(["art", "b", "c", "d", "far"]);
     expect(result.nearby[0].events.map((event) => event.id)).toEqual(["art_main", "art_date"]);
-    expect(result.nearby[0].hasAvailableUnclearedMain).toBe(false);
+    expect(result.nearby[0].hasAvailableUnplayed).toBe(false);
     expect(result.other.map((place) => place.id)).toEqual(["e"]);
     const openMain = select([{ ...events[0], available: true }, ...events.slice(1)]);
     expect(openMain.nearby.map((place) => place.id)).toEqual(["art", "b", "c", "d", "e"]);
-    expect(openMain.recommendedMainId).toBeNull();
+    expect(openMain.recommendedId).toBeNull();
   });
 
   it("keeps unavailable places in the other list and refuses inconsistent grouped routes", () => {
-    const unavailable = { ...main("closed", 1), available: false };
-    const result = select([unavailable, date("near", 2)]);
+    const unavailable = { ...fresh("closed", 1), available: false };
+    const result = select([unavailable, played("near", 2)]);
     expect(result.nearby.map((place) => place.id)).toEqual(["near"]);
     expect(result.other.map((place) => place.id)).toEqual(["closed"]);
-    expect(() => groupDestinationEvents([{ ...date("one", 1), placeId: "shared" }, { ...date("two", 2), placeId: "shared" }])).toThrow("Events at the same place have inconsistent walking times");
+    expect(() => groupDestinationEvents([{ ...played("one", 1), placeId: "shared" }, { ...played("two", 2), placeId: "shared" }])).toThrow("Events at the same place have inconsistent walking times");
   });
 
   it("keeps destinations without an authored walking route without inventing walking times", () => {
-    const otherMode = { ...date("taxi_only", 0), walkMinutes: null };
-    const busOnly = { ...date("bus_only", 0), walkMinutes: null };
-    const result = selectNearbyDestinations(groupDestinationEvents([otherMode, date("walk", 12), busOnly]));
+    const otherMode = { ...played("taxi_only", 0), walkMinutes: null };
+    const busOnly = { ...played("bus_only", 0), walkMinutes: null };
+    const result = selectNearbyDestinations(groupDestinationEvents([otherMode, played("walk", 12), busOnly]));
     expect(result.nearby.map((place) => place.id)).toEqual(["walk", "bus_only", "taxi_only"]);
     expect(result.nearby[1].walkMinutes).toBeNull();
-    expect(() => groupDestinationEvents([{ ...otherMode, placeId: "shared" }, { ...date("walk2", 2), placeId: "shared" }])).toThrow("Events at the same place have inconsistent walking times");
+    expect(() => groupDestinationEvents([{ ...otherMode, placeId: "shared" }, { ...played("walk2", 2), placeId: "shared" }])).toThrow("Events at the same place have inconsistent walking times");
   });
 });
 

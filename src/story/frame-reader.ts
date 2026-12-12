@@ -78,6 +78,8 @@ export interface StoryFrame {
   stand?: StandPosition;
   /** The line's `# cutin:` (only the line it is written on): its speaker's name plate over the scene for a moment. */
   cutin?: CutInKind;
+  /** The line's `# introduce:` (only the line it is written on; docs/17 stage 2c): the person introduced over the scene for a moment. */
+  introduce?: string;
   /**
    * The line's `# remembered` (only the line it is written on; 2026-11-16): words its speaker said before, heard again in
    * someone's head. Its plate shows 「回想」 beside the name (speaker-plate.ts), its speaker does not come on stage
@@ -131,13 +133,12 @@ export interface StoryFrame {
    */
   minigame?: MiniGameTag;
   /** A battle's call (`# call:`, stage 5) is a choice the game takes itself: its screen shows no choice. */
-  choices: { index: number; text: string; optionId?: string; translationJa?: string; call?: StoryCall }[];
+  choices: { index: number; text: string; optionId?: string; call?: StoryCall }[];
   ended: boolean;
 }
 export interface StoryStep {
   storyState: string;
   frame: StoryFrame;
-  effects: string[];
   /** Whether a new line was read (else the frame keeps the previous text: the story stopped at a choice, a call or its end first). */
   lineRead: boolean;
   /** Read with an origin knot: whether the line's text came from inside that knot (a special battle's claim, stage 5). */
@@ -177,7 +178,6 @@ export const frameCall = (frame: Pick<StoryFrame, "choices"> | null | undefined)
 function readTags(
   tags: readonly string[],
   frame: StoryFrame,
-  events: string[],
   context: TagContext,
 ) {
   const parsed = parseStoryTags(tags, context);
@@ -213,13 +213,14 @@ function readTags(
     delete frame.letter;
   }
   if (parsed.letter) {
-    // A letter's line may carry its translation (`# translation:`; a choice's is storyChoicesOf's).
+    // A letter's line may carry its translation (`# translation:`; a choice has none: docs/16 stage 4b-3).
     frame.letter = { kind: parsed.letter, ...(parsed.translationJa ? { translationJa: parsed.translationJa } : {}) };
     delete frame.phone;
   }
   if (parsed.quiet) frame.quiet = parsed.quiet;
   if (parsed.stand) frame.stand = parsed.stand;
   if (parsed.cutin) frame.cutin = parsed.cutin;
+  if (parsed.introduce) frame.introduce = parsed.introduce;
   if (parsed.leave) frame.leave = [...new Set([...(frame.leave ?? []), ...parsed.leave])];
   if (parsed.together) frame.together = parsed.together;
   if (parsed.voiceId) frame.voiceId = parsed.voiceId;
@@ -246,7 +247,6 @@ function readTags(
   if (parsed.localWordIds) frame.localWordIds = [...new Set([...(frame.localWordIds ?? []), ...parsed.localWordIds])];
   if (parsed.termIds) frame.termIds = [...new Set([...(frame.termIds ?? []), ...parsed.termIds])];
   if (parsed.mentionOff) frame.mentionOff = true;
-  events.push(...parsed.effects);
 }
 
 /** What the scene tags put on a frame. */
@@ -255,7 +255,7 @@ export type FrameStaging = Pick<StoryFrame, "recall" | "recallKept" | "remembere
 
 /**
  * The parts of a frame that last from their line to the scene's end (`# bgm:`, `# weather:`, `# tint:`, `# ambience:`):
- * each frame of a scene starts with the frame's before it, and a battle keeps them over its calls (src/domain/battle.ts).
+ * each frame of a scene starts with the frame's before it (a scene's quiz call returns to the frame it stopped at).
  */
 export const STICKY_KEYS = ["bgm", "weather", "tint", "ambience"] as const;
 export type FrameSticky = Pick<StoryFrame, (typeof STICKY_KEYS)[number]>;
@@ -324,7 +324,7 @@ export function readStoryFrame(
   initialBackground = DEFAULT_BACKGROUND_ID,
   /** Say whether the line came from inside this knot (StoryStep.inKnot). */
   originKnot?: string,
-  /** The sticky parts of a fresh frame (no `previous`): a battle's `# bgm:`, `# weather:`… kept over its call (src/domain/battle.ts). */
+  /** The sticky parts of a fresh frame (no `previous`): `# bgm:`, `# weather:`… kept over a call. */
   initialSticky?: FrameSticky,
 ): StoryStep {
   const frame: StoryFrame = {
@@ -338,8 +338,7 @@ export function readStoryFrame(
     choices: [],
     ended: false,
   };
-  const events: string[] = [];
-  readTags(choiceTags, frame, events, context);
+  readTags(choiceTags, frame, context);
   // Ink may emit metadata-only lines. Read those without adding an empty UI step.
   let iterations = 0;
   let lineRead = false;
@@ -349,7 +348,7 @@ export function readStoryFrame(
       throw new Error("シナリオの進行を確認してください。");
     const read = withLineOrigin(story, originKnot, () => story.Continue()?.trim() ?? "");
     const text = read.result;
-    readTags(story.currentTags ?? [], frame, events, context);
+    readTags(story.currentTags ?? [], frame, context);
     if (text) {
       frame.text = text;
       lineRead = true;
@@ -379,7 +378,7 @@ export function readStoryFrame(
   if (frame.choices.some((choice) => choice.call) && frame.choices.length !== 1)
     throw new Error("バトルの呼び口は、ほかの選択肢と一緒に出せません。");
   frame.ended = !story.canContinue && frame.choices.length === 0;
-  return { storyState: story.state.ToJson(), frame, effects: events, lineRead, ...(originKnot ? { inKnot: inKnot ?? false } : {}) };
+  return { storyState: story.state.ToJson(), frame, lineRead, ...(originKnot ? { inKnot: inKnot ?? false } : {}) };
 }
 
 /** Choice tags are presentation/identity metadata. Old choices keep their original shape. */
@@ -390,7 +389,6 @@ export function storyChoicesOf(story: Story, context: TagContext): StoryFrame["c
       index,
       text: text.trim(),
       ...(parsed.optionId ? { optionId: parsed.optionId } : {}),
-      ...(parsed.translationJa ? { translationJa: parsed.translationJa } : {}),
       ...(parsed.call ? { call: parsed.call } : {}),
     };
   });

@@ -1,0 +1,2749 @@
+# 声のふるえ・つまる・力む（2719語）
+
+細かい言い方（語の多いもの・長いもの）が先、短い語が後。語の後ろの数字は tier（1 よく学習した語・3 まれな語）。
+
+## 9語
+
+wavering high-pitched cry trailing into a breathy exhale	3
+low strained groan releasing into a heavy breathy sigh	3
+
+## 8語
+
+strained closed-mouth vocalizations with wet mouth sounds	2
+strained closed-mouth vocalizations and wet mouth sounds	3
+strained closed-mouth vocalizing with wet mouth sounds	3
+strained breathy moan releasing into a heavy sigh	3
+soft strained moan releasing into a breathy sigh	3
+
+## 7語
+
+strained vocalizations with continuous wet mouth sounds	3
+startled gasp and strained high-pitched vocalization	3
+strained delivery with continuous wet mouth sounds	3
+strained nasal vocalizations with wet mouth sounds	3
+high-pitched strained vocalization and sharp gasp	3
+sharp gasp and high-pitched strained vocalization	3
+strained high-pitched vocalization and sharp gasp	3
+strained nasal vocalizations and wet mouth sounds	3
+high-pitched gasping and strained vocal bursts	3
+rapid high-pitched panting and strained cries	3
+rapid panting and high-pitched strained cries	3
+rapid panting and strained high-pitched cries	3
+shaky panting breaths and soft vocalized sigh	3
+short strained grunt and sharp breathy exhale	3
+escalating into a high-pitched trembling cry	3
+high-pitched trembling moan and breathy sigh	3
+sharp inhale and long trembling breathy sigh	3
+strained groan releasing into a breathy sigh	3
+strained high-pitched cry and breathy exhale	3
+wavering moan trailing into a breathy exhale	3
+escalating into a high-pitched wavering cry	3
+escalating into a strained high-pitched cry	3
+escalating into a wavering high-pitched cry	3
+high-pitched strained cry and rapid panting	3
+high-pitched wavering cry and rapid panting	3
+rapid high-pitched gasps and strained cries	3
+shaky gasp and high-pitched breathy whimper	3
+strained breathy groan trailing into a sigh	3
+strained breathy moan releasing into a sigh	3
+strained high-pitched cry and rapid panting	3
+trembling breathy moan trailing into a sigh	3
+high-pitched trembling moan and sharp gasp	3
+high-pitched wavering cry and sharp inhale	3
+sharp gasp and high-pitched trembling moan	3
+short choked gasp and sharp breathy exhale	3
+strained breathy moan trailing into a sigh	3
+choked grunt with a sharp breathy release	3
+drawn-out trembling moan and sharp inhale	3
+high-pitched strained moan and sharp gasp	3
+high-pitched wavering moan and sharp gasp	3
+sharp gasp and high-pitched strained moan	3
+sharp gasp and high-pitched wavering moan	3
+sharp gasp and strained high-pitched moan	3
+strained high-pitched moan and sharp gasp	3
+trembling sigh and sharp intake of breath	3
+drawn-out wavering moan and sharp inhale	3
+high-pitched strained cry and sharp gasp	3
+high-pitched wavering cry and sharp gasp	3
+shaky gasp and high-pitched breathy moan	3
+shaky gasp and high-pitched breathy sigh	3
+sharp gasp and high-pitched strained cry	3
+soft trembling sigh and intake of breath	3
+strained high-pitched cry and sharp gasp	3
+wavering high-pitched cry and sharp gasp	3
+drawn-out trembling moan and sharp gasp	3
+drawn-out wavering cry and sharp inhale	3
+rising into a high-pitched wavering cry	3
+rising into a strained high-pitched cry	3
+rising into a wavering high-pitched cry	3
+shaky exhale and sharp intake of breath	3
+drawn-out wavering moan and sharp gasp	3
+drawn-out wavering cry and sharp gasp	3
+shaky panting breaths and a soft sigh	3
+shaky sigh and quick intake of breath	3
+shaky sigh and sharp intake of breath	3
+soft shaky sigh and intake of breath	3
+crying out in a strained high pitch	3
+crying out in a wavering high pitch	3
+
+## 6語
+
+high-pitched panting and strained vocalizations	3
+rapid breathy gasps and strained vocalizations	3
+short strained vocalization and breathy exhale	3
+strained breathy vocalization and sharp inhale	3
+strained vocalizations with wet gulping sounds	3
+high-pitched gasps and strained vocalizations	3
+sharp gasp and trembling breathy vocalization	3
+wavering vocalization trailing into an exhale	3
+high-pitched gasping and strained vocalizing	3
+high-pitched panting and strained vocalizing	3
+high-pitched trembling vocalization and gasp	3
+sharp breathy gasp and strained vocalization	3
+sharp gasp and strained breathy vocalization	3
+strained breathy vocalization and sharp gasp	3
+strained vocalizations with wet mouth sounds	2
+high-pitched gasp and strained vocalization	3
+high-pitched strained vocalization and gasp	3
+prolonged breathy sigh and shaky inhalation	3
+screaming furiously with heavy vocal strain	3
+shaky inhalation and prolonged breathy sigh	3
+strained breathy groan and heavy exhalation	3
+strained high-pitched vocalization and gasp	3
+strained vocalization with wet mouth sounds	3
+strained vocalizations and wet mouth sounds	3
+wet mouth sounds and strained vocalizations	3
+choked vocalizations with wet mouth sounds	3
+shaky inhalation and trailing breathy sigh	3
+sharp gasp and brief strained vocalization	3
+sharp gasp and short strained vocalization	3
+short strained vocalization and quick gasp	3
+short strained vocalization and sharp gasp	3
+breathy gasp and trembling vocalized sigh	3
+high-pitched gasping and strained moaning	3
+high-pitched panting and strained moaning	3
+repeated breathy gasps and strained moans	3
+shaky gasp and brief vocalized hesitation	3
+sharp gasp and shaky breathy vocalization	3
+sharp inhale and trembling vocalized sigh	3
+strained vocalizing with wet mouth sounds	3
+prolonged wavering moan and sharp inhale	3
+shaky inhalation and soft vocalized sigh	3
+high-pitched gasp and trembling whimper	3
+high-pitched gasping and strained cries	3
+high-pitched panting and strained cries	3
+high-pitched trembling whimper and gasp	3
+prolonged breathy sigh and shaky inhale	3
+prolonged wavering cry and sharp inhale	3
+rapid gasping and strained vocal bursts	3
+rapid panting and strained vocal bursts	3
+shaky breathy exhalation and quick gasp	3
+shaky breathy exhalation and sharp gasp	3
+shaky inhale and prolonged breathy sigh	3
+sharp breathy inhale and trembling sigh	3
+sharp gasp and shaky breathy exhalation	3
+sharp gasp and trembling vocalized sigh	3
+sharp inhale and trembling breathy moan	3
+sharp inhale and trembling breathy sigh	3
+short strained grunt and breathy exhale	3
+strained grunt and sharp breathy exhale	3
+strained high-pitched cries and panting	3
+strained vocal catch and breathy exhale	3
+trembling breathy moan and sharp inhale	3
+trembling breathy sigh and quick inhale	3
+trembling breathy sigh and sharp inhale	3
+high-pitched strained whimper and gasp	3
+high-pitched trembling moans and gasps	3
+long shaky breathy sigh and inhalation	3
+long shaky sigh and breathy inhalation	3
+prolonged wavering moan and sharp gasp	3
+rapid breathy gasps and strained moans	3
+rapid shaky gasps and breathy whimpers	3
+shaky breathy exhalation and soft gasp	3
+shaky inhalation and long breathy sigh	3
+shaky inhalation and soft breathy sigh	3
+shaky inhale and trailing breathy sigh	3
+sharp gasp and strained breathy exhale	3
+soft trembling moan and breathy exhale	3
+soft trembling moan and breathy inhale	3
+soft trembling sigh and breathy inhale	3
+strained breathy moan and sharp inhale	3
+strained high-pitched whimper and gasp	3
+trailing breathy sigh and shaky inhale	3
+wavering breathy moan and sharp inhale	3
+breathy gasp and strained vocal catch	3
+high-pitched gasps and strained cries	3
+high-pitched gasps and strained moans	3
+high-pitched strained cries and gasps	3
+high-pitched strained cry and panting	3
+high-pitched strained moans and gasps	3
+high-pitched wavering cries and gasps	3
+high-pitched wavering cry in falsetto	3
+high-pitched wavering moans and gasps	3
+high-pitched wavering shriek of shock	3
+prolonged wavering cry and sharp gasp	3
+rapid shaky gasps and breathy panting	3
+shaky breath and faint vocalized sigh	3
+shaky breathy exhale and quick inhale	3
+shaky breathy exhale and sharp inhale	3
+shaky gasp and breathy vocalized sigh	3
+shaky gasp and prolonged breathy sigh	3
+shaky gasp and strained breathy groan	3
+shaky gasp and trembling breathy sigh	3
+shaky sighing exhale and quick inhale	3
+sharp breathy gasp and trembling moan	3
+sharp gasp and trembling breathy moan	3
+sharp inhale and shaky breathy exhale	3
+sharp inhale and strained vocal catch	3
+short strained grunt and breathy gasp	3
+soft trembling sigh and breath intake	3
+strained breathy groan and sharp gasp	3
+strained high-pitched cries and gasps	3
+strained high-pitched cry and panting	3
+strained high-pitched moans and gasps	3
+strained moan trailing into an exhale	3
+trembling breathy sigh and quick gasp	3
+wavering high-pitched cries and gasps	3
+wavering moan trailing into an exhale	3
+sharp breathy gasp and trembling sigh	2
+sharp gasp and strained breathy groan	2
+sharp gasp and trembling breathy sigh	2
+drawn-out high-pitched wavering moan	3
+drawn-out wavering high-pitched moan	3
+drawn-out with rising wavering pitch	3
+long shaky exhalation and quick gasp	3
+long trembling sigh and sharp inhale	3
+shaky breath and soft vocalized sigh	3
+shaky inhale and long breathy exhale	3
+shaky inhale and long trembling sigh	3
+shaky inhale and soft sighing exhale	3
+shaky inhale and soft vocalized sigh	3
+shaky panting and soft breathy moans	3
+sharp gasp and strained breathy moan	3
+sharp gasp and strained breathy sigh	3
+sharp inhale and long trembling sigh	3
+short tense breathy grunt and exhale	3
+soft trembling moan and breathy sigh	3
+soft trembling sigh and breathy gasp	3
+soft trembling sigh and quick inhale	3
+soft vocalized sigh and shaky inhale	3
+strained breathy moan and quick gasp	3
+strained breathy moan and sharp gasp	3
+strained high-pitched groan and gasp	3
+strained nasal moan and quick inhale	3
+trailing breathy sigh and shaky gasp	3
+trembling breathy sigh and soft gasp	3
+high-pitched trembling moan and gasp	2
+choked grunt with a breathy release	3
+drawn-out high-pitched wavering cry	3
+drawn-out wavering high-pitched cry	3
+drawn-out wavering moan and panting	3
+high-pitched gasp and strained moan	3
+high-pitched strained cry and gasps	3
+high-pitched trembling cry and gasp	3
+high-pitched wavering moan and gasp	3
+high-pitched whimper and shaky gasp	3
+shaky breathy exhale and faint gasp	3
+shaky breathy exhale and quick gasp	3
+shaky breathy exhale and sharp gasp	3
+shaky breathy sigh and sharp inhale	3
+shaky gasp and faint vocalized sigh	3
+shaky gasp and high-pitched whimper	3
+shaky gasp and strained vocal catch	3
+shaky inhale and faint breathy sigh	3
+shaky panting breaths and soft sigh	3
+sharp breathy gasp and shaky exhale	3
+sharp gasp and shaky breathy exhale	3
+sharp gasp and shaky vocalized sigh	3
+sharp gasp and strained vocal burst	3
+sharp inhale and shaky breathy sigh	3
+soft nasal whimper and shaky exhale	3
+strained high-pitched cry and gasps	3
+strained moans and wet mouth sounds	3
+strained vocal catch and sharp gasp	3
+trembling sigh and intake of breath	3
+wet mouth sounds and strained moans	3
+high-pitched strained moan and gasp	2
+shaky breathy sigh and quick inhale	2
+sharp gasp and strained vocal catch	2
+strained high-pitched moan and gasp	2
+high-pitched gasp and strained cry	3
+high-pitched wavering cry and gasp	3
+long shaky breathy sigh and inhale	3
+long shaky exhale and quick inhale	3
+long shaky exhale and sharp inhale	3
+long shaky inhale and breathy sigh	3
+shaky breathy exhale and soft gasp	3
+shaky gasp and soft vocalized sigh	3
+shaky inhale and soft breathy moan	3
+shaky inhale and soft breathy sigh	3
+sharp gasp and breathy vocal catch	3
+sharp gasp and short strained moan	3
+sharp gasp and strained nasal moan	3
+sharp inhale and long shaky exhale	3
+soft breathy sigh and shaky inhale	3
+soft trembling sigh and quick gasp	3
+strained moan and wet mouth sounds	3
+strained nasal moan and quick gasp	3
+strained nasal moan and sharp gasp	3
+wavering high-pitched cry and gasp	3
+wet mouth sounds and shaky breaths	3
+wet mouth sounds and strained moan	3
+high-pitched strained cry and gasp	2
+shaky inhale and long breathy sigh	2
+strained high-pitched cry and gasp	2
+crying out with a trembling voice	3
+drawn-out trembling moan and gasp	3
+long shaky inhale and soft exhale	3
+long shaky sigh and breath intake	3
+shaky breath and wet mouth sounds	3
+shaky breathy sigh and faint gasp	3
+shaky breathy sigh and sharp gasp	3
+shaky exhale and intake of breath	3
+shaky exhale and wet mouth sounds	3
+sharp breathy gasp and shaky sigh	3
+sharp gasp and choked vocal catch	3
+sharp gasp and shaky breathy sigh	3
+sharp gasp and strained vocal cry	3
+soft shaky sigh and breath intake	3
+strained vocal cry and sharp gasp	3
+wet mouth sound and strained moan	3
+wet mouth sounds and shaky breath	3
+wet mouth sounds and shaky exhale	3
+wet mouth sounds and shaky inhale	3
+shaky breathy sigh and quick gasp	2
+crying out with a wavering voice	3
+drawn-out wavering moan and gasp	3
+long shaky breathy sigh and gasp	3
+long shaky exhale and quick gasp	3
+long shaky sigh and quick inhale	3
+long shaky sigh and sharp inhale	3
+shaky breathy sigh and soft gasp	3
+shaky gasp and long breathy sigh	3
+shaky gasp and soft breathy moan	3
+sharp gasp and brief vocal catch	3
+sharp gasp and short vocal catch	3
+sharp gasp and tight vocal catch	3
+sharp inhale and long shaky sigh	3
+soft shaky sigh and quick inhale	3
+tense vocal catch and sharp gasp	3
+wet mouth sound and shaky breath	3
+wet mouth sound and shaky exhale	3
+wet mouth sound and shaky inhale	2
+drawn-out wavering cry and gasp	3
+long shaky exhale and soft gasp	3
+long shaky inhale and soft sigh	3
+long shaky sigh and soft inhale	3
+quick gasp and tiny vocal catch	3
+shaky gasp and wet mouth sounds	3
+shaky sigh and wet mouth sounds	3
+wet mouth sounds and shaky gasp	3
+shaky sigh and intake of breath	2
+shaky gasp and wet mouth sound	3
+trailing off into a shaky sigh	3
+wet mouth sound and shaky gasp	3
+drawn-out shaky sigh and gasp	3
+
+## 5語
+
+slightly strained closed-mouth vocalization	3
+breathy panting and strained vocalizations	3
+panting and strained breathy vocalizations	3
+strained breathy vocalization and panting	3
+strained vocalizations with rapid panting	3
+breathy gasps and strained vocalizations	3
+panting and short strained vocalizations	3
+rapid gasping and strained vocalizations	3
+rapid panting and strained vocalizations	3
+short high-pitched strained vocalization	3
+short strained closed-mouth vocalization	3
+strained breathy vocalization and inhale	3
+strained breathy vocalizations and gasps	3
+strained vocalization and breathy exhale	3
+strained vocalizations and heavy panting	3
+strained vocalizations and rapid panting	3
+breathy exhalation and shaky inhalation	3
+shaky breathy exhalation and inhalation	3
+shaky inhalation and sighing exhalation	3
+shaky sighing exhalation and inhalation	3
+startled gasp and strained vocalization	3
+strained vocalization and rapid panting	3
+strained vocalizations with sharp gasps	3
+shaky inhalation and breathy exhalation	2
+breathy sigh and strained vocalization	3
+high-pitched trembling whimpering moan	3
+prolonged wavering high-pitched scream	3
+prolonged wavering high-pitched shriek	3
+rapid gasps and strained vocalizations	3
+screaming with extreme guttural strain	3
+sharp inhale and strained vocalization	3
+short gasps and strained vocalizations	3
+short strained vocalizations and gasps	3
+strained gasp and breathy vocalization	3
+strained vocalization and breathy gasp	3
+strained vocalization and breathy sigh	3
+strained vocalization and quick inhale	3
+strained vocalization and sharp inhale	3
+breathy gasp and strained vocalization	2
+strained breathy vocalization and gasp	2
+breathy gasp and trembling exhalation	3
+prolonged high-pitched trembling moan	3
+sharp gasp and trembling vocalization	3
+startled gasp and choked vocalization	3
+sustained high-pitched trembling moan	3
+sustained trembling high-pitched moan	3
+trembling breathy exhalation and gasp	3
+trembling sigh and breathy inhalation	3
+trembling breathy sigh and inhalation	2
+gasp and short strained vocalization	3
+long shaky exhalation and inhalation	3
+prolonged high-pitched strained moan	3
+prolonged high-pitched trembling cry	3
+prolonged high-pitched wavering moan	3
+prolonged shaky breathy sighing moan	3
+prolonged trembling high-pitched cry	3
+prolonged wavering high-pitched moan	3
+prolonged wavering high-pitched wail	3
+shaky gasp and strained vocalization	3
+short gasp and strained vocalization	3
+startled gasp and tense vocalization	3
+strained breathy exhalation and gasp	3
+strained vocalization and quick gasp	3
+strained vocalized gasps and panting	3
+sustained high-pitched strained moan	3
+sustained high-pitched trembling cry	3
+sustained trembling high-pitched cry	3
+sustained wavering closed-mouth moan	3
+sustained wavering high-pitched wail	3
+sharp gasp and strained vocalization	2
+short strained vocalization and gasp	2
+strained vocalization and sharp gasp	2
+sustained high-pitched wavering moan	2
+sustained wavering high-pitched moan	2
+breathy exhalation and shaky inhale	3
+high-pitched strained wavering moan	3
+high-pitched trembling breathy moan	3
+high-pitched trembling breathy sigh	3
+high-pitched wavering falsetto moan	3
+panting and strained vocalized sigh	3
+prolonged high-pitched strained cry	3
+prolonged shaky exhalation and gasp	3
+rapid panting and strained whimpers	3
+screaming with extreme raspy strain	3
+screaming with extreme vocal strain	3
+shaky breathy vocalization and gasp	3
+soft trembling breathy sighing moan	3
+strained vocalized gasp and panting	3
+strained vocalized sigh and panting	3
+strained whimper and breathy exhale	3
+sustained high-pitched strained cry	3
+trembling exhalation and quick gasp	3
+trembling high-pitched breathy moan	3
+trembling sigh and sharp inhalation	3
+trembling vocalized sigh and inhale	3
+prolonged high-pitched wavering cry	2
+prolonged shaky sigh and inhalation	2
+prolonged wavering high-pitched cry	2
+shaky gasp and breathy vocalization	2
+sustained high-pitched wavering cry	2
+sustained wavering high-pitched cry	2
+breathy gasp and trembling whimper	3
+high-pitched breathy wavering moan	3
+high-pitched strained breathy moan	3
+high-pitched strained wavering cry	3
+high-pitched trembling breathy cry	3
+high-pitched wavering breathy moan	3
+high-pitched wavering falsetto cry	3
+long trembling sigh and inhalation	3
+panting and strained vocal catches	3
+rapid gasping and strained moaning	3
+rapid shaky panting and whimpering	3
+rapid strained panting and gasping	3
+shaky inhalation and trailing sigh	3
+shaky panting and breathy whimpers	3
+sharp gasp and choked vocalization	3
+soft trembling sigh and inhalation	3
+strained breathy groan and panting	3
+strained vocalized exhale and gasp	3
+strained whimper and rapid panting	3
+trembling breathy moan and panting	3
+trembling breathy sigh and panting	3
+trembling breathy whimper and gasp	3
+trembling whimper and sharp inhale	3
+wavering high-pitched breathy moan	3
+breathy exhalation and shaky gasp	3
+breathy gasp and shaky exhalation	3
+breathy gasp and strained whimper	3
+breathy gasp and trembling exhale	3
+breathy sigh and shaky inhalation	3
+high-pitched wavering breathy cry	3
+prolonged shaky exhale and inhale	3
+prolonged trembling moan and gasp	3
+prolonged trembling sigh and gasp	3
+repeated strained moans and gasps	3
+screaming with heavy vocal strain	3
+shaky breathy panting and sighing	3
+shaky inhalation and soft whimper	3
+shaky panting and gasping breaths	3
+shaky sigh and audible inhalation	3
+shaky sighing exhalation and gasp	3
+sharp gasp and shaky vocalization	3
+sharp inhale and strained whimper	3
+sharp inhale and trembling exhale	3
+short strained closed-mouth grunt	3
+short strained high-pitched grunt	3
+soft trembling whimper and inhale	3
+strained breathy groan and exhale	3
+strained breathy groan and inhale	3
+strained breathy grunt and exhale	3
+strained breathy moan and panting	3
+strained breathy whimper and gasp	3
+strained groan and breathy exhale	3
+strained grunt and breathy exhale	3
+strained vocalized groan and gasp	3
+strained whimper and breathy gasp	3
+strained whimper and quick inhale	3
+strained whimper and shaky exhale	3
+strained whimper and sharp inhale	3
+trembling breathy exhale and gasp	3
+trembling breathy moan and exhale	3
+trembling breathy moan and inhale	3
+trembling breathy moans and gasps	3
+trembling breathy sighs and gasps	3
+trembling exhale and quick inhale	3
+trembling exhale and sharp inhale	3
+trembling inhale and breathy sigh	3
+trembling sigh and breathy inhale	3
+trembling vocalized sigh and gasp	3
+wavering whimper and sharp inhale	3
+shaky breathy exhalation and gasp	2
+shaky breathy sigh and inhalation	2
+shaky gasp and breathy exhalation	2
+shaky sigh and breathy inhalation	2
+trembling breathy sigh and inhale	2
+shaky inhalation and breathy sigh	1
+breathy gasp and strained exhale	3
+breathy gasps and strained moans	3
+choked gasp and strained whimper	3
+crying out with trembling strain	3
+drawn-out trembling breathy moan	3
+escalating into a strained shout	3
+high-pitched wavering nasal moan	3
+prolonged wavering moan and gasp	3
+rapid gasping and strained cries	3
+rapid panting and strained cries	3
+rapid panting and strained gasps	3
+rapid panting and strained moans	3
+shaky breathy gasps and whimpers	3
+shaky breathy whimper and inhale	3
+shaky breathy whimpers and gasps	3
+shaky gasps and breathy whimpers	3
+shaky whimpering exhale and gasp	3
+strained breathy exhale and gasp	3
+strained breathy gasp and exhale	3
+strained breathy moan and exhale	3
+strained breathy moan and inhale	3
+strained breathy moans and gasps	3
+strained cries and rapid panting	3
+strained exhale and quick inhale	3
+strained exhale and sharp inhale	3
+strained gasp and breathy exhale	3
+strained groan and heavy panting	3
+strained groan and rapid panting	3
+strained grunt and heavy panting	3
+strained grunt and rapid panting	3
+strained high-pitched nasal moan	3
+strained moans and heavy panting	3
+strained moans and rapid panting	3
+strained vocal catches and gasps	3
+strained vocalized sigh and gasp	3
+strained with wet gulping sounds	3
+sudden high-pitched strained cry	3
+tearful whimper and shaky inhale	3
+trembling sigh and breath intake	3
+trembling whimper and sharp gasp	3
+wavering high-pitched nasal moan	3
+sharp gasp and trembling whimper	2
+breathy exhale and shaky inhale	3
+breathy gasp and strained groan	3
+breathy gasp and strained grunt	3
+breathy gasp and trembling moan	3
+choked whimper and sharp inhale	3
+crying out with wavering strain	3
+long high-pitched wavering moan	3
+long pause with shaky breathing	3
+long shaky breathy sighing moan	3
+long trembling sigh and panting	3
+long wavering high-pitched moan	3
+low strained closed-mouth groan	3
+panting and shaky breathy sighs	3
+prolonged shaky exhale and gasp	3
+prolonged wavering cry and gasp	3
+shaky breathy sighs and panting	3
+shaky exhalation and sharp gasp	3
+shaky exhale and breathy inhale	3
+shaky gasp and strained whimper	3
+shaky gasp and trembling exhale	3
+shaky gasp and trembling inhale	3
+shaky gasps and breathy panting	3
+shaky gasps and breathy whimper	3
+shaky gasps and panting breaths	3
+shaky inhalation and faint sigh	3
+shaky inhale and sighing exhale	3
+shaky inhale and trembling sigh	3
+shaky panting and breathy gasps	3
+shaky panting and breathy moans	3
+shaky panting and breathy sighs	3
+shaky panting and soft whimpers	3
+shaky sigh and quick inhalation	3
+shaky sigh and sharp inhalation	3
+shaky sigh and trembling inhale	3
+shaky sighing exhale and inhale	3
+shaky vocalized exhale and gasp	3
+shaky vocalized sigh and inhale	3
+sharp gasp and shaky exhalation	3
+sharp gasp and trembling exhale	3
+sharp inhalation and shaky sigh	3
+sharp inhale and strained groan	3
+sharp inhale and strained grunt	3
+sharp inhale and trembling moan	3
+sharp inhale and trembling sigh	3
+soft trembling whimper and gasp	3
+strained breathy groan and sigh	3
+strained gasp and breathy groan	3
+strained groan and breathy gasp	3
+strained groan and breathy sigh	3
+strained groan and heavy exhale	3
+strained groan and sharp inhale	3
+strained grunt and breathy gasp	3
+strained grunt and breathy sigh	3
+strained grunt and heavy exhale	3
+strained grunt and quick inhale	3
+strained grunt and sharp exhale	3
+strained moan and rapid panting	3
+strained nasal whimper and gasp	3
+strained vocal bursts and gasps	3
+strained whimper and quick gasp	3
+strained whimper and shaky gasp	3
+strained with wet throat sounds	3
+trembling breathy gasp and sigh	3
+trembling breathy moan and sigh	3
+trembling exhale and quick gasp	3
+trembling exhale and sharp gasp	3
+trembling gasp and breathy sigh	3
+trembling moan and sharp inhale	3
+trembling sigh and breathy gasp	3
+trembling sigh and quiet inhale	3
+trembling sigh and shaky inhale	3
+wavering moan and rapid panting	3
+wavering whimper and sharp gasp	3
+breathy gasp and trembling sigh	2
+drawn-out wavering breathy moan	2
+prolonged shaky sigh and inhale	2
+rapid shaky panting and gasping	2
+shaky breathy exhale and inhale	2
+shaky exhalation and quick gasp	2
+shaky inhale and breathy exhale	2
+sharp gasp and strained whimper	2
+strained breathy groan and gasp	2
+strained grunt and sharp inhale	2
+strained whimper and sharp gasp	2
+trembling breathy moan and gasp	2
+trembling breathy sigh and gasp	2
+trembling sigh and quick inhale	2
+trembling sigh and sharp inhale	2
+breathy gasp and strained moan	3
+breathy gasp and strained sigh	3
+choked gasp and breathy exhale	3
+choked gasp and strained groan	3
+choked gasp and strained grunt	3
+escalating in pitch and strain	3
+escalating into a strained cry	3
+escalating to a strained shout	3
+long high-pitched wavering cry	3
+long shaky exhalation and gasp	3
+long trembling exhale and gasp	3
+long trembling sigh and inhale	3
+long wavering high-pitched cry	3
+loud high-pitched strained cry	3
+loud high-pitched wavering cry	3
+loud strained high-pitched cry	3
+loud wavering high-pitched cry	3
+nasal whimper and shaky inhale	3
+panting and shaky breathy sigh	3
+quiet sniffle and shaky inhale	3
+rapid gasps and strained cries	3
+rapid gasps and strained moans	3
+rapid shaky gasps and whimpers	3
+shaky breath and faint whimper	3
+shaky breathy moan and panting	3
+shaky breathy sigh and panting	3
+shaky exhalation and soft gasp	3
+shaky exhale and faint whimper	3
+shaky gasp and panting breaths	3
+shaky inhale and faint whimper	3
+shaky panting and breathy sigh	3
+shaky panting and soft whimper	3
+shaky tearful gasp and whimper	3
+sharp gasp and strained exhale	3
+sharp gasp and vocalized catch	3
+sharp inhale and strained moan	3
+short high-pitched vocal catch	3
+short tense closed-mouth grunt	3
+soft shaky sigh and inhalation	3
+soft trembling moan and inhale	3
+startled gasp and shaky exhale	3
+strained breathy sigh and gasp	3
+strained cry and rapid panting	3
+strained exhale and sharp gasp	3
+strained gasp and breathy moan	3
+strained gasp and breathy sigh	3
+strained gasp and shaky exhale	3
+strained moan and sharp inhale	3
+strained nasal moans and gasps	3
+strained vocal cries and gasps	3
+strained vocal cry and panting	3
+tearful whimper and shaky gasp	3
+trembling exhale and soft gasp	3
+wavering breathy moan and gasp	3
+wavering cry and rapid panting	3
+long shaky sigh and inhalation	2
+shaky breathy whimper and gasp	2
+shaky gasp and breathy panting	2
+shaky gasp and breathy whimper	2
+shaky inhalation and soft sigh	2
+shaky sigh and panting breaths	2
+soft trembling sigh and inhale	2
+strained breathy moan and gasp	2
+strained with wet mouth sounds	2
+wavering moan and sharp inhale	2
+breathy exhale and shaky gasp	3
+breathy gasp and shaky exhale	3
+choked grunt and sharp inhale	3
+choked whimper and sharp gasp	3
+drawn-out wavering nasal moan	3
+drawn-out with wavering pitch	3
+gasp and strained vocal catch	3
+quick inhale and shaky exhale	3
+rapid panting and shaky gasps	3
+rapid shaky gasps and panting	3
+rapid shaky panting and gasps	3
+rising into a strained squeak	3
+shaky breath and breathy sigh	3
+shaky breath and soft whimper	3
+shaky breathy gasps and sighs	3
+shaky breathy giggle and gasp	3
+shaky breathy inhale and sigh	3
+shaky breathy moan and exhale	3
+shaky breathy moan and inhale	3
+shaky breathy sighs and gasps	3
+shaky exhale and breathy gasp	3
+shaky exhale and quiet inhale	3
+shaky exhale and soft whimper	3
+shaky gasp and breathy inhale	3
+shaky gasp and strained groan	3
+shaky gasp and vocalized sigh	3
+shaky gasps and breathy sighs	3
+shaky sigh and audible inhale	3
+shaky sigh and panting breath	3
+shaky sighing exhale and gasp	3
+shaky vocalized sigh and gasp	3
+sharp gasp and choked whimper	3
+sharp gasp and trembling moan	3
+short strained grunt and gasp	3
+soft sniffle and shaky inhale	3
+soft whimper and shaky breath	3
+soft whimper and shaky inhale	3
+strained breathy cry and gasp	3
+strained cry and sharp inhale	3
+strained groan and heavy sigh	3
+strained grunt and quick gasp	3
+strained nasal groan and gasp	3
+strained vocal burst and gasp	3
+strained vocal groan and gasp	3
+trembling moan and sharp gasp	3
+trembling sigh and quick gasp	3
+trembling sigh and sharp gasp	3
+wavering breathy cry and gasp	3
+wavering cry and sharp inhale	3
+breathy sigh and shaky inhale	2
+prolonged shaky sigh and gasp	2
+shaky breathy exhale and gasp	2
+shaky exhale and quick inhale	2
+shaky exhale and sharp inhale	2
+shaky gasp and panting breath	2
+shaky gasp and trembling sigh	2
+shaky inhale and soft whimper	2
+shaky sigh and breathy inhale	2
+sharp gasp and strained groan	2
+sharp gasp and strained grunt	2
+sharp gasp and trembling sigh	2
+sharp inhale and shaky exhale	2
+strained groan and sharp gasp	2
+strained grunt and sharp gasp	2
+strained vocal catch and gasp	2
+shaky breathy sigh and inhale	1
+shaky gasp and breathy exhale	1
+shaky inhale and breathy sigh	1
+breathy gasp and vocal catch	3
+breathy vocal catch and gasp	3
+choked gasp and shaky exhale	3
+choked with wet mouth sounds	3
+drawn-out shaky breathy moan	3
+drawn-out shaky breathy sigh	3
+long shaky exhale and inhale	3
+long trembling sigh and gasp	3
+quick shaky intake of breath	3
+quick tense intake of breath	3
+quiet shaky intake of breath	3
+quiet tense intake of breath	3
+shaky breathy groan and gasp	3
+shaky exhale and soft inhale	3
+shaky gasp and breathy groan	3
+shaky gasp and brief whimper	3
+shaky gasp and nasal whimper	3
+shaky gasps and breathy sigh	3
+shaky inhale and soft exhale	3
+shaky whimper and sharp gasp	3
+sharp gasp and shaky panting	3
+sharp gasp and shaky whimper	3
+sharp gasp and wavering moan	3
+short strained moan and gasp	3
+soft exhale and shaky inhale	3
+soft shaky exhale and inhale	3
+strained moan and quick gasp	3
+strained nasal moan and gasp	3
+trembling sigh and soft gasp	3
+wavering moan and sharp gasp	3
+wet sniffle and shaky breath	3
+wet sniffle and shaky exhale	3
+shaky gasp and faint whimper	2
+shaky sigh and breath intake	2
+sharp gasp and strained moan	2
+soft trembling moan and gasp	2
+soft trembling sigh and gasp	2
+strained moan and sharp gasp	2
+wet sniffle and shaky inhale	2
+breathy gasp and shaky sigh	3
+breathy sigh and shaky gasp	3
+choked groan and sharp gasp	3
+choked grunt and sharp gasp	3
+choked sob and shaky inhale	3
+choked vocal catch and gasp	3
+long shaky sigh and panting	3
+quick gasp and shaky exhale	3
+shaky breath and faint sigh	3
+shaky breathy gasp and sigh	3
+shaky breathy moan and gasp	3
+shaky breathy moan and sigh	3
+shaky exhale and faint gasp	3
+shaky gasp and heavy exhale	3
+shaky inhale and faint sigh	3
+shaky inhale and heavy sigh	3
+shaky sigh and breathy gasp	3
+shaky sigh and quiet inhale	3
+shaky sigh and soft whimper	3
+sharp gasp and choked groan	3
+sharp gasp and choked grunt	3
+sharp gasp and shaky breath	3
+soft shaky intake of breath	3
+soft tense intake of breath	3
+soft vocal catch and inhale	3
+soft whimper and shaky gasp	3
+wavering cry and sharp gasp	3
+shaky breathy sigh and gasp	2
+shaky exhale and quick gasp	2
+shaky exhale and sharp gasp	2
+shaky gasp and breathy moan	2
+shaky gasp and breathy pant	2
+shaky gasp and soft whimper	2
+shaky sigh and sharp inhale	2
+sharp gasp and shaky exhale	2
+sharp gasp and strained cry	2
+sharp inhale and shaky sigh	2
+strained cry and sharp gasp	2
+strained vocal cry and gasp	2
+shaky gasp and breathy sigh	1
+shaky sigh and quick inhale	1
+choked sob and wet sniffle	3
+crying out with a wavering	3
+rising into a strained cry	3
+rising into a wavering cry	3
+shaky breath and soft sigh	3
+shaky exhale and soft gasp	3
+shaky exhale and soft moan	3
+shaky gasp and breathy sob	3
+shaky gasp and vocal catch	3
+shaky inhale and soft moan	3
+shaky sigh and soft inhale	3
+sharp gasp and tight grunt	3
+sharp gasp and vocal hitch	3
+sharp vocal catch and gasp	3
+short gasp and vocal catch	3
+short vocal catch and gasp	3
+soft sigh and shaky inhale	3
+trailing into a shaky sigh	3
+wet sniffle and choked sob	3
+wet sniffle and shaky gasp	3
+long shaky exhale and gasp	2
+long shaky sigh and inhale	2
+shaky inhale and soft sigh	2
+sharp gasp and vocal catch	2
+soft shaky sigh and inhale	2
+choked cry and sharp gasp	3
+choked sob and shaky gasp	3
+choked sob and sharp gasp	3
+long shaky sigh of relief	3
+shaky gasp and choked sob	3
+shaky gasp and faint sigh	3
+shaky gasp and nasal moan	3
+shaky sigh and faint gasp	3
+shaky sigh and sharp gasp	3
+wet sniffle and shaky sob	3
+shaky sigh and quick gasp	2
+sharp gasp and shaky sigh	2
+crying out in a strained	3
+shaky gasp and soft moan	3
+shaky gasp and soft sigh	3
+shaky sigh and breath in	3
+shaky sigh and soft gasp	3
+shaky sigh and soft moan	3
+long shaky sigh and gasp	2
+
+## 4語
+
+trembling with overwhelmed excitement	3
+trembling with overwhelmed affection	3
+high-pitched strained vocalizations	3
+high-pitched trembling vocalization	3
+short strained breathy vocalization	3
+strained closed-mouth vocalizations	2
+gasping and strained vocalizations	3
+high-pitched squeezed vocalization	3
+high-pitched wavering vocalization	3
+strained high-pitched vocalization	3
+strained vocalizations and panting	3
+sustained wavering whimpering moan	3
+trembling with overwhelmed emotion	3
+wavering closed-mouth vocalization	3
+wavering high-pitched vocalization	3
+high-pitched strained vocalization	2
+panting and strained vocalizations	2
+strained closed-mouth vocalization	2
+high-pitched wavering exclamation	3
+long trembling breathy exhalation	3
+panting and strained vocalization	3
+slightly strained character voice	3
+strained vocalization and panting	3
+trembling vocalizations and gasps	3
+trembling with overwhelmed relief	3
+tremulous elderly character voice	3
+vulnerable and slightly trembling	3
+wavering high-pitched exclamation	3
+high-pitched strained whimpering	3
+prolonged trembling breathy sigh	3
+short shaky vocalized hesitation	3
+short tense vocalized hesitation	3
+strained vocalization and inhale	3
+sustained trembling breathy moan	3
+prolonged trembling breathy moan	2
+strained closed-mouth vocalizing	2
+strained vocalizations and gasps	2
+drawn-out wavering vocalization	3
+heavily strained and breathless	3
+panting and strained whimpering	3
+prolonged wavering breathy moan	3
+prolonged wavering breathy sigh	3
+screaming with intense exertion	3
+shaky inhalation and exhalation	3
+short strained vocalized breath	3
+short strained vocalized exhale	3
+short strained vocalized inhale	3
+slightly trembling with emotion	3
+soft trembling vocalized breath	3
+strained gulping and swallowing	3
+strained panting and whimpering	3
+strained vocalization and gasps	3
+strained whimpering and panting	3
+sustained wavering breathy moan	3
+tense closed-mouth vocalization	3
+trembling with exhausted relief	3
+trembling with suppressed anger	3
+shaky exhalation and inhalation	2
+strained whimpering and gasping	2
+breathy and slightly trembling	3
+choked vocalizations and gasps	3
+earnest and slightly trembling	3
+gasp and strained vocalization	3
+heavily strained and trembling	3
+high-pitched wavering falsetto	3
+repeated shaky panting breaths	3
+screaming with fierce exertion	3
+shouting with intense exertion	3
+soft trembling whimpering moan	3
+strained closed-mouth grunting	3
+strained high-pitched delivery	3
+strained high-pitched falsetto	3
+trembling breathy sighing moan	3
+trembling high-pitched whimper	3
+trembling with suppressed rage	3
+wavering high-pitched delivery	3
+wavering high-pitched falsetto	3
+high-pitched trembling whimper	2
+strained closed-mouth delivery	2
+strained closed-mouth groaning	2
+strained vocalization and gasp	2
+trembling with overwhelmed joy	2
+breathy and slightly strained	3
+choked whimpering and gasping	3
+earnest and slightly strained	3
+heavily breathy and tremulous	3
+high-pitched squeezed whimper	3
+high-pitched strained whimper	3
+high-pitched trembling shriek	3
+high-pitched trembling squeak	3
+high-pitched trembling squeal	3
+hissed through clenched teeth	3
+long shaky sighing exhalation	3
+long trembling breathy exhale	3
+long trembling vocalized sigh	3
+panting and strained whimpers	3
+prolonged strained nasal moan	3
+prolonged wavering nasal moan	3
+screaming with extreme strain	3
+screaming with intense strain	3
+short strained vocalized gasp	3
+shouting with fierce exertion	3
+slightly strained and breathy	3
+slightly strained with effort	3
+strained closed-mouth moaning	3
+strained closed-mouth whimper	3
+strained high-pitched whimper	3
+strained whimpering and gasps	3
+strained with physical effort	3
+sustained strained nasal moan	3
+trembling exhalation and gasp	3
+trembling high-pitched shriek	3
+trembling high-pitched squeal	3
+trembling whimper and panting	3
+trembling with tender emotion	3
+wavering high-pitched moaning	3
+wavering high-pitched whimper	3
+heavily breathy and quivering	2
+high-pitched wavering whimper	2
+long shaky breathy exhalation	2
+quivering and heavily breathy	2
+slightly tense narrative tone	2
+soft trembling vocalized sigh	2
+sustained wavering nasal moan	2
+trembling sigh and inhalation	2
+heavily breathy and trembling	1
+trembling and heavily breathy	1
+choked sobbing and sniffling	3
+heavily strained and breathy	3
+high-pitched squeezed squeak	3
+high-pitched strained scream	3
+high-pitched strained shriek	3
+high-pitched trembling cries	3
+high-pitched trembling voice	3
+high-pitched wavering squeak	3
+lightly strained with effort	3
+panting and strained moaning	3
+panting and strained whimper	3
+prolonged shaky breathy moan	3
+returning to tense narration	3
+shaky exhalation and panting	3
+shaky inhalation and whimper	3
+shaky panting and whimpering	3
+short shaky vocalized breath	3
+short strained breathy groan	3
+short strained breathy grunt	3
+short strained breathy sound	3
+short tense vocalized intake	3
+shouting with intense strain	3
+soft strained vocalized sigh	3
+squeezed high-pitched squeak	3
+strained closed-mouth groans	3
+strained closed-mouth grunts	3
+strained gagging and gulping	3
+strained gasping and moaning	3
+strained gasping and panting	3
+strained high-pitched crying	3
+strained high-pitched scream	3
+strained high-pitched shriek	3
+strained high-pitched squeak	3
+strained moaning and panting	3
+strained panting and gasping	3
+strained panting and moaning	3
+sustained wavering nasal hum	3
+trembling high-pitched cries	3
+trembling whimper and inhale	3
+trembling whimpers and gasps	3
+voice trembling and breaking	3
+wavering high-pitched squeak	3
+heavily breathy and wavering	2
+heavily muffled and strained	2
+high-pitched strained squeak	2
+high-pitched strained squeal	2
+high-pitched wavering scream	2
+high-pitched wavering shriek	2
+high-pitched wavering squeal	2
+prolonged shaky breathy sigh	2
+quietly tense narrative tone	2
+strained high-pitched squeal	2
+strained moaning and gasping	2
+strained whimper and panting	2
+wavering high-pitched scream	2
+wavering high-pitched shriek	2
+wavering high-pitched squeal	2
+heavily breathy and strained	1
+choked coughing and gagging	3
+choked coughing and gasping	3
+drawn-out trembling whimper	3
+escalating into a trembling	3
+high-pitched strained groan	3
+high-pitched strained voice	3
+high-pitched trembling gasp	3
+high-pitched trembling sigh	3
+high-pitched trembling wail	3
+high-pitched wavering cries	3
+high-pitched wavering groan	3
+high-pitched wavering voice	3
+high-pitched wavering whine	3
+labored panting and gasping	3
+long breathy trembling sigh	3
+long trembling sighing moan	3
+long wavering breathy groan	3
+rapid shaky panting breaths	3
+screaming with raspy strain	3
+short flustered vocal catch	3
+short strained breathy gasp	3
+short strained breathy moan	3
+short strained breathy sigh	3
+short strained vocal bursts	3
+short surprised vocal catch	3
+soft shaky vocalized breath	3
+soft trembling sighing moan	3
+strained closed-mouth moans	3
+strained closed-mouth sound	3
+strained gasps and whimpers	3
+strained high-pitched gasps	3
+strained high-pitched groan	3
+strained high-pitched grunt	3
+strained high-pitched moans	3
+strained whimper and inhale	3
+strained whimpers and gasps	3
+subtly tense narrative tone	3
+trembling closed-mouth moan	3
+trembling exhale and inhale	3
+trembling high-pitched moan	3
+trembling high-pitched wail	3
+trembling moans and panting	3
+wavering closed-mouth groan	3
+wavering high-pitched groan	3
+wavering high-pitched whine	3
+wavering moan-like delivery	3
+high-pitched strained cries	2
+high-pitched trembling moan	2
+long trembling breathy moan	2
+long trembling breathy sigh	2
+mildly strained with effort	2
+soft trembling breathy moan	2
+soft trembling breathy sigh	2
+strained closed-mouth groan	2
+strained closed-mouth grunt	2
+strained high-pitched cries	2
+wavering high-pitched cries	2
+breathy and slightly shaky	3
+brief hesitant vocal catch	3
+brief strained vocal onset	3
+choked sobbing and gasping	3
+deeply moved and trembling	3
+drawn-out strained whimper	3
+drawn-out wavering whimper	3
+escalating into a wavering	3
+heavily raspy and strained	3
+heavily strained and raspy	3
+high-pitched and tremulous	3
+high-pitched choked squeak	3
+high-pitched pained shriek	3
+high-pitched shaky whimper	3
+high-pitched strained gasp	3
+high-pitched wavering wail	3
+long breathy wavering sigh	3
+long wavering breathy sigh	3
+panting and strained gasps	3
+panting and strained groan	3
+panting and strained moans	3
+ragged gasping and panting	3
+ragged panting and gasping	3
+rapid panting and strained	3
+shaky breathy sighing moan	3
+short hesitant vocal catch	3
+short shaky vocalized gasp	3
+short startled vocal catch	3
+short strained nasal grunt	3
+short strained vocal onset	3
+shouting with raspy strain	3
+soft wavering breathy moan	3
+strained cries and panting	3
+strained exhale and inhale	3
+strained gasps and panting	3
+strained groan and panting	3
+strained grunt and panting	3
+strained high-pitched gasp	3
+strained high-pitched wail	3
+strained moans and panting	3
+strained whimper and gasps	3
+strained with light effort	3
+tiny flustered vocal catch	3
+trembling gasp and whimper	3
+trembling intake of breath	3
+trembling moan and panting	3
+trembling sigh and panting	3
+with light physical effort	3
+escalating into a strained	2
+high-pitched and trembling	2
+high-pitched strained moan	2
+high-pitched trembling cry	2
+long wavering breathy moan	2
+short strained vocal catch	2
+strained closed-mouth moan	2
+strained high-pitched moan	2
+trembling high-pitched cry	2
+trembling whimper and gasp	2
+wavering closed-mouth moan	2
+wavering high-pitched moan	2
+wavering high-pitched wail	2
+high-pitched wavering moan	1
+breathy grunt of exertion	3
+choked gasps and whimpers	3
+choked whimpers and gasps	3
+drawn-out trembling groan	3
+gasp and strained whimper	3
+high-pitched squeezed cry	3
+labored exhale and inhale	3
+long shaky sighing breath	3
+long shaky vocalized sigh	3
+panting and shaky breaths	3
+panting and shaky whimper	3
+panting and strained moan	3
+quick tense breath intake	3
+quiet shaky breath intake	3
+quiet tense breath intake	3
+ragged gasps and whimpers	3
+shaky and heavily breathy	3
+shaky breathy vocal onset	3
+shaky gasp and exhalation	3
+shaky panting and whimper	3
+shaky sobbing and gasping	3
+shaky whimper and panting	3
+sharp breathy vocal catch	3
+short breathy vocal catch	3
+short soft strained grunt	3
+short tense breathy grunt	3
+slightly hushed and tense	3
+soft breathy effort sound	3
+soft trembling nasal moan	3
+strained closed-mouth hum	3
+strained gasp and panting	3
+strained groan and inhale	3
+strained groans and gasps	3
+strained grunt and exhale	3
+strained grunt and inhale	3
+strained grunts and gasps	3
+strained intake of breath	3
+strained with mild effort	3
+tiny hesitant vocal catch	3
+trembling cries and gasps	3
+trembling gasp and exhale	3
+trembling moan and inhale	3
+trembling moans and gasps	3
+two short strained grunts	3
+wavering closed-mouth hum	3
+wavering moan and panting	3
+wavering whimper and gasp	3
+with mild physical effort	3
+high-pitched and strained	2
+high-pitched and wavering	2
+long shaky breathy exhale	2
+long shaky breathy inhale	2
+long shaky sighing exhale	2
+shaky exhalation and gasp	2
+shaky inhalation and sigh	2
+shaky panting and gasping	2
+strained gasp and whimper	2
+strained moan and panting	2
+trembling exhale and gasp	2
+trembling sigh and inhale	2
+high-pitched strained cry	1
+high-pitched wavering cry	1
+shaky sigh and inhalation	1
+strained high-pitched cry	1
+strained whimper and gasp	1
+wavering high-pitched cry	1
+choked gasps and panting	3
+drawn-out strained groan	3
+drawn-out trembling sigh	3
+drawn-out wavering vowel	3
+drawn-out wavering whine	3
+high-pitched vocal catch	3
+long shaky breathy groan	3
+long wavering nasal moan	3
+more urgent and strained	3
+ragged gasps and panting	3
+shaky exhale and panting	3
+shaky exhale and sniffle	3
+shaky exhale and whimper	3
+shaky gasps and whimpers	3
+shaky inhale and whimper	3
+shaky whimper and inhale	3
+short shaky breathy sigh	3
+short tense breathy gasp	3
+sighing with mild effort	3
+sniffle and shaky breath	3
+soft breathy vocal catch	3
+soft shaky breath intake	3
+soft strained nasal moan	3
+soft tense breath intake	3
+strained cries and moans	3
+strained cry and panting	3
+strained exhale and gasp	3
+strained gasp and exhale	3
+strained gasps and cries	3
+strained gasps and moans	3
+strained grunt of effort	3
+tense closed-mouth groan	3
+tense closed-mouth grunt	3
+tense closed-mouth sound	3
+tight closed-mouth sound	3
+tiny breathy vocal catch	3
+trembling sigh of relief	3
+wavering cries and gasps	3
+wavering cry and panting	3
+wavering moans and gasps	3
+wet gurgling and choking	3
+drawn-out trembling moan	2
+drawn-out wavering groan	2
+sniffle and shaky inhale	2
+soft wavering nasal moan	2
+strained cries and gasps	2
+strained moans and gasps	2
+breathy grunt of effort	3
+choked gasp and panting	3
+choked gasp and whimper	3
+choked groans and gasps	3
+choked grunts and gasps	3
+choked high-pitched cry	3
+drawn-out and trembling	3
+drawn-out shaky whimper	3
+drawn-out wavering sigh	3
+drawn-out wavering wail	3
+high-pitched choked cry	3
+high-pitched pained cry	3
+high-pitched shaky gasp	3
+high-pitched shaky moan	3
+labored exhale and gasp	3
+long shaky breathy moan	3
+long shaky sighing moan	3
+long wavering nasal hum	3
+panting and shaky gasps	3
+panting and shaky sighs	3
+shaky high-pitched gasp	3
+shaky panting and gasps	3
+sharp gasp and strained	3
+short tense choked gasp	3
+short tense nasal grunt	3
+short tense vocal catch	3
+soft shaky breathy sigh	3
+soft strained nasal hum	3
+soft wavering nasal hum	3
+strained and crying out	3
+strained gasp and groan	3
+strained gasp and grunt	3
+strained moan and gasps	3
+tense closed-mouth moan	3
+trembling and drawn-out	3
+trembling gasp and sigh	3
+tremulous sigh and gasp	3
+wavering moan and gasps	3
+wet choking and gasping	3
+wet gagging and choking	3
+choked whimper and gasp	2
+drawn-out strained moan	2
+drawn-out trembling cry	2
+shaky gasps and panting	2
+shaky inhale and exhale	2
+strained groan and gasp	2
+strained grunt and gasp	2
+trembling moan and gasp	2
+trembling sigh and gasp	2
+drawn-out wavering moan	1
+long shaky breathy sigh	1
+shaky exhale and inhale	1
+breathy sigh of effort	3
+choked catch in throat	3
+choked cries and gasps	3
+choked sob and sniffle	3
+drawn-out shaky exhale	3
+drawn-out wavering hum	3
+gasp and strained moan	3
+gentle catch of breath	3
+long shaky exhale sigh	3
+panting and shaky gasp	3
+panting and shaky sigh	3
+ragged exhale and gasp	3
+rising into a strained	3
+rising into a wavering	3
+shaky gasp and sniffle	3
+shaky gasp and stammer	3
+shaky sigh and sniffle	3
+shaky sigh and whimper	3
+short soft vocal catch	3
+slight catch of breath	3
+sniffle and shaky gasp	3
+strained and drawn-out	3
+strained cry and gasps	3
+strained gasp and moan	3
+tense closed-mouth hum	3
+wavering and drawn-out	3
+wavering moan and gasp	3
+drawn-out and wavering	2
+drawn-out strained cry	2
+drawn-out wavering cry	2
+shaky gasp and panting	2
+shaky sigh and panting	2
+shaky whimper and gasp	2
+slight catch in breath	2
+tense intake of breath	2
+shaky gasp and whimper	1
+shaky intake of breath	1
+strained moan and gasp	1
+brief tense nasal hum	3
+choked groan and gasp	3
+choked grunt and gasp	3
+choked sobs and gasps	3
+drawn-out shaky groan	3
+faint catch of breath	3
+gasp and shaky exhale	3
+quiet catch of breath	3
+shaky breath and gasp	3
+shaky breath and sigh	3
+shaky catch of breath	3
+shaky gasp and inhale	3
+shaky sigh and breath	3
+sharp catch of breath	3
+short catch of breath	3
+short grunt of effort	3
+short tense nasal hum	3
+slight catch in voice	3
+wavering cry and gasp	3
+brief catch in breath	2
+brief catch of breath	2
+quick catch of breath	2
+shaky gasp and exhale	2
+shaky inhale and sigh	2
+strained cry and gasp	2
+shaky exhale and gasp	1
+shaky sigh and inhale	1
+brief catch in voice	3
+choked grunt of pain	3
+drawn-out shaky moan	3
+drawn-out shaky sigh	3
+shaky groan and gasp	3
+shaky inhale and sob	3
+shaky sigh of relief	3
+sharp gasp and shaky	3
+soft catch of breath	3
+soft grunt of effort	3
+strained cry of pain	3
+tiny catch of breath	3
+choked cry and gasp	3
+gasp and shaky sigh	3
+shaky gasp and moan	3
+shaky gasp and pant	3
+shaky moan and gasp	3
+choked sob and gasp	2
+shaky gasp and sigh	2
+shaky sigh and gasp	1
+shaky gasp and sob	3
+shaky sob and gasp	3
+
+## 3語
+
+strained breathy vocalizations	3
+trembling breathy vocalization	3
+strained guttural exclamation	3
+strained vocalized hesitation	3
+wavering breathy vocalization	3
+strained breathy vocalization	2
+short strained vocalizations	3
+strained nasal vocalizations	3
+sudden strained vocalization	3
+trembling sighing exhalation	3
+tremulous breathy exhalation	3
+trembling breathy exhalation	2
+faint strained vocalization	3
+soft effortful vocalization	3
+soft trembling vocalization	3
+strained gasping inhalation	3
+strained nasal vocalization	3
+sustained trembling whimper	3
+trembling whimpering exhale	3
+tremulous whimpering exhale	3
+wavering breathy exhalation	3
+short strained vocalization	2
+strained breathy exhalation	2
+prolonged trembling exhale	3
+prolonged wavering whimper	3
+shaky vocalized hesitation	3
+shaky vocalized inhalation	3
+shaky whispered exhalation	3
+soft strained vocalization	3
+strained whimpering exhale	3
+sustained wavering whimper	3
+trembling sighing delivery	3
+trembling vocalized exhale	3
+trembling whimpering groan	3
+trembling with frustration	3
+wavering contemplative hum	3
+faint trembling exhalation	2
+prolonged shaky exhalation	2
+shaky breathy vocalization	2
+choked breathy exhalation	3
+escalating strained cries	3
+heavily strained shouting	3
+long trembling exhalation	3
+overwhelmed and quivering	3
+prolonged trembling groan	3
+prolonged wavering scream	3
+prolonged wavering shriek	3
+quivering with excitement	3
+shaky breathy exhalations	3
+shaky trailing exhalation	3
+sharp strained inhalation	3
+short choked vocalization	3
+soft trembling exhalation	3
+strained frustrated groan	3
+strained moaning delivery	3
+strained nasal whimpering	3
+strained sighing delivery	3
+strained whimpering groan	3
+sustained trembling groan	3
+sustained wavering shriek	3
+trembling and overwhelmed	3
+trembling breathy release	3
+trembling vocalized sighs	3
+trembling whimpering moan	3
+trembling whimpering sigh	3
+wavering sighing delivery	3
+wavering vocalized exhale	3
+wavering whimpering groan	3
+overwhelmed and trembling	2
+strained vocalized breath	2
+strained vocalized exhale	2
+strained vocalized inhale	2
+trailing shaky exhalation	2
+trembling breathy whimper	2
+trembling with excitement	2
+apologetic and trembling	3
+audible shaky inhalation	3
+breathless and quavering	3
+breathless and quivering	3
+breathless and tremulous	3
+breathy trembling exhale	3
+energetic exertion shout	3
+escalating into strained	3
+overwhelmed and strained	3
+overwhelmed and wavering	3
+prolonged strained groan	3
+prolonged trembling moan	3
+prolonged wavering groan	3
+shaky breathy hesitation	3
+shaky gasping inhalation	3
+shaky panting exhalation	3
+shaky sighing inhalation	3
+shaky sobbing inhalation	3
+shaky tearful inhalation	3
+shaky whimpering breaths	3
+short shaky vocalization	3
+short tense vocalization	3
+slightly strained effort	3
+slightly tense narration	3
+soft strained exhalation	3
+soft strained inhalation	3
+stammering and trembling	3
+strained and overwhelmed	3
+strained breathy chuckle	3
+strained gasping whimper	3
+strained trembling groan	3
+strained vocalized gasps	3
+strained whimpering gasp	3
+strained whimpering tone	3
+sustained strained groan	3
+sustained wavering groan	3
+tense dramatic narration	3
+trembling breathy inhale	3
+trembling sighing breath	3
+trembling vocalized gasp	3
+trembling with affection	3
+trembling with amazement	3
+trembling with gratitude	3
+tremulous and breathless	3
+tremulous breathy exhale	3
+voice trembling slightly	3
+vulnerable and trembling	3
+wavering breathy whimper	3
+prolonged trembling sigh	2
+strained breathy release	2
+strained breathy whimper	2
+strained character voice	2
+strained vocalized groan	2
+strained whimpering moan	2
+sustained trembling moan	2
+tense breathy exhalation	2
+trembling and breathless	2
+trembling sighing exhale	2
+trembling vocalized sigh	2
+trembling with disbelief	2
+wavering whimpering moan	2
+breathless and trembling	1
+shaky breathy exhalation	1
+shaky breathy inhalation	1
+shaky sighing exhalation	1
+trembling breathy exhale	1
+anguished and trembling	3
+closed-mouth struggling	3
+desperate and trembling	3
+elongated wavering moan	3
+exhausted and trembling	3
+faint trembling whimper	3
+frustrated and strained	3
+heavily strained scream	3
+labored panting breaths	3
+pained whimpering groan	3
+prolonged strained moan	3
+prolonged trembling cry	3
+prolonged wavering sigh	3
+prolonged wavering wail	3
+reassuring yet strained	3
+shaky whimpering breath	3
+shaky whimpering inhale	3
+short constricted grunt	3
+soft effortful delivery	3
+soft labored inhalation	3
+stammering and strained	3
+strained and determined	3
+strained and theatrical	3
+strained and whimpering	3
+strained breath release	3
+strained gasping inhale	3
+strained nasal whimpers	3
+strained trembling moan	3
+strained vocalized moan	3
+strained wavering groan	3
+strained whimpering cry	3
+sustained strained moan	3
+sustained trembling cry	3
+sustained wavering wail	3
+trailing strained groan	3
+trailing trembling moan	3
+trembling breathy gasps	3
+trembling breathy groan	3
+trembling breathy sighs	3
+trembling nasal whimper	3
+trembling with distress	3
+voice breaking slightly	3
+wavering and breathless	3
+wavering strained groan	3
+wavering vocalized sigh	3
+breathless and wavering	2
+flustered and quivering	2
+prolonged wavering moan	2
+quietly tense narration	2
+shaky breathless exhale	2
+shaky whimpering exhale	2
+strained and breathless	2
+strained breathy exhale	2
+strained guttural groan	2
+strained guttural grunt	2
+strained vocalized sigh	2
+sustained wavering moan	2
+wavering breathy exhale	2
+breathless and strained	1
+flustered and trembling	1
+strained vocalized gasp	1
+breathy trembling moan	3
+breathy trembling sigh	3
+brief breathless catch	3
+brief tense inhalation	3
+choked breathy release	3
+desperate and strained	3
+exhausted and strained	3
+exhausted and wavering	3
+faint shaky inhalation	3
+faint strained whimper	3
+faint trembling breath	3
+heavily strained shout	3
+hesitant and trembling	3
+indignant and strained	3
+lingering shaky exhale	3
+mildly strained effort	3
+muffled strained groan	3
+muffled strained grunt	3
+pained whimpering moan	3
+panicked and trembling	3
+prolonged shaky inhale	3
+prolonged strained cry	3
+prolonged wavering hum	3
+quick shaky inhalation	3
+quick tense inhalation	3
+quiet shaky exhalation	3
+quiet tense exhalation	3
+quiet trembling breath	3
+quiet trembling exhale	3
+quiet trembling inhale	3
+quivering with emotion	3
+rapid strained panting	3
+relieved and trembling	3
+shaky emotional inhale	3
+shaky exhausted exhale	3
+shaky gasping whimpers	3
+shaky sighing delivery	3
+shaky vocalized exhale	3
+shaky whimpering gasps	3
+shaky whimpering groan	3
+sharp constricted gasp	3
+sharp shaky inhalation	3
+sharp trembling inhale	3
+short shaky inhalation	3
+short strained whimper	3
+short tense inhalation	3
+softly tense narration	3
+stammering vocal catch	3
+strained and desperate	3
+strained and flustered	3
+strained breathy catch	3
+strained breathy gasps	3
+strained breathy moans	3
+strained breathy onset	3
+strained breathy sound	3
+strained crying exhale	3
+strained gasping cries	3
+strained muffled groan	3
+strained nasal moaning	3
+strained panting cries	3
+strained vocal catches	3
+strained vocal release	3
+strained wavering moan	3
+subtly tense narration	3
+sustained strained cry	3
+sustained wavering hum	3
+trailing shaky whimper	3
+trailing strained moan	3
+trailing wavering moan	3
+trembling and pleading	3
+trembling and strained	3
+trembling half-whisper	3
+trembling in disbelief	3
+trembling sighing moan	3
+trembling vocal bursts	3
+trembling with anguish	3
+trembling with delight	3
+trembling with despair	3
+trembling with disgust	3
+tremulous breathy moan	3
+tremulous breathy sigh	3
+wavering breathy groan	3
+wavering falsetto moan	3
+wavering falsetto wail	3
+wavering high falsetto	3
+wavering muffled groan	3
+wavering nasal whimper	3
+wavering strained moan	3
+wavering sustained cry	3
+faint trembling exhale	2
+flustered and strained	2
+flustered and wavering	2
+pleading and trembling	2
+prolonged shaky exhale	2
+prolonged wavering cry	2
+quiet shaky inhalation	2
+quiet tense inhalation	2
+shaky vocalized breath	2
+shaky vocalized inhale	2
+short tense exhalation	2
+soft trembling whimper	2
+strained and quavering	2
+strained and trembling	2
+strained breathy grunt	2
+strained nasal whimper	2
+sustained wavering cry	2
+trembling breathy gasp	2
+trembling sighing tone	2
+trembling with emotion	2
+faint shaky exhalation	1
+strained breathy groan	1
+trembling breathy moan	1
+trembling breathy sigh	1
+breathy and quavering	3
+breathy and tremulous	3
+breathy vocal catches	3
+breathy wavering moan	3
+choked breathy exhale	3
+choked guttural groan	3
+choked guttural grunt	3
+choked guttural sound	3
+choked hiccuping sobs	3
+choked sobbing breath	3
+choked sobbing inhale	3
+earnest and trembling	3
+faint strained exhale	3
+frantic and trembling	3
+gasping and trembling	3
+long shaky inhalation	3
+muffled and trembling	3
+panicked and strained	3
+panting and trembling	3
+pleading and wavering	3
+quivering and breathy	3
+ragged breathy exhale	3
+rapid gasping hitches	3
+rapid trembling gasps	3
+rising strained groan	3
+shaky breathless gasp	3
+shaky breathless sigh	3
+shaky breathy chuckle	3
+shaky breathy panting	3
+shaky breathy release	3
+shaky sobbing breaths	3
+shaky tearful whimper	3
+shaky trailing exhale	3
+shaky vocalized groan	3
+shaky whimpering moan	3
+shaky whimpering sigh	3
+shaky whimpering tone	3
+sharp strained exhale	3
+sharp strained inhale	3
+shocked and trembling	3
+short strained breath	3
+short strained exhale	3
+short strained grunts	3
+short vocalized catch	3
+slurred and trembling	3
+soft strained whimper	3
+soft trembling breath	3
+soft trembling inhale	3
+soft wavering whimper	3
+strained and gravelly	3
+strained effort sound	3
+strained falsetto cry	3
+strained gasping moan	3
+strained half-whisper	3
+strained muffled moan	3
+strained nasal groans	3
+strained nasal grunts	3
+strained nasal murmur	3
+strained pained groan	3
+strained rising groan	3
+strained sighing tone	3
+strained wavering cry	3
+stuttered vocal catch	3
+tearful and trembling	3
+tense breathy release	3
+tense character voice	3
+through gritted teeth	3
+trembling and slurred	3
+trembling and tearful	3
+trembling breathy cry	3
+trembling voiced sigh	3
+wavering and strained	3
+wavering falsetto cry	3
+wavering sighing moan	3
+wavering strained cry	3
+wavering thinking hum	3
+breathy and quivering	2
+deep shaky inhalation	2
+flustered vocal catch	2
+long trembling exhale	2
+pleading and strained	2
+shaky gasping breaths	2
+shaky gasping whimper	2
+shaky sighing breaths	2
+shaky whimpering gasp	2
+soft shaky exhalation	2
+soft tense exhalation	2
+soft tense inhalation	2
+soft trembling exhale	2
+strained and pleading	2
+strained and wavering	2
+strained breathy gasp	2
+strained breathy sigh	2
+strained vocal bursts	2
+trailing shaky exhale	2
+trembling with relief	2
+wavering breathy moan	2
+wavering breathy sigh	2
+wavering sighing tone	2
+breathy and trembling	1
+long shaky exhalation	1
+shaky breathy whimper	1
+shaky panting breaths	1
+soft shaky inhalation	1
+strained breathy moan	1
+trembling and breathy	1
+audible shaky inhale	3
+breathless and shaky	3
+breathy effort sound	3
+brief hesitant catch	3
+brief strained grunt	3
+brief strained pause	3
+choked and trembling	3
+choked breathy catch	3
+choked breathy sound	3
+choked gagging sound	3
+choked glottal catch	3
+choked glottal sound	3
+choked gulping sound	3
+choked hiccuping sob	3
+choked sobbing gasps	3
+choked vocal catches	3
+defiant and strained	3
+earnest and strained	3
+faint strained groan	3
+faint strained grunt	3
+faint trembling gasp	3
+faint trembling moan	3
+frantic and strained	3
+gasping and strained	3
+hesitant vocal catch	3
+hushed and trembling	3
+light effortful tone	3
+muffled and strained	3
+quick trembling gasp	3
+quiet labored inhale	3
+quiet strained grunt	3
+quiet trembling gasp	3
+quiet trembling sigh	3
+rising strained moan	3
+shaky and breathless	3
+shaky breath release	3
+shaky breathy giggle	3
+shaky emotional gasp	3
+shaky exhausted sigh	3
+shaky gasping breath	3
+shaky gasping exhale	3
+shaky sighing inhale	3
+shaky sobbing exhale	3
+shaky tearful breath	3
+sharp exertion grunt	3
+sharp exertion shout	3
+sharp labored inhale	3
+sharp strained grunt	3
+shocked and strained	3
+short choked whimper	3
+short exertion grunt	3
+short strained gasps	3
+short strained groan	3
+slight breathy catch	3
+slight glottal catch	3
+slurred and strained	3
+slurred and wavering	3
+soft strained breath	3
+soft trembling groan	3
+soft vocalized catch	3
+startled vocal catch	3
+strained and defiant	3
+strained and frantic	3
+strained and gasping	3
+strained and tearful	3
+strained crying tone	3
+strained crying wail	3
+strained nasal moans	3
+strained nasal sound	3
+strained raspy groan	3
+strained rising moan	3
+strained vocal break	3
+strained vocal cries	3
+strained vocal groan	3
+strained vocal grunt	3
+strained vocal hitch	3
+tearful and strained	3
+tearful and wavering	3
+tense and determined	3
+tense and frustrated	3
+tense and suspicious	3
+tense breath release	3
+tense breathy exhale	3
+tense guttural grunt	3
+tense vocalized gasp	3
+tight strained groan	3
+tight strained grunt	3
+trembling and choked	3
+trembling nasal moan	3
+trembling with anger	3
+trembling with bliss	3
+trembling with grief	3
+trembling with shock	3
+urgent and trembling	3
+wavering breathy cry	3
+wavering crying wail	3
+wavering nasal groan	3
+breathy and wavering	2
+faint trembling sigh	2
+panting and strained	2
+prolonged shaky sigh	2
+shaky gasping inhale	2
+shaky panting breath	2
+shaky panting exhale	2
+shaky sobbing breath	2
+shaky tearful exhale	2
+shaky tearful inhale	2
+shaky vocalized gasp	2
+shaky vocalized sigh	2
+sharp trembling gasp	2
+soft strained exhale	2
+strained and breathy	2
+strained breathy cry	2
+strained nasal groan	2
+strained nasal grunt	2
+strained vocal burst	2
+strained vocal onset	2
+strained with effort	2
+tense narrative tone	2
+wavering and breathy	2
+breathy and strained	1
+shaky breathy exhale	1
+shaky breathy inhale	1
+shaky sighing breath	1
+shaky sighing exhale	1
+shaky sobbing inhale	1
+short strained grunt	1
+strained vocal catch	1
+bitter and strained	3
+breathy with effort	3
+choked and guttural	3
+choked and strained	3
+choked breath catch	3
+choked breathy gasp	3
+choked glottal stop	3
+choked tearful gasp	3
+choked vocal bursts	3
+choked with anguish	3
+choked with emotion	3
+choking and gagging	3
+clipped vocal catch	3
+dazed and trembling	3
+faint and trembling	3
+faint breathy catch	3
+faint shaky whimper	3
+faint strained gasp	3
+gasping vocal catch	3
+gasping vocal hitch	3
+heavy shaky panting	3
+high-pitched effort	3
+hushed and strained	3
+long strained groan	3
+long trembling moan	3
+long wavering groan	3
+loud strained groan	3
+muffled vocal catch	3
+nervous vocal catch	3
+quick breathy catch	3
+quick strained gasp	3
+rising strained cry	3
+shaky breathy catch	3
+shaky breathy groan	3
+shaky breathy laugh	3
+shaky breathy onset	3
+shaky breathy sighs	3
+shaky breathy sound	3
+shaky crying inhale	3
+shaky panting gasps	3
+shaky panting sighs	3
+shaky sobbing gasps	3
+shaky tearful gasps	3
+sharp breathy catch	3
+sharp glottal catch	3
+sharp hitching gasp	3
+short shaky whimper	3
+slight vocal strain	3
+slight vocal tremor	3
+soft breathy effort	3
+soft choked whimper	3
+soft effortful tone	3
+soft labored breath	3
+soft labored inhale	3
+soft trembling gasp	3
+soft wavering groan	3
+stifled vocal catch	3
+strained and choked	3
+strained and urgent	3
+strained battle cry	3
+strained crying out	3
+strained high pitch	3
+strained nasal hums	3
+sudden strained cry	3
+tense breath intake	3
+tense glottal catch	3
+tight glottal catch	3
+tight gulping sound	3
+trailing shaky moan	3
+trembling and whiny	3
+trembling vocal cry	3
+trembling with fear	3
+trembling with rage	3
+urgent and strained	3
+wavering high pitch	3
+weak strained groan	3
+weak trembling sigh	3
+whiny and trembling	3
+breathy vocal catch	2
+brief breathy catch	2
+brief glottal catch	2
+choked sobbing gasp	2
+rapid shaky panting	2
+shaky breathy gasps	2
+shaky crying exhale	2
+shaky trailing sigh	2
+sharp strained gasp	2
+short breathy catch	2
+short strained gasp	2
+short strained moan	2
+soft strained groan	2
+soft strained grunt	2
+soft trembling moan	2
+trailing shaky sigh	2
+wavering nasal moan	2
+long trembling sigh	1
+shaky breath intake	1
+soft trembling sigh	1
+strained nasal moan	1
+abrupt choked gasp	3
+breathy and pained	3
+brief breath catch	3
+brief choked pause	3
+brief shaky breath	3
+brief shaky inhale	3
+brief strained hum	3
+brief tense exhale	3
+choked vocal hitch	3
+crying-like strain	3
+dazed and wavering	3
+faint shaky inhale	3
+faint strained hum	3
+hurt and trembling	3
+long wavering sigh	3
+loud strained moan	3
+low strained grunt	3
+muffled and choked	3
+pleading and shaky	3
+quick breath catch	3
+quick catch breath	3
+quick tense inhale	3
+quiet effort sound	3
+quiet shaky exhale	3
+quiet tense breath	3
+quiet tense exhale	3
+rapid choked gasps	3
+raspy and strained	3
+shaky breath catch	3
+shaky breathy pant	3
+shaky gasping moan	3
+shaky gasping sigh	3
+shaky gasping sobs	3
+shaky panting gasp	3
+shaky sighing moan	3
+shaky sighing tone	3
+shaky tearful sigh	3
+sharp breath catch	3
+sharp catch-breath	3
+sharp choked grunt	3
+sharp strained cry	3
+sharp tense inhale	3
+short breath catch	3
+short choked gasps	3
+short choked sound	3
+short effort grunt	3
+short strained cry	3
+short tense inhale	3
+soft breathy catch	3
+soft shaky breaths	3
+soft shaky panting	3
+soft shaky whimper	3
+soft strained gasp	3
+soft strained sigh	3
+soft trembling hum	3
+strained and raspy	3
+strained and whiny	3
+strained low groan	3
+strained nasal cry	3
+sudden choked gasp	3
+tense and resolute	3
+tense half-whisper	3
+tight choked grunt	3
+tight choked sound	3
+tiny breathy catch	3
+trembling with awe	3
+trembling with joy	3
+wavering nasal hum	3
+wavering vocal cry	3
+weak and trembling	3
+weary and strained	3
+with gentle effort	3
+with slight effort	3
+choked vocal catch	2
+faint shaky breath	2
+long wavering moan	2
+low strained groan	2
+quick catch-breath	2
+quick shaky breath	2
+quick shaky inhale	2
+quick tense breath	2
+quiet shaky breath	2
+quiet shaky inhale	2
+quiet tense inhale	2
+shaky breathy moan	2
+shaky panting sigh	2
+shaky sighing gasp	2
+shaky sobbing gasp	2
+sharp shaky inhale	2
+short choked grunt	2
+short shaky breath	2
+short shaky inhale	2
+short tense breath	2
+short tense exhale	2
+slight vocal catch	2
+soft strained moan	2
+soft wavering moan	2
+strained nasal hum	2
+strained vocal cry	2
+faint shaky exhale	1
+shaky breathy gasp	1
+shaky breathy sigh	1
+shaky tearful gasp	1
+anxious and tense	3
+breathy and shaky	3
+breathy and tense	3
+brief shaky pause	3
+brief tense catch	3
+choked with grief	3
+coy and trembling	3
+deep shaky breath	3
+earnest and tense	3
+faint vocal catch	3
+long shaky breath	3
+long wavering cry	3
+long wavering hum	3
+loud wavering cry	3
+quiet vocal catch	3
+serious and tense	3
+shaky airy exhale	3
+shaky and tearful	3
+shaky breathy sob	3
+shaky vocal catch	3
+shaky voiced gasp	3
+shaky voiced sigh	3
+sharp pained gasp	3
+shocked and tense	3
+short tight grunt	3
+small vocal catch	3
+soft effort grunt	3
+soft effort sound	3
+soft strained hum	3
+soft tense breath	3
+soft wavering hum	3
+tense and breathy	3
+tense nasal groan	3
+tense nasal grunt	3
+tense vocal catch	3
+tense vocal onset	3
+tight nasal grunt	3
+tight vocal catch	3
+weak shaky exhale	3
+wet choking sound	3
+brief tense pause	2
+brief vocal catch	2
+deep shaky inhale	2
+loud strained cry	2
+rapid shaky gasps	2
+shaky and breathy	2
+shaky crying gasp	2
+shaky gasping sob	2
+sharp choked gasp	2
+sharp vocal catch	2
+short choked gasp	2
+short tense grunt	2
+short tense pause	2
+short vocal catch	2
+soft tense exhale	2
+soft tense inhale	2
+with light effort	2
+long shaky exhale	1
+long shaky inhale	1
+soft shaky breath	1
+soft shaky exhale	1
+soft shaky inhale	1
+bitter and tense	3
+brief shaky gasp	3
+choked with sobs	3
+coy and wavering	3
+drawn-out effort	3
+faint shaky gasp	3
+heavy shaky sigh	3
+quiet shaky gasp	3
+quiet shaky sigh	3
+quiet tense gasp	3
+shaky breath out	3
+sharp tense gasp	3
+tense and urgent	3
+tense nasal moan	3
+urgent and tense	3
+faint shaky sigh	2
+hushed and tense	2
+long tense pause	2
+quick shaky gasp	2
+quick tense gasp	2
+short shaky gasp	2
+short tense gasp	2
+soft vocal catch	2
+tiny vocal catch	2
+with mild effort	2
+sharp shaky gasp	1
+brief tense hum	3
+deep shaky sigh	3
+grave and tense	3
+long shaky gasp	3
+soft shaky gasp	3
+soft tense gasp	3
+tense nasal hum	3
+deep shaky gasp	2
+soft shaky sigh	2
+long shaky sigh	1
+sob-like hitch	3
+low and tense	3
+
+## 2語
+
+constricted vocalizations	3
+trembling vocalizations	2
+constricted whimpering	3
+squeezed vocalizations	3
+strained determination	3
+trembling vocalization	2
+wavering vocalizations	2
+strained vocalizations	1
+emotionally quivering	3
+emotionally trembling	3
+squeezed vocalization	3
+trembling exhalations	3
+wavering vocalization	2
+strained vocalization	1
+emotionally wavering	3
+strained exclamation	3
+strained reassurance	3
+wavering exclamation	3
+choked vocalizations	2
+emotionally strained	2
+trembling exhalation	2
+trembling inhalation	2
+trembling whimpering	2
+constricted whimper	3
+forced cheerfulness	3
+playfully effortful	3
+strained excitement	3
+strained inhalation	3
+strained struggling	3
+tense vocalizations	3
+trembling disbelief	3
+wavering hesitation	3
+wavering whimpering	3
+choked vocalization	2
+strained exhalation	2
+strained vocalizing	2
+strained whimpering	2
+constricted grunts	3
+constricted squeak	3
+energetic exertion	3
+frantic struggling	3
+labored inhalation	3
+pained exclamation	3
+shaky vocalization	3
+slightly effortful	3
+slightly quivering	3
+strained disbelief	3
+strained intensity	3
+strained shrieking	3
+strained squealing	3
+tense vocalization	3
+tight vocalization	3
+trembling falsetto	3
+trembling whimpers	3
+wavering disbelief	3
+playfully squeezed	2
+playfully strained	2
+slightly tremulous	2
+strained screaming	2
+trembling delivery	2
+trembling slightly	2
+slightly trembling	1
+choked inhalation	3
+choked stammering	3
+choked vocalizing	3
+constricted groan	3
+constricted grunt	3
+escalating strain	3
+faintly trembling	3
+fluttering giggle	3
+guttural exertion	3
+labored breathing	3
+lightly effortful	3
+playfully exerted	3
+quavering whimper	3
+quietly effortful	3
+quivering whimper	3
+ragged exhalation	3
+ragged inhalation	3
+squeezed delivery	3
+strained coughing	3
+strained falsetto	3
+strained groaning	3
+strained grunting	3
+strained outburst	3
+strained pleading	3
+strained whimpers	3
+trembling chuckle	3
+trembling panting	3
+trembling sighing	3
+trembling sobbing	3
+trembling stammer	3
+tremulous moaning	3
+tremulous whimper	3
+choked whimpering	2
+pained whimpering	2
+slightly wavering	2
+strained delivery	2
+strained shouting	2
+tense realization	2
+wavering delivery	2
+wavering falsetto	2
+slightly strained	1
+trembling whimper	1
+breathy exertion	3
+building tension	3
+choked screaming	3
+constricted gasp	3
+gently effortful	3
+lightly strained	3
+playfully pained	3
+quietly strained	3
+slightly exerted	3
+squeezed whimper	3
+strained chuckle	3
+strained gagging	3
+strained gulping	3
+strained squeaks	3
+strained wailing	3
+struggling groan	3
+tense exhalation	3
+trembling groans	3
+trembling scream	3
+trembling shriek	3
+trembling squeak	3
+trembling squeal	3
+tremulous exhale	3
+wavering moaning	3
+wavering stammer	3
+faintly strained	2
+mildly effortful	2
+shaky whimpering	2
+strained gasping	2
+strained moaning	2
+strained panting	2
+strained sighing	2
+tense inhalation	2
+trembling breath	2
+trembling giggle	2
+wavering whimper	2
+heavily strained	1
+shaky exhalation	1
+shaky inhalation	1
+strained whimper	1
+trembling exhale	1
+trembling inhale	1
+choked coughing	3
+choked groaning	3
+choked grunting	3
+choked whimpers	3
+effortful groan	3
+gently squeezed	3
+gently strained	3
+gravelly strain	3
+gritty shouting	3
+guttural strain	3
+hitching breath	3
+labored sighing	3
+lightly exerted	3
+pained groaning	3
+quavering voice	3
+quivering voice	3
+shuddering gasp	3
+slightly pained	3
+slightly shaken	3
+softly strained	3
+strained crying	3
+strained groans	3
+strained murmur	3
+strained squeak	3
+trembling laugh	3
+trembling moans	3
+trembling shout	3
+trembling sighs	3
+trembling whine	3
+voice quavering	3
+voice quivering	3
+wavering exhale	3
+wavering groans	3
+wavering murmur	3
+wavering squeak	3
+wavering squeal	3
+choked delivery	2
+labored panting	2
+mildly strained	2
+strained breath	2
+strained effort	2
+strained exhale	2
+strained grunts	2
+strained inhale	2
+strained scream	2
+strained shriek	2
+strained squeal	2
+tense disbelief	2
+trembling cries	2
+trembling gasps	2
+trembling groan	2
+voice trembling	2
+wavering scream	2
+wavering shriek	2
+tense narration	1
+trembling voice	1
+breaking voice	3
+choked gagging	3
+choked gasping	3
+choked gulping	3
+choked sniffle	3
+choked stammer	3
+choked stutter	3
+gently exerted	3
+hitched breath	3
+hitching gasps	3
+hushed tension	3
+labored exhale	3
+pained whimper	3
+quietly pained	3
+quivering moan	3
+ragged gasping	3
+squeezed groan	3
+squeezed grunt	3
+strained cough	3
+strained moans	3
+strained voice	3
+trembling plea	3
+trembling sobs	3
+tremulous moan	3
+tremulous sigh	3
+voice catching	3
+voice cracking	3
+wavering moans	3
+wavering pitch	3
+wavering shout	3
+wavering whine	3
+breathy effort	2
+choked sobbing	2
+choked whimper	2
+labored breath	2
+labored inhale	2
+mildly exerted	2
+playful effort	2
+quivering tone	2
+ragged panting	2
+slightly shaky	2
+slightly tense	2
+strained gasps	2
+strained growl	2
+trembling tone	2
+trembling wail	2
+voice breaking	2
+voice wavering	2
+wavering cries	2
+wavering voice	2
+strained cries	1
+strained groan	1
+strained grunt	1
+strained shout	1
+trembling gasp	1
+trembling moan	1
+trembling sigh	1
+wavering groan	1
+breathy hitch	3
+choked breath	3
+choked exhale	3
+choked groans	3
+choked squeak	3
+gasping hitch	3
+glottal catch	3
+hitching gasp	3
+hitching sobs	3
+mildly pained	3
+pained shriek	3
+quavering cry	3
+ragged breath	3
+ragged inhale	3
+shaky sighing	3
+shaky sniffle	3
+shaky sobbing	3
+shaky stammer	3
+slight effort	3
+squeezed moan	3
+squeezed tone	3
+strained gulp	3
+strained roar	3
+strained sigh	3
+strained tone	3
+strained wail	3
+strained yell	3
+strained yelp	3
+tearful hitch	3
+tight whimper	3
+trembling sob	3
+tremulous cry	3
+breathy catch	2
+choked grunts	2
+gentle effort	2
+quietly tense	2
+ragged exhale	2
+shaky breaths	2
+shaky whimper	2
+wavering sigh	2
+wavering tone	2
+wavering wail	2
+shaky panting	1
+strained gasp	1
+strained moan	1
+trembling cry	1
+wavering moan	1
+choked catch	3
+choked cough	3
+choked cries	3
+choked hitch	3
+choked pause	3
+choked sound	3
+choked voice	3
+forced laugh	3
+gritty growl	3
+gritty shout	3
+hitched gasp	3
+hitching sob	3
+pained cries	3
+pained shout	3
+quiet effort	3
+raspy strain	3
+slight catch	3
+squeezed cry	3
+strained hum	3
+strained sob	3
+subtly tense	3
+wavering sob	3
+choked gasps	2
+choked groan	2
+labored gasp	2
+light effort	2
+pained groan	2
+pained grunt	2
+ragged gasps	2
+tense breath	2
+tense exhale	2
+tense inhale	2
+wavering hum	2
+choked grunt	1
+shaky breath	1
+shaky exhale	1
+shaky inhale	1
+strained cry	1
+wavering cry	1
+brief hitch	3
+choked gulp	3
+choked moan	3
+choked sobs	3
+choked yelp	3
+cute effort	3
+gritty tone	3
+mild effort	3
+mock-pained	3
+pained gasp	3
+pained moan	3
+pained yelp	3
+shaky groan	3
+soft effort	3
+tense groan	3
+tense growl	3
+tense grunt	3
+tight groan	3
+tight grunt	3
+vocal catch	3
+vocal hitch	3
+brief catch	2
+shaky gasps	2
+shaky voice	2
+tense pause	2
+choked gasp	1
+ragged gasp	1
+choked off	3
+choked-off	3
+shaky moan	3
+shaky pant	3
+shaky tone	3
+tense moan	3
+tense tone	3
+tight gasp	3
+choked cry	2
+pained cry	2
+tense gasp	2
+choked sob	1
+shaky gasp	1
+shaky sigh	1
+shaky cry	3
+tense hum	3
+choked up	2
+shaky sob	2
+
+## 1語
+
+constricted	2
+fluttering	3
+shuddering	3
+struggling	2
+spasmodic	3
+effortful	1
+quavering	1
+quivering	1
+trembling	1
+tremulous	1
+clenched	3
+exertive	3
+squeezed	2
+strained	1
+wavering	1
+choking	3
+exerted	3
+wincing	3
+labored	2
+forced	3
+gritty	2
+ragged	2
+shaken	2
+choked	1
+pained	1
+shaky	1
+tense	1
+tight	1

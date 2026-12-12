@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
+import { useFrameDraws } from "../frame-draws";
 import { cueTapCounts, cueTapEnd, cueTapMeter, cueTapMoment, cueTapZones, type CueTapRecord, type CueTapTuning } from "./engine";
 import "./engine.css";
 
@@ -114,7 +115,7 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
     const [outcome, setOutcome] = useState<Outcome | null>(null);
     const needle = useRef<HTMLSpanElement>(null);
     const button = useRef<HTMLButtonElement>(null);
-    const draws = useRef(new Set<(view: CueTapView<Outcome>) => void>());
+    const { frames, drawAll } = useFrameDraws<CueTapView<Outcome>>();
     const latest = useRef(props);
     latest.current = props;
     const hintId = useId();
@@ -156,7 +157,7 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
         const view: CueTapView<Outcome> = {
           ms, tapMs: done?.tapMs ?? null, outcome: done?.outcome ?? null, impactAt: done?.impactAt ?? null, endAt: done?.endAt ?? null,
         };
-        for (const draw of draws.current) draw(view);
+        drawAll(view);
         // The field shows the outcome now (its juice drawn above, in the same frame): the host's finish, the rest of the
         // field's picture held, then its result card (★ from the tap).
         if (done && !ended && ms >= done.impactAt) {
@@ -166,10 +167,6 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
       });
     }, [clock, autoTap, decide, end, meter]);
 
-    const frames = useCallback((draw: (view: CueTapView<Outcome>) => void) => {
-      draws.current.add(draw);
-      return () => { draws.current.delete(draw); };
-    }, []);
     const onPointer = (event: PointerEvent) => {
       if (event.button === 0) tap(clock.at(event.timeStamp));
     };

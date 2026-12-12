@@ -242,20 +242,8 @@
 .observation-options { align-items: center; gap: var(--ds-space-1); }
 .observation-marker-toggle { white-space: nowrap; }
 /* 「進む」 on its own row under the toolbar, its wide part (2026-11-14, the phone UI audit: it was the row's smallest
-   button), after 「観光案内をもう一度読む」 where the landmark has a guide (2026-11-13 user decision). */
+   button). */
 .observation-next { display: flex; align-items: stretch; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
-.observation-replay {
-  flex: none;
-  min-height: var(--ds-press);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-note);
-}
 .observation-next .observation-proceed {
   flex: 1 1 auto;
   width: auto;
@@ -275,11 +263,9 @@
   .observation-options { gap: var(--ds-space-1); }
   .observation-marker-toggle { padding-inline: var(--ds-space-1); }
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
-  .observation-replay { padding-inline: var(--ds-space-2); }
 }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .observation-marker-toggle:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
-.observation-replay:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 
 /* More than one photo to look at (2026-11-30, a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
    cards turn (sns.css .sns-turn; none at either end), and a dot per photo at its foot on a smoke pill (the place's pill's

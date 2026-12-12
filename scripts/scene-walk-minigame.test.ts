@@ -9,17 +9,17 @@ import type { MiniGameUse } from "../src/minigames/uses";
 // The build's checks of a line's # minigame: (docs/13 3.4): a choice set of the game's outcomes right after its line,
 // each always choosable, 「おまかせ」 that leads on, and any scene the walk reads but a confession date.
 
-const context = { effectIds: [], backgroundIds: [], emotionIds: ["neutral"] };
+const context = { backgroundIds: [], emotionIds: ["neutral"] };
 const top = "INCLUDE modules.ink\n-> DONE\n";
 const outcomes = ["six", "over_wall", "edge", "bowled", "no_swing"];
 const choices = (prefix = "", extra: Record<string, string> = {}) =>
   outcomes.map((outcome) => `* [Ball: ${outcome} # option: ${prefix}${outcome}]\n${extra[outcome] ?? ""}    ${outcome}\n`).join("");
 
 function walk(body: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}) {
-  const source = `${top}\n=== smp_x_date ===\n# scene: talk\n# at: visit x\n# priority: +1\n${body}`;
+  const source = `${top}\n=== smp_x_date ===\n# scene\n# at: scene x\n# priority: +1\n${body}`;
   const file = readPlaceFile("places/smp_x_tower", source);
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
-  const scene = placeScenes({ file, compiled, mains: [], landmarkCity: () => "x" })[0].entry;
+  const scene = placeScenes({ file, compiled, landmarkCity: () => "x", folderCityId: "x" })[0].entry;
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
     ...(scene.when ? { when: scene.when } : {}), itemIds: [], memoryIds: [], ...extra });
 }
@@ -124,14 +124,14 @@ describe("a line's # minigame: in the scene walk", () => {
     const compiled = compileInk(source, "places/smp_x_arena.ink", { [MODULES_FILE]: MODULES_INK });
     expect(() => walkScene({ compiled, start: "smp_x_battle", label: "smp_x_battle", context, conds: [], options: [], itemIds: [], memoryIds: [],
       variables: { call_arg: 0, quiz_correct: false, answer_correct: false, battle_score: 0, reasoning_action: "", evidence_result: "" },
-      battle: { quizzes: 1 } })).toThrow("comes right before a quiz's or reasoning's call");
+      calls: { quizzes: 1 } })).toThrow("comes right before a quiz's or reasoning's call");
   });
 
   it("reports each use it meets once per path, with its scene, knot and tag", () => {
     const uses: MiniGameUse[] = [];
     walk(`# minigame: cricket_batting auto edge\nBowl.\n${choices()}- -> END\n`, {
-      scene: { id: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
-    expect(uses[0]).toEqual({ sceneId: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower", knot: "smp_x_date", game: "cricket_batting",
+      scene: { id: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
+    expect(uses[0]).toEqual({ sceneId: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower", knot: "smp_x_date", game: "cricket_batting",
       auto: "edge", line: "Bowl." });
   });
 
@@ -139,8 +139,8 @@ describe("a line's # minigame: in the scene walk", () => {
     const people = [{ id: "smp_x_toma", cityId: "x", nameJa: "トーマ", characterId: "smp_x_toma_art" }];
     const uses: MiniGameUse[] = [];
     walk(`# speaker: smp_x_toma\nBowl to me.\n# minigame: cricket_batting auto edge\n# speaker: narrator\nBowl.\n${choices()}- -> END\n`, {
-      context: { ...context, personIds: ["smp_x_toma"] }, stage: { kind: "talk", people },
-      scene: { id: "smp_x_date", kind: "talk", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
+      context: { ...context, personIds: ["smp_x_toma"] }, stage: { people },
+      scene: { id: "smp_x_date", kind: "scene", storyId: "places/smp_x_tower" }, onMiniGame: (use) => uses.push(use) });
     expect(uses[0]?.person).toBe("smp_x_toma_art");
   });
 });

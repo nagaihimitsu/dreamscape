@@ -1,7 +1,7 @@
 import { DEBUG_MODE_KEY } from "../../src/app/debug-mode";
 import { journeyFilesShip } from "../../src/content/journey-catalog";
 import { debugQueryString } from "../../src/dev/debug-query";
-import { allStorage, bothStorages, expect, expectNoDebugCode, generated, journeyCatalog, ops, test, tier, type Page } from "./helpers";
+import { allStorage, bothStorages, expect, expectNoDebugCode, generated, isPackPath, journeyCatalog, ops, test, tier, type Page } from "./helpers";
 
 // User decision 2026-11-08: anyone can turn Debug mode on in ゲームの設定 (≡メニュー) with the password 「adminmode」
 // (not a secret: anyone may see it; it only prevents turning it on by accident). While it is on,
@@ -16,9 +16,12 @@ import { allStorage, bothStorages, expect, expectNoDebugCode, generated, journey
 /** Debug is loaded only when opened (a lazy chunk): it gets a page load's time. */
 const debugTimeout = 30_000;
 
+/** The date's replies (a date is a scene since docs/17 stage 4b). */
+const repliesOf = (page: Page) => page.getByTestId("encounter-screen").locator("[data-choice]");
+
 /** Tap the line on until the date offers its replies. */
 async function readUntilReplies(page: Page) {
-  const replies = page.getByTestId("date-choice");
+  const replies = repliesOf(page);
   for (let step = 0; step < 60 && !(await replies.first().isVisible()); step++) {
     await ops.settled(page);
     await page.getByTestId("dialogue-text").click();
@@ -35,7 +38,9 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
   const requested: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.origin === new URL(baseURL!).origin && ["script", "stylesheet"].includes(request.resourceType())) requested.push(url.pathname);
+    // The game's scripts and stylesheets, and the journeys' packs (plain files it fetches).
+    if (url.origin === new URL(baseURL!).origin && (["script", "stylesheet"].includes(request.resourceType()) || isPackPath(url.pathname)))
+      requested.push(url.pathname);
   });
   await ops.startJourney(page);
   // (The game's own セーブ・ロード has the way into 「オフラインで遊ぶ」; Debug's has none: below.)
@@ -116,7 +121,7 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
     progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" })}`);
   await expect(page.getByTestId("debug-session")).toBeVisible({ timeout: debugTimeout });
   await readUntilReplies(page);
-  await page.getByTestId("date-choice").first().click();
+  await repliesOf(page).first().click();
   const strip = page.getByTestId("relationship-change");
   await expect(strip).toContainText(/(親しさ|信頼|恋愛の意識) [+−]\d+（−?\d+→−?\d+）/u);
   await expect(strip).toContainText(/反応：噛み合った（噛み合う確率 \d+%）/u);
@@ -162,7 +167,8 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
 test("production Debug opens the cities of a journey players cannot open yet without a file the build left out", { tag: tier.prod }, async ({ page }) => {
   test.setTimeout(120_000);
   await page.addInitScript((key) => localStorage.setItem(key, "on"), DEBUG_MODE_KEY);
-  const authored = new Set(generated<{ episodes: { cityId: string }[] }>("progression/journey.json").episodes.map((episode) => episode.cityId));
+  // The cities with scenes of their own (an authored story, not 仮の場面).
+  const authored = new Set(generated<{ scenes: { cityId?: string }[] }>("../scenes.json").scenes.flatMap((scene) => scene.cityId ?? []));
   const images = () => page.evaluate(() => [...document.images].map((image) => ({ src: image.src, complete: image.complete })));
   let opened = 0;
   for (const journey of journeyCatalog().journeys.filter((item) => !journeyFilesShip(item))) {

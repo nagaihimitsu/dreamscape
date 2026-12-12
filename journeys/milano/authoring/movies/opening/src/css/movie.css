@@ -1,0 +1,22 @@
+/* Fonts: SIL Open Font License 1.1 (fonts/OFL-*.txt). Subsets of the @fontsource files holding only the
+   characters the movie draws (src/tools/make_fonts.py makes them). */
+@font-face { font-family: "Noto Sans JP"; font-weight: 500; font-display: block; src: url(../fonts/noto-sans-jp-500-subset.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-weight: 700; font-display: block; src: url(../fonts/noto-sans-jp-700-subset.woff2) format("woff2"); }
+@font-face { font-family: "Klee One"; font-weight: 600; font-display: block; src: url(../fonts/klee-one-600-subset.woff2) format("woff2"); }
+
+html, body { margin: 0; background: #000; }
+body { overflow: hidden; }
+#fit { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; transform-origin: 0 0; }
+#stage { display: block; width: 720px; height: 1280px; }
+
+/* ?guide=1: where the game's skip button sits (red: the asked zone; blue: both buttons on a 9:16 phone) */
+#guides { display: none; position: absolute; inset: 0; pointer-events: none; }
+body.guide #guides { display: block; }
+#g_skip { position: absolute; left: 540px; top: 0; width: 180px; height: 102px; outline: 2px dashed rgba(200, 0, 60, 0.7); }
+#g_buttons { position: absolute; left: 216px; top: 0; width: 504px; height: 126px; outline: 2px dotted rgba(0, 90, 200, 0.6); }
+
+/* preview in a browser (not used when frames are captured) */
+#controls { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: rgba(0, 0, 0, 0.7); color: #fff; font: 14px/1.2 system-ui, sans-serif; }
+#controls[hidden] { display: none; }
+#controls input { flex: 1; }
+#controls button { min-width: 64px; min-height: 36px; }

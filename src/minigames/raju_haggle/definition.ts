@@ -61,9 +61,11 @@ export const rajuHaggle = defineMiniGame({
   quietScene: false,
   art: [],
   artSlots: [
-    { id: "raju_glad", kind: "sprite", labelJa: "地図を両手で差し出して、にっと笑うラージューの全身（立ち絵の画風、背景は透明）" },
-    { id: "raju_unsure", kind: "sprite", labelJa: "地図を持ったまま、口をきゅっと結んで考えるラージューの全身（立ち絵の画風、背景は透明）" },
+    { id: "raju_glad", kind: "sprite", labelJa: "広げた地図を頭の横に掲げ、片手を腰に当てて得意げに笑うラージューの全身（立ち絵の画風、背景は透明）" },
+    { id: "raju_unsure", kind: "sprite", labelJa: "地図を両手で低く持ち、目をそらして口を波に結ぶラージューの全身（立ち絵の画風、背景は透明）" },
     { id: "raju_sulky", kind: "sprite", labelJa: "地図を胸に抱えて、頬をふくらませたラージューの全身（立ち絵の画風、背景は透明）" },
+    { id: "raju_back", kind: "sprite", labelJa: "地図を脇にはさみ、背を向けて絵の左の奥へ歩き出すラージューの全身（立ち絵の画風、背景は透明。左右を返さずに出す）" },
+    { id: "raju_peek", kind: "sprite", labelJa: "背を向けたまま、肩越しにこちらを振り返るラージューの全身（raju_back と同じ向き・大きさ。左右を返さずに出す）" },
   ],
   load: () => import("./play"),
 });
