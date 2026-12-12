@@ -3,9 +3,7 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
 /**
  * The text form of a condition, as Ink's head tags (`# when: item smp_x held`) and a scene's
  * `cond("…")` write it: one part, optionally after `not`. It becomes the JSON condition of
- * condition-schemas.ts. Every part of the table below is read; a part planned for a later stage
- * (LATER_PARTS, condition-schemas.ts; none now) would be refused with its stage, since it could
- * never be true until then.
+ * condition-schemas.ts. Every part of the table below is read.
  *
  * | text | JSON leaf |
  * |---|---|
@@ -36,8 +34,6 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `liked <post>` (the player likes the SNS post now; 2026-11-26) | `snsLiked` |
  * | `count <name> >= 3` / `count <name> <= 2` (a count the scenes add to with `# on_done: count`; docs/17 stage 2b) | `count` |
  */
-const LATER_PARTS: Record<string, number> = {};
-
 const whole = (value: string) => (/^[1-9][0-9]*$/u.test(value) ? Number(value) : undefined);
 /** A whole number as written: 0, or with a sign for a negative relationship value. */
 const integer = (value: string) => (/^(?:0|-?[1-9][0-9]*)$/u.test(value) ? Number(value) : undefined);
@@ -122,8 +118,6 @@ function leafOf(words: string[]): Condition {
       return days.some(Number.isNaN) ? fail("weekday 5,6 (Monday is 0)") : { weekday: days };
     }
   }
-  if (part in LATER_PARTS)
-    throw new Error(`Condition part "${part}" is not available yet (stage ${LATER_PARTS[part]}): until then it is never recorded, so it could never be true`);
   throw new Error(`Unknown condition part: ${part}`);
 }
 
