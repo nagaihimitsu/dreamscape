@@ -11,9 +11,9 @@ permissions:
 
 concurrency:
   # Started by hand only, so every run gets a group of its own (its run id)
-  # and always finishes; the pull_request parts below never apply.
-  group: e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # and always finishes.
+  group: e2e-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   e2e:
@@ -38,6 +38,18 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v5
+        with:
+          # Everything but the originals of the character pictures (authoring/characters/ and each journey's
+          # authoring/characters/: the lossless PNGs of the standing pictures and the hand-run tools beside them, about
+          # 410 MB of the about 990 MB tree). The build and the tests never read them: the game serves the WebP copies
+          # in public/ and the journeys' content/, which `npm run images:optimize`, run by hand, makes from them. With
+          # sparse-checkout, actions/checkout fetches with --filter=blob:none, so the left-out files are not downloaded.
+          # The same lines stand in every workflow (docs/10_DEVELOPMENT_CHECKS.md「CI（GitHub Actions）」).
+          sparse-checkout: |
+            /*
+            !/authoring/characters/
+            !/journeys/*/authoring/characters/
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:

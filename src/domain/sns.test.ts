@@ -111,7 +111,7 @@ describe("the SNS", () => {
     const { sleepAtHotel } = await import("./travel-game");
     const evening = restore(applyPlayerAction(cityStart("mihon"), at(1, 19 * 60, datePlayed)));
     expect(evening.sns?.posts).toEqual([]);
-    const rested = sleepAtHotel(evening, "walk", evening.revision);
+    const rested = sleepAtHotel(evening, "walk", evening.revision, null);
     expect(rested.sns?.posts.map((post) => [post.id, post.day, post.minute])).toEqual([[P1, 1, 19 * 60]]);
   });
 

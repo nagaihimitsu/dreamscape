@@ -5,6 +5,7 @@ import { GlossaryEntryDialog } from "./LineEntryDialog";
 import { glossaryBook, glossaryProgress, glossaryProgressSpoken } from "./glossary-book";
 import "./glossary.css";
 import { served } from "../../components/served";
+import { derivedImagePath } from "../../content/derived-images";
 import { t } from "../../i18n";
 
 const photoOf = (term: ListedTerm) => tourismAssets.find((asset) => asset.id === term.imageId);
@@ -12,7 +13,8 @@ const photoOf = (term: ListedTerm) => tourismAssets.find((asset) => asset.id ===
 /**
  * 「旅の図鑑」, the page of ≡メニュー's 「ノート」 (NoteDialog.tsx; its own item 2026-11-13, one dialog with 英語ノート since
  * 2026-11-20): the journey's terms as small cards by group (glossary-book.ts), with how
- * far the save has come (「12 / 30」). A term met shows its photo and name (「NEW」 on one met since 旅の図鑑 was last
+ * far the save has come (「12 / 30」). A term met shows its photo (the square `thumb` content:build makes: the original
+ * may be 1920 px for a tile of about 80, 2026-12-11) and name (「NEW」 on one met since 旅の図鑑 was last
  * opened, `newIds`); a term not met yet is an empty card with neither. A card opens larger in its own dialog: the photo
  * whole, the name with its reading or other name, its group and the line, 「閉じる」 in its title bar, over the note,
  * which it closes back to. The photo's credit is not shown here (2026-11-15 user decision): ゲームの設定 →
@@ -42,7 +44,7 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
               {isMet || revealAll
                 ? <button type="button" className="glossary-card" data-testid={`glossary-card-${term.id}`} data-met={isMet || undefined}
                   onClick={() => setOpened({ term, met: isMet })}>
-                  <span className="glossary-card-photo">{photo && <img src={served(photo.path)} alt="" loading="lazy" decoding="async" />}</span>
+                  <span className="glossary-card-photo">{photo && <img src={served(derivedImagePath(photo, "thumb"))} alt="" loading="lazy" decoding="async" />}</span>
                   <span className="glossary-card-name">{term.nameJa}</span>
                   {isNew && <><span className="glossary-card-new" aria-hidden="true">NEW</span><span className="sr-only">{t("、新しい言葉")}</span></>}
                   {!isMet && <span className="glossary-card-unmet">{t("未入手")}</span>}
