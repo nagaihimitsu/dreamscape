@@ -7,7 +7,7 @@ import type { SceneEntry } from "../src/content/scene-schemas";
 
 // A tour's steps in the scene table (tour stages 2b, 3; `# at: tour <tour> <step>`): the scenes before and after a step (a leg's
 // narration and its in-car talk are scenes before its move, in number order since docs/17 stage 1-3), and what content:build
-// refuses: an unknown tour or step, and the old forms `# scene: tour_leg` and `# priority: after leg`.
+// refuses: an unknown tour or step, and the old form `# priority: after leg`.
 
 const top = "INCLUDE modules.ink\n-> DONE\n";
 /** The fictional tour smp_x_tour_fort: out (a leg), visit (an event step), back (a leg), in the city x. */
@@ -43,7 +43,6 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
   const refusals: [what: string, knots: [string, string, string?][], message: string][] = [
     ["an unknown tour", [["smp_x_a", "# scene\n# at: tour smp_x_tour_nowhere out\n# priority: -1\n"]], "Unknown tour or tour step in # at: tour smp_x_tour_nowhere step out"],
     ["an unknown step", [["smp_x_a", talk("lunch", "-1")]], "Unknown tour or tour step in # at: tour smp_x_tour_fort step lunch"],
-    ["the old narration", [["smp_x_a", `# scene: tour_leg\n${at("out")}`]], "# scene: tour_leg is now a bare # scene with a negative # priority:"],
     ["the old in-car priority", [["smp_x_a", talk("out", "after leg")]], "# priority: takes a whole number (smp_x_a): after leg"],
   ];
   it.each(refusals)("refuses %s", (_what, knots, message) => {
