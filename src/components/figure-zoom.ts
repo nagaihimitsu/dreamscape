@@ -6,7 +6,7 @@ import type { CharacterAsset } from "../content/character-assets";
  * people on stage are seen from about the thighs up, not whole. A figure's box grows by the scene's `--vn-zoom`
  * (stage-cast.css: larger alone, less in a group, 1 for the scene's first line, which shows them whole)
  * and comes down so that the top of its picture stays where it was: the head never rises past where it stood whole, so
- * it is never cut under the header (2026-11-25: held by the eyes, a cap rose into the header's edge on an iPhone); the
+ * it is never cut under the header (held by the eyes, a cap would rise into the header's edge on an iPhone); the
  * face comes a little down and the feet go below the window. The box grows in the layout, never by a transform, so a
  * moving picture (LivePortrait, its canvas sized from the box) and a still one are drawn sharp at the size they are seen.
  */

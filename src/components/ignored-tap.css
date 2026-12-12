@@ -1,4 +1,4 @@
-/* The ring of a tap the game ignores for a moment (2026-11-13; ignored-tap.ts): faint, at the tap's point, over
+/* The ring of a tap the game ignores for a moment (ignored-tap.ts): faint, at the tap's point, over
    everything and taking nothing (pointer events none), gone in 0.42 s. A light ring with a dark edge reads on a photo
    and on paper alike. Reduced motion (the system's and 「演出を短縮する」, read as it is made): it fades in place. */
 .ignored-tap {

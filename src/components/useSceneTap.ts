@@ -69,7 +69,7 @@ export function useSceneTap({ active, onResult, ...state }: Omit<SceneTapState, 
     if (step === "result") onResult?.();
     else if (step === "line") line.current?.activate();
     // A tap that would read on but comes the moment after a press (its double tap's second): a faint ring where it
-    // landed says it was heard and ignored (2026-11-13, ignored-tap.ts).
+    // landed says it was heard and ignored (ignored-tap.ts).
     else if (settling && point && sceneTapStep(target, scene, { ...tap, settling: false })) showIgnoredTap(point.x, point.y);
   }
   const readFromPage = useRef(read);
