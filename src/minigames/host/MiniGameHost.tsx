@@ -334,7 +334,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         timersHere.push(window.setTimeout(() => playSound("applause"), still ? 0 : 3 * MINI_GAME_STAR_STEP_MS));
     }
     // 「次へ」 by itself only while the page is seen: a hidden page waits, and the card's time starts again as it comes back
-    // (2026-11-30: it went on unseen, and the card's ★ and word were never seen), as practice's cut-in waits.
+    // (else it would go on unseen, and the card's ★ and word never be seen), as practice's cut-in waits.
     let advance: number | undefined;
     const waitToAdvance = () => {
       window.clearTimeout(advance);
@@ -467,7 +467,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   };
   const isQuit = (event: SyntheticEvent) => (event.target as Element | null)?.closest?.("[data-minigame-quit], .minigame-result");
   const onLayerPointer = (event: PointerEvent) => {
-    // 「おまかせ」: a tap anywhere skips to its outcome (2026-11-13: less waiting).
+    // 「おまかせ」: a tap anywhere skips to its outcome (less waiting).
     if (event.button !== 0 || isQuit(event) || endedRef.current || paused || auto === null) return;
     if (runRef.current && performance.now() - runRef.current.startedAt < MINI_GAME_START_GUARD_MS) return;
     end(auto);

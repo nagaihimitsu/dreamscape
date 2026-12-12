@@ -16,7 +16,7 @@ import { defineMiniGame } from "../contract";
  * (it arrives sooner than its pace said). Taps at them are far early: Abbas takes the rope (「まだだ。貸しな」), and the
  * card's score names the fake-out (「旗のはためきで引いた」「消えた風で引いた」「波で引いた」).
  *
- * Practice (2026-11-16: shorter and simpler than the real haul, never its rehearsal): the `warmup` key, one plain patch
+ * Practice (2026-11-16 user decision: shorter and simpler than the real haul, never its rehearsal): the `warmup` key, one plain patch
  * that comes straight across and arrives (rules.ts FELUCCA_WARMUP, about 2.9 s), wider windows; no pennant, no fake, no
  * boat, nothing said.
  *

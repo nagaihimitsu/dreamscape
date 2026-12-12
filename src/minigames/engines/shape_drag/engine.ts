@@ -72,7 +72,7 @@ export const shapeDragTuningSchema = z.object({
    */
   /**
    * The play ends at this time from its start, whatever has been rolled (a skin with neither a hand nor a clock from the
-   * start: an untouched play is never left waiting; roti's practice, 2026-11-16). Not with a hand (its endMs ends it).
+   * start: an untouched play is never left waiting; roti's practice). Not with a hand (its endMs ends it).
    */
   endMs: z.number().int().positive().optional(),
   hand: z.object({

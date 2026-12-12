@@ -4,7 +4,7 @@ import { t } from "../../i18n";
 
 /**
  * `baraat_dance` (a skin of `rhythm_tap`): the Jaipur finale's last moment, dancing in the groom's procession. The
- * band's drum counts four (taps then are not counted), then plays dance phrases (round 3, 2026-11-14): four on the beat,
+ * band's drum counts four (taps then are not counted), then plays dance phrases: four on the beat,
  * the 3-3-2 groove (one off the beat), a double-time burst, a break (the band stops: two rests not to tap), three at the
  * faster 108 and a stop, and the finale (the groove again, then the big 「ドン・ドン」); the player taps 「踊る」 on each
  * beat and holds still at the rests. Most beats met with few extra taps is `in_step` (a tap at a rest is an extra tap);

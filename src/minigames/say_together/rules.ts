@@ -3,10 +3,10 @@ import { rhythmTapEnd, rhythmTapFairness, type RhythmTapRecord, type RhythmTapTu
 import { t } from "../../i18n";
 
 // Saying it together (docs/13 2.4): a rhythm_tap skin. She counts 「せー」「の」 on a steady beat and says the four words
-// after it (ヤートリーガン、クリプヤー、ディヤーン、デーン！) the way the phrase is said (round 3, 2026-11-14): the first on
+// after it (ヤートリーガン、クリプヤー、ディヤーン、デーン！) the way the phrase is said: the first on
 // the beat after 「の」, then her own rhythm: she stretches the long first word (the second comes a little late), catches
 // up (the third a little quick), holds its long syllable and takes a breath before the last. The player says each with a
-// tap on her word. The story takes the first word, as before the four words (group2 S4, 2026-11-14): on her beat the two
+// tap on her word. The story takes the first word (group2 S4): on her beat the two
 // voices overlap (together); before it, the player's voice comes alone first (early, from 「せー」 on); after it, hers
 // comes alone first (late, until the play ends); no tap at all: she says them alone (silent). The result card's ★ and
 // score count the words said together: one tap inside a word's window (a second tap on the same word is no longer
@@ -21,7 +21,7 @@ import { t } from "../../i18n";
 export type SayTogetherOutcome = "together" | "early" | "late" | "silent";
 /**
  * The game's keys: practice's warm-up (the definition's practice sets it; never in a story's tag), and the story's own four
- * words (`words a/b/c/d`, 2026-11-30: another trip's phrase; without it, the first use's).
+ * words (`words a/b/c/d`: another trip's phrase; without it, the first use's).
  */
 export type SayTogetherParams = { warmup?: "yes"; words?: string };
 export type SayRecord = RhythmTapRecord;
@@ -34,11 +34,11 @@ export const SAY_COUNT_BEATS = 2;
  * comes on the beat after 「の」), her phrasing after it: the second word this much later than a beat (she stretches
  * ヤートリーガン), the third this much sooner (she catches up), and before the last her held syllable (ディヤーーン) and
  * a breath, each this much on top of a beat; each word's window (two voices starting this close sound as one; wider
- * after her word: a phone's touch and screen land a tap late, group2's playtest of 2026-11-13: −110/+170 for the first
- * word, the story's), the later words' late side (the ★ only: +200, so a slow phone is not marked down on them;
- * 2026-11-14), and how long after the last word the play ends at the latest. Her words come 0.87, 0.52 and 1.25 s apart
- * after a 0.65 s count. Round 3's bots (measured when it was tuned): the first word as before; all four together for about four in
- * five average players and a third of careless ones (a sweet moment, not a test: 2026-11-14).
+ * after her word: a phone's touch and screen land a tap late, group2's playtest: −110/+170 for the first
+ * word, the story's), the later words' late side (the ★ only: +200, so a slow phone is not marked down on them),
+ * and how long after the last word the play ends at the latest. Her words come 0.87, 0.52 and 1.25 s apart
+ * after a 0.65 s count. The bots (measured when it was tuned): all four together for about four in
+ * five average players and a third of careless ones (a sweet moment, not a test).
  */
 export const SAY_NUMBERS = {
   settleMs: 1000,
@@ -109,7 +109,7 @@ export function sayGame(numbers: SayNumbers = SAY_NUMBERS): SayGame {
 }
 
 /**
- * Practice's warm-up numbers (fixed; 2026-11-16): a short breath before the count (a tap in it is no tap; past the
+ * Practice's warm-up numbers (fixed): a short breath before the count (a tap in it is no tap; past the
  * start's double-tap guard), the count's even beat (100 a minute: its own, not her 92), both words on that beat after
  * it, and one wide window for both (wider than the real play's on both sides); the play ends this long after the last.
  * Her words come at 1.8 and 2.4 s: the warm-up is over by about 2.4–2.7 s (the real play: about 5 s).

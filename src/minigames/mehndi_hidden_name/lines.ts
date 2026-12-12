@@ -25,8 +25,8 @@ export const AGAIN_JA = t("そこでもないよ。次も外れたら、教え�
 export const HINT_JA = t("このへん、かな");
 /**
  * Her hand as the hot and cold: the lamp near the writing (she knows it is there / she does not), held long elsewhere.
- * They come again, in turn, each time the lamp comes near again or rests on another place again (2026-11-14 playtest: once
- * each, a long sweep went silent), at most once in the field's TELL_AGAIN_MS.
+ * They come again, in turn, each time the lamp comes near again or rests on another place again (once
+ * each, a long sweep would go silent), at most once in the field's TELL_AGAIN_MS.
  */
 export const NEAR_KNOWS_JA = [t("ふふ……どうかな"), t("……さあ、どうでしょう"), t("あ、そこは……ううん、なんでもない")] as const;
 export const NEAR_WONDERS_JA = [t("ん？　そこ、何か……"), t("え、そこ？　何かある？"), t("……そこだけ、模様がこみいってる")] as const;

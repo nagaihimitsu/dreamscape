@@ -155,7 +155,7 @@
 }
 @keyframes mg-mehndi-hidden-name-found { 50% { filter: drop-shadow(0 0 4px var(--mehndi-hidden-name-mg-mehndi-hidden-name-found-shadow-1)) brightness(1.5); } }
 /* The lamp near the writing: her hand twitches as her fingers curl in (each time it comes near), enough to see on a phone
-   (2026-11-14 playtest: a 0.8° twitch went unnoticed); with less motion, it only stays a little curled while near. */
+   (a 0.8° twitch goes unnoticed); with less motion, it only stays a little curled while near. */
 .mg-mehndi-hidden-name-palm[data-near] :is(.mg-mehndi-hidden-name-dark, .mg-mehndi-hidden-name-lit) {
   transform-origin: 50% 100%;
   animation: mg-mehndi-hidden-name-twitch 520ms ease-out both;
