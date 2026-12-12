@@ -29,7 +29,7 @@ function GuardedButton({ wait, action, className, onPress }: { wait: boolean; ac
 function Notice({ notice }: { notice: OfflineNotice }) {
   return <>
     <p className="offline-notice" role={notice.role} tabIndex={-1}>{notice.text}</p>
-    {notice.reload && <button type="button" className="secondary offline-reload" onClick={() => window.location.reload()}>{t("ページを読み込み直す")}</button>}
+    {notice.reload && <button type="button" className="secondary is-small offline-reload" onClick={() => window.location.reload()}>{t("ページを読み込み直す")}</button>}
   </>;
 }
 
@@ -56,7 +56,7 @@ function Row({ id, heading, row, wait, onAction }: {
     {row.progress && <progress className="offline-progress" max={row.progress.total} value={row.progress.done} aria-labelledby={headingId} aria-describedby={lineId} />}
     {row.notice && <Notice notice={row.notice} />}
     {main && <div className="offline-actions">
-      <GuardedButton key="main" wait={wait || changed} action={main} className={main.id === "remove" ? "text-button delete-entry" : "secondary"} onPress={() => onAction(main.id)} />
+      <GuardedButton key="main" wait={wait || changed} action={main} className={main.id === "remove" ? "text-button delete-entry" : "secondary is-small"} onPress={() => onAction(main.id)} />
       {others.map((action) => <GuardedButton key={action.id} wait={wait || changed} action={action} className="text-button delete-entry" onPress={() => onAction(action.id)} />)}
     </div>}
   </section>;

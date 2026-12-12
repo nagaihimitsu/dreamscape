@@ -209,10 +209,12 @@ Dreamscape の見た目（形・色・字・数値）の決まりの元になる
 | ダイアログ | `.modal.ds-glass`（`Modal.tsx`） | ガラス・角 `large`・影 `--ds-shadow`・中の余白 16px（`--modal-pad-top`・`--modal-pad-inline`。スマホも同じ）・幅 `--ds-width-narrow`（560px）・高さの上限は画面の高さ−24px。周りに場面を12px以上残す |
 | 広いダイアログ・画面いっぱいのダイアログ | `.modal.is-wide`・`.modal.is-full` | 広い：幅 `--ds-width`（680px。大きな地図・写真・手がかり帳）。いっぱい：画面の幅と高さ・余白なし・角なし（エンドロール・ミニゲーム集の遊ぶ画面） |
 | 行のあるダイアログ | `.modal.is-framed` | 見出しの帯・ひとりでスクロールする本文・足元の答えの行を縦に並べ、ダイアログ自身の余白はなし。各行が左右に 16px をとる（オフライン・古い保存データの整理・手がかり帳） |
-| 主ボタン（煙ったガラス） | `.primary` | 地 `--ds-action-fill`・角 `pane`・高さ `large`（56px）・余白 16px 24px・字 `body` |
-| 明るい押す札 | `.secondary` | 地 `--ds-surface`・縁 `--ds-edge` の透明・影 `--ds-press-shadow`・角 `pane`・字 `body` |
-| 四角い道具ボタン | `.ds-icon-button` | 明るい押す札の形・44px 角・印の字 `heading`（22px） |
-| 切り替え（タブ） | `.ds-tab` | 明るい押す札の形・高さ `small`（44px）・字 `body` の太字。選んだ方（`aria-pressed`・`aria-selected`）は主ボタンと同じ煙ったガラス |
+| 主ボタン（煙ったガラス） | `.primary` | 地 `--ds-action-fill`・角 `pane`・高さ `large`（56px）・余白 16px 24px・字 `body`。画面ごとに角や高さを変えない（旅の思い出の「次の旅へ」もオフラインの答えもこの形） |
+| 小さな主ボタン | `.primary.is-compact` | 高さ `--ds-press`（48px）・余白 8px 16px。ダイアログの足元で選ぶ札と並ぶ戻る操作だけ（手がかり帳の「推理に戻る」） |
+| 明るい押す札 | `.secondary` | 地 `--ds-surface`・縁 `--ds-edge` の透明・影 `--ds-press-shadow`・角 `pane`・字 `body`。ダイアログの「× 閉じる」・≡メニューの項目・行き先の移動手段・観察の「印」もこの札で、画面のスタイルシートは並べ方と字の大きさだけを書く |
+| 小さな明るい押す札 | `.secondary.is-small` | 高さ `small`（44px）・余白 8px 12px・外の余白なし・字 `body`。並べた札や行の中の札（旅の記録の音楽室・ミニゲーム集・エンドロール・前の旅の思い出、旅の思い出の見返す操作、セーブの枠の開く・セーブ、その街ですることの出発、オフラインの行の操作） |
+| 四角い道具ボタン | `.ds-icon-button` | 明るい押す札の形・44px 角・印の字 `heading`（22px）。写真の拡大・縮小・元に戻す、アルバムと手がかり帳のページの ‹ ›、地図の「大きく」（字を小さく下に添える） |
+| 切り替え（タブ） | `.ds-tab` | 明るい押す札の形・高さ `small`（44px）・字 `body` の太字。選んだ方（`aria-pressed`・`aria-selected`）は主ボタンと同じ煙ったガラス。セーブ・ロード、ノートのページ、旅の記録の「SNS・写真」 |
 | 一覧の行 | `.ds-row` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`（灰色3）・角 `control`（16px）・余白 8px 12px・高さ `small`。選んだ行は選んだ地に `--ds-ink` の縁 |
 | 小さな札（チップ） | `.ds-chip`・`.ds-chip.is-dark` | 丸・字 `small`（12px）の太字・余白 4px 8px。明るい地と、写真の上の煙ったガラス |
 | 入力欄・選ぶ欄 | `.ds-field` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`・角 `control`・高さ `--ds-press`（48px）・余白 8px 16px・字 `body` |

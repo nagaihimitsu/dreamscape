@@ -51,7 +51,7 @@ export function NoteDialog({ pages, tab, onTab, learnedWords = [], glossary, clu
       eyebrow={clues && clueBookPlace(clues)} onClose={onClose}
       closeTestId={clues ? "cluebook-close" : "note-close"}>{noteName(pages)}</ModalTitle>
     {pages.length > 1 && <div className="note-tabs" role="group" aria-label={t("ノートのページ")}>
-      {pages.map((page) => <button key={page} type="button" className="fx-host" aria-pressed={shown === page}
+      {pages.map((page) => <button key={page} type="button" className="ds-tab fx-host" aria-pressed={shown === page}
         data-testid={`note-tab-${page}`} onClick={() => onTab(page)}>
         {NOTE_PAGE_NAMES[page]}{newPages.includes(page) && shown !== page && <NewDot label={t("新しい項目あり")} />}
       </button>)}

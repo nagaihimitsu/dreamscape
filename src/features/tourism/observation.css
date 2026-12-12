@@ -127,23 +127,7 @@
   gap: var(--ds-space-2);
   padding-block: var(--ds-space-3);
 }
-/* Zoom, reset, markers and 進む: secondary pressables on the page (§2.3). */
-.observation-controls button {
-  min-width: var(--ds-press);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-heading);
-}
-.observation-controls button:disabled {
-  opacity: 1;
-  border-color: transparent;
-  background: var(--ds-disabled-bg);
-  color: var(--ds-disabled-ink);
-  box-shadow: none;
-}
+/* Zoom and 全体: the square tools (.ds-icon-button, 44 px as every page's arrows); 全体 says its word. */
 .observation-controls output {
   min-width: 3.5em;
   font-size: var(--ds-text-note);
@@ -159,14 +143,12 @@
   justify-content: flex-end;
   margin: -4px 0 var(--ds-space-2);
 }
+/* 印 on/off: a secondary pressable (.secondary), small and at its words' width. */
 .observation-marker-toggle {
+  width: auto;
   min-height: var(--ds-press-small);
+  margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
   font-size: var(--ds-text-small);
 }
 
@@ -183,9 +165,6 @@
   .observation-controls {
     gap: var(--ds-space-1);
     padding: var(--ds-space-2) 0;
-  }
-  .observation-controls button {
-    min-width: var(--ds-press-small);
   }
   .observation-controls output {
     min-width: 2.8em;
@@ -264,8 +243,6 @@
   .observation-marker-toggle { padding-inline: var(--ds-space-1); }
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
 }
-/* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.observation-marker-toggle:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 
 /* More than one photo to look at (2026-11-30, a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
    cards turn (sns.css .sns-turn; none at either end), and a dot per photo at its foot on a smoke pill (the place's pill's

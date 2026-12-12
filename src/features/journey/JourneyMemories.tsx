@@ -22,10 +22,10 @@ function MemoryContents({ playerName, heroineName, numbers, reduceMotion, views 
     <p className="memories-names" data-testid="memories-names">{playerName}<span className="amp"> {t("と")} </span>{heroineName}</p>
     <JourneyNumbersCard numbers={numbers} reduceMotion={reduceMotion} />
     <div className="memories-views">
-      <button type="button" className="secondary" data-testid="memories-end-roll" onClick={views.onEndRoll}>{t("エンドロール")}</button>
-      <button type="button" className="secondary" data-testid="memories-records" onClick={views.onRecords}>{t("旅の記録")}</button>
-      <button type="button" className="secondary" data-testid="memories-music-room" onClick={views.onMusicRoom}>{t("旅の音楽室")}</button>
-      <button type="button" className="secondary" data-testid="memories-minigames" onClick={views.onMiniGames}>{t("ミニゲーム集")}</button>
+      <button type="button" className="secondary is-small" data-testid="memories-end-roll" onClick={views.onEndRoll}>{t("エンドロール")}</button>
+      <button type="button" className="secondary is-small" data-testid="memories-records" onClick={views.onRecords}>{t("旅の記録")}</button>
+      <button type="button" className="secondary is-small" data-testid="memories-music-room" onClick={views.onMusicRoom}>{t("旅の音楽室")}</button>
+      <button type="button" className="secondary is-small" data-testid="memories-minigames" onClick={views.onMiniGames}>{t("ミニゲーム集")}</button>
     </div>
   </>;
 }

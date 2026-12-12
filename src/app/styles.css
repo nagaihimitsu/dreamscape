@@ -470,6 +470,9 @@ h3 {
   /* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
      arrow at the right, where a worded button has it. */
   .primary.arrow-only { justify-content: flex-end; }
+  /* The one smaller primary (2026-12-12 plan): a dialog's way back beside a choice of the same row (the clue book's
+     「推理に戻る」), 48 px. */
+  .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); }
   /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
      mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
      light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
@@ -484,6 +487,9 @@ h3 {
     border-radius: var(--ds-radius-pane);
     box-shadow: var(--ds-press-shadow);
   }
+  /* The small one (2026-12-12 plan): a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
+     back, a save slot's 開く/セーブ, the offline rows), 44 px, at the body's size. Where it stands is the screen's. */
+  .secondary.is-small { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); }
   /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
      a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
      little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
@@ -742,8 +748,7 @@ h3 {
    the last of three, takes the row). */
 .records-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-4); }
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-.records-extras > .secondary { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-2); }
-.records-kept { width: 100%; min-height: var(--ds-press-small); margin: var(--ds-space-3) 0 var(--ds-space-4); }
+.records-kept { width: 100%; margin: var(--ds-space-3) 0 var(--ds-space-4); }
 
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
@@ -1161,7 +1166,7 @@ footer span {
 }
 .modal-title-text { min-width: 0; }
 .modal-title-text .eyebrow { margin: 0; line-height: var(--ds-leading-body); }
-/* 「閉じる」 in the title bar: a secondary pressable with the × (§2.3, §2.5), 44 px, the same pane to press. */
+/* 「閉じる」 in the title bar: a secondary pressable (.secondary) with the × (§2.3, §2.5), 44 px. */
 .modal-close {
   flex: none;
   display: inline-flex;
@@ -1172,17 +1177,11 @@ footer span {
   min-height: var(--ds-press-small);
   margin: 0 0 0 auto;
   padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1) var(--ds-space-2);
-  border: var(--ds-edge) solid transparent;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-press-shadow);
-  color: var(--ds-ink);
   font-size: var(--ds-text-note);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-tight);
   white-space: nowrap;
 }
-.modal-close:hover { background: var(--ds-surface-chosen); }
 .modal-close .icon { width: var(--ds-icon); height: var(--ds-icon); }
 /* A line kept in the band under the heading (ModalTitle's subline): the band wraps to hold it at its full width. */
 .modal-title-bar.has-subline { flex-wrap: wrap; }
@@ -1916,8 +1915,6 @@ dialog.date-background-viewer > img {
 }
 /* Its description, credit and links shown at once under the photo, as 写真の出典 shows each photo's. */
 dialog.date-background-viewer .background-credit p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-/* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.modal-close:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 /* The title's choice of the language (LanguageChoice): the two names side by side, the one played in without its underline. */
 .language-choice {
   display: flex;

@@ -86,9 +86,9 @@ export function TravelLogDialog({ game, missedPhotos = false, photosNew = false,
       <ModalTitle id="travel-log-title" onClose={onClose} closeTestId="travel-log-close">{t("旅の記録")}</ModalTitle>
       {extras}
       {hasSns && <div className="travel-log-axes" role="group" aria-label={t("記録の見方")}>
-        <button type="button" aria-pressed={axis === "sns"} data-testid="travel-log-sns" onClick={() => setAxis("sns")}>
+        <button type="button" className="ds-tab" aria-pressed={axis === "sns"} data-testid="travel-log-sns" onClick={() => setAxis("sns")}>
           SNS{sns.isNew && axis !== "sns" && <NewDot label={t("新しい投稿・コメントあり")} />}</button>
-        <button type="button" aria-pressed={axis === "photos"} data-testid="travel-log-photos" onClick={() => setAxis("photos")}>
+        <button type="button" className="ds-tab" aria-pressed={axis === "photos"} data-testid="travel-log-photos" onClick={() => setAxis("photos")}>
           {t("写真")}<span className="travel-log-count">{taken}</span>{photosNew && axis !== "photos" && <NewDot label={t("新しい写真あり")} />}</button>
       </div>}
       {!hasSns && <h3 className="travel-log-photos-title">{t("写真")}<span className="travel-log-count">{taken}</span></h3>}
@@ -179,10 +179,10 @@ function PhotoViewer({ viewing, onClose }: { viewing: Viewing; onClose: () => vo
     </div>
     <p className="album-meta">{photo.metaJa}</p>
     {photos.length > 1 && <nav className="photo-viewer-pager" aria-label={t("写真")}>
-      <button type="button" className="album-page-button" disabled={at === 0} onClick={() => go(-1)}>
+      <button type="button" className="album-page-button ds-icon-button" disabled={at === 0} onClick={() => go(-1)}>
         <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
       <p className="album-page-count" aria-live="polite">{at + 1} / {photos.length}</p>
-      <button type="button" className="album-page-button" disabled={at === last} onClick={() => go(1)}>
+      <button type="button" className="album-page-button ds-icon-button" disabled={at === last} onClick={() => go(1)}>
         <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
     </nav>}
   </Modal>;

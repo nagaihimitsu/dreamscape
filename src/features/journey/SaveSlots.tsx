@@ -41,7 +41,7 @@ export function SaveSlotList({ saves, onChoose }: { saves: SaveSlots; onChoose: 
 
 function SlotRows({ summaries, current, onChoose }: { summaries: SlotSummary[]; current: SaveSlot; onChoose: (slot: SaveSlot) => void }) {
   return <SlotList summaries={summaries} current={current} action={(summary, line) => summary.slot === current ? null
-    : <button type="button" className="secondary" onClick={() => onChoose(summary.slot)}
+    : <button type="button" className="secondary is-small" onClick={() => onChoose(summary.slot)}
       aria-label={summary.status === "empty" ? t("セーブ{slot}（{title}）で新しくはじめる", { slot: summary.slot, title: line.title }) : t("セーブ{slot}（{title}）を開く", { slot: summary.slot, title: line.title })}>
       {summary.status === "empty" ? t("新しくはじめる") : t("開く")}
     </button>} />;
@@ -105,19 +105,19 @@ export function SaveLoadDialog({ readSlots, current, autoSave, debug = false, no
   const [overwrite, setOverwrite] = useState<SlotSummary | null>(null);
   const saveAction = (summary: SlotSummary, line: ReturnType<typeof slotLine>) => {
     if (summary.slot !== current && summary.status === "unreadable") return <span className="save-slot-off">{t("上書きできません")}</span>;
-    return <button type="button" className="secondary" aria-label={t("セーブ{slot}（{title}）にセーブ", { slot: summary.slot, title: line.title })}
+    return <button type="button" className="secondary is-small" aria-label={t("セーブ{slot}（{title}）にセーブ", { slot: summary.slot, title: line.title })}
       onClick={() => summary.slot !== current && summary.status === "saved" ? setOverwrite(summary) : onSave(summary.slot)}>{t("セーブ")}</button>;
   };
   const loadAction = (summary: SlotSummary, line: ReturnType<typeof slotLine>) => {
     if (summary.slot === current && summary.status === "empty") return <span className="save-slot-off">{t("セーブなし")}</span>;
     const fresh = summary.status === "empty";
-    return <button type="button" className="secondary" aria-label={fresh ? t("セーブ{slot}（{title}）で新しくはじめる", { slot: summary.slot, title: line.title }) : t("セーブ{slot}（{title}）をロード", { slot: summary.slot, title: line.title })}
+    return <button type="button" className="secondary is-small" aria-label={fresh ? t("セーブ{slot}（{title}）で新しくはじめる", { slot: summary.slot, title: line.title }) : t("セーブ{slot}（{title}）をロード", { slot: summary.slot, title: line.title })}
       onClick={() => onLoad(summary.slot)}>{fresh ? t("新しくはじめる") : t("ロード")}</button>;
   };
   return <Modal labelledBy="save-load-title" onClose={onClose} closeOnBackdrop settlePresses>
     <ModalTitle id="save-load-title" onClose={onClose}>{t("セーブ・ロード")}</ModalTitle>
     <div className="save-load-modes" role="group" aria-label={t("セーブかロードか")}>
-      {(["save", "load"] as const).map((each) => <button key={each} type="button" aria-pressed={mode === each}
+      {(["save", "load"] as const).map((each) => <button key={each} type="button" className="ds-tab" aria-pressed={mode === each}
         data-testid={`save-load-${each}`} onClick={() => setMode(each)}>
         <Icon name={each} />{each === "save" ? t("セーブ") : t("ロード")}
       </button>)}

@@ -464,11 +464,11 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime, onDebugBudge
         <Icon name="menu" /><span className="hud-tool-word">{t("メニュー")}</span>
       </button>
       <div id="hud-menu-panel" className="hud-menu-panel ds-glass ds-card" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
-        {onScreenCredits && <button type="button" onClick={choose(onScreenCredits)}><Icon name="credit" />{t("画面の出典")}</button>}
-        <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
+        {onScreenCredits && <button type="button" className="secondary" onClick={choose(onScreenCredits)}><Icon name="credit" />{t("画面の出典")}</button>}
+        <button type="button" className="secondary" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}
-        {onReturnToFreeTime && <button type="button" onClick={choose(onReturnToFreeTime)}><Icon name="map" />移動画面に戻る（Debug）</button>}
-        {onDebugBudget && <button type="button" data-testid="hud-debug-budget" onClick={choose(onDebugBudget)}><Icon name="coin" />旅行予算を足す（Debug）</button>}
+        {onReturnToFreeTime && <button type="button" className="secondary" onClick={choose(onReturnToFreeTime)}><Icon name="map" />移動画面に戻る（Debug）</button>}
+        {onDebugBudget && <button type="button" className="secondary" data-testid="hud-debug-budget" onClick={choose(onDebugBudget)}><Icon name="coin" />旅行予算を足す（Debug）</button>}
       </div>
       {open && <DismissLayer owner={group.current} onClose={(focusWasInside) => {
         setOpen(false);

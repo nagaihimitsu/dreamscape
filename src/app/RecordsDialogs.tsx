@@ -87,14 +87,14 @@ export function RecordsDialogs({ records, game, learnedWords, reduceMotion, seen
         missedPhotos={showsMissedPhotos(game, keptMemory?.status === "loaded")}
         extras={<>
           {isJourneyComplete(game) && <div className="records-extras">
-            <button type="button" className="secondary" data-testid="music-room-open"
+            <button type="button" className="secondary is-small" data-testid="music-room-open"
               onClick={() => records.setMusicRoom(true)}>{t("旅の音楽室")}</button>
-            <button type="button" className="secondary" data-testid="minigame-collection-open"
+            <button type="button" className="secondary is-small" data-testid="minigame-collection-open"
               onClick={() => records.setMiniGamesOpen(true)}>{t("ミニゲーム集")}</button>
-            <button type="button" className="secondary" onClick={() => onEndRoll()}>
+            <button type="button" className="secondary is-small" onClick={() => onEndRoll()}>
               {t("エンドロールを見る")}</button>
           </div>}
-          {keptMemory?.status === "loaded" && <button type="button" className="secondary records-kept" data-testid="kept-memory-open"
+          {keptMemory?.status === "loaded" && <button type="button" className="secondary is-small records-kept" data-testid="kept-memory-open"
             onClick={() => records.setKeptOpen(true)}>{t("前の旅の思い出")}</button>}
         </>}
         />
