@@ -5,7 +5,7 @@ import { livePortraitAssets, spriteFolderOf } from "./live-portrait-assets";
 import { served } from "./served";
 import { lineVoiceLevel, lineVoicePlaying } from "./useVoice";
 
-// The moving standing picture (2026-11-19 user decision; authoring/LIVE_PORTRAIT_TRIAL.md): a pose's mesh-avatar folder
+// The moving standing picture (2026-11-19 user decision; docs/history/LIVE_PORTRAIT_TRIAL.md): a pose's mesh-avatar folder
 // (characters.json `avatar`) drawn with WebGL over its still picture. It breathes, blinks and lets its hair sway on its
 // own; the line's expression picks its whole-face drawing (built/sprites/face_<expression>.png, the base face for
 // neutral); while its character says a line with a voice, the mouth follows that voice's loudness. Presentation only:
