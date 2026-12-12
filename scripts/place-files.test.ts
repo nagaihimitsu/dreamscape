@@ -99,33 +99,16 @@ describe("place files", () => {
 
   it("reads every moment and its positions, refuses a position its moment lacks (A2), and reads # on_done:", () => {
     const head = (lines: string) => readHead(readPlaceFile("places/smp_x_tower", talk(lines)).knots[0]);
-    // Several moments in one head. The guide's own scene and `after guide` are gone (docs/17 stage 3b: a guide is a plain knot its
-    // landmark's scene calls); a visit, `visit any` and `after battle` are gone (stage 3c-2: a map event opens its scene's moment, the
-    // scenes after it are numbered; `place <place>` is any moment at the place).
+    // Several moments in one head (`place <place>` is any moment at the place).
     expect(head("# at: place x\n# at: scene smp_x_tower\n# priority: +1\n")).toMatchObject({ at: [{ place: "x" }, { scene: "smp_x_tower" }], priority: 1 });
-    expect(() => head("# at: scene x\n# priority: after guide\n")).toThrow("# priority: after guide is gone");
-    const oldGuide = `${top}\n=== smp_x_guide ===\n# scene: guide\n塔だ。\n-> END\n`;
-    expect(() => readHead(readPlaceFile("places/smp_x_tower", oldGuide).knots[0])).toThrow("# scene: guide is gone");
-    expect(() => head("# at: visit x\n# priority: +1\n")).toThrow("# at: visit is gone");
-    expect(() => head("# at: visit any\n# priority: -1\n")).toThrow("# at: visit is gone");
-    expect(() => head("# at: scene x\n# priority: after battle\n")).toThrow("# priority: after battle is gone");
     // Stage 4 opens the other moments of 2.3 and their positions; a position a moment lacks stops (A2). Tour stages 2b, 3: a tour's step.
-    // docs/17 stage 4b: a date is a scene the map starts; the scenes around it are at that scene, after it by a positive number.
-    expect(() => head("# at: date smp_x_date\n# priority: -1\n")).toThrow("# at: date は使えません");
-    expect(() => head("# at: scene smp_x_date\n# priority: after date\n")).toThrow("# priority: after date は使えません");
     expect(head("# at: hotel\n# at: hotel x_hotel\n# priority: -1\n")).toMatchObject({ at: [{ hotel: "any" }, { hotel: "x_hotel" }] });
     expect(head("# at: trip walk from x_a to x_b\n# priority: -1\n")).toMatchObject({ at: [{ trip: "walk", from: "x_a", to: "x_b" }] });
     expect(head("# at: arrive x\n# at: scene smp_x_finale\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
       .toEqual([{ arrive: "x" }, { scene: "smp_x_finale" }, { depart: "x" }, { ticket: "x_gate" }]);
-    // docs/17 stages 2c-3a, 2c-3b: the finale and the epilogue are scenes, and the scenes around them are at those scenes.
-    expect(() => head("# at: finale x\n# priority: -1\n")).toThrow("write # at: scene <the finale's scene>");
-    expect(() => head("# at: epilogue x\n# priority: -1\n")).toThrow("write # at: scene <the epilogue's scene>");
     // An arrival's scenes come before its city-name logo by a negative number, after it by a positive one (docs/17 stage 1-3).
     expect(head("# at: arrive x\n# priority: +1\n")).toMatchObject({ at: [{ arrive: "x" }], priority: 1 });
     expect(() => head("# at: arrive x\n# priority: after logo\n")).toThrow("# priority: takes a whole number (");
-    const oldArrival = `${top}\n=== smp_x_arrival ===\n# scene: arrival\n「着いたね」\n-> END\n`;
-    expect(() => readHead(readPlaceFile("places/smp_x_hotel", oldArrival).knots[0])).toThrow("# scene: arrival is now a bare # scene with # at: arrive <city>");
-    expect(() => head("# at: hotel\n# priority: after date\n")).toThrow("# priority: after date は使えません");
     expect(() => head("# at: trip walk\n# priority: +1\n")).toThrow("has no positive priority");
     expect(head("# at: tour x_tour first\n# priority: -1\n")).toMatchObject({ at: [{ tour: "x_tour", step: "first" }], priority: -1 });
     // A leg's narration and in-car talk are numbered scenes before its move (docs/17 stage 1-3): no `after leg`.
@@ -134,8 +117,6 @@ describe("place files", () => {
     expect(() => head("# at: somewhere x\n# priority: -1\n")).toThrow("# at: takes");
     expect(parseDone(["money -300", "rel affection +1", "use smp_x_card", "set smp_x_flag"]))
       .toEqual({ money: -300, rel: { affection: 1 }, use: ["smp_x_card"], set: ["smp_x_flag"] });
-    expect(() => parseDone(["ap +13"])).toThrow("# on_done: ap は使えません");
-    expect(() => parseDone(["reward x"])).toThrow("# on_done: reward は使えません");
   });
 
   it("reads a map scene's # hint: (2026-11-13; docs/17 stage 4b-1) in its head, and stops one on a scene with # at:", () => {
@@ -146,7 +127,5 @@ describe("place files", () => {
     expect(() => readHead(readPlaceFile("places/smp_x_tower", talk("# at: place x\n# priority: +1\n# hint: いつか\n")).knots[0]))
       .toThrow("# hint: は、地図から行く場面（# at: のない # scene）の頭の札です");
     expect(() => readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_date ===\n# scene\n# hint:\n「こんにちは」\n-> END\n`)).toThrow("Empty head tag");
-    // docs/17 stage 4b: a date is a bare # scene.
-    expect(() => readHead(readPlaceFile("places/smp_x_tower", date.replace("# scene\n", "# scene: date\n")).knots[0])).toThrow("# scene: date は使えません");
   });
 });

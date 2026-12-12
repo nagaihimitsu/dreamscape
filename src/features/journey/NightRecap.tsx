@@ -6,7 +6,6 @@ import { escapeHtml } from "./PlaceMap";
 import { stillMap } from "./still-map";
 import { whenLaidOut } from "./when-laid-out";
 import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop } from "./night-recap";
-import "../battle/battle.css";
 import "./night-rest.css";
 import { t } from "../../i18n";
 

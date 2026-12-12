@@ -1,5 +1,6 @@
 import { CharacterFace } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
+import "./HeroineNote.css";
 
 /**
  * A few words of the heroine's by the quiz card: her small face and a speech bubble headed by

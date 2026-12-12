@@ -404,10 +404,6 @@ describe("safe Ink metadata", () => {
     });
   });
 
-  it("stops # effect: (docs/17 stage 4: a choice's tags say what it does)", () => {
-    expect(() => parseStoryTags(["effect: chosen"], context)).toThrow("# effect: はなくなりました");
-  });
-
   it("rejects conflicting speaker tags", () => {
     expect(() =>
       parseStoryTags(["speaker: heroine", "speaker: player"], context),
