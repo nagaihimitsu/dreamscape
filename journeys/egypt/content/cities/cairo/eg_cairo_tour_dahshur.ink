@@ -45,6 +45,7 @@ INCLUDE modules.ink
     渡されたカードには、隅に番号が振ってあった。一から三十七まで。
     # speaker: heroine
     # reaction: heroine,surprised
+    # voice: eg_cairo_tour_dahshur_morning_003
     三十七枚……。これ、全部、手で書いたんですか？
     # speaker: eg_tarek
     昨日の夜、書き直しました。……ご予約は車だけなので、わたしの口の分は、料金に入っていません。どうぞ、読んでください
@@ -57,6 +58,7 @@ INCLUDE modules.ink
     会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
     # speaker: heroine
     # reaction: heroine,smile
+    # voice: eg_cairo_tour_dahshur_morning_002
     わたしたちも、ダハシュールは初めてです。おあいこですね
     # speaker: eg_tarek
     ……おあいこ。カードに書いておきます
@@ -84,6 +86,7 @@ INCLUDE modules.ink
 ……と、書きました。昨日の夜
 # speaker: heroine
 # reaction: heroine,smile
+# voice: eg_cairo_tour_dahshur_out_leg_001
 読む声と、話す声、ぜんぜん違いますね
 # speaker: eg_tarek
 社長にも言われます。カードを読むと、テレビのニュースみたいだ、と
@@ -95,18 +98,21 @@ INCLUDE modules.ink
 - cond("done eg_luxor_special_b_train"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_tour_dahshur_out_leg_005
     上と下……。あ、知ってます。南が上、なんですよね。川上だから。ルクソールの駅で、問題に出されました
     # speaker: eg_tarek
     ……そうです。ナイルは、南から北へ流れます
 - cond("flag eg_letter_read_1"):
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # voice: eg_cairo_tour_dahshur_out_leg_004
     上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？
     # speaker: eg_tarek
     そうです。川上だから。ナイルは、南から北へ流れます
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # voice: eg_cairo_tour_dahshur_out_leg_002
     上と下？　地図だと、どっちが上なんですか
     # speaker: eg_tarek
     南が上です。川上だから。ナイルは、南から北へ流れます
@@ -115,6 +121,7 @@ INCLUDE modules.ink
 ……今のは、カードに書いていません
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_tour_dahshur_out_leg_003
 今のは、話す声でした
 # speaker: narrator
 窓の外で、建物の背が少しずつ低くなっていった。
@@ -138,6 +145,7 @@ INCLUDE modules.ink
     そう言って、ターレクは一歩下がった。下がったのに、目が中の方から離れない。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_tour_dahshur_memphis_001
     ターレクさん。……話したいこと、ありそうな顔ですけど
     # speaker: eg_tarek
     料金に入っていない分を、……少しだけなら
@@ -150,16 +158,19 @@ INCLUDE modules.ink
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_cairo_tour_dahshur_memphis_002
     二体で一組……？　じゃあ、もう一体って
     # speaker: eg_tarek
     大エジプト博物館の、大広間に立っています
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_tour_dahshur_memphis_003
     会ってきました。入ってすぐの所で、ずっと見上げてた。……あの王の、相棒なんだ
 - else:
     # speaker: eg_tarek
     もう一体は、いま、大エジプト博物館の大広間に立っています。片方は立って、片方は寝ている
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_memphis_004
     じゃあ、博物館に行ったら、相棒に会えるんだ
 }
 # speaker: eg_tarek
@@ -168,6 +179,7 @@ INCLUDE modules.ink
 でも、断られた。重すぎて、船で運べないから
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_tour_dahshur_memphis_005
 大きすぎて、もらい手がいなかった王さま……
 # speaker: eg_tarek
 おかげで、ここにいられます。……これは、カードにありません。社長に聞いた話です
@@ -182,21 +194,25 @@ INCLUDE modules.ink
 { cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
+    # voice: eg_cairo_tour_dahshur_memphis_006
     トトメス4世って……夢の碑文の王子？
     # speaker: eg_tarek
     # term: eg_term_dream_stele
     はい。ギザの大きなスフィンクスの足もとに、夢の石を建てた王です
 - else:
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_memphis_007
     トトメス4世？
     # speaker: eg_tarek
     # term: eg_term_dream_stele
     ギザの大きなスフィンクスの足もとに、夢の石を建てた王です。夢を見て、王になったと書かせた
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_cairo_tour_dahshur_memphis_010
     夢で、王さまに……？　夢って、そんなに頼りになるの
 }
 # speaker: heroine
+# voice: eg_cairo_tour_dahshur_memphis_009
 夢を見た王子が、王になってから、ここで彫らせたのかもしれないんだ
 # speaker: eg_tarek
 かもしれない、です。カードにも、「と言われています」と書きました
@@ -228,6 +244,7 @@ INCLUDE modules.ink
 車がミト・ラヒーナの村を離れていく。振り返っても、昔の都らしいものは、何も見えなかった。
 # speaker: heroine
 # emotion: neutral
+# voice: eg_cairo_tour_dahshur_to_leg_001
 都だったのに、残ってるもの、少なかったですね。神殿とか、王さまの宮殿とか
 # speaker: eg_tarek
 石が、引っ越したんです。都が寂れると、神殿も墓も、石切り場になった
@@ -235,6 +252,7 @@ INCLUDE modules.ink
 その石で、近くにフスタートの町が建った。のちには、カイロの町も
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_cairo_tour_dahshur_to_leg_002
 じゃあ、カイロの街を歩いてたら、メンフィスを踏んでたかもしれないんだ
 # speaker: eg_tarek
 かもしれない、です
@@ -253,6 +271,7 @@ INCLUDE modules.ink
 {heroine_name}が、こちらにだけ聞こえる声で言った。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_tour_dahshur_to_leg_003
 ……気づいたのかな、ターレクさん
 -> END
 
@@ -266,20 +285,24 @@ INCLUDE modules.ink
 # speaker: narrator
 車へ戻る道で、{heroine_name}は何度も北を振り返った。赤いピラミッドが、砂の向こうで低く光っている。
 # speaker: heroine
+# voice: eg_cairo_tour_dahshur_to_car_001
 あっちも、近くで見たかったな
 # speaker: eg_tarek
 あのピラミッドを、土地の人は、コウモリのピラミッド、とも呼びます
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_tour_dahshur_to_car_002
 コウモリ……。中に住んでるのかな
 # speaker: eg_tarek
 ……それは、カードにありません
 # speaker: narrator
 車の横まで来ると、ターレクは少し離れて、一人でカードの束を見下ろしていた。輪ゴムを外して、また掛けて。
 # speaker: heroine
+# voice: eg_cairo_tour_dahshur_to_car_003
 ……さっきの、メンフィスの名前のこと
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_tour_dahshur_to_car_004
 言った方がいいのかな。でも、人前で言われたら、わたしならつらい
 * [「ターレクさんに、そっと伝えてくる」 # option: player_tells]
     # set: eg_cairo_tarek_told_player
@@ -291,16 +314,19 @@ INCLUDE modules.ink
     ありがとうございます。お二人だけのときで、よかった
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_tour_dahshur_to_car_005
     ありがとう。わたしも、どう言おうか考えてたところ
 * [「言うなら、君から言ってあげて」 # option: her_tells]
     # set: eg_cairo_tarek_told_her
     # speaker: narrator
     彼女は一度うなずいて、ターレクのそばへ歩いていった。
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_to_car_006
     ターレクさん。カードの十二番、最初の一語……Egypt、でしたよね
     # speaker: eg_tarek
     ……はい。車の中で、気づいていました。言い出せなくて
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_to_car_007
     わたしも、よく読み間違えます。声に出すと、目が先に行っちゃうから
     # speaker: eg_tarek
     ……ありがとうございます
@@ -308,8 +334,10 @@ INCLUDE modules.ink
     戻ってきた彼女は、少しだけ得意そうで、少しだけ照れていた。
 * [「言わないでおこう。たぶん、もう気づいてる」 # option: let_him]
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_to_car_008
     ……うん。そうかもしれない。さっき、「それでも」って言いかけてたし
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_to_car_009
     自分で気づいたなら、自分で言いたいよね
 - -> END
 
@@ -334,6 +362,7 @@ INCLUDE modules.ink
 - cond("flag eg_cairo_tarek_told_her"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_tour_dahshur_back_leg_001
     言い直さなくても、よかったのに
     # speaker: eg_tarek
     言われたから、ではありません。カードを書いたのも、わたしなので
@@ -342,14 +371,17 @@ INCLUDE modules.ink
     教えていただいたので。……でも、今度は、カードを見ないで言いたかった
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_tour_dahshur_back_leg_002
     今の、ちゃんと話す声でした
 - else:
     # speaker: heroine
     # reaction: heroine,surprised
+    # voice: eg_cairo_tour_dahshur_back_leg_003
     ……自分で、気づいてたんですね
     # speaker: eg_tarek
     気づいたのは、ダハシュールへ向かう車の中です。言えたのは、今です。遅いガイドです
     # speaker: heroine
+    # voice: eg_cairo_tour_dahshur_back_leg_004
     遅くないです。わたしたち、まだ車の中にいるもん
 }
 # speaker: narrator
@@ -376,22 +408,26 @@ How was my tour?
     ……間違えたところを、覚えられるんですか
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_tour_dahshur_back_car_001
     間違えたところと、直したところ。二つで一組です
 * [正直に言うと？　カードは少なめで、あなたの話をもっと。 # option: fewer_cards]
     # speaker: eg_tarek
     カードにないことを話すと、また間違えるかもしれません
     # speaker: heroine
     # reaction: heroine,smile,music
+    # voice: eg_cairo_tour_dahshur_back_car_002
     間違えたら、また直せばいいと思う。今日みたいに
 * [星を五つ、つけます。 # option: five_stars]
     # speaker: eg_tarek
     ……まだ、つけないでください。宿に着くまでが、ツアーです
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_tour_dahshur_back_car_003
     ふふ。じゃあ、降りてから考えます
 -
 # speaker: narrator
 宿の前で車を降りると、ターレクは深く頭を下げた。評価の星がいくつになるのか、彼は聞かないまま帰っていった。
 # speaker: heroine
+# voice: eg_cairo_tour_dahshur_back_car_004
 次のツアーまでに、カード、何枚に減らすかな
 -> END

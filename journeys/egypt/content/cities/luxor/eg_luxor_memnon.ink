@@ -39,10 +39,12 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_date_memnon_021
     大きい……。座ってるだけなのに、こっちが見下ろされてるみたいです
 - else:
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_date_memnon_022
     大きい……。この人たち、道ばたで何千年も、車を見送ってるんだね
 }
 # speaker: narrator
@@ -61,11 +63,13 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 表紙は、何度もテープで貼り直してあった。めくると、いろいろな国の字で、名前と、日付と、短い一言が並んでいる。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_date_memnon_023
 すごい、いろんな字……。あ、これは読める。『聞こえなかった。暑かった』。……正直な人
 # speaker: eg_gamal
 みんな、書く。名前、国、日付。それから、聞こえたか、聞こえなかったか
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_luxor_date_memnon_024
 聞こえたか……？　何が、ですか
 // ここから小話。ガマールの言い分として、短く。彼女の相づちと笑いをはさんで、講義にしない。
 # speaker: eg_gamal
@@ -77,6 +81,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 それ以来、ここに座っている人間は、みんな疑われる。……わしも、毎日だ
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_luxor_date_memnon_025
 ふふっ……。二千年分の、とばっちり
 # speaker: eg_gamal
 あそこ。左の足を見てごらん。昔の人は、ノートじゃなくて、石に書いた
@@ -85,12 +90,14 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 {heroine_name}は、お茶のグラスを持ったまま、道を渡っていった。巨像の足もとの近くまで行って、背伸びをする。
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
+# voice: eg_luxor_date_memnon_026
 ……字だ。ほんとに、足に字がある。細かいのが、びっしり
 # speaker: eg_gamal
 皇帝のお妃さまのお供で来た女の人が、詩を刻んだ。わたしは石の声を聞いた。お妃さまと一緒に来た
 # speaker: eg_gamal
 それから、皇帝の何年目の、何月何日。……そう書いてある、と案内の人たちは言う
 # speaker: heroine
+# voice: eg_luxor_date_memnon_027
 日付まで……。ガマールさんのノートと、同じ書き方だ
 # speaker: eg_gamal
 同じだ。わしのノートは、あの足の続きだ
@@ -100,6 +107,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 聞こえた、が三人。一人は、わしのいとこ。一人は、耳の遠い人。一人は、うそつきだ。……残りは、みんな、聞こえなかった
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_date_memnon_028
 今は、鳴らないんですか？
 # speaker: eg_gamal
 あとで、崩れた上を積み直した。それから、黙った。誰が積んだのかは、人によって言うことが違う
@@ -119,6 +127,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 目を開けると、{heroine_name}が、何もしていないような顔で、お茶のグラスとスプーンを持っていた。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_date_memnon_029
 ……今、聞こえなかった？
 * [「聞こえた！　石の声だ」 # option: first_heard]
     # profile: playful
@@ -126,15 +135,19 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,surprised,sweat
+        # voice: eg_luxor_date_memnon_030
         えっ……信じちゃったの？
         # speaker: heroine
+        # voice: eg_luxor_date_memnon_031
         ごめん、今の、わたし。そんなにまっすぐ信じられると、こっちが困る
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
+        # voice: eg_luxor_date_memnon_032
         でしょ！　聞こえたよね！　じゃあノートには、『聞こえた気がする。隣の人も、そう言った』
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_memnon_033
         証人がいると、安心でしょ？　……ふふっ、だめ、顔が笑っちゃう
     }
 * [「今の、スプーンでしょ」 # option: first_spoon]
@@ -143,10 +156,12 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sigh
+        # voice: eg_luxor_date_memnon_034
         ……ばれるの、早すぎ。ちょっとくらい、乗ってくれてもいいのに
     - else:
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_memnon_035
         ばれた。……でも、ストラボンさんなら、疑いながら『聞いた』って書いてくれたと思うな
     }
 * [黙って、もう一度耳をすます # option: first_listen_again]
@@ -157,12 +172,14 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
         返事をしないでいると、もう一度、カン、と鳴った。さっきより大きい。
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_memnon_036
         ……今のは？　今のは、聞こえたでしょ？
     - else:
         # speaker: narrator
         返事をしないで目を閉じていると、隣で、そっとスプーンを置く音がした。
         # speaker: heroine
         # reaction: heroine,shy,sweat
+        # voice: eg_luxor_date_memnon_037
         ……ごめん。ちゃんと聞いてる人の隣で、やることじゃなかった
     }
 -
@@ -173,6 +190,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 ……ストラボンの書いたとおりだ。近くにいた誰かが、鳴らした
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_luxor_date_memnon_038
 あ……
 # speaker: eg_gamal
 グラスとスプーンを返しなさい。それは、わしのお茶の道具だ。石の声の道具じゃない
@@ -180,6 +198,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 ガマールは、本当に怒っているようだった。差し出しかけていたノートを、膝の上に引っこめる。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_date_memnon_039
 ……ごめんなさい。ガマールさんのノートは、本当にあったことを書くためのものなのに。わたし、ふざけました
 # speaker: narrator
 彼女はグラスとスプーンを両手で返して、頭を下げた。ガマールは、しばらく何も言わなかった。
@@ -201,10 +220,12 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # voice: eg_luxor_date_memnon_040
     い、一行……？　あの、わたしたちは、その……
 - else:
     # speaker: heroine
     # reaction: heroine,shy,blush
+    # voice: eg_luxor_date_memnon_041
     い、一行……？　ガマールさん、ノートのことになると、急に踏みこんでくるんですね
 }
 * [「一行で」 # option: second_one_line]
@@ -212,14 +233,17 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_luxor_date_memnon_042
         ……そっちが決めちゃうの？　書くの、わたしなのに
         # speaker: narrator
         彼女は少し考えてから、ペンを取った。一行の真ん中に短い線を一本引いて、その両側に、一人ずつ名前を書いた。
         # speaker: heroine
+        # voice: eg_luxor_date_memnon_043
         一行だけど、二つに分けた。……今日は、これで
     - else:
         # speaker: heroine
         # emotion: shy
+        # voice: eg_luxor_date_memnon_044
         ……うん。一行で
         # speaker: narrator
         彼女はペンを取って、ゆっくり書いた。自分の名前と、今日の日付。少し迷ってから、『{player_name}と来た』。
@@ -228,16 +252,19 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
+        # voice: eg_luxor_date_memnon_045
         ……そうだね。二行。そのほうが、ちゃんとしてる
         # speaker: narrator
         彼女は自分の行に名前と日付を書いて、ペンをこちらへ渡した。いつもより、少しだけ字が小さかった。
     - else:
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_memnon_046
         二行ね。じゃあ、わたしの行は、わたしが好きに書く
         # speaker: narrator
         彼女は自分の行を書きおえると、ペンをこちらに渡して、下の行を指でとんとんと叩いた。
         # speaker: heroine
+        # voice: eg_luxor_date_memnon_047
         あなたの行。……何て書くか、ちゃんと見てるからね
     }
 * [ペンを、彼女の前に置き直す # option: second_her_pen]
@@ -245,6 +272,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_luxor_date_memnon_048
         え、わたしが決めるの？　……今、うまく逃げたでしょ
         # speaker: narrator
         それでも彼女はペンを取って、しばらくノートの上で手を止めていた。
@@ -253,6 +281,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_memnon_049
         ……うん。じゃあ、わたしが決める
         # speaker: narrator
         彼女は一行で書いた。名前と、今日の日付と、『{player_name}と来た』。
@@ -278,14 +307,17 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     道へ戻りかけて、彼女は木の下のノートのほうを、何度か振り返った。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_date_memnon_050
     次に来たとき、あのページ、探そうね。ガマールさんのノート、何冊目になってるかな
     # speaker: heroine
+    # voice: eg_luxor_date_memnon_051
     探すのは、わたし。あなたは、お茶を二つ頼んでおいて
 - else:
     # speaker: narrator
     木の下を離れるとき、巨像は、トラックをまた一台見送った。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_date_memnon_052
     聞こえなかった、って書いたのに。なんだか、ちゃんと来たって気がする
 }
 -> END

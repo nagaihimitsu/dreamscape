@@ -64,15 +64,18 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 切り立った茶色の崖の前に、白い神殿が段になって重なっている。真ん中を、長い坂がまっすぐ上っていく。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_hatshepsut_guide_001
 わ……。崖まで、神殿の一部みたい
 { cond("done eg_luxor_date_hatshepsut"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_hatshepsut_guide_005
     二回目なのに、「わ」って言っちゃった
 }
 # speaker: narrator
 ハトシェプスト女王葬祭殿。女王でありながら、ファラオになった人の神殿だ。
 # speaker: heroine
+# voice: eg_luxor_hatshepsut_guide_003
 王さまになった、女王さま。……次の王さまに、像を壊されちゃった人だよね
 # speaker: narrator
 坂の下で、{heroine_name}は手で日差しをよけて、上の段を見上げた。白い柱の列が、一本ずつ光っている。
@@ -131,6 +134,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 ヌールは、一回目の途中で答えるから、よく外す。……よかったら、一緒にどうぞ。この案内書の後ろの三問です
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_special_c_hatshepsut_001
 いいんですか？　じゃあ、少しだけ
 # speaker: narrator
 ワーエルは案内書を裏返し、最後の頁を指でたどった。一文目を読み、もう一度、頭から読み直す。
@@ -204,9 +208,11 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 まっすぐな目だった。女王のために怒っている九歳の目だ。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_c_hatshepsut_002
 ……うん。わたしも、そう聞いてる
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
+    # voice: eg_luxor_special_c_hatshepsut_003
     カルナックで、ハーゼムさんも、次の王さまが女王さまを消そうとしたって、言ってたし
 }
 # speaker: narrator
@@ -220,6 +226,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
     # speaker: eg_wael
     それも面白い。でも、ヌールが言ったのは三か所です。首、腰、ひざ。その三か所の話を
     # speaker: heroine
+    # voice: eg_luxor_special_c_hatshepsut_004
     どこで割ったかと、なんでそこで割ったか。……二つ、そろえないと
     -> stop
 }
@@ -255,6 +262,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 }
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_c_hatshepsut_005
 ……ワーエルさんの方が、合ってました
 # speaker: eg_wael
 合ってた、というほどじゃないです。研究も、女王さまがひどい扱いを受けたことは、否定していないそうだから
@@ -270,6 +278,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 ……悪いやつがいたせい、なら、話に終わりがあるからね。パパも、子どものころは、そういう話が好きだった
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
+    # voice: eg_luxor_special_c_hatshepsut_006
     カルナックでも、女王さまのオベリスクは、倒されないで、囲まれて残ってました
     # speaker: eg_wael
     消したいなら、倒せばいいのに。……割り切れないな
@@ -313,25 +322,30 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 # leave: enemy
 二人の声が、坂の下へ遠ざかっていった。今度は、ヌールが父に合わせて、ゆっくり歩いていた。
 # speaker: heroine
+# voice: eg_luxor_special_c_hatshepsut_007
 ……わたし、さっき「なれるよ」って言いそうになった
 * [「言わなかったね」 # option: held_back]
     # rel: trust +1
     # speaker: heroine
+    # voice: eg_luxor_special_c_hatshepsut_008
     うん。言ったら、あの子の答えを、わたしが先に書いちゃう気がして
 * [「言ってもよかったのに」 # option: could_have]
     # rel: affection +1
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_special_c_hatshepsut_009
     そうかな。……さっき、あの子の悪い王さまの話に、すぐ乗っちゃったばかりだもん。今日は、言わないでよかったと思う
 * [「何て言いたかった？」 # option: ask_what]
     # rel: spark +1
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_special_c_hatshepsut_010
     それは、内緒。あの子が自分で答えを出したら、そのとき教える
 -
 # speaker: narrator
 {heroine_name}は、上の段の女王の像を、もう一度だけ見上げた。
 # speaker: heroine
+# voice: eg_luxor_special_c_hatshepsut_011
 四十二問目、答えの頁がなくて、よかったね
 -> END
 
@@ -376,18 +390,21 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 ファラオのひげ、どう。着ければ、十秒で王さま
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_luxor_date_hatshepsut_027
 ひげ……？
 # speaker: eg_luxor_beard_seller
 # term: eg_term_false_beard
 女王さまも、着けてた。上の段の像を見てきな。ちゃんと、あごに着けてる
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_date_hatshepsut_028
 売り込み、上手ですね
 # speaker: eg_luxor_beard_seller
 上の女王さまには、かなわないよ。自分の売り込みを、壁いっぱいに彫らせた人だ
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_date_hatshepsut_029
     ハーゼムさんなら、「着けたら、ルクソール一の王さまだ」って言いそう
 }
 # speaker: eg_luxor_beard_seller
@@ -396,16 +413,19 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 彼女は、籠のひげと、長い坂を順番に見た。口もとが、もう半分笑っている。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_date_hatshepsut_030
 ……じゃあ、わたしが、その初めての人になる。着けたまま上まで行って、着けたまま戻ってくる
 # speaker: eg_luxor_beard_seller
 おもしろい。貸してやるよ、一本。……どうせ、坂の途中で返しに来る
 { romance_stage >= 3:
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # voice: eg_luxor_date_hatshepsut_031
     言っちゃった。……止めないの？
 - else:
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # voice: eg_luxor_date_hatshepsut_032
     言っちゃった……。ほんとに、やる？
 }
 * [「言ったなら、やろう」 # option: first_wanted]
@@ -415,6 +435,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_luxor_date_hatshepsut_033
         押すんだ……。押されると、逆に照れちゃうんだけど
         # speaker: narrator
         そう言いながら、彼女はひげの紐を耳にかけた。少し、曲がった。
@@ -423,6 +444,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     - else:
         # speaker: heroine
         # emotion: happy
+        # voice: eg_luxor_date_hatshepsut_034
         言ったね？　じゃあ、やる。言い出したの、わたしだし
         # speaker: narrator
         彼女はひげの紐を自分で耳にかけ、あごの下で、きゅっと位置を直した。
@@ -434,12 +456,14 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_luxor_date_hatshepsut_035
         やめるの？　……言い出したの、わたしなのに。五十ポンドのひげ、旅の後、どこに飾るんだろう
         # speaker: narrator
         それでも彼女は、受け取ったひげを、そっとあごに当ててみた。
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_hatshepsut_036
         うん、それがいい。言ってはみたけど、上まで着けっぱなしは、ちょっと荷が重いもん
         # speaker: narrator
         彼女はひげを受け取って、鞄の口からのぞくように差しこんだ。
@@ -453,14 +477,17 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_luxor_date_hatshepsut_037
         聞かれると、迷う……。止めてくれるかと思ったのに
         # speaker: narrator
         そう言いながら、彼女はひげの紐を耳にかけた。言ってしまった分は、引っこめないらしい。主人が、指を一本立てて笑った。
     - else:
         # speaker: heroine
+        # voice: eg_luxor_date_hatshepsut_038
         やりたい。……着けたまま、上まで
         # speaker: heroine
         # reaction: heroine,shy,blush
+        # voice: eg_luxor_date_hatshepsut_039
         言っちゃった
         # speaker: narrator
         彼女は自分でひげの紐を耳にかけた。主人が、指を一本立てて笑った。
@@ -472,11 +499,13 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     # speaker: narrator
     すれ違う団体の何人かが、彼女のあごを二度見した。彼女はひげを押さえて、まっすぐ前を見て上っていく。
     # speaker: heroine
+    # voice: eg_luxor_date_hatshepsut_040
     これ、編んだ毛のところが、ちくちくする。……でも、外したら、言い出したわたしが格好悪いもん
 - else:
     # speaker: narrator
     彼女は鞄からひげを出して、手に持ったまま上っていた。ときどき、あごに当てては、また外す。
     # speaker: heroine
+    # voice: eg_luxor_date_hatshepsut_041
     これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな
 }
 # speaker: narrator
@@ -484,13 +513,16 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 # speaker: heroine
 # emotion: teasing
 # term: eg_term_amun
+# voice: eg_luxor_date_hatshepsut_042
 あれが、売り込みの壁。お父さんに跡継ぎに選ばれて、そのうえ本当のお父さんは神さま、って書いてあるんだって
 # speaker: heroine
+# voice: eg_luxor_date_hatshepsut_043
 ……念には念を、だ
 # speaker: narrator
 いちばん上の段まで上ると、柱の前に、女王の像が並んでいた。腕を胸の前で組み、あごの先に、細く長いひげ。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_luxor_date_hatshepsut_044
 ほんとだ。着けてる
 { cond("flag eg_luxor_beard_dare"):
     # speaker: narrator
@@ -510,27 +542,32 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     中段のテラスで、一緒に問題を解いた親子。娘のヌールは、女王を消した「悪い王さま」に、本気で怒っていた。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_date_hatshepsut_045
     ヌールちゃんに見られたら、四十三問目にされそう
 }
 # speaker: heroine
 # emotion: teasing
 # local_word: eg_cairo_word_karkade
+# voice: eg_luxor_date_hatshepsut_046
 ……こほん。王の命令です。帰りに、冷たいカルカデを飲みます
 # speaker: narrator
 言ってから、彼女は腕をほどいた。耳が、少し赤い。
 # speaker: heroine
+# voice: eg_luxor_date_hatshepsut_047
 ねえ。今の、ひげを外しても、言ったほうがいい？
 * [「ひげのままでいい」 # option: second_decide]
     # profile: provocative
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_luxor_date_hatshepsut_048
         それだと、ずっと、ひげに言わせることになっちゃう。……ひげのせいにしてるみたい
         # speaker: narrator
         そう言いながらも、彼女はひげを外さなかった。
     - else:
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_hatshepsut_049
         じゃあ、今日は一日、王さま。命令がたまっても、知らないよ
     }
     { cond("flag eg_luxor_beard_dare"):
@@ -549,25 +586,30 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     角の売店で、冷たいカルカデを二つ買った。彼女はひげのまま飲もうとして、ひげの先をグラスに浸した。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_luxor_date_hatshepsut_050
     ……王さまって、不便
 * [「ひげなしで聞きたい」 # option: second_unknown]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,shy,sweat
+        # voice: eg_luxor_date_hatshepsut_051
         ……今それ言われると、言いにくいな
         # speaker: narrator
         彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
+        # voice: eg_luxor_date_hatshepsut_052
         冷たいの。……飲みたい。小さい声だけど、ひげなし
     - else:
         # speaker: narrator
         彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_hatshepsut_053
         冷たいカルカデ、飲みたい。……あなたと
         # speaker: heroine
         # reaction: heroine,shy,blush
+        # voice: eg_luxor_date_hatshepsut_054
         ひげなしだと、最後の一言が、勝手に増えちゃった
     }
     { cond("flag eg_luxor_beard_dare"):
@@ -577,6 +619,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         上で外したな。ひげは、返してもらう
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_hatshepsut_055
         はい。言い出したのは、わたしですから
         # speaker: narrator
         ひげを返すと、彼女は角の売店の前に立ち、自分から指を二本立てて、冷たいカルカデを頼んだ。
@@ -589,10 +632,12 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_luxor_date_hatshepsut_056
         命令されたいの？　……変なの。じゃあ、帰りの坂は、このひげを着けて
     - else:
         # speaker: heroine
         # emotion: happy
+        # voice: eg_luxor_date_hatshepsut_057
         じゃあ、命令。帰りの坂は、あなたがこのひげを着けて。……わたし、後ろから見てる
     }
     # speaker: narrator
@@ -604,6 +649,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         着けたまま戻った。……人は替わってるけど。こういうときは、どうなるんだ
         # speaker: heroine
         # reaction: heroine,teasing,music
+        # voice: eg_luxor_date_hatshepsut_058
         王さまの命令で、家来が着けたんです。だから、王さまが着けたのと同じ
         # speaker: eg_luxor_beard_seller
         ……口のうまい王さまだ。そのまま家来に着けさせて、町を歩いてくれ。うちの売り込みになる
@@ -622,6 +668,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_date_hatshepsut_059
     王の命令、一つ目は、かなった。……二つ目は、まだ考えてない。ひげなしでも言えるようなのにする
 - else:
     # speaker: narrator
@@ -629,6 +676,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_date_hatshepsut_060
     王の命令、一つ目は、かなった。……二つ目は、何にしようかな
 }
 -> END

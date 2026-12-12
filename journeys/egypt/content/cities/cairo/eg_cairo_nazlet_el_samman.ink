@@ -123,6 +123,7 @@ description: 白い帆の舟の、縫いつけた腹の板の下に、四つに�
 返事はなかった。窯の口で、パンが一枚ふくらんで、へらの上に乗った。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_bakery_001
 ……サイードさんは、言わないんだと思う。誰かと約束してる人の、背中
 # speaker: eg_salah
 では、話の分かる方に、うかがいましょう。わたしは、取り立ての前に、相手の商いを知ることにしています
@@ -155,6 +156,7 @@ wrong: 甘さやビールの酸ではありません。石臼でひいた粉に�
 うちの粉は、三度ふるう
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_c_bakery_002
 だから、毎朝のパン、じゃりってしないんだ
 # speaker: eg_rashid
 四千年かけて、ふるい方を覚えたわけだ
@@ -195,10 +197,12 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 -> eg_cairo_special_c_bakery_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_bakery_003
 ……その金が、まだ金の形をしてるなら、ですよね
 # speaker: eg_salah
 と、おっしゃいますと
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_004
 手がかり帳、見せて。……つながる気がするの
 - (stop)
 -> reasoning ->
@@ -207,6 +211,7 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
     # speaker: eg_salah
     それでは、金がまだ金の形で、どこかにある、という話と変わりません
     # speaker: heroine
+    # voice: eg_cairo_special_c_bakery_005
     どこに、じゃなくて……いつ、の話かも。金が舟を出た年と、何かが始まった年
     -> stop
 }
@@ -214,16 +219,21 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 # speaker: narrator
 {heroine_name}は、二枚を並べた。
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_006
 工房の注文帳。二〇一一年、上り1の船体を、弟子が縫い直した
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_007
 この店の看板。創業、二〇一一年
 # speaker: narrator
 サラーハのペンが、帳面の上で止まった。
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_008
 十五年前に、弟子が上り1の腹を開けた。同じ年に、この窯ができた。舟と同じ目の印の、パン屋さん
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_009
 舟の腹から出た金は、毎朝、窯の腹から。……手紙に書いてあったとおりなの
 # speaker: heroine
+# voice: eg_cairo_special_c_bakery_010
 金は、どこかに隠してあるんじゃない。……この窯になったんだよ
 # speaker: narrator
 窯の中で、火がはぜた。
@@ -271,6 +281,7 @@ wrong: 目がなかったのでも、伝わったと証明されたのでもあ�
 { cond("seen eg_cairo_bread_4"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_c_bakery_011
     パンにも道がある、って。……あれ、冗談じゃなかったんだ
 }
 {

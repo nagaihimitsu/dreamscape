@@ -41,6 +41,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 ミナレットの先が、日を受けて白く光っている。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_date_azhar_park_030
 きれい……。いつも、あの下を歩いてるんだね
 # speaker: narrator
 城塞のほうを向いたベンチのすぐ前で、年配の庭師が、地面に座りこんでいた。横に、鉢に入った細い苗木が一本。足もとの穴は、手のひらほどの深さしかない。
@@ -48,20 +49,24 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 庭師はシャベルを杖にして立ち上がろうとして、腰を押さえて、また座った。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_date_azhar_park_031
 ……あの。それ、何を植えるんですか
 # speaker: eg_cairo_azhar_gardener
 木だ。ここに、今日じゅうに、一本。……腰が、言うことを聞かない
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_azhar_park_032
 ここに？　……このベンチの、真ん前に？
 # speaker: narrator
 彼女はベンチと、穴と、その向こうの城塞の丸屋根を順に見た。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_azhar_park_033
 大きくなったら、ここから城塞が見えなくなりませんか。いちばんの景色なのに
 # speaker: eg_cairo_azhar_gardener
 なる。それでいい
 # speaker: heroine
+# voice: eg_cairo_date_azhar_park_034
 え、よくないです。……せめて、もう少し横とか
 # speaker: eg_cairo_azhar_gardener
 景色は、丘のどこからでも見える。木は、ここだ
@@ -69,6 +74,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 庭師は一歩も譲らない顔で、浅い穴を指さした。彼女は少しむっとして、それから、苗木と庭師の腰を見比べた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_azhar_park_035
 ……掘るのは、手伝います。でも、場所には反対ですからね
 # speaker: eg_cairo_azhar_gardener
 反対しながら掘れ。この丘は、すぐ固くなるぞ
@@ -79,6 +85,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 二回目で、がつん、と手に響いた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_cairo_date_azhar_park_036
 いった……。今の、石？
 # speaker: narrator
 土の中から、割れた煉瓦の角がのぞいていた。その横に、白っぽい石のかけら。その下にも、また何か。
@@ -86,6 +93,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 すぐこれだ。町が何百年も、壊した物を捨ててきた丘だからな
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_date_azhar_park_037
 じゃあ、わたしが今、掘ってるのも……
 # speaker: eg_cairo_azhar_gardener
 町が捨てた物だ。好きなだけ掘れ
@@ -114,18 +122,21 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 穴のふちに並んでしゃがみ、石の下に指をかけた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_azhar_park_038
 いち、にの……さん！
 # speaker: narrator
 石は、思ったより素直に抜けた。抜けた勢いで、彼女は石を抱えたまま、後ろの芝生に尻もちをついた。
 { romance_result == "negative":
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_date_azhar_park_039
     ……今、手、先に離したでしょ。わたしだけ持ってたもん
     # speaker: narrator
     石を膝にのせたまま、彼女は少しむくれていた。庭師が、腰を押さえながら笑った。
 - else:
     # speaker: heroine
     # reaction: heroine,teasing_big,music
+    # voice: eg_cairo_date_azhar_park_040
     抜けた！　……抜けたけど、わたしも抜けた。お尻から
     # speaker: narrator
     彼女は石を抱えたまま、芝生の上で笑い転げた。庭師まで、腰を押さえながら笑っていた。
@@ -142,27 +153,32 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 { romance_result == "negative":
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_date_azhar_park_041
     傾いちゃった……。持ち上げてみれば、よかったかな
 - else:
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_azhar_park_042
     ちょっと傾いてる。……でも、石をよけて生えてるみたいで、かわいい
 }
 # speaker: eg_cairo_azhar_gardener
 傾いた木は、風を覚える。……と、わたしは言っている
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_date_azhar_park_043
 それ、今考えましたよね
 -> find
 
 = her_spot
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_azhar_park_044
 わたしが？　……じゃあ、ちょっと待って
 # speaker: narrator
 彼女は穴のまわりの地面を、つま先で一歩ずつ踏んでいった。とん、とん、と。三歩目で首をかしげ、五歩目で止まった。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_azhar_park_045
 ここ。音が、ちょっとだけ柔らかい
 # speaker: eg_cairo_azhar_gardener
 ……音で選ぶやつは、初めて見た
@@ -171,6 +187,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
     掘りはじめて二回目で、がつん。さっきより大きな石だった。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_date_azhar_park_046
     柔らかかったのは、上のところだけだった……
     # speaker: narrator
     結局、元の穴に戻って、石の横を掘った。当ててみた苗木は、少し傾いた。
@@ -181,6 +198,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
     シャベルは、すっと入った。石に当たらないまま、膝の深さまで掘れた。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
+    # voice: eg_cairo_date_azhar_park_047
     ほら！　当たった。……当たらなかった、のほうが正しいけど
     # speaker: eg_cairo_azhar_gardener
     ……がれきにも、すき間はあるか。今度から、わたしも踏んでみよう
@@ -194,6 +212,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 土を払うと、手のひらにのるほどの、器のかけらだった。内側に、線の模様が少しだけ残っている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_date_azhar_park_048
 ……誰かが、これでごはんを食べてたんだ。たぶん、ずっと前に
 # speaker: eg_cairo_azhar_gardener
 割れたから、捨てた。捨てたから、ここにある。……丘の物は、丘にあるのがいちばんいい、と、わたしは思うがね
@@ -206,12 +225,15 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 { cond("done eg_cairo_main_khan_el_khalili_battle"):
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_date_azhar_park_049
     ……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って
     # speaker: heroine
+    # voice: eg_cairo_date_azhar_park_050
     もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
     # speaker: eg_cairo_azhar_gardener
     骨？　わたしが掘るのは、苗木の穴だけだ
     # speaker: heroine
+    # voice: eg_cairo_date_azhar_park_051
     でも、もしそうなら……子孫のお金で、そこに木を植えてることになるね
 }
 # speaker: narrator
@@ -222,6 +244,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         // 彼女が断って、自分で埋める（持ち帰りを勧めた主人公と、意見が分かれる）。
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_azhar_park_052
         ……ううん。それは、だめだと思う。この丘の物だもん
         # speaker: narrator
         彼女はかけらを、苗木の根もとの土の中に、そっと押しこんだ。言い方は柔らかかったが、迷いはなかった。
@@ -231,6 +254,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         // 彼女が自分で庭師に頼んで、かけらを丘の別の花壇まで運ぶ。丘の物は丘から出さない（持ち帰らない）。
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_cairo_date_azhar_park_053
         ……庭師さん。これ、わたしに運ばせてもらえませんか。わたし、町のがれきを運んだ人になってみたい
         # speaker: eg_cairo_azhar_gardener
         丘の外には出すなよ。……向こうの端の花壇の縁に、一つ足りない所がある
@@ -243,6 +267,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         // 埋めるが、彼女は本当は持っていたかった。言いそびれたまま残る。
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_azhar_park_054
         うん。……分かってる。分かってるけど、ちょっとだけ、持っていたかったな
         # speaker: narrator
         彼女はかけらを根もとに置いて、上から土をかけた。かけ終わっても、しばらくその場所を見ていた。
@@ -254,6 +279,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         植えたやつが、名前を付ける。この公園の、わたしの決まりだ
         # speaker: heroine
         # reaction: heroine,surprised,question
+        # voice: eg_cairo_date_azhar_park_055
         え、名前？　……じゃあ、「かけら」
         # speaker: eg_cairo_azhar_gardener
         木に「かけら」か。……割れないように、よく育て
@@ -268,6 +294,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         庭師はかけらを、ひょいと手押し車の荷台へ放った。割れた煉瓦の山にまぎれて、すぐにどれだか分からなくなった。
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_cairo_date_azhar_park_056
         あ……。わたしの大発見、山ほどの一つに戻っちゃった
     - else:
         // 庭師が受け取って、自分の物入れにしまう。孫に見せるという。
@@ -279,6 +306,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         庭師はかけらを、胸の物入れにしまった。それから、そこを軽く叩いた。
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_azhar_park_057
         丘の物は丘に、じゃなかったんですか
         # speaker: eg_cairo_azhar_gardener
         わたしも、丘の者だ
@@ -292,6 +320,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 指を立てて、日の向きと、苗木の先と、自分の頭を、一本の線で結ぶように確かめている。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_azhar_park_058
 ……庭師さん。もしかして、この木
 # speaker: eg_cairo_azhar_gardener
 夏は、暑い
@@ -299,6 +328,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 それだけ言って、庭師はパンをかじった。この丘のベンチには、どこにも日陰がなかった。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_date_azhar_park_059
 わたしの城塞、庭師さんのお昼ごはんに負けた……
 # speaker: eg_cairo_azhar_gardener
 十年待て。そのころには、わたしは涼しく食べて、あんたたちは、木の横から城塞を見る
@@ -306,5 +336,6 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 彼女は土で白くなった両手を、こちらに広げて見せた。こちらの手も、同じ色だった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_azhar_park_060
 景色をふさぐ木を、自分で植えちゃった。……十年後、ここに座る人に、ちょっとだけ恨まれるね
 -> END

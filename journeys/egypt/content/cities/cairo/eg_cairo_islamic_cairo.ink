@@ -21,21 +21,26 @@ INCLUDE modules.ink
 # speaker: narrator
 門の脇で、係の人が、畳んだ灰色の布を何枚か抱えていた。
 # speaker: heroine
+# voice: eg_cairo_islamic_scarf_001
 あ……。スカーフ、わたしも持ってきたんだ。鞄の底に
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_islamic_scarf_002
 でも、巻き方がよく分からなくて。借りたほうが、ちゃんとして見えるのかな
 * [「借りれば、迷わなくてすむよ」 # option: borrow]
     # speaker: heroine
+    # voice: eg_cairo_islamic_scarf_003
     うん……そうだね。今日は、借りる
     # speaker: narrator
     係の人の布は、洗いざらしの灰色だった。彼女はそれを頭にかけ、端を肩へ回した。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_islamic_scarf_004
     借り物って、なんだか背筋が伸びるね
 * [「持ってきたの、巻いてみたら」 # option: own_suggested]
     # set: eg_cairo_scarf_self
     # speaker: heroine
+    # voice: eg_cairo_islamic_scarf_005
     ……変にならないかな。でも、せっかく持ってきたし。やってみる
     -> own
 * [「君は、どうしたい？」 # option: ask_her]
@@ -44,6 +49,7 @@ INCLUDE modules.ink
     彼女は、係の人の布と、自分の鞄を見比べた。
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_islamic_scarf_006
     ……自分のを、巻きたい。うまくできるかは、別だけど
     -> own
 -
@@ -54,6 +60,7 @@ INCLUDE modules.ink
 鞄の底から出てきたのは、薄い水色の布だった。彼女は髪を覆い、端を首に回して、もう一度回した。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_islamic_scarf_007
 どう？　……あ、言わなくていい。たぶん、ちょっと曲がってる
 # speaker: narrator
 係の人が、それでいい、というふうに小さくうなずいた。
@@ -108,17 +115,20 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 }
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_islamic_cairo_guide_001
 門だけで、ビルみたい……
 # speaker: narrator
 暗い通路を折れて進むと、外の車の音が、すっと遠のいた。
 # speaker: heroine
 # stand: apart
+# voice: eg_cairo_islamic_cairo_guide_002
 中では、少し離れて歩くね。……そのほうが、ちゃんと見られる気がする
 # speaker: narrator
 石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
 # speaker: narrator
 奥の大きな丸屋根の下に、木の柵で囲まれた棺があった。そばには、大人の背丈ほどもある木の書見台。
 # speaker: heroine
+# voice: eg_cairo_islamic_cairo_guide_003
 この棺の人のために、こんなに大きな建物を……？
 { cond("flag eg_cairo_scarf_self"):
     # speaker: narrator
@@ -136,6 +146,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 外へ出ると、すぐ上の丘に、城塞の壁が見えた。目と鼻の先だ。
 # speaker: heroine
 # stand: near
+# voice: eg_cairo_islamic_cairo_guide_004
 お城、すぐそこだね。こんなに近いと、落ち着かなさそう
 # speaker: narrator
 その落ち着かなさは、本当に起きたことだった。
@@ -143,6 +154,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 争いが起きるたび、反乱を起こした人たちがこの屋上に上がり、城塞へ撃ちかけたという。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_islamic_cairo_guide_005
 祈る場所の屋上から、お城を……
 { cond("flag eg_cairo_scarf_self"):
     # speaker: narrator
@@ -183,6 +195,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 突然で恐縮ですが……祖母が、外国の方にこの門がどう見えるか、うかがってほしいと申しておりまして
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_islamic_cairo_battle_001
 おばあさまが？
 # speaker: eg_amal
 はい。毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです。今日の分が、まだで
@@ -192,6 +205,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 聞こえるかい、外国の人。……孫が、ちゃんと話せているか、見ておくれ
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_islamic_cairo_battle_002
 はい。すごく、ちゃんとしてます
 # speaker: narrator
 アマルが、{heroine_name}の頭の布にちらりと目をやった。
@@ -202,17 +216,20 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
     アマルの指が、水色の布の端を一度だけ折り返した。そこから先は、彼女の手に任せた。
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_main_islamic_cairo_battle_003
     わたし、変じゃない？
     # speaker: narrator
     聞いてから、彼女は自分の手で布の端を押さえ、少し考えた。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_islamic_cairo_battle_004
     ……ううん。これでいい
 - else:
     # speaker: eg_amal
     入口でお借りになった布ですね。端を、こちらへ回すと落ちにくいです
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_main_islamic_cairo_battle_005
     わたし、変じゃない？
     # speaker: eg_amal
     いいえ。少しも
@@ -246,6 +263,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 }
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_main_islamic_cairo_battle_006
 床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
 # speaker: eg_amal
 ほかにも、スープの門というのがあって——
@@ -261,6 +279,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 同じ村の若い衆と、同じ部屋で寝起きしたそうだ。冬は、みんなで一つの毛布だったって
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_islamic_cairo_battle_007
 アマルさんの、ひいおじいさんも、ここに……
 # speaker: eg_amal
 初めて聞きました。……十年、一緒に住んでいたのに
@@ -273,15 +292,18 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 {heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_islamic_cairo_battle_012
 あの……わたしからも、おばあさまに一つ聞いていいですか
 # speaker: narrator
 アマルが目を丸くして、それから、携帯をこちらへ向けてくれた。
 # speaker: heroine
+# voice: eg_cairo_main_islamic_cairo_battle_013
 ひいおじいさんは、スープの門のスープ、おいしかったって言ってましたか
 # speaker: eg_amal_grandmother
 ……まずかった、ってさ。米がやわらかすぎて。でも、毎朝、並んだって
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_islamic_cairo_battle_014
 毎朝……。まずいのに
 # speaker: eg_amal_grandmother
 並ぶと、同じ村の顔がいたからだよ。……そんなこと、孫には聞かれなかったね
@@ -290,6 +312,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 # speaker: eg_amal_grandmother
 あなたたち、スルタン・ハサンのモスクは見てきたのかい
 # speaker: heroine
+# voice: eg_cairo_main_islamic_cairo_battle_008
 はい、さっき。大きな丸屋根の下に、棺がありました
 # speaker: eg_amal_grandmother
 あの棺だね。……あれに眠っているのは、スルタン本人かい
@@ -328,6 +351,7 @@ wrong: 棺の主はスルタン本人ではありません。スルタン・ハ�
 そう書いた本は、まだ見たことがない、って先生は言います
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_islamic_cairo_battle_015
 じゃあ、ほんとかもしれないまま、見上げていいんだ
 # speaker: eg_amal
 # term: eg_term_minaret
@@ -372,6 +396,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 # speaker: eg_amal
 祖母に、カイロを教えているつもりでした。……教わっていたのは、わたしのほうでした
 # speaker: heroine
+# voice: eg_cairo_main_islamic_cairo_battle_010
 明日は、何の話をするんですか
 # speaker: eg_amal
 まだ決めていません。……床屋の門の外に、今も床屋があるのか、見てこようかな
@@ -391,6 +416,7 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_islamic_cairo_battle_011
 おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた
 -> observe ->
 -> END
@@ -413,40 +439,50 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 # speaker: narrator
 日ざしの加減で、石の壁が、少しだけ白っぽく見えた。
 # speaker: heroine
+# voice: eg_cairo_islamic_casing_001
 アマルさんのおばあちゃん、この壁はピラミッドの石でできてる、って聞いたんだよね
 # speaker: narrator
 {heroine_name}は、胸のバッグの舟に手を当てたまま、壁を見上げた。
 # speaker: heroine
 # term: eg_term_casing_stone
+# voice: eg_cairo_islamic_casing_002
 ねえ。ピラミッドって、昔は、白くてつるつるの石で、全部覆われてたんでしょ
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_islamic_casing_003
 今は、段々のでこぼこ。……じゃあ、あの白い石は、どこへ行っちゃったんだろう
 * [「どこだと思う？」 # option: her_guess]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_islamic_casing_004
     わたしに聞く？　……うーん。誰かのおうちの、台所の床、とか
     # speaker: heroine
+    # voice: eg_cairo_islamic_casing_005
     毎朝、知らない人に踏まれてるピラミッド。……ちょっと、いいね
 * [「ギザで、聞いてみよう」 # option: ask_at_giza]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_islamic_casing_006
     うん。答えは、ギザに取っておく。……先に調べたら、ずるい気がするし
 * [「この壁だったりして」 # option: this_wall]
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_islamic_casing_007
     ……おばあちゃんと、同じこと言ってる
     # speaker: narrator
     彼女は思わず、壁に一歩近づいた。それから、手を伸ばしかけて、引っこめた。
     # speaker: heroine
+    # voice: eg_cairo_islamic_casing_008
     分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる
 -
 # speaker: narrator
 彼女はバッグから舟を出して、手のひらにのせた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_islamic_casing_009
 なくなったんじゃなくて、どこかで、別の物になってるのかも。……金も、そうだったりして
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_islamic_casing_010
 ……なんてね。言ってみただけ
 -> END

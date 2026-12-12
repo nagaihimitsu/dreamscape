@@ -28,6 +28,7 @@ INCLUDE modules.ink
 靴は、膝の高さまで白い埃をかぶっていた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_luxor_valley_rashid_001
 ラシードさん！
 # speaker: eg_rashid
 ……ああ。君たちか
@@ -35,19 +36,23 @@ INCLUDE modules.ink
 ラシードの隣では、作業着の男が、膝の上の記録簿に何か書いていた。ラシードの汗にも、こちらの声にも、目を上げない。
 # speaker: heroine
 # emotion: worried
+# voice: eg_luxor_valley_rashid_002
 大丈夫ですか。汗、すごいです
 # speaker: eg_rashid
 宿から渡し船で西の岸へ渡って、そこから、歩いてきた
 # speaker: heroine
+# voice: eg_luxor_valley_rashid_003
 歩いて……ここまで？
 # speaker: eg_rashid
 タクシーは、片道二百ポンドだそうだ。わたしの足は、ただだ
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_valley_rashid_004
 汗も、ただですね
 # speaker: eg_rashid
 汗も、ただだ。……王の墓を見に来たのではない。墓を掘った手を、見に来た
 # speaker: heroine
+# voice: eg_luxor_valley_rashid_005
 手？
 # speaker: eg_rashid
 王の名は、壁にいくらでも残っている。掘った者の名は、残らない。手仕事というのは、たいてい、そういうものだ
@@ -58,6 +63,7 @@ INCLUDE modules.ink
 * [「お仕事中に、ごめんなさい」 # option: sorry]
     # speaker: heroine
     # emotion: worried
+    # voice: eg_luxor_valley_rashid_006
     ごめんなさい。お仕事の途中ですよね
     # speaker: eg_hasan
     # unnamed
@@ -105,6 +111,7 @@ INCLUDE modules.ink
 膝が、値上げを言いだしている。……聞かなかったことにする
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_valley_rashid_007
 ゆっくり行きましょう。お墓は、逃げないから
 # speaker: eg_rashid
 先に行きなさい。わたしは、膝と値段の相談をしてから行く
@@ -156,6 +163,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 # photo: eg_album_l046 # photo_caption: 白い谷
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
 # speaker: heroine
+# voice: eg_luxor_valley_of_kings_guide_011
 王さまたちの谷。ピラミッドじゃなくて、岩の中のお墓なんだって
 # speaker: narrator
 券売所の横に、その日に開いている墓の名前を書いた掲示があった。
@@ -163,17 +171,20 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_valley_of_kings_guide_012
 開いてるお墓、毎日ちがうんだ。……お墓にも、お休みの日があるんだね
 # speaker: narrator
 # term: eg_term_tutankhamun
 掲示のいちばん下に、別の券の墓が書いてあった。ツタンカーメン王の墓。二人で千四百ポンド。
 # speaker: heroine
+# voice: eg_luxor_valley_of_kings_guide_005
 いちばん有名なお墓は、別の券なんだ。……どうする？
 * [「ツタンカーメンの墓にも入ろう」 # option: tut_yes]
     # money: -1400
     # set: eg_luxor_tut_tomb_entered
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_valley_of_kings_guide_006
     いいの？　じゃあ、遠慮しないで入る
     -> tut_tomb
 * [「入りたい？」と聞く # option: tut_ask]
@@ -181,10 +192,12 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
     # set: eg_luxor_tut_tomb_entered
     # rel: trust +1
     # speaker: heroine
+    # voice: eg_luxor_valley_of_kings_guide_007
     ……うん、入りたい。高いけど、ここまで来たんだもん
     -> tut_tomb
 * [「今日は、ふつうの券の墓だけにしよう」 # option: tut_no]
     # speaker: heroine
+    # voice: eg_luxor_valley_of_kings_guide_008
     うん。いちばん有名なお墓を、外から見るだけ。……それはそれで、ちょっと贅沢かも
     -> peak
 
@@ -198,6 +211,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 若くして王になり、九年ほどで亡くなった王の墓。この狭さに、五千点ほどの品が詰まっていた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_valley_of_kings_guide_009
 こんなに小さいお墓の王さまが、いちばん有名なんだ。……大きなお墓の王さまたちより
 # speaker: narrator
 歴史から消されかけた小さな王が、今は、どの王よりも名を知られている。
@@ -208,6 +222,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 # photo: eg_album_l049 # photo_caption: 谷の上の峰
 谷の上に、ピラミッドのような形の峰が、ひとつそびえていた。
 # speaker: heroine
+# voice: eg_luxor_valley_of_kings_guide_010
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
 ->->
 
@@ -238,6 +253,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 # speaker: eg_hasan
 ……あんたたちは、呪いの話をしに来たのか
 # speaker: heroine
+# voice: eg_luxor_main_valley_of_kings_battle_010
 いいえ。お墓を見に来ました。……掘った人たちのお話も
 # speaker: eg_hasan
 なら、話す。そこの汗だくの人が勝手に聞くのは、止めない
@@ -247,6 +263,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
     # speaker: eg_hasan
     ツタンカーメンの墓には入ったか。……小さかったろう
     # speaker: heroine
+    # voice: eg_luxor_main_valley_of_kings_battle_002
     はい。思ってたより、ずっと
 }
 # speaker: eg_hasan
@@ -280,6 +297,7 @@ wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でし�
 # speaker: narrator
 {heroine_name}は、少し考えてから言った。
 # speaker: heroine
+# voice: eg_luxor_main_valley_of_kings_battle_003
 その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて
 # speaker: eg_rashid
 言葉が、追いつかない。……値段が追いつかない品なら、わたしも何度か見た。そういうときは、黙って財布をしまう
@@ -311,11 +329,13 @@ wrong: 省の解説によれば、王たちは盗掘を知っていて、目立�
     昔のピラミッドが盗まれたのを、王たちは知っていた。だから、隠した。誰にも見られず、誰にも聞かれず
 }
 # speaker: heroine
+# voice: eg_luxor_main_valley_of_kings_battle_004
 でも、上にはあの山がある。……隠れてるのに、目印みたい
 # speaker: eg_hasan
 神さまの作ったピラミッドだと、昔の人は見た。人の作ったのより、盗まれにくい
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
+    # voice: eg_luxor_main_valley_of_kings_battle_005
     サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人
     # speaker: eg_hasan
     # term: eg_term_horemheb
@@ -360,6 +380,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 ……その弟子の名を、わたしは四十年、聞きもしなかった
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_main_valley_of_kings_battle_011
 弟子さんが、いたんですか
 # speaker: eg_rashid
 いた。口数の少ない若いのが。亭主が死んでからは、見なくなった
@@ -371,6 +392,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 ……俺は、あれが嫌いだった
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_main_valley_of_kings_battle_006
 だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから
 # speaker: narrator
 ハサンは答えずに、記録簿に次の数字を書いた。
@@ -388,6 +410,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
     一つも知らなかったか。……それでいい。知ってると思って来る客より、ずっといい
 }
 # speaker: heroine
+# voice: eg_luxor_main_valley_of_kings_battle_012
 ハサンさん。ツタンカーメンのお墓って、最初は、どうやって見つかったんですか
 # speaker: eg_hasan
 最初の一段は、砂の下から出た。カーターの記録では、作業員が見つけた、とある
@@ -395,6 +418,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 ……水を運んでいた子どもが、決められた所の外で砂を掘っていて見つけた、という話もある。本当かは、分からない
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_main_valley_of_kings_battle_013
 名前の残らない誰かが、いちばん最初の一段を
 # speaker: eg_rashid
 そういう話は、たいてい、本当だ。値札がついていないからな
@@ -403,6 +427,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 {heroine_name}は谷の上の峰を見上げ、それから、胸のバッグの上から、舟を押さえた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_main_valley_of_kings_battle_014
 わたしの舟も、誰かが彫って、誰かが直したんだよね。……その人の名前、どこかに残ってるのかな
 -> observe ->
 -> END

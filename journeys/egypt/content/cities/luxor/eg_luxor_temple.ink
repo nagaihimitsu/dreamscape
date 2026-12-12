@@ -33,6 +33,7 @@ INCLUDE modules.ink
 遅かったな
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_luxor_temple_walk_007
 ラシードさん……！　どうして、ここに
 # speaker: eg_rashid
 帆を下ろした舟が二艘、この船にある、と町で聞いた。下りの二艘だ
@@ -58,22 +59,26 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,surprised,question
 # term: eg_term_obelisk
+# voice: eg_luxor_temple_walk_001
 オベリスク……。あれ、一本だけ？　門の前って、ふつう二本で対になってない？
 # speaker: eg_captain_mahmoud
 片割れは、パリだ。そこまでは、船頭でも知ってる
 { cond("done eg_cairo_main_citadel_battle"):
     # speaker: heroine
+    # voice: eg_luxor_temple_walk_008
     シタデルで、ラシードさんが言ってた。片割れは、ルクソールにもう一本残ってる、って
     # speaker: eg_rashid
     言った。……ここだ
 }
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_temple_walk_009
 片割れが、ずっと遠い所に立ってるんだね
 # speaker: narrator
 {heroine_name}は、胸のバッグの上から、舟に手を当てた。それから、首をそらしたまま、塔門の上へ目を移した。そこで、ぴたりと止まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_luxor_temple_walk_004
 ……待って。神殿の上に、モスクが乗ってる
 # speaker: narrator
 古い石の壁の上から、モスクの塔が一本、空へ伸びていた。三千年以上前の神殿と、ひとつの建物のようにくっついている。
@@ -118,6 +123,7 @@ INCLUDE modules.ink
 # speaker: narrator
 大きな中庭に入ると、柱の並ぶ壁の、ずっと上に、古い木の扉が見えた。宙に浮いたような高さにある。
 # speaker: heroine
+# voice: eg_luxor_finale_battle_017
 あの扉、どうしてあんな高い所に——
 # speaker: eg_captain_mahmoud
 それを、あんたたちに聞く
@@ -139,8 +145,10 @@ wrong: 扉が高いのは、モスクが神殿を埋めていた土と瓦礫の�
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_018
     扉が上がったんじゃなくて、下が掘られたんですよね
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_019
     モスクは、土に埋まってた神殿の上に建って……あとから、神殿だけ掘り出された
     # speaker: eg_captain_mahmoud
     そうだ。……川と同じだ。水が引くと、岸の家の戸口が、高い所に残る。ここは、土が引いたんだ
@@ -155,6 +163,7 @@ wrong: 扉が高いのは、モスクが神殿を埋めていた土と瓦礫の�
 # speaker: narrator
 船長は、もう歩きだしている。{heroine_name}が小走りで追いつき、振り返って、塔門のほうを指さした。
 # speaker: heroine
+# voice: eg_luxor_finale_battle_020
 さっきの、門の前のオベリスク。片割れがパリなら、ここに残ったほうは——
 # speaker: eg_captain_mahmoud
 いい所に気がつく。……二本あった。片方は、千八百三十六年からパリに立ってる
@@ -176,6 +185,7 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_021
     フランス、ですよね。ここに立ってたのに、ずっとフランスの物で……千九百八十一年に、フランスの大統領が手放した
     # speaker: eg_captain_mahmoud
     そうだ。ここに立ってるのに、よその国の物だった。百五十年近く
@@ -218,8 +228,10 @@ wrong: ローマの皇帝の絵は、3世紀の終わりにローマ人自身が
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_022
     ローマの人たち。神殿のまわりに砦を作って、この部屋を自分たちの祈りの部屋にしたんですよね
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_023
     古い浮彫を漆喰で塗りこめて、その上に皇帝を
     # speaker: eg_captain_mahmoud
     三世紀の終わりだ。……分かる客だな
@@ -254,6 +266,7 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_024
     神さまです。アメン・ラーが、お父さんのトトメス4世の姿に化けて……それが本当の父親だって
     # speaker: eg_captain_mahmoud
     そうだ。神の子だから、王でいていい。そういう話だ
@@ -264,9 +277,11 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 # speaker: heroine
 # emotion: serious
 # term: eg_term_thutmose_iv
+# voice: eg_luxor_finale_battle_025
 ……トトメス4世
 { cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_026
     スフィンクスの前で、ラシードさんに聞かれた、夢の碑文の王子さまだ
     # speaker: eg_rashid
     覚えていたか。……夢で神に選ばれた王子が、息子の話では、神に姿を貸している
@@ -274,12 +289,14 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
     人の話は、そうやって、次の者の都合で書き足される
 - else:
     # speaker: heroine
+    # voice: eg_luxor_finale_battle_027
     スフィンクスの前の石板の、夢を見て王さまになった王子さま。……息子の話では、神さまに姿を貸してるんだ
 }
 # speaker: eg_hazem
 ばあちゃんの手紙も、書き足してくれたらよかったのに。お茶で消すんじゃなくて
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_finale_battle_028
 お茶をこぼしたのは、ハーゼムさんですよね
 # speaker: eg_hazem
 ……そうだった
@@ -306,6 +323,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 { quiz_correct:
     # speaker: heroine
     # term: eg_term_amun
+    # voice: eg_luxor_finale_battle_029
     お祭りのため。年に一度、神さまの像がカルナックから運ばれて、こっちのアメンに会いに来たんです。だから、こっちを向いてる
     # speaker: eg_captain_mahmoud
     オペトの祭りだ。……神さまの像は、舟の形の輿に乗せられて、担がれて来た
@@ -318,6 +336,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 }
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_finale_battle_030
 神さまも、舟で来て、舟で帰ったんだ。……行きと、帰り
 # speaker: eg_captain_mahmoud
 行きは風に頼め、帰りは川に頼め。……神さまが何に頼ったかは、知らない。船頭は、神さまの船頭をしたことがないからね
@@ -377,15 +396,18 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 {heroine_name}は、帆を下ろした舟を両手で持ち上げて、そっと裏返した。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_finale_keel_001
 ……あ。竜骨に、何か彫ってある
 # speaker: narrator
 舟の底の、背骨のようにまっすぐな木に、細い線がいくつも刻まれていた。字の、半分のように見える。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_finale_keel_002
 もしかして
 # speaker: narrator
 彼女は胸のバッグから白い帆の舟を出して、同じように裏返した。そちらの竜骨にも、細い線。形は、違う。
 # speaker: heroine
+# voice: eg_luxor_finale_keel_003
 二つそろえて、って……これのことかも
 # speaker: eg_rashid
 紙と鉛筆なら、ある。値段の書き留めに、いつも持っている
@@ -395,6 +417,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 白い紙に、彫りの線が灰色に浮かび上がった。一艘に一枚、二枚。
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_finale_keel_004
 重ねてみよう。舳先の向きを、そろえて
 # speaker: narrator
 # minigame: keel_match auto matched
@@ -402,14 +425,17 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 * [拓本：すぐに重ねられた # option: matched]
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_luxor_finale_keel_005
     ……ぴったり。一つになった
 * [拓本：何度か試して重ねた # option: matched_slow]
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_luxor_finale_keel_006
     くるくる回して、やっと。……でも、一つになった
 * [拓本：彼女が重ねた # option: her_match]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_finale_keel_007
     貸して。……ほら、こっち向き。一つになった
 -
 # speaker: narrator
@@ -418,6 +444,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # local_word: eg_luxor_word_furn
 ……フルン
 # speaker: heroine
+# voice: eg_luxor_finale_keel_008
 フルン？
 # speaker: eg_captain_mahmoud
 窯だ。パンを焼く窯も、焼き物を焼く窯も、フルンという
@@ -429,11 +456,13 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 ラシードの声は、怒っているようには聞こえなかった。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_finale_keel_009
 上りの舟と下りの舟で、一つの字。……二つそろえないと、読めないようになってたんだ
 # speaker: eg_captain_mahmoud
 ……一艘、持っていきな
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_finale_keel_010
 えっ。でも、船長さんの帰り道でしょう
 # speaker: eg_captain_mahmoud
 二艘とも行ってしまったら、わたしが帰れない。一艘なら、帰れる。……片割れは、片割れのところへ行くのがいい
@@ -452,6 +481,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_finale_keel_011
     ……うん。字は、もう写させてもらったから。舟は、二艘で並んでるのがいちばん似合ってる
     # speaker: eg_captain_mahmoud
     欲のない客だ。……写しは、持っていきな
@@ -462,6 +492,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     帆を下ろした舟が、こちらの手のひらにのった。思っていたより、軽い。
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_finale_keel_012
     あなたの舟だね。わたしのは上りで、あなたのは下り
 - else:
     # speaker: narrator

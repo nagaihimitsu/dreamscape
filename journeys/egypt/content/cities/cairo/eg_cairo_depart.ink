@@ -42,14 +42,17 @@ INCLUDE modules.ink
     お伝えしなくても、駅には来るでしょうが
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_depart_first_hotel_001
     ……来ますね。たぶん、走って
 }
 # speaker: narrator
 {heroine_name}は、胸のバッグを確かめた。口から、舟の帆の先が少しだけのぞいている。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_depart_first_hotel_002
 寝台列車の切符、支配人さんに取り方を教わったの。……席の種類が、いくつかあるみたい
 # speaker: heroine
+# voice: eg_cairo_depart_first_002
 どれにする？
 { cond("money >= 8080"):
     -> tickets
@@ -63,6 +66,7 @@ INCLUDE modules.ink
     # set: eg_cairo_met_samir
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
+    # voice: eg_cairo_depart_first_003
     新しい車両！　……いいの？　なんだか、もう、わくわくしてきた
     -> leave
 * [寝台の車両。二人で一部屋 # option: standard_twin]
@@ -71,6 +75,7 @@ INCLUDE modules.ink
     # set: eg_cairo_met_samir
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_004
     二人で一部屋。……うん。寝台車って、一度乗ってみたかったんだ
     -> leave
 * [寝台の車両。一人ずつ一部屋 # option: standard_single]
@@ -79,9 +84,11 @@ INCLUDE modules.ink
     # set: eg_cairo_met_samir
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # voice: eg_cairo_depart_first_005
     一人ずつ？　……気を遣ってくれた？
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_hotel_003
     ありがとう。でも、二部屋ぶん、高かったんじゃない？
     -> leave
 * [夜行の座席の列車 # option: night_seat]
@@ -89,11 +96,13 @@ INCLUDE modules.ink
     # set: eg_cairo_train_class_seat
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_007
     座ったまま一晩。……うん、いいと思う。浮いた分で、ルクソールで何かおいしいもの食べよう
     -> leave
 = reserved_seats
 # speaker: heroine
 # reaction: heroine,worried,sweat
+# voice: eg_cairo_depart_first_008
 あれ……どの席も、今の旅行予算じゃ足りない
 # speaker: narrator
 彼女が手帳の数字とにらめっこしていると、帳場の向こうで、支配人が小さく咳ばらいをした。
@@ -110,6 +119,7 @@ INCLUDE modules.ink
     お返しは、わたくしにではなく。いつか、どこかで困っているどなたかに
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # voice: eg_cairo_depart_first_hotel_004
     ……借りができちゃった。返す相手が支配人さんじゃないの、ちょっと不思議
     -> leave
 = leave
@@ -145,6 +155,7 @@ INCLUDE modules.ink
 ハーゼムだった。人の波を肩で割って、階段を二段ずつ上がってくる。手に、茶色いしみの広がった封筒を握っていた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_cairo_depart_first_night_001
 ハーゼムさん？　どうして、ここに
 # speaker: eg_hazem
 宿で聞いた。支配人は教えてくれなかったけど、顔に書いてあった
@@ -154,6 +165,7 @@ INCLUDE modules.ink
 ばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_depart_first_night_002
 ……お祖母さまが。ごめんなさい、知らなくて
 # speaker: eg_hazem
 いいんだ。いい年だった。九十一。最後まで、口が悪かった
@@ -163,6 +175,7 @@ INCLUDE modules.ink
 読んでる途中で、お茶をこぼした。……ぼくが
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_depart_first_night_003
 ……読んでる途中で
 # speaker: eg_hazem
 緊張すると、手が動くんだ。ばあちゃんの字は、怒ってる時の字だったから
@@ -177,6 +190,7 @@ INCLUDE modules.ink
 十二
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_night_004
 金は、舟の腹……十二
 # speaker: eg_hazem
 じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘彫った。上りの舟と下りの舟、二つで一組の、六組
@@ -187,6 +201,7 @@ INCLUDE modules.ink
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_depart_first_night_005
     ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
 }
 # speaker: eg_hazem
@@ -195,6 +210,7 @@ INCLUDE modules.ink
 ……先月、ぼくが売った。十二艘とも。借金があって
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_depart_first_night_006
 アドリーさんのお店に……？
 # speaker: eg_hazem
 ばあちゃんは、止めなかった。「舟は運ぶためにある。飾るためじゃない」って
@@ -229,26 +245,32 @@ INCLUDE modules.ink
     # set: eg_cairo_suggested_sale
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_depart_first_night_007
     ……わたしの舟だよ
     # speaker: heroine
+    # voice: eg_cairo_depart_first_night_008
     一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて
     -> refuse
 * [「君の舟だよ」 # option: her_boat]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_night_009
     うん。……ありがとう。言ってもらえると、言いやすい
     -> refuse
 * [黙って、彼女の手の中の舟を見る # option: look_at_boat]
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_depart_first_night_010
     ……見ないで。手が、ちょっと震えてるの
     -> refuse
 = refuse
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_night_011
 売りません
 # speaker: heroine
+# voice: eg_cairo_depart_first_night_012
 初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても
 # speaker: eg_rashid
 値段とは、約束だ。約束より一ポンドでも高いなら、わたしは歩く。……今夜は、売り手がいない。それだけのことだ
@@ -264,6 +286,7 @@ INCLUDE modules.ink
 読めなくていい。これは、あの人のなぞなぞの書き方だ。四十年前、わたしに出して、わたしが、とうとう解けなかったなぞだ
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_depart_first_night_013
 答え、知ってるんですか
 # speaker: eg_rashid
 問いは覚えている。答えは、あの人が教えずに逝った
@@ -278,6 +301,7 @@ INCLUDE modules.ink
 失礼。……ハーゼムという青年を、見かけませんでしたか
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_depart_first_night_014
 ……いえ
 # speaker: eg_salah
 # unnamed
@@ -288,6 +312,7 @@ INCLUDE modules.ink
 友だち。……たぶん、カイロでいちばん熱心な
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_depart_first_night_015
 ……スーツケースの陰に隠れる友だち？
 # speaker: eg_hazem
 ……アドリーなら、十二艘の行き先を帳面につけてる。行き先さえ分かれば
@@ -295,6 +320,7 @@ INCLUDE modules.ink
 {heroine_name}は、バッグから舟を出して、そっと耳の横で振った。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_night_016
 ……音、しないね
 -> END
 
@@ -399,6 +425,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 おお……。新聞社の方ですな。ようやく
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_b_egyptian_museum_008
 え？
 # speaker: eg_mustafa
 # unnamed
@@ -425,6 +452,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 -
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_b_ramses_station_001
 あの、わたしたち、本当に、本当に記者じゃ……
 # speaker: eg_mustafa
 # unnamed
@@ -433,11 +461,13 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 {heroine_name}は口を閉じ、手帳を見下ろし、ペンの先を、ちょっとなめるまねをした。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_ramses_station_002
 ……では、少しだけ、お話を聞かせてください
 # speaker: eg_mustafa
 # introduce: eg_mustafa
 喜んで。ムスタファと申します。子どものころから、ラムセス駅の前の広場で、新聞を売っておりました。王の、足もとで
 # speaker: heroine
+# voice: eg_cairo_special_b_ramses_station_003
 王さまの、足もとで……。と、書いておきます
 # speaker: eg_mustafa
 ええ。南へ行く寝台は、昔は毎晩、あの駅から出ていた。発つ前の窓に、夕刊を投げこむのが、わたくしの商売で
@@ -452,20 +482,24 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
     {heroine_name}が、はっと顔を上げた。大エジプト博物館の入口で、首が痛くなるほど見上げた石の王。
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
+    # voice: eg_cairo_special_b_ramses_station_004
     それって、博物館の入口の……。わたし、会いました。大広間で——
     # speaker: narrator
     言いかけて、{heroine_name}は手帳で口もとを隠した。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_special_b_ramses_station_005
     ……し、取材で
     # speaker: eg_mustafa
     お会いになりましたか。……お元気そうでしたか
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_b_ramses_station_006
     はい。首が痛くなるくらい、大きかったです
 }
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_ramses_station_007
 あの……その「ずっと」って、いつから、ですか
 # speaker: narrator
 ムスタファは少し驚いたように彼女を見て、それから、新聞の束を抱え直した。
@@ -505,6 +539,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 -> eg_cairo_special_b_ramses_station_claim ->
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_special_b_ramses_station_008
 客寄せ、ですか……。記者は、裏を取らないと
 - (stop)
 -> reasoning ->
@@ -518,6 +553,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
     その紙で、王が客寄せに連れて行かれたのではない、と言えますか
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_special_b_ramses_station_009
     これじゃ、裏にならない。……王さまが、いつ、どこへ動いたかの紙
     -> stop
 }
@@ -531,6 +567,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 # speaker: eg_mustafa
 看板を、十二年も仮の置き場に？　客を呼びたいなら、着いた次の日には、入口に立てるものです。わたくしなら、そうする。一面に
 # speaker: heroine
+# voice: eg_cairo_special_b_ramses_station_010
 置き場で、手当てを受けてたみたいです。直してから、運んだって
 # speaker: eg_mustafa
 手当て。……では、王は、どこか悪かったのか。あの広場で
@@ -567,6 +604,7 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 翌朝の一面を、売る前に全部めくって探しましたよ。どこにも載っていなかった
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_b_ramses_station_011
 それ……写しを先に走らせて、道を確かめたんじゃ
 # speaker: eg_mustafa
 写し。……偽物を先に走らせて、本物の通る道を確かめた
@@ -576,11 +614,13 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 記者さん。記事にするなら、見出しは『王、避難す』で。『見捨てる』は、取り消しだ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_b_ramses_station_012
 ……ひ、避難す
 # speaker: eg_mustafa
 それから、もう一つ。鉄の門、と言いましたな。……記者さんなら、あの名前を、ほかでもご存じでしょう
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_cairo_special_b_ramses_station_013
 えっ。え、ええ。もちろん……
 
 ::: quiz eg_cairo_ramses_station_iron_gate
@@ -604,6 +644,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     ……記者さんにしては、映画をご覧にならない。広場の、昔の名前ですよ。映画ができたころには、もうラムセス広場でしたがね
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_special_b_ramses_station_014
     え、映画担当じゃ、ないので……
 }
 # speaker: eg_mustafa
@@ -623,6 +664,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 }
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_b_ramses_station_015
 王さまは、守ってもらえたんですね。……それなら、よかった
 # speaker: eg_mustafa
 ええ。王は博物館へ、夜行はこちらへ。昔の名前は、映画の題の中に
@@ -634,6 +676,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 それから、記者さんのお名前を。記事の下に載る、お名前を
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_special_b_ramses_station_016
 な、名前……！　えっと、その……と、匿名で
 # speaker: eg_mustafa
 なるほど。記者さんは、名乗らないものだ。……ますます本物らしい
@@ -641,12 +684,14 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 {heroine_name}は、手帳で顔の半分を隠した。耳が赤い。
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_special_b_ramses_station_017
 ……どんどん、本物にされていく
 * [「新しい駅は、どうですか」 # option: ask_new_station]
     # speaker: eg_mustafa
     床が光りすぎる。新聞を置くと、すべる。……それから、ベンチが座りやすい
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_special_b_ramses_station_018
     最後のは、褒めてますよね。……書いていいですか
     # speaker: eg_mustafa
     それは、書かないでいただきたい。……ここを駅と呼ぶのは、もう少し先にします
@@ -655,21 +700,25 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     雨の日のほかは、毎晩。……カイロに雨は、ほとんど降りませんが
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_b_ramses_station_019
     じゃあ、ほとんど毎晩だ。……と、書いておきます
 * [彼女のほうを見る # option: look_at_her]
     # rel: trust +1
     # speaker: heroine
+    # voice: eg_cairo_special_b_ramses_station_020
     あの……取材とは別に、一部、買ってもいいですか
     # speaker: eg_mustafa
     記者さんが、ご自分の新聞を？
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_special_b_ramses_station_021
     ……べ、勉強に
 -
 # speaker: narrator
 ホームの向こうで、南行きの列車が扉を開けて待っていた。発車には、まだ少し間がある。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_special_b_ramses_station_022
 ムスタファさん、わたしたち、本当は——
 # speaker: eg_mustafa
 夕刊、夕刊！　南へお発ちのみなさま、夕刊！
@@ -679,6 +728,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ムスタファは束を抱え直して、窓から窓へ歩いていった。
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_special_b_ramses_station_023
 ……言いそびれた。記者のまま、乗ることになりそう
 -> END
 
@@ -698,6 +748,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 切符は売るのに、列車は出さない。おかげで、わたくしの夕刊も、ここまで引っ越しだ
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_ramses_station_press_001
 夜行のことと、王さまのことは……同じ理由、なんでしょうか
 ->->
 
@@ -749,6 +800,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 }
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_depart_first_031
 二人とも、この列車に乗るんですか？
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: eg_hazem
@@ -765,6 +817,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 わたしも、あとの夜行だ。……舟の行く所へは、わたしも行く
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_depart_first_032
 ラシードさんは……払えますよね？
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: eg_rashid
@@ -783,6 +836,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 これ、預かって。ぼく、なくしそうだから
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_depart_first_033
 ……わたしに？　大事な手紙でしょう
 # speaker: eg_hazem
 大事だから。ぼくが持ってると、またお茶をこぼすか、帳面の人に見つかるか、どっちかなんだ
@@ -811,6 +865,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     窓のすきまへ、ひょいと。夕刊が一部、まっすぐ飛びこんできた。{heroine_name}が、両手で受け止めた。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
+    # voice: eg_cairo_depart_first_034
     ……今の、すごく駅でした
     # speaker: narrator
     窓の外で、ムスタファが何か叫んだ。たぶん「お代は、記事で」だった。
@@ -820,6 +875,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_first_035
     王さまの記事、載ってない。……当たり前か。わたしたち、新聞社じゃないもんね
 - else:
     # speaker: narrator
@@ -845,11 +901,13 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
 # speaker: heroine
 # reaction: heroine,happy,music
+# voice: eg_cairo_depart_first_017
 寝台車で晩ごはん。……すごく、旅っぽい
 # speaker: eg_samir
 朝食もお持ちします。着くのが少し遅れても、ご心配なく。遅れるのも予定のうちです
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_depart_first_018
 今の、安心していいところですか
 # speaker: eg_samir
 ……はい。たぶん
@@ -861,6 +919,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     スイッチを入れると、色ガラスの模様が、個室の天井に散らばった。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
+    # voice: eg_cairo_depart_first_019
     ほら。部屋が、ちょっとだけ市場になった
 }
 -> reading
@@ -869,6 +928,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_depart_first_057
 ……夜行バスの修学旅行、思い出しちゃう
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
@@ -876,6 +936,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_first_028
     膝の上だけ、市場。……まわりの人、寝てるもんね
 }
 -> reading
@@ -892,8 +953,10 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 胸のバッグから封筒を出し、にじんだ便せんを、灯りにかざす。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_036
 ……ねえ、見て。茶色くにじんだ所。インクは消えてるのに、ペンで押した跡が、うっすら残ってる
 # speaker: heroine
+# voice: eg_cairo_depart_first_037
 灯りに透かすと、へこんだ所だけ、光るの。……一緒に探して
 # speaker: narrator
 # minigame: letter_light auto both_read
@@ -901,14 +964,17 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 * [灯り：二つとも、先に見つけた # option: both_read]
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_cairo_depart_first_038
     すごい、二つとも……！　わたし、まだ一つ目を探してたのに
 * [灯り：一つは、彼女が先に見つけた # option: one_read]
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_first_039
     一つずつ、だね。……ちょっとだけ、わたしのほうが早かったけど
 * [灯り：二つとも、彼女が先に見つけた # option: her_read]
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_first_040
     二つとも、わたしの勝ち。……灯りを持ってるほうが、ずるいか
 -
 # speaker: narrator
@@ -919,39 +985,50 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 二つそろえて
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_041
 上りと下り。……二つそろえて
 # speaker: heroine
+# voice: eg_cairo_depart_first_042
 十二艘は、上りと下りで、二つ一組。わたしの舟は、上りの一艘
 # speaker: heroine
+# voice: eg_cairo_depart_first_043
 じゃあ、二つそろえてって……対になる下りの舟と、並べろってこと？
 { cond("clue eg_clue_cairo_adly_ledger"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_depart_first_044
     アドリーさんの帳面。ルクソールの船長さんが、下りの舟を二艘、買ってた
     # speaker: heroine
+    # voice: eg_cairo_depart_first_045
     この列車、ルクソール行きだよ。……偶然？
 - else:
     # speaker: heroine
+    # voice: eg_cairo_depart_first_046
     下りの舟は、どこにあるんだろう。十二艘とも、もう売れちゃったんだよね
 }
 * [「ルクソールで、下りの舟を探そう」 # option: find_down_boat]
     # rel: spark +1
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_depart_first_047
     うん。……観光のついでに、舟探し。ついでのほうが、大きくなりそうだけど
 * [「ハーゼムに、先に知らせる？」 # option: tell_hazem]
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_depart_first_048
     ……明日、会ったら言う。ハーゼムさんの手紙だもん
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_depart_first_049
     でも、今夜だけは、わたしが預かってる。先に読んだの、内緒ね
 * [「君は、どう読む？」 # option: her_reading]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_050
     わたし？　……そうだなあ
     # speaker: heroine
+    # voice: eg_cairo_depart_first_051
     「金は」って書いてあるのに、「取り出せ」とは、どこにも書いてないの。……そろえて、どうするんだろうね
 -
 # speaker: narrator
@@ -970,6 +1047,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 先に気づいたのは、{heroine_name}だった。胸のバッグを、手で押さえている。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_depart_first_052
 ……誰か、いる
 # speaker: narrator
 彼女は自分で立ち上がり、通路をのぞいた。
@@ -981,6 +1059,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     屋根の……！　あ、いや、その節は
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_depart_first_053
     屋根の、足の速い人
 - else:
     # speaker: eg_musa
@@ -991,6 +1070,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # cutin: name
 ムーサです。叔父の、サラーハの手伝いで。……ハーゼムさんが、この列車に乗ったって聞いて
 # speaker: heroine
+# voice: eg_cairo_depart_first_054
 ハーゼムさんは、乗ってません
 # speaker: eg_musa
 ……ですよね。前から一両ずつ見てきて、最後が、ここで
@@ -1002,6 +1082,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ぼくは、その帳面の字が、まだ読めないんですけど
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_depart_first_055
 ……じゃあ、今夜は、おやすみなさい。ムーサさん
 # speaker: eg_musa
 はい。……あの、ルクソールは暑いです。お気をつけて
@@ -1009,6 +1090,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ムーサが頭を下げて離れると、足音は、さっきより少し軽くなって、遠ざかっていった。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_depart_first_056
 追いかけてくる人まで、礼儀正しいんだね。この旅
 {
 - cond("flag eg_cairo_train_class_seat"):
@@ -1022,9 +1104,11 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: narrator
 サミールが寝台を整えて出ていくと、壁に、上と下の二段が残った。
 # speaker: heroine
+# voice: eg_cairo_depart_first_020
 上と下、どっちがいい？　……って、聞こうと思ったんだけど
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_depart_first_021
 上、わたしね。はしごって、一回登ってみたかったの
 # speaker: narrator
 # photo: eg_album_c515 # photo_caption: 上の段から、顔だけ
@@ -1032,13 +1116,16 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
+    # voice: eg_cairo_depart_first_022
     下の段まで、もう少し話しに行こうかなって思った。……でも、今日はここまで
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_023
     カーテン、閉めるね。おやすみ
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_024
     カーテン、閉めるね。……おやすみなさい。いびき、かかないでね
 }
 # speaker: narrator
@@ -1050,11 +1137,13 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
+    # voice: eg_cairo_depart_first_025
     壁、薄いね。……寝る前に、ノックしてもいい？　二回なら、おやすみの合図
     -> single_knock ->
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_first_026
     隣の部屋、静かすぎたら、壁をたたくね。……冗談。おやすみなさい
 }
 # speaker: narrator
@@ -1091,9 +1180,11 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
+    # voice: eg_cairo_depart_first_029
     肩、借りたいけど……ここでは、やめとく。着いたら、起こしてね
 - else:
     # speaker: heroine
+    # voice: eg_cairo_depart_first_030
     寝顔、見ないでね。……おやすみなさい
 }
 # speaker: narrator
@@ -1121,6 +1212,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 お部屋は、このままに。……南でも、どうぞお静かに
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_depart_again_001
 切符、また頼んでくるね。今度は、どれにする？
 { cond("money >= 8080"):
     -> tickets
@@ -1133,6 +1225,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_train_class_elite
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_again_002
     新しい車両で、また南へ。……ふふ、ぜいたくな往復だね
     -> twin_night
 * [寝台の車両。二人で一部屋 # option: standard_twin]
@@ -1140,6 +1233,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_train_class_standard
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_again_003
     うん。上の段は、わたしね
     -> twin_night
 * [寝台の車両。一人ずつ一部屋 # option: standard_single]
@@ -1147,6 +1241,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_train_class_single
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_again_004
     一人ずつ、ね。……寝る前に、壁をノックするね
     -> single_night
 * [夜行の座席の列車 # option: night_seat]
@@ -1154,11 +1249,13 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_train_class_seat
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_again_005
     座席で一晩。夜行には、もう慣れたよ。……たぶん
     -> seat_night
 = reserved_seats
 # speaker: heroine
 # reaction: heroine,worried,sweat
+# voice: eg_cairo_depart_again_006
 あれ……どの席も、今の旅行予算じゃ足りないや
 { cond("flag eg_cairo_manager_seats"):
     # speaker: eg_cairo_hotel_manager
@@ -1174,6 +1271,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # set: eg_cairo_manager_seats
     # speaker: heroine
     # reaction: heroine,shy,sweat
+    # voice: eg_cairo_depart_again_013
     返す相手、増えちゃった
     -> seat_night
 = twin_night
@@ -1194,6 +1292,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     またのご乗車を。ノックは二回、覚えておいでですか
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_depart_again_008
     三回は、急ぎの用。……遅れるのも、予定のうち
     # speaker: eg_samir
     ……お客さまに言われると、少し恥ずかしいものですね
@@ -1202,11 +1301,13 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     おや、ルクソールでお会いした。……ノックの決まりは、覚えておいでですか
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_depart_again_014
     ノックは二回。三回は、急ぎの用。……覚えてます
     # speaker: eg_samir
     着くのが少し遅れても、ご心配なく
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_depart_again_015
     ……遅れるのも、予定のうち、ですよね
 }
 -> END
@@ -1239,6 +1340,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: narrator
 座席に落ち着くと、{heroine_name}は帽子を脱いで膝にのせ、窓に頭をあずけた。
 # speaker: heroine
+# voice: eg_cairo_depart_again_009
 南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど
 -> END
 
@@ -1261,6 +1363,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 お帰りなさいませ。お部屋は、そのままにしてございます。……ロビーは、静かでございます。今のところ
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_return_morning_001
 ただいま、って言いそうになっちゃった
 { cond("seen eg_cairo_bread_1"):
     -> bread
@@ -1269,6 +1372,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_return_morning_005
     いい匂い。……カイロの朝の匂いって、これなんだ
     -> END
 }
@@ -1278,16 +1382,19 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_return_morning_006
     サイードさん！
 - else:
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_return_morning_007
     あ、パン屋さん！
 }
 # speaker: narrator
 男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine
+    # voice: eg_cairo_return_morning_010
     ルクソールのパンには、目の印がなかったんです。……つい、探しちゃった
 }
 { cond("seen eg_cairo_bread_2"):
@@ -1302,5 +1409,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 彼はそれだけ言って、自転車にまたがった。角を曲がる前に、一度だけ、ベルを鳴らした。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_return_morning_009
 ……おかえり、って言われた気がする
 -> END

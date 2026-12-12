@@ -25,9 +25,11 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_date_balloon_001
     起きられなかったら、起こしてね。遠慮しないで。……寝顔は見ないで
 - else:
     # speaker: heroine
+    # voice: eg_luxor_date_balloon_002
     起きられるかな。……起きられなかったら、置いていかないでね
 }
 # speaker: narrator
@@ -51,6 +53,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 三、あなたたちの顔色。……そちらの方、少し青い
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_luxor_date_balloon_003
 ばれました。……怖い。でも、やってみたい
 # speaker: narrator
 ふくらんだ気球が起き上がり、下のかごが、まっすぐに立った。乗りこむ番だ。
@@ -59,12 +62,14 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
     # memory: eg_luxor_date_balloon_memory
     { romance_result == "negative":
         # speaker: heroine
+        # voice: eg_luxor_date_balloon_004
         ありがとう。でも、自分で上がってみる。……手は、もっと怖くなったら借りるね
         # speaker: narrator
         彼女はかごの縁に両手をかけ、思いきって足を上げた。
     - else:
         # speaker: heroine
         # emotion: shy
+        # voice: eg_luxor_date_balloon_005
         ……うん。かご、思ってたより高いね
         # speaker: narrator
         彼女は差し出した手を一度だけ借りて、かごの中へ降りた。手はすぐに、かごの縁へ移った。
@@ -75,12 +80,14 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,surprised,sweat
+        # voice: eg_luxor_date_balloon_006
         あ、先に行っちゃった。……待って、今行くから
         # speaker: narrator
         彼女は少し遅れて、かごの縁をまたいだ。
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_balloon_007
         先に乗ってくれると、中が見えて安心する。……今、行くね
         # speaker: narrator
         彼女はこちらの顔を確かめてから、かごの縁をまたいだ。
@@ -91,12 +98,14 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_luxor_date_balloon_008
         やめないよ。怖いって言っただけ。やめたいとは、言ってない
         # speaker: narrator
         彼女は唇を結んで、自分からかごの縁をまたいだ。
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_balloon_009
         やめてもいいって言われたら、やっぱり乗りたくなった。……ふふ、変だね
         # speaker: narrator
         彼女は笑いながら、自分からかごの縁をまたいだ。
@@ -119,18 +128,22 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 地平のふちから、日が顔を出した。ナイルが、一本の光る線になった。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_date_balloon_010
 ……生まれた
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
+    # voice: eg_luxor_date_balloon_024
     あそこ、王家の谷。ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
 }
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
+    # voice: eg_luxor_date_balloon_025
     川の向こうの、門がいくつも並んでるの、カルナックだよね。ハーゼムさん、あの日、結局スカラベのまわりを何回まわったんだろう
 }
 # speaker: narrator
 上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り。風の向き。ほかの気球との間。
 # speaker: heroine
+# voice: eg_luxor_date_balloon_013
 マナールさん、ずっと数えてるんですね
 # speaker: eg_manar
 数えるのは、ただですから。……この空にも、悪い朝があった。ここの操縦士は、みんな覚えてる
@@ -139,32 +152,38 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # speaker: narrator
 彼女は少し考えてから、マナールの横顔を見た。
 # speaker: heroine
+# voice: eg_luxor_date_balloon_014
 数えるのって、怖がってるからじゃなくて、大事にしてるからなんだ
 -> eg_luxor_balloon_spotting ->
 # speaker: narrator
 # photo: eg_album_l128 # photo_caption: 指でつまめそうなほど
 下では、神殿も、谷も、畑のあいだの道も、指でつまめそうなほど小さくなっていた。
 # speaker: heroine
+# voice: eg_luxor_date_balloon_015
 一度に見ると、全部小さいね。わたしたちが歩いた所も
 * [「小さくていいと思う」 # option: second_small]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_luxor_date_balloon_016
         小さくていい、かあ。……歩いてるときは、どれもすごく大きかったのにな
     - else:
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_luxor_date_balloon_017
         うん。小さいと、全部いっぺんに持って帰れそう。ポケットに入れて
     }
 * [「小さくても、大事な所ばかりだ」 # option: second_dear]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
+        # voice: eg_luxor_date_balloon_018
         そうだね。……でも、それ、ちょっときれいにまとめすぎかも。空の上だと、言いたくなるけど
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_luxor_date_balloon_019
         うん。小さくなっても、どこで何があったか、全部言える。……それって、すごいことだね
     }
 * [「次は、どこを見たい？」 # option: second_next]
@@ -172,10 +191,12 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_luxor_date_balloon_020
         次？　……今、ここにいるのに。もうちょっとだけ、ここの話をさせて
     - else:
         # speaker: heroine
         # emotion: happy
+        # voice: eg_luxor_date_balloon_021
         わたしが決めていいの？　じゃあ、考えておく。ちゃんと、自分で
     }
 -
@@ -186,10 +207,12 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_date_balloon_022
     夜明けを、ちゃんと一緒に見たかったの。……見られて、よかった
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_date_balloon_023
     怖かった。で、きれいだった。……順番、逆じゃなくてよかった
 }
 # speaker: narrator
@@ -203,6 +226,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 === eg_luxor_balloon_spotting ===
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_balloon_spotting_001
 ねえ、見つけっこしよう。わたしが言うものを、先に見つけたほうが、えらい
 # speaker: eg_manar
 どうぞ。数えるのは、わたしの仕事。見つけるのは、あなたたちの仕事
@@ -212,18 +236,21 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 * [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
     # speaker: heroine
     # reaction: heroine,surprised,sweat
+    # voice: eg_luxor_balloon_spotting_002
     巨像も、神殿も、手を振ってた子も。……もう、全部先に言われた
     # speaker: narrator
     下の子に手を振り返すと、子どもは跳びはねて、もっと大きく手を振った。
 * [見つけっこ：彼女と分けあって見つけた # option: together]
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_balloon_spotting_003
     半分こだね。……手を振ってた子、まだ振ってる
     # speaker: narrator
     二人で手を振り返すと、子どもは跳びはねて、もっと大きく手を振った。
 * [見つけっこ：三つとも、彼女が先に見つけた # option: all_her]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_balloon_spotting_004
     わたし、こういうのだけは目がいいの。……数えるのは、マナールさんに任せるね
     # speaker: narrator
     彼女が下の子に手を振ると、子どもは跳びはねて、もっと大きく手を振った。

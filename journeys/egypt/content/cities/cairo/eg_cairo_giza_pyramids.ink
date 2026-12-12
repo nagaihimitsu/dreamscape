@@ -77,10 +77,12 @@ INCLUDE modules.ink
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_finale_battle_013
     サイードさん……！
 - else:
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_finale_battle_014
     毎朝の、パン屋さん……！
 }
 # speaker: narrator
@@ -117,6 +119,7 @@ INCLUDE modules.ink
 師匠は、仕事の合間に、いつも問うた。答えられない者には、のみを持たせなかった
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_finale_battle_015
 ……答えたら、開けていいんですか
 # speaker: eg_said_baker
 開けるかどうかは、持ち主が決める。おれが決めるのは、刃物を持たせるかどうかだ
@@ -149,9 +152,11 @@ wrong: 壁は牢屋やナポレオンの陣地ではなく、ピラミッドを�
 石を積むのも、パンを焼くのも、毎日だ
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_finale_battle_016
 ピラミッドのそばで、毎朝、パンを焼いてた人がいたんだ
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
+    # voice: eg_cairo_finale_battle_023
     奴隷が造ったって、映画で見た気がする。……サッカラのハーテムさんが聞いたら、またうんざりしそう
 }
 # speaker: eg_rashid
@@ -182,6 +187,7 @@ wrong: 日誌に書かれていたのは、奴隷の名簿や隠し部屋の計�
 # speaker: eg_said_baker
 何日に石を引いて、どこで泊まったか。それだけを書いた
 # speaker: heroine
+# voice: eg_cairo_finale_battle_018
 王さまの言葉じゃなくて、運んだ人の言葉なんだね
 # speaker: eg_hazem
 四千五百年前の業務日誌……。ぼくの日誌より、ちゃんとしてる
@@ -191,6 +197,7 @@ wrong: 日誌に書かれていたのは、奴隷の名簿や隠し部屋の計�
 だから、ちゃんとしてるって言ったんだよ
 { cond("seen eg_cairo_gem_hull"):
     # speaker: heroine
+    # voice: eg_cairo_finale_battle_019
     大エジプト博物館のクフ王の船も、このピラミッドのそばから出てきたんだよね。草の縄で、板を縫い合わせた船
     # speaker: eg_said_baker
     縫い目は、ほどけば、また組める。……ほどき方を知っていればな
@@ -221,11 +228,13 @@ wrong: 風で消えたのでも、別のピラミッドに積み直されたの�
 { cond("seen eg_cairo_islamic_casing"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_finale_battle_020
     イスラーム地区で、ずっと気になってたの。なくなったんじゃなくて、どこかで別の物になってるのかもって
     # speaker: eg_said_baker
     どの壁になったかは、誰も知らない。……知らなくても、町は立っている
 - else:
     # speaker: heroine
+    # voice: eg_cairo_finale_battle_021
     白い石が、どこかの町の壁になってるんだ。……どの壁かは、分からないまま
 }
 # speaker: narrator
@@ -265,6 +274,7 @@ wrong: 戦いはピラミッドの足もとや台地の上ではなく、ナイ�
 名前を借りるのは、ぼくも得意だ。「カイロ一」とか
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_finale_battle_022
 今日の名刺は、何一？
 # speaker: eg_hazem
 ……今日は、名刺、刷ってない
@@ -341,22 +351,28 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 布の上の舟たちは、日を受けて、どれも同じ色になっていた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_finale_hull_001
 ……開けるね
 # speaker: eg_hazem
 え
 # speaker: heroine
+# voice: eg_cairo_finale_hull_002
 わたしが決めて、わたしが開ける
 { cond("flag eg_cairo_suggested_sale"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_finale_hull_003
     最初の夜、売ってもいいんじゃないって言われたでしょ
     # speaker: heroine
+    # voice: eg_cairo_finale_hull_004
     ……あれ、ちょっとだけ、うれしかったんだ。一緒に考えてくれてるんだなって
     # speaker: heroine
+    # voice: eg_cairo_finale_hull_005
     だから、決めたことも、ちゃんと言うね。売らない。開ける
 }
 { cond("seen eg_cairo_bread_5"):
     # speaker: heroine
+    # voice: eg_cairo_finale_hull_006
     サイードさんに言われたの。ほどくときは、自分で決めてからにしろって。……今、決めた
 }
 # speaker: narrator
@@ -367,6 +383,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 * [ほどけていく縄を、受け取って巻いていく # option: wind_rope]
     # rel: trust +1
     # speaker: heroine
+    # voice: eg_cairo_finale_hull_007
     ありがとう。……持っててくれると、手が震えない
 * [黙って、手元に影を作る # option: light_hands]
     # rel: affection +1
@@ -375,6 +392,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 * [ハーゼムに、隣へ来るよう目で合図する # option: call_hazem]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_finale_hull_008
     そうだね。……ハーゼムさん、隣に来て。お祖父さんの舟だもん
     # speaker: narrator
     ハーゼムは、砂の上に膝をついた。手は出さずに、縫い目だけを見ていた。
@@ -397,14 +415,17 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 - cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_finale_hull_012
     ……この印。宿の朝のパンの、焼き印と同じ
 - cond("seen eg_cairo_sphinx_bakery_sign"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_finale_hull_013
     ……この印。スフィンクスの前の、パン屋さんの看板と同じ
 - else:
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_finale_hull_009
     ……この印
 }
 # speaker: narrator
@@ -420,6 +441,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 誰も答えなかった。崖の下の町で、どこかの煙突から、細い煙が上っていた。
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
+    # voice: eg_cairo_finale_hull_010
     ……大エジプト博物館の像の耳の裏にも、職人さんの書き置きがあったね。開ける人に、ちゃんと話しかけてる
 }
 # speaker: eg_salah
@@ -434,5 +456,6 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 {heroine_name}は、空になった腹の板を、もとの場所に戻した。縄は、まだ縫い直さずに、手のひらに巻いたまま。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_finale_hull_011
 空っぽだったね。……でも、なんでかな。がっかりしてない
 -> END

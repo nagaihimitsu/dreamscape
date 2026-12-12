@@ -289,7 +289,7 @@ ID は `voice:script` が付けます。手で付けません。
 - `# voice:` は、声のファイルが届いた行にだけ付きます。書くのは `voice:tag` です。手では書きません。
 - 新しく足した台詞には、声が届くまで `# voice:` を書きません。`# voice:` があるのに MP3 がないと、`content:build` が止まります（「声のファイルがありません」）。名前の入る行の `# voice:` も止まります（名前の手前まで録った声だけは通ります。3.7）。
 - 録音した行の文を変えても、その行の `# voice:` は消さず、変えません。`content:build` の注意と `voice:changes` が、録り直しを知らせ続けます（4.2）。
-- 声の作り方は、`<旅行編>/manifest.json` の `voiceCredits`（何の声か・作品・作者・ライセンス・確認日・ページ・作者が求める引用）に書きます。「出典・権利の一覧」の「声」に出ます。声のファイルのない旅行編に書くと止まります。インド編は音声合成 Irodori-TTS v4.1-Small（MIT License）です。v5-Small で作った声を入れるときは、その旅行編の `voiceCredits` に v5-Small（[ページ](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)、MIT License、作者が求める引用はページの Citation のとおり）を書きます。同じ旅行編に v4.1 と v5 の声があるときは、両方を書きます。蒸留版（v5-Small-MF。[ページ](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF)）で作った声を入れるときは、そのページでライセンスと作者が求める引用を確かめて書きます（2026-12-09 には、ページを外から読めず、確かめていない）。
+- 声の作り方は、`<旅行編>/manifest.json` の `voiceCredits`（何の声か・作品・作者・ライセンス・確認日・ページ・作者が求める引用）に書きます。「出典・権利の一覧」の「声」に出ます。声のファイルのない旅行編に書くと止まります。インド編は音声合成 Irodori-TTS v4.1-Small（MIT License）です。v5-Small で作った声を入れるときは、その旅行編の `voiceCredits` に v5-Small（[ページ](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)、MIT License、作者が求める引用はページの Citation のとおり）を書きます。同じ旅行編に v4.1 と v5 の声があるときは、両方を書きます。蒸留版（v5-Small-MF。[ページ](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF)）で作った声を入れるときは、そのページでライセンスと作者が求める引用を確かめて書きます（2026-12-12 にページを読んで確かめた：MIT License、作者が求める引用はページの Citation のとおり。エジプト編の `voiceCredits` に書いた）。
 - 音声合成のモデルや素材のライセンスを確かめます。実在の人の声を参考にするとき（声の見本や、音声合成の参照音声）は、その人の同意を得て記録を残します。同意の記録を置く決まった場所は、まだありません（`<制作資料>/research/` などにメモを置く）。
 
 ### 3.7 ヒロイン以外の人物の声（配役と依頼書）
