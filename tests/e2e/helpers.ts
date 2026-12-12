@@ -205,17 +205,23 @@ export async function placeSave(page: Page, journeyId: string, builder: string, 
 
 /**
  * placeSave with a story scene on screen: the journey's new game (scenario-builders' newJourney)
- * with the scene of the first landmark that Debug lists in its first city opened as its map event opens it (openLandmarkAt: the
- * guide's lines first; docs/17 stages 3b, 3c-2), at the scene's first line. Returns the saved state. Development server only.
+ * with the scene of the first landmark of its first city whose scene the map starts (not at a tour-only place: Debug's
+ * debugSceneRoute) opened as its map event opens it (openLandmarkAt: the guide's lines first; docs/17 stages 3b, 3c-2), at the
+ * scene's first line. Returns the saved state. Development server only.
  */
 export async function placeGuideSave(page: Page, journeyId: string): Promise<GameState> {
   const result = await page.evaluate(async ({ journeyId, modules }) => {
     const builders = await import(/* @vite-ignore */ modules.builders);
-    const { debugTargets } = await import(/* @vite-ignore */ modules.debugState);
+    const { debugSceneRoute } = await import(/* @vite-ignore */ modules.debugState);
+    const { landmarks } = await import(/* @vite-ignore */ modules.content);
     const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
     const start = builders.newJourney(journeyId, ["航", "澪"]);
-    const landmark = debugTargets(start.currentCityId).tourism.find((target: { unavailable?: string }) => !target.unavailable);
+    const cityId: string = start.currentCityId;
+    const landmark = (landmarks as { id: string; cityId: string }[]).find((item) => {
+      const sceneId: string | undefined = item.cityId === cityId ? builders.landmarkSceneId(item.id) : undefined;
+      return !!sceneId && debugSceneRoute(sceneId, cityId).via === "map";
+    })!;
     return saveGame(journeyStorage(localStorage, journeyId), builders.openLandmarkAt(start, landmark.id));
   }, { journeyId, modules: devModules });
   expect(result, `placing a landmark's scene as the ${journeyId} save`).toEqual({ ok: true });
