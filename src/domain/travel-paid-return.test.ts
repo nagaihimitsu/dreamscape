@@ -34,7 +34,7 @@ describe("a destination with no walking route home", () => {
       // Once the scene is over, the already-reserved fare pays for the return.
       const afterScene = { ...started, activeScene: null, occasion: null,
         travel: { ...started.travel, minute: started.travel.activeEvent!.endMinute, activeEvent: null } };
-      const home = sleepAtHotel(afterScene, "taxi", afterScene.revision);
+      const home = sleepAtHotel(afterScene, "taxi", afterScene.revision, null);
       expect(home.travel.currentPlaceId).toBe("p_hotel");
       expect(home.travelBudget).toBe(0);
       expect(home.travel.day).toBe(2);
@@ -84,12 +84,10 @@ describe("a destination with no walking route home", () => {
       expect(loadGame(storage)).toEqual({ status: "loaded", state: home });
 
       // With enough money, explicit direct and via selections charge exactly
-      // the displayed fare; the older mode-only call keeps choosing the fastest feasible route.
+      // the displayed fare.
       const funded = { ...resumed.state, travelBudget: 20 };
       expect(sleepAtHotel(funded, "taxi", funded.revision, null).travelBudget).toBe(0);
       expect(sleepAtHotel(funded, "taxi", funded.revision, "p_galleria").travelBudget).toBe(6);
-      expect(sleepAtHotel(funded, "taxi", funded.revision).travelBudget).toBe(0);
-      expect(sleepAtHotel(resumed.state, "taxi", resumed.state.revision).travel.currentPlaceId).toBe("p_hotel");
 
       // The slow return is unaffordable in time, not just in money.
       const late = { ...funded, travel: { ...funded.travel, minute: 20 * 60 + 45, returnReserve: 10 } };

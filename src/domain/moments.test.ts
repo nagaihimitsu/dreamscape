@@ -238,7 +238,7 @@ describe("a then: move to a place opens the place's moment (docs/17 stage 3c-2)"
     const free = playUntil(there, (state) => !state.occasion && !state.activeScene);
     expect(free.seenSceneIds).not.toContain("gt_delhi_main_jama_masjid_battle");
     // The night, then the map's departure there next morning: the map event opens its scene (its guide in it).
-    const morning = playUntil(restore(applyPlayerAction(free, (state) => sleepAtHotel(state, "walk", state.revision, undefined, () => 0), () => 0)),
+    const morning = playUntil(restore(applyPlayerAction(free, (state) => sleepAtHotel(state, "walk", state.revision, null, () => 0), () => 0)),
       (state) => state.travel.day === 2 && !state.occasion);
     const visit = restore(applyPlayerAction(morning, (state) => beginTravelEvent(state, "gt_delhi_main_jama_masjid_battle", "walk", state.revision, () => 0), () => 0));
     expect(visit.occasion?.parts).toEqual(["scene"]);

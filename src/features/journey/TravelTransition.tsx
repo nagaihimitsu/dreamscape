@@ -1,13 +1,12 @@
 import { systemMotionReduced } from "../../components/reduced-motion";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import type * as L from "leaflet";
 import type { TransportMode } from "../../content/transport";
 import { PassingScenery, railKinds, sceneryPace, TransportIllustration } from "./transport-art";
 import { RIDE_MAP, RIDE_NAME_LINE, rideMapLayout, type RideLabel, type RideMapLayout, type RideRoute } from "./ride-map";
 import { useLeaflet, type Leaflet } from "./leaflet";
 import { project } from "./map-focus";
-import { OSM_TILES } from "./PlaceMap";
+import { stillMap } from "./still-map";
 import { whenLaidOut } from "./when-laid-out";
 import { playSe, playSound } from "../../audio/sound-effects";
 import { useNightCard } from "./NightRest";
@@ -128,11 +127,7 @@ function LeafletRideTiles({ L, layout, route }: { L: Leaflet; layout: RideMapLay
   useEffect(() => {
     const frame = container.current;
     if (!frame) return;
-    const map: L.Map = L.map(frame, {
-      zoomControl: false, attributionControl: false, dragging: false, touchZoom: false, doubleClickZoom: false,
-      scrollWheelZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0, inertia: false,
-    });
-    L.tileLayer(OSM_TILES.url, { maxZoom: 19 }).addTo(map);
+    const { map, remove } = stillMap(L, frame, { map: { zoomSnap: 0, inertia: false } });
     const cancel = whenLaidOut(frame, () => {
       map.invalidateSize();
       const unitsPerPixel = RIDE_MAP.width / Math.max(1, frame.clientWidth);
@@ -146,7 +141,7 @@ function LeafletRideTiles({ L, layout, route }: { L: Leaflet; layout: RideMapLay
     });
     return () => {
       cancel();
-      map.remove();
+      remove();
     };
   }, [L, layout, route]);
   return <div ref={container} className="travel-ride-tiles" />;

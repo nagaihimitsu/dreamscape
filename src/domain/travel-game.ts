@@ -244,12 +244,11 @@ export function waitForTravel(state: GameState, minutes: number, expectedRevisio
   return { ...state, revision: state.revision + 1, travel: { ...state.travel, minute: end, returnReserve: home.cost, returnDeadline: DAY_END } };
 }
 
-/** `viaPlaceId`: undefined selects a feasible route for legacy callers; null
- * selects the direct route; a place ID selects that exact connection. */
-export function sleepAtHotel(night: GameState, mode: TravelMode, expectedRevision: number, viaPlaceId?: string | null, nextRoll?: () => number): GameState {
+/** `viaPlaceId`: null selects the direct route; a place ID selects that exact connection. */
+export function sleepAtHotel(night: GameState, mode: TravelMode, expectedRevision: number, viaPlaceId: string | null, nextRoll?: () => number): GameState {
   if (night.revision !== expectedRevision || hasActiveScene(night)) return night;
   const plan = getTravelSleepOptions(night)
-    .filter(({ route }) => route.mode === mode && (viaPlaceId === undefined || (route.viaPlaceId ?? null) === viaPlaceId))
+    .filter(({ route }) => route.mode === mode && (route.viaPlaceId ?? null) === viaPlaceId)
     .map((option) => option.plan).find((item) => item.ok);
   if (!plan || !plan.ok) return night;
   if (night.travel.calendar && !Number.isSafeInteger(night.travel.calendar.journeyDay + 1)) return night;

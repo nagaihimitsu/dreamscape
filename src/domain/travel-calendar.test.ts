@@ -38,7 +38,7 @@ describe("fictional travel calendar", () => {
     const waited = waitForTravel(state, 30, state.revision);
     expect(waited).not.toBe(state);
     expect(getGameWeekday(waited.travel.calendar)).toBe(0);
-    const rested = sleepAtHotel(waited, "walk", waited.revision);
+    const rested = sleepAtHotel(waited, "walk", waited.revision, null);
     expect(rested.travel.day).toBe(2);
     expect(rested.travel.calendar).toEqual({ journeyDay: 2, cityStartJourneyDay: 1, startWeekday: 0 });
     expect(getGameWeekday(rested.travel.calendar)).toBe(1);

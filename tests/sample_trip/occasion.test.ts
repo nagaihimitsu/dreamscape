@@ -127,7 +127,7 @@ describe("the 「交際開始」 screen and the entries", () => {
     // Every entry refuses while a scene (here the screen's occasion) is open.
     expect(beginTravelEvent(shown, EPISODE, "walk", shown.revision)).toBe(shown);
     expect(openOccasion(shown, { kind: "depart" }, shown.revision)).toBe(shown);
-    expect(sleepAtHotel(shown, "walk", shown.revision)).toBe(shown);
+    expect(sleepAtHotel(shown, "walk", shown.revision, null)).toBe(shown);
     expect(waitForTravel(shown, 30, shown.revision)).toBe(shown);
     expect(advanceCompletedJourneyCity(shown, shown.revision)).toBe(shown);
     const closed = closeRomanceEnding(shown, shown.revision);
