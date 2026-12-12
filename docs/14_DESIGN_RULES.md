@@ -215,9 +215,9 @@ Dreamscape の見た目（形・色・字・数値）の決まりの元になる
 | 小さな明るい押す札 | `.secondary.is-small` | 高さ `small`（44px）・余白 8px 12px・外の余白なし・字 `body`。並べた札や行の中の札（旅の記録の音楽室・ミニゲーム集・エンドロール・前の旅の思い出、旅の思い出の見返す操作、セーブの枠の開く・セーブ、その街ですることの出発、オフラインの行の操作） |
 | 四角い道具ボタン | `.ds-icon-button` | 明るい押す札の形・44px 角・印の字 `heading`（22px）。写真の拡大・縮小・元に戻す、アルバムと手がかり帳のページの ‹ ›、地図の「大きく」（字を小さく下に添える） |
 | 切り替え（タブ） | `.ds-tab` | 明るい押す札の形・高さ `small`（44px）・字 `body` の太字。選んだ方（`aria-pressed`・`aria-selected`）は主ボタンと同じ煙ったガラス。セーブ・ロード、ノートのページ、旅の記録の「SNS・写真」 |
-| 一覧の行 | `.ds-row` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`（灰色3）・角 `control`（16px）・余白 8px 12px・高さ `small`。選んだ行は選んだ地に `--ds-ink` の縁 |
-| 小さな札（チップ） | `.ds-chip`・`.ds-chip.is-dark` | 丸・字 `small`（12px）の太字・余白 4px 8px。明るい地と、写真の上の煙ったガラス |
-| 入力欄・選ぶ欄 | `.ds-field` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`・角 `control`・高さ `--ds-press`（48px）・余白 8px 16px・字 `body` |
+| 一覧の行 | `.ds-row` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`（灰色3）・角 `control`（16px）・余白 8px 12px・高さ `small`（2行の行は画面の側で `large`）。選んだ行（`aria-pressed`・`aria-current`）は選んだ地に `--ds-ink` の縁（`--ds-edge`）。セーブの枠・ミニゲーム集の行・旅の図鑑の札・街歩きの札の出来事の選択 |
+| 小さな札（チップ） | `.ds-chip`・`.ds-chip.is-dark` | 丸・字 `small`（12px）の太字・行の高さ `tight`・余白 4px 8px。明るい地と、写真や絵の上の煙ったガラス（曇り・`--ds-smoke-edge` と `--ds-shadow-small`）。場面の絵の札（`.scene-stamp`）・観察の写真の地名・写真札の印。移動・時の流れの札は演出の札としてこの部品にしない |
+| 入力欄・選ぶ欄 | `.ds-field` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`・角 `control`・高さ `--ds-press`（48px）・余白 8px 16px・字 `body`。名前・難しさ・手がかり帳の手がかりの選択・旅行編の選択（右に ⌄ の余白をとる） |
 
 ## 見出しの字の収め方
 

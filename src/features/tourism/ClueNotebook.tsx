@@ -100,6 +100,7 @@ export function ClueBookPage({
           <label className="clue-picker">
             <span className="sr-only">{t("表示する手がかり")}</span>
             <select
+              className="ds-field"
               data-testid="clue-picker"
               value={current?.id ?? ""}
               onChange={(event) => setCurrentId(event.target.value)}

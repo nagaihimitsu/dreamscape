@@ -60,16 +60,8 @@ dialog.modal.clue-notebook {
   background: var(--ds-surface);
 }
 .clue-picker { flex: 1; min-width: 0; }
-.clue-picker select {
-  width: 100%;
-  min-height: var(--ds-press-small);
-  padding: var(--ds-space-2) var(--ds-space-2);
-  border: var(--ds-edge-thin) solid var(--ds-field-edge);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-field);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-body);
-}
+/* The clue to show: the field (.ds-field) across the row. */
+.clue-picker select { width: 100%; }
 /* 「‹」「›」 (2026-11-29: one form of turning a page, as the album's and SNS's; its name is for screen readers): the square
    tool (.ds-icon-button). */
 .clue-notebook .notebook-clue { padding: 0; }

@@ -314,7 +314,7 @@ export function ObservationViewer({
         }}
       >
         <div className="observation-overlay">
-          <span className="observation-location">{landmarkName}</span>
+          <span className="ds-chip is-dark observation-location">{landmarkName}</span>
           <button type="button" className="notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
             {t("手がかり帳")}<NotebookCueMarks />
           </button>

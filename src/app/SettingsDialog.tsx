@@ -99,12 +99,12 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
     }}>
       <label>
         {t("主人公の名前")}
-        <input ref={names.playerRef} name="playerName" value={names.player} maxLength={balance.maxNameLength} required
+        <input ref={names.playerRef} className="ds-field" name="playerName" value={names.player} maxLength={balance.maxNameLength} required
           onChange={(event) => names.onPlayer(event.target.value)} autoComplete="off" />
       </label>
       <label>
         {t("ヒロインの名前")}
-        <input name="heroineName" value={names.heroine} maxLength={balance.maxNameLength} required
+        <input className="ds-field" name="heroineName" value={names.heroine} maxLength={balance.maxNameLength} required
           onChange={(event) => names.onHeroine(event.target.value)} autoComplete="off" />
       </label>
       <button className="secondary" disabled={!names.player.trim() || !names.heroine.trim()}>{t("名前を保存")}</button>

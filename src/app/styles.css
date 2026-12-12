@@ -680,7 +680,7 @@ h3 {
     background: var(--ds-smoke);
     -webkit-backdrop-filter: var(--ds-smoke-blur);
     backdrop-filter: var(--ds-smoke-blur);
-    box-shadow: var(--ds-smoke-edge);
+    box-shadow: var(--ds-smoke-edge), var(--ds-shadow-small);
     color: var(--ds-on-dark);
   }
   /* A text field or a select: the field's ground and edge, 48 px, its words 16 px (so iPhone does not zoom in). */
@@ -790,17 +790,11 @@ h3 {
 /* The title art's colour of the time of day (CanalScene `tint`, 2026-11-13; time-of-day.ts titleArtTint): one still layer over
    the picture and under its caption, so the caption pill and the title card's text beside it keep their contrast. */
 .canal-scene-tint { position: absolute; inset: 0; pointer-events: none; }
-/* The art's caption: a display-only pill over the picture (§2.3, §2.4). */
+/* The art's caption: a display-only chip over the picture (.ds-chip.is-dark; §2.3, §2.4). */
 .scene-stamp {
   position: absolute;
   bottom: var(--ds-space-4);
   left: var(--ds-space-8);
-  color: var(--ds-on-dark);
-  background: var(--ds-smoke);
-  border-radius: var(--ds-radius-pill);
-  box-shadow: var(--ds-shadow-small);
-  font-size: var(--ds-text-small);
-  padding: var(--ds-space-1) var(--ds-space-3);
   letter-spacing: var(--ds-tracking-3);
 }
 .paper {
@@ -863,9 +857,12 @@ h3 {
   font-size: var(--ds-text-small);
   letter-spacing: var(--ds-tracking-2);
 }
-/* Text fields (title, settings, Debug password): a light field with an edge of 3.6:1 on
-   light ground (WCAG 1.4.11), 8-px corners so it does not read as a button (§2.3). */
-.name-form input,
+/* The names and the difficulty (title, settings): the field (.ds-field) across the form's column. */
+.name-form .ds-field {
+  width: 100%;
+  min-width: 0;
+}
+/* Debug's password: the field's look written out (Debug's own form). */
 .debug-mode-password input {
   width: 100%;
   min-width: 0;
@@ -884,19 +881,6 @@ h3 {
 .primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
 .name-form .primary {
   margin-top: var(--ds-space-2);
-}
-/* The default names shown as placeholders: lighter than a typed name, still readable (6.0:1). */
-/* The difficulty's selects (2026-11-19): the same field as a name's, with the system's arrow. */
-.name-form select {
-  width: 100%;
-  min-width: 0;
-  min-height: var(--ds-press);
-  background: var(--ds-field);
-  border: var(--ds-edge-thin) solid var(--ds-field-edge);
-  border-radius: var(--ds-radius-control);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-body);
 }
 /* What the chosen level does, under its select (not spaced as a label's caption). */
 .name-form .difficulty-note {
@@ -959,6 +943,7 @@ h3 {
 .name-form .difficulty-fields[open] > summary {
   margin-bottom: var(--ds-space-2);
 }
+/* The default names shown as placeholders: lighter than a typed name, still readable (6.0:1). */
 .name-form input::placeholder {
   color: var(--ds-ink-muted);
   opacity: 1;

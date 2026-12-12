@@ -19,12 +19,12 @@ export function TitleNameFields({ player, heroine, onPlayer, onHeroine, playerRe
   return <>
     <label>
       {t("主人公の名前")}
-      <input ref={playerRef} name="playerName" value={player} placeholder={balance.defaultPlayerName} maxLength={balance.maxNameLength}
+      <input ref={playerRef} className="ds-field" name="playerName" value={player} placeholder={balance.defaultPlayerName} maxLength={balance.maxNameLength}
         autoComplete="off" aria-describedby="title-name-defaults" onChange={(event) => onPlayer(event.target.value)} />
     </label>
     <label>
       {t("ヒロインの名前")}
-      <input name="heroineName" value={heroine} placeholder={balance.defaultHeroineName} maxLength={balance.maxNameLength}
+      <input className="ds-field" name="heroineName" value={heroine} placeholder={balance.defaultHeroineName} maxLength={balance.maxNameLength}
         autoComplete="off" aria-describedby="title-name-defaults" onChange={(event) => onHeroine(event.target.value)} />
     </label>
     <p className="sr-only" id="title-name-defaults">

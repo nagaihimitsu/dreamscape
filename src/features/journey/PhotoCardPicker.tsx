@@ -224,8 +224,8 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
             }}>
             <span className="photo-card-photo">
               {face.photo}
-              {face.top && <span className="photo-card-chip is-top" aria-hidden="true">{face.top}</span>}
-              {face.bottom && <span className="photo-card-chip is-bottom" aria-hidden="true">{face.bottom}</span>}
+              {face.top && <span className="ds-chip is-dark photo-card-chip is-top" aria-hidden="true">{face.top}</span>}
+              {face.bottom && <span className="ds-chip is-dark photo-card-chip is-bottom" aria-hidden="true">{face.bottom}</span>}
             </span>
             <span className="photo-card-text" aria-hidden="true">
               {/* A place's name breaks between phrases and shrinks a little to keep to one line (FitText); a hint stays as written. */}

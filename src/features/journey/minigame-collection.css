@@ -11,18 +11,11 @@
   padding: 0;
   list-style: none;
 }
+/* A game: a list's row (.ds-row), two lines tall. */
 .minigame-collection-item {
   display: grid;
   gap: var(--ds-space-1);
-  width: 100%;
   min-height: var(--ds-press-large);
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-field);
-  color: var(--ds-ink);
-  font: inherit;
-  text-align: left;
   overflow-wrap: anywhere;
 }
 .minigame-collection-name {

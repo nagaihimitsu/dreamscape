@@ -38,7 +38,7 @@ export function JourneySelection({ value, onChange, restoreFocus = false, onFocu
   const box = <span className="journey-select">
     {/* A journey's name is a writer's (FitText: one line if it fits a little smaller, else two even lines; 2026-11-29:
         「インド・ゴールデントライアングル／編」 at 320 px). */}
-    <span className="journey-select-value" aria-hidden="true">{selected ? <FitText text={journeyLabel(selected)} /> : ""}</span>
+    <span className="ds-field journey-select-value" aria-hidden="true">{selected ? <FitText text={journeyLabel(selected)} /> : ""}</span>
     <select ref={select} id={aside ? selectId : undefined} aria-label={t("旅行編")} value={value} onChange={(event) => onChange(event.target.value)}>
       {journeys.map((journey) => <option key={journey.id} value={journey.id}>{journeyLabel(journey)}</option>)}
     </select>

@@ -18,7 +18,7 @@ export function DifficultyFields({ value, onChange, journeyId, initialOpen }: {
     <div className="difficulty-fields-body">
       <label>
         {t("お金のきびしさ")}
-        <select name="economyLevel" value={value.economy} aria-describedby="title-economy-level"
+        <select className="ds-field" name="economyLevel" value={value.economy} aria-describedby="title-economy-level"
           onChange={(event) => onChange({ ...value, economy: event.target.value as EconomyLevel })}>
           {ECONOMY_LEVELS.map((level) => <option key={level} value={level}>{economyLevelLabel(level).labelJa}</option>)}
         </select>
