@@ -76,7 +76,7 @@
 
 ## 起動
 
-Node.js 22.12以上を勧めます。
+Node.js は 22（22.12 以上）・24・26 以上を使います（23 と 25 ではテストの道具 Vitest が動きません。`package.json` の `engines`）。CI は 24 です。
 
 ```sh
 npm ci
