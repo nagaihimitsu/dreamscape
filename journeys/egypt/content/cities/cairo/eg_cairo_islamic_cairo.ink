@@ -277,6 +277,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
     # speaker: heroine
     # emotion: happy
     # photo: eg_album_c274b # photo_caption: 床屋の門
+    # voice: eg_cairo_main_islamic_cairo_battle_006
     床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
 }
 # speaker: eg_amal

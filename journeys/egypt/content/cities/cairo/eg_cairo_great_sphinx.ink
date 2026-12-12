@@ -254,6 +254,7 @@ wrong: 屋根の石でも、道しるべでもありません。裏の扉の軸�
         # speaker: heroine
         # emotion: surprised
         # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_010
         借りてきた石に、夢を書いたんだ
     }
 - else:
@@ -269,6 +270,7 @@ wrong: 屋根の石でも、道しるべでもありません。裏の扉の軸�
         # speaker: heroine
         # emotion: surprised
         # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_011
         じゃあ、借りてきた石に、夢を書いたの？
     }
 }
