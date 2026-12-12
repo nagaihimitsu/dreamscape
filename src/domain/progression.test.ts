@@ -16,12 +16,12 @@ import {
 import { advanceScene, chooseScene, finishScene } from "./scene";
 import { sceneById } from "./scene-effects";
 
-const cafe = "milano_cafe_01",
-  walk = "milano_walk_01",
-  invitation = "milano_invitation_01",
-  night = "milano_night_01",
-  confession = "milano_confession_01",
-  reassurance = "milano_reassurance_01";
+const cafe = "mi_milano_cafe_01",
+  walk = "mi_milano_walk_01",
+  invitation = "mi_milano_invitation_01",
+  night = "mi_milano_night_01",
+  confession = "mi_milano_confession_01",
+  reassurance = "mi_milano_reassurance_01";
 /** A choice of a date as it was resolved: its option, its reaction (`# profile:`) and the relationship it changed. */
 type Resolution = { optionId: string; result?: string; deltas: { affection: number; trust: number; spark: number } };
 /** A date (a map scene; docs/17 stage 4b) the map offers, played through with its choices, saving and restoring every action. */
@@ -109,7 +109,7 @@ describe("relationship progression", () => {
     expect(completed.affection).toBe(state.affection + resolutions[0].deltas.affection);
     expect(startDate(completed, invitation)).toBe(completed);
     expect(transcript.join("\n")).toContain("ガッレリアの中央");
-    expect(completed.memories).toContain("sound_memory_invitation_01");
+    expect(completed.memories).toContain("mi_milano_memory_invitation_01");
   });
   for (const id of [walk, night]) {
     for (let first = 0; first < 3; first++)
@@ -141,8 +141,8 @@ describe("relationship progression", () => {
 
 describe("confession and relationship ending", () => {
   it("recalls the San Maurizio date only when it was played", () => {
-    // The confession is a knot of the Darsena's place file; it reads cond("done milano_maurizio_date_sound") (docs/17 stage 4b-1).
-    const storyId = "milano_confession_01";
+    // The confession is a knot of the Darsena's place file; it reads cond("done mi_milano_maurizio_date_sound") (docs/17 stage 4b-1).
+    const storyId = "mi_milano_confession_01";
     const opening = (played: string[]) => {
       const conditions = (text: string) => text.startsWith("done ") && played.includes(text.slice("done ".length));
       let step = beginStory(storyId, { playerName: "晴", heroineName: "灯" }, {}, [], {}, undefined, conditions);
@@ -155,9 +155,9 @@ describe("confession and relationship ending", () => {
       lines.push(step.frame.text);
       return lines.join("\n");
     };
-    expect(opening(["milano_maurizio_date_sound"]))
+    expect(opening(["mi_milano_maurizio_date_sound"]))
       .toContain("サン・マウリツィオで、別々に見て戻ったときも思った");
-    expect(opening(["milano_cafe_01"]))
+    expect(opening(["mi_milano_cafe_01"]))
       .not.toContain("サン・マウリツィオで、別々に見て戻ったときも思った");
   });
   it("offers confession from stage 2 even before success is guaranteed", () => {
@@ -193,7 +193,7 @@ describe("confession and relationship ending", () => {
     expect(state.confessionStatus).toBe("accepted");
     expect(state.endingReached).toBe(true);
     expect(
-      state.memories.filter((id) => id === "milano_confession_promise"),
+      state.memories.filter((id) => id === "mi_milano_confession_promise"),
     ).toHaveLength(1);
     expect(finishScene(state, state.revision)).toBe(state);
     expect(startDate(state, confession)).toBe(state);
@@ -208,7 +208,7 @@ describe("confession and relationship ending", () => {
     const transcript: string[] = [];
     state = play(state, confession, [1], transcript);
     expect(state.confessionStatus).toBe("rejected");
-    expect(state.memories).toContain("sound_memory_cafe_01");
+    expect(state.memories).toContain("mi_milano_memory_cafe_01");
     expect(transcript.join("\n")).toContain("恋人としては、今は会えません");
     expect(transcript.join("\n")).not.toContain("あの教会で、別々に見て");
     expect(startDate(state, confession)).toBe(state);
@@ -220,7 +220,7 @@ describe("confession and relationship ending", () => {
     state = play(state, confession, [2]);
     expect(state.endingReached).toBe(true);
     expect(
-      state.memories.filter((id) => id === "milano_confession_promise"),
+      state.memories.filter((id) => id === "mi_milano_confession_promise"),
     ).toHaveLength(1);
   });
   it("records the confession's memory with the choice, and commits the ending only after its final line", () => {
@@ -231,12 +231,12 @@ describe("confession and relationship ending", () => {
     while (!state.activeScene!.frame.choices.length)
       state = advanceScene(state, state.revision);
     const choiceRevision = state.revision;
-    expect(state.memories).not.toContain("milano_confession_promise");
+    expect(state.memories).not.toContain("mi_milano_confession_promise");
     const first = state.activeScene!.frame.choices[0].index;
     state = chooseScene(state, first, choiceRevision);
     expect(chooseScene(state, first, choiceRevision)).toBe(state);
     // The memory (that the confession was made) is the choice's # memory:, kept in the save that passes the choice to Ink.
-    expect(state.memories.filter((id) => id === "milano_confession_promise")).toHaveLength(1);
+    expect(state.memories.filter((id) => id === "mi_milano_confession_promise")).toHaveLength(1);
     while (!state.activeScene!.frame.ended)
       state = advanceScene(state, state.revision);
     expect(state.endingReached).toBe(false);
@@ -247,7 +247,7 @@ describe("confession and relationship ending", () => {
     );
     expect(state.endingReached).toBe(true);
     expect(state.confessionStatus).toBe("accepted");
-    expect(state.memories).toContain("milano_confession_promise");
+    expect(state.memories).toContain("mi_milano_confession_promise");
     expect(finishScene(state, finalRevision)).toBe(state);
   });
 });

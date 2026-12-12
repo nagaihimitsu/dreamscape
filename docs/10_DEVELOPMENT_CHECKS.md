@@ -217,7 +217,7 @@
   - 進行：まだクリアしていない都市を、クリアする場面にもう届かない状態（都市をクリアできなくなった状態）に入らないことを確かめる。`content:build` の進行の検査（`scripts/progression-check.ts`）と同じ関数を、今の状態からかける（失敗の理由は「the city can no longer be cleared」）。今のお金では、その都市のクリアにまだ要る地図の場面を回れなくなった種は、到達の要約に都市ごとに出すだけで、合否にはしない（予算はシナリオを書き終えた後のバランス調整で決めるため）。
 - 歩み全体の確認（固定の種で、`DREAMSCAPE_WALK_SEEDS` を指定しないときだけ）：すべての種が最後の手まで歩く。どの開始地点も、そこから始めた回のどれかが開始地点の都市を出る（次の都市への出発。最後の都市なら旅の終わり）。歩みがその手で行ったことだけを数えて、公開中の全旅行編の全都市をクリアする（どれかの都市で先へ進む操作が欠けると、その都市から始めた回が都市を出られず失敗する。旅の終わりには、各旅行編の最後の都市から始めた回が届く）。乱数は種で決まるので、同じコードと生成物なら結果も同じになる（2026-11-09、インド編の交通を徒歩・オートリキシャ・地下鉄に切り替えた後の計測：どの最初の回も510手以内で開始地点の都市を出る（最も長いのはゴールデン・トライアングルのタイトルからの504手。見本の編は約150手）。旅の終わりにはミラノ3回、ゴールデン・トライアングル2回、見本の編2回届く。見本の編のない生成物（種4つ）ではミラノ2回、ゴールデン・トライアングル2回）。失敗すると、都市を出なかった開始地点か、クリアに届かなかった都市を挙げる。`npm run test:walk` の要約でどこまで進んだかを見て、先へ進む操作が欠けていないかを調べる。旅行編が大きくなって1回（3,600手）では都市を出られなくなったときは、手数（`FIXED_STEPS`・`RESTART_STEPS`）を増やす。この確認はファイル内の先の歩みの結果を使う。`-t` で一部の歩み（テスト名は「seed <種> (from 「<開始地点>」)」）だけを選ぶと、名前の合わないこの確認は実行されず、名前が合えば「最後まで歩いていない種」として失敗する。
 - 失敗の表示（確認の失敗も、開始地点の組み立て・操作の一覧・操作の適用・保存領域の用意・保存と読み込みなどの関数が例外を出した場合も同じ）：理由、種、手数、開始地点、直前の25手、歩いた旅行編と、同じ歩みを繰り返すコマンド（`DREAMSCAPE_WALK_SEEDS=<種> DREAMSCAPE_WALK_STEPS=<手数> npm run test:walk`）。同じ種・同じコード・同じ生成物なら同じ歩みになる。開始地点の一覧は生成物にある旅行編で決まるので、`npm run test:walk`（先に見本の編を含めて生成する）で繰り返す。`npm run dev` の後（見本の編のない生成物）に `npx vitest` で直接動かすと、同じ種でも別の歩みになる。
-- 到達の要約：歩みが自分で到達した内容を旅行編ごとに数え（到達した都市、クリアした都市、終えた地図の場面（2026-12-09 の段階3c-1 から）、始めたクイズのある地図の場面、始めたデート、出会った時点の場面（`place encounters met`。時点に置いたクイズの場面も）、借りた乗り物、乗った乗り物（都市と乗り物ごと。保存された乗った回数 `travel.rideCounts` が増えた手）、終えたツアー）、一度も届かなかったIDを「never」として並べる（`artifacts/explore/journey-walk-coverage.txt` にも書く）。合否にはしない。乱数と手数で変わる目安で、ある回に届かなかったことは不具合を意味しない。種を変えても「never」に残り続けるものは、通常の遊び方では届かない内容の候補になる。2026-11-13 のミラノ編の改稿で、ミラノの時点の場面（当時の道中交流）はどれも、どの順に観光地を回っても起こる時点に置き直した（観察の時点・観光地の場面の後・同じ場所のデートの後・フィナーレの前）。`milano_darsena_tino` だけは、城を先にまわってティノにピックなしで会い、後でノラのピックをもらったときに起こるので、歩みの回によっては「never」に出る（不具合ではない）。各場面がいつ起こるかは、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）のその場面の knot の前のコメントに書いてある（JSONにはコメントを書けないため、データファイルには書かない）。都市のクリア（エピローグを終えること）・旅の終わりは、上の歩み全体の確認で合否に入る。それ以外の行（地図の場面・クイズ・デート・時点の場面・乗り物・ツアー）は合否の条件ではない。`npm test` は成功したテストの出力を省くので、要約は `npm run test:walk`（`--silent=false` で出力を表示する）か長い実行の成果物で見る。
+- 到達の要約：歩みが自分で到達した内容を旅行編ごとに数え（到達した都市、クリアした都市、終えた地図の場面（2026-12-09 の段階3c-1 から）、始めたクイズのある地図の場面、始めたデート、出会った時点の場面（`place encounters met`。時点に置いたクイズの場面も）、借りた乗り物、乗った乗り物（都市と乗り物ごと。保存された乗った回数 `travel.rideCounts` が増えた手）、終えたツアー）、一度も届かなかったIDを「never」として並べる（`artifacts/explore/journey-walk-coverage.txt` にも書く）。合否にはしない。乱数と手数で変わる目安で、ある回に届かなかったことは不具合を意味しない。種を変えても「never」に残り続けるものは、通常の遊び方では届かない内容の候補になる。2026-11-13 のミラノ編の改稿で、ミラノの時点の場面（当時の道中交流）はどれも、どの順に観光地を回っても起こる時点に置き直した（観察の時点・観光地の場面の後・同じ場所のデートの後・フィナーレの前）。`mi_milano_darsena_tino` だけは、城を先にまわってティノにピックなしで会い、後でノラのピックをもらったときに起こるので、歩みの回によっては「never」に出る（不具合ではない）。各場面がいつ起こるかは、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）のその場面の knot の前のコメントに書いてある（JSONにはコメントを書けないため、データファイルには書かない）。都市のクリア（エピローグを終えること）・旅の終わりは、上の歩み全体の確認で合否に入る。それ以外の行（地図の場面・クイズ・デート・時点の場面・乗り物・ツアー）は合否の条件ではない。`npm test` は成功したテストの出力を省くので、要約は `npm run test:walk`（`--silent=false` で出力を表示する）か長い実行の成果物で見る。
 - 長い実行（手動）：`DREAMSCAPE_WALK_SEEDS`（コンマ区切りの種）と `DREAMSCAPE_WALK_STEPS`（種ごとの手数）で広げる。
 
 ### WebKit
@@ -287,15 +287,15 @@
 
 | 場面 | URL |
 | --- | --- |
-| ミラノの観光地（観光地の場面。案内・観察・クイズ） | `/?debug&city=milano&scene=tourism&target=duomo_milano` |
-| ミラノの観光地の場面（Debugの「クイズ」） | `/?debug&city=milano&scene=battle&target=milano_duomo_01` |
-| ミラノの推理クイズB（矛盾追及）のある場面 | `/?debug&city=milano&scene=battle&target=milano_la_scala_b01` |
-| ミラノの推理クイズC（証拠連結）のある場面 | `/?debug&city=milano&scene=battle&target=milano_brera_c01` |
-| ミラノの都市フィナーレの場面 | `/?debug&city=milano&scene=battle&target=milano_city_boss_01&progress=initial` |
-| ミラノの時点の場面（観察の時点） | `/?debug&city=milano&scene=encounter&target=galleria_fortune` |
-| デート（成功寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` |
-| デート（失敗寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=negative` |
-| ミラノのエピローグ | `/?debug&city=milano&scene=epilogue&target=milano_city_boss_01` |
+| ミラノの観光地（観光地の場面。案内・観察・クイズ） | `/?debug&city=milano&scene=tourism&target=milano_duomo` |
+| ミラノの観光地の場面（Debugの「クイズ」） | `/?debug&city=milano&scene=battle&target=mi_milano_duomo_01` |
+| ミラノの推理クイズB（矛盾追及）のある場面 | `/?debug&city=milano&scene=battle&target=mi_milano_la_scala_b01` |
+| ミラノの推理クイズC（証拠連結）のある場面 | `/?debug&city=milano&scene=battle&target=mi_milano_brera_c01` |
+| ミラノの都市フィナーレの場面 | `/?debug&city=milano&scene=battle&target=mi_milano_city_boss_01&progress=initial` |
+| ミラノの時点の場面（観察の時点） | `/?debug&city=milano&scene=encounter&target=mi_milano_galleria_fortune` |
+| デート（成功寄り） | `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=positive` |
+| デート（失敗寄り） | `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=negative` |
+| ミラノのエピローグ | `/?debug&city=milano&scene=epilogue&target=mi_milano_city_boss_01` |
 | デリー：旅の開始時の観光地の場面（Debugの「クイズ」） | `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial` |
 | デリーのエピローグからアーグラの到着へ | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale_battle` |
 | ジャイプルのデート | `/?debug&city=jaipur&scene=date&target=gt_jaipur_date_jal_mahal&roll=negative` |

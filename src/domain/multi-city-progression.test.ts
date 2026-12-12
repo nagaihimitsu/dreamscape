@@ -24,7 +24,7 @@ describe("city-specific progression", () => {
     // The specials are their landmarks' quiz scenes, map events of their own city only.
     expect(isTravelEventUnlocked(initial, "test_special_b")).toBe(true);
     expect(isTravelEventUnlocked(initial, "test_special_c")).toBe(true);
-    expect(isTravelEventUnlocked(initial, "milano_la_scala_b01")).toBe(false);
+    expect(isTravelEventUnlocked(initial, "mi_milano_la_scala_b01")).toBe(false);
     expect(isTravelEventUnlocked(createGame(), "test_special_b")).toBe(false);
   });
 
@@ -33,7 +33,7 @@ describe("city-specific progression", () => {
     expect(isTravelEventUnlocked(milan, "test_battle")).toBe(false);
     const second = { ...milan, currentCityId: "test_city" };
     expect(isTravelEventUnlocked(second, "test_battle")).toBe(true);
-    expect(isTravelEventUnlocked(second, "milano_duomo_01")).toBe(false);
+    expect(isTravelEventUnlocked(second, "mi_milano_duomo_01")).toBe(false);
   });
 
   it("starts another city's tourism encounter through observation and respects its item and completion rules", () => {
@@ -72,7 +72,7 @@ describe("city-specific progression", () => {
     const removeEncounter = addTestCityScene({ story: { storyId: storyIds[1], knot: "test_city_encounter" }, knots: ["test_city_encounter"] });
     Object.assign(scenes.find((item) => item.id === "test_epilogue")!, { story: { storyId: storyIds[2], knot: "test_city_epilogue" }, knots: ["test_city_epilogue"] });
     const backgroundId = "test_city_view";
-    presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.milano_cafe, nameJa: "試験都市" };
+    presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.mi_milano_cafe, nameJa: "試験都市" };
     tagContext.backgroundIds.push(backgroundId);
     cityContents.test_city.travel.places.find((place) => place.id === "test_place")!.backgroundId = backgroundId;
     try {

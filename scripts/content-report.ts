@@ -213,7 +213,7 @@ function definitions(sources: ContentSources): Definition[] {
 /**
  * The first ID of the loaded content (a story by its file name) that starts
  * with `<prefix>_`: the ID family a new journey's prefix would join, whether
- * or not that journey declares authoring.eventPrefix (Milano does not).
+ * or not that journey declares authoring.eventPrefix (places carry a city ID, not the prefix).
  */
 export function idWithPrefix(sources: ContentSources, prefix: string): { id: string; where: string } | undefined {
   const found = definitions(sources).find((item) => (item.rule === "story" ? item.id.split("/").at(-1)! : item.id).startsWith(`${prefix}_`));
@@ -227,7 +227,7 @@ export function idWithPrefix(sources: ContentSources, prefix: string): { id: str
  * place) starts with one of the journey's city IDs and
  * `_`; a story's file name starts with `<prefix>_` or is a city ID (one story
  * per city, e.g. `arrivals/delhi`). UNPREFIXED_ID_EXCEPTIONS lists the
- * existing exceptions. Journeys without a prefix (Milano) are not checked. With `journeyId`, only that journey's IDs
+ * existing exceptions. Journeys without a prefix are not checked. With `journeyId`, only that journey's IDs
  * (npm run journey:pack, which stops on them: scripts/journey-pack.ts).
  */
 export function unprefixedIds(sources: ContentSources, journeyId?: string): ContentWarning[] {

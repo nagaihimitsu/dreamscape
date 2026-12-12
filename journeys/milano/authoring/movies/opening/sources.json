@@ -1,5 +1,5 @@
 {
- "movie": "ミラノ編のオープニングムービー（journeys/milano/content/public/assets/movies/milano_opening.mp4）",
+ "movie": "ミラノ編のオープニングムービー（journeys/milano/content/public/assets/movies/mi_opening.mp4）",
  "checkedAt": "2026-11-30",
  "photos": [
   {
@@ -23,7 +23,7 @@
    "license": "CC0 1.0",
    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "url": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II,_Milan,_interior.jpg",
-   "basisJa": "ゲームの観光写真（journeys/milano/content/tourism/catalog.json の galleria_milano_photo、確認 2026-10-30）と同じ写真。",
+   "basisJa": "ゲームの観光写真（journeys/milano/content/tourism/catalog.json の mi_milano_galleria_photo、確認 2026-10-30）と同じ写真。",
    "changesJa": "ゲームの観光写真（2200×1641px）の左右の端（店の名前）と下を切り（横6〜94%、縦0〜88.5%）、1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。",
    "sha256Original": "67359bf1b1d5b8a3fa5be4fcc57e9ea87717665c1c55790a5a5359c18267c47c",
    "sha256": "30e447306809c31bb659a0a64005acf227e9ea0cdce92cf034203da2b1cb0ffa"
@@ -36,7 +36,7 @@
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
    "url": "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
-   "basisJa": "ゲームの観光写真（catalog.json の la_scala_date_photo、確認 2026-10-31）と同じ写真。",
+   "basisJa": "ゲームの観光写真（catalog.json の mi_milano_la_scala_date_photo、確認 2026-10-31）と同じ写真。",
    "changesJa": "ゲームの観光写真（1600×1025px）の左右を少し切り（横2〜98%）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、透視の広間の中に吊るして動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。",
    "sha256Original": "7e69e3bf245d49c89669716915a16602bee126cbf8ba82918bf6c0ccc82fe313",
    "sha256": "cfce8632590f14befc00a4ccfcabc10ac27a2403dfcb5a13276ed8438a3cd242"
@@ -88,7 +88,7 @@
    "license": "パブリックドメイン（Public Domain Mark 1.0 / PD-Art）",
    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "url": "https://commons.wikimedia.org/wiki/File:Last_Supper_by_Leonardo_da_Vinci.jpg",
-   "basisJa": "ゲームの観光写真（catalog.json の last_supper_photo、確認 2026-10-30）と同じ写真。平面の絵を正面から写した写真で、PD-Art。",
+   "basisJa": "ゲームの観光写真（catalog.json の mi_milano_last_supper_photo、確認 2026-10-30）と同じ写真。平面の絵を正面から写した写真で、PD-Art。",
    "changesJa": "ゲームの観光写真（2560×1422px）を 2000×1111px に縮小。動画では、広間の突き当たりの壁として遠近法で描き、白から浮かび上がらせている。消失点（天井の梁の線が交わる所。写真の 1280, 718px）の上に光の点と輪を重ねる。背景には同じ写真を大きくぼかして暗くしたものを使う。",
    "sha256Original": "dc230e53aa9f59b61f7eeffadf54a9408b63502b57559c012876d02ff9c22617",
    "sha256": "e2ce5be3472e7df915e94588706d398e626a64c4b83f775cb84d308e9663b744"
@@ -144,7 +144,7 @@
   }
  ],
  "movieFile": {
-  "path": "journeys/milano/content/public/assets/movies/milano_opening.mp4",
+  "path": "journeys/milano/content/public/assets/movies/mi_opening.mp4",
   "sha256": "47b12350d29408eaa8e10b5c8dfd270258d454c9e52961ad4fabebfa26065507",
   "bytes": 3907885,
   "crf": 25.5

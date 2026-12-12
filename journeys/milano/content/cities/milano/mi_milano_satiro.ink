@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // サン・サティロ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_san_satiro_date_01
+::: memory mi_milano_memory_san_satiro_date_01
 title: 一歩ぶんの秘密
 description: 二人で立ち位置を取り替えた。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_san_satiro_date_01 ===
+=== mi_milano_san_satiro_date_01 ===
 # scene
 # title: 一歩ぶんの秘密
-# when: done milano_duomo_01
+# when: done mi_milano_duomo_01
 # on_done: count dates
-# background: milano_san_satiro_date
+# background: mi_milano_san_satiro_date
 # speaker: narrator
 サン・サティロ教会。祭壇の奥を見た彼女が「あれ」と言い、すぐ自分の口を押さえた。
 # speaker: heroine
@@ -75,7 +75,7 @@ description: 二人で立ち位置を取り替えた。
 
 * [「最初に君が口を押さえたところ」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         今日はちゃんと建物も見て。わたし、一緒に見たくて誘ったの
@@ -87,7 +87,7 @@ description: 二人で立ち位置を取り替えた。
 
 * [「正面から、もう一度だまされる」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         一度知った後の違和感も楽しいよ。そこは残しておきたい
@@ -99,7 +99,7 @@ description: 二人で立ち位置を取り替えた。
 
 * [「別々に見てから話したい」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_san_satiro_date_01
+    # memory: mi_milano_memory_san_satiro_date_01
     { romance_result == "negative":
         # speaker: heroine
         次は隣にいてほしいな。今の顔、わたしももう一回見たい

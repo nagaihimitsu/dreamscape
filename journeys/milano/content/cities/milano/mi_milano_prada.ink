@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // プラダ財団の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_fondazione_prada_date_01
+::: memory mi_milano_memory_fondazione_prada_date_01
 title: 金色のせいにする
 description: 金色の外壁の前で、着たい服の話をした。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_fondazione_prada_date_01 ===
+=== mi_milano_fondazione_prada_date_01 ===
 # scene
 # title: 金色のせいにする
-# when: done milano_last_supper_01
+# when: done mi_milano_last_supper_01
 # on_done: count dates
-# background: milano_fondazione_prada_date
+# background: mi_milano_fondazione_prada_date
 # speaker: narrator
 元蒸留所を生かしたプラダ財団。金色の建物の前で、彼女は上着を一度脱いで、すぐに着直した。
 # speaker: heroine
@@ -77,7 +77,7 @@ description: 金色の外壁の前で、着たい服の話をした。
 
 * [「横に立って一緒に目立つ」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         今日は一人で立ってみる。写真はまだ撮らないでね
@@ -89,7 +89,7 @@ description: 金色の外壁の前で、着たい服の話をした。
 
 * [「見たいところだけ見るよ」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         わたしが見せたいところも聞いてくれたら、もっといいな
@@ -101,7 +101,7 @@ description: 金色の外壁の前で、着たい服の話をした。
 
 * [「僕なら夕方から着る」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_fondazione_prada_date_01
+    # memory: mi_milano_memory_fondazione_prada_date_01
     { romance_result == "negative":
         # speaker: heroine
         夜に隠して着るのも、ちょっと悔しい。着るなら晴れた日がいい
