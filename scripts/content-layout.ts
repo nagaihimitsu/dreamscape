@@ -274,8 +274,7 @@ export function classifyContentFile(relative: string, layer: LayerType): Content
     const story = /^([^/.]+)\.ink$/u.exec(name);
     if (story) return { type: "story", id: scenarioStoryId(story[1]), cityId };
   }
-  // A journey's scenarios are only in cities/ and at the layer's root (a story of one scene in its own file,
-  // stories/<folder>/<name>.ink, was removed in docs/16 stage 4c-5: content-sources.ts names it).
+  // A journey's scenarios are only in cities/ and at the layer's root.
   return { type: "unknown" };
 }
 

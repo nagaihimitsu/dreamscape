@@ -146,9 +146,6 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     expect(scenesAt("place x_square", "+1")[0]).toMatchObject({ cityId: "x", at: [{ place: "x_square" }], priority: 1 });
     expect(scenesAt("hotel x_hotel")[0].cityId).toBe("x");
     expect(scenesAt("trip walk from x_hotel to x_tower")[0].at).toEqual([{ trip: "walk", from: "x_hotel", to: "x_tower" }]);
-    // docs/17 stage 4b: a date is a scene the map starts; the scenes around it are at that scene, after it by a positive number.
-    expect(() => scenesAt("date smp_x_date")).toThrow("# at: date は使えません");
-    expect(() => scenesAt("scene smp_x_date", "after date")).toThrow("# priority: after date は使えません");
     expect(() => scenesAt("ticket y_gate")).toThrow("Unknown place in # at: ticket y_gate");
     expect(() => scenesAt("depart y")).toThrow("Unknown city in # at: depart y");
     // A bare hotel or a trip without places names no city: the city of the folder that holds the file; outside a city folder, it stops.

@@ -2,7 +2,6 @@ import type { Condition } from "../src/content/condition-schemas";
 import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
 import { RELATIONSHIP_AXES } from "../src/content/condition-schemas";
 import { type RelationshipDelta, type SceneAt, type SceneConfession, type SceneDone, type SceneKind, type SceneOption, type SceneThen } from "../src/content/scene-schemas";
-import { EFFECT_TAG_GONE } from "../src/content/tags";
 
 // The place files and the tags of scenes (the unified event design, stage 3a, 3.1): one Ink file
 // holds every scene of a place, each a knot whose head tags (the tag lines right below the knot
@@ -15,7 +14,7 @@ import { EFFECT_TAG_GONE } from "../src/content/tags";
 // Light module (no content loading): unit tests use it directly.
 
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint", "observe", "confession"] as const;
-export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
+export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "then", "later", "withhold", "clear"] as const;
 /**
  * Kinds a place file may hold (the moments' scenes, a city's arrival and epilogue among them, may be in any place file; a
  * tour's file, `places/<tourId>`, holds the scenes of its steps).
@@ -146,7 +145,6 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
       if (misplaced) {
         if (isHeadKey(misplaced.key) && misplaced.key !== "then")
           throw new Error(`Head tag outside the head (${at(index)}): write # ${misplaced.key}: right below the knot line (=== ${current.name} ===)`);
-        if (misplaced.key === "effect") throw new Error(`${EFFECT_TAG_GONE} (${at(index)})`);
         throw new Error(`An effect tag follows a choice (${at(index)}): # ${misplaced.key}${misplaced.value ? `: ${misplaced.value}` : ""} ` +
           `is on an ordinary line of ${current.name}; write it on the line right after a choice, or as # on_done: in the knot's head (A7)`);
       }
@@ -254,14 +252,9 @@ export function parseRelationship(value: string, into: RelationshipDelta = {}): 
   return result;
 }
 
-/**
- * `move <place> [by <mode>]`, or a scene's ID (docs/17 stage 2b: on to that scene). `epilogue` is gone (docs/17 stage 2c-3b: the
- * epilogue is a scene; write its ID).
- */
+/** `move <place> [by <mode>]`, or a scene's ID (docs/17 stage 2b: on to that scene). */
 export function parseThen(value: string): SceneThen {
   const words = value.trim().split(/\s+/u);
-  if (words.length === 1 && words[0] === "epilogue")
-    throw new Error(`# then: epilogue is gone: write # then: <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
   if (words[0] === "move" && /^[a-z][a-z0-9_]*$/u.test(words[1] ?? "") && (words.length === 2 || (words.length === 4 && words[2] === "by" && /^[a-z][a-z0-9_]*$/u.test(words[3]))))
     return { move: words[1], ...(words[3] ? { by: words[3] } : {}) };
   if (words.length === 1 && words[0] !== "move" && /^[a-z][a-z0-9_]*$/u.test(words[0])) return { scene: words[0] };
@@ -303,7 +296,6 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "item": option.items = [...(option.items ?? []), ident(tag.value, "# item:")]; break;
       case "memory": option.memory = [...(option.memory ?? []), ident(tag.value, "# memory:")]; break;
       case "profile": if (option.profile) throw new Error(`One # profile: per choice ${where}`); option.profile = ident(tag.value, "# profile:"); break;
-      case "effect": throw new Error(`${EFFECT_TAG_GONE} ${where}`);
       case "later": if (tag.value) throw new Error(`# later takes no value ${where}`); option.later = true; break;
       case "withhold": if (tag.value) throw new Error(`# withhold takes no value ${where}`); option.withhold = true; break;
       // The scene's city is cleared with the choice (docs/17 stage 2b).
@@ -342,8 +334,6 @@ export function parseDone(values: readonly string[]): SceneDone {
       if (rest.length) throw new Error(`# on_done: clear takes no value: ${value}`);
       done.clear = true;
     }
-    else if (part === "ap" || part === "reward")
-      throw new Error(`# on_done: ${part} は使えません。APとその報酬はゲームからなくなりました（2026-11-29）: ${value}`);
     else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel, money, count or clear)`);
   }
   if (done.money === 0) delete done.money;
@@ -375,18 +365,6 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
 
 /** One `# at:` value (2.3). */
 export function parseAt(value: string): SceneAt {
-  // docs/17 stage 2c-3a: the finale is a scene; the scenes around it are at that scene.
-  if (/^finale\s/u.test(value.trim())) throw new Error(`# at: finale <city> is gone: write # at: scene <the finale's scene> (docs/17 stage 2c-3a): ${value}`);
-  // docs/17 stage 2c-3b: the epilogue is a scene; the scenes around it are at that scene.
-  if (/^epilogue\s/u.test(value.trim())) throw new Error(`# at: epilogue <city> is gone: write # at: scene <the epilogue's scene> (docs/17 stage 2c-3b): ${value}`);
-  // docs/17 stage 4b: a date is a scene the map starts; the scenes around it are at that scene.
-  if (/^date\s/u.test(value.trim()))
-    throw new Error(`# at: date は使えません。デートは地図から行く場面なので、そのまわりは # at: scene <デートの場面> と書きます` +
-      `（# at: date is gone: write # at: scene <the date's scene>; docs/17 stage 4b）: ${value}`);
-  // docs/17 stage 3c-2: a landmark's visit is the scene its map event opens.
-  if (/^visit(\s|$)/u.test(value.trim()))
-    throw new Error(`# at: visit は使えません。地図の出来事が始める場面のまわりは # at: scene <場面>（地図の出来事と同じID）、その場所の出来事どれでもなら ` +
-      `# at: place <場所> と書きます（# at: visit is gone: write # at: scene <scene> or # at: place <place>; docs/17 stage 3c-2）: ${value}`);
   for (const form of AT_FORMS) {
     const match = form.pattern.exec(value.trim());
     if (match) return form.read(match);
@@ -438,19 +416,6 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   };
   const written = single("scene");
   if (written === undefined) throw new Error(`The head of ${knot.name} needs # scene; a knot without a head is a helper knot`);
-  if (written === "talk" || written === "encounter")
-    throw new Error(`# scene: ${written} is now a bare # scene (${knot.name}; docs/17 stage 1-2b)`);
-  if (written === "tour_leg")
-    throw new Error(`# scene: tour_leg is now a bare # scene with a negative # priority: (${knot.name}; docs/17 stage 1-3: the scenes before a leg's move run in number order)`);
-  if (written === "arrival")
-    throw new Error(`# scene: arrival is now a bare # scene with # at: arrive <city> and a positive # priority: (${knot.name}; docs/17 stage 1-3: the city-name logo comes first)`);
-  if (written === "guide")
-    throw new Error(`# scene: guide is gone (${knot.name}; docs/17 stage 3b): a guide is read in a scene. Make it a plain ` +
-      `knot without head tags (its # person: goes to the scene's head) and call it from the scene with -> ${knot.name} ->`);
-  // docs/17 stage 4b: a date is a scene the map starts (its map event has the scene's ID).
-  if (written === "date")
-    throw new Error(`# scene: date は使えません。デートは # scene と書き、# when:・# until:・# hint:・# on_done: count dates などの札で書きます` +
-      `（# scene: date is gone: a date is a bare # scene the map starts; docs/17 stage 4b）(${knot.name})`);
   // A bare `# scene` (the game places it at its # at:, or the map starts it).
   if (written !== "") throw new Error(`# scene: ${written} is not available in a place file (write a bare # scene) (${knot.name})`);
   const kind: SceneKind = "scene";
@@ -458,20 +423,6 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
   const priorityText = single("priority");
   let priority: PlaceHead["priority"];
   if (priorityText !== undefined) {
-    // docs/17 stage 3a: the observation's scenes are a moment of their own, in number order.
-    if (/^after\s+observe$/u.test(priorityText))
-      throw new Error(`# priority: after observe is gone: write # at: observe <observation> and a number (# priority: +1, +2, …) (${knot.name}; docs/17 stage 3a)`);
-    // docs/17 stage 3b: the guide is in the scene, no part of its own.
-    if (/^after\s+guide$/u.test(priorityText))
-      throw new Error(`# priority: after guide is gone: the guide is read in the scene; write a negative or a positive number (${knot.name}; docs/17 stage 3b)`);
-    // docs/17 stage 3c-2: a landmark's scene is a map scene: the scenes after it are written by a positive number.
-    if (/^after\s+battle$/u.test(priorityText))
-      throw new Error(`# priority: after battle は使えません。地図の出来事が始める場面のあとは、正の数（# priority: +1）と書きます` +
-        `（# priority: after battle is gone: write a positive number; docs/17 stage 3c-2）(${knot.name})`);
-    // docs/17 stage 4b: a date is a scene the map starts: the scenes after it are written by a positive number.
-    if (/^after\s+date$/u.test(priorityText))
-      throw new Error(`# priority: after date は使えません。デートの場面のあとは、# at: scene <デートの場面> と正の数（# priority: +1）で書きます` +
-        `（# priority: after date is gone; docs/17 stage 4b）(${knot.name})`);
     if (/^[+-]?[0-9]+$/u.test(priorityText)) {
       priority = Number(priorityText);
       if (priority === 0) throw new Error(`# priority: 0 is the main part itself (${knot.name}); write a negative or a positive number`);

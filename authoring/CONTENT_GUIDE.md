@@ -63,7 +63,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 - **置く所**：その場面の knot のすぐ上（観察は案内の knot か観光地の場面の knot、行き先はデートの場面の knot）。場面のない登録（人物・品物・現地の言葉など）は、都市の台本 `cities/<都市>/<都市>.ink` に、どの都市にも属さない登録（旅のことば・フラグなど）は `journey.ink` に書きます（都市の台本に書いてもよい）。欄とコメントだけの台本は、場所のファイルの最初の2行（`INCLUDE modules.ink`・`-> DONE`）を書きません。
 - **名前**：JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`clueIds` → `clues`）。
 - **値**：文は1行。文の並び（`lines`・`mentions`）は1行ずつ同じ名前をくり返す（名前だけの1行は空の並び）。IDの並び（`clues` など）は空白で区切って1行（名前だけなら空の並び）。数、`true`・`false`。条件（`when`・`until`）は `# when:` と同じ書き方で1行ずつ（`when` はすべて、`until` はどれか）。
-- **書かなくてよいもの**：都市のフォルダの台本の欄の都市（`city`）。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe: <観察>` で観察の欄を開きます（案内と観察はその場面の中。下の「観光地の場面の案内と観察」。2026-12-09 の段階3c-2 で、観光地の欄 `::: landmark` を観察の欄にし、`scene:` と `observation: false` をなくしました。書くと `content:build` が新しい形を示して止まります）。
+- **書かなくてよいもの**：都市のフォルダの台本の欄の都市（`city`）。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe: <観察>` で観察の欄を開きます（案内と観察はその場面の中。下の「観光地の場面の案内と観察」。2026-12-09 の段階3c-2 で、観光地の欄 `::: landmark` を観察の欄にし、`scene:` と `observation: false` をなくしました。書くと `content:build` が知らない欄・名前として止まります）。
 - **データファイルに書くもの**：欄に書けない項目（下の表の右の列：出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの `catalogs` の同じIDの項目に書きます。2つで1つの項目になり、同じ項目を両方に書くと `content:build` が止まります。条件つきの行（`linesJa` の `{ "textJa", "when" }`）や、条件の `any` のように欄で書けない値も、データファイルに書きます。
 - **並び**：項目は、データファイルの項目、続いて台本に書いた順（都市ごと、ファイル名の順）に並びます。データファイルにもある項目は、データファイルの場所です。
 
@@ -75,7 +75,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | （なくした：`episode`） | （`progression/journey.json` は 2026-12-09 の段階3c-1でなくした） | 話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDを場面のIDにする（前回までのあらすじは題だけで、`clear_title`・`clear_description`・`description` はない） | — | — |
 | `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description`・`quote` | city（都市のフォルダから） | `sns` |
 | `flag` | `progression/story.json` の `flags` | `note` | — | — |
-| （なくした：`date`） | （`romance/date_catalog.json` は 2026-12-09 の段階4b-1でなくした） | デートは地図から行く場面で、題は `# title:`、地図に出る条件は `# when:`・`# until:`、告白は `# confession`、デートの回数は `# on_done: count dates` に書く（下の「[デートを追加する](#デートを追加する)」。段階4b-2 から、欄を書くと `content:build` が場面の書き方を示して止める） | — | — |
+| （なくした：`date`） | （`romance/date_catalog.json` は 2026-12-09 の段階4b-1でなくした） | デートは地図から行く場面で、題は `# title:`、地図に出る条件は `# when:`・`# until:`、告白は `# confession`、デートの回数は `# on_done: count dates` に書く（下の「[デートを追加する](#デートを追加する)」。段階4b-2 から、欄を書くと `content:build` が知らない欄として止める） | — | — |
 | （なくした：`destination`） | （`romance/date_destinations.json` は 2026-12-09 の段階4cでなくした） | デートの場所は地図の出来事の地点、背景は場面の頭の `# background:`、その場所の事実と出典はデータファイルの場面の `sources` に書く（欄を書くと `content:build` が止める） | — | — |
 | `memory` | `romance/presentation.json` の `memories` | `title`・`description` | — | — |
 | `item` | `encounters/catalog.json` の `items` | `city`・`name`・`description`・`icon_path`・`lines`・`carry` | city（都市のフォルダから） | — |
@@ -357,7 +357,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 
 ## デートを追加する
 
-デートは、デートで行く地点の場所のファイルに書く、地図から行く場面（`# at:` のない `# scene`）です。knot の名前（場面のID）は地図の出来事のIDと同じで、ふつう `<頭>_date_<場所・出来事>` にします（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b で、デートの欄 `::: date` とデートの種類 `# scene: date` をなくしました。書くと `content:build` が、この書き方を示して止めます）。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
+デートは、デートで行く地点の場所のファイルに書く、地図から行く場面（`# at:` のない `# scene`）です。knot の名前（場面のID）は地図の出来事のIDと同じで、ふつう `<頭>_date_<場所・出来事>` にします（2026-12-09 の[場面を1つにする](../docs/17_ONE_SCENE.md)の段階4b で、デートの欄 `::: date` とデートの種類 `# scene: date` をなくしました。書くと `content:build` が知らない欄・書き方として止めます）。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
 
 ```ink
 === smp_mihon_date_tower_square ===
@@ -762,10 +762,10 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 
 - **観察を開く**：場面の頭に `# observe: <観察>` を書き、本文の観察を開きたい所に `-> observe ->` を書きます。観察は、場面と同じ都市の観察の欄（`::: observation`）です。`# observe:` は1つの場面に1つで、`-> observe ->` は何度書いてもかまいません。
 - **画面**：`-> observe ->` の所で、場面の画面に観光地の観察が出ます。写真をめくり、調べる所を押し、手がかり帳の「資料を読む」も使えます。「進む」を押すと、場面の続きを読みます。
-- **行ったか**：観光地へ行ったかは、その観光地の場面の記録で読みます（条件 `started <場面>`・`seen <場面>`）。行った後だけ開きたいときは、見本のように `cond("started <場面>")` の中に `-> observe ->` を書きます（2026-12-09 の段階3c-2 で、条件 `visited <観光地>` はなくしました。書くと `content:build` が `started`・`seen` を示して止まります）。
+- **行ったか**：観光地へ行ったかは、その観光地の場面の記録で読みます（条件 `started <場面>`・`seen <場面>`）。行った後だけ開きたいときは、見本のように `cond("started <場面>")` の中に `-> observe ->` を書きます（2026-12-09 の段階3c-2 で、条件 `visited <観光地>` はなくしました。書くと `content:build` が知らない部品として止まります）。
 - **戻った後**：観察から戻った最初の行には、`# speaker:` と背景の札を書き直します。
 - **「進む」の場面**：`# at: observe <観察>` と数の `# priority:`（`+1`・`+2` など）を書いた場面は、その観察で「進む」を押したときに、数の小さい順に流れます。1回の観察で1度だけ流れ、番が来たときに `# when:`・`# until:` を調べます。終わると観察に戻ります。`# then:` は書けません。
-- **ビルドが止めるもの**：`# observe:` のない場面の `-> observe ->`、どの道でも `-> observe ->` に届かない `# observe:`、欄のない観察、ほかの都市の観察、旅行編の台本（`journey.ink`）の場面の `# observe:`、`# at: observe` と一緒の `# observe:`、`# at: observe` の場面の `# then:`、なくなった `# priority: after observe`（新しい書き方を示します）。
+- **ビルドが止めるもの**：`# observe:` のない場面の `-> observe ->`、どの道でも `-> observe ->` に届かない `# observe:`、欄のない観察、ほかの都市の観察、旅行編の台本（`journey.ink`）の場面の `# observe:`、`# at: observe` と一緒の `# observe:`、`# at: observe` の場面の `# then:`、なくなった `# priority: after observe`（`# priority:` は数だけ）。
 
 ### 観光地の場面の案内と観察（2026-12-09）
 
@@ -776,7 +776,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 - **順**：案内・観察・クイズの順は、場面の中で書く順です。前の欄の `order:` はなくしました。今の旅行編では、エジプト編が案内 → クイズ → 観察、ミラノ編と見本の編が案内 → 観察 → クイズです。
 - **一度きり**：地図から訪ねる観光地の場面は、ふつう一度きりです。場面をもう一度流すときは、案内も初めから読みます。
 - **手がかり帳**：観察と推理クイズの間だけ開けます（案内の行の間は開けません）。
-- **ビルドが止めるもの**：`# scene: guide`（頭の札のない knot にして、観光地の場面から呼ぶ、と示します）、`# priority: after guide`、欄の `order:`・`guide_story:`、条件 `guide <観光地>`（案内を読んだかは、観光地の場面の `done <場面>` で読みます）。段階3c-2 からは、`::: landmark` の欄（`::: observation` を示します）、欄の `scene:`・`observation:`、手がかりの欄の `landmark:`（`observation:` を示します）、`# at: visit <観光地>`（`# at: scene <場面>` を示します）、`# priority: after battle`、条件 `visited <観光地>`（`started`・`seen` を示します）も止めます。
+- **ビルドが止めるもの**：`# scene: guide`（案内は頭の札のない knot にして、観光地の場面から呼びます）、`# priority: after guide`、欄の `order:`・`guide_story:`、条件 `guide <観光地>`（案内を読んだかは、観光地の場面の `done <場面>` で読みます）。段階3c-2 からは、`::: landmark` の欄（今は `::: observation`）、欄の `scene:`・`observation:`、手がかりの欄の `landmark:`（今は `observation:`）、`# at: visit <観光地>`（今は `# at: scene <場面>`）、`# priority: after battle`、条件 `visited <観光地>`（今は `started`・`seen`）も止めます。どれも、知らない欄・名前・書き方・部品として止めます。
 - **注意**：どの場面も `# observe:` で開かない観察の欄に、どの場面も渡さない手がかり（推理クイズのケース資料を除く）があると、見つけられないので `content:build` が注意します。手がかりを持たない観察の欄（駅など）は、開く場面がなくても注意しません。
 
 ### 告白の場面・噛み合い・デートの回数（2026-12-09）
@@ -788,7 +788,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 - **告白を見送る**：告白の場面（`# confession`）の選択肢に `# withhold` を書くと、それを選んだときは告白しないで終わります（返事は決まらず、告白の記録は前のまま。場面は終えたことになります）。
 - **告白の場面に書けないもの**：噛み合いの `# profile:` と、ミニゲーム（返事を乱数で変えないため）。Ink の `RANDOM` とかき混ぜ `{~…}` も、告白の場面の knot には書けません。どれも `content:build` が止めます。決まった増減（`# rel:`）・思い出（`# memory:`）・フラグ（`# set:`）は書けます。
 - **噛み合い**：`# profile: <特性>` の選択肢は、どの場面にも書けます。場面を始めたときに、その場面の `# profile:` の選択肢の数だけ乱数を引いて保存し、選んだときにそれで噛み合ったか（`romance_result` が `positive` か `negative`）と関係の値の増減が決まります（読み直し・再読込で引き直しません）。後の行は `romance_result` と、選んだ後の空気 `relationship_tone_after` で分けられます。
-- **デートの回数**：場面の頭に `# on_done: count dates` を書くと、場面を終えるたびに、終えたデートとして数えます。関係の段階（`romance/progression.json` の `minCompletedDates`）と告白の閾値の「デートの回数」と、条件 `date_since_rejection` は、この数を読みます。条件では `count dates >= N` で読めます（段階4b-2 で条件 `dates >= N` はなくなり、書くと `content:build` が `count dates >= N` を示して止めます）。
+- **デートの回数**：場面の頭に `# on_done: count dates` を書くと、場面を終えるたびに、終えたデートとして数えます。関係の段階（`romance/progression.json` の `minCompletedDates`）と告白の閾値の「デートの回数」と、条件 `date_since_rejection` は、この数を読みます。条件では `count dates >= N` で読めます（段階4b-2 で条件 `dates >= N` はなくなり、書くと `content:build` が知らない部品として止めます）。
 - **ビルドが場面を歩く値**：場面の knot が読む恋愛の変数（`romance_stage`・`ending_reached`・`relationship_tone`・`relationship_tone_after`・告白の場面の `confession_result`）は、その値ごとに全部の道を歩いて確かめます。`# confession` のない場面で `confession_result` を読むと、いつも `"deferred"` なので注意に出ます。
 
 ## 恋愛とInk
@@ -912,7 +912,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 | （なくした：エピソードを終えた） | `episodeCompleted`（`episode <ID>`）は2026-12-09（段階3c-1）でなくした。話は地図から行く場面なので、`{ "sceneDone": "<場面ID>" }`（`done <場面>`）で書く（地図の出来事のIDは場面のID） | — |
 | （なくした：都市のエピソードをいくつ終えた） | `episodesCompleted`（`episodes <都市> >= N`）は2026-12-09（段階3c-1）でなくした。数える場面の頭に `# on_done: count <名前>` を書き、`{ "count": { "name": "<名前>", "atLeast": 1 } }`（`count <名前> >= 1`）で読む。今の旅行編は `<都市>_stories`（都市の話の数。デートの標準は `count <都市>_stories >= 1`） | — |
 | 都市をクリアした | `{ "cityCompleted": "<都市ID>" }` | クリアした都市 |
-| （なくした：観光地を訪れた） | `landmarkVisited`（`visited <観光地>`）は2026-12-09（段階3c-2）でなくした。観光地へ行ったかは、地図の出来事が始める観光地の場面で `{ "sceneStarted": "<場面ID>" }`（`started <場面>`）か `{ "sceneSeen": "<場面ID>" }`（`seen <場面>`）と書く（書くと `content:build` がこの書き方を示して止まる） | — |
+| （なくした：観光地を訪れた） | `landmarkVisited`（`visited <観光地>`）は2026-12-09（段階3c-2）でなくした。観光地へ行ったかは、地図の出来事が始める観光地の場面で `{ "sceneStarted": "<場面ID>" }`（`started <場面>`）か `{ "sceneSeen": "<場面ID>" }`（`seen <場面>`）と書く（書くと `content:build` が知らない部品として止まる） | — |
 | 場面を終えた | `{ "sceneDone": "<場面ID>" }` | 「また今度」以外で終えた場面（`# scene`） |
 | 場面を見た | `{ "sceneSeen": "<場面ID>" }` | どの選択肢でも最後まで見た場面（「また今度」も） |
 | （なくした：デートを遊んだ） | `datePlayed`（`date <デート>`）は2026-12-09（段階4b-2）でなくした。デートは場面なので、`{ "sceneDone": "<場面ID>" }`（`done <場面>`）で読む | — |
@@ -971,7 +971,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 - 地図から行く場面（デートも）は、`# when:` がどれも真で、`# until:` がどれも偽のときに地図に出ます。一度地図に出た場面も、`# until:` が真になると閉じます。始めた後の場面は、セーブを読み込み直しても条件を調べ直しません。
 - 条件を満たさない場面は地図に出ず、ゲームは条件の中身や関係値を理由に出しません。Debugだけが、満たしていない部品を表示します（2026-12-09 の段階4b-2 で、デートが開かない理由の文はなくしました）。
 - 場面を置く時点は、Inkの頭の札 `# at:`・`# priority:` で書きます（[場面の時点と順番](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)）。
-- `npm run content:build` が止めるのは、形の誤り、存在しないID、旅行編が宣言していない乗り物（徒歩も数えない）、読める場所でない品物の `held`・`left_behind`、入手元のない品物、なくした部品（`date`・`dates`・`normal_date_available`。今の書き方を示します）、互いを読み合って輪になる名前付きの条件（判定が終わらなくなる）です。止めずに注意として知らせるのは、決して満たされない条件（`never-offered`：同じ旅の後の都市の進行・品物を前の都市で読む、暦のない旅の `journeyDay`・`weekday`）と、行き先へ向かう移動で崩れうる地図の条件（`map-condition-trip`：地図は出かける前の状態で読み、着いた後は読み直さずに始まるので、着く頃には条件が成り立っていないことがある。例：昼だけの場面に夕方に出ると、夜に始まる。移動は時計を進め、乗った回数を足し、お金を減らすだけなので、`when` の昼（`time: day`）・お金の下限（`money` の `atLeast`）と、`until` の夜・乗った回数・お金の上限だけを知らせる。夜は眠るまで続くので、`when` の夜は知らせない（2026-11-29）。出来事の `endWindows` がどれも18:00までに終わる場面の時間帯も知らせない。時間や曜日で限る場面は、出来事の時間窓 `startWindows`・`endWindows` と、行き先の `openingWindows`・`closedWeekdays` で書けます。例：ジャイプールの返事のデート `gt_jaipur_date_answer` の `endWindows`（18:00までに終わる））です。
+- `npm run content:build` が止めるのは、形の誤り、存在しないID、旅行編が宣言していない乗り物（徒歩も数えない）、読める場所でない品物の `held`・`left_behind`、入手元のない品物、なくした部品（`date`・`dates`・`normal_date_available`。知らない部品として止めます）、互いを読み合って輪になる名前付きの条件（判定が終わらなくなる）です。止めずに注意として知らせるのは、決して満たされない条件（`never-offered`：同じ旅の後の都市の進行・品物を前の都市で読む、暦のない旅の `journeyDay`・`weekday`）と、行き先へ向かう移動で崩れうる地図の条件（`map-condition-trip`：地図は出かける前の状態で読み、着いた後は読み直さずに始まるので、着く頃には条件が成り立っていないことがある。例：昼だけの場面に夕方に出ると、夜に始まる。移動は時計を進め、乗った回数を足し、お金を減らすだけなので、`when` の昼（`time: day`）・お金の下限（`money` の `atLeast`）と、`until` の夜・乗った回数・お金の上限だけを知らせる。夜は眠るまで続くので、`when` の夜は知らせない（2026-11-29）。出来事の `endWindows` がどれも18:00までに終わる場面の時間帯も知らせない。時間や曜日で限る場面は、出来事の時間窓 `startWindows`・`endWindows` と、行き先の `openingWindows`・`closedWeekdays` で書けます。例：ジャイプールの返事のデート `gt_jaipur_date_answer` の `endWindows`（18:00までに終わる））です。
 
 ### 場面の中の分岐
 
@@ -1113,7 +1113,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 - 販売（`offers`）は、Web予約（`web`）・窓口（`desk`。`placeIds` に売る地点）・紹介（`introduced`。`when` に、会った場面を書きます）ごとに書けます。販売ごとに中身が違うとき（ガイドつき・乗り合いなど）は、任意の `summaryJa` にその販売で何が付くかを1文で書くと、予約の札でその販売のボタンの下に出ます（2026-11-26）。行程の場面は、条件 `tour <ツアーID> by <販売ID>`（頭の `# when:` か `cond("…")`）で販売ごとに書き分けられます（例：インド編のファテープル・シークリー日帰りツアー）。**値段（`price`）はパーティ全員分で、入場料を含みます**（ツアーの見学では入場料を払いません）。出典には値段の元になった事実と、ゲームの値であることを書いた `hypothesis` を付けます。開けなかったページ・検索結果に出ただけの数字は出典にしません。公開中の旅行編に `<要調査>` などの仮の値を残すと `content:build` が止まります。
 - ツアーでだけ行く地点には `"access": "tour"` を付け、同じ地点の徒歩（0分）のほかに経路を書きません（交通判断台帳にもその地点の判断を書きません）。地図の行き先には出ず、ツアーが連れて行きます。
 - 行程の場面（ツアーの段階2b・3）は、ツアーIDの名前の場所のファイル（`cities/<都市>/<ツアーID>.ink`）に knot で書きます（例：インド編の `cities/agra/gt_agra_tour_fatehpur_sikri.ink`）。頭の札の `# at: tour <ツアーID> <行程ID>` で行程を指します。
-  - 区間の語りと車の中の交流（`# scene`、`# priority:` の負の数）：区間の出発の前の場面として、数の小さい順に流れます（例：語りを `-2`、車の中の交流を `-1`）。ほかの場面と同じく、選択肢と選択肢の札、`# when:`・`# on_done:` などを書けます（例：販売ごとに1つずつ `# when: tour <ツアー> by <販売>`）。2026-12-08に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3で、語りの `# scene: tour_leg` と `# priority: after leg` をなくしました（書くと `content:build` が止まり、書き方を知らせます）。
+  - 区間の語りと車の中の交流（`# scene`、`# priority:` の負の数）：区間の出発の前の場面として、数の小さい順に流れます（例：語りを `-2`、車の中の交流を `-1`）。ほかの場面と同じく、選択肢と選択肢の札、`# when:`・`# on_done:` などを書けます（例：販売ごとに1つずつ `# when: tour <ツアー> by <販売>`）。2026-12-08に[場面を1つにする](../docs/17_ONE_SCENE.md)の段階1-3で、語りの `# scene: tour_leg` と `# priority: after leg` をなくしました（書くと `content:build` が止まります）。
   - 行程の前後の会話・交流（`# scene`、`# priority: -N`・`+N`）：区間なら出発の前（宿・前の見学地にいる）と着いた後、見学の行程なら観光地の場面の前（その場面の `# at: scene` の負の数の場面より前）と後（結果の「ツアーを続ける」の後、その場面の正の数の場面より後）。
   - 流れる順：区間の負の数（語り・車の中の交流を含む）→ 動く（運賃なし。演出の車の絵）→ 区間の正の数 → 見学の行程の負の数 → 観光地の場面（その前後の場面を含む） → 見学の行程の正の数 → 次の区間……。ツアーは一度しか遊べないので、行程の場面も一度きりです。土地の事実を言う場面は、ほかの場面と同じく `scenes/catalog.json` に出典を書きます（言わないなら `# sources: none`）。
   - 背景は `# background:` に登録済みの背景を書きます。車の中や道の絵がなければ、共通の既定背景 `default_scene`（色だけの「旅の余白」）を書けます。

@@ -103,15 +103,6 @@ describe("the count condition and the city-clear tag (docs/17 stage 2b)", () => 
     expect(() => parseConditionText("count walks 2")).toThrow();
   });
 
-  it("stops the condition guide <landmark>: the guide is read in the landmark's scene (docs/17 stage 3b)", () => {
-    expect(() => parseConditionText("guide mihon_clock_tower")).toThrow("The condition guide <landmark> is gone");
-  });
-
-  it("stops the conditions episode <id> and episodes <city> >= N: a story is its scene, the stories a count (docs/17 stage 3c-1)", () => {
-    expect(() => parseConditionText("episode smp_mihon_clock_tower")).toThrow("The condition episode <episode> is gone: write done <scene>");
-    expect(() => parseConditionText("episodes mihon >= 2")).toThrow("The condition episodes <city> >= N is gone: write count <name> >= N");
-  });
-
   it("clears the scene's city; the save refuses a city cleared by no finale and no scene that clears it", () => {
     const cleared = applyDoneEffects(start, "", { clear: true, counts: ["walks", "walks"] });
     expect(cleared.completedCityIds).toContain("mihon");

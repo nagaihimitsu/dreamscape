@@ -62,20 +62,7 @@ function leafOf(words: string[]): Condition {
     case "seen": return { sceneSeen: one("seen <scene>") };
     case "done": return { sceneDone: one("done <scene>") };
     case "started": return { sceneStarted: one("started <scene>") };
-    // The visits of landmarks are gone from docs/17 stage 3c-2: a map event opens its scene, which the scene's own record tells.
-    case "visited": throw new Error("The condition visited <landmark> is gone: write started <scene> or seen <scene> (the scene its map " +
-      "event opens: the map event's ID; docs/17 stage 3c-2)");
-    // The guide is a knot of its landmark's scene from docs/17 stage 3b: the scene's done covers it.
-    case "guide": throw new Error("The condition guide <landmark> is gone: the guide is read in its landmark's scene now, so write done <scene> " +
-      "(that scene's ID; docs/17 stage 3b)");
-    // The episodes are scenes from docs/17 stage 3c-1: a story is done as its scene is, and a city's stories are a count.
-    case "episode": throw new Error("The condition episode <episode> is gone: write done <scene> (the scene the map event starts; " +
-      "the map event's ID is the scene's ID now; docs/17 stage 3c-1)");
-    case "episodes": throw new Error("The condition episodes <city> >= N is gone: write count <name> >= N, and # on_done: count <name> " +
-      "in the head of each scene it counts (the stories of a city: count <city>_stories; docs/17 stage 3c-1)");
     case "city": return { cityCompleted: one("city <city>") };
-    // The dates are scenes from docs/17 stage 4b: a date is done as its scene is, and the dates are a count.
-    case "date": throw new Error("The condition date <date> is gone: write done <scene> (a date is a scene; docs/17 stage 4b)");
     case "rented": return { rented: one("rented <mode>") };
     case "time": {
       const period = one("time day|night");
@@ -98,10 +85,7 @@ function leafOf(words: string[]): Condition {
     case "date_since_rejection": return rest.length ? fail("date_since_rejection") : { dateSinceRejection: true };
     case "rejected": return rest.length ? fail("rejected") : { rejected: true };
     case "deferred": return rest.length ? fail("deferred") : { deferred: true };
-    case "dates": throw new Error("The condition dates >= N is gone: write count dates >= N (the scenes with # on_done: count dates; docs/17 stage 4b)");
     case "confession_ready": return rest.length ? fail("confession_ready") : { confessionReady: true };
-    case "normal_date_available": throw new Error("The condition normal_date_available is gone: write the scenes' own conditions " +
-      "(a date is a scene; docs/17 stage 4b)");
     case "flag": return { flag: one("flag <flag>") };
     case "met": return { met: one("met <person>") };
     case "condition": return { condition: one("condition <name>") };

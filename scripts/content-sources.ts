@@ -478,15 +478,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
             ? `（旅行編の画像は ${PHOTO_FOLDERS_JA} に置きます（docs/16_SCENARIO_FORMAT.md の段階4c-4）。` +
               `public/${item.relative.slice(PUBLIC_PREFIX.length)} なら ${PHOTOS_DIRECTORY}/${item.relative.slice("public/assets/".length)} に。` +
               `サイトのアドレスは同じです。A journey's images go in ${PHOTO_FOLDERS_EN}）`
-        // A story of one scene in its own file (stories/<folder>/<name>.ink) was removed in docs/16 stage 4c-5.
-        : item.layer.type === "journey" && item.relative.startsWith("stories/") && item.relative.endsWith(".ink")
-          ? `（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。` +
-            `場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）`
-          // The English lists of en/ became copies beside their source files in docs/16 stage 4d.
-          : item.relative.startsWith("en/")
-            ? `（英語の訳は、元のファイルの隣の英語の写し（cities/<都市>/<名前>.en.ink・<名前>.data.en.json など）に書きます` +
-              `（docs/16_SCENARIO_FORMAT.md の段階4d）。en/ のフォルダは読みません。The English is a copy beside its source file）`
-            : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
+          : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
     if (type.type === "public" || type.type === "photo")
