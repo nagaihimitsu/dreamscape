@@ -355,9 +355,6 @@
   to { transform: scale(1) rotate(0); opacity: 1; }
 }
 .reduce-motion .answer-effect { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .answer-effect { display: none; }
-}
 /* A low screen held sideways (a phone on its side): the window, her whisper and the options draw in, so the three
    options show with the question without scrolling (each row still 44 px high, 6 px apart). */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -390,11 +387,6 @@
 .reduce-motion .battle-talk[data-answer-held] .quiz-choice-row[data-chosen] { scale: none; }
 .reduce-motion .quiz-choice-row.answer-glow { animation-duration: var(--motion-scene); }
 .reduce-motion :is(.quiz-choice-row[data-chosen], .quiz-feedback, .quiz-choice-mark) { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .battle-talk[data-answer-held] .quiz-choice-row[data-chosen] { scale: none; }
-  .battle-talk .quiz-choice-row.answer-glow { animation-duration: var(--motion-scene); }
-  .battle-talk :is(.quiz-choice-row[data-chosen], .quiz-feedback, .quiz-choice-mark) { animation: none; }
-}
 @media (max-width: 600px) {
   .battle-screen .battle-paper {
     margin-left: var(--ds-space-2);
@@ -473,9 +465,6 @@
 .heroine-note-bubble--unlabeled { padding-top: var(--ds-space-2); }
 .hint-whisper { animation: ds-rise-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .hint-whisper { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .hint-whisper { animation: none; }
-}
 
 /* The reveal under an answer's explanation (LandmarkReveal, a question's revealRegion): the battle's landmark photo in
    a small frame at the photo's own proportions, centred and never taller than --reveal-max-h (less on short screens,
@@ -532,10 +521,6 @@
 }
 .reduce-motion .battle-reveal-frame { --reveal-scale: 1; }
 .reduce-motion :is(.battle-reveal-zoom, .battle-reveal-region) { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .battle-reveal .battle-reveal-frame { --reveal-scale: 1; }
-  .battle-reveal :is(.battle-reveal-zoom, .battle-reveal-region) { animation: none; }
-}
 
 /* The reasoning on a phone held upright (2026-11-25 user decision, after seeing a question on an iPhone: its glass ran
    empty to the screen's foot over the place). The panel is as tall as what it holds (a long explanation still scrolls

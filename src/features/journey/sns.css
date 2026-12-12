@@ -106,9 +106,6 @@
 .sns-slide:first-child { margin-left: calc((100% - var(--sns-slide)) / 2); }
 .sns-slide[aria-hidden] { opacity: var(--ds-opacity-strong); }
 .reduce-motion .sns-track { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .sns-track { transition: none; }
-}
 /* ‹ ›: a small white disc over a neighbour's peek (its target 44 px). */
 .sns .sns-turn {
   position: absolute;
@@ -222,9 +219,6 @@
   100% { opacity: 0; transform: rotate(var(--sns-spark)) translateY(calc(-1 * var(--ds-size-4))) scale(0.8); }
 }
 .reduce-motion .sns-like-burst { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .sns-like-burst { display: none; }
-}
 @media (hover: hover) {
   .sns .sns-like:not(.is-liked):hover { color: var(--sns-like); }
 }

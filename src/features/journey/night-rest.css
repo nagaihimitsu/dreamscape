@@ -65,10 +65,8 @@
 }
 @keyframes night-rest-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
 /* Reduced motion: nothing moves or fades; the line shows plainly until a tap. */
-.night-rest.is-reduced, .night-rest.is-reduced .night-rest-content, .night-rest.is-reduced .night-rest-star { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .night-rest, .night-rest-content, .night-rest-star { animation: none; }
-}
+.night-rest.is-reduced, .night-rest.is-reduced .night-rest-content, .night-rest.is-reduced .night-rest-star,
+.reduce-motion .night-rest, .reduce-motion .night-rest-content, .reduce-motion .night-rest-star { animation: none; }
 
 /* The city at night behind the card and the night screen (NightBackdrop, 2026-11-25 user decision): the city's backdrop,
    fixed and cropped to fill the screen, under a veil that deepens from dusk to night with the screen's own colour (the
@@ -88,10 +86,8 @@
   animation: night-backdrop-veil var(--motion-long) var(--ease-out) both;
 }
 @keyframes night-backdrop-veil { from { background-color: var(--ds-night-veil-dusk); } }
-.is-reduced .night-backdrop::after { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .night-backdrop::after { animation: none; }
-}
+.is-reduced .night-backdrop::after,
+.reduce-motion .night-backdrop::after { animation: none; }
 
 /* The night screen (NightScreen, docs/02 「一日の終わり」): free time at 21:00 or later with night actions open. The night of the
    card under the header (z-index 20; its panel's layer 19) and over the page; it scrolls by itself when its buttons do not fit. */
@@ -182,10 +178,8 @@
 @keyframes night-screen-line-in { from { opacity: 0; } to { opacity: 1; } }
 /* Reduced motion: nothing moves or fades (the leaving ends on a tap, at once). */
 .night-screen.is-reduced, .night-screen.is-reduced .night-screen-content, .night-screen.is-reduced .night-screen-line,
-.night-screen.is-reduced .night-rest-star { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .night-screen, .night-screen-content, .night-screen-line { animation: none; }
-}
+.night-screen.is-reduced .night-rest-star,
+.reduce-motion .night-screen, .reduce-motion .night-screen-content, .reduce-motion .night-screen-line { animation: none; }
 /* While the night screen or its leaving shows: the site's header lines and the footer give way to it, and what <main> shows
    beside it (a notice, Debug's relationship strip and panel) stays above it. */
 .night-active > .masthead, .night-active > .journey-stage, .night-active > footer { display: none; }
@@ -360,7 +354,5 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
   text-align: center;
   animation: ds-rise-in var(--motion-long) var(--ease-out) both;
 }
-.night-card.is-reduced, .night-card.is-reduced .night-card-content { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .night-card, .night-card-content { animation: none; }
-}
+.night-card.is-reduced, .night-card.is-reduced .night-card-content,
+.reduce-motion .night-card, .reduce-motion .night-card-content { animation: none; }
