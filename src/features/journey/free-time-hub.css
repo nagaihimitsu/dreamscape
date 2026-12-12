@@ -64,13 +64,6 @@
   color: var(--ds-ink);
 }
 
-/* The screen's heading, drawn as the map notebook's banner: a ribbon with no
-   edge and no chevron (display-only, §2.3). */
-
-@media (max-width: 360px) {
-  .free-time-banner .free-time-banner-plane { display: none; }
-}
-
 /* F20–F22: the remaining actions of the city, one card without a heading. */
 .free-time-extras {
   display: grid;
@@ -85,8 +78,8 @@
 /* A booked tour holds the departure (tour stage 2a): display only. */
 .free-time-tour-wait { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 
-/* The page ends above the previous screen's bottom band (its measured height, --bottom-h); B案 has no band. */
-.app-shell.free-time-active { padding-bottom: var(--bottom-h, 0px); }
+/* The page has no bottom band under it. */
+.app-shell.free-time-active { padding-bottom: 0; }
 
 /* 「画面の出典」's list of free time's photos (PhotoCredits.tsx's ScreenCredits). */
 dialog.modal.photo-credits-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
@@ -136,7 +129,7 @@ dialog.modal.photo-credits-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   }
   .free-time-hub .travel-menu > .travel-map + .travel-map-notes { margin-top: 0; border-radius: var(--ds-radius-pane); padding-top: var(--ds-space-2); }
   .free-time-hub .travel-map-frame {
-    height: calc(100svh - var(--hud-h, 52px) - var(--bottom-h, 60px) - var(--ds-space-4));
+    height: calc(100svh - var(--hud-h, 52px) - 60px - var(--ds-space-4));
     border-radius: var(--ds-radius-pane);
   }
 }

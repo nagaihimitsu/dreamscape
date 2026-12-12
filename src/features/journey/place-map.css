@@ -66,7 +66,7 @@
 }
 .free-time-hub[data-map-sticky="false"] .travel-map { position: relative; top: auto; }
 .free-time-hub .travel-map-frame {
-  height: clamp(140px, calc(100svh - var(--hud-h, 96px) - var(--bottom-h, 60px) - 272px), 210px);
+  height: clamp(140px, calc(100svh - var(--hud-h, 96px) - 60px - 272px), 210px);
   border: var(--ds-edge-thin) solid var(--ds-line);
   border-radius: var(--ds-radius-pane) var(--ds-radius-pane) var(--ds-radius-control) var(--ds-radius-control);
 }

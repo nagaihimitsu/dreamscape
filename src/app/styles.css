@@ -57,7 +57,7 @@
   --ds-glass-chosen: color-mix(in srgb, var(--ds-gray-1) 8%, transparent);
   --ds-glass-line: color-mix(in srgb, var(--ds-gray-1) 16%, transparent);
   --ds-glass-disabled: color-mix(in srgb, var(--ds-gray-1) 8%, transparent); /* a press that cannot be pressed now, flat, its words muted */
-  --ds-glass-bar: color-mix(in srgb, var(--ds-gray-6) 100%, transparent); /* a band over what scrolls under it (a dialog's title bar) */
+  --ds-glass-bar: var(--ds-gray-6); /* a band over what scrolls under it (a dialog's title bar) */
   /* Its edges (2026-11-27 user requests: fluffy, and every pane of glass the same): no edge line and no shadow; the glass
      reaches --ds-glass-bleed past its box and melts into the scene over --ds-glass-feather along an eased curve
      (smoothstep at quarter steps). Smaller on a phone held upright (below). A pane that scrolls or holds a bar (a dialog,
@@ -232,8 +232,6 @@
   /* The layers, from the bottom (2026-11-26). Within a part, 0–9 order its own pieces; every layer above that is named
      here, with what lies on it. Those marked (in a part) order a part's pieces over each other inside it. */
   --ds-layer-answer-effect: 10; /* (in a quiz) an answer's ○ or × over the question */
-  --ds-layer-observation-notes: 10; /* (in an observation on a phone) its notes over the picture */
-  --ds-layer-band: 10; /* the bottom band of the travel screen */
   --ds-layer-game-stop: 10; /* (in a mini-game) the rhythm game's stop, over its field */
   --ds-layer-window-restore: 12; /* (in a talk) the eye that shows the hidden window again */
   --ds-layer-change-note: 13; /* a relationship's change (Debug) over the play on a phone */
@@ -345,7 +343,7 @@ body {
 }
 
 /* This stylesheet's things, named once (docs/14 「デザインの決まり」): the colours of things of their own (the drawn
-   canal's paper). */
+   canal's ground). */
 :root {
   --canal-scene-ground: var(--ds-gray-5);
 }
@@ -760,11 +758,6 @@ h3 {
 .name-form .difficulty-fields[open] > summary {
   margin-bottom: var(--ds-space-2);
 }
-/* ゲームの設定's English: one field over the full width (the names' form has two columns there). */
-dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
-  grid-template-columns: minmax(0, 1fr);
-  margin-bottom: 0;
-}
 .name-form input::placeholder {
   color: var(--ds-ink-muted);
   opacity: 1;
@@ -1114,8 +1107,6 @@ dialog.modal[aria-labelledby="settings-title"] .setting-note {
 dialog.modal[aria-labelledby="settings-title"] .setting-sub {
   margin-left: var(--ds-space-8);
 }
-/* 英語's quiz level: a little room before the checkboxes, or the line under 「日本語のみ」, under it. */
-dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .translation-setting { margin-top: var(--ds-space-1); }
 
 /* 旅's line about money, under the names (or the line that they cannot change now). */
 dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }

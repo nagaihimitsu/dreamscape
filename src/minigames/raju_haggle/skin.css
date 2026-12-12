@@ -84,7 +84,7 @@
   border-radius: var(--ds-radius-pane);
   background: var(--ds-surface);
   box-shadow: var(--ds-shadow);
-  animation: mg-raju-haggle-say 200ms var(--ease-out, ease-out) both;
+  animation: mg-raju-haggle-say 200ms var(--ease-out) both;
 }
 .mg-raju-haggle-bubble::after {
   content: "";
@@ -135,7 +135,6 @@
   line-height: var(--ds-leading-body);
 }
 .mg-raju-haggle-mark { width: 1em; color: var(--raju-haggle-bubble-edge); font-size: var(--ds-text-note); text-align: center; }
-.mg-raju-haggle-price { font-variant-numeric: tabular-nums; }
 .mg-raju-haggle-was { color: var(--ds-ink-muted); font-size: var(--ds-text-note); font-weight: var(--ds-weight-regular); }
 .mg-raju-haggle-paper li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
 .mg-raju-haggle-paper li[data-state="passed"] .mg-raju-haggle-price { text-decoration: line-through 2px var(--raju-haggle-bubble-edge); }
@@ -160,7 +159,7 @@
   line-height: var(--ds-leading-body);
   white-space: nowrap;
   transform: translate(-50%, -50%) rotate(-12deg);
-  animation: mg-raju-haggle-stamp 220ms var(--ease-out, ease-out) both;
+  animation: mg-raju-haggle-stamp 220ms var(--ease-out) both;
 }
 .mg-raju-haggle-stamp[data-on="row"] { left: auto; right: -8px; top: 50%; font-size: var(--ds-text-note); transform: translateY(-50%) rotate(-12deg); }
 @keyframes mg-raju-haggle-stamp { from { opacity: 0; scale: 1.6; } }

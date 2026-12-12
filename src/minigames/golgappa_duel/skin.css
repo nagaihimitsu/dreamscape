@@ -308,7 +308,6 @@
   paint-order: stroke fill;
   text-shadow: 0 2px 4px color-mix(in srgb, var(--ds-shade) 70%, transparent);
 }
-.mg-golgappa-duel-say-choke { font-style: italic; }
 /* The choke gauge beside the player's bowl: three drops of the sour water, hollow until a bite at nothing fills one. */
 .mg-golgappa-duel-gauge {
   position: absolute;

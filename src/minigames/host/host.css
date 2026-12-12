@@ -176,7 +176,7 @@
   color: var(--ds-on-dark);
   /* The scene's picture (or the use's bg) stays behind the field; the bottom darkens under the controls. */
   background: linear-gradient(to bottom, color-mix(in srgb, var(--ds-shade) 20%, transparent), color-mix(in srgb, var(--ds-shade) 15%, transparent) 45%, color-mix(in srgb, var(--ds-shade) 88%, transparent));
-  animation: minigame-in var(--motion-fast, 180ms) var(--ease-out, ease-out);
+  animation: minigame-in var(--motion-fast) var(--ease-out);
   outline: none;
 }
 @keyframes minigame-in { from { opacity: 0; } }
@@ -273,11 +273,11 @@
   text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line), 0 4px 10px color-mix(in srgb, var(--ds-shade) 50%, transparent);
   transform: translateY(-50%);
 }
-.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-count-in 120ms var(--ease-out, ease-out) both; }
+.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-count-in 120ms var(--ease-out) both; }
 .minigame-layer .minigame-count[data-phase="go"] { color: var(--ds-light); font-size: var(--minigame-go-size); }
 @keyframes minigame-count-in { from { opacity: 0.4; transform: translateY(-50%) scale(1.3); } }
 /* The finish word (「そこまで！」): 40 px for 0.5 s as the play ends. */
-.minigame-layer .minigame-finish { font-size: var(--minigame-finish-size); animation: minigame-finish-in 160ms var(--ease-out, ease-out) both; }
+.minigame-layer .minigame-finish { font-size: var(--minigame-finish-size); animation: minigame-finish-in 160ms var(--ease-out) both; }
 .minigame-layer .minigame-finish[data-level="great"] { color: var(--ds-light); }
 @keyframes minigame-finish-in { from { opacity: 0; transform: translateY(-50%) scale(1.4); } }
 /* High, under the band (finishAnchor "top"): off a key picture in the middle of the field (her scream). */
@@ -298,7 +298,7 @@
   pointer-events: none;
   transform: translateY(-50%);
 }
-.minigame-layer:not([data-still]) .minigame-cutin { animation: minigame-cutin-in 220ms var(--ease-out, ease-out) both; }
+.minigame-layer:not([data-still]) .minigame-cutin { animation: minigame-cutin-in 220ms var(--ease-out) both; }
 @keyframes minigame-cutin-in { from { opacity: 0; transform: translate(18%, -50%); } }
 .minigame-layer .minigame-cutin p { margin: 0; text-align: center; text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line); }
 .minigame-layer .minigame-cutin-sub { color: var(--ds-on-dark); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
@@ -315,7 +315,7 @@
   gap: var(--ds-space-2);
   max-width: calc(100% - var(--ds-space-6));
   pointer-events: none;
-  animation: minigame-react-in 140ms var(--ease-out, ease-out) both;
+  animation: minigame-react-in 140ms var(--ease-out) both;
 }
 .minigame-react .character-face, .minigame-result-react .character-face { width: 64px; height: 64px; border: var(--ds-edge) solid var(--host-minigame-hand-finger-line); box-shadow: 0 2px 6px color-mix(in srgb, var(--ds-shade) 32%, transparent); }
 .minigame-layer .minigame-react-line {
@@ -360,7 +360,7 @@
   box-shadow: var(--ds-shadow);
   color: var(--ds-ink);
   text-align: center;
-  animation: minigame-result-in 220ms var(--ease-out, ease-out) both;
+  animation: minigame-result-in 220ms var(--ease-out) both;
 }
 /* Never under the band (its 44 px and a gap): a card taller than the room left scrolls inside. */
 .minigame-result {
@@ -390,13 +390,13 @@
 .minigame-result-head:empty { display: none; }
 /* ★ one by one (120 ms apart), ★3 bigger; an unearned one dim and outlined (not told by colour alone). */
 .minigame-stars { display: flex; align-items: flex-end; gap: var(--ds-space-1); font-size: var(--ds-text-heading); line-height: 1; }
-.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-star-in 200ms var(--ease-out, ease-out) both; }
+.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-star-in 200ms var(--ease-out) both; }
 .minigame-star[data-on] { color: var(--host-minigame-burst-ring-edge); -webkit-text-stroke: 1.5px var(--host-minigame-hand-finger-line); }
 .minigame-star[data-big] { font-size: var(--minigame-big-star-size); }
 @keyframes minigame-star-in { from { opacity: 0; transform: scale(1.6); } }
 .minigame-layer .minigame-result p { margin: 0; }
 .minigame-layer .minigame-result-label { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
-.minigame-layer .minigame-result-score { font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); color: var(--ds-ink); font-variant-numeric: tabular-nums; }
+.minigame-layer .minigame-result-score { font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); color: var(--ds-ink); }
 .minigame-layer .minigame-result-detail { font-size: var(--ds-text-note); color: var(--ds-ink-muted); }
 .minigame-result-react { display: flex; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-1); max-width: 100%; text-align: left; }
 .minigame-result-react .character-face { width: 56px; height: 56px; }
