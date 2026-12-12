@@ -203,7 +203,7 @@
   .mobile-observation-active .observation-options { flex: none; }
   /* 「進む」 on a row of its own under the toolbar. */
   .mobile-observation-active .observation-next { flex: 1 0 100%; margin: 0 0 var(--ds-space-1); }
-  /* A found clue's explanation (2026-11-14, the phone UI audit: it opened at the screen's bottom edge in a 159-px
+  /* A found clue's explanation (not at the screen's bottom edge in a 159-px
      scroll box): a sheet over the lower part of the observation, its heading and 「説明を閉じる」 at its top, readable
      at once. It is as tall as its text, up to the room under the picture or 60 % of the screen, whichever is more:
      on a short phone it lies over the picture's lower part, which stays draggable above it with its other points;

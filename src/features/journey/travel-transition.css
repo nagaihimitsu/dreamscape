@@ -124,7 +124,7 @@
 @keyframes travel-transition-crossing { 0% { transform: translateX(-105px); } 50% { transform: translateX(0); } 100% { transform: translateX(105px); } }
 @keyframes travel-transition-step { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
 @keyframes travel-scenery-pass { to { transform: translateX(-120px); } }
-/* The ride's map card (2026-11-13; ride-map.ts): under the scene, in its light ground mount, as wide as the scene and about
+/* The ride's map card (ride-map.ts): under the scene, in its light ground mount, as wide as the scene and about
    three-fifths as tall (2026-11-26 user request: larger, on the OpenStreetMap tiles of the same view; the card's ground
    until they come, or offline). The tiles are a little paled so the drawing reads on them. The place left ringed in the
    current place's green, the place reached in the markers' colour, their names in ink with a light halo, each whole: on

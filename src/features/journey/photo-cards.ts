@@ -48,7 +48,7 @@ export function photoCardEntries(places: readonly TravelDestinationPlace[], choi
 export const WAIT_CARD_ID = ":wait";
 export const TOUR_CARD_ID = ":tour";
 export const STAY_CARD_ID = ":stay";
-/** The id of the city's shop's card (2026-11-20; no place id starts with a colon). */
+/** The id of the city's shop's card (no place id starts with a colon). */
 export const SHOP_CARD_ID = ":shop";
 
 /** The id of a locked scene's card (`:locked:<scene ID>`; no place id starts with a colon). */
@@ -56,10 +56,10 @@ const LOCKED_PREFIX = ":locked:";
 export const lockedCardId = (sceneId: string): string => `${LOCKED_PREFIX}${sceneId}`;
 
 /**
- * A card of the row: 「待機」 (the waits), a place, a scene the map starts not open yet whose writer gave it a hint (`# hint:`,
- * 2026-11-13; travel-game.ts hintedLockedScenes; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテル」 (休む)
- * or the city's shop (its outfits; 2026-11-20, shop/catalog.json: `nameJa` is its name; `enters`: a talking shop's scenes can
- * run now, so a swipe up goes in, occasion.ts shopScenesNow; 2026-11-28).
+ * A card of the row: 「待機」 (the waits), a place, a scene the map starts not open yet whose writer gave it a hint (`# hint:`;
+ * travel-game.ts hintedLockedScenes; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテル」 (休む)
+ * or the city's shop (its outfits; shop/catalog.json: `nameJa` is its name; `enters`: a talking shop's scenes can
+ * run now, so a swipe up goes in, occasion.ts shopScenesNow).
  */
 export type RowCard =
   | { kind: "wait"; id: typeof WAIT_CARD_ID }
@@ -94,7 +94,7 @@ export function rowCards(entries: readonly PhotoCardEntry[], { tour, shop = null
 export const lockedCardJa = (hintJa: string): string => t("まだ行けません：{hint}", { hint: hintJa });
 
 /**
- * The cards new to the row (2026-11-13): those of `ids` (the row as it shows now, in its order) that `seen` (every card
+ * The cards new to the row: those of `ids` (the row as it shows now, in its order) that `seen` (every card
  * the row has shown in this city during this play) does not hold. None the first time the row shows (`seen` null: what
  * a load, a new game or an arrival brings is not new), and never 「待機」, 「ホテル」 (always in the row) or a locked
  * scene's card. A destination opened by the story (a scene whose `# when:` became true...) is a new
@@ -147,7 +147,7 @@ export function cardOfTarget(cards: readonly RowCard[], target: SelectionTarget 
  * What keeps the chosen card the selection: null while they agree; else, right after the expanded map closed
  * (`fromMap`: it chose for itself while open), `turn` the row to the card the selection stands for; or `select` the
  * chosen card's target (none for the tour): the row's choice wins over any other selection, such as yesterday's after a
- * rest (the row starts the new day at the first place: 2026-11-14, the UI audit) or the one before a card joined.
+ * rest (the row starts the new day at the first place) or the one before a card joined.
  */
 export function syncRow(cards: readonly RowCard[], chosen: RowCard, target: SelectionTarget | null, { fromMap = false }: { fromMap?: boolean } = {}):
   { turn: string } | { select: SelectionTarget | null } | null {
@@ -240,7 +240,7 @@ export function chooseSleepWay<T extends Pick<SleepOption, "route" | "plan">>(op
 }
 
 /**
- * A way home in words, for the live regions: at the hotel just 「休む」 (2026-11-29: the one name of the act), else
+ * A way home in words, for the live regions: at the hotel just 「休む」 (the one name of the act), else
  * 「{mode}で帰る」 and, when it changes to walking at a place, 「・{place}から徒歩」 (`mode` and `via` already in words).
  */
 export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
@@ -251,7 +251,7 @@ export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode
 /**
  * A way home as 「ホテル」's card and the expanded map's bar show it: the mode alone, as a place's ways show theirs
  * (2026-11-28 user decision: 「休む」 above already says it goes back), with 「・{place}から徒歩」 when it changes to walking
- * at a place; at the hotel nothing (「休む」 already says it all: 2026-11-29, no words a scene makes obvious).
+ * at a place; at the hotel nothing (「休む」 already says it all: no words a scene makes obvious).
  */
 export function sleepWayShortJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
   if (atHotel) return "";

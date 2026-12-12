@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  /* The same notice of glass as the header's (.ds-glass.ds-toast.has-mark; 2026-11-29: one form of notice). */
+  /* The same notice of glass as the header's (.ds-glass.ds-toast.has-mark; one form of notice). */
   animation: album-photo-notice var(--album-notice-ms, var(--notice-long)) var(--ease-out) both;
 }
 @keyframes album-photo-notice {

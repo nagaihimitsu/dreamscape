@@ -140,7 +140,7 @@ export function useAnswerBeat({ feedback, answerKey, answer, perfect, special, r
       if (answeredAt.current !== null && isSecondTap(performance.now() - answeredAt.current)) {
         event.preventDefault();
         event.stopPropagation();
-        // Heard and ignored: a faint ring where it landed (2026-11-13).
+        // Heard and ignored: a faint ring where it landed.
         if (event.detail > 0) showIgnoredTap(event.clientX, event.clientY);
       }
     },

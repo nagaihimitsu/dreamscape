@@ -202,7 +202,7 @@
 .sns-like.is-liked { color: var(--sns-like); }
 .sns-like.is-liked .icon path { fill: currentColor; }
 .sns-like.is-still { width: 32px; }
-/* A like's burst (2026-11-30): a heart rises from the pressed one and fades, small ones fly out around it. Over the paper,
+/* A like's burst: a heart rises from the pressed one and fades, small ones fly out around it. Over the paper,
    never pressed; none while motion is reduced. */
 .sns .sns-like { position: relative; }
 .sns-like-burst { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sns-like); pointer-events: none; }

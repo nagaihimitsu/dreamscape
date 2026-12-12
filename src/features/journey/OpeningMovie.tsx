@@ -5,7 +5,7 @@ import "./opening-movie.css";
 import { t } from "../../i18n";
 
 /**
- * A journey's opening movie (2026-11-13; manifest `openingMovie`), played full screen once when a new journey starts,
+ * A journey's opening movie (manifest `openingMovie`), played full screen once when a new journey starts,
  * before its first scene (GameApp starts the game when it ends). It plays with sound as the start tap allows; a browser
  * that refuses sound without a fresh gesture (iOS) gets it muted with 「音を出す」, and one that refuses any playback
  * (Low Power Mode) gets a play button. 「スキップ」 (or Escape) ends it at once; so does a file that cannot load or play.
