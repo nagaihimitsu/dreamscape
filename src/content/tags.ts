@@ -350,10 +350,6 @@ function checkUnnamed(tags: StoryTags, context: TagContext): void {
       `書いてください（# unnamed: ${tags.speakerPersonId} has no callJa）。`);
 }
 
-/** Why `# effect:` stops (docs/17 stage 4: the date effect catalog is gone); a choice's tags say what it does. */
-export const EFFECT_TAG_GONE = "# effect: はなくなりました（2026-12-09、docs/17 段階4）。選択の効果は、選択肢の札 # rel:・# profile:・# memory: などで書きます" +
-  "（# effect: was removed with the date effect catalog）。";
-
 /** Interpret Ink's official currentTags/choice.tags output, never Ink source. */
 export function parseStoryTags(
   tags: readonly string[],
@@ -396,10 +392,7 @@ export function parseStoryTags(
     if (key === UNNAMED_TAG)
       throw new Error(`# unnamed には値を書きません。# unnamed だけを1行に書いてください（# unnamed takes no value: ${tag}）。`);
     if (separator < 1 || !value) throw new Error(`Invalid story tag: ${tag}`);
-    if (key === "effect") {
-      // The date effect catalog was removed with the dates (docs/17 stage 4).
-      throw new Error(EFFECT_TAG_GONE);
-    } else if (key === "speaker") {
+    if (key === "speaker") {
       const reserved = (RESERVED_SPEAKERS as readonly string[]).includes(value);
       if (!reserved && (!/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value))))
         throw new Error(`Unknown speaker: ${value} (narrator, heroine, player, enemy, or a person of progression/story.json people)`);
@@ -577,9 +570,6 @@ export function parseStoryTags(
           "not in a catalog encounter, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
       if (result.minigame) throw new Error("Duplicate minigame tag");
       result.minigame = parseMiniGameTag(value, context);
-    } else if (key === "ap") {
-      // AP was removed from the game (2026-11-29 user decision).
-      throw new Error("# ap: は使えません。APはゲームからなくなりました（2026-11-29）。選択に払いが要るときは # money: を書いてください（# ap: was removed with AP）。");
     } else {
       throw new Error(`Unknown story tag: ${key}`);
     }

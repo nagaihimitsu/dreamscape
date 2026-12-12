@@ -146,14 +146,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
 };
 export const LEAF_KINDS = Object.keys(LEAF_VALUE_SCHEMAS) as LeafKind[];
 const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
-/** Parts that are gone, with what is written instead. */
-const GONE_PARTS: Record<string, string> = {
-  episodeCompleted: "write sceneDone with the scene the map event starts (its ID is the scene's ID; docs/17 stage 3c-1)",
-  episodesCompleted: "write count { name, atLeast }, and # on_done: count <name> in the head of each scene it counts (docs/17 stage 3c-1)",
-  datePlayed: "write sceneDone with the date's scene (a date is a scene; docs/17 stage 4b)",
-  datesCompleted: "write count { name: dates, atLeast } (the scenes with # on_done: count dates; docs/17 stage 4b)",
-  normalDateAvailable: "write the scenes' own conditions (a date is a scene; docs/17 stage 4b)",
-};
 
 type Issue = { message: string; path: (string | number)[] };
 
@@ -189,7 +181,7 @@ function checkCondition(value: unknown, path: (string | number)[], issues: Issue
   }
   if (!(key in LEAF_VALUE_SCHEMAS)) {
     issues.push({
-      message: key in GONE_PARTS ? `Condition part "${key}" is gone: ${GONE_PARTS[key]}` : `Unknown condition part: ${key}`,
+      message: `Unknown condition part: ${key}`,
       path: at,
     });
     return;
