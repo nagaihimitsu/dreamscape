@@ -7,14 +7,15 @@ import { withoutComments } from "./place-files";
 // The English version (2026-11-29 user decision; docs/02 「英語版」, docs/16 stage 4d): the English of a source file is a
 // copy of it beside it, its name with `.en` before the extension (`cities/cairo/cairo.ink` → `cairo.en.ink`,
 // `journey.data.json` → `journey.data.en.json`, `manifest.json` → `manifest.en.json`), with its words in English and all
-// else as it is. content:build pairs each Japanese text with the English at the same place: a story's lines and text tags
-// knot by knot and its blocks' fields block by block (pairInk; a knot or block whose English differs in more than its
-// words stays Japanese, and content:build names it), a data file's texts by their place in the data (pairJson). It
-// compiles each story again with its lines in English (englishInkSource), checks that only the words changed
-// (logicShape), and gathers the English of the data files, the stories' text tags and blocks and the posts into one table
-// by the Japanese text's hash, which the game puts in place of the Japanese as it reads its generated files (src/i18n). A
-// text without English stays Japanese, so a journey can be translated a part at a time. Light module (no content
-// loading): unit tests use it directly.
+// else as it is, without what the English version never reads (2026-12-12 user decision; docs/16: the transit ledgers,
+// SKIPPED_KEYS, the lines of `# voice:` and `# translation:` only). content:build pairs each Japanese text with the
+// English at the same place: a story's lines and text tags knot by knot and its blocks' fields block by block (pairInk;
+// a knot or block whose English differs in more than its words stays Japanese, and content:build names it), a data
+// file's texts by their place in the data (pairJson). It compiles each story again with its lines in English
+// (englishInkSource), checks that only the words changed (logicShape), and gathers the English of the data files, the
+// stories' text tags and blocks and the posts into one table by the Japanese text's hash, which the game puts in place
+// of the Japanese as it reads its generated files (src/i18n). A text without English stays Japanese, so a journey can be
+// translated a part at a time. Light module (no content loading): unit tests use it directly.
 
 /** The tags whose words are shown and so are translated (each a unit of its own; `# translation:` and `# voice:` go). */
 export const TRANSLATED_TAGS = ["photo_caption", "past", "title", "where", "hint", "em", "em_shake"] as const;
