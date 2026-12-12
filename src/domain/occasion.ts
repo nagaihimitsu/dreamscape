@@ -561,7 +561,6 @@ export function enterShop(state: GameState, expectedRevision: number, nextRoll: 
 registerMomentOpeners({ depart: (state) => openDeparture(state) });
 
 registerOccasionHooks({
-  advance: (state, nextRoll) => advanceOccasion(state, nextRoll),
   thenPlan: (state, then, spend) => planThen(state, then, "", spend),
   commitThen,
   keepBack: thenKeepBack,

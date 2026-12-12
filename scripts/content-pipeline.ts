@@ -44,7 +44,7 @@ export async function buildContent(
   await checkContentImages(sources.publicFiles, content.images);
   // The English version (english-build.ts): the stories compiled again with their English, and the table of English.
   const english = buildEnglish(sources, { stories: content.stories, storySources: content.storySources, scenes: content.scenes });
-  // The reduced copies of the free-time photos and the album's and SNS's pictures (derived-images.ts), served beside the other public files.
+  // The reduced copies of the free-time photos, the album's and SNS's pictures and 旅の図鑑's photos (derived-images.ts), served beside the other public files.
   let derivedImages: { count: number; made: number } | undefined;
   if (writeOutput) {
     const journeyOf = new Map(Object.entries(imageJourneyIndex(sources).journeys)
@@ -52,6 +52,7 @@ export async function buildContent(
     const derived = await prepareDerivedImages(derivedImageList({
       assets: content.tourism.assets, cities: content.photoContent.cities, journeyOf, publicFiles: sources.publicFiles,
       pictures: [...content.albumImages, ...content.sns.images],
+      terms: content.glossaryTerms,
       titles: sources.manifests.flatMap((manifest) => {
         const art = manifest.data.titleArt;
         return art && typeof art === "object" && "imagePath" in art && typeof art.imagePath === "string"

@@ -4,7 +4,6 @@
   --night-rest-sky-shade: color-mix(in srgb, var(--ds-gray-6) 32%, transparent);
   --night-rest-moon-fill: var(--ds-gray-6);
   --night-rest-star-fill: var(--ds-light);
-  --night-rest-night-screen-rest-shade: color-mix(in srgb, var(--ds-gray-6) 16%, transparent);
   --night-rest-night-screen-rest-ground: var(--ds-gray-6);
 }
 .night-rest {
@@ -253,7 +252,7 @@
   font-weight: var(--ds-weight-bold);
   line-height: 1;
 }
-/* A mark on the map: the stop numbers in the selected marker's yellow on its dark disc; the day's last place ringed in the
+/* A mark on the map: the stop numbers in white on the selected marker's dark disc; the day's last place ringed in the
    current place's green, as on the travel map. */
 .today-route-mark-wrap { background: transparent; border: 0; }
 .today-route-mark {

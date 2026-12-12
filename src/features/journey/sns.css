@@ -127,7 +127,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--ds-light) 100%, transparent);
+  background: var(--ds-light);
   color: var(--ds-ink);
   font-size: var(--ds-text-heading);
   line-height: 1;

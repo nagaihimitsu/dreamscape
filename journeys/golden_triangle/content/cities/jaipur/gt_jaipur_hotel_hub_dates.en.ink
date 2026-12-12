@@ -33,7 +33,6 @@ Seen from the hotel roof, the old city turns from pink to orange at night.
 # speaker: narrator
 Somewhere far away, a wedding band was playing. Drums, trumpets, and someone cheering.
 # speaker: heroine
-# voice: gt_jaipur_date_confession_001
 Is someone getting married in this city every night? The band's music is for strangers, but it makes me happy too.
 -> gt_jaipur_confession_lead ->
 * [“Even after this trip ends, I want to stay with you. Please go out with me.” # option: stay_together]
@@ -61,24 +60,19 @@ Is someone getting married in this city every night? The band's music is for str
     # speaker: heroine
     # reaction: heroine,shy_deep,blush
     # pause: 800
-    # voice: gt_jaipur_date_confession_002
     ...Yes. I like you too.
     # speaker: heroine
     # emotion: serious
-    # voice: gt_jaipur_date_confession_018
     I wasn't sure, but I wanted to say it in my own words. Not nod just because you said it.
     # speaker: heroine
     # emotion: serious
-    # voice: gt_jaipur_date_confession_019
     ...I want to be with you too. Even after the trip ends.
     # speaker: heroine
     # reaction: heroine,teasing,heart
     # photo: gt_album_j100 # photo_caption: A confession on the roof, to the sound of a band
-    # voice: gt_jaipur_date_confession_004
     Heh. Your face is something else. I probably have the same face, though.
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_confession_005
     Let's decide what happens after the trip together. Where we go, what we eat. Not you deciding for me, but the two of us.
 // 前の町（アーグラ）で告白していた場合（2026-11-15）：前と同じ断り方・「待って」を二度聞かせない。
 // 前の返事が断りだったか「待って」だったかはゲームの記録で分けられないので、どちらの後でも本当になる言い方にする。
@@ -88,30 +82,24 @@ Is someone getting married in this city every night? The band's music is for str
     - cond("flag gt_agra_confessed"):
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_confession_012
         I remember the last time on the roof, too. So tonight, I'll say it clearly.
         # speaker: heroine
-        # voice: gt_jaipur_date_confession_013
         I'm sorry. I can't be your girlfriend. I thought about it all the way to the last city, and I decided.
         # speaker: narrator
         On a far street, the band played especially loud. Some groom must have turned a corner.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_confession_014
         That's someone else's celebration. ...But this trip we took to get here is ours.
     - else:
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_confession_006
         Thank you. I was happy that you said it. That's true.
         # speaker: heroine
-        # voice: gt_jaipur_date_confession_007
         But I'm sorry. Right now I can't answer with the same feeling. Answering with a lie would be even worse.
         # speaker: narrator
         On some far street, another band started to play.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_confession_008
         I want to travel with you to the end. That's true too. Tomorrow, like always, will you decide with me where we go?
     }
 - else:
@@ -119,15 +107,12 @@ Is someone getting married in this city every night? The band's music is for str
     - cond("flag gt_agra_confessed"):
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_confession_015
         I heard you last night, and tonight too. Not once did I take it lightly.
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_confession_016
         But if I answer tonight, I'll blame the band and the lights. ...It's just so lively.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_confession_017
         So I'll say it myself, somewhere bright. Next time, I'll bring my answer.
         # speaker: narrator
         # stand: close
@@ -135,17 +120,13 @@ Is someone getting married in this city every night? The band's music is for str
     - else:
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_date_confession_009
         I'm happy. Really happy.
         # speaker: heroine
-        # voice: gt_jaipur_date_confession_020
         But if I answer here, I think I'd blame it on the night of the trip. On the roof, the band, the far-off lights.
         # speaker: heroine
-        # voice: gt_jaipur_date_confession_021
         ...I don't want that. I want to decide it properly myself.
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_confession_011
         I know it's unfair to make you wait. But I don't want to answer lightly. ...Will you wait a little?
         # speaker: narrator
         # stand: close
@@ -165,38 +146,30 @@ Is someone getting married in this city every night? The band's music is for str
     She looked as if she'd been stopped in the middle of a sentence.
     # speaker: heroine
     # reaction: heroine,teasing,sweat
-    # voice: gt_jaipur_date_confession_022
     Me? ...I'm the one who said you should go first. Isn't that unfair of me?
     # speaker: heroine
     # emotion: serious
-    # voice: gt_jaipur_date_confession_023
     I do have something to say. Ever since the day in Agra when I could say it in front of everyone.
     # speaker: heroine
-    # voice: gt_jaipur_date_confession_024
     ...But when my turn came, the band took it all away.
     # speaker: narrator
     On a far street, a trumpet sounded especially high.
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_confession_025
     Tonight is fine. I say what I want to say when I want to say it. ...It seems this isn't the time yet. When it comes, I'll say it properly.
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,question
-    # voice: gt_jaipur_date_confession_026
     My story? ...I thought you were the one who was going to say something.
     # speaker: narrator
     She leaned back on the railing and looked toward the sound of the band.
     # speaker: heroine
-    # voice: gt_jaipur_date_confession_027
     Did you notice this city's band plays a different song every night? Yesterday there was one trumpet that was a half-tone off the whole time.
     # speaker: heroine
-    # voice: gt_jaipur_date_confession_028
     # photo: gt_album_j102 # photo_caption: A trumpet a half-tone off
     It was off, but it looked like the happiest one. I bet it's better to play, even if you're off.
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: gt_jaipur_date_confession_029
     ...I wasn't saying that to anyone in particular, okay?
     # speaker: narrator
     The words you meant to say were lost in the sound of the band, and went somewhere.
@@ -210,25 +183,21 @@ Is someone getting married in this city every night? The band's music is for str
     She looked straight at your face, and then gave a small laugh.
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_confession_030
     ...Yeah, it feels nice. Like the daytime heat is leaving the stones.
     # speaker: heroine
     # reaction: heroine,teasing
-    # voice: gt_jaipur_date_confession_031
     With a face that was about to say something, you talk about the wind. ...Okay, I'll go along. Tonight I'll fail to say it too.
     # speaker: narrator
     The band's sound moved away, then came close again. Both of you, having missed the moment, looked at the orange city.
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,question
-    # voice: gt_jaipur_date_confession_032
     Yeah, it feels nice. ...Wait, you needed that face to say that?
     # speaker: narrator
     # photo: gt_album_j103 # photo_caption: So much courage for a comment on the night breeze
     She almost burst out laughing and hid her mouth with her hand.
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: gt_jaipur_date_confession_033
     So it takes that much courage to talk about the night breeze. ...Heh. But maybe the night breeze of this city is worth it.
     # speaker: narrator
     The words you meant to say, lost in the band's beat, went back deep into your chest once more.
@@ -256,26 +225,20 @@ The shop lights on the street below went out, one by one. In which city was it t
     - cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_confession_lead_001
         I wanted to continue from last time, so I asked you up to the roof. I wanted to say my answer myself.
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_002
         But before I answer, I want to hear it one more time. This time, I'll really take it in.
     - cond("flag gt_agra_confessed"):
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_confession_lead_003
         Tonight, I'm the one who asked you here. I've been thinking about what you said, ever since.
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_004
         So I want to hear it just one more time. This time, I'll really take it in.
     - else:
         # speaker: heroine
         # emotion: serious
-        # voice: gt_jaipur_confession_lead_005
         There's something I want to say, so I asked you up to the roof. Tonight, I wanted to be the one to ask.
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_006
         But first. ...You've had a face like you're about to say something this whole time. You go first.
     }
     {
@@ -283,27 +246,21 @@ The shop lights on the street below went out, one by one. In which city was it t
         // 「読めなかった」と答えた人：ロータス寺院で約束したとおり、声で言い直す。
         # speaker: heroine
         # recall: gt_album_d069
-        # voice: gt_jaipur_confession_lead_012
         Oh, but first, one thing. At the Lotus Temple, the characters I wrote on your back. You said you couldn't read them, right?
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_013
         They said, “I want to stay a little longer.”
         # speaker: heroine
         # reaction: heroine,shy,blush
-        # voice: gt_jaipur_confession_lead_008
         I promised to say it with my voice, not on your back. ...There, I said it. So next, it's your turn.
     - cond("done gt_delhi_date_lotus_temple"):
         // ほかの答えの人：あの場面では読めなかった字を、ここで初めて明かす（2026-11-16）。
         # speaker: heroine
         # recall: gt_album_d069
-        # voice: gt_jaipur_confession_lead_014
         Oh, but first, one thing. The last characters I wrote on your back at the Lotus Temple.
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_015
         They said, “I want to stay a little longer.”
         # speaker: heroine
         # reaction: heroine,shy,blush
-        # voice: gt_jaipur_confession_lead_016
         When I wrote them, I didn't have the courage to say them out loud. ...There, I said it. So next, it's your turn.
     }
     { cond("flag gt_jaipur_mehndi_her_secret") and cond("seen gt_jaipur_hotel_mehndi_morning"):
@@ -323,7 +280,6 @@ The shop lights on the street below went out, one by one. In which city was it t
             She had once said the answer would come from her. Even so, you couldn't help but say it.
         }
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_009
         You have something to say, right? Okay. I'll listen to the end.
     - else:
         # speaker: narrator
@@ -332,7 +288,6 @@ The shop lights on the street below went out, one by one. In which city was it t
         She leaned on the railing, tapping the beat with her fingers to the far-off band.
         You thought, if you were going to say it, it was now.
         # speaker: heroine
-        # voice: gt_jaipur_confession_lead_010
         Hm? What's wrong, with that serious face?
     }
 }
@@ -358,22 +313,18 @@ When you went up to the hotel roof, she was waiting with two clay cups. With the
 # speaker: narrator
 Since you told her your feelings on the roof, you still hadn't heard her answer.
 # speaker: heroine
-# voice: gt_jaipur_date_reassurance_001
 I got two chai. One is yours.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_reassurance_002
 I won't talk about the answer today. ...Instead, until the chai gets cold, let's talk about ordinary things. The usual silly stuff.
 * [“Where shall we go tomorrow?” # option: where_tomorrow]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
-        # voice: gt_jaipur_date_reassurance_003
         Talking about tomorrow... Yeah, that's ordinary. It's ordinary, but I'm a little nervous.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_jaipur_date_reassurance_004
         That's the most ordinary kind of talk. I like it. Tomorrow, can I pick one place I want to go?
     }
 * [“The weirdest thing you saw today.” # option: strangest_thing]
@@ -381,12 +332,10 @@ I won't talk about the answer today. ...Instead, until the chai gets cold, let's
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_reassurance_005
         Weird things... Sorry, I think I wasn't looking around much today.
     - else:
         # speaker: heroine
         # reaction: heroine,teasing,music
-        # voice: gt_jaipur_date_reassurance_006
         Weird things? The goat walking on the roof. How do you think it got up there?
     }
 * [“What will you eat first when we get back to Japan?” # option: first_meal_home]
@@ -394,18 +343,15 @@ I won't talk about the answer today. ...Instead, until the chai gets cold, let's
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_jaipur_date_reassurance_007
         When we get back... Talking about going back feels a little sad right now.
     - else:
         { cond("done gt_agra_date_ram_bagh"):
             # speaker: heroine
             # reaction: heroine,teasing,music
-            # voice: gt_jaipur_date_reassurance_008
             A salmon rice ball. The kind where you peel off three parts. Do you remember I said that at Ram Bagh?
         - else:
             # speaker: heroine
             # reaction: heroine,teasing,music
-            # voice: gt_jaipur_date_reassurance_009
             A salmon rice ball. From the convenience store, the kind where you peel off three parts. I kind of miss it.
         }
     }
@@ -413,12 +359,10 @@ I won't talk about the answer today. ...Instead, until the chai gets cold, let's
 # speaker: narrator
 Until the chai got cold, the two of you really talked only about silly things. Grains of spice sank to the bottom of the cups.
 # speaker: heroine
-# voice: gt_jaipur_date_reassurance_010
 # photo: gt_album_j105 # photo_caption: Until the Chai Gets Cold
 Thank you for waiting. I don't want to say sorry for making you wait. I want to say thank you.
 # speaker: heroine
 # emotion: smile
-# voice: gt_jaipur_date_reassurance_011
 I'll give you my answer myself, once I've really decided. Until then, please stay the same as always. That helps me the most.
 -> END
 
@@ -458,7 +402,6 @@ description: In front of Hawa Mahal, in the light of day, her answer. A cow walk
 She was already waiting at the hotel entrance. She said only “It's just nearby,” and turned one corner.
 Sunlight was shining on the front of the Hawa Mahal. The city that looked orange from the night roof was now properly pink.
 # speaker: heroine
-# voice: gt_jaipur_date_answer_001
 # photo: gt_album_j110 # photo_caption: In the pink city by day
 Look. The color is totally different from the night. ...Maybe this is the city's everyday face.
 # speaker: narrator
@@ -467,17 +410,14 @@ The sound of a shop shutter going up somewhere. A cow slowly crossing the street
 Since the night you told her your feelings on the roof, you still hadn't heard her answer.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_answer_002
 On the roof I said I didn't want to blame the night. The band, the lights. That's why I chose daytime. The most ordinary time.
 { cond("done gt_agra_date_reassurance") or cond("done gt_jaipur_date_reassurance"):
     # speaker: heroine
-    # voice: gt_jaipur_date_answer_003
     I promised my answer would come from me. So today, it comes from me.
 }
 { cond("done gt_jaipur_finale_battle"):
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_answer_004
     Besides, I danced in the middle of the street. I felt like I could say it properly in the middle of a street.
 }
 { confession_result == "accepted":
@@ -490,11 +430,9 @@ On the roof I said I didn't want to blame the night. The band, the lights. That'
 # speaker: heroine
 # quiet: scene
 # pause: 600
-# voice: gt_jaipur_date_answer_005
 I like you. ...I want to go out with you. Even after the trip ends, I want to be with you.
 # speaker: heroine
 # reaction: heroine,teasing,blush
-# voice: gt_jaipur_date_answer_006
 # photo: gt_album_j111 # photo_caption: Saying “I like you” next to a cow
 I'm saying this in the daytime, next to a cow. Now I can't blame it on the night.
 # speaker: narrator
@@ -503,13 +441,11 @@ The cow from before passed right behind her. She held back a laugh and kept look
     # memory: gt_jaipur_date_answer_memory
     # speaker: heroine
     # reaction: heroine,shy_deep,heart
-    # voice: gt_jaipur_date_answer_007
     I knew. ...That's a lie. I was a little scared. I'm glad I could hear it now.
 * [“Say it again.” # option: say_it_again]
     # memory: gt_jaipur_date_answer_memory
     # speaker: heroine
     # reaction: heroine,teasing_big,music
-    # voice: gt_jaipur_date_answer_008
     No. Only once a day. ...Just kidding. I like you. There, that's twice. The third one I'm saving for tonight.
 * [Silently hold out your hand # option: offer_hand]
     # memory: gt_jaipur_date_answer_memory
@@ -517,42 +453,34 @@ The cow from before passed right behind her. She held back a laugh and kept look
     She hesitated for a moment, then laid her hand over yours.
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: gt_jaipur_date_answer_009
     # photo: gt_album_j112 # photo_caption: With so many windows
     ...Heh. With so many windows, too. Well, fine. Let them see.
 -
 # speaker: heroine
 # emotion: smile
-# voice: gt_jaipur_date_answer_010
 So, can I decide the first place we go as a couple? ...I've already decided, though.
 -> END
 
 = not_now
 # speaker: heroine
 # quiet: scene
-# voice: gt_jaipur_date_answer_011
 I thought about it properly. Not with the feelings of the night, but in the brightness of day. ...And I decided.
 # speaker: heroine
-# voice: gt_jaipur_date_answer_012
 I can't be with you as a couple right now. That's my answer. I'm sorry I made you wait.
 # speaker: narrator
 # photo: gt_album_j113 # photo_caption: Under many small windows
 She did not look away. Many small windows looked down on the two of you from above.
 # speaker: heroine
-# voice: gt_jaipur_date_answer_013
 I was really happy that you were beside me on this trip. That's true, apart from my answer.
 * [“Thank you for telling me.” # option: thank_her]
     # speaker: heroine
-    # voice: gt_jaipur_date_answer_014
     Yeah. ...I was scared to say it. But ending the trip in silence would have been worse.
 * [“I'll walk by myself for a little while.” # option: walk_alone]
     # speaker: heroine
-    # voice: gt_jaipur_date_answer_015
     Okay. I'll wait at the hotel. When you come back, let's have chai. This time, my treat.
 * [“Let's keep the rest of the trip just like always.” # option: as_usual]
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    # voice: gt_jaipur_date_answer_016
     I was going to say that. ...You said it first.
 -
 # speaker: narrator
@@ -589,14 +517,12 @@ Across the street, another shutter went up. The city was moving as usual.
 After dinner, in front of the stairs to the room, someone tugged your sleeve. When you turned, she was pointing upward.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_her_confession_001
 # photo: gt_album_j106 # photo_caption: “Come to the roof.”
 Come to the roof. ...Tonight, it's my turn to ask.
 # speaker: narrator
 The old city seen from the roof was blurred in orange. On a far street, some band was playing again tonight.
 She turned around in front of the railing and stood facing you before you could stand next to her.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_002
 # photo: gt_album_j107 # photo_caption: “Don't stand beside me.”
 Don't stand beside me. ...Tonight I want to say it looking at your face.
 { confession_result == "accepted":
@@ -608,57 +534,44 @@ Don't stand beside me. ...Tonight I want to say it looking at your face.
 = say_it
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_her_confession_003
 On the last morning in Delhi, Kamla said it, remember? Say what you want to say.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_026
 It was heavy, coming from someone who didn't say it for sixty years.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_027
 In Agra, when I couldn't say we weren't newlyweds, it kept ringing in my ears.
 # speaker: heroine
 # emotion: smile
-# voice: gt_jaipur_date_her_confession_005
 But in front of the Taj, in front of everyone, I could say it. And when I said it, it was less scary than I thought.
 { cond("done gt_agra_date_confession"):
     # speaker: heroine
-    # voice: gt_jaipur_date_her_confession_006
     On the roof in Agra, you were about to say something, weren't you? ...I was about to say something then too.
 }
 # speaker: heroine
 # quiet: scene
 # pause: 800
-# voice: gt_jaipur_date_her_confession_007
 So I'll say it. ...I like you.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_date_her_confession_008
 When I stop, you wait without saying anything. You don't tell me to decide, you ask what I want to do.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_009
 ...That's what I like about you.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_010
 I want you to go out with me. Even after the trip ends, I want to be with you. Not because someone told me to. Because I want to.
 {
 - cond("flag gt_delhi_back_word_secret"):
     // 「読めなかった」と答えた人：ロータス寺院で約束したとおり、声で言い直す。
     # speaker: heroine
     # recall: gt_album_d069
-    # voice: gt_jaipur_date_her_confession_011
     The characters I wrote on your back at the Lotus Temple. You said you couldn't read them, right? They said, “I want to stay a little longer.”
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: gt_jaipur_date_her_confession_012
     I promised to say it with my voice, not on your back. ...That was the rest of it.
 - cond("done gt_delhi_date_lotus_temple"):
     # speaker: heroine
     # recall: gt_album_d069
-    # voice: gt_jaipur_date_her_confession_013
     The last characters I wrote on your back at the Lotus Temple. They said, “I want to stay a little longer.”
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: gt_jaipur_date_her_confession_014
     When I wrote them, I didn't have the courage to say them out loud. ...That was the rest of it.
 }
 { cond("flag gt_jaipur_mehndi_her_secret") and cond("seen gt_jaipur_hotel_mehndi_morning"):
@@ -671,42 +584,34 @@ I want you to go out with me. Even after the trip ends, I want to be with you. N
 When she finished, she let out a big breath. Even in the orange light, you could see she was red up to her ears.
 # speaker: heroine
 # reaction: heroine,teasing,blush
-# voice: gt_jaipur_date_her_confession_015
 ...There, I said it. It didn't take sixty years. Now it's your turn.
 * [“I like you too. ...I didn't think you'd say it first.” # option: me_too]
     # speaker: heroine
     # reaction: heroine,teasing_big,music
-    # voice: gt_jaipur_date_her_confession_016
     Heh. Whoever says it first wins, I guess.
     # speaker: heroine
     # reaction: heroine,shy_deep,heart
-    # voice: gt_jaipur_date_her_confession_017
     ...But I'm glad I heard it. I really was scared.
 * [“I've been wanting to say it for a long time. ...Let's stay together.” # option: stay_together]
     # speaker: heroine
     # reaction: heroine,teasing,heart
-    # voice: gt_jaipur_date_her_confession_018
     I knew. Every time we came up to the roof, you had that face.
     # speaker: heroine
     # reaction: heroine,shy_deep,blush
-    # voice: gt_jaipur_date_her_confession_019
     ...Yeah. Let's stay together.
 * [“We have to report to Kamla.” # option: tell_kamla]
     # speaker: heroine
     # reaction: heroine,surprised,interrobang
-    # voice: gt_jaipur_date_her_confession_020
     ...You're saying that now? Before my answer?
     # speaker: narrator
     When you answered shortly, “I like you,” she burst out laughing, and then pressed her forehead against your shoulder just once.
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: gt_jaipur_date_her_confession_021
     Yeah. Let's report. The two of us. “We said what we wanted to say.”
 -
 # speaker: heroine
 # reaction: heroine,teasing,heart
 # photo: gt_album_j109 # photo_caption: The roof, where you spoke first
-# voice: gt_jaipur_date_her_confession_022
 Let's decide what happens after the trip together. ...Though I already decided the first thing.
 # speaker: narrator
 In the distance, the band played especially loud.
@@ -718,16 +623,13 @@ Even knowing it was someone else's celebration, tonight it felt a little like it
 = not_tonight
 # speaker: heroine
 # emotion: worried
-# voice: gt_jaipur_date_her_confession_023
 Um... I'm sorry. I think I'll skip it tonight after all.
 # speaker: heroine
-# voice: gt_jaipur_date_her_confession_024
 What I was going to say suddenly won't take a proper shape. I'm sorry for calling you here.
 * [“I'll listen anytime.” # option: anytime]
     # withhold
     # speaker: heroine
     # emotion: smile
-    # voice: gt_jaipur_date_her_confession_025
     ...Yeah. Thank you. I knew you'd say that.
 -
 # speaker: narrator
