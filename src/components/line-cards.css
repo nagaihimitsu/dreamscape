@@ -14,7 +14,8 @@
   color: var(--ds-ink);
   text-align: left;
 }
-/* The card: a button (a press opens the entry larger), as a pane of the light glass; its line two lines at most. */
+/* The card: a button (a press opens the entry larger), a card of the glass (.ds-glass.ds-card); its line two lines at
+   most. Its room is kept closer than a card's, as styles.css --line-card-room counts it. */
 .line-card {
   display: flex;
   align-items: flex-start;
@@ -23,14 +24,6 @@
   min-width: 0;
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: var(--ds-shadow);
-  color: inherit;
-  font: inherit;
   text-align: left;
   cursor: pointer;
   /* A flick up, down or sideways turns the card (LineCards.tsx): the finger on it moves no page (the talk never scrolls
@@ -139,7 +132,7 @@
 
 /* The tabs: at the scene's lower right, beside the talk's controls (dialogue-controls.css: three small presses 8 px apart,
    4 px from the left), on the controls' own line; small pills of the light glass, each a 44-px press with its mark and
-   name, a long name cut short. A card folding away comes into its tab from where the card was. */
+   name, a long name cut short (.ds-glass, its shape its own). A card folding away comes into its tab from where the card was. */
 .line-tabs {
   position: absolute;
   z-index: 2;
@@ -162,12 +155,7 @@
   padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1) var(--ds-space-3);
   border: 0;
   border-radius: var(--ds-radius-pill);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
   box-shadow: var(--ds-shadow-small);
-  color: var(--ds-ink);
-  font: inherit;
   cursor: pointer;
   animation: ds-rise-in var(--motion-scene) var(--ease-out) both;
 }

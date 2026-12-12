@@ -85,7 +85,7 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
 
   return (
     // A key held down from the play (its repeats) never presses the card's buttons.
-    <section ref={card} className="minigame-result" data-anchor={anchor} data-compact={compact || undefined} data-testid="minigame-result"
+    <section ref={card} className="minigame-result ds-glass ds-card" data-anchor={anchor} data-compact={compact || undefined} data-testid="minigame-result"
       aria-label={t("結果")}
       onKeyDown={(event) => { if (event.repeat) event.preventDefault(); }}>
       {/* Its words: part of the card low down (no box of its own there), a card of their own high up (host.css). */}

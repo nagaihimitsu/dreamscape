@@ -256,7 +256,7 @@ export function PhotoCardFreeTime({
     <section className="photo-menu" aria-label={t("{city}の行き先", { city: city.nameJa })} data-testid="travel-menu">
       {/* 「待機」 is named only while one of its waits can be made (late in the evening none can). Out of money for good in this
           city, the line says so and points to ロード instead (B1, 2026-11-13: running short is part of play, and nothing ends the trip). */}
-      {noPlace && <p className="photo-menu-note">{outOfMoney
+      {noPlace && <p className="photo-menu-note ds-glass ds-pane is-feathered">{outOfMoney
         ? t("旅行予算が足りず、この街で今できることがありません。メニューの「セーブ・ロード」で前のセーブに戻れます。")
         : wait ? t("今すぐ行ける場所はありません。「ホテル」で休むか、「待機」で時間を待てます。") : t("今すぐ行ける場所はありません。「ホテル」で休めます。")}</p>}
       <div className="photo-stage">

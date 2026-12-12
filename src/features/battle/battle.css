@@ -52,17 +52,11 @@
 .battle-backdrop .scene-stamp {
   display: none;
 }
-/* The reasoning and result panels (UI redesign stage 2.1): one
-   opaque light ground card over the battle's picture, ink text, dark actions. */
+/* The quiz's panel (UI redesign stage 2.1) over the battle's picture. */
 .battle-screen .battle-paper {
   position: relative;
   z-index: 1;
   margin: -12px auto 0;
-  color: var(--ds-ink);
-  background: var(--ds-surface);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  box-shadow: var(--ds-shadow-large);
 }
 .battle-screen[data-phase] .battle-paper {
   flex: 1 1 0;
@@ -70,16 +64,13 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-/* The reasoning (2026-11-25 user decision): the panel is the light glass over the place, as the talk's window and the
-   result's card are, its colours the glass's (styles.css). It scrolls, so the panel is the glass itself (a feathered
-   edge would fade its words). Under it the verdict's bar keeps the glass over the words scrolled behind it. */
+/* The reasoning (2026-11-25 user decision): the panel is the light glass over the place (.ds-glass, SceneScreen), as the
+   talk's window and the result's card are. It scrolls, so the panel is the glass itself (a feathered edge would fade its
+   words), with no shadow. Under it the verdict's bar keeps the glass over the words scrolled behind it. */
 .battle-screen[data-phase="reasoning"] .battle-paper {
   border: 0;
   border-radius: var(--ds-radius-large);
-  background: var(--ds-glass-bg);
   box-shadow: none;
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
 }
 
 /* Wide, short screens: the reasoning's panel takes the width (it scrolls). */

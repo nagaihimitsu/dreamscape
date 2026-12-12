@@ -176,7 +176,7 @@ function ItemOutSheet({ card, quiet }: { card: ItemOutCard; quiet: boolean }) {
     markScroll(lines);
     remember();
   }
-  return <div className="item-out-card" ref={ref} data-testid="item-out">
+  return <div className="item-out-card ds-glass ds-pane" ref={ref} data-testid="item-out">
     <SheetBody card={card} list={list} onScroll={scrolled} />
   </div>;
 }
@@ -238,7 +238,7 @@ function SheetBody({ card, list, onScroll, scrollTop }: {
 export function ItemOutFlight({ itemId, toBag }: { itemId: string; toBag: boolean }) {
   const shown = shownCard?.itemId === itemId && !shownCard.hidden ? shownCard : null;
   if (!shown) return null;
-  return <CardFlight box={shown.box} toBag={toBag} className="item-out-card item-out-leaving">
+  return <CardFlight box={shown.box} toBag={toBag} className="item-out-card ds-glass ds-pane item-out-leaving">
     <SheetBody card={shown.card} scrollTop={shown.scrollTop} />
   </CardFlight>;
 }
