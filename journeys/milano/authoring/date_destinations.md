@@ -9,7 +9,7 @@
 
 - ID：`milano_cafe_naviglio`
 - 地点：どの地点にも置いていなかった
-- 背景：`milano_cafe_landmark`
+- 背景：`mi_milano_cafe_landmark`
 - 説明：運河沿いで、水路と大聖堂にまつわる小話を聞きながら過ごす。
 - 出典：
   - Veneranda Fabbrica del Duomo di Milano（大聖堂管理財団）「Techbau joins the Adopt a Statue project」<https://www.duomomilano.it/en/techbau-joins-the-adopt-a-statue-project/>（確認 2026-10-31・記録された事実）：大聖堂用の石材は水路で運ばれ、AUFの印は関税免除を意味した。

@@ -11,20 +11,20 @@ describe("ticketed travel", () => {
     const eventsBefore = [...travel.events];
     const routesBefore = [...travel.routes];
     try {
-      const index = travel.events.findIndex((event) => event.id === "milano_duomo_01");
+      const index = travel.events.findIndex((event) => event.id === "mi_milano_duomo_01");
       expect(index).toBeGreaterThanOrEqual(0);
       travel.events[index] = { ...travel.events[index], admissionCost: 20 };
-      const walkHome = travel.routes.find((route) => route.fromPlaceId === "p_duomo" && route.toPlaceId === "p_hotel" && route.mode === "walk")!;
+      const walkHome = travel.routes.find((route) => route.fromPlaceId === "milano_duomo" && route.toPlaceId === "milano_hotel" && route.mode === "walk")!;
       travel.routes.splice(0, travel.routes.length,
-        ...routesBefore.filter((route) => route.fromPlaceId !== "p_duomo" || route.toPlaceId === "p_duomo"),
+        ...routesBefore.filter((route) => route.fromPlaceId !== "milano_duomo" || route.toPlaceId === "milano_duomo"),
         { ...walkHome, mode: "taxi", cost: 10 });
       const initial = { ...createGame(), travelBudget: 29 };
-      const denied = getTravelEventAvailability(initial, "milano_duomo_01", "walk");
+      const denied = getTravelEventAvailability(initial, "mi_milano_duomo_01", "walk");
       expect(denied.available).toBe(false);
       expect(denied.reason).toContain("入場");
-      expect(beginTravelEvent(initial, "milano_duomo_01", "walk", initial.revision)).toBe(initial);
+      expect(beginTravelEvent(initial, "mi_milano_duomo_01", "walk", initial.revision)).toBe(initial);
       const enough = { ...initial, travelBudget: 30 };
-      const started = beginTravelEvent(enough, "milano_duomo_01", "walk", enough.revision);
+      const started = beginTravelEvent(enough, "mi_milano_duomo_01", "walk", enough.revision);
       expect(started.travelBudget).toBe(10);
       expect(started.travel.returnReserve).toBe(10);
       expect(started.activeScene).not.toBeNull();
@@ -36,8 +36,8 @@ describe("ticketed travel", () => {
       expect(loaded.status).toBe("loaded");
       if (loaded.status !== "loaded") throw new Error("Expected to reload the ticketed scene");
       expect(loaded.state.travelBudget).toBe(10);
-      expect(beginTravelEvent(loaded.state, "milano_duomo_01", "walk", loaded.state.revision)).toBe(loaded.state);
-      expect(beginTravelEvent(started, "milano_duomo_01", "walk", enough.revision)).toBe(started);
+      expect(beginTravelEvent(loaded.state, "mi_milano_duomo_01", "walk", loaded.state.revision)).toBe(loaded.state);
+      expect(beginTravelEvent(started, "mi_milano_duomo_01", "walk", enough.revision)).toBe(started);
     } finally {
       travel.events.splice(0, travel.events.length, ...eventsBefore);
       travel.routes.splice(0, travel.routes.length, ...routesBefore);
@@ -52,7 +52,7 @@ describe("ticketed travel", () => {
 
   it("never launches a pending event, even if it shares an existing scene ID", () => {
     const events = getCityContent("milano").travel.events;
-    const index = events.findIndex((event) => event.id === "milano_duomo_01");
+    const index = events.findIndex((event) => event.id === "mi_milano_duomo_01");
     const original = events[index];
     try {
       events[index] = { ...original, contentStatus: "pending_content", admissionCost: 20 };

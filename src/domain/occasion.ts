@@ -165,7 +165,7 @@ function nextIndex(steps: readonly Step[], at: string | null, ran: readonly Occa
   return index < 0 ? steps.length : index + 1;
 }
 
-/** Why a scene step of the occasion can or cannot start now (its entry rules, encounter.ts; Debug's candidate table reads the reason). */
+/** Why a scene step of the occasion can or cannot start now (its entry rules, scene.ts momentSceneAvailability; Debug's candidate table reads the reason). */
 export const momentStepAvailability = (state: GameState, sceneId: string): Availability => momentSceneAvailability(state, sceneId);
 /** A scene step of the occasion can start now. */
 export const momentStepEligible = (state: GameState, sceneId: string): boolean => momentStepAvailability(state, sceneId).available;

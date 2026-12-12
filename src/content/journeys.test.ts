@@ -59,7 +59,7 @@ describe("journey catalog", () => {
       { imagePath: "assets/../milano.webp", captionJa: "ミラノ" },
       { imagePath: "assets/title/milano.gif", captionJa: "ミラノ" },
       { imagePath: "assets/title/milano.webp", captionJa: "ミラノ", imagePosition: { x: 120, y: 40 } },
-      { imagePath: "assets/title/milano.webp", captionJa: "ミラノ", backgroundId: "milano_cafe" },
+      { imagePath: "assets/title/milano.webp", captionJa: "ミラノ", backgroundId: "mi_milano_cafe" },
     ]) expect(withArt(invalid).success, JSON.stringify(invalid)).toBe(false);
   });
 });

@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { beginStory, continueStory, validateStorySnapshot, type StoryStep } from "./runtime";
 
 // Milan's confession (a knot of the Darsena's place file since 2026-11-13) recalls the San Maurizio date with
-// cond("done milano_maurizio_date_sound"): only when that date was played (the game reads its record; here a reader stands in).
-const CONFESSION = "milano_confession_01";
+// cond("done mi_milano_maurizio_date_sound"): only when that date was played (the game reads its record; here a reader stands in).
+const CONFESSION = "mi_milano_confession_01";
 
 describe("confession callback to an earlier date", () => {
   it.each([false, true])("recalls the earlier date only when it was actually played: %s", (played) => {
-    const conditions = (text: string) => text === "done milano_maurizio_date_sound" && played;
+    const conditions = (text: string) => text === "done mi_milano_maurizio_date_sound" && played;
     let step: StoryStep = beginStory(CONFESSION, { playerName: "航", heroineName: "澪" }, {
       player_address: "航さん", romance_stage: 1, ending_reached: false,
     }, [], {}, undefined, conditions);

@@ -28,7 +28,7 @@ const poseSchema = z.object({
   expressions: z.record(id, z.string().regex(/^assets\/(?!.*\.\.)[a-zA-Z0-9_./-]+\.(?:png|webp)$/)),
   // The moving standing picture of this pose (2026-11-19 user decision): a mesh-avatar folder (avatar.json, rig.json,
   // built/), ending in "/". Its whole-face drawings are named by the expressions (built/sprites/face_<expression>.png);
-  // the pictures above stay its fallback (no WebGL, reduced motion, before it has loaded). authoring/LIVE_PORTRAIT_TRIAL.md
+  // the pictures above stay its fallback (no WebGL, reduced motion, before it has loaded). docs/history/LIVE_PORTRAIT_TRIAL.md
   avatar: z.string().regex(/^assets\/(?!.*\.\.)[a-zA-Z0-9_./-]+\/$/).optional(),
   // The face drawings this pose's moving picture shares with the character's other outfits (2026-11-20 user decision):
   // a folder of mesh-avatar sprites (sprites.json, face_<expression>.png, the blinks and the mouths), ending in "/".

@@ -76,11 +76,11 @@
 
 作ること（2026-12-04の計画。どこまで作ったかは下の表と「2eの中身」）：
 
-- 本体は編の一覧を `journeys/index.json` から読む（今は本体に入っている `src/content/journeys.ts` の一覧）。タイトルの先読み（`scripts/journey-parts-build.ts` の `journeyPartPreloadScript`）も同じ一覧から選ぶ。
+- 本体は編の一覧を `journeys/index.json` から読む（今は本体に入っている `src/content/journeys.ts` の一覧）。タイトルの先読み（`scripts/journey-parts-build.ts` の `journeyPackPreloadScript`）も同じ一覧から選ぶ。
 - 編のデータを全部パックに移す：本体に入っている編のカタログを、編ごとの部分（`loadJourneyContent`）と同じく、編を開くときに読んで合わせる。生成物を直接 `import` している本体のファイル（2026-12-04時点で `src/` の約35ファイル。多くは `src/content/index.ts`）を、読み込んだ編のデータを持つ形に変える。
 - 画像・声のパスはパックのフォルダからの相対にする（編どうしで名前がぶつからない）。
 - パックは作った形の番号を持ち、本体は読める番号の範囲を持つ。合わないパックはタイトルで「準備中」と同じ扱いにする（ゲームは止まらない）。
-- 編どうしでIDがぶつからないよう、IDの頭に編の印（`authoring.eventPrefix`）を必須にする（印を宣言していないミラノ編の扱いを決める）。
+- 編どうしでIDがぶつからないよう、IDの頭に編の印（`authoring.eventPrefix`）を必須にする（印を宣言していなかったミラノ編も、2026-12-11 に印 `mi` を付けた）。
 - 英語版はパックに入れ、読み込んだときに英語にする（今はビルドの `localizedContentPlugin` がする）。
 - サービスワーカー（`src/sw/`）とオフラインで遊ぶ（`src/offline/`）：扱うファイルに `journeys/` を加え、入れるファイルの一覧と公開の番号を、本体の分と編ごとの分に分ける。
 - Debug は一覧の全部の編を読む。出典・権利の一覧は、読んだ編の分を出す。
@@ -99,7 +99,7 @@
 2aの中身（調べたこと）：
 
 - カタログは `scripts/content-layout.ts` の `CATALOG_RULES`（足し方：`concat`＝並べる、`record`＝名前ごと、`same`・`core`＝共通だけ、など）で全編を1つにまとめ、まとめた値は、どの層から来たか（`provenance`）を持つ。`content:build` がこれを使って、まとめたカタログを共通の分と編ごとの分に分け、編の分を編ごとの部分に入れる。カタログから作る生成物（`scenes.json`・`scene-conditions.json`・`glossary.json`・`tours.json`・音楽・環境音・効果音・人物の絵など）も同じように分ける。
-- ゲームは、編を開くときに（`loadJourneyContent`）、同じ足し方で、その編の分を本体の入れ物に足す。入れ物（`battles`・`episodes`・`scenes`・`landmarks` など）は作り直さず中に足すので、それを使う側（2026-12-04時点で約200か所）は変えない。今の `cityContents`・`stories`・`battleQuizzes` と同じやり方。
+- ゲームは、編を開くときに（`loadJourneyContent`）、同じ足し方で、その編の分を本体の入れ物に足す。入れ物（`battles`・`episodes`・`scenes`・`landmarks` など）は作り直さず中に足すので、それを使う側（2026-12-04時点で約200か所）は変えない。今の `cityContents`・`stories` と同じやり方（当時は `battleQuizzes` も同じだった。今はクイズは場面の表 `scenes` に入る）。
 - 直す所：読み込みのときに一度だけ計算している所（例：`src/components/LineStage.tsx` の人物の名前 `PERSON_NAMES`、`src/content/encounters.ts` の正規化）は、足した後にも合うようにする。タイトル・セーブの一覧・クレジット・「オフラインで遊ぶ」など、編を開く前に編のデータを読む所を洗い出し、要るもの（編と都市の名前など）だけを一覧に残す。Debug と単体テストは、今のとおり全部の編を読む（`journey-part-files.all.ts`）。
 - 確かめ方：`content:build`・型の確認・変えた所のテストのほか、編を開く前と後の画面を通る E2E（本番ビルドの段）を回す（大きな変更のため。docs/10）。
 
@@ -107,7 +107,7 @@
 
 - **本体は編を名指さない**：編を足す・直す・外しても、本体のファイル（ページ・プログラム・共通のデータ・Debug）は1バイトも変わらない。共通の部分（`shared-part.json`）から編の並び順をなくし（開発サーバーと単体テストは旅行編の一覧の順で読む）、Debug の「音と演出の見本」「人物の見本」「ミニゲームの見本」は、全編を入れた本体のファイルでなく、読み込んだパックから読む（音の層の一覧も各編のパックに入れた）。エジプト編の文を1つ変えてビルドし直し、本体の版（`offline-files.json` の `build`）が変わらないことを確かめた。単体テスト（`scripts/content-boundary.test.ts`）が、ゲームのコードが読む生成物を、共通の層だけが持つものに限る。このため、全体の公開（`npm run site:publish`）でも、編を足したときに上がるのは、その編のファイルと小さな一覧だけになる。
 - **パックの形の番号**：`PACK_FORMAT`（`src/content/pack-paths.ts`）。旅行編の一覧が各編のパックの番号（`formats`）を持ち、本体は自分の番号のパックだけを読む。違う番号の編は「準備中」と同じ扱いで、そのファイルも読まない（公開の途中や、開いたままのページが別の版の一覧を読んだとき）。古い形を読む仕組みは作らない（AGENTS.md の旧データの決まり）。パックの中身の形を変えたら番号を上げる。
-- **IDの頭の印**：`content:build` は注意のまま（全編を一緒に作る間は、同じIDは `content:build` が止める）。1つの編だけで上げるパックを作る `journey:pack` は、印（`authoring.eventPrefix`）のない編と、印のないIDのある編を止める。ミラノ編は印ができる前からあるので印なしのまま作れる（`scripts/journey-pack.ts` の `JOURNEYS_WITHOUT_PREFIX`。IDはセーブなどが使うので変えない）。
+- **IDの頭の印**：`content:build` は注意のまま（全編を一緒に作る間は、同じIDは `content:build` が止める）。1つの編だけで上げるパックを作る `journey:pack` は、印（`authoring.eventPrefix`）のない編と、印のないIDのある編を止める。印のない編の例外はない（ミラノ編は印ができる前からあり、印なしで作れる例外を持っていたが、2026-12-11 のユーザー判断「セーブよりも統一優先」でIDに印 `mi_` を付け、例外をなくした）。
 - **`npm run journey:pack -- <旅行編ID>`**：準備中の編は作らない。印を確かめ、`npm run build`（`content:build` と同じ検査・型・本番ビルド・`dist:check`）、その編の予算のテストと探索テスト（`DREAMSCAPE_JOURNEYS` でその編だけ）を通ったら、`dist/` のその編のファイルを示す。
 - **`npm run site:publish -- --journey <旅行編ID>`**：`journey:pack` をして、ビルドした本体がサーバーの本体と同じとき（`offline-files.json` の `build` が同じ）だけ、その編のファイルと、サーバーの旅行編の一覧のその編の行・ファイルの名前・公開の番号・旅行編の絵や音の版だけを変えたものを上げる。旅行編の絵や音の版は、各編の一覧（ファイルの名前と中身の印）から計算するようにした（`scripts/offline-list-build.ts` の `journeysMediaVersion`）ので、サーバーの一覧だけで、全体を作ったときと同じ版になる。本体が違うときは止めて、全体の公開を案内する。本体の一覧（`offline-files.json`）は上げ直さないので、その中の公開の番号は前のままになるが、ページは本体の一覧と旅行編の一覧の大きいほうの番号を使う（`src/offline/list.ts` の `joinOfflineLists`）。手元の FTPS サーバーで、全体を公開した後にミラノ編の文を1つ変えて `--journey milano` で公開し、上がったのは4ファイル（1.0MB。旅行編の一覧を含む）と消した3ファイルだけで、サーバーの中身が全体のビルドと（本体の一覧の公開の番号を除いて）同じになり、サイトの確認も通ることを確かめた。
 - しなかったこと：画像・声のパスをパックのフォルダからの相対にすること。今のパス（`assets/…`）のまま、同じパスは `content:build` が止める。

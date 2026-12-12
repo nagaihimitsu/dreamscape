@@ -12,12 +12,12 @@ import { resolvePublicFile } from "../../scripts/public-assets";
 
 let fixture: string;
 // The Last Supper's guide: a plain knot of its place file that the landmark's scene calls (docs/17 stage 3b).
-const guidePath = storySourceFile("places/milano_last_supper");
-const guideKnot = "last_supper_guide";
+const guidePath = storySourceFile("places/mi_milano_last_supper");
+const guideKnot = "mi_milano_last_supper_guide";
 // The Last Supper landmark, its first clues and an image asset.
-const assetId = "darsena_finale_photo";
-const landmarkId = "last_supper";
-const clueIds = ["last_supper_perspective", "last_supper_apostle_groups", "last_supper_technique_card"] as const;
+const assetId = "mi_milano_darsena_finale_photo";
+const landmarkId = "milano_last_supper";
+const clueIds = ["mi_milano_last_supper_perspective", "mi_milano_last_supper_apostle_groups", "mi_milano_last_supper_technique_card"] as const;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-tourism-content-"));
   await prepareContentFixture(fixture);
@@ -43,20 +43,20 @@ describe("tourism content contract", () => {
     const result = await buildContent(fixture);
     expect(
       result.tourism.clues.filter(
-        (clue) => clue.landmarkId === "last_supper" && clue.kind === "hotspot",
+        (clue) => clue.landmarkId === "milano_last_supper" && clue.kind === "hotspot",
       ),
     ).toHaveLength(4);
     expect(
       result.tourism.clues.filter(
-        (clue) => clue.landmarkId === "last_supper" && clue.kind === "document",
+        (clue) => clue.landmarkId === "milano_last_supper" && clue.kind === "document",
       ),
     ).toEqual([
       // The technique card, and the two cards for what the photo cannot show (the room's windows, Matthew's gesture; 2026-11-13).
-      expect.objectContaining({ id: "last_supper_technique_card", region: null }),
-      expect.objectContaining({ id: "last_supper_real_windows", region: null }),
-      expect.objectContaining({ id: "last_supper_matthew", region: null }),
+      expect.objectContaining({ id: "mi_milano_last_supper_technique_card", region: null }),
+      expect.objectContaining({ id: "mi_milano_last_supper_real_windows", region: null }),
+      expect.objectContaining({ id: "mi_milano_last_supper_matthew", region: null }),
     ]);
-    // The landmark's scene, started at its knot as the game starts it, reads its guide first (-> last_supper_guide ->) and stops at
+    // The landmark's scene, started at its knot as the game starts it, reads its guide first (-> mi_milano_last_supper_guide ->) and stops at
     // its observation (-> observe ->: the call's choice).
     const knot = landmarkSceneId(landmarkId)!;
     const story = new Story(sceneStory(result, knot));
@@ -158,7 +158,7 @@ describe("tourism content contract", () => {
   it("rejects unknown city, image and quiz scene references", async () => {
     for (const [field, message] of [
       ["cityId", "Unknown tourism city/landmark"],
-      ["imageAssetId", "Unknown tourism imageAssetId: last_supper"],
+      ["imageAssetId", "Unknown tourism imageAssetId: milano_last_supper"],
     ] as const) {
       await changeEntry("landmarks", landmarkId, (landmark) => {
         landmark[field] = "missing";
@@ -215,7 +215,7 @@ describe("tourism content contract", () => {
   });
 
   it("forbids Ink effects in a guide's knot, accepts choices and English prose there (read in the landmark's scene)", async () => {
-    // The guide's knot ends with ->-> (the landmark's scene calls it: -> last_supper_guide ->; docs/17 stage 3b): lines go before it.
+    // The guide's knot ends with ->-> (the landmark's scene calls it: -> mi_milano_last_supper_guide ->; docs/17 stage 3b): lines go before it.
     const original = await readFile(path.join(fixture, guidePath), "utf8");
     const { text } = placeKnot(original, guideKnot);
     const withGuideEnd = (lines: string) => original.replace(text, text.replace(/->->(\s*)$/u, `${lines}\n->->$1`));

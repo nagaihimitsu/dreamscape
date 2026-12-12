@@ -18,15 +18,15 @@ function relationship(values: Pick<GameState, "affection" | "trust" | "spark">, 
 }
 const enough = { affection: need.minAffection, trust: need.minTrust, spark: need.minSpark };
 
-const CONFESSION = "milano_confession_01";
-const ANSWER = "milano_answer_01";
-const REASSURANCE = "milano_reassurance_01";
+const CONFESSION = "mi_milano_confession_01";
+const ANSWER = "mi_milano_answer_01";
+const REASSURANCE = "mi_milano_reassurance_01";
 /**
  * Milan after its clear with its confession answered "wait" and the reassurance played (her answer's own `# when:`: the day, stage
  * 2), at the relationship values, `completed` dates counted.
  */
 function waiting(values: Pick<GameState, "affection" | "trust" | "spark">, completed = need.minCompletedDates): GameState {
-  const free = createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const free = createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   const played = [CONFESSION, REASSURANCE];
   return validateGameState({ ...free, ...values, counts: { ...free.counts, dates: completed }, romanceStage: 2, confessionStatus: "deferred",
     seenSceneIds: [...free.seenSceneIds, ...played], doneSceneIds: [...free.doneSceneIds, ...played] });
@@ -74,8 +74,8 @@ describe("her answer to a deferral (deferralAnswer)", () => {
   it("is decided like a confession: a confession and her answer decide the confession status, no other date does", () => {
     // Another date while she has not answered leaves the confession waiting.
     const deferred = waiting(enough);
-    const dated = playDate(deferred, "milano_cafe_01");
-    expect(dated.doneSceneIds).toContain("milano_cafe_01");
+    const dated = playDate(deferred, "mi_milano_cafe_01");
+    expect(dated.doneSceneIds).toContain("mi_milano_cafe_01");
     expect(dated.confessionStatus).toBe("deferred");
     // Her answer decides it.
     const answered = playDate(dated, ANSWER);
