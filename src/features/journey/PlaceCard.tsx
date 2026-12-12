@@ -23,7 +23,6 @@ import { aboutMinutes, formatTravelTime, wayMinutes } from "./travel-time";
 import { TravelTours } from "./TravelTours";
 import { pressKindOf, type PressScope, type TravelSelectionApi } from "./useTravelSelection";
 import { visitedPlaceIds } from "./visited-places";
-import "../battle/battle.css";
 import { FitText } from "../../components/FitText";
 import { t } from "../../i18n";
 

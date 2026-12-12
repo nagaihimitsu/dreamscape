@@ -1,0 +1,40 @@
+/* The heroine's few words (HeroineNote: by the quiz card, on a place card, at night): her face and a speech bubble
+   whose tail points at it, headed by her name. Her line on a right answer comes with the explanation it sits in
+   (her whispered hint comes in like a panel: battle.css .hint-whisper). Nothing here is pressable.
+   The bubble's ground is see-through on the glass, so it has no edge line and its tail is a
+   triangle wholly outside it in the same ground: nothing overlaps, so the two read as one shape. */
+.heroine-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-2) 0 var(--ds-space-4);
+}
+.heroine-note-bubble {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-2);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-surface-chosen);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-note);
+  line-height: var(--ds-leading-reading);
+  overflow-wrap: anywhere;
+}
+.heroine-note-bubble::before {
+  content: "";
+  position: absolute;
+  top: var(--ds-space-4);
+  left: -7px;
+  width: 7px;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.heroine-note-name {
+  display: block;
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-text-small);
+  line-height: var(--ds-leading-body);
+}
+.heroine-note-bubble--unlabeled { padding-top: var(--ds-space-2); }
