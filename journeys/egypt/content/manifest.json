@@ -169,6 +169,17 @@
       }
     ]
   },
+  "voiceCredits": [
+    {
+      "useJa": "ヒロインの声",
+      "titleJa": "音声合成 Irodori-TTS v5-Small-MF",
+      "author": "Aratako",
+      "license": "MIT License",
+      "checkedAt": "2026-12-12",
+      "url": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF",
+      "creditJa": "Chihiro Arata, \"Irodori-TTS: A Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control\", Hugging Face, 2026. https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF"
+    }
+  ],
   "authoring": {
     "eventPrefix": "eg",
     "observationFile": "journeys/egypt/authoring/drafts/observation-cards.json",

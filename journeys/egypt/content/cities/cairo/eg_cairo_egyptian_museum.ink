@@ -92,6 +92,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 タハリール広場の車の音を背に、赤い壁の建物の前に出た。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_egyptian_museum_guide_001
 赤い博物館……。入口のアーチ、すごく細かい飾りだね
 # speaker: narrator
 # photo: eg_album_c198 # photo_caption: 胸像に囲まれた墓
@@ -101,6 +102,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 墓の石の縁を、ほうきを持った年配の男が、端から端まで掃いていた。飴の包み紙を一枚つまみ上げ、腰の袋に入れる。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_egyptian_museum_guide_008
 博物館の庭に、お墓……？
 # speaker: eg_cairo_museum_gardener
 # unnamed
@@ -112,6 +114,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # speaker: heroine
 # emotion: worried
 # term: eg_term_tutankhamun
+# voice: eg_cairo_egyptian_museum_guide_009
 でも、王さまたちのミイラは、もう別の博物館に行っちゃったんですよね。ツタンカーメンの宝も、ギザへ
 # speaker: eg_cairo_museum_gardener
 # unnamed
@@ -129,6 +132,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 掃除係の男は小さく舌を鳴らし、ほうきを担いで、庭の奥へ歩いていった。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_egyptian_museum_guide_010
 あの人、大丈夫かな……
 ->->
 
@@ -151,6 +155,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 ……なんだ、観光客か。脅かさないでくれたまえ。エドマンド。イギリスの、作家だ
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_cairo_special_b_egyptian_museum_018
 脅かしてないです。……あの、顔色が
 # speaker: eg_edmund
 寝ていない。三晩だ
@@ -164,6 +169,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 そして、この庭だ。ここに置いた最終章が、三日続けて消えた。茶を買いに立った、ほんの少しの間に。一枚残らず
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_special_b_egyptian_museum_019
 風で、飛んだとか……
 # speaker: eg_edmund
 手帳で押さえていた。手帳は残って、原稿だけが消えた
@@ -173,6 +179,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 {heroine_name}の口もとが、ふっとゆるんだ。
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_b_egyptian_museum_020
 ふふ。……呪いの本の作家さんが、呪いを怖がって——
 # speaker: narrator
 言い終わる前に、エドマンドは手帳を開いていた。ボールペンが、迷わず走る。
@@ -180,17 +187,20 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 四つ。……通りすがりの二人に、笑われた
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_b_egyptian_museum_021
 えっ。今の、不運に数えたんですか
 # speaker: eg_edmund
 数えるとも。サソリ、インク、原稿、そして君だ。呪いの本の作家は、根に持つ生き物でね
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_b_egyptian_museum_022
 サソリと同じ欄は、ちょっと……
 # speaker: eg_edmund
 それで、だ。確かめてほしい。扉に呪いの言葉が本当にあったなら、わたしは呪われている
 # speaker: eg_edmund
 なかったなら……ただの、ついていない男だ
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_023
 どっちだったら、いいんですか
 # speaker: eg_edmund
 分からん。作家としては前者だ。わたし個人としては、断然、後者だ
@@ -198,11 +208,13 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 原稿は、今日中にロンドンへ送る約束でね。呪いがあったにせよ、なかったにせよ
 { cond("flag eg_luxor_tut_tomb_entered"):
     # speaker: heroine
+    # voice: eg_cairo_special_b_egyptian_museum_024
     わたし、王家の谷で、ツタンカーメンのお墓に入りました
     # speaker: eg_edmund
     ……その後、何も起きていないか。靴の中は
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_b_egyptian_museum_025
     暑かったです。それと、帰りにマンゴーのジュースを飲みました。おいしかった
     # speaker: eg_edmund
     それは、呪いの逆だ
@@ -233,6 +245,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
     そのとおり。墓に行ったこともない小説家だ。封じた墓に入る者には、恐ろしい罰がある、とね。わたしの同業者だよ
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_special_b_egyptian_museum_026
     掘った人じゃなくて、書く人から始まったんですね
 - else:
     # speaker: eg_edmund
@@ -245,6 +258,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 -> eg_cairo_special_b_egyptian_museum_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_egyptian_museum_027
 開けたその日に、読んだ……？
 - (stop)
 -> reasoning ->
@@ -258,6 +272,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
     それは扉の字の話ではない。わたしが聞いているのは、開けたその日に、何が読まれたか、だ
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_special_b_egyptian_museum_028
     その日に……。日付の順に追える紙は、なかったかな
     -> stop
 }
@@ -267,8 +282,10 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 # speaker: eg_edmund
 ……わたしの年表じゃないか。第一章の下書きの
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_029
 はい。墓が開いたのが、11月の終わり。王の墓で呪いが見つかったって新聞が書くのは、次の年の春。小説家の手紙の後です
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_030
 扉に書いてあって、開けた日に読んだなら……四か月も、誰も書かないかな
 # speaker: narrator
 エドマンドは年表の上で、指を一行目から下へ滑らせた。それから、もう一度、上から滑らせた。
@@ -305,6 +322,7 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
 }
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
+    # voice: eg_cairo_special_b_egyptian_museum_031
     本物の呪いの文なら、サッカラで聞きました。もっと古い、役人さんたちのお墓に。墓を守る神官に向けて書いてあるって
     # speaker: eg_edmund
     ほう。それは使え——
@@ -334,6 +352,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
     五十八人のうち、八人。……残りの五十人は、まだ生きていた
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_special_b_egyptian_museum_007
     次々に、とは言えないですね
 - else:
     # speaker: eg_edmund
@@ -347,6 +366,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 では、わたしは、ただの、ついていない男か
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_b_egyptian_museum_032
 ……はい。たぶん
 {
 - quiz_score == 3:
@@ -372,6 +392,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 男はまっすぐ墓の縁へ来て、手帳をどけ、紙の束を、慣れた手つきでつかんだ。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_special_b_egyptian_museum_033
 あっ、だめです！　それ……！
 # speaker: narrator
 # photo: eg_album_c207 # photo_caption: ぴんと張った最終章
@@ -381,12 +402,14 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 墓の上の物は、わたしの係だ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_b_egyptian_museum_034
 ごみじゃないんです、本の、最後の章で……！
 # speaker: eg_cairo_museum_gardener
 # unnamed
 置いていくたびに、わたしが片づける。今日で四日目だ
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_b_egyptian_museum_035
 ……四日？
 # speaker: narrator
 年配の男の腕は、細いのに、びくともしなかった。三千年分の墓の掃除をしてきたような腕だった。
@@ -397,6 +420,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 ……何を、している
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_b_egyptian_museum_036
 呪いの……正体、かもしれません
 # speaker: eg_cairo_museum_gardener
 # unnamed
@@ -419,6 +443,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 ……笑っていいぞ。今度は
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_egyptian_museum_037
 笑いません。……五つ目に、数えられたくないので
 # speaker: narrator
 エドマンドが、ぷっと噴き出した。
@@ -471,6 +496,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 エドマンドは原稿のいちばん上の一枚を抜き、表題の『ツタンカーメンの呪い』に、ボールペンで二本の線を引いた。下に、小さく「題、未定」と書く。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_b_egyptian_museum_038
 題、変えちゃうんですか？　出版社の人は……
 # speaker: eg_edmund
 泣くだろうな。だが、謝辞に載る人が、呪いの本は嫌だと言うのだから、仕方がない
@@ -481,6 +507,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # voice: eg_cairo_special_b_egyptian_museum_039
     谷の墓の番って……ハサンさん、ですか
     # speaker: eg_edmund
     知っているのか。……そう、ハサンだ。わたしの質問に、三つに一つしか答えん男だ
@@ -488,8 +515,10 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 { cond("done eg_luxor_special_b_deir_el_medina"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_b_egyptian_museum_040
     職人さんの話なら、もう一つあります。西岸の村の跡で、村の劇団の人たちが、劇の稽古をしてて
     # speaker: heroine
+    # voice: eg_cairo_special_b_egyptian_museum_041
     穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。役者さんたち、声をそろえて言ってました
     # speaker: eg_edmund
     ……書記が残した、あの座り込みか。名前しか、知らなかった
@@ -498,14 +527,17 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 }
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_b_egyptian_museum_010
 エドマンドさん。一つ、お願いしてもいいですか
 # speaker: eg_edmund
 聞こう
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_042
 谷の墓の番の人の話を書くなら、送る前に、その人に読んでもらってください。あの人の話だから
 # speaker: eg_edmund
 今日中に送る約束なんだがね
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_012
 はい。それでも、お願いします
 # speaker: narrator
 エドマンドは長いこと彼女を見て、それから、イドリースの名前の下に、谷の墓の番の名前を書いた。二つの名前に、二重の丸がついた。
@@ -521,9 +553,11 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 墓の縁には、もう一枚の紙も残っていなかった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_b_egyptian_museum_043
 題、何になるんだろう。……決まったら、読んでみたいな
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_b_egyptian_museum_044
 あ、手帳の不運の欄。わたし、まだサソリの隣だ
 -> observe ->
 -> END
@@ -543,5 +577,6 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: eg_edmund
 卿が死んだのは1923年4月、ここカイロでだ。扉の言葉がなければ、話がつながらん
 # speaker: heroine
+# voice: eg_cairo_special_b_egyptian_museum_press_002
 その新聞が書いたのは……いつ、だったんだろう
 ->->

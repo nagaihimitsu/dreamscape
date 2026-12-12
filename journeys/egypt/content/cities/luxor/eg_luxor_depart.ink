@@ -30,6 +30,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ルクソール駅。北へ向かう夜の列車を待つ人で、ホームが少しずつ埋まっていく。
 # speaker: heroine
+# voice: eg_luxor_depart_first_001
 帰りの切符、まだ決めてなかったね。……行きと同じ表だよ
 # speaker: narrator
 {heroine_name}が携帯の予約の画面を見せた。
@@ -38,9 +39,11 @@ INCLUDE modules.ink
 # speaker: narrator
 いちばん安いのは、同じ夜に北へ走る、座席の列車だ。
 # speaker: heroine
+# voice: eg_luxor_depart_first_002
 どれにする？　わたしは、どれでも——
 # speaker: heroine
 # emotion: exasperated
+# voice: eg_luxor_depart_first_003
 ……じゃなくて。横になれる方が、うれしいな。一晩、長いから
 { cond("money >= 8080"):
     -> fares
@@ -53,21 +56,25 @@ INCLUDE modules.ink
     # money: -13460
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_first_004
     新しい方。……ちょっと贅沢だね。下の段、わたしでいい？　窓が近いから
 * [「寝台に、二人で一部屋」 # option: standard_shared]
     # money: -11845
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_first_005
     下の段、わたしでいい？　窓が近いから。……上で寝相が悪くても、知らないふりしてあげる
 * [「寝台を、一人ずつ一部屋」 # option: standard_single]
     # money: -16150
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_depart_first_006
     部屋、分けてくれたんだ。……ありがとう。壁越しに、おやすみって言えるといいな
 * [「座席の列車にしよう」 # option: seat]
     # money: -8080
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_first_007
     座ったまま、一晩。……でも、窓の外の灯り、ずっと数えていられるね
 - -> platform
 
@@ -76,12 +83,15 @@ INCLUDE modules.ink
 画面の数字を見比べて、{heroine_name}の指が止まった。どの席も、今の旅行予算では足りない。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_depart_first_008
 ……実はね。行きの切符を取ったとき、帰りの座席を二つ、押さえておいたの。念のため
 # speaker: heroine
+# voice: eg_luxor_depart_first_009
 使わずに済んだら、黙ってるつもりだった
 * [「その座席で帰ろう」 # option: kept_seat]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_first_010
     うん。座ったまま一晩。……窓の外の灯り、一緒に数えようね
 - -> platform
 
@@ -101,11 +111,13 @@ INCLUDE modules.ink
 今夜は、少し遅れて入ってきます。ご心配なく。遅れるのも、予定のうちです
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_luxor_depart_first_011
 予定のうち、なんだ……
 // ファルーカのアッバースの「向こうの風を見てきてくれ」を、ここで一行だけ回収する（W3。乗った人にだけ）。
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_first_012
     ホームの旗、南へなびいてる。……アッバースさんに言わなきゃ。ルクソールの風も、北から来てたよって
 }
 # speaker: narrator
@@ -126,6 +138,7 @@ INCLUDE modules.ink
 ルクソール駅。北へ向かう夜の列車を待つ人で、ホームが埋まっていく。
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_depart_again_001
 また、このホームだね。……切符、今度はどうする？
 { cond("money >= 8080"):
     -> fares
@@ -137,28 +150,34 @@ INCLUDE modules.ink
 * [「新しい車両の寝台に、二人で一部屋」 # option: elite_shared]
     # money: -13460
     # speaker: heroine
+    # voice: eg_luxor_depart_again_002
     新しい方ね。……下の段、わたしでいい？
 * [「寝台に、二人で一部屋」 # option: standard_shared]
     # money: -11845
     # speaker: heroine
+    # voice: eg_luxor_depart_again_003
     下の段、わたしでいい？　窓が近いから
 * [「寝台を、一人ずつ一部屋」 # option: standard_single]
     # money: -16150
     # speaker: heroine
+    # voice: eg_luxor_depart_again_004
     壁越しに、おやすみって言うね
 * [「座席の列車にしよう」 # option: seat]
     # money: -8080
     # speaker: heroine
+    # voice: eg_luxor_depart_again_005
     窓側、今夜はあなたに譲るね
 - -> platform
 
 = kept_seat
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_depart_again_008
 帰りの座席、押さえてあるよ。……念のため、いつも取っておくの
 * [「その座席で帰ろう」 # option: kept_seat]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_again_007
     うん。わたしの「念のため」、けっこう役に立つでしょ
 - -> platform
 
@@ -193,6 +212,7 @@ INCLUDE modules.ink
 言わなくていい。払う
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_luxor_depart_rashid_001
 ……ラシードさん、値段、聞かないんですか
 # speaker: eg_rashid
 聞けば、値切りたくなる。今夜は、値切る元気が足に残っておらん
@@ -204,6 +224,7 @@ INCLUDE modules.ink
 今夜は、足が眠りたがっている。わたしではない。足だ
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_depart_rashid_002
 ……足の分、ですね
 { cond("flag eg_luxor_scarab_eight"):
     # speaker: eg_rashid
@@ -213,6 +234,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,shy,sweat
     # photo: eg_album_l183 # photo_caption: 八回目は、おまけ
+    # voice: eg_luxor_depart_rashid_003
     ……お、おまけです
     # speaker: eg_rashid
     おまけ。わたしの商売では、いちばん高くつく言葉だ
@@ -227,6 +249,7 @@ INCLUDE modules.ink
     いらん。……と言いたいが、乗り口の段だけ、借りる。段は、わたしの若いころより高くなった
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_depart_rashid_004
     段のせい、ですね
 * [「神殿から、歩いて帰ったんですね」 # option: tease_walk]
     # speaker: eg_rashid
@@ -235,6 +258,7 @@ INCLUDE modules.ink
     ただの代わりに、寝台代を払っておる。……計算は、どこかで合っているはずだ
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_luxor_depart_rashid_005
     合ってない気がします
 * [隣の彼女と、顔を見合わせる # option: look_at_her]
     # rel: affection +1
@@ -323,6 +347,7 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 しっ。……ぼくは、ここにいない
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_luxor_special_b_train_001
 いるよ。思いきり
 # speaker: eg_salah
 こんばんは。ハーゼム様
@@ -345,10 +370,12 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 { cond("flag eg_cairo_tarek_upper_egypt"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_train_025
     あ、それ、ダハシュールへ行く車で、ターレクさんにも教わった。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
 - else:
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_special_b_train_002
     あ、それ、ずっと気になってた。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
 }
 
@@ -375,10 +402,12 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_special_b_train_003
     サイード……。宿のパン屋さんと、同じ名前だ
     # speaker: eg_hazem
     あっちは別の言葉。綴りが違うんだ。名前のサイードは「幸せ」。こっちは「上の土地」
     # speaker: heroine
+    # voice: eg_luxor_special_b_train_004
     幸せと、上の土地。……どっちも、いい名前だね
     # speaker: narrator
     {heroine_name}は手帳に、二つの言葉を並べて書いた。それから、ペンを止めて、少しだけその字を見ていた。
@@ -392,6 +421,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 {heroine_name}が、胸のバッグの上から、舟に手を当てた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_005
 ……十二艘とも？
 - (stop)
 -> reasoning ->
@@ -405,6 +435,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
     それが、ぼくの「全部」と、どう食い違うのさ
     # speaker: heroine
     # emotion: worried
+    # voice: eg_luxor_special_b_train_006
     ……違う。これじゃない。舟が、どう写ってたか
     -> stop
 }
@@ -412,9 +443,11 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: narrator
 {heroine_name}は、ハーゼムの携帯の写真を、指で一枚ずつ送った。作業台の上の舟。腹の板が外れて、中は空っぽ。次も。その次も。
 # speaker: heroine
+# voice: eg_luxor_special_b_train_007
 九、十、……十一
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_008
 写ってる舟は、十一艘。腹を開けて見せてるのは、十艘だけ
 # speaker: eg_hazem
 ……数え間違いだよ
@@ -423,6 +456,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: narrator
 {heroine_name}が、写真の一枚で指を止めた。閉じたままの、白い帆の舟。帆の綱が、本物の縄で結んである。
 # speaker: heroine
+# voice: eg_luxor_special_b_train_026
 これ、わたしの舟だ。……綱の結び目まで、同じだもの
 # speaker: eg_hazem
 その舟だけ、腹の板が、細い縄で縫いつけてあったんだ。ほどき方が、分からなかった
@@ -430,6 +464,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 夜明けが来て、サラーハさんが戸を叩いた。……だから、開けたことにした。どうせ空だと思ったし
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_027
 待って。手紙が出てきたのは、お祖母さまが亡くなってからだよね。……なのに、どうして売る前の晩に、腹を開けたの
 # speaker: eg_hazem
 ……売るって言ったとき、ばあちゃんは止めなかった。でも、もう一言、言ったんだ
@@ -437,6 +472,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 「売るなら、腹を見てからにしなさい。舟大工の孫でしょう」。……いつもの小言だと思った。だから、一応、開けただけ
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_010
 それと、写真に、一艘足りない。……十二艘目は？
 # speaker: narrator
 ハーゼムは長いこと黙っていた。それから、肩の鞄をおろして、口の紐をほどいた。
@@ -459,12 +495,14 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 お祖母様のいちばんを、借金のかたに取る商売は、しておりません。わたしの帳面に載るのは、借りた物だけです
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_special_b_train_011
 ……責めたかったんじゃないの。本当のことが、聞きたかっただけ
 # speaker: eg_hazem
 ……知ってる。だから、困るんだ
 # speaker: narrator
 {heroine_name}は、胸のバッグから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
 # speaker: heroine
+# voice: eg_luxor_special_b_train_012
 上りの舟は、みんな帆を上げてるね
 # speaker: eg_hazem
 ばあちゃんが言ってた。この川の舟には、上りの舟と下りの舟がある。……古い字にも、あるんだって
@@ -500,18 +538,22 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 {heroine_name}が頁を繰った。注文の名前と、舟の名前と、値段。その間に、一行だけ、修理の行があった。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_013
 「2011年。上り1、船体の修理。縫い直し。弟子」
 # speaker: eg_hazem
 上り1。……君の舟だ
 # speaker: heroine
+# voice: eg_luxor_special_b_train_014
 十五年前。……わたしの舟を縫ったのは、お弟子さんだったんだ
 # speaker: eg_hazem
 弟子？　ばあちゃんに、弟子なんていたかな。ぼく、そのころ十くらいで、工房には寄りつかなかったから
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
+    # voice: eg_luxor_special_b_train_015
     王家の谷で、ラシードさんも言ってた。舟を直してたのは、若いお弟子さんだったって。……名前は、聞きもしなかったって
 }
 # speaker: heroine
+# voice: eg_luxor_special_b_train_016
 名前、書いてないね。「弟子」としか
 # speaker: narrator
 {heroine_name}は、携帯でその頁を写した。シャッターの音が、ホームの放送に紛れた。
@@ -569,12 +611,14 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
     ……うん。決めるのは、ぼくだ。ばあちゃんの舟だから
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_train_017
     わたしも、自分の舟は、自分で決める。……まだ、決めてないけど
 * [「カイロに着いたら、全部の舟を並べてみよう」 # option: line_them_up]
     # speaker: eg_hazem
     全部？　ラシードさんの四艘も？　……あの人、並べるのに見物料を取るよ
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_luxor_special_b_train_018
     一ポンドも上乗せしないで、ね
 * [隣の彼女を見る # option: look_at_her]
     # rel: affection +1
@@ -582,6 +626,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
     {heroine_name}は、二つの白い帆を見ていた。それから、こちらに気づいて、小さくうなずいた。
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_special_b_train_019
     ……大丈夫。ちょっと、胸がいっぱいなだけ
 -
 # speaker: narrator
@@ -597,21 +642,26 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # photo: eg_album_l201 # photo_caption: 縫い目を灯りにかざす
 {heroine_name}が、胸のバッグから舟を出して、腹の縫い目を灯りにかざした。
 # speaker: heroine
+# voice: eg_luxor_special_b_train_020
 十五年前に、わたしの舟を縫った人。……どんな手をしてたんだろう
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_021
 きっと、丁寧な人。ほどくのが、もったいないくらいの縫い目だもの
 {
 - romance_stage >= 2:
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_special_b_train_022
     北へ帰る舟は縁起がいいって、船長さんが言ってたね。……この列車も、そうだといいな
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_train_023
     ……あなたと帰るから、たぶん、いい
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_train_024
     おやすみ。カイロに着いたら、手紙の続きだね
 }
 -> END
@@ -632,5 +682,6 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 証拠を残すのは、案内人の基本だよ。……ほら、写真
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_train_press_001
 一晩で、十二艘。……その写真、見せてもらってもいい？
 ->->

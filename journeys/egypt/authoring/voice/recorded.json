@@ -1,0 +1,5201 @@
+{
+  "schemaVersion": 1,
+  "clips": {
+    "eg_cairo_date_azhar_park_030": {
+      "text": "きれい……。いつも、あの下を歩いてるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_031": {
+      "text": "……あの。それ、何を植えるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_032": {
+      "text": "ここに？　……このベンチの、真ん前に？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_033": {
+      "text": "大きくなったら、ここから城塞が見えなくなりませんか。いちばんの景色なのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_034": {
+      "text": "え、よくないです。……せめて、もう少し横とか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_035": {
+      "text": "……掘るのは、手伝います。でも、場所には反対ですからね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_036": {
+      "text": "いった……。今の、石？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_037": {
+      "text": "じゃあ、わたしが今、掘ってるのも……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_038": {
+      "text": "いち、にの……さん！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_039": {
+      "text": "……今、手、先に離したでしょ。わたしだけ持ってたもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_040": {
+      "text": "抜けた！　……抜けたけど、わたしも抜けた。お尻から",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_041": {
+      "text": "傾いちゃった……。持ち上げてみれば、よかったかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_042": {
+      "text": "ちょっと傾いてる。……でも、石をよけて生えてるみたいで、かわいい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_043": {
+      "text": "それ、今考えましたよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_044": {
+      "text": "わたしが？　……じゃあ、ちょっと待って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_045": {
+      "text": "ここ。音が、ちょっとだけ柔らかい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_046": {
+      "text": "柔らかかったのは、上のところだけだった……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_047": {
+      "text": "ほら！　当たった。……当たらなかった、のほうが正しいけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_048": {
+      "text": "……誰かが、これでごはんを食べてたんだ。たぶん、ずっと前に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_049": {
+      "text": "……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_050": {
+      "text": "もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_051": {
+      "text": "でも、もしそうなら……子孫のお金で、そこに木を植えてることになるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_052": {
+      "text": "……ううん。それは、だめだと思う。この丘の物だもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_053": {
+      "text": "……庭師さん。これ、わたしに運ばせてもらえませんか。わたし、町のがれきを運んだ人になってみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_054": {
+      "text": "うん。……分かってる。分かってるけど、ちょっとだけ、持っていたかったな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_055": {
+      "text": "え、名前？　……じゃあ、「かけら」",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_056": {
+      "text": "あ……。わたしの大発見、山ほどの一つに戻っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_057": {
+      "text": "丘の物は丘に、じゃなかったんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_058": {
+      "text": "……庭師さん。もしかして、この木",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_059": {
+      "text": "わたしの城塞、庭師さんのお昼ごはんに負けた……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_azhar_park_060": {
+      "text": "景色をふさぐ木を、自分で植えちゃった。……十年後、ここに座る人に、ちょっとだけ恨まれるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_001": {
+      "text": "塔、鉛筆みたい。……ねえ、来る途中に見たモスクと、形が違わない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_007": {
+      "text": "石なのに、ろうそくの色みたい。……靴を抱えてる人、ほかにもいる。よかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_008": {
+      "text": "この石、わざと使わせたんだって。弱ってた国の石の仕事を、立て直すために",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_009": {
+      "text": "自分のお墓のある建物で、国の仕事まで立て直そうとしたんだ。……欲ばりな人だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_006": {
+      "text": "あれ、時計だよね。モスクに、時計塔？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_guide_010": {
+      "text": "止まってる……。いつから、あの時刻のままなんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_013": {
+      "text": "……ラシードさん？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_014": {
+      "text": "つけてません。観光です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_025": {
+      "text": "……その足で、歩いて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_015": {
+      "text": "……それで、歩いて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_026": {
+      "text": "あの、ラシードさん。台地では、ありがとうございました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_027": {
+      "text": "あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_016": {
+      "text": "あの、ラシードさん。手紙の最後の行の、なぞなぞのこと……それと、ラシードさんの四艘の舟のこと、聞いてもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_017": {
+      "text": "二本で、一対……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_028": {
+      "text": "……ラシードさんの四艘、ずっと、割らずにいてくれたんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_018": {
+      "text": "ラシードさんの四艘は……振ってみましたか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_019": {
+      "text": "割って、確かめたりは",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_020": {
+      "text": "……あの高さから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_021": {
+      "text": "……あの高さから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_022": {
+      "text": "ふふっ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_023": {
+      "text": "……一度も、ですか。四十年のお客さんなのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_citadel_battle_024": {
+      "text": "四十が、正しい値段なんだよね。……あの人、ずっと、ああなんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_001": {
+      "text": "すごい色……。赤いジュース？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_002": {
+      "text": "甘い。……あと、少し酸っぱい。坂のあとに、ちょうどいい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_003": {
+      "text": "いいんですか？　……甘くて、少し酸っぱい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_004": {
+      "text": "お祭りの飲み物みたいな色だもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_005": {
+      "text": "乾杯の色、なんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_citadel_karkade_006": {
+      "text": "……ううん。何でもない。おいしいね、って言おうとしただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_intro_001": {
+      "text": "え、そうですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_intro_002": {
+      "text": "ガラベーヤ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_intro_003": {
+      "text": "ほんとだ……。一針ずつ、数えられそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_intro_004": {
+      "text": "スカーフは、自分で巻いてみたんです。ちょっと曲がってたけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_intro_005": {
+      "text": "え？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_001": {
+      "text": "刺繍のほうは、お祝いの日の服みたい。ゆったりしたほうは……すごく楽そう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_002": {
+      "text": "えー、迷う。両方、少しずつ好き……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_003": {
+      "text": "……こっち。自分で選んだ服で、一度くらい、お祝いの日みたいに歩いてみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_004": {
+      "text": "……千二百で、どうですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_005": {
+      "text": "千三百",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_006": {
+      "text": "……千で、どうですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_007": {
+      "text": "千百",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_cloth_shop_mirror_008": {
+      "text": "はい。……でも、一回だけ、感想は聞いてもいいですか。この人に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_cairo_guide_001": {
+      "text": "ここが、吊り下げ教会……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_cairo_guide_002": {
+      "text": "どこも吊り下がってないね。ちゃんと地面に建ってるように見えるけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_cairo_guide_003": {
+      "text": "祈りに来る人の場所なんだね。……静かに行こう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_cairo_guide_004": {
+      "text": "数えながら上ってもいい？　名前の謎、上に答えがある気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_014": {
+      "text": "わあ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_015": {
+      "text": "あっ、待って……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_016": {
+      "text": "ご、ごめんなさい。弁償します、あの……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_005": {
+      "text": "……それ、さっき下で言いました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_017": {
+      "text": "足の下……。わたし、上に答えがあると思って、一生懸命上ってきちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_018": {
+      "text": "やっぱり……。外は町なのに、ここだけ、水の上みたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_019": {
+      "text": "舟の中……。外は町なのに、ここだけ、水の上みたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_020": {
+      "text": "片目の、水がめの人……。なんだか、おとぎ——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_010": {
+      "text": "……ううん。今の、なし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_021": {
+      "text": "ほんとうかどうかより、ずっと話し続けられてきたことのほうが、すごいと思う。お父さんも、そのまたお父さんも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_022": {
+      "text": "あ……顔は、写ってないです。後ろ姿で、ろうそくが、きれいで——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_023": {
+      "text": "……よくないです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_024": {
+      "text": "ごめんなさい。わたし、きれいだと思ったら、あの人が祈ってる人だってことを、忘れてました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_025": {
+      "text": "追いかけて、謝ってきます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_026": {
+      "text": "うん。……今行っても、あの人を困らせるだけだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_027": {
+      "text": "でも、それでも、謝りたいの。いつか、あの人が困らない形で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_028": {
+      "text": "……ありがとう。でも、今すぐじゃないね。今行ったら、デミアナさんの言うとおりになる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_029": {
+      "text": "いつか、あの人が困らない形で、謝りたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_030": {
+      "text": "……分かりました。今は、追いかけません。でも、いつか、謝りたいです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_031": {
+      "text": "これ……手が、写ってたの。聞いてくる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_032": {
+      "text": "デミアナさん。これ、手が写ってます。消したほうが、いいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_033": {
+      "text": "はい。顔は、撮りません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_034": {
+      "text": "……中で、何を話してたの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_035": {
+      "text": "市場で、誰も気にとめない人……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_036": {
+      "text": "デミアナさんの声で、聞きたかったな。……自分のせいだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_037": {
+      "text": "……うん。そうする。わたしが聞いていいって、思ってもらえたら",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_038": {
+      "text": "……そっか。秘密なんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_coptic_cairo_battle_039": {
+      "text": "明日の朝、あの人、どのくらい早く来るんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_001": {
+      "text": "……分かってないよ。曲がる角を、一つ間違えただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_002": {
+      "text": "……あ。この目",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_003": {
+      "text": "宿の朝のパンにも、同じ印が押してあった。舟の舳先に、目が一つ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_004": {
+      "text": "舳先に、目。……わたしの舟と、同じ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_005": {
+      "text": "さっきの教会の天井、舟の形だったの。ノアの方舟。……舟のおなかの中で、みんな、静かに祈ってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_006": {
+      "text": "そこから角を三つ曲がったら、舟の工房。……この辺、舟に縁があるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_007": {
+      "text": "抱えて歩くほうが、重いと思うけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_008": {
+      "text": "……すごく、仲よしだったんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_009": {
+      "text": "目が合うと、撮りにくいね。……ちゃんと、こっちを見てる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_coptic_workshop_010": {
+      "text": "……違う人だったね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_009": {
+      "text": "切符の値段、乗る駅の数で変わるんだって。九駅までなら、一人十ポンド。十六駅までなら、十二ポンド",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_010": {
+      "text": "……数えてみる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_011": {
+      "text": "いち、に、さん、し……ご、ろく、なな、はち。……く",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_012": {
+      "text": "待って。今いる駅は、数に入るのかな。入れたら、十。……十だと、十二ポンドの側だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_013": {
+      "text": "九と十の、ちょうど境目にいる……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_014": {
+      "text": "だよね。まだ乗ってないもん。じゃあ、九つ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_015": {
+      "text": "ふふ。九で止まると、なんだか得した気分。……一駅ぶん、ぎりぎりで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_016": {
+      "text": "あ。……そっか。それが、いちばん早いね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_017": {
+      "text": "でも、窓口に着く前に、自分の答えを出しておきたいの。答え合わせしたいから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_018": {
+      "text": "ぶつかった。……ここで会うなら、どっちから数えても同じ数なんだね。たぶん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_metro_019": {
+      "text": "……負けた。この子、もう行き先に着いてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_dahshur_guide_001": {
+      "text": "……途中で、折れてる？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_dahshur_guide_002": {
+      "text": "サッカラの階段のピラミッドと、ぜんぜん違う。段がなくて、坂になってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_dahshur_guide_003": {
+      "text": "困った角度のおかげで、きれいなまま残ったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_dahshur_guide_004": {
+      "text": "長いあいだ軍の土地で、旅行者は入れなかったんですよね。……人見知りのピラミッドだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_dahshur_guide_005": {
+      "text": "でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_dahshur_battle_006": {
+      "text": "それ、どういう計算ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_dahshur_battle_002": {
+      "text": "じゃあ、あの肩のところで、「ここまでにしとこう」って言ったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_dahshur_battle_003": {
+      "text": "折れた方を壊さないで、すぐ近くで、もう一回やったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_dahshur_battle_004": {
+      "text": "ギザのピラミッドって、いきなりあの形でできたんじゃないんだ。お父さんの、折れたのと赤いのが、先にあって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_dahshur_battle_005": {
+      "text": "わたし、下書きを見るの、好きです。どこで迷ったか、分かるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_hotel_001": {
+      "text": "……来ますね。たぶん、走って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_hotel_002": {
+      "text": "寝台列車の切符、支配人さんに取り方を教わったの。……席の種類が、いくつかあるみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_002": {
+      "text": "どれにする？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_003": {
+      "text": "新しい車両！　……いいの？　なんだか、もう、わくわくしてきた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_004": {
+      "text": "二人で一部屋。……うん。寝台車って、一度乗ってみたかったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_005": {
+      "text": "一人ずつ？　……気を遣ってくれた？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_hotel_003": {
+      "text": "ありがとう。でも、二部屋ぶん、高かったんじゃない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_007": {
+      "text": "座ったまま一晩。……うん、いいと思う。浮いた分で、ルクソールで何かおいしいもの食べよう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_008": {
+      "text": "あれ……どの席も、今の旅行予算じゃ足りない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_hotel_004": {
+      "text": "……借りができちゃった。返す相手が支配人さんじゃないの、ちょっと不思議",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_001": {
+      "text": "ハーゼムさん？　どうして、ここに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_002": {
+      "text": "……お祖母さまが。ごめんなさい、知らなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_003": {
+      "text": "……読んでる途中で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_004": {
+      "text": "金は、舟の腹……十二",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_005": {
+      "text": "……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_006": {
+      "text": "アドリーさんのお店に……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_007": {
+      "text": "……わたしの舟だよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_008": {
+      "text": "一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_009": {
+      "text": "うん。……ありがとう。言ってもらえると、言いやすい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_010": {
+      "text": "……見ないで。手が、ちょっと震えてるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_011": {
+      "text": "売りません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_012": {
+      "text": "初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_013": {
+      "text": "答え、知ってるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_014": {
+      "text": "……いえ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_015": {
+      "text": "……スーツケースの陰に隠れる友だち？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_night_016": {
+      "text": "……音、しないね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_008": {
+      "text": "え？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_001": {
+      "text": "あの、わたしたち、本当に、本当に記者じゃ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_002": {
+      "text": "……では、少しだけ、お話を聞かせてください",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_003": {
+      "text": "王さまの、足もとで……。と、書いておきます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_004": {
+      "text": "それって、博物館の入口の……。わたし、会いました。大広間で——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_005": {
+      "text": "……し、取材で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_006": {
+      "text": "はい。首が痛くなるくらい、大きかったです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_007": {
+      "text": "あの……その「ずっと」って、いつから、ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_008": {
+      "text": "客寄せ、ですか……。記者は、裏を取らないと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_009": {
+      "text": "これじゃ、裏にならない。……王さまが、いつ、どこへ動いたかの紙",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_010": {
+      "text": "置き場で、手当てを受けてたみたいです。直してから、運んだって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_011": {
+      "text": "それ……写しを先に走らせて、道を確かめたんじゃ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_012": {
+      "text": "……ひ、避難す",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_013": {
+      "text": "えっ。え、ええ。もちろん……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_014": {
+      "text": "え、映画担当じゃ、ないので……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_015": {
+      "text": "王さまは、守ってもらえたんですね。……それなら、よかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_016": {
+      "text": "な、名前……！　えっと、その……と、匿名で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_017": {
+      "text": "……どんどん、本物にされていく",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_018": {
+      "text": "最後のは、褒めてますよね。……書いていいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_019": {
+      "text": "じゃあ、ほとんど毎晩だ。……と、書いておきます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_020": {
+      "text": "あの……取材とは別に、一部、買ってもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_021": {
+      "text": "……べ、勉強に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_022": {
+      "text": "ムスタファさん、わたしたち、本当は——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_023": {
+      "text": "……言いそびれた。記者のまま、乗ることになりそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_ramses_station_press_001": {
+      "text": "夜行のことと、王さまのことは……同じ理由、なんでしょうか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_031": {
+      "text": "二人とも、この列車に乗るんですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_032": {
+      "text": "ラシードさんは……払えますよね？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_033": {
+      "text": "……わたしに？　大事な手紙でしょう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_034": {
+      "text": "……今の、すごく駅でした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_035": {
+      "text": "王さまの記事、載ってない。……当たり前か。わたしたち、新聞社じゃないもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_017": {
+      "text": "寝台車で晩ごはん。……すごく、旅っぽい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_018": {
+      "text": "今の、安心していいところですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_019": {
+      "text": "ほら。部屋が、ちょっとだけ市場になった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_057": {
+      "text": "……夜行バスの修学旅行、思い出しちゃう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_028": {
+      "text": "膝の上だけ、市場。……まわりの人、寝てるもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_036": {
+      "text": "……ねえ、見て。茶色くにじんだ所。インクは消えてるのに、ペンで押した跡が、うっすら残ってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_037": {
+      "text": "灯りに透かすと、へこんだ所だけ、光るの。……一緒に探して",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_038": {
+      "text": "すごい、二つとも……！　わたし、まだ一つ目を探してたのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_039": {
+      "text": "一つずつ、だね。……ちょっとだけ、わたしのほうが早かったけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_040": {
+      "text": "二つとも、わたしの勝ち。……灯りを持ってるほうが、ずるいか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_041": {
+      "text": "上りと下り。……二つそろえて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_042": {
+      "text": "十二艘は、上りと下りで、二つ一組。わたしの舟は、上りの一艘",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_043": {
+      "text": "じゃあ、二つそろえてって……対になる下りの舟と、並べろってこと？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_044": {
+      "text": "アドリーさんの帳面。ルクソールの船長さんが、下りの舟を二艘、買ってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_045": {
+      "text": "この列車、ルクソール行きだよ。……偶然？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_046": {
+      "text": "下りの舟は、どこにあるんだろう。十二艘とも、もう売れちゃったんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_047": {
+      "text": "うん。……観光のついでに、舟探し。ついでのほうが、大きくなりそうだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_048": {
+      "text": "……明日、会ったら言う。ハーゼムさんの手紙だもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_049": {
+      "text": "でも、今夜だけは、わたしが預かってる。先に読んだの、内緒ね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_050": {
+      "text": "わたし？　……そうだなあ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_051": {
+      "text": "「金は」って書いてあるのに、「取り出せ」とは、どこにも書いてないの。……そろえて、どうするんだろうね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_052": {
+      "text": "……誰か、いる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_053": {
+      "text": "屋根の、足の速い人",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_054": {
+      "text": "ハーゼムさんは、乗ってません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_055": {
+      "text": "……じゃあ、今夜は、おやすみなさい。ムーサさん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_056": {
+      "text": "追いかけてくる人まで、礼儀正しいんだね。この旅",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_020": {
+      "text": "上と下、どっちがいい？　……って、聞こうと思ったんだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_021": {
+      "text": "上、わたしね。はしごって、一回登ってみたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_022": {
+      "text": "下の段まで、もう少し話しに行こうかなって思った。……でも、今日はここまで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_023": {
+      "text": "カーテン、閉めるね。おやすみ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_024": {
+      "text": "カーテン、閉めるね。……おやすみなさい。いびき、かかないでね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_025": {
+      "text": "壁、薄いね。……寝る前に、ノックしてもいい？　二回なら、おやすみの合図",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_026": {
+      "text": "隣の部屋、静かすぎたら、壁をたたくね。……冗談。おやすみなさい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_029": {
+      "text": "肩、借りたいけど……ここでは、やめとく。着いたら、起こしてね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_first_030": {
+      "text": "寝顔、見ないでね。……おやすみなさい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_001": {
+      "text": "切符、また頼んでくるね。今度は、どれにする？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_002": {
+      "text": "新しい車両で、また南へ。……ふふ、ぜいたくな往復だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_003": {
+      "text": "うん。上の段は、わたしね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_004": {
+      "text": "一人ずつ、ね。……寝る前に、壁をノックするね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_005": {
+      "text": "座席で一晩。夜行には、もう慣れたよ。……たぶん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_006": {
+      "text": "あれ……どの席も、今の旅行予算じゃ足りないや",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_013": {
+      "text": "返す相手、増えちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_008": {
+      "text": "三回は、急ぎの用。……遅れるのも、予定のうち",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_014": {
+      "text": "ノックは二回。三回は、急ぎの用。……覚えてます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_015": {
+      "text": "……遅れるのも、予定のうち、ですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_depart_again_009": {
+      "text": "南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_001": {
+      "text": "ただいま、って言いそうになっちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_005": {
+      "text": "いい匂い。……カイロの朝の匂いって、これなんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_006": {
+      "text": "サイードさん！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_007": {
+      "text": "あ、パン屋さん！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_010": {
+      "text": "ルクソールのパンには、目の印がなかったんです。……つい、探しちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_return_morning_009": {
+      "text": "……おかえり、って言われた気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_egyptian_museum_guide_001": {
+      "text": "赤い博物館……。入口のアーチ、すごく細かい飾りだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_egyptian_museum_guide_008": {
+      "text": "博物館の庭に、お墓……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_egyptian_museum_guide_009": {
+      "text": "でも、王さまたちのミイラは、もう別の博物館に行っちゃったんですよね。ツタンカーメンの宝も、ギザへ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_egyptian_museum_guide_010": {
+      "text": "あの人、大丈夫かな……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_018": {
+      "text": "脅かしてないです。……あの、顔色が",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_019": {
+      "text": "風で、飛んだとか……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_020": {
+      "text": "ふふ。……呪いの本の作家さんが、呪いを怖がって——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_021": {
+      "text": "えっ。今の、不運に数えたんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_022": {
+      "text": "サソリと同じ欄は、ちょっと……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_023": {
+      "text": "どっちだったら、いいんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_024": {
+      "text": "わたし、王家の谷で、ツタンカーメンのお墓に入りました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_025": {
+      "text": "暑かったです。それと、帰りにマンゴーのジュースを飲みました。おいしかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_026": {
+      "text": "掘った人じゃなくて、書く人から始まったんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_027": {
+      "text": "開けたその日に、読んだ……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_028": {
+      "text": "その日に……。日付の順に追える紙は、なかったかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_029": {
+      "text": "はい。墓が開いたのが、11月の終わり。王の墓で呪いが見つかったって新聞が書くのは、次の年の春。小説家の手紙の後です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_030": {
+      "text": "扉に書いてあって、開けた日に読んだなら……四か月も、誰も書かないかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_031": {
+      "text": "本物の呪いの文なら、サッカラで聞きました。もっと古い、役人さんたちのお墓に。墓を守る神官に向けて書いてあるって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_007": {
+      "text": "次々に、とは言えないですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_032": {
+      "text": "……はい。たぶん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_033": {
+      "text": "あっ、だめです！　それ……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_034": {
+      "text": "ごみじゃないんです、本の、最後の章で……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_035": {
+      "text": "……四日？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_036": {
+      "text": "呪いの……正体、かもしれません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_037": {
+      "text": "笑いません。……五つ目に、数えられたくないので",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_038": {
+      "text": "題、変えちゃうんですか？　出版社の人は……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_039": {
+      "text": "谷の墓の番って……ハサンさん、ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_040": {
+      "text": "職人さんの話なら、もう一つあります。西岸の村の跡で、村の劇団の人たちが、劇の稽古をしてて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_041": {
+      "text": "穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。役者さんたち、声をそろえて言ってました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_010": {
+      "text": "エドマンドさん。一つ、お願いしてもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_042": {
+      "text": "谷の墓の番の人の話を書くなら、送る前に、その人に読んでもらってください。あの人の話だから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_012": {
+      "text": "はい。それでも、お願いします",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_043": {
+      "text": "題、何になるんだろう。……決まったら、読んでみたいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_044": {
+      "text": "あ、手帳の不運の欄。わたし、まだサソリの隣だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_b_egyptian_museum_press_002": {
+      "text": "その新聞が書いたのは……いつ、だったんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_guide_001": {
+      "text": "わ……。ピラミッドの隣に、もう一つ大きいのを建てちゃったんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_guide_005": {
+      "text": "やっぱり、のぞける。……三千年ぶんの石の、おなか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_guide_003": {
+      "text": "ここにある物って、みんな、どこかから運ばれてきたんだよね。古い博物館とか、遠くの遺跡の倉とか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_guide_004": {
+      "text": "運んだ人たち、大変だったろうな。……中、早く見たい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_001": {
+      "text": "大きい……。三階建ての家くらい、ありそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_019": {
+      "text": "わっ……と。セーフ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_020": {
+      "text": "一本なら、貸せますよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_021": {
+      "text": "……指の跡。親指、かな。途中で、すべってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_022": {
+      "text": "どれくらい、押さえてたんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_023": {
+      "text": "割れてたんですか。あんなに、まっすぐ立ってるのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_024": {
+      "text": "六つに……。あんなに、まっすぐ立ってるのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_025": {
+      "text": "全部、手……。顔は、描かないんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_026": {
+      "text": "あっ、ごめんなさい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_027": {
+      "text": "空から来た物で、刃を……。作った人、どきどきしただろうな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_009": {
+      "text": "空から……。作った人、何を考えながら叩いたんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_028": {
+      "text": "……わたしなら、残します",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_029": {
+      "text": "だって、この人、腕がしびれるまで耳を押さえてたんですよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_030": {
+      "text": "それを、新しく来た人が、きれいにしたいからって外しちゃうのは……消しゴムみたいで、悲しいです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_031": {
+      "text": "うん。……言ってから、気づいた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_032": {
+      "text": "ありがとう。……持ってるだけのつもりだったのに、口まで出しちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_033": {
+      "text": "ハディールさん。さっきのは、意見じゃなくて、ただの悪口でした。ごめんなさい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_034": {
+      "text": "ハディールさんがどんな人か、知らないのに。新しい人だから、って決めつけました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_035": {
+      "text": "……わたし？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_036": {
+      "text": "何か、書いてある。鉛筆の字……。数字と、くねくねした字",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_037": {
+      "text": "それと、あの……出られないかもしれません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_038": {
+      "text": "鏡、持ちましょうか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_039": {
+      "text": "スフィンクスのいた台地。ここから見ると、近いね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_040": {
+      "text": "ピラミッド。ここまで上ると、ちゃんと見えるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_041": {
+      "text": "……消しゴム、って言っちゃった。ハディールさん、今夜も思い出すよね、きっと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_042": {
+      "text": "帰りに、売店のお菓子を渡す……のは、違うよね。それで済ませたら、わたしが楽になるだけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_gem_battle_043": {
+      "text": "あの耳、落ちないといいね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_001": {
+      "text": "これが、千二百の部品だった船……。ばらばらだったのに、ちゃんと、舟の顔してる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_002": {
+      "text": "板を、縄で縫ってたんだ。……舟って、縫えるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_012": {
+      "text": "……お弟子さんの縫い目。こうして見ると、ほんとに細かい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_013": {
+      "text": "振ったときは、何の音もしなかったのに。……この縫い目をほどけば、開くんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_003": {
+      "text": "……縫い目。この舟、おなかが縫ってある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_004": {
+      "text": "振ったときは、何の音もしなかったのに。……じゃあ、この縫い目をほどけば、開くのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_005": {
+      "text": "……ううん。今は、ほどかない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_006": {
+      "text": "開けたら、もう、ただの舟には戻れない気がするの。中に何があっても、なくても",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_007": {
+      "text": "でしょ。……見て、端の結び目。帆の綱の結び目と、同じ結び方",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_008": {
+      "text": "一目ずつ、ぜんぶ同じ幅。……急いで縫った人の縫い目じゃない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_009": {
+      "text": "数えても、何も分からないね。……でも、数えたくなる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_010": {
+      "text": "四千五百年前の舟だって、ばらばらのまま穴の中で眠って、それから縫い直されて、ここまで来たんだもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_gem_hull_011": {
+      "text": "この子の縫い目も、急がなくていいよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_013": {
+      "text": "サイードさん……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_014": {
+      "text": "毎朝の、パン屋さん……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_015": {
+      "text": "……答えたら、開けていいんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_016": {
+      "text": "ピラミッドのそばで、毎朝、パンを焼いてた人がいたんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_023": {
+      "text": "奴隷が造ったって、映画で見た気がする。……サッカラのハーテムさんが聞いたら、またうんざりしそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_018": {
+      "text": "王さまの言葉じゃなくて、運んだ人の言葉なんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_019": {
+      "text": "大エジプト博物館のクフ王の船も、このピラミッドのそばから出てきたんだよね。草の縄で、板を縫い合わせた船",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_020": {
+      "text": "イスラーム地区で、ずっと気になってたの。なくなったんじゃなくて、どこかで別の物になってるのかもって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_021": {
+      "text": "白い石が、どこかの町の壁になってるんだ。……どの壁かは、分からないまま",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_battle_022": {
+      "text": "今日の名刺は、何一？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_001": {
+      "text": "……開けるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_002": {
+      "text": "わたしが決めて、わたしが開ける",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_003": {
+      "text": "最初の夜、売ってもいいんじゃないって言われたでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_004": {
+      "text": "……あれ、ちょっとだけ、うれしかったんだ。一緒に考えてくれてるんだなって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_005": {
+      "text": "だから、決めたことも、ちゃんと言うね。売らない。開ける",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_006": {
+      "text": "サイードさんに言われたの。ほどくときは、自分で決めてからにしろって。……今、決めた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_007": {
+      "text": "ありがとう。……持っててくれると、手が震えない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_008": {
+      "text": "そうだね。……ハーゼムさん、隣に来て。お祖父さんの舟だもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_012": {
+      "text": "……この印。宿の朝のパンの、焼き印と同じ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_013": {
+      "text": "……この印。スフィンクスの前の、パン屋さんの看板と同じ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_009": {
+      "text": "……この印",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_010": {
+      "text": "……大エジプト博物館の像の耳の裏にも、職人さんの書き置きがあったね。開ける人に、ちゃんと話しかけてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_finale_hull_011": {
+      "text": "空っぽだったね。……でも、なんでかな。がっかりしてない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_great_sphinx_guide_001": {
+      "text": "わ……。顔、こっちを見てるみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_great_sphinx_guide_007": {
+      "text": "……今のは、ちゃんとした案内っぽかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_great_sphinx_guide_008": {
+      "text": "大砲で……ほんとに？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_great_sphinx_guide_009": {
+      "text": "みんなが言ってると、ほんとになるの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_great_sphinx_guide_010": {
+      "text": "……見つけたの、ハーゼムさんだけじゃないみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_007": {
+      "text": "少し、なんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_008": {
+      "text": "……はい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_009": {
+      "text": "みんなが言ってても、ほんとにはならないね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_010": {
+      "text": "借りてきた石に、夢を書いたんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_011": {
+      "text": "じゃあ、借りてきた石に、夢を書いたの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_012": {
+      "text": "……アエーシ、なんだ。パンのこと。名前が、命",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_013": {
+      "text": "わたしも、毎朝、宿で食べてます。……舳先に、目の印が押してあるパン",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_014": {
+      "text": "明日の朝のパン、なんだか、ちゃんと味わわなきゃって気がしてきた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_015": {
+      "text": "……ねえ。毎朝食べてたものが、なぞの答えだったんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_016": {
+      "text": "うん。……でも、聞いても、たぶん「焼きたては、熱いうちに」しか言わないよ、あの人",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_017": {
+      "text": "だから、先に、パンをちゃんと見る",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_018": {
+      "text": "うん。……解けなくても、捨てなかったんだよね。あの紙、角がやわらかくなってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_019": {
+      "text": "わたしも、解けないまま大事にしたいもの、あるかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_020": {
+      "text": "本物は、黙っておられる。……ほんとだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_great_sphinx_battle_022": {
+      "text": "行こっか。……帰りは、少し歩きたいな。ラシードさんみたいに歩いたら、道の値段、分かるかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_001": {
+      "text": "取り戻された……。受け継がれた、じゃなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_002": {
+      "text": "わ、本当に一枚になってく。……これ、ずっとこうやって作ってきたんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_003": {
+      "text": "一回は、言ってましたね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_004": {
+      "text": "守りの輪なのに、弾の包みの名前……。ちょっと、ひどくない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_005": {
+      "text": "名前を、守ってもらう輪か。……ちょっと、いいね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_006": {
+      "text": "わたし？ ……書いてもらいたい。頼むのは、わたしからね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_007": {
+      "text": "シャイマーさん。二人の名前、一つずつ、お願いします",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_008": {
+      "text": "うん。いい話、聞けたしね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_009": {
+      "text": "ふふ。読めないのに、ちゃんと自分の名前に見える",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_011": {
+      "text": "次はそっちの番。わたしの名前、はみ出さないようにね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_010": {
+      "text": "書いてもらうのも、いいね。……でも今日は、見せてもらえただけで十分",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_ring_001": {
+      "text": "……名前が、囲まれてるだけなのに、ちょっと守られてる気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_ring_002": {
+      "text": "窮屈でも、守られてるなら、いいかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_papyrus_ring_003": {
+      "text": "足してもらえてよかった。名前だけ置いていかれるところだった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_001": {
+      "text": "……あ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_007": {
+      "text": "宿の朝のパンの印と、同じ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_003": {
+      "text": "わたしの舟の、舳先の目と同じ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_004": {
+      "text": "「目の舟の、パン」。……それと、数字。創業、二〇一一",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_005": {
+      "text": "朝しか、焼かないのかな。……毎朝、焼いて、積んで、来る",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_sphinx_bakery_sign_006": {
+      "text": "これは、載せない。……まだ、わたしたちだけのなぞにしとく",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_005": {
+      "text": "あ……こんばんは",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_006": {
+      "text": "……「カイロ一」は、手書きなんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_007": {
+      "text": "……ちょっと思った。カイロ一が手書きだし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_008": {
+      "text": "でも、夜の市場は見たいな。人の多い所だけ、なら。疲れたら、すぐ帰るって言うね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_009": {
+      "text": "うん。……ふふ、着いたばっかりなのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_010": {
+      "text": "でも、疲れたら、すぐ帰るって言うね。わたし、言うときは言うから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_011": {
+      "text": "わたしが決めるの？　……じゃあ、行きたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_012": {
+      "text": "夜の市場、写真でしか見たことないの。ずっと、行ってみたかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_001": {
+      "text": "ねえ、見て。ランタンの影が、足もとで全部ちがう模様になってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_002": {
+      "text": "ふふ。じゃあ、先に言っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_002": {
+      "text": "あ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_003": {
+      "text": "見て。この舟だけ、帆の綱が本物の縄で結んである",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_004": {
+      "text": "それに、舳先に目が描いてある。……こっちを見てるみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_005": {
+      "text": "……ねえ。値切るのって、失礼じゃないのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_006": {
+      "text": "……やってみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_007": {
+      "text": "怖いけど。わたし、値切ったこと、一回もないの。……隣で、アドリーさんの顔、見ててくれる？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_008": {
+      "text": "……買えた。わたし、自分で値切って買えた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_arrival_stall_009": {
+      "text": "載せちゃった。「初めて値切った舟」。……記念だから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_019": {
+      "text": "……あれ。あの舟も、舳先に目がある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_002": {
+      "text": "……お祖母さまが。ごめんなさい、知らなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_003": {
+      "text": "……読んでる途中で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_004": {
+      "text": "金は、舟の腹……十二",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_005": {
+      "text": "……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_006": {
+      "text": "飾ってた……のに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_007": {
+      "text": "アドリーさんのお店に……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_008": {
+      "text": "……わたしの舟だよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_009": {
+      "text": "一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_010": {
+      "text": "うん。……ありがとう。言ってもらえると、言いやすい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_011": {
+      "text": "……見ないで。手が、ちょっと震えてるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_012": {
+      "text": "売りません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_013": {
+      "text": "初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_014": {
+      "text": "なぞなぞ……？　答え、知ってるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_015": {
+      "text": "……今の人は？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_016": {
+      "text": "……音、しないね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_020": {
+      "text": "十二艘のうちの、一艘。……ほかの舟たちは、今どこにいるんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_021": {
+      "text": "わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_first_night_018": {
+      "text": "どっちでもいいや。きれいなのは、ほんとだから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_1_001": {
+      "text": "え、えっと……サバーフ・インヌール？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_1_002": {
+      "text": "……あ。この印",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_1_003": {
+      "text": "目がある。……わたしの舟にも、舳先に目が描いてあるよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_1_004": {
+      "text": "……おいしい。外がぱりっとして、中が、空っぽで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_1_005": {
+      "text": "空っぽなのが、おいしいって、変かな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_001": {
+      "text": "おはようございます。……あの、このパン、どこのパンですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_002": {
+      "text": "ギザ……ピラミッドの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_003": {
+      "text": "自転車で？　……遠くないですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_004": {
+      "text": "このパン、なんていう名前ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_005": {
+      "text": "アエーシ。……覚えた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_2_006": {
+      "text": "サイードさん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_3_001": {
+      "text": "その傷……痛くないですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_3_002": {
+      "text": "パンを焼いてて？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_3_003": {
+      "text": "……木を",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_4_001": {
+      "text": "サイードさん。この印、目ですよね。なんの印ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_4_002": {
+      "text": "パン屋さんの前の？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_4_003": {
+      "text": "パンにも、道があるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_5_001": {
+      "text": "……サイードさん？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_5_002": {
+      "text": "……はい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_bread_5_003": {
+      "text": "変なの。パン屋さんに、舟のことで、まじめな返事しちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_riddle_hint_005": {
+      "text": "まだ読めない、真ん中あたりの行。……にじんだ字の形が、竜骨の彫りに似てる気がするの。フルン。窯",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_riddle_hint_002": {
+      "text": "でも、その前の言葉が読めない。いちばん下の、なぞなぞの行と同じ字に見えるんだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_riddle_hint_006": {
+      "text": "なぞを覚えてるのは、ラシードさんだけ。……スフィンクスの前でなら問うてもいい、って言ってたよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hotel_riddle_hint_004": {
+      "text": "行ってみよう、ギザへ。なぞなぞが解けたら、この行も、きっと読める",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_001": {
+      "text": "預けたの、ハーゼムさんだよ。なくしそうだからって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_002": {
+      "text": "見てて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_003": {
+      "text": "フルン。……窯",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_004": {
+      "text": "それから、その前の字。いちばん下の、なぞなぞの行と同じ書き方なの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_005": {
+      "text": "……毎朝",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_006": {
+      "text": "舟の腹から、出た金は。毎朝、窯の腹から",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_007": {
+      "text": "……毎朝、窯の腹から",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_008": {
+      "text": "うん。……ありがとう。今日は、まだ決めない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_009": {
+      "text": "ありがと。……ハーゼムさん、これ、もう少し、わたしが預かってていい？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_010": {
+      "text": "今の顔。……ちょっと、いやな感じがした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_third_reading_012": {
+      "text": "ううん。疲れてるだけだよね。サラーハさんに返す約束、今月の末だもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_001": {
+      "text": "気持ちの上で、ごちそうさま",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_002": {
+      "text": "……結び目が、違う",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_003": {
+      "text": "……今の、少し悲しかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_004": {
+      "text": "うん。……ありがとう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_005": {
+      "text": "ハーゼムさん。返して、って言う前に。……ハーゼムさんから、言うことない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_006": {
+      "text": "ハーゼムさん。……わたしたち、待ってるから。ハーゼムさんの口から、聞きたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_007": {
+      "text": "待って。……怒ってくれて、ありがとう。でも、先に、ハーゼムさんの口から聞きたいの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_008": {
+      "text": "ハーゼムさん。返して、って言う前に。……言うこと、ない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_009": {
+      "text": "どうして",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_010": {
+      "text": "これは、ハーゼムさんの。目、上手に描けてるよ。……乾くまで、触らないほうがいいけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_hazem_swap_011": {
+      "text": "開けるかどうかは、わたしが決める。……でも、開けるときは、ハーゼムさんにも、そばにいてほしい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_024": {
+      "text": "ふつうに書いてあったら、ハーゼムさん、読んだ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_025": {
+      "text": "はい。だから、運びます。空っぽでも。……ここまでのことが、全部入ってるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_026": {
+      "text": "ねえ。あなたの舟も、出して",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_027": {
+      "text": "行って、帰ってこられる。……今度は、たとえ話じゃなくて、ほんとに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_028": {
+      "text": "焼きたて、半分こしよう。……恋人っぽいこと、一回やってみたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_029": {
+      "text": "冷めたら、昨日のパンなんだって。だから、今、食べよう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_030": {
+      "text": "わたしたち、旅の連れだったね。最後まで、いい連れでした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_031": {
+      "text": "焼きたて、半分こ。……連れの分",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_034": {
+      "text": "返事、まだだったね。……もう少しだけ。言う場所は、もう決めてあるの。ちゃんと、わたしから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_032": {
+      "text": "その前に、焼きたて。冷めたら、昨日のパンだから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_035": {
+      "text": "この旅は、ずっと舟に連れていってもらったね。次の旅は、行き先から、わたしが決める",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_epilogue_033": {
+      "text": "……まずは、焼きたてを半分こ。決めるのは、それから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_001": {
+      "text": "サバーフ・イル＝ヘール",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_002": {
+      "text": "返事、覚えてる？　光の朝を、ってやつ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_020": {
+      "text": "おはよう、って意味。返すときは、サバーフ・インヌール。光の朝を、だって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_021": {
+      "text": "はい、一枚。……半分こじゃなくて、一人一枚。今日は、そういう気分",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_022": {
+      "text": "川の上では、待ってって言ったよね。待たせて、ごめん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_023": {
+      "text": "川の上だと、舟のたとえ話ばっかりになりそうで。だから、洗濯物の横にしたの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_024": {
+      "text": "たとえ話、なしで言うね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_025": {
+      "text": "好き。……あなたの隣で、この先も旅をしたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_026": {
+      "text": "知ってた。……うそ、知らなかった。ずっと、だったんだ。待たせたの、わたしだけじゃなかったんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_027": {
+      "text": "だめ。……うそ。好き。はい、二回目。三回目は、あなたが先に言ってから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_011": {
+      "text": "うなずくだけ？　……ふふ、いいよ。顔に全部、書いてある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_033": {
+      "text": "……パン、冷めちゃった。冷めたら昨日のパンだって、パン屋さんに怒られちゃう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_029": {
+      "text": "一晩、考えたの。……ちゃんと考えた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_030": {
+      "text": "好きって言えば、きれいに終わる。でも、それは、わたしの本当の続きじゃなかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_015": {
+      "text": "恋人としては、今は、一緒にいられない。これが、わたしの答え",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_016": {
+      "text": "この旅で隣にいてくれたのは、本当にうれしかった。それは、答えとは別に、ちゃんと本当",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_031": {
+      "text": "うん。……ここに来るまで、階段、三回くらい引き返したんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_032": {
+      "text": "うん。……そう言ってくれるの、助かる。冷めたら、昨日のパンだもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_answer_019": {
+      "text": "それ、わたしが言おうと思ってたのに。……うん。いつもどおり、朝のシャイから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_001": {
+      "text": "広い……。街の真ん中なのに、外の音が遠いね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_002": {
+      "text": "あ、見て。あの塔",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_005": {
+      "text": "……あつっ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_006": {
+      "text": "近いほうが、いいでしょ。……あつ、あつっ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_003": {
+      "text": "階段が、外にある。……内側に作り忘れたのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_guide_004": {
+      "text": "冗談。でも、どうしてこういう形にしたんだろう。気になる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_018": {
+      "text": "井戸、ですか？　まだです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_004": {
+      "text": "えっと……どっちでも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_006": {
+      "text": "ふふ。言い訳から、こんな大きな塔が",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_019": {
+      "text": "わたしは、どっちでも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_020": {
+      "text": "待ってください。『作られた』って……この井戸、いちばん最初は、どんな話の中に出てくるんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_021": {
+      "text": "恋の話より前から、ここにあるなら……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_022": {
+      "text": "井戸と、この丘の話……。いちばん古い話は、どれだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_023": {
+      "text": "え……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_024": {
+      "text": "……塔の話、ほんとは先に聞きたかった。井戸にも、ほんとは来たかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_025": {
+      "text": "どっちでも、じゃなかったの。……今さらだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_026": {
+      "text": "……わたしの顔でした。思ったより、困った顔",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_027": {
+      "text": "……うん。言ったら、思ったより、すっきりした。ちょっと恥ずかしいけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_028": {
+      "text": "うん。空港には、もう間に合わないのにね。……でも、走りたくなるの、分かる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_029": {
+      "text": "聞かなくていい。……今度は、聞かれる前に言うから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_ibn_tulun_030": {
+      "text": "……足の裏、まだ熱い。さっきの中庭の",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_001": {
+      "text": "ねえ。あの塔、上ってみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_002": {
+      "text": "……今の、『どっちでも』じゃなかったよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_003": {
+      "text": "わ……。上から見ると、カイロって、塔だらけなんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_010": {
+      "text": "モナさん、もう飛んだかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_011": {
+      "text": "……さっきの井戸。わたしの顔しか映らなかったの、ちょっと悔しい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_012": {
+      "text": "だから、帰りに、もう一回のぞいていかない？　今度は、一人じゃなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_007": {
+      "text": "うん。一緒に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_013": {
+      "text": "ううん。一人でのぞくのは、もうやったから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_009": {
+      "text": "……内緒",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_climb_001": {
+      "text": "先に行くね。……足音、聞いててよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_climb_002": {
+      "text": "今の、そろってたね。……そろえようとしたの、気づいた？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_climb_003": {
+      "text": "急に来るんだね、風。……手すり、なかったの、忘れてた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_ibn_tulun_minaret_climb_004": {
+      "text": "ゆっくりでいいよ。……わたし、先に景色を見ちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_001": {
+      "text": "あ……。スカーフ、わたしも持ってきたんだ。鞄の底に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_002": {
+      "text": "でも、巻き方がよく分からなくて。借りたほうが、ちゃんとして見えるのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_003": {
+      "text": "うん……そうだね。今日は、借りる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_004": {
+      "text": "借り物って、なんだか背筋が伸びるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_005": {
+      "text": "……変にならないかな。でも、せっかく持ってきたし。やってみる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_006": {
+      "text": "……自分のを、巻きたい。うまくできるかは、別だけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_scarf_007": {
+      "text": "どう？　……あ、言わなくていい。たぶん、ちょっと曲がってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_cairo_guide_001": {
+      "text": "門だけで、ビルみたい……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_cairo_guide_002": {
+      "text": "中では、少し離れて歩くね。……そのほうが、ちゃんと見られる気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_cairo_guide_003": {
+      "text": "この棺の人のために、こんなに大きな建物を……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_cairo_guide_004": {
+      "text": "お城、すぐそこだね。こんなに近いと、落ち着かなさそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_cairo_guide_005": {
+      "text": "祈る場所の屋上から、お城を……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_001": {
+      "text": "おばあさまが？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_002": {
+      "text": "はい。すごく、ちゃんとしてます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_003": {
+      "text": "わたし、変じゃない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_004": {
+      "text": "……ううん。これでいい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_005": {
+      "text": "わたし、変じゃない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_006": {
+      "text": "床屋さんの門。学校の門なのに、急に暮らしの匂いがするね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_007": {
+      "text": "アマルさんの、ひいおじいさんも、ここに……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_012": {
+      "text": "あの……わたしからも、おばあさまに一つ聞いていいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_013": {
+      "text": "ひいおじいさんは、スープの門のスープ、おいしかったって言ってましたか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_014": {
+      "text": "毎朝……。まずいのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_008": {
+      "text": "はい、さっき。大きな丸屋根の下に、棺がありました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_015": {
+      "text": "じゃあ、ほんとかもしれないまま、見上げていいんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_010": {
+      "text": "明日は、何の話をするんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_islamic_cairo_battle_011": {
+      "text": "おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_001": {
+      "text": "アマルさんのおばあちゃん、この壁はピラミッドの石でできてる、って聞いたんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_002": {
+      "text": "ねえ。ピラミッドって、昔は、白くてつるつるの石で、全部覆われてたんでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_003": {
+      "text": "今は、段々のでこぼこ。……じゃあ、あの白い石は、どこへ行っちゃったんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_004": {
+      "text": "わたしに聞く？　……うーん。誰かのおうちの、台所の床、とか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_005": {
+      "text": "毎朝、知らない人に踏まれてるピラミッド。……ちょっと、いいね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_006": {
+      "text": "うん。答えは、ギザに取っておく。……先に調べたら、ずるい気がするし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_007": {
+      "text": "……おばあちゃんと、同じこと言ってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_008": {
+      "text": "分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_009": {
+      "text": "なくなったんじゃなくて、どこかで、別の物になってるのかも。……金も、そうだったりして",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_islamic_casing_010": {
+      "text": "……なんてね。言ってみただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_el_khalili_guide_007": {
+      "text": "あの晩とは、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_el_khalili_guide_005": {
+      "text": "今の、見た？　歩いただけで、値段が下がった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_el_khalili_guide_006": {
+      "text": "あの晩のわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_039": {
+      "text": "……うん。今度は、確かめるためじゃなくて、だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_020": {
+      "text": "確かめるって……買った人の舟だよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_021": {
+      "text": "割ってません。……あの、あの工房の舟、ほかに誰が買ったか、教えてもらえませんか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_022": {
+      "text": "……一艘も？　ほんとに、全部？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_023": {
+      "text": "……違う。数えられるものが、どこかにあったはず",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_024": {
+      "text": "ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_025": {
+      "text": "ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_026": {
+      "text": "十。……十二艘じゃなくて、十艘です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_027": {
+      "text": "……売約済み",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_028": {
+      "text": "誰に、ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_029": {
+      "text": "……それは、いちばん高い値段ですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_030": {
+      "text": "ハーゼムさん……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_031": {
+      "text": "……これも、同じ工房の舟だ。目が、同じ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_032": {
+      "text": "……音を聞くのも、やめとこう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_033": {
+      "text": "誕生日の朝に、娘さんが、最初に振るんだと思う。それ、取っちゃだめだよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_034": {
+      "text": "うん。……先に言ってくれて、ありがと。わたしも、そう言おうと思ってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_035": {
+      "text": "……わたしが決めていいなら",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_036": {
+      "text": "アドリーさん。それ、そのまま包んでおいてください。誕生日の朝まで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_037": {
+      "text": "中に何が入ってても、入ってなくても、それは娘さんへの贈り物だから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_038": {
+      "text": "……「金の舟」って、わたしの舟のことだよね。たぶん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_khan_el_khalili_battle_press_001": {
+      "text": "店先には、ない。……でも、店先にないことと、全部売れたことは、同じなのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_001": {
+      "text": "全部灯ったら、すごそう……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_007": {
+      "text": "違います……。金なんて、入ってません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_002": {
+      "text": "今は、ラマダンじゃないですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_003": {
+      "text": "同じ色だ。……小さいのに、ちゃんと全部ある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_004": {
+      "text": "壁が、模様になった……。ありがとうございます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_005": {
+      "text": "夜、部屋で灯したら、壁が全部、模様になりそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_glow_001": {
+      "text": "あ、星……。ねえ、あの星の模様、どれから出てるの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_glow_002": {
+      "text": "角の数も、向きも、見てたんだ。……わたし、星の角を指で数えてたのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_glow_003": {
+      "text": "六つと八つ、間違えるよね。三日月も、向きが逆なだけで別の模様だし。……わたしも、最初は六つだと思った",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_fanous_glow_004": {
+      "text": "ほら、揺れるのを見てれば分かるよ。……当てずっぽうじゃないよ、見てただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_001": {
+      "text": "アフワ？　コーヒーのこと？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_002": {
+      "text": "お店の名前を注文したみたいで、ちょっと楽しい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_003": {
+      "text": "お城の坂の下で飲んだのと、同じ色。……乾杯は、しないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_012": {
+      "text": "……あ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_013": {
+      "text": "下りの舟だ。……帆を下ろした、北へ帰る舟",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_014": {
+      "text": "カリームさん。あの舟、振ったら、音、しますか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_015": {
+      "text": "十二艘のうちの、一艘。……会えたね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_016": {
+      "text": "……逃げよう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_023": {
+      "text": "ムーサさんは、悪い人じゃない。でも、この舟は、まだ誰にも渡したくない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_017": {
+      "text": "悪い人じゃないと思う。でも、この舟は、まだ誰にも渡したくない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_018": {
+      "text": "……跳べた。わたし、屋根と屋根の間、跳べた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_019": {
+      "text": "今の、近かった……！　敷布、ごめんなさい……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_020": {
+      "text": "上ばっかり見てると、下の階段は見えないんだよ。……さっき屋根に出た時、見つけといたの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_021": {
+      "text": "屋根の上、走っちゃった。……旅に来て、屋根の上",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_022": {
+      "text": "ムーサさん、見せてって言っただけなのにね。……あとで、ちゃんと見せてあげてもいいかな。追いかけないって、約束してくれたら",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_rumor_001": {
+      "text": "えっ……どうして知ってるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_rumor_002": {
+      "text": "入ってません！　振っても、音もしないし……たぶん、入ってないです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_rumor_003": {
+      "text": "訂正したら、もっと本当っぽくなっちゃった……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_khan_ahwa_rumor_004": {
+      "text": "伝えなくていいです……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_001": {
+      "text": "ここ、来たかったの。……今夜は、わたしが誘ったんだからね。案内も、わたしがする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_002": {
+      "text": "夜なのに、昼より人が多いみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_031": {
+      "text": "わっ、重……っ！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_032": {
+      "text": "え、わたしたちが？　……もう、持っちゃってるけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_033": {
+      "text": "……じゃあ、前を持つね。どっちが重いのか、分からないけど。後ろ、お願い",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_034": {
+      "text": "だめだめ、それ売り物！　……じゃなかった、預かり物！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_035": {
+      "text": "ねえ。わたしたち、なんで運んでるんだろう。知らない人の布を、知らない門まで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_036": {
+      "text": "笑わせないで。今、ほんとに落としそう……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_037": {
+      "text": "運び賃は、カルカデ一杯ずつね。二人分、ちゃんと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_038": {
+      "text": "降りてもいい、って……。わたし、そんなに嫌そうな顔してた？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_039": {
+      "text": "降りないよ。……顔、気をつける",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_040": {
+      "text": "降りないよ。今ここで降りたら、布の前が空いちゃう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_041": {
+      "text": "楽しい、かな。わたし、半分くらいは、断れなかっただけかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_042": {
+      "text": "うん。……わたしも。知らない町で、知らない人に頼まれごとをしてるの、ちょっと誇らしい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_043": {
+      "text": "あ、カルカデ。……手がふさがってて、飲めない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_044": {
+      "text": "ルクソールの神殿の門より、ずっと狭いね。……そのかわり、人がぎゅうぎゅう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_045": {
+      "text": "え？　でも、明日の仕立てに間に合わないって……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_046": {
+      "text": "七百年たっても、通りがかりに運ばせる人がいる……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_047": {
+      "text": "帰りも……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_048": {
+      "text": "……そう言うと思った。いいけど、帰りは、そっちが前ね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_049": {
+      "text": "うん。行きは、前と後ろだったから……帰りは、横に並べるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_050": {
+      "text": "え、わたしが決めるの？　……えっと、じゃあ、持って帰ります。……持って帰ります",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_051": {
+      "text": "今日は、持ちません。……ハナーンさんに、自分で取りに来てくださいって、伝えてもらえますか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_052": {
+      "text": "……断れた。断っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_053": {
+      "text": "それ、ぜったい払ってもらえないやつ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_054": {
+      "text": "運び手の印。……帰りも、これで持てるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_muizz_street_055": {
+      "text": "腕が、まだ布の重さを覚えてる。……明日も、ちょっと残ってそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_001": {
+      "text": "……サイードさんは、言わないんだと思う。誰かと約束してる人の、背中",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_002": {
+      "text": "だから、毎朝のパン、じゃりってしないんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_003": {
+      "text": "……その金が、まだ金の形をしてるなら、ですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_004": {
+      "text": "手がかり帳、見せて。……つながる気がするの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_005": {
+      "text": "どこに、じゃなくて……いつ、の話かも。金が舟を出た年と、何かが始まった年",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_006": {
+      "text": "工房の注文帳。二〇一一年、上り1の船体を、弟子が縫い直した",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_007": {
+      "text": "この店の看板。創業、二〇一一年",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_008": {
+      "text": "十五年前に、弟子が上り1の腹を開けた。同じ年に、この窯ができた。舟と同じ目の印の、パン屋さん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_009": {
+      "text": "舟の腹から出た金は、毎朝、窯の腹から。……手紙に書いてあったとおりなの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_010": {
+      "text": "金は、どこかに隠してあるんじゃない。……この窯になったんだよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_bakery_011": {
+      "text": "パンにも道がある、って。……あれ、冗談じゃなかったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_001": {
+      "text": "けっこう、揺れるんですね。よろしくお願いします",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_002": {
+      "text": "先に乗って。落ちたら、ちゃんと笑ってあげるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_030": {
+      "text": "……その舟。もしかして、ハーン・ハリーリの露店の",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_031": {
+      "text": "十二艘のうちの、一艘……。こんな所で、泳いでた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_032": {
+      "text": "……ぷかぷか。おなかに金が入ってたら、こんなに軽く浮かないよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_033": {
+      "text": "あ、わたしの舟と、そっくり。舳先に、目があって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_034": {
+      "text": "くわしいんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_003": {
+      "text": "流れに逆らって、進むんですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_004": {
+      "text": "あの世でも、行って、帰ってくるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_035": {
+      "text": "……ハーゼムさんも、同じことを言ってた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_005": {
+      "text": "……あの。わたし、舵を持ってみてもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_006": {
+      "text": "わっ、重い……。見てるだけ？　ちょっとくらい、手伝ってくれてもいいのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_007": {
+      "text": "見てて。……ほら、まっすぐ。わたし、今、船を動かしてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_008": {
+      "text": "……あ、待って。一回、ひとりでやってみたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_009": {
+      "text": "ありがとう。……今の、言えてよかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_010": {
+      "text": "……二人で持つと、軽いね。軽すぎて、どっちが動かしてるのか分からない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_011": {
+      "text": "そうだね。いきなり持って、ぐるっと回ったら困るもんね。……早く、持ちたいんだけどな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_012": {
+      "text": "ほんとに逆に行った……！　面白い。もう一回",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_013": {
+      "text": "ヤッラ。……ヤッラ？　ヤッラ！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_036": {
+      "text": "ほら、急いで。綱、しっかり持って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_015": {
+      "text": "今の「ヤッラ」、さっきのと違いましたね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_037": {
+      "text": "どこまで……ですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_038": {
+      "text": "奥さんには、話したんですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_018": {
+      "text": "帰りは、何もしなくても帰れるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_019": {
+      "text": "任せるのって、楽で……ちょっと、怖いね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_020": {
+      "text": "北にしか……。うん、そういうことじゃ、なかったんだけどな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_021": {
+      "text": "川の話じゃなくて、わたしの話。……ううん、いいの。言い方が下手だった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_022": {
+      "text": "北にしか……。ふふ、迷子にならない道なんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_023": {
+      "text": "じゃあ、今日は任せる。川にも、あなたにも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_024": {
+      "text": "漕いだら、早く着いちゃう。……もう少し、このままがいい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_025": {
+      "text": "櫂、どこにあるの。……でも、そう言ってくれるの、ちょっと安心する",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_026": {
+      "text": "流されるのは、得意なんだよね、わたし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_027": {
+      "text": "……だから、ちょっと怖いの。気づいたら、自分で決めてないことが多いから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_028": {
+      "text": "うん。たまには、流されるのもいいね。一緒なら",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nile_felucca_039": {
+      "text": "シュクラン、アッバースさん。……さっきの話、陸では言いません。奥さんに笑われないように",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_nile_felucca_wind_001": {
+      "text": "わたしも、舵で合わせたんだよ。……二人で、風をつかまえた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_nile_felucca_wind_002": {
+      "text": "……舵、離さなかったよ。えらいでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_nile_felucca_wind_003": {
+      "text": "帆が、怒ってるみたいだった。……次は、わたしが「今」って言ってあげようか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_nile_felucca_wind_004": {
+      "text": "取られちゃったね。……でも、わたしの舵は、ちゃんと合ってたでしょ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_036": {
+      "text": "今日は、わたしが誘ったんだからね。……あの船に、もう一回乗りたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_037": {
+      "text": "今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_038": {
+      "text": "見てきました。ルクソールでも、風は北から来てました。船長さんが、行きは風に頼め、帰りは川に頼めって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_039": {
+      "text": "あなたが綱で、わたしが舵。……ほら、ちゃんとまっすぐ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_040": {
+      "text": "でしょ。……でも、今日は、舵のことで褒められに来たんじゃないんだけどな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_041": {
+      "text": "ねえ。あなたの舟も、出して",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_042": {
+      "text": "わたしのは、南へ行く舟。あなたのは、北へ帰る舟。……二つそろうと、行って、帰ってこられるんだって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_043": {
+      "text": "わたしのは、南へ行く舟。帰りの舟は、持ってないの。……でも、帰り道に、誰かがいてくれたらいいなって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_044": {
+      "text": "……ううん。舟の話じゃなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_045": {
+      "text": "あなたが好き。たとえ話でごまかさないで、ちゃんと、わたしから言いたかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_016": {
+      "text": "……うん。知ってた、って言いたいけど。聞けて、よかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_017": {
+      "text": "怖かったの、本当だから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_046": {
+      "text": "……今、どっちが舵を持ってるのか、分からないね。分からなくていいか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_047": {
+      "text": "また舟の話。……ずるい。わたしが、やめたのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_048": {
+      "text": "……でも、うれしい。ちゃんと、帰ってきてね。わたしのところに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_049": {
+      "text": "……ううん。舟の話で、ごまかしたくない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_050": {
+      "text": "でも、まだ、ちゃんとした言葉にならないの。言いたいことは、ここまで来てるのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_051": {
+      "text": "逃げてるんじゃないよ。決めたら、自分で言うから。……だから、少しだけ、待ってて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_026": {
+      "text": "うん。……ありがとう。待たせるのに、ありがとうって、変だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_027": {
+      "text": "分かった気になってるでしょ。……当たってるかどうかは、教えない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_028": {
+      "text": "うん。……そう言ってくれるから、ちゃんと決めたくなる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_052": {
+      "text": "……舟の話なら、いくらでもできるのにね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_030": {
+      "text": "あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_031": {
+      "text": "分からないまま、好きって言いたくないの。その言葉は、軽くしたくないから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_053": {
+      "text": "うん。言うの、ちょっと勇気がいった。聞いてくれて、ありがとう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_033": {
+      "text": "うん。それは、迷わないで言える。……行きたい所、もう一個あるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_confession_054": {
+      "text": "なにそれ。……でも、ちょっと元気出た。一艘でも、ちゃんと浮くもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_034": {
+      "text": "大エジプト博物館の入口で、あの大きな石の王さまを見たでしょ。その王さま本人が、ここにいるんだって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_002": {
+      "text": "像じゃなくて、本人。……ちょっと、緊張する",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_003": {
+      "text": "怖くなったら、袖をつかむかも。先に言っておくね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_004": {
+      "text": "思ってたより、ずっと小さい。あの見上げるほどの像と、同じ人なんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_035": {
+      "text": "見世物みたいに見ちゃ、いけないよね。でも、目をそらすのも、違う気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_036": {
+      "text": "……ちゃんと見て、ちゃんと帰る。それだけにする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_037": {
+      "text": "……あ。つい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_038": {
+      "text": "あ、日本の……よその家に上がるときの、挨拶みたいなもので",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_039": {
+      "text": "あの、一つだけ。この王さまって、パスポートを持って、飛行機でパリへ行ったんですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_040": {
+      "text": "……いま、吐きましたね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_041": {
+      "text": "……よく、聞かれるんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_042": {
+      "text": "それ、同じ質問が一つ増えるだけだから……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_043": {
+      "text": "じゃあ、聞いたのは二人で一回。……それなら、少しはまし？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_044": {
+      "text": "待って。わたしが聞いたんだから、頭を下げるのは、わたし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_045": {
+      "text": "……何か言ってよ。一人で恥ずかしいの、つらいんだから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_020": {
+      "text": "三千年たっても、引っ越しは書類なんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_046": {
+      "text": "……出よっか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_047": {
+      "text": "ちゃんと見て、ちゃんと帰る、って言ったのに。……笑うところじゃなかったかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_048": {
+      "text": "書類のこと、だったけど……王さまの前で言うことじゃなかったかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_049": {
+      "text": "そうだよね。笑ったのは、書類の山。王さまじゃない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_050": {
+      "text": "そうかな。……王さまに聞けないから、分からないよ。それが、ちょっと引っかかる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_051": {
+      "text": "うん。笑ったのは、書類の山のほう。王さまのことじゃない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_052": {
+      "text": "それに、ちゃんとお辞儀はしたし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_053": {
+      "text": "戻ったら、また何か言っちゃいそう。……今日は、外からにしよう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_054": {
+      "text": "うん。……ううん、ちょっと待って。戻るなら、ちゃんと真面目な顔を作ってからにする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_055": {
+      "text": "え……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_056": {
+      "text": "三千年たっても、引っ越しは書類なんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_057": {
+      "text": "笑っちゃって、お邪魔しました、の分。……これで、ちゃんと帰れる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_058": {
+      "text": "大砲で迎えられる引っ越し、いいな。わたしの引っ越しは、段ボールとガムテープだった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_nmec_059": {
+      "text": "……次に引っ越すときは、大砲はいいから、誰か一人、入口にいてくれたらいいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_saqqara_taxi_001": {
+      "text": "渋滞と、顔見知り……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_saqqara_taxi_002": {
+      "text": "あつっ……。でも、おいしい。豆の味が、ちゃんとする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_saqqara_taxi_003": {
+      "text": "あの、前……前、見てください",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_saqqara_taxi_004": {
+      "text": "じゃあ、いただきます。……そら豆って、こんなに香ばしくなるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_trip_saqqara_taxi_007": {
+      "text": "今の、息子さんの道ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_001": {
+      "text": "扉、いっぱいあるね。……どこから入るんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_002": {
+      "text": "十四回まちがえて、十五回目で入れるの？　……誰のための扉なんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_003": {
+      "text": "石なのに、草と木のふりをしてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_004": {
+      "text": "石で建てるのに、まだ慣れてなかったのかな。それとも、慣れた形のまま建てたかったのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_005": {
+      "text": "階段だ……。ピラミッドって、最初は階段だったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_006": {
+      "text": "わっ……！　誰か座ってる。目が、合った",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_007": {
+      "text": "ずっと、ここから外を見てたんだ。……今日は、わたしたちが見られてるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_guide_008": {
+      "text": "あ、今の光、きれい。帰る前に、あの扉の写真を撮っておきたいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_020": {
+      "text": "えっ……！　だ、大丈夫ですか！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_021": {
+      "text": "よかった……。倒れてるのかと思いました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_022": {
+      "text": "三人しか読まないのに、こんなに？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_023": {
+      "text": "四人目、わたしじゃだめですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_024": {
+      "text": "ガイドさんは？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_025": {
+      "text": "……わたしが、あっちで相手をします。壁から離れた所で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_026": {
+      "text": "知らないけど、案内してる顔なら、できます。……答えは、ハーテムさんが下から教えて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_027": {
+      "text": "はーい、こちらでーす！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_028": {
+      "text": "本物のイムホテプは、悪役じゃないんです。王さまの、すごく偉い部下で、たぶん、この階段のピラミッドを建てた人！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_029": {
+      "text": "映画は、石で建てることを始めた人の名前を、ミイラに付けちゃったんです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_030": {
+      "text": "……だ、そうです！　大臣で、設計した人！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_031": {
+      "text": "ジェセル王のために、すごくがんばった人。……たぶん、いい人！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_032": {
+      "text": "生きてる人のための建物じゃないんだって。王さまが死んだあとも、ずっと、若返りのお祭りをするための……舞台のセット！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_033": {
+      "text": "それにね、ここの職人さんは、誰も見に来ない所を、いちばん丁寧に作ったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_034": {
+      "text": "……だ、そうです！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_035": {
+      "text": "あ……。離しておくはずが、連れてきちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_036": {
+      "text": "……本物の呪いの文は、あっちの古い役人たちのお墓にあるそうです。ツタンカーメンのお墓じゃなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_037": {
+      "text": "泥棒じゃなくて、お墓の世話をする神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_038": {
+      "text": "……あ、神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_010": {
+      "text": "それって……「ちゃんと掃除しないと、たたります」？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_039": {
+      "text": "掃除当番への、張り紙みたいなものかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_052": {
+      "text": "わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_053": {
+      "text": "それで、知らないおばあさんの手紙を追いかけて、ルクソールまで行って。……とうとう、舟のおなかまで開けちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_040": {
+      "text": "わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ。それで、知らないおばあさんの手紙の続きを追いかけてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_041": {
+      "text": "……それで、ルクソールまで行っちゃったし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_042": {
+      "text": "わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘、なんとなく買っちゃったし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_043": {
+      "text": "……なんとなくって、けっこう大事だと思う",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_014": {
+      "text": "軽くても、ここまで来たのは本当でしょ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_044": {
+      "text": "……光、なくなっちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_045": {
+      "text": "答えた人の、取り分",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_046": {
+      "text": "……わたしの、初めてのお給料、かな。半分は、声の分だけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_015": {
+      "text": "あ。……ねえ、あれ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_047": {
+      "text": "タクシーの運転手さんの、おすそわけの、おすそわけです。……光のおわびも、少し",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_048": {
+      "text": "わたしだけの案内？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_017": {
+      "text": "王家の谷……。行ったのに、気づかなかった。あの谷のどこかに、その人の墓もあるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_018": {
+      "text": "王家の谷って、ルクソールの？　夜行列車で行ける、あの谷",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_049": {
+      "text": "……来ないで、って言われちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_050": {
+      "text": "じゃあ、明後日なら？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_051": {
+      "text": "サッカラに？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_serdab_001": {
+      "text": "毎日、誰かが来て、香をたいて、お供えをして。王さまは、この穴から、それを見てたんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_serdab_002": {
+      "text": "でも、お供えに来る人のほうからは、王さまの顔は見えなかった。……見られてるって、知ってたのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_serdab_003": {
+      "text": "見えない所から、ずっと見てる人もいるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_serdab_004": {
+      "text": "そういえば、サイードさん。毎朝、帰る前に、一度だけ振り返るの。……誰を見てるんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_saqqara_serdab_005": {
+      "text": "……この子の目は、前を向いてるだけ。……たぶんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_serapeum_guide_001": {
+      "text": "ここから、地面の下に入るんだ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_serapeum_guide_002": {
+      "text": "聖なる牛の、お墓なんだって。アピスっていう牛",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_serapeum_guide_003": {
+      "text": "牛のために、こんなに大きなお墓。……どんな牛だったんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_serapeum_guide_004": {
+      "text": "でも、上から見たら、ただの砂だったよね。こんな所、誰が、どうやって見つけたんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_001": {
+      "text": "あの……よかったら",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_002": {
+      "text": "ここ、日本の案内の本にも載ってました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_main_saqqara_battle_001": {
+      "text": "えっ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_003": {
+      "text": "たしか、百……何ページかでした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_004": {
+      "text": "何を、探してるんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_005": {
+      "text": "マリエットさん……。博物館の庭の、お墓の人だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_006": {
+      "text": "マリエットさん……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_007": {
+      "text": "知らない人……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_008": {
+      "text": "……IDA？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_009": {
+      "text": "イダさん、きっと若い女の人で、新婚旅行の予定だったんですよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_010": {
+      "text": "……ありません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_011": {
+      "text": "署名も……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_012": {
+      "text": "ほとんど、知らないです。……ここを掘りに、エジプトへ来た人なんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_013": {
+      "text": "ふふ。パン、忘れちゃうんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_014": {
+      "text": "でも、本を探してた人が、どうして地面の下に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_015": {
+      "text": "また、砂から出てくるスフィンクスだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_016": {
+      "text": "砂の上に、顔だけ出てたんだ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_017": {
+      "text": "わ……。これ、全部、一つの石……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_018": {
+      "text": "……わたしは、そう思いたくないです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_019": {
+      "text": "はい。だから、確かめさせてください。今度は、出典つきで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_020": {
+      "text": "言葉の、行き先……。どこかへ出ていった跡が、残ってる紙は",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_021": {
+      "text": "……今、外しましたね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_022": {
+      "text": "え……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_023": {
+      "text": "……ここ、みたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_024": {
+      "text": "……イダさん、ちょっと会ってみたかったな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_025": {
+      "text": "えっ。あの人が、持ち主かもって……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_026": {
+      "text": "新婚旅行の仮説、外れて、ちょっと残念。……でも、アイーダのほうが、いい話かも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_027": {
+      "text": "……まだ、内緒",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_033": {
+      "text": "でも、手紙の分からない所も、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_029": {
+      "text": "でも、この舟がどこから来たのかも、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_030": {
+      "text": "ほんとだ。……マリエットさんの日誌も、どこかで、誰かをこんなふうに見てるのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_031": {
+      "text": "待っててくれて、ありがと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_special_c_serapeum_032": {
+      "text": "ねえ。壁の彫りを写してたハーテムさんに日誌の話をしたら、探しに行っちゃいそうだね。論文、そっちのけで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_063": {
+      "text": "明るいときに見上げた顔、ですよね。……暗いと、知らない人みたいです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_064": {
+      "text": "明るいときに会いに行った顔なのに。暗いと、ちょっと偉そう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_029": {
+      "text": "……声、大きい。お腹のほうに響く",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_030": {
+      "text": "……ずっと、自分の話ばっかり。たしかに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_031": {
+      "text": "語りの言葉は、十の中から選べるんだって。……でも、聞いてくれる耳は、一つもないみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_032": {
+      "text": "昔の旅の人が書いてるの。神官が頭の中に入って話すと、スフィンクスがしゃべってるみたいだったって。本当かは分からないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_033": {
+      "text": "頭のてっぺんの穴は、百年くらい前に、ふたをされちゃった。……だから、今は外からしか入れないね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_034": {
+      "text": "……ねえ。わたしが答えちゃ、だめかな。スフィンクスの代わりに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_035": {
+      "text": "スフィンクスの前では、ラシードさんがスフィンクスの代わりに問いを出したでしょ。……今度は、わたしが答える番",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_036": {
+      "text": "……背中を押されると、急にこわくなる。声が震えても、笑わないでね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_037": {
+      "text": "言ったね。……見てて。ちゃんと、それっぽくやるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_038": {
+      "text": "分かってる。でも、黙ってたら、あの子、ショーが終わるまで待つんだよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_039": {
+      "text": "嘘になるなら、わたしの嘘にする。あなたは、知らない顔してて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_040": {
+      "text": "嘘……。そっか、そうだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_041": {
+      "text": "じゃあ、すぐ嘘だって分かる嘘にする。あの子が笑えるのだけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_042": {
+      "text": "や、やめて、笑っちゃう……！　低い声、出せなくなる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_043": {
+      "text": "……それ、いい。スフィンクスの頭の中は、ここね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_044": {
+      "text": "……サルマ。質問を、言いなさい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_045": {
+      "text": "落とした。ずっと、昔に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_046": {
+      "text": "毎晩。だから、夜になると、光に探してもらっている",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_047": {
+      "text": "くしゃみを、する。何千年ぶりの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_048": {
+      "text": "……スフィンクスも、叱られる。今夜は、ここまで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_049": {
+      "text": "……今の、わたしより、ずっとうるさかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_050": {
+      "text": "……ねえ。わたしのスフィンクス、どうだった？　正直に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_051": {
+      "text": "こわかった……？　わたし、やさしくしたつもりだったんだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_052": {
+      "text": "あの子、こわがってなかったよね？　……なかったよね？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_053": {
+      "text": "……砂、まだ払ってもらってません",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_054": {
+      "text": "……ふふっ、だめ。何千年分の苦情って、自分で言って笑っちゃう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_055": {
+      "text": "うん、とっさに。……あの子、明日の夜も、光が鼻を探してるって思って見るのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_056": {
+      "text": "ちょっと、言いすぎたかも。くしゃみは、とくに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_057": {
+      "text": "出たの！　自分でもびっくりした。頭の中に、誰かいたのかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_058": {
+      "text": "……わたしだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_059": {
+      "text": "……そんなふうに言われると、恥ずかしい。半分は、わたしがやってみたかっただけだよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_060": {
+      "text": "……うん。手のひらに書いてくるくらい、聞いてほしかったんだもん。見てられなかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_061": {
+      "text": "……答えるのって、案外どきどきするね。今度、わたしが何か言うときは、ちゃんと最後まで聞いてね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_sound_and_light_062": {
+      "text": "スフィンクス、明日の夜も、鼻を探してもらうんだね。……お疲れさま",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_morning_003": {
+      "text": "三十七枚……。これ、全部、手で書いたんですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_morning_002": {
+      "text": "わたしたちも、ダハシュールは初めてです。おあいこですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_out_leg_001": {
+      "text": "読む声と、話す声、ぜんぜん違いますね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_out_leg_005": {
+      "text": "上と下……。あ、知ってます。南が上、なんですよね。川上だから。ルクソールの駅で、問題に出されました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_out_leg_004": {
+      "text": "上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_out_leg_002": {
+      "text": "上と下？　地図だと、どっちが上なんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_out_leg_003": {
+      "text": "今のは、話す声でした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_001": {
+      "text": "ターレクさん。……話したいこと、ありそうな顔ですけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_002": {
+      "text": "二体で一組……？　じゃあ、もう一体って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_003": {
+      "text": "会ってきました。入ってすぐの所で、ずっと見上げてた。……あの王の、相棒なんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_004": {
+      "text": "じゃあ、博物館に行ったら、相棒に会えるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_005": {
+      "text": "大きすぎて、もらい手がいなかった王さま……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_006": {
+      "text": "トトメス4世って……夢の碑文の王子？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_007": {
+      "text": "トトメス4世？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_010": {
+      "text": "夢で、王さまに……？　夢って、そんなに頼りになるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_memphis_009": {
+      "text": "夢を見た王子が、王になってから、ここで彫らせたのかもしれないんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_leg_001": {
+      "text": "都だったのに、残ってるもの、少なかったですね。神殿とか、王さまの宮殿とか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_leg_002": {
+      "text": "じゃあ、カイロの街を歩いてたら、メンフィスを踏んでたかもしれないんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_leg_003": {
+      "text": "……気づいたのかな、ターレクさん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_001": {
+      "text": "あっちも、近くで見たかったな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_002": {
+      "text": "コウモリ……。中に住んでるのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_003": {
+      "text": "……さっきの、メンフィスの名前のこと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_004": {
+      "text": "言った方がいいのかな。でも、人前で言われたら、わたしならつらい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_005": {
+      "text": "ありがとう。わたしも、どう言おうか考えてたところ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_006": {
+      "text": "ターレクさん。カードの十二番、最初の一語……Egypt、でしたよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_007": {
+      "text": "わたしも、よく読み間違えます。声に出すと、目が先に行っちゃうから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_008": {
+      "text": "……うん。そうかもしれない。さっき、「それでも」って言いかけてたし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_to_car_009": {
+      "text": "自分で気づいたなら、自分で言いたいよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_leg_001": {
+      "text": "言い直さなくても、よかったのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_leg_002": {
+      "text": "今の、ちゃんと話す声でした",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_leg_003": {
+      "text": "……自分で、気づいてたんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_leg_004": {
+      "text": "遅くないです。わたしたち、まだ車の中にいるもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_car_001": {
+      "text": "間違えたところと、直したところ。二つで一組です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_car_002": {
+      "text": "間違えたら、また直せばいいと思う。今日みたいに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_car_003": {
+      "text": "ふふ。じゃあ、降りてから考えます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_tour_dahshur_back_car_004": {
+      "text": "次のツアーまでに、カード、何枚に減らすかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_033": {
+      "text": "ハスの花なんだって、この形。……つぼみのまま、ずっと咲かないの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_034": {
+      "text": "あの。上で、お茶を飲みませんか。……今日は、わたしに払わせてください。そう決めてきたので",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_035": {
+      "text": "上で、お茶にしよう。言っておくけど、今日はわたしが払うからね。決めてきたの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_036": {
+      "text": "……ねえ。川、さっきは右のほうにあったよね？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_037": {
+      "text": "回ってる……！　座ってるだけで、景色のほうから来てくれるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_038": {
+      "text": "ちょっと、手を洗ってくるね。お茶が来る前に戻るから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_039": {
+      "text": "あの、さっきの続きですけど。勘定は、やっぱりわたしが払います。何を言われても",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_040": {
+      "text": "ねえ、さっきの続き。勘定は、絶対わたしが払うからね。もう何も言わせないから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_041": {
+      "text": "……！　ご、ごめんなさい！　席、ここだったんです！　さっきまで！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_042": {
+      "text": "えっ、だめです。間違えたのは、わたしなので。……払うのは、わたしです。ムニールさんの分も",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_043": {
+      "text": "毎回……。向こうの人、気づいてるかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_044": {
+      "text": "ふふっ……！　塔、建っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_045": {
+      "text": "あなたも、何か言って。わたしが払うって、言ってあったよね？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_046": {
+      "text": "え……。そっちの味方なの？　……わたし、今日こそって思ってたのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_047": {
+      "text": "……そうだね。もてなしたい人の邪魔をするのも、よくないかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_048": {
+      "text": "でも、あきらめたわけじゃないからね。まだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_049": {
+      "text": "……待って。それが、いちばん困る",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_050": {
+      "text": "今日の勘定は、わたしのなの。横から持っていかないで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_051": {
+      "text": "あっ、そう来る？　払いたい人が、三人目になっちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_052": {
+      "text": "そ、そんなにまっすぐ言わなくても……。子どもが言い張ってるみたいになっちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_053": {
+      "text": "でしょ？　……ほら、ムニールさん。証人がいます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_054": {
+      "text": "最初に指さしたほうが……払うんですか？　負けたほうじゃなくて？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_055": {
+      "text": "……おかえり。一周してきたんだね、わたしたちのお茶",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_056": {
+      "text": "ねえ。これからの旅、交代で払うことにしない？　一回ずつ。そしたら、塔を建てなくてすむでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_057": {
+      "text": "……うん。言い出したのはわたしなのに、決まっちゃうと、なんだか学校の日直みたいだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_058": {
+      "text": "日直の表、作ったほうがいいのかな。……作らないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_059": {
+      "text": "決まり。……次がどっちの番か、忘れないでね。わたしは、絶対に忘れないから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_060": {
+      "text": "数えたいの、わたしは。……してもらってばっかりだと、隣を歩くのが、ちょっと下手になるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_061": {
+      "text": "……そう言われると、数えたくなくなるね。言い方がうまいなあ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_062": {
+      "text": "じゃあ、数えない。そのかわり、わたしが払いたいときは、止めないで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_063": {
+      "text": "毎回あんなに本気で探すの？　……もう、目の奥に灯りが残ってるのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_064": {
+      "text": "いいよ。次は、わたしが灯りを言う番ね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_065": {
+      "text": "あなたには、ぜったい見つけられないのを選ぶから。覚悟しておいて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_066": {
+      "text": "わたしは、いちばんじゃない日のほうが、ずっと多いから。一年分は、この一枚に自慢してもらう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_067": {
+      "text": "ねえ。次の行き先、わたしが決めてもいい？　……実は、もう決めてあるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_068": {
+      "text": "払うのがどっちかは、着いてから決めようね。灯りがなくても、勝負はできるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_069": {
+      "text": "冷めたお茶、おいしかったね。……一周分、待っててくれたから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_001": {
+      "text": "わ……。街の灯り、足もとまで来てる。川のところだけ、黒い帯が一本ぬけてるみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_002": {
+      "text": "動いて、ちかちかする船。塔が二本の明かり。車の流れる橋。……手加減しないでね。わたし、払いに行くから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_003": {
+      "text": "……三つとも取られた。払う権利まで、取られた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_004": {
+      "text": "今の、わたしのほうが先。……ううん、同じくらい？　ムニールさん、どっち？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_005": {
+      "text": "払える！　払えるよ、わたし！　ムニールさん、見てた？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_006": {
+      "text": "三つとも、わたしが見つけたのに！　勝ったのに、払えなかった……！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_007": {
+      "text": "勝ったのはあなたなんだから、怒っていいのは、そっちだよ。……わたしも怒るけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_008": {
+      "text": "ずるい……！　わたしたちが灯りを探してるあいだに！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_009": {
+      "text": "……ほら。あなたが先に言うから、本当にそうなっちゃった。半分は、あなたのせいだからね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_010": {
+      "text": "……二人とも、負けだね。これで、おあいこ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_011": {
+      "text": "証人まで用意したのに……。ムニールさん、手ごわすぎる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_cairo_date_tower_lights_012": {
+      "text": "……はい。一年、大事にします",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_001": {
+      "text": "起きられなかったら、起こしてね。遠慮しないで。……寝顔は見ないで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_002": {
+      "text": "起きられるかな。……起きられなかったら、置いていかないでね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_003": {
+      "text": "ばれました。……怖い。でも、やってみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_004": {
+      "text": "ありがとう。でも、自分で上がってみる。……手は、もっと怖くなったら借りるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_005": {
+      "text": "……うん。かご、思ってたより高いね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_006": {
+      "text": "あ、先に行っちゃった。……待って、今行くから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_007": {
+      "text": "先に乗ってくれると、中が見えて安心する。……今、行くね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_008": {
+      "text": "やめないよ。怖いって言っただけ。やめたいとは、言ってない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_009": {
+      "text": "やめてもいいって言われたら、やっぱり乗りたくなった。……ふふ、変だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_010": {
+      "text": "……生まれた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_024": {
+      "text": "あそこ、王家の谷。ハサンさんの谷だ。上から見ても、ちゃんと隠れてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_025": {
+      "text": "川の向こうの、門がいくつも並んでるの、カルナックだよね。ハーゼムさん、あの日、結局スカラベのまわりを何回まわったんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_013": {
+      "text": "マナールさん、ずっと数えてるんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_014": {
+      "text": "数えるのって、怖がってるからじゃなくて、大事にしてるからなんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_015": {
+      "text": "一度に見ると、全部小さいね。わたしたちが歩いた所も",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_016": {
+      "text": "小さくていい、かあ。……歩いてるときは、どれもすごく大きかったのにな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_017": {
+      "text": "うん。小さいと、全部いっぺんに持って帰れそう。ポケットに入れて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_018": {
+      "text": "そうだね。……でも、それ、ちょっときれいにまとめすぎかも。空の上だと、言いたくなるけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_019": {
+      "text": "うん。小さくなっても、どこで何があったか、全部言える。……それって、すごいことだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_020": {
+      "text": "次？　……今、ここにいるのに。もうちょっとだけ、ここの話をさせて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_021": {
+      "text": "わたしが決めていいの？　じゃあ、考えておく。ちゃんと、自分で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_022": {
+      "text": "夜明けを、ちゃんと一緒に見たかったの。……見られて、よかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_balloon_023": {
+      "text": "怖かった。で、きれいだった。……順番、逆じゃなくてよかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_balloon_spotting_001": {
+      "text": "ねえ、見つけっこしよう。わたしが言うものを、先に見つけたほうが、えらい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_balloon_spotting_002": {
+      "text": "巨像も、神殿も、手を振ってた子も。……もう、全部先に言われた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_balloon_spotting_003": {
+      "text": "半分こだね。……手を振ってた子、まだ振ってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_balloon_spotting_004": {
+      "text": "わたし、こういうのだけは目がいいの。……数えるのは、マナールさんに任せるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_intro_001": {
+      "text": "……重さ？　値段じゃなくて？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_intro_002": {
+      "text": "あの白いの、見てもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_intro_003": {
+      "text": "白の上に、白で刺繍してある。……近くで見ないと、分からないね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_001": {
+      "text": "九百……。きれいだけど、白は汚しそうで、ちょっとこわい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_002": {
+      "text": "見せるために縫ったものは、見えるように。……覚えておきます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_008": {
+      "text": "……カイロの露店で舟を値切ったときより、こっちのおじさんのほうが、手ごわそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_003": {
+      "text": "安くなって、うれしい。……でも、布の話、もう少し聞きたかったかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_004": {
+      "text": "わたし？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_005": {
+      "text": "白がいいです。色のじゃなくて、これが",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_006": {
+      "text": "迷ったの、ばれてた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_007": {
+      "text": "ふふ。じゃあ、売れ残っててください。また来ます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_play_001": {
+      "text": "ね。息を吐く前に、肩が下がるの。……見てて分かった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_play_002": {
+      "text": "粘ったね。……主人、最初より、ちょっと顔が硬い",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_cloth_shop_haggle_play_003": {
+      "text": "七百で、お願いします。……白、大事に着ますから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_001": {
+      "text": "屋根はないけど、ちゃんと家の形だね。ここが台所で、ここが……寝る部屋かな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_002": {
+      "text": "お隣と、壁一枚なんだ。……ハサンさんの言ってた「近くの村」って、ここだよね。王さまのお墓を掘った人たちの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_003": {
+      "text": "ね。けんかしたら、次の日には村じゅうが知ってそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_004": {
+      "text": "たぶんね。お墓を掘りに行って、夜は、この狭い家に帰ってくる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_005": {
+      "text": "人が暮らしてた跡って、お墓より近くに感じるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_deir_el_medina_guide_006": {
+      "text": "座り込んだ……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_001": {
+      "text": "えっ、わたしたち？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_002": {
+      "text": "すてきですね。ここで稽古できるなんて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_003": {
+      "text": "一度も……ですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_004": {
+      "text": "暮らしの記録じゃなくて……仕事をやめた日の記録、どこかにないかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_005": {
+      "text": "……あの、わたしが合図しましょうか。こういうの、一回やってみたかったの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_006": {
+      "text": "どういう理屈なの、それ。……いいよ。合図するから、ちゃんとついてきてね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_007": {
+      "text": "丘の向こうまで、届いたかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_008": {
+      "text": "作業班の、いちばん前だったね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_009": {
+      "text": "列のいちばん後ろも、ちゃんと座り込んでたと思うよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_010": {
+      "text": "……見張りの側だと思われてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_011": {
+      "text": "戻らなかったんです。数日後に、また座り込んで……村へ戻れと言われても断って、ファラオに訴え出たいって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_012": {
+      "text": "合図した人だけ立ってるのは、変な気がして",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_013": {
+      "text": "ラシードさんに、教えてあげたいな。お墓を掘った手の人たち、座り込みまでしてたって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_014": {
+      "text": "王さまのお墓を掘った人たちの村、なんだよね。……呪いより、ずっとにぎやかな話",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_015": {
+      "text": "長老さん、なんて言うんだろう。……見に来たいね、集会所の本番",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_deir_el_medina_press_001": {
+      "text": "その書記さんが書いたのは、休んだ日のことだけですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_001": {
+      "text": "帰りの切符、まだ決めてなかったね。……行きと同じ表だよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_002": {
+      "text": "どれにする？　わたしは、どれでも——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_003": {
+      "text": "……じゃなくて。横になれる方が、うれしいな。一晩、長いから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_004": {
+      "text": "新しい方。……ちょっと贅沢だね。下の段、わたしでいい？　窓が近いから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_005": {
+      "text": "下の段、わたしでいい？　窓が近いから。……上で寝相が悪くても、知らないふりしてあげる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_006": {
+      "text": "部屋、分けてくれたんだ。……ありがとう。壁越しに、おやすみって言えるといいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_007": {
+      "text": "座ったまま、一晩。……でも、窓の外の灯り、ずっと数えていられるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_008": {
+      "text": "……実はね。行きの切符を取ったとき、帰りの座席を二つ、押さえておいたの。念のため",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_009": {
+      "text": "使わずに済んだら、黙ってるつもりだった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_010": {
+      "text": "うん。座ったまま一晩。……窓の外の灯り、一緒に数えようね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_011": {
+      "text": "予定のうち、なんだ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_first_012": {
+      "text": "ホームの旗、南へなびいてる。……アッバースさんに言わなきゃ。ルクソールの風も、北から来てたよって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_001": {
+      "text": "また、このホームだね。……切符、今度はどうする？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_002": {
+      "text": "新しい方ね。……下の段、わたしでいい？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_003": {
+      "text": "下の段、わたしでいい？　窓が近いから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_004": {
+      "text": "壁越しに、おやすみって言うね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_005": {
+      "text": "窓側、今夜はあなたに譲るね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_008": {
+      "text": "帰りの座席、押さえてあるよ。……念のため、いつも取っておくの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_again_007": {
+      "text": "うん。わたしの「念のため」、けっこう役に立つでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_rashid_001": {
+      "text": "……ラシードさん、値段、聞かないんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_rashid_002": {
+      "text": "……足の分、ですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_rashid_003": {
+      "text": "……お、おまけです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_rashid_004": {
+      "text": "段のせい、ですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_depart_rashid_005": {
+      "text": "合ってない気がします",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_001": {
+      "text": "いるよ。思いきり",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_025": {
+      "text": "あ、それ、ダハシュールへ行く車で、ターレクさんにも教わった。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_002": {
+      "text": "あ、それ、ずっと気になってた。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_003": {
+      "text": "サイード……。宿のパン屋さんと、同じ名前だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_004": {
+      "text": "幸せと、上の土地。……どっちも、いい名前だね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_005": {
+      "text": "……十二艘とも？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_006": {
+      "text": "……違う。これじゃない。舟が、どう写ってたか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_007": {
+      "text": "九、十、……十一",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_008": {
+      "text": "写ってる舟は、十一艘。腹を開けて見せてるのは、十艘だけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_026": {
+      "text": "これ、わたしの舟だ。……綱の結び目まで、同じだもの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_027": {
+      "text": "待って。手紙が出てきたのは、お祖母さまが亡くなってからだよね。……なのに、どうして売る前の晩に、腹を開けたの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_010": {
+      "text": "それと、写真に、一艘足りない。……十二艘目は？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_011": {
+      "text": "……責めたかったんじゃないの。本当のことが、聞きたかっただけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_012": {
+      "text": "上りの舟は、みんな帆を上げてるね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_013": {
+      "text": "「2011年。上り1、船体の修理。縫い直し。弟子」",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_014": {
+      "text": "十五年前。……わたしの舟を縫ったのは、お弟子さんだったんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_015": {
+      "text": "王家の谷で、ラシードさんも言ってた。舟を直してたのは、若いお弟子さんだったって。……名前は、聞きもしなかったって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_016": {
+      "text": "名前、書いてないね。「弟子」としか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_017": {
+      "text": "わたしも、自分の舟は、自分で決める。……まだ、決めてないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_018": {
+      "text": "一ポンドも上乗せしないで、ね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_019": {
+      "text": "……大丈夫。ちょっと、胸がいっぱいなだけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_020": {
+      "text": "十五年前に、わたしの舟を縫った人。……どんな手をしてたんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_021": {
+      "text": "きっと、丁寧な人。ほどくのが、もったいないくらいの縫い目だもの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_022": {
+      "text": "北へ帰る舟は縁起がいいって、船長さんが言ってたね。……この列車も、そうだといいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_023": {
+      "text": "……あなたと帰るから、たぶん、いい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_024": {
+      "text": "おやすみ。カイロに着いたら、手紙の続きだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_b_train_press_001": {
+      "text": "一晩で、十二艘。……その写真、見せてもらってもいい？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hatshepsut_guide_001": {
+      "text": "わ……。崖まで、神殿の一部みたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hatshepsut_guide_005": {
+      "text": "二回目なのに、「わ」って言っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hatshepsut_guide_003": {
+      "text": "王さまになった、女王さま。……次の王さまに、像を壊されちゃった人だよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_001": {
+      "text": "いいんですか？　じゃあ、少しだけ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_002": {
+      "text": "……うん。わたしも、そう聞いてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_003": {
+      "text": "カルナックで、ハーゼムさんも、次の王さまが女王さまを消そうとしたって、言ってたし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_004": {
+      "text": "どこで割ったかと、なんでそこで割ったか。……二つ、そろえないと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_005": {
+      "text": "……ワーエルさんの方が、合ってました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_006": {
+      "text": "カルナックでも、女王さまのオベリスクは、倒されないで、囲まれて残ってました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_007": {
+      "text": "……わたし、さっき「なれるよ」って言いそうになった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_008": {
+      "text": "うん。言ったら、あの子の答えを、わたしが先に書いちゃう気がして",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_009": {
+      "text": "そうかな。……さっき、あの子の悪い王さまの話に、すぐ乗っちゃったばかりだもん。今日は、言わないでよかったと思う",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_010": {
+      "text": "それは、内緒。あの子が自分で答えを出したら、そのとき教える",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_special_c_hatshepsut_011": {
+      "text": "四十二問目、答えの頁がなくて、よかったね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_027": {
+      "text": "ひげ……？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_028": {
+      "text": "売り込み、上手ですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_029": {
+      "text": "ハーゼムさんなら、「着けたら、ルクソール一の王さまだ」って言いそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_030": {
+      "text": "……じゃあ、わたしが、その初めての人になる。着けたまま上まで行って、着けたまま戻ってくる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_031": {
+      "text": "言っちゃった。……止めないの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_032": {
+      "text": "言っちゃった……。ほんとに、やる？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_033": {
+      "text": "押すんだ……。押されると、逆に照れちゃうんだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_034": {
+      "text": "言ったね？　じゃあ、やる。言い出したの、わたしだし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_035": {
+      "text": "やめるの？　……言い出したの、わたしなのに。五十ポンドのひげ、旅の後、どこに飾るんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_036": {
+      "text": "うん、それがいい。言ってはみたけど、上まで着けっぱなしは、ちょっと荷が重いもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_037": {
+      "text": "聞かれると、迷う……。止めてくれるかと思ったのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_038": {
+      "text": "やりたい。……着けたまま、上まで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_039": {
+      "text": "言っちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_040": {
+      "text": "これ、編んだ毛のところが、ちくちくする。……でも、外したら、言い出したわたしが格好悪いもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_041": {
+      "text": "これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_042": {
+      "text": "あれが、売り込みの壁。お父さんに跡継ぎに選ばれて、そのうえ本当のお父さんは神さま、って書いてあるんだって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_043": {
+      "text": "……念には念を、だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_044": {
+      "text": "ほんとだ。着けてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_045": {
+      "text": "ヌールちゃんに見られたら、四十三問目にされそう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_046": {
+      "text": "……こほん。王の命令です。帰りに、冷たいカルカデを飲みます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_047": {
+      "text": "ねえ。今の、ひげを外しても、言ったほうがいい？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_048": {
+      "text": "それだと、ずっと、ひげに言わせることになっちゃう。……ひげのせいにしてるみたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_049": {
+      "text": "じゃあ、今日は一日、王さま。命令がたまっても、知らないよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_050": {
+      "text": "……王さまって、不便",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_051": {
+      "text": "……今それ言われると、言いにくいな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_052": {
+      "text": "冷たいの。……飲みたい。小さい声だけど、ひげなし",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_053": {
+      "text": "冷たいカルカデ、飲みたい。……あなたと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_054": {
+      "text": "ひげなしだと、最後の一言が、勝手に増えちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_055": {
+      "text": "はい。言い出したのは、わたしですから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_056": {
+      "text": "命令されたいの？　……変なの。じゃあ、帰りの坂は、このひげを着けて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_057": {
+      "text": "じゃあ、命令。帰りの坂は、あなたがこのひげを着けて。……わたし、後ろから見てる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_058": {
+      "text": "王さまの命令で、家来が着けたんです。だから、王さまが着けたのと同じ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_059": {
+      "text": "王の命令、一つ目は、かなった。……二つ目は、まだ考えてない。ひげなしでも言えるようなのにする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_hatshepsut_060": {
+      "text": "王の命令、一つ目は、かなった。……二つ目は、何にしようかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_007": {
+      "text": "着いた。……ルクソール",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_008": {
+      "text": "宿、川沿いなんだって。歩いて行ってみない？　川、見たいの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_009": {
+      "text": "……ねえ。あれ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_010": {
+      "text": "帆を下ろした舟。……二艘",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_021": {
+      "text": "サバーフ・インヌール。……カイロで、パン屋さんに返したら、通じたんです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_012": {
+      "text": "お、おはようございます",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_013": {
+      "text": "あの……屋根の舟、かわいいですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_014": {
+      "text": "人間は、いちばん最後なんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_015": {
+      "text": "どこで、見つけたんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_016": {
+      "text": "……帳面の、ルクソールの船長さんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_017": {
+      "text": "その舟……譲ってもらえたりは、しませんか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_018": {
+      "text": "分かる客に、なれたら。……もう一度、来てもいいですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_022": {
+      "text": "上りと下り、二つそろえて。……片割れ、こんな所にいた",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrival_020": {
+      "text": "ハーゼムさんたち、今ごろ、あとの夜行に揺られてるころかな。……先に、見つけちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrive_again_002": {
+      "text": "分かりました。……毎朝、焼いてる窯です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrive_again_003": {
+      "text": "まだです。……でも、答えは、カイロのほうにある気がするんです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_arrive_again_005": {
+      "text": "ただいま、です。また、神殿の前の岸に行きますね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_007": {
+      "text": "日が沈むほうに、お墓。……昔の人は、毎晩、お日さまが向こうの岸へ帰っていくのを見てたんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_008": {
+      "text": "……印が、ない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_014": {
+      "text": "カイロの宿のパンには、目の印があったよね。舳先の目",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_015": {
+      "text": "パンって、どれにも何か押してあるものだと思ってた。……あれは、宿に届く、あのパン屋さんのパンだけなんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_011": {
+      "text": "おいしいよ。……おいしいけど、ちょっとだけ、さみしい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_012": {
+      "text": "いただきます。……ふくらんでる。中、空っぽだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_004": {
+      "text": "向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_005": {
+      "text": "谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_hotel_first_morning_013": {
+      "text": "あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_010": {
+      "text": "フルン。……窯",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_011": {
+      "text": "何を焼く窯なんだろう。お皿？　れんが？　それとも……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_012": {
+      "text": "並べると、ほんとに一組だね。……行く舟と、帰る舟",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_013": {
+      "text": "それを、今、考えてたんです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_014": {
+      "text": "……大丈夫なのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_015": {
+      "text": "これは、わたしの舟です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_024": {
+      "text": "ムーサさんの言ってたとおり。……叔父さんも、帳面に書くだけだった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_017": {
+      "text": "怖い人のはずなのに、ちょっとだけ、感心しちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_025": {
+      "text": "ねえ。カイロに戻ったら、川に出たいな。今度は、わたしから誘うから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_019": {
+      "text": "どこの川かは、着くまで内緒。……ナイルしかないけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_020": {
+      "text": "船長さんの二艘、片方はわたしの舟の隣に来ちゃったね。……片割れって、いいね。離れても、片割れのままでいられるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_021": {
+      "text": "船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_022": {
+      "text": "……舟の話だよ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_epilogue_023": {
+      "text": "カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_guide_001": {
+      "text": "スフィンクスって、顔は人だと思ってた。ここのは、羊なんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_guide_005": {
+      "text": "一頭くらい、よそ見してる子がいてもいいのに。……みんな、まじめ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_guide_006": {
+      "text": "奥に行くほど、えらい人の部屋、みたいな感じ？　……わたしたち、どこまで入っていいんだろう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_guide_007": {
+      "text": "ここで神官さんたちが体を清めてから、神さまに会いに行ったんだって。……毎日の、仕事の前に",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_guide_008": {
+      "text": "……みんな、同じ向きに回ってる。何かの、おまじない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_019": {
+      "text": "ハーゼムさん！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_020": {
+      "text": "何を、まわってたんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_021": {
+      "text": "口に出さずに？　……数は、口に出してましたけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_022": {
+      "text": "じゃあ、願いごとは？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_023": {
+      "text": "……口に、出しちゃった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_043": {
+      "text": "問題？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_025": {
+      "text": "名刺って……毎日、変わるんですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_026": {
+      "text": "歩く習わしのほうは、新しいんですよね。像は本物で、王さまの時代のものだけど",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_027": {
+      "text": "去年？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_028": {
+      "text": "えっ、そうなんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_029": {
+      "text": "……その理屈、ちょっと強引です",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_005": {
+      "text": "消そうとしたのに、まだ立ってる……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_030": {
+      "text": "倒されてないんです。足もとを、新しい門の石で包まれて……上に、次の王さまの文字が足されて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_031": {
+      "text": "……囲ったのは、女王さま自身だったかもしれない、っていう説もあるそうです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_006": {
+      "text": "隠したものって、残っちゃうんだね。……隠した人より、長く",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_032": {
+      "text": "正直に言うと……はい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_033": {
+      "text": "像です。石の像が七百あまり。青銅のものが、一万七千くらい。……何もない所に、いちばんたくさん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_034": {
+      "text": "何もない、って言われると、かえって何か入ってそうに見えちゃいますね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_035": {
+      "text": "ふふっ。……書き直してある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_036": {
+      "text": "……わたしも、歩こうかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_037": {
+      "text": "うん。数えるのは、お願い。ハーゼムさんの数は、当てにならないから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_038": {
+      "text": "内緒。……でも、借金じゃないよ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_039": {
+      "text": "数えてて。わたしの七回",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_040": {
+      "text": "……うん。やっぱり、わたしは歩かない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_041": {
+      "text": "願いごとがないんじゃないよ。まだ、言葉になってないの。なってないのを持って歩くの、なんだか、嘘をつくみたいで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_karnak_battle_042": {
+      "text": "……三回、多い",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_001": {
+      "text": "同じだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_002": {
+      "text": "……ハーゼムさんの願いごと、二回分、多めに届いてるかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_003": {
+      "text": "わたしのは、内緒。数えてもらったけど、中身までは、あげない",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_004": {
+      "text": "えっ。……わたし、七回、歩いたよね？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_005": {
+      "text": "……じゃあ、もう一回、歩く。七か六か分からないままは、いやだから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_006": {
+      "text": "新しい習わしが、今、できるところ、見ちゃった。……わたしたちのせいで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_karnak_seven_007": {
+      "text": "願いごとは、八回分。……どれも、内緒",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_021": {
+      "text": "大きい……。座ってるだけなのに、こっちが見下ろされてるみたいです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_022": {
+      "text": "大きい……。この人たち、道ばたで何千年も、車を見送ってるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_023": {
+      "text": "すごい、いろんな字……。あ、これは読める。『聞こえなかった。暑かった』。……正直な人",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_024": {
+      "text": "聞こえたか……？　何が、ですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_025": {
+      "text": "ふふっ……。二千年分の、とばっちり",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_026": {
+      "text": "……字だ。ほんとに、足に字がある。細かいのが、びっしり",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_027": {
+      "text": "日付まで……。ガマールさんのノートと、同じ書き方だ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_028": {
+      "text": "今は、鳴らないんですか？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_029": {
+      "text": "……今、聞こえなかった？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_030": {
+      "text": "えっ……信じちゃったの？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_031": {
+      "text": "ごめん、今の、わたし。そんなにまっすぐ信じられると、こっちが困る",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_032": {
+      "text": "でしょ！　聞こえたよね！　じゃあノートには、『聞こえた気がする。隣の人も、そう言った』",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_033": {
+      "text": "証人がいると、安心でしょ？　……ふふっ、だめ、顔が笑っちゃう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_034": {
+      "text": "……ばれるの、早すぎ。ちょっとくらい、乗ってくれてもいいのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_035": {
+      "text": "ばれた。……でも、ストラボンさんなら、疑いながら『聞いた』って書いてくれたと思うな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_036": {
+      "text": "……今のは？　今のは、聞こえたでしょ？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_037": {
+      "text": "……ごめん。ちゃんと聞いてる人の隣で、やることじゃなかった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_038": {
+      "text": "あ……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_039": {
+      "text": "……ごめんなさい。ガマールさんのノートは、本当にあったことを書くためのものなのに。わたし、ふざけました",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_040": {
+      "text": "い、一行……？　あの、わたしたちは、その……",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_041": {
+      "text": "い、一行……？　ガマールさん、ノートのことになると、急に踏みこんでくるんですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_042": {
+      "text": "……そっちが決めちゃうの？　書くの、わたしなのに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_043": {
+      "text": "一行だけど、二つに分けた。……今日は、これで",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_044": {
+      "text": "……うん。一行で",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_045": {
+      "text": "……そうだね。二行。そのほうが、ちゃんとしてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_046": {
+      "text": "二行ね。じゃあ、わたしの行は、わたしが好きに書く",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_047": {
+      "text": "あなたの行。……何て書くか、ちゃんと見てるからね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_048": {
+      "text": "え、わたしが決めるの？　……今、うまく逃げたでしょ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_049": {
+      "text": "……うん。じゃあ、わたしが決める",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_050": {
+      "text": "次に来たとき、あのページ、探そうね。ガマールさんのノート、何冊目になってるかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_051": {
+      "text": "探すのは、わたし。あなたは、お茶を二つ頼んでおいて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_date_memnon_052": {
+      "text": "聞こえなかった、って書いたのに。なんだか、ちゃんと来たって気がする",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_temple_walk_007": {
+      "text": "ラシードさん……！　どうして、ここに",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_temple_walk_001": {
+      "text": "オベリスク……。あれ、一本だけ？　門の前って、ふつう二本で対になってない？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_temple_walk_008": {
+      "text": "シタデルで、ラシードさんが言ってた。片割れは、ルクソールにもう一本残ってる、って",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_temple_walk_009": {
+      "text": "片割れが、ずっと遠い所に立ってるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_temple_walk_004": {
+      "text": "……待って。神殿の上に、モスクが乗ってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_017": {
+      "text": "あの扉、どうしてあんな高い所に——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_018": {
+      "text": "扉が上がったんじゃなくて、下が掘られたんですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_019": {
+      "text": "モスクは、土に埋まってた神殿の上に建って……あとから、神殿だけ掘り出された",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_020": {
+      "text": "さっきの、門の前のオベリスク。片割れがパリなら、ここに残ったほうは——",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_021": {
+      "text": "フランス、ですよね。ここに立ってたのに、ずっとフランスの物で……千九百八十一年に、フランスの大統領が手放した",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_022": {
+      "text": "ローマの人たち。神殿のまわりに砦を作って、この部屋を自分たちの祈りの部屋にしたんですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_023": {
+      "text": "古い浮彫を漆喰で塗りこめて、その上に皇帝を",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_024": {
+      "text": "神さまです。アメン・ラーが、お父さんのトトメス4世の姿に化けて……それが本当の父親だって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_025": {
+      "text": "……トトメス4世",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_026": {
+      "text": "スフィンクスの前で、ラシードさんに聞かれた、夢の碑文の王子さまだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_027": {
+      "text": "スフィンクスの前の石板の、夢を見て王さまになった王子さま。……息子の話では、神さまに姿を貸してるんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_028": {
+      "text": "お茶をこぼしたのは、ハーゼムさんですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_029": {
+      "text": "お祭りのため。年に一度、神さまの像がカルナックから運ばれて、こっちのアメンに会いに来たんです。だから、こっちを向いてる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_battle_030": {
+      "text": "神さまも、舟で来て、舟で帰ったんだ。……行きと、帰り",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_001": {
+      "text": "……あ。竜骨に、何か彫ってある",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_002": {
+      "text": "もしかして",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_003": {
+      "text": "二つそろえて、って……これのことかも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_004": {
+      "text": "重ねてみよう。舳先の向きを、そろえて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_005": {
+      "text": "……ぴったり。一つになった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_006": {
+      "text": "くるくる回して、やっと。……でも、一つになった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_007": {
+      "text": "貸して。……ほら、こっち向き。一つになった",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_008": {
+      "text": "フルン？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_009": {
+      "text": "上りの舟と下りの舟で、一つの字。……二つそろえないと、読めないようになってたんだ",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_010": {
+      "text": "えっ。でも、船長さんの帰り道でしょう",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_011": {
+      "text": "……うん。字は、もう写させてもらったから。舟は、二艘で並んでるのがいちばん似合ってる",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_finale_keel_012": {
+      "text": "あなたの舟だね。わたしのは上りで、あなたのは下り",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_001": {
+      "text": "ラシードさん！",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_002": {
+      "text": "大丈夫ですか。汗、すごいです",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_003": {
+      "text": "歩いて……ここまで？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_004": {
+      "text": "汗も、ただですね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_005": {
+      "text": "手？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_006": {
+      "text": "ごめんなさい。お仕事の途中ですよね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_rashid_007": {
+      "text": "ゆっくり行きましょう。お墓は、逃げないから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_011": {
+      "text": "王さまたちの谷。ピラミッドじゃなくて、岩の中のお墓なんだって",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_012": {
+      "text": "開いてるお墓、毎日ちがうんだ。……お墓にも、お休みの日があるんだね",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_005": {
+      "text": "いちばん有名なお墓は、別の券なんだ。……どうする？",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_006": {
+      "text": "いいの？　じゃあ、遠慮しないで入る",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_007": {
+      "text": "……うん、入りたい。高いけど、ここまで来たんだもん",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_008": {
+      "text": "うん。いちばん有名なお墓を、外から見るだけ。……それはそれで、ちょっと贅沢かも",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_009": {
+      "text": "こんなに小さいお墓の王さまが、いちばん有名なんだ。……大きなお墓の王さまたちより",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_valley_of_kings_guide_010": {
+      "text": "あの山、ピラミッドみたい。……あれも、誰かが作ったのかな",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_010": {
+      "text": "いいえ。お墓を見に来ました。……掘った人たちのお話も",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_002": {
+      "text": "はい。思ってたより、ずっと",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_003": {
+      "text": "その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_004": {
+      "text": "でも、上にはあの山がある。……隠れてるのに、目印みたい",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_005": {
+      "text": "サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_011": {
+      "text": "弟子さんが、いたんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_006": {
+      "text": "だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_012": {
+      "text": "ハサンさん。ツタンカーメンのお墓って、最初は、どうやって見つかったんですか",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_013": {
+      "text": "名前の残らない誰かが、いちばん最初の一段を",
+      "script": "2026-12-10_flow"
+    },
+    "eg_luxor_main_valley_of_kings_battle_014": {
+      "text": "わたしの舟も、誰かが彫って、誰かが直したんだよね。……その人の名前、どこかに残ってるのかな",
+      "script": "2026-12-10_flow"
+    }
+  }
+}

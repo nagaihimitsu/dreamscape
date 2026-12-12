@@ -38,10 +38,12 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_date_nile_felucca_001
     けっこう、揺れるんですね。よろしくお願いします
 - else:
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_nile_felucca_002
     先に乗って。落ちたら、ちゃんと笑ってあげるから
 }
 # speaker: narrator
@@ -65,16 +67,19 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_date_nile_felucca_030
     ……その舟。もしかして、ハーン・ハリーリの露店の
     # speaker: eg_cairo_felucca_boy
     # cutin: name
     親方が買ってくれた。見習いには舟がいる、本物はまだ早いって
     # speaker: heroine
+    # voice: eg_cairo_date_nile_felucca_031
     十二艘のうちの、一艘……。こんな所で、泳いでた
     # speaker: narrator
     小さな舟は、波のたびに軽く跳ねた。水を吸って沈む気配は、少しもない。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_nile_felucca_032
     ……ぷかぷか。おなかに金が入ってたら、こんなに軽く浮かないよね
     # speaker: eg_cairo_felucca_boy
     金？　入ってないよ。入ってたら、親方が売ってる
@@ -84,12 +89,14 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     # speaker: heroine
     # emotion: surprised
     # photo: eg_album_c404 # photo_caption: 舳先に、目
+    # voice: eg_cairo_date_nile_felucca_033
     あ、わたしの舟と、そっくり。舳先に、目があって
     # speaker: eg_cairo_felucca_boy
     # cutin: name
     そっちは帆を上げてる。上る舟だ。こっちは下る舟。帆はたたむ
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_nile_felucca_034
     くわしいんだね
     # speaker: eg_cairo_felucca_boy
     見習いだから
@@ -105,6 +112,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 風は北から来る。たいていはね。だから帆を張れば、南へ、川を上れる
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_nile_felucca_003
 流れに逆らって、進むんですか？
 # speaker: eg_abbas
 # photo: eg_album_c406 # photo_caption: 行きと帰りを、両方くれる
@@ -113,9 +121,11 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 昔の人は、墓に舟の模型を二つ入れた。帆を張った舟と、帆をたたんで漕ぐ舟。上る舟と、下る舟だ
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_date_nile_felucca_004
 あの世でも、行って、帰ってくるんだ
 { cond("flag eg_letter_read_1"):
     # speaker: heroine
+    # voice: eg_cairo_date_nile_felucca_035
     ……ハーゼムさんも、同じことを言ってた
     # speaker: eg_abbas
     川の上の者は、みんな知ってる。舟の話だからな
@@ -129,6 +139,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: narrator
 {heroine_name}が、舵の柄をじっと見ていた。
 # speaker: heroine
+# voice: eg_cairo_date_nile_felucca_005
 ……あの。わたし、舵を持ってみてもいいですか
 # speaker: eg_abbas
 いいよ。まっすぐ持つだけだ。風が来たら、教える
@@ -140,6 +151,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         彼女が柄を握ると、船首がぐらりと横を向いた。
         # speaker: heroine
         # reaction: heroine,surprised,sweat
+        # voice: eg_cairo_date_nile_felucca_006
         わっ、重い……。見てるだけ？　ちょっとくらい、手伝ってくれてもいいのに
         # speaker: narrator
         # photo: eg_album_c408b # photo_caption: 柄の端に、指を一本
@@ -150,6 +162,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         彼女は両手で柄を握り、川上をにらんだ。船首が、少しずつまっすぐになっていく。
         # speaker: heroine
         # emotion: happy
+        # voice: eg_cairo_date_nile_felucca_007
         見てて。……ほら、まっすぐ。わたし、今、船を動かしてる
     }
 * [「一緒に持とう」と手を添える # option: first_together]
@@ -158,16 +171,19 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_nile_felucca_008
         ……あ、待って。一回、ひとりでやってみたかったの
         # speaker: narrator
         こちらが手を引くと、彼女は小さくうなずいて、柄を握り直した。ぎこちないが、船首は川上を向いた。
         # speaker: heroine
+        # voice: eg_cairo_date_nile_felucca_009
         ありがとう。……今の、言えてよかった
     - else:
         # speaker: narrator
         柄の上で、手が重なった。彼女は一瞬だけこちらを見て、すぐ前を向いた。
         # speaker: heroine
         # emotion: shy
+        # voice: eg_cairo_date_nile_felucca_010
         ……二人で持つと、軽いね。軽すぎて、どっちが動かしてるのか分からない
     }
 * [「アッバースさんに、持ち方を教わろう」 # option: first_learn]
@@ -178,6 +194,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         アッバースの説明は、短かった。握る場所。力を抜く場所。彼女は聞きながら、何度も柄を見た。
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_nile_felucca_011
         そうだね。いきなり持って、ぐるっと回ったら困るもんね。……早く、持ちたいんだけどな
     - else:
         # speaker: eg_abbas
@@ -186,6 +203,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         彼女は言われたとおりに柄の端を持ち、そっと押した。船首が、反対へ向く。
         # speaker: heroine
         # reaction: heroine,surprised_big,exclamation
+        # voice: eg_cairo_date_nile_felucca_012
         ほんとに逆に行った……！　面白い。もう一回
     }
 -
@@ -197,15 +215,18 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,teasing_big,music
+    # voice: eg_cairo_date_nile_felucca_013
     ヤッラ。……ヤッラ？　ヤッラ！
     # speaker: narrator
     彼女は三通りを、順にまねてみせた。最後の一つで、こちらの肩をつつく。
     # speaker: heroine
+    # voice: eg_cairo_date_nile_felucca_036
     ほら、急いで。綱、しっかり持って
     # speaker: eg_abbas
     うまい。三つ目は、女房の言い方にそっくりだ
 - else:
     # speaker: heroine
+    # voice: eg_cairo_date_nile_felucca_015
     今の「ヤッラ」、さっきのと違いましたね
     # speaker: eg_abbas
     言い方は、三つある。さあ、と、頼むよ、と、急げ。……女房は、三つ目しか使わない
@@ -217,6 +238,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 この風が続けば、どこまで上れると思う？
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_nile_felucca_037
 どこまで……ですか？
 # speaker: eg_abbas
 ルクソールまで。帆と風だけで。……父も、祖父も、いつか行くと言った。言っただけで、誰も行かなかった
@@ -224,6 +246,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 何日かかるかも、知らない。夜はどこに船をつなぐのかも、知らない。だから、行きたい
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_nile_felucca_038
 奥さんには、話したんですか？
 # speaker: eg_abbas
 陸で言うと、女房が笑う。川の上で言うと、川は笑わない。……だから、ここで言う
@@ -241,22 +264,28 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     岸の建物が、ゆっくり後ろへ流れていく。
 }
 # speaker: heroine
+# voice: eg_cairo_date_nile_felucca_018
 帰りは、何もしなくても帰れるんだね
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_nile_felucca_019
 任せるのって、楽で……ちょっと、怖いね
 * [「任せていいと思う。川は、北にしか流れないから」 # option: second_trust]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
+        # voice: eg_cairo_date_nile_felucca_020
         北にしか……。うん、そういうことじゃ、なかったんだけどな
         # speaker: heroine
+        # voice: eg_cairo_date_nile_felucca_021
         川の話じゃなくて、わたしの話。……ううん、いいの。言い方が下手だった
     - else:
         # speaker: heroine
         # reaction: heroine,smile
+        # voice: eg_cairo_date_nile_felucca_022
         北にしか……。ふふ、迷子にならない道なんだ
         # speaker: heroine
+        # voice: eg_cairo_date_nile_felucca_023
         じゃあ、今日は任せる。川にも、あなたにも
     }
 * [「怖いなら、漕ごうか」 # option: second_row]
@@ -264,12 +293,14 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_nile_felucca_024
         漕いだら、早く着いちゃう。……もう少し、このままがいい
         # speaker: narrator
         彼女は膝を抱えて、流れていく岸を見ていた。
     - else:
         # speaker: heroine
         # reaction: heroine,teasing,music
+        # voice: eg_cairo_date_nile_felucca_025
         櫂、どこにあるの。……でも、そう言ってくれるの、ちょっと安心する
         # speaker: eg_abbas
         漕がなくていい。川が漕ぐ
@@ -278,13 +309,16 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
+        # voice: eg_cairo_date_nile_felucca_026
         流されるのは、得意なんだよね、わたし
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_nile_felucca_027
         ……だから、ちょっと怖いの。気づいたら、自分で決めてないことが多いから
     - else:
         # speaker: heroine
         # emotion: shy
+        # voice: eg_cairo_date_nile_felucca_028
         うん。たまには、流されるのもいいね。一緒なら
         # speaker: narrator
         彼女は船べりにもたれて、目を細めた。
@@ -297,6 +331,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: heroine
 # emotion: smile
 # local_word: eg_cairo_word_shukran
+# voice: eg_cairo_date_nile_felucca_039
 シュクラン、アッバースさん。……さっきの話、陸では言いません。奥さんに笑われないように
 { cond("city luxor"):
     # speaker: eg_abbas
@@ -331,12 +366,14 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     綱を引いた瞬間、帆が風を抱えこんで、ばん、と鳴った。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_nile_felucca_wind_001
     わたしも、舵で合わせたんだよ。……二人で、風をつかまえた
 * [風：少し早く引いて、張りすぎた帆に船が傾いた # option: heeled]
     # speaker: narrator
     少し早かった。張りつめた帆に風がぶつかり、船がぐらりと傾く。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
+    # voice: eg_cairo_nile_felucca_wind_002
     ……舵、離さなかったよ。えらいでしょ
     # speaker: narrator
     アッバースが綱を少しゆるめると、船はゆっくり起き上がった。
@@ -347,6 +384,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     両手で引き直すと、帆はようやく静かにふくらんだ。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_nile_felucca_wind_003
     帆が、怒ってるみたいだった。……次は、わたしが「今」って言ってあげようか
 * [風：アッバースが綱を取って引いた # option: abbas]
     # speaker: narrator
@@ -355,6 +393,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     風は、待てば来る。来てから、引けばいい
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_nile_felucca_wind_004
     取られちゃったね。……でも、わたしの舵は、ちゃんと合ってたでしょ？
 -
 # speaker: narrator
@@ -387,12 +426,14 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     川岸の石段に、見覚えのある帆船がつながれていた。舳先に、年配の船頭が座っている。
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_date_confession_036
     今日は、わたしが誘ったんだからね。……あの船に、もう一回乗りたかったの
 - else:
     # speaker: narrator
     川岸の石段に、木の帆船が一艘つながれていた。舳先に、年配の船頭が座っている。
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_date_confession_037
     今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
 }
 { cond("done eg_cairo_date_nile_felucca"):
@@ -400,6 +441,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     来たな。……南の風の話を、聞かせてくれ
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_038
     見てきました。ルクソールでも、風は北から来てました。船長さんが、行きは風に頼め、帰りは川に頼めって
     # speaker: eg_abbas
     そうか。……川の上の者は、どこでも同じことを言う
@@ -419,11 +461,13 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_039
     あなたが綱で、わたしが舵。……ほら、ちゃんとまっすぐ
 * [「舵、似合ってるね」と言う # option: tease_tiller]
     # rel: spark +1
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_date_confession_040
     でしょ。……でも、今日は、舵のことで褒められに来たんじゃないんだけどな
 * [綱を持ったまま、彼女の隣に座る # option: sit_close]
     # rel: affection +1
@@ -438,16 +482,19 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 {heroine_name}が、胸のバッグから白い帆の舟を出して、膝の上にのせた。
 { cond("item eg_luxor_down_boat held"):
     # speaker: heroine
+    # voice: eg_cairo_date_confession_041
     ねえ。あなたの舟も、出して
     # speaker: narrator
     # item_show: eg_luxor_down_boat
     船べりの板の上に、二艘を並べた。帆を上げた舟と、帆を下ろした舟。
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_date_confession_042
     わたしのは、南へ行く舟。あなたのは、北へ帰る舟。……二つそろうと、行って、帰ってこられるんだって
 - else:
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_date_confession_043
     わたしのは、南へ行く舟。帰りの舟は、持ってないの。……でも、帰り道に、誰かがいてくれたらいいなって
 }
 {
@@ -463,29 +510,36 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 = said_it
 # speaker: heroine
 # quiet: line
+# voice: eg_cairo_date_confession_044
 ……ううん。舟の話じゃなくて
 # speaker: heroine
 # pause: 600
+# voice: eg_cairo_date_confession_045
 あなたが好き。たとえ話でごまかさないで、ちゃんと、わたしから言いたかった
 * [「僕も、好きだ」と言う # option: me_too]
     # speaker: heroine
     # emotion: shy_deep
+    # voice: eg_cairo_date_confession_016
     ……うん。知ってた、って言いたいけど。聞けて、よかった
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_017
     怖かったの、本当だから
 * [黙って、舵の柄の上の彼女の手に、手を重ねる # option: reach_hand]
     # speaker: narrator
     舵の柄の上で、手が重なった。彼女は手を引かずに、柄ごと、少しだけ握り返した。
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_date_confession_046
     ……今、どっちが舵を持ってるのか、分からないね。分からなくていいか
 * [「帰りの舟は、僕が持つ」と言う # option: carry_return]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_confession_047
     また舟の話。……ずるい。わたしが、やめたのに
     # speaker: heroine
     # emotion: shy_deep
+    # voice: eg_cairo_date_confession_048
     ……でも、うれしい。ちゃんと、帰ってきてね。わたしのところに
 -
 # speaker: narrator
@@ -500,24 +554,30 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 = not_yet
 # speaker: heroine
 # quiet: line
+# voice: eg_cairo_date_confession_049
 ……ううん。舟の話で、ごまかしたくない
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_confession_050
 でも、まだ、ちゃんとした言葉にならないの。言いたいことは、ここまで来てるのに
 # speaker: heroine
 # emotion: shy
+# voice: eg_cairo_date_confession_051
 逃げてるんじゃないよ。決めたら、自分で言うから。……だから、少しだけ、待ってて
 * [「待ってる」と言う # option: will_wait]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_026
     うん。……ありがとう。待たせるのに、ありがとうって、変だね
 * [「舟の話でも、少し分かった気がする」と言う # option: kind_of_know]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_confession_027
     分かった気になってるでしょ。……当たってるかどうかは、教えない
 * [「決めるのは、君だから」と言う # option: your_call]
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_date_confession_028
     うん。……そう言ってくれるから、ちゃんと決めたくなる
 -
 # speaker: narrator
@@ -528,23 +588,29 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 = not_love
 # speaker: heroine
 # quiet: line
+# voice: eg_cairo_date_confession_052
 ……舟の話なら、いくらでもできるのにね
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_confession_030
 あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない
 # speaker: heroine
+# voice: eg_cairo_date_confession_031
 分からないまま、好きって言いたくないの。その言葉は、軽くしたくないから
 * [「言ってくれて、うれしい」と言う # option: glad_you_said]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_053
     うん。言うの、ちょっと勇気がいった。聞いてくれて、ありがとう
 * [「旅の続きも、一緒に行こう」と言う # option: keep_traveling]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_confession_033
     うん。それは、迷わないで言える。……行きたい所、もう一個あるんだ
 * [「舟は、二艘じゃなくても浮く」と言う # option: one_boat]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_confession_054
     なにそれ。……でも、ちょっと元気出た。一艘でも、ちゃんと浮くもんね
 -
 # speaker: narrator

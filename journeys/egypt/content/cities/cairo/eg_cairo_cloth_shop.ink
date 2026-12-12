@@ -55,6 +55,7 @@ terms: eg_term_galabeya
 }
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_cloth_shop_intro_001
 え、そうですか？
 { cond("done eg_cairo_date_muizz_street"):
     # speaker: eg_hanan
@@ -70,6 +71,7 @@ terms: eg_term_galabeya
     ハナーンよ。ここで、ガラベーヤを売ってるの
 }
 # speaker: heroine
+# voice: eg_cairo_cloth_shop_intro_002
 ガラベーヤ？
 # speaker: eg_hanan
 エジプトの服。ゆったりした、長い服よ。男の人のは無地か縞、女の人のは、色も柄も明るいの
@@ -84,12 +86,14 @@ terms: eg_term_galabeya
 この刺繍は、機械じゃないわよ。針目を見れば分かる
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_cloth_shop_intro_003
 ほんとだ……。一針ずつ、数えられそう
 # speaker: eg_hanan
 それから、教えておくわね。モスクに入るとき、女の人は手首から足首まで覆うのが礼儀。これなら、どっちもちゃんと隠れる
 { cond("flag eg_cairo_scarf_self"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_cloth_shop_intro_004
     スカーフは、自分で巻いてみたんです。ちょっと曲がってたけど
     # speaker: eg_hanan
     曲がってるくらいが、旅の人らしくていいのよ
@@ -98,6 +102,7 @@ terms: eg_term_galabeya
 着てみる？　鏡はあっち。……鏡を見て。わたしを見ないで
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_cloth_shop_intro_005
 え？
 # speaker: eg_hanan
 わたしの顔を見て決める人が多いの。わたしは、いつも売りたい顔をしてるから
@@ -128,6 +133,7 @@ terms: eg_term_galabeya
 # photo: eg_album_c320 # photo_caption: 鏡の前の二着
 彼女は二着を順に体に当てて、鏡の前に立った。
 # speaker: heroine
+# voice: eg_cairo_cloth_shop_mirror_001
 刺繍のほうは、お祝いの日の服みたい。ゆったりしたほうは……すごく楽そう
 * [刺繍のほうを。 # option: look_embroidered]
     -> embroidered
@@ -136,6 +142,7 @@ terms: eg_term_galabeya
 * [どっちが好き？ # option: ask_which]
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_cloth_shop_mirror_002
     えー、迷う。両方、少しずつ好き……
     # speaker: narrator
     彼女がこちらを振り向くと、ハナーンが鏡のほうを指さした。
@@ -145,6 +152,7 @@ terms: eg_term_galabeya
     彼女はもう一度、刺繍のほうを体に当てて、鏡の中の自分をしばらく見た。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_cloth_shop_mirror_003
     ……こっち。自分で選んだ服で、一度くらい、お祝いの日みたいに歩いてみたい
     -> embroidered
 * [今日は見るだけにします。 # option: just_looking]
@@ -194,12 +202,14 @@ terms: eg_term_galabeya
 = her_price_embroidered
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_cloth_shop_mirror_004
 ……千二百で、どうですか
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
 # speaker: narrator
 ハナーンは笑って、首を横に振った。
 # speaker: heroine
+# voice: eg_cairo_cloth_shop_mirror_005
 千三百
 # speaker: eg_hanan
 千五百。鏡の前で、あんなにいい顔をした人には、それ以上は下げられない
@@ -208,12 +218,14 @@ terms: eg_term_galabeya
 = her_price_loose
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_cloth_shop_mirror_006
 ……千で、どうですか
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
 # speaker: narrator
 ハナーンは笑って、首を横に振った。
 # speaker: heroine
+# voice: eg_cairo_cloth_shop_mirror_007
 千百
 # speaker: eg_hanan
 千二百五十。楽な服は、楽に値切られるのよ。……困ったものね
@@ -265,6 +277,7 @@ terms: eg_term_galabeya
 着たら、鏡を見なさい。人の顔じゃなくて
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_cloth_shop_mirror_008
 はい。……でも、一回だけ、感想は聞いてもいいですか。この人に
 -> END
 

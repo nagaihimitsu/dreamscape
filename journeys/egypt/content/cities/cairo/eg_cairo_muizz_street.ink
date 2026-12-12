@@ -34,9 +34,11 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_muizz_street_001
     ここ、来たかったの。……今夜は、わたしが誘ったんだからね。案内も、わたしがする
 - else:
     # speaker: heroine
+    # voice: eg_cairo_date_muizz_street_002
     夜なのに、昼より人が多いみたい
 }
 # speaker: narrator
@@ -61,6 +63,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 筒は人の流れのほうへ倒れてきて——ちょうど前にいた彼女の両腕に、すとんと収まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_date_muizz_street_031
 わっ、重……っ！
 # speaker: eg_hanan
 あら、いい腕。そのまま、そのまま。あなたは後ろを持って
@@ -72,11 +75,13 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 まっすぐ南。門が見えたら、門の下
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_muizz_street_032
 え、わたしたちが？　……もう、持っちゃってるけど
 # speaker: narrator
 彼女は筒を抱え直して、前と後ろを見比べた。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_muizz_street_033
 ……じゃあ、前を持つね。どっちが重いのか、分からないけど。後ろ、お願い
 # speaker: narrator
 二人で布の両端を抱えて、人の流れに入った。前を彼女が、後ろをこちらが。間に、布が一本、橋のように渡っている。
@@ -84,6 +89,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 子どもが二人、きゃあきゃあ言いながら布の下をくぐっていった。三人目は、くぐる途中で止まって、布にぶら下がろうとした。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_date_muizz_street_034
 だめだめ、それ売り物！　……じゃなかった、預かり物！
 # speaker: narrator
 ひときわ大きな建物の前で、彼女が急に止まった。布がぴんと張って、こちらが一歩つんのめる。
@@ -91,6 +97,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 灯りに照らされた正面を、彼女は首をそらして見上げていた。それから、自分の腕の中の布を見下ろした。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_muizz_street_035
 ねえ。わたしたち、なんで運んでるんだろう。知らない人の布を、知らない門まで
 * [「ハナーンさんに、あとで運び賃を請求しよう」 # option: first_hospital]
     # profile: playful
@@ -98,6 +105,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_cairo_date_muizz_street_036
         笑わせないで。今、ほんとに落としそう……
         # speaker: narrator
         布の真ん中が、石畳すれすれまで垂れた。彼女はあわてて抱え直し、しばらく黙って前だけを見て歩いた。
@@ -106,6 +114,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         前で、布が小刻みに揺れた。彼女が、声を殺して笑っている。
         # speaker: heroine
         # reaction: heroine,teasing_big,music
+        # voice: eg_cairo_date_muizz_street_037
         運び賃は、カルカデ一杯ずつね。二人分、ちゃんと
     }
 * [「嫌なら、ここで降りてもいいよ」 # option: first_quit]
@@ -114,14 +123,17 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_muizz_street_038
         降りてもいい、って……。わたし、そんなに嫌そうな顔してた？
         # speaker: narrator
         首を振ると、彼女は少しだけ唇をとがらせて、前に向き直った。
         # speaker: heroine
+        # voice: eg_cairo_date_muizz_street_039
         降りないよ。……顔、気をつける
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_muizz_street_040
         降りないよ。今ここで降りたら、布の前が空いちゃう
     }
 * [「なんだか、楽しいから」 # option: first_willing]
@@ -130,12 +142,14 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_muizz_street_041
         楽しい、かな。わたし、半分くらいは、断れなかっただけかも
         # speaker: narrator
         彼女はそう言って、筒を抱え直した。言ったことを、自分で少し気にしているようだった。
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_muizz_street_042
         うん。……わたしも。知らない町で、知らない人に頼まれごとをしてるの、ちょっと誇らしい
     }
 -
@@ -147,10 +161,12 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     門の手前に、赤い水の器を据えた屋台があった。
     # speaker: heroine
     # emotion: exasperated
+    # voice: eg_cairo_date_muizz_street_043
     あ、カルカデ。……手がふさがってて、飲めない
 }
 { cond("done eg_luxor_finale_battle"):
     # speaker: heroine
+    # voice: eg_cairo_date_muizz_street_044
     ルクソールの神殿の門より、ずっと狭いね。……そのかわり、人がぎゅうぎゅう
 }
 # speaker: narrator
@@ -167,6 +183,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 これは仕立ての布じゃない。わたしが春に貸した、仕立て台の覆いだ
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_muizz_street_045
 え？　でも、明日の仕立てに間に合わないって……
 # speaker: eg_cairo_tailor
 返しに来たら、わたしと顔を合わせる。顔を合わせたら、裾の縫い方の言い合いの続きになる
@@ -180,6 +197,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 彼女は口を開けたまま、しばらく固まっていた。それから、布の筒を台に下ろして、声を出して笑った。
 # speaker: heroine
 # reaction: heroine,teasing_big,music
+# voice: eg_cairo_date_muizz_street_046
 七百年たっても、通りがかりに運ばせる人がいる……！
 # speaker: eg_cairo_tailor
 笑いごとか。誓いを守ったやつなら、そこにいる
@@ -195,18 +213,21 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 ちょうどいい。これは仕上がった分だ。帰りに、ハナーンへ持っていってくれ
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_date_muizz_street_047
 帰りも……？
 * [「持って帰ろう」 # option: second_carry]
     # profile: bold
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
+        # voice: eg_cairo_date_muizz_street_048
         ……そう言うと思った。いいけど、帰りは、そっちが前ね
         # speaker: narrator
         包みは二つあった。彼女は小さいほうを取って、こちらの少し後ろを歩いた。
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_muizz_street_049
         うん。行きは、前と後ろだったから……帰りは、横に並べるね
         # speaker: narrator
         包みは二つあった。一つずつ抱えて、人の流れの中を並んで歩いた。
@@ -216,6 +237,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_muizz_street_050
         え、わたしが決めるの？　……えっと、じゃあ、持って帰ります。……持って帰ります
         # speaker: narrator
         二回言ってから、彼女は自分で小さくため息をついた。断りたかった顔だった。
@@ -224,11 +246,13 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         彼女は包みと老人の顔を見比べて、それから、ゆっくり首を横に振った。
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_muizz_street_051
         今日は、持ちません。……ハナーンさんに、自分で取りに来てくださいって、伝えてもらえますか
         # speaker: eg_cairo_tailor
         はっ。やっと断る通りがかりが来た
         # speaker: heroine
         # reaction: heroine,happy,sparkle
+        # voice: eg_cairo_date_muizz_street_052
         ……断れた。断っちゃった
     }
 * [「代わりに、何かもらえるなら」 # option: second_tea]
@@ -239,6 +263,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         # speaker: heroine
         # emotion: exasperated
         # photo: eg_album_c400b # photo_caption: ハナーンのつけ
+        # voice: eg_cairo_date_muizz_street_053
         それ、ぜったい払ってもらえないやつ……
     - else:
         # speaker: narrator
@@ -250,6 +275,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         彼女は一本を自分の手首に巻いて、もう一本をこちらに差し出した。
         # speaker: heroine
         # reaction: heroine,teasing,music
+        # voice: eg_cairo_date_muizz_street_054
         運び手の印。……帰りも、これで持てるね
     }
 -
@@ -257,5 +283,6 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 帰り道で一度振り返ると、門の上の二本の塔が、通りの灯りを見下ろしていた。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_muizz_street_055
 腕が、まだ布の重さを覚えてる。……明日も、ちょっと残ってそう
 -> END
