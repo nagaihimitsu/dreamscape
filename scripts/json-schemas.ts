@@ -1,8 +1,6 @@
 import { z } from "zod";
 import * as content from "../src/content/schemas";
 import { characterCatalogSchema } from "../src/content/character-assets";
-import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
-import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { glossaryCatalogSchema } from "../src/content/glossary";
@@ -60,8 +58,6 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
   "learning/local-words.json": { titleJa: "その国の言葉", schema: localWordsCatalogSchema },
   "presentation/ambience.json": { titleJa: "環境音とその出典・流す地点", schema: ambienceCatalogSchema },
   "presentation/characters.json": { titleJa: "登場人物と衣装", schema: characterCatalogSchema },
-  "presentation/dialogue-expressions.json": { titleJa: "台詞の表情", schema: dialogueExpressionCatalogSchema },
-  "presentation/dialogue-reactions.json": { titleJa: "台詞の反応", schema: dialogueReactionCatalogSchema },
   "presentation/music.json": { titleJa: "BGM とその出典・流す場面", schema: musicCatalogSchema },
   "presentation/own-artwork.json": { titleJa: "Dreamscape のために作った絵", schema: ownArtworkCatalogSchema },
   "presentation/sounds.json": { titleJa: "効果音とその出典", schema: soundCatalogSchema },
