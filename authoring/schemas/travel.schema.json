@@ -330,13 +330,6 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
-          "category": {
-            "type": "string",
-            "enum": [
-              "main",
-              "date"
-            ]
-          },
           "titleJa": {
             "type": "string",
             "minLength": 1
@@ -406,7 +399,6 @@
           "id",
           "cityId",
           "placeId",
-          "category",
           "titleJa",
           "activityMinutes"
         ],
