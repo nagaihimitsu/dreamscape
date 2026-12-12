@@ -94,14 +94,10 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
    card follow each other inside the travel-menu section, which is what the
    sticky map block stays over. */
 .free-time-hub .travel-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; }
-/* F4: a display-only note, so a pill. */
-
+/* F4: the rentals' line, a pane of glass (.ds-glass.ds-pane.is-feathered) kept as low as its press. */
 .free-time-hub .travel-rentals {
   margin: 0;
   padding: 0 var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow-small);
 }
 .free-time-hub .travel-rented { color: var(--ds-ink-muted); }
 .free-time-hub .travel-tours {

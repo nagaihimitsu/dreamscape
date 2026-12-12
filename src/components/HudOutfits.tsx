@@ -57,7 +57,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
       </button>
       {shown && <>
         <DismissLayer owner={popover.group.current} onClose={popover.close} />
-        <div {...popover.panelProps} className="held-item-detail hud-outfits-detail" data-testid="hud-outfits-panel">
+        <div {...popover.panelProps} className="held-item-detail hud-outfits-detail ds-glass ds-card" data-testid="hud-outfits-panel">
           <div className="held-item-detail-heading">
             <strong id={popover.nameId}>{t("服を選ぶ")}</strong>
             <CloseButton className="held-item-close" label={t("服を閉じる")} onClose={() => popover.close(true)} />

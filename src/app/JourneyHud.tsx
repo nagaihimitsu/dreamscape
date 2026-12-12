@@ -252,7 +252,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
       {/* The session's word (a save, a load, a tour's end): under the header like 「…を手に入れました」, taking no press and
           pushing nothing down; also over a quiet line (journey-hud.css), as it answers what the player just did. */}
       <div className="hud-toast-region" role="status" data-testid="session-toast">
-        {toast && <p key={toast.key} className="item-gain-notice hud-toast">{toast.text}</p>}
+        {toast && <p key={toast.key} className="item-gain-notice hud-toast ds-glass ds-toast">{toast.text}</p>}
       </div>
       {coinsFlying && <HudFlight key={`coins-${budgetCue?.count}`} count={coins} to={budgetRef} />}
       {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && keysShown} />}
@@ -463,7 +463,7 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime, onDebugBudge
       >
         <Icon name="menu" /><span className="hud-tool-word">{t("メニュー")}</span>
       </button>
-      <div id="hud-menu-panel" className="hud-menu-panel" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
+      <div id="hud-menu-panel" className="hud-menu-panel ds-glass ds-card" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
         {onScreenCredits && <button type="button" onClick={choose(onScreenCredits)}><Icon name="credit" />{t("画面の出典")}</button>}
         <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}
