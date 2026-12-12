@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // ナヴィリオ地区の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_night_01
+::: memory mi_milano_memory_night_01
 title: Walking Off the Beat
 description: You stopped before the bridge and chose a pace of your own.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_night_01 ===
+=== mi_milano_night_01 ===
 # scene
 # title: Walking Off the Beat
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_night_landmark
+# background: mi_milano_night_landmark
 # speaker: narrator
 Night in the Navigli. Voices from the other bank came across the water. Only the footsteps beside you were sometimes half a beat late.
 # speaker: heroine
@@ -78,7 +78,7 @@ Did you think I was slow because I'm tired?
 
 * [“A little, yes.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         A little, huh. ...I'm not tired. Right now, I just want to look at the water from the bridge.
@@ -90,7 +90,7 @@ Did you think I was slow because I'm tired?
 
 * [“You didn't want to go back so soon?” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         Don't run ahead of my feelings. When I want to say it, I'll say it myself.
@@ -102,7 +102,7 @@ Did you think I was slow because I'm tired?
 
 * [Sit down and wait for her answer. # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_night_01
+    # memory: mi_milano_memory_night_01
     { romance_result == "negative":
         # speaker: heroine
         Can you stand next to me instead of sitting? I think that light is about to go out.
@@ -121,19 +121,19 @@ On the bridge, you couldn't hear either of your footsteps.
 Down from the bridge, the two of you turned the same corner at different speeds.
 -> END
 
-::: memory sound_memory_navigli_date_01
+::: memory mi_milano_memory_navigli_date_01
 title: Just One Glove
 description: By the stone washing place, you waited for the owner to come back.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_navigli_date_01 ===
+=== mi_milano_navigli_date_01 ===
 # scene
 # title: Just One Glove
-# when: done milano_castello_01
+# when: done mi_milano_castello_01
 # on_done: count dates
-# background: milano_navigli_date
+# background: mi_milano_navigli_date
 # speaker: narrator
 Near the stone washing place in Vicolo dei Lavandai, a child's red glove lay on the ground. She picked it up and stopped, still crouching.
 # speaker: heroine
@@ -194,7 +194,7 @@ We found the owner. But I don't want to stand up. From down here, the water is a
 
 * [“Let me borrow your view.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         Don't copy me and fall over. Let's look from a dry spot.
@@ -206,7 +206,7 @@ We found the owner. But I don't want to stand up. From down here, the water is a
 
 * [“I'm glad we could wait.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         I wanted to wait a little longer. Not for the glove. For this view.
@@ -218,7 +218,7 @@ We found the owner. But I don't want to stand up. From down here, the water is a
 
 * [Stand up first and give her a hand. # option: second_bold]
     # profile: bold
-    # memory: sound_memory_navigli_date_01
+    # memory: mi_milano_memory_navigli_date_01
     { romance_result == "negative":
         # speaker: heroine
         It's okay, I can stand by myself. It's easier when there's space next to me.

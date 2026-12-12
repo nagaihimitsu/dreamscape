@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // スターバックス・ロースタリーの場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_cafe_01
+::: memory mi_milano_memory_cafe_01
 title: 冷めてからが本番
 description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_cafe_01 ===
+=== mi_milano_cafe_01 ===
 # scene
 # title: 冷めてからが本番
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_starbucks_roastery_date
+# background: mi_milano_starbucks_roastery_date
 # speaker: narrator
 # reaction: heroine,worried,sweat
 ロースタリーの焙煎を見ていたら、彼女の小さいカップだけ先に届いた。鼻を近づけて、ちょっと困った顔をする。
@@ -78,7 +78,7 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 
 * [「もうひと口ほしい味」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         うーん。もうひと口はわたしが決める。まだお水の番
@@ -90,7 +90,7 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 
 * [「感想をあとで交換しよう」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         あとでだと忘れちゃう。わたしは今、変な顔のうちに言いたい
@@ -102,7 +102,7 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 
 * [「その顔がもう感想だよ」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         顔を見られると味に集中できないよ。カップの方を見てて
@@ -121,19 +121,19 @@ description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
 帰り際、彼女はカップの底をもう一度のぞいた。残っていた一滴だけ、自分の舌で確かめた。
 -> END
 
-::: memory sound_memory_starbucks_roastery_date_01
+::: memory mi_milano_memory_starbucks_roastery_date_01
 title: 買わないおみやげ
 description: 持ち帰りたい香りを選んだ。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_starbucks_roastery_date_01 ===
+=== mi_milano_starbucks_roastery_date_01 ===
 # scene
 # title: 買わないおみやげ
-# when: done milano_galleria_01
+# when: done mi_milano_galleria_01
 # on_done: count dates
-# background: milano_starbucks_roastery_date
+# background: mi_milano_starbucks_roastery_date
 # speaker: narrator
 豆を選ぶ人の手元を眺めながら、彼女が自分のポケットを両方裏返した。糸くずが一つ落ちた。
 # speaker: heroine
@@ -193,7 +193,7 @@ description: 持ち帰りたい香りを選んだ。
 
 * [「ばれた。後のほう」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         そっか。わたしは本当に、気に入る味を見つけたかったよ
@@ -205,7 +205,7 @@ description: 持ち帰りたい香りを選んだ。
 
 * [「糸くずに似合う味」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         それは洗濯で落とそう。今はちゃんと選んでるんだから
@@ -217,7 +217,7 @@ description: 持ち帰りたい香りを選んだ。
 
 * [「今日だけ答えは持ち帰る」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         秘密ばっかりは寂しい。ひとことでも聞かせて

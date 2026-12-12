@@ -13,8 +13,8 @@ import { parseStoryTags } from "./tags";
 import { changeCatalogEntry, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
-/** Milan's cafe date (milano_cafe_01): a knot of the roastery's place file. */
-const cafeFile = storySourceFile("places/milano_roastery");
+/** Milan's cafe date (mi_milano_cafe_01): a knot of the roastery's place file. */
+const cafeFile = storySourceFile("places/mi_milano_roastery");
 /** Milan's data file: its catalogs (the tourism catalog, its characters' part…). */
 const milanData = "journeys/milano/content/journey.data.json";
 
@@ -99,7 +99,7 @@ describe("content build acceptance", () => {
     const photo = "assets/tourism/content-test-photo.jpg";
     await sharp({ create: { width: 2000, height: 1000, channels: 3, background: "#7f9fbf" } }).jpeg()
       .toFile(milanPhoto(photo));
-    const record = { id: "milano_content_test_photo", path: photo, width: 2000, height: 1000, altJa: "試験用の写真。", isPlaceholder: false,
+    const record = { id: "mi_milano_content_test_photo", path: photo, width: 2000, height: 1000, altJa: "試験用の写真。", isPlaceholder: false,
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Content_test.jpg", licenseName: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", creditJa: "写真：試験", modificationJa: "試験用の写真。変換版もCC BY-SA 4.0で提供。", checkedAt: "2026-11-08" };
     const catalogFile = path.join(fixture, milanData);
@@ -114,15 +114,15 @@ describe("content build acceptance", () => {
     const placeholder = "assets/tourism/content-test-placeholder.jpg";
     await writeFile(milanPhoto(placeholder),
       await readFile(milanPhoto(photo)));
-    const placeholderPhoto = { ...record, id: "milano_content_test_placeholder", path: placeholder, isPlaceholder: true };
+    const placeholderPhoto = { ...record, id: "mi_milano_content_test_placeholder", path: placeholder, isPlaceholder: true };
     const sampleImage = path.resolve("authoring/templates/sample_trip/cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png");
     const copy = "assets/tourism/content-test-copy.png";
     await writeFile(milanPhoto(copy), await readFile(sampleImage));
     const { width, height } = await sharp(sampleImage).metadata();
-    const copyRecord = { ...record, id: "milano_content_test_copy", path: copy, width: width!, height: height! };
-    const warnings = await warningsAbout([record, placeholderPhoto, copyRecord], "milano_content_test_");
+    const copyRecord = { ...record, id: "mi_milano_content_test_copy", path: copy, width: width!, height: height! };
+    const warnings = await warningsAbout([record, placeholderPhoto, copyRecord], "mi_milano_content_test_");
     expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: journeys/milano/content/journey.data.json の " +
-      "\"milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
+      "\"mi_milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
       "WebPにして1600×1800pxの枠に収めます。" }]);
     // The same picture re-encoded (no longer a byte copy) is a photo like any other.
     await sharp(sampleImage).png({ compressionLevel: 1 }).toFile(milanPhoto(copy));
@@ -139,29 +139,29 @@ describe("content build acceptance", () => {
     // A Milan background without an image (the core default may not use a journey's photo).
     type Background = { imageAssetId?: string; imagePath?: string };
     const changeWalk = (change: (background: Background) => void) =>
-      changeCatalogEntry<Background>(fixture, "romance/presentation.json", "backgrounds", "milano_walk", change);
+      changeCatalogEntry<Background>(fixture, "romance/presentation.json", "backgrounds", "mi_milano_walk", change);
     await changeWalk((background) => {
       expect(background.imageAssetId).toBeUndefined();
-      background.imageAssetId = "galleria_milano_photo";
+      background.imageAssetId = "mi_milano_galleria_photo";
     });
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
     await changeWalk((background) => { background.imageAssetId = "missing_background_asset"; });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown background image asset: milano_walk/missing_background_asset");
+    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown background image asset: mi_milano_walk/missing_background_asset");
     await changeWalk((background) => {
-      background.imageAssetId = "galleria_milano_photo";
+      background.imageAssetId = "mi_milano_galleria_photo";
       background.imagePath = "assets/tourism/galleria-milano.webp";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Background cannot specify both imagePath and imageAssetId: milano_walk");
+    await expect(buildContent(fixture, false)).rejects.toThrow("Background cannot specify both imagePath and imageAssetId: mi_milano_walk");
   }, 120000);
   it("accepts a background that says where it is by a map place or a name, and rejects an unknown place or both", async () => {
     type Background = { placeId?: string; placeJa?: string };
     const changeWalk = (change: (background: Background) => void) =>
-      changeCatalogEntry<Background>(fixture, "romance/presentation.json", "backgrounds", "milano_walk", change);
-    await changeWalk((background) => { background.placeId = "p_navigli"; });
+      changeCatalogEntry<Background>(fixture, "romance/presentation.json", "backgrounds", "mi_milano_walk", change);
+    await changeWalk((background) => { background.placeId = "milano_navigli"; });
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
     await changeWalk((background) => { background.placeId = "p_nowhere"; });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown background place: milano_walk/p_nowhere");
-    await changeWalk((background) => { background.placeId = "p_navigli"; background.placeJa = "運河の道"; });
+    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown background place: mi_milano_walk/p_nowhere");
+    await changeWalk((background) => { background.placeId = "milano_navigli"; background.placeJa = "運河の道"; });
     await expect(buildContent(fixture, false)).rejects.toThrow("A background names its place by placeId or placeJa, not both");
     // Each change starts from the repository's entry.
     await changeWalk((background) => { background.placeJa = "運河の道"; });
@@ -303,19 +303,19 @@ describe("content build acceptance", () => {
     expect(Object.keys(generated).sort()).toEqual(
       [...new Set(result.scenes.scenes.map((scene) => sceneFile(result, scene.story.knot!)))].sort(),
     );
-    expect(result.scenes.scenes.some((scene) => scene.id === "milano_cafe_01" && scene.done.counts?.includes("dates"))).toBe(true);
+    expect(result.scenes.scenes.some((scene) => scene.id === "mi_milano_cafe_01" && scene.done.counts?.includes("dates"))).toBe(true);
   });
 
   it("reflects edited Ink prose in runtime without a UI source change", async () => {
     // The cafe date is a knot of the roastery's place file: the game starts it by name.
     await replace(
-      storySourceFile("places/milano_roastery"),
+      storySourceFile("places/mi_milano_roastery"),
       "ロースタリーの焙煎を見ていたら",
       "窓辺に、二人分のコーヒー。",
     );
     const result = await buildContent(fixture, false);
-    const story = new Story(result.stories["places/milano_roastery"]);
-    story.ChoosePathString("milano_cafe_01");
+    const story = new Story(result.stories["places/mi_milano_roastery"]);
+    story.ChoosePathString("mi_milano_cafe_01");
     expect(story.Continue()).toContain("窓辺に、二人分のコーヒー。");
   });
   it("rejects unrecognized tags instead of treating them as code", async () => {
@@ -326,7 +326,7 @@ describe("content build acceptance", () => {
   });
 
   it("rejects unknown background IDs", async () => {
-    await replace(cafeFile, "# background: milano_starbucks_roastery_date", "# background: nowhere");
+    await replace(cafeFile, "# background: mi_milano_starbucks_roastery_date", "# background: nowhere");
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Unknown background",
     );
@@ -347,7 +347,7 @@ describe("content build acceptance", () => {
     await replace(cafeFile, "* [「冷めるまで焙煎を見よう」", "* {false} [「冷めるまで焙煎を見よう」");
     await replace(cafeFile, "* [「同じのを頼めばよかった」", "* {false} [「同じのを頼めばよかった」");
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "milano_roastery.ink (milano_cafe_01): RUNTIME ERROR: ran out of content",
+      "mi_milano_roastery.ink (mi_milano_cafe_01): RUNTIME ERROR: ran out of content",
     );
   });
   it("rejects malformed JSON syntax", async () => {
@@ -358,7 +358,7 @@ describe("content build acceptance", () => {
   });
 
   it("rejects valid JSON with invalid schema", async () => {
-    await changeCatalogEntry(fixture, "scenes/catalog.json", "scenes", "milano_la_scala_date_01", (scene) => {
+    await changeCatalogEntry(fixture, "scenes/catalog.json", "scenes", "mi_milano_la_scala_date_01", (scene) => {
       scene.sources[0].checkedAt = 20261209;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/checkedAt[\s\S]*expected string/);
@@ -368,16 +368,16 @@ describe("content build acceptance", () => {
     await replace(
       "content/romance/progression.json",
       '"stage": 2,',
-      '"stage": 2, "when": { "sceneDone": "milano_walk_01" },',
+      '"stage": 2, "when": { "sceneDone": "mi_milano_walk_01" },',
     );
     await expect(buildContent(fixture, false)).rejects.toThrow(/Unrecognized key: .*when/);
   });
 
   it("builds a date that waits for another date (the author decides; docs/17 stage 4b: a date is a scene)", async () => {
-    await replace(cafeFile, "# when: count milano_stories >= 1\n", "# when: count milano_stories >= 1\n# when: done milano_walk_01\n");
+    await replace(cafeFile, "# when: count milano_stories >= 1\n", "# when: count milano_stories >= 1\n# when: done mi_milano_walk_01\n");
     const result = await buildContent(fixture, false);
-    expect(result.scenes.scenes.find((scene) => scene.id === "milano_cafe_01")?.when)
-      .toEqual({ all: [{ count: { name: "milano_stories", atLeast: 1 } }, { sceneDone: "milano_walk_01" }] });
+    expect(result.scenes.scenes.find((scene) => scene.id === "mi_milano_cafe_01")?.when)
+      .toEqual({ all: [{ count: { name: "milano_stories", atLeast: 1 } }, { sceneDone: "mi_milano_walk_01" }] });
   });
 });
 

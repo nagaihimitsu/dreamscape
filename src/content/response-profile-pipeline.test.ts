@@ -28,12 +28,12 @@ describe("response profile cross-file validation", () => {
   });
 
   // AGENTS.md 「恋愛」: a confession's result never comes by chance (docs/17 stage 4a: a # confession scene; Milan's is
-  // milano_confession_01). The roll goes below its first background.
+  // mi_milano_confession_01). The roll goes below its first background.
   const confessionWith = async (line: string) => {
-    const file = path.join(fixture, storySourceFile("milano_confession_01"));
-    const [before, scene] = (await readFile(file, "utf8")).split("=== milano_confession_01 ===\n");
+    const file = path.join(fixture, storySourceFile("mi_milano_confession_01"));
+    const [before, scene] = (await readFile(file, "utf8")).split("=== mi_milano_confession_01 ===\n");
     expect(scene).toMatch(/^# scene\n(?:# [^\n]*\n)*?# confession\n(?:# [^\n]*\n)*?# background:[^\n]*\n/);
-    await writeFile(file, `${before}=== milano_confession_01 ===\n${scene.replace(/(# background:[^\n]*\n)/, `$1${line}\n`)}`);
+    await writeFile(file, `${before}=== mi_milano_confession_01 ===\n${scene.replace(/(# background:[^\n]*\n)/, `$1${line}\n`)}`);
   };
 
   it("rejects RANDOM in a confession's Ink script", async () => {

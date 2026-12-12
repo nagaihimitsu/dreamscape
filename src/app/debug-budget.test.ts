@@ -22,7 +22,7 @@ describe("Debug's 旅行予算", () => {
 
   it("during a scene, only raises the budget", () => {
     const base = { ...createGame(), travelBudget: 10 };
-    const scene = beginTravelEvent(base, "milano_duomo_01", "walk", base.revision);
+    const scene = beginTravelEvent(base, "mi_milano_duomo_01", "walk", base.revision);
     expect(hasActiveScene(scene)).toBe(true);
     expect(debugBudgetFloor(scene)).toBe(scene.travelBudget);
     expect(setDebugBudget(scene, scene.travelBudget + 500).travelBudget).toBe(scene.travelBudget + 500);

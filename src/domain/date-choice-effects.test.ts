@@ -8,7 +8,7 @@ import { advanceScene, chooseScene } from "./scene";
 import { sceneById, sceneTicketIndex } from "./scene-effects";
 
 // Debug's opener of a date: the map scene at its place, as its map event opens it (docs/17 stage 4b).
-const seed: DebugSettings = { scene: "date", id: "milano_novecento_date_01", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" };
+const seed: DebugSettings = { scene: "date", id: "mi_milano_novecento_date_01", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" };
 
 function untilChoice(initial: GameState): GameState {
   let state = initial;

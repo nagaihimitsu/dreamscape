@@ -4,110 +4,110 @@ INCLUDE modules.ink
 // ブレラ絵画館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦C、道中交流とデート。
 
-::: observation brera_case
+::: observation milano_brera_case
 name: Pinacoteca di Brera
 description: At Brera, a costume person and a director are holding the two ends of the same cloth.
-image_asset: brera_courtyard_case_photo
-clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
+image_asset: mi_milano_brera_courtyard_case_photo
+clues: mi_milano_brera_original_altar mi_milano_brera_collection_transfer mi_milano_brera_distributed_panels mi_milano_brera_collection_origins mi_milano_brera_mantegna_purchase mi_milano_brera_colours mi_milano_brera_show mi_milano_brera_view mi_milano_brera_legacy
 :::
 
-::: clue brera_original_altar
-observation: brera_case
+::: clue mi_milano_brera_original_altar
+observation: milano_brera_case
 kind: document
 title: Record 1: The Camerino altar
 description: Crivelli's Camerino Altarpiece was first placed on the main altar of the church of San Domenico in Camerino. This painting is not in the photo of the Brera Palace courtyard.
 :::
 
-::: clue brera_collection_transfer
-observation: brera_case
+::: clue mi_milano_brera_collection_transfer
+observation: milano_brera_case
 kind: document
 title: Record 2: The boxes that came to Milan
 description: The official guide to the work says the Camerino altarpiece arrived at Brera in 1811. Under Napoleon's government, officials wanted a collection where students could study paintings from many places, and they took works from churches and other places in the Marche.
 :::
 
-::: clue brera_distributed_panels
-observation: brera_case
+::: clue mi_milano_brera_distributed_panels
+observation: milano_brera_case
 kind: document
 title: Panels that stayed in different places
 description: The guide to the work explains that the three main panels stayed at Brera, and the three upper pieces changed hands and ended up split between Frankfurt and Bern. You cannot check the details of the panels in the courtyard photo.
 :::
 
-::: clue brera_collection_origins
-observation: brera_case
+::: clue mi_milano_brera_collection_origins
+observation: milano_brera_case
 kind: document
 title: Another collection: How the Pinacoteca began
 description: The Pinacoteca di Brera was officially founded in 1809. Even before that, there was a collection so that the school's students could study artworks. This general history alone does not tell you where each work was first kept.
 :::
 
-::: clue brera_mantegna_purchase
-observation: brera_case
+::: clue mi_milano_brera_mantegna_purchase
+observation: milano_brera_case
 kind: document
 title: Another work: A painting from Rome
 description: The official guide says Bossi found Mantegna's The Dead Christ at an art dealer in Rome, and it came to Brera in 1824. It is a different work from the Camerino altarpiece.
 :::
 
-::: clue brera_colours
-observation: brera_case
+::: clue mi_milano_brera_colours
+observation: milano_brera_case
 kind: document
 title: Inside the painting: the clothes
 description: The museum explains that the colors of the clothes, such as red and green, or blue and white, hint at the flags of Italy and France.
 :::
 
-::: clue brera_show
-observation: brera_case
+::: clue mi_milano_brera_show
+observation: milano_brera_case
 kind: document
 title: Outside the painting: the first viewers
 description: In 1859, The Kiss was first shown at a Brera exhibition that celebrated the progress of the movement to unite Italy.
 :::
 
-::: clue brera_view
-observation: brera_case
+::: clue mi_milano_brera_view
+observation: milano_brera_case
 kind: document
 title: A view from another work
 description: In Mantegna's The Dead Christ, the shortened view of the body pulls viewers into the scene.
 :::
 
-::: clue brera_legacy
-observation: brera_case
+::: clue mi_milano_brera_legacy
+observation: milano_brera_case
 kind: document
 title: How it joined the collection
 description: The Kiss became part of the Pinacoteca's collection in 1886, left in the will of the person who ordered it. This is a different event from when it was first shown.
 :::
 
-::: person milano_mina
+::: person mi_milano_mina
 name: Mina
 title: A Director Who Wants One-Color Costumes
 description: She runs a small theatre with her younger brother. She wants costumes that show a goodbye even to people far away in the audience.
 :::
 
 // 観光案内。
-=== brera_case_guide ===
-# background: milano_brera_case
+=== mi_milano_brera_case_guide ===
+# background: mi_milano_brera_case
 # speaker: narrator
 In the Brera Palace courtyard, a man with red and blue cloth on his shoulders was measuring his steps. He stopped after four steps, then went back one.
 # speaker: heroine
 If you're lost, that's a very small place to be lost in.
 # speaker: narrator
 A woman watching nearby pulled one of the cloths on his shoulder.
-# speaker: milano_brera_woman
+# speaker: mi_milano_brera_woman
 In those three steps, the audience forgets all about you.
 # speaker: narrator
 Without looking at you, the two of them walked straight into the gallery.
 ->->
 
-// ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
-=== milano_brera_c01 ===
+// ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot mi_milano_brera_c01_claim（knot の名前＋_claim）。
+=== mi_milano_brera_c01 ===
 # scene
 # title: Untying the Blue Cloth
-# person: milano_mina
-# observe: brera_case
--> brera_case_guide ->
+# person: mi_milano_mina
+# observe: milano_brera_case
+-> mi_milano_brera_case_guide ->
 -> observe ->
-# background: milano_brera_date
+# background: mi_milano_brera_date
 # speaker: narrator
 In front of The Kiss stood two people with red and blue cloth on their shoulders. They were the man and woman who were counting steps in the courtyard.
-# speaker: milano_mina
-# introduce: milano_mina
+# speaker: mi_milano_mina
+# introduce: mi_milano_mina
 The stage is dark. Blue cloth just disappears. For the goodbye scene, all red. Then even the back row can see it.
 # speaker: narrator
 The one talking was the older sister. Her younger brother, next to her, would not fold up the borrowed blue cloth.
@@ -115,15 +115,15 @@ The one talking was the older sister. Her younger brother, next to her, would no
 In front of them hung Hayez's The Kiss.
 # speaker: heroine
 And you? What color do you want?
-# speaker: milano_brera_brother
+# speaker: mi_milano_brera_brother
 I'm the costume guy, but today is the first time anyone's asked me that.
-# speaker: milano_mina
+# speaker: mi_milano_mina
 # reaction: heroine,serious
 There's no time. We came to ask the paintings what the people in the last row will notice.
 # speaker: narrator
 The sister left The Kiss and walked over to Mantegna's painting. Her brother followed, holding the cloth.
 
-::: quiz milano_brera_c_q1
+::: quiz mi_milano_brera_c_q1
 difficulty: easy
 question: What makes people feel very close to Mantegna's Dead Christ?
 answer: A long line of people going far away into the picture.
@@ -135,24 +135,24 @@ right: The museum explains that the very strong foreshortening pulls viewers int
 wrong: It is not a long line going far into the picture, and not a way of painting the viewer into the picture. The museum explains that the very strong foreshortening pulls viewers into the center of the scene.
 :::
 
-# background: milano_brera_date
+# background: mi_milano_brera_date
 { quiz_correct:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 So the place you look from can pull people in, even more than the color of a cloth.
 - else:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 It's the opposite of a long line going far into the picture. You look along the body from the feet, so it comes toward you.
 }
 # speaker: narrator
 In front of Mantegna's painting, the brother and sister stopped for a moment. The picture felt close, but not because of any bright red.
-# speaker: milano_mina
+# speaker: mi_milano_mina
 I see. A painting can even decide where the audience stands.
 # speaker: player
 On a stage, you can choose the angle they see it from.
 # speaker: narrator
 Holding the cloth to his chest, the brother went back to The Kiss.
 
-::: quiz milano_brera_c_q2
+::: quiz mi_milano_brera_c_q2
 difficulty: medium
 question: In 1859, Brera had a show for everyone. What did it celebrate?
 answer: A royal wedding in Milan in the Middle Ages.
@@ -164,37 +164,37 @@ right: The Kiss was shown at an exhibition that celebrated progress in the war o
 wrong: The medieval-style clothes don't prove a royal wedding, and this exhibition was not an opera event. The Kiss was shown at an exhibition that celebrated progress in the war of independence and the fight for unity.
 :::
 
-# background: milano_brera_date
+# background: mi_milano_brera_date
 { quiz_correct:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 So people back then looked at the painting together with their own times.
 - else:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 The two look like people from the Middle Ages, but the people looking at them were celebrating steps toward one Italy. I had that part wrong.
 }
-# speaker: milano_mina
+# speaker: mi_milano_mina
 Long ago, people saw these two and talked about love. I can see that much. What comes after that?
 # speaker: heroine
 What's inside the painting, and what was happening outside it. I'll bring you both.
--> milano_brera_c01_claim ->
-# background: milano_brera_case
+-> mi_milano_brera_c01_claim ->
+# background: mi_milano_brera_case
 # speaker: heroine
 What we can tell just from the cloth, and what people knew because of their time. Let's split them first, then connect them.
 - (stop)
 -> reasoning ->
 { evidence_result == "failure":
-    # background: milano_brera_date
-    # speaker: milano_mina
+    # background: mi_milano_brera_date
+    # speaker: mi_milano_mina
     With only one, I can't connect the choice of color to politics. What you can see, and who saw it and when. I want to know both.
     -> stop
 }
-# background: milano_brera_date
+# background: mi_milano_brera_date
 # speaker: heroine
 Clothes in colors like the flags of two countries, and a show that celebrated the fight for unity.
 # speaker: heroine
 Put them together, and while you look at the two people holding each other, you can think about the country at that time too.
 
-::: quiz milano_brera_c_q3
+::: quiz mi_milano_brera_c_q3
 difficulty: easy
 question: Think about the clothes in The Kiss and the time when people first saw it. What can the painting mean?
 answer: The love of two people also has a message of love for their country.
@@ -206,53 +206,53 @@ right: The museum explains that the clothes share the colors of the Italian and 
 wrong: Neither source shows that the clothes are an actor's costume or the uniform of one army. The museum explains that the clothes share the colors of the Italian and French flags, so people back then saw a message of love for their country, as well as love.
 :::
 
-# background: milano_brera_date
+# background: mi_milano_brera_date
 { quiz_correct:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 Put the two pieces together, and this blue has more to say.
 - else:
-# speaker: milano_mina
+# speaker: mi_milano_mina
 People back then saw colors like their flags. Even in a love scene, they could think about their country.
 }
 # speaker: narrator
 The brother took the cloth off his shoulders and laid the end over the arm of his sister, who faced him. One of his feet already pointed toward the exit.
-# speaker: milano_mina
+# speaker: mi_milano_mina
 ...So you're going that way.
-# speaker: milano_brera_brother
+# speaker: mi_milano_brera_brother
 Yeah. Did the people in the last row get it just now?
-# speaker: milano_mina
+# speaker: mi_milano_mina
 We keep the colors. Showing the goodbye, I'll leave that to your foot.
 # speaker: narrator
 The brother walked off, and only the sister stayed, holding the cloth. {heroine_name} held her breath a little too, until she understood it was still the rehearsal.
 -> END
 
-=== milano_brera_c01_claim ===
-# background: milano_brera_date
-# speaker: milano_mina
+=== mi_milano_brera_c01_claim ===
+# background: mi_milano_brera_date
+# speaker: mi_milano_mina
 Why do the colors of these clothes tell a bigger story than just these two people's? I want one piece of proof from inside the picture and one from outside.
 ->->
 
-// 道中交流「モデルは五秒」（knot の名前 brera_sitter が交流のID）。
+// 道中交流「モデルは五秒」（knot の名前 mi_milano_brera_sitter が交流のID）。
 // ブレラ絵画館の観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。条件はない。どの選択肢でも完了する。
 // 絵画館の絵が、正式な設立の前から美術学校の学生が学べるように集められたことは scenes/catalog.json の出典。
 // 観察の後に流れるので、推理クイズの答え（《接吻》の衣装と1859年の展覧会、マンテーニャの視点）には触れない。
-=== brera_sitter ===
+=== mi_milano_brera_sitter ===
 # scene
 # title: A Five-Second Model
-# at: observe brera_case
+# at: observe milano_brera_case
 # priority: +1
-# person: milano_brera_student
-# background: milano_brera_case
+# person: mi_milano_brera_student
+# background: mi_milano_brera_case
 # speaker: narrator
 In the Brera Palace courtyard, a student holding a drawing board called out to you. Behind the pillars, a few more students sat on the ground, drawing.
-# speaker: milano_brera_student
+# speaker: mi_milano_brera_student
 # cutin: name
 Could you be my model for just five seconds? I can't draw a knee right before it starts to move.
 # speaker: heroine
 Everyone's drawing here, huh.
-# speaker: milano_brera_student
+# speaker: mi_milano_brera_student
 The paintings here were first collected so art school students could look at them and learn. Even before it opened as a gallery.
-# speaker: milano_brera_student
+# speaker: mi_milano_brera_student
 So when we come here, it feels like a little bit of it is ours too.
 # speaker: heroine
 Five seconds is fine. ...Oh no, I already froze my knees, ready to move.
@@ -260,7 +260,7 @@ Five seconds is fine. ...Oh no, I already froze my knees, ready to move.
 * [I'll be the one about to leave. # option: pose]
     # speaker: narrator
     You held one step in the air, and the student put his pencil down.
-    # speaker: milano_brera_student
+    # speaker: mi_milano_brera_student
     Now that's the knee of someone who's staying. You can go now.
     # speaker: narrator
     His pencil moved only at the moment you started walking.
@@ -269,7 +269,7 @@ Five seconds is fine. ...Oh no, I already froze my knees, ready to move.
 * [I'll count to five. # option: count]
     # speaker: narrator
     When you said “five,” she let her shoulders drop.
-    # speaker: milano_brera_student
+    # speaker: mi_milano_brera_student
     That sixth second, right after. That's the knee.
     # speaker: heroine
     One extra round. Just one, okay?
@@ -278,25 +278,25 @@ Five seconds is fine. ...Oh no, I already froze my knees, ready to move.
 * [I'd rather stay out of the sketch. # option: decline]
     # speaker: narrator
     The student closed his drawing board right away.
-    # speaker: milano_brera_student
+    # speaker: mi_milano_brera_student
     Got it. Too bad, though. Those looked like the knees that would leave fastest today.
     # speaker: heroine
     The legs walking away after saying no... those were the ones he really wanted to draw.
     -> END
 
-::: memory sound_memory_brera_date_01
+::: memory mi_milano_memory_brera_date_01
 title: One Word Before Looking Back
 description: In front of the painting, you thought about how to say goodbye.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_brera_date_01 ===
+=== mi_milano_brera_date_01 ===
 # scene
 # title: One Word Before Looking Back
-# when: done milano_last_supper_01
+# when: done mi_milano_last_supper_01
 # on_done: count dates
-# background: milano_brera_date
+# background: mi_milano_brera_date
 # speaker: narrator
 In front of The Kiss at Brera. She looked at the two people holding each other and put one hand behind her back.
 # speaker: heroine
@@ -357,7 +357,7 @@ If we knew all the reasons, would we have more words to say? Or fewer?
 
 * [“I'd want to ask first, then decide.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_brera_date_01
+    # memory: mi_milano_memory_brera_date_01
     { romance_result == "negative":
         # speaker: heroine
         Making someone wait for an answer is hard too. I want to say it even without being asked.
@@ -369,7 +369,7 @@ If we knew all the reasons, would we have more words to say? Or fewer?
 
 * [“Just one word? ‘See you again.’” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_brera_date_01
+    # memory: mi_milano_memory_brera_date_01
     { romance_result == "negative":
         # speaker: heroine
         Is “see you again” a promise? Sometimes, when someone says it lightly, I'm not sure.
@@ -381,7 +381,7 @@ If we knew all the reasons, would we have more words to say? Or fewer?
 
 * [“I'll book my first word for next time too.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_brera_date_01
+    # memory: mi_milano_memory_brera_date_01
     { romance_result == "negative":
         # speaker: heroine
         If you book it, what if different words come out that day? I want to leave it open.

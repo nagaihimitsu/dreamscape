@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // スターバックス・ロースタリーの場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_cafe_01
+::: memory mi_milano_memory_cafe_01
 title: It Gets Good When It Cools
 description: Watching the roast, you each chose the cup you wanted to drink.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_cafe_01 ===
+=== mi_milano_cafe_01 ===
 # scene
 # title: It Gets Good When It Cools
 # when: count milano_stories >= 1
 # on_done: count dates
-# background: milano_starbucks_roastery_date
+# background: mi_milano_starbucks_roastery_date
 # speaker: narrator
 # reaction: heroine,worried,sweat
 While you were watching the roasting at the Roastery, her small cup came first. She brought her nose close and looked a little troubled.
@@ -78,7 +78,7 @@ It's more sour than I thought. But it's not that I don't like it. What do you ca
 
 * [“A taste that wants one more sip.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         Hmm. I'll decide about one more sip myself. Right now it's the water's turn.
@@ -90,7 +90,7 @@ It's more sour than I thought. But it's not that I don't like it. What do you ca
 
 * [“Let's share what we think later.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         I'll forget if it's later. I want to say it now, while my face is still funny.
@@ -102,7 +102,7 @@ It's more sour than I thought. But it's not that I don't like it. What do you ca
 
 * [“Your face already says it.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_cafe_01
+    # memory: mi_milano_memory_cafe_01
     { romance_result == "negative":
         # speaker: heroine
         I can't think about the taste if you're watching my face. Look at the cup instead.
@@ -121,19 +121,19 @@ Your cups touched lightly. Before pulling hers back, she looked at you just once
 As you were leaving, she looked into the bottom of her cup again. She tasted the one last drop herself.
 -> END
 
-::: memory sound_memory_starbucks_roastery_date_01
+::: memory mi_milano_memory_starbucks_roastery_date_01
 title: The Souvenir We Didn't Buy
 description: You chose a scent you wanted to take home.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_starbucks_roastery_date_01 ===
+=== mi_milano_starbucks_roastery_date_01 ===
 # scene
 # title: The Souvenir We Didn't Buy
-# when: done milano_galleria_01
+# when: done mi_milano_galleria_01
 # on_done: count dates
-# background: milano_starbucks_roastery_date
+# background: mi_milano_starbucks_roastery_date
 # speaker: narrator
 Watching the hands of people choosing beans, she turned both of her pockets inside out. One bit of lint fell out.
 # speaker: heroine
@@ -193,7 +193,7 @@ So what did you really want me to choose? The beans? Or the time spent thinking?
 
 * [“You caught me. The time.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         I see. I really wanted to find a taste you'd like.
@@ -205,7 +205,7 @@ So what did you really want me to choose? The beans? Or the time spent thinking?
 
 * [“A taste that goes with lint.” # option: second_playful]
     # profile: playful
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         Let's wash that off. I'm choosing seriously right now.
@@ -217,7 +217,7 @@ So what did you really want me to choose? The beans? Or the time spent thinking?
 
 * [“Just for today, I'll take my answer home.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_starbucks_roastery_date_01
+    # memory: mi_milano_memory_starbucks_roastery_date_01
     { romance_result == "negative":
         # speaker: heroine
         Too many secrets make me sad. Tell me, even just a word.
