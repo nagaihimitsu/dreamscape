@@ -191,7 +191,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run journey:transit -- --journey <旅行編ID>`：都市・乗り物ごとの判断の数、徒歩の経路がない向き、出典のない経路を出す。「特定できず」が残ると終了コード1。
   - `npm run content:build` の注意：徒歩の経路がなく、ほかの経路もないか逆向きにだけ徒歩がある向き、出典のない経路、どの都市も使わない乗り物（`unusedTransportModes`）。
-  - Debug で制作中の都市の地図と交通を見る：`/?debug&city=<都市ID>&scene=map`。
+  - Debug で制作中の都市の地図と交通を見る：`/?debug&city=<都市ID>`。
   - 終わりの目安：「特定できず」が0件。どの地点にも徒歩か借りない乗り物で行けて、21時までに宿へ帰れる。
 - インド編では：徒歩・オートリキシャ・地下鉄（2026-11-09 に切り替え。セーブ v15）。デリーのオートの運賃はデリー政府の告示から計算した。調査は [交通の調査記録](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)、台帳は `cities/delhi/delhi.data.json` の `transit`。
 
@@ -248,7 +248,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run content:build` が通る。旅行編ごとの1行（`Journey …`）で、都市・配信ファイル・カタログの数が増えたことを見る。
   - `npm run journey:readiness -- --journey <旅行編ID>` で、残りが脚本・クイズなどの未制作の項目だけになる。
-  - `npm run dev` のタイトル画面に準備中の旅行編が並ぶ（場合B）。`/?debug&city=<都市ID>&scene=map` で地図と交通を見る。
+  - `npm run dev` のタイトル画面に準備中の旅行編が並ぶ（場合B）。`/?debug&city=<都市ID>` で地図と交通を見る。
 - インド編では：3都市の地点・交通・背景を先に登録し（#1〜#3 の旅行の土台）、脚本はその後に足した。
 
 ### 手順7. 人物を設計する
@@ -336,7 +336,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run content:build`：全分岐を歩き、クイズの呼び方・推理の止まる所・選べる選択肢があるか・`then:` の数・出典などを確かめる。保存のたびに生成し直すなら `npm run dev:watch`（開発サーバーと一緒）か `npm run content:watch`。
   - `npm run journey:readthrough -- --journey <旅行編ID>`：観光地ごと・時点ごとの場面の並びと、`# at:` で置いた場面（時点の会話など）の行を道ごとに読む（何も検査しない。点検の読み物。観光案内・クイズの会話・デートなどの行は、並びに名前が出るだけ）。
-  - Debug 起動URL で場面を直接開く（例 `/?debug&city=<都市ID>&scene=battle&target=<クイズの場面のID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。
+  - Debug 起動URL で場面を直接開く（例 `/?debug&scene=<クイズの場面のID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。
   - 終わりの目安：`content:build` が通り、台本の点検（文章の規格のレビュー基準、キャラクターバイブル）が済む。書き終えたら、次の手順10bで編集者が改稿する。
 - インド編では：場所のファイル40本。到着とエピローグは `cities/delhi/gt_delhi_hotel_hub.ink`、宿の屋上の告白と「待って」の後は `cities/agra/gt_agra_hotel_hub_dates.ink`（デリーには告白を置かない）、差し込みの場面は `cities/delhi/gt_delhi_inserts.ink`。
 
