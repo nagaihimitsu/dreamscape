@@ -261,8 +261,8 @@
   --ds-layer-movie: 2100; /* the opening movie */
   --ds-layer-ignored-tap: 3000; /* the ring where an ignored tap landed, over everything */
   /* Motion of the UI's feedback: short, transform and opacity only, and never holding input back. Each animation that
-     uses these stops, in its own stylesheet, under prefers-reduced-motion and under the game's 「演出を短縮する」
-     (.reduce-motion on the app shell). What closes or leaves is never animated: it goes at once (but for someone on a
+     uses these stops, in its own stylesheet, under reduced motion (.reduce-motion on the page's root: the system's setting
+     or the game's 「演出を短縮する」, src/components/reduced-motion.ts). What closes or leaves is never animated: it goes at once (but for someone on a
      scene's stage, who steps back off it). The lengths: six (2026-11-28 user decision: six patterns at most); a timer in
      the code that waits for one takes it from src/app/motion.ts (MOTION), which the tests hold to these. A presentation
      longer than 1.4 s (a title card, the packing, a ride, time passing, a breath, the weather) is that thing's own
@@ -1086,7 +1086,7 @@ footer span {
 .app-shell > main > .notice {
   animation: ds-drop-in var(--motion-fast) var(--ease-out);
 }
-.app-shell.reduce-motion > main > .notice { animation: none; }
+.reduce-motion .app-shell > main > .notice { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .app-shell > main > .notice { animation: none; }
 }
@@ -1500,11 +1500,12 @@ dialog.modal .offline-summary {
 .app-shell:has(.minigame-layer) > main > :is(.relationship-change-region, .scene-notices) {
   visibility: hidden;
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
+/* Reduced motion (the root's .reduce-motion: the system's setting or 「演出を短縮する」, src/components/reduced-motion.ts;
+   2026-12-13 user decision 「全部止める」): no smooth scrolling and no transition anywhere. */
+.reduce-motion,
+.reduce-motion * {
+  scroll-behavior: auto !important;
+  transition: none !important;
 }
 /* Around a dialog, the place it opened on stays in sight, softened and a little dimmed (2026-11-25), so the dialog
    reads as a pane over the scene, not a page over a curtain. (Its values are written here: a ::backdrop does not take

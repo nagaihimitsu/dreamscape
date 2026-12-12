@@ -419,13 +419,14 @@ describe("the design's rules", () => {
     expect([...styles, ...code]).toEqual([]);
   });
 
-  // The code asks whether motion is reduced through src/components/reduced-motion.ts (a part that follows the system's
-  // setting as it changes listens to its own query), and no picture says draggable (main.tsx keeps every picture still).
+  // The code asks whether motion is reduced through src/components/reduced-motion.ts alone (one state, the system's setting
+  // or 「演出を短縮する」; a part that follows it as it changes uses its useMotionReduced: 2026-12-13), and no picture says
+  // draggable (main.tsx keeps every picture still).
   it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {
     const wrong = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       const found: string[] = [];
-      if (text.includes("prefers-reduced-motion") && !/addEventListener\??\.?\("change"/.test(text)) found.push(`${path}: prefers-reduced-motion (motionReduced)`);
+      if (text.includes("prefers-reduced-motion")) found.push(`${path}: prefers-reduced-motion (motionReduced, useMotionReduced)`);
       if (text.includes("draggable={false}")) found.push(`${path}: draggable={false} (main.tsx)`);
       if (!/press-keys\.ts$/.test(path) && /key === "Enter" \|\| \w+\.key === " "|key === " " \|\| \w+\.key === "Enter"/.test(text)) found.push(`${path}: Enter or Space (press-keys.ts isPressKey)`);
       return found;

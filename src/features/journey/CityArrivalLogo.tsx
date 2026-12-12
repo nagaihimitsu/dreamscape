@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { playCue } from "../../audio/sound-effects";
 import "./city-arrival.css";
 import { FitText } from "../../components/FitText";
+import { useMotionReduced } from "../../components/reduced-motion";
 import { t } from "../../i18n";
 
 /**
@@ -13,7 +14,8 @@ export function CityArrivalLogo({ nameJa, reduceMotion, onEnd }: {
 }) {
   // Its sound as it comes (not when a load brings the arrival back: playCue).
   useEffect(() => playCue("city_arrive"), []);
-  return <div className={`city-arrival-logo${reduceMotion ? " is-reduced" : ""}`} data-testid="arrival-logo"
+  const reduced = useMotionReduced(reduceMotion);
+  return <div className={`city-arrival-logo${reduced ? " is-reduced" : ""}`} data-testid="arrival-logo"
     onClick={onEnd}
     onAnimationEnd={(event) => { if (event.target === event.currentTarget) onEnd(); }}>
     <div className="city-arrival-mark" role="status" aria-label={t("{city}に到着", { city: nameJa })}>

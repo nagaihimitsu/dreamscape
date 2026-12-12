@@ -1,4 +1,4 @@
-import { motionReduced } from "../../components/reduced-motion";
+import { motionReduced, useMotionReduced } from "../../components/reduced-motion";
 import { useCallback, useEffect, useRef } from "react";
 import { isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
@@ -22,6 +22,7 @@ export function QuizCutIn({ reduceMotion, onComplete }: { reduceMotion: boolean;
     callback.current();
   }, []);
 
+  const reduced = useMotionReduced(reduceMotion);
   useEffect(() => {
     const still = motionReduced(reduceMotion);
     const timer = window.setTimeout(finish, quizCutInDuration(still));
@@ -48,7 +49,7 @@ export function QuizCutIn({ reduceMotion, onComplete }: { reduceMotion: boolean;
     <div
       className="quiz-cutin"
       data-testid="quiz-cutin"
-      data-reduce-motion={reduceMotion || undefined}
+      data-reduce-motion={reduced || undefined}
       onClick={(event) => {
         if (isSecondTap(performance.now() - shownAt.current)) {
           if (event.detail > 0) showIgnoredTap(event.clientX, event.clientY);

@@ -15,6 +15,7 @@ import { playSceneAmbience, useAmbienceSettings, useSceneAmbience } from "../aud
 import { canVibrate, useVibrationSetting, vibrate, type VibrationKind } from "../audio/vibration";
 import type { MusicDuck } from "../audio/scene-music";
 import { useLineVoice, useVoiceRate, useVoiceSettings, type LineVoiceState } from "../components/useVoice";
+import { useMotionReduced } from "../components/reduced-motion";
 import { usePresentationSettings } from "../components/usePresentationSettings";
 import { browserStorage } from "../app/app-storage";
 import { useDebugVoiceRate } from "../app/debug-mode";
@@ -148,7 +149,8 @@ export function EffectsRoom({ onClose }: { onClose: () => void }) {
   const [ride, setRide] = useState<Ride | null>(null);
   const [voice, setVoice] = useState<VoicePlay | null>(null);
   const [reduce, setReduce] = useState(false);
-  const [systemReduced] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  // The page's reduced motion (the system's setting; one state, src/components/reduced-motion.ts), as it changes.
+  const systemReduced = useMotionReduced();
   const voiceCount = useRef(0);
   const rideCount = useRef(0);
   // What the room asks of the music and the ambience, as GameApp asks for its screen's.

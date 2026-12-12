@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { playSe } from "../../audio/sound-effects";
 import { isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
+import { useMotionReduced } from "../../components/reduced-motion";
 import "./reasoning-cutin.css";
 
 /** A presentation-only transition: completing it must not change game state. */
@@ -29,27 +30,27 @@ export function ReasoningCutIn({
 
   // Its sound as it comes (SceneScreen shows it only as the flow first reaches the stop in its mounted screen).
   useEffect(() => playSe("quiz_reasoning"), []);
+  // Reduced motion (the system's setting or 「演出を短縮する」, one state): shorter; turned on while it shows, it ends.
+  const reduced = useMotionReduced(reduceMotion);
+  const reducedAtStart = useRef(reduced);
+  useEffect(() => {
+    if (reduced && !reducedAtStart.current) finish();
+  }, [reduced, finish]);
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     skip.current?.focus({ preventScroll: true });
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const duration = reduceMotion || motion.matches ? MOTION.slow : PRESENT.medium;
+    const duration = reducedAtStart.current ? MOTION.slow : PRESENT.medium;
     const timer = window.setTimeout(finish, duration);
     const onVisibility = () => { if (document.hidden) finish(); };
-    const onMotionChange = () => { if (motion.matches) finish(); };
     document.addEventListener("visibilitychange", onVisibility);
-    if (motion.addEventListener) motion.addEventListener("change", onMotionChange);
-    else motion.addListener(onMotionChange);
     if (document.hidden) finish();
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
-      if (motion.removeEventListener) motion.removeEventListener("change", onMotionChange);
-      else motion.removeListener(onMotionChange);
       if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected)
         previouslyFocused.focus({ preventScroll: true });
     };
-  }, [finish, reduceMotion]);
+  }, [finish]);
 
   const contradiction = kind === "contradiction";
   return (
@@ -57,7 +58,7 @@ export function ReasoningCutIn({
       className={`reasoning-cutin reasoning-cutin-${kind}`}
       data-testid="reasoning-cutin"
       data-kind={kind}
-      data-reduce-motion={reduceMotion || undefined}
+      data-reduce-motion={reduced || undefined}
       // A tap anywhere on it skips it too (2026-11-13), but not the second tap of the double tap that brought it.
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest("button")) return;
