@@ -42,6 +42,7 @@ INCLUDE modules.ink
 # speaker: narrator
 崖の下は、もう町だった。平らな屋根の上に、洗濯物と、水のタンクと、窯の煙。
 # speaker: narrator
+# photo: eg_album_c548 # photo_caption: 並べた舟
 砂の上に白い布が一枚広げてあって、その上に、木の舟が並んでいた。
 # speaker: eg_rashid
 来たな。……並べておいた
@@ -69,10 +70,12 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 それを開ければ、分かる。……開ければ、全部分かるんだ
 # speaker: narrator
+# photo: eg_album_c550 # photo_caption: ナイフと、両手で包んだ舟
 ハーゼムが、ポケットから小さなナイフを出した。{heroine_name}は舟を両手で包んだまま、動かなかった。
 # speaker: narrator
 坂の下から、自転車のベルが鳴った。
 # speaker: narrator
+# photo: eg_album_c551 # photo_caption: 砂の坂を上ってくるパンの籠
 荷台に大きな籠を積んだ自転車が、砂の坂を押し上げられてくる。籠には、布をかけたパンの山。
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
@@ -98,6 +101,7 @@ INCLUDE modules.ink
 # speaker: eg_said_baker
 縫い目は、刃物で切るものじゃない。ほどくものだ
 # speaker: narrator
+# photo: eg_album_c553 # photo_caption: ほどくものだ
 ハーゼムは、ナイフをポケットに戻した。ラシードが、白い口ひげの下で、息を止めた。
 # speaker: eg_rashid
 ……その言い方。あの人のご主人の、口ぐせだ
@@ -149,6 +153,7 @@ wrong: 壁は牢屋やナポレオンの陣地ではなく、ピラミッドを�
 石を積むのも、パンを焼くのも、毎日だ
 # speaker: heroine
 # emotion: happy
+# photo: eg_album_c555 # photo_caption: ピラミッドのそばの、毎朝のパン
 ピラミッドのそばで、毎朝、パンを焼いてた人がいたんだ
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
@@ -229,6 +234,7 @@ wrong: 風で消えたのでも、別のピラミッドに積み直されたの�
     白い石が、どこかの町の壁になってるんだ。……どの壁かは、分からないまま
 }
 # speaker: narrator
+# photo: eg_album_c557 # photo_caption: でこぼこの肌と、平らな屋根
 サイードは、ピラミッドのでこぼこの肌を見上げた。それから、崖の下の町の、平らな屋根を見た。
 # speaker: eg_rashid
 きみは、あの工房を、いつ出た
@@ -345,6 +351,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: eg_hazem
 え
 # speaker: heroine
+# photo: eg_album_c562 # photo_caption: 「わたしが決めて、わたしが開ける」
 わたしが決めて、わたしが開ける
 { cond("flag eg_cairo_suggested_sale"):
     # speaker: heroine
@@ -386,10 +393,12 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: narrator
 ……金は、なかった。
 # speaker: narrator
+# photo: eg_album_c566 # photo_caption: 金の代わりに
 腹の中には、四つにたたんだ紙が一枚、入っていた。
 # speaker: eg_hazem
 ……紙
 # speaker: narrator
+# photo: eg_album_c567 # photo_caption: 署名の代わりの、舳先の目
 彼女は紙を広げた。短い、アラビア語の字。いちばん下に、署名の代わりに、小さな絵が描いてある。
 # speaker: narrator
 細い線で描いた、舟の舳先。その先に、目が一つ。
@@ -429,6 +438,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: eg_rashid
 わたしも行こう。……歩いてな
 # speaker: narrator
+# photo: eg_album_c569 # photo_caption: 空の舟を、一艘ずつ布に
 ラシードは、自分の四艘と、支配人に借りた舟を、一艘ずつ布に包みはじめた。どれも空のまま、大事そうに。
 # speaker: narrator
 {heroine_name}は、空になった腹の板を、もとの場所に戻した。縄は、まだ縫い直さずに、手のひらに巻いたまま。

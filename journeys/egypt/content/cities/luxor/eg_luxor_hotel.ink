@@ -46,6 +46,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
+# photo: eg_album_l006 # photo_caption: 朝の川は、まだ誰のものでもない
 サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
@@ -107,6 +108,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l009 # photo_caption: 生きてる人の岸、墓の岸
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
 # speaker: narrator
 宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
@@ -249,6 +251,7 @@ INCLUDE modules.ink
 # se: footsteps_run
 窯だよ！
 # speaker: narrator
+# photo: eg_album_l169 # photo_caption: 窯だよ！
 階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
 # speaker: eg_hazem
 金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。……で、どこの窯？
@@ -270,6 +273,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムが、動かなくなった。
 # speaker: narrator
+# photo: eg_album_l170 # photo_caption: ボタンを一番上まで留めた男
 屋上の入口に、背広の男が立っていた。この暑さに、上着のボタンを一番上まで留めている。胸に、分厚い帳面を抱えていた。
 # speaker: narrator
 カイロで、ハーゼムを探して丁寧に頭を下げていった、あの帳面の男だった。
@@ -289,6 +293,7 @@ INCLUDE modules.ink
 # speaker: eg_salah
 では、聞こえなかったことにいたします。帳面には、書いておきますが
 # speaker: narrator
+# photo: eg_album_l172 # photo_caption: 舟の上に、手をかぶせる
 サラーハの目が、テーブルの上へ行った。{heroine_name}が、舟の上に手をかぶせた。
 # speaker: heroine
 # emotion: serious

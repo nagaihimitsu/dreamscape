@@ -158,11 +158,11 @@ INCLUDE modules.ink
 知ってます。こっちもです
 
 // ハーン・ハリーリ（本筋の場所）。着いた晩の「夜のハーン・ハリーリは、昼より明るかった」を裏返した一言。
-// 写真：屋根の下の路地（c286）・頬の上の模様（c11。ファヌースを買ったときだけ）・アフワの梁の下りの舟（c311。アフワに入ったときだけ）。
+// 写真：屋根の下の路地（c286）・頬の上の模様（c305。ファヌースを買ったときだけ）・アフワの梁の下りの舟（c311。アフワに入ったときだけ）。
 // いいね：アドリー（露店の主）。アフワに入っていれば、カリームと、屋根の上で二人を追いかけたムーサも。
 === eg_post_cairo_khan ===
 # post: heroine
-# images: eg_album_c286 eg_album_c11 eg_album_c311
+# images: eg_album_c286 eg_album_c305 eg_album_c311
 # when: episode eg_cairo_main_khan_el_khalili
 # likes: eg_adly
 # likes: eg_karim eg_musa if seen eg_cairo_khan_ahwa
@@ -191,7 +191,7 @@ INCLUDE modules.ink
 // 二人が選んだことで、ハーゼムのコメントを書き分ける（# one_of: hazem）。
 === eg_post_cairo_swap ===
 # post: heroine
-# images: eg_album_c43
+# images: eg_album_c542
 # when: seen eg_cairo_hazem_swap
 本物は、結び目でわかる
 
@@ -237,7 +237,7 @@ INCLUDE modules.ink
 // 支配人は、ロビーの棚の舟をラシードに一晩だけ貸した人。ラシードの後のコメントは、エピローグ（言い値でパンを一枚買った）の後。
 === eg_post_cairo_finale ===
 # post: heroine
-# images: eg_album_c45 eg_album_c46
+# images: eg_album_c548 eg_album_c566
 # when: episode eg_cairo_finale
 # likes: eg_salah
 金の代わりに、紙が一枚
@@ -256,12 +256,12 @@ INCLUDE modules.ink
 # speaker: heroine
 四十年分の、正解ですね
 
-// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c47）と、戸口の段で縫い直す舟（c48）。
+// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c580）と、戸口の段で縫い直す舟（c48）。
 // ハーゼムのコメントを、恋の結末で書き分ける（# one_of: hazem）。交際していれば、自転車で籠を運んでいった彼に、戸口の二人を見られている（関係の変化）。
 // ハーゼムは、サイードに「明日の朝、四時に来い」と言われた。ラシードは、言われた値を一ポンドも引かず、足さずに払った。
 === eg_post_cairo_bakery ===
 # post: heroine
-# images: eg_album_c47 eg_album_c48
+# images: eg_album_c580 eg_album_c48
 # when: epilogue cairo
 今朝のパンにも、舳先の目
 

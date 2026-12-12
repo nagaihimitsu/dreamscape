@@ -65,6 +65,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # emotion: serious
 ……ちゃんと見て、ちゃんと帰る。それだけにする
 # speaker: narrator
+# photo: eg_album_c222 # photo_caption: 気づくと、小さくお辞儀
 彼女はガラスの前で、気づくと、小さくお辞儀をしていた。
 # speaker: heroine
 # reaction: heroine,shy,sweat
@@ -85,6 +86,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: heroine
 あの、一つだけ。この王さまって、パスポートを持って、飛行機でパリへ行ったんですよね
 # speaker: narrator
+# photo: eg_album_c223 # photo_caption: 長い、長い息
 男は目を閉じた。長い、長い息を吐いた。
 # speaker: eg_raafat
 # unnamed

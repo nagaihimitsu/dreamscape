@@ -39,6 +39,7 @@ INCLUDE modules.ink
 # cutin: name
 ハーゼム。カイロ一の案内人。名刺をどうぞ
 # speaker: narrator
+# photo: eg_album_c002 # photo_caption: 手書きの「カイロ一の」
 名刺には、英語とアラビア語で「ハーゼム観光　代表」。その上に、ボールペンで「カイロ一の」と書き足してある。
 # speaker: heroine
 # emotion: smile
@@ -114,6 +115,7 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_khan_el_khalili
 # ambience: eg_amb_old_street
 # speaker: narrator
+# photo: eg_album_c004 # photo_caption: 何百ものランタンの天井
 夜のハーン・ハリーリは、昼より明るかった。色ガラスのランタンが、路地の天井から何百も下がっている。
 # speaker: narrator
 真鍮を打つ音。カルダモンの匂いのコーヒー。ハーゼムは歩きながら、ずっと何か説明している。半分は、たぶん本当だ。
@@ -133,6 +135,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……仕事中だよ、アドリー
 # speaker: narrator
+# photo: eg_album_c005 # photo_caption: 露店の主と、そっぽを向く案内人
 ハーゼムは、隣の店のランタンを急に熱心に見はじめた。
 # speaker: narrator
 {heroine_name}は、店先の真ん中で足を止めていた。
@@ -144,6 +147,7 @@ INCLUDE modules.ink
 # speaker: heroine
 見て。この舟だけ、帆の綱が本物の縄で結んである
 # speaker: narrator
+# photo: eg_album_c007 # photo_caption: 本物の縄と、舳先の目
 言われて見ると、ほかの土産の舟は、綱が帆に描いてあるだけだった。この一艘は、髪の毛ほどの細い縄が、帆柱から舳先へ、きちんと張ってある。結び目まで、小さい。
 # speaker: heroine
 それに、舳先に目が描いてある。……こっちを見てるみたい
@@ -251,6 +255,7 @@ INCLUDE modules.ink
 # se: footsteps_run
 いた！　……よかった、まだ起きてた
 # speaker: narrator
+# photo: eg_album_c015 # photo_caption: しみの広がった封筒
 ハーゼムだった。シャツのアイロンは、朝の名残しかない。手に、茶色いしみの広がった封筒を握っている。
 # speaker: eg_hazem
 ばあちゃんが……ナビーラばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
@@ -269,6 +274,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 緊張すると、手が動くんだ。ばあちゃんの字は、怒ってる時の字だったから
 # speaker: narrator
+# photo: eg_album_c017 # photo_caption: お茶をこぼした手紙
 便せんの上で、にじまなかった字だけが、ぽつりぽつりと残っていた。
 # speaker: narrator
 # letter: letter
@@ -313,6 +319,7 @@ INCLUDE modules.ink
 # speaker: narrator
 宿の扉が、もう一度開いた。今度は、静かに。
 # speaker: narrator
+# photo: eg_album_c019 # photo_caption: 靴だけ埃をかぶった老人
 白い口ひげの老人が入ってきた。仕立てのいい背広。けれど靴だけが、白く埃をかぶっている。
 # speaker: eg_rashid
 # unnamed
@@ -357,6 +364,7 @@ INCLUDE modules.ink
 = refuse
 # speaker: heroine
 # emotion: serious
+# photo: eg_album_c022 # photo_caption: 「売りません」
 売りません
 # speaker: heroine
 初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても
@@ -390,6 +398,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ……見せなさい
 # speaker: narrator
+# photo: eg_album_c024 # photo_caption: 灯りにかざした最後の行
 ラシードは便せんを灯りにかざし、すぐに下ろした。口ひげの下で、何かが笑った。
 # speaker: eg_rashid
 読めなくていい。これは、あの人のなぞなぞの書き方だ。四十年前、わたしに出して、わたしが、とうとう解けなかったなぞだ
@@ -410,6 +419,7 @@ INCLUDE modules.ink
 # unnamed
 夜分に、どうも。……こちらに、ハーゼムさんは、お見えではありませんか
 # speaker: narrator
+# photo: eg_album_c025 # photo_caption: 柱の陰のハーゼム
 ハーゼムは、いつの間にか柱の陰にいた。支配人が、ほんの一瞬だけ柱の方を見て、それから首を振った。
 # speaker: eg_cairo_hotel_manager
 さあ。存じません
@@ -467,6 +477,7 @@ INCLUDE modules.ink
 # speaker: narrator
 朝の食堂に、焼きたての匂いが入ってきた。
 # speaker: narrator
+# photo: eg_album_c027 # photo_caption: 自転車の荷台のパンの山
 戸口で、日焼けした男が、自転車の荷台から大きな籠を下ろしている。籠の中は、平たく丸いパンの山だった。
 # speaker: eg_said_baker
 # unnamed
@@ -567,6 +578,7 @@ INCLUDE modules.ink
 # speaker: narrator
 サイードが、宿の分のパンを紙に包んでいる。指の動きが速い。
 # speaker: narrator
+# photo: eg_album_c032 # photo_caption: 親指から手首への白い線
 {heroine_name}が、その手を見ていた。親指の付け根から手首へ、白い古い線が一本走っている。
 # speaker: heroine
 # emotion: worried
@@ -642,6 +654,7 @@ INCLUDE modules.ink
 # speaker: eg_said_baker
 いい結び目だ
 # speaker: narrator
+# photo: eg_album_c035 # photo_caption: 触れそうになった指
 サイードは、舟には触れなかった。触れそうになった指を、パンの籠の縁へ戻した。
 # speaker: eg_said_baker
 この結び目は、ほどくな
@@ -718,6 +731,7 @@ INCLUDE modules.ink
 # emotion: serious
 見てて
 # speaker: narrator
+# photo: eg_album_c529 # photo_caption: 写しと、にじんだ字
 彼女は竜骨の写しを、便せんの真ん中の行の横に並べた。茶色いにじみの中に、字の形だけが残っている所。
 # speaker: narrator
 写しの彫りと、にじんだ字。線の曲がり方が、ぴたりと重なった。
@@ -748,6 +762,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 出た？
 # speaker: narrator
+# photo: eg_album_c530 # photo_caption: 「出た？」便せんをつかむ両手
 ハーゼムが、便せんを両手でつかんだ。
 # speaker: eg_hazem
 「出た」って書いてある？　入ってる、じゃなくて？　……誰かが、もう出したってことか
@@ -784,6 +799,7 @@ INCLUDE modules.ink
     いいよ。ぼくが持つと、また、お茶をこぼす
 -
 # speaker: narrator
+# photo: eg_album_c535 # photo_caption: 裏口で、一度だけ振り返る
 ハーゼムは、来たときと同じ裏口から帰っていった。戸が閉まる前に、一度だけ振り返った。舟のほうを。
 # speaker: heroine
 # emotion: worried
@@ -821,6 +837,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 わっ……ごめん！　手が……
 # speaker: narrator
+# photo: eg_album_c537 # photo_caption: 「拭く、拭く」
 熱い茶が、卓の上に広がった。{heroine_name}が布巾を取りに立ち、ハーゼムが「拭く、拭く」と卓に覆いかぶさる。
 # speaker: narrator
 騒ぎは、一分もかからずに片づいた。
@@ -885,6 +902,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 きみに頼めばよかった。頼んで、断られるのが、こわかった
 # speaker: narrator
+# photo: eg_album_c542 # photo_caption: 卓に戻った本物
 ハーゼムは、本物の舟を卓の上に置いた。彼女の手の届く所に、そっと。
 # speaker: eg_hazem
 ばあちゃんが、なんでこの一艘だけ縫いつけたのか、知りたかったんだ。……金のためだけじゃなくて、たぶん
@@ -911,6 +929,7 @@ INCLUDE modules.ink
 # speaker: eg_cairo_hotel_manager
 それから……当館の舟を、一晩、お貸しすることになりました。……一晩だけで、ございます
 # speaker: narrator
+# photo: eg_album_c544 # photo_caption: 「一晩だけで、ございます」
 支配人の声は、やはり、少し泣きそうだった。
 -> END
 
@@ -991,6 +1010,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 開けたんだよ、ちゃんと。十艘も。……答えの入ってた一艘だけ、ほどけなかった
 # speaker: narrator
+# photo: eg_album_c584 # photo_caption: 窯の前の泣き笑い
 笑っているのか、泣いているのか、分からない声だった。たぶん、両方だった。
 # speaker: eg_hazem
 口が悪いんだよ。最後まで。……働きなさいって、ふつうに書けばいいのに
@@ -1025,6 +1045,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 一枚、いくらだ
 # speaker: narrator
+# photo: eg_album_c587 # photo_caption: 言い値どおりの一枚
 サイードが値を言った。ラシードは、言われた値を、そのまま台に置いた。一ポンドも引かず、一ポンドも足さずに。
 # speaker: eg_rashid
 値段とは、約束だ。……この店の値段は、正しい
@@ -1040,12 +1061,14 @@ INCLUDE modules.ink
 # speaker: eg_salah
 わたしの帳面に載るのは、借りた物だけです。働いて返すと決めた方の名前は、消しません
 # speaker: narrator
+# photo: eg_album_c589 # photo_caption: 最初の売り上げ
 サラーハは財布を出し、台の上の、今朝の最初の一枚を買った。
 # speaker: eg_salah
 最初の売り上げです。……帳面に、書いておきます
 # speaker: narrator
 {heroine_name}は、パン屋の戸口の段に座って、空になった舟の腹を縫い直していた。ほどいた縄を、もとの穴に、一目ずつ。
 # speaker: narrator
+# photo: eg_album_c591 # photo_caption: 粉のついた手が直す、最後の結び目
 最後の結び目で、指が迷った。サイードが、粉のついた手で、その結び目を一つだけ直した。帆の綱と、同じ結び方に。
 # speaker: eg_said_baker
 舟は、運ぶためにある。……おかみさんの口ぐせだ
@@ -1057,6 +1080,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 道？　道なら、カイロ一だ
 # speaker: narrator
+# photo: eg_album_c592 # photo_caption: 名刺を持たずに、自転車で
 ハーゼムは籠を一つ抱えて、店の脇の古い自転車にまたがり、サイードの後を追っていった。名刺は、持っていなかった。
 # speaker: narrator
 ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。

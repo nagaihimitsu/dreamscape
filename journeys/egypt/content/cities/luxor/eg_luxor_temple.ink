@@ -28,6 +28,7 @@ INCLUDE modules.ink
 # speaker: narrator
 町の真ん中の神殿の前の岸に、見覚えのある日よけの屋根の船がつないであった。
 # speaker: narrator
+# photo: eg_album_l138 # photo_caption: 船べりの「遅かったな」
 船べりに、白い口ひげの老人が、もう腰かけていた。
 # speaker: eg_rashid
 遅かったな
@@ -42,6 +43,7 @@ INCLUDE modules.ink
 # se: footsteps_run
 待って！　ぼくも！
 # speaker: narrator
+# photo: eg_album_l139 # photo_caption: 一段とばしのハーゼム
 ハーゼムが、岸の階段を一段とばしで駆け下りてきた。息が切れている。
 # speaker: eg_hazem
 下りの舟、ここ？　……開けさせて。腹を、一回だけ
@@ -54,6 +56,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 ……神殿の話は、神殿の中でする。川の話は、川の上で。順番を間違えると、話が濁る
 # speaker: narrator
+# photo: eg_album_l140 # photo_caption: 一本だけのオベリスク
 岸から見上げると、塔門の前に、先のとがった細い石の柱が一本、立っていた。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -116,6 +119,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……書き直したのに
 # speaker: narrator
+# photo: eg_album_l145 # photo_caption: 宙に浮いた扉
 大きな中庭に入ると、柱の並ぶ壁の、ずっと上に、古い木の扉が見えた。宙に浮いたような高さにある。
 # speaker: heroine
 あの扉、どうしてあんな高い所に——
@@ -197,6 +201,7 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
 # speaker: eg_rashid
 ない。間違えそうなときは、買わない
 # speaker: narrator
+# photo: eg_album_l148 # photo_caption: 着ている物の違う人影
 列柱の間を抜けて、さらに奥へ。小さな部屋の壁に、うすい色の人影が並んでいた。古い浮彫とは、着ている物が違う。
 # speaker: narrator
 {heroine_name}が足を止めた。船長は止まらずに、二歩先で振り返った。
@@ -230,10 +235,12 @@ wrong: ローマの皇帝の絵は、3世紀の終わりにローマ人自身が
     古い浮彫を漆喰で塗りこめて、皇帝を四人、描いた
 }
 # speaker: narrator
+# photo: eg_album_l149 # photo_caption: 漆喰の下の古い線
 塗りこめられた壁の、はがれかけた所から、下の古い彫り物の線がのぞいている。
 # speaker: eg_captain_mahmoud
 上にはモスク。奥にはローマ。……川も同じだ。いろんな舟が、同じ水の上を通っていく。誰の水でもない
 # speaker: narrator
+# photo: eg_album_l150 # photo_caption: 王さまの生まれの話
 奥の部屋の壁いっぱいに、小さな場面がいくつも続いていた。女の人と、神さまらしい姿。生まれたばかりの子ども。
 # speaker: eg_captain_mahmoud
 # term: eg_term_amenhotep_iii
@@ -284,6 +291,7 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 # speaker: eg_hazem
 ……そうだった
 # speaker: narrator
+# photo: eg_album_l152 # photo_caption: スフィンクスの並ぶ道
 みんなで塔門を出た。神殿の前から北へ、まっすぐな石の道が延びていた。両側に、スフィンクスの像が並んでいる。
 # speaker: eg_captain_mahmoud
 あの道は、北の大きな神殿につながってた。カルナックだ
@@ -318,6 +326,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 }
 # speaker: heroine
 # emotion: smile
+# photo: eg_album_l153 # photo_caption: 神さまも、舟で来て、舟で帰った
 神さまも、舟で来て、舟で帰ったんだ。……行きと、帰り
 # speaker: eg_captain_mahmoud
 行きは風に頼め、帰りは川に頼め。……神さまが何に頼ったかは、知らない。船頭は、神さまの船頭をしたことがないからね
@@ -366,6 +375,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # speaker: eg_captain_mahmoud
 売らない。……あんたは、値段の話から始めた
 # speaker: narrator
+# photo: eg_album_l155 # photo_caption: 神殿の話から始めた人に
 船長は、帆を下ろした舟を、{heroine_name}の前へ押しやった。
 # speaker: eg_captain_mahmoud
 この人たちは、神殿の話から始めた。見るのは、この人たちだ
@@ -392,6 +402,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # speaker: narrator
 ラシードの手帳から破った紙を竜骨に当てて、鉛筆の横腹でこする。
 # speaker: narrator
+# photo: eg_album_l158 # photo_caption: 一艘に一枚
 白い紙に、彫りの線が灰色に浮かび上がった。一艘に一枚、二枚。
 # speaker: heroine
 # emotion: smile
@@ -426,6 +437,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # speaker: eg_rashid
 ……ナビーラめ。四十年なぞなぞを出し続けて、まだ出すか
 # speaker: narrator
+# photo: eg_album_l161 # photo_caption: 怒っていない「ナビーラめ」
 ラシードの声は、怒っているようには聞こえなかった。
 # speaker: heroine
 # emotion: serious

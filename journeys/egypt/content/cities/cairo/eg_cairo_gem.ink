@@ -113,11 +113,13 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # speaker: narrator
 綱の内側で、白衣の二人が像の頭のあたりをのぞきこんでいた。小声のアラビア語が、だんだん早口になっていく。
 # speaker: narrator
+# photo: eg_album_c069 # photo_caption: 綱の内側の白衣の二人
 年上の男は、細い明かりを像の耳に当てたまま、ゆっくり首を振っている。若い女性は、片手に拡大鏡、片手に紙挟み、脇に携帯を挟んで、何かを言い返していた。
 # speaker: narrator
 # se: paper_drop
 紙挟みが、若い女性の手から滑った。
 # speaker: narrator
+# photo: eg_album_c070 # photo_caption: セーフ
 {heroine_name}は思わず手すりから身を乗り出して、綱の外で、それを受け止めた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -207,6 +209,7 @@ wrong: 像は王家の谷でもナイルの島でもなく、古都メンフィ�
 # speaker: eg_yahya
 動かした人の手も、像の一部です。わたしが手帳に描いているのは、それです
 # speaker: narrator
+# photo: eg_album_c075 # photo_caption: 手の絵ばかりの手帳
 ヤヒヤが手帳を開いて見せた。頁には、手の絵ばかりが並んでいる。筆を持つ指。継ぎ目を押さえる親指。顔は、一つもない。
 # speaker: heroine
 # emotion: surprised
@@ -305,6 +308,7 @@ wrong: 鉄は砂漠の鉱山や道具から来たのではありません。刃�
 # speaker: heroine
 ハディールさんがどんな人か、知らないのに。新しい人だから、って決めつけました
 # speaker: narrator
+# photo: eg_album_c079 # photo_caption: 返事は、来なかった
 ハディールは振り向かなかった。ガラスの向こうの、砂色の地平を見ていた。
 # speaker: narrator
 # pause: 800
@@ -364,6 +368,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: narrator
 綱の内側へ招き入れられた{heroine_name}は、像と壁の隙間に、横向きに肩を差しこんだ。
 # speaker: narrator
+# photo: eg_album_c080 # photo_caption: 歯医者さんの鏡で、耳の裏
 鏡を傾ける。小さな光の輪が、耳の裏の、茶色い糊の上をゆっくり動いた。
 # speaker: heroine
 # emotion: surprised
@@ -382,6 +387,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: narrator
 ハディールは、一語ずつ、ゆっくり読んだ。
 # speaker: eg_hadeel
+# photo: eg_album_c082 # photo_caption: 耳を落とすな
 『仮に留めた。もっといい糊ができたら、外してくれ。耳を落とすな。M』
 # speaker: narrator
 # pause: 800
@@ -397,6 +403,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: eg_hadeel
 ただの古い糊じゃ、なかった。……仮、って書いてある。次の誰かが来るのを、待ってたんだ
 # speaker: narrator
+# photo: eg_album_c083 # photo_caption: 「外す」を一度だけ叩く
 ヤヒヤは、像の耳を長いあいだ見ていた。それから、紙挟みの「外す」の四角を、指で一度だけ叩いた。
 # speaker: eg_yahya
 外しましょう。……本人の頼みです

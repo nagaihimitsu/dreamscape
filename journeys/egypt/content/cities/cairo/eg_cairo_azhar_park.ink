@@ -45,6 +45,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: narrator
 城塞のほうを向いたベンチのすぐ前で、年配の庭師が、地面に座りこんでいた。横に、鉢に入った細い苗木が一本。足もとの穴は、手のひらほどの深さしかない。
 # speaker: narrator
+# photo: eg_album_c435 # photo_caption: シャベルを杖に
 庭師はシャベルを杖にして立ち上がろうとして、腰を押さえて、また座った。
 # speaker: heroine
 # emotion: worried
@@ -81,6 +82,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # reaction: heroine,surprised,exclamation
 いった……。今の、石？
 # speaker: narrator
+# photo: eg_album_c437 # photo_caption: がつん、と煉瓦
 土の中から、割れた煉瓦の角がのぞいていた。その横に、白っぽい石のかけら。その下にも、また何か。
 # speaker: eg_cairo_azhar_gardener
 すぐこれだ。町が何百年も、壊した物を捨ててきた丘だからな
@@ -160,6 +162,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # reaction: heroine,surprised,question
 わたしが？　……じゃあ、ちょっと待って
 # speaker: narrator
+# photo: eg_album_c441 # photo_caption: つま先で、とん、とん
 彼女は穴のまわりの地面を、つま先で一歩ずつ踏んでいった。とん、とん、と。三歩目で首をかしげ、五歩目で止まった。
 # speaker: heroine
 # emotion: serious
@@ -191,6 +194,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: narrator
 苗木を入れる前に、彼女が穴の底を手でならした。指先に、平たい物が当たった。
 # speaker: narrator
+# photo: eg_album_c443 # photo_caption: 模様の残った器のかけら
 土を払うと、手のひらにのるほどの、器のかけらだった。内側に、線の模様が少しだけ残っている。
 # speaker: heroine
 # emotion: surprised

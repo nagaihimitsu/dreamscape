@@ -61,6 +61,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 ギザの台地の東の端。観光バスが何台も並び、乾いた風が、砂を細かく巻き上げていた。
 # speaker: narrator
+# photo: eg_album_c037 # photo_caption: 顔、こっちを見てるみたい
 柵の向こうに、スフィンクスが横たわっている。後ろには、カフラー王のピラミッドがそびえていた。
 # speaker: heroine
 # emotion: surprised
@@ -94,6 +95,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 {heroine_name}は黙って、ハーゼムの肩の後ろを指さした。
 # speaker: narrator
+# photo: eg_album_c040 # photo_caption: 看板が、ぼくのまねをした
 柵に、大きな看板が付いていた。カメラの絵と、矢印と、何か国語もの「写真の場所」。
 # speaker: heroine
 # reaction: heroine,teasing,music
@@ -180,12 +182,27 @@ wrong: 地震でも、フランスが持ち去ったのでもありません。�
 :::
 
 # background: eg_bg_cairo_great_sphinx
+// 写真は、ルクソールより前に来た道（eg_album_c044）とルクソールの後に来た道（杖。eg_album_c044b）で分ける。行の文は同じ。
 { quiz_correct:
-    # speaker: eg_rashid
-    そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    { cond("city luxor"):
+        # speaker: eg_rashid
+        # photo: eg_album_c044b # photo_caption: 鼻の跡は、のみ
+        そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    - else:
+        # speaker: eg_rashid
+        # photo: eg_album_c044 # photo_caption: 鼻の跡は、のみ
+        そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    }
 - else:
-    # speaker: eg_rashid
-    地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    { cond("city luxor"):
+        # speaker: eg_rashid
+        # photo: eg_album_c044b # photo_caption: 鼻の跡は、のみ
+        地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    - else:
+        # speaker: eg_rashid
+        # photo: eg_album_c044 # photo_caption: 鼻の跡は、のみ
+        地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    }
 }
 # speaker: eg_hazem
 でも、大砲のほうが、話としては……
@@ -215,23 +232,47 @@ wrong: 屋根の石でも、道しるべでもありません。裏の扉の軸�
 :::
 
 # background: eg_bg_cairo_great_sphinx
+// 写真は、ルクソールより前に来た道（eg_album_c045・c046）とルクソールの後に来た道（杖。eg_album_c045b・c046b）で分ける。行の文は同じ。
 { quiz_correct:
     # speaker: eg_rashid
     そう。扉の上の石だった
-    # speaker: heroine
-    # emotion: surprised
-    借りてきた石に、夢を書いたんだ
+    { cond("city luxor"):
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045b # photo_caption: 借りてきた石に、夢
+        借りてきた石に、夢を書いたんだ
+    - else:
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        借りてきた石に、夢を書いたんだ
+    }
 - else:
     # speaker: eg_rashid
     扉の上の石だった。裏の穴が、古い王の神殿の敷居の穴と合う
-    # speaker: heroine
-    # emotion: surprised
-    じゃあ、借りてきた石に、夢を書いたの？
+    { cond("city luxor"):
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045b # photo_caption: 借りてきた石に、夢
+        じゃあ、借りてきた石に、夢を書いたの？
+    - else:
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        じゃあ、借りてきた石に、夢を書いたの？
+    }
 }
 # speaker: eg_rashid
 扉だったものに、夢を書いた。……使い回しは、悪いことではない。いい石なら、なおさらだ
-# speaker: narrator
-ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c046b # photo_caption: 角のやわらかい紙
+    ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c046 # photo_caption: 角のやわらかい紙
+    ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+}
 # speaker: eg_rashid
 三つ目。……四十年前、あの人の工房で、わたしが舟を一艘、値切ろうとしたときだ
 # speaker: eg_rashid
@@ -272,8 +313,16 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 パンか
 # speaker: eg_rashid
 ……毎朝、食べていたのにな
-# speaker: narrator
-口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+// 写真は、ルクソールより前に来た道（eg_album_c047）とルクソールの後に来た道（杖。eg_album_c047b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c047b # photo_caption: 毎朝、食べていたのにな
+    口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c047 # photo_caption: 毎朝、食べていたのにな
+    口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+}
 # speaker: narrator
 # pause: 800
 風が、砂を運んでいった。
@@ -371,6 +420,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # speaker: narrator
 台地を下りた町の通りに、パピルスの店が何軒も並んでいた。
 # speaker: narrator
+# photo: eg_album_c053 # photo_caption: 緑の茎を切る手
 一軒の店先で、若い女性が作業台に向かっている。緑の茎を、刃物で薄く切り分けていた。
 # speaker: eg_shaimaa
 # unnamed
@@ -403,6 +453,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     # speaker: narrator
     薄く切った芯を縦に並べ、その上に、横向きにもう一層。
     # speaker: narrator
+    # photo: eg_album_c055 # photo_caption: 叩くと、一枚になる
     シャイマーは{heroine_name}の手を取って、重ねた芯の上を、軽く叩かせた。
     # speaker: eg_shaimaa
     湿っているうちに叩くと、一枚になるの。あとは押して、乾かして、磨くだけ
