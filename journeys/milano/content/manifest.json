@@ -33,7 +33,7 @@
     }
   ],
   "titleArt": {
-    "imagePath": "assets/tourism/duomo-milano.webp",
+    "imagePath": "assets/tourism/milano/duomo-milano.webp",
     "captionJa": "ミラノ ／ ドゥオモ"
   },
   "openingMovie": {
@@ -125,6 +125,6 @@
   "authoring": {
     "eventPrefix": "mi",
     "observationFile": "journeys/milano/authoring/drafts/observation-cards.json",
-    "imageDirectory": "assets/tourism"
+    "imageDirectory": "assets/tourism/milano"
   }
 }
