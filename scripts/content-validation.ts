@@ -285,10 +285,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const dataFile = displayPath(root, files.file);
     const travelFile = `${dataFile} の travel`;
     const settingsFile = `${dataFile} の travelSettings`;
-    // A map event's kind (docs/17 stage 5): gone, with the map's marks of a story and a date.
-    const kinded = (files.travel as { events?: { id?: unknown; category?: unknown }[] } | undefined)?.events?.find((event) => event && typeof event === "object" && "category" in event);
-    if (kinded)
-      throw new Error(`${travelFile} の地図の出来事 ${String(kinded.id)} の "category" はなくしました（docs/17 段階5：地図の出来事は1種類で、本筋とデートを分けません）。"category" を消してください。何ができる所かは、地点の名前と写真（地点の "photoAssetId"）と場面の題で伝えます。`);
     const travel = parseSourceFile(travelCatalogSchema, travelFile, files.travel);
     return { city: item, travel, travelFile, settingsFile, transit: files.transit, transitFile: `${dataFile} の transit`,
       settings: parseSourceFile(travelSettingsSchema, settingsFile, files.settings) };

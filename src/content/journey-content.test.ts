@@ -69,13 +69,6 @@ describe("integrated journey content contract", () => {
     }
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown observation in # observe: missing (");
   });
-
-  it("stops an episode block (docs/17 stage 3c-1): the title and map condition are the scene's head tags", async () => {
-    const file = path.join(fixture, storySourceFile("milano_duomo_01"));
-    const source = await readFile(file, "utf8");
-    await writeFile(file, source.replace("=== milano_duomo_01 ===", "::: episode milano_duomo_episode\ntitle: 話\n:::\n=== milano_duomo_01 ==="));
-    await expect(buildContent(fixture, false)).rejects.toThrow("話の欄（::: episode）はなくなりました（docs/17 段階3c-1）");
-  });
 });
 
 describe("the main parts' shape and the progression check in the build (unified event design stage 2b)", () => {

@@ -294,13 +294,6 @@ describe("loadContentSources with journey layers", () => {
     }
   });
 
-  it("stops a story of one scene in its own file (stories/<folder>/<name>.ink), saying where its scene goes (docs/16 stage 4c-5)", () => {
-    write(`${MILANO}/stories/dates/milano_date.ink`, "date");
-    expect(() => loadContentSources(root)).toThrow(`Unknown content file: ${path.join(root, `${MILANO}/stories/dates/milano_date.ink`)}` +
-      "（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。" +
-      "場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）");
-  });
-
   it("reports merge conflicts and unreadable JSON with the file", () => {
     journeyData(MILANO, { "encounters/catalog.json": { schemaVersion: 2, items: [] } });
     expect(() => loadContentSources(root)).toThrow(/Mismatched "schemaVersion" in encounters\/catalog\.json/);

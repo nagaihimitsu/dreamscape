@@ -148,14 +148,6 @@ export const LEAF_KINDS = Object.keys(LEAF_VALUE_SCHEMAS) as LeafKind[];
 const COMBINATORS = ["all", "any", "not", "atLeast"] as const;
 /** Parts planned for later stages of the condition system (docs: the unified event design's condition table); none now. */
 const LATER_PARTS: Record<string, number> = {};
-/** Parts that are gone, with what is written instead. */
-const GONE_PARTS: Record<string, string> = {
-  episodeCompleted: "write sceneDone with the scene the map event starts (its ID is the scene's ID; docs/17 stage 3c-1)",
-  episodesCompleted: "write count { name, atLeast }, and # on_done: count <name> in the head of each scene it counts (docs/17 stage 3c-1)",
-  datePlayed: "write sceneDone with the date's scene (a date is a scene; docs/17 stage 4b)",
-  datesCompleted: "write count { name: dates, atLeast } (the scenes with # on_done: count dates; docs/17 stage 4b)",
-  normalDateAvailable: "write the scenes' own conditions (a date is a scene; docs/17 stage 4b)",
-};
 
 type Issue = { message: string; path: (string | number)[] };
 
@@ -193,7 +185,7 @@ function checkCondition(value: unknown, path: (string | number)[], issues: Issue
     issues.push({
       message: key in LATER_PARTS
         ? `Condition part "${key}" is not available yet (stage ${LATER_PARTS[key]})`
-        : key in GONE_PARTS ? `Condition part "${key}" is gone: ${GONE_PARTS[key]}` : `Unknown condition part: ${key}`,
+        : `Unknown condition part: ${key}`,
       path: at,
     });
     return;

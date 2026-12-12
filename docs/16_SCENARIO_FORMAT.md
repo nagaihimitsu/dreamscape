@@ -123,7 +123,7 @@ description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ
 -> END
 ```
 
-- 前の形（4c-2 で作った）は、観光地の欄 `::: landmark` とその `order:`（案内・観察・クイズの順）・`scene:`（観光地の場面）・`observation: false`、案内の knot の `# scene: guide`、クイズの相手の `::: battle` の欄と `# scene: battle` の knot だった。`::: battle` と `# scene: battle` は段階2c-4、`order:` と `# scene: guide` は段階3b、`::: landmark` は段階3c-2 で観察の欄 `::: observation` にした（`scene:` と `observation: false` はなくし、手がかりの欄の `landmark:` は `observation:` に。古い書き方は `content:build` が新しい形を示して止める）。案内・観察・クイズの順は、観光地の場面の中で書く順で決まる。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe:` で観察の欄を開く。どの場面も開かない観察の欄は、手がかりをまとめるだけ（駅の推理クイズの手がかりなど）。
+- 前の形（4c-2 で作った）は、観光地の欄 `::: landmark` とその `order:`（案内・観察・クイズの順）・`scene:`（観光地の場面）・`observation: false`、案内の knot の `# scene: guide`、クイズの相手の `::: battle` の欄と `# scene: battle` の knot だった。`::: battle` と `# scene: battle` は段階2c-4、`order:` と `# scene: guide` は段階3b、`::: landmark` は段階3c-2 で観察の欄 `::: observation` にした（`scene:` と `observation: false` はなくし、手がかりの欄の `landmark:` は `observation:` に。古い書き方は `content:build` が知らない欄・名前として止める）。案内・観察・クイズの順は、観光地の場面の中で書く順で決まる。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe:` で観察の欄を開く。どの場面も開かない観察の欄は、手がかりをまとめるだけ（駅の推理クイズの手がかりなど）。
 
 - 欄の種類（4c-2 で作った）：観察（`observation`。段階3c-2 までは観光地の `landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`。[場面を1つにする](17_ONE_SCENE.md)の段階4b-2でなくした）・デート先（`destination`。段階4cでなくした）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。本筋のエピソード（`episode`）の欄は、[場面を1つにする](17_ONE_SCENE.md)の段階3c-1（2026-12-09）でなくした（書くと `content:build` が止める）。話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDは場面のIDにする。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
 - 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`clueIds` → `clues`）。
@@ -237,7 +237,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 - **写しの名前**：元の名前の拡張子の前に `.en`（台本 `gt_agra_taj_mahal.ink` → `gt_agra_taj_mahal.en.ink`、SNS の投稿 `posts.en.ink`、データファイル `agra.data.en.json`・`journey.data.en.json`、`manifest.en.json`、共通データ `content/romance/progression.en.json` など）。元と同じフォルダに置く。
 - **中身**：元を写して、言葉だけを英語にしたもの。移した写しは、前の一覧に訳のあった文を英語にし、ほかは元のまま（日本語のまま・コメントもそのまま）。英語で何も出さない文（用語集の読みのかな・呼び方の「さん」）は空（欄は `reading:`、データは `""`）。
 - **ビルド**（`scripts/english.ts`）：台本は knot ごと・欄ごとに、行の順で日本語と対にする（`pairInk`。札の名前と、訳さない札の値・条件・行の数が同じであること。英語の物語が外す `# voice:`・`# translation:` と、それだけの行は比べないので、`voice:tag` が日本語の台本に声の札を足しても対のまま）。データファイルは同じ場所の文を対にする（`pairJson`。一覧の項目は `id` があれば `id` で、なければ順で。文でない値が違う項目と、長さの違う一覧は対にしない）。英語の物語は、形を日本語の台本から取り、写しからは言葉だけを取ってコンパイルする。コンパイルした形が日本語と違う knot（行の中の `{…}` を変えた訳など）は日本語に戻してコンパイルし直す。対にしなかった knot・欄・項目は、`content:build` が注意（`english`）で挙げる（止めない）。英語の物語がコンパイルできないときは止める（前と同じ）。
-- **なくしたもの**：層の `en/` のフォルダ（ビルドは `en/` のファイルを止めて、写しの置き場を案内する）と `npm run english:sync`（写しは元を写して作るので、一覧を作り直す道具は要らない）。
+- **なくしたもの**：層の `en/` のフォルダ（ビルドは `en/` のファイルを、知らないファイルとして止める）と `npm run english:sync`（写しは元を写して作るので、一覧を作り直す道具は要らない）。
 - **文書**：技術設計の「英語版」、制作の手引きの「英語版の訳」、クイズと観光の「英語版のクイズ」、AGENTS.md の英語の選択肢の所。
 
 ### 4c-4 で作ったもの（2026-12-04）
