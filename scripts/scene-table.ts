@@ -231,7 +231,7 @@ export const momentText = (moment: SceneAt) => Object.entries(moment).map(([key,
 /**
  * What the build's checks read of an inserted scene (the conditions' and the progression's: scripts/condition-validation.ts,
  * progression-check.ts): its city or journey, its story, its choices' items and 「また今度」, the item
- * its `# on_done: item` gives and whether it repeats. The game reads the scene table itself (src/domain/encounter.ts).
+ * its `# on_done: item` gives and whether it repeats. The game reads the scene table itself (src/domain/scene.ts).
  */
 export type InsertedSceneSummary = {
   id: string; cityId?: string; journeyId?: string; storyId: string; repeatable?: boolean; completionItemId?: string;

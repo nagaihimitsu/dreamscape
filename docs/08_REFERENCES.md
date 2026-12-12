@@ -14,9 +14,14 @@
 - TypeScript: https://www.typescriptlang.org/docs/
 - Leaflet（大きな地図）: https://leafletjs.com/
 - sharp（画像の変換。生成と制作ツールで使い、ゲームには入らない）: https://sharp.pixelplumbing.com/
+- three（ミニゲームの3Dの絵）: https://threejs.org/
+- mesh-avatar（動く顔の絵。`vendor/` の tgz を同梱）: https://github.com/shinshin86/mesh-avatar-studio
+- vanilla-autokana（名前の入力のふりがな）: https://www.npmjs.com/package/vanilla-autokana
+- basic-ftp（サイトの公開の命令。ゲームには入らない）: https://github.com/patrickjuchli/basic-ftp
+- tsx（`scripts/` の命令を動かす。ゲームには入らない）: https://tsx.hirok.io/
 
 ### 採用している版
-依存関係は `package-lock.json` で固定している。動作を確かめた版：Vite 8.3.5（Nodeの要件 `^20.19.0 || >=22.12.0`）、React 19.3.1、TypeScript 7.0.2、inkjs 2.4.0、Zod 4.6.7、Vitest 5.0.5、Playwright 1.64.1、Leaflet 1.9.4、sharp 0.35.5。ライセンスは、inkjs・Vite・React・Zod・Vitest が MIT、TypeScript・Playwright・sharp が Apache-2.0、Leaflet が BSD-2-Clause。inkjs の公式 README で、コンパイラと互換性を確かめている。
+依存関係は `package-lock.json` で固定している。動作を確かめた版：Vite 8.3.5（Nodeの要件 `^20.19.0 || >=22.12.0`）、React 19.3.1、TypeScript 7.0.2、inkjs 2.4.0、Zod 4.6.7、Vitest 5.0.5、Playwright 1.64.1、Leaflet 1.9.4、three 0.187.0、mesh-avatar 0.8.0-dreamscape.4、vanilla-autokana 1.3.0、sharp 0.35.5、basic-ftp 6.2.6、tsx 4.23.15。ライセンスは、inkjs・Vite・React・Zod・Vitest・three・mesh-avatar・vanilla-autokana・basic-ftp・tsx が MIT、TypeScript・Playwright・sharp が Apache-2.0、Leaflet が BSD-2-Clause。inkjs の公式 README で、コンパイラと互換性を確かめている。
 
 ## ミラノ『最後の晩餐』 — 史実の検証先
 - 最後の晩餐美術館公式: https://cenacolovinciano.org/en/

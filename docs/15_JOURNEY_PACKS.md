@@ -76,7 +76,7 @@
 
 作ること：
 
-- 本体は編の一覧を `journeys/index.json` から読む（今は本体に入っている `src/content/journeys.ts` の一覧）。タイトルの先読み（`scripts/journey-parts-build.ts` の `journeyPartPreloadScript`）も同じ一覧から選ぶ。
+- 本体は編の一覧を `journeys/index.json` から読む（今は本体に入っている `src/content/journeys.ts` の一覧）。タイトルの先読み（`scripts/journey-parts-build.ts` の `journeyPackPreloadScript`）も同じ一覧から選ぶ。
 - 編のデータを全部パックに移す：本体に入っている編のカタログを、編ごとの部分（`loadJourneyContent`）と同じく、編を開くときに読んで合わせる。生成物を直接 `import` している本体のファイル（2026-12-04時点で `src/` の約35ファイル。多くは `src/content/index.ts`）を、読み込んだ編のデータを持つ形に変える。
 - 画像・声のパスはパックのフォルダからの相対にする（編どうしで名前がぶつからない）。
 - パックは作った形の番号を持ち、本体は読める番号の範囲を持つ。合わないパックはタイトルで「準備中」と同じ扱いにする（ゲームは止まらない）。
@@ -99,7 +99,7 @@
 2aの中身（調べたこと）：
 
 - カタログは `scripts/content-layout.ts` の `CATALOG_RULES`（足し方：`concat`＝並べる、`record`＝名前ごと、`same`・`core`＝共通だけ、など）で全編を1つにまとめ、まとめた値は、どの層から来たか（`provenance`）を持つ。`content:build` がこれを使って、まとめたカタログを共通の分と編ごとの分に分け、編の分を編ごとの部分に入れる。カタログから作る生成物（`scenes.json`・`scene-conditions.json`・`glossary.json`・`tours.json`・音楽・環境音・効果音・人物の絵など）も同じように分ける。
-- ゲームは、編を開くときに（`loadJourneyContent`）、同じ足し方で、その編の分を本体の入れ物に足す。入れ物（`battles`・`episodes`・`scenes`・`landmarks` など）は作り直さず中に足すので、それを使う側（2026-12-04時点で約200か所）は変えない。今の `cityContents`・`stories`・`battleQuizzes` と同じやり方。
+- ゲームは、編を開くときに（`loadJourneyContent`）、同じ足し方で、その編の分を本体の入れ物に足す。入れ物（`battles`・`episodes`・`scenes`・`landmarks` など）は作り直さず中に足すので、それを使う側（2026-12-04時点で約200か所）は変えない。今の `cityContents`・`stories` と同じやり方（当時は `battleQuizzes` も同じだった。今はクイズは場面の表 `scenes` に入る）。
 - 直す所：読み込みのときに一度だけ計算している所（例：`src/components/LineStage.tsx` の人物の名前 `PERSON_NAMES`、`src/content/encounters.ts` の正規化）は、足した後にも合うようにする。タイトル・セーブの一覧・クレジット・「オフラインで遊ぶ」など、編を開く前に編のデータを読む所を洗い出し、要るもの（編と都市の名前など）だけを一覧に残す。Debug と単体テストは、今のとおり全部の編を読む（`journey-part-files.all.ts`）。
 - 確かめ方：`content:build`・型の確認・変えた所のテストのほか、編を開く前と後の画面を通る E2E（本番ビルドの段）を回す（大きな変更のため。docs/10）。
 
