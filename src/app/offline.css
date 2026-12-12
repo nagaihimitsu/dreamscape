@@ -1,26 +1,15 @@
 /* 「オフラインで遊ぶ」 (OfflinePlayDialog, 2026-11-17): one size in its list and its confirmations, as 古い保存データの整理
    (styles.css dialog.old-data): the title band on top, the text under it (only it scrolls), a confirmation's two
    answers at the foot. Rows are told apart by their heading and a hairline; no edge at the left. */
-dialog.offline-play[open] {
-  --modal-pad-top: 0;
-  --modal-pad-inline: 0;
-  display: flex;
-  flex-direction: column;
-  height: min(90dvh, 720px);
-  padding: 0;
-  overflow: hidden;
-}
-dialog.offline-play .modal-title-bar {
-  flex: none;
-  position: static;
-  margin: 0;
-  padding-left: var(--ds-space-6);
+dialog.offline-play {
+  /* A dialog of rows (.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css .modal). */
+  height: 720px;
 }
 .offline-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-6) var(--ds-space-4);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
 }
 .offline-body > p {
   margin: 0 0 var(--ds-space-2);
@@ -33,7 +22,7 @@ dialog.offline-play .modal-title-bar {
 }
 .offline-answers {
   flex: none;
-  padding: var(--ds-space-3) var(--ds-space-6) var(--ds-space-4);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
 }
 .offline-answers .modal-answers {

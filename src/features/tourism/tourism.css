@@ -114,15 +114,6 @@
   font-size: var(--ds-text-small);
   background: var(--ds-surface-chosen);
 }
-.modal:has(.cluebook-header) {
-  --modal-pad-top: 0;
-  --modal-pad-inline: 0;
-  width: min(var(--ds-width), calc(100vw - var(--ds-space-6)));
-  max-width: var(--ds-width);
-}
-.cluebook-body {
-  padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-6);
-}
 .notebook-clue {
   padding: var(--ds-space-6) 0;
 }

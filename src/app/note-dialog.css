@@ -19,21 +19,11 @@
 .note-tabs button[aria-pressed="true"] { border-color: transparent; background: var(--ds-action-fill); color: var(--ds-action-ink); box-shadow: var(--ds-action-shadow); text-shadow: var(--ds-action-text-shadow); }
 /* A page's dot (fx.css) at its button's top right, in the muted ink on the light ground (a page shown has none). */
 .note-tabs .fx-dot { top: var(--ds-space-2); left: auto; right: var(--ds-space-2); background: var(--ds-ink-muted); box-shadow: 0 0 0 var(--ds-edge) var(--ds-surface); }
-/* 旅のことば's page (2026-11-20): the frame of 旅の図鑑's, so the note keeps its size between the two. */
-dialog.modal.words-note {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-  width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6)));
-  max-width: var(--ds-width-narrow);
-  max-height: calc(100dvh - var(--ds-space-6));
-}
+/* 旅のことば's page (2026-11-20): the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
 .words-note .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .words-note > .fine-print { margin: 0 0 var(--ds-space-2); }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .note-tabs button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
-/* 手がかり帳's page (2026-11-29): the clue book's own frame (notebook.css) has no padding of its own; the tabs keep its
-   rows' sides and stay above the clue that scrolls. */
-.clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-6) var(--ds-space-2); }
-@media (max-width: 480px) {
-  .clue-notebook > .note-tabs { padding-left: var(--ds-space-4); padding-right: var(--ds-space-4); }
-}
+/* 手がかり帳's page (2026-11-29): the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
+   sides and stay above the clue that scrolls. */
+.clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-4) var(--ds-space-2); }

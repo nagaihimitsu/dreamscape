@@ -487,22 +487,47 @@ h3 {
   /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
      a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
      little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
-     lies in a dialog takes the glass's colours. A dialog of its own look (the end
-     roll's night, a mini-game's stage) sets its own frame over this. A dialog sets its padding through --modal-pad-top /
-     --modal-pad-inline, so the title bar can reach its edges. Every dialog keeps 12 px of the scene beside it on a phone
-     (2026-11-14), so its rounded corners never touch the screen's edge. */
+     lies in a dialog takes the glass's colours. A dialog of its own look (the end roll's night, a mini-game's stage) sets
+     its own ground over this. Every dialog has the same room inside, 16 px (2026-12-12 user decision: 「16px」), set
+     through --modal-pad-top / --modal-pad-inline so the title bar can reach its edges, and one of three widths: this one
+     (--ds-width-narrow), .is-wide (the map, a photo, the clue book) or .is-full (the whole screen). Every dialog keeps
+     12 px of the scene round it (2026-11-14), so its rounded corners never touch the screen's edge. */
   .modal {
-    --modal-pad-top: var(--ds-space-8);
-    --modal-pad-inline: var(--ds-space-8);
+    --modal-pad-top: var(--ds-space-4);
+    --modal-pad-inline: var(--ds-space-4);
     padding: var(--modal-pad-top) var(--modal-pad-inline);
     border: 0;
     border-radius: var(--ds-radius-large);
-    max-width: min(var(--ds-card), calc(100% - var(--ds-space-6)));
+    max-width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6)));
     width: 100%;
-    max-height: 90dvh;
+    max-height: calc(100dvh - var(--ds-space-6));
+    margin: auto;
     overflow: auto;
     box-shadow: var(--ds-shadow);
   }
+  .modal.is-wide { max-width: min(var(--ds-width), calc(100% - var(--ds-space-6))); }
+  .modal.is-full {
+    --modal-pad-top: 0;
+    --modal-pad-inline: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  /* A dialog of rows (the title band, a body that scrolls alone, a foot that stays): no room of its own; each row keeps
+     the dialog's 16 px at its sides (its title band: below, outside the layers). */
+  .modal.is-framed {
+    --modal-pad-top: 0;
+    --modal-pad-inline: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .modal.is-framed[open] { display: flex; flex-direction: column; }
 
   /* The light frosted glass, the look alone (2026-11-25 user decision: every pane over a scene in the one immersive look):
      88% white over the blurred scene, the glass's ink. On it a card's, a row's and a press's ground, the chosen ground, the
@@ -1122,6 +1147,8 @@ footer span {
   backdrop-filter: var(--ds-glass-blur);
   border-bottom: var(--ds-edge-thin) solid var(--ds-line);
 }
+/* In a dialog of rows (.modal.is-framed) the band is its first row, and the body under it scrolls alone. */
+.modal.is-framed > .modal-title-bar { flex: none; position: static; margin: 0; }
 .modal .modal-title-bar h2 {
   min-width: 0;
   margin: 0;
@@ -1206,10 +1233,6 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
 .volume-value { flex: none; min-width: 3em; text-align: end; }
 @media (max-width: 600px) {
-  dialog.modal[aria-labelledby="settings-title"] {
-    --modal-pad-top: var(--ds-space-4);
-    --modal-pad-inline: var(--ds-space-6);
-  }
   dialog.modal[aria-labelledby="settings-title"] .modal-title-bar {
     margin-bottom: var(--ds-space-2);
   }
@@ -1386,11 +1409,6 @@ dialog.modal .offline-summary {
   .dialogue-text {
     min-height: 114px;
   }
-
-  .modal {
-    --modal-pad-top: var(--ds-space-6);
-    --modal-pad-inline: var(--ds-space-6);
-  }
 }
 
 /* Keep the active scene in the phone's visible area; observation remains a
@@ -1503,12 +1521,6 @@ dialog.modal .offline-summary {
     scroll-behavior: auto !important;
     transition: none !important;
   }
-}
-dialog.modal {
-  /* Dialogs can be mounted inside the dark VN scene. Do not inherit its
-     light text onto the light ground of the dialog. */
-  color: var(--ds-ink);
-  margin: auto;
 }
 /* Around a dialog, the place it opened on stays in sight, softened and a little dimmed (2026-11-25), so the dialog
    reads as a pane over the scene, not a page over a curtain. (Its values are written here: a ::backdrop does not take
@@ -1741,30 +1753,19 @@ img { -webkit-user-drag: none; }
    on top, the text under it (only it scrolls), the buttons side by side at its foot. 「消去せず戻る」 appears exactly
    where 「選んだデータを消去する」 was (the left half) and 「消去する」 where the line of what is chosen was, so a second
    tap at the same place never reaches 「消去する」. */
-dialog.old-data[open] {
-  --modal-pad-top: 0;
-  --modal-pad-inline: 0;
-  display: flex;
-  flex-direction: column;
-  height: min(90dvh, 760px);
-  padding: 0;
-  overflow: hidden;
-}
-dialog.old-data .modal-title-bar {
-  flex: none;
-  position: static;
-  margin: 0;
-  padding-left: var(--ds-space-6);
+dialog.old-data {
+  /* A dialog of rows (.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css .modal). */
+  height: 760px;
 }
 .old-data-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-6);
+  padding: var(--ds-space-3) var(--ds-space-4);
 }
 .old-data-actions {
   flex: none;
-  padding: var(--ds-space-3) var(--ds-space-6) var(--ds-space-4);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
 }
 .old-data-actions .modal-answers {
@@ -1905,10 +1906,6 @@ dialog.old-data .old-data-notice:focus {
 }
 
 /* A complete view of the photograph, including details hidden by portraits. */
-dialog.date-background-viewer {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-}
 dialog.date-background-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 dialog.date-background-viewer > img {
   display: block;
