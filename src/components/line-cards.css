@@ -184,6 +184,3 @@
 
 /* Reduced motion and 「演出を短縮する」: the cards and tabs come at once. */
 .reduce-motion :is(.line-card, .line-card[data-from], .line-tab) { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .line-card, .line-card[data-from], .line-tab { animation: none; }
-}

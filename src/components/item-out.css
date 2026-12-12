@@ -169,8 +169,3 @@
 .reduce-motion .item-out-card[data-enter] { animation: none; }
 .reduce-motion .item-out-card.item-out-leaving { display: none; }
 .reduce-motion .item-out-lines[data-highlight] li { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .item-out-card[data-enter] { animation: none; }
-  .item-out-card.item-out-leaving { display: none; }
-  .item-out-lines[data-highlight] li { transition: none; }
-}
