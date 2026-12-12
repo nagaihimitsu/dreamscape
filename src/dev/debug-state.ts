@@ -56,7 +56,7 @@ function encounterTarget(item: SceneEntry): DebugTarget {
 }
 
 /**
- * A scene of the hotel's moment (`# at: hotel …`; scene=hotel): its title (else 「宿の場面」) and when it runs, before
+ * A scene of the hotel's moment (`# at: hotel …`; 2026-11-16, scene=hotel): its title (else 「宿の場面」) and when it runs, before
  * the night's rest (a negative `# priority:`) or the morning after.
  */
 function hotelTarget(scene: SceneEntry): DebugTarget {
@@ -97,7 +97,7 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     encounter: insertedScenes().filter((item) => item.cityId === cityId && sceneLandmarkId(item))
       .map((item) => (atTourOnly(sceneLandmarkId(item)) ? { id: item.id, name: insertedSceneTitle(item.id), ...TOUR_ONLY } : encounterTarget(item))),
     // The dates (the map's scenes but its landmarks' and its last: scenario-builders.ts cityDateSceneIds; docs/17 stage 5), the
-    // confession and her answer to a deferral among them, each opened after Debug's records of what it needs (startDateScene).
+    // confession (2026-11-16) and her answer to a deferral among them, each opened after Debug's records of what it needs (startDateScene).
     date: cityDateSceneIds(cityId).flatMap((id) => {
       const scene = sceneById(id);
       const event = travel.events.find((item) => item.id === id);
@@ -275,7 +275,7 @@ function neededFlags(condition: Condition | undefined): string[] {
 /**
  * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
  * already: the Egyptian museum's and Ibn Tulun's), that a cleared city no longer reaches (its `# until:` the city's
- * finale: Egypt's Khan el-Khalili coffee house), or that Debug's cleared city has played already (a scene after a
+ * finale: Egypt's Khan el-Khalili coffee house, 2026-12-07), or that Debug's cleared city has played already (a scene after a
  * landmark's quiz scene, which the city's walk plays as the map does since docs/17 stage 2c-2: the Sphinx's papyrus shop),
  * opened from the city's start with the city's 話 played one by one, as few as let it start (the same way a date
  * opens before a 話: dateBeforeStory). The flags its own `# when:` and its landmark's scene's `# when:` need are
@@ -318,8 +318,8 @@ export function debugSettingsToReach(launch: DebugSettings): DebugSettings {
 /**
  * 場面の確認's scene for `settings` and the settings it opened with: an encounter (scene=encounter) that the city cleared
  * (progress=completed) will not start, because Debug's cleared city has played it already or no longer reaches it, opens as
- * debugSettingsToReach finds it (from the city's start, with its 話 played one by one; also the scenes after
- * a landmark's quiz scene, docs/17 stage 2c-2: Cairo's papyrus shop). Any other refusal is thrown as it is.
+ * debugSettingsToReach finds it (from the city's start, with its 話 played one by one; 2026-12-08, the scenes after
+ * a landmark's quiz scene since docs/17 stage 2c-2: Cairo's papyrus shop). Any other refusal is thrown as it is.
  */
 export function openDebugScene(settings: DebugSettings): { settings: DebugSettings; state: GameState } {
   try {

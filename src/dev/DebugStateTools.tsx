@@ -13,9 +13,9 @@ import {
 } from "./debug-edits";
 
 /**
- * Debug's flags, free time's clock (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」) and 恋の段階:
- * the parts of 場面の確認 that choose them for the scene to open, and the Debug bar's dialog that changes them in
- * the running Debug game. The clues heard in conversation: 場面の確認 only (a launch URL's `clues`). The people met
+ * Debug's flags, free time's clock (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」) and 恋の段階
+ * (2026-11-16): the parts of 場面の確認 that choose them for the scene to open, and the Debug bar's dialog that changes them in
+ * the running Debug game. The clues heard in conversation (2026-11-18): 場面の確認 only (a launch URL's `clues`). The people met
  * (2026-11-27 user request 「デバッグモードで、出会った人を設定したい」): both, like the flags.
  */
 
@@ -99,7 +99,7 @@ const [minMinute, maxMinute] = debugTimeRange;
 const [minDay, maxDay] = debugDayRange;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-/** What 場面の確認's clock is for, by scene: free time's clock, the rest at the hotel, or the start of any other scene. */
+/** What 場面の確認's clock is for, by scene: free time's clock, the rest at the hotel, or the start of any other scene (2026-11-16). */
 const clockWording: Record<"free" | "hotel" | "other", { legend: string; note: string }> = {
   free: { legend: "街歩きの日時", note: "空欄は旅の進行のまま（多くは1日目 9:00）。夜は18:00から。21:00にすると一日の終わり（夜の画面か、ホテルで「休む」）になります。" },
   hotel: { legend: "休む日時", note: "空欄は旅の進行のまま。夜（18:00から）に休むと、遊びと同じく、その夜の場面が先に流れます。" },
@@ -173,7 +173,7 @@ export function DebugFlagChooser({ groups, cityId, chosen, onChange }: {
 }
 
 /**
- * 場面の確認's clues heard in conversation (debugClueGroups: the journey's clues a scene gives with `# clue:` or
+ * 場面の確認's clues heard in conversation (2026-11-18; debugClueGroups: the journey's clues a scene gives with `# clue:` or
  * `# on_done: clue`), folded like the flags. None in a journey whose scenes give no clue.
  */
 export function DebugClueChooser({ groups, cityId, chosen, onChange }: {
@@ -205,7 +205,7 @@ function DebugPersonList({ groups, fixed = new Set(), ...rest }: {
       ({ id: person.id, text: person.nameJa, ...(fixed.has(person.id) ? { fixed: "遊びで出会った" } : {}) })) }))} />;
 }
 
-/** 場面の確認's people met (debugPersonGroups), folded like the flags. None in a journey without anyone to meet. */
+/** 場面の確認's people met (2026-11-27; debugPersonGroups), folded like the flags. None in a journey without anyone to meet. */
 export function DebugMetChooser({ groups, cityId, chosen, onChange }: {
   groups: readonly DebugPersonGroup[];
   cityId: string;
@@ -247,7 +247,7 @@ function clockNow(game: GameState): string {
 
 /**
  * The Debug bar's 「フラグ・時刻・予算・段階・人」 (the running Debug game; memory only, like all of Debug's play): free time's
- * clock, the 旅行予算, 恋の段階, the journey's flags and the people met, each change put in place at once
+ * clock, the 旅行予算 (2026-12-01), 恋の段階, the journey's flags and the people met, each change put in place at once
  * (DebugGameAccess.replace). Only while no scene is open (debugEditRefusal): during one the dialog shows them as they are, its
  * controls disabled with the reason; the budget alone can still be raised then (debugBudgetFloor).
  */
