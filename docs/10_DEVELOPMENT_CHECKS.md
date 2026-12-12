@@ -26,7 +26,7 @@
 
 `npm run content:build` は差分検証ではなく全コンテンツを検証・生成する。対象テストを絞る場合、例えば `npm test -- src/domain/scene.test.ts` は通常どおり `pretest` でコンテンツを生成してから、そのテストだけを実行する。Playwrightの `webServer` は、開発サーバーの段では `npm run dev:sample`（見本の編を含めた生成と開発サーバー。E2Eは見本の旅とミラノ編だけで確かめる：2026-12-09のユーザー判断）を実行し、本番ビルドの段では `npm run build` の後に `vite preview` を起動する。開発サーバーの段の後は、見本の編が生成物に残るので、要るときは `npm run content:build` で見本なしに生成し直す。既に起動したサーバーを再利用する場合は、対象の変更が反映され、生成物が最新であることを確認する。自動テストの通過だけを写真の切れ方や操作性の目視確認の代わりにはしない。
 
-小変更のたびに全単体テストや全E2Eを手元で実行する必要はない。日常の単体テストは `npm run test:quick`（速い組。[単体テストの組](#単体テストの組と所要時間)）とし、全件（`npm test`）は、公開前・大きな変更の `npm run verify` と、手動で動かすCIで実行する。GitHub Actionsは、PRでは本番ビルドだけを、`main` へのpushでは本番ビルドと公開を自動で実行し、単体テスト・E2E・探索は手動でだけ動かす（[CI](#cigithub-actions)）。上の表でE2E一式を挙げた変更は、PRを出す前に手元で実行する。開発中は、現在の版より前の旧開発版セーブを更新後に再開できることは保証せず、旧互換テストを新機能ごとに増やす必要はない。現在のゲームの保存・再開や読めないデータの保護は維持する。
+小変更のたびに全単体テストや全E2Eを手元で実行する必要はない。日常の単体テストは `npm run test:quick`（速い組。[単体テストの組](#単体テストの組と所要時間)）とし、全件（`npm test`）は、公開前・大きな変更の `npm run verify` と、手動で動かすCIで実行する。GitHub Actionsは、PRでは本番ビルドとフックの検査（`npm run lint`）だけを、`main` へのpushでは本番ビルドと公開を自動で実行し、単体テスト・E2E・探索は手動でだけ動かす（[CI](#cigithub-actions)）。上の表でE2E一式を挙げた変更は、PRを出す前に手元で実行する。開発中は、現在の版より前の旧開発版セーブを更新後に再開できることは保証せず、旧互換テストを新機能ごとに増やす必要はない。現在のゲームの保存・再開や読めないデータの保護は維持する。
 
 `npm test`・`npm run test:quick` と `npm run build` はそれぞれ実行前にコンテンツを生成する。単体テストの前の生成は見本の編を含め（`npm run content:build -- --with-sample`。[見本の編](02_TECH_ARCHITECTURE.md#見本の編)）、`npm run build` と `npm run dev` の前の生成は含めない。`npm run verify` は、見本を含めた生成、全ユニットテスト、`npm run build`（見本なしの生成、型検査、製品ビルド、`dist/` の検査）を順に行う一括用コマンドで、生成は2回行う。この中の `npm run test --ignore-scripts` は直前の生成を利用して `pretest` のみ省略している。個別に `--ignore-scripts` を付ける、または `npx vitest run` を直接呼ぶ場合は自動生成されないため、Ink・JSON等を変更した後は事前に `npm run content:build -- --with-sample` を実行する。見本の編を前提とするテスト（`tests/sample_trip/route.test.ts` など）は、見本なしで生成した後に実行すると、このコマンドを案内して失敗する。見本を含めた生成、テスト、見本なしでの生成し直しを1回で行うには `npm run test:with-sample -- <vitest の引数>` を使う（テストが失敗しても、途中で止めても、見本なしに戻す）。生成物は1つなので、`npm run dev` を起動したまま単体テスト（`npm run test:quick`・`npm test`）を実行すると、テストの前の生成で見本の編が加わり、その開発サーバーにも「見本の旅」が出る。次に見本なしで生成する（`npm run content:build`、`npm run dev` の起動し直し、`npm run build`。`npm run verify` は最後に行う）まで残る。逆に `npm run dev:sample` の起動中に見本なしで生成すると、見本は消える。E2Eの開発サーバーの段も見本を含めて生成する（[E2Eの段](#e2eの段)）。生成物の鮮度が分からない場合も再生成する。
 
@@ -109,7 +109,7 @@
 | 本番ビルドの段 | `npm run test:e2e:prod`（先に `npm run build` を実行して生成物を書き直すため、開発サーバーのE2Eと同時に実行しない。「オフラインで遊ぶ」のテストは、その `dist/` を配る自分のサーバーをテストごとに空いたポートで立てる） |
 | WebKitでの `@smoke` | `npm run test:e2e:webkit`（WebKitを入れた環境だけ。`npx playwright install webkit` が必要） |
 | 1ファイル・1件 | `npx playwright test tests/e2e/play.spec.ts`、`npx playwright test -g "読めないセーブ"` |
-| 別の版のChromiumで実行 | `DREAMSCAPE_CHROMIUM=<Chromiumの実行ファイルの絶対パス> npx playwright test`（入れてあるブラウザが別のPlaywrightの版のものの手元用。クラウドの作業環境（Claude Code on the web）では、入っているブラウザの版が合わないが、付けなくても、CIでなく、その版のブラウザがなく `/opt/pw-browsers/chromium` があるときは、それを自動で使う。設定すると、Chromiumを使う設定（`playwright.config.ts` とそれを使う本番ビルド・見本の編・探索の設定、`playwright.screens.config.ts`）がそのファイルで起動する。WebKitの設定は使わない。CIでは設定せず、Playwrightが入れたブラウザを使う） |
+| 別の版のChromiumで実行 | `DREAMSCAPE_CHROMIUM=<Chromiumの実行ファイルの絶対パス> npx playwright test`（入れてあるブラウザが別のPlaywrightの版のものの手元用。クラウドの作業環境（Claude Code on the web）では、入っているブラウザの版が合わないが、付けなくても、CIでなく、その版のブラウザがなく `/opt/pw-browsers/chromium` があるときは、それを自動で使う。設定すると、Chromiumを使う設定（`playwright.config.ts` とそれを使う本番ビルドの設定 `playwright.prod.config.ts`）がそのファイルで起動する。WebKitの設定は使わない。CIでは設定せず、Playwrightが入れたブラウザを使う） |
 
 
 「オフラインで遊ぶ」のテスト（`offline.spec.ts`）は、本番ビルドの段のサーバー（4174番、サイトの根）を使わず、テストごとに自分のサーバーを立てる（`tests/e2e/dist-server.ts`。ビルド済みの `dist/` を `vite preview` で、GitHub Pagesと同じサブパス `/dreamscape/` に配る。ポートはシステムが空いているものを選ぶので、並列のワーカーや同時に動くほかの実行とぶつからない。使えるポートが決まっている機械では、環境変数 `DREAMSCAPE_DIST_PORTS=4320-4329` のように範囲を渡すと、その中から選ぶ）。
@@ -402,11 +402,12 @@ GitHub Actionsは次のワークフローを実行する。同じイベントで
 
 | きっかけ | ワークフローとジョブ | 内容 |
 | --- | --- | --- |
-| PR（作成・push） | `ci.yml`「Content, types and production build」 | `npm run build`（コンテンツの検証・生成、型検査、本番ビルド、`dist/` の検査）。PRで動くのはこれだけ |
+| PR（作成・push） | `ci.yml`「Content, types and production build」 | `npm run lint`（React のフックの決まりの検査。警告では止まらない。約15秒）の後に `npm run build`（コンテンツの検証・生成、型検査、本番ビルド、`dist/` の検査）。PRで動くのはこれだけ |
 | `main` へのpush | `pages.yml` | `npm run build` の後にGitHub Pagesへ公開する。ビルドに公開の番号（`DREAMSCAPE_RELEASE`＝ワークフローの実行番号）を渡す：「オフラインで遊ぶ」で旅行編を入れた端末は番号の小さい版を使わないので、前の版へ戻すときは新しい実行で公開する（古い実行のやり直しは番号が変わらず、その端末に届かない。`pages.yml` の名前を変えたり作り直したりすると実行番号が1に戻るので、しない。[技術設計](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)。`scripts/offline-list-build.test.ts` がこの設定を確かめる） |
-| 手動だけ（workflow_dispatch） | `ci.yml`「Unit tests (1/3)」〜「Unit tests」、`e2e.yml`（E2Eの4つの段と画面一覧）、`e2e-webkit.yml`（WebKit） | 単体テスト・E2E・探索は、確認したいときにActionsから手で動かす（2026-11-10 のユーザー判断。費用を抑えるため、自動では動かさない。週1回の実行もしない） |
+| 手動だけ（workflow_dispatch） | `ci.yml`「Unit tests (1/3)」〜「Unit tests」、`e2e.yml`（E2Eの2つの段）、`e2e-webkit.yml`（WebKit） | 単体テスト・E2E・探索は、確認したいときにActionsから手で動かす（2026-11-10 のユーザー判断。費用を抑えるため、自動では動かさない。週1回の実行もしない） |
 | 手動（Actions画面の「Run workflow」） | 4つのワークフロー | それぞれ上と同じ内容 |
 
+- どのワークフローも、ソースの取り出し（`actions/checkout`）で人物の絵の元の絵（`authoring/characters/` と各旅行編の `authoring/characters/`。立ち絵の可逆のPNGと、その横の手で使う道具）を除く（2026-12-11 のユーザー判断：リポジトリはそのままにし、CIでは取りに行かない）。ビルド・単体テスト・E2Eはこれらを読まない：遊ぶ画面が読むのは `public/` と各旅行編の `content/` にあるWebPの写しで、元の絵を読むのは手で動かす `npm run images:optimize` だけ。除く指定は `sparse-checkout`（`sparse-checkout-cone-mode: false` で、`/*`・`!/authoring/characters/`・`!/journeys/*/authoring/characters/` の3行）。この指定があると `actions/checkout` は `--filter=blob:none` で取りに行くので、除いたファイルはダウンロードもしない。履歴は今までどおり最新の1コミットだけ（`fetch-depth` の既定の1）。手元の計測（2026-12-11）で、取り出しのダウンロードは約855 MiBから約463 MiBになる（564ファイル、約410 MBを除く）。4つのワークフローに同じ3行を書いているので、変えるときは全部をそろえる。ビルドやテストが元の絵を読むようにするときは、その行を外す。
 - 単体テストを3つに分けたのは待ち時間のため。2026年11月の計測（2コアのランナー）で、1つのジョブでは `npm test` が約408秒（ジョブ全体で約7分20秒）かかり、PRの確認で最も遅かった。手元の2ワーカー・空のキャッシュでの計測（全体で約402秒とCIに近い）では、3つに分けると各ジョブはコンテンツの生成を含めて約114〜184秒になる（インド編の全面改稿を取り込んだ後の再計測。取り込み前は約117〜186秒）。どのファイルをどのジョブが実行するかは Vitest がファイルのパスのハッシュで決め、ファイルの数をそろえるだけで時間はそろえない（長いファイルが同じジョブに集まるとそのジョブが遅くなる）。各ジョブは自分で `npm ci` とコンテンツの生成を行う。手元の `npm test`・`npm run verify` は分けずに1回で全件を実行する。失敗したテストは、そのファイルを指定して手元で確かめる（`npx vitest run <ファイル>`。同じジョブの組み合わせで動かすなら `npm test -- --shard=<番号>/3`）。分ける数を変えるときは `ci.yml` の `matrix.shard` の一覧（1から順に）だけを変える。ジョブ名と `--shard` の分母はその数（`strategy.job-total`）に従う。
 - PRでは、新しいpushが来ると同じPRの実行中のビルドを取り消して最新のコミットだけを確かめる。`main` へのpushと手動実行は取り消さず、最後まで実行する。
 - 画面の見た目・操作感・実機の確認は人が並行して行う（[人が画面を確かめる](#人が画面を確かめる)）。CIの合否を待つ必要はなく、CIの通過は目視確認の代わりにならない。

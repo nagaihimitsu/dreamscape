@@ -14,7 +14,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 
 ## 準備と起動
 
-- Node.js 22.12以上を勧めます（開発・検証の環境は Node.js 24.19.0 / npm 11.9.0）。Viteの要件は `^20.19.0 || >=22.12.0` です。
+- Node.js は 22（22.12 以上）・24・26 以上を使います（23 と 25 ではテストの道具 Vitest が動きません。`package.json` の `engines`）。CI は 24 です。開発・検証の環境は Node.js 24.19.0 / npm 11.9.0 です。Viteの要件は `^20.19.0 || >=22.12.0` です。
 - `npm ci` で依存関係を入れ、`npm run dev` で開発サーバーを起動します。表示されたURL（ふつうは `http://localhost:5173`）で遊べます。
 - Viteは `0.0.0.0` で待ち受けます。同じネットワークのスマートフォンからは、開発機のIPアドレスと表示されたポートで開きます。外部のクラウド開発環境では、環境のポート公開のURLを使います。
 - `npm run dev:sample` は、見本の編を含めて生成し、開発サーバーを起動します（[見本の編](02_TECH_ARCHITECTURE.md#見本の編)）。
@@ -32,6 +32,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run content:watch` | 生成を1回行い、その後は `content/`・`journeys/<旅行編ID>/content/`・`public/` のファイル（Ink・JSON・画像）を保存するたびに生成し直す（`-- --with-sample` で見本の編も含めて監視）。失敗しても監視を続け、生成物は前回のまま。Ctrl+C で終了 |
 | `npm run dev:watch` | `content:watch` と開発サーバーを一緒に起動し、保存した Ink・JSON・画像を開いている画面へ反映する。開発サーバーは最初に生成に成功してから起動する（`npm run dev` と同じ）。Ctrl+C で両方を終了（`-- --with-sample` で見本の編も） |
 | `npm run typecheck` | 型検査（`tsc --noEmit`）。生成物を読むので、空のチェックアウトでは先に `npm run content:build` |
+| `npm run lint` | `src/` の React のフックの決まりの検査（eslint。`eslint.config.js`）。フックの呼び方の誤り（`rules-of-hooks`）は失敗、依存の書き漏れ（`exhaustive-deps`）は警告で、警告では止まらない。PRのCIでも動く（約15秒） |
 | `npm run test:quick` | コンテンツを生成してから速い組の単体テスト（日常の確認。全件は `npm test`・`verify`。[テストの組](10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)） |
 | `npm test` | コンテンツを生成してから全単体テスト |
 | `npm run test:with-sample -- [vitest の引数]` | 見本の編を含めて生成し、引数を `vitest run` に渡して単体テストを流し、最後に見本なしで生成し直す（テストが失敗しても、Ctrl+C で止めても戻す。終了コードは vitest のもの）。見本の編を前提とするテストを絞って流すときに使う（例：`npm run test:with-sample -- tests/sample_trip/`）。`npm test`・`test:quick` は、前の生成で入れた見本を残したまま終わる（毎回見本なしに戻すと1回約18秒長くなるため、このままにする。2026-11-16 のユーザー判断） |
@@ -50,7 +51,6 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run journey:new -- <旅行編ID> --name <日本語名> --city <都市ID> --city-name <日本語名>` | 見本の編を複製して新しい旅行編（準備中）を `journeys/<旅行編ID>/content/` に作る。`--prefix <接頭辞>`（省略時は旅行編ID）、`--with-optional`（見本の README の「任意の部分」も複製：推理クイズB・C、時点の場面と品物、ほかの時点の場面、貸し自転車、その国の言葉、旅の図鑑など）。置き換えるものは作った旅行編の `CHECKLIST.md`。見本の出典・画像・文章が残っているうちは `journey:readiness` が示し、`journey:release` は止まる（[新しい編を追加する手順](02_TECH_ARCHITECTURE.md#新しい編を追加する手順)） |
 | `npm run journey:scaffold`・`journey:readiness`・`journey:release` | 旅行編へシナリオとクイズを取り込む制作ツール（[手順](../authoring/JOURNEY_AUTHORING.md)） |
 | `npm run journey:readthrough -- --journey <旅行編ID>` | 観光地ごとの場面の並びと、各場面の行を道ごとに書き出す（点検の読み物。何も検査しない。先に `npm run content:build`） |
-| `npm run story:move-memos -- --journey <旅行編ID> --from <ストーリーID> --to <ストーリーID> [--write]` | 場面を場所のファイルへ移したときに、表情と無言の反応のメモ（`presentation/dialogue-expressions.json`・`dialogue-reactions.json`）のストーリーIDを書き換える（`--write` なしでは件数だけ） |
 | `npm run india:draft`・`india:scaffold`・`india:readiness`・`india:release` | インド編だけの制作ツールと、共通の `journey:*` をインド編で動かす短い名前（[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md)） |
 | `npm run journey:transit -- --journey <旅行編ID>` | 都市ごと・乗り物ごとの交通判断（使う・使わない・走っていない・特定できず）の件数と、徒歩の経路がない向き（そのうち、どの経路もない・逆向きだけ徒歩がある向きは注意）・出典のない経路（注意）を表示（`--json` も可。「特定できず」が残ると終了コード1。[乗り物と交通判断台帳](02_TECH_ARCHITECTURE.md#乗り物と交通判断台帳)） |
 | `npm run balance:report -- [--journey <旅行編ID>] [--out <ファイル>]` | 旅行編のお金・関係値の出入りと合計を、都市ごとに Markdown の表にする（開発用。先に `npm run content:build`。[お金・関係値のまとめ](10_DEVELOPMENT_CHECKS.md#お金関係値のまとめ)） |
@@ -98,7 +98,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 ## 公開（GitHub Pages）
 
 - 公開先：https://nagaihimitsu.github.io/dreamscape/
-- `.github/workflows/pages.yml` が、`main` へのpushで本番ビルド（コンテンツの検証・型検査・`dist/` の検査を含む）を行い、成功した `dist/` をGitHub Pagesへ公開します。PRでは `ci.yml` の本番ビルドだけが動きます。単体テスト・E2E・探索は手動（Actionsから実行）だけです（[CI](10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
+- `.github/workflows/pages.yml` が、`main` へのpushで本番ビルド（コンテンツの検証・型検査・`dist/` の検査を含む）を行い、成功した `dist/` をGitHub Pagesへ公開します。PRでは `ci.yml` の本番ビルドとフックの検査（`npm run lint`）だけが動きます。単体テスト・E2E・探索は手動（Actionsから実行）だけです（[CI](10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
 - 初めてのときだけ、リポジトリの **Settings → Pages → Build and deployment → Source: GitHub Actions** を選びます。設定の後は、Actionsの「Deploy to GitHub Pages」から手で実行することもできます。公開の設定とデプロイには、GitHub側の権限が要ります。
 - 公開のたびに、ビルドに公開の番号が入ります（`DREAMSCAPE_RELEASE`。`pages.yml` がワークフローの実行番号を渡します。手元のビルドは0）。「オフラインで遊ぶ」で旅行編を端末に入れた人は、番号の小さい版を受け取りません。前の版に戻すときは、古い実行のやり直し（Re-run）ではなく、取り消しのコミットを `main` に入れるか、手動実行で新しく公開してください。`pages.yml` は名前を変えず、作り直さないでください：実行番号はワークフローのファイルごとに数えるので1に戻り、旅行編を入れた端末は、番号が前の値を超えるまで何も言わずに前の版のままになります（名前を変えず作り直さなければ、番号に手を入れることはありません。どうしても名前を変えるか作り直すときだけ、前のファイルの最後の実行番号を、ビルドの前の手順で足します。GitHub Actions の式では足し算ができないので、シェルで計算します。最後の番号が412なら `- run: echo "DREAMSCAPE_RELEASE=$(( ${{ github.run_number }} + 412 ))" >> "$GITHUB_ENV"` とし、ビルドの手順の `env` から `DREAMSCAPE_RELEASE` を外します）（[技術設計の「オフラインで遊ぶ」](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)）。
 - 旅行編の「公開中」（`manifest.json` の `status: "available"`）は、このソースでのビルドの登録状態です。サイトに出すには、別にGitHub Pagesへのデプロイが要ります。
@@ -174,6 +174,6 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
   - インド編：都市ごとの告白、アーグラの日帰りツアー、ミニゲーム、旅の図鑑、アルバムの絵、ヒロインの台詞の声、旅行編のBGM、英語版。推理クイズは、デリーを発つ日のニューデリー駅の場面（`gt_delhi_depart_scam_quiz`。ロディ・ガーデンで聞いた話を覚えているときだけ）と、アーグラの都市フィナーレ（`gt_agra_finale_battle`）にあります。観光地の場面は観察を開きません（2026-11-11のユーザー判断で観察をなくした）。
   - エジプト編：2都市を夜行列車で行き来する旅（カイロに戻ってカイロをクリアすると旅の終わり）、写真の観察（1つの観光地で何枚もの写真）、観光地や駅・列車の場面の推理クイズ、カイロの日帰りツアー、ミニゲーム、旅の図鑑、旅行編のBGM。英語版と台詞の声はまだありません。
   - 共通の仕組み：効果音・BGM・環境音（[技術設計の「UX/スマホ」](02_TECH_ARCHITECTURE.md#uxスマホ)）、Debugモード（上の「Debugモード」）。
-- 準備中の旅行編：ウズベキスタン編（4都市）、ルアンパパーン編（市街地）、スリランカ編（6都市）。どちらもシナリオとクイズは未制作で、本番では「公開をお待ちください」の画面だけです。写真は開発サーバーだけで配信し、公開版（本番ビルド）には入れません。登録してある内容は[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md#ウズベキスタン編の例)にあります（スリランカ編は同じ手順の「スリランカ編」）。
+- 準備中の旅行編：ウズベキスタン編（4都市）、ルアンパパーン編（市街地）、スリランカ編（6都市）。どれもシナリオとクイズは未制作で、本番では「公開をお待ちください」の画面だけです。写真は開発サーバーだけで配信し、公開版（本番ビルド）には入れません。登録してある内容は[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md#ウズベキスタン編の例)にあります（スリランカ編は同じ手順の「スリランカ編」）。
 - 対象外：世界地図、3D、アカウント、オンラインの保存、恋人になった後の長い章。
 - 絵：観察と手がかり帳は、利用条件を確かめた実物の写真です。画像を登録していない会話の背景と、専用の絵を登録していないクイズの相手は、簡単なSVGの絵か抽象的な表示です。文字は Noto Sans JP（Google Fonts、SIL OFL）を読み込めたときに使い、読み込めなくてもシステムの文字で動きます。ミニゲーム「手のひらの模様」のローマ字の名前の字 Fasol SP Demo（Sasha Pavljenko のデモ版。商用を含めて無料、再販売は禁止）は、配布のままのファイルをゲームと一緒に配ります（`src/minigames/mehndi_hidden_name/fonts/`、利用許諾の写し `LICENSE-FasolSP.txt` と一緒に）。英字と空白だけに使い、ほかの字は Noto Sans JP で描きます。

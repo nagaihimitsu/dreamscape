@@ -212,8 +212,6 @@ export function englishSourcePath(file: string): string | undefined {
 export const cityFolderPath = (cityId: string) => `${CITIES_DIRECTORY}/${cityId}`;
 /** `cities/<city>/<city>.data.json`: a city's data file, relative to its journey's content layer. */
 export const cityDataPath = (cityId: string) => `${cityFolderPath(cityId)}/${cityId}.data.json`;
-/** `cities/<city>/posts.ink`: a city's SNS posts, relative to its journey's content layer. */
-export const cityPostsPath = (cityId: string) => `${cityFolderPath(cityId)}/${POSTS_FILE}`;
 /** A scenario file's story ID: `places/<file name>` (`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`). */
 export const scenarioStoryId = (fileName: string) => `places/${fileName}`;
 /** The journey's scenario at its folder's root: its story ID is `places/<journeyId>_journey` (every journey may have one). */

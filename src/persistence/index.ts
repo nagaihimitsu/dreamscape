@@ -105,6 +105,33 @@ export function sameGameState(left: GameState, right: GameState): boolean {
   return serialize(left) === serialize(right);
 }
 
+/**
+ * What this tab last wrote to a slot (or found there equal to what it would write): the state, its text and revision,
+ * and the language and journey it was written under. While the slot still holds exactly that text, saveGame knows what
+ * loading it would give (its canonical text is the text itself: loading what serialize wrote and serializing it again
+ * gives the same text, which the comparison below has always relied on), so a save validates the new state only.
+ */
+type Written = { state: GameState; text: string; revision: number; language: string; journeyId: string | undefined };
+const lastWritten = new WeakMap<StorageLike, Written>();
+
+function remember(storage: StorageLike, state: GameState, text: string): void {
+  lastWritten.set(storage, { state, text, revision: state.revision, language, journeyId: storage.journeyId });
+}
+
+/** The slot as saveGame compares it: unreadable, empty, or its canonical text and revision. */
+function storedSnapshot(storage: StorageLike):
+  | { status: "invalid" } | { status: "empty" } | { status: "loaded"; text: string; revision: number } {
+  const written = lastWritten.get(storage);
+  if (written && written.language === language && written.journeyId === storage.journeyId) {
+    let raw: string | null = null;
+    try { raw = storage.getItem(SAVE_KEY); } catch { /* loadGame below reports it */ }
+    if (raw === written.text) return { status: "loaded", text: written.text, revision: written.revision };
+  }
+  const saved = loadGame(storage);
+  if (saved.status !== "loaded") return saved.status === "empty" ? { status: "empty" } : { status: "invalid" };
+  return { status: "loaded", text: serialize(saved.state), revision: saved.state.revision };
+}
+
 /** Compare with the last observed snapshot before writing; the UI commits only after success. */
 export function saveGame(
   storage: StorageLike,
@@ -114,20 +141,25 @@ export function saveGame(
   try {
     if (!belongsToSlot(storage, state.currentCityId)) return { ok: false, message: wrongJourneyMessage };
     const raw = serialize(state);
-    const saved = loadGame(storage);
+    const saved = storedSnapshot(storage);
     if (saved.status === "invalid") {
       return {
         ok: false,
         message: t("読み込めないセーブを保護するため、上書きしませんでした。"),
       };
     }
-    const current = saved.status === "loaded" ? serialize(saved.state) : null;
+    const current = saved.status === "loaded" ? saved.text : null;
     // Re-saving the exact snapshot is harmless, including a repeated commit.
-    if (current === raw) return { ok: true };
-    const conflict =
-      expectedPrevious !== undefined && current !== (expectedPrevious === null ? null : serialize(expectedPrevious));
+    if (current === raw) {
+      remember(storage, state, raw);
+      return { ok: true };
+    }
+    const written = lastWritten.get(storage);
+    const previous = expectedPrevious === undefined || expectedPrevious === null ? null
+      : written && written.state === expectedPrevious ? written.text : serialize(expectedPrevious);
+    const conflict = expectedPrevious !== undefined && current !== previous;
     const stale =
-      saved.status === "loaded" && state.revision <= saved.state.revision;
+      saved.status === "loaded" && state.revision <= saved.revision;
     if (conflict || stale) {
       return {
         ok: false,
@@ -136,6 +168,7 @@ export function saveGame(
       };
     }
     storage.setItem(SAVE_KEY, raw);
+    remember(storage, state, raw);
     return { ok: true };
   } catch {
     return {

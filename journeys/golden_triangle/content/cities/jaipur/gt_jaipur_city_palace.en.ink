@@ -22,7 +22,6 @@ In front of the City Palace gate stood a guard in a red turban and white uniform
 His fine mustache curled up in a swirl on each side.
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
-# voice: gt_jaipur_city_palace_guide_001
 # photo: gt_album_j031 # photo_caption: The Guard's Mustache
 That mustache is amazing... How does he shape it every morning?
 # speaker: narrator
@@ -32,14 +31,12 @@ Past the gate, courtyards followed one after another. White and pink buildings, 
 # speaker: narrator
 In the buildings at the back, some floors were closed to visitors.
 # speaker: heroine
-# voice: gt_jaipur_city_palace_guide_002
 # photo: gt_album_j032 # photo_caption: A Town Inside the Town
 It feels less like a palace and more like another town inside the town.
 # speaker: narrator
 In the middle of one courtyard, {heroine_name} stopped. Two silver jars as tall as a person stood side by side.
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
-# voice: gt_jaipur_city_palace_guide_003
 # photo: gt_album_j033 # photo_caption: Is the Silver Jar a Bath?
 What are these?! A bath? ...No, it can't be. What were these jars made to hold?
 # speaker: narrator
@@ -47,7 +44,6 @@ Behind the jars, a woman in a sari and a young man were arguing about something.
 # speaker: narrator
 The young man held a small scale. A glass jar peeked out of the woman's bag.
 # speaker: heroine
-# voice: gt_jaipur_city_palace_guide_004
 ...Those two are fighting about something. A scale and a jar...?
 ->->
 
@@ -67,7 +63,6 @@ Behind the person-sized silver jars, the argument got louder as you came closer.
 Just as {heroine_name} reached them, the woman's voice shot up.
 # speaker: gt_jaipur_city_palace_woman
 # unnamed
-# voice: gt_jaipur_main_city_palace_battle_sushma_001
 Five kilos! What is too much about five kilos!
 # speaker: narrator
 # together: enemy gt_vishal
@@ -76,39 +71,30 @@ A woman in a sari and a man in his mid-twenties. When he hung her bag on the lug
 # speaker: gt_vishal
 # unnamed
 # term: gt_term_achar
-# voice: gt_jaipur_main_city_palace_battle_vishal_001
 Mom, checked bags can only be twenty-three kilos. Five kilos of pickles alone is impossible.
 # speaker: gt_vishal
 # cutin: name
-# voice: gt_jaipur_main_city_palace_battle_vishal_002
 Sorry for the noise. I'm Vishal. Next week I leave for Germany for work.
 # speaker: gt_vishal
-# voice: gt_jaipur_main_city_palace_battle_vishal_003
 It's the last weekend, so we came to see the palace as a family.
 # speaker: enemy
 # introduce: gt_jaipur_city_palace_woman
-# voice: gt_jaipur_main_city_palace_battle_sushma_002
 Excuse me, traveler. You're from another country, right?
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: gt_jaipur_main_city_palace_001
 Y-yes. From Japan...
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_003
 This boy says he'd be embarrassed if his room abroad smelled of pickles. Please be the judge.
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_004
 Tell me. Is it embarrassing to take the taste of home to another country?
 # speaker: narrator
 Two pairs of eyes turned to {heroine_name} at the same time. A mother's eyes and a son's eyes. Whichever she answered, one of them would be hurt.
 # speaker: heroine
 # reaction: heroine,worried,sweat
-# voice: gt_jaipur_main_city_palace_002
 Um, well... that's...
 # speaker: narrator
 Sushma did not wait for an answer. She pointed at the silver jars, like a lawyer presenting the final proof.
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_005
 A king of long ago took these jars abroad. What do you think he carried in them?
 
 ::: quiz gt_jaipur_palace_silver_water_jars
@@ -126,16 +112,13 @@ wrong: What the jars carried was Ganges water. The king, invited to the coronati
 # background: gt_bg_jaipur_city_palace
 { quiz_correct:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_006
     That's right! Ganges water! Even a king took the water of his own home. What are five kilos of pickles?
 - else:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_007
     Ganges water! Even a king packed the water of his own home in jars and took it. What are five kilos of pickles?
 }
 # speaker: gt_vishal
 # term: gt_term_gangajali
-# voice: gt_jaipur_main_city_palace_battle_vishal_004
 The king had no weight limit on his baggage, Mom.
 # speaker: narrator
 # emotion: happy
@@ -143,21 +126,17 @@ The king had no weight limit on his baggage, Mom.
 At Vishal's comeback, {heroine_name} burst out laughing. She covered her mouth in a hurry, but it was too late.
 # speaker: enemy
 # reaction: enemy,anger
-# voice: gt_jaipur_main_city_palace_battle_sushma_008
 You laughed. A judge who laughs!
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: gt_jaipur_main_city_palace_003
 I'm sorry! ...But I can understand a little of what both of you say.
 # speaker: narrator
 Vishal spoke in a low voice.
 # speaker: gt_vishal
-# voice: gt_jaipur_main_city_palace_battle_vishal_005
 I don't want my new coworkers there to think my room smells of pickles. At least at the start, I want to begin light.
 # speaker: narrator
 Sushma pretended not to hear and pulled the two of them into the next courtyard. Four gates of different colors stood on four sides.
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_009
 Look, these gates. Do you know what they stand for? I brought you here when you were small, but you've surely forgotten.
 
 ::: quiz gt_jaipur_palace_four_season_gates
@@ -176,14 +155,11 @@ wrong: The four gates stand for the four seasons. Peacock is autumn, lotus is su
 { quiz_correct:
     # speaker: enemy
     # photo: gt_album_j036 # photo_caption: The Gates of the Four Seasons # photo_with: gt_jaipur_city_palace_woman gt_vishal
-    # voice: gt_jaipur_main_city_palace_battle_sushma_019
     Four seasons. Spring, summer, autumn and winter.
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_020
     ...In our kitchen, we had pickles for every season. Even if you forget, the jars remember.
 - else:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_011
     # photo: gt_album_j036 # photo_caption: The Gates of the Four Seasons # photo_with: gt_jaipur_city_palace_woman gt_vishal
     The four seasons. The peacock is autumn, the lotus is summer. ...In our kitchen, we had pickles for every season. Even if you forget, the jars remember.
 }
@@ -191,21 +167,17 @@ wrong: The four gates stand for the four seasons. Peacock is autumn, lotus is su
 # term: gt_term_pritam_niwas
 Vishal looked up at the green gate and said nothing. Then he spoke, too quietly for his mother to hear.
 # speaker: gt_vishal
-# voice: gt_jaipur_main_city_palace_battle_vishal_006
 ...If I take them, I'll eat them every day there. Then every day, I'll want to come home. That's why I don't want to take them.
 # speaker: narrator
 {heroine_name} thought for a moment, then spoke.
 # speaker: heroine
-# voice: gt_jaipur_main_city_palace_004
 On my trip, sometimes I miss the miso soup from home. When I tried to hold it in, I missed it even more.
 # speaker: heroine
-# voice: gt_jaipur_main_city_palace_005
 # photo: gt_album_j037 # photo_caption: Missing Home Means You Have a Place to Return To # photo_with: gt_jaipur_city_palace_woman gt_vishal
 I think missing something means you have a place to return to. ...It's not embarrassing.
 # speaker: narrator
 Sushma looked at you. It was not a proud face. Then she looked up at her son beside her, without a word.
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_012
 ...Hey, look up. Deep in this palace, people still live. They never moved out. Did you know?
 
 ::: quiz gt_jaipur_palace_still_home
@@ -223,14 +195,12 @@ wrong: It is not only a museum. Part of the palace is still used as the home of 
 # background: gt_bg_jaipur_city_palace
 { quiz_correct:
     # speaker: heroine
-    # voice: gt_jaipur_main_city_palace_006
     Yes. Part of the palace is still the home of the royal family, isn't it?
 - else:
     # speaker: narrator
     The sign said that part of the palace is still the royal family's home. It is not only a museum.
 }
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_013
 The king's family still lives here. ...But my son is leaving.
 # speaker: narrator
 Her joking voice cracked halfway. Vishal put a hand on his mother's shoulder.
@@ -238,38 +208,29 @@ Her joking voice cracked halfway. Vishal put a hand on his mother's shoulder.
 The two were waiting for the judge's answer. {heroine_name} pointed at the scale Vishal was holding.
 # speaker: heroine
 # emotion: serious
-# voice: gt_jaipur_main_city_palace_battle_001
 If five kilos is too much, two kilos would fit, right?
 # speaker: heroine
-# voice: gt_jaipur_main_city_palace_battle_002
 ...And when the pickles run out, please call.
 # speaker: heroine
-# voice: gt_jaipur_main_city_palace_battle_003
 Tell your mother to send the next batch.
 # speaker: heroine
-# voice: gt_jaipur_main_city_palace_008
 Every time they run out, you'll have a reason to call.
 # speaker: narrator
 Sushma and Vishal fell silent at the same time. The mother spoke first.
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_014
 # photo: gt_album_j038 # photo_caption: Two Kilos and a Weekly Call # photo_with: gt_jaipur_city_palace_woman gt_vishal
 ...Every week. Sunday morning. If there's a time difference, I'll match yours.
 # speaker: gt_vishal
-# voice: gt_jaipur_main_city_palace_battle_vishal_007
 Two kilos and a weekly call. ...All right.
 {
 - quiz_score == 3:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_015
     Judge, every answer right! You know this palace better than my son.
 - quiz_score == 2:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_016
     Two answers right. As a judge, you pass. Though laughing costs you points.
 - else:
     # speaker: enemy
-    # voice: gt_jaipur_main_city_palace_battle_sushma_017
     Your answer was so-so. But your judgment was the best one.
 }
 # speaker: narrator
@@ -277,10 +238,8 @@ Two kilos and a weekly call. ...All right.
 Sushma took a small jar from her bag and put it in {heroine_name}'s hand. Lime pickle. She said it was the judge's reward.
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: gt_jaipur_main_city_palace_009
 # photo: gt_album_j039 # photo_caption: The Judge's Reward: Lime Pickle # photo_with: gt_jaipur_city_palace_woman
 Oh, thank you. ...I have a weight limit too...
 # speaker: enemy
-# voice: gt_jaipur_main_city_palace_battle_sushma_018
 Two hundred grams. If you have a complaint, call me.
 -> END
