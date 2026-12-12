@@ -83,7 +83,6 @@
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light);
 }
 
-dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(var(--ds-card), calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
 .travel-choice-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
 
 .travel-choice-modal p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
@@ -94,14 +93,10 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
    card follow each other inside the travel-menu section, which is what the
    sticky map block stays over. */
 .free-time-hub .travel-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; }
-/* F4: a display-only note, so a pill. */
-
+/* F4: the rentals' line, a pane of glass (.ds-glass.ds-pane.is-feathered) kept as low as its press. */
 .free-time-hub .travel-rentals {
   margin: 0;
   padding: 0 var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow-small);
 }
 .free-time-hub .travel-rented { color: var(--ds-ink-muted); }
 .free-time-hub .travel-tours {

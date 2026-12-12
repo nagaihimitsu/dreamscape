@@ -14,7 +14,7 @@ import { isTravelEventVisible } from "./travel-game";
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
   // Debug's free time at the Duomo after Milan's clear (a map event opens its scene now, docs/17 stage 3c-2: no running scene to strip).
-  return validateGameState(createDebugState({ scene: "free", id: "p_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
+  return validateGameState(createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" }));
 }
 
 const initial = () => currentFreeTime();
@@ -51,34 +51,34 @@ function withPlayed(state: GameState, ids: readonly string[]): GameState {
 describe("open romance progression", () => {
   it("offers four destination dates at the start, none of which needs the cafe date first", () => {
     const state = initial();
-    for (const id of ["milano_la_scala_date_01", "milano_brera_date_01", "milano_navigli_date_01", "milano_novecento_date_01"]) {
+    for (const id of ["mi_milano_la_scala_date_01", "mi_milano_brera_date_01", "mi_milano_navigli_date_01", "mi_milano_novecento_date_01"]) {
       expect(visible(state, id)).toBe(true);
       expect(dateOffered(state, id)).toBe(true);
-      expect(JSON.stringify(sceneById(id)?.when)).not.toContain("milano_cafe_01");
+      expect(JSON.stringify(sceneById(id)?.when)).not.toContain("mi_milano_cafe_01");
     }
-    expect(state.doneSceneIds).not.toContain("milano_cafe_01");
+    expect(state.doneSceneIds).not.toContain("mi_milano_cafe_01");
   });
 
   it("applies negative affection and trust, restores them, and keeps other dates available", () => {
-    let state = startDate(initial(), "milano_novecento_date_01", negativeRolls());
+    let state = startDate(initial(), "mi_milano_novecento_date_01", negativeRolls());
     state = nextChoice(state);
     state = chooseScene(state, state.activeScene!.frame.choices[1].index, state.revision);
     expect(state.affection).toBe(-1);
     expect(state.trust).toBe(-1);
     expect(state.spark).toBe(0);
     state = validateGameState(JSON.parse(JSON.stringify(state)));
-    const played = playDate(state, "milano_novecento_date_01", [2]);
-    expect(played.doneSceneIds).toContain("milano_novecento_date_01");
-    expect(dateOffered(played, "milano_brera_date_01")).toBe(true);
+    const played = playDate(state, "mi_milano_novecento_date_01", [2]);
+    expect(played.doneSceneIds).toContain("mi_milano_novecento_date_01");
+    expect(dateOffered(played, "mi_milano_brera_date_01")).toBe(true);
     expect(validateGameState(JSON.parse(JSON.stringify(played)))).toEqual(played);
   });
 
   it("does not invent a cafe visit when another memory exists", () => {
-    let state = play(initial(), "milano_brera_date_01", [0, 0]);
+    let state = play(initial(), "mi_milano_brera_date_01", [0, 0]);
     const seen: string[] = [];
-    state = play(state, "milano_navigli_date_01", [0, 0], seen);
+    state = play(state, "mi_milano_navigli_date_01", [0, 0], seen);
     expect(seen.join("\n")).not.toContain("前にも運河の近くで話しましたね");
-    expect(state.memories.some((id) => id.startsWith("milano_cafe_"))).toBe(false);
+    expect(state.memories).not.toContain("mi_milano_memory_cafe_01");
   });
 
   it("advances by the relationship and experience rather than particular event IDs, and never lowers a stage", () => {
@@ -91,15 +91,15 @@ describe("open romance progression", () => {
   });
 
   it.each([
-    ["rejected", 20, -2, 10, ["milano_cafe_01"]],
-    ["deferred", relationshipAt.deferred.affection, relationshipAt.deferred.trust, 0, ["milano_cafe_01", "milano_la_scala_date_01"]],
+    ["rejected", 20, -2, 10, ["mi_milano_cafe_01"]],
+    ["deferred", relationshipAt.deferred.affection, relationshipAt.deferred.trust, 0, ["mi_milano_cafe_01", "mi_milano_la_scala_date_01"]],
     ["accepted", relationshipAt.accepted.affection, relationshipAt.accepted.trust, relationshipAt.accepted.spark,
-      ["milano_cafe_01", "milano_la_scala_date_01", "milano_brera_date_01"]],
+      ["mi_milano_cafe_01", "mi_milano_la_scala_date_01", "mi_milano_brera_date_01"]],
   ] as const)("actually records %s instead of using affection alone", (outcome, affection, trust, spark, played) => {
     const state = withPlayed({ ...initial(), romanceStage: 2 as const, affection, trust, spark }, played);
     expect(confessionResult(state)).toBe(outcome);
     expect(canConfessSuccessfully(state)).toBe(outcome === "accepted");
-    const result = play(state, "milano_confession_01", [0]);
+    const result = play(state, "mi_milano_confession_01", [0]);
     expect(result.confessionStatus).toBe(outcome);
     expect(result.endingReached).toBe(outcome === "accepted");
     expect(validateGameState(JSON.parse(JSON.stringify(result)))).toEqual(result);
@@ -108,16 +108,16 @@ describe("open romance progression", () => {
   it("requires a new shared date after rejection, while travel and other dates remain available", () => {
     // The wait after a rejection, on Milan's confession made repeatable for the test with the wait its writer would write
     // (# when: date_since_rejection; the journey's own is played once, and no confession can follow it).
-    onTestFinished(installRepeatableDate("milano_confession_01", { waitsAfterRejection: true }));
-    const seed = withPlayed({ ...initial(), romanceStage: 2 as const, affection: 0, trust: 0, spark: 0 }, ["milano_cafe_01"]);
-    let state = play(seed, "milano_confession_01", [0]);
+    onTestFinished(installRepeatableDate("mi_milano_confession_01", { waitsAfterRejection: true }));
+    const seed = withPlayed({ ...initial(), romanceStage: 2 as const, affection: 0, trust: 0, spark: 0 }, ["mi_milano_cafe_01"]);
+    let state = play(seed, "mi_milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("rejected");
-    expect(dateOffered(state, "milano_confession_01")).toBe(false);
-    expect(startDate(state, "milano_confession_01")).toBe(state);
-    expect(dateOffered(state, "milano_navigli_date_01")).toBe(true);
-    state = play(state, "milano_navigli_date_01", [0, 2]);
+    expect(dateOffered(state, "mi_milano_confession_01")).toBe(false);
+    expect(startDate(state, "mi_milano_confession_01")).toBe(state);
+    expect(dateOffered(state, "mi_milano_navigli_date_01")).toBe(true);
+    state = play(state, "mi_milano_navigli_date_01", [0, 2]);
     expect(state.confessionStatus).toBe("rejected");
-    expect(dateOffered(state, "milano_confession_01")).toBe(true);
+    expect(dateOffered(state, "mi_milano_confession_01")).toBe(true);
   });
 });
 

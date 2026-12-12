@@ -1,12 +1,5 @@
 /* 旅の記録 (TravelLog.tsx): the shared frame, the 「SNS｜写真」 switch at its top (SnsView.tsx, sns.css) and the photos in a
    close grid (no side accents). Every pressable is 44 px. */
-dialog.modal.travel-log {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-  width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6)));
-  max-width: var(--ds-width-narrow);
-  max-height: calc(100dvh - var(--ds-space-6));
-}
 .travel-log .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .travel-log-empty { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 .travel-log-axes {
@@ -100,15 +93,9 @@ dialog.modal.travel-log {
   box-shadow: none;
 }
 .album-page-count { flex: 1 1 auto; min-width: 3em; font-size: var(--ds-text-note); color: var(--ds-ink-muted); text-align: center; }
-/* The photo opened larger: the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
+/* The photo opened larger (the wide dialog, .is-wide): the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
    picture's own shape (2026-11-13 user decision: no empty band around a wide picture on a phone held upright), as wide as
    the dialog and no taller than its share of the screen; a picture taller than that keeps its shape, narrower. */
-dialog.modal.album-photo-viewer {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-  width: min(var(--ds-width), calc(100% - var(--ds-space-6)));
-  max-width: var(--ds-width);
-}
 .album-photo-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 /* Sideways moves of a finger turn the photos (albumSwipeStep: far enough, or a quick flick); upright ones still scroll,
    and pinch still zooms. The picture goes along with the finger (useSwipe's --swipe-dx, on `translate` so that it stays

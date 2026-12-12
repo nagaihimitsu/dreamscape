@@ -134,7 +134,7 @@ function MiniGameStage({ entry, game, play, onClose }: { entry: Entry; game: Gam
     if (!scene.current?.querySelector(".minigame-layer")) onClose();
   };
   // Opened under the finger on the list: a moment with no press (the start waits for its own guard too).
-  return <Modal labelledBy={titleId} onClose={escape} className="minigame-collection-stage" settlePresses>
+  return <Modal labelledBy={titleId} onClose={escape} className="minigame-collection-stage is-full" settlePresses>
     {/* Dressed as in the scene the game is in (lookSceneId). */}
     <SceneDress sceneId={entry.lookSceneId} cityId={entry.cityId}>
       <MiniGameProvider value={environment}>

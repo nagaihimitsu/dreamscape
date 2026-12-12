@@ -6,50 +6,50 @@ INCLUDE modules.ink
 // 訪問の流れ（案内・観察・バトルはバトルの場面の中。段階3b）：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。
 // 観察の後の場面は、終わると次の場面か観察へ戻る。
 
-::: observation galleria_vittorio_emanuele_ii
+::: observation milano_galleria_vittorio_emanuele_ii
 name: ヴィットーリオ・エマヌエーレ2世のガッレリア
 description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
-image_asset: galleria_milano_photo
-clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
+image_asset: mi_milano_galleria_photo
+clues: mi_milano_galleria_roof_light mi_milano_galleria_bull_card mi_milano_galleria_shopfronts mi_milano_galleria_city_link
 :::
 
-::: clue galleria_roof_light
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_roof_light
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 空を区切る細い線
 description: 頭上の明るい面はガラス、それを区切る骨組みは鉄。華やかな壁の装飾から視線を上げると、光を取り込みながら通路を覆う構造が見える。
 :::
 
-::: clue galleria_bull_card
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_bull_card
+observation: milano_galleria_vittorio_emanuele_ii
 kind: document
 title: 資料：雄牛の出身地
 description: 床の雄牛はトリノの紋章。この写真では雄牛の細部は確認できないため、資料カードで紹介する。雄牛の上で回ると幸運が来るという言い伝えもあるが、その効き目が確認された史実ではない。
 :::
 
-::: clue galleria_shopfronts
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_shopfronts
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 椅子が道へ向く
 description: 通路の両側には店やカフェ。写真の店先には椅子も見える。買い物だけでなく、一杯を飲みながら街を眺める時間も、この通りの風景に加わっている。
 :::
 
-::: clue galleria_city_link
-observation: galleria_vittorio_emanuele_ii
+::: clue mi_milano_galleria_city_link
+observation: milano_galleria_vittorio_emanuele_ii
 kind: hotspot
 title: 店の先にも続く道
 description: 中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。
 :::
 
-::: person milano_sandro
+::: person mi_milano_sandro
 name: サンドロ
 title: 笑顔を借りる広告屋
 description: ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。
 :::
 
 // 観光案内。
-=== galleria_vittorio_emanuele_ii_guide ===
-# background: milano_galleria
+=== mi_milano_galleria_vittorio_emanuele_ii_guide ===
+# background: mi_milano_galleria
 # speaker: narrator
 ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。
 # speaker: heroine
@@ -64,17 +64,17 @@ description: ガッレリアを背景に商品の撮影をする。通行人の�
 ->->
 
 // ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
-=== milano_galleria_01 ===
+=== mi_milano_galleria_01 ===
 # scene
 # title: そこ、映っています
 # on_done: count milano_stories
-# person: milano_sandro
-# observe: galleria_vittorio_emanuele_ii
--> galleria_vittorio_emanuele_ii_guide ->
+# person: mi_milano_sandro
+# observe: milano_galleria_vittorio_emanuele_ii
+-> mi_milano_galleria_vittorio_emanuele_ii_guide ->
 -> observe ->
-# background: milano_galleria
-# speaker: milano_sandro
-# introduce: milano_sandro
+# background: mi_milano_galleria
+# speaker: mi_milano_sandro
+# introduce: mi_milano_sandro
 # reaction: heroine,serious
 そのまま、そのまま。今度は初めて会った感じで、こっちに笑って
 # speaker: heroine
@@ -83,14 +83,14 @@ description: ガッレリアを背景に商品の撮影をする。通行人の�
 男は足もとのケースから香水瓶を取り、二人の顔に重ねて画面を確認した。
 # speaker: narrator
 赤い鞄の女は、さっきから三度目の往復に入っている。
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 瓶だけじゃ客は買わない。後ろに恋人がいれば、続きが気になる
 # speaker: player
 誰が撮っていいって？
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 ガッレリアを歩いてて、背景になるなって方が難しいよ
 
-::: quiz milano_galleria_q1
+::: quiz mi_milano_galleria_q1
 difficulty: easy
 question: この屋根付き通路では、どの場所の間を歩けますか。
 answer: 城から旧港まで。
@@ -102,7 +102,7 @@ right: ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用�
 wrong: 城と港、ブレラと旧食堂はこの通路の両端ではない。 ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 二つの出口の用事は違っても、途中まで同じ道なんだ
@@ -112,7 +112,7 @@ wrong: 城と港、ブレラと旧食堂はこの通路の両端ではない。 
 }
 # speaker: heroine
 通り抜ける道で待っていれば、人はそりゃ映ります。でも、この人の顔はあなたの商品じゃないです
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 # reaction: heroine,worried
 君の手にも録音機があるけどね
 # speaker: narrator
@@ -121,7 +121,7 @@ wrong: 城と港、ブレラと旧食堂はこの通路の両端ではない。 
 # emotion: serious
 ……ほんとだ。これはわたしが消します
 
-::: quiz milano_galleria_q2
+::: quiz mi_milano_galleria_q2
 difficulty: medium
 question: なぜガッレリアを街の客間と呼ぶのでしょう。
 answer: 人々がそこで会い、時間を過ごすから。
@@ -133,7 +133,7 @@ right: 立ち話や散策、食事を楽しむ場所として街の暮らしに�
 wrong: drawing の一語から画室を連想する読みや、家具販売に限定する説明では、愛称を説明できない。 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 座らなくても、ここが誰かの客間になるのか
@@ -143,18 +143,18 @@ wrong: drawing の一語から画室を連想する読みや、家具販売に�
 }
 # speaker: narrator
 彼女は削除を押し、今度はレンズの前に立った。
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 いい顔。そのまま香水持って
 # speaker: heroine
 持ちません。今撮ってるぶんを見せてください
 # speaker: narrator
 サンドロは画面を胸に伏せ、床のモザイクへ顎をしゃくった。雄牛の上で、また誰かがかかとで回っている。
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 次はあれだ。「ミラノの幸運の香り」。回る人と、この街の牛。説明いらずだろ
-# speaker: milano_galleria_bag_woman
+# speaker: mi_milano_galleria_bag_woman
 その牛、ほんとにミラノの牛？
 
-::: quiz milano_galleria_bull_city
+::: quiz mi_milano_galleria_bull_city
 difficulty: easy
 question: ガッレリアの雄牛のモザイクが表す都市はどこ？
 answer: ミラノ。
@@ -166,7 +166,7 @@ right: 雄牛はトリノの紋章。ミラノの床で、別の街の印の上�
 wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。
 :::
 
-# background: milano_galleria
+# background: mi_milano_galleria
 { quiz_correct:
 # speaker: heroine
 ミラノの真ん中で、みんなトリノの牛の上を回ってたんだ
@@ -176,15 +176,15 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 # speaker: heroine
 ミラノの床でも、雄牛はトリノの印。「この街の牛」じゃなかったんですね
 }
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 ……コピーは書き直しだ。「よその街の幸運」じゃ、香水は売れない
 # speaker: narrator
 伏せた画面の端に、鞄の女が手を差し入れた。
-# speaker: milano_galleria_bag_woman
+# speaker: mi_milano_galleria_bag_woman
 私にも
 # speaker: narrator
 三人に画面を囲まれて、男は二人の映ったテイクを消した。鞄の女は、自分の分の出演料を受け取るまで引かなかった。
-# speaker: milano_sandro
+# speaker: mi_milano_sandro
 次は人形でやるよ。あれは時間単価が安い
 # speaker: narrator
 ケースにしまった瓶をもう一度出して、男は自分の顔の前に置いた。
@@ -196,25 +196,25 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 うん。いい音だったから。そこが一番いやだった
 -> END
 
-// 道中交流「回らない願掛け」（knot の名前 galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
+// 道中交流「回らない願掛け」（knot の名前 mi_milano_galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
 // ガッレリアの観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
 // 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
-=== galleria_fortune ===
+=== mi_milano_galleria_fortune ===
 # scene
 # title: 回らない願掛け
-# at: observe galleria_vittorio_emanuele_ii
+# at: observe milano_galleria_vittorio_emanuele_ii
 # priority: +1
 # repeat: always
-# person: milano_galleria_boy
-# person: milano_galleria_mother
-# background: milano_galleria
+# person: mi_milano_galleria_boy
+# person: mi_milano_galleria_mother
+# background: mi_milano_galleria
 # speaker: narrator
 ガッレリアの真ん中の床、雄牛のモザイクの前で、少年が靴を脱いでいる。母親が、片足立ちの彼の肩を支えた。
-# speaker: milano_galleria_boy
+# speaker: mi_milano_galleria_boy
 # cutin: name
 かかとで回るといいことがあるんでしょ。僕の靴、昨日買ったばっかり。靴だけ良くなったら困る
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 # cutin: name
 そういう言い伝えなの。雄牛の上で、かかとで一回転。効いたかどうかは、誰も確かめてないけどね
 # speaker: heroine
@@ -223,21 +223,21 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 * [回数を数えるよ。 # option: believe]
     # speaker: narrator
     少年は靴を履き直し、かかとで一周だけして、自分で拍手した。
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     一回でやめとく。残りは明日の僕の分
     # speaker: heroine
     いいね。使い切らない運
     -> END
 
 * [運は自分で作りたいな。 # option: doubt]
-    # speaker: milano_galleria_mother
+    # speaker: mi_milano_galleria_mother
     なら、この子が転ばないように一歩あけて。いいこと一個、もうできた
     # speaker: heroine
     いまの一歩、けっこういいご利益ですね
     -> END
 
 * [雄牛はそっとしておくよ。 # option: leave]
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     牛にも休み時間いるもんね
     # speaker: narrator
     少年は靴紐を結び直し、順番を後ろの人へ譲った。
@@ -245,57 +245,57 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     ……ほんとは、わたしもちょっと回ってみたかった。次に来たときにしよう
     -> END
 
-// 会話「券を一枚」（knot の名前 milano_galleria_ticket_gift）。願掛けを終えた後、同じ観察から「進む」で始まる。
+// 会話「券を一枚」（knot の名前 mi_milano_galleria_ticket_gift）。願掛けを終えた後、同じ観察から「進む」で始まる。
 // 少年の母親が、リナの紋章室の展示券をくれる（くじではなく、子どもの相手をしてくれた人へのお礼。どの選択肢の後でも同じ）。
-// 券はバトルの後の「リナの紋章室」（galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
-=== milano_galleria_ticket_gift ===
+// 券はバトルの後の「リナの紋章室」（mi_milano_galleria_print）で使う。今の版のセーブで願掛けを終えている人は、この会話に会わずに券を持たない（リナの見本と実演の道がある）。
+=== mi_milano_galleria_ticket_gift ===
 # scene
-# at: observe galleria_vittorio_emanuele_ii
+# at: observe milano_galleria_vittorio_emanuele_ii
 # priority: +2
-# when: done galleria_fortune
-# person: milano_galleria_mother
-# on_done: item galleria_ticket
+# when: done mi_milano_galleria_fortune
+# person: mi_milano_galleria_mother
+# on_done: item mi_milano_galleria_ticket
 # sources: none
-# background: milano_galleria
+# background: mi_milano_galleria
 # speaker: narrator
 柱のそばで、少年の母親が財布から細長い紙を一枚抜いた。
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 これ、リナの紋章室の券。手回しの版画の出店でね、この子の相手をしてくれた人に渡してって、何枚か預かってるの
 # speaker: heroine
 わたしたち、靴の話をしてただけですよ？
-# speaker: milano_galleria_mother
+# speaker: mi_milano_galleria_mother
 この子、知らない人とは靴の話しかしないの。それを最後まで聞いてくれたら、十分
 # speaker: narrator
-# item_show: galleria_ticket
+# item_show: mi_milano_galleria_ticket
 受け取った券の角には、切り込みが一つだけ入っていた。
 -> END
 
-// 道中交流「リナの紋章室」（knot の名前 galleria_print が交流のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
-// ガッレリアの場所（p_galleria）の本筋の後（# priority: +1）：ガッレリアのバトルの結果を閉じた後と、ガッレリアのデートの後に始まる。願掛けを見た後だけ。
+// 道中交流「リナの紋章室」（knot の名前 mi_milano_galleria_print が交流のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
+// ガッレリアの場所（milano_galleria）の本筋の後（# priority: +1）：ガッレリアのバトルの結果を閉じた後と、ガッレリアのデートの後に始まる。願掛けを見た後だけ。
 // 券（願掛けの後の会話でもらう）を持っていれば、刷る版を選ぶ：雄牛・屋根・列の少年に譲る（くじの代わりの「候補から選ぶ」。どれも正誤はない）。
 // 券がなければ（今の版のセーブで願掛けを終えた人も）、見本を見るか、4ユーロで実演。どちらの道にも「また今度」があり、同じ場所の後の時点（デートの後）にまた会える。
 // リナの出店はゲームの中の作り物（本文で実在の店と思わせない）。雄牛がトリノの紋章であること、屋根が鉄とガラスであることは scenes/catalog.json の出典。
 // バトルの直後でもデートの後でも読めるように、直前の出来事を前提にしない。
-=== galleria_print ===
+=== mi_milano_galleria_print ===
 # scene
 # title: リナの紋章室
-# at: place p_galleria
+# at: place milano_galleria
 # priority: +1
-# when: seen galleria_fortune
-# person: milano_rina
-# background: milano_galleria
+# when: seen mi_milano_galleria_fortune
+# person: mi_milano_rina
+# background: mi_milano_galleria
 # speaker: narrator
 柱の陰に、折り畳みの台が一つ。手回しのプレス機の横で、刷り上がった紙が洗濯ばさみに吊られて揺れている。
-# speaker: milano_rina
+# speaker: mi_milano_rina
 # cutin: name
 紋章室へようこそ。部屋って言っても、この台一つだけどね
 # speaker: narrator
 吊られた一枚は、床のモザイクと同じ雄牛だった。
-# speaker: milano_rina
+# speaker: mi_milano_rina
 床の雄牛は、トリノの紋章。ミラノの真ん中に、よその街の牛がいる。私はそういう物を刷るのが好きなの
-{ cond("item galleria_ticket held"):
-    # speaker: milano_rina
-    # item_out: galleria_ticket
+{ cond("item mi_milano_galleria_ticket held"):
+    # speaker: mi_milano_rina
+    # item_out: mi_milano_galleria_ticket
     その券、使う？　切り込みを入れる代わりに、好きな版で一枚刷ってあげる
     # speaker: narrator
     台の上の版は二つ。雄牛のほかに、細い線を格子に組んだ版がある。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。
@@ -306,12 +306,12 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     # speaker: narrator
     その一番後ろで、雄牛の前で靴を脱いでいた少年が、券を持たずにつま先立ちしている。
 - else:
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     見本はただ。実演は一回四ユーロ。紙が出るまで、私が何を刷ったか当てた顔をしないでね
 }
 
 * [雄牛でお願いします。 # option: bull]
-    # use: galleria_ticket
+    # use: mi_milano_galleria_ticket
     # speaker: narrator
     ハンドルを半回転。紙をはがすと、雄牛の腹がいちばん濃く出ていた。
     # speaker: heroine
@@ -319,7 +319,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     -> END
 
 * [屋根でお願いします。 # option: roof]
-    # use: galleria_ticket
+    # use: mi_milano_galleria_ticket
     # speaker: narrator
     刷り上がった紙の上で、細い線が交差していた。リナが光にかざすと、線の間だけが白く抜ける。
     # speaker: heroine
@@ -328,31 +328,31 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     -> END
 
 * [あの子に自分で刷らせてあげて。 # option: boy]
-    # give: galleria_ticket milano_galleria_boy
+    # give: mi_milano_galleria_ticket mi_milano_galleria_boy
     # speaker: narrator
     少年は券を両手で受け取り、ハンドルに体ごとぶら下がった。出てきた雄牛は、角が片方かすれていた。
-    # speaker: milano_galleria_boy
+    # speaker: mi_milano_galleria_boy
     これ、僕の。一回しか回してないから
     # speaker: heroine
     わたしも一枚ほしかったけど……あの顔は、刷っても出ないもんね
     -> END
 
 * [見本を見てもいい？ # option: sample]
-    # requires: not item galleria_ticket held
+    # requires: not item mi_milano_galleria_ticket held
     # speaker: narrator
     見本には同じ牛が三頭並ぶ。端の一頭だけに、リナの指の跡がついていた。
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     それ、いちばん先に売れかけたの。私の指をどこに飾る気か、ちょっと聞きたかった
     # speaker: heroine
     わたしも、その一頭から見ました
     -> END
 
 * [刷りたてを見せてください。 # option: pay]
-    # requires: not item galleria_ticket held
+    # requires: not item mi_milano_galleria_ticket held
     # money: -4
     # speaker: narrator
     リナは版に薄く色を引いた。出てきた牛の片角だけ、インクが足りない。
-    # speaker: milano_rina
+    # speaker: mi_milano_rina
     角がないのも一回のうち。二度目は請求しないよ
     # speaker: narrator
     二枚目の牛には、ちゃんと角があった。
@@ -368,21 +368,21 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     あれで握手してたら、立派なお土産ができてたね
     -> END
 
-::: memory sound_memory_invitation_01
+::: memory mi_milano_memory_invitation_01
 title: 片道だけの先導
 description: いつもと逆の先導役を選んだ。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_invitation_01 ===
+=== mi_milano_invitation_01 ===
 # scene
 # title: 片道だけの先導
 # when: count milano_stories >= 1
 # when: stage >= 2
 # when: not couple
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 ガッレリアの中央で、彼女がこちらの前に回った。手を伸ばし、袖に触れる直前で止める。
 # speaker: heroine
@@ -398,7 +398,7 @@ description: いつもと逆の先導役を選んだ。
 
 * [「一歩後ろにいる」 # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         あまり近いと引率みたいだね。見えるくらいにいてくれれば十分
@@ -410,7 +410,7 @@ description: いつもと逆の先導役を選んだ。
 
 * [「横顔の見える位置なら」 # option: first_bold]
     # profile: bold
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         顔より行き先を見てほしい。わたしがどっちを選ぶか
@@ -423,7 +423,7 @@ description: いつもと逆の先導役を選んだ。
 
 * [「到着するまで質問は一つだけ」 # option: first_playful]
     # profile: playful
-    # memory: sound_memory_invitation_01
+    # memory: mi_milano_memory_invitation_01
     { romance_result == "negative":
         # speaker: heroine
         質問は聞きたいよ。わたしが先頭でも、二人で歩いてるから
@@ -444,16 +444,16 @@ description: いつもと逆の先導役を選んだ。
 ここで、今日はわたしが待ってたかったの
 -> END
 
-::: memory sound_memory_reassurance_01
+::: memory mi_milano_memory_reassurance_01
 title: 今日は返事をしない日
 description: 返事を急がずに過ごす時間を選んだ。
 :::
 
 // デート（本筋）。
 // 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
-// ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
+// ダルセナで彼女から返事をする（mi_milano_darsena.ink の mi_milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_reassurance_01 ===
+=== mi_milano_reassurance_01 ===
 # scene
 # title: 今日は返事をしない日
 # when: count milano_stories >= 1
@@ -461,7 +461,7 @@ description: 返事を急がずに過ごす時間を選んだ。
 # when: stage >= 2
 # when: deferred
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。
 # speaker: narrator
@@ -479,7 +479,7 @@ description: 返事を急がずに過ごす時間を選んだ。
 
 * [「じゃあ、夕飯の話がしたい」 # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         いきなり切り替えるの難しいね。もうちょっと並んで歩こう
@@ -491,7 +491,7 @@ description: 返事を急がずに過ごす時間を選んだ。
 
 * [「待つのは得意じゃない、と伝える」 # option: first_honest]
     # profile: honest
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         今日はその言葉が、少しだけ急かす音に聞こえた。時間をください
@@ -503,7 +503,7 @@ description: 返事を急がずに過ごす時間を選んだ。
 
 * [「普通の話、僕から失敗していい？」 # option: first_playful]
     # profile: playful
-    # memory: sound_memory_reassurance_01
+    # memory: mi_milano_memory_reassurance_01
     { romance_result == "negative":
         # speaker: heroine
         無理に面白くしなくていいよ。そばにいてくれるだけで
@@ -522,20 +522,20 @@ description: 返事を急がずに過ごす時間を選んだ。
 次の柱まで歩いて、彼女から「昨日、何食べた？」と尋ねた。その答えだけを、今日はちゃんと待った。
 -> END
 
-::: memory sound_memory_city_date_01
+::: memory mi_milano_memory_city_date_01
 title: 帰り道の予約
 description: 帰り道を少し延ばした。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_city_date_01 ===
+=== mi_milano_city_date_01 ===
 # scene
 # title: 帰り道の予約
 # when: count milano_stories >= 1
 # when: city milano
 # on_done: count dates
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 二つの広場を結ぶガッレリア。その真ん中で、彼女は右でも左でもなく、来た方を向いた。
 # speaker: heroine
@@ -595,7 +595,7 @@ description: 帰り道を少し延ばした。
 
 * [「用事なら僕が作るよ」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         なくていいって言ったのに。埋めなくても、会いたいの
@@ -607,7 +607,7 @@ description: 帰り道を少し延ばした。
 
 * [「最寄りの駅で待ち合わせよう」 # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         もう決めるのは少し早いかな。でも、聞いてくれたのはうれしい
@@ -619,7 +619,7 @@ description: 帰り道を少し延ばした。
 
 * [「会いたいって言ってくれたら行く」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_city_date_01
+    # memory: mi_milano_memory_city_date_01
     { romance_result == "negative":
         # speaker: heroine
         毎回わたしからは寂しい。半分ずつがいい
@@ -638,22 +638,22 @@ description: 帰り道を少し延ばした。
 今度こそ帰る方を向いた。ガラスの二人も、ほとんど同時に向きを変えた。
 -> END
 
-::: memory sound_memory_rain_pause_01
+::: memory mi_milano_memory_rain_pause_01
 title: 雨が決めた相席
 description: 屋根の端で雨を待った。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_rain_pause_01 ===
+=== mi_milano_rain_pause_01 ===
 # scene
 # title: 雨が決めた相席
 # when: count milano_stories >= 1
-# when: done milano_galleria_01
+# when: done mi_milano_galleria_01
 # when: not couple
-# until: done milano_last_supper_01
+# until: done mi_milano_last_supper_01
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端まで来ると、ガラス屋根の外だけ雨が降っていた。傘を出した彼女は、開く寸前で柄を握り直した。
 # speaker: heroine
@@ -669,7 +669,7 @@ description: 屋根の端で雨を待った。
 
 * [「一分だけ傘を預かる」 # option: first_playful]
     # profile: playful
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         預けなくても開かないよ。わたしが決めたんだから
@@ -681,7 +681,7 @@ description: 屋根の端で雨を待った。
 
 * [「僕はもう少しここにいたい」 # option: first_honest]
     # profile: honest
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         雨が強くなる前には歩こうね。ずっと、ではないよ
@@ -693,7 +693,7 @@ description: 屋根の端で雨を待った。
 
 * [「屋根のどの音が好き？」 # option: first_attentive]
     # profile: attentive
-    # memory: sound_memory_rain_pause_01
+    # memory: mi_milano_memory_rain_pause_01
     { romance_result == "negative":
         # speaker: heroine
         今日は比べるより、ぼんやり聴きたいな
@@ -714,7 +714,7 @@ description: 屋根の端で雨を待った。
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_recovery_01 ===
+=== mi_milano_recovery_01 ===
 # scene
 # title: 一言ずつ先に言う
 # when: count milano_stories >= 1
@@ -724,7 +724,7 @@ description: 屋根の端で雨を待った。
 # repeat: always
 # on_done: count dates
 # sources: none
-# background: milano_city_date_landmark
+# background: mi_milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。
 # speaker: narrator

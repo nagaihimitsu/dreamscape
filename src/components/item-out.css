@@ -2,7 +2,7 @@
    in the scene's free area between the header and the window. Display only: no focus, no presses but the scroll of a
    long list (a tap on the card reads on like a tap on the scene). Since 2026-11-28 (user decision: a thing like
    カムラの段ボールのメモ follows the one UI first) it is not drawn as paper but as a pane of the light glass, as every
-   pane over a scene (styles.css's glass surfaces): no grain, no edge line, the glass's corner and room; a hairline under
+   pane over a scene (.ds-glass.ds-pane): no grain, no edge line, the glass's corner and room; a hairline under
    its heading. The line the story reads is marked by a soft grey band behind its words and their full ink and weight,
    the other lines a little quieter. No thick edge on one side (AGENTS.md). */
 /* The layer: over the portraits (z-index 1, as # item_show:'s card) and under the window (z-index 2), in the area below
@@ -26,15 +26,8 @@
   flex-direction: column;
   width: min(100%, var(--ds-card-narrow));
   min-height: 0;
-  padding: var(--ds-glass-padding);
   overflow: hidden;
-  border: 0;
-  border-radius: var(--ds-radius-large);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: var(--ds-shadow);
-  color: var(--ds-ink);
+  /* A pane of the glass (.ds-glass.ds-pane). */
   pointer-events: none;
 }
 .item-out-card[data-cramped] { visibility: hidden; }

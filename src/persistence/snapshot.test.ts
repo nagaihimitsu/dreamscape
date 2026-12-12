@@ -7,7 +7,7 @@ import { parseGameState } from "./index";
 
 /** Milan's cafe date (a scene the map starts; docs/17 stage 4b), just started. */
 function started(): GameState {
-  return startDate(seedCurrentFreeTime(createGame("晴", "灯")), "milano_cafe_01");
+  return startDate(seedCurrentFreeTime(createGame("晴", "灯")), "mi_milano_cafe_01");
 }
 
 /** Read the open scene on to its first choice. */
@@ -23,7 +23,7 @@ function toChoice(initial: GameState): GameState {
 describe("saved story consistency", () => {
   it("rejects altered names without rewriting the story snapshot", () => {
     const state = started();
-    expect(state.activeScene?.sceneId).toBe("milano_cafe_01");
+    expect(state.activeScene?.sceneId).toBe("mi_milano_cafe_01");
     expect(() =>
       parseGameState(JSON.stringify({ ...state, heroineName: "別の名前" })),
     ).toThrow("保存された名前が一致しません。");
@@ -61,11 +61,11 @@ describe("saved story consistency", () => {
 
   it("rejects a saved choice record that disagrees with the conversation's Ink turn, and a confession without its outcome", () => {
     // The cafe date's reactions use a fixed middle ticket, with which it reaches romance stage 2 and opens the confession.
-    const afterCafe = playDate(seedCurrentFreeTime(createGame("晴", "灯")), "milano_cafe_01", [], { nextRoll: () => 5000 });
+    const afterCafe = playDate(seedCurrentFreeTime(createGame("晴", "灯")), "mi_milano_cafe_01", [], { nextRoll: () => 5000 });
     expect(afterCafe.romanceStage).toBe(2);
     // A confession draws no reaction ticket; its outcome is fixed as it starts, from the relationship (docs/17 stage 4a).
-    const confession = toChoice(startDate(afterCafe, "milano_confession_01"));
-    expect(confession.activeScene).toMatchObject({ sceneId: "milano_confession_01", confession: "rejected", chosen: [] });
+    const confession = toChoice(startDate(afterCafe, "mi_milano_confession_01"));
+    expect(confession.activeScene).toMatchObject({ sceneId: "mi_milano_confession_01", confession: "rejected", chosen: [] });
     expect(confession.activeScene?.tickets).toBeUndefined();
     expect(parseGameState(JSON.stringify(confession))).toEqual(confession);
     expect(() =>

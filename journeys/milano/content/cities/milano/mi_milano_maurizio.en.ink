@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // サン・マウリツィオ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_maurizio_date_sound
+::: memory mi_milano_memory_maurizio_date_sound
 title: Look Apart, Meet Here
 description: You looked at both sides of the wall and each brought back one color.
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_maurizio_date_sound ===
+=== mi_milano_maurizio_date_sound ===
 # scene
 # title: Look Apart, Meet Here
-# when: done milano_castello_01
+# when: done mi_milano_castello_01
 # on_done: count dates
-# background: milano_san_maurizio_sound
+# background: mi_milano_san_maurizio_sound
 # speaker: narrator
 Inside San Maurizio church, a wall divides the space in two.
 # speaker: narrator
@@ -82,7 +82,7 @@ On the way back I saw another blue, and I lost the first one. But I remember wan
 
 * [“Then tell me both colors.” # option: second_attentive]
     # profile: attentive
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         I can't unmix the colors. Is it okay if I just tell you the one I remember now?
@@ -95,7 +95,7 @@ On the way back I saw another blue, and I lost the first one. But I remember wan
 
 * [“My color is the color of waiting.” # option: second_bold]
     # profile: bold
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         That's not fair. I wanted to hear one you chose from the paintings.
@@ -107,7 +107,7 @@ On the way back I saw another blue, and I lost the first one. But I remember wan
 
 * [“Next time, let's find the same blue together.” # option: second_honest]
     # profile: honest
-    # memory: sound_memory_maurizio_date_sound
+    # memory: mi_milano_memory_maurizio_date_sound
     { romance_result == "negative":
         # speaker: heroine
         Just for today, let's go home with different ones. I'm not lending you my blue just yet.

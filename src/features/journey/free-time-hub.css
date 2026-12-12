@@ -64,15 +64,11 @@
   color: var(--ds-ink);
 }
 
-/* F20–F22: the remaining actions of the city, one card without a heading. */
+/* F20–F22: the remaining actions of the city, one pane of glass without a heading (.ds-glass.ds-pane.is-feathered). */
 .free-time-extras {
   display: grid;
   gap: var(--ds-space-2);
   padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow);
 }
 .free-time-extras > .secondary { margin: 0; min-height: var(--ds-press-small); }
 /* A booked tour holds the departure (tour stage 2a): display only. */
@@ -82,7 +78,6 @@
 .app-shell.free-time-active { padding-bottom: 0; }
 
 /* 「画面の出典」's list of free time's photos (PhotoCredits.tsx's ScreenCredits). */
-dialog.modal.photo-credits-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
 .photo-credits-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .photo-credits-list { display: grid; gap: var(--ds-space-3); margin: var(--ds-space-2) 0 0; padding: 0; list-style: none; }
 /* The photo beside its name and what it shows; its credit, the changes and the links under both, across the row (in a

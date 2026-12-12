@@ -27,7 +27,7 @@ export function ClueRecordedNotice({ notice, hold, onDone }: { notice: ClueNotic
   }, [shownKey, onDone]);
   return (
     <div className="clue-notice-region" role="status" data-testid="clue-notice">
-      {shown && <p key={shown.key} className="item-gain-notice hud-toast clue-notice">{shown.text}</p>}
+      {shown && <p key={shown.key} className="item-gain-notice hud-toast clue-notice ds-glass ds-toast">{shown.text}</p>}
     </div>
   );
 }

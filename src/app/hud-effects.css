@@ -25,24 +25,12 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  max-width: min(100%, var(--ds-card-narrow));
   margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pane);
-  /* On the glass, as the header's panels (2026-11-25). */
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow);
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-body);
-  overflow-wrap: anywhere;
+  /* Its look: the notice of glass (.ds-glass.ds-toast, its icon at its start: .has-mark). */
   animation: item-gain-notice var(--notice-short) var(--ease-out) both;
 }
-/* The session's word (a save, a load, a tour's end; SessionToast): the same pill without an icon. It answers what the
+/* The session's word (a save, a load, a tour's end; SessionToast): the same notice without an icon. It answers what the
    player just did, so it shows over a quiet line too, while the rest of the header steps aside. */
-.journey-hud .hud-toast { padding: var(--ds-space-2) var(--ds-space-4); }
 /* 「手がかり帳に「…」を記録しました。」 (ClueRecordedNotice): the same pill, shown longer (CLUE_NOTICE_MS) to be read. */
 .journey-hud .clue-notice { animation-duration: var(--notice-long); }
 .journey-hud[data-view="quiet"] .hud-toast-region { visibility: visible; }

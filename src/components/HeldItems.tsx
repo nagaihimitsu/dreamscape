@@ -87,7 +87,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
       </button>
       {shown && <>
         <DismissLayer owner={popover.group.current} onClose={popover.close} />
-        <div {...popover.panelProps} className="held-item-detail">
+        <div {...popover.panelProps} className="held-item-detail ds-glass ds-card">
           <div className="held-item-detail-heading">
             <strong id={popover.nameId}>{single ? single.name : t("所持品（{count}個）", { count: items.length })}</strong>
             {single && isNew(single) && <NewTag />}

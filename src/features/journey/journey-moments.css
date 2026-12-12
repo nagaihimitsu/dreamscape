@@ -265,17 +265,8 @@
    few still stars); the roll scrolls in its own area and fades out at its top and foot, the bar with 「止める・続ける」 and
    「閉じる」 stays at the foot within thumb reach. */
 dialog.modal.end-roll {
+  /* The whole screen (.is-full). */
   position: fixed;
-  width: 100vw;
-  max-width: 100vw;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  overflow: hidden;
-  box-shadow: none;
   background: var(--journey-moments-end-roll-ground);
   color: var(--ds-on-dark);
   --roll-light: var(--ds-gray-5); /* a light grey: text on the night ground only (about 14:1) */

@@ -4,19 +4,19 @@ INCLUDE modules.ink
 // ノヴェチェント美術館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-::: memory sound_memory_novecento_date_01
+::: memory mi_milano_memory_novecento_date_01
 title: 空中に書いた名前
 description: 空中で最後の一画を止めた。
 :::
 
 // デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
-=== milano_novecento_date_01 ===
+=== mi_milano_novecento_date_01 ===
 # scene
 # title: 空中に書いた名前
-# when: done milano_duomo_01
+# when: done mi_milano_duomo_01
 # on_done: count dates
-# background: milano_novecento_date
+# background: mi_milano_novecento_date
 # speaker: narrator
 ノヴェチェント美術館。フォンタナのネオンの線を目で追っていた彼女が、指で小さな曲線を描いた。
 # speaker: heroine
@@ -79,7 +79,7 @@ description: 空中で最後の一画を止めた。
 
 * [「僕の手のひらなら空いてる」 # option: second_bold]
     # profile: bold
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         それは近すぎるかな。もう少し広いところに書きたい
@@ -92,7 +92,7 @@ description: 空中で最後の一画を止めた。
 
 * [「最後の一画だけ覚えるよ」 # option: second_honest]
     # profile: honest
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         それだけだと他の人の名前にもなるよ。今日は声で名乗ろうかな
@@ -104,7 +104,7 @@ description: 空中で最後の一画を止めた。
 
 * [「消えるのも作品のうち」 # option: second_playful]
     # profile: playful
-    # memory: sound_memory_novecento_date_01
+    # memory: mi_milano_memory_novecento_date_01
     { romance_result == "negative":
         # speaker: heroine
         すぐ「作品」って呼ばれると恥ずかしいよ。ただ遊んでいたい

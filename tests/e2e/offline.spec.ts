@@ -204,7 +204,7 @@ test("nothing is loaded for 「オフラインで遊ぶ」 until the player asks
   await expect(page.getByTestId("offline-entry")).toHaveAccessibleName("オフラインで遊ぶ");
   await ops.beginJourney(page, MILANO);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
   // セーブ・ロード looks at what the device keeps as it opens: nothing, and it asks the server nothing.
@@ -317,7 +317,7 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   await ops.beginJourney(page, MILANO);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   await expectPictures(page);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
   await ops.readGuideToQuiz(page);
@@ -693,7 +693,7 @@ test("「端末から消す」 removes the kept journey and leaves the save, the
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(server.requests.some((request) => request.path === ""), "the page is asked of the server again").toBe(true);
-  await ops.goTo(page, "p_duomo");
+  await ops.goTo(page, "milano_duomo");
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await expectPictures(page);
 });

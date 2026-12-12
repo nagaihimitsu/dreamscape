@@ -4,13 +4,6 @@
 
 /* 「旅の図鑑」 in ≡メニュー: the shared frame, how far it has come under its title, then a group per category (told apart
    by its heading) of small square cards, three or more to a row on a phone. */
-dialog.modal.glossary-modal {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-  width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6)));
-  max-width: var(--ds-width-narrow);
-  max-height: calc(100dvh - var(--ds-space-6));
-}
 .glossary-modal .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .glossary-progress { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
 .glossary-debug-note { margin: 0 0 var(--ds-space-1); }
@@ -102,12 +95,6 @@ button.glossary-card:not([data-met]) .glossary-card-photo img { opacity: var(--d
 
 /* A card opened larger: the photo whole and its words; 「閉じる」 in the title bar, which stays at the top while the dialog
    scrolls. */
-dialog.modal.glossary-entry {
-  --modal-pad-top: var(--ds-space-4);
-  --modal-pad-inline: var(--ds-space-4);
-  width: min(var(--ds-width-narrow), calc(100% - var(--ds-space-6)));
-  max-width: var(--ds-width-narrow);
-}
 .glossary-entry .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .glossary-entry-subtitle { margin: 0 0 var(--ds-space-2); color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .glossary-entry-photo {
