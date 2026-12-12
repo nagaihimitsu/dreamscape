@@ -1,7 +1,7 @@
 /**
  * What the player has looked at during this play (2026-11-13 user decision): the held items in the open items panel,
- * the clues in 手がかり帳, the words of 旅のことば, the terms of 旅の図鑑, the album's photos (旅の記録's 「写真」, 2026-11-25)
- * and what arrived on the SNS (its posts and comments: 旅の記録's 「SNS」, 2026-11-27; a new comment's red dot there).
+ * the clues in 手がかり帳, the words of 旅のことば, the terms of 旅の図鑑, the album's photos (旅の記録's 「写真」)
+ * and what arrived on the SNS (its posts and comments: 旅の記録's 「SNS」; a new comment's red dot there).
  * One not looked at yet has its mark: a small dot on its button (and 「NEW」 beside a held item in the open panel and on a
  * term's card in 旅の図鑑). GameApp keeps this
  * in its tab's memory only (never saved): a new game, a load and Debug's return empty it, and then everything there is

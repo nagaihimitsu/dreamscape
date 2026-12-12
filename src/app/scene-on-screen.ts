@@ -54,7 +54,7 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   // The registered photo behind the story scene on screen (in the order of the screens GameApp shows), whose credits
   // ≡メニュー's 「画面の出典」 opens: a scene shows no 出典 of its own (user decision 2026-11-11).
   const photoOf = (id: string | undefined) => (id ? tourismAssets.find((asset) => asset.id === id) : undefined);
-  // The sources of the quiz explanation on screen, listed there too (2026-11-20: the explanation shows none of its own).
+  // The sources of the quiz explanation on screen, listed there too (the explanation shows none of its own).
   const explanationSources = sceneQuestion?.sources;
   // (A scene's observation shows its photo's credits itself.)
   const scenePhoto = !game || !encounter ? undefined : sceneObserved ? undefined : encounter.image ?? encounter.backdrop?.asset;
@@ -71,10 +71,10 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
       discoveredIds: game.discoveredClueIds, readableDocumentIds: getReadableDocumentIds(game), caseClueIds,
       clues: sceneReasoning ? sceneCaseClues(sceneReasoning.rule) : undefined })
     : [];
-  // The answer of the explanation on screen, said over its sources there (2026-11-20: a right one shows no mark of its own).
+  // The answer of the explanation on screen, said over its sources there (a right one shows no mark of its own).
   const screenAnswer: ScreenAnswer | undefined = sceneQuestion && sceneAnswer
     ? { optionId: sceneAnswer.optionId, correctOptionId: sceneQuestion.correctOptionId } : undefined;
-  // A landmark's further observation photos the screen shows (2026-11-30; observationImageAssetIds): the reveal of the answer on
+  // A landmark's further observation photos the screen shows (observationImageAssetIds): the reveal of the answer on
   // screen on one, and the clue book's clues on one. Listed in 「画面の出典」 after the scene's photo, the photo itself.
   const revealAssetId = sceneQuestion?.revealRegion ? sceneQuestion.revealImageAssetId : undefined;
   // A scene's reveal is on a photo it names (reveal_photo:): one of a landmark's.

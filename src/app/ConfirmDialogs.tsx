@@ -83,7 +83,7 @@ export function DepartureDialog({ game, cityJa, onStay, onDepart }: {
   onStay: () => void;
   onDepart: () => void;
 }) {
-  // A round trip (行き来できる都市, 2026-11-29): the party may come back at any time, and every item goes along.
+  // A round trip (行き来できる都市): the party may come back at any time, and every item goes along.
   const roundTrip = !!getRoundTripCity(game);
   return <Modal labelledBy="departure-title" onClose={onStay}>
     <ModalTitle id="departure-title">{t("{city}へ出発", { city: cityJa })}</ModalTitle>

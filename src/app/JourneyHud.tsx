@@ -55,8 +55,8 @@ const SAVE_MARK_MS = MOTION.slow;
 /**
  * What ≡メニュー's panel opens; 画面の出典 lists the photos free time shows (cards, a backdrop photo), the recap card's
  * place photo (also on the night screen) or a story scene's registered photo (its credits: the scene shows no 出典 of its
- * own, nor does a quiz answer's reveal of the same photo; 2026-11-15), the sources of a quiz answer's explanation and of
- * the clue book's clues (2026-11-20: off the quiz card and the clue book), and opens 出典・権利の一覧 (2026-11-20).
+ * own, nor does a quiz answer's reveal of the same photo), the sources of a quiz answer's explanation and of
+ * the clue book's clues (not on the quiz card or in the clue book), and opens 出典・権利の一覧.
  */
 type MenuActions = {
   /** 「セーブ・ロード」: the dialog of the journey's slots, to save into or load from one (SaveSlots.tsx's SaveLoadDialog). */
@@ -64,23 +64,22 @@ type MenuActions = {
   /** Counts the saves that succeeded: each new count drops a ribbon onto the header's 「セーブ・ロード」. */
   saveMark?: number;
   /**
-   * 「旅の記録」: the journey's SNS and 写真 (TravelLog.tsx; 2026-11-19, アルバム made one with it; 2026-11-27, 「体験」 made
-   * the SNS); its 📱 in the header (HudRecordTools).
+   * 「旅の記録」: the journey's SNS and 写真 (TravelLog.tsx); its 📱 in the header (HudRecordTools).
    */
   onRecords: () => void;
   /**
-   * A photo taken that 旅の記録's 「写真」 has not shown yet (2026-11-25), or something arrived that its 「SNS」 has not
-   * (2026-11-27): a dot on 「旅の記録」 (its 📱).
+   * A photo taken that 旅の記録's 「写真」 has not shown yet, or something arrived that its 「SNS」 has not:
+   * a dot on 「旅の記録」 (its 📱).
    */
   recordsNew?: boolean;
   /**
-   * 「ノート」: 旅のことば and 旅の図鑑 in one dialog (NoteDialog.tsx; 2026-11-20); none for a journey with neither. Its 🗒️ in
+   * 「ノート」: 旅のことば and 旅の図鑑 in one dialog (NoteDialog.tsx); none for a journey with neither. Its 🗒️ in
    * the header (HudRecordTools).
    */
   onNote?: () => void;
   /** Its name: 「ノート」, or its page's name for a note of one page (noteName). */
   noteLabel?: string;
-  /** 「画面の出典」 (PhotoCredits.tsx's ScreenCredits; 2026-11-20): the screen's photos and sources, and the way into 出典・権利の一覧. */
+  /** 「画面の出典」 (PhotoCredits.tsx's ScreenCredits): the screen's photos and sources, and the way into 出典・権利の一覧. */
   onScreenCredits?: () => void;
   onSettings: () => void;
   /** 移動画面に戻る（Debug）: only while Debug mode offers it (src/app/free-time-return.ts). */
@@ -96,9 +95,9 @@ const noop = () => undefined;
  * the couple are and what they have (display only; the budget at the right
  * end; the place name is never cut: it wraps), row 2 holds what can be
  * pressed, side by side at its right end (user decision 2026-11-11): 「ノート」, 「旅の記録」 and 「セーブ・ロード」
- * (HudRecordTools, 2026-11-28 and 2026-11-29), 「服」 once an outfit is bought (HudOutfits, 2026-11-20), the held items, the screen's own tool (free
- * time's 「地図」; HudScreenTool) and ≡メニュー (the game's main menu, named 「設定」
- * until 2026-11-14) with 画面の出典 and ゲームの設定.
+ * (HudRecordTools), 「服」 once an outfit is bought (HudOutfits), the held items, the screen's own tool (free
+ * time's 「地図」; HudScreenTool) and ≡メニュー (the game's main menu)
+ * with 画面の出典 and ゲームの設定.
  * Over a story scene
  * that waits for no choice (`view` "talk", hud-view.ts) the budget keeps its room but is not shown (journey-hud.css);
  * the row of keys, the held items and 「服」 too, is the same as in free time (2026-11-29 user decision).
@@ -114,11 +113,11 @@ const noop = () => undefined;
 export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
   itemFlight = null, itemOutFlight = null, photoFlight = null, toast = null, clueNotice = null, onClueNoticeDone, clock, onWearOutfit, ...actions }: {
   game: GameState; place: TravelPlace | undefined; view: HudView;
-  /** 「服」's choice (2026-11-20; outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
+  /** 「服」's choice (outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
   onWearOutfit?: (outfitId: string | null) => void;
   /**
    * The clock to show instead of the game's (GameApp: the night a rest slept from, while the night screen's 「ホテルで休みました。」
-   * still shows; 2026-11-15: the morning's 「2日目 09:00」 and its sun waited for the tap).
+   * still shows, so the morning's 「2日目 09:00」 and its sun wait for the tap).
    */
   clock?: Pick<GameState["travel"], "day" | "minute" | "calendar"> | null;
   /**
@@ -135,8 +134,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
   /** The pages of 「ノート」 with something the player has not opened them on (their names): a dot on 「ノート」 and its item. */
   noteNew?: readonly string[];
   /**
-   * Counts the clues recorded in play (GameApp): while a scene's 手がかり帳 is a page of 「ノート」 (`noteClues`; 2026-11-29)
-   * each new count gleams on 「ノート」, as on the clue book's own button before.
+   * Counts the clues recorded in play (GameApp): while a scene's 手がかり帳 is a page of 「ノート」 (`noteClues`)
+   * each new count gleams on 「ノート」.
    */
   noteGleam?: number;
   noteClues?: boolean;
@@ -151,7 +150,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
   itemFlight?: ItemShowLeave | null;
   /** A line's item taken out on its way back (`# item_out:`, GameApp's useItemShowLeave): into the bag when held and shown, else it fades. */
   itemOutFlight?: ItemShowLeave | null;
-  /** A photo just taken whose large print's line has gone (GameApp, 2026-11-25): the print flies into 「旅の記録」, which bounces as it lands. */
+  /** A photo just taken whose large print's line has gone (GameApp): the print flies into 「旅の記録」, which bounces as it lands. */
   photoFlight?: PrintFlight | null;
 } & MenuActions) {
   const measured = useMeasuredHeight("--hud-h");
@@ -164,9 +163,9 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
     .filter((item) => itemUsableIn(game, item.id, game.currentCityId) && game.inventory[item.id] === "held")
     .map((item) => ({ id: item.id, name: item.nameJa, description: item.descriptionJa, lines: itemLines(game, item.linesJa), iconPath: item.iconPath }));
   const shown = view === "all";
-  // The held items and 「服」 show also over a talk (2026-11-29); a quiet line hides the whole header.
+  // The held items and 「服」 show also over a talk; a quiet line hides the whole header.
   const keysShown = view !== "quiet";
-  // 「服」 (2026-11-20): 普段の服 (the outfit this city gives her) and each outfit bought, her small picture in each.
+  // 「服」: 普段の服 (the outfit this city gives her) and each outfit bought, her small picture in each.
   const bought = ownedOutfits(game);
   const outfitOptions: OutfitOption[] = [
     { id: null, name: t("普段の服"), picture: characterPicture("heroine", "neutral", { cityId: game.currentCityId }) },
@@ -214,7 +213,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
   const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop },
     backdrop?.placeId ? mapCities() : []);
   return (
-    // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
+    // A landmark of its own (so the place and the held items are inside a landmark, as axe checks).
     <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} data-awake={awake || undefined}
       ref={measured} onMouseDown={keepFocusOffControls} onPointerDown={wake}>
       <div className="hud-status">
@@ -375,9 +374,9 @@ function keepFocusOffControls(event: { target: EventTarget; preventDefault: () =
 }
 
 /**
- * ≡メニュー (U2, U24; 「設定」 with a gear until 2026-11-14, renamed as it is the game's main menu): a disclosure button
+ * ≡メニュー (U2, U24; the game's main menu): a disclosure button
  * with its small panel right under the header (APG Disclosure, not an ARIA menu: ordinary buttons, and Tab works as
- * everywhere else), its items: 画面の出典 (one item for free time's and a story scene's photos since 2026-11-20, on every
+ * everywhere else), its items: 画面の出典 (one item for free time's and a story scene's photos, on every
  * screen with the way into 出典・権利の一覧) and ゲームの設定 (U28); Debug's 移動画面に戻る comes last. セーブ・ロード, 旅の記録
  * and ノート are the header's own marks only (HudRecordTools; 2026-11-29 user decision: not in the menu too).
  * Opening moves the focus to the first item (ArrowUp/ArrowDown also move between the items); Esc closes and

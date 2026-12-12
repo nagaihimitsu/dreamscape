@@ -8,7 +8,7 @@ import { unseenIds } from "./seen-marks";
 import type { useSeenMarks } from "./useSeenMarks";
 
 /**
- * 「ノート」 (NoteDialog.tsx; 2026-11-20; GameApp): the page it shows, none while it is closed, its pages for the journey on
+ * 「ノート」 (NoteDialog.tsx; GameApp): the page it shows, none while it is closed, its pages for the journey on
  * screen and which of them have something new (`seen`, useSeenMarks), and the ways to open each.
  * 手がかり帳 is its last page while the scene on screen offers it (`clues`, clueBookOffered; 2026-11-29 user decision): the
  * note then opens on it, its dot is the clues' (`seen.cluesNew`), and the clues are seen as it shows.
@@ -50,7 +50,7 @@ export function useNote({ game, journeyId, learnedWords, seen, clues }: {
     lastNoteTab.current = "glossary";
     setNoteTab("glossary");
   }
-  // 旅のことば (2026-11-20): for a journey with words of the country, or once this device has learned one in it.
+  // 旅のことば: for a journey with words of the country, or once this device has learned one in it.
   const hasWords = journeyHasLocalWords(glossaryJourneyId) || learnedWords.length > 0;
   // The note's pages, in their order (none: no 「ノート」 in the header).
   const pages = ([hasWords && "words", hasTerms && "glossary", clues && "clues"] as (NoteTab | false)[])

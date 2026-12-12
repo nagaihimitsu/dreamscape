@@ -3,9 +3,9 @@
 .note-tabs button { position: relative; }
 /* A page's dot (fx.css) at its button's top right, in the muted ink on the light ground (a page shown has none). */
 .note-tabs .fx-dot { top: var(--ds-space-2); left: auto; right: var(--ds-space-2); background: var(--ds-ink-muted); box-shadow: 0 0 0 var(--ds-edge) var(--ds-surface); }
-/* 旅のことば's page (2026-11-20): the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
+/* 旅のことば's page: the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
 .words-note .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .words-note > .fine-print { margin: 0 0 var(--ds-space-2); }
-/* 手がかり帳's page (2026-11-29): the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
+/* 手がかり帳's page: the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
    sides and stay above the clue that scrolls. */
 .clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-4) var(--ds-space-2); }

@@ -23,7 +23,7 @@ export function useDayEnd({ game, travelEffectPlaying, restAtDayEnd, notice, set
   const nightShown = useRef<{ cityId: string; day: number } | null>(null);
   const seen = nightShown.current;
   const nightSeen = !!game && !!seen && seen.cityId === game.currentCityId && seen.day === game.travel.day;
-  // Something came on the SNS tonight (2026-11-27): the night screen shows, with its card, even with no night action open.
+  // Something came on the SNS tonight: the night screen shows, with its card, even with no night action open.
   const nightSns = game && dayEnd ? snsNightCard(game, { cityId: game.currentCityId, day: game.travel.day }) : null;
   const nightScreen = !!dayEnd && (dayEnd.actions.length > 0 || nightSeen || !!nightSns);
   useEffect(() => {
