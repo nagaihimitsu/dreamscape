@@ -113,7 +113,7 @@ describe("travel save and concurrency", () => {
   it("allows a free walk and basic lodging with zero budget", () => {
     const initial = createGame();
     const state = { ...initial, travelBudget: 0, travel: { ...initial.travel, currentPlaceId: "p_duomo", minute: 21 * 60 } };
-    const slept = sleepAtHotel(state, "walk", state.revision);
+    const slept = sleepAtHotel(state, "walk", state.revision, null);
     expect(slept.travel).toMatchObject({ currentPlaceId: state.travel.hotelPlaceId, day: 2, minute: 9 * 60 });
     expect(slept.travelBudget).toBe(0);
   });
@@ -161,10 +161,10 @@ describe("travel save and concurrency", () => {
     expect(loaded.status).toBe("loaded");
     if (loaded.status !== "loaded") throw new Error("reserved travel save did not load");
     expect(loaded.state).toEqual(reserved);
-    const slept = sleepAtHotel(loaded.state, "taxi", loaded.state.revision);
+    const slept = sleepAtHotel(loaded.state, "taxi", loaded.state.revision, "p_duomo");
     expect(slept.travelBudget).toBe(0);
     expect(slept.travel).toMatchObject({ currentPlaceId: "p_hotel", day: 2, minute: 540, returnReserve: 0 });
-    expect(sleepAtHotel(slept, "taxi", loaded.state.revision)).toBe(slept);
+    expect(sleepAtHotel(slept, "taxi", loaded.state.revision, "p_duomo")).toBe(slept);
     expect(saveGame(storage, slept, loaded.state).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: slept });
   });
@@ -187,7 +187,7 @@ describe("travel save and concurrency", () => {
     const initial = createGame();
     const state = { ...initial, travelBudget: 5,
       travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 20 * 60 + 20, returnReserve: 5 } };
-    expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
-    expect(sleepAtHotel(state, "tram", state.revision).travel.day).toBe(2);
+    expect(sleepAtHotel(state, "walk", state.revision, null)).toBe(state);
+    expect(sleepAtHotel(state, "tram", state.revision, null).travel.day).toBe(2);
   });
 });
