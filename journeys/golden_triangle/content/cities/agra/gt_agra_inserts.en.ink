@@ -16,33 +16,26 @@ INCLUDE modules.ink
 In front of the desk, she spoke to Samir. At once he looked at his phone, then at her, then at his phone again.
 # speaker: gt_samir
 # recall: gt_album_d078
-# voice: gt_agra_arrive_reel_samir_001
 # photo: gt_album_a006 # photo_caption: Samir comparing her with his phone # photo_with: gt_samir
 Excuse me... Are you the person in the stepwell video from Delhi? The one with the “Kyaa?” at the end?
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
-# voice: gt_agra_arrive_reel_001
 How do you know that?!
 # speaker: narrator
 It was the scary video you made at the stepwell in Delhi. At the end, her scream sounds like a question.
 # speaker: gt_samir
-# voice: gt_agra_arrive_reel_samir_002
 Everyone at the hotels in Agra has seen it. It has more views than my swan video. I'm a little jealous, really.
 { cond("flag gt_delhi_baoli_player_pigeon"):
     # speaker: gt_samir
-    # voice: gt_agra_arrive_reel_samir_003
     And the pigeon, jumping out with the cloth spread wide. ...That was your husband, wasn't it?
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    # voice: gt_agra_arrive_reel_002
     He's not my husband! He's the pigeon guy!
 - else:
     # speaker: gt_samir
-    # voice: gt_agra_arrive_reel_samir_004
     Your honeymoon memories are already a video. I wish you happiness.
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    # voice: gt_agra_arrive_reel_003
     We're not newlyweds...! The only famous things are the pigeon and the scream that sounds like a question.
 }
 # speaker: narrator

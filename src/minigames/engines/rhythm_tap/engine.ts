@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { MiniGameRating, MiniGameRules } from "../../contract";
 
 // The `rhythm_tap` engine's rules (docs/13 2.2, 2.4, 2.11): beats come one after another (the skin's beat map: written
-// as phrases by rhythmTapSteps, each phrase its own pace, or made from a tempo by rhythmTapBeats) and the player taps
+// as phrases by rhythmTapSteps, each phrase its own pace) and the player taps
 // each as it comes. A tap inside a beat's window hits it (one inside the finer `perfect` window is right on it:
 // ぴったり); a beat whose window closes without one is missed; a tap that meets no beat (or a beat already hit) is a
 // stray. A skin may also set rests: moments in the rhythm that are not to be tapped (the dance's break, the vendor's
@@ -323,20 +323,6 @@ export function rhythmTapRecordOf(plan: RhythmTapPlan, tuning: RhythmTapTuning):
   const taps = [...beats.filter((_, index) => plan.hit?.(index) ?? false), ...(plan.strays ?? [])]
     .filter((time) => stopMs === null || time <= stopMs).sort((a, b) => a - b);
   return { taps, stopMs };
-}
-
-/**
- * Beats from a tempo, the same every time: the first at `firstMs`, then `count - 1` more, `intervalMs` apart at first,
- * changing evenly to `endIntervalMs` by the `rampBeats`-th beat and steady after it (a steady beat without them).
- */
-export function rhythmTapBeats({ firstMs, count, intervalMs, endIntervalMs = intervalMs, rampBeats = count }: {
-  firstMs: number; count: number; intervalMs: number; endIntervalMs?: number; rampBeats?: number;
-}): number[] {
-  const beats = [firstMs];
-  const span = Math.max(1, rampBeats - 2);
-  for (let index = 0; index < count - 1; index += 1)
-    beats.push(beats[index] + intervalMs + (endIntervalMs - intervalMs) * Math.min(1, index / span));
-  return beats.map((beat) => Math.round(beat));
 }
 
 /** A phrase of a written beat map: each character of `steps` lasts `stepMs` (spaces and `|` are bar lines: no time). */

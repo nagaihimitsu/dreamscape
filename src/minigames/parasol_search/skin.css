@@ -117,7 +117,7 @@ button.mg-parasol-search-spot[data-walker] { z-index: 3; }
 /* A round's things come in (round 2's customers to the stalls, round 3's children into the street). */
 button.mg-parasol-search-spot { animation: mg-parasol-search-arrive 260ms ease-out both; }
 @keyframes mg-parasol-search-arrive { from { opacity: 0; } }
-.mg-parasol-search-ring-wrong { fill: none; stroke: color-mix(in srgb, var(--ds-on-dark) 100%, transparent); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.mg-parasol-search-ring-wrong { fill: none; stroke: var(--ds-on-dark); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .mg-parasol-search-ring-found, .mg-parasol-search-ring-pointed { fill: none; stroke: var(--parasol-search-ring-found-line); stroke-width: 2.4; filter: drop-shadow(0 0 3px var(--parasol-search-ring-found-shadow-09)); }
 .mg-parasol-search-ring-pointed { stroke-dasharray: 6 3; animation: mg-parasol-search-point 900ms ease-out 2 both; }
 .mg-parasol-search-ring-found { animation: mg-parasol-search-ring 420ms ease-out both; }

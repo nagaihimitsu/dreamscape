@@ -7,6 +7,9 @@
   font-family: var(--ds-font-sans);
   letter-spacing: 0;
   font-feature-settings: normal;
+  font-size: var(--ds-text-heading);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-body);
 }
 
 /* 「その国の言葉」 (LocalWords): the cities in the order their first word was learned, a row for each word. */
@@ -16,7 +19,6 @@
 .local-word { padding: var(--ds-space-2) 0 0; border-top: var(--ds-edge-thin) solid var(--ds-line); }
 .local-word > p { margin: 0; overflow-wrap: anywhere; }
 .local-word-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--ds-space-3); }
-.local-word-script { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-medium); line-height: var(--ds-leading-body); }
 .local-word-reading { font-size: var(--ds-text-note); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); }
 .local-word-meaning { font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 .local-word .local-word-note { margin-top: var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); }

@@ -20,7 +20,6 @@ clues:
 When your electric rickshaw crossed the bridge over the Yamuna, the sounds of the town grew more distant. The road on the far bank was narrow, and a cow crossed it slowly.
 # speaker: heroine
 # reaction: heroine,smile,music
-# voice: gt_agra_itimad_tomb_guide_001
 # photo: gt_album_a032 # photo_caption: Just across one river
 Just across one river, and it's suddenly quiet. The busy streets near the Taj feel like a lie.
 # speaker: narrator
@@ -33,21 +32,18 @@ But the walls were covered with patterns drawn in colored stone.
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
 # term: gt_term_parchin_kari
-# voice: gt_agra_itimad_tomb_guide_002
 # photo: gt_album_a033 # photo_caption: Flowers of stone, not paint
 Oh... the patterns aren't paint. They're stones set into the wall. The flowers, the bottles, all of it is stone.
 # speaker: narrator
 # term: gt_term_jali
 The closer you got, the finer the patterns became, and {heroine_name}'s steps grew smaller. In the windows were lattices made of stone.
 # speaker: heroine
-# voice: gt_agra_itimad_tomb_guide_003
 # photo: gt_album_a034 # photo_caption: Stone that looks like lace
 The light through the lattice makes patterns on the floor. It's stone, but it looks like lace.
 # speaker: narrator
 She opened her guidebook and looked for the entry on this tomb. Next to the heading, a nickname was written in small letters.
 # speaker: heroine
 # reaction: heroine,happy,music
-# voice: gt_agra_itimad_tomb_guide_004
 # photo: gt_album_a035 # photo_caption: The nickname “Baby Taj”
 The nickname is “Baby Taj.” What a cute name. ...It does look like a small Taj.
 # speaker: narrator
@@ -69,12 +65,10 @@ Under a neem tree in the corner of the garden, a white-haired woman sat with a c
 In front of the tomb, {heroine_name} turned and looked up again at the colored stone patterns on the white walls.
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-# voice: gt_agra_main_itimad_tomb_001
 It really does feel like a “Baby Taj.” It's cute, just like the name.
 # speaker: gt_vimla
 # unnamed
 # leave: gt_vimla
-# voice: gt_agra_main_itimad_tomb_battle_vimla_001
 # photo: gt_album_a037 # photo_caption: “It is not a baby!” # photo_with: gt_vimla
 It is not a baby!
 # speaker: narrator
@@ -85,31 +79,25 @@ Her white hair was tied neatly, and a cloth bag hung from her shoulder.
 A bundle of papers stuck out of the bag.
 # speaker: enemy
 # introduce: gt_vimla
-# voice: gt_agra_main_itimad_tomb_battle_vimla_002
 I'm Vimla. I was a Hindi teacher for thirty-eight years. Now I work to restore the honor of this tomb.
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-# voice: gt_agra_main_itimad_tomb_002
 R-restore its honor...?
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_003
 This tomb is nobody's baby. A daughter built it for her dead parents. And people call it “the Taj's baby.”
 # speaker: narrator
 Vimla pulled a sheet from the bundle and held it out on a clipboard, with a pen. It was a petition to the tourist office.
 # speaker: narrator
 It asked them to take “Baby Taj” off the information sign.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_004
 Please sign. Only your name and country are fine.
 # speaker: heroine
 # emotion: serious
-# voice: gt_agra_main_itimad_tomb_003
 Um... may I read it first?
 # speaker: narrator
 # photo: gt_album_a038 # photo_caption: A person who reads before signing # photo_with: gt_vimla
 Vimla's hand stopped. With a teacher's eyes, she looked {heroine_name} over from head to toe.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_005
 A person who reads before signing is rare. ...Go ahead. I wrote three claims.
 # speaker: narrator
 The first claim: this tomb is not the Taj Mahal's baby. This one was built first.
@@ -130,12 +118,10 @@ wrong: This tomb was built in 1622-28 and finished about four years before work 
 { quiz_correct:
     # speaker: enemy
     # em: senior
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_006
     Good. It's the world that called its senior a baby.
 - else:
     # speaker: enemy
     # em: came first
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_007
     No. This tomb came first. It was already finished four years before work on the Taj began. The world has the order backward.
 }
 # speaker: narrator
@@ -143,15 +129,12 @@ The second claim was about the person who sleeps here.
 # speaker: narrator
 When {heroine_name} began to read “Itimad...,” Vimla spoke first.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_008
 # term: gt_term_itimad_ud_daula
 Itimad-ud-Daulah is not a name. It's a title. It means “Pillar of the State.” Do you know what kind of man he was?
 # speaker: heroine
-# voice: gt_agra_main_itimad_tomb_004
 Um... an important man, right?
 # speaker: enemy
 # reaction: enemy,sigh
-# voice: gt_agra_main_itimad_tomb_battle_vimla_009
 A man who became important. He wasn't important from the start. That's what matters.
 # speaker: narrator
 Vimla looked up at the tomb, like a teacher who lowers her voice at the part she most wants you to hear.
@@ -171,23 +154,18 @@ wrong: The man who rests here is Ghiyas Beg, who came from Persia and rose to th
 # background: gt_bg_agra_itimad_tomb
 { quiz_correct:
     # speaker: enemy
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_010
     That's right. He came from a faraway country and rose by his own strength. His daughter became an empress and built this for her parents. It's a good story, isn't it?
 - else:
     # speaker: enemy
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_011
     # term: gt_term_nur_jahan
     He was a noble from Persia. He came to the court and rose to the very top by his own strength. His daughter was the empress Nur Jahan.
 }
 # speaker: heroine
 # emotion: smile
-# voice: gt_agra_main_itimad_tomb_005
 So the ones who built it and the ones it was built for were both people who came here on their own feet.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_021
 You're getting it. The first tomb covered in white marble, the patterns of set stone, all of it came first here.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_022
 The Taj only made it bigger.
 # speaker: narrator
 The third claim was at the very bottom, in the biggest letters.
@@ -198,7 +176,6 @@ Empress Nur Jahan, who built this tomb, also took part in designing the Taj Maha
 # speaker: narrator
 {heroine_name}'s pen stopped on the paper. Vimla leaned in to look at her hand.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_013
 What's wrong? All three are facts. Sign it.
 
 ::: quiz gt_agra_itimad_unsupported_claim
@@ -217,7 +194,6 @@ wrong: The claim with no support is "Nur Jahan also designed the Taj Mahal." The
 { quiz_correct:
     # speaker: heroine
     # emotion: serious
-    # voice: gt_agra_main_itimad_tomb_006
     # term: gt_term_shah_jahan
     I think only the third one can't be checked in the sources. The Taj was Shah Jahan's building, right?
 - else:
@@ -226,19 +202,15 @@ wrong: The claim with no support is "Nur Jahan also designed the Taj Mahal." The
 }
 # speaker: enemy
 # reaction: enemy,sweat
-# voice: gt_agra_main_itimad_tomb_battle_vimla_014
 # photo: gt_album_a039 # photo_caption: The pen that stopped, “I exaggerated” # photo_with: gt_vimla
 ...I know. I exaggerated.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_015
 Nobody reads it if I write only the truth. I've collected signatures for three years, and I have forty-two. I thought if I wrote it big, a few people might stop.
 # speaker: heroine
-# voice: gt_agra_main_itimad_tomb_007
 But if you exaggerate one thing, people will doubt the other two. And they're true.
 # speaker: narrator
 Vimla stayed silent for a long time. She looked like a student who had been marked with a red pen.
 # speaker: heroine
-# voice: gt_agra_main_itimad_tomb_008
 I can't sign this paper. ...But could I have a blank sheet?
 # speaker: narrator
 # photo: gt_album_a040 # photo_caption: One short, strong line on a blank sheet # photo_with: gt_vimla
@@ -247,20 +219,16 @@ I can't sign this paper. ...But could I have a blank sheet?
 # letter: card
 A daughter built this tomb for her parents. Before the Taj Mahal.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_016
 ...Your sentence is shorter and stronger. As a former Hindi teacher, it annoys me.
 {
 - quiz_score == 3:
     # speaker: enemy
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_017
     Full marks. If you were in my class, I'd make you class president. ...The kind who argues with me all the time.
 - quiz_score == 2:
     # speaker: enemy
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_018
     Two out of three. Not bad. You noticed the part you got wrong because you read before you signed.
 - else:
     # speaker: enemy
-    # voice: gt_agra_main_itimad_tomb_battle_vimla_019
     Your score is low, but you read before you signed. That alone makes you the best in these three years.
 }
 # speaker: narrator
@@ -269,10 +237,8 @@ Vimla clipped the new paper on top of the petition.
 # speaker: narrator
 The third line, in the biggest letters, now had one line drawn through it with a ballpoint pen.
 # speaker: enemy
-# voice: gt_agra_main_itimad_tomb_battle_vimla_020
 And you. Your “Itimad” just now was wrong. It-ti-maad. Now, repeat after me.
 # speaker: heroine
 # reaction: heroine,teasing,music
-# voice: gt_agra_main_itimad_tomb_009
 ...The lesson has started.
 -> END

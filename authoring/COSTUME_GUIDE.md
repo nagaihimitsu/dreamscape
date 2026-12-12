@@ -48,7 +48,7 @@
 
 1回だけ行います。
 
-- [uv](https://docs.astral.sh/uv/)（Python を動かす）と Node.js 22.17 以上。
+- [uv](https://docs.astral.sh/uv/)（Python を動かす）と Node.js（[開発の準備](../docs/12_DEVELOPMENT.md#準備と起動)と同じ 22・24・26 以上。22 は 22.17 以上）。
 - Mesh Avatar Studio（層を作る道具）：
 
   ```sh
