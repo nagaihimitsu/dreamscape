@@ -1,4 +1,4 @@
-// A line's emphasis (2026-11-13; `# em:` and `# em_shake:`, src/content/tags.ts): the first occurrence of each word in
+// A line's emphasis (`# em:` and `# em_shake:`, src/content/tags.ts): the first occurrence of each word in
 // the line's text, as spans for DialogueText and the message log. Pure; presentation only.
 
 export type EmphasisKind = "plain" | "em" | "shake";

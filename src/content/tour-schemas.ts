@@ -50,7 +50,7 @@ export const tourOfferSchema = z.object({
   /** Who sells it, as the card shows it (「ホテルのフロント」「ツアー予約サイト」). */
   sellerJa: japanese,
   /**
-   * What this offer adds or changes, as the card shows it under its button (optional, one short sentence; 2026-11-26: e.g. a guide,
+   * What this offer adds or changes, as the card shows it under its button (optional, one short sentence; e.g. a guide,
    * a shared car). The tour's own `summaryJa` says what every offer has.
    */
   summaryJa: japanese.optional(),

@@ -35,7 +35,7 @@ export type LeafValues = {
   sceneSeen: string;
   /**
    * The scene is running now (or waiting at its observation while a scene met there runs; docs/17 stage 3b) or was seen (docs/17
-   * stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it shows from its start; 2026-11-15).
+   * stage 2c-3b: the epilogue's `epilogue_started`, so that a line written in it shows from its start).
    */
   sceneStarted: string;
   /** `obtained`: the item was ever obtained; the other statuses: its current status. */
@@ -63,16 +63,16 @@ export type LeafValues = {
   /**
    * No rejection waits: the last confession's answer was not a rejection, or a date was counted since it (`# on_done: count
    * dates`; true when she never said no). Read from the progress only, no relationship value
-   * (2026-11-15: a writer writes it on a confession that waits after a rejection; the game no longer makes every one wait).
+   * (a writer writes it on a confession that waits after a rejection; the game does not make every one wait).
    */
   dateSinceRejection: true;
-  /** The last confession's answer was a rejection (2026-11-29: e.g. a relationship repair offered after one). */
+  /** The last confession's answer was a rejection (e.g. a relationship repair offered after one). */
   rejected: true;
   /** The last confession was deferred and she has not answered yet (返事待ち; docs/17 stage 4a: e.g. her answer's scene). */
   deferred: true;
   /**
    * A confession would be accepted now (romance/progression.json's confession thresholds): it reads the hidden
-   * relationship values and the completed dates, never shown to the player (2026-11-15: e.g. a relationship repair).
+   * relationship values and the completed dates, never shown to the player (e.g. a relationship repair).
    */
   confessionReady: true;
   /** A story flag (progression/story.json) was set by a scene's `# set:`; flags never clear. Stage 3a. */
@@ -83,19 +83,19 @@ export type LeafValues = {
   condition: string;
   /**
    * The clue (tourism/catalog.json) is recorded in 手がかり帳 (discoveredClueIds): found in an observation, or heard in a scene
-   * (`# clue:`, `# on_done: clue`; 2026-11-18). Recorded clues stay.
+   * (`# clue:`, `# on_done: clue`). Recorded clues stay.
    */
   clue: string;
   /**
-   * The tour is booked or running through that offer (2026-11-26: a tour's scenes differ by how it was bought). False before
+   * The tour is booked or running through that offer (a tour's scenes differ by how it was bought). False before
    * it is booked and after it ends: a scene that needs it later sets a flag.
    */
   tourOffer: { tour: string; offer: string };
-  /** The party owns the outfit (shop/catalog.json; bought at a shop or got in a scene's `# outfit:`; 2026-11-26). */
+  /** The party owns the outfit (shop/catalog.json; bought at a shop or got in a scene's `# outfit:`). */
   outfit: string;
-  /** The SNS comment `<post>.<comment>` (cities/<city>/posts.ink; 2026-11-26) has arrived. Arrived comments stay. */
+  /** The SNS comment `<post>.<comment>` (cities/<city>/posts.ink) has arrived. Arrived comments stay. */
   snsComment: string;
-  /** The player likes the SNS post now (2026-11-26): read when the condition is read; a like taken back later changes nothing already done. */
+  /** The player likes the SNS post now: read when the condition is read; a like taken back later changes nothing already done. */
   snsLiked: string;
   /**
    * A count the scenes add to (`# on_done: count <name>`; docs/17 stage 2b): how many times the scenes that add to it were done
