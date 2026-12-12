@@ -11,9 +11,9 @@ permissions:
 
 concurrency:
   # Started by hand only, so every run gets a group of its own (its run id)
-  # and always finishes; the pull_request parts below never apply.
-  group: e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # and always finishes.
+  group: e2e-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   e2e:
