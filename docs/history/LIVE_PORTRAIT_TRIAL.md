@@ -1,6 +1,6 @@
 # 動く立ち絵の試作（mesh-avatar-studio）
 
-作り方の手順は [動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md) にまとめました。ここは検討と試作の記録です。
+作り方の手順は [動く立ち絵の作り方](../../authoring/LIVE_PORTRAIT_GUIDE.md) にまとめました。ここは検討と試作の記録です。
 
 立ち絵を「普段は呼吸・まばたきし、台詞の声で口が動き、表情が変わり、髪や身体がわずかに揺れ、スマホでも軽い」ものにするための検討と試作の記録です（2026-11-19）。2026-11-19 に、基本の衣装でゲームに入れました（下の「ゲームに入れた形」）。
 
@@ -13,7 +13,7 @@
 ## 試作の結果
 
 - 確認用ページ（非公開）：<https://claude.ai/artifact/4sSCgdT1Xd3oxMJVFnwKxb>。インド門のデートの台詞5本を、声つきで再生できます。
-- 骨組みの下書き：[`characters/heroine/default_01/mesh_avatar/rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json)。基本衣装 `default_01/standing_01` の `neutral` を元にしています。mesh-avatar-studio の版は `406714b`（2026-11-17）、`mesh-avatar` は 0.8.0 です。
+- 骨組みの下書き：[`characters/heroine/default_01/mesh_avatar/rig.draft.json`](../../authoring/characters/heroine/default_01/mesh_avatar/rig.draft.json)。基本衣装 `default_01/standing_01` の `neutral` を元にしています。mesh-avatar-studio の版は `406714b`（2026-11-17）、`mesh-avatar` は 0.8.0 です。
 - まばたき、呼吸、髪の揺れ、声に合わせた口、表情の切り替えは、全身の絵（1024×1536）のままで動きました。頭・髪・上半身が動き、腕・脚・スカートは止めたままです（向こうの全身向けの機能は試験段階なので使っていません）。帽子は頭と一緒に固く動きます。
 - 大きさ：立ち絵のファイルは約530KB（今の表情12枚は合計約940KB）、動かす部品は約183KB（gzip で約60KB）です。
 
@@ -26,7 +26,7 @@
 
 ## 描いた差分（2026-11-19）
 
-- 元の絵を配信用の webp から [`neutral.png`](characters/heroine/default_01/standing_01/neutral.png) に替えて作り直し、`tools/variant-requests.py` の材料（元の絵・マスク・指示文）でユーザーが画像生成で11枚描きました（閉じ目・半目・笑い目・悲しい目・驚いた目、口のあ・半開きのあ・い・お・怒り・悲しみ）。
+- 元の絵を配信用の webp から [`neutral.png`](../../authoring/characters/heroine/default_01/standing_01/neutral.png) に替えて作り直し、`tools/variant-requests.py` の材料（元の絵・マスク・指示文）でユーザーが画像生成で11枚描きました（閉じ目・半目・笑い目・悲しい目・驚いた目、口のあ・半開きのあ・い・お・怒り・悲しみ）。
 - `tools/build-sprites.py` の検査は11枚とも通りました（マスクの外の変化は0）。立ち絵のファイルは差分込みで約800KBです。
 - **口**：4つの口の形は元の絵柄によく合い、声に合わせた口が自然になりました。
 - **目**：まばたきの茶色いにじみは消えました。ただ、画面の左側の目の上が、くすんだ灰色がかった肌色の帯になります（閉じ目・半目・悲しい目・驚いた目。半目は怒り・半目の表情でずっと出ます）。上まぶたのあった所を、画像生成が周りの肌より灰色がかった色で塗ったためです。まつ毛の線も元の絵より細めです。
@@ -47,12 +47,12 @@
 
 ユーザーの頼み（「ほかの表情差分も全て使えませんか」）で、表情ごとに顔の差分を足しました。mesh-avatar の表情の差分は、目が「悲しい」「驚き」、口が「怒り」「悲しみ」の分しか入れる場所がないため、**動かす部品（`mesh-avatar` 0.8.0）を少し改造しています**。
 
-- 改造：[`mesh_avatar/mesh-avatar-faces.patch`](characters/heroine/default_01/mesh_avatar/mesh-avatar-faces.patch)（mesh-avatar-studio `406714b` の `packages/runtime/src` に当てる）。
+- 改造：[`mesh_avatar/mesh-avatar-faces.patch`](../../authoring/characters/heroine/default_01/mesh_avatar/mesh-avatar-faces.patch)（mesh-avatar-studio `406714b` の `packages/runtime/src` に当てる）。
   - 差分に `face_<表情>` を足せるようにし、元の絵のすぐ上、目・口の差分より下に描く。
   - `avatar.setFace("<表情>")` で切り替え（0.12秒で入れ替わる）、`setFace(null)` で元の顔。`getFaces()` で一覧。
   - 顔の差分を出している間は、通常の顔から作った半目を使わない（目を閉じるときだけ閉じ目を重ねる）。
-- 顔の差分の切り出し：[`mesh_avatar/cut-faces.py`](characters/heroine/default_01/mesh_avatar/cut-faces.py)。`neutral.png` と違う所を、顔のまわり（x 395〜650、y 120〜290）で、前髪（`hairmask.png`）を除いて切り出し、ふちをぼかします。表情の絵は顔の外でも細かく描き直されているので、顔全体に近い範囲になります。1枚約80KB、11枚で約880KB。
-- 驚き・悲しみの目などの切り出しは [`cut-expression-sprites.py`](characters/heroine/default_01/mesh_avatar/cut-expression-sprites.py)、閉じ目・半目の帯の色の補正は [`fix-lid-band.py`](characters/heroine/default_01/mesh_avatar/fix-lid-band.py)。どれも mesh-avatar-studio の `projects/heroine/` で動かす作業用の手順です。
+- 顔の差分の切り出し：[`mesh_avatar/cut-faces.py`](../../authoring/characters/heroine/default_01/mesh_avatar/cut-faces.py)。`neutral.png` と違う所を、顔のまわり（x 395〜650、y 120〜290）で、前髪（`hairmask.png`）を除いて切り出し、ふちをぼかします。表情の絵は顔の外でも細かく描き直されているので、顔全体に近い範囲になります。1枚約80KB、11枚で約880KB。
+- 驚き・悲しみの目などの切り出しは [`cut-expression-sprites.py`](../../authoring/characters/heroine/default_01/mesh_avatar/cut-expression-sprites.py)、閉じ目・半目の帯の色の補正は [`fix-lid-band.py`](../../authoring/characters/heroine/default_01/mesh_avatar/fix-lid-band.py)。どれも mesh-avatar-studio の `projects/heroine/` で動かす作業用の手順です。
 - 結果：12種類とも今の表情の絵と同じ顔で、どの表情でもまばたきと声に合わせた口が動きます。
 - 残る問題：まばたきの一瞬は通常の顔から作った閉じ目が重なるので、照れの頬の赤みなどが目のまわりだけ薄くなります。口を大きく開けた表情（大きな驚き・喜びなど）で話すと、元の口の上に話す口が重なります。
 - 本番に入れるなら、改造した部品を Dreamscape 側に置いて版を固定する（元の mesh-avatar の更新は自分で取り込む）ことになります。
@@ -65,14 +65,14 @@
 - その楕円の中の表情の絵の口を `mouthopen_<表情>` として切り出し、声で口が開いたときだけ、開き具合に合わせて縦に縮めて出します（部品の改造に追加）。このときは「あ・い・お」の口は使いません。
 - 口を閉じた絵の4種類（通常・軽い照れ・真剣・軽いからかい）は、今までどおり話すときに「あ・い・お」の口になります。
 - 首の影が出たり消えたりした（表情の絵ごとに首の影の描き方が違い、顔の差分に首まで入っていた）ので、あごの線（`cut-faces.py` の `JAW`）より下は顔の差分にも開いた口の差分にも入れないようにしました。首はいつも元の絵のままです。差分の合計は約670KBに減りました。
-- まばたきで頬の赤みが薄くなった（閉じ目が通常の顔から作られていた）ので、表情ごとの閉じ目 `eyes_closed_<0|1>__<表情>` を作り、表情を出している間はそれを使うようにしました（部品の改造に追加）。作り方は [`cut-closed-eyes.py`](characters/heroine/default_01/mesh_avatar/cut-closed-eyes.py)：表情の絵と通常の絵の肌の色の割合（頬の赤み）を閉じ目に掛けます。喜びはもともと目を閉じた絵なので、喜びの目をそのまま使います（まばたきしても変わらない）。表情の絵の肌から目を塗りつぶす方法も試しましたが、前髪の影で目の上の肌が灰色なので、まぶた全体が灰色になりやめました。表情を出している間は、目を閉じるときも笑い目を使わず閉じ目にします。
+- まばたきで頬の赤みが薄くなった（閉じ目が通常の顔から作られていた）ので、表情ごとの閉じ目 `eyes_closed_<0|1>__<表情>` を作り、表情を出している間はそれを使うようにしました（部品の改造に追加）。作り方は [`cut-closed-eyes.py`](../../authoring/characters/heroine/default_01/mesh_avatar/cut-closed-eyes.py)：表情の絵と通常の絵の肌の色の割合（頬の赤み）を閉じ目に掛けます。喜びはもともと目を閉じた絵なので、喜びの目をそのまま使います（まばたきしても変わらない）。表情の絵の肌から目を塗りつぶす方法も試しましたが、前髪の影で目の上の肌が灰色なので、まぶた全体が灰色になりやめました。表情を出している間は、目を閉じるときも笑い目を使わず閉じ目にします。
 
 ### ユーザーが描いた閉じ目・半目・口（2026-11-19）
 
-閉じ目を塗って直すと前髪が消えるため、ユーザーが元の絵柄で描き足しました：[`mesh_avatar/blink-mouth-sheet.png`](characters/heroine/default_01/mesh_avatar/blink-mouth-sheet.png)（通常・まばたき（閉じ）・まばたき（半目）・あ・う・お の6コマ、胸から上）。
+閉じ目を塗って直すと前髪が消えるため、ユーザーが元の絵柄で描き足しました：[`mesh_avatar/blink-mouth-sheet.png`](../../authoring/characters/heroine/default_01/mesh_avatar/blink-mouth-sheet.png)（通常・まばたき（閉じ）・まばたき（半目）・あ・う・お の6コマ、胸から上）。
 
-- 各コマを `neutral.png` に位置合わせ（[`register-sheet.py`](characters/heroine/default_01/mesh_avatar/register-sheet.py)：SIFT の対応点から相似変換。6コマとも縮尺約0.65、回転0.5度以内）し、通常のコマで肌の色を合わせてから、閉じ目・半目・口の「あ」「お」をマスクの内側だけ差分にしました（[`sheet-to-variants.py`](characters/heroine/default_01/mesh_avatar/sheet-to-variants.py)）。`build-sprites.py` の検査は通ります。
-- 話す口はすべてこの絵の「あ」「う」「お」にしました（同日、ユーザーの頼み）。母音の「う」は描いた「う」（`mouth_u`。build-sprites.py が知らないので [`cut-mouth-u.py`](characters/heroine/default_01/mesh_avatar/cut-mouth-u.py) で「お」の範囲から切り出す）、「い」「え」「半開きのあ」は「あ」を縦につぶして少し横に広げて使います（部品の改造に `MOUTH_FALLBACKS` を追加）。画像生成の「い」「半開きのあ」は使いません（`variants/` から外す）。
+- 各コマを `neutral.png` に位置合わせ（[`register-sheet.py`](../../authoring/characters/heroine/default_01/mesh_avatar/register-sheet.py)：SIFT の対応点から相似変換。6コマとも縮尺約0.65、回転0.5度以内）し、通常のコマで肌の色を合わせてから、閉じ目・半目・口の「あ」「お」をマスクの内側だけ差分にしました（[`sheet-to-variants.py`](../../authoring/characters/heroine/default_01/mesh_avatar/sheet-to-variants.py)）。`build-sprites.py` の検査は通ります。
+- 話す口はすべてこの絵の「あ」「う」「お」にしました（同日、ユーザーの頼み）。母音の「う」は描いた「う」（`mouth_u`。build-sprites.py が知らないので [`cut-mouth-u.py`](../../authoring/characters/heroine/default_01/mesh_avatar/cut-mouth-u.py) で「お」の範囲から切り出す）、「い」「え」「半開きのあ」は「あ」を縦につぶして少し横に広げて使います（部品の改造に `MOUTH_FALLBACKS` を追加）。画像生成の「い」「半開きのあ」は使いません（`variants/` から外す）。
 - 結果：閉じ目のまわりの帯が消え、前髪も残りました。表情ごとの閉じ目（頬の赤みを掛けたもの）もこの閉じ目から作り直しています。
 - 作り直す順：`sheet-to-variants.py`（`mouth_u` は `work/mouth_u_full.png` に移す）→ `build-sprites.py`（顔の差分も消える）→ `cut-mouth-u.py` → `cut-faces.py` → `cut-closed-eyes.py`。
 
@@ -80,7 +80,7 @@
 
 ユーザー判断「これで実装」で、確認用ページの形をゲームに入れました。
 
-- 動かす部品：改造した mesh-avatar を `vendor/mesh-avatar-0.8.0-dreamscape.3.tgz` にまとめ、`package.json` の依存に入れています（ライセンスの一覧に載せるため。中身は mesh-avatar-studio `406714b` の `packages/runtime` に [`mesh-avatar-faces.patch`](characters/heroine/default_01/mesh_avatar/mesh-avatar-faces.patch) を当て、`version` を `0.8.0-dreamscape.3`、依存（fflate は同梱済み）を外して `npm pack` したもの）。立ち絵が要るときだけ読み込み、タイトル画面では読みません。
+- 動かす部品：改造した mesh-avatar を `vendor/mesh-avatar-0.8.0-dreamscape.3.tgz` にまとめ、`package.json` の依存に入れています（ライセンスの一覧に載せるため。中身は mesh-avatar-studio `406714b` の `packages/runtime` に [`mesh-avatar-faces.patch`](../../authoring/characters/heroine/default_01/mesh_avatar/mesh-avatar-faces.patch) を当て、`version` を `0.8.0-dreamscape.3`、依存（fflate は同梱済み）を外して `npm pack` したもの）。立ち絵が要るときだけ読み込み、タイトル画面では読みません。
 - データ：`characters.json` の衣装・ポーズの `avatar`（フォルダ）。基本の衣装 `default_01/standing_01` だけに付けています。ファイルは `public/assets/characters/heroine/default_01/standing_01/avatar/`（約1.7MB。`base.png` が可逆のPNGで約710KB。部品がPNGしか読まないため。軽くするのは後の仕事）。`content:build` がフォルダのファイルと顔の名前を確かめます（`scripts/presentation-validation.ts`）。
 - 画面：`src/components/LivePortrait.tsx`。`CharacterPortrait` が衣装・ポーズの `avatar` を見て、静止画の上にキャンバスを重ね、動き始めたら静止画を隠します。表情は `setFace`、口は話している人（`focus` が `speaking`）だけが台詞の声の大きさ（`src/components/useVoice.ts` の `lineVoiceLevel`。声は聞こえない分かれ道で解析器にも流す）に合わせて動きます。
 - 動かさないとき：「演出を短縮する」・端末の動きを減らす設定・WebGL がない・読み込めない。表情の静止画が出ます。顔の丸枠（`CharacterFace`）とミニゲームの全身（`CharacterFigure`）は静止画のまま。
@@ -104,7 +104,7 @@ teasing（舌を出した口）で、話すと元の口が残って見えた。�
 衣装を足すたびに動く立ち絵を1体ずつ作る手間（12表情・6コマ・骨組みの読み直し）を減らすため、顔（表情・まばたき・口の差分）を全衣装で共通にした。部品は変えず、ゲーム側で読むファイルを組み立てて渡す（`src/components/live-portrait-assets.ts`、部品の `createMeshAvatar` の `assets`）。
 
 - `characters.json` の衣装・ポーズに `avatarFace`（共通の顔のフォルダ）。基本の衣装の差分を `public/assets/characters/heroine/face/standing_01/` に移した。衣装のフォルダは骨組みと層だけになる。
-- 頭が同じ衣装は、[`new-costume.py`](characters/heroine/default_01/mesh_avatar/new-costume.py) で衣装の絵1枚から、基本の衣装の頭をそろえた `neutral.png` と、共通の顔を重ねた12表情の静止画を作る。基本の衣装の絵で試すと、作った表情の絵は元の表情の絵と見分けがつかなかった（違いは表情の絵ごとに描き直された髪のふちだけ）。
+- 頭が同じ衣装は、[`new-costume.py`](../../authoring/characters/heroine/default_01/mesh_avatar/new-costume.py) で衣装の絵1枚から、基本の衣装の頭をそろえた `neutral.png` と、共通の顔を重ねた12表情の静止画を作る。基本の衣装の絵で試すと、作った表情の絵は元の表情の絵と見分けがつかなかった（違いは表情の絵ごとに描き直された髪のふちだけ）。
 - 確かめ：基本の衣装の服を水色に塗り替えた試しの衣装を作り、`new-costume.py` → 層の作成 → 一時的な登録で、`?character-preview` で共通の顔のまま動き、強い照れの顔にも変わることを見た（試しの衣装は入れていない）。頭が同じなら、骨組みは基本の衣装と同じになった。
 - 顔の範囲とあごの線は `face-geometry.json` に移し、`cut-faces.py` と `new-costume.py` で共有する。
 
@@ -114,7 +114,7 @@ teasing（舌を出した口）で、話すと元の口が残って見えた。�
 
 ## 作り直すときの手順
 
-[動く立ち絵の作り方](LIVE_PORTRAIT_GUIDE.md) にまとめました（試作の初めに書いた手順は、そちらに置き換えました）。
+[動く立ち絵の作り方](../../authoring/LIVE_PORTRAIT_GUIDE.md) にまとめました（試作の初めに書いた手順は、そちらに置き換えました）。
 
 ## 本番に入れる前に決めること
 
