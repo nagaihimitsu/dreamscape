@@ -28,10 +28,10 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | --- | --- |
 | `npm run dev` | コンテンツを生成してから開発サーバーを起動 |
 | `npm run dev:sample` | 見本の編（`authoring/templates/sample_trip/`）を含めて生成し、開発サーバーを起動。タイトル画面に「見本の旅」が並ぶ（`npm run dev` に戻すと消える。[見本の編](02_TECH_ARCHITECTURE.md#見本の編)） |
-| `npm run content:build`（`content:check`） | 共通データと全旅行編を検証・統合し、`src/content/generated/` に書き出す。成功すると旅行編ごとに提供内容の件数を1行ずつ表示し、警告は件数だけ出す（`-- --verbose` で一覧。[生成時の検査と報告](02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。`-- --with-sample` で見本の編も加える（単体テストの前の生成はこの形） |
+| `npm run content:build` | 共通データと全旅行編を検証・統合し、`src/content/generated/` に書き出す。成功すると旅行編ごとに提供内容の件数を1行ずつ表示し、警告は件数だけ出す（`-- --verbose` で一覧。[生成時の検査と報告](02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。`-- --with-sample` で見本の編も加える（単体テストの前の生成はこの形） |
 | `npm run content:watch` | 生成を1回行い、その後は `content/`・`journeys/<旅行編ID>/content/`・`public/` のファイル（Ink・JSON・画像）を保存するたびに生成し直す（`-- --with-sample` で見本の編も含めて監視）。失敗しても監視を続け、生成物は前回のまま。Ctrl+C で終了 |
 | `npm run dev:watch` | `content:watch` と開発サーバーを一緒に起動し、保存した Ink・JSON・画像を開いている画面へ反映する。開発サーバーは最初に生成に成功してから起動する（`npm run dev` と同じ）。Ctrl+C で両方を終了（`-- --with-sample` で見本の編も） |
-| `npm run typecheck` | 型検査（`tsc --noEmit`）。生成物を読むので、空のチェックアウトでは先に `npm run content:check` |
+| `npm run typecheck` | 型検査（`tsc --noEmit`）。生成物を読むので、空のチェックアウトでは先に `npm run content:build` |
 | `npm run lint` | `src/` の React のフックの決まりの検査（eslint。`eslint.config.js`）。フックの呼び方の誤り（`rules-of-hooks`）は失敗、依存の書き漏れ（`exhaustive-deps`）は警告で、警告では止まらない。PRのCIでも動く（約15秒） |
 | `npm run test:quick` | コンテンツを生成してから速い組の単体テスト（日常の確認。全件は `npm test`・`verify`。[テストの組](10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)） |
 | `npm test` | コンテンツを生成してから全単体テスト |
@@ -84,7 +84,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 ## 生成と編集の流れ
 
 - ゲームは `content/` を直接読まず、`npm run content:build` が書き出す生成物（`src/content/generated/`）だけを読みます。生成物は手で編集しません（[生成物](02_TECH_ARCHITECTURE.md#生成物手動で編集しない)）。Ink・JSON・画像を編集した後は `npm run content:build` を実行します。`dev`・`test`・`test:quick`・`build`・`verify` は自動で実行します。
-- `vite` を直接起動するときも、先に `npm run content:build` を実行します。生成していないと、警告なしに画像のない状態で起動します。空のチェックアウトで `npm run typecheck` だけを実行するときも、先に `npm run content:check` で生成します。
+- `vite` を直接起動するときも、先に `npm run content:build` を実行します。生成していないと、警告なしに画像のない状態で起動します。空のチェックアウトで `npm run typecheck` だけを実行するときも、先に `npm run content:build` で生成します。
 - Inkは公式のinkjsのコンパイラ（`inkjs/compiler/Compiler`）でコンパイルし、`src/content/generated/stories.json` に書きます。独自のInkパーサー・外部コマンド・.NETの準備は要りません。ブラウザでは `inkjs` のランタイムで動かします。
 - 開発サーバーを起動したままInkを書き直したら、別のターミナルで `npm run content:build` を実行します。生成したJSONの変化をViteが反映します。
 - 保存のたびに自動で生成し直すには、開発サーバーの代わりに `npm run dev:watch` を使います（開発サーバーをもう起動しているときは、別のターミナルで `npm run content:watch`）。Ink・JSON・画像のどれを保存しても、約5秒で生成し直します。失敗したときは理由を表示し、生成物を前回のままにして、直して保存するのを待ちます。`dev:watch` の最初の生成が失敗したときは、直して生成に成功してから開発サーバーを起動します。
@@ -158,7 +158,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 
 1. その旅行編のパックを作って確かめます（`npm run journey:pack -- <旅行編ID>` と同じ）。
    - 準備中の旅行編は作りません。
-   - IDの頭の印（`manifest.json` の `authoring.eventPrefix`）がない旅行編と、印のないIDがある旅行編も作りません。印のないIDは、`content:build` では注意だけですが、別々に上げるパックどうしでIDが重ならないよう、ここでは止めます。ミラノ編は印ができる前からあるので、印なしで作れます。
+   - IDの頭の印（`manifest.json` の `authoring.eventPrefix`）がない旅行編と、印のないIDがある旅行編も作りません。印のないIDは、`content:build` では注意だけですが、別々に上げるパックどうしでIDが重ならないよう、ここでは止めます（ミラノ編も 2026-12-11 から印 `mi` を持ちます）。
    - そのあと `npm run build` と、その旅行編の予算のテスト（いちばん安く回っても本筋を最後まで遊べるか）と探索テストをします。
 2. ビルドしたゲームの本体が、サーバーの本体と1バイトも違わないことを確かめます。違うときは止まり、全体の公開（`npm run site:publish`）を案内します。パックは、作ったときと同じ本体の隣にだけ置けるからです。
 3. その旅行編の、新しいファイルと変わったファイルを上げます。

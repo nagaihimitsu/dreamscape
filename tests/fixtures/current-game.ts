@@ -6,5 +6,5 @@ import { finishMapScene } from "../../src/dev/scenario-builders";
  * (`# on_done: count milano_stories`, which the `when` of Milan's ordinary dates asks for; docs/17 stage 3c-1).
  */
 export function seedCurrentFreeTime(initial: GameState = createGame()): GameState {
-  return finishMapScene(initial, "milano_duomo_01");
+  return finishMapScene(initial, "mi_milano_duomo_01");
 }

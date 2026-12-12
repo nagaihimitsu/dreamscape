@@ -24,7 +24,7 @@ describe("service worker cache rules", () => {
     expect(get("./journeys/milano/pack-0123456789abcdef.json")).toBe("code");
     expect(get("./journeys/milano/credits-0123456789abcdef.json")).toBe("code");
     expect(get("./journeys/milano/english-0123456789abcdef.json")).toBe("code");
-    expect(get("./assets/derived/milano/duomo_milano_photo.card.webp")).toBe("media");
+    expect(get("./assets/derived/milano/mi_milano_duomo_photo.card.webp")).toBe("media");
     expect(get("./assets/tourism/india/agra_taj_mahal.webp")).toBe("media");
     expect(get("./assets/voice/golden_triangle/gt_line_001.mp3")).toBe("media");
     expect(get("./assets/se/ui_confirm.mp3")).toBe("media");

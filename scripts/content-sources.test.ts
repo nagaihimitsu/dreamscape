@@ -133,7 +133,7 @@ describe("loadContentSources with journey layers", () => {
     write(`${GT}/public/assets/se/gt_bell.mp3`, "sound");
     write(`${GT}/README.md`, "notes");
     city(MILANO, "milano");
-    write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
+    write(`${MILANO}/cities/milano/mi_milano_cafe.ink`, "cafe");
   });
   const JAIPUR_ITEM = { id: "jaipur_item", cityId: "jaipur" };
   const DELHI_ITEM = { id: "delhi_item", cityId: "delhi" };
@@ -183,9 +183,9 @@ describe("loadContentSources with journey layers", () => {
       ["places/gt_delhi_fort", "golden_triangle", "delhi"],
       ["places/gt_jaipur_palace", "golden_triangle", "jaipur"],
       ["places/gt_opening", "golden_triangle", undefined],
-      ["places/milano_cafe", "milano", "milano"],
+      ["places/mi_milano_cafe", "milano", "milano"],
     ]);
-    expect(storyFile(sources, "places/milano_cafe")).toBe(path.join(root, `${MILANO}/cities/milano/milano_cafe.ink`));
+    expect(storyFile(sources, "places/mi_milano_cafe")).toBe(path.join(root, `${MILANO}/cities/milano/mi_milano_cafe.ink`));
     expect(storyFile(sources, "places/missing")).toBeUndefined();
     expect(sources.postFiles!.map((posts) => [posts.cityId, posts.source])).toEqual([["delhi", "posts"]]);
     // A journey's images are served from its photos folders at assets/<path inside>, its sounds from its public/ (docs/16 stage 4c-4).
@@ -292,13 +292,6 @@ describe("loadContentSources with journey layers", () => {
       expect(() => loadContentSources(root), relative).toThrow(`Unknown content file: ${path.join(root, MILANO, relative)}`);
       rmSync(path.join(root, MILANO, relative));
     }
-  });
-
-  it("stops a story of one scene in its own file (stories/<folder>/<name>.ink), saying where its scene goes (docs/16 stage 4c-5)", () => {
-    write(`${MILANO}/stories/dates/milano_date.ink`, "date");
-    expect(() => loadContentSources(root)).toThrow(`Unknown content file: ${path.join(root, `${MILANO}/stories/dates/milano_date.ink`)}` +
-      "（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。" +
-      "場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）");
   });
 
   it("reports merge conflicts and unreadable JSON with the file", () => {

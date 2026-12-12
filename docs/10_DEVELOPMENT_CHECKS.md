@@ -4,8 +4,8 @@
 
 | 変更 | 主な確認 |
 | --- | --- |
-| 誤字・会話文 | Ink・JSONの変更は `npm run content:check` と必要な会話経路の実表示。型やUIコードにも影響する場合は型検査や対象テストを追加 |
-| 画像・背景 | `npm run content:check`、対象画面の実表示と必要な画像失敗時の表示。画像の配置・パスを変えた場合はE2E一式（`npm run test:e2e`）も実行 |
+| 誤字・会話文 | Ink・JSONの変更は `npm run content:build` と必要な会話経路の実表示。型やUIコードにも影響する場合は型検査や対象テストを追加 |
+| 画像・背景 | `npm run content:build`、対象画面の実表示と必要な画像失敗時の表示。画像の配置・パスを変えた場合はE2E一式（`npm run test:e2e`）も実行 |
 | CSS・UIの小変更 | 対象操作とスマートフォン幅の実画面（押す部品の大きさは[タップ領域](#タップ領域)）。共通UIや型・操作への影響に応じて `npm run typecheck` やE2E一式を追加 |
 | ゲームルール | 該当ドメインテストと必要な画面操作。型・共通進行への影響があれば型検査と関連テストを追加 |
 | 画面が出す操作（ボタン・選択肢の出し方や押せる条件）・行動の一覧（`src/domain/player-action.ts` の `listPlayerActions`） | 画面の判定は関数に置き、画面と `listPlayerActions` の両方がそれを呼ぶ（[探索テスト](#探索テスト)）。`npx vitest run src/domain/player-action.test.ts` と `npm run test:walk`（関数の層のランダムウォーク、約22秒。先に `content:build -- --with-sample` を自動で実行）、変えた画面の操作 |
@@ -24,7 +24,7 @@
 | 旅行の予算・運賃・入場料・ツアーの料金・本筋の場面の支払い（`initialBudget`・都市のデータファイルの `travel`・`tours`・`# on_done: money`） | `npx vitest run scripts/journey-budget.test.ts`（先に `content:build`。速い組）。公開中の全旅行編（見本を含めて生成したときは見本も）で、いちばん安く回れば本筋を最後まで遊べること（各都市のフィナーレに要る本筋の、いちばん安い運賃・入場料・ツアーの料金・`# on_done: money` の合計が予算以下）を確かめる。いちばん高く遊ぶと足りなくなるのは遊びの結果で、検査しない（[お金・関係値のまとめ](#お金関係値のまとめ)で見る） |
 | 大きな変更・公開前 | `npm run verify`、E2E一式（`npm run test:e2e`）、本番ビルドの段（`npm run test:e2e:prod`）、影響範囲に応じた実画面確認 |
 
-`npm run content:check` は差分検証ではなく全コンテンツを検証・生成する。対象テストを絞る場合、例えば `npm test -- src/domain/scene.test.ts` は通常どおり `pretest` でコンテンツを生成してから、そのテストだけを実行する。Playwrightの `webServer` は、開発サーバーの段では `npm run dev:sample`（見本の編を含めた生成と開発サーバー。E2Eは見本の旅とミラノ編だけで確かめる：2026-12-09のユーザー判断）を実行し、本番ビルドの段では `npm run build` の後に `vite preview` を起動する。開発サーバーの段の後は、見本の編が生成物に残るので、要るときは `npm run content:build` で見本なしに生成し直す。既に起動したサーバーを再利用する場合は、対象の変更が反映され、生成物が最新であることを確認する。自動テストの通過だけを写真の切れ方や操作性の目視確認の代わりにはしない。
+`npm run content:build` は差分検証ではなく全コンテンツを検証・生成する。対象テストを絞る場合、例えば `npm test -- src/domain/scene.test.ts` は通常どおり `pretest` でコンテンツを生成してから、そのテストだけを実行する。Playwrightの `webServer` は、開発サーバーの段では `npm run dev:sample`（見本の編を含めた生成と開発サーバー。E2Eは見本の旅とミラノ編だけで確かめる：2026-12-09のユーザー判断）を実行し、本番ビルドの段では `npm run build` の後に `vite preview` を起動する。開発サーバーの段の後は、見本の編が生成物に残るので、要るときは `npm run content:build` で見本なしに生成し直す。既に起動したサーバーを再利用する場合は、対象の変更が反映され、生成物が最新であることを確認する。自動テストの通過だけを写真の切れ方や操作性の目視確認の代わりにはしない。
 
 小変更のたびに全単体テストや全E2Eを手元で実行する必要はない。日常の単体テストは `npm run test:quick`（速い組。[単体テストの組](#単体テストの組と所要時間)）とし、全件（`npm test`）は、公開前・大きな変更の `npm run verify` と、手動で動かすCIで実行する。GitHub Actionsは、PRでは本番ビルドとフックの検査（`npm run lint`）だけを、`main` へのpushでは本番ビルドと公開を自動で実行し、単体テスト・E2E・探索は手動でだけ動かす（[CI](#cigithub-actions)）。上の表でE2E一式を挙げた変更は、PRを出す前に手元で実行する。開発中は、現在の版より前の旧開発版セーブを更新後に再開できることは保証せず、旧互換テストを新機能ごとに増やす必要はない。現在のゲームの保存・再開や読めないデータの保護は維持する。
 
@@ -217,7 +217,7 @@
   - 進行：まだクリアしていない都市を、クリアする場面にもう届かない状態（都市をクリアできなくなった状態）に入らないことを確かめる。`content:build` の進行の検査（`scripts/progression-check.ts`）と同じ関数を、今の状態からかける（失敗の理由は「the city can no longer be cleared」）。今のお金では、その都市のクリアにまだ要る地図の場面を回れなくなった種は、到達の要約に都市ごとに出すだけで、合否にはしない（予算はシナリオを書き終えた後のバランス調整で決めるため）。
 - 歩み全体の確認（固定の種で、`DREAMSCAPE_WALK_SEEDS` を指定しないときだけ）：すべての種が最後の手まで歩く。どの開始地点も、そこから始めた回のどれかが開始地点の都市を出る（次の都市への出発。最後の都市なら旅の終わり）。歩みがその手で行ったことだけを数えて、公開中の全旅行編の全都市をクリアする（どれかの都市で先へ進む操作が欠けると、その都市から始めた回が都市を出られず失敗する。旅の終わりには、各旅行編の最後の都市から始めた回が届く）。乱数は種で決まるので、同じコードと生成物なら結果も同じになる（2026-11-09、インド編の交通を徒歩・オートリキシャ・地下鉄に切り替えた後の計測：どの最初の回も510手以内で開始地点の都市を出る（最も長いのはゴールデン・トライアングルのタイトルからの504手。見本の編は約150手）。旅の終わりにはミラノ3回、ゴールデン・トライアングル2回、見本の編2回届く。見本の編のない生成物（種4つ）ではミラノ2回、ゴールデン・トライアングル2回）。失敗すると、都市を出なかった開始地点か、クリアに届かなかった都市を挙げる。`npm run test:walk` の要約でどこまで進んだかを見て、先へ進む操作が欠けていないかを調べる。旅行編が大きくなって1回（3,600手）では都市を出られなくなったときは、手数（`FIXED_STEPS`・`RESTART_STEPS`）を増やす。この確認はファイル内の先の歩みの結果を使う。`-t` で一部の歩み（テスト名は「seed <種> (from 「<開始地点>」)」）だけを選ぶと、名前の合わないこの確認は実行されず、名前が合えば「最後まで歩いていない種」として失敗する。
 - 失敗の表示（確認の失敗も、開始地点の組み立て・操作の一覧・操作の適用・保存領域の用意・保存と読み込みなどの関数が例外を出した場合も同じ）：理由、種、手数、開始地点、直前の25手、歩いた旅行編と、同じ歩みを繰り返すコマンド（`DREAMSCAPE_WALK_SEEDS=<種> DREAMSCAPE_WALK_STEPS=<手数> npm run test:walk`）。同じ種・同じコード・同じ生成物なら同じ歩みになる。開始地点の一覧は生成物にある旅行編で決まるので、`npm run test:walk`（先に見本の編を含めて生成する）で繰り返す。`npm run dev` の後（見本の編のない生成物）に `npx vitest` で直接動かすと、同じ種でも別の歩みになる。
-- 到達の要約：歩みが自分で到達した内容を旅行編ごとに数え（到達した都市、クリアした都市、終えた地図の場面（2026-12-09 の段階3c-1 から）、始めたクイズのある地図の場面、始めたデート、出会った時点の場面（`place encounters met`。時点に置いたクイズの場面も）、借りた乗り物、乗った乗り物（都市と乗り物ごと。保存された乗った回数 `travel.rideCounts` が増えた手）、終えたツアー）、一度も届かなかったIDを「never」として並べる（`artifacts/explore/journey-walk-coverage.txt` にも書く）。合否にはしない。乱数と手数で変わる目安で、ある回に届かなかったことは不具合を意味しない。種を変えても「never」に残り続けるものは、通常の遊び方では届かない内容の候補になる。2026-11-13 のミラノ編の改稿で、ミラノの時点の場面（当時の道中交流）はどれも、どの順に観光地を回っても起こる時点に置き直した（観察の時点・観光地の場面の後・同じ場所のデートの後・フィナーレの前）。`milano_darsena_tino` だけは、城を先にまわってティノにピックなしで会い、後でノラのピックをもらったときに起こるので、歩みの回によっては「never」に出る（不具合ではない）。各場面がいつ起こるかは、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）のその場面の knot の前のコメントに書いてある（JSONにはコメントを書けないため、データファイルには書かない）。都市のクリア（エピローグを終えること）・旅の終わりは、上の歩み全体の確認で合否に入る。それ以外の行（地図の場面・クイズ・デート・時点の場面・乗り物・ツアー）は合否の条件ではない。`npm test` は成功したテストの出力を省くので、要約は `npm run test:walk`（`--silent=false` で出力を表示する）か長い実行の成果物で見る。
+- 到達の要約：歩みが自分で到達した内容を旅行編ごとに数え（到達した都市、クリアした都市、終えた地図の場面（2026-12-09 の段階3c-1 から）、始めたクイズのある地図の場面、始めたデート、出会った時点の場面（`place encounters met`。時点に置いたクイズの場面も）、借りた乗り物、乗った乗り物（都市と乗り物ごと。保存された乗った回数 `travel.rideCounts` が増えた手）、終えたツアー）、一度も届かなかったIDを「never」として並べる（`artifacts/explore/journey-walk-coverage.txt` にも書く）。合否にはしない。乱数と手数で変わる目安で、ある回に届かなかったことは不具合を意味しない。種を変えても「never」に残り続けるものは、通常の遊び方では届かない内容の候補になる。2026-11-13 のミラノ編の改稿で、ミラノの時点の場面（当時の道中交流）はどれも、どの順に観光地を回っても起こる時点に置き直した（観察の時点・観光地の場面の後・同じ場所のデートの後・フィナーレの前）。`mi_milano_darsena_tino` だけは、城を先にまわってティノにピックなしで会い、後でノラのピックをもらったときに起こるので、歩みの回によっては「never」に出る（不具合ではない）。各場面がいつ起こるかは、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）のその場面の knot の前のコメントに書いてある（JSONにはコメントを書けないため、データファイルには書かない）。都市のクリア（エピローグを終えること）・旅の終わりは、上の歩み全体の確認で合否に入る。それ以外の行（地図の場面・クイズ・デート・時点の場面・乗り物・ツアー）は合否の条件ではない。`npm test` は成功したテストの出力を省くので、要約は `npm run test:walk`（`--silent=false` で出力を表示する）か長い実行の成果物で見る。
 - 長い実行（手動）：`DREAMSCAPE_WALK_SEEDS`（コンマ区切りの種）と `DREAMSCAPE_WALK_STEPS`（種ごとの手数）で広げる。
 
 ### WebKit
@@ -232,9 +232,11 @@
 | 項目 | 値 | 省略したとき |
 | --- | --- | --- |
 | `city` | 都市ID | 既定の旅行編の最初の都市（ミラノ） |
-| `scene` | `tourism`（観光・場所。その場所の地図の出来事が始める場面を、地図から行ったときと同じように、その場所で開く。2026-12-09、docs/17 段階3c-2、`openLandmarkAt`）、`battle`（クイズの場面。観光地の地図の出来事と同じIDの場面（通常のクイズ・推理クイズB/C）と、都市の最後の地図の場面（フィナーレの場面）。フィナーレは都市をクリアする前の進行 `progress=initial` で開く。docs/17 段階2c-3a・3c-1）、`encounter`（「人物との交流」。観光地の時点（地点・観察・観光地の場面の前後）に置いた場面を、その時点で開く）、`date`（デート。告白の場面も）、`epilogue`（都市のエピローグの場面。`# on_done: clear` で都市をクリアする場面を、フィナーレを終えてそれが開く所から。進行の指定 `progress` は読まない。docs/17 段階2c-3b）、`tour`（ツアー。都市の始めに予約した状態。`step` で見学の途中）、`free`（街歩き。地図の画面を、地点・日・時刻を決めて開く）、`hotel`（宿の場面。`# at: hotel` の場面を「休む」で開く）、`map`（制作中の都市の地図・交通） | 省略できない（`?debug` だけなら場面の確認） |
-| `target` | 対象のID。場面の確認の「対象」の括弧内のID（`scene=battle` はクイズの場面のID。エピローグは都市の最後の地図の場面（フィナーレの場面）のID（開くのはその都市のエピローグの場面。2026-12-09、段階3c-1で、前のフィナーレのエピソードのIDから変えた）。`scene=free` は街歩きを始める地点のID。`scene=hotel` は場面のID） | その場面の一覧の最初（`scene=free` は宿） |
+| `scene` | `tourism`（観光・場所。その場所の地図の出来事が始める場面を、地図から行ったときと同じように、その場所で開く。2026-12-09、docs/17 段階3c-2、`openLandmarkAt`）、`battle`（クイズの場面。観光地の地図の出来事と同じIDの場面（通常のクイズ・推理クイズB/C）と、都市の最後の地図の場面（フィナーレの場面）。フィナーレは都市をクリアする前の進行 `progress=initial` で開く。docs/17 段階2c-3a・3c-1）、`encounter`（「人物との交流」。観光地の時点（地点・観察・観光地の場面の前後）に置いた場面を、その時点で開く）、`date`（デート。告白の場面も）、`epilogue`（都市のエピローグの場面。`# on_done: clear` で都市をクリアする場面を、フィナーレを終えてそれが開く所から。進行の指定 `progress` は読まない。docs/17 段階2c-3b）、`occasion`（観光地の時点。観光地の場面（その場所の地図の出来事）を本物の規則で進め、`from` の場面が始まる所で止める）、`tour`（ツアー。都市の始めに予約した状態。`step` で見学の途中）、`free`（街歩き。地図の画面を、地点・日・時刻を決めて開く）、`hotel`（宿の場面。`# at: hotel` の場面を「休む」で開く）、`map`（制作中の都市の地図・交通） | 省略できない（`?debug` だけなら場面の確認） |
+| `target` | 対象のID。場面の確認の「対象」の括弧内のID（`scene=battle` はクイズの場面のID。エピローグは都市の最後の地図の場面（フィナーレの場面）のID（開くのはその都市のエピローグの場面。2026-12-09、段階3c-1で、前のフィナーレのエピソードのIDから変えた）。`scene=free` は街歩きを始める地点のID。`scene=hotel` は場面のID。`scene=occasion` は観光地のID） | その場面の一覧の最初（`scene=free` は宿） |
 | `progress` | `completed`（都市クリア後）、`initial`（旅の開始時） | `completed`（`scene=tour` は `initial`。ツアーは都市クリアの前に予約するので、`completed` は断る） |
+| `from` | `scene=occasion` だけ。その観光地の時点で始まる場面のID。観光地の場面を進め、その場面が始まる所で止める（始まらないときは理由を出して止まる） | 観光地の場面に出発した所（その場面の始め） |
+| `prep` | `scene=occasion` だけ。同じ都市の場面のIDを `,` で区切る。観光地へ向かう前に、書いた順に最初の選択肢で流す（その場面がくれる品物を持たせるため）。ほかの都市の場面は理由を出して断る | なし |
 | `step` | `scene=tour` だけ。ツアーの見学の行程のID（例：`visit`）。予約した翌朝からその行程の観光地の場面が開くところまで本物の関数で進める（その前の区間の場面と語りは最初の選択肢で流す） | 予約しただけの状態 |
 | `without` | `scene=date` だけ。品物IDを `,` で区切る。Debugの状態で持っている品物を、持たずにデートを始める（物語が `cond("item <ID> held")` で分かれる所の、持っていない側。Debugの「ミニゲームの見本」の「Debugで開く」が、その側でしか届かない使い所に付ける。持っていない品物を書くと断る） | Debugの状態のまま（都市クリア後は、その都市までに手に入る品物を持つ） |
 | `before` | `scene=date` だけ。その都市の話（地図から行く場面）のID（都市の最後の場面＝フィナーレを除く）。その話を終える前にデートを開く：都市の始めから、ほかの話を地図の順に1つずつ終え、デートが始められる所で始める（`progress` は読まない。物語が `cond("done <場面>")` で分かれる所の、まだ終えていない側。「ミニゲームの見本」の「Debugで開く」が、その側でしか届かない使い所に付ける） | 都市クリア後なら全ての話を終えた状態 |
@@ -287,15 +289,15 @@
 
 | 場面 | URL |
 | --- | --- |
-| ミラノの観光地（観光地の場面。案内・観察・クイズ） | `/?debug&city=milano&scene=tourism&target=duomo_milano` |
-| ミラノの観光地の場面（Debugの「クイズ」） | `/?debug&city=milano&scene=battle&target=milano_duomo_01` |
-| ミラノの推理クイズB（矛盾追及）のある場面 | `/?debug&city=milano&scene=battle&target=milano_la_scala_b01` |
-| ミラノの推理クイズC（証拠連結）のある場面 | `/?debug&city=milano&scene=battle&target=milano_brera_c01` |
-| ミラノの都市フィナーレの場面 | `/?debug&city=milano&scene=battle&target=milano_city_boss_01&progress=initial` |
-| ミラノの時点の場面（観察の時点） | `/?debug&city=milano&scene=encounter&target=galleria_fortune` |
-| デート（成功寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=positive` |
-| デート（失敗寄り） | `/?debug&city=milano&scene=date&target=milano_brera_date_01&roll=negative` |
-| ミラノのエピローグ | `/?debug&city=milano&scene=epilogue&target=milano_city_boss_01` |
+| ミラノの観光地（観光地の場面。案内・観察・クイズ） | `/?debug&city=milano&scene=tourism&target=milano_duomo` |
+| ミラノの観光地の場面（Debugの「クイズ」） | `/?debug&city=milano&scene=battle&target=mi_milano_duomo_01` |
+| ミラノの推理クイズB（矛盾追及）のある場面 | `/?debug&city=milano&scene=battle&target=mi_milano_la_scala_b01` |
+| ミラノの推理クイズC（証拠連結）のある場面 | `/?debug&city=milano&scene=battle&target=mi_milano_brera_c01` |
+| ミラノの都市フィナーレの場面 | `/?debug&city=milano&scene=battle&target=mi_milano_city_boss_01&progress=initial` |
+| ミラノの時点の場面（観察の時点） | `/?debug&city=milano&scene=encounter&target=mi_milano_galleria_fortune` |
+| デート（成功寄り） | `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=positive` |
+| デート（失敗寄り） | `/?debug&city=milano&scene=date&target=mi_milano_brera_date_01&roll=negative` |
+| ミラノのエピローグ | `/?debug&city=milano&scene=epilogue&target=mi_milano_city_boss_01` |
 | デリー：旅の開始時の観光地の場面（Debugの「クイズ」） | `/?debug&city=delhi&scene=battle&target=gt_delhi_main_red_fort_battle&progress=initial` |
 | デリーのエピローグからアーグラの到着へ | `/?debug&city=delhi&scene=epilogue&target=gt_delhi_finale_battle` |
 | ジャイプルのデート | `/?debug&city=jaipur&scene=date&target=gt_jaipur_date_jal_mahal&roll=negative` |

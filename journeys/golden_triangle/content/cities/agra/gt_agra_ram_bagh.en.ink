@@ -126,9 +126,6 @@ Even Babur had things he praised in this country. One was the cool wind in the r
     The little bottle of rain smell you bought in Delhi was stolen by a monkey at Akbar's Tomb and broke on the lawn.
     # speaker: heroine
     Rain. My rain already fell on the deer's lawn, thanks to the monkey. But so we did have the same taste as the emperor.
-- else:
-    # speaker: heroine
-    A man who complained about everything praised the rain. That's kind of cute.
 }
 # speaker: narrator
 # term: gt_term_maggi

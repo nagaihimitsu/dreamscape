@@ -1,5 +1,5 @@
 // 旅行編の登録の欄のうち、場面の近くに置かないもの（docs/16 段階4c-2）。
 
-::: flag milano_tino_needs_pick
+::: flag mi_milano_tino_needs_pick
 note: 城の中庭で、青いピックを持たずにティノに会った（フィナーレの前の「ダルセナの一音」の条件）。
 :::
