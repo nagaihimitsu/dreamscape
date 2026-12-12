@@ -177,25 +177,4 @@
   transform: rotate(25deg);
   animation: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .weather-layer,
-  .weather-layer::after { animation: none; }
-  .weather-layer[data-weather="rain"]::before,
-  .weather-layer[data-weather="rain"]::after,
-  .weather-layer[data-weather="dust"]::before { display: none; }
-  .weather-layer[data-weather="colors"] .weather-part {
-    top: var(--rest-y);
-    opacity: var(--ds-opacity-soft);
-    transform: translate(-50%, -50%);
-    animation: none;
-  }
-  .weather-layer[data-weather="petals"] .weather-part { animation: none; }
-  .weather-layer[data-weather="petals"] .weather-part:nth-child(n + 5) { display: none; }
-  .weather-layer[data-weather="petals"] .weather-part::before {
-    top: var(--rest-y);
-    transform: rotate(25deg);
-    animation: none;
-  }
-  .scene-tint { transition: none; }
-}
 .reduce-motion .scene-tint { transition: none; }

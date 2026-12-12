@@ -26,9 +26,7 @@
 @keyframes city-arrival-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes city-arrival-fade { 0% { opacity: 0; } 15%, 100% { opacity: 1; } }
 @keyframes city-arrival-still { from, to { opacity: 1; } }
-.city-arrival-logo.is-reduced { animation: city-arrival-still var(--motion-fast) steps(1, end); }
-.city-arrival-logo.is-reduced path { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .city-arrival-logo { animation: city-arrival-still var(--motion-fast) steps(1, end); }
-  .city-arrival-mark path { animation: none; }
-}
+.city-arrival-logo.is-reduced,
+.reduce-motion .city-arrival-logo { animation: city-arrival-still var(--motion-fast) steps(1, end); }
+.city-arrival-logo.is-reduced path,
+.reduce-motion .city-arrival-mark path { animation: none; }

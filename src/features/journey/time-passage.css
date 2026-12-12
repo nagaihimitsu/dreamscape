@@ -73,13 +73,11 @@
 }
 /* Keep the day transition readable without moving the sun or moon. */
 @keyframes time-passage-still { from, to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .time-passage { animation: time-passage-still var(--motion-slow) steps(1, end); }
-  .time-passage-sky { animation: none; background: var(--time-passage-sky-ground); }
-  .time-passage-sun { animation: none; }
-  .time-passage-moon { display: none; }
-}
-.time-passage.is-reduced { animation: time-passage-still var(--motion-slow) steps(1, end); }
-.time-passage.is-reduced .time-passage-sky { animation: none; background: var(--time-passage-sky-ground); }
-.time-passage.is-reduced .time-passage-sun { animation: none; }
-.time-passage.is-reduced .time-passage-moon { display: none; }
+.time-passage.is-reduced,
+.reduce-motion .time-passage { animation: time-passage-still var(--motion-slow) steps(1, end); }
+.time-passage.is-reduced .time-passage-sky,
+.reduce-motion .time-passage-sky { animation: none; background: var(--time-passage-sky-ground); }
+.time-passage.is-reduced .time-passage-sun,
+.reduce-motion .time-passage-sun { animation: none; }
+.time-passage.is-reduced .time-passage-moon,
+.reduce-motion .time-passage-moon { display: none; }

@@ -194,11 +194,11 @@
 @keyframes travel-ride-go { from { transform: translate(0, 0); } to { transform: translate(var(--ride-dx), var(--ride-dy)); } }
 @keyframes travel-ride-near { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes travel-ride-dot { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .travel-transition::before, .travel-transition-scene, .travel-ride-map,
-  .travel-transition-vehicle, .travel-transition-leg, .travel-transition-arm, .travel-scenery, .travel-ride-dot, .travel-ride-view { animation: none; }
-  .travel-ride-party { display: none; }
-}
 .travel-transition.is-reduced::before, .travel-transition.is-reduced .travel-transition-scene, .travel-transition.is-reduced .travel-ride-map,
 .travel-transition.is-reduced .travel-transition-vehicle, .travel-transition.is-reduced .travel-transition-leg, .travel-transition.is-reduced .travel-transition-arm,
-.travel-transition.is-reduced .travel-scenery, .travel-transition.is-reduced .travel-ride-dot, .travel-transition.is-reduced .travel-ride-view { animation: none; }
+.travel-transition.is-reduced .travel-scenery, .travel-transition.is-reduced .travel-ride-dot, .travel-transition.is-reduced .travel-ride-view,
+.reduce-motion .travel-transition::before, .reduce-motion .travel-transition-scene, .reduce-motion .travel-ride-map,
+.reduce-motion .travel-transition-vehicle, .reduce-motion .travel-transition-leg, .reduce-motion .travel-transition-arm,
+.reduce-motion .travel-scenery, .reduce-motion .travel-ride-dot, .reduce-motion .travel-ride-view { animation: none; }
+.travel-transition.is-reduced .travel-ride-party,
+.reduce-motion .travel-ride-party { display: none; }

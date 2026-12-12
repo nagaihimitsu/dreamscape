@@ -25,7 +25,4 @@
   0%, 100% { opacity: 0; }
   40% { opacity: 0.6; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ignored-tap { animation: ignored-tap-fade var(--motion-short) var(--ease-out) both; }
-}
 .reduce-motion .ignored-tap { animation: ignored-tap-fade var(--motion-short) var(--ease-out) both; }
