@@ -77,17 +77,21 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 道はゆるく下っていき、その先の岩に、四角い入口が口を開けていた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_serapeum_guide_001
 ここから、地面の下に入るんだ……
 # speaker: narrator
 入口の前に立つと、中から、ひんやりした空気が流れてきた。日の熱は、背中のほうに残っている。
 # speaker: heroine
+# voice: eg_cairo_serapeum_guide_002
 聖なる牛の、お墓なんだって。アピスっていう牛
 # speaker: heroine
+# voice: eg_cairo_serapeum_guide_003
 牛のために、こんなに大きなお墓。……どんな牛だったんだろう
 # speaker: narrator
 入口の先は暗く見えた。日に慣れた目には、奥の形がまだ分からない。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_serapeum_guide_004
 でも、上から見たら、ただの砂だったよね。こんな所、誰が、どうやって見つけたんだろう
 ->->
 
@@ -111,8 +115,10 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # speaker: narrator
 外の光に慣れた目には、ここはまだ暗い。手帳の細かい字は、なおさらだろう。
 # speaker: heroine
+# voice: eg_cairo_special_c_serapeum_001
 あの……よかったら
 # speaker: narrator
+# photo: eg_album_c128 # photo_caption: 頼まれる前の灯り
 {heroine_name}は携帯の灯りをつけて、女性の手もとへ向けた。頼まれる前だった。
 # speaker: eg_petra
 # introduce: eg_petra
@@ -123,31 +129,37 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 自分の探し物となると、このとおり。灯りも持たずに来てしまった
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_c_serapeum_002
 ここ、日本の案内の本にも載ってました
 # speaker: eg_petra
 何ページ？
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_cairo_main_saqqara_battle_001
 えっ
 # speaker: eg_petra
 ……ごめんなさい、癖なの。誰かが何か言うと、『その話、どこに書いてあるの？』って聞いてしまう
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_c_serapeum_003
 たしか、百……何ページかでした
 # speaker: eg_petra
 『たしか』と『何』が入った出典は、初めて聞いたわ
 # speaker: heroine
+# voice: eg_cairo_special_c_serapeum_004
 何を、探してるんですか
 # speaker: eg_petra
 この回廊を見つけた人の日誌。マリエットという人の。初めてここに入った日に、何を書いたか
 { cond("started eg_cairo_special_b_egyptian_museum"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_special_c_serapeum_005
     マリエットさん……。博物館の庭の、お墓の人だ
     # speaker: eg_petra
     そう。お墓の場所なら、どの本にも書いてある。……なのに
 - else:
     # speaker: heroine
+    # voice: eg_cairo_special_c_serapeum_006
     マリエットさん……
     # speaker: eg_petra
     タハリールの博物館のもとを作った人。お墓のことまで、どの本にも書いてある。……なのに
@@ -160,6 +172,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 この旅はね、知らない人が決めた旅なの
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_c_serapeum_007
 知らない人……？
 # speaker: narrator
 ペトラは脇に抱えていた平たい紙の箱を、階段の段に下ろした。角のすり切れた、靴の箱ほどの大きさ。十字に掛けた紐を、指でほどく。
@@ -168,6 +181,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # speaker: eg_petra
 ……旅に持ってくるものじゃないけれど、図書館に置いてくるのも違う気がして
 # speaker: narrator
+# photo: eg_album_c130 # photo_caption: 返ってきた本に挟まっていた物
 中には、紙がぎっしり立ててあった。しおり代わりのバスの切符。古本屋の領収書。誰かの買い物の控え。押し花が一つ。どれも、挟んだ人の名前は書いていない。
 # speaker: narrator
 いちばん手前の一枚を、ペトラは灯りの下に出した。誰かの手書きの、旅の予定表だった。
@@ -186,6 +200,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 予定表の裏に、色のあせた小さな切符が、錆びたクリップで留めてあった。印刷は半分すれて、端の文字しか残っていない。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_c_serapeum_008
 ……IDA？
 # speaker: eg_petra
 持ち主の名前でしょうね。わたしは、イダさん、と呼んでいるの
@@ -193,11 +208,13 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 箱のふたの裏に、ペトラの几帳面な字で「持ち主：イダ（推定）」と書いてあった。
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_c_serapeum_009
 イダさん、きっと若い女の人で、新婚旅行の予定だったんですよ
 # speaker: eg_petra
 出典は？
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_special_c_serapeum_010
 ……ありません
 # speaker: narrator
 ペトラは手帳の後ろから、名刺ほどの白い札を一枚抜いて、ペンと一緒に差し出した。
@@ -219,12 +236,14 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 署名も
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_c_serapeum_011
 署名も……
 # speaker: narrator
 ペトラは署名入りの札を受け取ると、箱の、切符の隣に立てた。紐は、まだ結ばなかった。
 # speaker: eg_petra
 ……それより。あなたたち、マリエットのこと、どのくらい知ってる？
 # speaker: heroine
+# voice: eg_cairo_special_c_serapeum_012
 ほとんど、知らないです。……ここを掘りに、エジプトへ来た人なんですか
 # speaker: eg_petra
 それなら、書いてある。……当ててみる？
@@ -255,10 +274,12 @@ wrong: アピスの墓を探しに来たのでも、ピラミッドを描きに�
 パンを買いに出て、古本を三冊抱えて帰ってくるの。パンは忘れて
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_special_c_serapeum_013
 ふふ。パン、忘れちゃうんだ
 # speaker: eg_petra
 毎回よ。それで夕食は、古本と水
 # speaker: heroine
+# voice: eg_cairo_special_c_serapeum_014
 でも、本を探してた人が、どうして地面の下に
 # speaker: eg_petra
 それも、書いてある。ここからが、いちばん好きな所
@@ -286,20 +307,24 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 { cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_special_c_serapeum_015
     また、砂から出てくるスフィンクスだ
     # speaker: narrator
     ギザで見た大きな顔を、{heroine_name}は思い出しているらしかった。
 - else:
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_special_c_serapeum_016
     砂の上に、顔だけ出てたんだ……
 }
 # speaker: narrator
 箱を抱え直したペトラのあとについて、回廊の奥へ歩いた。
 # speaker: narrator
+# photo: eg_album_c135 # photo_caption: 一つの石の棺
 天井の高い通路が、まっすぐ続いている。両脇に部屋が並び、その一つに、大きな石の棺が置かれていた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_special_c_serapeum_017
 わ……。これ、全部、一つの石……？
 # speaker: eg_petra
 ふたを除いて、四十トンほど。……これも、書いてある
@@ -308,10 +333,12 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 -> eg_cairo_special_c_serapeum_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_serapeum_018
 ……わたしは、そう思いたくないです
 # speaker: eg_petra
 思いたくない、では、本にならないわ
 # speaker: heroine
+# voice: eg_cairo_special_c_serapeum_019
 はい。だから、確かめさせてください。今度は、出典つきで
 - (stop)
 -> reasoning ->
@@ -320,6 +347,7 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
     # speaker: eg_petra
     それは、ここに何があるかの話。わたしが知りたいのは、彼の言葉の行き先
     # speaker: heroine
+    # voice: eg_cairo_special_c_serapeum_020
     言葉の、行き先……。どこかへ出ていった跡が、残ってる紙は
     -> stop
 }
@@ -380,6 +408,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 そして、ある所で、ぴょこんと外れた。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_c_serapeum_021
 ……今、外しましたね
 # speaker: eg_petra
 外したわね。……しかも、堂々と
@@ -388,11 +417,13 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 アイーダ。第二幕の、行進曲
 # speaker: narrator
+# photo: eg_album_c138 # photo_caption: 予定表と、石の棺と
 言ってから、ペトラは箱から予定表を抜き出した。それから、目の前の石の棺を見た。それから、また予定表を見た。
 # speaker: eg_petra
 ……アイーダの筋書きを、最初に書いたのが誰か、知ってる？
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_special_c_serapeum_022
 え……
 # speaker: eg_petra
 マリエット。エジプトの総督に頼まれて、短い筋を書いた。1869年
@@ -402,8 +433,10 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 最後の幕はね。暗い地下の部屋に閉じこめられて、終わるの。恋人と、二人で
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_serapeum_023
 ……ここ、みたい
 # speaker: narrator
+# photo: eg_album_c139 # photo_caption: 消せるように、薄く
 ペトラは答えなかった。予定表を棺の縁に置き、鉛筆を出した。消せるように、薄く。
 # speaker: narrator
 三本の線の横に、小さな字で、一行。
@@ -413,6 +446,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 推定。……出典にはならない。でも、目録の備考には書ける
 # speaker: narrator
+# photo: eg_album_c140 # photo_caption: イダさんじゃなくて、アイーダ
 ペトラは箱の中から、すれた切符を抜き出した。……IDA。灯りに近づけると、その前に、もう一文字ぶんの、かすれた跡があった。
 # speaker: eg_petra
 A。……イダさんじゃなくて、アイーダ
@@ -424,6 +458,7 @@ A。……イダさんじゃなくて、アイーダ
 札に書いておくと、外れたことも、ちゃんと残るのよ
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_c_serapeum_024
 ……イダさん、ちょっと会ってみたかったな
 # speaker: narrator
 ペトラは予定表と、切符と、線を引いた札を重ねて箱に戻し、紐を十字に掛け直した。結び目は、来たときより少しきつかった。
@@ -433,16 +468,19 @@ A。……イダさんじゃなくて、アイーダ
 念のため。あの人に、ドイツの小さな図書館に本を返したことがないか、聞いてくる
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_special_c_serapeum_025
 えっ。あの人が、持ち主かもって……
 # speaker: eg_petra
 出典は、ないわ。だから、聞きに行くの
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_c143 # photo_caption: 口笛の主に聞きに行く
 ペトラは灯りの礼を言い、箱を脇に抱え直して、回廊の奥へ歩いていった。足音と、口笛の主に何か問いかける声が、石の壁に長く残った。
 # speaker: narrator
 マリエットの日誌は、今も戻っていない。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_special_c_serapeum_026
 新婚旅行の仮説、外れて、ちょっと残念。……でも、アイーダのほうが、いい話かも
 # speaker: narrator
 # item_out: eg_cairo_up_boat
@@ -456,24 +494,29 @@ A。……イダさんじゃなくて、アイーダ
     # rel: spark +1
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_special_c_serapeum_027
     ……まだ、内緒
     { cond("flag eg_letter_read_1"):
         # speaker: heroine
+        # voice: eg_cairo_special_c_serapeum_033
         でも、手紙の分からない所も、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
     - else:
         # speaker: heroine
+        # voice: eg_cairo_special_c_serapeum_029
         でも、この舟がどこから来たのかも、推定でいいから、考えてみたくなった。外れても、札に残せばいいんだもんね
     }
 * [「舟の目も、こっちを見てるね」 # option: front_sphinx]
     # rel: affection +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_c_serapeum_030
     ほんとだ。……マリエットさんの日誌も、どこかで、誰かをこんなふうに見てるのかな
 * [彼女がバッグを閉じるまで、待つ # option: wait]
     # rel: trust +1
     # speaker: narrator
     バッグの留め金が、小さく鳴った。{heroine_name}は顔を上げて、こちらを見た。
     # speaker: heroine
+    # voice: eg_cairo_special_c_serapeum_031
     待っててくれて、ありがと
 -
 # speaker: narrator
@@ -481,6 +524,7 @@ A。……イダさんじゃなくて、アイーダ
 階段を上ると、砂の照り返しが目にしみた。回廊の口から、まだかすかに、二人分の口笛が聞こえていた。
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_c_serapeum_032
 ねえ。壁の彫りを写してたハーテムさんに日誌の話をしたら、探しに行っちゃいそうだね。論文、そっちのけで
 -> END
 

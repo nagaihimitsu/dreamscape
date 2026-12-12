@@ -37,9 +37,11 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 # speaker: narrator
 車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ立っている。
 # speaker: narrator
+# photo: eg_album_c147 # photo_caption: 肩をすくめたピラミッド
 下の方は急な坂。途中から、角度がふっとゆるくなる。肩をすくめたような形だった。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_dahshur_guide_001
 ……途中で、折れてる？
 # speaker: eg_tarek
 屈折ピラミッド。スネフェル王のピラミッドです
@@ -51,6 +53,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 }
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
+    # voice: eg_cairo_dahshur_guide_002
     サッカラの階段のピラミッドと、ぜんぜん違う。段がなくて、坂になってる
     # speaker: eg_tarek
     スネフェル王は、あのサッカラのピラミッドに負けないものを、と考えたそうです
@@ -59,6 +62,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
     北のサッカラに、もっと古い、階段のピラミッドがあります。スネフェル王は、あれに負けないものを、と考えたそうです
 }
 # speaker: narrator
+# photo: eg_album_c149 # photo_caption: なめらかな化粧石
 近づくと、下の方の表面は、思ったよりなめらかだった。白っぽい石が、まだ多く残っている。
 # speaker: eg_tarek
 # term: eg_term_casing_stone
@@ -67,10 +71,12 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 ここは角度が急すぎて、石を盗みに登るのが危なかった。……そう考えられています
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_dahshur_guide_003
 困った角度のおかげで、きれいなまま残ったんだ
 # speaker: narrator
 見回すと、ほかの旅行者は数えるほどだった。土産物の呼び込みの声も、ここにはない。
 # speaker: heroine
+# voice: eg_cairo_dahshur_guide_004
 長いあいだ軍の土地で、旅行者は入れなかったんですよね。……人見知りのピラミッドだ
 # speaker: eg_tarek
 ……人見知り
@@ -78,6 +84,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 ターレクは、手のひらに束をのせて、カードの余白に何か書き足した。
 # speaker: heroine
 # emotion: neutral
+# voice: eg_cairo_dahshur_guide_005
 でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
 ->->
 
@@ -92,6 +99,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 -> eg_cairo_dahshur_guide ->
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
+# photo: eg_album_c151 # photo_caption: 扇のように広げたカード
 ピラミッドの影の端で、ターレクは輪ゴムを外し、カードの束を扇のように広げた。
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
@@ -99,6 +107,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
     問題を出すだけなら、口の分の料金に入りません
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_main_dahshur_battle_006
     それ、どういう計算ですか
     # speaker: eg_tarek
     社長の計算です。……たぶん
@@ -135,6 +144,7 @@ wrong: 途中で折れたような形は、飾りでも、王の命令の変わ�
 ほかの説もあります。王の命が残り少なくて、急いだのだ、という説も。カードには、いちばん多い説を書きました
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_main_dahshur_battle_002
 じゃあ、あの肩のところで、「ここまでにしとこう」って言ったんだ
 # speaker: eg_tarek
 ……その説は、聞いたことがありません。カード二十二番
@@ -160,6 +170,7 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
     王は、満足しませんでした。でも、壊しもしなかった
 }
 # speaker: narrator
+# photo: eg_album_c152 # photo_caption: 折れた方と、まっすぐな方
 ターレクが北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
 # speaker: eg_tarek
 赤いピラミッドです。初めから、こちらの上の部分と同じ、ゆるい角度で積んだ
@@ -168,6 +179,7 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
 # speaker: narrator
 {heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。
 # speaker: heroine
+# voice: eg_cairo_main_dahshur_battle_003
 折れた方を壊さないで、すぐ近くで、もう一回やったんだ
 # speaker: narrator
 ターレクは、何も答えなかった。親指が、束の真ん中のあたりで止まっている。
@@ -196,11 +208,13 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 }
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_cairo_main_dahshur_battle_004
 ギザのピラミッドって、いきなりあの形でできたんじゃないんだ。お父さんの、折れたのと赤いのが、先にあって
 # speaker: eg_tarek
 社長は、ここをこう言います。ギザは清書で、ダハシュールは下書きだ、と
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_dahshur_battle_005
 わたし、下書きを見るの、好きです。どこで迷ったか、分かるから
 # speaker: narrator
 ターレクは、少し驚いた顔をした。それから、カードの束に目を落とした。
@@ -209,6 +223,7 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 # speaker: eg_tarek
 わたしは、社長の言い間違いを全部聞いてから、三十七枚、書きました。……それでも
 # speaker: narrator
+# photo: eg_album_c155 # photo_caption: 胸に押しこんだ束
 そこで、言葉が切れた。ターレクは束に輪ゴムを掛け直し、上着の胸に押しこんだ。
 # speaker: eg_tarek
 ……問題は、ここまでです。少し、歩いてきてください。車で待っています

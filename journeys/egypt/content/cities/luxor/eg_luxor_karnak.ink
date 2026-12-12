@@ -55,17 +55,22 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 門までの道の両側に、羊の頭のスフィンクスが並んでいた。どれも同じ向きで、同じ顔で、道を見張っている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_karnak_guide_001
 スフィンクスって、顔は人だと思ってた。ここのは、羊なんだね
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_karnak_guide_005
 一頭くらい、よそ見してる子がいてもいいのに。……みんな、まじめ
 # speaker: narrator
 門をくぐると、また門がある。その奥に、まだ門がある。
 # speaker: heroine
+# voice: eg_luxor_karnak_guide_006
 奥に行くほど、えらい人の部屋、みたいな感じ？　……わたしたち、どこまで入っていいんだろう
 # speaker: narrator
+# photo: eg_album_l018 # photo_caption: 空が広くなる、聖なる池
 見上げるほどの柱のあいだを抜けると、急に空が広くなった。四角い大きな池が、平らに水をたたえている。
 # speaker: heroine
+# voice: eg_luxor_karnak_guide_007
 ここで神官さんたちが体を清めてから、神さまに会いに行ったんだって。……毎日の、仕事の前に
 # speaker: narrator
 # term: eg_term_scarab
@@ -74,6 +79,7 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 そのまわりを、何人もの人が、同じ向きにぐるぐる歩いている。誰も、口をきかない。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_luxor_karnak_guide_008
 ……みんな、同じ向きに回ってる。何かの、おまじない？
 ->->
 
@@ -94,11 +100,13 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # term: eg_term_scarab
 スカラベのまわりの列は、まだ黙って回りつづけていた。
 # speaker: narrator
+# photo: eg_album_l020 # photo_caption: 一人だけ、声に出して数える
 その列の中に、一人だけ、声に出して数えている男がいた。
 # speaker: eg_hazem
 ……よん。ご。……あれ、今のは五？　四？
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_luxor_main_karnak_battle_019
 ハーゼムさん！
 # speaker: narrator
 ハーゼムは列から外れて、額の汗を手の甲でぬぐいながら手を振った。上着のポケットから、夜行の座席の切符がはみ出している。
@@ -112,19 +120,23 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 }
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_main_karnak_battle_020
 何を、まわってたんですか
 # speaker: eg_hazem
 スカラベのまわりを七回。願いごとは、口に出さずに。ルクソールの習わしだよ
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_021
 口に出さずに？　……数は、口に出してましたけど
 # speaker: eg_hazem
 数は、願いごとじゃないから
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_022
 じゃあ、願いごとは？
 # speaker: eg_hazem
 借金が消えますように、だよ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_luxor_main_karnak_battle_023
 ……口に、出しちゃった
 # speaker: eg_hazem
 あ
@@ -136,11 +148,13 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # introduce: eg_hazem
 ……というわけで、ここからは、ルクソールでも一番の案内人の時間だ。問題を出そう
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_043
 問題？
 # speaker: eg_hazem
 この神殿の話を、三つ出す。三つとも知ってたら、今日の名刺をあげる
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_main_karnak_battle_025
 名刺って……毎日、変わるんですよね
 # speaker: eg_hazem
 だから、値打ちがあるんだ。今日のは、今日しかない
@@ -162,11 +176,13 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
 # background: eg_bg_luxor_karnak
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_main_karnak_battle_026
     歩く習わしのほうは、新しいんですよね。像は本物で、王さまの時代のものだけど
     # speaker: eg_hazem
     # reaction: enemy,exclamation
     ……知ってたか。ぼくも、去年まで知らなかった
     # speaker: heroine
+    # voice: eg_luxor_main_karnak_battle_027
     去年？
     # speaker: eg_hazem
     去年、案内したお客さんに教わった。……案内人は、客から習うんだ
@@ -175,17 +191,20 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
     新しいんだって！　石は三千年、ここにいる。まわって願うのは、つい近ごろ始まったことなんだ
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_luxor_main_karnak_battle_028
     えっ、そうなんですか
     # speaker: eg_hazem
     でも、新しい習わしだからって、借金が消えないとは限らないだろ
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_luxor_main_karnak_battle_029
     ……その理屈、ちょっと強引です
 }
 # speaker: eg_hazem
 古い石に、新しい願いを載せたって、石は怒らない。……次だ
 # speaker: narrator
 # term: eg_term_obelisk
+# photo: eg_album_l024 # photo_caption: 空を刺す石
 柱のあいだを抜けると、空を刺すような石の柱が立っていた。オベリスクだ。
 # speaker: eg_hazem
 ハトシェプスト女王のオベリスク。この神殿で、いちばん高い
@@ -194,6 +213,7 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
 # speaker: eg_hazem
 次の王さまはね、女王さまを消そうとした、って言われてる
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_005
 消そうとしたのに、まだ立ってる……
 
 ::: quiz eg_luxor_karnak_hatshepsut_obelisk
@@ -211,6 +231,7 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 # background: eg_bg_luxor_karnak
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_main_karnak_battle_030
     倒されてないんです。足もとを、新しい門の石で包まれて……上に、次の王さまの文字が足されて
 - else:
     # speaker: eg_hazem
@@ -218,13 +239,16 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 }
 # speaker: heroine
 # emotion: worried
+# voice: eg_luxor_main_karnak_battle_031
 ……囲ったのは、女王さま自身だったかもしれない、っていう説もあるそうです
 # speaker: eg_hazem
 消したい人が囲ったのか、消されたくない人が囲ったのか。……どっちにしても、まだ立ってる
 # speaker: narrator
+# photo: eg_album_l025 # photo_caption: 包まれて、まだ立ってる
 {heroine_name}は、オベリスクの根もとを包む石の前まで歩いていって、手を後ろに組んだまま、見上げた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_main_karnak_battle_006
 隠したものって、残っちゃうんだね。……隠した人より、長く
 # speaker: narrator
 ハーゼムが、肩の鞄の紐を、ぎゅっと握り直した。
@@ -237,6 +261,7 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 # speaker: eg_hazem
 最後の問題だ。ここ。……何もないだろ
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_032
 正直に言うと……はい
 
 ::: quiz eg_luxor_karnak_cachette
@@ -254,6 +279,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # background: eg_bg_luxor_karnak
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_main_karnak_battle_033
     像です。石の像が七百あまり。青銅のものが、一万七千くらい。……何もない所に、いちばんたくさん
 - else:
     # speaker: eg_hazem
@@ -263,8 +289,10 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 掘った人の日誌は、どこかへ消えた。何が出たか、全部は、もう分からない
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_main_karnak_battle_034
 何もない、って言われると、かえって何か入ってそうに見えちゃいますね
 # speaker: narrator
+# photo: eg_album_l029 # photo_caption: 何もない所に、いちばんたくさん
 ハーゼムは、すぐには答えなかった。乾いた地面を、靴の先で一度だけ蹴った。
 # speaker: eg_hazem
 ……空っぽは、空っぽだよ。たいていは
@@ -280,11 +308,13 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     三つとも、知らなかった！　……知らなかったらあげない約束だったけど、あげる。宣伝だから
 }
 # speaker: narrator
+# photo: eg_album_l031 # photo_caption: 書き直した名刺
 ハーゼムが差し出した名刺は、手書きの「カイロ一の」に、線が一本引いてあった。
 # speaker: narrator
 その上に、「ルクソール一の」と書き足してあった。
 # speaker: heroine
 # reaction: heroine,happy,music
+# voice: eg_luxor_main_karnak_battle_035
 ふふっ。……書き直してある
 # speaker: eg_hazem
 列車の中で書いた。明日の分は、まだ考えてない
@@ -299,11 +329,13 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # speaker: narrator
 ハーゼムが列に入っていく。{heroine_name}は、スカラベと、歩く人たちと、それから、こちらを見た。
 # speaker: heroine
+# voice: eg_luxor_main_karnak_battle_036
 ……わたしも、歩こうかな
 * [「歩いておいでよ。数えておく」 # option: count_for_her]
     # rel: affection +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_main_karnak_battle_037
     うん。数えるのは、お願い。ハーゼムさんの数は、当てにならないから
     # speaker: narrator
     彼女は台座の前に立ち、ハーゼムの後ろについて歩きだした。指を、一本ずつ折りながら。
@@ -312,9 +344,11 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # rel: spark +1
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_main_karnak_battle_038
     内緒。……でも、借金じゃないよ
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_main_karnak_battle_039
     数えてて。わたしの七回
     # speaker: narrator
     彼女は台座の前に立ち、ハーゼムの後ろについて歩きだした。指を、一本ずつ折りながら。
@@ -323,13 +357,16 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # rel: trust +1
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_main_karnak_battle_040
     ……うん。やっぱり、わたしは歩かない
     # speaker: heroine
+    # voice: eg_luxor_main_karnak_battle_041
     願いごとがないんじゃないよ。まだ、言葉になってないの。なってないのを持って歩くの、なんだか、嘘をつくみたいで
     # speaker: narrator
     二人で日陰に立って、ハーゼムが一人で七回まわるのを見ていた。彼はまた、声に出して数えていた。今度は、十まで。
     # speaker: heroine
     # reaction: heroine,happy,music
+    # voice: eg_luxor_main_karnak_battle_042
     ……三回、多い
 -
 # speaker: narrator
@@ -357,14 +394,17 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     彼女が振り返った。こちらが指を七本立てて見せると、彼女も、折った七本の指を、そのまま見せた。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_karnak_seven_001
     同じだ
     # speaker: enemy
     ぼくは、九だった
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_luxor_karnak_seven_002
     ……ハーゼムさんの願いごと、二回分、多めに届いてるかも
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_karnak_seven_003
     わたしのは、内緒。数えてもらったけど、中身までは、あげない
 * [数え：どこかで、彼女の数とずれた # option: miscounted]
     # set: eg_luxor_scarab_eight
@@ -374,13 +414,16 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     彼女が振り返り、こちらの指を見て、目を丸くした。
     # speaker: heroine
     # reaction: heroine,surprised,interrobang
+    # voice: eg_luxor_karnak_seven_004
     えっ。……わたし、七回、歩いたよね？
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_karnak_seven_005
     ……じゃあ、もう一回、歩く。七か六か分からないままは、いやだから
     # speaker: narrator
     彼女は口をとがらせて、もう一周した。八回目。
     # speaker: narrator
+    # photo: eg_album_l036 # photo_caption: 八回まわる習わしが、今できる
     近くで見ていた家族連れの父親が、子どもたちに何か言った。子どもたちも、八回まわりはじめた。
     # speaker: narrator
     次に来た二人連れも、八回まわった。
@@ -389,9 +432,11 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     ……案内人として言う。明日から、聞かれる。七か、八か
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_luxor_karnak_seven_006
     新しい習わしが、今、できるところ、見ちゃった。……わたしたちのせいで
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_karnak_seven_007
     願いごとは、八回分。……どれも、内緒
 -
 ->->

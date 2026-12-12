@@ -21,10 +21,12 @@ INCLUDE modules.ink
 朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。一晩じゅう揺れていた足もとが、まだ少し揺れている。
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_arrival_007
 着いた。……ルクソール
 # speaker: narrator
 {heroine_name}は胸のバッグに手を当てた。中に、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
 # speaker: heroine
+# voice: eg_luxor_arrival_008
 宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
 # background: eg_bg_luxor_hotel
 # speaker: narrator
@@ -33,23 +35,28 @@ INCLUDE modules.ink
 {heroine_name}の足が、一艘の前で止まった。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_arrival_009
 ……ねえ。あれ
 # speaker: narrator
+# photo: eg_album_l004 # photo_caption: 屋根の二艘
 船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
 # speaker: narrator
 どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
 # speaker: heroine
+# voice: eg_luxor_arrival_010
 帆を下ろした舟。……二艘
 # speaker: narrator
 彼女はバッグの口に手をかけて、やめた。代わりに、バッグの上から、そっと押さえた。
 # speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
+# photo: eg_album_l006 # photo_caption: 朝の川は、まだ誰のものでもない
 サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # local_word: eg_cairo_word_sabah_el_nour
     # emotion: smile
+    # voice: eg_luxor_arrival_021
     サバーフ・インヌール。……カイロで、パン屋さんに返したら、通じたんです
     # speaker: eg_captain_mahmoud
     # unnamed
@@ -57,6 +64,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_arrival_012
     お、おはようございます
     # speaker: eg_captain_mahmoud
     # unnamed
@@ -64,6 +72,7 @@ INCLUDE modules.ink
     返事は「サバーフ・インヌール」。光の朝を、だ。覚えておきな。この町じゃ、朝がいちばん長い
 }
 # speaker: heroine
+# voice: eg_luxor_arrival_013
 あの……屋根の舟、かわいいですね
 # speaker: eg_captain_mahmoud
 # cutin: name
@@ -74,10 +83,12 @@ INCLUDE modules.ink
 行きは風に頼め。帰りは川に頼め。人間に頼るのは、そのあとだ
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_arrival_014
 人間は、いちばん最後なんですね
 # speaker: eg_captain_mahmoud
 いちばん当てにならないからね。船頭は、毎日、北から帰ってこなきゃならない。だから、北へ帰る舟を二艘だ
 # speaker: heroine
+# voice: eg_luxor_arrival_015
 どこで、見つけたんですか
 # speaker: eg_captain_mahmoud
 先月、カイロのハーン・ハリーリの露店で
@@ -88,9 +99,11 @@ INCLUDE modules.ink
     {heroine_name}が、こちらにだけ聞こえる声で言った。
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_arrival_016
     ……帳面の、ルクソールの船長さんだ
 }
 # speaker: heroine
+# voice: eg_luxor_arrival_017
 その舟……譲ってもらえたりは、しませんか
 # speaker: eg_captain_mahmoud
 売らない
@@ -102,18 +115,22 @@ INCLUDE modules.ink
 この町の話が分かる客にだけ、ゆっくりする。神殿の話でも、川の話でも。客を退屈させないのが、船長の仕事だからね
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_arrival_018
 分かる客に、なれたら。……もう一度、来てもいいですか
 # speaker: eg_captain_mahmoud
 たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l009 # photo_caption: 生きてる人の岸、墓の岸
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
 # speaker: narrator
 宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_arrival_022
 上りと下り、二つそろえて。……片割れ、こんな所にいた
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_arrival_020
 ハーゼムさんたち、今ごろ、あとの夜行に揺られてるころかな。……先に、見つけちゃった
 -> END
 
@@ -138,6 +155,7 @@ INCLUDE modules.ink
     竜骨の字の窯。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_arrive_again_002
     分かりました。……毎朝、焼いてる窯です
     # speaker: eg_captain_mahmoud
     毎朝？　……なら、うまい窯だ
@@ -146,10 +164,12 @@ INCLUDE modules.ink
     竜骨の字の窯。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_arrive_again_003
     まだです。……でも、答えは、カイロのほうにある気がするんです
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_arrive_again_005
     ただいま、です。また、神殿の前の岸に行きますね
     # speaker: eg_captain_mahmoud
     来な。屋根の二艘も、待ってる
@@ -169,37 +189,47 @@ INCLUDE modules.ink
 # speaker: narrator
 宿の屋上で、朝ごはんになった。川の向こうに、草木のない茶色の山並みが続いている。西の岸だ。
 # speaker: heroine
+# voice: eg_luxor_hotel_first_morning_007
 日が沈むほうに、お墓。……昔の人は、毎晩、お日さまが向こうの岸へ帰っていくのを見てたんだね
 # speaker: narrator
+# photo: eg_album_l014 # photo_caption: 印のないパン
 籠に、平たく丸いパンが積んであった。{heroine_name}は一枚取って、表を見て、裏を見て、また表に返した。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_luxor_hotel_first_morning_008
     ……印が、ない
     # speaker: heroine
+    # voice: eg_luxor_hotel_first_morning_014
     カイロの宿のパンには、目の印があったよね。舳先の目
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_hotel_first_morning_015
     パンって、どれにも何か押してあるものだと思ってた。……あれは、宿に届く、あのパン屋さんのパンだけなんだ
     # speaker: narrator
     彼女は印のないパンを半分にちぎって、片方をこちらの皿に置いた。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_hotel_first_morning_011
     おいしいよ。……おいしいけど、ちょっとだけ、さみしい
 - else:
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_hotel_first_morning_012
     いただきます。……ふくらんでる。中、空っぽだ
     # speaker: narrator
     彼女はパンを半分にちぎって、片方をこちらの皿に置いた。
 }
 # speaker: heroine
+# voice: eg_luxor_hotel_first_morning_004
 向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
+    # voice: eg_luxor_hotel_first_morning_005
     谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも
 - else:
     # speaker: heroine
+    # voice: eg_luxor_hotel_first_morning_013
     あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ
 }
 -> END
@@ -225,8 +255,10 @@ INCLUDE modules.ink
 {heroine_name}は手帳を開いた。重ねたまま挟んでおいた、鉛筆でこすった二枚の紙。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_epilogue_010
 フルン。……窯
 # speaker: heroine
+# voice: eg_luxor_epilogue_011
 何を焼く窯なんだろう。お皿？　れんが？　それとも……
 # speaker: narrator
 言いかけて、彼女は口を閉じた。考えていることを、まだ言葉にしたくない顔だった。
@@ -236,20 +268,25 @@ INCLUDE modules.ink
     テーブルの上に、白い帆の舟と、帆を下ろした舟が、並んでいる。舳先の目が、同じ向きを見ていた。
     # speaker: heroine
     # emotion: smile
+    # photo: eg_album_l168 # photo_caption: 同じ向きを見る舳先の目
+    # voice: eg_luxor_epilogue_012
     並べると、ほんとに一組だね。……行く舟と、帰る舟
 - else:
     # speaker: narrator
+    # photo: eg_album_l168b # photo_caption: 川のほうを見る舳先の目
     テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
 }
 # speaker: eg_hazem
 # se: footsteps_run
 窯だよ！
 # speaker: narrator
+# photo: eg_album_l169 # photo_caption: 窯だよ！
 階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
 # speaker: eg_hazem
 金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。……で、どこの窯？
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_luxor_epilogue_013
 それを、今、考えてたんです
 # speaker: eg_hazem
 ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた
@@ -257,6 +294,7 @@ INCLUDE modules.ink
 今、下で、足を水につけて怒ってる
 # speaker: heroine
 # emotion: worried
+# voice: eg_luxor_epilogue_014
 ……大丈夫なのかな
 # speaker: eg_hazem
 本人いわく、タクシー代を払うよりは大丈夫だって
@@ -266,6 +304,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムが、動かなくなった。
 # speaker: narrator
+# photo: eg_album_l170 # photo_caption: ボタンを一番上まで留めた男
 屋上の入口に、背広の男が立っていた。この暑さに、上着のボタンを一番上まで留めている。胸に、分厚い帳面を抱えていた。
 # speaker: narrator
 カイロで、ハーゼムを探して丁寧に頭を下げていった、あの帳面の男だった。
@@ -285,9 +324,11 @@ INCLUDE modules.ink
 # speaker: eg_salah
 では、聞こえなかったことにいたします。帳面には、書いておきますが
 # speaker: narrator
+# photo: eg_album_l172 # photo_caption: 舟の上に、手をかぶせる
 サラーハの目が、テーブルの上へ行った。{heroine_name}が、舟の上に手をかぶせた。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_epilogue_015
 これは、わたしの舟です
 # speaker: eg_salah
 承知しております。お金を借りたのは、ハーゼム様です。お嬢様の舟には、手を出しません。……決まりですから
@@ -300,31 +341,39 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
 # speaker: heroine
+# voice: eg_luxor_epilogue_024
 ムーサさんの言ってたとおり。……叔父さんも、帳面に書くだけだった
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_epilogue_017
 怖い人のはずなのに、ちょっとだけ、感心しちゃった
 {
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_epilogue_025
     ねえ。カイロに戻ったら、川に出たいな。今度は、わたしから誘うから
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_epilogue_019
     どこの川かは、着くまで内緒。……ナイルしかないけど
 - romance_stage == 2:
     { cond("item eg_luxor_down_boat held"):
         # speaker: heroine
+        # voice: eg_luxor_epilogue_020
         船長さんの二艘、片方はわたしの舟の隣に来ちゃったね。……片割れって、いいね。離れても、片割れのままでいられるの
     - else:
         # speaker: heroine
+        # voice: eg_luxor_epilogue_021
         船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
     }
     # speaker: heroine
     # emotion: shy
+    # voice: eg_luxor_epilogue_022
     ……舟の話だよ？
 - else:
     # speaker: heroine
+    # voice: eg_luxor_epilogue_023
     カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね
 }
 # speaker: narrator

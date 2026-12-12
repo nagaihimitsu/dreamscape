@@ -37,13 +37,16 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 フスタートの国立エジプト文明博物館。広い展示室のガラスの箱に、壺や小さな像が、ゆったりと並んでいる。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_nmec_034
 大エジプト博物館の入口で、あの大きな石の王さまを見たでしょ。その王さま本人が、ここにいるんだって
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_nmec_002
 像じゃなくて、本人。……ちょっと、緊張する
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_nmec_003
     怖くなったら、袖をつかむかも。先に言っておくね
 - else:
     # speaker: narrator
@@ -58,16 +61,21 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 名札の一つに、ラムセス2世の名があった。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_nmec_004
 思ってたより、ずっと小さい。あの見上げるほどの像と、同じ人なんだよね
 # speaker: heroine
+# voice: eg_cairo_date_nmec_035
 見世物みたいに見ちゃ、いけないよね。でも、目をそらすのも、違う気がする
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_nmec_036
 ……ちゃんと見て、ちゃんと帰る。それだけにする
 # speaker: narrator
+# photo: eg_album_c222 # photo_caption: 気づくと、小さくお辞儀
 彼女はガラスの前で、気づくと、小さくお辞儀をしていた。
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_date_nmec_037
 ……あ。つい
 # speaker: eg_raafat
 # unnamed
@@ -76,6 +84,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 部屋の隅に立っていた制服の男が、低い声で言った。顔は、少しも笑っていない。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_date_nmec_038
 あ、日本の……よその家に上がるときの、挨拶みたいなもので
 # speaker: eg_raafat
 # unnamed
@@ -83,14 +92,17 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: narrator
 彼女はほっとして、それから、声をいっそう落とした。
 # speaker: heroine
+# voice: eg_cairo_date_nmec_039
 あの、一つだけ。この王さまって、パスポートを持って、飛行機でパリへ行ったんですよね
 # speaker: narrator
+# photo: eg_album_c223 # photo_caption: 長い、長い息
 男は目を閉じた。長い、長い息を吐いた。
 # speaker: eg_raafat
 # unnamed
 ……その質問には、答える前に、まず一度、息を吐くことにしています
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_cairo_date_nmec_040
 ……いま、吐きましたね
 # speaker: eg_raafat
 # cutin: name
@@ -99,6 +111,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 パリへ運ぶのに、書類が山ほど要った。その書類を、フランス語でパスポールと呼んだ。それだけです
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_date_nmec_041
 ……よく、聞かれるんですね
 * [「僕も、聞きたかった」と小声で言う # option: first_me_too]
     # profile: playful
@@ -106,6 +119,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_cairo_date_nmec_042
         それ、同じ質問が一つ増えるだけだから……！
         # speaker: eg_raafat
         今のは、聞かなかったことにします
@@ -114,6 +128,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
         彼女の肩から、少し力が抜けた。
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_nmec_043
         じゃあ、聞いたのは二人で一回。……それなら、少しはまし？
         # speaker: eg_raafat
         ……少しは、ましです
@@ -125,6 +140,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_nmec_044
         待って。わたしが聞いたんだから、頭を下げるのは、わたし
         # speaker: narrator
         彼女はこちらの前に半歩出て、もう一度、自分で頭を下げた。ラアファトは、二人の頭を順に見た。
@@ -141,6 +157,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_nmec_045
         ……何か言ってよ。一人で恥ずかしいの、つらいんだから
     - else:
         # speaker: narrator
@@ -164,6 +181,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 彼女は王の箱の前で、さっきの話を、口の中で転がしているようだった。それから、こちらに顔を寄せて、ささやいた。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_nmec_020
 三千年たっても、引っ越しは書類なんだね
 ->->
 
@@ -189,6 +207,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 ラアファトの顔は、少しも笑っていなかった。彼女の冗談は、静かな部屋の床に、そのまま落ちた。
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_date_nmec_046
 ……出よっか
 -> bench
 
@@ -212,12 +231,14 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 彼女はしばらく黙って、行き交う人を見ていた。それから、ぽつりと言った。
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_date_nmec_047
 ちゃんと見て、ちゃんと帰る、って言ったのに。……笑うところじゃなかったかな
 * [「書類のことなら、笑っていいと思う」 # option: second_he_laughed]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_nmec_048
         書類のこと、だったけど……王さまの前で言うことじゃなかったかも
     - else:
         # speaker: narrator
@@ -225,6 +246,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
         彼女は、こらえていた分を吐き出すように笑った。
         # speaker: heroine
         # emotion: happy
+        # voice: eg_cairo_date_nmec_049
         そうだよね。笑ったのは、書類の山。王さまじゃない
     }
     -> end_repeat
@@ -233,12 +255,15 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_nmec_050
         そうかな。……王さまに聞けないから、分からないよ。それが、ちょっと引っかかる
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_nmec_051
         うん。笑ったのは、書類の山のほう。王さまのことじゃない
         # speaker: heroine
+        # voice: eg_cairo_date_nmec_052
         それに、ちゃんとお辞儀はしたし
     }
     -> end_bow
@@ -247,11 +272,13 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_cairo_date_nmec_053
         戻ったら、また何か言っちゃいそう。……今日は、外からにしよう
         -> end_bow
     - else:
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_nmec_054
         うん。……ううん、ちょっと待って。戻るなら、ちゃんと真面目な顔を作ってからにする
         # speaker: narrator
         彼女は両手で頬を軽く叩いた。真面目な顔は、三秒もたなかった。
@@ -269,11 +296,13 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 さっきの、書類の。……もう一度、言ってください。正確に。同僚に言いたいので
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_date_nmec_055
 え……
 # speaker: narrator
 彼女はこちらを見て、ラアファトを見て、それから背筋を伸ばした。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_nmec_056
 三千年たっても、引っ越しは書類なんですね
 # speaker: eg_raafat
 ……三千年たっても。引っ越しは、書類。……ありがとう
@@ -286,6 +315,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 彼女は立ち上がって、博物館の建物のほうへ向き直った。それから、王の部屋のあるあたりに、小さくお辞儀をした。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_nmec_057
 笑っちゃって、お邪魔しました、の分。……これで、ちゃんと帰れる
 -> last
 
@@ -305,10 +335,12 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 = last
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_date_nmec_058
 大砲で迎えられる引っ越し、いいな。わたしの引っ越しは、段ボールとガムテープだった
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_date_nmec_059
     ……次に引っ越すときは、大砲はいいから、誰か一人、入口にいてくれたらいいな
 }
 -> END

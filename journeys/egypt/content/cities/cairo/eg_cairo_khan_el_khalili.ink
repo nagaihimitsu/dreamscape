@@ -68,11 +68,14 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
+# photo: eg_album_c286 # photo_caption: すき間なく続く店
 屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_khan_el_khalili_guide_007
 あの晩とは、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
 # speaker: narrator
+# photo: eg_album_c287 # photo_caption: 真鍮の皿を叩く槌
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
 # local_word: eg_cairo_word_kam
@@ -80,12 +83,15 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 返ってきた値段に、旅行者は首を振った。そのまま、すたすたと歩き出す。
 # speaker: narrator
+# photo: eg_album_c288 # photo_caption: 七歩目で振り返る旅行者
 三歩、五歩。後ろから、さっきより安い値段が追いかけてくる。七歩目で、旅行者はくるりと振り返った。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# voice: eg_cairo_khan_el_khalili_guide_005
 今の、見た？　歩いただけで、値段が下がった
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_khan_el_khalili_guide_006
 あの晩のわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ
 # speaker: narrator
 # term: eg_term_ahwa
@@ -117,6 +123,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 あの晩の露店は、あらためて見ると、ずいぶん小さかった。
 # speaker: narrator
+# photo: eg_album_c289 # photo_caption: 舟のあった場所に、樹脂のピラミッド
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: narrator
 露店の前で、ハーゼムが先に待っていた。
@@ -127,6 +134,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
     ……ばあちゃんの舟の行き先、一度、ちゃんと書き写しておきたい
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_khan_el_khalili_battle_039
     ……うん。今度は、確かめるためじゃなくて、だね
     # speaker: eg_hazem
     見るだけだよ。……ほんとに、見るだけ
@@ -135,6 +143,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
     アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ。……十二艘の行き先が分かれば、腹を確かめられる
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_khan_el_khalili_battle_020
     確かめるって……買った人の舟だよ
     # speaker: eg_hazem
     見るだけだよ。見るだけ
@@ -145,10 +154,12 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 おう、あの晩の値切り上手か。あの舟、もう割ってないだろうな
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_khan_el_khalili_battle_021
 割ってません。……あの、あの工房の舟、ほかに誰が買ったか、教えてもらえませんか
 # speaker: eg_adly
 客の名前は、売り物じゃない
 # speaker: narrator
+# photo: eg_album_c290 # photo_caption: 娘の宿題を、こちらへ
 アドリーは、膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。
 # speaker: eg_adly
 # introduce: eg_adly
@@ -190,6 +201,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 -> eg_cairo_main_khan_el_khalili_battle_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_khan_el_khalili_battle_022
 ……一艘も？　ほんとに、全部？
 - (stop)
 -> reasoning ->
@@ -203,6 +215,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     それが、売れ残りの証拠かい？　うちの棚が空っぽなのは、見りゃ分かるだろ
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_main_khan_el_khalili_battle_023
     ……違う。数えられるものが、どこかにあったはず
     -> stop
 }
@@ -210,11 +223,14 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: narrator
 {heroine_name}は帳面の頁に、人さし指を置いた。一行ずつ、声に出して数えていく。
 # speaker: heroine
+# voice: eg_cairo_main_khan_el_khalili_battle_024
 ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘
 # speaker: heroine
+# voice: eg_cairo_main_khan_el_khalili_battle_025
 ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_khan_el_khalili_battle_026
 十。……十二艘じゃなくて、十艘です
 # speaker: eg_adly
 # reaction: enemy,sweat
@@ -225,12 +241,15 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 その目が、ほんの一瞬、露店の裏の棚へ行った。古い新聞でくるんだ細長い包みが一つ。紐に、札が下がっている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_khan_el_khalili_battle_027
 ……売約済み
 # speaker: eg_adly
 売れたんだよ。売約済みだ。売れた舟は、売れた舟だ
 # speaker: heroine
+# voice: eg_cairo_main_khan_el_khalili_battle_028
 誰に、ですか
 # speaker: narrator
+# photo: eg_album_c295 # photo_caption: 代金は、ほっぺたに一回
 アドリーは、しばらく黙っていた。それから、問題集の表紙を、指でとんとんと叩いた。
 # speaker: eg_adly
 ……娘だ。来週、十になる。あの子は、店先のあの白い帆の舟ばかり見てた
@@ -238,6 +257,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 代金は、誕生日の朝に払ってもらう。ほっぺたに一回だ。……うちは、全部売れる店だ。売れ残りじゃない。売約済みだ
 # speaker: heroine
 # reaction: heroine,happy,heart
+# voice: eg_cairo_main_khan_el_khalili_battle_029
 ……それは、いちばん高い値段ですね
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
@@ -280,8 +300,10 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 路地じゅうの槌の音が、一度に止まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# voice: eg_cairo_main_khan_el_khalili_battle_030
 ハーゼムさん……！
 # speaker: narrator
+# photo: eg_album_c297 # photo_caption: 口をふさいだ両手
 {heroine_name}が彼の口を両手でふさいだときには、もう遅かった。向かいの屋台で、ランタンを磨いていた売り子が、ゆっくり振り返った。
 # speaker: eg_cairo_fanous_seller
 ……金の舟、だってさ
@@ -354,9 +376,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 アドリーは問題集を閉じ、裏の棚から、あの細長い包みを下ろした。新聞の端を、少しだけめくる。
 # speaker: narrator
+# photo: eg_album_c299 # photo_caption: 新聞の端からのぞく白い帆
 白い帆がのぞいた。舳先に、目。帆の綱は、帆に描いてあるだけだった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_khan_el_khalili_battle_031
 ……これも、同じ工房の舟だ。目が、同じ
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
@@ -372,26 +396,32 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 * [「振って、音を聞くだけなら」 # option: just_shake]
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_khan_el_khalili_battle_032
     ……音を聞くのも、やめとこう
     # speaker: heroine
+    # voice: eg_cairo_main_khan_el_khalili_battle_033
     誕生日の朝に、娘さんが、最初に振るんだと思う。それ、取っちゃだめだよ
     -> decided
 * [「娘さんの舟だね」 # option: daughters_boat]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_khan_el_khalili_battle_034
     うん。……先に言ってくれて、ありがと。わたしも、そう言おうと思ってた
     -> decided
 * [黙って、彼女の答えを待つ # option: her_call]
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_khan_el_khalili_battle_035
     ……わたしが決めていいなら
     -> decided
 = decided
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_khan_el_khalili_battle_036
 アドリーさん。それ、そのまま包んでおいてください。誕生日の朝まで
 # speaker: heroine
+# voice: eg_cairo_main_khan_el_khalili_battle_037
 中に何が入ってても、入ってなくても、それは娘さんへの贈り物だから
 # speaker: narrator
 アドリーは、しばらく{heroine_name}の顔を見ていた。それから、包みを新聞で巻き直し、紐を、前よりきつく結んだ。
@@ -407,6 +437,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 路地の奥から、また聞こえた。金の舟。金の舟。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_main_khan_el_khalili_battle_038
 ……「金の舟」って、わたしの舟のことだよね。たぶん
 -> observe ->
 -> END
@@ -427,6 +458,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 売れ残りを店先から下げる店は、二流だ。うちは、売れ残りを出さない店だ
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_khan_el_khalili_battle_press_001
 店先には、ない。……でも、店先にないことと、全部売れたことは、同じなのかな
 ->->
 
@@ -445,12 +477,14 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 路地の角の屋台に、ランタンが鈴なりに吊るしてあった。金属の枠に、赤や青の色ガラス。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_khan_fanous_001
 全部灯ったら、すごそう……
 { cond("started eg_cairo_main_khan_el_khalili_battle"):
     # speaker: eg_cairo_fanous_seller
     おっ、金の舟の人だ
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_cairo_khan_fanous_007
     違います……。金なんて、入ってません
     # speaker: eg_cairo_fanous_seller
     うちのランタンには、何も入ってないよ。電池だけ。安心して買っていきな
@@ -460,6 +494,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # local_word: eg_cairo_word_fanous
 ファヌース。ランタンのことだよ。ラマダンの月には、この市場じゅうに灯るんだ
 # speaker: heroine
+# voice: eg_cairo_khan_fanous_002
 今は、ラマダンじゃないですよね
 # speaker: eg_cairo_fanous_seller
 うちは一年中売ってる。きれいな物が好きな人は、一年中いるからね
@@ -475,6 +510,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # se: switch_clunk
     売り子は小さなランタンの底のスイッチを入れて、屋台の陰にかざした。
     # speaker: narrator
+    # photo: eg_album_c305 # photo_caption: 頬の上の模様
     色ガラスの模様が、屋台の板壁と、彼女の頬にまで広がった。
     # speaker: eg_cairo_fanous_seller
     電池だから、火は使わない。どこで灯しても大丈夫だ
@@ -489,9 +525,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # se: switch_clunk
     売り子は同じ模様の小さなランタンを出し、底のスイッチを入れた。
     # speaker: narrator
+    # photo: eg_album_c305 # photo_caption: 頬の上の模様
     赤と青の模様が、屋台の板壁と、彼女の頬にまで広がった。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_khan_fanous_003
     同じ色だ。……小さいのに、ちゃんと全部ある
 * [見ているだけです。 # option: just_looking]
     # speaker: eg_cairo_fanous_seller
@@ -501,6 +539,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     売り子は手近な一つのスイッチを入れた。色ガラスの模様が、路地の壁に揺れた。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_khan_fanous_004
     壁が、模様になった……。ありがとうございます
     -> END
 -
@@ -509,6 +548,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 売り子は、ランタンを薄い紙で包んで渡してくれた。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_khan_fanous_005
 夜、部屋で灯したら、壁が全部、模様になりそう
 -> END
 
@@ -522,9 +562,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 言葉より、灯したほうが早い。見ていきな
 # speaker: narrator
 # se: switch_clunk
+# photo: eg_album_c303 # photo_caption: 板壁に浮かぶ白い模様
 売り子は、手近なランタンのスイッチを次々に入れた。路地の板壁に、白い模様がいくつも浮かぶ。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_khan_fanous_glow_001
 あ、星……。ねえ、あの星の模様、どれから出てるの？
 # speaker: eg_cairo_fanous_seller
 当ててみな。わたしは、揺らしてやるだけだ
@@ -536,18 +578,21 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     星も、三日月も、壁の模様と同じ窓だった。ランタンが揺れるたび、壁の白い形が同じ向きに動く。
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_khan_fanous_glow_002
     角の数も、向きも、見てたんだ。……わたし、星の角を指で数えてたのに
 * [模様探し：迷いながら二つとも見つけた # option: found_slow]
     # speaker: narrator
     似た窓が、いくつもあった。手を伸ばしては引っこめ、揺れる壁の模様と見比べて、ようやく二つとも当てた。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_khan_fanous_glow_003
     六つと八つ、間違えるよね。三日月も、向きが逆なだけで別の模様だし。……わたしも、最初は六つだと思った
 * [模様探し：彼女が先に見つけた # option: pointed]
     # speaker: narrator
     彼女が先に、一つのランタンを指さした。揺れる壁の模様と、同じ動きだった。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_khan_fanous_glow_004
     ほら、揺れるのを見てれば分かるよ。……当てずっぽうじゃないよ、見てただけ
 -
 # speaker: eg_cairo_fanous_seller
@@ -589,6 +634,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # local_word: eg_cairo_word_ahwa
 アフワへ、ようこそ
 # speaker: heroine
+# voice: eg_cairo_khan_ahwa_001
 アフワ？　コーヒーのこと？
 # speaker: eg_karim
 # unnamed
@@ -608,6 +654,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     小さなカップのコーヒーが二つ来た。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_khan_ahwa_002
     お店の名前を注文したみたいで、ちょっと楽しい
 * [カルカデをください。 # option: karkade]
     # money: -150
@@ -616,6 +663,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     { cond("seen eg_cairo_citadel_karkade"):
         # speaker: heroine
         # emotion: shy
+        # voice: eg_cairo_khan_ahwa_003
         お城の坂の下で飲んだのと、同じ色。……乾杯は、しないけど
     }
 * [お水だけ、お願いします。 # option: water]
@@ -625,6 +673,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     カリームは、水のグラスを二つ置いた。
 -
 # speaker: narrator
+# photo: eg_album_c309 # photo_caption: 長い前奏に目を閉じる客
 ラジオから、長い前奏が流れはじめた。隣の卓の客が、目を閉じた。
 # speaker: eg_karim
 ウンム・クルスームです。この前奏で、ぼくのほうが一秒早く当てました。……毎月第一木曜の夜に、何時間も歌った人です
@@ -635,15 +684,19 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 {heroine_name}が、ふと天井を見上げて、グラスを持つ手を止めた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_khan_ahwa_012
 ……あ
 # speaker: narrator
+# photo: eg_album_c311 # photo_caption: 梁から下がる、下りの舟
 梁から、細い紐で、木の舟が一艘下がっていた。手のひらほどの大きさ。帆は、下ろしてたたんである。舳先に、目。
 # speaker: heroine
+# voice: eg_cairo_khan_ahwa_013
 下りの舟だ。……帆を下ろした、北へ帰る舟
 # speaker: eg_karim
 主人が、先月、市場の露店で買いました。帆を下ろした舟は、店の天井には縁起がいいそうです。お客さんが、帰り道を忘れない
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_khan_ahwa_014
 カリームさん。あの舟、振ったら、音、しますか
 # speaker: eg_karim
 しません。毎朝、ほこりを払うときに揺れますが、一度も
@@ -653,10 +706,12 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 帆の綱は、帆に描いてあるだけだった。{heroine_name}は、膝の上の自分の舟の、本物の縄の結び目を、指でなぞった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_khan_ahwa_015
 十二艘のうちの、一艘。……会えたね
 # speaker: narrator
 路地の入口に、若い男が立っていた。
 # speaker: narrator
+# photo: eg_album_c313 # photo_caption: 膝の上で止まった目
 息が少し上がっている。目が、アフワの中を一つずつ確かめて、{heroine_name}の膝の上で止まった。
 # speaker: eg_musa
 # unnamed
@@ -676,12 +731,15 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 ムーサが一歩、店の中へ入った。{heroine_name}が、舟を胸に抱えて立ち上がった。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_khan_ahwa_016
 ……逃げよう
 { cond("seen eg_cairo_depart_first"):
     # speaker: heroine
+    # voice: eg_cairo_khan_ahwa_023
     ムーサさんは、悪い人じゃない。でも、この舟は、まだ誰にも渡したくない
 - else:
     # speaker: heroine
+    # voice: eg_cairo_khan_ahwa_017
     悪い人じゃないと思う。でも、この舟は、まだ誰にも渡したくない
 }
 # speaker: eg_karim
@@ -697,18 +755,21 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     屋根から屋根へ。すき間を跳ぶたびに、後ろの足音が遠くなった。三つ目の屋根で、振り返っても、もう誰もいなかった。
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_khan_ahwa_018
     ……跳べた。わたし、屋根と屋根の間、跳べた
 * [屋根の追いかけっこ：一度つまずいて、ぎりぎりで逃げきった # option: close_call]
     # speaker: narrator
     敷布の紐に足を取られた。すぐ後ろで、ムーサの手が空を切った。二人で転がるように次の屋根へ跳び、階段を駆け下りた。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
+    # voice: eg_cairo_khan_ahwa_019
     今の、近かった……！　敷布、ごめんなさい……
 * [屋根の追いかけっこ：彼女が近道の階段を見つけた # option: her_shortcut]
     # speaker: narrator
     彼女が、給水塔の陰の細い階段を指さした。下りた先は、別の路地だった。上の屋根を、ムーサの足音が、まっすぐ通り過ぎていった。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_khan_ahwa_020
     上ばっかり見てると、下の階段は見えないんだよ。……さっき屋根に出た時、見つけといたの
 -
 # speaker: narrator
@@ -717,9 +778,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 {heroine_name}は壁にもたれて、しばらく息を整えていた。それから、急に笑いだした。
 # speaker: heroine
 # reaction: heroine,happy,music
+# voice: eg_cairo_khan_ahwa_021
 屋根の上、走っちゃった。……旅に来て、屋根の上
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_khan_ahwa_022
 ムーサさん、見せてって言っただけなのにね。……あとで、ちゃんと見せてあげてもいいかな。追いかけないって、約束してくれたら
 # speaker: narrator
 彼女は舟を両手で持ち上げて、帆の結び目を確かめた。ほどけていなかった。
@@ -732,6 +795,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 あんたか。金の舟を持って歩いてる娘は
 # speaker: heroine
 # reaction: heroine,surprised,interrobang
+# voice: eg_cairo_khan_ahwa_rumor_001
 えっ……どうして知ってるんですか
 # speaker: eg_karim
 ここは、市場のいちばん奥です。話は、お客さんより先に着きます
@@ -739,6 +803,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 腹に、金の延べ棒が三本だそうだな
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_khan_ahwa_rumor_002
 入ってません！　振っても、音もしないし……たぶん、入ってないです
 # speaker: eg_karim
 つまり、金の舟を持っていて、振っても音がしない、と
@@ -746,9 +811,11 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 カリームが隣の卓に言い直すと、隣の客は、もう一人の客に言い直した。「音がしないほど、ぎっしり詰まってるそうだ」。
 # speaker: heroine
 # emotion: shy
+# voice: eg_cairo_khan_ahwa_rumor_003
 訂正したら、もっと本当っぽくなっちゃった……
 # speaker: eg_karim
 はい。次のお客さんには、正しいほうを伝えます
 # speaker: heroine
+# voice: eg_cairo_khan_ahwa_rumor_004
 伝えなくていいです……
 ->->

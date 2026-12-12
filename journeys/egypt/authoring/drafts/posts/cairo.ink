@@ -13,7 +13,7 @@
 //   サラーハ・ムーサ・アドリーは、いいね（# likes:）だけ。彼女の最初の投稿を見て二人を探しに来た人たちで、会う前から、いいねの顔に並ぶ。
 // - ヒロインの投稿：到着の舟・朝のパン・ハーン・ハリーリ・大スフィンクス・南行きの寝台（席で3つに分け、届くのは1つ）・入れ替えの朝・
 //   ムイッズ通り（デート）・ギザのフィナーレ・パン屋の朝。1回の旅で届くのは、多くて9つ。
-//   大スフィンクスの差しこみのパン屋の看板（eg_album_c38）は、彼女が「これは、載せない」と言うので、どの投稿にも入れない。
+//   大スフィンクスの差しこみのパン屋の看板（eg_album_c062）は、彼女が「これは、載せない」と言うので、どの投稿にも入れない。
 //   手紙の写真（c34・c40・c42）も、ハーゼムあての手紙なので載せない。
 // - 二人がしたことへの反応：入れ替えの朝の選択（flag eg_cairo_swap_her_call／together／angry。# one_of: hazem）と、寝台列車の席
 //   （flag eg_cairo_train_class_single・eg_cairo_train_class_seat・eg_cairo_manager_seats で投稿とコメントを書き分ける）。
@@ -45,7 +45,7 @@ INCLUDE modules.ink
 // ハーゼムの後のコメントは、エピローグの後（「ばあちゃん、全部わかってて売らせたんだ」を受ける）。
 === eg_post_cairo_boat ===
 # post: heroine
-# images: eg_album_c33
+# images: eg_album_c012
 # likes: eg_adly eg_salah eg_musa
 初めて値切った舟
 
@@ -67,7 +67,7 @@ INCLUDE modules.ink
 // 支配人の後のコメントは、交際が始まった後（関係の変化）。人前で甘いことを言われると、照れて打ち消す。
 === eg_post_cairo_bread ===
 # post: heroine
-# images: eg_album_c35
+# images: eg_album_c028
 # when: seen eg_cairo_bread_1
 朝のパンに、舟の目が押してあった
 
@@ -86,12 +86,12 @@ INCLUDE modules.ink
 ……並べなくて、いいです
 
 // 南行きの寝台列車。席で投稿を3つに分けた（一言は一行で、書き分けられないため）。届くのはどれか1つ。
-// 写真：上エジプト駅のホーム（c39。初めての出発の推理クイズBの最初の行なので、いつも撮れる）と、ファヌースの灯り（c24。持っているときだけ）。
+// 写真：上エジプト駅のホーム（c39。初めての出発の推理クイズBの最初の行なので、いつも撮れる）と、ファヌースの灯り（寝台は c509、座席は c509b。持っているときだけ）。
 // サミールは、寝台の切符のときだけ会う（flag eg_cairo_met_samir）。
 // ハーゼムの後のコメントは、カルナックで会った後（寝台代を惜しんで、あとの夜行の座席で九時間半）。
 === eg_post_cairo_train_twin ===
 # post: heroine
-# images: eg_album_c39 eg_album_c24
+# images: eg_album_c39 eg_album_c509
 # when: seen eg_cairo_depart_first
 # when: not flag eg_cairo_train_class_single
 # when: not flag eg_cairo_train_class_seat
@@ -114,7 +114,7 @@ INCLUDE modules.ink
 // 一人ずつ一部屋。台本では、壁の向こうから軽い音が二つ聞こえる。
 === eg_post_cairo_train_single ===
 # post: heroine
-# images: eg_album_c39 eg_album_c24
+# images: eg_album_c39 eg_album_c509
 # when: seen eg_cairo_depart_first
 # when: flag eg_cairo_train_class_single
 隣の部屋、静かすぎる
@@ -137,7 +137,7 @@ INCLUDE modules.ink
 // 宿の積み立ての席（flag eg_cairo_manager_seats）なら支配人。ハーゼムは、どちらの席でも後で同じ座席の話をする。
 === eg_post_cairo_train_seat ===
 # post: heroine
-# images: eg_album_c39 eg_album_c24
+# images: eg_album_c39 eg_album_c509b
 # when: seen eg_cairo_depart_first
 # when: flag eg_cairo_train_class_seat
 小さな駅の灯り、十七まで数えた
@@ -158,11 +158,11 @@ INCLUDE modules.ink
 知ってます。こっちもです
 
 // ハーン・ハリーリ（本筋の場所）。着いた晩の「夜のハーン・ハリーリは、昼より明るかった」を裏返した一言。
-// 写真：屋根の下の路地（c10）・頬の上の模様（c11。ファヌースを買ったときだけ）・アフワの梁の下りの舟（c36。アフワに入ったときだけ）。
+// 写真：屋根の下の路地（c286）・頬の上の模様（c305。ファヌースを買ったときだけ）・アフワの梁の下りの舟（c311。アフワに入ったときだけ）。
 // いいね：アドリー（露店の主）。アフワに入っていれば、カリームと、屋根の上で二人を追いかけたムーサも。
 === eg_post_cairo_khan ===
 # post: heroine
-# images: eg_album_c10 eg_album_c11 eg_album_c36
+# images: eg_album_c286 eg_album_c305 eg_album_c311
 # when: episode eg_cairo_main_khan_el_khalili
 # likes: eg_adly
 # likes: eg_karim eg_musa if seen eg_cairo_khan_ahwa
@@ -191,7 +191,7 @@ INCLUDE modules.ink
 // 二人が選んだことで、ハーゼムのコメントを書き分ける（# one_of: hazem）。
 === eg_post_cairo_swap ===
 # post: heroine
-# images: eg_album_c43
+# images: eg_album_c542
 # when: seen eg_cairo_hazem_swap
 本物は、結び目でわかる
 
@@ -237,7 +237,7 @@ INCLUDE modules.ink
 // 支配人は、ロビーの棚の舟をラシードに一晩だけ貸した人。ラシードの後のコメントは、エピローグ（言い値でパンを一枚買った）の後。
 === eg_post_cairo_finale ===
 # post: heroine
-# images: eg_album_c45 eg_album_c46
+# images: eg_album_c548 eg_album_c566
 # when: episode eg_cairo_finale
 # likes: eg_salah
 金の代わりに、紙が一枚
@@ -256,12 +256,12 @@ INCLUDE modules.ink
 # speaker: heroine
 四十年分の、正解ですね
 
-// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c47）と、戸口の段で縫い直す舟（c48）。
+// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c580）と、戸口の段で縫い直す舟（c48）。
 // ハーゼムのコメントを、恋の結末で書き分ける（# one_of: hazem）。交際していれば、自転車で籠を運んでいった彼に、戸口の二人を見られている（関係の変化）。
 // ハーゼムは、サイードに「明日の朝、四時に来い」と言われた。ラシードは、言われた値を一ポンドも引かず、足さずに払った。
 === eg_post_cairo_bakery ===
 # post: heroine
-# images: eg_album_c47 eg_album_c48
+# images: eg_album_c580 eg_album_c48
 # when: epilogue cairo
 今朝のパンにも、舳先の目
 
@@ -508,7 +508,7 @@ INCLUDE modules.ink
 
 // カリーム：アフワに入った後。ラジオの前の席。カリームは、客の話を短くまとめて返す人。
 // 天井の舟は、主人が先月、市場の露店で買った下りの舟。
-// 絵 eg_sns_karim_radio：路地のアフワの棚の上の古いラジオと、空いた椅子。参考の絵は、アルバムの c36（同じアフワ。前の C-12 の代わり）。
+// 絵 eg_sns_karim_radio：路地のアフワの棚の上の古いラジオと、空いた椅子。参考の絵は、アルバムの c311（同じアフワ。前の C-12 の代わり）。
 === eg_post_karim_radio ===
 # post: eg_karim
 # images: eg_sns_karim_radio

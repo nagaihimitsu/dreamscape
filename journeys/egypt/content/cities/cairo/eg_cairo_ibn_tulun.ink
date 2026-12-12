@@ -75,10 +75,12 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 四方をアーチの回廊が囲む、広い中庭。真ん中に、丸い屋根の建物が一つだけ立っている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_ibn_tulun_guide_001
 広い……。街の真ん中なのに、外の音が遠いね
 # speaker: narrator
 クラクションの音は、壁の向こうに置いてきたらしい。聞こえるのは、誰かの足が石を踏む音くらいだ。
 # speaker: heroine
+# voice: eg_cairo_ibn_tulun_guide_002
 あ、見て。あの塔
 # speaker: narrator
 回廊の屋根の向こうに、塔が一本立っている。その外側を、階段がぐるりと巻いて上っていた。
@@ -88,20 +90,25 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 こちらが何か言うより先に、{heroine_name}はもう、日なたへ一歩出ていた。
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: eg_cairo_ibn_tulun_guide_005
 ……あつっ
 # speaker: narrator
+# photo: eg_album_c359 # photo_caption: 焼けた石を、跳ねて渡る
 日を吸った石は、入口のあたりより、ずっと熱かったらしい。それでも彼女は引き返さず、爪先立ちで、跳ねるように中庭を渡っていく。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_ibn_tulun_guide_006
 近いほうが、いいでしょ。……あつ、あつっ
 # speaker: narrator
 向こうの日陰に着くと、{heroine_name}は柱に手をついて、片足ずつ石から浮かせた。回廊を歩いてきた家族連れの子どもが、それを見て同じように跳ねた。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_ibn_tulun_guide_003
 階段が、外にある。……内側に作り忘れたのかな
 # speaker: narrator
 自分で言って、{heroine_name}は小さく笑った。
 # speaker: heroine
+# voice: eg_cairo_ibn_tulun_guide_004
 冗談。でも、どうしてこういう形にしたんだろう。気になる
 ->->
 
@@ -138,6 +145,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 ……ねえ。あなたたち、隣の家の井戸、のぞいた？
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_special_c_ibn_tulun_018
 井戸、ですか？　まだです
 # speaker: eg_rana
 のぞかなくていい。わたしは、さっきのぞいた。何も映らなかった。水だけ
@@ -148,6 +156,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 # speaker: eg_rana
 で、塔の話と井戸の話、どっちから聞きたい？　この辺の話なら、子どものころから聞かされてるの
 # speaker: heroine
+# voice: eg_cairo_special_c_ibn_tulun_004
 えっと……どっちでも
 # speaker: narrator
 ラナの眉が、ほんの少しだけ動いた。けれど何も言わずに、塔を見上げた。
@@ -176,6 +185,7 @@ wrong: 言い伝えで語られるのは、設計の読み違いや地震では�
 }
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_special_c_ibn_tulun_006
 ふふ。言い訳から、こんな大きな塔が
 # speaker: eg_rana
 ……まあ、言い伝えだけどね
@@ -215,6 +225,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 # speaker: eg_rana
 井戸まで、一緒に来る？　来ない？
 # speaker: heroine
+# voice: eg_cairo_special_c_ibn_tulun_019
 わたしは、どっちでも
 # speaker: narrator
 ラナは、今度ははっきり、{heroine_name}の顔を見た。それから、黙って歩きだした。
@@ -229,8 +240,10 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 -> eg_cairo_special_c_ibn_tulun_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_ibn_tulun_020
 待ってください。『作られた』って……この井戸、いちばん最初は、どんな話の中に出てくるんだろう
 # speaker: heroine
+# voice: eg_cairo_special_c_ibn_tulun_021
 恋の話より前から、ここにあるなら……
 - (stop)
 -> reasoning ->
@@ -240,6 +253,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
     それは塔の話。家の話。わたしが聞いてるのは、この井戸のこと
     # speaker: heroine
     # emotion: worried
+    # voice: eg_cairo_special_c_ibn_tulun_022
     井戸と、この丘の話……。いちばん古い話は、どれだろう
     -> stop
 }
@@ -304,6 +318,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 あなた、さっきから二回言ったわね。どっちでも、って
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_special_c_ibn_tulun_023
 え……
 # speaker: eg_rana
 わたしがモナに言ったのと、同じ言葉。……言われたほうは、どっちでもよくないのよ。あの子の顔を見て、やっと分かった
@@ -315,19 +330,24 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 それから彼女は、ラナではなく、こちらのほうへ向き直った。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_special_c_ibn_tulun_024
 ……塔の話、ほんとは先に聞きたかった。井戸にも、ほんとは来たかった
 # speaker: heroine
+# voice: eg_cairo_special_c_ibn_tulun_025
 どっちでも、じゃなかったの。……今さらだけど
 # speaker: narrator
 言い終えると、{heroine_name}は井戸の縁へ二歩進み、両手を縁について、まっすぐ中をのぞきこんだ。
 # speaker: narrator
+# photo: eg_album_c372 # photo_caption: 井戸の底に、困った顔
 暗い水の、ずっと下。丸い空の切れはしと、そこに乗った顔が一つ。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_special_c_ibn_tulun_026
 ……わたしの顔でした。思ったより、困った顔
 # speaker: eg_rana
 自分の顔！
 # speaker: narrator
+# photo: eg_album_c373 # photo_caption: ラナ、噴き出す
 ラナは噴き出した。中庭の格子窓に、笑い声が跳ね返った。笑いながら、携帯を取り出していた。
 # speaker: eg_rana
 ……わたしがのぞいても、たぶん、同じ顔が映るわね。困った顔
@@ -344,6 +364,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: narrator
 電話の向こうで、何か放送が鳴ったらしい。ラナは早口のまま、もう一度、頭から言い直した。三回目は、さすがに短かった。
 # speaker: eg_rana
+# photo: eg_album_c375 # photo_caption: 「どっちでもよくない！　以上！」
 ……どっちでもよくない！　以上！
 # speaker: narrator
 電話が切れた。ラナは画面を見つめて、それから空を見上げた。返事は、たぶん、飛行機が着いてから。
@@ -359,23 +380,27 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
     # rel: trust +1
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_special_c_ibn_tulun_027
     ……うん。言ったら、思ったより、すっきりした。ちょっと恥ずかしいけど
 * [「ラナさん、走ってたね」 # option: soothe]
     # set: eg_cairo_rana_called
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_special_c_ibn_tulun_028
     うん。空港には、もう間に合わないのにね。……でも、走りたくなるの、分かる
 * [「次は、先に聞くよ」 # option: tease]
     # set: eg_cairo_rana_called
     # rel: spark +1
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_cairo_special_c_ibn_tulun_029
     聞かなくていい。……今度は、聞かれる前に言うから
 -
 # speaker: narrator
 彼女は井戸の縁から手を離して、一歩さがった。それから、片足ずつ、そっと石から浮かせた。
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_special_c_ibn_tulun_030
 ……足の裏、まだ熱い。さっきの中庭の
 -> END
 
@@ -405,12 +430,14 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: narrator
 モスクの中庭へ戻ると、塔の外の階段に、まだ日が当たっていた。
 # speaker: heroine
+# voice: eg_cairo_ibn_tulun_minaret_001
 ねえ。あの塔、上ってみたい
 # speaker: narrator
 # emotion: surprised
 こちらが誘うより先に、{heroine_name}が言った。言ってから、自分で少し驚いた顔をする。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_ibn_tulun_minaret_002
 ……今の、『どっちでも』じゃなかったよね
 # speaker: narrator
 階段は、塔の外を回りながら上へ細くなっていく。
@@ -420,22 +447,28 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 一段ごとに、街が低くなった。屋根と屋根の向こうに、ミナレットがいくつも立っている。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_ibn_tulun_minaret_003
 わ……。上から見ると、カイロって、塔だらけなんだね
 # speaker: narrator
 上のほうは、風が強い。{heroine_name}は袖を押さえて、しばらく黙って街を見ていた。
 # speaker: heroine
+# voice: eg_cairo_ibn_tulun_minaret_010
 モナさん、もう飛んだかな
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_ibn_tulun_minaret_011
 ……さっきの井戸。わたしの顔しか映らなかったの、ちょっと悔しい
 # speaker: heroine
+# voice: eg_cairo_ibn_tulun_minaret_012
 だから、帰りに、もう一回のぞいていかない？　今度は、一人じゃなくて
 * [「一緒にのぞこう」 # option: together]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_ibn_tulun_minaret_007
     うん。一緒に
 * [「先にのぞいていいよ」 # option: you_first]
     # speaker: heroine
+    # voice: eg_cairo_ibn_tulun_minaret_013
     ううん。一人でのぞくのは、もうやったから
 -
 # speaker: narrator
@@ -453,6 +486,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 何が見えたかを、{heroine_name}は言わなかった。こちらも、言わなかった。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_ibn_tulun_minaret_009
 ……内緒
 -> END
 
@@ -465,6 +499,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 {heroine_name}が先に立ち、こちらは一段うしろ。階段の内側は、手すりのない壁だった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_ibn_tulun_minaret_climb_001
 先に行くね。……足音、聞いててよ
 # speaker: narrator
 # minigame: minaret_climb auto in_step
@@ -474,6 +509,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
     彼女の足が着くのと同じ拍で、こちらの足も段を踏んだ。二人分の足音が、塔の壁で一つになって返ってくる。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_ibn_tulun_minaret_climb_002
     今の、そろってたね。……そろえようとしたの、気づいた？
 * [階段：風に足を止められて、遅れた # option: paused]
     # speaker: narrator
@@ -482,12 +518,14 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
     風が過ぎるのを待って、二人はまた段に足をかけた。
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_ibn_tulun_minaret_climb_003
     急に来るんだね、風。……手すり、なかったの、忘れてた
 * [階段：遅れて、彼女が先に上で待っていた # option: she_waited]
     # speaker: narrator
     風と角で足が遅れた。気づくと、{heroine_name}は上の段で壁にもたれて、こちらを見下ろしていた。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_ibn_tulun_minaret_climb_004
     ゆっくりでいいよ。……わたし、先に景色を見ちゃった
 -
 ->->

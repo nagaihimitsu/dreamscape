@@ -38,22 +38,27 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
+    # voice: eg_cairo_date_sound_and_light_063
     明るいときに見上げた顔、ですよね。……暗いと、知らない人みたいです
 - else:
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_date_sound_and_light_064
     明るいときに会いに行った顔なのに。暗いと、ちょっと偉そう
 }
 # speaker: narrator
+# photo: eg_album_c176 # photo_caption: 握りしめた手と、舟をこぐ祖父
 隣の席では、七つくらいの女の子が、膝をそろえて座っていた。その向こうで、おじいさんが腕を組み、もう舟をこいでいる。
 # speaker: narrator
 女の子は、スフィンクスから目を離さない。片方の手を、ぎゅっと握りしめたまま。
 # speaker: narrator
+# photo: eg_album_c177 # photo_caption: 語らされるスフィンクス
 光が一筋、スフィンクスの顔に当たった。客席のざわめきが、すっと引いていく。
 # speaker: narrator
 低い声が、台地いっぱいに響いた。スフィンクスが、三人の王の話を語りはじめる。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_date_sound_and_light_029
 ……声、大きい。お腹のほうに響く
 # speaker: narrator
 クフ王のピラミッドが、下から順に光に染まっていく。後ろの列では、別の言葉の小さなささやきが、ずっと続いていた。
@@ -63,6 +68,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # unnamed
 すみませーん！
 # speaker: narrator
+# photo: eg_album_c179 # photo_caption: しつもん、あります！
 隣の女の子が立ち上がって、スフィンクスに向かって、英語で叫んだ。
 # speaker: eg_salma
 # unnamed
@@ -78,21 +84,27 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 聞いてない。ずっと、自分の話ばっかり
 # speaker: heroine
 # emotion: worried
+# voice: eg_cairo_date_sound_and_light_030
 ……ずっと、自分の話ばっかり。たしかに
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_031
 語りの言葉は、十の中から選べるんだって。……でも、聞いてくれる耳は、一つもないみたい
 // 彼女が自分で思いつき、自分でやると決める所。知っていることは一言ずつ、彼女の声で（読み上げにしない）。
 # speaker: narrator
 {heroine_name}は、スフィンクスとサルマの手のひらを見比べていた。それから、こちらに顔を寄せて、声を落とした。
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_032
 昔の旅の人が書いてるの。神官が頭の中に入って話すと、スフィンクスがしゃべってるみたいだったって。本当かは分からないけど
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_033
 頭のてっぺんの穴は、百年くらい前に、ふたをされちゃった。……だから、今は外からしか入れないね
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_sound_and_light_034
 ……ねえ。わたしが答えちゃ、だめかな。スフィンクスの代わりに
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_sound_and_light_035
 スフィンクスの前では、ラシードさんがスフィンクスの代わりに問いを出したでしょ。……今度は、わたしが答える番
 * [「やってみて」 # option: first_go]
     # profile: attentive
@@ -100,12 +112,14 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_sound_and_light_036
         ……背中を押されると、急にこわくなる。声が震えても、笑わないでね
         # speaker: narrator
         彼女は、二回、深く息を吸った。
     - else:
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_cairo_date_sound_and_light_037
         言ったね。……見てて。ちゃんと、それっぽくやるから
     }
 * [「嘘になるよ」 # option: first_a_lie]
@@ -114,16 +128,20 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_sound_and_light_038
         分かってる。でも、黙ってたら、あの子、ショーが終わるまで待つんだよ
         # speaker: heroine
+        # voice: eg_cairo_date_sound_and_light_039
         嘘になるなら、わたしの嘘にする。あなたは、知らない顔してて
         # speaker: narrator
         言い返す間もなかった。彼女はもう、座席の背から身を乗り出していた。
     - else:
         # speaker: heroine
         # reaction: heroine,surprised,question
+        # voice: eg_cairo_date_sound_and_light_040
         嘘……。そっか、そうだよね
         # speaker: heroine
+        # voice: eg_cairo_date_sound_and_light_041
         じゃあ、すぐ嘘だって分かる嘘にする。あの子が笑えるのだけ
     }
 * [両手で筒を作って、彼女の口もとに差し出す # option: first_megaphone]
@@ -134,12 +152,14 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
         差し出した筒を見て、彼女は吹き出した。
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
+        # voice: eg_cairo_date_sound_and_light_042
         や、やめて、笑っちゃう……！　低い声、出せなくなる
         # speaker: narrator
         後ろの列から、咳払いが一つ聞こえた。彼女は口を押さえて、こちらの筒をそっと下ろさせた。
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
+        # voice: eg_cairo_date_sound_and_light_043
         ……それ、いい。スフィンクスの頭の中は、ここね
         # speaker: narrator
         彼女は筒に口を寄せた。笑いをこらえて、肩が小さく揺れている。
@@ -147,9 +167,11 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 -
 // 代わりに答える。彼女の声は「低く、遅く、短い」。スフィンクスの前のラシードの問いの声に「似ていた」とだけ書く。
 # speaker: narrator
+# photo: eg_album_c184 # photo_caption: 座席の後ろの低い声
 {heroine_name}は、サルマの座席の後ろへ、そっと顔を寄せた。サルマからは見えない高さで。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_date_sound_and_light_044
 ……サルマ。質問を、言いなさい
 # speaker: narrator
 低くて、遅くて、短い声だった。スフィンクスの前でなぞを出したラシードの声に、少しだけ似ていた。
@@ -160,12 +182,15 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 こちらの隣で、彼女の肩が一度ふるえた。笑いをこらえて、声を作り直す。
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_045
 落とした。ずっと、昔に
 # speaker: eg_salma
 さがした？
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_046
 毎晩。だから、夜になると、光に探してもらっている
 # speaker: narrator
+# photo: eg_album_c186 # photo_caption: 光に、探してもらっている
 ちょうどそのとき、白い光が、ピラミッドの斜面を端から端へ、なめるように走った。
 # speaker: eg_salma
 ……ほんとだ。探してる！
@@ -174,6 +199,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: eg_salma
 見つかったら、どうするの？
 # speaker: heroine
+# voice: eg_cairo_date_sound_and_light_047
 くしゃみを、する。何千年ぶりの
 # speaker: narrator
 サルマが両手で口を押さえて、声を立てずに笑い転げた。
@@ -183,6 +209,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 {heroine_name}は座席の陰で小さくなった。息を止めたまま、サルマの耳もとに、最後の一言だけ落とす。
 # speaker: heroine
 # reaction: heroine,shy,sweat
+# voice: eg_cairo_date_sound_and_light_048
 ……スフィンクスも、叱られる。今夜は、ここまで
 # speaker: narrator
 サルマは真顔でうなずいて、口にチャックをする手まねをした。後ろの人は、まだこちらをにらんでいた。
@@ -190,11 +217,13 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 語りは終わりに近づき、三つのピラミッドが、いっせいに光の中に浮かんだ。客席のどこかで、息をのむ音がした。
 # speaker: narrator
+# photo: eg_album_c190 # photo_caption: 静けさのまんなかの、いびき
 その静けさのまんなかで、サルマのおじいさんが、盛大にいびきをかいた。
 # speaker: narrator
 今度は、後ろの列からも、こらえきれない笑いがもれた。にらんでいた人まで、口を押さえて下を向いている。
 # speaker: heroine
 # reaction: heroine,teasing_big,music
+# voice: eg_cairo_date_sound_and_light_049
 ……今の、わたしより、ずっとうるさかった
 # speaker: narrator
 最後の光が消えて、客席の明かりがついた。おじいさんが目を開けて、大きく伸びをする。
@@ -205,6 +234,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: eg_salma_grandfather
 そうか。わしが小さいころは、何も言ってくれなかったがな
 # speaker: narrator
+# photo: eg_album_c192 # photo_caption: スフィンクスに大きく手を振る
 サルマはおじいさんの手を引いて、出口のほうへ歩きだした。途中で一度だけ振り返り、スフィンクスに大きく手を振った。
 # speaker: narrator
 こちらには、振らなかった。{heroine_name}は少しだけ残念そうに、それから、満足そうに笑った。
@@ -212,23 +242,28 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 出口へ向かう人の列は、ゆっくりしか進まなかった。彼女はスカーフを首に巻き直して、こほん、と咳をした。声が少しかすれている。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_date_sound_and_light_050
 ……ねえ。わたしのスフィンクス、どうだった？　正直に
 * [「本物より、こわかった」 # option: second_scarier]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
+        # voice: eg_cairo_date_sound_and_light_051
         こわかった……？　わたし、やさしくしたつもりだったんだけど
         # speaker: heroine
+        # voice: eg_cairo_date_sound_and_light_052
         あの子、こわがってなかったよね？　……なかったよね？
     - else:
         # speaker: narrator
         彼女はわざと背を丸めて、かすれた低い声を作った。
         # speaker: heroine
         # reaction: heroine,teasing_big,music
+        # voice: eg_cairo_date_sound_and_light_053
         ……砂、まだ払ってもらってません
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_cairo_date_sound_and_light_054
         ……ふふっ、だめ。何千年分の苦情って、自分で言って笑っちゃう
     }
 * [「鼻の答え、とっさに出たの？」 # option: second_the_nose]
@@ -236,15 +271,19 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
+        # voice: eg_cairo_date_sound_and_light_055
         うん、とっさに。……あの子、明日の夜も、光が鼻を探してるって思って見るのかな
         # speaker: heroine
+        # voice: eg_cairo_date_sound_and_light_056
         ちょっと、言いすぎたかも。くしゃみは、とくに
     - else:
         # speaker: heroine
         # reaction: heroine,happy,sparkle
+        # voice: eg_cairo_date_sound_and_light_057
         出たの！　自分でもびっくりした。頭の中に、誰かいたのかも
         # speaker: heroine
         # emotion: teasing
+        # voice: eg_cairo_date_sound_and_light_058
         ……わたしだけど
     }
 * [「あの子の質問、最後まで聞いてたのは君だけだった」 # option: second_you_listened]
@@ -252,20 +291,24 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,shy,sweat
+        # voice: eg_cairo_date_sound_and_light_059
         ……そんなふうに言われると、恥ずかしい。半分は、わたしがやってみたかっただけだよ
     - else:
         # speaker: heroine
         # emotion: smile
+        # voice: eg_cairo_date_sound_and_light_060
         ……うん。手のひらに書いてくるくらい、聞いてほしかったんだもん。見てられなかった
     }
 -
 { romance_stage >= 4 and not cond("done eg_cairo_date_confession"):
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_date_sound_and_light_061
     ……答えるのって、案外どきどきするね。今度、わたしが何か言うときは、ちゃんと最後まで聞いてね
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_date_sound_and_light_062
     スフィンクス、明日の夜も、鼻を探してもらうんだね。……お疲れさま
 }
 # speaker: narrator

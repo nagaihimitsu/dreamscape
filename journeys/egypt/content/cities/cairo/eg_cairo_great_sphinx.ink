@@ -61,9 +61,11 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 ギザの台地の東の端。観光バスが何台も並び、乾いた風が、砂を細かく巻き上げていた。
 # speaker: narrator
+# photo: eg_album_c037 # photo_caption: 顔、こっちを見てるみたい
 柵の向こうに、スフィンクスが横たわっている。後ろには、カフラー王のピラミッドがそびえていた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_great_sphinx_guide_001
 わ……。顔、こっちを見てるみたい
 # speaker: eg_hazem
 見てるんだよ。顔は東。毎朝、ナイルの向こうから上る太陽を待ってる
@@ -74,16 +76,19 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 昔の王さまの時代には、太陽の神さまだと思われてた。地平線のホルス。地平線から上る、太陽の神さま
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_great_sphinx_guide_007
 ……今のは、ちゃんとした案内っぽかった
 # speaker: eg_hazem
 ぜんぶ、ちゃんとした案内だよ。……鼻がないだろ？　あれは、ナポレオンの兵隊が、大砲で撃ち落としたんだ
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_cairo_great_sphinx_guide_008
 大砲で……ほんとに？
 # speaker: eg_hazem
 ほんと。カイロじゅうの案内人が、そう言ってる
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_great_sphinx_guide_009
 みんなが言ってると、ほんとになるの？
 # speaker: eg_hazem
 カイロでは、なる
@@ -94,9 +99,11 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 {heroine_name}は黙って、ハーゼムの肩の後ろを指さした。
 # speaker: narrator
+# photo: eg_album_c040 # photo_caption: 看板が、ぼくのまねをした
 柵に、大きな看板が付いていた。カメラの絵と、矢印と、何か国語もの「写真の場所」。
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_great_sphinx_guide_010
 ……見つけたの、ハーゼムさんだけじゃないみたい
 # speaker: eg_hazem
 看板が、ぼくのまねをしたんだ
@@ -146,6 +153,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 タクシーは、百五十と言った。正しい値段は百だ。……途中で、少し後悔した
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_main_great_sphinx_battle_007
 少し、なんですね
 # speaker: eg_rashid
 来たな。約束どおり、スフィンクスの前だ
@@ -157,6 +165,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 ギザのこの方は、なぞなど出さない。本物は、黙っておられる。……だから、代わりに、わたしが問う
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_main_great_sphinx_battle_008
 ……はい
 # speaker: eg_rashid
 三つだ。最初の二つは、この方の話。最後の一つが、ナビーラのなぞだ。あの人の問いは、いつも最後に来る
@@ -180,12 +189,27 @@ wrong: 地震でも、フランスが持ち去ったのでもありません。�
 :::
 
 # background: eg_bg_cairo_great_sphinx
+// 写真は、ルクソールより前に来た道（eg_album_c044）とルクソールの後に来た道（杖。eg_album_c044b）で分ける。行の文は同じ。
 { quiz_correct:
-    # speaker: eg_rashid
-    そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    { cond("city luxor"):
+        # speaker: eg_rashid
+        # photo: eg_album_c044b # photo_caption: 鼻の跡は、のみ
+        そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    - else:
+        # speaker: eg_rashid
+        # photo: eg_album_c044 # photo_caption: 鼻の跡は、のみ
+        そう。ナポレオンが来る六十年ほど前の絵で、もう鼻はない。顔には、のみの跡がある
+    }
 - else:
-    # speaker: eg_rashid
-    地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    { cond("city luxor"):
+        # speaker: eg_rashid
+        # photo: eg_album_c044b # photo_caption: 鼻の跡は、のみ
+        地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    - else:
+        # speaker: eg_rashid
+        # photo: eg_album_c044 # photo_caption: 鼻の跡は、のみ
+        地震でも、パリへの持ち出しでもない。ナポレオンより前の絵で、もう鼻はない。顔には、のみの跡が残っている
+    }
 }
 # speaker: eg_hazem
 でも、大砲のほうが、話としては……
@@ -193,6 +217,7 @@ wrong: 地震でも、フランスが持ち去ったのでもありません。�
 話としては、上等だ。値段としては、間違っている
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_main_great_sphinx_battle_009
 みんなが言ってても、ほんとにはならないね
 # speaker: eg_hazem
 ……カイロ以外では、ね
@@ -215,23 +240,51 @@ wrong: 屋根の石でも、道しるべでもありません。裏の扉の軸�
 :::
 
 # background: eg_bg_cairo_great_sphinx
+// 写真は、ルクソールより前に来た道（eg_album_c045・c046）とルクソールの後に来た道（杖。eg_album_c045b・c046b）で分ける。行の文は同じ。
 { quiz_correct:
     # speaker: eg_rashid
     そう。扉の上の石だった
-    # speaker: heroine
-    # emotion: surprised
-    借りてきた石に、夢を書いたんだ
+    { cond("city luxor"):
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045b # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_010
+        借りてきた石に、夢を書いたんだ
+    - else:
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_010
+        借りてきた石に、夢を書いたんだ
+    }
 - else:
     # speaker: eg_rashid
     扉の上の石だった。裏の穴が、古い王の神殿の敷居の穴と合う
-    # speaker: heroine
-    # emotion: surprised
-    じゃあ、借りてきた石に、夢を書いたの？
+    { cond("city luxor"):
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045b # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_011
+        じゃあ、借りてきた石に、夢を書いたの？
+    - else:
+        # speaker: heroine
+        # emotion: surprised
+        # photo: eg_album_c045 # photo_caption: 借りてきた石に、夢
+        # voice: eg_cairo_main_great_sphinx_battle_011
+        じゃあ、借りてきた石に、夢を書いたの？
+    }
 }
 # speaker: eg_rashid
 扉だったものに、夢を書いた。……使い回しは、悪いことではない。いい石なら、なおさらだ
-# speaker: narrator
-ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c046b # photo_caption: 角のやわらかい紙
+    ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c046 # photo_caption: 角のやわらかい紙
+    ラシードは、ポケットから小さな紙を出した。何度も折りたたんで、角がやわらかくなっている。開いても、すぐには読まなかった。
+}
 # speaker: eg_rashid
 三つ目。……四十年前、あの人の工房で、わたしが舟を一艘、値切ろうとしたときだ
 # speaker: eg_rashid
@@ -264,6 +317,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 - else:
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_great_sphinx_battle_012
     ……アエーシ、なんだ。パンのこと。名前が、命
     # speaker: narrator
     ラシードは、紙から目を上げなかった。
@@ -272,8 +326,16 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 パンか
 # speaker: eg_rashid
 ……毎朝、食べていたのにな
-# speaker: narrator
-口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+// 写真は、ルクソールより前に来た道（eg_album_c047）とルクソールの後に来た道（杖。eg_album_c047b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c047b # photo_caption: 毎朝、食べていたのにな
+    口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c047 # photo_caption: 毎朝、食べていたのにな
+    口ひげの下から、短い笑いが漏れた。一度、二度。それから、ラシードは笑うのをやめて、スフィンクスの方を向いた。
+}
 # speaker: narrator
 # pause: 800
 風が、砂を運んでいった。
@@ -282,6 +344,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_main_great_sphinx_battle_013
     わたしも、毎朝、宿で食べてます。……舳先に、目の印が押してあるパン
     # speaker: eg_rashid
     目の印？
@@ -294,6 +357,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_great_sphinx_battle_014
     明日の朝のパン、なんだか、ちゃんと味わわなきゃって気がしてきた
 }
 {
@@ -324,21 +388,26 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 ラシードは軽く帽子に手をやり、砂の上を、また歩いて帰っていった。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_great_sphinx_battle_015
 ……ねえ。毎朝食べてたものが、なぞの答えだったんだね
 * [「明日の朝、パン屋さんに聞いてみる？」 # option: ask_said]
     # rel: trust +1
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_great_sphinx_battle_016
     うん。……でも、聞いても、たぶん「焼きたては、熱いうちに」しか言わないよ、あの人
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_great_sphinx_battle_017
     だから、先に、パンをちゃんと見る
 * [「四十年も、なぞを持ってたんだね」 # option: forty_years]
     # rel: affection +1
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_main_great_sphinx_battle_018
     うん。……解けなくても、捨てなかったんだよね。あの紙、角がやわらかくなってた
     # speaker: heroine
+    # voice: eg_cairo_main_great_sphinx_battle_019
     わたしも、解けないまま大事にしたいもの、あるかも
 * [黙って、スフィンクスの顔を見る # option: look_at_sphinx]
     # rel: spark +1
@@ -347,12 +416,14 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     # speaker: narrator
     {heroine_name}も何も言わずに、同じ所を見た。肩が触れそうで、触れない距離のまま。
     # speaker: heroine
+    # voice: eg_cairo_main_great_sphinx_battle_020
     本物は、黙っておられる。……ほんとだね
 -
 # speaker: narrator
 {heroine_name}は、バッグの舟を出して、帆の結び目を指でなぞった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_great_sphinx_battle_022
 行こっか。……帰りは、少し歩きたいな。ラシードさんみたいに歩いたら、道の値段、分かるかも
 -> observe ->
 -> END
@@ -371,6 +442,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # speaker: narrator
 台地を下りた町の通りに、パピルスの店が何軒も並んでいた。
 # speaker: narrator
+# photo: eg_album_c053 # photo_caption: 緑の茎を切る手
 一軒の店先で、若い女性が作業台に向かっている。緑の茎を、刃物で薄く切り分けていた。
 # speaker: eg_shaimaa
 # unnamed
@@ -392,6 +464,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     だから、これはね、取り戻された紙なの
     # speaker: heroine
     # emotion: surprised
+    # voice: eg_cairo_sphinx_papyrus_001
     取り戻された……。受け継がれた、じゃなくて
     # speaker: eg_shaimaa
     そう。わたしは、そっちのほうが好き。……店主には、内緒ね
@@ -403,11 +476,13 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     # speaker: narrator
     薄く切った芯を縦に並べ、その上に、横向きにもう一層。
     # speaker: narrator
+    # photo: eg_album_c055 # photo_caption: 叩くと、一枚になる
     シャイマーは{heroine_name}の手を取って、重ねた芯の上を、軽く叩かせた。
     # speaker: eg_shaimaa
     湿っているうちに叩くと、一枚になるの。あとは押して、乾かして、磨くだけ
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_sphinx_papyrus_002
     わ、本当に一枚になってく。……これ、ずっとこうやって作ってきたんですか
     # speaker: narrator
     シャイマーの手が止まった。声が、少し低くなる。
@@ -427,6 +502,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     言ったよ！ ……さっき、一回
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_sphinx_papyrus_003
     一回は、言ってましたね
     # speaker: eg_shaimaa
     一回でいいの。本当のことは、見ててくれる人にだけ言うことにしてる
@@ -441,6 +517,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 カルトゥーシュって呼んだのは、フランスの兵隊。鉄砲の弾の紙の包みに、形が似てたからって
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_sphinx_papyrus_004
 守りの輪なのに、弾の包みの名前……。ちょっと、ひどくない？
 # speaker: eg_shaimaa
 ひどいでしょ。でも、その名前のまま、世界中に通じちゃった
@@ -453,6 +530,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 = offer
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_sphinx_papyrus_005
 名前を、守ってもらう輪か。……ちょっと、いいね
 * [「二人分、お願いしよう」 # option: buy_cartouche]
     # money: -400
@@ -464,12 +542,15 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     # rel: trust +1
     # speaker: heroine
     # emotion: shy
+    # voice: eg_cairo_sphinx_papyrus_006
     わたし？ ……書いてもらいたい。頼むのは、わたしからね
     # speaker: heroine
+    # voice: eg_cairo_sphinx_papyrus_007
     シャイマーさん。二人の名前、一つずつ、お願いします
     -> written
 * [「今日は、見せてもらうだけにしよう」 # option: no_cartouche]
     # speaker: heroine
+    # voice: eg_cairo_sphinx_papyrus_008
     うん。いい話、聞けたしね
     -> farewell
 
@@ -481,6 +562,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 音を一つずつ、絵の字に置きかえただけ。日本の名前は初めて。……読める人が見たら、笑うかもね
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_sphinx_papyrus_009
 ふふ。読めないのに、ちゃんと自分の名前に見える
 # speaker: eg_shaimaa
 輪は、自分で描くといい。守ってほしい名前を、囲むの
@@ -490,6 +572,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 迷いのない、ひと筆だった。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_sphinx_papyrus_011
 次はそっちの番。わたしの名前、はみ出さないようにね
 -> eg_cairo_sphinx_papyrus_ring ->
 # speaker: eg_shaimaa
@@ -499,6 +582,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 = short
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_sphinx_papyrus_010
 書いてもらうのも、いいね。……でも今日は、見せてもらえただけで十分
 -> farewell
 
@@ -522,6 +606,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     名前の四つの角が、輪の中にゆったり収まった。シャイマーが、筆の先で輪の端を少しだけ揃える。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_sphinx_papyrus_ring_001
     ……名前が、囲まれてるだけなのに、ちょっと守られてる気がする
 * [輪：名前に輪がくっついて閉じた # option: wobbly_ring]
     # speaker: narrator
@@ -530,6 +615,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     狭い輪も、守りは守り。名前のほうが、少し窮屈なだけ
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_sphinx_papyrus_ring_002
     窮屈でも、守られてるなら、いいかな
 * [輪：名前が輪からはみ出した # option: open_ring]
     # speaker: narrator
@@ -538,6 +624,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     最初はみんなそう。足りなければ、足せばいいの
     # speaker: heroine
     # emotion: smile
+    # voice: eg_cairo_sphinx_papyrus_ring_003
     足してもらえてよかった。名前だけ置いていかれるところだった
 -
 ->->
@@ -564,28 +651,35 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 {heroine_name}が、足を止めた。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_sphinx_bakery_sign_001
 ……あ
 # speaker: narrator
+# photo: eg_album_c062 # photo_caption: 看板の端の目
 看板のいちばん端に、細い線で描いた、舟の舳先。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
+    # voice: eg_cairo_sphinx_bakery_sign_007
     宿の朝のパンの印と、同じ……
 - else:
     # speaker: heroine
+    # voice: eg_cairo_sphinx_bakery_sign_003
     わたしの舟の、舳先の目と同じ……
 }
 # speaker: narrator
 彼女は携帯をかざして、看板のアラビア語を訳させた。画面に、ぎこちない日本語が並ぶ。
 # speaker: heroine
 # emotion: serious
+# voice: eg_cairo_sphinx_bakery_sign_004
 「目の舟の、パン」。……それと、数字。創業、二〇一一
 # speaker: narrator
 半分下りた戸の向こうから、まだ温かい窯の匂いがした。中に、人の気配はない。
 # speaker: heroine
+# voice: eg_cairo_sphinx_bakery_sign_005
 朝しか、焼かないのかな。……毎朝、焼いて、積んで、来る
 # speaker: narrator
 {heroine_name}は、看板を一枚、写真に撮った。今度は、どこにも載せなかった。
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_sphinx_bakery_sign_006
 これは、載せない。……まだ、わたしたちだけのなぞにしとく
 -> END

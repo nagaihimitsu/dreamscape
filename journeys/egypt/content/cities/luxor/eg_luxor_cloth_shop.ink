@@ -40,11 +40,13 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
 # speaker: narrator
 市場の奥へ入ると、布屋は店というより、布の棚でできた細い通路だった。
 # speaker: narrator
+# photo: eg_album_l130 # photo_caption: 六百グラム
 天井まで積んだ反物のあいだで、白いひげの主人が、一枚の布を両手にのせていた。重さを確かめるように、少し上げ下げする。
 # speaker: eg_luxor_cloth_seller
 六百グラム
 # speaker: heroine
 # reaction: heroine,surprised,question
+# voice: eg_luxor_cloth_shop_intro_001
 ……重さ？　値段じゃなくて？
 # speaker: eg_luxor_cloth_seller
 布は、持てば分かる。軽すぎる綿は、すぐ破れる。重すぎる綿は、昼に暑い
@@ -55,13 +57,16 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
 # speaker: narrator
 刺繍の赤、深い青、黒。その端に、一着だけ白がある。
 # speaker: heroine
+# voice: eg_luxor_cloth_shop_intro_002
 あの白いの、見てもいいですか
 # speaker: eg_luxor_cloth_seller
 いいよ。ただ、女の人は、たいてい色のを選ぶ
 # speaker: narrator
+# photo: eg_album_l131 # photo_caption: 白の上に、白の刺繍
 主人が広げた白い綿の首回りに、同じ白い糸で、細かな刺繍が入っていた。光に向けたときだけ、模様が浮かぶ。
 # speaker: heroine
 # emotion: happy
+# voice: eg_luxor_cloth_shop_intro_003
 白の上に、白で刺繍してある。……近くで見ないと、分からないね
 # speaker: eg_luxor_cloth_seller
 分からなくていい。着る人が知っていれば
@@ -89,6 +94,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
 六百グラム。……九百
 # speaker: heroine
 # emotion: worried
+# voice: eg_luxor_cloth_shop_haggle_001
 九百……。きれいだけど、白は汚しそうで、ちょっとこわい
 # speaker: eg_luxor_cloth_seller
 値切るなら、そっちの番だ
@@ -98,11 +104,13 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # speaker: eg_luxor_cloth_seller
     値切らないのか。……なら、たたみ方を教えよう
     # speaker: narrator
+    # photo: eg_album_l132 # photo_caption: 見えるように、たたむ
     主人は袖を内側へ折り、すそを三つに折って、刺繍の首回りがいちばん上に来るようにたたんだ。
     # speaker: eg_luxor_cloth_seller
     刺繍を内側にしまうと、しわになる。見せるために縫ったものは、見えるようにしまう
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_cloth_shop_haggle_002
     見せるために縫ったものは、見えるように。……覚えておきます
 * [七百では？ # option: haggle]
     # outfit: eg_galabeya_white
@@ -114,6 +122,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     彼女は白いのを胸に当てたまま、主人の顔を、横目でじっと見ている。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_cloth_shop_haggle_008
     ……カイロの露店で舟を値切ったときより、こっちのおじさんのほうが、手ごわそう
     -> eg_luxor_cloth_shop_haggle_play ->
     # speaker: eg_luxor_cloth_seller
@@ -122,6 +131,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     主人は黙って、白いガラベーヤを紙に包んだ。布の重さの話は、もう出てこなかった。
     # speaker: heroine
     # emotion: worried
+    # voice: eg_luxor_cloth_shop_haggle_003
     安くなって、うれしい。……でも、布の話、もう少し聞きたかったかも
 * [君が決めて。白いのがいい？ # option: ask_her]
     # outfit: eg_galabeya_white
@@ -129,16 +139,19 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # rel: trust +1
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # voice: eg_luxor_cloth_shop_haggle_004
     わたし？
     # speaker: narrator
     彼女は色のついた棚を一度見て、それから白い一着に目を戻した。
     # speaker: heroine
     # emotion: serious
+    # voice: eg_luxor_cloth_shop_haggle_005
     白がいいです。色のじゃなくて、これが
     # speaker: eg_luxor_cloth_seller
     たいていの人は、迷ってから色にする。……迷って白にした人は、八百でいい
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_cloth_shop_haggle_006
     迷ったの、ばれてた
 * [少し考えさせてください。 # option: think_later]
     # later
@@ -146,6 +159,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     白は逃げない。売れ残る色だからね
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_cloth_shop_haggle_007
     ふふ。じゃあ、売れ残っててください。また来ます
     -> END
 -
@@ -168,6 +182,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     数字は音もなく、八百、七百五十と下がっていった。
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_cloth_shop_haggle_play_001
     ね。息を吐く前に、肩が下がるの。……見てて分かった
 * [値切り：何度か空振りして、粘って七百まで下げた # option: ground_deal]
     # speaker: narrator
@@ -176,6 +191,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     それでも粘るうちに、数字は八百、七百五十と下がった。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_cloth_shop_haggle_play_002
     粘ったね。……主人、最初より、ちょっと顔が硬い
 * [値切り：主人が話を聞かなくなり、彼女が代わった # option: she_closed]
     # speaker: narrator
@@ -184,6 +200,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     彼女は白いのを抱えたまま、一歩前へ出て、にこっと笑った。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_cloth_shop_haggle_play_003
     七百で、お願いします。……白、大事に着ますから
     # speaker: narrator
     主人は肩をすくめて、紙を取った。数字を、七百まで下げながら。

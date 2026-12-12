@@ -42,25 +42,32 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # speaker: narrator
 城塞へ上る坂は、思ったより長かった。振り返るたびに、町の屋根が少しずつ低くなる。
 # speaker: narrator
+# photo: eg_album_c240 # photo_caption: 鉛筆みたいな塔
 丘の上のいちばん高い所に、丸屋根と、細い二本の塔のモスクが立っている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_citadel_guide_001
 塔、鉛筆みたい。……ねえ、来る途中に見たモスクと、形が違わない？
 # speaker: narrator
+# photo: eg_album_c241 # photo_caption: 靴を胸に抱えて、つま先立ち
 靴は入口で脱ぐ。{heroine_name}は脱いだ靴を胸に抱えて、つま先立ちで敷物の上を進んだ。
 # speaker: narrator
 # term: eg_term_alabaster
 壁も柱も、乳白色の石でできていた。アラバスターだ。
 # speaker: heroine
 # emotion: happy
+# voice: eg_cairo_citadel_guide_007
 石なのに、ろうそくの色みたい。……靴を抱えてる人、ほかにもいる。よかった
 # speaker: heroine
+# voice: eg_cairo_citadel_guide_008
 この石、わざと使わせたんだって。弱ってた国の石の仕事を、立て直すために
 # speaker: narrator
 # term: eg_term_muhammad_ali
+# photo: eg_album_c243 # photo_caption: 青銅の透かしの柵
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_cairo_citadel_guide_009
 自分のお墓のある建物で、国の仕事まで立て直そうとしたんだ。……欲ばりな人だね
 # speaker: narrator
 外の中庭には、木の屋根をかぶった泉がある。手と足を清めるための泉だ。
@@ -68,10 +75,13 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 その向こうに、鉄の時計塔が立っていた。塔は工事の足場に囲まれている。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_citadel_guide_006
 あれ、時計だよね。モスクに、時計塔？
 # speaker: narrator
+# photo: eg_album_c245 # photo_caption: 止まったままの針
 足場の隙間から、大きな文字盤が見えた。針は、さっきから同じ所を指したままだった。
 # speaker: heroine
+# voice: eg_cairo_citadel_guide_010
 止まってる……。いつから、あの時刻のままなんだろう
 ->->
 
@@ -99,20 +109,28 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # observe: cairo_citadel
 -> eg_cairo_citadel_guide ->
 # background: eg_bg_cairo_citadel
-# speaker: narrator
-時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+// 写真は、ルクソールより前に来た道（eg_album_c246）とルクソールの後に来た道（杖。eg_album_c246b）で分ける。最初の行の文は同じ。
 { cond("city luxor"):
     # speaker: narrator
+    # photo: eg_album_c246b # photo_caption: 時計塔の下でパンをちぎる老人
+    時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
+    # speaker: narrator
     ベンチの端に、杖が一本、立てかけてある。右の足首には、まだ白い布が巻いてあった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c246 # photo_caption: 時計塔の下でパンをちぎる老人
+    時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に紙を広げて、平たいパンを、端から小さくちぎって食べている。
 }
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_citadel_battle_013
 ……ラシードさん？
 # speaker: eg_rashid
 # introduce: eg_rashid
 来たか。……わたしの後をつけたのではあるまいな
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
+# voice: eg_cairo_main_citadel_battle_014
 つけてません。観光です
 # speaker: eg_rashid
 ならいい。わたしは、年に一度、ここへ来る。値段を間違えた取引の見本を、眺めに
@@ -123,10 +141,12 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 { cond("city luxor"):
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_main_citadel_battle_025
     ……その足で、歩いて
 - else:
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_cairo_main_citadel_battle_015
     ……それで、歩いて
 }
 # speaker: eg_rashid
@@ -137,18 +157,21 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 - cond("done eg_cairo_finale_battle"):
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_citadel_battle_026
     あの、ラシードさん。台地では、ありがとうございました
     # speaker: eg_rashid
     礼を言われる取引は、していない。……舟の話は、もう済んだ
 - cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_citadel_battle_027
     あの、ラシードさん。ラシードさんの四艘の舟のこと、聞いてもいいですか
     # speaker: eg_rashid
     なぞは、もう出した。……舟の話は、また別の取引だ
 - else:
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_citadel_battle_016
     あの、ラシードさん。手紙の最後の行の、なぞなぞのこと……それと、ラシードさんの四艘の舟のこと、聞いてもいいですか
     # speaker: eg_rashid
     スフィンクスの前で、と言った。約束は、場所ごと守る
@@ -188,22 +211,26 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 片方だけが海を渡って、もう片方は、今もルクソールに立っている
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_citadel_battle_017
 二本で、一対……
 # speaker: narrator
 {heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
 { cond("done eg_cairo_finale_battle"):
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_citadel_battle_028
     ……ラシードさんの四艘、ずっと、割らずにいてくれたんですね
     # speaker: eg_rashid
     あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
 - else:
     # speaker: heroine
     # emotion: serious
+    # voice: eg_cairo_main_citadel_battle_018
     ラシードさんの四艘は……振ってみましたか
     # speaker: eg_rashid
     振った。音はしない。四艘とも
     # speaker: heroine
+    # voice: eg_cairo_main_citadel_battle_019
     割って、確かめたりは
     # speaker: eg_rashid
     馬鹿を言いなさい。あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
@@ -214,8 +241,16 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 ……あのハーゼムなら、やりかねんがね
 # speaker: narrator
 ラシードについて、城壁の上の見晴らしの台へ回った。眼下に、カイロの屋根が、霞の果てまで続いていた。
-# speaker: narrator
-城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+// 写真は、ルクソールより前に来た道（eg_album_c252）とルクソールの後に来た道（杖。eg_album_c252b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # photo: eg_album_c252b # photo_caption: 高い壁にはさまれた細い道
+    城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c252 # photo_caption: 高い壁にはさまれた細い道
+    城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+}
 # speaker: narrator
 ラシードは、そこで足を止めた。
 # speaker: eg_rashid
@@ -257,12 +292,14 @@ wrong: 長たちは、称号や贈り物を受け取って帰ったのでも、�
 # speaker: narrator
 しばらく、誰も、細い坂から目を離さなかった。
 # speaker: narrator
+# photo: eg_album_c254 # photo_caption: 折りたたみの椅子の警備の老人
 見晴らしの台の端に、紺の制服の老人が、折りたたみの椅子を出して座っていた。足もとに、湯気の立つお茶のコップと、小さなラジオ。
 # speaker: narrator
 老人は、こちらの視線に気づくと、椅子から立ち上がった。外国の客を見つけた顔だった。
 # speaker: eg_cairo_citadel_guard
 外国の人。この城には、もっとすごい話がある。あの坂でな、一人だけ、助かった男がいるんだ
 # speaker: narrator
+# photo: eg_album_c255 # photo_caption: 見えない手綱
 老人はお茶のコップを地面に置いた。両手で、見えない手綱を握る。
 # speaker: eg_cairo_citadel_guard
 どうやって逃げたと思う？
@@ -285,12 +322,14 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     そのとおり！　馬ごと、この壁から跳んだ。馬は死んで、男は助かった！
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_cairo_main_citadel_battle_020
     ……あの高さから
 - else:
     # speaker: eg_cairo_citadel_guard
     馬ごとだ！　馬ごと、この壁から跳んだ。馬は死んで、男は助かった！
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
+    # voice: eg_cairo_main_citadel_battle_021
     ……あの高さから
 }
 # speaker: narrator
@@ -313,6 +352,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 跳んだかどうか分からん馬には、払わん
 # speaker: heroine
 # reaction: heroine,teasing,music
+# voice: eg_cairo_main_citadel_battle_022
 ふふっ……
 # speaker: narrator
 {heroine_name}が、自分の財布から、もう一枚出して置いた。老人は、ラシードに見せつけるように、その一枚を高く掲げた。
@@ -333,6 +373,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 ナビーラは、四十年、わたしに一度も値引きをしなかった
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_main_citadel_battle_023
 ……一度も、ですか。四十年のお客さんなのに
 # speaker: eg_rashid
 対等の相手には、値引きはしない。値引きは、相手を下に見ることだ。……わたしも、あの人に、一ポンドも上乗せしなかった
@@ -347,11 +388,21 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     # speaker: eg_rashid
     なぞは、スフィンクスの前で出す。……来るときは、歩いてきなさい。歩けば、道の値段が分かる
 }
-# speaker: narrator
-# leave: enemy
-ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+// 写真は、ルクソールより前に来た道（eg_album_c259）とルクソールの後に来た道（杖。eg_album_c259b）で分ける。行の文は同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c259b # photo_caption: 「五十！」に首を振って
+    ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+- else:
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c259 # photo_caption: 「五十！」に首を振って
+    ラシードは、坂のほうへ下りていった。坂の途中で、タクシーの運転手が声をかける。「五十！」。ラシードは首を振って、そのまま歩いていった。
+}
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_main_citadel_battle_024
 四十が、正しい値段なんだよね。……あの人、ずっと、ああなんだ
 -> observe ->
 -> END
@@ -367,12 +418,14 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # person: eg_cairo_karkade_seller
 # background: eg_bg_cairo_citadel
 # speaker: narrator
+# photo: eg_album_c260 # photo_caption: 赤い水の大きなガラスの壺
 城塞の坂を下りきった道ばたに、赤い水をなみなみと入れた、大きなガラスの壺の屋台が出ていた。
 # speaker: eg_cairo_karkade_seller
 # local_word: eg_cairo_word_karkade
 カルカデ！　冷たいのがあるよ。温かいのもある
 # speaker: heroine
 # emotion: surprised
+# voice: eg_cairo_citadel_karkade_001
 すごい色……。赤いジュース？
 * [二つください。 # option: two]
     # money: -40
@@ -380,24 +433,28 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     売り子は器の口をひねり、氷の入ったコップに赤い水を注いだ。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_citadel_karkade_002
     甘い。……あと、少し酸っぱい。坂のあとに、ちょうどいい
     # speaker: eg_cairo_karkade_seller
     ハイビスカスの花だよ。暑い日は冷たく、寒い日は温かく
     # speaker: eg_cairo_karkade_seller
     それにね、結婚のお祝いのときは、これで乾杯するんだ
 * [何でできているんですか。 # option: made_of]
+    # set: eg_cairo_karkade_paper_cup
     # speaker: eg_cairo_karkade_seller
     ハイビスカスの花から作るんだ。氷で冷やしてね
     # speaker: narrator
     売り子は小さな紙コップに少しだけ注いで、差し出した。代金はいらない、と手を振る。
     # speaker: heroine
     # emotion: happy
+    # voice: eg_cairo_citadel_karkade_003
     いいんですか？　……甘くて、少し酸っぱい
     # speaker: eg_cairo_karkade_seller
     うまいだろう。結婚のお祝いのときは、みんなでこれを乾杯するんだよ
 * [お祝いの飲み物ですか。 # option: celebrations]
     # money: -40
     # speaker: heroine
+    # voice: eg_cairo_citadel_karkade_004
     お祭りの飲み物みたいな色だもんね
     # speaker: eg_cairo_karkade_seller
     よく分かったね。結婚のお祝いのときは、これで乾杯するんだ
@@ -408,10 +465,20 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 -
 # speaker: heroine
 # emotion: smile
+# voice: eg_cairo_citadel_karkade_005
 乾杯の色、なんだね
-# speaker: narrator
-彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+// 写真は、透明なコップ（eg_album_c262）と紙コップ（eg_album_c262b）で分ける。行の文は同じ。
+{ cond("flag eg_cairo_karkade_paper_cup"):
+    # speaker: narrator
+    # photo: eg_album_c262b # photo_caption: 乾杯の色
+    彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c262 # photo_caption: 乾杯の色
+    彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
+}
 # speaker: heroine
 # emotion: shy
+# voice: eg_cairo_citadel_karkade_006
 ……ううん。何でもない。おいしいね、って言おうとしただけ
 -> END

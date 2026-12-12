@@ -70,28 +70,35 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 # speaker: narrator
 西岸の丘のあいだの、小さな谷間に、村の跡があった。
 # speaker: narrator
+# photo: eg_album_l086 # photo_caption: 壁一枚の家々
 腰ほどの高さの壁が、細い道の両側に、ぎっしりと並んでいる。石の土台の上に、日干し煉瓦を積んだ壁だ。
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_deir_el_medina_guide_001
 屋根はないけど、ちゃんと家の形だね。ここが台所で、ここが……寝る部屋かな
 # speaker: narrator
+# photo: eg_album_l087 # photo_caption: 指を広げて、二つ分
 彼女は壁の切れ目から一軒の中をのぞきこみ、それから、隣の家との間の壁を手のひらで測った。指を広げて、二つ分。
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_deir_el_medina_guide_002
 お隣と、壁一枚なんだ。……ハサンさんの言ってた「近くの村」って、ここだよね。王さまのお墓を掘った人たちの
 * [「隣の声、全部聞こえそう」 # option: deir_guide_grand_name]
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_deir_el_medina_guide_003
     ね。けんかしたら、次の日には村じゅうが知ってそう
 * [「墓まで、毎日歩いたのかな」 # option: deir_guide_hard_work]
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_deir_el_medina_guide_004
     たぶんね。お墓を掘りに行って、夜は、この狭い家に帰ってくる
 * [壁の中をのぞきこむ # option: deir_guide_look_inside]
     # speaker: narrator
     こちらも隣の家をのぞいた。壁の内側は、思っていたよりずっと狭かった。
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_deir_el_medina_guide_005
     人が暮らしてた跡って、お墓より近くに感じるね
 -
 # speaker: narrator
@@ -102,6 +109,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 # unnamed
 はい、そこで一礼！　頭は、もっと深く。王さまは、すぐそこで見てるのよ
 # speaker: narrator
+# photo: eg_album_l088 # photo_caption: 一礼の稽古
 ガラベーヤや作業着の大人たちが十人ほど、手を胸に当てて頭を下げた。白いひげのおじいさんもいる。
 # speaker: narrator
 前に立つ女の人が、手を叩いて拍子を取っている。
@@ -113,6 +121,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 それは、本の話。うちの台本は、長老が村のお年寄りから聞いて書いたんだから。はい、もう一回、最初から
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_deir_el_medina_guide_006
 座り込んだ……？
 ->->
 
@@ -134,6 +143,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 ねえ、外国の人。どっちが本当？　頭を下げたのと、座り込んだのと
 # speaker: heroine
 # emotion: surprised
+# voice: eg_luxor_special_b_deir_el_medina_001
 えっ、わたしたち？
 # speaker: eg_rasha
 # introduce: eg_rasha
@@ -148,6 +158,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 役者の一人、白いひげのおじいさんが、日陰に腰を下ろして水を飲んだ。職人の役らしい。
 # speaker: heroine
 # emotion: smile
+# voice: eg_luxor_special_b_deir_el_medina_002
 すてきですね。ここで稽古できるなんて
 # speaker: eg_rasha
 さあ、お客さんにも聞いてもらいましょう。王さまの家来が、職人たちに、働いた分を届けに来る場面。……届いたのは、何だった？
@@ -185,6 +196,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 -> eg_luxor_special_b_deir_el_medina_claim ->
 # speaker: heroine
 # emotion: serious
+# voice: eg_luxor_special_b_deir_el_medina_003
 一度も……ですか？
 - (stop)
 -> reasoning ->
@@ -198,6 +210,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
     それは、職人たちの暮らしの話でしょう。不平を言ったかどうかとは、別です
     # speaker: heroine
     # emotion: worried
+    # voice: eg_luxor_special_b_deir_el_medina_004
     暮らしの記録じゃなくて……仕事をやめた日の記録、どこかにないかな
     -> stop
 }
@@ -262,10 +275,12 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
 役者たちが、誰が合図をするかで、もめはじめた。三人が同時に手を挙げ、三人とも「わたしが言う」と言う。
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_special_b_deir_el_medina_005
 ……あの、わたしが合図しましょうか。こういうの、一回やってみたかったの
 # speaker: eg_khaled
 外国の人は、いちばん大きい声が出るしね
 # speaker: heroine
+# voice: eg_luxor_special_b_deir_el_medina_006
 どういう理屈なの、それ。……いいよ。合図するから、ちゃんとついてきてね
 # speaker: narrator
 # minigame: say_together auto together words 私たちは、/飢えて/いるー/ぞー！ art.lawn eg_img_luxor_valley_of_kings
@@ -277,6 +292,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     今の、王さまのお墓まで届いた？
     # speaker: heroine
     # emotion: happy
+    # voice: eg_luxor_special_b_deir_el_medina_007
     丘の向こうまで、届いたかも
 * [声を合わせた：合図より先に、こちらが言った # option: early]
     # speaker: narrator
@@ -285,6 +301,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     合図より先に叫んだら、見張りに一番に捕まるよ
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # voice: eg_luxor_special_b_deir_el_medina_008
     作業班の、いちばん前だったね
 * [声を合わせた：役者たちが先に言い、こちらは後から続いた # option: late]
     # speaker: narrator
@@ -293,6 +310,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     おそーい！
     # speaker: heroine
     # emotion: teasing
+    # voice: eg_luxor_special_b_deir_el_medina_009
     列のいちばん後ろも、ちゃんと座り込んでたと思うよ
 * [声を合わせた：こちらは言わず、役者たちと彼女だけが言った # option: silent]
     # speaker: narrator
@@ -301,6 +319,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     一人、黙ってる！　見張りのスパイだ！
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
+    # voice: eg_luxor_special_b_deir_el_medina_010
     ……見張りの側だと思われてる
 -
 # speaker: narrator
@@ -323,6 +342,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # background: eg_bg_luxor_deir_el_medina
 { quiz_correct:
     # speaker: heroine
+    # voice: eg_luxor_special_b_deir_el_medina_011
     戻らなかったんです。数日後に、また座り込んで……村へ戻れと言われても断って、ファラオに訴え出たいって
 - else:
     # speaker: eg_khaled
@@ -333,6 +353,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # speaker: narrator
 ラシャが何か言う前に、白いひげのおじいさんが、道の真ん中に、どっかりと座った。
 # speaker: narrator
+# photo: eg_album_l097 # photo_caption: 道の真ん中に、どっかり
 隣の役者も座った。一人、また一人。十人ほどの大人たちが、村の跡の道に、並んで座り込んだ。ハーリドが、いちばん端に座った。
 # speaker: eg_rasha
 ……何してるの
@@ -353,6 +374,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 あなたまで！
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_special_b_deir_el_medina_012
 合図した人だけ立ってるのは、変な気がして
 # speaker: eg_rasha
 ……何がほしいの。一礼をやめればいいの？　叫ぶ場面を足せばいいの？
@@ -379,6 +401,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 記録のとおりにやるんでしょ、お母さん
 # speaker: narrator
 # pause: 800
+# photo: eg_album_l102 # photo_caption: 座長が、笑いだした
 ラシャは、何か言い返そうとして、やめた。それから、声を上げて笑いだした。客に向ける声でも、役者に向ける声でもなかった。
 # speaker: eg_rasha
 ……この村の話を演じるつもりで、わたし、何も知らなかったのね
@@ -413,20 +436,24 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 ……分かりました。はい、みんな立って！　最初から。終わりは、座ったままよ
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_l104 # photo_caption: 誰も、頭を下げなかった
 稽古が、また始まった。真ん中で太い声が一度だけ谷間に高く響き、最後に、全員が地面に座りこんだ。誰も、頭を下げなかった。
 # speaker: narrator
 立ち上がった{heroine_name}の服の裾に、乾いた土がついていた。彼女はそれを払わずに、少しのあいだ眺めていた。
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_deir_el_medina_013
     ラシードさんに、教えてあげたいな。お墓を掘った手の人たち、座り込みまでしてたって
 - else:
     # speaker: heroine
     # emotion: smile
+    # voice: eg_luxor_special_b_deir_el_medina_014
     王さまのお墓を掘った人たちの村、なんだよね。……呪いより、ずっとにぎやかな話
 }
 # speaker: heroine
 # emotion: teasing
+# voice: eg_luxor_special_b_deir_el_medina_015
 長老さん、なんて言うんだろう。……見に来たいね、集会所の本番
 -> END
 
@@ -445,5 +472,6 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # speaker: eg_rasha
 誰が休んだか、なぜ休んだかまで。でも、不平を言ったなんて、台本には一行もありませんでした
 # speaker: heroine
+# voice: eg_luxor_special_b_deir_el_medina_press_001
 その書記さんが書いたのは、休んだ日のことだけですか？
 ->->
