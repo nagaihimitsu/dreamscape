@@ -30,7 +30,6 @@ Through the big red sandstone gate, a wide lawn opened up. The tomb lay low beyo
 A few animals with dark backs were eating grass on the lawn. They were blackbuck. You can see a herd of them in the gardens of this tomb.
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
-# voice: gt_agra_date_akbar_tomb_001
 # photo: gt_album_a067 # photo_caption: Deer at a king's tomb
 Deer! At a king's tomb! Look at those horns, all twisted. How do they grow like that?
 * [“Let's not go close. We can watch from here.” # option: watch_from_here]
@@ -39,12 +38,10 @@ Deer! At a king's tomb! Look at those horns, all twisted. How do they grow like 
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: gt_agra_date_akbar_tomb_002
         ...Yeah. I wanted a closer look, though. But it'd be sad to scare them.
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: gt_agra_date_akbar_tomb_003
         Yeah. I can almost hear them chewing from here. Oh, one of them looked at us.
     }
 * [“Guess how many times the horns twist.” # option: guess_the_twists]
@@ -53,12 +50,10 @@ Deer! At a king's tomb! Look at those horns, all twisted. How do they grow like 
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        # voice: gt_agra_date_akbar_tomb_004
         I can't count them, we're too far... Oh, it put its head down again.
     - else:
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_agra_date_akbar_tomb_005
         Um, one, two, three, four! No, maybe five. That's not fair, stay still.
     }
 * [“Let's get closer.” # option: get_closer]
@@ -69,14 +64,12 @@ Deer! At a king's tomb! Look at those horns, all twisted. How do they grow like 
         After three steps, all the blackbuck raised their heads at once and ran off across the lawn.
         # speaker: heroine
         # emotion: worried
-        # voice: gt_agra_date_akbar_tomb_006
         ...They ran away. We were a bit too fast.
     - else:
         # speaker: narrator
         You moved closer slowly, and only one of them stayed. You were close enough to see the lines on its horns.
         # speaker: heroine
         # emotion: surprised
-        # voice: gt_agra_date_akbar_tomb_007
         # photo: gt_album_a068 # photo_caption: The one with long eyelashes
         So close! Its eyelashes are long.
     }
@@ -96,23 +89,18 @@ When the guard went back toward the gate, she opened the English guide to the to
 // B.N. Goswamy の記事が引くアブル・ファズルの「daily」。『アーイーニ・アクバリー』の原典は開いていない）。
 # speaker: narrator
 # letter: card
-# translation: アクバルは、生涯、文字を読めなかったと伝えられている。
 Akbar is said to have never learned to read.
 # speaker: narrator
 # letter: card
-# translation: それでも本が大好きで、毎日、人に読み上げさせていた。
 Still, he loved books, and every day he had people read them aloud to him.
 # speaker: narrator
 # letter: card
-# translation: 宮廷には、たくさんの写本が集められていた。
 Many handwritten books were collected at his court.
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: gt_agra_date_akbar_tomb_008
 He couldn't read, but he loved books... Being read to means trusting that the person reads exactly what's written, right?
 # speaker: heroine
 # emotion: teasing
-# voice: gt_agra_date_akbar_tomb_009
 So read me that page. I'll listen like an emperor.
 * [Read it seriously # option: read_plainly]
     # profile: honest
@@ -121,7 +109,6 @@ So read me that page. I'll listen like an emperor.
         You read it line by line, just as it was written. Around the third line, her eyes drifted toward the blackbuck.
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        # voice: gt_agra_date_akbar_tomb_010
         Sorry, I was watching the deer. I'm a terrible emperor.
     - else:
         # speaker: narrator
@@ -129,7 +116,6 @@ So read me that page. I'll listen like an emperor.
         You read it line by line, just as it was written. She folded her arms, closed her eyes, and nodded like a proper emperor.
         # speaker: heroine
         # emotion: smile
-        # voice: gt_agra_date_akbar_tomb_011
         Very good. Being read to is nice. Words turn into a person's voice and reach you.
     }
 * [Read it loudly, like an actor # option: read_grandly]
@@ -137,14 +123,12 @@ So read me that page. I'll listen like an emperor.
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        # voice: gt_agra_date_akbar_tomb_012
         Too loud... That family is looking at us.
     - else:
         # speaker: narrator
         You read in a voice that could reach the gate. A family nearby turned around, and even the blackbuck raised their heads.
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # voice: gt_agra_date_akbar_tomb_013
         # photo: gt_album_a078 # photo_caption: “You're too loud!”
         Ha ha, you're too loud! The emperor didn't ask for that much.
     }
@@ -153,22 +137,18 @@ So read me that page. I'll listen like an emperor.
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        # voice: gt_agra_date_akbar_tomb_014
         You just lied, didn't you? ...And I only just said that being read to means trusting someone.
     - else:
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_agra_date_akbar_tomb_015
         Wait. Did it just say “The emperor made a deal with a monkey”?
         # speaker: heroine
-        # voice: gt_agra_date_akbar_tomb_016
         I'm only pretending to be the emperor. I can read English, you know. Reader of Akbar, you're fired.
     }
 -
 # speaker: narrator
 On the way back, at the edge of the lawn, one blackbuck was staring at you.
 # speaker: heroine
-# voice: gt_agra_date_akbar_tomb_017
 # photo: gt_album_a079 # photo_caption: Deer and monkeys like the owners
 This is a king's tomb, but the deer and monkeys seem like the owners. We're just guests, and they've pushed us around.
 -> END
@@ -180,7 +160,6 @@ This is a king's tomb, but the deer and monkeys seem like the owners. We're just
 # emotion: exasperated
 Frowning in the heat, she took a small cloth bag out of her bag.
 # speaker: heroine
-# voice: gt_agra_akbar_tomb_monkey_attar_001
 It's so hot, I miss the smell of rain. Just a little sniff, through the bag...
 # speaker: narrator
 # shake: window
@@ -191,17 +170,14 @@ Before she finished, a gray shadow ran past from the side. The cloth bag was gon
 A monkey was climbing the gate wall with the bag in one hand, looking down at you.
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
-# voice: gt_agra_akbar_tomb_monkey_attar_002
 # photo: gt_album_a069 # photo_caption: “My rain!”
 Hey! That's my rain! Give it back!
 # speaker: narrator
 # se: whistle
 A whistle blew, and a young guard came running. He looked up at the monkey and sighed.
 # speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_attar_agra_akbar_guard_001
 Don't chase it. You have to make a deal. Trade it a drink and it will drop the bag.
 # speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_attar_agra_akbar_guard_002
 # term: gt_term_vrindavan_monkeys
 The monkeys in a town called Vrindavan are famous. They steal glasses and trade them for juice. The one here is still an apprentice.
 * [Buy a juice box at the stall and offer a trade # option: attar_trade]
@@ -218,7 +194,6 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
         On top of the wall, the monkey skillfully found the hole for the straw.
         # speaker: heroine
         # emotion: teasing
-        # voice: gt_agra_akbar_tomb_monkey_attar_007
         It's a deal, then. ...Thank you very much?
         # speaker: narrator
         # photo: gt_album_a071 # photo_caption: A polite bow to the monkey on the wall
@@ -249,7 +224,6 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
     A little way off, the blackbuck all raised their heads at once.
     # speaker: heroine
     # reaction: heroine,surprised,question
-    # voice: gt_agra_akbar_tomb_monkey_attar_004
     ...The deer think it's raining.
     # speaker: narrator
     # photo: gt_album_a073 # photo_caption: Akbar's Tomb that smelled of rain
@@ -257,11 +231,9 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
     She looked down at the broken bottle and said nothing for a while. Then she couldn't hold it in and started to laugh.
     # speaker: heroine
     # emotion: happy
-    # voice: gt_agra_akbar_tomb_monkey_attar_005
     When it rains in Japan, I was going to remember that alley. But it rained first on the lawn in India.
     # speaker: heroine
     # emotion: smile
-    # voice: gt_agra_akbar_tomb_monkey_attar_006
     But maybe that's good. Now there are two places I'll remember whenever it rains. The alley, and the deer.
 }
 - ->->
@@ -281,12 +253,10 @@ The small bottle fell from the wall... or almost did, then went back into the mo
     # speaker: heroine
     # item_out: gt_delhi_rain_attar
     # reaction: heroine,surprised_big,sparkle
-    # voice: gt_agra_akbar_tomb_monkey_catch_attar_001
     # photo: gt_album_a072 # photo_caption: My rain is safe
     My rain is safe!
     # speaker: heroine
     # emotion: teasing
-    # voice: gt_agra_akbar_tomb_monkey_catch_attar_002
     ...That was a little cool just now. Just a little.
     # speaker: narrator
     She took the bottle and this time put it at the very bottom of her bag.
@@ -313,16 +283,13 @@ A monkey was climbing the gate wall with the sunglasses in one hand, looking dow
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
 # shake: window
-# voice: gt_agra_akbar_tomb_monkey_glasses_001
 Hey! Were those on my head just now?! I didn't feel a thing!
 # speaker: narrator
 # se: whistle
 A whistle blew, and a young guard came running. He looked up at the monkey and sighed.
 # speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_001
 Don't chase it. You have to make a deal. Trade it a drink and it will drop the bag.
 # speaker: gt_agra_akbar_guard
-# voice: gt_agra_akbar_tomb_monkey_glasses_agra_akbar_guard_002
 # term: gt_term_vrindavan_monkeys
 The monkeys in a town called Vrindavan are famous. They steal glasses and trade them for juice. The one here is still an apprentice.
 * [Buy a juice box at the stall and offer a trade # option: glasses_trade]
@@ -335,7 +302,6 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
     -> gt_agra_akbar_tomb_monkey_catch_glasses ->
     # speaker: heroine
     # emotion: teasing
-    # voice: gt_agra_akbar_tomb_monkey_glasses_002
     # photo: gt_album_a076 # photo_caption: Sunglasses with teeth marks
     There are teeth marks. But I can still wear them. They're a souvenir now.
 * [Run after it to the foot of the wall # option: glasses_chase]
@@ -344,7 +310,6 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
     When you ran to the foot of the wall, the monkey escaped higher, and there it put the sunglasses on its own face.
     # speaker: heroine
     # reaction: heroine,teasing_big,music
-    # voice: gt_agra_akbar_tomb_monkey_glasses_003
     They suit it. Ha ha, what do I do, they really suit it.
     # speaker: narrator
     # emotion: teasing_big
@@ -360,7 +325,6 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
     -> gt_agra_akbar_tomb_monkey_catch_glasses ->
     # speaker: heroine
     # emotion: smile
-    # voice: gt_agra_akbar_tomb_monkey_glasses_004
     It came back when we waited. Waiting was cheaper than a trade.
 - ->->
 

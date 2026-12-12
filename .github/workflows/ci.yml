@@ -1,6 +1,6 @@
 name: CI
 
-# Pull requests check only the build. The unit tests run by hand
+# Pull requests check the build and React's hooks rules (eslint). The unit tests run by hand
 # (workflow_dispatch), as do the E2E workflows (e2e.yml, e2e-webkit.yml).
 on:
   pull_request:
@@ -23,6 +23,18 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v5
+        with:
+          # Everything but the originals of the character pictures (authoring/characters/ and each journey's
+          # authoring/characters/: the lossless PNGs of the standing pictures and the hand-run tools beside them, about
+          # 410 MB of the about 990 MB tree). The build and the tests never read them: the game serves the WebP copies
+          # in public/ and the journeys' content/, which `npm run images:optimize`, run by hand, makes from them. With
+          # sparse-checkout, actions/checkout fetches with --filter=blob:none, so the left-out files are not downloaded.
+          # The same lines stand in every workflow (docs/10_DEVELOPMENT_CHECKS.md「CI（GitHub Actions）」).
+          sparse-checkout: |
+            /*
+            !/authoring/characters/
+            !/journeys/*/authoring/characters/
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -30,6 +42,9 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      # eslint: React's hooks rules only (eslint.config.js); warnings do not fail. About 15 s.
+      - name: Check React hooks rules
+        run: npm run lint
       # content:build, typecheck, vite build, then the check that dist holds
       # no Debug or test code (scripts/check-dist.ts).
       - name: Build content, check types and build for production
@@ -53,6 +68,13 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v5
+        with:
+          # Without the originals of the character pictures, as in the build job above.
+          sparse-checkout: |
+            /*
+            !/authoring/characters/
+            !/journeys/*/authoring/characters/
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:

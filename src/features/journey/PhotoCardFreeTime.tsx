@@ -108,8 +108,8 @@ export function PhotoCardFreeTime({
   // places', never chosen to go (players never see them: a scene joins the row as a new card once it opens).
   const locked = useMemo(() => (debug ? hintedLockedScenes(game) : []), [game, debug]);
   const lockedKey = locked.map((scene) => `${scene.sceneId}:${scene.hintJa}`).join("\n");
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const cards = useMemo(() => rowCards(photoCardEntries(places, api.choices),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     { tour, shop: shopName === null ? null : { nameJa: shopName, enters: shopEnters }, locked, debug }), [places, api.choices, tour, shopName, shopEnters, lockedKey, debug]);
   const joining = useJoiningCards(game, cards, seenCards, (fresh) => {
     // The row turns to the first new card (quietly, as the screen's own choice), and the live region names them all.

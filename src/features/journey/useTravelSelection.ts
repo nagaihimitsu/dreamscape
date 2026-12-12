@@ -132,7 +132,9 @@ export function useTravelSelection(game: GameState, handlers: {
     if (job.scope === "dialog") {
       const slot = document.querySelector<HTMLElement>('[data-testid="map-selection"]');
       if (job.scroll === "reveal") slot?.scrollIntoView({ block: "nearest", ...instant });
-      if (job.kind === "keyboard" && job.source === "marker") slot?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+      // A greyed 「行く」/「休む」 (a place not reachable now) or no bar (the current place without events) cannot take the
+      // focus: it stays on the marker (PlaceMap.tsx keeps it there when the markers are drawn again).
+      if (job.kind === "keyboard" && job.source === "marker") slot?.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
       return;
     }
     const hub = document.querySelector<HTMLElement>(".free-time-hub");
