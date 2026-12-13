@@ -5,7 +5,7 @@ import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
 import { cityDateSceneIds, landmarkSceneId } from "../dev/scenario-builders";
-import { prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
+import { prepareContentFixture, remakeContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
 import travelData from "./generated/content/travel/milano.json";
@@ -21,7 +21,7 @@ function milanFinale(result: Built) {
 let fixture: string;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-city-content-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });
@@ -107,10 +107,11 @@ describe("Milan city content", () => {
     // A loop with no choice and no end (decision 38): the one length check left.
     await writeFile(file, original.replace(line, `${line}\n- (again)\n輪の中の一行。\n-> again`));
     await expect(buildContent(fixture, false)).rejects.toThrow("Story reads more than 1000 lines without a choice or an end");
-  }, 120000);
+  });
 
   it("accepts the protagonist's and an opponent's lines in a city arrival (decision 36)", async () => {
     // India's Delhi arrival is the first knot of the hotel's place file (GT-3a).
+    await remakeContentFixture(fixture, { journeys: ["golden_triangle"] });
     const file = path.join(fixture, storySourceFile("places/gt_delhi_hotel_hub"));
     const original = await readFile(file, "utf8");
     await writeFile(file, original.replace("# speaker: heroine\n", "# speaker: player\n「着いたね。まずは宿だ」\n# speaker: enemy\n「そこの旅の人、荷物を持とうか」\n# speaker: heroine\n"));
