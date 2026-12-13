@@ -1,6 +1,6 @@
 /* A line's exhibit on the scene (ExhibitShow.tsx; 旅の展示室, 2026-12-13 user decision: above the dialogue window, large, in a
    frame of frosted glass with a short text under it, told apart at a glance from the album's white-edged print): the picture in a frame of frosted glass
-   (the shared pane, .ds-glass.ds-pane), upright, its name and where it is shown under it, right above the dialogue window
+   (the shared pane, .ds-glass.ds-pane), upright, its name, where it is shown and the note on the picture under it, right above the dialogue window
    where a line's large photo stands (the same room: --photo-room, --photo-bottom, --photo-fit, measured by PhotoShow.tsx's
    useAboveWindow; the same height at most, 40 % of the screen). The layer lets every tap through to the scene but on the
    frame, which opens the exhibit larger. */
@@ -63,7 +63,8 @@
   line-height: var(--ds-leading-body);
   overflow-wrap: anywhere;
 }
-.exhibit-show-place {
+.exhibit-show-place,
+.exhibit-show-note {
   color: var(--ds-ink-muted);
   font-size: var(--ds-text-small);
   line-height: var(--ds-leading-body);
@@ -71,7 +72,8 @@
 }
 /* Short of room over a line's choices (PhotoShow.tsx PRINT_FITS), so that the picture keeps a small picture's height: the
    name alone, then the picture alone. */
-.exhibit-show-frame[data-fit="caption"] .exhibit-show-place { display: none; }
+.exhibit-show-frame[data-fit="caption"] .exhibit-show-place,
+.exhibit-show-frame[data-fit="caption"] .exhibit-show-note { display: none; }
 .exhibit-show-frame[data-fit="bare"] .exhibit-show-words { display: none; }
 
 /* The part the line points at (`# exhibit_focus:`): a white outline with a dark hairline either side, seen on any picture. */

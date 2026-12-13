@@ -10,7 +10,8 @@ import { t } from "../i18n";
 // A line's `# exhibit:` on the scene (旅の展示室, 2026-12-13 user decision: above the dialogue window, large, in a frame of
 // frosted glass with a short text under it; a tap to see it larger and look at its details; the part to show outlined;
 // told apart at a glance from the album's white-edged print): the exhibit's picture in a frame of frosted glass, right above the dialogue
-// window where a line's photo would be (useAboveWindow), its name and where it is shown under it, and the part the line
+// window where a line's photo would be (useAboveWindow), its name, where it is shown and the note on the picture under it
+// (the note too: 2026-12-13 user decision 「出す」), and the part the line
 // points at (`# exhibit_focus:`) outlined. It stays up over the next lines that show the same exhibit. A press on the frame
 // opens it larger (`onOpen`: GameApp's ExhibitEntryDialog, which zooms); a tap anywhere else reads on. Presentation only,
 // on every reading of the line: 旅の展示室 takes the exhibit once (src/domain/exhibits.ts).
@@ -34,10 +35,13 @@ export function ExhibitShowLayer({ exhibit }: { exhibit?: LineExhibit }) {
   const shown = exhibit && exhibits.find((item) => item.id === exhibit.id);
   const photo = shown && tourismAssets.find((asset) => asset.id === shown.imageId);
   if (!exhibit || !shown || !photo || fast || held) return null;
-  return <ExhibitFrame key={shown.id} exhibit={exhibit} name={shown.nameJa} place={shown.placeJa} path={photo.path} alt={photo.altJa} />;
+  return <ExhibitFrame key={shown.id} exhibit={exhibit} name={shown.nameJa} place={shown.placeJa} note={shown.photoNoteJa}
+    path={photo.path} alt={photo.altJa} />;
 }
 
-function ExhibitFrame({ exhibit, name, place, path, alt }: { exhibit: LineExhibit; name: string; place: string; path: string; alt: string }) {
+function ExhibitFrame({ exhibit, name, place, note, path, alt }: {
+  exhibit: LineExhibit; name: string; place: string; note?: string; path: string; alt: string;
+}) {
   const { onOpen } = useContext(ExhibitShowContext);
   const layer = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLButtonElement>(null);
@@ -53,6 +57,7 @@ function ExhibitFrame({ exhibit, name, place, path, alt }: { exhibit: LineExhibi
       <span className="exhibit-show-words">
         <span className="exhibit-show-name">{name}</span>
         <span className="exhibit-show-place">{place}</span>
+        {note && <span className="exhibit-show-note" data-testid="exhibit-show-note">{`（${note}）`}</span>}
       </span>
     </button>
   </div>;

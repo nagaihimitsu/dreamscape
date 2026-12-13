@@ -74,7 +74,7 @@ describe("the door's stone in the clock tower's guide", () => {
     expect(carryOver({ ...cityStart("mihon"), exhibits: [STONE] }, cityStart("mihon")).exhibits).toEqual([STONE]);
   });
 
-  it("is a frame of glass above the window with its name and place, the line's part outlined, and opens larger", () => {
+  it("is a frame of glass above the window with its name, place and note, the line's part outlined, and opens larger", () => {
     const markup = renderToStaticMarkup(createElement(ExhibitShowLayer, { exhibit: { id: STONE, focus: { x: 0.39, y: 0.26, width: 0.49, height: 0.25 } } }));
     const path = tourismAssets.find((asset) => asset.id === "smp_img_mihon_door_stone")!.path;
     expect(markup).toContain(`class="ds-glass ds-pane exhibit-show-frame"`);
@@ -82,6 +82,7 @@ describe("the door's stone in the clock tower's guide", () => {
     expect(markup).toContain(`src="/${path}"`);
     expect(markup).toContain("left:39%;top:26%;width:49%;height:25%");
     expect(markup).toContain("見本の時計塔の扉の上");
+    expect(markup).toContain("（見本用に図形だけで描いた絵です）");
     expect(renderToStaticMarkup(createElement(ExhibitShowLayer, { exhibit: { id: "smp_exhibit_gone" } }))).toBe("");
   });
 

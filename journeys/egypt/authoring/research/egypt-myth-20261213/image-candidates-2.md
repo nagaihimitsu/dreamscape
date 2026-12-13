@@ -205,6 +205,8 @@
 
 ### 5-2. 決まりがはっきりしない物
 
+この節の昔の本の図版は、この一覧を書いた後のユーザーの判断「昔の本の図版を使ってよい」（2026-12-13、[FREE_ASSETS_GUIDE.md 7.12](../../../../../authoring/FREE_ASSETS_GUIDE.md#712-昔の本の図版2026-12-13)）で、使える物になった。
+
 | 所蔵とID | 題 | 何が写っているか | ライセンスと確かめ方 | 作品の頁 | 画像のURL | メモ |
 | --- | --- | --- | --- | --- | --- | --- |
 | IA greenfieldpapyru00ness（イリノイ大学の本） | The Greenfield papyrus in the British museum（1912、E. A. Wallis Budge） | パピルスの図版。本文の「PLATE XV (Sheet 12)」の項に「A human form shrouded in a covering … from the upper part of the covering two eyes … look out. This figure probably represents the god Metchet」 | 【未確認】IA の項目（`https://archive.org/metadata/greenfieldpapyru00ness`）にライセンスの欄も `possible-copyright-status` もない。本は1912年の出版、Budge は1934年没（どちらも IA の記録と担当の知識。著作権が切れているかの判断はしていない） | https://archive.org/details/greenfieldpapyru00ness | 【未確認】（説明は IA の本の中の検索で61枚目。図版 XV の頁は【未確認】） | 大英博物館のパピルス（EA 10554）の本。大英博物館の今の画像は CC BY-NC-SA（1回目の7章）だが、これは1912年の本の図版。参考資料 |

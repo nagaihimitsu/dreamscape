@@ -27,6 +27,14 @@
   outline-offset: var(--ds-focus-offset);
   box-shadow: var(--ds-focus-halo);
 }
+/* Opened from a line that outlines a part: the picture and the outline glide from the whole to that part once
+   (ExhibitEntryDialog.tsx `aiming`; a finger, a key or a tool stops it). */
+.exhibit-viewport[data-aiming] .exhibit-viewport-image,
+.exhibit-viewport[data-aiming] .exhibit-focus {
+  transition-property: width, height, left, top;
+  transition-duration: var(--motion-slow);
+  transition-timing-function: var(--ease-in-out);
+}
 .exhibit-viewport-image {
   position: absolute;
   display: block;
