@@ -78,7 +78,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | `outfit` | `shop/catalog.json` の `outfits` | `costume`・`name`・`description`・`price`・`bought_line`・`terms` | — | — |
 | `word` | `learning/local-words.json` の `words` | `city`・`mentions`・`word`・`reading`・`meaning`・`note` | city（都市のフォルダから） | `sources` |
 | `term` | `glossary/terms.json` の `terms` | `name`・`reading`・`alias`・`category`・`line`・`photo_note`・`image`・`mentions` | — | — |
-| `exhibit` | `gallery/exhibits.json` の `exhibits` | `name`・`place`・`description`・`photo_note`・`image` | — | — |
+| `exhibit` | `gallery/exhibits.json` の `exhibits` | `name`・`place`・`description`・`photo_note`・`image` | — | `sources` |
 
 前の欄 `battle`・`episode`・`date`・`destination` はありません（書くと `content:build` が知らない欄として止めます。経緯は[場面を1つにする](../docs/17_ONE_SCENE.md#登録の欄)）。
 
@@ -628,6 +628,7 @@ image: smp_img_mihon_door_stone
 - `description`：解説。段落ごとに1行で、`description:` をくり返します（1行以上）。大きく開いた画面に出ます。
 - `photo_note`：写真の注記（任意）。写真がその物そのものでないとき（模写・模型・同じ種類の別の物など）に、何の写真かを書きます。大きく開いた画面で、写真の下に（　）で囲んで小さく出ます。
 - `image`：手順1で登録した `assets` の `id`。同じ旅行編の写真だけを使えます。
+- 解説の出典（任意）：データファイルの `catalogs` の `gallery/exhibits.json` の `exhibits` に、同じIDの項目を置いて `sources` に書けます（観察の手がかりの `sources` と同じ形：`publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa`。上の「登録の欄」）。書かなくても止まりません。形の違う `sources` だけが止まります。例は見本の編の `cities/mihon/mihon.data.json`。
 
 ```ink
 # speaker: narrator

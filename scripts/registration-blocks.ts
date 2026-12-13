@@ -108,7 +108,7 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
     // 旅の展示室 (2026-12-13 user decision; src/content/exhibits.ts).
     name: "exhibit", catalog: "gallery/exhibits.json", list: "exhibits",
     fields: [t("nameJa"), t("placeJa"), f("descriptionJa", "texts"), t("photoNoteJa"), t("imageId")],
-    dataKeys: [],
+    dataKeys: ["sources"],
   },
 ];
 

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { japaneseText } from "./text-language";
 import { TERM_ID } from "./glossary";
-import { imageRegionSchema } from "./tourism-schemas";
+import { imageRegionSchema, tourismSourceSchema } from "./tourism-schemas";
 
 // 旅の展示室 (2026-12-13 user decision): the things shown in museums, galleries and sites, explained in depth like an
 // audio guide, with their real photos or copies, so that the reader can know them without going there. A journey's
@@ -22,6 +22,8 @@ const optionalText = japaneseText.optional();
  * (`descriptionJa`: its paragraphs, one `description:` line of the block each, as many and as long as the writer likes) and its picture (`imageId`: a tourism photo of the same journey's
  * tourism/catalog.json `assets`, with its credit there; a copy or a drawing is registered there too, with its credit).
  * `photoNoteJa` (optional) says what the picture is when it is not the thing itself (a copy, a model, another of its kind).
+ * `sources` (optional; written in a data file's item of the same ID, as an observation clue's are): what supports the
+ * description, in the tourism catalogs' source shape. Not required: only a source of another shape stops the build.
  */
 export const exhibitSchema = z.object({
   id: z.string().regex(EXHIBIT_ID, "Expected an ID of a-z, 0-9 and _ (the journey's prefix first)"),
@@ -30,6 +32,7 @@ export const exhibitSchema = z.object({
   descriptionJa: z.array(japaneseText).min(1),
   photoNoteJa: optionalText,
   imageId: z.string().regex(EXHIBIT_ID, "Expected the ID of a tourism photo (tourism/catalog.json assets)"),
+  sources: z.array(tourismSourceSchema).min(1).optional(),
 }).strict();
 export type Exhibit = z.infer<typeof exhibitSchema>;
 
