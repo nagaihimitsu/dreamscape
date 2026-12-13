@@ -98,6 +98,7 @@ INCLUDE modules.ink
 = platform
 # speaker: narrator
 # se: whistle
+# photo: eg_album_l178 # photo_caption: 遅れるのも、予定のうち
 ホームの端で、制服の男が笛を短く吹いた。
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: eg_samir
@@ -217,6 +218,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 聞けば、値切りたくなる。今夜は、値切る元気が足に残っておらん
 # speaker: narrator
+# photo: eg_album_l182 # photo_caption: 足の分の寝台
 ラシードは札を数えずに窓口へ押しやり、切符を受け取ると、しばらくそれを眺めていた。
 # speaker: eg_rashid
 寝台の値段は、眠る値段だ。……カイロで、そう言ったな
@@ -272,6 +274,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ナビーラの奴は、わたしが寝台に金を払うところを見たら、四十年分、笑うだろう
 # speaker: narrator
+# photo: eg_album_l185 # photo_caption: 足を引きずって、寝台車へ
 そう言って、ラシードは足を引きずりながら、寝台車の乗り口の方へ歩いていった。
 -> END
 
@@ -354,6 +357,7 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 # speaker: narrator
 ハーゼムが、柱の陰で動かなくなった。
 # speaker: narrator
+# photo: eg_album_l187 # photo_caption: 一番上まで留めたボタン
 背広の男が、ホームの真ん中に、帳面を抱えて立っていた。今夜も、上着のボタンは一番上まで留めてある。
 # speaker: eg_salah
 北へ戻る夜に、わたしも乗ると申しました。……窯のお話の続きを、伺えますか
@@ -410,6 +414,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
     # voice: eg_luxor_special_b_train_004
     幸せと、上の土地。……どっちも、いい名前だね
     # speaker: narrator
+    # photo: eg_album_l188 # photo_caption: 幸せと、上の土地
     {heroine_name}は手帳に、二つの言葉を並べて書いた。それから、ペンを止めて、少しだけその字を見ていた。
 }
 # speaker: eg_salah
@@ -418,6 +423,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 ハーゼムは大きく息を吸った。ホームじゅうに聞こえる声だった。
 -> eg_luxor_special_b_train_claim ->
 # speaker: narrator
+# photo: eg_album_l189 # photo_caption: ……十二艘とも？
 {heroine_name}が、胸のバッグの上から、舟に手を当てた。
 # speaker: heroine
 # emotion: serious
@@ -441,6 +447,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 }
 # background: eg_bg_luxor_station
 # speaker: narrator
+# photo: eg_album_l190 # photo_caption: 十一艘、開けたのは十艘
 {heroine_name}は、ハーゼムの携帯の写真を、指で一枚ずつ送った。作業台の上の舟。腹の板が外れて、中は空っぽ。次も。その次も。
 # speaker: heroine
 # voice: eg_luxor_special_b_train_007
@@ -454,6 +461,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: eg_salah
 帳面に書くときは、わたしも三度数えます。……十一艘。うち、開けた物、十艘
 # speaker: narrator
+# photo: eg_album_l191 # photo_caption: 写真の中の、わたしの舟
 {heroine_name}が、写真の一枚で指を止めた。閉じたままの、白い帆の舟。帆の綱が、本物の縄で結んである。
 # speaker: heroine
 # voice: eg_luxor_special_b_train_026
@@ -486,6 +494,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: eg_hazem
 開けてもいない。開けたら、ばあちゃんの舟じゃなくなる気がして
 # speaker: narrator
+# photo: eg_album_l193 # photo_caption: 取り立てには、含めません
 サラーハの鉛筆が、帳面の上を短く走った。
 # speaker: eg_salah
 「上り6、ハーゼム様の鞄の中」。……取り立てには、含めません
@@ -500,6 +509,7 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: eg_hazem
 ……知ってる。だから、困るんだ
 # speaker: narrator
+# photo: eg_album_l194 # photo_caption: 白い帆が、二つ
 {heroine_name}は、胸のバッグから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
 # speaker: heroine
 # voice: eg_luxor_special_b_train_012
@@ -530,6 +540,7 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 # speaker: eg_hazem
 それから、これ。サラーハさんに見せようと思って、工房から持ってきた。売れる物かと思って
 # speaker: narrator
+# photo: eg_album_l195 # photo_caption: 舳先の目の注文帳
 ハーゼムが鞄の底から出したのは、紐でくくった古い冊子の束だった。表紙に、舳先の目の印。工房の注文帳だ。
 # speaker: eg_salah
 注文帳は、売れる物には入りません。……拝見だけ、いたします
@@ -604,6 +615,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # speaker: eg_salah
 帳面に。いちばん安い寝台です。返していただく物は、少ないほうがよろしい
 # speaker: narrator
+# photo: eg_album_l197 # photo_caption: 布でくるみ直す
 ハーゼムは何か言い返しかけて、やめた。上り6を、古い布でくるみ直した。
 * [「その舟、開けるかどうかは、ハーゼムさんが決めて」 # option: his_choice]
     # rel: trust +1

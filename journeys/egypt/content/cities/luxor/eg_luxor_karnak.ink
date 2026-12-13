@@ -109,6 +109,7 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # voice: eg_luxor_main_karnak_battle_019
 ハーゼムさん！
 # speaker: narrator
+# photo: eg_album_l021 # photo_caption: はみ出した座席の切符
 ハーゼムは列から外れて、額の汗を手の甲でぬぐいながら手を振った。上着のポケットから、夜行の座席の切符がはみ出している。
 // ルクソールの宿で初めて眠る前（初めて着いた日）だけ「着いたばかり」。day はカイロとの行き来で数え続けるので、ルクソールでは 1 にならない。
 { cond("not seen eg_luxor_hotel_first_morning"):
@@ -141,6 +142,7 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # speaker: eg_hazem
 あ
 # speaker: narrator
+# photo: eg_album_l022 # photo_caption: 口に、出しちゃった
 ハーゼムはスカラベのほうを見て、ばつが悪そうに笑った。
 # speaker: eg_hazem
 いいんだ。どうせ、ここのスカラベは、カイロ一の案内人の願いなら、口に出さなくても聞いてくれる
@@ -201,6 +203,7 @@ wrong: 観光案内のサイトは、この習わしを新しいものだと書�
     ……その理屈、ちょっと強引です
 }
 # speaker: eg_hazem
+# photo: eg_album_l023 # photo_caption: 古い石に、新しい願い
 古い石に、新しい願いを載せたって、石は怒らない。……次だ
 # speaker: narrator
 # term: eg_term_obelisk
@@ -251,12 +254,14 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 # voice: eg_luxor_main_karnak_battle_006
 隠したものって、残っちゃうんだね。……隠した人より、長く
 # speaker: narrator
+# photo: eg_album_l027 # photo_caption: 鞄の紐を、握り直す
 ハーゼムが、肩の鞄の紐を、ぎゅっと握り直した。
 # speaker: eg_hazem
 ……そういうもん、かな
 # speaker: narrator
 それきり、彼は次の場所へ歩きだした。いつもより、少し早足だった。
 # speaker: narrator
+# photo: eg_album_l028 # photo_caption: 何もない中庭
 連れていかれたのは、がらんとした中庭だった。乾いた土と、石のかけら。日差しだけが、たっぷりある。
 # speaker: eg_hazem
 最後の問題だ。ここ。……何もないだろ
@@ -295,6 +300,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # photo: eg_album_l029 # photo_caption: 何もない所に、いちばんたくさん
 ハーゼムは、すぐには答えなかった。乾いた地面を、靴の先で一度だけ蹴った。
 # speaker: eg_hazem
+# photo: eg_album_l030 # photo_caption: 靴の先で、一度だけ
 ……空っぽは、空っぽだよ。たいていは
 {
 - quiz_score == 3:
@@ -338,6 +344,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # voice: eg_luxor_main_karnak_battle_037
     うん。数えるのは、お願い。ハーゼムさんの数は、当てにならないから
     # speaker: narrator
+    # photo: eg_album_l033 # photo_caption: 指を、一本ずつ折りながら
     彼女は台座の前に立ち、ハーゼムの後ろについて歩きだした。指を、一本ずつ折りながら。
     -> eg_luxor_karnak_seven ->
 * [「願いごとは、決まってるの？」と聞く # option: ask_wish]
@@ -351,6 +358,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # voice: eg_luxor_main_karnak_battle_039
     数えてて。わたしの七回
     # speaker: narrator
+    # photo: eg_album_l033 # photo_caption: 指を、一本ずつ折りながら
     彼女は台座の前に立ち、ハーゼムの後ろについて歩きだした。指を、一本ずつ折りながら。
     -> eg_luxor_karnak_seven ->
 * [「無理に歩かなくてもいいよ」 # option: no_walk]

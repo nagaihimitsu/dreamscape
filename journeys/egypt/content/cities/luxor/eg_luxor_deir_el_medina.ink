@@ -137,6 +137,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 -> eg_luxor_deir_el_medina_guide ->
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
+# photo: eg_album_l089 # photo_caption: 小道具の籠を抱えた男の子
 稽古が止まった。役者たちが、こちらを一斉に見ている。小道具の籠を抱えた男の子が、駆け寄ってきた。
 # speaker: eg_khaled
 # unnamed
@@ -192,6 +193,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 # speaker: eg_rasha
 来なかった、なんて、台本にはありません
 # speaker: narrator
+# photo: eg_album_l090 # photo_caption: 笑顔のまま、声だけ低く
 ラシャはハーリドの頭に手を置き、それから、こちらに向き直った。笑顔のまま、声だけが少し低くなった。
 -> eg_luxor_special_b_deir_el_medina_claim ->
 # speaker: heroine
@@ -220,6 +222,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 # speaker: eg_rasha
 ラムセス3世の、二十九年。配給の止まった月。作業班は、見張りの所を、叫びながら通り——
 # speaker: narrator
+# photo: eg_album_l091 # photo_caption: 読む声が、途中で止まった
 声が、途中で止まった。
 # speaker: eg_rasha
 ……トトメス3世の神殿の裏に、座り込んだ。払われていない穀物を求めて
@@ -229,6 +232,7 @@ wrong: 給料は金や土地ではなく、穀物などの配給でした。多�
 # reaction: enemy,surprised
 本当に……？　王さまの墓を造る人たちが？
 # speaker: narrator
+# photo: eg_album_l092 # photo_caption: 裏には、何も書いていない
 ラシャは紙を裏返し、また表に戻した。裏には、何も書いていない。
 # speaker: eg_rasha
 ……でも、叫んだといっても、きっと礼儀正しく。王さま万歳、とか
@@ -268,10 +272,12 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
 # speaker: eg_rasha
 だめよ。台本に、そんな台詞は——
 # speaker: narrator
+# photo: eg_album_l093 # photo_caption: 子どものような目
 言いかけて、ラシャは役者たちの顔を見回した。白いひげのおじいさんまで、子どものような目で座長を見ている。
 # speaker: eg_rasha
 ……一回だけ。稽古の外で、一回だけよ
 # speaker: narrator
+# photo: eg_album_l094 # photo_caption: 合図は、わたしが
 役者たちが、誰が合図をするかで、もめはじめた。三人が同時に手を挙げ、三人とも「わたしが言う」と言う。
 # speaker: heroine
 # emotion: teasing
@@ -323,6 +329,7 @@ wrong: 職人たちが叫んだのは「私たちは飢えている！」でし�
     ……見張りの側だと思われてる
 -
 # speaker: narrator
+# photo: eg_album_l096 # photo_caption: 叫ばなかった座長
 ラシャは、叫ばなかった。役者たちの口もとを、一人ずつ確かめるように見ていた。
 # speaker: eg_rasha
 はい、おしまい！　……でも、劇の終わりは同じです。役人が穀物を払って、みんな仕事に戻って、一礼。そこで幕
@@ -365,6 +372,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # speaker: eg_khaled
 お母さんが言ったんだよ。本物の村でやると、顔が変わるって
 # speaker: narrator
+# photo: eg_album_l098 # photo_caption: 口を開けて、閉じた
 ラシャは口を開けて、閉じた。もう一度開けて、また閉じた。
 # speaker: narrator
 {heroine_name}が、こちらの袖を引いた。それから、何も言わずに、ハーリドの隣に腰を下ろした。
@@ -431,6 +439,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # speaker: eg_deir_children
 言わない。座ったまま、見せる。幕が下りても立たなかったら、長老にも分かる
 # speaker: narrator
+# photo: eg_album_l103 # photo_caption: 今度は、なだめるためではなく
 ラシャは、息子の頭に手を置いた。今度は、なだめるためではなかった。
 # speaker: eg_rasha
 ……分かりました。はい、みんな立って！　最初から。終わりは、座ったままよ
