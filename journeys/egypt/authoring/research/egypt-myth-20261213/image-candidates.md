@@ -3,6 +3,7 @@
 [video_kawae_culture.md](video_kawae_culture.md) の話題と、[kawae-checks.md](kawae-checks.md) の確かめに合わせて、使えるライセンスの画像を探した一覧。画像のファイルはダウンロードしていない（大きさを見るために、数件の URL に HEAD だけ送った）。
 
 コモンズ以外の所蔵で探した2回目は [image-candidates-2.md](image-candidates-2.md)。
+昔の本の図版（ベルゾーニ、レプシウス、シャンポリオン、カーターの本など）で探した3回目は [image-candidates-books.md](image-candidates-books.md)。
 
 ## この資料について
 
