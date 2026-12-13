@@ -171,6 +171,7 @@ description: 1922年11月26日、扉の穴をのぞいたカーターは「何�
 # speaker: narrator
 券売所の横に、その日に開いている墓の名前を書いた掲示があった。
 # speaker: narrator
+# photo: eg_album_l047 # photo_caption: お墓にも、お休みの日
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
 # emotion: surprised
